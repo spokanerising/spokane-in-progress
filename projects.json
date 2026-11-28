@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-28T18:38:18.401428+00:00",
+  "builtAt": "2026-11-28T18:55:27.086957+00:00",
   "sourceDates": {
     "monthlyTables": "2026-05-31",
     "zoning": "2026-11-27",
@@ -1488,19 +1488,19 @@
       "id": "city-b2615342bldc",
       "name": "Ben Burr Townhomes",
       "address": "580 S Pittsburg St",
-      "neighborhood": "",
+      "neighborhood": "East Central",
       "parcelId": "35212.2920",
-      "lat": 47.60058936352856,
-      "lng": -117.38415399839018,
+      "lat": 47.6511378,
+      "lng": -117.3870126,
       "status": "Applied",
       "statusUpdated": "2026-09-28",
       "stageSource": "city permit records: in plan review",
       "lastVerified": "2026-11-28",
       "projectType": "Townhomes",
-      "units": null,
-      "unitsSource": "",
-      "stories": null,
-      "description": "",
+      "units": 11,
+      "unitsSource": "edited by hand on 2026-11-28",
+      "stories": 3,
+      "description": "11 townhomes just south of Liberty Aquatics Center, but apparently more accessible via the South Perry District. Adjacent to a new apartment building.",
       "permitNumbers": [
         "B2615342BLDC",
         "B2615344BLDC",
@@ -1530,11 +1530,13 @@
         }
       ],
       "drbFile": "",
-      "imageUrl": "",
-      "imageCredit": "",
+      "imageUrl": "https://projects.spokanerising.com/media/city-b2615342bldc/20261128T185209Z-db32d6cb.jpg",
+      "imageCredit": "Josh Cochran",
       "docUrl": "",
       "docLabel": "",
-      "sourceUrls": [],
+      "sourceUrls": [
+        "https://www.spokesman.com/stories/2026/oct/15/the-dirt-project-seeks-to-build-11-townhomes-near-/"
+      ],
       "autoAdded": true,
       "fields": [
         {
@@ -1548,6 +1550,31 @@
           "value": "Townhomes (middle housing)"
         },
         {
+          "label": "Housing units",
+          "value": "11",
+          "kind": "text"
+        },
+        {
+          "label": "Stories",
+          "value": "3",
+          "kind": "text"
+        },
+        {
+          "label": "Estimated cost",
+          "value": "$6,000,000",
+          "kind": "text"
+        },
+        {
+          "label": "Developer",
+          "value": "Josh Cochran",
+          "kind": "text"
+        },
+        {
+          "label": "Architect",
+          "value": "PRESS Architecture",
+          "kind": "text"
+        },
+        {
           "label": "Permit application",
           "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BCN&capID2=00000&capID3=00436&agencyCode=SPOKANE&IsToShowInspection=",
           "kind": "link"
@@ -1558,27 +1585,46 @@
           "kind": "text"
         }
       ],
+      "edited": [
+        "architect",
+        "description",
+        "developer",
+        "estCost",
+        "imageCredit",
+        "imageUrl",
+        "lat",
+        "lng",
+        "sourceUrls",
+        "stories",
+        "units"
+      ],
+      "editedAt": "2026-11-28T18:54:59Z",
       "buildingType": "Townhomes",
       "buildingTypeInferred": true,
       "middleHousing": true,
-      "neighborhoodCouncil": "",
-      "councilDistrict": null,
+      "neighborhoodCouncil": "East Central",
+      "councilDistrict": 2,
       "parcels": [
         "35212.2920"
       ],
       "acres": 0.65,
-      "transitMiles": 0.76,
-      "transitStop": "57th @ Regal",
+      "homesPerAcre": 16.9,
+      "zone": "R2",
+      "zoneBase": "R2",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential",
+      "transitMiles": 0.42,
+      "transitStop": "Sprague @ Helena",
       "transitRoutes": [
-        "4"
+        "9"
       ],
       "historicDistrict": "",
-      "mfteArea": "",
+      "mfteArea": "STIA",
       "oz2": false,
       "qct": false,
-      "tract": "53063004900",
+      "tract": "53063003100",
       "fireHazard": 0,
-      "wui": "intermix",
+      "wui": "",
       "milestones": [
         {
           "date": "2026-09-28",

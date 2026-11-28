@@ -110,5 +110,43 @@
    "unset": [],
    "note": ""
   }
+ ],
+ "city-b2615342bldc": [
+  {
+   "at": "2026-11-28T18:54:59Z",
+   "file": "2026/11/20261128T185459Z-city-b2615342bldc-9767a9.json",
+   "set": {
+    "description": "11 townhomes just south of Liberty Aquatics Center, but apparently more accessible via the South Perry District. Adjacent to a new apartment building.",
+    "units": 11,
+    "stories": 3,
+    "estCost": 6000000,
+    "developer": "Josh Cochran",
+    "architect": "PRESS Architecture",
+    "sourceUrls": [
+     "https://www.spokesman.com/stories/2026/oct/15/the-dirt-project-seeks-to-build-11-townhomes-near-/"
+    ],
+    "imageUrl": "https://projects.spokanerising.com/media/city-b2615342bldc/20261128T185209Z-db32d6cb.jpg",
+    "imageCredit": "Josh Cochran",
+    "imagePermission": "public-record",
+    "lat": 47.6511378,
+    "lng": -117.3870126
+   },
+   "was": {
+    "description": null,
+    "units": null,
+    "stories": null,
+    "estCost": null,
+    "developer": null,
+    "architect": null,
+    "sourceUrls": [],
+    "imageUrl": null,
+    "imageCredit": null,
+    "imagePermission": null,
+    "lat": 47.60058936352856,
+    "lng": -117.38415399839018
+   },
+   "unset": [],
+   "note": ""
+  }
  ]
 }
