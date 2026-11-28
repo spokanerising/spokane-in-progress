@@ -1,0 +1,18 @@
+{
+  "project": "city-b26m0050pdev",
+  "permits": [
+    "B26M0050PDEV"
+  ],
+  "at": "2026-11-28T19:16:43Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "description": "Relocation of a pre-built mass timber single-family residence (Green Canopy NODE) onto 1805 W Main Ave and new construction of a single-family residence above an attached garage on 1807 Main Ave.",
+    "units": 2
+  },
+  "was": {
+    "description": null,
+    "units": null
+  },
+  "unset": [],
+  "note": ""
+}
