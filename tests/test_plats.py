@@ -167,24 +167,6 @@ sites2, warnings = plats.fetch(cache, fake_get(None))
 check(len(sites2) == len(sites) and any("didn't answer" in x for x in warnings), "cache used when down")
 check(next(s for s in sites2 if s["key"] == sp["key"])["address"] == "1904 E SHARP AVE", "lookups survive")
 
-# --- condominiums ----------------------------------------------------------------
-def condo_get(url, params, timeout=60):
-    if "/43/" in url:
-        return {"features": [{"attributes": {"CONDO_NAME": "CASPER CONDOMINIUMS"}, "geometry": {"rings": square(-117.6, 47.6)}}]}
-    return {"features": [{"attributes": {"CONDO_NAME": "CASPER CONDOMINIUMS", "n": 12}}]}
-condo_cache = os.path.join(work, "condos.json")
-condos, w = plats.fetch_condos(condo_cache, condo_get)
-check(w == [] and condos["CASPER CONDOMINIUMS"]["units"] == 12, condos)
-cp = [{"id": "c", "units": None, "lat": 47.6005, "lng": -117.5995, "fields": [{"label": "Stage", "value": "Approved"}]},
-      {"id": "d", "units": 20, "lat": 47.6005, "lng": -117.5995, "fields": []},
-      {"id": "e", "units": None, "lat": 47.7, "lng": -117.5995, "fields": []}]
-plats.enrich_condos(cp, condos)
-check(cp[0]["units"] == 12 and [f["label"] for f in cp[0]["fields"]] == ["Stage", "Housing units", "Condominium"]
-      and cp[0]["fields"][2]["value"] == "Casper Condominiums: 12 units recorded", cp[0])
-check(cp[1]["units"] == 20 and "condo" not in cp[2], "units kept; outside untouched")
-condos, w = plats.fetch_condos(condo_cache, fake_get(None))
-check("CASPER CONDOMINIUMS" in condos and w, "condo cache used when down")
-
 # --- water meters: construction evidence ---------------------------------------------
 b = {"id": "B", "kind": "building", "housing": True, "status": "Issued", "opened": "2026-01-01",
      "notes": "New Duplex - Apartment building 2 units-X", "type": "Residential Building Permit"}

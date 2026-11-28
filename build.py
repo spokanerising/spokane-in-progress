@@ -1237,13 +1237,6 @@ def main():
     except Exception as error:
         plat_only = []
         warnings.append(f"Plats: skipped today ({type(error).__name__}: {error}).")
-    # Recorded condominiums: a unit count, and a sign the building exists.
-    try:
-        condos, condo_warnings = plats.fetch_condos()
-        warnings.extend(condo_warnings)
-        plats.enrich_condos(projects + plat_only, condos)
-    except Exception as error:
-        warnings.append(f"Condominiums: skipped today ({type(error).__name__}: {error}).")
     projects.extend(plat_only)
     if plat_only:
         print(f"Published {len(plat_only)} project(s) known only from the city's plat map.")
