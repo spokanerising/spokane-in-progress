@@ -1,0 +1,5 @@
+# What the tests install (.github/workflows/tests.yml). Exact versions (#79).
+-r requirements-build.txt
+pillow==12.3.0        # checking images the site draws
+shapely==2.2.0        # test_layers, test_designations
+ruff==0.17.6          # tools/lint.sh

@@ -28,6 +28,8 @@ import os
 import urllib.parse
 import urllib.request
 
+import net
+
 LAYER = "https://services.spokanegis.org/arcgis/rest/services/PublicData/Boundaries_WM_Dynamic/MapServer/{layer}/query"
 CACHE_PATH = os.path.join("data", "boundary-cache.json")
 HEADERS = {"User-Agent": "spokane-in-progress (projects.spokanerising.com)"}
@@ -44,7 +46,7 @@ def _ask(layer, field, lat, lng):
         "returnGeometry": "false", "f": "json",
     })
     request = urllib.request.Request(LAYER.format(layer=layer) + "?" + params, headers=HEADERS)
-    with urllib.request.urlopen(request, timeout=30) as response:
+    with net.urlopen(request, timeout=30) as response:
         payload = json.loads(response.read().decode("utf-8"))
     if payload.get("error"):
         raise RuntimeError(payload["error"].get("message", "boundary layer error"))
@@ -119,7 +121,7 @@ def _ask_shapes(layer, field):
         "maxAllowableOffset": "0.00005", "geometryPrecision": "5", "f": "json",
     })
     request = urllib.request.Request(LAYER.format(layer=layer) + "?" + params, headers=HEADERS)
-    with urllib.request.urlopen(request, timeout=60) as response:
+    with net.urlopen(request, timeout=60) as response:
         payload = json.loads(response.read().decode("utf-8"))
     if payload.get("error"):
         raise RuntimeError(payload["error"].get("message", "boundary layer error"))

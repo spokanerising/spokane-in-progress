@@ -4,7 +4,7 @@ the map; pages for things no longer tracked; the sitemap; the site card;
 and share links that use these pages."""
 import html.parser, json, os, shutil, sys, tempfile, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import make_site, wire, SITE, SHOTS, REPO
+from harness import make_site, wire, SITE, REPO
 sys.path.insert(0, REPO)
 import pages
 from playwright.sync_api import sync_playwright

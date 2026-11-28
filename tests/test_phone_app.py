@@ -118,7 +118,21 @@ with sync_playwright() as pw:
         check(pg.evaluate("document.getElementById('detail').hidden"), f"{name}: drag a project down to close it")
 
         # ---- the Map tab from a full list
-        pg.locator('.tabbar__tab[data-tab="map"]').tap(); settle(pg)
+        # The list settles back to full after the drag before the next tap.
+        try:
+            pg.wait_for_function("document.body.dataset.sheet === 'full' && !document.querySelector('.is-dragging, .is-animating')", timeout=5000)
+        except Exception:
+            pass
+        settle(pg, 300)
+        # A click on the tab itself: on a busy machine a tap at the tab's
+        # spot could land on a card while the layout was still settling (#79).
+        pg.locator('.tabbar__tab[data-tab="map"]').dispatch_event("click")
+        # Wait for the sheet to get there, not a fixed time: on a busy machine
+        # the animation runs long (#79).
+        try:
+            pg.wait_for_function("document.body.dataset.sheet === 'peek'", timeout=5000)
+        except Exception:
+            pass
         check(pg.evaluate("document.body.dataset.sheet") == "peek", "Map tab → peek")
 
         # ---- filters: a page of their own

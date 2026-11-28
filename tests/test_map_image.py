@@ -2,7 +2,7 @@
 a JPEG of the right dimensions with a title band, a key, the credits and
 the project dots; satellite view still saves the plain map; phones get the
 share sheet; the hidden map used for drawing is cleaned up."""
-import io, os, sys
+import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import make_site, wire, SITE, SHOTS
 from playwright.sync_api import sync_playwright

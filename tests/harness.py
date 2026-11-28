@@ -2,7 +2,6 @@
 maplibre from the npm copy, a blank base map style, and fake answers for the
 city's geocoder and OpenStreetMap search."""
 import hashlib, json, math, mimetypes, os, shutil, tempfile
-from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
@@ -90,7 +89,7 @@ def make_site(with_facts=True):
 
 
 def _grey_tile():
-    import io, zlib, struct
+    import zlib, struct
     w = h = 256
     raw = b"".join(b"\x00" + bytes([120, 128, 110]) * w for _ in range(h))
     chunk = lambda t, d: struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xffffffff)

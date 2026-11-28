@@ -87,7 +87,6 @@ def mark_svg(teal, small=False):
     # The 16 px version gets bigger letters and a heavier frame, so 1-pixel
     # strokes don't blur away.
     H = 62.0 if small else 52.0    # letter height in the 100-unit mark
-    stroke = 13.0 if small else 10.0
     k = H / max(b - t for t, l, b, r, _ in picks)
     widths = [(r - l) * k for t, l, b, r, _ in picks]
     gap = 3.0

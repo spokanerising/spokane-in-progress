@@ -1,4 +1,4 @@
-import json, os, re, sys, urllib.parse
+import os, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import make_site, wire, SITE, SHOTS, miles
 from playwright.sync_api import sync_playwright

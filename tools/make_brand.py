@@ -14,7 +14,6 @@ The tests run --check, so a brand.json edit that wasn't followed by this
 command fails the test run instead of quietly shipping old colors.
 """
 import json, os, re, sys
-from urllib.parse import quote
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)

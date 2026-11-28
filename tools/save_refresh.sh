@@ -36,7 +36,7 @@ for try in 1 2 3; do
   git clean -fdq -- "${OUTPUTS[@]}"   # leftovers from the stale build
   bash tools/refresh.sh
   # Share cards, if this run installed the browser. If not, the next refresh draws them.
-  if python3 -c "import playwright" 2>/dev/null; then
+  if [ -d "$HOME/.cache/ms-playwright" ]; then
     python3 cards.py || echo "::warning::Drawing the share cards failed."
   fi
 done

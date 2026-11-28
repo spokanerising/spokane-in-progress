@@ -52,7 +52,7 @@ jobs:
           echo "go=$go" >> "$GITHUB_OUTPUT"
           echo "Run this time: $go"
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.gate.outputs.go == 'true'
         with:
           fetch-depth: 0     # full history, needed to tell what's in main

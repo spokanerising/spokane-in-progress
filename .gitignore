@@ -3,3 +3,4 @@ tests/.vendor/
 tests/.shots/
 tools/.fonts/
 cards-samples/
+refresh.log

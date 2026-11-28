@@ -31,13 +31,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.ref_name }}   # the newest commit, not the one that started this run (#79)
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: pip install --quiet shapely openpyxl pillow
+      - run: pip install --quiet shapely==2.2.0 openpyxl==3.1.5 pillow==12.3.0   # exact versions (#79)
       - run: python3 layers.py $ONLY
         env:
           CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}

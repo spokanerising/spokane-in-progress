@@ -205,7 +205,7 @@ with sync_playwright() as pw:
     check(len(posts) == n and "permission" in pg.locator(".editor__msg").inner_text(), "picture without permission stopped")
     pg.select_option("#ed-imagePermission", "public-record")
     pg.click("[data-save]")
-    pg.wait_for_function(f"!document.querySelector('dialog.editor').open")
+    pg.wait_for_function("!document.querySelector('dialog.editor').open")
     check(posts[-1]["set"] == {"imageUrl": "https://example.com/r.jpg", "imagePermission": "public-record"}, f"picture saved {posts[-1]['set']}")
 
     # Uploads: photos shrink to 2,400 px and turn the right way up; PDFs go as
