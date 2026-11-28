@@ -1,0 +1,16 @@
+{
+  "project": "city-b25m0098pdev",
+  "permits": [
+    "B25M0098PDEV"
+  ],
+  "at": "2026-11-28T19:32:18Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "description": "Subdivide one parcel into two parcels so each home has its own parcel number and can be sold separately. Each house is already built, the homes are not connected, no shared walls or utilities."
+  },
+  "was": {
+    "description": null
+  },
+  "unset": [],
+  "note": ""
+}
