@@ -920,10 +920,10 @@ def main():
         name = row.get("name", "")
         for permit in semicolon_list(row.get("permit_numbers")):
             permit_owners.setdefault(permit.upper(), []).append(name or "(unnamed row)")
-    for permit, names in permit_owners.items():
-        if len(set(names)) > 1:
+    for permit, owners in permit_owners.items():
+        if len(set(owners)) > 1:
             warnings.append(
-                f'Permit {permit} is listed on more than one project: {", ".join(sorted(set(names)))}. '
+                f'Permit {permit} is listed on more than one project: {", ".join(sorted(set(owners)))}. '
                 f"Usually a copy-paste slip."
             )
 
