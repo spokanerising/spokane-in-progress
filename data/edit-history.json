@@ -450,5 +450,31 @@
    "unset": [],
    "note": ""
   }
+ ],
+ "city-b25m0098pdev": [
+  {
+   "at": "2026-11-28T19:32:18Z",
+   "file": "2026/11/20261128T193218Z-city-b25m0098pdev-ee826b.json",
+   "set": {
+    "description": "Subdivide one parcel into two parcels so each home has its own parcel number and can be sold separately. Each house is already built, the homes are not connected, no shared walls or utilities."
+   },
+   "was": {
+    "description": null
+   },
+   "unset": [],
+   "note": ""
+  },
+  {
+   "at": "2026-11-28T19:32:52Z",
+   "file": "2026/11/20261128T193252Z-city-b25m0098pdev-10b38c.json",
+   "set": {
+    "units": 0
+   },
+   "was": {
+    "units": null
+   },
+   "unset": [],
+   "note": ""
+  }
  ]
 }

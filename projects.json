@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-28T19:32:03.755132+00:00",
+  "builtAt": "2026-11-28T19:33:49.133278+00:00",
   "sourceDates": {
     "monthlyTables": "2026-05-31",
     "zoning": "2026-11-27",
@@ -9091,10 +9091,10 @@
       "stageSource": "city permit records: pre-development meeting held",
       "lastVerified": "2026-11-28",
       "projectType": "Not yet known",
-      "units": null,
-      "unitsSource": "",
+      "units": 0,
+      "unitsSource": "edited by hand on 2026-11-28",
       "stories": null,
-      "description": "",
+      "description": "Subdivide one parcel into two parcels so each home has its own parcel number and can be sold separately. Each house is already built, the homes are not connected, no shared walls or utilities.",
       "permitNumbers": [
         "B25M0098PDEV"
       ],
@@ -9121,6 +9121,11 @@
           "kind": "text"
         },
         {
+          "label": "Housing units",
+          "value": "0",
+          "kind": "text"
+        },
+        {
           "label": "Permit application",
           "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPD&capID2=00000&capID3=00098&agencyCode=SPOKANE&IsToShowInspection=",
           "kind": "link"
@@ -9131,6 +9136,11 @@
           "kind": "text"
         }
       ],
+      "edited": [
+        "description",
+        "units"
+      ],
+      "editedAt": "2026-11-28T19:32:52Z",
       "buildingType": "Not yet known",
       "buildingTypeInferred": true,
       "middleHousing": false,
