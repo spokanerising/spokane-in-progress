@@ -34,6 +34,7 @@ check(inc.address_keys("1777 E Upriver Dr; 1841 E Upriver Dr") == {"1777 E UPRIV
 check(inc.address_keys("2415 W Mission Ave & 2419 W Mission Ave") == {"2415 W MISSION", "2419 W MISSION"}, "& keys")
 
 places = {"2430 W Pacific Ave": (47.6500, -117.4500, "2430 W PACIFIC AVE"),
+          "1728 E Hartson Ave": (47.64002, -117.38002, "1728 E HARTSON AVE"),
           "655 N Riverpoint Blvd": (47.6600, -117.4000, "655 N RIVERPOINT BLVD"),
           "999 E Nowhere": None,
           "3164 E 10th Ave": (47.6300, -117.3600, "3164 E 10TH AVE")}
@@ -52,13 +53,15 @@ projects = [
     {"id": "threshold", "name": "The Threshold", "address": "1727 E Hartson Ave", "units": 43, "lat": 47.64,
      "lng": -117.38, "fields": []},
 ]
-records = {"B1": {"kind": "building", "lat": 47.6300, "lng": -117.36003}}
+records = {"B1": {"kind": "building", "lat": 47.6300, "lng": -117.36003, "address": "3164 E 10TH AVE"},
+           "B2": {"kind": "building", "lat": 47.6503, "lng": -117.4503, "address": "2500 W PACIFIC AVE"}}
 rows = [mfte(address="1777 E Upriver Dr; 1841 E Upriver Dr", units=113),
         mfte(address="655 N Riverpoint Blvd", units=65),          # the permit's address differs: near enough
         mfte(address="2430 W Pacific Ave", units=8, date="2026-07-22"),
         mfte(address="999 E Nowhere", units=20),
         mfte(address="3164 E 10th Ave", units=8, date="2025-06-02"),   # a building permit is there
-        mfte(address="100 W Old St", units=30, date="2019-01-01")]
+        mfte(address="100 W Old St", units=30, date="2019-01-01"),
+        mfte(address="1728 E Hartson Ave", units=8, date="2025-10-22")]
 awards = [award(project="Threshold Project", address="1727 E Hartson Ave", amount=1599098),
           award(project="The Threshold", program="HOME", amount=250000, affordable_units=20, ami="≤60% AMI"),
           award(project="Chalice Place", affordable_units=85)]
@@ -72,8 +75,9 @@ check([f["label"] for f in up["fields"]] == ["Stage", "Housing units", "MFTE con
 check(up["fields"][2]["value"] == "Conditional contract for 113 homes, 8-year exemption; approved Feb. 9, 2026",
       up["fields"][2])
 check(by["riverpoint"]["units"] == 64 and by["riverpoint"]["mfteContract"], "matched by nearness; hand units kept")
-check([p["id"] for p in out] == ["mfte-2430-w-pacific-ave"], f"one new project {[p['id'] for p in out]}")
-new = out[0]
+check([p["id"] for p in out] == ["mfte-1728-e-hartson-ave", "mfte-2430-w-pacific-ave"],
+      f"new projects; 1728 is its own across the street {[p['id'] for p in out]}")
+new = out[1]
 check(new["status"] == "Pre-Application" and new["units"] == 8 and new["name"] == "2430 W Pacific Ave Multifamily"
       and new["lat"] == 47.65, new)
 check(any("couldn't place" in w and "999 E Nowhere" in w for w in warnings), warnings)
@@ -87,6 +91,13 @@ check(labels.get("Income-restricted homes") == "20 (≤60% AMI)", labels)
 check(labels.get("Funding") == "City of Spokane 2025 round $1,599,098 (2025); City of Spokane HOME $250,000 (2025)", labels)
 check(th["incomeRestricted"] == 20 and len(th["sourceUrls"]) == 1, th)
 check(any("Chalice Place" in w and "no address" in w for w in warnings), "an award with no address: noted only")
+
+# Across the street or down the block is another project.
+check(inc.same_block({"643 N RIVERPOINT"}, {"655 N RIVERPOINT"}), "same side, a few doors")
+check(not inc.same_block({"1728 E HARTSON"}, {"1727 E HARTSON"}), "across the street")
+check(not inc.same_block({"3164 E 10TH"}, {"3196 E 10TH"}), "down the block")
+check(inc.same_block({"3164 E 10TH"}, set()), "no address: nearness decides")
+check("mfteContract" not in by["threshold"], "Threshold (1727) isn't the 1728 contract")
 
 # Next build: the cache answers, the locator isn't asked again.
 asked.clear()

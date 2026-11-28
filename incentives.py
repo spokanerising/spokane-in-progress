@@ -40,7 +40,8 @@ AWARDS_PATH = os.path.join("data", "affordable-awards.csv")
 MFTE_COLUMNS = ["date", "address", "units", "exemption", "applicant", "project", "source_url"]
 AWARD_COLUMNS = ["date", "funder", "program", "project", "address", "total_units", "affordable_units", "ami",
                  "amount", "source_url"]
-NEAR_M = 75            # a contract this close to a project is that project
+NEAR_M = 75            # a contract this close to a project (same side of the block) is that project
+BUILT_M = 30           # a building permit this close means the site already has its permit
 LIVE_YEARS = 5         # conditional contracts last 3 years, plus one 2-year extension
 AP_MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."]
 
@@ -193,10 +194,26 @@ def _find(row, projects, place, by_name=False):
                 return p
     if place:
         near = [(metres(place[:2], _point(p)), p) for p in projects if _point(p)]
-        near = [x for x in near if x[0] <= NEAR_M]
+        near = [x for x in near if x[0] <= NEAR_M and same_block(row["_keys"], address_keys(x[1].get("address")))]
         if near:
             return min(near, key=lambda x: x[0])[1]
     return None
+
+
+def same_block(keys, others):
+    """A project at '655 N Riverpoint' can be the contract for '643 N
+    Riverpoint': same street, same side (odd/even), a few doors apart. Across
+    the street (1727 vs 1728 E Hartson) or down the block is another project.
+    A project with no address can't be told apart, so nearness alone decides."""
+    if not others:
+        return True
+    for a in keys:
+        na, da, sa = a.split(" ", 2)
+        for b in others:
+            nb, db, sb = b.split(" ", 2)
+            if da == db and sa == sb and int(na) % 2 == int(nb) % 2 and abs(int(na) - int(nb)) <= 20:
+                return True
+    return False
 
 
 def _insert(fields, field, before=("Permit application", "Source")):
@@ -251,8 +268,12 @@ def apply(projects, records, geocache, geocode, since_for, history, today=None, 
     cutoff = date(today.year - LIVE_YEARS, today.month, min(today.day, 28)).isoformat()
     mfte_rows = load_mfte() if mfte_rows is None else mfte_rows
     award_rows = load_awards() if award_rows is None else award_rows
-    built = [(r["lat"], r["lng"]) for r in records.values()
+    built = [((r["lat"], r["lng"]), address_keys(r.get("address"))) for r in records.values()
              if r.get("kind") == "building" and r.get("lat") and r.get("lng")]
+
+    def has_permit(row, place):
+        """A building permit at this address, or right on top of where it is."""
+        return any(row["_keys"] & keys or metres(place[:2], point) <= BUILT_M for point, keys in built)
     out, warnings, changed = [], [], False
     everyone = projects
 
@@ -286,7 +307,7 @@ def apply(projects, records, geocache, geocode, since_for, history, today=None, 
             warnings.append(f"MFTE: couldn't place the contract for {row['units']} homes at {row['address']}. "
                             "Not mapped.")
             continue
-        if any(metres(place[:2], b) <= NEAR_M for b in built):
+        if has_permit(row, place):
             continue                     # a building permit is there: the city records cover it, or it's built
         address = first_address(row["address"])
         out.append(new_project(
@@ -313,7 +334,7 @@ def apply(projects, records, geocache, geocode, since_for, history, today=None, 
                 warnings.append(f"Awards: {row.get('project') or row.get('address')} isn't on the map"
                                 + (" and has no address to place it." if not row["_keys"] else "."))
                 continue
-            if any(metres(place[:2], b) <= NEAR_M for b in built):
+            if has_permit(row, place):
                 continue
             address = first_address(row["address"])
             units = row["total_units"] or row["affordable_units"]
