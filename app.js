@@ -2572,13 +2572,10 @@ function drawMapKey() {
 
 // ---- the key card over the map (wide screens; issue #65) --------------------
 //
-// It folds down to the stage bar. Open by default from 1200px up, where the map
-// has room for it; folded below that. A choice made with its button is
-// remembered. While it's open the map is told to keep projects clear of it, so
+// It folds down to the stage bar. Open on first visit at every wide-screen
+// width; a choice made with its button is remembered. While it's open the map is told to keep projects clear of it, so
 // "whole city", fitting to a filter and flying to a project all center in the
 // part of the map that can be seen.
-
-const KEYCARD_WIDE = window.matchMedia("(min-width: 1200px)");
 
 function keyCardSaved() {
   try { return localStorage.getItem("keycard"); } catch { return null; }
@@ -2597,8 +2594,8 @@ function keyCardPadding() {
   const card = document.getElementById("keycard").getBoundingClientRect();
   const box = mapEl.getBoundingClientRect();
   const left = Math.round(card.right - box.left + 12);
-  // Leave the map at least 320px to center in.
-  return left > 0 && box.width - left >= 320 ? { ...none, left } : none;
+  // Leave the map at least 240px to center in.
+  return left > 0 && box.width - left >= 240 ? { ...none, left } : none;
 }
 
 function setKeyCard(open, { remember = false, animate = false } = {}) {
@@ -2623,11 +2620,9 @@ function wireKeyCard() {
   const button = document.getElementById("keycard-toggle");
   if (!button) return;
   const saved = keyCardSaved();
-  setKeyCard(saved ? saved === "open" : KEYCARD_WIDE.matches);
+  setKeyCard(saved !== "closed");
   button.addEventListener("click", () =>
     setKeyCard(document.getElementById("keycard").dataset.open !== "open", { remember: true, animate: true }));
-  // Until a choice is made, follow the window across 1200px.
-  KEYCARD_WIDE.addEventListener("change", (e) => { if (!keyCardSaved()) setKeyCard(e.matches); });
 }
 
 function sourceLine() {

@@ -1,6 +1,6 @@
 """Wide screens (issue #65): the slim nameplate and the key card over the map.
 The headline sentence, stage bar, stage key, size key and note sit in one card
-at the map's top left; it folds to the stage bar, open by default from 1200px,
+at the map's top left; it folds to the stage bar, open on first visit at every width,
 remembers a choice, and keeps the map's projects clear of it. Phones unchanged."""
 import os, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -35,7 +35,7 @@ errors = []
 with sync_playwright() as pw:
     b = pw.chromium.launch()
 
-    for w, h, want in [(1920, 1080, "open"), (1440, 900, "open"), (1280, 720, "open"), (1180, 780, "closed"), (1000, 760, "closed"), (870, 700, "closed")]:
+    for w, h, want in [(1920, 1080, "open"), (1440, 900, "open"), (1280, 720, "open"), (1180, 780, "open"), (1000, 760, "open"), (870, 700, "open")]:
         pg = b.new_page(viewport={"width": w, "height": h})
         pg.on("pageerror", lambda e: errors.append(str(e)))
         wire(pg, site); load(pg)
@@ -50,7 +50,8 @@ with sync_playwright() as pw:
         check(not overlap(card, r(".maplibregl-ctrl-top-right")), f"{w}: card clear of the zoom buttons")
         check(not overlap(card, r("#panel-toggle")), f"{w}: list tab clear of the card")
         pad = pg.evaluate("map.getPadding().left")
-        check((pad > card["w"]) if want == "open" else pad == 0, f"{w}: map padding follows the card ({pad})")
+        room = r("#map")["w"] - (card["r"] - r("#map")["x"] + 12)
+        check((pad > card["w"]) if room >= 240 else pad == 0, f"{w}: map padding beside the card when the map has room ({pad})")
         if w == 1440:
             check(w < 1024 or pg.locator(".masthead__tag").is_visible(), "tagline beside the name")
             check(pg.evaluate("document.querySelector('#mapkey .source').textContent") == "", "no second source line in the card")
@@ -62,6 +63,8 @@ with sync_playwright() as pw:
             pg.screenshot(path=os.path.join(SHOTS, "keycard-1440.png"))
         if w == 1000:
             check(not pg.locator(".masthead__tag").is_visible(), "1000: tagline drops")
+            pg.click("#keycard-toggle"); pg.wait_for_timeout(500)
+            card = r("#keycard")
             check(not pg.locator("#keycard .lede").is_visible() and not pg.locator("#keycard .measure").is_visible(), "folded: sentence and toggle hidden")
             check(pg.locator("#keycard .spine").is_visible(), "folded: the stage bar stays")
             check(card["h"] < 80, f"folded card is a strip ({card['h']}px)")
