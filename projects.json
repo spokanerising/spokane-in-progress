@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-28T19:36:07.855026+00:00",
+  "builtAt": "2026-11-28T19:39:33.054357+00:00",
   "sourceDates": {
     "monthlyTables": "2026-05-31",
     "zoning": "2026-11-27",
@@ -6543,10 +6543,10 @@
       "stageSource": "city permit records: pre-development meeting held",
       "lastVerified": "2026-11-28",
       "projectType": "Senior & group living",
-      "units": null,
-      "unitsSource": "",
-      "stories": null,
-      "description": "",
+      "units": 9,
+      "unitsSource": "edited by hand on 2026-11-28",
+      "stories": 3,
+      "description": "Replace existing single family residence with student oriented housing development, either 4 townhomes or a 3-story, 24 unit apartment building, more in line with the current zoning intensity. Construction not to begin until summer 2027",
       "permitNumbers": [
         "B26M0044PDEV"
       ],
@@ -6560,8 +6560,8 @@
         }
       ],
       "drbFile": "",
-      "imageUrl": "",
-      "imageCredit": "",
+      "imageUrl": "https://projects.spokanerising.com/media/city-b26m0044pdev/20261128T193819Z-c6d05109.jpg",
+      "imageCredit": "Bernardo Wills/city records",
       "docUrl": "",
       "docLabel": "",
       "sourceUrls": [],
@@ -6578,6 +6578,36 @@
           "value": "Senior & group living"
         },
         {
+          "label": "Housing units",
+          "value": "9",
+          "kind": "text"
+        },
+        {
+          "label": "Floor area",
+          "value": "7,184 sq ft",
+          "kind": "text"
+        },
+        {
+          "label": "Stories",
+          "value": "3",
+          "kind": "text"
+        },
+        {
+          "label": "Parking stalls",
+          "value": "0",
+          "kind": "text"
+        },
+        {
+          "label": "Developer",
+          "value": "Saunders Family Revocable Trust",
+          "kind": "text"
+        },
+        {
+          "label": "Architect",
+          "value": "Bernardo Wills Architects",
+          "kind": "text"
+        },
+        {
           "label": "Permit application",
           "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00044&agencyCode=SPOKANE&IsToShowInspection=",
           "kind": "link"
@@ -6588,6 +6618,18 @@
           "kind": "text"
         }
       ],
+      "edited": [
+        "architect",
+        "description",
+        "developer",
+        "imageCredit",
+        "imageUrl",
+        "parking",
+        "sqft",
+        "stories",
+        "units"
+      ],
+      "editedAt": "2026-11-28T19:38:42Z",
       "buildingType": "Senior & group living",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -6597,6 +6639,7 @@
         "35171.1614"
       ],
       "acres": 0.11,
+      "homesPerAcre": 81.8,
       "zone": "CC1-EC",
       "zoneBase": "CC1",
       "zoneGroup": "Centers & Corridors",

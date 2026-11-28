@@ -498,5 +498,37 @@
    "unset": [],
    "note": ""
   }
+ ],
+ "city-b26m0044pdev": [
+  {
+   "at": "2026-11-28T19:38:42Z",
+   "file": "2026/11/20261128T193842Z-city-b26m0044pdev-e0d38a.json",
+   "set": {
+    "description": "Replace existing single family residence with student oriented housing development, either 4 townhomes or a 3-story, 24 unit apartment building, more in line with the current zoning intensity. Construction not to begin until summer 2027",
+    "units": 9,
+    "stories": 3,
+    "sqft": 7184,
+    "parking": 0,
+    "developer": "Saunders Family Revocable Trust",
+    "architect": "Bernardo Wills Architects",
+    "imageUrl": "https://projects.spokanerising.com/media/city-b26m0044pdev/20261128T193819Z-c6d05109.jpg",
+    "imageCredit": "Bernardo Wills/city records",
+    "imagePermission": "public-record"
+   },
+   "was": {
+    "description": null,
+    "units": null,
+    "stories": null,
+    "sqft": null,
+    "parking": null,
+    "developer": null,
+    "architect": null,
+    "imageUrl": null,
+    "imageCredit": null,
+    "imagePermission": null
+   },
+   "unset": [],
+   "note": ""
+  }
  ]
 }
