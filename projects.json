@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-28T22:29:20.176197+00:00",
+  "builtAt": "2026-11-28T23:32:15.969502+00:00",
   "sourceDates": {
     "monthlyTables": "2026-05-31",
     "zoning": "2026-11-27",
@@ -6206,6 +6206,106 @@
       "people": []
     },
     {
+      "id": "monthly-b2503736",
+      "name": "Kodiak Lacey Townhomes",
+      "address": "2739 E Dalke Ln",
+      "neighborhood": "Hillyard",
+      "parcelId": "",
+      "lat": 47.71282093625509,
+      "lng": -117.37059797003559,
+      "status": "Approved",
+      "statusUpdated": "2026-05-31",
+      "stageSource": "city monthly permit report (Largest Projects in Plan Review, as of 2026-05-31)",
+      "lastVerified": "2026-05-31",
+      "projectType": "Townhomes",
+      "units": 11,
+      "unitsSource": "city monthly permit report (as of 2026-05-31)",
+      "stories": null,
+      "description": "",
+      "permitNumbers": [
+        "B2503736"
+      ],
+      "permits": [
+        {
+          "id": "B2503736",
+          "type": "",
+          "status": "",
+          "opened": "",
+          "url": ""
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Approved",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Townhomes (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "11",
+          "kind": "text"
+        },
+        {
+          "label": "Estimated cost",
+          "value": "$3,425,037",
+          "kind": "text"
+        },
+        {
+          "label": "Plat",
+          "value": "Lacey Townhomes: 8-lot short plat; preliminary plat on file",
+          "kind": "text"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane monthly permit report, as of May 31, 2026",
+          "kind": "text"
+        }
+      ],
+      "plat": {
+        "name": "Lacey Townhomes",
+        "lots": 8,
+        "type": "SP",
+        "finalDate": ""
+      },
+      "buildingType": "Townhomes",
+      "buildingTypeInferred": true,
+      "middleHousing": true,
+      "neighborhoodCouncil": "Hillyard",
+      "councilDistrict": 1,
+      "parcels": [],
+      "zone": "R1",
+      "zoneBase": "R1",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential",
+      "transitMiles": 0.84,
+      "transitStop": "Wellesley @ Lacey",
+      "transitRoutes": [
+        "33"
+      ],
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": false,
+      "qct": true,
+      "tract": "53063000201",
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [],
+      "stageSinceExact": false,
+      "people": []
+    },
+    {
       "id": "city-b26m0061pdev",
       "name": "Old Fort Dr Duplex Split",
       "address": "5406 W Old Fort Dr",
@@ -12386,95 +12486,6 @@
         }
       ],
       "stageSinceExact": true,
-      "people": []
-    },
-    {
-      "id": "plat-lacey-townhomes",
-      "name": "Lacey Townhomes",
-      "address": "2739 E Dalke Ln",
-      "neighborhood": "Hillyard",
-      "parcelId": "36331.3308",
-      "lat": 47.71282093625509,
-      "lng": -117.37059797003559,
-      "status": "Pre-Application",
-      "statusUpdated": "2025-03-10",
-      "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-11-28",
-      "projectType": "Townhomes",
-      "units": 8,
-      "unitsSource": "city plat map (homes on the plat)",
-      "stories": null,
-      "description": "A 8-lot short plat for 8 homes.",
-      "permitNumbers": [],
-      "permits": [],
-      "plat": {
-        "name": "Lacey Townhomes",
-        "lots": 8,
-        "type": "SP",
-        "finalDate": ""
-      },
-      "drbFile": "",
-      "imageUrl": "",
-      "imageCredit": "",
-      "docUrl": "",
-      "docLabel": "",
-      "sourceUrls": [],
-      "autoAdded": true,
-      "fields": [
-        {
-          "label": "Stage",
-          "value": "Pre-Application",
-          "kind": "text"
-        },
-        {
-          "kind": "text",
-          "label": "Building type",
-          "value": "Townhomes (middle housing)"
-        },
-        {
-          "label": "Housing units",
-          "value": "8",
-          "kind": "text"
-        },
-        {
-          "label": "Plat",
-          "value": "Lacey Townhomes: 8-lot short plat; preliminary plat on file",
-          "kind": "text"
-        },
-        {
-          "label": "Source",
-          "value": "City of Spokane plat map",
-          "kind": "text"
-        }
-      ],
-      "buildingType": "Townhomes",
-      "buildingTypeInferred": true,
-      "middleHousing": true,
-      "neighborhoodCouncil": "Hillyard",
-      "councilDistrict": 1,
-      "parcels": [
-        "36331.3308"
-      ],
-      "acres": 0.05,
-      "homesPerAcre": 160.0,
-      "zone": "R1",
-      "zoneBase": "R1",
-      "zoneGroup": "Residential",
-      "zoneName": "Residential",
-      "transitMiles": 0.84,
-      "transitStop": "Wellesley @ Lacey",
-      "transitRoutes": [
-        "33"
-      ],
-      "historicDistrict": "",
-      "mfteArea": "STIA",
-      "oz2": false,
-      "qct": true,
-      "tract": "53063000201",
-      "fireHazard": 0,
-      "wui": "",
-      "milestones": [],
-      "stageSinceExact": false,
       "people": []
     },
     {

@@ -1,19 +1,20 @@
 {
- "builtAt": "2026-11-28T22:29:20.226589+00:00",
+ "builtAt": "2026-11-28T23:32:16.036518+00:00",
  "projects": {
   "B2607616BLDC": [
    "MHIG Sinto Multi-Family: stage moved from Approved to Under Construction by the city's permit records (water meter permit filed since the building permit). Nothing to do unless that's wrong."
   ],
   "B2606311BLDC": [
    "37 E Everett Triplex: stage moved from Applied to Under Construction by the city's permit records (1 trade permit(s) issued since the building permit). Nothing to do unless that's wrong."
+  ],
+  "monthly-b2503736": [
+   "Kodiak Lacey Townhomes: no parcel_id, and the city's permit map doesn't have B2503736, B2503737, B2503738, B2503739, B2503740, B2503741, B2503742, B2503743, B2503744. Fill lat/lng in by hand. Skipped."
   ]
  },
  "other": [
   "Canyon Bluff Apartments: no parcel_id, and the city's permit map doesn't have B25M0067PDEV. Fill lat/lng in by hand. Skipped.",
-  "Kodiak Lacey Townhomes: no parcel_id, and the city's permit map doesn't have B2503736, B2503737, B2503738, B2503739, B2503740, B2503741, B2503742, B2503743, B2503744. Fill lat/lng in by hand. Skipped.",
   "St. Agnes Family Haven: no parcel_id, and the city's permit map doesn't have B2513640, B2513641. Fill lat/lng in by hand. Skipped.",
   "Monthly: Canyon Bluff Apartments (168 units) has no street address. Not mapped.",
-  "Monthly: couldn't place Kodiak Lacey Townhomes at \"2715-2779 E Dalke\". Not mapped.",
   "MFTE: added Woodbee Apartments (12 homes) from its contract. Hide it in the editor if it's already on the map under another address.",
   "MFTE: added 1728 E Hartson Ave Multifamily (8 homes) from its contract. Hide it in the editor if it's already on the map under another address.",
   "MFTE: couldn't place the contract for 18 homes at 2808 W Cincinnati St. Not mapped.",
@@ -21,6 +22,7 @@
   "Awards: VOA Eastern Washington and Northern Idaho isn't on the map and has no address to place it.",
   "Awards: The Collins Building isn't on the map and has no address to place it.",
   "Awards: Cornerstone Courtyard isn't on the map and has no address to place it.",
-  "Awards: Chalice Place isn't on the map and has no address to place it."
+  "Awards: Chalice Place isn't on the map and has no address to place it.",
+  "No longer on the map: Lacey Townhomes (\"plat-lacey-townhomes\", Pre-Application on the last build). Nothing to do if that's expected."
  ]
 }
