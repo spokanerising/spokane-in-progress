@@ -9,6 +9,8 @@ point against them:
   layers/oz2.geojson                 properties: geoid
   layers/qct.geojson                 properties: geoid, year
   layers/tracts.geojson              properties: geoid, name, plus the Census measures
+  layers/wildfire-hazard.geojson     properties: rank (0 very low .. 4 very high), rating
+  layers/wui.geojson                 properties: kind ("interface", "intermix" or "wui")
 
 Each project gets:
   historicDistrict  e.g. "Browne's Addition" ("" when outside every district)
@@ -17,6 +19,10 @@ Each project gets:
   oz2               True inside an Opportunity Zone 2.0 tract
   qct               True inside a HUD Qualified Census Tract
   tract             2020 tract GEOID, e.g. "53063002500" ("" outside the tracts file)
+  fireHazard        DNR wildfire hazard rank, 0 (very low) to 4 (very high); None
+                    where DNR's map has no rating (issue #56)
+  wui               "interface", "intermix" or "wui" inside the city's
+                    wildland-urban interface, "" outside (intermix wins on overlap)
 
 A missing or unreadable layer file is skipped with a warning, and the fields
 it would set are left off rather than guessed, so the site shows nothing for
@@ -104,6 +110,11 @@ def assign(projects, layer_dir=LAYER_DIR):
         "oz2.geojson": lambda hits: {"oz2": bool(hits)},
         "qct.geojson": lambda hits: {"qct": bool(hits)},
         "tracts.geojson": lambda hits: {"tract": (hits[0].get("geoid") or "") if hits else ""},
+        "wildfire-hazard.geojson": lambda hits: {
+            "fireHazard": max((h["rank"] for h in hits if isinstance(h.get("rank"), int)), default=None)},
+        "wui.geojson": lambda hits: {
+            "wui": "intermix" if any(h.get("kind") == "intermix" for h in hits)
+            else (hits[0].get("kind") or "wui") if hits else ""},
     }
     for name, fields in steps.items():
         if not os.path.exists(os.path.join(layer_dir, name)):

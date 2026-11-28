@@ -1447,6 +1447,9 @@ function siteFacts(p) {
     const year = layerMeta && layerMeta.qct && layerMeta.qct.year;
     rows.push(["Qualified Census Tract", `Yes${year ? ` (HUD, ${year})` : " (HUD)"}`]);
   }
+  // Wildfire (issue #56): the WUI, and DNR's hazard rating where it's moderate or higher.
+  if (p.wui) rows.push(["Wildfire", `In the ${WUI_WORDS[p.wui] || WUI_WORDS.wui}`]);
+  if (p.fireHazard >= 2) rows.push(["Wildfire hazard", `${FIRE_LEVELS[p.fireHazard]} (Washington DNR${fireDraft() ? " draft map" : ""})`]);
   if (/^\d{11}$/.test(p.tract || "")) rows.push(["Census tract", tractName(p.tract)]);
   return rows.map(([dt, dd]) => `<dt>${escapeHtml(dt)}</dt><dd>${escapeHtml(dd)}</dd>`).join("");
 }
@@ -2680,7 +2683,8 @@ const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyV
 const LAYER_COLOR = (() => {
   const names = ["layer-seq-1", "layer-seq-2", "layer-seq-3", "layer-seq-4", "layer-seq-5", "layer-loss", "layer-nodata",
     "zone-res", "zone-cc", "zone-com", "zone-dt", "zone-ind", "holc-a", "holc-b", "holc-c", "holc-d",
-    "line-historic", "line-mfte", "line-oz", "line-qct", "line-centers", "line-transit"];
+    "line-historic", "line-mfte", "line-oz", "line-qct", "line-centers", "line-transit",
+    "fire-1", "fire-2", "fire-3", "fire-4", "fire-5", "line-wui"];
   const out = {};
   names.forEach((n) => { out[n] = cssVar(n); });
   return out;
@@ -2708,12 +2712,20 @@ const ZONE_FAMILIES = [
   ["Downtown", "zone-dt"], ["Industrial", "zone-ind"],
 ];
 const HOLC_GRADES = [["A", "Best", "holc-a"], ["B", "Still desirable", "holc-b"], ["C", "Declining", "holc-c"], ["D", "Hazardous", "holc-d"]];
+// DNR's wildfire hazard ratings (issue #56), rank 0 to 4, as layers.py writes them.
+const FIRE_LEVELS = ["Very low", "Low", "Moderate", "High", "Very high"];
+const fireColor = (rank) => LAYER_COLOR[`fire-${rank + 1}`];
+// DNR's map is a draft until it says otherwise (layers/meta.json).
+const fireDraft = () => !layerMeta || !layerMeta["wildfire-hazard"] || layerMeta["wildfire-hazard"].draft !== false;
+const WUI_WORDS = { interface: "wildland-urban interface", intermix: "wildland-urban intermix", wui: "wildland-urban interface" };
+const cap = (t) => (t ? t[0].toUpperCase() + t.slice(1) : t);
 
 // Every shaded layer, in panel order. file: the layers/ file it draws from.
 const SHADES = [
   ...CENSUS.map((c) => ({ ...c, file: "tracts", census: true })),
   { key: "zoning", file: "zoning", label: "Zoning" },
   { key: "redlining", file: "holc", label: "1938 redlining grades" },
+  { key: "wildfire", file: "wildfire-hazard", label: "Wildfire hazard (draft)" },
 ];
 // Outline layers. count: how many projects (with the current filters) sit
 // inside, where the build tags it (tag: the project field it sets).
@@ -2726,6 +2738,7 @@ const LINES = [
   { key: "centers", file: "centers", label: "Centers and corridors", group: "Plans and transit" },
   { key: "transit", file: "transit", label: "Frequent transit, ¼ mile", group: "Plans and transit", tag: "transitMiles",
     count: (p) => Number.isFinite(p.transitMiles) && p.transitMiles <= 0.25 },
+  { key: "wui", file: "wui", label: "Wildland-urban interface", group: "Wildfire", tag: "wui", count: (p) => !!p.wui },
 ];
 const LINE_STYLE = {
   historic: { color: "line-historic", width: 2.2, dash: null, fill: 0.1 },
@@ -2734,6 +2747,7 @@ const LINE_STYLE = {
   qct: { color: "line-qct", width: 2.2, dash: [0.2, 2], fill: 0 },
   centers: { color: "line-centers", width: 1.6, dash: [3, 2], fill: 0.05 },
   transit: { color: "line-transit", width: 2.5, dash: null, fill: 0.13 },
+  wui: { color: "line-wui", width: 2, dash: [2.5, 1.5], fill: 0.08 },
 };
 const SHADE_OPACITY = { map: 0.62, satellite: 0.5 };
 
@@ -2754,6 +2768,7 @@ function loadLayerMeta() {
     .catch(() => null)
     .then((meta) => {
       layerMeta = meta;
+      shadeDef("wildfire").label = fireDraft() ? "Wildfire hazard (draft)" : "Wildfire hazard";
       const any = [...SHADES, ...LINES].some((d) => layerReady(d.file));
       document.getElementById("layers").hidden = !any;
       syncLayers();
@@ -2861,6 +2876,10 @@ function addLayerFile(file, data) {
         "fill-opacity": SHADE_OPACITY.map } }, shadeBelow);
     map.addLayer({ id: "lyr-holc-line", type: "line", source: "lyr-holc", layout: hidden,
       paint: { "line-color": BRAND.surface, "line-width": 0.8 } }, shadeBelow);
+  } else if (file === "wildfire-hazard") {
+    map.addLayer({ id: "lyr-wildfire-hazard-fill", type: "fill", source: "lyr-wildfire-hazard", layout: hidden,
+      paint: { "fill-color": ["match", ["get", "rank"], ...FIRE_LEVELS.flatMap((_l, i) => [i, fireColor(i)]), LAYER_COLOR["layer-nodata"]],
+        "fill-opacity": SHADE_OPACITY.map } }, shadeBelow);
   } else {
     const def = LINES.find((l) => l.file === file);
     const st = LINE_STYLE[def.key];
@@ -2918,7 +2937,7 @@ const hoverLayerIds = () => [
 ].filter((id) => map && map.getLayer(id));
 
 function setShadeOpacity(m, satellite) {
-  ["lyr-tracts-fill", "lyr-zoning-fill", "lyr-holc-fill"].forEach((id) => {
+  ["lyr-tracts-fill", "lyr-zoning-fill", "lyr-holc-fill", "lyr-wildfire-hazard-fill"].forEach((id) => {
     if (m.getLayer(id)) m.setPaintProperty(id, "fill-opacity", satellite ? SHADE_OPACITY.satellite : SHADE_OPACITY.map);
   });
 }
@@ -3002,6 +3021,7 @@ function drawLayersPanel() {
         <label class="picker__item"><input type="radio" name="shade" value=""><span class="picker__text">Nothing</span></label>
         ${layerRow("radio", shadeDef("zoning"), "shade")}
         ${layerRow("radio", shadeDef("redlining"), "shade")}
+        ${layerRow("radio", shadeDef("wildfire"), "shade")}
       </div>
       ${groups(CENSUS).map((g) => `<div class="picker__group" role="group" aria-label="Census tracts: ${escapeHtml(g)}">
           <p class="picker__subhead">Census tracts: ${escapeHtml(g.toLowerCase())}</p>
@@ -3109,6 +3129,7 @@ function layerCredits() {
     centers: () => "City of Spokane", holc: () => "Mapping Inequality, University of Richmond (CC BY-NC)",
     oz2: () => "U.S. Treasury", qct: () => `HUD${layerMeta.qct && layerMeta.qct.year ? ` (${layerMeta.qct.year})` : ""}`,
     transit: () => "Spokane Transit",
+    "wildfire-hazard": () => `Washington DNR${fireDraft() ? " (draft map)" : ""}`, wui: () => "City of Spokane",
   };
   return [...new Set(files.map((f) => credit[f]()))];
 }
@@ -3125,6 +3146,9 @@ function shadeLegend() {
     return { kind: "ramp", title: s.label, colors, ticks, note: s.key === "growth" ? "Darkest grew most; tan lost people" : "Estimates; hatched where least reliable" };
   }
   if (s.key === "zoning") return { kind: "cats", title: "Zoning", items: ZONE_FAMILIES.map(([f, c]) => [f, LAYER_COLOR[c]]) };
+  if (s.key === "wildfire") {
+    return { kind: "cats", title: `Wildfire hazard${fireDraft() ? " (draft)" : ""}`, items: FIRE_LEVELS.map((l, i) => [l, fireColor(i)]) };
+  }
   return { kind: "cats", title: "1938 HOLC grades", items: HOLC_GRADES.map(([g, word, c]) => [`${g} “${word}”`, LAYER_COLOR[c]]) };
 }
 const lineLegend = () => activeLines().map((l) => ({ label: l.label, color: LAYER_COLOR[LINE_STYLE[l.key].color], dash: LINE_STYLE[l.key].dash,
@@ -3158,7 +3182,7 @@ function areaLines(features) {
   features.forEach((f) => {
     const p = f.properties;
     const src = f.source.replace(/^lyr-/, "");
-    const key = `${src}:${p.geoid || p.name || p.family || p.label || p.area || p.part || ""}`;
+    const key = `${src}:${p.geoid || p.name || p.family || p.label || p.area || p.part || p.rank || p.kind || ""}`;
     if (seen.has(key)) return;
     seen.add(key);
     const s = activeShade();
@@ -3175,6 +3199,8 @@ function areaLines(features) {
     else if (src === "qct") out.push(`<b>HUD Qualified Census Tract</b>${p.year ? ` (${p.year})` : ""}`);
     else if (src === "centers") out.push(`<b>${escapeHtml(p.name)}</b>${p.kind ? ` · ${escapeHtml(p.kind)}` : ""}`);
     else if (src === "transit") out.push(p.part === "route" ? `Frequent bus: <b>Route ${escapeHtml(p.route)}</b>` : "Within ¼ mile of a frequent bus stop");
+    else if (src === "wildfire-hazard") out.push(`Wildfire hazard: <b>${escapeHtml(FIRE_LEVELS[p.rank] || "")}</b>${fireDraft() ? " (draft)" : ""}`);
+    else if (src === "wui") out.push(`<b>${escapeHtml(cap(WUI_WORDS[p.kind] || WUI_WORDS.wui))}</b>`);
   });
   return out;
 }

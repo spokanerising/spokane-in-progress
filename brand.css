@@ -43,6 +43,12 @@
   --line-qct:       #4d4d4d;   /* Outline layer: HUD Qualified Census Tracts (dots). */
   --line-centers:   #5b4b8a;   /* Outline layer: Comprehensive Plan centers and corridors (short dashes). */
   --line-transit:   #2e7d5b;   /* Outline layer: frequent bus routes and the area within 1/4 mile of their stops. */
+  --fire-1:         #f4efe1;   /* Wildfire hazard layer (issue #56): very low. A straw-to-ember ramp, kept light at the low end so most of the city reads as quiet. */
+  --fire-2:         #efdca6;   /* Wildfire hazard: low. */
+  --fire-3:         #e5b46b;   /* Wildfire hazard: moderate. */
+  --fire-4:         #cf7a3e;   /* Wildfire hazard: high. */
+  --fire-5:         #9e3d22;   /* Wildfire hazard: very high. */
+  --line-wui:       #b3361f;   /* Outline layer: the city's wildland-urban interface (short dashes, light tint). */
 
   /* Stages, in order. The map and charts get these from projects.json; CSS uses them for keys and samples. */
   --stage-0: #b5771a;   /* Pre-Application */

@@ -638,7 +638,7 @@ def wildfire_hazard():
         if rank is None or not f.get("geometry"):
             unknown[str(p.get("HAZARD_RATING"))] += 1
             continue
-        groups.setdefault(rank, []).append(shape(f["geometry"]))
+        groups.setdefault(rank, []).append(transform(to_m, shape(f["geometry"])).buffer(0))  # DNR's rings can self-touch
         if isinstance(p.get("UPDATED_DATE"), (int, float)):
             updated.append(p["UPDATED_DATE"])
         approved += (str(p.get("APPROVEDBYSTATE") or "").upper() == "Y")
@@ -647,7 +647,7 @@ def wildfire_hazard():
     area_m = transform(to_m, area)
     out = []
     for rank, parts in sorted(groups.items()):
-        merged = transform(to_deg, transform(to_m, unary_union(parts)).buffer(0).intersection(area_m))
+        merged = transform(to_deg, unary_union(parts).buffer(0).intersection(area_m))
         if merged.is_empty:
             continue
         merged = simplified(merged, 8)
@@ -661,11 +661,40 @@ def wildfire_hazard():
         "approvedByState": approved, "levels": HAZARD_LEVELS, "minFeatures": 2}
 
 
+AGOL_SEARCH = "https://www.arcgis.com/sharing/rest/search"
+
+
+def _wui_name(name):
+    n = (name or "").lower().replace("_", " ").replace("-", " ")
+    return "wildland" in n or "wui" in n.split() or "intermix" in n or "urban interface" in n
+
+
+def _wui_score(name):
+    n = (name or "").lower()
+    return ("urban" in n) + ("interface" in n) + ("intermix" in n) + ("spokane" in n) - ("fuel" in n) - ("treat" in n)
+
+
 def find_wui_layer():
-    """Looks through the city's GIS server for a polygon layer named for the
-    wildland-urban interface. Returns (url, every candidate seen)."""
+    """Looks for a polygon layer named for the wildland-urban interface: first
+    on the city's GIS server, then among Spokane items on ArcGIS Online.
+    Returns (url, every candidate seen). Prints fire-related layer names it
+    passes over, so a miss can be followed up by hand."""
     def listing(path):
         return fetch(f"{CITY}/{path}" if path else CITY, {"f": "json"}, timeout=60)
+    seen, nearby = [], []
+
+    def scan(base):
+        try:
+            layers = fetch(base + "/layers", {"f": "json"}, timeout=60).get("layers") or []
+        except RuntimeError:
+            return
+        for layer in layers:
+            name = layer.get("name") or ""
+            if any(w in name.lower() for w in ("fire", "wild", "hazard", "interface")):
+                nearby.append(f"{name} [{layer.get('geometryType')}] {base}/{layer.get('id')}")
+            if layer.get("geometryType") == "esriGeometryPolygon" and _wui_name(name):
+                seen.append((_wui_score(name), f"{base}/{layer['id']}", name))
+
     root = listing("")
     services = list(root.get("services") or [])
     for folder in root.get("folders") or []:
@@ -673,24 +702,26 @@ def find_wui_layer():
             services += listing(folder).get("services") or []
         except RuntimeError:
             continue
-    seen = []
     for svc in services:
-        if svc.get("type") not in ("MapServer", "FeatureServer"):
-            continue
-        base = f"{CITY}/{svc['name']}/{svc['type']}"
-        try:
-            layers = fetch(base + "/layers", {"f": "json"}, timeout=60).get("layers") or []
-        except RuntimeError:
-            continue
-        for layer in layers:
-            name = (layer.get("name") or "").lower()
-            if layer.get("geometryType") != "esriGeometryPolygon":
-                continue
-            if "wildland" in name or "wui" in name.replace("_", " ").split() or "intermix" in name:
-                score = ("urban" in name) + ("interface" in name) + ("intermix" in name) - ("fuel" in name) - ("treat" in name)
-                seen.append((score, f"{base}/{layer['id']}", layer.get("name")))
+        if svc.get("type") in ("MapServer", "FeatureServer"):
+            scan(f"{CITY}/{svc['name']}/{svc['type']}")
     if not seen:
-        raise RuntimeError(f"no wildland-urban interface layer among {len(services)} services on the city's GIS server")
+        for q in ('spokane "wildland urban interface"', "spokane WUI", "spokane wildland intermix", "spokane CWPP"):
+            try:
+                hits = fetch(AGOL_SEARCH, {"q": f'{q} type:"Feature Service"', "num": "25", "f": "json"}).get("results") or []
+            except RuntimeError:
+                continue
+            for item in hits:
+                title, url = item.get("title") or "", item.get("url") or ""
+                nearby.append(f"AGOL: {title} ({item.get('owner')}) {url}")
+                if url and (_wui_name(title) or _wui_name(item.get("snippet"))) and "spokane" in (
+                        title + " " + (item.get("snippet") or "") + " " + " ".join(item.get("tags") or [])).lower():
+                    scan(url)
+    for line in sorted(set(nearby)):
+        print(f"     wui search saw: {line}")
+    if not seen:
+        raise RuntimeError(f"no wildland-urban interface layer on the city's GIS server ({len(services)} services) "
+                           "or among Spokane items on ArcGIS Online")
     seen.sort(key=lambda c: -c[0])
     return seen[0][1], [f"{name} ({url})" for _s, url, name in seen]
 
@@ -713,10 +744,10 @@ def wui():
             continue
         kind = wui_kind((f.get("properties") or {}).get(kind_field)) if kind_field else "wui"
         if kind:
-            groups.setdefault(kind, []).append(shape(f["geometry"]))
+            groups.setdefault(kind, []).append(transform(to_m, shape(f["geometry"])).buffer(0))
     out = []
     for kind, parts in sorted(groups.items()):
-        merged = transform(to_m, unary_union(parts)).buffer(0).intersection(area_m)
+        merged = unary_union(parts).buffer(0).intersection(area_m)
         if not merged.is_empty:
             out.append(feature(simplified(transform(to_deg, merged), 4), {"kind": kind}))
     return out, {"title": "Wildland-urban interface", "source": "City of Spokane, Community Wildfire Protection Plan (2024 update)",
@@ -773,7 +804,7 @@ def city_shares(meta, out_dir=OUT_DIR):
     parts = {
         "historic": ("historic-districts", None), "oz": ("oz2", None), "qct": ("qct", None),
         "stia": ("mfte", lambda p: p.get("area") == "STIA"), "ahea": ("mfte", lambda p: p.get("area") == "AHEA"),
-        "wui": ("wui", None), "hazardHigh": ("wildfire-hazard", lambda p: (p.get("rank") or 0) >= 3),
+        "wui": ("wui", None),
     }
     for key, (name, keep) in parts.items():
         try:

@@ -105,7 +105,13 @@
     "line-oz":     { "value": "#9a2f6a", "use": "Outline layer: Opportunity Zones 2.0 (long dashes)." },
     "line-qct":    { "value": "#4d4d4d", "use": "Outline layer: HUD Qualified Census Tracts (dots)." },
     "line-centers":{ "value": "#5b4b8a", "use": "Outline layer: Comprehensive Plan centers and corridors (short dashes)." },
-    "line-transit":{ "value": "#2e7d5b", "use": "Outline layer: frequent bus routes and the area within 1/4 mile of their stops." }
+    "line-transit":{ "value": "#2e7d5b", "use": "Outline layer: frequent bus routes and the area within 1/4 mile of their stops." },
+    "fire-1":      { "value": "#f4efe1", "use": "Wildfire hazard layer (issue #56): very low. A straw-to-ember ramp, kept light at the low end so most of the city reads as quiet." },
+    "fire-2":      { "value": "#efdca6", "use": "Wildfire hazard: low." },
+    "fire-3":      { "value": "#e5b46b", "use": "Wildfire hazard: moderate." },
+    "fire-4":      { "value": "#cf7a3e", "use": "Wildfire hazard: high." },
+    "fire-5":      { "value": "#9e3d22", "use": "Wildfire hazard: very high." },
+    "line-wui":    { "value": "#b3361f", "use": "Outline layer: the city's wildland-urban interface (short dashes, light tint)." }
   },
 
   "stages": [
