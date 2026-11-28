@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-28T23:04:11.173244+00:00",
+  "builtAt": "2026-11-28T23:15:06.087374+00:00",
   "sourceDates": {
     "monthlyTables": "2026-05-31",
     "zoning": "2026-11-27",
@@ -11524,11 +11524,11 @@
       "statusUpdated": "2025-06-27",
       "stageSource": "city permit records: 17 trade permit(s) issued since the building permit",
       "lastVerified": "2026-11-28",
-      "projectType": "Apartments",
-      "units": null,
-      "unitsSource": "",
-      "stories": null,
-      "description": "",
+      "projectType": "Triplex or fourplex",
+      "units": 12,
+      "unitsSource": "edited by hand on 2026-11-28",
+      "stories": 3,
+      "description": "Twelve (12)-unit walkup-style apartment building.",
       "permitNumbers": [
         "B2404320BLDC",
         "B2404321BLDC",
@@ -11590,8 +11590,8 @@
         }
       ],
       "drbFile": "",
-      "imageUrl": "",
-      "imageCredit": "",
+      "imageUrl": "https://projects.spokanerising.com/media/city-b2404320bldc/20261128T231429Z-bc459412.jpg",
+      "imageCredit": "PRESS Architecture",
       "docUrl": "",
       "docLabel": "",
       "sourceUrls": [],
@@ -11605,7 +11605,22 @@
         {
           "kind": "text",
           "label": "Building type",
-          "value": "Apartments"
+          "value": "Triplex or fourplex (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "12",
+          "kind": "text"
+        },
+        {
+          "label": "Stories",
+          "value": "3",
+          "kind": "text"
+        },
+        {
+          "label": "Architect",
+          "value": "PRESS Architecture",
+          "kind": "text"
         },
         {
           "label": "Permit application",
@@ -11618,15 +11633,25 @@
           "kind": "text"
         }
       ],
-      "buildingType": "Apartments",
+      "edited": [
+        "architect",
+        "description",
+        "imageCredit",
+        "imageUrl",
+        "stories",
+        "units"
+      ],
+      "editedAt": "2026-11-28T23:14:31Z",
+      "buildingType": "Triplex or fourplex",
       "buildingTypeInferred": true,
-      "middleHousing": false,
+      "middleHousing": true,
       "neighborhoodCouncil": "Five Mile Prairie",
       "councilDistrict": 3,
       "parcels": [
         "26252.0064"
       ],
       "acres": 2.09,
+      "homesPerAcre": 5.7,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -11661,7 +11686,13 @@
         }
       ],
       "stageSinceExact": false,
-      "people": []
+      "people": [
+        {
+          "role": "Architect",
+          "name": "PRESS Architecture",
+          "slug": "press-architecture"
+        }
+      ]
     },
     {
       "id": "city-b2508117bldc",
