@@ -22,7 +22,7 @@
   --ctl-font: 500 var(--fs-ui)/1.2 var(--sans);
 }
 
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-width: 960px) and (max-height: 520px) {
   :root { --ctl: 40px; --ctl-sm: 36px; }
 }
 
@@ -139,7 +139,7 @@ a:hover { text-decoration-thickness: 2px; }
   .lockup__img { width: 40px; }
   .masthead h1 { font-size: var(--fs-h1); }
 }
-@media (max-height: 520px) and (max-width: 900px) {
+@media (max-height: 520px) and (max-width: 960px) {
   .lockup { align-items: center; }
   .lockup__img { width: 34px; }
 }
@@ -303,7 +303,7 @@ a:hover { text-decoration-thickness: 2px; }
 .mapwrap { min-height: 0; position: relative; }
 
 /* Collapsed list: the map takes the panel's column. */
-@media (min-width: 861px) {
+@media (min-width: 961px), (min-width: 861px) and (min-height: 521px) {
   body[data-panel="closed"] .layout { grid-template-columns: 0 minmax(0, 1fr); }
   body[data-panel="closed"] .panel { visibility: hidden; padding: 0; border: none; overflow: hidden; }
 }
@@ -366,7 +366,7 @@ body[data-panel="closed"] .paneltoggle svg { transform: scaleX(-1); }
 }
 .mapbtn:hover, .mapbtn[aria-expanded="true"] { background: var(--paper-2); }
 .mapbtn[aria-busy="true"] { color: var(--muted); cursor: progress; }
-@media (max-width: 860px) { .mapbtn { min-height: 36px; } }
+@media (max-width: 860px), (max-width: 960px) and (max-height: 520px) { .mapbtn { min-height: 36px; } }
 
 .basemap {
   display: flex;
@@ -394,7 +394,7 @@ body[data-panel="closed"] .paneltoggle svg { transform: scaleX(-1); }
 }
 
 /* The map is hidden entirely in list view, so the switcher goes with it. */
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-width: 960px) and (max-height: 520px) {
   .basemap button { min-height: 36px; }
 }
 
@@ -559,7 +559,7 @@ body[data-panel="closed"] .paneltoggle svg { transform: scaleX(-1); }
   cursor: pointer;
 }
 
-@media (min-width: 861px) {
+@media (min-width: 961px), (min-width: 861px) and (min-height: 521px) {
   .select select { font-size: var(--fs-ui); }
 }
 
@@ -682,7 +682,7 @@ body[data-panel="closed"] .paneltoggle svg { transform: scaleX(-1); }
   cursor: pointer;
 }
 
-@media (max-width: 860px) { .sort select { font-size: var(--fs-body); } }
+@media (max-width: 860px), (max-width: 960px) and (max-height: 520px) { .sort select { font-size: var(--fs-body); } }
 
 .sharebtn {
   padding: 0;
@@ -1000,7 +1000,7 @@ body[data-panel="closed"] .paneltoggle svg { transform: scaleX(-1); }
 
 /* ---------- narrow: one column, tabbed ---------- */
 
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-width: 960px) and (max-height: 520px) {
   .viewswitch {
     display: flex;
     background: var(--paper);
@@ -1071,7 +1071,7 @@ body[data-panel="closed"] .paneltoggle svg { transform: scaleX(-1); }
 }
 
 /* Short landscape phones. */
-@media (max-height: 520px) and (max-width: 900px) {
+@media (max-height: 520px) and (max-width: 960px) {
   .masthead__tag, .lede, .figure__head, .spine__key, .figure .source, .mapkey { display: none; }
   .figure { padding-top: 8px; }
   .masthead h1 { font-size: var(--fs-h2); }
@@ -1511,7 +1511,7 @@ body.page {
   border-bottom: 1px solid var(--rule);
 }
 
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-width: 960px) and (max-height: 520px) {
   .morefilters__toggle {
     display: block;
     width: 100%;
@@ -1741,7 +1741,7 @@ body.page {
 }
 body[data-picking="on"] .inview { display: none; }
 
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-width: 960px) and (max-height: 520px) {
   .pill { min-height: 36px; }
   .inviewonly { min-height: 40px; margin-left: 0; }
   .near__find, .seg span { min-height: 40px; }
@@ -1812,7 +1812,7 @@ body[data-picking="on"] .inview { display: none; }
 .menu__item:focus-visible { box-shadow: inset 3px 0 0 var(--ink); }
 .menu__rule { height: 1px; margin: 5px 0; background: var(--rule); }
 
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-width: 960px) and (max-height: 520px) {
   .menu__item { min-height: 44px; font-size: var(--fs-body); }
   .listtools__actions .sharebtn { min-height: 40px; }
 }
@@ -1869,7 +1869,7 @@ body[data-picking="on"] .inview { display: none; }
 .picker__button { padding-top: 0; padding-bottom: 0; font-size: var(--fs-ui); }
 .search input:hover, .select select:hover, .picker__search:hover { border-color: var(--ink); }
 .picker.is-on .picker__button { font-weight: 600; }
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-width: 960px) and (max-height: 520px) {
   .search input, .picker__search { font-size: var(--fs-body); } /* stops iOS zooming in */
 }
 
@@ -2232,7 +2232,7 @@ body[data-mapkeys="on"] .keyhint { display: block; }
   border: 1px solid var(--rule);
   overflow: hidden;
 }
-@media (max-width: 860px) { .sitemap__map { aspect-ratio: 4 / 3; } }
+@media (max-width: 860px), (max-width: 960px) and (max-height: 520px) { .sitemap__map { aspect-ratio: 4 / 3; } }
 .sitemap__map .maplibregl-canvas { outline: none; }
 .sitemap figcaption a { color: inherit; }
 .sitemap__pin {
@@ -2416,7 +2416,7 @@ body[data-mapkeys="on"] .keyhint { display: block; }
   .howto__hover { display: none; }
   .howto__touch { display: block; }
 }
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-width: 960px) and (max-height: 520px) {
   .howto { top: 58px; }
 }
 @media (max-width: 520px) {
@@ -2689,7 +2689,7 @@ b.num { font-weight: 700; font-variant-numeric: lining-nums tabular-nums; }
 body { grid-template-rows: auto minmax(0, 1fr); }
 .layout { grid-row: 2; }
 
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-width: 960px) and (max-height: 520px) {
   :root { --sheet-ease: cubic-bezier(0.2, 0.8, 0.2, 1); --tabbar-h: 54px; }
 
   body { grid-template-rows: auto minmax(0, 1fr) auto; }
@@ -2842,18 +2842,18 @@ body { grid-template-rows: auto minmax(0, 1fr); }
 }
 
 /* Short landscape phones: the tab bar shrinks to icons and words in a row. */
-@media (max-width: 900px) and (max-height: 520px) {
+@media (max-width: 960px) and (max-height: 520px) {
   :root { --tabbar-h: 40px; }
   .tabbar__tab { flex-direction: row; gap: 6px; }
   .tabbar__icon { width: 20px; height: 20px; }
 }
 
 @keyframes sheet-up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-width: 960px) and (max-height: 520px) {
   /* The filters page lives inside the list sheet, so the sheet comes forward with it. */
   body[data-filters="open"] .panel { z-index: 70; }
 }
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-width: 960px) and (max-height: 520px) {
   /* Stats, About and Glossary use the same slim top bar as the map. */
   .masthead--page {
     padding: calc(8px + env(safe-area-inset-top)) max(var(--gutter), env(safe-area-inset-right)) 8px max(var(--gutter), env(safe-area-inset-left));
@@ -2866,7 +2866,7 @@ body { grid-template-rows: auto minmax(0, 1fr); }
   .pagenav { flex: none; }
   .pagenav a[href="/glossary"] { color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 1px; }
 }
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-width: 960px) and (max-height: 520px) {
   /* At peek, whatever is cut off fades out rather than stopping mid-line. */
   body[data-sheet="peek"] .panel { -webkit-mask-image: linear-gradient(to bottom, var(--ink) calc(100% - 30px), transparent); mask-image: linear-gradient(to bottom, var(--ink) calc(100% - 30px), transparent); }
 }
@@ -2876,7 +2876,7 @@ body { grid-template-rows: auto minmax(0, 1fr); }
   body:not(.page) .masthead .lockup__img, .masthead--page .lockup__img { width: 28px; }
   body:not(.page) .masthead .lockup, .masthead--page .lockup--page { gap: 8px; }
 }
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-width: 960px) and (max-height: 520px) {
   /* The "in view" count sits under the map buttons, not across them. */
   .inview { top: 54px; left: max(10px, env(safe-area-inset-left)); transform: none; font-size: var(--fs-xs); }
 }
@@ -2898,7 +2898,7 @@ body { grid-template-rows: auto minmax(0, 1fr); }
 .offline[hidden] { display: none; }
 .offline__reload { margin-left: 4px; padding: 0; background: none; border: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 .offline__reload:focus-visible { outline-color: var(--paper); }
-@media (max-width: 860px) { .offline { font-size: var(--fs-xs); } }
+@media (max-width: 860px), (max-width: 960px) and (max-height: 520px) { .offline { font-size: var(--fs-xs); } }
 
 /* "Add to Home Screen" tip (install.js, issue #45): once, iPhone and iPad Safari. */
 .a2hs {
@@ -2932,7 +2932,7 @@ body { grid-template-rows: auto minmax(0, 1fr); }
 
 .keycard { display: none; }
 
-@media (min-width: 861px) {
+@media (min-width: 961px), (min-width: 861px) and (min-height: 521px) {
   /* ---- the nameplate: one row, the same on every page ---- */
   .masthead, .masthead--page { padding-top: 11px; padding-bottom: 11px; }
   .masthead__bar { display: block; }
@@ -3045,10 +3045,68 @@ body { grid-template-rows: auto minmax(0, 1fr); }
 }
 
 /* Narrow wide screens: no room for the tagline beside the name. */
-@media (min-width: 861px) and (max-width: 1023px) {
+@media (min-width: 961px) and (max-width: 1023px), (min-width: 861px) and (max-width: 1023px) and (min-height: 521px) {
   .masthead__tag { display: none; }
 }
 
-@media (min-width: 861px) and (prefers-reduced-motion: reduce) {
+@media (min-width: 961px) and (prefers-reduced-motion: reduce), (min-width: 861px) and (min-height: 521px) and (prefers-reduced-motion: reduce) {
   .keycard__toggle svg { transition: none; }
 }
+
+/* ==========================================================================
+   Polish pass (issue #70)
+   ========================================================================== */
+
+/* Touch screens: every typing field at 16px or more, at any width, so iPhones
+   and iPads never zoom in on focus (sideways Pro Max phones and iPads are
+   wider than the phone layout, so a width check isn't enough). */
+@media (pointer: coarse) {
+  html body input:not([type=checkbox]):not([type=radio]):not([type=range]),
+  html body select:not([multiple]),
+  html body textarea:not([readonly]) { font-size: var(--fs-body); } /* 16px */
+}
+
+.no-ring:focus-visible { outline: none; }
+
+/* Touch screens: small links and controls get a bigger invisible hit area
+   (at least 24px, most nearer 44px) without moving anything on screen. */
+@media (pointer: coarse) {
+  .masthead__nav a, .pagenav a, .paneltoggle, .strip__dot, .detail__tools .iconbtn { position: relative; }
+  .masthead__nav a::before, .pagenav a::before { content: ""; position: absolute; inset: -12px -8px; }
+  .paneltoggle::before { content: ""; position: absolute; inset: 0 -12px 0 0; }
+  .strip__dot::before { content: ""; position: absolute; inset: -8px; border-radius: 50%; }
+  .bars__label a, .placelinks a, .explain summary, .ptable th a { padding-block: 6px; }
+  .inviewonly, .clear { min-height: 40px; }
+  .inviewonly input[type="checkbox"] { width: 20px; height: 20px; }
+}
+
+/* Wide screens: the stage chips fill each row edge to edge, count at the
+   right, instead of a ragged stack. */
+@media (min-width: 961px), (min-width: 861px) and (min-height: 521px) {
+  .chipwrap { flex: 1 1 auto; }
+  .chipwrap .chip { width: 100%; }
+  .chip__n { margin-left: auto; }
+}
+
+/* An odd last filter (Designations) takes the full row rather than sitting alone. */
+.selects > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* Narrower wide screens: an open project would cover the key card, so the
+   card steps aside until the project closes. */
+@media (min-width: 961px) and (max-width: 1239px), (min-width: 861px) and (max-width: 1239px) and (min-height: 521px) {
+  body[data-detail="open"] .keycard { visibility: hidden; }
+}
+
+/* Phones: the swipeable chip row fades at the edge that has more chips. */
+@media (max-width: 860px), (max-width: 960px) and (max-height: 520px) {
+  .chips.has-more-right { -webkit-mask-image: linear-gradient(to right, black calc(100% - 40px), transparent); mask-image: linear-gradient(to right, black calc(100% - 40px), transparent); }
+  .chips.has-more-left { -webkit-mask-image: linear-gradient(to left, black calc(100% - 40px), transparent); mask-image: linear-gradient(to left, black calc(100% - 40px), transparent); }
+  .chips.has-more-left.has-more-right { -webkit-mask-image: linear-gradient(to right, transparent, black 40px, black calc(100% - 40px), transparent); mask-image: linear-gradient(to right, transparent, black 40px, black calc(100% - 40px), transparent); }
+}
+
+/* Stats tiles: labels sit right under their numbers, even beside a 2-line label. */
+.stat { align-content: start; }
+
+/* Headlines break evenly; running text avoids one-word last lines. */
+h1, h2, h3, .lede, .detail__title { text-wrap: balance; }
+p, li, dd, figcaption { text-wrap: pretty; }
