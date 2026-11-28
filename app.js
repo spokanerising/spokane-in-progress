@@ -682,6 +682,18 @@ function wireChips() {
     el.chips.addEventListener(t, () => clearTimeout(pressTimer))
   );
   el.chips.addEventListener("contextmenu", (e) => { if (e.target.closest(".chip")) e.preventDefault(); });
+  // Phones: fade whichever edge has more chips past it, so the row reads as swipeable.
+  const edges = () => {
+    const c = el.chips, more = c.scrollWidth - c.clientWidth;
+    c.classList.toggle("has-more-left", more > 2 && c.scrollLeft > 2);
+    c.classList.toggle("has-more-right", more > 2 && c.scrollLeft < more - 2);
+  };
+  el.chips.addEventListener("scroll", edges, { passive: true });
+  if (window.ResizeObserver) {
+    const ro = new ResizeObserver(edges);   // the sheet opening, counts changing width
+    ro.observe(el.chips);
+    el.chips.querySelectorAll(".chipwrap").forEach((w) => ro.observe(w));
+  }
 }
 
 // ---- dropdown checklists -----------------------------------------------------
@@ -1857,7 +1869,12 @@ function select(id, flyTo, fromHistory = false) {
   startSiteView(project);   // once the panel is showing, so the view knows its size
   syncDetailInert();
   syncTitle();
-  document.getElementById("detail-close").focus();
+  // Focus moves to Close for keyboard and screen-reader users; after a tap or
+  // a page load, skip the ring so the panel doesn't open with a teal box.
+  const close = document.getElementById("detail-close");
+  close.classList.toggle("no-ring", !lastInputWasKey);
+  close.addEventListener("blur", () => close.classList.remove("no-ring"), { once: true });
+  close.focus();
 
   if (flyTo) flyToProject(project);
   // A link to a section (?p=…#permits) scrolls the project to it.
@@ -2237,6 +2254,11 @@ function setView(view) {
 // with a bare address brings back last time's filters, sort and layers (not an
 // open project) and the map's last view. In Safari a bare address is always
 // the plain map, as a shared or typed link should be.
+// The phone layout: narrow screens, plus phones held sideways (up to a Pro Max, 932px).
+let lastInputWasKey = false;
+addEventListener("keydown", (e) => { if (e.key === "Tab" || e.key === "Enter" || e.key === " ") lastInputWasKey = true; }, true);
+addEventListener("pointerdown", () => { lastInputWasKey = false; }, true);
+const PHONE = "(max-width: 860px), (max-width: 960px) and (max-height: 520px)";
 const IS_APP = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 const Memory = (() => {
   const get = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -2321,7 +2343,7 @@ function wireEdgeBack() {
 // sheets work without dragging too (WCAG 2.5.7). The arrow keys on a focused
 // handle do the same.
 const Sheets = (() => {
-  const mq = window.matchMedia("(max-width: 860px)");
+  const mq = window.matchMedia(PHONE);
   const LIST = ["peek", "half", "full"];
   const DETAIL = ["half", "full"];
   const body = document.body;
@@ -2734,7 +2756,7 @@ function boundsOf(features) {
 
 function fitTo(bounds) {
   if (!map || !bounds) return;
-  const wide = window.matchMedia("(min-width: 861px)").matches;
+  const wide = !window.matchMedia(PHONE).matches;
   map.fitBounds(bounds, { padding: wide ? 48 : 28, maxZoom: 15.5, duration: 600 });
 }
 
@@ -3740,13 +3762,13 @@ function wireMapKeys() {
 function wireSkipLinks() {
   document.getElementById("skip-list").addEventListener("click", (e) => {
     e.preventDefault();
-    if (window.matchMedia("(max-width: 860px)").matches) setView("list");
+    if (window.matchMedia(PHONE).matches) setView("list");
     const first = el.cards.querySelector(".card");
     (first || el.cards).focus();
   });
   document.getElementById("skip-map").addEventListener("click", (e) => {
     e.preventDefault();
-    if (window.matchMedia("(max-width: 860px)").matches) setView("map");
+    if (window.matchMedia(PHONE).matches) setView("map");
     if (map) map.getCanvas().focus();
   });
 }
@@ -3763,6 +3785,13 @@ function startMap() {
   const keyPad = Sheets.phone() ? null : keyCardPadding();
   if (keyPad && keyPad.left) {
     map.setPadding(keyPad);
+    map.fitBounds(CITY_BOUNDS, { padding: 24, duration: 0 });
+  }
+  // Phones: fit the city above the project sheet, not under it (sideways
+  // phones, where the sheet covers almost half the map, issue #70).
+  const sheetPx = Sheets.phone() ? parseFloat(getComputedStyle(document.body).getPropertyValue("--cover")) || 0 : 0;
+  if (sheetPx > 0) {
+    map.setPadding({ top: 0, left: 0, right: 0, bottom: sheetPx });
     map.fitBounds(CITY_BOUNDS, { padding: 24, duration: 0 });
   }
 
