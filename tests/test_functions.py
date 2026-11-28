@@ -13,6 +13,7 @@ const me = await import("./me.mjs");
 const up = await import("./upload.mjs");
 const media = await import("./media.mjs");
 const proj = await import("./project.mjs");
+const rep = await import("./report.mjs");
 let ok = 0;
 const check = (cond, what) => { if (!cond) { console.log("FAIL: " + what); process.exit(1); } ok++; };
 
@@ -209,11 +210,42 @@ r = await add({ name: "Corner Flats Phase 2", lat: 47.66, lng: -117.42 });
 check(r.status === 409 && /already a project file/.test(r.body.error), "existing file not overwritten");
 delete env.EXISTS;
 check((await add({ name: "X", lat: 47.66, lng: -117.42 }, env, token({ email: "x@y.z" }))).status === 401, "only the editor adds");
+// Permit reports (/api/report)
+async function report(query, bytes, tok = token({}), e = env) {
+  const request = new Request(`https://projects.spokanerising.com/api/report?${query}`, {
+    method: "POST", headers: tok ? { "cf-access-jwt-assertion": tok } : {}, body: bytes });
+  const context = { request, env: e, data: {}, next: () => rep.onRequestPost({ request, env: e, data: context.data }) };
+  const res = await mw.onRequest(context);
+  return { status: res.status, body: await res.json() };
+}
+const reportPdf = new TextEncoder().encode("%PDF-1.7\nfake report");
+github = [];
+r = await report("kind=weekly&date=2026-11-30", reportPdf);
+check(r.status === 200 && r.body.path === "permit-reports/daily-activity-report-2026-11-30.pdf", "weekly report saved " + JSON.stringify(r));
+check(github[0].url.endsWith("/contents/permit-reports/daily-activity-report-2026-11-30.pdf") && github[0].init.method === "PUT", "weekly report committed to permit-reports/");
+check(Buffer.from(github[0].body.content, "base64").toString() === "%PDF-1.7\nfake report", "PDF bytes committed unchanged");
+check(/Weekly permit report 2026-11-30/.test(github[0].body.message), "commit message names the report");
+r = await report("kind=monthly&month=2026-11", reportPdf);
+check(r.status === 200 && r.body.path === "permit-reports/monthly/monthly-permit-report-2026-11.pdf", "monthly report saved");
+github = [];
+check((await report("kind=weekly&date=2026-02-30", reportPdf)).status === 400, "impossible date refused");
+check((await report("kind=weekly", reportPdf)).status === 400, "weekly needs a date");
+check((await report("kind=monthly&month=2026-13", reportPdf)).status === 400, "bad month refused");
+check((await report("kind=other&date=2026-11-30", reportPdf)).status === 400, "unknown kind refused");
+check((await report("kind=weekly&date=../../x", reportPdf)).status === 400, "path tricks refused");
+check((await report("kind=weekly&date=2026-11-30", new TextEncoder().encode("hello"))).status === 415, "non-PDF refused");
+check((await report("kind=weekly&date=2026-11-30", new Uint8Array(10 * 1024 * 1024 + 1).fill(37))).status === 413, "over 10 MB refused");
+check((await report("kind=weekly&date=2026-11-30", reportPdf, token({ email: "x@y.z" }))).status === 401, "only the editor uploads reports");
+check(github.length === 0, "nothing committed for refused reports");
+env.EXISTS = 1;
+r = await report("kind=weekly&date=2026-11-23", reportPdf);
+check(r.status === 409 && /already uploaded/.test(r.body.error), "existing report not replaced");
+delete env.EXISTS;
 console.log(`${ok} checks passed`);
 """
 
 d = tempfile.mkdtemp(prefix="funcs-")
-for name in ("_middleware", "edit", "me", "upload", "project"):
+for name in ("_middleware", "edit", "me", "upload", "project", "report"):
     shutil.copy(os.path.join(FUNCS, f"{name}.js"), os.path.join(d, f"{name}.mjs"))
 shutil.copy(os.path.join(FUNCS, "..", "media", "[[path]].js"), os.path.join(d, "media.mjs"))
 open(os.path.join(d, "run.mjs"), "w").write(SCRIPT)

@@ -25,6 +25,29 @@
     <button type="button" class="btn" id="signout">Sign out</button>
   </div>
 
+  <h2 id="reports">Permit reports</h2>
+  <p class="admin__rep-status" id="rep-status">Loading…</p>
+  <form class="admin__rep" id="rep-form" novalidate>
+    <label class="admin__field">The city's PDF
+      <input type="file" id="rep-file" accept="application/pdf,.pdf"></label>
+    <fieldset class="admin__kind">
+      <legend>Which report</legend>
+      <label><input type="radio" name="rep-kind" value="weekly" checked> Weekly</label>
+      <label><input type="radio" name="rep-kind" value="monthly"> Monthly</label>
+    </fieldset>
+    <label class="admin__field" id="rep-date-wrap">Date in the file's name
+      <input type="date" id="rep-date"></label>
+    <label class="admin__field" id="rep-month-wrap" hidden>Month the report covers
+      <select id="rep-month"></select></label>
+    <p><button type="submit" class="btn btn--ink" id="rep-send" disabled>Upload</button></p>
+    <p class="muted" id="rep-msg" role="status"></p>
+  </form>
+  <details class="admin__missing" id="rep-weeks" hidden><summary></summary>
+    <p class="muted">The city dates each file the Sunday or the Monday after the week ends, so one of the two links works.
+      Save the PDF, then upload it above.</p><ul></ul></details>
+  <details class="admin__missing" id="rep-months" hidden><summary></summary>
+    <p class="muted">The city skips some months, so a link may not work.</p><ul></ul></details>
+
   <h2>How editing works</h2>
   <p>Open any project on the map and press the pencil in its top bar. Change what you like and press Save. The site
     updates in a few minutes; until then the pencil shows a blue dot.</p>
@@ -72,6 +95,84 @@
     setFlag(false);
     location.href = "/cdn-cgi/access/logout";
   });
+
+  // Permit reports (report_status.py writes data/report-status.json; /api/report saves the PDF).
+  const AP = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
+  const day = (iso) => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d || 1); };
+  const nice = (iso) => { const d = day(iso); return `${AP[d.getMonth()]} ${d.getDate()}`; };
+  const monthName = (ym) => day(ym).toLocaleDateString("en-US", { month: "long", year: "numeric" });
+  const ago = (iso) => { const t = new Date(); const n = Math.round((new Date(t.getFullYear(), t.getMonth(), t.getDate()) - day(iso)) / 864e5); return n <= 0 ? "today" : n === 1 ? "1 day ago" : `${n} days ago`; };
+  const form = document.getElementById("rep-form");
+  const fileIn = document.getElementById("rep-file"), dateIn = document.getElementById("rep-date");
+  const monthIn = document.getElementById("rep-month"), send = document.getElementById("rep-send");
+  const msg = document.getElementById("rep-msg");
+  const kind = () => form.querySelector("[name=rep-kind]:checked").value;
+  for (let i = 1; i <= 13; i++) {
+    const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - i);
+    const ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    monthIn.insertAdjacentHTML("beforeend", `<option value="${ym}">${esc(monthName(ym))}</option>`);
+  }
+  const showKind = () => {
+    document.getElementById("rep-date-wrap").hidden = kind() !== "weekly";
+    document.getElementById("rep-month-wrap").hidden = kind() !== "monthly";
+  };
+  const ready = () => { send.disabled = !email || !fileIn.files.length || (kind() === "weekly" && !dateIn.value); };
+  form.addEventListener("change", (e) => {
+    if (e.target === fileIn && fileIn.files.length) {
+      const name = fileIn.files[0].name;
+      const w = /daily-activity-report-(\d{4}-\d{2}-\d{2})/i.exec(name);
+      const m = /monthly-permit-report(?:-(\d{4}-\d{2}))?/i.exec(name);
+      if (w) { form.querySelector("[value=weekly]").checked = true; dateIn.value = w[1]; }
+      else if (m) {
+        form.querySelector("[value=monthly]").checked = true;
+        if (m[1] && monthIn.querySelector(`[value="${m[1]}"]`)) monthIn.value = m[1];
+      }
+      msg.textContent = "";
+    }
+    showKind(); ready();
+  });
+  dateIn.addEventListener("input", ready);
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (send.disabled) return;
+    const file = fileIn.files[0];
+    if (file.size > 10 * 1024 * 1024) { msg.textContent = "That PDF is over 10 MB."; return; }
+    const q = kind() === "weekly" ? `kind=weekly&date=${dateIn.value}` : `kind=monthly&month=${monthIn.value}`;
+    send.disabled = true; send.textContent = "Uploading…"; msg.textContent = "";
+    try {
+      const res = await fetch(`/api/report?${q}`, { method: "POST", credentials: "same-origin",
+        headers: { "content-type": "application/pdf" }, body: file });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(body.error || `HTTP ${res.status}`);
+      msg.textContent = `Uploaded ${body.path.split("/").pop()}. The site reads it in a few minutes.`;
+      form.reset(); showKind();
+    } catch (err) {
+      msg.textContent = `Couldn't upload: ${err.message}`;
+    }
+    send.textContent = "Upload"; ready();
+  });
+  try {
+    const rs = await (await fetch("/data/report-status.json", { cache: "no-store" })).json();
+    const w = rs.weekly, mo = rs.monthly;
+    const lines = [
+      w.latest ? `<b>Weekly:</b> week ending ${esc(nice(w.latest.week))} · ${esc(ago(w.latest.to))}` : "<b>Weekly:</b> none yet",
+      mo.latest ? `<b>Monthly:</b> ${esc(monthName(mo.latest))}` : "<b>Monthly:</b> none yet",
+    ];
+    if (w.overdue) lines.push(`<span class="admin__due">The week ending ${esc(nice(w.expected))} is due.</span>`);
+    if (mo.overdue) lines.push(`<span class="admin__due">${esc(monthName(mo.expected))} is due.</span>`);
+    document.getElementById("rep-status").innerHTML = lines.join("<br>");
+    const fill = (id, items, label, row) => {
+      const box = document.getElementById(id);
+      if (!items.length) return;
+      box.hidden = false;
+      box.querySelector("summary").textContent = `${label} (${items.length})`;
+      box.querySelector("ul").innerHTML = items.slice().reverse().map(row).join("");
+    };
+    fill("rep-weeks", w.missing, "Missing weeks since Jan. 2026", (m) => `<li><span>${esc(m.label)}</span>
+      <span>${m.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(" · ")}</span></li>`);
+    fill("rep-months", mo.missing, "Missing months since Jan. 2026", (m) => `<li><span>${esc(m.label)}</span>
+      <a href="${esc(m.url)}" target="_blank" rel="noopener">The city's PDF</a></li>`);
+  } catch { document.getElementById("rep-status").textContent = "The report list appears after the next build."; }
 
   // Housing permits not on the map (data/candidates.json).
   const candsEl = document.getElementById("cands");

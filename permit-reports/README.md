@@ -9,11 +9,17 @@ on the site.
 
 1. Go to <https://my.spokanecity.org/business/resources/>, open **Reports/Studies/Statistics →
    Building Permit Statistics**, and under **Weekly Activity Reports** click the newest date.
-2. Save the PDF (keep the city's file name, like `daily-activity-report-2026-11-23.pdf`).
-3. In this folder on GitHub, click **Add file → Upload files**, drag the PDF in, and click
-   **Commit changes**.
+   Save the PDF.
+2. Open the editor page, <https://projects.spokanerising.com/admin/>, and under **Permit reports**
+   choose the PDF and press **Upload**. The date is read from the city's file name. (Uploading here
+   on GitHub with **Add file → Upload files** still works too; keep the city's file name.)
 
 The **Actions** tab shows the run. It takes about a minute.
+
+**Reminders:** on Tuesdays, if last week's report isn't here, GitHub opens a "Weekly permit report
+due" issue assigned to you, which emails you. It closes itself when the PDF lands. The monthly
+report gets the same on the 21st. The editor page also lists every week missing since January
+2026, with links to the city's files for backfilling.
 
 ## Good to know
 
@@ -22,7 +28,8 @@ The **Actions** tab shows the run. It takes about a minute.
 - Older reports for backfilling stay online at the same address pattern, e.g.
   `https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2025/daily-activity-report-2025-08-31.pdf`.
   GitHub's uploader takes up to 100 files at once.
-- Only the **weekly** report goes here. The monthly DSC permit report has a different layout.
+- Only the **weekly** report goes in this folder. Monthly DSC reports go in `monthly/` (the editor's
+  upload puts each one in the right place).
 
 ## What gets published
 
