@@ -1357,6 +1357,17 @@ body.page {
   white-space: nowrap;
 }
 
+/* Toward the 2046 target (issue #19): this year dark, earlier years light, a dashed pace line. */
+.cols--target { height: 220px; padding-bottom: 28px; gap: 12px; }
+.cols--target .cols__bar { max-width: 72px; }
+.cols--target .cols__col--current .cols__bar { background: var(--chart); }
+.cols--target .cols__n { font-weight: 700; position: relative; z-index: 2; background: var(--paper); padding: 0 4px; }
+.cols__ref {
+  position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none;
+  border-top: 2px dashed var(--ink);
+}
+.legend .legend__line { width: 16px; height: 0; border-radius: 0; background: none; border-top: 2px dashed var(--ink); }
+
 /* Table. */
 .table { width: 100%; border-collapse: collapse; font-size: var(--fs-ui); }
 .table th, .table td { padding: 8px 10px 8px 0; text-align: right; border-bottom: 1px solid var(--rule); }
