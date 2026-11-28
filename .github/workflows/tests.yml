@@ -41,7 +41,7 @@ jobs:
 
       - name: Install the test browser
         run: |
-          pip install --quiet playwright pillow
+          pip install --quiet playwright pillow shapely
           python -m playwright install --with-deps chromium
           sudo apt-get install -y --no-install-recommends poppler-utils   # pdf_thumbs.py
 

@@ -233,6 +233,8 @@
     ["mfte_area", (p) => ({ STIA: "Targeted Investment Area", AHEA: "Affordable Housing Emphasis Area" })[p.mfteArea] || ""],
     ["opportunity_zone_2027", (p) => (p.oz2 === undefined ? "" : p.oz2 ? "yes" : "no")],
     ["qualified_census_tract", (p) => (p.qct === undefined ? "" : p.qct ? "yes" : "no")],
+    ["wildland_urban_interface", (p) => (p.wui === undefined ? "" : p.wui ? (p.wui === "intermix" ? "intermix" : "yes") : "no")],
+    ["wildfire_hazard_dnr_draft", (p) => (Number.isInteger(p.fireHazard) ? ["very low", "low", "moderate", "high", "very high"][p.fireHazard] : "")],
     ["census_tract", (p) => p.tract || ""],
     ["lat", (p) => p.lat],
     ["lng", (p) => p.lng],

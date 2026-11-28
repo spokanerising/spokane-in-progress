@@ -61,6 +61,22 @@ check(by["oz"]["tract"] == "53063002500" and by["in-district"]["tract"] == "5306
 check(by["ahea-only"]["tract"] == "", "outside the tracts file")
 check(set(by["no-point"]) == {"id"}, "no map point, no fields")
 
+# Wildfire (issue #56): the highest hazard rank under the point, and the
+# WUI kind, intermix winning where interface and intermix overlap.
+write("wildfire-hazard.geojson", fc(({"rank": 1, "rating": "Low"}, poly(square(-117.6, 47.5, -117.2, 47.8))),
+                                    ({"rank": 4, "rating": "Very high"}, poly(square(-117.45, 47.65, -117.43, 47.67)))))
+write("wui.geojson", fc(({"kind": "interface"}, poly(square(-117.46, 47.64, -117.40, 47.68))),
+                        ({"kind": "intermix"}, poly(square(-117.45, 47.66, -117.44, 47.67)))))
+fire = [{"id": "high", "lat": 47.668, "lng": -117.448}, {"id": "edge", "lat": 47.655, "lng": -117.41},
+        {"id": "low", "lat": 47.605, "lng": -117.385}, {"id": "none", "lat": 47.9, "lng": -117.0}]
+check(dz.assign(fire, layer_dir=layers) == [], "wildfire layers read")
+fb = {p["id"]: p for p in fire}
+check(fb["high"]["fireHazard"] == 4 and fb["high"]["wui"] == "intermix", "very high, intermix wins")
+check(fb["edge"]["fireHazard"] == 1 and fb["edge"]["wui"] == "interface", "low, interface")
+check(fb["low"]["wui"] == "" and fb["none"]["fireHazard"] is None and fb["none"]["wui"] == "", "outside: no rating, not in the WUI")
+os.remove(os.path.join(layers, "wildfire-hazard.geojson"))
+os.remove(os.path.join(layers, "wui.geojson"))
+
 # Missing files leave fields off; a broken file warns and leaves them off.
 os.remove(os.path.join(layers, "qct.geojson"))
 with open(os.path.join(layers, "oz2.geojson"), "w") as h:

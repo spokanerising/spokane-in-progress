@@ -27,6 +27,8 @@ Files (all GeoJSON, lng/lat, coordinates rounded to 5 decimals, about 1 m):
   qct.geojson                 HUD Qualified Census Tracts                 geoid, year
   holc.geojson                1938 HOLC grades (map only)          grade, label
   transit.geojson             frequent routes (lines) and the 1/4-mile area
+  wildfire-hazard.geojson     DNR wildfire hazard (draft), merged by rating     rank, rating
+  wui.geojson                 DNR's 2019 WA-WUI map: interface, intermix        kind
   meta.json                   source, vintage, credit and fetch date for each,
                               and the Census class breaks
 
@@ -50,7 +52,7 @@ from datetime import date, datetime, timezone
 import site_facts
 
 try:
-    from shapely.geometry import LineString, Point, mapping, shape
+    from shapely.geometry import LineString, Point, Polygon, mapping, shape
     from shapely.ops import transform, unary_union
 except ImportError:  # the pure-Python helpers below still work (and are tested) without it
     shape = None
@@ -75,6 +77,17 @@ OZ2_LIST = "https://www.cdfifund.gov/system/files/2026-11/final_oz2_designations
 QCT = "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/{name}/FeatureServer/0"
 HOLC = "https://dsl.richmond.edu/panorama/redlining/static/citiesData/WASpokane1938/geojson.json"
 HOLC_FALLBACK = "https://services8.arcgis.com/4eSmkZn4Z1xN6dXf/ArcGIS/rest/services/mappinginequality/FeatureServer/0"
+# Washington DNR's SB 6120 wildfire hazard, averaged over its "neighborhood
+# aggregation units" (sections split by major roads). Issue #56.
+DNR_HAZARD = "https://gis.dnr.wa.gov/site3/rest/services/Wildfire/SB6120_Wildfire_Hazard_Risk/MapServer/5"
+DNR_HAZARD_PAGE = "https://dnr.wa.gov/wildfire-resources/wildfire-prevention/wildfire-hazard-and-risk-mapping"
+# DNR still calls the map a draft. When it publishes the final map, set this
+# to False: the legend, credits and Stats drop the word "draft".
+HAZARD_DRAFT = True
+# The wildland-urban interface: DNR's 2019 WA-WUI map, which the state's
+# WUI code uses to say where its rules apply (WAC 51-55-0300). The city's
+# Community Wildfire Protection Plan map isn't published as GIS data.
+DNR_WUI = "https://gis.dnr.wa.gov/site3/rest/services/Public_Wildfire/WADNR_PUBLIC_WD_WUI/MapServer"
 
 # Spokane County, with a margin, lng/lat: every layer must fall inside it.
 # (Tracts that cross the city edge reach well into the county.)
@@ -104,13 +117,15 @@ def fetch(url, params=None, timeout=90, raw=False, tries=3):
             time.sleep(3 * (attempt + 1))
 
 
-def arcgis_features(layer_url, where="1=1", fields="*", page=1000):
-    """Every feature of an ArcGIS layer as GeoJSON features, lng/lat."""
+def arcgis_features(layer_url, where="1=1", fields="*", page=1000, extra=None):
+    """Every feature of an ArcGIS layer as GeoJSON features, lng/lat.
+    extra: more query parameters, e.g. a spatial filter (see envelope())."""
     features, offset = [], 0
     while True:
         payload = fetch(layer_url + "/query", {
             "where": where, "outFields": fields, "returnGeometry": "true", "outSR": "4326",
-            "geometryPrecision": "6", "resultOffset": str(offset), "resultRecordCount": str(page), "f": "geojson"})
+            "geometryPrecision": "6", "resultOffset": str(offset), "resultRecordCount": str(page), "f": "geojson",
+            **(extra or {})})
         if payload.get("error"):
             raise RuntimeError(f"{layer_url}: {payload['error']}")
         batch = payload.get("features") or []
@@ -567,9 +582,181 @@ def transit():
                  "routes": sorted(lines)}
 
 
+# -- wildfire (issue #56) -------------------------------------------------------
+
+HAZARD_LEVELS = ["Very low", "Low", "Moderate", "High", "Very high"]
+
+
+def hazard_rank(text):
+    """DNR's rating ('HIGH', or a label like 'HIGH: < 2% (1 in 50 chance)')
+    -> 0 (very low) to 4 (very high); None for anything else."""
+    t = " ".join(str(text or "").upper().replace("_", " ").split())
+    for rank, word in ((4, "VERY HIGH"), (0, "VERY LOW"), (3, "HIGH"), (2, "MODERATE"), (1, "LOW")):
+        if t.startswith(word):
+            return rank
+    return None
+
+
+def wui_kind(text):
+    """'Wildland Urban Intermix' -> 'intermix'; 'WUI Interface' -> 'interface';
+    'Non-WUI' or blank -> None."""
+    t = str(text or "").lower()
+    if not t.strip() or "non" in t.replace("-", " ").split() or t.startswith("non") or "not " in t:
+        return None
+    if "intermix" in t:
+        return "intermix"
+    if "interface" in t or "wui" in t:
+        return "interface"
+    return None
+
+
+def city_area(margin_m=0):
+    """The city limits (lng/lat), grown by margin_m metres."""
+    city = unary_union([shape(f["geometry"]) for f in arcgis_features(LAYERS["city"], where="NAME='Spokane'",
+                                                                        fields="NAME")])
+    return transform(to_deg, transform(to_m, city).buffer(margin_m)) if margin_m else city
+
+
+def envelope(geom):
+    x0, y0, x1, y1 = geom.bounds
+    return {"geometry": f"{x0:.5f},{y0:.5f},{x1:.5f},{y1:.5f}", "geometryType": "esriGeometryEnvelope",
+            "inSR": "4326", "spatialRel": "esriSpatialRelIntersects"}
+
+
+def wildfire_hazard():
+    """DNR's hazard ratings in and around the city, merged into one shape per
+    rating and clipped to the city plus a mile (projects are all inside; the
+    mile shows the hills and canyons just past the edge)."""
+    area = city_area(MILE)
+    rows = arcgis_features(DNR_HAZARD, fields="HAZARD_RATING,UPDATED_DATE,APPROVEDBYSTATE", extra=envelope(area))
+    groups, updated, approved, unknown = {}, [], 0, Counter()
+    for f in rows:
+        p = f.get("properties") or {}
+        rank = hazard_rank(p.get("HAZARD_RATING"))
+        if rank is None or not f.get("geometry"):
+            unknown[str(p.get("HAZARD_RATING"))] += 1
+            continue
+        groups.setdefault(rank, []).append(transform(to_m, shape(f["geometry"])).buffer(0))  # DNR's rings can self-touch
+        if isinstance(p.get("UPDATED_DATE"), (int, float)):
+            updated.append(p["UPDATED_DATE"])
+        approved += (str(p.get("APPROVEDBYSTATE") or "").upper() == "Y")
+    if len(unknown) > 2 or sum(unknown.values()) > len(rows) / 10:
+        raise RuntimeError(f"unrecognized hazard ratings: {dict(unknown.most_common(5))}")
+    area_m = transform(to_m, area)
+    out = []
+    for rank, parts in sorted(groups.items()):
+        merged = transform(to_deg, unary_union(parts).buffer(0).intersection(area_m))
+        if merged.is_empty:
+            continue
+        merged = simplified(merged, 8)
+        out.append(feature(merged, {"rank": rank, "rating": HAZARD_LEVELS[rank]}))
+    vintage = (datetime.fromtimestamp(max(updated) / 1000, timezone.utc).date().isoformat() if updated else "")
+    return out, {
+        "title": "Wildfire hazard" + (" (draft)" if HAZARD_DRAFT else ""), "draft": HAZARD_DRAFT,
+        "source": ("Draft, " if HAZARD_DRAFT else "") + "Washington State Department of Natural Resources, "
+                  "Wildfire Hazard and Risk Map (SB 6120), hazard by neighborhood aggregation unit",
+        "sourceUrl": DNR_HAZARD, "pageUrl": DNR_HAZARD_PAGE, "vintage": vintage, "units": len(rows),
+        "approvedByState": approved, "levels": HAZARD_LEVELS, "minFeatures": 2}
+
+
+def palette_from_legend(legend):
+    """DNR's legend for the WUI raster -> {(r, g, b): kind} for the interface
+    and intermix classes (urban, wildlands and non-buildable are left out).
+    Each swatch is a small base64 PNG; its most common opaque color is the class's."""
+    import base64
+    from PIL import Image
+    out = {}
+    for layer in legend.get("layers") or []:
+        for item in layer.get("legend") or []:
+            kind = wui_kind(item.get("label"))
+            if not kind or not item.get("imageData"):
+                continue
+            img = Image.open(io.BytesIO(base64.b64decode(item["imageData"]))).convert("RGBA")
+            colors = Counter(px[:3] for px in img.getdata() if px[3] > 200)
+            if colors:
+                out[colors.most_common(1)[0][0]] = kind
+    return out
+
+
+def raster_shapes(img, bounds, palette, tolerance=24):
+    """Traces a classified map image (lng/lat bounds, one pixel = one cell)
+    into {kind: geometry in lng/lat}. A pixel belongs to the class whose
+    color is closest, if within the tolerance (edges can be blended)."""
+    from shapely.geometry import box
+    img = img.convert("RGBA")
+    w, h = img.size
+    x0, y0, x1, y1 = bounds
+    dx, dy = (x1 - x0) / w, (y1 - y0) / h
+    px = img.load()
+    cache, cells = {}, {}
+
+    def kind_of(c):
+        if c not in cache:
+            best = min(palette, key=lambda p: sum(abs(a - b) for a, b in zip(p, c[:3])), default=None)
+            cache[c] = (palette[best] if best is not None and c[3] > 128
+                        and sum(abs(a - b) for a, b in zip(best, c[:3])) <= tolerance else None)
+        return cache[c]
+
+    for row in range(h):
+        top = y1 - row * dy
+        run_kind, start = None, 0
+        for col in range(w + 1):
+            k = kind_of(px[col, row]) if col < w else None
+            if k != run_kind:
+                if run_kind:
+                    cells.setdefault(run_kind, []).append(box(x0 + start * dx, top - dy, x0 + col * dx, top))
+                run_kind, start = k, col
+    return {k: unary_union(parts) for k, parts in cells.items()}
+
+
+def wui():
+    """DNR's 2019 Washington Wildland-Urban Interface map (WA-WUI), the map
+    the state's WUI code uses (WAC 51-55-0300). DNR publishes it only as an
+    image service, so this draws it over the city (plus a mile) at about
+    20 m a pixel and traces the interface and intermix classes into shapes."""
+    from PIL import Image
+    palette = palette_from_legend(fetch(DNR_WUI + "/legend", {"f": "json"}))
+    if sorted(set(palette.values())) != ["interface", "intermix"]:
+        raise RuntimeError(f"expected interface and intermix in DNR's legend, got {palette}")
+    area = city_area(MILE)
+    x0, y0, x1, y1 = area.bounds
+    w = int(math.ceil((x1 - x0) * M_PER_DEG_LNG / 20))
+    h = int(math.ceil((y1 - y0) * M_PER_DEG_LAT / 20))
+    if max(w, h) > 4000:
+        raise RuntimeError(f"image would be {w} x {h}")
+    body = fetch(DNR_WUI + "/export", {
+        "bbox": f"{x0},{y0},{x1},{y1}", "bboxSR": "4326", "imageSR": "4326", "size": f"{w},{h}",
+        "layers": "show:0", "format": "png32", "transparent": "true", "dpi": "96", "f": "image"}, raw=True, timeout=180)
+    if not body.startswith(b"\x89PNG"):
+        raise RuntimeError(f"DNR sent no image: {body[:160]!r}")
+    img = Image.open(io.BytesIO(body))
+    if img.size != (w, h):
+        raise RuntimeError(f"asked for {w} x {h}, got {img.size}")
+    shapes = raster_shapes(img, (x0, y0, x1, y1), palette)
+    area_m = transform(to_m, area)
+    square = {"join_style": 2, "mitre_limit": 2.0}  # square corners: pixel edges stay cheap
+
+    def tidy(geom, min_m2=30000):
+        # Close 40 m gaps and drop 40 m slivers (traced pixel edges), then
+        # drop pieces and holes under 3 hectares.
+        g = geom.buffer(40, **square).buffer(-80, **square).buffer(40, **square)
+        parts = [p for p in getattr(g, "geoms", [g]) if p.geom_type == "Polygon" and p.area >= min_m2]
+        return unary_union([Polygon(p.exterior, [h for h in p.interiors if Polygon(h).area >= min_m2]) for p in parts])
+
+    mix = tidy(transform(to_m, shapes.get("intermix", Polygon())).buffer(0).intersection(area_m))
+    face = tidy(transform(to_m, shapes.get("interface", Polygon())).buffer(0).intersection(area_m).difference(mix))
+    out = [feature(transform(to_deg, g.simplify(25, preserve_topology=True)), {"kind": kind})
+           for kind, g in (("interface", face), ("intermix", mix)) if not g.is_empty]
+    return out, {"title": "Wildland-urban interface",
+                 "source": "Washington State Department of Natural Resources, Washington Wildland-Urban Interface map "
+                           "(WA-WUI, 2019), traced from DNR's image service at about 20 m and smoothed to about 40 m",
+                 "sourceUrl": DNR_WUI, "vintage": "2019", "minFeatures": 1}
+
+
 BUILDERS = {
     "city-limits": city_limits, "historic-districts": historic_districts, "mfte": mfte, "centers": centers,
     "zoning": zoning, "tracts": tracts, "oz2": oz2, "qct": qct, "holc": holc, "transit": transit,
+    "wildfire-hazard": wildfire_hazard, "wui": wui,
 }
 
 
@@ -615,6 +802,7 @@ def city_shares(meta, out_dir=OUT_DIR):
     parts = {
         "historic": ("historic-districts", None), "oz": ("oz2", None), "qct": ("qct", None),
         "stia": ("mfte", lambda p: p.get("area") == "STIA"), "ahea": ("mfte", lambda p: p.get("area") == "AHEA"),
+        "wui": ("wui", None),
     }
     for key, (name, keep) in parts.items():
         try:
@@ -629,7 +817,7 @@ def city_shares(meta, out_dir=OUT_DIR):
 
 def main(names):
     if shape is None:
-        sys.exit("layers.py needs shapely: pip install shapely openpyxl")
+        sys.exit("layers.py needs shapely: pip install shapely openpyxl pillow")
     os.makedirs(OUT_DIR, exist_ok=True)
     try:
         with open(META_PATH, encoding="utf-8") as handle:

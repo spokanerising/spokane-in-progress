@@ -630,6 +630,50 @@ function designationCharts() {
     desigFig.hidden = true;
   }
 
+  // Wildfire (issue #56): the city's wildland-urban interface and DNR's
+  // hazard ratings. Point-in-polygon, so it doesn't lean on the city's
+  // permit data being complete.
+  const fireFig = document.getElementById("chart-wildfire");
+  if (fireFig && projects.some((p) => p.wui !== undefined || p.fireHazard !== undefined)) {
+    const rows = [];
+    const levels = ["Very low", "Low", "Moderate", "High", "Very high"];
+    const inWui = projects.filter((p) => p.wui);
+    if (projects.some((p) => p.wui !== undefined)) {
+      rows.push({ label: "Wildland-urban interface", sub: land("wui"), items: inWui });
+      const kinds = new Set(inWui.map((p) => p.wui));
+      if (kinds.has("interface") && kinds.has("intermix")) {
+        rows.push({ label: "Interface", indent: true, items: inWui.filter((p) => p.wui === "interface") });
+        rows.push({ label: "Intermix", indent: true, items: inWui.filter((p) => p.wui === "intermix") });
+      }
+    }
+    const draft = !(layerMeta && layerMeta["wildfire-hazard"] && layerMeta["wildfire-hazard"].draft === false);
+    if (projects.some((p) => p.fireHazard !== undefined)) {
+      rows.push({ header: true, label: `Wildfire hazard${draft ? " (DNR draft map)" : ""}`, items: projects.filter((p) => Number.isInteger(p.fireHazard)) });
+      // Only the ratings that hold projects; the note says which hold none.
+      [4, 3, 2, 1, 0].filter((r) => projects.some((p) => p.fireHazard === r))
+        .forEach((r) => rows.push({ label: levels[r], indent: true, items: projects.filter((p) => p.fireHazard === r) }));
+    }
+    const empty = [2, 3, 4].filter((r) => projects.some((p) => p.fireHazard !== undefined) && !projects.some((p) => p.fireHazard === r))
+      .map((r) => levels[r].toLowerCase());
+    const none = empty.length === 3 ? " None are in areas DNR rates moderate, high or very high."
+      : empty.length ? ` None are in areas DNR rates ${empty.join(" or ")}.` : "";
+    const wuiLand = layerMeta && layerMeta._cityShare && layerMeta._cityShare.wui;
+    const homes = share(sumUnits(inWui));
+    fireFig.innerHTML = stackedBars({
+      id: "wildfire", slug: "wildfire",
+      title: projects.some((p) => p.wui !== undefined)
+        ? (wuiLand !== undefined
+          ? `The wildland-urban interface covers ${Math.round(100 * wuiLand)}% of the city and holds ${homes}% of the homes on this map`
+          : `${homes}% of the homes on this map are in the wildland-urban interface`)
+        : "Homes on this map by wildfire hazard",
+      rows,
+      note: `A project counts where its map point falls. The wildland-urban interface is where homes meet or mix with wildland vegetation, from Washington DNR’s 2019 map, which the state’s WUI code uses. Hazard is Washington DNR’s rating for each neighborhood-sized area${draft ? ", from its draft map" : ""}; it describes the area, not any one building.${none} Areas: Washington DNR.`,
+    });
+    drawn.push("wildfire");
+  } else if (fireFig) {
+    fireFig.hidden = true;
+  }
+
   const tractFig = document.getElementById("chart-tracts");
   const measures = layerMeta && layerMeta.tracts && layerMeta.tracts.measures;
   const placed = projects.filter((p) => tractFacts[p.tract]);

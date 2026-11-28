@@ -68,6 +68,36 @@ moved = ly.pop2010_on_2020(rel, {"53063000200": 4000, "53063000300": 2500})
 check(abs(moved["53063000201"] - 1200) < 1e-9 and abs(moved["53063000202"] - 2800) < 1e-9, moved)
 check(moved["53063000300"] == 2500 and "53033000100" not in moved, moved)
 
+# Wildfire (issue #56): DNR's ratings, bare or with their labels, and WUI classes.
+check([ly.hazard_rank(x) for x in ["VERY HIGH: > 2% (Greater than 1 in 50 chance)", "HIGH: < 2% (1 in 50 chance)",
+       "MODERATE", "Low", "very_low", "", None, "Out of Range"]] == [4, 3, 2, 1, 0, None, None, None], "hazard ranks")
+check([ly.wui_kind(x) for x in ["Wildland Urban Intermix", "WUI Interface", "Interface", "Non-WUI", "Not WUI", "", None, "Urban"]]
+      == ["intermix", "interface", "interface", None, None, None, None, None], "WUI kinds")
+
+# Tracing DNR's WUI image: legend swatches to classes, pixels to shapes.
+import base64, io as _io
+from PIL import Image
+def swatch(rgb):
+    buf = _io.BytesIO(); im = Image.new("RGBA", (20, 20), (0, 0, 0, 0))
+    for x in range(2, 18):
+        for y in range(2, 18): im.putpixel((x, y), rgb + (255,))
+    im.save(buf, "PNG"); return base64.b64encode(buf.getvalue()).decode()
+legend = {"layers": [{"legend": [{"label": "Wildland Urban Interface", "imageData": swatch((255, 170, 0))},
+                                 {"label": "Wildland Urban Intermix", "imageData": swatch((230, 0, 0))},
+                                 {"label": "Urban", "imageData": swatch((200, 200, 200))},
+                                 {"label": "Wildlands", "imageData": swatch((0, 120, 0))}]}]}
+pal = ly.palette_from_legend(legend)
+check(pal == {(255, 170, 0): "interface", (230, 0, 0): "intermix"}, pal)
+img = Image.new("RGBA", (10, 4), (0, 0, 0, 0))
+for x in range(0, 4):
+    for y in range(4): img.putpixel((x, y), (255, 170, 0, 255))      # left 4 columns interface
+for x in range(6, 10): img.putpixel((x, 0), (228, 3, 2, 255))        # top row, right: intermix, slightly off color
+img.putpixel((5, 2), (0, 120, 0, 255))                               # wildlands: ignored
+traced = ly.raster_shapes(img, (-117.5, 47.6, -117.4, 47.64), pal)
+check(set(traced) == {"interface", "intermix"}, set(traced))
+check(abs(traced["interface"].area - 0.04 * 0.04) < 1e-12, traced["interface"].bounds)
+check(tuple(round(v, 6) for v in traced["intermix"].bounds) == (-117.44, 47.63, -117.4, 47.64), traced["intermix"].bounds)
+
 # Coordinate rounding keeps lng/lat only.
 check(ly.round_coords([[-117.4123456, 47.6543219, 3.0]]) == [[-117.41235, 47.65432]], "rounding")
 check(ly.inside_area([{"geometry": {"coordinates": [[[-117.4, 47.6], [-117.3, 47.7]]]}}]), "inside")
