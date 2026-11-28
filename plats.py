@@ -35,6 +35,8 @@ import os
 import re
 import urllib.parse
 import urllib.request
+
+import net
 from datetime import date, datetime, timedelta, timezone
 
 SERVICE = "https://services.spokanegis.org/arcgis/rest/services/BDS/Accela_WM_Dynamic/MapServer/{layer}/query"
@@ -162,7 +164,7 @@ def interior_point(rings):
 
 def _get(url, params, timeout=60):
     request = urllib.request.Request(url + "?" + urllib.parse.urlencode(params), headers=AGENT)
-    with urllib.request.urlopen(request, timeout=timeout) as response:
+    with net.urlopen(request, timeout=timeout) as response:
         payload = json.loads(response.read().decode("utf-8"))
     if payload.get("error"):
         raise RuntimeError(payload["error"].get("message", "plat layer error"))

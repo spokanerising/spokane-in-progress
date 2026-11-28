@@ -33,6 +33,8 @@ import sys
 import time
 import urllib.error
 import urllib.request
+
+import net
 from datetime import date, datetime, timedelta, timezone
 
 try:
@@ -87,14 +89,14 @@ RANGE_RE = re.compile(r"From:?\s*(\d{1,2}/\d{1,2}/\d{4})\s*To:?\s*(\d{1,2}/\d{1,
 
 def fetch(url, timeout=60):
     request = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(request, timeout=timeout) as response:
+    with net.urlopen(request, timeout=timeout) as response:
         return response.read()
 
 
 def exists(url):
     request = urllib.request.Request(url, headers=HEADERS, method="HEAD")
     try:
-        with urllib.request.urlopen(request, timeout=30) as response:
+        with net.urlopen(request, timeout=30) as response:
             return response.status == 200
     except urllib.error.HTTPError:
         return False
@@ -115,7 +117,7 @@ def diagnose(url):
     for method in ("HEAD", "GET"):
         request = urllib.request.Request(url, headers=HEADERS, method=method)
         try:
-            with urllib.request.urlopen(request, timeout=30) as response:
+            with net.urlopen(request, timeout=30) as response:
                 body = response.read(400) if method == "GET" else b""
                 print(f"  {method} {response.status} {response.headers.get('Content-Type')} "
                       f"{body[:120]!r}")
@@ -228,7 +230,6 @@ def parse_record(words, cols):
     if status_index is None:
         # Some permits have no parcel; fall back to the second line.
         status_index = 1 if len(lines) > 1 else 0
-    status_top = lines[status_index][0]["top"]
 
     # The applicant sits at the bottom: a name left-aligned with the permit
     # number and a mailing address ("..., SPOKANE, WA 99218") beside it. The

@@ -1,6 +1,6 @@
 """Daily pipeline counts (issue #3): one row a day in data/pipeline-history.csv,
 a same-day rebuild replaces that day's row, and old columns are kept."""
-import csv, json, os, sys, tempfile
+import csv, os, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 import pipeline_history as ph

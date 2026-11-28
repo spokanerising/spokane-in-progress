@@ -13,13 +13,17 @@ Run it with:   python3 build.py
 Uses only the Python standard library. Nothing to install.
 """
 
+import copy
 import csv
 import json
 import os
 import re
 import sys
+import traceback
 import urllib.parse
 import urllib.request
+
+import net
 from datetime import datetime, timezone
 
 import city_records as cr
@@ -219,7 +223,7 @@ def lookup_parcel(pin):
         PARCEL_SERVICE + "?" + query,
         headers={"User-Agent": "spokane-in-progress (projects.spokanerising.com)"},
     )
-    with urllib.request.urlopen(request, timeout=30) as response:
+    with net.urlopen(request, timeout=30) as response:
         payload = json.loads(response.read().decode("utf-8"))
 
     if payload.get("error"):
@@ -257,7 +261,7 @@ def lookup_permit_point(permit):
         PERMIT_SERVICE + "?" + query,
         headers={"User-Agent": "spokane-in-progress (projects.spokanerising.com)"},
     )
-    with urllib.request.urlopen(request, timeout=30) as response:
+    with net.urlopen(request, timeout=30) as response:
         payload = json.loads(response.read().decode("utf-8"))
     if payload.get("error"):
         raise RuntimeError(payload["error"].get("message", "permit service error"))
@@ -1291,21 +1295,27 @@ def main():
 
     # Last pass: tidy raw city text (abbreviations, shouting, stray notes in
     # addresses). Sheet-typed names and descriptions are left alone.
-    display_tidy.polish(projects)
+    # Each of the steps from here on runs through soft(): if one crashes, the
+    # build notes say so, its fields keep the last build's values, and the
+    # rest of the build carries on (#79).
+    def soft(step, fn, *args):
+        return soft_step(step, fn, args, projects, previous_by_id, warnings)
+
+    soft("Tidying names and addresses", display_tidy.polish, projects)
     # Building type and the middle-housing flag (see housing_types.py).
-    housing_types.classify_all(projects)
+    soft("Building types", housing_types.classify_all, projects)
     # Official neighborhood council and council district (see boundaries.py).
-    warnings.extend(boundaries.assign(projects))
+    soft("Neighborhoods and council districts", boundaries.assign, projects)
     # Outlines of those areas, drawn on the map when someone filters to one.
-    warnings.extend(boundaries.write_outlines())
+    soft("Neighborhood outlines", boundaries.write_outlines)
     # Lot size and homes per acre, zoning, and distance to frequent transit
     # (see site_facts.py). Each source fails soft.
-    warnings.extend(site_facts.assign(projects, records, cr.kind_of))
+    soft("Lot size, zoning and transit", site_facts.assign, projects, records, cr.kind_of)
     # Historic district, MFTE area, Opportunity Zone, QCT and Census tract,
     # from the monthly map layers in layers/ (see designations.py).
-    warnings.extend(designations.assign(projects))
+    soft("Designated areas", designations.assign, projects)
     # Dated milestones for each project's timeline (see milestones.py).
-    milestones.add_milestones(projects, records, by_parcel, city, stage_history)
+    soft("Timelines", milestones.add_milestones, projects, records, by_parcel, city, stage_history)
 
     projects.sort(key=lambda p: p.get("statusUpdated") or "", reverse=True)
 
@@ -1328,10 +1338,17 @@ def main():
     warnings.extend(left_the_map(previous_by_id, projects, hidden))
 
     # First-page thumbnails for linked design PDFs (see pdf_thumbs.py).
-    warnings.extend(pdf_thumbs.add(projects))
+    soft("PDF thumbnails", pdf_thumbs.add, projects)
 
     # One spelling per developer and architect, for ?who= and /by/ pages (#54).
-    names.add(projects)
+    soft("Developer and architect names", names.add, projects)
+
+    # Last check before anything is saved (#79). If it fails, the build stops
+    # here: nothing is published and the last good data stays on the site.
+    held = publish_check(projects, previous, hidden)
+    if held:
+        print("\nNOT PUBLISHED. " + held, file=sys.stderr)
+        sys.exit(1)
 
     # Written to the project root, not into data/, so that every deployment
     # method serves it. Some upload flows drop subfolders.
@@ -1355,14 +1372,80 @@ def main():
     except Exception as error:  # never let the log stop the build
         warnings.append(f"Could not update data/pipeline-history.csv: {error}")
     # A page per project, neighborhood and district, for link previews.
-    warnings.extend(pages.write_all(projects))
-    write_build_notes(projects, warnings)
+    soft("Project, neighborhood and developer pages", pages.write_all, projects)
+    soft("Build notes", write_build_notes, projects, warnings)
     if warnings:
         print(f"\n{len(warnings)} thing(s) to look at:")
         for warning in warnings:
             print(f"  - {warning}")
     else:
         print("No problems found.")
+
+
+def soft_step(step, fn, args, projects, previous_by_id, warnings):
+    """Runs one side step of the build. If it crashes, every project goes back
+    to how it was before the step, fields the step would have filled carry
+    over from the last build, and a build note says what happened (#79).
+    Hand-editable fields (edits.KINDS) never carry over, so an edit that
+    removed one stays removed. Returns the step's own warnings, if any."""
+    before = copy.deepcopy(projects)
+    try:
+        out = fn(*args)
+    except Exception as error:  # noqa: BLE001 - one step never sinks the build
+        traceback.print_exc()
+        projects[:] = before
+        carried = 0
+        for p in projects:
+            old = previous_by_id.get(p.get("id")) or {}
+            for key, value in old.items():
+                if key not in p and key not in edits.KINDS:
+                    p[key] = value
+                    carried += 1
+        warnings.append(f"{step} failed this build ({type(error).__name__}: {error}). "
+                        f"Kept the last build's values for {carried} field(s). "
+                        "The full error is in the build log on GitHub.")
+        return []
+    if isinstance(out, list):
+        warnings.extend(w for w in out if isinstance(w, str))
+        return out
+    return []
+
+
+# A build that loses more than this share of the last build's projects (not
+# counting ones hidden on purpose) isn't published (Anthony, Nov. 28, 2026).
+MAX_DROP = 0.05
+# Roughly Spokane and its edges; a point outside means a lookup went wrong.
+AREA = dict(min_lat=47.45, max_lat=47.90, min_lng=-117.75, max_lng=-117.05)
+
+
+def publish_check(projects, previous, hidden):
+    """The publish gate (#79). Returns why this build must not be published,
+    or "" if it's fine. PUBLISH_ANYWAY=1 skips the project-count rule (the
+    "Run workflow" button's "accept a drop" box), for a drop that's expected."""
+    problems = []
+    ids = [p.get("id") for p in projects]
+    if len(set(ids)) != len(ids) or not all(isinstance(i, str) and i for i in ids):
+        problems.append("some projects have no id or share one")
+    for p in projects:
+        label = p.get("id") or p.get("name") or "(a project)"
+        if not str(p.get("name") or "").strip():
+            problems.append(f"{label} has no name")
+        if p.get("status") not in STAGE_NAMES:
+            problems.append(f"{label} has stage {p.get('status')!r}, not one of the six")
+        lat, lng = p.get("lat"), p.get("lng")
+        if not (isinstance(lat, (int, float)) and isinstance(lng, (int, float))
+                and AREA["min_lat"] < lat < AREA["max_lat"] and AREA["min_lng"] < lng < AREA["max_lng"]):
+            problems.append(f"{label} has no usable location ({lat}, {lng})")
+    hidden_ids = {h.get("id") for h in hidden}
+    expected = len([p for p in previous if p.get("id") not in hidden_ids])
+    if expected and len(projects) < expected * (1 - MAX_DROP) and os.environ.get("PUBLISH_ANYWAY") != "1":
+        problems.append(f"only {len(projects)} projects, down from {expected} on the last build "
+                        f"(more than {MAX_DROP:.0%} fewer). Usually a city service failed. If the drop is "
+                        "expected, run the refresh by hand with \"Publish even if projects dropped\" ticked")
+    if not problems:
+        return ""
+    more = f" … and {len(problems) - 8} more" if len(problems) > 8 else ""
+    return "The publish check failed: " + "; ".join(problems[:8]) + more + "."
 
 
 def left_the_map(previous_by_id, projects, hidden):
@@ -1448,4 +1531,9 @@ def write_build_notes(projects, warnings):
 
 
 if __name__ == "__main__":
+    # --offline: no outside requests at all, as on a day every city server is
+    # down. The build runs from its saved copies. The tests use it (#79).
+    if "--offline" in sys.argv[1:]:
+        net.OFFLINE = True
+        print("Offline build: no outside requests.")
     main()

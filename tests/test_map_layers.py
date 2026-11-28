@@ -2,7 +2,7 @@
 parts), one shaded layer at a time, any number of outlines, the address bar,
 the map key, the hover card, satellite view, phones, and saved map images
 with a layer legend. Uses the real files in layers/."""
-import io, json, os, sys
+import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import make_site, wire, SITE, SHOTS, REPO
 from playwright.sync_api import sync_playwright

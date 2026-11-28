@@ -22,6 +22,8 @@ import os
 import re
 import urllib.parse
 import urllib.request
+
+import net
 from datetime import date, datetime, timedelta, timezone
 
 SERVICE = (
@@ -226,7 +228,7 @@ def _post(where, offset=0):
         headers={"User-Agent": "spokane-in-progress (projects.spokanerising.com)",
                  "Content-Type": "application/x-www-form-urlencoded"},
     )
-    with urllib.request.urlopen(request, timeout=60) as response:
+    with net.urlopen(request, timeout=60) as response:
         payload = json.loads(response.read().decode("utf-8"))
     if payload.get("error"):
         raise RuntimeError(payload["error"].get("message", "permit layer error"))
@@ -352,7 +354,7 @@ def geocode(address):
         try:
             request = urllib.request.Request(url + "?" + query_, headers={
                 "User-Agent": "spokane-in-progress (projects.spokanerising.com)"})
-            with urllib.request.urlopen(request, timeout=30) as response:
+            with net.urlopen(request, timeout=30) as response:
                 payload = json.loads(response.read().decode("utf-8"))
         except Exception:
             continue

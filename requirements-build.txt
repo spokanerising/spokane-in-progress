@@ -1,0 +1,8 @@
+# What the data refresh installs (.github/workflows/build.yml). Exact
+# versions, so a new release can't break a refresh overnight (#79). To
+# upgrade: change a number here, and let the tests and a refresh on the
+# branch pass before merging. build.py itself needs only the standard library.
+pdfplumber==0.11.10   # permit_reports.py: the weekly report PDFs
+pikepdf==10.16.0      # permit_reports.py: spreadsheets attached to the monthly report
+openpyxl==3.1.5       # permit_reports.py, agendas.py: reading those spreadsheets
+playwright==1.63.0    # cards.py: drawing the share cards (with its own Chromium)

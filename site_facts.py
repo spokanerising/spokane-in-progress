@@ -43,8 +43,10 @@ import os
 import re
 import urllib.parse
 import urllib.request
+
+import net
 import zipfile
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 
 HEADERS = {"User-Agent": "spokane-in-progress (projects.spokanerising.com)"}
 
@@ -75,7 +77,7 @@ def today():
 def get_json(url, params=None, timeout=45):
     full = url + ("?" + urllib.parse.urlencode(params) if params else "")
     request = urllib.request.Request(full, headers=HEADERS)
-    with urllib.request.urlopen(request, timeout=timeout) as response:
+    with net.urlopen(request, timeout=timeout) as response:
         payload = json.loads(response.read().decode("utf-8"))
     if isinstance(payload, dict) and payload.get("error"):
         raise RuntimeError(payload["error"].get("message", "server error"))
@@ -85,7 +87,7 @@ def get_json(url, params=None, timeout=45):
 def post_json(url, params, timeout=60):
     data = urllib.parse.urlencode(params).encode("utf-8")
     request = urllib.request.Request(url, data=data, headers=HEADERS)
-    with urllib.request.urlopen(request, timeout=timeout) as response:
+    with net.urlopen(request, timeout=timeout) as response:
         payload = json.loads(response.read().decode("utf-8"))
     if isinstance(payload, dict) and payload.get("error"):
         raise RuntimeError(payload["error"].get("message", "server error"))
@@ -550,7 +552,7 @@ def frequent_stops(archive, now=None):
 
 def download_gtfs(url=GTFS_URL):
     request = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(request, timeout=120) as response:
+    with net.urlopen(request, timeout=120) as response:
         data = response.read()
     if not data.startswith(b"PK"):
         raise RuntimeError("the schedule download wasn't a zip file")

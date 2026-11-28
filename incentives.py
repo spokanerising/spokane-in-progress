@@ -111,6 +111,8 @@ def county_address(address, get=None):
     import json
     import urllib.parse
     import urllib.request
+
+    import net
     from plats import interior_point
     m = re.match(r"^\s*(\d+)\s+([NSEW])\.?\s+([A-Za-z0-9]+)", first_address(address))
     if not m:
@@ -123,7 +125,7 @@ def county_address(address, get=None):
     else:
         request = urllib.request.Request(PARCELS + "?" + urllib.parse.urlencode(params),
                                          headers={"User-Agent": "spokane-in-progress (projects.spokanerising.com)"})
-        with urllib.request.urlopen(request, timeout=30) as response:
+        with net.urlopen(request, timeout=30) as response:
             payload = json.loads(response.read().decode("utf-8"))
     features = payload.get("features") or []
     sites = {(f.get("attributes") or {}).get("PID_NUM") for f in features}

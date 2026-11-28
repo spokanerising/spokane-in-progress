@@ -18,6 +18,8 @@ at most every 30 days. Notes in data/doc-thumbs.json.
 import hashlib, json, os, shutil, subprocess, tempfile, urllib.request
 from datetime import datetime, timedelta, timezone
 
+import net
+
 CACHE = os.path.join("data", "doc-thumbs.json")
 RECHECK = timedelta(days=30)
 MAX_BYTES = 40 * 1024 * 1024
@@ -39,7 +41,7 @@ def _save(root, cache):
 
 def _fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": "SpokaneInProgress/1.0 (+https://projects.spokanerising.com)"})
-    with urllib.request.urlopen(req, timeout=30) as r:
+    with net.urlopen(req, timeout=30) as r:
         data = r.read(MAX_BYTES + 1)
     if len(data) > MAX_BYTES:
         raise ValueError("larger than 40 MB")
@@ -73,7 +75,6 @@ def add(projects, root=".", now=None, fetch=_fetch):
     for p in projects:
         ok = p.pop("_docThumbOk", False)
         url = p.get("docUrl") or ""
-        folder = os.path.join(root, "p", p["id"])
         old = cache.get(p["id"])
         if not (ok and url):
             continue
