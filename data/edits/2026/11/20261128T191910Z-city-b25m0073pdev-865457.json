@@ -1,0 +1,24 @@
+{
+  "project": "city-b25m0073pdev",
+  "permits": [
+    "B25M0073PDEV",
+    "B26M0020PDEV",
+    "P2606881PDEV"
+  ],
+  "at": "2026-11-28T19:19:10Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "description": "A 9-lot unit lot subdivision of existing 5 platted lots (3 tax parcels), to facilitate 8 townhome units with a remainder lot.",
+    "units": 8,
+    "developer": "Innovia Foundation",
+    "architect": "Storhäug Architecture"
+  },
+  "was": {
+    "description": null,
+    "units": null,
+    "developer": null,
+    "architect": null
+  },
+  "unset": [],
+  "note": ""
+}
