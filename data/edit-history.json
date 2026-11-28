@@ -344,5 +344,25 @@
    "unset": [],
    "note": ""
   }
+ ],
+ "city-b25m0073pdev": [
+  {
+   "at": "2026-11-28T19:19:10Z",
+   "file": "2026/11/20261128T191910Z-city-b25m0073pdev-865457.json",
+   "set": {
+    "description": "A 9-lot unit lot subdivision of existing 5 platted lots (3 tax parcels), to facilitate 8 townhome units with a remainder lot.",
+    "units": 8,
+    "developer": "Innovia Foundation",
+    "architect": "Storhäug Architecture"
+   },
+   "was": {
+    "description": null,
+    "units": null,
+    "developer": null,
+    "architect": null
+   },
+   "unset": [],
+   "note": ""
+  }
  ]
 }

@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-28T19:17:11.377944+00:00",
+  "builtAt": "2026-11-28T19:19:37.158690+00:00",
   "sourceDates": {
     "monthlyTables": "2026-05-31",
     "zoning": "2026-11-27",
@@ -7345,11 +7345,11 @@
       "statusUpdated": "2026-02-24",
       "stageSource": "city permit records: pre-development meeting held",
       "lastVerified": "2026-11-28",
-      "projectType": "Duplex",
-      "units": null,
-      "unitsSource": "",
+      "projectType": "Townhomes",
+      "units": 8,
+      "unitsSource": "edited by hand on 2026-11-28",
       "stories": null,
-      "description": "",
+      "description": "A 9-lot unit lot subdivision of existing 5 platted lots (3 tax parcels), to facilitate 8 townhome units with a remainder lot.",
       "permitNumbers": [
         "B25M0073PDEV",
         "B26M0020PDEV",
@@ -7394,7 +7394,22 @@
         {
           "kind": "text",
           "label": "Building type",
-          "value": "Duplex (middle housing)"
+          "value": "Townhomes (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "8",
+          "kind": "text"
+        },
+        {
+          "label": "Developer",
+          "value": "Innovia Foundation",
+          "kind": "text"
+        },
+        {
+          "label": "Architect",
+          "value": "Storh\u00e4ug Architecture",
+          "kind": "text"
         },
         {
           "label": "Permit application",
@@ -7407,7 +7422,14 @@
           "kind": "text"
         }
       ],
-      "buildingType": "Duplex",
+      "edited": [
+        "architect",
+        "description",
+        "developer",
+        "units"
+      ],
+      "editedAt": "2026-11-28T19:19:10Z",
+      "buildingType": "Townhomes",
       "buildingTypeInferred": true,
       "middleHousing": true,
       "neighborhoodCouncil": "Browne's Addition",
@@ -7416,6 +7438,7 @@
         "25242.1015"
       ],
       "acres": 0.18,
+      "homesPerAcre": 44.4,
       "zone": "RHD-35",
       "zoneBase": "RHD",
       "zoneGroup": "Residential",
