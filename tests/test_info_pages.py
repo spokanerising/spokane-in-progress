@@ -143,7 +143,7 @@ with sync_playwright() as pw:
             m.wait_for_timeout(300)
             check(not m.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth"), f"{f} fits at {w}px")
             nav = ".masthead__nav" if f == "index.html" else ".pagenav"
-            boxes = m.evaluate(f"[...document.querySelectorAll('{nav} a')].map(a => a.getBoundingClientRect()).map(r => [r.left, r.right, r.top])")
+            boxes = m.evaluate(f"[...document.querySelectorAll('{nav} a')].map(a => a.getBoundingClientRect()).filter(r => r.width > 0).map(r => [r.left, r.right, r.top])")
             check(all(0 <= l and r <= w for l, r, _ in boxes), f"{f} nav on screen at {w}px {boxes}")
             if f == "index.html":
                 title = m.evaluate("document.querySelector('.masthead h1').getBoundingClientRect().right")

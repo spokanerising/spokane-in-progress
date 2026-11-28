@@ -386,6 +386,7 @@ const el = {
   tally: document.getElementById("tally"),
   empty: document.getElementById("empty"),
   search: document.getElementById("search"),
+  panel: document.getElementById("panel"),
   detail: document.getElementById("detail"),
   detailBody: document.getElementById("detail-body"),
   countStamp: document.getElementById("count-stamp"),
@@ -1100,8 +1101,45 @@ function drawMoreFilters() {
   if (!button) return;
   const on = PICKERS.filter((pk) => pickerAvailable(pk) && pickerOn(pk)).length;
   const open = document.body.dataset.filters === "open";
-  button.textContent = `${open ? "Fewer" : "More"} filters${on ? ` · ${on} on` : ""}`;
+  const phone = Sheets.phone();
+  button.textContent = phone ? `Filters${on ? ` · ${on} on` : ""}` : `${open ? "Fewer" : "More"} filters${on ? ` · ${on} on` : ""}`;
   button.setAttribute("aria-expanded", String(open));
+  syncFiltersPage();
+}
+
+// Phones (issue #45): the filters open as a page of their own over everything,
+// with a Done button and the live count. Everything behind is inert until it
+// closes, and focus comes back to the Filters button.
+const filtersInerted = [];
+function syncFiltersPage() {
+  const panel = document.getElementById("more-filters-panel");
+  if (!panel) return;
+  const open = Sheets.phone() && document.body.dataset.filters === "open";
+  filtersInerted.splice(0).forEach((n) => n.removeAttribute("inert"));
+  if (!open) {
+    panel.removeAttribute("role");
+    panel.removeAttribute("aria-modal");
+    syncDetailInert();
+    return;
+  }
+  panel.setAttribute("role", "dialog");
+  panel.setAttribute("aria-modal", "true");
+  for (let node = panel; node && node !== document.body; node = node.parentElement) {
+    for (const sib of node.parentElement.children) {
+      if (sib === node || sib.hasAttribute("inert") || sib.matches(KEEP_LIVE)) continue;
+      sib.setAttribute("inert", "");
+      filtersInerted.push(sib);
+    }
+  }
+  const count = document.getElementById("filters-count");
+  if (count) count.innerHTML = el.tally.innerHTML;
+}
+
+function setFiltersOpen(open) {
+  document.body.dataset.filters = open ? "open" : "closed";
+  drawMoreFilters();
+  if (open && Sheets.phone()) document.getElementById("h-filters").focus({ preventScroll: true });
+  if (!open) document.getElementById("more-filters").focus({ preventScroll: true });
 }
 
 const filtersActive = () =>
@@ -1737,10 +1775,12 @@ function select(id, flyTo, fromHistory = false) {
     more.remove();
   });
 
+  const wasHidden = el.detail.hidden;
   el.detail.hidden = false;
   el.detail.dataset.url = Share.projectUrl(project.id);   // printed at the foot
   el.detail.scrollTop = 0;
   document.body.dataset.detail = "open";
+  if (wasHidden) Sheets.detailOpened();
   startSiteView(project);   // once the panel is showing, so the view knows its size
   syncDetailInert();
   syncTitle();
@@ -1809,6 +1849,17 @@ function coversScreen() {
   return r.left <= 1 && r.width >= window.innerWidth - 1;
 }
 function syncDetailInert() {
+  // Phones (issue #45): an open project hides the list sheet under it, and at
+  // full height the map and header too; the tab bar stays live.
+  if (Sheets.phone() && document.body.dataset.filters !== "open") {
+    inerted.splice(0).forEach((n) => n.removeAttribute("inert"));
+    if (el.detail.hidden) return;
+    const hide = [el.panel];
+    if (Sheets.detailAt === "full") hide.push(document.querySelector(".mapwrap"), document.querySelector(".masthead"));
+    hide.forEach((n) => { if (n && !n.hasAttribute("inert")) { n.setAttribute("inert", ""); inerted.push(n); } });
+    return;
+  }
+  if (document.body.dataset.filters === "open" && Sheets.phone()) return;
   const want = coversScreen();
   if (!want) {
     inerted.splice(0).forEach((n) => n.removeAttribute("inert"));
@@ -1854,9 +1905,10 @@ function closeDetailAndReturn() {
 function closeDetail(fromHistory = false) {
   stopSiteView();
   el.detail.hidden = true;
+  document.body.dataset.detail = "closed";
+  Sheets.detailClosed();
   syncDetailInert();
   syncTitle();
-  document.body.dataset.detail = "closed";
   state.selected = null;
   el.cards.querySelectorAll(".card").forEach((c) => c.classList.remove("is-active"));
   markSelected();
@@ -2090,12 +2142,276 @@ function downloadList(anchor) {
   ], { label: "Download" });
 }
 
+// "list" or "map". On phones (issue #45) both are always there: "list" is the
+// list sheet at full height, "map" is anything lower. The address bar keeps
+// ?view=list either way, so old links still open the list.
 function setView(view) {
-  document.querySelectorAll(".viewswitch button").forEach((t) =>
-    t.setAttribute("aria-selected", String(t.dataset.view === view))
-  );
   document.body.dataset.view = view;
+  if (Sheets.phone()) {
+    if (view === "list" && Sheets.at !== "full") Sheets.set("full");
+    if (view === "map" && Sheets.at === "full") Sheets.set("peek");
+  }
+  Sheets.syncTabs();
 }
+
+// ---- phones: the list and project sheets, and the tab bar (issue #45) ------
+//
+// Under 861px the map fills the screen. The project list is a sheet over it
+// with three heights: "peek" (about a sixth of the screen: the handle, the
+// search box and the stage chips), "half" and "full". A project opens in a
+// second sheet above it, at "half" so the map shows where it is, or "full".
+// Either sheet moves by dragging its handle (or, below full height, the sheet
+// itself), and by tapping the handle, which steps through the heights so the
+// sheets work without dragging too (WCAG 2.5.7). The arrow keys on a focused
+// handle do the same.
+const Sheets = (() => {
+  const mq = window.matchMedia("(max-width: 860px)");
+  const LIST = ["peek", "half", "full"];
+  const DETAIL = ["half", "full"];
+  const body = document.body;
+  const out = { at: "peek", detailAt: "half" };
+  let listBefore = null;      // the list's height before a project opened over it
+
+  out.phone = () => mq.matches;
+  const box = () => document.querySelector(".layout").getBoundingClientRect().height;
+  // Heights in pixels for each stop, from the space between the top bar and the tab bar.
+  function heights(kind) {
+    const h = box();
+    // Short screens (landscape phones) keep the map's top half in view.
+    if (kind === "detail") return { half: Math.round(h < 480 ? h * 0.55 : Math.min(h, Math.max(h * 0.55, 260))), full: Math.round(h) };
+    const peek = Math.round(Math.min(h * 0.6, Math.max(window.innerHeight / 6, 132)));
+    return { peek, half: Math.round(Math.max(peek + 40, h * 0.5)), full: Math.round(h) };
+  }
+
+  function label(kind, stop) {
+    if (kind === "detail") return stop === "full" ? "Show the map above the project" : "Show all of the project";
+    return { peek: "Show more of the project list", half: "Show the full project list", full: "Show the map" }[stop];
+  }
+
+  // How much of the map's bottom the sheets cover. MapLibre is told too, so a
+  // project flown to lands in the middle of the map that can be seen.
+  function cover() {
+    if (!out.phone()) {
+      body.style.removeProperty("--cover");
+      if (typeof map !== "undefined" && map) map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 });
+      return;
+    }
+    const open = !el.detail.hidden;
+    const px = open ? heights("detail")[out.detailAt] : heights("list")[out.at];
+    const full = px >= box() - 1;
+    body.style.setProperty("--cover", `${full ? 0 : px}px`);
+    if (typeof map !== "undefined" && map && !full) map.setPadding({ top: 0, left: 0, right: 0, bottom: px });
+  }
+
+  function apply() {
+    if (!out.phone()) return;
+    body.style.setProperty("--sheet-h", `${heights("list")[out.at]}px`);
+    body.style.setProperty("--detail-h", `${heights("detail")[out.detailAt]}px`);
+    body.dataset.sheet = out.at;
+    body.dataset.dsheet = out.detailAt;
+    document.getElementById("sheet-handle").setAttribute("aria-label", label("list", out.at));
+    document.getElementById("detail-handle").setAttribute("aria-label", label("detail", out.detailAt));
+    // Below full height the list doesn't scroll; start it at the top.
+    if (out.at !== "full") el.panel.scrollTop = 0;
+    if (out.detailAt !== "full") el.detail.scrollTop = 0;
+    cover();
+    if (typeof syncDetailInert === "function") syncDetailInert();
+  }
+
+  out.set = (stop) => {
+    out.at = stop;
+    body.dataset.view = stop === "full" ? "list" : "map";
+    apply();
+    out.syncTabs();
+    if (typeof writeUrl === "function") writeUrl();
+  };
+  out.setDetail = (stop) => {
+    if (stop === "closed") return closeDetailAndReturn();
+    out.detailAt = stop;
+    apply();
+  };
+
+  // A project opening: the list tucks away under it, and comes back on close.
+  out.detailOpened = () => {
+    if (!out.phone()) return;
+    if (listBefore === null) listBefore = out.at;
+    out.at = "peek";
+    out.detailAt = "half";
+    const d = el.detail;
+    d.classList.add("is-entering");
+    apply();
+    requestAnimationFrame(() => requestAnimationFrame(() => d.classList.remove("is-entering")));
+  };
+  out.detailClosed = () => {
+    if (!out.phone()) return;
+    if (listBefore !== null) out.at = listBefore;
+    listBefore = null;
+    body.dataset.view = out.at === "full" ? "list" : "map";
+    apply();
+    out.syncTabs();
+  };
+
+  // The Map and List tabs switch the sheet in place rather than reloading.
+  out.syncTabs = () => {
+    const tab = body.dataset.view === "list" ? "list" : "map";
+    document.querySelectorAll('.tabbar__tab[data-tab="map"], .tabbar__tab[data-tab="list"]').forEach((a) => {
+      if (a.dataset.tab === tab) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+  };
+
+  // ---- dragging ----
+  function wire(kind) {
+    const sheet = kind === "detail" ? el.detail : el.panel;
+    const handle = document.getElementById(kind === "detail" ? "detail-handle" : "sheet-handle");
+    const stops = kind === "detail" ? DETAIL : LIST;
+    const current = () => (kind === "detail" ? out.detailAt : out.at);
+    const go = (stop) => (kind === "detail" ? out.setDetail(stop) : out.set(stop));
+    let drag = null;
+    let movedRecently = false;
+
+    const begin = (y) => {
+      drag = { y0: y, h0: sheet.getBoundingClientRect().height, last: y, t: performance.now(), v: 0, moved: false };
+    };
+    const move = (y) => {
+      if (!drag) return;
+      const now = performance.now();
+      drag.v = (y - drag.last) / Math.max(1, now - drag.t);   // px per ms, down is positive
+      drag.last = y; drag.t = now;
+      if (!drag.moved && Math.abs(y - drag.y0) < 6) return;
+      drag.moved = true;
+      sheet.classList.add("is-dragging");
+      const hs = heights(kind);
+      const min = kind === "detail" ? 0 : hs.peek * 0.7;
+      const hgt = Math.max(min, Math.min(hs.full, drag.h0 - (y - drag.y0)));
+      body.style.setProperty(kind === "detail" ? "--detail-h" : "--sheet-h", `${hgt}px`);
+    };
+    const end = () => {
+      if (!drag) return;
+      const was = drag;
+      drag = null;
+      sheet.classList.remove("is-dragging");
+      if (!was.moved) return false;
+      movedRecently = true;
+      setTimeout(() => { movedRecently = false; }, 50);
+      const hs = heights(kind);
+      // Where the sheet would come to rest given how fast it was moving.
+      const h = sheet.getBoundingClientRect().height - was.v * 180;
+      if (kind === "detail" && h < hs.half * 0.6) { go("closed"); return true; }
+      let best = stops[0];
+      stops.forEach((st) => { if (Math.abs(hs[st] - h) < Math.abs(hs[best] - h)) best = st; });
+      go(best);
+      if (best === current()) apply();   // same stop: snap back
+      return true;
+    };
+
+    // The handle: mouse, pen and touch.
+    handle.addEventListener("pointerdown", (e) => {
+      if (!out.phone() || e.button > 0) return;
+      handle.setPointerCapture(e.pointerId);
+      begin(e.clientY);
+    });
+    handle.addEventListener("pointermove", (e) => move(e.clientY));
+    handle.addEventListener("pointerup", end);
+    handle.addEventListener("pointercancel", end);
+    // A tap steps up through the heights; at the top it goes back down.
+    handle.addEventListener("click", () => {
+      if (!out.phone() || movedRecently) return;
+      const i = stops.indexOf(current());
+      go(i < stops.length - 1 ? stops[i + 1] : stops[0]);
+    });
+    handle.addEventListener("keydown", (e) => {
+      if (!out.phone() || (e.key !== "ArrowUp" && e.key !== "ArrowDown")) return;
+      e.preventDefault();
+      const i = stops.indexOf(current()) + (e.key === "ArrowUp" ? 1 : -1);
+      if (i >= 0 && i < stops.length) go(stops[i]);
+      else if (i < 0 && kind === "detail") go("closed");
+    });
+
+    // The sheet itself, by touch: below full height a vertical swipe anywhere
+    // moves it; at full height, pulling down from the top of the list does.
+    // Sideways swipes (the stage chips) and form fields are left alone.
+    let t0 = null;
+    sheet.addEventListener("touchstart", (e) => {
+      if (!out.phone() || e.touches.length !== 1 || handle.contains(e.target)) return;
+      if (e.target.closest("input, select, textarea, .picker__panel, .maplibregl-map, .sitemap, .glosspop")) return;
+      const t = e.touches[0];
+      t0 = { x: t.clientX, y: t.clientY, decided: false, mine: false };
+    }, { passive: true });
+    sheet.addEventListener("touchmove", (e) => {
+      if (!t0) return;
+      const t = e.touches[0];
+      const dx = t.clientX - t0.x, dy = t.clientY - t0.y;
+      if (!t0.decided) {
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        t0.decided = true;
+        const vertical = Math.abs(dy) > Math.abs(dx);
+        const top = current() === stops[stops.length - 1];
+        t0.mine = vertical && (!top || (dy > 0 && sheet.scrollTop <= 0));
+        if (t0.mine) begin(t0.y);
+      }
+      if (!t0.mine) return;
+      e.preventDefault();
+      move(t.clientY);
+    }, { passive: false });
+    const touchEnd = () => { if (t0 && t0.mine) end(); t0 = null; };
+    sheet.addEventListener("touchend", touchEnd);
+    sheet.addEventListener("touchcancel", touchEnd);
+  }
+
+  // The stage chart rides in the list sheet on phones and in the header otherwise.
+  function placeFigure() {
+    const fig = document.querySelector(".figure");
+    if (!fig) return;
+    if (out.phone()) {
+      const chips = document.getElementById("status-chips");
+      if (chips && fig.previousElementSibling !== chips) chips.after(fig);
+    } else {
+      const bar = document.querySelector(".masthead__bar");
+      if (bar && fig.parentElement !== bar) bar.append(fig);
+    }
+  }
+
+  out.refresh = () => { if (out.phone()) apply(); else cover(); };
+  out.start = () => {
+    if (!document.getElementById("sheet-handle")) return;
+    wire("list");
+    wire("detail");
+    // Searching is a list thing: the sheet comes up to meet the keyboard.
+    el.search.addEventListener("focus", () => { if (out.phone() && out.at !== "full") out.set("full"); });
+    document.querySelectorAll('.tabbar__tab[data-tab="map"], .tabbar__tab[data-tab="list"]').forEach((a) => {
+      a.addEventListener("click", (e) => {
+        if (!out.phone() || e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        if (!el.detail.hidden) closeDetail();
+        const want = a.dataset.tab === "list" ? "full" : "peek";
+        if (a.dataset.tab === "map" && out.at !== "full" && el.detail.hidden) out.set(out.at);
+        else out.set(want);
+        if (a.dataset.tab === "list") (el.cards.querySelector(".card") || el.cards).focus({ preventScroll: true });
+      });
+    });
+    placeFigure();
+    const onChange = () => {
+      placeFigure();
+      if (out.phone()) {
+        out.at = body.dataset.view === "list" ? "full" : (out.at === "full" ? "peek" : out.at);
+        apply();
+      } else {
+        delete body.dataset.sheet;
+        delete body.dataset.dsheet;
+        ["--sheet-h", "--detail-h"].forEach((v) => body.style.removeProperty(v));
+        cover();
+        if (typeof syncDetailInert === "function") syncDetailInert();
+      }
+    };
+    mq.addEventListener("change", onChange);
+    let t;
+    window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => out.phone() && apply(), 100); });
+    onChange();
+    out.syncTabs();
+  };
+  return out;
+})();
 
 // --------------------------------------------------------------------------
 
@@ -3405,8 +3721,15 @@ async function start() {
     state.sort = e.target.value;
     render();
   });
-  document.getElementById("share-view").addEventListener("click", (e) => Share.share(e.currentTarget, viewShare()));
-  document.getElementById("download-list").addEventListener("click", (e) => downloadList(e.currentTarget));
+  // Phones: the list's tools come up near the top of the sheet first, so their
+  // menus open downward instead of over the Sort box (issue #45).
+  const roomForMenu = (button) => {
+    if (!Sheets.phone()) return;
+    const top = button.getBoundingClientRect().top - el.panel.getBoundingClientRect().top;
+    if (top > 120) el.panel.scrollTop += top - 90;
+  };
+  document.getElementById("share-view").addEventListener("click", (e) => { roomForMenu(e.currentTarget); Share.share(e.currentTarget, viewShare()); });
+  document.getElementById("download-list").addEventListener("click", (e) => { roomForMenu(e.currentTarget); downloadList(e.currentTarget); });
   window.addEventListener("popstate", () => {
     const id = resolveId(readUrl());
     if (id) select(id, true, true);
@@ -3428,9 +3751,17 @@ async function start() {
   document.getElementById("clear-filters").addEventListener("click", clearFilters);
   wirePanelToggle();
   document.getElementById("more-filters").addEventListener("click", () => {
-    document.body.dataset.filters = document.body.dataset.filters === "open" ? "closed" : "open";
+    const open = document.body.dataset.filters !== "open";
+    if (Sheets.phone()) return setFiltersOpen(open);
+    document.body.dataset.filters = open ? "open" : "closed";
     drawMoreFilters();
   });
+  document.getElementById("more-filters-done").addEventListener("click", () => setFiltersOpen(false));
+  // The count beside Done follows the list's.
+  new MutationObserver(() => {
+    const count = document.getElementById("filters-count");
+    if (count && document.body.dataset.filters === "open") count.innerHTML = el.tally.innerHTML;
+  }).observe(el.tally, { childList: true, characterData: true, subtree: true });
   // Phones: Escape inside the open "More filters" closes it and returns to the
   // button. (An open checklist inside takes the first Escape itself.)
   document.addEventListener("keydown", (e) => {
@@ -3438,6 +3769,7 @@ async function start() {
     const panel = document.getElementById("more-filters-panel");
     if (e.key !== "Escape" || document.body.dataset.filters !== "open" || !toggle.offsetParent) return;
     if (!panel.contains(document.activeElement) && document.activeElement !== toggle) return;
+    if (Sheets.phone()) return setFiltersOpen(false);
     document.body.dataset.filters = "closed";
     drawMoreFilters();
     toggle.focus();
@@ -3454,14 +3786,9 @@ async function start() {
     if (e.key === "Escape" && !el.detail.hidden && !document.querySelector(".menu, dialog[open]")) closeDetailAndReturn();
   });
 
-  document.querySelectorAll(".viewswitch button").forEach((tab) => {
-    tab.addEventListener("click", () => {
-      setView(tab.dataset.view);
-      writeUrl();
-    });
-  });
   document.body.dataset.view = "map";
   document.body.dataset.detail = "closed";
+  Sheets.start();
 
   // MapLibre measures its container once, when the map is constructed, and does
   // not follow it afterwards. Every later change to the map box has to say so:
@@ -3506,6 +3833,7 @@ async function start() {
       throw new Error("The map library did not load. Check your connection or an ad blocker.");
     }
     startMap();
+    Sheets.refresh();   // the map now exists, so it can be told about the sheet
   } catch (error) {
     document.getElementById("map").innerHTML =
       `<p class="maperror">${error.message}</p>`;
