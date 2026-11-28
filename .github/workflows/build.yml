@@ -39,6 +39,12 @@ jobs:
           pip install --quiet pdfplumber pikepdf openpyxl
           python3 permit_reports.py
 
+      # MFTE contracts from agenda and Official Gazette PDFs uploaded to
+      # permit-reports/agendas/ (agendas.py -> data/mfte-from-agendas.csv).
+      - name: Read uploaded agendas for MFTE contracts
+        continue-on-error: true
+        run: python3 agendas.py
+
       # Which reports are in, which are due, which weeks are missing
       # (data/report-status.json, shown on /admin/).
       - name: Check which permit reports are in

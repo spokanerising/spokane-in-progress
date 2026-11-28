@@ -1,0 +1,119 @@
+"""incentives.py and agendas.py (issue #72): MFTE contracts and affordable-
+housing awards matched to projects by address, nearness or name, units filled
+only when blank, new Pre-Application projects only when nothing covers them,
+and the agenda reader on real council wording. No network."""
+import os, sys
+from datetime import date
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, REPO)
+import incentives as inc
+import agendas
+
+ok = 0
+def check(cond, msg):
+    global ok
+    assert cond, msg
+    ok += 1
+
+def mfte(**k):
+    row = {"date": "2026-02-09", "address": "", "units": 0, "exemption": "8", "applicant": "", "project": "",
+           "source_url": "https://example.org/agenda.pdf"}
+    row.update(k)
+    row["units"] = int(row["units"])
+    row["_keys"] = inc.address_keys(row["address"])
+    return row
+
+def award(**k):
+    row = {"date": "2025-08-19", "funder": "City of Spokane", "program": "2025 round", "project": "", "address": "",
+           "total_units": None, "affordable_units": None, "ami": "", "amount": None, "source_url": "https://example.org/a.pdf"}
+    row.update(k)
+    row["_keys"] = inc.address_keys(row["address"])
+    return row
+
+check(inc.address_keys("1777 E Upriver Dr; 1841 E Upriver Dr") == {"1777 E UPRIVER", "1841 E UPRIVER"}, "keys")
+check(inc.address_keys("2415 W Mission Ave & 2419 W Mission Ave") == {"2415 W MISSION", "2419 W MISSION"}, "& keys")
+
+places = {"2430 W Pacific Ave": (47.6500, -117.4500, "2430 W PACIFIC AVE"),
+          "655 N Riverpoint Blvd": (47.6600, -117.4000, "655 N RIVERPOINT BLVD"),
+          "999 E Nowhere": None,
+          "3164 E 10th Ave": (47.6300, -117.3600, "3164 E 10TH AVE")}
+asked = []
+def geocode(address):
+    asked.append(address)
+    return places.get(address)
+def since_for(h, pid, stage, fallback):
+    return fallback
+
+projects = [
+    {"id": "upriver", "name": "Riverview", "address": "1777 E Upriver Dr", "units": None, "lat": 47.68, "lng": -117.37,
+     "fields": [{"label": "Stage", "value": "Applied"}, {"label": "Source", "value": "x"}]},
+    {"id": "riverpoint", "name": "Riverpoint Multifamily", "address": "643 N Riverpoint Blvd", "units": 64,
+     "lat": 47.66005, "lng": -117.40005, "fields": []},
+    {"id": "threshold", "name": "The Threshold", "address": "1727 E Hartson Ave", "units": 43, "lat": 47.64,
+     "lng": -117.38, "fields": []},
+]
+records = {"B1": {"kind": "building", "lat": 47.6300, "lng": -117.36003}}
+rows = [mfte(address="1777 E Upriver Dr; 1841 E Upriver Dr", units=113),
+        mfte(address="655 N Riverpoint Blvd", units=65),          # the permit's address differs: near enough
+        mfte(address="2430 W Pacific Ave", units=8, date="2026-07-22"),
+        mfte(address="999 E Nowhere", units=20),
+        mfte(address="3164 E 10th Ave", units=8, date="2025-06-02"),   # a building permit is there
+        mfte(address="100 W Old St", units=30, date="2019-01-01")]
+awards = [award(project="Threshold Project", address="1727 E Hartson Ave", amount=1599098),
+          award(project="The Threshold", program="HOME", amount=250000, affordable_units=20, ami="≤60% AMI"),
+          award(project="Chalice Place", affordable_units=85)]
+cache = {}
+out, warnings, changed = inc.apply(projects, records, cache, geocode, since_for, {}, date(2026, 11, 28), rows, awards)
+by = {p["id"]: p for p in projects + out}
+
+up = by["upriver"]
+check(up["units"] == 113 and up["mfteContract"]["units"] == 113 and up["unitsSource"] == "city MFTE contract", up)
+check([f["label"] for f in up["fields"]] == ["Stage", "Housing units", "MFTE contract", "Source"], up["fields"])
+check(up["fields"][2]["value"] == "Conditional contract for 113 homes, 8-year exemption; approved Feb. 9, 2026",
+      up["fields"][2])
+check(by["riverpoint"]["units"] == 64 and by["riverpoint"]["mfteContract"], "matched by nearness; hand units kept")
+check([p["id"] for p in out] == ["mfte-2430-w-pacific-ave"], f"one new project {[p['id'] for p in out]}")
+new = out[0]
+check(new["status"] == "Pre-Application" and new["units"] == 8 and new["name"] == "2430 W Pacific Ave Multifamily"
+      and new["lat"] == 47.65, new)
+check(any("couldn't place" in w and "999 E Nowhere" in w for w in warnings), warnings)
+check(not any(p.get("address") == "3164 E 10th Ave" for p in out), "a building permit there: no new project")
+check(not any(p.get("address") == "100 W Old St" for p in out), "an expired contract adds no project")
+check(changed and "address:2430 W PACIFIC AVE" in cache, "locator answers cached")
+
+th = by["threshold"]
+labels = {f["label"]: f["value"] for f in th["fields"]}
+check(labels.get("Income-restricted homes") == "20 (≤60% AMI)", labels)
+check(labels.get("Funding") == "City of Spokane 2025 round $1,599,098 (2025); City of Spokane HOME $250,000 (2025)", labels)
+check(th["incomeRestricted"] == 20 and len(th["sourceUrls"]) == 1, th)
+check(any("Chalice Place" in w and "no address" in w for w in warnings), "an award with no address: noted only")
+
+# Next build: the cache answers, the locator isn't asked again.
+asked.clear()
+inc.apply([dict(p, fields=[]) for p in projects], records, cache, geocode, since_for, {}, date(2026, 11, 28),
+          [mfte(address="2430 W Pacific Ave", units=8, date="2026-07-22")], [])
+check(asked == [], asked)
+
+# The agenda reader on the city's own wording.
+text = """OPR 2026-0671 Conditional Multifamily Tax Exemption Contract with NYG Real Estate Holdings, for the
+property located at 1207 W. Cora, 2011 W. Cora, and 1215 W. Cora to create 12 dwelling units. Following
+construction, the project intends to finalize under the 8-year exemption.
+Conditional Multifamily Tax Exemption contract with Riverview Care Center and Riverview Lutheran
+Retirement Community, for the property located at 1777 and 1841 E Upriver Dr, to create 113 dwelling units.
+Following construction the project intends to finalize under the 8yr exemption.
+Multiple Family Housing Property Tax Exemption Conditional Agreement with Millennium Monroe 2 for the
+property located at 2002 N. Monroe Street, to create 43dwelling units.
+Conditional Multifamily Tax Exemption contract with Riverview Care Center and Riverview Lutheran
+Retirement Community, for the property located at 1777 and 1841 E Upriver Dr, to create 113 dwelling units."""
+found = agendas.read("official-gazette-2026-09-30.pdf", text)
+check([(r["address"], r["units"], r["exemption"]) for r in found] == [
+    ("1207 W Cora; 2011 W Cora; 1215 W Cora", "12", "8"),
+    ("1777 E Upriver Dr; 1841 E Upriver Dr", "113", "8"),
+    ("2002 N Monroe Street", "43", "")], found)
+check(all(r["date"] == "2026-09-30" for r in found), "date from the file name")
+
+# The hand-kept lists in data/ read cleanly.
+check(len(inc.load_mfte()) >= 10 and all(r["units"] >= 2 for r in inc.load_mfte()), "data/mfte-contracts.csv")
+check(len(inc.load_awards()) >= 5, "data/affordable-awards.csv")
+
+print(f"{ok} checks passed")
