@@ -35,6 +35,7 @@ import pages
 import milestones
 import pdf_thumbs
 import pipeline_history
+import plats
 
 # Hand-curated projects, one JSON file each (formerly rows of the Google Sheet).
 PROJECTS_DIR = os.path.join("data", "projects")
@@ -935,6 +936,12 @@ def main():
     warnings.extend(record_warnings)
     annotate(records, city, monthly)
     by_parcel = by_parcel_index(records)
+    # The city's plat map (plats.py): permits inside a townhome or unit-lot
+    # plat group into one project, and a housing plat with no permit yet is
+    # published as Pre-Application below.
+    plat_sites, plat_warnings = plats.fetch()
+    warnings.extend(plat_warnings)
+    plats.tag(records, plat_sites)
     history = cr.load_json(cr.HISTORY_PATH, {})
     monthly_used = set()
     previous = cr.load_json("projects.json", {}).get("projects", [])
@@ -1213,6 +1220,13 @@ def main():
     if extra_cache:
         save_geocache(geocache)
     projects.extend(extra)
+    plats_used, plat_warnings = plats.enrich(projects, plat_sites, records)
+    warnings.extend(plat_warnings)
+    plat_only, plat_warnings = plats.only_projects(plat_sites, plats_used, projects, since_for, history)
+    warnings.extend(plat_warnings)
+    projects.extend(plat_only)
+    if plat_only:
+        print(f"Published {len(plat_only)} project(s) known only from the city's plat map.")
 
     # Your edits from the site (data/edits/), applied after everything above so
     # the daily rebuild can't undo them, and before the steps below so zoning,

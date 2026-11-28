@@ -433,25 +433,28 @@ def street_of(address):
 
 def group_records(records):
     """Group building and pre-development records into projects: by shared
-    parcel, by shared specific name, or (for generic townhouse and duplex
-    permits) by same street and same builder."""
+    parcel, by shared specific name, by shared plat, or (for generic townhouse
+    and duplex permits) by same street and same builder."""
     groups = []
     for r in sorted(records, key=lambda r: (r["opened"], r["id"])):
         stem = name_stem(r["notes"]).lower()
         specific = stem and not GENERIC.match(stem) and len(stem) > 3
         loose = "" if specific else (street_of(r["address"]) + "|" + builder_of(r["notes"])
                                      if builder_of(r["notes"]) else "")
+        plat = r.get("plat") or ""       # inside a townhome or unit-lot plat (plats.py)
         home = None
         for g in groups:
             if (r["parcel"] and r["parcel"] in g["parcels"]) or (specific and stem in g["stems"]) or (
                 loose and loose in g["loose"]
-            ):
+            ) or (plat and plat in g["plats"]):
                 home = g
                 break
         if home is None:
-            home = {"records": [], "parcels": set(), "stems": set(), "loose": set()}
+            home = {"records": [], "parcels": set(), "stems": set(), "loose": set(), "plats": set()}
             groups.append(home)
         home["records"].append(r)
+        if plat:
+            home["plats"].add(plat)
         if r["parcel"]:
             home["parcels"].add(r["parcel"])
         if specific:
