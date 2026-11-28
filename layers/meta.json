@@ -5,9 +5,9 @@
   "oz": 0.1226,
   "qct": 0.1916,
   "stia": 0.4867,
-  "wui": 0.51
+  "wui": 0.5477
  },
- "_updated": "2026-11-28T18:19:02+00:00",
+ "_updated": "2026-11-28T18:21:26+00:00",
  "centers": {
   "bytes": 17880,
   "features": 23,
@@ -240,11 +240,11 @@
   "vintage": "2026-07-01"
  },
  "wui": {
-  "bytes": 796731,
+  "bytes": 138930,
   "features": 2,
   "fetched": "2026-11-28",
   "file": "wui.geojson",
-  "source": "Washington State Department of Natural Resources, Washington Wildland-Urban Interface map (WA-WUI, 2019), traced from DNR's image service at about 20 m",
+  "source": "Washington State Department of Natural Resources, Washington Wildland-Urban Interface map (WA-WUI, 2019), traced from DNR's image service at about 20 m and smoothed to about 40 m",
   "sourceUrl": "https://gis.dnr.wa.gov/site3/rest/services/Public_Wildfire/WADNR_PUBLIC_WD_WUI/MapServer",
   "title": "Wildland-urban interface",
   "vintage": "2019"
