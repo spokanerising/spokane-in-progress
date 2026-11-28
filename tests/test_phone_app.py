@@ -162,6 +162,23 @@ with sync_playwright() as pw:
         check(last <= top + 1, f"{path}: the tab bar covers nothing at the end of the page")
     ctx.close()
 
+    # ---- the installed app: outside links open in Safari's in-app browser
+    ctx = b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+    ctx.add_init_script("Object.defineProperty(navigator, 'standalone', { get: () => true })")
+    pg = ctx.new_page(); wire(pg, site)
+    pg.goto(f"{SITE}/?p={first}"); pg.wait_for_function(READY); pg.wait_for_selector("#detail:not([hidden])")
+    check(pg.evaluate("document.documentElement.classList.contains('is-app')"), "installed app noticed")
+    got = pg.evaluate("""() => {
+      const out = [];
+      document.addEventListener('click', (e) => { const a = e.target.closest('a'); out.push([a.getAttribute('href'), a.target]); e.preventDefault(); });
+      const outside = [...document.querySelectorAll('#detail a[href^="http"]')].find(a => !a.href.startsWith(location.origin) && !a.target);
+      const inside = document.querySelector('.tabbar__tab[data-tab="stats"]');
+      [outside, inside].forEach(a => a && a.click());
+      return out;
+    }""")
+    check(len(got) == 2 and got[0][1] == "_blank" and got[1][1] == "", f"outside links leave the app, its own don't: {got}")
+    ctx.close()
+
     # ---- desktop: none of it
     pg = b.new_page(viewport={"width": 1280, "height": 900}); wire(pg, site)
     pg.goto(f"{SITE}/"); pg.wait_for_function("typeof map !== 'undefined' && map && state.list"); settle(pg)

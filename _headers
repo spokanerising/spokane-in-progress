@@ -29,3 +29,8 @@
   Cache-Control: public, max-age=86400
 /brand/*
   Cache-Control: public, max-age=86400
+
+# The offline copy's script (issue #45). Browsers check it on every visit
+# anyway; this says so for anything in between.
+/sw.js
+  Cache-Control: no-cache

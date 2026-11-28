@@ -33,6 +33,7 @@ TEST_WORKERS=1 python3 tests/run.py   # one at a time
 | `test_editor.py` | The editor in a browser: pencil only when signed in, form values for every project, what Save sends, errors, Hide, Reset, uploads (shrinking, turning upright, PDFs), build notes, History and Undo, adding a project with a map pin, phones, `/admin/`. |
 | `test_brand.py` | `brand/brand.json` is the only place colors are typed; `brand.css` and the manifest are current; logos are shapes, not text; text, map-dot and color-blind contrast; every page loads `brand.css`. |
 | `test_phone_app.py` | Phones (issue #45): the list sheet at peek (about a sixth of the screen), half and full by tapping, arrow keys and real touch drags; the project sheet at half over the map and at full; what goes inert; map padding; the Map and List tabs; the filters page (dialog, focus, Done, live count); the tab bar on Stats, About and Glossary; desktop unchanged. SE, iPhone and Pro Max sizes. |
+| `test_offline.py` | Offline mode (issue #45): `sw.js` against a real local server (it fetches past request interception). Keeps the app; offline, the map, a project link, Stats, About and Glossary open with a note on how old the projects are; online, new data at once; the editor and uploads never kept. Also the manifest, iPhone tags and launch screens. |
 | `test_share_toolkit.py` | `share.js`: share links, copying, downloads, CSV, notices; Copy link and the Stats CSV. |
 
 GitHub runs them on every code push and after every data refresh

@@ -1,9 +1,12 @@
 {
+  "id": "/",
   "name": "Spokane in Progress",
-  "short_name": "Spokane in Progress",
+  "short_name": "Spokane",
   "description": "Tracking Spokane's housing progress.",
   "start_url": "/",
-  "display": "browser",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
   "background_color": "#f9f8f5",
   "theme_color": "#126781",
   "icons": [

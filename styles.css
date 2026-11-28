@@ -2835,3 +2835,22 @@ body { grid-template-rows: auto minmax(0, 1fr); }
   /* The "in view" count sits under the map buttons, not across them. */
   .inview { top: 54px; left: max(10px, env(safe-area-inset-left)); transform: none; font-size: var(--fs-xs); }
 }
+
+/* Offline note (issue #45): over the top of the map, under its buttons. */
+.offline {
+  position: absolute;
+  top: 92px;
+  left: max(10px, env(safe-area-inset-left));
+  z-index: 3;
+  max-width: min(320px, calc(100% - 80px));   /* clear of the zoom buttons */
+  margin: 0;
+  padding: 6px 10px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--ctl-radius);
+  font: 600 var(--fs-sm)/1.35 var(--sans);
+}
+.offline[hidden] { display: none; }
+.offline__reload { margin-left: 4px; padding: 0; background: none; border: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+.offline__reload:focus-visible { outline-color: var(--paper); }
+@media (max-width: 860px) { .offline { font-size: var(--fs-xs); } }

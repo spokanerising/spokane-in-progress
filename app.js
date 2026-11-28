@@ -3680,7 +3680,22 @@ async function loadData() {
       `projects.json returned HTTP ${response.status}. The file is probably missing from the deployment.`
     );
   }
-  return response.json();
+  const payload = await response.json();
+  // The offline copy answered (sw.js): say how old the projects are.
+  if (response.headers.get("X-SIP-Offline")) showOffline(payload.builtAt);
+  return payload;
+}
+
+function showOffline(builtAt) {
+  const note = document.getElementById("offline");
+  if (!note) return;
+  const when = builtAt ? ` as of ${apDate(builtAt)}` : " from your last visit";
+  note.textContent = `You’re offline. Showing projects${when}.`;
+  note.hidden = false;
+  window.addEventListener("online", () => {
+    note.innerHTML = `Back online. <button type="button" class="offline__reload">Get the latest</button>`;
+    note.querySelector("button").addEventListener("click", () => location.reload());
+  }, { once: true });
 }
 
 // The editor (issue #1): loaded only in a browser that signed in at /admin/,

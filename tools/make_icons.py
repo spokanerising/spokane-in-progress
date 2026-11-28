@@ -12,6 +12,10 @@ Writes, in the site root:
   icon-192.png, icon-512.png   the primary logo, for Android home screens
   icon-maskable-512.png        the logo small and centered on teal, inside
                                the circle Android may crop it to
+  splash/*.png           iPhone launch screens (issue #45): teal, with the
+                         primary logo in the middle, one per screen size in
+                         SPLASH; index.html names them (SPLASH_LINKS prints
+                         the tags)
 
 Colors live in the logo files, which come from brand/brand.json via
 tools/trace_logo.py; site.webmanifest's colors come from tools/make_brand.py.
@@ -63,6 +67,61 @@ def rasterize(jobs):
     return out
 
 
+# iPhone screens in portrait: CSS width, height, pixel ratio. A launch screen
+# is only used when its size matches the phone exactly.
+SPLASH = [
+    (375, 667, 2),   # SE (2nd and 3rd gen), 8
+    (414, 736, 3),   # 8 Plus
+    (375, 812, 3),   # X, XS, 11 Pro, 12 mini, 13 mini
+    (414, 896, 2),   # XR, 11
+    (414, 896, 3),   # XS Max, 11 Pro Max
+    (390, 844, 3),   # 12, 13, 14, 16e
+    (428, 926, 3),   # 12 and 13 Pro Max, 14 Plus
+    (393, 852, 3),   # 14 Pro, 15, 15 Pro, 16
+    (430, 932, 3),   # 14 Pro Max, 15 Plus and Pro Max, 16 Plus
+    (402, 874, 3),   # 16 Pro, 17, 17 Pro
+    (440, 956, 3),   # 16 Pro Max, 17 Pro Max
+    (420, 912, 3),   # Air
+]
+
+
+def splash_name(w, h, r):
+    return f"splash/splash-{w * r}x{h * r}.png"
+
+
+def SPLASH_LINKS():
+    return "\n".join(
+        f'<link rel="apple-touch-startup-image" media="screen and (device-width: {w}px) and (device-height: {h}px) '
+        f'and (-webkit-device-pixel-ratio: {r}) and (orientation: portrait)" href="/{splash_name(w, h, r)}">'
+        for w, h, r in SPLASH)
+
+
+def splash_svg(logo, w, h):
+    """The primary logo, a third of the screen wide, centered on teal."""
+    size = round(w * 0.34)
+    x, y = (w - size) / 2, (h - size) / 2 - h * 0.04
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}">'
+            f'<rect width="{w}" height="{h}" fill="{branding.COLORS["brand"]}"/>'
+            f'<g transform="translate({x:.1f} {y:.1f}) scale({size / 1000:.4f})">{inner(logo)}</g></svg>')
+
+
+def write_splash(logo):
+    from playwright.sync_api import sync_playwright
+    os.makedirs(os.path.join(ROOT, "splash"), exist_ok=True)
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        for w, h, r in SPLASH:
+            pg = b.new_page(viewport={"width": w, "height": h}, device_scale_factor=r)
+            svg = splash_svg(logo, w, h).replace("<svg ", f'<svg width="{w}" height="{h}" ', 1)
+            pg.set_content(f'<html><body style="margin:0">{svg}</body></html>')
+            png = pg.screenshot(clip={"x": 0, "y": 0, "width": w, "height": h})
+            im = Image.open(io.BytesIO(png)).convert("RGB")
+            # A flat image squeezes to a few KB as a 32-color palette PNG.
+            im.quantize(colors=32).save(os.path.join(ROOT, splash_name(w, h, r)), optimize=True)
+            pg.close()
+        b.close()
+
+
 def main():
     mark, mark16, logo = read("logo-mark.svg"), read("logo-mark-16.svg"), branding.logo_svg("main")
     # Home-screen icons must be opaque (iPhones fill see-through parts with
@@ -81,7 +140,8 @@ def main():
     for name, data in [("apple-touch-icon.png", p180), ("icon-192.png", p192), ("icon-512.png", p512),
                        ("icon-maskable-512.png", pmask)]:
         open(os.path.join(ROOT, name), "wb").write(data)
-    print("Wrote favicon.svg, favicon.ico, apple-touch-icon.png, icon-192.png, icon-512.png, icon-maskable-512.png")
+    write_splash(logo)
+    print("Wrote favicon.svg, favicon.ico, apple-touch-icon.png, icon-192.png, icon-512.png, icon-maskable-512.png and splash/")
 
 
 if __name__ == "__main__":
