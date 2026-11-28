@@ -2,34 +2,50 @@ name: Tests
 
 # Runs the site's tests in a headless browser:
 #   - on every push of code (any branch), and
-#   - after every data refresh, so a bad day's data is caught too.
+#   - after every data refresh that worked, so a bad day's data is caught too.
 # A failure can't stop Cloudflare from deploying main (it deploys on its
 # own), but it marks the commit with a red X and GitHub emails about it.
+# tools/merge_pr.sh won't merge a pull request until this passes (#79).
 # Screenshots from a failed run are attached to the run as "screenshots".
 
 on:
   push:
-    paths-ignore:
+    paths-ignore:           # data only: the run after the refresh covers it
       - "data/**"
       - "permit-reports/**"
       - "projects.json"
       - "boundaries.geojson"
+      - "sitemap.xml"
+      - "og-card.png"
+      - "p/**"
+      - "n/**"
+      - "d/**"
+      - "by/**"
       - "**.md"
   workflow_run:
     workflows: ["Refresh project data"]
     types: [completed]
   workflow_dispatch:
 
+# Code pushes and data refreshes wait in separate lines, so a refresh's test
+# run never cancels the test run for a code change, or the reverse (#79).
+# Within a line, a newer run replaces an older one on the same branch.
 concurrency:
-  group: tests-${{ github.ref }}
+  group: tests-${{ github.event_name == 'workflow_run' && 'data' || 'code' }}-${{ github.event.workflow_run.head_branch || github.ref }}
   cancel-in-progress: true
 
 jobs:
   test:
+    # After a refresh, only if it worked: a failed refresh changed nothing.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          # After a refresh: the branch it saved to, with its new data.
+          # Otherwise: the commit that was pushed.
+          ref: ${{ github.event.workflow_run.head_branch || '' }}
 
       - uses: actions/setup-python@v5
         with:
@@ -41,7 +57,7 @@ jobs:
 
       - name: Install the test browser
         run: |
-          pip install --quiet playwright pillow shapely
+          pip install --quiet playwright pillow shapely pdfplumber pikepdf openpyxl   # pdfplumber: test_housing_target reads the report tables
           python -m playwright install --with-deps chromium
           sudo apt-get install -y --no-install-recommends poppler-utils   # pdf_thumbs.py
 

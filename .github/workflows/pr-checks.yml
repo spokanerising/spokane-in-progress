@@ -1,0 +1,30 @@
+name: Pull request checks
+
+# Fails a pull request that changes files the data refresh writes
+# (projects.json, the city records, the build notes, the pages in p/, n/, d/
+# and by/). Those are rebuilt on main after every merge, so a PR's copy is
+# built from older data (#79). Fix: tools/drop_generated.sh, commit, push.
+# For the rare PR that must change one by hand, add the label "generated-ok".
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  generated-files:
+    if: ${{ !contains(github.event.pull_request.labels.*.name, 'generated-ok') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0    # the whole history, to see what the refresh writes
+      - name: No generated files in this pull request
+        run: bash tools/check_generated.sh "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}"

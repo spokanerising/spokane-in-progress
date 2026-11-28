@@ -59,7 +59,7 @@ data/edits/     (your edits, applied last) ----+
 | `_headers` | How long browsers may keep each kind of file. |
 | `data/` | Everything the build reads and writes besides `projects.json`: hand-curated projects, edits, caches, history, build notes. |
 | `tests/` | Headless-browser and build tests. See `tests/README.md`. |
-| `tools/` | One-off scripts: the logo and icon drawings, the site card, the old sheet import. |
+| `tools/` | The data refresh and its save step (`refresh.sh`, `save_refresh.sh`), the pull-request checks (`check_generated.sh`, `drop_generated.sh`, `merge_pr.sh`), and one-off scripts: the logo and icon drawings, the site card, the old sheet import. |
 
 ## Check your work locally
 

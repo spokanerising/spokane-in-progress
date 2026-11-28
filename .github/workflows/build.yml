@@ -11,6 +11,9 @@ on:
       - "data/projects/**"
       - "data/edits/**"
       - "layers/**"         # new map layers: re-tag projects (designations.py)
+      - "*.py"              # build code merged: rebuild with it, so pull requests
+      - "brand/**"          # never need to carry regenerated data (#79)
+      - "tools/refresh.sh"
 
 permissions:
   contents: write
@@ -23,41 +26,33 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 30     # a normal run takes 1-3 minutes; GitHub's default limit is 6 hours
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The newest commit on the branch, not the one that started this run.
+          # A run that waited in line behind another would otherwise build on
+          # stale data and collide with the run before it (#79).
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      # Unit counts and job values from the weekly permit report PDFs in
-      # permit-reports/. If this step has a problem, the sheet still gets
-      # published below.
-      - name: Read the weekly permit reports
+      # pdfplumber, pikepdf and openpyxl read the permit report and agenda
+      # PDFs; poppler draws thumbnails of linked design PDFs (pdf_thumbs.py).
+      # If an install fails, the build still publishes without that part.
+      - name: Install the PDF tools
         continue-on-error: true
         run: |
           pip install --quiet pdfplumber pikepdf openpyxl
-          python3 permit_reports.py
+          sudo apt-get install -y --no-install-recommends poppler-utils
 
-      # MFTE contracts from agenda and Official Gazette PDFs uploaded to
-      # permit-reports/agendas/ (agendas.py -> data/mfte-from-agendas.csv).
-      - name: Read uploaded agendas for MFTE contracts
-        continue-on-error: true
-        run: python3 agendas.py
-
-      # Which reports are in, which are due, which weeks are missing
-      # (data/report-status.json, shown on /admin/).
-      - name: Check which permit reports are in
-        continue-on-error: true
-        run: python3 report_status.py
-
-      # Poppler draws thumbnails of linked design PDFs (pdf_thumbs.py).
-      # Without it the PDFs are still linked, just without a picture.
-      - name: Install poppler
-        continue-on-error: true
-        run: sudo apt-get install -y --no-install-recommends poppler-utils
-
-      - run: python3 build.py
+      # The weekly and monthly permit reports, uploaded agendas (MFTE
+      # contracts), which reports are in, then the build. See
+      # tools/refresh.sh. It runs again if saving collides with another commit.
+      - name: Refresh the data
+        run: bash tools/refresh.sh
 
       # Share images: a card per project (only new or changed ones are drawn)
       # and the site-wide card. Drawn in a headless browser with the site's
@@ -81,13 +76,7 @@ jobs:
           python -m playwright install --with-deps chromium
           python3 cards.py
 
+      # If another commit landed meanwhile and git can't stack this one on
+      # top, the refresh runs again from the newest commit (up to 3 tries).
       - name: Save the new data
-        run: |
-          git config user.name "github-actions"
-          git config user.email "github-actions@github.com"
-          git add projects.json data/
-          for f in boundaries.geojson sitemap.xml og-card.png p n d by; do [ -e "$f" ] && git add -A "$f"; done
-          git diff --staged --quiet && exit 0
-          git commit -m "Refresh project data"
-          git pull --rebase origin "$GITHUB_REF_NAME"
-          git push
+        run: bash tools/save_refresh.sh

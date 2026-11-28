@@ -106,7 +106,10 @@ with sync_playwright() as pw:
     pg.goto(SITE + "/stats.html")
     pg.wait_for_selector("#chart-size .chart__tools .iconbtn")
     found = audit(pg, 36, "about page")
-    check(sum(f["name"] == "Download this chart" for f in found) == 13, found)   # 11 + the designated-area and tract charts (#5)
+    # One per drawn chart, counted from the page (#79), and at least the 13
+    # that are always there.
+    drawn = pg.eval_on_selector_all("figure.chart:not([hidden])", "els => els.filter(e => e.children.length).length")
+    check(drawn >= 13 and sum(f["name"] == "Download this chart" for f in found) == drawn, (drawn, found))
     pg.locator("#chart-size .iconbtn").click()
     items = pg.eval_on_selector_all(".menu .menu__item", "els => els.map(e => e.dataset.item)")
     check(items == ["png", "svg", "csv"], items)
