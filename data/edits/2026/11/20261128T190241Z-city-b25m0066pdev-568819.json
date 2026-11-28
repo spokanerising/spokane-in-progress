@@ -1,0 +1,22 @@
+{
+  "project": "city-b25m0066pdev",
+  "permits": [
+    "B25M0066PDEV"
+  ],
+  "at": "2026-11-28T19:02:41Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "units": 6,
+    "stories": 3,
+    "parking": 6,
+    "estCost": 900000
+  },
+  "was": {
+    "units": null,
+    "stories": null,
+    "parking": null,
+    "estCost": null
+  },
+  "unset": [],
+  "note": ""
+}
