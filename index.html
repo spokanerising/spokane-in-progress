@@ -208,6 +208,17 @@
       <button type="button" class="mapbtn iconbtn" id="how-to-read" aria-label="How to read this map" aria-expanded="false" aria-controls="howto"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-help"></use></svg></button>
     </div>
 
+    <!-- Wide screens (861px and up): the headline sentence, the stage bar and the
+         size key in one card over the map, the map's legend (issue #65).
+         app.js (Sheets.placeFigure) moves .figure and #mapkey in here; phones keep
+         them in the list sheet and on the map. -->
+    <section class="keycard" id="keycard" aria-label="Homes by stage and map key" data-open="open">
+      <button type="button" class="keycard__toggle" id="keycard-toggle" aria-expanded="true" aria-controls="keycard-body" aria-label="Hide the key" title="Hide the key">
+        <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1 6.5 6 1.5l5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      </button>
+      <div class="keycard__body" id="keycard-body"></div>
+    </section>
+
     <!-- "How to read this map" (app.js, wireHowTo). The stage list is drawn from STAGES. -->
     <section class="howto" id="howto" hidden aria-labelledby="h-howto" tabindex="-1">
       <div class="howto__bar">
@@ -231,7 +242,8 @@
     </section>
 
     <!-- Size key: circle area is proportional to housing units. Redrawn on
-         zoom so the sample circles match what is on the map. -->
+         zoom so the sample circles match what is on the map. On wide screens
+         app.js moves it into the key card above. -->
     <div class="mapkey" id="mapkey" role="group" aria-label="Map key"></div>
 
     <!-- Shown while choosing a spot for the "Near" filter. -->
