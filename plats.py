@@ -169,18 +169,6 @@ def _get(url, params, timeout=60):
     return payload
 
 
-def _post(url, params, timeout=90):
-    """Like _get, as a form POST: long queries (statistics, big geometry) make
-    the city's server answer a GET with a redirect loop."""
-    request = urllib.request.Request(url, data=urllib.parse.urlencode(params).encode(),
-                                     headers=dict(AGENT, **{"Content-Type": "application/x-www-form-urlencoded"}))
-    with urllib.request.urlopen(request, timeout=timeout) as response:
-        payload = json.loads(response.read().decode("utf-8"))
-    if payload.get("error"):
-        raise RuntimeError(payload["error"].get("message", "condo layer error"))
-    return payload
-
-
 def _iso(ms):
     if not ms:
         return ""
@@ -544,74 +532,3 @@ def only_projects(sites, used, projects, since_for, history, today=None, get=_ge
         save_cache(cache, cache_path)
     return out, warnings
 
-
-# ---------------------------------------------------------------------------
-# Condominiums: layers 43 (Condo, the building footprint) and 42 (Vertical
-# Unit, one parcel per unit). A condo's unit parcels appear once its
-# declaration is recorded, so a project inside one has a recorded unit count.
-# ---------------------------------------------------------------------------
-
-CONDO_PATH = os.path.join("data", "condos.json")
-
-
-def fetch_condos(path=CONDO_PATH, get=_post):
-    """{name: {"units": n, "rings": [...]}} from the city, or the cached copy.
-    Returns (condos, warnings)."""
-    cache = load_json(path, {"condos": {}})
-    try:
-        payload = get(SERVICE.format(layer=43), {
-            "where": "1=1", "outFields": "CONDO_NAME", "returnGeometry": "true", "outSR": "4326",
-            "resultRecordCount": "2000", "f": "json"})
-        counts = get(SERVICE.format(layer=42), {
-            "where": "1=1", "groupByFieldsForStatistics": "CONDO_NAME",
-            "outStatistics": json.dumps([{"statisticType": "count", "onStatisticField": "OBJECTID",
-                                          "outStatisticFieldName": "n"}]), "f": "json"})
-        units = {}
-        for f in counts.get("features") or []:
-            a = f.get("attributes") or {}
-            units[" ".join((a.get("CONDO_NAME") or "").split()).upper()] = _int(a.get("n"))
-        condos = {}
-        for f in payload.get("features") or []:
-            name = " ".join(((f.get("attributes") or {}).get("CONDO_NAME") or "").split())
-            rings = [[[round(x, 6), round(y, 6)] for x, y in ring[:400]]
-                     for ring in ((f.get("geometry") or {}).get("rings") or [])]
-            if name and rings:
-                entry = condos.setdefault(name, {"units": units.get(name.upper(), 0), "rings": []})
-                entry["rings"].extend(rings)
-        if not condos:
-            raise RuntimeError("no condos returned")
-        cache = {"fetchedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "condos": condos}
-        os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
-        with open(path, "w", encoding="utf-8") as handle:
-            json.dump(cache, handle, sort_keys=True, separators=(",", ":"))
-        return condos, []
-    except Exception as error:
-        return cache.get("condos", {}), [f"The city's condominium map didn't answer ({error}). Used the copy from "
-                                         f"{cache.get('fetchedAt') or 'the last good build'}."]
-
-
-def enrich_condos(projects, condos):
-    """A "Condominium" line, and its recorded unit count when units are blank."""
-    for p in projects:
-        lat, lng = p.get("lat"), p.get("lng")
-        if not isinstance(lat, (int, float)) or not isinstance(lng, (int, float)):
-            continue
-        for name, c in condos.items():
-            if not inside(lng, lat, c["rings"]):
-                continue
-            n = c.get("units") or 0
-            nice = title(name) if name.isupper() else name
-            fields = p.setdefault("fields", [])
-            if not any(f.get("label") == "Condominium" for f in fields):
-                at = next((i for i, f in enumerate(fields) if f.get("label") in ("Permit application", "Source")),
-                          len(fields))
-                fields.insert(at, {"label": "Condominium", "kind": "text",
-                                   "value": f"{nice}: {n:,} unit{'s' if n != 1 else ''} recorded" if n else nice})
-            p["condo"] = {"name": nice, "units": n}
-            if p.get("units") is None and n >= 2:
-                p["units"] = n
-                p["unitsSource"] = "city condominium records (units recorded)"
-                if not any(f.get("label") == "Housing units" for f in fields):
-                    at = next((i + 1 for i, f in enumerate(fields) if f.get("label") == "Stage"), 0)
-                    fields.insert(at, {"label": "Housing units", "value": f"{n:,}", "kind": "text"})
-            break
