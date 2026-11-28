@@ -364,5 +364,37 @@
    "unset": [],
    "note": ""
   }
+ ],
+ "city-b2415962bldc": [
+  {
+   "at": "2026-11-28T19:24:32Z",
+   "file": "2026/11/20261128T192432Z-city-b2415962bldc-433ebb.json",
+   "set": {
+    "description": "Four-building apartment project, with up to 30 units, designed by Trek Architecture.",
+    "units": 30,
+    "stories": 3,
+    "parking": 37,
+    "estCost": 8500000,
+    "developer": "Brian Walters",
+    "architect": "Evan Verduin/Trek Architecture",
+    "imageUrl": "https://projects.spokanerising.com/media/city-b2415962bldc/20261128T192358Z-031599e5.jpg",
+    "imageCredit": "Trek Architecture",
+    "imagePermission": "public-record"
+   },
+   "was": {
+    "description": null,
+    "units": null,
+    "stories": null,
+    "parking": null,
+    "estCost": null,
+    "developer": null,
+    "architect": null,
+    "imageUrl": null,
+    "imageCredit": null,
+    "imagePermission": null
+   },
+   "unset": [],
+   "note": "City permitting records and news reports."
+  }
  ]
 }
