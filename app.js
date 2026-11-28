@@ -272,6 +272,10 @@ const FILTERS = {
       if (state.projects.some((p) => !p.mfteArea)) {
         opts.push({ key: "outside", label: "Outside both", short: "Outside MFTE areas", test: (p) => !p.mfteArea });
       }
+      // A conditional MFTE contract approved by the City Council (incentives.py).
+      if (state.projects.some((p) => p.mfteContract)) {
+        opts.push({ key: "contract", label: "Has an MFTE contract", short: "MFTE contract", test: (p) => !!p.mfteContract });
+      }
       return opts;
     },
   },
@@ -294,7 +298,7 @@ const PICKERS = [
   { id: "density", label: "Homes per acre", parts: [{ f: "density" }], all: "Any density" },
   { id: "desig", label: "Designations", all: "Any designation", parts: [
     { f: "desig", head: "Designated areas" },
-    { f: "mfte", head: "MFTE (tax exemption) areas", note: "Where a project could use the Multi-Family Tax Exemption, and for how long; not whether it does." },
+    { f: "mfte", head: "MFTE (tax exemption)", note: "The areas show where a project could use the Multi-Family Tax Exemption, and for how long. “Has an MFTE contract” means the City Council has approved one for it." },
   ] },
 ];
 

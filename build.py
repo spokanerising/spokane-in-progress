@@ -36,6 +36,7 @@ import milestones
 import pdf_thumbs
 import pipeline_history
 import plats
+import incentives
 
 # Hand-curated projects, one JSON file each (formerly rows of the Google Sheet).
 PROJECTS_DIR = os.path.join("data", "projects")
@@ -1239,6 +1240,26 @@ def main():
     projects.extend(plat_only)
     if plat_only:
         print(f"Published {len(plat_only)} project(s) known only from the city's plat map.")
+    # MFTE contracts and affordable-housing awards (incentives.py), from the
+    # hand-kept lists in data/ and any agenda PDFs agendas.py has read.
+    try:
+        def place(address):
+            # The city's locator, then the county parcel with that address.
+            try:
+                return cr.geocode(address) or incentives.county_address(address)
+            except Exception:
+                return None
+        funded, funded_warnings, funded_cache = incentives.apply(projects, records, geocache, place,
+                                                                  since_for, history)
+        warnings.extend(funded_warnings)
+        if funded_cache:
+            save_geocache(geocache)
+        plats.enrich(funded, plat_sites, records)     # a Plat line for a new one inside a plat
+        projects.extend(funded)
+        if funded:
+            print(f"Published {len(funded)} project(s) known only from MFTE contracts or housing awards.")
+    except Exception as error:
+        warnings.append(f"MFTE contracts and awards: skipped today ({type(error).__name__}: {error}).")
 
     # Your edits from the site (data/edits/), applied after everything above so
     # the daily rebuild can't undo them, and before the steps below so zoning,
