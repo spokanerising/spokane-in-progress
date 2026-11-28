@@ -47,7 +47,7 @@ with sync_playwright() as pw:
     pg.wait_for_selector("#chart-quarter .chart__tools")
     # Smooth scrolling lets a click land while the page is still moving.
     pg.add_style_tag(content="html { scroll-behavior: auto !important; }")
-    IDS = ["stage", "top", "size", "type", "middle", "density", "district", "hood", "zone", "transit", "quarter"]
+    IDS = ["stage", "top", "size", "type", "middle", "density", "district", "hood", "zone", "transit", "desig", "tracts", "quarter"]
     check(pg.locator(".chart__tools").count() == len(IDS), f"a download button under each of the {len(IDS)} charts")
     check(pg.locator(".chart__tools .iconbtn[aria-label='Download this chart']").count() == len(IDS), "each is a labelled icon")
     check(pg.locator("#chart-history").is_hidden(), "no pipeline-over-time chart without 30 days of history")
@@ -56,7 +56,8 @@ with sync_playwright() as pw:
     counted = [p for p in P if units(p)]
     expect_rows = {"type": None, "district": len({p["councilDistrict"] for p in P if p.get("councilDistrict") is not None}),
                    "hood": 12, "size": 5, "quarter": None, "stage": None, "top": 10, "middle": 2, "zone": None, "transit": 4,
-                   "density": sum(1 for p in P if (p.get("homesPerAcre") or 0) > 0)}
+                   "density": sum(1 for p in P if (p.get("homesPerAcre") or 0) > 0),
+                   "desig": 6, "tracts": None}   # desig: 3 areas + MFTE header + its 2 areas
     for n, cid in enumerate(IDS):
         if n and n % 3 == 0:
             # Chrome stops answering after a long run of downloads from one

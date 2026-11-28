@@ -580,10 +580,99 @@ function draw() {
     note: "Straight-line distance from each project’s map point to the nearest stop where at least one route runs every 15 minutes or better, 10 a.m. to 2 p.m. on weekdays, from Spokane Transit’s schedules.",
   });
 
+  const layerCharts = designationCharts();
+
   document.getElementById("chart-middle").innerHTML = middleShare();
   document.getElementById("chart-density").innerHTML = densityStrip();
-  ["stage", "top", "size", "type", "middle", "density", "district", "hood", "zone", "transit", "quarter"].forEach(chartTools);
+  ["stage", "top", "size", "type", "middle", "density", "district", "hood", "zone", "transit", ...layerCharts, "quarter"].forEach(chartTools);
   historyLine();
+}
+
+// --------------------------------------------------------------------------
+// Designated areas and tract fifths (map layers, issue #5).
+
+let layerMeta = null;
+const tractFacts = {};   // tract GEOID -> its Census figures (layers/tracts.geojson)
+
+// Returns the ids of the charts it drew.
+function designationCharts() {
+  const drawn = [];
+  const all = sumUnits(projects);
+  const share = (n) => Math.round((100 * n) / Math.max(1, all));
+  const land = (k) => {
+    const v = layerMeta && layerMeta._cityShare && layerMeta._cityShare[k];
+    if (v === undefined || v === null) return "";
+    return `${v < 0.01 ? "under 1" : Math.round(100 * v)}% of the city’s land`;
+  };
+
+  const desigFig = document.getElementById("chart-desig");
+  if (projects.some((p) => p.oz2 !== undefined)) {
+    const oz = projects.filter((p) => p.oz2 === true);
+    const rows = [
+      { label: "Local historic districts", sub: land("historic"), items: projects.filter((p) => p.historicDistrict) },
+      { label: "Opportunity Zones (from 2027)", sub: land("oz"), items: oz },
+      { label: "HUD Qualified Census Tracts", sub: land("qct"), items: projects.filter((p) => p.qct === true) },
+      { header: true, label: "MFTE (tax exemption) areas", items: projects.filter((p) => p.mfteArea) },
+      { label: "Targeted Investment Area", sub: land("stia"), indent: true, items: projects.filter((p) => p.mfteArea === "STIA") },
+      { label: "Affordable Housing Emphasis Area", sub: land("ahea"), indent: true, items: projects.filter((p) => p.mfteArea === "AHEA") },
+    ];
+    const ozLand = layerMeta && layerMeta._cityShare && layerMeta._cityShare.oz;
+    desigFig.innerHTML = stackedBars({
+      id: "desig", slug: "designated-areas",
+      title: ozLand !== undefined
+        ? `Opportunity Zones cover ${Math.round(100 * ozLand)}% of the city and hold ${share(sumUnits(oz))}% of the homes on this map`
+        : `${share(sumUnits(oz))}% of the homes on this map are in Opportunity Zones`,
+      rows,
+      note: "A project can be in more than one area, and counts where its map point falls. Land shares are within the city limits. Designations show where a program applies, not whether a project uses it. Areas: City of Spokane, U.S. Treasury (Opportunity Zones from Jan. 1, 2027) and HUD.",
+    });
+    drawn.push("desig");
+  } else {
+    desigFig.hidden = true;
+  }
+
+  const tractFig = document.getElementById("chart-tracts");
+  const measures = layerMeta && layerMeta.tracts && layerMeta.tracts.measures;
+  const placed = projects.filter((p) => tractFacts[p.tract]);
+  if (measures && placed.length) {
+    const money = (v) => `$${Math.round(v / 1000)}k`;
+    const percent = (v) => `${Math.round(100 * v)}%`;
+    const fifths = (m, names, format) => {
+      const breaks = (measures[m] && measures[m].breaks) || [];
+      if (breaks.length !== 4) return [];
+      const cls = (p) => {
+        const v = tractFacts[p.tract][m];
+        return v === null || v === undefined ? -1 : breaks.filter((b) => v > b).length;
+      };
+      const ranges = [`under ${format(breaks[0])}`, ...[1, 2, 3].map((i) => `${format(breaks[i - 1])} to ${format(breaks[i])}`), `${format(breaks[3])} and up`];
+      const rows = names.map((label, i) => ({ label, sub: ranges[i], indent: true, items: placed.filter((p) => cls(p) === i) }));
+      const none = placed.filter((p) => cls(p) === -1);
+      if (none.length) rows.push({ label: "No estimate for the tract", indent: true, items: none });
+      return rows;
+    };
+    const incomeRows = fifths("medianIncome", ["Lowest-income fifth", "Second fifth", "Middle fifth", "Fourth fifth", "Highest-income fifth"], money);
+    const burdenRows = fifths("rentBurden", ["Least rent-burdened fifth", "Second fifth", "Middle fifth", "Fourth fifth", "Most rent-burdened fifth"], percent);
+    if (incomeRows.length && burdenRows.length) {
+      const lower = sumUnits([...incomeRows[0].items, ...incomeRows[1].items]);
+      const vintage = (layerMeta.tracts.vintage || "ACS").replace("ACS ", "");
+      tractFig.innerHTML = stackedBars({
+        id: "tracts", slug: "by-census-tract-fifth",
+        title: `${Math.round((100 * lower) / Math.max(1, sumUnits(placed)))}% of the homes are in the two lower-income fifths of the city’s census tracts`,
+        rows: [
+          { header: true, label: "Tracts by median household income", items: placed },
+          ...incomeRows,
+          { header: true, label: "Tracts by share of renters paying 30%+ of income on rent", items: placed },
+          ...burdenRows,
+        ],
+        note: `The ${Object.keys(tractFacts).length} tracts that share ground with the city are split into five equal-count groups by American Community Survey ${vintage} 5-year estimates, which have margins of error. A project counts in the tract its map point falls in. Census figures: U.S. Census Bureau.`,
+      });
+      drawn.push("tracts");
+    } else {
+      tractFig.hidden = true;
+    }
+  } else {
+    tractFig.hidden = true;
+  }
+  return drawn;
 }
 
 // --------------------------------------------------------------------------
@@ -913,11 +1002,27 @@ function downloadCsv() {
 
 // --------------------------------------------------------------------------
 
+// The map layers' facts (issue #5), for the designated-area and tract charts:
+// layers/meta.json (land shares, class breaks, vintages) and the tracts'
+// Census figures. Missing files just leave those two charts out.
+async function loadLayerFacts() {
+  try {
+    const [meta, tracts] = await Promise.all(["layers/meta.json", "layers/tracts.geojson"].map((u) =>
+      fetch(u).then((r) => (r.ok ? r.json() : null))));
+    layerMeta = meta;
+    (tracts ? tracts.features : []).forEach((f) => { tractFacts[f.properties.geoid] = f.properties; });
+  } catch (error) {
+    console.warn(error);
+  }
+}
+
 async function start() {
   try {
+    const layersReady = loadLayerFacts();
     const response = await fetch("projects.json", { cache: "no-store" });
     if (!response.ok) throw new Error(`projects.json returned HTTP ${response.status}`);
     const payload = await response.json();
+    await layersReady;
     if (Array.isArray(payload.stages) && payload.stages.length) STAGES = payload.stages;
     projects = payload.projects || [];
     builtAt = payload.builtAt ? new Date(payload.builtAt) : new Date();

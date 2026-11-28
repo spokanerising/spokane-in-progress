@@ -50,7 +50,7 @@ with sync_playwright() as pw:
     # Tooltip on hover (after a pause) and gone on leaving.
     pg.hover("#share-view")
     check(not pg.locator(".tip-label.is-on").count(), "no tooltip straight away on hover")
-    pg.wait_for_selector(".tip-label.is-on", timeout=2000)
+    pg.wait_for_selector(".tip-label.is-on", timeout=5000)   # 2s was tight when the suite runs two files at once
     check(pg.locator(".tip-label").inner_text() == "Share this view", "hover tooltip text")
     tip = pg.locator(".tip-label").bounding_box(); btn = pg.locator("#share-view").bounding_box()
     # Under the button, or above it when the button is too near the bottom of the window.
@@ -101,7 +101,7 @@ with sync_playwright() as pw:
     pg.goto(SITE + "/stats.html")
     pg.wait_for_selector("#chart-size .chart__tools .iconbtn")
     found = audit(pg, 36, "about page")
-    check(sum(f["name"] == "Download this chart" for f in found) == 11, found)
+    check(sum(f["name"] == "Download this chart" for f in found) == 13, found)   # 11 + the designated-area and tract charts (#5)
     pg.locator("#chart-size .iconbtn").click()
     items = pg.eval_on_selector_all(".menu .menu__item", "els => els.map(e => e.dataset.item)")
     check(items == ["png", "svg", "csv"], items)

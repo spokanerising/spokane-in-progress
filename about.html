@@ -83,6 +83,7 @@
       <li id="limit-dates"><strong>Dates only go back about three years.</strong> The city’s public permit map keeps roughly three years of records, so no project here shows a filing before December 2023. The date a project reached its current stage is when this site first saw it there; dates from before November 2026 are estimates.</li>
       <li><strong>Building types are inferred.</strong> They come from permit wording and unit counts, so a few will be wrong.</li>
       <li><strong>Finished housing is undercounted.</strong> Projects that were already complete when the map first found them are generally left off, so “Complete” is not a count of homes built.</li>
+      <li id="limit-layers"><strong>Map layers are context, not project data.</strong> Census tract figures are estimates from a survey sample, five years pooled, with margins that can be wide for one tract; the map hatches the least reliable. Tracts follow the Census Bureau’s lines, not neighborhoods, and some reach past the city limits. The 1938 grades describe how federal appraisers rated neighborhoods then, not the places today. Designations show where a program applies, not whether a project uses it.</li>
       <li><strong>Pre-application isn’t a promise.</strong> A pre-development conference is a meeting about an idea. Homes at that stage are reported separately as “proposed.”</li>
     </ul>
 
@@ -127,6 +128,16 @@
       <li>City of Spokane zoning map (Spokane GIS), for each project’s zone<span class="sources__when" id="asof-zoning"></span>.</li>
       <li>Spokane Transit’s published schedules (<a href="https://www.spokanetransit.com/gtfs" target="_blank" rel="noopener">GTFS</a>), for the distance to frequent transit. A stop counts as frequent when at least one route runs every 15 minutes or better in one direction between 10 a.m. and 2 p.m. on a weekday<span class="sources__when" id="asof-transit"></span>.</li>
       <li>Spokane County Assessor parcel records, for site size (homes per acre) and linked from each project (<a href="https://cp.spokanecounty.org/scout/propertyinformation/" target="_blank" rel="noopener">SCOUT</a>).</li>
+      <li>Map layers, refreshed monthly and stored with the site (none are fetched live):
+        <ul>
+          <li>U.S. Census Bureau: American Community Survey 5-year estimates and the 2010 and 2020 Census, by tract, through the Census API; tract shapes from TIGERweb<span class="sources__when" id="asof-tracts"></span>.</li>
+          <li>City of Spokane GIS: local historic districts (Spokane Register of Historic Places), MFTE target areas, Comprehensive Plan centers and corridors, zoning and city limits.</li>
+          <li>U.S. Treasury and CDFI Fund: Opportunity Zone 2.0 designations (Nov. 2026), in effect from Jan. 1, 2027.</li>
+          <li>U.S. Department of Housing and Urban Development: Qualified Census Tracts<span class="sources__when" id="asof-qct"></span>.</li>
+          <li>Mapping Inequality, Digital Scholarship Lab, University of Richmond: the 1938 Home Owners’ Loan Corporation map of Spokane (<a href="https://dsl.richmond.edu/panorama/redlining/" target="_blank" rel="noopener">CC BY-NC</a>).</li>
+          <li>Spokane Transit’s schedules (above), for frequent routes and the ¼-mile area around their stops.</li>
+        </ul>
+        Projects are tagged with the historic district, MFTE area, Opportunity Zone, Qualified Census Tract and Census tract their map point falls in.</li>
       <li>Base map: OpenFreeMap and OpenStreetMap contributors. Satellite imagery: Esri, Maxar, Earthstar Geographics.</li>
     </ul>
   </section>
@@ -137,6 +148,8 @@
     <!-- To add a note: copy one <dt>/<dd> pair to the top of the list, change
          the date and write a line or two. -->
     <dl class="deflist notes" id="notes">
+      <dt>Nov. 28, 2026</dt>
+      <dd>The map gained optional layers (Census figures, zoning, the 1938 redlining map, historic districts, MFTE areas, Opportunity Zones, Qualified Census Tracts, centers and corridors, frequent transit) and a Designations filter. Projects now note the designated areas they sit in. No project counts changed.</dd>
       <dt>Nov. 27, 2026</dt>
       <dd>Condominiums, unit lot subdivisions, multi-home developments and assisted living in the city’s records now join the map automatically, like other new housing. A few pre-application projects appeared that day.</dd>
       <dt>Nov. 27, 2026</dt>

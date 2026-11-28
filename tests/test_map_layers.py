@@ -163,6 +163,64 @@ with sync_playwright() as pw:
     bad = [c for c in console if "hatch" in c or "lyr-" in c or "layer" in c.lower()]
     check(not bad, bad)
 
+    # The Designations dropdown: designated areas (OR) and MFTE areas, from the build's tags.
+    P = data["projects"]
+    flt = "typeof map !== 'undefined' && map && map.loaded() && map.getSource('projects') && state.list"
+    if any("oz2" in p for p in P):
+        pg.goto(SITE + "/?desig=historic"); pg.wait_for_function(flt)
+        check(pg.evaluate("state.list.length") == sum(1 for p in P if p.get("historicDistrict")), "historic district filter")
+        pg.goto(SITE + "/?desig=oz,qct"); pg.wait_for_function(flt)
+        check(pg.evaluate("state.list.length") == sum(1 for p in P if p.get("oz2") or p.get("qct")), "OZ or QCT")
+        check("Opportunity Zone" in pg.evaluate("filtersInWords()"), pg.evaluate("filtersInWords()"))
+        pg.goto(SITE + "/?desig=unlisted"); pg.wait_for_function(flt)
+        check(pg.evaluate("state.list.length") == sum(1 for p in P if not (p.get("historicDistrict") or p.get("oz2") or p.get("qct"))), "none of these")
+        pg.goto(SITE + "/?mfte=stia"); pg.wait_for_function(flt)
+        check(pg.evaluate("state.list.length") == sum(1 for p in P if p.get("mfteArea") == "STIA"), "MFTE Targeted Investment Area")
+        check("mfte=stia" in pg.url, pg.url)
+        pg.locator("#more-filters").click() if pg.locator("#more-filters").is_visible() else None
+        pg.locator('.picker[data-picker="desig"] summary').click()
+        pg.wait_for_selector('.picker[data-picker="desig"][open] .picker__item')
+        heads = pg.locator('.picker[data-picker="desig"] .picker__item--head').all_inner_texts()
+        check(heads == ["Designated areas", "MFTE (tax exemption) areas"], heads)
+        check("not whether it does" in pg.locator('.picker[data-picker="desig"] .picker__panel').inner_text(), "MFTE note")
+        pg.screenshot(path=f"{SHOTS}/layers-desig-filter.png")
+        pg.keyboard.press("Escape")
+
+    # Project details: designated areas, only where they apply.
+    hd = next((p for p in P if p.get("historicDistrict")), None)
+    if hd:
+        pg.goto(SITE + f"/?p={hd['id']}"); pg.wait_for_function(flt)
+        pg.wait_for_selector(".detail dt")
+        dts = [t.strip() for t in pg.locator(".detail dt").all_text_contents()]
+        check("Historic district" in dts and "MFTE area" in dts and "Census tract" in dts, dts)
+        text = pg.locator(".detail").inner_text()
+        check(f"{hd['historicDistrict']} Local Historic District" in text and "design review" in text, "historic line")
+        check(("Opportunity Zone" in dts) == bool(hd.get("oz2")) and ("Qualified Census Tract" in dts) == bool(hd.get("qct")), "OZ/QCT lines only when true")
+    plain = next((p for p in P if p.get("tract") and not p.get("historicDistrict") and not p.get("oz2") and not p.get("qct")), None)
+    if plain:
+        pg.goto(SITE + f"/?p={plain['id']}"); pg.wait_for_function(flt); pg.wait_for_selector(".detail dt")
+        dts = [t.strip() for t in pg.locator(".detail dt").all_text_contents()]
+        check("Historic district" not in dts and "Opportunity Zone" not in dts and "Qualified Census Tract" not in dts, f"empty designations don't render {dts}")
+    check(pg.evaluate("tractName('53063002502')") == "Tract 25.02" and pg.evaluate("tractName('53063003500')") == "Tract 35", "tract names")
+
+    # Stats: the two charts from the layer files, with their downloads.
+    pg.goto(SITE + "/stats.html"); pg.wait_for_selector("#chart-tracts .bars__row")
+    t = pg.locator("#chart-desig .chart__title").inner_text()
+    check(t.startswith("Opportunity Zones cover ") and "% of the city and hold " in t, t)
+    check(pg.locator("#chart-desig .bars__row").count() == 5 and "% of the city’s land" in pg.locator("#chart-desig").inner_text(), "designation rows with land shares")
+    check(pg.locator("#chart-tracts .bars__row").count() >= 10 and "lower-income fifths" in pg.locator("#chart-tracts .chart__title").inner_text(), "tract fifths")
+    labels = pg.evaluate("CHARTS.tracts.rows.map(r => r.label).join('|')")
+    check("Lowest-income fifth" in labels and "Most rent-burdened fifth" in labels, "tract chart data download")
+    # Stats without layer files: the two charts step aside, the rest still draws.
+    pg.route(f"{SITE}/layers/**", lambda r: r.fulfill(status=404, body="no"))
+    pg.goto(SITE + "/stats.html"); pg.wait_for_selector("#chart-transit .bars__row")
+    check(pg.locator("#chart-tracts").is_hidden() and not pg.evaluate("'tracts' in CHARTS"), "no layers, no tract chart")
+    check(pg.locator("#chart-desig .bars__row").count() == 5, "designations still come from the projects' own tags")
+    pg.unroute(f"{SITE}/layers/**")
+    # About: the layer vintages.
+    pg.goto(SITE + "/about.html"); pg.wait_for_function("document.getElementById('asof-tracts').textContent.length > 0")
+    check("2020–2024" in pg.locator("#asof-tracts").inner_text() and pg.locator("#limit-layers").count() == 1, "About sources and limits")
+
     # Phones: the button fits beside the map's controls, the panel fits the screen.
     m = b.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, device_scale_factor=2)
     m.on("pageerror", lambda e: errors.append(str(e)))

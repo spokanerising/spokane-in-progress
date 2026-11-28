@@ -600,6 +600,33 @@ def write_layer(name, features, info, meta):
                   "fetched": date.today().isoformat()}
 
 
+def city_shares(meta, out_dir=OUT_DIR):
+    """Each designated area's share of the city's land, for the Stats page
+    ("Opportunity Zones cover 9% of the city"). Worked out from the files
+    already written, in metres, clipped to the city limits."""
+    def load(name):
+        with open(os.path.join(out_dir, f"{name}.geojson"), encoding="utf-8") as handle:
+            return [f for f in json.load(handle)["features"]]
+    try:
+        city = transform(to_m, unary_union([shape(f["geometry"]) for f in load("city-limits")]))
+    except (OSError, ValueError, KeyError):
+        return
+    shares = {}
+    parts = {
+        "historic": ("historic-districts", None), "oz": ("oz2", None), "qct": ("qct", None),
+        "stia": ("mfte", lambda p: p.get("area") == "STIA"), "ahea": ("mfte", lambda p: p.get("area") == "AHEA"),
+    }
+    for key, (name, keep) in parts.items():
+        try:
+            shapes = [shape(f["geometry"]) for f in load(name) if not keep or keep(f["properties"])]
+        except (OSError, ValueError, KeyError):
+            continue
+        if shapes:
+            area = transform(to_m, unary_union(shapes)).buffer(0).intersection(city).area
+            shares[key] = round(area / city.area, 4)
+    meta["_cityShare"] = shares
+
+
 def main(names):
     if shape is None:
         sys.exit("layers.py needs shapely: pip install shapely openpyxl")
@@ -624,6 +651,7 @@ def main(names):
             entry["error"] = clean(f"{type(error).__name__}: {error}")[:400]
             entry["errorOn"] = date.today().isoformat()
             print(f"FAIL {name}: {entry['error']}")
+    city_shares(meta)
     meta["_updated"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     with open(META_PATH, "w", encoding="utf-8") as handle:
         json.dump(meta, handle, indent=1, sort_keys=True)
