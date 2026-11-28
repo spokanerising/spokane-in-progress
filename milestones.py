@@ -108,6 +108,10 @@ def milestones_for(project, records, by_parcel, weekly):
     if final_plat:
         events.append({"date": final_plat, "label": "Final plat recorded", "estimated": False})
 
+    final_plat = (project.get("plat") or {}).get("finalDate")
+    if final_plat:
+        events.append({"date": final_plat, "label": "Final plat recorded", "estimated": False})
+
     events.sort(key=lambda e: e["date"])
     return events
 
