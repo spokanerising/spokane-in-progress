@@ -167,4 +167,13 @@ sites2, warnings = plats.fetch(cache, fake_get(None))
 check(len(sites2) == len(sites) and any("didn't answer" in x for x in warnings), "cache used when down")
 check(next(s for s in sites2 if s["key"] == sp["key"])["address"] == "1904 E SHARP AVE", "lookups survive")
 
+# --- water meters: construction evidence ---------------------------------------------
+b = {"id": "B", "kind": "building", "housing": True, "status": "Issued", "opened": "2026-01-01",
+     "notes": "New Duplex - Apartment building 2 units-X", "type": "Residential Building Permit"}
+meter = {"id": "W", "kind": "other", "status": "Pending", "opened": "2026-06-01", "type": "Water Meter Permit"}
+old_meter = dict(meter, opened="2025-06-01")
+check(cr.assess([b], [meter], {})[0] == "Under Construction", "meter since the building permit")
+check(cr.assess([b], [old_meter], {})[0] == "Approved", "a meter from before doesn't count")
+check(cr.assess([b], [dict(meter, status="Closed - Withdrawn")], {})[0] == "Approved", "a withdrawn meter doesn't")
+
 print(f"{ok} checks passed")
