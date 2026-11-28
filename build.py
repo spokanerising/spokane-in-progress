@@ -35,6 +35,7 @@ import pages
 import milestones
 import pdf_thumbs
 import pipeline_history
+import plats
 
 # Hand-curated projects, one JSON file each (formerly rows of the Google Sheet).
 PROJECTS_DIR = os.path.join("data", "projects")
@@ -772,7 +773,7 @@ def last_known(previous, pid):
     return None
 
 
-def monthly_only_projects(monthly, used, records, projects, history, geocache=None, previous=None):
+def monthly_only_projects(monthly, used, records, projects, history, geocache=None, previous=None, plat_sites=()):
     """Projects the monthly report lists that neither the permit map nor the
     sheet covers, placed by the city's address locator. Places found are kept
     in the geocache (key "address:<ADDRESS>"), so the locator is asked once per
@@ -813,7 +814,9 @@ def monthly_only_projects(monthly, used, records, projects, history, geocache=No
             hit = geocache[cache_key]
             lat, lng, matched = hit["lat"], hit["lng"], hit["address"]
         else:
-            found = cr.geocode(row["address"])
+            # A house-number range ("2715-2779 E Dalke") the locator can't
+            # place may be a townhome plat on the city's plat map.
+            found = cr.geocode(row["address"]) or plats.place_in_range(row["address"], plat_sites)
             if found:
                 lat, lng, matched = found
                 geocache[cache_key] = {"lat": lat, "lng": lng, "address": matched}
@@ -935,6 +938,17 @@ def main():
     warnings.extend(record_warnings)
     annotate(records, city, monthly)
     by_parcel = by_parcel_index(records)
+    # The city's plat map (plats.py): permits inside a townhome or unit-lot
+    # plat group into one project, and a housing plat with no permit yet is
+    # published as Pre-Application below.
+    # A problem here never stops the build: the map just goes without plats.
+    try:
+        plat_sites, plat_warnings = plats.fetch()
+        warnings.extend(plat_warnings)
+        plats.tag(records, plat_sites)
+    except Exception as error:
+        plat_sites = []
+        warnings.append(f"Plats: skipped today ({type(error).__name__}: {error}).")
     history = cr.load_json(cr.HISTORY_PATH, {})
     monthly_used = set()
     previous = cr.load_json("projects.json", {}).get("projects", [])
@@ -1208,11 +1222,23 @@ def main():
     auto = [p for p in auto if p["id"] not in taken]
     projects.extend(auto)
     extra, extra_warnings, extra_cache = monthly_only_projects(monthly, monthly_used, records, projects, history,
-                                                               geocache, previous_by_id)
+                                                               geocache, previous_by_id, plat_sites)
     warnings.extend(extra_warnings)
     if extra_cache:
         save_geocache(geocache)
     projects.extend(extra)
+    try:
+        plats_used, plat_warnings = plats.enrich(projects, plat_sites, records)
+        warnings.extend(plat_warnings)
+        plat_only, plat_warnings = plats.only_projects(plat_sites, plats_used, projects, since_for, history,
+                                                       records=records)
+        warnings.extend(plat_warnings)
+    except Exception as error:
+        plat_only = []
+        warnings.append(f"Plats: skipped today ({type(error).__name__}: {error}).")
+    projects.extend(plat_only)
+    if plat_only:
+        print(f"Published {len(plat_only)} project(s) known only from the city's plat map.")
 
     # Your edits from the site (data/edits/), applied after everything above so
     # the daily rebuild can't undo them, and before the steps below so zoning,

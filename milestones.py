@@ -18,6 +18,7 @@ What the city's public records give, and what they don't:
     permit (electrical, plumbing, mechanical) filed after the building permit
     stands in for it, marked estimated.
   - Finaled permits carry no date in the public layer, so completion has none.
+  - Final plat: the date the city's plat map gives it was recorded (plats.py).
 Standard library only.
 """
 
@@ -95,6 +96,10 @@ def milestones_for(project, records, by_parcel, weekly):
         first_trade = _earliest(trades)
         if first_trade:
             events.append({"date": first_trade, "label": "First trade permit filed; construction likely under way", "estimated": True})
+
+    final_plat = (project.get("plat") or {}).get("finalDate")
+    if final_plat:
+        events.append({"date": final_plat, "label": "Final plat recorded", "estimated": False})
 
     events.sort(key=lambda e: e["date"])
     return events
