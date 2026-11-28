@@ -66,7 +66,10 @@ REPORTS = {"indexUrl": "https://example.gov/",
                       "missing": [{"week": "2026-11-15", "label": "Week ending Nov. 15", "links": [
                           {"date": "2026-11-15", "label": "Sun., Nov. 15", "url": "https://example.gov/a.pdf"},
                           {"date": "2026-11-16", "label": "Mon., Nov. 16", "url": "https://example.gov/b.pdf"}]}]},
-           "monthly": {"latest": "2026-10", "count": 1, "expected": "2026-10", "overdue": False, "missing": []}}
+           "monthly": {"latest": "2026-10", "count": 1, "expected": "2026-10", "overdue": False, "missing": []},
+           "gazette": {"indexUrl": "https://example.gov/g/", "latest": "2026-11-18", "count": 1, "expected": "2026-11-25",
+                       "overdue": True, "missing": [{"date": "2026-10-07", "label": "Oct. 7, 2026", "url": "https://example.gov/g1.pdf"},
+                                                    {"date": "2026-11-25", "label": "Nov. 25, 2026", "url": "https://example.gov/g2.pdf"}]}}
 json.dump(REPORTS, open(os.path.join(site, "data", "report-status.json"), "w"))
 
 posts = []
@@ -481,6 +484,18 @@ with sync_playwright() as pw:
     pg.click("#rep-send")
     pg.wait_for_function("document.getElementById('rep-msg').textContent.includes('Uploaded') && document.getElementById('rep-msg').textContent.includes('" + month + "')")
     check(reports[-1]["url"].endswith(f"kind=monthly&month={month}"), "monthly upload")
+    # The Official Gazette (MFTE contracts): status, missing weeks, date from the file name.
+    rep = pg.inner_text("#rep-status")
+    check("Official Gazette: Nov. 18" in rep and "Nov. 25 Gazette is out" in rep, f"gazette status {rep!r}")
+    check("Missing Gazettes since Oct. 2026 (2)" in pg.inner_text("#rep-gazettes summary"), "missing gazettes")
+    pg.set_input_files("#rep-file", files=[{"name": "official-gazette-2026-11-25.pdf", "mimeType": "application/pdf", "buffer": b"%PDF-1.7 g"}])
+    check(pg.locator("[value=gazette]").is_checked() and pg.input_value("#rep-date") == "2026-11-25"
+          and pg.locator("#rep-gazette-note").is_visible() and pg.inner_text("#rep-date-label") == "The Gazette's date",
+          "gazette picked from the file name")
+    pg.click("#rep-send")
+    pg.wait_for_function("document.getElementById('rep-msg').textContent.includes('x-2026-11-25')")
+    check(reports[-1]["url"].endswith("/api/report?kind=gazette&date=2026-11-25") and reports[-1]["body"] == b"%PDF-1.7 g",
+          f"gazette upload {reports[-1]['url']}")
     check(pg.locator("#cands li").count() == 2 and "Khinda" in pg.inner_text("#cands"), "permit list on /admin/")
     skip = pg.locator('[data-skip="B25M0067PDEV"]')
     n = len(posts)

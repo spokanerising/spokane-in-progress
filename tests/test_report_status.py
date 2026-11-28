@@ -45,6 +45,14 @@ check(not rs.status(D(2026, 12, 19), weekly, ["monthly-permit-report-2026-10.pdf
 check(rs.status(D(2026, 12, 20), weekly, ["monthly-permit-report-2026-10.pdf"])["monthly"]["expected"] == "2026-11", "due Dec. 20")
 check(rs.status(D(2027, 1, 25), [], [])["monthly"]["expected"] == "2026-12", "across the year end")
 
+# The Official Gazette: out Wednesdays, due Thursday, missing since Oct. 2026.
+g = rs.status(D(2026, 11, 28), [], [], None, ["official-gazette-2026-11-18.pdf", "urbdev-agenda-2026-11-16.pdf"])["gazette"]
+check(g["latest"] == "2026-11-18" and g["expected"] == "2026-11-25" and g["overdue"], g)
+check([m["date"] for m in g["missing"]][0] == "2026-10-07" and len(g["missing"]) == 7, g["missing"])
+check(g["missing"][-1]["url"].endswith("/officialgazettes/2026/11/official-gazette-2026-11-25.pdf"), g["missing"][-1])
+check(rs.status(D(2026, 11, 25), [], [])["gazette"]["expected"] == "2026-11-18", "not due on the Wednesday itself")
+check(rs.status(D(2026, 11, 26), [], [])["gazette"]["expected"] == "2026-11-25", "due the Thursday")
+
 # Reminder issues, against a fake GitHub.
 issues, calls = [], []
 def fake_gh(*args, data=None):
