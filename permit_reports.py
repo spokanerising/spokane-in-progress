@@ -558,6 +558,90 @@ def monthly_tables(pdf_bytes):
                 }
 
 
+# --------------------------------------------------------------------------
+# Citywide housing totals from the monthly report (issue #19): homes permitted
+# January through the report's month, for this year and the four before it,
+# and homes given certificates of occupancy so far this year. These are the
+# city's own counts of every new home (houses and ADUs included), so the Stats
+# page can measure them against the PlanSpokane 2046 housing target.
+
+TOTALS_JSON = os.path.join("data", "housing-totals.json")
+TOTALS_ROWS = ["Single-Family Residences", "Duplex Units", "Multi-Family Residences", "Changes of Use", "Totals"]
+
+
+def _row_numbers(line, label):
+    if not line.replace("*", "").startswith(label):
+        return None
+    nums = re.findall(r"\b\d[\d,]*\b", line[len(label):].replace("*", ""))
+    return [int(n.replace(",", "")) for n in nums]
+
+
+def monthly_totals(pdf_bytes):
+    """{"permitted": {year: {row: n}}, "occupied": {row: n}} or None."""
+    permitted, occupied = {}, {}
+    with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
+        for page in pdf.pages:
+            text = page.extract_text() or ""
+            lines = [l.strip() for l in text.splitlines()]
+            if any(l.startswith("Total Residential Units Permitted") for l in lines):
+                years = next((re.findall(r"YTD (\d{4})", l) for l in lines if l.startswith("Building Type") and "YTD" in l), [])
+                for line in lines:
+                    for label in TOTALS_ROWS:
+                        nums = _row_numbers(line, label)
+                        if years and nums and len(nums) == len(years):
+                            for y, n in zip(years, nums):
+                                permitted.setdefault(y, {})[label] = n
+            elif any("CO Housing" in l for l in lines):
+                # Columns: permitted this month, CO this month, permitted YTD, CO YTD.
+                for line in lines:
+                    for label in TOTALS_ROWS:
+                        nums = _row_numbers(line, label)
+                        if nums and len(nums) == 4:
+                            occupied[label] = nums[3]
+    if not permitted.get(max(permitted, default=""), {}).get("Totals"):
+        return None
+    return {"permitted": permitted, "occupied": occupied}
+
+
+def read_totals(problems):
+    """Adds each monthly report's housing totals to data/housing-totals.json."""
+    if not os.path.isdir(MONTHLY_INBOX):
+        return 0
+    try:
+        with open(TOTALS_JSON, encoding="utf-8") as handle:
+            saved = json.load(handle)
+    except (OSError, ValueError):
+        saved = {"reports": {}}
+    reports = saved.setdefault("reports", {})
+    read = 0
+    for name in sorted(os.listdir(MONTHLY_INBOX)):
+        month = re.search(r"(\d{4}-\d{2})", name)
+        if not name.lower().endswith(".pdf") or not month:
+            continue
+        with open(os.path.join(MONTHLY_INBOX, name), "rb") as handle:
+            pdf_bytes = handle.read()
+        fp = fingerprint(pdf_bytes)
+        if reports.get(month.group(1), {}).get("fingerprint") == fp:
+            continue
+        try:
+            totals = monthly_totals(pdf_bytes)
+        except Exception as error:
+            problems.append(f"{name}: could not read the housing totals ({error}).")
+            continue
+        if not totals:
+            problems.append(f"{name}: no \"Total Residential Units Permitted\" table found.")
+            continue
+        reports[month.group(1)] = {"file": name, "fingerprint": fp, **totals}
+        print(f"{name}: {totals['permitted'][max(totals['permitted'])]['Totals']} homes permitted so far that year")
+        read += 1
+    if read:
+        saved["reports"] = dict(sorted(reports.items()))
+        with open(TOTALS_JSON, "w", encoding="utf-8") as handle:
+            json.dump(saved, handle, indent=1)
+            handle.write("\n")
+    return read
+
+
 def read_monthly(processed, problems):
     if not os.path.isdir(MONTHLY_INBOX):
         return 0
@@ -710,6 +794,7 @@ def main():
             newest_sample = info["sample"]
 
     if not args.file and not args.fetch:
+        read_totals(problems)
         if read_monthly(processed, problems):
             os.makedirs(STATE_DIR, exist_ok=True)
             with open(PROCESSED, "w", encoding="utf-8") as handle:
