@@ -1,0 +1,35 @@
+name: Permit report reminders
+
+# Opens a "report due" issue, assigned to Anthony (so GitHub emails him), when
+# the city's weekly or monthly permit report should be out but isn't in
+# permit-reports/ yet. Closes it again once the PDF is uploaded.
+# Weekly reports are due two days after the week ends; monthly ones on the
+# 20th of the month after. Closing a monthly issue by hand (the city skipped
+# that month) keeps it from coming back. Details: report_status.py.
+
+on:
+  schedule:
+    - cron: "17 16 * * 2"   # Tuesdays, about 8am Pacific
+    - cron: "17 16 21 * *"  # the 21st, for the monthly report
+  push:                     # a report was uploaded: close its issue
+    branches: [main]
+    paths: ["permit-reports/**"]
+  workflow_dispatch:        # the "Run workflow" button
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: report-reminder
+  cancel-in-progress: false
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 report_status.py --remind
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TZ: America/Los_Angeles

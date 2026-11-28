@@ -39,6 +39,12 @@ jobs:
           pip install --quiet pdfplumber pikepdf openpyxl
           python3 permit_reports.py
 
+      # Which reports are in, which are due, which weeks are missing
+      # (data/report-status.json, shown on /admin/).
+      - name: Check which permit reports are in
+        continue-on-error: true
+        run: python3 report_status.py
+
       # Poppler draws thumbnails of linked design PDFs (pdf_thumbs.py).
       # Without it the PDFs are still linked, just without a picture.
       - name: Install poppler

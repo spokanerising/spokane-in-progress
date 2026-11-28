@@ -57,8 +57,21 @@ json.dump({"builtAt": "2026-11-27T19:00:00Z", "projects": {detailed["id"]: [f"{d
            "other": ["Monthly: Canyon Bluff Apartments (168 units) has no street address. Not mapped."]},
           open(os.path.join(site, "data", "build-notes.json"), "w"))
 
+# Permit reports on /admin/ (issues #38, #57).
+import datetime as _dt
+_last = (_dt.date.today() - _dt.timedelta(days=6)).isoformat()
+REPORTS = {"indexUrl": "https://example.gov/",
+           "weekly": {"latest": {"week": _last, "file": f"daily-activity-report-{_last}.pdf", "to": _last}, "count": 5,
+                      "expected": "2026-11-29", "overdue": True,
+                      "missing": [{"week": "2026-11-15", "label": "Week ending Nov. 15", "links": [
+                          {"date": "2026-11-15", "label": "Sun., Nov. 15", "url": "https://example.gov/a.pdf"},
+                          {"date": "2026-11-16", "label": "Mon., Nov. 16", "url": "https://example.gov/b.pdf"}]}]},
+           "monthly": {"latest": "2026-10", "count": 1, "expected": "2026-10", "overdue": False, "missing": []}}
+json.dump(REPORTS, open(os.path.join(site, "data", "report-status.json"), "w"))
+
 posts = []
 uploads = []
+reports = []
 api = {"me": (200, {"email": "spokanerising@gmail.com"}), "edit": (200, None), "upload": (200, None)}
 
 def fake_api(route):
@@ -68,6 +81,12 @@ def fake_api(route):
         status, reply = api.get("project", (200, None))
         reply = reply or {"ok": True, "id": "hand-new-place", "at": "2026-11-27T19:30:00Z"}
         return route.fulfill(status=status, content_type="application/json", body=json.dumps(reply))
+    if "/api/report" in url:
+        reports.append({"url": url, "body": route.request.post_data_buffer})
+        q = url.split("?", 1)[1]
+        name = q.split("date=")[1] + ".pdf" if "date=" in q else q.split("month=")[1] + ".pdf"
+        return route.fulfill(status=200, content_type="application/json",
+                             body=json.dumps({"ok": True, "path": f"permit-reports/x-{name}", "bytes": 9}))
     if "/api/upload" in url:
         body = route.request.post_data_buffer
         uploads.append({"url": url, "type": route.request.headers.get("content-type"), "body": body})
@@ -401,6 +420,24 @@ with sync_playwright() as pw:
     check(posts[-1]["unset"] == ["hidden"] and posts[-1]["project"] == "gone-one", "put back sent")
     check("Canyon Bluff" in pg.inner_text("#notes") and "1 note(s) about 1 project(s)" in pg.inner_text("#notes"), "admin shows build notes")
     # Permits not on the map: Skip (two presses), and Add to the map hands over to the map's Add form.
+    # Permit reports: status, missing weeks, upload with the date read from the file name.
+    rep = pg.inner_text("#rep-status")
+    check("6 days ago" in rep and "October 2026" in rep and "Nov. 29 is due" in rep, f"report status {rep!r}")
+    check(pg.locator("#rep-months").is_hidden() and "Missing weeks since Jan. 2026 (1)" in pg.inner_text("#rep-weeks summary"), "missing lists")
+    pg.click("#rep-weeks summary")
+    check(pg.locator("#rep-weeks a").count() == 2, "two links per missing week")
+    check(pg.locator("#rep-send").is_disabled(), "upload waits for a file")
+    pg.set_input_files("#rep-file", files=[{"name": "daily-activity-report-2026-11-30.pdf", "mimeType": "application/pdf", "buffer": b"%PDF-1.7 x"}])
+    check(pg.input_value("#rep-date") == "2026-11-30" and not pg.locator("#rep-send").is_disabled(), "date read from the file name")
+    pg.click("#rep-send")
+    pg.wait_for_function("document.getElementById('rep-msg').textContent.includes('Uploaded')")
+    check(reports[-1]["url"].endswith("/api/report?kind=weekly&date=2026-11-30") and reports[-1]["body"] == b"%PDF-1.7 x", f"weekly upload {reports[-1]['url']}")
+    pg.set_input_files("#rep-file", files=[{"name": "monthly-permit-report.pdf", "mimeType": "application/pdf", "buffer": b"%PDF-1.7 m"}])
+    check(pg.locator("#rep-month-wrap").is_visible() and pg.locator("#rep-date-wrap").is_hidden(), "monthly picks a month, not a date")
+    month = pg.input_value("#rep-month")
+    pg.click("#rep-send")
+    pg.wait_for_function("document.getElementById('rep-msg').textContent.includes('Uploaded') && document.getElementById('rep-msg').textContent.includes('" + month + "')")
+    check(reports[-1]["url"].endswith(f"kind=monthly&month={month}"), "monthly upload")
     check(pg.locator("#cands li").count() == 2 and "Khinda" in pg.inner_text("#cands"), "permit list on /admin/")
     skip = pg.locator('[data-skip="B25M0067PDEV"]')
     n = len(posts)

@@ -27,6 +27,7 @@ TEST_WORKERS=1 python3 tests/run.py   # one at a time
 | `test_map_tools.py` | Scale bar, the Whole city button, skip links, and the map by keyboard: [ ] to step through projects, Enter to open, 0 for the whole city, Escape back to the row or map. |
 | `test_project_page.py` | The project page: kicker, standfirst, spec sections, the permits table, the satellite view, PDF thumbnails (`pdf_thumbs.py`, offline), the foot, links to a section, print, phones. |
 | `test_build_resilience.py` | The build when a city service is down: monthly-report places remembered, last known location kept, projects leaving the map noted. |
+| `test_report_status.py` | `report_status.py`: weekly and monthly reports in, due and missing; the reminder issues it opens, closes and leaves closed (GitHub faked). |
 | `test_links.py` | Internal links use /stats, /about, /glossary (no .html redirects), old project ids find their project, canonical tags, the sitemap, MapLibre from vendor/, `_headers`. |
 | `test_edits.py` | `edits.py`: edits applied on top of the build: later wins, reset, stage moves forward only, a units disagreement noted only when the city's number changes, hide, permit-number fallback, unsafe links refused. |
 | `test_functions.py` | The editor's Cloudflare functions in Node: sign-in token checks (forged, expired, wrong account), what Save commits, refused edits, uploads and serving them (fake R2), adding a project. Needs Node. |
