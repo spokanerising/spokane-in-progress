@@ -4103,7 +4103,7 @@ function wireSuggest() {
 
   input.addEventListener("input", open);
   input.addEventListener("focus", () => { if (input.value.trim().length >= 2) open(); });
-  input.addEventListener("blur", () => setTimeout(close, 120));
+  input.addEventListener("blur", () => setTimeout(() => { if (document.activeElement !== input) close(); }, 120));
   input.addEventListener("keydown", (e) => {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       if (box.hidden) open();
