@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-28T19:31:24.003916+00:00",
+  "builtAt": "2026-11-28T19:32:03.755132+00:00",
   "sourceDates": {
     "monthlyTables": "2026-05-31",
     "zoning": "2026-11-27",
@@ -10606,10 +10606,10 @@
       "stageSource": "city permit records: pre-development meeting held",
       "lastVerified": "2026-11-28",
       "projectType": "Apartments",
-      "units": null,
-      "unitsSource": "",
-      "stories": null,
-      "description": "",
+      "units": 53,
+      "unitsSource": "edited by hand on 2026-11-28",
+      "stories": 6,
+      "description": "New multifamily development; interior corridor with elevator. R-2 occupancy with S-2. Grade level structured parking with building above; number of stories/units TBD. The development team is currently considering either a 4-story building or 5-over-1 podium. Type VA construction; if podium, VA over IA. Project may consider IV-C.",
       "permitNumbers": [
         "B25M0055PDEV"
       ],
@@ -10641,6 +10641,31 @@
           "value": "Apartments"
         },
         {
+          "label": "Housing units",
+          "value": "53",
+          "kind": "text"
+        },
+        {
+          "label": "Floor area",
+          "value": "63,600 sq ft",
+          "kind": "text"
+        },
+        {
+          "label": "Stories",
+          "value": "6",
+          "kind": "text"
+        },
+        {
+          "label": "Parking stalls",
+          "value": "49",
+          "kind": "text"
+        },
+        {
+          "label": "Architect",
+          "value": "PRESS Architecture",
+          "kind": "text"
+        },
+        {
           "label": "Permit application",
           "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPD&capID2=00000&capID3=00055&agencyCode=SPOKANE&IsToShowInspection=",
           "kind": "link"
@@ -10651,6 +10676,15 @@
           "kind": "text"
         }
       ],
+      "edited": [
+        "architect",
+        "description",
+        "parking",
+        "sqft",
+        "stories",
+        "units"
+      ],
+      "editedAt": "2026-11-28T19:31:33Z",
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -10660,6 +10694,7 @@
         "25134.0201"
       ],
       "acres": 0.15,
+      "homesPerAcre": 353.3,
       "zone": "CC1-NC",
       "zoneBase": "CC1",
       "zoneGroup": "Centers & Corridors",
