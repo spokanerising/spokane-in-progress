@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-28T19:47:38.410890+00:00",
+  "builtAt": "2026-11-28T19:50:30.594931+00:00",
   "sourceDates": {
     "monthlyTables": "2026-05-31",
     "zoning": "2026-11-27",
@@ -10153,10 +10153,10 @@
       "stageSource": "city permit records: pre-development meeting held",
       "lastVerified": "2026-11-28",
       "projectType": "Apartments",
-      "units": null,
-      "unitsSource": "",
-      "stories": null,
-      "description": "",
+      "units": 14,
+      "unitsSource": "edited by hand on 2026-11-28",
+      "stories": 3,
+      "description": "Demolition of existing single-family residence and construction of new, 14-unit apartment building.",
       "permitNumbers": [
         "B25M0075PDEV"
       ],
@@ -10188,6 +10188,31 @@
           "value": "Apartments"
         },
         {
+          "label": "Housing units",
+          "value": "14",
+          "kind": "text"
+        },
+        {
+          "label": "Floor area",
+          "value": "10,990 sq ft",
+          "kind": "text"
+        },
+        {
+          "label": "Stories",
+          "value": "3",
+          "kind": "text"
+        },
+        {
+          "label": "Developer",
+          "value": "Justin Sandford",
+          "kind": "text"
+        },
+        {
+          "label": "Architect",
+          "value": "Indigo Diggs Architecture",
+          "kind": "text"
+        },
+        {
           "label": "Permit application",
           "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPD&capID2=00000&capID3=00075&agencyCode=SPOKANE&IsToShowInspection=",
           "kind": "link"
@@ -10198,6 +10223,15 @@
           "kind": "text"
         }
       ],
+      "edited": [
+        "architect",
+        "description",
+        "developer",
+        "sqft",
+        "stories",
+        "units"
+      ],
+      "editedAt": "2026-11-28T19:49:59Z",
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -10207,6 +10241,7 @@
         "36334.1718"
       ],
       "acres": 0.14,
+      "homesPerAcre": 100.0,
       "zone": "RHD-35",
       "zoneBase": "RHD",
       "zoneGroup": "Residential",

@@ -586,5 +586,29 @@
    "unset": [],
    "note": ""
   }
+ ],
+ "city-b25m0075pdev": [
+  {
+   "at": "2026-11-28T19:49:59Z",
+   "file": "2026/11/20261128T194959Z-city-b25m0075pdev-7a449d.json",
+   "set": {
+    "description": "Demolition of existing single-family residence and construction of new, 14-unit apartment building.",
+    "units": 14,
+    "stories": 3,
+    "sqft": 10990,
+    "developer": "Justin Sandford",
+    "architect": "Indigo Diggs Architecture"
+   },
+   "was": {
+    "description": null,
+    "units": null,
+    "stories": null,
+    "sqft": null,
+    "developer": null,
+    "architect": null
+   },
+   "unset": [],
+   "note": ""
+  }
  ]
 }
