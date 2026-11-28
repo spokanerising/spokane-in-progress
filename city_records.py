@@ -71,6 +71,9 @@ RESIDENTIAL_NOT = re.compile(r"addition|alteration|deck|garage|carport|accessory
 REUSE = re.compile(r"\b\d+\s+(new\s+)?(residential\s+|dwelling\s+)?units\b|apartment conversion|convert\w*\s.*(apartment|residential|units)|adaptive reuse", re.I)
 
 TRADE_TYPES = re.compile(r"electrical|plumbing|mechanical|limited energy", re.I)
+# A water meter permit is filed during construction (a median of about six
+# months after the building permit, in the city's records as of Nov. 2026).
+METER_TYPES = re.compile(r"^water meter", re.I)
 
 DEAD = re.compile(r"withdrawn|expired|void|cancel|denied|revoked|closed - |abandon", re.I)
 FINAL = re.compile(r"^(co final|final|final inspection done|finaled|completed|closed)$", re.I)
@@ -485,12 +488,17 @@ def assess(group_records_, siblings, weekly):
             first_open = min(r["opened"] for r in live)
             trades = [t for t in siblings if t["kind"] == "trade" and t["opened"] >= first_open
                       and (ISSUED.search(t["status"]) or FINAL.match(t["status"]))]
+            meters = [t for t in siblings if METER_TYPES.search(t["type"]) and t["opened"] >= first_open
+                      and not DEAD.search(t["status"])]
             if any(s == "Complete" for s in stages):
                 stage = "Under Construction"
                 evidence.append(f"{stages.count('Complete')} of {len(stages)} buildings finaled")
             elif trades:
                 stage = "Under Construction"
                 evidence.append(f"{len(trades)} trade permit(s) issued since the building permit")
+            elif meters:
+                stage = "Under Construction"
+                evidence.append("water meter permit filed since the building permit")
             elif any(ISSUED.search(r["status"]) for r in live):
                 stage = "Approved"
                 evidence.append("building permit issued")

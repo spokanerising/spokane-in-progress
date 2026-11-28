@@ -27,6 +27,7 @@ from datetime import datetime
 
 FINAL = re.compile(r"^(co final|final|final inspection done|finaled|completed|closed)$", re.I)
 TRADE = re.compile(r"electrical|plumbing|mechanical|limited energy", re.I)
+METER = re.compile(r"^water meter", re.I)
 BUILDING = ("Commercial Building New", "Commercial Change of Use", "Residential Building Permit")
 
 # The daily build started recording stage changes on this date. A "since" date
@@ -96,6 +97,12 @@ def milestones_for(project, records, by_parcel, weekly):
         first_trade = _earliest(trades)
         if first_trade:
             events.append({"date": first_trade, "label": "First trade permit filed; construction likely under way", "estimated": True})
+        meters = [r["opened"] for parcel in parcels for r in by_parcel.get(parcel, [])
+                  if METER.search(r.get("type", "")) and r.get("opened", "") >= filed]
+        first_meter = _earliest(meters)
+        if first_meter:
+            events.append({"date": first_meter, "label": "Water meter permit filed",
+                           "estimated": False})
 
     final_plat = (project.get("plat") or {}).get("finalDate")
     if final_plat:
