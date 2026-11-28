@@ -99,6 +99,42 @@ def slug(text):
     return re.sub(r"[^a-z0-9]+", "-", (text or "").lower()).strip("-")[:50]
 
 
+PARCELS = "https://gismo.spokanecounty.org/arcgis/rest/services/Assessor/Parcels/MapServer/0/query"
+
+
+def county_address(address, get=None):
+    """(lat, lng, address) of the county parcel whose site address starts with
+    the same house number, direction and street, when exactly one does. The
+    city's address locator only knows addresses already assigned to a
+    building; a parcel slated for apartments usually has one at the county."""
+    import json
+    import urllib.parse
+    import urllib.request
+    from plats import interior_point
+    m = re.match(r"^\s*(\d+)\s+([NSEW])\.?\s+([A-Za-z0-9]+)", first_address(address))
+    if not m:
+        return None
+    like = f"{m.group(1)} {m.group(2).upper()} {m.group(3).upper()}"
+    params = {"where": f"UPPER(site_address) LIKE '{like} %' OR UPPER(site_address) = '{like}'",
+              "outFields": "PID_NUM,site_address", "returnGeometry": "true", "outSR": "4326", "f": "json"}
+    if get:
+        payload = get(PARCELS, params)
+    else:
+        request = urllib.request.Request(PARCELS + "?" + urllib.parse.urlencode(params),
+                                         headers={"User-Agent": "spokane-in-progress (projects.spokanerising.com)"})
+        with urllib.request.urlopen(request, timeout=30) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+    features = payload.get("features") or []
+    sites = {(f.get("attributes") or {}).get("PID_NUM") for f in features}
+    if len(sites) != 1:
+        return None                      # none, or ambiguous (several parcels share the number)
+    rings = (features[0].get("geometry") or {}).get("rings") or []
+    point = interior_point(rings) if rings else None
+    if not point:
+        return None
+    return point[0], point[1], " ".join(((features[0].get("attributes") or {}).get("site_address") or "").split())
+
+
 def load_mfte(paths=MFTE_PATHS):
     rows, seen = [], set()
     for path in paths:

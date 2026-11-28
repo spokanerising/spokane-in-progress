@@ -1250,7 +1250,13 @@ def main():
     # MFTE contracts and affordable-housing awards (incentives.py), from the
     # hand-kept lists in data/ and any agenda PDFs agendas.py has read.
     try:
-        funded, funded_warnings, funded_cache = incentives.apply(projects, records, geocache, cr.geocode,
+        def place(address):
+            # The city's locator, then the county parcel with that address.
+            try:
+                return cr.geocode(address) or incentives.county_address(address)
+            except Exception:
+                return None
+        funded, funded_warnings, funded_cache = incentives.apply(projects, records, geocache, place,
                                                                   since_for, history)
         warnings.extend(funded_warnings)
         if funded_cache:

@@ -112,6 +112,15 @@ check([(r["address"], r["units"], r["exemption"]) for r in found] == [
     ("2002 N Monroe Street", "43", "")], found)
 check(all(r["date"] == "2026-09-30" for r in found), "date from the file name")
 
+# The county parcel fallback: one parcel with that address, or nothing.
+one = {"features": [{"attributes": {"PID_NUM": "35073.1212", "site_address": "2002 N MONROE ST"},
+                     "geometry": {"rings": [[[-117.43, 47.67], [-117.429, 47.67], [-117.429, 47.671], [-117.43, 47.671], [-117.43, 47.67]]]}}]}
+hit = inc.county_address("2002 N Monroe St", get=lambda url, params: one)
+check(hit and hit[2] == "2002 N MONROE ST" and abs(hit[0] - 47.6705) < 0.001, hit)
+two = {"features": one["features"] + [dict(one["features"][0], attributes={"PID_NUM": "9", "site_address": "2002 N MONROE ST"})]}
+check(inc.county_address("2002 N Monroe St", get=lambda url, params: two) is None, "ambiguous: no")
+check(inc.county_address("Canyon Bluff", get=lambda url, params: one) is None, "no house number: no")
+
 # The hand-kept lists in data/ read cleanly.
 check(len(inc.load_mfte()) >= 10 and all(r["units"] >= 2 for r in inc.load_mfte()), "data/mfte-contracts.csv")
 check(len(inc.load_awards()) >= 5, "data/affordable-awards.csv")
