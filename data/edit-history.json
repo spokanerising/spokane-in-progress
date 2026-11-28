@@ -554,5 +554,37 @@
    "unset": [],
    "note": ""
   }
+ ],
+ "city-b2600511bldc": [
+  {
+   "at": "2026-11-28T19:47:14Z",
+   "file": "2026/11/20261128T194714Z-city-b2600511bldc-949bc2.json",
+   "set": {
+    "description": "New 29-unit apartment building.",
+    "units": 29,
+    "stories": 3,
+    "sqft": 23013,
+    "estCost": 4000000,
+    "developer": "Redband Development",
+    "architect": "Pondera Architecture",
+    "imageUrl": "https://projects.spokanerising.com/media/city-b2600511bldc/20261128T194656Z-f43789e0.jpg",
+    "imageCredit": "Pondera Architecture/city records",
+    "imagePermission": "public-record"
+   },
+   "was": {
+    "description": null,
+    "units": null,
+    "stories": null,
+    "sqft": null,
+    "estCost": null,
+    "developer": null,
+    "architect": null,
+    "imageUrl": null,
+    "imageCredit": null,
+    "imagePermission": null
+   },
+   "unset": [],
+   "note": ""
+  }
  ]
 }
