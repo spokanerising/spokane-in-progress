@@ -45,12 +45,12 @@ if "test" not in latest and os.environ.get("ALLOW_NO_TESTS") != "--no-tests":
     if not tested:
         problems.append("the tests haven't run on this pull request (--no-tests is only for data or docs PRs)")
     else:
-        t = checks(tested)["test"]
+        then = checks(tested)
         files = [f["filename"] for f in api(f"compare/{tested}...{head}")["files"]]
         code = [f for f in files if not DATA_ONLY.search(f)]
-        print(f"  tests last ran on {tested[:7]}: {state(t)}; since then {len(files)} file(s) changed, {len(code)} of them code")
-        if state(t) not in OK:
-            problems.append(f"test on {tested[:7]}: {state(t)}")
+        print(f"  tests last ran on {tested[:7]}: " + ", ".join(f"{k} {state(r)}" for k, r in sorted(then.items()))
+              + f"; since then {len(files)} file(s) changed, {len(code)} of them code")
+        problems += [f"{k} on {tested[:7]}: {state(r)}" for k, r in sorted(then.items()) if state(r) not in OK]
         if code:
             problems.append("code changed after the last test run: " + ", ".join(code[:5]))
 
