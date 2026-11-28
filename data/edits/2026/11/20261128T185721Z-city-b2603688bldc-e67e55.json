@@ -1,0 +1,28 @@
+{
+  "project": "city-b2603688bldc",
+  "permits": [
+    "B2603688BLDC"
+  ],
+  "at": "2026-11-28T18:57:21Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "description": "Three-story, eight-unit multifamily building with porch, patio, and balcony space.",
+    "units": 8,
+    "stories": 3,
+    "sqft": 6637,
+    "estCost": 1700000,
+    "developer": "Tracy Taylor",
+    "architect": "Heywood Chan"
+  },
+  "was": {
+    "description": null,
+    "units": null,
+    "stories": null,
+    "sqft": null,
+    "estCost": null,
+    "developer": null,
+    "architect": null
+  },
+  "unset": [],
+  "note": ""
+}
