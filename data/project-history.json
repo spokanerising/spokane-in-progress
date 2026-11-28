@@ -3,21 +3,28 @@
   "since": "2026-04-30",
   "stage": "Under Construction"
  },
+ "B2607616BLDC": {
+  "exact": false,
+  "since": "2026-05-22",
+  "stage": "Under Construction"
+ },
  "city-b2321443bldr": {
   "since": "2023-12-07",
   "stage": "Approved"
  },
  "city-b2322189bldc": {
-  "since": "2023-12-20",
-  "stage": "Approved"
+  "exact": true,
+  "since": "2026-11-28",
+  "stage": "Under Construction"
  },
  "city-b2322426bldr": {
   "since": "2025-11-10",
   "stage": "Under Construction"
  },
  "city-b2400924bldc": {
-  "since": "2024-01-17",
-  "stage": "Approved"
+  "exact": true,
+  "since": "2026-11-28",
+  "stage": "Under Construction"
  },
  "city-b2404005bldc": {
   "since": "2024-03-12",
@@ -40,8 +47,9 @@
   "stage": "Under Construction"
  },
  "city-b2406546bldc": {
-  "since": "2024-04-19",
-  "stage": "Under Construction"
+  "exact": true,
+  "since": "2026-11-28",
+  "stage": "Complete"
  },
  "city-b2415962bldc": {
   "since": "2025-05-29",
@@ -270,12 +278,14 @@
   "stage": "Under Construction"
  },
  "city-b2604501bldc": {
-  "since": "2026-11-16",
-  "stage": "Approved"
+  "exact": true,
+  "since": "2026-11-28",
+  "stage": "Under Construction"
  },
  "city-b2604790bldr": {
-  "since": "2026-04-06",
-  "stage": "Approved"
+  "exact": true,
+  "since": "2026-11-28",
+  "stage": "Under Construction"
  },
  "city-b2604872bldc": {
   "since": "2026-05-19",
@@ -286,8 +296,9 @@
   "stage": "Under Construction"
  },
  "city-b2606433bldr": {
-  "since": "2026-05-03",
-  "stage": "Approved"
+  "exact": true,
+  "since": "2026-11-28",
+  "stage": "Under Construction"
  },
  "city-b2609293bldr": {
   "since": "2026-06-21",
@@ -399,6 +410,21 @@
   "since": "2026-11-05",
   "stage": "Pre-Application"
  },
+ "mfte-1728-e-hartson-ave": {
+  "exact": false,
+  "since": "2025-10-22",
+  "stage": "Pre-Application"
+ },
+ "mfte-2002-n-monroe-st": {
+  "exact": false,
+  "since": "2026-05-18",
+  "stage": "Pre-Application"
+ },
+ "mfte-2517-e-upriver-dr": {
+  "exact": false,
+  "since": "2025-03-03",
+  "stage": "Pre-Application"
+ },
  "monthly-b23m0147pdev": {
   "since": "2026-05-31",
   "stage": "Pre-Application"
@@ -413,6 +439,36 @@
  },
  "monthly-b26m0031pdev": {
   "since": "2026-05-31",
+  "stage": "Pre-Application"
+ },
+ "plat-adams-townhomes": {
+  "exact": false,
+  "since": "2024-04-08",
+  "stage": "Pre-Application"
+ },
+ "plat-crown-ave-townhomes": {
+  "exact": false,
+  "since": "2024-04-22",
+  "stage": "Pre-Application"
+ },
+ "plat-east-5th-ave-townhomes": {
+  "exact": false,
+  "since": "2024-02-22",
+  "stage": "Pre-Application"
+ },
+ "plat-lacey-townhomes": {
+  "exact": false,
+  "since": "2025-03-10",
+  "stage": "Pre-Application"
+ },
+ "plat-sun-on-summit-townhomes": {
+  "exact": false,
+  "since": "2025-02-07",
+  "stage": "Pre-Application"
+ },
+ "plat-thor-townhomes": {
+  "exact": false,
+  "since": "2024-03-07",
   "stage": "Pre-Application"
  }
 }

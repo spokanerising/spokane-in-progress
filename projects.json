@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-28T22:12:06.879721+00:00",
+  "builtAt": "2026-11-28T22:29:20.176197+00:00",
   "sourceDates": {
     "monthlyTables": "2026-05-31",
     "zoning": "2026-11-27",
@@ -33,6 +33,372 @@
   ],
   "projects": [
     {
+      "id": "city-b2322189bldc",
+      "name": "NODO Sinto",
+      "address": "1335 N Normandie St",
+      "neighborhood": "Emerson/Garfield",
+      "parcelId": "35181.0511",
+      "lat": 47.670409399332335,
+      "lng": -117.41486086181222,
+      "status": "Under Construction",
+      "statusUpdated": "2026-11-28",
+      "stageSource": "city permit records: water meter permit filed since the building permit",
+      "lastVerified": "2026-11-28",
+      "projectType": "Apartments",
+      "units": 24,
+      "unitsSource": "city monthly permit report (as of 2026-05-31)",
+      "stories": null,
+      "description": "",
+      "permitNumbers": [
+        "B2322189BLDC"
+      ],
+      "permits": [
+        {
+          "id": "B2322189BLDC",
+          "type": "Commercial Building New",
+          "status": "Issued",
+          "opened": "2023-12-20",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=23BCN&capID2=00000&capID3=00571&agencyCode=SPOKANE&IsToShowInspection="
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Under Construction",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Apartments"
+        },
+        {
+          "label": "Housing units",
+          "value": "24",
+          "kind": "text"
+        },
+        {
+          "label": "Permit application",
+          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=23BCN&capID2=00000&capID3=00571&agencyCode=SPOKANE&IsToShowInspection=",
+          "kind": "link"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane permit records",
+          "kind": "text"
+        }
+      ],
+      "buildingType": "Apartments",
+      "buildingTypeInferred": true,
+      "middleHousing": false,
+      "neighborhoodCouncil": "Emerson/Garfield",
+      "councilDistrict": 3,
+      "parcels": [
+        "35181.0511"
+      ],
+      "acres": 0.49,
+      "homesPerAcre": 49.0,
+      "zone": "OR-150",
+      "zoneBase": "OR",
+      "zoneGroup": "Commercial & mixed use",
+      "zoneName": "Office Retail",
+      "transitMiles": 0.09,
+      "transitStop": "Mission @ Calispel",
+      "transitRoutes": [
+        "28"
+      ],
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": true,
+      "qct": true,
+      "tract": "53063002400",
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [
+        {
+          "date": "2023-12-20",
+          "label": "Building permit filed",
+          "estimated": false
+        },
+        {
+          "date": "2026-09-25",
+          "label": "Water meter permit filed",
+          "estimated": false
+        }
+      ],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
+      "id": "city-b2400924bldc",
+      "name": "NODO Normandie",
+      "address": "115 W Mission Ave & 127 W Mission Ave",
+      "neighborhood": "Emerson/Garfield",
+      "parcelId": "35181.0208",
+      "lat": 47.67160485491862,
+      "lng": -117.41344325471684,
+      "status": "Under Construction",
+      "statusUpdated": "2026-11-28",
+      "stageSource": "city permit records: water meter permit filed since the building permit",
+      "lastVerified": "2026-11-28",
+      "projectType": "Apartments",
+      "units": 236,
+      "unitsSource": "city monthly permit report (as of 2026-05-31)",
+      "stories": null,
+      "description": "",
+      "permitNumbers": [
+        "B2400924BLDC",
+        "B2400927BLDC",
+        "B2400929BLDC",
+        "B2400931BLDC",
+        "B2400932BLDC"
+      ],
+      "permits": [
+        {
+          "id": "B2400924BLDC",
+          "type": "Commercial Building New",
+          "status": "Issued",
+          "opened": "2024-01-17",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00025&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2400927BLDC",
+          "type": "Commercial Building New",
+          "status": "Issued",
+          "opened": "2024-01-17",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00026&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2400929BLDC",
+          "type": "Commercial Building New",
+          "status": "Issued",
+          "opened": "2024-01-17",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00027&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2400931BLDC",
+          "type": "Commercial Building New",
+          "status": "Issued",
+          "opened": "2024-01-17",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00028&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2400932BLDC",
+          "type": "Commercial Building New",
+          "status": "Issued",
+          "opened": "2024-01-17",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00029&agencyCode=SPOKANE&IsToShowInspection="
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Under Construction",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Apartments"
+        },
+        {
+          "label": "Housing units",
+          "value": "236",
+          "kind": "text"
+        },
+        {
+          "label": "Permit application",
+          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00025&agencyCode=SPOKANE&IsToShowInspection=",
+          "kind": "link"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane permit records",
+          "kind": "text"
+        }
+      ],
+      "buildingType": "Apartments",
+      "buildingTypeInferred": true,
+      "middleHousing": false,
+      "neighborhoodCouncil": "Emerson/Garfield",
+      "councilDistrict": 3,
+      "parcels": [
+        "35181.0208"
+      ],
+      "acres": 1.58,
+      "homesPerAcre": 149.4,
+      "zone": "OR-150",
+      "zoneBase": "OR",
+      "zoneGroup": "Commercial & mixed use",
+      "zoneName": "Office Retail",
+      "transitMiles": 0.08,
+      "transitStop": "Mission @ Division",
+      "transitRoutes": [
+        "28"
+      ],
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": true,
+      "qct": true,
+      "tract": "53063002400",
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [
+        {
+          "date": "2024-01-17",
+          "label": "First of 5 building permits filed",
+          "estimated": false
+        },
+        {
+          "date": "2026-10-15",
+          "label": "Water meter permit filed",
+          "estimated": false
+        }
+      ],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
+      "id": "city-b2406546bldc",
+      "name": "The Vistas Townhomes - Phase 3",
+      "address": "4408 N Dapple St",
+      "neighborhood": "Hillyard",
+      "parcelId": "35022.0101",
+      "lat": 47.69721104336213,
+      "lng": -117.34444860476589,
+      "status": "Complete",
+      "statusUpdated": "2026-11-28",
+      "stageSource": "city permit records: every building permit is finaled",
+      "lastVerified": "2026-11-28",
+      "projectType": "Townhomes",
+      "units": 43,
+      "unitsSource": "city monthly permit report (as of 2026-05-31)",
+      "stories": null,
+      "description": "",
+      "permitNumbers": [
+        "B2406546BLDC",
+        "B2406547BLDC"
+      ],
+      "permits": [
+        {
+          "id": "B2406546BLDC",
+          "type": "Commercial Building New",
+          "status": "CO Final",
+          "opened": "2024-04-19",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00287&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2406547BLDC",
+          "type": "Commercial Building New",
+          "status": "CO Final",
+          "opened": "2024-04-19",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00288&agencyCode=SPOKANE&IsToShowInspection="
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Complete",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Townhomes (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "43",
+          "kind": "text"
+        },
+        {
+          "label": "Plat",
+          "value": "The Vistas at Beacon Hill: 36-lot planned unit development; preliminary plat on file",
+          "kind": "text"
+        },
+        {
+          "label": "Permit application",
+          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00287&agencyCode=SPOKANE&IsToShowInspection=",
+          "kind": "link"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane permit records",
+          "kind": "text"
+        }
+      ],
+      "plat": {
+        "name": "The Vistas at Beacon Hill",
+        "lots": 36,
+        "type": "PUD",
+        "finalDate": ""
+      },
+      "buildingType": "Townhomes",
+      "buildingTypeInferred": true,
+      "middleHousing": true,
+      "neighborhoodCouncil": "Hillyard",
+      "councilDistrict": 1,
+      "parcels": [
+        "35022.0101"
+      ],
+      "zone": "R1",
+      "zoneBase": "R1",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential",
+      "transitMiles": 0.95,
+      "transitStop": "Market @ Heroy",
+      "transitRoutes": [
+        "33"
+      ],
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": false,
+      "qct": false,
+      "tract": "53063014400",
+      "fireHazard": 1,
+      "wui": "intermix",
+      "milestones": [
+        {
+          "date": "2024-04-19",
+          "label": "First of 2 building permits filed",
+          "estimated": false
+        },
+        {
+          "date": "2024-11-25",
+          "label": "Water meter permit filed",
+          "estimated": false
+        },
+        {
+          "date": "2025-01-22",
+          "label": "First trade permit filed; construction likely under way",
+          "estimated": true
+        }
+      ],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
       "id": "city-b2604501bldc",
       "name": "Bethany Apartments",
       "address": "3203 E 27th Ave & 3215 E 27th Ave",
@@ -41,7 +407,7 @@
       "lat": 47.63045279006967,
       "lng": -117.36267714754433,
       "status": "Under Construction",
-      "statusUpdated": "2026-11-27",
+      "statusUpdated": "2026-11-28",
       "stageSource": "edited by hand on 2026-11-27",
       "lastVerified": "2026-11-28",
       "projectType": "Apartments",
@@ -83,7 +449,8 @@
       "docUrl": "",
       "docLabel": "",
       "sourceUrls": [
-        "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-11-23.pdf"
+        "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-11-23.pdf",
+        "https://static.spokanecity.org/documents/chhs/funding-opportunities/2025-affordable-housing-and-tbra-funded-amounts.pdf"
       ],
       "autoAdded": true,
       "fields": [
@@ -113,6 +480,11 @@
           "kind": "text"
         },
         {
+          "label": "Funding",
+          "value": "City of Spokane 2025 affordable housing round $885,000 (2025)",
+          "kind": "text"
+        },
+        {
           "label": "Permit application",
           "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BCN&capID2=00000&capID3=00170&agencyCode=SPOKANE&IsToShowInspection=",
           "kind": "link"
@@ -123,6 +495,7 @@
           "kind": "text"
         }
       ],
+      "incomeRestricted": null,
       "edited": [
         "status"
       ],
@@ -160,8 +533,221 @@
           "estimated": false
         },
         {
+          "date": "2026-09-04",
+          "label": "Water meter permit filed",
+          "estimated": false
+        },
+        {
           "date": "2026-11-16",
           "label": "Building permit issued",
+          "estimated": false
+        }
+      ],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
+      "id": "city-b2604790bldr",
+      "name": "3321 W 4th Ave Duplex",
+      "address": "3321 W 4th Ave",
+      "neighborhood": "West Hills",
+      "parcelId": "25231.4304",
+      "lat": 47.652583749430754,
+      "lng": -117.46133220895126,
+      "status": "Under Construction",
+      "statusUpdated": "2026-11-28",
+      "stageSource": "city permit records: water meter permit filed since the building permit",
+      "lastVerified": "2026-11-28",
+      "projectType": "Duplex",
+      "units": 2,
+      "unitsSource": "permit description",
+      "stories": null,
+      "description": "",
+      "permitNumbers": [
+        "B2604790BLDR"
+      ],
+      "permits": [
+        {
+          "id": "B2604790BLDR",
+          "type": "Residential Building Permit",
+          "status": "Issued",
+          "opened": "2026-04-06",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BRN&capID2=00000&capID3=00352&agencyCode=SPOKANE&IsToShowInspection="
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Under Construction",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Duplex (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "2",
+          "kind": "text"
+        },
+        {
+          "label": "Permit application",
+          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BRN&capID2=00000&capID3=00352&agencyCode=SPOKANE&IsToShowInspection=",
+          "kind": "link"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane permit records",
+          "kind": "text"
+        }
+      ],
+      "buildingType": "Duplex",
+      "buildingTypeInferred": true,
+      "middleHousing": true,
+      "neighborhoodCouncil": "West Hills",
+      "councilDistrict": 2,
+      "parcels": [
+        "25231.4304"
+      ],
+      "acres": 0.14,
+      "homesPerAcre": 14.3,
+      "zone": "R1",
+      "zoneBase": "R1",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential",
+      "transitMiles": 0.27,
+      "transitStop": "Government Way @ G St.",
+      "transitRoutes": [
+        "20"
+      ],
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": false,
+      "qct": false,
+      "tract": "53063003800",
+      "fireHazard": 0,
+      "wui": "interface",
+      "milestones": [
+        {
+          "date": "2026-04-06",
+          "label": "Building permit filed",
+          "estimated": false
+        },
+        {
+          "date": "2026-08-27",
+          "label": "Water meter permit filed",
+          "estimated": false
+        }
+      ],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
+      "id": "city-b2606433bldr",
+      "name": "2020 E Francis Ave Duplex",
+      "address": "2020 E Francis Ave",
+      "neighborhood": "Whitman",
+      "parcelId": "36332.0103",
+      "lat": 47.71466950422266,
+      "lng": -117.37932073427652,
+      "status": "Under Construction",
+      "statusUpdated": "2026-11-28",
+      "stageSource": "city permit records: water meter permit filed since the building permit",
+      "lastVerified": "2026-11-28",
+      "projectType": "Duplex",
+      "units": 2,
+      "unitsSource": "permit description",
+      "stories": null,
+      "description": "",
+      "permitNumbers": [
+        "B2606433BLDR"
+      ],
+      "permits": [
+        {
+          "id": "B2606433BLDR",
+          "type": "Residential Building Permit",
+          "status": "Issued",
+          "opened": "2026-05-03",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BRN&capID2=00000&capID3=00476&agencyCode=SPOKANE&IsToShowInspection="
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Under Construction",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Duplex (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "2",
+          "kind": "text"
+        },
+        {
+          "label": "Permit application",
+          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BRN&capID2=00000&capID3=00476&agencyCode=SPOKANE&IsToShowInspection=",
+          "kind": "link"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane permit records",
+          "kind": "text"
+        }
+      ],
+      "buildingType": "Duplex",
+      "buildingTypeInferred": true,
+      "middleHousing": true,
+      "neighborhoodCouncil": "Whitman",
+      "councilDistrict": 1,
+      "parcels": [
+        "36332.0103"
+      ],
+      "acres": 0.14,
+      "homesPerAcre": 14.3,
+      "zone": "O-35",
+      "zoneBase": "O",
+      "zoneGroup": "Commercial & mixed use",
+      "zoneName": "Office",
+      "transitMiles": 0.74,
+      "transitStop": "Nevada @ Francis",
+      "transitRoutes": [
+        "28"
+      ],
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": false,
+      "qct": true,
+      "tract": "53063000301",
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [
+        {
+          "date": "2026-05-03",
+          "label": "Building permit filed",
+          "estimated": false
+        },
+        {
+          "date": "2026-09-24",
+          "label": "Water meter permit filed",
           "estimated": false
         }
       ],
@@ -536,6 +1122,11 @@
         {
           "date": "2026-03-31",
           "label": "First of 2 building permits filed",
+          "estimated": false
+        },
+        {
+          "date": "2026-11-05",
+          "label": "Water meter permit filed",
           "estimated": false
         },
         {
@@ -1652,6 +2243,11 @@
           "value": "Townhomes (middle housing)"
         },
         {
+          "label": "Funding",
+          "value": "City of Spokane 2025 affordable housing round $1,000,000 (2025)",
+          "kind": "text"
+        },
+        {
           "label": "Housing units",
           "value": "11",
           "kind": "text"
@@ -1687,6 +2283,7 @@
           "kind": "text"
         }
       ],
+      "incomeRestricted": null,
       "edited": [
         "architect",
         "description",
@@ -2305,7 +2902,7 @@
     },
     {
       "id": "city-b2609293bldr",
-      "name": "1307 W Decatur Ave Duplex",
+      "name": "Decatur Ave & Adams St Townhomes",
       "address": "1307 W Decatur Ave",
       "neighborhood": "North Hill",
       "parcelId": "36312.2022",
@@ -2315,7 +2912,7 @@
       "statusUpdated": "2026-09-02",
       "stageSource": "city permit records: 2 trade permit(s) issued since the building permit",
       "lastVerified": "2026-11-28",
-      "projectType": "Duplex",
+      "projectType": "Townhomes",
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
@@ -2356,11 +2953,16 @@
         {
           "kind": "text",
           "label": "Building type",
-          "value": "Duplex (middle housing)"
+          "value": "Townhomes (middle housing)"
         },
         {
           "label": "Housing units",
           "value": "2",
+          "kind": "text"
+        },
+        {
+          "label": "Plat",
+          "value": "Decatur Ave & Adams St Townhomes: 5-lot short plat; preliminary plat on file",
           "kind": "text"
         },
         {
@@ -2374,7 +2976,13 @@
           "kind": "text"
         }
       ],
-      "buildingType": "Duplex",
+      "plat": {
+        "name": "Decatur Ave & Adams St Townhomes",
+        "lots": 5,
+        "type": "SP",
+        "finalDate": ""
+      },
+      "buildingType": "Townhomes",
       "buildingTypeInferred": true,
       "middleHousing": true,
       "neighborhoodCouncil": "North Hill",
@@ -2636,6 +3244,11 @@
         {
           "date": "2026-07-30",
           "label": "Building permit issued",
+          "estimated": false
+        },
+        {
+          "date": "2026-08-18",
+          "label": "Water meter permit filed",
           "estimated": false
         },
         {
@@ -2918,6 +3531,11 @@
           "date": "2026-08-19",
           "label": "First trade permit filed; construction likely under way",
           "estimated": true
+        },
+        {
+          "date": "2026-08-28",
+          "label": "Water meter permit filed",
+          "estimated": false
         }
       ],
       "stageSinceExact": false,
@@ -3016,6 +3634,11 @@
         {
           "date": "2026-04-20",
           "label": "Building permit filed",
+          "estimated": false
+        },
+        {
+          "date": "2026-07-15",
+          "label": "Water meter permit filed",
           "estimated": false
         },
         {
@@ -3164,6 +3787,11 @@
           "date": "2026-08-11",
           "label": "First trade permit filed; construction likely under way",
           "estimated": true
+        },
+        {
+          "date": "2026-09-23",
+          "label": "Water meter permit filed",
+          "estimated": false
         }
       ],
       "stageSinceExact": false,
@@ -3294,6 +3922,11 @@
           "date": "2026-08-06",
           "label": "First trade permit filed; construction likely under way",
           "estimated": true
+        },
+        {
+          "date": "2026-08-14",
+          "label": "Water meter permit filed",
+          "estimated": false
         }
       ],
       "stageSinceExact": false,
@@ -3439,7 +4072,8 @@
       "docUrl": "",
       "docLabel": "",
       "sourceUrls": [
-        "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-08-02.pdf"
+        "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-08-02.pdf",
+        "https://static.spokanecity.org/documents/citycouncil/updated-draft-agendas/2026/02/city-council-updated-draft-agenda-2026-02-09.pdf"
       ],
       "autoAdded": true,
       "fields": [
@@ -3469,6 +4103,11 @@
           "kind": "text"
         },
         {
+          "label": "MFTE contract",
+          "value": "Conditional contract for 113 homes, 8-year exemption; approved Feb. 9, 2026",
+          "kind": "text"
+        },
+        {
           "label": "Permit application",
           "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BCN&capID2=00000&capID3=00008&agencyCode=SPOKANE&IsToShowInspection=",
           "kind": "link"
@@ -3479,6 +4118,12 @@
           "kind": "text"
         }
       ],
+      "mfteContract": {
+        "date": "2026-02-09",
+        "units": 113,
+        "exemption": 8,
+        "url": "https://static.spokanecity.org/documents/citycouncil/updated-draft-agendas/2026/02/city-council-updated-draft-agenda-2026-02-09.pdf"
+      },
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -4136,6 +4781,11 @@
           "estimated": false
         },
         {
+          "date": "2026-05-13",
+          "label": "Water meter permit filed",
+          "estimated": false
+        },
+        {
           "date": "2026-07-01",
           "label": "First trade permit filed; construction likely under way",
           "estimated": true
@@ -4178,7 +4828,9 @@
       "imageCredit": "",
       "docUrl": "",
       "docLabel": "Project documents (PDF)",
-      "sourceUrls": [],
+      "sourceUrls": [
+        "https://static.spokanecity.org/documents/officialgazettes/2026/09/official-gazette-2026-09-30.pdf"
+      ],
       "fields": [
         {
           "label": "Stage",
@@ -4221,11 +4873,22 @@
           "kind": "text"
         },
         {
+          "label": "MFTE contract",
+          "value": "Conditional contract for 12 homes, 8-year exemption; approved Sept. 30, 2026",
+          "kind": "text"
+        },
+        {
           "label": "Permit application",
           "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BCN&capID2=00000&capID3=00288&agencyCode=SPOKANE&IsToShowInspection=",
           "kind": "link"
         }
       ],
+      "mfteContract": {
+        "date": "2026-09-30",
+        "units": 12,
+        "exemption": 8,
+        "url": "https://static.spokanecity.org/documents/officialgazettes/2026/09/official-gazette-2026-09-30.pdf"
+      },
       "buildingType": "Townhomes",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -4646,6 +5309,11 @@
           "estimated": false
         },
         {
+          "date": "2026-06-01",
+          "label": "Water meter permit filed",
+          "estimated": false
+        },
+        {
           "date": "2026-06-22",
           "label": "First trade permit filed; construction likely under way",
           "estimated": true
@@ -4747,6 +5415,11 @@
         {
           "date": "2026-02-25",
           "label": "Building permit filed",
+          "estimated": false
+        },
+        {
+          "date": "2026-04-28",
+          "label": "Water meter permit filed",
           "estimated": false
         },
         {
@@ -5144,6 +5817,11 @@
         {
           "date": "2024-09-06",
           "label": "First of 4 building permits filed",
+          "estimated": false
+        },
+        {
+          "date": "2025-10-30",
+          "label": "Water meter permit filed",
           "estimated": false
         },
         {
@@ -5753,9 +6431,9 @@
       "parcelId": "35181.2923",
       "lat": 47.67053522914457,
       "lng": -117.41951762192117,
-      "status": "Approved",
+      "status": "Under Construction",
       "statusUpdated": "2026-05-22",
-      "stageSource": "sheet",
+      "stageSource": "city permit records: water meter permit filed since the building permit",
       "lastVerified": "2026-08-28",
       "projectType": "Apartments",
       "units": 9,
@@ -5783,7 +6461,7 @@
       "fields": [
         {
           "label": "Stage",
-          "value": "Approved",
+          "value": "Under Construction",
           "kind": "text"
         },
         {
@@ -5862,6 +6540,11 @@
         {
           "date": "2026-11-18",
           "label": "Building permit issued",
+          "estimated": false
+        },
+        {
+          "date": "2026-11-20",
+          "label": "Water meter permit filed",
           "estimated": false
         }
       ],
@@ -5993,6 +6676,11 @@
         {
           "date": "2026-01-23",
           "label": "First of 2 building permits filed",
+          "estimated": false
+        },
+        {
+          "date": "2026-05-04",
+          "label": "Water meter permit filed",
           "estimated": false
         },
         {
@@ -6144,6 +6832,93 @@
           "slug": "eighty8-architecture"
         }
       ]
+    },
+    {
+      "id": "mfte-2002-n-monroe-st",
+      "name": "2002 N Monroe St Multifamily",
+      "address": "2002 N Monroe St",
+      "neighborhood": "Emerson/Garfield",
+      "parcelId": "",
+      "lat": 47.676111318202,
+      "lng": -117.426332741452,
+      "status": "Pre-Application",
+      "statusUpdated": "2026-05-18",
+      "stageSource": "city MFTE contract approved May 18, 2026; no building permit yet",
+      "lastVerified": "2026-05-18",
+      "projectType": "Apartments",
+      "units": 43,
+      "unitsSource": "city MFTE contract",
+      "stories": null,
+      "description": "",
+      "permitNumbers": [],
+      "permits": [],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [
+        "https://static.spokanecity.org/documents/bcc/committees/urban-development/agendas/2026/05/urbdev-agenda-2026-05-18.pdf"
+      ],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Apartments"
+        },
+        {
+          "label": "Housing units",
+          "value": "43",
+          "kind": "text"
+        },
+        {
+          "label": "MFTE contract",
+          "value": "Conditional contract for 43 homes, 8-year exemption; approved May 18, 2026",
+          "kind": "text"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane MFTE contract (City Council)",
+          "kind": "text"
+        }
+      ],
+      "mfteContract": {
+        "date": "2026-05-18",
+        "units": 43,
+        "exemption": 8,
+        "url": "https://static.spokanecity.org/documents/bcc/committees/urban-development/agendas/2026/05/urbdev-agenda-2026-05-18.pdf"
+      },
+      "buildingType": "Apartments",
+      "buildingTypeInferred": true,
+      "middleHousing": false,
+      "neighborhoodCouncil": "Emerson/Garfield",
+      "councilDistrict": 3,
+      "parcels": [],
+      "zone": "CC2-DC",
+      "zoneBase": "CC2",
+      "zoneGroup": "Centers & Corridors",
+      "zoneName": "Centers & Corridors",
+      "transitMiles": 0.09,
+      "transitStop": "Monroe @ Indiana",
+      "transitRoutes": [
+        "4"
+      ],
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": false,
+      "qct": false,
+      "tract": "53063001900",
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [],
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "B2607178BLDC",
@@ -6348,7 +7123,9 @@
       "imageCredit": "",
       "docUrl": "",
       "docLabel": "Project documents (PDF)",
-      "sourceUrls": [],
+      "sourceUrls": [
+        "https://static.spokanecity.org/documents/chhs/funding-opportunities/2025-affordable-housing-and-tbra-funded-amounts.pdf"
+      ],
       "fields": [
         {
           "label": "Stage",
@@ -6391,11 +7168,17 @@
           "kind": "text"
         },
         {
+          "label": "Funding",
+          "value": "City of Spokane 2025 affordable housing round $1,599,098 (2025)",
+          "kind": "text"
+        },
+        {
           "label": "Permit application",
           "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BCN&capID2=00000&capID3=00231&agencyCode=SPOKANE&IsToShowInspection=",
           "kind": "link"
         }
       ],
+      "incomeRestricted": null,
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -6549,105 +7332,6 @@
       "people": []
     },
     {
-      "id": "city-b2606433bldr",
-      "name": "2020 E Francis Ave Duplex",
-      "address": "2020 E Francis Ave",
-      "neighborhood": "Whitman",
-      "parcelId": "36332.0103",
-      "lat": 47.71466950422266,
-      "lng": -117.37932073427652,
-      "status": "Approved",
-      "statusUpdated": "2026-05-03",
-      "stageSource": "city permit records: building permit issued",
-      "lastVerified": "2026-11-28",
-      "projectType": "Duplex",
-      "units": 2,
-      "unitsSource": "permit description",
-      "stories": null,
-      "description": "",
-      "permitNumbers": [
-        "B2606433BLDR"
-      ],
-      "permits": [
-        {
-          "id": "B2606433BLDR",
-          "type": "Residential Building Permit",
-          "status": "Issued",
-          "opened": "2026-05-03",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BRN&capID2=00000&capID3=00476&agencyCode=SPOKANE&IsToShowInspection="
-        }
-      ],
-      "drbFile": "",
-      "imageUrl": "",
-      "imageCredit": "",
-      "docUrl": "",
-      "docLabel": "",
-      "sourceUrls": [],
-      "autoAdded": true,
-      "fields": [
-        {
-          "label": "Stage",
-          "value": "Approved",
-          "kind": "text"
-        },
-        {
-          "kind": "text",
-          "label": "Building type",
-          "value": "Duplex (middle housing)"
-        },
-        {
-          "label": "Housing units",
-          "value": "2",
-          "kind": "text"
-        },
-        {
-          "label": "Permit application",
-          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BRN&capID2=00000&capID3=00476&agencyCode=SPOKANE&IsToShowInspection=",
-          "kind": "link"
-        },
-        {
-          "label": "Source",
-          "value": "City of Spokane permit records",
-          "kind": "text"
-        }
-      ],
-      "buildingType": "Duplex",
-      "buildingTypeInferred": true,
-      "middleHousing": true,
-      "neighborhoodCouncil": "Whitman",
-      "councilDistrict": 1,
-      "parcels": [
-        "36332.0103"
-      ],
-      "acres": 0.14,
-      "homesPerAcre": 14.3,
-      "zone": "O-35",
-      "zoneBase": "O",
-      "zoneGroup": "Commercial & mixed use",
-      "zoneName": "Office",
-      "transitMiles": 0.74,
-      "transitStop": "Nevada @ Francis",
-      "transitRoutes": [
-        "28"
-      ],
-      "historicDistrict": "",
-      "mfteArea": "STIA",
-      "oz2": false,
-      "qct": true,
-      "tract": "53063000301",
-      "fireHazard": 0,
-      "wui": "",
-      "milestones": [
-        {
-          "date": "2026-05-03",
-          "label": "Building permit filed",
-          "estimated": false
-        }
-      ],
-      "stageSinceExact": false,
-      "people": []
-    },
-    {
       "id": "B2606311BLDC",
       "name": "37 E Everett Triplex",
       "address": "37 E Everett Ave",
@@ -6795,6 +7479,11 @@
           "date": "2026-08-25",
           "label": "First trade permit filed; construction likely under way",
           "estimated": true
+        },
+        {
+          "date": "2026-10-05",
+          "label": "Water meter permit filed",
+          "estimated": false
         }
       ],
       "stageSinceExact": true,
@@ -6959,107 +7648,8 @@
       ]
     },
     {
-      "id": "city-b2604790bldr",
-      "name": "3321 W 4th Ave Duplex",
-      "address": "3321 W 4th Ave",
-      "neighborhood": "West Hills",
-      "parcelId": "25231.4304",
-      "lat": 47.652583749430754,
-      "lng": -117.46133220895126,
-      "status": "Approved",
-      "statusUpdated": "2026-04-06",
-      "stageSource": "city permit records: building permit issued",
-      "lastVerified": "2026-11-28",
-      "projectType": "Duplex",
-      "units": 2,
-      "unitsSource": "permit description",
-      "stories": null,
-      "description": "",
-      "permitNumbers": [
-        "B2604790BLDR"
-      ],
-      "permits": [
-        {
-          "id": "B2604790BLDR",
-          "type": "Residential Building Permit",
-          "status": "Issued",
-          "opened": "2026-04-06",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BRN&capID2=00000&capID3=00352&agencyCode=SPOKANE&IsToShowInspection="
-        }
-      ],
-      "drbFile": "",
-      "imageUrl": "",
-      "imageCredit": "",
-      "docUrl": "",
-      "docLabel": "",
-      "sourceUrls": [],
-      "autoAdded": true,
-      "fields": [
-        {
-          "label": "Stage",
-          "value": "Approved",
-          "kind": "text"
-        },
-        {
-          "kind": "text",
-          "label": "Building type",
-          "value": "Duplex (middle housing)"
-        },
-        {
-          "label": "Housing units",
-          "value": "2",
-          "kind": "text"
-        },
-        {
-          "label": "Permit application",
-          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BRN&capID2=00000&capID3=00352&agencyCode=SPOKANE&IsToShowInspection=",
-          "kind": "link"
-        },
-        {
-          "label": "Source",
-          "value": "City of Spokane permit records",
-          "kind": "text"
-        }
-      ],
-      "buildingType": "Duplex",
-      "buildingTypeInferred": true,
-      "middleHousing": true,
-      "neighborhoodCouncil": "West Hills",
-      "councilDistrict": 2,
-      "parcels": [
-        "25231.4304"
-      ],
-      "acres": 0.14,
-      "homesPerAcre": 14.3,
-      "zone": "R1",
-      "zoneBase": "R1",
-      "zoneGroup": "Residential",
-      "zoneName": "Residential",
-      "transitMiles": 0.27,
-      "transitStop": "Government Way @ G St.",
-      "transitRoutes": [
-        "20"
-      ],
-      "historicDistrict": "",
-      "mfteArea": "STIA",
-      "oz2": false,
-      "qct": false,
-      "tract": "53063003800",
-      "fireHazard": 0,
-      "wui": "interface",
-      "milestones": [
-        {
-          "date": "2026-04-06",
-          "label": "Building permit filed",
-          "estimated": false
-        }
-      ],
-      "stageSinceExact": false,
-      "people": []
-    },
-    {
       "id": "city-b2322426bldr",
-      "name": "2415 W Mission Ave Duplexes",
+      "name": "West Mission Ave Townhomes",
       "address": "2415 W Mission Ave & 2413 W Mission Ave and 4 more",
       "neighborhood": "West Central",
       "parcelId": "25132.1126",
@@ -7069,7 +7659,7 @@
       "statusUpdated": "2026-04-03",
       "stageSource": "city permit records: 2 of 6 buildings finaled",
       "lastVerified": "2026-11-28",
-      "projectType": "Duplex",
+      "projectType": "Townhomes",
       "units": 10,
       "unitsSource": "permit description",
       "stories": null,
@@ -7142,11 +7732,16 @@
         {
           "kind": "text",
           "label": "Building type",
-          "value": "Duplex (middle housing)"
+          "value": "Townhomes (middle housing)"
         },
         {
           "label": "Housing units",
           "value": "10",
+          "kind": "text"
+        },
+        {
+          "label": "Plat",
+          "value": "West Mission Ave Townhomes: 2-lot short plat; preliminary plat on file",
           "kind": "text"
         },
         {
@@ -7160,7 +7755,13 @@
           "kind": "text"
         }
       ],
-      "buildingType": "Duplex",
+      "plat": {
+        "name": "West Mission Ave Townhomes",
+        "lots": 2,
+        "type": "SP",
+        "finalDate": ""
+      },
+      "buildingType": "Townhomes",
       "buildingTypeInferred": true,
       "middleHousing": true,
       "neighborhoodCouncil": "West Central",
@@ -7189,6 +7790,11 @@
         {
           "date": "2023-12-27",
           "label": "First of 6 building permits filed",
+          "estimated": false
+        },
+        {
+          "date": "2024-02-20",
+          "label": "Water meter permit filed",
           "estimated": false
         },
         {
@@ -7381,6 +7987,11 @@
         {
           "date": "2024-09-27",
           "label": "Building permit filed",
+          "estimated": false
+        },
+        {
+          "date": "2025-08-22",
+          "label": "Water meter permit filed",
           "estimated": false
         },
         {
@@ -7819,7 +8430,9 @@
       "imageCredit": "",
       "docUrl": "",
       "docLabel": "",
-      "sourceUrls": [],
+      "sourceUrls": [
+        "https://static.spokanecity.org/documents/officialgazettes/2026/08/official-gazette-2026-08-05.pdf"
+      ],
       "autoAdded": true,
       "fields": [
         {
@@ -7831,6 +8444,11 @@
           "kind": "text",
           "label": "Building type",
           "value": "Townhomes (middle housing)"
+        },
+        {
+          "label": "MFTE contract",
+          "value": "Conditional contract for 8 homes, 8-year exemption; approved July 22, 2026",
+          "kind": "text"
         },
         {
           "label": "Housing units",
@@ -7858,6 +8476,12 @@
           "kind": "text"
         }
       ],
+      "mfteContract": {
+        "date": "2026-07-22",
+        "units": 8,
+        "exemption": 8,
+        "url": "https://static.spokanecity.org/documents/officialgazettes/2026/08/official-gazette-2026-08-05.pdf"
+      },
       "edited": [
         "architect",
         "description",
@@ -8251,6 +8875,11 @@
           "estimated": false
         },
         {
+          "date": "2025-12-29",
+          "label": "Water meter permit filed",
+          "estimated": false
+        },
+        {
           "date": "2026-02-02",
           "label": "First trade permit filed; construction likely under way",
           "estimated": true
@@ -8352,6 +8981,11 @@
         {
           "date": "2025-04-07",
           "label": "Building permit filed",
+          "estimated": false
+        },
+        {
+          "date": "2025-10-14",
+          "label": "Water meter permit filed",
           "estimated": false
         },
         {
@@ -8498,7 +9132,9 @@
       "imageCredit": "",
       "docUrl": "",
       "docLabel": "",
-      "sourceUrls": [],
+      "sourceUrls": [
+        "https://static.spokanecity.org/documents/citycouncil/draft-agendas/2025/02/city-council-draft-agenda-2025-02-03.pdf"
+      ],
       "autoAdded": true,
       "fields": [
         {
@@ -8517,6 +9153,11 @@
           "kind": "text"
         },
         {
+          "label": "MFTE contract",
+          "value": "Conditional contract for 38 homes; approved Feb. 3, 2025",
+          "kind": "text"
+        },
+        {
           "label": "Permit application",
           "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BCN&capID2=00000&capID3=00025&agencyCode=SPOKANE&IsToShowInspection=",
           "kind": "link"
@@ -8527,6 +9168,12 @@
           "kind": "text"
         }
       ],
+      "mfteContract": {
+        "date": "2025-02-03",
+        "units": 38,
+        "exemption": null,
+        "url": "https://static.spokanecity.org/documents/citycouncil/draft-agendas/2025/02/city-council-draft-agenda-2025-02-03.pdf"
+      },
       "buildingType": "Conversion or addition",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -8643,7 +9290,8 @@
       "docUrl": "",
       "docLabel": "",
       "sourceUrls": [
-        "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-04-05.pdf"
+        "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-04-05.pdf",
+        "https://static.spokanecity.org/documents/citycouncil/final-agendas/2025/03/city-council-final-agenda-2025-03-31.pdf"
       ],
       "autoAdded": true,
       "fields": [
@@ -8673,6 +9321,11 @@
           "kind": "text"
         },
         {
+          "label": "MFTE contract",
+          "value": "Conditional contract for 4 homes, 12-year exemption; approved March 31, 2025",
+          "kind": "text"
+        },
+        {
           "label": "Permit application",
           "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BCN&capID2=00000&capID3=00328&agencyCode=SPOKANE&IsToShowInspection=",
           "kind": "link"
@@ -8683,6 +9336,12 @@
           "kind": "text"
         }
       ],
+      "mfteContract": {
+        "date": "2025-03-31",
+        "units": 4,
+        "exemption": 12,
+        "url": "https://static.spokanecity.org/documents/citycouncil/final-agendas/2025/03/city-council-final-agenda-2025-03-31.pdf"
+      },
       "buildingType": "Townhomes",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -9229,6 +9888,104 @@
       ]
     },
     {
+      "id": "mfte-1728-e-hartson-ave",
+      "name": "1728 E Hartson Ave Multifamily",
+      "address": "1728 E Hartson Ave",
+      "neighborhood": "East Central",
+      "parcelId": "",
+      "lat": 47.649757220588,
+      "lng": -117.384751501102,
+      "status": "Pre-Application",
+      "statusUpdated": "2025-10-22",
+      "stageSource": "city MFTE contract approved Oct. 22, 2025; no building permit yet",
+      "lastVerified": "2025-10-22",
+      "projectType": "Apartments",
+      "units": 8,
+      "unitsSource": "city MFTE contract",
+      "stories": null,
+      "description": "",
+      "permitNumbers": [],
+      "permits": [],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [
+        "https://static.spokanecity.org/documents/officialgazettes/2025/10/official-gazette-2025-10-22.pdf"
+      ],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Apartments"
+        },
+        {
+          "label": "Housing units",
+          "value": "8",
+          "kind": "text"
+        },
+        {
+          "label": "MFTE contract",
+          "value": "Conditional contract for 8 homes, 8-year exemption; approved Oct. 22, 2025",
+          "kind": "text"
+        },
+        {
+          "label": "Plat",
+          "value": "Hartson Unit Lot Subdivision: 8-lot short plat; preliminary plat on file",
+          "kind": "text"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane MFTE contract (City Council)",
+          "kind": "text"
+        }
+      ],
+      "mfteContract": {
+        "date": "2025-10-22",
+        "units": 8,
+        "exemption": 8,
+        "url": "https://static.spokanecity.org/documents/officialgazettes/2025/10/official-gazette-2025-10-22.pdf"
+      },
+      "plat": {
+        "name": "Hartson Unit Lot Subdivision",
+        "lots": 8,
+        "type": "SP",
+        "finalDate": ""
+      },
+      "buildingType": "Apartments",
+      "buildingTypeInferred": true,
+      "middleHousing": false,
+      "neighborhoodCouncil": "East Central",
+      "councilDistrict": 2,
+      "parcels": [],
+      "zone": "RMF",
+      "zoneBase": "RMF",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential Multifamily",
+      "transitMiles": 0.52,
+      "transitStop": "Sprague @ Helena",
+      "transitRoutes": [
+        "9"
+      ],
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": false,
+      "qct": false,
+      "tract": "53063003100",
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [],
+      "stageSinceExact": false,
+      "people": []
+    },
+    {
       "id": "city-b25m0103pdev",
       "name": "Grove on Grand",
       "address": "3508 S Grand Blvd",
@@ -9432,6 +10189,11 @@
         {
           "date": "2026-06-01",
           "label": "Building permit issued",
+          "estimated": false
+        },
+        {
+          "date": "2026-06-09",
+          "label": "Water meter permit filed",
           "estimated": false
         },
         {
@@ -9937,6 +10699,11 @@
         {
           "date": "2025-01-06",
           "label": "First of 3 building permits filed",
+          "estimated": false
+        },
+        {
+          "date": "2025-08-29",
+          "label": "Water meter permit filed",
           "estimated": false
         },
         {
@@ -10786,6 +11553,11 @@
           "date": "2025-06-27",
           "label": "First trade permit filed; construction likely under way",
           "estimated": true
+        },
+        {
+          "date": "2025-07-17",
+          "label": "Water meter permit filed",
+          "estimated": false
         }
       ],
       "stageSinceExact": false,
@@ -10925,6 +11697,11 @@
           "date": "2025-06-24",
           "label": "First trade permit filed; construction likely under way",
           "estimated": true
+        },
+        {
+          "date": "2025-10-27",
+          "label": "Water meter permit filed",
+          "estimated": false
         }
       ],
       "stageSinceExact": false,
@@ -11502,6 +12279,11 @@
           "date": "2025-05-19",
           "label": "First trade permit filed; construction likely under way",
           "estimated": true
+        },
+        {
+          "date": "2025-05-23",
+          "label": "Water meter permit filed",
+          "estimated": false
         }
       ],
       "stageSinceExact": false,
@@ -11607,6 +12389,95 @@
       "people": []
     },
     {
+      "id": "plat-lacey-townhomes",
+      "name": "Lacey Townhomes",
+      "address": "2739 E Dalke Ln",
+      "neighborhood": "Hillyard",
+      "parcelId": "36331.3308",
+      "lat": 47.71282093625509,
+      "lng": -117.37059797003559,
+      "status": "Pre-Application",
+      "statusUpdated": "2025-03-10",
+      "stageSource": "city plat map: preliminary plat on file; no building permit yet",
+      "lastVerified": "2026-11-28",
+      "projectType": "Townhomes",
+      "units": 8,
+      "unitsSource": "city plat map (homes on the plat)",
+      "stories": null,
+      "description": "A 8-lot short plat for 8 homes.",
+      "permitNumbers": [],
+      "permits": [],
+      "plat": {
+        "name": "Lacey Townhomes",
+        "lots": 8,
+        "type": "SP",
+        "finalDate": ""
+      },
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Townhomes (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "8",
+          "kind": "text"
+        },
+        {
+          "label": "Plat",
+          "value": "Lacey Townhomes: 8-lot short plat; preliminary plat on file",
+          "kind": "text"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane plat map",
+          "kind": "text"
+        }
+      ],
+      "buildingType": "Townhomes",
+      "buildingTypeInferred": true,
+      "middleHousing": true,
+      "neighborhoodCouncil": "Hillyard",
+      "councilDistrict": 1,
+      "parcels": [
+        "36331.3308"
+      ],
+      "acres": 0.05,
+      "homesPerAcre": 160.0,
+      "zone": "R1",
+      "zoneBase": "R1",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential",
+      "transitMiles": 0.84,
+      "transitStop": "Wellesley @ Lacey",
+      "transitRoutes": [
+        "33"
+      ],
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": false,
+      "qct": true,
+      "tract": "53063000201",
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [],
+      "stageSinceExact": false,
+      "people": []
+    },
+    {
       "id": "city-b25m0021pdev",
       "name": "Garden Springs Apartments",
       "address": "1805 S Rustle St",
@@ -11703,6 +12574,93 @@
         }
       ],
       "stageSinceExact": true,
+      "people": []
+    },
+    {
+      "id": "mfte-2517-e-upriver-dr",
+      "name": "Woodbee Apartments",
+      "address": "2517 E Upriver Dr",
+      "neighborhood": "Bemiss",
+      "parcelId": "",
+      "lat": 47.67975457494,
+      "lng": -117.372725647244,
+      "status": "Pre-Application",
+      "statusUpdated": "2025-03-03",
+      "stageSource": "city MFTE contract approved March 3, 2025; no building permit yet",
+      "lastVerified": "2025-03-03",
+      "projectType": "Apartments",
+      "units": 12,
+      "unitsSource": "city MFTE contract",
+      "stories": null,
+      "description": "",
+      "permitNumbers": [],
+      "permits": [],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [
+        "https://static.spokanecity.org/documents/citycouncil/draft-agendas/2025/03/city-council-draft-agenda-2025-03-03.pdf"
+      ],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Apartments"
+        },
+        {
+          "label": "Housing units",
+          "value": "12",
+          "kind": "text"
+        },
+        {
+          "label": "MFTE contract",
+          "value": "Conditional contract for 12 homes, 8-year exemption; approved March 3, 2025",
+          "kind": "text"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane MFTE contract (City Council)",
+          "kind": "text"
+        }
+      ],
+      "mfteContract": {
+        "date": "2025-03-03",
+        "units": 12,
+        "exemption": 8,
+        "url": "https://static.spokanecity.org/documents/citycouncil/draft-agendas/2025/03/city-council-draft-agenda-2025-03-03.pdf"
+      },
+      "buildingType": "Apartments",
+      "buildingTypeInferred": true,
+      "middleHousing": false,
+      "neighborhoodCouncil": "Bemiss",
+      "councilDistrict": 1,
+      "parcels": [],
+      "zone": "RMF",
+      "zoneBase": "RMF",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential Multifamily",
+      "transitMiles": 0.41,
+      "transitStop": "Greene @ Jackson",
+      "transitRoutes": [
+        "33"
+      ],
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": false,
+      "qct": true,
+      "tract": "53063001800",
+      "fireHazard": 0,
+      "wui": "interface",
+      "milestones": [],
+      "stageSinceExact": false,
       "people": []
     },
     {
@@ -11813,6 +12771,106 @@
       "people": []
     },
     {
+      "id": "plat-sun-on-summit-townhomes",
+      "name": "Sun on Summit Townhomes",
+      "address": "1010 N Summit Blvd",
+      "neighborhood": "West Central",
+      "parcelId": "25141.1801",
+      "lat": 47.666325,
+      "lng": -117.45785765205378,
+      "status": "Pre-Application",
+      "statusUpdated": "2025-02-07",
+      "stageSource": "city plat map: final plat recorded; no building permit yet",
+      "lastVerified": "2026-11-28",
+      "projectType": "Townhomes",
+      "units": 2,
+      "unitsSource": "city plat map (homes on the plat)",
+      "stories": null,
+      "description": "A 2-lot short plat for 2 homes.",
+      "permitNumbers": [],
+      "permits": [],
+      "plat": {
+        "name": "Sun on Summit Townhomes",
+        "lots": 2,
+        "type": "SP",
+        "finalDate": "2025-02-07"
+      },
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Townhomes (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "2",
+          "kind": "text"
+        },
+        {
+          "label": "Plat",
+          "value": "Sun on Summit Townhomes: 2-lot short plat; final plat recorded Feb. 7, 2025",
+          "kind": "text"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane plat map",
+          "kind": "text"
+        }
+      ],
+      "buildingType": "Townhomes",
+      "buildingTypeInferred": true,
+      "middleHousing": true,
+      "neighborhoodCouncil": "West Central",
+      "councilDistrict": 3,
+      "parcels": [
+        "25141.1801"
+      ],
+      "acres": 0.09,
+      "homesPerAcre": 22.2,
+      "zone": "R1",
+      "zoneBase": "R1",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential",
+      "transitMiles": 0.2,
+      "transitStop": "A St @ Mallon",
+      "transitRoutes": [
+        "21"
+      ],
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": false,
+      "qct": false,
+      "tract": "53063002300",
+      "fireHazard": 0,
+      "wui": "intermix",
+      "milestones": [
+        {
+          "date": "2025-02-07",
+          "label": "Final plat recorded",
+          "estimated": false
+        },
+        {
+          "date": "2025-02-07",
+          "label": "Final plat recorded",
+          "estimated": false
+        }
+      ],
+      "stageSinceExact": false,
+      "people": []
+    },
+    {
       "id": "city-b2502198bldc",
       "name": "Riverpoint Multifamily",
       "address": "643 N Riverpoint Blvd",
@@ -11862,7 +12920,9 @@
       "imageCredit": "",
       "docUrl": "",
       "docLabel": "",
-      "sourceUrls": [],
+      "sourceUrls": [
+        "https://static.spokanecity.org/documents/citycouncil/final-agendas/2025/03/city-council-final-agenda-2025-03-03.pdf"
+      ],
       "autoAdded": true,
       "fields": [
         {
@@ -11881,6 +12941,11 @@
           "kind": "text"
         },
         {
+          "label": "MFTE contract",
+          "value": "Conditional contract for 65 homes; approved March 3, 2025",
+          "kind": "text"
+        },
+        {
           "label": "Permit application",
           "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BCN&capID2=00000&capID3=00067&agencyCode=SPOKANE&IsToShowInspection=",
           "kind": "link"
@@ -11891,6 +12956,12 @@
           "kind": "text"
         }
       ],
+      "mfteContract": {
+        "date": "2025-03-03",
+        "units": 65,
+        "exemption": null,
+        "url": "https://static.spokanecity.org/documents/citycouncil/final-agendas/2025/03/city-council-final-agenda-2025-03-03.pdf"
+      },
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -11928,16 +12999,16 @@
       "people": []
     },
     {
-      "id": "city-b2406546bldc",
+      "id": "city-b2405741bldc",
       "name": "The Vistas Townhomes - Phase 3",
       "address": "4408 N Dapple St",
       "neighborhood": "Hillyard",
-      "parcelId": "35022.0101",
-      "lat": 47.69721104336213,
-      "lng": -117.34444860476589,
+      "parcelId": "35022.0114",
+      "lat": 47.698439240434936,
+      "lng": -117.34559813571585,
       "status": "Under Construction",
       "statusUpdated": "2025-01-22",
-      "stageSource": "city permit records: 8 of 14 buildings finaled",
+      "stageSource": "city permit records: 8 of 16 buildings finaled",
       "lastVerified": "2026-11-28",
       "projectType": "Townhomes",
       "units": 43,
@@ -11945,8 +13016,10 @@
       "stories": null,
       "description": "",
       "permitNumbers": [
-        "B2406546BLDC",
-        "B2406547BLDC",
+        "B2405741BLDC",
+        "B2405742BLDC",
+        "B2405744BLDC",
+        "B2405746BLDC",
         "B2406548BLDC",
         "B2406550BLDC",
         "B2406551BLDC",
@@ -11958,22 +13031,37 @@
         "B2406579BLDC",
         "B2406580BLDC",
         "B2406581BLDC",
-        "B2406582BLDC"
+        "B2406582BLDC",
+        "P2402364PDEV"
       ],
       "permits": [
         {
-          "id": "B2406546BLDC",
+          "id": "B2405741BLDC",
           "type": "Commercial Building New",
-          "status": "CO Final",
-          "opened": "2024-04-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00287&agencyCode=SPOKANE&IsToShowInspection="
+          "status": "Final Inspection Done",
+          "opened": "2024-04-08",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00246&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2406547BLDC",
+          "id": "B2405742BLDC",
           "type": "Commercial Building New",
-          "status": "CO Final",
-          "opened": "2024-04-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00288&agencyCode=SPOKANE&IsToShowInspection="
+          "status": "Final Inspection Done",
+          "opened": "2024-04-08",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00247&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2405744BLDC",
+          "type": "Commercial Building New",
+          "status": "Issued",
+          "opened": "2024-04-08",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00248&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2405746BLDC",
+          "type": "Commercial Building New",
+          "status": "Issued",
+          "opened": "2024-04-08",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00249&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2406548BLDC",
@@ -12058,6 +13146,13 @@
           "status": "CO Final",
           "opened": "2024-04-19",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00309&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2402364PDEV",
+          "type": "Private Development",
+          "status": "Pending",
+          "opened": "2024-05-08",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=24PDE&capID2=00000&capID3=00022&agencyCode=SPOKANE&IsToShowInspection="
         }
       ],
       "drbFile": "",
@@ -12084,8 +13179,13 @@
           "kind": "text"
         },
         {
+          "label": "Plat",
+          "value": "The Vistas at Beacon Hill: 36-lot planned unit development; preliminary plat on file",
+          "kind": "text"
+        },
+        {
           "label": "Permit application",
-          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00287&agencyCode=SPOKANE&IsToShowInspection=",
+          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00246&agencyCode=SPOKANE&IsToShowInspection=",
           "kind": "link"
         },
         {
@@ -12094,19 +13194,26 @@
           "kind": "text"
         }
       ],
+      "plat": {
+        "name": "The Vistas at Beacon Hill",
+        "lots": 36,
+        "type": "PUD",
+        "finalDate": ""
+      },
       "buildingType": "Townhomes",
       "buildingTypeInferred": true,
       "middleHousing": true,
       "neighborhoodCouncil": "Hillyard",
       "councilDistrict": 1,
       "parcels": [
+        "35022.0114",
         "35022.0101"
       ],
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
       "zoneName": "Residential",
-      "transitMiles": 0.95,
+      "transitMiles": 0.9,
       "transitStop": "Market @ Heroy",
       "transitRoutes": [
         "33"
@@ -12117,11 +13224,16 @@
       "qct": false,
       "tract": "53063014400",
       "fireHazard": 1,
-      "wui": "intermix",
+      "wui": "interface",
       "milestones": [
         {
-          "date": "2024-04-19",
-          "label": "First of 14 building permits filed",
+          "date": "2024-04-08",
+          "label": "First of 16 building permits filed",
+          "estimated": false
+        },
+        {
+          "date": "2024-11-25",
+          "label": "Water meter permit filed",
           "estimated": false
         },
         {
@@ -12427,6 +13539,11 @@
           "estimated": false
         },
         {
+          "date": "2024-08-28",
+          "label": "Water meter permit filed",
+          "estimated": false
+        },
+        {
           "date": "2024-10-23",
           "label": "First trade permit filed; construction likely under way",
           "estimated": true
@@ -12656,66 +13773,30 @@
       "people": []
     },
     {
-      "id": "city-b2405741bldc",
-      "name": "Vistas Apartments at Beacon Hill",
-      "address": "",
-      "neighborhood": "Hillyard",
-      "parcelId": "35022.0114",
-      "lat": 47.698439240434936,
-      "lng": -117.34559813571585,
-      "status": "Under Construction",
-      "statusUpdated": "2024-04-08",
-      "stageSource": "city permit records: 2 of 4 buildings finaled",
+      "id": "plat-crown-ave-townhomes",
+      "name": "Crown Ave Townhomes",
+      "address": "824 E Crown Ave",
+      "neighborhood": "Nevada Heights",
+      "parcelId": "36324.2736",
+      "lat": 47.7045785,
+      "lng": -117.39684713414634,
+      "status": "Pre-Application",
+      "statusUpdated": "2024-04-22",
+      "stageSource": "city plat map: preliminary plat on file; no building permit yet",
       "lastVerified": "2026-11-28",
-      "projectType": "Apartments",
-      "units": null,
-      "unitsSource": "",
+      "projectType": "Townhomes",
+      "units": 2,
+      "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "",
-      "permitNumbers": [
-        "B2405741BLDC",
-        "B2405742BLDC",
-        "B2405744BLDC",
-        "B2405746BLDC",
-        "P2402364PDEV"
-      ],
-      "permits": [
-        {
-          "id": "B2405741BLDC",
-          "type": "Commercial Building New",
-          "status": "Final Inspection Done",
-          "opened": "2024-04-08",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00246&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2405742BLDC",
-          "type": "Commercial Building New",
-          "status": "Final Inspection Done",
-          "opened": "2024-04-08",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00247&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2405744BLDC",
-          "type": "Commercial Building New",
-          "status": "Issued",
-          "opened": "2024-04-08",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00248&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2405746BLDC",
-          "type": "Commercial Building New",
-          "status": "Issued",
-          "opened": "2024-04-08",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00249&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2402364PDEV",
-          "type": "Private Development",
-          "status": "Pending",
-          "opened": "2024-05-08",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=24PDE&capID2=00000&capID3=00022&agencyCode=SPOKANE&IsToShowInspection="
-        }
-      ],
+      "description": "A 2-lot short plat for 2 homes.",
+      "permitNumbers": [],
+      "permits": [],
+      "plat": {
+        "name": "Crown Ave Townhomes",
+        "lots": 2,
+        "type": "SP",
+        "finalDate": ""
+      },
       "drbFile": "",
       "imageUrl": "",
       "imageCredit": "",
@@ -12726,56 +13807,146 @@
       "fields": [
         {
           "label": "Stage",
-          "value": "Under Construction",
+          "value": "Pre-Application",
           "kind": "text"
         },
         {
           "kind": "text",
           "label": "Building type",
-          "value": "Apartments"
+          "value": "Townhomes (middle housing)"
         },
         {
-          "label": "Permit application",
-          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00246&agencyCode=SPOKANE&IsToShowInspection=",
-          "kind": "link"
+          "label": "Housing units",
+          "value": "2",
+          "kind": "text"
+        },
+        {
+          "label": "Plat",
+          "value": "Crown Ave Townhomes: 2-lot short plat; preliminary plat on file",
+          "kind": "text"
         },
         {
           "label": "Source",
-          "value": "City of Spokane permit records",
+          "value": "City of Spokane plat map",
           "kind": "text"
         }
       ],
-      "buildingType": "Apartments",
+      "buildingType": "Townhomes",
       "buildingTypeInferred": true,
-      "middleHousing": false,
-      "neighborhoodCouncil": "Hillyard",
+      "middleHousing": true,
+      "neighborhoodCouncil": "Nevada Heights",
       "councilDistrict": 1,
       "parcels": [
-        "35022.0114"
+        "36324.2736"
       ],
+      "acres": 0.12,
+      "homesPerAcre": 16.7,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
       "zoneName": "Residential",
-      "transitMiles": 0.9,
-      "transitStop": "Market @ Heroy",
+      "transitMiles": 0.11,
+      "transitStop": "Nevada @ Everett",
       "transitRoutes": [
-        "33"
+        "28"
       ],
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
       "qct": false,
-      "tract": "53063014400",
-      "fireHazard": 1,
-      "wui": "interface",
-      "milestones": [
+      "tract": "53063000400",
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [],
+      "stageSinceExact": false,
+      "people": []
+    },
+    {
+      "id": "plat-adams-townhomes",
+      "name": "Adams Townhomes",
+      "address": "6151 N Adams St",
+      "neighborhood": "North Hill",
+      "parcelId": "36312.2024",
+      "lat": 47.7140965,
+      "lng": -117.43062228385416,
+      "status": "Pre-Application",
+      "statusUpdated": "2024-04-08",
+      "stageSource": "city plat map: preliminary plat on file; no building permit yet",
+      "lastVerified": "2026-11-28",
+      "projectType": "Townhomes",
+      "units": 3,
+      "unitsSource": "city plat map (homes on the plat)",
+      "stories": null,
+      "description": "A 2-lot short plat for 3 homes.",
+      "permitNumbers": [],
+      "permits": [],
+      "plat": {
+        "name": "Adams Townhomes",
+        "lots": 2,
+        "type": "SP",
+        "finalDate": ""
+      },
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [],
+      "autoAdded": true,
+      "fields": [
         {
-          "date": "2024-04-08",
-          "label": "First of 4 building permits filed",
-          "estimated": false
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Townhomes (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "3",
+          "kind": "text"
+        },
+        {
+          "label": "Plat",
+          "value": "Adams Townhomes: 2-lot short plat; preliminary plat on file",
+          "kind": "text"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane plat map",
+          "kind": "text"
         }
       ],
+      "buildingType": "Townhomes",
+      "buildingTypeInferred": true,
+      "middleHousing": true,
+      "neighborhoodCouncil": "North Hill",
+      "councilDistrict": 3,
+      "parcels": [
+        "36312.2024"
+      ],
+      "acres": 0.09,
+      "homesPerAcre": 33.3,
+      "zone": "R1",
+      "zoneBase": "R1",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential",
+      "transitMiles": 0.12,
+      "transitStop": "Francis @ Cedar",
+      "transitRoutes": [
+        "4"
+      ],
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": false,
+      "qct": false,
+      "tract": "53063000600",
+      "fireHazard": 0,
+      "wui": "interface",
+      "milestones": [],
       "stageSinceExact": false,
       "people": []
     },
@@ -12848,6 +14019,11 @@
           "kind": "text"
         },
         {
+          "label": "Plat",
+          "value": "Red Band: 4-lot short plat; preliminary plat on file",
+          "kind": "text"
+        },
+        {
           "label": "Permit application",
           "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00215&agencyCode=SPOKANE&IsToShowInspection=",
           "kind": "link"
@@ -12858,6 +14034,12 @@
           "kind": "text"
         }
       ],
+      "plat": {
+        "name": "Red Band",
+        "lots": 4,
+        "type": "SP",
+        "finalDate": ""
+      },
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -12893,66 +14075,30 @@
       "people": []
     },
     {
-      "id": "city-b2400924bldc",
-      "name": "NODO Normandie",
-      "address": "115 W Mission Ave & 127 W Mission Ave",
-      "neighborhood": "Emerson/Garfield",
-      "parcelId": "35181.0208",
-      "lat": 47.67160485491862,
-      "lng": -117.41344325471684,
-      "status": "Approved",
-      "statusUpdated": "2024-01-17",
-      "stageSource": "city permit records: building permit issued",
+      "id": "plat-thor-townhomes",
+      "name": "Thor Townhomes",
+      "address": "651 S Thor St",
+      "neighborhood": "East Central",
+      "parcelId": "35223.0227",
+      "lat": 47.64941608287957,
+      "lng": -117.36011879595635,
+      "status": "Pre-Application",
+      "statusUpdated": "2024-03-07",
+      "stageSource": "city plat map: preliminary plat on file; no building permit yet",
       "lastVerified": "2026-11-28",
-      "projectType": "Apartments",
-      "units": 236,
-      "unitsSource": "city monthly permit report (as of 2026-05-31)",
+      "projectType": "Townhomes",
+      "units": 6,
+      "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "",
-      "permitNumbers": [
-        "B2400924BLDC",
-        "B2400927BLDC",
-        "B2400929BLDC",
-        "B2400931BLDC",
-        "B2400932BLDC"
-      ],
-      "permits": [
-        {
-          "id": "B2400924BLDC",
-          "type": "Commercial Building New",
-          "status": "Issued",
-          "opened": "2024-01-17",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00025&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2400927BLDC",
-          "type": "Commercial Building New",
-          "status": "Issued",
-          "opened": "2024-01-17",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00026&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2400929BLDC",
-          "type": "Commercial Building New",
-          "status": "Issued",
-          "opened": "2024-01-17",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00027&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2400931BLDC",
-          "type": "Commercial Building New",
-          "status": "Issued",
-          "opened": "2024-01-17",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00028&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2400932BLDC",
-          "type": "Commercial Building New",
-          "status": "Issued",
-          "opened": "2024-01-17",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00029&agencyCode=SPOKANE&IsToShowInspection="
-        }
-      ],
+      "description": "A 6-lot short plat for 6 homes.",
+      "permitNumbers": [],
+      "permits": [],
+      "plat": {
+        "name": "Thor Townhomes",
+        "lots": 6,
+        "type": "SP",
+        "finalDate": ""
+      },
       "drbFile": "",
       "imageUrl": "",
       "imageCredit": "",
@@ -12963,63 +14109,146 @@
       "fields": [
         {
           "label": "Stage",
-          "value": "Approved",
+          "value": "Pre-Application",
           "kind": "text"
         },
         {
           "kind": "text",
           "label": "Building type",
-          "value": "Apartments"
+          "value": "Townhomes (middle housing)"
         },
         {
           "label": "Housing units",
-          "value": "236",
+          "value": "6",
           "kind": "text"
         },
         {
-          "label": "Permit application",
-          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00025&agencyCode=SPOKANE&IsToShowInspection=",
-          "kind": "link"
+          "label": "Plat",
+          "value": "Thor Townhomes: 6-lot short plat; preliminary plat on file",
+          "kind": "text"
         },
         {
           "label": "Source",
-          "value": "City of Spokane permit records",
+          "value": "City of Spokane plat map",
           "kind": "text"
         }
       ],
-      "buildingType": "Apartments",
+      "buildingType": "Townhomes",
       "buildingTypeInferred": true,
-      "middleHousing": false,
-      "neighborhoodCouncil": "Emerson/Garfield",
-      "councilDistrict": 3,
+      "middleHousing": true,
+      "neighborhoodCouncil": "East Central",
+      "councilDistrict": 2,
       "parcels": [
-        "35181.0208"
+        "35223.0227"
       ],
-      "acres": 1.58,
-      "homesPerAcre": 149.4,
-      "zone": "OR-150",
-      "zoneBase": "OR",
-      "zoneGroup": "Commercial & mixed use",
-      "zoneName": "Office Retail",
-      "transitMiles": 0.08,
-      "transitStop": "Mission @ Division",
+      "acres": 0.17,
+      "homesPerAcre": 35.3,
+      "zone": "R2",
+      "zoneBase": "R2",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential",
+      "transitMiles": 0.57,
+      "transitStop": "Sprague @ Freya",
       "transitRoutes": [
-        "28"
+        "9"
+      ],
+      "historicDistrict": "",
+      "mfteArea": "AHEA",
+      "oz2": false,
+      "qct": false,
+      "tract": "53063002900",
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [],
+      "stageSinceExact": false,
+      "people": []
+    },
+    {
+      "id": "plat-east-5th-ave-townhomes",
+      "name": "East 5th Ave Townhomes",
+      "address": "2615 E 5th Ave",
+      "neighborhood": "East Central",
+      "parcelId": "35211.5805",
+      "lat": 47.65193950254949,
+      "lng": -117.37144751133508,
+      "status": "Pre-Application",
+      "statusUpdated": "2024-02-22",
+      "stageSource": "city plat map: preliminary plat on file; no building permit yet",
+      "lastVerified": "2026-11-28",
+      "projectType": "Townhomes",
+      "units": 4,
+      "unitsSource": "city plat map (homes on the plat)",
+      "stories": null,
+      "description": "A 4-lot short plat for 4 homes.",
+      "permitNumbers": [],
+      "permits": [],
+      "plat": {
+        "name": "East 5th Ave Townhomes",
+        "lots": 4,
+        "type": "SP",
+        "finalDate": ""
+      },
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Townhomes (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "4",
+          "kind": "text"
+        },
+        {
+          "label": "Plat",
+          "value": "East 5th Ave Townhomes: 4-lot short plat; preliminary plat on file",
+          "kind": "text"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane plat map",
+          "kind": "text"
+        }
+      ],
+      "buildingType": "Townhomes",
+      "buildingTypeInferred": true,
+      "middleHousing": true,
+      "neighborhoodCouncil": "East Central",
+      "councilDistrict": 2,
+      "parcels": [
+        "35211.5805"
+      ],
+      "acres": 0.06,
+      "homesPerAcre": 66.7,
+      "zone": "R2",
+      "zoneBase": "R2",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential",
+      "transitMiles": 0.37,
+      "transitStop": "Sprague @ Lacey",
+      "transitRoutes": [
+        "9"
       ],
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": true,
       "qct": true,
-      "tract": "53063002400",
+      "tract": "53063003000",
       "fireHazard": 0,
       "wui": "",
-      "milestones": [
-        {
-          "date": "2024-01-17",
-          "label": "First of 5 building permits filed",
-          "estimated": false
-        }
-      ],
+      "milestones": [],
       "stageSinceExact": false,
       "people": []
     },
@@ -13120,105 +14349,6 @@
         }
       ],
       "stageSinceExact": true,
-      "people": []
-    },
-    {
-      "id": "city-b2322189bldc",
-      "name": "NODO Sinto",
-      "address": "1335 N Normandie St",
-      "neighborhood": "Emerson/Garfield",
-      "parcelId": "35181.0511",
-      "lat": 47.670409399332335,
-      "lng": -117.41486086181222,
-      "status": "Approved",
-      "statusUpdated": "2023-12-20",
-      "stageSource": "city permit records: building permit issued",
-      "lastVerified": "2026-11-28",
-      "projectType": "Apartments",
-      "units": 24,
-      "unitsSource": "city monthly permit report (as of 2026-05-31)",
-      "stories": null,
-      "description": "",
-      "permitNumbers": [
-        "B2322189BLDC"
-      ],
-      "permits": [
-        {
-          "id": "B2322189BLDC",
-          "type": "Commercial Building New",
-          "status": "Issued",
-          "opened": "2023-12-20",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=23BCN&capID2=00000&capID3=00571&agencyCode=SPOKANE&IsToShowInspection="
-        }
-      ],
-      "drbFile": "",
-      "imageUrl": "",
-      "imageCredit": "",
-      "docUrl": "",
-      "docLabel": "",
-      "sourceUrls": [],
-      "autoAdded": true,
-      "fields": [
-        {
-          "label": "Stage",
-          "value": "Approved",
-          "kind": "text"
-        },
-        {
-          "kind": "text",
-          "label": "Building type",
-          "value": "Apartments"
-        },
-        {
-          "label": "Housing units",
-          "value": "24",
-          "kind": "text"
-        },
-        {
-          "label": "Permit application",
-          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=23BCN&capID2=00000&capID3=00571&agencyCode=SPOKANE&IsToShowInspection=",
-          "kind": "link"
-        },
-        {
-          "label": "Source",
-          "value": "City of Spokane permit records",
-          "kind": "text"
-        }
-      ],
-      "buildingType": "Apartments",
-      "buildingTypeInferred": true,
-      "middleHousing": false,
-      "neighborhoodCouncil": "Emerson/Garfield",
-      "councilDistrict": 3,
-      "parcels": [
-        "35181.0511"
-      ],
-      "acres": 0.49,
-      "homesPerAcre": 49.0,
-      "zone": "OR-150",
-      "zoneBase": "OR",
-      "zoneGroup": "Commercial & mixed use",
-      "zoneName": "Office Retail",
-      "transitMiles": 0.09,
-      "transitStop": "Mission @ Calispel",
-      "transitRoutes": [
-        "28"
-      ],
-      "historicDistrict": "",
-      "mfteArea": "STIA",
-      "oz2": true,
-      "qct": true,
-      "tract": "53063002400",
-      "fireHazard": 0,
-      "wui": "",
-      "milestones": [
-        {
-          "date": "2023-12-20",
-          "label": "Building permit filed",
-          "estimated": false
-        }
-      ],
-      "stageSinceExact": false,
       "people": []
     },
     {

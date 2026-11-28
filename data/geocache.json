@@ -109,15 +109,45 @@
     "lat": 47.649256498144,
     "lng": -117.39220778469
   },
+  "address:1728 E HARTSON AVE": {
+    "address": "1728 E Hartson Ave",
+    "lat": 47.649757220588,
+    "lng": -117.384751501102
+  },
   "address:1777 E UPRIVER DR": {
     "address": "1777 E UPRIVER DR, SPOKANE, WA, 99207",
     "lat": 47.676954446968,
     "lng": -117.383521981744
   },
+  "address:2002 N MONROE ST": {
+    "address": "2002 N Monroe St",
+    "lat": 47.676111318202,
+    "lng": -117.426332741452
+  },
+  "address:2517 E UPRIVER DR": {
+    "address": "2517 E Upriver Dr, Spokane, WA, 99207",
+    "lat": 47.67975457494,
+    "lng": -117.372725647244
+  },
+  "address:3123 E 10TH AVE": {
+    "address": "3123 E 10th Ave",
+    "lat": 47.646925751698,
+    "lng": -117.365524032633
+  },
+  "address:3140 E 10TH AVE": {
+    "address": "3140 E 10th Ave",
+    "lat": 47.646626824414,
+    "lng": -117.365130270531
+  },
   "address:315 W 9TH": {
     "address": "315 W 9th Ave",
     "lat": 47.647149739062,
     "lng": -117.416720393328
+  },
+  "address:3164 E 10TH AVE": {
+    "address": "3164 E 10th Ave",
+    "lat": 47.646628147356,
+    "lng": -117.364751575818
   },
   "address:3551 W 25TH": {
     "address": "3551 W 25TH AVE, SPOKANE, WA, 99224",
