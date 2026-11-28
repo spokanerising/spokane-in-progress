@@ -246,5 +246,29 @@
    "unset": [],
    "note": "City of Spokane permitting portal and manual edits."
   }
+ ],
+ "city-b26m0104pdev": [
+  {
+   "at": "2026-11-28T19:10:08Z",
+   "file": "2026/11/20261128T191008Z-city-b26m0104pdev-4ddc43.json",
+   "set": {
+    "description": "Twelve (12) townhome units with a boundary line adjustment. Each unit would be three stories with a first-floor garage.",
+    "units": 12,
+    "sqft": 30960,
+    "parking": 12,
+    "estCost": 1200000,
+    "developer": "Scott Multi-Family Group"
+   },
+   "was": {
+    "description": null,
+    "units": null,
+    "sqft": null,
+    "parking": null,
+    "estCost": null,
+    "developer": null
+   },
+   "unset": [],
+   "note": ""
+  }
  ]
 }

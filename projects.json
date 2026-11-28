@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-28T19:06:20.513802+00:00",
+  "builtAt": "2026-11-28T19:10:34.345669+00:00",
   "sourceDates": {
     "monthlyTables": "2026-05-31",
     "zoning": "2026-11-27",
@@ -1188,10 +1188,10 @@
       "stageSource": "city permit records: pre-development meeting held",
       "lastVerified": "2026-11-28",
       "projectType": "Townhomes",
-      "units": null,
-      "unitsSource": "",
+      "units": 12,
+      "unitsSource": "edited by hand on 2026-11-28",
       "stories": null,
-      "description": "",
+      "description": "Twelve (12) townhome units with a boundary line adjustment. Each unit would be three stories with a first-floor garage.",
       "permitNumbers": [
         "B26M0104PDEV"
       ],
@@ -1223,6 +1223,31 @@
           "value": "Townhomes (middle housing)"
         },
         {
+          "label": "Housing units",
+          "value": "12",
+          "kind": "text"
+        },
+        {
+          "label": "Floor area",
+          "value": "30,960 sq ft",
+          "kind": "text"
+        },
+        {
+          "label": "Parking stalls",
+          "value": "12",
+          "kind": "text"
+        },
+        {
+          "label": "Estimated cost",
+          "value": "$1,200,000",
+          "kind": "text"
+        },
+        {
+          "label": "Developer",
+          "value": "Scott Multi-Family Group",
+          "kind": "text"
+        },
+        {
           "label": "Permit application",
           "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00104&agencyCode=SPOKANE&IsToShowInspection=",
           "kind": "link"
@@ -1233,6 +1258,15 @@
           "kind": "text"
         }
       ],
+      "edited": [
+        "description",
+        "developer",
+        "estCost",
+        "parking",
+        "sqft",
+        "units"
+      ],
+      "editedAt": "2026-11-28T19:10:08Z",
       "buildingType": "Townhomes",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -1242,6 +1276,7 @@
         "35201.5323"
       ],
       "acres": 0.25,
+      "homesPerAcre": 48.0,
       "zone": "RMF",
       "zoneBase": "RMF",
       "zoneGroup": "Residential",
