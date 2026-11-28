@@ -52,7 +52,7 @@ from datetime import date, datetime, timezone
 import site_facts
 
 try:
-    from shapely.geometry import LineString, Point, mapping, shape
+    from shapely.geometry import LineString, Point, Polygon, mapping, shape
     from shapely.ops import transform, unary_union
 except ImportError:  # the pure-Python helpers below still work (and are tested) without it
     shape = None
@@ -734,17 +734,22 @@ def wui():
         raise RuntimeError(f"asked for {w} x {h}, got {img.size}")
     shapes = raster_shapes(img, (x0, y0, x1, y1), palette)
     area_m = transform(to_m, area)
-    out = []
-    for kind in ("interface", "intermix"):
-        if kind not in shapes:
-            continue
-        g = transform(to_m, shapes[kind]).buffer(0).intersection(area_m)
-        g = g.buffer(-8).buffer(8)  # drop single stray pixels at class edges
-        if not g.is_empty:
-            out.append(feature(transform(to_deg, g.simplify(12, preserve_topology=True)), {"kind": kind}))
+    square = {"join_style": 2, "mitre_limit": 2.0}  # square corners: pixel edges stay cheap
+
+    def tidy(geom, min_m2=30000):
+        # Close 40 m gaps and drop 40 m slivers (traced pixel edges), then
+        # drop pieces and holes under 3 hectares.
+        g = geom.buffer(40, **square).buffer(-80, **square).buffer(40, **square)
+        parts = [p for p in getattr(g, "geoms", [g]) if p.geom_type == "Polygon" and p.area >= min_m2]
+        return unary_union([Polygon(p.exterior, [h for h in p.interiors if Polygon(h).area >= min_m2]) for p in parts])
+
+    mix = tidy(transform(to_m, shapes.get("intermix", Polygon())).buffer(0).intersection(area_m))
+    face = tidy(transform(to_m, shapes.get("interface", Polygon())).buffer(0).intersection(area_m).difference(mix))
+    out = [feature(transform(to_deg, g.simplify(25, preserve_topology=True)), {"kind": kind})
+           for kind, g in (("interface", face), ("intermix", mix)) if not g.is_empty]
     return out, {"title": "Wildland-urban interface",
                  "source": "Washington State Department of Natural Resources, Washington Wildland-Urban Interface map "
-                           "(WA-WUI, 2019), traced from DNR's image service at about 20 m",
+                           "(WA-WUI, 2019), traced from DNR's image service at about 20 m and smoothed to about 40 m",
                  "sourceUrl": DNR_WUI, "vintage": "2019", "minFeatures": 1}
 
 

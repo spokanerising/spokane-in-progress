@@ -662,7 +662,7 @@ function designationCharts() {
           : `${homes}% of the homes on this map are in the wildland-urban interface`)
         : "Homes on this map by wildfire hazard",
       rows,
-      note: `A project counts where its map point falls. The wildland-urban interface is where homes meet or mix with wildland vegetation, from the city’s Community Wildfire Protection Plan. Hazard is Washington DNR’s rating for each neighborhood-sized area${draft ? ", from its draft map" : ""}; it describes the area, not any one building. Areas: City of Spokane; Washington DNR.`,
+      note: `A project counts where its map point falls. The wildland-urban interface is where homes meet or mix with wildland vegetation, from Washington DNR’s 2019 map, which the state’s WUI code uses. Hazard is Washington DNR’s rating for each neighborhood-sized area${draft ? ", from its draft map" : ""}; it describes the area, not any one building. Areas: Washington DNR.`,
     });
     drawn.push("wildfire");
   } else if (fireFig) {
