@@ -1,0 +1,18 @@
+{
+  "project": "city-b25m0090pdev",
+  "permits": [
+    "B25M0090PDEV"
+  ],
+  "at": "2026-11-28T19:15:41Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "description": "Refresh of existing apartment building, with code-required improvements, new plumbing, new finishes and fixtures.",
+    "architect": "HDG Architecture"
+  },
+  "was": {
+    "description": null,
+    "architect": null
+  },
+  "unset": [],
+  "note": ""
+}
