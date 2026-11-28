@@ -47,8 +47,13 @@ with sync_playwright() as pw:
     pg.wait_for_selector("#chart-quarter .chart__tools")
     # Smooth scrolling lets a click land while the page is still moving.
     pg.add_style_tag(content="html { scroll-behavior: auto !important; }")
-    IDS = ["stage", "top", "size", "type", "middle", "density", "district", "hood", "zone", "transit", "desig", "tracts", "quarter"]
-    check(pg.locator(".chart__tools").count() == len(IDS), f"a download button under each of the {len(IDS)} charts")
+    # Every chart the page drew, counted from the page itself, so adding a
+    # chart doesn't turn this test red (#79). These ones must always be there.
+    ALWAYS = ["stage", "top", "size", "type", "middle", "density", "district", "hood", "zone", "transit", "desig", "tracts", "quarter"]
+    drawn = pg.eval_on_selector_all("figure.chart:not([hidden])", "els => els.filter(e => e.children.length).map(e => e.id.slice(6))")
+    IDS = pg.eval_on_selector_all("figure.chart:not([hidden])", "els => els.filter(e => e.querySelector('.chart__tools')).map(e => e.id.slice(6))")
+    check(set(ALWAYS) <= set(drawn), f"charts missing from the page: {sorted(set(ALWAYS) - set(drawn))}")
+    check(IDS == drawn, f"a download button under every chart; none under {sorted(set(drawn) - set(IDS))}")
     check(pg.locator(".chart__tools .iconbtn[aria-label='Download this chart']").count() == len(IDS), "each is a labelled icon")
     check(pg.locator("#chart-history").is_hidden(), "no pipeline-over-time chart without 30 days of history")
     pg.locator("#chart-district").screenshot(path=f"{SHOTS}/p5-page-district.png")
@@ -95,7 +100,7 @@ with sync_playwright() as pw:
         with pg.expect_download() as dl:
             open_menu(tools); pg.locator('.menu [data-item="csv"]').click()
         rows = list(csv.DictReader(io.StringIO(open(dl.value.path(), encoding="utf-8-sig").read())))
-        if expect_rows[cid] is not None:
+        if expect_rows.get(cid) is not None:
             check(len(rows) == expect_rows[cid], f"{cid}: {len(rows)} rows")
         if cid == "district":
             for r in rows:

@@ -173,7 +173,11 @@ with sync_playwright() as pw:
     got = pg.evaluate("""() => {
       const out = [];
       document.addEventListener('click', (e) => { const a = e.target.closest('a'); out.push([a.getAttribute('href'), a.target]); e.preventDefault(); });
-      const outside = [...document.querySelectorAll('#detail a[href^="http"]')].find(a => !a.href.startsWith(location.origin) && !a.target);
+      let outside = [...document.querySelectorAll('#detail a[href^="http"]')].find(a => !a.href.startsWith(location.origin) && !a.target);
+      if (!outside) {  // not every project has one; what's tested is the click handling, not the data (#79)
+        outside = Object.assign(document.createElement('a'), { href: 'https://example.org/', textContent: 'outside' });
+        document.querySelector('#detail').appendChild(outside);
+      }
       const inside = document.querySelector('.tabbar__tab[data-tab="stats"]');
       [outside, inside].forEach(a => a && a.click());
       return out;

@@ -198,7 +198,7 @@ with sync_playwright() as pw:
         pg.wait_for_selector('.picker[data-picker="desig"][open] .picker__item')
         heads = pg.locator('.picker[data-picker="desig"] .picker__item--head').all_inner_texts()
         check(heads == ["Designated areas", "MFTE (tax exemption)"], heads)
-        check("not whether it does" in pg.locator('.picker[data-picker="desig"] .picker__panel').inner_text(), "MFTE note")
+        check("could use the Multi-Family Tax Exemption" in pg.locator('.picker[data-picker="desig"] .picker__panel').inner_text(), "MFTE note")
         pg.screenshot(path=f"{SHOTS}/layers-desig-filter.png")
         pg.keyboard.press("Escape")
 

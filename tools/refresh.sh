@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# The data refresh: read the permit reports and uploaded agendas, check which
+# reports are in, then build. "Refresh project data" (.github/workflows/build.yml) runs this, and
+# runs it again from the newest main if saving collides with another commit
+# (tools/save_refresh.sh, issue #79).
+#
+# The three report steps fail soft: the build still publishes without them.
+# The build itself has to work.
+set -uo pipefail
+
+python3 permit_reports.py || echo "::warning::Reading the permit reports failed. The build goes on without new report data."
+python3 agendas.py        || echo "::warning::Reading uploaded agendas for MFTE contracts failed."
+python3 report_status.py  || echo "::warning::Checking which permit reports are in failed."
+python3 build.py
