@@ -4,8 +4,7 @@
   "historic": 0.0082,
   "oz": 0.1226,
   "qct": 0.1916,
-  "stia": 0.4867,
-  "wui": 0.0473
+  "stia": 0.4867
  },
  "_updated": "2026-11-28T18:16:24+00:00",
  "centers": {
@@ -238,23 +237,6 @@
   "title": "Wildfire hazard (draft)",
   "units": 1286,
   "vintage": "2026-07-01"
- },
- "wui": {
-  "bytes": 4971,
-  "candidates": [
-   "High_SVI_Proximity_WUI_EM7 (https://services1.arcgis.com/igNkUJZ7SGoMjDNi/arcgis/rest/services/High_SVI_Proximity_WUI_EM7/FeatureServer/0)",
-   "High_SVI_Proximity_WUI_EM2 (https://services1.arcgis.com/igNkUJZ7SGoMjDNi/arcgis/rest/services/High_SVI_Proximity_WUI_EM2/FeatureServer/0)",
-   "High_SVI_Proximity_WUI_EM8 (https://services1.arcgis.com/igNkUJZ7SGoMjDNi/arcgis/rest/services/High_SVI_Proximity_WUI_EM8/FeatureServer/0)"
-  ],
-  "features": 1,
-  "fetched": "2026-11-28",
-  "file": "wui.geojson",
-  "kindField": null,
-  "layerName": "High_SVI_Proximity_WUI_EM7",
-  "pageUrl": "https://static.spokanecity.org/documents/fire/prevention/wildfires/spokane-city-community-wildfire-protection-plan-2024-update.pdf",
-  "source": "City of Spokane, Community Wildfire Protection Plan (2024 update)",
-  "sourceUrl": "https://services1.arcgis.com/igNkUJZ7SGoMjDNi/arcgis/rest/services/High_SVI_Proximity_WUI_EM7/FeatureServer/0",
-  "title": "Wildland-urban interface"
  },
  "zoning": {
   "bytes": 103531,

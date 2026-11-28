@@ -28,7 +28,7 @@ Files (all GeoJSON, lng/lat, coordinates rounded to 5 decimals, about 1 m):
   holc.geojson                1938 HOLC grades (map only)          grade, label
   transit.geojson             frequent routes (lines) and the 1/4-mile area
   wildfire-hazard.geojson     DNR wildfire hazard (draft), merged by rating     rank, rating
-  wui.geojson                 the city's wildland-urban interface areas         kind
+  wui.geojson                 DNR's 2019 WA-WUI map: interface, intermix        kind
   meta.json                   source, vintage, credit and fetch date for each,
                               and the Census class breaks
 
@@ -84,12 +84,10 @@ DNR_HAZARD_PAGE = "https://dnr.wa.gov/wildfire-resources/wildfire-prevention/wil
 # DNR still calls the map a draft. When it publishes the final map, set this
 # to False: the legend, credits and Stats drop the word "draft".
 HAZARD_DRAFT = True
-# The city's wildland-urban interface (2024 Community Wildfire Protection
-# Plan). Its address isn't published, so wui() looks through the city's GIS
-# server for it by name; once found, pin the layer's URL here (or in the
-# WUI_URL environment variable) so the search isn't needed.
-WUI_URL = os.environ.get("WUI_URL", "").strip()
-CWPP = "https://static.spokanecity.org/documents/fire/prevention/wildfires/spokane-city-community-wildfire-protection-plan-2024-update.pdf"
+# The wildland-urban interface: DNR's 2019 WA-WUI map, which the state's
+# WUI code uses to say where its rules apply (WAC 51-55-0300). The city's
+# Community Wildfire Protection Plan map isn't published as GIS data.
+DNR_WUI = "https://gis.dnr.wa.gov/site3/rest/services/Public_Wildfire/WADNR_PUBLIC_WD_WUI/MapServer"
 
 # Spokane County, with a margin, lng/lat: every layer must fall inside it.
 # (Tracts that cross the city edge reach well into the county.)
@@ -661,132 +659,93 @@ def wildfire_hazard():
         "approvedByState": approved, "levels": HAZARD_LEVELS, "minFeatures": 2}
 
 
-AGOL_SEARCH = "https://www.arcgis.com/sharing/rest/search"
-
-
-def _wui_name(name):
-    n = (name or "").lower().replace("_", " ").replace("-", " ")
-    return "wildland" in n or "wui" in n.split() or "intermix" in n or "urban interface" in n
-
-
-def _wui_score(name):
-    n = (name or "").lower()
-    return ("urban" in n) + ("interface" in n) + ("intermix" in n) + ("spokane" in n) - ("fuel" in n) - ("treat" in n)
-
-
-def find_wui_layer():
-    """Looks for a polygon layer named for the wildland-urban interface: first
-    on the city's GIS server, then among Spokane items on ArcGIS Online.
-    Returns (url, every candidate seen). Prints fire-related layer names it
-    passes over, so a miss can be followed up by hand."""
-    def listing(path):
-        return fetch(f"{CITY}/{path}" if path else CITY, {"f": "json"}, timeout=60)
-    seen, nearby = [], []
-
-    def scan(base):
-        try:
-            layers = fetch(base + "/layers", {"f": "json"}, timeout=60).get("layers") or []
-        except RuntimeError:
-            return
-        for layer in layers:
-            name = layer.get("name") or ""
-            if any(w in name.lower() for w in ("fire", "wild", "hazard", "interface")):
-                nearby.append(f"{name} [{layer.get('geometryType')}] {base}/{layer.get('id')}")
-            if layer.get("geometryType") == "esriGeometryPolygon" and _wui_name(name):
-                seen.append((_wui_score(name), f"{base}/{layer['id']}", name))
-
-    root = listing("")
-    services = list(root.get("services") or [])
-    for folder in root.get("folders") or []:
-        try:
-            services += listing(folder).get("services") or []
-        except RuntimeError:
-            continue
-    for svc in services:
-        if svc.get("type") in ("MapServer", "FeatureServer"):
-            scan(f"{CITY}/{svc['name']}/{svc['type']}")
-    if not seen:
-        for q in ('spokane "wildland urban interface"', "spokane WUI", "spokane wildland intermix", "spokane CWPP"):
-            try:
-                hits = fetch(AGOL_SEARCH, {"q": f'{q} type:"Feature Service"', "num": "25", "f": "json"}).get("results") or []
-            except RuntimeError:
+def palette_from_legend(legend):
+    """DNR's legend for the WUI raster -> {(r, g, b): kind} for the interface
+    and intermix classes (urban, wildlands and non-buildable are left out).
+    Each swatch is a small base64 PNG; its most common opaque color is the class's."""
+    import base64
+    from PIL import Image
+    out = {}
+    for layer in legend.get("layers") or []:
+        for item in layer.get("legend") or []:
+            kind = wui_kind(item.get("label"))
+            if not kind or not item.get("imageData"):
                 continue
-            for item in hits:
-                title, url = item.get("title") or "", item.get("url") or ""
-                nearby.append(f"AGOL: {title} ({item.get('owner')}) {url}")
-                if url and (_wui_name(title) or _wui_name(item.get("snippet"))) and "spokane" in (
-                        title + " " + (item.get("snippet") or "") + " " + " ".join(item.get("tags") or [])).lower():
-                    scan(url)
-    for line in sorted(set(nearby)):
-        print(f"     wui search saw: {line}")
-    if not seen:
-        raise RuntimeError(f"no wildland-urban interface layer on the city's GIS server ({len(services)} services) "
-                           "or among Spokane items on ArcGIS Online")
-    seen.sort(key=lambda c: -c[0])
-    return seen[0][1], [f"{name} ({url})" for _s, url, name in seen]
+            img = Image.open(io.BytesIO(base64.b64decode(item["imageData"]))).convert("RGBA")
+            colors = Counter(px[:3] for px in img.getdata() if px[3] > 200)
+            if colors:
+                out[colors.most_common(1)[0][0]] = kind
+    return out
+
+
+def raster_shapes(img, bounds, palette, tolerance=24):
+    """Traces a classified map image (lng/lat bounds, one pixel = one cell)
+    into {kind: geometry in lng/lat}. A pixel belongs to the class whose
+    color is closest, if within the tolerance (edges can be blended)."""
+    from shapely.geometry import box
+    img = img.convert("RGBA")
+    w, h = img.size
+    x0, y0, x1, y1 = bounds
+    dx, dy = (x1 - x0) / w, (y1 - y0) / h
+    px = img.load()
+    cache, cells = {}, {}
+
+    def kind_of(c):
+        if c not in cache:
+            best = min(palette, key=lambda p: sum(abs(a - b) for a, b in zip(p, c[:3])), default=None)
+            cache[c] = (palette[best] if best is not None and c[3] > 128
+                        and sum(abs(a - b) for a, b in zip(best, c[:3])) <= tolerance else None)
+        return cache[c]
+
+    for row in range(h):
+        top = y1 - row * dy
+        run_kind, start = None, 0
+        for col in range(w + 1):
+            k = kind_of(px[col, row]) if col < w else None
+            if k != run_kind:
+                if run_kind:
+                    cells.setdefault(run_kind, []).append(box(x0 + start * dx, top - dy, x0 + col * dx, top))
+                run_kind, start = k, col
+    return {k: unary_union(parts) for k, parts in cells.items()}
 
 
 def wui():
-    url, candidates = (WUI_URL, []) if WUI_URL else find_wui_layer()
-    info = fetch(url, {"f": "json"})
-    text_fields = [f["name"] for f in info.get("fields") or [] if f.get("type") == "esriFieldTypeString"]
-    rows = arcgis_features(url)
-    # The field that says interface or intermix, if there is one.
-    kind_field = None
-    for name in text_fields:
-        if any(wui_kind((f.get("properties") or {}).get(name)) for f in rows):
-            kind_field = name
-            break
-    area_m = transform(to_m, city_area(MILE))
-    groups = {}
-    for f in rows:
-        if not f.get("geometry"):
-            continue
-        kind = wui_kind((f.get("properties") or {}).get(kind_field)) if kind_field else "wui"
-        if kind:
-            groups.setdefault(kind, []).append(transform(to_m, shape(f["geometry"])).buffer(0))
+    """DNR's 2019 Washington Wildland-Urban Interface map (WA-WUI), the map
+    the state's WUI code uses (WAC 51-55-0300). DNR publishes it only as an
+    image service, so this draws it over the city (plus a mile) at about
+    20 m a pixel and traces the interface and intermix classes into shapes."""
+    from PIL import Image
+    palette = palette_from_legend(fetch(DNR_WUI + "/legend", {"f": "json"}))
+    if sorted(set(palette.values())) != ["interface", "intermix"]:
+        raise RuntimeError(f"expected interface and intermix in DNR's legend, got {palette}")
+    area = city_area(MILE)
+    x0, y0, x1, y1 = area.bounds
+    w = int(math.ceil((x1 - x0) * M_PER_DEG_LNG / 20))
+    h = int(math.ceil((y1 - y0) * M_PER_DEG_LAT / 20))
+    if max(w, h) > 4000:
+        raise RuntimeError(f"image would be {w} x {h}")
+    body = fetch(DNR_WUI + "/export", {
+        "bbox": f"{x0},{y0},{x1},{y1}", "bboxSR": "4326", "imageSR": "4326", "size": f"{w},{h}",
+        "layers": "show:0", "format": "png32", "transparent": "true", "dpi": "96", "f": "image"}, raw=True, timeout=180)
+    if not body.startswith(b"\x89PNG"):
+        raise RuntimeError(f"DNR sent no image: {body[:160]!r}")
+    img = Image.open(io.BytesIO(body))
+    if img.size != (w, h):
+        raise RuntimeError(f"asked for {w} x {h}, got {img.size}")
+    shapes = raster_shapes(img, (x0, y0, x1, y1), palette)
+    area_m = transform(to_m, area)
     out = []
-    for kind, parts in sorted(groups.items()):
-        merged = unary_union(parts).buffer(0).intersection(area_m)
-        if not merged.is_empty:
-            out.append(feature(simplified(transform(to_deg, merged), 4), {"kind": kind}))
-    return out, {"title": "Wildland-urban interface", "source": "City of Spokane, Community Wildfire Protection Plan (2024 update)",
-                 "sourceUrl": url, "pageUrl": CWPP, "layerName": info.get("name"), "kindField": kind_field,
-                 "candidates": candidates[:8], "minFeatures": 1}
-
-
-# Temporary probe (issue #56): where is a vector copy of DNR's 2019 WA-WUI map?
-def wui():
-    import json as _j
-    def show(url):
-        try:
-            info = fetch(url, {"f": "json"}, timeout=60)
-            print("PROBE layer", url, info.get("name"), info.get("type"), info.get("geometryType"),
-                  [(f["name"], f.get("type")) for f in info.get("fields") or []][:15])
-            if info.get("geometryType") == "esriGeometryPolygon":
-                area = city_area(0)
-                ids = fetch(url + "/query", {"where": "1=1", "returnCountOnly": "true", "f": "json", **envelope(area)})
-                print("PROBE   count in city box:", ids)
-                for fld in [f["name"] for f in info.get("fields") or [] if f.get("type") in ("esriFieldTypeString", "esriFieldTypeInteger", "esriFieldTypeSmallInteger")][:6]:
-                    try:
-                        st = fetch(url + "/query", {"where": "1=1", "groupByFieldsForStatistics": fld, "outStatistics": _j.dumps([{"statisticType": "count", "onStatisticField": fld, "outStatisticFieldName": "n"}]), "f": "json", **envelope(area)})
-                        print("PROBE   values", fld, [(x["attributes"]) for x in (st.get("features") or [])][:12])
-                    except Exception as e:
-                        print("PROBE   stats fail", fld, e)
-        except Exception as e:
-            print("PROBE fail", url, e)
-    for q in ['"Wildland Urban Interface" 2019 owner:WADNR', 'WA-WUI DNR', '"Washington Wildland Urban Interface"', 'wildland urban interface washington DNR 2019']:
-        try:
-            hits = fetch(AGOL_SEARCH, {"q": q, "num": "20", "f": "json"}).get("results") or []
-        except Exception as e:
-            print("PROBE search fail", q, e); continue
-        for it in hits:
-            print("PROBE agol", q, "|", it.get("title"), "|", it.get("type"), "|", it.get("owner"), "|", it.get("id"), "|", it.get("url"))
-    for url in ["https://arcgis.spokanevalley.org/arcgis/rest/services/ViewerV3/WADNR_WUI/MapServer/0",
-                "https://gismaps.kingcounty.gov/arcgis/rest/services/Planning/KingCo_Planning/MapServer/20",
-                "https://gis.dnr.wa.gov/site3/rest/services/Public_Wildfire/WADNR_PUBLIC_WD_WUI/MapServer/0"]:
-        show(url)
-    raise RuntimeError("probe only")
+    for kind in ("interface", "intermix"):
+        if kind not in shapes:
+            continue
+        g = transform(to_m, shapes[kind]).buffer(0).intersection(area_m)
+        g = g.buffer(-8).buffer(8)  # drop single stray pixels at class edges
+        if not g.is_empty:
+            out.append(feature(transform(to_deg, g.simplify(12, preserve_topology=True)), {"kind": kind}))
+    return out, {"title": "Wildland-urban interface",
+                 "source": "Washington State Department of Natural Resources, Washington Wildland-Urban Interface map "
+                           "(WA-WUI, 2019), traced from DNR's image service at about 20 m",
+                 "sourceUrl": DNR_WUI, "vintage": "2019", "minFeatures": 1}
 
 
 BUILDERS = {
@@ -853,7 +812,7 @@ def city_shares(meta, out_dir=OUT_DIR):
 
 def main(names):
     if shape is None:
-        sys.exit("layers.py needs shapely: pip install shapely openpyxl")
+        sys.exit("layers.py needs shapely: pip install shapely openpyxl pillow")
     os.makedirs(OUT_DIR, exist_ok=True)
     try:
         with open(META_PATH, encoding="utf-8") as handle:

@@ -57,6 +57,13 @@
       if (tracts && meta.tracts && meta.tracts.vintage) tracts.textContent = `; now ${meta.tracts.vintage.replace("ACS ", "the ")} estimates`;
       const qct = document.getElementById("asof-qct");
       if (qct && meta.qct && meta.qct.year) qct.textContent = `, ${meta.qct.year} list`;
+      const fire = document.getElementById("asof-wildfire");
+      const fv = meta["wildfire-hazard"] && meta["wildfire-hazard"].vintage;
+      if (fire && /^\d{4}-\d\d-\d\d$/.test(fv || "")) {
+        const ap = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
+        const [y, m, d] = fv.split("-").map(Number);
+        fire.textContent = `; DNR last updated it ${ap[m - 1]} ${d}, ${y}`;
+      }
     } catch (error) {
       console.warn(error);
     }
