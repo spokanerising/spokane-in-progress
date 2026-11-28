@@ -77,13 +77,32 @@ def stem(name):
     return " ".join(text.lower().split())
 
 
+SMALL = {"a", "an", "and", "at", "by", "for", "in", "of", "on", "the", "to"}
+
+
+def title(text):
+    """'Sun on summit Townhomes' -> 'Sun on Summit Townhomes'; 'THE VISTAS AT
+    BEACON HILL' -> 'The Vistas at Beacon Hill'. Mixed-case words are kept."""
+    words = text.split()
+    out = []
+    for i, w in enumerate(words):
+        low = w.lower()
+        if i and low in SMALL:
+            out.append(low)
+        elif w.islower() or w.isupper() and len(w) > 2 and not re.match(r"^\d", w):
+            out.append(w[:1].upper() + w[1:].lower())
+        else:
+            out.append(w)
+    return " ".join(out)
+
+
 def display_name(name):
     """The plat's name without the paperwork: 'Thor Townhomes Preliminary Short
     Plat' -> 'Thor Townhomes'. 'Unit Lot Subdivision' stays, it says what it is."""
     text = re.sub(r"\s*\b(?:preliminary|final|city)\b", "", name or "", flags=re.I)
     text = re.sub(r"\s*\b(?:short|long)\s+plat\b|\s*\bplat\b|\s*/?\s*\bPUD\b", "", text, flags=re.I)
     text = re.sub(r"\s*\bunit[- ]lot\s+subdivision\b", " Unit Lot Subdivision", text, flags=re.I)
-    return " ".join(text.split()).strip(" -/") or (name or "").strip()
+    return title(" ".join(text.split()).strip(" -/")) or (name or "").strip()
 
 
 def slug(text):
@@ -427,10 +446,16 @@ def nice_address(text):
     return text
 
 
-def only_projects(sites, used, projects, since_for, history, today=None, get=_get, cache_path=CACHE_PATH):
-    """A Pre-Application project for each live housing plat no project covers.
+def only_projects(sites, used, projects, since_for, history, today=None, get=_get, cache_path=CACHE_PATH,
+                  records=None):
+    """A Pre-Application project for each live housing plat no project covers:
+    no project inside it or by the same name, and no building permit inside it
+    at all (a plat whose homes were built and finaled isn't a proposal).
     Returns (projects, warnings)."""
     out, warnings = [], []
+    names = {stem(p.get("name")) for p in projects if stem(p.get("name"))}
+    built = [(r["lat"], r["lng"]) for r in (records or {}).values()
+             if r.get("kind") == "building" and r.get("lat") and r.get("lng")]
     cache = load_json(cache_path, {"plats": {}})
     dirty = False
     for s in sorted(sites, key=lambda s: s["name"]):
@@ -438,6 +463,8 @@ def only_projects(sites, used, projects, since_for, history, today=None, get=_ge
             continue
         if any(inside(p["lng"], p["lat"], s["rings"]) for p in projects
                if isinstance(p.get("lat"), (int, float)) and isinstance(p.get("lng"), (int, float))):
+            continue
+        if stem(s["name"]) in names or any(inside(lng, lat, s["rings"]) for lat, lng in built):
             continue
         if not s["address"] and not s["parcel"]:
             try:

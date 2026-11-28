@@ -1228,7 +1228,8 @@ def main():
     try:
         plats_used, plat_warnings = plats.enrich(projects, plat_sites, records)
         warnings.extend(plat_warnings)
-        plat_only, plat_warnings = plats.only_projects(plat_sites, plats_used, projects, since_for, history)
+        plat_only, plat_warnings = plats.only_projects(plat_sites, plats_used, projects, since_for, history,
+                                                       records=records)
         warnings.extend(plat_warnings)
     except Exception as error:
         plat_only = []

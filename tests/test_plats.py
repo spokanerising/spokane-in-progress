@@ -144,6 +144,18 @@ projects.append({"id": "city-x", "lat": 47.6005, "lng": -117.4795, "permitNumber
 only, w = plats.only_projects(sites, set(), projects, since_for, history, TODAY, fake_get(None), cache)
 check(not any(p["id"] == "plat-spofford-duplexes" for p in only), "covered by a project: gone")
 
+# A project by the same name elsewhere, or a building permit inside (even a
+# finaled one), means it isn't a plat-only proposal.
+only, w = plats.only_projects(sites, set(), [{"id": "x", "name": "Spofford Duplexes", "lat": 1, "lng": 1}],
+                              since_for, history, TODAY, fake_get(None), cache)
+check("plat-spofford-duplexes" not in {o["id"] for o in only}, f"same name: covered {only}")
+built = {"F1": dict(rec("F1", -117.4795, 47.6005, "New Duplex - Apartment building 2 units-X", "5.5"), status="Finaled")}
+only, w = plats.only_projects(sites, set(), [], since_for, history, TODAY, fake_get(None), cache, records=built)
+check("plat-spofford-duplexes" not in {o["id"] for o in only} and len(only) == 2, f"a finaled duplex inside: not a proposal {only}")
+check(plats.display_name("Sun on summit Townhomes") == "Sun on Summit Townhomes", plats.display_name("Sun on summit Townhomes"))
+check(plats.display_name("THE VISTAS AT BEACON HILL") == "The Vistas at Beacon Hill", plats.display_name("THE VISTAS AT BEACON HILL"))
+check(plats.display_name("8th Ave Duplexes") == "8th Ave Duplexes", "numbers kept")
+
 # --- the city's server down ------------------------------------------------------
 sites2, warnings = plats.fetch(cache, fake_get(None))
 check(len(sites2) == len(sites) and any("didn't answer" in x for x in warnings), "cache used when down")
