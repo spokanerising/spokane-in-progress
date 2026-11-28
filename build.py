@@ -1254,6 +1254,7 @@ def main():
         warnings.extend(funded_warnings)
         if funded_cache:
             save_geocache(geocache)
+        plats.enrich(funded, plat_sites, records)     # a Plat line for a new one inside a plat
         projects.extend(funded)
         if funded:
             print(f"Published {len(funded)} project(s) known only from MFTE contracts or housing awards.")
