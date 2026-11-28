@@ -1,0 +1,26 @@
+{
+  "project": "city-b26m0112pdev",
+  "permits": [
+    "B26M0112PDEV"
+  ],
+  "at": "2026-11-28T19:41:04Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "description": "Fourplex.",
+    "units": 4,
+    "stories": 2,
+    "projectType": "Fourplex",
+    "imageUrl": "https://projects.spokanerising.com/media/city-b26m0112pdev/20261128T194058Z-65443c22.jpg",
+    "imagePermission": "public-record"
+  },
+  "was": {
+    "description": null,
+    "units": null,
+    "stories": null,
+    "projectType": "Not yet known",
+    "imageUrl": null,
+    "imagePermission": null
+  },
+  "unset": [],
+  "note": ""
+}
