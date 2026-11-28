@@ -1,0 +1,32 @@
+{
+  "project": "city-b25m0111pdev",
+  "permits": [
+    "B25M0111PDEV"
+  ],
+  "at": "2026-11-28T19:28:14Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "description": "Two new eight-unit condo buildings with associated covered parking. This would be one of the first tests of Washington's new, more permissive condo liability rules for small buildings.",
+    "units": 16,
+    "stories": 3,
+    "sqft": 28664,
+    "estCost": 1400000,
+    "developer": "Greenstone Homes",
+    "imageUrl": "https://projects.spokanerising.com/media/city-b25m0111pdev/20261128T192758Z-ffc0cd46.jpg",
+    "imageCredit": "Greenstone Homes/city records",
+    "imagePermission": "public-record"
+  },
+  "was": {
+    "description": null,
+    "units": null,
+    "stories": null,
+    "sqft": null,
+    "estCost": null,
+    "developer": null,
+    "imageUrl": null,
+    "imageCredit": null,
+    "imagePermission": null
+  },
+  "unset": [],
+  "note": ""
+}
