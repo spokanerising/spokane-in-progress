@@ -1,6 +1,8 @@
 # Agendas and Official Gazettes (MFTE contracts)
 
-Drop PDFs here to add the city's conditional MFTE (Multi-Family Tax Exemption) contracts to the
+**Easiest:** upload the Gazette on the editor page (<https://projects.spokanerising.com/admin/>) under
+**Permit reports and the Official Gazette**, choosing "Official Gazette". The page lists the weeks
+that are missing, with links. Or drop PDFs here by hand to add the city's conditional MFTE (Multi-Family Tax Exemption) contracts to the
 map. Each contract states the address and the exact number of homes, and it's approved before plan
 review, so it's often the first sign of a project.
 

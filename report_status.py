@@ -1,5 +1,6 @@
 """Which of the city's permit reports are in permit-reports/, and which are
-missing or due (issues #38 and #57).
+missing or due (issues #38 and #57). Also the weekly Official Gazette in
+permit-reports/agendas/, for MFTE contracts (issue #72).
 
     python3 report_status.py           writes data/report-status.json (for /admin/)
     python3 report_status.py --remind  also opens or closes "report due" issues
@@ -23,6 +24,7 @@ import sys
 
 INBOX = "permit-reports"
 MONTHLY_INBOX = os.path.join(INBOX, "monthly")
+GAZETTE_INBOX = os.path.join(INBOX, "agendas")
 PROCESSED = os.path.join("data", "permit-reports", "processed.json")
 OUT = os.path.join("data", "report-status.json")
 BACKFILL_FROM = dt.date(2026, 1, 1)     # missing lists start here
@@ -33,6 +35,11 @@ WEEKLY_URL = ("https://static.spokanecity.org/documents/business/statistics/dail
               "{y}/daily-activity-report-{d}.pdf")
 MONTHLY_URL = ("https://static.spokanecity.org/documents/bcc/committees/urban-development/presentations/"
                "{y}/{m:02d}/monthly-permit-report.pdf")
+GAZETTE_URL = ("https://static.spokanecity.org/documents/officialgazettes/{y}/{m:02d}/"
+               "official-gazette-{d}.pdf")
+GAZETTE_INDEX = "https://my.spokanecity.org/gazettes/"
+GAZETTE_FROM = dt.date(2026, 10, 1)     # MFTE contracts before this were typed into data/mfte-contracts.csv
+GAZETTE_NAME = re.compile(r"official-gazette-(\d{4}-\d{2}-\d{2})", re.I)
 WEEKLY_NAME = re.compile(r"daily-activity-report-(\d{4}-\d{2}-\d{2})", re.I)
 MONTHLY_NAME = re.compile(r"monthly-permit-report-(\d{4})-(\d{2})", re.I)
 LABEL = "reminder"
@@ -77,7 +84,32 @@ def weekly_links(sunday):
             for d in (sunday, sunday + dt.timedelta(days=1))]
 
 
-def status(today, weekly_files, monthly_files, processed=None):
+def wednesday_on_or_before(day):
+    return day - dt.timedelta(days=(day.weekday() - 2) % 7)
+
+
+def gazette_status(today, files):
+    """The weekly Official Gazette (out on Wednesdays, counted due the day
+    after): the latest uploaded, the one due, and the ones missing since
+    GAZETTE_FROM. Not a reminder issue, just the editor page."""
+    dates = set()
+    for name in files:
+        m = GAZETTE_NAME.search(name)
+        if m:
+            dates.add(dt.date.fromisoformat(m.group(1)))
+    expected = wednesday_on_or_before(today - dt.timedelta(days=1))
+    missing, day = [], wednesday_on_or_before(GAZETTE_FROM + dt.timedelta(days=6))
+    while day <= expected:
+        if day not in dates:
+            missing.append({"date": day.isoformat(), "label": f"{nice(day)}, {day.year}",
+                            "url": GAZETTE_URL.format(y=day.year, m=day.month, d=day.isoformat())})
+        day += dt.timedelta(days=7)
+    latest = max(dates) if dates else None
+    return {"indexUrl": GAZETTE_INDEX, "latest": latest.isoformat() if latest else None, "count": len(dates),
+            "expected": expected.isoformat(), "overdue": not latest or latest < expected, "missing": missing}
+
+
+def status(today, weekly_files, monthly_files, processed=None, gazette_files=()):
     ends = report_ends(processed)
     weeks = {}
     for name in weekly_files:
@@ -128,6 +160,7 @@ def status(today, weekly_files, monthly_files, processed=None):
                     "expected": expected_month,
                     "overdue": not months or max(months) < expected_month,
                     "missing": missing_months},
+        "gazette": gazette_status(today, gazette_files),
     }
 
 
@@ -201,7 +234,7 @@ def main(argv):
         processed = json.load(open(PROCESSED, encoding="utf-8"))
     except (OSError, ValueError):
         processed = {}
-    st = status(today, list_pdfs(INBOX), list_pdfs(MONTHLY_INBOX), processed)
+    st = status(today, list_pdfs(INBOX), list_pdfs(MONTHLY_INBOX), processed, list_pdfs(GAZETTE_INBOX))
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as handle:
         json.dump(st, handle, indent=1)
@@ -211,6 +244,8 @@ def main(argv):
           f"{'OVERDUE' if w['overdue'] else 'ok'}, {len(w['missing'])} missing since {BACKFILL_FROM}")
     print(f"monthly: latest {m['latest']}, due {m['expected']}, {'OVERDUE' if m['overdue'] else 'ok'}, "
           f"{len(m['missing'])} missing")
+    g = st["gazette"]
+    print(f"gazette: latest {g['latest']}, due {g['expected']}, {len(g['missing'])} missing since {GAZETTE_FROM}")
     if "--remind" in argv:
         repo = os.environ.get("GITHUB_REPOSITORY", "spokanerising/spokane-in-progress")
         sync_issues(reminders(st), repo, os.environ.get("REMIND_ASSIGNEE", repo.split("/")[0]))

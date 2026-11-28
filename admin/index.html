@@ -25,7 +25,7 @@
     <button type="button" class="btn" id="signout">Sign out</button>
   </div>
 
-  <h2 id="reports">Permit reports</h2>
+  <h2 id="reports">Permit reports and the Official Gazette</h2>
   <p class="admin__rep-status" id="rep-status">Loading…</p>
   <form class="admin__rep" id="rep-form" novalidate>
     <label class="admin__field">The city's PDF
@@ -34,8 +34,11 @@
       <legend>Which report</legend>
       <label><input type="radio" name="rep-kind" value="weekly" checked> Weekly</label>
       <label><input type="radio" name="rep-kind" value="monthly"> Monthly</label>
+      <label><input type="radio" name="rep-kind" value="gazette"> Official Gazette</label>
     </fieldset>
-    <label class="admin__field" id="rep-date-wrap">Date in the file's name
+    <p class="muted" id="rep-gazette-note" hidden>The city's weekly Gazette lists every council action. The site reads its
+      MFTE (tax exemption) contracts: the address and exact number of homes, often before plan review.</p>
+    <label class="admin__field" id="rep-date-wrap"><span id="rep-date-label">Date in the file's name</span>
       <input type="date" id="rep-date"></label>
     <label class="admin__field" id="rep-month-wrap" hidden>Month the report covers
       <select id="rep-month"></select></label>
@@ -47,6 +50,10 @@
       Save the PDF, then upload it above.</p><ul></ul></details>
   <details class="admin__missing" id="rep-months" hidden><summary></summary>
     <p class="muted">The city skips some months, so a link may not work.</p><ul></ul></details>
+  <details class="admin__missing" id="rep-gazettes" hidden><summary></summary>
+    <p class="muted">The Gazette comes out on Wednesdays. If a link doesn't work, find that week on the
+      <a href="https://my.spokanecity.org/gazettes/" target="_blank" rel="noopener">city's Gazette page</a>.
+      Save the PDF, then upload it above as the Official Gazette.</p><ul></ul></details>
 
   <h2>How editing works</h2>
   <p>Open any project on the map and press the pencil in its top bar. Change what you like and press Save. The site
@@ -112,17 +119,22 @@
     const ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
     monthIn.insertAdjacentHTML("beforeend", `<option value="${ym}">${esc(monthName(ym))}</option>`);
   }
+  const dated = () => kind() === "weekly" || kind() === "gazette";
   const showKind = () => {
-    document.getElementById("rep-date-wrap").hidden = kind() !== "weekly";
+    document.getElementById("rep-date-wrap").hidden = !dated();
     document.getElementById("rep-month-wrap").hidden = kind() !== "monthly";
+    document.getElementById("rep-gazette-note").hidden = kind() !== "gazette";
+    document.getElementById("rep-date-label").textContent = kind() === "gazette" ? "The Gazette's date" : "Date in the file's name";
   };
-  const ready = () => { send.disabled = !email || !fileIn.files.length || (kind() === "weekly" && !dateIn.value); };
+  const ready = () => { send.disabled = !email || !fileIn.files.length || (dated() && !dateIn.value); };
   form.addEventListener("change", (e) => {
     if (e.target === fileIn && fileIn.files.length) {
       const name = fileIn.files[0].name;
       const w = /daily-activity-report-(\d{4}-\d{2}-\d{2})/i.exec(name);
       const m = /monthly-permit-report(?:-(\d{4}-\d{2}))?/i.exec(name);
+      const g = /official-gazette-(\d{4}-\d{2}-\d{2})/i.exec(name) || (/gazette/i.test(name) && [null, ""]);
       if (w) { form.querySelector("[value=weekly]").checked = true; dateIn.value = w[1]; }
+      else if (g) { form.querySelector("[value=gazette]").checked = true; if (g[1]) dateIn.value = g[1]; }
       else if (m) {
         form.querySelector("[value=monthly]").checked = true;
         if (m[1] && monthIn.querySelector(`[value="${m[1]}"]`)) monthIn.value = m[1];
@@ -136,8 +148,9 @@
     e.preventDefault();
     if (send.disabled) return;
     const file = fileIn.files[0];
-    if (file.size > 10 * 1024 * 1024) { msg.textContent = "That PDF is over 10 MB."; return; }
-    const q = kind() === "weekly" ? `kind=weekly&date=${dateIn.value}` : `kind=monthly&month=${monthIn.value}`;
+    const maxMb = kind() === "gazette" ? 25 : 10;
+    if (file.size > maxMb * 1024 * 1024) { msg.textContent = `That PDF is over ${maxMb} MB.`; return; }
+    const q = dated() ? `kind=${kind()}&date=${dateIn.value}` : `kind=monthly&month=${monthIn.value}`;
     send.disabled = true; send.textContent = "Uploading…"; msg.textContent = "";
     try {
       const res = await fetch(`/api/report?${q}`, { method: "POST", credentials: "same-origin",
@@ -158,8 +171,11 @@
       w.latest ? `<b>Weekly:</b> week ending ${esc(nice(w.latest.week))} · ${esc(ago(w.latest.to))}` : "<b>Weekly:</b> none yet",
       mo.latest ? `<b>Monthly:</b> ${esc(monthName(mo.latest))}` : "<b>Monthly:</b> none yet",
     ];
+    const gz = rs.gazette;
+    if (gz) lines.push(gz.latest ? `<b>Official Gazette:</b> ${esc(nice(gz.latest))} · ${esc(ago(gz.latest))}` : "<b>Official Gazette:</b> none yet");
     if (w.overdue) lines.push(`<span class="admin__due">The week ending ${esc(nice(w.expected))} is due.</span>`);
     if (mo.overdue) lines.push(`<span class="admin__due">${esc(monthName(mo.expected))} is due.</span>`);
+    if (gz && gz.overdue) lines.push(`<span class="admin__due">The ${esc(nice(gz.expected))} Gazette is out.</span>`);
     document.getElementById("rep-status").innerHTML = lines.join("<br>");
     const fill = (id, items, label, row) => {
       const box = document.getElementById(id);
@@ -171,6 +187,8 @@
     fill("rep-weeks", w.missing, "Missing weeks since Jan. 2026", (m) => `<li><span>${esc(m.label)}</span>
       <span>${m.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(" · ")}</span></li>`);
     fill("rep-months", mo.missing, "Missing months since Jan. 2026", (m) => `<li><span>${esc(m.label)}</span>
+      <a href="${esc(m.url)}" target="_blank" rel="noopener">The city's PDF</a></li>`);
+    if (gz) fill("rep-gazettes", gz.missing, "Missing Gazettes since Oct. 2026", (m) => `<li><span>${esc(m.label)}</span>
       <a href="${esc(m.url)}" target="_blank" rel="noopener">The city's PDF</a></li>`);
   } catch { document.getElementById("rep-status").textContent = "The report list appears after the next build."; }
 
