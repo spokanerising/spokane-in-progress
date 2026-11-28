@@ -4,9 +4,10 @@
   "historic": 0.0082,
   "oz": 0.1226,
   "qct": 0.1916,
-  "stia": 0.4867
+  "stia": 0.4867,
+  "wui": 0.0473
  },
- "_updated": "2026-11-28T07:14:42+00:00",
+ "_updated": "2026-11-28T18:11:37+00:00",
  "centers": {
   "bytes": 17880,
   "features": 23,
@@ -216,6 +217,44 @@
   "stops": 418,
   "title": "Frequent transit",
   "vintage": "2026-12-02"
+ },
+ "wildfire-hazard": {
+  "approvedByState": 0,
+  "bytes": 46702,
+  "draft": true,
+  "features": 3,
+  "fetched": "2026-11-28",
+  "file": "wildfire-hazard.geojson",
+  "levels": [
+   "Very low",
+   "Low",
+   "Moderate",
+   "High",
+   "Very high"
+  ],
+  "pageUrl": "https://dnr.wa.gov/wildfire-resources/wildfire-prevention/wildfire-hazard-and-risk-mapping",
+  "source": "Draft, Washington State Department of Natural Resources, Wildfire Hazard and Risk Map (SB 6120), hazard by neighborhood aggregation unit",
+  "sourceUrl": "https://gis.dnr.wa.gov/site3/rest/services/Wildfire/SB6120_Wildfire_Hazard_Risk/MapServer/5",
+  "title": "Wildfire hazard (draft)",
+  "units": 1286,
+  "vintage": "2026-07-01"
+ },
+ "wui": {
+  "bytes": 4971,
+  "candidates": [
+   "High_SVI_Proximity_WUI_EM7 (https://services1.arcgis.com/igNkUJZ7SGoMjDNi/arcgis/rest/services/High_SVI_Proximity_WUI_EM7/FeatureServer/0)",
+   "High_SVI_Proximity_WUI_EM2 (https://services1.arcgis.com/igNkUJZ7SGoMjDNi/arcgis/rest/services/High_SVI_Proximity_WUI_EM2/FeatureServer/0)",
+   "High_SVI_Proximity_WUI_EM8 (https://services1.arcgis.com/igNkUJZ7SGoMjDNi/arcgis/rest/services/High_SVI_Proximity_WUI_EM8/FeatureServer/0)"
+  ],
+  "features": 1,
+  "fetched": "2026-11-28",
+  "file": "wui.geojson",
+  "kindField": null,
+  "layerName": "High_SVI_Proximity_WUI_EM7",
+  "pageUrl": "https://static.spokanecity.org/documents/fire/prevention/wildfires/spokane-city-community-wildfire-protection-plan-2024-update.pdf",
+  "source": "City of Spokane, Community Wildfire Protection Plan (2024 update)",
+  "sourceUrl": "https://services1.arcgis.com/igNkUJZ7SGoMjDNi/arcgis/rest/services/High_SVI_Proximity_WUI_EM7/FeatureServer/0",
+  "title": "Wildland-urban interface"
  },
  "zoning": {
   "bytes": 103531,
