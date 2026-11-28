@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-28T17:51:49.619461+00:00",
+  "builtAt": "2026-11-28T18:38:18.401428+00:00",
   "sourceDates": {
     "monthlyTables": "2026-05-31",
     "zoning": "2026-11-27",
@@ -151,6 +151,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063004602",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2026-03-31",
@@ -252,6 +254,8 @@
       "oz2": true,
       "qct": true,
       "tract": "53063003500",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2024-03-12",
@@ -394,6 +398,8 @@
       "oz2": false,
       "qct": true,
       "tract": "53063004002",
+      "fireHazard": 0,
+      "wui": "intermix",
       "milestones": [
         {
           "date": "2026-02-11",
@@ -505,6 +511,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063000400",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2025-10-30",
@@ -618,6 +626,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063010604",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2026-10-22",
@@ -763,6 +773,8 @@
       "oz2": false,
       "qct": true,
       "tract": "53063003602",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2026-04-08",
@@ -864,6 +876,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063010701",
+      "fireHazard": 1,
+      "wui": "intermix",
       "milestones": [
         {
           "date": "2026-06-23",
@@ -965,6 +979,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063013503",
+      "fireHazard": 1,
+      "wui": "intermix",
       "milestones": [
         {
           "date": "2026-11-05",
@@ -1050,6 +1066,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063002600",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2026-11-05",
@@ -1146,6 +1164,8 @@
       "oz2": false,
       "qct": true,
       "tract": "53063001600",
+      "fireHazard": 0,
+      "wui": "interface",
       "milestones": [
         {
           "date": "2026-10-26",
@@ -1236,6 +1256,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063003100",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2026-10-15",
@@ -1332,6 +1354,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063001100",
+      "fireHazard": 0,
+      "wui": "interface",
       "milestones": [
         {
           "date": "2026-10-01",
@@ -1444,6 +1468,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063004601",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2025-09-11",
@@ -1551,6 +1577,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063004900",
+      "fireHazard": 0,
+      "wui": "intermix",
       "milestones": [
         {
           "date": "2026-09-28",
@@ -1636,6 +1664,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063014400",
+      "fireHazard": 0,
+      "wui": "interface",
       "milestones": [
         {
           "date": "2026-09-25",
@@ -1721,6 +1751,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063010604",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2026-09-16",
@@ -1811,6 +1843,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063002600",
+      "fireHazard": 0,
+      "wui": "interface",
       "milestones": [
         {
           "date": "2026-09-16",
@@ -1907,6 +1941,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063001400",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2026-09-15",
@@ -2003,6 +2039,8 @@
       "oz2": true,
       "qct": true,
       "tract": "53063003000",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2026-09-08",
@@ -2088,6 +2126,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063010702",
+      "fireHazard": 1,
+      "wui": "intermix",
       "milestones": [
         {
           "date": "2026-09-03",
@@ -2190,6 +2230,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063000600",
+      "fireHazard": 0,
+      "wui": "interface",
       "milestones": [
         {
           "date": "2026-06-21",
@@ -2299,6 +2341,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063011102",
+      "fireHazard": 0,
+      "wui": "interface",
       "milestones": [
         {
           "date": "2026-08-27",
@@ -2402,6 +2446,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063000500",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2026-01-16",
@@ -2527,6 +2573,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063014400",
+      "fireHazard": 0,
+      "wui": "interface",
       "milestones": [],
       "stageSinceExact": true
     },
@@ -2671,6 +2719,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063003601",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2025-09-19",
@@ -2772,6 +2822,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063001400",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2026-04-20",
@@ -2901,6 +2953,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063004001",
+      "fireHazard": 0,
+      "wui": "interface",
       "milestones": [
         {
           "date": "2025-09-12",
@@ -3033,6 +3087,8 @@
       "oz2": true,
       "qct": true,
       "tract": "53063014500",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2025-09-12",
@@ -3140,6 +3196,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063001400",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2026-07-16",
@@ -3251,6 +3309,8 @@
       "oz2": false,
       "qct": true,
       "tract": "53063001800",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2026-01-09",
@@ -3377,6 +3437,8 @@
       "oz2": true,
       "qct": true,
       "tract": "53063002400",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [],
       "stageSinceExact": true
     },
@@ -3505,6 +3567,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063003100",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2025-08-01",
@@ -3625,6 +3689,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063002300",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2026-07-09",
@@ -3738,6 +3804,8 @@
       "oz2": true,
       "qct": true,
       "tract": "53063003500",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2026-05-29",
@@ -3834,6 +3902,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063002100",
+      "fireHazard": 0,
+      "wui": "interface",
       "milestones": [
         {
           "date": "2026-02-25",
@@ -3954,6 +4024,8 @@
       "oz2": true,
       "qct": true,
       "tract": "53063002000",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [],
       "stageSinceExact": true
     },
@@ -4063,6 +4135,8 @@
       "oz2": true,
       "qct": true,
       "tract": "53063002000",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2026-06-24",
@@ -4186,6 +4260,8 @@
       "oz2": true,
       "qct": true,
       "tract": "53063002000",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2025-02-20",
@@ -4294,6 +4370,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063013600",
+      "fireHazard": 0,
+      "wui": "intermix",
       "milestones": [
         {
           "date": "2026-03-27",
@@ -4400,6 +4478,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063002900",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2026-02-25",
@@ -4505,6 +4585,8 @@
       "oz2": true,
       "qct": true,
       "tract": "53063002400",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2026-05-29",
@@ -4620,6 +4702,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063004701",
+      "fireHazard": 0,
+      "wui": "interface",
       "milestones": [
         {
           "date": "2026-05-27",
@@ -4734,6 +4818,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063003601",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2024-09-06",
@@ -4831,6 +4917,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063013600",
+      "fireHazard": 0,
+      "wui": "intermix",
       "milestones": [],
       "stageSinceExact": false
     },
@@ -4917,6 +5005,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063003100",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [],
       "stageSinceExact": false
     },
@@ -5003,6 +5093,8 @@
       "oz2": true,
       "qct": false,
       "tract": "53063003200",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [],
       "stageSinceExact": false
     },
@@ -5089,6 +5181,8 @@
       "oz2": false,
       "qct": true,
       "tract": "53063001800",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [],
       "stageSinceExact": false
     },
@@ -5179,6 +5273,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063010601",
+      "fireHazard": 1,
+      "wui": "interface",
       "milestones": [
         {
           "date": "2026-05-28",
@@ -5285,6 +5381,8 @@
       "oz2": true,
       "qct": true,
       "tract": "53063003000",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2025-05-01",
@@ -5410,6 +5508,8 @@
       "oz2": true,
       "qct": true,
       "tract": "53063002400",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2026-05-22",
@@ -5527,6 +5627,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063002300",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2025-09-25",
@@ -5627,6 +5729,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063003100",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2026-05-20",
@@ -5750,6 +5854,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063004800",
+      "fireHazard": 0,
+      "wui": "intermix",
       "milestones": [
         {
           "date": "2026-05-14",
@@ -5895,6 +6001,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063003100",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2025-10-02",
@@ -5984,6 +6092,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063003601",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2026-05-05",
@@ -6080,6 +6190,8 @@
       "oz2": false,
       "qct": true,
       "tract": "53063000301",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2026-05-03",
@@ -6225,6 +6337,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063000400",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2026-07-02",
@@ -6320,6 +6434,8 @@
       "oz2": true,
       "qct": true,
       "tract": "53063002502",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2026-04-17",
@@ -6416,6 +6532,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063003800",
+      "fireHazard": 0,
+      "wui": "interface",
       "milestones": [
         {
           "date": "2026-04-06",
@@ -6551,6 +6669,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063002300",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2023-12-27",
@@ -6641,6 +6761,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063002600",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2026-03-18",
@@ -6737,6 +6859,8 @@
       "oz2": true,
       "qct": true,
       "tract": "53063002502",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2024-09-27",
@@ -6832,6 +6956,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063002900",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2026-03-16",
@@ -6922,6 +7048,8 @@
       "oz2": true,
       "qct": true,
       "tract": "53063002000",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2026-03-12",
@@ -7018,6 +7146,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063004001",
+      "fireHazard": 0,
+      "wui": "intermix",
       "milestones": [
         {
           "date": "2026-02-25",
@@ -7124,6 +7254,8 @@
       "oz2": false,
       "qct": true,
       "tract": "53063003602",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2025-07-08",
@@ -7218,6 +7350,8 @@
       "oz2": true,
       "qct": true,
       "tract": "53063002400",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2026-02-24",
@@ -7338,6 +7472,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063005000",
+      "fireHazard": 0,
+      "wui": "interface",
       "milestones": [
         {
           "date": "2025-09-05",
@@ -7457,6 +7593,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063000400",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2025-06-26",
@@ -7558,6 +7696,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063001400",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2025-04-07",
@@ -7653,6 +7793,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063001400",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2026-01-23",
@@ -7757,6 +7899,8 @@
       "oz2": true,
       "qct": true,
       "tract": "53063003500",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2026-01-21",
@@ -7910,6 +8054,8 @@
       "oz2": true,
       "qct": true,
       "tract": "53063003000",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2025-07-18",
@@ -8010,6 +8156,8 @@
       "oz2": false,
       "qct": true,
       "tract": "53063000202",
+      "fireHazard": 0,
+      "wui": "interface",
       "milestones": [
         {
           "date": "2026-01-13",
@@ -8106,6 +8254,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063001500",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2025-09-22",
@@ -8215,6 +8365,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063014400",
+      "fireHazard": 0,
+      "wui": "interface",
       "milestones": [
         {
           "date": "2025-09-09",
@@ -8305,6 +8457,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063002300",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2025-10-29",
@@ -8401,6 +8555,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063004300",
+      "fireHazard": 0,
+      "wui": "intermix",
       "milestones": [
         {
           "date": "2025-10-14",
@@ -8504,6 +8660,8 @@
       "oz2": true,
       "qct": true,
       "tract": "53063003000",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2025-10-13",
@@ -8626,6 +8784,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063003100",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2025-10-06",
@@ -8711,6 +8871,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063002300",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2025-10-07",
@@ -8869,6 +9031,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063010701",
+      "fireHazard": 0,
+      "wui": "intermix",
       "milestones": [
         {
           "date": "2025-09-26",
@@ -8992,6 +9156,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063014400",
+      "fireHazard": 0,
+      "wui": "interface",
       "milestones": [
         {
           "date": "2025-01-06",
@@ -9092,6 +9258,8 @@
       "oz2": true,
       "qct": true,
       "tract": "53063003500",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2025-09-03",
@@ -9230,6 +9398,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063004500",
+      "fireHazard": 0,
+      "wui": "interface",
       "milestones": [
         {
           "date": "2025-08-26",
@@ -9327,6 +9497,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063000500",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2025-08-26",
@@ -9423,6 +9595,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063004701",
+      "fireHazard": 0,
+      "wui": "interface",
       "milestones": [
         {
           "date": "2025-08-22",
@@ -9513,6 +9687,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063001300",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2025-07-21",
@@ -9603,6 +9779,8 @@
       "oz2": false,
       "qct": true,
       "tract": "53063000202",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2025-07-15",
@@ -9741,6 +9919,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063010702",
+      "fireHazard": 0,
+      "wui": "intermix",
       "milestones": [
         {
           "date": "2024-03-15",
@@ -9836,6 +10016,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063004001",
+      "fireHazard": 0,
+      "wui": "interface",
       "milestones": [
         {
           "date": "2025-05-20",
@@ -9931,6 +10113,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063003100",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2025-06-20",
@@ -10021,6 +10205,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063001300",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2025-06-17",
@@ -10111,6 +10297,8 @@
       "oz2": true,
       "qct": true,
       "tract": "53063002400",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2025-06-03",
@@ -10196,6 +10384,8 @@
       "oz2": true,
       "qct": true,
       "tract": "53063014500",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2025-05-30",
@@ -10292,6 +10482,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063004602",
+      "fireHazard": 0,
+      "wui": "interface",
       "milestones": [
         {
           "date": "2025-02-21",
@@ -10393,6 +10585,8 @@
       "oz2": true,
       "qct": true,
       "tract": "53063014500",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2025-03-25",
@@ -10489,6 +10683,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063003800",
+      "fireHazard": 0,
+      "wui": "interface",
       "milestones": [
         {
           "date": "2025-03-06",
@@ -10593,6 +10789,8 @@
       "oz2": false,
       "qct": true,
       "tract": "53063000202",
+      "fireHazard": 0,
+      "wui": "interface",
       "milestones": [
         {
           "date": "2025-02-07",
@@ -10705,6 +10903,8 @@
       "oz2": true,
       "qct": true,
       "tract": "53063014500",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2025-02-06",
@@ -10903,6 +11103,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063014400",
+      "fireHazard": 1,
+      "wui": "intermix",
       "milestones": [
         {
           "date": "2024-04-19",
@@ -11004,6 +11206,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063001400",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2024-12-13",
@@ -11100,6 +11304,8 @@
       "oz2": false,
       "qct": true,
       "tract": "53063002501",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2024-11-26",
@@ -11196,6 +11402,8 @@
       "oz2": true,
       "qct": true,
       "tract": "53063003000",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2024-04-16",
@@ -11319,6 +11527,8 @@
       "oz2": true,
       "qct": true,
       "tract": "53063002000",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2024-09-06",
@@ -11415,6 +11625,8 @@
       "oz2": true,
       "qct": true,
       "tract": "53063014500",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2024-08-23",
@@ -11536,6 +11748,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063014400",
+      "fireHazard": 1,
+      "wui": "interface",
       "milestones": [
         {
           "date": "2024-04-08",
@@ -11646,6 +11860,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063003601",
+      "fireHazard": 0,
+      "wui": "interface",
       "milestones": [
         {
           "date": "2024-03-22",
@@ -11774,6 +11990,8 @@
       "oz2": true,
       "qct": true,
       "tract": "53063002400",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2024-01-17",
@@ -11870,6 +12088,8 @@
       "oz2": false,
       "qct": false,
       "tract": "53063001000",
+      "fireHazard": 0,
+      "wui": "interface",
       "milestones": [
         {
           "date": "2024-01-12",
@@ -11966,6 +12186,8 @@
       "oz2": true,
       "qct": true,
       "tract": "53063002400",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2023-12-20",
@@ -12070,6 +12292,8 @@
       "oz2": false,
       "qct": true,
       "tract": "53063000202",
+      "fireHazard": 0,
+      "wui": "",
       "milestones": [
         {
           "date": "2023-12-07",
