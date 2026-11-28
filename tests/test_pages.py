@@ -109,7 +109,8 @@ check(w and "can't be a page address" in w[0] and not os.path.exists(os.path.joi
 w = pages.write_all(P + [dict(P[1])], root, ORIGIN)
 check(w and "duplicate" in w[0], "refuses duplicate ids")
 sm = open(os.path.join(root, "sitemap.xml")).read()
-check(sm.count("<url>") == 4 + len(P) + len(hoods) + len(os.listdir(os.path.join(root, "d"))), "sitemap lists everything current")
+by = os.listdir(os.path.join(root, "by")) if os.path.isdir(os.path.join(root, "by")) else []
+check(sm.count("<url>") == 4 + len(P) + len(hoods) + len(os.listdir(os.path.join(root, "d"))) + len(by), "sitemap lists everything current")
 shutil.rmtree(root)
 
 # The repo's own copy of the pages matches today's data

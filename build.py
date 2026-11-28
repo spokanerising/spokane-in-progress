@@ -30,6 +30,7 @@ import housing_types
 import boundaries
 import designations
 import site_facts
+import names
 import pages
 import milestones
 import pdf_thumbs
@@ -1281,6 +1282,9 @@ def main():
 
     # First-page thumbnails for linked design PDFs (see pdf_thumbs.py).
     warnings.extend(pdf_thumbs.add(projects))
+
+    # One spelling per developer and architect, for ?who= and /by/ pages (#54).
+    names.add(projects)
 
     # Written to the project root, not into data/, so that every deployment
     # method serves it. Some upload flows drop subfolders.

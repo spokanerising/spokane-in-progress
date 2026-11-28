@@ -6,7 +6,7 @@
 const BRAND = (() => {
   const css = getComputedStyle(document.documentElement);
   const get = (name) => css.getPropertyValue(`--${name}`).trim();
-  const names = ["ink", "ink-2", "muted", "paper", "link", "surface", "map-bg"];
+  const names = ["ink", "ink-2", "muted", "paper", "link", "surface", "map-bg", "other"];
   const out = {};
   names.forEach((n) => { out[n] = get(n); });
   out.stages = [0, 1, 2, 3, 4, 5].map((i) => get(`stage-${i}`));
@@ -303,6 +303,7 @@ const state = {
   sel: {},          // filter key -> Set of option keys that are ticked
   query: "",
   near: null,       // { lat, lng, miles, label } or null
+  who: null,        // a developer's or architect's slug (issue #54), or null
   inViewOnly: false,
   selected: null,
   builtAt: null,
@@ -359,13 +360,14 @@ function inMapView(p) {
 // "near", "inview")? Leaving one filter out is how each option's count is
 // worked out: the number you'd get if you ticked it, given everything else.
 function matches(p, skip = null) {
+  const skips = [].concat(skip);
   for (const key in FILTERS) {
-    if (key !== skip && !passes(p, key)) return false;
+    if (!skips.includes(key) && !passes(p, key)) return false;
   }
-  if (skip !== "near" && !nearOk(p)) return false;
-  if (skip !== "inview" && !inMapView(p)) return false;
-  const q = skip === "q" ? "" : state.query.trim().toLowerCase();
-  return !q || searchText(p).includes(q);
+  if (!skips.includes("near") && !nearOk(p)) return false;
+  if (!skips.includes("who") && !whoOk(p)) return false;
+  if (!skips.includes("inview") && !inMapView(p)) return false;
+  return skips.includes("q") || searchHit(p, state.query);
 }
 
 const optionCount = (key, option) =>
@@ -461,15 +463,63 @@ function radiusExpression(extra = 0) {
   return ["interpolate", ["linear"], ["zoom"], ...SIZE_STOPS.flatMap((s) => [s[0], at(s)])];
 }
 
-// Developer, architect, cost and the rest arrive inside fields[], not as
-// top-level keys, so search reads the field values instead of naming keys that
-// do not exist. Links are skipped so a query cannot match a bare URL.
-const searchText = (p) =>
-  [p.name, p.address, p.neighborhood, p.buildingType, p.middleHousing ? "middle housing" : "", p.zone]
-    .concat((p.fields || []).filter((f) => f.kind !== "link").map((f) => f.value))
-    .filter(Boolean)
-    .join(" ")
-    .toLowerCase();
+// ---- search (issues #52, #53) -------------------------------------------------
+// Word by word, in any order: every word typed must start a word somewhere in
+// the project ("cedar apart" finds "619 South Cedar Apartments"). Street words
+// count as their short forms both ways (E/East, St/Street, Ave/Avenue), and a
+// word with digits in it can match inside a longer one (part of a permit
+// number). Developer, architect, cost and the rest arrive inside fields[], so
+// search reads the field values; links are skipped so a query can't match a URL.
+
+const SHORT = {
+  east: "e", west: "w", north: "n", south: "s", northeast: "ne", northwest: "nw", southeast: "se", southwest: "sw",
+  street: "st", avenue: "ave", av: "ave", boulevard: "blvd", road: "rd", drive: "dr", lane: "ln", court: "ct",
+  place: "pl", parkway: "pkwy", highway: "hwy", terrace: "ter", circle: "cir",
+  apartment: "apartments", apts: "apartments", apt: "apartments",
+  townhome: "townhomes", townhouse: "townhomes", townhouses: "townhomes", duplexes: "duplex", triplexes: "triplex",
+};
+const words = (s) =>
+  String(s || "").toLowerCase().replace(/['’]/g, "").split(/[^a-z0-9]+/).filter(Boolean).map((w) => SHORT[w] || w);
+
+const searchIndex = new WeakMap();
+function searchText(p) {
+  let text = searchIndex.get(p);
+  if (text === undefined) {
+    text = ` ${words([
+      p.name, p.address, p.neighborhood, councilOf(p), p.buildingType, p.projectType,
+      p.middleHousing ? "middle housing" : "", p.zone, p.zoneName, p.description, p.parcelId,
+      p.councilDistrict ? `district ${p.councilDistrict}` : "",
+      ...(p.permitNumbers || []), ...(p.people || []).map((x) => x.name),
+      ...(p.fields || []).filter((f) => f.kind !== "link").map((f) => f.value),
+    ].join(" ")).join(" ")} `;
+    searchIndex.set(p, text);
+  }
+  return text;
+}
+function searchHit(p, query) {
+  // "District 2" means that council district, not any "district" and any "2".
+  const d = /\bdistrict\s*(\d)\b/i.exec(query);
+  if (d && String(p.councilDistrict) !== d[1]) return false;
+  const want = words(d ? query.replace(d[0], " ") : query);
+  if (!want.length) return true;
+  const text = searchText(p);
+  return want.every((w) => text.includes(` ${w}`) || (/\d/.test(w) && w.length >= 4 && text.includes(w)));
+}
+
+// ---- developers and architects (issue #54) ---------------------------------
+// build.py (names.py) gives each project people: [{role, name, slug}], one
+// spelling per firm. ?who=<slug> narrows the map to one of them.
+const whoOk = (p) => !state.who || (p.people || []).some((x) => x.slug === state.who);
+function whoInfo(s) {
+  const roles = new Set();
+  let name = "";
+  state.projects.forEach((p) => (p.people || []).forEach((x) => { if (x.slug === s) { name = x.name; roles.add(x.role); } }));
+  return name ? { slug: s, name, roles: [...roles] } : null;
+}
+function setWho(s) {
+  state.who = s && whoInfo(s) ? s : null;
+  render();
+}
 
 // ---- list order -------------------------------------------------------------
 
@@ -1052,6 +1102,8 @@ function drawPills() {
   const box = document.getElementById("pills");
   const pills = [];
   if (state.query.trim()) pills.push(["q", "Search", `“${state.query.trim()}”`]);
+  const who = state.who && whoInfo(state.who);
+  if (who) pills.push(["who", "By", who.name]);
   if (filterOn("stage")) pills.push(["stage", "Stage", stageSummary()]);
   PICKERS.filter((pk) => pickerAvailable(pk) && pickerOn(pk)).forEach((pk) =>
     pk.custom
@@ -1074,6 +1126,7 @@ function wirePills() {
     if (!pill) return;
     const key = pill.dataset.pill;
     if (key === "q") { state.query = ""; el.search.value = ""; }
+    else if (key === "who") state.who = null;
     else if (key === "stage") setAll("stage", true);
     else if (key === "inview") setInViewOnly(false);
     else if (key.startsWith("picker:")) {
@@ -1143,7 +1196,7 @@ function setFiltersOpen(open) {
 }
 
 const filtersActive = () =>
-  Object.keys(FILTERS).some(filterOn) || !!state.near || state.inViewOnly || state.query.trim() !== "";
+  Object.keys(FILTERS).some(filterOn) || !!state.near || !!state.who || state.inViewOnly || state.query.trim() !== "";
 
 function clearFilters() {
   Object.keys(FILTERS).forEach((key) => setAll(key, true));
@@ -1151,6 +1204,7 @@ function clearFilters() {
   el.search.value = "";
   setInViewOnly(false);
   state.near = null;
+  state.who = null;
   render();
   drawNear(false);
   drawOutlines(false);
@@ -1217,10 +1271,15 @@ function render() {
 
   // setData() redraws every dot and clears hover rings, so only when the set
   // of dots actually changed (not on every pan with "only in view" on).
-  const key = onMap.map((p) => p.id).join("|");
+  // With a search on, the projects it leaves out (that pass everything
+  // else) stay on the map in grey, so you can see where the matches are (#55).
+  const faded = state.query.trim()
+    ? state.projects.filter((p) => !searchHit(p, state.query) && matches(p, ["q", "inview"]))
+    : [];
+  const key = onMap.map((p) => p.id).join("|") + "~" + faded.map((p) => p.id).join("|");
   if (map && map.getSource("projects") && key !== lastMapKey) {
     lastMapKey = key;
-    map.getSource("projects").setData(toGeoJson(onMap));
+    map.getSource("projects").setData(toGeoJson(onMap, faded));
     markSelected();
   }
   drawInView();
@@ -1277,10 +1336,10 @@ function drawInView() {
 
 // --------------------------------------------------------------------------
 
-function toGeoJson(list) {
+function toGeoJson(list, faded = []) {
   return {
     type: "FeatureCollection",
-    features: list.map((p) => ({
+    features: list.concat(faded).map((p, i) => ({
       type: "Feature",
       geometry: { type: "Point", coordinates: [p.lng, p.lat] },
       id: p.id,
@@ -1290,6 +1349,7 @@ function toGeoJson(list) {
         color: colorOf(p.status),
         status: p.status,
         units: p.units > 0 ? p.units : 0,
+        faded: i >= list.length,
       },
     })),
   };
@@ -1591,6 +1651,16 @@ function specSection(id, title, rows, extra = "") {
     </section>`;
 }
 
+// "Developer: Matt Hutchins" links to everything by Matt Hutchins (#54).
+function personRow(project, [label, html]) {
+  const mine = (project.people || []).filter((x) => x.role === label);
+  if (!mine.length) return [label, html];
+  const n = (s) => state.projects.filter((p) => (p.people || []).some((x) => x.slug === s)).length;
+  return [label, mine.map((x) => n(x.slug) > 1
+    ? `<a href="/?who=${encodeURIComponent(x.slug)}" data-who="${escapeHtml(x.slug)}">${escapeHtml(x.name)}</a> <small class="prov">${n(x.slug)} projects</small>`
+    : escapeHtml(x.name)).join(" / ")];
+}
+
 function projectPage(project, stage, color) {
   const field = (label) => project.fields.find((f) => f.label === label);
   const used = new Set();
@@ -1604,7 +1674,7 @@ function projectPage(project, stage, color) {
   const plainRow = (label, text) => (text ? [label, escapeHtml(text)] : null);
 
   const building = ["Building type", "Housing units", "Stories", "Floor area", "Parking stalls"].map(row);
-  const people = ["Developer", "Architect", "Estimated cost"].map(row);
+  const people = ["Developer", "Architect", "Estimated cost"].map(row).map((r) => (r ? personRow(project, r) : r));
 
   const facts = [];
   siteFacts(project).replace(/<dt>(.*?)<\/dt><dd>(.*?)<\/dd>/g, (_, dt, dd) => facts.push([dt.replace(/&amp;/g, "&"), dd]));
@@ -1939,6 +2009,7 @@ function urlFromState() {
   const params = new URLSearchParams();
   if (state.selected) params.set("p", state.selected);
   if (state.query.trim()) params.set("q", state.query.trim());
+  if (state.who) params.set("who", state.who);
   FILTER_ORDER.forEach((key) => {
     if (!filterOn(key)) return;
     const on = FILTERS[key].opts.filter((o) => state.sel[key].has(o.key)).map((o) => o.key);
@@ -1967,6 +2038,7 @@ function syncTitle() {
   let title = SITE_TITLE;
   const open = state.selected && !el.detail.hidden && projectById(state.selected);
   if (open) title = `${open.name} · ${SITE_TITLE}`;
+  else if (state.who && whoInfo(state.who)) title = `${whoInfo(state.who).name} · ${SITE_TITLE}`;
   else {
     for (const key of ["hood", "district"]) {
       if (!FILTERS[key] || !state.sel[key] || !filterOn(key) || !state.sel[key].size || state.sel[key].size > 2) continue;
@@ -2014,6 +2086,7 @@ function readUrl() {
 
   state.query = params.get("q") || "";
   el.search.value = state.query;
+  state.who = whoInfo(params.get("who") || "") ? params.get("who") : null;
 
   const wanted = {};
   FILTER_ORDER.forEach((key) => {
@@ -3730,19 +3803,23 @@ function startMap() {
     // are hollow rings at the smallest size rather than a guessed size.
     // Bigger projects draw first so small ones on top stay clickable.
     const known = [">", ["get", "units"], 0];
+    // Search misses (#55): grey, see-through and drawn underneath.
+    const faded = ["boolean", ["get", "faded"], false];
     map.addLayer({
       id: "project-dot",
       type: "circle",
       source: "projects",
-      layout: { "circle-sort-key": ["-", 0, ["get", "units"]] },
+      layout: { "circle-sort-key": ["-", ["case", faded, -1e6, 0], ["get", "units"]] },
       paint: {
         "circle-radius": radiusExpression(),
-        "circle-color": ["case", known, ["get", "color"], BRAND.paper],
-        "circle-opacity": ["case", known, 0.9, 1],
+        "circle-color": ["case", faded, BRAND.other, known, ["get", "color"], BRAND.paper],
+        "circle-opacity": ["case", faded, 0.45, known, 0.9, 1],
+        "circle-stroke-opacity": ["case", faded, 0.6, 1],
         "circle-stroke-color": [
           "case",
           ["any", ["boolean", ["feature-state", "selected"], false], ["boolean", ["feature-state", "hover"], false]],
           BRAND.ink,
+          faded, BRAND.surface,
           known, BRAND.surface,
           ["get", "color"],
         ],
@@ -3905,8 +3982,171 @@ function loadEditor() {
   document.head.append(s);
 }
 
+// ---- search suggestions (issue #53) ------------------------------------------
+// A short list under the search box as you type, in groups: an address to
+// search near, projects, places, developers and architects, glossary terms.
+// Typing still narrows the list and map as before; a suggestion is a shortcut.
+// The ARIA 1.2 combobox pattern: focus stays in the box, arrows move the
+// highlighted option, Enter picks it, Escape closes.
+
+const SUGGEST_MAX = { projects: 5, places: 3, people: 3, terms: 2 };
+const looksLikeAddress = (q) => /^\d+\s+[a-z]/i.test(q) || /\S\s+(&|and|at)\s+\S/i.test(q);
+// Every typed word starts a word of the text.
+const wordsHit = (text, q) => {
+  const have = ` ${words(text).join(" ")} `;
+  return words(q).every((w) => have.includes(` ${w}`));
+};
+let glossTerms = [];
+
+function suggestions(q) {
+  const out = [];
+  if (looksLikeAddress(q)) out.push({ group: "Near an address", kind: "near", label: `Projects near ${q}`, value: q });
+  const name = (p) => words(p.name).join(" ");
+  const first = words(q)[0] || "";
+  const hits = state.projects.filter((p) => searchHit(p, q))
+    .sort((x, y) => (name(y).startsWith(first) - name(x).startsWith(first)) || (wordsHit(y.name, q) - wordsHit(x.name, q)) || ((y.units || 0) - (x.units || 0)));
+  hits.slice(0, SUGGEST_MAX.projects).forEach((p) =>
+    out.push({ group: "Projects", kind: "project", label: p.name, note: [p.address, p.status].filter(Boolean).join(" · "), value: p.id }));
+  const places = [];
+  (FILTERS.district.opts || []).forEach((o) => { if (o.key !== "outside" && wordsHit(`${o.label} council district`, q)) places.push({ f: "district", o }); });
+  (FILTERS.hood.opts || []).forEach((o) => { if (o.key !== "outside" && wordsHit(o.label, q)) places.push({ f: "hood", o }); });
+  places.slice(0, SUGGEST_MAX.places).forEach(({ f, o }) =>
+    out.push({ group: "Places", kind: f, label: o.label, note: plural(state.projects.filter(o.test).length, "project", "projects"), value: o.key }));
+  const people = new Map();
+  state.projects.forEach((p) => (p.people || []).forEach((x) => {
+    if (!wordsHit(x.name, q)) return;
+    const e = people.get(x.slug) || { name: x.name, roles: new Set(), n: new Set() };
+    e.roles.add(x.role.toLowerCase()); e.n.add(p.id);
+    people.set(x.slug, e);
+  }));
+  [...people].sort((x, y) => y[1].n.size - x[1].n.size).slice(0, SUGGEST_MAX.people).forEach(([s, e]) =>
+    out.push({ group: "Developers and architects", kind: "who", label: e.name,
+      note: `${[...e.roles].sort().reverse().join(" and ")} · ${plural(e.n.size, "project", "projects")}`, value: s }));
+  glossTerms.filter((t) => wordsHit(t.term, q)).slice(0, SUGGEST_MAX.terms).forEach((t) =>
+    out.push({ group: "Glossary", kind: "term", label: t.term, note: "What it means", value: t.id }));
+  return out;
+}
+
+function fitProjects(list) {
+  const pts = list.filter((p) => Number.isFinite(p.lng));
+  if (!pts.length) return;
+  const xs = pts.map((p) => p.lng), ys = pts.map((p) => p.lat);
+  fitTo([[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]]);
+}
+
+// A developer's or architect's projects: the filter, then the map fits them.
+function showWho(s) {
+  state.query = ""; el.search.value = "";
+  setWho(s);
+  if (state.who) fitProjects(state.projects.filter(whoOk));
+}
+
+function wireSuggest() {
+  const input = el.search, box = document.getElementById("search-suggest");
+  if (!box) return;
+  let items = [], at = -1;
+  if (window.Gloss) Gloss.load().then((g) => { glossTerms = g.groups.flatMap((x) => x.terms); }).catch(() => {});
+
+  const close = () => {
+    box.hidden = true; box.innerHTML = ""; items = []; at = -1;
+    input.setAttribute("aria-expanded", "false");
+    input.removeAttribute("aria-activedescendant");
+  };
+  const mark = (i) => {
+    at = i;
+    box.querySelectorAll("[role=option]").forEach((o, j) => o.setAttribute("aria-selected", String(j === i)));
+    if (i < 0) return input.removeAttribute("aria-activedescendant");
+    input.setAttribute("aria-activedescendant", `sg-${i}`);
+    document.getElementById(`sg-${i}`).scrollIntoView({ block: "nearest" });
+  };
+  const open = () => {
+    const q = input.value.trim();
+    items = q.length >= 2 ? suggestions(q) : [];
+    if (!items.length) return close();
+    let html = "", group = "";
+    items.forEach((s, i) => {
+      if (s.group !== group) {
+        if (group) html += "</div>";
+        group = s.group;
+        html += `<div role="group" aria-labelledby="sgh-${i}"><div class="suggest__head" id="sgh-${i}" role="presentation">${escapeHtml(group)}</div>`;
+      }
+      html += `<div class="suggest__item" role="option" id="sg-${i}" aria-selected="false" data-i="${i}">
+          <span class="suggest__label">${escapeHtml(s.label)}</span>${s.note ? `<small class="suggest__note">${escapeHtml(s.note)}</small>` : ""}
+        </div>`;
+    });
+    box.innerHTML = html + "</div>";
+    box.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+    at = -1;
+  };
+  const pick = (s) => {
+    close();
+    if (s.kind === "project") return select(s.value, true);
+    if (s.kind === "term") { location.href = `/glossary#g-${encodeURIComponent(s.value)}`; return; }
+    state.query = ""; input.value = "";
+    if (s.kind === "who") return showWho(s.value);
+    if (s.kind === "district" || s.kind === "hood") {
+      Object.keys(FILTERS).forEach((k) => { if (k === "district" || k === "hood") setAll(k, true); });
+      state.sel[s.kind] = new Set([s.value]);
+      render();
+      drawOutlines(true);
+      return;
+    }
+    if (s.kind === "near") {
+      render();
+      geocode(s.value).then((hit) => {
+        if (hit) setNear(hit);
+        else { state.query = s.value; input.value = s.value; render(); Share.toast("Couldn’t find that address. Try adding N, S, E or W."); }
+      });
+    }
+  };
+
+  input.addEventListener("input", open);
+  input.addEventListener("focus", () => { if (input.value.trim().length >= 2) open(); });
+  input.addEventListener("blur", () => setTimeout(() => { if (document.activeElement !== input) close(); }, 120));
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      if (box.hidden) open();
+      if (!items.length) return;
+      e.preventDefault();
+      const n = items.length;
+      mark(e.key === "ArrowDown" ? (at + 1) % n : (at <= 0 ? n - 1 : at - 1));
+    } else if (e.key === "Enter") {
+      if (at >= 0 && items[at]) { e.preventDefault(); pick(items[at]); }
+      else close();
+    } else if (e.key === "Escape" && !box.hidden) {
+      e.preventDefault(); e.stopPropagation(); close();
+    }
+  });
+  // mousedown, not click: picking mustn't blur the box first.
+  box.addEventListener("mousedown", (e) => {
+    const o = e.target.closest("[data-i]");
+    e.preventDefault();
+    if (o) pick(items[+o.dataset.i]);
+  });
+
+  // "/" jumps to the search box, as on most sites with search (#52).
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target.closest("input, textarea, select, [contenteditable]") || document.querySelector("dialog[open]")) return;
+    e.preventDefault();
+    input.focus();
+    input.select();
+  });
+
+  // Developer and architect links on project pages filter in place.
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-who]");
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    closeDetailAndReturn();
+    showWho(a.dataset.who);
+  });
+}
+
 async function start() {
   Memory.restore();
+  wireSuggest();
   el.search.addEventListener("input", (e) => {
     state.query = e.target.value;
     render();

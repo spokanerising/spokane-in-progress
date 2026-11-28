@@ -9,6 +9,7 @@ send people straight on to the map:
   p/<project id>/   ->  /?p=<project id>
   n/<slug>/         ->  /?hood=<slug>      (a neighborhood council)
   d/<number>/       ->  /?district=<number>
+  by/<slug>/        ->  /?who=<slug>       (a developer or architect on 2+ projects)
 
 The forwarding is a one-line script, so link-preview crawlers (which don't
 run it) read the tags while people land on the map instantly. Without
@@ -34,6 +35,7 @@ import os
 import re
 
 import branding
+import names
 
 C = branding.COLORS
 
@@ -200,7 +202,7 @@ def write_if_changed(path, text):
 def write_all(projects, root=".", origin=ORIGIN):
     """Writes every page and sitemap.xml under root. Returns warnings."""
     origin = origin.rstrip("/")
-    warnings, written, current = [], 0, {"p": set(), "n": set(), "d": set()}
+    warnings, written, current = [], 0, {"p": set(), "n": set(), "d": set(), "by": set()}
 
     ids = [p.get("id") for p in projects]
     dupes = sorted({i for i in ids if ids.count(i) > 1})
@@ -243,6 +245,17 @@ def write_all(projects, root=".", origin=ORIGIN):
             heading=f"City Council District {number}", kicker=f"{SITE_NAME} · City Council district",
         ))
 
+    for s, d in names.directory(projects).items():
+        if len(d["projects"]) < 2 or not SAFE_ID.match(s):
+            continue
+        current["by"].add(s)
+        role = " and ".join(sorted(d["roles"], reverse=True)).lower()
+        written += write_if_changed(os.path.join(root, "by", s, "index.html"), page(
+            origin=origin, path=f"/by/{s}/", title=f"{d['name']}: housing projects",
+            description=area_description(d["name"], d["projects"]).replace(f" in {d['name']}", f" by {d['name']}", 1),
+            target=f"/?who={s}", heading=d["name"], kicker=f"{SITE_NAME} · {role[0].upper() + role[1:]}",
+        ))
+
     # A project page whose id is gone, but whose permit is now part of another
     # project (an older permit joined it, or a hand-curated file took it over):
     # forward to that project, so links people shared keep working.
@@ -258,7 +271,7 @@ def write_all(projects, root=".", origin=ORIGIN):
 
     # Pages for things no longer on the map stay, reworded.
     gone = 0
-    for kind, what in (("p", "project"), ("n", "neighborhood"), ("d", "district")):
+    for kind, what in (("p", "project"), ("n", "neighborhood"), ("d", "district"), ("by", "developer or architect")):
         folder = os.path.join(root, kind)
         if not os.path.isdir(folder):
             continue
@@ -293,7 +306,7 @@ def write_all(projects, root=".", origin=ORIGIN):
     # Cloudflare serves stats.html at /stats (and redirects the .html address
     # there), so the sitemap lists the address a page actually lives at.
     urls = [f"{origin}/", f"{origin}/stats", f"{origin}/about", f"{origin}/glossary"]
-    urls += [f"{origin}/{kind}/{name}/" for kind in ("p", "n", "d") for name in sorted(current[kind])]
+    urls += [f"{origin}/{kind}/{name}/" for kind in ("p", "n", "d", "by") for name in sorted(current[kind])]
     write_if_changed(os.path.join(root, "sitemap.xml"),
                      '<?xml version="1.0" encoding="UTF-8"?>\n'
                      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -301,7 +314,7 @@ def write_all(projects, root=".", origin=ORIGIN):
                      + "</urlset>\n")
     total = sum(len(v) for v in current.values())
     print(f"Pages: {total} current ({len(current['p'])} projects, {len(current['n'])} neighborhoods, "
-          f"{len(current['d'])} districts), {written} changed, {gone} marked no longer tracked.")
+          f"{len(current['d'])} districts, {len(current['by'])} developers and architects), {written} changed, {gone} marked no longer tracked.")
     return warnings
 
 
