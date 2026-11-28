@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-28T19:01:19.071138+00:00",
+  "builtAt": "2026-11-28T19:03:05.262924+00:00",
   "sourceDates": {
     "monthlyTables": "2026-05-31",
     "zoning": "2026-11-27",
@@ -10132,9 +10132,9 @@
       "stageSource": "city permit records: pre-development meeting held",
       "lastVerified": "2026-11-28",
       "projectType": "Townhomes",
-      "units": null,
-      "unitsSource": "",
-      "stories": null,
+      "units": 6,
+      "unitsSource": "edited by hand on 2026-11-28",
+      "stories": 3,
       "description": "Six-unit townhome project from Matt Hutchins of CAST Architecture.",
       "permitNumbers": [
         "B25M0066PDEV"
@@ -10167,6 +10167,26 @@
           "value": "Townhomes (middle housing)"
         },
         {
+          "label": "Housing units",
+          "value": "6",
+          "kind": "text"
+        },
+        {
+          "label": "Stories",
+          "value": "3",
+          "kind": "text"
+        },
+        {
+          "label": "Parking stalls",
+          "value": "6",
+          "kind": "text"
+        },
+        {
+          "label": "Estimated cost",
+          "value": "$900,000",
+          "kind": "text"
+        },
+        {
           "label": "Developer",
           "value": "Matt Hutchins",
           "kind": "text"
@@ -10191,10 +10211,14 @@
         "architect",
         "description",
         "developer",
+        "estCost",
         "imageCredit",
-        "imageUrl"
+        "imageUrl",
+        "parking",
+        "stories",
+        "units"
       ],
-      "editedAt": "2026-11-28T19:00:51Z",
+      "editedAt": "2026-11-28T19:02:41Z",
       "buildingType": "Townhomes",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -10204,6 +10228,7 @@
         "35282.0606"
       ],
       "acres": 0.17,
+      "homesPerAcre": 35.3,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
