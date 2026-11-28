@@ -25,6 +25,7 @@ TEST_WORKERS=1 python3 tests/run.py   # one at a time
 | `test_icons.py` | Icon buttons: labels, icons drawn, sizes, tooltips on hover and keyboard focus, the project bar's Copy link and Report a correction, the Stats chart download menu, phones. |
 | `test_finishing.py` | Site icons and manifest, loading placeholders, the 404 page, the no-JavaScript note, printing a project. |
 | `test_map_tools.py` | Scale bar, the Whole city button, skip links, and the map by keyboard: [ ] to step through projects, Enter to open, 0 for the whole city, Escape back to the row or map. |
+| `test_search.py` | Search (issues #52–#55): permit and parcel numbers, words in any order, E/East and St/Street, District N, the / key; suggestions (groups, arrows, Enter, Escape, an address → Near, a neighborhood, a project); developer and architect filters (`?who=`), links on project pages and `/by/` pages (`names.py`); search misses fading on the map; phones. |
 | `test_project_page.py` | The project page: kicker, standfirst, spec sections, the permits table, the satellite view, PDF thumbnails (`pdf_thumbs.py`, offline), the foot, links to a section, print, phones. |
 | `test_build_resilience.py` | The build when a city service is down: monthly-report places remembered, last known location kept, projects leaving the map noted. |
 | `test_report_status.py` | `report_status.py`: weekly and monthly reports in, due and missing; the reminder issues it opens, closes and leaves closed (GitHub faked). |

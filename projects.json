@@ -165,7 +165,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": []
     },
     {
       "id": "city-b2404005bldc",
@@ -268,7 +269,8 @@
           "estimated": true
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "city-b26m0015pdev",
@@ -412,7 +414,19 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": [
+        {
+          "role": "Developer",
+          "name": "Matt Hutchins",
+          "slug": "matt-hutchins"
+        },
+        {
+          "role": "Architect",
+          "name": "Matt Hutchins",
+          "slug": "matt-hutchins"
+        }
+      ]
     },
     {
       "id": "city-b25m0112pdev",
@@ -530,7 +544,8 @@
           "estimated": true
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "city-b2616976bldr",
@@ -640,7 +655,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": []
     },
     {
       "id": "city-b26m0039pdev",
@@ -787,7 +803,19 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": [
+        {
+          "role": "Developer",
+          "name": "Steve Widmyer",
+          "slug": "steve-widmyer"
+        },
+        {
+          "role": "Architect",
+          "name": "Fusion Architecture",
+          "slug": "fusion-architecture"
+        }
+      ]
     },
     {
       "id": "city-b2609463bldr",
@@ -890,7 +918,8 @@
           "estimated": true
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "city-b2617887bldr",
@@ -988,7 +1017,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": []
     },
     {
       "id": "city-b26m0112pdev",
@@ -1099,7 +1129,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": []
     },
     {
       "id": "city-b26m0109pdev",
@@ -1197,7 +1228,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": []
     },
     {
       "id": "city-b26m0104pdev",
@@ -1326,7 +1358,14 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": [
+        {
+          "role": "Developer",
+          "name": "Scott Multi-Family Group",
+          "slug": "scott-multi-family-group"
+        }
+      ]
     },
     {
       "id": "city-b2615612bldr",
@@ -1424,7 +1463,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": []
     },
     {
       "id": "city-b25m0093pdev",
@@ -1543,7 +1583,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": []
     },
     {
       "id": "city-b2615342bldc",
@@ -1693,7 +1734,19 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": [
+        {
+          "role": "Developer",
+          "name": "Josh Cochran",
+          "slug": "josh-cochran"
+        },
+        {
+          "role": "Architect",
+          "name": "PRESS Architecture",
+          "slug": "press-architecture"
+        }
+      ]
     },
     {
       "id": "city-b26m0099pdev",
@@ -1780,7 +1833,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": []
     },
     {
       "id": "city-b26m0095pdev",
@@ -1867,7 +1921,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": []
     },
     {
       "id": "city-b26m0097pdev",
@@ -1959,7 +2014,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": []
     },
     {
       "id": "city-b2614510bldc",
@@ -2057,7 +2113,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": []
     },
     {
       "id": "city-b2614022bldc",
@@ -2155,7 +2212,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": []
     },
     {
       "id": "city-b26m0091pdev",
@@ -2242,7 +2300,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": []
     },
     {
       "id": "city-b2609293bldr",
@@ -2351,7 +2410,8 @@
           "estimated": true
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "B26M0088PDEV",
@@ -2457,7 +2517,19 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": [
+        {
+          "role": "Developer",
+          "name": "Cedar Creek",
+          "slug": "cedar-creek"
+        },
+        {
+          "role": "Architect",
+          "name": "HDG Architecture",
+          "slug": "hdg-architecture"
+        }
+      ]
     },
     {
       "id": "city-b2600702bldr",
@@ -2572,7 +2644,8 @@
           "estimated": true
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "B26M0087PDEV",
@@ -2683,7 +2756,14 @@
       "fireHazard": 0,
       "wui": "interface",
       "milestones": [],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": [
+        {
+          "role": "Developer",
+          "name": "Michael Krupko",
+          "slug": "michael-krupko"
+        }
+      ]
     },
     {
       "id": "city-b2515747bldc",
@@ -2840,7 +2920,8 @@
           "estimated": true
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "city-b2605678bldr",
@@ -2943,7 +3024,8 @@
           "estimated": true
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "city-b25m0094pdev",
@@ -3084,7 +3166,8 @@
           "estimated": true
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "city-b2515401bldc",
@@ -3213,7 +3296,8 @@
           "estimated": true
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "hand-legacy-co-khinda-apartments",
@@ -3317,7 +3401,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": []
     },
     {
       "id": "city-b2600346bldc",
@@ -3430,7 +3515,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": []
     },
     {
       "id": "B2610856BLDC",
@@ -3547,7 +3633,24 @@
       "fireHazard": 0,
       "wui": "",
       "milestones": [],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": [
+        {
+          "role": "Developer",
+          "name": "SRM Development",
+          "slug": "srm-development"
+        },
+        {
+          "role": "Developer",
+          "name": "Greenstone Homes",
+          "slug": "greenstone-homes"
+        },
+        {
+          "role": "Architect",
+          "name": "Urbal Architecture",
+          "slug": "urbal-architecture"
+        }
+      ]
     },
     {
       "id": "city-b2512924bldc",
@@ -3688,7 +3791,8 @@
           "estimated": true
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "B26M0075PDEV",
@@ -3805,7 +3909,14 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": [
+        {
+          "role": "Developer",
+          "name": "McQixy Investments",
+          "slug": "mcqixy-investments"
+        }
+      ]
     },
     {
       "id": "B26M0062PDEV",
@@ -3920,7 +4031,14 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": [
+        {
+          "role": "Developer",
+          "name": "Swanson Enterprise",
+          "slug": "swanson-enterprise"
+        }
+      ]
     },
     {
       "id": "city-b2602761bldr",
@@ -4023,7 +4141,8 @@
           "estimated": true
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "B2609576BLDC",
@@ -4134,7 +4253,19 @@
       "fireHazard": 0,
       "wui": "",
       "milestones": [],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": [
+        {
+          "role": "Developer",
+          "name": "Legacy Properties Spokane",
+          "slug": "legacy-properties-spokane"
+        },
+        {
+          "role": "Architect",
+          "name": "Russell Page Architects",
+          "slug": "russell-page-architects"
+        }
+      ]
     },
     {
       "id": "B2609573BLDC",
@@ -4251,7 +4382,19 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": [
+        {
+          "role": "Developer",
+          "name": "Legacy Properties Spokane",
+          "slug": "legacy-properties-spokane"
+        },
+        {
+          "role": "Architect",
+          "name": "Russell Page Architects",
+          "slug": "russell-page-architects"
+        }
+      ]
     },
     {
       "id": "B2609572BLDC",
@@ -4381,7 +4524,19 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": [
+        {
+          "role": "Developer",
+          "name": "Legacy Properties Spokane",
+          "slug": "legacy-properties-spokane"
+        },
+        {
+          "role": "Architect",
+          "name": "Russell Page Architects",
+          "slug": "russell-page-architects"
+        }
+      ]
     },
     {
       "id": "city-b2604346bldr",
@@ -4496,7 +4651,8 @@
           "estimated": true
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "city-b2602760bldr",
@@ -4599,7 +4755,8 @@
           "estimated": true
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "B26M0063PDEV",
@@ -4701,7 +4858,14 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": [
+        {
+          "role": "Developer",
+          "name": "McQixy Investments",
+          "slug": "mcqixy-investments"
+        }
+      ]
     },
     {
       "id": "B26M0060PDEV",
@@ -4818,7 +4982,14 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": [
+        {
+          "role": "Architect",
+          "name": "Trek Architecture",
+          "slug": "trek-architecture"
+        }
+      ]
     },
     {
       "id": "city-b2415962bldc",
@@ -4981,7 +5152,24 @@
           "estimated": true
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": [
+        {
+          "role": "Developer",
+          "name": "Brian Walters",
+          "slug": "brian-walters"
+        },
+        {
+          "role": "Architect",
+          "name": "Evan Verduin",
+          "slug": "evan-verduin"
+        },
+        {
+          "role": "Architect",
+          "name": "Trek Architecture",
+          "slug": "trek-architecture"
+        }
+      ]
     },
     {
       "id": "monthly-b26m0031pdev",
@@ -5069,7 +5257,8 @@
       "fireHazard": 0,
       "wui": "intermix",
       "milestones": [],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "monthly-b2601077",
@@ -5157,7 +5346,8 @@
       "fireHazard": 0,
       "wui": "",
       "milestones": [],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "monthly-b23m0147pdev",
@@ -5245,7 +5435,8 @@
       "fireHazard": 0,
       "wui": "",
       "milestones": [],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "monthly-b2600350",
@@ -5333,7 +5524,8 @@
       "fireHazard": 0,
       "wui": "",
       "milestones": [],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "city-b26m0061pdev",
@@ -5431,7 +5623,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": []
     },
     {
       "id": "city-b2506988bldc",
@@ -5549,7 +5742,8 @@
           "estimated": true
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "B2607616BLDC",
@@ -5671,7 +5865,19 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": [
+        {
+          "role": "Developer",
+          "name": "Ministry Housing Investment Group",
+          "slug": "ministry-housing-investment-group"
+        },
+        {
+          "role": "Architect",
+          "name": "Bernardo Wills Architects",
+          "slug": "bernardo-wills-architects"
+        }
+      ]
     },
     {
       "id": "city-b25m0096pdev",
@@ -5795,7 +6001,8 @@
           "estimated": true
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "city-b26m0055pdev",
@@ -5924,7 +6131,19 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": [
+        {
+          "role": "Developer",
+          "name": "B&K Rental Properties",
+          "slug": "b-k-rental-properties"
+        },
+        {
+          "role": "Architect",
+          "name": "Eighty8 Architecture",
+          "slug": "eighty8-architecture"
+        }
+      ]
     },
     {
       "id": "B2607178BLDC",
@@ -6049,7 +6268,19 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": [
+        {
+          "role": "Developer",
+          "name": "CM Development & Construction",
+          "slug": "cm-development-construction"
+        },
+        {
+          "role": "Architect",
+          "name": "Mercier Architecture & Planning",
+          "slug": "mercier-architecture-planning"
+        }
+      ]
     },
     {
       "id": "B2606909BLDC",
@@ -6201,7 +6432,19 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": [
+        {
+          "role": "Developer",
+          "name": "CM Development & Construction",
+          "slug": "cm-development-construction"
+        },
+        {
+          "role": "Architect",
+          "name": "PRESS Architecture",
+          "slug": "press-architecture"
+        }
+      ]
     },
     {
       "id": "city-b26m0050pdev",
@@ -6302,7 +6545,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": []
     },
     {
       "id": "city-b2606433bldr",
@@ -6400,7 +6644,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "B2606311BLDC",
@@ -6552,7 +6797,19 @@
           "estimated": true
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": [
+        {
+          "role": "Developer",
+          "name": "Rud Empire",
+          "slug": "rud-empire"
+        },
+        {
+          "role": "Architect",
+          "name": "Mason",
+          "slug": "mason"
+        }
+      ]
     },
     {
       "id": "city-b26m0044pdev",
@@ -6687,7 +6944,19 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": [
+        {
+          "role": "Developer",
+          "name": "Saunders Family Revocable Trust",
+          "slug": "saunders-family-revocable-trust"
+        },
+        {
+          "role": "Architect",
+          "name": "Bernardo Wills Architects",
+          "slug": "bernardo-wills-architects"
+        }
+      ]
     },
     {
       "id": "city-b2604790bldr",
@@ -6785,7 +7054,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "city-b2322426bldr",
@@ -6927,7 +7197,8 @@
           "estimated": true
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "city-b26m0032pdev",
@@ -7014,7 +7285,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": []
     },
     {
       "id": "city-b2417372bldr",
@@ -7117,7 +7389,8 @@
           "estimated": true
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "city-b2603688bldc",
@@ -7250,7 +7523,19 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": [
+        {
+          "role": "Developer",
+          "name": "Tracy Taylor",
+          "slug": "tracy-taylor"
+        },
+        {
+          "role": "Architect",
+          "name": "Heywood Chan",
+          "slug": "heywood-chan"
+        }
+      ]
     },
     {
       "id": "city-b26m0029pdev",
@@ -7371,7 +7656,19 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": [
+        {
+          "role": "Developer",
+          "name": "Four Amigos Investments",
+          "slug": "four-amigos-investments"
+        },
+        {
+          "role": "Architect",
+          "name": "ROMR Architects",
+          "slug": "romr-architects"
+        }
+      ]
     },
     {
       "id": "city-b26m0022pdev",
@@ -7469,7 +7766,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": []
     },
     {
       "id": "city-b25m0073pdev",
@@ -7600,7 +7898,19 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": [
+        {
+          "role": "Developer",
+          "name": "Innovia Foundation",
+          "slug": "innovia-foundation"
+        },
+        {
+          "role": "Architect",
+          "name": "Storh\u00e4ug Architecture",
+          "slug": "storh-ug-architecture"
+        }
+      ]
     },
     {
       "id": "city-b2602644bldc",
@@ -7696,7 +8006,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "city-b25m0091pdev",
@@ -7823,7 +8134,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "city-b2510514bldr",
@@ -7944,7 +8256,8 @@
           "estimated": true
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "city-b2505565bldc",
@@ -8047,7 +8360,8 @@
           "estimated": true
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "city-b26m0006pdev",
@@ -8139,7 +8453,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": []
     },
     {
       "id": "city-b2600937bldc",
@@ -8250,7 +8565,8 @@
           "estimated": true
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": []
     },
     {
       "id": "city-b2511997bldc",
@@ -8410,7 +8726,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "city-b2600511bldc",
@@ -8545,7 +8862,19 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": [
+        {
+          "role": "Developer",
+          "name": "Redband Development",
+          "slug": "redband-development"
+        },
+        {
+          "role": "Architect",
+          "name": "Pondera Architecture",
+          "slug": "pondera-architecture"
+        }
+      ]
     },
     {
       "id": "city-b2515824bldr",
@@ -8648,7 +8977,8 @@
           "estimated": true
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "city-b2515144bldr",
@@ -8759,7 +9089,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "city-b25m0111pdev",
@@ -8888,7 +9219,14 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": [
+        {
+          "role": "Developer",
+          "name": "Greenstone Homes",
+          "slug": "greenstone-homes"
+        }
+      ]
     },
     {
       "id": "city-b25m0103pdev",
@@ -8986,7 +9324,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": []
     },
     {
       "id": "city-b2517162bldr",
@@ -9101,7 +9440,8 @@
           "estimated": true
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "city-b2516743bldr",
@@ -9215,7 +9555,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "city-b25m0098pdev",
@@ -9312,7 +9653,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": []
     },
     {
       "id": "city-b2516195bldc",
@@ -9472,7 +9814,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "city-b2500228bldc",
@@ -9607,7 +9950,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "city-b25m0090pdev",
@@ -9709,7 +10053,14 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": [
+        {
+          "role": "Architect",
+          "name": "HDG Architecture",
+          "slug": "hdg-architecture"
+        }
+      ]
     },
     {
       "id": "city-b25m0085pdev",
@@ -9849,7 +10200,19 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": [
+        {
+          "role": "Developer",
+          "name": "Jesse Wolff",
+          "slug": "jesse-wolff"
+        },
+        {
+          "role": "Architect",
+          "name": "Hoist Architecture",
+          "slug": "hoist-architecture"
+        }
+      ]
     },
     {
       "id": "city-b25m0086pdev",
@@ -9948,7 +10311,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": []
     },
     {
       "id": "city-b2514195bldr",
@@ -10046,7 +10410,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "city-b25m0076pdev",
@@ -10138,7 +10503,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": []
     },
     {
       "id": "city-b25m0075pdev",
@@ -10265,7 +10631,19 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": [
+        {
+          "role": "Developer",
+          "name": "Justin Sandford",
+          "slug": "justin-sandford"
+        },
+        {
+          "role": "Architect",
+          "name": "Indigo Diggs Architecture",
+          "slug": "indigo-diggs-architecture"
+        }
+      ]
     },
     {
       "id": "city-b2404320bldc",
@@ -10410,7 +10788,8 @@
           "estimated": true
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "city-b2508117bldc",
@@ -10548,7 +10927,19 @@
           "estimated": true
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": [
+        {
+          "role": "Developer",
+          "name": "George Janosky",
+          "slug": "george-janosky"
+        },
+        {
+          "role": "Architect",
+          "name": "Bernardo Wills Architects",
+          "slug": "bernardo-wills-architects"
+        }
+      ]
     },
     {
       "id": "city-b25m0066pdev",
@@ -10683,7 +11074,19 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": [
+        {
+          "role": "Developer",
+          "name": "Matt Hutchins",
+          "slug": "matt-hutchins"
+        },
+        {
+          "role": "Architect",
+          "name": "Matt Hutchins",
+          "slug": "matt-hutchins"
+        }
+      ]
     },
     {
       "id": "city-b25m0061pdev",
@@ -10775,7 +11178,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": []
     },
     {
       "id": "city-b25m0055pdev",
@@ -10902,7 +11306,14 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": [
+        {
+          "role": "Architect",
+          "name": "PRESS Architecture",
+          "slug": "press-architecture"
+        }
+      ]
     },
     {
       "id": "city-b25m0052pdev",
@@ -10989,7 +11400,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": []
     },
     {
       "id": "city-b2502922bldr",
@@ -11092,7 +11504,8 @@
           "estimated": true
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "city-b25m0033pdev",
@@ -11190,7 +11603,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": []
     },
     {
       "id": "city-b25m0021pdev",
@@ -11288,7 +11702,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": []
     },
     {
       "id": "city-b25m0010pdev",
@@ -11394,7 +11809,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": []
     },
     {
       "id": "city-b2502198bldc",
@@ -11508,7 +11924,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": []
     },
     {
       "id": "city-b2406546bldc",
@@ -11713,7 +12130,8 @@
           "estimated": true
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "city-b2422146bldc",
@@ -11811,7 +12229,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "city-b24m0146pdev",
@@ -11909,7 +12328,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": []
     },
     {
       "id": "city-b2406272bldr",
@@ -12012,7 +12432,8 @@
           "estimated": true
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "city-b2415968bldc",
@@ -12132,7 +12553,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "city-b24m0105pdev",
@@ -12230,7 +12652,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": []
     },
     {
       "id": "city-b2405741bldc",
@@ -12353,7 +12776,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "city-b2404761bldc",
@@ -12465,7 +12889,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "city-b2400924bldc",
@@ -12595,7 +13020,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "city-b24m0008pdev",
@@ -12693,7 +13119,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": true
+      "stageSinceExact": true,
+      "people": []
     },
     {
       "id": "city-b2322189bldc",
@@ -12791,7 +13218,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "city-b2321443bldr",
@@ -12897,7 +13325,8 @@
           "estimated": false
         }
       ],
-      "stageSinceExact": false
+      "stageSinceExact": false,
+      "people": []
     }
   ]
 }
