@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-28T19:03:05.262924+00:00",
+  "builtAt": "2026-11-28T19:06:20.513802+00:00",
   "sourceDates": {
     "monthlyTables": "2026-05-31",
     "zoning": "2026-11-27",
@@ -5706,11 +5706,11 @@
       "statusUpdated": "2026-05-20",
       "stageSource": "city permit records: pre-development meeting held",
       "lastVerified": "2026-11-28",
-      "projectType": "Apartments",
-      "units": null,
-      "unitsSource": "",
-      "stories": null,
-      "description": "",
+      "projectType": "Fiveplex or sixplex",
+      "units": 6,
+      "unitsSource": "edited by hand on 2026-11-28",
+      "stories": 3,
+      "description": "New six-unit apartment building with individual garages.",
       "permitNumbers": [
         "B26M0055PDEV"
       ],
@@ -5724,8 +5724,8 @@
         }
       ],
       "drbFile": "",
-      "imageUrl": "",
-      "imageCredit": "",
+      "imageUrl": "https://projects.spokanerising.com/media/city-b26m0055pdev/20261128T190518Z-effab2dc.jpg",
+      "imageCredit": "Eighty8 Architecture",
       "docUrl": "",
       "docLabel": "",
       "sourceUrls": [],
@@ -5739,7 +5739,32 @@
         {
           "kind": "text",
           "label": "Building type",
-          "value": "Apartments"
+          "value": "Fiveplex or sixplex (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "6",
+          "kind": "text"
+        },
+        {
+          "label": "Floor area",
+          "value": "6,300 sq ft",
+          "kind": "text"
+        },
+        {
+          "label": "Stories",
+          "value": "3",
+          "kind": "text"
+        },
+        {
+          "label": "Developer",
+          "value": "B&K Rental Properties",
+          "kind": "text"
+        },
+        {
+          "label": "Architect",
+          "value": "Eighty8 Architecture",
+          "kind": "text"
         },
         {
           "label": "Permit application",
@@ -5752,15 +5777,27 @@
           "kind": "text"
         }
       ],
-      "buildingType": "Apartments",
+      "edited": [
+        "architect",
+        "description",
+        "developer",
+        "imageCredit",
+        "imageUrl",
+        "sqft",
+        "stories",
+        "units"
+      ],
+      "editedAt": "2026-11-28T19:05:55Z",
+      "buildingType": "Fiveplex or sixplex",
       "buildingTypeInferred": true,
-      "middleHousing": false,
+      "middleHousing": true,
       "neighborhoodCouncil": "East Central",
       "councilDistrict": 2,
       "parcels": [
         "35204.0203"
       ],
       "acres": 0.15,
+      "homesPerAcre": 40.0,
       "zone": "RMF",
       "zoneBase": "RMF",
       "zoneGroup": "Residential",

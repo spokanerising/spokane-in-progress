@@ -216,5 +216,35 @@
    "unset": [],
    "note": ""
   }
+ ],
+ "city-b26m0055pdev": [
+  {
+   "at": "2026-11-28T19:05:55Z",
+   "file": "2026/11/20261128T190555Z-city-b26m0055pdev-c85ea5.json",
+   "set": {
+    "description": "New six-unit apartment building with individual garages.",
+    "units": 6,
+    "stories": 3,
+    "sqft": 6300,
+    "developer": "B&K Rental Properties",
+    "architect": "Eighty8 Architecture",
+    "imageUrl": "https://projects.spokanerising.com/media/city-b26m0055pdev/20261128T190518Z-effab2dc.jpg",
+    "imageCredit": "Eighty8 Architecture",
+    "imagePermission": "public-record"
+   },
+   "was": {
+    "description": null,
+    "units": null,
+    "stories": null,
+    "sqft": null,
+    "developer": null,
+    "architect": null,
+    "imageUrl": null,
+    "imageCredit": null,
+    "imagePermission": null
+   },
+   "unset": [],
+   "note": "City of Spokane permitting portal and manual edits."
+  }
  ]
 }
