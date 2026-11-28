@@ -636,6 +636,7 @@ function designationCharts() {
   const fireFig = document.getElementById("chart-wildfire");
   if (fireFig && projects.some((p) => p.wui !== undefined || p.fireHazard !== undefined)) {
     const rows = [];
+    const levels = ["Very low", "Low", "Moderate", "High", "Very high"];
     const inWui = projects.filter((p) => p.wui);
     if (projects.some((p) => p.wui !== undefined)) {
       rows.push({ label: "Wildland-urban interface", sub: land("wui"), items: inWui });
@@ -647,11 +648,15 @@ function designationCharts() {
     }
     const draft = !(layerMeta && layerMeta["wildfire-hazard"] && layerMeta["wildfire-hazard"].draft === false);
     if (projects.some((p) => p.fireHazard !== undefined)) {
-      const levels = ["Very low", "Low", "Moderate", "High", "Very high"];
       rows.push({ header: true, label: `Wildfire hazard${draft ? " (DNR draft map)" : ""}`, items: projects.filter((p) => Number.isInteger(p.fireHazard)) });
-      [4, 3, 2, 1, 0].forEach((r) => rows.push({ label: levels[r], indent: true,
-        items: projects.filter((p) => p.fireHazard === r) }));
+      // Only the ratings that hold projects; the note says which hold none.
+      [4, 3, 2, 1, 0].filter((r) => projects.some((p) => p.fireHazard === r))
+        .forEach((r) => rows.push({ label: levels[r], indent: true, items: projects.filter((p) => p.fireHazard === r) }));
     }
+    const empty = [2, 3, 4].filter((r) => projects.some((p) => p.fireHazard !== undefined) && !projects.some((p) => p.fireHazard === r))
+      .map((r) => levels[r].toLowerCase());
+    const none = empty.length === 3 ? " None are in areas DNR rates moderate, high or very high."
+      : empty.length ? ` None are in areas DNR rates ${empty.join(" or ")}.` : "";
     const wuiLand = layerMeta && layerMeta._cityShare && layerMeta._cityShare.wui;
     const homes = share(sumUnits(inWui));
     fireFig.innerHTML = stackedBars({
@@ -662,7 +667,7 @@ function designationCharts() {
           : `${homes}% of the homes on this map are in the wildland-urban interface`)
         : "Homes on this map by wildfire hazard",
       rows,
-      note: `A project counts where its map point falls. The wildland-urban interface is where homes meet or mix with wildland vegetation, from Washington DNR’s 2019 map, which the state’s WUI code uses. Hazard is Washington DNR’s rating for each neighborhood-sized area${draft ? ", from its draft map" : ""}; it describes the area, not any one building. Areas: Washington DNR.`,
+      note: `A project counts where its map point falls. The wildland-urban interface is where homes meet or mix with wildland vegetation, from Washington DNR’s 2019 map, which the state’s WUI code uses. Hazard is Washington DNR’s rating for each neighborhood-sized area${draft ? ", from its draft map" : ""}; it describes the area, not any one building.${none} Areas: Washington DNR.`,
     });
     drawn.push("wildfire");
   } else if (fireFig) {

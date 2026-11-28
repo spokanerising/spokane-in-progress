@@ -3129,7 +3129,7 @@ function layerCredits() {
     centers: () => "City of Spokane", holc: () => "Mapping Inequality, University of Richmond (CC BY-NC)",
     oz2: () => "U.S. Treasury", qct: () => `HUD${layerMeta.qct && layerMeta.qct.year ? ` (${layerMeta.qct.year})` : ""}`,
     transit: () => "Spokane Transit",
-    "wildfire-hazard": () => `Washington DNR${fireDraft() ? " (draft map)" : ""}`, wui: () => "Washington DNR (WA-WUI, 2019)",
+    "wildfire-hazard": () => `Washington DNR ${fireDraft() ? "draft " : ""}hazard map`, wui: () => "Washington DNR WUI map (2019)",
   };
   return [...new Set(files.map((f) => credit[f]()))];
 }
