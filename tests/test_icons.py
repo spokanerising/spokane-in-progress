@@ -47,7 +47,12 @@ with sync_playwright() as pw:
     check({"Download this list", "Share this view", "Save the map as an image"} <= names, names)
     check(pg.locator(".sharebtn").count() == 0, "no text Share/Download buttons left on the map page")
 
-    # Tooltip on hover (after a pause) and gone on leaving.
+    # Tooltip on hover (after a pause) and gone on leaving. Scroll the button
+    # into view first and let that settle: hover() scrolls it if needed, and the
+    # scroll event lands just after the pointer arrives, which (correctly) hides
+    # a pending tooltip. Whether it landed first was the flake on GitHub.
+    pg.locator("#share-view").scroll_into_view_if_needed()
+    pg.wait_for_timeout(250)
     pg.hover("#share-view")
     check(not pg.locator(".tip-label.is-on").count(), "no tooltip straight away on hover")
     pg.wait_for_selector(".tip-label.is-on", timeout=5000)   # 2s was tight when the suite runs two files at once
