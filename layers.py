@@ -27,6 +27,8 @@ Files (all GeoJSON, lng/lat, coordinates rounded to 5 decimals, about 1 m):
   qct.geojson                 HUD Qualified Census Tracts                 geoid, year
   holc.geojson                1938 HOLC grades (map only)          grade, label
   transit.geojson             frequent routes (lines) and the 1/4-mile area
+  wildfire-hazard.geojson     DNR wildfire hazard (draft), merged by rating     rank, rating
+  wui.geojson                 the city's wildland-urban interface areas         kind
   meta.json                   source, vintage, credit and fetch date for each,
                               and the Census class breaks
 
@@ -75,6 +77,19 @@ OZ2_LIST = "https://www.cdfifund.gov/system/files/2026-11/final_oz2_designations
 QCT = "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/{name}/FeatureServer/0"
 HOLC = "https://dsl.richmond.edu/panorama/redlining/static/citiesData/WASpokane1938/geojson.json"
 HOLC_FALLBACK = "https://services8.arcgis.com/4eSmkZn4Z1xN6dXf/ArcGIS/rest/services/mappinginequality/FeatureServer/0"
+# Washington DNR's SB 6120 wildfire hazard, averaged over its "neighborhood
+# aggregation units" (sections split by major roads). Issue #56.
+DNR_HAZARD = "https://gis.dnr.wa.gov/site3/rest/services/Wildfire/SB6120_Wildfire_Hazard_Risk/MapServer/5"
+DNR_HAZARD_PAGE = "https://dnr.wa.gov/wildfire-resources/wildfire-prevention/wildfire-hazard-and-risk-mapping"
+# DNR still calls the map a draft. When it publishes the final map, set this
+# to False: the legend, credits and Stats drop the word "draft".
+HAZARD_DRAFT = True
+# The city's wildland-urban interface (2024 Community Wildfire Protection
+# Plan). Its address isn't published, so wui() looks through the city's GIS
+# server for it by name; once found, pin the layer's URL here (or in the
+# WUI_URL environment variable) so the search isn't needed.
+WUI_URL = os.environ.get("WUI_URL", "").strip()
+CWPP = "https://static.spokanecity.org/documents/fire/prevention/wildfires/spokane-city-community-wildfire-protection-plan-2024-update.pdf"
 
 # Spokane County, with a margin, lng/lat: every layer must fall inside it.
 # (Tracts that cross the city edge reach well into the county.)
@@ -104,13 +119,15 @@ def fetch(url, params=None, timeout=90, raw=False, tries=3):
             time.sleep(3 * (attempt + 1))
 
 
-def arcgis_features(layer_url, where="1=1", fields="*", page=1000):
-    """Every feature of an ArcGIS layer as GeoJSON features, lng/lat."""
+def arcgis_features(layer_url, where="1=1", fields="*", page=1000, extra=None):
+    """Every feature of an ArcGIS layer as GeoJSON features, lng/lat.
+    extra: more query parameters, e.g. a spatial filter (see envelope())."""
     features, offset = [], 0
     while True:
         payload = fetch(layer_url + "/query", {
             "where": where, "outFields": fields, "returnGeometry": "true", "outSR": "4326",
-            "geometryPrecision": "6", "resultOffset": str(offset), "resultRecordCount": str(page), "f": "geojson"})
+            "geometryPrecision": "6", "resultOffset": str(offset), "resultRecordCount": str(page), "f": "geojson",
+            **(extra or {})})
         if payload.get("error"):
             raise RuntimeError(f"{layer_url}: {payload['error']}")
         batch = payload.get("features") or []
@@ -567,9 +584,150 @@ def transit():
                  "routes": sorted(lines)}
 
 
+# -- wildfire (issue #56) -------------------------------------------------------
+
+HAZARD_LEVELS = ["Very low", "Low", "Moderate", "High", "Very high"]
+
+
+def hazard_rank(text):
+    """DNR's rating ('HIGH', or a label like 'HIGH: < 2% (1 in 50 chance)')
+    -> 0 (very low) to 4 (very high); None for anything else."""
+    t = " ".join(str(text or "").upper().replace("_", " ").split())
+    for rank, word in ((4, "VERY HIGH"), (0, "VERY LOW"), (3, "HIGH"), (2, "MODERATE"), (1, "LOW")):
+        if t.startswith(word):
+            return rank
+    return None
+
+
+def wui_kind(text):
+    """'Wildland Urban Intermix' -> 'intermix'; 'WUI Interface' -> 'interface';
+    'Non-WUI' or blank -> None."""
+    t = str(text or "").lower()
+    if not t.strip() or "non" in t.replace("-", " ").split() or t.startswith("non") or "not " in t:
+        return None
+    if "intermix" in t:
+        return "intermix"
+    if "interface" in t or "wui" in t:
+        return "interface"
+    return None
+
+
+def city_area(margin_m=0):
+    """The city limits (lng/lat), grown by margin_m metres."""
+    city = unary_union([shape(f["geometry"]) for f in arcgis_features(LAYERS["city"], where="NAME='Spokane'",
+                                                                        fields="NAME")])
+    return transform(to_deg, transform(to_m, city).buffer(margin_m)) if margin_m else city
+
+
+def envelope(geom):
+    x0, y0, x1, y1 = geom.bounds
+    return {"geometry": f"{x0:.5f},{y0:.5f},{x1:.5f},{y1:.5f}", "geometryType": "esriGeometryEnvelope",
+            "inSR": "4326", "spatialRel": "esriSpatialRelIntersects"}
+
+
+def wildfire_hazard():
+    """DNR's hazard ratings in and around the city, merged into one shape per
+    rating and clipped to the city plus a mile (projects are all inside; the
+    mile shows the hills and canyons just past the edge)."""
+    area = city_area(MILE)
+    rows = arcgis_features(DNR_HAZARD, fields="HAZARD_RATING,UPDATED_DATE,APPROVEDBYSTATE", extra=envelope(area))
+    groups, updated, approved, unknown = {}, [], 0, Counter()
+    for f in rows:
+        p = f.get("properties") or {}
+        rank = hazard_rank(p.get("HAZARD_RATING"))
+        if rank is None or not f.get("geometry"):
+            unknown[str(p.get("HAZARD_RATING"))] += 1
+            continue
+        groups.setdefault(rank, []).append(shape(f["geometry"]))
+        if isinstance(p.get("UPDATED_DATE"), (int, float)):
+            updated.append(p["UPDATED_DATE"])
+        approved += (str(p.get("APPROVEDBYSTATE") or "").upper() == "Y")
+    if len(unknown) > 2 or sum(unknown.values()) > len(rows) / 10:
+        raise RuntimeError(f"unrecognized hazard ratings: {dict(unknown.most_common(5))}")
+    area_m = transform(to_m, area)
+    out = []
+    for rank, parts in sorted(groups.items()):
+        merged = transform(to_deg, transform(to_m, unary_union(parts)).buffer(0).intersection(area_m))
+        if merged.is_empty:
+            continue
+        merged = simplified(merged, 8)
+        out.append(feature(merged, {"rank": rank, "rating": HAZARD_LEVELS[rank]}))
+    vintage = (datetime.fromtimestamp(max(updated) / 1000, timezone.utc).date().isoformat() if updated else "")
+    return out, {
+        "title": "Wildfire hazard" + (" (draft)" if HAZARD_DRAFT else ""), "draft": HAZARD_DRAFT,
+        "source": ("Draft, " if HAZARD_DRAFT else "") + "Washington State Department of Natural Resources, "
+                  "Wildfire Hazard and Risk Map (SB 6120), hazard by neighborhood aggregation unit",
+        "sourceUrl": DNR_HAZARD, "pageUrl": DNR_HAZARD_PAGE, "vintage": vintage, "units": len(rows),
+        "approvedByState": approved, "levels": HAZARD_LEVELS, "minFeatures": 2}
+
+
+def find_wui_layer():
+    """Looks through the city's GIS server for a polygon layer named for the
+    wildland-urban interface. Returns (url, every candidate seen)."""
+    def listing(path):
+        return fetch(f"{CITY}/{path}" if path else CITY, {"f": "json"}, timeout=60)
+    root = listing("")
+    services = list(root.get("services") or [])
+    for folder in root.get("folders") or []:
+        try:
+            services += listing(folder).get("services") or []
+        except RuntimeError:
+            continue
+    seen = []
+    for svc in services:
+        if svc.get("type") not in ("MapServer", "FeatureServer"):
+            continue
+        base = f"{CITY}/{svc['name']}/{svc['type']}"
+        try:
+            layers = fetch(base + "/layers", {"f": "json"}, timeout=60).get("layers") or []
+        except RuntimeError:
+            continue
+        for layer in layers:
+            name = (layer.get("name") or "").lower()
+            if layer.get("geometryType") != "esriGeometryPolygon":
+                continue
+            if "wildland" in name or "wui" in name.replace("_", " ").split() or "intermix" in name:
+                score = ("urban" in name) + ("interface" in name) + ("intermix" in name) - ("fuel" in name) - ("treat" in name)
+                seen.append((score, f"{base}/{layer['id']}", layer.get("name")))
+    if not seen:
+        raise RuntimeError(f"no wildland-urban interface layer among {len(services)} services on the city's GIS server")
+    seen.sort(key=lambda c: -c[0])
+    return seen[0][1], [f"{name} ({url})" for _s, url, name in seen]
+
+
+def wui():
+    url, candidates = (WUI_URL, []) if WUI_URL else find_wui_layer()
+    info = fetch(url, {"f": "json"})
+    text_fields = [f["name"] for f in info.get("fields") or [] if f.get("type") == "esriFieldTypeString"]
+    rows = arcgis_features(url)
+    # The field that says interface or intermix, if there is one.
+    kind_field = None
+    for name in text_fields:
+        if any(wui_kind((f.get("properties") or {}).get(name)) for f in rows):
+            kind_field = name
+            break
+    area_m = transform(to_m, city_area(MILE))
+    groups = {}
+    for f in rows:
+        if not f.get("geometry"):
+            continue
+        kind = wui_kind((f.get("properties") or {}).get(kind_field)) if kind_field else "wui"
+        if kind:
+            groups.setdefault(kind, []).append(shape(f["geometry"]))
+    out = []
+    for kind, parts in sorted(groups.items()):
+        merged = transform(to_m, unary_union(parts)).buffer(0).intersection(area_m)
+        if not merged.is_empty:
+            out.append(feature(simplified(transform(to_deg, merged), 4), {"kind": kind}))
+    return out, {"title": "Wildland-urban interface", "source": "City of Spokane, Community Wildfire Protection Plan (2024 update)",
+                 "sourceUrl": url, "pageUrl": CWPP, "layerName": info.get("name"), "kindField": kind_field,
+                 "candidates": candidates[:8], "minFeatures": 1}
+
+
 BUILDERS = {
     "city-limits": city_limits, "historic-districts": historic_districts, "mfte": mfte, "centers": centers,
     "zoning": zoning, "tracts": tracts, "oz2": oz2, "qct": qct, "holc": holc, "transit": transit,
+    "wildfire-hazard": wildfire_hazard, "wui": wui,
 }
 
 
@@ -615,6 +773,7 @@ def city_shares(meta, out_dir=OUT_DIR):
     parts = {
         "historic": ("historic-districts", None), "oz": ("oz2", None), "qct": ("qct", None),
         "stia": ("mfte", lambda p: p.get("area") == "STIA"), "ahea": ("mfte", lambda p: p.get("area") == "AHEA"),
+        "wui": ("wui", None), "hazardHigh": ("wildfire-hazard", lambda p: (p.get("rank") or 0) >= 3),
     }
     for key, (name, keep) in parts.items():
         try:
