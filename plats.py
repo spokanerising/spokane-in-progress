@@ -169,6 +169,18 @@ def _get(url, params, timeout=60):
     return payload
 
 
+def _post(url, params, timeout=90):
+    """Like _get, as a form POST: long queries (statistics, big geometry) make
+    the city's server answer a GET with a redirect loop."""
+    request = urllib.request.Request(url, data=urllib.parse.urlencode(params).encode(),
+                                     headers=dict(AGENT, **{"Content-Type": "application/x-www-form-urlencoded"}))
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+    if payload.get("error"):
+        raise RuntimeError(payload["error"].get("message", "condo layer error"))
+    return payload
+
+
 def _iso(ms):
     if not ms:
         return ""
@@ -542,7 +554,7 @@ def only_projects(sites, used, projects, since_for, history, today=None, get=_ge
 CONDO_PATH = os.path.join("data", "condos.json")
 
 
-def fetch_condos(path=CONDO_PATH, get=_get):
+def fetch_condos(path=CONDO_PATH, get=_post):
     """{name: {"units": n, "rings": [...]}} from the city, or the cached copy.
     Returns (condos, warnings)."""
     cache = load_json(path, {"condos": {}})
