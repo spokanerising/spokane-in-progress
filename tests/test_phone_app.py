@@ -1,0 +1,177 @@
+"""Phones (issue #45): the list sheet (peek, half, full), the project sheet,
+the tab bar, the filters page, and dragging by touch. Desktop is unchanged."""
+import os, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from harness import make_site, wire, SITE, SHOTS
+from playwright.sync_api import sync_playwright
+
+ok = 0
+def check(cond, msg):
+    global ok
+    if not cond:
+        raise AssertionError(msg)
+    ok += 1
+
+os.makedirs(SHOTS, exist_ok=True)
+site = make_site()
+site = site[0] if isinstance(site, tuple) else site
+READY = "typeof map !== 'undefined' && map && state.list && document.body.dataset.sheet"
+errors = []
+
+def sheet_h(pg):
+    return pg.evaluate("document.getElementById('panel').getBoundingClientRect().height")
+
+def settle(pg, ms=450):
+    pg.wait_for_timeout(ms)
+
+def touch_drag(pg, x, y0, y1, steps=8):
+    """A real finger drag (CDP touch events), from y0 to y1."""
+    cdp = pg.context.new_cdp_session(pg)
+    cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y0}]})
+    for i in range(1, steps + 1):
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": x, "y": y0 + (y1 - y0) * i / steps}]})
+        pg.wait_for_timeout(16)
+    cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+
+with sync_playwright() as pw:
+    b = pw.chromium.launch()
+
+    for name, w, h in [("se", 375, 667), ("iphone", 393, 852), ("max", 430, 932)]:
+        ctx = b.new_context(viewport={"width": w, "height": h}, is_mobile=True, has_touch=True, device_scale_factor=2)
+        pg = ctx.new_page(); pg.on("pageerror", lambda e: errors.append(str(e)))
+        wire(pg, site); pg.goto(f"{SITE}/"); pg.wait_for_function(READY); settle(pg)
+
+        # ---- starts at peek: about a sixth of the screen, map first
+        check(pg.evaluate("document.body.dataset.sheet") == "peek", f"{name}: starts at peek")
+        ph = sheet_h(pg)
+        check(max(132, h / 6) - 2 <= ph <= max(132, h / 6) + 2, f"{name}: peek is about 1/6 of the screen ({ph} of {h})")
+        check(pg.locator("#search").bounding_box()["y"] + 40 <= h, f"{name}: search shows at peek")
+        check(pg.locator('.tabbar__tab[data-tab="map"]').get_attribute("aria-current") == "page", f"{name}: Map tab current")
+        check(not pg.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth"), f"{name}: no sideways scroll")
+        tb = pg.locator(".tabbar").bounding_box()
+        check(abs(tb["y"] + tb["height"] - h) <= 1, f"{name}: tab bar at the bottom {tb}")
+        key = pg.locator("#mapkey").bounding_box()
+        check(key["y"] + key["height"] <= pg.locator("#panel").bounding_box()["y"], f"{name}: map key sits above the sheet")
+        mp = pg.evaluate("map.getPadding().bottom")
+        check(abs(mp - ph) <= 1, f"{name}: map centres above the sheet ({mp} vs {ph})")
+        check(pg.evaluate("!!document.querySelector('#panel .figure')"), f"{name}: stage chart rides in the sheet")
+        pg.screenshot(path=f"{SHOTS}/phone-{name}-peek.png")
+
+        # ---- tapping the handle steps up, then back down; labels follow
+        hd = pg.locator("#sheet-handle")
+        check(hd.get_attribute("aria-label") == "Show more of the project list", "peek label")
+        hd.tap(); settle(pg)
+        check(pg.evaluate("document.body.dataset.sheet") == "half", f"{name}: tap → half")
+        hd.tap(); settle(pg)
+        check(pg.evaluate("document.body.dataset.sheet") == "full", f"{name}: tap → full")
+        check(pg.locator('.tabbar__tab[data-tab="list"]').get_attribute("aria-current") == "page", f"{name}: full list = List tab")
+        check("view=list" in pg.url, f"{name}: address says view=list at full")
+        check(pg.evaluate("getComputedStyle(document.querySelector('.mapwrap')).visibility") == "hidden", "map hidden under the full list")
+        hd.tap(); settle(pg)
+        check(pg.evaluate("document.body.dataset.sheet") == "peek", f"{name}: tap at full → peek")
+        check("view=list" not in pg.url, "address drops view=list")
+
+        # ---- keyboard: arrows on the handle
+        hd.focus(); pg.keyboard.press("ArrowUp"); settle(pg)
+        check(pg.evaluate("document.body.dataset.sheet") == "half", "ArrowUp → half")
+        pg.keyboard.press("ArrowDown"); settle(pg)
+        check(pg.evaluate("document.body.dataset.sheet") == "peek", "ArrowDown → peek")
+
+        # ---- dragging by touch: the handle, and the sheet body below full height
+        y = pg.locator("#sheet-handle").bounding_box()["y"] + 10
+        touch_drag(pg, w / 2, y, h * 0.15); settle(pg)
+        check(pg.evaluate("document.body.dataset.sheet") == "full", f"{name}: drag the handle up → full")
+        y = pg.locator("#sheet-handle").bounding_box()["y"] + 10
+        touch_drag(pg, w / 2, y, h - 120); settle(pg)
+        check(pg.evaluate("document.body.dataset.sheet") == "peek", f"{name}: drag it down → peek")
+        y = pg.locator("#status-chips").bounding_box()["y"] + 12   # the stage chips, not the handle
+        touch_drag(pg, w / 2, y, h * 0.5); settle(pg)
+        check(pg.evaluate("document.body.dataset.sheet") in ("half", "full"), f"{name}: swipe the sheet up")
+
+        # ---- the List tab, then a project opens over the map at half
+        pg.locator('.tabbar__tab[data-tab="list"]').tap(); settle(pg)
+        check(pg.evaluate("document.body.dataset.sheet") == "full", "List tab → full")
+        pg.locator(".card").first.tap(); pg.wait_for_selector("#detail:not([hidden])"); settle(pg, 900)
+        check(pg.evaluate("document.body.dataset.dsheet") == "half", f"{name}: project opens at half")
+        d = pg.locator("#detail").bounding_box()
+        check(d["y"] > 120 and d["width"] >= w - 1, f"{name}: project sheet leaves the map showing {d}")
+        check(pg.evaluate("document.getElementById('panel').hasAttribute('inert')"), "list inert under the project")
+        check(not pg.evaluate("document.querySelector('.mapwrap').hasAttribute('inert')"), "map still usable at half")
+        check(not pg.evaluate("document.querySelector('.tabbar').closest('[inert]')"), "tab bar stays live")
+        check(abs(pg.evaluate("map.getPadding().bottom") - d["height"]) <= 2, "map centres the project above its sheet")
+        check(pg.evaluate("document.activeElement.id") == "detail-close", "focus on Close")
+        pg.screenshot(path=f"{SHOTS}/phone-{name}-project.png")
+        pg.locator("#detail-handle").tap(); settle(pg)
+        check(pg.evaluate("document.body.dataset.dsheet") == "full", "project handle → full")
+        check(pg.evaluate("document.querySelector('.mapwrap').hasAttribute('inert')"), "map inert under the full project")
+        pg.locator("#detail-close").tap(); settle(pg)
+        check(pg.evaluate("document.getElementById('detail').hidden"), "Close closes")
+        check(pg.evaluate("document.body.dataset.sheet") == "full", "list comes back as it was")
+        check(not pg.evaluate("document.getElementById('panel').hasAttribute('inert')"), "list live again")
+
+        # ---- dragging a project down past half closes it
+        pg.locator(".card").nth(1).tap(); pg.wait_for_selector("#detail:not([hidden])"); settle(pg, 900)
+        y = pg.locator("#detail-handle").bounding_box()["y"] + 10
+        touch_drag(pg, w / 2, y, h - 60); settle(pg)
+        check(pg.evaluate("document.getElementById('detail').hidden"), f"{name}: drag a project down to close it")
+
+        # ---- the Map tab from a full list
+        pg.locator('.tabbar__tab[data-tab="map"]').tap(); settle(pg)
+        check(pg.evaluate("document.body.dataset.sheet") == "peek", "Map tab → peek")
+
+        # ---- filters: a page of their own
+        pg.locator("#sheet-handle").tap(); settle(pg)
+        pg.locator("#more-filters").tap(); settle(pg)
+        fp = pg.locator("#more-filters-panel")
+        check(fp.get_attribute("role") == "dialog" and fp.get_attribute("aria-modal") == "true", "filters are a dialog")
+        r = fp.bounding_box()
+        check(r["x"] <= 0.5 and r["y"] <= 0.5 and r["width"] >= w - 1 and r["height"] >= h - 1, f"{name}: filters fill the screen {r}")
+        check(pg.evaluate("document.activeElement.id") == "h-filters", "focus on the Filters heading")
+        check(pg.evaluate("!!document.querySelector('.tabbar').closest('[inert]')"), "behind the filters is inert")
+        check("projects" in pg.locator("#filters-count").inner_text(), "live count beside Done")
+        pg.screenshot(path=f"{SHOTS}/phone-{name}-filters.png")
+        pg.locator('.picker[data-picker="size"] summary').tap()
+        pg.locator('.picker[data-picker="size"] .picker__item:has(input[data-o="100"]) .only').tap(); settle(pg, 200)
+        btn = pg.evaluate("document.getElementById('more-filters').textContent")
+        check("1 on" in btn, f"Filters button shows how many are on: {btn!r} {pg.url}")
+        pg.locator("#more-filters-done").tap(); settle(pg)
+        check(fp.get_attribute("role") is None, "closed")
+        check(pg.evaluate("document.activeElement.id") == "more-filters", "focus back on Filters")
+        check(not pg.evaluate("!!document.querySelector('.tabbar').closest('[inert]')"), "everything live again")
+        ctx.close()
+
+    # ---- ?view=list opens at full; a project link opens at half
+    ctx = b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+    pg = ctx.new_page(); wire(pg, site)
+    pg.goto(f"{SITE}/?view=list"); pg.wait_for_function(READY); settle(pg)
+    check(pg.evaluate("document.body.dataset.sheet") == "full", "?view=list → full")
+    first = pg.evaluate("state.list[0].id")
+    pg.goto(f"{SITE}/?p={first}"); pg.wait_for_function(READY); pg.wait_for_selector("#detail:not([hidden])"); settle(pg, 900)
+    check(pg.evaluate("document.body.dataset.dsheet") == "half", "a shared project link opens at half")
+    pg.go_back(); settle(pg)
+    # ---- the other pages carry the tab bar too
+    for path, tab in [("/stats", "stats"), ("/about", "about"), ("/glossary", None)]:
+        pg.goto(SITE + path); settle(pg, 300)
+        check(pg.locator(".tabbar").is_visible(), f"{path}: tab bar")
+        cur = pg.evaluate("[...document.querySelectorAll('.tabbar__tab[aria-current]')].map(a => a.dataset.tab)")
+        check(cur == ([tab] if tab else []), f"{path}: current tab {cur}")
+        check(pg.locator('.pagenav a[href="/glossary"]').is_visible(), f"{path}: Glossary still in reach")
+        last = pg.evaluate("Math.max(...[...document.querySelectorAll('main *')].map(e => e.getBoundingClientRect().bottom + scrollY))")
+        pg.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)"); settle(pg, 100)
+        top = pg.locator(".tabbar").bounding_box()["y"] + pg.evaluate("scrollY")
+        check(last <= top + 1, f"{path}: the tab bar covers nothing at the end of the page")
+    ctx.close()
+
+    # ---- desktop: none of it
+    pg = b.new_page(viewport={"width": 1280, "height": 900}); wire(pg, site)
+    pg.goto(f"{SITE}/"); pg.wait_for_function("typeof map !== 'undefined' && map && state.list"); settle(pg)
+    check(not pg.locator(".tabbar").is_visible(), "desktop: no tab bar")
+    check(not pg.locator("#sheet-handle").is_visible(), "desktop: no handle")
+    check(pg.evaluate("!!document.querySelector('.masthead .figure')"), "desktop: stage chart in the header")
+    check(pg.evaluate("map.getPadding().bottom") == 0, "desktop: no map padding")
+    check(pg.evaluate("document.body.dataset.sheet") is None, "desktop: no sheet state")
+    pg.close()
+
+    check(not errors, errors)
+    b.close()
+print(f"{ok} checks passed")

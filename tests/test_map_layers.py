@@ -246,7 +246,7 @@ with sync_playwright() as pw:
     check(m.evaluate("document.documentElement.scrollWidth") <= 390, "no sideways scroll")
     m.screenshot(path=f"{SHOTS}/layers-phone.png")
     mb = m.locator("#map").bounding_box()
-    m.locator("#map").tap(position={"x": mb["width"] - 15, "y": mb["height"] - 70})   # outside the panel: closes it
+    m.locator("#map").tap(position={"x": mb["width"] - 15, "y": mb["height"] * 0.55}, force=True)   # outside the panel (and above the list sheet): closes it
     m.wait_for_timeout(300)
     check(not m.evaluate("document.getElementById('layers').open"), "tap outside closes the panel")
     m.screenshot(path=f"{SHOTS}/layers-phone-key.png")

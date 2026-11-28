@@ -73,14 +73,12 @@
   </div>
 </header>
 
-<div class="viewswitch" role="tablist" aria-label="View">
-  <button role="tab" aria-selected="false" data-view="list">List</button>
-  <button role="tab" aria-selected="true" data-view="map">Map</button>
-</div>
-
 <main class="layout">
   <section class="panel" id="panel" aria-labelledby="h-projects">
     <h2 class="visually-hidden" id="h-projects">Projects</h2>
+    <!-- Phones (issue #45): the list is a sheet over the map. Drag this to
+         resize it, or tap it to step through its three heights. -->
+    <button type="button" class="sheet__handle" id="sheet-handle" aria-controls="panel" aria-label="Show more of the project list"><span class="sheet__grip" aria-hidden="true"></span></button>
     <div class="filters">
       <label class="search">
         <span class="visually-hidden">Search projects</span>
@@ -90,7 +88,13 @@
 
       <!-- On phones these sit behind "More filters" so the list starts sooner. -->
       <button type="button" class="morefilters__toggle" id="more-filters" aria-expanded="false" aria-controls="more-filters-panel">More filters</button>
-      <div class="morefilters" id="more-filters-panel">
+      <div class="morefilters" id="more-filters-panel" aria-labelledby="h-filters">
+      <!-- Phones: the filters open as a full-screen page with this bar on top. -->
+      <div class="morefilters__bar">
+        <h2 class="morefilters__hed" id="h-filters" tabindex="-1">Filters</h2>
+        <span class="morefilters__count" id="filters-count" aria-live="polite"></span>
+        <button type="button" class="button morefilters__done" id="more-filters-done">Done</button>
+      </div>
       <!-- Every filter is a checklist dropdown, drawn by app.js. Only filters
            the data can support appear (zoning, say, after its first lookup). -->
       <div class="selects" id="pickers"></div>
@@ -228,12 +232,21 @@
 
 <aside class="detail" id="detail" hidden aria-label="Project detail">
   <div class="detail__bar">
+    <button type="button" class="sheet__handle sheet__handle--detail" id="detail-handle" aria-controls="detail" aria-label="Show all of the project"><span class="sheet__grip" aria-hidden="true"></span></button>
     <span class="detail__tools" id="detail-tools"></span>
     <button type="button" class="iconbtn detail__close" id="detail-close" aria-label="Close project" data-tip="Close"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg></button>
   </div>
   <div id="detail-body"></div>
 </aside>
 </main>
+
+<!-- Phones (issue #45): the app's tab bar. Hidden on wider screens. -->
+<nav class="tabbar" aria-label="Sections">
+  <a class="tabbar__tab" href="/" data-tab="map" aria-current="page"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 6.5 9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5L3.5 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span>Map</span></a>
+  <a class="tabbar__tab" href="/?view=list" data-tab="list"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 6.5H20M8.5 12H20M8.5 17.5H20"/><circle cx="4.5" cy="6.5" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17.5" r="1"/></svg><span>List</span></a>
+  <a class="tabbar__tab" href="/stats" data-tab="stats"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 20.5h17"/><path d="M6 20V12h3v8M10.5 20V5h3v15M15 20V9h3v11"/></svg><span>Stats</span></a>
+  <a class="tabbar__tab" href="/about" data-tab="about"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.6v.1"/></svg><span>About</span></a>
+</nav>
 
 <script src="/vendor/maplibre-gl-4.7.1/maplibre-gl.js"></script>
 <script src="numbers.js"></script>

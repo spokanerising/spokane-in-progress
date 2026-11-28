@@ -83,8 +83,10 @@ def home(pg):
 def opened(sel):
     def f(pg):
         home(pg)
-        if not pg.locator(sel).is_visible() and pg.locator("[data-view=list]").is_visible():
-            pg.click("[data-view=list]"); pg.wait_for_timeout(300)
+        # Phones (issue #45): the List tab brings the list sheet to full height.
+        in_list = pg.evaluate(f"!!document.querySelector('#panel {sel}')")
+        if in_list and pg.locator('.tabbar__tab[data-tab="list"]').is_visible():
+            pg.click('.tabbar__tab[data-tab="list"]'); pg.wait_for_timeout(400)
         pg.click(sel); pg.wait_for_timeout(400)
     return f
 

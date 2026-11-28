@@ -101,13 +101,14 @@ with sync_playwright() as pw:
     wire(m, site)
     m.goto(SITE + "/")
     m.wait_for_selector(".maplibregl-ctrl-zoom-in")
-    m.locator('.viewswitch [data-view="list"]').tap()
+    m.locator('.tabbar__tab[data-tab="list"]').tap()
     m.locator("#more-filters").tap()
     for sel, want in [("#search", 40), (".chip", 40), (".picker__button", 40), ("#measure", 36), ("#sort", 36),
                       ("#more-filters", 40)]:
         hs = m.eval_on_selector_all(sel, "els => els.filter(e => e.getClientRects().length).map(e => Math.round(e.getBoundingClientRect().height))")
         check(hs and all(abs(h - want) <= 1 for h in hs), f"phone {sel} heights {hs} (want {want})")
-    m.locator('.viewswitch [data-view="map"]').tap()
+    m.locator("#more-filters-done").tap()
+    m.locator('.tabbar__tab[data-tab="map"]').tap()
     for sel in ["#basemap", ".mapbtn", ".maplibregl-ctrl-zoom-in"]:
         hs = m.eval_on_selector_all(sel, "els => els.map(e => Math.round(e.getBoundingClientRect().height))")
         check(hs and all(abs(h - 40) <= 1 for h in hs), f"phone {sel} heights {hs}")

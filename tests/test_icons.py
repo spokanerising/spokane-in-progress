@@ -112,7 +112,7 @@ with sync_playwright() as pw:
     mp = m.new_page(); mp.on("pageerror", lambda e: errors.append(str(e)))
     wire(mp, site); mp.goto(SITE + "/"); mp.wait_for_selector(".maplibregl-canvas")
     audit(mp, 40, "phone map")
-    mp.locator('.viewswitch [data-view="list"]').tap()
+    mp.locator('.tabbar__tab[data-tab="list"]').tap()
     audit(mp, 40, "phone list")
     mp.locator(".card").first.tap(); mp.wait_for_selector("[data-copy-project]")
     audit(mp, 40, "phone project")
