@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-28T19:25:01.613955+00:00",
+  "builtAt": "2026-11-28T19:28:37.580767+00:00",
   "sourceDates": {
     "monthlyTables": "2026-05-31",
     "zoning": "2026-11-27",
@@ -8634,11 +8634,11 @@
       "statusUpdated": "2025-10-29",
       "stageSource": "city permit records: pre-development meeting held",
       "lastVerified": "2026-11-28",
-      "projectType": "Not yet known",
-      "units": null,
-      "unitsSource": "",
-      "stories": null,
-      "description": "",
+      "projectType": "Apartments",
+      "units": 16,
+      "unitsSource": "edited by hand on 2026-11-28",
+      "stories": 3,
+      "description": "Two new eight-unit condo buildings with associated covered parking. This would be one of the first tests of Washington's new, more permissive condo liability rules for small buildings.",
       "permitNumbers": [
         "B25M0111PDEV"
       ],
@@ -8652,8 +8652,8 @@
         }
       ],
       "drbFile": "",
-      "imageUrl": "",
-      "imageCredit": "",
+      "imageUrl": "https://projects.spokanerising.com/media/city-b25m0111pdev/20261128T192758Z-ffc0cd46.jpg",
+      "imageCredit": "Greenstone Homes/city records",
       "docUrl": "",
       "docLabel": "",
       "sourceUrls": [],
@@ -8662,6 +8662,36 @@
         {
           "label": "Stage",
           "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Apartments"
+        },
+        {
+          "label": "Housing units",
+          "value": "16",
+          "kind": "text"
+        },
+        {
+          "label": "Floor area",
+          "value": "28,664 sq ft",
+          "kind": "text"
+        },
+        {
+          "label": "Stories",
+          "value": "3",
+          "kind": "text"
+        },
+        {
+          "label": "Estimated cost",
+          "value": "$1,400,000",
+          "kind": "text"
+        },
+        {
+          "label": "Developer",
+          "value": "Greenstone Homes",
           "kind": "text"
         },
         {
@@ -8675,7 +8705,18 @@
           "kind": "text"
         }
       ],
-      "buildingType": "Not yet known",
+      "edited": [
+        "description",
+        "developer",
+        "estCost",
+        "imageCredit",
+        "imageUrl",
+        "sqft",
+        "stories",
+        "units"
+      ],
+      "editedAt": "2026-11-28T19:28:14Z",
+      "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
       "neighborhoodCouncil": "West Central",
@@ -8684,6 +8725,7 @@
         "25133.3603"
       ],
       "acres": 0.06,
+      "homesPerAcre": 266.7,
       "zone": "RMF",
       "zoneBase": "RMF",
       "zoneGroup": "Residential",
