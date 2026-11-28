@@ -1,0 +1,20 @@
+{
+  "project": "city-b26m0104pdev",
+  "permits": [
+    "B26M0104PDEV"
+  ],
+  "at": "2026-11-28T19:11:00Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "imageUrl": "https://projects.spokanerising.com/media/city-b26m0104pdev/20261128T191036Z-284d34a2.jpg",
+    "imageCredit": "City of Spokane/plan documents",
+    "imagePermission": "public-record"
+  },
+  "was": {
+    "imageUrl": null,
+    "imageCredit": null,
+    "imagePermission": null
+  },
+  "unset": [],
+  "note": ""
+}
