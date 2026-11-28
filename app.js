@@ -1980,6 +1980,7 @@ function writeUrl(push = false) {
   const next = urlFromState();
   if (next === `${location.pathname}${location.search}`) return;
   history[push ? "pushState" : "replaceState"]({}, "", next);
+  Memory.saveUrl();
 }
 
 // Old single-choice links, as ticks in the new checklists.
@@ -2152,6 +2153,85 @@ function setView(view) {
     if (view === "map" && Sheets.at === "full") Sheets.set("peek");
   }
   Sheets.syncTabs();
+}
+
+// ---- the installed app (issue #45, phase 3) ----------------------------------
+//
+// Opened from the Home Screen, the app picks up where you left it: a launch
+// with a bare address brings back last time's filters, sort and layers (not an
+// open project) and the map's last view. In Safari a bare address is always
+// the plain map, as a shared or typed link should be.
+const IS_APP = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const Memory = (() => {
+  const get = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+  const set = (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage blocked */ } };
+  let resumeView = null;
+  return {
+    // Before the address is read.
+    restore() {
+      if (!IS_APP || location.search || location.hash) return;
+      const last = get("sip-last");
+      if (last) history.replaceState(null, "", `${location.pathname}${last}`);
+      try { resumeView = JSON.parse(get("sip-view") || "null"); } catch { resumeView = null; }
+    },
+    // After the map loads: back to where it was.
+    resumeMap() {
+      if (resumeView && map && Array.isArray(resumeView.c)) map.jumpTo({ center: resumeView.c, zoom: resumeView.z });
+      resumeView = null;
+    },
+    saveUrl() {
+      if (!IS_APP) return;
+      const params = new URLSearchParams(location.search);
+      params.delete("p");
+      params.delete("view");
+      const q = params.toString();
+      set("sip-last", q ? `?${q}` : "");
+    },
+    saveView() {
+      if (!IS_APP || !map) return;
+      const c = map.getCenter();
+      set("sip-view", JSON.stringify({ c: [+c.lng.toFixed(5), +c.lat.toFixed(5)], z: +map.getZoom().toFixed(2) }));
+    },
+  };
+})();
+
+// Swiping in from the left edge closes an open project, as Back does in iPhone
+// apps. Only in the installed app: in Safari that swipe is Safari's own Back,
+// which closes the project anyway (opening one adds a history step).
+function wireEdgeBack() {
+  if (!IS_APP) return;
+  let s = null;
+  document.addEventListener("touchstart", (e) => {
+    if (!Sheets.phone() || el.detail.hidden || e.touches.length !== 1 || e.touches[0].clientX > 24) return;
+    s = { x: e.touches[0].clientX, y: e.touches[0].clientY, dx: 0, t: performance.now(), on: false };
+  }, { passive: true });
+  document.addEventListener("touchmove", (e) => {
+    if (!s) return;
+    const dx = e.touches[0].clientX - s.x, dy = e.touches[0].clientY - s.y;
+    if (!s.on) {
+      if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+      if (dx <= Math.abs(dy)) { s = null; return; }   // not a sideways swipe
+      s.on = true;
+      el.detail.classList.add("is-dragging");
+    }
+    e.preventDefault();
+    s.dx = Math.max(0, dx);
+    el.detail.style.transform = `translateX(${s.dx}px)`;
+  }, { passive: false });
+  const end = () => {
+    if (!s) return;
+    const was = s;
+    s = null;
+    if (!was.on) return;
+    el.detail.classList.remove("is-dragging");
+    const fast = was.dx / (performance.now() - was.t) > 0.5;
+    if (was.dx > window.innerWidth * 0.3 || (fast && was.dx > 40)) {
+      el.detail.style.transform = "translateX(100%)";
+      setTimeout(() => { el.detail.style.transform = ""; closeDetailAndReturn(); }, 200);
+    } else el.detail.style.transform = "";
+  };
+  document.addEventListener("touchend", end);
+  document.addEventListener("touchcancel", end);
 }
 
 // ---- phones: the list and project sheets, and the tab bar (issue #45) ------
@@ -2377,6 +2457,7 @@ const Sheets = (() => {
     if (!document.getElementById("sheet-handle")) return;
     wire("list");
     wire("detail");
+    wireEdgeBack();
     // Searching is a list thing: the sheet comes up to meet the keyboard.
     el.search.addEventListener("focus", () => { if (out.phone() && out.at !== "full") out.set("full"); });
     document.querySelectorAll('.tabbar__tab[data-tab="map"], .tabbar__tab[data-tab="list"]').forEach((a) => {
@@ -3591,7 +3672,8 @@ function startMap() {
     drawNear(false);
     drawOutlines(false);
     // With "only what's in map view" on, the list follows the map.
-    map.on("moveend", () => (state.inViewOnly ? render() : drawInView()));
+    map.on("moveend", () => { (state.inViewOnly ? render() : drawInView()); Memory.saveView(); });
+    Memory.resumeMap();
 
     // Picking a spot for "Near".
     map.on("click", (e) => {
@@ -3725,6 +3807,7 @@ function loadEditor() {
 }
 
 async function start() {
+  Memory.restore();
   el.search.addEventListener("input", (e) => {
     state.query = e.target.value;
     render();
