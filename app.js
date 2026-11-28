@@ -2273,7 +2273,7 @@ const Sheets = (() => {
   function cover() {
     if (!out.phone()) {
       body.style.removeProperty("--cover");
-      if (typeof map !== "undefined" && map) map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 });
+      if (typeof map !== "undefined" && map) map.setPadding(keyCardPadding());
       return;
     }
     const open = !el.detail.hidden;
@@ -2439,17 +2439,28 @@ const Sheets = (() => {
     sheet.addEventListener("touchcancel", touchEnd);
   }
 
-  // The stage chart rides in the list sheet on phones and in the header otherwise.
+  // The stage chart rides in the list sheet on phones. On wider screens it goes
+  // into the key card over the map with the size key (issue #65); on phones the
+  // size key goes back to its own corner of the map.
+  let keyHome = null;
   function placeFigure() {
     const fig = document.querySelector(".figure");
+    const key = document.getElementById("mapkey");
+    const card = document.getElementById("keycard-body");
     if (!fig) return;
+    if (key && !keyHome) keyHome = { parent: key.parentElement, next: key.nextElementSibling };
     if (out.phone()) {
       const chips = document.getElementById("status-chips");
       if (chips && fig.previousElementSibling !== chips) chips.after(fig);
+      if (key && keyHome && key.parentElement !== keyHome.parent) keyHome.parent.insertBefore(key, keyHome.next);
+    } else if (card) {
+      if (fig.parentElement !== card) card.prepend(fig);
+      if (key && key.parentElement !== card) card.append(key);
     } else {
       const bar = document.querySelector(".masthead__bar");
       if (bar && fig.parentElement !== bar) bar.append(fig);
     }
+    if (key && key.innerHTML) drawMapKey();
   }
 
   out.refresh = () => { if (out.phone()) apply(); else cover(); };
@@ -2545,6 +2556,7 @@ function drawMapKey() {
   const box = document.getElementById("mapkey");
   if (!box) return;
   const zoom = map ? map.getZoom() : 12;
+  const inCard = !!box.closest(".keycard");
   const samples = [10, 50, 200];
   const dot = (r, cls = "") =>
     `<span class="mapkey__dot ${cls}" style="width:${(2 * r).toFixed(1)}px;height:${(2 * r).toFixed(1)}px"></span>`;
@@ -2555,7 +2567,67 @@ function drawMapKey() {
       <li>${dot(radiusAt(zoom, 0), "mapkey__dot--unknown")}<span>Not reported</span></li>
     </ul>
     ${layerKeyHtml()}
-    <p class="source">${escapeHtml(sourceLine())}${layerCredits().length ? ` Layers: ${escapeHtml(layerCredits().join("; "))}.` : ""}</p>`;
+    <p class="source">${inCard ? "" : escapeHtml(sourceLine())}${layerCredits().length ? `${inCard ? "" : " "}Layers: ${escapeHtml(layerCredits().join("; "))}.` : ""}</p>`;
+}
+
+// ---- the key card over the map (wide screens; issue #65) --------------------
+//
+// It folds down to the stage bar. Open by default from 1200px up, where the map
+// has room for it; folded below that. A choice made with its button is
+// remembered. While it's open the map is told to keep projects clear of it, so
+// "whole city", fitting to a filter and flying to a project all center in the
+// part of the map that can be seen.
+
+const KEYCARD_WIDE = window.matchMedia("(min-width: 1200px)");
+
+function keyCardSaved() {
+  try { return localStorage.getItem("keycard"); } catch { return null; }
+}
+
+function keyCardOpen() {
+  const card = document.getElementById("keycard");
+  return !!card && card.dataset.open === "open" && card.offsetParent !== null;
+}
+
+// Map padding for the card: its right edge plus a gap while open, else none.
+function keyCardPadding() {
+  const none = { top: 0, bottom: 0, left: 0, right: 0 };
+  const mapEl = document.getElementById("map");
+  if (!keyCardOpen() || !mapEl) return none;
+  const card = document.getElementById("keycard").getBoundingClientRect();
+  const box = mapEl.getBoundingClientRect();
+  const left = Math.round(card.right - box.left + 12);
+  // Leave the map at least 320px to center in.
+  return left > 0 && box.width - left >= 320 ? { ...none, left } : none;
+}
+
+function setKeyCard(open, { remember = false, animate = false } = {}) {
+  const card = document.getElementById("keycard");
+  const button = document.getElementById("keycard-toggle");
+  if (!card || !button) return;
+  card.dataset.open = open ? "open" : "closed";
+  const label = open ? "Hide the key" : "Show the key";
+  button.setAttribute("aria-expanded", String(open));
+  button.setAttribute("aria-label", label);
+  button.title = label;
+  if (remember) {
+    try { localStorage.setItem("keycard", open ? "open" : "closed"); } catch { /* storage blocked */ }
+  }
+  if (typeof map === "undefined" || !map || Sheets.phone()) return;
+  const padding = keyCardPadding();
+  if (animate) map.easeTo({ padding, duration: 350 });
+  else map.setPadding(padding);
+}
+
+function wireKeyCard() {
+  const button = document.getElementById("keycard-toggle");
+  if (!button) return;
+  const saved = keyCardSaved();
+  setKeyCard(saved ? saved === "open" : KEYCARD_WIDE.matches);
+  button.addEventListener("click", () =>
+    setKeyCard(document.getElementById("keycard").dataset.open !== "open", { remember: true, animate: true }));
+  // Until a choice is made, follow the window across 1200px.
+  KEYCARD_WIDE.addEventListener("change", (e) => { if (!keyCardSaved()) setKeyCard(e.matches); });
 }
 
 function sourceLine() {
@@ -3593,6 +3665,12 @@ function startMap() {
     fitBoundsOptions: { padding: 24 },
     attributionControl: { compact: true },
   });
+  // Wide screens with the key card open: fit the city beside it, not under it.
+  const keyPad = Sheets.phone() ? null : keyCardPadding();
+  if (keyPad && keyPad.left) {
+    map.setPadding(keyPad);
+    map.fitBounds(CITY_BOUNDS, { padding: 24, duration: 0 });
+  }
 
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
   map.addControl(new WholeCityControl(), "top-right");
@@ -3887,6 +3965,7 @@ async function start() {
   document.body.dataset.view = "map";
   document.body.dataset.detail = "closed";
   Sheets.start();
+  wireKeyCard();
 
   // MapLibre measures its container once, when the map is constructed, and does
   // not follow it afterwards. Every later change to the map box has to say so:
@@ -3898,7 +3977,11 @@ async function start() {
     let pending;
     new ResizeObserver(() => {
       cancelAnimationFrame(pending);
-      pending = requestAnimationFrame(() => map && map.resize());
+      pending = requestAnimationFrame(() => {
+        if (!map) return;
+        map.resize();
+        if (!Sheets.phone()) map.setPadding(keyCardPadding());
+      });
     }).observe(mapBox);
   } else {
     let resizeTimer;

@@ -248,8 +248,8 @@ with sync_playwright() as pw:
     pg.goto(f"{SITE}/"); pg.wait_for_function("typeof map !== 'undefined' && map && state.list"); settle(pg)
     check(not pg.locator(".tabbar").is_visible(), "desktop: no tab bar")
     check(not pg.locator("#sheet-handle").is_visible(), "desktop: no handle")
-    check(pg.evaluate("!!document.querySelector('.masthead .figure')"), "desktop: stage chart in the header")
-    check(pg.evaluate("map.getPadding().bottom") == 0, "desktop: no map padding")
+    check(pg.evaluate("!!document.querySelector('#keycard .figure') && !!document.querySelector('#keycard #mapkey')"), "desktop: stage chart and size key in the key card")
+    check(pg.evaluate("map.getPadding().bottom") == 0, "desktop: no sheet padding")
     check(pg.evaluate("document.body.dataset.sheet") is None, "desktop: no sheet state")
     pg.close()
 
