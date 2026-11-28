@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-28T19:10:34.345669+00:00",
+  "builtAt": "2026-11-28T19:11:34.394401+00:00",
   "sourceDates": {
     "monthlyTables": "2026-05-31",
     "zoning": "2026-11-27",
@@ -1205,8 +1205,8 @@
         }
       ],
       "drbFile": "",
-      "imageUrl": "",
-      "imageCredit": "",
+      "imageUrl": "https://projects.spokanerising.com/media/city-b26m0104pdev/20261128T191036Z-284d34a2.jpg",
+      "imageCredit": "City of Spokane/plan documents",
       "docUrl": "",
       "docLabel": "",
       "sourceUrls": [],
@@ -1262,11 +1262,13 @@
         "description",
         "developer",
         "estCost",
+        "imageCredit",
+        "imageUrl",
         "parking",
         "sqft",
         "units"
       ],
-      "editedAt": "2026-11-28T19:10:08Z",
+      "editedAt": "2026-11-28T19:11:00Z",
       "buildingType": "Townhomes",
       "buildingTypeInferred": true,
       "middleHousing": true,
