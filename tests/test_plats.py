@@ -45,6 +45,7 @@ PRELIM = [
 FINAL = [
     feat("Spofford Duplexes Final Short Plat", "SP", 4, 0, 4, -117.480, 47.600, updated=200, final=270),
     feat("York Duplexes Final City Short Plat", "SP", 2, 2, 0, -117.510, 47.600, updated=900, final=900),
+    feat("Garland Final Short Plat", "SP", 2, 2, 0, -117.520, 47.600, updated=100, final=100),
 ]
 
 def fake_get(answers):
@@ -61,7 +62,7 @@ cache = os.path.join(work, "plats.json")
 sites, warnings = plats.fetch(cache, fake_get({"p": PRELIM, "f": FINAL}))
 check(warnings == [], warnings)
 by = {s["name"]: s for s in sites}
-check(len(sites) == len(PRELIM) + 1, f"Spofford pairs with its final plat; York stands alone: {sorted(by)}")
+check(len(sites) == len(PRELIM) + 2, f"Spofford pairs with its final plat; York and Garland stand alone: {sorted(by)}")
 
 # --- 2+ units only ---------------------------------------------------------
 q = {n: plats.qualifies(s) for n, s in by.items()}

@@ -939,9 +939,14 @@ def main():
     # The city's plat map (plats.py): permits inside a townhome or unit-lot
     # plat group into one project, and a housing plat with no permit yet is
     # published as Pre-Application below.
-    plat_sites, plat_warnings = plats.fetch()
-    warnings.extend(plat_warnings)
-    plats.tag(records, plat_sites)
+    # A problem here never stops the build: the map just goes without plats.
+    try:
+        plat_sites, plat_warnings = plats.fetch()
+        warnings.extend(plat_warnings)
+        plats.tag(records, plat_sites)
+    except Exception as error:
+        plat_sites = []
+        warnings.append(f"Plats: skipped today ({type(error).__name__}: {error}).")
     history = cr.load_json(cr.HISTORY_PATH, {})
     monthly_used = set()
     previous = cr.load_json("projects.json", {}).get("projects", [])
@@ -1220,10 +1225,14 @@ def main():
     if extra_cache:
         save_geocache(geocache)
     projects.extend(extra)
-    plats_used, plat_warnings = plats.enrich(projects, plat_sites, records)
-    warnings.extend(plat_warnings)
-    plat_only, plat_warnings = plats.only_projects(plat_sites, plats_used, projects, since_for, history)
-    warnings.extend(plat_warnings)
+    try:
+        plats_used, plat_warnings = plats.enrich(projects, plat_sites, records)
+        warnings.extend(plat_warnings)
+        plat_only, plat_warnings = plats.only_projects(plat_sites, plats_used, projects, since_for, history)
+        warnings.extend(plat_warnings)
+    except Exception as error:
+        plat_only = []
+        warnings.append(f"Plats: skipped today ({type(error).__name__}: {error}).")
     projects.extend(plat_only)
     if plat_only:
         print(f"Published {len(plat_only)} project(s) known only from the city's plat map.")

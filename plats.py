@@ -231,8 +231,13 @@ def fetch(path=CACHE_PATH, get=_get):
         found = query_layer("preliminary", get) + query_layer("final", get)
         if not found:
             raise RuntimeError("no plats returned")
+        seen = set()
         for p in found:
             key = plat_key(p)
+            n = 2
+            while key in seen:           # two plats with the same name (in OBJECTID order)
+                key, n = f"{plat_key(p)}-{n}", n + 1
+            seen.add(key)
             old = plats.get(key) or {}
             for kept in ("address", "parcel"):    # county lookups, asked once
                 if old.get(kept) and old.get("rings") == p["rings"]:
@@ -260,12 +265,14 @@ def sites_from(plats):
         home = None
         for s in sites:
             p = s["preliminary"]
+            if p is None:
+                continue                 # a final plat with no preliminary of its own
             if stem(p["name"]) and stem(p["name"]) == stem(f["name"]):
                 home = s
                 break
         if home is None and point:
             for s in sites:
-                if inside(point[1], point[0], s["preliminary"]["rings"]):
+                if s["preliminary"] and inside(point[1], point[0], s["preliminary"]["rings"]):
                     home = s
                     break
         if home is None:
