@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-28T19:39:33.054357+00:00",
+  "builtAt": "2026-11-28T19:41:28.667273+00:00",
   "sourceDates": {
     "monthlyTables": "2026-05-31",
     "zoning": "2026-11-27",
@@ -1002,11 +1002,11 @@
       "statusUpdated": "2026-11-05",
       "stageSource": "city permit records: pre-development meeting held",
       "lastVerified": "2026-11-28",
-      "projectType": "Not yet known",
-      "units": null,
-      "unitsSource": "",
-      "stories": null,
-      "description": "",
+      "projectType": "Triplex or fourplex",
+      "units": 4,
+      "unitsSource": "edited by hand on 2026-11-28",
+      "stories": 2,
+      "description": "Fourplex.",
       "permitNumbers": [
         "B26M0112PDEV"
       ],
@@ -1020,7 +1020,7 @@
         }
       ],
       "drbFile": "",
-      "imageUrl": "",
+      "imageUrl": "https://projects.spokanerising.com/media/city-b26m0112pdev/20261128T194058Z-65443c22.jpg",
       "imageCredit": "",
       "docUrl": "",
       "docLabel": "",
@@ -1030,6 +1030,21 @@
         {
           "label": "Stage",
           "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Triplex or fourplex (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "4",
+          "kind": "text"
+        },
+        {
+          "label": "Stories",
+          "value": "2",
           "kind": "text"
         },
         {
@@ -1043,15 +1058,24 @@
           "kind": "text"
         }
       ],
-      "buildingType": "Not yet known",
+      "edited": [
+        "description",
+        "imageUrl",
+        "projectType",
+        "stories",
+        "units"
+      ],
+      "editedAt": "2026-11-28T19:41:04Z",
+      "buildingType": "Triplex or fourplex",
       "buildingTypeInferred": true,
-      "middleHousing": false,
+      "middleHousing": true,
       "neighborhoodCouncil": "Chief Garry Park",
       "councilDistrict": 1,
       "parcels": [
         "35162.3502"
       ],
       "acres": 0.13,
+      "homesPerAcre": 30.8,
       "zone": "RMF",
       "zoneBase": "RMF",
       "zoneGroup": "Residential",

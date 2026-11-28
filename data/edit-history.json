@@ -530,5 +530,29 @@
    "unset": [],
    "note": ""
   }
+ ],
+ "city-b26m0112pdev": [
+  {
+   "at": "2026-11-28T19:41:04Z",
+   "file": "2026/11/20261128T194104Z-city-b26m0112pdev-b5acd0.json",
+   "set": {
+    "description": "Fourplex.",
+    "units": 4,
+    "stories": 2,
+    "projectType": "Fourplex",
+    "imageUrl": "https://projects.spokanerising.com/media/city-b26m0112pdev/20261128T194058Z-65443c22.jpg",
+    "imagePermission": "public-record"
+   },
+   "was": {
+    "description": null,
+    "units": null,
+    "stories": null,
+    "projectType": "Not yet known",
+    "imageUrl": null,
+    "imagePermission": null
+   },
+   "unset": [],
+   "note": ""
+  }
  ]
 }
