@@ -586,6 +586,7 @@ function draw() {
   document.getElementById("chart-density").innerHTML = densityStrip();
   ["stage", "top", "size", "type", "middle", "density", "district", "hood", "zone", "transit", ...layerCharts, "quarter"].forEach(chartTools);
   historyLine();
+  targetSection();
 }
 
 // --------------------------------------------------------------------------
@@ -780,7 +781,7 @@ function frame(spec, body) {
   y += 30;
   y = body(parts, y);
   y += 26;
-  const note = `${spec.note ? `Note: ${spec.note} ` : ""}${sourceLine()}`;
+  const note = `${spec.note ? `Note: ${spec.note} ` : ""}${spec.source || sourceLine()}`;
   wrap(note, 16, SVG_W - 2 * PAD).forEach((line) => {
     parts.push(t(PAD, y, line, { size: 16, fill: MUTED }));
     y += 22;
@@ -813,8 +814,10 @@ function fitText(text, size, maxW, weight = 400) {
 
 function legendRow(parts, y, items) {
   let x = PAD;
-  items.forEach(({ label, color, square }) => {
-    parts.push(square
+  items.forEach(({ label, color, square, dash }) => {
+    parts.push(dash
+      ? `<line x1="${x}" x2="${x + 14}" y1="${y - 5.5}" y2="${y - 5.5}" stroke="${color}" stroke-width="2" stroke-dasharray="4 3"/>`
+      : square
       ? `<rect x="${x}" y="${y - 12}" width="13" height="13" fill="${color}"/>`
       : `<circle cx="${x + 6.5}" cy="${y - 5.5}" r="6.5" fill="${color}"/>`);
     parts.push(t(x + 20, y, label, { size: 17, fill: INK2 }));
@@ -910,7 +913,7 @@ function sizeSvg(spec) {
   });
 }
 
-const SVG_FOR = { stacked: stackedSvg, quarter: quarterSvg, size: sizeSvg, strip: stripSvg, share: shareSvg, line: lineSvg };
+const SVG_FOR = { target: targetSvg, stacked: stackedSvg, quarter: quarterSvg, size: sizeSvg, strip: stripSvg, share: shareSvg, line: lineSvg };
 
 // The site's typefaces, embedded so a drawn image uses them. Read once from
 // the site's own copy (vendor/fonts-*/fonts.css, latin files only); if that
@@ -1033,6 +1036,115 @@ function stackedCsv(rows) {
       ...stageCols,
     ],
   };
+}
+
+// --------------------------------------------------------------------------
+// Toward the 2046 housing target (issue #19). The city's own monthly totals
+// (every new home, houses and ADUs included), not the map's projects:
+// homes permitted January through the latest report's month, each year,
+// against the same months' share of the target's yearly need.
+
+const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+async function targetSection() {
+  const sec = document.getElementById("target");
+  if (!sec) return;
+  let target, totals;
+  try {
+    [target, totals] = await Promise.all(["data/housing-target.json", "data/housing-totals.json"].map((u) =>
+      fetch(u, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null))));
+  } catch (error) { /* no files, no section */ }
+  const months = Object.keys((totals && totals.reports) || {}).sort();
+  if (!target || !target.units || !months.length) return;
+  const month = months[months.length - 1];
+  const report = totals.reports[month];
+  const year = month.slice(0, 4), m = +month.slice(5, 7);
+  const through = MONTH_NAMES[m - 1];
+  const span = m === 12 ? "the full year" : `January through ${through}`;
+  const perYear = Math.round(target.units / (target.to - target.from));
+  const pace = Math.round((perYear * m) / 12);
+  const years = Object.keys(report.permitted).filter((y) => +y >= target.from).sort();
+  const cols = years.map((y) => ({ year: y, homes: report.permitted[y].Totals, current: y === year,
+    multi: report.permitted[y]["Multi-Family Residences"] || 0 }));
+  const now = report.permitted[year].Totals;
+  const pct = Math.round((100 * now) / pace);
+  const onPace = Math.round((now * 12) / m / 10) * 10;
+  const occupied = report.occupied && report.occupied.Totals;
+  const aff = target.affordable;
+
+  // Full years from December reports, for a running total once 2022 on is in.
+  const full = {};
+  months.filter((k) => k.endsWith("-12")).forEach((k) =>
+    Object.entries(totals.reports[k].permitted).forEach(([y, r]) => { if (+y < +k.slice(0, 4) || y === k.slice(0, 4)) full[y] = r.Totals; }));
+  let sinceStart = null;
+  const needed = []; for (let y = target.from; y < +year; y++) needed.push(String(y));
+  if (needed.every((y) => full[y] != null)) sinceStart = needed.reduce((n, y) => n + full[y], 0) + (full[year] ?? now);
+
+  const reportName = `City of Spokane Development Services Center, monthly permit report (${AP_MONTHS[m - 1]} ${year})`;
+  const source = `Sources: ${reportName}; ${target.source}.`;
+  document.getElementById("target-intro").innerHTML =
+    `${esc(target.name)} commits the city to plan for <b>${fmt(target.units)}</b> more homes from ${target.from} to ${target.to}, about <b>${fmt(perYear)}</b> a year. ` +
+    (m === 12
+      ? `In ${year}, the city permitted <b>${fmt(now)}</b>, <b>${pct}%</b> of that.`
+      : `From ${span}, the city permitted <b>${fmt(now)}</b> homes in ${year}, on pace for about ${fmt(onPace)} this year: <b>${pct}%</b> of the yearly need.`) +
+    (sinceStart != null ? ` Since ${target.from}, it has permitted <b>${fmt(sinceStart)}</b>, ${Math.round((100 * sinceStart) / target.units)}% of the ${target.to} target.` : "");
+  document.getElementById("target-caveats").innerHTML =
+    `A permit isn’t a finished home. ` +
+    (occupied ? `So far in ${year}, <b>${fmt(occupied)}</b> homes have been cleared for move-in (certificates of occupancy). ` : "") +
+    `The city’s counts don’t subtract homes torn down. ` +
+    (aff ? `And the target is split by income: of the ${fmt(aff.of)} homes the state says Spokane needs from ${esc(aff.years)}, <b>${fmt(aff.units)}</b> should be affordable to households earning ${aff.ami}% of area median income or less. These totals don’t say which homes are.` : "");
+
+  const title = `${year} permits are running at ${pct}% of the pace the ${target.to} target needs`;
+  const note = `Homes the city permitted ${span} of each year, all types, including ADUs and conversions. The line is the target’s yearly need (${fmt(target.units)} homes over ${target.to - target.from} years) for the same ${m === 12 ? "12" : m} months: ${fmt(pace)} homes.`;
+  CHARTS.target = { kind: "target", slug: "housing-target-pace", title, note, source, cols, pace, through,
+    csv: { rows: cols, columns: [{ label: "year", value: (c) => c.year }, { label: `homes_permitted_jan_${through.slice(0, 3).toLowerCase()}`, value: (c) => c.homes },
+      { label: "multifamily_homes", value: (c) => c.multi }, { label: "target_pace", value: () => pace }] } };
+  const max = Math.max(pace, ...cols.map((c) => c.homes)) * 1.08;
+  const fig = document.getElementById("chart-target");
+  fig.innerHTML = `<figcaption class="chart__title">${esc(title)}</figcaption>
+    <ul class="legend legend--small">
+      <li><i style="background:var(--chart)"></i>${esc(year)}</li>
+      <li><i style="background:var(--other)"></i>Earlier years</li>
+      <li><i class="legend__line"></i>Target pace (${fmt(pace)})</li>
+    </ul>
+    <div class="cols cols--target" aria-hidden="true">
+      <span class="cols__ref" style="bottom:calc(28px + (100% - 28px) * ${(pace / max).toFixed(4)})"></span>
+      ${cols.map((c) => `<div class="cols__col${c.current ? " cols__col--current" : ""}" title="${c.year}, ${esc(span)}: ${plural(c.homes, "home", "homes")} permitted">
+          <span class="cols__n">${fmt(c.homes)}</span>
+          <span class="cols__bar" style="height:${(100 * c.homes) / max}%"></span>
+          <span class="cols__q">${c.year}</span>
+        </div>`).join("")}
+    </div>
+    ${srTable(title, ["Year", `Homes permitted, ${span}`], [...cols.map((c) => [c.year, fmt(c.homes)]), ["Target pace", fmt(pace)]])}
+    <p class="source">Note: ${esc(note)} ${esc(source)} <a href="${esc(target.url)}">About the target</a></p>`;
+  sec.hidden = false;
+  chartTools("target");
+}
+
+function targetSvg(spec) {
+  const chartH = 300, n = spec.cols.length, gap = 24;
+  const colW = (SVG_W - 2 * PAD - gap * (n - 1)) / n;
+  const max = Math.max(spec.pace, ...spec.cols.map((c) => c.homes)) * 1.08;
+  return frame(spec, (parts, y) => {
+    y = legendRow(parts, y, [{ label: spec.cols[n - 1].year, color: CHART, square: true }, { label: "Earlier years", color: OTHER, square: true },
+      { label: `Target pace (${fmt(spec.pace)})`, color: INK, dash: true }]) + 22;
+    const base = y + chartH, ry = base - (chartH * spec.pace) / max;
+    const labels = [];
+    spec.cols.forEach((c, i) => {
+      const x = PAD + i * (colW + gap), bw = Math.min(colW, 120), bx = x + (colW - bw) / 2, cx = x + colW / 2;
+      const h = (chartH * c.homes) / max;
+      parts.push(`<rect x="${bx.toFixed(1)}" y="${(base - h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" fill="${c.current ? CHART : OTHER}"/>`);
+      labels.push(t(cx, base + 26, c.year, { size: 16, fill: MUTED, anchor: "middle" }));
+      const ly = base - h - 8;
+      // A value label the pace line would strike through gets a paper backing.
+      if (Math.abs(ly - 6 - ry) < 14) labels.push(`<rect x="${(cx - 30).toFixed(1)}" y="${(ly - 19).toFixed(1)}" width="60" height="24" fill="${PAPER}"/>`);
+      labels.push(t(cx, ly, fmt(c.homes), { size: 18, weight: 700, anchor: "middle" }));
+    });
+    parts.push(`<line x1="${PAD}" x2="${SVG_W - PAD}" y1="${ry.toFixed(1)}" y2="${ry.toFixed(1)}" stroke="${INK}" stroke-width="2" stroke-dasharray="6 5"/>`);
+    parts.push(...labels);
+    parts.push(`<rect x="${PAD}" y="${base}" width="${SVG_W - 2 * PAD}" height="1.5" fill="${INK}"/>`);
+    return base + 36;
+  });
 }
 
 // --------------------------------------------------------------------------

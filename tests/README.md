@@ -16,6 +16,7 @@ TEST_WORKERS=1 python3 tests/run.py   # one at a time
 | File | Checks |
 | --- | --- |
 | `test_filters.py` | Every filter, live counts, pills, Near, map view, old links, phones. Uses made-up zoning/transit/density so every filter shows. |
+| `test_housing_target.py` | The monthly report's citywide housing totals, and the Stats page's "Toward the 2046 housing target" section, chart image and CSV (issue #19). |
 | `test_real_data.py` | The real `projects.json`: unique ids, counts add up, outlines, project facts. |
 | `test_map_layers.py` | The Designations filter, project-page designation lines, the two Stats charts and About's layer sources; and the Layers panel: one shaded layer at a time, grouped outline checkboxes, the address bar (`layer=`, `lines=`), the key and credits, the hover card, satellite, saved map images with a layer legend, shared links, no `layers/` folder, phones (360 and 390 px). |
 | `test_layers.py` | `layers.py`'s pure-Python parts: Census margins of error, MFTE terms, class breaks, 2010 populations on 2020 tracts, DNR wildfire ratings and WUI classes, tracing the WUI image into shapes. |

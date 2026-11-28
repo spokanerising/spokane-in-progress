@@ -1,0 +1,10 @@
+{
+ "_note": "Hand-kept. The housing target the Stats page measures the city's permit totals against (issue #19).",
+ "units": 21739,
+ "from": 2022,
+ "to": 2046,
+ "name": "PlanSpokane 2046",
+ "source": "City of Spokane, PlanSpokane 2046 Comprehensive Plan periodic update",
+ "url": "https://my.spokanecity.org/planspokane/housing-needs/",
+ "affordable": { "units": 15347, "of": 22359, "years": "2020 to 2046", "ami": 80 }
+}
