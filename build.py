@@ -773,7 +773,7 @@ def last_known(previous, pid):
     return None
 
 
-def monthly_only_projects(monthly, used, records, projects, history, geocache=None, previous=None):
+def monthly_only_projects(monthly, used, records, projects, history, geocache=None, previous=None, plat_sites=()):
     """Projects the monthly report lists that neither the permit map nor the
     sheet covers, placed by the city's address locator. Places found are kept
     in the geocache (key "address:<ADDRESS>"), so the locator is asked once per
@@ -814,7 +814,9 @@ def monthly_only_projects(monthly, used, records, projects, history, geocache=No
             hit = geocache[cache_key]
             lat, lng, matched = hit["lat"], hit["lng"], hit["address"]
         else:
-            found = cr.geocode(row["address"])
+            # A house-number range ("2715-2779 E Dalke") the locator can't
+            # place may be a townhome plat on the city's plat map.
+            found = cr.geocode(row["address"]) or plats.place_in_range(row["address"], plat_sites)
             if found:
                 lat, lng, matched = found
                 geocache[cache_key] = {"lat": lat, "lng": lng, "address": matched}
@@ -1220,7 +1222,7 @@ def main():
     auto = [p for p in auto if p["id"] not in taken]
     projects.extend(auto)
     extra, extra_warnings, extra_cache = monthly_only_projects(monthly, monthly_used, records, projects, history,
-                                                               geocache, previous_by_id)
+                                                               geocache, previous_by_id, plat_sites)
     warnings.extend(extra_warnings)
     if extra_cache:
         save_geocache(geocache)

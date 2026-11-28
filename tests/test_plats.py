@@ -156,6 +156,12 @@ check(plats.display_name("Sun on summit Townhomes") == "Sun on Summit Townhomes"
 check(plats.display_name("THE VISTAS AT BEACON HILL") == "The Vistas at Beacon Hill", plats.display_name("THE VISTAS AT BEACON HILL"))
 check(plats.display_name("8th Ave Duplexes") == "8th Ave Duplexes", "numbers kept")
 
+# A house-number range the address locator can't place, found on a plat.
+lacey = dict(next(x for x in sites if x["name"].startswith("Thor")), address="2739 E DALKE LN")
+check(plats.place_in_range("2715-2779 E Dalke", [lacey])[2] == "2739 E DALKE LN", "range placed on a plat")
+check(plats.place_in_range("2715-2779 W Dalke", [lacey]) is None and plats.place_in_range("2739 E Dalke", [lacey]) is None,
+      "wrong side of town, or not a range: no")
+
 # --- the city's server down ------------------------------------------------------
 sites2, warnings = plats.fetch(cache, fake_get(None))
 check(len(sites2) == len(sites) and any("didn't answer" in x for x in warnings), "cache used when down")

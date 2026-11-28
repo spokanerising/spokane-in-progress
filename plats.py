@@ -435,6 +435,22 @@ def locate(site, get=_get):
     return "", ""
 
 
+def place_in_range(address, sites):
+    """(lat, lng, address) of a housing plat whose parcel address falls in a
+    house-number range like "2715-2779 E Dalke", which the city's address
+    locator can't place. None when no plat fits."""
+    m = re.match(r"^\s*(\d+)\s*-\s*(\d+)\s+([NSEW])\.?\s+([A-Za-z0-9]+)", address or "")
+    if not m:
+        return None
+    low, high, direction, street = int(m.group(1)), int(m.group(2)), m.group(3).upper(), m.group(4).upper()
+    for s in sites:
+        a = re.match(r"^\s*(\d+)\s+([NSEW])\.?\s+([A-Za-z0-9]+)", s.get("address") or "")
+        if (a and qualifies(s) and s["point"] and low <= int(a.group(1)) <= high
+                and a.group(2).upper() == direction and a.group(3).upper() == street):
+            return s["point"][0], s["point"][1], s["address"]
+    return None
+
+
 def nice_address(text):
     text = (text or "").strip()
     if not re.match(r"^\d+[A-Z]?\s+[A-Za-z]", text):
