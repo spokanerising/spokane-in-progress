@@ -476,5 +476,27 @@
    "unset": [],
    "note": ""
   }
+ ],
+ "city-b26m0029pdev": [
+  {
+   "at": "2026-11-28T19:35:39Z",
+   "file": "2026/11/20261128T193539Z-city-b26m0029pdev-301140.json",
+   "set": {
+    "description": "Demolish the existing multifamily building and construct a new multifamily structure to support 16-24 units, depending on zoning potential and financing.",
+    "units": 24,
+    "estCost": 3034000,
+    "developer": "Four Amigos Investments",
+    "architect": "ROMR Architects"
+   },
+   "was": {
+    "description": null,
+    "units": null,
+    "estCost": null,
+    "developer": null,
+    "architect": null
+   },
+   "unset": [],
+   "note": ""
+  }
  ]
 }

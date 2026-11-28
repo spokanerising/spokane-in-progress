@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-28T19:33:49.133278+00:00",
+  "builtAt": "2026-11-28T19:36:07.855026+00:00",
   "sourceDates": {
     "monthlyTables": "2026-05-31",
     "zoning": "2026-11-27",
@@ -7198,10 +7198,10 @@
       "stageSource": "city permit records: pre-development meeting held",
       "lastVerified": "2026-11-28",
       "projectType": "Apartments",
-      "units": null,
-      "unitsSource": "",
+      "units": 24,
+      "unitsSource": "edited by hand on 2026-11-28",
       "stories": null,
-      "description": "",
+      "description": "Demolish the existing multifamily building and construct a new multifamily structure to support 16-24 units, depending on zoning potential and financing.",
       "permitNumbers": [
         "B26M0029PDEV"
       ],
@@ -7233,6 +7233,26 @@
           "value": "Apartments"
         },
         {
+          "label": "Housing units",
+          "value": "24",
+          "kind": "text"
+        },
+        {
+          "label": "Estimated cost",
+          "value": "$3,034,000",
+          "kind": "text"
+        },
+        {
+          "label": "Developer",
+          "value": "Four Amigos Investments",
+          "kind": "text"
+        },
+        {
+          "label": "Architect",
+          "value": "ROMR Architects",
+          "kind": "text"
+        },
+        {
           "label": "Permit application",
           "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00029&agencyCode=SPOKANE&IsToShowInspection=",
           "kind": "link"
@@ -7243,6 +7263,14 @@
           "kind": "text"
         }
       ],
+      "edited": [
+        "architect",
+        "description",
+        "developer",
+        "estCost",
+        "units"
+      ],
+      "editedAt": "2026-11-28T19:35:39Z",
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -7252,6 +7280,7 @@
         "35182.2301"
       ],
       "acres": 0.16,
+      "homesPerAcre": 150.0,
       "zone": "R2",
       "zoneBase": "R2",
       "zoneGroup": "Residential",
