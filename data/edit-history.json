@@ -174,5 +174,29 @@
    "unset": [],
    "note": ""
   }
+ ],
+ "city-b25m0066pdev": [
+  {
+   "at": "2026-11-28T19:00:51Z",
+   "file": "2026/11/20261128T190051Z-city-b25m0066pdev-316c08.json",
+   "set": {
+    "description": "Six-unit townhome project from Matt Hutchins of CAST Architecture.",
+    "developer": "Matt Hutchins",
+    "architect": "Matt Hutchins",
+    "imageUrl": "https://projects.spokanerising.com/media/city-b25m0066pdev/20261128T190039Z-4ebccfc0.jpg",
+    "imageCredit": "Matt Hutchins/CAST Architecture",
+    "imagePermission": "public-record"
+   },
+   "was": {
+    "description": null,
+    "developer": null,
+    "architect": null,
+    "imageUrl": null,
+    "imageCredit": null,
+    "imagePermission": null
+   },
+   "unset": [],
+   "note": ""
+  }
  ]
 }
