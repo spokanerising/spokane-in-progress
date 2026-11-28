@@ -312,5 +312,21 @@
    "unset": [],
    "note": ""
   }
+ ],
+ "city-b25m0090pdev": [
+  {
+   "at": "2026-11-28T19:15:41Z",
+   "file": "2026/11/20261128T191541Z-city-b25m0090pdev-b27564.json",
+   "set": {
+    "description": "Refresh of existing apartment building, with code-required improvements, new plumbing, new finishes and fixtures.",
+    "architect": "HDG Architecture"
+   },
+   "was": {
+    "description": null,
+    "architect": null
+   },
+   "unset": [],
+   "note": ""
+  }
  ]
 }
