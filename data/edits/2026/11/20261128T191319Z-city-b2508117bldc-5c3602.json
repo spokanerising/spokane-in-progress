@@ -1,0 +1,28 @@
+{
+  "project": "city-b2508117bldc",
+  "permits": [
+    "B2508117BLDC"
+  ],
+  "at": "2026-11-28T19:13:19Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "description": "Restoration of portions of building destroyed by fire and addition of new units on the basement level.",
+    "units": 8,
+    "stories": 3,
+    "sqft": 5813,
+    "estCost": 750000,
+    "developer": "George Janosky",
+    "architect": "Bernardo Wills Architects"
+  },
+  "was": {
+    "description": null,
+    "units": null,
+    "stories": null,
+    "sqft": null,
+    "estCost": null,
+    "developer": null,
+    "architect": null
+  },
+  "unset": [],
+  "note": ""
+}
