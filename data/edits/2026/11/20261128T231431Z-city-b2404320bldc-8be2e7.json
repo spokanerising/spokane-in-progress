@@ -1,0 +1,34 @@
+{
+  "project": "city-b2404320bldc",
+  "permits": [
+    "B2404320BLDC",
+    "B2404321BLDC",
+    "B2404322BLDC",
+    "B2404323BLDC",
+    "B2404324BLDC",
+    "B2402242SEPA",
+    "P2402082PDEV"
+  ],
+  "at": "2026-11-28T23:14:31Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "description": "Twelve (12)-unit walkup-style apartment building.",
+    "units": 12,
+    "stories": 3,
+    "architect": "PRESS Architecture",
+    "imageUrl": "https://projects.spokanerising.com/media/city-b2404320bldc/20261128T231429Z-bc459412.jpg",
+    "imageCredit": "PRESS Architecture",
+    "imagePermission": "public-record"
+  },
+  "was": {
+    "description": null,
+    "units": null,
+    "stories": null,
+    "architect": null,
+    "imageUrl": null,
+    "imageCredit": null,
+    "imagePermission": null
+  },
+  "unset": [],
+  "note": ""
+}
