@@ -328,5 +328,21 @@
    "unset": [],
    "note": ""
   }
+ ],
+ "city-b26m0050pdev": [
+  {
+   "at": "2026-11-28T19:16:43Z",
+   "file": "2026/11/20261128T191643Z-city-b26m0050pdev-e6794e.json",
+   "set": {
+    "description": "Relocation of a pre-built mass timber single-family residence (Green Canopy NODE) onto 1805 W Main Ave and new construction of a single-family residence above an attached garage on 1807 Main Ave.",
+    "units": 2
+   },
+   "was": {
+    "description": null,
+    "units": null
+   },
+   "unset": [],
+   "note": ""
+  }
  ]
 }
