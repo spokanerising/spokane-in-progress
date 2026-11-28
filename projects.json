@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-28T18:55:27.086957+00:00",
+  "builtAt": "2026-11-28T18:57:48.312826+00:00",
   "sourceDates": {
     "monthlyTables": "2026-05-31",
     "zoning": "2026-11-27",
@@ -6934,10 +6934,10 @@
       "stageSource": "city permit records: in plan review",
       "lastVerified": "2026-11-28",
       "projectType": "Apartments",
-      "units": null,
-      "unitsSource": "",
-      "stories": null,
-      "description": "",
+      "units": 8,
+      "unitsSource": "edited by hand on 2026-11-28",
+      "stories": 3,
+      "description": "Three-story, eight-unit multifamily building with porch, patio, and balcony space.",
       "permitNumbers": [
         "B2603688BLDC"
       ],
@@ -6969,6 +6969,36 @@
           "value": "Apartments"
         },
         {
+          "label": "Housing units",
+          "value": "8",
+          "kind": "text"
+        },
+        {
+          "label": "Floor area",
+          "value": "6,637 sq ft",
+          "kind": "text"
+        },
+        {
+          "label": "Stories",
+          "value": "3",
+          "kind": "text"
+        },
+        {
+          "label": "Estimated cost",
+          "value": "$1,700,000",
+          "kind": "text"
+        },
+        {
+          "label": "Developer",
+          "value": "Tracy Taylor",
+          "kind": "text"
+        },
+        {
+          "label": "Architect",
+          "value": "Heywood Chan",
+          "kind": "text"
+        },
+        {
           "label": "Permit application",
           "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BCN&capID2=00000&capID3=00143&agencyCode=SPOKANE&IsToShowInspection=",
           "kind": "link"
@@ -6979,6 +7009,16 @@
           "kind": "text"
         }
       ],
+      "edited": [
+        "architect",
+        "description",
+        "developer",
+        "estCost",
+        "sqft",
+        "stories",
+        "units"
+      ],
+      "editedAt": "2026-11-28T18:57:21Z",
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -6988,6 +7028,7 @@
         "35221.2511"
       ],
       "acres": 0.15,
+      "homesPerAcre": 53.3,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",

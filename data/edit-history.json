@@ -148,5 +148,31 @@
    "unset": [],
    "note": ""
   }
+ ],
+ "city-b2603688bldc": [
+  {
+   "at": "2026-11-28T18:57:21Z",
+   "file": "2026/11/20261128T185721Z-city-b2603688bldc-e67e55.json",
+   "set": {
+    "description": "Three-story, eight-unit multifamily building with porch, patio, and balcony space.",
+    "units": 8,
+    "stories": 3,
+    "sqft": 6637,
+    "estCost": 1700000,
+    "developer": "Tracy Taylor",
+    "architect": "Heywood Chan"
+   },
+   "was": {
+    "description": null,
+    "units": null,
+    "stories": null,
+    "sqft": null,
+    "estCost": null,
+    "developer": null,
+    "architect": null
+   },
+   "unset": [],
+   "note": ""
+  }
  ]
 }
