@@ -24,12 +24,14 @@ def sheet_h(pg):
 def settle(pg, ms=450):
     pg.wait_for_timeout(ms)
 
-def touch_drag(pg, x, y0, y1, steps=8):
-    """A real finger drag (CDP touch events), from y0 to y1."""
+def touch_drag(pg, x, y0, y1, steps=8, x1=None):
+    """A real finger drag (CDP touch events), from (x, y0) to (x1 or x, y1)."""
+    x1 = x if x1 is None else x1
     cdp = pg.context.new_cdp_session(pg)
     cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y0}]})
     for i in range(1, steps + 1):
-        cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": x, "y": y0 + (y1 - y0) * i / steps}]})
+        f = i / steps
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": x + (x1 - x) * f, "y": y0 + (y1 - y0) * f}]})
         pg.wait_for_timeout(16)
     cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
 
@@ -178,6 +180,68 @@ with sync_playwright() as pw:
     }""")
     check(len(got) == 2 and got[0][1] == "_blank" and got[1][1] == "", f"outside links leave the app, its own don't: {got}")
     ctx.close()
+
+    # ---- swiping in from the left edge closes a project (installed app only)
+    for app in (True, False):
+        ctx = b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+        if app: ctx.add_init_script("Object.defineProperty(navigator, 'standalone', { get: () => true })")
+        pg = ctx.new_page(); wire(pg, site)
+        pg.goto(f"{SITE}/?p={first}"); pg.wait_for_function(READY); pg.wait_for_selector("#detail:not([hidden])"); settle(pg, 900)
+        touch_drag(pg, 4, 600, 610, x1=60, steps=6); settle(pg)
+        check(not pg.evaluate("document.getElementById('detail').hidden"), f"app={app}: a short edge swipe springs back")
+        check(pg.evaluate("document.getElementById('detail').style.transform") == "", "and leaves no offset")
+        touch_drag(pg, 4, 600, 610, x1=300); settle(pg, 600)
+        # Outside the app the browser's own Back takes the swipe (in this Chrome,
+        # it leaves the page); the site doesn't close the project itself.
+        closed = pg.evaluate("document.getElementById('detail') ? document.getElementById('detail').hidden : 'browser back'")
+        check(closed is True if app else closed in (False, "browser back"), f"app={app}: edge swipe {'closes' if app else 'is left to the browser'} ({closed})")
+        ctx.close()
+
+    # ---- the installed app picks up where you left it; Safari doesn't
+    for app in (True, False):
+        ctx = b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+        if app: ctx.add_init_script("Object.defineProperty(navigator, 'standalone', { get: () => true })")
+        pg = ctx.new_page(); wire(pg, site)
+        pg.goto(f"{SITE}/?size=100&sort=homes&p={first}"); pg.wait_for_function(READY); settle(pg)
+        pg.evaluate("map.jumpTo({center: [-117.39, 47.69], zoom: 14.2})"); settle(pg, 400)
+        pg.goto(f"{SITE}/"); pg.wait_for_function(READY); settle(pg, 600)
+        q = pg.evaluate("location.search")
+        if app:
+            check("size=100" in q and "sort=homes" in q and "p=" not in q, f"app: filters and sort back, no project: {q}")
+            c = pg.evaluate("[map.getCenter().lng, map.getCenter().lat, map.getZoom()]")
+            check(abs(c[0] + 117.39) < 0.001 and abs(c[1] - 47.69) < 0.001 and abs(c[2] - 14.2) < 0.05, f"app: map view back {c}")
+            check(pg.locator("#pills .pill").count() >= 1, "app: restored filters show as pills")
+        else:
+            check(q == "", f"Safari: a bare address is the plain map: {q!r}")
+        ctx.close()
+
+    # ---- the one-time Home Screen tip: iPhone Safari, second visit, once
+    SAFARI = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1"
+    ctx = b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, user_agent=SAFARI)
+    pg = ctx.new_page(); wire(pg, site)
+    pg.goto(f"{SITE}/"); pg.wait_for_function(READY); settle(pg, 3000)
+    check(pg.locator(".a2hs").count() == 0, "no tip on the first visit")
+    pg.evaluate("sessionStorage.clear()")          # a new visit
+    pg.goto(f"{SITE}/"); pg.wait_for_function(READY); settle(pg, 3000)
+    tipbox = pg.locator(".a2hs")
+    check(tipbox.is_visible() and "Add to Home Screen" in tipbox.inner_text(), "tip on the second visit")
+    r = tipbox.bounding_box()
+    check(r["x"] >= 0 and r["x"] + r["width"] <= 390 and r["y"] + r["height"] <= pg.locator("#panel").bounding_box()["y"], f"tip on screen, above the sheet {r}")
+    pg.screenshot(path=f"{SHOTS}/phone-a2hs.png")
+    pg.locator(".a2hs__close").tap(); settle(pg, 200)
+    check(pg.locator(".a2hs").count() == 0, "closes")
+    pg.evaluate("sessionStorage.clear()")
+    pg.goto(f"{SITE}/"); pg.wait_for_function(READY); settle(pg, 3000)
+    check(pg.locator(".a2hs").count() == 0, "never again")
+    ctx.close()
+    for label, extra in [("installed", "Object.defineProperty(navigator, 'standalone', { get: () => true })"), ("Chrome on iPhone", None)]:
+        ua = SAFARI.replace("Version/26.0", "CriOS/140.0") if extra is None else SAFARI
+        ctx = b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, user_agent=ua)
+        ctx.add_init_script("localStorage.setItem('sip-visits', '5')")
+        if extra: ctx.add_init_script(extra)
+        pg = ctx.new_page(); wire(pg, site); pg.goto(f"{SITE}/"); pg.wait_for_function(READY); settle(pg, 3000)
+        check(pg.locator(".a2hs").count() == 0, f"no tip: {label}")
+        ctx.close()
 
     # ---- desktop: none of it
     pg = b.new_page(viewport={"width": 1280, "height": 900}); wire(pg, site)

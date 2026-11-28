@@ -2854,3 +2854,28 @@ body { grid-template-rows: auto minmax(0, 1fr); }
 .offline__reload { margin-left: 4px; padding: 0; background: none; border: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 .offline__reload:focus-visible { outline-color: var(--paper); }
 @media (max-width: 860px) { .offline { font-size: var(--fs-xs); } }
+
+/* "Add to Home Screen" tip (install.js, issue #45): once, iPhone and iPad Safari. */
+.a2hs {
+  position: absolute;
+  right: max(10px, env(safe-area-inset-right));
+  bottom: calc(var(--cover, 0px) + 10px);
+  z-index: 6;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: min(380px, calc(100% - 20px));
+  padding: 12px 8px 12px 12px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px -18px color-mix(in srgb, var(--ink) 70%, transparent);
+  animation: sheet-up 0.28s var(--sheet-ease, ease-out);
+}
+.a2hs__icon { flex: none; width: 44px; height: 44px; border-radius: 10px; }
+.a2hs__text { min-width: 0; flex: 1; }
+.a2hs__head { margin: 0 0 3px; font-family: var(--display); font-weight: var(--display-weight); font-size: var(--fs-body); line-height: 1.2; }
+.a2hs__how { margin: 0; font-size: var(--fs-sm); line-height: 1.4; color: var(--ink-2); }
+.a2hs__how b { color: var(--ink); font-weight: 700; }
+.a2hs__close { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: -10px -4px 0 0; padding: 0; background: none; border: none; color: var(--ink); cursor: pointer; }
+.a2hs__close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
