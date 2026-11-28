@@ -755,10 +755,44 @@ def wui():
                  "candidates": candidates[:8], "minFeatures": 1}
 
 
+# Temporary probe (issue #56): where is a vector copy of DNR's 2019 WA-WUI map?
+def wui():
+    import json as _j
+    def show(url):
+        try:
+            info = fetch(url, {"f": "json"}, timeout=60)
+            print("PROBE layer", url, info.get("name"), info.get("type"), info.get("geometryType"),
+                  [(f["name"], f.get("type")) for f in info.get("fields") or []][:15])
+            if info.get("geometryType") == "esriGeometryPolygon":
+                area = city_area(0)
+                ids = fetch(url + "/query", {"where": "1=1", "returnCountOnly": "true", "f": "json", **envelope(area)})
+                print("PROBE   count in city box:", ids)
+                for fld in [f["name"] for f in info.get("fields") or [] if f.get("type") in ("esriFieldTypeString", "esriFieldTypeInteger", "esriFieldTypeSmallInteger")][:6]:
+                    try:
+                        st = fetch(url + "/query", {"where": "1=1", "groupByFieldsForStatistics": fld, "outStatistics": _j.dumps([{"statisticType": "count", "onStatisticField": fld, "outStatisticFieldName": "n"}]), "f": "json", **envelope(area)})
+                        print("PROBE   values", fld, [(x["attributes"]) for x in (st.get("features") or [])][:12])
+                    except Exception as e:
+                        print("PROBE   stats fail", fld, e)
+        except Exception as e:
+            print("PROBE fail", url, e)
+    for q in ['"Wildland Urban Interface" 2019 owner:WADNR', 'WA-WUI DNR', '"Washington Wildland Urban Interface"', 'wildland urban interface washington DNR 2019']:
+        try:
+            hits = fetch(AGOL_SEARCH, {"q": q, "num": "20", "f": "json"}).get("results") or []
+        except Exception as e:
+            print("PROBE search fail", q, e); continue
+        for it in hits:
+            print("PROBE agol", q, "|", it.get("title"), "|", it.get("type"), "|", it.get("owner"), "|", it.get("id"), "|", it.get("url"))
+    for url in ["https://arcgis.spokanevalley.org/arcgis/rest/services/ViewerV3/WADNR_WUI/MapServer/0",
+                "https://gismaps.kingcounty.gov/arcgis/rest/services/Planning/KingCo_Planning/MapServer/20",
+                "https://gis.dnr.wa.gov/site3/rest/services/Public_Wildfire/WADNR_PUBLIC_WD_WUI/MapServer/0"]:
+        show(url)
+    raise RuntimeError("probe only")
+
+
 BUILDERS = {
     "city-limits": city_limits, "historic-districts": historic_districts, "mfte": mfte, "centers": centers,
     "zoning": zoning, "tracts": tracts, "oz2": oz2, "qct": qct, "holc": holc, "transit": transit,
-    "wildfire-hazard": wildfire_hazard, "wui": lambda: wui(),
+    "wildfire-hazard": wildfire_hazard, "wui": wui,
 }
 
 
@@ -853,35 +887,3 @@ def main(names):
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))
-# Temporary probe (issue #56): where is a vector copy of DNR's 2019 WA-WUI map?
-def wui():
-    import json as _j
-    def show(url):
-        try:
-            info = fetch(url, {"f": "json"}, timeout=60)
-            print("PROBE layer", url, info.get("name"), info.get("type"), info.get("geometryType"),
-                  [(f["name"], f.get("type")) for f in info.get("fields") or []][:15])
-            if info.get("geometryType") == "esriGeometryPolygon":
-                area = city_area(0)
-                ids = fetch(url + "/query", {"where": "1=1", "returnCountOnly": "true", "f": "json", **envelope(area)})
-                print("PROBE   count in city box:", ids)
-                for fld in [f["name"] for f in info.get("fields") or [] if f.get("type") in ("esriFieldTypeString", "esriFieldTypeInteger", "esriFieldTypeSmallInteger")][:6]:
-                    try:
-                        st = fetch(url + "/query", {"where": "1=1", "groupByFieldsForStatistics": fld, "outStatistics": _j.dumps([{"statisticType": "count", "onStatisticField": fld, "outStatisticFieldName": "n"}]), "f": "json", **envelope(area)})
-                        print("PROBE   values", fld, [(x["attributes"]) for x in (st.get("features") or [])][:12])
-                    except Exception as e:
-                        print("PROBE   stats fail", fld, e)
-        except Exception as e:
-            print("PROBE fail", url, e)
-    for q in ['"Wildland Urban Interface" 2019 owner:WADNR', 'WA-WUI DNR', '"Washington Wildland Urban Interface"', 'wildland urban interface washington DNR 2019']:
-        try:
-            hits = fetch(AGOL_SEARCH, {"q": q, "num": "20", "f": "json"}).get("results") or []
-        except Exception as e:
-            print("PROBE search fail", q, e); continue
-        for it in hits:
-            print("PROBE agol", q, "|", it.get("title"), "|", it.get("type"), "|", it.get("owner"), "|", it.get("id"), "|", it.get("url"))
-    for url in ["https://arcgis.spokanevalley.org/arcgis/rest/services/ViewerV3/WADNR_WUI/MapServer/0",
-                "https://gismaps.kingcounty.gov/arcgis/rest/services/Planning/KingCo_Planning/MapServer/20",
-                "https://gis.dnr.wa.gov/site3/rest/services/Public_Wildfire/WADNR_PUBLIC_WD_WUI/MapServer/0"]:
-        show(url)
-    raise RuntimeError("probe only")
