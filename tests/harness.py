@@ -49,6 +49,9 @@ def make_site(with_facts=True):
     for p in data["projects"]:   # start from a clean slate either way
         for k in ("zone", "zoneBase", "zoneGroup", "zoneName", "transitMiles", "transitStop", "transitRoutes", "parcels", "acres", "homesPerAcre"):
             p.pop(k, None)
+        if not with_facts:       # the map-layer tags (designations.py) are facts too
+            for k in ("historicDistrict", "mfteArea", "oz2", "qct", "tract"):
+                p.pop(k, None)
     if with_facts:
         for p in data["projects"]:
             k = h(p["id"], 100)

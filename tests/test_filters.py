@@ -38,7 +38,7 @@ with sync_playwright() as pw:
     page = fresh(ctx, errors=errors)
     check(count(page) == N, f"all {N} projects at start: {count(page)}")
     ids = page.eval_on_selector_all(".picker", "els => els.map(e => e.dataset.picker)")
-    check(ids == ["type", "size", "time", "place", "near", "transit", "zone", "density"], ids)
+    check(ids == ["type", "size", "time", "place", "near", "transit", "zone", "density", "desig"], ids)
     check(page.locator("#pills").is_hidden(), "no pills at start")
     page.screenshot(path=f"{OUT}/01-start.png")
 
@@ -245,7 +245,7 @@ with sync_playwright() as pw:
     real = [e for e in errors if "favicon" not in e]
     check(not real, f"console errors: {real}")
 
-    # --- no facts in the data: those three filters simply don't appear
+    # --- no facts in the data: those filters (and Designations) simply don't appear
     from harness import make_site as ms
     site2, _ = ms(with_facts=False)
     pg = ctx.new_page(); wire(pg, site2); pg.goto(f"{SITE}/")

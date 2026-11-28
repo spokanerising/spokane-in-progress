@@ -47,6 +47,21 @@
     }
   }
 
+  // The map layers' vintages (layers/meta.json, written monthly by layers.py).
+  async function layerFacts() {
+    try {
+      const response = await fetch("layers/meta.json", { cache: "no-store" });
+      if (!response.ok) return;
+      const meta = await response.json();
+      const tracts = document.getElementById("asof-tracts");
+      if (tracts && meta.tracts && meta.tracts.vintage) tracts.textContent = `; now ${meta.tracts.vintage.replace("ACS ", "the ")} estimates`;
+      const qct = document.getElementById("asof-qct");
+      if (qct && meta.qct && meta.qct.year) qct.textContent = `, ${meta.qct.year} list`;
+    } catch (error) {
+      console.warn(error);
+    }
+  }
+
   async function stageList() {
     const box = document.getElementById("stage-list");
     if (!box || !window.Gloss) return;
@@ -65,5 +80,6 @@
   }
 
   projectFacts();
+  layerFacts();
   stageList();
 })();

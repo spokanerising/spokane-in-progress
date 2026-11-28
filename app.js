@@ -243,6 +243,38 @@ const FILTERS = {
       ];
     },
   },
+  // Designated areas from the map layers (issue #5; tags set by designations.py).
+  // A project can be in several, so "None of these" completes the list.
+  desig: {
+    param: "desig",
+    noun: "areas",
+    needs: "oz2",
+    options: () => {
+      const hd = (p) => !!p.historicDistrict, oz = (p) => p.oz2 === true, qct = (p) => p.qct === true;
+      return [
+        { key: "historic", label: "Local historic district", short: "Historic district", test: hd },
+        { key: "oz", label: "Opportunity Zone (from 2027)", short: "Opportunity Zone", test: oz },
+        { key: "qct", label: "HUD Qualified Census Tract", short: "QCT", test: qct },
+        { key: "unlisted", label: "None of these", short: "No designation", test: (p) => !hd(p) && !oz(p) && !qct(p) },
+      ];
+    },
+  },
+  // Where a project could use the city's Multi-Family Tax Exemption, not whether it does.
+  mfte: {
+    param: "mfte",
+    noun: "areas",
+    needs: "mfteArea",
+    options: () => {
+      const opts = [
+        { key: "stia", label: "Targeted Investment Area (8, 12 or 20 years)", short: "MFTE: targeted area", test: (p) => p.mfteArea === "STIA" },
+        { key: "ahea", label: "Affordable Housing Emphasis Area (12 or 20 years)", short: "MFTE: emphasis area", test: (p) => p.mfteArea === "AHEA" },
+      ];
+      if (state.projects.some((p) => !p.mfteArea)) {
+        opts.push({ key: "outside", label: "Outside both", short: "Outside MFTE areas", test: (p) => !p.mfteArea });
+      }
+      return opts;
+    },
+  },
 };
 
 const ZONE_GROUP_ORDER = ["Residential", "Centers & Corridors", "Commercial & mixed use", "Downtown", "Industrial", "Other"];
@@ -260,6 +292,10 @@ const PICKERS = [
   { id: "transit", label: "Frequent transit", parts: [{ f: "transit", head: "Walk to a frequent bus stop", note: "Straight-line distance to the nearest stop with a bus every 15 minutes or better on weekdays." }], all: "Any distance" },
   { id: "zone", label: "Zoning", parts: [{ f: "zone" }], all: "All zones" },
   { id: "density", label: "Homes per acre", parts: [{ f: "density" }], all: "Any density" },
+  { id: "desig", label: "Designations", all: "Any designation", parts: [
+    { f: "desig", head: "Designated areas" },
+    { f: "mfte", head: "MFTE (tax exemption) areas", note: "Where a project could use the Multi-Family Tax Exemption, and for how long; not whether it does." },
+  ] },
 ];
 
 const state = {
@@ -1334,7 +1370,15 @@ function timeline(p) {
     </section>`;
 }
 
-// Zoning, lot size and transit, when the build found them (site_facts.py).
+// "53063002502" -> "Tract 25.02"; "53063003500" -> "Tract 35".
+function tractName(geoid) {
+  const code = geoid.slice(-6);
+  const whole = String(parseInt(code.slice(0, 4), 10));
+  return `Tract ${code.endsWith("00") ? whole : `${whole}.${code.slice(4)}`}`;
+}
+
+// Zoning, lot size, transit and designated areas, when the build found them
+// (site_facts.py, designations.py).
 function siteFacts(p) {
   const rows = [];
   if (p.zone) rows.push(["Zoning", `${p.zone}${p.zoneName ? ` · ${p.zoneName}` : ""}`]);
@@ -1350,6 +1394,22 @@ function siteFacts(p) {
       ? ` (${p.transitRoutes.length === 1 ? "route" : "routes"} ${p.transitRoutes.join(", ")})` : "";
     rows.push(["Frequent transit", `${dist} to ${p.transitStop || "the nearest frequent stop"}${routes}`]);
   }
+  // Designated areas, from the map layers (designations.py). Like every
+  // field, a line shows only when it applies.
+  if (p.historicDistrict) {
+    rows.push(["Historic district", `${p.historicDistrict} Local Historic District. New construction and exterior changes here may need historic design review.`]);
+  }
+  if (p.mfteArea === "STIA") rows.push(["MFTE area", "Targeted Investment Area: eligible for an 8-, 12- or 20-year tax exemption"]);
+  if (p.mfteArea === "AHEA") rows.push(["MFTE area", "Affordable Housing Emphasis Area: eligible for a 12- or 20-year tax exemption"]);
+  if (p.oz2 === true) {
+    rows.push(["Opportunity Zone", new Date() < new Date("2027-01-01T00:00:00-08:00")
+      ? "Designated; takes effect Jan. 1, 2027" : "Yes, from Jan. 1, 2027"]);
+  }
+  if (p.qct === true) {
+    const year = layerMeta && layerMeta.qct && layerMeta.qct.year;
+    rows.push(["Qualified Census Tract", `Yes${year ? ` (HUD, ${year})` : " (HUD)"}`]);
+  }
+  if (/^\d{11}$/.test(p.tract || "")) rows.push(["Census tract", tractName(p.tract)]);
   return rows.map(([dt, dd]) => `<dt>${escapeHtml(dt)}</dt><dd>${escapeHtml(dd)}</dd>`).join("");
 }
 
@@ -1808,7 +1868,8 @@ function closeDetail(fromHistory = false) {
 // The address bar always describes the current view, so copying it shares it:
 //   ?p=<project id>  &q=<search>  &stage=applied,approved  &type=middle | duplex,townhomes
 //   &size=20-99,100  &filed=30,90  &since=30  &district=2  &hood=logan,riverside
-//   &transit=quarter  &zone=rmf,cc2  &density=50,100  &near=47.65750,-117.42330,0.5
+//   &transit=quarter  &zone=rmf,cc2  &density=50,100  &desig=historic,oz  &mfte=stia
+//   &near=47.65750,-117.42330,0.5
 //   &nearlabel=10 N Post St  &layer=rent-burden  &lines=historic,oz  &sort=homes  &view=list
 // Each filter lists the options that are ticked ("none" if none are).
 // Anything at its default is left out. Opening a project adds a history step
@@ -1817,7 +1878,7 @@ function closeDetail(fromHistory = false) {
 // Links shared before the filters became checklists still work: ?time=filed:90
 // and ?place=district:2 / ?place=hood:Logan are read and rewritten.
 
-const FILTER_ORDER = ["stage", "type", "size", "filed", "since", "district", "hood", "transit", "zone", "density"];
+const FILTER_ORDER = ["stage", "type", "size", "filed", "since", "district", "hood", "transit", "zone", "density", "desig", "mfte"];
 
 function urlFromState() {
   const params = new URLSearchParams();
