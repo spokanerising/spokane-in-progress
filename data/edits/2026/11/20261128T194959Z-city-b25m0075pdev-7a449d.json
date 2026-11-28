@@ -1,0 +1,26 @@
+{
+  "project": "city-b25m0075pdev",
+  "permits": [
+    "B25M0075PDEV"
+  ],
+  "at": "2026-11-28T19:49:59Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "description": "Demolition of existing single-family residence and construction of new, 14-unit apartment building.",
+    "units": 14,
+    "stories": 3,
+    "sqft": 10990,
+    "developer": "Justin Sandford",
+    "architect": "Indigo Diggs Architecture"
+  },
+  "was": {
+    "description": null,
+    "units": null,
+    "stories": null,
+    "sqft": null,
+    "developer": null,
+    "architect": null
+  },
+  "unset": [],
+  "note": ""
+}
