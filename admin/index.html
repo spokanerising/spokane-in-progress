@@ -101,7 +101,7 @@
   const day = (iso) => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d || 1); };
   const nice = (iso) => { const d = day(iso); return `${AP[d.getMonth()]} ${d.getDate()}`; };
   const monthName = (ym) => day(ym).toLocaleDateString("en-US", { month: "long", year: "numeric" });
-  const ago = (iso) => { const n = Math.round((Date.now() - day(iso)) / 864e5); return n <= 0 ? "today" : n === 1 ? "1 day ago" : `${n} days ago`; };
+  const ago = (iso) => { const t = new Date(); const n = Math.round((new Date(t.getFullYear(), t.getMonth(), t.getDate()) - day(iso)) / 864e5); return n <= 0 ? "today" : n === 1 ? "1 day ago" : `${n} days ago`; };
   const form = document.getElementById("rep-form");
   const fileIn = document.getElementById("rep-file"), dateIn = document.getElementById("rep-date");
   const monthIn = document.getElementById("rep-month"), send = document.getElementById("rep-send");
