@@ -202,21 +202,22 @@ with sync_playwright() as pw:
         pg.screenshot(path=f"{SHOTS}/layers-desig-filter.png")
         pg.keyboard.press("Escape")
 
-    # Project details: designated areas, only where they apply.
+    # Project details: designated areas as tags under The site (#88), only where they apply.
     hd = next((p for p in P if p.get("historicDistrict")), None)
     if hd:
         pg.goto(SITE + f"/?p={hd['id']}"); pg.wait_for_function(flt)
-        pg.wait_for_selector(".detail dt")
-        dts = [t.strip() for t in pg.locator(".detail dt").all_text_contents()]
-        check("Historic district" in dts and "MFTE area" in dts and "Census tract" in dts, dts)
-        text = pg.locator(".detail").inner_text()
-        check(f"{hd['historicDistrict']} Local Historic District" in text and "design review" in text, "historic line")
-        check(("Opportunity Zone" in dts) == bool(hd.get("oz2")) and ("Qualified Census Tract" in dts) == bool(hd.get("qct")), "OZ/QCT lines only when true")
-    plain = next((p for p in P if p.get("tract") and not p.get("historicDistrict") and not p.get("oz2") and not p.get("qct")), None)
+        pg.wait_for_selector(".detail .ptags")
+        tags = pg.locator("#site .ptags").inner_text()
+        check("Historic district" in tags and hd["historicDistrict"] in tags, tags)
+        check(("MFTE" in tags) == bool(hd.get("mfteArea")), "MFTE tag when in an MFTE area")
+        check(("Opportunity Zone" in tags) == bool(hd.get("oz2")) and ("Qualified Census Tract" in tags) == bool(hd.get("qct")), "OZ/QCT tags only when true")
+        check(pg.locator("#site .ptags .gloss").count() >= 1, "tags open the glossary")
+        check(pg.locator("#neighborhood dt", has_text="Census tract").count() == 1, "Census tract under The neighborhood")
+    plain = next((p for p in P if p.get("tract") and not p.get("historicDistrict") and not p.get("oz2") and not p.get("qct")
+                  and not p.get("mfteArea") and not p.get("wui") and (p.get("fireHazard") or 0) < 2), None)
     if plain:
         pg.goto(SITE + f"/?p={plain['id']}"); pg.wait_for_function(flt); pg.wait_for_selector(".detail dt")
-        dts = [t.strip() for t in pg.locator(".detail dt").all_text_contents()]
-        check("Historic district" not in dts and "Opportunity Zone" not in dts and "Qualified Census Tract" not in dts, f"empty designations don't render {dts}")
+        check(pg.locator(".detail .ptags").count() == 0, "no tags when no designation applies")
     check(pg.evaluate("tractName('53063002502')") == "Tract 25.02" and pg.evaluate("tractName('53063003500')") == "Tract 35", "tract names")
 
     # Stats: the two charts from the layer files, with their downloads.

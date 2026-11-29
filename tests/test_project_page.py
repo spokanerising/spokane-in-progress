@@ -1,7 +1,8 @@
-"""The project page (polish round, phase E): kicker and standfirst, specs in
-sections that only appear when they have something, the permits table, the
-satellite view when there's no image, PDF thumbnails (pdf_thumbs.py), the
-foot, links to a section, printing and phones."""
+"""The project page (polish round, phase E; reorganized in #88): kicker,
+standfirst and key numbers, specs in sections that only appear when they have
+something, designation tags and source lines, the permits table, the picture
+box (image and satellite, as tabs when both), PDF thumbnails (pdf_thumbs.py),
+the foot, links to a section, printing and phones."""
 import io, json, os, shutil, sys, tempfile
 from datetime import datetime, timedelta, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -109,12 +110,28 @@ with sync_playwright() as pw:
 
     # Sections, in order, each with a heading and an anchor.
     ids = pg.eval_on_selector_all("#detail-body .psec", "els => els.map(e => e.id)")
-    order = ["building", "site", "people", "progress"]
+    order = ["building", "people", "progress", "site", "neighborhood"]
     check(ids == [i for i in order if i in ids] and "building" in ids and "progress" in ids, ids)
     heads = pg.eval_on_selector_all("#detail-body .psec__hed", "els => els.map(e => e.textContent)")
     check(len(heads) == len(ids), heads)
     check(pg.locator("#site dt", has_text="Zoning").count() == 1, "zoning under The site")
     check(pg.locator("#building dt", has_text="Building type").count() == 1, "building type under The building")
+    if any(f["label"] == "Estimated cost" for f in big["fields"]):
+        check(pg.locator("#building dt", has_text="Estimated cost").count() == 1, "estimated cost under The building")
+    check(pg.locator("#people dt", has_text="Estimated cost").count() == 0, "not under Who's behind it")
+    if big.get("councilDistrict"):
+        check(pg.locator("#neighborhood dt", has_text="Council district").count() == 1, "district under The neighborhood")
+    check("Sources:" in pg.locator("#site .psec__src").inner_text(), "a source line under The site")
+
+    # Key numbers: big bold numbers that match the data, only with two or more.
+    stats = pg.eval_on_selector_all(".pstat", "els => els.map(e => [e.querySelector('dt').textContent, e.querySelector('b').textContent])")
+    if len(stats) >= 2:
+        labels = dict(stats)
+        if big.get("units"):
+            check(labels.get("homes", labels.get("home")) == f"{big['units']:,}", stats)
+        check(pg.eval_on_selector(".pstat dd", "e => getComputedStyle(e).fontWeight") == "700", "bold numbers")
+    else:
+        check(pg.locator(".pstats").count() == 0, "no strip for one number")
     check(pg.locator("#detail-body dt", has_text="Source").count() == 0, "source moved to the foot")
     check(pg.locator("#detail-body dt", has_text="Permit application").count() == 0, "permit link moved into the table")
 
@@ -144,7 +161,8 @@ with sync_playwright() as pw:
     # Satellite view (no image): a map in the picture slot, centered on the pin.
     pg.wait_for_selector("#site-map canvas")
     check(tiles, "satellite tiles requested")
-    cap = pg.locator(".sitemap figcaption").inner_text()
+    check(pg.locator(".pview [role=tab]").count() == 0, "no tabs with only one view")
+    cap = pg.locator(".pview figcaption").inner_text()
     check("Satellite view" in cap and "Esri" in cap, cap)
     pin = pg.locator(".sitemap__pin").bounding_box(); box = pg.locator("#site-map").bounding_box()
     check(abs((pin["x"] + pin["width"] / 2) - (box["x"] + box["width"] / 2)) < 3 and abs((pin["y"] + pin["height"] / 2) - (box["y"] + box["height"] / 2)) < 3, f"pin centered {pin} {box}")
@@ -167,11 +185,25 @@ with sync_playwright() as pw:
     pg.wait_for_selector(".psec")
     check(pg.locator("#people").count() == 0, "no 'Who's behind it' without developer, architect or cost")
 
-    # A project with its own image: the image, no satellite view.
+    # A project with its own image: Image and Satellite tabs, the image first,
+    # and the satellite map drawn only when its tab is open.
     pg.goto(f"{SITE}/?p={pic['id']}")
     pg.wait_for_selector(".pfig img")
-    check(pg.locator("#site-map").count() == 0, "image instead of the satellite view")
+    tabs = pg.eval_on_selector_all(".pview [role=tab]", "els => els.map(e => [e.textContent, e.getAttribute('aria-selected')])")
+    check(tabs == [["Image", "true"], ["Satellite", "false"]], tabs)
+    check(pg.locator("#site-map").count() == 0 and pg.evaluate("siteView") is None, "satellite not drawn until asked for")
     check("Image: Test" in pg.locator(".pfig figcaption").inner_text(), "image credit")
+    frame = pg.locator(".pview__frame").bounding_box()
+    pg.locator("[role=tab][data-view=satellite]").click()
+    pg.wait_for_selector("#site-map canvas")
+    check("Esri" in pg.locator(".pview figcaption").inner_text() and pg.locator(".pview img").count() == 0, "satellite shown, caption follows")
+    check(pg.get_attribute("[role=tab][data-view=satellite]", "aria-selected") == "true", "tab marked")
+    check(abs(pg.locator(".pview__frame").bounding_box()["height"] - frame["height"]) < 1, "same height in every view: nothing jumps")
+    pg.focus("[role=tab][data-view=satellite]"); pg.keyboard.press("ArrowLeft")
+    check(pg.locator(".pview img").count() == 1 and pg.evaluate("siteView") is None, "arrow keys switch back; satellite map removed")
+    check(pg.evaluate("document.activeElement.dataset.view") == "image", "focus moves with the arrow key")
+    after = pg.evaluate("[...document.querySelectorAll('#detail-body > *')].map(e => e.className)")
+    check(after.index("placelinks") == after.index("pfig pview") + 1, f"place links right under the picture {after[:8]}")
 
     # A PDF with a thumbnail.
     pg.goto(f"{SITE}/?p={docp['id']}")

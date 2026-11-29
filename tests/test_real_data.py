@@ -80,7 +80,7 @@ with sync_playwright() as pw:
     if with_facts:
         pg.goto(f"{SITE}/?p={with_facts['id']}")
         pg.wait_for_selector("#site .specs")
-        quiet = pg.locator("#site .specs").inner_text()
+        quiet = pg.locator("#site .specs").inner_text() + pg.locator("#neighborhood .specs").inner_text()
         check("ZONING" in quiet.upper() and "FREQUENT TRANSIT" in quiet.upper(), "project page shows zoning and transit")
     # Today's data on every page type (#79): one project of each stage,
     # Stats with its charts, About and the Glossary. No script errors.
