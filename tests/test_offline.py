@@ -80,6 +80,13 @@ with sync_playwright() as pw:
     json.dump(data, open(os.path.join(site, "projects.json"), "w"))
     pg.reload(); pg.wait_for_function(ready)
     check(pg.evaluate("state.projects.some(p => p.name === 'Freshly Renamed Apartments')"), "network first: today's data, not the kept copy")
+    # A deploy with new code reaches an installed app on its next open (#79).
+    app_js = os.path.join(site, "app.js")
+    original = open(app_js, encoding="utf-8").read()
+    open(app_js, "w", encoding="utf-8").write(original + "\nwindow.__SIP_DEPLOY = 2;\n")
+    pg.reload(); pg.wait_for_function(ready)
+    check(pg.evaluate("window.__SIP_DEPLOY") == 2, "a new app.js is used at once, not the kept copy")
+    open(app_js, "w", encoding="utf-8").write(original)
 
     # ---- offline -------------------------------------------------------------------
     ctx.set_offline(True)

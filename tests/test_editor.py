@@ -101,6 +101,8 @@ def fake_api(route):
         posts.append(json.loads(route.request.post_data))
         if body is None:
             body = {"ok": True, "at": "2026-11-27T18:00:00Z", "path": "data/edits/x.json"}
+        if body == "HTML":   # Cloudflare's own error page, not the function's JSON
+            return route.fulfill(status=status, content_type="text/html", body="<h1>Error 1101</h1>")
     route.fulfill(status=status, content_type="application/json", body=json.dumps(body))
 
 with sync_playwright() as pw:
@@ -189,6 +191,11 @@ with sync_playwright() as pw:
     pg.click("[data-save]")
     pg.wait_for_function("document.querySelector('.editor__msg').textContent.includes('GITHUB_TOKEN')")
     check(pg.locator(".editor__msg").inner_text() == "The editor isn't set up yet: GITHUB_TOKEN is missing.", "error text shown once-escaped")
+    # A server crash isn't a sign-in that ran out (#79).
+    api["edit"] = (500, "HTML")
+    pg.click("[data-save]")
+    pg.wait_for_function("document.querySelector('.editor__msg').textContent.includes('server had a problem')")
+    check(pg.locator(".editor__msg a[href='/admin/']").count() == 0, "a server crash doesn't send you to sign in")
     api["edit"] = (401, {"error": "Not signed in."})
     pg.click("[data-save]")
     pg.wait_for_selector(".editor__msg a[href='/admin/']")

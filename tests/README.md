@@ -13,6 +13,10 @@ python3 tests/run.py filters      # files whose name contains "filters"
 TEST_WORKERS=1 python3 tests/run.py   # one at a time
 ```
 
+**The data the tests use (#79).** Every test runs on a frozen copy of the data, `tests/fixtures/projects.json`, so a test fails only when code breaks, never because the city's data changed overnight. The exception is `test_real_data.py`, which checks today's `projects.json`. It runs with `python3 tests/run.py --live`, which the Tests workflow runs after each data refresh. When a change adds a field to `projects.json` that the site uses, refresh the copy in the same pull request: run `python3 build.py --offline`, then `cp projects.json tests/fixtures/` and `git checkout projects.json`.
+
+To check for flaky tests: **Actions → Tests → Run workflow**, with "How many full runs" set to 10.
+
 | File | Checks |
 | --- | --- |
 | `test_filters.py` | Every filter, live counts, pills, Near, map view, old links, phones. Uses made-up zoning/transit/density so every filter shows. |
@@ -31,6 +35,7 @@ TEST_WORKERS=1 python3 tests/run.py   # one at a time
 | `test_polish.py` | Whole-site polish (issue #70) at 9 sizes: no iOS zoom on any field on touch screens, no sideways page scroll, touch targets of 24px or more, the phone layout on a sideways Pro Max, the chip row's edge fade, Close's focus ring (keyboard only), the key card at 1000px, even chip rows. |
 | `test_plats.py` | `plats.py` (issue #72): which plats count as 2+ unit housing (never single-family subdivisions, lot splits or cottage clusters on their own), preliminary/final pairing, live windows, permits grouping by plat, the Plat line and units without overwriting hand values, plat-only projects, the cache when the city is down. |
 | `test_incentives.py` | `incentives.py` and `agendas.py` (issue #72): MFTE contracts and affordable-housing awards matched by address, nearness or name; units filled only when blank; new pre-application projects only when nothing covers them (no building permit nearby, not expired); locator answers cached; the agenda reader on the city's own wording; the hand-kept CSVs in `data/`. |
+| `test_degraded.py` | The basemap server down, and no WebGL: the list, search, the stage counts and a project link still work, with no script errors. |
 | `test_build_offline.py` | The whole build, offline (`build.py --offline`, no outside requests): it finishes, keeps about as many projects, and passes its publish check; a crashing side step carries the last build's values; the publish check holds back a big drop or broken data; `net.py` retries a busy server and skips one that's down (#79). |
 | `test_build_resilience.py` | The build when a city service is down: monthly-report places remembered, last known location kept, projects leaving the map noted. |
 | `test_report_status.py` | `report_status.py`: weekly and monthly reports in, due and missing; the reminder issues it opens, closes and leaves closed (GitHub faked). |

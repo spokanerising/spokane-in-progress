@@ -1,6 +1,7 @@
 """Runs every test file in this folder, several at a time, and reports each.
   python3 tests/run.py            all of them
   python3 tests/run.py filters    just the ones whose name contains "filters"
+  python3 tests/run.py --live     the checks of today's data (test_real_data.py)
   TEST_WORKERS=1 python3 tests/run.py   one at a time
 
 Each file works in its own temporary copy of the site, so they can run side
@@ -11,12 +12,22 @@ import glob, os, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 here = os.path.dirname(os.path.abspath(__file__))
-pick = sys.argv[1] if len(sys.argv) > 1 else ""
+# Tests of today's data (#79). The rest run on the frozen copy in fixtures/,
+# so they fail only when code breaks. "--live" runs just these, on today's
+# projects.json (the Tests workflow does, after each refresh).
+LIVE = ["test_real_data.py"]
+args = sys.argv[1:]
+live = "--live" in args
+args = [a for a in args if a != "--live"]
+pick = args[0] if args else ""
+if live:
+    os.environ["SIP_LIVE_DATA"] = "1"
 workers = int(os.environ.get("TEST_WORKERS") or min(4, os.cpu_count() or 1))
 SLOW_FIRST = ["test_accessibility.py", "test_filters.py", "test_map_image.py", "test_info_pages.py",
               "test_editor.py", "test_share_download.py", "test_map_tools.py", "test_chart_images.py"]
 
-paths = [p for p in sorted(glob.glob(os.path.join(here, "test_*.py"))) if pick in os.path.basename(p)]
+paths = [p for p in sorted(glob.glob(os.path.join(here, "test_*.py"))) if pick in os.path.basename(p)
+         and (live == (os.path.basename(p) in LIVE) or pick)]
 paths.sort(key=lambda p: SLOW_FIRST.index(os.path.basename(p)) if os.path.basename(p) in SLOW_FIRST else len(SLOW_FIRST))
 
 

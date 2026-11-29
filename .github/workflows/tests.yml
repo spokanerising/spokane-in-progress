@@ -26,6 +26,12 @@ on:
     workflows: ["Refresh project data"]
     types: [completed]
   workflow_dispatch:
+    inputs:
+      repeat:
+        description: "How many full runs side by side (10 checks for flaky tests)"
+        type: choice
+        options: ["1", "10"]
+        default: "1"
 
 # Code pushes and data refreshes wait in separate lines, so a refresh's test
 # run never cancels the test run for a code change, or the reverse (#79).
@@ -59,8 +65,13 @@ jobs:
       - run: bash tools/lint.sh
 
   test:
+    name: test
     # After a refresh, only if it worked: a failed refresh changed nothing.
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    strategy:
+      fail-fast: false
+      matrix:
+        run: ${{ fromJSON(inputs.repeat == '10' && '[1,2,3,4,5,6,7,8,9,10]' || '[1]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -84,8 +95,10 @@ jobs:
           python -m playwright install --with-deps chromium
           sudo apt-get install -y --no-install-recommends poppler-utils   # pdf_thumbs.py
 
+      # Code: every test, on the frozen data in tests/fixtures/. After a
+      # refresh: the checks of today's data (#79).
       - name: Run the tests
-        run: python3 tests/run.py
+        run: python3 tests/run.py ${{ github.event_name == 'workflow_run' && '--live' || '' }}
 
       # After a refresh on main: one plain-language issue if the new data
       # broke something, closed by the next good run (tools/refresh_alert.py).
@@ -105,6 +118,6 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: screenshots
+          name: screenshots-${{ matrix.run }}
           path: tests/.shots/
           if-no-files-found: ignore

@@ -4,7 +4,7 @@ the map; pages for things no longer tracked; the sitemap; the site card;
 and share links that use these pages."""
 import html.parser, json, os, shutil, sys, tempfile, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import make_site, wire, SITE, REPO
+from harness import make_site, wire, SITE, REPO, load_data
 sys.path.insert(0, REPO)
 import pages
 from playwright.sync_api import sync_playwright
@@ -36,7 +36,7 @@ class Tags(html.parser.HTMLParser):
 def tags(path):
     t = Tags(); t.feed(open(path, encoding="utf-8").read()); return t
 
-data = json.load(open(os.path.join(REPO, "projects.json")))
+data = load_data()   # the frozen test data (#79)
 P = data["projects"]
 ORIGIN = "https://projects.spokanerising.com"
 

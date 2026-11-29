@@ -38,6 +38,8 @@ globalThis.fetch = async (url, init = {}) => {
   if (url.startsWith("https://api.github.com/")) {
     github.push({ url, init, body: JSON.parse(init.body) });
     if (env.FAIL_GITHUB) return new Response("nope", { status: 403 });
+    if (env.DOWN_GITHUB) throw new TypeError("fetch failed");
+    if (!init.signal) throw new Error("GitHub asked without a timeout");
     if (env.EXISTS) return new Response('{"message":"sha wasn\'t supplied"}', { status: 422 });
     return new Response(JSON.stringify({ commit: { sha: "abc" } }), { status: 201 });
   }
@@ -114,6 +116,12 @@ env.FAIL_GITHUB = 1;
 r = await call(edit.onRequestPost, { tok: token({}), method: "POST", body: good });
 check(r.status === 502 && /GitHub/.test(r.body.error), "GitHub failure reported");
 delete env.FAIL_GITHUB;
+// GitHub not answering: a clear message in JSON, not Cloudflare's error page,
+// which the editor would take for a sign-in that ran out (#79).
+env.DOWN_GITHUB = 1;
+r = await call(edit.onRequestPost, { tok: token({}), method: "POST", body: good });
+check(r.status === 502 && /server had a problem/.test(r.body.error) && /fetch failed/.test(r.body.error), "GitHub down " + JSON.stringify(r));
+delete env.DOWN_GITHUB;
 r = await call(edit.onRequestPost, { tok: token({}), method: "POST", body: good, e: { ...env, GITHUB_TOKEN: "" } });
 check(r.status === 503, "no token says so");
 // ---- uploads (phase 2) ----

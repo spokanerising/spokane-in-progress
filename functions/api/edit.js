@@ -124,6 +124,7 @@ export async function onRequestPost({ request, env, data }) {
   const repo = env.GITHUB_REPO || "spokanerising/spokane-in-progress";
   const res = await fetch(`https://api.github.com/repos/${repo}/contents/${path}`, {
     method: "PUT",
+    signal: AbortSignal.timeout(20000),   // don't hang the editor if GitHub doesn't answer (#79)
     headers: {
       authorization: `Bearer ${env.GITHUB_TOKEN}`,
       accept: "application/vnd.github+json",
