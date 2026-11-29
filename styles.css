@@ -2320,8 +2320,9 @@ body[data-mapkeys="on"] .keyhint { display: block; }
 /* Designated areas as tags (#88). */
 .ptags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
 .ptags li {
-  padding: 3px 8px;
+  padding: 3px 8px 3px 7px;
   border: 1px solid var(--rule);
+  border-left: 4px solid var(--tag, var(--rule));
   border-radius: var(--ctl-radius);
   background: var(--paper-2);
   font-size: var(--fs-sm);

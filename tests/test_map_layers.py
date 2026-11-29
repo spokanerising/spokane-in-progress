@@ -210,6 +210,10 @@ with sync_playwright() as pw:
         tags = pg.locator("#site .ptags").inner_text()
         check("Historic district" in tags and hd["historicDistrict"] in tags, tags)
         check(("MFTE" in tags) == bool(hd.get("mfteArea")), "MFTE tag when in an MFTE area")
+        if hd.get("mfteArea"):
+            check("MFTE-eligible area" in tags and "could qualify" in tags, "MFTE tag says eligible, not received")
+            bar = pg.eval_on_selector("#site .ptags li:has(.gloss[data-gloss=mfte])", "e => getComputedStyle(e).borderLeftColor")
+            check(bar == "rgb(35, 85, 140)", f"MFTE tag in the map layer's blue {bar}")
         check(("Opportunity Zone" in tags) == bool(hd.get("oz2")) and ("Qualified Census Tract" in tags) == bool(hd.get("qct")), "OZ/QCT tags only when true")
         check(pg.locator("#site .ptags .gloss").count() >= 1, "tags open the glossary")
         check(pg.locator("#neighborhood dt", has_text="Census tract").count() == 1, "Census tract under The neighborhood")
