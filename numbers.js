@@ -18,7 +18,7 @@
     ".article__dek", ".stat", ".bars__value", ".bars__n", ".cols__n", ".table td", ".share__value",
     ".chart__title", ".section__lede", ".deflist dd",
   ].join(", ");
-  const SPEC_LABELS = /^(housing units|homes|floor area|stories|parking stalls|estimated cost|lot size|homes per acre|frequent transit|units|land value|last sale)$/i;
+  const SPEC_LABELS = /^(housing units|homes|floor area|stories|parking stalls|estimated cost|lot size|homes per acre|frequent transit|units|land value|last sale|10-minute walk)$/i;
   const SKIP = "b, strong, .num, script, style, textarea, input, select, option, code, pre, a.card__name, [contenteditable], .no-num";
 
   const MONTH = "(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\\.?";
