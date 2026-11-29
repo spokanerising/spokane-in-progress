@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-29T07:23:55.919251+00:00",
+  "builtAt": "2026-11-29T07:51:19.225887+00:00",
   "sourceDates": {
     "monthlyTables": "2026-05-31",
     "zoning": "2026-11-27",
@@ -118,11 +118,14 @@
       "landValueYear": 2027,
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 2,
         "park": 0,
         "library": 0,
-        "food": 13
+        "food": 13,
+        "nearestGrocery": {
+          "name": "Main Market Coop",
+          "miles": 0.8
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -285,11 +288,14 @@
       "landValueYear": 2027,
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 3,
         "park": 0,
         "library": 0,
-        "food": 13
+        "food": 13,
+        "nearestGrocery": {
+          "name": "Yoke's Fresh Market",
+          "miles": 0.8
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -465,7 +471,6 @@
       },
       "walk": {
         "grocery": 1,
-        "pharmacy": 0,
         "school": 1,
         "park": 2,
         "library": 0,
@@ -607,11 +612,14 @@
       },
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 0,
         "park": 2,
         "library": 0,
-        "food": 0
+        "food": 0,
+        "nearestGrocery": {
+          "name": "Rosauers",
+          "miles": 1.0
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -748,7 +756,6 @@
       },
       "walk": {
         "grocery": 2,
-        "pharmacy": 0,
         "school": 1,
         "park": 3,
         "library": 0,
@@ -885,7 +892,6 @@
       },
       "walk": {
         "grocery": 1,
-        "pharmacy": 1,
         "school": 2,
         "park": 9,
         "library": 1,
@@ -1073,7 +1079,6 @@
       },
       "walk": {
         "grocery": 3,
-        "pharmacy": 0,
         "school": 0,
         "park": 2,
         "library": 0,
@@ -1233,7 +1238,6 @@
       "landValueYear": 2027,
       "walk": {
         "grocery": 3,
-        "pharmacy": 1,
         "school": 2,
         "park": 3,
         "library": 0,
@@ -1397,11 +1401,14 @@
       },
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 0,
         "park": 0,
         "library": 0,
-        "food": 0
+        "food": 0,
+        "nearestGrocery": {
+          "name": "Safeway",
+          "miles": 0.9
+        }
       },
       "historicDistrict": "",
       "mfteArea": "AHEA",
@@ -1580,7 +1587,6 @@
       },
       "walk": {
         "grocery": 2,
-        "pharmacy": 0,
         "school": 0,
         "park": 3,
         "library": 1,
@@ -1730,11 +1736,14 @@
       "landValueYear": 2027,
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 0,
         "park": 1,
         "library": 0,
-        "food": 0
+        "food": 0,
+        "nearestGrocery": {
+          "name": "Rosauers",
+          "miles": 1.3
+        }
       },
       "historicDistrict": "",
       "mfteArea": "AHEA",
@@ -1865,11 +1874,14 @@
       },
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 0,
         "park": 2,
         "library": 0,
-        "food": 0
+        "food": 0,
+        "nearestGrocery": {
+          "name": "Yoke's",
+          "miles": 0.6
+        }
       },
       "historicDistrict": "",
       "mfteArea": "AHEA",
@@ -1998,7 +2010,6 @@
       "landValueYear": 2027,
       "walk": {
         "grocery": 1,
-        "pharmacy": 1,
         "school": 2,
         "park": 3,
         "library": 0,
@@ -2140,11 +2151,14 @@
       },
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 1,
         "park": 3,
         "library": 0,
-        "food": 5
+        "food": 5,
+        "nearestGrocery": {
+          "name": "Bargain Giant",
+          "miles": 0.6
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -2303,11 +2317,14 @@
       "landValueYear": 2027,
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 1,
         "park": 3,
         "library": 0,
-        "food": 3
+        "food": 3,
+        "nearestGrocery": {
+          "name": "Main Market Coop",
+          "miles": 0.9
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -2443,11 +2460,14 @@
       },
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 4,
         "park": 1,
         "library": 0,
-        "food": 1
+        "food": 1,
+        "nearestGrocery": {
+          "name": "Safeway",
+          "miles": 0.7
+        }
       },
       "historicDistrict": "",
       "mfteArea": "AHEA",
@@ -2587,11 +2607,14 @@
       "landValueYear": 2027,
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 2,
         "park": 2,
         "library": 0,
-        "food": 1
+        "food": 1,
+        "nearestGrocery": {
+          "name": "Fred Meyer",
+          "miles": 0.7
+        }
       },
       "historicDistrict": "",
       "mfteArea": "AHEA",
@@ -2782,11 +2805,14 @@
       "landValueYear": 2027,
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 1,
         "park": 2,
         "library": 1,
-        "food": 2
+        "food": 2,
+        "nearestGrocery": {
+          "name": "Best Asian Market",
+          "miles": 0.5
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -2916,11 +2942,14 @@
       },
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 0,
         "park": 1,
         "library": 0,
-        "food": 0
+        "food": 0,
+        "nearestGrocery": {
+          "name": "Green's Fresh Market",
+          "miles": 0.8
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -3039,11 +3068,14 @@
       },
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 0,
         "park": 0,
         "library": 0,
-        "food": 0
+        "food": 0,
+        "nearestGrocery": {
+          "name": "Safeway",
+          "miles": 0.9
+        }
       },
       "historicDistrict": "",
       "mfteArea": "AHEA",
@@ -3161,7 +3193,6 @@
       "landValueYear": 2027,
       "walk": {
         "grocery": 1,
-        "pharmacy": 0,
         "school": 0,
         "park": 2,
         "library": 0,
@@ -3297,7 +3328,6 @@
       "landValueYear": 2027,
       "walk": {
         "grocery": 2,
-        "pharmacy": 0,
         "school": 4,
         "park": 2,
         "library": 1,
@@ -3439,7 +3469,6 @@
       },
       "walk": {
         "grocery": 1,
-        "pharmacy": 0,
         "school": 0,
         "park": 2,
         "library": 0,
@@ -3570,11 +3599,14 @@
       },
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 1,
         "park": 0,
         "library": 0,
-        "food": 0
+        "food": 0,
+        "nearestGrocery": {
+          "name": "Yoke's Fresh Market",
+          "miles": 0.8
+        }
       },
       "historicDistrict": "",
       "mfteArea": "AHEA",
@@ -3707,7 +3739,6 @@
       ],
       "walk": {
         "grocery": 2,
-        "pharmacy": 0,
         "school": 3,
         "park": 0,
         "library": 1,
@@ -3858,7 +3889,6 @@
       },
       "walk": {
         "grocery": 3,
-        "pharmacy": 0,
         "school": 2,
         "park": 1,
         "library": 0,
@@ -4016,7 +4046,6 @@
       },
       "walk": {
         "grocery": 2,
-        "pharmacy": 0,
         "school": 1,
         "park": 3,
         "library": 0,
@@ -4192,11 +4221,14 @@
       },
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 0,
         "park": 0,
         "library": 1,
-        "food": 4
+        "food": 4,
+        "nearestGrocery": {
+          "name": "Oriental Market",
+          "miles": 0.6
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -4370,11 +4402,14 @@
       ],
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 1,
         "park": 2,
         "library": 1,
-        "food": 0
+        "food": 0,
+        "nearestGrocery": {
+          "name": "Safeway",
+          "miles": 0.8
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -4510,7 +4545,6 @@
       "landValueYear": 2027,
       "walk": {
         "grocery": 2,
-        "pharmacy": 0,
         "school": 0,
         "park": 2,
         "library": 1,
@@ -4688,7 +4722,6 @@
       },
       "walk": {
         "grocery": 3,
-        "pharmacy": 0,
         "school": 0,
         "park": 4,
         "library": 0,
@@ -4869,7 +4902,6 @@
       },
       "walk": {
         "grocery": 1,
-        "pharmacy": 0,
         "school": 0,
         "park": 3,
         "library": 1,
@@ -5027,7 +5059,6 @@
       },
       "walk": {
         "grocery": 2,
-        "pharmacy": 1,
         "school": 0,
         "park": 2,
         "library": 0,
@@ -5186,7 +5217,6 @@
       ],
       "walk": {
         "grocery": 1,
-        "pharmacy": 0,
         "school": 1,
         "park": 1,
         "library": 0,
@@ -5352,7 +5382,6 @@
       "landValueYear": 2027,
       "walk": {
         "grocery": 1,
-        "pharmacy": 0,
         "school": 2,
         "park": 11,
         "library": 1,
@@ -5532,11 +5561,14 @@
       ],
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 1,
         "park": 3,
         "library": 0,
-        "food": 4
+        "food": 4,
+        "nearestGrocery": {
+          "name": "Main Market Coop",
+          "miles": 1.0
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -5690,11 +5722,14 @@
       },
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 1,
         "park": 5,
         "library": 0,
-        "food": 11
+        "food": 11,
+        "nearestGrocery": {
+          "name": "My Fresh Basket",
+          "miles": 0.5
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -5841,11 +5876,14 @@
       ],
       "walk": {
         "grocery": 0,
-        "pharmacy": 1,
         "school": 2,
         "park": 11,
         "library": 1,
-        "food": 56
+        "food": 56,
+        "nearestGrocery": {
+          "name": "My Fresh Basket",
+          "miles": 0.5
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -5983,7 +6021,6 @@
       },
       "walk": {
         "grocery": 1,
-        "pharmacy": 2,
         "school": 3,
         "park": 1,
         "library": 0,
@@ -6163,11 +6200,14 @@
       },
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 2,
         "park": 2,
         "library": 0,
-        "food": 10
+        "food": 10,
+        "nearestGrocery": {
+          "name": "Safeway",
+          "miles": 0.6
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -6325,11 +6365,14 @@
       },
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 2,
         "park": 2,
         "library": 0,
-        "food": 10
+        "food": 10,
+        "nearestGrocery": {
+          "name": "Safeway",
+          "miles": 0.6
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -6501,11 +6544,14 @@
       },
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 2,
         "park": 2,
         "library": 0,
-        "food": 9
+        "food": 9,
+        "nearestGrocery": {
+          "name": "Safeway",
+          "miles": 0.6
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -6660,11 +6706,14 @@
       },
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 0,
         "park": 2,
         "library": 0,
-        "food": 0
+        "food": 0,
+        "nearestGrocery": {
+          "name": "Rosauers",
+          "miles": 1.4
+        }
       },
       "historicDistrict": "",
       "mfteArea": "AHEA",
@@ -6811,7 +6860,6 @@
       },
       "walk": {
         "grocery": 1,
-        "pharmacy": 0,
         "school": 1,
         "park": 1,
         "library": 0,
@@ -6957,7 +7005,6 @@
       "landValueYear": 2027,
       "walk": {
         "grocery": 1,
-        "pharmacy": 0,
         "school": 1,
         "park": 10,
         "library": 1,
@@ -7124,7 +7171,6 @@
       },
       "walk": {
         "grocery": 2,
-        "pharmacy": 0,
         "school": 1,
         "park": 1,
         "library": 0,
@@ -7318,11 +7364,14 @@
       ],
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 0,
         "park": 4,
         "library": 1,
-        "food": 8
+        "food": 8,
+        "nearestGrocery": {
+          "name": "Rosauers",
+          "miles": 0.5
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -7468,11 +7517,14 @@
       ],
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 0,
         "park": 2,
         "library": 0,
-        "food": 0
+        "food": 0,
+        "nearestGrocery": {
+          "name": "Rosauers",
+          "miles": 1.9
+        }
       },
       "historicDistrict": "",
       "mfteArea": "AHEA",
@@ -7586,11 +7638,14 @@
       ],
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 1,
         "park": 2,
         "library": 1,
-        "food": 2
+        "food": 2,
+        "nearestGrocery": {
+          "name": "Best Asian Market",
+          "miles": 0.8
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -7700,11 +7755,14 @@
       ],
       "walk": {
         "grocery": 0,
-        "pharmacy": 1,
         "school": 2,
         "park": 3,
         "library": 0,
-        "food": 10
+        "food": 10,
+        "nearestGrocery": {
+          "name": "Huckleberry's Natural Market",
+          "miles": 0.5
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -7818,7 +7876,6 @@
       ],
       "walk": {
         "grocery": 1,
-        "pharmacy": 0,
         "school": 1,
         "park": 3,
         "library": 0,
@@ -7951,7 +8008,6 @@
       ],
       "walk": {
         "grocery": 1,
-        "pharmacy": 1,
         "school": 1,
         "park": 3,
         "library": 0,
@@ -8081,11 +8137,14 @@
       "landValueYear": 2027,
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 0,
         "park": 1,
         "library": 0,
-        "food": 0
+        "food": 0,
+        "nearestGrocery": {
+          "name": "Safeway",
+          "miles": 1.2
+        }
       },
       "historicDistrict": "",
       "mfteArea": "AHEA",
@@ -8215,7 +8274,6 @@
       ],
       "walk": {
         "grocery": 1,
-        "pharmacy": 0,
         "school": 0,
         "park": 1,
         "library": 1,
@@ -8378,11 +8436,14 @@
       "landValueYear": 2027,
       "walk": {
         "grocery": 0,
-        "pharmacy": 1,
         "school": 2,
         "park": 0,
         "library": 0,
-        "food": 16
+        "food": 16,
+        "nearestGrocery": {
+          "name": "My Fresh Basket",
+          "miles": 0.7
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -8551,7 +8612,6 @@
       },
       "walk": {
         "grocery": 1,
-        "pharmacy": 0,
         "school": 1,
         "park": 4,
         "library": 1,
@@ -8733,11 +8793,14 @@
       "landValueYear": 2027,
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 1,
         "park": 2,
         "library": 1,
-        "food": 2
+        "food": 2,
+        "nearestGrocery": {
+          "name": "Best Asian Market",
+          "miles": 0.7
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -8862,11 +8925,14 @@
       ],
       "walk": {
         "grocery": 0,
-        "pharmacy": 1,
         "school": 4,
         "park": 0,
         "library": 0,
-        "food": 15
+        "food": 15,
+        "nearestGrocery": {
+          "name": "Safeway",
+          "miles": 0.6
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -9021,11 +9087,14 @@
       },
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 0,
         "park": 4,
         "library": 0,
-        "food": 0
+        "food": 0,
+        "nearestGrocery": {
+          "name": "Safeway",
+          "miles": 0.7
+        }
       },
       "historicDistrict": "",
       "mfteArea": "AHEA",
@@ -9217,11 +9286,14 @@
       ],
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 1,
         "park": 2,
         "library": 1,
-        "food": 2
+        "food": 2,
+        "nearestGrocery": {
+          "name": "Best Asian Market",
+          "miles": 0.5
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -9360,7 +9432,6 @@
       ],
       "walk": {
         "grocery": 2,
-        "pharmacy": 0,
         "school": 1,
         "park": 9,
         "library": 1,
@@ -9541,7 +9612,6 @@
       ],
       "walk": {
         "grocery": 2,
-        "pharmacy": 1,
         "school": 2,
         "park": 2,
         "library": 0,
@@ -9741,7 +9811,6 @@
       },
       "walk": {
         "grocery": 1,
-        "pharmacy": 1,
         "school": 3,
         "park": 4,
         "library": 1,
@@ -9934,11 +10003,14 @@
       ],
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 1,
         "park": 3,
         "library": 1,
-        "food": 2
+        "food": 2,
+        "nearestGrocery": {
+          "name": "Safeway",
+          "miles": 0.8
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -10071,7 +10143,6 @@
       },
       "walk": {
         "grocery": 1,
-        "pharmacy": 0,
         "school": 1,
         "park": 4,
         "library": 0,
@@ -10211,7 +10282,6 @@
       },
       "walk": {
         "grocery": 1,
-        "pharmacy": 1,
         "school": 3,
         "park": 3,
         "library": 0,
@@ -10398,7 +10468,6 @@
       },
       "walk": {
         "grocery": 1,
-        "pharmacy": 0,
         "school": 1,
         "park": 1,
         "library": 0,
@@ -10570,11 +10639,14 @@
       },
       "walk": {
         "grocery": 0,
-        "pharmacy": 1,
         "school": 3,
         "park": 1,
         "library": 0,
-        "food": 15
+        "food": 15,
+        "nearestGrocery": {
+          "name": "My Fresh Basket",
+          "miles": 0.6
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -10713,7 +10785,6 @@
       "landValueYear": 2027,
       "walk": {
         "grocery": 2,
-        "pharmacy": 0,
         "school": 0,
         "park": 1,
         "library": 0,
@@ -10901,7 +10972,6 @@
       },
       "walk": {
         "grocery": 1,
-        "pharmacy": 0,
         "school": 0,
         "park": 3,
         "library": 1,
@@ -11042,7 +11112,6 @@
       ],
       "walk": {
         "grocery": 1,
-        "pharmacy": 0,
         "school": 1,
         "park": 8,
         "library": 0,
@@ -11208,7 +11277,6 @@
       },
       "walk": {
         "grocery": 1,
-        "pharmacy": 0,
         "school": 0,
         "park": 1,
         "library": 0,
@@ -11371,7 +11439,6 @@
       },
       "walk": {
         "grocery": 1,
-        "pharmacy": 1,
         "school": 3,
         "park": 2,
         "library": 0,
@@ -11521,7 +11588,6 @@
       },
       "walk": {
         "grocery": 1,
-        "pharmacy": 1,
         "school": 1,
         "park": 3,
         "library": 0,
@@ -11661,7 +11727,6 @@
       "landValueYear": 2027,
       "walk": {
         "grocery": 1,
-        "pharmacy": 0,
         "school": 3,
         "park": 2,
         "library": 1,
@@ -11824,7 +11889,6 @@
       },
       "walk": {
         "grocery": 3,
-        "pharmacy": 0,
         "school": 1,
         "park": 11,
         "library": 1,
@@ -12033,7 +12097,6 @@
       },
       "walk": {
         "grocery": 1,
-        "pharmacy": 0,
         "school": 0,
         "park": 2,
         "library": 0,
@@ -12222,7 +12285,6 @@
       },
       "walk": {
         "grocery": 2,
-        "pharmacy": 0,
         "school": 5,
         "park": 2,
         "library": 1,
@@ -12373,7 +12435,6 @@
       },
       "walk": {
         "grocery": 1,
-        "pharmacy": 1,
         "school": 3,
         "park": 2,
         "library": 1,
@@ -12528,11 +12589,14 @@
       },
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 0,
         "park": 1,
         "library": 0,
-        "food": 0
+        "food": 0,
+        "nearestGrocery": {
+          "name": "Green's Fresh Market",
+          "miles": 0.9
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -12692,11 +12756,14 @@
       "landValueYear": 2027,
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 0,
         "park": 4,
         "library": 1,
-        "food": 7
+        "food": 7,
+        "nearestGrocery": {
+          "name": "Rosauers",
+          "miles": 0.6
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -12831,11 +12898,14 @@
       ],
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 1,
         "park": 2,
         "library": 1,
-        "food": 1
+        "food": 1,
+        "nearestGrocery": {
+          "name": "Best Asian Market",
+          "miles": 0.5
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -12959,7 +13029,6 @@
       },
       "walk": {
         "grocery": 2,
-        "pharmacy": 1,
         "school": 4,
         "park": 14,
         "library": 0,
@@ -13096,7 +13165,6 @@
       "landValueYear": 2027,
       "walk": {
         "grocery": 1,
-        "pharmacy": 0,
         "school": 0,
         "park": 2,
         "library": 0,
@@ -13269,11 +13337,14 @@
       },
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 0,
         "park": 4,
         "library": 0,
-        "food": 8
+        "food": 8,
+        "nearestGrocery": {
+          "name": "Rosauers",
+          "miles": 0.9
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -13402,11 +13473,14 @@
       },
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 1,
         "park": 5,
         "library": 1,
-        "food": 3
+        "food": 3,
+        "nearestGrocery": {
+          "name": "Safeway",
+          "miles": 0.9
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -13592,11 +13666,14 @@
       ],
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 0,
         "park": 2,
         "library": 0,
-        "food": 0
+        "food": 0,
+        "nearestGrocery": {
+          "name": "Rosauers",
+          "miles": 0.9
+        }
       },
       "historicDistrict": "",
       "mfteArea": "AHEA",
@@ -13747,11 +13824,14 @@
       },
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 0,
         "park": 1,
         "library": 0,
-        "food": 0
+        "food": 0,
+        "nearestGrocery": {
+          "name": "Green's Fresh Market",
+          "miles": 0.9
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -13900,11 +13980,14 @@
       },
       "walk": {
         "grocery": 0,
-        "pharmacy": 1,
         "school": 2,
         "park": 8,
         "library": 1,
-        "food": 52
+        "food": 52,
+        "nearestGrocery": {
+          "name": "Huckleberry's Natural Market",
+          "miles": 0.6
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -14086,7 +14169,6 @@
       },
       "walk": {
         "grocery": 2,
-        "pharmacy": 1,
         "school": 3,
         "park": 9,
         "library": 1,
@@ -14230,7 +14312,6 @@
       ],
       "walk": {
         "grocery": 3,
-        "pharmacy": 1,
         "school": 1,
         "park": 3,
         "library": 0,
@@ -14372,11 +14453,14 @@
       },
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 0,
         "park": 2,
         "library": 0,
-        "food": 0
+        "food": 0,
+        "nearestGrocery": {
+          "name": "Trader Joe's",
+          "miles": 0.7
+        }
       },
       "historicDistrict": "",
       "mfteArea": "AHEA",
@@ -14500,7 +14584,6 @@
       },
       "walk": {
         "grocery": 1,
-        "pharmacy": 1,
         "school": 2,
         "park": 3,
         "library": 0,
@@ -14671,7 +14754,6 @@
       },
       "walk": {
         "grocery": 1,
-        "pharmacy": 1,
         "school": 2,
         "park": 4,
         "library": 0,
@@ -14889,11 +14971,14 @@
       },
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 0,
         "park": 1,
         "library": 0,
-        "food": 0
+        "food": 0,
+        "nearestGrocery": {
+          "name": "Yoke's Fresh Market",
+          "miles": 0.8
+        }
       },
       "historicDistrict": "",
       "mfteArea": "AHEA",
@@ -15068,7 +15153,6 @@
       },
       "walk": {
         "grocery": 3,
-        "pharmacy": 0,
         "school": 0,
         "park": 2,
         "library": 0,
@@ -15268,11 +15352,14 @@
       },
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 1,
         "park": 2,
         "library": 0,
-        "food": 1
+        "food": 1,
+        "nearestGrocery": {
+          "name": "Safeway",
+          "miles": 1.0
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -15407,7 +15494,6 @@
       },
       "walk": {
         "grocery": 1,
-        "pharmacy": 1,
         "school": 0,
         "park": 3,
         "library": 0,
@@ -15578,7 +15664,6 @@
       },
       "walk": {
         "grocery": 1,
-        "pharmacy": 0,
         "school": 1,
         "park": 9,
         "library": 0,
@@ -15709,11 +15794,14 @@
       "landValueYear": 2027,
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 0,
         "park": 2,
         "library": 1,
-        "food": 5
+        "food": 5,
+        "nearestGrocery": {
+          "name": "Buruk Mini Mart",
+          "miles": 0.6
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -15845,11 +15933,14 @@
       },
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 1,
         "park": 1,
         "library": 0,
-        "food": 0
+        "food": 0,
+        "nearestGrocery": {
+          "name": "Trader Joe's",
+          "miles": 0.6
+        }
       },
       "historicDistrict": "",
       "mfteArea": "AHEA",
@@ -15985,7 +16076,6 @@
       },
       "walk": {
         "grocery": 1,
-        "pharmacy": 0,
         "school": 0,
         "park": 3,
         "library": 1,
@@ -16127,11 +16217,14 @@
       },
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 0,
         "park": 2,
         "library": 0,
-        "food": 0
+        "food": 0,
+        "nearestGrocery": {
+          "name": "Rosauers",
+          "miles": 1.9
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -16249,11 +16342,14 @@
       ],
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 0,
         "park": 0,
         "library": 0,
-        "food": 2
+        "food": 2,
+        "nearestGrocery": {
+          "name": "Buruk Mini Mart",
+          "miles": 0.7
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -16383,7 +16479,6 @@
       "landValueYear": 2027,
       "walk": {
         "grocery": 2,
-        "pharmacy": 0,
         "school": 5,
         "park": 2,
         "library": 0,
@@ -16515,11 +16610,14 @@
       "landValueYear": 2027,
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 1,
         "park": 3,
         "library": 0,
-        "food": 0
+        "food": 0,
+        "nearestGrocery": {
+          "name": "Rosauers",
+          "miles": 1.2
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -16687,7 +16785,6 @@
       },
       "walk": {
         "grocery": 1,
-        "pharmacy": 0,
         "school": 0,
         "park": 1,
         "library": 1,
@@ -16973,11 +17070,14 @@
       ],
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 0,
         "park": 1,
         "library": 0,
-        "food": 0
+        "food": 0,
+        "nearestGrocery": {
+          "name": "Green's Fresh Market",
+          "miles": 1.0
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -17117,7 +17217,6 @@
       },
       "walk": {
         "grocery": 2,
-        "pharmacy": 1,
         "school": 0,
         "park": 3,
         "library": 0,
@@ -17259,7 +17358,6 @@
       },
       "walk": {
         "grocery": 1,
-        "pharmacy": 0,
         "school": 3,
         "park": 1,
         "library": 0,
@@ -17395,7 +17493,6 @@
       },
       "walk": {
         "grocery": 1,
-        "pharmacy": 0,
         "school": 1,
         "park": 2,
         "library": 0,
@@ -17559,7 +17656,6 @@
       ],
       "walk": {
         "grocery": 1,
-        "pharmacy": 1,
         "school": 3,
         "park": 1,
         "library": 0,
@@ -17701,11 +17797,14 @@
       },
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 0,
         "park": 3,
         "library": 0,
-        "food": 3
+        "food": 3,
+        "nearestGrocery": {
+          "name": "Main Market Coop",
+          "miles": 0.7
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -17835,11 +17934,14 @@
       },
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 2,
         "park": 2,
         "library": 0,
-        "food": 2
+        "food": 2,
+        "nearestGrocery": {
+          "name": "Trader Joe's",
+          "miles": 0.7
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -17957,7 +18059,6 @@
       "landValueYear": 2027,
       "walk": {
         "grocery": 2,
-        "pharmacy": 0,
         "school": 3,
         "park": 0,
         "library": 1,
@@ -18104,11 +18205,14 @@
       ],
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 2,
         "park": 2,
         "library": 1,
-        "food": 0
+        "food": 0,
+        "nearestGrocery": {
+          "name": "Safeway",
+          "miles": 1.7
+        }
       },
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -18238,7 +18342,6 @@
       },
       "walk": {
         "grocery": 1,
-        "pharmacy": 0,
         "school": 1,
         "park": 2,
         "library": 0,
@@ -18360,7 +18463,6 @@
       "landValueYear": 2027,
       "walk": {
         "grocery": 1,
-        "pharmacy": 0,
         "school": 1,
         "park": 1,
         "library": 0,
@@ -18490,11 +18592,14 @@
       "landValueYear": 2027,
       "walk": {
         "grocery": 0,
-        "pharmacy": 0,
         "school": 0,
         "park": 6,
         "library": 0,
-        "food": 2
+        "food": 2,
+        "nearestGrocery": {
+          "name": "Safeway",
+          "miles": 1.1
+        }
       },
       "historicDistrict": "",
       "mfteArea": "AHEA",
@@ -18636,7 +18741,6 @@
       },
       "walk": {
         "grocery": 1,
-        "pharmacy": 1,
         "school": 4,
         "park": 3,
         "library": 0,
