@@ -519,8 +519,11 @@ def stage_rank(stage):
 def annotate(records, weekly, monthly=None):
     for r in records.values():
         r["kind"] = cr.kind_of(r)
-        r["monthly"] = bool(monthly) and r["kind"] in ("building", "predev", "other") and bool(
-            monthly_match([r], monthly))
+        m = monthly_match([r], monthly) if monthly and r["kind"] in ("building", "predev", "other") else None
+        r["monthly"] = bool(m)
+        # The monthly report's row for this permit: permits on one row are one
+        # project, even across parcels (city_records.group_records, #79).
+        r["monthly_key"] = m["key"] if m else ""
         if r["monthly"] and r["kind"] == "other" and "Change of Use" in r["type"]:
             r["kind"] = "building"
         row = weekly.get(r["id"])

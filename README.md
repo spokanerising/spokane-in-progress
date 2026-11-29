@@ -59,7 +59,7 @@ data/edits/     (your edits, applied last) ----+
 | `_headers` | How long browsers may keep each kind of file. |
 | `data/` | Everything the build reads and writes besides `projects.json`: hand-curated projects, edits, caches, history, build notes. |
 | `tests/` | Headless-browser and build tests. See `tests/README.md`. |
-| `tools/` | The data refresh and its save step (`refresh.sh`, `save_refresh.sh`), the failure issue (`refresh_alert.py`), the quick code checks (`lint.sh`, `eslint.config.mjs`), the pull-request checks (`check_generated.sh`, `drop_generated.sh`, `merge_pr.sh`), and one-off scripts: the logo and icon drawings, the site card, the old sheet import. |
+| `tools/` | The data refresh and its save step (`refresh.sh`, `save_refresh.sh`), the failure issue (`refresh_alert.py`), the monthly outside-link check (`check_links.py`), the quick code checks (`lint.sh`, `eslint.config.mjs`), the pull-request checks (`check_generated.sh`, `drop_generated.sh`, `merge_pr.sh`), and one-off scripts: the logo and icon drawings, the site card, the old sheet import. |
 | `oops.js`, `functions/oops.js`, `functions/api/errors.js` | Reader error reports (#79): a script error in a reader's browser is sent to `/oops` and kept in the R2 bucket under `_errors/`; `/admin/` lists the last 7 days. The report-only security policy in `_headers` reports there too. |
 | `net.py` | Every outside request the build makes: one retry for a busy server, a server that fails twice is skipped for the run, and `--offline` refuses them all. |
 | `requirements-build.txt`, `requirements-test.txt` | Exact versions of what the refresh and the tests install. |
