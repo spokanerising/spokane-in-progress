@@ -7,11 +7,11 @@
   "stia": 0.4867,
   "wui": 0.5477
  },
- "_updated": "2026-11-28T18:21:26+00:00",
+ "_updated": "2026-11-29T07:07:36+00:00",
  "centers": {
   "bytes": 17880,
   "features": 23,
-  "fetched": "2026-11-28",
+  "fetched": "2026-11-29",
   "file": "centers.geojson",
   "source": "City of Spokane GIS (Comprehensive Plan)",
   "sourceUrl": "https://services.spokanegis.org/arcgis/rest/services/PublicData/Planning_WM_Dynamic/MapServer/13",
@@ -20,7 +20,7 @@
  "city-limits": {
   "bytes": 11869,
   "features": 1,
-  "fetched": "2026-11-28",
+  "fetched": "2026-11-29",
   "file": "city-limits.geojson",
   "source": "City of Spokane GIS",
   "sourceUrl": "https://services.spokanegis.org/arcgis/rest/services/PublicData/Boundaries_WM_Dynamic/MapServer/1",
@@ -29,7 +29,7 @@
  "historic-districts": {
   "bytes": 6210,
   "features": 7,
-  "fetched": "2026-11-28",
+  "fetched": "2026-11-29",
   "file": "historic-districts.geojson",
   "source": "City of Spokane GIS (Spokane Register of Historic Places)",
   "sourceUrl": "https://services.spokanegis.org/arcgis/rest/services/PublicData/Economic_WM_Dynamic/MapServer/8",
@@ -38,7 +38,7 @@
  "holc": {
   "bytes": 34034,
   "features": 53,
-  "fetched": "2026-11-28",
+  "fetched": "2026-11-29",
   "file": "holc.geojson",
   "source": "Mapping Inequality, Digital Scholarship Lab, University of Richmond (CC BY-NC)",
   "sourceUrl": "https://dsl.richmond.edu/panorama/redlining/static/citiesData/WASpokane1938/geojson.json",
@@ -48,7 +48,7 @@
  "mfte": {
   "bytes": 21436,
   "features": 2,
-  "fetched": "2026-11-28",
+  "fetched": "2026-11-29",
   "file": "mfte.geojson",
   "source": "City of Spokane GIS (SMC 8.15)",
   "sourceUrl": "https://services.spokanegis.org/arcgis/rest/services/PublicData/Economic_WM_Dynamic/MapServer/2",
@@ -58,7 +58,7 @@
   "bytes": 5998,
   "effective": "2027-01-01",
   "features": 9,
-  "fetched": "2026-11-28",
+  "fetched": "2026-11-29",
   "file": "oz2.geojson",
   "source": "U.S. Treasury / CDFI Fund, Opportunity Zone 2.0 designations (Nov. 2026)",
   "sourceUrl": "https://www.cdfifund.gov/system/files/2026-11/final_oz2_designations.xlsx",
@@ -68,7 +68,7 @@
  "qct": {
   "bytes": 9878,
   "features": 20,
-  "fetched": "2026-11-28",
+  "fetched": "2026-11-29",
   "file": "qct.geojson",
   "source": "U.S. Department of Housing and Urban Development, 2026 Qualified Census Tracts",
   "sourceUrl": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/QUALIFIED_CENSUS_TRACTS_2026/FeatureServer/0",
@@ -79,8 +79,16 @@
  "tracts": {
   "acsYear": 2024,
   "bytes": 94991,
+  "city": {
+   "medianIncome": 70064.0,
+   "medianRent": 1215.0,
+   "popChange": 0.0961,
+   "poverty": 0.1377,
+   "rentBurden": 0.5291,
+   "renterShare": 0.4117
+  },
   "features": 74,
-  "fetched": "2026-11-28",
+  "fetched": "2026-11-29",
   "file": "tracts.geojson",
   "measures": {
    "density": {
@@ -199,6 +207,8 @@
  },
  "transit": {
   "bytes": 37051,
+  "error": "RuntimeError: schedule download failed (not a zip (text/html, 13008 bytes, from https://www.spokanetransit.com/gtfs): <!DOCTYPE html> <html lang=\"en\"> <head>   <meta charset=\"utf8\">   <meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\">   <script>       (functi); kept the last good file",
+  "errorOn": "2026-11-29",
   "features": 9,
   "fetched": "2026-11-28",
   "file": "transit.geojson",
@@ -223,7 +233,7 @@
   "bytes": 46702,
   "draft": true,
   "features": 3,
-  "fetched": "2026-11-28",
+  "fetched": "2026-11-29",
   "file": "wildfire-hazard.geojson",
   "levels": [
    "Very low",
@@ -242,7 +252,7 @@
  "wui": {
   "bytes": 138930,
   "features": 2,
-  "fetched": "2026-11-28",
+  "fetched": "2026-11-29",
   "file": "wui.geojson",
   "source": "Washington State Department of Natural Resources, Washington Wildland-Urban Interface map (WA-WUI, 2019), traced from DNR's image service at about 20 m and smoothed to about 40 m",
   "sourceUrl": "https://gis.dnr.wa.gov/site3/rest/services/Public_Wildfire/WADNR_PUBLIC_WD_WUI/MapServer",
@@ -252,7 +262,7 @@
  "zoning": {
   "bytes": 103531,
   "features": 5,
-  "fetched": "2026-11-28",
+  "fetched": "2026-11-29",
   "file": "zoning.geojson",
   "source": "City of Spokane GIS",
   "sourceUrl": "https://services.spokanegis.org/arcgis/rest/services/PublicData/Planning_WM_Dynamic/MapServer/33",
