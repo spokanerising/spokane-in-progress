@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-29T07:05:54.065316+00:00",
+  "builtAt": "2026-11-29T07:23:55.919251+00:00",
   "sourceDates": {
     "monthlyTables": "2026-05-31",
     "zoning": "2026-11-27",
@@ -116,6 +116,14 @@
       ],
       "landValue": 170400,
       "landValueYear": 2027,
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 2,
+        "park": 0,
+        "library": 0,
+        "food": 13
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": true,
@@ -125,16 +133,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.848
+            "tract": 0.848,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1132.0
+            "tract": 1132.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.6103
+            "tract": 0.6103,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.2391
+            "tract": 0.2391,
+            "city": 0.0961
           }
         }
       },
@@ -271,6 +283,14 @@
       ],
       "landValue": 550930,
       "landValueYear": 2027,
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 3,
+        "park": 0,
+        "library": 0,
+        "food": 13
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": true,
@@ -280,16 +300,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.848
+            "tract": 0.848,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1132.0
+            "tract": 1132.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.6103
+            "tract": 0.6103,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.2391
+            "tract": 0.2391,
+            "city": 0.0961
           }
         }
       },
@@ -439,6 +463,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 0,
+        "school": 1,
+        "park": 2,
+        "library": 0,
+        "food": 8,
+        "nearestGrocery": {
+          "name": "Trader Joe's",
+          "miles": 0.2
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "AHEA",
       "oz2": false,
@@ -448,10 +484,12 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "medianRent": {
-            "tract": 1694.0
+            "tract": 1694.0,
+            "city": 1215.0
           },
           "popChange": {
-            "tract": 0.0562
+            "tract": 0.0562,
+            "city": 0.0961
           }
         }
       },
@@ -567,6 +605,14 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 2,
+        "library": 0,
+        "food": 0
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -576,16 +622,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.586
+            "tract": 0.586,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1306.0
+            "tract": 1306.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.4099
+            "tract": 0.4099,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.099
+            "tract": 0.099,
+            "city": 0.0961
           }
         }
       },
@@ -696,6 +746,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 2,
+        "pharmacy": 0,
+        "school": 1,
+        "park": 3,
+        "library": 0,
+        "food": 1,
+        "nearestGrocery": {
+          "name": "G&B Grocery",
+          "miles": 0.1
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -705,10 +767,12 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "medianRent": {
-            "tract": 1440.0
+            "tract": 1440.0,
+            "city": 1215.0
           },
           "popChange": {
-            "tract": 0.0103
+            "tract": 0.0103,
+            "city": 0.0961
           }
         }
       },
@@ -819,6 +883,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 1,
+        "school": 2,
+        "park": 9,
+        "library": 1,
+        "food": 60,
+        "nearestGrocery": {
+          "name": "My Fresh Basket",
+          "miles": 0.4
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": true,
@@ -828,16 +904,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.9285
+            "tract": 0.9285,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 809.0
+            "tract": 809.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.5491
+            "tract": 0.5491,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.4756
+            "tract": 0.4756,
+            "city": 0.0961
           }
         }
       },
@@ -991,6 +1071,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 3,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 2,
+        "library": 0,
+        "food": 8,
+        "nearestGrocery": {
+          "name": "Grocery Outlet",
+          "miles": 0.4
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -1000,16 +1092,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.7477
+            "tract": 0.7477,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1126.0
+            "tract": 1126.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.5465
+            "tract": 0.5465,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0369
+            "tract": 0.0369,
+            "city": 0.0961
           }
         }
       },
@@ -1135,6 +1231,18 @@
       ],
       "landValue": 82500,
       "landValueYear": 2027,
+      "walk": {
+        "grocery": 3,
+        "pharmacy": 1,
+        "school": 2,
+        "park": 3,
+        "library": 0,
+        "food": 12,
+        "nearestGrocery": {
+          "name": "De Leon Foods",
+          "miles": 0.1
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -1144,16 +1252,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.4583
+            "tract": 0.4583,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1132.0
+            "tract": 1132.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.2052
+            "tract": 0.2052,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0192
+            "tract": 0.0192,
+            "city": 0.0961
           }
         }
       },
@@ -1283,6 +1395,14 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 0,
+        "library": 0,
+        "food": 0
+      },
       "historicDistrict": "",
       "mfteArea": "AHEA",
       "oz2": false,
@@ -1292,13 +1412,16 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.1389
+            "tract": 0.1389,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1890.0
+            "tract": 1890.0,
+            "city": 1215.0
           },
           "popChange": {
-            "tract": 0.3045
+            "tract": 0.3045,
+            "city": 0.0961
           }
         }
       },
@@ -1455,6 +1578,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 2,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 3,
+        "library": 1,
+        "food": 10,
+        "nearestGrocery": {
+          "name": "Rosauers",
+          "miles": 0.3
+        }
+      },
       "historicDistrict": "Browne's Addition",
       "mfteArea": "STIA",
       "oz2": false,
@@ -1464,16 +1599,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.8717
+            "tract": 0.8717,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 957.0
+            "tract": 957.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.5664
+            "tract": 0.5664,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 2.0286
+            "tract": 2.0286,
+            "city": 0.0961
           }
         }
       },
@@ -1589,6 +1728,14 @@
       ],
       "landValue": 130000,
       "landValueYear": 2027,
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 1,
+        "library": 0,
+        "food": 0
+      },
       "historicDistrict": "",
       "mfteArea": "AHEA",
       "oz2": false,
@@ -1598,10 +1745,12 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "medianRent": {
-            "tract": 2605.0
+            "tract": 2605.0,
+            "city": 1215.0
           },
           "popChange": {
-            "tract": 1.338
+            "tract": 1.338,
+            "city": 0.0961
           }
         }
       },
@@ -1714,6 +1863,14 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 2,
+        "library": 0,
+        "food": 0
+      },
       "historicDistrict": "",
       "mfteArea": "AHEA",
       "oz2": false,
@@ -1723,7 +1880,8 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "popChange": {
-            "tract": 1.2758
+            "tract": 1.2758,
+            "city": 0.0961
           }
         }
       },
@@ -1838,6 +1996,18 @@
       "siteUseWhen": "now",
       "landValue": 72000,
       "landValueYear": 2027,
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 1,
+        "school": 2,
+        "park": 3,
+        "library": 0,
+        "food": 14,
+        "nearestGrocery": {
+          "name": "Safeway",
+          "miles": 0.5
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -1847,16 +2017,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.4285
+            "tract": 0.4285,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1111.0
+            "tract": 1111.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.5592
+            "tract": 0.5592,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0907
+            "tract": 0.0907,
+            "city": 0.0961
           }
         }
       },
@@ -1964,6 +2138,14 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 1,
+        "park": 3,
+        "library": 0,
+        "food": 5
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -1973,16 +2155,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.4701
+            "tract": 0.4701,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 970.0
+            "tract": 970.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.5518
+            "tract": 0.5518,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": -0.0188
+            "tract": -0.0188,
+            "city": 0.0961
           }
         }
       },
@@ -2115,6 +2301,14 @@
       "siteUseWhen": "now",
       "landValue": 100000,
       "landValueYear": 2027,
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 1,
+        "park": 3,
+        "library": 0,
+        "food": 3
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -2124,13 +2318,16 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.5454
+            "tract": 0.5454,
+            "city": 0.4117
           },
           "rentBurden": {
-            "tract": 0.5697
+            "tract": 0.5697,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0328
+            "tract": 0.0328,
+            "city": 0.0961
           }
         }
       },
@@ -2244,6 +2441,14 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 4,
+        "park": 1,
+        "library": 0,
+        "food": 1
+      },
       "historicDistrict": "",
       "mfteArea": "AHEA",
       "oz2": false,
@@ -2253,13 +2458,16 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.1312
+            "tract": 0.1312,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1417.0
+            "tract": 1417.0,
+            "city": 1215.0
           },
           "popChange": {
-            "tract": 0.1034
+            "tract": 0.1034,
+            "city": 0.0961
           }
         }
       },
@@ -2377,6 +2585,14 @@
       "siteUseWhen": "now",
       "landValue": 130000,
       "landValueYear": 2027,
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 2,
+        "park": 2,
+        "library": 0,
+        "food": 1
+      },
       "historicDistrict": "",
       "mfteArea": "AHEA",
       "oz2": false,
@@ -2386,16 +2602,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.5368
+            "tract": 0.5368,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 972.0
+            "tract": 972.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.4762
+            "tract": 0.4762,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.1639
+            "tract": 0.1639,
+            "city": 0.0961
           }
         }
       },
@@ -2560,6 +2780,14 @@
       "siteUseWhen": "now",
       "landValue": 226770,
       "landValueYear": 2027,
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 1,
+        "park": 2,
+        "library": 1,
+        "food": 2
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -2569,13 +2797,16 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.5454
+            "tract": 0.5454,
+            "city": 0.4117
           },
           "rentBurden": {
-            "tract": 0.5697
+            "tract": 0.5697,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0328
+            "tract": 0.0328,
+            "city": 0.0961
           }
         }
       },
@@ -2683,6 +2914,14 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 1,
+        "library": 0,
+        "food": 0
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -2692,13 +2931,16 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.2573
+            "tract": 0.2573,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1582.0
+            "tract": 1582.0,
+            "city": 1215.0
           },
           "popChange": {
-            "tract": -0.0073
+            "tract": -0.0073,
+            "city": 0.0961
           }
         }
       },
@@ -2795,6 +3037,14 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 0,
+        "library": 0,
+        "food": 0
+      },
       "historicDistrict": "",
       "mfteArea": "AHEA",
       "oz2": false,
@@ -2804,13 +3054,16 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.1389
+            "tract": 0.1389,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1890.0
+            "tract": 1890.0,
+            "city": 1215.0
           },
           "popChange": {
-            "tract": 0.3045
+            "tract": 0.3045,
+            "city": 0.0961
           }
         }
       },
@@ -2906,6 +3159,18 @@
       "siteUseWhen": "now",
       "landValue": 82500,
       "landValueYear": 2027,
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 2,
+        "library": 0,
+        "food": 0,
+        "nearestGrocery": {
+          "name": "Buruk Mini Mart",
+          "miles": 0.4
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -2915,16 +3180,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.4285
+            "tract": 0.4285,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1111.0
+            "tract": 1111.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.5592
+            "tract": 0.5592,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0907
+            "tract": 0.0907,
+            "city": 0.0961
           }
         }
       },
@@ -3026,6 +3295,18 @@
       "siteUseWhen": "now",
       "landValue": 85000,
       "landValueYear": 2027,
+      "walk": {
+        "grocery": 2,
+        "pharmacy": 0,
+        "school": 4,
+        "park": 2,
+        "library": 1,
+        "food": 2,
+        "nearestGrocery": {
+          "name": "Kiev Euro Market",
+          "miles": 0.4
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -3035,16 +3316,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.4425
+            "tract": 0.4425,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1295.0
+            "tract": 1295.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.5402
+            "tract": 0.5402,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0645
+            "tract": 0.0645,
+            "city": 0.0961
           }
         }
       },
@@ -3152,6 +3437,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 2,
+        "library": 0,
+        "food": 2,
+        "nearestGrocery": {
+          "name": "Fred Meyer",
+          "miles": 0.4
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": true,
@@ -3161,16 +3458,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.3305
+            "tract": 0.3305,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1107.0
+            "tract": 1107.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.7102
+            "tract": 0.7102,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": -0.0406
+            "tract": -0.0406,
+            "city": 0.0961
           }
         }
       },
@@ -3267,6 +3568,14 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 1,
+        "park": 0,
+        "library": 0,
+        "food": 0
+      },
       "historicDistrict": "",
       "mfteArea": "AHEA",
       "oz2": false,
@@ -3276,10 +3585,12 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "medianRent": {
-            "tract": 2781.0
+            "tract": 2781.0,
+            "city": 1215.0
           },
           "popChange": {
-            "tract": 0.0169
+            "tract": 0.0169,
+            "city": 0.0961
           }
         }
       },
@@ -3394,6 +3705,18 @@
       "transitRoutes": [
         "4"
       ],
+      "walk": {
+        "grocery": 2,
+        "pharmacy": 0,
+        "school": 3,
+        "park": 0,
+        "library": 1,
+        "food": 12,
+        "nearestGrocery": {
+          "name": "Safeway",
+          "miles": 0.3
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -3403,13 +3726,16 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.2468
+            "tract": 0.2468,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1433.0
+            "tract": 1433.0,
+            "city": 1215.0
           },
           "popChange": {
-            "tract": 0.0202
+            "tract": 0.0202,
+            "city": 0.0961
           }
         }
       },
@@ -3530,6 +3856,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 3,
+        "pharmacy": 0,
+        "school": 2,
+        "park": 1,
+        "library": 0,
+        "food": 15,
+        "nearestGrocery": {
+          "name": "WinCo Foods",
+          "miles": 0.3
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -3539,16 +3877,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.6183
+            "tract": 0.6183,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1193.0
+            "tract": 1193.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.5093
+            "tract": 0.5093,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0281
+            "tract": 0.0281,
+            "city": 0.0961
           }
         }
       },
@@ -3672,6 +4014,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 2,
+        "pharmacy": 0,
+        "school": 1,
+        "park": 3,
+        "library": 0,
+        "food": 11,
+        "nearestGrocery": {
+          "name": "Safeway",
+          "miles": 0.2
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -3681,16 +4035,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.2599
+            "tract": 0.2599,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1063.0
+            "tract": 1063.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.496
+            "tract": 0.496,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0414
+            "tract": 0.0414,
+            "city": 0.0961
           }
         }
       },
@@ -3832,6 +4190,14 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 0,
+        "library": 1,
+        "food": 4
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -3841,13 +4207,16 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.2573
+            "tract": 0.2573,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1582.0
+            "tract": 1582.0,
+            "city": 1215.0
           },
           "popChange": {
-            "tract": -0.0073
+            "tract": -0.0073,
+            "city": 0.0961
           }
         }
       },
@@ -3999,6 +4368,14 @@
       "transitRoutes": [
         "33"
       ],
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 1,
+        "park": 2,
+        "library": 1,
+        "food": 0
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -4008,16 +4385,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.7977
+            "tract": 0.7977,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1230.0
+            "tract": 1230.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.6846
+            "tract": 0.6846,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": -0.0677
+            "tract": -0.0677,
+            "city": 0.0961
           }
         }
       },
@@ -4127,6 +4508,18 @@
       ],
       "landValue": 70000,
       "landValueYear": 2027,
+      "walk": {
+        "grocery": 2,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 2,
+        "library": 1,
+        "food": 10,
+        "nearestGrocery": {
+          "name": "Yoke's Fresh Market",
+          "miles": 0.3
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -4136,16 +4529,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.4425
+            "tract": 0.4425,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1295.0
+            "tract": 1295.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.5402
+            "tract": 0.5402,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0645
+            "tract": 0.0645,
+            "city": 0.0961
           }
         }
       },
@@ -4289,6 +4686,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 3,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 4,
+        "library": 0,
+        "food": 15,
+        "nearestGrocery": {
+          "name": "Grocery Outlet",
+          "miles": 0.3
+        }
+      },
       "historicDistrict": "Cannon Streetcar Suburb",
       "mfteArea": "STIA",
       "oz2": false,
@@ -4298,16 +4707,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.5356
+            "tract": 0.5356,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1089.0
+            "tract": 1089.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.3361
+            "tract": 0.3361,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0242
+            "tract": 0.0242,
+            "city": 0.0961
           }
         }
       },
@@ -4454,6 +4867,18 @@
         "parcels": 1,
         "of": 2
       },
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 3,
+        "library": 1,
+        "food": 1,
+        "nearestGrocery": {
+          "name": "Best Asian Market",
+          "miles": 0.4
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": true,
@@ -4463,16 +4888,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.6497
+            "tract": 0.6497,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 835.0
+            "tract": 835.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.4931
+            "tract": 0.4931,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.3293
+            "tract": 0.3293,
+            "city": 0.0961
           }
         }
       },
@@ -4596,6 +5025,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 2,
+        "pharmacy": 1,
+        "school": 0,
+        "park": 2,
+        "library": 0,
+        "food": 9,
+        "nearestGrocery": {
+          "name": "Asian World",
+          "miles": 0.1
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -4605,16 +5046,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.4425
+            "tract": 0.4425,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1295.0
+            "tract": 1295.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.5402
+            "tract": 0.5402,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0645
+            "tract": 0.0645,
+            "city": 0.0961
           }
         }
       },
@@ -4739,6 +5184,18 @@
       "transitRoutes": [
         "1"
       ],
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 0,
+        "school": 1,
+        "park": 1,
+        "library": 0,
+        "food": 1,
+        "nearestGrocery": {
+          "name": "Buruk Mini Mart",
+          "miles": 0.4
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -4748,16 +5205,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.518
+            "tract": 0.518,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1003.0
+            "tract": 1003.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.6074
+            "tract": 0.6074,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0819
+            "tract": 0.0819,
+            "city": 0.0961
           }
         }
       },
@@ -4889,6 +5350,18 @@
       "siteUseWhen": "now",
       "landValue": 2757360,
       "landValueYear": 2027,
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 0,
+        "school": 2,
+        "park": 11,
+        "library": 1,
+        "food": 42,
+        "nearestGrocery": {
+          "name": "My Fresh Basket",
+          "miles": 0.1
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": true,
@@ -4898,16 +5371,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.848
+            "tract": 0.848,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1132.0
+            "tract": 1132.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.6103
+            "tract": 0.6103,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.2391
+            "tract": 0.2391,
+            "city": 0.0961
           }
         }
       },
@@ -5053,6 +5530,14 @@
       "transitRoutes": [
         "4"
       ],
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 1,
+        "park": 3,
+        "library": 0,
+        "food": 4
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -5062,13 +5547,16 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.5454
+            "tract": 0.5454,
+            "city": 0.4117
           },
           "rentBurden": {
-            "tract": 0.5697
+            "tract": 0.5697,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0328
+            "tract": 0.0328,
+            "city": 0.0961
           }
         }
       },
@@ -5200,6 +5688,14 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 1,
+        "park": 5,
+        "library": 0,
+        "food": 11
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -5209,16 +5705,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.322
+            "tract": 0.322,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1326.0
+            "tract": 1326.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.4639
+            "tract": 0.4639,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.083
+            "tract": 0.083,
+            "city": 0.0961
           }
         }
       },
@@ -5339,6 +5839,14 @@
       "transitRoutes": [
         "1"
       ],
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 1,
+        "school": 2,
+        "park": 11,
+        "library": 1,
+        "food": 56
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": true,
@@ -5348,16 +5856,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.9285
+            "tract": 0.9285,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 809.0
+            "tract": 809.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.5491
+            "tract": 0.5491,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.4756
+            "tract": 0.4756,
+            "city": 0.0961
           }
         }
       },
@@ -5469,6 +5981,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 2,
+        "school": 3,
+        "park": 1,
+        "library": 0,
+        "food": 5,
+        "nearestGrocery": {
+          "name": "Safeway",
+          "miles": 0.5
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -5478,13 +6002,16 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.3031
+            "tract": 0.3031,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 997.0
+            "tract": 997.0,
+            "city": 1215.0
           },
           "popChange": {
-            "tract": 0.0133
+            "tract": 0.0133,
+            "city": 0.0961
           }
         }
       },
@@ -5634,6 +6161,14 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 2,
+        "park": 2,
+        "library": 0,
+        "food": 10
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": true,
@@ -5643,16 +6178,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.4848
+            "tract": 0.4848,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1034.0
+            "tract": 1034.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.6553
+            "tract": 0.6553,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0554
+            "tract": 0.0554,
+            "city": 0.0961
           }
         }
       },
@@ -5784,6 +6323,14 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 2,
+        "park": 2,
+        "library": 0,
+        "food": 10
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": true,
@@ -5793,16 +6340,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.4848
+            "tract": 0.4848,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1034.0
+            "tract": 1034.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.6553
+            "tract": 0.6553,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0554
+            "tract": 0.0554,
+            "city": 0.0961
           }
         }
       },
@@ -5948,6 +6499,14 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 2,
+        "park": 2,
+        "library": 0,
+        "food": 9
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": true,
@@ -5957,16 +6516,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.4848
+            "tract": 0.4848,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1034.0
+            "tract": 1034.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.6553
+            "tract": 0.6553,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0554
+            "tract": 0.0554,
+            "city": 0.0961
           }
         }
       },
@@ -6095,6 +6658,14 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 2,
+        "library": 0,
+        "food": 0
+      },
       "historicDistrict": "",
       "mfteArea": "AHEA",
       "oz2": false,
@@ -6104,16 +6675,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.4249
+            "tract": 0.4249,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1595.0
+            "tract": 1595.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.5114
+            "tract": 0.5114,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.1983
+            "tract": 0.1983,
+            "city": 0.0961
           }
         }
       },
@@ -6234,6 +6809,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 0,
+        "school": 1,
+        "park": 1,
+        "library": 0,
+        "food": 2,
+        "nearestGrocery": {
+          "name": "Fred Meyer",
+          "miles": 0.5
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "AHEA",
       "oz2": false,
@@ -6243,13 +6830,16 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.116
+            "tract": 0.116,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1833.0
+            "tract": 1833.0,
+            "city": 1215.0
           },
           "popChange": {
-            "tract": -0.021
+            "tract": -0.021,
+            "city": 0.0961
           }
         }
       },
@@ -6365,6 +6955,18 @@
       "siteUseWhen": "now",
       "landValue": 172800,
       "landValueYear": 2027,
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 0,
+        "school": 1,
+        "park": 10,
+        "library": 1,
+        "food": 21,
+        "nearestGrocery": {
+          "name": "My Fresh Basket",
+          "miles": 0.2
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": true,
@@ -6374,16 +6976,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.848
+            "tract": 0.848,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1132.0
+            "tract": 1132.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.6103
+            "tract": 0.6103,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.2391
+            "tract": 0.2391,
+            "city": 0.0961
           }
         }
       },
@@ -6516,6 +7122,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 2,
+        "pharmacy": 0,
+        "school": 1,
+        "park": 1,
+        "library": 0,
+        "food": 7,
+        "nearestGrocery": {
+          "name": "Rosauers",
+          "miles": 0.4
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "AHEA",
       "oz2": false,
@@ -6525,13 +7143,16 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.2221
+            "tract": 0.2221,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1243.0
+            "tract": 1243.0,
+            "city": 1215.0
           },
           "popChange": {
-            "tract": 0.2494
+            "tract": 0.2494,
+            "city": 0.0961
           }
         }
       },
@@ -6695,6 +7316,14 @@
       "transitRoutes": [
         "1"
       ],
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 4,
+        "library": 1,
+        "food": 8
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -6704,16 +7333,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.7977
+            "tract": 0.7977,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1230.0
+            "tract": 1230.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.6846
+            "tract": 0.6846,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": -0.0677
+            "tract": -0.0677,
+            "city": 0.0961
           }
         }
       },
@@ -6833,6 +7466,14 @@
       "transitRoutes": [
         "20"
       ],
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 2,
+        "library": 0,
+        "food": 0
+      },
       "historicDistrict": "",
       "mfteArea": "AHEA",
       "oz2": false,
@@ -6842,16 +7483,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.4249
+            "tract": 0.4249,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1595.0
+            "tract": 1595.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.5114
+            "tract": 0.5114,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.1983
+            "tract": 0.1983,
+            "city": 0.0961
           }
         }
       },
@@ -6939,6 +7584,14 @@
       "transitRoutes": [
         "9"
       ],
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 1,
+        "park": 2,
+        "library": 1,
+        "food": 2
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -6948,13 +7601,16 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.5454
+            "tract": 0.5454,
+            "city": 0.4117
           },
           "rentBurden": {
-            "tract": 0.5697
+            "tract": 0.5697,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0328
+            "tract": 0.0328,
+            "city": 0.0961
           }
         }
       },
@@ -7042,6 +7698,14 @@
       "transitRoutes": [
         "4"
       ],
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 1,
+        "school": 2,
+        "park": 3,
+        "library": 0,
+        "food": 10
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": true,
@@ -7051,16 +7715,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.7509
+            "tract": 0.7509,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1388.0
+            "tract": 1388.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.5605
+            "tract": 0.5605,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": -0.0068
+            "tract": -0.0068,
+            "city": 0.0961
           }
         }
       },
@@ -7148,6 +7816,18 @@
       "transitRoutes": [
         "1"
       ],
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 0,
+        "school": 1,
+        "park": 3,
+        "library": 0,
+        "food": 1,
+        "nearestGrocery": {
+          "name": "Buruk Mini Mart",
+          "miles": 0.4
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -7157,16 +7837,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.518
+            "tract": 0.518,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1003.0
+            "tract": 1003.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.6074
+            "tract": 0.6074,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0819
+            "tract": 0.0819,
+            "city": 0.0961
           }
         }
       },
@@ -7265,6 +7949,18 @@
       "transitRoutes": [
         "33"
       ],
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 1,
+        "school": 1,
+        "park": 3,
+        "library": 0,
+        "food": 3,
+        "nearestGrocery": {
+          "name": "G&B Grocery",
+          "miles": 0.4
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -7274,16 +7970,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.3357
+            "tract": 0.3357,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1393.0
+            "tract": 1393.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.4757
+            "tract": 0.4757,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": -0.0186
+            "tract": -0.0186,
+            "city": 0.0961
           }
         }
       },
@@ -7379,6 +8079,14 @@
       "siteUseWhen": "now",
       "landValue": 85000,
       "landValueYear": 2027,
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 1,
+        "library": 0,
+        "food": 0
+      },
       "historicDistrict": "",
       "mfteArea": "AHEA",
       "oz2": false,
@@ -7388,13 +8096,16 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.094
+            "tract": 0.094,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1836.0
+            "tract": 1836.0,
+            "city": 1215.0
           },
           "popChange": {
-            "tract": 0.0306
+            "tract": 0.0306,
+            "city": 0.0961
           }
         }
       },
@@ -7502,6 +8213,18 @@
       "transitRoutes": [
         "9"
       ],
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 1,
+        "library": 1,
+        "food": 1,
+        "nearestGrocery": {
+          "name": "Best Asian Market",
+          "miles": 0.3
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": true,
@@ -7511,16 +8234,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.3305
+            "tract": 0.3305,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1107.0
+            "tract": 1107.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.7102
+            "tract": 0.7102,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": -0.0406
+            "tract": -0.0406,
+            "city": 0.0961
           }
         }
       },
@@ -7649,6 +8376,14 @@
       ],
       "landValue": 120470,
       "landValueYear": 2027,
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 1,
+        "school": 2,
+        "park": 0,
+        "library": 0,
+        "food": 16
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": true,
@@ -7658,16 +8393,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.848
+            "tract": 0.848,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1132.0
+            "tract": 1132.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.6103
+            "tract": 0.6103,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.2391
+            "tract": 0.2391,
+            "city": 0.0961
           }
         }
       },
@@ -7810,6 +8549,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 0,
+        "school": 1,
+        "park": 4,
+        "library": 1,
+        "food": 7,
+        "nearestGrocery": {
+          "name": "Rosauers",
+          "miles": 0.5
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -7819,16 +8570,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.322
+            "tract": 0.322,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1326.0
+            "tract": 1326.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.4639
+            "tract": 0.4639,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.083
+            "tract": 0.083,
+            "city": 0.0961
           }
         }
       },
@@ -7976,6 +8731,14 @@
       "siteUseWhen": "now",
       "landValue": 95000,
       "landValueYear": 2027,
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 1,
+        "park": 2,
+        "library": 1,
+        "food": 2
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -7985,13 +8748,16 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.5454
+            "tract": 0.5454,
+            "city": 0.4117
           },
           "rentBurden": {
-            "tract": 0.5697
+            "tract": 0.5697,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0328
+            "tract": 0.0328,
+            "city": 0.0961
           }
         }
       },
@@ -8094,6 +8860,14 @@
       "transitRoutes": [
         "4"
       ],
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 1,
+        "school": 4,
+        "park": 0,
+        "library": 0,
+        "food": 15
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -8103,16 +8877,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.3844
+            "tract": 0.3844,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1322.0
+            "tract": 1322.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.6056
+            "tract": 0.6056,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0525
+            "tract": 0.0525,
+            "city": 0.0961
           }
         }
       },
@@ -8241,6 +9019,14 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 4,
+        "library": 0,
+        "food": 0
+      },
       "historicDistrict": "",
       "mfteArea": "AHEA",
       "oz2": false,
@@ -8250,16 +9036,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.4857
+            "tract": 0.4857,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1522.0
+            "tract": 1522.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.7269
+            "tract": 0.7269,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.3264
+            "tract": 0.3264,
+            "city": 0.0961
           }
         }
       },
@@ -8425,6 +9215,14 @@
       "transitRoutes": [
         "9"
       ],
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 1,
+        "park": 2,
+        "library": 1,
+        "food": 2
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -8434,13 +9232,16 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.5454
+            "tract": 0.5454,
+            "city": 0.4117
           },
           "rentBurden": {
-            "tract": 0.5697
+            "tract": 0.5697,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0328
+            "tract": 0.0328,
+            "city": 0.0961
           }
         }
       },
@@ -8557,6 +9358,18 @@
       "transitRoutes": [
         "1"
       ],
+      "walk": {
+        "grocery": 2,
+        "pharmacy": 0,
+        "school": 1,
+        "park": 9,
+        "library": 1,
+        "food": 24,
+        "nearestGrocery": {
+          "name": "Rosauers",
+          "miles": 0.3
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -8566,16 +9379,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.7977
+            "tract": 0.7977,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1230.0
+            "tract": 1230.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.6846
+            "tract": 0.6846,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": -0.0677
+            "tract": -0.0677,
+            "city": 0.0961
           }
         }
       },
@@ -8722,6 +9539,18 @@
       "transitRoutes": [
         "25"
       ],
+      "walk": {
+        "grocery": 2,
+        "pharmacy": 1,
+        "school": 2,
+        "park": 2,
+        "library": 0,
+        "food": 17,
+        "nearestGrocery": {
+          "name": "Trader Joe's",
+          "miles": 0.2
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -8731,16 +9560,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.4583
+            "tract": 0.4583,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1132.0
+            "tract": 1132.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.2052
+            "tract": 0.2052,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0192
+            "tract": 0.0192,
+            "city": 0.0961
           }
         }
       },
@@ -8906,6 +9739,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 1,
+        "school": 3,
+        "park": 4,
+        "library": 1,
+        "food": 16,
+        "nearestGrocery": {
+          "name": "Safeway",
+          "miles": 0.4
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": true,
@@ -8915,16 +9760,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.6353
+            "tract": 0.6353,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1112.0
+            "tract": 1112.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.4513
+            "tract": 0.4513,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": -0.0845
+            "tract": -0.0845,
+            "city": 0.0961
           }
         }
       },
@@ -9083,6 +9932,14 @@
       "transitRoutes": [
         "21"
       ],
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 1,
+        "park": 3,
+        "library": 1,
+        "food": 2
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -9092,16 +9949,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.322
+            "tract": 0.322,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1326.0
+            "tract": 1326.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.4639
+            "tract": 0.4639,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.083
+            "tract": 0.083,
+            "city": 0.0961
           }
         }
       },
@@ -9208,6 +10069,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 0,
+        "school": 1,
+        "park": 4,
+        "library": 0,
+        "food": 0,
+        "nearestGrocery": {
+          "name": "Buruk Mini Mart",
+          "miles": 0.1
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -9217,16 +10090,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.4285
+            "tract": 0.4285,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1111.0
+            "tract": 1111.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.5592
+            "tract": 0.5592,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0907
+            "tract": 0.0907,
+            "city": 0.0961
           }
         }
       },
@@ -9332,6 +10209,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 1,
+        "school": 3,
+        "park": 3,
+        "library": 0,
+        "food": 16,
+        "nearestGrocery": {
+          "name": "Safeway",
+          "miles": 0.1
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": true,
@@ -9341,16 +10230,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.6353
+            "tract": 0.6353,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1112.0
+            "tract": 1112.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.4513
+            "tract": 0.4513,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": -0.0845
+            "tract": -0.0845,
+            "city": 0.0961
           }
         }
       },
@@ -9503,6 +10396,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 0,
+        "school": 1,
+        "park": 1,
+        "library": 0,
+        "food": 5,
+        "nearestGrocery": {
+          "name": "Fred Meyer",
+          "miles": 0.5
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "AHEA",
       "oz2": false,
@@ -9512,13 +10417,16 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.116
+            "tract": 0.116,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1833.0
+            "tract": 1833.0,
+            "city": 1215.0
           },
           "popChange": {
-            "tract": -0.021
+            "tract": -0.021,
+            "city": 0.0961
           }
         }
       },
@@ -9660,6 +10568,14 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 1,
+        "school": 3,
+        "park": 1,
+        "library": 0,
+        "food": 15
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": true,
@@ -9669,16 +10585,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.4848
+            "tract": 0.4848,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1034.0
+            "tract": 1034.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.6553
+            "tract": 0.6553,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0554
+            "tract": 0.0554,
+            "city": 0.0961
           }
         }
       },
@@ -9791,6 +10711,18 @@
       "siteUseWhen": "now",
       "landValue": 77860,
       "landValueYear": 2027,
+      "walk": {
+        "grocery": 2,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 1,
+        "library": 0,
+        "food": 3,
+        "nearestGrocery": {
+          "name": "Huckleberry's Natural Market",
+          "miles": 0.2
+        }
+      },
       "historicDistrict": "Cannon Streetcar Suburb",
       "mfteArea": "STIA",
       "oz2": false,
@@ -9800,16 +10732,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.5356
+            "tract": 0.5356,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1089.0
+            "tract": 1089.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.3361
+            "tract": 0.3361,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0242
+            "tract": 0.0242,
+            "city": 0.0961
           }
         }
       },
@@ -9963,6 +10899,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 3,
+        "library": 1,
+        "food": 9,
+        "nearestGrocery": {
+          "name": "Rosauers",
+          "miles": 0.5
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -9972,16 +10920,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.8717
+            "tract": 0.8717,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 957.0
+            "tract": 957.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.5664
+            "tract": 0.5664,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 2.0286
+            "tract": 2.0286,
+            "city": 0.0961
           }
         }
       },
@@ -10088,6 +11040,18 @@
       "transitRoutes": [
         "21"
       ],
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 0,
+        "school": 1,
+        "park": 8,
+        "library": 0,
+        "food": 17,
+        "nearestGrocery": {
+          "name": "My Fresh Basket",
+          "miles": 0.3
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": true,
@@ -10097,16 +11061,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.848
+            "tract": 0.848,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1132.0
+            "tract": 1132.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.6103
+            "tract": 0.6103,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.2391
+            "tract": 0.2391,
+            "city": 0.0961
           }
         }
       },
@@ -10238,6 +11206,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 1,
+        "library": 0,
+        "food": 3,
+        "nearestGrocery": {
+          "name": "Safeway",
+          "miles": 0.5
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "AHEA",
       "oz2": false,
@@ -10247,16 +11227,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.6176
+            "tract": 0.6176,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1219.0
+            "tract": 1219.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.4444
+            "tract": 0.4444,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.4443
+            "tract": 0.4443,
+            "city": 0.0961
           }
         }
       },
@@ -10385,6 +11369,18 @@
         "parcels": 3,
         "of": 3
       },
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 1,
+        "school": 3,
+        "park": 2,
+        "library": 0,
+        "food": 16,
+        "nearestGrocery": {
+          "name": "Trader Joe's",
+          "miles": 0.2
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -10394,16 +11390,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.4583
+            "tract": 0.4583,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1132.0
+            "tract": 1132.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.2052
+            "tract": 0.2052,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0192
+            "tract": 0.0192,
+            "city": 0.0961
           }
         }
       },
@@ -10519,6 +11519,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 1,
+        "school": 1,
+        "park": 3,
+        "library": 0,
+        "food": 6,
+        "nearestGrocery": {
+          "name": "Asian World",
+          "miles": 0.3
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -10528,16 +11540,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.4425
+            "tract": 0.4425,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1295.0
+            "tract": 1295.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.5402
+            "tract": 0.5402,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0645
+            "tract": 0.0645,
+            "city": 0.0961
           }
         }
       },
@@ -10643,6 +11659,18 @@
       "siteUseWhen": "now",
       "landValue": 154050,
       "landValueYear": 2027,
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 0,
+        "school": 3,
+        "park": 2,
+        "library": 1,
+        "food": 8,
+        "nearestGrocery": {
+          "name": "Yoke's Fresh Market",
+          "miles": 0.3
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -10652,16 +11680,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.4425
+            "tract": 0.4425,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1295.0
+            "tract": 1295.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.5402
+            "tract": 0.5402,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0645
+            "tract": 0.0645,
+            "city": 0.0961
           }
         }
       },
@@ -10790,6 +11822,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 3,
+        "pharmacy": 0,
+        "school": 1,
+        "park": 11,
+        "library": 1,
+        "food": 51,
+        "nearestGrocery": {
+          "name": "Grocery Outlet",
+          "miles": 0.4
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": true,
@@ -10799,16 +11843,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.9285
+            "tract": 0.9285,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 809.0
+            "tract": 809.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.5491
+            "tract": 0.5491,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.4756
+            "tract": 0.4756,
+            "city": 0.0961
           }
         }
       },
@@ -10983,6 +12031,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 2,
+        "library": 0,
+        "food": 2,
+        "nearestGrocery": {
+          "name": "Fred Meyer",
+          "miles": 0.4
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": true,
@@ -10992,16 +12052,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.3305
+            "tract": 0.3305,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1107.0
+            "tract": 1107.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.7102
+            "tract": 0.7102,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": -0.0406
+            "tract": -0.0406,
+            "city": 0.0961
           }
         }
       },
@@ -11156,6 +12220,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 2,
+        "pharmacy": 0,
+        "school": 5,
+        "park": 2,
+        "library": 1,
+        "food": 6,
+        "nearestGrocery": {
+          "name": "Green's Fresh Market",
+          "miles": 0.2
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -11165,16 +12241,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.5637
+            "tract": 0.5637,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1151.0
+            "tract": 1151.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.4266
+            "tract": 0.4266,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.1274
+            "tract": 0.1274,
+            "city": 0.0961
           }
         }
       },
@@ -11291,6 +12371,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 1,
+        "school": 3,
+        "park": 2,
+        "library": 1,
+        "food": 0,
+        "nearestGrocery": {
+          "name": "Bargain Giant",
+          "miles": 0.4
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -11300,16 +12392,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.2468
+            "tract": 0.2468,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1385.0
+            "tract": 1385.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.6838
+            "tract": 0.6838,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0174
+            "tract": 0.0174,
+            "city": 0.0961
           }
         }
       },
@@ -11430,6 +12526,14 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 1,
+        "library": 0,
+        "food": 0
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -11439,13 +12543,16 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.2573
+            "tract": 0.2573,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1582.0
+            "tract": 1582.0,
+            "city": 1215.0
           },
           "popChange": {
-            "tract": -0.0073
+            "tract": -0.0073,
+            "city": 0.0961
           }
         }
       },
@@ -11583,6 +12690,14 @@
       "siteUseWhen": "now",
       "landValue": 17500,
       "landValueYear": 2027,
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 4,
+        "library": 1,
+        "food": 7
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -11592,16 +12707,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.322
+            "tract": 0.322,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1326.0
+            "tract": 1326.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.4639
+            "tract": 0.4639,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.083
+            "tract": 0.083,
+            "city": 0.0961
           }
         }
       },
@@ -11710,6 +12829,14 @@
       "transitRoutes": [
         "9"
       ],
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 1,
+        "park": 2,
+        "library": 1,
+        "food": 1
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -11719,13 +12846,16 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.5454
+            "tract": 0.5454,
+            "city": 0.4117
           },
           "rentBurden": {
-            "tract": 0.5697
+            "tract": 0.5697,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0328
+            "tract": 0.0328,
+            "city": 0.0961
           }
         }
       },
@@ -11827,6 +12957,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 2,
+        "pharmacy": 1,
+        "school": 4,
+        "park": 14,
+        "library": 0,
+        "food": 6,
+        "nearestGrocery": {
+          "name": "Super 1 Foods",
+          "miles": 0.4
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "AHEA",
       "oz2": false,
@@ -11836,13 +12978,16 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.1883
+            "tract": 0.1883,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1144.0
+            "tract": 1144.0,
+            "city": 1215.0
           },
           "popChange": {
-            "tract": 0.0749
+            "tract": 0.0749,
+            "city": 0.0961
           }
         }
       },
@@ -11949,6 +13094,18 @@
       ],
       "landValue": 75000,
       "landValueYear": 2027,
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 2,
+        "library": 0,
+        "food": 2,
+        "nearestGrocery": {
+          "name": "Fred Meyer",
+          "miles": 0.4
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": true,
@@ -11958,16 +13115,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.3305
+            "tract": 0.3305,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1107.0
+            "tract": 1107.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.7102
+            "tract": 0.7102,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": -0.0406
+            "tract": -0.0406,
+            "city": 0.0961
           }
         }
       },
@@ -12106,6 +13267,14 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 4,
+        "library": 0,
+        "food": 8
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -12115,13 +13284,16 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.5454
+            "tract": 0.5454,
+            "city": 0.4117
           },
           "rentBurden": {
-            "tract": 0.5697
+            "tract": 0.5697,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0328
+            "tract": 0.0328,
+            "city": 0.0961
           }
         }
       },
@@ -12228,6 +13400,14 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 1,
+        "park": 5,
+        "library": 1,
+        "food": 3
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -12237,16 +13417,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.322
+            "tract": 0.322,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1326.0
+            "tract": 1326.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.4639
+            "tract": 0.4639,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.083
+            "tract": 0.083,
+            "city": 0.0961
           }
         }
       },
@@ -12406,6 +13590,14 @@
       "transitRoutes": [
         "4"
       ],
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 2,
+        "library": 0,
+        "food": 0
+      },
       "historicDistrict": "",
       "mfteArea": "AHEA",
       "oz2": false,
@@ -12415,10 +13607,12 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "medianRent": {
-            "tract": 2605.0
+            "tract": 2605.0,
+            "city": 1215.0
           },
           "popChange": {
-            "tract": 1.338
+            "tract": 1.338,
+            "city": 0.0961
           }
         }
       },
@@ -12551,6 +13745,14 @@
         "parcels": 1,
         "of": 2
       },
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 1,
+        "library": 0,
+        "food": 0
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -12560,13 +13762,16 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.2573
+            "tract": 0.2573,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1582.0
+            "tract": 1582.0,
+            "city": 1215.0
           },
           "popChange": {
-            "tract": -0.0073
+            "tract": -0.0073,
+            "city": 0.0961
           }
         }
       },
@@ -12693,6 +13898,14 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 1,
+        "school": 2,
+        "park": 8,
+        "library": 1,
+        "food": 52
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": true,
@@ -12702,16 +13915,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.9285
+            "tract": 0.9285,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 809.0
+            "tract": 809.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.5491
+            "tract": 0.5491,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.4756
+            "tract": 0.4756,
+            "city": 0.0961
           }
         }
       },
@@ -12867,6 +14084,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 2,
+        "pharmacy": 1,
+        "school": 3,
+        "park": 9,
+        "library": 1,
+        "food": 4,
+        "nearestGrocery": {
+          "name": "Huckleberrys Natural Market",
+          "miles": 0.1
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "AHEA",
       "oz2": false,
@@ -12876,16 +14105,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.1283
+            "tract": 0.1283,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1111.0
+            "tract": 1111.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.8398
+            "tract": 0.8398,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.062
+            "tract": 0.062,
+            "city": 0.0961
           }
         }
       },
@@ -12995,6 +14228,18 @@
       "transitRoutes": [
         "25"
       ],
+      "walk": {
+        "grocery": 3,
+        "pharmacy": 1,
+        "school": 1,
+        "park": 3,
+        "library": 0,
+        "food": 14,
+        "nearestGrocery": {
+          "name": "Grocery & Snacks",
+          "miles": 0.1
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -13004,16 +14249,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.2599
+            "tract": 0.2599,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1063.0
+            "tract": 1063.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.496
+            "tract": 0.496,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0414
+            "tract": 0.0414,
+            "city": 0.0961
           }
         }
       },
@@ -13121,6 +14370,14 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 2,
+        "library": 0,
+        "food": 0
+      },
       "historicDistrict": "",
       "mfteArea": "AHEA",
       "oz2": false,
@@ -13130,13 +14387,16 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.2221
+            "tract": 0.2221,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1243.0
+            "tract": 1243.0,
+            "city": 1215.0
           },
           "popChange": {
-            "tract": 0.2494
+            "tract": 0.2494,
+            "city": 0.0961
           }
         }
       },
@@ -13238,6 +14498,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 1,
+        "school": 2,
+        "park": 3,
+        "library": 0,
+        "food": 13,
+        "nearestGrocery": {
+          "name": "Asian World",
+          "miles": 0.4
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -13247,16 +14519,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.3599
+            "tract": 0.3599,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1206.0
+            "tract": 1206.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.46
+            "tract": 0.46,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0195
+            "tract": 0.0195,
+            "city": 0.0961
           }
         }
       },
@@ -13393,6 +14669,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 1,
+        "school": 2,
+        "park": 4,
+        "library": 0,
+        "food": 6,
+        "nearestGrocery": {
+          "name": "Green's Fresh Market",
+          "miles": 0.2
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -13402,16 +14690,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.5637
+            "tract": 0.5637,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1151.0
+            "tract": 1151.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.4266
+            "tract": 0.4266,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.1274
+            "tract": 0.1274,
+            "city": 0.0961
           }
         }
       },
@@ -13595,6 +14887,14 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 1,
+        "library": 0,
+        "food": 0
+      },
       "historicDistrict": "",
       "mfteArea": "AHEA",
       "oz2": false,
@@ -13604,10 +14904,12 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "medianRent": {
-            "tract": 2781.0
+            "tract": 2781.0,
+            "city": 1215.0
           },
           "popChange": {
-            "tract": 0.0169
+            "tract": 0.0169,
+            "city": 0.0961
           }
         }
       },
@@ -13764,6 +15066,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 3,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 2,
+        "library": 0,
+        "food": 10,
+        "nearestGrocery": {
+          "name": "Huckleberry's Natural Market",
+          "miles": 0.1
+        }
+      },
       "historicDistrict": "Cannon Streetcar Suburb",
       "mfteArea": "STIA",
       "oz2": false,
@@ -13773,16 +15087,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.5356
+            "tract": 0.5356,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1089.0
+            "tract": 1089.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.3361
+            "tract": 0.3361,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0242
+            "tract": 0.0242,
+            "city": 0.0961
           }
         }
       },
@@ -13948,6 +15266,14 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 1,
+        "park": 2,
+        "library": 0,
+        "food": 1
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -13957,13 +15283,16 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.5454
+            "tract": 0.5454,
+            "city": 0.4117
           },
           "rentBurden": {
-            "tract": 0.5697
+            "tract": 0.5697,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0328
+            "tract": 0.0328,
+            "city": 0.0961
           }
         }
       },
@@ -14076,6 +15405,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 1,
+        "school": 0,
+        "park": 3,
+        "library": 0,
+        "food": 15,
+        "nearestGrocery": {
+          "name": "Asian World",
+          "miles": 0.2
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -14085,16 +15426,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.3599
+            "tract": 0.3599,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1206.0
+            "tract": 1206.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.46
+            "tract": 0.46,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0195
+            "tract": 0.0195,
+            "city": 0.0961
           }
         }
       },
@@ -14231,6 +15576,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 0,
+        "school": 1,
+        "park": 9,
+        "library": 0,
+        "food": 15,
+        "nearestGrocery": {
+          "name": "My Fresh Basket",
+          "miles": 0.3
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": true,
@@ -14240,16 +15597,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.848
+            "tract": 0.848,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1132.0
+            "tract": 1132.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.6103
+            "tract": 0.6103,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.2391
+            "tract": 0.2391,
+            "city": 0.0961
           }
         }
       },
@@ -14346,6 +15707,14 @@
       "siteUseWhen": "now",
       "landValue": 75000,
       "landValueYear": 2027,
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 2,
+        "library": 1,
+        "food": 5
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": true,
@@ -14355,16 +15724,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.6497
+            "tract": 0.6497,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 835.0
+            "tract": 835.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.4931
+            "tract": 0.4931,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.3293
+            "tract": 0.3293,
+            "city": 0.0961
           }
         }
       },
@@ -14470,6 +15843,14 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 1,
+        "park": 1,
+        "library": 0,
+        "food": 0
+      },
       "historicDistrict": "",
       "mfteArea": "AHEA",
       "oz2": false,
@@ -14479,10 +15860,12 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "medianRent": {
-            "tract": 1694.0
+            "tract": 1694.0,
+            "city": 1215.0
           },
           "popChange": {
-            "tract": 0.0562
+            "tract": 0.0562,
+            "city": 0.0961
           }
         }
       },
@@ -14600,6 +15983,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 3,
+        "library": 1,
+        "food": 1,
+        "nearestGrocery": {
+          "name": "Best Asian Market",
+          "miles": 0.5
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": true,
@@ -14609,16 +16004,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.6497
+            "tract": 0.6497,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 835.0
+            "tract": 835.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.4931
+            "tract": 0.4931,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.3293
+            "tract": 0.3293,
+            "city": 0.0961
           }
         }
       },
@@ -14726,6 +16125,14 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 2,
+        "library": 0,
+        "food": 0
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -14735,16 +16142,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.586
+            "tract": 0.586,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1306.0
+            "tract": 1306.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.4099
+            "tract": 0.4099,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.099
+            "tract": 0.099,
+            "city": 0.0961
           }
         }
       },
@@ -14836,6 +16247,14 @@
       "transitRoutes": [
         "33"
       ],
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 0,
+        "library": 0,
+        "food": 2
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -14845,16 +16264,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.518
+            "tract": 0.518,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1003.0
+            "tract": 1003.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.6074
+            "tract": 0.6074,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0819
+            "tract": 0.0819,
+            "city": 0.0961
           }
         }
       },
@@ -14958,6 +16381,18 @@
       "siteUseWhen": "now",
       "landValue": 147080,
       "landValueYear": 2027,
+      "walk": {
+        "grocery": 2,
+        "pharmacy": 0,
+        "school": 5,
+        "park": 2,
+        "library": 0,
+        "food": 6,
+        "nearestGrocery": {
+          "name": "Green's Fresh Market",
+          "miles": 0.2
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -14967,16 +16402,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.5637
+            "tract": 0.5637,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1151.0
+            "tract": 1151.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.4266
+            "tract": 0.4266,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.1274
+            "tract": 0.1274,
+            "city": 0.0961
           }
         }
       },
@@ -15074,6 +16513,14 @@
       "siteUseWhen": "now",
       "landValue": 110000,
       "landValueYear": 2027,
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 1,
+        "park": 3,
+        "library": 0,
+        "food": 0
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -15083,16 +16530,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.322
+            "tract": 0.322,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1326.0
+            "tract": 1326.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.4639
+            "tract": 0.4639,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.083
+            "tract": 0.083,
+            "city": 0.0961
           }
         }
       },
@@ -15234,6 +16685,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 1,
+        "library": 1,
+        "food": 12,
+        "nearestGrocery": {
+          "name": "Main Market Coop",
+          "miles": 0.4
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": true,
@@ -15243,16 +16706,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.6497
+            "tract": 0.6497,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 835.0
+            "tract": 835.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.4931
+            "tract": 0.4931,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.3293
+            "tract": 0.3293,
+            "city": 0.0961
           }
         }
       },
@@ -15504,6 +16971,14 @@
       "transitRoutes": [
         "33"
       ],
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 1,
+        "library": 0,
+        "food": 0
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -15513,13 +16988,16 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.2573
+            "tract": 0.2573,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1582.0
+            "tract": 1582.0,
+            "city": 1215.0
           },
           "popChange": {
-            "tract": -0.0073
+            "tract": -0.0073,
+            "city": 0.0961
           }
         }
       },
@@ -15637,6 +17115,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 2,
+        "pharmacy": 1,
+        "school": 0,
+        "park": 3,
+        "library": 0,
+        "food": 10,
+        "nearestGrocery": {
+          "name": "Natural Grocers",
+          "miles": 0.4
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -15646,16 +17136,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.4425
+            "tract": 0.4425,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1295.0
+            "tract": 1295.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.5402
+            "tract": 0.5402,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0645
+            "tract": 0.0645,
+            "city": 0.0961
           }
         }
       },
@@ -15763,6 +17257,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 0,
+        "school": 3,
+        "park": 1,
+        "library": 0,
+        "food": 13,
+        "nearestGrocery": {
+          "name": "Yoke's Fresh Market",
+          "miles": 0.4
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -15772,13 +17278,16 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.7297
+            "tract": 0.7297,
+            "city": 0.4117
           },
           "rentBurden": {
-            "tract": 0.6428
+            "tract": 0.6428,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": -0.0245
+            "tract": -0.0245,
+            "city": 0.0961
           }
         }
       },
@@ -15884,6 +17393,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 0,
+        "school": 1,
+        "park": 2,
+        "library": 0,
+        "food": 3,
+        "nearestGrocery": {
+          "name": "Fred Meyer",
+          "miles": 0.4
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": true,
@@ -15893,16 +17414,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.3305
+            "tract": 0.3305,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1107.0
+            "tract": 1107.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.7102
+            "tract": 0.7102,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": -0.0406
+            "tract": -0.0406,
+            "city": 0.0961
           }
         }
       },
@@ -16032,6 +17557,18 @@
       "transitRoutes": [
         "4"
       ],
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 1,
+        "school": 3,
+        "park": 1,
+        "library": 0,
+        "food": 20,
+        "nearestGrocery": {
+          "name": "My Fresh Basket",
+          "miles": 0.4
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": true,
@@ -16041,16 +17578,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.4848
+            "tract": 0.4848,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1034.0
+            "tract": 1034.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.6553
+            "tract": 0.6553,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0554
+            "tract": 0.0554,
+            "city": 0.0961
           }
         }
       },
@@ -16158,6 +17699,14 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 3,
+        "library": 0,
+        "food": 3
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": true,
@@ -16167,16 +17716,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.6497
+            "tract": 0.6497,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 835.0
+            "tract": 835.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.4931
+            "tract": 0.4931,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.3293
+            "tract": 0.3293,
+            "city": 0.0961
           }
         }
       },
@@ -16280,6 +17833,14 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 2,
+        "park": 2,
+        "library": 0,
+        "food": 2
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -16289,16 +17850,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.4583
+            "tract": 0.4583,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1132.0
+            "tract": 1132.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.2052
+            "tract": 0.2052,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0192
+            "tract": 0.0192,
+            "city": 0.0961
           }
         }
       },
@@ -16390,6 +17955,18 @@
       "siteUseWhen": "now",
       "landValue": 80000,
       "landValueYear": 2027,
+      "walk": {
+        "grocery": 2,
+        "pharmacy": 0,
+        "school": 3,
+        "park": 0,
+        "library": 1,
+        "food": 12,
+        "nearestGrocery": {
+          "name": "Safeway",
+          "miles": 0.3
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -16399,13 +17976,16 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.2468
+            "tract": 0.2468,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1433.0
+            "tract": 1433.0,
+            "city": 1215.0
           },
           "popChange": {
-            "tract": 0.0202
+            "tract": 0.0202,
+            "city": 0.0961
           }
         }
       },
@@ -16522,6 +18102,14 @@
       "transitRoutes": [
         "20"
       ],
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 2,
+        "park": 2,
+        "library": 1,
+        "food": 0
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -16531,16 +18119,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.7977
+            "tract": 0.7977,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1230.0
+            "tract": 1230.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.6846
+            "tract": 0.6846,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": -0.0677
+            "tract": -0.0677,
+            "city": 0.0961
           }
         }
       },
@@ -16644,6 +18236,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 0,
+        "school": 1,
+        "park": 2,
+        "library": 0,
+        "food": 2,
+        "nearestGrocery": {
+          "name": "Fred Meyer",
+          "miles": 0.2
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "AHEA",
       "oz2": false,
@@ -16653,13 +18257,16 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.116
+            "tract": 0.116,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1833.0
+            "tract": 1833.0,
+            "city": 1215.0
           },
           "popChange": {
-            "tract": -0.021
+            "tract": -0.021,
+            "city": 0.0961
           }
         }
       },
@@ -16751,6 +18358,18 @@
       "siteUseWhen": "now",
       "landValue": 60000,
       "landValueYear": 2027,
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 0,
+        "school": 1,
+        "park": 1,
+        "library": 0,
+        "food": 1,
+        "nearestGrocery": {
+          "name": "Fred Meyer",
+          "miles": 0.4
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": true,
@@ -16760,16 +18379,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.3305
+            "tract": 0.3305,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1107.0
+            "tract": 1107.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.7102
+            "tract": 0.7102,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": -0.0406
+            "tract": -0.0406,
+            "city": 0.0961
           }
         }
       },
@@ -16865,6 +18488,14 @@
       "siteUseWhen": "now",
       "landValue": 446490,
       "landValueYear": 2027,
+      "walk": {
+        "grocery": 0,
+        "pharmacy": 0,
+        "school": 0,
+        "park": 6,
+        "library": 0,
+        "food": 2
+      },
       "historicDistrict": "",
       "mfteArea": "AHEA",
       "oz2": false,
@@ -16874,16 +18505,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.2072
+            "tract": 0.2072,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1636.0
+            "tract": 1636.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.4722
+            "tract": 0.4722,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.0071
+            "tract": 0.0071,
+            "city": 0.0961
           }
         }
       },
@@ -16999,6 +18634,18 @@
         "parcels": 1,
         "of": 1
       },
+      "walk": {
+        "grocery": 1,
+        "pharmacy": 1,
+        "school": 4,
+        "park": 3,
+        "library": 0,
+        "food": 5,
+        "nearestGrocery": {
+          "name": "Green's Fresh Market",
+          "miles": 0.3
+        }
+      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -17008,16 +18655,20 @@
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.5637
+            "tract": 0.5637,
+            "city": 0.4117
           },
           "medianRent": {
-            "tract": 1151.0
+            "tract": 1151.0,
+            "city": 1215.0
           },
           "rentBurden": {
-            "tract": 0.4266
+            "tract": 0.4266,
+            "city": 0.5291
           },
           "popChange": {
-            "tract": 0.1274
+            "tract": 0.1274,
+            "city": 0.0961
           }
         }
       },
