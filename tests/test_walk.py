@@ -34,7 +34,7 @@ payload = {"elements": [
     node(2, -600, 0, shop="supermarket", name="Safeway"),
     node(3, 2000, 0, shop="supermarket", name="Far Foods"),          # 1.2 miles: out
     node(4, 0, 100, shop="convenience", name="Corner Mart"),          # not a grocery
-    node(5, 0, 200, amenity="pharmacy", name="Rite Aid"),
+    node(5, 0, 200, amenity="pharmacy", name="Rite Aid"),            # left out (#88)
     node(6, 0, -300, amenity="cafe"), node(7, 0, -310, amenity="restaurant"), node(8, 0, -320, amenity="fast_food"),
     {"type": "way", "id": 9, "center": dict(zip(("lat", "lon"), at(500, 500))), "tags": {"amenity": "school", "name": "Roosevelt"}},
     node(10, 0, 900, amenity="library"),                               # 900 m: out
@@ -46,17 +46,17 @@ payload = {"elements": [
 ]}
 places = walk.parse(payload)
 cats = sorted(p[2] for p in places["points"])
-check(cats == ["food", "food", "grocery", "grocery", "grocery", "library", "pharmacy", "school"], cats)
+check(cats == ["food", "food", "grocery", "grocery", "grocery", "library", "school"], f"pharmacies left out {cats}")
 check([p[0] for p in places["parks"]] == ["Big Park", "Far Park"], places["parks"])
 
 w = walk.walk_for(LAT, LNG, places)
 check(w["grocery"] == 2 and w["nearestGrocery"] == {"name": "Rosauers", "miles": 0.2}, w)
-check(w["pharmacy"] == 1 and w["school"] == 1 and w["library"] == 0 and w["food"] == 2, f"counts, fast food left out {w}")
+check("pharmacy" not in w and w["school"] == 1 and w["library"] == 0 and w["food"] == 2, f"counts, fast food left out {w}")
 check(w["park"] == 1, f"a big park counts by its nearest edge, a far one doesn't {w}")
 inside = walk.walk_for(*at(1500, 0), places)
 check(inside["park"] >= 1, "a site inside a park counts it")
 far = walk.walk_for(*at(-5000, -5000), places)
-check(all(far[c] == 0 for c in walk.CATEGORIES) and "nearestGrocery" not in far, f"zeros kept {far}")
+check(all(far[c] == 0 for c in walk.CATEGORIES) and far["nearestGrocery"]["name"] == "Safeway", f"zeros kept, nearest store at any distance {far}")
 
 # Simplifying a straight edge keeps the corners only.
 line = [[47.66, -117.42 + i * 0.0001] for i in range(20)]

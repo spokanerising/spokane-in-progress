@@ -1559,11 +1559,11 @@ function neighborhoodRows(p) {
   return rows;
 }
 
-// "2 grocery stores (nearest: Rosauers, 0.3 mile), a pharmacy, 3 parks and
+// "2 grocery stores (nearest: Rosauers, 0.3 mile), a school, 3 parks and
 // 14 cafés and restaurants" (walk.py, #88). No grocery store is said out
 // loud; other places just don't appear when there are none.
 const WALK_WORDS = {
-  grocery: ["grocery store", "grocery stores"], pharmacy: ["pharmacy", "pharmacies"], school: ["school", "schools"],
+  grocery: ["grocery store", "grocery stores"], school: ["school", "schools"],
   park: ["park", "parks"], library: ["library", "libraries"], food: ["café or restaurant", "cafés and restaurants"],
 };
 function walkLine(w) {
@@ -1574,9 +1574,10 @@ function walkLine(w) {
     const mi = g ? (g.miles < 0.1 ? "under 0.1 mile" : `${g.miles.toFixed(1)} mile`) : "";
     parts.push(say("grocery") + (g ? ` (nearest: ${g.name}, ${mi})` : ""));
   } else {
-    parts.push("no grocery store");
+    const g = w.nearestGrocery;
+    parts.push(`no grocery store within ½ mile${g ? ` (nearest: ${g.name}, ${g.miles.toFixed(1)} miles)` : ""}`);
   }
-  ["pharmacy", "school", "park", "library", "food"].forEach((k) => { if (w[k] > 0) parts.push(say(k)); });
+  ["school", "park", "library", "food"].forEach((k) => { if (w[k] > 0) parts.push(say(k)); });
   const text = parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}` : parts[0];
   return text[0].toUpperCase() + text.slice(1);
 }
@@ -1627,8 +1628,10 @@ function designationTags(p) {
   const tags = [];
   const tag = (id, term, rest, color) => tags.push(`<li style="--tag:var(${color})">${glossId(id, term)}${rest ? ` <span>${escapeHtml(rest)}</span>` : ""}</li>`);
   if (p.historicDistrict) tag("local-historic-district", "Historic district", p.historicDistrict, "--line-historic");
-  if (p.mfteArea === "STIA") tag("mfte", "MFTE-eligible area", "could qualify for an 8-, 12- or 20-year tax exemption", "--line-mfte");
-  if (p.mfteArea === "AHEA") tag("mfte", "MFTE-eligible area", "could qualify for a 12- or 20-year tax exemption", "--line-mfte");
+  // Which MFTE area, by the terms it allows (the 8-year term only in the
+  // Targeted Investment Area).
+  if (p.mfteArea === "STIA") tag("mfte", "MFTE-eligible: 8, 12 or 20 years", "Targeted Investment Area", "--line-mfte");
+  if (p.mfteArea === "AHEA") tag("mfte", "MFTE-eligible: 12 or 20 years", "Affordable Housing Emphasis Area", "--line-mfte");
   if (p.oz2 === true) {
     tag("opportunity-zone", "In an Opportunity Zone", new Date() < new Date("2027-01-01T00:00:00-08:00") ? "from Jan. 1, 2027" : "", "--line-oz");
   }
@@ -1641,6 +1644,26 @@ function designationTags(p) {
     tag("wildfire-hazard", "Wildfire hazard", `${FIRE_LEVELS[p.fireHazard]}${fireDraft() ? " (draft map)" : ""}`, `--fire-${p.fireHazard + 1}`);
   }
   return tags.length ? `<ul class="ptags" aria-label="Designated areas">${tags.join("")}</ul>` : "";
+}
+
+// In the news (#88): up to three links Anthony adds in the editor, newest
+// first. Spokane Rising columns carry a small label.
+function newsSection(p) {
+  const items = (p.news || []).filter((n) => n && /^https?:\/\//i.test(n.url || ""));
+  if (!items.length) return "";
+  const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
+  const li = (n) => {
+    const meta = [n.outlet, n.date ? apDate(n.date) : ""].filter(Boolean).map(escapeHtml).join(" · ");
+    return `<li>
+        ${n.column ? `<span class="pnews__col">Spokane Rising</span>` : ""}
+        <a href="${escapeHtml(n.url)}" target="_blank" rel="noopener">${escapeHtml(n.headline || n.outlet || host(n.url))}</a>
+        ${meta ? `<small>${meta}</small>` : ""}
+      </li>`;
+  };
+  return `<section class="psec" id="news" aria-labelledby="h-news">
+      <h3 class="psec__hed" id="h-news">In the news</h3>
+      <ul class="pnews">${items.map(li).join("")}</ul>
+    </section>`;
 }
 
 // One short source line under a section, naming only what it showed.
@@ -1998,6 +2021,7 @@ function projectPage(project, stage, color) {
     ${specSection("building", "The building", [...building, ...others])}
     ${specSection("people", "Who’s behind it", people)}
     ${specSection("progress", "Progress", progress, timeline(project) + permitsTable(project))}
+    ${newsSection(project)}
     ${specSection("site", "The site", site, tags + sectionSources(siteSources))}
     ${specSection("neighborhood", "The neighborhood", hood, tractTable(project) + sectionSources(hoodSources))}
 

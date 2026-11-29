@@ -1,7 +1,10 @@
 """The 10-minute walk line on project pages (#88, phase 4).
 
 "Within a 10-minute walk: 2 grocery stores (nearest: Rosauers, 0.3 mile),
-a pharmacy, 2 schools, 3 parks, a library and 14 cafés and restaurants."
+2 schools, 3 parks, a library and 14 cafés and restaurants."
+
+Pharmacies were left out after the first live run: OpenStreetMap had only
+14 in the whole city, far fewer than there are (#88).
 
 Source: OpenStreetMap, through one Overpass API query covering the city,
 at most once a week. The places are saved in data/walk-places.json, so
@@ -15,7 +18,6 @@ Method:
   edge is near counts, and a site inside a park counts too.
 - Categories (OSM tags):
     grocery   shop=supermarket, shop=greengrocer (not convenience stores)
-    pharmacy  amenity=pharmacy
     school    amenity=school
     park      leisure=park
     library   amenity=library
@@ -23,7 +25,8 @@ Method:
 
 Each project with a map point gets "walk": {"grocery": 2, ..., "food": 14,
 "nearestGrocery": {"name": "Rosauers", "miles": 0.3}}. Zeros are kept, so
-the page can say there's no grocery store nearby.
+the page can say there's no grocery store nearby; nearestGrocery is the
+nearest one at any distance, so the page can say how far it is.
 
 Standard library only.
 """
@@ -40,12 +43,12 @@ REFRESH_DAYS = 7
 STALE_DAYS = 30            # older than this and the build notes say so
 RADIUS_M = 804.672         # ½ mile
 BBOX = (47.57, -117.57, 47.78, -117.28)   # the city plus ½ mile
-CATEGORIES = ("grocery", "pharmacy", "school", "park", "library", "food")
+CATEGORIES = ("grocery", "school", "park", "library", "food")
 
 QUERY = """[out:json][timeout:150];
 (
   nwr["shop"~"^(supermarket|greengrocer)$"]({b});
-  nwr["amenity"~"^(pharmacy|school|library|cafe|restaurant)$"]({b});
+  nwr["amenity"~"^(school|library|cafe|restaurant)$"]({b});
 );
 out center tags;
 (
@@ -69,7 +72,7 @@ def category(tags):
     shop, amenity = tags.get("shop"), tags.get("amenity")
     if shop in ("supermarket", "greengrocer"):
         return "grocery"
-    if amenity in ("pharmacy", "school", "library"):
+    if amenity in ("school", "library"):
         return amenity
     if amenity in ("cafe", "restaurant"):
         return "food"
@@ -180,8 +183,10 @@ def walk_for(lat, lng, places):
         d = math.hypot(px - here[0], py - here[1])
         if d <= RADIUS_M and cat in out:
             out[cat] += 1
-            if cat == "grocery" and (nearest is None or d < nearest[0]):
-                nearest = (d, name)
+        # The nearest grocery store at any distance, so "none within ½ mile"
+        # can still say how far the nearest one is.
+        if cat == "grocery" and name and (nearest is None or d < nearest[0]):
+            nearest = (d, name)
     for _name, rings in places["parks"]:
         if park_dist(here, rings) <= RADIUS_M:
             out["park"] += 1

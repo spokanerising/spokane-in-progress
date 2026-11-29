@@ -45,6 +45,7 @@
     ["architect", "Architect", "text", (p) => fieldValue(p, "Architect"), "Who's behind it"],
     ["permitUrl", "Permit application link", "url", (p) => fieldValue(p, "Permit application"), "Links"],
     ["sourceUrls", "Sources (one link per line)", "urls", (p) => (p.sourceUrls || []).join("\n"), "Links"],
+    ["news", "Coverage of this project, up to three links (Spokane Rising columns too)", "news", (p) => JSON.stringify(p.news || []), "In the news"],
     ["imageUrl", "Picture (link)", "url", (p) => p.imageUrl, "Picture and PDF"],
     ["imageCredit", "Picture credit", "text", (p) => p.imageCredit, "Picture and PDF"],
     ["imagePermission", "Picture permission", "permission", (p) => (p.imageUrl ? "granted" : ""), "Picture and PDF"],
@@ -61,7 +62,21 @@
   const handTyped = (s) => (s === "sheet" ? "typed in by hand" : s);
   const SOURCE_NOTE = { units: (p) => handTyped(p.unitsSource), status: (p) => handTyped(p.stageSource) };
 
+  // In the news (#88): the hidden input holds the slots as JSON; blank slots
+  // drop out, so an untouched form compares equal to what was loaded.
+  const NEWS_KEYS = ["url", "headline", "outlet", "date"];
+  const newsList = (v) => {
+    let list = [];
+    try { list = JSON.parse(String(v || "[]")); } catch { list = []; }
+    return (Array.isArray(list) ? list : []).filter((n) => n && String(n.url || "").trim()).map((n) => {
+      const out = {};
+      NEWS_KEYS.forEach((k) => { const t = String(n[k] || "").trim(); if (t) out[k] = t; });
+      if (n.column === true) out.column = true;
+      return out;
+    });
+  };
   const norm = (type, v) => {
+    if (type === "news") return JSON.stringify(newsList(v));
     const s = String(v ?? "").trim();
     if (type === "int") return digits(s);
     if (type === "float") return s === "" ? "" : String(Number(s));
@@ -69,6 +84,7 @@
     return s;
   };
   const outgoing = (type, v) => {
+    if (type === "news") return JSON.parse(v);
     if (type === "urls") return norm(type, v).split("\n").filter(Boolean);
     if (type === "int" || type === "float") return v === "" ? null : Number(v);
     return v === "" ? null : v;
@@ -292,6 +308,24 @@
 
   function inputHtml(key, type, value, p) {
     const id = `ed-${key}`;
+    if (type === "news") {
+      const list = newsList(value);
+      const slot = (n, i) => `
+        <div class="ednews__item" data-slot="${i}">
+          <p class="ednews__n">Link ${i + 1}</p>
+          <input type="url" placeholder="https://" data-n="url" aria-label="Link ${i + 1}: web address" value="${esc(n.url || "")}">
+          <button type="button" class="linkbtn" data-fill>Fill in from link</button>
+          <input type="text" placeholder="Headline" data-n="headline" aria-label="Link ${i + 1}: headline" value="${esc(n.headline || "")}">
+          <div class="ednews__row">
+            <input type="text" placeholder="Outlet" data-n="outlet" aria-label="Link ${i + 1}: outlet" value="${esc(n.outlet || "")}">
+            <input type="date" data-n="date" aria-label="Link ${i + 1}: date" value="${esc(n.date || "")}">
+          </div>
+          <label class="ednews__col"><input type="checkbox" data-n="column"${n.column ? " checked" : ""}> A Spokane Rising column</label>
+          <p class="ednews__msg" role="status"></p>
+        </div>`;
+      return `<input type="hidden" id="${id}" name="${key}" value="${esc(JSON.stringify(list))}">
+        <div class="ednews">${[0, 1, 2].map((i) => slot(list[i] || {}, i)).join("")}</div>`;
+    }
     if (type === "textarea" || type === "urls") {
       return `<textarea id="${id}" name="${key}" rows="${type === "urls" ? 3 : 4}">${esc(value)}</textarea>`;
     }
@@ -377,6 +411,64 @@
       </form>`;
   }
 
+  // Outlets by web address, filled in when the box is empty.
+  const OUTLETS = {
+    "spokesman.com": "The Spokesman-Review", "inlander.com": "The Inlander", "spokanejournal.com": "Spokane Journal of Business",
+    "rangemedia.co": "RANGE", "krem.com": "KREM", "kxly.com": "KXLY", "4newsnow.com": "KXLY", "khq.com": "KHQ",
+    "spokanepublicradio.org": "Spokane Public Radio", "nwpb.org": "Northwest Public Broadcasting",
+    "seattletimes.com": "The Seattle Times", "spokanecity.org": "City of Spokane", "my.spokanecity.org": "City of Spokane",
+  };
+  function outletFor(url) {
+    let host = "";
+    try { host = new URL(url).hostname.toLowerCase().replace(/^www\./, ""); } catch { return ""; }
+    const hit = Object.keys(OUTLETS).find((d) => host === d || host.endsWith("." + d));
+    return hit ? OUTLETS[hit] : "";
+  }
+
+  // Keeps the hidden JSON in step with the three slots, fills the outlet from
+  // the address, and asks /api/linkinfo for the headline and date on request.
+  function wireNews(box) {
+    const hidden = box.closest(".edfield").querySelector('input[name="news"]');
+    const slots = [...box.querySelectorAll(".ednews__item")];
+    const read = () => slots.map((s) => {
+      const n = {};
+      s.querySelectorAll("[data-n]").forEach((el) => { n[el.dataset.n] = el.type === "checkbox" ? el.checked : el.value.trim(); });
+      return n;
+    });
+    const sync = () => (hidden.value = JSON.stringify(read()));
+    slots.forEach((s) => {
+      const field = (n) => s.querySelector(`[data-n="${n}"]`);
+      const msg = s.querySelector(".ednews__msg");
+      s.addEventListener("input", sync);
+      s.addEventListener("change", sync);
+      field("url").addEventListener("change", () => {
+        if (!field("outlet").value.trim()) field("outlet").value = outletFor(field("url").value.trim());
+        if (/inlander\.com\/.*spokane-rising/i.test(field("url").value)) field("column").checked = true;
+        sync();
+      });
+      s.querySelector("[data-fill]").addEventListener("click", async () => {
+        const url = field("url").value.trim();
+        if (!/^https?:\/\//i.test(url)) { msg.textContent = "Paste the link first."; return; }
+        msg.textContent = "Reading the page…";
+        try {
+          const res = await fetch("/api/linkinfo", {
+            method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" },
+            body: JSON.stringify({ url }),
+          });
+          const got = await res.json().catch(() => ({}));
+          if (!res.ok) { msg.textContent = got.error || "Couldn't read that page. Type the details in instead."; return; }
+          if (got.headline) field("headline").value = got.headline;
+          if (got.date) field("date").value = got.date;
+          if (!field("outlet").value.trim()) field("outlet").value = outletFor(url) || got.outlet || "";
+          msg.textContent = got.date ? "Filled in. Check the headline and date." : "Filled in. The page has no date, so add it.";
+          sync();
+        } catch {
+          msg.textContent = "Couldn't reach the server. Type the details in instead.";
+        }
+      });
+    });
+  }
+
   function open(p) {
     if (!dialog) {
       dialog = document.createElement("dialog");
@@ -397,7 +489,7 @@
       const on = !resets.has(key);
       on ? resets.add(key) : resets.delete(key);
       row.classList.toggle("is-reset", on);
-      row.querySelector("input, select, textarea").disabled = on;
+      row.querySelectorAll("input, select, textarea, button:not([data-reset])").forEach((x) => (x.disabled = on));
       b.textContent = on ? "Keep my edit" : "Reset to automatic";
       say(on ? `${row.querySelector("label").textContent} goes back to the automatic value when you save.` : "");
     }));
@@ -420,6 +512,8 @@
       }
       send(p, u.set, u.unset, u.was, `Undo of the edit on ${day(list[i].at)}`, false, say);
     }));
+
+    dialog.querySelectorAll(".ednews").forEach(wireNews);
 
     dialog.querySelectorAll("[data-upload]").forEach((input) => input.addEventListener("change", () => {
       const file = input.files && input.files[0];

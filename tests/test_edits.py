@@ -181,4 +181,20 @@ for was, expect in (({"units": 40}, "you set 50 units; city permit report now sa
     out, w = run([{"project": "city-b1bldc", "at": "2026-11-27T10:00:00Z", "set": {"units": 50}, "was": was}])
     check(out["city-b1bldc"]["units"] == 50 and any(expect in x for x in w), f"units change since the edit noted {w}")
 
+# In the news (#88): up to three links, newest first, blank slots dropped.
+news = [{"url": "https://www.spokesman.com/a", "headline": "Older", "outlet": "The Spokesman-Review", "date": "2026-05-01"},
+        {"url": " "},
+        {"url": "https://www.inlander.com/b", "headline": "  Newer  ", "outlet": "The Inlander", "date": "2026-11-03", "column": True},
+        {"url": "https://krem.com/c", "headline": "Undated"}]
+out, w = run([{"project": "city-b1bldc", "at": "2026-11-28T10:00:00Z", "set": {"news": news}}])
+got = out["city-b1bldc"]["news"]
+check([n["headline"] for n in got] == ["Newer", "Older", "Undated"] and got[0]["column"] is True and "column" not in got[1], f"news sorted {got}")
+check(not w and "news" in out["city-b1bldc"]["edited"], f"news edit applied {w}")
+out, w = run([{"project": "city-b1bldc", "at": "2026-11-28T10:00:00Z", "set": {"news": [{"url": f"https://n.example/{i}"} for i in range(4)]}}])
+check("news" not in out["city-b1bldc"] and any("more than 3 links" in x for x in w), f"four links refused {w}")
+out, w = run([{"project": "city-b1bldc", "at": "2026-11-28T10:00:00Z", "set": {"news": [{"url": "javascript:alert(1)"}]}}])
+check("news" not in out["city-b1bldc"] and any("isn't a web address" in x for x in w), f"bad link refused {w}")
+out, w = run([{"project": "city-b1bldc", "at": "2026-11-28T10:00:00Z", "set": {"news": []}}])
+check(out["city-b1bldc"]["news"] == [], "emptied")
+
 print(f"{checks} checks passed")

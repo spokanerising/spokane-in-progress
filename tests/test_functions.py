@@ -105,7 +105,20 @@ await bad({ project: "p", set: { status: "Soon" } }, "bad stage");
 await bad({ project: "p", set: { units: "lots" } }, "bad number");
 await bad({ project: "p", set: {} }, "nothing changed");
 await bad({ project: "p", set: { name: "x".repeat(6000) } }, "too long");
+// In the news (#88): up to 3 links, web addresses only, dates as dates.
+await bad({ project: "p", set: { news: [{ url: "javascript:alert(1)" }] } }, "news: bad link");
+await bad({ project: "p", set: { news: [1, 2, 3, 4].map((i) => ({ url: `https://n.example/${i}` })) } }, "news: four links");
+await bad({ project: "p", set: { news: [{ url: "https://n.example/a", date: "last week" }] } }, "news: bad date");
+await bad({ project: "p", set: { news: "https://n.example/a" } }, "news: not a list");
 check(github.length === 0, "nothing committed for refused edits");
+github = [];
+r = await call(edit.onRequestPost, { tok: token({}), method: "POST", body: { project: "p", set: { news: [
+  { url: " https://www.inlander.com/news/spokane-rising-x ", headline: " A column ", outlet: "The Inlander", date: "2026-11-03", column: true },
+  { url: "", headline: "blank slot" }] } } });
+const newsRec = JSON.parse(Buffer.from(github[0].body.content, "base64").toString("utf8"));
+check(r.status === 200 && newsRec.set.news.length === 1 && newsRec.set.news[0].url === "https://www.inlander.com/news/spokane-rising-x"
+      && newsRec.set.news[0].headline === "A column" && newsRec.set.news[0].column === true, "news saved, blank slot dropped " + JSON.stringify(newsRec.set.news));
+github = [];
 r = await call(edit.onRequestPost, { tok: token({ email: "x@y.z" }), method: "POST", body: good });
 check(r.status === 401 && github.length === 0, "only the editor can save");
 // Accepted shapes
@@ -279,6 +292,35 @@ const top = r.body.errors.find((e) => e.message === "TypeError: x is undefined")
 check(top && top.count === 2 && top.pages.join() === "/,/stats", "grouped by message " + JSON.stringify(top));
 check(r.body.errors.some((e) => e.kind === "csp" && /connect-src: https:\/\/new\.example/.test(e.message)), "CSP reports listed");
 check((await call(errs.onRequestGet, { e: { ...env, MEDIA: EMEDIA } })).status === 401, "the list needs the editor's sign-in");
+// ---- /api/linkinfo (#88): the article's own tags, for "Fill in from link" ----
+const li = await import("./linkinfo.mjs");
+const page = `<html><head><title>Old title | The Inlander</title>
+  <meta content="Spokane Rising: The &#8216;missing middle&#8217; arrives | The Inlander" property="og:title">
+  <meta property="og:site_name" content="The Inlander">
+  <meta property="article:published_time" content="2026-11-03T08:00:00-08:00"></head><body>…</body></html>`;
+let tg = li.readTags(page);
+check(tg.headline === "Spokane Rising: The ‘missing middle’ arrives" && tg.outlet === "The Inlander" && tg.date === "2026-11-03", "tags read " + JSON.stringify(tg));
+tg = li.readTags(`<title>Plain page</title><script type="application/ld+json">{"datePublished":"2025-06-01T00:00:00Z"}</script>`);
+check(tg.headline === "Plain page" && tg.date === "2025-06-01" && tg.outlet === "", "title and JSON-LD date " + JSON.stringify(tg));
+const realFetch = globalThis.fetch;
+let asked = [];
+globalThis.fetch = async (url) => { asked.push(String(url)); return new Response(page, { headers: { "content-type": "text/html" } }); };
+const ask = async (url) => { const res = await li.onRequestPost({ request: new Request("https://x/api/linkinfo", { method: "POST", body: JSON.stringify({ url }) }) }); return [res.status, await res.json()]; };
+let [st, got] = await ask("https://www.inlander.com/news/x");
+check(st === 200 && got.date === "2026-11-03" && asked.length === 1, "linkinfo answers " + JSON.stringify(got));
+for (const badUrl of ["http://localhost/x", "http://169.254.169.254/latest", "file:///etc/passwd", "https://[::1]/", "not a url"]) {
+  [st] = await ask(badUrl);
+  check(st === 400, "refused " + badUrl);
+}
+check(asked.length === 1, "refused links are never fetched");
+globalThis.fetch = async () => new Response("nope", { status: 403 });
+[st, got] = await ask("https://paywalled.example/a");
+check(st === 502 && /403/.test(got.error), "a site that refuses says so");
+globalThis.fetch = async () => new Response("<html><body>no tags</body></html>");
+[st] = await ask("https://bare.example/a");
+check(st === 422, "no tags: nothing to fill");
+globalThis.fetch = realFetch;
+
 console.log(`${ok} checks passed`);
 """
 
@@ -288,6 +330,7 @@ for name in ("_middleware", "edit", "me", "upload", "project", "report"):
 shutil.copy(os.path.join(FUNCS, "..", "media", "[[path]].js"), os.path.join(d, "media.mjs"))
 shutil.copy(os.path.join(FUNCS, "..", "oops.js"), os.path.join(d, "oops.mjs"))
 shutil.copy(os.path.join(FUNCS, "errors.js"), os.path.join(d, "errors.mjs"))
+shutil.copy(os.path.join(FUNCS, "linkinfo.js"), os.path.join(d, "linkinfo.mjs"))
 open(os.path.join(d, "run.mjs"), "w").write(SCRIPT)
 result = subprocess.run(["node", "run.mjs"], cwd=d, capture_output=True, text=True)
 print(result.stdout.strip() or result.stderr.strip())
