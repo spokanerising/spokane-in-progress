@@ -89,6 +89,10 @@ docp["docUrl"] = "https://example.org/plans.pdf"; docp["docLabel"] = "Design rev
 big.update({"siteUse": "Single-family home (2 parcels)", "siteUseWhen": "now", "landValue": 1234567,
             "landValueYear": 2026, "acres": 0.5, "lastSale": {"date": "2024-03-01", "price": 900000, "parcels": 2, "of": 3}})
 pic.update({"siteUse": "Church", "siteUseWhen": "before", "landValue": 400000, "acres": 2.0})
+# The tract table (#88 phase 3): a city figure missing for one row.
+big.update({"tract": "53063002502", "tractFacts": {"vintage": "ACS 2020–2024", "rows": {
+    "renterShare": {"tract": 0.712, "city": 0.468}, "medianRent": {"tract": 1393, "city": 1190},
+    "popChange": {"tract": -0.0186}}}})
 json.dump(data, open(os.path.join(site, "projects.json"), "w"))
 
 with sync_playwright() as pw:
@@ -133,6 +137,18 @@ with sync_playwright() as pw:
     rows = pg.eval_on_selector_all("#site dt", "els => els.map(e => e.textContent)")
     check(rows.index("Land value") < rows.index("Last sale") < rows.index("Zoning"), rows)
     check("Spokane County Assessor" in pg.locator("#site .psec__src").inner_text(), "Assessor named in the source line")
+
+    # This tract and Spokane: figures, the city column, layer links.
+    tt = pg.eval_on_selector_all(".ttable tbody tr", "els => els.map(e => [...e.children].map(c => c.textContent.trim()))")
+    check(tt == [["Homes rented, not owned", "71%", "47%"], ["Median gross rent", "$1,393", "$1,190"],
+                 ["Population change, 2010–2020", "−2%", "—"]], tt)
+    check("TRACT 25.02 AND SPOKANE" in pg.locator(".tractbox .psec__sub").inner_text().upper(), "the table names the tract")
+    check(pg.locator("#neighborhood dt", has_text="Census tract").count() == 0, "no separate tract row when the table names it")
+    check("ACS 2020–2024" in pg.locator("#neighborhood .psec__src").inner_text(), "vintage in the source line")
+    pg.locator("[data-layer-link=renters]").click()
+    check(pg.evaluate("state.shade") == "renters" and "layer=renters" in pg.evaluate("location.search")
+          and pg.evaluate("state.selected") == big["id"], "a row turns its map layer on and the project stays open")
+    pg.evaluate("setShade(null)")
 
     # Key numbers: big bold numbers that match the data, only with two or more.
     stats = pg.eval_on_selector_all(".pstat", "els => els.map(e => [e.querySelector('dt').textContent, e.querySelector('b').textContent])")

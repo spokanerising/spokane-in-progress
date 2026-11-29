@@ -48,6 +48,8 @@ check(not pf.real_sale({"price": 10, "deed": "Statutory Warranty Deed"}), "under
 check(not pf.real_sale({"price": 500000, "deed": "Quit Claim Deed"}), "quitclaim")
 check(not pf.real_sale({"price": 500000, "deed": "Trustee's Deed"}), "trustee's deed")
 check(pf.real_sale({"price": 255000, "deed": "Personal Representative Deed"}), "estate sale counts")
+check(not pf.real_sale({"price": 40000, "deed": "Treasurer's Deed"}) and not pf.real_sale({"price": 40000, "deed": "Other"}), "tax foreclosure and unknown deeds")
+check(pf.real_sale({"price": 40000, "deed": "Real Estate Contract"}), "real estate contract counts")
 
 # ---- assign -----------------------------------------------------------------------
 county = {

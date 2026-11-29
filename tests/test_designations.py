@@ -92,4 +92,15 @@ empty = [{"id": "y", "lat": 47.66, "lng": -117.41}]
 check(dz.assign(empty, layer_dir=os.path.join(work, "nope")) == [] and set(empty[0]) == {"id", "lat", "lng"},
       "no layers folder is fine")
 
+# The tract table's figures (#88): reliable ones only, next to the city's.
+meta = {"tracts": {"vintage": "ACS 2020–2024", "city": {"renterShare": 0.47, "medianRent": 1190}}}
+props = {"geoid": "53063002500", "renterShare": 0.71, "medianRent": 1393, "rentBurden": 0.6, "popChange": None,
+         "lowReliability": ["rentBurden"]}
+tf = dz.tract_facts(props, meta)
+check(tf == {"vintage": "ACS 2020–2024", "rows": {"renterShare": {"tract": 0.71, "city": 0.47},
+                                                  "medianRent": {"tract": 1393, "city": 1190}}}, tf)
+check(dz.tract_facts({"renterShare": 0.3}, {})["rows"] == {"renterShare": {"tract": 0.3}}, "no city figures yet: tract only")
+check(dz.tract_facts({"rentBurden": 0.4, "lowReliability": ["rentBurden"]}, meta) is None, "nothing reliable: nothing")
+check("tractFacts" not in dz.tract_fields([], meta) and dz.tract_fields([], meta)["tract"] == "", "outside every tract")
+
 print(f"{ok} checks passed")

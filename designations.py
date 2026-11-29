@@ -19,6 +19,10 @@ Each project gets:
   oz2               True inside an Opportunity Zone 2.0 tract
   qct               True inside a HUD Qualified Census Tract
   tract             2020 tract GEOID, e.g. "53063002500" ("" outside the tracts file)
+  tractFacts        the tract's reliable Census figures next to the city's
+                    (layers/meta.json), for the project page (#88):
+                    {"vintage": "ACS 2020–2024", "rows": {"renterShare":
+                    {"tract": 0.71, "city": 0.47}, ...}}; left off when none
   fireHazard        DNR wildfire hazard rank, 0 (very low) to 4 (very high); None
                     where DNR's map has no rating (issue #56)
   wui               "interface", "intermix" or "wui" inside the city's
@@ -98,9 +102,41 @@ def _point(p):
     return None
 
 
+# The tract figures on the project page (#88): this tract vs. the city.
+TRACT_KEYS = ("renterShare", "medianRent", "rentBurden", "popChange")
+
+
+def tract_facts(props, meta):
+    """{"vintage": "ACS 2020–2024", "rows": {key: {"tract": x, "city": y}}}
+    for the TRACT_KEYS the tract has a reliable figure for, or None."""
+    low = set(props.get("lowReliability") or [])
+    city = (meta.get("tracts") or {}).get("city") or {}
+    rows = {}
+    for key in TRACT_KEYS:
+        value = props.get(key)
+        if isinstance(value, (int, float)) and key not in low:
+            rows[key] = {"tract": value, **({"city": city[key]} if isinstance(city.get(key), (int, float)) else {})}
+    if not rows:
+        return None
+    return {"vintage": (meta.get("tracts") or {}).get("vintage") or "", "rows": rows}
+
+
+def tract_fields(hits, meta):
+    out = {"tract": (hits[0].get("geoid") or "") if hits else ""}
+    facts = tract_facts(hits[0], meta) if hits else None
+    if facts:
+        out["tractFacts"] = facts
+    return out
+
+
 def assign(projects, layer_dir=LAYER_DIR):
     """Sets the fields above on each project. Returns a list of warnings."""
     warnings = []
+    try:
+        with open(os.path.join(layer_dir, "meta.json"), encoding="utf-8") as f:
+            meta = json.load(f)
+    except (OSError, ValueError):
+        meta = {}
     steps = {
         "historic-districts.geojson": lambda hits: {
             "historicDistrict": (hits[0].get("name") or "").strip() if hits else ""},
@@ -109,7 +145,7 @@ def assign(projects, layer_dir=LAYER_DIR):
             else "AHEA" if any(h.get("area") == "AHEA" for h in hits) else ""},
         "oz2.geojson": lambda hits: {"oz2": bool(hits)},
         "qct.geojson": lambda hits: {"qct": bool(hits)},
-        "tracts.geojson": lambda hits: {"tract": (hits[0].get("geoid") or "") if hits else ""},
+        "tracts.geojson": lambda hits: tract_fields(hits, meta),
         "wildfire-hazard.geojson": lambda hits: {
             "fireHazard": max((h["rank"] for h in hits if isinstance(h.get("rank"), int)), default=None)},
         "wui.geojson": lambda hits: {

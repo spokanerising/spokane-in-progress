@@ -136,7 +136,15 @@ def arcgis_features(layer_url, where="1=1", fields="*", page=1000, extra=None):
         offset += len(batch)
 
 
-def census(path, variables):
+def census(path, variables, place=None):
+    """{geoid: row} for every tract in the county, or with place= (a place
+    code like "67000") the one row for that city, keyed by the place code."""
+    if place:
+        params = {"get": ",".join(variables + ["NAME"]), "for": f"place:{place}", "in": f"state:{STATE}"}
+        if KEY:
+            params["key"] = KEY
+        rows = fetch(f"https://api.census.gov/data/{path}", params, timeout=120)
+        return {place: dict(zip(rows[0], rows[1]))} if len(rows) > 1 else {}
     params = {"get": ",".join(variables), "for": "tract:*", "in": f"state:{STATE} county:{COUNTY}"}
     if KEY:
         params["key"] = KEY
@@ -426,6 +434,15 @@ def tracts():
             values[key].append(estimate)
         out.append(feature(simplified(shape(f["geometry"]), 8), props))
 
+    # The same figures for the City of Spokane as a whole, for the project
+    # page's "this tract vs. Spokane" table (#88). Optional: if the Census
+    # doesn't answer, the tract layer still saves without them.
+    try:
+        city_figures = city_measures(year)
+    except Exception as error:  # noqa: BLE001
+        print(f"City-wide Census figures skipped: {error}")
+        city_figures = None
+
     breaks = {k: [round(b, 4) for b in quantile_breaks(v)] for k, v in values.items()}
     measures = {k: {"label": label, "unit": unit, "scale": scale, "breaks": breaks[k],
                     "tracts": sum(1 for v in values[k] if v is not None)}
@@ -434,7 +451,31 @@ def tracts():
                  "source": f"U.S. Census Bureau, American Community Survey {year - 4}–{year} 5-year estimates; "
                            "2010 and 2020 Census",
                  "sourceUrl": "https://data.census.gov/", "vintage": f"ACS {year - 4}–{year}",
-                 "acsYear": year, "measures": measures}
+                 "acsYear": year, "measures": measures,
+                 **({"city": city_figures} if city_figures else {})}
+
+
+SPOKANE_PLACE = "67000"   # City of Spokane's Census place code (FIPS 5367000)
+CITY_KEYS = ("renterShare", "medianRent", "rentBurden", "medianIncome", "poverty", "popChange")
+
+
+def city_measures(year, ask=None):
+    """The CITY_KEYS figures for the City of Spokane: {key: value}, each only
+    when the estimate is reliable."""
+    ask = ask or census
+    acs = ask(f"{year}/acs/acs5", [v + "E" for v in ACS_VARS] + [v + "M" for v in ACS_VARS], place=SPOKANE_PLACE)
+    row = acs.get(SPOKANE_PLACE) or {}
+    if "spokane city" not in (row.get("NAME") or "").lower():
+        raise RuntimeError(f"place {SPOKANE_PLACE} is {row.get('NAME')!r}, not Spokane city")
+    out = {}
+    for key, (estimate, moe) in acs_measures(row).items():
+        if key in CITY_KEYS and estimate is not None and reliable(estimate, moe):
+            out[key] = round(estimate, 4)
+    pop20 = num(ask("2020/dec/pl", ["P1_001N"], place=SPOKANE_PLACE).get(SPOKANE_PLACE, {}), "P1_001N")
+    pop10 = num(ask("2010/dec/sf1", ["P001001"], place=SPOKANE_PLACE).get(SPOKANE_PLACE, {}), "P001001")
+    if pop20 and pop10:
+        out["popChange"] = round((pop20 - pop10) / pop10, 4)
+    return out
 
 
 def tract_shapes_for(geoids):

@@ -53,17 +53,20 @@ BATCH = 60
 
 BUILT = {"Under Construction", "Complete"}
 MIN_PRICE = 1000
-NOT_A_SALE = re.compile(r"quit\s*-?\s*claim|trustee|sheriff|tax\s+(title|deed)|gift|lis\s+pendens|easement|affidavit|"
-                        r"death|deed\s+of\s+trust|release|correction|re-?record", re.I)
+NOT_A_SALE = re.compile(r"quit\s*-?\s*claim|trustee|sheriff|treasurer|tax\s+(title|deed)|gift|lis\s+pendens|easement|affidavit|"
+                        r"death|deed\s+of\s+trust|release|correction|re-?record|^\s*other\s*$", re.I)
 
 # The county's property-use words, made readable. Anything not listed keeps
 # the county's own words in sentence case.
 USE_WORDS = {
-    "churches": "church",
-    "single unit": "single-family home",
-    "two-to-four unit": "two to four homes",
-    "five-plus unit": "apartments (five or more homes)",
     "vacant land": "vacant land",
+    "single unit": "single-family home",
+    "two-to-four unit": "building with two to four homes",
+    "five-plus unit": "apartment building (five or more homes)",
+    "other residential": "other housing",
+    "churches": "church",
+    "wholesale": "wholesale business",
+    "service - finance": "office (finance)",
 }
 
 
