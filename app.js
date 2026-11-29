@@ -1559,11 +1559,11 @@ function neighborhoodRows(p) {
   return rows;
 }
 
-// "2 grocery stores (nearest: Rosauers, 0.3 mile), a pharmacy, 3 parks and
+// "2 grocery stores (nearest: Rosauers, 0.3 mile), a school, 3 parks and
 // 14 cafés and restaurants" (walk.py, #88). No grocery store is said out
 // loud; other places just don't appear when there are none.
 const WALK_WORDS = {
-  grocery: ["grocery store", "grocery stores"], pharmacy: ["pharmacy", "pharmacies"], school: ["school", "schools"],
+  grocery: ["grocery store", "grocery stores"], school: ["school", "schools"],
   park: ["park", "parks"], library: ["library", "libraries"], food: ["café or restaurant", "cafés and restaurants"],
 };
 function walkLine(w) {
@@ -1574,9 +1574,10 @@ function walkLine(w) {
     const mi = g ? (g.miles < 0.1 ? "under 0.1 mile" : `${g.miles.toFixed(1)} mile`) : "";
     parts.push(say("grocery") + (g ? ` (nearest: ${g.name}, ${mi})` : ""));
   } else {
-    parts.push("no grocery store");
+    const g = w.nearestGrocery;
+    parts.push(`no grocery store within ½ mile${g ? ` (nearest: ${g.name}, ${g.miles.toFixed(1)} miles)` : ""}`);
   }
-  ["pharmacy", "school", "park", "library", "food"].forEach((k) => { if (w[k] > 0) parts.push(say(k)); });
+  ["school", "park", "library", "food"].forEach((k) => { if (w[k] > 0) parts.push(say(k)); });
   const text = parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}` : parts[0];
   return text[0].toUpperCase() + text.slice(1);
 }

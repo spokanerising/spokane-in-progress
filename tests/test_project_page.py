@@ -94,9 +94,10 @@ big["news"] = [{"url": "https://www.inlander.com/news/spokane-rising-x", "headli
                 "outlet": "The Inlander", "date": "2026-11-03", "column": True},
                {"url": "https://www.spokesman.com/stories/y"}]
 # The walk line (#88 phase 4) on the big project; no grocery store on the image one.
-big["walk"] = {"grocery": 2, "pharmacy": 1, "school": 0, "park": 3, "library": 1, "food": 14,
+big["walk"] = {"grocery": 2, "school": 0, "park": 3, "library": 1, "food": 14,
                "nearestGrocery": {"name": "Rosauers", "miles": 0.3}}
-pic["walk"] = {"grocery": 0, "pharmacy": 0, "school": 1, "park": 1, "library": 0, "food": 0}
+pic["walk"] = {"grocery": 0, "school": 1, "park": 1, "library": 0, "food": 0,
+               "nearestGrocery": {"name": "Huckleberry's Natural Market", "miles": 0.56}}
 # The tract table (#88 phase 3): a city figure missing for one row.
 big.update({"tract": "53063002502", "tractFacts": {"vintage": "ACS 2020–2024", "rows": {
     "renterShare": {"tract": 0.712, "city": 0.468}, "medianRent": {"tract": 1393, "city": 1190},
@@ -154,7 +155,7 @@ with sync_playwright() as pw:
 
     # The 10-minute walk.
     walk_dd = pg.locator("#neighborhood dt", has_text="10-minute walk").locator("xpath=following-sibling::dd[1]").inner_text()
-    check(walk_dd.startswith("2 grocery stores (nearest: Rosauers, 0.3 mile), a pharmacy, 3 parks, a library and 14 cafés and restaurants"), walk_dd)
+    check(walk_dd.startswith("2 grocery stores (nearest: Rosauers, 0.3 mile), 3 parks, a library and 14 cafés and restaurants"), walk_dd)
     check("straight line" in walk_dd and "OpenStreetMap" in pg.locator("#neighborhood .psec__src").inner_text(), "method note and credit")
 
     # This tract and Spokane: figures, the city column, layer links.
@@ -241,7 +242,7 @@ with sync_playwright() as pw:
     check("Image: Test" in pg.locator(".pfig figcaption").inner_text(), "image credit")
     check(pg.locator("#news").count() == 0, "no news, no section")
     hood = pg.locator("#neighborhood .specs").inner_text()
-    check("No grocery store, a school and a park" in hood, hood)
+    check("No grocery store within ½ mile (nearest: Huckleberry's Natural Market, 0.6 miles), a school and a park" in hood, hood)
     t = pg.locator("#site .specs").inner_text()
     check("BEFORE CONSTRUCTION" in t.upper() and "Church" in t and "$400,000 · $200,000 an acre" in t and "Last sale" not in t, t)
     frame = pg.locator(".pview__frame").bounding_box()
