@@ -1419,6 +1419,12 @@ function glossed(kind, value, text = value) {
   return Gloss.term(Gloss[kind](value), html);
 }
 
+// A term by its glossary id (glossary.json), e.g. glossId("mfte", "MFTE").
+function glossId(id, text) {
+  const html = escapeHtml(text);
+  return window.Gloss ? Gloss.term(id, html) : html;
+}
+
 // build.py leaves out fields with no value, so every field here has one.
 // ---- provenance: which numbers are estimates ------------------------------
 
@@ -1491,44 +1497,66 @@ function tractName(geoid) {
   return `Tract ${code.endsWith("00") ? whole : `${whole}.${code.slice(4)}`}`;
 }
 
-// Zoning, lot size, transit and designated areas, when the build found them
-// (site_facts.py, designations.py).
-function siteFacts(p) {
+// The site and the neighborhood (site_facts.py, designations.py), as
+// [label, html] rows; html is already escaped. Only what the build found.
+const countyParcelUrl = (id) =>
+  `https://cp.spokanecounty.org/scout/propertyinformation/Summary.aspx?PID=${encodeURIComponent(id)}`;
+
+function siteRows(p) {
   const rows = [];
-  if (p.zone) rows.push(["Zoning", `${p.zone}${p.zoneName ? ` · ${p.zoneName}` : ""}`]);
+  if (p.parcelId) {
+    rows.push(["Parcel", /^\d{5}\.\d{4}$/.test(p.parcelId)
+      ? `<a href="${escapeHtml(countyParcelUrl(p.parcelId))}" target="_blank" rel="noopener">${escapeHtml(p.parcelId)}</a>`
+      : escapeHtml(p.parcelId)]);
+  }
   if (p.acres > 0) {
     const acres = p.acres < 1 ? p.acres.toFixed(2) : p.acres < 10 ? p.acres.toFixed(1) : Math.round(p.acres);
     const lots = (p.parcels || []).length > 1 ? ` across ${p.parcels.length} parcels` : "";
-    rows.push(["Lot size", `${acres} ${+acres === 1 ? "acre" : "acres"}${lots}${p.homesPerAcre ? ` · ${p.homesPerAcre >= 10 ? numberWithCommas(Math.round(p.homesPerAcre)) : p.homesPerAcre.toFixed(1)} homes per acre` : ""}`]);
+    const hpa = p.homesPerAcre
+      ? ` · ${p.homesPerAcre >= 10 ? numberWithCommas(Math.round(p.homesPerAcre)) : p.homesPerAcre.toFixed(1)} ${glossId("homes-per-acre", "homes per acre")}` : "";
+    rows.push(["Lot size", `${escapeHtml(acres)} ${+acres === 1 ? "acre" : "acres"}${escapeHtml(lots)}${hpa}`]);
   }
+  if (p.zone) rows.push(["Zoning", escapeHtml(`${p.zone}${p.zoneName ? ` · ${p.zoneName}` : ""}`)]);
+  return rows;
+}
+
+function neighborhoodRows(p) {
+  const rows = [];
+  if (councilOf(p)) rows.push(["Neighborhood council", escapeHtml(councilOf(p))]);
+  if (p.councilDistrict) rows.push(["Council district", `District ${escapeHtml(p.councilDistrict)}`]);
   if (Number.isFinite(p.transitMiles)) {
     const m = p.transitMiles;
     const dist = m < 0.1 ? "Under 0.1 mile" : `${m.toFixed(1)} ${m.toFixed(1) === "1.0" ? "mile" : "miles"}`;
     const routes = (p.transitRoutes || []).length
       ? ` (${p.transitRoutes.length === 1 ? "route" : "routes"} ${p.transitRoutes.join(", ")})` : "";
-    rows.push(["Frequent transit", `${dist} to ${p.transitStop || "the nearest frequent stop"}${routes}`]);
+    rows.push(["Frequent transit", escapeHtml(`${dist} to ${p.transitStop || "the nearest frequent stop"}${routes}`)]);
   }
-  // Designated areas, from the map layers (designations.py). Like every
-  // field, a line shows only when it applies.
-  if (p.historicDistrict) {
-    rows.push(["Historic district", `${p.historicDistrict} Local Historic District. New construction and exterior changes here may need historic design review.`]);
-  }
-  if (p.mfteArea === "STIA") rows.push(["MFTE area", "Targeted Investment Area: eligible for an 8-, 12- or 20-year tax exemption"]);
-  if (p.mfteArea === "AHEA") rows.push(["MFTE area", "Affordable Housing Emphasis Area: eligible for a 12- or 20-year tax exemption"]);
+  if (/^\d{11}$/.test(p.tract || "")) rows.push(["Census tract", glossId("census-tract", tractName(p.tract))]);
+  return rows;
+}
+
+// Designated areas as small tags, each opening its glossary entry. Like
+// every field, a tag shows only when it applies.
+function designationTags(p) {
+  const tags = [];
+  const tag = (id, term, rest = "") => tags.push(`<li>${glossId(id, term)}${rest ? ` <span>${escapeHtml(rest)}</span>` : ""}</li>`);
+  if (p.historicDistrict) tag("local-historic-district", "Historic district", p.historicDistrict);
+  if (p.mfteArea === "STIA") tag("mfte", "MFTE", "8-, 12- or 20-year tax exemption");
+  if (p.mfteArea === "AHEA") tag("mfte", "MFTE", "12- or 20-year tax exemption");
   if (p.oz2 === true) {
-    rows.push(["Opportunity Zone", new Date() < new Date("2027-01-01T00:00:00-08:00")
-      ? "Designated; takes effect Jan. 1, 2027" : "Yes, from Jan. 1, 2027"]);
+    tag("opportunity-zone", "Opportunity Zone", new Date() < new Date("2027-01-01T00:00:00-08:00") ? "from Jan. 1, 2027" : "");
   }
   if (p.qct === true) {
     const year = layerMeta && layerMeta.qct && layerMeta.qct.year;
-    rows.push(["Qualified Census Tract", `Yes${year ? ` (HUD, ${year})` : " (HUD)"}`]);
+    tag("qualified-census-tract", "Qualified Census Tract", year ? `HUD, ${year}` : "HUD");
   }
-  // Wildfire (issue #56): the WUI, and DNR's hazard rating where it's moderate or higher.
-  if (p.wui) rows.push(["Wildfire", `In the ${WUI_WORDS[p.wui] || WUI_WORDS.wui}`]);
-  if (p.fireHazard >= 2) rows.push(["Wildfire hazard", `${FIRE_LEVELS[p.fireHazard]} (Washington DNR${fireDraft() ? " draft map" : ""})`]);
-  if (/^\d{11}$/.test(p.tract || "")) rows.push(["Census tract", tractName(p.tract)]);
-  return rows.map(([dt, dd]) => `<dt>${escapeHtml(dt)}</dt><dd>${escapeHtml(dd)}</dd>`).join("");
+  if (p.wui) tag("wui", cap(WUI_WORDS[p.wui] || WUI_WORDS.wui));
+  if (p.fireHazard >= 2) tag("wildfire-hazard", "Wildfire hazard", `${FIRE_LEVELS[p.fireHazard]}${fireDraft() ? " (draft map)" : ""}`);
+  return tags.length ? `<ul class="ptags" aria-label="Designated areas">${tags.join("")}</ul>` : "";
 }
+
+// One short source line under a section, naming only what it showed.
+const sectionSources = (names) => (names.length ? `<p class="source psec__src">Sources: ${names.join("; ")}.</p>` : "");
 
 // Google Maps, Street View and the county's parcel record. Maps searches the
 // first street address when there is one (a pin with a place card), and falls
@@ -1545,10 +1573,7 @@ function placeLinks(p) {
     links.push(["Street View", `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${p.lat},${p.lng}`]);
   }
   if (/^\d{5}\.\d{4}$/.test(p.parcelId || "")) {
-    links.push([
-      "County parcel record",
-      `https://cp.spokanecounty.org/scout/propertyinformation/Summary.aspx?PID=${encodeURIComponent(p.parcelId)}`,
-    ]);
+    links.push(["County parcel record", countyParcelUrl(p.parcelId)]);
   }
   if (!links.length) return "";
   return `<p class="placelinks">${links
@@ -1677,6 +1702,122 @@ function personRow(project, [label, html]) {
     : escapeHtml(x.name)).join(" / ")];
 }
 
+// Key numbers under the standfirst, Economist-style: homes, stories, homes
+// per acre, floor area. Shows only with at least two.
+function statStrip(p) {
+  const fieldNum = (label) => {
+    const f = (p.fields || []).find((x) => x.label === label);
+    const n = f ? Number(String(f.value).replace(/[^0-9.]/g, "")) : NaN;
+    return Number.isFinite(n) && n > 0 ? n : null;
+  };
+  const stats = [];
+  if (p.units > 0) {
+    const note = unitsNote(p);
+    stats.push([numberWithCommas(p.units), p.units === 1 ? "home" : "homes", note && note.estimated ? note.text : ""]);
+  }
+  const stories = p.stories > 0 ? p.stories : fieldNum("Stories");
+  if (stories) stats.push([numberWithCommas(stories), stories === 1 ? "story" : "stories"]);
+  if (p.homesPerAcre > 0) {
+    stats.push([p.homesPerAcre >= 10 ? numberWithCommas(Math.round(p.homesPerAcre)) : p.homesPerAcre.toFixed(1), "homes per acre"]);
+  }
+  const sqft = fieldNum("Floor area");
+  if (sqft) stats.push([numberWithCommas(Math.round(sqft)), "sq ft"]);
+  if (stats.length < 2) return "";
+  return `<dl class="pstats">${stats.map(([n, label, estTitle]) =>
+    `<div class="pstat"><dt>${escapeHtml(label)}</dt><dd><b class="num">${escapeHtml(n)}</b>${estTitle ? ` ${est(estTitle)}` : ""}</dd></div>`).join("")}</dl>`;
+}
+
+// The picture box: the project's image, the satellite view and (from #88
+// phase 6) Street View. With more than one, readers flip between them with
+// tabs; the image comes first when there is one. Only the view on show is
+// drawn, so the satellite map starts only when its tab is open.
+const VIEW_LABEL = { image: "Image", satellite: "Satellite" };
+
+function pictureViews(p) {
+  const views = [];
+  if (p.imageUrl) views.push("image");
+  if (Number.isFinite(p.lat) && Number.isFinite(p.lng)) views.push("satellite");
+  return views;
+}
+
+function viewFrame(p, view) {
+  if (view === "image") {
+    return {
+      html: `<img src="${escapeHtml(p.imageUrl)}" alt="Rendering of ${escapeHtml(p.name)}" loading="lazy">`,
+      caption: p.imageCredit ? `Image: ${escapeHtml(p.imageCredit)}` : "",
+    };
+  }
+  return {
+    html: `<div class="sitemap__map" id="site-map" role="img" aria-label="Satellite view of the site of ${escapeHtml(p.name)}"></div>`,
+    caption: `Satellite view of the site; the ring marks the map point. ${SATELLITE_CREDIT}`,
+  };
+}
+
+function pictureBox(p) {
+  const views = pictureViews(p);
+  if (!views.length) return "";
+  const first = views[0];
+  const frame = viewFrame(p, first);
+  const tabs = views.length > 1
+    ? `<div class="pview__tabs" role="tablist" aria-label="Picture">${views.map((v) =>
+        `<button type="button" role="tab" id="pview-tab-${v}" data-view="${v}" aria-controls="pview-frame" aria-selected="${v === first}" tabindex="${v === first ? 0 : -1}">${VIEW_LABEL[v]}</button>`).join("")}</div>`
+    : "";
+  return `<figure class="pfig pview" data-view="${first}">
+      ${tabs}
+      <div class="pview__frame" id="pview-frame"${tabs ? ` role="tabpanel" aria-labelledby="pview-tab-${first}"` : ""}>${frame.html}</div>
+      <figcaption>${frame.caption}</figcaption>
+    </figure>`;
+}
+
+function showView(p, view) {
+  const fig = el.detailBody.querySelector(".pview");
+  if (!fig || fig.dataset.view === view) return;
+  stopSiteView();
+  const frame = viewFrame(p, view);
+  fig.dataset.view = view;
+  const box = fig.querySelector(".pview__frame");
+  box.innerHTML = frame.html;
+  if (box.hasAttribute("role")) box.setAttribute("aria-labelledby", `pview-tab-${view}`);
+  fig.querySelector("figcaption").innerHTML = frame.caption;
+  fig.querySelectorAll("[role=tab]").forEach((t) => {
+    const on = t.dataset.view === view;
+    t.setAttribute("aria-selected", String(on));
+    t.tabIndex = on ? 0 : -1;
+  });
+  if (view === "satellite") startSiteView(p);
+}
+
+// A view that can't be drawn (no WebGL for the satellite map) leaves: its tab
+// goes, and so does the whole box when nothing is left.
+function dropView(view) {
+  const fig = el.detailBody.querySelector(".pview");
+  if (!fig) return;
+  const tab = fig.querySelector(`[role=tab][data-view="${view}"]`);
+  const rest = [...fig.querySelectorAll("[role=tab]")].filter((t) => t !== tab);
+  if (!rest.length) { fig.remove(); return; }
+  tab.remove();
+  if (rest.length === 1) fig.querySelector(".pview__tabs").remove();
+  if (fig.dataset.view === view) showView(state.projects.find((x) => x.id === state.selected), rest[0].dataset.view);
+}
+
+function wirePictureBox(p) {
+  const tabs = [...el.detailBody.querySelectorAll(".pview [role=tab]")];
+  tabs.forEach((t) => {
+    t.addEventListener("click", () => showView(p, t.dataset.view));
+    t.addEventListener("keydown", (e) => {
+      const live = [...el.detailBody.querySelectorAll(".pview [role=tab]")];
+      const i = live.indexOf(t);
+      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: live.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      const next = live[(to + live.length) % live.length];
+      next.focus();
+      showView(p, next.dataset.view);
+    });
+  });
+  if (el.detailBody.querySelector(".pview")?.dataset.view === "satellite") startSiteView(p);
+}
+
 function projectPage(project, stage, color) {
   const field = (label) => project.fields.find((f) => f.label === label);
   const used = new Set();
@@ -1689,22 +1830,26 @@ function projectPage(project, stage, color) {
   };
   const plainRow = (label, text) => (text ? [label, escapeHtml(text)] : null);
 
-  const building = ["Building type", "Housing units", "Stories", "Floor area", "Parking stalls"].map(row);
-  const people = ["Developer", "Architect", "Estimated cost"].map(row).map((r) => (r ? personRow(project, r) : r));
+  const BUILDING = ["Building type", "Housing units", "Stories", "Floor area", "Parking stalls", "Estimated cost"];
+  const building = BUILDING.map(row);
+  const people = ["Developer", "Architect"].map(row).map((r) => (r ? personRow(project, r) : r));
 
-  const facts = [];
-  siteFacts(project).replace(/<dt>(.*?)<\/dt><dd>(.*?)<\/dd>/g, (_, dt, dd) => facts.push([dt.replace(/&amp;/g, "&"), dd]));
-  const parcel = project.parcelId
-    ? ["Parcel", /^\d{5}\.\d{4}$/.test(project.parcelId)
-        ? `<a href="https://cp.spokanecounty.org/scout/propertyinformation/Summary.aspx?PID=${encodeURIComponent(project.parcelId)}" target="_blank" rel="noopener">${escapeHtml(project.parcelId)}</a>`
-        : escapeHtml(project.parcelId)]
-    : null;
-  const site = [
-    plainRow("Neighborhood council", councilOf(project)),
-    project.councilDistrict ? ["Council district", `District ${escapeHtml(project.councilDistrict)}`] : null,
-    ...facts,
-    parcel,
-  ];
+  // The site: parcel, lot, zoning, then the designated areas as tags.
+  const site = siteRows(project);
+  const tags = designationTags(project);
+  const siteSources = [
+    project.parcelId || project.acres > 0 ? "Spokane County Assessor" : "",
+    project.zone ? "City of Spokane zoning" : "",
+    tags ? `designated areas from the sources listed in <a href="/about#h-sources">About</a>` : "",
+  ].filter(Boolean);
+
+  // The neighborhood: council, district, transit, Census tract.
+  const hood = neighborhoodRows(project);
+  const hoodSources = [
+    councilOf(project) || project.councilDistrict ? "City of Spokane boundaries" : "",
+    Number.isFinite(project.transitMiles) ? "Spokane Transit Authority schedules" : "",
+    /^\d{11}$/.test(project.tract || "") ? "U.S. Census Bureau" : "",
+  ].filter(Boolean);
 
   const hasPermits = project.permits && project.permits.length;
   used.add("Source");                                  // goes in the foot
@@ -1719,23 +1864,11 @@ function projectPage(project, stage, color) {
     !hasPermits && project.permitNumbers.length ? plainRow("Permit numbers", project.permitNumbers.join(", ")) : null,
   ];
   // Anything new in the sheet that no section names yet still shows.
-  const others = project.fields.filter((f) => !used.has(f.label) && !["Building type", "Housing units", "Stories", "Floor area",
-    "Parking stalls", "Developer", "Architect", "Estimated cost", "Stage"].includes(f.label)).map((f) => row(f.label));
+  const others = project.fields.filter((f) => !used.has(f.label) && ![...BUILDING, "Developer", "Architect", "Stage"].includes(f.label))
+    .map((f) => row(f.label));
 
   const kicker = [project.buildingType && project.buildingType !== UNKNOWN_TYPE ? glossed("type", project.buildingType) : "Housing project",
     project.middleHousing ? glossed("type", "Middle housing") : ""].filter(Boolean).join(" · ");
-
-  const picture = project.imageUrl
-    ? `<figure class="pfig">
-         <img src="${escapeHtml(project.imageUrl)}" alt="Rendering of ${escapeHtml(project.name)}" loading="lazy">
-         ${project.imageCredit ? `<figcaption>Image: ${escapeHtml(project.imageCredit)}</figcaption>` : ""}
-       </figure>`
-    : Number.isFinite(project.lat) && Number.isFinite(project.lng)
-    ? `<figure class="pfig sitemap">
-         <div class="sitemap__map" id="site-map" role="img" aria-label="Satellite view of the site of ${escapeHtml(project.name)}"></div>
-         <figcaption>Satellite view of the site; the ring marks the map point. ${SATELLITE_CREDIT}</figcaption>
-       </figure>`
-    : "";
 
   const doc = project.docUrl
     ? `<a class="doc${project.docThumb ? " doc--thumb" : ""}" href="${escapeHtml(project.docUrl)}" target="_blank" rel="noopener">
@@ -1755,7 +1888,7 @@ function projectPage(project, stage, color) {
     <h2>${escapeHtml(project.name)}</h2>
     ${standfirst(project) ? `<p class="standfirst">${escapeHtml(standfirst(project))}</p>` : ""}
     <p class="detail__where">${escapeHtml(where(project))}</p>
-    ${placeLinks(project)}
+    ${statStrip(project)}
 
     <div class="track" style="--stage:${color}" role="img" aria-label="Stage: ${escapeHtml(project.status)}">
       ${STAGES.slice(0, 5).map((_, i) => `<span class="${i <= stage && stage < 5 ? "on" : ""}"></span>`).join("")}
@@ -1766,14 +1899,16 @@ function projectPage(project, stage, color) {
         : ""
     }</p>
 
-    ${picture}
+    ${pictureBox(project)}
+    ${placeLinks(project)}
     ${doc}
     ${project.description ? `<p class="pdesc">${escapeHtml(project.description)}</p>` : ""}
 
     ${specSection("building", "The building", [...building, ...others])}
-    ${specSection("site", "The site", site)}
     ${specSection("people", "Who’s behind it", people)}
     ${specSection("progress", "Progress", progress, timeline(project) + permitsTable(project))}
+    ${specSection("site", "The site", site, tags + sectionSources(siteSources))}
+    ${specSection("neighborhood", "The neighborhood", hood, sectionSources(hoodSources))}
 
     <footer class="pfoot">
       <p class="pfoot__fix">Something wrong or missing? <a href="${escapeHtml(correctionMail(project))}">Send a correction</a>.</p>
@@ -1803,7 +1938,7 @@ function startSiteView(p) {
   stopSiteView();
   const box = document.getElementById("site-map");
   if (!box) return;
-  if (typeof maplibregl === "undefined") { box.closest("figure").remove(); return; }
+  if (typeof maplibregl === "undefined") { dropView("satellite"); return; }
   try {
     siteView = new maplibregl.Map({
       container: box,
@@ -1829,7 +1964,7 @@ function startSiteView(p) {
     ring.setAttribute("aria-hidden", "true");
   } catch (error) {
     console.warn(error);
-    box.closest("figure").remove();
+    dropView("satellite");
   }
 }
 
@@ -1870,7 +2005,7 @@ function select(id, flyTo, fromHistory = false) {
   el.detail.scrollTop = 0;
   document.body.dataset.detail = "open";
   if (wasHidden) Sheets.detailOpened();
-  startSiteView(project);   // once the panel is showing, so the view knows its size
+  wirePictureBox(project);  // once the panel is showing, so the satellite view knows its size
   syncDetailInert();
   syncTitle();
   // Focus moves to Close for keyboard and screen-reader users; after a tap or
@@ -2516,7 +2651,7 @@ const Sheets = (() => {
     let t0 = null;
     sheet.addEventListener("touchstart", (e) => {
       if (!out.phone() || e.touches.length !== 1 || handle.contains(e.target)) return;
-      if (e.target.closest("input, select, textarea, .picker__panel, .maplibregl-map, .sitemap, .glosspop")) return;
+      if (e.target.closest("input, select, textarea, .picker__panel, .maplibregl-map, .pview, .glosspop")) return;
       const t = e.touches[0];
       t0 = { x: t.clientX, y: t.clientY, decided: false, mine: false };
     }, { passive: true });
