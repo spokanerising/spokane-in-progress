@@ -211,7 +211,8 @@ with sync_playwright() as pw:
         check("Historic district" in tags and hd["historicDistrict"] in tags, tags)
         check(("MFTE" in tags) == bool(hd.get("mfteArea")), "MFTE tag when in an MFTE area")
         if hd.get("mfteArea"):
-            check("MFTE-eligible area" in tags and "could qualify" in tags, "MFTE tag says eligible, not received")
+            want = "MFTE-eligible: 8, 12 or 20 years" if hd["mfteArea"] == "STIA" else "MFTE-eligible: 12 or 20 years"
+            check(want in tags and ("Targeted Investment Area" in tags) == (hd["mfteArea"] == "STIA"), f"MFTE tag says eligible, and which terms {tags}")
             bar = pg.eval_on_selector("#site .ptags li:has(.gloss[data-gloss=mfte])", "e => getComputedStyle(e).borderLeftColor")
             check(bar == "rgb(35, 85, 140)", f"MFTE tag in the map layer's blue {bar}")
         check(("Opportunity Zone" in tags) == bool(hd.get("oz2")) and ("Qualified Census Tract" in tags) == bool(hd.get("qct")), "OZ/QCT tags only when true")

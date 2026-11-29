@@ -19,6 +19,7 @@ const KINDS = {
   units: "int", stories: "int", sqft: "int", parking: "int", estCost: "int",
   permitUrl: "url", imageUrl: "url", docUrl: "url",
   sourceUrls: "urls",
+  news: "news",
   lat: "float", lng: "float",
   imagePermission: "permission",
   hidden: "bool",
@@ -65,6 +66,22 @@ function check(key, value) {
     if (clean.length > 20) return [null, "has more than 20 links"];
     const bad = clean.find((u) => u.length > 2000 || !SAFE_URL.test(u));
     return bad ? [null, `has a link that isn't a web address (${bad.slice(0, 60)})`] : [clean];
+  }
+  if (kind === "news") {
+    // In the news (#88): up to 3 links. The build (edits.py) re-checks and sorts.
+    if (!Array.isArray(value)) return [null, "should be a list of links"];
+    const items = value.filter((x) => x && typeof x === "object" && !blank(x.url));
+    if (items.length > 3) return [null, "has more than 3 links"];
+    const out = [];
+    for (const x of items) {
+      const url = String(x.url).trim();
+      if (url.length > 2000 || !/^https?:\/\//i.test(url)) return [null, `has a link that isn't a web address (${url.slice(0, 60)})`];
+      const date = blank(x.date) ? "" : String(x.date).trim();
+      if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) return [null, "has a date that isn't a date"];
+      out.push({ url, headline: String(x.headline || "").trim().slice(0, 300), outlet: String(x.outlet || "").trim().slice(0, 100),
+        date, column: x.column === true });
+    }
+    return [out];
   }
   return [null, "can't be edited"];
 }

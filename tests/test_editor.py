@@ -70,6 +70,7 @@ REPORTS = {"indexUrl": "https://example.gov/",
 json.dump(REPORTS, open(os.path.join(site, "data", "report-status.json"), "w"))
 
 posts = []
+linkinfo = []
 uploads = []
 reports = []
 api = {"me": (200, {"email": "spokanerising@gmail.com"}), "edit": (200, None), "upload": (200, None)}
@@ -95,6 +96,10 @@ def fake_api(route):
             ext = "pdf" if body[:5] == b"%PDF-" else "jpg"
             reply = {"ok": True, "url": f"https://site.test/media/x/20261127T190000Z-0000000{len(uploads)}.{ext}", "bytes": len(body)}
         return route.fulfill(status=status, content_type="application/json", body=json.dumps(reply))
+    if "/api/linkinfo" in url:   # "Fill in from link" (#88)
+        linkinfo.append(json.loads(route.request.post_data))
+        return route.fulfill(status=200, content_type="application/json",
+                             body=json.dumps({"headline": "The missing middle arrives", "outlet": "The Inlander", "date": "2026-11-03"}))
     if "/api/errors" in url:   # the admin page's reader-error list (#79)
         return route.fulfill(status=200, content_type="application/json", body=json.dumps({"days": 7, "reports": 0, "errors": []}))
     name = "me" if url.endswith("/api/me") else "edit"
@@ -205,6 +210,35 @@ with sync_playwright() as pw:
     check(val("stories") == "7", "typed value kept after an error")
     api["edit"] = (200, None)
     pg.click("[data-close] >> nth=0")
+
+    # In the news (#88): three slots; the outlet fills from the address, a
+    # Spokane Rising address ticks the column box, "Fill in from link" reads
+    # the page, and Save sends only the filled slots.
+    n = len(posts)
+    pg.evaluate("SIPEditor.open(SIPApp.projectById(arguments[0]))".replace("arguments[0]", json.dumps(detailed["id"])))
+    check(pg.locator(".ednews__item").count() == 3, "three news slots")
+    slot = pg.locator(".ednews__item").first
+    slot.locator("[data-n=url]").fill("https://www.inlander.com/news/spokane-rising-the-missing-middle")
+    slot.locator("[data-n=url]").dispatch_event("change")
+    check(slot.locator("[data-n=outlet]").input_value() == "The Inlander" and slot.locator("[data-n=column]").is_checked(), "outlet and column filled from the address")
+    slot.locator("[data-fill]").click()
+    pg.wait_for_function("document.querySelector('.ednews__msg').textContent.startsWith('Filled in')")
+    check(linkinfo[-1]["url"].endswith("spokane-rising-the-missing-middle"), "asked /api/linkinfo for the link")
+    check(slot.locator("[data-n=headline]").input_value() == "The missing middle arrives" and slot.locator("[data-n=date]").input_value() == "2026-11-03", "headline and date filled")
+    second = pg.locator(".ednews__item").nth(1)
+    second.locator("[data-n=url]").fill("https://www.spokesman.com/stories/2026/oct/01/x")
+    second.locator("[data-n=url]").dispatch_event("change")
+    check(second.locator("[data-n=outlet]").input_value() == "The Spokesman-Review" and not second.locator("[data-n=column]").is_checked(), "another outlet")
+    pg.locator(".edfield[data-key=news]").screenshot(path=os.path.join(SHOTS, "editor-news.png"))
+    pg.click("[data-save]")
+    pg.wait_for_function("!document.querySelector('dialog.editor').open")
+    sent = posts[-1]
+    check(len(posts) == n + 1 and list(sent["set"]) == ["news"], f"only news sent {sent['set']}")
+    check(sent["set"]["news"] == [
+        {"url": "https://www.inlander.com/news/spokane-rising-the-missing-middle", "headline": "The missing middle arrives",
+         "outlet": "The Inlander", "date": "2026-11-03", "column": True},
+        {"url": "https://www.spokesman.com/stories/2026/oct/01/x", "outlet": "The Spokesman-Review"}], sent["set"]["news"])
+    check(sent["was"]["news"] == (detailed.get("news") or []), "was: the old list")
 
     # Picture needs a permission choice.
     n = len(posts)

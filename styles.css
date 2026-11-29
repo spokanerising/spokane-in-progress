@@ -2551,7 +2551,7 @@ body[data-editor="out"] .editbtn { color: var(--muted); }
 .edfield { display: grid; gap: 4px; align-content: start; min-width: 0; }
 .edfield[data-key="name"], .edfield[data-key="address"], .edfield[data-key="description"],
 .edfield[data-key="sourceUrls"], .edfield[data-key="permitUrl"], .edfield[data-key="imageUrl"],
-.edfield[data-key="docUrl"], .edfield[data-key="imagePermission"], .edfield[data-key="projectType"],
+.edfield[data-key="docUrl"], .edfield[data-key="imagePermission"], .edfield[data-key="projectType"], .edfield[data-key="news"],
 .editor fieldset:last-child .edfield { grid-column: 1 / -1; }
 .edfield label { font-size: var(--fs-sm); font-weight: 600; color: var(--ink-2); }
 .editor input, .editor textarea, .editor select {
@@ -3208,3 +3208,23 @@ p, li, dd, figcaption { text-wrap: pretty; }
 .ttable thead th:not(:first-child) { text-align: right; }
 .ttable td:first-of-type { color: var(--ink); }
 .ttable tbody th { white-space: normal; font-weight: 400; }
+
+/* Editor: In the news slots (#88). */
+.ednews { display: grid; gap: 10px; }
+.ednews__item { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--rule); background: var(--paper); }
+.ednews__n { margin: 0; font: 600 var(--fs-xs)/1.3 var(--sans); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--muted); }
+.ednews__item [data-fill] { justify-self: start; }
+.ednews__row { display: grid; grid-template-columns: minmax(0, 1fr) 11em; gap: 6px; }
+.editor .ednews__col { display: flex; align-items: center; gap: 8px; font-weight: 400; }
+.editor .ednews__col input { width: auto; min-height: 0; }
+.ednews__msg { margin: 0; font-size: var(--fs-sm); color: var(--muted); }
+.ednews__msg:empty { display: none; }
+@media (max-width: 520px) { .ednews__row { grid-template-columns: 1fr; } }
+
+/* Project page: In the news (#88). */
+.pnews { margin: 0; padding: 0; list-style: none; }
+.pnews li { padding: 8px 0; border-bottom: 1px solid var(--rule); line-height: 1.4; }
+.pnews li:last-child { border-bottom: none; }
+.pnews a { font-family: var(--deck); font-weight: var(--deck-weight); font-size: var(--fs-body); }
+.pnews small { display: block; margin-top: 2px; font-size: var(--fs-sm); color: var(--muted); }
+.pnews__col { display: block; margin-bottom: 2px; font: 700 var(--fs-2xs)/1.3 var(--sans); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--accent); }

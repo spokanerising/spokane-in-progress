@@ -36,6 +36,7 @@ Rules:
 import glob
 import json
 import os
+import re
 
 EDITS_DIR = os.path.join("data", "edits")
 
@@ -49,6 +50,7 @@ KINDS = {
     "units": "int", "stories": "int", "sqft": "int", "parking": "int", "estCost": "int",
     "permitUrl": "text", "imageUrl": "text", "docUrl": "text",
     "sourceUrls": "list",
+    "news": "news",
     "lat": "float", "lng": "float",
     "imagePermission": "permission",
     "hidden": "bool",
@@ -102,7 +104,7 @@ def read_value(key, value, normalise_stage):
     if value is None or (isinstance(value, str) and not value.strip()):
         if kind == "stage":
             raise Bad("can't be blank")
-        return [] if kind == "list" else None
+        return [] if kind in ("list", "news") else None
     if kind in ("text", "date"):
         if not isinstance(value, (str, int, float)):
             raise Bad("should be text")
@@ -129,10 +131,48 @@ def read_value(key, value, normalise_stage):
     if kind == "list":
         items = value if isinstance(value, list) else str(value).split(";")
         return [str(v).strip() for v in items if str(v).strip()]
+    if kind == "news":
+        return read_news(value)
     if kind == "permission":
         if value not in PERMISSIONS:
             raise Bad(f'should be one of: {", ".join(sorted(PERMISSION_OK | {"not-sure"}))}')
         return value
+
+
+NEWS_MAX = 3
+DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def read_news(value):
+    """In the news (#88): up to three links, each {url, headline, outlet, date,
+    column}, newest first (undated last). Blank slots are dropped."""
+    if not isinstance(value, list):
+        raise Bad("should be a list of links")
+    out = []
+    for item in value:
+        if not isinstance(item, dict):
+            raise Bad("should be a list of links")
+        url = str(item.get("url") or "").strip()
+        if not url:
+            continue
+        if not url.lower().startswith(("https://", "http://")):
+            raise Bad(f'"{url[:60]}" isn\'t a web address (it should start with https://)')
+        date = str(item.get("date") or "").strip()
+        if date and not DATE.match(date):
+            raise Bad(f'"{date}" isn\'t a date')
+        news = {"url": url[:2000]}
+        for key, cap in (("headline", 300), ("outlet", 100)):
+            text = re.sub(r"\s+", " ", str(item.get(key) or "")).strip()[:cap]
+            if text:
+                news[key] = text
+        if date:
+            news["date"] = date
+        if item.get("column") is True:
+            news["column"] = True
+        out.append(news)
+    if len(out) > NEWS_MAX:
+        raise Bad(f"has more than {NEWS_MAX} links")
+    return sorted(out, key=lambda n: n.get("date") or "", reverse=True)
 
 
 def load(edits_dir=EDITS_DIR):
