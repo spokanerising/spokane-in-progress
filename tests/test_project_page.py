@@ -85,6 +85,10 @@ pic = next(p for p in P if p["id"] not in (big["id"], plain["id"]))
 pic["imageUrl"] = "/og-card.png"; pic["imageCredit"] = "Test"
 docp = next(p for p in P if p["id"] not in (big["id"], plain["id"], pic["id"]))
 docp["docUrl"] = "https://example.org/plans.pdf"; docp["docLabel"] = "Design review packet"; docp["docThumb"] = "/og-card.png"; docp["docPages"] = 12
+# County Assessor facts (#88 phase 2) on the big project; a "before" reading on the image one.
+big.update({"siteUse": "Single-family home (2 parcels)", "siteUseWhen": "now", "landValue": 1234567,
+            "landValueYear": 2026, "acres": 0.5, "lastSale": {"date": "2024-03-01", "price": 900000, "parcels": 2, "of": 3}})
+pic.update({"siteUse": "Church", "siteUseWhen": "before", "landValue": 400000, "acres": 2.0})
 json.dump(data, open(os.path.join(site, "projects.json"), "w"))
 
 with sync_playwright() as pw:
@@ -122,6 +126,13 @@ with sync_playwright() as pw:
     if big.get("councilDistrict"):
         check(pg.locator("#neighborhood dt", has_text="Council district").count() == 1, "district under The neighborhood")
     check("Sources:" in pg.locator("#site .psec__src").inner_text(), "a source line under The site")
+    site_text = pg.locator("#site .specs").inner_text()
+    check("ON THE SITE NOW" in site_text.upper() and "Single-family home (2 parcels)" in site_text, site_text)
+    check("$1.2 million · $2.5 million an acre" in site_text and "2026 assessment of the land alone" in site_text, site_text)
+    check("$900,000 on March 1, 2024 (2 of 3 parcels)" in site_text, site_text)
+    rows = pg.eval_on_selector_all("#site dt", "els => els.map(e => e.textContent)")
+    check(rows.index("Land value") < rows.index("Last sale") < rows.index("Zoning"), rows)
+    check("Spokane County Assessor" in pg.locator("#site .psec__src").inner_text(), "Assessor named in the source line")
 
     # Key numbers: big bold numbers that match the data, only with two or more.
     stats = pg.eval_on_selector_all(".pstat", "els => els.map(e => [e.querySelector('dt').textContent, e.querySelector('b').textContent])")
@@ -193,6 +204,8 @@ with sync_playwright() as pw:
     check(tabs == [["Image", "true"], ["Satellite", "false"]], tabs)
     check(pg.locator("#site-map").count() == 0 and pg.evaluate("siteView") is None, "satellite not drawn until asked for")
     check("Image: Test" in pg.locator(".pfig figcaption").inner_text(), "image credit")
+    t = pg.locator("#site .specs").inner_text()
+    check("BEFORE CONSTRUCTION" in t.upper() and "Church" in t and "$400,000 · $200,000 an acre" in t and "Last sale" not in t, t)
     frame = pg.locator(".pview__frame").bounding_box()
     pg.locator("[role=tab][data-view=satellite]").click()
     pg.wait_for_selector("#site-map canvas")

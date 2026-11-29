@@ -34,6 +34,7 @@ import housing_types
 import boundaries
 import designations
 import site_facts
+import parcel_facts
 import names
 import pages
 import milestones
@@ -1314,6 +1315,9 @@ def main():
     # Lot size and homes per acre, zoning, and distance to frequent transit
     # (see site_facts.py). Each source fails soft.
     soft("Lot size, zoning and transit", site_facts.assign, projects, records, cr.kind_of)
+    # What's on the site, assessed land value and the last sale, from the
+    # County Assessor, by the parcels site_facts found (see parcel_facts.py).
+    soft("Parcel facts", parcel_facts.assign, projects)
     # Historic district, MFTE area, Opportunity Zone, QCT and Census tract,
     # from the monthly map layers in layers/ (see designations.py).
     soft("Designated areas", designations.assign, projects)

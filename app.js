@@ -1516,8 +1516,30 @@ function siteRows(p) {
       ? ` · ${p.homesPerAcre >= 10 ? numberWithCommas(Math.round(p.homesPerAcre)) : p.homesPerAcre.toFixed(1)} ${glossId("homes-per-acre", "homes per acre")}` : "";
     rows.push(["Lot size", `${escapeHtml(acres)} ${+acres === 1 ? "acre" : "acres"}${escapeHtml(lots)}${hpa}`]);
   }
+  // From the County Assessor (parcel_facts.py, #88).
+  if (p.siteUse) rows.push([p.siteUseWhen === "before" ? "Before construction" : "On the site now", escapeHtml(p.siteUse)]);
+  if (p.landValue > 0) {
+    const perAcre = p.acres > 0 ? ` · ${money(p.landValue / p.acres, true)} an acre` : "";
+    rows.push(["Land value", `${money(p.landValue)}${perAcre}<small class="prov">The county’s ${p.landValueYear ? `${p.landValueYear} ` : ""}assessment of the land alone, not the buildings</small>`]);
+  }
+  if (p.lastSale && p.lastSale.price > 0) {
+    const s = p.lastSale;
+    const scope = s.of > 1
+      ? (s.parcels === s.of ? ` (all ${s.of} parcels, in one sale)` : ` (${s.parcels === 1 ? "one" : s.parcels} of ${s.of} parcels)`)
+      : "";
+    rows.push(["Last sale", escapeHtml(`${money(s.price)} on ${apDate(s.date)}${scope}`)]);
+  }
   if (p.zone) rows.push(["Zoning", escapeHtml(`${p.zone}${p.zoneName ? ` · ${p.zoneName}` : ""}`)]);
   return rows;
+}
+
+// "$255,000" or "$1.2 million"; round: to the nearest thousand below a million.
+function money(n, round = false) {
+  if (n >= 1e6) {
+    const m = n / 1e6;
+    return `$${m >= 10 ? Math.round(m) : m.toFixed(1).replace(/\.0$/, "")} million`;
+  }
+  return `$${numberWithCommas(round ? Math.round(n / 1000) * 1000 : Math.round(n))}`;
 }
 
 function neighborhoodRows(p) {
@@ -1838,7 +1860,7 @@ function projectPage(project, stage, color) {
   const site = siteRows(project);
   const tags = designationTags(project);
   const siteSources = [
-    project.parcelId || project.acres > 0 ? "Spokane County Assessor" : "",
+    project.parcelId || project.acres > 0 || project.siteUse || project.landValue || project.lastSale ? "Spokane County Assessor" : "",
     project.zone ? "City of Spokane zoning" : "",
     tags ? `designated areas from the sources listed in <a href="/about#h-sources">About</a>` : "",
   ].filter(Boolean);
