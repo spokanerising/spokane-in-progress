@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-29T00:49:49.981289+00:00",
+  "builtAt": "2026-11-29T02:05:16.095836+00:00",
   "sourceDates": {
     "monthlyTables": "2026-05-31",
     "zoning": "2026-11-27",
@@ -267,132 +267,6 @@
           "date": "2026-10-15",
           "label": "Water meter permit filed",
           "estimated": false
-        }
-      ],
-      "stageSinceExact": true,
-      "people": []
-    },
-    {
-      "id": "city-b2406546bldc",
-      "name": "The Vistas Townhomes - Phase 3",
-      "address": "4408 N Dapple St",
-      "neighborhood": "Hillyard",
-      "parcelId": "35022.0101",
-      "lat": 47.69721104336213,
-      "lng": -117.34444860476589,
-      "status": "Complete",
-      "statusUpdated": "2026-11-28",
-      "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-11-29",
-      "projectType": "Townhomes",
-      "units": 43,
-      "unitsSource": "city monthly permit report (as of 2026-05-31)",
-      "stories": null,
-      "description": "",
-      "permitNumbers": [
-        "B2406546BLDC",
-        "B2406547BLDC"
-      ],
-      "permits": [
-        {
-          "id": "B2406546BLDC",
-          "type": "Commercial Building New",
-          "status": "CO Final",
-          "opened": "2024-04-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00287&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2406547BLDC",
-          "type": "Commercial Building New",
-          "status": "CO Final",
-          "opened": "2024-04-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00288&agencyCode=SPOKANE&IsToShowInspection="
-        }
-      ],
-      "drbFile": "",
-      "imageUrl": "",
-      "imageCredit": "",
-      "docUrl": "",
-      "docLabel": "",
-      "sourceUrls": [],
-      "autoAdded": true,
-      "fields": [
-        {
-          "label": "Stage",
-          "value": "Complete",
-          "kind": "text"
-        },
-        {
-          "kind": "text",
-          "label": "Building type",
-          "value": "Townhomes (middle housing)"
-        },
-        {
-          "label": "Housing units",
-          "value": "43",
-          "kind": "text"
-        },
-        {
-          "label": "Plat",
-          "value": "The Vistas at Beacon Hill: 36-lot planned unit development; preliminary plat on file",
-          "kind": "text"
-        },
-        {
-          "label": "Permit application",
-          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00287&agencyCode=SPOKANE&IsToShowInspection=",
-          "kind": "link"
-        },
-        {
-          "label": "Source",
-          "value": "City of Spokane permit records",
-          "kind": "text"
-        }
-      ],
-      "plat": {
-        "name": "The Vistas at Beacon Hill",
-        "lots": 36,
-        "type": "PUD",
-        "finalDate": ""
-      },
-      "buildingType": "Townhomes",
-      "buildingTypeInferred": true,
-      "middleHousing": true,
-      "neighborhoodCouncil": "Hillyard",
-      "councilDistrict": 1,
-      "parcels": [
-        "35022.0101"
-      ],
-      "zone": "R1",
-      "zoneBase": "R1",
-      "zoneGroup": "Residential",
-      "zoneName": "Residential",
-      "transitMiles": 0.95,
-      "transitStop": "Market @ Heroy",
-      "transitRoutes": [
-        "33"
-      ],
-      "historicDistrict": "",
-      "mfteArea": "STIA",
-      "oz2": false,
-      "qct": false,
-      "tract": "53063014400",
-      "fireHazard": 1,
-      "wui": "intermix",
-      "milestones": [
-        {
-          "date": "2024-04-19",
-          "label": "First of 2 building permits filed",
-          "estimated": false
-        },
-        {
-          "date": "2024-11-25",
-          "label": "Water meter permit filed",
-          "estimated": false
-        },
-        {
-          "date": "2025-01-22",
-          "label": "First trade permit filed; construction likely under way",
-          "estimated": true
         }
       ],
       "stageSinceExact": true,
@@ -13050,7 +12924,7 @@
       "lng": -117.34559813571585,
       "status": "Under Construction",
       "statusUpdated": "2025-01-22",
-      "stageSource": "city permit records: 8 of 16 buildings finaled",
+      "stageSource": "city permit records: 10 of 18 buildings finaled",
       "lastVerified": "2026-11-29",
       "projectType": "Townhomes",
       "units": 43,
@@ -13062,6 +12936,8 @@
         "B2405742BLDC",
         "B2405744BLDC",
         "B2405746BLDC",
+        "B2406546BLDC",
+        "B2406547BLDC",
         "B2406548BLDC",
         "B2406550BLDC",
         "B2406551BLDC",
@@ -13104,6 +12980,20 @@
           "status": "Issued",
           "opened": "2024-04-08",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00249&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2406546BLDC",
+          "type": "Commercial Building New",
+          "status": "CO Final",
+          "opened": "2024-04-19",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00287&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2406547BLDC",
+          "type": "Commercial Building New",
+          "status": "CO Final",
+          "opened": "2024-04-19",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00288&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2406548BLDC",
@@ -13270,7 +13160,7 @@
       "milestones": [
         {
           "date": "2024-04-08",
-          "label": "First of 16 building permits filed",
+          "label": "First of 18 building permits filed",
           "estimated": false
         },
         {
