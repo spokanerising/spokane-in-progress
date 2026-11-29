@@ -1016,6 +1016,10 @@ body[data-panel="closed"] .paneltoggle svg { transform: scaleX(-1); }
 /* ---------- narrow: one column, tabbed ---------- */
 
 @media (max-width: 860px), (max-width: 960px) and (max-height: 520px) {
+  /* Phones: the map and the list sheet stay out of sight until app.js has set
+     them up (body[data-sheet]), so the page doesn't jump when it does (#79).
+     If the script never gets that far, they show after four seconds anyway. */
+  body:not([data-sheet]) .layout { visibility: hidden; animation: sip-reveal 0s 4s forwards; }
   .viewswitch {
     display: flex;
     background: var(--paper);
@@ -3136,3 +3140,5 @@ body { grid-template-rows: auto minmax(0, 1fr); }
 /* Headlines break evenly; running text avoids one-word last lines. */
 h1, h2, h3, .lede, .detail__title { text-wrap: balance; }
 p, li, dd, figcaption { text-wrap: pretty; }
+
+@keyframes sip-reveal { to { visibility: visible; } }
