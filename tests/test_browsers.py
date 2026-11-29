@@ -46,7 +46,12 @@ with sync_playwright() as pw:
             ctx = b.new_context(**opts)
             pg = ctx.new_page()
             errors = []
-            pg.on("pageerror", lambda e: errors.append(str(e)[:200]))
+            # WebKit under Playwright sometimes refuses the map's own worker
+            # requests (blob: URLs) through the test's request routing, with
+            # "... due to access control checks". Real Safari doesn't; not
+            # counted (failed 1 run in 10 on GitHub).
+            pg.on("pageerror", lambda e: None if "due to access control checks" in str(e) and engine.name == "webkit"
+                  else errors.append(str(e)[:200]))
             wire(pg, site)
             where = f"{engine.name} {size}"
 
