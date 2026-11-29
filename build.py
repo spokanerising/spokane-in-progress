@@ -35,6 +35,7 @@ import boundaries
 import designations
 import site_facts
 import parcel_facts
+import walk
 import names
 import pages
 import milestones
@@ -1318,6 +1319,9 @@ def main():
     # What's on the site, assessed land value and the last sale, from the
     # County Assessor, by the parcels site_facts found (see parcel_facts.py).
     soft("Parcel facts", parcel_facts.assign, projects)
+    # Groceries, schools, parks and more within a 10-minute walk, from
+    # OpenStreetMap, refreshed weekly (see walk.py).
+    soft("10-minute walk", walk.assign, projects)
     # Historic district, MFTE area, Opportunity Zone, QCT and Census tract,
     # from the monthly map layers in layers/ (see designations.py).
     soft("Designated areas", designations.assign, projects)

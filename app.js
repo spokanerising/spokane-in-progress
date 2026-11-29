@@ -1553,9 +1553,32 @@ function neighborhoodRows(p) {
       ? ` (${p.transitRoutes.length === 1 ? "route" : "routes"} ${p.transitRoutes.join(", ")})` : "";
     rows.push(["Frequent transit", escapeHtml(`${dist} to ${p.transitStop || "the nearest frequent stop"}${routes}`)]);
   }
+  if (p.walk) rows.push(["10-minute walk", `${escapeHtml(walkLine(p.walk))}<small class="prov">Within ½ mile in a straight line; walking routes are longer. From OpenStreetMap, which can miss places.</small>`]);
   // The tract table below names the tract; without it, a plain row does.
   if (/^\d{11}$/.test(p.tract || "") && !tractTable(p)) rows.push(["Census tract", glossId("census-tract", tractName(p.tract))]);
   return rows;
+}
+
+// "2 grocery stores (nearest: Rosauers, 0.3 mile), a pharmacy, 3 parks and
+// 14 cafés and restaurants" (walk.py, #88). No grocery store is said out
+// loud; other places just don't appear when there are none.
+const WALK_WORDS = {
+  grocery: ["grocery store", "grocery stores"], pharmacy: ["pharmacy", "pharmacies"], school: ["school", "schools"],
+  park: ["park", "parks"], library: ["library", "libraries"], food: ["café or restaurant", "cafés and restaurants"],
+};
+function walkLine(w) {
+  const say = (k) => (w[k] === 1 ? `a ${WALK_WORDS[k][0]}` : `${w[k]} ${WALK_WORDS[k][1]}`);
+  const parts = [];
+  if (w.grocery > 0) {
+    const g = w.nearestGrocery;
+    const mi = g ? (g.miles < 0.1 ? "under 0.1 mile" : `${g.miles.toFixed(1)} mile`) : "";
+    parts.push(say("grocery") + (g ? ` (nearest: ${g.name}, ${mi})` : ""));
+  } else {
+    parts.push("no grocery store");
+  }
+  ["pharmacy", "school", "park", "library", "food"].forEach((k) => { if (w[k] > 0) parts.push(say(k)); });
+  const text = parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}` : parts[0];
+  return text[0].toUpperCase() + text.slice(1);
 }
 
 // This tract vs. the city (designations.py, #88). Each row's label turns on
@@ -1908,6 +1931,7 @@ function projectPage(project, stage, color) {
   const hoodSources = [
     councilOf(project) || project.councilDistrict ? "City of Spokane boundaries" : "",
     Number.isFinite(project.transitMiles) ? "Spokane Transit Authority schedules" : "",
+    project.walk ? "© OpenStreetMap contributors" : "",
     /^\d{11}$/.test(project.tract || "") ? (project.tractFacts && project.tractFacts.vintage
       ? `U.S. Census Bureau (${escapeHtml(project.tractFacts.vintage)} 5-year estimates; population change from the 2010 and 2020 Census; figures with wide margins of error left out)`
       : "U.S. Census Bureau") : "",
