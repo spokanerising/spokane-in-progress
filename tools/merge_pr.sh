@@ -30,6 +30,7 @@ def state(r):
     return r["conclusion"] if r["status"] == "completed" else r["status"]
 
 OK = ("success", "skipped", "neutral")
+tested_by = lambda runs: any(k == "test" or k.startswith("test (") for k in runs)   # "test (1)" etc. with the repeat option
 # Same list as paths-ignore in .github/workflows/tests.yml.
 DATA_ONLY = re.compile(r"^(data/|permit-reports/|p/|n/|d/|by/)|^(projects\.json|boundaries\.geojson|sitemap\.xml|og-card\.png)$|\.md$")
 
@@ -39,9 +40,9 @@ latest = checks(head)
 problems = [f"{k}: {state(r)}" for k, r in sorted(latest.items()) if state(r) not in OK]
 print(f"PR #{n} at {head[:7]}: " + (", ".join(f"{k} {state(r)}" for k, r in sorted(latest.items())) or "no checks"))
 
-if "test" not in latest and os.environ.get("ALLOW_NO_TESTS") != "--no-tests":
+if not tested_by(latest) and os.environ.get("ALLOW_NO_TESTS") != "--no-tests":
     commits = [c["sha"] for c in api(f"pulls/{n}/commits?per_page=100")][::-1]   # newest first
-    tested = next((s for s in commits[1:] if "test" in checks(s)), None)
+    tested = next((s for s in commits[1:] if tested_by(checks(s))), None)
     if not tested:
         problems.append("the tests haven't run on this pull request (--no-tests is only for data or docs PRs)")
     else:
