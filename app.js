@@ -2562,6 +2562,7 @@ const Sheets = (() => {
       const bar = document.querySelector(".masthead__bar");
       if (bar && fig.parentElement !== bar) bar.append(fig);
     }
+    fig.classList.remove("figure--unplaced");
     if (key && key.innerHTML) drawMapKey();
   }
 
@@ -3965,7 +3966,10 @@ function showProblem(message) {
 }
 
 async function loadData() {
-  const response = await fetch("projects.json", { cache: "no-store" });
+  // The browser's own check with the server (Cloudflare says max-age=0,
+  // must-revalidate), so an unchanged file costs a "not modified" reply, and
+  // the copy index.html preloads is the one used (#79).
+  const response = await fetch("/projects.json", { credentials: "same-origin" });
   if (!response.ok) {
     throw new Error(
       `projects.json returned HTTP ${response.status}. The file is probably missing from the deployment.`

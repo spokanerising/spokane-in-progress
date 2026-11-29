@@ -51,8 +51,8 @@
       "caps":  { "value": "0.07em",   "use": "Small uppercase labels." },
       "tight": { "value": "-0.012em", "use": "Serif headlines." }
     },
-    "webfonts": "/vendor/fonts-5.3.0/fonts.css",
-    "preload": ["/vendor/fonts-5.3.0/literata-latin-opsz-normal.woff2", "/vendor/fonts-5.3.0/libre-franklin-latin-wght-normal.woff2"],
+    "webfonts": "/vendor/fonts-5.3.0-sip1/fonts.css",
+    "preload": ["/vendor/fonts-5.3.0-sip1/literata-latin-opsz-normal.woff2", "/vendor/fonts-5.3.0-sip1/libre-franklin-latin-wght-normal.woff2"],
     "imageFonts": [
       { "family": "Literata", "weight": "200 900", "style": "normal", "package": "@fontsource-variable/literata", "file": "literata-latin-opsz-normal.woff2" },
       { "family": "Libre Franklin", "weight": 400, "style": "normal", "package": "@fontsource/libre-franklin", "file": "libre-franklin-latin-400-normal.woff2" },
