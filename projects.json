@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-29T06:49:06.327412+00:00",
+  "builtAt": "2026-11-29T07:05:54.065316+00:00",
   "sourceDates": {
     "monthlyTables": "2026-05-31",
     "zoning": "2026-11-27",
@@ -121,6 +121,23 @@
       "oz2": true,
       "qct": true,
       "tract": "53063002400",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.848
+          },
+          "medianRent": {
+            "tract": 1132.0
+          },
+          "rentBurden": {
+            "tract": 0.6103
+          },
+          "popChange": {
+            "tract": 0.2391
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -259,6 +276,23 @@
       "oz2": true,
       "qct": true,
       "tract": "53063002400",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.848
+          },
+          "medianRent": {
+            "tract": 1132.0
+          },
+          "rentBurden": {
+            "tract": 0.6103
+          },
+          "popChange": {
+            "tract": 0.2391
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -410,6 +444,17 @@
       "oz2": false,
       "qct": false,
       "tract": "53063004602",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "medianRent": {
+            "tract": 1694.0
+          },
+          "popChange": {
+            "tract": 0.0562
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -527,6 +572,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063003800",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.586
+          },
+          "medianRent": {
+            "tract": 1306.0
+          },
+          "rentBurden": {
+            "tract": 0.4099
+          },
+          "popChange": {
+            "tract": 0.099
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "interface",
       "milestones": [
@@ -639,6 +701,17 @@
       "oz2": false,
       "qct": true,
       "tract": "53063000301",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "medianRent": {
+            "tract": 1440.0
+          },
+          "popChange": {
+            "tract": 0.0103
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -751,6 +824,23 @@
       "oz2": true,
       "qct": true,
       "tract": "53063003500",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.9285
+          },
+          "medianRent": {
+            "tract": 809.0
+          },
+          "rentBurden": {
+            "tract": 0.5491
+          },
+          "popChange": {
+            "tract": 0.4756
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -891,7 +981,7 @@
       "transitRoutes": [
         "1"
       ],
-      "siteUse": "Two to four homes",
+      "siteUse": "Building with two to four homes",
       "siteUseWhen": "now",
       "landValue": 115000,
       "landValueYear": 2027,
@@ -906,6 +996,23 @@
       "oz2": false,
       "qct": true,
       "tract": "53063004002",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.7477
+          },
+          "medianRent": {
+            "tract": 1126.0
+          },
+          "rentBurden": {
+            "tract": 0.5465
+          },
+          "popChange": {
+            "tract": 0.0369
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "intermix",
       "milestones": [
@@ -1033,6 +1140,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063000400",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.4583
+          },
+          "medianRent": {
+            "tract": 1132.0
+          },
+          "rentBurden": {
+            "tract": 0.2052
+          },
+          "popChange": {
+            "tract": 0.0192
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -1164,6 +1288,20 @@
       "oz2": false,
       "qct": false,
       "tract": "53063010604",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.1389
+          },
+          "medianRent": {
+            "tract": 1890.0
+          },
+          "popChange": {
+            "tract": 0.3045
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -1307,7 +1445,7 @@
       "transitRoutes": [
         "1"
       ],
-      "siteUse": "Two to four homes",
+      "siteUse": "Building with two to four homes",
       "siteUseWhen": "now",
       "landValue": 95000,
       "landValueYear": 2027,
@@ -1322,6 +1460,23 @@
       "oz2": false,
       "qct": true,
       "tract": "53063003602",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.8717
+          },
+          "medianRent": {
+            "tract": 957.0
+          },
+          "rentBurden": {
+            "tract": 0.5664
+          },
+          "popChange": {
+            "tract": 2.0286
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -1439,6 +1594,17 @@
       "oz2": false,
       "qct": false,
       "tract": "53063010701",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "medianRent": {
+            "tract": 2605.0
+          },
+          "popChange": {
+            "tract": 1.338
+          }
+        }
+      },
       "fireHazard": 1,
       "wui": "intermix",
       "milestones": [
@@ -1553,6 +1719,14 @@
       "oz2": false,
       "qct": false,
       "tract": "53063013503",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "popChange": {
+            "tract": 1.2758
+          }
+        }
+      },
       "fireHazard": 1,
       "wui": "intermix",
       "milestones": [
@@ -1669,6 +1843,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063002600",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.4285
+          },
+          "medianRent": {
+            "tract": 1111.0
+          },
+          "rentBurden": {
+            "tract": 0.5592
+          },
+          "popChange": {
+            "tract": 0.0907
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -1778,6 +1969,23 @@
       "oz2": false,
       "qct": true,
       "tract": "53063001600",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.4701
+          },
+          "medianRent": {
+            "tract": 970.0
+          },
+          "rentBurden": {
+            "tract": 0.5518
+          },
+          "popChange": {
+            "tract": -0.0188
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "interface",
       "milestones": [
@@ -1907,17 +2115,25 @@
       "siteUseWhen": "now",
       "landValue": 100000,
       "landValueYear": 2027,
-      "lastSale": {
-        "date": "2026-10-05",
-        "price": 85000,
-        "parcels": 1,
-        "of": 1
-      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
       "qct": false,
       "tract": "53063003100",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.5454
+          },
+          "rentBurden": {
+            "tract": 0.5697
+          },
+          "popChange": {
+            "tract": 0.0328
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -2033,6 +2249,20 @@
       "oz2": false,
       "qct": false,
       "tract": "53063001100",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.1312
+          },
+          "medianRent": {
+            "tract": 1417.0
+          },
+          "popChange": {
+            "tract": 0.1034
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "interface",
       "milestones": [
@@ -2152,6 +2382,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063004601",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.5368
+          },
+          "medianRent": {
+            "tract": 972.0
+          },
+          "rentBurden": {
+            "tract": 0.4762
+          },
+          "popChange": {
+            "tract": 0.1639
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -2318,6 +2565,20 @@
       "oz2": false,
       "qct": false,
       "tract": "53063003100",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.5454
+          },
+          "rentBurden": {
+            "tract": 0.5697
+          },
+          "popChange": {
+            "tract": 0.0328
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -2412,7 +2673,7 @@
       "transitRoutes": [
         "33"
       ],
-      "siteUse": "Other residential",
+      "siteUse": "Other housing",
       "siteUseWhen": "now",
       "landValue": 115000,
       "landValueYear": 2027,
@@ -2427,6 +2688,20 @@
       "oz2": false,
       "qct": false,
       "tract": "53063014400",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.2573
+          },
+          "medianRent": {
+            "tract": 1582.0
+          },
+          "popChange": {
+            "tract": -0.0073
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "interface",
       "milestones": [
@@ -2525,6 +2800,20 @@
       "oz2": false,
       "qct": false,
       "tract": "53063010604",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.1389
+          },
+          "medianRent": {
+            "tract": 1890.0
+          },
+          "popChange": {
+            "tract": 0.3045
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -2613,7 +2902,7 @@
       "transitRoutes": [
         "1"
       ],
-      "siteUse": "Two to four homes",
+      "siteUse": "Building with two to four homes",
       "siteUseWhen": "now",
       "landValue": 82500,
       "landValueYear": 2027,
@@ -2622,6 +2911,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063002600",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.4285
+          },
+          "medianRent": {
+            "tract": 1111.0
+          },
+          "rentBurden": {
+            "tract": 0.5592
+          },
+          "popChange": {
+            "tract": 0.0907
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "interface",
       "milestones": [
@@ -2716,7 +3022,7 @@
       "transitRoutes": [
         "28"
       ],
-      "siteUse": "Two to four homes",
+      "siteUse": "Building with two to four homes",
       "siteUseWhen": "now",
       "landValue": 85000,
       "landValueYear": 2027,
@@ -2725,6 +3031,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063001400",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.4425
+          },
+          "medianRent": {
+            "tract": 1295.0
+          },
+          "rentBurden": {
+            "tract": 0.5402
+          },
+          "popChange": {
+            "tract": 0.0645
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -2834,6 +3157,23 @@
       "oz2": true,
       "qct": true,
       "tract": "53063003000",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.3305
+          },
+          "medianRent": {
+            "tract": 1107.0
+          },
+          "rentBurden": {
+            "tract": 0.7102
+          },
+          "popChange": {
+            "tract": -0.0406
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -2932,6 +3272,17 @@
       "oz2": false,
       "qct": false,
       "tract": "53063010702",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "medianRent": {
+            "tract": 2781.0
+          },
+          "popChange": {
+            "tract": 0.0169
+          }
+        }
+      },
       "fireHazard": 1,
       "wui": "intermix",
       "milestones": [
@@ -3048,6 +3399,20 @@
       "oz2": false,
       "qct": false,
       "tract": "53063000600",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.2468
+          },
+          "medianRent": {
+            "tract": 1433.0
+          },
+          "popChange": {
+            "tract": 0.0202
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "interface",
       "milestones": [
@@ -3170,6 +3535,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063011102",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.6183
+          },
+          "medianRent": {
+            "tract": 1193.0
+          },
+          "rentBurden": {
+            "tract": 0.5093
+          },
+          "popChange": {
+            "tract": 0.0281
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "interface",
       "milestones": [
@@ -3295,6 +3677,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063000500",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.2599
+          },
+          "medianRent": {
+            "tract": 1063.0
+          },
+          "rentBurden": {
+            "tract": 0.496
+          },
+          "popChange": {
+            "tract": 0.0414
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -3438,6 +3837,20 @@
       "oz2": false,
       "qct": false,
       "tract": "53063014400",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.2573
+          },
+          "medianRent": {
+            "tract": 1582.0
+          },
+          "popChange": {
+            "tract": -0.0073
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "interface",
       "milestones": [],
@@ -3591,6 +4004,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063003601",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.7977
+          },
+          "medianRent": {
+            "tract": 1230.0
+          },
+          "rentBurden": {
+            "tract": 0.6846
+          },
+          "popChange": {
+            "tract": -0.0677
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -3702,6 +4132,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063001400",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.4425
+          },
+          "medianRent": {
+            "tract": 1295.0
+          },
+          "rentBurden": {
+            "tract": 0.5402
+          },
+          "popChange": {
+            "tract": 0.0645
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -3847,6 +4294,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063004001",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.5356
+          },
+          "medianRent": {
+            "tract": 1089.0
+          },
+          "rentBurden": {
+            "tract": 0.3361
+          },
+          "popChange": {
+            "tract": 0.0242
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "interface",
       "milestones": [
@@ -3995,6 +4459,23 @@
       "oz2": true,
       "qct": true,
       "tract": "53063014500",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.6497
+          },
+          "medianRent": {
+            "tract": 835.0
+          },
+          "rentBurden": {
+            "tract": 0.4931
+          },
+          "popChange": {
+            "tract": 0.3293
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -4105,7 +4586,7 @@
       "transitRoutes": [
         "25"
       ],
-      "siteUse": "Apartments (five or more homes)",
+      "siteUse": "Apartment building (five or more homes)",
       "siteUseWhen": "now",
       "landValue": 75000,
       "landValueYear": 2027,
@@ -4120,6 +4601,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063001400",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.4425
+          },
+          "medianRent": {
+            "tract": 1295.0
+          },
+          "rentBurden": {
+            "tract": 0.5402
+          },
+          "popChange": {
+            "tract": 0.0645
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -4246,6 +4744,23 @@
       "oz2": false,
       "qct": true,
       "tract": "53063001800",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.518
+          },
+          "medianRent": {
+            "tract": 1003.0
+          },
+          "rentBurden": {
+            "tract": 0.6074
+          },
+          "popChange": {
+            "tract": 0.0819
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -4379,6 +4894,23 @@
       "oz2": true,
       "qct": true,
       "tract": "53063002400",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.848
+          },
+          "medianRent": {
+            "tract": 1132.0
+          },
+          "rentBurden": {
+            "tract": 0.6103
+          },
+          "popChange": {
+            "tract": 0.2391
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [],
@@ -4526,6 +5058,20 @@
       "oz2": false,
       "qct": false,
       "tract": "53063003100",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.5454
+          },
+          "rentBurden": {
+            "tract": 0.5697
+          },
+          "popChange": {
+            "tract": 0.0328
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -4659,6 +5205,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063002300",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.322
+          },
+          "medianRent": {
+            "tract": 1326.0
+          },
+          "rentBurden": {
+            "tract": 0.4639
+          },
+          "popChange": {
+            "tract": 0.083
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -4781,6 +5344,23 @@
       "oz2": true,
       "qct": true,
       "tract": "53063003500",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.9285
+          },
+          "medianRent": {
+            "tract": 809.0
+          },
+          "rentBurden": {
+            "tract": 0.5491
+          },
+          "popChange": {
+            "tract": 0.4756
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -4894,6 +5474,20 @@
       "oz2": false,
       "qct": false,
       "tract": "53063002100",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.3031
+          },
+          "medianRent": {
+            "tract": 997.0
+          },
+          "popChange": {
+            "tract": 0.0133
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "interface",
       "milestones": [
@@ -5045,6 +5639,23 @@
       "oz2": true,
       "qct": true,
       "tract": "53063002000",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.4848
+          },
+          "medianRent": {
+            "tract": 1034.0
+          },
+          "rentBurden": {
+            "tract": 0.6553
+          },
+          "popChange": {
+            "tract": 0.0554
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [],
@@ -5178,6 +5789,23 @@
       "oz2": true,
       "qct": true,
       "tract": "53063002000",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.4848
+          },
+          "medianRent": {
+            "tract": 1034.0
+          },
+          "rentBurden": {
+            "tract": 0.6553
+          },
+          "popChange": {
+            "tract": 0.0554
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -5325,6 +5953,23 @@
       "oz2": true,
       "qct": true,
       "tract": "53063002000",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.4848
+          },
+          "medianRent": {
+            "tract": 1034.0
+          },
+          "rentBurden": {
+            "tract": 0.6553
+          },
+          "popChange": {
+            "tract": 0.0554
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -5455,6 +6100,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063013600",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.4249
+          },
+          "medianRent": {
+            "tract": 1595.0
+          },
+          "rentBurden": {
+            "tract": 0.5114
+          },
+          "popChange": {
+            "tract": 0.1983
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "intermix",
       "milestones": [
@@ -5577,6 +6239,20 @@
       "oz2": false,
       "qct": false,
       "tract": "53063002900",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.116
+          },
+          "medianRent": {
+            "tract": 1833.0
+          },
+          "popChange": {
+            "tract": -0.021
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -5694,6 +6370,23 @@
       "oz2": true,
       "qct": true,
       "tract": "53063002400",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.848
+          },
+          "medianRent": {
+            "tract": 1132.0
+          },
+          "rentBurden": {
+            "tract": 0.6103
+          },
+          "popChange": {
+            "tract": 0.2391
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -5828,6 +6521,20 @@
       "oz2": false,
       "qct": false,
       "tract": "53063004701",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.2221
+          },
+          "medianRent": {
+            "tract": 1243.0
+          },
+          "popChange": {
+            "tract": 0.2494
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "interface",
       "milestones": [
@@ -5993,6 +6700,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063003601",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.7977
+          },
+          "medianRent": {
+            "tract": 1230.0
+          },
+          "rentBurden": {
+            "tract": 0.6846
+          },
+          "popChange": {
+            "tract": -0.0677
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -6114,6 +6838,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063013600",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.4249
+          },
+          "medianRent": {
+            "tract": 1595.0
+          },
+          "rentBurden": {
+            "tract": 0.5114
+          },
+          "popChange": {
+            "tract": 0.1983
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "intermix",
       "milestones": [],
@@ -6203,6 +6944,20 @@
       "oz2": false,
       "qct": false,
       "tract": "53063003100",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.5454
+          },
+          "rentBurden": {
+            "tract": 0.5697
+          },
+          "popChange": {
+            "tract": 0.0328
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [],
@@ -6292,6 +7047,23 @@
       "oz2": true,
       "qct": false,
       "tract": "53063003200",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.7509
+          },
+          "medianRent": {
+            "tract": 1388.0
+          },
+          "rentBurden": {
+            "tract": 0.5605
+          },
+          "popChange": {
+            "tract": -0.0068
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [],
@@ -6381,6 +7153,23 @@
       "oz2": false,
       "qct": true,
       "tract": "53063001800",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.518
+          },
+          "medianRent": {
+            "tract": 1003.0
+          },
+          "rentBurden": {
+            "tract": 0.6074
+          },
+          "popChange": {
+            "tract": 0.0819
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [],
@@ -6481,6 +7270,23 @@
       "oz2": false,
       "qct": true,
       "tract": "53063000201",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.3357
+          },
+          "medianRent": {
+            "tract": 1393.0
+          },
+          "rentBurden": {
+            "tract": 0.4757
+          },
+          "popChange": {
+            "tract": -0.0186
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [],
@@ -6578,6 +7384,20 @@
       "oz2": false,
       "qct": false,
       "tract": "53063010601",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.094
+          },
+          "medianRent": {
+            "tract": 1836.0
+          },
+          "popChange": {
+            "tract": 0.0306
+          }
+        }
+      },
       "fireHazard": 1,
       "wui": "interface",
       "milestones": [
@@ -6687,6 +7507,23 @@
       "oz2": true,
       "qct": true,
       "tract": "53063003000",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.3305
+          },
+          "medianRent": {
+            "tract": 1107.0
+          },
+          "rentBurden": {
+            "tract": 0.7102
+          },
+          "popChange": {
+            "tract": -0.0406
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -6817,6 +7654,23 @@
       "oz2": true,
       "qct": true,
       "tract": "53063002400",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.848
+          },
+          "medianRent": {
+            "tract": 1132.0
+          },
+          "rentBurden": {
+            "tract": 0.6103
+          },
+          "popChange": {
+            "tract": 0.2391
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -6961,6 +7815,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063002300",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.322
+          },
+          "medianRent": {
+            "tract": 1326.0
+          },
+          "rentBurden": {
+            "tract": 0.4639
+          },
+          "popChange": {
+            "tract": 0.083
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -7101,7 +7972,7 @@
       "transitRoutes": [
         "9"
       ],
-      "siteUse": "Two to four homes",
+      "siteUse": "Building with two to four homes",
       "siteUseWhen": "now",
       "landValue": 95000,
       "landValueYear": 2027,
@@ -7110,6 +7981,20 @@
       "oz2": false,
       "qct": false,
       "tract": "53063003100",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.5454
+          },
+          "rentBurden": {
+            "tract": 0.5697
+          },
+          "popChange": {
+            "tract": 0.0328
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -7214,6 +8099,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063001900",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.3844
+          },
+          "medianRent": {
+            "tract": 1322.0
+          },
+          "rentBurden": {
+            "tract": 0.6056
+          },
+          "popChange": {
+            "tract": 0.0525
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [],
@@ -7344,6 +8246,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063004800",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.4857
+          },
+          "medianRent": {
+            "tract": 1522.0
+          },
+          "rentBurden": {
+            "tract": 0.7269
+          },
+          "popChange": {
+            "tract": 0.3264
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "intermix",
       "milestones": [
@@ -7511,6 +8430,20 @@
       "oz2": false,
       "qct": false,
       "tract": "53063003100",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.5454
+          },
+          "rentBurden": {
+            "tract": 0.5697
+          },
+          "popChange": {
+            "tract": 0.0328
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -7629,6 +8562,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063003601",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.7977
+          },
+          "medianRent": {
+            "tract": 1230.0
+          },
+          "rentBurden": {
+            "tract": 0.6846
+          },
+          "popChange": {
+            "tract": -0.0677
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -7777,6 +8727,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063000400",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.4583
+          },
+          "medianRent": {
+            "tract": 1132.0
+          },
+          "rentBurden": {
+            "tract": 0.2052
+          },
+          "popChange": {
+            "tract": 0.0192
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -7944,6 +8911,23 @@
       "oz2": true,
       "qct": true,
       "tract": "53063002502",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.6353
+          },
+          "medianRent": {
+            "tract": 1112.0
+          },
+          "rentBurden": {
+            "tract": 0.4513
+          },
+          "popChange": {
+            "tract": -0.0845
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -8104,6 +9088,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063002300",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.322
+          },
+          "medianRent": {
+            "tract": 1326.0
+          },
+          "rentBurden": {
+            "tract": 0.4639
+          },
+          "popChange": {
+            "tract": 0.083
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -8212,6 +9213,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063002600",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.4285
+          },
+          "medianRent": {
+            "tract": 1111.0
+          },
+          "rentBurden": {
+            "tract": 0.5592
+          },
+          "popChange": {
+            "tract": 0.0907
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -8319,6 +9337,23 @@
       "oz2": true,
       "qct": true,
       "tract": "53063002502",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.6353
+          },
+          "medianRent": {
+            "tract": 1112.0
+          },
+          "rentBurden": {
+            "tract": 0.4513
+          },
+          "popChange": {
+            "tract": -0.0845
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -8473,6 +9508,20 @@
       "oz2": false,
       "qct": false,
       "tract": "53063002900",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.116
+          },
+          "medianRent": {
+            "tract": 1833.0
+          },
+          "popChange": {
+            "tract": -0.021
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -8601,7 +9650,7 @@
       "transitRoutes": [
         "4"
       ],
-      "siteUse": "Apartments (five or more homes)",
+      "siteUse": "Apartment building (five or more homes)",
       "siteUseWhen": "now",
       "landValue": 42600,
       "landValueYear": 2027,
@@ -8616,6 +9665,23 @@
       "oz2": true,
       "qct": true,
       "tract": "53063002000",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.4848
+          },
+          "medianRent": {
+            "tract": 1034.0
+          },
+          "rentBurden": {
+            "tract": 0.6553
+          },
+          "popChange": {
+            "tract": 0.0554
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -8730,6 +9796,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063004001",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.5356
+          },
+          "medianRent": {
+            "tract": 1089.0
+          },
+          "rentBurden": {
+            "tract": 0.3361
+          },
+          "popChange": {
+            "tract": 0.0242
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "intermix",
       "milestones": [
@@ -8885,6 +9968,23 @@
       "oz2": false,
       "qct": true,
       "tract": "53063003602",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.8717
+          },
+          "medianRent": {
+            "tract": 957.0
+          },
+          "rentBurden": {
+            "tract": 0.5664
+          },
+          "popChange": {
+            "tract": 2.0286
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -8993,6 +10093,23 @@
       "oz2": true,
       "qct": true,
       "tract": "53063002400",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.848
+          },
+          "medianRent": {
+            "tract": 1132.0
+          },
+          "rentBurden": {
+            "tract": 0.6103
+          },
+          "popChange": {
+            "tract": 0.2391
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -9126,6 +10243,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063005000",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.6176
+          },
+          "medianRent": {
+            "tract": 1219.0
+          },
+          "rentBurden": {
+            "tract": 0.4444
+          },
+          "popChange": {
+            "tract": 0.4443
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "interface",
       "milestones": [
@@ -9256,6 +10390,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063000400",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.4583
+          },
+          "medianRent": {
+            "tract": 1132.0
+          },
+          "rentBurden": {
+            "tract": 0.2052
+          },
+          "popChange": {
+            "tract": 0.0192
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -9373,6 +10524,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063001400",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.4425
+          },
+          "medianRent": {
+            "tract": 1295.0
+          },
+          "rentBurden": {
+            "tract": 0.5402
+          },
+          "popChange": {
+            "tract": 0.0645
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -9480,6 +10648,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063001400",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.4425
+          },
+          "medianRent": {
+            "tract": 1295.0
+          },
+          "rentBurden": {
+            "tract": 0.5402
+          },
+          "popChange": {
+            "tract": 0.0645
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -9595,7 +10780,7 @@
       "transitRoutes": [
         "1"
       ],
-      "siteUse": "Apartments (five or more homes)",
+      "siteUse": "Apartment building (five or more homes)",
       "siteUseWhen": "now",
       "landValue": 225820,
       "landValueYear": 2027,
@@ -9610,6 +10795,23 @@
       "oz2": true,
       "qct": true,
       "tract": "53063003500",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.9285
+          },
+          "medianRent": {
+            "tract": 809.0
+          },
+          "rentBurden": {
+            "tract": 0.5491
+          },
+          "popChange": {
+            "tract": 0.4756
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -9786,6 +10988,23 @@
       "oz2": true,
       "qct": true,
       "tract": "53063003000",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.3305
+          },
+          "medianRent": {
+            "tract": 1107.0
+          },
+          "rentBurden": {
+            "tract": 0.7102
+          },
+          "popChange": {
+            "tract": -0.0406
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -9942,6 +11161,23 @@
       "oz2": false,
       "qct": true,
       "tract": "53063000202",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.5637
+          },
+          "medianRent": {
+            "tract": 1151.0
+          },
+          "rentBurden": {
+            "tract": 0.4266
+          },
+          "popChange": {
+            "tract": 0.1274
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "interface",
       "milestones": [
@@ -10060,6 +11296,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063001500",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.2468
+          },
+          "medianRent": {
+            "tract": 1385.0
+          },
+          "rentBurden": {
+            "tract": 0.6838
+          },
+          "popChange": {
+            "tract": 0.0174
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -10167,7 +11420,7 @@
       "transitRoutes": [
         "33"
       ],
-      "siteUse": "Two to four homes",
+      "siteUse": "Building with two to four homes",
       "siteUseWhen": "now",
       "landValue": 95000,
       "landValueYear": 2027,
@@ -10182,6 +11435,20 @@
       "oz2": false,
       "qct": false,
       "tract": "53063014400",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.2573
+          },
+          "medianRent": {
+            "tract": 1582.0
+          },
+          "popChange": {
+            "tract": -0.0073
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "interface",
       "milestones": [
@@ -10321,6 +11588,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063002300",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.322
+          },
+          "medianRent": {
+            "tract": 1326.0
+          },
+          "rentBurden": {
+            "tract": 0.4639
+          },
+          "popChange": {
+            "tract": 0.083
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -10431,6 +11715,20 @@
       "oz2": false,
       "qct": false,
       "tract": "53063003100",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.5454
+          },
+          "rentBurden": {
+            "tract": 0.5697
+          },
+          "popChange": {
+            "tract": 0.0328
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [],
@@ -10534,6 +11832,20 @@
       "oz2": false,
       "qct": false,
       "tract": "53063004300",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.1883
+          },
+          "medianRent": {
+            "tract": 1144.0
+          },
+          "popChange": {
+            "tract": 0.0749
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "intermix",
       "milestones": [
@@ -10642,6 +11954,23 @@
       "oz2": true,
       "qct": true,
       "tract": "53063003000",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.3305
+          },
+          "medianRent": {
+            "tract": 1107.0
+          },
+          "rentBurden": {
+            "tract": 0.7102
+          },
+          "popChange": {
+            "tract": -0.0406
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -10782,6 +12111,20 @@
       "oz2": false,
       "qct": false,
       "tract": "53063003100",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.5454
+          },
+          "rentBurden": {
+            "tract": 0.5697
+          },
+          "popChange": {
+            "tract": 0.0328
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -10890,6 +12233,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063002300",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.322
+          },
+          "medianRent": {
+            "tract": 1326.0
+          },
+          "rentBurden": {
+            "tract": 0.4639
+          },
+          "popChange": {
+            "tract": 0.083
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -11051,6 +12411,17 @@
       "oz2": false,
       "qct": false,
       "tract": "53063010701",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "medianRent": {
+            "tract": 2605.0
+          },
+          "popChange": {
+            "tract": 1.338
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "intermix",
       "milestones": [
@@ -11185,6 +12556,20 @@
       "oz2": false,
       "qct": false,
       "tract": "53063014400",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.2573
+          },
+          "medianRent": {
+            "tract": 1582.0
+          },
+          "popChange": {
+            "tract": -0.0073
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "interface",
       "milestones": [
@@ -11298,7 +12683,7 @@
       "transitRoutes": [
         "4"
       ],
-      "siteUse": "Apartments (five or more homes)",
+      "siteUse": "Apartment building (five or more homes)",
       "siteUseWhen": "now",
       "landValue": 245700,
       "landValueYear": 2027,
@@ -11313,6 +12698,23 @@
       "oz2": true,
       "qct": true,
       "tract": "53063003500",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.9285
+          },
+          "medianRent": {
+            "tract": 809.0
+          },
+          "rentBurden": {
+            "tract": 0.5491
+          },
+          "popChange": {
+            "tract": 0.4756
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -11470,6 +12872,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063004500",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.1283
+          },
+          "medianRent": {
+            "tract": 1111.0
+          },
+          "rentBurden": {
+            "tract": 0.8398
+          },
+          "popChange": {
+            "tract": 0.062
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "interface",
       "milestones": [
@@ -11581,6 +13000,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063000500",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.2599
+          },
+          "medianRent": {
+            "tract": 1063.0
+          },
+          "rentBurden": {
+            "tract": 0.496
+          },
+          "popChange": {
+            "tract": 0.0414
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -11690,6 +13126,20 @@
       "oz2": false,
       "qct": false,
       "tract": "53063004701",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.2221
+          },
+          "medianRent": {
+            "tract": 1243.0
+          },
+          "popChange": {
+            "tract": 0.2494
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "interface",
       "milestones": [
@@ -11793,6 +13243,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063001300",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.3599
+          },
+          "medianRent": {
+            "tract": 1206.0
+          },
+          "rentBurden": {
+            "tract": 0.46
+          },
+          "popChange": {
+            "tract": 0.0195
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -11916,7 +13383,7 @@
       "transitRoutes": [
         "33"
       ],
-      "siteUse": "Two to four homes",
+      "siteUse": "Building with two to four homes",
       "siteUseWhen": "now",
       "landValue": 75000,
       "landValueYear": 2027,
@@ -11931,6 +13398,23 @@
       "oz2": false,
       "qct": true,
       "tract": "53063000202",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.5637
+          },
+          "medianRent": {
+            "tract": 1151.0
+          },
+          "rentBurden": {
+            "tract": 0.4266
+          },
+          "popChange": {
+            "tract": 0.1274
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -12116,6 +13600,17 @@
       "oz2": false,
       "qct": false,
       "tract": "53063010702",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "medianRent": {
+            "tract": 2781.0
+          },
+          "popChange": {
+            "tract": 0.0169
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "intermix",
       "milestones": [
@@ -12274,6 +13769,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063004001",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.5356
+          },
+          "medianRent": {
+            "tract": 1089.0
+          },
+          "rentBurden": {
+            "tract": 0.3361
+          },
+          "popChange": {
+            "tract": 0.0242
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "interface",
       "milestones": [
@@ -12441,6 +13953,20 @@
       "oz2": false,
       "qct": false,
       "tract": "53063003100",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.5454
+          },
+          "rentBurden": {
+            "tract": 0.5697
+          },
+          "popChange": {
+            "tract": 0.0328
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -12555,6 +14081,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063001300",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.3599
+          },
+          "medianRent": {
+            "tract": 1206.0
+          },
+          "rentBurden": {
+            "tract": 0.46
+          },
+          "popChange": {
+            "tract": 0.0195
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -12693,6 +14236,23 @@
       "oz2": true,
       "qct": true,
       "tract": "53063002400",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.848
+          },
+          "medianRent": {
+            "tract": 1132.0
+          },
+          "rentBurden": {
+            "tract": 0.6103
+          },
+          "popChange": {
+            "tract": 0.2391
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -12791,6 +14351,23 @@
       "oz2": true,
       "qct": true,
       "tract": "53063014500",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.6497
+          },
+          "medianRent": {
+            "tract": 835.0
+          },
+          "rentBurden": {
+            "tract": 0.4931
+          },
+          "popChange": {
+            "tract": 0.3293
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -12898,6 +14475,17 @@
       "oz2": false,
       "qct": false,
       "tract": "53063004602",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "medianRent": {
+            "tract": 1694.0
+          },
+          "popChange": {
+            "tract": 0.0562
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "interface",
       "milestones": [
@@ -13017,6 +14605,23 @@
       "oz2": true,
       "qct": true,
       "tract": "53063014500",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.6497
+          },
+          "medianRent": {
+            "tract": 835.0
+          },
+          "rentBurden": {
+            "tract": 0.4931
+          },
+          "popChange": {
+            "tract": 0.3293
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -13126,6 +14731,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063003800",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.586
+          },
+          "medianRent": {
+            "tract": 1306.0
+          },
+          "rentBurden": {
+            "tract": 0.4099
+          },
+          "popChange": {
+            "tract": 0.099
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "interface",
       "milestones": [
@@ -13219,6 +14841,23 @@
       "oz2": false,
       "qct": true,
       "tract": "53063001800",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.518
+          },
+          "medianRent": {
+            "tract": 1003.0
+          },
+          "rentBurden": {
+            "tract": 0.6074
+          },
+          "popChange": {
+            "tract": 0.0819
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "interface",
       "milestones": [],
@@ -13319,17 +14958,28 @@
       "siteUseWhen": "now",
       "landValue": 147080,
       "landValueYear": 2027,
-      "lastSale": {
-        "date": "2023-05-05",
-        "price": 6702,
-        "parcels": 1,
-        "of": 1
-      },
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
       "qct": true,
       "tract": "53063000202",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.5637
+          },
+          "medianRent": {
+            "tract": 1151.0
+          },
+          "rentBurden": {
+            "tract": 0.4266
+          },
+          "popChange": {
+            "tract": 0.1274
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "interface",
       "milestones": [
@@ -13429,6 +15079,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063002300",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.322
+          },
+          "medianRent": {
+            "tract": 1326.0
+          },
+          "rentBurden": {
+            "tract": 0.4639
+          },
+          "popChange": {
+            "tract": 0.083
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "intermix",
       "milestones": [
@@ -13572,6 +15239,23 @@
       "oz2": true,
       "qct": true,
       "tract": "53063014500",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.6497
+          },
+          "medianRent": {
+            "tract": 835.0
+          },
+          "rentBurden": {
+            "tract": 0.4931
+          },
+          "popChange": {
+            "tract": 0.3293
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -13825,6 +15509,20 @@
       "oz2": false,
       "qct": false,
       "tract": "53063014400",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.2573
+          },
+          "medianRent": {
+            "tract": 1582.0
+          },
+          "popChange": {
+            "tract": -0.0073
+          }
+        }
+      },
       "fireHazard": 1,
       "wui": "interface",
       "milestones": [
@@ -13944,6 +15642,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063001400",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.4425
+          },
+          "medianRent": {
+            "tract": 1295.0
+          },
+          "rentBurden": {
+            "tract": 0.5402
+          },
+          "popChange": {
+            "tract": 0.0645
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -14038,7 +15753,7 @@
       "transitRoutes": [
         "25"
       ],
-      "siteUse": "Wholesale",
+      "siteUse": "Wholesale business",
       "siteUseWhen": "now",
       "landValue": 113600,
       "landValueYear": 2027,
@@ -14053,6 +15768,20 @@
       "oz2": false,
       "qct": true,
       "tract": "53063002501",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.7297
+          },
+          "rentBurden": {
+            "tract": 0.6428
+          },
+          "popChange": {
+            "tract": -0.0245
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -14160,6 +15889,23 @@
       "oz2": true,
       "qct": true,
       "tract": "53063003000",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.3305
+          },
+          "medianRent": {
+            "tract": 1107.0
+          },
+          "rentBurden": {
+            "tract": 0.7102
+          },
+          "popChange": {
+            "tract": -0.0406
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -14291,6 +16037,23 @@
       "oz2": true,
       "qct": true,
       "tract": "53063002000",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.4848
+          },
+          "medianRent": {
+            "tract": 1034.0
+          },
+          "rentBurden": {
+            "tract": 0.6553
+          },
+          "popChange": {
+            "tract": 0.0554
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -14385,7 +16148,7 @@
       "transitRoutes": [
         "9"
       ],
-      "siteUse": "Service - finance",
+      "siteUse": "Office (finance)",
       "siteUseWhen": "now",
       "landValue": 514270,
       "landValueYear": 2027,
@@ -14400,6 +16163,23 @@
       "oz2": true,
       "qct": true,
       "tract": "53063014500",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.6497
+          },
+          "medianRent": {
+            "tract": 835.0
+          },
+          "rentBurden": {
+            "tract": 0.4931
+          },
+          "popChange": {
+            "tract": 0.3293
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
@@ -14505,6 +16285,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063000400",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.4583
+          },
+          "medianRent": {
+            "tract": 1132.0
+          },
+          "rentBurden": {
+            "tract": 0.2052
+          },
+          "popChange": {
+            "tract": 0.0192
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [],
@@ -14598,6 +16395,20 @@
       "oz2": false,
       "qct": false,
       "tract": "53063000600",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.2468
+          },
+          "medianRent": {
+            "tract": 1433.0
+          },
+          "popChange": {
+            "tract": 0.0202
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "interface",
       "milestones": [],
@@ -14716,6 +16527,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063003601",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.7977
+          },
+          "medianRent": {
+            "tract": 1230.0
+          },
+          "rentBurden": {
+            "tract": 0.6846
+          },
+          "popChange": {
+            "tract": -0.0677
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "interface",
       "milestones": [
@@ -14821,6 +16649,20 @@
       "oz2": false,
       "qct": false,
       "tract": "53063002900",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.116
+          },
+          "medianRent": {
+            "tract": 1833.0
+          },
+          "popChange": {
+            "tract": -0.021
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [],
@@ -14914,6 +16756,23 @@
       "oz2": true,
       "qct": true,
       "tract": "53063003000",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.3305
+          },
+          "medianRent": {
+            "tract": 1107.0
+          },
+          "rentBurden": {
+            "tract": 0.7102
+          },
+          "popChange": {
+            "tract": -0.0406
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [],
@@ -15011,6 +16870,23 @@
       "oz2": false,
       "qct": false,
       "tract": "53063001000",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.2072
+          },
+          "medianRent": {
+            "tract": 1636.0
+          },
+          "rentBurden": {
+            "tract": 0.4722
+          },
+          "popChange": {
+            "tract": 0.0071
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "interface",
       "milestones": [
@@ -15128,6 +17004,23 @@
       "oz2": false,
       "qct": true,
       "tract": "53063000202",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.5637
+          },
+          "medianRent": {
+            "tract": 1151.0
+          },
+          "rentBurden": {
+            "tract": 0.4266
+          },
+          "popChange": {
+            "tract": 0.1274
+          }
+        }
+      },
       "fireHazard": 0,
       "wui": "",
       "milestones": [
