@@ -129,15 +129,22 @@ with sync_playwright() as pw:
     # Browsers check sw.js for a new version on each visit; here the check is
     # asked for directly. The new sw.js takes over, clears up and reloads the page.
     pg.evaluate("navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(() => null)")
+    regs, left = None, None
     for _ in range(40):
-        regs, left = kill_state()
+        try:
+            regs, left = kill_state()
+        except Exception:
+            # The kill switch reloads the page; a check that was running when
+            # it did is cut off. Wait for the reload and look again.
+            pg.wait_for_load_state("load")
+            continue
         if regs == 0 and not left:
             break
         pg.wait_for_timeout(250)
     check(regs == 0, f"kill switch: offline mode is off ({regs} registered)")
     check(left == [], f"kill switch: the kept files are gone {left}")
+    pg.wait_for_load_state("load"); pg.wait_for_function(ready)
     check(not pg.evaluate("!!navigator.serviceWorker.controller"), "kill switch: nothing answers for the site")
-    pg.wait_for_function(ready)
     check(pg.locator(".card").count() > 10, "kill switch: the site still works, from the network")
     open(sw, "w", encoding="utf-8").write(src)
 
