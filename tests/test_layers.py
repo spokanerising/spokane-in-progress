@@ -103,4 +103,24 @@ check(ly.round_coords([[-117.4123456, 47.6543219, 3.0]]) == [[-117.41235, 47.654
 check(ly.inside_area([{"geometry": {"coordinates": [[[-117.4, 47.6], [-117.3, 47.7]]]}}]), "inside")
 check(not ly.inside_area([{"geometry": {"coordinates": [[[-122.3, 47.6]]]}}]), "Seattle is outside")
 
+# City-wide figures for the project page's tract table (#88).
+def fake_census(path, variables, place=None):
+    assert place == ly.SPOKANE_PLACE
+    if "acs5" in path:
+        row = {v: "0" for v in variables}
+        row.update({"NAME": "Spokane city, Washington", "B25003_001E": "100000", "B25003_001M": "500",
+                    "B25003_003E": "47000", "B25003_003M": "600", "B25064_001E": "1190", "B25064_001M": "15"})
+        return {place: row}
+    if "2020" in path:
+        return {place: {"P1_001N": "228989"}}
+    return {place: {"P001001": "208916"}}
+cm = ly.city_measures(2024, ask=fake_census)
+check(cm["renterShare"] == 0.47 and cm["medianRent"] == 1190 and abs(cm["popChange"] - 0.0961) < 0.001, cm)
+def wrong_place(path, variables, place=None):
+    return {place: {"NAME": "Spokane Valley city, Washington"}}
+try:
+    ly.city_measures(2024, ask=wrong_place); check(False, "wrong place accepted")
+except RuntimeError:
+    check(True, "refuses a place that isn't Spokane city")
+
 print(f"{ok} checks passed")

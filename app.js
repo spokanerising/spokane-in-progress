@@ -1553,8 +1553,46 @@ function neighborhoodRows(p) {
       ? ` (${p.transitRoutes.length === 1 ? "route" : "routes"} ${p.transitRoutes.join(", ")})` : "";
     rows.push(["Frequent transit", escapeHtml(`${dist} to ${p.transitStop || "the nearest frequent stop"}${routes}`)]);
   }
-  if (/^\d{11}$/.test(p.tract || "")) rows.push(["Census tract", glossId("census-tract", tractName(p.tract))]);
+  // The tract table below names the tract; without it, a plain row does.
+  if (/^\d{11}$/.test(p.tract || "") && !tractTable(p)) rows.push(["Census tract", glossId("census-tract", tractName(p.tract))]);
   return rows;
+}
+
+// This tract vs. the city (designations.py, #88). Each row's label turns on
+// its Census layer on the map. Only figures the build judged reliable.
+const TRACT_ROWS = [
+  ["renterShare", "Homes rented, not owned", "renters"],
+  ["medianRent", "Median gross rent", "rent"],
+  ["rentBurden", "Renters paying 30%+ of income on rent", "rent-burden"],
+  ["popChange", "Population change, 2010–2020", "growth"],
+];
+function tractFigure(key, v) {
+  if (key === "medianRent") return `$${numberWithCommas(Math.round(v))}`;
+  const pct = Math.round(v * 100);
+  if (key === "popChange") return `${pct > 0 ? "+" : pct < 0 ? "−" : ""}${Math.abs(pct)}%`;
+  return `${pct}%`;
+}
+function tractTable(p) {
+  const t = p.tractFacts;
+  if (!t || !t.rows || !/^\d{11}$/.test(p.tract || "")) return "";
+  const rows = TRACT_ROWS.filter(([k]) => t.rows[k] && Number.isFinite(t.rows[k].tract));
+  if (!rows.length) return "";
+  const hasCity = rows.some(([k]) => Number.isFinite(t.rows[k].city));
+  const body = rows.map(([k, label, layer]) => {
+    const r = t.rows[k];
+    const href = `/?p=${encodeURIComponent(p.id)}&layer=${layer}`;
+    return `<tr>
+        <th scope="row"><a href="${escapeHtml(href)}" data-layer-link="${layer}">${escapeHtml(label)}</a></th>
+        <td><b class="num">${tractFigure(k, r.tract)}</b></td>${hasCity ? `<td>${Number.isFinite(r.city) ? tractFigure(k, r.city) : "—"}</td>` : ""}
+      </tr>`;
+  }).join("");
+  return `<div class="tractbox">
+      <h4 class="psec__sub">${glossId("census-tract", tractName(p.tract))}${hasCity ? " and Spokane" : ""}</h4>
+      <table class="ttable">
+        <thead><tr><th scope="col"><span class="visually-hidden">Measure</span></th><th scope="col">This tract</th>${hasCity ? `<th scope="col">Spokane</th>` : ""}</tr></thead>
+        <tbody>${body}</tbody>
+      </table>
+    </div>`;
 }
 
 // Designated areas as small tags, each opening its glossary entry. Like
@@ -1870,7 +1908,9 @@ function projectPage(project, stage, color) {
   const hoodSources = [
     councilOf(project) || project.councilDistrict ? "City of Spokane boundaries" : "",
     Number.isFinite(project.transitMiles) ? "Spokane Transit Authority schedules" : "",
-    /^\d{11}$/.test(project.tract || "") ? "U.S. Census Bureau" : "",
+    /^\d{11}$/.test(project.tract || "") ? (project.tractFacts && project.tractFacts.vintage
+      ? `U.S. Census Bureau (${escapeHtml(project.tractFacts.vintage)} 5-year estimates; population change from the 2010 and 2020 Census; figures with wide margins of error left out)`
+      : "U.S. Census Bureau") : "",
   ].filter(Boolean);
 
   const hasPermits = project.permits && project.permits.length;
@@ -1930,7 +1970,7 @@ function projectPage(project, stage, color) {
     ${specSection("people", "Who’s behind it", people)}
     ${specSection("progress", "Progress", progress, timeline(project) + permitsTable(project))}
     ${specSection("site", "The site", site, tags + sectionSources(siteSources))}
-    ${specSection("neighborhood", "The neighborhood", hood, sectionSources(hoodSources))}
+    ${specSection("neighborhood", "The neighborhood", hood, tractTable(project) + sectionSources(hoodSources))}
 
     <footer class="pfoot">
       <p class="pfoot__fix">Something wrong or missing? <a href="${escapeHtml(correctionMail(project))}">Send a correction</a>.</p>
@@ -2015,6 +2055,13 @@ function select(id, flyTo, fromHistory = false) {
   el.detailBody.innerHTML = projectPage(project, stage, color);
 
   drawDetailTools(project);
+  // A tract table row turns its Census layer on, without leaving the project.
+  el.detailBody.querySelectorAll("[data-layer-link]").forEach((a) => a.addEventListener("click", (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;   // a new tab keeps the plain link
+    e.preventDefault();
+    setShade(a.dataset.layerLink);
+    Share.toast(`Map layer on: ${a.textContent}`);
+  }));
   const more = el.detailBody.querySelector("[data-show-permits]");
   if (more) more.addEventListener("click", () => {
     el.detailBody.querySelectorAll(".ptable tr[hidden]").forEach((r) => (r.hidden = false));

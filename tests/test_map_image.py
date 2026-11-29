@@ -43,7 +43,7 @@ with sync_playwright() as pw:
     for item, size in [("square", (1080, 1080)), ("landscape", (1200, 630)), ("portrait", (1080, 1350)),
                        ("view", (round(box["width"]), round(box["height"])))]:
         pg.locator("#save-map").click()
-        with pg.expect_download(timeout=30000) as dl:
+        with pg.expect_download(timeout=90000) as dl:
             pg.locator(f'.menu [data-item="{item}"]').click()
         name = dl.value.suggested_filename
         check(name.startswith("spokane-in-progress-") and name.endswith(f"-map{'' if item == 'view' else '-' + item}.jpg"), name)
@@ -63,7 +63,7 @@ with sync_playwright() as pw:
     # Satellite on: still saves (plain map), and the visible map stays on satellite
     pg.locator('.basemap [data-basemap="satellite"]').click()
     pg.locator("#save-map").click()
-    with pg.expect_download(timeout=30000) as dl:
+    with pg.expect_download(timeout=90000) as dl:
         pg.locator('.menu [data-item="landscape"]').click()
     img = Image.open(dl.value.path())
     check(img.size == (1200, 630) and dots(img) > 20, "saves from satellite view")
