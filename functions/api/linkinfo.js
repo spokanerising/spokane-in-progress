@@ -76,19 +76,15 @@ export async function onRequestPost({ request }) {
   const url = publicUrl(body && body.url);
   if (!url) return json({ error: "That isn't a public web address." }, 400);
 
-  const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), TIMEOUT_MS);
   let res;
   try {
-    res = await fetch(url.toString(), { headers: { "user-agent": UA, accept: "text/html" }, redirect: "follow", signal: ctl.signal });
+    // The time limit covers reading the page too.
+    res = await fetch(url.toString(), { headers: { "user-agent": UA, accept: "text/html" }, redirect: "follow",
+      signal: AbortSignal.timeout(TIMEOUT_MS) });
   } catch {
-    clearTimeout(timer);
     return json({ error: "The site didn't answer. Type the details in instead." }, 502);
   }
-  if (!res.ok) {
-    clearTimeout(timer);
-    return json({ error: `The site answered ${res.status}. Type the details in instead.` }, 502);
-  }
+  if (!res.ok) return json({ error: `The site answered ${res.status}. Type the details in instead.` }, 502);
   // Read the top of the page only; the tags live in <head>.
   let html = "";
   try {
@@ -105,8 +101,6 @@ export async function onRequestPost({ request }) {
     reader.cancel().catch(() => {});
   } catch {
     // whatever arrived is still worth reading
-  } finally {
-    clearTimeout(timer);
   }
   const found = readTags(html);
   if (!found.headline && !found.outlet && !found.date) {
