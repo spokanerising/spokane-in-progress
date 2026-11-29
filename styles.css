@@ -179,6 +179,8 @@ a:hover { text-decoration-thickness: 2px; }
 /* ---------- the stage chart under the masthead ---------- */
 
 .figure { min-width: 0; }
+/* Until app.js puts it in its place (#79). */
+.figure.figure--unplaced { display: none; }
 
 @media (max-width: 1099px) {
   .figure { padding-top: 10px; border-top: 1px solid var(--rule); }
@@ -531,6 +533,19 @@ body[data-panel="closed"] .paneltoggle svg { transform: scaleX(-1); }
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 10px;
   margin-top: 14px;
+}
+/* Room for the filters while the data loads, so the list doesn't jump down
+   when app.js draws them (#79). Sized for the nine filters today's data
+   supports: five rows of two, or nine in one column on a narrow panel. */
+.morefilters { container: filters / inline-size; }
+.selects:empty { min-height: 326px; }
+@container filters (max-width: 309px) { .selects:empty { min-height: 595px; } }
+/* The same for the stage chips on wide screens: three rows of chips, or four
+   in a narrow panel. (On phones they're one swipeable row.) */
+@media (min-width: 861px) {
+  .filters { container: stagechips / inline-size; }
+  .chips:empty { min-height: 120px; }
+  @container stagechips (max-width: 330px) { .chips:empty { min-height: 162px; } }
 }
 
 .select { display: grid; gap: 4px; min-width: 0; align-content: start; }
@@ -1001,6 +1016,10 @@ body[data-panel="closed"] .paneltoggle svg { transform: scaleX(-1); }
 /* ---------- narrow: one column, tabbed ---------- */
 
 @media (max-width: 860px), (max-width: 960px) and (max-height: 520px) {
+  /* Phones: the map and the list sheet stay out of sight until app.js has set
+     them up (body[data-sheet]), so the page doesn't jump when it does (#79).
+     If the script never gets that far, they show after four seconds anyway. */
+  body:not([data-sheet]) .layout { visibility: hidden; animation: sip-reveal 0s 4s forwards; }
   .viewswitch {
     display: flex;
     background: var(--paper);
@@ -3121,3 +3140,5 @@ body { grid-template-rows: auto minmax(0, 1fr); }
 /* Headlines break evenly; running text avoids one-word last lines. */
 h1, h2, h3, .lede, .detail__title { text-wrap: balance; }
 p, li, dd, figcaption { text-wrap: pretty; }
+
+@keyframes sip-reveal { to { visibility: visible; } }

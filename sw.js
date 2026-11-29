@@ -30,7 +30,7 @@ const PRECACHE = [
   "/projects.json", "/boundaries.geojson",
   "/site.webmanifest", "/favicon.svg", "/apple-touch-icon.png", "/brand/logo-primary.svg",
   "/vendor/maplibre-gl-4.7.1/maplibre-gl.js", "/vendor/maplibre-gl-4.7.1/maplibre-gl.css",
-  "/vendor/fonts-5.3.0/fonts.css",
+  "/vendor/fonts-5.3.0-sip1/fonts.css",
 ];
 
 const SKIP = /^\/(admin|api|media|cdn-cgi)(\/|$)|^\/sw\.js$/;

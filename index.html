@@ -43,10 +43,13 @@
 <link rel="apple-touch-startup-image" media="screen and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-1320x2868.png">
 <link rel="apple-touch-startup-image" media="screen and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-1260x2736.png">
 <link rel="manifest" href="/site.webmanifest">
+<!-- Start on the two requests the map waits for, before the scripts arrive (#79). -->
+<link rel="preload" href="/projects.json" as="fetch" crossorigin>
+<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
 <meta name="theme-color" content="#126781">
-<link rel="preload" href="/vendor/fonts-5.3.0/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/vendor/fonts-5.3.0/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link href="/vendor/fonts-5.3.0/fonts.css" rel="stylesheet">
+<link rel="preload" href="/vendor/fonts-5.3.0-sip1/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/vendor/fonts-5.3.0-sip1/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link href="/vendor/fonts-5.3.0-sip1/fonts.css" rel="stylesheet">
 <link href="/vendor/maplibre-gl-4.7.1/maplibre-gl.css" rel="stylesheet">
 <link href="brand.css" rel="stylesheet">
 <link href="styles.css" rel="stylesheet">
@@ -74,7 +77,9 @@
     </div>
 
     <!-- The spine: every tracked project, stacked by where it is in its life. -->
-    <div class="figure">
+    <!-- Unplaced until app.js moves it into the key card (wide screens) or
+         under the stage chips (phones), so the header never shrinks on load (#79). -->
+    <div class="figure figure--unplaced">
       <p class="lede is-loading" id="lede" aria-live="polite">Counting homes…</p>
       <div class="figure__head">
         <p class="figure__title" id="count-stamp">Loading projects</p>
