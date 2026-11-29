@@ -1595,23 +1595,28 @@ function tractTable(p) {
     </div>`;
 }
 
-// Designated areas as small tags, each opening its glossary entry. Like
-// every field, a tag shows only when it applies.
+// Designated areas as small tags, each opening its glossary entry, with a
+// bar in its map layer's color so the tags read as a key to the map. These
+// say where the site is, not what the project has received: an MFTE area
+// makes a project eligible to apply; a contract shows in The building.
+// Like every field, a tag shows only when it applies.
 function designationTags(p) {
   const tags = [];
-  const tag = (id, term, rest = "") => tags.push(`<li>${glossId(id, term)}${rest ? ` <span>${escapeHtml(rest)}</span>` : ""}</li>`);
-  if (p.historicDistrict) tag("local-historic-district", "Historic district", p.historicDistrict);
-  if (p.mfteArea === "STIA") tag("mfte", "MFTE", "8-, 12- or 20-year tax exemption");
-  if (p.mfteArea === "AHEA") tag("mfte", "MFTE", "12- or 20-year tax exemption");
+  const tag = (id, term, rest, color) => tags.push(`<li style="--tag:var(${color})">${glossId(id, term)}${rest ? ` <span>${escapeHtml(rest)}</span>` : ""}</li>`);
+  if (p.historicDistrict) tag("local-historic-district", "Historic district", p.historicDistrict, "--line-historic");
+  if (p.mfteArea === "STIA") tag("mfte", "MFTE-eligible area", "could qualify for an 8-, 12- or 20-year tax exemption", "--line-mfte");
+  if (p.mfteArea === "AHEA") tag("mfte", "MFTE-eligible area", "could qualify for a 12- or 20-year tax exemption", "--line-mfte");
   if (p.oz2 === true) {
-    tag("opportunity-zone", "Opportunity Zone", new Date() < new Date("2027-01-01T00:00:00-08:00") ? "from Jan. 1, 2027" : "");
+    tag("opportunity-zone", "In an Opportunity Zone", new Date() < new Date("2027-01-01T00:00:00-08:00") ? "from Jan. 1, 2027" : "", "--line-oz");
   }
   if (p.qct === true) {
     const year = layerMeta && layerMeta.qct && layerMeta.qct.year;
-    tag("qualified-census-tract", "Qualified Census Tract", year ? `HUD, ${year}` : "HUD");
+    tag("qualified-census-tract", "In a Qualified Census Tract", year ? `HUD, ${year}` : "HUD", "--line-qct");
   }
-  if (p.wui) tag("wui", cap(WUI_WORDS[p.wui] || WUI_WORDS.wui));
-  if (p.fireHazard >= 2) tag("wildfire-hazard", "Wildfire hazard", `${FIRE_LEVELS[p.fireHazard]}${fireDraft() ? " (draft map)" : ""}`);
+  if (p.wui) tag("wui", `In the ${WUI_WORDS[p.wui] || WUI_WORDS.wui}`, "", "--line-wui");
+  if (p.fireHazard >= 2) {
+    tag("wildfire-hazard", "Wildfire hazard", `${FIRE_LEVELS[p.fireHazard]}${fireDraft() ? " (draft map)" : ""}`, `--fire-${p.fireHazard + 1}`);
+  }
   return tags.length ? `<ul class="ptags" aria-label="Designated areas">${tags.join("")}</ul>` : "";
 }
 
