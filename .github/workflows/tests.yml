@@ -92,7 +92,7 @@ jobs:
       - name: Install the test browser
         run: |
           pip install --quiet -r requirements-test.txt   # exact versions (#79)
-          python -m playwright install --with-deps chromium
+          python -m playwright install --with-deps chromium webkit firefox   # test_browsers.py: iPhone's engine and Firefox
           sudo apt-get install -y --no-install-recommends poppler-utils   # pdf_thumbs.py
 
       # Code: every test, on the frozen data in tests/fixtures/. After a

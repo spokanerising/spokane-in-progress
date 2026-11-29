@@ -438,34 +438,58 @@ def street_of(address):
 
 def group_records(records):
     """Group building and pre-development records into projects: by shared
-    parcel, by shared specific name, by shared plat, or (for generic townhouse
-    and duplex permits) by same street and same builder."""
-    groups = []
-    for r in sorted(records, key=lambda r: (r["opened"], r["id"])):
+    parcel, by shared specific name, by shared plat, by the same row of the
+    city's monthly report, or (for generic townhouse and duplex permits) by
+    same street and same builder.
+
+    Links chain: if A shares a parcel with B, and B a name with C, all three
+    are one project. (Until Nov. 2026 a permit joined only the first group it
+    matched, so one development could be split in two and both halves get the
+    monthly report's name and unit count, #79.)"""
+    ordered = sorted(records, key=lambda r: (r["opened"], r["id"]))
+    parent = list(range(len(ordered)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    keys = []
+    first_with = {}
+    for i, r in enumerate(ordered):
         stem = name_stem(r["notes"]).lower()
         specific = stem and not GENERIC.match(stem) and len(stem) > 3
         loose = "" if specific else (street_of(r["address"]) + "|" + builder_of(r["notes"])
                                      if builder_of(r["notes"]) else "")
         plat = r.get("plat") or ""       # inside a townhome or unit-lot plat (plats.py)
-        home = None
-        for g in groups:
-            if (r["parcel"] and r["parcel"] in g["parcels"]) or (specific and stem in g["stems"]) or (
-                loose and loose in g["loose"]
-            ) or (plat and plat in g["plats"]):
-                home = g
-                break
-        if home is None:
-            home = {"records": [], "parcels": set(), "stems": set(), "loose": set(), "plats": set()}
-            groups.append(home)
-        home["records"].append(r)
-        if plat:
-            home["plats"].add(plat)
-        if r["parcel"]:
-            home["parcels"].add(r["parcel"])
-        if specific:
-            home["stems"].add(stem)
-        if loose:
-            home["loose"].add(loose)
+        mine = {"parcel": r["parcel"], "stem": stem if specific else "", "loose": loose, "plat": plat,
+                "monthly": r.get("monthly_key") or ""}
+        keys.append(mine)
+        for kind, value in mine.items():
+            if not value:
+                continue
+            j = first_with.setdefault((kind, value), i)
+            if j != i:
+                parent[find(i)] = find(j)
+
+    groups, by_root = [], {}
+    for i, r in enumerate(ordered):
+        root = find(i)
+        if root not in by_root:
+            by_root[root] = {"records": [], "parcels": set(), "stems": set(), "loose": set(), "plats": set()}
+            groups.append(by_root[root])
+        g = by_root[root]
+        g["records"].append(r)
+        k = keys[i]
+        if k["parcel"]:
+            g["parcels"].add(k["parcel"])
+        if k["stem"]:
+            g["stems"].add(k["stem"])
+        if k["loose"]:
+            g["loose"].add(k["loose"])
+        if k["plat"]:
+            g["plats"].add(k["plat"])
     return groups
 
 

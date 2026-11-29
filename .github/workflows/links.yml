@@ -1,0 +1,26 @@
+name: Check outside links
+
+# Once a month, checks the site's outside links (tools/check_links.py) and
+# opens or updates one "Broken outside links" issue, assigned to Anthony,
+# that closes itself once they all work (#79).
+on:
+  schedule:
+    - cron: "41 15 3 * *"   # the 3rd of every month, about 7:40am Pacific
+  workflow_dispatch:        # the "Run workflow" button
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python3 tools/check_links.py
+        env:
+          GH_TOKEN: ${{ github.token }}
