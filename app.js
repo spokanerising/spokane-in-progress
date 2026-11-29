@@ -3778,14 +3778,67 @@ function wireSkipLinks() {
   });
 }
 
+// The street map comes from OpenFreeMap. If it doesn't answer within a few
+// seconds, the map switches to a plain one drawn from the site's own city
+// limits, so the dots, list and filters keep working (#79).
+const BASEMAP = "https://tiles.openfreemap.org/styles/positron";
+const BASEMAP_WAIT_MS = 8000;
+function plainStyle() {
+  return {
+    version: 8,
+    sources: { city: { type: "geojson", data: "/layers/city-limits.geojson" } },
+    layers: [
+      { id: "plain-bg", type: "background", paint: { "background-color": BRAND["map-bg"] || BRAND.paper } },
+      { id: "plain-city", type: "fill", source: "city", paint: { "fill-color": BRAND.surface, "fill-opacity": 0.7 } },
+      { id: "plain-city-line", type: "line", source: "city", paint: { "line-color": BRAND.muted, "line-width": 1 } },
+    ],
+  };
+}
+
+// Can this browser draw the map at all? (Old phones, or WebGL turned off.)
+function canDrawMaps() {
+  try {
+    const c = document.createElement("canvas");
+    return !!(c.getContext("webgl2") || c.getContext("webgl"));
+  } catch (error) {
+    return false;
+  }
+}
+
+function mapNote(text) {
+  let note = document.getElementById("mapnote");
+  if (!note) {
+    note = document.createElement("p");
+    note.id = "mapnote";
+    note.className = "mapnote";
+    note.setAttribute("role", "status");
+    document.getElementById("map").after(note);
+  }
+  note.textContent = text;
+}
+
 function startMap() {
+  if (!canDrawMaps()) {
+    throw new Error("This browser can’t draw the map. The list, search and project pages all still work.");
+  }
   map = new maplibregl.Map({
     container: "map",
-    style: "https://tiles.openfreemap.org/styles/positron",
+    style: BASEMAP,
     bounds: CITY_BOUNDS,
     fitBoundsOptions: { padding: 24 },
     attributionControl: { compact: true },
   });
+  let styled = false;
+  let plain = false;
+  const fallBack = () => {
+    if (styled || plain) return;
+    plain = true;
+    map.setStyle(plainStyle());
+    mapNote("The street map isn’t loading right now, so this is a plain map. Projects, filters and search work as usual.");
+  };
+  map.once("style.load", () => { styled = true; });
+  map.on("error", () => { if (!styled) fallBack(); });   // before the style loads, an error means the style didn't
+  setTimeout(fallBack, BASEMAP_WAIT_MS);
   // Wide screens with the key card open: fit the city beside it, not under it.
   const keyPad = Sheets.phone() ? null : keyCardPadding();
   if (keyPad && keyPad.left) {
@@ -4315,8 +4368,10 @@ async function start() {
     Sheets.refresh();   // the map now exists, so it can be told about the sheet
   } catch (error) {
     document.getElementById("map").innerHTML =
-      `<p class="maperror">${error.message}</p>`;
+      `<p class="maperror">${escapeHtml(error.message)}</p>`;
     console.error(error);
+    // Phones open on the map; with no map, open on the list instead.
+    if (Sheets.phone()) setView("list");
   }
 
   if (payload) {

@@ -17,6 +17,13 @@
 // a new sw.js by itself, and old copies are cleared when it takes over.
 
 const VERSION = "1";
+
+// The kill switch (issue #79). If a bad deploy ever gets stuck in readers'
+// offline copies, set OFF = true and deploy: on their next visit, every
+// installed copy deletes its kept files, stops answering for the site, and
+// reloads the page from the network. Set it back to false (and bump VERSION)
+// to turn offline mode on again. tests/test_offline.py checks it.
+const OFF = false;
 const SHELL = `sip-shell-${VERSION}`;
 const TILES = `sip-tiles-${VERSION}`;
 const TILE_LIMIT = 400;
@@ -26,7 +33,7 @@ const SLOW_MS = 4000;
 const PRECACHE = [
   "/", "/stats", "/about", "/glossary",
   "/styles.css", "/brand.css",
-  "/app.js", "/share.js", "/numbers.js", "/glossary.js", "/glossary.json", "/stats.js", "/about.js", "/install.js",
+  "/app.js", "/share.js", "/numbers.js", "/glossary.js", "/glossary.json", "/stats.js", "/about.js", "/install.js", "/oops.js",
   "/projects.json", "/boundaries.geojson",
   "/site.webmanifest", "/favicon.svg", "/apple-touch-icon.png", "/brand/logo-primary.svg",
   "/vendor/maplibre-gl-4.7.1/maplibre-gl.js", "/vendor/maplibre-gl-4.7.1/maplibre-gl.css",
@@ -36,6 +43,7 @@ const PRECACHE = [
 const SKIP = /^\/(admin|api|media|cdn-cgi)(\/|$)|^\/sw\.js$/;
 
 self.addEventListener("install", (event) => {
+  if (OFF) return event.waitUntil(self.skipWaiting());
   event.waitUntil((async () => {
     const cache = await caches.open(SHELL);
     // One at a time, so one missing file doesn't stop the rest.
@@ -46,6 +54,13 @@ self.addEventListener("install", (event) => {
 });
 
 self.addEventListener("activate", (event) => {
+  if (OFF) {
+    return event.waitUntil((async () => {
+      for (const key of await caches.keys()) if (key.startsWith("sip-")) await caches.delete(key);
+      await self.registration.unregister();
+      for (const client of await self.clients.matchAll({ type: "window" })) client.navigate(client.url);
+    })());
+  }
   event.waitUntil((async () => {
     const keep = new Set([SHELL, TILES]);
     for (const key of await caches.keys()) if (key.startsWith("sip-") && !keep.has(key)) await caches.delete(key);
@@ -55,7 +70,7 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const req = event.request;
-  if (req.method !== "GET") return;
+  if (OFF || req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin === self.location.origin) {
     if (SKIP.test(url.pathname)) return;

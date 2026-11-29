@@ -858,6 +858,13 @@ body[data-panel="closed"] .paneltoggle svg { transform: scaleX(-1); }
 .empty { color: var(--muted); font-size: var(--fs-body); }
 
 .maperror { margin: 0; padding: 28px var(--gutter); color: var(--muted); font-size: var(--fs-ui); max-width: 42ch; }
+/* The street map isn't loading, so a plain map stands in (app.js, #79). */
+.mapnote {
+  position: absolute; z-index: 3; top: 12px; left: 50%; transform: translateX(-50%);
+  width: max-content; max-width: min(46ch, calc(100% - 24px)); margin: 0; padding: 8px 12px;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--rule);
+  font-size: var(--fs-sm); line-height: 1.35;
+}
 
 /* ---------- detail ---------- */
 

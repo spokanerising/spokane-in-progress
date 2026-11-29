@@ -14,6 +14,8 @@ const up = await import("./upload.mjs");
 const media = await import("./media.mjs");
 const proj = await import("./project.mjs");
 const rep = await import("./report.mjs");
+const oops = await import("./oops.mjs");
+const errs = await import("./errors.mjs");
 let ok = 0;
 const check = (cond, what) => { if (!cond) { console.log("FAIL: " + what); process.exit(1); } ok++; };
 
@@ -249,6 +251,34 @@ env.EXISTS = 1;
 r = await report("kind=weekly&date=2026-11-23", reportPdf);
 check(r.status === 409 && /already uploaded/.test(r.body.error), "existing report not replaced");
 delete env.EXISTS;
+
+// ---- reader error reports (#79): /oops is public, /api/errors isn't ----
+const errStore = new Map();
+const EMEDIA = {
+  async put(key, body) { errStore.set(key, typeof body === "string" ? body : new TextDecoder().decode(body)); },
+  async get(key) { return errStore.has(key) ? { text: async () => errStore.get(key) } : null; },
+  async list({ prefix, limit }) { return { objects: [...errStore.keys()].filter((k) => k.startsWith(prefix)).slice(0, limit).map((key) => ({ key })) }; },
+};
+const post = (body, headers) => oops.onRequestPost({ env: { MEDIA: EMEDIA },
+  request: new Request("https://projects.spokanerising.com/oops", { method: "POST", headers, body: typeof body === "string" ? body : JSON.stringify(body) }) });
+const site = { origin: "https://projects.spokanerising.com", "content-type": "application/json" };
+check((await post({ message: "TypeError: x is undefined", source: "/app.js", line: 12, page: "/", ua: "Test" }, site)).status === 204, "a report is kept");
+check((await post({ message: "from elsewhere" }, { ...site, origin: "https://evil.example" })).status === 403, "other sites' reports refused");
+check((await post("x".repeat(5000), site)).status === 413, "big reports refused");
+check((await post("not json", site)).status === 400, "junk refused");
+check((await post({ message: "" }, site)).status === 400, "empty refused");
+check((await post({ message: "TypeError: x is undefined", page: "/stats" }, { ...site, origin: "https://abc123.spokane-in-progress.pages.dev" })).status === 204, "previews may report");
+check((await post({ "csp-report": { "document-uri": "https://projects.spokanerising.com/?q=secret", "effective-directive": "connect-src", "blocked-uri": "https://new.example" } },
+                  { "content-type": "application/csp-report" })).status === 204, "a CSP report is kept");
+const keys = [...errStore.keys()];
+check(keys.length === 3 && keys.every((k) => /^_errors\/\d{4}-\d\d-\d\d\/\w+-[0-9a-f]{6}\.json$/.test(k)), "kept under _errors/<day>/ " + keys);
+check(!/secret/.test([...errStore.values()].join("")), "no query strings kept");
+r = await call(errs.onRequestGet, { tok: token({}), e: { ...env, MEDIA: EMEDIA } });
+check(r.status === 200 && r.body.reports === 3, "listed for the editor " + JSON.stringify(r.body));
+const top = r.body.errors.find((e) => e.message === "TypeError: x is undefined");
+check(top && top.count === 2 && top.pages.join() === "/,/stats", "grouped by message " + JSON.stringify(top));
+check(r.body.errors.some((e) => e.kind === "csp" && /connect-src: https:\/\/new\.example/.test(e.message)), "CSP reports listed");
+check((await call(errs.onRequestGet, { e: { ...env, MEDIA: EMEDIA } })).status === 401, "the list needs the editor's sign-in");
 console.log(`${ok} checks passed`);
 """
 
@@ -256,6 +286,8 @@ d = tempfile.mkdtemp(prefix="funcs-")
 for name in ("_middleware", "edit", "me", "upload", "project", "report"):
     shutil.copy(os.path.join(FUNCS, f"{name}.js"), os.path.join(d, f"{name}.mjs"))
 shutil.copy(os.path.join(FUNCS, "..", "media", "[[path]].js"), os.path.join(d, "media.mjs"))
+shutil.copy(os.path.join(FUNCS, "..", "oops.js"), os.path.join(d, "oops.mjs"))
+shutil.copy(os.path.join(FUNCS, "errors.js"), os.path.join(d, "errors.mjs"))
 open(os.path.join(d, "run.mjs"), "w").write(SCRIPT)
 result = subprocess.run(["node", "run.mjs"], cwd=d, capture_output=True, text=True)
 print(result.stdout.strip() or result.stderr.strip())
