@@ -95,6 +95,8 @@ def fake_api(route):
             ext = "pdf" if body[:5] == b"%PDF-" else "jpg"
             reply = {"ok": True, "url": f"https://site.test/media/x/20261127T190000Z-0000000{len(uploads)}.{ext}", "bytes": len(body)}
         return route.fulfill(status=status, content_type="application/json", body=json.dumps(reply))
+    if "/api/errors" in url:   # the admin page's reader-error list (#79)
+        return route.fulfill(status=200, content_type="application/json", body=json.dumps({"days": 7, "reports": 0, "errors": []}))
     name = "me" if url.endswith("/api/me") else "edit"
     status, body = api[name]
     if name == "edit":

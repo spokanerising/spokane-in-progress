@@ -34,3 +34,20 @@
 # anyway; this says so for anything in between.
 /sw.js
   Cache-Control: no-cache
+
+# Go-live security headers (issue #79). Different headers from the ones
+# above, so they don't conflict.
+# - The Content Security Policy is report-only for now: it blocks nothing,
+#   and browsers report what it would have blocked to /oops (listed on
+#   /admin/). Once the reports are quiet, it can be switched on for real by
+#   renaming the header to Content-Security-Policy. tests/test_headers.py
+#   checks that every outside service the scripts use is listed in it.
+# - X-Frame-Options: other sites can't show this one in a frame. Change it if
+#   the embeddable map (#22) is built.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=(), usb=()
+  X-Frame-Options: SAMEORIGIN
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' https://tiles.openfreemap.org https://services.spokanegis.org https://nominatim.openstreetmap.org https://server.arcgisonline.com https://cloudflareinsights.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; report-uri /oops

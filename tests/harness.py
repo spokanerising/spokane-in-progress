@@ -41,7 +41,7 @@ def h(s, n):
 
 SITE_FILES = ["index.html", "brand.css", "about.html", "stats.html", "glossary.html", "app.js", "about.js", "stats.js", "styles.css", "share.js", "numbers.js", "og-card.png", "robots.txt", "styleguide.html",
               "404.html", "glossary.js", "glossary.json", "favicon.ico", "favicon.svg", "apple-touch-icon.png", "site.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png",
-              "install.js", "sw.js"]
+              "install.js", "sw.js", "oops.js"]
 
 
 def make_site(with_facts=True):
@@ -116,7 +116,7 @@ GREY_TILE = _grey_tile()
 def wire(page, site_dir, geocode_fail=False):
     # No service worker here (install.js): it would fetch past page.route.
     # tests/test_offline.py runs one against a real local server instead.
-    page.add_init_script("window.__SIP_NO_SW = true")
+    page.add_init_script("window.__SIP_NO_SW = true; window.__SIP_NO_OOPS = true")
     def site(route):
         path = route.request.url.split("site.test/", 1)[1].split("?")[0].split("#")[0]
         full = os.path.join(site_dir, path)
