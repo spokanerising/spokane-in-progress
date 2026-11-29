@@ -4,7 +4,7 @@ pages pointing at them; and the site-wide card redrawn only when its map
 would change."""
 import copy, json, os, re, shutil, struct, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import REPO
+from harness import REPO, load_data
 sys.path.insert(0, REPO)
 import cards, pages
 
@@ -31,7 +31,7 @@ def png_size(path):
     head = open(path, "rb").read(24)
     return struct.unpack(">II", head[16:24])
 
-data = json.load(open(os.path.join(REPO, "projects.json")))
+data = load_data()
 P = data["projects"]
 base = next(p for p in P if p.get("units") and p.get("neighborhoodCouncil"))
 

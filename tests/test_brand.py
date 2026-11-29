@@ -11,7 +11,7 @@ Checks:
   - projects.json carries the same stages as brand.json
   - in a browser, every page loads brand.css and uses its colors
 """
-import itertools, json, math, os, re, subprocess, sys
+import itertools, math, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import make_site, wire, SITE, REPO
 sys.path.insert(0, REPO)
@@ -152,9 +152,8 @@ for kind in (None, *CVD):
         gap = 100 * math.dist(seen(a["color"], kind), seen(b["color"], kind))
         check(gap >= MIN_GAP, f"{a['name']} and {b['name']} are only {gap:.1f} apart ({kind or 'normal vision'}); need {MIN_GAP}")
 
-# ---- the data carries the brand's stages ---------------------------------------
-data = json.load(open(os.path.join(REPO, "projects.json"), encoding="utf-8"))
-check(data["stages"] == branding.STAGES, "projects.json stages differ from brand/brand.json; run python3 build.py (or the data workflow)")
+# (That projects.json carries the brand's stages is checked against today's
+# data in test_real_data.py, after each refresh, #79.)
 
 # ---- in a browser -------------------------------------------------------------
 from playwright.sync_api import sync_playwright  # noqa: E402

@@ -5,6 +5,8 @@ checks axe can't make: tooltips you can point at, Escape in the editor and in
 import json, os, shutil, subprocess, sys, tarfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import make_site, wire, SITE, REPO, HERE
+sys.path.insert(0, REPO)
+import branding  # noqa: E402
 from playwright.sync_api import sync_playwright
 
 AXE_VERSION = "4.14.1"
@@ -48,7 +50,7 @@ def _lum(h):
 def _contrast(a, b):
     x, y = sorted((_lum(a), _lum(b)), reverse=True)
     return (x + 0.05) / (y + 0.05)
-for stage in json.load(open(os.path.join(REPO, "projects.json")))["stages"]:
+for stage in branding.STAGES:
     for name, bg in (("land", "#f2f3f0"), ("residential", "#eaeae6"), ("parks", "#e6e9e5")):
         check(_contrast(stage["color"], bg) >= 3, f"{stage['name']} {stage['color']} on {name}: {_contrast(stage['color'], bg):.2f}:1")
 

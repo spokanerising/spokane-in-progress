@@ -45,6 +45,12 @@ with sync_playwright() as pw:
     pg.on("pageerror", lambda e: errors.append(str(e)))
     pg.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
     wire(pg, site)
+    # Stats reads a few of the build's data files; serve today's (#79).
+    os.makedirs(os.path.join(site, "data"), exist_ok=True)
+    for f in ("housing-target.json", "housing-totals.json", "pipeline-history.csv"):
+        if os.path.exists(os.path.join(REPO, "data", f)):
+            shutil.copy(os.path.join(REPO, "data", f), os.path.join(site, "data", f))
+
     pg.goto(f"{SITE}/")
     pg.wait_for_function("typeof map !== 'undefined' && map && map.loaded() && state.list")
     check(pg.evaluate("state.list.length") == N, "every project listed")
@@ -76,6 +82,24 @@ with sync_playwright() as pw:
         pg.wait_for_selector("#site .specs")
         quiet = pg.locator("#site .specs").inner_text()
         check("ZONING" in quiet.upper() and "FREQUENT TRANSIT" in quiet.upper(), "project page shows zoning and transit")
+    # Today's data on every page type (#79): one project of each stage,
+    # Stats with its charts, About and the Glossary. No script errors.
+    for stage in sorted({p["status"] for p in P}):
+        p = next(p for p in P if p["status"] == stage)
+        pg.goto(f"{SITE}/?p={p['id']}")
+        pg.wait_for_selector("#detail:not([hidden])")
+        check(p["name"] in pg.locator("#detail").inner_text(), f"{stage}: {p['name']} opens")
+    pg.goto(f"{SITE}/stats.html")
+    pg.wait_for_selector("#chart-quarter .chart__tools")
+    drawn = pg.eval_on_selector_all("figure.chart:not([hidden])", "els => els.filter(e => e.children.length).length")
+    check(drawn >= 13, f"Stats drew {drawn} charts")
+    for page in ("about.html", "glossary.html"):
+        pg.goto(f"{SITE}/{page}"); pg.wait_for_load_state("networkidle")
     check(not errors, f"console errors: {errors}")
     b.close()
+
+# The data carries the brand's stages (moved here from test_brand.py, #79).
+sys.path.insert(0, REPO)
+import branding  # noqa: E402
+check(data["stages"] == branding.STAGES, "projects.json stages differ from brand/brand.json; the next refresh rebuilds them")
 print(f"{ok} checks passed")

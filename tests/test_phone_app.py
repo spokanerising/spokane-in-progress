@@ -22,7 +22,13 @@ def sheet_h(pg):
     return pg.evaluate("document.getElementById('panel').getBoundingClientRect().height")
 
 def settle(pg, ms=450):
+    """Wait ms, then until no CSS animation or transition is still running:
+    on a busy machine the sheet's slide can outlast a fixed wait (#79)."""
     pg.wait_for_timeout(ms)
+    try:
+        pg.wait_for_function("document.getAnimations().every(a => a.playState !== 'running')", timeout=5000)
+    except Exception:
+        pass
 
 def touch_drag(pg, x, y0, y1, steps=8, x1=None):
     """A real finger drag (CDP touch events), from (x, y0) to (x1 or x, y1)."""

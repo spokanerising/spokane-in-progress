@@ -6,6 +6,22 @@ import hashlib, json, math, mimetypes, os, shutil, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 SHOTS = os.environ.get("SHOTS", os.path.join(HERE, ".shots"))
+# The data the tests run on (#79): a frozen copy in tests/fixtures/, so the
+# code tests fail only when code breaks, never because the city's data
+# changed overnight. SIP_LIVE_DATA=1 uses today's projects.json instead
+# (python3 tests/run.py --live, after each refresh).
+LIVE = os.environ.get("SIP_LIVE_DATA") == "1"
+DATA_PATH = os.path.join(REPO, "projects.json") if LIVE else os.path.join(HERE, "fixtures", "projects.json")
+
+
+def load_data():
+    """The test data, with the stages from brand/brand.json, as the build does."""
+    import sys
+    sys.path.insert(0, REPO)
+    import branding
+    data = json.load(open(DATA_PATH, encoding="utf-8"))
+    data["stages"] = branding.STAGES
+    return data
 MAPLIBRE_VERSION = "4.7.1"  # keep in step with index.html and vendor/
 VENDOR = os.path.join(REPO, "vendor", f"maplibre-gl-{MAPLIBRE_VERSION}")
 
@@ -43,7 +59,7 @@ def make_site(with_facts=True):
         shutil.copytree(os.path.join(REPO, "layers"), os.path.join(d, "layers"))
     # The logos (brand/logo.svg) and the rest of the brand folder.
     shutil.copytree(os.path.join(REPO, "brand"), os.path.join(d, "brand"), ignore=shutil.ignore_patterns("source"))
-    data = json.load(open(os.path.join(REPO, "projects.json")))
+    data = load_data()
     zones = [("RMF", "Residential", "Residential Multifamily"), ("RSF", "Residential", ""), ("CC2", "Centers & Corridors", ""),
              ("DTC", "Downtown", "Downtown Core"), ("GC", "Commercial & mixed use", ""), ("LI", "Industrial", "")]
     for p in data["projects"]:   # start from a clean slate either way
@@ -128,6 +144,9 @@ def wire(page, site_dir, geocode_fail=False):
     # Satellite tiles: a plain grey square (the project page's satellite view
     # asks for them every time a project opens).
     page.route("https://server.arcgisonline.com/**", lambda r: r.fulfill(status=200, body=GREY_TILE, content_type="image/png"))
+    # Photos uploaded through the editor are linked at the real site: a grey
+    # square here, so no test depends on the live site (#79).
+    page.route("https://projects.spokanerising.com/media/**", lambda r: r.fulfill(status=200, body=GREY_TILE, content_type="image/png"))
     # Fonts come from the site's own copy too (vendor/fonts-*, issue #41).
     page.route("https://fonts.googleapis.com/**", lambda r: r.fulfill(status=404, body="Google Fonts is not used"))
     page.route("https://fonts.gstatic.com/**", lambda r: r.fulfill(status=404, body="Google Fonts is not used"))

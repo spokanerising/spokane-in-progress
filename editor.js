@@ -259,12 +259,12 @@
         headers: { "content-type": body.type || "application/octet-stream" },
         body,
       });
-      let reply = {};
-      try { reply = await res.json(); } catch { /* sign-in page, not JSON */ }
-      if (res.status === 401 || (!res.ok && !reply.error)) {
+      const { problem, reply } = await readReply(res);
+      if (problem === "signin") {
         session.state = "out";
         throw new Error("Your sign-in has run out. Open /admin/ in a new tab, sign in, and upload again.");
       }
+      if (problem === "server") throw new Error(SERVER_TROUBLE);
       if (!res.ok) throw new Error(reply.error || `The upload failed (HTTP ${res.status}).`);
       form.elements[key].value = reply.url;
       status.textContent = `Uploaded (${size}${kb(reply.bytes || body.size)}). Press Save to add it to the project.`;
@@ -605,12 +605,12 @@
           method: "POST", credentials: "same-origin",
           headers: { "content-type": "application/json" }, body: JSON.stringify(body),
         });
-        let reply = {};
-        try { reply = await res.json(); } catch { /* sign-in page */ }
-        if (res.status === 401 || (!res.ok && !reply.error)) {
+        const { problem, reply } = await readReply(res);
+        if (problem === "signin") {
           session.state = "out";
           throw new Error('Your sign-in has run out. Open <a href="/admin/" target="_blank" rel="noopener">the editor page</a> in a new tab, then press Add project again.');
         }
+        if (problem === "server") throw new Error(SERVER_TROUBLE);
         if (!res.ok) throw new Error(esc(reply.error || `That didn't save (HTTP ${res.status}).`));
         session.state = "in";
         setPending([...pending(), { id: reply.id, name: body.name, at: reply.at, add: true }]);
@@ -653,12 +653,12 @@
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ project: p.id, name: p.name, permits: p.permitNumbers || [], set, unset, was, note }),
       });
-      let body = {};
-      try { body = await res.json(); } catch { /* sign-in page, not JSON */ }
-      if (res.status === 401 || (!res.ok && !body.error)) {
+      const { problem, reply: body } = await readReply(res);
+      if (problem === "signin") {
         session.state = "out";
         throw new Error('Your sign-in has run out. Open <a href="/admin/" target="_blank" rel="noopener">the editor page</a> in a new tab to sign in again, then press Save.');
       }
+      if (problem === "server") throw new Error(SERVER_TROUBLE);
       if (!res.ok) throw new Error(body.error || `The save failed (HTTP ${res.status}).`);
       session.state = "in";
       setPending([...pending(), { id: p.id, name: p.name, at: body.at, hide }]);
@@ -679,6 +679,18 @@
       save.removeAttribute("aria-busy");
     }
   }
+
+  // What a reply from /api/ means (#79). A 401/403, or a page that isn't JSON
+  // (Cloudflare's sign-in page), means the sign-in ran out. A 5xx that isn't
+  // JSON means the server had a problem: not a reason to sign in again.
+  async function readReply(res) {
+    let reply = null;
+    try { reply = await res.json(); } catch { /* not JSON */ }
+    if (res.status === 401 || res.status === 403 || (!reply && res.status < 500)) return { problem: "signin", reply: {} };
+    if (!reply) return { problem: "server", reply: {} };
+    return { problem: null, reply };
+  }
+  const SERVER_TROUBLE = "The server had a problem, so this may not have saved. Wait a minute, check, and try again.";
 
   // ---- start ---------------------------------------------------------------
   async function checkSession() {

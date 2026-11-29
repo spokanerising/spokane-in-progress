@@ -21,7 +21,7 @@ export default [
   },
   {
     files: ["functions/**/*.js"],
-    languageOptions: { ecmaVersion: 2023, sourceType: "module", globals: globals.serviceworker },
+    languageOptions: { ecmaVersion: 2023, sourceType: "module", globals: { ...globals.serviceworker, AbortSignal: "readonly" } },
     rules: { "no-undef": "error" },
   },
 ];

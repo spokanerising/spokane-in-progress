@@ -91,5 +91,13 @@ export async function onRequest(context) {
   } catch (error) {
     return json({ error: `Not signed in: ${error.message}.` }, 401);
   }
-  return context.next();
+  // A crash or a timeout in the handler (GitHub or the photo store not
+  // answering) comes back as a clear message, not Cloudflare's error page,
+  // which the editor would mistake for a sign-in that ran out (#79).
+  try {
+    return await context.next();
+  } catch (error) {
+    return json({ error: `The server had a problem (${String(error && error.message || error).slice(0, 200)}), `
+                       + "so this may not have saved. Wait a minute, check, and try again." }, 502);
+  }
 }
