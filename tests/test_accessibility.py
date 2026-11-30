@@ -1,4 +1,4 @@
-"""Accessibility (issue #31): axe-core's WCAG 2.0/2.1/2.2 A and AA rules on
+"""Accessibility (issue #31): axe-core's WCAG 2.0/2.1/2.2 A and AA rules, in light and dark (#97), on
 every page type and the main open states, at phone and desktop widths, plus
 checks axe can't make: tooltips you can point at, Escape in the editor and in
 "More filters", and the zero-count stage chips."""
@@ -125,19 +125,19 @@ VIEWPORTS = {"phone": {"width": 390, "height": 844}, "desktop": {"width": 1280, 
 with sync_playwright() as pw:
     b = pw.chromium.launch()
 
-    # ---- axe on every state, both widths ---------------------------------
-    for vpn, vp in VIEWPORTS.items():
+    # ---- axe on every state, both widths, light and dark (#97) -----------
+    for scheme, vpn, vp in [(s, n, v) for s in ("light", "dark") for n, v in VIEWPORTS.items()]:
         for name, setup in STATES.items():
             if vpn == "desktop" and name == "more-filters":
                 continue  # desktop shows every filter already
-            ctx = b.new_context(viewport=vp)
+            ctx = b.new_context(viewport=vp, color_scheme=scheme)
             if name == "editor":
                 ctx.add_init_script("localStorage.setItem('sip-editor', '1')")
             pg = ctx.new_page(); wire(pg, site); pg.route(f"{SITE}/api/**", fake_api)
             setup(pg)
             found = run_axe(pg)
             new = [v for v in found if (name, v["id"]) not in KNOWN]
-            check(not new, f"{vpn}/{name}: " + "; ".join(f"{v['id']} ({v['help']}) at {v['where']}" for v in new))
+            check(not new, f"{scheme}/{vpn}/{name}: " + "; ".join(f"{v['id']} ({v['help']}) at {v['where']}" for v in new))
             ctx.close()
     # A known problem that has been fixed should come off the list.
     for name in sorted({k for k, _ in KNOWN}):

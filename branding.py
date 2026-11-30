@@ -37,6 +37,32 @@ def load(path=PATH):
 
 BRAND = load()
 COLORS = {name: c["value"] for name, c in BRAND["colors"].items()}
+
+
+def _dark(b):
+    """Dark mode (issue #97): every color, with brand.json's "dark" values on
+    top. A dark value may name another color, dark or light."""
+    d = b.get("dark", {})
+    vals = {name: c["value"] for name, c in d.get("colors", {}).items()}
+    out = {}
+    for name in list(COLORS) + [n for n in vals if n not in COLORS]:
+        v, seen = vals.get(name, COLORS.get(name)), [name]
+        while not HEX.match(v) and v not in seen:
+            seen.append(v)
+            v = vals.get(v, COLORS.get(v, v))
+        if not HEX.match(v):
+            raise ValueError(f"brand.json: dark color {name!r} must be a 6-digit lowercase hex or another color's name, not {v!r}")
+        out[name] = v
+    stages = d.get("stages", [{"name": s["name"], "color": s["color"]} for s in b["stages"]])
+    if [s["name"] for s in stages] != [s["name"] for s in b["stages"]]:
+        raise ValueError("brand.json: dark stages must list the same stages, in the same order")
+    for s in stages:
+        if not HEX.match(s["color"]):
+            raise ValueError(f"brand.json: dark stage {s['name']!r} must be a 6-digit lowercase hex, not {s['color']!r}")
+    return out, [{"name": s["name"], "color": s["color"]} for s in stages]
+
+
+DARK_COLORS, DARK_STAGES = _dark(BRAND)
 # What travels in projects.json: name and color only.
 STAGES = [{"name": s["name"], "color": s["color"]} for s in BRAND["stages"]]
 STAGE_COLOR = {s["name"]: s["color"] for s in STAGES}
@@ -70,8 +96,11 @@ def logo_data_uri(key="main"):
 
 # Changes whenever anything a drawn image shows from the brand changes (colors,
 # stages, fonts, the logo), so share cards redraw themselves after a reskin.
+# Colors only the screen uses (added with dark mode, #97) are left out, so
+# adding them didn't redraw every card.
+SCREEN_ONLY = {"shadow", "map-land", "map-residential", "map-park"}
 FINGERPRINT = hashlib.sha1(json.dumps(
-    [COLORS, STAGES, FONTS, logo_svg("main")], sort_keys=True).encode()).hexdigest()[:10]
+    [{k: v for k, v in COLORS.items() if k not in SCREEN_ONLY}, STAGES, FONTS, logo_svg("main")], sort_keys=True).encode()).hexdigest()[:10]
 
 
 def type_css():

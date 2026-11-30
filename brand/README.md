@@ -13,7 +13,7 @@ Everything about how the site looks lives here: colors, stage colors, fonts, nam
 ## Changing the look
 
 1. Edit `brand.json` (or replace the logo files).
-2. Run `python3 tools/make_brand.py`. It rewrites `brand.css`, `site.webmanifest` and the `theme-color` line in each page.
+2. Run `python3 tools/make_brand.py`. It rewrites `brand.css`, `site.webmanifest`, and the `theme-color` and dark-mode start-up lines in each page.
 3. If you changed stage colors, run `python3 build.py` so `projects.json` carries them too.
 4. Run `python3 tests/run.py brand`. It fails if:
    - a page's text drops below 4.5:1 contrast, or a map dot below 3:1 on the paper or basemap
@@ -27,6 +27,15 @@ Everything about how the site looks lives here: colors, stage colors, fonts, nam
 - **CSS:** `brand.css` defines `--ink`, `--paper`, `--stage-0` … `--stage-5`, the fonts (`--display`, `--deck`, `--sans`), the type scale (`--fs-*`, `--ls-*`), and three small icons. `styles.css` uses only these variables for color, font size and letter-spacing.
 - **JavaScript:** `app.js` and `stats.js` read the same variables from the page at start-up. Stage colors also travel in `projects.json`.
 - **Python** (share cards, sharing pages, icons, the build): `import branding`, then `branding.COLORS["ink"]`, `branding.STAGES`.
+
+## Dark mode (issue #97)
+
+`brand.json`'s `dark` block lists the colors and stage colors that change in dark mode; anything it leaves out stays the same. Edit it the same way, then run `make_brand.py` and the brand tests, which hold dark to the same contrast and color-blind bars as light.
+
+- **When it's used:** the reader's device is set to dark (Auto, the default), or they pick Dark with the Appearance switch (header button on wide screens, About page everywhere). The choice is saved in their browser.
+- **How:** `brand.css` repeats the changed variables under `@media (prefers-color-scheme: dark)` and `[data-theme="dark"]`. A one-line script in each page's head (`make_brand.py` writes it) puts a saved choice back before the page paints. `theme.js` runs the switch and fires a `themechange` event that anything drawing colors in JavaScript should listen for.
+- **Always light:** printing, share cards, and images drawn in the browser. For those, `Theme.light(["ink", ...])` gives the light values; in CSS, the `theme-light` class puts any element back in light.
+- **Shadows** use `--shadow`, which stays dark in both modes (shadows made from `--ink` would glow in dark mode).
 
 ## The logos
 

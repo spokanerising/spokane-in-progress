@@ -32,7 +32,19 @@ def ensure_maplibre():
     assert os.path.isfile(os.path.join(VENDOR, "maplibre-gl.js")), f"{VENDOR} is missing"
 SITE = "https://site.test"
 
-STYLE = {"version": 8, "sources": {}, "layers": [{"id": "bg", "type": "background", "paint": {"background-color": "#ece9e2"}}]}
+# A stand-in for Positron: a background plus a few kinds of layer, so the dark
+# map (#97) has something to turn dark. Water and parks are boxes over Spokane.
+_BOX = lambda x0, y0, x1, y1: {"type": "Feature", "properties": {}, "geometry": {"type": "Polygon", "coordinates": [[[x0, y0], [x0, y1], [x1, y1], [x1, y0], [x0, y0]]]}}
+_LINE = {"type": "Feature", "properties": {}, "geometry": {"type": "LineString", "coordinates": [[-117.52, 47.66], [-117.32, 47.66]]}}
+STYLE = {"version": 8, "sources": {
+    "water": {"type": "geojson", "data": {"type": "FeatureCollection", "features": [_BOX(-117.50, 47.675, -117.36, 47.685)]}},
+    "park": {"type": "geojson", "data": {"type": "FeatureCollection", "features": [_BOX(-117.45, 47.625, -117.40, 47.645)]}},
+    "roads": {"type": "geojson", "data": {"type": "FeatureCollection", "features": [_LINE]}}},
+  "layers": [{"id": "bg", "type": "background", "paint": {"background-color": "#ece9e2"}},
+             {"id": "water", "type": "fill", "source": "water", "paint": {"fill-color": "rgb(194, 200, 202)"}},
+             {"id": "park", "type": "fill", "source": "park", "paint": {"fill-color": "hsl(100, 10%, 88%)"}},
+             {"id": "highway_major", "type": "line", "source": "roads",
+              "paint": {"line-color": ["interpolate", ["linear"], ["zoom"], 8, "#fff", 14, "hsla(0, 0%, 100%, 0.9)"], "line-width": 4}}]}
 
 
 def h(s, n):
@@ -41,7 +53,7 @@ def h(s, n):
 
 SITE_FILES = ["index.html", "brand.css", "about.html", "stats.html", "glossary.html", "app.js", "about.js", "stats.js", "styles.css", "share.js", "numbers.js", "og-card.png", "robots.txt", "styleguide.html",
               "404.html", "glossary.js", "glossary.json", "favicon.ico", "favicon.svg", "apple-touch-icon.png", "site.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png",
-              "install.js", "sw.js", "oops.js"]
+              "install.js", "sw.js", "oops.js", "theme.js"]
 
 
 def make_site(with_facts=True):
