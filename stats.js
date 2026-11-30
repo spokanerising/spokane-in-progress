@@ -735,7 +735,23 @@ const SVG_W = 1200;
 const PAD = 48;
 // Colors come from brand.css (written by tools/make_brand.py from brand/brand.json).
 const brandColor = (name) => getComputedStyle(document.documentElement).getPropertyValue(`--${name}`).trim();
-const INK = brandColor("ink"), INK2 = brandColor("ink-2"), MUTED = brandColor("muted"), RULE = brandColor("rule"), OTHER = brandColor("other"), PAPER = brandColor("paper"), CHART = brandColor("chart"), ACCENT = brandColor("accent");
+// Read again when the page switches between light and dark (#97). Downloaded
+// charts are always light, like the share cards: see inLight.
+const COLOR_NAMES = ["ink", "ink-2", "muted", "rule", "other", "paper", "chart", "accent"];
+let INK, INK2, MUTED, RULE, OTHER, PAPER, CHART, ACCENT;
+function readColors(light = false) {
+  const names = [...COLOR_NAMES, ...STAGES.map((_s, i) => `stage-${i}`)];
+  const got = light && window.Theme ? Theme.light(names) : Object.fromEntries(names.map((n) => [n, brandColor(n)]));
+  [INK, INK2, MUTED, RULE, OTHER, PAPER, CHART, ACCENT] = COLOR_NAMES.map((n) => got[n]);
+  STAGES = STAGES.map((s, i) => ({ ...s, color: got[`stage-${i}`] || s.color }));
+}
+readColors();
+function inLight(fn) {
+  if (!(window.Theme && Theme.current() === "dark")) return fn();
+  const keep = [INK, INK2, MUTED, RULE, OTHER, PAPER, CHART, ACCENT, STAGES];
+  readColors(true);
+  try { return fn(); } finally { [INK, INK2, MUTED, RULE, OTHER, PAPER, CHART, ACCENT, STAGES] = keep; }
+}
 
 // The Spokane Rising logo, fetched once and drawn into downloaded charts.
 let LOGO_INNER = "";
@@ -957,7 +973,8 @@ function chartSvg(id, fonts = "") {
 
 async function chartPng(id) {
   await Share.fontsReady();
-  const svg = chartSvg(id, await embeddedFonts());
+  const fonts = await embeddedFonts();
+  const svg = inLight(() => chartSvg(id, fonts));
   const img = new Image();
   const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
   try {
@@ -989,7 +1006,7 @@ async function downloadChart(id, format, button) {
       await Share.downloadCanvas(await chartPng(id), chartFile(id, "png"), "image/png");
       Share.toast("Chart image saved");
     } else if (format === "svg") {
-      Share.downloadText(chartSvg(id), chartFile(id, "svg"), "image/svg+xml");
+      Share.downloadText(inLight(() => chartSvg(id)), chartFile(id, "svg"), "image/svg+xml");
       Share.toast("Chart SVG saved");
     } else {
       Share.downloadText(Share.toCsv(CHARTS[id].csv.rows, CHARTS[id].csv.columns), chartFile(id, "csv"), "text/csv");
@@ -1006,6 +1023,7 @@ async function downloadChart(id, format, button) {
 function chartTools(id) {
   const fig = document.getElementById(`chart-${id}`);
   if (!fig || !CHARTS[id]) return;
+  fig.querySelector(":scope > .chart__tools")?.remove();   // drawn again on a light/dark switch
   const p = document.createElement("p");
   p.className = "chart__tools";
   p.innerHTML = `<button type="button" class="iconbtn" aria-label="Download this chart" aria-haspopup="menu" aria-expanded="false">${Share.icon("download")}</button>`;
@@ -1180,10 +1198,13 @@ async function start() {
     const payload = await response.json();
     await layersReady;
     if (Array.isArray(payload.stages) && payload.stages.length) STAGES = payload.stages;
+    readColors();   // the brand's colors for this theme, over the data's (light) ones
     projects = payload.projects || [];
     builtAt = payload.builtAt ? new Date(payload.builtAt) : new Date();
     draw();
     document.getElementById("download").addEventListener("click", downloadCsv);
+    // Light/dark switch: redraw in the new colors.
+    document.addEventListener("themechange", () => { readColors(); draw(); });
   } catch (error) {
     document.getElementById("dek").textContent = `Could not load the project data. ${error.message}`;
     console.error(error);

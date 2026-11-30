@@ -159,6 +159,16 @@ for mode, (_, ST) in MODES.items():
             gap = 100 * math.dist(seen(a["color"], kind), seen(b["color"], kind))
             check(gap >= MIN_GAP, f"{mode}: {a['name']} and {b['name']} are only {gap:.1f} apart ({kind or 'normal vision'}); need {MIN_GAP}")
 
+# ---- the map's light/dark swap is unambiguous (#97) --------------------------------
+# app.js turns the map's own layers dark by swapping each token's light color
+# for its dark one (and back), so two tokens sharing a color must share it in
+# both modes.
+MAP_TOKENS = ["ink", "ink-2", "muted", "paper", "surface", "link", "other", "map-bg"] + [n for n in C if n.startswith(("layer-", "zone-", "holc-", "line-", "fire-"))]
+pairs = [(C[n], branding.DARK_COLORS[n], n) for n in MAP_TOKENS] + [(a["color"], d["color"], a["name"]) for a, d in zip(branding.STAGES, branding.DARK_STAGES)]
+for i, (l1, d1, n1) in enumerate(pairs):
+    for l2, d2, n2 in pairs[i + 1:]:
+        check((l1 == l2) == (d1 == d2), f"{n1} and {n2} share a color in one mode but not the other ({l1}/{d1} vs {l2}/{d2}); the map can't tell them apart when switching")
+
 # (That projects.json carries the brand's stages is checked against today's
 # data in test_real_data.py, after each refresh, #79.)
 

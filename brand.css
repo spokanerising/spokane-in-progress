@@ -124,6 +124,34 @@
     --map-park: #1d211c;
     --shadow: #000000;
     --alert: #f08c6c;
+    --layer-seq-1: #1f262d;
+    --layer-seq-2: #2c3a47;
+    --layer-seq-3: #43586b;
+    --layer-seq-4: #6a87a0;
+    --layer-seq-5: #a6bfd4;
+    --layer-loss: #5a4a3a;
+    --layer-nodata: #262522;
+    --zone-res: #6b5f33;
+    --zone-cc: #5e4a70;
+    --zone-com: #74483a;
+    --zone-dt: #6e3a47;
+    --zone-ind: #4a525c;
+    --holc-a: #4f6b44;
+    --holc-b: #44686f;
+    --holc-c: #7a6c35;
+    --holc-d: #7a4040;
+    --line-historic: #d29a5e;
+    --line-mfte: #7fa8de;
+    --line-oz: #e07ab5;
+    --line-qct: #b8b4ac;
+    --line-centers: #a99be0;
+    --line-transit: #5fc398;
+    --fire-1: #262421;
+    --fire-2: #4a3f26;
+    --fire-3: #7a5a2b;
+    --fire-4: #a35a2a;
+    --fire-5: #d0553a;
+    --line-wui: #f0785a;
     --stage-0: #febe66;   /* Pre-Application */
     --stage-1: #ef7d55;   /* Applied */
     --stage-2: #c191ad;   /* Approved */
@@ -156,6 +184,34 @@
     --map-park: #1d211c;
     --shadow: #000000;
     --alert: #f08c6c;
+    --layer-seq-1: #1f262d;
+    --layer-seq-2: #2c3a47;
+    --layer-seq-3: #43586b;
+    --layer-seq-4: #6a87a0;
+    --layer-seq-5: #a6bfd4;
+    --layer-loss: #5a4a3a;
+    --layer-nodata: #262522;
+    --zone-res: #6b5f33;
+    --zone-cc: #5e4a70;
+    --zone-com: #74483a;
+    --zone-dt: #6e3a47;
+    --zone-ind: #4a525c;
+    --holc-a: #4f6b44;
+    --holc-b: #44686f;
+    --holc-c: #7a6c35;
+    --holc-d: #7a4040;
+    --line-historic: #d29a5e;
+    --line-mfte: #7fa8de;
+    --line-oz: #e07ab5;
+    --line-qct: #b8b4ac;
+    --line-centers: #a99be0;
+    --line-transit: #5fc398;
+    --fire-1: #262421;
+    --fire-2: #4a3f26;
+    --fire-3: #7a5a2b;
+    --fire-4: #a35a2a;
+    --fire-5: #d0553a;
+    --line-wui: #f0785a;
     --stage-0: #febe66;   /* Pre-Application */
     --stage-1: #ef7d55;   /* Applied */
     --stage-2: #c191ad;   /* Approved */

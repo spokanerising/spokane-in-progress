@@ -2,9 +2,11 @@
 // Reads projects.json, which build.py generates from your sheet.
 
 // Colors come from brand.css, which tools/make_brand.py writes from
-// brand/brand.json. Nothing in this file names a color itself.
-const BRAND = (() => {
-  const css = getComputedStyle(document.documentElement);
+// brand/brand.json. Nothing in this file names a color itself. They're read
+// again when the page switches between light and dark (theme.js, #97).
+// readBrand(true): the light colors, whatever the page shows, for saved images.
+function readBrand(light = false) {
+  const css = getComputedStyle(light && window.Theme ? lightProbe() : document.documentElement);
   const get = (name) => css.getPropertyValue(`--${name}`).trim();
   const names = ["ink", "ink-2", "muted", "paper", "link", "surface", "map-bg", "other"];
   const out = {};
@@ -12,8 +14,21 @@ const BRAND = (() => {
   out.stages = [0, 1, 2, 3, 4, 5].map((i) => get(`stage-${i}`));
   out.accent = get("accent");
   out.logoSrc = get("logo-src").replace(/^["']|["']$/g, "");
+  out["map-land"] = get("map-land");
   return out;
-})();
+}
+let BRAND = readBrand();
+// A hidden element in light colors (brand.css's .theme-light), kept for reads.
+let probe = null;
+function lightProbe() {
+  if (!probe) {
+    probe = document.createElement("div");
+    probe.className = "theme-light";
+    probe.hidden = true;
+    document.body.appendChild(probe);
+  }
+  return probe;
+}
 
 // The Spokane Rising logo, loaded once for the saved map image.
 const LOGO = new Image();
@@ -28,7 +43,10 @@ function withAlpha(hex, alpha) {
 // Stages travel with the data (projects.json, from brand/brand.json via
 // build.py), so this list is only a fallback for when the data fails to load.
 const STAGE_NAMES = ["Pre-Application", "Applied", "Approved", "Under Construction", "Complete", "Stalled"];
-let STAGES = STAGE_NAMES.map((name, i) => ({ name, color: BRAND.stages[i] }));
+// Each stage's .color is the current hex (for the map and drawn images); .css
+// is its brand.css variable, for HTML, so pages follow light and dark by themselves.
+const withStageColors = (list) => list.map((s, i) => ({ ...s, color: BRAND.stages[i] || s.color, css: `var(--stage-${i})` }));
+let STAGES = withStageColors(STAGE_NAMES.map((name) => ({ name })));
 
 // Roughly the City of Spokane limits. The map opens here.
 const CITY_BOUNDS = [[-117.545, 47.598], [-117.300, 47.748]];
@@ -41,8 +59,12 @@ const SATELLITE_TILES =
 const SATELLITE_CREDIT =
   'Imagery &copy; <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a>, Maxar, Earthstar Geographics';
 
-const colorOf = (status) =>
-  (STAGES.find((s) => s.name === status) || STAGES[STAGES.length - 1]).color;
+const stageOf = (status) => STAGES.find((s) => s.name === status) || STAGES[STAGES.length - 1];
+const colorOf = (status) => stageOf(status).color;
+const stageCss = (status) => stageOf(status).css;
+// A stage's color on the map, by name.
+const stageColorExpr = () =>
+  ["match", ["get", "status"], ...STAGES.flatMap((s) => [s.name, s.color]), STAGES[STAGES.length - 1].color];
 const indexOf = (status) => STAGES.findIndex((s) => s.name === status);
 
 // Building types, in the order the filter lists them. These names come from
@@ -400,8 +422,9 @@ const el = {
 
 let map;
 
-// Positron's label layers, with the halo they ship with, captured at load so
-// the satellite view can thicken them and the map view can put them back.
+// Positron's label layers, with the halo width they ship with, captured at
+// load so the satellite view can thicken them and the map view can put them
+// back. (Their halo color comes from baseHalo, which knows light and dark.)
 let labelLayers = [];
 
 // --------------------------------------------------------------------------
@@ -567,14 +590,14 @@ function drawSpine() {
     .filter((s) => value(s) > 0)
     .map(
       (s) =>
-        `<div class="spine__seg" style="flex-grow:${value(s)};background:${s.color}" title="${numberWithCommas(value(s))} ${noun}: ${escapeHtml(s.name.toLowerCase())}"></div>`
+        `<div class="spine__seg" style="flex-grow:${value(s)};background:${s.css}" title="${numberWithCommas(value(s))} ${noun}: ${escapeHtml(s.name.toLowerCase())}"></div>`
     )
     .join("");
 
   el.spineKey.innerHTML = counts
     .map(
       (s) =>
-        `<li><i style="background:${s.color}"></i><b>${numberWithCommas(value(s))}</b> ${escapeHtml(s.name.toLowerCase())}</li>`
+        `<li><i style="background:${s.css}"></i><b>${numberWithCommas(value(s))}</b> ${escapeHtml(s.name.toLowerCase())}</li>`
     )
     .join("");
 
@@ -621,7 +644,7 @@ function drawChips() {
     .map((o, i) => {
       const s = STAGES[i];
       return `<span class="chipwrap">
-          <button class="chip" type="button" aria-pressed="true" data-key="${escapeHtml(o.key)}" style="--stage:${s.color}">
+          <button class="chip" type="button" aria-pressed="true" data-key="${escapeHtml(o.key)}" style="--stage:${s.css}">
             <i></i>${escapeHtml(s.name)}<span class="chip__n"></span>
           </button>
           <button type="button" class="only only--chip" data-only="${escapeHtml(o.key)}" aria-label="Show only ${escapeHtml(s.name)}">only</button>
@@ -1240,7 +1263,7 @@ function drawCards(list) {
 
       return `<li>
         <button class="card" data-id="${escapeHtml(p.id)}">
-          <div class="card__stage"><i style="background:${colorOf(p.status)}"></i>${escapeHtml(p.status)}${stageInferred(p) ? ` ${est()}` : ""}</div>
+          <div class="card__stage"><i style="background:${stageCss(p.status)}"></i>${escapeHtml(p.status)}${stageInferred(p) ? ` ${est()}` : ""}</div>
           <h3 class="card__name">${escapeHtml(p.name)}</h3>
           <div class="card__where">${escapeHtml(where(p))}</div>
           ${facts.length || tag ? `<div class="card__facts">${facts.map((f) => `<span>${f}</span>`).join("")}${tag}</div>` : ""}
@@ -1381,7 +1404,7 @@ function wireHowTo() {
     button.setAttribute("aria-expanded", String(on));
     if (on) {
       document.getElementById("howto-stages").innerHTML = STAGES.map((s) =>
-        `<li><i style="background:${s.color}"></i>${glossed("stage", s.name, STAGE_LABEL[s.name] || s.name)}</li>`).join("");
+        `<li><i style="background:${s.css}"></i>${glossed("stage", s.name, STAGE_LABEL[s.name] || s.name)}</li>`).join("");
       panel.focus();
     } else if (returnFocus) button.focus();
   };
@@ -1401,7 +1424,7 @@ function tipHtml(p) {
     typeOf(p) !== UNKNOWN_TYPE ? typeOf(p) : "",
   ].filter(Boolean).join(" · ");
   return `<div class="tipcard">
-    <div class="tipcard__stage"><i style="background:${colorOf(p.status)}"></i>${escapeHtml(p.status)}</div>
+    <div class="tipcard__stage"><i style="background:${stageCss(p.status)}"></i>${escapeHtml(p.status)}</div>
     <div class="tipcard__name">${escapeHtml(p.name)}</div>
     ${facts ? `<div class="tipcard__facts">${escapeHtml(facts)}</div>` : ""}
     ${where(p) ? `<div class="tipcard__where">${escapeHtml(where(p))}</div>` : ""}
@@ -1477,7 +1500,7 @@ function timeline(p) {
       </li>`
   );
   if (p.statusUpdated) {
-    items.push(`<li class="is-now" style="--stage:${colorOf(p.status)}">
+    items.push(`<li class="is-now" style="--stage:${stageCss(p.status)}">
         <time datetime="${escapeHtml(p.statusUpdated)}">${escapeHtml(apDate(p.statusUpdated))}</time>
         <span>${escapeHtml(p.status)}${stageInferred(p) || !p.stageSinceExact ? ` ${est(stageInferred(p) ? EST_TITLE : "This date comes from permit records, not from a build that saw the change happen.")}` : ""} <em>(current stage)</em></span>
       </li>`);
@@ -2071,7 +2094,7 @@ function startSiteView(p) {
     });
     const ring = document.createElement("div");
     ring.className = "sitemap__pin";
-    ring.style.setProperty("--stage", colorOf(p.status));
+    ring.style.setProperty("--stage", stageCss(p.status));
     new maplibregl.Marker({ element: ring }).setLngLat([p.lng, p.lat]).addTo(siteView);
     // MapLibre labels every marker "Map marker"; this one is decoration inside
     // the labelled satellite picture, so screen readers skip it.
@@ -2103,7 +2126,7 @@ function select(id, flyTo, fromHistory = false) {
   });
 
   const stage = indexOf(project.status);
-  const color = colorOf(project.status);
+  const color = stageCss(project.status);
 
   el.detailBody.innerHTML = projectPage(project, stage, color);
 
@@ -2892,7 +2915,7 @@ function setBasemap(mode) {
       map.setPaintProperty(
         layer.id,
         "text-halo-color",
-        on ? withAlpha(BRAND.surface, 0.95) : layer.haloColor
+        on ? withAlpha(BRAND.surface, 0.95) : baseHalo(layer.id)
       );
     } catch (error) {
       /* a label layer without a halo is not worth failing the switch over */
@@ -3104,16 +3127,17 @@ function addOverlayLayers() {
 // and the saved map image both carry a legend and a credit for whatever is on.
 
 const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(`--${name}`).trim();
-const LAYER_COLOR = (() => {
-  const names = ["layer-seq-1", "layer-seq-2", "layer-seq-3", "layer-seq-4", "layer-seq-5", "layer-loss", "layer-nodata",
-    "zone-res", "zone-cc", "zone-com", "zone-dt", "zone-ind", "holc-a", "holc-b", "holc-c", "holc-d",
-    "line-historic", "line-mfte", "line-oz", "line-qct", "line-centers", "line-transit",
-    "fire-1", "fire-2", "fire-3", "fire-4", "fire-5", "line-wui"];
-  const out = {};
-  names.forEach((n) => { out[n] = cssVar(n); });
-  return out;
-})();
-const SEQ = [1, 2, 3, 4, 5].map((i) => LAYER_COLOR[`layer-seq-${i}`]);
+const LAYER_TOKENS = ["layer-seq-1", "layer-seq-2", "layer-seq-3", "layer-seq-4", "layer-seq-5", "layer-loss", "layer-nodata",
+  "zone-res", "zone-cc", "zone-com", "zone-dt", "zone-ind", "holc-a", "holc-b", "holc-c", "holc-d",
+  "line-historic", "line-mfte", "line-oz", "line-qct", "line-centers", "line-transit",
+  "fire-1", "fire-2", "fire-3", "fire-4", "fire-5", "line-wui"];
+const readLayerColors = (light = false) => {
+  const css = getComputedStyle(light && window.Theme ? lightProbe() : document.documentElement);
+  return Object.fromEntries(LAYER_TOKENS.map((n) => [n, css.getPropertyValue(`--${n}`).trim()]));
+};
+// Read again on a light/dark switch (#97).
+let LAYER_COLOR = readLayerColors();
+let SEQ = [1, 2, 3, 4, 5].map((i) => LAYER_COLOR[`layer-seq-${i}`]);
 
 // Census measures: key (in the address bar), the property in tracts.geojson,
 // the label, and how its numbers read. Population change uses fixed classes
@@ -3761,6 +3785,22 @@ async function renderMapCopy(cssW, cssH, ratio, pad) {
   style.layers = style.layers.map((l) =>
     l.id === "satellite" ? { ...l, layout: { ...(l.layout || {}), visibility: "none" } } : l
   );
+  // Saved images are always light (#97), like the share cards: the base map's
+  // colors as shipped, and the site's layers in their light colors.
+  if (isDark()) {
+    const shipped = new Map(baseColors.map((c) => [`${c.id}|${c.prop}`, c.value]));
+    const swap = swapTable(mapTokens(), lightMapTokens());
+    style.layers = style.layers.map((l) => {
+      if (!l.paint) return l;
+      const paint = { ...l.paint };
+      Object.keys(paint).forEach((k) => {
+        if (!k.endsWith("-color")) return;
+        const key = `${l.id}|${k}`;
+        paint[k] = shipped.has(key) ? shipped.get(key) : swapColors(paint[k], swap);
+      });
+      return { ...l, paint };
+    });
+  }
   const copy = new maplibregl.Map({
     container: box, style, interactive: false, attributionControl: false,
     preserveDrawingBuffer: true, pixelRatio: ratio, fadeDuration: 0,
@@ -3780,7 +3820,8 @@ async function renderMapCopy(cssW, cssH, ratio, pad) {
   labelLayers.forEach((layer) => {
     try {
       copy.setPaintProperty(layer.id, "text-halo-width", layer.haloWidth);
-      copy.setPaintProperty(layer.id, "text-halo-color", layer.haloColor);
+      const shipped = baseColors.find((c) => c.id === layer.id && c.prop === "text-halo-color");
+      if (shipped) copy.setPaintProperty(layer.id, "text-halo-color", shipped.value);
     } catch (error) { /* not every label has a halo */ }
   });
   if (state.selected && copy.getSource("projects")) {
@@ -3895,7 +3936,7 @@ async function saveMapImage(size, button) {
     const pad = { top: (band.top * outW / 1000) / ratio + 8, bottom: (band.bottom * outW / 1000) / ratio + 8, left: 12, right: 12 };
     copy = await renderMapCopy(cssW, cssH, ratio, pad);
     const inView = (state.onMap || []).filter((p) => Number.isFinite(p.lng) && copy.bounds.contains([p.lng, p.lat]));
-    const image = composeMapImage(copy.canvas, outW, outH, inView);
+    const image = inLight(() => composeMapImage(copy.canvas, outW, outH, inView));
     const name = Share.filename(["map", size.id === "view" ? "" : size.id], "jpg", state.builtAt || new Date());
     const blob = await new Promise((resolve, reject) =>
       image.toBlob((b) => (b ? resolve(b) : reject(new Error("no image"))), "image/jpeg", 0.92)
@@ -4035,6 +4076,179 @@ function wireSkipLinks() {
   });
 }
 
+// ---- light and dark on the map (issue #97) ----------------------------------------
+//
+// The base map (OpenFreeMap's Positron) ships light. In dark mode each of its
+// colors is turned dark in place, rather than loading a second style: lightness
+// is flipped (keeping a little of each color's hue), land matches the brand's
+// dark map color, water sits a little darker than land, roads a little lighter,
+// and labels stay light enough to read. The colors it ships with are kept, so
+// switching back puts them back exactly.
+//
+// The site's own layers (dots, outlines, Near, the map layers) take every color
+// from a brand token, so a switch swaps each token's old color for its new one.
+
+let baseColors = [];   // [{ id, type, prop, value }]: the base map's colors as shipped
+function captureBase() {
+  baseColors = [];
+  (map.getStyle().layers || []).forEach((l) => {
+    if (l.id.startsWith("plain-")) return;   // the fallback map is drawn from tokens already
+    Object.entries(l.paint || {}).forEach(([prop, value]) => {
+      if (prop.endsWith("-color")) baseColors.push({ id: l.id, type: l.type, prop, value });
+    });
+  });
+}
+const isDark = () => !!(window.Theme && Theme.current() === "dark");
+function baseColor(c) {
+  if (!isDark()) return c.value;
+  if (c.prop === "background-color" || c.prop === "text-halo-color") return BRAND["map-land"];
+  const mode = c.type === "symbol" ? "text"
+    : /water|ocean|lake|river|sea\b/i.test(c.id) ? "water"
+    : c.type === "line" && /road|street|highway|motorway|trunk|primary|secondary|tertiary|minor|service|path|track|bridge|tunnel|rail|transport|aeroway/i.test(c.id) ? "road"
+    : "fill";
+  return mapColors(c.value, (rgba) => darken(rgba, mode));
+}
+function paintBase() {
+  baseColors.forEach((c) => {
+    try { map.setPaintProperty(c.id, c.prop, baseColor(c)); } catch (error) { /* a layer the style removed */ }
+  });
+}
+const baseHalo = (id) => {
+  const c = baseColors.find((b) => b.id === id && b.prop === "text-halo-color");
+  return c ? baseColor(c) : isDark() ? BRAND["map-land"] : BRAND.surface;
+};
+
+// Every color string inside a paint value (plain, or inside an expression).
+function mapColors(value, fn) {
+  if (Array.isArray(value)) return value.map((v) => mapColors(v, fn));
+  if (typeof value !== "string") return value;
+  const c = parseColor(value);
+  return c ? fn(c) : value;
+}
+function parseColor(str) {
+  const s = str.trim().toLowerCase();
+  let m;
+  if (s === "white") return [255, 255, 255, 1];
+  if (s === "black") return [0, 0, 0, 1];
+  if ((m = s.match(/^#([0-9a-f]{3,8})$/))) {
+    let h = m[1];
+    if (h.length <= 4) h = [...h].map((x) => x + x).join("");
+    const n = (i) => parseInt(h.slice(i, i + 2), 16);
+    return [n(0), n(2), n(4), h.length === 8 ? n(6) / 255 : 1];
+  }
+  if ((m = s.match(/^rgba?\(([^)]*)\)$/))) {
+    const p = m[1].split(/[\s,/]+/).filter(Boolean).map(parseFloat);
+    return p.length >= 3 ? [p[0], p[1], p[2], p.length > 3 ? p[3] : 1] : null;
+  }
+  if ((m = s.match(/^hsla?\(([^)]*)\)$/))) {
+    const p = m[1].split(/[\s,/]+/).filter(Boolean).map(parseFloat);
+    if (p.length < 3) return null;
+    const h = (((p[0] % 360) + 360) % 360) / 360, sat = p[1] / 100, lig = p[2] / 100;
+    const q = lig < 0.5 ? lig * (1 + sat) : lig + sat - lig * sat, pp = 2 * lig - q;
+    const ch = (t) => {
+      t = (t + 1) % 1;
+      const v = t < 1 / 6 ? pp + (q - pp) * 6 * t : t < 1 / 2 ? q : t < 2 / 3 ? pp + (q - pp) * (2 / 3 - t) * 6 : pp;
+      return Math.round(v * 255);
+    };
+    return [ch(h + 1 / 3), ch(h), ch(h - 1 / 3), p.length > 3 ? p[3] : 1];
+  }
+  return null;
+}
+// sRGB <-> OKLab (Björn Ottosson's matrices).
+const toLin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+const fromLin = (v) => Math.round(255 * Math.min(1, Math.max(0, v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055)));
+function toLab([r, g, b]) {
+  [r, g, b] = [r, g, b].map(toLin);
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s];
+}
+function fromLab([L, a, b]) {
+  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s].map(fromLin);
+}
+// Positron's land is near L 0.96; ours goes to the brand's dark land color.
+function darken(rgba, mode) {
+  const [L, a, b] = toLab(rgba);
+  const land = toLab(parseColor(BRAND["map-land"]))[0];
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  const flip = land + (0.96 - L) * 0.85;   // light -> dark, dark -> light
+  const L2 = mode === "water" ? clamp(land - (0.96 - L) * 0.3, 0.1, land)
+    : mode === "road" ? land + Math.max(0, L - 0.8) * 0.6
+    : mode === "text" ? clamp(flip, 0.62, 0.88)
+    : clamp(flip, 0.12, 0.9);
+  const [r, g, bl] = fromLab([L2, a * 0.7, b * 0.7]);
+  return rgba[3] < 1 ? `rgba(${r}, ${g}, ${bl}, ${rgba[3]})` : `rgb(${r}, ${g}, ${bl})`;
+}
+
+// The token colors the site's own map layers use, now.
+const mapTokens = () => ({
+  ink: BRAND.ink, "ink-2": BRAND["ink-2"], muted: BRAND.muted, paper: BRAND.paper, surface: BRAND.surface,
+  link: BRAND.link, other: BRAND.other, "map-bg": BRAND["map-bg"],
+  ...Object.fromEntries(STAGES.map((s, i) => [`stage-${i}`, s.color])),
+  ...LAYER_COLOR,
+});
+// The light versions, for saved images.
+function lightMapTokens() {
+  const b = readBrand(true), lc = readLayerColors(true);
+  return {
+    ink: b.ink, "ink-2": b["ink-2"], muted: b.muted, paper: b.paper, surface: b.surface,
+    link: b.link, other: b.other, "map-bg": b["map-bg"],
+    ...Object.fromEntries(STAGES.map((s, i) => [`stage-${i}`, b.stages[i] || s.color])),
+    ...lc,
+  };
+}
+// Runs fn with the light colors in place (the saved map image's frame and key).
+function inLight(fn) {
+  if (!isDark()) return fn();
+  const keep = [BRAND, LAYER_COLOR, SEQ, STAGES];
+  BRAND = readBrand(true);
+  LAYER_COLOR = readLayerColors(true);
+  SEQ = [1, 2, 3, 4, 5].map((i) => LAYER_COLOR[`layer-seq-${i}`]);
+  STAGES = STAGES.map((s, i) => ({ ...s, color: BRAND.stages[i] || s.color }));
+  try { return fn(); } finally { [BRAND, LAYER_COLOR, SEQ, STAGES] = keep; }
+}
+// old color -> new color, for each token whose color changes.
+function swapTable(before, after) {
+  const swap = {};
+  Object.keys(after).forEach((k) => {
+    const a = (before[k] || "").toLowerCase();
+    if (a && a !== after[k].toLowerCase() && !(a in swap)) swap[a] = after[k];
+  });
+  return swap;
+}
+function applyMapTheme(before, after) {
+  if (!map || !map.getStyle()) return;
+  const swap = swapTable(before, after);
+  const base = new Set(baseColors.map((c) => c.id));
+  (map.getStyle().layers || []).forEach((l) => {
+    if (base.has(l.id) || l.id === "satellite") return;
+    Object.entries(l.paint || {}).forEach(([prop, value]) => {
+      if (!prop.endsWith("-color")) return;
+      const swapped = swapColors(value, swap);
+      if (JSON.stringify(swapped) !== JSON.stringify(value)) map.setPaintProperty(l.id, prop, swapped);
+    });
+  });
+  paintBase();
+  if (map.getLayer("satellite")) setBasemap(map.getLayoutProperty("satellite", "visibility") === "visible" ? "satellite" : "map");
+  if (map.hasImage && map.hasImage("hatch")) map.updateImage("hatch", hatchImage());
+}
+const swapColors = (v, swap) =>
+  Array.isArray(v) ? v.map((x) => swapColors(x, swap)) : typeof v === "string" && swap[v.toLowerCase()] ? swap[v.toLowerCase()] : v;
+
+document.addEventListener("themechange", () => {
+  const before = mapTokens();
+  BRAND = readBrand();
+  LAYER_COLOR = readLayerColors();
+  SEQ = [1, 2, 3, 4, 5].map((i) => LAYER_COLOR[`layer-seq-${i}`]);
+  STAGES = withStageColors(STAGES);
+  applyMapTheme(before, mapTokens());
+  if (map && map.getStyle()) syncLayers();
+});
+
 // The street map comes from OpenFreeMap. If it doesn't answer within a few
 // seconds, the map switches to a plain one drawn from the site's own city
 // limits, so the dots, list and filters keep working (#79).
@@ -4094,6 +4308,8 @@ function startMap() {
     mapNote("The street map isn’t loading right now, so this is a plain map. Projects, filters and search work as usual.");
   };
   map.once("style.load", () => { styled = true; });
+  // Dark mode (#97): turn the base map dark before its first tiles draw.
+  map.on("style.load", () => { captureBase(); if (isDark()) paintBase(); });
   map.on("error", () => { if (!styled) fallBack(); });   // before the style loads, an error means the style didn't
   setTimeout(fallBack, BASEMAP_WAIT_MS);
   // Wide screens with the key card open: fit the city beside it, not under it.
@@ -4125,7 +4341,6 @@ function startMap() {
       .map((l) => ({
         id: l.id,
         haloWidth: map.getPaintProperty(l.id, "text-halo-width"),
-        haloColor: map.getPaintProperty(l.id, "text-halo-color"),
       }));
 
     map.addSource("satellite", {
@@ -4156,7 +4371,7 @@ function startMap() {
       layout: { "circle-sort-key": ["-", ["case", faded, -1e6, 0], ["get", "units"]] },
       paint: {
         "circle-radius": radiusExpression(),
-        "circle-color": ["case", faded, BRAND.other, known, ["get", "color"], BRAND.paper],
+        "circle-color": ["case", faded, BRAND.other, known, stageColorExpr(), BRAND.paper],
         "circle-opacity": ["case", faded, 0.45, known, 0.9, 1],
         "circle-stroke-opacity": ["case", faded, 0.6, 1],
         "circle-stroke-color": [
@@ -4165,7 +4380,7 @@ function startMap() {
           BRAND.ink,
           faded, BRAND.surface,
           known, BRAND.surface,
-          ["get", "color"],
+          stageColorExpr(),
         ],
         "circle-stroke-width": [
           "case",
@@ -4604,7 +4819,7 @@ async function start() {
   let payload = null;
   try {
     payload = await loadData();
-    if (Array.isArray(payload.stages) && payload.stages.length) STAGES = payload.stages;
+    if (Array.isArray(payload.stages) && payload.stages.length) STAGES = withStageColors(payload.stages);
     state.projects = payload.projects || [];
   } catch (error) {
     showProblem(`Could not load the project data. ${error.message}`);

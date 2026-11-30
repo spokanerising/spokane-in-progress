@@ -26,7 +26,7 @@
       const response = await fetch("projects.json", { cache: "no-store" });
       if (!response.ok) throw new Error(`projects.json returned HTTP ${response.status}`);
       const payload = await response.json();
-      (payload.stages || []).forEach((st, i) => document.body.style.setProperty(`--s${i}`, st.color));
+      (payload.stages || []).forEach((_st, i) => document.body.style.setProperty(`--s${i}`, `var(--stage-${i})`));   // follows light and dark (#97)
       const when = apDate(payload.builtAt);
       if (when) document.getElementById("asof").textContent = `Data as of ${when}. Updated every morning from the city’s permit records.`;
       const dates = payload.sourceDates || {};
