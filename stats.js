@@ -317,52 +317,310 @@ function stripSvg(spec) {
 }
 
 // --------------------------------------------------------------------------
-// Middle housing: its share of projects against its share of homes.
+// Phase 2 of issue #98: the pipeline flow, density against transit, and the
+// middle-housing waffle. Each draws HTML on the page and its own SVG for the
+// download, from the same CHARTS spec.
 
-function middleShare() {
+const pct = (v) => Math.round(100 * v);
+const hpaRound = (v) => (v >= 20 ? Math.round(v) : Math.round(v * 10) / 10);
+const milesText = (m) => (m < 0.1 ? "under 0.1 mile" : `${m.toFixed(1)} ${m.toFixed(1) === "1.0" ? "mile" : "miles"}`);
+// One step through the arrow keys (Card.step) for charts that aren't bars.
+const navAttrs = (id, label) =>
+  ` data-chart="${esc(id)}" tabindex="0" role="group" aria-label="${esc(label)}" aria-describedby="bars-help"`;
+
+// Rounds parts to whole squares that add up to the rounded whole (largest remainder).
+function apportion(values, per) {
+  const q = values.map((v) => v / per);
+  const out = q.map(Math.floor);
+  let left = Math.round(q.reduce((a, b) => a + b, 0)) - out.reduce((a, b) => a + b, 0);
+  q.map((v, i) => [v - Math.floor(v), i]).sort((a, b) => b[0] - a[0] || a[1] - b[1])
+    .forEach(([, i]) => { if (left > 0) { out[i] += 1; left -= 1; } });
+  return out;
+}
+
+// B. Pipeline flow: every project from proposal to built, left to right, as
+// one bar whose pieces are as wide as each stage's homes (or projects).
+const FLOW = [
+  { stage: "Pre-Application", label: "Pre-application" },
+  { stage: "Applied", label: "Applied" },
+  { stage: "Approved", label: "Approved" },
+  { stage: "Under Construction", label: "Under construction" },
+  { stage: "Complete", label: "Complete" },
+];
+const FLOW_GROUPS = [
+  { label: "Only proposed", stages: ["Pre-Application"] },
+  { label: "Applied or approved", stages: ["Applied", "Approved"] },
+  { label: "Being built or done", stages: ["Under Construction", "Complete"] },
+];
+
+function flowChart() {
+  delete CHARTS.flow;
+  const m = byCount(), N = countNoun(), one = N === "projects" ? "project" : "home";
+  const items = projects.filter((p) => FLOW.some((f) => f.stage === p.status));
+  const total = m(items);
+  if (!total) return "";
+  const steps = FLOW.map((f) => {
+    const list = items.filter((p) => p.status === f.stage);
+    return { ...f, si: STAGES.findIndex((s) => s.name === f.stage), items: list, n: m(list), homes: sumUnits(list), share: m(list) / total };
+  }).filter((f) => f.n > 0 && f.si >= 0);
+  let at = 0;
+  const groups = FLOW_GROUPS.map((g) => {
+    const n = m(items.filter((p) => g.stages.includes(p.status)));
+    const out = { ...g, n, share: n / total, from: at };
+    at += n / total;
+    return out;
+  }).filter((g) => g.n > 0);
+  const built = m(items.filter((p) => ["Under Construction", "Complete"].includes(p.status)));
+  const paper = total - built, r = built ? paper / built : 0;
+  const ratio = r >= 10 ? fmt(Math.round(r)) : String(Math.round(r * 10) / 10);
+  const title = !built ? `None of the ${N} on this map are under construction yet`
+    : r >= 1 ? `For every ${one} being built, ${ratio} more ${ratio === "1" ? "is" : "are"} still on paper`
+    : `${pct(built / total)}% of the ${N} on this map are already being built`;
+  const done = items.filter((p) => p.status === "Complete").length;
+  const left = projects.length - items.length;
+  const missing = COUNT === "homes" ? items.filter((p) => !(p.units > 0)).length : 0;
+  const note = `${COUNT === "projects" ? "Widths count projects of every size." : "Widths count homes."} “On paper” means only proposed, applied for or approved; “being built” includes ${done ? plural(done, "finished project", "finished projects") : "finished projects"}. ` +
+    `${missing ? `${plural(missing, "project has", "projects have")} no unit count yet. ` : ""}${left ? `Leaves out ${plural(left, "stalled project", "stalled projects")}. ` : ""}` +
+    "A snapshot of where projects stand today: it doesn’t show how many proposals go on to be built.";
+  CHARTS.flow = { kind: "flow", slug: "pipeline-flow", title, note, steps, groups, measure: m, unit: N,
+    rows: [{ label: "", map: "", items }], shareOf: () => `the ${N} shown`,
+    dek: COUNT === "projects" ? "Widths count projects, not homes." : "",
+    csv: { rows: steps, columns: [
+      { label: "stage", value: (f) => f.stage }, { label: "group", value: (f) => FLOW_GROUPS.find((g) => g.stages.includes(f.stage)).label },
+      { label: "homes", value: (f) => f.homes }, { label: "projects", value: (f) => f.items.length },
+      { label: `share_of_${N}`, value: (f) => f.share.toFixed(4) }] } };
+  const segs = steps.map((f, i) =>
+    `<span class="flow__seg" data-row="0" data-s="${f.si}" data-k="${i}" style="flex-grow:${f.n};background:${STAGES[f.si].color}"></span>`).join("");
+  const brackets = groups.map((g) =>
+    `<div class="flow__group" style="left:${(100 * g.from).toFixed(2)}%;width:${(100 * g.share).toFixed(2)}%"><b>${pct(g.share)}%</b> <span>${esc(g.label.toLowerCase())}</span></div>`).join("");
+  const key = steps.map((f) => `<li data-s="${f.si}"><i style="background:${STAGES[f.si].color}"></i>${esc(f.label)} <b>${fmt(f.n)}</b></li>`).join("");
+  return `<figcaption class="chart__title">${esc(title)}</figcaption>
+    <div class="flow"${navAttrs("flow", title)}>
+      <div aria-hidden="true">
+        <div class="flow__groups">${brackets}</div>
+        <div class="flow__bar">${segs}</div>
+        <ul class="flow__key">${key}</ul>
+      </div>
+    </div>
+    ${srTable(title, ["Stage", "Homes", "Projects", `Share of ${N}`], steps.map((f) => [f.label, fmt(f.homes), fmt(f.items.length), `${pct(f.share)}%`]))}
+    <p class="source">Note: ${esc(note)} ${esc(sourceLine())}</p>`;
+}
+
+function flowSvg(spec) {
+  const x0 = PAD, w = SVG_W - 2 * PAD, barH = 56, notch = 16;
+  return frame(spec, (parts, y) => {
+    // Brackets: each group's share over its part of the bar.
+    y += 30;
+    spec.groups.forEach((g) => {
+      const gx = x0 + w * g.from, gw = w * g.share;
+      parts.push(t(gx + 4, y, `${pct(g.share)}%`, { size: 24, weight: 700 }));
+      parts.push(t(gx + 10 + textWidth(`${pct(g.share)}%`, 24, 700), y, fitText(g.label.toLowerCase(), 17, Math.max(10, gw - textWidth(`${pct(g.share)}%`, 24, 700) - 20)), { size: 17, fill: INK2 }));
+      parts.push(`<path d="M${(gx + 2).toFixed(1)},${y + 20} v-8 h${(gw - 4).toFixed(1)} v8" fill="none" stroke="${INK}" stroke-width="1.5"/>`);
+    });
+    y += 28;
+    // The bar: chevrons, each as wide as its stage's share.
+    let x = x0;
+    const total = spec.steps.reduce((a, f) => a + f.n, 0);
+    const at = [];
+    spec.steps.forEach((f, i) => {
+      const sw = Math.max(notch + 4, (w * f.n) / total);
+      const last = i === spec.steps.length - 1;
+      const pts = [[x, y], [x + sw - (last ? 0 : notch), y], [x + sw, y + barH / 2], [x + sw - (last ? 0 : notch), y + barH], [x, y + barH]];
+      if (i) pts.push([x + notch, y + barH / 2]);
+      if (last) pts.splice(2, 1);
+      parts.push(`<polygon points="${pts.map((p) => p.map((v) => v.toFixed(1)).join(",")).join(" ")}" fill="${STAGES[f.si].color}" stroke="${PAPER}" stroke-width="3" stroke-linejoin="round"/>`);
+      at.push(x + (i ? notch : 0));
+      x += sw;
+    });
+    // Labels under the bar: a second line when they would run into each other.
+    y += barH + 30;
+    const ends = [-Infinity, -Infinity];
+    let lines = 1;
+    spec.steps.forEach((f, i) => {
+      const n = fmt(f.n), lw = Math.max(textWidth(f.label, 16), textWidth(n, 22, 700));
+      let lx = Math.min(at[i] + 4, SVG_W - PAD - lw);
+      let row = lx < ends[0] + 16 ? 1 : 0;
+      if (row === 1) { lx = Math.max(lx, ends[1] + 16); lines = 2; }
+      const ly = y + row * 52;
+      if (row) parts.push(`<line x1="${(at[i] + 4).toFixed(1)}" x2="${(at[i] + 4).toFixed(1)}" y1="${y - 26}" y2="${ly - 16}" stroke="${MUTED}" stroke-width="1"/>`);
+      parts.push(t(lx, ly, f.label, { size: 16, fill: INK2 }));
+      parts.push(t(lx, ly + 24, n, { size: 22, weight: 700 }));
+      ends[row] = lx + lw;
+    });
+    return y + (lines - 1) * 52 + 40;
+  });
+}
+
+// C. Density against transit: one dot per project, sized by homes.
+const DOT_R = (u, k = 1) => k * Math.min(22, Math.max(3, Math.sqrt(u)));
+const SIZE_KEY = [10, 50, 200];
+const fracMile = (v) => (v === 0 ? "0" : `${Math.floor(v) || ""}${v % 1 ? "½" : ""}`);
+
+function scatterChart() {
+  delete CHARTS.scatter;
+  const list = projects.filter((p) => Number.isFinite(p.homesPerAcre) && p.homesPerAcre > 0 && Number.isFinite(p.transitMiles));
+  if (list.length < 5) return "";
+  const sc = densityScale(list.map((p) => p.homesPerAcre));
+  const xMax = Math.max(1, Math.ceil(Math.max(...list.map((p) => p.transitMiles)) * 2) / 2);
+  const X = (mi) => Math.min(Math.max(mi, 0), xMax) / xMax;
+  const near = list.filter((p) => p.transitMiles <= 0.5), far = list.filter((p) => p.transitMiles > 0.5);
+  const mid = (l) => fmt(hpaRound(median(l.map((p) => p.homesPerAcre))));
+  const title = near.length >= 3 && far.length >= 3
+    ? `Near frequent buses, the typical project builds ${mid(near)} homes per acre; farther out, ${mid(far)}`
+    : "Homes per acre and distance to frequent transit";
+  const note = `One dot per project with both a unit count and a known site size (${plural(list.length, "project", "projects")} of ${fmt(projects.length)}), sized by its homes. “Near” is within half a mile in a straight line of a stop where a bus runs every 15 minutes or better, 10 a.m. to 2 p.m. on weekdays; “typical” is the median. Homes per acre is on a logarithmic scale: each step is a multiple.`;
+  const byMiles = [...list].sort((a, b) => a.transitMiles - b.transitMiles || a.homesPerAcre - b.homesPerAcre);
+  const order = new Map(byMiles.map((p, i) => [p.id, i]));
+  CHARTS.scatter = { kind: "scatter", slug: "density-vs-transit", title, note, list, scale: sc, xMax,
+    csv: { rows: byMiles, columns: [
+      { label: "project", value: (p) => p.name }, { label: "id", value: (p) => p.id }, { label: "stage", value: (p) => p.status },
+      { label: "homes", value: (p) => p.units }, { label: "homes_per_acre", value: (p) => p.homesPerAcre },
+      { label: "miles_to_frequent_transit", value: (p) => p.transitMiles }, { label: "stop", value: (p) => p.transitStop || "" }] } };
+  // A little room top and bottom so the end dots don't sit on the axis.
+  const top = (v) => (5 + 90 * (1 - sc.x(v))).toFixed(2);
+  const left = (mi) => (100 * X(mi)).toFixed(2);
+  const dots = [...list].sort((a, b) => b.units - a.units).map((p) => {
+    const d = 2 * DOT_R(p.units);
+    return `<span class="scatter__dot" data-id="${esc(p.id)}" data-s="${STAGES.findIndex((s) => s.name === p.status)}" data-k="${order.get(p.id)}" style="left:${left(p.transitMiles)}%;top:${top(p.homesPerAcre)}%;width:${d}px;height:${d}px;background:${colorOf(p.status)}"></span>`;
+  }).join("");
+  const grid = sc.ticks.map((v) => `<span class="scatter__grid" style="top:${top(v)}%"><span>${fmt(v)}</span></span>`).join("");
+  const xticks = [];
+  for (let v = 0; v <= xMax + 1e-9; v += 0.5) xticks.push(`<span class="scatter__tick" style="left:${left(v)}%">${fracMile(v)}</span>`);
+  const refs = [0.25, 0.5].map((v) => `<span class="scatter__ref" style="left:${left(v)}%"><span>${v === 0.25 ? "¼" : "½"} mi</span></span>`).join("");
+  const sizes = SIZE_KEY.map((u) => `<i style="width:${2 * DOT_R(u)}px;height:${2 * DOT_R(u)}px"></i>${fmt(u)}`).join(" ");
+  return `<figcaption class="chart__title">${esc(title)}</figcaption>
+    <div class="scatter"${navAttrs("scatter", title)}>
+      <div aria-hidden="true">
+        <p class="scatter__key"><span>Homes per acre</span><span class="scatter__sizes">Dot size: ${sizes} homes</span></p>
+        <div class="scatter__plot">
+          <span class="scatter__near" style="width:${left(0.5)}%"></span>
+          ${grid}${refs}${dots}
+        </div>
+        <div class="scatter__axis">${xticks.join("")}</div>
+        <p class="scatter__unit">Miles to the nearest frequent bus stop</p>
+      </div>
+    </div>
+    ${srTable(title, ["Project", "Stage", "Homes", "Homes per acre", "Miles to frequent transit"],
+      byMiles.map((p) => [p.name, p.status, fmt(p.units), fmt(hpaRound(p.homesPerAcre)), p.transitMiles.toFixed(2)]))}
+    <p class="source">Note: ${esc(note)} ${esc(sourceLine())}</p>`;
+}
+
+function scatterSvg(spec) {
+  const left = PAD + 56, right = SVG_W - PAD - 10, plotH = 480, k = 1.4;
+  const w = right - left;
+  const X = (mi) => left + (w * Math.min(mi, spec.xMax)) / spec.xMax;
+  return frame(spec, (parts, y) => {
+    const present = STAGES.filter((s) => spec.list.some((p) => p.status === s.name));
+    y = legendRow(parts, y, present.map((s) => ({ label: s.name, color: s.color })));
+    // Dot sizes.
+    let sx = PAD;
+    parts.push(t(sx, y + 8, "Dot size:", { size: 16, fill: INK2 }));
+    sx += textWidth("Dot size:", 16) + 14;
+    SIZE_KEY.forEach((u) => {
+      const r = DOT_R(u, k);
+      parts.push(`<circle cx="${(sx + r).toFixed(1)}" cy="${y + 2}" r="${r.toFixed(1)}" fill="none" stroke="${INK2}" stroke-width="1.2"/>`);
+      parts.push(t(sx + 2 * r + 6, y + 8, fmt(u), { size: 16, fill: INK2 }));
+      sx += 2 * r + 14 + textWidth(fmt(u), 16);
+    });
+    parts.push(t(sx, y + 8, "homes", { size: 16, fill: INK2 }));
+    y += 52;
+    parts.push(t(PAD, y - 14, "Homes per acre", { size: 16, weight: 600, fill: INK2 }));
+    const top = y, base = y + plotH;
+    const Y = (v) => base - 0.05 * plotH - 0.9 * plotH * spec.scale.x(v);
+    parts.push(`<rect x="${left}" y="${top}" width="${(X(0.5) - left).toFixed(1)}" height="${plotH}" fill="${RULE}" opacity="0.35"/>`);
+    spec.scale.ticks.forEach((v) => {
+      parts.push(`<rect x="${left}" y="${Y(v).toFixed(1)}" width="${w}" height="1" fill="${RULE}"/>`);
+      parts.push(t(left - 10, Y(v) + 5, fmt(v), { size: 15, fill: MUTED, anchor: "end" }));
+    });
+    [0.25, 0.5].forEach((v) => {
+      parts.push(`<line x1="${X(v).toFixed(1)}" x2="${X(v).toFixed(1)}" y1="${top}" y2="${base}" stroke="${INK2}" stroke-width="1.2" stroke-dasharray="5 4"/>`);
+      parts.push(t(X(v) + 5, top + 16, `${v === 0.25 ? "¼" : "½"} mile`, { size: 14, weight: 600, fill: INK2 }));
+    });
+    [...spec.list].sort((a, b) => b.units - a.units).forEach((p) => {
+      parts.push(`<circle cx="${X(p.transitMiles).toFixed(1)}" cy="${Y(p.homesPerAcre).toFixed(1)}" r="${DOT_R(p.units, k).toFixed(1)}" fill="${colorOf(p.status)}" fill-opacity="0.9" stroke="${PAPER}" stroke-width="1.2"/>`);
+    });
+    parts.push(`<rect x="${left}" y="${base}" width="${w}" height="1.5" fill="${INK}"/>`);
+    for (let v = 0; v <= spec.xMax + 1e-9; v += 0.5) {
+      parts.push(`<rect x="${X(v).toFixed(1)}" y="${base}" width="1" height="7" fill="${INK}"/>`);
+      parts.push(t(X(v), base + 26, fracMile(v), { size: 15, fill: MUTED, anchor: "middle" }));
+    }
+    parts.push(t(left + w / 2, base + 52, "Miles to the nearest frequent bus stop", { size: 15, fill: MUTED, anchor: "middle" }));
+    return base + 60;
+  });
+}
+
+// D. Middle housing as a waffle: each square is 10 homes (or one project),
+// shaded by stage, middle housing beside everything else.
+const WAFFLE_COLS = 20;
+
+function waffleChart() {
+  delete CHARTS.middle;
   const counted = projects.filter((p) => p.units > 0);
   if (!counted.length) return "";
   const mid = counted.filter((p) => p.middleHousing);
   const shareP = mid.length / counted.length, shareH = sumUnits(mid) / Math.max(1, sumUnits(counted));
-  const pct = (v) => Math.round(100 * v);
   const title = `Middle housing is ${pct(shareP)}% of projects but ${pct(shareH)}% of homes`;
-  const note = `Counts the ${plural(counted.length, "project", "projects")} with a unit count, at every stage. Middle housing follows Washington’s definition: duplexes through sixplexes, townhouses, stacked flats, courtyard apartments and cottage housing.`;
-  const rows = [
-    { label: "Share of projects", part: mid.length, whole: counted.length, share: shareP, unit: ["project", "projects"] },
-    { label: "Share of homes", part: sumUnits(mid), whole: sumUnits(counted), share: shareH, unit: ["home", "homes"] },
-  ];
-  CHARTS.middle = { kind: "share", slug: "middle-housing-share", title, note, rows,
-    csv: { rows, columns: [
-      { label: "measure", value: (r) => r.label }, { label: "middle_housing", value: (r) => r.part },
-      { label: "total", value: (r) => r.whole }, { label: "share", value: (r) => r.share.toFixed(4) }] } };
-  const body = rows.map((r) => `<div class="share__row">
-      <div class="share__label">${esc(r.label)}</div>
-      <div class="share__track"><span class="share__part" style="width:${(100 * r.share).toFixed(1)}%"></span></div>
-      <div class="share__value"><b>${pct(r.share)}%</b> <small>${fmt(r.part)} of ${plural(r.whole, ...r.unit)}</small></div>
-    </div>`).join("");
+  const byP = COUNT === "projects", per = byP ? 1 : 10, m = byP ? byProjects : sumUnits, N = countNoun();
+  const scale = byP ? "Each square is one project" : `Each square is ${per} homes`;
+  const groups = [
+    { label: "Middle housing", map: "type=middle", items: mid },
+    { label: "Other housing", map: `type=${[...OTHER_TYPES, UNKNOWN_TYPE].map(stageSlug).join(",")}`, items: counted.filter((p) => !p.middleHousing) },
+  ].map((g) => {
+    const stages = STAGES.map((s, si) => ({ si, items: g.items.filter((p) => p.status === s.name) })).filter((b) => b.items.length);
+    const squares = apportion(stages.map((b) => m(b.items)), per);
+    return { ...g, n: m(g.items), share: m(g.items) / Math.max(1, m(counted)), blocks: stages.map((b, i) => ({ ...b, squares: squares[i] })) };
+  });
+  const note = `Counts the ${plural(counted.length, "project", "projects")} with a unit count, at every stage.${byP ? "" : " Squares are rounded to the nearest 10 homes, so a stage with fewer than 5 homes in a group may have none."} Middle housing follows Washington’s definition: duplexes through sixplexes, townhouses, stacked flats, courtyard apartments and cottage housing.`;
+  const csvRows = groups.flatMap((g) => g.blocks.map((b) => ({ g, b })));
+  CHARTS.middle = { kind: "waffle", slug: "middle-housing-share", title, note, groups, per, scale, measure: m, unit: N,
+    rows: groups, shareOf: (row) => `${row.label.toLowerCase()}’s ${N}`,
+    dek: byP ? "Squares count projects, not homes." : "",
+    csv: { rows: csvRows, columns: [
+      { label: "group", value: (r) => r.g.label }, { label: "stage", value: (r) => STAGES[r.b.si].name },
+      { label: "homes", value: (r) => sumUnits(r.b.items) }, { label: "projects", value: (r) => r.b.items.length },
+      { label: byP ? "squares_one_project_each" : `squares_${per}_homes_each`, value: (r) => r.b.squares }] } };
+  let k = 0;
+  const panels = groups.map((g, gi) => {
+    const cells = g.blocks.flatMap((b) => Array.from({ length: b.squares }, (_v, j) =>
+      `<span class="waffle__cell" data-row="${gi}" data-s="${b.si}"${j ? "" : ` data-k="${k++}"`} style="background:${STAGES[b.si].color}"></span>`)).join("");
+    return `<div class="waffle__panel">
+        <p class="waffle__head"><b>${esc(g.label)}</b> ${countWord(g.n)} · ${pct(g.share)}%</p>
+        <div class="waffle__grid" style="--cols:${WAFFLE_COLS}">${cells}</div>
+      </div>`;
+  }).join("");
   return `<figcaption class="chart__title">${esc(title)}</figcaption>
-    <ul class="legend legend--small">
-      <li><i style="background:var(--chart)"></i>Middle housing</li>
-      <li><i style="background:var(--other)"></i>Other housing</li>
-    </ul>
-    <div class="share">${body}</div>
+    <div class="waffle"${navAttrs("middle", title)}>
+      <div class="waffle__panels" aria-hidden="true">${panels}</div>
+    </div>
+    <p class="waffle__scale" aria-hidden="true"><i></i>${esc(scale)}</p>
+    ${srTable(`${title} (${byP ? "projects" : "homes"} by stage)`, ["Group and stage", "Homes", "Projects"],
+      groups.flatMap((g) => [[`${g.label}, all stages`, fmt(sumUnits(g.items)), fmt(g.items.length)],
+        ...g.blocks.map((b) => [`${g.label}, ${STAGES[b.si].name.toLowerCase()}`, fmt(sumUnits(b.items)), fmt(b.items.length)])]))}
     <p class="source">Note: ${esc(note)} ${esc(sourceLine())}</p>`;
 }
 
-function shareSvg(spec) {
-  const labelW = 260, valueW = 300, barW = SVG_W - 2 * PAD - labelW - valueW;
+function waffleSvg(spec) {
+  const cell = 22, gap = 3, step = cell + gap, panelW = WAFFLE_COLS * step - gap, between = 60;
   return frame(spec, (parts, y) => {
-    y = legendRow(parts, y, [{ label: "Middle housing", color: CHART, square: true }, { label: "Other housing", color: OTHER, square: true }]) + 12;
-    spec.rows.forEach((r) => {
-      parts.push(t(PAD, y + 24, r.label, { size: 18 }));
-      const x = PAD + labelW, w = barW * r.share;
-      parts.push(`<rect x="${x}" y="${y + 4}" width="${barW}" height="28" fill="${OTHER}"/>`);
-      parts.push(`<rect x="${x}" y="${y + 4}" width="${w.toFixed(1)}" height="28" fill="${CHART}"/>`);
-      parts.push(t(x + barW + 14, y + 25, `${Math.round(100 * r.share)}%`, { size: 20, weight: 700 }));
-      parts.push(t(x + barW + 70, y + 25, `${fmt(r.part)} of ${plural(r.whole, ...r.unit)}`, { size: 15, fill: MUTED }));
-      y += 46;
+    const present = STAGES.filter((s) => spec.groups.some((g) => g.blocks.some((b) => STAGES[b.si].name === s.name && b.squares)));
+    y = legendRow(parts, y, [...present.map((s) => ({ label: s.name, color: s.color, square: true }))]);
+    parts.push(t(PAD, y + 4, spec.scale, { size: 17, fill: INK2 }));
+    y += 40;
+    let bottom = y;
+    spec.groups.forEach((g, gi) => {
+      const x = PAD + gi * (panelW + between);
+      parts.push(t(x, y, g.label, { size: 20, weight: 700 }));
+      parts.push(t(x + textWidth(g.label, 20, 700) + 12, y, `${countWord(g.n, spec.unit)} · ${pct(g.share)}%`, { size: 17, fill: INK2 }));
+      let i = 0;
+      g.blocks.forEach((b) => {
+        for (let j = 0; j < b.squares; j++, i++) {
+          const cx = x + (i % WAFFLE_COLS) * step, cy = y + 16 + Math.floor(i / WAFFLE_COLS) * step;
+          parts.push(`<rect x="${cx}" y="${cy}" width="${cell}" height="${cell}" fill="${STAGES[b.si].color}"/>`);
+        }
+      });
+      bottom = Math.max(bottom, y + 16 + Math.ceil(i / WAFFLE_COLS) * step);
     });
-    return y;
+    return bottom;
   });
 }
 
@@ -575,9 +833,11 @@ function draw() {
 
   const layerCharts = designationCharts();
 
-  document.getElementById("chart-middle").innerHTML = middleShare();
+  document.getElementById("chart-flow").innerHTML = flowChart();
+  document.getElementById("chart-middle").innerHTML = waffleChart();
   document.getElementById("chart-density").innerHTML = densityStrip();
-  ["stage", "top", "size", "type", "middle", "density", "district", "hood", "zone", "transit", ...layerCharts, "quarter"].forEach(chartTools);
+  document.getElementById("chart-scatter").innerHTML = scatterChart();
+  ["flow", "stage", "top", "size", "type", "middle", "density", "district", "hood", "zone", "transit", "scatter", ...layerCharts, "quarter"].forEach(chartTools);
   Card.refresh();
 }
 
@@ -999,7 +1259,8 @@ function sizeSvg(spec) {
   });
 }
 
-const SVG_FOR = { target: targetSvg, stacked: stackedSvg, quarter: quarterSvg, size: sizeSvg, strip: stripSvg, share: shareSvg, line: lineSvg };
+const SVG_FOR = { target: targetSvg, stacked: stackedSvg, quarter: quarterSvg, size: sizeSvg, strip: stripSvg, line: lineSvg,
+  flow: flowSvg, scatter: scatterSvg, waffle: waffleSvg };
 
 // The site's typefaces, embedded so a drawn image uses them. Read once from
 // the site's own copy (vendor/fonts-*/fonts.css, latin files only); if that
@@ -1254,6 +1515,13 @@ function downloadCsv() {
 // The card can be hovered and stays put while the pointer is on it (WCAG 1.4.13).
 
 const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+// What can be pointed at, and what a tap pins (density dots are links already).
+const PIN = ".bars__seg, .flow__seg, .scatter__dot, .waffle__cell";
+const HOT = `${PIN}, .strip__dot`;
+const NAV = "[data-chart][tabindex]";
+// A waffle square stands for its whole block: same group, same stage.
+const blockOf = (cell) => [...cell.closest("[data-chart]").querySelectorAll(`.waffle__cell[data-row="${cell.dataset.row}"][data-s="${cell.dataset.s}"]`)];
+const sameSpot = (a, b) => a === b || (!!a && !!b && a.classList.contains("waffle__cell") && blockOf(a).includes(b));
 const sheetMode = () => matchMedia("(max-width: 600px), (pointer: coarse)").matches;
 
 const Card = {
@@ -1275,18 +1543,18 @@ const Card = {
     const help = document.createElement("p");
     help.id = "bars-help";
     help.className = "visually-hidden";
-    help.textContent = "Use the arrow keys to step through the bars. Enter opens the selected projects; Escape closes the details.";
+    help.textContent = "Use the arrow keys to step through the chart. Enter opens the selected projects; Escape closes the details.";
     document.body.appendChild(help);
 
     document.addEventListener("pointerover", (e) => {
-      const t = e.target.closest(".bars__seg, .strip__dot");
+      const t = e.target.closest(HOT);
       if (!t || e.pointerType !== "mouse" || this.pinned) return;
       clearTimeout(this.timer);
-      this.show(t, { x: e.clientX });
+      if (!sameSpot(t, this.anchor) || this.el.hidden) this.show(t, { x: e.clientX });
     });
     document.addEventListener("pointerout", (e) => {
-      if (e.pointerType !== "mouse" || this.pinned || !e.target.closest(".bars__seg, .strip__dot")) return;
-      if (e.relatedTarget && this.el.contains(e.relatedTarget)) return;
+      if (e.pointerType !== "mouse" || this.pinned || !e.target.closest(HOT)) return;
+      if (e.relatedTarget && (this.el.contains(e.relatedTarget) || sameSpot(e.relatedTarget.closest?.(HOT), this.anchor))) return;
       this.later();
     });
     this.el.addEventListener("pointerenter", () => clearTimeout(this.timer));
@@ -1294,8 +1562,9 @@ const Card = {
 
     document.addEventListener("click", (e) => {
       if (e.target.closest(".chartcard__close")) { this.hide(true); return; }
-      const seg = e.target.closest(".bars__seg");
-      if (seg) { this.show(seg, { x: e.clientX, pin: true }); return; }
+      const seg = e.target.closest(PIN);
+      // A tap pins the card; a second tap on the same thing closes it.
+      if (seg) { if (this.pinned && sameSpot(seg, this.anchor)) this.hide(true); else this.show(seg, { x: e.clientX, pin: true }); return; }
       if (this.pinned && !this.el.contains(e.target)) this.hide();
       const ctl = e.target.closest("[data-ctl]");
       if (ctl) setView(ctl.dataset.ctl, ctl.dataset.value);
@@ -1315,16 +1584,16 @@ const Card = {
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && !this.el.hidden) {
-        const back = this.anchor && this.anchor.closest(".bars[data-chart]");
+        const back = this.anchor && this.anchor.closest(NAV);
         this.hide(true);
         if (back && this.el.contains(document.activeElement)) back.focus();
         return;
       }
-      const bars = e.target.closest && e.target.matches(".bars[data-chart]") ? e.target : null;
-      if (bars) this.step(bars, e);
+      const box = e.target.matches && e.target.matches(NAV) ? e.target : null;
+      if (box) this.step(box, e);
     });
     document.addEventListener("focusout", (e) => {
-      if (!e.target.matches || !e.target.matches(".bars[data-chart]")) return;
+      if (!e.target.matches || !e.target.matches(NAV)) return;
       if (e.relatedTarget && this.el.contains(e.relatedTarget)) return;
       this.hide();
     });
@@ -1337,10 +1606,13 @@ const Card = {
     this.timer = setTimeout(() => this.hide(), 250);
   },
 
-  // Arrow keys within one chart: up and down between bars, left and right along one.
-  step(bars, e) {
+  // Arrow keys within one chart: up and down between bars, left and right
+  // along one. Other charts step through their stops (data-k) in order.
+  step(box, e) {
     const keys = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End", "Enter"];
     if (!keys.includes(e.key)) return;
+    if (!box.querySelector(".bars__seg")) return this.stepStops(box, e);
+    const bars = box;
     const segs = [...bars.querySelectorAll(".bars__seg")];
     if (!segs.length) return;
     const cur = segs.includes(this.anchor) ? this.anchor : null;
@@ -1365,14 +1637,40 @@ const Card = {
     this.show(next, { kb: true });
   },
 
+  stepStops(box, e) {
+    const stops = [...box.querySelectorAll("[data-k]")].sort((a, b) => a.dataset.k - b.dataset.k);
+    if (!stops.length) return;
+    // With no card open, start from the first stop, not where the mouse last was.
+    const cur = this.el.hidden ? null : stops.find((s) => sameSpot(s, this.anchor)) || null;
+    if (e.key === "Enter") {
+      if (cur && this.href) { e.preventDefault(); location.href = this.href; }
+      return;
+    }
+    e.preventDefault();
+    const i = cur ? stops.indexOf(cur) : -1;
+    const next = !cur || e.key === "Home" ? stops[0] : e.key === "End" ? stops[stops.length - 1]
+      : stops[Math.max(0, Math.min(stops.length - 1, i + (e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1)))];
+    this.show(next, { kb: true });
+  },
+
+  // The box the card describes: a waffle square's whole block.
+  rect(a) {
+    if (!a.classList.contains("waffle__cell")) return a.getBoundingClientRect();
+    const rs = blockOf(a).map((c) => c.getBoundingClientRect());
+    const l = Math.min(...rs.map((r) => r.left)), tp = Math.min(...rs.map((r) => r.top));
+    const rt = Math.max(...rs.map((r) => r.right)), b = Math.max(...rs.map((r) => r.bottom));
+    return { left: l, top: tp, right: rt, bottom: b, width: rt - l, height: b - tp };
+  },
+
   show(target, { x = null, pin = false, kb = false } = {}) {
-    const html = target.classList.contains("strip__dot") ? this.dotHtml(target) : this.segHtml(target);
+    const html = target.matches(".strip__dot, .scatter__dot") ? this.dotHtml(target) : this.segHtml(target);
     if (!html) return;
-    document.querySelectorAll(".bars__seg.is-on").forEach((s) => s.classList.remove("is-on"));
-    if (target.classList.contains("bars__seg")) target.classList.add("is-on");
+    this.clearOn();
+    (target.classList.contains("waffle__cell") ? blockOf(target) : [target]).forEach((el) => el.classList.add("is-on"));
+    target.closest("[data-chart]")?.classList.add("has-on");
     this.anchor = target;
     this.pinned = pin;
-    const r = target.getBoundingClientRect();
+    const r = this.rect(target);
     this.offsetX = x === null ? null : x - r.left;
     this.el.innerHTML = (pin ? `<button type="button" class="chartcard__close" aria-label="Close">×</button>` : "") + html;
     this.el.classList.toggle("is-pinned", pin);
@@ -1386,8 +1684,13 @@ const Card = {
     clearTimeout(this.timer);
     if (this.el) this.el.hidden = true;
     this.pinned = false;
-    document.querySelectorAll(".bars__seg.is-on").forEach((s) => s.classList.remove("is-on"));
+    this.clearOn();
     if (clear) this.anchor = null;
+  },
+
+  clearOn() {
+    document.querySelectorAll(".chart .is-on").forEach((s) => s.classList.remove("is-on"));
+    document.querySelectorAll(".chart .has-on").forEach((s) => s.classList.remove("has-on"));
   },
 
   // Above what it describes (below if there's no room), never on top of it;
@@ -1398,7 +1701,7 @@ const Card = {
     const sheet = this.pinned && sheetMode();
     el.classList.toggle("is-sheet", sheet);
     if (sheet) { el.style.left = ""; el.style.top = ""; return; }
-    const r = a.getBoundingClientRect();
+    const r = this.rect(a);
     const w = el.offsetWidth, h = el.offsetHeight;
     const cx = this.offsetX === null ? r.left + r.width / 2 : r.left + Math.min(Math.max(this.offsetX, 0), r.width);
     const left = Math.max(8, Math.min(cx - w / 2, innerWidth - w - 8));
@@ -1409,9 +1712,9 @@ const Card = {
   },
 
   segHtml(seg) {
-    const bars = seg.closest(".bars[data-chart]");
+    const bars = seg.closest("[data-chart]");
     const spec = bars && CHARTS[bars.dataset.chart];
-    const row = spec && spec.rows[+seg.dataset.row];
+    const row = spec && spec.rows && spec.rows[+seg.dataset.row];
     const stage = STAGES[+seg.dataset.s];
     if (!row || !stage) return "";
     const m = spec.measure || sumUnits;
@@ -1421,7 +1724,7 @@ const Card = {
     const big = items.filter((p) => p.units > 0).sort((a, b) => b.units - a.units || a.name.localeCompare(b.name));
     const single = items.length === 1 ? items[0] : null;
     const count = `<b>${plural(homes, "home", "homes")}</b> in ${plural(items.length, "project", "projects")}${unknown ? ` (${fmt(unknown)} without a unit count)` : ""}`;
-    const shareLine = row.items.length > items.length ? ` · ${share}% of the ${spec.unit} in this bar` : "";
+    const shareLine = row.items.length > items.length ? ` · ${share}% of ${spec.shareOf ? spec.shareOf(row) : `the ${spec.unit} in this bar`}` : "";
     const largest = !single && big.length
       ? `<p class="chartcard__top">Largest: ${big.slice(0, 3).map((p) => `<a href="p/${encodeURIComponent(p.id)}/">${esc(p.name)}</a> (${fmt(p.units)})`).join(", ")}${big.length > 3 ? "…" : ""}</p>` : "";
     this.href = single ? `p/${encodeURIComponent(single.id)}/`
@@ -1429,11 +1732,12 @@ const Card = {
     const more = single ? `<a class="chartcard__more" href="${esc(this.href)}">${esc(single.name)}: project page →</a>`
       : this.href ? `<a class="chartcard__more" href="${esc(this.href)}">See these on the map →</a>` : "";
     // A bar that is all one stage (the stage chart) doesn't need it named twice.
+    // The flow chart's one bar has no name: the stage is the heading.
     const whole = items.length === row.items.length;
-    const head = single && row.items.length === 1 ? "" : whole
-      ? `<p class="chartcard__head chartcard__stage"><i style="background:${stage.color}"></i>${esc(row.label)}</p>`
+    const head = single && row.items.length === 1 ? "" : whole || !row.label
+      ? `<p class="chartcard__head chartcard__stage"><i style="background:${stage.color}"></i>${esc(row.label || stage.name)}</p>`
       : `<p class="chartcard__head">${esc(row.label)}</p>`;
-    return `${head}${whole && head ? "" : `<p class="chartcard__stage"><i style="background:${stage.color}"></i>${esc(stage.name)}</p>`}
+    return `${head}${(whole || !row.label) && head ? "" : `<p class="chartcard__stage"><i style="background:${stage.color}"></i>${esc(stage.name)}</p>`}
       <p class="chartcard__n">${count}${shareLine}</p>${largest}${more}`;
   },
 
@@ -1441,15 +1745,20 @@ const Card = {
     const p = projects.find((x) => x.id === dot.dataset.id);
     if (!p) return "";
     this.href = `p/${encodeURIComponent(p.id)}/`;
-    const hpa = p.homesPerAcre >= 20 ? Math.round(p.homesPerAcre) : Math.round(p.homesPerAcre * 10) / 10;
+    const hpa = hpaRound(p.homesPerAcre);
+    // Scatter dots aren't links themselves, so their card carries one.
+    const scatter = dot.classList.contains("scatter__dot");
+    const transit = scatter && Number.isFinite(p.transitMiles)
+      ? `<p class="chartcard__top">${esc(milesText(p.transitMiles).replace(/^u/, "U"))} to a frequent bus stop${p.transitStop ? ` (${esc(p.transitStop)})` : ""}</p>` : "";
     return `<p class="chartcard__head">${esc(p.name)}</p>
       <p class="chartcard__stage"><i style="background:${colorOf(p.status)}"></i>${esc(p.status)}</p>
-      <p class="chartcard__n"><b>${fmt(hpa)} homes per acre</b> · ${plural(p.units, "home", "homes")} on ${fmt(p.acres)} acres</p>`;
+      <p class="chartcard__n"><b>${fmt(hpa)} homes per acre</b> · ${plural(p.units, "home", "homes")} on ${fmt(p.acres)} acres</p>${transit}
+      ${scatter ? `<a class="chartcard__more" href="${esc(this.href)}">Project page →</a>` : ""}`;
   },
 
   applyHighlight() {
     const on = this.preview !== null ? this.preview : this.highlight;
-    document.querySelectorAll(".bars__seg[data-s], .strip__dot[data-s]").forEach((el) =>
+    document.querySelectorAll(".chart [data-s]").forEach((el) =>
       el.classList.toggle("is-dim", on !== null && +el.dataset.s !== on));
     document.querySelectorAll(".legend__btn").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.s === this.highlight)));
   },

@@ -49,7 +49,7 @@ with sync_playwright() as pw:
     pg.add_style_tag(content="html { scroll-behavior: auto !important; }")
     # Every chart the page drew, counted from the page itself, so adding a
     # chart doesn't turn this test red (#79). These ones must always be there.
-    ALWAYS = ["stage", "top", "size", "type", "middle", "density", "district", "hood", "zone", "transit", "desig", "tracts", "quarter"]
+    ALWAYS = ["flow", "stage", "top", "size", "type", "middle", "density", "district", "hood", "zone", "transit", "scatter", "desig", "tracts", "quarter"]
     drawn = pg.eval_on_selector_all("figure.chart:not([hidden])", "els => els.filter(e => e.children.length).map(e => e.id.slice(6))")
     IDS = pg.eval_on_selector_all("figure.chart:not([hidden])", "els => els.filter(e => e.querySelector('.chart__tools')).map(e => e.id.slice(6))")
     check(set(ALWAYS) <= set(drawn), f"charts missing from the page: {sorted(set(ALWAYS) - set(drawn))}")
@@ -60,7 +60,9 @@ with sync_playwright() as pw:
 
     counted = [p for p in P if units(p)]
     expect_rows = {"type": None, "district": len({p["councilDistrict"] for p in P if p.get("councilDistrict") is not None}),
-                   "hood": 12, "size": 5, "quarter": None, "stage": None, "top": 10, "middle": 2, "zone": None, "transit": 4,
+                   "hood": 12, "size": 5, "quarter": None, "stage": None, "top": 10, "middle": None, "zone": None, "transit": 4,
+                   "flow": len({p["status"] for p in P if p["status"] != "Stalled"}),
+                   "scatter": sum(1 for p in P if (p.get("homesPerAcre") or 0) > 0 and p.get("transitMiles") is not None),
                    "density": sum(1 for p in P if (p.get("homesPerAcre") or 0) > 0),
                    "desig": 6, "tracts": None}   # desig: 3 areas + MFTE header + its 2 areas
     for n, cid in enumerate(IDS):
@@ -124,8 +126,13 @@ with sync_playwright() as pw:
             check(sum(int(r["homes"]) for r in rows) == sum(units(p) for p in P if p.get("transitMiles") is not None), "transit bands cover every home")
         if cid == "middle":
             mid = [p for p in counted if p.get("middleHousing")]
-            check(int(rows[0]["middle_housing"]) == len(mid) and int(rows[0]["total"]) == len(counted), "middle share of projects")
-            check(int(rows[1]["middle_housing"]) == sum(units(p) for p in mid), "middle share of homes")
+            check(sum(int(r["homes"]) for r in rows if r["group"] == "Middle housing") == sum(units(p) for p in mid), "middle housing's homes, by stage")
+            check(sum(int(r["projects"]) for r in rows) == len(counted), "every counted project in one block")
+            check(sum(int(r["squares_10_homes_each"]) for r in rows) == pg.locator("#chart-middle .waffle__cell").count(), "squares match the page")
+        if cid == "flow":
+            check(sum(int(r["homes"]) for r in rows) == sum(units(p) for p in P if p["status"] != "Stalled"), "the flow covers every home not stalled")
+        if cid == "scatter":
+            check(pg.locator("#chart-scatter .scatter__dot").count() == len(rows), "one dot per row")
         if cid == "density":
             check(pg.locator("#chart-density .strip__dot").count() == len(rows), "one dot per project")
         if cid == "type":

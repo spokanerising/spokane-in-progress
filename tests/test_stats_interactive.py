@@ -1,6 +1,8 @@
-"""Interactive Stats (issue #98, phases 0-1): hover and tap cards on the bars,
-the arrow keys, the Homes | Projects switch (?count=projects), the stage
-highlighter in the key, and sorting / show-all on the ranked charts."""
+"""Interactive Stats (issue #98): hover and tap cards on the bars, the arrow
+keys, the Homes | Projects switch (?count=projects), the stage highlighter in
+the key, and sorting / show-all on the ranked charts (phases 0-1); the
+pipeline flow, density against transit and the middle-housing waffle (phase 2),
+at 375, 768 and 1280 wide, light and dark."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import make_site, wire, SITE, SHOTS
@@ -172,6 +174,164 @@ with sync_playwright() as pw:
     pg.locator("[data-count='homes']").click()
     check("count=" not in pg.url, "Homes clears it from the address")
     check(not errors, f"no page errors: {errors}")
+
+    # ==== Phase 2: three new charts ==========================================
+    pg.goto(f"{SITE}/stats.html"); pg.wait_for_selector("#chart-quarter .chart__tools")
+    pg.add_style_tag(content=NO_SMOOTH)
+    FLOW = ["Pre-Application", "Applied", "Approved", "Under Construction", "Complete"]
+    stage_i = {s["name"]: i for i, s in enumerate(data["stages"])}
+    in_flow = [p for p in P if p["status"] in FLOW]
+    homes_at = {st: sum(units(p) for p in in_flow if p["status"] == st) for st in FLOW}
+    projects_at = {st: sum(1 for p in in_flow if p["status"] == st) for st in FLOW}
+
+    # ---- B. Pipeline flow: above the stage bars, pieces as wide as homes.
+    check(pg.evaluate("document.getElementById('chart-flow').compareDocumentPosition(document.getElementById('chart-stage')) & 4"),
+          "the flow opens Where things stand, above the stage bars")
+    grow = pg.eval_on_selector_all("#chart-flow .flow__seg", "els => els.map(e => [+e.dataset.s, +e.style.flexGrow])")
+    check(grow == [[stage_i[st], homes_at[st]] for st in FLOW if homes_at[st]], f"one piece per stage, in order, sized by homes: {grow}")
+    shares = [int(t.rstrip("%")) for t in pg.locator("#chart-flow .flow__group b").all_inner_texts()]
+    check(len(shares) == 3 and 99 <= sum(shares) <= 101, f"three brackets that add up: {shares}")
+    built = homes_at["Under Construction"] + homes_at["Complete"]
+    ratio = round((sum(homes_at.values()) - built) / built, 1)
+    flow_title = pg.locator("#chart-flow .chart__title").inner_text()
+    check(f"{ratio:g} more" in flow_title, f"the title gives the paper-to-built ratio ({ratio:g}): {flow_title}")
+    check(pg.locator("#chart-flow .visually-hidden table tbody tr").count() == len(grow), "a screen-reader row per stage")
+    seg = pg.locator("#chart-flow .flow__seg").nth(1)
+    seg.scroll_into_view_if_needed(); seg.hover(); pg.wait_for_selector(".chartcard:not([hidden])")
+    st = FLOW[1]
+    check(pg.locator(".chartcard__head").inner_text().strip() == st, "the card is headed by the stage")
+    check(f"{homes_at[st]:,} home" in pg.locator(".chartcard__n").inner_text(), f"{st}: {homes_at[st]:,} homes")
+    check("of the homes shown" in pg.locator(".chartcard__n").inner_text(), "and its share of the bar")
+    check(pg.locator(".chartcard__more").get_attribute("href") == "./?stage=applied", "See these on the map: that stage")
+    check(not overlaps(card_box(pg), seg.bounding_box()), "the card doesn't cover the piece")
+    check(pg.locator("#chart-flow .flow__seg.is-on").count() == 1 and pg.locator("#chart-flow.has-on, #chart-flow .has-on").count() == 1, "the piece is picked out")
+    pg.mouse.move(5, 5); pg.wait_for_timeout(400)
+
+    # ---- C. Density against transit.
+    dense = [p for p in pg.evaluate("fetch('projects.json').then(r => r.json()).then(d => d.projects)")
+             if (p.get("homesPerAcre") or 0) > 0 and p.get("transitMiles") is not None]
+    check(pg.locator("#chart-scatter .scatter__dot").count() == len(dense), f"one dot per project with both ({len(dense)})")
+    check(f"{len(dense)} projects of" in pg.locator("#chart-scatter .source").inner_text(), "the note gives the coverage")
+    xmax = max(1, -(-max(p["transitMiles"] for p in dense) * 2 // 1) / 2)
+    far = max(dense, key=lambda p: p["transitMiles"])
+    left = float(pg.locator(f"#chart-scatter .scatter__dot[data-id='{far['id']}']").evaluate("e => e.style.left").rstrip("%"))
+    check(abs(left - 100 * far["transitMiles"] / xmax) < 0.05, f"dots sit at their distance ({left})")
+    half = pg.locator("#chart-scatter .scatter__ref").nth(1)
+    check(half.inner_text().strip() == "½ mi" and abs(float(half.evaluate("e => e.style.left").rstrip("%")) - 50 / xmax) < 0.05, "the ½-mile line is marked")
+    sizes = pg.eval_on_selector_all("#chart-scatter .scatter__dot", "els => els.map(e => parseFloat(e.style.width))")
+    check(sizes == sorted(sizes, reverse=True), "big dots are drawn first, so small ones stay on top")
+    check(pg.locator("#chart-scatter .visually-hidden table tbody tr").count() == len(dense), "a screen-reader row per dot")
+    dot = pg.locator(f"#chart-scatter .scatter__dot[data-id='{far['id']}']")
+    dot.scroll_into_view_if_needed(); dot.hover(); pg.wait_for_selector(".chartcard:not([hidden])")
+    text = pg.locator(".chartcard").inner_text()
+    check(far["name"] in text and "homes per acre" in text and "frequent bus stop" in text, f"the dot's card: {text!r}")
+    check(pg.locator(".chartcard__more").get_attribute("href") == f"p/{far['id']}/", "it links to the project page")
+    pg.mouse.move(5, 5); pg.wait_for_timeout(400)
+    sc = pg.locator("#chart-scatter .scatter")
+    check(sc.get_attribute("tabindex") == "0" and sc.get_attribute("role") == "group", "the scatter is one tab stop")
+    sc.focus(); pg.keyboard.press("ArrowRight"); pg.wait_for_selector(".chartcard:not([hidden])")
+    nearest = min(dense, key=lambda p: (p["transitMiles"], p["homesPerAcre"]))
+    check(nearest["name"] in pg.locator(".chartcard").inner_text(), "the arrows start at the dot nearest transit")
+    pg.keyboard.press("ArrowRight")
+    check(nearest["name"] not in pg.locator(".chartcard").inner_text(), "and step outward")
+    pg.keyboard.press("Home")
+    check(nearest["name"] in pg.locator(".chartcard").inner_text(), "Home goes back to the first")
+    pg.keyboard.press("Enter"); pg.wait_for_url(f"**/p/{nearest['id']}/")
+    check(True, "Enter opens the project page")
+    pg.goto(f"{SITE}/stats.html"); pg.wait_for_selector("#chart-quarter .chart__tools")
+    pg.add_style_tag(content=NO_SMOOTH)
+
+    # ---- D. The waffle: a square per 10 homes, middle housing beside the rest.
+    counted = [p for p in P if units(p)]
+    mid_h = sum(units(p) for p in counted if p.get("middleHousing"))
+    oth_h = sum(units(p) for p in counted if not p.get("middleHousing"))
+    panels = pg.locator("#chart-middle .waffle__panel")
+    check(panels.count() == 2, "two panels")
+    check(panels.nth(0).locator(".waffle__cell").count() == round(mid_h / 10), f"middle housing: {round(mid_h / 10)} squares")
+    check(panels.nth(1).locator(".waffle__cell").count() == round(oth_h / 10), f"other housing: {round(oth_h / 10)} squares")
+    stages_in = pg.eval_on_selector_all("#chart-middle .waffle__panel:first-child .waffle__cell", "els => els.map(e => +e.dataset.s)")
+    check(stages_in == sorted(stages_in), "squares run from proposed to built")
+    check(pg.locator("#chart-middle .waffle__scale").inner_text().strip() == "Each square is 10 homes", "the scale is spelled out")
+    check(pg.locator("#chart-middle .share").count() == 0, "the old share bars are gone")
+    cell = panels.nth(1).locator(".waffle__cell").nth(30)
+    cell.scroll_into_view_if_needed(); cell.hover(); pg.wait_for_selector(".chartcard:not([hidden])")
+    s_cell = data["stages"][int(cell.get_attribute("data-s"))]["name"]
+    block = panels.nth(1).locator(f".waffle__cell[data-s='{cell.get_attribute('data-s')}']")
+    check(pg.locator("#chart-middle .waffle__cell.is-on").count() == block.count(), "the whole block lights up")
+    text = pg.locator(".chartcard").inner_text()
+    want = sum(units(p) for p in counted if not p.get("middleHousing") and p["status"] == s_cell)
+    check("Other housing" in text and s_cell in text and f"{want:,} home" in text and "other housing’s homes" in text, f"the block's card: {text!r}")
+    check("type=apartments" in pg.locator(".chartcard__more").get_attribute("href"), "its map link filters to other housing")
+    boxes = [block.nth(i).bounding_box() for i in range(block.count())]
+    check(not any(overlaps(card_box(pg), bx) for bx in boxes), "the card covers none of the block")
+    pg.mouse.move(5, 5); pg.wait_for_timeout(400)
+    wf = pg.locator("#chart-middle .waffle")
+    wf.focus(); pg.keyboard.press("ArrowRight"); pg.wait_for_selector(".chartcard:not([hidden])")
+    first_head = pg.locator(".chartcard").inner_text()
+    check("Middle housing" in first_head, "the keyboard starts with middle housing's first block")
+    pg.keyboard.press("End")
+    check("Other housing" in pg.locator(".chartcard").inner_text(), "End goes to the last block")
+    pg.keyboard.press("Escape")
+    check(pg.locator(".chartcard").is_hidden() and pg.evaluate("document.activeElement.matches('#chart-middle .waffle')"), "Escape closes, focus stays")
+    check(pg.locator("#chart-middle .visually-hidden table tbody tr").count() >= 4, "the waffle's numbers in a table")
+
+    # ---- The key's highlighter reaches the new charts.
+    btn = pg.locator(".legend__btn[data-s='3']")
+    btn.click()
+    for sel in ("#chart-flow .flow__seg", "#chart-scatter .scatter__dot", "#chart-middle .waffle__cell"):
+        lit = pg.eval_on_selector_all(f"{sel}:not(.is-dim)", "els => [...new Set(els.map(e => e.dataset.s))]")
+        check(lit == ["3"], f"{sel}: only under construction stays lit ({lit})")
+    btn.click()
+
+    # ---- Homes | Projects reaches them too.
+    pg.locator("[data-count='projects']").click()
+    grow = pg.eval_on_selector_all("#chart-flow .flow__seg", "els => els.map(e => +e.style.flexGrow)")
+    check(grow == [projects_at[st] for st in FLOW if projects_at[st]], f"the flow counts projects: {grow}")
+    check("every project being built" in pg.locator("#chart-flow .chart__title").inner_text().lower(), "and says so in the title")
+    check("Widths count projects" in pg.evaluate("chartSvg('flow')"), "the flow image says what it counts")
+    check(pg.locator("#chart-middle .waffle__cell").count() == len(counted), "a square per project")
+    check(pg.locator("#chart-middle .waffle__scale").inner_text().strip() == "Each square is one project", "and the scale says so")
+    check("Squares count projects" in pg.evaluate("chartSvg('middle')"), "so does the image")
+    check(pg.locator("#chart-scatter .scatter__dot").count() == len(dense), "the scatter is projects either way")
+    pg.locator("[data-count='homes']").click()
+    check(not errors, f"phase 2: no page errors: {errors}")
+    b.close()
+
+    # ---- Phase 2 at three widths, light and dark: nothing spills.
+    b = pw.chromium.launch()
+    for w, h in ((375, 812), (768, 1024), (1280, 900)):
+        for scheme in ("light", "dark"):
+            ctx = b.new_context(viewport={"width": w, "height": h}, color_scheme=scheme, has_touch=w < 800, is_mobile=w < 500)
+            pg = ctx.new_page(); errors = []
+            pg.on("pageerror", lambda e: errors.append(str(e)))
+            wire(pg, site); pg.goto(f"{SITE}/stats.html")
+            pg.wait_for_selector("#chart-quarter .chart__tools")
+            pg.add_style_tag(content=NO_SMOOTH)
+            tag = f"{w}/{scheme}"
+            check(pg.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"{tag}: no sideways scroll")
+            for cid in ("flow", "scatter", "middle"):
+                spill = pg.evaluate(f"""() => {{ const f = document.getElementById('chart-{cid}').getBoundingClientRect();
+                  return [...document.querySelectorAll('#chart-{cid} .flow__group, #chart-{cid} .flow__seg, #chart-{cid} .scatter__plot, #chart-{cid} .scatter__key span, #chart-{cid} .waffle__panel, #chart-{cid} .scatter__tick')]
+                    .filter(e => {{ const r = e.getBoundingClientRect(); return r.left < f.left - 12 || r.right > f.right + 12 || r.right > innerWidth; }})
+                    .map(e => e.className); }}""")
+                check(not spill, f"{tag}: {cid} stays inside its figure: {spill}")
+                pg.locator(f"#chart-{cid}").screenshot(path=f"{SHOTS}/98p2-{cid}-{w}-{scheme}.png")
+            cells = pg.eval_on_selector_all("#chart-middle .waffle__cell", "els => [...new Set(els.map(e => Math.round(e.getBoundingClientRect().width)))]")
+            check(len(cells) == 1 and cells[0] >= 10, f"{tag}: square squares, big enough to tap ({cells})")
+            if w < 800:
+                cell = pg.locator("#chart-middle .waffle__cell").first
+                cell.scroll_into_view_if_needed(); cell.tap()
+                pg.wait_for_selector(".chartcard.is-pinned:not([hidden])")
+                check("Middle housing" in pg.locator(".chartcard").inner_text(), f"{tag}: a tap pins the block's card")
+                cell.tap()
+                check(pg.locator(".chartcard").is_hidden(), f"{tag}: a second tap closes it")
+                dot = pg.locator("#chart-scatter .scatter__dot").last
+                dot.scroll_into_view_if_needed(); dot.tap()
+                pg.wait_for_selector(".chartcard.is-pinned:not([hidden])")
+                check(pg.locator(".chartcard__more").count() == 1, f"{tag}: a tapped dot's card links to its project")
+                pg.locator("h1").tap()
+            check(not errors, f"{tag}: no page errors: {errors}")
+            ctx.close()
     b.close()
 
     # ---- Phones: tap to pin a sheet above the tab bar; nothing spills sideways.
