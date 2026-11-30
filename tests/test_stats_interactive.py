@@ -132,7 +132,7 @@ with sync_playwright() as pw:
     top.locator("[data-ctl='top'][data-value='25']").click()
     n_big = min(25, len([p for p in P if units(p) > 0]))
     check(top.locator(".bars__row").count() == n_big, "top 25 shows 25 projects")
-    check(top.locator(".chart__title").inner_text().startswith(f"The 25 largest"), "and says so")
+    check(top.locator(".chart__title").inner_text().startswith("The 25 largest"), "and says so")
 
     zone = pg.locator("#chart-zone")
     zone.locator("[data-ctl='zone'][data-value='size']").click()
