@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-11-29T19:55:15.420609+00:00",
+ "builtAt": "2026-11-30T08:02:55.148190+00:00",
  "projects": {
   "B2607616BLDC": [
    "MHIG Sinto Multi-Family: stage moved from Approved to Under Construction by the city's permit records (water meter permit filed since the building permit). Nothing to do unless that's wrong."
@@ -12,6 +12,7 @@
   ]
  },
  "other": [
+  "The city's plat map didn't answer (Invalid or missing input parameters.). Used the copy from 2026-11-29T19:55:10+00:00.",
   "Canyon Bluff Apartments: no parcel_id, and the city's permit map doesn't have B25M0067PDEV. Fill lat/lng in by hand. Skipped.",
   "St. Agnes Family Haven: no parcel_id, and the city's permit map doesn't have B2513640, B2513641. Fill lat/lng in by hand. Skipped.",
   "Monthly: Canyon Bluff Apartments (168 units) has no street address. Not mapped.",
