@@ -64,9 +64,16 @@
 
   <section class="section" aria-labelledby="h-charts">
     <h2 id="h-charts" class="section__hed">The pipeline, by the numbers</h2>
-    <p>Every bar below counts homes in projects this map tracks, colored by how far along each project is. Darker means further along.</p>
+    <p id="charts-intro">Every bar below counts homes in projects this map tracks, colored by how far along each project is. Darker means further along.</p>
     <p class="aside">These counts have limits. Some projects are missing or have no unit count yet, and they won’t match the city’s own reports. <a href="/about#h-limits">What this map can’t tell you</a> · <a href="/about#h-differ">Why these numbers differ from the city’s</a></p>
-    <ul class="legend" id="legend"></ul>
+    <div class="chartkey">
+      <div class="measure countswitch" role="group" aria-label="Count">
+        <button type="button" data-count="homes" aria-pressed="true">Homes</button>
+        <button type="button" data-count="projects" aria-pressed="false">Projects</button>
+      </div>
+      <ul class="legend" id="legend" aria-label="Stages: pick one to highlight it on every chart"></ul>
+      <p class="chartkey__hint">Pick a stage to highlight it. Hover or tap a bar for details.</p>
+    </div>
 
     <h3 class="subhed" id="h-stand">Where things stand</h3>
     <figure class="chart" id="chart-stage"></figure>

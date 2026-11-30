@@ -3281,3 +3281,61 @@ p, li, dd, figcaption { text-wrap: pretty; }
 }
 :root[data-theme="dark"] .maplibregl-ctrl-icon { filter: invert(0.92); }
 @media print { :root[data-theme="dark"] .maplibregl-ctrl-icon { filter: none; } }
+
+/* ---- Stats: interactive charts (issue #98) --------------------------------- */
+.chartkey { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin: 12px 0 0; }
+.chartkey .legend { margin: 0; gap: 2px 8px; }
+.chartkey__hint { flex-basis: 100%; margin: -4px 0 0; font-size: var(--fs-xs); color: var(--muted); }
+.legend__btn {
+  display: flex; align-items: center; gap: 6px;
+  min-height: 26px; padding: 0 7px;
+  background: none; border: 1px solid transparent; border-radius: var(--ctl-radius);
+  font: inherit; color: inherit; cursor: pointer;
+}
+.legend__btn:hover { border-color: var(--rule); color: var(--ink); }
+.legend__btn[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); font-weight: 600; }
+.chartctls { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 14px; }
+.bars[data-chart] { border-radius: 2px; }
+.bars[data-chart]:focus-visible { outline: 2px solid var(--link); outline-offset: 6px; }
+.bars__seg, .strip__dot { transition: opacity 0.15s; }
+.bars__seg { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.bars__seg.is-dim, .strip__dot.is-dim { opacity: 0.25; }
+.bars__seg.is-on.is-dim { opacity: 1; }
+.bars__seg.is-on { position: relative; z-index: 1; box-shadow: 0 0 0 1.5px var(--paper), 0 0 0 3px var(--ink); }
+
+.chartcard {
+  position: fixed; z-index: 60;
+  width: max-content; max-width: min(300px, calc(100vw - 16px));
+  padding: 9px 12px 10px;
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--ink); border-radius: var(--ctl-radius);
+  box-shadow: 0 10px 28px -14px color-mix(in srgb, var(--shadow) 60%, transparent);
+  font-size: var(--fs-sm); line-height: 1.35;
+}
+.chartcard p { margin: 0; }
+.chartcard.is-pinned { padding-right: 36px; }
+.chartcard__head { font-weight: 700; }
+.chartcard__head.chartcard__stage { color: var(--ink); }
+.chartcard__stage { display: flex; align-items: center; gap: 6px; color: var(--ink-2); }
+.chartcard__stage i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.chartcard__n { margin-top: 5px !important; color: var(--ink-2); }
+.chartcard__n b { color: var(--ink); font-weight: 700; }
+.chartcard__top { margin-top: 4px !important; color: var(--ink-2); }
+.chartcard__more { display: inline-block; margin-top: 7px; font-weight: 600; }
+.chartcard__close {
+  position: absolute; top: 3px; right: 3px;
+  width: 30px; height: 30px; padding: 0;
+  background: none; border: none; border-radius: var(--ctl-radius);
+  font-size: var(--fs-h2); line-height: 1; color: var(--ink-2); cursor: pointer;
+}
+.chartcard__close:hover { color: var(--ink); background: var(--paper-2); }
+/* Pinned on a phone: a sheet above the tab bar. */
+.chartcard.is-sheet {
+  left: 8px; right: 8px; top: auto;
+  bottom: calc(var(--tabbar-h, 0px) + 8px + env(safe-area-inset-bottom));
+  width: auto; max-width: none;
+  padding: 12px 44px 14px 14px; font-size: var(--fs-ui);
+}
+.chartcard.is-sheet .chartcard__close { top: 6px; right: 6px; width: 36px; height: 36px; }
+@media print { .chartcard, .chartctls, .countswitch, .chartkey__hint { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { .bars__seg, .strip__dot { transition: none; } }

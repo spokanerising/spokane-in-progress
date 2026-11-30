@@ -20,6 +20,7 @@ To check for flaky tests: **Actions → Tests → Run workflow**, with "How many
 | File | Checks |
 | --- | --- |
 | `test_filters.py` | Every filter, live counts, pills, Near, map view, old links, phones. Uses made-up zoning/transit/density so every filter shows. |
+| `test_stats_interactive.py` | Interactive Stats (#98): hover and tap cards on the bars and density dots (numbers, map links, staying put under the pointer, Escape), the arrow keys, the stage highlighter, sorting and show-all (and the CSV following them), the Homes / Projects switch and `?count=projects`, the phone sheet above the tab bar in light and dark. |
 | `test_housing_target.py` | The monthly report's citywide housing totals, and the Stats page's "Toward the 2046 housing target" section, chart image and CSV (issue #19). |
 | `test_real_data.py` | The real `projects.json`: unique ids, counts add up, outlines, project facts. |
 | `test_map_layers.py` | The Designations filter, project-page designation lines, the two Stats charts and About's layer sources; and the Layers panel: one shaded layer at a time, grouped outline checkboxes, the address bar (`layer=`, `lines=`), the key and credits, the hover card, satellite, saved map images with a layer legend, shared links, no `layers/` folder, phones (360 and 390 px). |

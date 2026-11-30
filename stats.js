@@ -37,6 +37,17 @@ const sumUnits = (list) => list.reduce((s, p) => s + units(p), 0);
 // An unknown stage falls back to the last stage color (Stalled's gray), as on the map.
 const colorOf = (stage) => (STAGES.find((s) => s.name === stage) || {}).color || getComputedStyle(document.documentElement).getPropertyValue("--stage-5").trim();
 const typeOf = (p) => p.buildingType || UNKNOWN_TYPE;
+
+// What the bars count (issue #98): homes, as always, or projects (?count=projects),
+// since a few very large buildings dominate the homes view.
+let COUNT = new URLSearchParams(location.search).get("count") === "projects" ? "projects" : "homes";
+const byProjects = (list) => list.length;
+const byCount = () => (COUNT === "projects" ? byProjects : sumUnits);
+const countNoun = () => COUNT;                       // "homes" / "projects"
+const countWord = (n, m = COUNT) => (m === "projects" ? plural(n, "project", "projects") : plural(n, "home", "homes"));
+// How the ranked charts are ordered and how many rows they show.
+const VIEW = { hood: "homes", hoodAll: false, top: 10, zone: "grouped" };
+const stageSlug = (name) => String(name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const firstFiled = (p) => ((p.permits || []).map((x) => x.opened).filter(Boolean).sort()[0] || "");
 
 function apDate(value) {
@@ -61,39 +72,48 @@ const sourceLine = () =>
 // --------------------------------------------------------------------------
 // Stacked horizontal bars: one row per group, segments by stage, homes.
 
-function stackedBars({ id, slug, title, rows, note, counts = true }) {
+function stackedBars({ id, slug, title, rows, note, counts = true, measure = byCount(), controls = "" }) {
+  const homesOnly = measure === sumUnits;
+  const unit = homesOnly ? "homes" : COUNT;
   if (id) {
     // Each row's group, for the data download ("Middle housing" for a duplex).
     let group = "";
     const tagged = rows.map((r) => { if (r.header) group = r.label; return { ...r, group: r.indent ? group : "" }; });
-    CHARTS[id] = { kind: "stacked", slug, title, rows: tagged, note, counts, csv: stackedCsv(tagged) };
+    CHARTS[id] = { kind: "stacked", slug, title, rows: tagged, note, counts, measure, unit, csv: stackedCsv(tagged),
+      dek: unit === "projects" ? "Bars count projects, not homes." : "" };
   }
-  const max = Math.max(1, ...rows.filter((r) => !r.header).map((r) => sumUnits(r.items)));
+  const max = Math.max(1, ...rows.filter((r) => !r.header).map((r) => measure(r.items)));
   const body = rows
-    .map((r) => {
+    .map((r, ri) => {
       if (r.header) {
         return `<div class="bars__group">${esc(r.label)}<span>${plural(sumUnits(r.items), "home", "homes")} · ${plural(r.items.length, "project", "projects")}</span></div>`;
       }
-      const total = sumUnits(r.items);
-      const segs = STAGES.map((s) => {
-        const n = sumUnits(r.items.filter((p) => p.status === s.name));
+      const total = measure(r.items);
+      const segs = STAGES.map((s, si) => {
+        const n = measure(r.items.filter((p) => p.status === s.name));
         return n
-          ? `<span class="bars__seg" style="width:${(100 * n) / max}%;background:${s.color}" title="${esc(r.label)}: ${fmt(n)} ${esc(s.name.toLowerCase())}"></span>`
+          ? `<span class="bars__seg" data-row="${ri}" data-s="${si}" style="width:${(100 * n) / max}%;background:${s.color}"></span>`
           : "";
       }).join("");
-      const split = STAGES.map((st) => [st.name, sumUnits(r.items.filter((p) => p.status === st.name))]).filter(([, n]) => n)
+      const split = STAGES.map((st) => [st.name, measure(r.items.filter((p) => p.status === st.name))]).filter(([, n]) => n)
         .map(([name, n]) => `${fmt(n)} ${name.toLowerCase()}`).join(", ");
-      const missing = r.items.filter((p) => !(p.units > 0)).length;
+      const missing = unit === "homes" ? r.items.filter((p) => !(p.units > 0)).length : 0;
       const label = r.href ? `<a href="${esc(r.href)}">${esc(r.label)}</a>` : esc(r.label);
-      return `<div class="bars__row${r.indent ? " bars__row--indent" : ""}${counts ? "" : " bars__row--nocount"}">
+      // The side column gives the other count: projects beside homes, homes beside projects.
+      const side = unit === "projects" ? plural(sumUnits(r.items), "home", "homes") : plural(r.items.length, "project", "projects");
+      const one = unit === "projects" ? "project" : "home", many = unit;
+      return `<div class="bars__row${r.indent ? " bars__row--indent" : ""}${counts ? "" : " bars__row--nocount"}" data-key="${esc(r.label)}">
           <div class="bars__label">${label}${r.sub ? `<small>${esc(r.sub)}</small>` : ""}</div>
-          <div class="bars__track">${segs}<span class="bars__value"><b>${fmt(total)}</b><span class="visually-hidden"> ${total === 1 ? "home" : "homes"}${split ? ` (${split})` : ""}</span>${missing ? `<small> +${missing} not reported</small>` : ""}</span></div>
-          ${counts ? `<div class="bars__n">${plural(r.items.length, "project", "projects")}</div>` : ""}
+          <div class="bars__track">${segs}<span class="bars__value"><b>${fmt(total)}</b><span class="visually-hidden"> ${total === 1 ? one : many}${split ? ` (${split})` : ""}</span>${missing ? `<small> +${missing} not reported</small>` : ""}</span></div>
+          ${counts ? `<div class="bars__n">${side}</div>` : ""}
         </div>`;
     })
     .join("");
+  // One tab stop per chart; the arrow keys move between its bars (Card, below).
+  const explore = id ? ` data-chart="${esc(id)}" tabindex="0" aria-describedby="bars-help"` : "";
   return `<figcaption class="chart__title">${esc(title)}</figcaption>
-    <div class="bars">${body}</div>
+    ${controls}
+    <div class="bars"${explore}>${body}</div>
     <p class="source">${note ? `Note: ${esc(note)} ` : ""}${esc(sourceLine())}</p>`;
 }
 
@@ -188,13 +208,13 @@ function sizeTable() {
 }
 
 // "Residential zones hold 49% of the homes; commercial and mixed-use zones, 34%"
-function zoneTitle(groupHomes, total) {
+function zoneTitle(groupHomes, total, noun = "homes") {
   const pct = (n) => Math.round((100 * n) / Math.max(1, total));
   const name = (g) => g.replace(" & ", " and ").replace(/^[A-Z]/, (c) => c).replace(/(?<=.)\b([A-Z])/g, (c) => c.toLowerCase());
   const [a, b] = groupHomes.filter(([, n]) => n > 0);
-  if (!a) return "Homes by zoning";
-  if (pct(a[1]) > 50 || !b) return `${pct(a[1])}% of the homes are in ${name(a[0]).toLowerCase()} zones`;
-  return `${name(a[0])} zones hold ${pct(a[1])}% of the homes; ${name(b[0]).toLowerCase()} zones, ${pct(b[1])}%`;
+  if (!a) return `${noun[0].toUpperCase()}${noun.slice(1)} by zoning`;
+  if (pct(a[1]) > 50 || !b) return `${pct(a[1])}% of the ${noun} are in ${name(a[0]).toLowerCase()} zones`;
+  return `${name(a[0])} zones hold ${pct(a[1])}% of the ${noun}; ${name(b[0]).toLowerCase()} zones, ${pct(b[1])}%`;
 }
 
 // --------------------------------------------------------------------------
@@ -248,7 +268,7 @@ function densityStrip() {
   const rows = Math.max(1, ...dots.map((d) => Math.abs(d.row)));
   const step = 9;
   const height = Math.max(60, (2 * rows + 1) * step + 12);
-  const pts = dots.map((d) => `<a class="strip__dot" href="p/${encodeURIComponent(d.p.id)}/" tabindex="-1" style="left:${(100 * d.pos).toFixed(2)}%;top:calc(50% + ${d.row * step}px);background:${colorOf(d.p.status)}" title="${esc(d.p.name)}: ${fmt(round(d.value))} homes per acre (${fmt(d.p.units)} homes on ${d.p.acres} acres)"></a>`).join("");
+  const pts = dots.map((d) => `<a class="strip__dot" href="p/${encodeURIComponent(d.p.id)}/" tabindex="-1" data-id="${esc(d.p.id)}" data-s="${STAGES.findIndex((st) => st.name === d.p.status)}" style="left:${(100 * d.pos).toFixed(2)}%;top:calc(50% + ${d.row * step}px);background:${colorOf(d.p.status)}"></a>`).join("");
   // The same projects as a list of links: the way in for keyboards and screen
   // readers, and a full-size target for every dot (WCAG 2.5.8).
   const listing = `<details class="explain strip__list"><summary>All ${plural(list.length, "project", "projects")}, by homes per acre</summary>
@@ -441,39 +461,52 @@ function lineSvg(spec) {
 
 // --------------------------------------------------------------------------
 
+// The count switch, sort buttons and "show all" under a chart title.
+function ctlGroup(label, name, value, options) {
+  return `<div class="measure chartctl" role="group" aria-label="${esc(label)}">${options.map(([v, text]) =>
+    `<button type="button" data-ctl="${name}" data-value="${esc(v)}" aria-pressed="${String(String(v) === String(value))}">${esc(text)}</button>`).join("")}</div>`;
+}
+
 function draw() {
   const inStages = (names) => projects.filter((p) => names.includes(p.status));
-  const pipeline = sumUnits(inStages(PIPELINE));
-  const building = sumUnits(inStages(["Under Construction"]));
-  const proposed = sumUnits(inStages(["Pre-Application"]));
-  const middle = sumUnits(inStages(PIPELINE).filter((p) => p.middleHousing));
+  const m = byCount(), N = countNoun();
+  const Nc = N[0].toUpperCase() + N.slice(1);
+  const pipeline = m(inStages(PIPELINE));
+  const building = m(inStages(["Under Construction"]));
+  const proposed = m(inStages(["Pre-Application"]));
+  const middle = m(inStages(PIPELINE).filter((p) => p.middleHousing));
   const missing = projects.filter((p) => !(p.units > 0)).length;
 
-  document.getElementById("dek").innerHTML =
-    `At least <b>${fmt(pipeline)}</b> homes are working their way through Spokane’s permit process, <b>${fmt(building)}</b> of them under construction. Developers have proposed <b>${fmt(proposed)}</b> more. Here is where they are and what kind of housing they are.`;
+  document.getElementById("dek").innerHTML = COUNT === "projects"
+    ? `<b>${fmt(pipeline)}</b> housing projects are working their way through Spokane’s permit process, <b>${fmt(building)}</b> of them under construction. Developers have proposed <b>${fmt(proposed)}</b> more. Here is where they are and what kind of housing they are.`
+    : `At least <b>${fmt(pipeline)}</b> homes are working their way through Spokane’s permit process, <b>${fmt(building)}</b> of them under construction. Developers have proposed <b>${fmt(proposed)}</b> more. Here is where they are and what kind of housing they are.`;
   document.getElementById("asof").textContent = `Data as of ${apDate(builtAt)}. Updated every morning from the city’s permit records.`;
 
   const stat = (n, label) => `<div class="stat"><b>${fmt(n)}</b><span>${label}</span></div>`;
   document.getElementById("stats").innerHTML =
-    stat(pipeline, "homes in the permit pipeline") +
+    stat(pipeline, `${N} in the permit pipeline`) +
     stat(building, "under construction") +
     stat(proposed, "proposed in pre-application") +
     stat(middle, `in the pipeline are middle housing (${pipeline ? Math.round((100 * middle) / pipeline) : 0}%)`) +
-    stat(projects.length, "projects tracked");
+    (COUNT === "projects" ? stat(sumUnits(projects), "homes in these projects") : stat(projects.length, "projects tracked"));
+  const intro = document.getElementById("charts-intro");
+  if (intro) intro.textContent = `Every bar below counts ${COUNT === "projects" ? "housing projects" : "homes in projects"} this map tracks, colored by how far along each project is. Darker means further along.`;
 
   STAGES.forEach((st, i) => document.body.style.setProperty(`--s${i}`, st.color));
 
-  document.getElementById("legend").innerHTML = STAGES.filter((s) => projects.some((p) => p.status === s.name))
-    .map((s) => `<li><i style="background:${s.color}"></i>${esc(s.name)}</li>`)
+  // The key doubles as a highlighter: pick a stage to pick it out on every chart.
+  document.getElementById("legend").innerHTML = STAGES.map((s, i) => [s, i]).filter(([s]) => projects.some((p) => p.status === s.name))
+    .map(([s, i]) => `<li><button type="button" class="legend__btn" data-s="${i}" aria-pressed="${String(Card.highlight === i)}"><i style="background:${s.color}"></i>${esc(s.name)}</button></li>`)
     .join("");
+  syncCountSwitch();
 
   // Building type, grouped.
-  const typeRows = (list) => list.map((t) => ({ label: t, indent: true, items: projects.filter((p) => typeOf(p) === t) })).filter((r) => r.items.length);
+  const typeRows = (list) => list.map((t) => ({ label: t, indent: true, map: `type=${stageSlug(t)}`, items: projects.filter((p) => typeOf(p) === t) })).filter((r) => r.items.length);
   const middleItems = projects.filter((p) => p.middleHousing);
   const otherItems = projects.filter((p) => OTHER_TYPES.includes(typeOf(p)));
   document.getElementById("chart-type").innerHTML = stackedBars({
     id: "type", slug: "by-building-type",
-    title: "Homes by building type",
+    title: `${Nc} by building type`,
     rows: [
       { header: true, label: "Middle housing", items: middleItems },
       ...typeRows(MIDDLE_TYPES),
@@ -481,35 +514,27 @@ function draw() {
       ...typeRows(OTHER_TYPES),
       ...typeRows([UNKNOWN_TYPE]).map((r) => ({ ...r, label: "Type not yet known", indent: false })),
     ],
-    note: `Bars count homes; ${plural(missing, "project", "projects")} with no reported unit count are listed as “not reported.” Building types are inferred from permit descriptions and unit counts.`,
+    note: COUNT === "projects"
+      ? "Bars count projects of every size. Building types are inferred from permit descriptions and unit counts."
+      : `Bars count homes; ${plural(missing, "project", "projects")} with no reported unit count are listed as “not reported.” Building types are inferred from permit descriptions and unit counts.`,
   });
 
   // Council district.
   const districts = [...new Set(projects.map((p) => p.councilDistrict).filter((d) => d != null))].sort();
   document.getElementById("chart-district").innerHTML = stackedBars({
     id: "district", slug: "by-council-district",
-    title: "Homes by City Council district",
-    rows: districts.map((d) => ({ label: `District ${d}`, items: projects.filter((p) => p.councilDistrict === d) })),
+    title: `${Nc} by City Council district`,
+    rows: districts.map((d) => ({ label: `District ${d}`, map: `district=${d}`, items: projects.filter((p) => p.councilDistrict === d) })),
     note: "Districts are found from each project’s map point.",
   });
 
-  // Neighborhood councils, top 12 by homes.
-  const hoods = [...new Set(projects.map((p) => p.neighborhoodCouncil).filter(Boolean))]
-    .map((h) => ({ label: h, items: projects.filter((p) => p.neighborhoodCouncil === h) }))
-    .sort((a, b) => sumUnits(b.items) - sumUnits(a.items) || b.items.length - a.items.length);
-  document.getElementById("chart-hood").innerHTML = stackedBars({
-    id: "hood", slug: "top-neighborhoods",
-    title: "The 12 neighborhood councils with the most homes",
-    rows: hoods.slice(0, 12),
-    note: `${hoods.length} of the city’s 29 neighborhood councils have at least one project on the map.`,
-  });
-
+  drawHood();
   document.getElementById("chart-quarter").innerHTML = quarterColumns();
   document.getElementById("chart-size").innerHTML = sizeTable();
 
   // Where things stand: every stage as its own bar.
   const byStage = (name) => projects.filter((p) => p.status === name);
-  const permitted = sumUnits([...byStage("Approved"), ...byStage("Under Construction")]);
+  const permitted = m([...byStage("Approved"), ...byStage("Under Construction")]);
   const stageRow = (name, label, sub) => ({ label, sub, indent: true, items: byStage(name) });
   const stageRows = [
     { header: true, label: "Only proposed", items: byStage("Pre-Application") },
@@ -521,62 +546,30 @@ function draw() {
     { header: true, label: "Finished or stopped", items: [...byStage("Complete"), ...byStage("Stalled")] },
     stageRow("Complete", "Complete"),
     stageRow("Stalled", "Stalled"),
-  ].filter((r) => r.items.length);
+  ].filter((r) => r.items.length).map((r) => (r.header ? r : { ...r, map: "" }));
   document.getElementById("chart-stage").innerHTML = stackedBars({
     id: "stage", slug: "by-stage",
-    title: `${fmt(permitted)} homes are approved or under construction; ${fmt(proposed)} more are only proposed`,
+    title: `${fmt(permitted)} ${N} are approved or under construction; ${fmt(proposed)} more are only proposed`,
     rows: stageRows,
     note: "“Complete” undercounts finished housing: projects already done when the map first found them are left off.",
   });
 
-  // The ten largest projects, each linked to its page.
-  const biggest = projects.filter((p) => p.units > 0).sort((a, b) => b.units - a.units || a.name.localeCompare(b.name)).slice(0, 10);
-  const topShare = sumUnits(projects) ? Math.round((100 * sumUnits(biggest)) / sumUnits(projects)) : 0;
-  document.getElementById("chart-top").innerHTML = stackedBars({
-    id: "top", slug: "largest-projects",
-    title: `The 10 largest projects hold ${topShare}% of the homes on the map`,
-    rows: biggest.map((p) => ({ label: p.name, href: `p/${encodeURIComponent(p.id)}/`, sub: p.neighborhood || p.neighborhoodCouncil || "", items: [p] })),
-    counts: false,
-    note: "Counts every home in a project, at every stage, including proposals.",
-  });
-
-  // Zoning, grouped by family, one row per zone.
-  const zoned = projects.filter((p) => p.zoneBase);
-  const zoneRows = [];
-  ZONE_GROUPS.forEach((g) => {
-    const inGroup = zoned.filter((p) => (p.zoneGroup || "Other") === g);
-    if (!inGroup.length) return;
-    zoneRows.push({ header: true, label: g, items: inGroup });
-    [...new Set(inGroup.map((p) => p.zoneBase))]
-      .map((z) => ({ z, items: inGroup.filter((p) => p.zoneBase === z) }))
-      .sort((a, b) => sumUnits(b.items) - sumUnits(a.items) || b.items.length - a.items.length)
-      .forEach(({ z, items }) => {
-        const name = items[0].zoneName || "";
-        zoneRows.push({ label: name && name !== g ? `${z} · ${name}` : z, indent: true, items });
-      });
-  });
-  const groupHomes = ZONE_GROUPS.map((g) => [g, sumUnits(zoned.filter((p) => (p.zoneGroup || "Other") === g))]).sort((a, b) => b[1] - a[1]);
-  const zonedHomes = sumUnits(zoned);
-  document.getElementById("chart-zone").innerHTML = stackedBars({
-    id: "zone", slug: "by-zoning",
-    title: zoneTitle(groupHomes, zonedHomes),
-    rows: zoneRows,
-    note: "Each project’s zone is the city zoning at its map point. Zone codes are the city’s own; see the Spokane Municipal Code for what each allows.",
-  });
+  drawTop();
+  drawZone();
 
   // Distance to frequent transit.
   const nearT = projects.filter((p) => Number.isFinite(p.transitMiles));
   const bands = [
-    { label: "Within ¼ mile", test: (m) => m <= 0.25 },
-    { label: "¼ to ½ mile", test: (m) => m > 0.25 && m <= 0.5 },
-    { label: "½ to 1 mile", test: (m) => m > 0.5 && m <= 1 },
-    { label: "More than 1 mile", test: (m) => m > 1 },
+    { label: "Within ¼ mile", map: "transit=quarter", test: (mi) => mi <= 0.25 },
+    { label: "¼ to ½ mile", map: "transit=half", test: (mi) => mi > 0.25 && mi <= 0.5 },
+    { label: "½ to 1 mile", test: (mi) => mi > 0.5 && mi <= 1 },
+    { label: "More than 1 mile", test: (mi) => mi > 1 },
   ];
-  const halfMile = sumUnits(nearT.filter((p) => p.transitMiles <= 0.5));
+  const halfMile = m(nearT.filter((p) => p.transitMiles <= 0.5));
   document.getElementById("chart-transit").innerHTML = stackedBars({
     id: "transit", slug: "distance-to-frequent-transit",
-    title: `${sumUnits(nearT) ? Math.round((100 * halfMile) / sumUnits(nearT)) : 0}% of the homes are within half a mile of a frequent bus stop`,
-    rows: bands.map((b) => ({ label: b.label, items: nearT.filter((p) => b.test(p.transitMiles)) })),
+    title: `${m(nearT) ? Math.round((100 * halfMile) / m(nearT)) : 0}% of the ${N} are within half a mile of a frequent bus stop`,
+    rows: bands.map((b) => ({ label: b.label, map: b.map, items: nearT.filter((p) => b.test(p.transitMiles)) })),
     note: "Straight-line distance from each project’s map point to the nearest stop where at least one route runs every 15 minutes or better, 10 a.m. to 2 p.m. on weekdays, from Spokane Transit’s schedules.",
   });
 
@@ -585,8 +578,81 @@ function draw() {
   document.getElementById("chart-middle").innerHTML = middleShare();
   document.getElementById("chart-density").innerHTML = densityStrip();
   ["stage", "top", "size", "type", "middle", "density", "district", "hood", "zone", "transit", ...layerCharts, "quarter"].forEach(chartTools);
-  historyLine();
-  targetSection();
+  Card.refresh();
+}
+
+// Neighborhood councils: the 12 with the most homes (or projects), or all of them.
+function drawHood() {
+  const hoods = [...new Set(projects.map((p) => p.neighborhoodCouncil).filter(Boolean))]
+    .map((h) => ({ label: h, map: `hood=${stageSlug(h)}`, items: projects.filter((p) => p.neighborhoodCouncil === h) }));
+  const byHomes = (a, b) => sumUnits(b.items) - sumUnits(a.items) || b.items.length - a.items.length || a.label.localeCompare(b.label);
+  const byProj = (a, b) => b.items.length - a.items.length || sumUnits(b.items) - sumUnits(a.items) || a.label.localeCompare(b.label);
+  let rows = [...hoods].sort(VIEW.hood === "projects" ? byProj : byHomes);
+  if (!VIEW.hoodAll) rows = rows.slice(0, 12);
+  if (VIEW.hood === "az") rows.sort((a, b) => a.label.localeCompare(b.label));
+  const most = VIEW.hood === "projects" ? "projects" : "homes";
+  const title = VIEW.hoodAll
+    ? `All ${hoods.length} neighborhood councils with a project on the map${VIEW.hood === "az" ? ", A to Z" : `, by ${most}`}`
+    : `The 12 neighborhood councils with the most ${most}${VIEW.hood === "az" ? ", A to Z" : ""}`;
+  document.getElementById("chart-hood").innerHTML = stackedBars({
+    id: "hood", slug: VIEW.hoodAll ? "neighborhoods" : "top-neighborhoods",
+    title,
+    rows,
+    controls: `<div class="chartctls">${ctlGroup("Sort", "hood", VIEW.hood, [["homes", "Most homes"], ["projects", "Most projects"], ["az", "A–Z"]])}${ctlGroup("How many", "hoodAll", VIEW.hoodAll ? "all" : "12", [["12", "Top 12"], ["all", `All ${hoods.length}`]])}</div>`,
+    note: `${hoods.length} of the city’s 29 neighborhood councils have at least one project on the map.`,
+  });
+}
+
+// The largest projects, each linked to its page. Always sized by homes.
+function drawTop() {
+  const n = VIEW.top;
+  const biggest = projects.filter((p) => p.units > 0).sort((a, b) => b.units - a.units || a.name.localeCompare(b.name)).slice(0, n);
+  const topShare = sumUnits(projects) ? Math.round((100 * sumUnits(biggest)) / sumUnits(projects)) : 0;
+  document.getElementById("chart-top").innerHTML = stackedBars({
+    id: "top", slug: "largest-projects",
+    title: `The ${n} largest projects hold ${topShare}% of the homes on the map`,
+    rows: biggest.map((p) => ({ label: p.name, href: `p/${encodeURIComponent(p.id)}/`, sub: p.neighborhood || p.neighborhoodCouncil || "", items: [p] })),
+    counts: false,
+    measure: sumUnits,
+    controls: `<div class="chartctls">${ctlGroup("How many", "top", n, [["10", "Top 10"], ["25", "Top 25"]])}</div>`,
+    note: "Counts every home in a project, at every stage, including proposals.",
+  });
+}
+
+// Zoning: grouped by family (the city's own order), or every zone by size.
+function drawZone() {
+  const m = byCount();
+  const zoned = projects.filter((p) => p.zoneBase);
+  const bigFirst = (a, b) => m(b.items) - m(a.items) || b.items.length - a.items.length || a.z.localeCompare(b.z);
+  const zoneRow = ({ z, items }, indent, g) => {
+    const name = items[0].zoneName || "";
+    return { label: name && name !== g ? `${z} · ${name}` : z, indent, map: `zone=${stageSlug(z)}`, items };
+  };
+  const zoneRows = [];
+  if (VIEW.zone === "size") {
+    [...new Set(zoned.map((p) => p.zoneBase))]
+      .map((z) => ({ z, items: zoned.filter((p) => p.zoneBase === z) }))
+      .sort(bigFirst)
+      .forEach((r) => zoneRows.push(zoneRow(r, false, "")));
+  } else {
+    ZONE_GROUPS.forEach((g) => {
+      const inGroup = zoned.filter((p) => (p.zoneGroup || "Other") === g);
+      if (!inGroup.length) return;
+      zoneRows.push({ header: true, label: g, items: inGroup });
+      [...new Set(inGroup.map((p) => p.zoneBase))]
+        .map((z) => ({ z, items: inGroup.filter((p) => p.zoneBase === z) }))
+        .sort(bigFirst)
+        .forEach((r) => zoneRows.push(zoneRow(r, true, g)));
+    });
+  }
+  const groupCounts = ZONE_GROUPS.map((g) => [g, m(zoned.filter((p) => (p.zoneGroup || "Other") === g))]).sort((a, b) => b[1] - a[1]);
+  document.getElementById("chart-zone").innerHTML = stackedBars({
+    id: "zone", slug: "by-zoning",
+    title: zoneTitle(groupCounts, m(zoned), countNoun()),
+    rows: zoneRows,
+    controls: `<div class="chartctls">${ctlGroup("Order", "zone", VIEW.zone, [["grouped", "By zone family"], ["size", `Most ${countNoun()}`]])}</div>`,
+    note: "Each project’s zone is the city zoning at its map point. Zone codes are the city’s own; see the Spokane Municipal Code for what each allows.",
+  });
 }
 
 // --------------------------------------------------------------------------
@@ -598,7 +664,8 @@ const tractFacts = {};   // tract GEOID -> its Census figures (layers/tracts.geo
 // Returns the ids of the charts it drew.
 function designationCharts() {
   const drawn = [];
-  const all = sumUnits(projects);
+  const m = byCount(), N = countNoun();
+  const all = m(projects);
   const share = (n) => Math.round((100 * n) / Math.max(1, all));
   const land = (k) => {
     const v = layerMeta && layerMeta._cityShare && layerMeta._cityShare[k];
@@ -610,19 +677,19 @@ function designationCharts() {
   if (projects.some((p) => p.oz2 !== undefined)) {
     const oz = projects.filter((p) => p.oz2 === true);
     const rows = [
-      { label: "Local historic districts", sub: land("historic"), items: projects.filter((p) => p.historicDistrict) },
-      { label: "Opportunity Zones (from 2027)", sub: land("oz"), items: oz },
-      { label: "HUD Qualified Census Tracts", sub: land("qct"), items: projects.filter((p) => p.qct === true) },
+      { label: "Local historic districts", sub: land("historic"), map: "desig=historic", items: projects.filter((p) => p.historicDistrict) },
+      { label: "Opportunity Zones (from 2027)", sub: land("oz"), map: "desig=oz", items: oz },
+      { label: "HUD Qualified Census Tracts", sub: land("qct"), map: "desig=qct", items: projects.filter((p) => p.qct === true) },
       { header: true, label: "MFTE (tax exemption) areas", items: projects.filter((p) => p.mfteArea) },
-      { label: "Targeted Investment Area", sub: land("stia"), indent: true, items: projects.filter((p) => p.mfteArea === "STIA") },
-      { label: "Affordable Housing Emphasis Area", sub: land("ahea"), indent: true, items: projects.filter((p) => p.mfteArea === "AHEA") },
+      { label: "Targeted Investment Area", sub: land("stia"), indent: true, map: "mfte=stia", items: projects.filter((p) => p.mfteArea === "STIA") },
+      { label: "Affordable Housing Emphasis Area", sub: land("ahea"), indent: true, map: "mfte=ahea", items: projects.filter((p) => p.mfteArea === "AHEA") },
     ];
     const ozLand = layerMeta && layerMeta._cityShare && layerMeta._cityShare.oz;
     desigFig.innerHTML = stackedBars({
       id: "desig", slug: "designated-areas",
       title: ozLand !== undefined
-        ? `Opportunity Zones cover ${Math.round(100 * ozLand)}% of the city and hold ${share(sumUnits(oz))}% of the homes on this map`
-        : `${share(sumUnits(oz))}% of the homes on this map are in Opportunity Zones`,
+        ? `Opportunity Zones cover ${Math.round(100 * ozLand)}% of the city and hold ${share(m(oz))}% of the ${N} on this map`
+        : `${share(m(oz))}% of the ${N} on this map are in Opportunity Zones`,
       rows,
       note: "A project can be in more than one area, and counts where its map point falls. Land shares are within the city limits. Designations show where a program applies, not whether a project uses it. Areas: City of Spokane, U.S. Treasury (Opportunity Zones from Jan. 1, 2027) and HUD.",
     });
@@ -659,14 +726,14 @@ function designationCharts() {
     const none = empty.length === 3 ? " None are in areas DNR rates moderate, high or very high."
       : empty.length ? ` None are in areas DNR rates ${empty.join(" or ")}.` : "";
     const wuiLand = layerMeta && layerMeta._cityShare && layerMeta._cityShare.wui;
-    const homes = share(sumUnits(inWui));
+    const homes = share(m(inWui));
     fireFig.innerHTML = stackedBars({
       id: "wildfire", slug: "wildfire",
       title: projects.some((p) => p.wui !== undefined)
         ? (wuiLand !== undefined
-          ? `The wildland-urban interface covers ${Math.round(100 * wuiLand)}% of the city and holds ${homes}% of the homes on this map`
-          : `${homes}% of the homes on this map are in the wildland-urban interface`)
-        : "Homes on this map by wildfire hazard",
+          ? `The wildland-urban interface covers ${Math.round(100 * wuiLand)}% of the city and holds ${homes}% of the ${N} on this map`
+          : `${homes}% of the ${N} on this map are in the wildland-urban interface`)
+        : `${N[0].toUpperCase()}${N.slice(1)} on this map by wildfire hazard`,
       rows,
       note: `A project counts where its map point falls. The wildland-urban interface is where homes meet or mix with wildland vegetation, from Washington DNR’s 2019 map, which the state’s WUI code uses. Hazard is Washington DNR’s rating for each neighborhood-sized area${draft ? ", from its draft map" : ""}; it describes the area, not any one building.${none} Areas: Washington DNR.`,
     });
@@ -697,11 +764,11 @@ function designationCharts() {
     const incomeRows = fifths("medianIncome", ["Lowest-income fifth", "Second fifth", "Middle fifth", "Fourth fifth", "Highest-income fifth"], money);
     const burdenRows = fifths("rentBurden", ["Least rent-burdened fifth", "Second fifth", "Middle fifth", "Fourth fifth", "Most rent-burdened fifth"], percent);
     if (incomeRows.length && burdenRows.length) {
-      const lower = sumUnits([...incomeRows[0].items, ...incomeRows[1].items]);
+      const lower = m([...incomeRows[0].items, ...incomeRows[1].items]);
       const vintage = (layerMeta.tracts.vintage || "ACS").replace("ACS ", "");
       tractFig.innerHTML = stackedBars({
         id: "tracts", slug: "by-census-tract-fifth",
-        title: `${Math.round((100 * lower) / Math.max(1, sumUnits(placed)))}% of the homes are in the two lower-income fifths of the city’s census tracts`,
+        title: `${Math.round((100 * lower) / Math.max(1, m(placed)))}% of the ${N} are in the two lower-income fifths of the city’s census tracts`,
         rows: [
           { header: true, label: "Tracts by median household income", items: placed },
           ...incomeRows,
@@ -794,6 +861,8 @@ function frame(spec, body) {
     parts.push(t(PAD, y, line, { size: 30, weight: 700 }));
     y += 6;
   });
+  // A line under the title when the chart counts something other than its default.
+  if (spec.dek) { y += 28; parts.push(t(PAD, y, spec.dek, { size: 18, fill: INK2 })); }
   y += 30;
   y = body(parts, y);
   y += 26;
@@ -846,7 +915,8 @@ function stackedSvg(spec) {
   const labelW = 300, countW = 140, valueW = 150;
   const barW = SVG_W - 2 * PAD - labelW - countW - valueW;
   const plain = spec.rows.filter((r) => !r.header);
-  const max = Math.max(1, ...plain.map((r) => sumUnits(r.items)));
+  const m = spec.measure || sumUnits;
+  const max = Math.max(1, ...plain.map((r) => m(r.items)));
   return frame(spec, (parts, y) => {
     const present = STAGES.filter((s) => spec.rows.some((r) => r.items.some((p) => p.status === s.name)));
     y = legendRow(parts, y, present.map((s) => ({ label: s.name, color: s.color }))) + 8;
@@ -863,20 +933,20 @@ function stackedSvg(spec) {
       parts.push(t(PAD + (r.indent ? 18 : 0), rowY + 19, fitText(r.label, 18, labelW - 16 - (r.indent ? 18 : 0)), { size: 18 }));
       let x = PAD + labelW;
       STAGES.forEach((s) => {
-        const n = sumUnits(r.items.filter((p) => p.status === s.name));
+        const n = m(r.items.filter((p) => p.status === s.name));
         if (!n) return;
         const w = Math.max(2, (barW * n) / max);
         parts.push(`<rect x="${x.toFixed(1)}" y="${rowY + 2}" width="${w.toFixed(1)}" height="22" fill="${s.color}"/>`);
         x += w + 2;
       });
-      const split = STAGES.map((st) => [st.name, sumUnits(r.items.filter((p) => p.status === st.name))]).filter(([, n]) => n)
-        .map(([name, n]) => `${fmt(n)} ${name.toLowerCase()}`).join(", ");
-      const missing = r.items.filter((p) => !(p.units > 0)).length;
-      parts.push(t(x + 8, rowY + 19, fmt(sumUnits(r.items)), { size: 17, weight: 700 }));
+      const projectsMode = spec.unit === "projects";
+      const missing = projectsMode ? 0 : r.items.filter((p) => !(p.units > 0)).length;
+      parts.push(t(x + 8, rowY + 19, fmt(m(r.items)), { size: 17, weight: 700 }));
       if (missing) {
-        parts.push(t(x + 14 + textWidth(fmt(sumUnits(r.items)), 17, 700), rowY + 19, `+${missing} not reported`, { size: 14, fill: MUTED }));
+        parts.push(t(x + 14 + textWidth(fmt(m(r.items)), 17, 700), rowY + 19, `+${missing} not reported`, { size: 14, fill: MUTED }));
       }
-      if (spec.counts !== false) parts.push(t(SVG_W - PAD, rowY + 19, plural(r.items.length, "project", "projects"), { size: 15, fill: MUTED, anchor: "end" }));
+      const side = projectsMode ? plural(sumUnits(r.items), "home", "homes") : plural(r.items.length, "project", "projects");
+      if (spec.counts !== false) parts.push(t(SVG_W - PAD, rowY + 19, side, { size: 15, fill: MUTED, anchor: "end" }));
       y += 34;
     });
     return y;
@@ -1176,6 +1246,264 @@ function downloadCsv() {
 
 // --------------------------------------------------------------------------
 
+// Hover and tap cards, the stage highlighter, sorting and the count switch (issue #98).
+//
+// Hover a bar segment (or a density dot) for its numbers and largest projects;
+// tap it on a phone to pin the card. Each bar chart is one tab stop: the arrow
+// keys step through its segments, Enter follows the card's link, Escape closes.
+// The card can be hovered and stays put while the pointer is on it (WCAG 1.4.13).
+
+const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const sheetMode = () => matchMedia("(max-width: 600px), (pointer: coarse)").matches;
+
+const Card = {
+  el: null,
+  highlight: null,   // the stage index picked in the key, or null
+  preview: null,     // a stage the pointer is resting on in the key
+  pinned: false,
+  anchor: null,      // the segment or dot the card describes
+  offsetX: null,     // where along the anchor the pointer was
+  href: "",          // where Enter goes
+  timer: 0,
+
+  init() {
+    const el = document.createElement("div");
+    el.className = "chartcard";
+    el.hidden = true;
+    document.body.appendChild(el);
+    this.el = el;
+    const help = document.createElement("p");
+    help.id = "bars-help";
+    help.className = "visually-hidden";
+    help.textContent = "Use the arrow keys to step through the bars. Enter opens the selected projects; Escape closes the details.";
+    document.body.appendChild(help);
+
+    document.addEventListener("pointerover", (e) => {
+      const t = e.target.closest(".bars__seg, .strip__dot");
+      if (!t || e.pointerType !== "mouse" || this.pinned) return;
+      clearTimeout(this.timer);
+      this.show(t, { x: e.clientX });
+    });
+    document.addEventListener("pointerout", (e) => {
+      if (e.pointerType !== "mouse" || this.pinned || !e.target.closest(".bars__seg, .strip__dot")) return;
+      if (e.relatedTarget && this.el.contains(e.relatedTarget)) return;
+      this.later();
+    });
+    this.el.addEventListener("pointerenter", () => clearTimeout(this.timer));
+    this.el.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && !this.pinned) this.later(); });
+
+    document.addEventListener("click", (e) => {
+      if (e.target.closest(".chartcard__close")) { this.hide(true); return; }
+      const seg = e.target.closest(".bars__seg");
+      if (seg) { this.show(seg, { x: e.clientX, pin: true }); return; }
+      if (this.pinned && !this.el.contains(e.target)) this.hide();
+      const ctl = e.target.closest("[data-ctl]");
+      if (ctl) setView(ctl.dataset.ctl, ctl.dataset.value);
+      const key = e.target.closest(".legend__btn");
+      if (key) { this.highlight = this.highlight === +key.dataset.s ? null : +key.dataset.s; this.preview = null; this.applyHighlight(); }
+      const count = e.target.closest("[data-count]");
+      if (count) setCount(count.dataset.count);
+    });
+    // Resting on a stage in the key previews it.
+    document.addEventListener("pointerover", (e) => {
+      const key = e.target.closest(".legend__btn");
+      if (key && e.pointerType === "mouse") { this.preview = +key.dataset.s; this.applyHighlight(); }
+    });
+    document.addEventListener("pointerout", (e) => {
+      if (e.target.closest(".legend__btn") && this.preview !== null) { this.preview = null; this.applyHighlight(); }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !this.el.hidden) {
+        const back = this.anchor && this.anchor.closest(".bars[data-chart]");
+        this.hide(true);
+        if (back && this.el.contains(document.activeElement)) back.focus();
+        return;
+      }
+      const bars = e.target.closest && e.target.matches(".bars[data-chart]") ? e.target : null;
+      if (bars) this.step(bars, e);
+    });
+    document.addEventListener("focusout", (e) => {
+      if (!e.target.matches || !e.target.matches(".bars[data-chart]")) return;
+      if (e.relatedTarget && this.el.contains(e.relatedTarget)) return;
+      this.hide();
+    });
+    addEventListener("scroll", () => { if (!this.el.hidden && !this.el.classList.contains("is-sheet")) this.place(); }, { passive: true });
+    addEventListener("resize", () => { if (!this.el.hidden) this.place(); });
+  },
+
+  later() {
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => this.hide(), 250);
+  },
+
+  // Arrow keys within one chart: up and down between bars, left and right along one.
+  step(bars, e) {
+    const keys = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End", "Enter"];
+    if (!keys.includes(e.key)) return;
+    const segs = [...bars.querySelectorAll(".bars__seg")];
+    if (!segs.length) return;
+    const cur = segs.includes(this.anchor) ? this.anchor : null;
+    if (e.key === "Enter") {
+      if (cur && this.href) { e.preventDefault(); location.href = this.href; }
+      return;
+    }
+    e.preventDefault();
+    const rows = [...new Set(segs.map((s) => s.dataset.row))];
+    let next;
+    if (!cur || e.key === "Home") next = segs[0];
+    else if (e.key === "End") next = segs[segs.length - 1];
+    else if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+      const i = segs.indexOf(cur) + (e.key === "ArrowRight" ? 1 : -1);
+      next = segs[Math.max(0, Math.min(segs.length - 1, i))];
+    } else {
+      const r = rows.indexOf(cur.dataset.row) + (e.key === "ArrowDown" ? 1 : -1);
+      const row = rows[Math.max(0, Math.min(rows.length - 1, r))];
+      const inRow = segs.filter((s) => s.dataset.row === row);
+      next = inRow.find((s) => s.dataset.s === cur.dataset.s) || inRow[0];
+    }
+    this.show(next, { kb: true });
+  },
+
+  show(target, { x = null, pin = false, kb = false } = {}) {
+    const html = target.classList.contains("strip__dot") ? this.dotHtml(target) : this.segHtml(target);
+    if (!html) return;
+    document.querySelectorAll(".bars__seg.is-on").forEach((s) => s.classList.remove("is-on"));
+    if (target.classList.contains("bars__seg")) target.classList.add("is-on");
+    this.anchor = target;
+    this.pinned = pin;
+    const r = target.getBoundingClientRect();
+    this.offsetX = x === null ? null : x - r.left;
+    this.el.innerHTML = (pin ? `<button type="button" class="chartcard__close" aria-label="Close">×</button>` : "") + html;
+    this.el.classList.toggle("is-pinned", pin);
+    // Read aloud when reached from the keyboard; quiet under the mouse.
+    this.el.setAttribute("aria-live", kb ? "polite" : "off");
+    this.el.hidden = false;
+    this.place();
+  },
+
+  hide(clear = false) {
+    clearTimeout(this.timer);
+    if (this.el) this.el.hidden = true;
+    this.pinned = false;
+    document.querySelectorAll(".bars__seg.is-on").forEach((s) => s.classList.remove("is-on"));
+    if (clear) this.anchor = null;
+  },
+
+  // Above what it describes (below if there's no room), never on top of it;
+  // pinned on a phone, a sheet along the bottom of the screen.
+  place() {
+    const el = this.el, a = this.anchor;
+    if (!a || !a.isConnected) return this.hide(true);
+    const sheet = this.pinned && sheetMode();
+    el.classList.toggle("is-sheet", sheet);
+    if (sheet) { el.style.left = ""; el.style.top = ""; return; }
+    const r = a.getBoundingClientRect();
+    const w = el.offsetWidth, h = el.offsetHeight;
+    const cx = this.offsetX === null ? r.left + r.width / 2 : r.left + Math.min(Math.max(this.offsetX, 0), r.width);
+    const left = Math.max(8, Math.min(cx - w / 2, innerWidth - w - 8));
+    let top = r.top - h - 10;
+    if (top < 8) top = r.bottom + 10;
+    el.style.left = `${Math.round(left)}px`;
+    el.style.top = `${Math.round(top)}px`;
+  },
+
+  segHtml(seg) {
+    const bars = seg.closest(".bars[data-chart]");
+    const spec = bars && CHARTS[bars.dataset.chart];
+    const row = spec && spec.rows[+seg.dataset.row];
+    const stage = STAGES[+seg.dataset.s];
+    if (!row || !stage) return "";
+    const m = spec.measure || sumUnits;
+    const items = row.items.filter((p) => p.status === stage.name);
+    const homes = sumUnits(items), unknown = items.filter((p) => !(p.units > 0)).length;
+    const share = Math.round((100 * m(items)) / Math.max(1, m(row.items)));
+    const big = items.filter((p) => p.units > 0).sort((a, b) => b.units - a.units || a.name.localeCompare(b.name));
+    const single = items.length === 1 ? items[0] : null;
+    const count = `<b>${plural(homes, "home", "homes")}</b> in ${plural(items.length, "project", "projects")}${unknown ? ` (${fmt(unknown)} without a unit count)` : ""}`;
+    const shareLine = row.items.length > items.length ? ` · ${share}% of the ${spec.unit} in this bar` : "";
+    const largest = !single && big.length
+      ? `<p class="chartcard__top">Largest: ${big.slice(0, 3).map((p) => `<a href="p/${encodeURIComponent(p.id)}/">${esc(p.name)}</a> (${fmt(p.units)})`).join(", ")}${big.length > 3 ? "…" : ""}</p>` : "";
+    this.href = single ? `p/${encodeURIComponent(single.id)}/`
+      : row.map !== undefined ? `./?${[row.map, `stage=${stageSlug(stage.name)}`].filter(Boolean).join("&")}` : "";
+    const more = single ? `<a class="chartcard__more" href="${esc(this.href)}">${esc(single.name)}: project page →</a>`
+      : this.href ? `<a class="chartcard__more" href="${esc(this.href)}">See these on the map →</a>` : "";
+    // A bar that is all one stage (the stage chart) doesn't need it named twice.
+    const whole = items.length === row.items.length;
+    const head = single && row.items.length === 1 ? "" : whole
+      ? `<p class="chartcard__head chartcard__stage"><i style="background:${stage.color}"></i>${esc(row.label)}</p>`
+      : `<p class="chartcard__head">${esc(row.label)}</p>`;
+    return `${head}${whole && head ? "" : `<p class="chartcard__stage"><i style="background:${stage.color}"></i>${esc(stage.name)}</p>`}
+      <p class="chartcard__n">${count}${shareLine}</p>${largest}${more}`;
+  },
+
+  dotHtml(dot) {
+    const p = projects.find((x) => x.id === dot.dataset.id);
+    if (!p) return "";
+    this.href = `p/${encodeURIComponent(p.id)}/`;
+    const hpa = p.homesPerAcre >= 20 ? Math.round(p.homesPerAcre) : Math.round(p.homesPerAcre * 10) / 10;
+    return `<p class="chartcard__head">${esc(p.name)}</p>
+      <p class="chartcard__stage"><i style="background:${colorOf(p.status)}"></i>${esc(p.status)}</p>
+      <p class="chartcard__n"><b>${fmt(hpa)} homes per acre</b> · ${plural(p.units, "home", "homes")} on ${fmt(p.acres)} acres</p>`;
+  },
+
+  applyHighlight() {
+    const on = this.preview !== null ? this.preview : this.highlight;
+    document.querySelectorAll(".bars__seg[data-s], .strip__dot[data-s]").forEach((el) =>
+      el.classList.toggle("is-dim", on !== null && +el.dataset.s !== on));
+    document.querySelectorAll(".legend__btn").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.s === this.highlight)));
+  },
+
+  // After a redraw: the old anchor is gone.
+  refresh() {
+    this.hide(true);
+    this.applyHighlight();
+  },
+};
+
+// Sort and "show all" on the ranked charts. Rows that stay slide to their new
+// places (200 ms, none under reduced motion).
+function setView(ctl, value) {
+  if (ctl === "hood") VIEW.hood = value;
+  else if (ctl === "hoodAll") VIEW.hoodAll = value === "all";
+  else if (ctl === "top") VIEW.top = +value;
+  else if (ctl === "zone") VIEW.zone = value;
+  else return;
+  const id = ctl === "hoodAll" ? "hood" : ctl;
+  const fig = document.getElementById(`chart-${id}`);
+  const before = new Map([...fig.querySelectorAll(".bars__row[data-key]")].map((r) => [r.dataset.key, r.getBoundingClientRect().top]));
+  ({ hood: drawHood, top: drawTop, zone: drawZone })[id]();
+  chartTools(id);
+  Card.refresh();
+  fig.querySelector(`[data-ctl="${ctl}"][data-value="${value}"]`)?.focus();
+  if (reducedMotion() || !Element.prototype.animate) return;
+  fig.querySelectorAll(".bars__row[data-key]").forEach((r) => {
+    const old = before.get(r.dataset.key);
+    if (old === undefined) { r.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 }); return; }
+    const dy = old - r.getBoundingClientRect().top;
+    if (Math.abs(dy) > 1) r.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: 200, easing: "ease-out" });
+  });
+}
+
+// Homes | Projects, for the whole page; kept in the address (?count=projects).
+function setCount(value) {
+  const next = value === "projects" ? "projects" : "homes";
+  if (next === COUNT) return;
+  COUNT = next;
+  const url = new URL(location.href);
+  if (COUNT === "projects") url.searchParams.set("count", "projects");
+  else url.searchParams.delete("count");
+  history.replaceState(history.state, "", `${url.pathname}${url.search}${url.hash}`);
+  draw();
+  document.querySelector(`[data-count="${COUNT}"]`)?.focus();
+}
+
+function syncCountSwitch() {
+  document.querySelectorAll("[data-count]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.count === COUNT)));
+}
+
+// --------------------------------------------------------------------------
+
 // The map layers' facts (issue #5), for the designated-area and tract charts:
 // layers/meta.json (land shares, class breaks, vintages) and the tracts'
 // Census figures. Missing files just leave those two charts out.
@@ -1201,10 +1529,13 @@ async function start() {
     readColors();   // the brand's colors for this theme, over the data's (light) ones
     projects = payload.projects || [];
     builtAt = payload.builtAt ? new Date(payload.builtAt) : new Date();
+    Card.init();
     draw();
+    historyLine();
+    targetSection();
     document.getElementById("download").addEventListener("click", downloadCsv);
     // Light/dark switch: redraw in the new colors.
-    document.addEventListener("themechange", () => { readColors(); draw(); });
+    document.addEventListener("themechange", () => { readColors(); draw(); historyLine(); targetSection(); });
   } catch (error) {
     document.getElementById("dek").textContent = `Could not load the project data. ${error.message}`;
     console.error(error);
