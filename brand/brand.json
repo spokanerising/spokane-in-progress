@@ -78,6 +78,10 @@
     "surface":     { "value": "#ffffff", "use": "Menus, fields, buttons, white edges on map dots." },
     "other":       { "value": "#b6b1a7", "use": "'Other' category in charts; outline of the city on cards." },
     "map-bg":      { "value": "#e8e5de", "use": "Map background before tiles load." },
+    "map-land":    { "value": "#f2f3f0", "use": "The basemap's land (Positron's own color). Stage dots are checked against it." },
+    "map-residential": { "value": "#eaeae6", "use": "The basemap's residential areas (Positron's own color)." },
+    "map-park":    { "value": "#e6e9e5", "use": "The basemap's parks (Positron's own color)." },
+    "shadow":      { "value": "ink", "use": "Drop shadows under menus, panels and cards. Stays dark in dark mode." },
     "locator-hood":{ "value": "#d4cfc5", "use": "The project's neighborhood on share cards." },
     "track-off":   { "value": "#e5e2da", "use": "Stages not yet reached on the share-card track." },
     "alert":       { "value": "#9b2c12", "use": "Editor warnings and armed buttons." },
@@ -121,5 +125,37 @@
     { "name": "Under Construction", "color": "#4f2f75" },
     { "name": "Complete",           "color": "#071b38" },
     { "name": "Stalled",            "color": "#857f76" }
-  ]
+  ],
+
+  "dark": {
+    "_about": "Dark mode (issue #97): used when the reader's device is set to dark, or they pick Dark on the site. Only the colors that change are listed; everything else stays as above. A value may name another color here or above ('link'). Share cards, saved images and printing always use the light colors. Same checks as light: text 4.5:1, stage dots 3:1 on the dark paper and dark map, stages kept apart for color-vision differences.",
+    "colors": {
+      "ink":         { "value": "#edebe6", "use": "Body text: warm off-white, not pure white." },
+      "ink-2":       { "value": "#c8c5be", "use": "Secondary text." },
+      "muted":       { "value": "#a09c93", "use": "Notes, captions, labels." },
+      "paper":       { "value": "#161513", "use": "Page background: warm near-black." },
+      "paper-2":     { "value": "#272522", "use": "Hover and selected rows (visible on menus too)." },
+      "paper-3":     { "value": "#302e2a", "use": "Loading shimmer highlight." },
+      "rule":        { "value": "#3a3732", "use": "Hairlines and gridlines." },
+      "link":        { "value": "#6cb8cc", "use": "Brand teal lightened to read on dark: links, focus ring." },
+      "accent":      { "value": "link", "use": "Top rule and kickers." },
+      "chart":       { "value": "link", "use": "Single-series chart marks." },
+      "surface":     { "value": "#1f1e1b", "use": "Menus, fields, buttons: a step up from the paper." },
+      "other":       { "value": "#6b675f", "use": "'Other' category in charts." },
+      "map-bg":      { "value": "#1c1b19", "use": "Map background before tiles load." },
+      "map-land":    { "value": "#1c1b19", "use": "Dark basemap land (issue #97, phase 2)." },
+      "map-residential": { "value": "#23221f", "use": "Dark basemap residential areas." },
+      "map-park":    { "value": "#1d211c", "use": "Dark basemap parks." },
+      "alert":       { "value": "#f08c6c", "use": "Editor warnings and armed buttons." },
+      "shadow":      { "value": "#000000", "use": "Drop shadows." }
+    },
+    "stages": [
+      { "name": "Pre-Application",    "color": "#febe66" },
+      { "name": "Applied",            "color": "#ef7d55" },
+      { "name": "Approved",           "color": "#c191ad" },
+      { "name": "Under Construction", "color": "#9593fb" },
+      { "name": "Complete",           "color": "#2278ca" },
+      { "name": "Stalled",            "color": "#7a706e" }
+    ]
+  }
 }

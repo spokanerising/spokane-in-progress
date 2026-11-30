@@ -33,7 +33,7 @@ const SLOW_MS = 4000;
 const PRECACHE = [
   "/", "/stats", "/about", "/glossary",
   "/styles.css", "/brand.css",
-  "/app.js", "/share.js", "/numbers.js", "/glossary.js", "/glossary.json", "/stats.js", "/about.js", "/install.js", "/oops.js",
+  "/app.js", "/share.js", "/numbers.js", "/glossary.js", "/glossary.json", "/stats.js", "/about.js", "/install.js", "/oops.js", "/theme.js",
   "/projects.json", "/boundaries.geojson",
   "/site.webmanifest", "/favicon.svg", "/apple-touch-icon.png", "/brand/logo-primary.svg",
   "/vendor/maplibre-gl-4.7.1/maplibre-gl.js", "/vendor/maplibre-gl-4.7.1/maplibre-gl.css",

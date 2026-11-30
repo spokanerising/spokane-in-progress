@@ -39,6 +39,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#126781">
+<script id="theme-boot">try{if(/^(light|dark)$/.test(localStorage.getItem("theme")))document.documentElement.dataset.theme=localStorage.getItem("theme")}catch(e){}</script>
 <link rel="preload" href="/vendor/fonts-5.3.0-sip1/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/vendor/fonts-5.3.0-sip1/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link href="/vendor/fonts-5.3.0-sip1/fonts.css" rel="stylesheet">
@@ -191,6 +192,12 @@
     <p>Every project on the map can be downloaded as a spreadsheet from the <a href="/stats#h-data">Stats page</a>.</p>
   </section>
 
+  <section class="section" aria-labelledby="h-appearance">
+    <h2 id="h-appearance" class="section__hed">Light and dark</h2>
+    <p>The site follows your device: light by day, dark if your phone or computer is set to dark. To always use one, pick it here. The choice is saved in this browser.</p>
+    <div data-theme-switch></div>
+  </section>
+
   <section class="section" aria-labelledby="h-accessibility">
     <h2 id="h-accessibility" class="section__hed">Accessibility</h2>
     <p>Spokane in Progress aims to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at Level AA, the standard most public websites work toward. A review against it in November 2026 found 13 problems, all now fixed, and an automated check runs on every update to keep them fixed. The site has also been tested with VoiceOver on iPhone and Mac.</p>
@@ -219,6 +226,7 @@
   <p><strong>Spokane in Progress</strong> is produced by Anthony Gill, writer of Spokane Rising. It is an independent project, not affiliated with, endorsed by, or speaking for the City of Spokane. Corrections: <a href="mailto:spokanerising@gmail.com">spokanerising@gmail.com</a>.</p>
 </footer>
 
+<script src="/theme.js"></script>
 <script src="/oops.js"></script>
 <script src="numbers.js"></script>
 <script src="glossary.js"></script>

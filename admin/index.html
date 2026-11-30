@@ -8,6 +8,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#126781">
+<script id="theme-boot">try{if(/^(light|dark)$/.test(localStorage.getItem("theme")))document.documentElement.dataset.theme=localStorage.getItem("theme")}catch(e){}</script>
 <link rel="preload" href="/vendor/fonts-5.3.0-sip1/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/vendor/fonts-5.3.0-sip1/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link href="/vendor/fonts-5.3.0-sip1/fonts.css" rel="stylesheet">
@@ -74,6 +75,7 @@
   <ul class="admin__hidden" id="hidden"><li>Loading…</li></ul>
 </main>
 
+<script src="/theme.js"></script>
 <script src="/share.js"></script>
 <script>
 (async function () {

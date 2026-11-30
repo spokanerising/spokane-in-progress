@@ -1,6 +1,6 @@
 // One check for the site's JavaScript (issue #79): no misspelled or undefined
 // names. Run by tools/lint.sh. The scripts share a few names across files
-// (Share from share.js, Gloss from glossary.js), listed here.
+// (Share from share.js, Gloss from glossary.js, Theme from theme.js), listed here.
 import globals from "globals";
 
 export default [
@@ -10,7 +10,7 @@ export default [
     languageOptions: {
       ecmaVersion: 2023,
       sourceType: "script",
-      globals: { ...globals.browser, maplibregl: "readonly", Share: "readonly", Gloss: "readonly" },
+      globals: { ...globals.browser, maplibregl: "readonly", Share: "readonly", Gloss: "readonly", Theme: "readonly" },
     },
     rules: { "no-undef": "error" },
   },

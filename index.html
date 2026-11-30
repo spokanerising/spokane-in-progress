@@ -47,6 +47,7 @@
 <link rel="preload" href="/projects.json" as="fetch" crossorigin>
 <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
 <meta name="theme-color" content="#126781">
+<script id="theme-boot">try{if(/^(light|dark)$/.test(localStorage.getItem("theme")))document.documentElement.dataset.theme=localStorage.getItem("theme")}catch(e){}</script>
 <link rel="preload" href="/vendor/fonts-5.3.0-sip1/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/vendor/fonts-5.3.0-sip1/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link href="/vendor/fonts-5.3.0-sip1/fonts.css" rel="stylesheet">
@@ -288,6 +289,7 @@
   <a class="tabbar__tab" href="/about" data-tab="about"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.6v.1"/></svg><span>About</span></a>
 </nav>
 
+<script src="/theme.js"></script>
 <script src="/oops.js"></script>
 <script src="/vendor/maplibre-gl-4.7.1/maplibre-gl.js"></script>
 <script src="numbers.js"></script>

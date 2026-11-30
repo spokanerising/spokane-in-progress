@@ -1,0 +1,131 @@
+// Light and dark (issue #97). Loaded on every page.
+//
+// The site follows the device's light or dark setting (Auto), unless the
+// reader picks Light or Dark, which is saved in this browser ("theme" in
+// localStorage). The colors themselves are CSS: brand.css has a dark set,
+// used under prefers-color-scheme: dark or <html data-theme="dark">. A line
+// in each page's <head> (tools/make_brand.py) puts a saved choice back before
+// the page paints; this file does the rest:
+//   - the Appearance switch: in the site menu on wide screens, and wherever a
+//     page has <div data-theme-switch></div> (the About page)
+//   - a "themechange" event on document, with detail { theme, choice }, when
+//     the colors change: a pick here, or the device flipping at sunset.
+//     Anything that reads colors in JavaScript (the map, charts) listens.
+//   - Theme.light(names): the light colors, for images drawn in the browser,
+//     which stay light whatever the page is showing.
+(() => {
+  const KEY = "theme";
+  const CHOICES = [["auto", "Auto"], ["light", "Light"], ["dark", "Dark"]];
+  const root = document.documentElement;
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+
+  const choice = () => {
+    try {
+      const v = localStorage.getItem(KEY);
+      return v === "light" || v === "dark" ? v : "auto";
+    } catch (e) { return "auto"; }
+  };
+  const current = () => {
+    const c = choice();
+    return c === "auto" ? (media.matches ? "dark" : "light") : c;
+  };
+
+  let last = current();
+  function changed() {
+    const theme = current();
+    syncSwitches();
+    if (theme === last) return;
+    last = theme;
+    document.dispatchEvent(new CustomEvent("themechange", { detail: { theme, choice: choice() } }));
+  }
+
+  function set(c) {
+    try {
+      if (c === "auto") localStorage.removeItem(KEY);
+      else localStorage.setItem(KEY, c);
+    } catch (e) { /* private browsing: works for this page only */ }
+    if (c === "auto") delete root.dataset.theme;
+    else root.dataset.theme = c;
+    changed();
+  }
+
+  media.addEventListener("change", () => { if (choice() === "auto") changed(); });
+  // Another tab changed it.
+  window.addEventListener("storage", (e) => {
+    if (e.key !== KEY) return;
+    const c = choice();
+    if (c === "auto") delete root.dataset.theme;
+    else root.dataset.theme = c;
+    changed();
+  });
+
+  // ---- the switch -------------------------------------------------------------
+  let n = 0;
+  function switchHtml() {
+    const name = `theme-${++n}`;
+    return `<div class="seg themeswitch" role="radiogroup" aria-label="Appearance">${CHOICES.map(([v, label]) =>
+      `<label><input type="radio" name="${name}" value="${v}"><span>${label}</span></label>`).join("")}</div>`;
+  }
+  function wire(box) {
+    box.innerHTML = switchHtml();
+    box.addEventListener("change", (e) => { if (e.target.name && e.target.checked) set(e.target.value); });
+  }
+  function syncSwitches() {
+    const c = choice();
+    document.querySelectorAll(".themeswitch input").forEach((r) => { r.checked = r.value === c; });
+    document.querySelectorAll(".themebtn").forEach((b) => b.setAttribute("aria-label", `Appearance: ${c === "auto" ? "Auto" : c === "dark" ? "Dark" : "Light"}`));
+  }
+
+  // On wide screens: a small button at the end of the site menu, opening the
+  // switch in a pop-over. Smaller than the .iconbtn buttons, to sit in a line
+  // of small-caps links, so it has its own style. (Phones use the About page; their menu is the tab bar.)
+  function navButton(nav) {
+    if (!HTMLElement.prototype.hasOwnProperty("popover")) return;
+    const id = `themepop-${++n}`;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "themebtn";
+    btn.setAttribute("popovertarget", id);
+    btn.innerHTML = '<svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 0 1 0 13z" class="icon__fill"/></svg>';
+    const pop = document.createElement("div");
+    pop.id = id;
+    pop.className = "themepop";
+    pop.setAttribute("popover", "");
+    pop.innerHTML = `<p class="themepop__head">Appearance</p>${switchHtml()}<p class="themepop__note">Auto follows your device.</p>`;
+    pop.addEventListener("change", (e) => { if (e.target.name && e.target.checked) set(e.target.value); });
+    pop.addEventListener("toggle", (e) => {
+      btn.setAttribute("aria-expanded", String(e.newState === "open"));
+      if (e.newState !== "open") return;
+      const r = btn.getBoundingClientRect();
+      pop.style.top = `${r.bottom + 6}px`;
+      pop.style.left = `${Math.max(8, Math.min(r.right - pop.offsetWidth, window.innerWidth - pop.offsetWidth - 8))}px`;
+      (pop.querySelector("input:checked") || pop.querySelector("input")).focus();
+    });
+    btn.setAttribute("aria-expanded", "false");
+    nav.append(btn, pop);
+  }
+
+  function init() {
+    document.querySelectorAll("[data-theme-switch]").forEach(wire);
+    document.querySelectorAll(".masthead__nav, .pagenav").forEach(navButton);
+    syncSwitches();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+
+  // ---- light colors for drawn images ------------------------------------------
+  // light(["ink", "paper"]) -> { ink: <light ink>, paper: <light paper> }
+  function light(names) {
+    const probe = document.createElement("div");
+    probe.className = "theme-light";
+    probe.hidden = true;
+    document.body.appendChild(probe);
+    const css = getComputedStyle(probe);
+    const out = {};
+    names.forEach((name) => { out[name] = css.getPropertyValue(`--${name}`).trim(); });
+    probe.remove();
+    return out;
+  }
+
+  window.Theme = { choice, current, set, light };
+})();

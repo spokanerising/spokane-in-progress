@@ -10,6 +10,10 @@ Checks:
     and stages stay apart for people with color-vision differences
   - projects.json carries the same stages as brand.json
   - in a browser, every page loads brand.css and uses its colors
+  - dark mode (issue #97): the dark colors meet the same bars; a dark device
+    gets them on every page; the Appearance switch saves Light or Dark and
+    beats the device; Auto follows it, live; printing and Theme.light() stay
+    light
 """
 import itertools, math, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -114,16 +118,18 @@ def contrast(a, b):
     x, y = sorted((lum(a), lum(b)), reverse=True)
     return (x + 0.05) / (y + 0.05)
 
-GROUNDS = {name: C[name] for name in ("paper", "paper-2", "surface")}
-for name in ("ink", "ink-2", "muted", "link", "alert"):
-    for g, bg in GROUNDS.items():
-        check(contrast(C[name], bg) >= 4.5, f"text color {name} {C[name]} on {g} {bg} is {contrast(C[name], bg):.2f}:1; needs 4.5:1")
-
-# Map dots against the paper and Positron's land, residential and park fills (WCAG 1.4.11).
-MAP = {"paper": C["paper"], "land": "#f2f3f0", "residential": "#eaeae6", "parks": "#e6e9e5"}  # brand-exempt: the basemap's own colors
-for s in branding.STAGES:
-    for g, bg in MAP.items():
-        check(contrast(s["color"], bg) >= 3, f"stage {s['name']} {s['color']} on {g} is {contrast(s['color'], bg):.2f}:1; needs 3:1")
+# Both palettes (dark mode, issue #97) meet the same bars.
+MODES = {"light": (C, branding.STAGES), "dark": (branding.DARK_COLORS, branding.DARK_STAGES)}
+for mode, (P, ST) in MODES.items():
+    GROUNDS = {name: P[name] for name in ("paper", "paper-2", "surface")}
+    for name in ("ink", "ink-2", "muted", "link", "alert"):
+        for g, bg in GROUNDS.items():
+            check(contrast(P[name], bg) >= 4.5, f"{mode}: text color {name} {P[name]} on {g} {bg} is {contrast(P[name], bg):.2f}:1; needs 4.5:1")
+    # Map dots against the paper, the menus and the basemap's land, residential and park fills (WCAG 1.4.11).
+    MAP = {g: P[g] for g in ("paper", "surface", "map-land", "map-residential", "map-park")}
+    for s in ST:
+        for g, bg in MAP.items():
+            check(contrast(s["color"], bg) >= 3, f"{mode}: stage {s['name']} {s['color']} on {g} is {contrast(s['color'], bg):.2f}:1; needs 3:1")
 
 # ---- stages stay apart with color-vision differences ---------------------------
 # Machado et al. (2009) full-strength simulations in linear RGB, distance in OKLab x100.
@@ -147,10 +153,11 @@ def seen(h, kind):
         c = [sum(CVD[kind][i][j] * c[j] for j in range(3)) for i in range(3)]
     return oklab(c)
 MIN_GAP = 9.5   # the narrowest pair, worst case across normal and color-blind vision (Nov. 2026 palette: 10.0; the old reds were 6.2)
-for kind in (None, *CVD):
-    for a, b in itertools.combinations(branding.STAGES, 2):
-        gap = 100 * math.dist(seen(a["color"], kind), seen(b["color"], kind))
-        check(gap >= MIN_GAP, f"{a['name']} and {b['name']} are only {gap:.1f} apart ({kind or 'normal vision'}); need {MIN_GAP}")
+for mode, (_, ST) in MODES.items():
+    for kind in (None, *CVD):
+        for a, b in itertools.combinations(ST, 2):
+            gap = 100 * math.dist(seen(a["color"], kind), seen(b["color"], kind))
+            check(gap >= MIN_GAP, f"{mode}: {a['name']} and {b['name']} are only {gap:.1f} apart ({kind or 'normal vision'}); need {MIN_GAP}")
 
 # (That projects.json carries the brand's stages is checked against today's
 # data in test_real_data.py, after each refresh, #79.)
@@ -187,6 +194,78 @@ with sync_playwright() as pw:
     pg.wait_for_function("() => typeof map !== 'undefined' && map && map.getLayer && map.getLayer('project-dot')", timeout=15000)
     stroke = pg.evaluate("() => JSON.stringify(map.getPaintProperty('project-dot', 'circle-stroke-color'))")
     check(C["ink"] in stroke and C["surface"] in stroke, f"map dot edges should use brand colors: {stroke}")
+    b.close()
+
+    # ---- light and dark (issue #97) ------------------------------------------
+    D = branding.DARK_COLORS
+    PAGES = ["/", "/about.html", "/stats.html", "/glossary.html", "/nope"]
+    for page in ["index.html", "about.html", "stats.html", "glossary.html", "404.html", "styleguide.html", "admin/index.html"]:
+        s = open(os.path.join(REPO, page), encoding="utf-8").read()
+        boot, css = s.find('<script id="theme-boot">'), s.find('brand.css" rel="stylesheet"')
+        check(0 <= boot < s.find("</head>"), f"{page}: the dark-mode start-up line should be in <head>")
+        check('src="/theme.js"' in s, f"{page}: should load /theme.js")
+    vars_js = "() => { const c = getComputedStyle(document.documentElement); return { ink: c.getPropertyValue('--ink').trim(), paper: c.getPropertyValue('--paper').trim(), stage4: c.getPropertyValue('--stage-4').trim(), body: getComputedStyle(document.body).backgroundColor, theme: document.documentElement.dataset.theme || '' }; }"
+    def hexrgb(h):
+        return "rgb({}, {}, {})".format(*branding.rgb(h))
+    b = pw.chromium.launch()
+    # A phone set to dark: every page dark, with no choice saved.
+    ctx = b.new_context(color_scheme="dark")
+    pg = ctx.new_page()
+    wire(pg, site)
+    errors = []
+    pg.on("pageerror", lambda e: errors.append(str(e)))
+    for path in PAGES:
+        pg.goto(SITE + path)
+        got = pg.evaluate(vars_js)
+        check(got["ink"] == D["ink"] and got["paper"] == D["paper"] and got["body"] == hexrgb(D["paper"]), f"{path}: dark device should get dark colors, got {got}")
+        check(got["stage4"] == branding.DARK_STAGES[4]["color"], f"{path}: dark stage colors missing")
+    check(not errors, f"script errors in dark mode: {errors}")
+    # Pick Light on About: saved, put back before paint on the next page, and the switch shows it.
+    pg.goto(SITE + "/about.html")
+    pg.wait_for_selector("[data-theme-switch] .themeswitch")
+    check(pg.locator('[data-theme-switch] input[value="auto"]').is_checked(), "the switch should start on Auto")
+    events = pg.evaluate("() => { window.__ev = []; document.addEventListener('themechange', (e) => __ev.push(e.detail.theme)); return true; }")
+    pg.locator('[data-theme-switch] label:has(input[value="light"])').click()
+    check(pg.evaluate("() => localStorage.getItem('theme')") == "light", "Light should be saved")
+    check(pg.evaluate("() => __ev") == ["light"], f"one themechange event to light, got {pg.evaluate('() => __ev')}")
+    check(pg.evaluate(vars_js)["paper"] == C["paper"], "picking Light should turn the page light at once")
+    pg.goto(SITE + "/stats.html")
+    check(pg.evaluate("() => document.documentElement.dataset.theme") == "light", "the saved choice should be put back on the next page")
+    check(pg.evaluate(vars_js)["paper"] == C["paper"], "Light should beat the device's dark setting")
+    check(not errors, f"script errors: {errors}")
+    # Back to Auto: nothing saved, dark again.
+    pg.evaluate("() => Theme.set('auto')")
+    check(pg.evaluate("() => localStorage.getItem('theme')") is None and pg.evaluate(vars_js)["paper"] == D["paper"], "Auto should follow the device again")
+    # Images drawn in the browser read light colors even on a dark page.
+    check(pg.evaluate("() => Theme.light(['ink', 'paper', 'stage-4'])") == {"ink": C["ink"], "paper": C["paper"], "stage-4": branding.STAGES[4]["color"]}, "Theme.light() should give the light colors")
+    # Printing stays light.
+    pg.emulate_media(media="print")
+    check(pg.evaluate(vars_js)["paper"] == C["paper"], "printing should use the light colors")
+    pg.evaluate("() => Theme.set('dark')")
+    check(pg.evaluate(vars_js)["paper"] == C["paper"], "printing should stay light even with Dark picked")
+    pg.emulate_media(media="screen")
+    ctx.close()
+    # A light device: Dark picked wins; the device flipping to dark fires themechange under Auto.
+    ctx = b.new_context(color_scheme="light")
+    pg = ctx.new_page()
+    wire(pg, site)
+    pg.goto(SITE + "/")
+    check(pg.evaluate(vars_js)["paper"] == C["paper"], "a light device should get light colors")
+    pg.evaluate("() => { window.__ev = []; document.addEventListener('themechange', (e) => __ev.push(e.detail.theme)); }")
+    pg.emulate_media(color_scheme="dark")
+    pg.wait_for_function("() => __ev.length === 1")
+    check(pg.evaluate("() => __ev") == ["dark"] and pg.evaluate(vars_js)["paper"] == D["paper"], "the device turning dark should turn the page dark and fire themechange")
+    pg.emulate_media(color_scheme="light")
+    pg.evaluate("() => Theme.set('dark')")
+    pg.reload()
+    check(pg.evaluate(vars_js)["paper"] == D["paper"], "Dark picked should beat a light device, after a reload too")
+    # The header button opens the switch on wide screens.
+    pg.goto(SITE + "/about.html")
+    pg.click(".pagenav .themebtn")
+    check(pg.locator(".themepop").is_visible() and pg.locator('.themepop input[value="dark"]').is_checked(), "the header button should open the switch, showing Dark")
+    pg.keyboard.press("Escape")
+    check(not pg.locator(".themepop").is_visible(), "Escape should close the switch")
+    ctx.close()
     b.close()
 
 print(f"{ok} checks passed")

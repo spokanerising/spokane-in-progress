@@ -41,7 +41,7 @@ def h(s, n):
 
 SITE_FILES = ["index.html", "brand.css", "about.html", "stats.html", "glossary.html", "app.js", "about.js", "stats.js", "styles.css", "share.js", "numbers.js", "og-card.png", "robots.txt", "styleguide.html",
               "404.html", "glossary.js", "glossary.json", "favicon.ico", "favicon.svg", "apple-touch-icon.png", "site.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png",
-              "install.js", "sw.js", "oops.js"]
+              "install.js", "sw.js", "oops.js", "theme.js"]
 
 
 def make_site(with_facts=True):
