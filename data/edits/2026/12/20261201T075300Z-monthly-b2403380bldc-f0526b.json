@@ -1,0 +1,18 @@
+{
+  "project": "monthly-b2403380bldc",
+  "permits": [
+    "B2403380BLDC"
+  ],
+  "at": "2026-12-01T07:53:00Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "name": "Apartment Building",
+    "description": "New 22 unit multi-family building with roof deck. 3 Story wood framed building. All trade permits to be pulled separately."
+  },
+  "was": {
+    "name": "New 22 unit multi-family building with roof deck. 3 Story wood framed building. _x000D_\n_x000D_ All trade permits to be pulled separately",
+    "description": null
+  },
+  "unset": [],
+  "note": ""
+}
