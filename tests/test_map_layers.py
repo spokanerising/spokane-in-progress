@@ -150,8 +150,33 @@ with sync_playwright() as pw:
     pg.wait_for_function(f"({vis})('lyr-mfte-line') === 'visible' && ({vis})('lyr-qct-line') === 'visible'")
     check(grp.is_checked() and pg.evaluate("state.lines.size") == 5, "group box turns on the whole group")
     check(panel.locator('[data-sect-on="Rules and incentives"]').inner_text() == "5 on", "section counts what's on")
-    check("On:" in panel.locator("[data-layers-on]").inner_text(), "summary of what's on")
+    check(panel.locator("[data-layer-off]").count() == 6, "an off button for each layer that's on")
+    # The top bar stays in view when the panel is scrolled to the bottom (issue 106).
+    panel.evaluate("p => { p.scrollTop = p.scrollHeight; }")
+    pg.wait_for_timeout(100)
+    tb = panel.locator("[data-layers-top]").bounding_box(); pb = panel.bounding_box()
+    check(abs(tb["y"] - pb["y"]) <= 2, f"top bar sticks to the top {tb} {pb}")
     pg.screenshot(path=f"{SHOTS}/layers-on.png")
+    # Off buttons: one outline, then the shading.
+    panel.locator('[data-layer-off="line:qct"]').click()
+    pg.wait_for_function(f"({vis})('lyr-qct-line') === 'none' && !state.lines.has('qct')")
+    shade_now = pg.evaluate("state.shade")
+    panel.locator('[data-layer-off="shade"]').click()
+    pg.wait_for_function("state.shade === null")
+    # Picking the shading that's on turns it off; picking it again turns it back on.
+    panel.locator(f'input[name="shade"][value="{shade_now}"]').scroll_into_view_if_needed()
+    panel.locator(f'input[name="shade"][value="{shade_now}"]').click()
+    pg.wait_for_function(f"state.shade === '{shade_now}'")
+    panel.locator(f'input[name="shade"][value="{shade_now}"]').click()
+    pg.wait_for_function("state.shade === null")
+    check(not panel.locator(f'input[name="shade"][value="{shade_now}"]').is_checked(), "second tap unticks it")
+    panel.locator(f'input[name="shade"][value="{shade_now}"]').focus(); pg.keyboard.press(" ")
+    pg.wait_for_function(f"state.shade === '{shade_now}'")
+    pg.keyboard.press(" ")
+    pg.wait_for_function("state.shade === null")
+    panel.locator(f'input[name="shade"][value="{shade_now}"]').click()
+    panel.locator('input[data-line="qct"]').check()
+    pg.wait_for_function(f"state.shade === '{shade_now}' && state.lines.size === 5")
 
     # The hover card says what's under the pointer, in words.
     words = pg.evaluate("""() => {

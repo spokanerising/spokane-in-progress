@@ -3511,9 +3511,11 @@ function drawLayersPanel() {
       </details>`;
   };
   panel.innerHTML = `
-    <div class="picker__quick"><button type="button" data-layers-clear>Turn all off</button></div>
-    <p class="picker__note">Round buttons shade the map, one at a time. Boxes outline areas, any number; counts are projects inside, with your filters.</p>
-    <p class="layers__on" data-layers-on></p>
+    <div class="layers__top" data-layers-top>
+      <div class="layers__on" data-layers-on></div>
+      <button type="button" class="layers__clear" data-layers-clear>Turn all off</button>
+    </div>
+    <p class="picker__note">Round buttons shade the map, one at a time; tap one again to turn it off. Boxes outline areas, any number; counts are projects inside, with your filters.</p>
     <label class="picker__item"><input type="radio" name="shade" value=""><span class="picker__text">No shading</span></label>
     ${LAYER_SECTIONS.map(sect).join("")}`;
   panel.querySelectorAll("details.layersect").forEach((d) => d.addEventListener("toggle", () => { layerSectOpen[d.dataset.sect] = d.open; }));
@@ -3536,7 +3538,16 @@ function syncLayersPanel() {
   });
   const on = [activeShade(), ...activeLines()].filter(Boolean);
   const summary = panel.querySelector("[data-layers-on]");
-  if (summary) summary.innerHTML = on.length ? `On: ${on.map((d) => `<b>${escapeHtml(d.label)}</b>`).join(" · ")}` : "";
+  // What's on, each with its own off button, in a bar that stays at the top
+  // of the panel however far it's scrolled (issue 106).
+  if (summary) {
+    summary.innerHTML = on.length ? on.map((d) => {
+      const off = d === activeShade() ? "shade" : `line:${d.key}`;
+      return `<button type="button" class="layers__chip" data-layer-off="${escapeHtml(off)}" aria-label="Turn off ${escapeHtml(d.label)}">${escapeHtml(d.label)}<span aria-hidden="true">×</span></button>`;
+    }).join("") : `<span class="layers__none">No layers on</span>`;
+  }
+  const top = panel.querySelector("[data-layers-top]");
+  if (top) top.classList.toggle("is-on", on.length > 0);
   panel.querySelectorAll("[data-sect-on]").forEach((cell) => {
     const n = on.filter((d) => d.group === cell.dataset.sectOn).length;
     cell.textContent = n ? `${n} on` : "";
@@ -3579,7 +3590,31 @@ function wireLayers() {
       writeUrl();
     }
   });
+  // A shading that's already on turns off when it's picked again (issue 106).
+  panel.addEventListener("pointerdown", (e) => {
+    const radio = e.target.closest("label")?.querySelector('input[name="shade"]');
+    if (radio) radio.dataset.was = radio.checked && radio.value ? "1" : "";
+  }, true);
+  panel.addEventListener("keydown", (e) => {
+    const t = e.target;
+    if ((e.key === " " || e.key === "Enter") && t.name === "shade" && t.value && t.checked) {
+      e.preventDefault();
+      setShade(null);
+    }
+  });
   panel.addEventListener("click", (e) => {
+    const t = e.target;
+    if (t.name === "shade" && t.dataset.was === "1") {
+      t.dataset.was = "";
+      setShade(null);
+      return;
+    }
+    const off = e.target.closest("[data-layer-off]");
+    if (off) {
+      const what = off.dataset.layerOff;
+      if (what === "shade") setShade(null); else setLine(what.slice(5), false);
+      return;
+    }
     if (!e.target.closest("[data-layers-clear]")) return;
     state.shade = null;
     state.lines.clear();
