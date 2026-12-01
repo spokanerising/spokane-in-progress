@@ -48,11 +48,11 @@ with sync_playwright() as pw:
     pg.wait_for_selector('#layers-panel input[name="shade"]')
     check(panel.is_visible(), "panel opens")
     check(panel.locator('input[name="shade"]').count() == 11, f"No shading + 10 shaded layers ({panel.locator('input[name=shade]').count()})")
-    check(panel.locator("input[data-line]").count() == 9, "nine outline layers")
+    check(panel.locator("input[data-line]").count() == 10, "ten outline layers")
     heads = [h.strip() for h in panel.locator(".layersect__head > span:first-child").all_text_contents()]
     check(heads == ["Places", "Rules and incentives", "Getting around", "Who lives here", "Risk", "History"], heads)
     check(panel.locator("details.layersect[open]").count() == 6, "every section open on a wide screen")
-    check(panel.locator("input[data-line-group]").count() == 2, "group boxes where a section has 2+ outlines")
+    check(panel.locator("input[data-line-group]").count() == 3, "group boxes where a section has 2+ outlines")
     check(panel.locator('input[name="shade"][value="density"], input[name="shade"][value="year-built"]').count() == 0, "trimmed Census measures gone")
     check(panel.locator(".picker__item").count() >= 20, "built from picker parts")
     check(panel.locator('input[name="shade"][value=""]').is_checked(), "'Nothing' ticked")
@@ -91,6 +91,29 @@ with sync_playwright() as pw:
     panel.locator('input[data-line-group="Places"]').uncheck()
     pg.wait_for_function(f"({vis})('lyr-neighborhoods-line') === 'none' && state.lines.size === 0")
 
+    # High-performance transit lines (issue 106): open solid, planned dashed.
+    # Until layers.py writes hpt.geojson on GitHub, a stand-in file.
+    import json as _json
+    fake = {"type": "FeatureCollection", "features": [
+        {"type": "Feature", "properties": {"route": "1", "name": "City Line", "status": "open", "note": "Bus rapid transit"},
+         "geometry": {"type": "LineString", "coordinates": [[-117.45, 47.655], [-117.40, 47.66]]}},
+        {"type": "Feature", "properties": {"route": "25", "name": "Division Street BRT", "status": "planned", "note": "Planned"},
+         "geometry": {"type": "LineString", "coordinates": [[-117.411, 47.66], [-117.411, 47.72]]}}]}
+    pg.route("**/layers/hpt.geojson", lambda r: r.fulfill(status=200, content_type="application/json", body=_json.dumps(fake)))
+    pg.evaluate("layerMeta.hpt = { file: 'hpt.geojson' }; document.getElementById('layers').open = false")
+    pg.locator("#layers > summary").click(); pg.wait_for_selector('#layers-panel input[data-line="hpt"]:not([disabled])')
+    panel.locator('input[data-line="hpt"]').check()
+    pg.wait_for_function(f"({vis})('lyr-hpt-line') === 'visible' && ({vis})('lyr-hpt-line2') === 'visible'")
+    check(pg.evaluate("JSON.stringify(map.getFilter('lyr-hpt-line2'))") == '["==",["get","status"],"planned"]', "planned lines on their own layer")
+    check(pg.evaluate("map.getPaintProperty('lyr-hpt-line2', 'line-dasharray') !== undefined"), "planned lines dashed")
+    key = pg.locator("#mapkey").inner_text()
+    check("Rapid transit, open" in key and "Rapid transit, planned" in key and pg.locator("#mapkey .mapkey__line.is-dashed").count() >= 1, key[:200])
+    words = pg.evaluate("areaLines([{source:'lyr-hpt',properties:{name:'Division Street BRT',status:'planned',note:'Planned'}}]).join()")
+    check("Division Street BRT</b> · planned" in words, words)
+    pg.screenshot(path=f"{SHOTS}/layers-hpt.png")
+    panel.locator('input[data-line="hpt"]').uncheck()
+    pg.wait_for_function(f"({vis})('lyr-hpt-line') === 'none' && state.lines.size === 0")
+
     # One shaded layer: rent burden.
     panel.locator('input[name="shade"][value="rent-burden"]').check()
     pg.wait_for_function(f"({vis})('lyr-tracts-fill') === 'visible'")
@@ -127,8 +150,33 @@ with sync_playwright() as pw:
     pg.wait_for_function(f"({vis})('lyr-mfte-line') === 'visible' && ({vis})('lyr-qct-line') === 'visible'")
     check(grp.is_checked() and pg.evaluate("state.lines.size") == 5, "group box turns on the whole group")
     check(panel.locator('[data-sect-on="Rules and incentives"]').inner_text() == "5 on", "section counts what's on")
-    check("On:" in panel.locator("[data-layers-on]").inner_text(), "summary of what's on")
+    check(panel.locator("[data-layer-off]").count() == 6, "an off button for each layer that's on")
+    # The top bar stays in view when the panel is scrolled to the bottom (issue 106).
+    panel.evaluate("p => { p.scrollTop = p.scrollHeight; }")
+    pg.wait_for_timeout(100)
+    tb = panel.locator("[data-layers-top]").bounding_box(); pb = panel.bounding_box()
+    check(abs(tb["y"] - pb["y"]) <= 2, f"top bar sticks to the top {tb} {pb}")
     pg.screenshot(path=f"{SHOTS}/layers-on.png")
+    # Off buttons: one outline, then the shading.
+    panel.locator('[data-layer-off="line:qct"]').click()
+    pg.wait_for_function(f"({vis})('lyr-qct-line') === 'none' && !state.lines.has('qct')")
+    shade_now = pg.evaluate("state.shade")
+    panel.locator('[data-layer-off="shade"]').click()
+    pg.wait_for_function("state.shade === null")
+    # Picking the shading that's on turns it off; picking it again turns it back on.
+    panel.locator(f'input[name="shade"][value="{shade_now}"]').scroll_into_view_if_needed()
+    panel.locator(f'input[name="shade"][value="{shade_now}"]').click()
+    pg.wait_for_function(f"state.shade === '{shade_now}'")
+    panel.locator(f'input[name="shade"][value="{shade_now}"]').click()
+    pg.wait_for_function("state.shade === null")
+    check(not panel.locator(f'input[name="shade"][value="{shade_now}"]').is_checked(), "second tap unticks it")
+    panel.locator(f'input[name="shade"][value="{shade_now}"]').focus(); pg.keyboard.press(" ")
+    pg.wait_for_function(f"state.shade === '{shade_now}'")
+    pg.keyboard.press(" ")
+    pg.wait_for_function("state.shade === null")
+    panel.locator(f'input[name="shade"][value="{shade_now}"]').click()
+    panel.locator('input[data-line="qct"]').check()
+    pg.wait_for_function(f"state.shade === '{shade_now}' && state.lines.size === 5")
 
     # The hover card says what's under the pointer, in words.
     words = pg.evaluate("""() => {

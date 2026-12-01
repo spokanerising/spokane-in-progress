@@ -2705,8 +2705,29 @@ b.num { font-weight: 700; font-variant-numeric: lining-nums tabular-nums; }
 }
 .picker__item input[type="radio"] { border-radius: 50%; }
 /* Layers panel sections (issue 106): fold like the glossary, with a count of what's on. */
-.layers__on { margin: 0 0 4px; font-size: var(--fs-sm); line-height: 1.4; }
-.layers__on:empty { display: none; }
+/* The top bar: what's on, each with an off button, and Turn all off. It
+   stays put while the panel scrolls (issue 106). */
+.layers__top {
+  position: sticky; top: -10px; z-index: 2;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+  margin: -10px -12px 6px; padding: 10px 12px 8px;
+  background: var(--surface); border-bottom: 1px solid var(--rule);
+}
+.layers__on { display: flex; flex-wrap: wrap; gap: 5px; flex: 1 1 0; min-width: 0; max-height: 92px; overflow-y: auto; }
+.layers__none { font-size: var(--fs-sm); color: var(--muted); }
+.layers__chip {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 26px; max-width: 100%;
+  padding: 2px 5px 2px 8px; border: 1px solid var(--ink); border-radius: 0; background: var(--paper);
+  font: 600 var(--fs-xs) var(--sans); color: var(--ink); cursor: pointer; text-align: left;
+}
+.layers__chip span { font-size: var(--fs-sm); line-height: 1; color: var(--muted); }
+.layers__chip:hover span, .layers__chip:focus-visible span { color: var(--ink); }
+.layers__clear {
+  align-self: flex-start; margin-left: auto; padding: 4px 0; white-space: nowrap; background: none; border: none;
+  font: 600 var(--fs-sm) var(--sans); color: var(--link); cursor: pointer;
+}
+.layers__clear:hover { text-decoration: underline; text-underline-offset: 3px; }
+.layers__top:not(.is-on) .layers__clear { display: none; }
 .layersect { border-top: 1px solid var(--rule); }
 .layersect__head {
   display: flex; justify-content: space-between; align-items: center; gap: 8px;

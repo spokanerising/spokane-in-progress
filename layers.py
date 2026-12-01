@@ -612,7 +612,9 @@ def transit():
     for sid, pts in points.items():
         pts.sort()
         lines.setdefault(wanted[sid], []).append(LineString([(x, y) for _s, x, y in pts]))
-    out = [feature(simplified(unary_union(parts), 5), {"part": "route", "route": route})
+    # Lines are simplified as lines: simplified() buffers, which turns a line
+    # into an empty polygon (the routes were blank until issue 106).
+    out = [feature(transform(to_deg, transform(to_m, unary_union(parts)).simplify(5)), {"part": "route", "route": route})
            for route, parts in sorted(lines.items())]
     circles = [transform(to_m, Point(s["lng"], s["lat"])).buffer(MILE / 4, quad_segs=12) for s in stops]
     area = transform(to_deg, unary_union(circles).simplify(5))
@@ -621,6 +623,40 @@ def transit():
                  "source": "Spokane Transit Authority schedule (GTFS); 15-minute-or-better midday service",
                  "sourceUrl": site_facts.GTFS_URL, "vintage": day.isoformat(), "stops": len(stops),
                  "routes": sorted(lines)}
+
+
+# -- high-performance transit lines (issue 106) --------------------------------
+
+# STA's named lines, by route number. Planned lines are drawn along the
+# route they replace or upgrade; STA hasn't published final alignments.
+HPT_LINES = [
+    ("1", "City Line", "open", "Bus rapid transit, opened 2023"),
+    ("4", "Monroe-Regal Line", "open", "High-performance transit, opened 2019"),
+    ("9", "Sprague Line", "open", "High-performance transit, opened 2024"),
+    ("25", "Division Street BRT", "planned", "Bus rapid transit, planned to open 2030; drawn along today's Route 25"),
+    ("33", "Wellesley Line", "planned", "Upgrade of Route 33, planned 2027–30; drawn along today's route"),
+]
+
+
+def hpt():
+    """The named lines, from the route shapes the transit layer already drew
+    from STA's schedule (so it runs after transit and needs no download)."""
+    with open(os.path.join(OUT_DIR, "transit.geojson"), encoding="utf-8") as handle:
+        routes = {f["properties"].get("route"): f for f in json.load(handle)["features"]
+                  if f["properties"].get("part") == "route"}
+    out = []
+    for route, name, status, note in HPT_LINES:
+        f = routes.get(route)
+        if f and f["geometry"]["type"] in ("LineString", "MultiLineString"):
+            out.append(feature(shape(f["geometry"]), {"route": route, "name": name, "status": status, "note": note}))
+    if not any(f["properties"]["status"] == "open" for f in out):
+        raise RuntimeError("no open lines in transit.geojson; kept the last good file")
+    return out, {"title": "High-performance transit lines", "minFeatures": 3,
+                 "source": "Spokane Transit Authority schedule (GTFS) for today's routes; STA plans for "
+                           "Division Street BRT and the Wellesley Line",
+                 "sourceUrl": "https://www.spokanetransit.com/divisionbrt",
+                 "lines": [f["properties"]["name"] for f in out],
+                 "missing": [n for r, n, _s, _n in HPT_LINES if r not in routes]}
 
 
 # -- wildfire (issue #56) -------------------------------------------------------
@@ -796,7 +832,7 @@ def wui():
 
 BUILDERS = {
     "city-limits": city_limits, "historic-districts": historic_districts, "mfte": mfte, "centers": centers,
-    "zoning": zoning, "tracts": tracts, "oz2": oz2, "qct": qct, "holc": holc, "transit": transit,
+    "zoning": zoning, "tracts": tracts, "oz2": oz2, "qct": qct, "holc": holc, "transit": transit, "hpt": hpt,
     "wildfire-hazard": wildfire_hazard, "wui": wui,
 }
 
