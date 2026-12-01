@@ -1284,6 +1284,1830 @@
   "reportUrl": ""
  },
  {
+  "key": "B22M0118PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B22M0118PDEV"
+  ],
+  "name": "Red Band Apartments",
+  "address": "",
+  "units": 384,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B22M0084PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B22M0084PDEV"
+  ],
+  "name": "Spokane Falls Multi-Family Mixed Use",
+  "address": "",
+  "units": 167,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2510088BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2510088BLDC"
+  ],
+  "name": "The James Apartments COU/Addition",
+  "address": "1503 S RUSTLE ST",
+  "units": 140,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B23M0096PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B23M0096PDEV"
+  ],
+  "name": "River Ridge Apartments",
+  "address": "",
+  "units": 112,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B23M0059PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B23M0059PDEV"
+  ],
+  "name": "Crescent Building COU",
+  "address": "",
+  "units": 90,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B22M0123PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B22M0123PDEV"
+  ],
+  "name": "Howard Street Apartments",
+  "address": "",
+  "units": 85,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B23M0010PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B23M0010PDEV"
+  ],
+  "name": "6th & Bishop Apartments",
+  "address": "",
+  "units": 85,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B23M0039PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B23M0039PDEV"
+  ],
+  "name": "Kodiak Illinois Apartments",
+  "address": "",
+  "units": 78,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2316664BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2316664BLDC"
+  ],
+  "name": "Prose Apartments - 72A",
+  "address": "2977 W 14TH AVE",
+  "units": 72,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2316669BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2316669BLDC"
+  ],
+  "name": "Prose Apartments - 72B",
+  "address": "2977 W 14TH AVE",
+  "units": 72,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2316676BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2316676BLDC"
+  ],
+  "name": "Prose Apartments - 48A",
+  "address": "2977 W 14TH AVE",
+  "units": 48,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2316677BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2316677BLDC"
+  ],
+  "name": "Prose Apartments - 48B",
+  "address": "2977 W 14TH AVE",
+  "units": 48,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B23M0026PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B23M0026PDEV"
+  ],
+  "name": "North Wall Multi-Family",
+  "address": "",
+  "units": 46,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B25M0019PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B25M0019PDEV"
+  ],
+  "name": "Perry District Multi-Family",
+  "address": "",
+  "units": 43,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2316675BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2316675BLDC"
+  ],
+  "name": "Prose Apartments - 36C",
+  "address": "2977 W 14TH AVE",
+  "units": 36,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B23M0148PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B23M0148PDEV"
+  ],
+  "name": "Senior Housing",
+  "address": "",
+  "units": 36,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B23M0140PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B23M0140PDEV"
+  ],
+  "name": "Cozza Terrace",
+  "address": "",
+  "units": 33,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B23M0047PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B23M0047PDEV"
+  ],
+  "name": "Thor Project (8 Fourplexes)",
+  "address": "",
+  "units": 32,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B23M0068PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B23M0068PDEV"
+  ],
+  "name": "Palouse Landing (8 Fourplexes)",
+  "address": "",
+  "units": 32,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B24M0010PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B24M0010PDEV"
+  ],
+  "name": "Summit 32",
+  "address": "",
+  "units": 32,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B23M0126PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B23M0126PDEV"
+  ],
+  "name": "Summit View Townhouses (31)",
+  "address": "",
+  "units": 31,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B23M0061PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B23M0061PDEV"
+  ],
+  "name": "Lidgerwood Apartments",
+  "address": "",
+  "units": 27,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B23M0139PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B23M0139PDEV"
+  ],
+  "name": "RiverPoint Multi-Family",
+  "address": "",
+  "units": 25,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2316674BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2316674BLDC"
+  ],
+  "name": "Prose Apartments - 24",
+  "address": "2977 W 14TH AVE",
+  "units": 24,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B22M0105PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B22M0105PDEV"
+  ],
+  "name": "7601 Development-6 Fourplexes",
+  "address": "",
+  "units": 24,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2402843BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2402843BLDC"
+  ],
+  "name": "Broadway Apartments",
+  "address": "1324 W BROADWAY AVE",
+  "units": 18,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B23M0040PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B23M0040PDEV"
+  ],
+  "name": "Kodiak Vanetta Apartments",
+  "address": "",
+  "units": 16,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B24M0056PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B24M0056PDEV"
+  ],
+  "name": "Misty Townhomes",
+  "address": "",
+  "units": 16,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B24M0121PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B24M0121PDEV"
+  ],
+  "name": "Lee St Apartments",
+  "address": "",
+  "units": 14,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B23M0054PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B23M0054PDEV"
+  ],
+  "name": "Sanson 6-plexes (2)",
+  "address": "",
+  "units": 12,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B23M0056PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B23M0056PDEV"
+  ],
+  "name": "Augusta 6-plexes (2)",
+  "address": "",
+  "units": 12,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B23M0132PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B23M0132PDEV"
+  ],
+  "name": "West 2nd Avenue Apartments",
+  "address": "",
+  "units": 12,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B23M0009PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B23M0009PDEV"
+  ],
+  "name": "Monroe Lofts",
+  "address": "",
+  "units": 11,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B23M0087PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B23M0087PDEV"
+  ],
+  "name": "Perry Two 9-Plex",
+  "address": "",
+  "units": 9,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2404031BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2404031BLDC"
+  ],
+  "name": "MHIG Sinto Multi-Family  Will get new address during BLA",
+  "address": "506 W SINTO AVE",
+  "units": 9,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B23M0074PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B23M0074PDEV"
+  ],
+  "name": "West 15th Low Intensity Development",
+  "address": "",
+  "units": 8,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2406223BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2406223BLDC"
+  ],
+  "name": "Lyons Multi-Family",
+  "address": "1911 E LYONS AVE",
+  "units": 6,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2406224BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2406224BLDC"
+  ],
+  "name": "Lyons Multi-Family",
+  "address": "1913 E LYONS AVE",
+  "units": 6,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2406226BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2406226BLDC"
+  ],
+  "name": "Lyons Multi-Family",
+  "address": "1915 E LYONS AVE",
+  "units": 6,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2406227BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2406227BLDC"
+  ],
+  "name": "Lyons Multi-Family",
+  "address": "1917 E LYONS AVE",
+  "units": 6,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2406228BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2406228BLDC"
+  ],
+  "name": "Lyons Multi-Family",
+  "address": "1919 E LYONS AVE",
+  "units": 6,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2406229BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2406229BLDC"
+  ],
+  "name": "Lyons Multi-Family",
+  "address": "1921 E LYONS AVE",
+  "units": 6,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2406230BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2406230BLDC"
+  ],
+  "name": "Lyons Multi-Family",
+  "address": "1923 E LYONS AVE",
+  "units": 6,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2406231BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2406231BLDC"
+  ],
+  "name": "Lyons Multi-Family",
+  "address": "1925 E LYONS AVE",
+  "units": 6,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2406232BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2406232BLDC"
+  ],
+  "name": "Lyons Multi-Family",
+  "address": "1927 E LYONS AVE",
+  "units": 6,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2406233BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2406233BLDC"
+  ],
+  "name": "Lyons Multi-Family",
+  "address": "2003 E LYONS AVE",
+  "units": 6,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2406234BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2406234BLDC"
+  ],
+  "name": "Lyons Multi-Family",
+  "address": "2005 E LYONS AVE",
+  "units": 6,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2406237BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2406237BLDC"
+  ],
+  "name": "Lyons Multi-Family",
+  "address": "2007 E LYONS AVE",
+  "units": 6,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2406238BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2406238BLDC"
+  ],
+  "name": "Lyons Multi-Family",
+  "address": "2009 E LYONS AVE",
+  "units": 6,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B23M0072PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B23M0072PDEV"
+  ],
+  "name": "Martin Street Duplexes",
+  "address": "",
+  "units": 6,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B23M0092PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B23M0092PDEV"
+  ],
+  "name": "Varner Townhouses",
+  "address": "",
+  "units": 6,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B23M0106PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B23M0106PDEV"
+  ],
+  "name": "28th Ave Multi-Family (Duplex & 4-Plex)",
+  "address": "",
+  "units": 6,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B23M0108PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B23M0108PDEV"
+  ],
+  "name": "12th Avenue Multi-Family",
+  "address": "",
+  "units": 5,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2322036BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2322036BLDC"
+  ],
+  "name": "Marietta Townhomes",
+  "address": "1222 E MARIETTA AVE",
+  "units": 4,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2322399BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2322399BLDC"
+  ],
+  "name": "Wolf Townhomes",
+  "address": "3925 E 32ND AVE",
+  "units": 4,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2404216BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2404216BLDC"
+  ],
+  "name": "Williams Townhouse",
+  "address": "2404 W COLLEGE AVE",
+  "units": 4,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2404269BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2404269BLDC"
+  ],
+  "name": "HILLSIDE HAVEN 4-PLEXES - Bldg A",
+  "address": "4107 E 28TH AVE",
+  "units": 4,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2404297BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2404297BLDC"
+  ],
+  "name": "HILLSIDE HAVEN 4-PLEXES - Bldg B",
+  "address": "4107 E 28TH AVE",
+  "units": 4,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2405038BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2405038BLDC"
+  ],
+  "name": "Anna's Homes Phase 2 - 2018 Code",
+  "address": "2332 E 28TH AVE",
+  "units": 4,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B23M0067PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B23M0067PDEV"
+  ],
+  "name": "30th & Ray Apartments",
+  "address": "",
+  "units": 4,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B23M0069PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B23M0069PDEV"
+  ],
+  "name": "Lacrosse Avenue 4-Plex",
+  "address": "",
+  "units": 4,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B23M0117PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B23M0117PDEV"
+  ],
+  "name": "1914 W Bridge 4-Plex",
+  "address": "",
+  "units": 4,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B24M0024PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B24M0024PDEV"
+  ],
+  "name": "Toliver 4-Plex",
+  "address": "",
+  "units": 4,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B24M0049PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B24M0049PDEV"
+  ],
+  "name": "Hunnel Townhouses",
+  "address": "",
+  "units": 4,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B24M0137PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B24M0137PDEV"
+  ],
+  "name": "3-Story Fourplex",
+  "address": "",
+  "units": 4,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B23M0098PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B23M0098PDEV"
+  ],
+  "name": "Townhouses on Greene",
+  "address": "",
+  "units": 3,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2510792BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2510792BLDR"
+  ],
+  "name": "New Duplex - CHECK BUILDER STATUS",
+  "address": "720 W YORK AVE",
+  "units": 2,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2315589BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2315589BLDR"
+  ],
+  "name": "ADU Conversion of Accessory Structure-Owner-Builder",
+  "address": "2701 N MARTIN ST",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2322095BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2322095BLDR"
+  ],
+  "name": "COU - SFR to Duplex Conversion",
+  "address": "1118 W GRACE AVE",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2405251BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2405251BLDR"
+  ],
+  "name": "Alteration to create ADU - Attached-CHECK BUILDER STATUS and FEES",
+  "address": "3927 N CALISPEL ST",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2408956BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2408956BLDR"
+  ],
+  "name": "Demo permit required Addition to create ADU - Detached-Owner Builder",
+  "address": "2307 W COLLEGE AVE",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2409194BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2409194BLDR"
+  ],
+  "name": "Alteration to create ADU - Attached-Owner Builder",
+  "address": "8615 N KELLY CT",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2410417BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2410417BLDR"
+  ],
+  "name": "Set Relocated SFR - SPOKANE HOUSE MOVING LLC",
+  "address": "4218 E FREDERICK AVE",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2406426BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2406426BLDR"
+  ],
+  "name": "New detached ADU -Owner Builder BLA must be recorded before issuance",
+  "address": "7811 N WARREN LN",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2500072BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2500072BLDR"
+  ],
+  "name": "New SFR - One family house detached-HENLEE GROUP LLC",
+  "address": "4205 W BUSH DR",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2500395BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2500395BLDR"
+  ],
+  "name": "New Residential SFR - Owner - Builder See description comments prior to issuance",
+  "address": "3009 N HAMILTON ST",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2500951BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2500951BLDR"
+  ],
+  "name": "New SFR - One family house detached-Owner Builder",
+  "address": "1740 S NETTLETON ST",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2502228BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2502228BLDR"
+  ],
+  "name": "New SFR - One family house detached-CHECK BUILDER STATUS",
+  "address": "4231 W BUSH DR",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2506414BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2506414BLDR"
+  ],
+  "name": "New ADU",
+  "address": "4131 E CONGRESS AVE",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2507844BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2507844BLDR"
+  ],
+  "name": "New SFR - One family house detached-Diamond homes llc",
+  "address": "4244 E 21ST AVE",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2508732BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2508732BLDR"
+  ],
+  "name": "New ADU - detached-Owner Builder",
+  "address": "3908 E 30TH AVE",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2510793BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2510793BLDR"
+  ],
+  "name": "New Detached ADU - CHECK BUILDER STATUS",
+  "address": "724 W YORK AVE",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2511367BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2511367BLDR"
+  ],
+  "name": "New SFR - One family house detached-CHECK BUILDER STATUS",
+  "address": "2320 S KATY CT",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2511951BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2511951BLDR"
+  ],
+  "name": "New SFR - One family house detached-Owner Builder",
+  "address": "4227 W BUSH DR",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2512166BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2512166BLDR"
+  ],
+  "name": "New SFR - One family house detached-Owner Builder",
+  "address": "1746 S NETTLETON ST",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2514305BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2514305BLDR"
+  ],
+  "name": "New ADU - detached-Owner Builder",
+  "address": "2405 W COLUMBIA AVE",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2514794BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2514794BLDR"
+  ],
+  "name": "New SFR - One family house detached-CHECK BUILDER STATUS",
+  "address": "1107 E 27TH AVE",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2514795BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2514795BLDR"
+  ],
+  "name": "New SFR - One family house detached-CHECK BUILDER STATUS",
+  "address": "1111 E 27TH AVE",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2514796BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2514796BLDR"
+  ],
+  "name": "New SFR - One family house detached-CHECK BUILDER STATUS",
+  "address": "1117 E 27TH AVE",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2514797BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2514797BLDR"
+  ],
+  "name": "New SFR - One family house detached-CHECK BUILDER STATUS",
+  "address": "1123 E 27TH AVE",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2515599BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2515599BLDR"
+  ],
+  "name": "New SFR - One family house detached-HAYDEN HOMES LLC",
+  "address": "1527 W 68TH AVE",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2515867BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2515867BLDR"
+  ],
+  "name": "New SFR - One family house detached-HAYDEN HOMES LLC",
+  "address": "1559 W 68TH AVE",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2516278BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2516278BLDR"
+  ],
+  "name": "New SFR - One family house detached-HAYDEN HOMES LLC",
+  "address": "1518 W 68TH AVE",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2516279BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2516279BLDR"
+  ],
+  "name": "New SFR - One family house detached-HAYDEN HOMES LLC",
+  "address": "1510 W 68TH AVE",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2516280BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2516280BLDR"
+  ],
+  "name": "New SFR - One family house detached-HAYDEN HOMES LLC",
+  "address": "1502 W 68TH AVE",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2516281BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2516281BLDR"
+  ],
+  "name": "New SFR - One family house detached-HAYDEN HOMES LLC",
+  "address": "1509 W 67TH AVE",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2516282BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2516282BLDR"
+  ],
+  "name": "New SFR - One family house detached-DIAMOND HOMES LLC",
+  "address": "8302 N UPPER MAYES LN",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2516328BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2516328BLDR"
+  ],
+  "name": "New SFR - One family house detached-Owner Builder",
+  "address": "5203 N LINCOLN ST",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2516447BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2516447BLDR"
+  ],
+  "name": "New SFR - One family house detached-DAVID LARGENT HOMES INC",
+  "address": "104 W 19TH AVE",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2516664BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2516664BLDR"
+  ],
+  "name": "New SFR - One family house detached-HAYDEN HOMES LLC",
+  "address": "1528 W 67TH AVE",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2516665BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2516665BLDR"
+  ],
+  "name": "New SFR - One family house detached-HAYDEN HOMES LLC",
+  "address": "1520 W 67TH AVE",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2516666BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2516666BLDR"
+  ],
+  "name": "New SFR - One family house detached-HAYDEN HOMES LLC",
+  "address": "1504 W 67TH AVE",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2516667BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2516667BLDR"
+  ],
+  "name": "New SFR - One family house detached-HAYDEN HOMES LLC",
+  "address": "1543 W 68TH AVE",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2516668BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2516668BLDR"
+  ],
+  "name": "New SFR - One family house detached-HAYDEN HOMES LLC",
+  "address": "1512 W 67TH AVE",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2516669BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2516669BLDR"
+  ],
+  "name": "New SFR - One family house detached-HAYDEN HOMES LLC",
+  "address": "1501 W 67TH AVE",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2516670BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2516670BLDR"
+  ],
+  "name": "New SFR - One family house detached-HAYDEN HOMES LLC",
+  "address": "1525 W 67TH AVE",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2516749BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2516749BLDR"
+  ],
+  "name": "New SFR - One family house detached-CHECK BUILDER STATUS",
+  "address": "2011 E LONGFELLOW AVE",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2507193BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2507193BLDR"
+  ],
+  "name": "New Townhouse - One family house attached-HUNNEL HOME BUILDERS LLC",
+  "address": "324 E 10TH AVE",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2516767BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2516767BLDR"
+  ],
+  "name": "New townhouse",
+  "address": "328 E 10TH AVE",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2506415BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2506415BLDR"
+  ],
+  "name": "COU to create ADU - Detached-Owner Builder",
+  "address": "307 E GORDON AVE",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2507822BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2507822BLDR"
+  ],
+  "name": "COU - Addition & Alteration/Increase Dwelling Units-Owner Builder",
+  "address": "1204 W PROVIDENCE AVE",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2513587BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2513587BLDR"
+  ],
+  "name": "VERIFY CONTRACTOR Convert Detached Garage into ADU",
+  "address": "1224 W YORK AVE",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2513984BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2513984BLDR"
+  ],
+  "name": "Addition to create ADU - Attached-Owner Builder",
+  "address": "4504 S MADELIA ST",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2514752BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "permits": [
+   "B2514752BLDR"
+  ],
+  "name": "Alteration to create ADU - Attached",
+  "address": "3207 E MARIE CT",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
   "key": "B2519251BLDC",
   "source": "weekly permit report",
   "permits": [
@@ -1380,15 +3204,67 @@
   "url": "https://static.spokanecity.org/documents/chhs/funding-opportunities/2025-affordable-housing-and-tbra-funded-amounts.pdf"
  },
  {
-  "key": "B2307319",
+  "key": "B2218726",
   "source": "monthly permit report (Larget Projects Issued, as of 2023-10-01)",
   "permits": [
-   "B2307319"
+   "B2218726"
   ],
   "name": "Total:",
-  "address": "",
+  "address": "2026-04-09 00:00:00",
+  "units": 574,
+  "estCost": 158016293,
+  "date": "2023-10-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2303610",
+  "source": "monthly permit report (Larget Projects Issued, as of 2023-10-01)",
+  "permits": [
+   "B2303610",
+   "B2303611",
+   "B2303612",
+   "B2303613",
+   "B2303614"
+  ],
+  "name": "Hatch Gardens",
+  "address": "819 S Hatch",
+  "units": 97,
+  "estCost": 13404474,
+  "date": "2023-10-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2219965",
+  "source": "monthly permit report (Larget Projects Issued, as of 2023-10-01)",
+  "permits": [
+   "B2219965"
+  ],
+  "name": "Peyton Building COU",
+  "address": "10 N Post",
   "units": 96,
-  "estCost": 34012609,
+  "estCost": 12000000,
+  "date": "2023-10-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2305984",
+  "source": "monthly permit report (Larget Projects Issued, as of 2023-10-01)",
+  "permits": [
+   "B2305984"
+  ],
+  "name": "The District Apartments Bldg 2B",
+  "address": "1015 E MLK, Jr Way",
+  "units": 89,
+  "estCost": 11451125,
   "date": "2023-10-01",
   "status": "Approved",
   "description": "",
@@ -1401,10 +3277,44 @@
   "permits": [
    "B2220472"
   ],
-  "name": "North Foothills Apartments",
-  "address": "1651 E North Foothills Dr",
-  "units": 36,
-  "estCost": 8500000,
+  "name": "The Riverview Heights",
+  "address": "1841 E Upriver",
+  "units": 82,
+  "estCost": 42000000,
+  "date": "2023-10-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2222085",
+  "source": "monthly permit report (Larget Projects Issued, as of 2023-10-01)",
+  "permits": [
+   "B2222085",
+   "B2222086",
+   "B2222087"
+  ],
+  "name": "River Family Haven Complex",
+  "address": "2720-52 W Elliott",
+  "units": 72,
+  "estCost": 17977672,
+  "date": "2023-10-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2307319",
+  "source": "monthly permit report (Larget Projects Issued, as of 2023-10-01)",
+  "permits": [
+   "B2307319"
+  ],
+  "name": "Riverpoint Multifamily",
+  "address": "643 N Riverpoint",
+  "units": 64,
+  "estCost": 10000000,
   "date": "2023-10-01",
   "status": "Approved",
   "description": "",
@@ -1428,19 +3338,15 @@
   "reportUrl": ""
  },
  {
-  "key": "B2303610",
+  "key": "B2222646",
   "source": "monthly permit report (Larget Projects Issued, as of 2023-10-01)",
   "permits": [
-   "B2303610",
-   "B2303611",
-   "B2303612",
-   "B2303613",
-   "B2303614"
+   "B2222646"
   ],
-  "name": "Great Northern Flats Apartments",
-  "address": "4747 N Haven St",
-  "units": 29,
-  "estCost": 4000000,
+  "name": "The Crest At Riverview Apartments",
+  "address": "1777 E Upriver Dr",
+  "units": 31,
+  "estCost": 10455258,
   "date": "2023-10-01",
   "status": "Approved",
   "description": "",
@@ -1457,22 +3363,6 @@
   "address": "811 N Iron Bridge",
   "units": 170,
   "estCost": 25000000,
-  "date": "2022-11-15",
-  "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B22M0084PDEV",
-  "source": "monthly permit report (Significant PDEV & MFTEs, as of 2022-11-15)",
-  "permits": [
-   "B22M0084PDEV"
-  ],
-  "name": "Spokane Falls Multi-Family Mixed Use",
-  "address": "7 W Spokane Falls",
-  "units": 167,
-  "estCost": 40000000,
   "date": "2022-11-15",
   "status": "Pre-Application",
   "description": "",
