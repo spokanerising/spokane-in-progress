@@ -2844,8 +2844,36 @@ const Sheets = (() => {
     wire("list");
     wire("detail");
     wireEdgeBack();
-    // Searching is a list thing: the sheet comes up to meet the keyboard.
-    el.search.addEventListener("focus", () => { if (out.phone() && out.at !== "full") out.set("full"); });
+    // Searching is a list thing: the sheet comes up to meet the keyboard. It
+    // jumps up (no slide) as the finger lifts, and only then is the field
+    // focused: if the field is still low when the keyboard opens, Safari
+    // scrolls the whole page up to show it, and once the sheet has risen the
+    // top of the app is left off the screen (#117).
+    const raise = () => {
+      if (!out.phone() || out.at === "full") return;
+      el.panel.classList.add("is-dragging");   // no transition
+      out.set("full");
+      void el.panel.offsetHeight;
+      el.panel.classList.remove("is-dragging");
+    };
+    el.search.addEventListener("touchend", (e) => {
+      if (!out.phone() || out.at === "full" || document.activeElement === el.search) return;
+      e.preventDefault();   // stop Safari's own focus, which would scroll first
+      raise();
+      el.search.focus({ preventScroll: true });
+    }, { passive: false });
+    el.search.addEventListener("focus", () => {
+      raise();
+      // Undo any scroll Safari did anyway; the app never scrolls the page itself.
+      const unpan = () => { if (window.scrollY || document.documentElement.scrollTop) window.scrollTo(0, 0); };
+      unpan();
+      setTimeout(unpan, 350);   // after the keyboard has finished opening
+    });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", () => {
+        if (document.activeElement === el.search && window.scrollY) window.scrollTo(0, 0);
+      });
+    }
     document.querySelectorAll('.tabbar__tab[data-tab="map"], .tabbar__tab[data-tab="list"]').forEach((a) => {
       a.addEventListener("click", (e) => {
         if (!out.phone() || e.metaKey || e.ctrlKey || e.shiftKey) return;
