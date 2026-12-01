@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-01T07:38:09.227478+00:00",
+  "builtAt": "2026-12-01T07:38:55.894914+00:00",
   "sourceDates": {
     "monthlyTables": "2026-05-31",
     "zoning": "2026-11-27",
@@ -9883,9 +9883,9 @@
       "lastVerified": "2026-12-01",
       "projectType": "Townhomes",
       "units": 10,
-      "unitsSource": "permit description",
+      "unitsSource": "city weekly permit report, permit description",
       "stories": null,
-      "description": "",
+      "description": "New 4 Bedroom Duplex with covered entry area.",
       "permitNumbers": [
         "B2322426BLDR",
         "B2322482BLDR",
@@ -9943,7 +9943,9 @@
       "imageCredit": "",
       "docUrl": "",
       "docLabel": "",
-      "sourceUrls": [],
+      "sourceUrls": [
+        "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-03-08.pdf"
+      ],
       "autoAdded": true,
       "fields": [
         {
@@ -9962,6 +9964,11 @@
           "kind": "text"
         },
         {
+          "label": "Estimated cost",
+          "value": "$1,200,000",
+          "kind": "text"
+        },
+        {
           "label": "Plat",
           "value": "West Mission Ave Townhomes: 2-lot short plat; preliminary plat on file",
           "kind": "text"
@@ -9973,7 +9980,7 @@
         },
         {
           "label": "Source",
-          "value": "City of Spokane permit records",
+          "value": "City of Spokane permit records and weekly permit report",
           "kind": "text"
         }
       ],
@@ -10049,6 +10056,11 @@
         {
           "date": "2024-02-20",
           "label": "Water meter permit filed",
+          "estimated": false
+        },
+        {
+          "date": "2026-03-05",
+          "label": "Building permit issued",
           "estimated": false
         },
         {

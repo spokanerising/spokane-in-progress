@@ -1,4 +1,28 @@
 {
+  "daily-activity-report-2026-03-08.pdf:4ae78a863a0e1bcc:v3": {
+    "from": "3/1/2026",
+    "permits": 115,
+    "read_at": "2026-12-01T07:38:36+00:00",
+    "summary_new_units": 9,
+    "to": "3/8/2026",
+    "units": 9
+  },
+  "daily-activity-report-2026-03-15.pdf:7f0dd6a9d507ed74:v3": {
+    "from": "3/8/2026",
+    "permits": 85,
+    "read_at": "2026-12-01T07:38:38+00:00",
+    "summary_new_units": 2,
+    "to": "3/15/2026",
+    "units": 2
+  },
+  "daily-activity-report-2026-03-22.pdf:44c98efd9129b9ef:v3": {
+    "from": "3/15/2026",
+    "permits": 115,
+    "read_at": "2026-12-01T07:38:40+00:00",
+    "summary_new_units": 6,
+    "to": "3/22/2026",
+    "units": 6
+  },
   "daily-activity-report-2026-03-29.pdf:65380feec1c9a868:v3": {
     "from": "3/22/2026",
     "permits": 116,
