@@ -62,56 +62,77 @@
 
   <div class="stats" id="stats" aria-live="polite"></div>
 
-  <section class="section" aria-labelledby="h-charts">
-    <h2 id="h-charts" class="section__hed">The pipeline, by the numbers</h2>
-    <p id="charts-intro">Every bar below counts homes in projects this map tracks, colored by how far along each project is. Darker means further along.</p>
-    <p class="aside">These counts have limits. Some projects are missing or have no unit count yet, and they won’t match the city’s own reports. <a href="/about#h-limits">What this map can’t tell you</a> · <a href="/about#h-differ">Why these numbers differ from the city’s</a></p>
-    <div class="chartkey">
-      <div class="measure countswitch" role="group" aria-label="Count">
-        <button type="button" data-count="homes" aria-pressed="true">Homes</button>
-        <button type="button" data-count="projects" aria-pressed="false">Projects</button>
-      </div>
-      <ul class="legend" id="legend" aria-label="Stages: pick one to highlight it on every chart"></ul>
-      <p class="chartkey__hint">Pick a stage to highlight it. Hover or tap a bar, dot or square for details.</p>
+  <nav class="jumpbar" aria-label="On this page">
+    <a href="#pipeline">Pipeline</a><a href="#what">What</a><a href="#where">Where</a><a href="#context">Context</a><a href="#time">Over time</a><a href="#data">Data</a>
+  </nav>
+
+  <div class="chartkey">
+    <div class="measure countswitch" role="group" aria-label="Count">
+      <button type="button" data-count="homes" aria-pressed="true">Homes</button>
+      <button type="button" data-count="projects" aria-pressed="false">Projects</button>
     </div>
+    <ul class="legend" id="legend" aria-label="Stages: pick one to highlight it on every chart"></ul>
+    <p class="chartkey__hint"><span id="charts-intro">Bars count homes, colored by stage; darker is further along.</span> Pick a stage to highlight it; hover or tap for details.</p>
+  </div>
+  <p class="caveat">Counts are a floor: some projects are missing or have no unit count yet. <a href="/about#h-limits">Limits</a> · <a href="/about#h-differ">Why these differ from the city’s numbers</a></p>
 
-    <h3 class="subhed" id="h-stand">Where things stand</h3>
+  <section class="section" id="pipeline" aria-labelledby="h-pipeline">
+    <h2 id="h-pipeline" class="section__hed">The pipeline</h2>
+    <p class="section__lede">Every project from a first meeting with the city to move-in, and the handful of big ones that carry the totals.</p>
     <figure class="chart" id="chart-flow"></figure>
-    <figure class="chart" id="chart-stage"></figure>
     <figure class="chart" id="chart-top"></figure>
-    <figure class="chart" id="chart-size"></figure>
+  </section>
 
-    <h3 class="subhed" id="h-what">What’s being built</h3>
+  <section class="section" id="what" aria-labelledby="h-what">
+    <h2 id="h-what" class="section__hed">What’s being built</h2>
+    <p class="section__lede">The kinds of buildings in the pipeline, and how big they are.</p>
     <figure class="chart" id="chart-type"></figure>
     <figure class="chart" id="chart-middle"></figure>
-    <figure class="chart" id="chart-density"></figure>
+    <figure class="chart" id="chart-size"></figure>
+  </section>
 
-    <h3 class="subhed" id="h-where">Where</h3>
-    <figure class="chart" id="chart-district"></figure>
+  <section class="section" id="where" aria-labelledby="h-where">
+    <h2 id="h-where" class="section__hed">Where</h2>
+    <p class="section__lede">Which neighborhoods, which zones, and how close to a frequent bus.</p>
     <figure class="chart" id="chart-hood"></figure>
     <figure class="chart" id="chart-zone"></figure>
-    <figure class="chart" id="chart-transit"></figure>
     <figure class="chart" id="chart-scatter"></figure>
-    <figure class="chart" id="chart-desig"></figure>
-    <figure class="chart" id="chart-wildfire"></figure>
-    <figure class="chart" id="chart-tracts"></figure>
+  </section>
 
-    <h3 class="subhed" id="h-time">Over time</h3>
+  <section class="section" id="context" aria-labelledby="h-context">
+    <h2 id="h-context" class="section__hed">Context</h2>
+    <p class="section__lede">Where the projects sit against public programs, neighborhood incomes and wildfire risk.</p>
+    <figure class="chart" id="chart-desig"></figure>
+    <figure class="chart" id="chart-tracts"></figure>
+    <figure class="chart" id="chart-wildfire"></figure>
+  </section>
+
+  <section class="section" id="time" aria-labelledby="h-time">
+    <h2 id="h-time" class="section__hed">Over time</h2>
+    <p class="section__lede">When projects first reached the city, and how fast Spokane is permitting homes against its 2046 target.</p>
     <figure class="chart" id="chart-quarter"></figure>
     <figure class="chart" id="chart-history" hidden></figure>
+    <div id="target" hidden>
+      <h3 id="h-target" class="section__sub">Toward the 2046 housing target</h3>
+      <p id="target-intro"></p>
+      <figure class="chart" id="chart-target"></figure>
+      <p class="aside" id="target-caveats"></p>
+    </div>
   </section>
 
-  <section class="section" id="target" aria-labelledby="h-target" hidden>
-    <h2 id="h-target" class="section__hed">Toward the 2046 housing target</h2>
-    <p id="target-intro"></p>
-    <figure class="chart" id="chart-target"></figure>
-    <p class="aside" id="target-caveats"></p>
-  </section>
-
-  <section class="section" aria-labelledby="h-data">
+  <section class="section" id="data" aria-labelledby="h-data">
     <h2 id="h-data" class="section__hed">Use the data</h2>
-    <p>Download every project on the map as a spreadsheet, with stage, building type, units, neighborhood council, council district, first filing date and permit numbers. Each chart above also has its own download, as an image or as data.</p>
+    <p>Download every project on the map as a spreadsheet, with stage, building type, units, neighborhood council, council district, first filing date and permit numbers. Each chart also has its own download, as an image or as data.</p>
     <p><button type="button" class="button" id="download">Download projects (CSV)</button></p>
+    <h3 id="h-numbers" class="section__sub">About these numbers</h3>
+    <ul class="notes">
+      <li>Project counts come from City of Spokane permit records, compiled by Spokane in Progress<span id="notes-asof"></span>. The 2046 target chart uses the city’s own monthly totals, which count every new home, ADUs and houses included.</li>
+      <li>A project counts where its map point falls: neighborhood, council district, zone, Census tract and designated areas.</li>
+      <li>“Frequent transit” is a stop where at least one route runs every 15 minutes or better, 10 a.m. to 2 p.m. on weekdays, from Spokane Transit’s schedules. Distances are straight lines.</li>
+      <li>Building types are worked out from permit descriptions and unit counts. Middle housing follows Washington’s definition: duplexes through sixplexes, townhouses, stacked flats, courtyard apartments and cottage housing.</li>
+      <li>“Complete” undercounts finished housing: projects already done when the map first found them are left off.</li>
+      <li>Other sources: Washington DNR (wildfire), U.S. Census Bureau (tracts), U.S. Treasury and HUD (designated areas). Each chart’s download carries its full note and source.</li>
+    </ul>
     <p>Words like “plan review” or “finaled” are defined in the <a href="/glossary">Glossary</a>. Spot a mistake? Email <a href="mailto:spokanerising@gmail.com">spokanerising@gmail.com</a>.</p>
   </section>
 </main>

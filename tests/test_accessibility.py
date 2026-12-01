@@ -187,10 +187,10 @@ with sync_playwright() as pw:
     ctx = b.new_context(viewport=VIEWPORTS["desktop"]); pg = ctx.new_page(); wire(pg, site)
     STATES["stats"](pg)
     check(pg.locator('[role="img"]').count() == 0, "no chart is hidden inside role=img")
-    check(pg.locator("#chart-density .strip__list a").count() == pg.locator("#chart-density .strip__dot").count() > 0, "every density dot has a link in the list")
-    check(pg.evaluate("[...document.querySelectorAll('.strip__dot')].every(a => a.tabIndex === -1 && a.closest('[aria-hidden=true]'))"), "the dots themselves are a picture")
-    check("approved" in pg.locator("#chart-district .bars__value .visually-hidden").first.text_content() or
-          "applied" in pg.locator("#chart-district .bars__value .visually-hidden").first.text_content(), "bars spell out the stage split")
+    check(pg.locator("#chart-scatter .visually-hidden table tbody tr").count() == pg.locator("#chart-scatter .scatter__dot").count() > 0, "every scatter dot has a row in its table")
+    check("approved" in pg.locator("#chart-type .bars__value .visually-hidden").first.text_content() or
+          "applied" in pg.locator("#chart-type .bars__value .visually-hidden").first.text_content() or
+          "under construction" in pg.locator("#chart-type .bars__value .visually-hidden").first.text_content(), "bars spell out the stage split")
     ctx.close()
 
     # ---- zero-count chips stay readable (4.5:1, not faded) -----------------

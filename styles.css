@@ -1229,6 +1229,20 @@ body.page {
 
 .subhed { margin: 28px 0 8px; font-size: var(--fs-ui); font-weight: 700; letter-spacing: var(--ls-caps); text-transform: uppercase; }
 
+/* Stats page sections (issue 110): a jump bar, section ledes and subheads, a
+   one-line caveat, a chart's dek, and the notes at the foot. */
+.jumpbar { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 20px 0 0; padding: 4px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font-size: var(--fs-ui); font-weight: 600; }
+.jumpbar a { display: inline-flex; align-items: center; min-height: 28px; color: var(--ink-2); text-decoration: none; }
+.jumpbar a:hover { color: var(--ink); text-decoration: underline; }
+.article .caveat { margin: 10px 0 0; font-size: var(--fs-ui); line-height: 1.45; color: var(--muted); }
+.article .section__lede { font-size: var(--fs-body); color: var(--ink-2); margin-bottom: 0; }
+.section__sub { margin: 36px 0 10px; font-family: var(--display); font-stretch: var(--display-stretch); font-weight: var(--display-weight); font-size: var(--fs-h3); line-height: 1.2; }
+.section[id] { scroll-margin-top: 16px; }
+.article .chart__dek { margin: -2px 0 10px; font-size: var(--fs-ui); line-height: 1.4; color: var(--ink-2); }
+.article .notes { padding-left: 18px; font-size: var(--fs-ui); line-height: 1.5; color: var(--ink-2); }
+.article .notes li { margin: 0 0 6px; }
+.stat small { font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; }
+
 /* Charts. They may run wider than the text column on big screens. */
 .chart {
   margin: 30px 0 0;
@@ -1300,27 +1314,6 @@ body.page {
 .bars__label small { display: block; font-size: var(--fs-xs); color: var(--muted); }
 
 /* Density: one dot per project on a log scale. */
-.strip { padding: 0 6px; }
-/* The density strip's projects as a list: the keyboard and screen-reader way
-   in, and a full-size link for every dot. */
-.strip__list ol { margin: 8px 0 0; padding-left: 1.6em; columns: 2 22em; column-gap: 28px; line-height: 1.45; }
-.strip__list li { break-inside: avoid; margin: 0 0 6px; }
-.strip__list li span { color: var(--muted); }
-.strip__plot { position: relative; border-bottom: 1px solid var(--ink); }
-.strip__dot {
-  position: absolute;
-  width: 9px; height: 9px;
-  margin: -4.5px 0 0 -4.5px;
-  border-radius: 50%;
-  box-shadow: 0 0 0 1px var(--paper);
-}
-.strip__dot:hover, .strip__dot:focus-visible { box-shadow: 0 0 0 2px var(--ink); z-index: 1; }
-.strip__median { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dashed var(--ink-2); }
-.strip__median span { position: absolute; top: 0; left: 5px; font-size: var(--fs-xs); font-weight: 600; white-space: nowrap; color: var(--ink-2); }
-.strip__axis { position: relative; height: 20px; }
-.strip__tick { position: absolute; top: 4px; transform: translateX(-50%); font-size: var(--fs-xs); color: var(--muted); }
-.strip__tick::before { content: ""; position: absolute; top: -4px; left: 50%; height: 4px; border-left: 1px solid var(--ink); }
-.strip__unit { margin: 2px 0 0; text-align: center; font-size: var(--fs-xs); color: var(--muted); }
 
 .linechart svg { display: block; overflow: visible; }
 

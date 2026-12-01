@@ -49,21 +49,21 @@ with sync_playwright() as pw:
     pg.add_style_tag(content="html { scroll-behavior: auto !important; }")
     # Every chart the page drew, counted from the page itself, so adding a
     # chart doesn't turn this test red (#79). These ones must always be there.
-    ALWAYS = ["flow", "stage", "top", "size", "type", "middle", "density", "district", "hood", "zone", "transit", "scatter", "desig", "tracts", "quarter"]
+    ALWAYS = ["flow", "top", "type", "middle", "size", "hood", "zone", "scatter", "desig", "tracts", "quarter"]
     drawn = pg.eval_on_selector_all("figure.chart:not([hidden])", "els => els.filter(e => e.children.length).map(e => e.id.slice(6))")
     IDS = pg.eval_on_selector_all("figure.chart:not([hidden])", "els => els.filter(e => e.querySelector('.chart__tools')).map(e => e.id.slice(6))")
     check(set(ALWAYS) <= set(drawn), f"charts missing from the page: {sorted(set(ALWAYS) - set(drawn))}")
     check(IDS == drawn, f"a download button under every chart; none under {sorted(set(drawn) - set(IDS))}")
     check(pg.locator(".chart__tools .iconbtn[aria-label='Download this chart']").count() == len(IDS), "each is a labelled icon")
     check(pg.locator("#chart-history").is_hidden(), "no pipeline-over-time chart without 30 days of history")
-    pg.locator("#chart-district").screenshot(path=f"{SHOTS}/p5-page-district.png")
+    check(not set(drawn) & {"stage", "density", "district", "transit"}, "the charts cut in #110 stay gone")
+    pg.locator("#chart-hood").screenshot(path=f"{SHOTS}/p5-page-hood.png")
 
     counted = [p for p in P if units(p)]
-    expect_rows = {"type": None, "district": len({p["councilDistrict"] for p in P if p.get("councilDistrict") is not None}),
-                   "hood": 12, "size": 5, "quarter": None, "stage": None, "top": 10, "middle": None, "zone": None, "transit": 4,
+    n_districts = len({p["councilDistrict"] for p in P if p.get("councilDistrict") is not None})
+    expect_rows = {"type": None, "hood": 12, "size": 5, "quarter": None, "top": 10, "middle": None, "zone": None, "wildfire": 5,
                    "flow": len({p["status"] for p in P if p["status"] != "Stalled"}),
                    "scatter": sum(1 for p in P if (p.get("homesPerAcre") or 0) > 0 and p.get("transitMiles") is not None),
-                   "density": sum(1 for p in P if (p.get("homesPerAcre") or 0) > 0),
                    "desig": 6, "tracts": None}   # desig: 3 areas + MFTE header + its 2 areas
     for n, cid in enumerate(IDS):
         if n and n % 3 == 0:
@@ -104,26 +104,14 @@ with sync_playwright() as pw:
         rows = list(csv.DictReader(io.StringIO(open(dl.value.path(), encoding="utf-8-sig").read())))
         if expect_rows.get(cid) is not None:
             check(len(rows) == expect_rows[cid], f"{cid}: {len(rows)} rows")
-        if cid == "district":
-            for r in rows:
-                d = int(r["label"].split()[-1])
-                check(int(r["homes"]) == sum(units(p) for p in P if p.get("councilDistrict") == d), f"district {d} homes")
-                check(int(r["projects"]) == sum(1 for p in P if p.get("councilDistrict") == d), f"district {d} projects")
-                check(sum(int(v) for k, v in r.items() if k.startswith("homes_")) == int(r["homes"]), "stage columns add up")
-            page_vals = pg.eval_on_selector_all("#chart-district .bars__value > b", "els => els.map(e => +e.textContent.replace(/,/g, ''))")
-            check(page_vals == [int(r["homes"]) for r in rows], f"CSV matches the page {page_vals}")
         if cid == "quarter":
             check(sum(int(r["projects"]) for r in rows) == sum(1 for p in P if any(x.get("opened") for x in p.get("permits") or [])), "every dated project in one quarter")
         if cid == "size":
             check(sum(int(r["projects"]) for r in rows) == len(P), "size rows cover every project")
-        if cid == "stage":
-            check(sum(int(r["homes"]) for r in rows if r["label"] != "(all)") == sum(units(p) for p in P), "stage rows cover every home")
         if cid == "top":
             want = sorted((units(p) for p in P), reverse=True)[:10]
             check([int(r["homes"]) for r in rows] == want, "top 10 by homes, largest first")
             check(pg.locator("#chart-top .bars__label a").count() == 10, "each links to its project")
-        if cid == "transit":
-            check(sum(int(r["homes"]) for r in rows) == sum(units(p) for p in P if p.get("transitMiles") is not None), "transit bands cover every home")
         if cid == "middle":
             mid = [p for p in counted if p.get("middleHousing")]
             check(sum(int(r["homes"]) for r in rows if r["group"] == "Middle housing") == sum(units(p) for p in mid), "middle housing's homes, by stage")
@@ -133,15 +121,35 @@ with sync_playwright() as pw:
             check(sum(int(r["homes"]) for r in rows) == sum(units(p) for p in P if p["status"] != "Stalled"), "the flow covers every home not stalled")
         if cid == "scatter":
             check(pg.locator("#chart-scatter .scatter__dot").count() == len(rows), "one dot per row")
-        if cid == "density":
-            check(pg.locator("#chart-density .strip__dot").count() == len(rows), "one dot per project")
+        if cid == "zone":
+            check(sum(int(r["homes"]) for r in rows) == sum(units(p) for p in P if p.get("zoneBase")), "zone families cover every zoned home")
         if cid == "type":
             groups = {r["group"] for r in rows}
             check({"Middle housing", "Other housing"} <= groups, groups)
         pg.wait_for_function("!document.querySelector('.chart__tools [aria-busy]')")
 
+    # Council districts: the neighborhood chart's switch (#110); its download follows.
+    pg.locator("#chart-hood [data-ctl='place'][data-value='district']").click()
+    with pg.expect_download() as dl:
+        open_menu(pg.locator("#chart-hood .chart__tools")); pg.locator('.menu [data-item="csv"]').click()
+    check("-chart-by-council-district.csv" in dl.value.suggested_filename, dl.value.suggested_filename)
+    rows = list(csv.DictReader(io.StringIO(open(dl.value.path(), encoding="utf-8-sig").read())))
+    check(len(rows) == n_districts, f"district: {len(rows)} rows")
+    for r in rows:
+        d = int(r["label"].split()[-1])
+        check(int(r["homes"]) == sum(units(p) for p in P if p.get("councilDistrict") == d), f"district {d} homes")
+        check(int(r["projects"]) == sum(1 for p in P if p.get("councilDistrict") == d), f"district {d} projects")
+        check(sum(int(v) for k, v in r.items() if k.startswith("homes_")) == int(r["homes"]), "stage columns add up")
+    page_vals = pg.eval_on_selector_all("#chart-hood .bars__value > b", "els => els.map(e => +e.textContent.replace(/,/g, ''))")
+    check(page_vals == [int(r["homes"]) for r in rows], f"CSV matches the page {page_vals}")
+    # Census tracts: income or rent burden, one at a time; the download follows.
+    pg.locator("#chart-tracts [data-ctl='tract'][data-value='burden']").click()
+    check("rent-burdened" in pg.locator("#chart-tracts .chart__title").inner_text(), "the tract switch shows rent burden")
+    check(pg.evaluate("CHARTS.tracts.slug") == "by-census-tract-rent-burden", "and downloads it")
+    check(pg.locator("#chart-desig .chart__tools").count() == 1 and pg.locator("#chart-tracts .chart__tools").count() == 1, "downloads survive the redraw")
+
     # Colors: the stacked chart images use the stage colors
-    img = Image.open(f"{SHOTS}/p5-district.png").convert("RGB").resize((600, 300))
+    img = Image.open(f"{SHOTS}/p5-type.png").convert("RGB").resize((600, 300))
     px = list(img.getdata())
     hits = sum(1 for p in px if any(sum(abs(a - b) for a, b in zip(p, c)) < 30 for c in stage_colors))
     check(hits > 200, f"stage-colored bars drawn ({hits})")
