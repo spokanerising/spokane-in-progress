@@ -18,22 +18,6 @@
   "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00115&agencyCode=SPOKANE&IsToShowInspection="
  },
  {
-  "key": "B26M0031PDEV",
-  "source": "monthly permit report (PDEV-MFTEs, as of 2026-08-01)",
-  "permits": [
-   "B26M0031PDEV"
-  ],
-  "name": "Stirling Heights Townhomes (27 bldgs)",
-  "address": "",
-  "units": 111,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
   "key": "B24M0105PDEV",
   "source": "monthly permit report (PDEV-MFTEs, as of 2026-08-01)",
   "permits": [
@@ -3446,5 +3430,21 @@
   "parcelId": "",
   "reportUrl": "",
   "url": "https://github.com/spokanerising/spokane-in-progress/edit/main/data/projects/hand-kodiak-lacey-townhomes.json"
+ },
+ {
+  "key": "FILE-HAND-STIRLING-HEIGHTS-TOWNHOMES-27-BLDGS",
+  "kind": "fix",
+  "source": "your project file: no map location. Add lat and lng (or a parcel number) to the file",
+  "permits": [],
+  "name": "Stirling Heights Townhomes (27 bldgs)",
+  "address": "",
+  "units": 111,
+  "estCost": null,
+  "date": "",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": "",
+  "url": "https://github.com/spokanerising/spokane-in-progress/edit/main/data/projects/hand-stirling-heights-townhomes-27-bldgs.json"
  }
 ]
