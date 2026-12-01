@@ -110,6 +110,15 @@ with sync_playwright() as pw:
     btns.nth(1).click()
     check(pg.locator(".bars__seg.is-dim").count() == 0, "a second click clears it")
 
+    # ---- The key: sentence-case stages, and pinned once scrolled past (issue 110).
+    check("Under construction" in pg.locator("#legend").inner_text() and "Construction" not in pg.locator("#legend").inner_text(), "stage names in sentence case")
+    pg.locator("#chart-zone").scroll_into_view_if_needed(); pg.wait_for_timeout(300)
+    key = pg.locator(".chartkey")
+    check("is-stuck" in key.get_attribute("class") and abs(key.bounding_box()["y"]) < 2, "the key pins to the top while the charts scroll")
+    check(pg.locator(".chartkey__hint").is_hidden(), "and drops its hint")
+    pg.evaluate("window.scrollTo(0, 0)"); pg.wait_for_timeout(300)
+    check("is-stuck" not in key.get_attribute("class"), "and lets go at the top")
+
     # ---- Sorting and show all.
     hood = pg.locator("#chart-hood")
     hood.locator("[data-ctl='hood'][data-value='az']").click()
@@ -120,9 +129,18 @@ with sync_playwright() as pw:
     n_hoods = len({p.get("neighborhoodCouncil") for p in P if p.get("neighborhoodCouncil")})
     check(hood.locator(".bars__row").count() == n_hoods, f"show all lists all {n_hoods} neighborhood councils")
     check(f"All {n_hoods}" in hood.locator(".chart__title").inner_text(), "the title says so")
-    hood.locator("[data-ctl='hood'][data-value='projects']").click()
-    counts = [int(t.split()[0].replace(",", "")) for t in hood.locator(".bars__n").all_inner_texts()]
-    check(counts == sorted(counts, reverse=True), "Most projects sorts by projects")
+    check(hood.locator("[data-ctl='hood']").count() == 2, "one sort, Largest or A–Z: the page switch picks homes or projects (issue 110)")
+    hood.locator("[data-ctl='hood'][data-value='most']").click()
+    vals = [int(v.replace(",", "")) for v in hood.locator(".bars__value > b").all_inner_texts()]
+    check(vals == sorted(vals, reverse=True), "Largest sorts by homes")
+    hood.locator("[data-ctl='hoodAll'][data-value='12']").click()
+    by_hood = {}
+    for p in P:
+        if p.get("neighborhoodCouncil"):
+            by_hood[p["neighborhoodCouncil"]] = by_hood.get(p["neighborhoodCouncil"], 0) + units(p)
+    lead = sorted(by_hood, key=lambda h: -by_hood[h])[:3]
+    check(hood.locator(".chart__title").inner_text().startswith(f"{lead[0]}, {lead[1]} and {lead[2]} hold"), "the headline names the three leaders")
+    hood.locator("[data-ctl='hoodAll'][data-value='all']").click()
 
     top = pg.locator("#chart-top")
     top.locator("[data-ctl='top'][data-value='25']").click()
@@ -173,6 +191,8 @@ with sync_playwright() as pw:
     pg.locator("#chart-hood").screenshot(path=f"{SHOTS}/98-projects-district.png")
     pg.locator("#chart-hood [data-ctl='place'][data-value='hood']").click()
     check(pg.locator("#chart-hood .bars__row").count() == n_hoods, "the sort survives the switch")
+    counts = [int(v.replace(",", "")) for v in pg.locator("#chart-hood .bars__value > b").all_inner_texts()]
+    check(counts == sorted(counts, reverse=True), "in Projects, Largest sorts by projects")
 
     pg.goto(f"{SITE}/stats.html?count=projects")
     pg.wait_for_selector("#chart-quarter .chart__tools")
@@ -269,7 +289,7 @@ with sync_playwright() as pw:
     check(pg.locator("#chart-middle .waffle__cell.is-on").count() == block.count(), "the whole block lights up")
     text = pg.locator(".chartcard").inner_text()
     want = sum(units(p) for p in counted if not p.get("middleHousing") and p["status"] == s_cell)
-    check("Other housing" in text and s_cell in text and f"{want:,} home" in text and "other housing’s homes" in text, f"the block's card: {text!r}")
+    check("Other housing" in text and s_cell.lower() in text.lower() and f"{want:,} home" in text and "other housing’s homes" in text, f"the block's card: {text!r}")
     check("type=apartments" in pg.locator(".chartcard__more").get_attribute("href"), "its map link filters to other housing")
     boxes = [block.nth(i).bounding_box() for i in range(block.count())]
     check(not any(overlaps(card_box(pg), bx) for bx in boxes), "the card covers none of the block")
