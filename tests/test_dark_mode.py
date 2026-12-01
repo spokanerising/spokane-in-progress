@@ -125,7 +125,7 @@ with sync_playwright() as pw:
 
     # ---- Stats ------------------------------------------------------------------
     pg.goto(f"{SITE}/stats.html")
-    pg.wait_for_selector("#chart-stage .chart__tools")
+    pg.wait_for_selector("#chart-type .chart__tools")
     seg = pg.evaluate("() => getComputedStyle(document.querySelector('.bars__seg')).backgroundColor")
     check(seg in {rgb(c) for c in DS}, f"Stats bars use the dark stage colors: {seg}")
     n = pg.evaluate("document.querySelectorAll('.chart__tools').length")
@@ -136,12 +136,12 @@ with sync_playwright() as pw:
     pg.evaluate("() => Theme.set('dark')")
     pg.wait_for_timeout(500)
     check(pg.evaluate("document.querySelectorAll('.chart__tools').length") == n, "redrawing doesn't double the download buttons")
-    pg.locator("#chart-stage .chart__tools button").click()
+    pg.locator("#chart-type .chart__tools button").click()
     with pg.expect_download(timeout=60000) as dl:
         pg.locator('.menu [data-item="png"]').click()
     png = Image.open(dl.value.path()).convert("RGB")
     check(all(abs(a - b) < 6 for a, b in zip(png.getpixel((20, png.height // 2)), branding.rgb("paper"))), "downloaded charts are light")
-    pg.locator("#chart-stage .chart__tools button").click()
+    pg.locator("#chart-type .chart__tools button").click()
     with pg.expect_download(timeout=60000) as dl:
         pg.locator('.menu [data-item="svg"]').click()
     svg = open(dl.value.path(), encoding="utf-8").read()

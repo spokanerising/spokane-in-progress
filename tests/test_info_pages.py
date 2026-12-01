@@ -48,14 +48,19 @@ with sync_playwright() as pw:
     # ---- Stats ----------------------------------------------------------------
     pg.goto(f"{SITE}/stats.html")
     pg.wait_for_selector("#stats .stat")
-    check(pg.locator("#stats .stat").count() == 5, "five big numbers")
-    # A number inside a tile's label (the middle-housing share) stays label-sized.
-    sizes = pg.evaluate("""() => [...document.querySelectorAll('#stats .stat span b')].map(b =>
-        [b.textContent, parseFloat(getComputedStyle(b).fontSize), parseFloat(getComputedStyle(b.parentElement).fontSize)])""")
-    check(sizes and all(abs(a - b) < 0.5 for _, a, b in sizes), f"label numbers are label-sized {sizes}")
-    for c in ["type", "district", "hood", "quarter", "size"]:
+    # Three key numbers (#110): the pipeline, under construction, and the
+    # 2046 target's pace once its files load.
+    # (test_housing_target.py checks the third, which needs the city's totals.)
+    pg.wait_for_selector("#chart-quarter .chart__tools")
+    check(pg.locator("#stats .stat").count() == 2 + pg.locator("#target:not([hidden])").count(), "two or three big numbers")
+    check("homes in the permit pipeline" in pg.locator("#stats").inner_text() and "middle housing" not in pg.locator("#stats").inner_text(), "no middle-housing tile")
+    for c in ["flow", "top", "type", "middle", "size", "hood", "quarter"]:
         check(pg.locator(f"#chart-{c} .chart__title").count() == 1, f"chart {c} drawn")
         check(pg.locator(f"#chart-{c} .chart__tools button").count() == 1, f"chart {c} has its download")
+    check([pg.locator(f"#{s} figure.chart").count() > 0 for s in ("pipeline", "what", "where", "context", "time")] == [True] * 5, "five sections hold the charts")
+    check(pg.locator(".jumpbar a").count() == 6 and all(pg.locator(h).count() == 1 for h in pg.eval_on_selector_all(".jumpbar a", "els => els.map(a => a.getAttribute('href'))")), "the jump bar's links all land")
+    check(not any("Source:" in t for t in pg.locator("figure.chart .source").all_inner_texts()), "chart notes on the page leave the source to the foot")
+    check("City of Spokane permit records" in pg.locator(".notes").inner_text() and "as of" in pg.locator(".notes").inner_text(), "About these numbers gives the source and date")
     check("Data as of" in pg.locator("#asof").inner_text(), "Stats says when the data is from")
     check(pg.locator("#download").is_visible(), "the CSV download is on Stats")
     check(pg.locator('a[href="/about#h-limits"]').count() == 1 and pg.locator('a[href="/about#h-differ"]').count() == 1,

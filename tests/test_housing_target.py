@@ -42,13 +42,17 @@ def stats(site):
           table: document.querySelector('#chart-target table')?.textContent || '',
           svg: typeof CHARTS !== 'undefined' && CHARTS.target ? chartSvg('target') : '',
           csv: typeof CHARTS !== 'undefined' && CHARTS.target ? Share.toCsv(CHARTS.target.csv.rows, CHARTS.target.csv.columns) : '',
+          stats: [...document.querySelectorAll('#stats .stat')].map((e) => e.textContent),
+          inTime: !!document.querySelector('#time #target'),
         })""")
         b.close()
     return out
 
 # No data files: no section.
 site, _ = make_site()
-check(stats(site)["hidden"], "hidden without the target and totals files")
+s0 = stats(site)
+check(s0["hidden"], "hidden without the target and totals files")
+check(len(s0["stats"]) == 2, "and no target key number")
 
 # With them.
 os.makedirs(os.path.join(site, "data"), exist_ok=True)
@@ -56,6 +60,8 @@ for f in ("housing-target.json", "housing-totals.json"):
     shutil.copy(os.path.join(REPO, "data", f), os.path.join(site, "data", f))
 s = stats(site)
 check(not s["hidden"], "shown with the data files")
+check(s["inTime"], "under Over time (#110)")
+check(len(s["stats"]) == 3 and s["stats"][2].startswith("149%") and "2046 housing target" in s["stats"][2], f"the pace is the third key number: {s['stats']}")
 check("21,739" in s["intro"] and "906" in s["intro"], "the target and its yearly need (21,739 over 24 years)")
 check("1,124" in s["intro"] and "149%" in s["intro"], "this year's permits as a share of the yearly need")
 check("795" in s["caveats"] and "15,347" in s["caveats"], "the move-in and affordability caveats")

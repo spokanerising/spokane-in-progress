@@ -43,8 +43,11 @@ with sync_playwright() as pw:
     check(pg.locator(".chartcard").is_hidden(), "no card at load")
     check(pg.locator("#chart-hood .bars__row").count() == 12, "top 12 neighborhoods by default")
 
-    # ---- Hover card on a segment.
-    seg = pg.locator("#chart-district .bars__seg").first
+    # ---- Hover card on a segment (council districts: the place switch, #110).
+    pg.locator("#chart-hood [data-ctl='place'][data-value='district']").click()
+    check(pg.locator("#chart-hood .bars__row").count() == len({p["councilDistrict"] for p in P if p.get("councilDistrict") is not None}), "the switch shows the districts")
+    check(pg.evaluate("CHARTS.hood.slug") == "by-council-district", "and its download is the district chart")
+    seg = pg.locator("#chart-hood .bars__seg").first
     seg.scroll_into_view_if_needed()
     seg.hover()
     pg.wait_for_selector(".chartcard:not([hidden])")
@@ -64,26 +67,17 @@ with sync_playwright() as pw:
     pg.keyboard.press("Escape")
     check(pg.locator(".chartcard").is_hidden(), "Escape closes the card")
     pg.mouse.move(5, 5)
+    pg.locator("#chart-hood [data-ctl='place'][data-value='hood']").click()
+    check(pg.locator("#chart-hood .bars__row").count() == 12, "and back to the neighborhoods")
 
-    # The card's numbers match the data.
-    seg = pg.locator("#chart-stage .bars__seg").first
-    seg.hover(); pg.wait_for_selector(".chartcard:not([hidden])")
-    stage = data["stages"][int(seg.get_attribute("data-s"))]["name"]
+    # The card's numbers match the data (the largest project: one stage).
+    seg = pg.locator("#chart-top .bars__seg").first
+    seg.scroll_into_view_if_needed(); seg.hover(); pg.wait_for_selector(".chartcard:not([hidden])")
+    biggest = max((p for p in P if units(p)), key=lambda p: (units(p), [-ord(c) for c in p["name"]]))
     check(pg.locator(".chartcard__stage").count() == 1, "a one-stage bar names its stage once")
-    in_stage = [p for p in P if p["status"] == stage]
-    homes = sum(units(p) for p in in_stage)
-    check(f"{homes:,} home" in pg.locator(".chartcard__n").inner_text(), f"{stage}: {homes:,} homes on the card")
+    check(f"{units(biggest):,} home" in pg.locator(".chartcard__n").inner_text(), f"{biggest['name']}: {units(biggest):,} homes on the card")
     pg.mouse.move(5, 5); pg.wait_for_timeout(400)
     check(pg.locator(".chartcard").is_hidden(), "the card goes when the pointer leaves")
-
-    # Density dots get a card too.
-    dot = pg.locator("#chart-density .strip__dot").first
-    if dot.count():
-        dot.scroll_into_view_if_needed(); dot.hover()
-        pg.wait_for_selector(".chartcard:not([hidden])")
-        check("homes per acre" in pg.locator(".chartcard").inner_text(), "a density dot's card gives homes per acre")
-        check(dot.get_attribute("title") is None, "no native tooltip doubling up")
-        pg.mouse.move(5, 5); pg.wait_for_timeout(400)
 
     # ---- Keyboard: one tab stop per chart, arrows step through it.
     bars = pg.locator("#chart-type .bars")
@@ -137,10 +131,20 @@ with sync_playwright() as pw:
     check(top.locator(".chart__title").inner_text().startswith("The 25 largest"), "and says so")
 
     zone = pg.locator("#chart-zone")
+    groups = {p.get("zoneGroup") or "Other" for p in P if p.get("zoneBase")}
+    check(zone.locator(".bars__row").count() == len(groups) and zone.locator(".bars__group").count() == 0, "zoning opens on one bar per zone family")
     zone.locator("[data-ctl='zone'][data-value='size']").click()
+    check(zone.locator(".bars__row").count() == len({p["zoneBase"] for p in P if p.get("zoneBase")}), "Every zone lists the codes")
     check(zone.locator(".bars__group").count() == 0, "the size order drops the zone-family headings")
     vals = [int(v.replace(",", "")) for v in zone.locator(".bars__value > b").all_inner_texts()]
     check(vals == sorted(vals, reverse=True), "zones run largest first")
+
+    # Wildfire (issue 110): DNR's hazard tiers only, all five in order, the empty ones too.
+    fire = pg.locator("#chart-wildfire")
+    check(fire.locator(".bars__label").all_inner_texts() == ["Very low", "Low", "Moderate", "High", "Very high"], "five hazard tiers, very low to very high")
+    risky = sum(units(p) for p in P if (p.get("fireHazard") or 0) >= 2)
+    check(("None of the homes" in fire.locator(".chart__title").inner_text()) == (risky == 0), "the title gives the finding")
+    check("interface" not in fire.inner_text().lower(), "the wildland-urban interface part is gone")
 
     # Downloads follow the sort.
     with pg.expect_download() as dl:
@@ -152,21 +156,23 @@ with sync_playwright() as pw:
     pg.locator("[data-count='projects']").click()
     check("count=projects" in pg.url, "the address remembers the switch")
     check(pg.locator("[data-count='projects']").get_attribute("aria-pressed") == "true", "Projects is pressed")
-    check(pg.locator("#chart-type .chart__title").inner_text().startswith("Projects"), "titles count projects")
+    check("of the projects" in pg.locator("#chart-type .chart__title").inner_text(), "titles count projects")
     check("projects in the permit pipeline" in pg.locator("#stats").inner_text(), "so do the stat tiles")
-    check("housing projects this map tracks" in pg.locator("#charts-intro").inner_text(), "and the intro")
-    dvals = [int(v.replace(",", "")) for v in pg.locator("#chart-district .bars__value > b").all_inner_texts()]
+    check("Bars count projects" in pg.locator("#charts-intro").inner_text(), "and the intro")
+    pg.locator("#chart-hood [data-ctl='place'][data-value='district']").click()
+    dvals = [int(v.replace(",", "")) for v in pg.locator("#chart-hood .bars__value > b").all_inner_texts()]
     by_d = {}
     for p in P:
         if p.get("councilDistrict") is not None:
             by_d[p["councilDistrict"]] = by_d.get(p["councilDistrict"], 0) + 1
     check(dvals == [by_d[k] for k in sorted(by_d)], "district bars count projects")
-    check("home" in pg.locator("#chart-district .bars__n").first.inner_text(), "the side column gives homes instead")
+    check("home" in pg.locator("#chart-hood .bars__n").first.inner_text(), "the side column gives homes instead")
     check("homes" in pg.locator("#chart-top .chart__title").inner_text(), "the largest-projects chart still counts homes")
-    check(pg.evaluate("chartSvg('district')").count("Bars count projects") == 1, "the downloaded chart says it counts projects")
+    check(pg.evaluate("chartSvg('hood')").count("Bars count projects") == 1, "the downloaded chart says it counts projects")
     check(pg.evaluate("chartSvg('top')").count("Bars count projects") == 0, "but not the homes-only chart")
+    pg.locator("#chart-hood").screenshot(path=f"{SHOTS}/98-projects-district.png")
+    pg.locator("#chart-hood [data-ctl='place'][data-value='hood']").click()
     check(pg.locator("#chart-hood .bars__row").count() == n_hoods, "the sort survives the switch")
-    pg.locator("#chart-district").screenshot(path=f"{SHOTS}/98-projects-district.png")
 
     pg.goto(f"{SITE}/stats.html?count=projects")
     pg.wait_for_selector("#chart-quarter .chart__tools")
@@ -184,9 +190,8 @@ with sync_playwright() as pw:
     homes_at = {st: sum(units(p) for p in in_flow if p["status"] == st) for st in FLOW}
     projects_at = {st: sum(1 for p in in_flow if p["status"] == st) for st in FLOW}
 
-    # ---- B. Pipeline flow: above the stage bars, pieces as wide as homes.
-    check(pg.evaluate("document.getElementById('chart-flow').compareDocumentPosition(document.getElementById('chart-stage')) & 4"),
-          "the flow opens Where things stand, above the stage bars")
+    # ---- B. Pipeline flow: opens the Pipeline section, pieces as wide as homes.
+    check(pg.evaluate("document.querySelector('#pipeline figure.chart').id") == "chart-flow", "the flow opens the Pipeline section")
     grow = pg.eval_on_selector_all("#chart-flow .flow__seg", "els => els.map(e => [+e.dataset.s, +e.style.flexGrow])")
     check(grow == [[stage_i[st], homes_at[st]] for st in FLOW if homes_at[st]], f"one piece per stage, in order, sized by homes: {grow}")
     shares = [int(t.rstrip("%")) for t in pg.locator("#chart-flow .flow__group b").all_inner_texts()]
@@ -211,7 +216,11 @@ with sync_playwright() as pw:
     dense = [p for p in pg.evaluate("fetch('projects.json').then(r => r.json()).then(d => d.projects)")
              if (p.get("homesPerAcre") or 0) > 0 and p.get("transitMiles") is not None]
     check(pg.locator("#chart-scatter .scatter__dot").count() == len(dense), f"one dot per project with both ({len(dense)})")
-    check(f"{len(dense)} projects of" in pg.locator("#chart-scatter .source").inner_text(), "the note gives the coverage")
+    check(f"({len(dense)} of" in pg.locator("#chart-scatter .source").inner_text(), "the note gives the coverage")
+    placed = [p for p in P if p.get("transitMiles") is not None]
+    near = round(100 * sum(units(p) for p in placed if p["transitMiles"] <= 0.5) / sum(units(p) for p in placed))
+    check(f"{near}% of the homes are within half a mile" in pg.locator("#chart-scatter .chart__dek").inner_text(), "the dek gives the transit share (#110)")
+    check(f"{near}% of the homes" in pg.evaluate("chartSvg('scatter')"), "and so does the image")
     xmax = max(1, -(-max(p["transitMiles"] for p in dense) * 2 // 1) / 2)
     far = max(dense, key=lambda p: p["transitMiles"])
     left = float(pg.locator(f"#chart-scatter .scatter__dot[data-id='{far['id']}']").evaluate("e => e.style.left").rstrip("%"))
@@ -344,7 +353,7 @@ with sync_playwright() as pw:
         pg.wait_for_selector("#chart-quarter .chart__tools")
         pg.add_style_tag(content=NO_SMOOTH)
         check(pg.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"{scheme}: no sideways scroll")
-        seg = pg.locator("#chart-district .bars__seg").first
+        seg = pg.locator("#chart-type .bars__seg").first
         seg.scroll_into_view_if_needed(); seg.tap()
         pg.wait_for_selector(".chartcard.is-sheet:not([hidden])")
         box = card_box(pg)
