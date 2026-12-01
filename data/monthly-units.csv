@@ -1,568 +1,380 @@
-key,permits,title,address,units,valuation,approved,table,as_of,report
-B2218726,B2218726,Total:,2026-04-09 00:00:00,574,158016293,False,Larget Projects Issued,2023-10-01,monthly-permit-report-2026-03.pdf
-B22M0118PDEV,B22M0118PDEV,Red Band Apartments,,384,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B2400924,B2400924;B2400925;B2400926;B2400927;B2400928;B2400929;B2400930;B2400931;B2400932;B2400933,NODO Normandie,115 W Mission,236,36583784,False,Largest Projects 2026,2026-05-31,monthly-permit-report-2026-07.pdf
-B25M0082PDEV,B25M0082PDEV,Kendall Yards Mixed Use-Active Adult,,200,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B22M0040PDEV,B22M0040PDEV,Iron Bridge Residences,811 N Iron Bridge,170,25000000,False,Significant PDEV & MFTEs,2022-11-15,monthly-permit-report-2026-03.pdf
-B25M0067PDEV,B25M0067PDEV,Canyon Bluff Apartments,,168,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B22M0084PDEV,B22M0084PDEV,Spokane Falls Multi-Family Mixed Use,,167,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B21M0113PDEV,B21M0113PDEV,Daybreak Housing,960 E 3rd,148,34000000,False,Significant PDEV & MFTEs,2022-11-15,monthly-permit-report-2026-03.pdf
-B2510088BLDC,B2510088BLDC,The James Apartments COU/Addition,1503 S RUSTLE ST,140,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B23M0096PDEV,B23M0096PDEV,River Ridge Apartments,,112,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B26M0031PDEV,B26M0031PDEV,Stirling Heights Townhomes (27 bldgs),,111,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B21M0127PDEV,B21M0127PDEV,Stream Spokane Townhomes,0 Indian Trail,110,50000000,False,Significant PDEV & MFTEs,2022-11-15,monthly-permit-report-2026-03.pdf
-B24M0008PDEV,B24M0008PDEV,East Cora Multi-Family,316 E Cora,108,5000000,False,Significant PDEV & MFTEs,2026-05-31,monthly-permit-report-2026-07.pdf
-B25M0033PDEV,B25M0033PDEV,Pacific & Perry Multi-Family,,101,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B2512924,B2512924;B2512925;B2512926;B2512927;B2512928;B2512929,Hatch Gardens,819 S Hatch,97,13404474,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-07.pdf
-B2303610,B2303610;B2303611;B2303612;B2303613;B2303614,Hatch Gardens,819 S Hatch,97,13404474,False,Larget Projects Issued,2023-10-01,monthly-permit-report-2026-03.pdf
-B2404005,B2404005;B2404006,Peyton Building COU,10 N Post,96,12000000,True,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-07.pdf
-B2404005BLDC,B2404005BLDC,"Scope of work: Adaptive re-use of floors 2-7 from offices (B) to R-2 multi-family use. Total of 96 units in x1 commercial building. _x000D_
-_x000D_
-Separate electrical, mechanical, and plumbing permits required _x000D_
-APPROVED PLANS TO BE KEPT ON SITE AT ALL TIMES PRINTED ON A MIN. OF 24"" X 36"" PAPER.","10 N POST ST, Spokane, Washington",96,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2219965,B2219965,Peyton Building COU,10 N Post,96,12000000,True,Larget Projects Issued,2023-10-01,monthly-permit-report-2026-03.pdf
-B23M0059PDEV,B23M0059PDEV,Crescent Building COU,,90,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B2305984,B2305984,The District Apartments Bldg 2B,"1015 E MLK, Jr Way",89,11451125,False,Larget Projects Issued,2023-10-01,monthly-permit-report-2026-03.pdf
-B22M0123PDEV,B22M0123PDEV,Howard Street Apartments,,85,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B23M0010PDEV,B23M0010PDEV,6th & Bishop Apartments,,85,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B2600346,B2600346,The Riverview Heights,1841 E Upriver,82,42000000,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-07.pdf
-B2600346BLDC,B2600346BLDC,"New 4 story, 82 unit independent senior housing building. _x000D_
-_x000D_
- All trade permits to be pulled separately","1841 E UPRIVER DR, Spokane, Washington",82,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2220472,B2220472,The Riverview Heights,1841 E Upriver,82,42000000,False,Larget Projects Issued,2023-10-01,monthly-permit-report-2026-03.pdf
-B25M0044PDEV,B25M0044PDEV,Riverview Retirement Community,,82,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B23M0039PDEV,B23M0039PDEV,Kodiak Illinois Apartments,,78,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B25M0021PDEV,B25M0021PDEV,Garden Springs,,76,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B2515747,B2515747;B2515748;B2515749;B2515750;B2515751;B2515752,River Family Haven Complex,2720-52 W Elliott,72,17977672,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-07.pdf
-B22M0066PDEV,B22M0066PDEV,Garden Springs Apartments,1805 S Rustle,72,14000000,False,Significant PDEV & MFTEs,2022-11-15,monthly-permit-report-2026-03.pdf
-B2316664BLDC,B2316664BLDC,Prose Apartments - 72A,2977 W 14TH AVE,72,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2316669BLDC,B2316669BLDC,Prose Apartments - 72B,2977 W 14TH AVE,72,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B24M0048PDEV,B24M0048PDEV,River Family Haven,,72,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B2222085,B2222085;B2222086;B2222087,River Family Haven Complex,2720-52 W Elliott,72,17977672,False,Larget Projects Issued,2023-10-01,monthly-permit-report-2026-03.pdf
-B2307319,B2307319,Riverpoint Multifamily,643 N Riverpoint,64,10000000,False,Larget Projects Issued,2023-10-01,monthly-permit-report-2026-03.pdf
-B2502198,B2502198,Riverpoint Multifamily,643 N Riverpoint,64,10000000,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-07.pdf
-B24M0105PDEV,B24M0105PDEV,007 Project,,64,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B2502198BLDC,B2502198BLDC,"New 5 Story Apartment Building_x000D_
-64 Residences_x000D_
-_x000D_
- All trade permits to be pulled separately","643 N RIVERPOINT BLVD, Spokane, Washington",64,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B24M0146PDEV,B24M0146PDEV,Baldwin Apartments,,60,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B21M0114PDEV,B21M0114PDEV,Hifumi-en Housing,926 E 8th,60,13350000,False,Significant PDEV & MFTEs,2022-11-15,monthly-permit-report-2026-03.pdf
-B25M0055PDEV,B25M0055PDEV,Broadway & Walnut Apartments,,53,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B2513640,B2513640;B2513641,St. Agnes Family Haven,701 S Government,48,8889517,False,Largest Projects 2026,2026-05-31,monthly-permit-report-2026-07.pdf
-B2404761,B2404761;B2404762,Redband MF Bldgs C & D,1620 N River Ridge,48,5717566,True,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-07.pdf
-B2316676BLDC,B2316676BLDC,Prose Apartments - 48A,2977 W 14TH AVE,48,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2316677BLDC,B2316677BLDC,Prose Apartments - 48B,2977 W 14TH AVE,48,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B25M0097PDEV,B25M0097PDEV,Hartson Apartments,1727 E Hartson,47,,False,Significant PDEV & MFTEs,2026-05-31,monthly-permit-report-2026-07.pdf
-B2512924BLDC,B2512924BLDC,"New 4 story 47 unit multifamily apartment building with a fire suppression system. _x000D_
-_x000D_
- All trade permits to be pulled separately","819 S HATCH ST, Spokane, Washington",47,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2512925BLDC,B2512925BLDC,"New 4 story 47 unit multifamily apartment building with a fire suppression system. This permit includes associated site improvements. _x000D_
-_x000D_
- All trade permits to be pulled separately","819 S HATCH ST, Spokane, Washington",47,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B23M0026PDEV,B23M0026PDEV,North Wall Multi-Family,,46,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B2405741BLDC,B2405741BLDC,The Vistas Apartments at Beacon Hill  Bldg A,"4415 E LONGFELLOW AVE, BLDG A",45,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2405742BLDC,B2405742BLDC,The Vistas Apartments at Beacon Hill  Bldg B,"4415 E LONGFELLOW AVE, BLDG B",45,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2406546,B2406546;B2406547;B2406548;B2406549;B2406550;B2406551;B2406552;B2406553;B2406554;B2406555;B2406556;B2406557;B2406558;B2406559;B2406560;B2406561;B2406562;B2406563,The Vistas Townhomes - Phase 3,Beacon Hill,43,15227762,True,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-07.pdf
-B2606909,B2606909,The Threshold,1727 E Hartson,43,6222124,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-07.pdf
-B2606909BLDC,B2606909BLDC,"New 4 story 43 unit multifamily building with associated site improvements. _x000D_
-_x000D_
- All trade permits to be pulled separately","1727 E HARTSON AVE, Spokane, Washington",43,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B25M0019PDEV,B25M0019PDEV,Perry District Multi-Family,,43,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B24M0009PDEV,B24M0009PDEV,Excelsior,,42,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B24M0021PDEV,B24M0021PDEV,Madison/Sharp Multi-Family,,42,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B2601077,B2601077,Perry District Apartments,1225 E Newark,40,5000000,False,Largest Projects 2026,2026-05-31,monthly-permit-report-2026-07.pdf
-B2415968,B2415968;B2415969,Madison & Sharp Multi-Family,1009 W Sharp,40,5000000,True,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-07.pdf
-B2600937,B2600937,Norman/Jefferson Mixed Use COU,115 S Jefferson,40,4500000,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-07.pdf
-B2400940BLDC,B2400940BLDC,NODO Normandie - BLDG R3,"127 W MISSION AVE, APT R3",40,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2400941BLDC,B2400941BLDC,NODO Normandie - BLDG R4,"127 W MISSION AVE, BLDG R4",40,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B25M0042PDEV,B25M0042PDEV,Norman/Jefferson Mixed Use,,39,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B23M0147PDEV,B23M0147PDEV,Senior Housing,315 W 9th,36,11500000,False,Significant PDEV & MFTEs,2026-05-31,monthly-permit-report-2026-07.pdf
-B2316675BLDC,B2316675BLDC,Prose Apartments - 36C,2977 W 14TH AVE,36,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B23M0148PDEV,B23M0148PDEV,Senior Housing,,36,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B23M0140PDEV,B23M0140PDEV,Cozza Terrace,,33,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B2515748BLDC,B2515748BLDC,"New 4-story multi-family building and associated site improvements. _x000D_
-32 Dwelling Units_x000D_
-_x000D_
- All trade permits are pulled separately","2752 W ELLIOTT CT, Spokane, Washington",32,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B23M0047PDEV,B23M0047PDEV,Thor Project (8 Fourplexes),,32,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B23M0068PDEV,B23M0068PDEV,Palouse Landing (8 Fourplexes),,32,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B24M0010PDEV,B24M0010PDEV,Summit 32,,32,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B2600350,B2600350,The Crest at Riverview Apartments,1777 E Upriver Dr,31,10455258,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-07.pdf
-B2600350BLDC,B2600350BLDC,"New 3 story, 31 unit active adult apartment building. _x000D_
-_x000D_
- All trade permits to be pulled separately","1777 E UPRIVER DR, Spokane, Washington",31,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2310182,B2310182,Garden District Apartments,2386 E 30th Ave,31,4005623,False,Larget Projects Issued,2023-10-01,monthly-permit-report-2026-06.pdf
-B23M0126PDEV,B23M0126PDEV,Summit View Townhouses (31),,31,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B2222646,B2222646,The Crest At Riverview Apartments,1777 E Upriver Dr,31,10455258,False,Larget Projects Issued,2023-10-01,monthly-permit-report-2026-03.pdf
-B25M0010PDEV,B25M0010PDEV,NEPDA Mixed Use (Apts over Daycare),,30,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B24M0122PDEV,B24M0122PDEV,Sleep Dentistry Multi-Family,,30,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B2404395BLDC,B2404395BLDC,S Freya Multi-Family,4969 S FREYA ST,30,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2607178,B2607178,Timberline Multi-Family,4911 S Jefferson,29,5667182,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-07.pdf
-B2607178BLDC,B2607178BLDC,"Timberline Multi-Family - New 29 Unit Apartment _x000D_
-3 Story, 29 Unit Apartment_x000D_
-_x000D_
-TRADE PERMITS TO BE PULLED SEPARATELY","4911 S FREYA ST, Spokane, Washington",29,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B26M0034PDEV,B26M0034PDEV,McKinley School Conversion,,29,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B2515749BLDC,B2515749BLDC,"New 4-story multi-family building and associated site improvements. _x000D_
-28 Dwelling Units_x000D_
-_x000D_
- All trade permits are pulled separately","2752 W ELLIOTT CT, Spokane, Washington",28,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B23M0061PDEV,B23M0061PDEV,Lidgerwood Apartments,,27,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B2405744BLDC,B2405744BLDC,The Vistas Apartments at Beacon Hill  Bldg C,"4415 E LONGFELLOW AVE, BLDG C",25,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2405746BLDC,B2405746BLDC,The Vistas Apartments at Beacon Hill  Bldg D,"4415 E LONGFELLOW AVE, BLDG D",25,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B23M0139PDEV,B23M0139PDEV,RiverPoint Multi-Family,,25,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B2322189,B2322189,NODO Sinto,1335 N Normandie,24,3192000,False,Largest Projects 2026,2026-05-31,monthly-permit-report-2026-07.pdf
-B2516195,B2516195;B2516196;B2516197;B2516198;B2516199;B2516200;B2516201;B2516202;B2516203;B2516204;B2516205,Avey Townhomes,7724 N Austin,24,6625000,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-07.pdf
-B2602118,B2602118,Moody Apartments,5484 S Freya,24,5083702,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-07.pdf
-B2404761BLDC,B2404761BLDC,"New 3 story 24-unit apartment building with site work._x000D_
-_x000D_
-Address updated to 1622 N River Ridge Blvd_x000D_
-_x000D_
- All trade permits to be pulled separately","1622 N RIVER RIDGE BLVD, Spokane, Washington",24,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2404762BLDC,B2404762BLDC,"New 3 story 24-unit apartment building with site work._x000D_
-_x000D_
-Address updated to 1618 N River Ridge Blvd._x000D_
-_x000D_
- All trade permits to be pulled separately","1618 N RIVER RIDGE BLVD, Spokane, Washington",24,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2602118BLDC,B2602118BLDC,"New 24 unit apartment building and attached amenity space with leasing office and bike storage. This building will be 3 stories above grade. _x000D_
-_x000D_
- All trade permits to be pulled separately","5484 S FREYA ST, Spokane, Washington",24,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2316674BLDC,B2316674BLDC,Prose Apartments - 24,2977 W 14TH AVE,24,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B22M0105PDEV,B22M0105PDEV,7601 Development-6 Fourplexes,,24,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B2322189BLDC,B2322189BLDC,NODO Sinto,1335 N NORMANDIE ST,24,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2400924BLDC,B2400924BLDC,NODO Normandie - BLDG R8,"115 W MISSION AVE, BLDG R8",24,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2400927BLDC,B2400927BLDC,NODO Normandie - BLDG R9,"115 W MISSION AVE, BLDG R9",24,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2400929BLDC,B2400929BLDC,NODO Normandie - BLDG R1,"127 W MISSION AVE, BLDG R1",24,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2400931BLDC,B2400931BLDC,NODO Normandie - BLDG R2,"127 W MISSION AVE, APT R2",24,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2400942BLDC,B2400942BLDC,NODO Normandie - BLDG R5,"127 W MISSION AVE, BLDG R5",24,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2400944BLDC,B2400944BLDC,NODO Normandie - BLDG R6,"127 W MISSION AVE, BLDG R6",24,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2513640BLDC,B2513640BLDC,St. Agnes Family Haven - Building A,"701 S GOVERNMENT WAY, BLDG A",24,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2513641BLDC,B2513641BLDC,St. Agnes Family Haven - Building B,"701 S GOVERNMENT WAY, BLDG B",24,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2604501,B2604501;B2604502;B2604503,Bethany Apartments,2607 S Ray,22,7600000,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-07.pdf
-B24M0090PDEV,B24M0090PDEV,Ray Housing & Community Building,2607 S Ray,22,9500000,False,Significant PDEV & MFTEs,2026-05-31,monthly-permit-report-2026-07.pdf
-B2403380BLDC,B2403380BLDC,"New 22 unit multi-family building with roof deck. 3 Story wood framed building. _x000D_
-_x000D_
- All trade permits to be pulled separately","714 N MONROE ST, Spokane, Washington",22,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2415968BLDC,B2415968BLDC,"New 4 story apartment building. _x000D_
-20 Units_x000D_
-All trade permits to be pulled separately","1009 W SHARP AVE, Spokane, Washington",20,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2415969BLDC,B2415969BLDC,"New 4 story apartment building. _x000D_
-20 Units_x000D_
-All trade permits to be pulled separately","1009 W SHARP AVE, Spokane, Washington",20,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2603763BLDC,B2603763BLDC,New 20 Unit Multifamily Building,"619 S CEDAR ST, Spokane, Washington",20,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B26M0044PDEV,B26M0044PDEV,Millennium North Hill II (Garland District),,18,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B25M0103PDEV,B25M0103PDEV,Grove on Grand,,18,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B26M0029PDEV,B26M0029PDEV,Maxwell Apartments,,18,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B2402843BLDC,B2402843BLDC,Broadway Apartments,1324 W BROADWAY AVE,18,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B24M0094PDEV,B24M0094PDEV,Dalton Avenue Townhouses,,17,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B23M0040PDEV,B23M0040PDEV,Kodiak Vanetta Apartments,,16,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B24M0056PDEV,B24M0056PDEV,Misty Townhomes,,16,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B25M0075PDEV,B25M0075PDEV,Nelson Apartments,,14,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B24M0121PDEV,B24M0121PDEV,Lee St Apartments,,14,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B2601080,B2601080;B2601081,Falls Ave Multifamily,2114 W Falls Ave,12,4000000,False,Largest Projects 2026,2026-05-31,monthly-permit-report-2026-07.pdf
-B2512643,B2512643;B2512644;B2512645,10th Avenue Fourplexes Phase 2,3122-202 E 10th Ave,12,2700000,False,Largest Projects 2026,2026-05-31,monthly-permit-report-2026-07.pdf
-B2515757BLDC,B2515757BLDC,"New 3-story multi-family building and associated site improvements. _x000D_
-12 Dwelling Units_x000D_
-_x000D_
- All trade permits are pulled separately","2752 W ELLIOTT CT, Spokane, Washington",12,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2604501BLDC,B2604501BLDC,"New 3 story, 12 unit apartment building. _x000D_
-_x000D_
-Addressing- Bldg A is 3203 E 27th, Bldg B is 3215 E 27th, the commons is 3202 E 26th. _x000D_
- All trade permits to be pulled separately","3203 E 27th AVE, Spokane, Washington",12,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B24M0111PDEV,B24M0111PDEV,One 31 Baldwin Apartments,,12,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B24M0131PDEV,B24M0131PDEV,Scott Street Apartments,,12,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B24M0152PDEV,B24M0152PDEV,Casa Mia,,12,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B25M0014PDEV,B25M0014PDEV,Cora Townhouses,,12,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B26M0015PDEV,B26M0015PDEV,Two 9th Avenue Sixplexes,,12,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B2404320BLDC,B2404320BLDC,5M Apartments Bldg A,"7650 N A ST, BLDG A",12,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2404321BLDC,B2404321BLDC,5M Apartments Bldg B,"7650 N A ST, BLDG B",12,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2404322BLDC,B2404322BLDC,5M Apartments Bldg C,"7650 N A ST, BLDG C",12,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2404323BLDC,B2404323BLDC,5M Apartments Bldg D,"7650 N A ST, BLDG D",12,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B23M0054PDEV,B23M0054PDEV,Sanson 6-plexes (2),,12,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B23M0056PDEV,B23M0056PDEV,Augusta 6-plexes (2),,12,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B23M0132PDEV,B23M0132PDEV,West 2nd Avenue Apartments,,12,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B2400932BLDC,B2400932BLDC,NODO Normandie - BLDG R10,"115 W MISSION AVE, #R10",12,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2503736,B2503736;B2503737;B2503738;B2503739;B2503740;B2503741;B2503742;B2503743;B2503744,Kodiak Lacey Townhomes,2715-2779 E Dalke,11,3425037,True,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-07.pdf
-B23M0009PDEV,B23M0009PDEV,Monroe Lofts,,11,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B2602644,B2602644,Cancer Can't Lodge,1404 W Mallon,10,6500000,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-07.pdf
-B2602644BLDC,B2602644BLDC,"The construction of a new 20 unit building that will provide increased access for oncology patients' access to housing during cancer treatment in Spokane.  Ten units will be used for short term housing for patients while the other ten units will be rentals intended to be leased to hospitals._x000D_
-_x000D_
- All trade permits to be pulled separately","1404 W MALLON AVE, Spokane, Washington",10,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2604503BLDC,B2604503BLDC,"New 3 story, 10 unit apartment building. _x000D_
-_x000D_
-Addressing- Bldg A is 3203 E 27th, Bldg B is 3215 E 27th, the commons is 3202 E 26th. _x000D_
- All trade permits to be pulled separately","3215 E 27TH AVE, Spokane, Washington",10,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B25M0048PDEV,B25M0048PDEV,Glen Dow Mixed Use,,10,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B26M0039PDEV,B26M0039PDEV,2314 W 2nd Apartments,,10,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B24M0055PDEV,B24M0055PDEV,Sharp Townhomes,,10,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B24M0099PDEV,B24M0099PDEV,Cancer Can't Lodge,,10,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B2607616BLDC,B2607616BLDC,"New 9 unit  3 floor apartment building with parking_x000D_
-_x000D_
-Plan Review completed and fees paid under B2404031BLDC_x000D_
-_x000D_
- All trade permits to be pulled separately","506 W SINTO AVE, Spokane, Washington",9,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B25M0002PDEV,B25M0002PDEV,Chestnut St Apartments,,9,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B23M0087PDEV,B23M0087PDEV,Perry Two 9-Plex,,9,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B2404031BLDC,B2404031BLDC,MHIG Sinto Multi-Family  Will get new address during BLA,506 W SINTO AVE,9,,True,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2603688BLDC,B2603688BLDC,"Build a 3-story, eight-unit multi-family building and associated site work._x000D_
-6637 SQFT of living space with 438 SF of porch, patio, and balcony. _x000D_
-_x000D_
- All trade permits to be pulled separately","4002 E 5TH AVE, Spokane, Washington",8,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B24M0128PDEV,B24M0128PDEV,25th Avenue Apartments,,8,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B25M0025PDEV,B25M0025PDEV,Byers Townhome Development,,8,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B25M0100PDEV,B25M0100PDEV,Indiana Terrace,,8,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B25M0111PDEV,B25M0111PDEV,Hamblen Condos,,8,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B26M0020PDEV,B26M0020PDEV,Pacific Avenue Townhomes,,8,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B23M0074PDEV,B23M0074PDEV,West 15th Low Intensity Development,,8,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B24M0013PDEV,B24M0013PDEV,Kodiak Lacey 4-Plexes,,8,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B24M0015PDEV,B24M0015PDEV,Habitat for Humanity-Riverton,,8,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B24M0116PDEV,B24M0116PDEV,4th & Crest Duplexes,,8,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B25M0030PDEV,B25M0030PDEV,Myrtle 8,,8,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B25M0073PDEV,B25M0073PDEV,Pacific Avenue Duplexes,,8,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B24M0130PDEV,B24M0130PDEV,Ford Apartments,,6,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B25M0066PDEV,B25M0066PDEV,Hogan St Townhomes,,6,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B25M0076PDEV,B25M0076PDEV,Providence Ave Townhomes,,6,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B26M0019PDEV,B26M0019PDEV,Indiana Devleopment Triplexes,,6,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B2406223BLDC,B2406223BLDC,Lyons Multi-Family,1911 E LYONS AVE,6,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2406224BLDC,B2406224BLDC,Lyons Multi-Family,1913 E LYONS AVE,6,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2406226BLDC,B2406226BLDC,Lyons Multi-Family,1915 E LYONS AVE,6,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2406227BLDC,B2406227BLDC,Lyons Multi-Family,1917 E LYONS AVE,6,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2406228BLDC,B2406228BLDC,Lyons Multi-Family,1919 E LYONS AVE,6,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2406229BLDC,B2406229BLDC,Lyons Multi-Family,1921 E LYONS AVE,6,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2406230BLDC,B2406230BLDC,Lyons Multi-Family,1923 E LYONS AVE,6,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2406231BLDC,B2406231BLDC,Lyons Multi-Family,1925 E LYONS AVE,6,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2406232BLDC,B2406232BLDC,Lyons Multi-Family,1927 E LYONS AVE,6,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2406233BLDC,B2406233BLDC,Lyons Multi-Family,2003 E LYONS AVE,6,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2406234BLDC,B2406234BLDC,Lyons Multi-Family,2005 E LYONS AVE,6,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2406237BLDC,B2406237BLDC,Lyons Multi-Family,2007 E LYONS AVE,6,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2406238BLDC,B2406238BLDC,Lyons Multi-Family,2009 E LYONS AVE,6,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B23M0072PDEV,B23M0072PDEV,Martin Street Duplexes,,6,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B23M0092PDEV,B23M0092PDEV,Varner Townhouses,,6,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B23M0106PDEV,B23M0106PDEV,28th Ave Multi-Family (Duplex & 4-Plex),,6,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B24M0052PDEV,B24M0052PDEV,Cleveland Multi-Family,,6,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B24M0053PDEV,B24M0053PDEV,Mt. Vernon Multi-Family,,6,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B24M0151PDEV,B24M0151PDEV,Buckeye Townhouses,,5,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B25M0074PDEV,B25M0074PDEV,Kalpakchi Hillside,,5,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B23M0108PDEV,B23M0108PDEV,12th Avenue Multi-Family,,5,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B2406548BLDC,B2406548BLDC,"New 3 story 4 unit residential building. _x000D_
-_x000D_
- All trade permits to be pulled separately","4523 E LONGFELLOW AVE, Spokane, Washington",4,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2406550BLDC,B2406550BLDC,"New 3 story 4 unit residential building. _x000D_
-_x000D_
- All trade permits to be pulled separately","4517 E LONGFELLOW AVE, Spokane, Washington",4,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2406561BLDC,B2406561BLDC,"New 2 story 4 unit residential building. _x000D_
-_x000D_
- All trade permits to be pulled separately","4486 N DEARBORN DR, Spokane, Washington",4,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2406567BLDC,B2406567BLDC,"New 3 story 4 unit residential building. _x000D_
-_x000D_
- All trade permits to be pulled separately","4510 N WILLY LN, Spokane, Washington",4,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2406569BLDC,B2406569BLDC,"New 3 story 4 unit residential building. _x000D_
-_x000D_
- All trade permits to be pulled separately","4484 N WILLY LN, Spokane, Washington",4,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2406570BLDC,B2406570BLDC,"New 3 story 4 unit residential building. _x000D_
-_x000D_
- All trade permits to be pulled separately","4444 N WILLY LN, Spokane, Washington",4,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2406571BLDC,B2406571BLDC,"New 3 story 4 unit residential building. _x000D_
-_x000D_
- All trade permits to be pulled separately","4416 N WILLY LN, Spokane, Washington",4,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2406574BLDC,B2406574BLDC,"New 1 story 4 unit residential building. _x000D_
-_x000D_
- All trade permits to be pulled separately","4421 N MANZO LN, Spokane, Washington",4,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2406576BLDC,B2406576BLDC,"New 1 story 4 unit residential building. _x000D_
-_x000D_
- All trade permits to be pulled separately","4475 N MANZO LN, Spokane, Washington",4,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2406577BLDC,B2406577BLDC,"New 1 story 4 unit residential building. _x000D_
-_x000D_
- All trade permits to be pulled separately","4511 N MANZO LN, Spokane, Washington",4,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2515401BLDC,B2515401BLDC,"New 2 story Fourplex, 4286 SQFT._x000D_
-_x000D_
- All trade permits to be pulled separately","1429 E 1ST AVE, Spokane, Washington",4,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2515403BLDC,B2515403BLDC,"New 2 story Fourplex, 4286 SQFT.","1441 E 1ST AVE, Spokane, Washington",4,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2516195BLDC,B2516195BLDC,"New 3 story 4 unit building with site work. _x000D_
-_x000D_
- All trade permits to be pulled separately","7724 N AUSTIN RD, Spokane, Washington",4,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2516196BLDC,B2516196BLDC,"New 3 story 4 unit building. _x000D_
-_x000D_
- All trade permits to be pulled separately","7724 N AUSTIN RD, Spokane, Washington",4,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2516197BLDC,B2516197BLDC,"New 3 story 4 unit building. _x000D_
-_x000D_
- All trade permits to be pulled separately","7724 N AUSTIN RD, Spokane, Washington",4,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2604498BLDC,B2604498BLDC,"New 2 story 4 Unit townhouse building._x000D_
-_x000D_
- All trade permits to be pulled separately","6030 N RUBY ST, Spokane, Washington",4,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B24M0145PDEV,B24M0145PDEV,5th Avenue Fourplex,,4,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B25M0017PDEV,B25M0017PDEV,15th Ave Townhouses,,4,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B25M0026PDEV,B25M0026PDEV,15th & Helena Duplexes,,4,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B25M0085PDEV,B25M0085PDEV,29th & Garfield Townhouses,,4,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B25M0093PDEV,B25M0093PDEV,Walter 4-Plex,,4,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B25M0114PDEV,B25M0114PDEV,E Princeton Duplexes,,4,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B26M0022PDEV,B26M0022PDEV,4plex,,4,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B26M0042PDEV,B26M0042PDEV,Desmet Student Housing,,4,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B2322036BLDC,B2322036BLDC,Marietta Townhomes,1222 E MARIETTA AVE,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2322399BLDC,B2322399BLDC,Wolf Townhomes,3925 E 32ND AVE,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2404216BLDC,B2404216BLDC,Williams Townhouse,2404 W COLLEGE AVE,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2404269BLDC,B2404269BLDC,HILLSIDE HAVEN 4-PLEXES - Bldg A,4107 E 28TH AVE,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2404297BLDC,B2404297BLDC,HILLSIDE HAVEN 4-PLEXES - Bldg B,4107 E 28TH AVE,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2405038BLDC,B2405038BLDC,Anna's Homes Phase 2 - 2018 Code,2332 E 28TH AVE,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2406546BLDC,B2406546BLDC,Vistas Townhomes  Bldg 1,4341 N DEARBORN DR,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2406547BLDC,B2406547BLDC,Vistas Townhomes  Bldg 2,4355 N DEARBORN DR,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2406557BLDC,B2406557BLDC,Vistas Townhomes Bldg 6,4414 N DEARBORN DR,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2406558BLDC,B2406558BLDC,Vistas Townhomes Bldg 7,4420 N DEARBORN DR,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2406565BLDC,B2406565BLDC,Vistas Townhomes Bldg 9,4512 N DEARBORN DR,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2406578BLDC,B2406578BLDC,Vistas Townhomes Bldg 18,4512 N DAPPLE ST,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2406579BLDC,B2406579BLDC,Vistas Townhomes Bldg 19,4486 N DAPPLE ST,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2406580BLDC,B2406580BLDC,Vistas Townhomes Bldg 20,4418 N DAPPLE ST,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2406581BLDC,B2406581BLDC,Vistas Townhomes Bldg 21,4412 N DAPPLE ST,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2406582BLDC,B2406582BLDC,Vistas Townhomes Bldg 22,4406 N DAPPLE ST,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B23M0067PDEV,B23M0067PDEV,30th & Ray Apartments,,4,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B23M0069PDEV,B23M0069PDEV,Lacrosse Avenue 4-Plex,,4,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B23M0117PDEV,B23M0117PDEV,1914 W Bridge 4-Plex,,4,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B24M0024PDEV,B24M0024PDEV,Toliver 4-Plex,,4,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B24M0047PDEV,B24M0047PDEV,Duplex Haven at Sinto (2-duplexes),,4,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B24M0049PDEV,B24M0049PDEV,Hunnel Townhouses,,4,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B2422146BLDC,B2422146BLDC,Bosewell 4-Plex,227 E LACROSSE AVE,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2506988BLDC,B2506988BLDC,South Pittsburg Fourplex,335 S PITTSBURG ST,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2511997BLDC,B2511997BLDC,10th Ave. Fourplexes,3140 E 10TH AVE,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2512000BLDC,B2512000BLDC,10th Ave. Fourplexes,3164 E 10TH AVE,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2512636BLDC,B2512636BLDC,10th Ave. Fourplexes,3202 E 10TH AVE,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2512643BLDC,B2512643BLDC,10th Ave. Fourplexes,3155 E 10TH AVE,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2512644BLDC,B2512644BLDC,10th Ave. Fourplexes,3123 E 10TH AVE,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2512647BLDC,B2512647BLDC,10th Ave. Fourplexes,3122 E 10TH AVE,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B24M0057PDEV,B24M0057PDEV,Boone Townhomes,,4,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B24M0129PDEV,B24M0129PDEV,CDA Fourplex,,4,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B24M0137PDEV,B24M0137PDEV,3-Story Fourplex,,4,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B24M0138PDEV,B24M0138PDEV,Mani Duplexes,,4,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B2406572BLDC,B2406572BLDC,"New 3 story 3 unit residential building. _x000D_
-_x000D_
- All trade permits to be pulled separately","4411 N MANZO LN, Spokane, Washington",3,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2503736BLDC,B2503736BLDC,"New 3 story townhouses with 3 dwelling units. _x000D_
-_x000D_
- All trade permits to be pulled separately","2715 E DALKE LN, Spokane, Washington",3,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2516198BLDC,B2516198BLDC,"New 3 story 3 unit building with site work. _x000D_
-_x000D_
- All trade permits to be pulled separately","7724 N AUSTIN RD, Spokane, Washington",3,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2516199BLDC,B2516199BLDC,"New 3 story 3 unit building with site work. _x000D_
-_x000D_
- All trade permits to be pulled separately","7724 N AUSTIN RD, Spokane, Washington",3,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2516200BLDC,B2516200BLDC,"New 3 story 3 unit building with site work. _x000D_
-_x000D_
- All trade permits to be pulled separately","7724 N AUSTIN RD, Spokane, Washington",3,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2516201BLDC,B2516201BLDC,"New 3 story 3 unit building with site work. _x000D_
-_x000D_
- All trade permits to be pulled separately","7724 N AUSTIN RD, Spokane, Washington",3,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2604496BLDC,B2604496BLDC,"New 2 story 3 Unit townhouse building._x000D_
-_x000D_
- All trade permits to be pulled separately","6030 N RUBY ST, Spokane, Washington",3,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2606311BLDC,B2606311BLDC,New 3 Unit Triplex - 2 story,"37 E EVERETT AVE, Spokane, Washington",3,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2406551BLDC,B2406551BLDC,Vistas Townhomes Bldg 5,4511 E LONGFELLOW AVE,3,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B23M0098PDEV,B23M0098PDEV,Townhouses on Greene,,3,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf
-B2600702BLDR,B2600702BLDR,"New 5 Bedroom Duplex - One Duplex with covered entry area, and air conditioning.","6127 N HOWARD ST, Spokane, Washington",2,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2605678BLDR,B2605678BLDR,New Duplex - Apartment building 2 units,"324 E EUCLID AVE, Spokane, Washington",2,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2606433BLDR,B2606433BLDR,"New 6 Bedroom New Duplex - Apartment building 2 units with, and air conditioning.","2020 E FRANCIS AVE, Spokane, Washington",2,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2607215BLDR,B2607215BLDR,"New 4 Bedroom, 4 Bathroom Residential Duplex with covered entry","1515 E CATALDO AVE, Spokane, Washington",2,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2510687BLDR,B2510687BLDR,New Duplex,1352 S LINDEKE ST,2,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2510792BLDR,B2510792BLDR,New Duplex - CHECK BUILDER STATUS,720 W YORK AVE,2,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2512139BLDR,B2512139BLDR,717 W Spofford Duplex Addition Commerical Review,717 W SPOFFORD AVE,2,,True,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2512951BLDR,B2512951BLDR,New Duplex - OPN CAPITAL LLC,3001 E 36TH AVE,2,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2514195BLDR,B2514195BLDR,New Duplex - Owner Builder,3921 E 32ND AVE,2,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2515144BLDR,B2515144BLDR,New Duplex - Owner/Builder,4312 E PRINCETON AVE,2,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2515824BLDR,B2515824BLDR,New Duplex - Owner Builder,2020 E HEROY AVE,2,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2516203BLDR,B2516203BLDR,New Duplex - Owner Builder,2935 W 18TH AVE,2,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2411064BLDR,B2411064BLDR,New shop and ADU -T&T PROPERTIES & INVSTMNTS LLC,"4214 E FREDERICK AVE, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2502258BLDR,B2502258BLDR,"New ADU with Garage (Garage/Carport/Shed) and changing to ADU - changing loft, storage and work shop area into an ADU._x000D_
-_x000D_
-Garage previously started under Permit B2211099BLDR","2827 W EVERETT AVE, Spokane, Washington",1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2503879BLDR,B2503879BLDR,"New attached townhouse for Kodiak Lacey Townhouses_x000D_
-_x000D_
- All trade permits pulled separately_x000D_
-_x000D_
-Reference B2503736BLDC for review.","2778 E DALKE LN, Spokane, Washington",1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2504017BLDR,B2504017BLDR,"New 2 Bedroom attached townhouse with attached garage for Kodiak Lacey Townhouses_x000D_
-_x000D_
- All trade permits pulled separately_x000D_
-_x000D_
-Reference B2503736BLDC for review.","2779 E DALKE LN, Spokane, Washington",1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2504021BLDR,B2504021BLDR,"New 2 Bedroom attached townhouse with attached garage for Kodiak Lacey Townhouses_x000D_
-_x000D_
- All trade permits pulled separately_x000D_
-_x000D_
-Reference B2503736BLDC for review.","2765 E DALKE LN, Spokane, Washington",1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2504025BLDR,B2504025BLDR,"New 2 Bedroom attached townhouse with attached garage for Kodiak Lacey Townhouses_x000D_
-_x000D_
- All trade permits pulled separately_x000D_
-_x000D_
-Reference B2503736BLDC for review.","2753 E DALKE LN, Spokane, Washington",1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2504028BLDR,B2504028BLDR,"New 2 Bedroom attached townhouse with attached garage for Kodiak Lacey Townhouses_x000D_
-_x000D_
- All trade permits pulled separately_x000D_
-_x000D_
-Reference B2503736BLDC for review.","2752 E DALKE LN, Spokane, Washington",1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2504033BLDR,B2504033BLDR,"New 2 Bedroom attached townhouse with attached garage for Kodiak Lacey Townhouses_x000D_
-_x000D_
- All trade permits pulled separately_x000D_
-_x000D_
-Reference B2503736BLDC for review.","2739 E DALKE LN, Spokane, Washington",1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2504046BLDR,B2504046BLDR,"New 2 Bedroom attached townhouse with attached garage for Kodiak Lacey Townhouses_x000D_
-_x000D_
- All trade permits pulled separately_x000D_
-_x000D_
-Reference B2503736BLDC for review.","2738 E DALKE LN, Spokane, Washington",1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2504047BLDR,B2504047BLDR,"New 2 Bedroom attached townhouse with attached garage for Kodiak Lacey Townhouses_x000D_
-_x000D_
- All trade permits pulled separately_x000D_
-_x000D_
-Reference B2503736BLDC for review.","2764 E DALKE LN, Spokane, Washington",1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2510415BLDR,B2510415BLDR,"New 1 Bedroom New ADU - detached with garage, covered deck, and air conditioning._x000D_
-_x000D_
-Trade Permits to be pulled separately_x000D_
-_x000D_
-Owner Builder Cannot sell within 1 year of Certificate of Occupancy Issuance","1015 E 36TH AVE, Spokane, Washington",1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2514451BLDR,B2514451BLDR,Convert garage into ADU,"814 E NEBRASKA AVE, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2515236BLDR,B2515236BLDR,"New ADU - detached with garage, covered entry area, and air conditioning.","3009 E 14TH AVE, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2517549BLDR,B2517549BLDR,New single Bedroom ADU - detached with air conditioning.,"2408 W DALTON AVE, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2517759BLDR,B2517759BLDR,"New 3 Bedroom New SFR - One family house detached with, and air conditioning.","1689 E GARLAND AVE, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2517761BLDR,B2517761BLDR,"New 3 Bedroom New SFR - One family house detached with, and air conditioning.","1683 E GARLAND AVE, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2600703BLDR,B2600703BLDR,"New 2 Bedroom New SFR - One family house detached with, covered entry area, and air conditioning.","1518 N ADAMS ST, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2601582BLDR,B2601582BLDR,COU - Alteration/Increase Dwelling Units with a current use of Accessory Structure (Garage/Carport/Shed) and changing to ADU - Convert detached garage to a 2 bedroom 1 bath,"2307 E NEBRASKA AVE, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2603238BLDR,B2603238BLDR,"New 4 Bedroom New SFR - One family house detached with garage, finished basement, covered deck, and air conditioning.","8509 N TESSA ST, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2603460BLDR,B2603460BLDR,"New 4 Bedroom New SFR - One family house detached with garage, finished basement, and air conditioning.","4215 W TOLLIVER CT, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2603626BLDR,B2603626BLDR,"New Residential Attached Townhome- 2 Bedrooms with Covered Deck, Uncovered Deck and Air Conditioning_x000D_
-_x000D_
-Plan Review Captured under PROJ-26-0010_x000D_
-_x000D_
-All Trade Permits to be Pulled Separately","1798 E HARTSON AVE, Spokane, Washington",1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2603627BLDR,B2603627BLDR,"New Residential Attached Townhome- 2 Bedrooms with Covered Deck, Uncovered Deck and Air Conditioning_x000D_
-_x000D_
-Plan Review Captured under PROJ-26-0010_x000D_
-_x000D_
-All Trade Permits to be Pulled Separately","1792 E HARTSON AVE, Spokane, Washington",1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2603628BLDR,B2603628BLDR,"New Residential Attached Townhome- 2 Bedrooms with Covered Deck, Uncovered Deck and Air Conditioning_x000D_
-_x000D_
-Plan Review Captured under PROJ-26-0010_x000D_
-_x000D_
-All Trade Permits to be Pulled Separately","1794 E HARTSON AVE, Spokane, Washington",1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2603629BLDR,B2603629BLDR,"New Residential Attached Townhome- 2 Bedrooms with Covered Deck, Uncovered Deck and Air Conditioning_x000D_
-_x000D_
-Plan Review Captured under PROJ-26-0010_x000D_
-_x000D_
-All Trade Permits to be Pulled Separately","1796 E HARTSON AVE, Spokane, Washington",1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2603667BLDR,B2603667BLDR,"New Residential Attached Townhome- 3 Bedrooms with Covered Deck and Air Conditioning_x000D_
-_x000D_
-Plan Review Captured under PROJ-26-0010_x000D_
-_x000D_
-All Trade Permits to be Pulled Separately","636 S PITTSBURG ST, Spokane, Washington",1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2603668BLDR,B2603668BLDR,"New Residential Attached Townhome- 3 Bedrooms with Covered Deck and Air Conditioning_x000D_
-_x000D_
-Plan Review Captured under PROJ-26-0010_x000D_
-_x000D_
-All Trade Permits to be Pulled Separately","638 S PITTSBURG ST, Spokane, Washington",1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2603669BLDR,B2603669BLDR,"New Residential Attached Townhome- 3 Bedrooms with Covered Deck and Air Conditioning_x000D_
-_x000D_
-Plan Review Captured under PROJ-26-0010_x000D_
-_x000D_
-All Trade Permits to be Pulled Separately","640 S PITTSBURG ST, Spokane, Washington",1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2603670BLDR,B2603670BLDR,"New Residential Attached Townhome- 3 Bedrooms with Covered Deck and Air Conditioning_x000D_
-_x000D_
-Plan Review Captured under PROJ-26-0010_x000D_
-_x000D_
-All Trade Permits to be Pulled Separately","642 S PITTSBURG ST, Spokane, Washington",1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2603868BLDR,B2603868BLDR,"New 3 Bedroom New SFR - One family house detached with, covered deck, covered entry area, and air conditioning._x000D_
-_x000D_
-TRADE PERMITS TO BE PULLED SEPARATELY","818 W NEBRASKA AVE, Spokane, Washington",1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2604291BLDR,B2604291BLDR,"New 3 Bedroom New SFR - One family house detached with garage, covered deck, covered entry area, and air conditioning.","3595 W PRINCETON AVE, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2604678BLDR,B2604678BLDR,"New 3 Bedroom New Zero Lot Line SFR, Townhouse Style home - One family house attached with, and air conditioning._x000D_
-_x000D_
-Zero lot line townhouse attached to B2604679BLDR","3828 E LIBERTY AVE, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2604679BLDR,B2604679BLDR,"New 3 Bedroom New Zero Lot Line SFR, Townhouse Style home - One family house attached with, and air conditioning._x000D_
-_x000D_
-Zero lot line townhouse attached to B2604678BLDR","3830 E LIBERTY AVE, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2604790BLDR,B2604790BLDR,"New 3 Bedroom New SFR - One family house detached with garage, and air conditioning.","3321 W 4TH AVE, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2605018BLDR,B2605018BLDR,"New 3 Bedroom New SFR - One family house detached with garage, uncovered deck, covered deck, covered entry area, and air conditioning.","3809 S WALDEN ST, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2605676BLDR,B2605676BLDR,New SFR - One family house detached,"1713 N STONE ST, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2605737BLDR,B2605737BLDR,"New 3 Bedroom New SFR - One family house detached with, unfinished basement, covered entry area, and air conditioning._x000D_
-_x000D_
-Garage with ADU to be permitted separately","5203 N LINCOLN ST, Spokane, Washington",1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2605738BLDR,B2605738BLDR,"New null Bedroom New ADU - detached with garage, covered deck, covered entry area, and air conditioning. NEEDS OWNER-BUILDER AFFIDAVIT OWNER-BUILDER: CANNOT SELL WITHIN 1 YEAR OF CO  ISSUANCE ALL TRADE WORK MUST BE PERMITTED SEPARATELY","5203 N LINCOLN ST, Spokane, Washington",1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2606367BLDR,B2606367BLDR,"COU - Addition/Increase Dwelling Units with a current use of Accessory Structure (Garage/Carport/Shed) and changing to ADU - New foundations to meet frost depth, framing, roofing, siding, windows, flooring, plumbing, electrical, HVAC, cabinets, & countertops_x000D_
-_x000D_
-Reference Z26-312SDET for shoreline exemption.","1324 S COEUR D'ALENE ST, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2606728BLDR,B2606728BLDR,"New 5 Bedroom New SFR - One family house detached with garage, uncovered deck, covered entry area, and air conditioning.","317 W PHEASANT BLUFF AVE, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2606802BLDR,B2606802BLDR,"New 4 Bedroom New SFR - One family house detached with garage, uncovered deck, covered entry area, and air conditioning.","3821 S WALDEN ST, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2606808BLDR,B2606808BLDR,"New 3 Bedroom New SFR - One family house detached with garage, covered entry area, and air conditioning.","2123 S BEARD DR, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2606816BLDR,B2606816BLDR,"New 3 Bedroom New SFR - One family house detached with garage, uncovered deck, covered entry area, and air conditioning.","3831 S WALDEN ST, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2606829BLDR,B2606829BLDR,"New 4 Bedroom New SFR - One family house detached with garage, covered entry area, and air conditioning.","2129 S BEARD DR, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2606832BLDR,B2606832BLDR,"New 4 Bedroom New SFR - One family house detached with garage, covered entry area, and air conditioning.","2102 S BEARD DR, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2606914BLDR,B2606914BLDR,"New 5 Bedroom New SFR - One family house detached with garage, covered deck, covered entry area, and air conditioning._x000D_
-_x000D_
-TRADE PERMITS TO BE PULLED SEPARATELY","5837 S BERNARD ST, Spokane, Washington",1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2607116BLDR,B2607116BLDR,"New 3 Bedroom New SFR - One family house detached with, covered entry area, and air conditioning.","2452 W ROWAN AVE, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2607168BLDR,B2607168BLDR,"New 4 Bedroom New SFR - One family house detached with garage, and air conditioning.","4231 W BUSH DR, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2607415BLDR,B2607415BLDR,"New 4 Bedroom New SFR - One family house detached with garage, covered entry area, and air conditioning.","5797 S BERNARD ST, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2607420BLDR,B2607420BLDR,"New 3 Bedroom New SFR - One family house detached with garage, covered deck, covered entry area, and air conditioning.","3836 S WALDEN ST, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2607421BLDR,B2607421BLDR,"COU - Alteration/Increase Dwelling Units with a current use of SFR and changing to ADU - Basement conversion into internal ADU with 1 bedroom and one bathroom including kitchen and laundry room. Scope of work includes plumbing for bathroom, kitchen, and laundry room; framing, electrical, and insulation.","1724 W KNOX AVE, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2607455BLDR,B2607455BLDR,"New 3 Bedroom New SFR - One family house detached with garage, covered deck, and air conditioning._x000D_
-_x000D_
-_x000D_
-TRADE PERMITS TO BE PULLED SEPARATELY","4004 W QUEEN AVE, Spokane, Washington",1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2607488BLDR,B2607488BLDR,"New 3 Bedroom New SFR - One family house detached with garage, uncovered deck, covered entry area, and air conditioning.","3858 S WALDEN ST, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2607503BLDR,B2607503BLDR,"New 5 Bedroom New SFR - One family house detached with garage, bonus room, uncovered deck, covered entry area, and air conditioning.","1844 W ALBANY AVE, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2607576BLDR,B2607576BLDR,"New 5 Bedroom New SFR - One family house detached with garage, uncovered deck, covered entry area, and air conditioning.","5791 S BERNARD ST, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2607614BLDR,B2607614BLDR,"New 3 Bedroom New SFR - One family house detached with garage, uncovered deck, covered entry area, and air conditioning.","5785 S BERNARD ST, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2607785BLDR,B2607785BLDR,"New 4 Bedroom New SFR - One family house detached with garage, finished basement, covered deck, covered entry area, and air conditioning.","5106 S JORDAN LN, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2607986BLDR,B2607986BLDR,"New 4 Bedroom New SFR - One family house detached with garage, covered deck, covered entry area, and air conditioning.","1519 W 68TH AVE, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2607988BLDR,B2607988BLDR,"New 3 Bedroom New SFR - One family house detached with garage, covered entry area, and air conditioning.","1609 W 67TH AVE, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2607989BLDR,B2607989BLDR,"New 4 Bedroom New SFR - One family house detached with garage, covered entry area, and air conditioning.","5779 S BERNARD ST, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2608012BLDR,B2608012BLDR,"New 4 Bedroom New SFR - One family house detached with garage, covered entry area, and air conditioning.","3848 S WALDEN ST, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2608018BLDR,B2608018BLDR,"New 4 Bedroom New SFR - One family house detached with garage, uncovered deck, covered entry area, and air conditioning.","3843 S WALDEN ST, Spokane, Washington",1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2315589BLDR,B2315589BLDR,ADU Conversion of Accessory Structure-Owner-Builder,2701 N MARTIN ST,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2322095BLDR,B2322095BLDR,COU - SFR to Duplex Conversion,1118 W GRACE AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2405251BLDR,B2405251BLDR,Alteration to create ADU - Attached-CHECK BUILDER STATUS and FEES,3927 N CALISPEL ST,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2408956BLDR,B2408956BLDR,Demo permit required Addition to create ADU - Detached-Owner Builder,2307 W COLLEGE AVE,1,,True,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2409194BLDR,B2409194BLDR,Alteration to create ADU - Attached-Owner Builder,8615 N KELLY CT,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2410417BLDR,B2410417BLDR,Set Relocated SFR - SPOKANE HOUSE MOVING LLC,4218 E FREDERICK AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2406426BLDR,B2406426BLDR,New detached ADU -Owner Builder BLA must be recorded before issuance,7811 N WARREN LN,1,,True,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2500072BLDR,B2500072BLDR,New SFR - One family house detached-HENLEE GROUP LLC,4205 W BUSH DR,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2500395BLDR,B2500395BLDR,New Residential SFR - Owner - Builder See description comments prior to issuance,3009 N HAMILTON ST,1,,True,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2500951BLDR,B2500951BLDR,New SFR - One family house detached-Owner Builder,1740 S NETTLETON ST,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2502228BLDR,B2502228BLDR,New SFR - One family house detached-CHECK BUILDER STATUS,4231 W BUSH DR,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2506414BLDR,B2506414BLDR,New ADU,4131 E CONGRESS AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2507844BLDR,B2507844BLDR,New SFR - One family house detached-Diamond homes llc,4244 E 21ST AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2508732BLDR,B2508732BLDR,New ADU - detached-Owner Builder,3908 E 30TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2510793BLDR,B2510793BLDR,New Detached ADU - CHECK BUILDER STATUS,724 W YORK AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2511367BLDR,B2511367BLDR,New SFR - One family house detached-CHECK BUILDER STATUS,2320 S KATY CT,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2511951BLDR,B2511951BLDR,New SFR - One family house detached-Owner Builder,4227 W BUSH DR,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2512166BLDR,B2512166BLDR,New SFR - One family house detached-Owner Builder,1746 S NETTLETON ST,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2514305BLDR,B2514305BLDR,New ADU - detached-Owner Builder,2405 W COLUMBIA AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2514794BLDR,B2514794BLDR,New SFR - One family house detached-CHECK BUILDER STATUS,1107 E 27TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2514795BLDR,B2514795BLDR,New SFR - One family house detached-CHECK BUILDER STATUS,1111 E 27TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2514796BLDR,B2514796BLDR,New SFR - One family house detached-CHECK BUILDER STATUS,1117 E 27TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2514797BLDR,B2514797BLDR,New SFR - One family house detached-CHECK BUILDER STATUS,1123 E 27TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2515599BLDR,B2515599BLDR,New SFR - One family house detached-HAYDEN HOMES LLC,1527 W 68TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2515867BLDR,B2515867BLDR,New SFR - One family house detached-HAYDEN HOMES LLC,1559 W 68TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2516278BLDR,B2516278BLDR,New SFR - One family house detached-HAYDEN HOMES LLC,1518 W 68TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2516279BLDR,B2516279BLDR,New SFR - One family house detached-HAYDEN HOMES LLC,1510 W 68TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2516280BLDR,B2516280BLDR,New SFR - One family house detached-HAYDEN HOMES LLC,1502 W 68TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2516281BLDR,B2516281BLDR,New SFR - One family house detached-HAYDEN HOMES LLC,1509 W 67TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2516282BLDR,B2516282BLDR,New SFR - One family house detached-DIAMOND HOMES LLC,8302 N UPPER MAYES LN,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2516328BLDR,B2516328BLDR,New SFR - One family house detached-Owner Builder,5203 N LINCOLN ST,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2516447BLDR,B2516447BLDR,New SFR - One family house detached-DAVID LARGENT HOMES INC,104 W 19TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2516664BLDR,B2516664BLDR,New SFR - One family house detached-HAYDEN HOMES LLC,1528 W 67TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2516665BLDR,B2516665BLDR,New SFR - One family house detached-HAYDEN HOMES LLC,1520 W 67TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2516666BLDR,B2516666BLDR,New SFR - One family house detached-HAYDEN HOMES LLC,1504 W 67TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2516667BLDR,B2516667BLDR,New SFR - One family house detached-HAYDEN HOMES LLC,1543 W 68TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2516668BLDR,B2516668BLDR,New SFR - One family house detached-HAYDEN HOMES LLC,1512 W 67TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2516669BLDR,B2516669BLDR,New SFR - One family house detached-HAYDEN HOMES LLC,1501 W 67TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2516670BLDR,B2516670BLDR,New SFR - One family house detached-HAYDEN HOMES LLC,1525 W 67TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2516749BLDR,B2516749BLDR,New SFR - One family house detached-CHECK BUILDER STATUS,2011 E LONGFELLOW AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2507193BLDR,B2507193BLDR,New Townhouse - One family house attached-HUNNEL HOME BUILDERS LLC,324 E 10TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2510514BLDR,B2510514BLDR,New Townhouse - One family house attached - MOSKALENKO HMS PRPRTS/RNTL LLC,215 E EVERETT AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2510834BLDR,B2510834BLDR,New Townhouse - One family house attached - MOSKALENKO HMS PRPRTS/RNTL LLC,219 E EVERETT AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2510838BLDR,B2510838BLDR,New Townhouse - One family house attached - MOSKALENKO HMS PRPRTS/RNTL LLC,217 E EVERETT AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2516743BLDR,B2516743BLDR,New townhouse,324 E 10TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2516767BLDR,B2516767BLDR,New townhouse,328 E 10TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2506415BLDR,B2506415BLDR,COU to create ADU - Detached-Owner Builder,307 E GORDON AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2507822BLDR,B2507822BLDR,COU - Addition & Alteration/Increase Dwelling Units-Owner Builder,1204 W PROVIDENCE AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2513587BLDR,B2513587BLDR,VERIFY CONTRACTOR Convert Detached Garage into ADU,1224 W YORK AVE,1,,True,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2513984BLDR,B2513984BLDR,Addition to create ADU - Attached-Owner Builder,4504 S MADELIA ST,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
-B2514752BLDR,B2514752BLDR,Alteration to create ADU - Attached,3207 E MARIE CT,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf
+key,permits,title,address,units,valuation,approved,table,as_of,report,description
+B2218726,B2218726,Total:,2026-04-09 00:00:00,574,158016293,False,Larget Projects Issued,2023-10-01,monthly-permit-report-2026-03.pdf,
+B22M0118PDEV,B22M0118PDEV,Red Band Apartments,,384,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2400924,B2400924;B2400925;B2400926;B2400927;B2400928;B2400929;B2400930;B2400931;B2400932;B2400933,NODO Normandie,115 W Mission,236,36583784,False,Largest Projects 2026,2026-05-31,monthly-permit-report-2026-10.pdf,
+B25M0082PDEV,B25M0082PDEV,Kendall Yards Mixed Use-Active Adult,,200,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B22M0040PDEV,B22M0040PDEV,Iron Bridge Residences,811 N Iron Bridge,170,25000000,False,Significant PDEV & MFTEs,2022-11-15,monthly-permit-report-2026-06.pdf,
+B25M0067PDEV,B25M0067PDEV,Canyon Bluff Apartments,,168,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B22M0084PDEV,B22M0084PDEV,Spokane Falls Multi-Family Mixed Use,,167,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B21M0113PDEV,B21M0113PDEV,Daybreak Housing,960 E 3rd,148,34000000,False,Significant PDEV & MFTEs,2022-11-15,monthly-permit-report-2026-06.pdf,
+B2510088BLDC,B2510088BLDC,The James Apartments COU/Addition,1503 S RUSTLE ST,140,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B23M0096PDEV,B23M0096PDEV,River Ridge Apartments,,112,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B26M0031PDEV,B26M0031PDEV,Stirling Heights Townhomes (27 bldgs),,111,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B21M0127PDEV,B21M0127PDEV,Stream Spokane Townhomes,0 Indian Trail,110,50000000,False,Significant PDEV & MFTEs,2022-11-15,monthly-permit-report-2026-06.pdf,
+B24M0008PDEV,B24M0008PDEV,East Cora Multi-Family,316 E Cora,108,5000000,False,Significant PDEV & MFTEs,2026-05-31,monthly-permit-report-2026-10.pdf,
+B25M0033PDEV,B25M0033PDEV,Pacific & Perry Multi-Family,,101,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B2512924,B2512924;B2512925;B2512926;B2512927;B2512928;B2512929,Hatch Gardens,819 S Hatch,97,13404474,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-10.pdf,
+B2404005,B2404005;B2404006,Peyton Building COU,10 N Post,96,12000000,True,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-10.pdf,
+B2404005BLDC,B2404005BLDC,,10 N POST ST,96,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"Scope of work: Adaptive re-use of floors 2-7 from offices (B) to R-2 multi-family use. Total of 96 units in x1 commercial building. Separate electrical, mechanical, and plumbing permits required APPROVED PLANS TO BE KEPT ON SITE AT ALL TIMES PRINTED ON A MIN. OF 24"" X 36"" PAPER"
+B2219965,B2219965,Peyton Building COU,10 N Post,96,12000000,True,Larget Projects Issued,2023-10-01,monthly-permit-report-2026-03.pdf,
+B23M0059PDEV,B23M0059PDEV,Crescent Building COU,,90,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2305984,B2305984,The District Apartments Bldg 2B,"1015 E MLK, Jr Way",89,11451125,False,Larget Projects Issued,2023-10-01,monthly-permit-report-2026-03.pdf,
+B22M0123PDEV,B22M0123PDEV,Howard Street Apartments,,85,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B23M0010PDEV,B23M0010PDEV,6th & Bishop Apartments,,85,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2600346,B2600346,The Riverview Heights,1841 E Upriver,82,42000000,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-10.pdf,
+B2600346BLDC,B2600346BLDC,,1841 E UPRIVER DR,82,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 4 story, 82 unit independent senior housing building"
+B25M0044PDEV,B25M0044PDEV,Riverview Retirement Community,,82,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B23M0039PDEV,B23M0039PDEV,Kodiak Illinois Apartments,,78,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B25M0021PDEV,B25M0021PDEV,Garden Springs,,76,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B2515747,B2515747;B2515748;B2515749;B2515750;B2515751;B2515752,River Family Haven Complex,2720-52 W Elliott,72,17977672,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-10.pdf,
+B22M0066PDEV,B22M0066PDEV,Garden Springs Apartments,1805 S Rustle,72,14000000,False,Significant PDEV & MFTEs,2022-11-15,monthly-permit-report-2026-06.pdf,
+B2316664BLDC,B2316664BLDC,Prose Apartments - 72A,2977 W 14TH AVE,72,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2316669BLDC,B2316669BLDC,Prose Apartments - 72B,2977 W 14TH AVE,72,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B24M0048PDEV,B24M0048PDEV,River Family Haven,,72,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2222085,B2222085;B2222086;B2222087,River Family Haven Complex,2720-52 W Elliott,72,17977672,False,Larget Projects Issued,2023-10-01,monthly-permit-report-2026-03.pdf,
+B2307319,B2307319,Riverpoint Multifamily,643 N Riverpoint,64,10000000,False,Larget Projects Issued,2023-10-01,monthly-permit-report-2026-03.pdf,
+B2502198,B2502198,Riverpoint Multifamily,643 N Riverpoint,64,10000000,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-10.pdf,
+B24M0105PDEV,B24M0105PDEV,007 Project,,64,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B2502198BLDC,B2502198BLDC,,643 N RIVERPOINT BLVD,64,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 5 Story Apartment Building 64 Residences
+B24M0146PDEV,B24M0146PDEV,Baldwin Apartments,,60,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B21M0114PDEV,B21M0114PDEV,Hifumi-en Housing,926 E 8th,60,13350000,False,Significant PDEV & MFTEs,2022-11-15,monthly-permit-report-2026-06.pdf,
+B25M0055PDEV,B25M0055PDEV,Broadway & Walnut Apartments,,53,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B2513640,B2513640;B2513641,St. Agnes Family Haven,701 S Government,48,8889517,False,Largest Projects 2026,2026-05-31,monthly-permit-report-2026-10.pdf,
+B2404761,B2404761;B2404762,Redband MF Bldgs C & D,1620 N River Ridge,48,5717566,True,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-10.pdf,
+B2316676BLDC,B2316676BLDC,Prose Apartments - 48A,2977 W 14TH AVE,48,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2316677BLDC,B2316677BLDC,Prose Apartments - 48B,2977 W 14TH AVE,48,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B25M0097PDEV,B25M0097PDEV,Hartson Apartments,1727 E Hartson,47,,False,Significant PDEV & MFTEs,2026-05-31,monthly-permit-report-2026-10.pdf,
+B2512924BLDC,B2512924BLDC,,819 S HATCH ST,47,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 4 story 47 unit multifamily apartment building with a fire suppression system
+B2512925BLDC,B2512925BLDC,,819 S HATCH ST,47,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 4 story 47 unit multifamily apartment building with a fire suppression system. This permit includes associated site improvements
+B23M0026PDEV,B23M0026PDEV,North Wall Multi-Family,,46,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2405741BLDC,B2405741BLDC,The Vistas Apartments at Beacon Hill Bldg A,"4415 E LONGFELLOW AVE, BLDG A",45,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2405742BLDC,B2405742BLDC,The Vistas Apartments at Beacon Hill Bldg B,"4415 E LONGFELLOW AVE, BLDG B",45,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2406546,B2406546;B2406547;B2406548;B2406549;B2406550;B2406551;B2406552;B2406553;B2406554;B2406555;B2406556;B2406557;B2406558;B2406559;B2406560;B2406561;B2406562;B2406563,The Vistas Townhomes - Phase 3,Beacon Hill,43,15227762,True,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-10.pdf,
+B2606909,B2606909,The Threshold,1727 E Hartson,43,6222124,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-10.pdf,
+B2606909BLDC,B2606909BLDC,,1727 E HARTSON AVE,43,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 4 story 43 unit multifamily building with associated site improvements
+B25M0019PDEV,B25M0019PDEV,Perry District Multi-Family,,43,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B24M0009PDEV,B24M0009PDEV,Excelsior,,42,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B24M0021PDEV,B24M0021PDEV,Madison/Sharp Multi-Family,,42,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2601077,B2601077,Perry District Apartments,1225 E Newark,40,5000000,False,Largest Projects 2026,2026-05-31,monthly-permit-report-2026-10.pdf,
+B2415968,B2415968;B2415969,Madison & Sharp Multi-Family,1009 W Sharp,40,5000000,True,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-10.pdf,
+B2600937,B2600937,Norman/Jefferson Mixed Use COU,115 S Jefferson,40,4500000,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-10.pdf,
+B2400940BLDC,B2400940BLDC,NODO Normandie - BLDG R3,"127 W MISSION AVE, APT R3",40,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2400941BLDC,B2400941BLDC,NODO Normandie - BLDG R4,"127 W MISSION AVE, BLDG R4",40,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B25M0042PDEV,B25M0042PDEV,Norman/Jefferson Mixed Use,,39,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2220472,B2220472,North Foothills Apartments,1651 E North Foothills Dr,36,8500000,False,Larget Projects Issued,2023-10-01,monthly-permit-report-2026-06.pdf,
+B23M0147PDEV,B23M0147PDEV,Senior Housing,315 W 9th,36,11500000,False,Significant PDEV & MFTEs,2026-05-31,monthly-permit-report-2026-10.pdf,
+B2316675BLDC,B2316675BLDC,Prose Apartments - 36C,2977 W 14TH AVE,36,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B23M0148PDEV,B23M0148PDEV,Senior Housing,,36,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B23M0140PDEV,B23M0140PDEV,Cozza Terrace,,33,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2515748BLDC,B2515748BLDC,,2752 W ELLIOTT CT,32,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 4-story multi-family building and associated site improvements. 32 Dwelling Units
+B23M0047PDEV,B23M0047PDEV,Thor Project (8 Fourplexes),,32,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B23M0068PDEV,B23M0068PDEV,Palouse Landing (8 Fourplexes),,32,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B24M0010PDEV,B24M0010PDEV,Summit 32,,32,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2600350,B2600350,The Crest at Riverview Apartments,1777 E Upriver Dr,31,10455258,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-10.pdf,
+B2600350BLDC,B2600350BLDC,,1777 E UPRIVER DR,31,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 3 story, 31 unit active adult apartment building"
+B2310182,B2310182,Garden District Apartments,2386 E 30th Ave,31,4005623,False,Larget Projects Issued,2023-10-01,monthly-permit-report-2026-06.pdf,
+B23M0126PDEV,B23M0126PDEV,Summit View Townhouses (31),,31,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2222646,B2222646,The Crest At Riverview Apartments,1777 E Upriver Dr,31,10455258,False,Larget Projects Issued,2023-10-01,monthly-permit-report-2026-03.pdf,
+B25M0010PDEV,B25M0010PDEV,NEPDA Mixed Use (Apts over Daycare),,30,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B24M0122PDEV,B24M0122PDEV,Sleep Dentistry Multi-Family,,30,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B2404395BLDC,B2404395BLDC,S Freya Multi-Family,4969 S FREYA ST,30,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2303610,B2303610;B2303611;B2303612;B2303613;B2303614,Great Northern Flats Apartments,4747 N Haven St,29,4000000,False,Larget Projects Issued,2023-10-01,monthly-permit-report-2026-06.pdf,
+B2607178,B2607178,Timberline Multi-Family,4911 S Jefferson,29,5667182,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-10.pdf,
+B2607178BLDC,B2607178BLDC,,4911 S FREYA ST,29,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"Timberline Multi-Family - New 29 Unit Apartment 3 Story, 29 Unit Apartment TRADE PERMITS TO BE PULLED SEPARATELY"
+B26M0034PDEV,B26M0034PDEV,McKinley School Conversion,,29,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B2515749BLDC,B2515749BLDC,,2752 W ELLIOTT CT,28,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 4-story multi-family building and associated site improvements. 28 Dwelling Units
+B23M0061PDEV,B23M0061PDEV,Lidgerwood Apartments,,27,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2405744BLDC,B2405744BLDC,The Vistas Apartments at Beacon Hill Bldg C,"4415 E LONGFELLOW AVE, BLDG C",25,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2405746BLDC,B2405746BLDC,The Vistas Apartments at Beacon Hill Bldg D,"4415 E LONGFELLOW AVE, BLDG D",25,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B23M0139PDEV,B23M0139PDEV,RiverPoint Multi-Family,,25,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2322189,B2322189,NODO Sinto,1335 N Normandie,24,3192000,False,Largest Projects 2026,2026-05-31,monthly-permit-report-2026-10.pdf,
+B2516195,B2516195;B2516196;B2516197;B2516198;B2516199;B2516200;B2516201;B2516202;B2516203;B2516204;B2516205,Avey Townhomes,7724 N Austin,24,6625000,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-10.pdf,
+B2602118,B2602118,Moody Apartments,5484 S Freya,24,5083702,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-10.pdf,
+B2404761BLDC,B2404761BLDC,,1622 N RIVER RIDGE BLVD,24,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 3 story 24-unit apartment building with site work. Address updated to 1622 N River Ridge Blvd
+B2404762BLDC,B2404762BLDC,,1618 N RIVER RIDGE BLVD,24,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 3 story 24-unit apartment building with site work. Address updated to 1618 N River Ridge Blvd
+B2602118BLDC,B2602118BLDC,,5484 S FREYA ST,24,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 24 unit apartment building and attached amenity space with leasing office and bike storage. This building will be 3 stories above grade
+B2316674BLDC,B2316674BLDC,Prose Apartments - 24,2977 W 14TH AVE,24,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B22M0105PDEV,B22M0105PDEV,7601 Development-6 Fourplexes,,24,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2322189BLDC,B2322189BLDC,NODO Sinto,1335 N NORMANDIE ST,24,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2400924BLDC,B2400924BLDC,NODO Normandie - BLDG R8,"115 W MISSION AVE, BLDG R8",24,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2400927BLDC,B2400927BLDC,NODO Normandie - BLDG R9,"115 W MISSION AVE, BLDG R9",24,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2400929BLDC,B2400929BLDC,NODO Normandie - BLDG R1,"127 W MISSION AVE, BLDG R1",24,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2400931BLDC,B2400931BLDC,NODO Normandie - BLDG R2,"127 W MISSION AVE, APT R2",24,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2400942BLDC,B2400942BLDC,NODO Normandie - BLDG R5,"127 W MISSION AVE, BLDG R5",24,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2400944BLDC,B2400944BLDC,NODO Normandie - BLDG R6,"127 W MISSION AVE, BLDG R6",24,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2513640BLDC,B2513640BLDC,St. Agnes Family Haven - Building A,"701 S GOVERNMENT WAY, BLDG A",24,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2513641BLDC,B2513641BLDC,St. Agnes Family Haven - Building B,"701 S GOVERNMENT WAY, BLDG B",24,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2604501,B2604501;B2604502;B2604503,Bethany Apartments,2607 S Ray,22,7600000,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-10.pdf,
+B24M0090PDEV,B24M0090PDEV,Ray Housing & Community Building,2607 S Ray,22,9500000,False,Significant PDEV & MFTEs,2026-05-31,monthly-permit-report-2026-10.pdf,
+B2403380BLDC,B2403380BLDC,,714 N MONROE ST,22,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 22 unit multi-family building with roof deck. 3 Story wood framed building
+B2415968BLDC,B2415968BLDC,,1009 W SHARP AVE,20,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 4 story apartment building. 20 Units
+B2415969BLDC,B2415969BLDC,,1009 W SHARP AVE,20,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 4 story apartment building. 20 Units
+B2603763BLDC,B2603763BLDC,,619 S CEDAR ST,20,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 20 Unit Multifamily Building
+B26M0044PDEV,B26M0044PDEV,Millennium North Hill II (Garland District),,18,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B25M0103PDEV,B25M0103PDEV,Grove on Grand,,18,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B26M0029PDEV,B26M0029PDEV,Maxwell Apartments,,18,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B2402843BLDC,B2402843BLDC,Broadway Apartments,1324 W BROADWAY AVE,18,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B24M0094PDEV,B24M0094PDEV,Dalton Avenue Townhouses,,17,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B23M0040PDEV,B23M0040PDEV,Kodiak Vanetta Apartments,,16,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B24M0056PDEV,B24M0056PDEV,Misty Townhomes,,16,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B25M0075PDEV,B25M0075PDEV,Nelson Apartments,,14,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B24M0121PDEV,B24M0121PDEV,Lee St Apartments,,14,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2601080,B2601080;B2601081,Falls Ave Multifamily,2114 W Falls Ave,12,4000000,False,Largest Projects 2026,2026-05-31,monthly-permit-report-2026-10.pdf,
+B2512643,B2512643;B2512644;B2512645,10th Avenue Fourplexes Phase 2,3122-202 E 10th Ave,12,2700000,False,Largest Projects 2026,2026-05-31,monthly-permit-report-2026-10.pdf,
+B2515757BLDC,B2515757BLDC,,2752 W ELLIOTT CT,12,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 3-story multi-family building and associated site improvements. 12 Dwelling Units
+B2604501BLDC,B2604501BLDC,,3203 E 27th AVE,12,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 3 story, 12 unit apartment building. Addressing- Bldg A is 3203 E 27th, Bldg B is 3215 E 27th, the commons is 3202 E 26th"
+B24M0111PDEV,B24M0111PDEV,One 31 Baldwin Apartments,,12,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B24M0131PDEV,B24M0131PDEV,Scott Street Apartments,,12,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B24M0152PDEV,B24M0152PDEV,Casa Mia,,12,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B25M0014PDEV,B25M0014PDEV,Cora Townhouses,,12,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B26M0015PDEV,B26M0015PDEV,Two 9th Avenue Sixplexes,,12,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B2404320BLDC,B2404320BLDC,5M Apartments Bldg A,"7650 N A ST, BLDG A",12,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2404321BLDC,B2404321BLDC,5M Apartments Bldg B,"7650 N A ST, BLDG B",12,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2404322BLDC,B2404322BLDC,5M Apartments Bldg C,"7650 N A ST, BLDG C",12,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2404323BLDC,B2404323BLDC,5M Apartments Bldg D,"7650 N A ST, BLDG D",12,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B23M0054PDEV,B23M0054PDEV,Sanson 6-plexes (2),,12,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B23M0056PDEV,B23M0056PDEV,Augusta 6-plexes (2),,12,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B23M0132PDEV,B23M0132PDEV,West 2nd Avenue Apartments,,12,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2400932BLDC,B2400932BLDC,NODO Normandie - BLDG R10,"115 W MISSION AVE, #R10",12,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2503736,B2503736;B2503737;B2503738;B2503739;B2503740;B2503741;B2503742;B2503743;B2503744,Kodiak Lacey Townhomes,2715-2779 E Dalke,11,3425037,True,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-10.pdf,
+B23M0009PDEV,B23M0009PDEV,Monroe Lofts,,11,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2602644,B2602644,Cancer Can't Lodge,1404 W Mallon,10,6500000,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-10.pdf,
+B2602644BLDC,B2602644BLDC,,1404 W MALLON AVE,10,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,The construction of a new 20 unit building that will provide increased access for oncology patients' access to housing during cancer treatment in Spokane. Ten units will be used for short term housing for patients while the other ten units will be rentals intended to be leased to hospitals
+B2604503BLDC,B2604503BLDC,,3215 E 27TH AVE,10,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 3 story, 10 unit apartment building. Addressing- Bldg A is 3203 E 27th, Bldg B is 3215 E 27th, the commons is 3202 E 26th"
+B25M0048PDEV,B25M0048PDEV,Glen Dow Mixed Use,,10,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B26M0039PDEV,B26M0039PDEV,2314 W 2nd Apartments,,10,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B24M0055PDEV,B24M0055PDEV,Sharp Townhomes,,10,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B24M0099PDEV,B24M0099PDEV,Cancer Can't Lodge,,10,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2607616BLDC,B2607616BLDC,,506 W SINTO AVE,9,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 9 unit 3 floor apartment building with parking Plan Review completed and fees paid under B2404031BLDC
+B25M0002PDEV,B25M0002PDEV,Chestnut St Apartments,,9,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B23M0087PDEV,B23M0087PDEV,Perry Two 9-Plex,,9,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2404031BLDC,B2404031BLDC,,506 W SINTO AVE,9,,True,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,MHIG Sinto Multi-Family  Will get new address during BLA
+B2603688BLDC,B2603688BLDC,,4002 E 5TH AVE,8,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"Build a 3-story, eight-unit multi-family building and associated site work. 6637 SQFT of living space with 438 SF of porch, patio, and balcony"
+B24M0128PDEV,B24M0128PDEV,25th Avenue Apartments,,8,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B25M0025PDEV,B25M0025PDEV,Byers Townhome Development,,8,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B25M0100PDEV,B25M0100PDEV,Indiana Terrace,,8,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B25M0111PDEV,B25M0111PDEV,Hamblen Condos,,8,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B26M0020PDEV,B26M0020PDEV,Pacific Avenue Townhomes,,8,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B23M0074PDEV,B23M0074PDEV,West 15th Low Intensity Development,,8,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B24M0013PDEV,B24M0013PDEV,Kodiak Lacey 4-Plexes,,8,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B24M0015PDEV,B24M0015PDEV,Habitat for Humanity-Riverton,,8,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B24M0116PDEV,B24M0116PDEV,4th & Crest Duplexes,,8,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B25M0030PDEV,B25M0030PDEV,Myrtle 8,,8,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B25M0073PDEV,B25M0073PDEV,Pacific Avenue Duplexes,,8,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B24M0130PDEV,B24M0130PDEV,Ford Apartments,,6,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B25M0066PDEV,B25M0066PDEV,Hogan St Townhomes,,6,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B25M0076PDEV,B25M0076PDEV,Providence Ave Townhomes,,6,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B26M0019PDEV,B26M0019PDEV,Indiana Devleopment Triplexes,,6,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B2406223BLDC,B2406223BLDC,Lyons Multi-Family,1911 E LYONS AVE,6,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2406224BLDC,B2406224BLDC,Lyons Multi-Family,1913 E LYONS AVE,6,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2406226BLDC,B2406226BLDC,Lyons Multi-Family,1915 E LYONS AVE,6,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2406227BLDC,B2406227BLDC,Lyons Multi-Family,1917 E LYONS AVE,6,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2406228BLDC,B2406228BLDC,Lyons Multi-Family,1919 E LYONS AVE,6,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2406229BLDC,B2406229BLDC,Lyons Multi-Family,1921 E LYONS AVE,6,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2406230BLDC,B2406230BLDC,Lyons Multi-Family,1923 E LYONS AVE,6,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2406231BLDC,B2406231BLDC,Lyons Multi-Family,1925 E LYONS AVE,6,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2406232BLDC,B2406232BLDC,Lyons Multi-Family,1927 E LYONS AVE,6,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2406233BLDC,B2406233BLDC,Lyons Multi-Family,2003 E LYONS AVE,6,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2406234BLDC,B2406234BLDC,Lyons Multi-Family,2005 E LYONS AVE,6,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2406237BLDC,B2406237BLDC,Lyons Multi-Family,2007 E LYONS AVE,6,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2406238BLDC,B2406238BLDC,Lyons Multi-Family,2009 E LYONS AVE,6,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B23M0072PDEV,B23M0072PDEV,Martin Street Duplexes,,6,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B23M0092PDEV,B23M0092PDEV,Varner Townhouses,,6,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B23M0106PDEV,B23M0106PDEV,28th Ave Multi-Family (Duplex & 4-Plex),,6,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B24M0052PDEV,B24M0052PDEV,Cleveland Multi-Family,,6,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B24M0053PDEV,B24M0053PDEV,Mt. Vernon Multi-Family,,6,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B24M0151PDEV,B24M0151PDEV,Buckeye Townhouses,,5,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B25M0074PDEV,B25M0074PDEV,Kalpakchi Hillside,,5,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B23M0108PDEV,B23M0108PDEV,12th Avenue Multi-Family,,5,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2406548BLDC,B2406548BLDC,,4523 E LONGFELLOW AVE,4,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 3 story 4 unit residential building
+B2406550BLDC,B2406550BLDC,,4517 E LONGFELLOW AVE,4,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 3 story 4 unit residential building
+B2406561BLDC,B2406561BLDC,,4486 N DEARBORN DR,4,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 2 story 4 unit residential building
+B2406567BLDC,B2406567BLDC,,4510 N WILLY LN,4,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 3 story 4 unit residential building
+B2406569BLDC,B2406569BLDC,,4484 N WILLY LN,4,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 3 story 4 unit residential building
+B2406570BLDC,B2406570BLDC,,4444 N WILLY LN,4,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 3 story 4 unit residential building
+B2406571BLDC,B2406571BLDC,,4416 N WILLY LN,4,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 3 story 4 unit residential building
+B2406574BLDC,B2406574BLDC,,4421 N MANZO LN,4,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 1 story 4 unit residential building
+B2406576BLDC,B2406576BLDC,,4475 N MANZO LN,4,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 1 story 4 unit residential building
+B2406577BLDC,B2406577BLDC,,4511 N MANZO LN,4,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 1 story 4 unit residential building
+B2515401BLDC,B2515401BLDC,,1429 E 1ST AVE,4,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 2 story Fourplex, 4286 SQFT"
+B2515403BLDC,B2515403BLDC,,1441 E 1ST AVE,4,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 2 story Fourplex, 4286 SQFT"
+B2516195BLDC,B2516195BLDC,,7724 N AUSTIN RD,4,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 3 story 4 unit building with site work
+B2516196BLDC,B2516196BLDC,,7724 N AUSTIN RD,4,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 3 story 4 unit building
+B2516197BLDC,B2516197BLDC,,7724 N AUSTIN RD,4,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 3 story 4 unit building
+B2604498BLDC,B2604498BLDC,,6030 N RUBY ST,4,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 2 story 4 Unit townhouse building
+B24M0145PDEV,B24M0145PDEV,5th Avenue Fourplex,,4,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B25M0017PDEV,B25M0017PDEV,15th Ave Townhouses,,4,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B25M0026PDEV,B25M0026PDEV,15th & Helena Duplexes,,4,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B25M0085PDEV,B25M0085PDEV,29th & Garfield Townhouses,,4,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B25M0093PDEV,B25M0093PDEV,Walter 4-Plex,,4,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B25M0114PDEV,B25M0114PDEV,E Princeton Duplexes,,4,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B26M0022PDEV,B26M0022PDEV,4plex,,4,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B26M0042PDEV,B26M0042PDEV,Desmet Student Housing,,4,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf,
+B2322036BLDC,B2322036BLDC,Marietta Townhomes,1222 E MARIETTA AVE,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2322399BLDC,B2322399BLDC,Wolf Townhomes,3925 E 32ND AVE,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2404216BLDC,B2404216BLDC,Williams Townhouse,2404 W COLLEGE AVE,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2404269BLDC,B2404269BLDC,HILLSIDE HAVEN 4-PLEXES - Bldg A,4107 E 28TH AVE,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2404297BLDC,B2404297BLDC,HILLSIDE HAVEN 4-PLEXES - Bldg B,4107 E 28TH AVE,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2405038BLDC,B2405038BLDC,Anna's Homes Phase 2 - 2018 Code,2332 E 28TH AVE,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2406546BLDC,B2406546BLDC,Vistas Townhomes Bldg 1,4341 N DEARBORN DR,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2406547BLDC,B2406547BLDC,Vistas Townhomes Bldg 2,4355 N DEARBORN DR,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2406557BLDC,B2406557BLDC,Vistas Townhomes Bldg 6,4414 N DEARBORN DR,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2406558BLDC,B2406558BLDC,Vistas Townhomes Bldg 7,4420 N DEARBORN DR,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2406565BLDC,B2406565BLDC,Vistas Townhomes Bldg 9,4512 N DEARBORN DR,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2406578BLDC,B2406578BLDC,Vistas Townhomes Bldg 18,4512 N DAPPLE ST,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2406579BLDC,B2406579BLDC,Vistas Townhomes Bldg 19,4486 N DAPPLE ST,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2406580BLDC,B2406580BLDC,Vistas Townhomes Bldg 20,4418 N DAPPLE ST,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2406581BLDC,B2406581BLDC,Vistas Townhomes Bldg 21,4412 N DAPPLE ST,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2406582BLDC,B2406582BLDC,Vistas Townhomes Bldg 22,4406 N DAPPLE ST,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B23M0067PDEV,B23M0067PDEV,30th & Ray Apartments,,4,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B23M0069PDEV,B23M0069PDEV,Lacrosse Avenue 4-Plex,,4,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B23M0117PDEV,B23M0117PDEV,1914 W Bridge 4-Plex,,4,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B24M0024PDEV,B24M0024PDEV,Toliver 4-Plex,,4,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B24M0047PDEV,B24M0047PDEV,Duplex Haven at Sinto (2-duplexes),,4,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B24M0049PDEV,B24M0049PDEV,Hunnel Townhouses,,4,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2422146BLDC,B2422146BLDC,Bosewell 4-Plex,227 E LACROSSE AVE,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2506988BLDC,B2506988BLDC,South Pittsburg Fourplex,335 S PITTSBURG ST,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2511997BLDC,B2511997BLDC,10th Ave. Fourplexes,3140 E 10TH AVE,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2512000BLDC,B2512000BLDC,10th Ave. Fourplexes,3164 E 10TH AVE,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2512636BLDC,B2512636BLDC,10th Ave. Fourplexes,3202 E 10TH AVE,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2512643BLDC,B2512643BLDC,10th Ave. Fourplexes,3155 E 10TH AVE,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2512644BLDC,B2512644BLDC,10th Ave. Fourplexes,3123 E 10TH AVE,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2512647BLDC,B2512647BLDC,10th Ave. Fourplexes,3122 E 10TH AVE,4,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B24M0057PDEV,B24M0057PDEV,Boone Townhomes,,4,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B24M0129PDEV,B24M0129PDEV,CDA Fourplex,,4,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B24M0137PDEV,B24M0137PDEV,,,4,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,3-Story Fourplex
+B24M0138PDEV,B24M0138PDEV,Mani Duplexes,,4,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2406572BLDC,B2406572BLDC,,4411 N MANZO LN,3,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 3 story 3 unit residential building
+B2503736BLDC,B2503736BLDC,,2715 E DALKE LN,3,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 3 story townhouses with 3 dwelling units
+B2516198BLDC,B2516198BLDC,,7724 N AUSTIN RD,3,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 3 story 3 unit building with site work
+B2516199BLDC,B2516199BLDC,,7724 N AUSTIN RD,3,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 3 story 3 unit building with site work
+B2516200BLDC,B2516200BLDC,,7724 N AUSTIN RD,3,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 3 story 3 unit building with site work
+B2516201BLDC,B2516201BLDC,,7724 N AUSTIN RD,3,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 3 story 3 unit building with site work
+B2604496BLDC,B2604496BLDC,,6030 N RUBY ST,3,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 2 story 3 Unit townhouse building
+B2606311BLDC,B2606311BLDC,,37 E EVERETT AVE,3,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 3 Unit Triplex - 2 story
+B2406551BLDC,B2406551BLDC,Vistas Townhomes Bldg 5,4511 E LONGFELLOW AVE,3,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B23M0098PDEV,B23M0098PDEV,Townhouses on Greene,,3,,False,PDEV-MFTEs,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2600702BLDR,B2600702BLDR,,6127 N HOWARD ST,2,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 5 Bedroom Duplex - One Duplex with covered entry area, and air conditioning"
+B2605678BLDR,B2605678BLDR,,324 E EUCLID AVE,2,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New Duplex - Apartment building 2 units
+B2606433BLDR,B2606433BLDR,,2020 E FRANCIS AVE,2,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 6 Bedroom New Duplex - Apartment building 2 units with, and air conditioning"
+B2607215BLDR,B2607215BLDR,,1515 E CATALDO AVE,2,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 4 Bedroom, 4 Bathroom Residential Duplex with covered entry"
+B2510687BLDR,B2510687BLDR,,1352 S LINDEKE ST,2,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New Duplex
+B2510792BLDR,B2510792BLDR,,720 W YORK AVE,2,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New Duplex - CHECK BUILDER STATUS
+B2512139BLDR,B2512139BLDR,,717 W SPOFFORD AVE,2,,True,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,717 W Spofford Duplex Addition Commerical Review
+B2512951BLDR,B2512951BLDR,,3001 E 36TH AVE,2,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New Duplex - OPN CAPITAL LLC
+B2514195BLDR,B2514195BLDR,,3921 E 32ND AVE,2,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New Duplex - Owner Builder
+B2515144BLDR,B2515144BLDR,,4312 E PRINCETON AVE,2,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New Duplex - Owner/Builder
+B2515824BLDR,B2515824BLDR,,2020 E HEROY AVE,2,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New Duplex - Owner Builder
+B2516203BLDR,B2516203BLDR,,2935 W 18TH AVE,2,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New Duplex - Owner Builder
+B2411064BLDR,B2411064BLDR,,4214 E FREDERICK AVE,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New shop and ADU -T&T PROPERTIES & INVSTMNTS LLC
+B2502258BLDR,B2502258BLDR,,2827 W EVERETT AVE,1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New ADU with Garage (Garage/Carport/Shed) and changing to ADU - changing loft, storage and work shop area into an ADU. Garage previously started under Permit B2211099BLDR"
+B2503879BLDR,B2503879BLDR,,2778 E DALKE LN,1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New attached townhouse for Kodiak Lacey Townhouses
+B2504017BLDR,B2504017BLDR,,2779 E DALKE LN,1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 2 Bedroom attached townhouse with attached garage for Kodiak Lacey Townhouses
+B2504021BLDR,B2504021BLDR,,2765 E DALKE LN,1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 2 Bedroom attached townhouse with attached garage for Kodiak Lacey Townhouses
+B2504025BLDR,B2504025BLDR,,2753 E DALKE LN,1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 2 Bedroom attached townhouse with attached garage for Kodiak Lacey Townhouses
+B2504028BLDR,B2504028BLDR,,2752 E DALKE LN,1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 2 Bedroom attached townhouse with attached garage for Kodiak Lacey Townhouses
+B2504033BLDR,B2504033BLDR,,2739 E DALKE LN,1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 2 Bedroom attached townhouse with attached garage for Kodiak Lacey Townhouses
+B2504046BLDR,B2504046BLDR,,2738 E DALKE LN,1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 2 Bedroom attached townhouse with attached garage for Kodiak Lacey Townhouses
+B2504047BLDR,B2504047BLDR,,2764 E DALKE LN,1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New 2 Bedroom attached townhouse with attached garage for Kodiak Lacey Townhouses
+B2510415BLDR,B2510415BLDR,,1015 E 36TH AVE,1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 1 Bedroom New ADU - detached with garage, covered deck, and air conditioning. Trade Permits to be pulled separately Owner Builder Cannot sell within 1 year of Certificate of Occupancy Issuance"
+B2514451BLDR,B2514451BLDR,,814 E NEBRASKA AVE,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,Convert garage into ADU
+B2515236BLDR,B2515236BLDR,,3009 E 14TH AVE,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New ADU - detached with garage, covered entry area, and air conditioning"
+B2517549BLDR,B2517549BLDR,,2408 W DALTON AVE,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New single Bedroom ADU - detached with air conditioning
+B2517759BLDR,B2517759BLDR,,1689 E GARLAND AVE,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 3 Bedroom New SFR - One family house detached with, and air conditioning"
+B2517761BLDR,B2517761BLDR,,1683 E GARLAND AVE,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 3 Bedroom New SFR - One family house detached with, and air conditioning"
+B2600703BLDR,B2600703BLDR,,1518 N ADAMS ST,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 2 Bedroom New SFR - One family house detached with, covered entry area, and air conditioning"
+B2601582BLDR,B2601582BLDR,,2307 E NEBRASKA AVE,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,COU - Alteration/Increase Dwelling Units with a current use of Accessory Structure (Garage/Carport/Shed) and changing to ADU - Convert detached garage to a 2 bedroom 1 bath
+B2603238BLDR,B2603238BLDR,,8509 N TESSA ST,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 4 Bedroom New SFR - One family house detached with garage, finished basement, covered deck, and air conditioning"
+B2603460BLDR,B2603460BLDR,,4215 W TOLLIVER CT,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 4 Bedroom New SFR - One family house detached with garage, finished basement, and air conditioning"
+B2603626BLDR,B2603626BLDR,,1798 E HARTSON AVE,1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New Residential Attached Townhome- 2 Bedrooms with Covered Deck, Uncovered Deck and Air Conditioning Plan Review Captured under PROJ-26-0010"
+B2603627BLDR,B2603627BLDR,,1792 E HARTSON AVE,1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New Residential Attached Townhome- 2 Bedrooms with Covered Deck, Uncovered Deck and Air Conditioning Plan Review Captured under PROJ-26-0010"
+B2603628BLDR,B2603628BLDR,,1794 E HARTSON AVE,1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New Residential Attached Townhome- 2 Bedrooms with Covered Deck, Uncovered Deck and Air Conditioning Plan Review Captured under PROJ-26-0010"
+B2603629BLDR,B2603629BLDR,,1796 E HARTSON AVE,1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New Residential Attached Townhome- 2 Bedrooms with Covered Deck, Uncovered Deck and Air Conditioning Plan Review Captured under PROJ-26-0010"
+B2603667BLDR,B2603667BLDR,,636 S PITTSBURG ST,1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New Residential Attached Townhome- 3 Bedrooms with Covered Deck and Air Conditioning Plan Review Captured under PROJ-26-0010
+B2603668BLDR,B2603668BLDR,,638 S PITTSBURG ST,1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New Residential Attached Townhome- 3 Bedrooms with Covered Deck and Air Conditioning Plan Review Captured under PROJ-26-0010
+B2603669BLDR,B2603669BLDR,,640 S PITTSBURG ST,1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New Residential Attached Townhome- 3 Bedrooms with Covered Deck and Air Conditioning Plan Review Captured under PROJ-26-0010
+B2603670BLDR,B2603670BLDR,,642 S PITTSBURG ST,1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New Residential Attached Townhome- 3 Bedrooms with Covered Deck and Air Conditioning Plan Review Captured under PROJ-26-0010
+B2603868BLDR,B2603868BLDR,,818 W NEBRASKA AVE,1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 3 Bedroom New SFR - One family house detached with, covered deck, covered entry area, and air conditioning. TRADE PERMITS TO BE PULLED SEPARATELY"
+B2604291BLDR,B2604291BLDR,,3595 W PRINCETON AVE,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 3 Bedroom New SFR - One family house detached with garage, covered deck, covered entry area, and air conditioning"
+B2604678BLDR,B2604678BLDR,,3828 E LIBERTY AVE,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 3 Bedroom New Zero Lot Line SFR, Townhouse Style home - One family house attached with, and air conditioning. Zero lot line townhouse attached to B2604679BLDR"
+B2604679BLDR,B2604679BLDR,,3830 E LIBERTY AVE,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 3 Bedroom New Zero Lot Line SFR, Townhouse Style home - One family house attached with, and air conditioning. Zero lot line townhouse attached to B2604678BLDR"
+B2604790BLDR,B2604790BLDR,,3321 W 4TH AVE,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 3 Bedroom New SFR - One family house detached with garage, and air conditioning"
+B2605018BLDR,B2605018BLDR,,3809 S WALDEN ST,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 3 Bedroom New SFR - One family house detached with garage, uncovered deck, covered deck, covered entry area, and air conditioning"
+B2605676BLDR,B2605676BLDR,,1713 N STONE ST,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,New SFR - One family house detached
+B2605737BLDR,B2605737BLDR,,5203 N LINCOLN ST,1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 3 Bedroom New SFR - One family house detached with, unfinished basement, covered entry area, and air conditioning. Garage with ADU to be permitted separately"
+B2605738BLDR,B2605738BLDR,,5203 N LINCOLN ST,1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New null Bedroom New ADU - detached with garage, covered deck, covered entry area, and air conditioning. NEEDS OWNER-BUILDER AFFIDAVIT OWNER-BUILDER: CANNOT SELL WITHIN 1 YEAR OF CO ISSUANCE ALL TRADE WORK MUST BE PERMITTED SEPARATELY"
+B2606367BLDR,B2606367BLDR,,1324 S COEUR D'ALENE ST,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"COU - Addition/Increase Dwelling Units with a current use of Accessory Structure (Garage/Carport/Shed) and changing to ADU - New foundations to meet frost depth, framing, roofing, siding, windows, flooring, plumbing, electrical, HVAC, cabinets, & countertops Reference Z26-312SDET for shoreline exemption"
+B2606728BLDR,B2606728BLDR,,317 W PHEASANT BLUFF AVE,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 5 Bedroom New SFR - One family house detached with garage, uncovered deck, covered entry area, and air conditioning"
+B2606802BLDR,B2606802BLDR,,3821 S WALDEN ST,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 4 Bedroom New SFR - One family house detached with garage, uncovered deck, covered entry area, and air conditioning"
+B2606808BLDR,B2606808BLDR,,2123 S BEARD DR,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 3 Bedroom New SFR - One family house detached with garage, covered entry area, and air conditioning"
+B2606816BLDR,B2606816BLDR,,3831 S WALDEN ST,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 3 Bedroom New SFR - One family house detached with garage, uncovered deck, covered entry area, and air conditioning"
+B2606829BLDR,B2606829BLDR,,2129 S BEARD DR,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 4 Bedroom New SFR - One family house detached with garage, covered entry area, and air conditioning"
+B2606832BLDR,B2606832BLDR,,2102 S BEARD DR,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 4 Bedroom New SFR - One family house detached with garage, covered entry area, and air conditioning"
+B2606914BLDR,B2606914BLDR,,5837 S BERNARD ST,1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 5 Bedroom New SFR - One family house detached with garage, covered deck, covered entry area, and air conditioning. TRADE PERMITS TO BE PULLED SEPARATELY"
+B2607116BLDR,B2607116BLDR,,2452 W ROWAN AVE,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 3 Bedroom New SFR - One family house detached with, covered entry area, and air conditioning"
+B2607168BLDR,B2607168BLDR,,4231 W BUSH DR,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 4 Bedroom New SFR - One family house detached with garage, and air conditioning"
+B2607415BLDR,B2607415BLDR,,5797 S BERNARD ST,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 4 Bedroom New SFR - One family house detached with garage, covered entry area, and air conditioning"
+B2607420BLDR,B2607420BLDR,,3836 S WALDEN ST,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 3 Bedroom New SFR - One family house detached with garage, covered deck, covered entry area, and air conditioning"
+B2607421BLDR,B2607421BLDR,,1724 W KNOX AVE,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"COU - Alteration/Increase Dwelling Units with a current use of SFR and changing to ADU - Basement conversion into internal ADU with 1 bedroom and one bathroom including kitchen and laundry room. Scope of work includes plumbing for bathroom, kitchen, and laundry room; framing, electrical, and insulation"
+B2607455BLDR,B2607455BLDR,,4004 W QUEEN AVE,1,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 3 Bedroom New SFR - One family house detached with garage, covered deck, and air conditioning. TRADE PERMITS TO BE PULLED SEPARATELY"
+B2607488BLDR,B2607488BLDR,,3858 S WALDEN ST,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 3 Bedroom New SFR - One family house detached with garage, uncovered deck, covered entry area, and air conditioning"
+B2607503BLDR,B2607503BLDR,,1844 W ALBANY AVE,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 5 Bedroom New SFR - One family house detached with garage, bonus room, uncovered deck, covered entry area, and air conditioning"
+B2607576BLDR,B2607576BLDR,,5791 S BERNARD ST,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 5 Bedroom New SFR - One family house detached with garage, uncovered deck, covered entry area, and air conditioning"
+B2607614BLDR,B2607614BLDR,,5785 S BERNARD ST,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 3 Bedroom New SFR - One family house detached with garage, uncovered deck, covered entry area, and air conditioning"
+B2607785BLDR,B2607785BLDR,,5106 S JORDAN LN,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 4 Bedroom New SFR - One family house detached with garage, finished basement, covered deck, covered entry area, and air conditioning"
+B2607986BLDR,B2607986BLDR,,1519 W 68TH AVE,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 4 Bedroom New SFR - One family house detached with garage, covered deck, covered entry area, and air conditioning"
+B2607988BLDR,B2607988BLDR,,1609 W 67TH AVE,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 3 Bedroom New SFR - One family house detached with garage, covered entry area, and air conditioning"
+B2607989BLDR,B2607989BLDR,,5779 S BERNARD ST,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 4 Bedroom New SFR - One family house detached with garage, covered entry area, and air conditioning"
+B2608012BLDR,B2608012BLDR,,3848 S WALDEN ST,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 4 Bedroom New SFR - One family house detached with garage, covered entry area, and air conditioning"
+B2608018BLDR,B2608018BLDR,,3843 S WALDEN ST,1,,False,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf,"New 4 Bedroom New SFR - One family house detached with garage, uncovered deck, covered entry area, and air conditioning"
+B2315589BLDR,B2315589BLDR,,2701 N MARTIN ST,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,ADU Conversion of Accessory Structure-Owner-Builder
+B2322095BLDR,B2322095BLDR,COU - SFR to Duplex Conversion,1118 W GRACE AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2405251BLDR,B2405251BLDR,,3927 N CALISPEL ST,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,Alteration to create ADU - Attached-CHECK BUILDER STATUS and FEES
+B2408956BLDR,B2408956BLDR,,2307 W COLLEGE AVE,1,,True,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,Demo permit required Addition to create ADU - Detached-Owner Builder
+B2409194BLDR,B2409194BLDR,,8615 N KELLY CT,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,Alteration to create ADU - Attached-Owner Builder
+B2410417BLDR,B2410417BLDR,Set Relocated SFR - SPOKANE HOUSE MOVING LLC,4218 E FREDERICK AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2406426BLDR,B2406426BLDR,,7811 N WARREN LN,1,,True,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New detached ADU -Owner Builder BLA must be recorded before issuance
+B2500072BLDR,B2500072BLDR,,4205 W BUSH DR,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New SFR - One family house detached-HENLEE GROUP LLC
+B2500395BLDR,B2500395BLDR,,3009 N HAMILTON ST,1,,True,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New Residential SFR - Owner - Builder See description comments prior to issuance
+B2500951BLDR,B2500951BLDR,,1740 S NETTLETON ST,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New SFR - One family house detached-Owner Builder
+B2502228BLDR,B2502228BLDR,,4231 W BUSH DR,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New SFR - One family house detached-CHECK BUILDER STATUS
+B2506414BLDR,B2506414BLDR,,4131 E CONGRESS AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New ADU
+B2507844BLDR,B2507844BLDR,,4244 E 21ST AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New SFR - One family house detached-Diamond homes llc
+B2508732BLDR,B2508732BLDR,,3908 E 30TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New ADU - detached-Owner Builder
+B2510793BLDR,B2510793BLDR,,724 W YORK AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New Detached ADU - CHECK BUILDER STATUS
+B2511367BLDR,B2511367BLDR,,2320 S KATY CT,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New SFR - One family house detached-CHECK BUILDER STATUS
+B2511951BLDR,B2511951BLDR,,4227 W BUSH DR,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New SFR - One family house detached-Owner Builder
+B2512166BLDR,B2512166BLDR,,1746 S NETTLETON ST,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New SFR - One family house detached-Owner Builder
+B2514305BLDR,B2514305BLDR,,2405 W COLUMBIA AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New ADU - detached-Owner Builder
+B2514794BLDR,B2514794BLDR,,1107 E 27TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New SFR - One family house detached-CHECK BUILDER STATUS
+B2514795BLDR,B2514795BLDR,,1111 E 27TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New SFR - One family house detached-CHECK BUILDER STATUS
+B2514796BLDR,B2514796BLDR,,1117 E 27TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New SFR - One family house detached-CHECK BUILDER STATUS
+B2514797BLDR,B2514797BLDR,,1123 E 27TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New SFR - One family house detached-CHECK BUILDER STATUS
+B2515599BLDR,B2515599BLDR,,1527 W 68TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New SFR - One family house detached-HAYDEN HOMES LLC
+B2515867BLDR,B2515867BLDR,,1559 W 68TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New SFR - One family house detached-HAYDEN HOMES LLC
+B2516278BLDR,B2516278BLDR,,1518 W 68TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New SFR - One family house detached-HAYDEN HOMES LLC
+B2516279BLDR,B2516279BLDR,,1510 W 68TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New SFR - One family house detached-HAYDEN HOMES LLC
+B2516280BLDR,B2516280BLDR,,1502 W 68TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New SFR - One family house detached-HAYDEN HOMES LLC
+B2516281BLDR,B2516281BLDR,,1509 W 67TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New SFR - One family house detached-HAYDEN HOMES LLC
+B2516282BLDR,B2516282BLDR,,8302 N UPPER MAYES LN,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New SFR - One family house detached-DIAMOND HOMES LLC
+B2516328BLDR,B2516328BLDR,,5203 N LINCOLN ST,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New SFR - One family house detached-Owner Builder
+B2516447BLDR,B2516447BLDR,,104 W 19TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New SFR - One family house detached-DAVID LARGENT HOMES INC
+B2516664BLDR,B2516664BLDR,,1528 W 67TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New SFR - One family house detached-HAYDEN HOMES LLC
+B2516665BLDR,B2516665BLDR,,1520 W 67TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New SFR - One family house detached-HAYDEN HOMES LLC
+B2516666BLDR,B2516666BLDR,,1504 W 67TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New SFR - One family house detached-HAYDEN HOMES LLC
+B2516667BLDR,B2516667BLDR,,1543 W 68TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New SFR - One family house detached-HAYDEN HOMES LLC
+B2516668BLDR,B2516668BLDR,,1512 W 67TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New SFR - One family house detached-HAYDEN HOMES LLC
+B2516669BLDR,B2516669BLDR,,1501 W 67TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New SFR - One family house detached-HAYDEN HOMES LLC
+B2516670BLDR,B2516670BLDR,,1525 W 67TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New SFR - One family house detached-HAYDEN HOMES LLC
+B2516749BLDR,B2516749BLDR,,2011 E LONGFELLOW AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New SFR - One family house detached-CHECK BUILDER STATUS
+B2507193BLDR,B2507193BLDR,,324 E 10TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New Townhouse - One family house attached-HUNNEL HOME BUILDERS LLC
+B2510514BLDR,B2510514BLDR,,215 E EVERETT AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New Townhouse - One family house attached - MOSKALENKO HMS PRPRTS/RNTL LLC
+B2510834BLDR,B2510834BLDR,,219 E EVERETT AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New Townhouse - One family house attached - MOSKALENKO HMS PRPRTS/RNTL LLC
+B2510838BLDR,B2510838BLDR,,217 E EVERETT AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New Townhouse - One family house attached - MOSKALENKO HMS PRPRTS/RNTL LLC
+B2516743BLDR,B2516743BLDR,,324 E 10TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New townhouse
+B2516767BLDR,B2516767BLDR,,328 E 10TH AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,New townhouse
+B2506415BLDR,B2506415BLDR,COU to create ADU - Detached-Owner Builder,307 E GORDON AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,
+B2507822BLDR,B2507822BLDR,,1204 W PROVIDENCE AVE,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,COU - Addition & Alteration/Increase Dwelling Units-Owner Builder
+B2513587BLDR,B2513587BLDR,,1224 W YORK AVE,1,,True,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,VERIFY CONTRACTOR Convert Detached Garage into ADU
+B2513984BLDR,B2513984BLDR,,4504 S MADELIA ST,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,Addition to create ADU - Attached-Owner Builder
+B2514752BLDR,B2514752BLDR,Alteration to create ADU - Attached,3207 E MARIE CT,1,,False,Raw Data,2026-03-01,monthly-permit-report-2026-03.pdf,

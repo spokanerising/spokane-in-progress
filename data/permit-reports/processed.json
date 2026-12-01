@@ -7,10 +7,26 @@
     "to": "1/4/2026",
     "units": 29
   },
+  "daily-activity-report-2026-01-04.pdf:29d02765233a260b:v4": {
+    "from": "12/28/2025",
+    "permits": 54,
+    "read_at": "2026-12-01T07:58:47+00:00",
+    "summary_new_units": 29,
+    "to": "1/4/2026",
+    "units": 29
+  },
   "daily-activity-report-2026-01-11.pdf:2ef0c84400d9cfe1:v3": {
     "from": "1/4/2026",
     "permits": 68,
     "read_at": "2026-12-01T07:41:26+00:00",
+    "summary_new_units": 3,
+    "to": "1/11/2026",
+    "units": 3
+  },
+  "daily-activity-report-2026-01-11.pdf:2ef0c84400d9cfe1:v4": {
+    "from": "1/4/2026",
+    "permits": 68,
+    "read_at": "2026-12-01T07:58:49+00:00",
     "summary_new_units": 3,
     "to": "1/11/2026",
     "units": 3
@@ -23,10 +39,26 @@
     "to": "1/18/2026",
     "units": 6
   },
+  "daily-activity-report-2026-01-18.pdf:93bd92f3be2e6cb7:v4": {
+    "from": "1/11/2026",
+    "permits": 81,
+    "read_at": "2026-12-01T07:58:51+00:00",
+    "summary_new_units": 6,
+    "to": "1/18/2026",
+    "units": 6
+  },
   "daily-activity-report-2026-01-25.pdf:be9e4d3b00373c85:v3": {
     "from": "1/18/2026",
     "permits": 93,
     "read_at": "2026-12-01T07:41:30+00:00",
+    "summary_new_units": 8,
+    "to": "1/25/2026",
+    "units": 8
+  },
+  "daily-activity-report-2026-01-25.pdf:be9e4d3b00373c85:v4": {
+    "from": "1/18/2026",
+    "permits": 93,
+    "read_at": "2026-12-01T07:58:54+00:00",
     "summary_new_units": 8,
     "to": "1/25/2026",
     "units": 8
@@ -39,10 +71,26 @@
     "to": "2/1/2026",
     "units": 5
   },
+  "daily-activity-report-2026-02-01.pdf:0cd25f1a177a9956:v4": {
+    "from": "1/25/2026",
+    "permits": 73,
+    "read_at": "2026-12-01T07:58:55+00:00",
+    "summary_new_units": 5,
+    "to": "2/1/2026",
+    "units": 5
+  },
   "daily-activity-report-2026-02-08.pdf:081b82917d39beaa:v3": {
     "from": "2/1/2026",
     "permits": 89,
     "read_at": "2026-12-01T07:40:02+00:00",
+    "summary_new_units": 3,
+    "to": "2/8/2026",
+    "units": 3
+  },
+  "daily-activity-report-2026-02-08.pdf:081b82917d39beaa:v4": {
+    "from": "2/1/2026",
+    "permits": 89,
+    "read_at": "2026-12-01T07:58:57+00:00",
     "summary_new_units": 3,
     "to": "2/8/2026",
     "units": 3
@@ -55,10 +103,26 @@
     "to": "2/15/2026",
     "units": 50
   },
+  "daily-activity-report-2026-02-15.pdf:5511c5b6c13b865b:v4": {
+    "from": "2/8/2026",
+    "permits": 83,
+    "read_at": "2026-12-01T07:58:59+00:00",
+    "summary_new_units": 50,
+    "to": "2/15/2026",
+    "units": 50
+  },
   "daily-activity-report-2026-02-22.pdf:8cf8b98cdcae1acd:v3": {
     "from": "2/15/2026",
     "permits": 57,
     "read_at": "2026-12-01T07:39:23+00:00",
+    "summary_new_units": 3,
+    "to": "2/22/2026",
+    "units": 3
+  },
+  "daily-activity-report-2026-02-22.pdf:8cf8b98cdcae1acd:v4": {
+    "from": "2/15/2026",
+    "permits": 57,
+    "read_at": "2026-12-01T07:59:01+00:00",
     "summary_new_units": 3,
     "to": "2/22/2026",
     "units": 3
@@ -71,10 +135,26 @@
     "to": "3/1/2026",
     "units": 3
   },
+  "daily-activity-report-2026-03-01.pdf:1905fa94088af21d:v4": {
+    "from": "2/22/2026",
+    "permits": 78,
+    "read_at": "2026-12-01T07:59:03+00:00",
+    "summary_new_units": 3,
+    "to": "3/1/2026",
+    "units": 3
+  },
   "daily-activity-report-2026-03-08.pdf:4ae78a863a0e1bcc:v3": {
     "from": "3/1/2026",
     "permits": 115,
     "read_at": "2026-12-01T07:38:36+00:00",
+    "summary_new_units": 9,
+    "to": "3/8/2026",
+    "units": 9
+  },
+  "daily-activity-report-2026-03-08.pdf:4ae78a863a0e1bcc:v4": {
+    "from": "3/1/2026",
+    "permits": 115,
+    "read_at": "2026-12-01T07:59:05+00:00",
     "summary_new_units": 9,
     "to": "3/8/2026",
     "units": 9
@@ -87,6 +167,14 @@
     "to": "3/15/2026",
     "units": 2
   },
+  "daily-activity-report-2026-03-15.pdf:7f0dd6a9d507ed74:v4": {
+    "from": "3/8/2026",
+    "permits": 85,
+    "read_at": "2026-12-01T07:59:07+00:00",
+    "summary_new_units": 2,
+    "to": "3/15/2026",
+    "units": 2
+  },
   "daily-activity-report-2026-03-22.pdf:44c98efd9129b9ef:v3": {
     "from": "3/15/2026",
     "permits": 115,
@@ -95,10 +183,26 @@
     "to": "3/22/2026",
     "units": 6
   },
+  "daily-activity-report-2026-03-22.pdf:44c98efd9129b9ef:v4": {
+    "from": "3/15/2026",
+    "permits": 115,
+    "read_at": "2026-12-01T07:59:10+00:00",
+    "summary_new_units": 6,
+    "to": "3/22/2026",
+    "units": 6
+  },
   "daily-activity-report-2026-03-29.pdf:65380feec1c9a868:v3": {
     "from": "3/22/2026",
     "permits": 116,
     "read_at": "2026-12-01T07:37:54+00:00",
+    "summary_new_units": 1,
+    "to": "3/29/2026",
+    "units": 1
+  },
+  "daily-activity-report-2026-03-29.pdf:65380feec1c9a868:v4": {
+    "from": "3/22/2026",
+    "permits": 116,
+    "read_at": "2026-12-01T07:59:12+00:00",
     "summary_new_units": 1,
     "to": "3/29/2026",
     "units": 1
@@ -127,6 +231,14 @@
     "to": "4/5/2026",
     "units": 4
   },
+  "daily-activity-report-2026-04-05.pdf:e303d4cfa65c4a2d:v4": {
+    "from": "3/29/2026",
+    "permits": 114,
+    "read_at": "2026-12-01T07:59:15+00:00",
+    "summary_new_units": 4,
+    "to": "4/5/2026",
+    "units": 4
+  },
   "daily-activity-report-2026-04-13.pdf:80e80507e1638f5d": {
     "from": "4/6/2026",
     "permits": 114,
@@ -147,6 +259,14 @@
     "from": "4/6/2026",
     "permits": 114,
     "read_at": "2026-11-26T22:36:43+00:00",
+    "summary_new_units": 9,
+    "to": "4/13/2026",
+    "units": 9
+  },
+  "daily-activity-report-2026-04-13.pdf:80e80507e1638f5d:v4": {
+    "from": "4/6/2026",
+    "permits": 114,
+    "read_at": "2026-12-01T07:59:18+00:00",
     "summary_new_units": 9,
     "to": "4/13/2026",
     "units": 9
@@ -175,6 +295,14 @@
     "to": "6/7/2026",
     "units": 9
   },
+  "daily-activity-report-2026-06-07.pdf:4fea0c3f6e7d8a07:v4": {
+    "from": "5/31/2026",
+    "permits": 140,
+    "read_at": "2026-12-01T07:59:21+00:00",
+    "summary_new_units": 9,
+    "to": "6/7/2026",
+    "units": 9
+  },
   "daily-activity-report-2026-08-02.pdf:b3c9b63c07165573": {
     "from": "7/26/2026",
     "permits": 170,
@@ -195,6 +323,14 @@
     "from": "7/26/2026",
     "permits": 170,
     "read_at": "2026-11-26T22:36:50+00:00",
+    "summary_new_units": 121,
+    "to": "8/2/2026",
+    "units": 121
+  },
+  "daily-activity-report-2026-08-02.pdf:b3c9b63c07165573:v4": {
+    "from": "7/26/2026",
+    "permits": 170,
+    "read_at": "2026-12-01T07:59:25+00:00",
     "summary_new_units": 121,
     "to": "8/2/2026",
     "units": 121
@@ -223,28 +359,60 @@
     "to": "11/22/2026",
     "units": 43
   },
+  "daily-activity-report-2026-11-23.pdf:1ac7808cc1c619cb:v4": {
+    "from": "11/15/2026",
+    "permits": 125,
+    "read_at": "2026-12-01T07:59:28+00:00",
+    "summary_new_units": 43,
+    "to": "11/22/2026",
+    "units": 43
+  },
   "monthly/monthly-permit-report-2026-03.pdf:25049a51eb879ec6:v3": {
     "read_at": "2026-12-01T07:44:28+00:00",
     "rows": 305
   },
+  "monthly/monthly-permit-report-2026-03.pdf:25049a51eb879ec6:v4": {
+    "read_at": "2026-12-01T07:59:29+00:00",
+    "rows": 303
+  },
   "monthly/monthly-permit-report-2026-05.pdf:d8cb131e2c674939:v3": {
     "read_at": "2026-12-01T07:43:36+00:00",
+    "rows": 384
+  },
+  "monthly/monthly-permit-report-2026-05.pdf:d8cb131e2c674939:v4": {
+    "read_at": "2026-12-01T07:59:29+00:00",
     "rows": 384
   },
   "monthly/monthly-permit-report-2026-06.pdf:ddae05e35b26ed44:v3": {
     "read_at": "2026-12-01T07:43:37+00:00",
     "rows": 414
   },
+  "monthly/monthly-permit-report-2026-06.pdf:ddae05e35b26ed44:v4": {
+    "read_at": "2026-12-01T07:59:30+00:00",
+    "rows": 411
+  },
   "monthly/monthly-permit-report-2026-07.pdf:8bae68f71a9783d4:v3": {
     "read_at": "2026-12-01T07:43:37+00:00",
+    "rows": 384
+  },
+  "monthly/monthly-permit-report-2026-07.pdf:8bae68f71a9783d4:v4": {
+    "read_at": "2026-12-01T07:59:31+00:00",
     "rows": 384
   },
   "monthly/monthly-permit-report-2026-08.pdf:5100b4fc83ed6fc0:v3": {
     "read_at": "2026-12-01T07:42:30+00:00",
     "rows": 384
   },
+  "monthly/monthly-permit-report-2026-08.pdf:5100b4fc83ed6fc0:v4": {
+    "read_at": "2026-12-01T07:59:31+00:00",
+    "rows": 384
+  },
   "monthly/monthly-permit-report-2026-10.pdf:8ffee256c749fc5a:v3": {
     "read_at": "2026-11-26T22:36:53+00:00",
+    "rows": 37
+  },
+  "monthly/monthly-permit-report-2026-10.pdf:8ffee256c749fc5a:v4": {
+    "read_at": "2026-12-01T07:59:31+00:00",
     "rows": 37
   }
 }
