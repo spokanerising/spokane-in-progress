@@ -1,0 +1,26 @@
+{
+  "project": "city-b2604501bldc",
+  "permits": [
+    "B2604501BLDC",
+    "B2604503BLDC",
+    "B2604508BLDC",
+    "B2610946GRAD",
+    "P2605134SEBL",
+    "P2605135SEFC",
+    "P2605136SEBL",
+    "P2605139WTAP",
+    "P2605140WMTR"
+  ],
+  "at": "2026-12-01T07:45:26Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "name": "3203 E 27th Ave",
+    "status": "Applied"
+  },
+  "was": {
+    "name": "New 3 story, 12 unit apartment building. _x000D_\n_x000D_\nAddressing- Building A is 3203 E 27th, Building B is 3215 E 27th, the commons is 3202 E 26th. _x000D_ All trade permits to be pulled separately",
+    "status": "Under Construction"
+  },
+  "unset": [],
+  "note": ""
+}
