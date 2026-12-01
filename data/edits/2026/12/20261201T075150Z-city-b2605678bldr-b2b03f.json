@@ -1,0 +1,22 @@
+{
+  "project": "city-b2605678bldr",
+  "permits": [
+    "B2605678BLDR",
+    "P2603948SEFC",
+    "P2603949WTAP",
+    "P2603952WMTR",
+    "B2612484MECH",
+    "B2612487MECH",
+    "B2612981ELEC"
+  ],
+  "at": "2026-12-01T07:51:50Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "name": "Duplex"
+  },
+  "was": {
+    "name": "New Duplex - Apartment building 2 units"
+  },
+  "unset": [],
+  "note": ""
+}
