@@ -65,7 +65,7 @@ check(len(s["stats"]) == 3 and s["stats"][2].startswith("149%") and "2046 housin
 check("21,739" in s["intro"] and "906" in s["intro"], "the target and its yearly need (21,739 over 24 years)")
 check("1,124" in s["intro"] and "149%" in s["intro"], "this year's permits as a share of the yearly need")
 check("795" in s["caveats"] and "15,347" in s["caveats"], "the move-in and affordability caveats")
-check(s["title"].startswith("2026 permits are running at 149%"), "the chart title is the ratio")
+check(s["title"].startswith("Permits in 2026 are running at 149%"), "the chart title is the ratio")
 check(s["cols"] == 5 and s["current"] == 1, "one column per year since 2022, this year highlighted")
 check(s["tools"], "the chart has a download button")
 check("Target pace" in s["table"] and "755" in s["table"], "the screen-reader table includes the pace")

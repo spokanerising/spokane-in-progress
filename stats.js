@@ -20,6 +20,27 @@ const SIZES = [
 ];
 
 const pct = (v) => Math.round(100 * v);
+// Headline shares in words where a plain fraction is close ("three-quarters",
+// "just over half"), the way The Economist writes them; else a percentage.
+const FRACTIONS = [[1, "all"], [0.9, "nine-tenths"], [0.8, "four-fifths"], [0.75, "three-quarters"], [2 / 3, "two-thirds"],
+  [0.6, "three-fifths"], [0.5, "half"], [0.4, "two-fifths"], [1 / 3, "a third"], [0.25, "a quarter"], [0.2, "a fifth"], [0.1, "a tenth"]];
+function shareWords(v) {
+  const [f, words] = FRACTIONS.reduce((best, c) => (Math.abs(c[0] - v) < Math.abs(best[0] - v) ? c : best));
+  const gap = v - f;
+  if (f === 1 && gap < 0 && v < 0.995) return `${pct(v)}%`;
+  if (Math.abs(gap) <= 0.008) return words;
+  if (Math.abs(gap) <= 0.03) return `${gap > 0 ? "just over" : "nearly"} ${words}`;
+  return `${pct(v)}%`;
+}
+const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+// A ratio in words: "twice", "more than twice", "three times".
+function timesWords(r) {
+  const whole = Math.round(r), near = Math.abs(r - whole) <= 0.1;
+  const word = whole === 2 ? "twice" : `${["", "", "", "three", "four", "five"][whole] || fmt(whole)} times`;
+  if (near) return word;
+  return r > whole ? `more than ${word}` : `nearly ${word}`;
+}
 const AP_MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
 
 // Replaced by the stages in projects.json once it loads; until then, the brand.css copies.
@@ -36,6 +57,9 @@ const plural = (n, one, many) => `${fmt(n)} ${n === 1 ? one : many}`;
 const units = (p) => (p.units > 0 ? p.units : 0);
 const sumUnits = (list) => list.reduce((s, p) => s + units(p), 0);
 // An unknown stage falls back to the last stage color (Stalled's gray), as on the map.
+// Stage names read in sentence case on this page and its images ("Under
+// construction"); the data and the CSVs keep the city's names.
+const stageName = (name) => name.charAt(0) + name.slice(1).toLowerCase();
 const colorOf = (stage) => (STAGES.find((s) => s.name === stage) || {}).color || getComputedStyle(document.documentElement).getPropertyValue("--stage-5").trim();
 const typeOf = (p) => p.buildingType || UNKNOWN_TYPE;
 
@@ -47,7 +71,7 @@ const byCount = () => (COUNT === "projects" ? byProjects : sumUnits);
 const countNoun = () => COUNT;                       // "homes" / "projects"
 const countWord = (n, m = COUNT) => (m === "projects" ? plural(n, "project", "projects") : plural(n, "home", "homes"));
 // How the ranked charts are ordered and how many rows they show.
-const VIEW = { place: "hood", hood: "homes", hoodAll: false, top: 10, zone: "grouped", tract: "income" };
+const VIEW = { place: "hood", hood: "most", hoodAll: false, top: 10, zone: "grouped", tract: "income" };
 const stageSlug = (name) => String(name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const firstFiled = (p) => ((p.permits || []).map((x) => x.opened).filter(Boolean).sort()[0] || "");
 
@@ -148,7 +172,9 @@ function quarterColumns() {
   const inWindow = (from, to) => dated.filter((p) => firstFiled(p) > dayISO(from) && firstFiled(p) <= dayISO(to)).length;
   const recent = inWindow(365, 0), before = inWindow(730, 365);
   const title = first <= dayISO(730) && recent && before
-    ? `${plural(recent, "project was", "projects were")} first filed with the city in the past 12 months, ${recent === before ? "the same as" : recent > before ? "up from" : "down from"} ${fmt(before)} the year before`
+    ? recent === before
+      ? `New filings held steady: ${fmt(recent)} projects reached the city in the past 12 months, as in the year before`
+      : `New filings ${recent > before ? "rose" : "fell"} to ${fmt(recent)} projects in the past 12 months, from ${fmt(before)} the year before`
     : "Projects first filed with the city, by quarter";
   CHARTS.quarter = {
     kind: "quarter", slug: "filings-by-quarter",
@@ -195,7 +221,7 @@ function sizeTable() {
   const total = sumUnits(projects);
   const sized = projects.filter((p) => p.units > 0), big = sized.filter((p) => p.units >= 20);
   const title = sized.length && big.length
-    ? `Projects of 20 or more homes are ${pct(big.length / sized.length)}% of projects but hold ${pct(sumUnits(big) / total)}% of the homes`
+    ? `Big projects, of 20 homes or more, are ${shareWords(big.length / sized.length)} of the total but hold ${shareWords(sumUnits(big) / total)} of the homes`
     : "Projects and homes by project size";
   CHARTS.size = {
     kind: "size", slug: "by-size", title,
@@ -229,8 +255,8 @@ function zoneTitle(groupHomes, total, noun = "homes") {
   const name = (g) => g.replace(" & ", " and ").replace(/^[A-Z]/, (c) => c).replace(/(?<=.)\b([A-Z])/g, (c) => c.toLowerCase());
   const [a, b] = groupHomes.filter(([, n]) => n > 0);
   if (!a) return `${noun[0].toUpperCase()}${noun.slice(1)} by zoning`;
-  if (pct(a[1]) > 50 || !b) return `${pct(a[1])}% of the ${noun} are in ${name(a[0]).toLowerCase()} zones`;
-  return `${name(a[0])} zones hold ${pct(a[1])}% of the ${noun}; ${name(b[0]).toLowerCase()} zones, ${pct(b[1])}%`;
+  if (pct(a[1]) > 50 || !b) return `${shareWords(a[1] / Math.max(1, total)).replace(/^./, (c) => c.toUpperCase())} of the ${noun} are going up in ${name(a[0]).toLowerCase()} zones`;
+  return `${name(a[0])} zones hold ${pct(a[1])}% of the ${noun}; ${name(b[0]).toLowerCase()} zones, ${pct(b[1])}%`.replace(/mixed use/gi, (w) => w.replace(" ", "-"));
 }
 
 // --------------------------------------------------------------------------
@@ -307,9 +333,9 @@ function flowChart() {
   }).filter((g) => g.n > 0);
   const built = m(items.filter((p) => ["Under Construction", "Complete"].includes(p.status)));
   const paper = total - built, r = built ? paper / built : 0;
-  const ratio = r >= 10 ? fmt(Math.round(r)) : String(Math.round(r * 10) / 10);
+  const ratio = r >= 10 ? fmt(Math.round(r)) : Number.isInteger(Math.round(r * 10) / 10) ? NUMBER_WORDS[Math.round(r)] : String(Math.round(r * 10) / 10);
   const title = !built ? `None of the ${N} on this map are under construction yet`
-    : r >= 1 ? `For every ${one} being built, ${ratio} more ${ratio === "1" ? "is" : "are"} still on paper`
+    : r >= 1 ? `For every ${one} being built, ${ratio} more ${ratio === "one" ? "is" : "are"} still on paper`
     : `${pct(built / total)}% of the ${N} on this map are already being built`;
   const done = items.filter((p) => p.status === "Complete").length;
   const left = projects.length - items.length;
@@ -403,7 +429,10 @@ function scatterChart() {
   const X = (mi) => Math.min(Math.max(mi, 0), xMax) / xMax;
   const near = list.filter((p) => p.transitMiles <= 0.5), far = list.filter((p) => p.transitMiles > 0.5);
   const mid = (l) => fmt(hpaRound(median(l.map((p) => p.homesPerAcre))));
-  const title = near.length >= 3 && far.length >= 3
+  const ratio = near.length >= 3 && far.length >= 3 ? median(near.map((p) => p.homesPerAcre)) / median(far.map((p) => p.homesPerAcre)) : 0;
+  const title = ratio >= 1.5
+    ? `Projects near frequent buses are ${timesWords(ratio)} as dense as those farther out`
+    : ratio
     ? `Near frequent buses, the typical project builds ${mid(near)} homes per acre; farther out, ${mid(far)}`
     : "Homes per acre and distance to frequent transit";
   const note = `One dot per project with both a unit count and a known site size (${plural(list.length, "project", "projects")} of ${fmt(projects.length)}), sized by its homes. “Near” is within half a mile in a straight line of a stop where a bus runs every 15 minutes or better, 10 a.m. to 2 p.m. on weekdays; “typical” is the median. Homes per acre is on a logarithmic scale: each step is a multiple.`;
@@ -411,7 +440,8 @@ function scatterChart() {
   const order = new Map(byMiles.map((p, i) => [p.id, i]));
   const m = byCount(), N = countNoun(), placed = projects.filter((p) => Number.isFinite(p.transitMiles));
   const near2 = m(placed.filter((p) => p.transitMiles <= 0.5));
-  const dek = m(placed) ? `Across the map, ${pct(near2 / m(placed))}% of the ${N} are within half a mile of a frequent bus stop.` : "";
+  const dek = [ratio >= 1.5 ? `The typical project within half a mile of a frequent bus has ${mid(near)} homes per acre; farther out, ${mid(far)}.` : "",
+    m(placed) ? `Across the map, ${pct(near2 / m(placed))}% of the ${N} are within half a mile of a frequent bus stop.` : ""].filter(Boolean).join(" ");
   const short = `One dot per project with a unit count and a known site size (${fmt(list.length)} of ${fmt(projects.length)}), sized by its homes. “Typical” is the median. Homes per acre is on a logarithmic scale.`;
   CHARTS.scatter = { kind: "scatter", slug: "density-vs-transit", title, dek, note, list, scale: sc, xMax,
     csv: { rows: byMiles, columns: [
@@ -454,7 +484,7 @@ function scatterSvg(spec) {
   const X = (mi) => left + (w * Math.min(mi, spec.xMax)) / spec.xMax;
   return frame(spec, (parts, y) => {
     const present = STAGES.filter((s) => spec.list.some((p) => p.status === s.name));
-    y = legendRow(parts, y, present.map((s) => ({ label: s.name, color: s.color })));
+    y = legendRow(parts, y, present.map((s) => ({ label: stageName(s.name), color: s.color })));
     // Dot sizes.
     let sx = PAD;
     parts.push(t(sx, y + 8, "Dot size:", { size: 16, fill: INK2 }));
@@ -551,7 +581,7 @@ function waffleSvg(spec) {
   const cell = 22, gap = 3, step = cell + gap, panelW = WAFFLE_COLS * step - gap, between = 60;
   return frame(spec, (parts, y) => {
     const present = STAGES.filter((s) => spec.groups.some((g) => g.blocks.some((b) => STAGES[b.si].name === s.name && b.squares)));
-    y = legendRow(parts, y, [...present.map((s) => ({ label: s.name, color: s.color, square: true }))]);
+    y = legendRow(parts, y, [...present.map((s) => ({ label: stageName(s.name), color: s.color, square: true }))]);
     parts.push(t(PAD, y + 4, spec.scale, { size: 17, fill: INK2 }));
     y += 40;
     let bottom = y;
@@ -695,7 +725,7 @@ function draw() {
 
   // The key doubles as a highlighter: pick a stage to pick it out on every chart.
   document.getElementById("legend").innerHTML = STAGES.map((s, i) => [s, i]).filter(([s]) => projects.some((p) => p.status === s.name))
-    .map(([s, i]) => `<li><button type="button" class="legend__btn" data-s="${i}" aria-pressed="${String(Card.highlight === i)}"><i style="background:${s.color}"></i>${esc(s.name)}</button></li>`)
+    .map(([s, i]) => `<li><button type="button" class="legend__btn" data-s="${i}" aria-pressed="${String(Card.highlight === i)}"><i style="background:${s.color}"></i>${esc(stageName(s.name))}</button></li>`)
     .join("");
   syncCountSwitch();
 
@@ -707,7 +737,9 @@ function draw() {
   const apts = projects.filter((p) => typeOf(p) === "Apartments");
   document.getElementById("chart-type").innerHTML = stackedBars({
     id: "type", slug: "by-building-type",
-    title: `Middle housing is ${share(m(middleItems))}% of the ${N}; apartments, ${share(m(apts))}%`,
+    title: m(apts) >= m(middleItems)
+      ? `Apartments account for ${shareWords(m(apts) / Math.max(1, m(projects)))} of the ${N}`
+      : `Middle housing accounts for ${shareWords(m(middleItems) / Math.max(1, m(projects)))} of the ${N}`,
     rows: [
       { header: true, label: "Middle housing", items: middleItems },
       ...typeRows(MIDDLE_TYPES),
@@ -771,18 +803,21 @@ function drawHood() {
     .map((h) => ({ label: h, map: `hood=${stageSlug(h)}`, items: projects.filter((p) => p.neighborhoodCouncil === h) }));
   const byHomes = (a, b) => sumUnits(b.items) - sumUnits(a.items) || b.items.length - a.items.length || a.label.localeCompare(b.label);
   const byProj = (a, b) => b.items.length - a.items.length || sumUnits(b.items) - sumUnits(a.items) || a.label.localeCompare(b.label);
-  let rows = [...hoods].sort(VIEW.hood === "projects" ? byProj : byHomes);
-  if (!VIEW.hoodAll) rows = rows.slice(0, 12);
-  if (VIEW.hood === "az") rows.sort((a, b) => a.label.localeCompare(b.label));
-  const most = VIEW.hood === "projects" ? "projects" : "homes";
-  const title = VIEW.hoodAll
-    ? `All ${hoods.length} neighborhood councils with a project on the map${VIEW.hood === "az" ? ", A to Z" : `, by ${most}`}`
-    : `The 12 neighborhood councils with the most ${most}${VIEW.hood === "az" ? ", A to Z" : ""}`;
+  const ranked = [...hoods].sort(COUNT === "projects" ? byProj : byHomes);
+  let rows = VIEW.hoodAll ? ranked : ranked.slice(0, 12);
+  if (VIEW.hood === "az") rows = [...rows].sort((a, b) => a.label.localeCompare(b.label));
+  // The headline names the leaders; A to Z and the full list are reference views.
+  const lead = ranked.slice(0, 3), total = Math.max(1, m(projects));
+  const title = VIEW.hood !== "az" && !VIEW.hoodAll && lead.length === 3
+    ? `${lead[0].label}, ${lead[1].label} and ${lead[2].label} hold ${pct(m(lead.flatMap((r) => r.items)) / total)}% of the ${N}`
+    : VIEW.hoodAll
+    ? `All ${hoods.length} neighborhood councils with a project on the map${VIEW.hood === "az" ? ", A to Z" : `, by ${N}`}`
+    : `The 12 neighborhood councils with the most ${N}${VIEW.hood === "az" ? ", A to Z" : ""}`;
   document.getElementById("chart-hood").innerHTML = stackedBars({
     id: "hood", slug: VIEW.hoodAll ? "neighborhoods" : "top-neighborhoods",
     title,
     rows,
-    controls: `${place}${ctlGroup("Sort", "hood", VIEW.hood, [["homes", "Most homes"], ["projects", "Most projects"], ["az", "A–Z"]])}${ctlGroup("How many", "hoodAll", VIEW.hoodAll ? "all" : "12", [["12", "Top 12"], ["all", `All ${hoods.length}`]])}</div>`,
+    controls: `${place}${ctlGroup("Sort", "hood", VIEW.hood, [["most", "Largest"], ["az", "A–Z"]])}${ctlGroup("How many", "hoodAll", VIEW.hoodAll ? "all" : "12", [["12", "Top 12"], ["all", `All ${hoods.length}`]])}</div>`,
     note: `${hoods.length} of the city’s 29 neighborhood councils have at least one project on the map.`,
   });
 }
@@ -894,7 +929,7 @@ function designationCharts() {
     const title = !m(risky)
       ? `None of the ${N} on this map are in areas Washington DNR rates moderate or higher for wildfire hazard`
       : riskShare < 0.1
-      ? `Very few of the ${N} on this map, ${riskShare < 0.01 ? "under 1" : pct(riskShare)}%, are in areas DNR rates moderate or higher for wildfire hazard`
+      ? `Very few ${N}, ${riskShare < 0.01 ? "under 1" : pct(riskShare)}%, are going up where Washington DNR rates wildfire hazard moderate or higher`
       : `${pct(riskShare)}% of the ${N} on this map are in areas DNR rates moderate or higher for wildfire hazard`;
     fireFig.innerHTML = stackedBars({
       id: "wildfire", slug: "wildfire-hazard",
@@ -938,8 +973,8 @@ function designationCharts() {
       tractFig.innerHTML = stackedBars({
         id: "tracts", slug: income ? "by-census-tract-income" : "by-census-tract-rent-burden",
         title: income
-          ? `${two(0, 1)}% of the ${N} are in the two lower-income fifths of the city’s census tracts`
-          : `${two(3, 4)}% of the ${N} are in the two most rent-burdened fifths of the city’s census tracts`,
+          ? `${cap(shareWords(two(0, 1) / 100))} of the ${N} are in the poorer two-fifths of the city’s census tracts`
+          : `${cap(shareWords(two(3, 4) / 100))} of the ${N} are in the most rent-burdened two-fifths of the city’s census tracts`,
         dek: income ? "Tracts by median household income" : "Tracts by share of renters paying 30% or more of income on rent",
         rows: rows.map((r) => ({ ...r, indent: false })),
         controls: `<div class="chartctls">${ctlGroup("Tracts by", "tract", VIEW.tract, [["income", "Income"], ["burden", "Rent burden"]])}</div>`,
@@ -1088,7 +1123,7 @@ function stackedSvg(spec) {
   const max = Math.max(1, ...plain.map((r) => m(r.items)));
   return frame(spec, (parts, y) => {
     const present = STAGES.filter((s) => spec.rows.some((r) => r.items.some((p) => p.status === s.name)));
-    y = legendRow(parts, y, present.map((s) => ({ label: s.name, color: s.color }))) + 8;
+    y = legendRow(parts, y, present.map((s) => ({ label: stageName(s.name), color: s.color }))) + 8;
     spec.rows.forEach((r) => {
       if (r.header) {
         y += 14;
@@ -1354,7 +1389,7 @@ async function targetSection() {
 
   TARGET_STAT = { pct, to: target.to };
   drawStats();
-  const title = `${year} permits are running at ${pct}% of the pace the ${target.to} target needs`;
+  const title = `Permits in ${year} are running at ${pct}% of the pace the ${target.to} target needs`;
   const note = `Homes the city permitted ${span} of each year, all types, including ADUs and conversions. The line is the target’s yearly need (${fmt(target.units)} homes over ${target.to - target.from} years) for the same ${m === 12 ? "12" : m} months: ${fmt(pace)} homes.`;
   CHARTS.target = { kind: "target", slug: "housing-target-pace", title, note, source, cols, pace, through,
     csv: { rows: cols, columns: [{ label: "year", value: (c) => c.year }, { label: `homes_permitted_jan_${through.slice(0, 3).toLowerCase()}`, value: (c) => c.homes },
@@ -1646,9 +1681,9 @@ const Card = {
     // The flow chart's one bar has no name: the stage is the heading.
     const whole = items.length === row.items.length;
     const head = single && row.items.length === 1 ? "" : whole || !row.label
-      ? `<p class="chartcard__head chartcard__stage"><i style="background:${stage.color}"></i>${esc(row.label || stage.name)}</p>`
+      ? `<p class="chartcard__head chartcard__stage"><i style="background:${stage.color}"></i>${esc(row.label || stageName(stage.name))}</p>`
       : `<p class="chartcard__head">${esc(row.label)}</p>`;
-    return `${head}${(whole || !row.label) && head ? "" : `<p class="chartcard__stage"><i style="background:${stage.color}"></i>${esc(stage.name)}</p>`}
+    return `${head}${(whole || !row.label) && head ? "" : `<p class="chartcard__stage"><i style="background:${stage.color}"></i>${esc(stageName(stage.name))}</p>`}
       <p class="chartcard__n">${count}${shareLine}</p>${largest}${more}`;
   },
 
@@ -1756,12 +1791,23 @@ async function start() {
     historyLine();
     targetSection();
     document.getElementById("download").addEventListener("click", downloadCsv);
+    pinChartKey();
     // Light/dark switch: redraw in the new colors.
     document.addEventListener("themechange", () => { readColors(); draw(); historyLine(); targetSection(); });
   } catch (error) {
     document.getElementById("dek").textContent = `Could not load the project data. ${error.message}`;
     console.error(error);
   }
+}
+
+// The key and the Homes | Projects switch stay on screen once the reader
+// scrolls past them (issue 110). A marker just above the key says when it has
+// stuck, so the stuck bar can drop its hint and take a rule.
+function pinChartKey() {
+  const key = document.querySelector(".chartkey"), pin = document.querySelector(".chartkey-pin");
+  if (!key || !pin || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver(([e]) => key.classList.toggle("is-stuck", !e.isIntersecting && e.boundingClientRect.top < 0))
+    .observe(pin);
 }
 
 start();

@@ -299,7 +299,7 @@ with sync_playwright() as pw:
     t = pg.locator("#chart-desig .chart__title").inner_text()
     check(t.startswith("Opportunity Zones cover ") and "% of the city and hold " in t, t)
     check(pg.locator("#chart-desig .bars__row").count() == 5 and "% of the city’s land" in pg.locator("#chart-desig").inner_text(), "designation rows with land shares")
-    check(pg.locator("#chart-tracts .bars__row").count() >= 5 and "lower-income fifths" in pg.locator("#chart-tracts .chart__title").inner_text(), "tract fifths, by income first")
+    check(pg.locator("#chart-tracts .bars__row").count() >= 5 and "poorer two-fifths" in pg.locator("#chart-tracts .chart__title").inner_text(), "tract fifths, by income first")
     check("Lowest-income fifth" in pg.evaluate("CHARTS.tracts.rows.map(r => r.label).join('|')"), "tract chart data download")
     pg.locator("#chart-tracts [data-ctl='tract'][data-value='burden']").click()
     check("Most rent-burdened fifth" in pg.evaluate("CHARTS.tracts.rows.map(r => r.label).join('|')") and "rent-burdened" in pg.locator("#chart-tracts .chart__title").inner_text(), "the switch shows rent burden (issue 110)")
