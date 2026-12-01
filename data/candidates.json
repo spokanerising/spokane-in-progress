@@ -1154,22 +1154,6 @@
   "reportUrl": ""
  },
  {
-  "key": "B23M0059PDEV",
-  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
-  "permits": [
-   "B23M0059PDEV"
-  ],
-  "name": "Crescent Building COU",
-  "address": "",
-  "units": 90,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
   "key": "B22M0123PDEV",
   "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
   "permits": [
@@ -3302,6 +3286,22 @@
   "parcelId": "",
   "reportUrl": "",
   "url": "https://github.com/spokanerising/spokane-in-progress/edit/main/data/projects/hand-chestnut-st-apartments.json"
+ },
+ {
+  "key": "FILE-HAND-CRESCENT-BUILDING-COU",
+  "kind": "fix",
+  "source": "your project file: no map location. Add lat and lng (or a parcel number) to the file",
+  "permits": [],
+  "name": "Crescent Building COU",
+  "address": "",
+  "units": 90,
+  "estCost": null,
+  "date": "",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": "",
+  "url": "https://github.com/spokanerising/spokane-in-progress/edit/main/data/projects/hand-crescent-building-cou.json"
  },
  {
   "key": "FILE-HAND-KODIAK-LACEY-TOWNHOMES",

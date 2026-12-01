@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-01T08:12:48.283857+00:00",
+ "builtAt": "2026-12-01T08:14:06.559807+00:00",
  "projects": {
   "B2607616BLDC": [
    "MHIG Sinto Multi-Family: stage moved from Approved to Under Construction by the city's permit records (water meter permit filed since the building permit). Nothing to do unless that's wrong."
@@ -29,6 +29,7 @@
   "Canyon Bluff Apartments: no parcel_id, and the city's permit map doesn't have B25M0067PDEV. Fill lat/lng in by hand. Skipped.",
   "Casa Mia: no parcel_id, and the city's permit map doesn't have B24M0152PDEV. Fill lat/lng in by hand. Skipped.",
   "Chestnut St Apartments: no parcel_id, and the city's permit map doesn't have B25M0002PDEV. Fill lat/lng in by hand. Skipped.",
+  "Crescent Building COU: no parcel_id, and the city's permit map doesn't have B23M0059PDEV. Fill lat/lng in by hand. Skipped.",
   "Red Band Apartments: no parcel_id, and the city's permit map doesn't have B22M0118PDEV. Fill lat/lng in by hand. Skipped.",
   "River Ridge Apartments: no parcel_id, and the city's permit map doesn't have B23M0096PDEV. Fill lat/lng in by hand. Skipped.",
   "Spokane Falls Multi-Family Mixed Use: no parcel_id, and the city's permit map doesn't have B22M0084PDEV. Fill lat/lng in by hand. Skipped.",
