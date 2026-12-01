@@ -223,6 +223,18 @@
     "to": "11/22/2026",
     "units": 43
   },
+  "monthly/monthly-permit-report-2026-05.pdf:d8cb131e2c674939:v3": {
+    "read_at": "2026-12-01T07:43:36+00:00",
+    "rows": 384
+  },
+  "monthly/monthly-permit-report-2026-06.pdf:ddae05e35b26ed44:v3": {
+    "read_at": "2026-12-01T07:43:37+00:00",
+    "rows": 414
+  },
+  "monthly/monthly-permit-report-2026-07.pdf:8bae68f71a9783d4:v3": {
+    "read_at": "2026-12-01T07:43:37+00:00",
+    "rows": 384
+  },
   "monthly/monthly-permit-report-2026-08.pdf:5100b4fc83ed6fc0:v3": {
     "read_at": "2026-12-01T07:42:30+00:00",
     "rows": 384

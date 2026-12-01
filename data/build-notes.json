@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-01T07:42:43.809535+00:00",
+ "builtAt": "2026-12-01T07:43:50.736391+00:00",
  "projects": {
   "B2607616BLDC": [
    "MHIG Sinto Multi-Family: stage moved from Approved to Under Construction by the city's permit records (water meter permit filed since the building permit). Nothing to do unless that's wrong."
@@ -48,9 +48,6 @@
   "Awards: Chalice Place isn't on the map and has no address to place it.",
   "Edit 2026/11/20261128T194714Z-city-b2600511bldc-949bc2.json for \"city-b2600511bldc\": no project has that id or any of its permit numbers. Not applied.",
   "Lot sizes: the county parcel service didn't answer (HTTP Error 403: Forbidden); homes per acre is missing for new projects until the next build.",
-  "Parcel facts: the county's property service didn't answer (HTTP Error 403: Forbidden); kept the saved readings.",
-  "No longer on the map: 007 Project (6-Story with Parking) (\"city-b24m0105pdev\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Scott Townhomes (\"city-b26m0104pdev\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Stirling Heights Townhomes (\"monthly-b26m0031pdev\", Pre-Application on the last build). Nothing to do if that's expected."
+  "Parcel facts: the county's property service didn't answer (HTTP Error 403: Forbidden); kept the saved readings."
  ]
 }

@@ -1,5 +1,144 @@
 {
  "reports": {
+  "2026-05": {
+   "file": "monthly-permit-report-2026-05.pdf",
+   "fingerprint": "d8cb131e2c674939",
+   "permitted": {
+    "2022": {
+     "Single-Family Residences": 102,
+     "Duplex Units": 0,
+     "Multi-Family Residences": 322,
+     "Changes of Use": 103,
+     "Totals": 527
+    },
+    "2023": {
+     "Single-Family Residences": 70,
+     "Duplex Units": 28,
+     "Multi-Family Residences": 491,
+     "Changes of Use": 33,
+     "Totals": 622
+    },
+    "2024": {
+     "Single-Family Residences": 154,
+     "Duplex Units": 16,
+     "Multi-Family Residences": 156,
+     "Changes of Use": 13,
+     "Totals": 339
+    },
+    "2025": {
+     "Single-Family Residences": 73,
+     "Duplex Units": 22,
+     "Multi-Family Residences": 290,
+     "Changes of Use": 14,
+     "Totals": 399
+    },
+    "2026": {
+     "Single-Family Residences": 62,
+     "Duplex Units": 22,
+     "Multi-Family Residences": 376,
+     "Changes of Use": 4,
+     "Totals": 464
+    }
+   },
+   "occupied": {
+    "Single-Family Residences": 92,
+    "Duplex Units": 16,
+    "Multi-Family Residences": 57,
+    "Changes of Use": 19,
+    "Totals": 184
+   }
+  },
+  "2026-06": {
+   "file": "monthly-permit-report-2026-06.pdf",
+   "fingerprint": "ddae05e35b26ed44",
+   "permitted": {
+    "2022": {
+     "Single-Family Residences": 132,
+     "Duplex Units": 2,
+     "Changes of Use": 105,
+     "Totals": 573
+    },
+    "2023": {
+     "Single-Family Residences": 92,
+     "Duplex Units": 34,
+     "Changes of Use": 34,
+     "Totals": 669
+    },
+    "2024": {
+     "Single-Family Residences": 160,
+     "Duplex Units": 16,
+     "Changes of Use": 13,
+     "Totals": 345
+    },
+    "2025": {
+     "Single-Family Residences": 85,
+     "Duplex Units": 22,
+     "Changes of Use": 16,
+     "Totals": 417
+    },
+    "2026": {
+     "Single-Family Residences": 83,
+     "Duplex Units": 26,
+     "Changes of Use": 4,
+     "Totals": 492
+    }
+   },
+   "occupied": {
+    "Single-Family Residences": 123,
+    "Duplex Units": 24,
+    "Multi-Family Residences": 109,
+    "Changes of Use": 19,
+    "Totals": 275
+   }
+  },
+  "2026-07": {
+   "file": "monthly-permit-report-2026-07.pdf",
+   "fingerprint": "8bae68f71a9783d4",
+   "permitted": {
+    "2022": {
+     "Single-Family Residences": 148,
+     "Duplex Units": 2,
+     "Multi-Family Residences": 334,
+     "Changes of Use": 105,
+     "Totals": 589
+    },
+    "2023": {
+     "Single-Family Residences": 107,
+     "Duplex Units": 36,
+     "Multi-Family Residences": 509,
+     "Changes of Use": 36,
+     "Totals": 688
+    },
+    "2024": {
+     "Single-Family Residences": 198,
+     "Duplex Units": 22,
+     "Multi-Family Residences": 618,
+     "Changes of Use": 16,
+     "Totals": 854
+    },
+    "2025": {
+     "Single-Family Residences": 99,
+     "Duplex Units": 30,
+     "Multi-Family Residences": 324,
+     "Changes of Use": 37,
+     "Totals": 490
+    },
+    "2026": {
+     "Single-Family Residences": 100,
+     "Duplex Units": 32,
+     "Multi-Family Residences": 561,
+     "Changes of Use": 7,
+     "Totals": 700
+    }
+   },
+   "occupied": {
+    "Single-Family Residences": 131,
+    "Duplex Units": 34,
+    "Multi-Family Residences": 244,
+    "Changes of Use": 22,
+    "Totals": 431
+   }
+  },
   "2026-08": {
    "file": "monthly-permit-report-2026-08.pdf",
    "fingerprint": "5100b4fc83ed6fc0",

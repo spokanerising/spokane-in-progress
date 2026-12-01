@@ -1,71 +1,81 @@
 key,permits,title,address,units,valuation,approved,table,as_of,report
-B2400924,B2400924;B2400925;B2400926;B2400927;B2400928;B2400929;B2400930;B2400931;B2400932;B2400933,NODO Normandie,115 W Mission,236,36583784,False,Largest Projects 2026,2026-05-31,monthly-permit-report-2026-08.pdf
+B2400924,B2400924;B2400925;B2400926;B2400927;B2400928;B2400929;B2400930;B2400931;B2400932;B2400933,NODO Normandie,115 W Mission,236,36583784,False,Largest Projects 2026,2026-05-31,monthly-permit-report-2026-07.pdf
 B25M0082PDEV,B25M0082PDEV,Kendall Yards Mixed Use-Active Adult,,200,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
+B22M0040PDEV,B22M0040PDEV,Iron Bridge Residences,811 N Iron Bridge,170,25000000,False,Significant PDEV & MFTEs,2022-11-15,monthly-permit-report-2026-06.pdf
 B25M0067PDEV,B25M0067PDEV,Canyon Bluff Apartments,,168,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
+B22M0084PDEV,B22M0084PDEV,Spokane Falls Multi-Family Mixed Use,7 W Spokane Falls,167,40000000,False,Significant PDEV & MFTEs,2022-11-15,monthly-permit-report-2026-06.pdf
+B21M0113PDEV,B21M0113PDEV,Daybreak Housing,960 E 3rd,148,34000000,False,Significant PDEV & MFTEs,2022-11-15,monthly-permit-report-2026-06.pdf
 B26M0031PDEV,B26M0031PDEV,Stirling Heights Townhomes (27 bldgs),,111,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B24M0008PDEV,B24M0008PDEV,East Cora Multi-Family,316 E Cora,108,5000000,False,Significant PDEV & MFTEs,2026-05-31,monthly-permit-report-2026-08.pdf
+B21M0127PDEV,B21M0127PDEV,Stream Spokane Townhomes,0 Indian Trail,110,50000000,False,Significant PDEV & MFTEs,2022-11-15,monthly-permit-report-2026-06.pdf
+B24M0008PDEV,B24M0008PDEV,East Cora Multi-Family,316 E Cora,108,5000000,False,Significant PDEV & MFTEs,2026-05-31,monthly-permit-report-2026-07.pdf
 B25M0033PDEV,B25M0033PDEV,Pacific & Perry Multi-Family,,101,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B2512924,B2512924;B2512925;B2512926;B2512927;B2512928;B2512929,Hatch Gardens,819 S Hatch,97,13404474,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-08.pdf
-B2404005,B2404005;B2404006,Peyton Building COU,10 N Post,96,12000000,True,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-08.pdf
+B2512924,B2512924;B2512925;B2512926;B2512927;B2512928;B2512929,Hatch Gardens,819 S Hatch,97,13404474,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-07.pdf
+B2404005,B2404005;B2404006,Peyton Building COU,10 N Post,96,12000000,True,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-07.pdf
 B2404005BLDC,B2404005BLDC,"Scope of work: Adaptive re-use of floors 2-7 from offices (B) to R-2 multi-family use. Total of 96 units in x1 commercial building. _x000D_
 _x000D_
 Separate electrical, mechanical, and plumbing permits required _x000D_
 APPROVED PLANS TO BE KEPT ON SITE AT ALL TIMES PRINTED ON A MIN. OF 24"" X 36"" PAPER.","10 N POST ST, Spokane, Washington",96,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2600346,B2600346,The Riverview Heights,1841 E Upriver,82,42000000,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-08.pdf
+B2307319,B2307319,Total:,,96,34012609,False,Larget Projects Issued,2023-10-01,monthly-permit-report-2026-06.pdf
+B2600346,B2600346,The Riverview Heights,1841 E Upriver,82,42000000,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-07.pdf
 B2600346BLDC,B2600346BLDC,"New 4 story, 82 unit independent senior housing building. _x000D_
 _x000D_
  All trade permits to be pulled separately","1841 E UPRIVER DR, Spokane, Washington",82,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
 B25M0021PDEV,B25M0021PDEV,Garden Springs,,76,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B2515747,B2515747;B2515748;B2515749;B2515750;B2515751;B2515752,River Family Haven Complex,2720-52 W Elliott,72,17977672,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-08.pdf
-B2502198,B2502198,Riverpoint Multifamily,643 N Riverpoint,64,10000000,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-08.pdf
+B2515747,B2515747;B2515748;B2515749;B2515750;B2515751;B2515752,River Family Haven Complex,2720-52 W Elliott,72,17977672,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-07.pdf
+B22M0066PDEV,B22M0066PDEV,Garden Springs Apartments,1805 S Rustle,72,14000000,False,Significant PDEV & MFTEs,2022-11-15,monthly-permit-report-2026-06.pdf
+B2502198,B2502198,Riverpoint Multifamily,643 N Riverpoint,64,10000000,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-07.pdf
 B24M0105PDEV,B24M0105PDEV,007 Project,,64,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
 B2502198BLDC,B2502198BLDC,"New 5 Story Apartment Building_x000D_
 64 Residences_x000D_
 _x000D_
  All trade permits to be pulled separately","643 N RIVERPOINT BLVD, Spokane, Washington",64,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
 B24M0146PDEV,B24M0146PDEV,Baldwin Apartments,,60,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
+B21M0114PDEV,B21M0114PDEV,Hifumi-en Housing,926 E 8th,60,13350000,False,Significant PDEV & MFTEs,2022-11-15,monthly-permit-report-2026-06.pdf
 B25M0055PDEV,B25M0055PDEV,Broadway & Walnut Apartments,,53,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B2513640,B2513640;B2513641,St. Agnes Family Haven,701 S Government,48,8889517,False,Largest Projects 2026,2026-05-31,monthly-permit-report-2026-08.pdf
-B2404761,B2404761;B2404762,Redband MF Bldgs C & D,1620 N River Ridge,48,5717566,True,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-08.pdf
-B25M0097PDEV,B25M0097PDEV,Hartson Apartments,1727 E Hartson,47,,False,Significant PDEV & MFTEs,2026-05-31,monthly-permit-report-2026-08.pdf
+B2513640,B2513640;B2513641,St. Agnes Family Haven,701 S Government,48,8889517,False,Largest Projects 2026,2026-05-31,monthly-permit-report-2026-07.pdf
+B2404761,B2404761;B2404762,Redband MF Bldgs C & D,1620 N River Ridge,48,5717566,True,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-07.pdf
+B25M0097PDEV,B25M0097PDEV,Hartson Apartments,1727 E Hartson,47,,False,Significant PDEV & MFTEs,2026-05-31,monthly-permit-report-2026-07.pdf
 B2512924BLDC,B2512924BLDC,"New 4 story 47 unit multifamily apartment building with a fire suppression system. _x000D_
 _x000D_
  All trade permits to be pulled separately","819 S HATCH ST, Spokane, Washington",47,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
 B2512925BLDC,B2512925BLDC,"New 4 story 47 unit multifamily apartment building with a fire suppression system. This permit includes associated site improvements. _x000D_
 _x000D_
  All trade permits to be pulled separately","819 S HATCH ST, Spokane, Washington",47,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2406546,B2406546;B2406547;B2406548;B2406549;B2406550;B2406551;B2406552;B2406553;B2406554;B2406555;B2406556;B2406557;B2406558;B2406559;B2406560;B2406561;B2406562;B2406563,The Vistas Townhomes - Phase 3,Beacon Hill,43,15227762,True,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-08.pdf
-B2606909,B2606909,The Threshold,1727 E Hartson,43,6222124,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-08.pdf
+B2406546,B2406546;B2406547;B2406548;B2406549;B2406550;B2406551;B2406552;B2406553;B2406554;B2406555;B2406556;B2406557;B2406558;B2406559;B2406560;B2406561;B2406562;B2406563,The Vistas Townhomes - Phase 3,Beacon Hill,43,15227762,True,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-07.pdf
+B2606909,B2606909,The Threshold,1727 E Hartson,43,6222124,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-07.pdf
 B2606909BLDC,B2606909BLDC,"New 4 story 43 unit multifamily building with associated site improvements. _x000D_
 _x000D_
  All trade permits to be pulled separately","1727 E HARTSON AVE, Spokane, Washington",43,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2601077,B2601077,Perry District Apartments,1225 E Newark,40,5000000,False,Largest Projects 2026,2026-05-31,monthly-permit-report-2026-08.pdf
-B2415968,B2415968;B2415969,Madison & Sharp Multi-Family,1009 W Sharp,40,5000000,True,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-08.pdf
-B2600937,B2600937,Norman/Jefferson Mixed Use COU,115 S Jefferson,40,4500000,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-08.pdf
-B23M0147PDEV,B23M0147PDEV,Senior Housing,315 W 9th,36,11500000,False,Significant PDEV & MFTEs,2026-05-31,monthly-permit-report-2026-08.pdf
+B2601077,B2601077,Perry District Apartments,1225 E Newark,40,5000000,False,Largest Projects 2026,2026-05-31,monthly-permit-report-2026-07.pdf
+B2415968,B2415968;B2415969,Madison & Sharp Multi-Family,1009 W Sharp,40,5000000,True,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-07.pdf
+B2600937,B2600937,Norman/Jefferson Mixed Use COU,115 S Jefferson,40,4500000,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-07.pdf
+B23M0147PDEV,B23M0147PDEV,Senior Housing,315 W 9th,36,11500000,False,Significant PDEV & MFTEs,2026-05-31,monthly-permit-report-2026-07.pdf
+B2220472,B2220472,North Foothills Apartments,1651 E North Foothills Dr,36,8500000,False,Larget Projects Issued,2023-10-01,monthly-permit-report-2026-06.pdf
 B2515748BLDC,B2515748BLDC,"New 4-story multi-family building and associated site improvements. _x000D_
 32 Dwelling Units_x000D_
 _x000D_
  All trade permits are pulled separately","2752 W ELLIOTT CT, Spokane, Washington",32,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2600350,B2600350,The Crest at Riverview Apartments,1777 E Upriver Dr,31,10455258,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-08.pdf
+B2600350,B2600350,The Crest at Riverview Apartments,1777 E Upriver Dr,31,10455258,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-07.pdf
 B2600350BLDC,B2600350BLDC,"New 3 story, 31 unit active adult apartment building. _x000D_
 _x000D_
  All trade permits to be pulled separately","1777 E UPRIVER DR, Spokane, Washington",31,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
+B2310182,B2310182,Garden District Apartments,2386 E 30th Ave,31,4005623,False,Larget Projects Issued,2023-10-01,monthly-permit-report-2026-06.pdf
 B25M0010PDEV,B25M0010PDEV,NEPDA Mixed Use (Apts over Daycare),,30,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
 B24M0122PDEV,B24M0122PDEV,Sleep Dentistry Multi-Family,,30,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B2607178,B2607178,Timberline Multi-Family,4911 S Jefferson,29,5667182,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-08.pdf
+B2607178,B2607178,Timberline Multi-Family,4911 S Jefferson,29,5667182,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-07.pdf
 B2607178BLDC,B2607178BLDC,"Timberline Multi-Family - New 29 Unit Apartment _x000D_
 3 Story, 29 Unit Apartment_x000D_
 _x000D_
 TRADE PERMITS TO BE PULLED SEPARATELY","4911 S FREYA ST, Spokane, Washington",29,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
 B26M0034PDEV,B26M0034PDEV,McKinley School Conversion,,29,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
+B2303610,B2303610;B2303611;B2303612;B2303613;B2303614,Great Northern Flats Apartments,4747 N Haven St,29,4000000,False,Larget Projects Issued,2023-10-01,monthly-permit-report-2026-06.pdf
 B2515749BLDC,B2515749BLDC,"New 4-story multi-family building and associated site improvements. _x000D_
 28 Dwelling Units_x000D_
 _x000D_
  All trade permits are pulled separately","2752 W ELLIOTT CT, Spokane, Washington",28,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2322189,B2322189,NODO Sinto,1335 N Normandie,24,3192000,False,Largest Projects 2026,2026-05-31,monthly-permit-report-2026-08.pdf
-B2516195,B2516195;B2516196;B2516197;B2516198;B2516199;B2516200;B2516201;B2516202;B2516203;B2516204;B2516205,Avey Townhomes,7724 N Austin,24,6625000,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-08.pdf
-B2602118,B2602118,Moody Apartments,5484 S Freya,24,5083702,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-08.pdf
+B2322189,B2322189,NODO Sinto,1335 N Normandie,24,3192000,False,Largest Projects 2026,2026-05-31,monthly-permit-report-2026-07.pdf
+B2516195,B2516195;B2516196;B2516197;B2516198;B2516199;B2516200;B2516201;B2516202;B2516203;B2516204;B2516205,Avey Townhomes,7724 N Austin,24,6625000,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-07.pdf
+B2602118,B2602118,Moody Apartments,5484 S Freya,24,5083702,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-07.pdf
 B2404761BLDC,B2404761BLDC,"New 3 story 24-unit apartment building with site work._x000D_
 _x000D_
 Address updated to 1622 N River Ridge Blvd_x000D_
@@ -79,8 +89,8 @@ _x000D_
 B2602118BLDC,B2602118BLDC,"New 24 unit apartment building and attached amenity space with leasing office and bike storage. This building will be 3 stories above grade. _x000D_
 _x000D_
  All trade permits to be pulled separately","5484 S FREYA ST, Spokane, Washington",24,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
-B2604501,B2604501;B2604502;B2604503,Bethany Apartments,2607 S Ray,22,7600000,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-08.pdf
-B24M0090PDEV,B24M0090PDEV,Ray Housing & Community Building,2607 S Ray,22,9500000,False,Significant PDEV & MFTEs,2026-05-31,monthly-permit-report-2026-08.pdf
+B2604501,B2604501;B2604502;B2604503,Bethany Apartments,2607 S Ray,22,7600000,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-07.pdf
+B24M0090PDEV,B24M0090PDEV,Ray Housing & Community Building,2607 S Ray,22,9500000,False,Significant PDEV & MFTEs,2026-05-31,monthly-permit-report-2026-07.pdf
 B2403380BLDC,B2403380BLDC,"New 22 unit multi-family building with roof deck. 3 Story wood framed building. _x000D_
 _x000D_
  All trade permits to be pulled separately","714 N MONROE ST, Spokane, Washington",22,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf
@@ -96,8 +106,8 @@ B25M0103PDEV,B25M0103PDEV,Grove on Grand,,18,,False,PDEV-MFTEs,2026-08-01,monthl
 B26M0029PDEV,B26M0029PDEV,Maxwell Apartments,,18,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
 B24M0094PDEV,B24M0094PDEV,Dalton Avenue Townhouses,,17,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
 B25M0075PDEV,B25M0075PDEV,Nelson Apartments,,14,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B2601080,B2601080;B2601081,Falls Ave Multifamily,2114 W Falls Ave,12,4000000,False,Largest Projects 2026,2026-05-31,monthly-permit-report-2026-08.pdf
-B2512643,B2512643;B2512644;B2512645,10th Avenue Fourplexes Phase 2,3122-202 E 10th Ave,12,2700000,False,Largest Projects 2026,2026-05-31,monthly-permit-report-2026-08.pdf
+B2601080,B2601080;B2601081,Falls Ave Multifamily,2114 W Falls Ave,12,4000000,False,Largest Projects 2026,2026-05-31,monthly-permit-report-2026-07.pdf
+B2512643,B2512643;B2512644;B2512645,10th Avenue Fourplexes Phase 2,3122-202 E 10th Ave,12,2700000,False,Largest Projects 2026,2026-05-31,monthly-permit-report-2026-07.pdf
 B2515757BLDC,B2515757BLDC,"New 3-story multi-family building and associated site improvements. _x000D_
 12 Dwelling Units_x000D_
 _x000D_
@@ -111,8 +121,8 @@ B24M0131PDEV,B24M0131PDEV,Scott Street Apartments,,12,,False,PDEV-MFTEs,2026-08-
 B24M0152PDEV,B24M0152PDEV,Casa Mia,,12,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
 B25M0014PDEV,B25M0014PDEV,Cora Townhouses,,12,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
 B26M0015PDEV,B26M0015PDEV,Two 9th Avenue Sixplexes,,12,,False,PDEV-MFTEs,2026-08-01,monthly-permit-report-2026-08.pdf
-B2503736,B2503736;B2503737;B2503738;B2503739;B2503740;B2503741;B2503742;B2503743;B2503744,Kodiak Lacey Townhomes,2715-2779 E Dalke,11,3425037,True,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-08.pdf
-B2602644,B2602644,Cancer Can't Lodge,1404 W Mallon,10,6500000,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-08.pdf
+B2503736,B2503736;B2503737;B2503738;B2503739;B2503740;B2503741;B2503742;B2503743;B2503744,Kodiak Lacey Townhomes,2715-2779 E Dalke,11,3425037,True,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-07.pdf
+B2602644,B2602644,Cancer Can't Lodge,1404 W Mallon,10,6500000,False,Largest Projects in Plan Review,2026-05-31,monthly-permit-report-2026-07.pdf
 B2602644BLDC,B2602644BLDC,"The construction of a new 20 unit building that will provide increased access for oncology patients' access to housing during cancer treatment in Spokane.  Ten units will be used for short term housing for patients while the other ten units will be rentals intended to be leased to hospitals._x000D_
 _x000D_
  All trade permits to be pulled separately","1404 W MALLON AVE, Spokane, Washington",10,,True,Raw Data,2026-08-01,monthly-permit-report-2026-08.pdf

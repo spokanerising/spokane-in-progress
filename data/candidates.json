@@ -1380,6 +1380,170 @@
   "url": "https://static.spokanecity.org/documents/chhs/funding-opportunities/2025-affordable-housing-and-tbra-funded-amounts.pdf"
  },
  {
+  "key": "B2307319",
+  "source": "monthly permit report (Larget Projects Issued, as of 2023-10-01)",
+  "permits": [
+   "B2307319"
+  ],
+  "name": "Total:",
+  "address": "",
+  "units": 96,
+  "estCost": 34012609,
+  "date": "2023-10-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2220472",
+  "source": "monthly permit report (Larget Projects Issued, as of 2023-10-01)",
+  "permits": [
+   "B2220472"
+  ],
+  "name": "North Foothills Apartments",
+  "address": "1651 E North Foothills Dr",
+  "units": 36,
+  "estCost": 8500000,
+  "date": "2023-10-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2310182",
+  "source": "monthly permit report (Larget Projects Issued, as of 2023-10-01)",
+  "permits": [
+   "B2310182"
+  ],
+  "name": "Garden District Apartments",
+  "address": "2386 E 30th Ave",
+  "units": 31,
+  "estCost": 4005623,
+  "date": "2023-10-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2303610",
+  "source": "monthly permit report (Larget Projects Issued, as of 2023-10-01)",
+  "permits": [
+   "B2303610",
+   "B2303611",
+   "B2303612",
+   "B2303613",
+   "B2303614"
+  ],
+  "name": "Great Northern Flats Apartments",
+  "address": "4747 N Haven St",
+  "units": 29,
+  "estCost": 4000000,
+  "date": "2023-10-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B22M0040PDEV",
+  "source": "monthly permit report (Significant PDEV & MFTEs, as of 2022-11-15)",
+  "permits": [
+   "B22M0040PDEV"
+  ],
+  "name": "Iron Bridge Residences",
+  "address": "811 N Iron Bridge",
+  "units": 170,
+  "estCost": 25000000,
+  "date": "2022-11-15",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B22M0084PDEV",
+  "source": "monthly permit report (Significant PDEV & MFTEs, as of 2022-11-15)",
+  "permits": [
+   "B22M0084PDEV"
+  ],
+  "name": "Spokane Falls Multi-Family Mixed Use",
+  "address": "7 W Spokane Falls",
+  "units": 167,
+  "estCost": 40000000,
+  "date": "2022-11-15",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B21M0113PDEV",
+  "source": "monthly permit report (Significant PDEV & MFTEs, as of 2022-11-15)",
+  "permits": [
+   "B21M0113PDEV"
+  ],
+  "name": "Daybreak Housing",
+  "address": "960 E 3rd",
+  "units": 148,
+  "estCost": 34000000,
+  "date": "2022-11-15",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B21M0127PDEV",
+  "source": "monthly permit report (Significant PDEV & MFTEs, as of 2022-11-15)",
+  "permits": [
+   "B21M0127PDEV"
+  ],
+  "name": "Stream Spokane Townhomes",
+  "address": "0 Indian Trail",
+  "units": 110,
+  "estCost": 50000000,
+  "date": "2022-11-15",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B22M0066PDEV",
+  "source": "monthly permit report (Significant PDEV & MFTEs, as of 2022-11-15)",
+  "permits": [
+   "B22M0066PDEV"
+  ],
+  "name": "Garden Springs Apartments",
+  "address": "1805 S Rustle",
+  "units": 72,
+  "estCost": 14000000,
+  "date": "2022-11-15",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B21M0114PDEV",
+  "source": "monthly permit report (Significant PDEV & MFTEs, as of 2022-11-15)",
+  "permits": [
+   "B21M0114PDEV"
+  ],
+  "name": "Hifumi-en Housing",
+  "address": "926 E 8th",
+  "units": 60,
+  "estCost": 13350000,
+  "date": "2022-11-15",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
   "key": "FILE-HAND-CANYON-BLUFF-APARTMENTS",
   "kind": "fix",
   "source": "your project file: no map location. Add lat and lng (or a parcel number) to the file",
