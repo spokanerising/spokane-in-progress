@@ -1,0 +1,31 @@
+{
+  "project": "city-b2515401bldc",
+  "permits": [
+    "B2515401BLDC",
+    "B2515403BLDC",
+    "P2604653WTAP",
+    "P2604654WMTR",
+    "P2604655SEFC",
+    "P2604656SEFC",
+    "P2604657WTAP",
+    "P2604658WMTR",
+    "B2612205ELEC",
+    "B2613860PLMB",
+    "B2613861MECH",
+    "B2617355MECH",
+    "B2617466ELEC",
+    "B2618670PLMB"
+  ],
+  "at": "2026-12-01T07:52:08Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "name": "Fourplex",
+    "description": "New two-story fourplex, 4286 sq. ft."
+  },
+  "was": {
+    "name": "New 2 story Fourplex, 4286 SQFT._x000D_\n_x000D_ All trade permits to be pulled separately",
+    "description": "New 2 story Fourplex, 4286 sq. ft."
+  },
+  "unset": [],
+  "note": ""
+}
