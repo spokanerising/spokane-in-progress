@@ -263,6 +263,20 @@ def meta(page, names):
     return ""
 
 
+LD_DATE = re.compile(r'"datePublished"\s*:\s*"([^"]+)"')
+TIME_TAG = re.compile(r"<time\b[^>]*\bdatetime\s*=\s*[\"']([^\"']+)", re.I)
+
+
+def published(page):
+    """The story's publish date from its page: meta tags, structured data, or <time>."""
+    found = day(meta(page, ["article:published_time", "datePublished", "pubdate", "parsely-pub-date", "sailthru.date"]))
+    for pattern in (LD_DATE, TIME_TAG):
+        if not found:
+            m = pattern.search(page)
+            found = day(m.group(1)) if m else ""
+    return found
+
+
 # ---------- facts from a story ----------
 
 def addr_key(num, d, street):
@@ -469,7 +483,7 @@ def read_story(web, s, outlet, index, known):
             rec["read"] = "ok"
             rec["headline"] = rec["headline"] or meta(page, ["og:title", "twitter:title"])
             # The page's own publish date beats an archive sitemap's "last changed".
-            rec["date"] = day(meta(page, ["article:published_time", "datePublished", "pubdate", "parsely-pub-date"])) or rec["date"]
+            rec["date"] = published(page) or rec["date"]
             rec["scope"] = article_body(page)[1] or "structured data"
             body, _ = article_body(page)
             page = body if "<" in body[:2000] else page   # links count only inside the story

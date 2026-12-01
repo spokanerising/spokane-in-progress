@@ -122,6 +122,11 @@ check(not news.map_too_old("https://www.spokanejournal.com/ext/resources/sitemap
 check(news.SKIP_MAPS.search("sitemap-subjects.xml?p=14") and not news.SKIP_MAPS.search("sitemap-stories.xml?p=2026-01"), "subject maps skipped")
 check(not news.ARCHIVE_WORTHY.search(news.slug_words("/stories/2026/aug/04/north-korean-missile-unit-deploys/")), "missile units aren't housing")
 
+# --- publish dates from the page (an archive sitemap's date is when the page last changed)
+check(news.published('<script type="application/ld+json">{"@type":"Article","datePublished":"2022-07-14T06:00:00-04:00"}</script>') == "2022-07-14", "date from structured data")
+check(news.published('<time class="x" datetime="2023-03-30T06:00:00-04:00">March 30</time>') == "2023-03-30", "date from <time>")
+check(news.published('<meta property="article:published_time" content="2026-11-29T08:00:00Z">') == "2026-11-29", "date from meta")
+
 # --- lists
 SITEMAP = f"""<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
 <url><loc>https://www.spokesman.com/stories/2026/nov/29/the-dirt-riverfront-apartments/</loc><news:news><news:publication_date>{TODAY}T08:00:00-08:00</news:publication_date><news:title>The Dirt: Riverfront apartments planned near Gonzaga</news:title></news:news></url>
