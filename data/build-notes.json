@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-01T06:56:57.546819+00:00",
+ "builtAt": "2026-12-01T07:19:30.544735+00:00",
  "projects": {
   "B2607616BLDC": [
    "MHIG Sinto Multi-Family: stage moved from Approved to Under Construction by the city's permit records (water meter permit filed since the building permit). Nothing to do unless that's wrong."
@@ -12,17 +12,22 @@
   ]
  },
  "other": [
+  "Beacon Hill 55+ Mixed Use Site: could not reach the county parcel service for \"35022.2001\" (HTTP Error 403: Forbidden). Skipped this time; it will retry next build.",
+  "UDV 1st Ave: could not reach the county parcel service for \"35212.0315\" (HTTP Error 403: Forbidden). Skipped this time; it will retry next build.",
+  "Riverside Village: could not reach the county parcel service for \"26273.4201\" (HTTP Error 403: Forbidden). Skipped this time; it will retry next build.",
+  "Rud Mixed Use Building: could not reach the county parcel service for \"35073.4607\" (HTTP Error 403: Forbidden). Skipped this time; it will retry next build.",
   "Canyon Bluff Apartments: no parcel_id, and the city's permit map doesn't have B25M0067PDEV. Fill lat/lng in by hand. Skipped.",
-  "St. Agnes Family Haven: no parcel_id, and the city's permit map doesn't have B2513640, B2513641. Fill lat/lng in by hand. Skipped.",
-  "Monthly: Canyon Bluff Apartments (168 units) has no street address. Not mapped.",
+  "Monthly: Canyon Bluff Apartments (168 units) has no street address. It's in the admin page's list to place by hand.",
   "MFTE: added Woodbee Apartments (12 homes) from its contract. Hide it in the editor if it's already on the map under another address.",
   "MFTE: added 1728 E Hartson Ave Multifamily (8 homes) from its contract. Hide it in the editor if it's already on the map under another address.",
-  "MFTE: couldn't place the contract for 18 homes at 2808 W Cincinnati St. Not mapped.",
+  "MFTE: couldn't place the contract for 18 homes at 2808 W Cincinnati St. It's in the admin page's list to place by hand.",
   "MFTE: added 2002 N Monroe St Multifamily (43 homes) from its contract. Hide it in the editor if it's already on the map under another address.",
   "Awards: VOA Eastern Washington and Northern Idaho isn't on the map and has no address to place it.",
   "Awards: The Collins Building isn't on the map and has no address to place it.",
   "Awards: Cornerstone Courtyard isn't on the map and has no address to place it.",
   "Awards: Chalice Place isn't on the map and has no address to place it.",
-  "Edit 2026/11/20261128T193133Z-city-b25m0055pdev-8acb74.json for \"city-b25m0055pdev\": no project has that id or any of its permit numbers. Not applied."
+  "Edit 2026/11/20261128T193133Z-city-b25m0055pdev-8acb74.json for \"city-b25m0055pdev\": no project has that id or any of its permit numbers. Not applied.",
+  "Lot sizes: the county parcel service didn't answer (HTTP Error 403: Forbidden); homes per acre is missing for new projects until the next build.",
+  "Parcel facts: the county's property service didn't answer (HTTP Error 403: Forbidden); kept the saved readings."
  ]
 }

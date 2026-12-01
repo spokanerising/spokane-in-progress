@@ -1,5 +1,41 @@
 [
  {
+  "key": "B26M0121PDEV",
+  "kind": "check",
+  "source": "city permit map: the name doesn't say if it's housing. Check the city's page",
+  "permits": [
+   "B26M0121PDEV"
+  ],
+  "name": "Riverside at Indian Trail",
+  "address": "9007 N Indian Trail Rd",
+  "units": null,
+  "estCost": null,
+  "date": "2026-11-18",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "26225.0147",
+  "reportUrl": "",
+  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00121&agencyCode=SPOKANE&IsToShowInspection="
+ },
+ {
+  "key": "B26M0115PDEV",
+  "kind": "check",
+  "source": "city permit map: the name doesn't say if it's housing. Check the city's page",
+  "permits": [
+   "B26M0115PDEV"
+  ],
+  "name": "The Wilton Rehab",
+  "address": "",
+  "units": null,
+  "estCost": null,
+  "date": "2026-11-10",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "35191.0701",
+  "reportUrl": "",
+  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00115&agencyCode=SPOKANE&IsToShowInspection="
+ },
+ {
   "key": "B24M0090PDEV",
   "source": "monthly permit report (Significant PDEV & MFTEs, as of 2026-05-31)",
   "permits": [
@@ -14,5 +50,85 @@
   "description": "",
   "parcelId": "",
   "reportUrl": ""
+ },
+ {
+  "key": "AWARD-CHALICE-PLACE",
+  "kind": "place",
+  "source": "affordable-housing award: no address to place it. Add it and drop the pin",
+  "permits": [],
+  "name": "Chalice Place",
+  "address": "",
+  "units": null,
+  "estCost": null,
+  "date": "2026",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": "",
+  "url": "https://www.novoco.com/public-media/documents/washington-9-percent-allocation-list-2026.pdf"
+ },
+ {
+  "key": "MFTE-2808-W-CINCINNATI-ST",
+  "kind": "place",
+  "source": "city MFTE contract: couldn't find the address. Add it and drop the pin",
+  "permits": [],
+  "name": "2808 W Cincinnati St Multifamily",
+  "address": "2808 W Cincinnati St",
+  "units": 18,
+  "estCost": null,
+  "date": "2025-10-22",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": "",
+  "url": "https://static.spokanecity.org/documents/officialgazettes/2025/10/official-gazette-2025-10-22.pdf"
+ },
+ {
+  "key": "AWARD-VOA-EASTERN-WASHINGTON-AND-NORTHERN-IDAHO",
+  "kind": "place",
+  "source": "affordable-housing award: no address to place it. Add it and drop the pin",
+  "permits": [],
+  "name": "VOA Eastern Washington and Northern Idaho",
+  "address": "",
+  "units": null,
+  "estCost": null,
+  "date": "2025-08-19",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": "",
+  "url": "https://static.spokanecity.org/documents/chhs/funding-opportunities/2025-affordable-housing-and-tbra-funded-amounts.pdf"
+ },
+ {
+  "key": "AWARD-THE-COLLINS-BUILDING",
+  "kind": "place",
+  "source": "affordable-housing award: no address to place it. Add it and drop the pin",
+  "permits": [],
+  "name": "The Collins Building",
+  "address": "",
+  "units": null,
+  "estCost": null,
+  "date": "2025-08-19",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": "",
+  "url": "https://static.spokanecity.org/documents/chhs/funding-opportunities/2025-affordable-housing-and-tbra-funded-amounts.pdf"
+ },
+ {
+  "key": "AWARD-CORNERSTONE-COURTYARD",
+  "kind": "place",
+  "source": "affordable-housing award: no address to place it. Add it and drop the pin",
+  "permits": [],
+  "name": "Cornerstone Courtyard",
+  "address": "",
+  "units": null,
+  "estCost": null,
+  "date": "2025-08-19",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": "",
+  "url": "https://static.spokanecity.org/documents/chhs/funding-opportunities/2025-affordable-housing-and-tbra-funded-amounts.pdf"
  }
 ]
