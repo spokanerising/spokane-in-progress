@@ -696,5 +696,35 @@
    "unset": [],
    "note": ""
   }
+ ],
+ "city-b2605678bldr": [
+  {
+   "at": "2026-12-01T07:51:50Z",
+   "file": "2026/12/20261201T075150Z-city-b2605678bldr-b2b03f.json",
+   "set": {
+    "name": "Duplex"
+   },
+   "was": {
+    "name": "New Duplex - Apartment building 2 units"
+   },
+   "unset": [],
+   "note": ""
+  }
+ ],
+ "city-b2515401bldc": [
+  {
+   "at": "2026-12-01T07:52:08Z",
+   "file": "2026/12/20261201T075208Z-city-b2515401bldc-3898ab.json",
+   "set": {
+    "name": "Fourplex",
+    "description": "New two-story fourplex, 4286 sq. ft."
+   },
+   "was": {
+    "name": "New 2 story Fourplex, 4286 SQFT._x000D_\n_x000D_ All trade permits to be pulled separately",
+    "description": "New 2 story Fourplex, 4286 sq. ft."
+   },
+   "unset": [],
+   "note": ""
+  }
  ]
 }
