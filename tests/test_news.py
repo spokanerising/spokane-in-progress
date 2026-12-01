@@ -1,0 +1,217 @@
+"""news.py (#15, Phase 1): reading outlets' lists, which stories get opened,
+the facts kept from a story, and matching tiers. No network: the outlets are
+faked."""
+import gzip, json, os, sys, tempfile
+from datetime import date, timedelta
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, REPO)
+import news
+
+ok = 0
+def check(cond, msg):
+    global ok
+    assert cond, msg
+    ok += 1
+
+TODAY = date.today().isoformat()
+def ago(days):
+    return (date.today() - timedelta(days=days)).isoformat()
+
+PERMIT_URL = "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&capID1=24BCN&capID2=00000&capID3=00025&agencyCode=SPOKANE"
+PROJECTS = [
+    {"id": "city-b2400924bldc", "name": "NODO Normandie", "address": "115 W Mission Ave & 127 W Mission Ave",
+     "permitNumbers": ["B2400924BLDC"], "permits": [{"id": "B2400924BLDC", "opened": "2024-01-17", "url": PERMIT_URL}],
+     "people": [{"role": "Developer", "name": "Inland Group"}], "units": 236},
+    {"id": "city-b2606311bldc", "name": "37 E Everett Triplex", "address": "37 E Everett Ave",
+     "permitNumbers": ["B2606311BLDC"], "permits": [{"id": "B2606311BLDC", "opened": "2026-04-30"}], "people": []},
+    {"id": "ruby", "name": "Ruby St Townhouses", "address": "2607 S Ray St", "permitNumbers": [], "permits": [], "people": []},
+    {"id": "threshold", "name": "The Threshold", "address": "1727 E Hartson Ave", "permitNumbers": [],
+     "permits": [{"opened": "2026-02-01"}], "people": [{"role": "Developer", "name": "CM Development"}]},
+]
+PKS = news.project_keys(PROJECTS)
+SOURCES = {"outlets": [
+    {"name": "The Spokesman-Review", "domains": ["spokesman.com"], "list": {"kind": "sitemap", "url": "https://www.spokesman.com/sitemap-gnews.xml"},
+     "archive": ["https://www.spokesman.com/sitemap.xml"]},
+    {"name": "KREM", "domains": ["krem.com"], "tv": True, "read": False, "list": {"kind": "sitemap", "url": "https://www.krem.com/feeds/googlenews"}},
+    {"name": "RANGE", "domains": ["rangemedia.co"], "list": {"kind": "rss", "url": "https://www.rangemedia.co/rss/"}},
+    {"name": "City of Spokane", "domains": ["spokanecity.org"], "trusted": True, "list": {"kind": "city", "url": "https://my.spokanecity.org/news/releases/"}},
+]}
+
+
+def story(text, html_="", headline="Story", read="ok", when=TODAY, outlet="The Spokesman-Review"):
+    s = {"headline": headline, "read": read, "date": when, "outlet": outlet}
+    s.update(news.facts(html_, headline + " " + text))
+    s["names"] = sorted(n for n in {"nodo normandie", "the threshold"} if n in (headline + " " + text).lower())
+    s["devs"] = sorted(d for d in {"inland group", "cm development"} if d in (headline + " " + text).lower())
+    s["streets"] = sorted(set(s["streets"]) | {st for pk in PKS for st in pk["streets"] if st in (headline + " " + text).lower()})
+    s["crime"] = bool(news.CRIME.search(headline + " " + text[:600]))
+    return s
+
+def tiers(s):
+    return {pid: (tier, why) for pid, tier, why in news.match(s, PKS)}
+
+# --- addresses: spellings, ranges, the other side of town
+for text in ("The developer plans apartments at 115 W. Mission Ave. in Logan.",
+             "The developer plans apartments at 115 West Mission Avenue in Logan.",
+             "Apartments rising at 127 W Mission are nearly framed."):
+    t = tiers(story(text))
+    check(t.get("city-b2400924bldc", ("",))[0] == "strong", f"address spelling: {text} -> {t}")
+check("city-b2400924bldc" not in tiers(story("New apartments at 115 E. Mission Ave. near Gonzaga.")),
+      "East Mission isn't West Mission")
+check(tiers(story("Plans for 119-131 W. Mission Ave. include 40 apartments."))
+      .get("city-b2400924bldc", ("",))[0] == "strong", "an address range covering the project")
+check("city-b2400924bldc" not in tiers(story("Plans for 116-130 W. Mission Ave. include 40 apartments.")),
+      "a range on the other side of the street")
+t = tiers(story("A sandwich shop opens at 37 E. Everett Ave. next month."))
+check(t.get("city-b2606311bldc", ("",))[0] == "possible" and "no housing words" in t["city-b2606311bldc"][1],
+      "address without housing words waits for review")
+t = tiers(story("The triplex at 37 Everett Avenue adds three homes and new units."))
+check(t.get("city-b2606311bldc", ("",))[0] == "possible", "address without a direction waits for review")
+
+# --- certain: our link, a permit number, the city's permit link
+t = tiers(story("A column.", html_='<a href="https://projects.spokanerising.com/p/city-b2606311bldc/">this triplex</a>'))
+check(t.get("city-b2606311bldc", ("",))[0] == "certain", "a link to our project page")
+t = tiers(story("See it", html_='<a href="https://projects.spokanerising.com/?view=list&p=ruby">map</a>'))
+check(t.get("ruby", ("",))[0] == "certain", "a ?p= map link")
+check(tiers(story("Permit B2606311BLDC was filed in April."))["city-b2606311bldc"][0] == "certain", "a permit number")
+check(tiers(story("Filed.", html_=f'<a href="{PERMIT_URL.replace("&", "&amp;")}">permit</a>'))["city-b2400924bldc"][0] == "certain",
+      "a link to the permit on the city's portal")
+
+# --- names: distinctive ones only, and only with Spokane and housing words
+t = tiers(story("The Threshold, 43 apartments on Hartson Avenue in East Central Spokane, broke ground."))
+check(t.get("threshold", ("",))[0] == "strong", "a distinctive name with its street, Spokane and housing words")
+t = tiers(story("The Threshold, 43 apartments in East Central Spokane, broke ground."))
+check(t.get("threshold", ("",))[0] == "possible", "a name without its street waits for review")
+generic = news.project_keys([{"id": "x", "name": "Senior Housing", "address": "1 N A St"}, {"id": "y", "name": "Cottage Homes"}])
+check(not any(g["name"] for g in generic), "all-generic names never count")
+check(not any(pk["name"] for pk in PKS if pk["id"] in ("ruby", "city-b2606311bldc")),
+      "address-style and street-style names never count as distinctive")
+t = tiers(story("The Threshold is a new play about apartments in Seattle."))
+check(t.get("threshold", ("",))[0] == "possible", "a name without Spokane waits for review")
+check(news.project_keys([{"id": "z", "name": "NODO Normandie"}])[0]["name"], "a real name counts")
+
+# --- guardrails
+t = tiers(story("Police arrested a suspect after a shooting at the apartments at 115 W. Mission Ave."))
+check(t["city-b2400924bldc"][0] == "possible" and "crime" in t["city-b2400924bldc"][1], "crime words send it to review")
+t = tiers(story("Apartments planned at 115 W. Mission Ave.", when="2021-03-01"))
+check(t["city-b2400924bldc"][0] == "possible" and "long before" in t["city-b2400924bldc"][1], "a story from long before the first permit")
+t = tiers(story("Apartments planned at 115 W. Mission Ave.", read="headline only"))
+check(t["city-b2400924bldc"][0] == "possible", "a story we couldn't open is never automatic")
+t = tiers(story("CM Development plans 43 apartments on Hartson in Spokane."))
+check(t.get("threshold", ("",))[0] == "possible" and "developer and street" in t["threshold"][1], "developer + street waits for review")
+check(news.is_letter("https://www.spokesman.com/stories/2026/nov/30/letters-more-housing/"), "letters to the editor are recognized")
+check(news.is_letter("https://x.com/a", "Letters: more housing, please"), "...by headline too")
+check(not news.is_letter("https://x.com/city-sends-letter-to-developer", "City sends letter to developer"), "a story about a letter isn't one")
+
+# --- lists
+SITEMAP = f"""<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+<url><loc>https://www.spokesman.com/stories/2026/nov/29/the-dirt-riverfront-apartments/</loc><news:news><news:publication_date>{TODAY}T08:00:00-08:00</news:publication_date><news:title>The Dirt: Riverfront apartments planned near Gonzaga</news:title></news:news></url>
+<url><loc>https://www.spokesman.com/stories/2026/nov/30/wsu-loses/</loc><news:news><news:publication_date>{TODAY}</news:publication_date><news:title>WSU loses at Murray State</news:title></news:news></url>
+<url><loc>https://www.spokesman.com/stories/2026/nov/30/letters-more-housing/</loc><news:news><news:title>More apartments, please</news:title></news:news></url>
+</urlset>"""
+items = news.parse_list("sitemap", SITEMAP)
+check(len(items) == 3 and items[0]["headline"].startswith("The Dirt") and items[0]["date"] == TODAY, f"news sitemap: {items[:1]}")
+RSS = """<rss xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><item><title>A land bank &amp; housing</title>
+<link>https://www.rangemedia.co/land-bank/</link><pubDate>Mon, 30 Nov 2026 10:00:00 GMT</pubDate><description>&lt;p&gt;Short&lt;/p&gt;</description>
+<content:encoded><![CDATA[<p>The land bank would hold the lot at 1727 E. Hartson Ave. for 43 apartments in Spokane, the developer said in an interview this week.</p>]]></content:encoded></item></channel></rss>"""
+items = news.parse_list("rss", RSS)
+check(items[0]["headline"] == "A land bank & housing" and items[0]["date"] == "2026-11-30" and "body" in items[0], f"RSS with full text: {items}")
+CITY = '<ul><li><a href="/news/releases/2026/11/17/local-leaders-celebrate-community-redevelopment-in-east-central/">Local leaders celebrate <b>redevelopment</b></a></li><li><a href="/news/releases/2026/11/19/closures/">Closures</a></li></ul>'
+items = news.parse_list("city", CITY, "https://my.spokanecity.org/news/releases/")
+check(len(items) == 2 and items[0]["date"] == "2026-11-17" and items[0]["url"].startswith("https://my.spokanecity.org/news/releases/2026"), f"city releases page: {items}")
+check(news.parse_list("rss", "<html>not a feed") is None, "a page that isn't a feed")
+check(news.canon("http://www.Spokesman.com/stories/a/?utm_source=x#top") == "https://spokesman.com/stories/a", "one spelling per story")
+
+# --- a whole run against fake outlets
+FILLER = "<p>" + "Construction is expected to start next year, and the developer said rents have not been set yet. " * 4 + "</p>"
+ARTICLE = """<html><head><meta property="og:title" content="Riverfront apartments"></head><body>
+<p>A developer has filed plans for 236 apartments at 115 W. Mission Ave., across from the Centennial Trail in Spokane.</p>
+<p>The project, which the city approved last year, will add homes to the Logan neighborhood near Gonzaga University.</p>""" + FILLER + "</body></html>"
+PAGES = {
+    "https://www.spokesman.com/robots.txt": "User-agent: *\nDisallow: /search/\n",
+    "https://www.spokesman.com/sitemap-gnews.xml": SITEMAP,
+    "https://www.spokesman.com/stories/2026/nov/29/the-dirt-riverfront-apartments/": ARTICLE,
+    "https://www.krem.com/feeds/googlenews": SITEMAP.replace("spokesman.com/stories/2026/nov/29", "krem.com/article/news/local")
+        .replace("The Dirt: Riverfront apartments planned near Gonzaga", "Apartments at 115 W Mission Ave planned"),
+    "https://www.rangemedia.co/rss/": RSS,
+    "https://my.spokanecity.org/news/releases/": CITY,
+    "https://my.spokanecity.org/news/releases/2026/11/17/local-leaders-celebrate-community-redevelopment-in-east-central/":
+        "<p>The city celebrated the opening of The Threshold, 43 apartments at 1727 E. Hartson Ave. in Spokane's East Central neighborhood.</p>" + FILLER,
+    "https://my.spokanecity.org/news/releases/2026/11/19/closures/": "<p>City offices close Thursday and Friday for Thanksgiving.</p>" + FILLER,
+    "https://www.spokesman.com/sitemap.xml": f"""<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+        <sitemap><loc>https://www.spokesman.com/sitemap-2025.xml.gz</loc><lastmod>{ago(200)}</lastmod></sitemap>
+        <sitemap><loc>https://www.spokesman.com/sitemap-2019.xml</loc><lastmod>2019-12-31</lastmod></sitemap>
+        <sitemap><loc>https://www.spokesman.com/sitemap-images.xml</loc></sitemap></sitemapindex>""",
+    "https://www.spokesman.com/sitemap-2025.xml.gz": gzip.compress(f"""<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+        <url><loc>https://www.spokesman.com/stories/2025/jun/1/gonzaga-wins/</loc><lastmod>{ago(200)}</lastmod></url>
+        <url><loc>https://www.spokesman.com/stories/2025/jun/2/townhomes-on-ray/</loc><lastmod>{ago(199)}</lastmod></url>
+        <url><loc>https://www.spokesman.com/stories/2025/jun/3/the-dirt-ray-street-townhomes/</loc><lastmod>{ago(198)}</lastmod></url>
+        </urlset>""".encode()),
+    "https://www.spokesman.com/stories/2025/jun/3/the-dirt-ray-street-townhomes/":
+        "<p>Twelve townhomes are planned at 2607 S. Ray St. on Spokane's South Hill, according to permits filed this week with the city.</p>" + FILLER,
+    "https://www.spokesman.com/stories/2025/jun/2/townhomes-on-ray/": "<p>Paywalled.</p>",
+}
+fetched = []
+class FakeWeb(news.Web):
+    def _get(self, url, limit):
+        fetched.append(url)
+        body = PAGES.get(url)
+        if body is None:
+            return 404, ""
+        if isinstance(body, bytes):
+            return 200, gzip.decompress(body).decode()
+        return 200, body
+
+with tempfile.TemporaryDirectory() as tmp:
+    os.chdir(tmp)
+    os.makedirs("data")
+    json.dump(SOURCES, open(news.SOURCES, "w"))
+    json.dump({"projects": PROJECTS}, open("projects.json", "w"))
+    news.Web = FakeWeb
+    check(news.main([]) == 0, "the run finishes")
+    index = json.load(open(news.INDEX))
+    matches = json.load(open(news.MATCHES))
+    cands = json.load(open(news.CANDIDATES))
+    check("https://spokesman.com/stories/2026/nov/30/wsu-loses" not in index, "a sports story isn't opened or kept")
+    check(not any("wsu-loses" in u for u in fetched), "...or even fetched")
+    check(not any("letters" in u for u in index), "letters are skipped")
+    check(not any("krem.com/article" in u for u in fetched), "KREM pages are never opened")
+    dirt = index["https://spokesman.com/stories/2026/nov/29/the-dirt-riverfront-apartments"]
+    check(dirt["read"] == "ok" and "115 w mission" in dirt["addresses"], f"facts kept: {dirt}")
+    check(not any(len(str(v)) > 400 for v in dirt.values()), "no article text in the index")
+    by = {(m["project"], m["outlet"]): m for m in matches}
+    check(("city-b2400924bldc", "The Spokesman-Review") in by, f"Dirt story included: {matches}")
+    check(("threshold", "City of Spokane") in by, "city release included")
+    check(("threshold", "RANGE") in by and by[("threshold", "RANGE")]["tier"] == "strong", "RANGE full text from the feed, no page opened")
+    check(not any("rangemedia.co/land-bank" in u for u in fetched), "...so its page isn't fetched")
+    krem = [c for c in cands if c["outlet"] == "KREM"]
+    check(krem and krem[0]["tv"] and "headline only" in krem[0]["why"], f"KREM matched on its headline, waits for review: {cands}")
+    check(("ruby", "The Spokesman-Review") in by, "the archive pass found the 2025 Dirt story")
+    check(not any("sitemap-2019" in u or "sitemap-images" in u for u in fetched), "old and image sitemaps skipped")
+    check(not any("gonzaga-wins" in u for u in fetched), "archive: non-housing slugs not opened")
+    check(fetched.index("https://www.spokesman.com/stories/2025/jun/3/the-dirt-ray-street-townhomes/")
+          < fetched.index("https://www.spokesman.com/stories/2025/jun/2/townhomes-on-ray/"), "archive: The Dirt first")
+    check(index["https://spokesman.com/stories/2025/jun/2/townhomes-on-ray"]["read"] == "too short", "a paywalled page is noted")
+    state = json.load(open(news.ARCHIVE))
+    check(state["The Spokesman-Review"]["finished"], "the archive pass knows when it's done")
+
+    # A second day: nothing re-fetched, candidates keep their first-seen date.
+    before = len(fetched)
+    news.TODAY = date.today() + timedelta(days=1)
+    news.main([])
+    again = [u for u in fetched[before:] if "/stories/" in u or "/releases/20" in u]
+    check(not again, f"stories already read aren't fetched again: {again}")
+    check(json.load(open(news.CANDIDATES))[0]["firstSeen"] == TODAY, "first-seen dates are kept")
+    news.TODAY = date.today() + timedelta(days=news.CANDIDATE_DAYS + 2)
+    news.main(["--rematch"])
+    check(not json.load(open(news.CANDIDATES)), "unreviewed suggestions expire")
+
+    # A robots.txt that says no is obeyed.
+    PAGES["https://www.spokesman.com/robots.txt"] = "User-agent: *\nDisallow: /stories/\n"
+    news.TODAY = date.today()
+    os.remove(news.INDEX)
+    fetched.clear()
+    news.main(["--no-archive"])
+    check(not any("/stories/" in u for u in fetched), "robots.txt is obeyed")
+
+print(f"news: {ok} checks passed")

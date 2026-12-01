@@ -1,0 +1,28 @@
+{
+  "_about": "Outlets for automatic news links (#15, news.py). 'list' is each outlet's short list of newest stories, read once a day. 'read': false means its pages block automated readers, so its stories are matched on headline and summary only and always go to review. 'tv' outlets share one link per project. 'trusted' stories are included whenever they match. 'archive' is read once, a little each night, for the last two years.",
+  "outlets": [
+    {"name": "The Spokesman-Review", "domains": ["spokesman.com"],
+     "list": {"kind": "sitemap", "url": "https://www.spokesman.com/sitemap-gnews.xml"},
+     "archive": ["https://www.spokesman.com/sitemap.xml"]},
+    {"name": "Spokane Journal of Business", "domains": ["spokanejournal.com"],
+     "list": {"kind": "rss", "url": "https://www.spokanejournal.com/rss/topic/132-real-estate-construction"},
+     "archive": ["https://www.spokanejournal.com/sitemap.xml"]},
+    {"name": "The Inlander", "domains": ["inlander.com"], "spacing": 15,
+     "list": {"kind": "rss", "url": "https://www.inlander.com/search/?f=rss&t=article&l=50&s=start_time&sd=desc"},
+     "archive": ["https://www.inlander.com/tncms/sitemap/editorial.xml?year=2025",
+                 "https://www.inlander.com/tncms/sitemap/editorial.xml?year=2026"]},
+    {"name": "RANGE", "domains": ["rangemedia.co"],
+     "list": {"kind": "rss", "url": "https://www.rangemedia.co/rss/"},
+     "archive": ["https://www.rangemedia.co/sitemap-posts.xml"]},
+    {"name": "Spokane Public Radio", "domains": ["spokanepublicradio.org"],
+     "list": {"kind": "sitemap", "url": "https://www.spokanepublicradio.org/news-sitemap-content.xml"}},
+    {"name": "KREM", "domains": ["krem.com"], "tv": true, "read": false,
+     "list": {"kind": "sitemap", "url": "https://www.krem.com/feeds/googlenews"}},
+    {"name": "KXLY", "domains": ["kxly.com", "4newsnow.com"], "tv": true, "spacing": 15,
+     "list": {"kind": "rss", "url": "https://www.kxly.com/search/?f=rss&t=article&l=50&s=start_time&sd=desc"}},
+    {"name": "KHQ", "domains": ["khq.com"], "tv": true, "spacing": 15,
+     "list": {"kind": "rss", "url": "https://www.khq.com/search/?f=rss&t=article&l=50&s=start_time&sd=desc"}},
+    {"name": "City of Spokane", "domains": ["spokanecity.org"], "trusted": true,
+     "list": {"kind": "city", "url": "https://my.spokanecity.org/news/releases/"}}
+  ]
+}
