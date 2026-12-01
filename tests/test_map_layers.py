@@ -43,14 +43,18 @@ with sync_playwright() as pw:
     check(pg.locator("#layers-count").is_hidden(), "no count on the button")
 
     # The panel: the filter checklist's parts, radio rows for shading, grouped checkboxes for outlines.
-    pg.locator("#layers summary").click()
+    pg.locator("#layers > summary").click()
     panel = pg.locator("#layers-panel")
     pg.wait_for_selector('#layers-panel input[name="shade"]')
     check(panel.is_visible(), "panel opens")
-    check(panel.locator('input[name="shade"]').count() == 13, f"Nothing + 12 shaded layers ({panel.locator('input[name=shade]').count()})")
-    check(panel.locator("input[data-line]").count() == 7, "seven outline layers")
-    check(panel.locator("input[data-line-group]").count() == 3, "three outline groups with group boxes")
-    check(panel.locator(".picker__group").count() >= 6 and panel.locator(".picker__item").count() >= 20, "built from picker parts")
+    check(panel.locator('input[name="shade"]').count() == 11, f"No shading + 10 shaded layers ({panel.locator('input[name=shade]').count()})")
+    check(panel.locator("input[data-line]").count() == 9, "nine outline layers")
+    heads = [h.strip() for h in panel.locator(".layersect__head > span:first-child").all_text_contents()]
+    check(heads == ["Places", "Rules and incentives", "Getting around", "Who lives here", "Risk", "History"], heads)
+    check(panel.locator("details.layersect[open]").count() == 6, "every section open on a wide screen")
+    check(panel.locator("input[data-line-group]").count() == 2, "group boxes where a section has 2+ outlines")
+    check(panel.locator('input[name="shade"][value="density"], input[name="shade"][value="year-built"]').count() == 0, "trimmed Census measures gone")
+    check(panel.locator(".picker__item").count() >= 20, "built from picker parts")
     check(panel.locator('input[name="shade"][value=""]').is_checked(), "'Nothing' ticked")
     pr = panel.bounding_box(); mr = pg.locator("#map").bounding_box()
     check(pr["y"] + pr["height"] <= mr["y"] + mr["height"] + 1, "panel stays inside the map")
@@ -71,6 +75,21 @@ with sync_playwright() as pw:
     panel.locator('input[data-line="wui"]').uncheck()
     panel.locator('input[name="shade"][value=""]').check()
     pg.wait_for_function(f"({vis})('lyr-wildfire-hazard-fill') === 'none' && ({vis})('lyr-wui-line') === 'none'")
+
+    # Places (#106): neighborhoods and council districts, from boundaries.geojson.
+    panel.locator('input[data-line="hoods"]').check()
+    panel.locator('input[data-line="districts"]').check()
+    pg.wait_for_function(f"({vis})('lyr-neighborhoods-line') === 'visible' && ({vis})('lyr-council-districts-line') === 'visible'")
+    check("lines=hoods,districts" in pg.url, pg.url)
+    check(pg.evaluate("layerFiles.neighborhoods.then(d => d.features.length)") >= 20, "neighborhoods loaded")
+    check(pg.evaluate("layerFiles['council-districts'].then(d => d.features.map(f => f.properties.name).sort().join())") == "District 1,District 2,District 3", "three districts")
+    key = pg.locator("#mapkey").inner_text()
+    check("Neighborhood councils" in key and "City Council districts" in key and "City of Spokane" in pg.locator("#mapkey .source").inner_text(), key[:200])
+    words = pg.evaluate("areaLines([{source:'lyr-neighborhoods',properties:{name:'Logan'}},{source:'lyr-council-districts',properties:{name:'District 1'}}]).join(' | ')")
+    check("Logan</b> neighborhood" in words and "City Council <b>District 1" in words, words)
+    pg.screenshot(path=f"{SHOTS}/layers-places.png")
+    panel.locator('input[data-line-group="Places"]').uncheck()
+    pg.wait_for_function(f"({vis})('lyr-neighborhoods-line') === 'none' && state.lines.size === 0")
 
     # One shaded layer: rent burden.
     panel.locator('input[name="shade"][value="rent-burden"]').check()
@@ -97,7 +116,7 @@ with sync_playwright() as pw:
     panel.locator('input[data-line="oz"]').check()
     pg.wait_for_function(f"({vis})('lyr-historic-districts-line') === 'visible' && ({vis})('lyr-oz2-line') === 'visible'")
     check("lines=historic,oz" in pg.url, pg.url)
-    grp = panel.locator('input[data-line-group="Designated areas"]')
+    grp = panel.locator('input[data-line-group="Rules and incentives"]')
     check(grp.evaluate("e => e.indeterminate") and not grp.is_checked(), "group box half-ticked")
     check(pg.locator("#mapkey .mapkey__lines li").count() == 2 and pg.locator("#layers-count").inner_text() == "3", "two outlines in the key; 3 on")
     n_oz = pg.evaluate("state.onMap.filter(p => p.oz2 === true).length")
@@ -106,7 +125,9 @@ with sync_playwright() as pw:
     check(panel.locator('[data-layer-n="mfte"]').inner_text() == "", "no count for MFTE (it covers the whole city)")
     grp.check()
     pg.wait_for_function(f"({vis})('lyr-mfte-line') === 'visible' && ({vis})('lyr-qct-line') === 'visible'")
-    check(grp.is_checked() and pg.evaluate("state.lines.size") == 4, "group box turns on the whole group")
+    check(grp.is_checked() and pg.evaluate("state.lines.size") == 5, "group box turns on the whole group")
+    check(panel.locator('[data-sect-on="Rules and incentives"]').inner_text() == "5 on", "section counts what's on")
+    check("On:" in panel.locator("[data-layers-on]").inner_text(), "summary of what's on")
     pg.screenshot(path=f"{SHOTS}/layers-on.png")
 
     # The hover card says what's under the pointer, in words.
@@ -126,7 +147,7 @@ with sync_playwright() as pw:
     pg.wait_for_function(f"state.list.length !== {before}")
     pg.locator("#clear-filters").click()
     pg.wait_for_function(f"state.list.length === {before}")
-    check(pg.evaluate("state.shade") == "growth" and pg.evaluate("state.lines.size") == 4, "clearing filters keeps layers")
+    check(pg.evaluate("state.shade") == "growth" and pg.evaluate("state.lines.size") == 5, "clearing filters keeps layers")
 
     # Satellite: shading lightens; the switch back restores it.
     pg.keyboard.press("Escape")
@@ -149,7 +170,7 @@ with sync_playwright() as pw:
     check(pg.evaluate("map.getPaintProperty('lyr-tracts-fill', 'fill-opacity')") == 0.62, "back to plain opacity")
 
     # Turn all off.
-    pg.locator("#layers summary").click()
+    pg.locator("#layers > summary").click()
     panel.locator("[data-layers-clear]").click()
     pg.wait_for_function(f"({vis})('lyr-tracts-fill') === 'none' && ({vis})('lyr-oz2-line') === 'none'")
     check("layer=" not in pg.url and "lines=" not in pg.url and pg.locator("#layers-count").is_hidden(), "all off, address clean")
@@ -157,7 +178,7 @@ with sync_playwright() as pw:
     # Keyboard: Escape closes and returns focus to the button.
     panel.locator('input[name="shade"][value="redlining"]').focus()
     pg.keyboard.press("Escape")
-    check(not pg.evaluate("document.getElementById('layers').open") and pg.evaluate("document.activeElement.matches('#layers summary')"), "Escape closes, focus back")
+    check(not pg.evaluate("document.getElementById('layers').open") and pg.evaluate("document.activeElement.matches('#layers > summary')"), "Escape closes, focus back")
 
     # A shared link opens with its layers on.
     pg.goto(SITE + "/?layer=redlining&lines=transit,centers,nonsense"); pg.wait_for_function(ready)
@@ -247,7 +268,7 @@ with sync_playwright() as pw:
     m = b.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, device_scale_factor=2)
     m.on("pageerror", lambda e: errors.append(str(e)))
     wire(m, site); m.goto(SITE + "/"); m.wait_for_function(ready)
-    btn = m.locator("#layers summary").bounding_box()
+    btn = m.locator("#layers > summary").bounding_box()
     zoom = m.locator(".maplibregl-ctrl-top-right").bounding_box()
     check(btn["x"] + btn["width"] <= zoom["x"] - 4, f"Layers button clear of the zoom buttons {btn} {zoom}")
     tools = m.locator(".maptools").bounding_box()
@@ -259,8 +280,10 @@ with sync_playwright() as pw:
     check(t2["x"] + t2["width"] <= z2["x"] - 4, f"360px: tools clear of zoom {t2} {z2}")
     check(s.evaluate("document.getElementById('layers').querySelector('summary').getAttribute('aria-label')") == "Layers", "name kept for screen readers")
     s.close()
-    m.locator("#layers summary").tap()
+    m.locator("#layers > summary").tap()
     m.wait_for_selector('#layers-panel input[name="shade"]')
+    check(m.locator("#layers-panel details.layersect[open]").count() == 0, "phones: sections start closed")
+    m.locator('#layers-panel details[data-sect="Who lives here"] summary').tap()
     m.locator('#layers-panel input[name="shade"][value="income"]').tap()
     m.wait_for_function(f"({vis})('lyr-tracts-fill') === 'visible'")
     r = m.locator("#layers-panel").bounding_box()

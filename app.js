@@ -1605,13 +1605,13 @@ function walkLine(w) {
   return text[0].toUpperCase() + text.slice(1);
 }
 
-// This tract vs. the city (designations.py, #88). Each row's label turns on
-// its Census layer on the map. Only figures the build judged reliable.
+// This tract vs. the city (designations.py, #88). Only figures the build
+// judged reliable. Labels are plain text: no map-layer links on project pages (issue 106).
 const TRACT_ROWS = [
-  ["renterShare", "Homes rented, not owned", "renters"],
-  ["medianRent", "Median gross rent", "rent"],
-  ["rentBurden", "Renters paying 30%+ of income on rent", "rent-burden"],
-  ["popChange", "Population change, 2010–2020", "growth"],
+  ["renterShare", "Homes rented, not owned"],
+  ["medianRent", "Median gross rent"],
+  ["rentBurden", "Renters paying 30%+ of income on rent"],
+  ["popChange", "Population change, 2010–2020"],
 ];
 function tractFigure(key, v) {
   if (key === "medianRent") return `$${numberWithCommas(Math.round(v))}`;
@@ -1625,11 +1625,10 @@ function tractTable(p) {
   const rows = TRACT_ROWS.filter(([k]) => t.rows[k] && Number.isFinite(t.rows[k].tract));
   if (!rows.length) return "";
   const hasCity = rows.some(([k]) => Number.isFinite(t.rows[k].city));
-  const body = rows.map(([k, label, layer]) => {
+  const body = rows.map(([k, label]) => {
     const r = t.rows[k];
-    const href = `/?p=${encodeURIComponent(p.id)}&layer=${layer}`;
     return `<tr>
-        <th scope="row"><a href="${escapeHtml(href)}" data-layer-link="${layer}">${escapeHtml(label)}</a></th>
+        <th scope="row">${escapeHtml(label)}</th>
         <td><b class="num">${tractFigure(k, r.tract)}</b></td>${hasCity ? `<td>${Number.isFinite(r.city) ? tractFigure(k, r.city) : "—"}</td>` : ""}
       </tr>`;
   }).join("");
@@ -2131,13 +2130,6 @@ function select(id, flyTo, fromHistory = false) {
   el.detailBody.innerHTML = projectPage(project, stage, color);
 
   drawDetailTools(project);
-  // A tract table row turns its Census layer on, without leaving the project.
-  el.detailBody.querySelectorAll("[data-layer-link]").forEach((a) => a.addEventListener("click", (e) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey) return;   // a new tab keeps the plain link
-    e.preventDefault();
-    setShade(a.dataset.layerLink);
-    Share.toast(`Map layer on: ${a.textContent}`);
-  }));
   const more = el.detailBody.querySelector("[data-show-permits]");
   if (more) more.addEventListener("click", () => {
     el.detailBody.querySelectorAll(".ptable tr[hidden]").forEach((r) => (r.hidden = false));
@@ -3130,7 +3122,7 @@ const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyV
 const LAYER_TOKENS = ["layer-seq-1", "layer-seq-2", "layer-seq-3", "layer-seq-4", "layer-seq-5", "layer-loss", "layer-nodata",
   "zone-res", "zone-cc", "zone-com", "zone-dt", "zone-ind", "holc-a", "holc-b", "holc-c", "holc-d",
   "line-historic", "line-mfte", "line-oz", "line-qct", "line-centers", "line-transit",
-  "fire-1", "fire-2", "fire-3", "fire-4", "fire-5", "line-wui"];
+  "fire-1", "fire-2", "fire-3", "fire-4", "fire-5", "line-wui", "line-hood", "line-district"];
 const readLayerColors = (light = false) => {
   const css = getComputedStyle(light && window.Theme ? lightProbe() : document.documentElement);
   return Object.fromEntries(LAYER_TOKENS.map((n) => [n, css.getPropertyValue(`--${n}`).trim()]));
@@ -3151,9 +3143,7 @@ const CENSUS = [
   { key: "poverty", m: "poverty", label: "People below the poverty line", unit: "share", group: "Income and poverty" },
   { key: "growth", m: "popChange", label: "Population change, 2010–2020", unit: "change", group: "People",
     breaks: [0, 0.05, 0.1, 0.25], colors: () => [LAYER_COLOR["layer-loss"], SEQ[1], SEQ[2], SEQ[3], SEQ[4]] },
-  { key: "density", m: "density", label: "People per square mile, 2020", unit: "count", group: "People" },
   { key: "pre-1940", m: "pre1940", label: "Homes built before 1940", unit: "share", group: "Age of homes" },
-  { key: "year-built", m: "medianYearBuilt", label: "Median year homes were built", unit: "year", group: "Age of homes" },
 ];
 const ZONE_FAMILIES = [
   ["Residential", "zone-res"], ["Centers & Corridors", "zone-cc"], ["Commercial & mixed use", "zone-com"],
@@ -3170,25 +3160,33 @@ const cap = (t) => (t ? t[0].toUpperCase() + t.slice(1) : t);
 
 // Every shaded layer, in panel order. file: the layers/ file it draws from.
 const SHADES = [
-  ...CENSUS.map((c) => ({ ...c, file: "tracts", census: true })),
-  { key: "zoning", file: "zoning", label: "Zoning" },
-  { key: "redlining", file: "holc", label: "1938 redlining grades" },
-  { key: "wildfire", file: "wildfire-hazard", label: "Wildfire hazard (draft)" },
+  ...CENSUS.map((c) => ({ ...c, file: "tracts", census: true, group: "Who lives here" })),
+  { key: "zoning", file: "zoning", label: "Zoning", group: "Rules and incentives" },
+  { key: "redlining", file: "holc", label: "1938 redlining grades", group: "History" },
+  { key: "wildfire", file: "wildfire-hazard", label: "Wildfire hazard (draft)", group: "Risk" },
 ];
 // Outline layers. count: how many projects (with the current filters) sit
 // inside, where the build tags it (tag: the project field it sets).
 const LINES = [
-  { key: "historic", file: "historic-districts", label: "Local historic districts", group: "Designated areas",
+  { key: "hoods", file: "neighborhoods", label: "Neighborhood councils", group: "Places" },
+  { key: "districts", file: "council-districts", label: "City Council districts", group: "Places" },
+  { key: "historic", file: "historic-districts", label: "Local historic districts", group: "Rules and incentives",
     tag: "historicDistrict", count: (p) => !!p.historicDistrict },
-  { key: "mfte", file: "mfte", label: "MFTE target areas", group: "Designated areas" },
-  { key: "oz", file: "oz2", label: "Opportunity Zones (from 2027)", group: "Designated areas", tag: "oz2", count: (p) => p.oz2 === true },
-  { key: "qct", file: "qct", label: "HUD Qualified Census Tracts", group: "Designated areas", tag: "qct", count: (p) => p.qct === true },
-  { key: "centers", file: "centers", label: "Centers and corridors", group: "Plans and transit" },
-  { key: "transit", file: "transit", label: "Frequent transit, ¼ mile", group: "Plans and transit", tag: "transitMiles",
+  { key: "mfte", file: "mfte", label: "MFTE target areas", group: "Rules and incentives" },
+  { key: "oz", file: "oz2", label: "Opportunity Zones (from 2027)", group: "Rules and incentives", tag: "oz2", count: (p) => p.oz2 === true },
+  { key: "qct", file: "qct", label: "HUD Qualified Census Tracts", group: "Rules and incentives", tag: "qct", count: (p) => p.qct === true },
+  { key: "centers", file: "centers", label: "Centers and corridors", group: "Rules and incentives" },
+  { key: "transit", file: "transit", label: "Frequent transit, ¼ mile", group: "Getting around", tag: "transitMiles",
     count: (p) => Number.isFinite(p.transitMiles) && p.transitMiles <= 0.25 },
-  { key: "wui", file: "wui", label: "Wildland-urban interface", group: "Wildfire", tag: "wui", count: (p) => !!p.wui },
+  { key: "wui", file: "wui", label: "Wildland-urban interface", group: "Risk", tag: "wui", count: (p) => !!p.wui },
 ];
+// The panel's sections, in order (issue 106): by the question a reader is asking.
+const LAYER_SECTIONS = ["Places", "Rules and incentives", "Getting around", "Who lives here", "Risk", "History"];
+// Layers drawn from a file the site already has, not from layers/ (issue 106).
+const LOCAL_LAYERS = { neighborhoods: "hood", "council-districts": "district" };
 const LINE_STYLE = {
+  hoods: { color: "line-hood", width: 1.1, dash: null, fill: 0 },
+  districts: { color: "line-district", width: 3, dash: null, fill: 0, opacity: 0.45 },
   historic: { color: "line-historic", width: 2.2, dash: null, fill: 0.1 },
   mfte: { color: "line-mfte", width: 2, dash: null, fill: 0.05 },
   oz: { color: "line-oz", width: 2, dash: [5, 2], fill: 0.06 },
@@ -3206,7 +3204,7 @@ const areaTip = { popup: null };
 
 const shadeDef = (key) => SHADES.find((s) => s.key === key) || null;
 const lineDef = (key) => LINES.find((l) => l.key === key) || null;
-const layerReady = (file) => !!(layerMeta && layerMeta[file] && layerMeta[file].file);
+const layerReady = (file) => !!(LOCAL_LAYERS[file] || (layerMeta && layerMeta[file] && layerMeta[file].file));
 const activeLines = () => LINES.filter((l) => state.lines.has(l.key) && layerReady(l.file));
 const activeShade = () => (state.shade && layerReady(shadeDef(state.shade)?.file) ? shadeDef(state.shade) : null);
 
@@ -3217,7 +3215,8 @@ function loadLayerMeta() {
     .then((meta) => {
       layerMeta = meta;
       shadeDef("wildfire").label = fireDraft() ? "Wildfire hazard (draft)" : "Wildfire hazard";
-      const any = [...SHADES, ...LINES].some((d) => layerReady(d.file));
+      // Places alone (from boundaries.geojson) don't show the button: no meta.json, no layers.
+      const any = [...SHADES, ...LINES].some((d) => !LOCAL_LAYERS[d.file] && layerReady(d.file));
       document.getElementById("layers").hidden = !any;
       syncLayers();
     });
@@ -3225,12 +3224,21 @@ function loadLayerMeta() {
 
 function loadLayerFile(file) {
   if (!layerFiles[file]) {
-    layerFiles[file] = fetch(`layers/${file}.geojson`)
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`layers/${file}.geojson: ${r.status}`))))
-      .then((data) => (file === "tracts" ? prepTracts(data) : data));
+    const kind = LOCAL_LAYERS[file];
+    const url = kind ? "boundaries.geojson" : `layers/${file}.geojson`;
+    layerFiles[file] = fetch(url)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`${url}: ${r.status}`))))
+      .then((data) => (file === "tracts" ? prepTracts(data) : kind ? localLayer(data, kind) : data));
     layerFiles[file].catch(() => { delete layerFiles[file]; }); // try again next time
   }
   return layerFiles[file];
+}
+
+// Neighborhoods or council districts out of boundaries.geojson, named for labels.
+function localLayer(data, kind) {
+  const features = data.features.filter((f) => f.properties.kind === kind).map((f) => ({ ...f,
+    properties: { ...f.properties, name: kind === "district" ? `District ${f.properties.name}` : String(f.properties.name) } }));
+  return { type: "FeatureCollection", features };
 }
 
 // Class breaks for a Census measure: fixed for population change, else the
@@ -3337,6 +3345,7 @@ function addLayerFile(file, data) {
     map.addLayer({ id: `lyr-${file}-fill`, type: "fill", source: `lyr-${file}`, layout: hidden, filter: polys,
       paint: { "fill-color": color, "fill-opacity": def.key === "mfte" ? ["case", ["==", ["get", "area"], "STIA"], st.fill, 0] : st.fill } }, lineBelow);
     const line = { "line-color": color, "line-width": st.width };
+    if (st.opacity) line["line-opacity"] = st.opacity;
     if (st.dash) line["line-dasharray"] = st.dash;
     if (def.key === "mfte") {
       // The Targeted Investment Area solid; the Emphasis Area (the rest of the city) dotted and lighter.
@@ -3352,11 +3361,13 @@ function addLayerFile(file, data) {
       map.addLayer({ id: `lyr-${file}-line`, type: "line", source: `lyr-${file}`,
         layout: { ...hidden, "line-cap": st.dash && st.dash[0] < 1 ? "round" : "butt" }, filter: polys, paint: line }, lineBelow);
     }
-    // Names on the historic districts, once zoomed in (only where the base map has fonts).
-    if (def.key === "historic" && map.getStyle().glyphs && labelLayers.length) {
+    // Names once zoomed in (only where the base map has fonts): historic
+    // districts and neighborhoods up close, council districts from further out.
+    const nameZoom = { historic: 13.5, hoods: 12.5, districts: 10 }[def.key];
+    if (nameZoom && map.getStyle().glyphs && labelLayers.length) {
       const font = map.getLayoutProperty(labelLayers[0].id, "text-font");
-      map.addSource("lyr-historic-names", { type: "geojson", data: labelPoints(data) });
-      map.addLayer({ id: "lyr-historic-districts-name", type: "symbol", source: "lyr-historic-names", minzoom: 13.5,
+      map.addSource(`lyr-${def.key}-names`, { type: "geojson", data: labelPoints(data) });
+      map.addLayer({ id: `lyr-${file}-name`, type: "symbol", source: `lyr-${def.key}-names`, minzoom: nameZoom,
         layout: { ...hidden, "text-field": ["get", "name"], "text-size": 11.5, "text-max-width": 8, ...(font ? { "text-font": font } : {}) },
         paint: { "text-color": color, "text-halo-color": BRAND.paper, "text-halo-width": 1.6 } }, lineBelow);
     }
@@ -3456,41 +3467,40 @@ function layerRow(type, def, name) {
     </label>`;
 }
 
+// Which sections are open: wide screens start with all open, phones with
+// all closed; a section holding a layer that's on always opens (issue 106).
+const layerSectOpen = {};
+const sectIsOpen = (g) => layerSectOpen[g] ?? (!matchMedia("(max-width: 720px)").matches
+  || SHADES.some((d) => d.group === g && d.key === state.shade) || LINES.some((d) => d.group === g && state.lines.has(d.key)));
+
 function drawLayersPanel() {
   const panel = document.getElementById("layers-panel");
-  const groups = (defs) => [...new Set(defs.map((d) => d.group))];
   const vintage = layerMeta && layerMeta.tracts && layerMeta.tracts.vintage ? `${layerMeta.tracts.vintage} estimates` : "estimates";
+  const notes = {
+    "Who lives here": `Census figures are ${escapeHtml(vintage)} for each tract; hatching marks the least reliable ones.`,
+    Places: "Names appear as you zoom in.",
+  };
+  const sect = (g) => {
+    const shades = SHADES.filter((d) => d.group === g);
+    const lines = LINES.filter((d) => d.group === g);
+    return `<details class="layersect" data-sect="${escapeHtml(g)}"${sectIsOpen(g) ? " open" : ""}>
+        <summary class="layersect__head"><span>${escapeHtml(g)}</span><span class="layersect__on" data-sect-on="${escapeHtml(g)}"></span></summary>
+        <div class="picker__group">
+          ${lines.length > 1 ? `<label class="picker__item picker__item--group">
+            <input type="checkbox" data-line-group="${escapeHtml(g)}"><span class="picker__text">All outlines here</span></label>` : ""}
+          ${shades.map((d) => layerRow("radio", d, "shade")).join("")}
+          ${lines.map((d) => layerRow("checkbox", d)).join("")}
+        </div>
+        ${notes[g] ? `<p class="picker__note">${notes[g]}</p>` : ""}
+      </details>`;
+  };
   panel.innerHTML = `
     <div class="picker__quick"><button type="button" data-layers-clear>Turn all off</button></div>
-    <div class="picker__part">
-      <p class="picker__head">Shade the map by</p>
-      <p class="picker__note">One at a time.</p>
-      <div class="picker__group">
-        <label class="picker__item"><input type="radio" name="shade" value=""><span class="picker__text">Nothing</span></label>
-        ${layerRow("radio", shadeDef("zoning"), "shade")}
-        ${layerRow("radio", shadeDef("redlining"), "shade")}
-        ${layerRow("radio", shadeDef("wildfire"), "shade")}
-      </div>
-      ${groups(CENSUS).map((g) => `<div class="picker__group" role="group" aria-label="Census tracts: ${escapeHtml(g)}">
-          <p class="picker__subhead">Census tracts: ${escapeHtml(g.toLowerCase())}</p>
-          ${SHADES.filter((s) => s.census && s.group === g).map((s) => layerRow("radio", s, "shade")).join("")}
-        </div>`).join("")}
-      <p class="picker__note">Census figures are ${escapeHtml(vintage)} for each tract; hatching marks the least reliable ones.</p>
-    </div>
-    <div class="picker__part">
-      <p class="picker__head">Outline areas</p>
-      <p class="picker__note">Any number. The counts are projects inside, with your filters.</p>
-      ${groups(LINES).map((g) => {
-        const items = LINES.filter((l) => l.group === g);
-        return `<div class="picker__group">
-          <label class="picker__item picker__item--group">
-            <input type="checkbox" data-line-group="${escapeHtml(g)}">
-            <span class="picker__text">${escapeHtml(g)}</span>
-          </label>
-          ${items.map((l) => layerRow("checkbox", l)).join("")}
-        </div>`;
-      }).join("")}
-    </div>`;
+    <p class="picker__note">Round buttons shade the map, one at a time. Boxes outline areas, any number; counts are projects inside, with your filters.</p>
+    <p class="layers__on" data-layers-on></p>
+    <label class="picker__item"><input type="radio" name="shade" value=""><span class="picker__text">No shading</span></label>
+    ${LAYER_SECTIONS.map(sect).join("")}`;
+  panel.querySelectorAll("details.layersect").forEach((d) => d.addEventListener("toggle", () => { layerSectOpen[d.dataset.sect] = d.open; }));
   syncLayersPanel();
 }
 
@@ -3507,6 +3517,13 @@ function syncLayersPanel() {
     // A count only once the build has tagged projects for it; until then "0" would mislead.
     const tagged = l.count && state.projects.some((p) => p[l.tag] !== undefined);
     if (cell) cell.textContent = tagged ? numberWithCommas(shown.filter(l.count).length) : "";
+  });
+  const on = [activeShade(), ...activeLines()].filter(Boolean);
+  const summary = panel.querySelector("[data-layers-on]");
+  if (summary) summary.innerHTML = on.length ? `On: ${on.map((d) => `<b>${escapeHtml(d.label)}</b>`).join(" · ")}` : "";
+  panel.querySelectorAll("[data-sect-on]").forEach((cell) => {
+    const n = on.filter((d) => d.group === cell.dataset.sectOn).length;
+    cell.textContent = n ? `${n} on` : "";
   });
   panel.querySelectorAll("input[data-line-group]").forEach((box) => {
     const items = LINES.filter((l) => l.group === box.dataset.lineGroup && layerReady(l.file));
@@ -3576,7 +3593,7 @@ function layerCredits() {
     zoning: () => "City of Spokane", "historic-districts": () => "City of Spokane", mfte: () => "City of Spokane",
     centers: () => "City of Spokane", holc: () => "Mapping Inequality, University of Richmond (CC BY-NC)",
     oz2: () => "U.S. Treasury", qct: () => `HUD${layerMeta.qct && layerMeta.qct.year ? ` (${layerMeta.qct.year})` : ""}`,
-    transit: () => "Spokane Transit",
+    transit: () => "Spokane Transit", neighborhoods: () => "City of Spokane", "council-districts": () => "City of Spokane",
     "wildfire-hazard": () => `Washington DNR ${fireDraft() ? "draft " : ""}hazard map`, wui: () => "Washington DNR WUI map (2019)",
   };
   return [...new Set(files.map((f) => credit[f]()))];
@@ -3648,6 +3665,8 @@ function areaLines(features) {
     else if (src === "centers") out.push(`<b>${escapeHtml(p.name)}</b>${p.kind ? ` · ${escapeHtml(p.kind)}` : ""}`);
     else if (src === "transit") out.push(p.part === "route" ? `Frequent bus: <b>Route ${escapeHtml(p.route)}</b>` : "Within ¼ mile of a frequent bus stop");
     else if (src === "wildfire-hazard") out.push(`Wildfire hazard: <b>${escapeHtml(FIRE_LEVELS[p.rank] || "")}</b>${fireDraft() ? " (draft)" : ""}`);
+    else if (src === "neighborhoods") out.push(`<b>${escapeHtml(p.name)}</b> neighborhood`);
+    else if (src === "council-districts") out.push(`City Council <b>${escapeHtml(p.name)}</b>`);
     else if (src === "wui") out.push(`<b>${escapeHtml(cap(WUI_WORDS[p.kind] || WUI_WORDS.wui))}</b>`);
   });
   return out;

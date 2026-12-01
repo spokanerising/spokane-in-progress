@@ -158,17 +158,14 @@ with sync_playwright() as pw:
     check(walk_dd.startswith("2 grocery stores (nearest: Rosauers, 0.3 mile), 3 parks, a library and 14 cafés and restaurants"), walk_dd)
     check("straight line" in walk_dd and "OpenStreetMap" in pg.locator("#neighborhood .psec__src").inner_text(), "method note and credit")
 
-    # This tract and Spokane: figures, the city column, layer links.
+    # This tract and Spokane: figures and the city column; plain labels, no layer links (#106).
     tt = pg.eval_on_selector_all(".ttable tbody tr", "els => els.map(e => [...e.children].map(c => c.textContent.trim()))")
     check(tt == [["Homes rented, not owned", "71%", "47%"], ["Median gross rent", "$1,393", "$1,190"],
                  ["Population change, 2010–2020", "−2%", "—"]], tt)
     check("TRACT 25.02 AND SPOKANE" in pg.locator(".tractbox .psec__sub").inner_text().upper(), "the table names the tract")
     check(pg.locator("#neighborhood dt", has_text="Census tract").count() == 0, "no separate tract row when the table names it")
     check("ACS 2020–2024" in pg.locator("#neighborhood .psec__src").inner_text(), "vintage in the source line")
-    pg.locator("[data-layer-link=renters]").click()
-    check(pg.evaluate("state.shade") == "renters" and "layer=renters" in pg.evaluate("location.search")
-          and pg.evaluate("state.selected") == big["id"], "a row turns its map layer on and the project stays open")
-    pg.evaluate("setShade(null)")
+    check(pg.locator(".ttable a, #pdetail [data-layer-link], .ttable [href*='layer=']").count() == 0, "no map-layer links on the page (#106)")
 
     # Key numbers: big bold numbers that match the data, only with two or more.
     stats = pg.eval_on_selector_all(".pstat", "els => els.map(e => [e.querySelector('dt').textContent, e.querySelector('b').textContent])")
