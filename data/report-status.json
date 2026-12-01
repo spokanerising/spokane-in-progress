@@ -6,7 +6,7 @@
    "file": "daily-activity-report-2026-11-23.pdf",
    "to": "2026-11-22"
   },
-  "count": 9,
+  "count": 11,
   "expected": "2026-11-29",
   "overdue": true,
   "missing": [
@@ -119,38 +119,6 @@
       "date": "2026-02-16",
       "label": "Mon., Feb. 16",
       "url": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-02-16.pdf"
-     }
-    ]
-   },
-   {
-    "week": "2026-02-22",
-    "label": "Week ending Feb. 22",
-    "links": [
-     {
-      "date": "2026-02-22",
-      "label": "Sun., Feb. 22",
-      "url": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-02-22.pdf"
-     },
-     {
-      "date": "2026-02-23",
-      "label": "Mon., Feb. 23",
-      "url": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-02-23.pdf"
-     }
-    ]
-   },
-   {
-    "week": "2026-03-01",
-    "label": "Week ending March 1",
-    "links": [
-     {
-      "date": "2026-03-01",
-      "label": "Sun., March 1",
-      "url": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-03-01.pdf"
-     },
-     {
-      "date": "2026-03-02",
-      "label": "Mon., March 2",
-      "url": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-03-02.pdf"
      }
     ]
    },

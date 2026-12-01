@@ -1,4 +1,20 @@
 {
+  "daily-activity-report-2026-02-22.pdf:8cf8b98cdcae1acd:v3": {
+    "from": "2/15/2026",
+    "permits": 57,
+    "read_at": "2026-12-01T07:39:23+00:00",
+    "summary_new_units": 3,
+    "to": "2/22/2026",
+    "units": 3
+  },
+  "daily-activity-report-2026-03-01.pdf:1905fa94088af21d:v3": {
+    "from": "2/22/2026",
+    "permits": 78,
+    "read_at": "2026-12-01T07:39:25+00:00",
+    "summary_new_units": 3,
+    "to": "3/1/2026",
+    "units": 3
+  },
   "daily-activity-report-2026-03-08.pdf:4ae78a863a0e1bcc:v3": {
     "from": "3/1/2026",
     "permits": 115,
