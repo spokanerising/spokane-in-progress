@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-01T07:24:43.613152+00:00",
+ "builtAt": "2026-12-01T06:56:57.546819+00:00",
  "projects": {
   "B2607616BLDC": [
    "MHIG Sinto Multi-Family: stage moved from Approved to Under Construction by the city's permit records (water meter permit filed since the building permit). Nothing to do unless that's wrong."
@@ -9,32 +9,20 @@
   ],
   "monthly-b2503736": [
    "Kodiak Lacey Townhomes: no parcel_id, and the city's permit map doesn't have B2503736, B2503737, B2503738, B2503739, B2503740, B2503741, B2503742, B2503743, B2503744. Fill lat/lng in by hand. Skipped."
-  ],
-  "hand-st-agnes-family-haven": [
-   "St. Agnes Family Haven: stage moved from Approved to Complete by the city's permit records (every building permit is finaled). Nothing to do unless that's wrong."
   ]
  },
  "other": [
-  "Beacon Hill 55+ Mixed Use Site: could not reach the county parcel service for \"35022.2001\" (HTTP Error 403: Forbidden), and no other lookup found it. Skipped this time; it will retry next build.",
   "Canyon Bluff Apartments: no parcel_id, and the city's permit map doesn't have B25M0067PDEV. Fill lat/lng in by hand. Skipped.",
-  "Monthly: Canyon Bluff Apartments (168 units) has no street address. It's in the admin page's list to place by hand.",
+  "St. Agnes Family Haven: no parcel_id, and the city's permit map doesn't have B2513640, B2513641. Fill lat/lng in by hand. Skipped.",
+  "Monthly: Canyon Bluff Apartments (168 units) has no street address. Not mapped.",
   "MFTE: added Woodbee Apartments (12 homes) from its contract. Hide it in the editor if it's already on the map under another address.",
   "MFTE: added 1728 E Hartson Ave Multifamily (8 homes) from its contract. Hide it in the editor if it's already on the map under another address.",
-  "MFTE: couldn't place the contract for 18 homes at 2808 W Cincinnati St. It's in the admin page's list to place by hand.",
+  "MFTE: couldn't place the contract for 18 homes at 2808 W Cincinnati St. Not mapped.",
   "MFTE: added 2002 N Monroe St Multifamily (43 homes) from its contract. Hide it in the editor if it's already on the map under another address.",
   "Awards: VOA Eastern Washington and Northern Idaho isn't on the map and has no address to place it.",
   "Awards: The Collins Building isn't on the map and has no address to place it.",
   "Awards: Cornerstone Courtyard isn't on the map and has no address to place it.",
   "Awards: Chalice Place isn't on the map and has no address to place it.",
-  "Edit 2026/11/20261128T193133Z-city-b25m0055pdev-8acb74.json for \"city-b25m0055pdev\": no project has that id or any of its permit numbers. Not applied.",
-  "Lot sizes: the county parcel service didn't answer (HTTP Error 403: Forbidden); homes per acre is missing for new projects until the next build.",
-  "Parcel facts: the county's property service didn't answer (HTTP Error 403: Forbidden); kept the saved readings.",
-  "6 projects left the map in this build (from 146 to 143). Check that a city service didn't fail.",
-  "No longer on the map: St. Agnes Family Haven (\"city-b2513640bldc\", Complete on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Multifamily in East Central (\"city-b2602194elec\", Complete on the last build). Nothing to do if that's expected.",
-  "No longer on the map: 10th Avenue Fourplexes - Underhill Estates (\"city-b2602996elec\", Complete on the last build). Nothing to do if that's expected.",
-  "No longer on the map: 3155 E 10th Ave Multifamily (\"city-b2610064elec\", Under Construction on the last build). Nothing to do if that's expected.",
-  "No longer on the map: 3202 E 10th Ave Multifamily (\"city-b2610913elec\", Under Construction on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Multifamily in East Central (\"city-b2612374elec\", Under Construction on the last build). Nothing to do if that's expected."
+  "Edit 2026/11/20261128T193133Z-city-b25m0055pdev-8acb74.json for \"city-b25m0055pdev\": no project has that id or any of its permit numbers. Not applied."
  ]
 }

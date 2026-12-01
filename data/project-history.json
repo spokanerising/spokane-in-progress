@@ -30,19 +30,9 @@
   "since": "2024-03-12",
   "stage": "Under Construction"
  },
- "city-b2404115bldr": {
-  "exact": false,
-  "since": "2026-07-09",
-  "stage": "Complete"
- },
  "city-b2404320bldc": {
   "since": "2024-03-15",
   "stage": "Under Construction"
- },
- "city-b2404395bldc": {
-  "exact": false,
-  "since": "2026-03-11",
-  "stage": "Complete"
  },
  "city-b2404761bldc": {
   "since": "2024-03-22",
@@ -73,11 +63,6 @@
   "since": "2024-09-27",
   "stage": "Under Construction"
  },
- "city-b2419730bldc": {
-  "exact": false,
-  "since": "2025-07-21",
-  "stage": "Under Construction"
- },
  "city-b2422146bldc": {
   "since": "2024-12-13",
   "stage": "Approved"
@@ -106,34 +91,9 @@
   "since": "2025-02-21",
   "stage": "Under Construction"
  },
- "city-b2503883elec": {
-  "exact": false,
-  "since": "2025-03-11",
-  "stage": "Under Construction"
- },
- "city-b2504431bldr": {
-  "exact": false,
-  "since": "2026-04-08",
-  "stage": "Complete"
- },
- "city-b2504434elec": {
-  "exact": false,
-  "since": "2026-04-14",
-  "stage": "Complete"
- },
- "city-b2505564bldc": {
-  "exact": false,
-  "since": "2026-05-11",
-  "stage": "Complete"
- },
  "city-b2505565bldc": {
   "since": "2025-04-07",
   "stage": "Under Construction"
- },
- "city-b2506876bldr": {
-  "exact": false,
-  "since": "2026-02-05",
-  "stage": "Complete"
  },
  "city-b2506988bldc": {
   "since": "2025-05-01",
@@ -147,16 +107,6 @@
   "since": "2025-07-01",
   "stage": "Under Construction"
  },
- "city-b2510687bldr": {
-  "exact": false,
-  "since": "2026-04-03",
-  "stage": "Complete"
- },
- "city-b2511463bldr": {
-  "exact": false,
-  "since": "2026-01-14",
-  "stage": "Complete"
- },
  "city-b2511997bldc": {
   "since": "2025-07-29",
   "stage": "Under Construction"
@@ -164,16 +114,6 @@
  "city-b2512924bldc": {
   "since": "2025-08-01",
   "stage": "Under Construction"
- },
- "city-b2512951bldr": {
-  "exact": false,
-  "since": "2026-03-20",
-  "stage": "Complete"
- },
- "city-b2513640bldc": {
-  "exact": false,
-  "since": "2026-06-05",
-  "stage": "Complete"
  },
  "city-b2514195bldr": {
   "since": "2025-08-22",
@@ -203,22 +143,12 @@
   "since": "2025-09-26",
   "stage": "Approved"
  },
- "city-b2516203bldr": {
-  "exact": false,
-  "since": "2026-03-15",
-  "stage": "Complete"
- },
  "city-b2516743bldr": {
   "since": "2025-10-08",
   "stage": "Approved"
  },
  "city-b2517162bldr": {
   "since": "2025-10-13",
-  "stage": "Complete"
- },
- "city-b2520929bldr": {
-  "exact": false,
-  "since": "2026-01-28",
   "stage": "Complete"
  },
  "city-b25m0010pdev": {
@@ -323,16 +253,6 @@
   "since": "2026-01-21",
   "stage": "Applied"
  },
- "city-b2601049bldr": {
-  "exact": false,
-  "since": "2026-01-23",
-  "stage": "Complete"
- },
- "city-b2602194elec": {
-  "exact": false,
-  "since": "2026-02-13",
-  "stage": "Complete"
- },
  "city-b2602644bldc": {
   "since": "2026-02-24",
   "stage": "Approved"
@@ -349,19 +269,9 @@
   "since": "2026-05-29",
   "stage": "Under Construction"
  },
- "city-b2602996elec": {
-  "exact": false,
-  "since": "2026-03-02",
-  "stage": "Complete"
- },
  "city-b2603688bldc": {
   "since": "2026-03-16",
   "stage": "Applied"
- },
- "city-b2603863bldr": {
-  "exact": false,
-  "since": "2026-07-27",
-  "stage": "Complete"
  },
  "city-b2604346bldr": {
   "since": "2026-03-27",
@@ -381,11 +291,6 @@
   "since": "2026-05-19",
   "stage": "Under Construction"
  },
- "city-b2605532elec": {
-  "exact": false,
-  "since": "2026-04-17",
-  "stage": "Under Construction"
- },
  "city-b2605678bldr": {
   "since": "2026-04-20",
   "stage": "Under Construction"
@@ -393,21 +298,6 @@
  "city-b2606433bldr": {
   "exact": true,
   "since": "2026-11-28",
-  "stage": "Under Construction"
- },
- "city-b2607148bldr": {
-  "exact": false,
-  "since": "2026-05-14",
-  "stage": "Approved"
- },
- "city-b2607209bldr": {
-  "exact": false,
-  "since": "2026-05-15",
-  "stage": "Under Construction"
- },
- "city-b2608030elec": {
-  "exact": false,
-  "since": "2026-06-01",
   "stage": "Under Construction"
  },
  "city-b2609293bldr": {
@@ -418,29 +308,9 @@
   "since": "2026-06-23",
   "stage": "Under Construction"
  },
- "city-b2610064elec": {
-  "exact": false,
-  "since": "2026-07-02",
-  "stage": "Under Construction"
- },
  "city-b2610907bldc": {
   "since": "2026-07-27",
   "stage": "Approved"
- },
- "city-b2610913elec": {
-  "exact": false,
-  "since": "2026-07-16",
-  "stage": "Under Construction"
- },
- "city-b2612084elec": {
-  "exact": false,
-  "since": "2026-08-05",
-  "stage": "Under Construction"
- },
- "city-b2612374elec": {
-  "exact": false,
-  "since": "2026-08-10",
-  "stage": "Under Construction"
  },
  "city-b2614022bldc": {
   "since": "2026-09-08",
@@ -539,11 +409,6 @@
  "city-b26m0112pdev": {
   "since": "2026-11-05",
   "stage": "Pre-Application"
- },
- "hand-st-agnes-family-haven": {
-  "exact": false,
-  "since": "2026-05-31",
-  "stage": "Complete"
  },
  "mfte-1728-e-hartson-ave": {
   "exact": false,
