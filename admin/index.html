@@ -58,7 +58,8 @@
 
   <h2>Housing permits not on the map</h2>
   <p class="muted">From the city's weekly and monthly permit reports: two or more homes, and not part of any project on the
-    map. <strong>Add to the map</strong> opens the Add form filled in from the permit. <strong>Skip</strong> keeps one off this
+    map. Also here: housing the build couldn't place on the map (add it and drop the pin), and new buildings or
+    pre-development meetings whose names don't say if they're housing (the city's page says). <strong>Add to the map</strong> opens the Add form filled in from the permit. <strong>Skip</strong> keeps one off this
     list for good (for example, when the build already counts it as part of another project).</p>
   <ul class="admin__cands" id="cands"><li>Loading…</li></ul>
 
@@ -186,8 +187,9 @@
     const cands = await (await fetch("/data/candidates.json", { cache: "no-store" })).json();
     candsEl.innerHTML = cands.length ? cands.map((c) => `<li><span><b>${esc(c.name || c.address || c.key)}</b>
         <small>${esc([c.address, c.units ? `${c.units} homes` : "", c.status, (c.permits || []).join(", ")].filter(Boolean).join(" · "))}</small>
-        <small>${esc(c.source)}${c.date ? ` · ${esc(c.date)}` : ""}</small></span>
-      <span class="admin__btns"><button type="button" class="btn btn--ink" data-add="${esc(c.key)}"${email ? "" : " disabled"}>Add to the map</button>
+        <small>${esc(c.source)}${c.date ? ` · ${esc(c.date)}` : ""}${c.url && c.kind !== "fix" ? ` · <a href="${esc(c.url)}" target="_blank" rel="noopener">${c.kind === "check" ? "The city's page" : "Source"}</a>` : ""}</small></span>
+      <span class="admin__btns">${c.kind === "fix" ? `<a class="btn btn--ink" href="${esc(c.url)}" target="_blank" rel="noopener">Edit the file</a>`
+        : `<button type="button" class="btn btn--ink" data-add="${esc(c.key)}"${email ? "" : " disabled"}>Add to the map</button>`}
         <button type="button" class="btn" data-skip="${esc(c.key)}" data-name="${esc(c.name || c.key)}"${email ? "" : " disabled"}>Skip</button></span></li>`).join("")
       : "<li>None. Every housing permit in the reports is on the map.</li>";
   } catch { candsEl.innerHTML = "<li>None yet. The list appears after the next build.</li>"; }

@@ -24,9 +24,10 @@ import urllib.parse
 import urllib.request
 
 import net
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 
 import city_records as cr
+import review_queue
 import branding
 import display_tidy
 import edits
@@ -210,7 +211,42 @@ def interior_point(rings):
     return y, x
 
 
+CITY_PARCELS = ("https://services.spokanegis.org/arcgis/rest/services"
+                "/BDS/Accela_WM_Dynamic/MapServer/44/query")
+
+
+def lookup_city_parcel(pin):
+    """The city's own copy of the parcel map: the stand-in when the county's
+    service is down or doesn't have a new lot yet (issue 109). (lat, lng, "") or None."""
+    query = urllib.parse.urlencode({"where": "parcel='%s'" % pin.replace("'", "''"), "outFields": "parcel",
+                                    "returnGeometry": "true", "outSR": "4326", "f": "json"})
+    request = urllib.request.Request(CITY_PARCELS + "?" + query,
+                                     headers={"User-Agent": "spokane-in-progress (projects.spokanerising.com)"})
+    with net.urlopen(request, timeout=30) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+    rings = ((payload.get("features") or [{}])[0].get("geometry") or {}).get("rings") or []
+    if payload.get("error") or not rings:
+        return None
+    lat, lng = interior_point(rings)
+    return lat, lng, ""
+
+
 def lookup_parcel(pin):
+    """A parcel's location: the county's parcel map, then the city's."""
+    try:
+        found = lookup_county_parcel(pin)
+    except Exception as error:
+        try:
+            found = lookup_city_parcel(pin)
+        except Exception:
+            raise error
+        if found:
+            return found
+        raise error
+    return found or lookup_city_parcel(pin)
+
+
+def lookup_county_parcel(pin):
     """Ask the county for a parcel boundary. Returns (lat, lng, address)."""
     query = urllib.parse.urlencode(
         {
@@ -432,6 +468,25 @@ def city_report_url(report_file):
 # over; a row with the permit and published = FALSE hides it.
 # ---------------------------------------------------------------------------
 
+COMPLETE_SINCE = "2026-01-01"
+COMPLETE_MULTI = re.compile(r"apart|multi|plex|\bunits\b|lofts|condo|duplexes|townhomes|townhouses", re.I)
+NEW_HOUSING_TYPES = {"Commercial Building New", "Residential Building Permit"}
+# New buildings and pre-development meetings from the last CHECK_DAYS whose
+# names don't say whether they're housing go to the admin page to check (issue 109),
+# unless the name is plainly something else.
+CHECK_DAYS = 180
+NOT_HOMES = re.compile(
+    r"coffee|restaurant|retail|\bstore\b|grocery|car ?wash|\bti\b|tenant|clinic|medical|hospital|surgery"
+    r"|facility|elementary|middle school|high school|church|\btank\b|tunnel|bypass|airport|warehouse|bank\b|\batm\b"
+    r"|fitness|\bgym\b|hotel|motel|studio|brewery|winery|pizza|drive[- ]?thru|drive[- ]?through|addition|remodel"
+    r"|renovation|restroom|playground|\bpark\b|vehicle|\bbus\b|shelter|station|cannabis|dispensary|\bgas\b"
+    r"|industrial|manufactur|\bplant\b|\blab\b|daycare|child ?care|kitchen|\bcafe\b|bakery|salon|dental|veterin"
+    r"|hangar|substation|cell tower|reservoir|bridge|\bshop\b|showroom|dealership|auto\b|tire|\bbar\b|tavern"
+    r"|\bpub\b|stadium|arena|soffit|validation|demo(lition)?\b|stand\b|trailer|kiosk|museum|library|clubhouse"
+    r"|tower|\btemp\b|pole building|tractor|conversion|pump",
+    re.I,
+)
+
 PROCESS_TYPES = re.compile(
     r"SEPA|Boundary Line|Plat|Private Development|Grading|Design Review|Land Use|Variance"
     r"|Conditional Use|Rezone|Project Review|Unit Lot",
@@ -559,8 +614,25 @@ def records_for(permits, parcels, records, by_parcel):
     return list(own.values()), siblings
 
 
+# Records on a project's parcels that aren't about the building: street
+# closures, sidewalk cafes, signs, short-term rentals and the like.
+NOISE_TYPES = re.compile(
+    r"Right-of-Way|Street Obstruction|Pod/Dumpster|Sidewalk Cafe|Sign Permit|Short Term Rental|Liquor"
+    r"|Marijuana|Stormwater|Approach|Blasting",
+    re.I,
+)
+
+
 def shown_permits(own, siblings, listed):
-    shown = cr.permit_list(own + [s for s in siblings if s["kind"] == "other" and PROCESS_TYPES.search(s["type"])])
+    """A project's own permits, plus the trade, remodel, utility and land-use
+    permits on its parcels filed since a year before it began (issue 109)."""
+    dates = sorted(r["opened"] for r in own if r.get("opened"))
+    start = ""
+    if dates:
+        start = (date.fromisoformat(dates[0]) - timedelta(days=365)).isoformat()
+    extra = [s for s in siblings if not NOISE_TYPES.search(s["type"])
+             and (PROCESS_TYPES.search(s["type"]) or (s.get("opened") or "") >= start)]
+    shown = cr.permit_list(own + extra)
     have = {p["id"] for p in shown}
     for permit in listed:
         if permit not in have:
@@ -591,6 +663,26 @@ def since_for(history, pid, stage, fallback):
     return since
 
 
+GITHUB_EDIT = "https://github.com/spokanerising/spokane-in-progress/edit/main/data/projects/{}"
+
+
+def unplaced_file(row, label):
+    """A hand-curated project the build couldn't place: listed on /admin/ with
+    a link to its file, where lat and lng can be filled in (issue 109)."""
+    name = row.get("_file") or ""
+    review_queue.add("file-" + (row.get("id") or name), row.get("name") or label, kind="fix",
+                     reason="your project file: no map location. Add lat and lng (or a parcel number) to the file",
+                     address=row.get("address", ""), units=to_int(row.get("units")), status=row.get("status", ""),
+                     url=GITHUB_EDIT.format(os.path.basename(name)) if name else "")
+
+
+def metres(lat1, lng1, lat2, lng2):
+    """Rough distance in metres; fine at city scale."""
+    dy = (lat1 - lat2) * 111_320
+    dx = (lng1 - lng2) * 111_320 * 0.674          # cos(47.66°)
+    return (dx * dx + dy * dy) ** 0.5
+
+
 def city_projects(records, by_parcel, weekly, claimed_ids, claimed_parcels,
                   history, previously_shown, geocache, monthly=None, monthly_used=None, previous=None):
     """Every active housing project in the city's records that no sheet row
@@ -600,8 +692,29 @@ def city_projects(records, by_parcel, weekly, claimed_ids, claimed_parcels,
     since_predev = (datetime.now(timezone.utc).date().replace(day=1).toordinal()
                     - cr.PREDEV_MONTHS * 30)
 
+    stems = {c for c in claimed_ids if len(c) == 8}
+    claimed_ids = set(claimed_ids) | {r["id"] for r in records.values() if r["id"][:8] in stems}
+    # Where the city's map has real building permits for housing: a project
+    # known only from electrical permits that sits at one of these addresses,
+    # or within 60 m of one, is that project's later lots, not a new one.
+    real_sites = [r for r in records.values() if r["kind"] == "building" and r["housing"] and not cr.is_proxy(r)
+                  and cr.stage_of(r["status"]) is not None]
+    real_addresses = {address_key(cr.clean_address(r["address"]) or "") for r in real_sites} - {""}
+    real_points = [(r["lat"], r["lng"]) for r in real_sites if r["lat"] and r["lng"]]
     candidates = []
+    recent = (datetime.now(timezone.utc).date() - timedelta(days=CHECK_DAYS)).isoformat()
     for r in records.values():
+        if (not r["housing"] and r["kind"] in ("predev", "building") and not cr.is_proxy(r)
+                and r["type"] in ("Pre-Development Conference", "Commercial Building New")
+                and (r["opened"] or "") >= recent and cr.stage_of(r["status"]) not in (None, "Complete")
+                and not cr.NOT_HOUSING.search(r["notes"]) and not NOT_HOMES.search(r["notes"])
+                and r["id"] not in claimed_ids and r["parcel"] not in claimed_parcels):
+            review_queue.add(
+                r["id"], cr.nice_case(cr.name_stem(r["notes"])) if r["notes"].isupper() else r["notes"],
+                kind="check", reason="city permit map: the name doesn't say if it's housing. Check the city's page",
+                address=cr.nice_case(cr.clean_address(r["address"])),
+                status="Pre-Application" if r["kind"] == "predev" else cr.stage_of(r["status"]),
+                permits=[r["id"]], parcel=r["parcel"], date=r["opened"], url=r["aca"])
         if not r["housing"] or r["id"] in claimed_ids or r["parcel"] in claimed_parcels:
             continue
         if r["kind"] == "predev" and not r.get("monthly") and (not r["opened"] or
@@ -631,6 +744,12 @@ def city_projects(records, by_parcel, weekly, claimed_ids, claimed_parcels,
         stage, units, unit_sources, cost, evidence = cr.assess(own, siblings, weekly)
         if stage is None:
             continue
+        if own and all(cr.is_proxy(r) or r["kind"] != "building" for r in own) and any(cr.is_proxy(r) for r in own):
+            near = any(address_key(cr.clean_address(r["address"]) or "") in real_addresses for r in own) or any(
+                r["lat"] and r["lng"] and any(metres(r["lat"], r["lng"], la, ln) < 60 for la, ln in real_points)
+                for r in own)
+            if near:
+                continue
         row = monthly_match(own, monthly) if monthly else None
         if row and monthly_used is not None:
             monthly_used.add(row["key"])
@@ -646,7 +765,18 @@ def city_projects(records, by_parcel, weekly, claimed_ids, claimed_parcels,
         first = sorted(own, key=lambda r: (r["opened"], r["id"]))[0]
         pid = "city-" + first["id"].lower()
         shown_before = pid in history or any(r["id"] in previously_shown for r in own)
-        if stage == "Complete" and not shown_before:
+        # Finished projects stay on the map if they were on it before, and
+        # new ones join it if they finished this year (issue 109). The public
+        # records carry no final date, so "finished this year" is read as: the
+        # last permit on its parcels was filed on or after Jan. 1.
+        # Read from the building's own records and the new-construction
+        # permits on its parcels (electrical for a new building, water
+        # meters), not later remodels.
+        latest = max([r["opened"] for r in own + siblings if r.get("opened") and
+                      (r in own or cr.ELEC_NEW.search(r["type"]) or cr.METER_TYPES.search(r["type"]))] or [""])
+        if stage == "Complete" and not shown_before and (
+                latest < COMPLETE_SINCE or not all(r["type"] in NEW_HOUSING_TYPES or cr.is_proxy(r) for r in buildings)
+                or NOT_HOMES.search(" ".join(r["notes"] for r in own)) or not (units or 0) >= 2 and not COMPLETE_MULTI.search(" ".join(r["notes"] for r in own))):
             continue
 
         lat = lng = None
@@ -673,6 +803,29 @@ def city_projects(records, by_parcel, weekly, claimed_ids, claimed_parcels,
             changed = changed or hit_changed
             if hit:
                 lat, lng = hit[0], hit[1]
+        if lat is None:
+            # Any other permit on its parcels the city's map has placed.
+            for r in sorted(siblings, key=lambda r: r["opened"], reverse=True):
+                if r["lat"] and r["lng"]:
+                    lat, lng = r["lat"], r["lng"]
+                    break
+        if lat is None:
+            # The city's address locator, with any address its permits carry.
+            for a in [r["address"] for r in own + siblings] + [weekly.get(r["id"], {}).get("address", "") for r in own]:
+                a = cr.clean_address(a)
+                if not a:
+                    continue
+                key = "address:" + re.sub(r"\s+", " ", a.upper())
+                hit = geocache.get(key)
+                if not hit:
+                    found = cr.geocode(a)
+                    if found:
+                        hit = {"lat": found[0], "lng": found[1], "address": found[2]}
+                        geocache[key] = hit
+                        changed = True
+                if hit:
+                    lat, lng = hit["lat"], hit["lng"]
+                    break
         if lat is None and last_known(previous, pid):
             # Every lookup failed (a slow or down service), but the project was
             # on the map last build: keep it where it was rather than drop it.
@@ -680,7 +833,13 @@ def city_projects(records, by_parcel, weekly, claimed_ids, claimed_parcels,
             warnings.append(f"City: {first['notes'] or first['id']} ({first['id']}): couldn't look up its "
                             "location today; kept its last known location.")
         if lat is None:
-            warnings.append(f"City: {first['notes'] or first['id']} ({first['id']}) has no map location. Skipped.")
+            warnings.append(f"City: {first['notes'] or first['id']} ({first['id']}) has no map location. "
+                            "It's in the admin page's list to place by hand.")
+            review_queue.add(first["id"], cr.nice_case(cr.name_stem(first["notes"])) or first["id"], kind="place",
+                             reason="city permit map: couldn't find where it is. Add it and drop the pin",
+                             address=cr.nice_case(cr.clean_address(first["address"])), units=units, status=stage,
+                             permits=[r["id"] for r in own], parcel=first.get("parcel", ""),
+                             date=first.get("opened", ""), url=first.get("aca", ""))
             continue
 
         addresses = []
@@ -698,6 +857,15 @@ def city_projects(records, by_parcel, weekly, claimed_ids, claimed_parcels,
                     break
         address = " & ".join(addresses[:2]) + (f" and {len(addresses) - 2} more" if len(addresses) > 2 else "")
         name = cr.name_for(own, units, addresses[0] if addresses else "")
+        if all(cr.is_proxy(r) for r in buildings) and buildings:
+            # Known only from electrical permits: a land-use or design record
+            # on the parcel often carries the project's real name.
+            for r in sorted(siblings, key=lambda r: r["opened"], reverse=True):
+                if re.search(r"Project Review|Design Review|Pre-Development", r["type"]) and cr.HOUSING_WORDS.search(r["notes"]):
+                    stem = cr.name_stem(r["notes"])
+                    if stem and len(stem) > 3:
+                        name = cr.nice_case(stem) if stem.isupper() else stem
+                        break
         if row and row.get("title") and len(row["title"]) > 3:
             name = row["title"]          # the city's own name for the project
 
@@ -712,7 +880,8 @@ def city_projects(records, by_parcel, weekly, claimed_ids, claimed_parcels,
         permits = shown_permits(own, siblings, [])
         dates = sorted(r["opened"] for r in own if r["opened"])
         issued = [us_to_iso(weekly[r["id"]].get("issue_date")) for r in own if r["id"] in weekly]
-        fallback = (max(issued) if stage == "Approved" and issued else dates[-1] if dates else "")
+        fallback = (max(issued) if stage == "Approved" and issued else latest if stage == "Complete" and latest
+                    else dates[-1] if dates else "")
         since = since_for(history, pid, stage, fallback)
         sources = []
         for r in own:
@@ -814,7 +983,13 @@ def monthly_only_projects(monthly, used, records, projects, history, geocache=No
             continue
         akey = address_key(row["address"])
         if not akey:
-            warnings.append(f"Monthly: {row['title']} ({row['units']} units) has no street address. Not mapped.")
+            warnings.append(f"Monthly: {row['title']} ({row['units']} units) has no street address. "
+                            "It's in the admin page's list to place by hand.")
+            review_queue.add(key, row["title"], kind="place",
+                             reason="monthly permit report: no street address. Add it and drop the pin",
+                             address=row["address"], units=int(row["units"]), permits=permits,
+                             status=next((st for rx, st in MONTHLY_STAGE if rx.search(row["table"])), "Applied"),
+                             date=row["as_of"])
             continue
         if akey in taken:
             continue
@@ -839,7 +1014,13 @@ def monthly_only_projects(monthly, used, records, projects, history, geocache=No
                 warnings.append(f"Monthly: couldn't look up {row['title']} at \"{row['address']}\" today; "
                                 "kept its last known location.")
             else:
-                warnings.append(f"Monthly: couldn't place {row['title']} at \"{row['address']}\". Not mapped.")
+                warnings.append(f"Monthly: couldn't place {row['title']} at \"{row['address']}\". "
+                                "It's in the admin page's list to place by hand.")
+                review_queue.add(key, row["title"], kind="place",
+                                 reason="monthly permit report: couldn't find the address. Add it and drop the pin",
+                                 address=row["address"], units=int(row["units"]), permits=permits,
+                                 status=next((st for rx, st in MONTHLY_STAGE if rx.search(row["table"])), "Applied"),
+                                 date=row["as_of"])
                 continue
         stage = next((st for rx, st in MONTHLY_STAGE if rx.search(row["table"])), "Applied")
         if stage == "Applied" and str(row.get("approved")).lower() == "true":
@@ -915,6 +1096,7 @@ def field(label, value, kind="text"):
 
 
 def main():
+    review_queue.reset()
     rows = load_rows()
     warnings = []
     projects = []
@@ -992,19 +1174,36 @@ def main():
         if lat is None:
             pin = row.get("parcel_id", "")
             permits = semicolon_list(row.get("permit_numbers"))
+            placed_by_address = False
             if not pin and not permits:
-                warnings.append(
-                    f"{label}: no lat/lng, and no parcel_id or permit number to look them up with. Skipped."
-                )
-                continue
-            if not pin:
+                found_at = cr.geocode(row["address"]) if address_key(row.get("address", "")) else None
+                if not found_at:
+                    warnings.append(
+                        f"{label}: no lat/lng, and no parcel_id or permit number to look them up with, and the "
+                        "city's address locator couldn't find its address. Skipped."
+                    )
+                    unplaced_file(row, label)
+                    continue
+                placed_by_address = True                 # skip the lookups below
+                geocache["address:" + row["address"].upper()] = {"lat": found_at[0], "lng": found_at[1],
+                                                                 "address": found_at[2]}
+                cache_dirty = True
+            if placed_by_address:
+                hit = geocache["address:" + row["address"].upper()]
+                lat, lng = hit["lat"], hit["lng"]
+            elif not pin:
                 hit, cache_hit = locate_by_permits(permits, geocache)
                 cache_dirty = cache_dirty or cache_hit
+                if not hit and address_key(row.get("address", "")):
+                    found_at = cr.geocode(row["address"])
+                    if found_at:
+                        hit = (found_at[0], found_at[1], found_at[2], "")
                 if not hit:
                     warnings.append(
                         f"{label}: no parcel_id, and the city's permit map doesn't have "
                         f"{', '.join(permits)}. Fill lat/lng in by hand. Skipped."
                     )
+                    unplaced_file(row, label)
                     continue
                 lat, lng = hit[0], hit[1]
             elif pin in geocache:
@@ -1014,12 +1213,30 @@ def main():
                 try:
                     found = lookup_parcel(pin)
                 except Exception as error:
-                    warnings.append(
-                        f'{label}: could not reach the county parcel service for '
-                        f'"{pin}" ({error}). Skipped this time; it will retry next build.'
-                    )
-                    continue
-                if not found:
+                    # The county is down: the city's permit map, another permit
+                    # on the parcel, or the address (not cached, so the county
+                    # is asked again next build).
+                    hit, _ = locate_by_permits(permits, {})
+                    if not hit:
+                        on_parcel = [r for r in by_parcel.get(pin, []) if r["lat"] and r["lng"]]
+                        if on_parcel:
+                            hit = (on_parcel[0]["lat"], on_parcel[0]["lng"], on_parcel[0]["address"], "")
+                    if not hit and address_key(row.get("address", "")):
+                        at = cr.geocode(row["address"])
+                        if at:
+                            hit = (at[0], at[1], at[2], "")
+                    if not hit:
+                        warnings.append(
+                            f'{label}: could not reach the county parcel service for '
+                            f'"{pin}" ({error}), and no other lookup found it. Skipped this time; '
+                            "it will retry next build."
+                        )
+                        continue
+                    lat, lng = hit[0], hit[1]
+                    found = "county down"
+                if found == "county down":
+                    pass                     # placed above; not cached, so the county is asked next build
+                elif not found:
                     # New lots and boundary adjustments can be missing from the
                     # county layer; the city's permit map still places the permit.
                     hit, cache_hit = locate_by_permits(permits, geocache)
@@ -1035,19 +1252,23 @@ def main():
                             f"city's permit map doesn't have its permit numbers either. "
                             f"Check the number, or fill lat/lng in by hand. Skipped."
                         )
+                        unplaced_file(row, label)
                         continue
                     found = (hit[0], hit[1], hit[2])
                     warnings.append(
                         f'{label}: parcel "{pin}" isn\'t in the county parcel layer (often a new or '
                         f"adjusted lot), so it was placed from permit {hit[3]} on the city's permit map."
                     )
-                lat, lng, matched = found
-                geocache[pin] = {"lat": lat, "lng": lng, "address": matched}
-                cache_dirty = True
-                warnings.append(
-                    f'{label}: located from parcel {pin} ({matched or "no address on file"}). '
-                    f"Worth a glance on the map the first time."
-                )
+                if found == "county down":
+                    matched = ""
+                else:
+                    lat, lng, matched = found
+                    geocache[pin] = {"lat": lat, "lng": lng, "address": matched}
+                    cache_dirty = True
+                    warnings.append(
+                        f'{label}: located from parcel {pin} ({matched or "no address on file"}). '
+                        f"Worth a glance on the map the first time."
+                    )
                 sheet_number = house_number(row.get("address"))
                 parcel_number = house_number(matched)
                 if sheet_number and parcel_number and sheet_number != parcel_number:
@@ -1517,6 +1738,14 @@ def write_candidates(projects, weekly, monthly, curated_permits, hidden, skipped
                                "Approved" if approved else "Applied"),
                 "description": "", "parcelId": "", "reportUrl": "",
             })
+    # Projects the build couldn't place, and new records whose names don't
+    # say if they're housing (review_queue.py, issue 109).
+    keys = {c["key"] for c in out}
+    for item in review_queue.ITEMS:
+        if item["key"] in keys or item["key"] in skipped or any(covered(p) for p in item["permits"]):
+            continue
+        keys.add(item["key"])
+        out.append(dict(item))
     out.sort(key=lambda c: c.get("date") or "", reverse=True)
     with open(CANDIDATES_PATH, "w", encoding="utf-8") as handle:
         json.dump(out, handle, indent=1, ensure_ascii=False)

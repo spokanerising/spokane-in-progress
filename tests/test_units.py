@@ -34,4 +34,27 @@ for notes, want in BUILDING:
 for notes, want in PREDEV:
     got = cr.units_from_notes({"notes": notes, "type": "Pre-Development Conference"})
     check(got == want, f"pre-dev {notes!r}: {got}, expected {want}")
+
+# Wider wording (issue 109): plex words with or without a hyphen, "six-unit", "with six apartments".
+WIDER = [
+    ("New 6-plex", 6), ("six-plex apartments", 6), ("six plex", 6), ("Six unit apartment", 6),
+    ("six-unit apartment", 6), ("building with six apartments", 6), ("New 3 story 6 plex", 6),
+    ("Garnet 4-Plex", 4), ("UDV 1st Ave 4 story 24-unit apartment", 24), ("four townhomes", 4),
+    ("NEW 156 UNIT APARTMENT BUILDING", 156), ("eight-plex", 8),
+]
+for notes, want in WIDER:
+    got = cr.units_from_notes({"notes": notes, "type": "Commercial Building New"})
+    check(got == want, f"wider {notes!r}: {got}, expected {want}")
+    check(cr.HOUSING_WORDS.search(notes), f"housing words miss {notes!r}")
+for notes in ["Medical office complex", "Cineplex remodel"]:
+    check(not cr.HOUSING_WORDS.search(notes), f"{notes!r} isn't housing")
+for notes in ["New 6-plex", "Six unit apartment", "six-plex", "Multi-family building"]:
+    check(cr.kind_of({"notes": notes, "type": "Residential Building Permit"}) == "building", f"residential {notes!r}")
+
+# Electrical permits for a new building stand in when the building permit is missing.
+E = "Electrical ePermit-New Bldgs & Addtns"
+check(cr.kind_of({"notes": "NEW 156 UNIT APARTMENT BUILDING", "type": E}) == "building", "elec stand-in")
+for notes in ["temp service for apartment building", "New ADU Duplex", "NEW PUMP HOUSE FOR THE APARTMENTS",
+              "600 amp EV servce for apartment building"]:
+    check(cr.kind_of({"notes": notes, "type": E}) == "trade", f"elec {notes!r} stays a trade permit")
 print(f"{ok} checks passed")

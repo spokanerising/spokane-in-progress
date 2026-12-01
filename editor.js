@@ -626,7 +626,7 @@
     return `<fieldset class="edfrom"><legend class="label">Start from a permit</legend>
       <div class="edfield" data-key="fromPermit"><label for="ed-fromPermit">Housing permits in the city's reports that aren't on the map (${side.candidates.length})</label>
         <select id="ed-fromPermit" name="fromPermit"><option value="">Start from scratch</option>
-          ${side.candidates.map((c) => `<option value="${esc(c.key)}">${esc(candidateLabel(c))}</option>`).join("")}</select>
+          ${side.candidates.filter((c) => c.kind !== "fix").map((c) => `<option value="${esc(c.key)}">${esc(candidateLabel(c))}</option>`).join("")}</select>
         <p class="edfield__note" data-from-note></p></div></fieldset>`;
   }
 
@@ -636,7 +636,7 @@
     set("parcelId", c.parcelId); set("permits", (c.permits || []).join("; "));
     set("status", c.status || "Pre-Application"); set("statusUpdated", c.date);
     set("units", c.units); set("estCost", c.estCost);
-    set("sourceUrls", c.reportUrl || "");
+    set("sourceUrls", c.reportUrl || c.url || "");
   }
 
   function openAdd(startKey = "") {
