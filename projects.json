@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-01T08:12:01.967289+00:00",
+  "builtAt": "2026-12-01T08:12:48.203926+00:00",
   "sourceDates": {
     "monthlyTables": "2026-08-01",
     "zoning": "2026-11-27",
@@ -17778,6 +17778,116 @@
       "people": []
     },
     {
+      "id": "hand-the-james-apartments-cou-addition",
+      "name": "The James Apartments COU/Addition",
+      "address": "1503 S RUSTLE ST",
+      "neighborhood": "West Hills",
+      "parcelId": "",
+      "lat": 47.642216765512,
+      "lng": -117.472603329471,
+      "status": "Applied",
+      "statusUpdated": "2026-03-01",
+      "stageSource": "sheet",
+      "lastVerified": "2026-12-01",
+      "projectType": "Apartments",
+      "units": 140,
+      "unitsSource": "sheet",
+      "stories": null,
+      "description": "",
+      "permitNumbers": [
+        "B2510088BLDC"
+      ],
+      "permits": [
+        {
+          "id": "B2510088BLDC",
+          "type": "",
+          "status": "",
+          "opened": "",
+          "url": ""
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "Project documents (PDF)",
+      "sourceUrls": [],
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Applied",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Apartments"
+        },
+        {
+          "label": "Housing units",
+          "value": "140",
+          "kind": "text"
+        }
+      ],
+      "buildingType": "Apartments",
+      "buildingTypeInferred": true,
+      "middleHousing": false,
+      "neighborhoodCouncil": "West Hills",
+      "councilDistrict": 2,
+      "parcels": [],
+      "zone": "CB-55",
+      "zoneBase": "CB",
+      "zoneGroup": "Commercial & mixed use",
+      "zoneName": "Community Business",
+      "transitMiles": 1.06,
+      "transitStop": "Government Way @ G St.",
+      "transitRoutes": [
+        "20"
+      ],
+      "walk": {
+        "grocery": 0,
+        "school": 0,
+        "park": 2,
+        "library": 0,
+        "food": 0,
+        "nearestGrocery": {
+          "name": "Rosauers",
+          "miles": 1.7
+        }
+      },
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": false,
+      "qct": false,
+      "tract": "53063003800",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.586,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 1306.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.4099,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": 0.099,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "interface",
+      "milestones": [],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
       "id": "city-b26m0022pdev",
       "name": "Fourplex",
       "address": "1320 W 12th Ave",
@@ -26728,20 +26838,20 @@
         "B2505287PLMB",
         "B2505518ELEC",
         "B2505580ELEC",
-        "B2505601PLMB",
         "B2505609ELEC",
+        "B2505601PLMB",
         "B2506136ELEC",
         "B2506311PLMB",
         "B2506948ELEC",
         "B2506949ELEC",
         "B2506923PLMB",
         "B2507854MECH",
+        "B2508035PLMB",
+        "B2508056MECH",
         "B2508054MECH",
         "B2508009MECH",
         "B2508055MECH",
         "B2508053MECH",
-        "B2508035PLMB",
-        "B2508056MECH",
         "B2510197PLMB",
         "B2510199PLMB",
         "B2510200PLMB",
@@ -27358,18 +27468,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=02190&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2505601PLMB",
-          "type": "Plumbing Permit",
-          "status": "Final",
-          "opened": "2025-04-08",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00346&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2505609ELEC",
           "type": "Electrical ePermit-New Bldgs & Addtns",
           "status": "Final",
           "opened": "2025-04-08",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=02198&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2505601PLMB",
+          "type": "Plumbing Permit",
+          "status": "Final",
+          "opened": "2025-04-08",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00346&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2506136ELEC",
@@ -27414,6 +27524,20 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01905&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
+          "id": "B2508035PLMB",
+          "type": "Plumbing Permit",
+          "status": "Final",
+          "opened": "2025-05-19",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00502&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2508056MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-05-19",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01958&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
           "id": "B2508054MECH",
           "type": "Mechanical Permit",
           "status": "Final",
@@ -27440,20 +27564,6 @@
           "status": "Final",
           "opened": "2025-05-19",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01955&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2508035PLMB",
-          "type": "Plumbing Permit",
-          "status": "Final",
-          "opened": "2025-05-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00502&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2508056MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-05-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01958&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2510197PLMB",

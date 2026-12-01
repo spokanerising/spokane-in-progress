@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-01T08:12:02.067672+00:00",
+ "builtAt": "2026-12-01T08:12:48.283857+00:00",
  "projects": {
   "B2607616BLDC": [
    "MHIG Sinto Multi-Family: stage moved from Approved to Under Construction by the city's permit records (water meter permit filed since the building permit). Nothing to do unless that's wrong."
@@ -30,6 +30,8 @@
   "Casa Mia: no parcel_id, and the city's permit map doesn't have B24M0152PDEV. Fill lat/lng in by hand. Skipped.",
   "Chestnut St Apartments: no parcel_id, and the city's permit map doesn't have B25M0002PDEV. Fill lat/lng in by hand. Skipped.",
   "Red Band Apartments: no parcel_id, and the city's permit map doesn't have B22M0118PDEV. Fill lat/lng in by hand. Skipped.",
+  "River Ridge Apartments: no parcel_id, and the city's permit map doesn't have B23M0096PDEV. Fill lat/lng in by hand. Skipped.",
+  "Spokane Falls Multi-Family Mixed Use: no parcel_id, and the city's permit map doesn't have B22M0084PDEV. Fill lat/lng in by hand. Skipped.",
   "Stirling Heights Townhomes (27 bldgs): no parcel_id, and the city's permit map doesn't have B26M0031PDEV. Fill lat/lng in by hand. Skipped.",
   "Monthly: Kendall Yards Mixed Use-Active Adult (200 units) has no street address. It's in the admin page's list to place by hand.",
   "Monthly: Canyon Bluff Apartments (168 units) has no street address. It's in the admin page's list to place by hand.",

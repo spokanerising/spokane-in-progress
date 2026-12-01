@@ -1154,54 +1154,6 @@
   "reportUrl": ""
  },
  {
-  "key": "B22M0084PDEV",
-  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
-  "permits": [
-   "B22M0084PDEV"
-  ],
-  "name": "Spokane Falls Multi-Family Mixed Use",
-  "address": "",
-  "units": 167,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2510088BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2510088BLDC"
-  ],
-  "name": "The James Apartments COU/Addition",
-  "address": "1503 S RUSTLE ST",
-  "units": 140,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B23M0096PDEV",
-  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
-  "permits": [
-   "B23M0096PDEV"
-  ],
-  "name": "River Ridge Apartments",
-  "address": "",
-  "units": 112,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
   "key": "B23M0059PDEV",
   "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
   "permits": [
@@ -3382,6 +3334,38 @@
   "parcelId": "",
   "reportUrl": "",
   "url": "https://github.com/spokanerising/spokane-in-progress/edit/main/data/projects/hand-red-band-apartments.json"
+ },
+ {
+  "key": "FILE-HAND-RIVER-RIDGE-APARTMENTS",
+  "kind": "fix",
+  "source": "your project file: no map location. Add lat and lng (or a parcel number) to the file",
+  "permits": [],
+  "name": "River Ridge Apartments",
+  "address": "",
+  "units": 112,
+  "estCost": null,
+  "date": "",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": "",
+  "url": "https://github.com/spokanerising/spokane-in-progress/edit/main/data/projects/hand-river-ridge-apartments.json"
+ },
+ {
+  "key": "FILE-HAND-SPOKANE-FALLS-MULTI-FAMILY-MIXED-USE",
+  "kind": "fix",
+  "source": "your project file: no map location. Add lat and lng (or a parcel number) to the file",
+  "permits": [],
+  "name": "Spokane Falls Multi-Family Mixed Use",
+  "address": "",
+  "units": 167,
+  "estCost": null,
+  "date": "",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": "",
+  "url": "https://github.com/spokanerising/spokane-in-progress/edit/main/data/projects/hand-spokane-falls-multi-family-mixed-use.json"
  },
  {
   "key": "FILE-HAND-STIRLING-HEIGHTS-TOWNHOMES-27-BLDGS",
