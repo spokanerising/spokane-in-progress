@@ -59,7 +59,7 @@ UA = "Mozilla/5.0 (compatible; SpokaneInProgress/1.0; +https://projects.spokaner
 SITE = "projects.spokanerising.com"
 DAILY_OPENS = 40          # article pages opened per run for new stories
 ARCHIVE_OPENS = 60        # and for the archive pass
-ARCHIVE_MAPS = 8          # archive sitemaps read per run
+ARCHIVE_MAPS = 6          # archive sitemaps read per outlet per run
 ARCHIVE_YEARS = 2
 RETRIES = 3               # a page that fails is tried again on later days
 CANDIDATE_DAYS = 60       # unreviewed suggestions expire
@@ -519,6 +519,22 @@ def daily(web, sources, index, known, log):
 FIRST = re.compile(r"\b(apartments?|housing|townho\w+|condo\w*|duplex\w*|triplex\w*|fourplex\w*|multi-?family|mixed use)\b", re.I)
 
 
+# Archive sitemaps carry no headlines, only addresses, so only plainly
+# housing-worded addresses are opened ("units" alone finds missile units).
+ARCHIVE_WORTHY = re.compile(r"\bthe dirt\b|\b(apartments?|housing|townho\w+|condo\w*|duplex\w*|triplex\w*|"
+                            r"fourplex\w*|multi-?family|mixed use|lofts|infill|rezon\w*|subdivision|developer)\b", re.I)
+SKIP_MAPS = re.compile(r"(image|video|tag|author|page|categor|section|subject|topic|gnews|news-sitemap)", re.I)
+
+
+def map_too_old(url, since):
+    """Sitemaps named by year or month (?p=2019-04, ?year=2019, -2019.xml) before the window."""
+    m = re.search(r"(?<!\d)(19|20)(\d{2})(?:-(\d{2}))?(?!\d)", urllib.parse.unquote(url.rsplit("/", 1)[-1]))
+    if not m:
+        return False
+    stamp = f"{m.group(1)}{m.group(2)}-{m.group(3) or '12'}"
+    return stamp < since[:7]
+
+
 def priority(s):
     """Archive stories most likely to be about a project first: "The Dirt", then housing words."""
     words = slug_words(s["url"])
@@ -528,11 +544,12 @@ def priority(s):
 def archive_pass(web, sources, index, state, known, log):
     """A little of each outlet's archive each night, until it's done."""
     since = (TODAY - timedelta(days=365 * ARCHIVE_YEARS)).isoformat()
-    maps_read, opens = 0, 0
+    opens = 0
     for o in sources["outlets"]:
         if not o.get("archive"):
             continue
         st = state.setdefault(o["name"], {"todo": list(o["archive"]), "done": [], "queue": []})
+        maps_read = 0
         while st["todo"] and maps_read < ARCHIVE_MAPS:
             url = st["todo"].pop(0)
             maps_read += 1
@@ -548,12 +565,12 @@ def archive_pass(web, sources, index, state, known, log):
             subs = sub_sitemaps(text)
             if subs:
                 for sub, mod in subs:
-                    if sub not in st["done"] and (not mod or mod >= since) and \
-                            not re.search(r"(image|video|tag|author|page|categor|section)s?[-_.]", sub, re.I):
+                    if sub not in st["done"] and sub not in st["todo"] and (not mod or mod >= since) \
+                            and not SKIP_MAPS.search(sub.rsplit("/", 1)[-1]) and not map_too_old(sub, since):
                         st["todo"].append(sub)
             else:
                 for s in parse_list("sitemap", text) or []:
-                    if s["url"] and (not s["date"] or s["date"] >= since) and look_housing(s) \
+                    if s["url"] and (not s["date"] or s["date"] >= since) and ARCHIVE_WORTHY.search(slug_words(s["url"])) \
                             and canon(s["url"]) not in index and not is_letter(s["url"]):
                         st["queue"].append({k: s[k] for k in ("url", "date")})
                 st["queue"].sort(key=priority)

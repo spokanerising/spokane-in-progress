@@ -113,6 +113,15 @@ ld = '<script type="application/ld+json">{"@type":"NewsArticle","articleBody":"P
 text = news.article_text(ld)
 check("2607 S. Ray" in text and "Hartson" not in text, "the story's structured-data body is preferred")
 
+# --- archive sitemaps by date
+since = (date.today() - timedelta(days=730)).isoformat()
+check(news.map_too_old("https://www.spokesman.com/sitemap-stories.xml?p=2019-04", since), "a 2019 month is too old")
+check(not news.map_too_old(f"https://www.spokesman.com/sitemap-stories.xml?p={TODAY[:7]}", since), "this month isn't")
+check(news.map_too_old("https://www.inlander.com/tncms/sitemap/editorial.xml?year=1994", since), "a 1994 year is too old")
+check(not news.map_too_old("https://www.spokanejournal.com/ext/resources/sitemaps/sitemap_articles_2.xml.gz", since), "an undated map is read")
+check(news.SKIP_MAPS.search("sitemap-subjects.xml?p=14") and not news.SKIP_MAPS.search("sitemap-stories.xml?p=2026-01"), "subject maps skipped")
+check(not news.ARCHIVE_WORTHY.search(news.slug_words("/stories/2026/aug/04/north-korean-missile-unit-deploys/")), "missile units aren't housing")
+
 # --- lists
 SITEMAP = f"""<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
 <url><loc>https://www.spokesman.com/stories/2026/nov/29/the-dirt-riverfront-apartments/</loc><news:news><news:publication_date>{TODAY}T08:00:00-08:00</news:publication_date><news:title>The Dirt: Riverfront apartments planned near Gonzaga</news:title></news:news></url>
