@@ -1,0 +1,22 @@
+{
+  "project": "city-b2404005bldc",
+  "permits": [
+    "B2404005BLDC",
+    "B2618874MECH",
+    "B2618875MECH",
+    "B2618879MECH",
+    "B2618884MECH"
+  ],
+  "at": "2026-12-01T07:46:53Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "name": "Peyton Building Conversion",
+    "description": "Conversion of the Peyton Building from offices to multifamily. Will include a total of 96 units. First-floor retail will remain."
+  },
+  "was": {
+    "name": "Scope of work: Adaptive re-use of floors 2-7 from offices (B) to R-2 multi-family use. Total of 96 units in x1 commercial building. _x000D_\n_x000D_\nSeparate electrical, mechanical, and plumbing permits required _x000D_\nAPPROVED PLANS TO BE KEPT ON SITE AT ALL TIMES PRINTED ON A MIN. OF 24\" X 36\" PAPER.",
+    "description": null
+  },
+  "unset": [],
+  "note": ""
+}
