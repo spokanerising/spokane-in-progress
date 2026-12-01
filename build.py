@@ -875,6 +875,8 @@ def city_projects(records, by_parcel, weekly, claimed_ids, claimed_parcels,
             if text and text not in descriptions:
                 descriptions.append(text)
         description = " / ".join(descriptions)
+        if not description and row and row.get("description"):
+            description = row["description"]          # the monthly report's words
         stories = [int(n) for n in re.findall(r"(\d+)[- ]stor(?:y|ies)", description, re.I)]
 
         permits = shown_permits(own, siblings, [])
@@ -983,9 +985,9 @@ def monthly_only_projects(monthly, used, records, projects, history, geocache=No
             continue
         akey = address_key(row["address"])
         if not akey:
-            warnings.append(f"Monthly: {row['title']} ({row['units']} units) has no street address. "
+            warnings.append(f"Monthly: {row['title'] or key} ({row['units']} units) has no street address. "
                             "It's in the admin page's list to place by hand.")
-            review_queue.add(key, row["title"], kind="place",
+            review_queue.add(key, row["title"] or row["address"] or key, kind="place",
                              reason="monthly permit report: no street address. Add it and drop the pin",
                              address=row["address"], units=int(row["units"]), permits=permits,
                              status=next((st for rx, st in MONTHLY_STAGE if rx.search(row["table"])), "Applied"),
@@ -1016,7 +1018,7 @@ def monthly_only_projects(monthly, used, records, projects, history, geocache=No
             else:
                 warnings.append(f"Monthly: couldn't place {row['title']} at \"{row['address']}\". "
                                 "It's in the admin page's list to place by hand.")
-                review_queue.add(key, row["title"], kind="place",
+                review_queue.add(key, row["title"] or row["address"] or key, kind="place",
                                  reason="monthly permit report: couldn't find the address. Add it and drop the pin",
                                  address=row["address"], units=int(row["units"]), permits=permits,
                                  status=next((st for rx, st in MONTHLY_STAGE if rx.search(row["table"])), "Applied"),
@@ -1034,14 +1036,15 @@ def monthly_only_projects(monthly, used, records, projects, history, geocache=No
             field("Source", f"City of Spokane monthly permit report, as of {row['as_of']}"),
         ] if f]
         out.append({
-            "id": pid, "name": row["title"], "address": cr.nice_case(matched.split(",")[0]),
+            "id": pid, "name": row["title"] or cr.nice_case(matched.split(",")[0]),
+            "address": cr.nice_case(matched.split(",")[0]),
             "neighborhood": "", "parcelId": "", "lat": lat, "lng": lng,
             "status": stage, "statusUpdated": since,
             "stageSource": f"city monthly permit report ({row['table']}, as of {row['as_of']})",
             "lastVerified": row["as_of"],
             "projectType": "Housing" if units >= 10 else "Middle housing",
             "units": units, "unitsSource": f"city monthly permit report (as of {row['as_of']})",
-            "stories": None, "description": "",
+            "stories": None, "description": row.get("description", ""),
             "permitNumbers": [p for p in permits if len(p) > 8] or permits[:1],
             "permits": [{"id": p, "type": "", "status": "", "opened": "", "url": ""}
                         for p in ([p for p in permits if len(p) > 8] or permits[:1])],
