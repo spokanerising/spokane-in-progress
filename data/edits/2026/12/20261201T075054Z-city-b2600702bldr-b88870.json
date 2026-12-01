@@ -1,0 +1,21 @@
+{
+  "project": "city-b2600702bldr",
+  "permits": [
+    "B2600702BLDR",
+    "P2604712WMTR",
+    "P2604713SEBL",
+    "B2613355ELEC",
+    "B2614559PLMB",
+    "B2618708MECH"
+  ],
+  "at": "2026-12-01T07:50:54Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "name": "6127 N Howard Duplex"
+  },
+  "was": {
+    "name": "New 5 Bedroom Duplex - One Duplex with covered entry area, and air conditioning."
+  },
+  "unset": [],
+  "note": ""
+}
