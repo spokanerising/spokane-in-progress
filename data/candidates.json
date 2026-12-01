@@ -3368,22 +3368,6 @@
   "reportUrl": ""
  },
  {
-  "key": "B21M0114PDEV",
-  "source": "monthly permit report (Significant PDEV & MFTEs, as of 2022-11-15)",
-  "permits": [
-   "B21M0114PDEV"
-  ],
-  "name": "Hifumi-en Housing",
-  "address": "926 E 8th",
-  "units": 60,
-  "estCost": 13350000,
-  "date": "2022-11-15",
-  "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
   "key": "FILE-HAND-CANYON-BLUFF-APARTMENTS",
   "kind": "fix",
   "source": "your project file: no map location. Add lat and lng (or a parcel number) to the file",
