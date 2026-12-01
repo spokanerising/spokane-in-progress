@@ -1,0 +1,21 @@
+{
+  "project": "city-b2606433bldr",
+  "permits": [
+    "B2606433BLDR",
+    "P2605679WTAP",
+    "P2605680SEFC",
+    "P2605698WMTR"
+  ],
+  "at": "2026-12-01T07:45:55Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "name": "2020 E Francis Ave",
+    "description": "New duplex with six bedrooms."
+  },
+  "was": {
+    "name": "New 6 Bedroom New Duplex - Apartment building 2 units with, and air conditioning.",
+    "description": null
+  },
+  "unset": [],
+  "note": ""
+}
