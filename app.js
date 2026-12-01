@@ -3122,7 +3122,7 @@ const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyV
 const LAYER_TOKENS = ["layer-seq-1", "layer-seq-2", "layer-seq-3", "layer-seq-4", "layer-seq-5", "layer-loss", "layer-nodata",
   "zone-res", "zone-cc", "zone-com", "zone-dt", "zone-ind", "holc-a", "holc-b", "holc-c", "holc-d",
   "line-historic", "line-mfte", "line-oz", "line-qct", "line-centers", "line-transit",
-  "fire-1", "fire-2", "fire-3", "fire-4", "fire-5", "line-wui", "line-hood", "line-district"];
+  "fire-1", "fire-2", "fire-3", "fire-4", "fire-5", "line-wui", "line-hood", "line-district", "line-hpt"];
 const readLayerColors = (light = false) => {
   const css = getComputedStyle(light && window.Theme ? lightProbe() : document.documentElement);
   return Object.fromEntries(LAYER_TOKENS.map((n) => [n, css.getPropertyValue(`--${n}`).trim()]));
@@ -3178,6 +3178,7 @@ const LINES = [
   { key: "centers", file: "centers", label: "Centers and corridors", group: "Rules and incentives" },
   { key: "transit", file: "transit", label: "Frequent transit, ¼ mile", group: "Getting around", tag: "transitMiles",
     count: (p) => Number.isFinite(p.transitMiles) && p.transitMiles <= 0.25 },
+  { key: "hpt", file: "hpt", label: "High-performance transit lines", group: "Getting around" },
   { key: "wui", file: "wui", label: "Wildland-urban interface", group: "Risk", tag: "wui", count: (p) => !!p.wui },
 ];
 // The panel's sections, in order (issue 106): by the question a reader is asking.
@@ -3186,6 +3187,7 @@ const LAYER_SECTIONS = ["Places", "Rules and incentives", "Getting around", "Who
 const LOCAL_LAYERS = { neighborhoods: "hood", "council-districts": "district" };
 const LINE_STYLE = {
   hoods: { color: "line-hood", width: 1.1, dash: null, fill: 0 },
+  hpt: { color: "line-hpt", width: 4, dash: null, fill: 0, plannedDash: [1.6, 1.2] },
   districts: { color: "line-district", width: 3, dash: null, fill: 0, opacity: 0.45 },
   historic: { color: "line-historic", width: 2.2, dash: null, fill: 0.1 },
   mfte: { color: "line-mfte", width: 2, dash: null, fill: 0.05 },
@@ -3353,6 +3355,19 @@ function addLayerFile(file, data) {
         filter: ["==", ["get", "area"], "STIA"], paint: line }, lineBelow);
       map.addLayer({ id: `lyr-${file}-line2`, type: "line", source: `lyr-${file}`, layout: { ...hidden, "line-cap": "round" },
         filter: ["==", ["get", "area"], "AHEA"], paint: { ...line, "line-width": 1.4, "line-dasharray": [0.2, 2.2], "line-opacity": 0.8 } }, lineBelow);
+    } else if (def.key === "hpt") {
+      // Open lines solid, planned ones dashed; names along the line up close (issue 106).
+      const lay = { ...hidden, "line-cap": "butt", "line-join": "round" };
+      map.addLayer({ id: "lyr-hpt-line", type: "line", source: "lyr-hpt", layout: lay,
+        filter: ["==", ["get", "status"], "open"], paint: { ...line, "line-opacity": 0.9 } }, lineBelow);
+      map.addLayer({ id: "lyr-hpt-line2", type: "line", source: "lyr-hpt", layout: lay,
+        filter: ["==", ["get", "status"], "planned"], paint: { ...line, "line-dasharray": st.plannedDash, "line-opacity": 0.9 } }, lineBelow);
+      if (map.getStyle().glyphs && labelLayers.length) {
+        const font = map.getLayoutProperty(labelLayers[0].id, "text-font");
+        map.addLayer({ id: "lyr-hpt-name", type: "symbol", source: "lyr-hpt", minzoom: 12.5,
+          layout: { ...hidden, "symbol-placement": "line", "text-field": ["get", "name"], "text-size": 11.5, ...(font ? { "text-font": font } : {}) },
+          paint: { "text-color": color, "text-halo-color": BRAND.paper, "text-halo-width": 1.6 } }, lineBelow);
+      }
     } else if (def.key === "transit") {
       // The 1/4-mile area as a tint, the routes as lines.
       map.addLayer({ id: `lyr-${file}-line`, type: "line", source: `lyr-${file}`, layout: { ...hidden, "line-cap": "round", "line-join": "round" },
@@ -3392,7 +3407,8 @@ const fileLayerIds = (m, file) => (m.getStyle().layers || []).map((l) => l.id)
   .filter((id) => id.startsWith(`lyr-${file}-`));
 const hoverLayerIds = () => [
   ...(activeShade() ? [`lyr-${activeShade().file}-fill`] : []),
-  ...activeLines().flatMap((l) => (l.key === "transit" ? [`lyr-transit-fill`, `lyr-transit-line`] : [`lyr-${l.file}-fill`])),
+  ...activeLines().flatMap((l) => (l.key === "transit" ? [`lyr-transit-fill`, `lyr-transit-line`]
+    : l.key === "hpt" ? ["lyr-hpt-line", "lyr-hpt-line2"] : [`lyr-${l.file}-fill`])),
 ].filter((id) => map && map.getLayer(id));
 
 function setShadeOpacity(m, satellite) {
@@ -3593,7 +3609,7 @@ function layerCredits() {
     zoning: () => "City of Spokane", "historic-districts": () => "City of Spokane", mfte: () => "City of Spokane",
     centers: () => "City of Spokane", holc: () => "Mapping Inequality, University of Richmond (CC BY-NC)",
     oz2: () => "U.S. Treasury", qct: () => `HUD${layerMeta.qct && layerMeta.qct.year ? ` (${layerMeta.qct.year})` : ""}`,
-    transit: () => "Spokane Transit", neighborhoods: () => "City of Spokane", "council-districts": () => "City of Spokane",
+    transit: () => "Spokane Transit", hpt: () => "Spokane Transit", neighborhoods: () => "City of Spokane", "council-districts": () => "City of Spokane",
     "wildfire-hazard": () => `Washington DNR ${fireDraft() ? "draft " : ""}hazard map`, wui: () => "Washington DNR WUI map (2019)",
   };
   return [...new Set(files.map((f) => credit[f]()))];
@@ -3616,8 +3632,12 @@ function shadeLegend() {
   }
   return { kind: "cats", title: "1938 HOLC grades", items: HOLC_GRADES.map(([g, word, c]) => [`${g} “${word}”`, LAYER_COLOR[c]]) };
 }
-const lineLegend = () => activeLines().map((l) => ({ label: l.label, color: LAYER_COLOR[LINE_STYLE[l.key].color], dash: LINE_STYLE[l.key].dash,
-  fill: l.key === "transit" }));
+const lineLegend = () => activeLines().flatMap((l) => {
+  const st = LINE_STYLE[l.key];
+  const color = LAYER_COLOR[st.color];
+  if (l.key === "hpt") return [{ label: "Rapid transit, open", color, dash: null }, { label: "Rapid transit, planned", color, dash: st.plannedDash }];
+  return [{ label: l.label, color, dash: st.dash, fill: l.key === "transit" }];
+});
 
 function layerKeyHtml() {
   const sh = shadeLegend();
@@ -3665,6 +3685,7 @@ function areaLines(features) {
     else if (src === "centers") out.push(`<b>${escapeHtml(p.name)}</b>${p.kind ? ` · ${escapeHtml(p.kind)}` : ""}`);
     else if (src === "transit") out.push(p.part === "route" ? `Frequent bus: <b>Route ${escapeHtml(p.route)}</b>` : "Within ¼ mile of a frequent bus stop");
     else if (src === "wildfire-hazard") out.push(`Wildfire hazard: <b>${escapeHtml(FIRE_LEVELS[p.rank] || "")}</b>${fireDraft() ? " (draft)" : ""}`);
+    else if (src === "hpt") out.push(`<b>${escapeHtml(p.name)}</b> · ${p.status === "planned" ? "planned" : "open"}${p.note ? `<br>${escapeHtml(p.note)}` : ""}`);
     else if (src === "neighborhoods") out.push(`<b>${escapeHtml(p.name)}</b> neighborhood`);
     else if (src === "council-districts") out.push(`City Council <b>${escapeHtml(p.name)}</b>`);
     else if (src === "wui") out.push(`<b>${escapeHtml(cap(WUI_WORDS[p.kind] || WUI_WORDS.wui))}</b>`);

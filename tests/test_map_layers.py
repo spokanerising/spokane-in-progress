@@ -48,11 +48,11 @@ with sync_playwright() as pw:
     pg.wait_for_selector('#layers-panel input[name="shade"]')
     check(panel.is_visible(), "panel opens")
     check(panel.locator('input[name="shade"]').count() == 11, f"No shading + 10 shaded layers ({panel.locator('input[name=shade]').count()})")
-    check(panel.locator("input[data-line]").count() == 9, "nine outline layers")
+    check(panel.locator("input[data-line]").count() == 10, "ten outline layers")
     heads = [h.strip() for h in panel.locator(".layersect__head > span:first-child").all_text_contents()]
     check(heads == ["Places", "Rules and incentives", "Getting around", "Who lives here", "Risk", "History"], heads)
     check(panel.locator("details.layersect[open]").count() == 6, "every section open on a wide screen")
-    check(panel.locator("input[data-line-group]").count() == 2, "group boxes where a section has 2+ outlines")
+    check(panel.locator("input[data-line-group]").count() == 3, "group boxes where a section has 2+ outlines")
     check(panel.locator('input[name="shade"][value="density"], input[name="shade"][value="year-built"]').count() == 0, "trimmed Census measures gone")
     check(panel.locator(".picker__item").count() >= 20, "built from picker parts")
     check(panel.locator('input[name="shade"][value=""]').is_checked(), "'Nothing' ticked")
@@ -90,6 +90,29 @@ with sync_playwright() as pw:
     pg.screenshot(path=f"{SHOTS}/layers-places.png")
     panel.locator('input[data-line-group="Places"]').uncheck()
     pg.wait_for_function(f"({vis})('lyr-neighborhoods-line') === 'none' && state.lines.size === 0")
+
+    # High-performance transit lines (issue 106): open solid, planned dashed.
+    # Until layers.py writes hpt.geojson on GitHub, a stand-in file.
+    import json as _json
+    fake = {"type": "FeatureCollection", "features": [
+        {"type": "Feature", "properties": {"route": "1", "name": "City Line", "status": "open", "note": "Bus rapid transit"},
+         "geometry": {"type": "LineString", "coordinates": [[-117.45, 47.655], [-117.40, 47.66]]}},
+        {"type": "Feature", "properties": {"route": "25", "name": "Division Street BRT", "status": "planned", "note": "Planned"},
+         "geometry": {"type": "LineString", "coordinates": [[-117.411, 47.66], [-117.411, 47.72]]}}]}
+    pg.route("**/layers/hpt.geojson", lambda r: r.fulfill(status=200, content_type="application/json", body=_json.dumps(fake)))
+    pg.evaluate("layerMeta.hpt = { file: 'hpt.geojson' }; document.getElementById('layers').open = false")
+    pg.locator("#layers > summary").click(); pg.wait_for_selector('#layers-panel input[data-line="hpt"]:not([disabled])')
+    panel.locator('input[data-line="hpt"]').check()
+    pg.wait_for_function(f"({vis})('lyr-hpt-line') === 'visible' && ({vis})('lyr-hpt-line2') === 'visible'")
+    check(pg.evaluate("JSON.stringify(map.getFilter('lyr-hpt-line2'))") == '["==",["get","status"],"planned"]', "planned lines on their own layer")
+    check(pg.evaluate("map.getPaintProperty('lyr-hpt-line2', 'line-dasharray') !== undefined"), "planned lines dashed")
+    key = pg.locator("#mapkey").inner_text()
+    check("Rapid transit, open" in key and "Rapid transit, planned" in key and pg.locator("#mapkey .mapkey__line.is-dashed").count() >= 1, key[:200])
+    words = pg.evaluate("areaLines([{source:'lyr-hpt',properties:{name:'Division Street BRT',status:'planned',note:'Planned'}}]).join()")
+    check("Division Street BRT</b> · planned" in words, words)
+    pg.screenshot(path=f"{SHOTS}/layers-hpt.png")
+    panel.locator('input[data-line="hpt"]').uncheck()
+    pg.wait_for_function(f"({vis})('lyr-hpt-line') === 'none' && state.lines.size === 0")
 
     # One shaded layer: rent burden.
     panel.locator('input[name="shade"][value="rent-burden"]').check()
