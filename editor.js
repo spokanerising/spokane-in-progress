@@ -636,7 +636,7 @@
     set("parcelId", c.parcelId); set("permits", (c.permits || []).join("; "));
     set("status", c.status || "Pre-Application"); set("statusUpdated", c.date);
     set("units", c.units); set("estCost", c.estCost);
-    set("sourceUrls", c.reportUrl || "");
+    set("sourceUrls", c.reportUrl || c.url || "");
   }
 
   function openAdd(startKey = "") {

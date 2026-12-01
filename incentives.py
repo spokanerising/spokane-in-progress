@@ -35,6 +35,8 @@ import os
 import re
 from datetime import date, datetime
 
+import review_queue
+
 MFTE_PATHS = [os.path.join("data", "mfte-contracts.csv"), os.path.join("data", "mfte-from-agendas.csv")]
 AWARDS_PATH = os.path.join("data", "affordable-awards.csv")
 MFTE_COLUMNS = ["date", "address", "units", "exemption", "applicant", "project", "source_url"]
@@ -307,7 +309,11 @@ def apply(projects, records, geocache, geocode, since_for, history, today=None, 
             continue
         if place is None:
             warnings.append(f"MFTE: couldn't place the contract for {row['units']} homes at {row['address']}. "
-                            "Not mapped.")
+                            "It's in the admin page's list to place by hand.")
+            review_queue.add("mfte-" + slug(row["address"]), row.get("project") or f"{row['address']} Multifamily",
+                             kind="place", reason="city MFTE contract: couldn't find the address. Add it and drop the pin",
+                             address=row["address"], units=row["units"], status="Pre-Application",
+                             date=row.get("date", ""), url=row.get("source_url", ""))
             continue
         if has_permit(row, place):
             continue                     # a building permit is there: the city records cover it, or it's built
@@ -335,6 +341,13 @@ def apply(projects, records, geocache, geocode, since_for, history, today=None, 
             if not row["_keys"] or (row.get("date") or "") < cutoff or place is None:
                 warnings.append(f"Awards: {row.get('project') or row.get('address')} isn't on the map"
                                 + (" and has no address to place it." if not row["_keys"] else "."))
+                if (row.get("date") or "") >= cutoff and (not row["_keys"] or place is None):
+                    review_queue.add("award-" + slug(row.get("project") or row.get("address") or ""),
+                                     row.get("project") or row.get("address") or "", kind="place",
+                                     reason="affordable-housing award: no address to place it. Add it and drop the pin",
+                                     address=row.get("address") or "", units=to_int(row.get("units")),
+                                     status="Pre-Application", date=row.get("date", ""),
+                                     url=row.get("source_url", ""))
                 continue
             if has_permit(row, place):
                 continue

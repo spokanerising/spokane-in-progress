@@ -50,9 +50,12 @@ PREDEV_MONTHS = 18
 # What a record is
 # ---------------------------------------------------------------------------
 
+# A number before "plex", so "complex" and "Cineplex" don't count.
+PLEXWORD = (r"(?:\b\d{1,2}|\bdu|\btri|\bquad|\btwo|\bthree|\bfour|\bfive|\bsix|\bseven|\beight|\bnine|\bten"
+            r"|\beleven|\btwelve)[- ]?plex(?:es)?\b")
 HOUSING_WORDS = re.compile(
-    r"apart|multi[- ]?family|\bmf\b|town ?h|row ?house|\bplex|duplex|triplex|fourplex|four[- ]plex"
-    r"|\d[- ]?plex|sixplex|eightplex|quadplex|\bunits?\b|\blofts?\b|\bflats\b|cottage|housing"
+    r"apart|multi[- ]?family|multifamily|\bmf\b|town ?h|row ?house|" + PLEXWORD + r"|stacked flat"
+    r"|\bunits?\b|\blofts?\b|\bflats\b|cottage|housing"
     r"|senior living|residences|dwelling|condo|haven|gardens|unit[- ]lot"
     r"|\b(?:two|three|four|five|six|seven|eight|[2-9]|\d{2,})[- ](?:new[- ])?homes?\b|assisted living|retirement communit",
     re.I,
@@ -61,16 +64,26 @@ NOT_HOUSING = re.compile(
     r"garage|carport|storage|restroom|shed\b|deck|clubhouse|club house|commons|leasing|office"
     r"|\bshop\b|dugout|canopy|\bsign\b|pool|gazebo|hangar|warehouse|refrigerat|fuel|playground"
     r"|retaining wall|podium permit|parking|legacy co|tenant improvement|\bti\b|school|church"
-    r"|community (bldg|building|center)|maintenance|trash|enclosure|fence",
+    r"|community (bldg|building|center)|maintenance|trash|enclosure|fence|pump ?house|coffee",
     re.I,
 )
 RESIDENTIAL_NEW = re.compile(
-    r"new duplex|new townhouse|townhome|apartment building|house attached|zero lot"
-    r"|attached adu|triplex|fourplex|four[- ]plex",
+    r"new duplex|new townhouse|townhome|town home|apartment|house attached|zero lot|multi[- ]?family"
+    r"|attached adu|" + PLEXWORD + r"|\d+[- ]units?\b|(?:two|three|four|five|six|seven|eight)[- ]units?\b"
+    r"|row ?house|cottage housing|stacked (?:duplex|flat)",
     re.I,
 )
 RESIDENTIAL_NOT = re.compile(r"addition|alteration|deck|garage|carport|accessory|awning|ramp|conversion of attached", re.I)
 REUSE = re.compile(r"\b\d+\s+(new\s+)?(residential\s+|dwelling\s+)?units\b|apartment conversion|convert\w*\s.*(apartment|residential|units)|adaptive reuse", re.I)
+
+ELEC_NEW = re.compile(r"^electrical e?permit-new", re.I)
+ELEC_HOMES = re.compile(
+    r"apart|multi[- ]?family|" + PLEXWORD + r"|\b\d+[- ]units?\b|townhomes|townhouses"
+    r"|town homes|row ?houses|cottages|condos",
+    re.I,
+)
+ELEC_NOT = re.compile(r"\badu\b|pump|pool|garage|shed|\bev\b|charger|\btemp|feeder|sub ?panel|circuit|club ?house"
+                      r"|community|leasing|carport|sign\b|parking|lighting|retrofit", re.I)
 
 TRADE_TYPES = re.compile(r"electrical|plumbing|mechanical|limited energy", re.I)
 # A water meter permit is filed during construction (a median of about six
@@ -97,9 +110,18 @@ def kind_of(record):
         return "building"
     if t == "Pre-Development Conference":
         return "predev"
+    if ELEC_NEW.search(t) and ELEC_HOMES.search(notes) and not ELEC_NOT.search(notes):
+        return "building"            # record["proxy"] is set by fetch/annotate: see is_proxy()
     if TRADE_TYPES.search(t):
         return "trade"
     return "other"
+
+
+def is_proxy(record):
+    """An electrical permit for a new building, standing in for a building
+    permit the city's permit map doesn't have (Frequency Apartments' 156 homes
+    show up only this way, Nov. 2026)."""
+    return bool(ELEC_NEW.search(record.get("type", ""))) and record.get("kind") == "building"
 
 
 LEGALIZE = re.compile(r"legacy co|legaliz|retro", re.I)
@@ -122,10 +144,20 @@ def is_housing(record, weekly_units=None):
 
 
 NUMBER_WORDS = {"a pair of": 2, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
-                "eight": 8, "nine": 9, "ten": 10, "twelve": 12}
-PLEX_SIZES = (("eightplex", 8), ("sixplex", 6), ("fiveplex", 5), ("fourplex", 4), ("four-plex", 4),
-              ("four plex", 4), ("quadplex", 4), ("triplex", 3), ("duplex", 2))
-PLEX = r"(?:\d{1,2}[- ]?plex|" + "|".join(w.replace(" ", "[- ]") for w, _ in PLEX_SIZES) + r")(?:es)?"
+                "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12}
+# "sixplex", "six-plex", "six plex", "6-plex", "6plex", "quadplex", "triplex"...
+PLEX_SIZES = tuple((w + sep + "plex", n) for w, n in
+                   [("twelve", 12), ("eleven", 11), ("ten", 10), ("nine", 9), ("eight", 8), ("seven", 7),
+                    ("six", 6), ("five", 5), ("four", 4), ("quad", 4), ("three", 3)]
+                   for sep in ("", "-", " ")) + (("triplex", 3), ("duplex", 2))
+PLEX = r"(?:\d{1,2}[- ]?plex|" + "|".join(re.escape(w) for w, _ in PLEX_SIZES) + r")(?:es)?"
+# "six-unit apartment", "6 unit", "24-units", "twelve dwelling units"
+UNIT_COUNT = re.compile(r"\b(?P<count>\d{1,4}|" + "|".join(w for w in NUMBER_WORDS if " " not in w)
+                        + r")[- ](?:new[- ])?(?:dwelling[- ]|residential[- ]|apartment[- ]|housing[- ])?units?\b", re.I)
+# "building with six apartments", "8 apartments", "four townhomes", "3 dwellings"
+HOME_COUNT = re.compile(r"\b(?P<count>\d{1,3}|" + "|".join(w for w in NUMBER_WORDS if " " not in w)
+                        + r")\s+(?:new\s+|attached\s+)*(?:apartments|apartment homes|dwellings|townhomes|townhouses"
+                        r"|town homes|row ?houses|condos|condominiums|cottages)\b", re.I)
 COUNT = r"(?:\(\d{1,2}\)|\b\d{1,2}\b|\b(?:" + "|".join(NUMBER_WORDS) + r")\b)"
 # "two sixplexes", "(2) 6-plex buildings", "3 new duplexes"
 COUNTED_PLEX = re.compile(r"(?P<count>" + COUNT + r")\s+(?:new\s+|attached\s+)*(?P<plex>" + PLEX + r")", re.I)
@@ -145,7 +177,7 @@ def _plex_size(text):
     match = re.match(r"(\d{1,2})[- ]?plex", low)
     if match:
         return int(match.group(1))
-    for word, n in PLEX_SIZES:
+    for word, n in sorted(PLEX_SIZES, key=lambda wn: -len(wn[0])):
         if low.startswith(word):
             return n
     return None
@@ -164,9 +196,16 @@ def units_from_notes(record):
     notes = record["notes"]
     if NOT_HOUSING.search(notes):
         return None
-    match = re.search(r"(\d+)[- ]?unit", notes, re.I)
-    if match and int(match.group(1)) < 1000:
-        return int(match.group(1))
+    match = re.search(r"(\d+)[- ]?unit", notes, re.I) or UNIT_COUNT.search(notes)
+    if match:
+        n = _number(match.group(1))
+        if n and n < 1000:
+            return n
+    match = HOME_COUNT.search(notes)
+    if match and not NOT_A_COUNT.search(notes[:match.start()]):
+        n = _number(match.group("count"))
+        if n and n >= 2:
+            return n
 
     for found in COUNTED_PLEX.finditer(notes):
         if NOT_A_COUNT.search(notes[:found.start()]):
@@ -180,7 +219,7 @@ def units_from_notes(record):
     if match:
         size = int(match.group(1))
     else:
-        for word, n in PLEX_SIZES:
+        for word, n in sorted(PLEX_SIZES, key=lambda wn: -len(wn[0])):
             if word in notes.lower():
                 size = n
                 break
@@ -288,14 +327,25 @@ def fetch(sheet_permits, sheet_parcels, weekly_permits, monthly_ids=()):
         found += query(
             "PermitTypeAlias='Residential Building Permit' AND ("
             + " OR ".join(f"UPPER(DetailShortNotes) LIKE '%{w}%'" for w in
-                          ["DUPLEX", "TOWNHO", "APARTMENT BUILDING", "HOUSE ATTACHED",
-                           "ZERO LOT", "ATTACHED ADU", "TRIPLEX", "FOURPLEX", "TOWN HOME"])
+                          ["DUPLEX", "TOWNHO", "APARTMENT", "HOUSE ATTACHED", "ZERO LOT",
+                           "ATTACHED ADU", "PLEX", "TOWN HOME", "UNIT", "MULTI", "ROW HOUSE",
+                           "ROWHOUSE", "COTTAGE", "STACKED", "DWELLINGS"])
             + ")"
         )
         found += query(
             "PermitTypeAlias='Commercial Building Remodel' AND ("
             "UPPER(DetailShortNotes) LIKE '%UNITS%' OR UPPER(DetailShortNotes) LIKE '%APARTMENT%' "
-            "OR UPPER(DetailShortNotes) LIKE '%CONVER%')"
+            "OR UPPER(DetailShortNotes) LIKE '%CONVER%' OR UPPER(DetailShortNotes) LIKE '%DWELLING%' "
+            "OR UPPER(DetailShortNotes) LIKE '%RESIDENTIAL%' OR UPPER(DetailShortNotes) LIKE '%PLEX%')"
+        )
+        # Electrical permits for new buildings that name the homes: the
+        # building permit itself is sometimes missing from the map (#109).
+        found += query(
+            "PermitTypeAlias LIKE 'Electrical ePermit-New%' AND ("
+            + " OR ".join(f"UPPER(DetailShortNotes) LIKE '%{w}%'" for w in
+                          ["APART", "MULTI", "PLEX", "DUPLEX", "UNIT", "TOWNHOMES", "TOWNHOUSES",
+                           "TOWN HOMES", "ROW HOUSES", "ROWHOUSES", "COTTAGES", "CONDOS"])
+            + ")"
         )
         found += query(f"PermitTypeAlias='Pre-Development Conference' AND OpenDate > DATE '{since}'")
         # Permits the monthly report names, however old: full IDs (PDEVs)
@@ -404,7 +454,7 @@ def nice_case(text):
 def clean_address(text):
     """The street address, or "" when the field holds a note instead."""
     text = re.split(r"\s*(?:\*\*|new address|changing|address added|parcel created|as the result"
-                    r"|\blot \d|;|\()", text or "", flags=re.I)[0].strip(" .,")
+                    r"|as a result|\bper [a-z]?\d|\bz\d{2}-|\blot \d|;|\(|\r|\n)", text or "", flags=re.I)[0].strip(" .,")
     if not re.match(r"^\d+[A-Z]?\s+[A-Za-z]", text):
         return ""
     return nice_case(text)
@@ -415,12 +465,17 @@ GENERIC = re.compile(
 )
 
 
+PROXY_NOT_A_NAME = re.compile(r"^(new|wire|wiring|building|bldg|\d|temp)|\bunits?\b|service|electrical|\bwire\b"
+                              r"|panel|apartment building|multi[- ]?family (?:apartment|dwelling)|^(?:\d+[- ]?plex|duplex|triplex"
+                              r"|fourplex|townho\w+|town homes?)$", re.I)
+
+
 def name_stem(notes):
     text = re.sub(r"^\s*OT-FIRE-\d+\s*-?\s*", "", notes or "")
     text = re.sub(r"^\s*\*\*\s*to finish[^*]*\*\*\s*", "", text, flags=re.I)
     text = re.sub(r"\*\*.*$", "", text)
     text = re.sub(r"\s+(new\s+)?to (replace|finish)\b.*$", "", text, flags=re.I)
-    text = re.sub(r"\s*[-,]?\s*(Bldg\.?|Building|Phase)\s*[\w&]+.*$", "", text, flags=re.I)
+    text = re.sub(r"\s*[-,(]?\s*(Bldg\.?|Building|Phase)\s*[\w&]+.*$", "", text, flags=re.I)
     text = re.sub(r"\s*-\s*(Owner ?/?Builder|Contractor|New \d+ Unit.*)$", "", text, flags=re.I)
     return text.strip(" -")
 
@@ -459,7 +514,8 @@ def group_records(records):
     first_with = {}
     for i, r in enumerate(ordered):
         stem = name_stem(r["notes"]).lower()
-        specific = stem and not GENERIC.match(stem) and len(stem) > 3
+        specific = (stem and not GENERIC.match(stem) and len(stem) > 3
+                    and not (is_proxy(r) and PROXY_NOT_A_NAME.search(stem)))   # "wire new fourplex" isn't a name
         loose = "" if specific else (street_of(r["address"]) + "|" + builder_of(r["notes"])
                                      if builder_of(r["notes"]) else "")
         plat = r.get("plat") or ""       # inside a townhome or unit-lot plat (plats.py)
@@ -501,18 +557,35 @@ def assess(group_records_, siblings, weekly):
     weekly: permit -> row from data/permit-units.csv.
     """
     buildings = [r for r in group_records_ if r["kind"] == "building" and r["housing"]]
+    # Electrical permits stand in for building permits only when the map has
+    # no building permit for the project at all (#109).
+    proxies = [r for r in buildings if is_proxy(r)]
+    stand_ins = []                   # proxies demoted to trade evidence
+    if len(proxies) < len(buildings):
+        stand_ins = proxies
+        buildings = [r for r in buildings if not is_proxy(r)]
+        proxies = []
     predevs = [r for r in group_records_ if r["kind"] == "predev"]
     live = [r for r in buildings if stage_of(r["status"]) is not None]
 
     evidence = []
-    if live:
+    if proxies and live:
+        stages = [stage_of(r["status"]) for r in live]
+        if all(s == "Complete" for s in stages):
+            stage = "Complete"
+            evidence.append("every new-building electrical permit is finaled (the building permit isn't on the city's map)")
+        else:
+            stage = "Under Construction"
+            evidence.append("electrical permit for the new building issued (the building permit isn't on the city's map)")
+    elif live:
         stages = [stage_of(r["status"]) for r in live]
         if all(s == "Complete" for s in stages):
             stage = "Complete"
             evidence.append("every building permit is finaled")
         elif any(s in ("Complete", "Approved") for s in stages):
             first_open = min(r["opened"] for r in live)
-            trades = [t for t in siblings if t["kind"] == "trade" and t["opened"] >= first_open
+            trades = [t for t in list(siblings) + stand_ins if (t["kind"] == "trade" or is_proxy(t))
+                      and t["opened"] >= first_open
                       and (ISSUED.search(t["status"]) or FINAL.match(t["status"]))]
             meters = [t for t in siblings if METER_TYPES.search(t["type"]) and t["opened"] >= first_open
                       and not DEAD.search(t["status"])]
@@ -553,7 +626,7 @@ def assess(group_records_, siblings, weekly):
         else:
             n = units_from_notes(r)
             if n is not None:
-                unit_sources.add("permit description")
+                unit_sources.add("electrical permit description" if is_proxy(r) else "permit description")
         if n is None:
             units = None
             break
@@ -575,8 +648,7 @@ def assess(group_records_, siblings, weekly):
 
 def permit_list(records):
     order = {"building": 0, "predev": 1, "other": 2, "trade": 3}
-    shown = [r for r in records if r["kind"] != "trade"]
-    shown.sort(key=lambda r: (order[r["kind"]], r["opened"]))
+    shown = sorted(records, key=lambda r: (order.get("trade" if is_proxy(r) else r["kind"], 2), r["opened"]))
     return [
         {"id": r["id"], "type": r["type"], "status": r["status"], "opened": r["opened"], "url": r["aca"]}
         for r in shown
@@ -594,6 +666,8 @@ def name_for(records, units, address):
     for r in records:
         if r["kind"] in ("building", "predev") and r.get("housing", True):
             stem = name_stem(r["notes"])
+            if is_proxy(r) and PROXY_NOT_A_NAME.search(stem):
+                continue             # "NEW 156 UNIT APARTMENT BUILDING" is a description
             if stem and not GENERIC.match(stem) and len(stem) > 3:
                 return nice_case(stem)
     kinds = " ".join(r["notes"].lower() for r in records)

@@ -9,7 +9,7 @@
         { "id": "applied", "term": "Applied", "definition": "A building permit application is on file and the city is reviewing the plans." },
         { "id": "approved", "term": "Approved", "definition": "The city has approved or issued the building permit. Construction may not have started yet." },
         { "id": "under-construction", "term": "Under construction", "definition": "Work is probably under way: the building permit is issued and trade permits (electrical, plumbing, mechanical) have been issued since, or a water meter permit has been filed. The city's public records don't include inspections, so this is an estimate." },
-        { "id": "complete", "term": "Complete", "definition": "Every building permit in the project has been finaled." },
+        { "id": "complete", "term": "Complete", "definition": "Finished since Jan. 1, 2026: every building permit in the project has been finaled. Projects on the map at an earlier stage stay when they finish." },
         { "id": "stalled", "term": "Stalled", "definition": "Marked by hand when a project has clearly stopped." }
       ]
     },
