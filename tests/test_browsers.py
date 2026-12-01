@@ -71,7 +71,7 @@ with sync_playwright() as pw:
             pg.goto(f"{SITE}/stats.html")
             pg.wait_for_selector("#chart-quarter .chart__tools", timeout=30000)
             drawn = pg.evaluate("[...document.querySelectorAll('figure.chart:not([hidden])')].filter(e => e.children.length).length")
-            check(drawn >= 13, f"{where} Stats: {drawn} charts")
+            check(drawn >= 11, f"{where} Stats: {drawn} charts")  # 13 with the 2046 target (issue 110)
             check(pg.evaluate(WIDE) <= 1, f"{where} Stats: wider than the screen by {pg.evaluate(WIDE)}px")
 
             for path in ("/about.html", "/glossary.html", f"/p/{first['id']}/", f"/n/{hood_slug}/"):
