@@ -1,0 +1,20 @@
+[
+ {
+  "date": "2026-09-07",
+  "firstSeen": "2026-12-01",
+  "headline": "Bellingham waterfront affordable housing, community project nears construction",
+  "link": "https://www.spokesman.com/stories/2026/sep/07/bellingham-waterfront-affordable-housing-community/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2606909BLDC",
+   "B25M0097PDEV",
+   "Z26-304BLA",
+   "P2602810PDEV",
+   "B2612652SEPA"
+  ],
+  "project": "B2606909BLDC",
+  "tier": "possible",
+  "url": "https://spokesman.com/stories/2026/sep/07/bellingham-waterfront-affordable-housing-community",
+  "why": "name The Threshold, without its street"
+ }
+]

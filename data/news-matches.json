@@ -1,0 +1,190 @@
+[
+ {
+  "date": "2026-10-15",
+  "headline": "The Dirt: Project seeks to build 11 townhomes near Liberty Park",
+  "link": "https://www.spokesman.com/stories/2026/oct/15/the-dirt-project-seeks-to-build-11-townhomes-near-/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2606909BLDC",
+   "B25M0097PDEV",
+   "Z26-304BLA",
+   "P2602810PDEV",
+   "B2612652SEPA"
+  ],
+  "project": "B2606909BLDC",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/oct/15/the-dirt-project-seeks-to-build-11-townhomes-near-",
+  "why": "address 1727 e hartson"
+ },
+ {
+  "date": "2026-07-19",
+  "headline": "The Dirt: Townhomes planned for Cora Avenue",
+  "link": "https://www.spokesman.com/stories/2026/jul/19/the-dirt-townhomes-planned-for-cora-avenue/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2609573BLDC"
+  ],
+  "project": "B2609573BLDC",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/jul/19/the-dirt-townhomes-planned-for-cora-avenue",
+  "why": "address 1211 w cora"
+ },
+ {
+  "date": "2026-07-22",
+  "headline": "Large apartment building planned for construction in Kendall Yards",
+  "link": "https://www.spokesman.com/stories/2026/jul/22/large-apartment-building-planned-for-construction-/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2610856BLDC"
+  ],
+  "project": "B2610856BLDC",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/jul/22/large-apartment-building-planned-for-construction-",
+  "why": "address 1175 w summit"
+ },
+ {
+  "date": "2026-07-05",
+  "headline": "The Dirt: Nurse dormitory planned for downtown Spokane",
+  "link": "https://www.spokesman.com/stories/2026/jul/05/the-dirt-nurse-dormitory-planned-for-downtown-spok/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B26M0063PDEV"
+  ],
+  "project": "B26M0063PDEV",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/jul/05/the-dirt-nurse-dormitory-planned-for-downtown-spok",
+  "why": "address 1229 w broadway"
+ },
+ {
+  "date": "2026-10-04",
+  "headline": "The Dirt: Ohana Dance secure land for studio",
+  "link": "https://www.spokesman.com/stories/2026/oct/04/the-dirt-ohana-dance-secure-land-for-studio/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B26M0087PDEV"
+  ],
+  "project": "B26M0087PDEV",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/oct/04/the-dirt-ohana-dance-secure-land-for-studio",
+  "why": "address 3450 e montgomery"
+ },
+ {
+  "date": "2026-09-13",
+  "headline": "The Dirt: Assisted living facility planned for Newport Highway",
+  "link": "https://www.spokesman.com/stories/2026/sep/13/the-dirt-assisted-living-facility-planned-for-newp/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B26M0088PDEV"
+  ],
+  "project": "B26M0088PDEV",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/sep/13/the-dirt-assisted-living-facility-planned-for-newp",
+  "why": "address 9641 n nevada"
+ },
+ {
+  "date": "2026-09-20",
+  "headline": "The Dirt: Apartment units planned near Spokane River",
+  "link": "https://www.spokesman.com/stories/2026/sep/20/the-dirt-apartment-units-planned-near-spokane-rive/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2615271BLDC",
+   "B25M0093PDEV",
+   "B26M0096PDEV"
+  ],
+  "project": "city-b25m0093pdev",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/sep/20/the-dirt-apartment-units-planned-near-spokane-rive",
+  "why": "address 3005 e 14th"
+ },
+ {
+  "date": "2026-07-22",
+  "headline": "Large apartment building planned for construction in Kendall Yards",
+  "link": "https://www.spokesman.com/stories/2026/jul/22/large-apartment-building-planned-for-construction-/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B25M0111PDEV"
+  ],
+  "project": "city-b25m0111pdev",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/jul/22/large-apartment-building-planned-for-construction-",
+  "why": "address 2345 w centennial"
+ },
+ {
+  "date": "2026-09-27",
+  "headline": "The Dirt: Planet Fitness coming to South Hill; Matt Shea buys Division Street building for ministry",
+  "link": "https://www.spokesman.com/stories/2026/sep/27/the-dirt-planet-fitness-coming-to-south-hill-matt-/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2614510BLDC"
+  ],
+  "project": "city-b2614510bldc",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/sep/27/the-dirt-planet-fitness-coming-to-south-hill-matt-",
+  "why": "address 3009 n hamilton"
+ },
+ {
+  "date": "2026-10-15",
+  "headline": "The Dirt: Project seeks to build 11 townhomes near Liberty Park",
+  "link": "https://www.spokesman.com/stories/2026/oct/15/the-dirt-project-seeks-to-build-11-townhomes-near-/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2615342BLDC",
+   "B2615344BLDC",
+   "B2615345BLDC"
+  ],
+  "project": "city-b2615342bldc",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/oct/15/the-dirt-project-seeks-to-build-11-townhomes-near-",
+  "why": "address 580 s pittsburg"
+ },
+ {
+  "date": "2026-09-20",
+  "headline": "The Dirt: Apartment units planned near Spokane River",
+  "link": "https://www.spokesman.com/stories/2026/sep/20/the-dirt-apartment-units-planned-near-spokane-rive/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B26M0097PDEV"
+  ],
+  "project": "city-b26m0097pdev",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/sep/20/the-dirt-apartment-units-planned-near-spokane-rive",
+  "why": "address 2306 e south"
+ },
+ {
+  "date": "2026-10-15",
+  "headline": "The Dirt: Project seeks to build 11 townhomes near Liberty Park",
+  "link": "https://www.spokesman.com/stories/2026/oct/15/the-dirt-project-seeks-to-build-11-townhomes-near-/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B26M0099PDEV"
+  ],
+  "project": "city-b26m0099pdev",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/oct/15/the-dirt-project-seeks-to-build-11-townhomes-near-",
+  "why": "address 4111 e longfellow"
+ },
+ {
+  "date": "2026-11-29",
+  "headline": "The Dirt: Riverfront apartments planned near Gonzaga",
+  "link": "https://www.spokesman.com/stories/2026/nov/29/the-dirt-riverfront-apartments-planned/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B26M0112PDEV"
+  ],
+  "project": "city-b26m0112pdev",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/nov/29/the-dirt-riverfront-apartments-planned",
+  "why": "address 924 n perry"
+ },
+ {
+  "date": "2026-11-08",
+  "headline": "The Dirt: Millennium Northwest unveils another apartment building",
+  "link": "https://www.spokesman.com/stories/2026/nov/08/the-dirt-millennium-northwest-unveils-another-apar/",
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "project": "mfte-2002-n-monroe-st",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/nov/08/the-dirt-millennium-northwest-unveils-another-apar",
+  "why": "address 2002 n monroe"
+ }
+]
