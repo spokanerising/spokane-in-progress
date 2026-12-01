@@ -211,7 +211,42 @@ def interior_point(rings):
     return y, x
 
 
+CITY_PARCELS = ("https://services.spokanegis.org/arcgis/rest/services"
+                "/BDS/Accela_WM_Dynamic/MapServer/44/query")
+
+
+def lookup_city_parcel(pin):
+    """The city's own copy of the parcel map: the stand-in when the county's
+    service is down or doesn't have a new lot yet (#109). (lat, lng, "") or None."""
+    query = urllib.parse.urlencode({"where": "parcel='%s'" % pin.replace("'", "''"), "outFields": "parcel",
+                                    "returnGeometry": "true", "outSR": "4326", "f": "json"})
+    request = urllib.request.Request(CITY_PARCELS + "?" + query,
+                                     headers={"User-Agent": "spokane-in-progress (projects.spokanerising.com)"})
+    with net.urlopen(request, timeout=30) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+    rings = ((payload.get("features") or [{}])[0].get("geometry") or {}).get("rings") or []
+    if payload.get("error") or not rings:
+        return None
+    lat, lng = interior_point(rings)
+    return lat, lng, ""
+
+
 def lookup_parcel(pin):
+    """A parcel's location: the county's parcel map, then the city's."""
+    try:
+        found = lookup_county_parcel(pin)
+    except Exception as error:
+        try:
+            found = lookup_city_parcel(pin)
+        except Exception:
+            raise error
+        if found:
+            return found
+        raise error
+    return found or lookup_city_parcel(pin)
+
+
+def lookup_county_parcel(pin):
     """Ask the county for a parcel boundary. Returns (lat, lng, address)."""
     query = urllib.parse.urlencode(
         {
