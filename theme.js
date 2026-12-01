@@ -13,6 +13,18 @@
 //     Anything that reads colors in JavaScript (the map, charts) listens.
 //   - Theme.light(names): the light colors, for images drawn in the browser,
 //     which stay light whatever the page is showing.
+// iPhone and iPad: stop Safari zooming the page when a field (search, filters)
+// gets focus. Fields are already 16px on phones, but Safari still zooms if the
+// reader's text-size or page-zoom setting makes them render smaller. On iOS,
+// maximum-scale=1 only turns off that auto-zoom; pinch zoom keeps working.
+// Android would block pinch zoom too, so it's iOS only.
+(() => {
+  const ios = /iP(hone|ad|od)/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const vp = document.querySelector('meta[name="viewport"]');
+  if (ios && vp && !/maximum-scale/.test(vp.content)) vp.content += ", maximum-scale=1";
+})();
+
 (() => {
   const KEY = "theme";
   const CHOICES = [["auto", "Auto"], ["light", "Light"], ["dark", "Dark"]];
