@@ -1,0 +1,31 @@
+{
+  "project": "city-b25m0112pdev",
+  "permits": [
+    "B2604496BLDC",
+    "B2604498BLDC",
+    "B25M0112PDEV",
+    "P2607048SEFC",
+    "P2607049SEBL",
+    "P2607051SEBL",
+    "P2607052SEBL",
+    "P2607053SEBL",
+    "P2607054SEBL",
+    "P2607055SEBL",
+    "P2607057WTAP",
+    "P2607058WMTR",
+    "B2618497PLMB",
+    "B2618498PLMB"
+  ],
+  "at": "2026-12-01T07:50:31Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "name": "6030 N Ruby St",
+    "description": "New two-story, three-unit townhouse building."
+  },
+  "was": {
+    "name": "New 2 story 3 Unit townhouse building._x000D_\n_x000D_ All trade permits to be pulled separately",
+    "description": null
+  },
+  "unset": [],
+  "note": ""
+}
