@@ -250,10 +250,18 @@ check(Buffer.from(github[0].body.content, "base64").toString() === "%PDF-1.7\nfa
 check(/Weekly permit report 2026-11-30/.test(github[0].body.message), "commit message names the report");
 r = await report("kind=monthly&month=2026-11", reportPdf);
 check(r.status === 200 && r.body.path === "permit-reports/monthly/monthly-permit-report-2026-11.pdf", "monthly report saved");
+r = await report("kind=gazette&date=2026-09-30", reportPdf);
+check(r.status === 200 && r.body.path === "permit-reports/agendas/official-gazette-2026-09-30.pdf", "Gazette saved for agendas.py");
+check(/Official Gazette 2026-09-30/.test(github[github.length - 1].body.message), "commit message names the Gazette");
 github = [];
 check((await report("kind=weekly&date=2026-02-30", reportPdf)).status === 400, "impossible date refused");
 check((await report("kind=weekly", reportPdf)).status === 400, "weekly needs a date");
 check((await report("kind=monthly&month=2026-13", reportPdf)).status === 400, "bad month refused");
+check((await report("kind=gazette", reportPdf)).status === 400, "Gazette needs a date");
+check((await report("kind=gazette&date=2026-09-30", new Uint8Array(12 * 1024 * 1024).fill(37))).status !== 413,
+      "a 12 MB Gazette is fine (limit 25 MB)");
+check((await report("kind=gazette&date=2026-09-30", new Uint8Array(25 * 1024 * 1024 + 1).fill(37))).status === 413,
+      "over 25 MB refused");
 check((await report("kind=other&date=2026-11-30", reportPdf)).status === 400, "unknown kind refused");
 check((await report("kind=weekly&date=../../x", reportPdf)).status === 400, "path tricks refused");
 check((await report("kind=weekly&date=2026-11-30", new TextEncoder().encode("hello"))).status === 415, "non-PDF refused");
