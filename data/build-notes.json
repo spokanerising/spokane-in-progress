@@ -1,23 +1,11 @@
 {
- "builtAt": "2026-12-01T07:40:32.431591+00:00",
+ "builtAt": "2026-12-01T07:41:42.402815+00:00",
  "projects": {
   "B2607616BLDC": [
    "MHIG Sinto Multi-Family: stage moved from Approved to Under Construction by the city's permit records (water meter permit filed since the building permit). Nothing to do unless that's wrong."
   ],
   "B2606311BLDC": [
    "37 E Everett Triplex: stage moved from Applied to Under Construction by the city's permit records (1 trade permit(s) issued since the building permit). Nothing to do unless that's wrong."
-  ],
-  "B26M0123PDEV": [
-   "Beacon Hill 55+ Mixed Use Site: located from parcel 35022.2001 (no address on file). Worth a glance on the map the first time."
-  ],
-  "B26M0119PDEV": [
-   "UDV 1st Ave: located from parcel 35212.0315 (no address on file). Worth a glance on the map the first time."
-  ],
-  "B26M0117PDEV": [
-   "Riverside Village: located from parcel 26273.4201 (no address on file). Worth a glance on the map the first time."
-  ],
-  "B26M0111PDEV": [
-   "Rud Mixed Use Building: located from parcel 35073.4607 (no address on file). Worth a glance on the map the first time."
   ],
   "monthly-b2503736": [
    "Kodiak Lacey Townhomes: no parcel_id, and the city's permit map doesn't have B2503736, B2503737, B2503738, B2503739, B2503740, B2503741, B2503742, B2503743, B2503744. Fill lat/lng in by hand. Skipped."
@@ -38,7 +26,9 @@
   "Awards: Cornerstone Courtyard isn't on the map and has no address to place it.",
   "Awards: Chalice Place isn't on the map and has no address to place it.",
   "Edit 2026/11/20261128T193133Z-city-b25m0055pdev-8acb74.json for \"city-b25m0055pdev\": no project has that id or any of its permit numbers. Not applied.",
+  "Edit 2026/11/20261128T194714Z-city-b2600511bldc-949bc2.json for \"city-b2600511bldc\": no project has that id or any of its permit numbers. Not applied.",
   "Lot sizes: the county parcel service didn't answer (HTTP Error 403: Forbidden); homes per acre is missing for new projects until the next build.",
-  "Parcel facts: the county's property service didn't answer (HTTP Error 403: Forbidden); kept the saved readings."
+  "Parcel facts: the county's property service didn't answer (HTTP Error 403: Forbidden); kept the saved readings.",
+  "No longer on the map: Great Northern Flats Apartments (\"city-b2600511bldc\", Approved on the last build). Nothing to do if that's expected."
  ]
 }

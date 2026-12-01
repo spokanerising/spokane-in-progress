@@ -52,6 +52,22 @@
   "reportUrl": ""
  },
  {
+  "key": "B2519251BLDC",
+  "source": "weekly permit report",
+  "permits": [
+   "B2519251BLDC"
+  ],
+  "name": "Triplex Move Retro CO inspection",
+  "address": "1903 E Wellesley",
+  "units": 3,
+  "estCost": 0,
+  "date": "2026-01-08",
+  "status": "Approved",
+  "description": "Safety Inspection to issue CO for triplex at 1903-1905-1907 E Wellesley consisting of two SFR houses moved to site and combined as a duplex and a separate basement conversion to triplex permitted in 1981-1982.",
+  "parcelId": "36333.1112",
+  "reportUrl": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-01-11.pdf"
+ },
+ {
   "key": "AWARD-CHALICE-PLACE",
   "kind": "place",
   "source": "affordable-housing award: no address to place it. Add it and drop the pin",

@@ -6,74 +6,10 @@
    "file": "daily-activity-report-2026-11-23.pdf",
    "to": "2026-11-22"
   },
-  "count": 14,
+  "count": 18,
   "expected": "2026-11-29",
   "overdue": true,
   "missing": [
-   {
-    "week": "2026-01-04",
-    "label": "Week ending Jan. 4",
-    "links": [
-     {
-      "date": "2026-01-04",
-      "label": "Sun., Jan. 4",
-      "url": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-01-04.pdf"
-     },
-     {
-      "date": "2026-01-05",
-      "label": "Mon., Jan. 5",
-      "url": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-01-05.pdf"
-     }
-    ]
-   },
-   {
-    "week": "2026-01-11",
-    "label": "Week ending Jan. 11",
-    "links": [
-     {
-      "date": "2026-01-11",
-      "label": "Sun., Jan. 11",
-      "url": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-01-11.pdf"
-     },
-     {
-      "date": "2026-01-12",
-      "label": "Mon., Jan. 12",
-      "url": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-01-12.pdf"
-     }
-    ]
-   },
-   {
-    "week": "2026-01-18",
-    "label": "Week ending Jan. 18",
-    "links": [
-     {
-      "date": "2026-01-18",
-      "label": "Sun., Jan. 18",
-      "url": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-01-18.pdf"
-     },
-     {
-      "date": "2026-01-19",
-      "label": "Mon., Jan. 19",
-      "url": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-01-19.pdf"
-     }
-    ]
-   },
-   {
-    "week": "2026-01-25",
-    "label": "Week ending Jan. 25",
-    "links": [
-     {
-      "date": "2026-01-25",
-      "label": "Sun., Jan. 25",
-      "url": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-01-25.pdf"
-     },
-     {
-      "date": "2026-01-26",
-      "label": "Mon., Jan. 26",
-      "url": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-01-26.pdf"
-     }
-    ]
-   },
    {
     "week": "2026-04-19",
     "label": "Week ending April 19",
