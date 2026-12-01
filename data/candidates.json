@@ -130,5 +130,37 @@
   "parcelId": "",
   "reportUrl": "",
   "url": "https://static.spokanecity.org/documents/chhs/funding-opportunities/2025-affordable-housing-and-tbra-funded-amounts.pdf"
+ },
+ {
+  "key": "FILE-HAND-CANYON-BLUFF-APARTMENTS",
+  "kind": "fix",
+  "source": "your project file: no map location. Add lat and lng (or a parcel number) to the file",
+  "permits": [],
+  "name": "Canyon Bluff Apartments",
+  "address": "",
+  "units": 168,
+  "estCost": null,
+  "date": "",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": "",
+  "url": "https://github.com/spokanerising/spokane-in-progress/edit/main/data/projects/hand-canyon-bluff-apartments.json"
+ },
+ {
+  "key": "FILE-HAND-KODIAK-LACEY-TOWNHOMES",
+  "kind": "fix",
+  "source": "your project file: no map location. Add lat and lng (or a parcel number) to the file",
+  "permits": [],
+  "name": "Kodiak Lacey Townhomes",
+  "address": "2715 E Dalke",
+  "units": 11,
+  "estCost": null,
+  "date": "",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": "",
+  "url": "https://github.com/spokanerising/spokane-in-progress/edit/main/data/projects/hand-kodiak-lacey-townhomes.json"
  }
 ]

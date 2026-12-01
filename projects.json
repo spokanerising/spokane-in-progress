@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-01T07:19:30.481827+00:00",
+  "builtAt": "2026-12-01T07:24:43.514307+00:00",
   "sourceDates": {
     "monthlyTables": "2026-05-31",
     "zoning": "2026-11-27",
@@ -1573,6 +1573,134 @@
       "people": []
     },
     {
+      "id": "B26M0119PDEV",
+      "name": "UDV 1st Ave",
+      "address": "1801 E 1st Ave",
+      "neighborhood": "East Central",
+      "parcelId": "35212.0315",
+      "lat": 47.65645023153922,
+      "lng": -117.38401837973173,
+      "status": "Pre-Application",
+      "statusUpdated": "2026-11-18",
+      "stageSource": "sheet",
+      "lastVerified": "2026-11-30",
+      "projectType": "Apartments",
+      "units": 24,
+      "unitsSource": "sheet",
+      "stories": 4,
+      "description": "Four-story, 24-unit apartment building with a rated breezeway and two exit stairs; parking and trash enclosure off the alley.",
+      "permitNumbers": [
+        "B26M0119PDEV"
+      ],
+      "permits": [
+        {
+          "id": "B26M0119PDEV",
+          "type": "Pre-Development Conference",
+          "status": "Agenda Sent",
+          "opened": "2026-11-18",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00119&agencyCode=SPOKANE&IsToShowInspection="
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "Project documents (PDF)",
+      "sourceUrls": [],
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Apartments"
+        },
+        {
+          "label": "Housing units",
+          "value": "24",
+          "kind": "text"
+        },
+        {
+          "label": "Stories",
+          "value": "4",
+          "kind": "text"
+        },
+        {
+          "label": "Permit application",
+          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00119&agencyCode=SPOKANE&IsToShowInspection=",
+          "kind": "link"
+        }
+      ],
+      "buildingType": "Apartments",
+      "buildingTypeInferred": true,
+      "middleHousing": false,
+      "neighborhoodCouncil": "East Central",
+      "councilDistrict": 2,
+      "parcels": [
+        "35212.0315"
+      ],
+      "zone": "CC1-EC",
+      "zoneBase": "CC1",
+      "zoneGroup": "Centers & Corridors",
+      "zoneName": "Centers & Corridors",
+      "transitMiles": 0.12,
+      "transitStop": "Sprague @ Napa",
+      "transitRoutes": [
+        "9"
+      ],
+      "walk": {
+        "grocery": 1,
+        "school": 0,
+        "park": 1,
+        "library": 1,
+        "food": 1,
+        "nearestGrocery": {
+          "name": "Best Asian Market",
+          "miles": 0.2
+        }
+      },
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": true,
+      "qct": true,
+      "tract": "53063014500",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.6497,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 835.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.4931,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": 0.3293,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [
+        {
+          "date": "2026-11-18",
+          "label": "Pre-development conference filed",
+          "estimated": false
+        }
+      ],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
       "id": "city-b26m0015pdev",
       "name": "1611 W 9th Sixplexes",
       "address": "1611 W 9th Ave",
@@ -2391,6 +2519,211 @@
       ]
     },
     {
+      "id": "B26M0117PDEV",
+      "name": "Riverside Village",
+      "address": "5338 W Rifle Club Ct",
+      "neighborhood": "Balboa/South Indian Trail",
+      "parcelId": "26273.4201",
+      "lat": 47.72239189420725,
+      "lng": -117.48985902018056,
+      "status": "Pre-Application",
+      "statusUpdated": "2026-11-11",
+      "stageSource": "sheet",
+      "lastVerified": "2026-11-30",
+      "projectType": "Fiveplex or sixplex",
+      "units": 6,
+      "unitsSource": "sheet",
+      "stories": null,
+      "description": "Rebuilding a sixplex lost in the recent fires.",
+      "permitNumbers": [
+        "B2616437BLDC",
+        "B2616440BLDC",
+        "B26M0117PDEV",
+        "B2615017DEMO",
+        "B2615018DEMO",
+        "B2615020DEMO",
+        "B2615022DEMO",
+        "P2605600WARE",
+        "P2605601SERE",
+        "P2606427SERE",
+        "B2616600ELEC"
+      ],
+      "permits": [
+        {
+          "id": "B2616437BLDC",
+          "type": "Commercial Building New",
+          "status": "Issued",
+          "opened": "2026-10-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BCN&capID2=00000&capID3=00461&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2616440BLDC",
+          "type": "Commercial Building New",
+          "status": "Issued",
+          "opened": "2026-10-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BCN&capID2=00000&capID3=00462&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B26M0117PDEV",
+          "type": "Pre-Development Conference",
+          "status": "Agenda Sent",
+          "opened": "2026-11-11",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00117&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2615017DEMO",
+          "type": "Demolition Permit",
+          "status": "Issued",
+          "opened": "2026-09-22",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BDE&capID2=00000&capID3=00211&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2615018DEMO",
+          "type": "Demolition Permit",
+          "status": "Issued",
+          "opened": "2026-09-22",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BDE&capID2=00000&capID3=00212&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2615020DEMO",
+          "type": "Demolition Permit",
+          "status": "Issued",
+          "opened": "2026-09-22",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BDE&capID2=00000&capID3=00213&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2615022DEMO",
+          "type": "Demolition Permit",
+          "status": "Issued",
+          "opened": "2026-09-22",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BDE&capID2=00000&capID3=00214&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2605600WARE",
+          "type": "Water Repair (WARE)",
+          "status": "Finaled",
+          "opened": "2026-09-22",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26CAP&capID2=00000&capID3=00L99&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2605601SERE",
+          "type": "Sewer Relay Repair",
+          "status": "Final",
+          "opened": "2026-09-22",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=02073&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2606427SERE",
+          "type": "Sewer Relay Repair",
+          "status": "Final",
+          "opened": "2026-10-15",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=02386&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2616600ELEC",
+          "type": "Electrical ePermit-New Bldgs & Addtns",
+          "status": "Final",
+          "opened": "2026-10-16",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=05646&agencyCode=SPOKANE&IsToShowInspection="
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "Project documents (PDF)",
+      "sourceUrls": [],
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Fiveplex or sixplex (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "6",
+          "kind": "text"
+        },
+        {
+          "label": "Permit application",
+          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00117&agencyCode=SPOKANE&IsToShowInspection=",
+          "kind": "link"
+        }
+      ],
+      "buildingType": "Fiveplex or sixplex",
+      "buildingTypeInferred": true,
+      "middleHousing": true,
+      "neighborhoodCouncil": "Balboa/South Indian Trail",
+      "councilDistrict": 3,
+      "parcels": [
+        "26273.4201"
+      ],
+      "zone": "R1",
+      "zoneBase": "R1",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential",
+      "transitMiles": 2.03,
+      "transitStop": "Wellesley @ Driscoll",
+      "transitRoutes": [
+        "33"
+      ],
+      "walk": {
+        "grocery": 0,
+        "school": 0,
+        "park": 1,
+        "library": 0,
+        "food": 0,
+        "nearestGrocery": {
+          "name": "Safeway",
+          "miles": 1.2
+        }
+      },
+      "historicDistrict": "",
+      "mfteArea": "AHEA",
+      "oz2": false,
+      "qct": false,
+      "tract": "53063000800",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.1209,
+            "city": 0.4117
+          },
+          "popChange": {
+            "tract": 0.1201,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 2,
+      "wui": "interface",
+      "milestones": [
+        {
+          "date": "2026-10-14",
+          "label": "First of 2 building permits filed",
+          "estimated": false
+        },
+        {
+          "date": "2026-10-16",
+          "label": "First trade permit filed; construction likely under way",
+          "estimated": true
+        },
+        {
+          "date": "2026-11-11",
+          "label": "Pre-development conference filed",
+          "estimated": false
+        }
+      ],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
       "id": "city-b2609463bldr",
       "name": "8514 N Orchard Ct Duplex",
       "address": "8514 N Orchard Ct",
@@ -2534,6 +2867,124 @@
         }
       ],
       "stageSinceExact": false,
+      "people": []
+    },
+    {
+      "id": "B26M0111PDEV",
+      "name": "Rud Mixed Use Building",
+      "address": "1601 N Monroe St",
+      "neighborhood": "West Central",
+      "parcelId": "35073.4607",
+      "lat": 47.67241220666836,
+      "lng": -117.42700775711656,
+      "status": "Pre-Application",
+      "statusUpdated": "2026-11-05",
+      "stageSource": "sheet",
+      "lastVerified": "2026-11-30",
+      "projectType": "Not yet known",
+      "units": null,
+      "unitsSource": "",
+      "stories": 3,
+      "description": "Three-story mixed-use building.",
+      "permitNumbers": [
+        "B26M0111PDEV"
+      ],
+      "permits": [
+        {
+          "id": "B26M0111PDEV",
+          "type": "Pre-Development Conference",
+          "status": "Agenda Sent",
+          "opened": "2026-11-05",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00111&agencyCode=SPOKANE&IsToShowInspection="
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "Project documents (PDF)",
+      "sourceUrls": [],
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "label": "Stories",
+          "value": "3",
+          "kind": "text"
+        },
+        {
+          "label": "Permit application",
+          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00111&agencyCode=SPOKANE&IsToShowInspection=",
+          "kind": "link"
+        }
+      ],
+      "buildingType": "Not yet known",
+      "buildingTypeInferred": true,
+      "middleHousing": false,
+      "neighborhoodCouncil": "West Central",
+      "councilDistrict": 3,
+      "parcels": [
+        "35073.4607"
+      ],
+      "zone": "CC2-DC",
+      "zoneBase": "CC2",
+      "zoneGroup": "Centers & Corridors",
+      "zoneName": "Centers & Corridors",
+      "transitMiles": 0.06,
+      "transitStop": "Monroe @ Maxwell",
+      "transitRoutes": [
+        "4"
+      ],
+      "walk": {
+        "grocery": 0,
+        "school": 4,
+        "park": 1,
+        "library": 0,
+        "food": 12,
+        "nearestGrocery": {
+          "name": "My Fresh Basket",
+          "miles": 0.7
+        }
+      },
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": true,
+      "qct": true,
+      "tract": "53063002000",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.4848,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 1034.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.6553,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": 0.0554,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [
+        {
+          "date": "2026-11-05",
+          "label": "Pre-development conference filed",
+          "estimated": false
+        }
+      ],
+      "stageSinceExact": true,
       "people": []
     },
     {
@@ -5954,201 +6405,6 @@
       "people": []
     },
     {
-      "id": "city-b2612374elec",
-      "name": "Multifamily in East Central",
-      "address": "",
-      "neighborhood": "East Central",
-      "parcelId": "35223.1618",
-      "lat": 47.64662146720685,
-      "lng": -117.36549710025669,
-      "status": "Under Construction",
-      "statusUpdated": "2026-08-10",
-      "stageSource": "city permit records: electrical permit for the new building issued (the building permit isn't on the city's map)",
-      "lastVerified": "2026-12-01",
-      "projectType": "Triplex or fourplex",
-      "units": 4,
-      "unitsSource": "electrical permit description",
-      "stories": null,
-      "description": "",
-      "permitNumbers": [
-        "P2601922WMTR",
-        "P2601921SEBL",
-        "B2611189MECH",
-        "B2612374ELEC",
-        "B2612375ELEC",
-        "B2612496MECH",
-        "B2612494PLMB"
-      ],
-      "permits": [
-        {
-          "id": "P2601922WMTR",
-          "type": "Water Meter Permit",
-          "status": "Issued",
-          "opened": "2026-04-20",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00101&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2601921SEBL",
-          "type": "Sewer Building Line",
-          "status": "Pending",
-          "opened": "2026-04-20",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=00686&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2611189MECH",
-          "type": "Mechanical Permit",
-          "status": "Issued",
-          "opened": "2026-07-21",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=02907&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2612374ELEC",
-          "type": "Electrical ePermit-New Bldgs & Addtns",
-          "status": "Issued",
-          "opened": "2026-08-10",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=04303&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2612375ELEC",
-          "type": "Limited Energy ePermit",
-          "status": "Issued",
-          "opened": "2026-08-10",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=04304&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2612496MECH",
-          "type": "Mechanical Permit",
-          "status": "Issued",
-          "opened": "2026-08-12",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=03250&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2612494PLMB",
-          "type": "Plumbing Permit",
-          "status": "Issued",
-          "opened": "2026-08-12",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00736&agencyCode=SPOKANE&IsToShowInspection="
-        }
-      ],
-      "drbFile": "",
-      "imageUrl": "",
-      "imageCredit": "",
-      "docUrl": "",
-      "docLabel": "",
-      "sourceUrls": [
-        "https://static.spokanecity.org/documents/citycouncil/draft-agendas/2025/06/city-council-draft-agenda-2025-06-02.pdf"
-      ],
-      "autoAdded": true,
-      "fields": [
-        {
-          "label": "Stage",
-          "value": "Under Construction",
-          "kind": "text"
-        },
-        {
-          "kind": "text",
-          "label": "Building type",
-          "value": "Triplex or fourplex (middle housing)"
-        },
-        {
-          "label": "Housing units",
-          "value": "4",
-          "kind": "text"
-        },
-        {
-          "label": "MFTE contract",
-          "value": "Conditional contract for 8 homes, 12-year exemption; approved June 2, 2025",
-          "kind": "text"
-        },
-        {
-          "label": "Permit application",
-          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00101&agencyCode=SPOKANE&IsToShowInspection=",
-          "kind": "link"
-        },
-        {
-          "label": "Source",
-          "value": "City of Spokane permit records",
-          "kind": "text"
-        }
-      ],
-      "mfteContract": {
-        "date": "2025-06-02",
-        "units": 8,
-        "exemption": 12,
-        "url": "https://static.spokanecity.org/documents/citycouncil/draft-agendas/2025/06/city-council-draft-agenda-2025-06-02.pdf"
-      },
-      "buildingType": "Triplex or fourplex",
-      "buildingTypeInferred": true,
-      "middleHousing": true,
-      "neighborhoodCouncil": "East Central",
-      "councilDistrict": 2,
-      "parcels": [
-        "35223.1618"
-      ],
-      "zone": "R1",
-      "zoneBase": "R1",
-      "zoneGroup": "Residential",
-      "zoneName": "Residential",
-      "transitMiles": 0.74,
-      "transitStop": "Sprague @ Haven",
-      "transitRoutes": [
-        "9"
-      ],
-      "walk": {
-        "grocery": 1,
-        "school": 0,
-        "park": 2,
-        "library": 0,
-        "food": 2,
-        "nearestGrocery": {
-          "name": "Fred Meyer",
-          "miles": 0.4
-        }
-      },
-      "historicDistrict": "",
-      "mfteArea": "STIA",
-      "oz2": true,
-      "qct": true,
-      "tract": "53063003000",
-      "tractFacts": {
-        "vintage": "ACS 2020\u20132024",
-        "rows": {
-          "renterShare": {
-            "tract": 0.3305,
-            "city": 0.4117
-          },
-          "medianRent": {
-            "tract": 1107.0,
-            "city": 1215.0
-          },
-          "rentBurden": {
-            "tract": 0.7102,
-            "city": 0.5291
-          },
-          "popChange": {
-            "tract": -0.0406,
-            "city": 0.0961
-          }
-        }
-      },
-      "fireHazard": 0,
-      "wui": "",
-      "milestones": [
-        {
-          "date": "2026-08-10",
-          "label": "Building permit filed",
-          "estimated": false
-        },
-        {
-          "date": "2026-08-10",
-          "label": "First trade permit filed; construction likely under way",
-          "estimated": true
-        }
-      ],
-      "stageSinceExact": false,
-      "people": []
-    },
-    {
       "id": "city-b2515401bldc",
       "name": "1st Avenue Fourplex",
       "address": "1429 E 1st Ave & 1441 E 1st Ave",
@@ -7410,164 +7666,6 @@
       ]
     },
     {
-      "id": "city-b2610913elec",
-      "name": "3202 E 10th Ave Multifamily",
-      "address": "3202 E 10th Ave",
-      "neighborhood": "East Central",
-      "parcelId": "35223.1614",
-      "lat": 47.646611956548334,
-      "lng": -117.36418972093826,
-      "status": "Under Construction",
-      "statusUpdated": "2026-07-16",
-      "stageSource": "city permit records: electrical permit for the new building issued (the building permit isn't on the city's map)",
-      "lastVerified": "2026-12-01",
-      "projectType": "Triplex or fourplex",
-      "units": 4,
-      "unitsSource": "electrical permit description",
-      "stories": null,
-      "description": "",
-      "permitNumbers": [
-        "B2610913ELEC",
-        "B2614738PLMB",
-        "B2616770ELEC",
-        "B2616956MECH"
-      ],
-      "permits": [
-        {
-          "id": "B2610913ELEC",
-          "type": "Electrical ePermit-New Bldgs & Addtns",
-          "status": "Issued",
-          "opened": "2026-07-16",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=03824&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2614738PLMB",
-          "type": "Plumbing Permit",
-          "status": "Issued",
-          "opened": "2026-09-18",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00890&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2616770ELEC",
-          "type": "Limited Energy ePermit",
-          "status": "Issued",
-          "opened": "2026-10-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=05695&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2616956MECH",
-          "type": "Mechanical Permit",
-          "status": "Issued",
-          "opened": "2026-10-21",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=04291&agencyCode=SPOKANE&IsToShowInspection="
-        }
-      ],
-      "drbFile": "",
-      "imageUrl": "",
-      "imageCredit": "",
-      "docUrl": "",
-      "docLabel": "",
-      "sourceUrls": [],
-      "autoAdded": true,
-      "fields": [
-        {
-          "label": "Stage",
-          "value": "Under Construction",
-          "kind": "text"
-        },
-        {
-          "kind": "text",
-          "label": "Building type",
-          "value": "Triplex or fourplex (middle housing)"
-        },
-        {
-          "label": "Housing units",
-          "value": "4",
-          "kind": "text"
-        },
-        {
-          "label": "Permit application",
-          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=03824&agencyCode=SPOKANE&IsToShowInspection=",
-          "kind": "link"
-        },
-        {
-          "label": "Source",
-          "value": "City of Spokane permit records",
-          "kind": "text"
-        }
-      ],
-      "buildingType": "Triplex or fourplex",
-      "buildingTypeInferred": true,
-      "middleHousing": true,
-      "neighborhoodCouncil": "East Central",
-      "councilDistrict": 2,
-      "parcels": [
-        "35223.1614"
-      ],
-      "zone": "R1",
-      "zoneBase": "R1",
-      "zoneGroup": "Residential",
-      "zoneName": "Residential",
-      "transitMiles": 0.75,
-      "transitStop": "Sprague @ Haven",
-      "transitRoutes": [
-        "9"
-      ],
-      "walk": {
-        "grocery": 1,
-        "school": 0,
-        "park": 2,
-        "library": 0,
-        "food": 2,
-        "nearestGrocery": {
-          "name": "Fred Meyer",
-          "miles": 0.4
-        }
-      },
-      "historicDistrict": "",
-      "mfteArea": "STIA",
-      "oz2": true,
-      "qct": true,
-      "tract": "53063003000",
-      "tractFacts": {
-        "vintage": "ACS 2020\u20132024",
-        "rows": {
-          "renterShare": {
-            "tract": 0.3305,
-            "city": 0.4117
-          },
-          "medianRent": {
-            "tract": 1107.0,
-            "city": 1215.0
-          },
-          "rentBurden": {
-            "tract": 0.7102,
-            "city": 0.5291
-          },
-          "popChange": {
-            "tract": -0.0406,
-            "city": 0.0961
-          }
-        }
-      },
-      "fireHazard": 0,
-      "wui": "",
-      "milestones": [
-        {
-          "date": "2026-07-16",
-          "label": "Building permit filed",
-          "estimated": false
-        },
-        {
-          "date": "2026-07-16",
-          "label": "First trade permit filed; construction likely under way",
-          "estimated": true
-        }
-      ],
-      "stageSinceExact": false,
-      "people": []
-    },
-    {
       "id": "city-b2512924bldc",
       "name": "Hatch Gardens",
       "address": "819 S Hatch St",
@@ -8274,188 +8372,6 @@
         },
         {
           "date": "2026-07-09",
-          "label": "First trade permit filed; construction likely under way",
-          "estimated": true
-        }
-      ],
-      "stageSinceExact": false,
-      "people": []
-    },
-    {
-      "id": "city-b2610064elec",
-      "name": "3155 E 10th Ave Multifamily",
-      "address": "3155 E 10th Ave",
-      "neighborhood": "East Central",
-      "parcelId": "35223.1428",
-      "lat": 47.64693752086775,
-      "lng": -117.36491483384908,
-      "status": "Under Construction",
-      "statusUpdated": "2026-07-02",
-      "stageSource": "city permit records: electrical permit for the new building issued (the building permit isn't on the city's map)",
-      "lastVerified": "2026-12-01",
-      "projectType": "Triplex or fourplex",
-      "units": 4,
-      "unitsSource": "electrical permit description",
-      "stories": null,
-      "description": "",
-      "permitNumbers": [
-        "P2601933SEBL",
-        "B2520256ELEC",
-        "B2607574MECH",
-        "B2609484MECH",
-        "B2609483PLMB",
-        "B2610064ELEC",
-        "B2610065ELEC"
-      ],
-      "permits": [
-        {
-          "id": "P2601933SEBL",
-          "type": "Sewer Building Line",
-          "status": "Final",
-          "opened": "2026-04-21",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=00690&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2520256ELEC",
-          "type": "Electrical ePermit-New Bldgs & Addtns",
-          "status": "Issued",
-          "opened": "2025-12-10",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=07577&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2607574MECH",
-          "type": "Mechanical Permit",
-          "status": "Issued",
-          "opened": "2026-05-21",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01953&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2609484MECH",
-          "type": "Mechanical Permit",
-          "status": "Issued",
-          "opened": "2026-06-23",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=02434&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2609483PLMB",
-          "type": "Plumbing Permit",
-          "status": "Issued",
-          "opened": "2026-06-23",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00563&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2610064ELEC",
-          "type": "Electrical ePermit-New Bldgs & Addtns",
-          "status": "Issued",
-          "opened": "2026-07-02",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=03551&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2610065ELEC",
-          "type": "Limited Energy ePermit",
-          "status": "Issued",
-          "opened": "2026-07-02",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=03552&agencyCode=SPOKANE&IsToShowInspection="
-        }
-      ],
-      "drbFile": "",
-      "imageUrl": "",
-      "imageCredit": "",
-      "docUrl": "",
-      "docLabel": "",
-      "sourceUrls": [],
-      "autoAdded": true,
-      "fields": [
-        {
-          "label": "Stage",
-          "value": "Under Construction",
-          "kind": "text"
-        },
-        {
-          "kind": "text",
-          "label": "Building type",
-          "value": "Triplex or fourplex (middle housing)"
-        },
-        {
-          "label": "Housing units",
-          "value": "4",
-          "kind": "text"
-        },
-        {
-          "label": "Permit application",
-          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=00690&agencyCode=SPOKANE&IsToShowInspection=",
-          "kind": "link"
-        },
-        {
-          "label": "Source",
-          "value": "City of Spokane permit records",
-          "kind": "text"
-        }
-      ],
-      "buildingType": "Triplex or fourplex",
-      "buildingTypeInferred": true,
-      "middleHousing": true,
-      "neighborhoodCouncil": "East Central",
-      "councilDistrict": 2,
-      "parcels": [
-        "35223.1428"
-      ],
-      "zone": "R1",
-      "zoneBase": "R1",
-      "zoneGroup": "Residential",
-      "zoneName": "Residential",
-      "transitMiles": 0.72,
-      "transitStop": "Sprague @ Haven",
-      "transitRoutes": [
-        "9"
-      ],
-      "walk": {
-        "grocery": 1,
-        "school": 0,
-        "park": 2,
-        "library": 0,
-        "food": 2,
-        "nearestGrocery": {
-          "name": "Fred Meyer",
-          "miles": 0.4
-        }
-      },
-      "historicDistrict": "",
-      "mfteArea": "STIA",
-      "oz2": true,
-      "qct": true,
-      "tract": "53063003000",
-      "tractFacts": {
-        "vintage": "ACS 2020\u20132024",
-        "rows": {
-          "renterShare": {
-            "tract": 0.3305,
-            "city": 0.4117
-          },
-          "medianRent": {
-            "tract": 1107.0,
-            "city": 1215.0
-          },
-          "rentBurden": {
-            "tract": 0.7102,
-            "city": 0.5291
-          },
-          "popChange": {
-            "tract": -0.0406,
-            "city": 0.0961
-          }
-        }
-      },
-      "fireHazard": 0,
-      "wui": "",
-      "milestones": [
-        {
-          "date": "2026-07-02",
-          "label": "Building permit filed",
-          "estimated": false
-        },
-        {
-          "date": "2026-07-02",
           "label": "First trade permit filed; construction likely under way",
           "estimated": true
         }
@@ -10300,21 +10216,191 @@
       ]
     },
     {
-      "id": "city-b2513640bldc",
+      "id": "city-b2608030elec",
+      "name": "1231 W Bolan Ave Duplexes",
+      "address": "1231 W Bolan Ave & 1229 W Bolan Ave",
+      "neighborhood": "Latah/Hangman",
+      "parcelId": "34062.0427",
+      "lat": 47.60881507151402,
+      "lng": -117.42994537385975,
+      "status": "Under Construction",
+      "statusUpdated": "2026-06-01",
+      "stageSource": "city permit records: electrical permit for the new building issued (the building permit isn't on the city's map)",
+      "lastVerified": "2026-12-01",
+      "projectType": "Duplex",
+      "units": 4,
+      "unitsSource": "electrical permit description",
+      "stories": null,
+      "description": "",
+      "permitNumbers": [
+        "P2504055SEBL",
+        "B2517915ELEC",
+        "B2518089PLMB",
+        "B2606517MECH",
+        "B2606518MECH",
+        "B2608030ELEC",
+        "B2608033ELEC"
+      ],
+      "permits": [
+        {
+          "id": "P2504055SEBL",
+          "type": "Sewer Building Line",
+          "status": "Final",
+          "opened": "2025-07-25",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PSB&capID2=00000&capID3=01477&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2517915ELEC",
+          "type": "Electrical ePermit-New Bldgs & Addtns",
+          "status": "Issued",
+          "opened": "2025-10-26",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=06664&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2518089PLMB",
+          "type": "Plumbing Permit",
+          "status": "Issued",
+          "opened": "2025-10-29",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01126&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2606517MECH",
+          "type": "Mechanical Permit",
+          "status": "Issued",
+          "opened": "2026-05-05",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01698&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2606518MECH",
+          "type": "Mechanical Permit",
+          "status": "Issued",
+          "opened": "2026-05-05",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01699&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2608030ELEC",
+          "type": "Electrical ePermit-New Bldgs & Addtns",
+          "status": "Issued",
+          "opened": "2026-06-01",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=02849&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2608033ELEC",
+          "type": "Electrical ePermit-New Bldgs & Addtns",
+          "status": "Issued",
+          "opened": "2026-06-01",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=02851&agencyCode=SPOKANE&IsToShowInspection="
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Under Construction",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Duplex (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "4",
+          "kind": "text"
+        },
+        {
+          "label": "Permit application",
+          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PSB&capID2=00000&capID3=01477&agencyCode=SPOKANE&IsToShowInspection=",
+          "kind": "link"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane permit records",
+          "kind": "text"
+        }
+      ],
+      "buildingType": "Duplex",
+      "buildingTypeInferred": true,
+      "middleHousing": true,
+      "neighborhoodCouncil": "Latah/Hangman",
+      "councilDistrict": 2,
+      "parcels": [
+        "34062.0427"
+      ],
+      "zone": "R1",
+      "zoneBase": "R1",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential",
+      "transitMiles": 1.9,
+      "transitStop": "29th @ Grand",
+      "transitRoutes": [
+        "4"
+      ],
+      "walk": {
+        "grocery": 1,
+        "school": 0,
+        "park": 1,
+        "library": 1,
+        "food": 2,
+        "nearestGrocery": {
+          "name": "Yoke's",
+          "miles": 0.4
+        }
+      },
+      "historicDistrict": "",
+      "mfteArea": "AHEA",
+      "oz2": false,
+      "qct": false,
+      "tract": "53063013503",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "popChange": {
+            "tract": 1.2758,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "intermix",
+      "milestones": [
+        {
+          "date": "2026-06-01",
+          "label": "First of 2 building permits filed",
+          "estimated": false
+        },
+        {
+          "date": "2026-06-01",
+          "label": "First trade permit filed; construction likely under way",
+          "estimated": true
+        }
+      ],
+      "stageSinceExact": false,
+      "people": []
+    },
+    {
+      "id": "hand-st-agnes-family-haven",
       "name": "St. Agnes Family Haven",
-      "address": "607 S Government Way",
+      "address": "701 S Government",
       "neighborhood": "West Hills",
       "parcelId": "25234.0109",
       "lat": 47.6489887987183,
       "lng": -117.45435799091929,
       "status": "Complete",
-      "statusUpdated": "2026-06-05",
+      "statusUpdated": "2026-05-31",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-11-28",
       "projectType": "Apartments",
       "units": 48,
-      "unitsSource": "city monthly permit report (as of 2026-05-31)",
-      "stories": null,
+      "unitsSource": "sheet",
+      "stories": 3,
       "description": "",
       "permitNumbers": [
         "B2513640BLDC",
@@ -10628,9 +10714,8 @@
       "imageUrl": "",
       "imageCredit": "",
       "docUrl": "",
-      "docLabel": "",
+      "docLabel": "Project documents (PDF)",
       "sourceUrls": [],
-      "autoAdded": true,
       "fields": [
         {
           "label": "Stage",
@@ -10648,18 +10733,33 @@
           "kind": "text"
         },
         {
+          "label": "Stories",
+          "value": "3",
+          "kind": "text"
+        },
+        {
+          "label": "Estimated cost",
+          "value": "$23,000,000",
+          "kind": "text"
+        },
+        {
+          "label": "Developer",
+          "value": "Catholic Charities of Eastern Washington",
+          "kind": "text"
+        },
+        {
+          "label": "Architect",
+          "value": "Architecture All Forms",
+          "kind": "text"
+        },
+        {
           "label": "Permit application",
           "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BCN&capID2=00000&capID3=00377&agencyCode=SPOKANE&IsToShowInspection=",
           "kind": "link"
-        },
-        {
-          "label": "Source",
-          "value": "City of Spokane permit records",
-          "kind": "text"
         }
       ],
       "buildingType": "Apartments",
-      "buildingTypeInferred": true,
+      "buildingTypeInferred": false,
       "middleHousing": false,
       "neighborhoodCouncil": "West Hills",
       "councilDistrict": 2,
@@ -10731,314 +10831,6 @@
           "estimated": true
         }
       ],
-      "stageSinceExact": false,
-      "people": []
-    },
-    {
-      "id": "city-b2608030elec",
-      "name": "1231 W Bolan Ave Duplexes",
-      "address": "1231 W Bolan Ave & 1229 W Bolan Ave",
-      "neighborhood": "Latah/Hangman",
-      "parcelId": "34062.0427",
-      "lat": 47.60881507151402,
-      "lng": -117.42994537385975,
-      "status": "Under Construction",
-      "statusUpdated": "2026-06-01",
-      "stageSource": "city permit records: electrical permit for the new building issued (the building permit isn't on the city's map)",
-      "lastVerified": "2026-12-01",
-      "projectType": "Duplex",
-      "units": 4,
-      "unitsSource": "electrical permit description",
-      "stories": null,
-      "description": "",
-      "permitNumbers": [
-        "P2504055SEBL",
-        "B2517915ELEC",
-        "B2518089PLMB",
-        "B2606517MECH",
-        "B2606518MECH",
-        "B2608030ELEC",
-        "B2608033ELEC"
-      ],
-      "permits": [
-        {
-          "id": "P2504055SEBL",
-          "type": "Sewer Building Line",
-          "status": "Final",
-          "opened": "2025-07-25",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PSB&capID2=00000&capID3=01477&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2517915ELEC",
-          "type": "Electrical ePermit-New Bldgs & Addtns",
-          "status": "Issued",
-          "opened": "2025-10-26",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=06664&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2518089PLMB",
-          "type": "Plumbing Permit",
-          "status": "Issued",
-          "opened": "2025-10-29",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01126&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2606517MECH",
-          "type": "Mechanical Permit",
-          "status": "Issued",
-          "opened": "2026-05-05",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01698&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2606518MECH",
-          "type": "Mechanical Permit",
-          "status": "Issued",
-          "opened": "2026-05-05",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01699&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2608030ELEC",
-          "type": "Electrical ePermit-New Bldgs & Addtns",
-          "status": "Issued",
-          "opened": "2026-06-01",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=02849&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2608033ELEC",
-          "type": "Electrical ePermit-New Bldgs & Addtns",
-          "status": "Issued",
-          "opened": "2026-06-01",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=02851&agencyCode=SPOKANE&IsToShowInspection="
-        }
-      ],
-      "drbFile": "",
-      "imageUrl": "",
-      "imageCredit": "",
-      "docUrl": "",
-      "docLabel": "",
-      "sourceUrls": [],
-      "autoAdded": true,
-      "fields": [
-        {
-          "label": "Stage",
-          "value": "Under Construction",
-          "kind": "text"
-        },
-        {
-          "kind": "text",
-          "label": "Building type",
-          "value": "Duplex (middle housing)"
-        },
-        {
-          "label": "Housing units",
-          "value": "4",
-          "kind": "text"
-        },
-        {
-          "label": "Permit application",
-          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PSB&capID2=00000&capID3=01477&agencyCode=SPOKANE&IsToShowInspection=",
-          "kind": "link"
-        },
-        {
-          "label": "Source",
-          "value": "City of Spokane permit records",
-          "kind": "text"
-        }
-      ],
-      "buildingType": "Duplex",
-      "buildingTypeInferred": true,
-      "middleHousing": true,
-      "neighborhoodCouncil": "Latah/Hangman",
-      "councilDistrict": 2,
-      "parcels": [
-        "34062.0427"
-      ],
-      "zone": "R1",
-      "zoneBase": "R1",
-      "zoneGroup": "Residential",
-      "zoneName": "Residential",
-      "transitMiles": 1.9,
-      "transitStop": "29th @ Grand",
-      "transitRoutes": [
-        "4"
-      ],
-      "walk": {
-        "grocery": 1,
-        "school": 0,
-        "park": 1,
-        "library": 1,
-        "food": 2,
-        "nearestGrocery": {
-          "name": "Yoke's",
-          "miles": 0.4
-        }
-      },
-      "historicDistrict": "",
-      "mfteArea": "AHEA",
-      "oz2": false,
-      "qct": false,
-      "tract": "53063013503",
-      "tractFacts": {
-        "vintage": "ACS 2020\u20132024",
-        "rows": {
-          "popChange": {
-            "tract": 1.2758,
-            "city": 0.0961
-          }
-        }
-      },
-      "fireHazard": 0,
-      "wui": "intermix",
-      "milestones": [
-        {
-          "date": "2026-06-01",
-          "label": "First of 2 building permits filed",
-          "estimated": false
-        },
-        {
-          "date": "2026-06-01",
-          "label": "First trade permit filed; construction likely under way",
-          "estimated": true
-        }
-      ],
-      "stageSinceExact": false,
-      "people": []
-    },
-    {
-      "id": "hand-st-agnes-family-haven",
-      "name": "St. Agnes Family Haven",
-      "address": "701 S Government",
-      "neighborhood": "West Hills",
-      "parcelId": "",
-      "lat": 47.6489887969,
-      "lng": -117.454357990927,
-      "status": "Approved",
-      "statusUpdated": "2026-05-31",
-      "stageSource": "sheet",
-      "lastVerified": "2026-11-28",
-      "projectType": "Apartments",
-      "units": 48,
-      "unitsSource": "sheet",
-      "stories": 3,
-      "description": "",
-      "permitNumbers": [
-        "B2513640",
-        "B2513641"
-      ],
-      "permits": [
-        {
-          "id": "B2513640",
-          "type": "",
-          "status": "",
-          "opened": "",
-          "url": ""
-        },
-        {
-          "id": "B2513641",
-          "type": "",
-          "status": "",
-          "opened": "",
-          "url": ""
-        }
-      ],
-      "drbFile": "",
-      "imageUrl": "",
-      "imageCredit": "",
-      "docUrl": "",
-      "docLabel": "Project documents (PDF)",
-      "sourceUrls": [],
-      "fields": [
-        {
-          "label": "Stage",
-          "value": "Approved",
-          "kind": "text"
-        },
-        {
-          "kind": "text",
-          "label": "Building type",
-          "value": "Apartments"
-        },
-        {
-          "label": "Housing units",
-          "value": "48",
-          "kind": "text"
-        },
-        {
-          "label": "Stories",
-          "value": "3",
-          "kind": "text"
-        },
-        {
-          "label": "Estimated cost",
-          "value": "$23,000,000",
-          "kind": "text"
-        },
-        {
-          "label": "Developer",
-          "value": "Catholic Charities of Eastern Washington",
-          "kind": "text"
-        },
-        {
-          "label": "Architect",
-          "value": "Architecture All Forms",
-          "kind": "text"
-        }
-      ],
-      "buildingType": "Apartments",
-      "buildingTypeInferred": false,
-      "middleHousing": false,
-      "neighborhoodCouncil": "West Hills",
-      "councilDistrict": 2,
-      "parcels": [],
-      "zone": "NR-35",
-      "zoneBase": "NR",
-      "zoneGroup": "Commercial & mixed use",
-      "zoneName": "Neighborhood Retail",
-      "transitMiles": 0.36,
-      "transitStop": "Riverside @ A St",
-      "transitRoutes": [
-        "20"
-      ],
-      "walk": {
-        "grocery": 0,
-        "school": 0,
-        "park": 4,
-        "library": 0,
-        "food": 0,
-        "nearestGrocery": {
-          "name": "Rosauers",
-          "miles": 0.8
-        }
-      },
-      "historicDistrict": "",
-      "mfteArea": "STIA",
-      "oz2": false,
-      "qct": false,
-      "tract": "53063003800",
-      "tractFacts": {
-        "vintage": "ACS 2020\u20132024",
-        "rows": {
-          "renterShare": {
-            "tract": 0.586,
-            "city": 0.4117
-          },
-          "medianRent": {
-            "tract": 1306.0,
-            "city": 1215.0
-          },
-          "rentBurden": {
-            "tract": 0.4099,
-            "city": 0.5291
-          },
-          "popChange": {
-            "tract": 0.099,
-            "city": 0.0961
-          }
-        }
-      },
-      "fireHazard": 0,
-      "wui": "intermix",
-      "milestones": [],
       "stageSinceExact": true,
       "people": [
         {
@@ -12821,17 +12613,17 @@
         "B2607212BLDR",
         "B2607215BLDR",
         "B2607181PRKG",
-        "P2606144WMTR",
-        "P2606140WMTR",
-        "P2606139WMTR",
-        "P2606149SEFC",
         "P2606134WTAP",
         "P2606135WTAP",
+        "P2606136WTAP",
+        "P2606139WMTR",
+        "P2606140WMTR",
         "P2606142WMTR",
+        "P2606144WMTR",
         "P2606146SEFC",
-        "P2606148SEFC",
         "P2606147SEFC",
-        "P2606136WTAP"
+        "P2606148SEFC",
+        "P2606149SEFC"
       ],
       "permits": [
         {
@@ -12870,34 +12662,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPK&capID2=00000&capID3=00021&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "P2606144WMTR",
-          "type": "Water Meter Permit",
-          "status": "Issued",
-          "opened": "2026-10-06",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00383&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2606140WMTR",
-          "type": "Water Meter Permit",
-          "status": "Issued",
-          "opened": "2026-10-06",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00381&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2606139WMTR",
-          "type": "Water Meter Permit",
-          "status": "Issued",
-          "opened": "2026-10-06",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00380&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2606149SEFC",
-          "type": "Sewer Full Connect",
-          "status": "Issued",
-          "opened": "2026-10-06",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=02286&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "P2606134WTAP",
           "type": "Water Tap Permit",
           "status": "Issued",
@@ -12912,11 +12676,39 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00489&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
+          "id": "P2606136WTAP",
+          "type": "Water Tap Permit",
+          "status": "Issued",
+          "opened": "2026-10-06",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00490&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2606139WMTR",
+          "type": "Water Meter Permit",
+          "status": "Issued",
+          "opened": "2026-10-06",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00380&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2606140WMTR",
+          "type": "Water Meter Permit",
+          "status": "Issued",
+          "opened": "2026-10-06",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00381&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
           "id": "P2606142WMTR",
           "type": "Water Meter Permit",
           "status": "Issued",
           "opened": "2026-10-06",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00382&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2606144WMTR",
+          "type": "Water Meter Permit",
+          "status": "Issued",
+          "opened": "2026-10-06",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00383&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "P2606146SEFC",
@@ -12926,13 +12718,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=02283&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "P2606148SEFC",
-          "type": "Sewer Full Connect",
-          "status": "Issued",
-          "opened": "2026-10-06",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=02285&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "P2606147SEFC",
           "type": "Sewer Full Connect",
           "status": "Issued",
@@ -12940,11 +12725,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=02284&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "P2606136WTAP",
-          "type": "Water Tap Permit",
+          "id": "P2606148SEFC",
+          "type": "Sewer Full Connect",
           "status": "Issued",
           "opened": "2026-10-06",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00490&agencyCode=SPOKANE&IsToShowInspection="
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=02285&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2606149SEFC",
+          "type": "Sewer Full Connect",
+          "status": "Issued",
+          "opened": "2026-10-06",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=02286&agencyCode=SPOKANE&IsToShowInspection="
         }
       ],
       "drbFile": "",
@@ -14292,17 +14084,17 @@
       "description": "",
       "permitNumbers": [
         "P2306886PDEV",
-        "P2601386SEBL",
-        "P2601385SEBL",
-        "P2601390WMTR",
-        "P2601387SEBL",
         "P2601384SEFC",
-        "P2601389WTAP",
+        "P2601385SEBL",
+        "P2601386SEBL",
+        "P2601387SEBL",
         "P2601388SEBL",
+        "P2601389WTAP",
+        "P2601390WMTR",
         "P2601425WTAP",
+        "P2601426WMTR",
         "P2601427WTAP",
         "P2601428WMTR",
-        "P2601426WMTR",
         "P2602517WARE",
         "B2605532ELEC",
         "B2605533ELEC",
@@ -14311,10 +14103,10 @@
         "B2607055PLMB",
         "B2608510PLMB",
         "B2609584PLMB",
-        "B2610414MECH",
-        "B2610412MECH",
-        "B2610417MECH",
         "B2610410MECH",
+        "B2610412MECH",
+        "B2610414MECH",
+        "B2610417MECH",
         "B2613434PLMB",
         "B2614101ELEC",
         "B2614175ELEC"
@@ -14328,11 +14120,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=23PDE&capID2=00000&capID3=00048&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "P2601386SEBL",
-          "type": "Sewer Building Line",
+          "id": "P2601384SEFC",
+          "type": "Sewer Full Connect",
           "status": "Issued",
           "opened": "2026-03-25",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=00523&agencyCode=SPOKANE&IsToShowInspection="
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=00521&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "P2601385SEBL",
@@ -14342,11 +14134,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=00522&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "P2601390WMTR",
-          "type": "Water Meter Permit",
+          "id": "P2601386SEBL",
+          "type": "Sewer Building Line",
           "status": "Issued",
           "opened": "2026-03-25",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00085&agencyCode=SPOKANE&IsToShowInspection="
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=00523&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "P2601387SEBL",
@@ -14356,11 +14148,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=00524&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "P2601384SEFC",
-          "type": "Sewer Full Connect",
+          "id": "P2601388SEBL",
+          "type": "Sewer Building Line",
           "status": "Issued",
           "opened": "2026-03-25",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=00521&agencyCode=SPOKANE&IsToShowInspection="
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=00525&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "P2601389WTAP",
@@ -14370,11 +14162,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00112&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "P2601388SEBL",
-          "type": "Sewer Building Line",
+          "id": "P2601390WMTR",
+          "type": "Water Meter Permit",
           "status": "Issued",
           "opened": "2026-03-25",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=00525&agencyCode=SPOKANE&IsToShowInspection="
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00085&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "P2601425WTAP",
@@ -14382,6 +14174,13 @@
           "status": "Final",
           "opened": "2026-03-26",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00113&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2601426WMTR",
+          "type": "Water Meter Permit",
+          "status": "Issued",
+          "opened": "2026-03-26",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00086&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "P2601427WTAP",
@@ -14396,13 +14195,6 @@
           "status": "Issued",
           "opened": "2026-03-26",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00087&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2601426WMTR",
-          "type": "Water Meter Permit",
-          "status": "Issued",
-          "opened": "2026-03-26",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00086&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "P2602517WARE",
@@ -14461,11 +14253,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00573&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2610414MECH",
+          "id": "B2610410MECH",
           "type": "Mechanical Permit",
           "status": "Issued",
           "opened": "2026-07-09",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=02702&agencyCode=SPOKANE&IsToShowInspection="
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=02699&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2610412MECH",
@@ -14475,18 +14267,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=02700&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
+          "id": "B2610414MECH",
+          "type": "Mechanical Permit",
+          "status": "Issued",
+          "opened": "2026-07-09",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=02702&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
           "id": "B2610417MECH",
           "type": "Mechanical Permit",
           "status": "Issued",
           "opened": "2026-07-09",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=02704&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2610410MECH",
-          "type": "Mechanical Permit",
-          "status": "Issued",
-          "opened": "2026-07-09",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=02699&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2613434PLMB",
@@ -17234,209 +17026,6 @@
       "people": []
     },
     {
-      "id": "city-b2602996elec",
-      "name": "10th Avenue Fourplexes - Underhill Estates",
-      "address": "3123 E 10th Ave",
-      "neighborhood": "East Central",
-      "parcelId": "35223.1426",
-      "lat": 47.64692575289829,
-      "lng": -117.36552403444387,
-      "status": "Complete",
-      "statusUpdated": "2026-03-02",
-      "stageSource": "city permit records: every new-building electrical permit is finaled (the building permit isn't on the city's map)",
-      "lastVerified": "2026-12-01",
-      "projectType": "Triplex or fourplex",
-      "units": 4,
-      "unitsSource": "electrical permit description",
-      "stories": null,
-      "description": "",
-      "permitNumbers": [
-        "B2613313FENC",
-        "B2520255ELEC",
-        "B2602996ELEC",
-        "B2602997ELEC",
-        "B2603095PLMB",
-        "B2603097MECH",
-        "B2604020MECH",
-        "B2613346PLMB"
-      ],
-      "permits": [
-        {
-          "id": "B2613313FENC",
-          "type": "Fence Permit",
-          "status": "Final",
-          "opened": "2026-08-25",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BFE&capID2=00000&capID3=00365&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2520255ELEC",
-          "type": "Electrical ePermit-New Bldgs & Addtns",
-          "status": "Final",
-          "opened": "2025-12-10",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=07576&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2602996ELEC",
-          "type": "Electrical ePermit-New Bldgs & Addtns",
-          "status": "Final",
-          "opened": "2026-03-02",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=01084&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2602997ELEC",
-          "type": "Limited Energy ePermit",
-          "status": "Final",
-          "opened": "2026-03-02",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=01085&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2603095PLMB",
-          "type": "Plumbing Permit",
-          "status": "Final",
-          "opened": "2026-03-04",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00210&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2603097MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2026-03-04",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=00886&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2604020MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2026-03-23",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01111&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2613346PLMB",
-          "type": "Plumbing Permit",
-          "status": "Final",
-          "opened": "2026-08-26",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00806&agencyCode=SPOKANE&IsToShowInspection="
-        }
-      ],
-      "drbFile": "",
-      "imageUrl": "",
-      "imageCredit": "",
-      "docUrl": "",
-      "docLabel": "",
-      "sourceUrls": [
-        "https://static.spokanecity.org/documents/citycouncil/updated-draft-agendas/2025/03/city-council-updated-draft-agenda-2025-03-31.pdf"
-      ],
-      "autoAdded": true,
-      "fields": [
-        {
-          "label": "Stage",
-          "value": "Complete",
-          "kind": "text"
-        },
-        {
-          "kind": "text",
-          "label": "Building type",
-          "value": "Triplex or fourplex (middle housing)"
-        },
-        {
-          "label": "Housing units",
-          "value": "4",
-          "kind": "text"
-        },
-        {
-          "label": "MFTE contract",
-          "value": "Conditional contract for 4 homes, 12-year exemption; approved March 31, 2025",
-          "kind": "text"
-        },
-        {
-          "label": "Permit application",
-          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BFE&capID2=00000&capID3=00365&agencyCode=SPOKANE&IsToShowInspection=",
-          "kind": "link"
-        },
-        {
-          "label": "Source",
-          "value": "City of Spokane permit records",
-          "kind": "text"
-        }
-      ],
-      "mfteContract": {
-        "date": "2025-03-31",
-        "units": 4,
-        "exemption": 12,
-        "url": "https://static.spokanecity.org/documents/citycouncil/updated-draft-agendas/2025/03/city-council-updated-draft-agenda-2025-03-31.pdf"
-      },
-      "buildingType": "Triplex or fourplex",
-      "buildingTypeInferred": true,
-      "middleHousing": true,
-      "neighborhoodCouncil": "East Central",
-      "councilDistrict": 2,
-      "parcels": [
-        "35223.1426"
-      ],
-      "zone": "R1",
-      "zoneBase": "R1",
-      "zoneGroup": "Residential",
-      "zoneName": "Residential",
-      "transitMiles": 0.72,
-      "transitStop": "Sprague @ Haven",
-      "transitRoutes": [
-        "9"
-      ],
-      "walk": {
-        "grocery": 1,
-        "school": 0,
-        "park": 2,
-        "library": 0,
-        "food": 2,
-        "nearestGrocery": {
-          "name": "Fred Meyer",
-          "miles": 0.4
-        }
-      },
-      "historicDistrict": "",
-      "mfteArea": "STIA",
-      "oz2": true,
-      "qct": true,
-      "tract": "53063003000",
-      "tractFacts": {
-        "vintage": "ACS 2020\u20132024",
-        "rows": {
-          "renterShare": {
-            "tract": 0.3305,
-            "city": 0.4117
-          },
-          "medianRent": {
-            "tract": 1107.0,
-            "city": 1215.0
-          },
-          "rentBurden": {
-            "tract": 0.7102,
-            "city": 0.5291
-          },
-          "popChange": {
-            "tract": -0.0406,
-            "city": 0.0961
-          }
-        }
-      },
-      "fireHazard": 0,
-      "wui": "",
-      "milestones": [
-        {
-          "date": "2026-03-02",
-          "label": "Building permit filed",
-          "estimated": false
-        },
-        {
-          "date": "2026-03-02",
-          "label": "First trade permit filed; construction likely under way",
-          "estimated": true
-        }
-      ],
-      "stageSinceExact": false,
-      "people": []
-    },
-    {
       "id": "city-b26m0022pdev",
       "name": "1320 W 12th Ave Fourplex",
       "address": "1320 W 12th Ave",
@@ -17899,201 +17488,6 @@
       "people": []
     },
     {
-      "id": "city-b2602194elec",
-      "name": "Multifamily in East Central",
-      "address": "",
-      "neighborhood": "East Central",
-      "parcelId": "35223.1616",
-      "lat": 47.64662814796683,
-      "lng": -117.36475157672429,
-      "status": "Complete",
-      "statusUpdated": "2026-02-13",
-      "stageSource": "city permit records: every new-building electrical permit is finaled (the building permit isn't on the city's map)",
-      "lastVerified": "2026-12-01",
-      "projectType": "Triplex or fourplex",
-      "units": 4,
-      "unitsSource": "electrical permit description",
-      "stories": null,
-      "description": "",
-      "permitNumbers": [
-        "B2614278FENC",
-        "B2520257ELEC",
-        "B2601331MECH",
-        "B2601587MECH",
-        "B2601585PLMB",
-        "B2602194ELEC",
-        "B2614280PLMB"
-      ],
-      "permits": [
-        {
-          "id": "B2614278FENC",
-          "type": "Fence Permit",
-          "status": "Final",
-          "opened": "2026-09-11",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BFE&capID2=00000&capID3=00398&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2520257ELEC",
-          "type": "Electrical ePermit-New Bldgs & Addtns",
-          "status": "Final",
-          "opened": "2025-12-10",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=07578&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2601331MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2026-01-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=00403&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2601587MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2026-02-03",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=00475&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2601585PLMB",
-          "type": "Plumbing Permit",
-          "status": "Final",
-          "opened": "2026-02-03",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00098&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2602194ELEC",
-          "type": "Electrical ePermit-New Bldgs & Addtns",
-          "status": "Final",
-          "opened": "2026-02-13",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00788&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2614280PLMB",
-          "type": "Plumbing Permit",
-          "status": "Final",
-          "opened": "2026-09-11",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00860&agencyCode=SPOKANE&IsToShowInspection="
-        }
-      ],
-      "drbFile": "",
-      "imageUrl": "",
-      "imageCredit": "",
-      "docUrl": "",
-      "docLabel": "",
-      "sourceUrls": [
-        "https://static.spokanecity.org/documents/citycouncil/draft-agendas/2025/06/city-council-draft-agenda-2025-06-02.pdf"
-      ],
-      "autoAdded": true,
-      "fields": [
-        {
-          "label": "Stage",
-          "value": "Complete",
-          "kind": "text"
-        },
-        {
-          "kind": "text",
-          "label": "Building type",
-          "value": "Triplex or fourplex (middle housing)"
-        },
-        {
-          "label": "Housing units",
-          "value": "4",
-          "kind": "text"
-        },
-        {
-          "label": "MFTE contract",
-          "value": "Conditional contract for 8 homes; approved June 2, 2025",
-          "kind": "text"
-        },
-        {
-          "label": "Permit application",
-          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BFE&capID2=00000&capID3=00398&agencyCode=SPOKANE&IsToShowInspection=",
-          "kind": "link"
-        },
-        {
-          "label": "Source",
-          "value": "City of Spokane permit records",
-          "kind": "text"
-        }
-      ],
-      "mfteContract": {
-        "date": "2025-06-02",
-        "units": 8,
-        "exemption": null,
-        "url": "https://static.spokanecity.org/documents/citycouncil/draft-agendas/2025/06/city-council-draft-agenda-2025-06-02.pdf"
-      },
-      "buildingType": "Triplex or fourplex",
-      "buildingTypeInferred": true,
-      "middleHousing": true,
-      "neighborhoodCouncil": "East Central",
-      "councilDistrict": 2,
-      "parcels": [
-        "35223.1616"
-      ],
-      "zone": "R1",
-      "zoneBase": "R1",
-      "zoneGroup": "Residential",
-      "zoneName": "Residential",
-      "transitMiles": 0.74,
-      "transitStop": "Sprague @ Haven",
-      "transitRoutes": [
-        "9"
-      ],
-      "walk": {
-        "grocery": 1,
-        "school": 0,
-        "park": 2,
-        "library": 0,
-        "food": 2,
-        "nearestGrocery": {
-          "name": "Fred Meyer",
-          "miles": 0.4
-        }
-      },
-      "historicDistrict": "",
-      "mfteArea": "STIA",
-      "oz2": true,
-      "qct": true,
-      "tract": "53063003000",
-      "tractFacts": {
-        "vintage": "ACS 2020\u20132024",
-        "rows": {
-          "renterShare": {
-            "tract": 0.3305,
-            "city": 0.4117
-          },
-          "medianRent": {
-            "tract": 1107.0,
-            "city": 1215.0
-          },
-          "rentBurden": {
-            "tract": 0.7102,
-            "city": 0.5291
-          },
-          "popChange": {
-            "tract": -0.0406,
-            "city": 0.0961
-          }
-        }
-      },
-      "fireHazard": 0,
-      "wui": "",
-      "milestones": [
-        {
-          "date": "2026-02-13",
-          "label": "Building permit filed",
-          "estimated": false
-        },
-        {
-          "date": "2026-02-13",
-          "label": "First trade permit filed; construction likely under way",
-          "estimated": true
-        }
-      ],
-      "stageSinceExact": false,
-      "people": []
-    },
-    {
       "id": "city-b25m0091pdev",
       "name": "Moody Apartments",
       "address": "5484 S Freya St",
@@ -18506,22 +17900,22 @@
         "B2510514BLDR",
         "B2510834BLDR",
         "B2510838BLDR",
+        "P2507070SEFC",
+        "P2507072WTAP",
+        "P2507073WTAP",
         "P2507068SEFC",
         "P2507071WTAP",
         "P2507074WMTR",
         "P2507075WMTR",
         "P2507076WMTR",
-        "P2507070SEFC",
-        "P2507072WTAP",
-        "P2507073WTAP",
         "B2601486ELEC",
-        "B2605081MECH",
         "B2605083MECH",
+        "B2605081MECH",
         "B2605082MECH",
         "B2606350ELEC",
         "B2606351ELEC",
-        "B2607119PLMB",
         "B2607121PLMB",
+        "B2607119PLMB",
         "B2607120PLMB"
       ],
       "permits": [
@@ -18545,6 +17939,27 @@
           "status": "Issued",
           "opened": "2025-07-01",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=00752&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2507070SEFC",
+          "type": "Sewer Full Connect",
+          "status": "Final",
+          "opened": "2025-12-29",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PSB&capID2=00000&capID3=02589&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2507072WTAP",
+          "type": "Water Tap Permit",
+          "status": "Final",
+          "opened": "2025-12-29",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00661&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2507073WTAP",
+          "type": "Water Tap Permit",
+          "status": "Final",
+          "opened": "2025-12-29",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00662&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "P2507068SEFC",
@@ -18582,27 +17997,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWM&capID2=00000&capID3=00495&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "P2507070SEFC",
-          "type": "Sewer Full Connect",
-          "status": "Final",
-          "opened": "2025-12-29",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PSB&capID2=00000&capID3=02589&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2507072WTAP",
-          "type": "Water Tap Permit",
-          "status": "Final",
-          "opened": "2025-12-29",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00661&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2507073WTAP",
-          "type": "Water Tap Permit",
-          "status": "Final",
-          "opened": "2025-12-29",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00662&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2601486ELEC",
           "type": "Electrical ePermit-New Bldgs & Addtns",
           "status": "Issued",
@@ -18610,18 +18004,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00542&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2605081MECH",
-          "type": "Mechanical Permit",
-          "status": "Issued",
-          "opened": "2026-04-09",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01378&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2605083MECH",
           "type": "Mechanical Permit",
           "status": "Issued",
           "opened": "2026-04-09",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01380&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2605081MECH",
+          "type": "Mechanical Permit",
+          "status": "Issued",
+          "opened": "2026-04-09",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01378&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2605082MECH",
@@ -18645,18 +18039,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=02305&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2607119PLMB",
-          "type": "Plumbing Permit",
-          "status": "Issued",
-          "opened": "2026-05-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00424&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2607121PLMB",
           "type": "Plumbing Permit",
           "status": "Issued",
           "opened": "2026-05-14",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00426&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2607119PLMB",
+          "type": "Plumbing Permit",
+          "status": "Issued",
+          "opened": "2026-05-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00424&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2607120PLMB",
@@ -20020,16 +19414,16 @@
       "permitNumbers": [
         "B2511463BLDR",
         "B2511464BLDR",
-        "B2600529ELEC",
         "B2600534ELEC",
-        "B2602267MECH",
-        "B2602269MECH",
+        "B2600529ELEC",
         "B2602270MECH",
         "B2602272MECH",
-        "B2603502PLMB",
+        "B2602267MECH",
+        "B2602269MECH",
         "B2603503PLMB",
-        "B2608548MECH",
-        "B2608550MECH"
+        "B2603502PLMB",
+        "B2608550MECH",
+        "B2608548MECH"
       ],
       "permits": [
         {
@@ -20047,13 +19441,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=00787&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2600529ELEC",
-          "type": "Electrical ePermit-New Bldgs & Addtns",
-          "status": "Final",
-          "opened": "2026-01-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00183&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2600534ELEC",
           "type": "Electrical ePermit-New Bldgs & Addtns",
           "status": "Final",
@@ -20061,18 +19448,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00187&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2602267MECH",
-          "type": "Mechanical Permit",
+          "id": "B2600529ELEC",
+          "type": "Electrical ePermit-New Bldgs & Addtns",
           "status": "Final",
-          "opened": "2026-02-16",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=00652&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2602269MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2026-02-16",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=00653&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2026-01-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00183&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2602270MECH",
@@ -20089,11 +19469,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=00655&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2603502PLMB",
-          "type": "Plumbing Permit",
+          "id": "B2602267MECH",
+          "type": "Mechanical Permit",
           "status": "Final",
-          "opened": "2026-03-12",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00237&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2026-02-16",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=00652&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2602269MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2026-02-16",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=00653&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2603503PLMB",
@@ -20103,11 +19490,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00238&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2608548MECH",
-          "type": "Mechanical Permit",
+          "id": "B2603502PLMB",
+          "type": "Plumbing Permit",
           "status": "Final",
-          "opened": "2026-06-09",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=02191&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2026-03-12",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00237&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2608550MECH",
@@ -20115,6 +19502,13 @@
           "status": "Final",
           "opened": "2026-06-09",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=02193&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2608548MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2026-06-09",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=02191&agencyCode=SPOKANE&IsToShowInspection="
         }
       ],
       "drbFile": "",
@@ -25794,9 +25188,9 @@
         "P2403194WTAP",
         "P2403195WTAP",
         "P2403202WTAP",
-        "P2406685WMTR",
         "P2406687WMTR",
         "P2406688WMTR",
+        "P2406685WMTR",
         "P2407061SEBL",
         "P2407064SEBL",
         "P2500092SEBL",
@@ -25807,15 +25201,15 @@
         "P2500097SEBL",
         "B2502054SWIM",
         "P2501869WARE",
-        "P2502294WMTR",
         "P2502293WTAP",
-        "P2503795SEFC",
-        "P2503792SEFC",
-        "P2503794SEFC",
-        "P2503793SEFC",
-        "P2503797SEFC",
+        "P2502294WMTR",
         "P2503791SEFC",
+        "P2503792SEFC",
+        "P2503793SEFC",
+        "P2503794SEFC",
+        "P2503795SEFC",
         "P2503796SEFC",
+        "P2503797SEFC",
         "B2606372FENC",
         "P2603633WARE",
         "B2501255ELEC",
@@ -25826,27 +25220,27 @@
         "B2505287PLMB",
         "B2505518ELEC",
         "B2505580ELEC",
-        "B2505609ELEC",
         "B2505601PLMB",
+        "B2505609ELEC",
         "B2506136ELEC",
         "B2506311PLMB",
         "B2506948ELEC",
         "B2506949ELEC",
         "B2506923PLMB",
         "B2507854MECH",
-        "B2508035PLMB",
-        "B2508054MECH",
-        "B2508055MECH",
-        "B2508009MECH",
         "B2508056MECH",
+        "B2508054MECH",
+        "B2508035PLMB",
         "B2508053MECH",
+        "B2508009MECH",
+        "B2508055MECH",
         "B2510197PLMB",
-        "B2510200PLMB",
         "B2510199PLMB",
+        "B2510200PLMB",
         "B2510705PLMB",
-        "B2513553MECH",
-        "B2513514ELEC",
         "B2513552MECH",
+        "B2513514ELEC",
+        "B2513553MECH",
         "B2513846ELEC",
         "B2513845ELEC",
         "B2513969ELEC",
@@ -25866,16 +25260,16 @@
         "B2518981MECH",
         "B2519048MECH",
         "B2519049MECH",
-        "B2519150MECH",
         "B2519149MECH",
-        "B2519152MECH",
+        "B2519150MECH",
         "B2519151MECH",
+        "B2519152MECH",
         "B2519292MECH",
         "B2519380ELEC",
         "B2519465PLMB",
         "B2520209ELEC",
-        "B2520211ELEC",
         "B2520210ELEC",
+        "B2520211ELEC",
         "B2600281ELEC",
         "B2600988ELEC",
         "B2601179ELEC",
@@ -25884,17 +25278,17 @@
         "B2604292MECH",
         "B2604859ELEC",
         "B2606329MECH",
+        "B2606632PLMB",
         "B2606656PLMB",
         "B2606657PLMB",
-        "B2606632PLMB",
         "B2606959ELEC",
         "B2607398MECH",
         "B2608673ELEC",
         "B2609349ELEC",
-        "B2609448PLMB",
         "B2609446PLMB",
-        "B2609449PLMB",
         "B2609447PLMB",
+        "B2609448PLMB",
+        "B2609449PLMB",
         "B2609762MECH",
         "B2611381MECH",
         "B2612062ELEC",
@@ -26232,13 +25626,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=24PWT&capID2=00000&capID3=00255&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "P2406685WMTR",
-          "type": "Water Meter Permit",
-          "status": "Final",
-          "opened": "2024-11-25",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=24PWM&capID2=00000&capID3=00550&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "P2406687WMTR",
           "type": "Water Meter Permit",
           "status": "Final",
@@ -26251,6 +25638,13 @@
           "status": "Final",
           "opened": "2024-11-25",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=24PWM&capID2=00000&capID3=00553&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2406685WMTR",
+          "type": "Water Meter Permit",
+          "status": "Final",
+          "opened": "2024-11-25",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=24PWM&capID2=00000&capID3=00550&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "P2407061SEBL",
@@ -26323,13 +25717,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25CAP&capID2=00000&capID3=00CJH&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "P2502294WMTR",
-          "type": "Water Meter Permit",
-          "status": "Final",
-          "opened": "2025-05-02",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWM&capID2=00000&capID3=00188&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "P2502293WTAP",
           "type": "Water Tap Permit",
           "status": "Final",
@@ -26337,39 +25724,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00179&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "P2503795SEFC",
-          "type": "Sewer Full Connect",
+          "id": "P2502294WMTR",
+          "type": "Water Meter Permit",
           "status": "Final",
-          "opened": "2025-07-10",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PSB&capID2=00000&capID3=01401&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2503792SEFC",
-          "type": "Sewer Full Connect",
-          "status": "Final",
-          "opened": "2025-07-10",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PSB&capID2=00000&capID3=01398&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2503794SEFC",
-          "type": "Sewer Full Connect",
-          "status": "Final",
-          "opened": "2025-07-10",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PSB&capID2=00000&capID3=01400&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2503793SEFC",
-          "type": "Sewer Full Connect",
-          "status": "Final",
-          "opened": "2025-07-10",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PSB&capID2=00000&capID3=01399&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2503797SEFC",
-          "type": "Sewer Full Connect",
-          "status": "Final",
-          "opened": "2025-07-10",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PSB&capID2=00000&capID3=01403&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2025-05-02",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWM&capID2=00000&capID3=00188&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "P2503791SEFC",
@@ -26379,11 +25738,46 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PSB&capID2=00000&capID3=01397&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
+          "id": "P2503792SEFC",
+          "type": "Sewer Full Connect",
+          "status": "Final",
+          "opened": "2025-07-10",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PSB&capID2=00000&capID3=01398&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2503793SEFC",
+          "type": "Sewer Full Connect",
+          "status": "Final",
+          "opened": "2025-07-10",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PSB&capID2=00000&capID3=01399&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2503794SEFC",
+          "type": "Sewer Full Connect",
+          "status": "Final",
+          "opened": "2025-07-10",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PSB&capID2=00000&capID3=01400&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2503795SEFC",
+          "type": "Sewer Full Connect",
+          "status": "Final",
+          "opened": "2025-07-10",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PSB&capID2=00000&capID3=01401&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
           "id": "P2503796SEFC",
           "type": "Sewer Full Connect",
           "status": "Final",
           "opened": "2025-07-10",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PSB&capID2=00000&capID3=01402&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2503797SEFC",
+          "type": "Sewer Full Connect",
+          "status": "Final",
+          "opened": "2025-07-10",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PSB&capID2=00000&capID3=01403&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2606372FENC",
@@ -26456,18 +25850,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=02190&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2505609ELEC",
-          "type": "Electrical ePermit-New Bldgs & Addtns",
-          "status": "Final",
-          "opened": "2025-04-08",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=02198&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2505601PLMB",
           "type": "Plumbing Permit",
           "status": "Final",
           "opened": "2025-04-08",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00346&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2505609ELEC",
+          "type": "Electrical ePermit-New Bldgs & Addtns",
+          "status": "Final",
+          "opened": "2025-04-08",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=02198&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2506136ELEC",
@@ -26512,11 +25906,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01905&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2508035PLMB",
-          "type": "Plumbing Permit",
+          "id": "B2508056MECH",
+          "type": "Mechanical Permit",
           "status": "Final",
           "opened": "2025-05-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00502&agencyCode=SPOKANE&IsToShowInspection="
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01958&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2508054MECH",
@@ -26526,25 +25920,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01956&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2508055MECH",
-          "type": "Mechanical Permit",
-          "status": "Closed",
-          "opened": "2025-05-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01957&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2508009MECH",
-          "type": "Mechanical Permit",
-          "status": "Closed",
-          "opened": "2025-05-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01940&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2508056MECH",
-          "type": "Mechanical Permit",
+          "id": "B2508035PLMB",
+          "type": "Plumbing Permit",
           "status": "Final",
           "opened": "2025-05-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01958&agencyCode=SPOKANE&IsToShowInspection="
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00502&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2508053MECH",
@@ -26554,18 +25934,25 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01955&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
+          "id": "B2508009MECH",
+          "type": "Mechanical Permit",
+          "status": "Closed",
+          "opened": "2025-05-19",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01940&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2508055MECH",
+          "type": "Mechanical Permit",
+          "status": "Closed",
+          "opened": "2025-05-19",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01957&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
           "id": "B2510197PLMB",
           "type": "Plumbing Permit",
           "status": "Final",
           "opened": "2025-06-23",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00624&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2510200PLMB",
-          "type": "Plumbing Permit",
-          "status": "Issued",
-          "opened": "2025-06-23",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00626&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2510199PLMB",
@@ -26575,6 +25962,13 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00625&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
+          "id": "B2510200PLMB",
+          "type": "Plumbing Permit",
+          "status": "Issued",
+          "opened": "2025-06-23",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00626&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
           "id": "B2510705PLMB",
           "type": "Plumbing Permit",
           "status": "Final",
@@ -26582,11 +25976,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00667&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2513553MECH",
+          "id": "B2513552MECH",
           "type": "Mechanical Permit",
           "status": "Final",
           "opened": "2025-08-12",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=03412&agencyCode=SPOKANE&IsToShowInspection="
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=03411&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2513514ELEC",
@@ -26596,11 +25990,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=05077&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2513552MECH",
+          "id": "B2513553MECH",
           "type": "Mechanical Permit",
           "status": "Final",
           "opened": "2025-08-12",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=03411&agencyCode=SPOKANE&IsToShowInspection="
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=03412&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2513846ELEC",
@@ -26736,13 +26130,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04824&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2519150MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-11-17",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04855&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2519149MECH",
           "type": "Mechanical Permit",
           "status": "Final",
@@ -26750,11 +26137,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04854&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2519152MECH",
+          "id": "B2519150MECH",
           "type": "Mechanical Permit",
-          "status": "Issued",
+          "status": "Final",
           "opened": "2025-11-17",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04857&agencyCode=SPOKANE&IsToShowInspection="
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04855&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2519151MECH",
@@ -26762,6 +26149,13 @@
           "status": "Final",
           "opened": "2025-11-17",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04856&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2519152MECH",
+          "type": "Mechanical Permit",
+          "status": "Issued",
+          "opened": "2025-11-17",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04857&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2519292MECH",
@@ -26792,18 +26186,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=07556&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2520211ELEC",
-          "type": "Limited Energy ePermit",
-          "status": "Issued",
-          "opened": "2025-12-10",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=07558&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2520210ELEC",
           "type": "Limited Energy ePermit",
           "status": "Final",
           "opened": "2025-12-10",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=07557&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2520211ELEC",
+          "type": "Limited Energy ePermit",
+          "status": "Issued",
+          "opened": "2025-12-10",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=07558&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2600281ELEC",
@@ -26862,6 +26256,13 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01654&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
+          "id": "B2606632PLMB",
+          "type": "Plumbing Permit",
+          "status": "Final",
+          "opened": "2026-05-06",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00397&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
           "id": "B2606656PLMB",
           "type": "Plumbing Permit",
           "status": "Final",
@@ -26874,13 +26275,6 @@
           "status": "Final",
           "opened": "2026-05-06",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00399&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2606632PLMB",
-          "type": "Plumbing Permit",
-          "status": "Final",
-          "opened": "2026-05-06",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00397&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2606959ELEC",
@@ -26911,13 +26305,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=03322&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2609448PLMB",
-          "type": "Plumbing Permit",
-          "status": "Final",
-          "opened": "2026-06-23",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00557&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2609446PLMB",
           "type": "Plumbing Permit",
           "status": "Final",
@@ -26925,18 +26312,25 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00555&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2609449PLMB",
-          "type": "Plumbing Permit",
-          "status": "Issued",
-          "opened": "2026-06-23",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00558&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2609447PLMB",
           "type": "Plumbing Permit",
           "status": "Final",
           "opened": "2026-06-23",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00556&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2609448PLMB",
+          "type": "Plumbing Permit",
+          "status": "Final",
+          "opened": "2026-06-23",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00557&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2609449PLMB",
+          "type": "Plumbing Permit",
+          "status": "Issued",
+          "opened": "2026-06-23",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00558&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2609762MECH",

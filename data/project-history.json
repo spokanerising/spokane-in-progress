@@ -540,6 +540,11 @@
   "since": "2026-11-05",
   "stage": "Pre-Application"
  },
+ "hand-st-agnes-family-haven": {
+  "exact": false,
+  "since": "2026-05-31",
+  "stage": "Complete"
+ },
  "mfte-1728-e-hartson-ave": {
   "exact": false,
   "since": "2025-10-22",
