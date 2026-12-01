@@ -10,9 +10,6 @@ on:
   schedule:
     - cron: "23 11 * * *"   # every day, about 3:23am Pacific
   workflow_dispatch:        # the "Run workflow" button
-  push:                     # TEMPORARY, for checking this pull request; removed before merging
-    branches: [news-phase-1]
-    paths: ["news.py", "data/news-sources.json", ".github/workflows/news.yml"]
 
 permissions:
   contents: write

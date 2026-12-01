@@ -230,6 +230,18 @@ with tempfile.TemporaryDirectory() as tmp:
     news.main(["--rematch"])
     check(not json.load(open(news.CANDIDATES)), "unreviewed suggestions expire")
 
+    # An archive map that fails waits for tomorrow, and is skipped after 3 nights.
+    PAGES.pop("https://www.spokesman.com/sitemap.xml")
+    news.time.sleep = lambda s: None   # the retry's pause
+    os.remove(news.ARCHIVE)
+    for night in range(1, 4):
+        news.main([])
+        st = json.load(open(news.ARCHIVE))["The Spokesman-Review"]
+        if night < 3:
+            check(st["todo"] == ["https://www.spokesman.com/sitemap.xml"] and st["fails"][st["todo"][0]] == night,
+                  f"night {night}: still waiting, tried once that night: {st}")
+    check(not st["todo"] and "https://www.spokesman.com/sitemap.xml" in st["done"], "skipped after 3 nights")
+
     # A robots.txt that says no is obeyed.
     PAGES["https://www.spokesman.com/robots.txt"] = "User-agent: *\nDisallow: /stories/\n"
     news.TODAY = date.today()

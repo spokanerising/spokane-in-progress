@@ -569,12 +569,16 @@ def archive_pass(web, sources, index, state, known, log):
             maps_read += 1
             status, text = web.get(url, limit=40_000_000, retry=True)
             if status != 200:
-                log.append(f"{o['name']} archive: {url} answered {status}; trying again tomorrow")
-                st["todo"].append(url)
-                st.setdefault("fails", {})[url] = st.get("fails", {}).get(url, 0) + 1
-                if st["fails"][url] >= RETRIES:
-                    st["todo"].remove(url)
-                    st["done"].append(url)
+                # Back to the front of the line; this outlet waits until tomorrow.
+                # After RETRIES nights of failing, the map is skipped.
+                fails = st.setdefault("fails", {})
+                fails[url] = fails.get(url, 0) + 1
+                if fails[url] < RETRIES:
+                    st["todo"].insert(0, url)
+                    log.append(f"{o['name']} archive: {url} answered {status}; trying again tomorrow")
+                    break
+                log.append(f"{o['name']} archive: {url} answered {status} {RETRIES} nights running; skipped")
+                st["done"].append(url)
                 continue
             subs = sub_sitemaps(text)
             if subs:
