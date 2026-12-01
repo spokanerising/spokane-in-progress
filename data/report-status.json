@@ -7,8 +7,8 @@
    "to": "2026-11-22"
   },
   "count": 5,
-  "expected": "2026-11-22",
-  "overdue": false,
+  "expected": "2026-11-29",
+  "overdue": true,
   "missing": [
    {
     "week": "2026-01-04",
@@ -679,6 +679,22 @@
       "date": "2026-11-16",
       "label": "Mon., Nov. 16",
       "url": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-11-16.pdf"
+     }
+    ]
+   },
+   {
+    "week": "2026-11-29",
+    "label": "Week ending Nov. 29",
+    "links": [
+     {
+      "date": "2026-11-29",
+      "label": "Sun., Nov. 29",
+      "url": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-11-29.pdf"
+     },
+     {
+      "date": "2026-11-30",
+      "label": "Mon., Nov. 30",
+      "url": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-11-30.pdf"
      }
     ]
    }

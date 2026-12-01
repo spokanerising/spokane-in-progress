@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-11-30T08:02:55.148190+00:00",
+ "builtAt": "2026-12-01T00:59:36.496270+00:00",
  "projects": {
   "B2607616BLDC": [
    "MHIG Sinto Multi-Family: stage moved from Approved to Under Construction by the city's permit records (water meter permit filed since the building permit). Nothing to do unless that's wrong."
@@ -12,7 +12,6 @@
   ]
  },
  "other": [
-  "The city's plat map didn't answer (Invalid or missing input parameters.). Used the copy from 2026-11-29T19:55:10+00:00.",
   "Canyon Bluff Apartments: no parcel_id, and the city's permit map doesn't have B25M0067PDEV. Fill lat/lng in by hand. Skipped.",
   "St. Agnes Family Haven: no parcel_id, and the city's permit map doesn't have B2513640, B2513641. Fill lat/lng in by hand. Skipped.",
   "Monthly: Canyon Bluff Apartments (168 units) has no street address. Not mapped.",
@@ -23,6 +22,9 @@
   "Awards: VOA Eastern Washington and Northern Idaho isn't on the map and has no address to place it.",
   "Awards: The Collins Building isn't on the map and has no address to place it.",
   "Awards: Cornerstone Courtyard isn't on the map and has no address to place it.",
-  "Awards: Chalice Place isn't on the map and has no address to place it."
+  "Awards: Chalice Place isn't on the map and has no address to place it.",
+  "Edit 2026/11/20261128T193133Z-city-b25m0055pdev-8acb74.json for \"city-b25m0055pdev\": no project has that id or any of its permit numbers. Not applied.",
+  "No longer on the map: Latinos En Spokane Cultural Center and Housing (\"city-b25m0052pdev\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Broadway & Walnut Apartments (\"city-b25m0055pdev\", Pre-Application on the last build). Nothing to do if that's expected."
  ]
 }

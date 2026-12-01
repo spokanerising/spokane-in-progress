@@ -427,30 +427,6 @@
    "note": ""
   }
  ],
- "city-b25m0055pdev": [
-  {
-   "at": "2026-11-28T19:31:33Z",
-   "file": "2026/11/20261128T193133Z-city-b25m0055pdev-8acb74.json",
-   "set": {
-    "description": "New multifamily development; interior corridor with elevator. R-2 occupancy with S-2. Grade level structured parking with building above; number of stories/units TBD. The development team is currently considering either a 4-story building or 5-over-1 podium. Type VA construction; if podium, VA over IA. Project may consider IV-C.",
-    "units": 53,
-    "stories": 6,
-    "sqft": 63600,
-    "parking": 49,
-    "architect": "PRESS Architecture"
-   },
-   "was": {
-    "description": null,
-    "units": null,
-    "stories": null,
-    "sqft": null,
-    "parking": null,
-    "architect": null
-   },
-   "unset": [],
-   "note": ""
-  }
- ],
  "city-b25m0098pdev": [
   {
    "at": "2026-11-28T19:32:18Z",
