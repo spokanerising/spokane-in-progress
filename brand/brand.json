@@ -115,7 +115,9 @@
     "fire-3":      { "value": "#e5b46b", "use": "Wildfire hazard: moderate." },
     "fire-4":      { "value": "#cf7a3e", "use": "Wildfire hazard: high." },
     "fire-5":      { "value": "#9e3d22", "use": "Wildfire hazard: very high." },
-    "line-wui":    { "value": "#b3361f", "use": "Outline layer: the city's wildland-urban interface (short dashes, light tint)." }
+    "line-wui":    { "value": "#b3361f", "use": "Outline layer: the city's wildland-urban interface (short dashes, light tint)." },
+    "line-hood":   { "value": "#6b6359", "use": "Outline layer: neighborhood council areas (thin, solid, names at street zoom)." },
+    "line-district":{ "value": "#2b2b2b", "use": "Outline layer: City Council districts (wide, soft, numbered)." }
   },
 
   "stages": [
@@ -176,7 +178,9 @@
       "fire-3":      { "value": "#7a5a2b", "use": "" },
       "fire-4":      { "value": "#a35a2a", "use": "" },
       "fire-5":      { "value": "#d0553a", "use": "" },
-      "line-wui":    { "value": "#f0785a", "use": "" }
+      "line-wui":    { "value": "#f0785a", "use": "" },
+      "line-hood":   { "value": "#a39d93", "use": "" },
+      "line-district":{ "value": "#e6e1d8", "use": "" }
     },
     "stages": [
       { "name": "Pre-Application",    "color": "#febe66" },
