@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-01T07:41:42.402815+00:00",
+ "builtAt": "2026-12-01T07:42:43.809535+00:00",
  "projects": {
   "B2607616BLDC": [
    "MHIG Sinto Multi-Family: stage moved from Approved to Under Construction by the city's permit records (water meter permit filed since the building permit). Nothing to do unless that's wrong."
@@ -12,11 +12,32 @@
   ],
   "hand-st-agnes-family-haven": [
    "St. Agnes Family Haven: stage moved from Approved to Complete by the city's permit records (every building permit is finaled). Nothing to do unless that's wrong."
+  ],
+  "city-b25m0111pdev": [
+   "Hamblen Condos: you set 16 units; city monthly permit report (as of 2026-08-01) now says 8. Yours is shown."
+  ],
+  "city-b26m0029pdev": [
+   "Maxwell Apartments: you set 24 units; city monthly permit report (as of 2026-08-01) now says 18. Yours is shown."
   ]
  },
  "other": [
   "Canyon Bluff Apartments: no parcel_id, and the city's permit map doesn't have B25M0067PDEV. Fill lat/lng in by hand. Skipped.",
+  "Monthly: Kendall Yards Mixed Use-Active Adult (200 units) has no street address. It's in the admin page's list to place by hand.",
   "Monthly: Canyon Bluff Apartments (168 units) has no street address. It's in the admin page's list to place by hand.",
+  "Monthly: Stirling Heights Townhomes (27 bldgs) (111 units) has no street address. It's in the admin page's list to place by hand.",
+  "Monthly: Casa Mia (12 units) has no street address. It's in the admin page's list to place by hand.",
+  "Monthly: Chestnut St Apartments (9 units) has no street address. It's in the admin page's list to place by hand.",
+  "Monthly: couldn't place New 3 story 4 unit residential building. _x000D_\n_x000D_\n All trade permits to be pulled separately at \"4510 N WILLY LN, Spokane, Washington\". It's in the admin page's list to place by hand.",
+  "Monthly: couldn't place New 3 story 4 unit residential building. _x000D_\n_x000D_\n All trade permits to be pulled separately at \"4484 N WILLY LN, Spokane, Washington\". It's in the admin page's list to place by hand.",
+  "Monthly: couldn't place New 3 story 4 unit residential building. _x000D_\n_x000D_\n All trade permits to be pulled separately at \"4444 N WILLY LN, Spokane, Washington\". It's in the admin page's list to place by hand.",
+  "Monthly: couldn't place New 3 story 4 unit residential building. _x000D_\n_x000D_\n All trade permits to be pulled separately at \"4416 N WILLY LN, Spokane, Washington\". It's in the admin page's list to place by hand.",
+  "Monthly: couldn't place New 1 story 4 unit residential building. _x000D_\n_x000D_\n All trade permits to be pulled separately at \"4421 N MANZO LN, Spokane, Washington\". It's in the admin page's list to place by hand.",
+  "Monthly: couldn't place New 1 story 4 unit residential building. _x000D_\n_x000D_\n All trade permits to be pulled separately at \"4475 N MANZO LN, Spokane, Washington\". It's in the admin page's list to place by hand.",
+  "Monthly: couldn't place New 1 story 4 unit residential building. _x000D_\n_x000D_\n All trade permits to be pulled separately at \"4511 N MANZO LN, Spokane, Washington\". It's in the admin page's list to place by hand.",
+  "Monthly: 15th Ave Townhouses (4 units) has no street address. It's in the admin page's list to place by hand.",
+  "Monthly: 15th & Helena Duplexes (4 units) has no street address. It's in the admin page's list to place by hand.",
+  "Monthly: couldn't place New 3 story 3 unit residential building. _x000D_\n_x000D_\n All trade permits to be pulled separately at \"4411 N MANZO LN, Spokane, Washington\". It's in the admin page's list to place by hand.",
+  "Plat: couldn't look up the parcel under Avey Townhomes Short Plat (HTTP Error 403: Forbidden).",
   "MFTE: added Woodbee Apartments (12 homes) from its contract. Hide it in the editor if it's already on the map under another address.",
   "MFTE: added 1728 E Hartson Ave Multifamily (8 homes) from its contract. Hide it in the editor if it's already on the map under another address.",
   "MFTE: couldn't place the contract for 18 homes at 2808 W Cincinnati St. It's in the admin page's list to place by hand.",
@@ -25,10 +46,11 @@
   "Awards: The Collins Building isn't on the map and has no address to place it.",
   "Awards: Cornerstone Courtyard isn't on the map and has no address to place it.",
   "Awards: Chalice Place isn't on the map and has no address to place it.",
-  "Edit 2026/11/20261128T193133Z-city-b25m0055pdev-8acb74.json for \"city-b25m0055pdev\": no project has that id or any of its permit numbers. Not applied.",
   "Edit 2026/11/20261128T194714Z-city-b2600511bldc-949bc2.json for \"city-b2600511bldc\": no project has that id or any of its permit numbers. Not applied.",
   "Lot sizes: the county parcel service didn't answer (HTTP Error 403: Forbidden); homes per acre is missing for new projects until the next build.",
   "Parcel facts: the county's property service didn't answer (HTTP Error 403: Forbidden); kept the saved readings.",
-  "No longer on the map: Great Northern Flats Apartments (\"city-b2600511bldc\", Approved on the last build). Nothing to do if that's expected."
+  "No longer on the map: 007 Project (6-Story with Parking) (\"city-b24m0105pdev\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Scott Townhomes (\"city-b26m0104pdev\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Stirling Heights Townhomes (\"monthly-b26m0031pdev\", Pre-Application on the last build). Nothing to do if that's expected."
  ]
 }

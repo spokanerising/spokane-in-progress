@@ -494,7 +494,7 @@
  },
  "monthly": {
   "latest": "2026-10",
-  "count": 1,
+  "count": 2,
   "expected": "2026-10",
   "overdue": false,
   "missing": [
@@ -532,11 +532,6 @@
     "month": "2026-07",
     "label": "July 2026",
     "url": "https://static.spokanecity.org/documents/bcc/committees/urban-development/presentations/2026/08/monthly-permit-report.pdf"
-   },
-   {
-    "month": "2026-08",
-    "label": "August 2026",
-    "url": "https://static.spokanecity.org/documents/bcc/committees/urban-development/presentations/2026/09/monthly-permit-report.pdf"
    },
    {
     "month": "2026-09",

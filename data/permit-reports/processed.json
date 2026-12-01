@@ -223,6 +223,10 @@
     "to": "11/22/2026",
     "units": 43
   },
+  "monthly/monthly-permit-report-2026-08.pdf:5100b4fc83ed6fc0:v3": {
+    "read_at": "2026-12-01T07:42:30+00:00",
+    "rows": 384
+  },
   "monthly/monthly-permit-report-2026-10.pdf:8ffee256c749fc5a:v3": {
     "read_at": "2026-11-26T22:36:53+00:00",
     "rows": 37

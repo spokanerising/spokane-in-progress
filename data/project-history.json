@@ -86,12 +86,47 @@
   "since": "2024-01-12",
   "stage": "Pre-Application"
  },
+ "city-b24m0094pdev": {
+  "exact": false,
+  "since": "2024-07-31",
+  "stage": "Pre-Application"
+ },
  "city-b24m0105pdev": {
   "since": "2024-08-23",
   "stage": "Pre-Application"
  },
+ "city-b24m0111pdev": {
+  "exact": false,
+  "since": "2024-09-10",
+  "stage": "Pre-Application"
+ },
+ "city-b24m0122pdev": {
+  "exact": false,
+  "since": "2024-10-08",
+  "stage": "Pre-Application"
+ },
+ "city-b24m0130pdev": {
+  "exact": false,
+  "since": "2024-10-16",
+  "stage": "Pre-Application"
+ },
+ "city-b24m0131pdev": {
+  "exact": false,
+  "since": "2026-10-15",
+  "stage": "Pre-Application"
+ },
+ "city-b24m0145pdev": {
+  "exact": false,
+  "since": "2024-11-25",
+  "stage": "Pre-Application"
+ },
  "city-b24m0146pdev": {
   "since": "2024-11-26",
+  "stage": "Pre-Application"
+ },
+ "city-b24m0151pdev": {
+  "exact": false,
+  "since": "2024-12-16",
   "stage": "Pre-Application"
  },
  "city-b2500228bldc": {
@@ -224,8 +259,18 @@
   "since": "2025-03-06",
   "stage": "Pre-Application"
  },
+ "city-b25m0025pdev": {
+  "exact": false,
+  "since": "2025-03-21",
+  "stage": "Pre-Application"
+ },
  "city-b25m0033pdev": {
   "since": "2025-03-25",
+  "stage": "Pre-Application"
+ },
+ "city-b25m0048pdev": {
+  "exact": false,
+  "since": "2025-05-07",
   "stage": "Pre-Application"
  },
  "city-b25m0052pdev": {
@@ -246,6 +291,11 @@
  },
  "city-b25m0073pdev": {
   "since": "2026-02-24",
+  "stage": "Pre-Application"
+ },
+ "city-b25m0074pdev": {
+  "exact": false,
+  "since": "2025-07-09",
   "stage": "Pre-Application"
  },
  "city-b25m0075pdev": {
@@ -285,6 +335,11 @@
   "stage": "Under Construction"
  },
  "city-b25m0098pdev": {
+  "exact": false,
+  "since": "2025-10-07",
+  "stage": "Pre-Application"
+ },
+ "city-b25m0100pdev": {
   "exact": false,
   "since": "2025-10-07",
   "stage": "Pre-Application"
@@ -448,6 +503,11 @@
   "since": "2026-11-18",
   "stage": "Applied"
  },
+ "city-b26m0019pdev": {
+  "exact": false,
+  "since": "2026-02-24",
+  "stage": "Pre-Application"
+ },
  "city-b26m0022pdev": {
   "since": "2026-02-25",
   "stage": "Pre-Application"
@@ -459,6 +519,11 @@
  "city-b26m0032pdev": {
   "exact": false,
   "since": "2026-03-18",
+  "stage": "Pre-Application"
+ },
+ "city-b26m0034pdev": {
+  "exact": false,
+  "since": "2026-03-27",
   "stage": "Pre-Application"
  },
  "city-b26m0039pdev": {
@@ -534,6 +599,16 @@
   "since": "2026-05-31",
   "stage": "Pre-Application"
  },
+ "monthly-b2403380bldc": {
+  "exact": false,
+  "since": "2026-08-01",
+  "stage": "Approved"
+ },
+ "monthly-b24m0090pdev": {
+  "exact": false,
+  "since": "2026-05-31",
+  "stage": "Pre-Application"
+ },
  "monthly-b2503736": {
   "exact": false,
   "since": "2026-05-31",
@@ -554,6 +629,11 @@
  "plat-adams-townhomes": {
   "exact": false,
   "since": "2024-04-08",
+  "stage": "Pre-Application"
+ },
+ "plat-avey-townhomes": {
+  "exact": false,
+  "since": "2025-09-23",
   "stage": "Pre-Application"
  },
  "plat-crown-ave-townhomes": {

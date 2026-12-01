@@ -36,17 +36,1249 @@
   "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00115&agencyCode=SPOKANE&IsToShowInspection="
  },
  {
-  "key": "B24M0090PDEV",
-  "source": "monthly permit report (Significant PDEV & MFTEs, as of 2026-05-31)",
+  "key": "B26M0031PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-08-01)",
   "permits": [
-   "B24M0090PDEV"
+   "B26M0031PDEV"
   ],
-  "name": "Ray Housing & Community Building",
-  "address": "2607 S Ray",
-  "units": 22,
-  "estCost": 9500000,
-  "date": "2026-05-31",
+  "name": "Stirling Heights Townhomes (27 bldgs)",
+  "address": "",
+  "units": 111,
+  "estCost": null,
+  "date": "2026-08-01",
   "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B24M0105PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-08-01)",
+  "permits": [
+   "B24M0105PDEV"
+  ],
+  "name": "007 Project",
+  "address": "",
+  "units": 64,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2600350BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2600350BLDC"
+  ],
+  "name": "New 3 story, 31 unit active adult apartment building. _x000D_\n_x000D_\n All trade permits to be pulled separately",
+  "address": "1777 E UPRIVER DR, Spokane, Washington",
+  "units": 31,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B24M0152PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-08-01)",
+  "permits": [
+   "B24M0152PDEV"
+  ],
+  "name": "Casa Mia",
+  "address": "",
+  "units": 12,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B25M0002PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-08-01)",
+  "permits": [
+   "B25M0002PDEV"
+  ],
+  "name": "Chestnut St Apartments",
+  "address": "",
+  "units": 9,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B24M0128PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-08-01)",
+  "permits": [
+   "B24M0128PDEV"
+  ],
+  "name": "25th Avenue Apartments",
+  "address": "",
+  "units": 8,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2406567BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2406567BLDC"
+  ],
+  "name": "New 3 story 4 unit residential building. _x000D_\n_x000D_\n All trade permits to be pulled separately",
+  "address": "4510 N WILLY LN, Spokane, Washington",
+  "units": 4,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2406569BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2406569BLDC"
+  ],
+  "name": "New 3 story 4 unit residential building. _x000D_\n_x000D_\n All trade permits to be pulled separately",
+  "address": "4484 N WILLY LN, Spokane, Washington",
+  "units": 4,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2406570BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2406570BLDC"
+  ],
+  "name": "New 3 story 4 unit residential building. _x000D_\n_x000D_\n All trade permits to be pulled separately",
+  "address": "4444 N WILLY LN, Spokane, Washington",
+  "units": 4,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2406571BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2406571BLDC"
+  ],
+  "name": "New 3 story 4 unit residential building. _x000D_\n_x000D_\n All trade permits to be pulled separately",
+  "address": "4416 N WILLY LN, Spokane, Washington",
+  "units": 4,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2406574BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2406574BLDC"
+  ],
+  "name": "New 1 story 4 unit residential building. _x000D_\n_x000D_\n All trade permits to be pulled separately",
+  "address": "4421 N MANZO LN, Spokane, Washington",
+  "units": 4,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2406576BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2406576BLDC"
+  ],
+  "name": "New 1 story 4 unit residential building. _x000D_\n_x000D_\n All trade permits to be pulled separately",
+  "address": "4475 N MANZO LN, Spokane, Washington",
+  "units": 4,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2406577BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2406577BLDC"
+  ],
+  "name": "New 1 story 4 unit residential building. _x000D_\n_x000D_\n All trade permits to be pulled separately",
+  "address": "4511 N MANZO LN, Spokane, Washington",
+  "units": 4,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B25M0017PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-08-01)",
+  "permits": [
+   "B25M0017PDEV"
+  ],
+  "name": "15th Ave Townhouses",
+  "address": "",
+  "units": 4,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B25M0026PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-08-01)",
+  "permits": [
+   "B25M0026PDEV"
+  ],
+  "name": "15th & Helena Duplexes",
+  "address": "",
+  "units": 4,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B26M0042PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-08-01)",
+  "permits": [
+   "B26M0042PDEV"
+  ],
+  "name": "Desmet Student Housing",
+  "address": "",
+  "units": 4,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2406572BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2406572BLDC"
+  ],
+  "name": "New 3 story 3 unit residential building. _x000D_\n_x000D_\n All trade permits to be pulled separately",
+  "address": "4411 N MANZO LN, Spokane, Washington",
+  "units": 3,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2503736BLDC",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2503736BLDC"
+  ],
+  "name": "New 3 story townhouses with 3 dwelling units. _x000D_\n_x000D_\n All trade permits to be pulled separately",
+  "address": "2715 E DALKE LN, Spokane, Washington",
+  "units": 3,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2411064BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2411064BLDR"
+  ],
+  "name": "New shop and ADU -T&T PROPERTIES & INVSTMNTS LLC",
+  "address": "4214 E FREDERICK AVE, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2502258BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2502258BLDR"
+  ],
+  "name": "New ADU with Garage (Garage/Carport/Shed) and changing to ADU - changing loft, storage and work shop area into an ADU._x000D_\n_x000D_\nGarage previously started under Permit B2211099BLDR",
+  "address": "2827 W EVERETT AVE, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2503879BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2503879BLDR"
+  ],
+  "name": "New attached townhouse for Kodiak Lacey Townhouses_x000D_\n_x000D_\n All trade permits pulled separately_x000D_\n_x000D_\nReference B2503736BLDC for review.",
+  "address": "2778 E DALKE LN, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2504017BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2504017BLDR"
+  ],
+  "name": "New 2 Bedroom attached townhouse with attached garage for Kodiak Lacey Townhouses_x000D_\n_x000D_\n All trade permits pulled separately_x000D_\n_x000D_\nReference B2503736BLDC for review.",
+  "address": "2779 E DALKE LN, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2504021BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2504021BLDR"
+  ],
+  "name": "New 2 Bedroom attached townhouse with attached garage for Kodiak Lacey Townhouses_x000D_\n_x000D_\n All trade permits pulled separately_x000D_\n_x000D_\nReference B2503736BLDC for review.",
+  "address": "2765 E DALKE LN, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2504025BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2504025BLDR"
+  ],
+  "name": "New 2 Bedroom attached townhouse with attached garage for Kodiak Lacey Townhouses_x000D_\n_x000D_\n All trade permits pulled separately_x000D_\n_x000D_\nReference B2503736BLDC for review.",
+  "address": "2753 E DALKE LN, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2504028BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2504028BLDR"
+  ],
+  "name": "New 2 Bedroom attached townhouse with attached garage for Kodiak Lacey Townhouses_x000D_\n_x000D_\n All trade permits pulled separately_x000D_\n_x000D_\nReference B2503736BLDC for review.",
+  "address": "2752 E DALKE LN, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2504033BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2504033BLDR"
+  ],
+  "name": "New 2 Bedroom attached townhouse with attached garage for Kodiak Lacey Townhouses_x000D_\n_x000D_\n All trade permits pulled separately_x000D_\n_x000D_\nReference B2503736BLDC for review.",
+  "address": "2739 E DALKE LN, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2504046BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2504046BLDR"
+  ],
+  "name": "New 2 Bedroom attached townhouse with attached garage for Kodiak Lacey Townhouses_x000D_\n_x000D_\n All trade permits pulled separately_x000D_\n_x000D_\nReference B2503736BLDC for review.",
+  "address": "2738 E DALKE LN, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2504047BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2504047BLDR"
+  ],
+  "name": "New 2 Bedroom attached townhouse with attached garage for Kodiak Lacey Townhouses_x000D_\n_x000D_\n All trade permits pulled separately_x000D_\n_x000D_\nReference B2503736BLDC for review.",
+  "address": "2764 E DALKE LN, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2510415BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2510415BLDR"
+  ],
+  "name": "New 1 Bedroom New ADU - detached with garage, covered deck, and air conditioning._x000D_\n_x000D_\nTrade Permits to be pulled separately_x000D_\n_x000D_\nOwner Builder Cannot sell within 1 year of Certificate of Occupancy Issuance",
+  "address": "1015 E 36TH AVE, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2514451BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2514451BLDR"
+  ],
+  "name": "Convert garage into ADU",
+  "address": "814 E NEBRASKA AVE, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2515236BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2515236BLDR"
+  ],
+  "name": "New ADU - detached with garage, covered entry area, and air conditioning.",
+  "address": "3009 E 14TH AVE, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2517549BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2517549BLDR"
+  ],
+  "name": "New single Bedroom ADU - detached with air conditioning.",
+  "address": "2408 W DALTON AVE, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2517759BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2517759BLDR"
+  ],
+  "name": "New 3 Bedroom New SFR - One family house detached with, and air conditioning.",
+  "address": "1689 E GARLAND AVE, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2517761BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2517761BLDR"
+  ],
+  "name": "New 3 Bedroom New SFR - One family house detached with, and air conditioning.",
+  "address": "1683 E GARLAND AVE, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2600703BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2600703BLDR"
+  ],
+  "name": "New 2 Bedroom New SFR - One family house detached with, covered entry area, and air conditioning.",
+  "address": "1518 N ADAMS ST, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2601582BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2601582BLDR"
+  ],
+  "name": "COU - Alteration/Increase Dwelling Units with a current use of Accessory Structure (Garage/Carport/Shed) and changing to ADU - Convert detached garage to a 2 bedroom 1 bath",
+  "address": "2307 E NEBRASKA AVE, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2603238BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2603238BLDR"
+  ],
+  "name": "New 4 Bedroom New SFR - One family house detached with garage, finished basement, covered deck, and air conditioning.",
+  "address": "8509 N TESSA ST, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2603460BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2603460BLDR"
+  ],
+  "name": "New 4 Bedroom New SFR - One family house detached with garage, finished basement, and air conditioning.",
+  "address": "4215 W TOLLIVER CT, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2603626BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2603626BLDR"
+  ],
+  "name": "New Residential Attached Townhome- 2 Bedrooms with Covered Deck, Uncovered Deck and Air Conditioning_x000D_\n_x000D_\nPlan Review Captured under PROJ-26-0010_x000D_\n_x000D_\nAll Trade Permits to be Pulled Separately",
+  "address": "1798 E HARTSON AVE, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2603627BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2603627BLDR"
+  ],
+  "name": "New Residential Attached Townhome- 2 Bedrooms with Covered Deck, Uncovered Deck and Air Conditioning_x000D_\n_x000D_\nPlan Review Captured under PROJ-26-0010_x000D_\n_x000D_\nAll Trade Permits to be Pulled Separately",
+  "address": "1792 E HARTSON AVE, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2603628BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2603628BLDR"
+  ],
+  "name": "New Residential Attached Townhome- 2 Bedrooms with Covered Deck, Uncovered Deck and Air Conditioning_x000D_\n_x000D_\nPlan Review Captured under PROJ-26-0010_x000D_\n_x000D_\nAll Trade Permits to be Pulled Separately",
+  "address": "1794 E HARTSON AVE, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2603629BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2603629BLDR"
+  ],
+  "name": "New Residential Attached Townhome- 2 Bedrooms with Covered Deck, Uncovered Deck and Air Conditioning_x000D_\n_x000D_\nPlan Review Captured under PROJ-26-0010_x000D_\n_x000D_\nAll Trade Permits to be Pulled Separately",
+  "address": "1796 E HARTSON AVE, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2603667BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2603667BLDR"
+  ],
+  "name": "New Residential Attached Townhome- 3 Bedrooms with Covered Deck and Air Conditioning_x000D_\n_x000D_\nPlan Review Captured under PROJ-26-0010_x000D_\n_x000D_\nAll Trade Permits to be Pulled Separately",
+  "address": "636 S PITTSBURG ST, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2603668BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2603668BLDR"
+  ],
+  "name": "New Residential Attached Townhome- 3 Bedrooms with Covered Deck and Air Conditioning_x000D_\n_x000D_\nPlan Review Captured under PROJ-26-0010_x000D_\n_x000D_\nAll Trade Permits to be Pulled Separately",
+  "address": "638 S PITTSBURG ST, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2603669BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2603669BLDR"
+  ],
+  "name": "New Residential Attached Townhome- 3 Bedrooms with Covered Deck and Air Conditioning_x000D_\n_x000D_\nPlan Review Captured under PROJ-26-0010_x000D_\n_x000D_\nAll Trade Permits to be Pulled Separately",
+  "address": "640 S PITTSBURG ST, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2603670BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2603670BLDR"
+  ],
+  "name": "New Residential Attached Townhome- 3 Bedrooms with Covered Deck and Air Conditioning_x000D_\n_x000D_\nPlan Review Captured under PROJ-26-0010_x000D_\n_x000D_\nAll Trade Permits to be Pulled Separately",
+  "address": "642 S PITTSBURG ST, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2603868BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2603868BLDR"
+  ],
+  "name": "New 3 Bedroom New SFR - One family house detached with, covered deck, covered entry area, and air conditioning._x000D_\n_x000D_\nTRADE PERMITS TO BE PULLED SEPARATELY",
+  "address": "818 W NEBRASKA AVE, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2604291BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2604291BLDR"
+  ],
+  "name": "New 3 Bedroom New SFR - One family house detached with garage, covered deck, covered entry area, and air conditioning.",
+  "address": "3595 W PRINCETON AVE, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2604678BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2604678BLDR"
+  ],
+  "name": "New 3 Bedroom New Zero Lot Line SFR, Townhouse Style home - One family house attached with, and air conditioning._x000D_\n_x000D_\nZero lot line townhouse attached to B2604679BLDR",
+  "address": "3828 E LIBERTY AVE, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2604679BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2604679BLDR"
+  ],
+  "name": "New 3 Bedroom New Zero Lot Line SFR, Townhouse Style home - One family house attached with, and air conditioning._x000D_\n_x000D_\nZero lot line townhouse attached to B2604678BLDR",
+  "address": "3830 E LIBERTY AVE, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2605018BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2605018BLDR"
+  ],
+  "name": "New 3 Bedroom New SFR - One family house detached with garage, uncovered deck, covered deck, covered entry area, and air conditioning.",
+  "address": "3809 S WALDEN ST, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2605676BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2605676BLDR"
+  ],
+  "name": "New SFR - One family house detached",
+  "address": "1713 N STONE ST, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2605737BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2605737BLDR"
+  ],
+  "name": "New 3 Bedroom New SFR - One family house detached with, unfinished basement, covered entry area, and air conditioning._x000D_\n_x000D_\nGarage with ADU to be permitted separately",
+  "address": "5203 N LINCOLN ST, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2605738BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2605738BLDR"
+  ],
+  "name": "New null Bedroom New ADU - detached with garage, covered deck, covered entry area, and air conditioning. NEEDS OWNER-BUILDER AFFIDAVIT OWNER-BUILDER: CANNOT SELL WITHIN 1 YEAR OF CO  ISSUANCE ALL TRADE WORK MUST BE PERMITTED SEPARATELY",
+  "address": "5203 N LINCOLN ST, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2606367BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2606367BLDR"
+  ],
+  "name": "COU - Addition/Increase Dwelling Units with a current use of Accessory Structure (Garage/Carport/Shed) and changing to ADU - New foundations to meet frost depth, framing, roofing, siding, windows, flooring, plumbing, electrical, HVAC, cabinets, & countertops_x000D_\n_x000D_\nReference Z26-312SDET for shoreline exemption.",
+  "address": "1324 S COEUR D'ALENE ST, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2606728BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2606728BLDR"
+  ],
+  "name": "New 5 Bedroom New SFR - One family house detached with garage, uncovered deck, covered entry area, and air conditioning.",
+  "address": "317 W PHEASANT BLUFF AVE, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2606802BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2606802BLDR"
+  ],
+  "name": "New 4 Bedroom New SFR - One family house detached with garage, uncovered deck, covered entry area, and air conditioning.",
+  "address": "3821 S WALDEN ST, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2606808BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2606808BLDR"
+  ],
+  "name": "New 3 Bedroom New SFR - One family house detached with garage, covered entry area, and air conditioning.",
+  "address": "2123 S BEARD DR, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2606816BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2606816BLDR"
+  ],
+  "name": "New 3 Bedroom New SFR - One family house detached with garage, uncovered deck, covered entry area, and air conditioning.",
+  "address": "3831 S WALDEN ST, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2606829BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2606829BLDR"
+  ],
+  "name": "New 4 Bedroom New SFR - One family house detached with garage, covered entry area, and air conditioning.",
+  "address": "2129 S BEARD DR, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2606832BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2606832BLDR"
+  ],
+  "name": "New 4 Bedroom New SFR - One family house detached with garage, covered entry area, and air conditioning.",
+  "address": "2102 S BEARD DR, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2606914BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2606914BLDR"
+  ],
+  "name": "New 5 Bedroom New SFR - One family house detached with garage, covered deck, covered entry area, and air conditioning._x000D_\n_x000D_\nTRADE PERMITS TO BE PULLED SEPARATELY",
+  "address": "5837 S BERNARD ST, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2607116BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2607116BLDR"
+  ],
+  "name": "New 3 Bedroom New SFR - One family house detached with, covered entry area, and air conditioning.",
+  "address": "2452 W ROWAN AVE, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2607168BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2607168BLDR"
+  ],
+  "name": "New 4 Bedroom New SFR - One family house detached with garage, and air conditioning.",
+  "address": "4231 W BUSH DR, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2607415BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2607415BLDR"
+  ],
+  "name": "New 4 Bedroom New SFR - One family house detached with garage, covered entry area, and air conditioning.",
+  "address": "5797 S BERNARD ST, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2607420BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2607420BLDR"
+  ],
+  "name": "New 3 Bedroom New SFR - One family house detached with garage, covered deck, covered entry area, and air conditioning.",
+  "address": "3836 S WALDEN ST, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2607421BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2607421BLDR"
+  ],
+  "name": "COU - Alteration/Increase Dwelling Units with a current use of SFR and changing to ADU - Basement conversion into internal ADU with 1 bedroom and one bathroom including kitchen and laundry room. Scope of work includes plumbing for bathroom, kitchen, and laundry room; framing, electrical, and insulation.",
+  "address": "1724 W KNOX AVE, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2607455BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2607455BLDR"
+  ],
+  "name": "New 3 Bedroom New SFR - One family house detached with garage, covered deck, and air conditioning._x000D_\n_x000D_\n_x000D_\nTRADE PERMITS TO BE PULLED SEPARATELY",
+  "address": "4004 W QUEEN AVE, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2607488BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2607488BLDR"
+  ],
+  "name": "New 3 Bedroom New SFR - One family house detached with garage, uncovered deck, covered entry area, and air conditioning.",
+  "address": "3858 S WALDEN ST, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2607503BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2607503BLDR"
+  ],
+  "name": "New 5 Bedroom New SFR - One family house detached with garage, bonus room, uncovered deck, covered entry area, and air conditioning.",
+  "address": "1844 W ALBANY AVE, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2607576BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2607576BLDR"
+  ],
+  "name": "New 5 Bedroom New SFR - One family house detached with garage, uncovered deck, covered entry area, and air conditioning.",
+  "address": "5791 S BERNARD ST, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2607614BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2607614BLDR"
+  ],
+  "name": "New 3 Bedroom New SFR - One family house detached with garage, uncovered deck, covered entry area, and air conditioning.",
+  "address": "5785 S BERNARD ST, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2607785BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2607785BLDR"
+  ],
+  "name": "New 4 Bedroom New SFR - One family house detached with garage, finished basement, covered deck, covered entry area, and air conditioning.",
+  "address": "5106 S JORDAN LN, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2607986BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2607986BLDR"
+  ],
+  "name": "New 4 Bedroom New SFR - One family house detached with garage, covered deck, covered entry area, and air conditioning.",
+  "address": "1519 W 68TH AVE, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2607988BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2607988BLDR"
+  ],
+  "name": "New 3 Bedroom New SFR - One family house detached with garage, covered entry area, and air conditioning.",
+  "address": "1609 W 67TH AVE, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2607989BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2607989BLDR"
+  ],
+  "name": "New 4 Bedroom New SFR - One family house detached with garage, covered entry area, and air conditioning.",
+  "address": "5779 S BERNARD ST, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2608012BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2608012BLDR"
+  ],
+  "name": "New 4 Bedroom New SFR - One family house detached with garage, covered entry area, and air conditioning.",
+  "address": "3848 S WALDEN ST, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": ""
+ },
+ {
+  "key": "B2608018BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "permits": [
+   "B2608018BLDR"
+  ],
+  "name": "New 4 Bedroom New SFR - One family house detached with garage, uncovered deck, covered entry area, and air conditioning.",
+  "address": "3843 S WALDEN ST, Spokane, Washington",
+  "units": 1,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Applied",
   "description": "",
   "parcelId": "",
   "reportUrl": ""

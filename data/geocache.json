@@ -149,6 +149,11 @@
     "lat": 47.67975457494,
     "lng": -117.372725647244
   },
+  "address:2607 S RAY": {
+    "address": "2607 S Ray St, Spokane, WA, 99223",
+    "lat": 47.630936043589,
+    "lng": -117.363094381906
+  },
   "address:2715-2779 E DALKE": {
     "address": "2739 E DALKE LN",
     "lat": 47.71282093625509,
@@ -178,6 +183,11 @@
     "address": "3551 W 25TH AVE, SPOKANE, WA, 99224",
     "lat": 47.631821513423,
     "lng": -117.464078433307
+  },
+  "address:714 N MONROE ST, SPOKANE, WASHINGTON": {
+    "address": "714 N MONROE ST, SPOKANE, WA, 99201",
+    "lat": 47.663834498117,
+    "lng": -117.425899696116
   },
   "permit:B2506988BLDC": {
     "address": "335 S PITTSBURG ST",

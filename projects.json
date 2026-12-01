@@ -1,7 +1,7 @@
 {
-  "builtAt": "2026-12-01T07:41:42.306952+00:00",
+  "builtAt": "2026-12-01T07:42:43.719515+00:00",
   "sourceDates": {
-    "monthlyTables": "2026-05-31",
+    "monthlyTables": "2026-08-01",
     "zoning": "2026-11-27",
     "transit": "2026-11-27"
   },
@@ -726,7 +726,7 @@
     },
     {
       "id": "city-b2604501bldc",
-      "name": "Bethany Apartments",
+      "name": "New 3 story, 12 unit apartment building. _x000D_\n_x000D_\nAddressing- Building A is 3203 E 27th, Building B is 3215 E 27th, the commons is 3202 E 26th. _x000D_ All trade permits to be pulled separately",
       "address": "3203 E 27th Ave & 3215 E 27th Ave",
       "neighborhood": "Lincoln Heights",
       "parcelId": "35273.0618",
@@ -954,7 +954,7 @@
     },
     {
       "id": "city-b2604790bldr",
-      "name": "3321 W 4th Ave Duplex",
+      "name": "New 3 Bedroom New SFR - One family house detached with garage, and air conditioning.",
       "address": "3321 W 4th Ave",
       "neighborhood": "West Hills",
       "parcelId": "25231.4304",
@@ -1122,7 +1122,7 @@
     },
     {
       "id": "city-b2606433bldr",
-      "name": "2020 E Francis Ave Duplex",
+      "name": "New 6 Bedroom New Duplex - Apartment building 2 units with, and air conditioning.",
       "address": "2020 E Francis Ave",
       "neighborhood": "Whitman",
       "parcelId": "36332.0103",
@@ -1390,7 +1390,7 @@
     },
     {
       "id": "city-b2404005bldc",
-      "name": "Peyton Building Conversion",
+      "name": "Scope of work: Adaptive re-use of floors 2-7 from offices (B) to R-2 multi-family use. Total of 96 units in x1 commercial building. _x000D_\n_x000D_\nSeparate electrical, mechanical, and plumbing permits required _x000D_\nAPPROVED PLANS TO BE KEPT ON SITE AT ALL TIMES PRINTED ON A MIN. OF 24\" X 36\" PAPER.",
       "address": "10 N Post St",
       "neighborhood": "Riverside",
       "parcelId": "35183.0507",
@@ -1402,7 +1402,7 @@
       "lastVerified": "2026-12-01",
       "projectType": "Conversion or addition",
       "units": 96,
-      "unitsSource": "city monthly permit report (as of 2026-05-31)",
+      "unitsSource": "city monthly permit report (as of 2026-08-01)",
       "stories": null,
       "description": "",
       "permitNumbers": [
@@ -1810,7 +1810,7 @@
     },
     {
       "id": "city-b26m0015pdev",
-      "name": "1611 W 9th Sixplexes",
+      "name": "Two 9th Avenue Sixplexes",
       "address": "1611 W 9th Ave",
       "neighborhood": "Cliff-Cannon",
       "parcelId": "25244.4303",
@@ -2008,7 +2008,7 @@
     },
     {
       "id": "city-b25m0112pdev",
-      "name": "Ruby St Townhouses",
+      "name": "New 2 story 3 Unit townhouse building._x000D_\n_x000D_ All trade permits to be pulled separately",
       "address": "6030 N Ruby St",
       "neighborhood": "Nevada Heights",
       "parcelId": "36322.1018",
@@ -2019,8 +2019,8 @@
       "stageSource": "city permit records: 2 trade permit(s) issued since the building permit",
       "lastVerified": "2026-12-01",
       "projectType": "Townhomes",
-      "units": null,
-      "unitsSource": "",
+      "units": 3,
+      "unitsSource": "city monthly permit report (as of 2026-08-01)",
       "stories": null,
       "description": "",
       "permitNumbers": [
@@ -2158,6 +2158,11 @@
           "value": "Townhomes (middle housing)"
         },
         {
+          "label": "Housing units",
+          "value": "3",
+          "kind": "text"
+        },
+        {
           "label": "Permit application",
           "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BCN&capID2=00000&capID3=00168&agencyCode=SPOKANE&IsToShowInspection=",
           "kind": "link"
@@ -2177,6 +2182,7 @@
         "36322.1018"
       ],
       "acres": 0.17,
+      "homesPerAcre": 17.6,
       "zone": "GC-70",
       "zoneBase": "GC",
       "zoneGroup": "Commercial & mixed use",
@@ -3514,8 +3520,8 @@
       "people": []
     },
     {
-      "id": "city-b26m0104pdev",
-      "name": "Scott Townhomes",
+      "id": "city-b24m0131pdev",
+      "name": "Scott Street Apartments",
       "address": "606 S Scott St",
       "neighborhood": "East Central",
       "parcelId": "35201.5323",
@@ -3531,9 +3537,17 @@
       "stories": null,
       "description": "Twelve (12) townhome units with a boundary line adjustment. Each unit would be three stories with a first-floor garage.",
       "permitNumbers": [
+        "B24M0131PDEV",
         "B26M0104PDEV"
       ],
       "permits": [
+        {
+          "id": "B24M0131PDEV",
+          "type": "Pre-Development Conference",
+          "status": "Final",
+          "opened": "2024-10-16",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00131&agencyCode=SPOKANE&IsToShowInspection="
+        },
         {
           "id": "B26M0104PDEV",
           "type": "Pre-Development Conference",
@@ -3587,7 +3601,7 @@
         },
         {
           "label": "Permit application",
-          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00104&agencyCode=SPOKANE&IsToShowInspection=",
+          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00131&agencyCode=SPOKANE&IsToShowInspection=",
           "kind": "link"
         },
         {
@@ -3667,12 +3681,12 @@
       "wui": "",
       "milestones": [
         {
-          "date": "2026-10-15",
+          "date": "2024-10-16",
           "label": "Pre-development conference filed",
           "estimated": false
         }
       ],
-      "stageSinceExact": true,
+      "stageSinceExact": false,
       "people": [
         {
           "role": "Developer",
@@ -5360,7 +5374,7 @@
     },
     {
       "id": "city-b2600702bldr",
-      "name": "6127 N Howard St Duplex",
+      "name": "New 5 Bedroom Duplex - One Duplex with covered entry area, and air conditioning.",
       "address": "6127 N Howard St",
       "neighborhood": "North Hill",
       "parcelId": "36311.0831",
@@ -5717,7 +5731,7 @@
     },
     {
       "id": "city-b2515747bldc",
-      "name": "River Family Haven Complex",
+      "name": "New 4-story multi-family building and associated site improvements. _x000D_\n32 Dwelling Units_x000D_\n_x000D_ All trade permits are pulled separately",
       "address": "2752 W Elliott Ct & 2720 W Elliott Ct",
       "neighborhood": "West Hills",
       "parcelId": "25113.2107",
@@ -5728,8 +5742,8 @@
       "stageSource": "city permit records: 1 trade permit(s) issued since the building permit",
       "lastVerified": "2026-12-01",
       "projectType": "Apartments",
-      "units": 72,
-      "unitsSource": "city monthly permit report (as of 2026-05-31)",
+      "units": 32,
+      "unitsSource": "city monthly permit report (as of 2026-08-01)",
       "stories": null,
       "description": "",
       "permitNumbers": [
@@ -5916,7 +5930,7 @@
         },
         {
           "label": "Housing units",
-          "value": "72",
+          "value": "32",
           "kind": "text"
         },
         {
@@ -6008,7 +6022,7 @@
     },
     {
       "id": "city-b2605678bldr",
-      "name": "Duplex in Logan",
+      "name": "New Duplex - Apartment building 2 units",
       "address": "",
       "neighborhood": "Logan",
       "parcelId": "35082.4701",
@@ -6199,7 +6213,7 @@
     },
     {
       "id": "city-b25m0094pdev",
-      "name": "619 S Cedar Apartments",
+      "name": "New 20 Unit Multifamily Building",
       "address": "619 S Cedar St",
       "neighborhood": "Cliff-Cannon",
       "parcelId": "35193.5010",
@@ -6514,7 +6528,7 @@
     },
     {
       "id": "city-b2515401bldc",
-      "name": "1st Avenue Fourplex",
+      "name": "New 2 story Fourplex, 4286 SQFT._x000D_\n_x000D_ All trade permits to be pulled separately",
       "address": "1429 E 1st Ave & 1441 E 1st Ave",
       "neighborhood": "East Central",
       "parcelId": "35212.1916",
@@ -6532,12 +6546,12 @@
       "permitNumbers": [
         "B2515401BLDC",
         "B2515403BLDC",
-        "P2604653WTAP",
-        "P2604654WMTR",
-        "P2604655SEFC",
         "P2604656SEFC",
         "P2604657WTAP",
         "P2604658WMTR",
+        "P2604653WTAP",
+        "P2604654WMTR",
+        "P2604655SEFC",
         "B2612205ELEC",
         "B2613860PLMB",
         "B2613861MECH",
@@ -6561,27 +6575,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BCN&capID2=00000&capID3=00413&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "P2604653WTAP",
-          "type": "Water Tap Permit",
-          "status": "Issued",
-          "opened": "2026-08-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00430&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604654WMTR",
-          "type": "Water Meter Permit",
-          "status": "Issued",
-          "opened": "2026-08-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00266&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604655SEFC",
-          "type": "Sewer Full Connect",
-          "status": "Issued",
-          "opened": "2026-08-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01712&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "P2604656SEFC",
           "type": "Sewer Full Connect",
           "status": "Pending",
@@ -6601,6 +6594,27 @@
           "status": "Pending",
           "opened": "2026-08-14",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00267&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604653WTAP",
+          "type": "Water Tap Permit",
+          "status": "Issued",
+          "opened": "2026-08-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00430&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604654WMTR",
+          "type": "Water Meter Permit",
+          "status": "Issued",
+          "opened": "2026-08-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00266&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604655SEFC",
+          "type": "Sewer Full Connect",
+          "status": "Issued",
+          "opened": "2026-08-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01712&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2612205ELEC",
@@ -7075,6 +7089,122 @@
       "people": []
     },
     {
+      "id": "monthly-b2403380bldc",
+      "name": "New 22 unit multi-family building with roof deck. 3 Story wood framed building. _x000D_\n_x000D_ All trade permits to be pulled separately",
+      "address": "714 N Monroe St",
+      "neighborhood": "Riverside",
+      "parcelId": "",
+      "lat": 47.663834498117,
+      "lng": -117.425899696116,
+      "status": "Approved",
+      "statusUpdated": "2026-08-01",
+      "stageSource": "city monthly permit report (Raw Data, as of 2026-08-01)",
+      "lastVerified": "2026-08-01",
+      "projectType": "Apartments",
+      "units": 22,
+      "unitsSource": "city monthly permit report (as of 2026-08-01)",
+      "stories": null,
+      "description": "",
+      "permitNumbers": [
+        "B2403380BLDC"
+      ],
+      "permits": [
+        {
+          "id": "B2403380BLDC",
+          "type": "",
+          "status": "",
+          "opened": "",
+          "url": ""
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Approved",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Apartments"
+        },
+        {
+          "label": "Housing units",
+          "value": "22",
+          "kind": "text"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane monthly permit report, as of Aug. 1, 2026",
+          "kind": "text"
+        }
+      ],
+      "buildingType": "Apartments",
+      "buildingTypeInferred": true,
+      "middleHousing": false,
+      "neighborhoodCouncil": "Riverside",
+      "councilDistrict": 1,
+      "parcels": [],
+      "zone": "DTG-70",
+      "zoneBase": "DTG",
+      "zoneGroup": "Downtown",
+      "zoneName": "Downtown",
+      "transitMiles": 0.06,
+      "transitStop": "Monroe @ Broadway",
+      "transitRoutes": [
+        "4"
+      ],
+      "walk": {
+        "grocery": 1,
+        "school": 2,
+        "park": 8,
+        "library": 1,
+        "food": 40,
+        "nearestGrocery": {
+          "name": "My Fresh Basket",
+          "miles": 0.1
+        }
+      },
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": true,
+      "qct": true,
+      "tract": "53063002400",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.848,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 1132.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.6103,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": 0.2391,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [],
+      "stageSinceExact": false,
+      "people": []
+    },
+    {
       "id": "hand-legacy-co-khinda-apartments",
       "name": "Legacy CO Khinda Apartments",
       "address": "3133 N Stuart",
@@ -7223,7 +7353,7 @@
     },
     {
       "id": "city-b2600346bldc",
-      "name": "The Riverview Heights",
+      "name": "New 4 story, 82 unit independent senior housing building. _x000D_\n_x000D_ All trade permits to be pulled separately",
       "address": "1841 E Upriver Dr",
       "neighborhood": "Logan",
       "parcelId": "35093.1002",
@@ -7775,7 +7905,7 @@
     },
     {
       "id": "city-b2512924bldc",
-      "name": "Hatch Gardens",
+      "name": "New 4 story 47 unit multifamily apartment building with a fire suppression system. _x000D_\n_x000D_ All trade permits to be pulled separately",
       "address": "819 S Hatch St",
       "neighborhood": "East Central",
       "parcelId": "35204.0715",
@@ -7786,8 +7916,8 @@
       "stageSource": "city permit records: 1 trade permit(s) issued since the building permit",
       "lastVerified": "2026-12-01",
       "projectType": "Apartments",
-      "units": 97,
-      "unitsSource": "city monthly permit report (as of 2026-05-31)",
+      "units": 47,
+      "unitsSource": "city monthly permit report (as of 2026-08-01)",
       "stories": null,
       "description": "",
       "permitNumbers": [
@@ -7902,7 +8032,7 @@
         },
         {
           "label": "Housing units",
-          "value": "97",
+          "value": "47",
           "kind": "text"
         },
         {
@@ -10959,127 +11089,6 @@
       ]
     },
     {
-      "id": "monthly-b26m0031pdev",
-      "name": "Stirling Heights Townhomes",
-      "address": "3551 W 25th Ave",
-      "neighborhood": "Grandview/Thorpe",
-      "parcelId": "",
-      "lat": 47.631821513423,
-      "lng": -117.464078433307,
-      "status": "Pre-Application",
-      "statusUpdated": "2026-05-31",
-      "stageSource": "city monthly permit report (Significant PDEV & MFTEs, as of 2026-05-31)",
-      "lastVerified": "2026-05-31",
-      "projectType": "Townhomes",
-      "units": 111,
-      "unitsSource": "city monthly permit report (as of 2026-05-31)",
-      "stories": null,
-      "description": "",
-      "permitNumbers": [
-        "B26M0031PDEV"
-      ],
-      "permits": [
-        {
-          "id": "B26M0031PDEV",
-          "type": "",
-          "status": "",
-          "opened": "",
-          "url": ""
-        }
-      ],
-      "drbFile": "",
-      "imageUrl": "",
-      "imageCredit": "",
-      "docUrl": "",
-      "docLabel": "",
-      "sourceUrls": [],
-      "autoAdded": true,
-      "fields": [
-        {
-          "label": "Stage",
-          "value": "Pre-Application",
-          "kind": "text"
-        },
-        {
-          "kind": "text",
-          "label": "Building type",
-          "value": "Townhomes (middle housing)"
-        },
-        {
-          "label": "Housing units",
-          "value": "111",
-          "kind": "text"
-        },
-        {
-          "label": "Estimated cost",
-          "value": "$49,000,000",
-          "kind": "text"
-        },
-        {
-          "label": "Source",
-          "value": "City of Spokane monthly permit report, as of May 31, 2026",
-          "kind": "text"
-        }
-      ],
-      "buildingType": "Townhomes",
-      "buildingTypeInferred": true,
-      "middleHousing": true,
-      "neighborhoodCouncil": "Grandview/Thorpe",
-      "councilDistrict": 2,
-      "parcels": [],
-      "zone": "R1",
-      "zoneBase": "R1",
-      "zoneGroup": "Residential",
-      "zoneName": "Residential",
-      "transitMiles": 1.6,
-      "transitStop": "Riverside @ A St",
-      "transitRoutes": [
-        "20"
-      ],
-      "walk": {
-        "grocery": 0,
-        "school": 0,
-        "park": 2,
-        "library": 0,
-        "food": 0,
-        "nearestGrocery": {
-          "name": "Rosauers",
-          "miles": 1.9
-        }
-      },
-      "historicDistrict": "",
-      "mfteArea": "AHEA",
-      "oz2": false,
-      "qct": false,
-      "tract": "53063013600",
-      "tractFacts": {
-        "vintage": "ACS 2020\u20132024",
-        "rows": {
-          "renterShare": {
-            "tract": 0.4249,
-            "city": 0.4117
-          },
-          "medianRent": {
-            "tract": 1595.0,
-            "city": 1215.0
-          },
-          "rentBurden": {
-            "tract": 0.5114,
-            "city": 0.5291
-          },
-          "popChange": {
-            "tract": 0.1983,
-            "city": 0.0961
-          }
-        }
-      },
-      "fireHazard": 0,
-      "wui": "intermix",
-      "milestones": [],
-      "stageSinceExact": false,
-      "people": []
-    },
-    {
       "id": "monthly-b2601077",
       "name": "Perry District Apartments",
       "address": "1225 E Newark Ave",
@@ -11428,6 +11437,119 @@
           },
           "popChange": {
             "tract": 0.0819,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [],
+      "stageSinceExact": false,
+      "people": []
+    },
+    {
+      "id": "monthly-b24m0090pdev",
+      "name": "Ray Housing & Community Building",
+      "address": "2607 S Ray St",
+      "neighborhood": "Lincoln Heights",
+      "parcelId": "",
+      "lat": 47.630936043589,
+      "lng": -117.363094381906,
+      "status": "Pre-Application",
+      "statusUpdated": "2026-05-31",
+      "stageSource": "city monthly permit report (Significant PDEV & MFTEs, as of 2026-05-31)",
+      "lastVerified": "2026-05-31",
+      "projectType": "Apartments",
+      "units": 22,
+      "unitsSource": "city monthly permit report (as of 2026-05-31)",
+      "stories": null,
+      "description": "",
+      "permitNumbers": [
+        "B24M0090PDEV"
+      ],
+      "permits": [
+        {
+          "id": "B24M0090PDEV",
+          "type": "",
+          "status": "",
+          "opened": "",
+          "url": ""
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Apartments"
+        },
+        {
+          "label": "Housing units",
+          "value": "22",
+          "kind": "text"
+        },
+        {
+          "label": "Estimated cost",
+          "value": "$9,500,000",
+          "kind": "text"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane monthly permit report, as of May 31, 2026",
+          "kind": "text"
+        }
+      ],
+      "buildingType": "Apartments",
+      "buildingTypeInferred": true,
+      "middleHousing": false,
+      "neighborhoodCouncil": "Lincoln Heights",
+      "councilDistrict": 2,
+      "parcels": [],
+      "zone": "R1",
+      "zoneBase": "R1",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential",
+      "transitMiles": 0.58,
+      "transitStop": "Southeast Blvd @ Regal",
+      "transitRoutes": [
+        "4"
+      ],
+      "walk": {
+        "grocery": 1,
+        "school": 1,
+        "park": 2,
+        "library": 0,
+        "food": 8,
+        "nearestGrocery": {
+          "name": "Trader Joe's",
+          "miles": 0.2
+        }
+      },
+      "historicDistrict": "",
+      "mfteArea": "AHEA",
+      "oz2": false,
+      "qct": false,
+      "tract": "53063004602",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "medianRent": {
+            "tract": 1694.0,
+            "city": 1215.0
+          },
+          "popChange": {
+            "tract": 0.0562,
             "city": 0.0961
           }
         }
@@ -12705,7 +12827,7 @@
     },
     {
       "id": "city-b2607209bldr",
-      "name": "1515 E Cataldo Ave Duplexes",
+      "name": "New 4 Bedroom, 4 Bathroom Residential Duplex with covered entry",
       "address": "1515 E Cataldo Ave",
       "neighborhood": "Chief Garry Park",
       "parcelId": "35162.3318",
@@ -15781,6 +15903,151 @@
       "people": []
     },
     {
+      "id": "city-b26m0034pdev",
+      "name": "McKinley School Conversion",
+      "address": "120 N Magnolia St",
+      "neighborhood": "East Central",
+      "parcelId": "35163.3001",
+      "lat": 47.658477310980594,
+      "lng": -117.382521771197,
+      "status": "Pre-Application",
+      "statusUpdated": "2026-03-27",
+      "stageSource": "city permit records: pre-development meeting held",
+      "lastVerified": "2026-12-01",
+      "projectType": "Conversion or addition",
+      "units": 29,
+      "unitsSource": "city monthly permit report (as of 2026-08-01)",
+      "stories": null,
+      "description": "",
+      "permitNumbers": [
+        "B26M0034PDEV",
+        "P2402887PDEV",
+        "B2602202ELEC"
+      ],
+      "permits": [
+        {
+          "id": "B26M0034PDEV",
+          "type": "Pre-Development Conference",
+          "status": "Final",
+          "opened": "2026-03-27",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00034&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2402887PDEV",
+          "type": "Private Development",
+          "status": "Pending",
+          "opened": "2024-06-06",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=24PDE&capID2=00000&capID3=00030&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2602202ELEC",
+          "type": "Electrical ePermit - Remodels",
+          "status": "Final",
+          "opened": "2026-02-13",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00790&agencyCode=SPOKANE&IsToShowInspection="
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Conversion or addition"
+        },
+        {
+          "label": "Housing units",
+          "value": "29",
+          "kind": "text"
+        },
+        {
+          "label": "Permit application",
+          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00790&agencyCode=SPOKANE&IsToShowInspection=",
+          "kind": "link"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane permit records",
+          "kind": "text"
+        }
+      ],
+      "buildingType": "Conversion or addition",
+      "buildingTypeInferred": true,
+      "middleHousing": false,
+      "neighborhoodCouncil": "East Central",
+      "councilDistrict": 2,
+      "parcels": [
+        "35163.3001"
+      ],
+      "zone": "CC1-EC",
+      "zoneBase": "CC1",
+      "zoneGroup": "Centers & Corridors",
+      "zoneName": "Centers & Corridors",
+      "transitMiles": 0.09,
+      "transitStop": "Sprague @ Napa",
+      "transitRoutes": [
+        "9"
+      ],
+      "walk": {
+        "grocery": 1,
+        "school": 0,
+        "park": 1,
+        "library": 1,
+        "food": 1,
+        "nearestGrocery": {
+          "name": "Best Asian Market",
+          "miles": 0.2
+        }
+      },
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": true,
+      "qct": true,
+      "tract": "53063014500",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.6497,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 835.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.4931,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": 0.3293,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [
+        {
+          "date": "2026-03-27",
+          "label": "Pre-development conference filed",
+          "estimated": false
+        }
+      ],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
       "id": "city-b2512951bldr",
       "name": "3001 E 36th Ave Duplex",
       "address": "3001 E 36th Ave",
@@ -16324,7 +16591,7 @@
     },
     {
       "id": "city-b2603688bldc",
-      "name": "Tremmel Apartments Myrtle 8",
+      "name": "Build a 3-story, eight-unit multi-family building and associated site work._x000D_\n6637 SQFT of living space with 438 SF of porch, patio, and balcony. _x000D_\n_x000D_ All trade permits to be pulled separately",
       "address": "4002 E 5th Ave",
       "neighborhood": "East Central",
       "parcelId": "35221.2511",
@@ -17152,7 +17419,7 @@
     },
     {
       "id": "city-b26m0022pdev",
-      "name": "1320 W 12th Ave Fourplex",
+      "name": "Fourplex",
       "address": "1320 W 12th Ave",
       "neighborhood": "Cliff-Cannon",
       "parcelId": "35193.1712",
@@ -17287,7 +17554,7 @@
     },
     {
       "id": "city-b25m0073pdev",
-      "name": "Pacific Ave Duplexes",
+      "name": "Pacific Avenue Townhomes",
       "address": "2430 W Pacific Ave",
       "neighborhood": "Browne's Addition",
       "parcelId": "25242.1015",
@@ -17485,7 +17752,7 @@
     },
     {
       "id": "city-b2602644bldc",
-      "name": "Cancer Can't Lodge",
+      "name": "The construction of a new 20 unit building that will provide increased access for oncology patients' access to housing during cancer treatment in Spokane. Ten units will be used for short term housing for patients while the other ten units will be rentals intended to be leased to hospitals._x000D_\n_x000D_ All trade permits to be pulled separately",
       "address": "1404 W Mallon Ave",
       "neighborhood": "West Central",
       "parcelId": "25131.4308",
@@ -17495,9 +17762,9 @@
       "statusUpdated": "2026-02-24",
       "stageSource": "city permit records: plan review approved",
       "lastVerified": "2026-12-01",
-      "projectType": "Senior & group living",
+      "projectType": "Apartments",
       "units": 10,
-      "unitsSource": "city monthly permit report (as of 2026-05-31)",
+      "unitsSource": "city monthly permit report (as of 2026-08-01)",
       "stories": null,
       "description": "",
       "permitNumbers": [
@@ -17528,7 +17795,7 @@
         {
           "kind": "text",
           "label": "Building type",
-          "value": "Senior & group living"
+          "value": "Apartments"
         },
         {
           "label": "Housing units",
@@ -17546,7 +17813,7 @@
           "kind": "text"
         }
       ],
-      "buildingType": "Senior & group living",
+      "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
       "neighborhoodCouncil": "West Central",
@@ -17613,8 +17880,137 @@
       "people": []
     },
     {
+      "id": "city-b26m0019pdev",
+      "name": "Indiana Devleopment Triplexes",
+      "address": "910 E Indiana Ave",
+      "neighborhood": "Logan",
+      "parcelId": "35084.2909",
+      "lat": 47.67456803598648,
+      "lng": -117.39606807732234,
+      "status": "Pre-Application",
+      "statusUpdated": "2026-02-24",
+      "stageSource": "city permit records: pre-development meeting held",
+      "lastVerified": "2026-12-01",
+      "projectType": "Triplex or fourplex",
+      "units": 6,
+      "unitsSource": "city monthly permit report (as of 2026-08-01)",
+      "stories": null,
+      "description": "",
+      "permitNumbers": [
+        "B26M0019PDEV"
+      ],
+      "permits": [
+        {
+          "id": "B26M0019PDEV",
+          "type": "Pre-Development Conference",
+          "status": "Final",
+          "opened": "2026-02-24",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00019&agencyCode=SPOKANE&IsToShowInspection="
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Triplex or fourplex (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "6",
+          "kind": "text"
+        },
+        {
+          "label": "Permit application",
+          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00019&agencyCode=SPOKANE&IsToShowInspection=",
+          "kind": "link"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane permit records",
+          "kind": "text"
+        }
+      ],
+      "buildingType": "Triplex or fourplex",
+      "buildingTypeInferred": true,
+      "middleHousing": true,
+      "neighborhoodCouncil": "Logan",
+      "councilDistrict": 1,
+      "parcels": [
+        "35084.2909"
+      ],
+      "zone": "CA1",
+      "zoneBase": "CA1",
+      "zoneGroup": "Centers & Corridors",
+      "zoneName": "Centers & Corridors",
+      "transitMiles": 0.02,
+      "transitStop": "Hamilton @ Indiana",
+      "transitRoutes": [
+        "28"
+      ],
+      "walk": {
+        "grocery": 1,
+        "school": 3,
+        "park": 4,
+        "library": 0,
+        "food": 13,
+        "nearestGrocery": {
+          "name": "Safeway",
+          "miles": 0.2
+        }
+      },
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": true,
+      "qct": true,
+      "tract": "53063002502",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.6353,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 1112.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.4513,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": -0.0845,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [
+        {
+          "date": "2026-02-24",
+          "label": "Pre-development conference filed",
+          "estimated": false
+        }
+      ],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
       "id": "city-b25m0091pdev",
-      "name": "Moody Apartments",
+      "name": "New 24 unit apartment building and attached amenity space with leasing office and bike storage. This building will be 3 stories above grade. _x000D_\n_x000D_ All trade permits to be pulled separately",
       "address": "5484 S Freya St",
       "neighborhood": "Southgate",
       "parcelId": "34032.0402",
@@ -17626,7 +18022,7 @@
       "lastVerified": "2026-12-01",
       "projectType": "Apartments",
       "units": 24,
-      "unitsSource": "city monthly permit report (as of 2026-05-31)",
+      "unitsSource": "city monthly permit report (as of 2026-08-01)",
       "stories": null,
       "description": "",
       "permitNumbers": [
@@ -20416,7 +20812,7 @@
       "lastVerified": "2026-12-01",
       "projectType": "Apartments",
       "units": 18,
-      "unitsSource": "city monthly permit report (as of 2026-05-31)",
+      "unitsSource": "city monthly permit report (as of 2026-08-01)",
       "stories": null,
       "description": "",
       "permitNumbers": [
@@ -21052,8 +21448,137 @@
       "people": []
     },
     {
+      "id": "city-b25m0100pdev",
+      "name": "Indiana Terrace",
+      "address": "205 W Indiana Ave",
+      "neighborhood": "Emerson/Garfield",
+      "parcelId": "35074.5601",
+      "lat": 47.674831243078295,
+      "lng": -117.4147943406671,
+      "status": "Pre-Application",
+      "statusUpdated": "2025-10-07",
+      "stageSource": "city permit records: pre-development meeting held",
+      "lastVerified": "2026-12-01",
+      "projectType": "Apartments",
+      "units": 8,
+      "unitsSource": "city monthly permit report (as of 2026-08-01)",
+      "stories": null,
+      "description": "",
+      "permitNumbers": [
+        "B25M0100PDEV"
+      ],
+      "permits": [
+        {
+          "id": "B25M0100PDEV",
+          "type": "Pre-Development Conference",
+          "status": "Final",
+          "opened": "2025-10-07",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPD&capID2=00000&capID3=00100&agencyCode=SPOKANE&IsToShowInspection="
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Apartments"
+        },
+        {
+          "label": "Housing units",
+          "value": "8",
+          "kind": "text"
+        },
+        {
+          "label": "Permit application",
+          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPD&capID2=00000&capID3=00100&agencyCode=SPOKANE&IsToShowInspection=",
+          "kind": "link"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane permit records",
+          "kind": "text"
+        }
+      ],
+      "buildingType": "Apartments",
+      "buildingTypeInferred": true,
+      "middleHousing": false,
+      "neighborhoodCouncil": "Emerson/Garfield",
+      "councilDistrict": 3,
+      "parcels": [
+        "35074.5601"
+      ],
+      "zone": "O-55",
+      "zoneBase": "O",
+      "zoneGroup": "Commercial & mixed use",
+      "zoneName": "Office",
+      "transitMiles": 0.17,
+      "transitStop": "Division @ Nora",
+      "transitRoutes": [
+        "25"
+      ],
+      "walk": {
+        "grocery": 0,
+        "school": 2,
+        "park": 0,
+        "library": 0,
+        "food": 13,
+        "nearestGrocery": {
+          "name": "Yoke's Fresh Market",
+          "miles": 0.6
+        }
+      },
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": true,
+      "qct": true,
+      "tract": "53063002400",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.848,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 1132.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.6103,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": 0.2391,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [
+        {
+          "date": "2025-10-07",
+          "label": "Pre-development conference filed",
+          "estimated": false
+        }
+      ],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
       "id": "city-b2516195bldc",
-      "name": "Avey Townhomes",
+      "name": "New 3 story 4 unit building with site work. _x000D_\n_x000D_ All trade permits to be pulled separately",
       "address": "7724 N Austin Rd",
       "neighborhood": "Five Mile Prairie",
       "parcelId": "26251.3211",
@@ -21063,9 +21588,9 @@
       "statusUpdated": "2025-09-26",
       "stageSource": "city permit records: building permit issued",
       "lastVerified": "2026-12-01",
-      "projectType": "Townhomes",
-      "units": 24,
-      "unitsSource": "city monthly permit report (as of 2026-05-31)",
+      "projectType": "Triplex or fourplex",
+      "units": 4,
+      "unitsSource": "city monthly permit report (as of 2026-08-01)",
       "stories": null,
       "description": "",
       "permitNumbers": [
@@ -21200,11 +21725,11 @@
         {
           "kind": "text",
           "label": "Building type",
-          "value": "Townhomes (middle housing)"
+          "value": "Triplex or fourplex (middle housing)"
         },
         {
           "label": "Housing units",
-          "value": "24",
+          "value": "4",
           "kind": "text"
         },
         {
@@ -21218,7 +21743,7 @@
           "kind": "text"
         }
       ],
-      "buildingType": "Townhomes",
+      "buildingType": "Triplex or fourplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
       "neighborhoodCouncil": "Five Mile Prairie",
@@ -21654,6 +22179,115 @@
       "people": []
     },
     {
+      "id": "plat-avey-townhomes",
+      "name": "Avey Townhomes",
+      "address": "",
+      "neighborhood": "Five Mile Prairie",
+      "parcelId": "",
+      "lat": 47.72778044785241,
+      "lng": -117.43840759353958,
+      "status": "Pre-Application",
+      "statusUpdated": "2025-09-23",
+      "stageSource": "city plat map: preliminary plat on file; no building permit yet",
+      "lastVerified": "2026-12-01",
+      "projectType": "Townhomes",
+      "units": 2,
+      "unitsSource": "city plat map (homes on the plat)",
+      "stories": null,
+      "description": "A 2-lot short plat for 2 homes.",
+      "permitNumbers": [],
+      "permits": [],
+      "plat": {
+        "name": "Avey Townhomes",
+        "lots": 2,
+        "type": "SP",
+        "finalDate": ""
+      },
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Townhomes (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "2",
+          "kind": "text"
+        },
+        {
+          "label": "Plat",
+          "value": "Avey Townhomes: 2-lot short plat; preliminary plat on file",
+          "kind": "text"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane plat map",
+          "kind": "text"
+        }
+      ],
+      "buildingType": "Townhomes",
+      "buildingTypeInferred": true,
+      "middleHousing": true,
+      "neighborhoodCouncil": "Five Mile Prairie",
+      "councilDistrict": 3,
+      "parcels": [],
+      "zone": "R1",
+      "zoneBase": "R1",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential",
+      "transitMiles": 0.72,
+      "transitStop": "5 Mile Park & Ride",
+      "transitRoutes": [
+        "4"
+      ],
+      "walk": {
+        "grocery": 0,
+        "school": 0,
+        "park": 2,
+        "library": 0,
+        "food": 0,
+        "nearestGrocery": {
+          "name": "Rosauers",
+          "miles": 0.8
+        }
+      },
+      "historicDistrict": "",
+      "mfteArea": "AHEA",
+      "oz2": false,
+      "qct": false,
+      "tract": "53063010701",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "medianRent": {
+            "tract": 2605.0,
+            "city": 1215.0
+          },
+          "popChange": {
+            "tract": 1.338,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "interface",
+      "milestones": [],
+      "stageSinceExact": false,
+      "people": []
+    },
+    {
       "id": "city-b25m0090pdev",
       "name": "The Oxford Apartments",
       "address": "225 S Wall St",
@@ -21846,7 +22480,7 @@
     },
     {
       "id": "city-b25m0085pdev",
-      "name": "29th & Garfield Townhomes",
+      "name": "29th & Garfield Townhouses",
       "address": "2832 S Garfield St",
       "neighborhood": "Rockwood",
       "parcelId": "35294.1608",
@@ -22336,8 +22970,8 @@
       "stageSource": "city permit records: pre-development meeting held",
       "lastVerified": "2026-12-01",
       "projectType": "Townhomes",
-      "units": null,
-      "unitsSource": "",
+      "units": 6,
+      "unitsSource": "city monthly permit report (as of 2026-08-01)",
       "stories": null,
       "description": "",
       "permitNumbers": [
@@ -22403,6 +23037,11 @@
           "value": "Townhomes (middle housing)"
         },
         {
+          "label": "Housing units",
+          "value": "6",
+          "kind": "text"
+        },
+        {
           "label": "Permit application",
           "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPD&capID2=00000&capID3=00076&agencyCode=SPOKANE&IsToShowInspection=",
           "kind": "link"
@@ -22422,6 +23061,7 @@
         "35064.0901"
       ],
       "acres": 0.14,
+      "homesPerAcre": 42.9,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -22937,6 +23577,143 @@
         }
       ],
       "stageSinceExact": false,
+      "people": []
+    },
+    {
+      "id": "city-b25m0074pdev",
+      "name": "Kalpakchi Hillside",
+      "address": "2629 E 8th Ave",
+      "neighborhood": "East Central",
+      "parcelId": "35214.0912",
+      "lat": 47.64845112350351,
+      "lng": -117.37090418751256,
+      "status": "Pre-Application",
+      "statusUpdated": "2025-07-09",
+      "stageSource": "city permit records: pre-development meeting held",
+      "lastVerified": "2026-12-01",
+      "projectType": "Fiveplex or sixplex",
+      "units": 5,
+      "unitsSource": "city monthly permit report (as of 2026-08-01)",
+      "stories": null,
+      "description": "",
+      "permitNumbers": [
+        "B25M0074PDEV",
+        "Z26-160BLA"
+      ],
+      "permits": [
+        {
+          "id": "B25M0074PDEV",
+          "type": "Pre-Development Conference",
+          "status": "Final",
+          "opened": "2025-07-09",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPD&capID2=00000&capID3=00074&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "Z26-160BLA",
+          "type": "Boundary Line Adjustment",
+          "status": "Final",
+          "opened": "2026-03-18",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26PBA&capID2=00000&capID3=00016&agencyCode=SPOKANE&IsToShowInspection="
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Fiveplex or sixplex (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "5",
+          "kind": "text"
+        },
+        {
+          "label": "Permit application",
+          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPD&capID2=00000&capID3=00074&agencyCode=SPOKANE&IsToShowInspection=",
+          "kind": "link"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane permit records",
+          "kind": "text"
+        }
+      ],
+      "buildingType": "Fiveplex or sixplex",
+      "buildingTypeInferred": true,
+      "middleHousing": true,
+      "neighborhoodCouncil": "East Central",
+      "councilDistrict": 2,
+      "parcels": [
+        "35214.0912"
+      ],
+      "zone": "R2",
+      "zoneBase": "R2",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential",
+      "transitMiles": 0.61,
+      "transitStop": "Sprague @ Lacey",
+      "transitRoutes": [
+        "9"
+      ],
+      "walk": {
+        "grocery": 1,
+        "school": 0,
+        "park": 1,
+        "library": 0,
+        "food": 0,
+        "nearestGrocery": {
+          "name": "Fred Meyer",
+          "miles": 0.5
+        }
+      },
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": true,
+      "qct": true,
+      "tract": "53063003000",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.3305,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 1107.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.7102,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": -0.0406,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "intermix",
+      "milestones": [
+        {
+          "date": "2025-07-09",
+          "label": "Pre-development conference filed",
+          "estimated": false
+        }
+      ],
+      "stageSinceExact": true,
       "people": []
     },
     {
@@ -24026,6 +24803,182 @@
       "people": []
     },
     {
+      "id": "city-b25m0055pdev",
+      "name": "Broadway & Walnut Apartments",
+      "address": "1505 W Broadway Ave",
+      "neighborhood": "West Central",
+      "parcelId": "25134.0201",
+      "lat": 47.66417264672136,
+      "lng": -117.43424580316093,
+      "status": "Pre-Application",
+      "statusUpdated": "2025-06-03",
+      "stageSource": "city permit records: pre-development meeting held",
+      "lastVerified": "2026-12-01",
+      "projectType": "Apartments",
+      "units": 53,
+      "unitsSource": "edited by hand on 2026-11-28",
+      "stories": 6,
+      "description": "New multifamily development; interior corridor with elevator. R-2 occupancy with S-2. Grade level structured parking with building above; number of stories/units TBD. The development team is currently considering either a 4-story building or 5-over-1 podium. Type VA construction; if podium, VA over IA. Project may consider IV-C.",
+      "permitNumbers": [
+        "B25M0055PDEV"
+      ],
+      "permits": [
+        {
+          "id": "B25M0055PDEV",
+          "type": "Pre-Development Conference",
+          "status": "Final",
+          "opened": "2025-06-03",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPD&capID2=00000&capID3=00055&agencyCode=SPOKANE&IsToShowInspection="
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Apartments"
+        },
+        {
+          "label": "Housing units",
+          "value": "53",
+          "kind": "text"
+        },
+        {
+          "label": "Floor area",
+          "value": "63,600 sq ft",
+          "kind": "text"
+        },
+        {
+          "label": "Stories",
+          "value": "6",
+          "kind": "text"
+        },
+        {
+          "label": "Parking stalls",
+          "value": "49",
+          "kind": "text"
+        },
+        {
+          "label": "Architect",
+          "value": "PRESS Architecture",
+          "kind": "text"
+        },
+        {
+          "label": "Permit application",
+          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPD&capID2=00000&capID3=00055&agencyCode=SPOKANE&IsToShowInspection=",
+          "kind": "link"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane permit records",
+          "kind": "text"
+        }
+      ],
+      "edited": [
+        "architect",
+        "description",
+        "parking",
+        "sqft",
+        "stories",
+        "units"
+      ],
+      "editedAt": "2026-11-28T19:31:33Z",
+      "buildingType": "Apartments",
+      "buildingTypeInferred": true,
+      "middleHousing": false,
+      "neighborhoodCouncil": "West Central",
+      "councilDistrict": 3,
+      "parcels": [
+        "25134.0201"
+      ],
+      "acres": 0.15,
+      "homesPerAcre": 353.3,
+      "zone": "CC1-NC",
+      "zoneBase": "CC1",
+      "zoneGroup": "Centers & Corridors",
+      "zoneName": "Centers & Corridors",
+      "transitMiles": 0.02,
+      "transitStop": "Broadway @ Walnut",
+      "transitRoutes": [
+        "21"
+      ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 94080,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2025-04-25",
+        "price": 330000,
+        "parcels": 1,
+        "of": 1
+      },
+      "walk": {
+        "grocery": 1,
+        "school": 1,
+        "park": 9,
+        "library": 0,
+        "food": 15,
+        "nearestGrocery": {
+          "name": "My Fresh Basket",
+          "miles": 0.3
+        }
+      },
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": true,
+      "qct": true,
+      "tract": "53063002400",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.848,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 1132.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.6103,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": 0.2391,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [
+        {
+          "date": "2025-06-03",
+          "label": "Pre-development conference filed",
+          "estimated": false
+        }
+      ],
+      "stageSinceExact": true,
+      "people": [
+        {
+          "role": "Architect",
+          "name": "PRESS Architecture",
+          "slug": "press-architecture"
+        }
+      ]
+    },
+    {
       "id": "city-b2502922bldr",
       "name": "3823 E 27th Ave Duplex",
       "address": "3823 E 27th Ave",
@@ -24215,6 +25168,164 @@
       "people": []
     },
     {
+      "id": "city-b25m0048pdev",
+      "name": "Glen Dow Mixed-Use",
+      "address": "309 W Riverside Ave",
+      "neighborhood": "Riverside",
+      "parcelId": "35184.1307",
+      "lat": 47.65774644870911,
+      "lng": -117.4165131528772,
+      "status": "Pre-Application",
+      "statusUpdated": "2025-05-07",
+      "stageSource": "city permit records: pre-development meeting held",
+      "lastVerified": "2026-12-01",
+      "projectType": "Conversion or addition",
+      "units": 10,
+      "unitsSource": "city monthly permit report (as of 2026-08-01)",
+      "stories": null,
+      "description": "",
+      "permitNumbers": [
+        "B2604629BLDC",
+        "B25M0048PDEV",
+        "Z26-215BLA",
+        "B2505128ELEC"
+      ],
+      "permits": [
+        {
+          "id": "B2604629BLDC",
+          "type": "Commercial Change of Use",
+          "status": "Plan Review",
+          "opened": "2026-04-02",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BCN&capID2=00000&capID3=00177&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B25M0048PDEV",
+          "type": "Pre-Development Conference",
+          "status": "Final",
+          "opened": "2025-05-07",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPD&capID2=00000&capID3=00048&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "Z26-215BLA",
+          "type": "Boundary Line Adjustment",
+          "status": "Recording & Filing in Progress",
+          "opened": "2026-04-06",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26PBA&capID2=00000&capID3=00021&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2505128ELEC",
+          "type": "Electrical ePermit - Remodels",
+          "status": "Final",
+          "opened": "2025-04-01",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=02034&agencyCode=SPOKANE&IsToShowInspection="
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Conversion or addition"
+        },
+        {
+          "label": "Housing units",
+          "value": "10",
+          "kind": "text"
+        },
+        {
+          "label": "Permit application",
+          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BCN&capID2=00000&capID3=00177&agencyCode=SPOKANE&IsToShowInspection=",
+          "kind": "link"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane permit records",
+          "kind": "text"
+        }
+      ],
+      "buildingType": "Conversion or addition",
+      "buildingTypeInferred": true,
+      "middleHousing": false,
+      "neighborhoodCouncil": "Riverside",
+      "councilDistrict": 1,
+      "parcels": [
+        "35184.1307"
+      ],
+      "zone": "DTC",
+      "zoneBase": "DTC",
+      "zoneGroup": "Downtown",
+      "zoneName": "Downtown",
+      "transitMiles": 0.03,
+      "transitStop": "Riverside @ Washington",
+      "transitRoutes": [
+        "9"
+      ],
+      "walk": {
+        "grocery": 1,
+        "school": 2,
+        "park": 6,
+        "library": 1,
+        "food": 58,
+        "nearestGrocery": {
+          "name": "Main Market Coop",
+          "miles": 0.2
+        }
+      },
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": true,
+      "qct": true,
+      "tract": "53063003500",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.9285,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 809.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.5491,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": 0.4756,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [
+        {
+          "date": "2025-05-07",
+          "label": "Pre-development conference filed",
+          "estimated": false
+        },
+        {
+          "date": "2026-04-02",
+          "label": "Building permit filed",
+          "estimated": false
+        }
+      ],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
       "id": "city-b25m0033pdev",
       "name": "Pacific & Perry Multifamily",
       "address": "1408 E Pacific Ave",
@@ -24228,7 +25339,7 @@
       "lastVerified": "2026-12-01",
       "projectType": "Apartments",
       "units": 101,
-      "unitsSource": "city monthly permit report (as of 2026-05-31)",
+      "unitsSource": "city monthly permit report (as of 2026-08-01)",
       "stories": null,
       "description": "",
       "permitNumbers": [
@@ -24388,8 +25499,153 @@
       "people": []
     },
     {
+      "id": "city-b25m0025pdev",
+      "name": "Byers Townhome Development",
+      "address": "6201 N Atlantic St",
+      "neighborhood": "North Hill",
+      "parcelId": "36311.0205",
+      "lat": 47.71425328291652,
+      "lng": -117.4129418537528,
+      "status": "Pre-Application",
+      "statusUpdated": "2025-03-21",
+      "stageSource": "city permit records: pre-development meeting held",
+      "lastVerified": "2026-12-01",
+      "projectType": "Townhomes",
+      "units": 8,
+      "unitsSource": "city monthly permit report (as of 2026-08-01)",
+      "stories": null,
+      "description": "",
+      "permitNumbers": [
+        "B25M0025PDEV",
+        "P2604865SEPL",
+        "P2604877WTAP"
+      ],
+      "permits": [
+        {
+          "id": "B25M0025PDEV",
+          "type": "Pre-Development Conference",
+          "status": "Final",
+          "opened": "2025-03-21",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPD&capID2=00000&capID3=00025&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604865SEPL",
+          "type": "Sewer Property Line",
+          "status": "Final",
+          "opened": "2026-08-25",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01789&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604877WTAP",
+          "type": "Water Tap Permit",
+          "status": "Final",
+          "opened": "2026-08-26",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00439&agencyCode=SPOKANE&IsToShowInspection="
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Townhomes (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "8",
+          "kind": "text"
+        },
+        {
+          "label": "Permit application",
+          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPD&capID2=00000&capID3=00025&agencyCode=SPOKANE&IsToShowInspection=",
+          "kind": "link"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane permit records",
+          "kind": "text"
+        }
+      ],
+      "buildingType": "Townhomes",
+      "buildingTypeInferred": true,
+      "middleHousing": true,
+      "neighborhoodCouncil": "North Hill",
+      "councilDistrict": 3,
+      "parcels": [
+        "36311.0205"
+      ],
+      "zone": "RMF",
+      "zoneBase": "RMF",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential Multifamily",
+      "transitMiles": 0.09,
+      "transitStop": "Division @ Dalke",
+      "transitRoutes": [
+        "25"
+      ],
+      "walk": {
+        "grocery": 3,
+        "school": 1,
+        "park": 3,
+        "library": 0,
+        "food": 14,
+        "nearestGrocery": {
+          "name": "Grocery & Snacks",
+          "miles": 0.1
+        }
+      },
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": false,
+      "qct": false,
+      "tract": "53063000500",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.2599,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 1063.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.496,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": 0.0414,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [
+        {
+          "date": "2025-03-21",
+          "label": "Pre-development conference filed",
+          "estimated": false
+        }
+      ],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
       "id": "city-b25m0021pdev",
-      "name": "Garden Springs Apartments",
+      "name": "Garden Springs",
       "address": "1805 S Rustle St",
       "neighborhood": "West Hills",
       "parcelId": "25262.0707",
@@ -24401,7 +25657,7 @@
       "lastVerified": "2026-12-01",
       "projectType": "Apartments",
       "units": 76,
-      "unitsSource": "city monthly permit report (as of 2026-05-31)",
+      "unitsSource": "city monthly permit report (as of 2026-08-01)",
       "stories": null,
       "description": "",
       "permitNumbers": [
@@ -24661,7 +25917,7 @@
       "lastVerified": "2026-12-01",
       "projectType": "Apartments",
       "units": 30,
-      "unitsSource": "city monthly permit report (as of 2026-05-31)",
+      "unitsSource": "city monthly permit report (as of 2026-08-01)",
       "stories": null,
       "description": "",
       "permitNumbers": [
@@ -24928,7 +26184,7 @@
     },
     {
       "id": "city-b2502198bldc",
-      "name": "Riverpoint Multifamily",
+      "name": "New 5 Story Apartment Building_x000D_\n64 Residences_x000D_\n_x000D_ All trade permits to be pulled separately",
       "address": "643 N Riverpoint Blvd",
       "neighborhood": "Logan",
       "parcelId": "35173.3003",
@@ -24940,7 +26196,7 @@
       "lastVerified": "2026-12-01",
       "projectType": "Apartments",
       "units": 64,
-      "unitsSource": "city monthly permit report (as of 2026-05-31)",
+      "unitsSource": "city monthly permit report (as of 2026-08-01)",
       "stories": null,
       "description": "",
       "permitNumbers": [
@@ -25098,7 +26354,7 @@
     },
     {
       "id": "city-b2405741bldc",
-      "name": "The Vistas Townhomes - Phase 3",
+      "name": "New 3 story 4 unit residential building. _x000D_\n_x000D_ All trade permits to be pulled separately",
       "address": "4511 E Longfellow & 4414 N Dearborn and 10 more",
       "neighborhood": "Hillyard",
       "parcelId": "35022.0114",
@@ -25108,9 +26364,9 @@
       "statusUpdated": "2025-01-22",
       "stageSource": "city permit records: 10 of 18 buildings finaled",
       "lastVerified": "2026-12-01",
-      "projectType": "Townhomes",
-      "units": 43,
-      "unitsSource": "city monthly permit report (as of 2026-05-31)",
+      "projectType": "Triplex or fourplex",
+      "units": 4,
+      "unitsSource": "city monthly permit report (as of 2026-08-01)",
       "stories": 3,
       "description": "New 3 story 3 unit residential building. New 2 story 4 unit residential building. New 3 story 4 unit residential building.",
       "permitNumbers": [
@@ -25201,11 +26457,11 @@
         "B2506949ELEC",
         "B2506923PLMB",
         "B2507854MECH",
-        "B2508053MECH",
-        "B2508056MECH",
         "B2508054MECH",
+        "B2508053MECH",
         "B2508009MECH",
         "B2508055MECH",
+        "B2508056MECH",
         "B2508035PLMB",
         "B2510197PLMB",
         "B2510199PLMB",
@@ -25227,12 +26483,12 @@
         "B2517394ELEC",
         "B2518501PLMB",
         "B2518502PLMB",
-        "B2518582PLMB",
         "B2518580PLMB",
+        "B2518582PLMB",
         "B2518979MECH",
         "B2518981MECH",
-        "B2519049MECH",
         "B2519048MECH",
+        "B2519049MECH",
         "B2519149MECH",
         "B2519150MECH",
         "B2519151MECH",
@@ -25879,25 +27135,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01905&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2508053MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-05-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01955&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2508056MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-05-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01958&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2508054MECH",
           "type": "Mechanical Permit",
           "status": "Final",
           "opened": "2025-05-19",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01956&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2508053MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-05-19",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01955&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2508009MECH",
@@ -25912,6 +27161,13 @@
           "status": "Closed",
           "opened": "2025-05-19",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01957&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2508056MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-05-19",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01958&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2508035PLMB",
@@ -26061,18 +27317,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01152&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2518582PLMB",
-          "type": "Plumbing Permit",
-          "status": "Issued",
-          "opened": "2025-11-06",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01156&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2518580PLMB",
           "type": "Plumbing Permit",
           "status": "Final",
           "opened": "2025-11-06",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01155&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2518582PLMB",
+          "type": "Plumbing Permit",
+          "status": "Issued",
+          "opened": "2025-11-06",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01156&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2518979MECH",
@@ -26089,18 +27345,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04796&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2519049MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-11-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04824&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2519048MECH",
           "type": "Mechanical Permit",
           "status": "Final",
           "opened": "2025-11-14",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04823&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2519049MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-11-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04824&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2519149MECH",
@@ -26359,11 +27615,11 @@
         {
           "kind": "text",
           "label": "Building type",
-          "value": "Townhomes (middle housing)"
+          "value": "Triplex or fourplex (middle housing)"
         },
         {
           "label": "Housing units",
-          "value": "43",
+          "value": "4",
           "kind": "text"
         },
         {
@@ -26398,7 +27654,7 @@
         "type": "PUD",
         "finalDate": ""
       },
-      "buildingType": "Townhomes",
+      "buildingType": "Triplex or fourplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
       "neighborhoodCouncil": "Hillyard",
@@ -26482,6 +27738,135 @@
         }
       ],
       "stageSinceExact": false,
+      "people": []
+    },
+    {
+      "id": "city-b24m0151pdev",
+      "name": "Buckeye Townhouses",
+      "address": "202 W Buckeye Ave",
+      "neighborhood": "Emerson/Garfield",
+      "parcelId": "35071.1818",
+      "lat": 47.682974161743054,
+      "lng": -117.41386679420363,
+      "status": "Pre-Application",
+      "statusUpdated": "2024-12-16",
+      "stageSource": "city permit records: pre-development meeting held",
+      "lastVerified": "2026-12-01",
+      "projectType": "Townhomes",
+      "units": 5,
+      "unitsSource": "city monthly permit report (as of 2026-08-01)",
+      "stories": null,
+      "description": "",
+      "permitNumbers": [
+        "B24M0151PDEV"
+      ],
+      "permits": [
+        {
+          "id": "B24M0151PDEV",
+          "type": "Pre-Development Conference",
+          "status": "Final",
+          "opened": "2024-12-16",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00151&agencyCode=SPOKANE&IsToShowInspection="
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Townhomes (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "5",
+          "kind": "text"
+        },
+        {
+          "label": "Permit application",
+          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00151&agencyCode=SPOKANE&IsToShowInspection=",
+          "kind": "link"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane permit records",
+          "kind": "text"
+        }
+      ],
+      "buildingType": "Townhomes",
+      "buildingTypeInferred": true,
+      "middleHousing": true,
+      "neighborhoodCouncil": "Emerson/Garfield",
+      "councilDistrict": 3,
+      "parcels": [
+        "35071.1818"
+      ],
+      "zone": "R1",
+      "zoneBase": "R1",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential",
+      "transitMiles": 0.12,
+      "transitStop": "Division @ Buckeye",
+      "transitRoutes": [
+        "25"
+      ],
+      "walk": {
+        "grocery": 2,
+        "school": 1,
+        "park": 1,
+        "library": 0,
+        "food": 11,
+        "nearestGrocery": {
+          "name": "Yoke's Fresh Market",
+          "miles": 0.4
+        }
+      },
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": false,
+      "qct": false,
+      "tract": "53063001900",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.3844,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 1322.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.6056,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": 0.0525,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [
+        {
+          "date": "2024-12-16",
+          "label": "Pre-development conference filed",
+          "estimated": false
+        }
+      ],
+      "stageSinceExact": true,
       "people": []
     },
     {
@@ -26639,7 +28024,7 @@
       "lastVerified": "2026-12-01",
       "projectType": "Apartments",
       "units": 60,
-      "unitsSource": "city monthly permit report (as of 2026-05-31)",
+      "unitsSource": "city monthly permit report (as of 2026-08-01)",
       "stories": null,
       "description": "",
       "permitNumbers": [
@@ -26755,6 +28140,135 @@
       "milestones": [
         {
           "date": "2024-11-26",
+          "label": "Pre-development conference filed",
+          "estimated": false
+        }
+      ],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
+      "id": "city-b24m0145pdev",
+      "name": "5th Avenue Fourplex",
+      "address": "1830 E 5th Ave",
+      "neighborhood": "East Central",
+      "parcelId": "35212.4402",
+      "lat": 47.65151752339798,
+      "lng": -117.38310080726286,
+      "status": "Pre-Application",
+      "statusUpdated": "2024-11-25",
+      "stageSource": "city permit records: pre-development meeting held",
+      "lastVerified": "2026-12-01",
+      "projectType": "Triplex or fourplex",
+      "units": 4,
+      "unitsSource": "permit description",
+      "stories": null,
+      "description": "",
+      "permitNumbers": [
+        "B24M0145PDEV"
+      ],
+      "permits": [
+        {
+          "id": "B24M0145PDEV",
+          "type": "Pre-Development Conference",
+          "status": "Final",
+          "opened": "2024-11-25",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00145&agencyCode=SPOKANE&IsToShowInspection="
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Triplex or fourplex (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "4",
+          "kind": "text"
+        },
+        {
+          "label": "Permit application",
+          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00145&agencyCode=SPOKANE&IsToShowInspection=",
+          "kind": "link"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane permit records",
+          "kind": "text"
+        }
+      ],
+      "buildingType": "Triplex or fourplex",
+      "buildingTypeInferred": true,
+      "middleHousing": true,
+      "neighborhoodCouncil": "East Central",
+      "councilDistrict": 2,
+      "parcels": [
+        "35212.4402"
+      ],
+      "zone": "R2",
+      "zoneBase": "R2",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential",
+      "transitMiles": 0.41,
+      "transitStop": "Sprague @ Napa",
+      "transitRoutes": [
+        "9"
+      ],
+      "walk": {
+        "grocery": 1,
+        "school": 1,
+        "park": 2,
+        "library": 1,
+        "food": 1,
+        "nearestGrocery": {
+          "name": "Best Asian Market",
+          "miles": 0.4
+        }
+      },
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": true,
+      "qct": true,
+      "tract": "53063003000",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.3305,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 1107.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.7102,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": -0.0406,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [
+        {
+          "date": "2024-11-25",
           "label": "Pre-development conference filed",
           "estimated": false
         }
@@ -27220,8 +28734,455 @@
       "people": []
     },
     {
+      "id": "city-b24m0130pdev",
+      "name": "Ford Apartments",
+      "address": "1615 N Cedar St",
+      "neighborhood": "West Central",
+      "parcelId": "25124.5701",
+      "lat": 47.67278735837552,
+      "lng": -117.43273746532357,
+      "status": "Pre-Application",
+      "statusUpdated": "2024-10-16",
+      "stageSource": "city permit records: pre-development meeting held",
+      "lastVerified": "2026-12-01",
+      "projectType": "Fiveplex or sixplex",
+      "units": 6,
+      "unitsSource": "city monthly permit report (as of 2026-08-01)",
+      "stories": null,
+      "description": "",
+      "permitNumbers": [
+        "B24M0130PDEV",
+        "Z25-428PSP",
+        "P2602578WTAP",
+        "P2602583WMTR",
+        "B2510508ELEC"
+      ],
+      "permits": [
+        {
+          "id": "B24M0130PDEV",
+          "type": "Pre-Development Conference",
+          "status": "Final",
+          "opened": "2024-10-16",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00130&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "Z25-428PSP",
+          "type": "Type 2 Preliminary Short Plat",
+          "status": "Application Submit In Progress",
+          "opened": "2025-07-07",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=25PPB&capID2=00000&capID3=00014&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2602578WTAP",
+          "type": "Water Tap Permit",
+          "status": "Final",
+          "opened": "2026-05-19",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00167&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2602583WMTR",
+          "type": "Water Meter Permit",
+          "status": "Issued",
+          "opened": "2026-05-19",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00150&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2510508ELEC",
+          "type": "Electrical Permit",
+          "status": "Final",
+          "opened": "2025-06-26",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=03950&agencyCode=SPOKANE&IsToShowInspection="
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Fiveplex or sixplex (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "6",
+          "kind": "text"
+        },
+        {
+          "label": "Permit application",
+          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00130&agencyCode=SPOKANE&IsToShowInspection=",
+          "kind": "link"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane permit records",
+          "kind": "text"
+        }
+      ],
+      "buildingType": "Fiveplex or sixplex",
+      "buildingTypeInferred": true,
+      "middleHousing": true,
+      "neighborhoodCouncil": "West Central",
+      "councilDistrict": 3,
+      "parcels": [
+        "25124.5701"
+      ],
+      "zone": "R2",
+      "zoneBase": "R2",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential",
+      "transitMiles": 0.29,
+      "transitStop": "Monroe @ Maxwell",
+      "transitRoutes": [
+        "4"
+      ],
+      "walk": {
+        "grocery": 0,
+        "school": 3,
+        "park": 3,
+        "library": 0,
+        "food": 15,
+        "nearestGrocery": {
+          "name": "Safeway",
+          "miles": 0.6
+        }
+      },
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": true,
+      "qct": true,
+      "tract": "53063002000",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.4848,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 1034.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.6553,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": 0.0554,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [
+        {
+          "date": "2024-10-16",
+          "label": "Pre-development conference filed",
+          "estimated": false
+        }
+      ],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
+      "id": "city-b24m0122pdev",
+      "name": "Sleep Dentistry Multifamily",
+      "address": "3143 E 29th Ave",
+      "neighborhood": "Lincoln Heights",
+      "parcelId": "35273.0309",
+      "lat": 47.6284887808093,
+      "lng": -117.36393281354678,
+      "status": "Pre-Application",
+      "statusUpdated": "2024-10-08",
+      "stageSource": "city permit records: pre-development meeting held",
+      "lastVerified": "2026-12-01",
+      "projectType": "Apartments",
+      "units": 30,
+      "unitsSource": "city monthly permit report (as of 2026-08-01)",
+      "stories": null,
+      "description": "",
+      "permitNumbers": [
+        "B24M0122PDEV",
+        "B24M0123PDEV",
+        "B2508326MECH",
+        "B2509870ELEC"
+      ],
+      "permits": [
+        {
+          "id": "B24M0122PDEV",
+          "type": "Pre-Development Conference",
+          "status": "Final",
+          "opened": "2024-10-08",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00122&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B24M0123PDEV",
+          "type": "Pre-Development Conference",
+          "status": "Final",
+          "opened": "2024-10-08",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00123&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2508326MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-05-23",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=02019&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2509870ELEC",
+          "type": "Electrical ePermit - Remodels",
+          "status": "Final",
+          "opened": "2025-06-18",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=03710&agencyCode=SPOKANE&IsToShowInspection="
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Apartments"
+        },
+        {
+          "label": "Housing units",
+          "value": "30",
+          "kind": "text"
+        },
+        {
+          "label": "Permit application",
+          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=03710&agencyCode=SPOKANE&IsToShowInspection=",
+          "kind": "link"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane permit records",
+          "kind": "text"
+        }
+      ],
+      "buildingType": "Apartments",
+      "buildingTypeInferred": true,
+      "middleHousing": false,
+      "neighborhoodCouncil": "Lincoln Heights",
+      "councilDistrict": 2,
+      "parcels": [
+        "35273.0309"
+      ],
+      "zone": "O-35",
+      "zoneBase": "O",
+      "zoneGroup": "Commercial & mixed use",
+      "zoneName": "Office",
+      "transitMiles": 0.42,
+      "transitStop": "Southeast Blvd @ Regal",
+      "transitRoutes": [
+        "4"
+      ],
+      "walk": {
+        "grocery": 2,
+        "school": 1,
+        "park": 1,
+        "library": 0,
+        "food": 8,
+        "nearestGrocery": {
+          "name": "Trader Joe's",
+          "miles": 0.1
+        }
+      },
+      "historicDistrict": "",
+      "mfteArea": "AHEA",
+      "oz2": false,
+      "qct": false,
+      "tract": "53063004601",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.5368,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 972.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.4762,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": 0.1639,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "interface",
+      "milestones": [
+        {
+          "date": "2024-10-08",
+          "label": "Pre-development conference filed",
+          "estimated": false
+        }
+      ],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
+      "id": "city-b24m0111pdev",
+      "name": "One 31 Baldwin Apartments",
+      "address": "131 E Baldwin Ave",
+      "neighborhood": "Logan",
+      "parcelId": "35083.3015",
+      "lat": 47.67643231403253,
+      "lng": -117.40813545914763,
+      "status": "Pre-Application",
+      "statusUpdated": "2024-09-10",
+      "stageSource": "city permit records: pre-development meeting held",
+      "lastVerified": "2026-12-01",
+      "projectType": "Apartments",
+      "units": 12,
+      "unitsSource": "city monthly permit report (as of 2026-08-01)",
+      "stories": null,
+      "description": "",
+      "permitNumbers": [
+        "B24M0111PDEV",
+        "Z26-347BLA"
+      ],
+      "permits": [
+        {
+          "id": "B24M0111PDEV",
+          "type": "Pre-Development Conference",
+          "status": "Final",
+          "opened": "2024-09-10",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00111&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "Z26-347BLA",
+          "type": "Boundary Line Adjustment",
+          "status": "Final",
+          "opened": "2026-06-03",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26PBA&capID2=00000&capID3=00041&agencyCode=SPOKANE&IsToShowInspection="
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Apartments"
+        },
+        {
+          "label": "Housing units",
+          "value": "12",
+          "kind": "text"
+        },
+        {
+          "label": "Permit application",
+          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00111&agencyCode=SPOKANE&IsToShowInspection=",
+          "kind": "link"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane permit records",
+          "kind": "text"
+        }
+      ],
+      "buildingType": "Apartments",
+      "buildingTypeInferred": true,
+      "middleHousing": false,
+      "neighborhoodCouncil": "Logan",
+      "councilDistrict": 1,
+      "parcels": [
+        "35083.3015"
+      ],
+      "zone": "GC-70",
+      "zoneBase": "GC",
+      "zoneGroup": "Commercial & mixed use",
+      "zoneName": "General Commercial",
+      "transitMiles": 0.13,
+      "transitStop": "Ruby @ Indiana",
+      "transitRoutes": [
+        "25"
+      ],
+      "walk": {
+        "grocery": 1,
+        "school": 3,
+        "park": 1,
+        "library": 0,
+        "food": 13,
+        "nearestGrocery": {
+          "name": "Yoke's Fresh Market",
+          "miles": 0.4
+        }
+      },
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": false,
+      "qct": true,
+      "tract": "53063002501",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.7297,
+            "city": 0.4117
+          },
+          "rentBurden": {
+            "tract": 0.6428,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": -0.0245,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [
+        {
+          "date": "2024-09-10",
+          "label": "Pre-development conference filed",
+          "estimated": false
+        }
+      ],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
       "id": "city-b2415968bldc",
-      "name": "Madison & Sharp Multifamily",
+      "name": "New 4 story apartment building. _x000D_\n20 Units_x000D_\nAll trade permits to be pulled separately",
       "address": "1009 W Sharp Ave",
       "neighborhood": "West Central",
       "parcelId": "35182.3201",
@@ -27232,8 +29193,8 @@
       "stageSource": "city permit records: plan review approved",
       "lastVerified": "2026-12-01",
       "projectType": "Apartments",
-      "units": 40,
-      "unitsSource": "city monthly permit report (as of 2026-05-31)",
+      "units": 20,
+      "unitsSource": "city monthly permit report (as of 2026-08-01)",
       "stories": null,
       "description": "",
       "permitNumbers": [
@@ -27300,7 +29261,7 @@
         },
         {
           "label": "Housing units",
-          "value": "40",
+          "value": "20",
           "kind": "text"
         },
         {
@@ -27386,40 +29347,32 @@
       "people": []
     },
     {
-      "id": "city-b24m0105pdev",
-      "name": "007 Project (6-Story with Parking)",
-      "address": "808 E Sprague Ave",
-      "neighborhood": "East Central",
-      "parcelId": "35201.0111",
-      "lat": 47.65701025638099,
-      "lng": -117.39829555966377,
+      "id": "city-b24m0094pdev",
+      "name": "Dalton Avenue Townhouses",
+      "address": "1722 W Dalton Ave",
+      "neighborhood": "Audubon/Downriver",
+      "parcelId": "25014.2107",
+      "lat": 47.68782841330057,
+      "lng": -117.43748938159834,
       "status": "Pre-Application",
-      "statusUpdated": "2024-08-23",
+      "statusUpdated": "2024-07-31",
       "stageSource": "city permit records: pre-development meeting held",
       "lastVerified": "2026-12-01",
-      "projectType": "Apartments",
-      "units": 64,
-      "unitsSource": "city monthly permit report (as of 2026-05-31)",
+      "projectType": "Townhomes",
+      "units": 17,
+      "unitsSource": "city monthly permit report (as of 2026-08-01)",
       "stories": null,
       "description": "",
       "permitNumbers": [
-        "B24M0105PDEV",
-        "B2504720ELEC"
+        "B24M0094PDEV"
       ],
       "permits": [
         {
-          "id": "B24M0105PDEV",
+          "id": "B24M0094PDEV",
           "type": "Pre-Development Conference",
           "status": "Final",
-          "opened": "2024-08-23",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00105&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2504720ELEC",
-          "type": "Limited Energy ePermit",
-          "status": "Final",
-          "opened": "2025-03-25",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=01885&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2024-07-31",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00094&agencyCode=SPOKANE&IsToShowInspection="
         }
       ],
       "drbFile": "",
@@ -27438,16 +29391,16 @@
         {
           "kind": "text",
           "label": "Building type",
-          "value": "Apartments"
+          "value": "Townhomes (middle housing)"
         },
         {
           "label": "Housing units",
-          "value": "64",
+          "value": "17",
           "kind": "text"
         },
         {
           "label": "Permit application",
-          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00105&agencyCode=SPOKANE&IsToShowInspection=",
+          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00094&agencyCode=SPOKANE&IsToShowInspection=",
           "kind": "link"
         },
         {
@@ -27456,68 +29409,52 @@
           "kind": "text"
         }
       ],
-      "buildingType": "Apartments",
+      "buildingType": "Townhomes",
       "buildingTypeInferred": true,
-      "middleHousing": false,
-      "neighborhoodCouncil": "East Central",
-      "councilDistrict": 2,
+      "middleHousing": true,
+      "neighborhoodCouncil": "Audubon/Downriver",
+      "councilDistrict": 3,
       "parcels": [
-        "35201.0111"
+        "25014.2107"
       ],
-      "acres": 1.07,
-      "homesPerAcre": 59.8,
-      "zone": "DTU",
-      "zoneBase": "DTU",
-      "zoneGroup": "Downtown",
-      "zoneName": "Downtown",
-      "transitMiles": 0.04,
-      "transitStop": "Sprague @ Pride Prep",
+      "zone": "R1",
+      "zoneBase": "R1",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential",
+      "transitMiles": 0.5,
+      "transitStop": "Monroe @ Alice",
       "transitRoutes": [
-        "9"
+        "4"
       ],
-      "siteUse": "Office (finance)",
-      "siteUseWhen": "now",
-      "landValue": 514270,
-      "landValueYear": 2027,
-      "lastSale": {
-        "date": "2022-09-01",
-        "price": 1300000,
-        "parcels": 1,
-        "of": 1
-      },
       "walk": {
-        "grocery": 0,
-        "school": 0,
-        "park": 3,
+        "grocery": 1,
+        "school": 2,
+        "park": 1,
         "library": 0,
-        "food": 3,
+        "food": 2,
         "nearestGrocery": {
-          "name": "Main Market Coop",
-          "miles": 0.7
+          "name": "Safeway",
+          "miles": 0.5
         }
       },
       "historicDistrict": "",
-      "mfteArea": "STIA",
-      "oz2": true,
-      "qct": true,
-      "tract": "53063014500",
+      "mfteArea": "AHEA",
+      "oz2": false,
+      "qct": false,
+      "tract": "53063001100",
       "tractFacts": {
         "vintage": "ACS 2020\u20132024",
         "rows": {
           "renterShare": {
-            "tract": 0.6497,
+            "tract": 0.1312,
             "city": 0.4117
           },
           "medianRent": {
-            "tract": 835.0,
+            "tract": 1417.0,
             "city": 1215.0
           },
-          "rentBurden": {
-            "tract": 0.4931,
-            "city": 0.5291
-          },
           "popChange": {
-            "tract": 0.3293,
+            "tract": 0.1034,
             "city": 0.0961
           }
         }
@@ -27526,7 +29463,7 @@
       "wui": "",
       "milestones": [
         {
-          "date": "2024-08-23",
+          "date": "2024-07-31",
           "label": "Pre-development conference filed",
           "estimated": false
         }
