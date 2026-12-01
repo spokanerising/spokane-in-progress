@@ -1,0 +1,49 @@
+name: Find news links
+
+# Automatic "In the news" links (#15). Reads each outlet's short list of new
+# stories once a day, opens only the ones that look like housing, and matches
+# them to projects (news.py). Phase 1 is a dry run: it saves its findings in
+# data/news-*.json and lists them on the run's page, but the site doesn't use
+# them yet. Runs before the 5am data refresh.
+
+on:
+  schedule:
+    - cron: "23 11 * * *"   # every day, about 3:23am Pacific
+  workflow_dispatch:        # the "Run workflow" button
+
+permissions:
+  contents: write
+
+concurrency:
+  group: news
+  cancel-in-progress: false
+
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45     # the archive pass waits between pages; a daily run takes a few minutes
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Find and match stories
+        run: python3 news.py
+      - name: Save what it found
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          for try in 1 2 3; do
+            git add data/news-index.json data/news-matches.json data/news-candidates.json data/news-archive.json
+            git diff --staged --quiet && { echo "Nothing changed."; exit 0; }
+            git commit --quiet -m "Refresh news links"
+            if git pull --quiet --rebase origin "$GITHUB_REF_NAME" && git push --quiet origin "HEAD:$GITHUB_REF_NAME"; then
+              echo "Saved on try $try."; exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            git reset --quiet --soft "origin/$GITHUB_REF_NAME" 2>/dev/null || true
+            sleep 10
+          done
+          echo "::error::Couldn't save the news findings after 3 tries."; exit 1
