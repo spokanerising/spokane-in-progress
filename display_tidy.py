@@ -71,6 +71,21 @@ def tidy_name(name, address, units):
     return re.sub(r"\s{2,}", " ", text).strip()
 
 
+# Permit text that ends up as a name ("New 4 story 47 unit apartment
+# building...", "Build a 3-story, eight-unit..."): it belongs in the
+# description, and the address is the name (issue 109).
+DESCRIBES = re.compile(
+    r"_x000D_|^(the construction|build a|construct|scope of work|conversion)\b"
+    r"|^new\b.*\b(\d+[- ]?(story|unit|bedroom)|story|bedroom|one family|building with|residential duplex|sfr)\b"
+    r"|\btrade permits\b|\bassociated site",
+    re.I,
+)
+
+
+def looks_like_description(name):
+    return len(name or "") > 60 or bool(DESCRIBES.search(name or ""))
+
+
 def sentence(text):
     """One permit description as a tidy sentence."""
     text = (text or "").strip(" -/")
@@ -123,6 +138,13 @@ def polish(projects):
         if p.get("autoAdded"):
             if "name" not in edited:
                 p["name"] = tidy_name(p.get("name"), p["address"], p.get("units"))
+                if looks_like_description(p["name"]):
+                    text = re.sub(r"\s+", " ", p["name"].replace("_x000D_", " "))
+                    if "description" not in edited and not p.get("description"):
+                        p["description"] = text
+                    first = re.split(r"\s*&\s*|\s+and\s+\d", p["address"] or "")[0].strip()
+                    p["name"] = first or (f"Multifamily in {p['neighborhood']}" if p.get("neighborhood")
+                                          else "Multifamily")
             if "description" not in edited:
                 p["description"] = tidy_description(p.get("description"))
     return projects

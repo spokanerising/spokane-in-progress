@@ -57,4 +57,15 @@ check(cr.kind_of({"notes": "NEW 156 UNIT APARTMENT BUILDING", "type": E}) == "bu
 for notes in ["temp service for apartment building", "New ADU Duplex", "NEW PUMP HOUSE FOR THE APARTMENTS",
               "600 amp EV servce for apartment building"]:
     check(cr.kind_of({"notes": notes, "type": E}) == "trade", f"elec {notes!r} stays a trade permit")
+
+# Permit text used as a name moves to the description; the address is the name (issue 109).
+import display_tidy as dt
+p = {"autoAdded": True, "name": "New 4 story 47 unit multifamily apartment building._x000D_ _x000D_ All trade permits",
+     "address": "819 S Hatch St", "description": "", "fields": []}
+dt.polish([p])
+check(p["name"] == "819 S Hatch St", f"name became the address: {p['name']!r}")
+check(p["description"].startswith("New 4 story 47 unit"), f"text moved to description: {p['description']!r}")
+for name in ["Hatch Gardens", "8th Ave Apartments Fire Restoration & New Basement Units", "10th Ave. Fourplexes",
+             "Oxbow Properties 4 Unit Apartment Building", "NEPDA Mixed-Use (Apartments over Daycare)"]:
+    check(not dt.looks_like_description(name), f"{name!r} is a name")
 print(f"{ok} checks passed")

@@ -55,7 +55,7 @@ REPORT_LINK = re.compile(
 
 INBOX = "permit-reports"
 # Bump when the parser changes, and every uploaded report is read again.
-PARSER_VERSION = 3
+PARSER_VERSION = 4
 OUT_CSV = os.path.join("data", "permit-units.csv")
 STATE_DIR = os.path.join("data", "permit-reports")
 PROCESSED = os.path.join(STATE_DIR, "processed.json")
@@ -465,7 +465,17 @@ def fingerprint(pdf_bytes):
 MONTHLY_INBOX = os.path.join(INBOX, "monthly")
 MONTHLY_CSV = os.path.join("data", "monthly-units.csv")
 MONTHLY_COLUMNS = ["key", "permits", "title", "address", "units", "valuation",
-                   "approved", "table", "as_of", "report"]
+                   "approved", "table", "as_of", "report", "description"]
+# Some months' "Raw Data" tab puts the permit's description where the title
+# goes ("New 4 story 47 unit multifamily apartment building..."). That's kept
+# as the description, not used as a name.
+DESCRIBES = re.compile(r"^(new|build|construct|the construction|scope of work|addition|convert|remodel|demo)\b"
+                       r"|\b\d+[- ]?(?:unit|story|bedroom)|\bstory\b|trade permits", re.I)
+
+
+def tidy_cell(text):
+    """Excel's line breaks (_x000D_) and runs of spaces out of a cell."""
+    return re.sub(r"\s+", " ", re.sub(r"_x000D_", " ", str(text or ""))).strip()
 PERMIT_CELL = re.compile(r"^([A-Z]\d{2}[A-Z0-9]\d{4})([A-Z]{3,5})?\s*(?:([+-])\s*(\d+))?", re.I)
 
 
@@ -546,11 +556,23 @@ def monthly_tables(pdf_bytes):
                 if not permits or not isinstance(units, (int, float)) or units <= 0:
                     continue
                 value = cell("valuation")
+                title = tidy_cell(cell("title")).replace("*", "").strip()
+                if re.match(r"^(grand )?totals?:?$", title, re.I):
+                    continue
+                description = ""
+                if len(title) > 45 or DESCRIBES.search(title):
+                    description = re.split(r"\s*\**\s*All trade permits", title, flags=re.I)[0].strip(" .")
+                    title = ""
+                address = tidy_cell(cell("address"))
+                if not re.match(r"^\d", address) or re.match(r"^\d{4}-\d{2}-\d{2}", address):
+                    address = "" if re.match(r"^\d{4}-\d{2}-\d{2}", address) else address
+                address = re.sub(r",\s*Spokane.*$", "", address, flags=re.I)
                 yield {
                     "key": permits[0],
                     "permits": ";".join(permits),
-                    "title": str(cell("title") or "").replace("*", "").strip(),
-                    "address": str(cell("address") or "").strip(),
+                    "title": title,
+                    "description": description,
+                    "address": address,
                     "units": int(units),
                     "valuation": int(value) if isinstance(value, (int, float)) else "",
                     "approved": "*" in str(cell("title") or ""),
