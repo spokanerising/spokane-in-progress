@@ -128,10 +128,14 @@ class Web:
             self.robots[root] = rp
         return self.robots[root].can_fetch(UA, url)
 
-    def get(self, url, limit=8_000_000):
+    def get(self, url, limit=8_000_000, retry=False):
         if not self.allowed(url):
             return "robots", ""
-        return self._get(url, limit)
+        status, text = self._get(url, limit)
+        if retry and status in (403, 429, 500, 502, 503, 504):
+            time.sleep(45)   # a busy or wary site often answers a minute later
+            status, text = self._get(url, limit)
+        return status, text
 
     def _get(self, url, limit):
         host = urllib.parse.urlsplit(url).hostname or ""
@@ -140,7 +144,9 @@ class Web:
         if wait > 0:
             time.sleep(wait)
         self.last[host] = time.time()
-        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "gzip"})
+        req = urllib.request.Request(url, headers={
+            "User-Agent": UA, "Accept-Encoding": "gzip", "Accept-Language": "en-US,en;q=0.8",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,application/rss+xml;q=0.9,*/*;q=0.8"})
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
                 raw = r.read(limit)
@@ -294,8 +300,36 @@ def facts(body_html, text):
             "housing": bool(HOUSING.search(text)), "spokane": "spokane" in text.lower()}
 
 
+ARTICLE_TAG = re.compile(r"<article\b[^>]*>(.*?)</article>", re.I | re.S)
+LD_BODY = re.compile(r'"articleBody"\s*:\s*"((?:[^"\\]|\\.)*)"')
+
+
+def article_body(page):
+    """The story itself, not the page around it: "related stories" and
+    "most read" teasers elsewhere on the page would otherwise lend it their
+    addresses. The story's own structured data first, then the biggest
+    <article>, then the whole page's paragraphs."""
+    m = LD_BODY.search(page)
+    if m:
+        try:
+            body = json.loads(f'"{m.group(1)}"')
+        except ValueError:
+            body = ""
+        if len(body) >= 400:
+            return body, ""
+    blocks = ARTICLE_TAG.findall(page)
+    if blocks:
+        best = max(blocks, key=lambda b: len(" ".join(P_TAG.findall(b))))
+        if len(" ".join(P_TAG.findall(best))) >= 400:
+            return best, "article"
+    return page, "page"
+
+
 def article_text(page):
-    paras = [clean(t) for t in P_TAG.findall(page)]
+    body, _ = article_body(page)
+    if "<" not in body[:200] and not P_TAG.search(body):
+        return clean(body)
+    paras = [clean(t) for t in P_TAG.findall(body)]
     return " ".join(t for t in paras if len(t) > 40)
 
 
@@ -434,7 +468,11 @@ def read_story(web, s, outlet, index, known):
         if status == 200 and len(text) >= 400:
             rec["read"] = "ok"
             rec["headline"] = rec["headline"] or meta(page, ["og:title", "twitter:title"])
-            rec["date"] = rec["date"] or day(meta(page, ["article:published_time", "datePublished", "pubdate"]))
+            # The page's own publish date beats an archive sitemap's "last changed".
+            rec["date"] = day(meta(page, ["article:published_time", "datePublished", "pubdate", "parsely-pub-date"])) or rec["date"]
+            rec["scope"] = article_body(page)[1] or "structured data"
+            body, _ = article_body(page)
+            page = body if "<" in body[:2000] else page   # links count only inside the story
         elif status == 200:
             rec["read"] = "too short"   # paywall or a page we can't read
         else:
@@ -455,7 +493,7 @@ def read_story(web, s, outlet, index, known):
 def daily(web, sources, index, known, log):
     opens = 0
     for o in sources["outlets"]:
-        status, text = web.get(o["list"]["url"])
+        status, text = web.get(o["list"]["url"], retry=True)
         stories = parse_list(o["list"]["kind"], text, o["list"]["url"]) if status == 200 else None
         if not stories:
             log.append(f"{o['name']}: couldn't read its list ({status})")
@@ -498,10 +536,14 @@ def archive_pass(web, sources, index, state, known, log):
         while st["todo"] and maps_read < ARCHIVE_MAPS:
             url = st["todo"].pop(0)
             maps_read += 1
-            status, text = web.get(url, limit=40_000_000)
+            status, text = web.get(url, limit=40_000_000, retry=True)
             if status != 200:
-                log.append(f"{o['name']} archive: {url} answered {status}")
-                st["done"].append(url)
+                log.append(f"{o['name']} archive: {url} answered {status}; trying again tomorrow")
+                st["todo"].append(url)
+                st.setdefault("fails", {})[url] = st.get("fails", {}).get(url, 0) + 1
+                if st["fails"][url] >= RETRIES:
+                    st["todo"].remove(url)
+                    st["done"].append(url)
                 continue
             subs = sub_sitemaps(text)
             if subs:

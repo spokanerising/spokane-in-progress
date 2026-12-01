@@ -103,6 +103,16 @@ check(news.is_letter("https://www.spokesman.com/stories/2026/nov/30/letters-more
 check(news.is_letter("https://x.com/a", "Letters: more housing, please"), "...by headline too")
 check(not news.is_letter("https://x.com/city-sends-letter-to-developer", "City sends letter to developer"), "a story about a letter isn't one")
 
+# --- only the story counts, not "related stories" around it
+LONG = "Construction is expected to start next year, and the developer said rents have not been set yet. " * 5
+page = f"""<html><body><article><h1>Iron Bridge</h1><p>A Seattle developer plans 160 apartments at Iron Bridge in Spokane. {LONG}</p></article>
+<aside><p>Related: The Threshold brings 43 apartments to 1727 E. Hartson Ave. in East Central Spokane this year.</p></aside></body></html>"""
+text = news.article_text(page)
+check("Iron Bridge" not in text or "Hartson" not in text, f"a related-story teaser outside the <article> is ignored: {text[:80]}")
+ld = '<script type="application/ld+json">{"@type":"NewsArticle","articleBody":"Plans for 12 townhomes at 2607 S. Ray St. ' + LONG + '"}</script><p>Most read: 1727 E. Hartson Ave. apartments open in Spokane, a story about something else entirely.</p>'
+text = news.article_text(ld)
+check("2607 S. Ray" in text and "Hartson" not in text, "the story's structured-data body is preferred")
+
 # --- lists
 SITEMAP = f"""<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
 <url><loc>https://www.spokesman.com/stories/2026/nov/29/the-dirt-riverfront-apartments/</loc><news:news><news:publication_date>{TODAY}T08:00:00-08:00</news:publication_date><news:title>The Dirt: Riverfront apartments planned near Gonzaga</news:title></news:news></url>
