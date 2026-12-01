@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-01T07:44:45.442316+00:00",
+ "builtAt": "2026-12-01T07:45:57.779160+00:00",
  "projects": {
   "B2607616BLDC": [
    "MHIG Sinto Multi-Family: stage moved from Approved to Under Construction by the city's permit records (water meter permit filed since the building permit). Nothing to do unless that's wrong."
@@ -48,14 +48,6 @@
   "Awards: Chalice Place isn't on the map and has no address to place it.",
   "Edit 2026/11/20261128T194714Z-city-b2600511bldc-949bc2.json for \"city-b2600511bldc\": no project has that id or any of its permit numbers. Not applied.",
   "Lot sizes: the county parcel service didn't answer (HTTP Error 403: Forbidden); homes per acre is missing for new projects until the next build.",
-  "Parcel facts: the county's property service didn't answer (HTTP Error 403: Forbidden); kept the saved readings.",
-  "7 projects left the map in this build (from 157 to 167). Check that a city service didn't fail.",
-  "No longer on the map: New 4 story apartment building. _x000D_\n20 Units_x000D_\nAll trade permits to be pulled separately (\"city-b2415968bldc\", Approved on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Excelsior NW Blvd. Apartments (\"city-b2505564bldc\", Complete on the last build). Nothing to do if that's expected.",
-  "No longer on the map: New 4-story multi-family building and associated site improvements. _x000D_\n32 Dwelling Units_x000D_\n_x000D_ All trade permits are pulled separately (\"city-b2515747bldc\", Under Construction on the last build). Nothing to do if that's expected.",
-  "No longer on the map: New 4 story, 82 unit independent senior housing building. _x000D_\n_x000D_ All trade permits to be pulled separately (\"city-b2600346bldc\", Approved on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Norman/Jefferson Mixed-Use Conversion (\"city-b2600937bldc\", Applied on the last build). Nothing to do if that's expected.",
-  "No longer on the map: The construction of a new 20 unit building that will provide increased access for oncology patients' access to housing during cancer treatment in Spokane. Ten units will be used for short term housing for patients while the other ten units will be rentals intended to be leased to hospitals._x000D_\n_x000D_ All trade permits to be pulled separately (\"city-b2602644bldc\", Approved on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Build a 3-story, eight-unit multi-family building and associated site work._x000D_\n6637 SQFT of living space with 438 SF of porch, patio, and balcony. _x000D_\n_x000D_ All trade permits to be pulled separately (\"city-b2603688bldc\", Applied on the last build). Nothing to do if that's expected."
+  "Parcel facts: the county's property service didn't answer (HTTP Error 403: Forbidden); kept the saved readings."
  ]
 }

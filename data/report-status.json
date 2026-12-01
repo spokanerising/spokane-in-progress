@@ -519,5 +519,54 @@
     "url": "https://static.spokanecity.org/documents/bcc/committees/urban-development/presentations/2026/10/monthly-permit-report.pdf"
    }
   ]
+ },
+ "gazette": {
+  "indexUrl": "https://my.spokanecity.org/gazettes/",
+  "latest": null,
+  "count": 0,
+  "expected": "2026-11-25",
+  "overdue": true,
+  "missing": [
+   {
+    "date": "2026-10-07",
+    "label": "Oct. 7, 2026",
+    "url": "https://static.spokanecity.org/documents/officialgazettes/2026/10/official-gazette-2026-10-07.pdf"
+   },
+   {
+    "date": "2026-10-14",
+    "label": "Oct. 14, 2026",
+    "url": "https://static.spokanecity.org/documents/officialgazettes/2026/10/official-gazette-2026-10-14.pdf"
+   },
+   {
+    "date": "2026-10-21",
+    "label": "Oct. 21, 2026",
+    "url": "https://static.spokanecity.org/documents/officialgazettes/2026/10/official-gazette-2026-10-21.pdf"
+   },
+   {
+    "date": "2026-10-28",
+    "label": "Oct. 28, 2026",
+    "url": "https://static.spokanecity.org/documents/officialgazettes/2026/10/official-gazette-2026-10-28.pdf"
+   },
+   {
+    "date": "2026-11-04",
+    "label": "Nov. 4, 2026",
+    "url": "https://static.spokanecity.org/documents/officialgazettes/2026/11/official-gazette-2026-11-04.pdf"
+   },
+   {
+    "date": "2026-11-11",
+    "label": "Nov. 11, 2026",
+    "url": "https://static.spokanecity.org/documents/officialgazettes/2026/11/official-gazette-2026-11-11.pdf"
+   },
+   {
+    "date": "2026-11-18",
+    "label": "Nov. 18, 2026",
+    "url": "https://static.spokanecity.org/documents/officialgazettes/2026/11/official-gazette-2026-11-18.pdf"
+   },
+   {
+    "date": "2026-11-25",
+    "label": "Nov. 25, 2026",
+    "url": "https://static.spokanecity.org/documents/officialgazettes/2026/11/official-gazette-2026-11-25.pdf"
+   }
+  ]
  }
 }
