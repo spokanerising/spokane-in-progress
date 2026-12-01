@@ -1,0 +1,21 @@
+{
+  "project": "city-b25m0044pdev",
+  "permits": [
+    "B2600346BLDC",
+    "B25M0044PDEV",
+    "B2607559DEMO",
+    "P2602931SERE",
+    "P2602933WARE",
+    "B2517307ELEC"
+  ],
+  "at": "2026-12-01T08:04:36Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "name": "Riverview Heights"
+  },
+  "was": {
+    "name": "Senior living facility"
+  },
+  "unset": [],
+  "note": ""
+}
