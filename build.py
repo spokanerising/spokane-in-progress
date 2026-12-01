@@ -217,7 +217,7 @@ CITY_PARCELS = ("https://services.spokanegis.org/arcgis/rest/services"
 
 def lookup_city_parcel(pin):
     """The city's own copy of the parcel map: the stand-in when the county's
-    service is down or doesn't have a new lot yet (#109). (lat, lng, "") or None."""
+    service is down or doesn't have a new lot yet (issue 109). (lat, lng, "") or None."""
     query = urllib.parse.urlencode({"where": "parcel='%s'" % pin.replace("'", "''"), "outFields": "parcel",
                                     "returnGeometry": "true", "outSR": "4326", "f": "json"})
     request = urllib.request.Request(CITY_PARCELS + "?" + query,
@@ -472,7 +472,7 @@ COMPLETE_SINCE = "2026-01-01"
 COMPLETE_MULTI = re.compile(r"apart|multi|plex|\bunits\b|lofts|condo|duplexes|townhomes|townhouses", re.I)
 NEW_HOUSING_TYPES = {"Commercial Building New", "Residential Building Permit"}
 # New buildings and pre-development meetings from the last CHECK_DAYS whose
-# names don't say whether they're housing go to the admin page to check (#109),
+# names don't say whether they're housing go to the admin page to check (issue 109),
 # unless the name is plainly something else.
 CHECK_DAYS = 180
 NOT_HOMES = re.compile(
@@ -625,7 +625,7 @@ NOISE_TYPES = re.compile(
 
 def shown_permits(own, siblings, listed):
     """A project's own permits, plus the trade, remodel, utility and land-use
-    permits on its parcels filed since a year before it began (#109)."""
+    permits on its parcels filed since a year before it began (issue 109)."""
     dates = sorted(r["opened"] for r in own if r.get("opened"))
     start = ""
     if dates:
@@ -668,7 +668,7 @@ GITHUB_EDIT = "https://github.com/spokanerising/spokane-in-progress/edit/main/da
 
 def unplaced_file(row, label):
     """A hand-curated project the build couldn't place: listed on /admin/ with
-    a link to its file, where lat and lng can be filled in (#109)."""
+    a link to its file, where lat and lng can be filled in (issue 109)."""
     name = row.get("_file") or ""
     review_queue.add("file-" + (row.get("id") or name), row.get("name") or label, kind="fix",
                      reason="your project file: no map location. Add lat and lng (or a parcel number) to the file",
@@ -766,7 +766,7 @@ def city_projects(records, by_parcel, weekly, claimed_ids, claimed_parcels,
         pid = "city-" + first["id"].lower()
         shown_before = pid in history or any(r["id"] in previously_shown for r in own)
         # Finished projects stay on the map if they were on it before, and
-        # new ones join it if they finished this year (#109). The public
+        # new ones join it if they finished this year (issue 109). The public
         # records carry no final date, so "finished this year" is read as: the
         # last permit on its parcels was filed on or after Jan. 1.
         # Read from the building's own records and the new-construction
@@ -1739,7 +1739,7 @@ def write_candidates(projects, weekly, monthly, curated_permits, hidden, skipped
                 "description": "", "parcelId": "", "reportUrl": "",
             })
     # Projects the build couldn't place, and new records whose names don't
-    # say if they're housing (review_queue.py, #109).
+    # say if they're housing (review_queue.py, issue 109).
     keys = {c["key"] for c in out}
     for item in review_queue.ITEMS:
         if item["key"] in keys or item["key"] in skipped or any(covered(p) for p in item["permits"]):

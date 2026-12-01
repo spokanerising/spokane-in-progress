@@ -339,7 +339,7 @@ def fetch(sheet_permits, sheet_parcels, weekly_permits, monthly_ids=()):
             "OR UPPER(DetailShortNotes) LIKE '%RESIDENTIAL%' OR UPPER(DetailShortNotes) LIKE '%PLEX%')"
         )
         # Electrical permits for new buildings that name the homes: the
-        # building permit itself is sometimes missing from the map (#109).
+        # building permit itself is sometimes missing from the map (issue 109).
         found += query(
             "PermitTypeAlias LIKE 'Electrical ePermit-New%' AND ("
             + " OR ".join(f"UPPER(DetailShortNotes) LIKE '%{w}%'" for w in
@@ -558,7 +558,7 @@ def assess(group_records_, siblings, weekly):
     """
     buildings = [r for r in group_records_ if r["kind"] == "building" and r["housing"]]
     # Electrical permits stand in for building permits only when the map has
-    # no building permit for the project at all (#109).
+    # no building permit for the project at all (issue 109).
     proxies = [r for r in buildings if is_proxy(r)]
     stand_ins = []                   # proxies demoted to trade evidence
     if len(proxies) < len(buildings):

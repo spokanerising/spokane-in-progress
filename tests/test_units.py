@@ -35,7 +35,7 @@ for notes, want in PREDEV:
     got = cr.units_from_notes({"notes": notes, "type": "Pre-Development Conference"})
     check(got == want, f"pre-dev {notes!r}: {got}, expected {want}")
 
-# Wider wording (#109): plex words with or without a hyphen, "six-unit", "with six apartments".
+# Wider wording (issue 109): plex words with or without a hyphen, "six-unit", "with six apartments".
 WIDER = [
     ("New 6-plex", 6), ("six-plex apartments", 6), ("six plex", 6), ("Six unit apartment", 6),
     ("six-unit apartment", 6), ("building with six apartments", 6), ("New 3 story 6 plex", 6),

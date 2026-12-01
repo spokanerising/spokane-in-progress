@@ -41,7 +41,7 @@ check(len(g) == 2, f"unrelated stay apart: {ids(g)}")
 check(all({"records", "parcels", "stems", "loose", "plats"} <= set(x) for x in g), "same shape as before")
 
 # Electrical wording isn't a project name: two "wire new fourplex" permits on
-# different parcels stay apart (#109).
+# different parcels stay apart (issue 109).
 E = "Electrical ePermit-New Bldgs & Addtns"
 a = dict(rec("E1", "1", "new service and wire new fourplex"), type=E, kind="building")
 b = dict(rec("E2", "2", "new service and wire new fourplex"), type=E, kind="building")

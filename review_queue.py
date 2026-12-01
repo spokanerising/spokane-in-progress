@@ -1,7 +1,7 @@
 """
 Things the build found but couldn't publish on its own, for the "Housing
 permits not on the map" list on /admin/ and the editor's "Start from a permit"
-picker (data/candidates.json, written by build.write_candidates). Issue #109.
+picker (data/candidates.json, written by build.write_candidates). Issue issue 109.
 
 Two kinds:
 
