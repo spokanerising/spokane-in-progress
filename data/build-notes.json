@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-01T07:45:57.779160+00:00",
+ "builtAt": "2026-12-01T07:47:00.220696+00:00",
  "projects": {
   "B2607616BLDC": [
    "MHIG Sinto Multi-Family: stage moved from Approved to Under Construction by the city's permit records (water meter permit filed since the building permit). Nothing to do unless that's wrong."
@@ -18,6 +18,9 @@
   ],
   "city-b26m0029pdev": [
    "Maxwell Apartments: you set 24 units; city monthly permit report (as of 2026-08-01) now says 18. Yours is shown."
+  ],
+  "city-b2604501bldc": [
+   "3203 E 27th Ave: you set the stage to Applied; the city's permit records show Under Construction, so it's shown as Under Construction."
   ]
  },
  "other": [

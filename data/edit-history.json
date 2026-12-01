@@ -109,6 +109,20 @@
    },
    "unset": [],
    "note": ""
+  },
+  {
+   "at": "2026-12-01T07:45:26Z",
+   "file": "2026/12/20261201T074526Z-city-b2604501bldc-99b1c7.json",
+   "set": {
+    "name": "3203 E 27th Ave",
+    "status": "Applied"
+   },
+   "was": {
+    "name": "New 3 story, 12 unit apartment building. _x000D_\n_x000D_\nAddressing- Building A is 3203 E 27th, Building B is 3215 E 27th, the commons is 3202 E 26th. _x000D_ All trade permits to be pulled separately",
+    "status": "Under Construction"
+   },
+   "unset": [],
+   "note": ""
   }
  ],
  "city-b2615342bldc": [
@@ -600,6 +614,22 @@
     "imageUrl": null,
     "imageCredit": null,
     "imagePermission": null
+   },
+   "unset": [],
+   "note": ""
+  }
+ ],
+ "city-b2606433bldr": [
+  {
+   "at": "2026-12-01T07:45:55Z",
+   "file": "2026/12/20261201T074555Z-city-b2606433bldr-c30ab0.json",
+   "set": {
+    "name": "2020 E Francis Ave",
+    "description": "New duplex with six bedrooms."
+   },
+   "was": {
+    "name": "New 6 Bedroom New Duplex - Apartment building 2 units with, and air conditioning.",
+    "description": null
    },
    "unset": [],
    "note": ""
