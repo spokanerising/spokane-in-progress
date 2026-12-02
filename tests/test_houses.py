@@ -2,7 +2,7 @@
 short plats as projects, House + ADU pairs, the layer file, and one set of
 totals. Then the site: the headline, the stage key, the Stats headline and
 the neighborhood pages all show the same homes. No network."""
-import os, re, sys, tempfile
+import json, os, re, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, REPO); sys.path.insert(0, HERE)
@@ -94,6 +94,8 @@ check(names["Fresh"]["status"] == "Applied" and names["Fresh"]["units"] == 2 and
 covered, _, _ = houses.short_plat_projects([SHORT], items, [{"name": "Elm Duplexes", "lat": 47.6605, "lng": -117.3995}],
                                            since, {}, uses)
 check(covered == [], "a short plat a project already covers isn't added twice")
+dup = dict(SHORT, name="York Duplexes Short Plat", lots=2, units=2)
+check(houses.short_plat_homes(dup, [], "Single Unit")[0] == 2, "a duplex or townhome plat keeps the city's count")
 homes, _, est = houses.short_plat_homes(SHORT, [by["H1"]] * 3, "Single Unit")
 check(homes == 3 and not est, "never fewer than the homes permitted")
 
@@ -177,6 +179,80 @@ with sync_playwright() as pw:
     check(f"At least {fmt(pipe)} homes" in dek and f"{fmt(uc)} of them" in dek, f"Stats headline matches: {dek}")
     check(f"{singles[0]} houses and {singles[1]} ADUs" in dek and "projects of two or more homes" in dek,
           "Stats says the charts are about projects")
+    # ---- Phase 2: the Houses and ADUs layers -------------------------------
+    homes_fx = json.load(open(os.path.join(site_dir, "houses.json")))["homes"]
+    n_house = sum(h["kind"] == "house" for h in homes_fx); n_adu = len(homes_fx) - n_house
+    ready = "typeof map !== 'undefined' && map && map.loaded() && state.list && !document.getElementById('layers').hidden"
+    vis = "(id) => map.getLayer(id) ? map.getLayoutProperty(id, 'visibility') : 'missing'"
+    count = "(f) => map.getSource('lyr-' + f) ? map.getSource('lyr-' + f)._data.features.length : -1"
+    pg.goto(f"{SITE}/"); pg.wait_for_function(ready)
+    check(pg.evaluate("!homesFile && !state.homes"), "houses.json isn't fetched until a layer is on")
+    pg.locator("#layers > summary").click()
+    pg.wait_for_selector('#layers-panel input[data-line="houses"]')
+    first = pg.locator("#layers-panel details.layersect").first
+    check(first.get_attribute("data-sect") == "New homes", "New homes is the first section")
+    check(pg.locator('#layers-panel [data-layer-n="houses"]').inner_text() == str(n_house)
+          and pg.locator('#layers-panel [data-layer-n="adus"]').inner_text() == str(n_adu), "counts beside the boxes")
+    pg.locator('#layers-panel input[data-line="houses"]').check()
+    pg.wait_for_function(f"({vis})('lyr-houses-dot') === 'visible' && ({count})('houses') === {n_house}")
+    check("lines=houses" in pg.url, pg.url)
+    key = pg.locator("#mapkey").inner_text()
+    check("New house, built one at a time" in key and "City of Spokane permit map" in key, f"key and credit: {key}")
+    pg.locator('#layers-panel input[data-line="adus"]').check()
+    pg.wait_for_function(f"({vis})('lyr-adus-dot') === 'visible' && ({count})('adus') === {n_adu}")
+    order = pg.evaluate("map.getStyle().layers.map((l) => l.id)")
+    check(order.index("lyr-houses-dot") < order.index("project-hit"), "dots sit behind the projects")
+    pg.keyboard.press("Escape")
+
+    # Filters: stage and place follow; project-only filters hide them.
+    applied = sum(h["kind"] == "house" and h["stage"] == "Applied" for h in homes_fx)
+    pg.goto(f"{SITE}/?stage=applied&lines=houses,adus"); pg.wait_for_function(ready)
+    applied_adu = sum(h["kind"] == "adu" and h["stage"] == "Applied" for h in homes_fx)
+    pg.wait_for_function(f"({count})('houses') === {applied} && ({count})('adus') === {applied_adu}")
+    hood = homes_fx[0]["hood"]; hslug = re.sub(r"[^a-z0-9]+", "-", hood.lower()).strip("-")
+    in_hood = sum(h["kind"] == "house" and h["hood"] == hood for h in homes_fx)
+    pg.goto(f"{SITE}/?hood={hslug}&lines=houses"); pg.wait_for_function(ready)
+    pg.wait_for_function(f"({count})('houses') === {in_hood}")
+    pg.goto(f"{SITE}/?type=apartments&lines=houses"); pg.wait_for_function(ready)
+    pg.wait_for_function(f"({count})('houses') === 0")
+    check("hidden by this filter" in pg.locator("#mapkey").inner_text(), "the key says a filter hid them")
+
+    # Search never finds a house, and hides the dots while it's on.
+    pg.goto(f"{SITE}/?lines=houses"); pg.wait_for_function(ready)
+    pg.wait_for_function(f"({count})('houses') === {n_house}")
+    pg.locator("#search").fill(homes_fx[2]["address"])
+    pg.wait_for_timeout(400)
+    sugg = pg.evaluate("[...document.querySelectorAll('[role=option]')].map((o) => o.textContent.trim())")
+    check(not [o for o in sugg if homes_fx[2]["address"] in o and not o.startswith("Projects near")],
+          f"no house in the suggestions (only 'Projects near' the address): {sugg}")
+    pg.wait_for_function(f"({count})('houses') === 0")
+    pg.locator("#search").fill("")
+
+    # A click on a dot opens its card, with the permit link.
+    pg.goto(f"{SITE}/?lines=houses"); pg.wait_for_function(ready)
+    # A house with no project's tap area over it (projects win a shared spot).
+    h0 = pt = None
+    for h in [x for x in homes_fx if x["kind"] == "house"]:
+        pg.evaluate(f"map.jumpTo({{center: [{h['lng']}, {h['lat']}], zoom: 17}})")
+        pg.wait_for_function("map.loaded() && !map.isMoving()")
+        pg.wait_for_timeout(250)
+        found = pg.evaluate(f"""(() => {{ const p = map.project([{h['lng']}, {h['lat']}]);
+          if (map.queryRenderedFeatures(p, {{layers: ['project-hit']}}).length || !map.queryRenderedFeatures(p, {{layers: ['lyr-houses-dot']}}).length) return null;
+          const r = map.getCanvas().getBoundingClientRect(); return [r.left + p.x, r.top + p.y]; }})()""")
+        if found:
+            h0, pt = h, found
+            break
+    check(h0 is not None, "some house dot stands clear of the projects")
+    pg.mouse.click(pt[0], pt[1])
+    pg.wait_for_selector(".tip--home")
+    card = pg.locator(".tip--home").inner_text()
+    check("New house" in card and h0["address"] in card and (("subdivision" in card) == bool(h0.get("subdivision"))), f"house card: {card}")
+    check(pg.locator(f'.tip--home a[href="{h0["url"]}"]').count() == 1, "with the permit link")
+    words = pg.evaluate("""homeCard({id: 'B1', kind: 'house', stage: 'Under Construction', address: '1 E A Ave',
+      url: 'https://aca.test/B1', subdivision: 'The Meadows', rebuild: true}).replace(/<[^>]+>/g, ' ')""")
+    check("under construction" in words and "In the Meadows subdivision" in words
+          and "Rebuilding a home lost to fire" in words, f"card wording: {words}")
+    check("ADU" in pg.evaluate("homeCard({id: 'B2', kind: 'adu', stage: 'Complete', address: '', url: ''})"), "ADU card")
     check(not errors, f"no page errors: {errors}")
     b.close()
 

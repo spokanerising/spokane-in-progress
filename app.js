@@ -80,6 +80,8 @@ const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(
 
 // Project size, by every home in the project.
 const SIZES = [
+  // A short plat that keeps its old house can add a single new home (issue 123).
+  { key: "1", label: "1 new home", test: (u) => u === 1 },
   { key: "2-4", label: "2–4 homes", test: (u) => u >= 2 && u <= 4 },
   { key: "5-19", label: "5–19 homes", test: (u) => u >= 5 && u <= 19 },
   { key: "20-99", label: "20–99 homes", test: (u) => u >= 20 && u <= 99 },
@@ -154,7 +156,9 @@ const FILTERS = {
   size: {
     param: "size",
     noun: "sizes",
-    options: () => SIZES.map((s) => ({ key: s.key, label: s.label, test: (p) => s.test(p.units) })),
+    // "1 new home" only when some project has one (issue 123).
+    options: () => SIZES.filter((s) => s.key !== "1" || state.projects.some((p) => p.units === 1))
+      .map((s) => ({ key: s.key, label: s.label, test: (p) => s.test(p.units) })),
   },
   filed: {
     param: "filed",
@@ -650,7 +654,7 @@ function drawNote() {
   const single = [houses ? plural(houses, "house", "houses") : "", adus ? plural(adus, "ADU", "ADUs") : ""].filter(Boolean).join(" and ");
   note.textContent =
     "Note: " +
-    (single ? `Homes include ${single} built one at a time, which have no project pages. ` : "") +
+    (single ? `Homes include ${single} built one at a time, shown under Layers → New homes. ` : "") +
     (missing ? `Home totals leave out ${plural(missing, "project", "projects")} with no reported unit count. ` : "") +
     `Construction status is estimated from permit activity. ${sourceLine()}`;
 }
@@ -1344,7 +1348,9 @@ function render() {
     markSelected();
   }
   drawInView();
+  syncHomeDots();
   syncLayersPanel();
+  drawMapKey();
   writeUrl();
 }
 
@@ -3296,7 +3302,7 @@ const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyV
 const LAYER_TOKENS = ["layer-seq-1", "layer-seq-2", "layer-seq-3", "layer-seq-4", "layer-seq-5", "layer-loss", "layer-nodata",
   "zone-res", "zone-cc", "zone-com", "zone-dt", "zone-ind", "holc-a", "holc-b", "holc-c", "holc-d",
   "line-historic", "line-mfte", "line-oz", "line-qct", "line-centers", "line-transit",
-  "fire-1", "fire-2", "fire-3", "fire-4", "fire-5", "line-wui", "line-hood", "line-district", "line-hpt"];
+  "fire-1", "fire-2", "fire-3", "fire-4", "fire-5", "line-wui", "line-hood", "line-district", "line-hpt", "dot-house", "dot-adu"];
 const readLayerColors = (light = false) => {
   const css = getComputedStyle(light && window.Theme ? lightProbe() : document.documentElement);
   return Object.fromEntries(LAYER_TOKENS.map((n) => [n, css.getPropertyValue(`--${n}`).trim()]));
@@ -3342,6 +3348,10 @@ const SHADES = [
 // Outline layers. count: how many projects (with the current filters) sit
 // inside, where the build tags it (tag: the project field it sets).
 const LINES = [
+  // Houses and ADUs built one at a time (issue 123): dots, not outlines, from
+  // houses.json. No pages and no search; tap one for its permit.
+  { key: "houses", file: "houses", label: "New houses", group: "New homes", dots: "house" },
+  { key: "adus", file: "adus", label: "ADUs", group: "New homes", dots: "adu" },
   { key: "hoods", file: "neighborhoods", label: "Neighborhood councils", group: "Places" },
   { key: "districts", file: "council-districts", label: "City Council districts", group: "Places" },
   { key: "historic", file: "historic-districts", label: "Local historic districts", group: "Rules and incentives",
@@ -3356,10 +3366,14 @@ const LINES = [
   { key: "wui", file: "wui", label: "Wildland-urban interface", group: "Risk", tag: "wui", count: (p) => !!p.wui },
 ];
 // The panel's sections, in order (issue 106): by the question a reader is asking.
-const LAYER_SECTIONS = ["Places", "Rules and incentives", "Getting around", "Who lives here", "Risk", "History"];
+const LAYER_SECTIONS = ["New homes", "Places", "Rules and incentives", "Getting around", "Who lives here", "Risk", "History"];
 // Layers drawn from a file the site already has, not from layers/ (issue 106).
 const LOCAL_LAYERS = { neighborhoods: "hood", "council-districts": "district" };
+// The two layers drawn from houses.json, by the kind of home each shows.
+const HOME_LAYERS = { houses: "house", adus: "adu" };
 const LINE_STYLE = {
+  houses: { color: "dot-house" },
+  adus: { color: "dot-adu" },
   hoods: { color: "line-hood", width: 1.1, dash: null, fill: 0 },
   hpt: { color: "line-hpt", width: 4, dash: null, fill: 0, plannedDash: [1.6, 1.2] },
   districts: { color: "line-district", width: 3, dash: null, fill: 0, opacity: 0.45 },
@@ -3380,7 +3394,8 @@ const areaTip = { popup: null };
 
 const shadeDef = (key) => SHADES.find((s) => s.key === key) || null;
 const lineDef = (key) => LINES.find((l) => l.key === key) || null;
-const layerReady = (file) => !!(LOCAL_LAYERS[file] || (layerMeta && layerMeta[file] && layerMeta[file].file));
+const layerReady = (file) => !!(LOCAL_LAYERS[file] || (HOME_LAYERS[file] && homesCount(HOME_LAYERS[file]))
+  || (layerMeta && layerMeta[file] && layerMeta[file].file));
 const activeLines = () => LINES.filter((l) => state.lines.has(l.key) && layerReady(l.file));
 const activeShade = () => (state.shade && layerReady(shadeDef(state.shade)?.file) ? shadeDef(state.shade) : null);
 
@@ -3398,7 +3413,50 @@ function loadLayerMeta() {
     });
 }
 
+// ---- houses and ADUs (issue 123) ----
+//
+// houses.json is fetched the first time either layer is switched on. The
+// dots follow the stage, neighborhood, district and Near filters; a filter
+// only projects have (type, size, zoning, search, a developer...) hides them,
+// and the key says so.
+
+// How many the build counted, from the totals in projects.json.
+const homesCount = (kind) => STAGES.reduce((n, s) => n + ((cityTotals()[s.name] || {})[kind === "adu" ? "adus" : "houses"] || 0), 0);
+let homesFile = null;
+function loadHomes() {
+  homesFile ||= fetch("houses.json")
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`houses.json: ${r.status}`))))
+    .then((data) => { state.homes = data.homes || []; return state.homes; });
+  homesFile.catch(() => { homesFile = null; });
+  return homesFile;
+}
+const HOME_FILTERS = ["stage", "hood", "district"];
+const homesHiddenByFilters = () =>
+  Object.keys(FILTERS).some((k) => !HOME_FILTERS.includes(k) && filterOn(k)) || !!state.query.trim() || !!state.who;
+const asProject = (h) => ({ status: h.stage, neighborhoodCouncil: h.hood || null, councilDistrict: h.district ?? null, lat: h.lat, lng: h.lng });
+function homesShown(kind) {
+  if (homesHiddenByFilters()) return [];
+  return (state.homes || []).filter((h) => h.kind === kind && nearOk(h)
+    && HOME_FILTERS.every((k) => passes(asProject(h), k)));
+}
+const homeFeatures = (kind) => ({ type: "FeatureCollection", features: homesShown(kind).map((h) => ({ type: "Feature",
+  properties: { id: h.id, kind: h.kind, stage: h.stage, address: h.address, url: h.url, subdivision: h.subdivision || "", rebuild: !!h.rebuild },
+  geometry: { type: "Point", coordinates: [h.lng, h.lat] } })) });
+let homesKey = "";
+function syncHomeDots(force = false) {
+  if (!map || !state.homes) return;
+  const key = HOME_FILTERS.map((k) => [...(state.sel[k] || [])].join(",")).join("|") + JSON.stringify(state.near || null)
+    + homesHiddenByFilters();
+  if (!force && key === homesKey) return;
+  homesKey = key;
+  Object.entries(HOME_LAYERS).forEach(([file, kind]) => {
+    const src = map.getSource(`lyr-${file}`);
+    if (src) src.setData(homeFeatures(kind));
+  });
+}
+
 function loadLayerFile(file) {
+  if (HOME_LAYERS[file]) return loadHomes().then(() => homeFeatures(HOME_LAYERS[file]));
   if (!layerFiles[file]) {
     const kind = LOCAL_LAYERS[file];
     const url = kind ? "boundaries.geojson" : `layers/${file}.geojson`;
@@ -3512,6 +3570,16 @@ function addLayerFile(file, data) {
     map.addLayer({ id: "lyr-wildfire-hazard-fill", type: "fill", source: "lyr-wildfire-hazard", layout: hidden,
       paint: { "fill-color": ["match", ["get", "rank"], ...FIRE_LEVELS.flatMap((_l, i) => [i, fireColor(i)]), LAYER_COLOR["layer-nodata"]],
         "fill-opacity": SHADE_OPACITY.map } }, shadeBelow);
+  } else if (HOME_LAYERS[file]) {
+    // Small, faint and the same size at every count: behind the projects,
+    // which stay the story (issue 123).
+    map.addLayer({ id: `lyr-${file}-dot`, type: "circle", source: `lyr-${file}`, layout: hidden,
+      paint: {
+        "circle-color": LAYER_COLOR[LINE_STYLE[file].color],
+        "circle-opacity": 0.55,
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 13, 3, 16, 5.5],
+        "circle-stroke-color": BRAND.paper, "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 12, 0, 14, 0.8],
+      } }, lineBelow);
   } else {
     const def = LINES.find((l) => l.file === file);
     const st = LINE_STYLE[def.key];
@@ -3581,7 +3649,7 @@ const fileLayerIds = (m, file) => (m.getStyle().layers || []).map((l) => l.id)
   .filter((id) => id.startsWith(`lyr-${file}-`));
 const hoverLayerIds = () => [
   ...(activeShade() ? [`lyr-${activeShade().file}-fill`] : []),
-  ...activeLines().flatMap((l) => (l.key === "transit" ? [`lyr-transit-fill`, `lyr-transit-line`]
+  ...activeLines().flatMap((l) => (l.dots ? [`lyr-${l.file}-dot`] : l.key === "transit" ? [`lyr-transit-fill`, `lyr-transit-line`]
     : l.key === "hpt" ? ["lyr-hpt-line", "lyr-hpt-line2"] : [`lyr-${l.file}-fill`])),
 ].filter((id) => map && map.getLayer(id));
 
@@ -3611,6 +3679,7 @@ async function syncLayers() {
     Share.toast("Couldn’t load that map layer. Please try again.");
   }
   if (run !== layerSync) return; // a newer change is on its way
+  syncHomeDots(true);
   [...SHADES.map((s) => s.file), ...LINES.map((l) => l.file)].forEach((file) => {
     const on = wanted.has(file);
     fileLayerIds(map, file).forEach((id) => map.setLayoutProperty(id, "visibility", on ? "visible" : "none"));
@@ -3669,6 +3738,7 @@ function drawLayersPanel() {
   const notes = {
     "Who lives here": `Census figures are ${escapeHtml(vintage)} for each tract; hatching marks the least reliable ones.`,
     Places: "Names appear as you zoom in.",
+    "New homes": "Houses and ADUs built one at a time, as faint dots behind the projects. They count in the totals but have no pages; tap one for its permit.",
   };
   const sect = (g) => {
     const shades = SHADES.filter((d) => d.group === g);
@@ -3676,7 +3746,7 @@ function drawLayersPanel() {
     return `<details class="layersect" data-sect="${escapeHtml(g)}"${sectIsOpen(g) ? " open" : ""}>
         <summary class="layersect__head"><span>${escapeHtml(g)}</span><span class="layersect__on" data-sect-on="${escapeHtml(g)}"></span></summary>
         <div class="picker__group">
-          ${lines.length > 1 ? `<label class="picker__item picker__item--group">
+          ${lines.length > 1 && !lines.some((d) => d.dots) ? `<label class="picker__item picker__item--group">
             <input type="checkbox" data-line-group="${escapeHtml(g)}"><span class="picker__text">All outlines here</span></label>` : ""}
           ${shades.map((d) => layerRow("radio", d, "shade")).join("")}
           ${lines.map((d) => layerRow("checkbox", d)).join("")}
@@ -3689,7 +3759,7 @@ function drawLayersPanel() {
       <div class="layers__on" data-layers-on></div>
       <button type="button" class="layers__clear" data-layers-clear>Turn all off</button>
     </div>
-    <p class="picker__note">Round buttons shade the map, one at a time; tap one again to turn it off. Boxes outline areas, any number; counts are projects inside, with your filters.</p>
+    <p class="picker__note">Round buttons shade the map, one at a time; tap one again to turn it off. Boxes add outlines or dots, any number; counts are what’s inside, with your filters.</p>
     <label class="picker__item"><input type="radio" name="shade" value=""><span class="picker__text">No shading</span></label>
     ${LAYER_SECTIONS.map(sect).join("")}`;
   panel.querySelectorAll("details.layersect").forEach((d) => d.addEventListener("toggle", () => { layerSectOpen[d.dataset.sect] = d.open; }));
@@ -3708,7 +3778,8 @@ function syncLayersPanel() {
     const cell = panel.querySelector(`[data-layer-n="${CSS.escape(l.key)}"]`);
     // A count only once the build has tagged projects for it; until then "0" would mislead.
     const tagged = l.count && state.projects.some((p) => p[l.tag] !== undefined);
-    if (cell) cell.textContent = tagged ? numberWithCommas(shown.filter(l.count).length) : "";
+    if (cell && l.dots) cell.textContent = numberWithCommas(state.homes ? homesShown(l.dots).length : homesCount(l.dots));
+    else if (cell) cell.textContent = tagged ? numberWithCommas(shown.filter(l.count).length) : "";
   });
   const on = [activeShade(), ...activeLines()].filter(Boolean);
   const summary = panel.querySelector("[data-layers-on]");
@@ -3820,6 +3891,7 @@ function layerCredits() {
     oz2: () => "U.S. Treasury", qct: () => `HUD${layerMeta.qct && layerMeta.qct.year ? ` (${layerMeta.qct.year})` : ""}`,
     transit: () => "Spokane Transit", hpt: () => "Spokane Transit", neighborhoods: () => "City of Spokane", "council-districts": () => "City of Spokane",
     "wildfire-hazard": () => `Washington DNR ${fireDraft() ? "draft " : ""}hazard map`, wui: () => "Washington DNR WUI map (2019)",
+    houses: () => "City of Spokane permit map", adus: () => "City of Spokane permit map",
   };
   return [...new Set(files.map((f) => credit[f]()))];
 }
@@ -3844,6 +3916,7 @@ function shadeLegend() {
 const lineLegend = () => activeLines().flatMap((l) => {
   const st = LINE_STYLE[l.key];
   const color = LAYER_COLOR[st.color];
+  if (l.dots) return [{ label: l.dots === "adu" ? "ADU added to a home" : "New house, built one at a time", color, dot: true }];
   if (l.key === "hpt") return [{ label: "Rapid transit, open", color, dash: null }, { label: "Rapid transit, planned", color, dash: st.plannedDash }];
   return [{ label: l.label, color, dash: st.dash, fill: l.key === "transit" }];
 });
@@ -3863,7 +3936,10 @@ function layerKeyHtml() {
       <ul class="mapkey__cats">${sh.items.map(([label, c]) => `<li><span class="mapkey__swatch" style="background:${c}"></span>${escapeHtml(label)}</li>`).join("")}</ul></div>`;
   }
   if (lines.length) {
-    html += `<ul class="mapkey__lines">${lines.map((l) => `<li><span class="mapkey__line${l.dash ? (l.dash[0] < 1 ? " is-dotted" : " is-dashed") : ""}${l.fill ? " is-tint" : ""}" style="color:${l.color}"></span>${escapeHtml(l.label)}</li>`).join("")}</ul>`;
+    html += `<ul class="mapkey__lines">${lines.map((l) => `<li><span class="mapkey__line${l.dot ? " is-dot" : l.dash ? (l.dash[0] < 1 ? " is-dotted" : " is-dashed") : ""}${l.fill ? " is-tint" : ""}" style="color:${l.color}"></span>${escapeHtml(l.label)}</li>`).join("")}</ul>`;
+    if (lines.some((l) => l.dot) && homesHiddenByFilters()) {
+      html += `<p class="mapkey__note mapkey__note--homes">Houses and ADUs hidden by this filter.</p>`;
+    }
   }
   return html;
 }
@@ -3897,9 +3973,37 @@ function areaLines(features) {
     else if (src === "hpt") out.push(`<b>${escapeHtml(p.name)}</b> · ${p.status === "planned" ? "planned" : "open"}${p.note ? `<br>${escapeHtml(p.note)}` : ""}`);
     else if (src === "neighborhoods") out.push(`<b>${escapeHtml(p.name)}</b> neighborhood`);
     else if (src === "council-districts") out.push(`City Council <b>${escapeHtml(p.name)}</b>`);
+    else if (src === "houses" || src === "adus") out.push(homeCard(p));
     else if (src === "wui") out.push(`<b>${escapeHtml(cap(WUI_WORDS[p.kind] || WUI_WORDS.wui))}</b>`);
   });
   return out;
+}
+
+// A house or ADU's card: what, the stage, where, and its city permit.
+const HOME_STAGE = { Applied: "permit applied for", Approved: "permit approved", "Under Construction": "under construction", Complete: "finished" };
+function homeCard(p) {
+  const what = p.kind === "adu" ? "ADU" : "New house";
+  return `<b>${escapeHtml(what)}</b> · ${escapeHtml(HOME_STAGE[p.stage] || String(p.stage).toLowerCase())}`
+    + (p.address ? `<br>${escapeHtml(p.address)}` : "")
+    + (p.subdivision ? `<br>In the ${escapeHtml(String(p.subdivision).replace(/^the\s+/i, ""))} subdivision` : "")
+    + (p.rebuild ? "<br>Rebuilding a home lost to fire" : "")
+    + (p.url ? `<br><a href="${escapeHtml(p.url)}" target="_blank" rel="noopener">Permit ${escapeHtml(p.id)}</a>` : `<br>Permit ${escapeHtml(p.id)}`);
+}
+
+// A click on a house or ADU dot keeps its card open, so the permit link can
+// be followed (hover cards move with the pointer).
+const homeTip = { popup: null };
+function wireHomeClicks() {
+  map.on("click", (e) => {
+    const ids = Object.keys(HOME_LAYERS).map((f) => `lyr-${f}-dot`).filter((id) => map.getLayer(id));
+    if (!ids.length || picking) return;
+    if (map.queryRenderedFeatures(e.point, { layers: ["project-hit"] }).length) return; // the projects win
+    const hit = map.queryRenderedFeatures(e.point, { layers: ids })[0];
+    if (!hit) return;
+    if (areaTip.popup) areaTip.popup.remove();
+    homeTip.popup ||= new maplibregl.Popup({ closeButton: true, closeOnClick: true, offset: 8, maxWidth: "260px", className: "tip tip--home" });
+    homeTip.popup.setLngLat(hit.geometry.coordinates).setHTML(homeCard(hit.properties)).addTo(map);
+  });
 }
 
 function showAreaTip(e) {
@@ -3914,6 +4018,7 @@ function showAreaTip(e) {
 }
 
 function wireAreaTips() {
+  wireHomeClicks();
   const canHover = window.matchMedia("(hover: hover)").matches;
   if (canHover) {
     map.on("mousemove", showAreaTip);
@@ -3922,6 +4027,7 @@ function wireAreaTips() {
     // Phones: a tap on the map (not on a dot) says what's there.
     map.on("click", (e) => {
       if (picking || Date.now() - pickedAt < 400) return;
+      if (homeTip.popup && homeTip.popup.isOpen()) return;   // a house or ADU card opened instead
       showAreaTip(e);
     });
   }
@@ -3976,6 +4082,14 @@ function drawLayerLegend(ctx, u, side, outW, y0) {
       const w = 24 * u + ctx.measureText(l.label).width + 18 * u;
       if (x + w > outW - side) return;
       if (l.fill) { ctx.fillStyle = withAlpha(l.color, 0.18); ctx.fillRect(x, y - 16 * u, 18 * u, 12 * u); }
+      if (l.dot) {
+        ctx.fillStyle = withAlpha(l.color, 0.6);
+        ctx.beginPath(); ctx.arc(x + 9 * u, y - 10 * u, 4.5 * u, 0, 2 * Math.PI); ctx.fill();
+        ctx.fillStyle = BRAND.ink;
+        ctx.fillText(l.label, x + 24 * u, y - 6 * u);
+        x += w;
+        return;
+      }
       ctx.strokeStyle = l.color;
       ctx.lineWidth = 2.2 * u;
       ctx.setLineDash(l.dash ? (l.dash[0] < 1 ? [1.2 * u, 3.5 * u] : [6 * u, 3 * u]) : []);

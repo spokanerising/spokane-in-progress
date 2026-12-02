@@ -307,7 +307,10 @@ def short_plat_homes(site, items, county_use):
     lots), less a house already on the land that stays; never fewer than the
     new homes permitted so far."""
     base = site["units"] or site["lots"] or 0
-    keeps_house = bool(county_use and re.search(r"single unit|two-to-four", county_use, re.I)) and not any(
+    # A plat for duplexes or townhomes (by the city's counts or its name)
+    # usually replaces the old house, so its homes are the city's count.
+    keeps_house = not plats.qualifies(site) and bool(
+        county_use and re.search(r"single unit|two-to-four", county_use, re.I)) and not any(
         i["parcel"] and i["parcel"] == site.get("parcel") for i in items)
     homes = max(base - (1 if keeps_house else 0), 1)
     permitted = sum(homes_of(i["kind"]) for i in items)

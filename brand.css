@@ -59,6 +59,8 @@
   --line-hood:        #6b6359;   /* Outline layer: neighborhood council areas (thin, solid, names at street zoom). */
   --line-district:    #2b2b2b;   /* Outline layer: City Council districts (wide, soft, numbered). */
   --line-hpt:         #14532d;   /* Line layer: STA high-performance transit lines (solid open, dashed planned). */
+  --dot-house:        #4d5966;   /* Map layer: new houses built one at a time (faint dots behind the projects, issue 123). */
+  --dot-adu:          #0f7891;   /* Map layer: ADUs added to existing homes (faint dots, issue 123). */
 
   /* Stages, in order. The map and charts get these from projects.json; CSS uses them for keys and samples. */
   --stage-0: #b5771a;   /* Pre-Application */
@@ -158,6 +160,8 @@
     --line-hood: #a39d93;
     --line-district: #e6e1d8;
     --line-hpt: #8fe0b5;
+    --dot-house: #b9c3cd;
+    --dot-adu: #6cc9dd;
     --stage-0: #febe66;   /* Pre-Application */
     --stage-1: #ef7d55;   /* Applied */
     --stage-2: #c191ad;   /* Approved */
@@ -221,6 +225,8 @@
     --line-hood: #a39d93;
     --line-district: #e6e1d8;
     --line-hpt: #8fe0b5;
+    --dot-house: #b9c3cd;
+    --dot-adu: #6cc9dd;
     --stage-0: #febe66;   /* Pre-Application */
     --stage-1: #ef7d55;   /* Applied */
     --stage-2: #c191ad;   /* Approved */

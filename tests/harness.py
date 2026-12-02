@@ -95,6 +95,10 @@ def make_site(with_facts=True):
                 p["acres"] = round(0.1 + (k % 17) / 10, 3)
                 p["homesPerAcre"] = round(p["units"] / p["acres"], 1)
     json.dump(data, open(os.path.join(d, "projects.json"), "w"))
+    # Houses and ADUs (issue 123): the fixture's, or today's with live data.
+    homes = os.path.join(REPO, "houses.json") if LIVE else os.path.join(HERE, "fixtures", "houses.json")
+    if os.path.exists(homes):
+        shutil.copy(homes, os.path.join(d, "houses.json"))
     # The sharing pages (pages.py), written for this copy of the site.
     import sys
     sys.path.insert(0, REPO)

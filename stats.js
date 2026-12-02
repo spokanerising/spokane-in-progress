@@ -12,6 +12,7 @@ const UNKNOWN_TYPE = "Not yet known";
 const ZONE_GROUPS = ["Residential", "Centers & Corridors", "Commercial & mixed use", "Downtown", "Industrial", "Other"];
 
 const SIZES = [
+  { label: "1 new home", test: (u) => u === 1 },   // a short plat that keeps its old house (issue 123)
   { label: "2–4 homes", test: (u) => u >= 2 && u <= 4 },
   { label: "5–19 homes", test: (u) => u >= 5 && u <= 19 },
   { label: "20–99 homes", test: (u) => u >= 20 && u <= 99 },
@@ -226,7 +227,7 @@ function sizeTable() {
   CHARTS.size = {
     kind: "size", slug: "by-size", title,
     note: "Size counts every home in a project, across all its buildings, at every stage.",
-    rows: SIZES.map((s) => {
+    rows: SIZES.filter((s) => s.label !== "1 new home" || projects.some((p) => p.units === 1)).map((s) => {
       const list = projects.filter((p) => s.test(p.units));
       const homes = sumUnits(list);
       return { label: s.label, projects: list.length, homes, share: total ? homes / total : 0 };
@@ -235,7 +236,7 @@ function sizeTable() {
   CHARTS.size.csv = { rows: CHARTS.size.rows, columns: [
     { label: "size", value: (r) => r.label }, { label: "projects", value: (r) => r.projects },
     { label: "homes", value: (r) => r.homes }, { label: "share_of_homes", value: (r) => r.share.toFixed(4) }] };
-  const rows = SIZES.map((s) => {
+  const rows = SIZES.filter((s) => s.label !== "1 new home" || projects.some((p) => p.units === 1)).map((s) => {
     const list = projects.filter((p) => s.test(p.units));
     const homes = sumUnits(list);
     return `<tr><th scope="row">${esc(s.label)}</th><td>${fmt(list.length)}</td><td>${list.length && homes ? fmt(homes) : "–"}</td>
