@@ -28,6 +28,7 @@ from datetime import date, datetime, timedelta, timezone
 
 import city_records as cr
 import review_queue
+import candidates
 import branding
 import display_tidy
 import edits
@@ -1520,7 +1521,7 @@ def main():
 
     # Housing permits in the city's reports that aren't on the map at all, for
     # the editor's "Start from a permit" list.
-    write_candidates(projects, city, monthly, set(permit_owners), hidden, skipped)
+    write_candidates(projects, city, monthly, set(permit_owners), hidden, skipped, records)
 
     # Last pass: tidy raw city text (abbreviations, shouting, stray notes in
     # addresses). Sheet-typed names and descriptions are left alone.
@@ -1698,60 +1699,61 @@ def left_the_map(previous_by_id, projects, hidden):
 CANDIDATES_PATH = os.path.join("data", "candidates.json")
 
 
-def write_candidates(projects, weekly, monthly, curated_permits, hidden, skipped):
+def write_candidates(projects, weekly, monthly, curated_permits, hidden, skipped, records=None):
     """Housing permits the city's weekly and monthly reports list that aren't on
     the map at all: not in any project, hidden or hand-curated (a hand-curated
     file with published = FALSE claims its permits on purpose), and not
-    skipped in the editor. Written to data/candidates.json."""
+    skipped in the editor. candidates.py fills them in from the city's
+    records, drops what's out of scope and groups them into projects (issue 124).
+    Written to data/candidates.json, with counts in data/candidate-report.json."""
     taken = {n.upper() for p in projects for n in p.get("permitNumbers") or []}
     taken |= {n.upper() for h in hidden for n in h.get("permits") or []}
     taken |= {n.upper() for n in curated_permits}
     covered = lambda permit: permit.upper() in taken or any(t.startswith(permit.upper()) for t in taken)
-    out = []
+    rows = []
     for permit, row in weekly.items():
         units = to_int(row.get("units")) or 0
-        if units < 2 or covered(permit) or permit.upper() in skipped:
+        adu = candidates.ADU.search(f"{row.get('brief_description', '')} {row.get('detailed_description', '')}")
+        if (units < 2 and not adu) or covered(permit):
             continue
-        out.append({
+        rows.append({
             "key": permit.upper(), "source": "weekly permit report", "permits": [permit.upper()],
             "name": tidy_name(row.get("brief_description")) or nice_case(row.get("address", "")),
-            "address": nice_case(row.get("address", "")), "units": units,
+            "address": nice_case(row.get("address", "")), "units": units or None,
             "estCost": to_int(row.get("valuation")), "date": us_to_iso(row.get("issue_date", "")),
             "status": "Approved", "description": tidy_description(row.get("detailed_description", "")),
             "parcelId": row.get("parcel", ""), "reportUrl": city_report_url(row.get("report_url")),
         })
-    seen = set()
-    for rows in monthly.values():
-        for row in rows:
+    newest = {}
+    for rows_ in monthly.values():
+        for row in rows_:
             key = row["key"].upper()
-            if key in seen:
-                continue
-            seen.add(key)
-            permits = [p.upper() for p in row["permits"].split(";") if p]
-            if any(covered(p) for p in permits) or key in skipped:
-                continue
-            approved = str(row.get("approved", "")).lower() == "true"
-            out.append({
-                "key": key, "source": f"monthly permit report ({row.get('table', '')}, as of {row.get('as_of', '')})",
-                "permits": permits, "name": row.get("title", ""), "address": row.get("address", ""),
-                "units": to_int(row.get("units")), "estCost": to_int(row.get("valuation")),
-                "date": row.get("as_of", ""),
-                # The same table -> stage rule the monthly-only projects use.
-                "status": next((st for rx, st in MONTHLY_STAGE if rx.search(row.get("table", ""))),
-                               "Approved" if approved else "Applied"),
-                "description": "", "parcelId": "", "reportUrl": "",
-            })
+            if key not in newest or row.get("as_of", "") > newest[key].get("as_of", ""):
+                newest[key] = row
+    for key, row in newest.items():
+        permits = [p.upper() for p in row["permits"].split(";") if p]
+        if any(covered(p) for p in permits):
+            continue
+        approved = str(row.get("approved", "")).lower() == "true"
+        rows.append({
+            "key": key, "source": f"monthly permit report ({row.get('table', '')}, as of {row.get('as_of', '')})",
+            "permits": permits, "name": row.get("title", ""), "_titled": bool(row.get("title")),
+            "address": nice_case(cr.clean_address(row.get("address", "")) or row.get("address", "")),
+            "units": to_int(row.get("units")), "estCost": to_int(row.get("valuation")),
+            "date": row.get("as_of", ""), "asOf": row.get("as_of", ""),
+            # The same table -> stage rule the monthly-only projects use.
+            "status": next((st for rx, st in MONTHLY_STAGE if rx.search(row.get("table", ""))),
+                           "Approved" if approved else "Applied"),
+            "description": tidy_description(row.get("description", "")), "parcelId": "", "reportUrl": "",
+        })
     # Projects the build couldn't place, and new records whose names don't
     # say if they're housing (review_queue.py, issue 109).
-    keys = {c["key"] for c in out}
-    for item in review_queue.ITEMS:
-        if item["key"] in keys or item["key"] in skipped or any(covered(p) for p in item["permits"]):
-            continue
-        keys.add(item["key"])
-        out.append(dict(item))
-    out.sort(key=lambda c: c.get("date") or "", reverse=True)
+    extra = [item for item in review_queue.ITEMS
+             if item["key"] not in skipped and not any(covered(p) for p in item["permits"])]
+    out, report = candidates.finish(rows, records or {}, projects, {s.upper() for s in skipped}, extra)
     with open(CANDIDATES_PATH, "w", encoding="utf-8") as handle:
         json.dump(out, handle, indent=1, ensure_ascii=False)
+    candidates.save_report(report)
     return out
 
 

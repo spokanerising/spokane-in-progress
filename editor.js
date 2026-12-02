@@ -636,7 +636,10 @@
     set("parcelId", c.parcelId); set("permits", (c.permits || []).join("; "));
     set("status", c.status || "Pre-Application"); set("statusUpdated", c.date);
     set("units", c.units); set("estCost", c.estCost);
-    set("sourceUrls", c.reportUrl || c.url || "");
+    set("sourceUrls", c.reportUrl || "");
+    set("permitUrl", c.url && c.kind !== "fix" ? c.url : "");
+    set("projectType", c.projectType);
+    set("lat", c.lat ?? ""); set("lng", c.lng ?? "");
   }
 
   function openAdd(startKey = "") {
@@ -658,6 +661,8 @@
       const c = side.candidates.find((x) => x.key === key);
       if (!c) return;
       fillFrom(form, c);
+      pinStatus.textContent = c.lat ? `Pin at ${Number(c.lat).toFixed(5)}, ${Number(c.lng).toFixed(5)}, from the city's permit map. Pick again to move it.`
+        : "No pin yet. Or give a parcel or permit number below and the build will find it.";
       fromNote.textContent = `From the ${c.source}. Check the name and details, then Add project. The build finds it on the map from its permit${c.parcelId ? " and parcel" : ""} number.`;
     };
     if (from) {

@@ -2632,6 +2632,7 @@ body[data-editor="out"] .editbtn { color: var(--muted); }
 .admin__cands li { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
 .admin__cands small { display: block; color: var(--muted); }
 .admin__cands .admin__btns { display: flex; gap: 8px; flex: none; }
+.admin__cands .admin__hint { color: var(--ink); margin-top: 4px; }
 .admin .btn.is-armed { border-color: var(--alert); color: var(--alert); }
 @media (max-width: 560px) { .admin__cands li { flex-direction: column; } }
 .admin__rep-status { margin: 8px 0 12px; line-height: 1.6; }

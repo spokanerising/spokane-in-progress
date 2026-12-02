@@ -1,0 +1,39 @@
+name: Candidate list check
+
+# Phase 0 of issue 124: rebuilds the "Housing permits not on the map" list
+# from the saved data (no commits), then asks the city's permit map, the
+# city's address locators and the county parcel map how many of the list's
+# missing pins, parcels and portal links they could fill. Changes nothing.
+# The numbers are on the run's Summary page and in the candidate-probe file.
+
+on:
+  workflow_dispatch:        # the "Run workflow" button
+  pull_request:
+    paths:
+      - candidates.py
+      - tools/candidate_probe.py
+      - .github/workflows/candidate-probe.yml
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Build the list from the saved data
+        run: python3 build.py --offline > /dev/null
+      - name: Ask the city and county
+        run: python3 tools/candidate_probe.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: candidate-probe
+          path: |
+            candidate-probe.json
+            data/candidates.json
+            data/candidate-report.json
