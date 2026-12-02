@@ -25,7 +25,6 @@ Standard library only, like build.py.
 """
 
 import json
-import os
 import re
 from datetime import date, timedelta
 

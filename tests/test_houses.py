@@ -2,8 +2,7 @@
 short plats as projects, House + ADU pairs, the layer file, and one set of
 totals. Then the site: the headline, the stage key, the Stats headline and
 the neighborhood pages all show the same homes. No network."""
-import json, os, re, sys, tempfile
-from datetime import date
+import os, re, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, REPO); sys.path.insert(0, HERE)
