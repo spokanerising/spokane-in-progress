@@ -120,8 +120,17 @@
   "parcel lookup": 0
  },
  "lookups": {
-  "asked": 128,
+  "asked": 0,
   "errors": 0
+ },
+ "confidence": {
+  "sure": 15,
+  "likely": 26,
+  "hand": 49
+ },
+ "autoPublish": {
+  "on": false,
+  "reviewBy": "2026-12-16"
  },
  "byType": {
   "House + ADU": 24,
