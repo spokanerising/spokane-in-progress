@@ -24,126 +24,110 @@
    "B24M0128PDEV"
   ],
   "name": "25th Avenue Apartments",
-  "address": "",
+  "address": "1749 W 25th Ave",
   "units": 8,
   "estCost": null,
   "date": "2026-08-01",
   "status": "Pre-Application",
   "description": "",
-  "parcelId": "",
-  "reportUrl": ""
+  "parcelId": "25254.0056",
+  "reportUrl": "",
+  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00128&agencyCode=SPOKANE&IsToShowInspection=",
+  "neighborhood": "Latah/Hangman Neighborhood",
+  "projectType": "",
+  "onCityMap": true,
+  "lat": 47.631765,
+  "lng": -117.439468
  },
  {
   "key": "B2406567BLDC",
   "source": "monthly permit report (Raw Data, as of 2026-08-01)",
   "permits": [
-   "B2406567BLDC"
-  ],
-  "name": "",
-  "address": "4510 N WILLY LN",
-  "units": 4,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2406569BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2406569BLDC"
-  ],
-  "name": "",
-  "address": "4484 N WILLY LN",
-  "units": 4,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2406570BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2406570BLDC"
-  ],
-  "name": "",
-  "address": "4444 N WILLY LN",
-  "units": 4,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2406571BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
+   "B2406567BLDC",
+   "B2406569BLDC",
+   "B2406570BLDC",
    "B2406571BLDC"
   ],
-  "name": "",
-  "address": "4416 N WILLY LN",
-  "units": 4,
+  "name": "4416–4510 N Willy Ln",
+  "address": "4510 N Willy Ln",
+  "units": 16,
   "estCost": null,
   "date": "2026-08-01",
   "status": "Approved",
-  "description": "",
+  "description": "New 3 story 4 unit residential building",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false,
+  "members": [
+   {
+    "permit": "B2406567BLDC",
+    "address": "4510 N Willy Ln",
+    "units": 4
+   },
+   {
+    "permit": "B2406569BLDC",
+    "address": "4484 N Willy Ln",
+    "units": 4
+   },
+   {
+    "permit": "B2406570BLDC",
+    "address": "4444 N Willy Ln",
+    "units": 4
+   },
+   {
+    "permit": "B2406571BLDC",
+    "address": "4416 N Willy Ln",
+    "units": 4
+   }
+  ]
  },
  {
-  "key": "B2406574BLDC",
+  "key": "B2406572BLDC",
   "source": "monthly permit report (Raw Data, as of 2026-08-01)",
   "permits": [
-   "B2406574BLDC"
-  ],
-  "name": "",
-  "address": "4421 N MANZO LN",
-  "units": 4,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2406576BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2406576BLDC"
-  ],
-  "name": "",
-  "address": "4475 N MANZO LN",
-  "units": 4,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2406577BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
+   "B2406572BLDC",
+   "B2406574BLDC",
+   "B2406576BLDC",
    "B2406577BLDC"
   ],
-  "name": "",
-  "address": "4511 N MANZO LN",
-  "units": 4,
+  "name": "4411–4511 N Manzo Ln",
+  "address": "4411 N Manzo Ln",
+  "units": 15,
   "estCost": null,
   "date": "2026-08-01",
   "status": "Approved",
-  "description": "",
+  "description": "New 3 story 3 unit residential building",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false,
+  "members": [
+   {
+    "permit": "B2406572BLDC",
+    "address": "4411 N Manzo Ln",
+    "units": 3
+   },
+   {
+    "permit": "B2406574BLDC",
+    "address": "4421 N Manzo Ln",
+    "units": 4
+   },
+   {
+    "permit": "B2406576BLDC",
+    "address": "4475 N Manzo Ln",
+    "units": 4
+   },
+   {
+    "permit": "B2406577BLDC",
+    "address": "4511 N Manzo Ln",
+    "units": 4
+   }
+  ]
  },
  {
   "key": "B26M0042PDEV",
@@ -152,46 +136,100 @@
    "B26M0042PDEV"
   ],
   "name": "Desmet Student Housing",
-  "address": "",
+  "address": "3918 N Post St",
   "units": 4,
   "estCost": null,
   "date": "2026-08-01",
   "status": "Pre-Application",
   "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2406572BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2406572BLDC"
-  ],
-  "name": "",
-  "address": "4411 N MANZO LN",
-  "units": 3,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
+  "parcelId": "35062.1609",
+  "reportUrl": "",
+  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00042&agencyCode=SPOKANE&IsToShowInspection=",
+  "neighborhood": "North Hill Neighborhood",
+  "projectType": "",
+  "onCityMap": true,
+  "lat": 47.694051,
+  "lng": -117.422949
  },
  {
   "key": "B2503736BLDC",
   "source": "monthly permit report (Raw Data, as of 2026-08-01)",
   "permits": [
-   "B2503736BLDC"
+   "B2503736BLDC",
+   "B2503879BLDR",
+   "B2504017BLDR",
+   "B2504021BLDR",
+   "B2504025BLDR",
+   "B2504028BLDR",
+   "B2504033BLDR",
+   "B2504046BLDR",
+   "B2504047BLDR"
   ],
-  "name": "",
-  "address": "2715 E DALKE LN",
-  "units": 3,
+  "name": "Kodiak Lacey Townhouses",
+  "address": "2715 E Dalke Ln",
+  "units": 11,
   "estCost": null,
   "date": "2026-08-01",
   "status": "Approved",
-  "description": "",
+  "description": "New 2 Bedroom attached townhouse with attached garage for Kodiak Lacey Townhouses",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "Townhomes",
+  "onCityMap": false,
+  "members": [
+   {
+    "permit": "B2503736BLDC",
+    "address": "2715 E Dalke Ln",
+    "units": 3
+   },
+   {
+    "permit": "B2503879BLDR",
+    "address": "2778 E Dalke Ln",
+    "units": 1
+   },
+   {
+    "permit": "B2504017BLDR",
+    "address": "2779 E Dalke Ln",
+    "units": 1
+   },
+   {
+    "permit": "B2504021BLDR",
+    "address": "2765 E Dalke Ln",
+    "units": 1
+   },
+   {
+    "permit": "B2504025BLDR",
+    "address": "2753 E Dalke Ln",
+    "units": 1
+   },
+   {
+    "permit": "B2504028BLDR",
+    "address": "2752 E Dalke Ln",
+    "units": 1
+   },
+   {
+    "permit": "B2504033BLDR",
+    "address": "2739 E Dalke Ln",
+    "units": 1
+   },
+   {
+    "permit": "B2504046BLDR",
+    "address": "2738 E Dalke Ln",
+    "units": 1
+   },
+   {
+    "permit": "B2504047BLDR",
+    "address": "2764 E Dalke Ln",
+    "units": 1
+   }
+  ],
+  "partOf": {
+   "id": "hand-kodiak-lacey-townhomes",
+   "name": "Kodiak Lacey Townhomes",
+   "file": "https://github.com/spokanerising/spokane-in-progress/edit/main/data/projects/hand-kodiak-lacey-townhomes.json"
+  }
  },
  {
   "key": "B2411064BLDR",
@@ -199,15 +237,21 @@
   "permits": [
    "B2411064BLDR"
   ],
-  "name": "",
-  "address": "4214 E FREDERICK AVE",
+  "name": "4214 E Frederick Ave",
+  "address": "4214 E Frederick Ave",
   "units": 1,
   "estCost": null,
   "date": "2026-08-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
+  "status": "Approved",
+  "description": "New shop and ADU -T&T PROPERTIES & INVSTMNTS LLC",
+  "parcelId": "35101.3409",
+  "reportUrl": "",
+  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BRN&capID2=00000&capID3=00789&agencyCode=SPOKANE&IsToShowInspection=",
+  "neighborhood": "Minnehaha Neighborhood",
+  "projectType": "House + ADU",
+  "onCityMap": true,
+  "lat": 47.685611,
+  "lng": -117.348078
  },
  {
   "key": "B2502258BLDR",
@@ -215,143 +259,21 @@
   "permits": [
    "B2502258BLDR"
   ],
-  "name": "",
-  "address": "2827 W EVERETT AVE",
+  "name": "2827 W Everett Ave",
+  "address": "2827 W Everett Ave",
   "units": 1,
   "estCost": null,
   "date": "2026-08-01",
   "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2503879BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2503879BLDR"
-  ],
-  "name": "",
-  "address": "2778 E DALKE LN",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2504017BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2504017BLDR"
-  ],
-  "name": "",
-  "address": "2779 E DALKE LN",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2504021BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2504021BLDR"
-  ],
-  "name": "",
-  "address": "2765 E DALKE LN",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2504025BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2504025BLDR"
-  ],
-  "name": "",
-  "address": "2753 E DALKE LN",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2504028BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2504028BLDR"
-  ],
-  "name": "",
-  "address": "2752 E DALKE LN",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2504033BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2504033BLDR"
-  ],
-  "name": "",
-  "address": "2739 E DALKE LN",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2504046BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2504046BLDR"
-  ],
-  "name": "",
-  "address": "2738 E DALKE LN",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2504047BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2504047BLDR"
-  ],
-  "name": "",
-  "address": "2764 E DALKE LN",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
+  "description": "New ADU with Garage (Garage/Carport/Shed) and changing to ADU - changing loft, storage and work shop area into an ADU. Garage previously started under Permit B2211099BLDR",
+  "parcelId": "26363.2105",
+  "reportUrl": "",
+  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=00148&agencyCode=SPOKANE&IsToShowInspection=",
+  "neighborhood": "Northwest Neighborhood",
+  "projectType": "House + ADU",
+  "onCityMap": true,
+  "lat": 47.706078,
+  "lng": -117.453218
  },
  {
   "key": "B2510415BLDR",
@@ -359,15 +281,19 @@
   "permits": [
    "B2510415BLDR"
   ],
-  "name": "",
-  "address": "1015 E 36TH AVE",
+  "name": "1015 E 36th Ave",
+  "address": "1015 E 36th Ave",
   "units": 1,
   "estCost": null,
   "date": "2026-08-01",
   "status": "Approved",
-  "description": "",
+  "description": "New 1 Bedroom New ADU - detached with garage, covered deck, and air conditioning. Trade Permits to be pulled separately Owner Builder Cannot sell within 1 year of Certificate of Occupancy Issuance",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "House + ADU",
+  "onCityMap": false
  },
  {
   "key": "B2514451BLDR",
@@ -375,15 +301,19 @@
   "permits": [
    "B2514451BLDR"
   ],
-  "name": "",
-  "address": "814 E NEBRASKA AVE",
+  "name": "814 E Nebraska Ave",
+  "address": "814 E Nebraska Ave",
   "units": 1,
   "estCost": null,
   "date": "2026-08-01",
   "status": "Applied",
-  "description": "",
+  "description": "Convert garage into ADU",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "House + ADU",
+  "onCityMap": false
  },
  {
   "key": "B2515236BLDR",
@@ -391,15 +321,19 @@
   "permits": [
    "B2515236BLDR"
   ],
-  "name": "",
-  "address": "3009 E 14TH AVE",
+  "name": "3009 E 14th Ave",
+  "address": "3009 E 14th Ave",
   "units": 1,
   "estCost": null,
   "date": "2026-08-01",
   "status": "Applied",
-  "description": "",
+  "description": "New ADU - detached with garage, covered entry area, and air conditioning",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "House + ADU",
+  "onCityMap": false
  },
  {
   "key": "B2517549BLDR",
@@ -407,63 +341,19 @@
   "permits": [
    "B2517549BLDR"
   ],
-  "name": "",
-  "address": "2408 W DALTON AVE",
+  "name": "2408 W Dalton Ave",
+  "address": "2408 W Dalton Ave",
   "units": 1,
   "estCost": null,
   "date": "2026-08-01",
   "status": "Applied",
-  "description": "",
+  "description": "New single Bedroom ADU - detached with air conditioning",
   "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2517759BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2517759BLDR"
-  ],
-  "name": "",
-  "address": "1689 E GARLAND AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2517761BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2517761BLDR"
-  ],
-  "name": "",
-  "address": "1683 E GARLAND AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2600703BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2600703BLDR"
-  ],
-  "name": "",
-  "address": "1518 N ADAMS ST",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "House + ADU",
+  "onCityMap": false
  },
  {
   "key": "B2601582BLDR",
@@ -471,303 +361,186 @@
   "permits": [
    "B2601582BLDR"
   ],
-  "name": "",
-  "address": "2307 E NEBRASKA AVE",
+  "name": "2307 E Nebraska Ave",
+  "address": "2307 E Nebraska Ave",
   "units": 1,
   "estCost": null,
   "date": "2026-08-01",
   "status": "Applied",
-  "description": "",
+  "description": "COU - Alteration/Increase Dwelling Units with a current use of Accessory Structure (Garage/Carport/Shed) and changing to ADU - Convert detached garage to a 2 bedroom 1 bath",
   "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2603238BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2603238BLDR"
-  ],
-  "name": "",
-  "address": "8509 N TESSA ST",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2603460BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2603460BLDR"
-  ],
-  "name": "",
-  "address": "4215 W TOLLIVER CT",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "House + ADU",
+  "onCityMap": false
  },
  {
   "key": "B2603626BLDR",
   "source": "monthly permit report (Raw Data, as of 2026-08-01)",
   "permits": [
-   "B2603626BLDR"
-  ],
-  "name": "",
-  "address": "1798 E HARTSON AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2603627BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2603627BLDR"
-  ],
-  "name": "",
-  "address": "1792 E HARTSON AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2603628BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2603628BLDR"
-  ],
-  "name": "",
-  "address": "1794 E HARTSON AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2603629BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
+   "B2603626BLDR",
+   "B2603627BLDR",
+   "B2603628BLDR",
    "B2603629BLDR"
   ],
-  "name": "",
-  "address": "1796 E HARTSON AVE",
-  "units": 1,
+  "name": "1792–1798 E Hartson Ave",
+  "address": "1798 E Hartson Ave",
+  "units": 4,
   "estCost": null,
   "date": "2026-08-01",
   "status": "Approved",
-  "description": "",
+  "description": "New Residential Attached Townhome- 2 Bedrooms with Covered Deck, Uncovered Deck and Air Conditioning Plan Review Captured under PROJ-26-0010",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "Townhomes",
+  "onCityMap": false,
+  "members": [
+   {
+    "permit": "B2603626BLDR",
+    "address": "1798 E Hartson Ave",
+    "units": 1
+   },
+   {
+    "permit": "B2603627BLDR",
+    "address": "1792 E Hartson Ave",
+    "units": 1
+   },
+   {
+    "permit": "B2603628BLDR",
+    "address": "1794 E Hartson Ave",
+    "units": 1
+   },
+   {
+    "permit": "B2603629BLDR",
+    "address": "1796 E Hartson Ave",
+    "units": 1
+   }
+  ]
  },
  {
   "key": "B2603667BLDR",
   "source": "monthly permit report (Raw Data, as of 2026-08-01)",
   "permits": [
-   "B2603667BLDR"
-  ],
-  "name": "",
-  "address": "636 S PITTSBURG ST",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2603668BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2603668BLDR"
-  ],
-  "name": "",
-  "address": "638 S PITTSBURG ST",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2603669BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2603669BLDR"
-  ],
-  "name": "",
-  "address": "640 S PITTSBURG ST",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2603670BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
+   "B2603667BLDR",
+   "B2603668BLDR",
+   "B2603669BLDR",
    "B2603670BLDR"
   ],
-  "name": "",
-  "address": "642 S PITTSBURG ST",
-  "units": 1,
+  "name": "636–642 S Pittsburg St",
+  "address": "636 S Pittsburg St",
+  "units": 4,
   "estCost": null,
   "date": "2026-08-01",
   "status": "Approved",
-  "description": "",
+  "description": "New Residential Attached Townhome- 3 Bedrooms with Covered Deck and Air Conditioning Plan Review Captured under PROJ-26-0010",
   "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2603868BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2603868BLDR"
-  ],
-  "name": "",
-  "address": "818 W NEBRASKA AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2604291BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2604291BLDR"
-  ],
-  "name": "",
-  "address": "3595 W PRINCETON AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "Townhomes",
+  "onCityMap": false,
+  "members": [
+   {
+    "permit": "B2603667BLDR",
+    "address": "636 S Pittsburg St",
+    "units": 1
+   },
+   {
+    "permit": "B2603668BLDR",
+    "address": "638 S Pittsburg St",
+    "units": 1
+   },
+   {
+    "permit": "B2603669BLDR",
+    "address": "640 S Pittsburg St",
+    "units": 1
+   },
+   {
+    "permit": "B2603670BLDR",
+    "address": "642 S Pittsburg St",
+    "units": 1
+   }
+  ]
  },
  {
   "key": "B2604678BLDR",
   "source": "monthly permit report (Raw Data, as of 2026-08-01)",
   "permits": [
-   "B2604678BLDR"
-  ],
-  "name": "",
-  "address": "3828 E LIBERTY AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2604679BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
+   "B2604678BLDR",
    "B2604679BLDR"
   ],
-  "name": "",
-  "address": "3830 E LIBERTY AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2605018BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2605018BLDR"
-  ],
-  "name": "",
-  "address": "3809 S WALDEN ST",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2605676BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2605676BLDR"
-  ],
-  "name": "",
-  "address": "1713 N STONE ST",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2605737BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2605737BLDR"
-  ],
-  "name": "",
-  "address": "5203 N LINCOLN ST",
-  "units": 1,
+  "name": "3828–3830 E Liberty Ave",
+  "address": "3828 E Liberty Ave",
+  "units": 2,
   "estCost": null,
   "date": "2026-08-01",
   "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
+  "description": "New 3 Bedroom New Zero Lot Line SFR, Townhouse Style home - One family house attached with, and air conditioning. Zero lot line townhouse attached to B2604679BLDR",
+  "parcelId": "35034.0932",
+  "reportUrl": "",
+  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BRN&capID2=00000&capID3=00342&agencyCode=SPOKANE&IsToShowInspection=",
+  "neighborhood": "Minnehaha Neighborhood",
+  "projectType": "Townhomes",
+  "onCityMap": true,
+  "lat": 47.686927,
+  "lng": -117.353316,
+  "plat": "Minnehaha Park Homes",
+  "members": [
+   {
+    "permit": "B2604678BLDR",
+    "address": "3828 E Liberty Ave",
+    "units": 1
+   },
+   {
+    "permit": "B2604679BLDR",
+    "address": "3830 E Liberty Ave",
+    "units": 1
+   }
+  ]
  },
  {
-  "key": "B2605738BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "key": "B2516328BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01) · monthly permit report (Raw Data, as of 2026-08-01)",
   "permits": [
+   "B2516328BLDR",
+   "B2605737BLDR",
    "B2605738BLDR"
   ],
-  "name": "",
-  "address": "5203 N LINCOLN ST",
-  "units": 1,
+  "name": "5203 N Lincoln St",
+  "address": "5203 N Lincoln St",
+  "units": 2,
   "estCost": null,
   "date": "2026-08-01",
   "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
+  "description": "New null Bedroom New ADU - detached with garage, covered deck, covered entry area, and air conditioning. NEEDS OWNER-BUILDER AFFIDAVIT OWNER-BUILDER: CANNOT SELL WITHIN 1 YEAR OF CO ISSUANCE ALL TRADE WORK MUST BE PERMITTED SEPARATELY",
+  "parcelId": "36313.0826",
+  "reportUrl": "",
+  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BRN&capID2=00000&capID3=00417&agencyCode=SPOKANE&IsToShowInspection=",
+  "neighborhood": "North Hill Neighborhood",
+  "projectType": "House + ADU",
+  "onCityMap": true,
+  "lat": 47.705359,
+  "lng": -117.424911,
+  "members": [
+   {
+    "permit": "B2516328BLDR",
+    "address": "5203 N Lincoln St",
+    "units": 1
+   },
+   {
+    "permit": "B2605737BLDR",
+    "address": "5203 N Lincoln St",
+    "units": 2
+   },
+   {
+    "permit": "B2605738BLDR",
+    "address": "5203 N Lincoln St",
+    "units": 1
+   }
+  ]
  },
  {
   "key": "B2606367BLDR",
@@ -775,191 +548,19 @@
   "permits": [
    "B2606367BLDR"
   ],
-  "name": "",
-  "address": "1324 S COEUR D'ALENE ST",
+  "name": "1324 S Coeur D'Alene St",
+  "address": "1324 S Coeur D'Alene St",
   "units": 1,
   "estCost": null,
   "date": "2026-08-01",
   "status": "Applied",
-  "description": "",
+  "description": "COU - Addition/Increase Dwelling Units with a current use of Accessory Structure (Garage/Carport/Shed) and changing to ADU - New foundations to meet frost depth, framing, roofing, siding, windows, flooring, plumbing, electrical, HVAC, cabinets, & countertops Reference Z26-312SDET for shoreline exemption",
   "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2606728BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2606728BLDR"
-  ],
-  "name": "",
-  "address": "317 W PHEASANT BLUFF AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2606802BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2606802BLDR"
-  ],
-  "name": "",
-  "address": "3821 S WALDEN ST",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2606808BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2606808BLDR"
-  ],
-  "name": "",
-  "address": "2123 S BEARD DR",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2606816BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2606816BLDR"
-  ],
-  "name": "",
-  "address": "3831 S WALDEN ST",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2606829BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2606829BLDR"
-  ],
-  "name": "",
-  "address": "2129 S BEARD DR",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2606832BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2606832BLDR"
-  ],
-  "name": "",
-  "address": "2102 S BEARD DR",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2606914BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2606914BLDR"
-  ],
-  "name": "",
-  "address": "5837 S BERNARD ST",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2607116BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2607116BLDR"
-  ],
-  "name": "",
-  "address": "2452 W ROWAN AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2607168BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2607168BLDR"
-  ],
-  "name": "",
-  "address": "4231 W BUSH DR",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2607415BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2607415BLDR"
-  ],
-  "name": "",
-  "address": "5797 S BERNARD ST",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2607420BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2607420BLDR"
-  ],
-  "name": "",
-  "address": "3836 S WALDEN ST",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "House + ADU",
+  "onCityMap": false
  },
  {
   "key": "B2607421BLDR",
@@ -967,191 +568,142 @@
   "permits": [
    "B2607421BLDR"
   ],
-  "name": "",
-  "address": "1724 W KNOX AVE",
+  "name": "1724 W Knox Ave",
+  "address": "1724 W Knox Ave",
   "units": 1,
   "estCost": null,
   "date": "2026-08-01",
   "status": "Applied",
-  "description": "",
+  "description": "COU - Alteration/Increase Dwelling Units with a current use of SFR and changing to ADU - Basement conversion into internal ADU with 1 bedroom and one bathroom including kitchen and laundry room. Scope of work includes plumbing for bathroom, kitchen, and laundry room; framing, electrical, and insulation",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "House + ADU",
+  "onCityMap": false
  },
  {
-  "key": "B2607455BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "key": "B2608878BLDR",
+  "source": "weekly permit report",
   "permits": [
-   "B2607455BLDR"
+   "B2608878BLDR"
   ],
-  "name": "",
-  "address": "4004 W QUEEN AVE",
+  "name": "721 S Ivory",
+  "address": "721 S Ivory",
   "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
+  "estCost": 117981,
+  "date": "2026-07-30",
   "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
+  "description": "New null Bedroom New ADU - detached with, carport",
+  "parcelId": "35204.1233",
+  "reportUrl": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-08-02.pdf",
+  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BRN&capID2=00000&capID3=00657&agencyCode=SPOKANE&IsToShowInspection=",
+  "neighborhood": "East Central Neighborhood",
+  "projectType": "House + ADU",
+  "onCityMap": true,
+  "lat": 47.648503,
+  "lng": -117.392356
  },
  {
-  "key": "B2607488BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "key": "B2601622BLDR",
+  "source": "weekly permit report",
   "permits": [
-   "B2607488BLDR"
+   "B2601622BLDR"
   ],
-  "name": "",
-  "address": "3858 S WALDEN ST",
+  "name": "103 W 18th",
+  "address": "103 W 18th",
   "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
+  "estCost": 139000,
+  "date": "2026-04-10",
+  "status": "Complete",
+  "description": "New 2 Bedroom New ADU - detached with garage, and air conditioning.",
+  "parcelId": "35301.1702",
+  "reportUrl": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-04-13.pdf",
+  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BRN&capID2=00000&capID3=00118&agencyCode=SPOKANE&IsToShowInspection=",
+  "neighborhood": "Manito/Cannon Hill Neighborhood",
+  "projectType": "House + ADU",
+  "onCityMap": true,
+  "lat": 47.638905,
+  "lng": -117.413125
  },
  {
-  "key": "B2607503BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "key": "B2520147BLDR",
+  "source": "weekly permit report",
   "permits": [
-   "B2607503BLDR"
+   "B2520147BLDR"
   ],
-  "name": "",
-  "address": "1844 W ALBANY AVE",
+  "name": "1527 S Walnut",
+  "address": "1527 S Walnut",
   "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
+  "estCost": 390000,
+  "date": "2026-03-22",
+  "status": "Approved",
+  "description": "New null Bedroom New ADU - detached with garage, and air conditioning.",
+  "parcelId": "25251.0116",
+  "reportUrl": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-03-29.pdf",
+  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=01349&agencyCode=SPOKANE&IsToShowInspection=",
+  "neighborhood": "Cliff-Cannon Neighborhood",
+  "projectType": "House + ADU",
+  "onCityMap": true,
+  "lat": 47.640757,
+  "lng": -117.433585
  },
  {
-  "key": "B2607576BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "key": "B2601015BLDR",
+  "source": "weekly permit report",
   "permits": [
-   "B2607576BLDR"
+   "B2601015BLDR"
   ],
-  "name": "",
-  "address": "5791 S BERNARD ST",
+  "name": "3626 E 25th",
+  "address": "3626 E 25th",
   "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
+  "estCost": 90000,
+  "date": "2026-03-12",
+  "status": "Complete",
+  "description": "New null Bedroom New ADU - detached with, and air conditioning.",
+  "parcelId": "35274.1318",
+  "reportUrl": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-03-15.pdf",
+  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BRN&capID2=00000&capID3=00069&agencyCode=SPOKANE&IsToShowInspection=",
+  "neighborhood": "Lincoln Heights Neighborhood",
+  "projectType": "House + ADU",
+  "onCityMap": true,
+  "lat": 47.631739,
+  "lng": -117.356551
  },
  {
-  "key": "B2607614BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "key": "B2514795BLDR",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01) · weekly permit report · monthly permit report (Raw Data, as of 2026-03-01)",
   "permits": [
-   "B2607614BLDR"
+   "B2514795BLDR",
+   "B2514796BLDR"
   ],
-  "name": "",
-  "address": "5785 S BERNARD ST",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2607785BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2607785BLDR"
-  ],
-  "name": "",
-  "address": "5106 S JORDAN LN",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2607986BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2607986BLDR"
-  ],
-  "name": "",
-  "address": "1519 W 68TH AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2607988BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2607988BLDR"
-  ],
-  "name": "",
-  "address": "1609 W 67TH AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2607989BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2607989BLDR"
-  ],
-  "name": "",
-  "address": "5779 S BERNARD ST",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2608012BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2608012BLDR"
-  ],
-  "name": "",
-  "address": "3848 S WALDEN ST",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2608018BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2608018BLDR"
-  ],
-  "name": "",
-  "address": "3843 S WALDEN ST",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
+  "name": "1111 E 27th Ave",
+  "address": "1111 E 27th Ave",
+  "units": 3,
+  "estCost": 381204,
+  "date": "2026-03-01",
+  "status": "Approved",
+  "description": "New SFR - One family house detached with internal ADU, bonus room, covered entry area, and air conditioning.",
+  "parcelId": "35294.2117",
+  "reportUrl": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-01-18.pdf",
+  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=00980&agencyCode=SPOKANE&IsToShowInspection=",
+  "neighborhood": "Rockwood Neighborhood",
+  "projectType": "House + ADU",
+  "onCityMap": true,
+  "lat": 47.630245,
+  "lng": -117.393513,
+  "members": [
+   {
+    "permit": "B2514795BLDR",
+    "address": "1111 E 27th Ave",
+    "units": 1
+   },
+   {
+    "permit": "B2514796BLDR",
+    "address": "1117 E 27th",
+    "units": 2
+   }
+  ]
  },
  {
   "key": "B22M0123PDEV",
@@ -1167,7 +719,11 @@
   "status": "Pre-Application",
   "description": "",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false
  },
  {
   "key": "B23M0010PDEV",
@@ -1183,7 +739,11 @@
   "status": "Pre-Application",
   "description": "",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false
  },
  {
   "key": "B23M0039PDEV",
@@ -1199,71 +759,68 @@
   "status": "Pre-Application",
   "description": "",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false
  },
  {
   "key": "B2316664BLDC",
   "source": "monthly permit report (Raw Data, as of 2026-03-01)",
   "permits": [
-   "B2316664BLDC"
-  ],
-  "name": "Prose Apartments - 72A",
-  "address": "2977 W 14TH AVE",
-  "units": 72,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2316669BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2316669BLDC"
-  ],
-  "name": "Prose Apartments - 72B",
-  "address": "2977 W 14TH AVE",
-  "units": 72,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2316676BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2316676BLDC"
-  ],
-  "name": "Prose Apartments - 48A",
-  "address": "2977 W 14TH AVE",
-  "units": 48,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2316677BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
+   "B2316664BLDC",
+   "B2316669BLDC",
+   "B2316674BLDC",
+   "B2316675BLDC",
+   "B2316676BLDC",
    "B2316677BLDC"
   ],
-  "name": "Prose Apartments - 48B",
-  "address": "2977 W 14TH AVE",
-  "units": 48,
+  "name": "Prose Apartments - 72A",
+  "address": "2977 W 14th Ave",
+  "units": 300,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Applied",
   "description": "",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false,
+  "members": [
+   {
+    "permit": "B2316664BLDC",
+    "address": "2977 W 14th Ave",
+    "units": 72
+   },
+   {
+    "permit": "B2316669BLDC",
+    "address": "2977 W 14th Ave",
+    "units": 72
+   },
+   {
+    "permit": "B2316674BLDC",
+    "address": "2977 W 14th Ave",
+    "units": 24
+   },
+   {
+    "permit": "B2316675BLDC",
+    "address": "2977 W 14th Ave",
+    "units": 36
+   },
+   {
+    "permit": "B2316676BLDC",
+    "address": "2977 W 14th Ave",
+    "units": 48
+   },
+   {
+    "permit": "B2316677BLDC",
+    "address": "2977 W 14th Ave",
+    "units": 48
+   }
+  ]
  },
  {
   "key": "B23M0026PDEV",
@@ -1279,7 +836,11 @@
   "status": "Pre-Application",
   "description": "",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false
  },
  {
   "key": "B25M0019PDEV",
@@ -1295,23 +856,11 @@
   "status": "Pre-Application",
   "description": "",
   "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2316675BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2316675BLDC"
-  ],
-  "name": "Prose Apartments - 36C",
-  "address": "2977 W 14TH AVE",
-  "units": 36,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false
  },
  {
   "key": "B23M0148PDEV",
@@ -1327,7 +876,11 @@
   "status": "Pre-Application",
   "description": "",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false
  },
  {
   "key": "B23M0140PDEV",
@@ -1343,7 +896,11 @@
   "status": "Pre-Application",
   "description": "",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false
  },
  {
   "key": "B23M0047PDEV",
@@ -1359,7 +916,11 @@
   "status": "Pre-Application",
   "description": "",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false
  },
  {
   "key": "B23M0068PDEV",
@@ -1375,7 +936,11 @@
   "status": "Pre-Application",
   "description": "",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false
  },
  {
   "key": "B24M0010PDEV",
@@ -1391,7 +956,11 @@
   "status": "Pre-Application",
   "description": "",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false
  },
  {
   "key": "B23M0126PDEV",
@@ -1407,7 +976,11 @@
   "status": "Pre-Application",
   "description": "",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false
  },
  {
   "key": "B23M0061PDEV",
@@ -1423,7 +996,11 @@
   "status": "Pre-Application",
   "description": "",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false
  },
  {
   "key": "B23M0139PDEV",
@@ -1439,23 +1016,11 @@
   "status": "Pre-Application",
   "description": "",
   "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2316674BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2316674BLDC"
-  ],
-  "name": "Prose Apartments - 24",
-  "address": "2977 W 14TH AVE",
-  "units": 24,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false
  },
  {
   "key": "B22M0105PDEV",
@@ -1471,7 +1036,11 @@
   "status": "Pre-Application",
   "description": "",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false
  },
  {
   "key": "B2402843BLDC",
@@ -1480,14 +1049,18 @@
    "B2402843BLDC"
   ],
   "name": "Broadway Apartments",
-  "address": "1324 W BROADWAY AVE",
+  "address": "1324 W Broadway Ave",
   "units": 18,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Applied",
   "description": "",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false
  },
  {
   "key": "B23M0040PDEV",
@@ -1503,7 +1076,11 @@
   "status": "Pre-Application",
   "description": "",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false
  },
  {
   "key": "B24M0056PDEV",
@@ -1512,14 +1089,24 @@
    "B24M0056PDEV"
   ],
   "name": "Misty Townhomes",
-  "address": "",
+  "address": "1507 E Cataldo Ave",
   "units": 16,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Pre-Application",
   "description": "",
-  "parcelId": "",
-  "reportUrl": ""
+  "parcelId": "35162.3309",
+  "reportUrl": "",
+  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00056&agencyCode=SPOKANE&IsToShowInspection=",
+  "neighborhood": "Chief Garry Park Neighborhood",
+  "projectType": "",
+  "onCityMap": true,
+  "lat": 47.666711,
+  "lng": -117.388248,
+  "partOf": {
+   "id": "city-b2607209bldr",
+   "name": "1515 E Cataldo Ave Duplexes"
+  }
  },
  {
   "key": "B24M0121PDEV",
@@ -1528,14 +1115,20 @@
    "B24M0121PDEV"
   ],
   "name": "Lee St Apartments",
-  "address": "",
+  "address": "2711 S Lee St",
   "units": 14,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Pre-Application",
   "description": "",
-  "parcelId": "",
-  "reportUrl": ""
+  "parcelId": "35284.0132",
+  "reportUrl": "",
+  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00121&agencyCode=SPOKANE&IsToShowInspection=",
+  "neighborhood": "Rockwood Neighborhood",
+  "projectType": "",
+  "onCityMap": true,
+  "lat": 47.629833,
+  "lng": -117.377748
  },
  {
   "key": "B23M0054PDEV",
@@ -1551,7 +1144,11 @@
   "status": "Pre-Application",
   "description": "",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false
  },
  {
   "key": "B23M0056PDEV",
@@ -1567,7 +1164,11 @@
   "status": "Pre-Application",
   "description": "",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false
  },
  {
   "key": "B23M0132PDEV",
@@ -1583,7 +1184,11 @@
   "status": "Pre-Application",
   "description": "",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false
  },
  {
   "key": "B23M0009PDEV",
@@ -1599,7 +1204,11 @@
   "status": "Pre-Application",
   "description": "",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false
  },
  {
   "key": "B23M0087PDEV",
@@ -1615,7 +1224,11 @@
   "status": "Pre-Application",
   "description": "",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false
  },
  {
   "key": "B2404031BLDC",
@@ -1623,15 +1236,23 @@
   "permits": [
    "B2404031BLDC"
   ],
-  "name": "",
-  "address": "506 W SINTO AVE",
+  "name": "506 W Sinto Ave",
+  "address": "506 W Sinto Ave",
   "units": 9,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Approved",
-  "description": "",
+  "description": "MHIG Sinto Multi-Family  Will get new address during BLA",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false,
+  "partOf": {
+   "id": "B2607616BLDC",
+   "name": "MHIG Sinto Multi-Family"
+  }
  },
  {
   "key": "B23M0074PDEV",
@@ -1647,215 +1268,110 @@
   "status": "Pre-Application",
   "description": "",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false
  },
  {
   "key": "B2406223BLDC",
   "source": "monthly permit report (Raw Data, as of 2026-03-01)",
   "permits": [
-   "B2406223BLDC"
-  ],
-  "name": "Lyons Multi-Family",
-  "address": "1911 E LYONS AVE",
-  "units": 6,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2406224BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2406224BLDC"
-  ],
-  "name": "Lyons Multi-Family",
-  "address": "1913 E LYONS AVE",
-  "units": 6,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2406226BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2406226BLDC"
-  ],
-  "name": "Lyons Multi-Family",
-  "address": "1915 E LYONS AVE",
-  "units": 6,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2406227BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2406227BLDC"
-  ],
-  "name": "Lyons Multi-Family",
-  "address": "1917 E LYONS AVE",
-  "units": 6,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2406228BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2406228BLDC"
-  ],
-  "name": "Lyons Multi-Family",
-  "address": "1919 E LYONS AVE",
-  "units": 6,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2406229BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2406229BLDC"
-  ],
-  "name": "Lyons Multi-Family",
-  "address": "1921 E LYONS AVE",
-  "units": 6,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2406230BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2406230BLDC"
-  ],
-  "name": "Lyons Multi-Family",
-  "address": "1923 E LYONS AVE",
-  "units": 6,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2406231BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2406231BLDC"
-  ],
-  "name": "Lyons Multi-Family",
-  "address": "1925 E LYONS AVE",
-  "units": 6,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2406232BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2406232BLDC"
-  ],
-  "name": "Lyons Multi-Family",
-  "address": "1927 E LYONS AVE",
-  "units": 6,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2406233BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2406233BLDC"
-  ],
-  "name": "Lyons Multi-Family",
-  "address": "2003 E LYONS AVE",
-  "units": 6,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2406234BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2406234BLDC"
-  ],
-  "name": "Lyons Multi-Family",
-  "address": "2005 E LYONS AVE",
-  "units": 6,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2406237BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2406237BLDC"
-  ],
-  "name": "Lyons Multi-Family",
-  "address": "2007 E LYONS AVE",
-  "units": 6,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2406238BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
+   "B2406223BLDC",
+   "B2406224BLDC",
+   "B2406226BLDC",
+   "B2406227BLDC",
+   "B2406228BLDC",
+   "B2406229BLDC",
+   "B2406230BLDC",
+   "B2406231BLDC",
+   "B2406232BLDC",
+   "B2406233BLDC",
+   "B2406234BLDC",
+   "B2406237BLDC",
    "B2406238BLDC"
   ],
   "name": "Lyons Multi-Family",
-  "address": "2009 E LYONS AVE",
-  "units": 6,
+  "address": "1911 E Lyons Ave",
+  "units": 78,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Applied",
   "description": "",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false,
+  "members": [
+   {
+    "permit": "B2406223BLDC",
+    "address": "1911 E Lyons Ave",
+    "units": 6
+   },
+   {
+    "permit": "B2406224BLDC",
+    "address": "1913 E Lyons Ave",
+    "units": 6
+   },
+   {
+    "permit": "B2406226BLDC",
+    "address": "1915 E Lyons Ave",
+    "units": 6
+   },
+   {
+    "permit": "B2406227BLDC",
+    "address": "1917 E Lyons Ave",
+    "units": 6
+   },
+   {
+    "permit": "B2406228BLDC",
+    "address": "1919 E Lyons Ave",
+    "units": 6
+   },
+   {
+    "permit": "B2406229BLDC",
+    "address": "1921 E Lyons Ave",
+    "units": 6
+   },
+   {
+    "permit": "B2406230BLDC",
+    "address": "1923 E Lyons Ave",
+    "units": 6
+   },
+   {
+    "permit": "B2406231BLDC",
+    "address": "1925 E Lyons Ave",
+    "units": 6
+   },
+   {
+    "permit": "B2406232BLDC",
+    "address": "1927 E Lyons Ave",
+    "units": 6
+   },
+   {
+    "permit": "B2406233BLDC",
+    "address": "2003 E Lyons Ave",
+    "units": 6
+   },
+   {
+    "permit": "B2406234BLDC",
+    "address": "2005 E Lyons Ave",
+    "units": 6
+   },
+   {
+    "permit": "B2406237BLDC",
+    "address": "2007 E Lyons Ave",
+    "units": 6
+   },
+   {
+    "permit": "B2406238BLDC",
+    "address": "2009 E Lyons Ave",
+    "units": 6
+   }
+  ]
  },
  {
   "key": "B23M0072PDEV",
@@ -1871,7 +1387,11 @@
   "status": "Pre-Application",
   "description": "",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false
  },
  {
   "key": "B23M0092PDEV",
@@ -1887,7 +1407,11 @@
   "status": "Pre-Application",
   "description": "",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false
  },
  {
   "key": "B23M0106PDEV",
@@ -1903,7 +1427,11 @@
   "status": "Pre-Application",
   "description": "",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false
  },
  {
   "key": "B23M0108PDEV",
@@ -1919,7 +1447,11 @@
   "status": "Pre-Application",
   "description": "",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false
  },
  {
   "key": "B2322036BLDC",
@@ -1928,94 +1460,18 @@
    "B2322036BLDC"
   ],
   "name": "Marietta Townhomes",
-  "address": "1222 E MARIETTA AVE",
+  "address": "1222 E Marietta Ave",
   "units": 4,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Applied",
   "description": "",
   "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2322399BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2322399BLDC"
-  ],
-  "name": "Wolf Townhomes",
-  "address": "3925 E 32ND AVE",
-  "units": 4,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2404216BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2404216BLDC"
-  ],
-  "name": "Williams Townhouse",
-  "address": "2404 W COLLEGE AVE",
-  "units": 4,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2404269BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2404269BLDC"
-  ],
-  "name": "HILLSIDE HAVEN 4-PLEXES - Bldg A",
-  "address": "4107 E 28TH AVE",
-  "units": 4,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2404297BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2404297BLDC"
-  ],
-  "name": "HILLSIDE HAVEN 4-PLEXES - Bldg B",
-  "address": "4107 E 28TH AVE",
-  "units": 4,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2405038BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2405038BLDC"
-  ],
-  "name": "Anna's Homes Phase 2 - 2018 Code",
-  "address": "2332 E 28TH AVE",
-  "units": 4,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false
  },
  {
   "key": "B23M0067PDEV",
@@ -2031,7 +1487,11 @@
   "status": "Pre-Application",
   "description": "",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false
  },
  {
   "key": "B23M0069PDEV",
@@ -2047,7 +1507,11 @@
   "status": "Pre-Application",
   "description": "",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false
  },
  {
   "key": "B23M0117PDEV",
@@ -2063,7 +1527,11 @@
   "status": "Pre-Application",
   "description": "",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false
  },
  {
   "key": "B24M0024PDEV",
@@ -2072,30 +1540,71 @@
    "B24M0024PDEV"
   ],
   "name": "Toliver 4-Plex",
-  "address": "",
+  "address": "7724 N Austin Rd",
   "units": 4,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Pre-Application",
   "description": "",
-  "parcelId": "",
-  "reportUrl": ""
+  "parcelId": "26251.3211",
+  "reportUrl": "",
+  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00024&agencyCode=SPOKANE&IsToShowInspection=",
+  "neighborhood": "Five Mile Prairie Neighborhood",
+  "projectType": "",
+  "onCityMap": true,
+  "lat": 47.729482,
+  "lng": -117.43855,
+  "plat": "Avey City Short Plat",
+  "partOf": {
+   "id": "city-b2516195bldc",
+   "name": "Avey Townhomes"
+  }
  },
  {
   "key": "B24M0049PDEV",
-  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01) · monthly permit report (Raw Data, as of 2026-03-01)",
   "permits": [
-   "B24M0049PDEV"
+   "B24M0049PDEV",
+   "B2507193BLDR",
+   "B2516767BLDR"
   ],
   "name": "Hunnel Townhouses",
-  "address": "",
-  "units": 4,
+  "address": "324 E 10th Ave",
+  "units": 6,
   "estCost": null,
   "date": "2026-03-01",
-  "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
+  "status": "Approved",
+  "description": "New Townhouse - One family house attached-HUNNEL HOME BUILDERS LLC",
+  "parcelId": "35203.2402",
+  "reportUrl": "",
+  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00049&agencyCode=SPOKANE&IsToShowInspection=",
+  "neighborhood": "East Central Neighborhood",
+  "projectType": "Townhomes",
+  "onCityMap": true,
+  "lat": 47.64571,
+  "lng": -117.405635,
+  "plat": "Hunnel Preliminary Short Plat",
+  "members": [
+   {
+    "permit": "B24M0049PDEV",
+    "address": "324 E 10th Ave",
+    "units": 4
+   },
+   {
+    "permit": "B2507193BLDR",
+    "address": "324 E 10th Ave",
+    "units": 1
+   },
+   {
+    "permit": "B2516767BLDR",
+    "address": "328 E 10th Ave",
+    "units": 1
+   }
+  ],
+  "partOf": {
+   "id": "city-b2516743bldr",
+   "name": "324 E 10th Ave Townhomes"
+  }
  },
  {
   "key": "B24M0137PDEV",
@@ -2103,15 +1612,21 @@
   "permits": [
    "B24M0137PDEV"
   ],
-  "name": "",
-  "address": "",
+  "name": "1018 E Desmet Ave",
+  "address": "1018 E Desmet Ave",
   "units": 4,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
+  "description": "3-Story Fourplex",
+  "parcelId": "35171.1610",
+  "reportUrl": "",
+  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00137&agencyCode=SPOKANE&IsToShowInspection=",
+  "neighborhood": "Logan Neighborhood",
+  "projectType": "",
+  "onCityMap": true,
+  "lat": 47.66719,
+  "lng": -117.394368
  },
  {
   "key": "B23M0098PDEV",
@@ -2127,7 +1642,11 @@
   "status": "Pre-Application",
   "description": "",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false
  },
  {
   "key": "B2510792BLDR",
@@ -2135,15 +1654,22 @@
   "permits": [
    "B2510792BLDR"
   ],
-  "name": "",
-  "address": "720 W YORK AVE",
+  "name": "720 W York Ave",
+  "address": "720 W York Ave",
   "units": 2,
   "estCost": null,
   "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
+  "status": "Complete",
+  "description": "New Duplex - CHECK BUILDER STATUS",
+  "parcelId": "35072.4208",
+  "reportUrl": "",
+  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=00742&agencyCode=SPOKANE&IsToShowInspection=",
+  "neighborhood": "Emerson/Garfield Neighborhood",
+  "projectType": "",
+  "onCityMap": true,
+  "lat": 47.681486,
+  "lng": -117.422806,
+  "plat": "York Duplexes Final City Short Plat"
  },
  {
   "key": "B2315589BLDR",
@@ -2151,47 +1677,19 @@
   "permits": [
    "B2315589BLDR"
   ],
-  "name": "",
-  "address": "2701 N MARTIN ST",
+  "name": "2701 N Martin St",
+  "address": "2701 N Martin St",
   "units": 1,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Applied",
-  "description": "",
+  "description": "ADU Conversion of Accessory Structure-Owner-Builder",
   "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2322095BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2322095BLDR"
-  ],
-  "name": "COU - SFR to Duplex Conversion",
-  "address": "1118 W GRACE AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2405251BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2405251BLDR"
-  ],
-  "name": "",
-  "address": "3927 N CALISPEL ST",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "House + ADU",
+  "onCityMap": false
  },
  {
   "key": "B2408956BLDR",
@@ -2199,47 +1697,19 @@
   "permits": [
    "B2408956BLDR"
   ],
-  "name": "",
-  "address": "2307 W COLLEGE AVE",
+  "name": "2307 W College Ave",
+  "address": "2307 W College Ave",
   "units": 1,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Approved",
-  "description": "",
+  "description": "Demo permit required Addition to create ADU - Detached-Owner Builder",
   "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2409194BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2409194BLDR"
-  ],
-  "name": "",
-  "address": "8615 N KELLY CT",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2410417BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2410417BLDR"
-  ],
-  "name": "Set Relocated SFR - SPOKANE HOUSE MOVING LLC",
-  "address": "4218 E FREDERICK AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "House + ADU",
+  "onCityMap": false
  },
  {
   "key": "B2406426BLDR",
@@ -2247,79 +1717,21 @@
   "permits": [
    "B2406426BLDR"
   ],
-  "name": "",
-  "address": "7811 N WARREN LN",
+  "name": "7811 N Warren Ln",
+  "address": "7811 N Warren Ln",
   "units": 1,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2500072BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2500072BLDR"
-  ],
-  "name": "",
-  "address": "4205 W BUSH DR",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2500395BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2500395BLDR"
-  ],
-  "name": "",
-  "address": "3009 N HAMILTON ST",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2500951BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2500951BLDR"
-  ],
-  "name": "",
-  "address": "1740 S NETTLETON ST",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2502228BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2502228BLDR"
-  ],
-  "name": "",
-  "address": "4231 W BUSH DR",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
+  "description": "New detached ADU -Owner Builder BLA must be recorded before issuance",
+  "parcelId": "26262.3003",
+  "reportUrl": "",
+  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BRN&capID2=00000&capID3=00514&agencyCode=SPOKANE&IsToShowInspection=",
+  "neighborhood": "Five Mile Prairie Neighborhood",
+  "projectType": "House + ADU",
+  "onCityMap": true,
+  "lat": 47.729257,
+  "lng": -117.466862
  },
  {
   "key": "B2506414BLDR",
@@ -2327,31 +1739,19 @@
   "permits": [
    "B2506414BLDR"
   ],
-  "name": "",
-  "address": "4131 E CONGRESS AVE",
+  "name": "4131 E Congress Ave",
+  "address": "4131 E Congress Ave",
   "units": 1,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Applied",
-  "description": "",
+  "description": "New ADU",
   "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2507844BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2507844BLDR"
-  ],
-  "name": "",
-  "address": "4244 E 21ST AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "House + ADU",
+  "onCityMap": false
  },
  {
   "key": "B2508732BLDR",
@@ -2359,15 +1759,19 @@
   "permits": [
    "B2508732BLDR"
   ],
-  "name": "",
-  "address": "3908 E 30TH AVE",
+  "name": "3908 E 30th Ave",
+  "address": "3908 E 30th Ave",
   "units": 1,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Applied",
-  "description": "",
+  "description": "New ADU - detached-Owner Builder",
   "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "House + ADU",
+  "onCityMap": false
  },
  {
   "key": "B2510793BLDR",
@@ -2375,271 +1779,19 @@
   "permits": [
    "B2510793BLDR"
   ],
-  "name": "",
-  "address": "724 W YORK AVE",
+  "name": "724 W York Ave",
+  "address": "724 W York Ave",
   "units": 1,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Applied",
-  "description": "",
+  "description": "New Detached ADU - CHECK BUILDER STATUS",
   "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2511367BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2511367BLDR"
-  ],
-  "name": "",
-  "address": "2320 S KATY CT",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2511951BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2511951BLDR"
-  ],
-  "name": "",
-  "address": "4227 W BUSH DR",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2512166BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2512166BLDR"
-  ],
-  "name": "",
-  "address": "1746 S NETTLETON ST",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2514305BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2514305BLDR"
-  ],
-  "name": "",
-  "address": "2405 W COLUMBIA AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2514794BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2514794BLDR"
-  ],
-  "name": "",
-  "address": "1107 E 27TH AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2514795BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2514795BLDR"
-  ],
-  "name": "",
-  "address": "1111 E 27TH AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2514796BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2514796BLDR"
-  ],
-  "name": "",
-  "address": "1117 E 27TH AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2514797BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2514797BLDR"
-  ],
-  "name": "",
-  "address": "1123 E 27TH AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2515599BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2515599BLDR"
-  ],
-  "name": "",
-  "address": "1527 W 68TH AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2515867BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2515867BLDR"
-  ],
-  "name": "",
-  "address": "1559 W 68TH AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2516278BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2516278BLDR"
-  ],
-  "name": "",
-  "address": "1518 W 68TH AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2516279BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2516279BLDR"
-  ],
-  "name": "",
-  "address": "1510 W 68TH AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2516280BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2516280BLDR"
-  ],
-  "name": "",
-  "address": "1502 W 68TH AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2516281BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2516281BLDR"
-  ],
-  "name": "",
-  "address": "1509 W 67TH AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2516282BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2516282BLDR"
-  ],
-  "name": "",
-  "address": "8302 N UPPER MAYES LN",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2516328BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2516328BLDR"
-  ],
-  "name": "",
-  "address": "5203 N LINCOLN ST",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "House + ADU",
+  "onCityMap": false
  },
  {
   "key": "B2516447BLDR",
@@ -2647,175 +1799,21 @@
   "permits": [
    "B2516447BLDR"
   ],
-  "name": "",
-  "address": "104 W 19TH AVE",
-  "units": 1,
+  "name": "104 W 19th Ave",
+  "address": "104 W 19th Ave",
+  "units": 2,
   "estCost": null,
   "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2516664BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2516664BLDR"
-  ],
-  "name": "",
-  "address": "1528 W 67TH AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2516665BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2516665BLDR"
-  ],
-  "name": "",
-  "address": "1520 W 67TH AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2516666BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2516666BLDR"
-  ],
-  "name": "",
-  "address": "1504 W 67TH AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2516667BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2516667BLDR"
-  ],
-  "name": "",
-  "address": "1543 W 68TH AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2516668BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2516668BLDR"
-  ],
-  "name": "",
-  "address": "1512 W 67TH AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2516669BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2516669BLDR"
-  ],
-  "name": "",
-  "address": "1501 W 67TH AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2516670BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2516670BLDR"
-  ],
-  "name": "",
-  "address": "1525 W 67TH AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2516749BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2516749BLDR"
-  ],
-  "name": "",
-  "address": "2011 E LONGFELLOW AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2507193BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2507193BLDR"
-  ],
-  "name": "",
-  "address": "324 E 10TH AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2516767BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2516767BLDR"
-  ],
-  "name": "",
-  "address": "328 E 10TH AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
+  "status": "Complete",
+  "description": "New SFR - One family house detached-DAVID LARGENT HOMES INC",
+  "parcelId": "35301.1711",
+  "reportUrl": "",
+  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=01092&agencyCode=SPOKANE&IsToShowInspection=",
+  "neighborhood": "Manito/Cannon Hill Neighborhood",
+  "projectType": "House + ADU",
+  "onCityMap": true,
+  "lat": 47.638351,
+  "lng": -117.413125
  },
  {
   "key": "B2506415BLDR",
@@ -2823,79 +1821,19 @@
   "permits": [
    "B2506415BLDR"
   ],
-  "name": "COU to create ADU - Detached-Owner Builder",
-  "address": "307 E GORDON AVE",
+  "name": "307 E Gordon Ave",
+  "address": "307 E Gordon Ave",
   "units": 1,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Applied",
   "description": "",
   "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2507822BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2507822BLDR"
-  ],
-  "name": "",
-  "address": "1204 W PROVIDENCE AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2513587BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2513587BLDR"
-  ],
-  "name": "",
-  "address": "1224 W YORK AVE",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2513984BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2513984BLDR"
-  ],
-  "name": "",
-  "address": "4504 S MADELIA ST",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2514752BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2514752BLDR"
-  ],
-  "name": "Alteration to create ADU - Attached",
-  "address": "3207 E MARIE CT",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "House + ADU",
+  "onCityMap": false
  },
  {
   "key": "B2519251BLDC",
@@ -2906,12 +1844,18 @@
   "name": "Triplex Move Retro CO inspection",
   "address": "1903 E Wellesley",
   "units": 3,
-  "estCost": 0,
+  "estCost": null,
   "date": "2026-01-08",
-  "status": "Approved",
+  "status": "Complete",
   "description": "Safety Inspection to issue CO for triplex at 1903-1905-1907 E Wellesley consisting of two SFR houses moved to site and combined as a duplex and a separate basement conversion to triplex permitted in 1981-1982.",
   "parcelId": "36333.1112",
-  "reportUrl": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-01-11.pdf"
+  "reportUrl": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-01-11.pdf",
+  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BCN&capID2=00000&capID3=00506&agencyCode=SPOKANE&IsToShowInspection=",
+  "neighborhood": "Whitman Neighborhood",
+  "projectType": "",
+  "onCityMap": true,
+  "lat": 47.700723,
+  "lng": -117.380739
  },
  {
   "key": "AWARD-CHALICE-PLACE",
@@ -2928,6 +1872,101 @@
   "parcelId": "",
   "reportUrl": "",
   "url": "https://www.novoco.com/public-media/documents/washington-9-percent-allocation-list-2026.pdf"
+ },
+ {
+  "key": "B2518530BLDR",
+  "source": "weekly permit report",
+  "permits": [
+   "B2518530BLDR",
+   "B2518531BLDR",
+   "B2518532BLDR",
+   "B2518533BLDR",
+   "B2518534BLDR",
+   "B2518535BLDR",
+   "B2518536BLDR",
+   "B2518537BLDR",
+   "B2518538BLDR",
+   "B2518539BLDR",
+   "B2518540BLDR",
+   "B2518541BLDR"
+  ],
+  "name": "8301–8419 N Phoebe",
+  "address": "8419 N Phoebe",
+  "units": 12,
+  "estCost": 240000,
+  "date": "2025-12-29",
+  "status": "Complete",
+  "description": "Alteration to create ADU - Attached with 755 Sq Ft - Convert unfinished basement to one bedroom ADU. No changes to existing foundation, framing, windows or doors.",
+  "parcelId": "26224.3713",
+  "reportUrl": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-01-04.pdf",
+  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=01249&agencyCode=SPOKANE&IsToShowInspection=",
+  "neighborhood": "North Indian Trail Neighborhood",
+  "projectType": "House + ADU",
+  "onCityMap": true,
+  "lat": 47.734929,
+  "lng": -117.477072,
+  "members": [
+   {
+    "permit": "B2518530BLDR",
+    "address": "8419 N Phoebe",
+    "units": 1
+   },
+   {
+    "permit": "B2518531BLDR",
+    "address": "8407 N Phoebe",
+    "units": 1
+   },
+   {
+    "permit": "B2518532BLDR",
+    "address": "8403 N Phoebe",
+    "units": 1
+   },
+   {
+    "permit": "B2518533BLDR",
+    "address": "8357 N Phoebe",
+    "units": 1
+   },
+   {
+    "permit": "B2518534BLDR",
+    "address": "8345 N Phoebe",
+    "units": 1
+   },
+   {
+    "permit": "B2518535BLDR",
+    "address": "8333 N Phoebe",
+    "units": 1
+   },
+   {
+    "permit": "B2518536BLDR",
+    "address": "8325 N Phoebe",
+    "units": 1
+   },
+   {
+    "permit": "B2518537BLDR",
+    "address": "8315 N Phoebe",
+    "units": 1
+   },
+   {
+    "permit": "B2518538BLDR",
+    "address": "8309 N Phoebe",
+    "units": 1
+   },
+   {
+    "permit": "B2518539BLDR",
+    "address": "8305 N Phoebe",
+    "units": 1
+   },
+   {
+    "permit": "B2518540BLDR",
+    "address": "8303 N Phoebe",
+    "units": 1
+   },
+   {
+    "permit": "B2518541BLDR",
+    "address": "8301 N Phoebe",
+    "units": 1
+   }
+  ]
  },
  {
   "key": "MFTE-2808-W-CINCINNATI-ST",
@@ -2992,220 +2031,6 @@
   "parcelId": "",
   "reportUrl": "",
   "url": "https://static.spokanecity.org/documents/chhs/funding-opportunities/2025-affordable-housing-and-tbra-funded-amounts.pdf"
- },
- {
-  "key": "B2218726",
-  "source": "monthly permit report (Larget Projects Issued, as of 2023-10-01)",
-  "permits": [
-   "B2218726"
-  ],
-  "name": "Total:",
-  "address": "2026-04-09 00:00:00",
-  "units": 574,
-  "estCost": 158016293,
-  "date": "2023-10-01",
-  "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2219965",
-  "source": "monthly permit report (Larget Projects Issued, as of 2023-10-01)",
-  "permits": [
-   "B2219965"
-  ],
-  "name": "Peyton Building COU",
-  "address": "10 N Post",
-  "units": 96,
-  "estCost": 12000000,
-  "date": "2023-10-01",
-  "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2305984",
-  "source": "monthly permit report (Larget Projects Issued, as of 2023-10-01)",
-  "permits": [
-   "B2305984"
-  ],
-  "name": "The District Apartments Bldg 2B",
-  "address": "1015 E MLK, Jr Way",
-  "units": 89,
-  "estCost": 11451125,
-  "date": "2023-10-01",
-  "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2222085",
-  "source": "monthly permit report (Larget Projects Issued, as of 2023-10-01)",
-  "permits": [
-   "B2222085",
-   "B2222086",
-   "B2222087"
-  ],
-  "name": "River Family Haven Complex",
-  "address": "2720-52 W Elliott",
-  "units": 72,
-  "estCost": 17977672,
-  "date": "2023-10-01",
-  "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2307319",
-  "source": "monthly permit report (Larget Projects Issued, as of 2023-10-01)",
-  "permits": [
-   "B2307319"
-  ],
-  "name": "Riverpoint Multifamily",
-  "address": "643 N Riverpoint",
-  "units": 64,
-  "estCost": 10000000,
-  "date": "2023-10-01",
-  "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2220472",
-  "source": "monthly permit report (Larget Projects Issued, as of 2023-10-01)",
-  "permits": [
-   "B2220472"
-  ],
-  "name": "North Foothills Apartments",
-  "address": "1651 E North Foothills Dr",
-  "units": 36,
-  "estCost": 8500000,
-  "date": "2023-10-01",
-  "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2310182",
-  "source": "monthly permit report (Larget Projects Issued, as of 2023-10-01)",
-  "permits": [
-   "B2310182"
-  ],
-  "name": "Garden District Apartments",
-  "address": "2386 E 30th Ave",
-  "units": 31,
-  "estCost": 4005623,
-  "date": "2023-10-01",
-  "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2222646",
-  "source": "monthly permit report (Larget Projects Issued, as of 2023-10-01)",
-  "permits": [
-   "B2222646"
-  ],
-  "name": "The Crest At Riverview Apartments",
-  "address": "1777 E Upriver Dr",
-  "units": 31,
-  "estCost": 10455258,
-  "date": "2023-10-01",
-  "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B2303610",
-  "source": "monthly permit report (Larget Projects Issued, as of 2023-10-01)",
-  "permits": [
-   "B2303610",
-   "B2303611",
-   "B2303612",
-   "B2303613",
-   "B2303614"
-  ],
-  "name": "Great Northern Flats Apartments",
-  "address": "4747 N Haven St",
-  "units": 29,
-  "estCost": 4000000,
-  "date": "2023-10-01",
-  "status": "Approved",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B22M0040PDEV",
-  "source": "monthly permit report (Significant PDEV & MFTEs, as of 2022-11-15)",
-  "permits": [
-   "B22M0040PDEV"
-  ],
-  "name": "Iron Bridge Residences",
-  "address": "811 N Iron Bridge",
-  "units": 170,
-  "estCost": 25000000,
-  "date": "2022-11-15",
-  "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B21M0113PDEV",
-  "source": "monthly permit report (Significant PDEV & MFTEs, as of 2022-11-15)",
-  "permits": [
-   "B21M0113PDEV"
-  ],
-  "name": "Daybreak Housing",
-  "address": "960 E 3rd",
-  "units": 148,
-  "estCost": 34000000,
-  "date": "2022-11-15",
-  "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B21M0127PDEV",
-  "source": "monthly permit report (Significant PDEV & MFTEs, as of 2022-11-15)",
-  "permits": [
-   "B21M0127PDEV"
-  ],
-  "name": "Stream Spokane Townhomes",
-  "address": "0 Indian Trail",
-  "units": 110,
-  "estCost": 50000000,
-  "date": "2022-11-15",
-  "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
- },
- {
-  "key": "B22M0066PDEV",
-  "source": "monthly permit report (Significant PDEV & MFTEs, as of 2022-11-15)",
-  "permits": [
-   "B22M0066PDEV"
-  ],
-  "name": "Garden Springs Apartments",
-  "address": "1805 S Rustle",
-  "units": 72,
-  "estCost": 14000000,
-  "date": "2022-11-15",
-  "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": ""
  },
  {
   "key": "FILE-HAND-15TH-AVE-TOWNHOUSES",
