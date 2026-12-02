@@ -197,7 +197,7 @@ with sync_playwright() as pw:
     pg.wait_for_function(f"({vis})('lyr-houses-dot') === 'visible' && ({count})('houses') === {n_house}")
     check("lines=houses" in pg.url, pg.url)
     key = pg.locator("#mapkey").inner_text()
-    check("New house, built one at a time" in key and "City of Spokane permit map" in key, f"key and credit: {key}")
+    check("Single-family home, built one at a time" in key and "City of Spokane permit map" in key, f"key and credit: {key}")
     pg.locator('#layers-panel input[data-line="adus"]').check()
     pg.wait_for_function(f"({vis})('lyr-adus-dot') === 'visible' && ({count})('adus') === {n_adu}")
     order = pg.evaluate("map.getStyle().layers.map((l) => l.id)")
@@ -215,7 +215,15 @@ with sync_playwright() as pw:
     pg.wait_for_function(f"({count})('houses') === {in_hood}")
     pg.goto(f"{SITE}/?type=apartments&lines=houses"); pg.wait_for_function(ready)
     pg.wait_for_function(f"({count})('houses') === 0")
-    check("hidden by this filter" in pg.locator("#mapkey").inner_text(), "the key says a filter hid them")
+    note = pg.locator("#mapkey").inner_text()
+    check("hidden by Building type" in note, f"the key names the filter that hid them: {note}")
+    pg.goto(f"{SITE}/?type=apartments&size=100&lines=houses"); pg.wait_for_function(ready)
+    pg.wait_for_function(f"({count})('houses') === 0")
+    check("hidden by Building type and Project size" in pg.locator("#mapkey").inner_text(), "two filters named")
+    pg.goto(f"{SITE}/?stage=pre-application&lines=houses"); pg.wait_for_function(ready)
+    pg.wait_for_function(f"({count})('houses') === 0")
+    check("No single-family homes or ADUs at the stages, places and distance picked. in pg.locator("#mapkey").inner_text(),
+          "and says when the stage or place filters leave none")
 
     # Search never finds a house, and hides the dots while it's on.
     pg.goto(f"{SITE}/?lines=houses"); pg.wait_for_function(ready)
@@ -246,7 +254,7 @@ with sync_playwright() as pw:
     pg.mouse.click(pt[0], pt[1])
     pg.wait_for_selector(".tip--home")
     card = pg.locator(".tip--home").inner_text()
-    check("New house" in card and h0["address"] in card and (("subdivision" in card) == bool(h0.get("subdivision"))), f"house card: {card}")
+    check("Single-family home" in card and h0["address"] in card and (("subdivision" in card) == bool(h0.get("subdivision"))), f"house card: {card}")
     check(pg.locator(f'.tip--home a[href="{h0["url"]}"]').count() == 1, "with the permit link")
     words = pg.evaluate("""homeCard({id: 'B1', kind: 'house', stage: 'Under Construction', address: '1 E A Ave',
       url: 'https://aca.test/B1', subdivision: 'The Meadows', rebuild: true}).replace(/<[^>]+>/g, ' ')""")
