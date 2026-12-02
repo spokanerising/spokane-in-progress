@@ -1806,8 +1806,18 @@ async function start() {
 function pinChartKey() {
   const key = document.querySelector(".chartkey"), pin = document.querySelector(".chartkey-pin");
   if (!key || !pin || !("IntersectionObserver" in window)) return;
-  new IntersectionObserver(([e]) => key.classList.toggle("is-stuck", !e.isIntersecting && e.boundingClientRect.top < 0))
-    .observe(pin);
+  // On phones the top bar stays on screen too (#116) and the key sticks under it.
+  const top = () => (getComputedStyle(key).position === "sticky" ? parseFloat(getComputedStyle(key).top) || 0 : 0);
+  let io = null;
+  const watch = () => {
+    const t = Math.round(top());
+    if (io) io.disconnect();
+    io = new IntersectionObserver(([e]) => key.classList.toggle("is-stuck", !e.isIntersecting && e.boundingClientRect.top < t),
+      { rootMargin: `-${t}px 0px 0px 0px` });
+    io.observe(pin);
+  };
+  watch();
+  document.addEventListener("topbarchange", watch);   // theme.js
 }
 
 start();

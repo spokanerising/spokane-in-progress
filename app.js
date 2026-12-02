@@ -702,7 +702,7 @@ function wireChips() {
       longPressed = true;
       only("stage", chip.dataset.key);
       render();
-      if (navigator.vibrate) navigator.vibrate(10);
+      haptic();
     }, 550);
   });
   ["pointerup", "pointercancel", "pointerleave"].forEach((t) =>
@@ -2434,6 +2434,55 @@ const STAGE_PHRASE = {
   "Stalled": "stalled",
 };
 
+// Press and hold a project in the list (touch screens) for a quick menu:
+// open it on the map, share it, or copy its link (#116), like a long-press in
+// a phone's own lists. A scroll or a lift before half a second is an ordinary
+// tap or scroll, and the lift after the menu opens doesn't also open the project.
+function wireCardMenu() {
+  let timer = null, start = null, fired = false;
+  const cancel = () => { clearTimeout(timer); timer = null; start = null; };
+  el.cards.addEventListener("pointerdown", (e) => {
+    const card = e.target.closest(".card");
+    fired = false;
+    if (!card || e.pointerType !== "touch") return;
+    cancel();
+    start = { x: e.clientX, y: e.clientY };
+    timer = setTimeout(() => { timer = null; fired = true; cardMenu(card); }, 500);
+  });
+  el.cards.addEventListener("pointermove", (e) => {
+    if (start && Math.hypot(e.clientX - start.x, e.clientY - start.y) > 10) cancel();
+  });
+  ["pointerup", "pointercancel"].forEach((t) => el.cards.addEventListener(t, cancel));
+  el.cards.addEventListener("click", (e) => {
+    if (fired && e.target.closest(".card")) { e.stopImmediatePropagation(); e.preventDefault(); fired = false; }
+  }, true);
+  el.cards.addEventListener("contextmenu", (e) => { if (e.target.closest(".card") && (timer || fired)) e.preventDefault(); });
+}
+function cardMenu(card) {
+  const p = state.projects.find((x) => x.id === card.dataset.id);
+  if (!p) return;
+  haptic();
+  const box = Share.menu(card, [
+    { id: "open", label: "Open on map", onSelect: () => select(p.id, true) },
+    { id: "share", label: "Share…", onSelect: () => Share.share(card, projectShare(p)) },
+    { id: "copy", label: "Copy link", onSelect: async () => {
+        const url = Share.projectUrl(p.id);
+        if (await Share.copyText(url)) Share.toast(`Link to ${p.name} copied`);
+        else Share.toast(`Copy this link: ${url}`, 8000);
+      } },
+  ], { label: p.name });
+  if (!box) return;
+  box.classList.add("menu--press");
+  card.classList.add("is-pressed");
+  // The card stays pressed in while its menu is open.
+  const gone = new MutationObserver(() => {
+    if (box.isConnected) return;
+    card.classList.remove("is-pressed");
+    gone.disconnect();
+  });
+  gone.observe(document.body, { childList: true });
+}
+
 function projectShare(p) {
   const place = p.neighborhood || councilOf(p);
   const what = [
@@ -2535,6 +2584,30 @@ let lastInputWasKey = false;
 addEventListener("keydown", (e) => { if (e.key === "Tab" || e.key === "Enter" || e.key === " ") lastInputWasKey = true; }, true);
 addEventListener("pointerdown", () => { lastInputWasKey = false; }, true);
 const PHONE = "(max-width: 860px), (max-width: 960px) and (max-height: 520px)";
+
+// A light tap you can feel, on phones that allow it (#116). Android has
+// navigator.vibrate. iPhones ignore that, but since iOS 18 Safari gives a tap
+// when a switch control is toggled, so a hidden one is toggled for us. It
+// follows the phone's own haptics setting; if Apple ever drops it, nothing
+// else changes. Used sparingly: the sheet settling on a new height, and press-
+// and-hold menus.
+let hapticSwitch = null;
+function haptic() {
+  if (navigator.vibrate) { navigator.vibrate(10); return; }
+  if (!/iP(hone|ad|od)/.test(navigator.userAgent) && !(navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) return;
+  if (!hapticSwitch) {
+    hapticSwitch = document.createElement("label");
+    hapticSwitch.className = "haptic";
+    hapticSwitch.setAttribute("aria-hidden", "true");
+    hapticSwitch.innerHTML = '<input type="checkbox" switch tabindex="-1">';
+    // Nothing else on the page should hear these clicks (menus close on clicks).
+    hapticSwitch.addEventListener("click", (e) => e.stopPropagation());
+    document.body.append(hapticSwitch);
+  }
+  const was = document.activeElement;
+  hapticSwitch.click();
+  if (was && document.activeElement !== was && was.focus) was.focus({ preventScroll: true });
+}
 const IS_APP = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 const Memory = (() => {
   const get = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -2802,7 +2875,7 @@ const Sheets = (() => {
           let past = -1;
           stops.forEach((st, j) => { if (hs[st] < now - 8) past = j; });
           const j = Math.min(past, i - 1);
-          if (j < 0 && kind === "detail") { go("closed"); return true; }
+          if (j < 0 && kind === "detail") { haptic(); go("closed"); return true; }
           best = stops[Math.max(0, j)];
         }
         sheet.classList.add("is-flung");
@@ -2810,10 +2883,11 @@ const Sheets = (() => {
       } else {
         // A slow drag: where it would come to rest.
         const h = now - v * 180;
-        if (kind === "detail" && h < hs.half * 0.6) { go("closed"); return true; }
+        if (kind === "detail" && h < hs.half * 0.6) { haptic(); go("closed"); return true; }
         best = stops[0];
         stops.forEach((st) => { if (Math.abs(hs[st] - h) < Math.abs(hs[best] - h)) best = st; });
       }
+      if (best !== current()) haptic();
       go(best);
       if (best === current()) apply();   // same stop: spring back
       return true;
@@ -2945,6 +3019,7 @@ const Sheets = (() => {
         if (a.dataset.tab === "list") (el.cards.querySelector(".card") || el.cards).focus({ preventScroll: true });
       });
     });
+    wireCardMenu();
     placeFigure();
     const onChange = () => {
       placeFigure();

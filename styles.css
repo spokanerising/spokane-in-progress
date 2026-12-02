@@ -3488,3 +3488,44 @@ html:has(.chartkey) { scroll-padding-top: 84px; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* ---- Phones, native feel round 2, the extras (issue #116, phase 2) ---- */
+/* The switch toggled for an iPhone haptic tap (app.js): never seen or reached. */
+.haptic { position: fixed; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); opacity: 0; pointer-events: none; }
+.masthead__now { display: none; }
+
+@media (max-width: 860px), (max-width: 960px) and (max-height: 520px) {
+  /* Press and hold a project: the row presses in and its menu pops up. */
+  .card { -webkit-touch-callout: none; transition: transform 0.18s var(--sheet-ease), background-color 0.18s; }
+  .card.is-pressed { transform: scale(0.97); background: var(--paper-2); }
+  .menu--press { z-index: 50; animation: menu-pop 0.18s var(--sheet-ease); transform-origin: top center; }
+
+  /* Stats, About, Glossary: a frosted top bar that stays, and the page's name
+     replacing the site's once the headline has scrolled up under it. */
+  body.page .masthead { position: sticky; top: 0; z-index: 40; }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    body.page .masthead { background: var(--frost-bg); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); }
+  }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    body.page .masthead { background: var(--paper); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
+  .masthead__home { position: relative; display: block; }
+  .masthead__title, .masthead__now { transition: opacity 0.2s ease-out, transform 0.2s var(--sheet-ease); }
+  .masthead__now {
+    display: block; position: absolute; left: 0; top: 50%;
+    font-family: var(--display); font-stretch: var(--display-stretch); font-weight: var(--display-weight);
+    font-size: var(--fs-h3); letter-spacing: var(--ls-tight); line-height: 1; white-space: nowrap;
+    opacity: 0; transform: translateY(calc(-50% + 10px)); pointer-events: none;
+  }
+  [data-condensed] .masthead__title { opacity: 0; transform: translateY(-10px); }
+  [data-condensed] .masthead__now { opacity: 1; transform: translateY(-50%); }
+  .chartkey { top: var(--top-h, 0px); }
+  .chartkey.is-stuck { padding-top: 6px; }
+  html:has(.chartkey) { scroll-padding-top: calc(var(--top-h, 0px) + 84px); }
+  html:not(:has(.chartkey)) { scroll-padding-top: calc(var(--top-h, 0px) + 12px); }
+}
+@keyframes menu-pop { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .card, .masthead__title, .masthead__now { transition: none; }
+  .menu--press { animation: none; }
+}
