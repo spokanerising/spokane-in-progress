@@ -308,6 +308,11 @@
   "since": "2026-03-15",
   "stage": "Complete"
  },
+ "city-b2516447bldr": {
+  "exact": false,
+  "since": "2025-10-01",
+  "stage": "Complete"
+ },
  "city-b2516743bldr": {
   "since": "2025-10-08",
   "stage": "Approved"
@@ -515,6 +520,11 @@
   "since": "2026-04-20",
   "stage": "Under Construction"
  },
+ "city-b2605737bldr": {
+  "exact": false,
+  "since": "2026-04-21",
+  "stage": "Under Construction"
+ },
  "city-b2606433bldr": {
   "exact": true,
   "since": "2026-11-28",
@@ -711,39 +721,334 @@
   "since": "2026-05-31",
   "stage": "Pre-Application"
  },
- "plat-adams-townhomes": {
+ "plat-14th-ave-ferris-ct": {
   "exact": false,
-  "since": "2024-04-08",
-  "stage": "Pre-Application"
+  "since": "2026-03-31",
+  "stage": "Applied"
+ },
+ "plat-15th-ave-helena-st": {
+  "exact": false,
+  "since": "2025-12-10",
+  "stage": "Complete"
+ },
+ "plat-15th-avenue": {
+  "exact": false,
+  "since": "2023-05-11",
+  "stage": "Approved"
+ },
+ "plat-21st-avenue": {
+  "exact": false,
+  "since": "2025-10-27",
+  "stage": "Under Construction"
+ },
+ "plat-37th-avenue-townhomes": {
+  "exact": false,
+  "since": "2024-01-29",
+  "stage": "Approved"
+ },
+ "plat-4th-avenue-townhomes": {
+  "exact": false,
+  "since": "2023-12-21",
+  "stage": "Approved"
+ },
+ "plat-8th-ave-duplexes": {
+  "exact": false,
+  "since": "2025-03-10",
+  "stage": "Applied"
+ },
+ "plat-9th-avenue-townhomes": {
+  "exact": false,
+  "since": "2024-01-29",
+  "stage": "Approved"
+ },
+ "plat-adams-townhomes": {
+  "exact": true,
+  "since": "2026-12-02",
+  "stage": "Applied"
+ },
+ "plat-agere-homes": {
+  "exact": false,
+  "since": "2026-04-27",
+  "stage": "Applied"
+ },
+ "plat-ah-land": {
+  "exact": false,
+  "since": "2025-05-12",
+  "stage": "Applied"
+ },
+ "plat-ah-land-sp": {
+  "exact": false,
+  "since": "2024-11-06",
+  "stage": "Applied"
+ },
+ "plat-atlantic-cottages-unit-lot-subdivision": {
+  "exact": false,
+  "since": "2026-04-13",
+  "stage": "Applied"
  },
  "plat-avey-townhomes": {
   "exact": false,
   "since": "2025-09-23",
   "stage": "Pre-Application"
  },
- "plat-crown-ave-townhomes": {
+ "plat-baldwin-and-regal": {
   "exact": false,
-  "since": "2024-04-22",
-  "stage": "Pre-Application"
+  "since": "2025-02-26",
+  "stage": "Under Construction"
  },
- "plat-east-5th-ave-townhomes": {
+ "plat-bond": {
+  "exact": false,
+  "since": "2024-02-09",
+  "stage": "Approved"
+ },
+ "plat-chebotarev": {
   "exact": false,
   "since": "2024-02-22",
-  "stage": "Pre-Application"
+  "stage": "Under Construction"
+ },
+ "plat-chernioglo-2nd-addition": {
+  "exact": false,
+  "since": "2024-09-30",
+  "stage": "Applied"
+ },
+ "plat-clark-53rd": {
+  "exact": false,
+  "since": "2024-01-02",
+  "stage": "Applied"
+ },
+ "plat-cliff-drive": {
+  "exact": false,
+  "since": "2025-09-10",
+  "stage": "Applied"
+ },
+ "plat-cornerstone": {
+  "exact": false,
+  "since": "2024-04-22",
+  "stage": "Applied"
+ },
+ "plat-costello": {
+  "exact": false,
+  "since": "2026-04-07",
+  "stage": "Under Construction"
+ },
+ "plat-courtland-avenue": {
+  "exact": false,
+  "since": "2023-05-01",
+  "stage": "Approved"
+ },
+ "plat-crown-ave-townhomes": {
+  "exact": true,
+  "since": "2026-12-02",
+  "stage": "Applied"
+ },
+ "plat-double-eagle": {
+  "exact": false,
+  "since": "2023-06-09",
+  "stage": "Approved"
+ },
+ "plat-durkoop-pocket-residential": {
+  "exact": false,
+  "since": "2024-06-16",
+  "stage": "Under Construction"
+ },
+ "plat-dziubenko": {
+  "exact": false,
+  "since": "2024-07-22",
+  "stage": "Applied"
+ },
+ "plat-east-5th-ave-townhomes": {
+  "exact": true,
+  "since": "2026-12-02",
+  "stage": "Applied"
+ },
+ "plat-emanuel-unit-lot": {
+  "exact": false,
+  "since": "2024-07-22",
+  "stage": "Under Construction"
+ },
+ "plat-everett-ave": {
+  "exact": false,
+  "since": "2025-11-25",
+  "stage": "Applied"
+ },
+ "plat-garland-avenue": {
+  "exact": false,
+  "since": "2024-07-22",
+  "stage": "Applied"
+ },
+ "plat-greeley-27th-avenue": {
+  "exact": false,
+  "since": "2025-12-15",
+  "stage": "Under Construction"
+ },
+ "plat-hartson-unit-lot-subdivision": {
+  "exact": false,
+  "since": "2025-11-25",
+  "stage": "Applied"
+ },
+ "plat-jones": {
+  "exact": false,
+  "since": "2025-07-02",
+  "stage": "Applied"
+ },
+ "plat-kahrimanovic": {
+  "exact": false,
+  "since": "2026-01-20",
+  "stage": "Under Construction"
  },
  "plat-lacey-townhomes": {
   "exact": false,
   "since": "2025-03-10",
   "stage": "Pre-Application"
  },
- "plat-sun-on-summit-townhomes": {
+ "plat-lacrosse-townhomes": {
   "exact": false,
-  "since": "2025-02-07",
-  "stage": "Pre-Application"
+  "since": "2023-12-21",
+  "stage": "Approved"
+ },
+ "plat-liberty-ave-duplexes": {
+  "exact": false,
+  "since": "2025-04-08",
+  "stage": "Approved"
+ },
+ "plat-lincoln-sinto": {
+  "exact": false,
+  "since": "2025-11-13",
+  "stage": "Approved"
+ },
+ "plat-lincoln-street-subdivision": {
+  "exact": false,
+  "since": "2026-01-20",
+  "stage": "Applied"
+ },
+ "plat-lincoln-townhomes": {
+  "exact": false,
+  "since": "2025-03-10",
+  "stage": "Applied"
+ },
+ "plat-lincoln-way": {
+  "exact": false,
+  "since": "2026-06-23",
+  "stage": "Under Construction"
+ },
+ "plat-locarno": {
+  "exact": false,
+  "since": "2024-11-06",
+  "stage": "Applied"
+ },
+ "plat-luxury-townhomes": {
+  "exact": false,
+  "since": "2023-04-04",
+  "stage": "Approved"
+ },
+ "plat-lyons-ave": {
+  "exact": false,
+  "since": "2024-04-22",
+  "stage": "Applied"
+ },
+ "plat-minnehaha-park-homes": {
+  "exact": false,
+  "since": "2025-10-08",
+  "stage": "Applied"
+ },
+ "plat-oakbridge-subdivision": {
+  "exact": false,
+  "since": "2024-05-06",
+  "stage": "Applied"
+ },
+ "plat-palazzo-addition": {
+  "exact": false,
+  "since": "2026-01-06",
+  "stage": "Applied"
+ },
+ "plat-primrose-lane": {
+  "exact": false,
+  "since": "2023-11-21",
+  "stage": "Approved"
+ },
+ "plat-radezky": {
+  "exact": false,
+  "since": "2024-02-14",
+  "stage": "Applied"
+ },
+ "plat-rowan-and-cochran-unit-lot": {
+  "exact": false,
+  "since": "2026-05-13",
+  "stage": "Under Construction"
+ },
+ "plat-rowan-cochran": {
+  "exact": false,
+  "since": "2025-10-08",
+  "stage": "Under Construction"
+ },
+ "plat-schroeder": {
+  "exact": false,
+  "since": "2026-01-20",
+  "stage": "Applied"
+ },
+ "plat-sherfey-30th-avenue": {
+  "exact": false,
+  "since": "2024-07-30",
+  "stage": "Under Construction"
+ },
+ "plat-shirshin": {
+  "exact": false,
+  "since": "2025-03-20",
+  "stage": "Under Construction"
+ },
+ "plat-siaz": {
+  "exact": false,
+  "since": "2023-02-01",
+  "stage": "Approved"
+ },
+ "plat-south-hill-townhomes-on-34th-ave": {
+  "exact": false,
+  "since": "2024-05-23",
+  "stage": "Approved"
+ },
+ "plat-south-riverton": {
+  "exact": false,
+  "since": "2025-10-27",
+  "stage": "Applied"
+ },
+ "plat-spofford-duplexes": {
+  "exact": false,
+  "since": "2026-02-24",
+  "stage": "Approved"
+ },
+ "plat-strong-raod-resid-dev": {
+  "exact": false,
+  "since": "2025-07-28",
+  "stage": "Applied"
+ },
+ "plat-strong-rd": {
+  "exact": false,
+  "since": "2025-03-10",
+  "stage": "Applied"
+ },
+ "plat-sun-on-summit-townhomes": {
+  "exact": true,
+  "since": "2026-12-02",
+  "stage": "Approved"
  },
  "plat-thor-townhomes": {
+  "exact": true,
+  "since": "2026-12-02",
+  "stage": "Applied"
+ },
+ "plat-west-queen-avenue": {
   "exact": false,
-  "since": "2024-03-07",
-  "stage": "Pre-Application"
+  "since": "2026-09-29",
+  "stage": "Under Construction"
+ },
+ "plat-wolf": {
+  "exact": false,
+  "since": "2025-10-21",
+  "stage": "Applied"
+ },
+ "plat-york-duplexes": {
+  "exact": false,
+  "since": "2025-05-12",
+  "stage": "Applied"
  }
 }

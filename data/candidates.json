@@ -546,13 +546,8 @@
     "label": "Pin from the address"
    }
   ],
-  "partOf": {
-   "id": "mfte-1728-e-hartson-ave",
-   "name": "1728 E Hartson Ave Multifamily"
-  },
   "confidence": "likely",
   "unsure": [
-   "may be part of 1728 E Hartson Ave Multifamily",
    "grouped by street or plat",
    "no parcel"
   ]
@@ -667,60 +662,6 @@
   "unsure": [
    "grouped by street or plat"
   ]
- },
- {
-  "key": "B2516328BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01) · monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2516328BLDR",
-   "B2605737BLDR",
-   "B2605738BLDR"
-  ],
-  "name": "5203 N Lincoln St",
-  "address": "5203 N Lincoln St",
-  "units": 2,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Approved",
-  "description": "New null Bedroom New ADU - detached with garage, covered deck, covered entry area, and air conditioning. NEEDS OWNER-BUILDER AFFIDAVIT OWNER-BUILDER: CANNOT SELL WITHIN 1 YEAR OF CO ISSUANCE ALL TRADE WORK MUST BE PERMITTED SEPARATELY",
-  "parcelId": "36313.0826",
-  "reportUrl": "",
-  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BRN&capID2=00000&capID3=00417&agencyCode=SPOKANE&IsToShowInspection=",
-  "neighborhood": "North Hill Neighborhood",
-  "projectType": "House + ADU",
-  "onCityMap": true,
-  "lat": 47.705359,
-  "lng": -117.424911,
-  "members": [
-   {
-    "permit": "B2516328BLDR",
-    "address": "5203 N Lincoln St",
-    "units": 1
-   },
-   {
-    "permit": "B2605737BLDR",
-    "address": "5203 N Lincoln St",
-    "units": 2
-   },
-   {
-    "permit": "B2605738BLDR",
-    "address": "5203 N Lincoln St",
-    "units": 1
-   }
-  ],
-  "found": [
-   {
-    "label": "On the city's permit map"
-   },
-   {
-    "label": "Pin from the address"
-   },
-   {
-    "label": "Parcel 36313.0826"
-   }
-  ],
-  "confidence": "sure",
-  "unsure": []
  },
  {
   "key": "B2606367BLDR",
@@ -907,51 +848,6 @@
    },
    {
     "label": "Parcel 35274.1318"
-   }
-  ],
-  "confidence": "sure",
-  "unsure": []
- },
- {
-  "key": "B2514795BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01) · weekly permit report · monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2514795BLDR",
-   "B2514796BLDR"
-  ],
-  "name": "1111 E 27th Ave",
-  "address": "1111 E 27th Ave",
-  "units": 3,
-  "estCost": 381204,
-  "date": "2026-03-01",
-  "status": "Approved",
-  "description": "New SFR - One family house detached with internal ADU, bonus room, covered entry area, and air conditioning.",
-  "parcelId": "35294.2117",
-  "reportUrl": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-01-18.pdf",
-  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=00980&agencyCode=SPOKANE&IsToShowInspection=",
-  "neighborhood": "Rockwood Neighborhood",
-  "projectType": "House + ADU",
-  "onCityMap": true,
-  "lat": 47.630245,
-  "lng": -117.393513,
-  "members": [
-   {
-    "permit": "B2514795BLDR",
-    "address": "1111 E 27th Ave",
-    "units": 1
-   },
-   {
-    "permit": "B2514796BLDR",
-    "address": "1117 E 27th",
-    "units": 2
-   }
-  ],
-  "found": [
-   {
-    "label": "On the city's permit map"
-   },
-   {
-    "label": "Parcel 35294.2117"
    }
   ],
   "confidence": "sure",
@@ -2395,38 +2291,6 @@
   "unsure": [
    "no parcel"
   ]
- },
- {
-  "key": "B2516447BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2516447BLDR"
-  ],
-  "name": "104 W 19th Ave",
-  "address": "104 W 19th Ave",
-  "units": 2,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Complete",
-  "description": "New SFR - One family house detached-DAVID LARGENT HOMES INC",
-  "parcelId": "35301.1711",
-  "reportUrl": "",
-  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=01092&agencyCode=SPOKANE&IsToShowInspection=",
-  "neighborhood": "Manito/Cannon Hill Neighborhood",
-  "projectType": "House + ADU",
-  "onCityMap": true,
-  "lat": 47.638351,
-  "lng": -117.413125,
-  "found": [
-   {
-    "label": "On the city's permit map"
-   },
-   {
-    "label": "Parcel 35301.1711"
-   }
-  ],
-  "confidence": "sure",
-  "unsure": []
  },
  {
   "key": "B2506415BLDR",
