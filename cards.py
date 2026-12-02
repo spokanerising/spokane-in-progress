@@ -268,7 +268,7 @@ def run(root=ROOT, redraw_all=False, site_card=True, origin=None):
     print(f"Cards: {len(todo)} drawn, {removed} old removed, {len(projects) - len(todo)} unchanged.")
 
     import pages
-    warnings = pages.write_all(projects, root, origin or pages.ORIGIN)
+    warnings = pages.write_all(projects, root, origin or pages.ORIGIN, data.get("totals"))
 
     if site_card:
         mark = os.path.join(root, "data", "site-card.json")

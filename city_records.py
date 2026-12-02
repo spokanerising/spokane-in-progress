@@ -348,6 +348,15 @@ def fetch(sheet_permits, sheet_parcels, weekly_permits, monthly_ids=()):
             + ")"
         )
         found += query(f"PermitTypeAlias='Pre-Development Conference' AND OpenDate > DATE '{since}'")
+        # New houses and ADUs (issue 123): the Houses and ADUs layers, short
+        # plats and House + ADU projects (houses.py). The layer starts in 2023.
+        found += query(
+            "PermitTypeAlias='Residential Building Permit' AND OpenDate > DATE '2022-01-01' AND ("
+            + " OR ".join(f"UPPER(DetailShortNotes) LIKE '%{w}%'" for w in
+                          ["SFR", "ONE FAMILY", "SINGLE FAMILY", "ADU", "ACCESSORY DWELL",
+                           "NEW HOUSE", "NEW HOME", "NEW RESIDENCE"])
+            + ")"
+        )
         # Permits the monthly report names, however old: full IDs (PDEVs)
         # directly, 8-character stems by prefix.
         stems = sorted({m for m in monthly_ids if len(m) == 8})
