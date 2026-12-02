@@ -1769,7 +1769,11 @@ def write_candidates(projects, weekly, monthly, curated_permits, hidden, skipped
     taken = {n.upper() for p in projects for n in p.get("permitNumbers") or []}
     taken |= {n.upper() for h in hidden for n in h.get("permits") or []}
     taken |= {n.upper() for n in curated_permits}
-    covered = lambda permit: permit.upper() in taken or any(t.startswith(permit.upper()) for t in taken)
+    # A permit is covered when a project on the map has it, or (from the
+    # portal's Related Records, phase 5) has a permit related to it.
+    related = {k: [r.upper() for r in v.get("related") or []] for k, v in candidates.load_portal().items()}
+    has = lambda permit: permit.upper() in taken or any(t.startswith(permit.upper()) for t in taken)
+    covered = lambda permit: has(permit) or any(has(r) for r in related.get(permit.upper(), []))
     rows = []
     for permit, row in weekly.items():
         units = to_int(row.get("units")) or 0

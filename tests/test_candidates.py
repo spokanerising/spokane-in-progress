@@ -201,6 +201,42 @@ labels = [f["label"] for f in items[0]["found"]]
 check(labels == ["Pin from the address", "Parcel 35333.1234", "MFTE contract (2025-02, 38 homes)"], labels)
 check(rep["pins"]["address lookup"] == 1 and rep["lookups"] == {"asked": 2, "errors": 0}, rep)
 
+# ---- phase 5: what the city's portal said ------------------------------------------
+import city_records
+cr_stage = city_records.stage_of("Plan Review")
+portal = {"B23M0010PDEV": {"checked": "2026-12-02", "url": "https://aca.example/?capID3=00010", "address": "601 E 6TH AVE",
+                           "parcel": "35211.0101", "jobValue": 2500000, "units": 40, "status": "Plan Review",
+                           "description": "Pre-development meeting for a 40 unit apartment building"},
+          "B23M0040PDEV": {"checked": "2026-12-02", "missing": True},
+          "B23M0139PDEV": {"checked": "2026-12-02", "url": "https://aca.example/?capID3=00139", "address": "1 N Riverpoint Blvd",
+                           "status": "CO Final"}}
+items, rep = c.finish([row("B23M0010PDEV", None, name="6th & Bishop Apartments", _titled=True),
+                       row("B23M0040PDEV", None, name="Kodiak Vanetta Apartments", _titled=True),
+                       row("B23M0139PDEV", 120, name="RiverPoint Multi-Family", _titled=True)],
+                      {}, [], set(), [], plats=[], today=TODAY, refs={}, portal=portal)
+names = by_name(items)
+six = names["6th & Bishop Apartments"]
+check(six["address"] == "601 E 6th Ave" and six["parcelId"] == "35211.0101" and six["estCost"] == 2500000
+      and six["units"] == 40 and six["url"].endswith("00010"), f"filled from the portal {six}")
+check(six["status"] == cr_stage and "Read on the city's permit portal (2026-12-02)" in [f["label"] for f in six["found"]],
+      "the portal's stage; the portal shows as a source")
+check(names["Kodiak Vanetta Apartments"]["address"] == "" and "Read on the city's permit portal (2026-12-02)" in
+      [f["label"] for f in names["Kodiak Vanetta Apartments"]["found"]], "not on the portal: noted, nothing filled")
+check("RiverPoint Multi-Family" not in names and rep["dropped"].get("permits finished before 2026 (filed before Oct. 2025, now final)") == 1,
+      "final on the portal and nothing since 2026: left out")
+portal["B23M0010PDEV"]["status"] = "Closed - Withdrawn"
+items, rep = c.finish([row("B23M0010PDEV", None, name="6th & Bishop Apartments", _titled=True)], {}, [], set(), [],
+                      plats=[], today=TODAY, refs={}, portal=portal)
+check(items == [] and rep["dropped"]["permits withdrawn, expired or cancelled"] == 1, "dead on the portal: left out")
+
+sys.path.insert(0, os.path.join(REPO, "tools"))
+import portal_todo
+queue = portal_todo.todo([{"key": "A", "permits": ["B23M0139PDEV"], "address": "x", "lat": 1, "units": 2, "url": ""},
+                          {"key": "B", "permits": ["B24M0001PDEV", "B2400001BLDC"], "address": "", "units": None},
+                          {"key": "C", "permits": ["B2400002BLDR"], "address": "y", "lat": 1, "units": 2, "url": "u"},
+                          {"key": "D", "kind": "fix", "permits": []}], portal, TODAY)
+check([(i["key"], p) for i, p in queue] == [("B", "B2400001BLDC")], f"portal to-do: fresh notes and complete items skipped {queue}")
+
 # ---- phase 3: how sure ------------------------------------------------------------
 sure = {"lat": 47.6, "units": 8, "parcelId": "1.1", "status": "Approved", "_anchored": True, "_kinds": {"multi"}, "name": "Lee St Apartments"}
 check(c.confidence(sure) == ("sure", []), "placed, counted, a parcel, a stage: sure")
