@@ -523,7 +523,7 @@
  "gazette": {
   "indexUrl": "https://my.spokanecity.org/gazettes/",
   "latest": "2026-11-25",
-  "count": 1,
+  "count": 3,
   "expected": "2026-11-25",
   "overdue": false,
   "missing": [
@@ -546,16 +546,6 @@
     "date": "2026-10-28",
     "label": "Oct. 28, 2026",
     "url": "https://static.spokanecity.org/documents/officialgazettes/2026/10/official-gazette-2026-10-28.pdf"
-   },
-   {
-    "date": "2026-11-04",
-    "label": "Nov. 4, 2026",
-    "url": "https://static.spokanecity.org/documents/officialgazettes/2026/11/official-gazette-2026-11-04.pdf"
-   },
-   {
-    "date": "2026-11-11",
-    "label": "Nov. 11, 2026",
-    "url": "https://static.spokanecity.org/documents/officialgazettes/2026/11/official-gazette-2026-11-11.pdf"
    },
    {
     "date": "2026-11-18",
