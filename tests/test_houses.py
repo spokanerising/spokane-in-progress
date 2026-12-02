@@ -222,7 +222,7 @@ with sync_playwright() as pw:
     check("hidden by Building type and Project size" in pg.locator("#mapkey").inner_text(), "two filters named")
     pg.goto(f"{SITE}/?stage=pre-application&lines=houses"); pg.wait_for_function(ready)
     pg.wait_for_function(f"({count})('houses') === 0")
-    check("No single-family homes or ADUs at the stages, places and distance picked. in pg.locator("#mapkey").inner_text(),
+    check("No single-family homes or ADUs at the stages, places and distance picked." in pg.locator("#mapkey").inner_text(),
           "and says when the stage or place filters leave none")
 
     # Search never finds a house, and hides the dots while it's on.
