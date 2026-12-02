@@ -2435,7 +2435,7 @@ const STAGE_PHRASE = {
 };
 
 // Press and hold a project in the list (touch screens) for a quick menu:
-// open it on the map, share it, or copy its link (#116), like a long-press in
+// open it on the map, share it, or copy its link (issue 116), like a long-press in
 // a phone's own lists. A scroll or a lift before half a second is an ordinary
 // tap or scroll, and the lift after the menu opens doesn't also open the project.
 function wireCardMenu() {
@@ -2585,7 +2585,7 @@ addEventListener("keydown", (e) => { if (e.key === "Tab" || e.key === "Enter" ||
 addEventListener("pointerdown", () => { lastInputWasKey = false; }, true);
 const PHONE = "(max-width: 860px), (max-width: 960px) and (max-height: 520px)";
 
-// A light tap you can feel, on phones that allow it (#116). Android has
+// A light tap you can feel, on phones that allow it (issue 116). Android has
 // navigator.vibrate. iPhones ignore that, but since iOS 18 Safari gives a tap
 // when a switch control is toggled, so a hidden one is toggled for us. It
 // follows the phone's own haptics setting; if Apple ever drops it, nothing

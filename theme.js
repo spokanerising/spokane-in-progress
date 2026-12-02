@@ -142,7 +142,7 @@
   window.Theme = { choice, current, set, light };
 })();
 
-// Phones, on Stats, About and the Glossary (#116): the top bar stays on screen,
+// Phones, on Stats, About and the Glossary (issue 116): the top bar stays on screen,
 // and once the page's headline has scrolled up under it, the bar's title
 // changes from "Spokane in Progress" to the page's name, the way an iPhone
 // app's large title collapses into its top bar. --top-h (the bar's height)

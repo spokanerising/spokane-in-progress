@@ -1806,7 +1806,7 @@ async function start() {
 function pinChartKey() {
   const key = document.querySelector(".chartkey"), pin = document.querySelector(".chartkey-pin");
   if (!key || !pin || !("IntersectionObserver" in window)) return;
-  // On phones the top bar stays on screen too (#116) and the key sticks under it.
+  // On phones the top bar stays on screen too (issue 116) and the key sticks under it.
   const top = () => (getComputedStyle(key).position === "sticky" ? parseFloat(getComputedStyle(key).top) || 0 : 0);
   let io = null;
   const watch = () => {
