@@ -390,15 +390,18 @@ LOCATORS = [
 ]
 
 
-def geocode(address):
+def geocode(address, strict=False):
     """(lat, lng, matched address) from the city's own address locators, or
     None. Only an exact house number and direction with a strong score is
-    accepted: a near miss can land on the wrong side of town."""
+    accepted: a near miss can land on the wrong side of town. With strict,
+    raises when no locator answered at all, so "the city is down" isn't
+    mistaken for "no such address"."""
     match = re.match(r"^\s*(\d+)(?:-\d+)?\s+([NSEW])\b", address or "", re.I)
     if not match:
         return None
     number, direction = match.group(1), match.group(2).upper()
     clean = re.sub(r"^(\d+)-\d+", r"\1", address.strip())
+    answered = False
     for url in LOCATORS:
         query_ = urllib.parse.urlencode({"SingleLine": clean, "outSR": "4326", "maxLocations": "3", "f": "json"})
         try:
@@ -408,10 +411,13 @@ def geocode(address):
                 payload = json.loads(response.read().decode("utf-8"))
         except Exception:
             continue
+        answered = True
         for c in payload.get("candidates") or []:
             got = re.match(r"^\s*(\d+)\s+([NSEW])\b", c.get("address", ""), re.I)
             if c.get("score", 0) >= 97 and got and got.group(1) == number and got.group(2).upper() == direction:
                 return c["location"]["y"], c["location"]["x"], c["address"]
+    if strict and not answered:
+        raise RuntimeError("the city's address locators didn't answer")
     return None
 
 

@@ -57,7 +57,8 @@ CANDS = [
      "status": "Approved", "description": "", "parcelId": "36321.0101", "reportUrl": "", "projectType": "Townhomes",
      "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?capID3=00123", "lat": 47.7123456, "lng": -117.3654321,
      "members": [{"permit": "B2503736BLDC", "address": "2715 E Dalke Ln", "units": 3}, {"permit": "B2503879BLDR", "address": "2778 E Dalke Ln", "units": 1}],
-     "partOf": {"id": "some-project", "name": "Dalke Commons"}},
+     "partOf": {"id": "some-project", "name": "Dalke Commons"}, "stories": 3,
+     "found": [{"label": "Pin from the address"}, {"label": "MFTE contract (2025-02, 4 homes)", "url": "https://example.gov/agenda.pdf"}]},
 ]
 json.dump(CANDS, open(os.path.join(site, "data", "candidates.json"), "w"))
 json.dump({"dropped": {"detached single-family houses (issue 123)": 54, "report total lines": 1}},
@@ -422,7 +423,7 @@ with sync_playwright() as pw:
     add.click()
     pg.select_option("#ed-fromPermit", "B2503736BLDC")
     check(val("permits") == "B2503736BLDC; B2503879BLDR" and val("projectType") == "Townhomes"
-          and val("permitUrl").endswith("capID3=00123") and val("sourceUrls") == "", "grouped permits, type and portal link")
+          and val("permitUrl").endswith("capID3=00123") and val("sourceUrls") == "" and val("stories") == "3", "grouped permits, type, stories and portal link")
     check("47.71235, -117.36543" in pg.inner_text("[data-pin-status]"), "pin from the city's map")
     pg.select_option("#ed-fromPermit", "B25M0067PDEV")
     check(pg.inner_text("[data-pin-status]").startswith("No pin yet") and val("permitUrl") == "", "switching permits clears the pin and link")
@@ -520,6 +521,8 @@ with sync_playwright() as pw:
           f"gazette upload {reports[-1]['url']}")
     check(pg.locator("#cands li").count() == 3 and "Khinda" in pg.inner_text("#cands"), "permit list on /admin/")
     kodiak = pg.inner_text("#cands li:nth-child(3)")
+    check("Found: Pin from the address · MFTE contract (2025-02, 4 homes)" in kodiak
+          and pg.locator("#cands li:nth-child(3) a[href='https://example.gov/agenda.pdf']").count() == 1, "what was found, with links")
     check("2 permits grouped" in kodiak and "4 homes · Townhomes · Approved" in kodiak and "Looks like part of Dalke Commons" in kodiak, kodiak)
     check(pg.locator("#cands li:nth-child(3) a[href='/p/some-project/']").count() == 1
           and pg.locator("#cands li:nth-child(3) a", has_text="The city's permit page").count() == 1, "links to the project and the city's page")

@@ -14,11 +14,16 @@ hands the rows here. This module:
      ("... for Kodiak Lacey Townhouses"), a shared parcel or address, a plat,
      or small attached buildings filed together on the same street;
   4. flags items that look like part of a project already on the map;
-  5. counts it all in data/candidate-report.json (phase 0).
+  5. phase 2: finds pins and parcels it doesn't have yet (the city's address
+     locators, the county parcel map), reads homes and stories from the
+     description, and notes what else the site knows about the address (MFTE
+     contract, affordable-housing award, plat);
+  6. counts it all in data/candidate-report.json (phase 0).
 
 Standard library only.
 """
 
+import csv
 import json
 import os
 import re
@@ -27,6 +32,10 @@ from datetime import date, timedelta
 import city_records as cr
 
 REPORT_PATH = os.path.join("data", "candidate-report.json")
+CACHE_PATH = os.path.join("data", "candidate-cache.json")
+RECHECK_DAYS = 30              # "not found" is asked again after this
+MAX_NEW = 200                  # new outside questions per build; the rest wait for tomorrow
+STORIES = re.compile(r"\b(\d{1,2})[- ]?stor(?:y|ies)\b", re.I)
 PLATS_PATH = os.path.join("data", "plats.json")
 COMPLETE_SINCE = "2026-01-01"
 # "Finished in 2026" is read from when its permits were filed (the public
@@ -318,6 +327,9 @@ def merge(members):
                         "Townhomes" if "attached" in kinds else ""),
         "onCityMap": any(m.get("onCityMap") for m in members),
     }
+    stories = [m["stories"] for m in members if m.get("stories")]
+    if stories:
+        item["stories"] = max(stories)
     for m in members:
         if m.get("lat"):
             item["lat"], item["lng"] = m["lat"], m["lng"]
@@ -367,13 +379,146 @@ def _match(p, file):
     return {"id": p["id"], "name": p.get("name") or p["id"]}
 
 
-def finish(rows, records, projects, skipped, review_items=(), plats=None, today=None):
+# ---------------------------------------------------------------------------
+# Phase 2: pins and parcels from outside services, asked once each
+# ---------------------------------------------------------------------------
+
+class Lookup:
+    """Finds pins and parcels for list items. Every answer is kept in
+    data/candidate-cache.json, so each address, pin and parcel is asked about
+    once; "not found" is asked again after RECHECK_DAYS. A service that's down
+    (it raises) is never recorded as "not found".
+
+    geocode(address) -> (lat, lng, matched) or None
+    parcel_at(lat, lng) -> parcel number or None
+    parcel_pin(parcel) -> (lat, lng, address) or None"""
+
+    def __init__(self, geocode=None, parcel_at=None, parcel_pin=None, path=CACHE_PATH, today=None, max_new=MAX_NEW):
+        self.fns = {"address": geocode, "at": parcel_at, "parcel": parcel_pin}
+        self.path, self.max_new = path, max_new
+        self.today = (today or date.today()).isoformat()
+        self.cutoff = ((today or date.today()) - timedelta(days=RECHECK_DAYS)).isoformat()
+        try:
+            with open(path, encoding="utf-8") as handle:
+                self.cache = json.load(handle)
+        except (OSError, ValueError):
+            self.cache = {}
+        for table in self.fns:
+            self.cache.setdefault(table, {})
+        self.asked = self.errors = 0
+        self.changed = False
+
+    def ask(self, table, key, *args):
+        entry = self.cache[table].get(key)
+        if entry and (entry.get("value") is not None or entry.get("checked", "") >= self.cutoff):
+            return entry.get("value")
+        fn = self.fns.get(table)
+        if fn is None or self.asked >= self.max_new:
+            return None
+        self.asked += 1
+        try:
+            value = fn(*args)
+        except Exception:
+            self.errors += 1
+            return None
+        self.cache[table][key] = {"value": list(value) if isinstance(value, tuple) else value, "checked": self.today}
+        self.changed = True
+        return self.cache[table][key]["value"]
+
+    def locate(self, row):
+        """Fill a row's pin and parcel. Notes where the pin came from."""
+        if not row.get("lat") and address_key(row.get("address")):
+            hit = self.ask("address", " ".join(row["address"].upper().split()), row["address"])
+            if hit:
+                row["lat"], row["lng"] = round(hit[0], 6), round(hit[1], 6)
+                row["pinFrom"] = "address"
+        if not row.get("lat") and row.get("parcelId"):
+            hit = self.ask("parcel", row["parcelId"], row["parcelId"])
+            if hit:
+                row["lat"], row["lng"] = round(hit[0], 6), round(hit[1], 6)
+                row["pinFrom"] = "parcel"
+                row["address"] = row.get("address") or cr.clean_address(hit[2] or "")
+        if row.get("lat") and not row.get("parcelId"):
+            pin = self.ask("at", f"{row['lat']:.6f},{row['lng']:.6f}", row["lat"], row["lng"])
+            if pin:
+                row["parcelId"] = pin
+                row["parcelFrom"] = "pin"
+        return row
+
+    def save(self):
+        if self.changed:
+            with open(self.path, "w", encoding="utf-8") as handle:
+                json.dump(self.cache, handle, indent=1, sort_keys=True)
+
+
+def read_text(row):
+    """Homes and stories from the description, when the reports didn't say."""
+    text = f"{row.get('description') or ''} {row.get('_notes') or ''}"
+    if row.get("units") is None and text.strip():
+        units = cr.units_from_notes({"notes": text, "type": ""})
+        if units:
+            row["units"], row["unitsFrom"] = units, "description"
+    stories = STORIES.search(text)
+    if stories and 0 < int(stories.group(1)) < 40:
+        row["stories"] = int(stories.group(1))
+    return row
+
+
+def load_refs(folder="data"):
+    """What else the site knows, by address: MFTE contracts and affordable-
+    housing awards (incentives.py's hand-kept and agenda-read CSVs)."""
+    refs = {}
+    def read(name):
+        try:
+            with open(os.path.join(folder, name), encoding="utf-8", newline="") as handle:
+                return list(csv.DictReader(handle))
+        except OSError:
+            return []
+    for name in ("mfte-contracts.csv", "mfte-from-agendas.csv"):
+        for r in read(name):
+            if address_key(r.get("address")):
+                units = f", {r['units']} homes" if r.get("units") else ""
+                refs.setdefault(address_key(r["address"]), []).append(
+                    {"label": f"MFTE contract ({r.get('date', '')[:7]}{units})", "url": r.get("source_url") or ""})
+    for r in read("affordable-awards.csv"):
+        if address_key(r.get("address")):
+            refs.setdefault(address_key(r["address"]), []).append(
+                {"label": f"Affordable-housing award: {r.get('project') or r.get('funder')} ({r.get('date', '')[:4]})",
+                 "url": r.get("source_url") or ""})
+    return refs
+
+
+def evidence(item, members, refs):
+    """What backs an item up, for the chips on /admin/."""
+    found = []
+    if item.get("onCityMap"):
+        found.append({"label": "On the city's permit map"})
+    pin_from = next((m.get("pinFrom") for m in members if m.get("pinFrom")), "")
+    if item.get("lat") and pin_from:
+        found.append({"label": "Pin from the address" if pin_from == "address" else "Pin from the parcel"})
+    if item.get("parcelId"):
+        found.append({"label": f"Parcel {item['parcelId']}"})
+    if item.get("plat"):
+        found.append({"label": f"Plat: {item['plat']}"})
+    seen = set()
+    for m in members:
+        for ref in refs.get(address_key(m.get("address")), []):
+            if ref["label"] not in seen:
+                seen.add(ref["label"])
+                found.append(ref)
+    if any(m.get("unitsFrom") == "description" for m in members):
+        found.append({"label": "Homes read from the description"})
+    return found
+
+
+def finish(rows, records, projects, skipped, review_items=(), plats=None, today=None, lookup=None, refs=None):
     """Report rows -> the list, plus a count of what happened to each row.
     rows: dicts with key, permits, name, address, units, estCost, date, asOf,
     status, description, parcelId, reportUrl, url, source; "_titled" when the
     name is the report's own project title."""
     today = today or date.today()
     plats = load_plats() if plats is None else plats
+    refs = load_refs() if refs is None else refs
     by_stem = {}
     for rid, r in sorted(records.items()):
         if len(rid) > 8 and r.get("kind") == "building":
@@ -399,6 +544,9 @@ def finish(rows, records, projects, skipped, review_items=(), plats=None, today=
             report["dropped"][why] = report["dropped"].get(why, 0) + 1
             report["droppedPermits"].setdefault(why, []).append(row["key"])
             continue
+        read_text(row)
+        if lookup:
+            lookup.locate(row)
         kept.append(row)
 
     items = []
@@ -414,7 +562,9 @@ def finish(rows, records, projects, skipped, review_items=(), plats=None, today=
         if len(members) > 1:
             report["groups"] += 1
             report["groupedRows"] += len(members)
-        items.append(merge(members))
+        item = merge(members)
+        item["found"] = evidence(item, members, refs)
+        items.append(item)
     if houses:
         report["dropped"]["detached single-family houses (issue 123)"] = houses
 
@@ -441,6 +591,11 @@ def finish(rows, records, projects, skipped, review_items=(), plats=None, today=
     report["partOf"] = sum(1 for i in items if i.get("partOf"))
     report["filled"] = {k: sum(1 for i in items if i.get(k)) for k in
                         ("address", "parcelId", "lat", "url", "units", "description", "onCityMap")}
+    report["pins"] = {"city permit map": sum(1 for i in items if i.get("lat") and i.get("onCityMap")),
+                      "address lookup": sum(1 for i in items if any(f["label"] == "Pin from the address" for f in i.get("found") or [])),
+                      "parcel lookup": sum(1 for i in items if any(f["label"] == "Pin from the parcel" for f in i.get("found") or []))}
+    if lookup:
+        report["lookups"] = {"asked": lookup.asked, "errors": lookup.errors}
     report["byType"] = {t or "other": sum(1 for i in items if (i.get("projectType") or "") == t)
                         for t in ("House + ADU", "Townhomes", "")}
     return items, report

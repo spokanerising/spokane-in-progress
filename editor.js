@@ -638,7 +638,7 @@
     set("units", c.units); set("estCost", c.estCost);
     set("sourceUrls", c.reportUrl || "");
     set("permitUrl", c.url && c.kind !== "fix" ? c.url : "");
-    set("projectType", c.projectType);
+    set("projectType", c.projectType); set("stories", c.stories ?? "");
     set("lat", c.lat ?? ""); set("lng", c.lng ?? "");
   }
 

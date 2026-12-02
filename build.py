@@ -277,6 +277,22 @@ def lookup_county_parcel(pin):
     return lat, lng, (features[0].get("attributes") or {}).get("site_address", "")
 
 
+def lookup_parcel_at(lat, lng):
+    """The county parcel number under a pin, or None (issue 124)."""
+    query = urllib.parse.urlencode({
+        "geometry": f"{lng},{lat}", "geometryType": "esriGeometryPoint", "inSR": "4326",
+        "spatialRel": "esriSpatialRelIntersects", "outFields": "PID_NUM", "returnGeometry": "false", "f": "json",
+    })
+    request = urllib.request.Request(PARCEL_SERVICE + "?" + query,
+                                     headers={"User-Agent": "spokane-in-progress (projects.spokanerising.com)"})
+    with net.urlopen(request, timeout=30) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+    if payload.get("error"):
+        raise RuntimeError(payload["error"].get("message", "parcel service error"))
+    features = payload.get("features") or []
+    return ((features[0].get("attributes") or {}).get("PID_NUM") or None) if features else None
+
+
 PERMIT_SERVICE = (
     "https://services.spokanegis.org/arcgis/rest/services"
     "/Permit/Permit_WM_Dynamic2/MapServer/0/query"
@@ -1750,7 +1766,12 @@ def write_candidates(projects, weekly, monthly, curated_permits, hidden, skipped
     # say if they're housing (review_queue.py, issue 109).
     extra = [item for item in review_queue.ITEMS
              if item["key"] not in skipped and not any(covered(p) for p in item["permits"])]
-    out, report = candidates.finish(rows, records or {}, projects, {s.upper() for s in skipped}, extra)
+    # Phase 2: pins and parcels from the city's address locators and the
+    # county parcel map, asked once per address, pin or parcel.
+    lookup = candidates.Lookup(geocode=lambda a: cr.geocode(a, strict=True), parcel_at=lookup_parcel_at,
+                               parcel_pin=lookup_parcel)
+    out, report = candidates.finish(rows, records or {}, projects, {s.upper() for s in skipped}, extra, lookup=lookup)
+    lookup.save()
     with open(CANDIDATES_PATH, "w", encoding="utf-8") as handle:
         json.dump(out, handle, indent=1, ensure_ascii=False)
     candidates.save_report(report)

@@ -23,13 +23,10 @@ import json
 import os
 import sys
 import time
-import urllib.parse
-import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import build                     # noqa: E402
 import city_records as cr        # noqa: E402
-import net                       # noqa: E402
 
 OUT = "candidate-probe.json"
 PAUSE = float(os.environ.get("PROBE_PAUSE", "0.3"))   # be gentle with the city's servers
@@ -45,22 +42,6 @@ def ask_permit_map(permits):
     if not parts:
         return []
     return cr.query(" OR ".join(parts))
-
-
-def ask_county_at(lat, lng):
-    """The parcel number under a pin, or ''."""
-    query = urllib.parse.urlencode({
-        "geometry": f"{lng},{lat}", "geometryType": "esriGeometryPoint", "inSR": "4326",
-        "spatialRel": "esriSpatialRelIntersects", "outFields": "PID_NUM", "returnGeometry": "false", "f": "json",
-    })
-    request = urllib.request.Request(build.PARCEL_SERVICE + "?" + query,
-                                     headers={"User-Agent": "spokane-in-progress (projects.spokanerising.com)"})
-    with net.urlopen(request, timeout=30) as response:
-        payload = json.loads(response.read().decode("utf-8"))
-    if payload.get("error"):
-        raise RuntimeError(payload["error"].get("message", "parcel service error"))
-    features = payload.get("features") or []
-    return ((features[0].get("attributes") or {}).get("PID_NUM") or "") if features else ""
 
 
 def attempt(label, fn, *args):
@@ -101,7 +82,7 @@ def probe(item):
             lat, lng = hit[0], hit[1]
 
     if lat and not parcel:
-        pin, err = attempt("county parcel by pin", ask_county_at, lat, lng)
+        pin, err = attempt("county parcel by pin", build.lookup_parcel_at, lat, lng)
         if err:
             got["errors"].append(err)
         got["steps"]["parcelAtPin"] = {"parcel": pin or ""}
@@ -138,6 +119,10 @@ def main():
         f"{report.get('groupedRows', 0)} rows grouped into {report.get('groups', 0)} projects).", "",
         "| Left out | Rows |", "| --- | --- |",
         *[f"| {why} | {n} |" for why, n in (report.get("dropped") or {}).items()], "",
+        *([f"The build's own lookups (phase 2): {report['lookups']['asked']} questions, {report['lookups']['errors']} unanswered; "
+            f"pins from the city permit map {report['pins']['city permit map']}, from an address "
+            f"{report['pins']['address lookup']}, from a parcel {report['pins']['parcel lookup']}.", ""]
+          if report.get("lookups") else []),
         f"{len(lookups)} items are permits or projects to look up; {len(todo)} were missing a pin, parcel or portal link.", "",
         "| | Before | After lookups |", "| --- | --- | --- |",
         *[f"| {label} | {before(f)} | {before(f) + gained(f)} |"
