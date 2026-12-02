@@ -14,6 +14,7 @@ on:
       - "data/**"
       - "permit-reports/**"
       - "projects.json"
+      - "houses.json"
       - "boundaries.geojson"
       - "sitemap.xml"
       - "og-card.png"

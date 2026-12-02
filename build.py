@@ -43,6 +43,7 @@ import milestones
 import pdf_thumbs
 import pipeline_history
 import plats
+import houses
 import incentives
 
 # Hand-curated projects, one JSON file each (formerly rows of the Google Sheet).
@@ -1465,7 +1466,8 @@ def main():
         plats_used, plat_warnings = plats.enrich(projects, plat_sites, records)
         warnings.extend(plat_warnings)
         plat_only, plat_warnings = plats.only_projects(plat_sites, plats_used, projects, since_for, history,
-                                                       records=records)
+                                                       records=records,
+                                                       skip={x["key"] for x in plat_sites if houses.plat_kind(x) == "short"})
         warnings.extend(plat_warnings)
     except Exception as error:
         plat_only = []
@@ -1473,6 +1475,36 @@ def main():
     projects.extend(plat_only)
     if plat_only:
         print(f"Published {len(plat_only)} project(s) known only from the city's plat map.")
+    # Houses, ADUs and short plats (houses.py, issue 123): every short plat is
+    # a project, a new house built with an ADU is a project, and every other
+    # new house or ADU goes in the map's Houses or ADUs layer.
+    house_items, house_taken, houses_ok = [], set(), False
+    shown_homes = {h["id"] for h in houses.load_layer()} | previously_shown
+    try:
+        claimed = {n for p in projects for n in p.get("permitNumbers") or []}
+        claimed_parcels = {p.get("parcelId") for p in projects} | {
+            records[n]["parcel"] for n in claimed if n in records and records[n]["kind"] in ("building", "predev")}
+        house_items = houses.collect(records, plat_sites, claimed, claimed_parcels)
+        candidates = houses.short_sites(plat_sites, house_items, previous_by_id)
+        warnings.extend(plats.locate_all(candidates))
+        try:
+            uses = houses.county_uses(candidates, parcel_facts.ask_county)
+        except Exception as error:
+            uses = {}
+            warnings.append(f"Short plats: the county didn't say what's on the land today ({error}); "
+                            "home counts are the plats' own.")
+        short, taken, short_warnings = houses.short_plat_projects(
+            candidates, house_items, projects, since_for, history, uses, shown_homes, previous_by_id)
+        warnings.extend(short_warnings)
+        house_taken |= taken
+        pairs, _ = houses.pair_up([i for i in house_items if i["id"] not in house_taken])
+        pair_projects = houses.house_adu_projects(pairs, since_for, history, shown_homes)
+        house_taken |= {n for p in pair_projects for n in p["permitNumbers"]}
+        projects.extend(short + pair_projects)
+        houses_ok = True
+        print(f"Published {len(short)} short plat(s) and {len(pair_projects)} House + ADU project(s).")
+    except Exception as error:
+        warnings.append(f"Houses and short plats: skipped today ({type(error).__name__}: {error}).")
     # MFTE contracts and affordable-housing awards (incentives.py), from the
     # hand-kept lists in data/ and any agenda PDFs agendas.py has read.
     try:
@@ -1585,6 +1617,17 @@ def main():
         print("\nNOT PUBLISHED. " + held, file=sys.stderr)
         sys.exit(1)
 
+    # The Houses and ADUs layers (houses.json) and the totals every page reads
+    # (issue 123). If sorting failed today, yesterday's houses.json stands.
+    if houses_ok:
+        home_rows = houses.write_layer(houses.layer_items(house_items, house_taken, shown_homes),
+                                       houses.load_areas())
+        print(f"Wrote houses.json: {sum(h['kind'] == 'house' for h in home_rows)} houses, "
+              f"{sum(h['kind'] == 'adu' for h in home_rows)} ADUs.")
+    else:
+        home_rows = houses.load_layer()
+    totals = houses.totals(projects, home_rows, STAGE_NAMES)
+
     # Written to the project root, not into data/, so that every deployment
     # method serves it. Some upload flows drop subfolders.
     with open("projects.json", "w", encoding="utf-8") as handle:
@@ -1593,6 +1636,7 @@ def main():
                 "builtAt": datetime.now(timezone.utc).isoformat(),
                 "sourceDates": source_dates(),
                 "stages": STAGES,
+                "totals": totals,
                 "projects": projects,
             },
             handle,
@@ -1607,7 +1651,7 @@ def main():
     except Exception as error:  # never let the log stop the build
         warnings.append(f"Could not update data/pipeline-history.csv: {error}")
     # A page per project, neighborhood and district, for link previews.
-    soft("Project, neighborhood and developer pages", pages.write_all, projects)
+    soft("Project, neighborhood and developer pages", pages.write_all, projects, ".", pages.ORIGIN, totals)
     soft("Build notes", write_build_notes, projects, warnings)
     if warnings:
         print(f"\n{len(warnings)} thing(s) to look at:")

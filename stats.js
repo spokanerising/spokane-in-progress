@@ -5,7 +5,7 @@
 const STAGE_ORDER = ["Pre-Application", "Applied", "Approved", "Under Construction", "Complete", "Stalled"];
 const PIPELINE = ["Applied", "Approved", "Under Construction"];
 
-const MIDDLE_TYPES = ["Duplex", "Triplex or fourplex", "Fiveplex or sixplex", "Townhomes", "Cottage housing"];
+const MIDDLE_TYPES = ["Duplex", "Triplex or fourplex", "Fiveplex or sixplex", "Townhomes", "Cottage housing", "Short plat"];
 const OTHER_TYPES = ["Apartments", "House + ADU", "Conversion or addition", "Senior & group living"];
 const UNKNOWN_TYPE = "Not yet known";
 // Same order as the map's zoning filter (app.js).
@@ -703,17 +703,28 @@ function ctlGroup(label, name, value, options) {
     `<button type="button" data-ctl="${name}" data-value="${esc(v)}" aria-pressed="${String(String(v) === String(value))}">${esc(text)}</button>`).join("")}</div>`;
 }
 
+// Every new home, counted once by the build (issue 123): homes in projects
+// plus houses and ADUs built one at a time. The homes headline reads these,
+// so it matches the map's. The charts below count projects of 2+ homes.
+let TOTALS = null;
+const totalIn = (names, field = "homes") => names.reduce((n, name) => n + ((TOTALS && TOTALS[name] || {})[field] || 0), 0);
+
 function draw() {
   const inStages = (names) => projects.filter((p) => names.includes(p.status));
   const m = byCount(), N = countNoun();
-  const pipeline = m(inStages(PIPELINE));
-  const building = m(inStages(["Under Construction"]));
-  const proposed = m(inStages(["Pre-Application"]));
+  const homesMode = COUNT !== "projects" && TOTALS;
+  const pipeline = homesMode ? totalIn(PIPELINE) : m(inStages(PIPELINE));
+  const building = homesMode ? totalIn(["Under Construction"]) : m(inStages(["Under Construction"]));
+  const proposed = homesMode ? totalIn(["Pre-Application"]) : m(inStages(["Pre-Application"]));
+  const allStages = STAGES.map((st) => st.name);
+  const houses = totalIn(allStages, "houses"), adus = totalIn(allStages, "adus");
+  const single = [houses ? plural(houses, "house", "houses") : "", adus ? plural(adus, "ADU", "ADUs") : ""].filter(Boolean).join(" and ");
+  const singleNote = single ? ` The homes count ${single} built one at a time; the charts below are about projects of two or more homes.` : "";
   const missing = projects.filter((p) => !(p.units > 0)).length;
 
   document.getElementById("dek").innerHTML = COUNT === "projects"
     ? `<b>${fmt(pipeline)}</b> housing projects are working their way through Spokane’s permits, <b>${fmt(building)}</b> of them already under construction, with <b>${fmt(proposed)}</b> more proposed. Here’s what they are and where.`
-    : `At least <b>${fmt(pipeline)}</b> homes are working their way through Spokane’s permits, <b>${fmt(building)}</b> of them already under construction, with <b>${fmt(proposed)}</b> more proposed. Here’s what they are and where.`;
+    : `At least <b>${fmt(pipeline)}</b> homes are working their way through Spokane’s permits, <b>${fmt(building)}</b> of them already under construction, with <b>${fmt(proposed)}</b> more proposed. Here’s what they are and where.${singleNote}`;
   document.getElementById("asof").textContent = `Data as of ${apDate(builtAt)}, covering ${plural(projects.length, "project", "projects")}. Updated every morning from the city’s permit records.`;
   const notesAsof = document.getElementById("notes-asof");
   if (notesAsof) notesAsof.textContent = `, as of ${apDate(builtAt)}`;
@@ -1785,6 +1796,7 @@ async function start() {
     if (Array.isArray(payload.stages) && payload.stages.length) STAGES = payload.stages;
     readColors();   // the brand's colors for this theme, over the data's (light) ones
     projects = payload.projects || [];
+    TOTALS = (payload.totals && payload.totals.city) || null;
     builtAt = payload.builtAt ? new Date(payload.builtAt) : new Date();
     Card.init();
     draw();

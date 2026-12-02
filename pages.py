@@ -103,14 +103,25 @@ def project_description(p):
     return " ".join(x for x in [f"{first}." if first else "", f"{where}." if where else ""] if x)
 
 
-def area_description(name, items):
+def area_description(name, items, bucket=None):
+    """bucket: this area's totals from projects.json (issue 123), so the
+    homes here match the map's and include houses and ADUs."""
     homes = sum(p["units"] for p in items if isinstance(p.get("units"), int) and p["units"] > 0)
+    houses = adus = 0
+    if bucket:
+        houses = sum(b["houses"] for b in bucket.values())
+        adus = sum(b["adus"] for b in bucket.values())
+        homes = sum(b["homes"] for b in bucket.values())
     building = sum(1 for p in items if p.get("status") == "Under Construction")
     parts = [f"{plural(len(items), 'housing project', 'housing projects')} in {name}"]
     if homes:
         parts[0] += f", with at least {homes:,} homes"
+    extra = " and ".join(x for x in [plural(houses, "house", "houses") if houses else "",
+                                       plural(adus, "ADU", "ADUs") if adus else ""] if x)
+    if extra:
+        parts[0] += f" (including {extra})"
     if building:
-        parts.append(f"{building:,} under construction")
+        parts.append(f"{plural(building, 'project', 'projects')} under construction")
     return "; ".join(parts) + ". From first proposals to move-in, tracked by Spokane in Progress."
 
 
@@ -199,7 +210,7 @@ def write_if_changed(path, text):
     return True
 
 
-def write_all(projects, root=".", origin=ORIGIN):
+def write_all(projects, root=".", origin=ORIGIN, totals=None):
     """Writes every page and sitemap.xml under root. Returns warnings."""
     origin = origin.rstrip("/")
     warnings, written, current = [], 0, {"p": set(), "n": set(), "d": set(), "by": set()}
@@ -234,14 +245,16 @@ def write_all(projects, root=".", origin=ORIGIN):
         current["n"].add(s)
         written += write_if_changed(os.path.join(root, "n", s, "index.html"), page(
             origin=origin, path=f"/n/{s}/", title=f"{name}: housing projects",
-            description=area_description(name, items), target=f"/?hood={s}",
+            description=area_description(name, items, ((totals or {}).get("hoods") or {}).get(name)), target=f"/?hood={s}",
             heading=name, kicker=f"{SITE_NAME} · Neighborhood council",
         ))
     for number, items in districts.items():
         current["d"].add(str(number))
         written += write_if_changed(os.path.join(root, "d", str(number), "index.html"), page(
             origin=origin, path=f"/d/{number}/", title=f"City Council District {number}: housing projects",
-            description=area_description(f"City Council District {number}", items), target=f"/?district={number}",
+            description=area_description(f"City Council District {number}", items,
+                                          ((totals or {}).get("districts") or {}).get(str(number))),
+            target=f"/?district={number}",
             heading=f"City Council District {number}", kicker=f"{SITE_NAME} · City Council district",
         ))
 
@@ -325,5 +338,5 @@ if __name__ == "__main__":
     args = ap.parse_args()
     with open(os.path.join(args.root, "projects.json"), encoding="utf-8") as handle:
         data = json.load(handle)
-    for w in write_all(data["projects"], args.root, args.origin):
+    for w in write_all(data["projects"], args.root, args.origin, data.get("totals")):
         print("  -", w)

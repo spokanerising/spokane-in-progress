@@ -103,8 +103,9 @@ def display_name(name):
     Plat' -> 'Thor Townhomes'. 'Unit Lot Subdivision' stays, it says what it is."""
     text = re.sub(r"\s*\b(?:preliminary|final|city)\b", "", name or "", flags=re.I)
     text = re.sub(r"\s*\b(?:short|long)\s+plat\b|\s*\bplat\b|\s*/?\s*\bPUD\b", "", text, flags=re.I)
+    text = re.sub(r"\s*\b(?:short|long|SP|LP)\s*$", "", text, flags=re.I)   # "Ah Land SP", "Luxury Townhomes Short"
     text = re.sub(r"\s*\bunit[- ]lot\s+subdivision\b", " Unit Lot Subdivision", text, flags=re.I)
-    return title(" ".join(text.split()).strip(" -/")) or (name or "").strip()
+    return title(" ".join(text.split()).strip(" -/–—,")) or (name or "").strip()
 
 
 def slug(text):
@@ -464,8 +465,29 @@ def nice_address(text):
     return text
 
 
+def locate_all(sites, get=_get, cache_path=CACHE_PATH):
+    """Fills in the county address and parcel under each site's interior
+    point, once (kept in plats.json). Returns warnings."""
+    warnings, cache, dirty = [], load_json(cache_path, {"plats": {}}), False
+    for s in sites:
+        if s["address"] or s["parcel"] or not s["point"]:
+            continue
+        try:
+            s["address"], s["parcel"] = locate(s, get)
+        except Exception as error:
+            warnings.append(f"Plat: couldn't look up the parcel under {s['name']} ({error}).")
+            break
+        entry = cache.get("plats", {}).get(s["key"])
+        if entry is not None and (s["address"] or s["parcel"]):
+            entry["address"], entry["parcel"] = s["address"], s["parcel"]
+            dirty = True
+    if dirty:
+        save_cache(cache, cache_path)
+    return warnings
+
+
 def only_projects(sites, used, projects, since_for, history, today=None, get=_get, cache_path=CACHE_PATH,
-                  records=None):
+                  records=None, skip=()):
     """A Pre-Application project for each live housing plat no project covers:
     no project inside it or by the same name, and no building permit inside it
     at all (a plat whose homes were built and finaled isn't a proposal).
@@ -477,7 +499,7 @@ def only_projects(sites, used, projects, since_for, history, today=None, get=_ge
     cache = load_json(cache_path, {"plats": {}})
     dirty = False
     for s in sorted(sites, key=lambda s: s["name"]):
-        if s["key"] in used or not qualifies(s) or not is_live(s, today) or s["units"] < 2 or not s["point"]:
+        if s["key"] in used or s["key"] in skip or not qualifies(s) or not is_live(s, today) or s["units"] < 2 or not s["point"]:
             continue
         if any(inside(p["lng"], p["lat"], s["rings"]) for p in projects
                if isinstance(p.get("lat"), (int, float)) and isinstance(p.get("lng"), (int, float))):

@@ -31,6 +31,1377 @@
       "color": "#857f76"
     }
   ],
+  "totals": {
+    "city": {
+      "Pre-Application": {
+        "projects": 50,
+        "projectHomes": 906,
+        "houses": 0,
+        "adus": 0,
+        "homes": 906
+      },
+      "Applied": {
+        "projects": 18,
+        "projectHomes": 482,
+        "houses": 2,
+        "adus": 0,
+        "homes": 484
+      },
+      "Approved": {
+        "projects": 16,
+        "projectHomes": 325,
+        "houses": 0,
+        "adus": 0,
+        "homes": 325
+      },
+      "Under Construction": {
+        "projects": 35,
+        "projectHomes": 763,
+        "houses": 6,
+        "adus": 2,
+        "homes": 771
+      },
+      "Complete": {
+        "projects": 2,
+        "projectHomes": 45,
+        "houses": 4,
+        "adus": 1,
+        "homes": 50
+      },
+      "Stalled": {
+        "projects": 0,
+        "projectHomes": 0,
+        "houses": 0,
+        "adus": 0,
+        "homes": 0
+      }
+    },
+    "hoods": {
+      "Emerson/Garfield": {
+        "Pre-Application": {
+          "projects": 1,
+          "projectHomes": 43,
+          "houses": 0,
+          "adus": 0,
+          "homes": 43
+        },
+        "Applied": {
+          "projects": 3,
+          "projectHomes": 12,
+          "houses": 1,
+          "adus": 0,
+          "homes": 13
+        },
+        "Approved": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Under Construction": {
+          "projects": 4,
+          "projectHomes": 271,
+          "houses": 2,
+          "adus": 1,
+          "homes": 274
+        },
+        "Complete": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 1,
+          "adus": 0,
+          "homes": 1
+        },
+        "Stalled": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        }
+      },
+      "Hillyard": {
+        "Pre-Application": {
+          "projects": 3,
+          "projectHomes": 44,
+          "houses": 0,
+          "adus": 0,
+          "homes": 44
+        },
+        "Applied": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 1,
+          "adus": 0,
+          "homes": 1
+        },
+        "Approved": {
+          "projects": 4,
+          "projectHomes": 44,
+          "houses": 0,
+          "adus": 0,
+          "homes": 44
+        },
+        "Under Construction": {
+          "projects": 2,
+          "projectHomes": 43,
+          "houses": 2,
+          "adus": 1,
+          "homes": 46
+        },
+        "Complete": {
+          "projects": 1,
+          "projectHomes": 43,
+          "houses": 1,
+          "adus": 0,
+          "homes": 44
+        },
+        "Stalled": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        }
+      },
+      "Lincoln Heights": {
+        "Pre-Application": {
+          "projects": 2,
+          "projectHomes": 24,
+          "houses": 0,
+          "adus": 0,
+          "homes": 24
+        },
+        "Applied": {
+          "projects": 1,
+          "projectHomes": 4,
+          "houses": 0,
+          "adus": 0,
+          "homes": 4
+        },
+        "Approved": {
+          "projects": 1,
+          "projectHomes": 2,
+          "houses": 0,
+          "adus": 0,
+          "homes": 2
+        },
+        "Under Construction": {
+          "projects": 2,
+          "projectHomes": 24,
+          "houses": 2,
+          "adus": 0,
+          "homes": 26
+        },
+        "Complete": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 2,
+          "adus": 1,
+          "homes": 3
+        },
+        "Stalled": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        }
+      },
+      "West Hills": {
+        "Pre-Application": {
+          "projects": 1,
+          "projectHomes": 76,
+          "houses": 0,
+          "adus": 0,
+          "homes": 76
+        },
+        "Applied": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Approved": {
+          "projects": 1,
+          "projectHomes": 48,
+          "houses": 0,
+          "adus": 0,
+          "homes": 48
+        },
+        "Under Construction": {
+          "projects": 2,
+          "projectHomes": 74,
+          "houses": 0,
+          "adus": 0,
+          "homes": 74
+        },
+        "Complete": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Stalled": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        }
+      },
+      "Whitman": {
+        "Pre-Application": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Applied": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Approved": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Under Construction": {
+          "projects": 1,
+          "projectHomes": 2,
+          "houses": 0,
+          "adus": 0,
+          "homes": 2
+        },
+        "Complete": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Stalled": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        }
+      },
+      "Riverside": {
+        "Pre-Application": {
+          "projects": 2,
+          "projectHomes": 10,
+          "houses": 0,
+          "adus": 0,
+          "homes": 10
+        },
+        "Applied": {
+          "projects": 1,
+          "projectHomes": 40,
+          "houses": 0,
+          "adus": 0,
+          "homes": 40
+        },
+        "Approved": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Under Construction": {
+          "projects": 1,
+          "projectHomes": 96,
+          "houses": 0,
+          "adus": 0,
+          "homes": 96
+        },
+        "Complete": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Stalled": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        }
+      },
+      "Cliff-Cannon": {
+        "Pre-Application": {
+          "projects": 2,
+          "projectHomes": 40,
+          "houses": 0,
+          "adus": 0,
+          "homes": 40
+        },
+        "Applied": {
+          "projects": 1,
+          "projectHomes": 12,
+          "houses": 0,
+          "adus": 0,
+          "homes": 12
+        },
+        "Approved": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Under Construction": {
+          "projects": 2,
+          "projectHomes": 28,
+          "houses": 0,
+          "adus": 0,
+          "homes": 28
+        },
+        "Complete": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Stalled": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        }
+      },
+      "Nevada Heights": {
+        "Pre-Application": {
+          "projects": 1,
+          "projectHomes": 2,
+          "houses": 0,
+          "adus": 0,
+          "homes": 2
+        },
+        "Applied": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Approved": {
+          "projects": 2,
+          "projectHomes": 7,
+          "houses": 0,
+          "adus": 0,
+          "homes": 7
+        },
+        "Under Construction": {
+          "projects": 4,
+          "projectHomes": 10,
+          "houses": 0,
+          "adus": 0,
+          "homes": 10
+        },
+        "Complete": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Stalled": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        }
+      },
+      "Balboa/South Indian Trail": {
+        "Pre-Application": {
+          "projects": 1,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Applied": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Approved": {
+          "projects": 1,
+          "projectHomes": 2,
+          "houses": 0,
+          "adus": 0,
+          "homes": 2
+        },
+        "Under Construction": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Complete": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Stalled": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        }
+      },
+      "Browne's Addition": {
+        "Pre-Application": {
+          "projects": 1,
+          "projectHomes": 8,
+          "houses": 0,
+          "adus": 0,
+          "homes": 8
+        },
+        "Applied": {
+          "projects": 1,
+          "projectHomes": 18,
+          "houses": 0,
+          "adus": 0,
+          "homes": 18
+        },
+        "Approved": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Under Construction": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Complete": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Stalled": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        }
+      },
+      "Five Mile Prairie": {
+        "Pre-Application": {
+          "projects": 1,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Applied": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Approved": {
+          "projects": 1,
+          "projectHomes": 24,
+          "houses": 0,
+          "adus": 0,
+          "homes": 24
+        },
+        "Under Construction": {
+          "projects": 2,
+          "projectHomes": 14,
+          "houses": 0,
+          "adus": 0,
+          "homes": 14
+        },
+        "Complete": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Stalled": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        }
+      },
+      "Latah/Hangman": {
+        "Pre-Application": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Applied": {
+          "projects": 1,
+          "projectHomes": 2,
+          "houses": 0,
+          "adus": 0,
+          "homes": 2
+        },
+        "Approved": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Under Construction": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Complete": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Stalled": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        }
+      },
+      "Chief Garry Park": {
+        "Pre-Application": {
+          "projects": 4,
+          "projectHomes": 4,
+          "houses": 0,
+          "adus": 0,
+          "homes": 4
+        },
+        "Applied": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Approved": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Under Construction": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Complete": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Stalled": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        }
+      },
+      "Bemiss": {
+        "Pre-Application": {
+          "projects": 2,
+          "projectHomes": 18,
+          "houses": 0,
+          "adus": 0,
+          "homes": 18
+        },
+        "Applied": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Approved": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Under Construction": {
+          "projects": 1,
+          "projectHomes": 2,
+          "houses": 0,
+          "adus": 0,
+          "homes": 2
+        },
+        "Complete": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Stalled": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        }
+      },
+      "East Central": {
+        "Pre-Application": {
+          "projects": 7,
+          "projectHomes": 201,
+          "houses": 0,
+          "adus": 0,
+          "homes": 201
+        },
+        "Applied": {
+          "projects": 4,
+          "projectHomes": 65,
+          "houses": 0,
+          "adus": 0,
+          "homes": 65
+        },
+        "Approved": {
+          "projects": 2,
+          "projectHomes": 42,
+          "houses": 0,
+          "adus": 0,
+          "homes": 42
+        },
+        "Under Construction": {
+          "projects": 6,
+          "projectHomes": 137,
+          "houses": 0,
+          "adus": 0,
+          "homes": 137
+        },
+        "Complete": {
+          "projects": 1,
+          "projectHomes": 2,
+          "houses": 0,
+          "adus": 0,
+          "homes": 2
+        },
+        "Stalled": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        }
+      },
+      "Audubon/Downriver": {
+        "Pre-Application": {
+          "projects": 1,
+          "projectHomes": 108,
+          "houses": 0,
+          "adus": 0,
+          "homes": 108
+        },
+        "Applied": {
+          "projects": 1,
+          "projectHomes": 2,
+          "houses": 0,
+          "adus": 0,
+          "homes": 2
+        },
+        "Approved": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Under Construction": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Complete": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Stalled": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        }
+      },
+      "Logan": {
+        "Pre-Application": {
+          "projects": 3,
+          "projectHomes": 69,
+          "houses": 0,
+          "adus": 0,
+          "homes": 69
+        },
+        "Applied": {
+          "projects": 3,
+          "projectHomes": 98,
+          "houses": 0,
+          "adus": 0,
+          "homes": 98
+        },
+        "Approved": {
+          "projects": 1,
+          "projectHomes": 82,
+          "houses": 0,
+          "adus": 0,
+          "homes": 82
+        },
+        "Under Construction": {
+          "projects": 2,
+          "projectHomes": 4,
+          "houses": 0,
+          "adus": 0,
+          "homes": 4
+        },
+        "Complete": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Stalled": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        }
+      },
+      "North Hill": {
+        "Pre-Application": {
+          "projects": 4,
+          "projectHomes": 3,
+          "houses": 0,
+          "adus": 0,
+          "homes": 3
+        },
+        "Applied": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Approved": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Under Construction": {
+          "projects": 2,
+          "projectHomes": 4,
+          "houses": 0,
+          "adus": 0,
+          "homes": 4
+        },
+        "Complete": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Stalled": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        }
+      },
+      "Shiloh Hills": {
+        "Pre-Application": {
+          "projects": 1,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Applied": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Approved": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Under Construction": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Complete": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Stalled": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        }
+      },
+      "Minnehaha": {
+        "Pre-Application": {
+          "projects": 1,
+          "projectHomes": 4,
+          "houses": 0,
+          "adus": 0,
+          "homes": 4
+        },
+        "Applied": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Approved": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Under Construction": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Complete": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Stalled": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        }
+      },
+      "West Central": {
+        "Pre-Application": {
+          "projects": 7,
+          "projectHomes": 115,
+          "houses": 0,
+          "adus": 0,
+          "homes": 115
+        },
+        "Applied": {
+          "projects": 1,
+          "projectHomes": 200,
+          "houses": 0,
+          "adus": 0,
+          "homes": 200
+        },
+        "Approved": {
+          "projects": 2,
+          "projectHomes": 50,
+          "houses": 0,
+          "adus": 0,
+          "homes": 50
+        },
+        "Under Construction": {
+          "projects": 2,
+          "projectHomes": 22,
+          "houses": 0,
+          "adus": 0,
+          "homes": 22
+        },
+        "Complete": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Stalled": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        }
+      },
+      "Grandview/Thorpe": {
+        "Pre-Application": {
+          "projects": 1,
+          "projectHomes": 111,
+          "houses": 0,
+          "adus": 0,
+          "homes": 111
+        },
+        "Applied": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Approved": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Under Construction": {
+          "projects": 1,
+          "projectHomes": 2,
+          "houses": 0,
+          "adus": 0,
+          "homes": 2
+        },
+        "Complete": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Stalled": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        }
+      },
+      "Peaceful Valley": {
+        "Pre-Application": {
+          "projects": 1,
+          "projectHomes": 2,
+          "houses": 0,
+          "adus": 0,
+          "homes": 2
+        },
+        "Applied": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Approved": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Under Construction": {
+          "projects": 1,
+          "projectHomes": 30,
+          "houses": 0,
+          "adus": 0,
+          "homes": 30
+        },
+        "Complete": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Stalled": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        }
+      },
+      "Northwest": {
+        "Pre-Application": {
+          "projects": 1,
+          "projectHomes": 2,
+          "houses": 0,
+          "adus": 0,
+          "homes": 2
+        },
+        "Applied": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Approved": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Under Construction": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Complete": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Stalled": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        }
+      },
+      "Southgate": {
+        "Pre-Application": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Applied": {
+          "projects": 1,
+          "projectHomes": 29,
+          "houses": 0,
+          "adus": 0,
+          "homes": 29
+        },
+        "Approved": {
+          "projects": 1,
+          "projectHomes": 24,
+          "houses": 0,
+          "adus": 0,
+          "homes": 24
+        },
+        "Under Construction": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Complete": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Stalled": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        }
+      },
+      "Comstock": {
+        "Pre-Application": {
+          "projects": 1,
+          "projectHomes": 18,
+          "houses": 0,
+          "adus": 0,
+          "homes": 18
+        },
+        "Applied": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Approved": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Under Construction": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Complete": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Stalled": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        }
+      },
+      "Rockwood": {
+        "Pre-Application": {
+          "projects": 1,
+          "projectHomes": 4,
+          "houses": 0,
+          "adus": 0,
+          "homes": 4
+        },
+        "Applied": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Approved": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Under Construction": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Complete": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Stalled": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        }
+      }
+    },
+    "districts": {
+      "3": {
+        "Pre-Application": {
+          "projects": 18,
+          "projectHomes": 281,
+          "houses": 0,
+          "adus": 0,
+          "homes": 281
+        },
+        "Applied": {
+          "projects": 6,
+          "projectHomes": 232,
+          "houses": 1,
+          "adus": 0,
+          "homes": 233
+        },
+        "Approved": {
+          "projects": 4,
+          "projectHomes": 76,
+          "houses": 0,
+          "adus": 0,
+          "homes": 76
+        },
+        "Under Construction": {
+          "projects": 11,
+          "projectHomes": 341,
+          "houses": 2,
+          "adus": 1,
+          "homes": 344
+        },
+        "Complete": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 1,
+          "adus": 0,
+          "homes": 1
+        },
+        "Stalled": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        }
+      },
+      "1": {
+        "Pre-Application": {
+          "projects": 17,
+          "projectHomes": 151,
+          "houses": 0,
+          "adus": 0,
+          "homes": 151
+        },
+        "Applied": {
+          "projects": 4,
+          "projectHomes": 138,
+          "houses": 1,
+          "adus": 0,
+          "homes": 139
+        },
+        "Approved": {
+          "projects": 7,
+          "projectHomes": 133,
+          "houses": 0,
+          "adus": 0,
+          "homes": 133
+        },
+        "Under Construction": {
+          "projects": 11,
+          "projectHomes": 157,
+          "houses": 2,
+          "adus": 1,
+          "homes": 160
+        },
+        "Complete": {
+          "projects": 1,
+          "projectHomes": 43,
+          "houses": 1,
+          "adus": 0,
+          "homes": 44
+        },
+        "Stalled": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        }
+      },
+      "2": {
+        "Pre-Application": {
+          "projects": 15,
+          "projectHomes": 474,
+          "houses": 0,
+          "adus": 0,
+          "homes": 474
+        },
+        "Applied": {
+          "projects": 8,
+          "projectHomes": 112,
+          "houses": 0,
+          "adus": 0,
+          "homes": 112
+        },
+        "Approved": {
+          "projects": 5,
+          "projectHomes": 116,
+          "houses": 0,
+          "adus": 0,
+          "homes": 116
+        },
+        "Under Construction": {
+          "projects": 13,
+          "projectHomes": 265,
+          "houses": 2,
+          "adus": 0,
+          "homes": 267
+        },
+        "Complete": {
+          "projects": 1,
+          "projectHomes": 2,
+          "houses": 2,
+          "adus": 1,
+          "homes": 5
+        },
+        "Stalled": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        }
+      }
+    },
+    "unknownUnits": 15
+  },
   "projects": [
     {
       "id": "city-b2322189bldc",

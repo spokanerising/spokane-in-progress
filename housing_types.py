@@ -34,13 +34,16 @@ TOWNHOMES = "Townhomes"
 COTTAGES = "Cottage housing"
 APARTMENTS = "Apartments"
 HOUSE_ADU = "House + ADU"
+SHORT_PLAT = "Short plat"
 CONVERSION = "Conversion or addition"
 GROUP = "Senior & group living"
 UNKNOWN = "Not yet known"
 
-TYPES = [DUPLEX, TRI_FOUR, FIVE_SIX, TOWNHOMES, COTTAGES,
+TYPES = [DUPLEX, TRI_FOUR, FIVE_SIX, TOWNHOMES, COTTAGES, SHORT_PLAT,
          APARTMENTS, HOUSE_ADU, CONVERSION, GROUP, UNKNOWN]
-MIDDLE_HOUSING = {DUPLEX, TRI_FOUR, FIVE_SIX, TOWNHOMES, COTTAGES}
+# Short plats count as middle housing on this site (issue 123): dividing a
+# lot to make room for more than one home, a step past the RCW's list.
+MIDDLE_HOUSING = {DUPLEX, TRI_FOUR, FIVE_SIX, TOWNHOMES, COTTAGES, SHORT_PLAT}
 
 BUILDING_PERMITS = {"Commercial Building New", "Residential Building Permit"}
 
@@ -77,6 +80,12 @@ def classify(project):
         return override
 
     text = f"{project.get('name', '')} {project.get('description', '')}"
+    if project.get("shortPlat"):
+        # A short plat is middle housing; a plat named "Duplexes" says which kind.
+        for kind, pattern in WORD_RULES:
+            if kind in MIDDLE_HOUSING and re.search(pattern, project.get("name", ""), flags=re.I):
+                return kind
+        return SHORT_PLAT
     permit_types = {p.get("type") for p in project.get("permits") or []}
     if "Commercial Change of Use" in permit_types and "Commercial Building New" not in permit_types:
         return CONVERSION

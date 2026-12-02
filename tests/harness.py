@@ -99,7 +99,7 @@ def make_site(with_facts=True):
     import sys
     sys.path.insert(0, REPO)
     import pages
-    pages.write_all(data["projects"], d, SITE)
+    pages.write_all(data["projects"], d, SITE, data.get("totals"))
     # Fake outlines: a box around each neighborhood's projects, and each district's.
     feats = []
     for kind, keyf in (("hood", lambda p: p.get("neighborhoodCouncil")), ("district", lambda p: p.get("councilDistrict"))):

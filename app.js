@@ -69,7 +69,7 @@ const indexOf = (status) => STAGES.findIndex((s) => s.name === status);
 
 // Building types, in the order the filter lists them. These names come from
 // housing_types.py, which assigns them during the build.
-const MIDDLE_TYPES = ["Duplex", "Triplex or fourplex", "Fiveplex or sixplex", "Townhomes", "Cottage housing"];
+const MIDDLE_TYPES = ["Duplex", "Triplex or fourplex", "Fiveplex or sixplex", "Townhomes", "Cottage housing", "Short plat"];
 const OTHER_TYPES = ["Apartments", "House + ADU", "Conversion or addition", "Senior & group living"];
 const UNKNOWN_TYPE = "Not yet known";
 const ALL_TYPES = [...MIDDLE_TYPES, ...OTHER_TYPES, UNKNOWN_TYPE];
@@ -404,6 +404,23 @@ const optionCount = (key, option) =>
 const PIPELINE = ["Applied", "Approved", "Under Construction"];
 
 const unitsOf = (list) => list.reduce((sum, p) => sum + (p.units > 0 ? p.units : 0), 0);
+
+// Every new home, counted once by the build (issue 123): homes in projects,
+// plus houses and ADUs built one at a time, by stage. The headline and the
+// stage key read these, so they match Stats and the neighborhood pages. An
+// older projects.json without totals falls back to the projects alone.
+function cityTotals() {
+  const t = state.totals && state.totals.city;
+  if (t) return t;
+  const out = {};
+  STAGES.forEach((s) => {
+    const inStage = state.projects.filter((p) => p.status === s.name);
+    out[s.name] = { projects: inStage.length, projectHomes: unitsOf(inStage), houses: 0, adus: 0, homes: unitsOf(inStage) };
+  });
+  return out;
+}
+const homesInStages = (names, field = "homes") =>
+  names.reduce((n, name) => n + ((cityTotals()[name] || {})[field] || 0), 0);
 const unknownUnits = (list) => list.filter((p) => !(p.units > 0)).length;
 
 const el = {
@@ -574,16 +591,18 @@ const visible = () => state.projects.filter((p) => matches(p));
 
 function drawSpine() {
   const homes = state.measure === "homes";
+  const totals = cityTotals();
   const counts = STAGES.map((s) => {
-    const inStage = state.projects.filter((p) => p.status === s.name);
-    return { ...s, projects: inStage.length, homes: unitsOf(inStage) };
+    const t = totals[s.name] || {};
+    return { ...s, projects: t.projects || 0, homes: t.homes || 0 };
   });
   const value = (s) => (homes ? s.homes : s.projects);
   const noun = homes ? "homes" : "projects";
+  const all = (k) => counts.reduce((n, s) => n + s[k], 0);
 
   el.countStamp.textContent = homes
-    ? `${numberWithCommas(unitsOf(state.projects))} homes, by stage`
-    : `${numberWithCommas(state.projects.length)} projects, by stage`;
+    ? `${numberWithCommas(all("homes"))} homes, by stage`
+    : `${numberWithCommas(all("projects"))} projects, by stage`;
   el.spine.setAttribute("aria-label", homes ? "Homes by stage" : "Projects by stage");
 
   el.spine.innerHTML = counts
@@ -611,10 +630,9 @@ function drawSpine() {
 function drawLede() {
   const box = document.getElementById("lede");
   if (!box || !state.projects.length) return;
-  const inStages = (names) => state.projects.filter((p) => names.includes(p.status));
-  const pipeline = unitsOf(inStages(PIPELINE));
-  const building = unitsOf(inStages(["Under Construction"]));
-  const proposed = unitsOf(inStages(["Pre-Application"]));
+  const pipeline = homesInStages(PIPELINE);
+  const building = homesInStages(["Under Construction"]);
+  const proposed = homesInStages(["Pre-Application"]);
   const n = (x) => `<b>${numberWithCommas(x)}</b>`;
   box.classList.remove("is-loading");
   box.innerHTML =
@@ -627,8 +645,12 @@ function drawNote() {
   const note = document.getElementById("spine-source");
   if (!note) return;
   const missing = unknownUnits(state.projects);
+  const houses = STAGES.reduce((n, st) => n + ((cityTotals()[st.name] || {}).houses || 0), 0);
+  const adus = STAGES.reduce((n, st) => n + ((cityTotals()[st.name] || {}).adus || 0), 0);
+  const single = [houses ? plural(houses, "house", "houses") : "", adus ? plural(adus, "ADU", "ADUs") : ""].filter(Boolean).join(" and ");
   note.textContent =
     "Note: " +
+    (single ? `Homes include ${single} built one at a time, which have no project pages. ` : "") +
     (missing ? `Home totals leave out ${plural(missing, "project", "projects")} with no reported unit count. ` : "") +
     `Construction status is estimated from permit activity. ${sourceLine()}`;
 }
@@ -1290,7 +1312,7 @@ function drawCards(list) {
     (list.length === state.projects.length
       ? plural(list.length, "project", "projects")
       : `${numberWithCommas(list.length)} of ${plural(state.projects.length, "project", "projects")}`) +
-    (homes ? ` · ${plural(homes, "home", "homes")}` : "");
+    (homes ? ` with ${plural(homes, "home", "homes")}` : "");
   document.getElementById("clear-filters").hidden = !filtersActive();
   drawMoreFilters();
 }
@@ -1370,7 +1392,7 @@ function drawInView() {
   box.textContent =
     inView.length === state.list.length
       ? `All ${plural(inView.length, "project", "projects")} in view`
-      : `${plural(inView.length, "project", "projects")}${homes ? ` · ${plural(homes, "home", "homes")}` : ""} in view`;
+      : `${plural(inView.length, "project", "projects")}${homes ? ` with ${plural(homes, "home", "homes")}` : ""} in view`;
 }
 
 // --------------------------------------------------------------------------
@@ -1469,6 +1491,9 @@ function unitsNote(p) {
     };
   }
   if (src.includes("description")) return { text: "From the permit description", estimated: false };
+  if (src.includes("plat map") && src.includes("estimated"))
+    return { text: "Estimated from the plat’s lots, less the house already there", estimated: true };
+  if (src.includes("plat map")) return { text: "From the city’s plat map (lots on the plat)", estimated: false };
   return null;
 }
 
@@ -2525,7 +2550,7 @@ function areaPageUrl() {
 function viewShare() {
   const list = state.list || [];
   const homes = unitsOf(list);
-  const tally = `${plural(list.length, "project", "projects")}${homes ? `, ${plural(homes, "home", "homes")}` : ""}`;
+  const tally = `${plural(list.length, "project", "projects")}${homes ? ` with ${plural(homes, "home", "homes")}` : ""}`;
   const filters = filtersInWords();
   return {
     url: areaPageUrl() || new URL(urlFromState(), location.href).href,
@@ -4102,7 +4127,7 @@ function composeMapImage(mapCanvas, outW, outH, inView) {
   ctx.fillText("in Progress", tx + w1, 52 * u);
 
   const homes = unitsOf(inView);
-  const tally = `${plural(inView.length, "housing project", "housing projects")}${homes ? `, at least ${plural(homes, "home", "homes")}` : ""}`;
+  const tally = `${plural(inView.length, "housing project", "housing projects")}${homes ? ` with at least ${plural(homes, "home", "homes")}` : ""}`;
   const filters = filtersInWords();
   const line = filters ? `${filters[0].toUpperCase()}${filters.slice(1)}: ${tally}` : `${tally[0].toUpperCase()}${tally.slice(1)} on this map`;
   ctx.font = `500 ${21 * u}px ${type.sans}`;
@@ -5047,6 +5072,7 @@ async function start() {
     payload = await loadData();
     if (Array.isArray(payload.stages) && payload.stages.length) STAGES = withStageColors(payload.stages);
     state.projects = payload.projects || [];
+    state.totals = payload.totals || null;
   } catch (error) {
     showProblem(`Could not load the project data. ${error.message}`);
   }

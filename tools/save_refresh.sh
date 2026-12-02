@@ -14,7 +14,7 @@ git config user.email "github-actions@github.com"
 
 # What the build writes. Keep in step with the generated-file check in
 # .github/workflows/tests.yml.
-OUTPUTS=(projects.json data boundaries.geojson sitemap.xml og-card.png p n d by)
+OUTPUTS=(projects.json houses.json data boundaries.geojson sitemap.xml og-card.png p n d by)
 
 for try in 1 2 3; do
   for f in "${OUTPUTS[@]}"; do [ -e "$f" ] && git add -A "$f"; done
