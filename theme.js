@@ -176,3 +176,9 @@
   watch();
   if ("ResizeObserver" in window) new ResizeObserver(watch).observe(bar);
 })();
+
+// Pages with nothing drawn later let the crossfade from the last page run at
+// once; the map (app.js) and Stats (stats.js) wait until they're drawn (issue 116).
+if (!document.getElementById("map") && !document.getElementById("dek")) {   // #dek: Stats
+  document.documentElement.classList.remove("vt-wait");
+}

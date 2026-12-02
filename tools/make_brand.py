@@ -140,8 +140,13 @@ LOGO_IMG = re.compile(r'(<img class="lockup__img" src=")(/?)[^"]*(" alt=")[^"]*(
 # Light or Dark choice, so a page never flashes the wrong colors. Auto (nothing
 # saved) is left to the CSS media query. theme.js does everything after load.
 # No variables: a global here would clash with the pages' own scripts.
+# It also holds the crossfade from the last page (issue 116) until this one has
+# drawn: app.js and stats.js take the class off when the map or charts are in,
+# theme.js at once on other pages, and the timer after 0.8s whatever happens.
 BOOT = ('<script id="theme-boot">try{if(/^(light|dark)$/.test(localStorage.getItem("theme")))'
-        'document.documentElement.dataset.theme=localStorage.getItem("theme")}catch(e){}</script>')
+        'document.documentElement.dataset.theme=localStorage.getItem("theme")}catch(e){}'
+        'document.documentElement.classList.add("vt-wait");'
+        'setTimeout(function(){document.documentElement.classList.remove("vt-wait")},800)</script>')
 BOOT_RE = re.compile(r'\n?<script id="theme-boot">.*?</script>')
 
 
