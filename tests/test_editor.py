@@ -47,21 +47,25 @@ json.dump({detailed["id"]: HIST}, open(os.path.join(site, "data", "edit-history.
 CANDS = [
     {"key": "B2610907BLDC", "source": "weekly permit report", "permits": ["B2610907BLDC"], "name": "Khinda 4-unit Apartments",
      "address": "3133 N Stuart", "units": 3, "estCost": 250000, "date": "2026-07-27", "status": "Approved",
-     "description": "Change of use from a house to 4 apartments.", "parcelId": "35084.1234", "reportUrl": "https://example.gov/r.pdf"},
+     "description": "Change of use from a house to 4 apartments.", "parcelId": "35084.1234", "reportUrl": "https://example.gov/r.pdf",
+     "confidence": "sure", "unsure": []},
     {"key": "B25M0067PDEV", "source": "monthly permit report (Significant PDEV & MFTEs, as of 2026-05-31)", "permits": ["B25M0067PDEV"],
      "name": "Canyon Bluff Apartments", "address": "", "units": 168, "estCost": None, "date": "2026-05-31", "status": "Pre-Application",
-     "description": "", "parcelId": "", "reportUrl": ""},
+     "description": "", "parcelId": "", "reportUrl": "", "confidence": "likely", "unsure": ["no parcel"]},
+    {"key": "FILE-X", "kind": "fix", "source": "your project file: no map location", "permits": [], "name": "Unplaced File",
+     "address": "", "units": 4, "date": "", "status": "Applied", "url": "https://github.com/x", "confidence": "hand", "unsure": []},
     # Grouped, filled in from the city's map, and near a project on the map (issue 124).
     {"key": "B2503736BLDC", "source": "monthly permit report (Raw Data, as of 2026-08-01)", "permits": ["B2503736BLDC", "B2503879BLDR"],
      "name": "Kodiak Lacey Townhouses", "address": "2715 E Dalke Ln", "units": 4, "estCost": None, "date": "2026-08-01",
      "status": "Approved", "description": "", "parcelId": "36321.0101", "reportUrl": "", "projectType": "Townhomes",
      "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?capID3=00123", "lat": 47.7123456, "lng": -117.3654321,
      "members": [{"permit": "B2503736BLDC", "address": "2715 E Dalke Ln", "units": 3}, {"permit": "B2503879BLDR", "address": "2778 E Dalke Ln", "units": 1}],
-     "partOf": {"id": "some-project", "name": "Dalke Commons"}, "stories": 3,
+     "partOf": {"id": "some-project", "name": "Dalke Commons"}, "stories": 3, "confidence": "likely", "unsure": ["may be part of Dalke Commons"],
      "found": [{"label": "Pin from the address"}, {"label": "MFTE contract (2025-02, 4 homes)", "url": "https://example.gov/agenda.pdf"}]},
 ]
 json.dump(CANDS, open(os.path.join(site, "data", "candidates.json"), "w"))
-json.dump({"dropped": {"detached single-family houses (issue 123)": 54, "report total lines": 1}},
+json.dump({"dropped": {"detached single-family houses (issue 123)": 54, "report total lines": 1},
+           "autoPublish": {"on": False, "reviewBy": "2026-12-16"}},
           open(os.path.join(site, "data", "candidate-report.json"), "w"))
 json.dump({"builtAt": "2026-11-27T19:00:00Z", "projects": {detailed["id"]: [f"{detailed['name']}: you set 60 units; city permit report says 44. Yours is shown."]},
            "other": ["Monthly: Canyon Bluff Apartments (168 units) has no street address. Not mapped."]},
@@ -519,13 +523,18 @@ with sync_playwright() as pw:
     pg.wait_for_function("document.getElementById('rep-msg').textContent.includes('x-2026-11-25')")
     check(reports[-1]["url"].endswith("/api/report?kind=gazette&date=2026-11-25") and reports[-1]["body"] == b"%PDF-1.7 g",
           f"gazette upload {reports[-1]['url']}")
-    check(pg.locator("#cands li").count() == 3 and "Khinda" in pg.inner_text("#cands"), "permit list on /admin/")
-    kodiak = pg.inner_text("#cands li:nth-child(3)")
+    check(pg.locator("#cands li").count() == 4 and "Khinda" in pg.inner_text("#cands"), "permit list on /admin/")
+    heads = pg.eval_on_selector_all("#cands h3", "hs => hs.map(h => h.textContent)")
+    check(heads == ["Would publish on their own (1)", "Part of a project on the map? (1)", "Ready to approve (1)", "Needs a hand (1)"], heads)
+    check("Dry run" in pg.inner_text("#cands") and "around Dec 16" in pg.inner_text("#cands"), "dry run said")
+    check(pg.locator("#cands details[open]").count() == 0 and pg.locator("text=Unplaced File").is_hidden(), "needs a hand starts closed")
+    check("Not automatic: no parcel." in pg.inner_text('#cands [data-level="likely"]'), "why it isn't automatic")
+    kodiak = pg.inner_text('#cands [data-level="part"] li')
     check("Found: Pin from the address · MFTE contract (2025-02, 4 homes)" in kodiak
-          and pg.locator("#cands li:nth-child(3) a[href='https://example.gov/agenda.pdf']").count() == 1, "what was found, with links")
+          and pg.locator("#cands [data-level=part] a[href='https://example.gov/agenda.pdf']").count() == 1, "what was found, with links")
     check("2 permits grouped" in kodiak and "4 homes · Townhomes · Approved" in kodiak and "Looks like part of Dalke Commons" in kodiak, kodiak)
-    check(pg.locator("#cands li:nth-child(3) a[href='/p/some-project/']").count() == 1
-          and pg.locator("#cands li:nth-child(3) a", has_text="The city's permit page").count() == 1, "links to the project and the city's page")
+    check(pg.locator("#cands [data-level=part] a[href='/p/some-project/']").count() == 1
+          and pg.locator("#cands [data-level=part] a", has_text="The city's permit page").count() == 1, "links to the project and the city's page")
     check("Left out of the list on purpose: 54 detached single-family houses (issue 123); 1 report total lines." == pg.inner_text("#cands-left"),
           pg.inner_text("#cands-left"))
     skip = pg.locator('[data-skip="B25M0067PDEV"]')

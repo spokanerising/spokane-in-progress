@@ -123,6 +123,10 @@ def main():
             f"pins from the city permit map {report['pins']['city permit map']}, from an address "
             f"{report['pins']['address lookup']}, from a parcel {report['pins']['parcel lookup']}.", ""]
           if report.get("lookups") else []),
+        *([f"Confidence (phase 3): {report['confidence']['sure']} sure, {report['confidence']['likely']} likely, "
+            f"{report['confidence']['hand']} need a hand. Sure: "
+            + "; ".join(f"{i.get('name') or i.get('address')} ({i.get('units')})" for i in items if i.get("confidence") == "sure")
+            + ".", ""] if report.get("confidence") else []),
         f"{len(lookups)} items are permits or projects to look up; {len(todo)} were missing a pin, parcel or portal link.", "",
         "| | Before | After lookups |", "| --- | --- | --- |",
         *[f"| {label} | {before(f)} | {before(f) + gained(f)} |"

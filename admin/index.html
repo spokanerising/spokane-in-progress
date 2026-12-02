@@ -71,7 +71,7 @@
     <strong>Add to the map</strong> opens the Add form filled in from the permits. <strong>Skip</strong> keeps one off
     this list for good (for example, when the build already counts it as part of another project).</p>
   <p class="muted" id="cands-left"></p>
-  <ul class="admin__cands" id="cands"><li>Loading…</li></ul>
+  <div id="cands"><p class="muted">Loading…</p></div>
 
   <h2>Notes from the last build</h2>
   <p class="muted" id="notes-intro">Things the daily build thought worth a look. A project's own notes also show at the top of its edit panel.</p>
@@ -210,23 +210,42 @@
     const partOf = (c) => !c.partOf ? "" : c.partOf.file !== undefined
       ? `<small class="admin__hint">Looks like your file <b>${esc(c.partOf.name)}</b>, which isn't on the map yet. Add ${(c.permits || []).length > 1 ? "these permit numbers" : "this permit number"} to it${c.partOf.file ? ` (${link(c.partOf.file, "edit the file")})` : ""}, then skip this.</small>`
       : `<small class="admin__hint">Looks like part of <a href="/p/${encodeURIComponent(c.partOf.id)}/">${esc(c.partOf.name)}</a>. If so, add ${(c.permits || []).length > 1 ? "these permit numbers" : "this permit number"} to it with the pencil, then skip this.</small>`;
-    candsEl.innerHTML = cands.length ? cands.map((c) => `<li><span><b>${esc(c.name || c.address || c.key)}</b>
+    let rep = {};
+    try { rep = await (await fetch("/data/candidate-report.json", { cache: "no-store" })).json(); } catch {}
+    const left = Object.entries(rep.dropped || {}).map(([why, n]) => `${n} ${why}`);
+    if (left.length) document.getElementById("cands-left").textContent = `Left out of the list on purpose: ${left.join("; ")}.`;
+    const row = (c) => `<li><span><b>${esc(c.name || c.address || c.key)}</b>
         <small>${esc([c.name && c.address && c.name !== c.address ? c.address : "", c.units ? `${c.units} ${c.units === 1 ? "new home" : "homes"}` : "", c.projectType, c.status].filter(Boolean).join(" · "))}</small>
         <small>${esc((c.permits || []).join(", "))}${c.members ? ` (${c.members.length} permits grouped${c.plat ? `, ${esc(c.plat)}` : ""})` : ""}</small>
         <small>${esc(c.source)}${c.date ? ` · ${esc(c.date)}` : ""}${c.url && c.kind !== "fix" ? ` · ${link(c.url, "The city's permit page")}` : ""}${c.reportUrl ? ` · ${link(c.reportUrl, "Report")}` : ""}</small>
         ${(c.found || []).length ? `<small class="admin__found">Found: ${c.found.map((f) => f.url ? link(f.url, esc(f.label)) : esc(f.label)).join(" · ")}</small>` : ""}
+        ${(c.unsure || []).length ? `<small class="admin__why">Not automatic: ${esc(c.unsure.join("; "))}.</small>` : ""}
         ${partOf(c)}</span>
       <span class="admin__btns">${c.kind === "fix" ? `<a class="btn btn--ink" href="${esc(c.url)}" target="_blank" rel="noopener">Edit the file</a>`
         : `<button type="button" class="btn btn--ink" data-add="${esc(c.key)}"${email ? "" : " disabled"}>Add to the map</button>`}
-        <button type="button" class="btn" data-skip="${esc(c.key)}" data-name="${esc(c.name || c.key)}"${email ? "" : " disabled"}>Skip</button></span></li>`).join("")
-      : "<li>None. Every housing permit in the reports is on the map.</li>";
-  } catch { candsEl.innerHTML = "<li>None yet. The list appears after the next build.</li>"; }
-  // What the build left out on purpose (data/candidate-report.json, issue 124).
-  try {
-    const rep = await (await fetch("/data/candidate-report.json", { cache: "no-store" })).json();
-    const left = Object.entries(rep.dropped || {}).map(([why, n]) => `${n} ${why}`);
-    if (left.length) document.getElementById("cands-left").textContent = `Left out of the list on purpose: ${left.join("; ")}.`;
-  } catch {}
+        <button type="button" class="btn" data-skip="${esc(c.key)}" data-name="${esc(c.name || c.key)}"${email ? "" : " disabled"}>Skip</button></span></li>`;
+    // Sections by confidence (issue 124, phase 3). Older lists have no levels: all "Needs a hand".
+    const level = (c) => c.confidence || "hand";
+    const auto = rep.autoPublish || {};
+    const reviewBy = auto.reviewBy ? new Date(auto.reviewBy + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "";
+    const sections = [
+      ["sure", auto.on ? "Published on their own" : "Would publish on their own",
+       auto.on ? "Placed, counted and clearly housing, so the build put them on the map. Skip one to take it off."
+         : `Placed, counted and clearly housing. Dry run: nothing goes on the map by itself until the review on issue 124${reviewBy ? ` (around ${reviewBy})` : ""}. Add or skip them as usual meanwhile.`,
+       (c) => level(c) === "sure"],
+      ["part", "Part of a project on the map?", "These look like more permits for something already there.",
+       (c) => level(c) === "likely" && c.partOf],
+      ["likely", "Ready to approve", "Filled in, with one thing to check (it says what).", (c) => level(c) === "likely" && !c.partOf],
+      ["hand", "Needs a hand", "No pin or no home count yet, and the build's own to-dos.", (c) => level(c) === "hand"],
+    ];
+    candsEl.innerHTML = cands.length ? sections.map(([id, title, note, test]) => {
+      const list = cands.filter(test);
+      if (!list.length) return "";
+      const body = `<p class="muted">${esc(note)}</p><ul class="admin__cands" data-level="${id}">${list.map(row).join("")}</ul>`;
+      return id === "hand" ? `<details class="admin__sec"><summary><h3>${esc(title)} (${list.length})</h3></summary>${body}</details>`
+        : `<section class="admin__sec"><h3>${esc(title)} (${list.length})</h3>${body}</section>`;
+    }).join("") : "<p>None. Every housing permit in the reports is on the map.</p>";
+  } catch { candsEl.innerHTML = "<p>None yet. The list appears after the next build.</p>"; }
   candsEl.querySelectorAll("[data-add]").forEach((b) => b.addEventListener("click", () => {
     try { sessionStorage.setItem("sip-add", b.dataset.add); } catch {}
     location.href = "/";

@@ -18,7 +18,11 @@ hands the rows here. This module:
      locators, the county parcel map), reads homes and stories from the
      description, and notes what else the site knows about the address (MFTE
      contract, affordable-housing award, plat);
-  6. counts it all in data/candidate-report.json (phase 0).
+  6. phase 3: sorts each item by confidence. "sure" items are the ones the
+     build could publish on its own; "likely" ones need one judgment call;
+     "hand" ones can't be placed or counted. A dry run for now (AUTO_PUBLISH):
+     nothing is published, /admin/ shows what would be;
+  7. counts it all in data/candidate-report.json (phase 0).
 
 Standard library only.
 """
@@ -35,6 +39,10 @@ REPORT_PATH = os.path.join("data", "candidate-report.json")
 CACHE_PATH = os.path.join("data", "candidate-cache.json")
 RECHECK_DAYS = 30              # "not found" is asked again after this
 MAX_NEW = 200                  # new outside questions per build; the rest wait for tomorrow
+# Phase 3 dry run: nothing publishes on its own until this is True, after
+# the review on issue 124 (around REVIEW_BY).
+AUTO_PUBLISH = False
+REVIEW_BY = "2026-12-16"
 STORIES = re.compile(r"\b(\d{1,2})[- ]?stor(?:y|ies)\b", re.I)
 PLATS_PATH = os.path.join("data", "plats.json")
 COMPLETE_SINCE = "2026-01-01"
@@ -61,6 +69,7 @@ PROJECT_NAME = re.compile(r"\bfor\s+(?:the\s+)?((?:[A-Z][\w'&.-]*\s+){0,4}(?:" +
 # Permit text used as a name ("New ADU - detached-...", "COU to create ADU"):
 # the name is then just the address (Dec. 1, 2026 naming rule).
 DESCRIPTIVE = re.compile(r"^(new|cou|alteration|addition|convert|conversion|demo)\b|\bADU\b|\bSFR\b", re.I)
+NOT_NEW = re.compile(r"legacy co|legaliz|\bretro\b|\bmove\b|relocat|repair|re-?roof", re.I)
 STAGE_RANK = {s: i for i, s in enumerate(cr.STAGES)}
 
 
@@ -336,10 +345,45 @@ def merge(members):
             break
     if any(m.get("_plat") for m in members):
         item["plat"] = pick("_plat")
+    item["_anchored"] = len(members) == 1 or any(
+        len({key(m) for m in members}) == 1 and key(members[0])
+        for key in (lambda m: m["_project"].upper(), lambda m: m.get("parcelId") or "",
+                    lambda m: address_key(m.get("address"))))
+    item["_kinds"] = kinds
+    item["_unitsFromText"] = any(m.get("unitsFrom") == "description" for m in members)
     if len(members) > 1:
         item["members"] = [{"permit": m["key"], "address": m.get("address") or "", "units": m.get("units")}
                            for m in members]
     return item
+
+
+def confidence(item):
+    """("sure" | "likely" | "hand", reasons it isn't sure)."""
+    if item.get("kind"):
+        return "hand", []          # the build's own review items
+    hand = []
+    if not item.get("lat"):
+        hand.append("no pin")
+    if item.get("units") is None or "unknown" in item.get("_kinds", ()):
+        hand.append("number of homes unknown")
+    if hand:
+        return "hand", hand
+    why = []
+    if item.get("partOf"):
+        why.append(f"may be part of {item['partOf']['name']}")
+    if not item.get("_anchored"):
+        why.append("grouped by street or plat")
+    if item.get("_unitsFromText"):
+        why.append("homes read from the description")
+    if not item.get("parcelId"):
+        why.append("no parcel")
+    if (item.get("units") or 0) < 2 and item.get("projectType") != "House + ADU":
+        why.append("one home")
+    if NOT_NEW.search(f"{item.get('name', '')} {item.get('description', '')}"):
+        why.append("may not be new homes")
+    if item.get("status") not in STAGE_RANK:
+        why.append("stage unknown")
+    return ("likely", why) if why else ("sure", [])
 
 
 def in_scope(members):
@@ -576,6 +620,10 @@ def finish(rows, records, projects, skipped, review_items=(), plats=None, today=
         if match:
             item["partOf"] = match
     # The build's own review items, unless an item above already covers them.
+    for item in items:
+        item["confidence"], item["unsure"] = confidence(item)
+        for k in ("_anchored", "_kinds", "_unitsFromText"):
+            item.pop(k, None)
     keys = {i["key"] for i in items}
     permits = {p for i in items for p in i["permits"]}
     addresses = {address_key(m.get("address")) for i in items for m in i.get("members") or [i]} - {""}
@@ -584,7 +632,7 @@ def finish(rows, records, projects, skipped, review_items=(), plats=None, today=
                 set(extra.get("permits") or []) & permits or address_key(extra.get("address")) in addresses)):
             continue
         keys.add(extra["key"])
-        items.append(dict(extra))
+        items.append(dict(extra, confidence="hand", unsure=[]))
     items.sort(key=lambda c: c.get("date") or "", reverse=True)
 
     report["items"] = len(items)
@@ -596,6 +644,8 @@ def finish(rows, records, projects, skipped, review_items=(), plats=None, today=
                       "parcel lookup": sum(1 for i in items if any(f["label"] == "Pin from the parcel" for f in i.get("found") or []))}
     if lookup:
         report["lookups"] = {"asked": lookup.asked, "errors": lookup.errors}
+    report["confidence"] = {k: sum(1 for i in items if i["confidence"] == k) for k in ("sure", "likely", "hand")}
+    report["autoPublish"] = {"on": AUTO_PUBLISH, "reviewBy": REVIEW_BY}
     report["byType"] = {t or "other": sum(1 for i in items if (i.get("projectType") or "") == t)
                         for t in ("House + ADU", "Townhomes", "")}
     return items, report

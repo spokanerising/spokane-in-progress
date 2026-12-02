@@ -201,4 +201,21 @@ labels = [f["label"] for f in items[0]["found"]]
 check(labels == ["Pin from the address", "Parcel 35333.1234", "MFTE contract (2025-02, 38 homes)"], labels)
 check(rep["pins"]["address lookup"] == 1 and rep["lookups"] == {"asked": 2, "errors": 0}, rep)
 
+# ---- phase 3: how sure ------------------------------------------------------------
+sure = {"lat": 47.6, "units": 8, "parcelId": "1.1", "status": "Approved", "_anchored": True, "_kinds": {"multi"}, "name": "Lee St Apartments"}
+check(c.confidence(sure) == ("sure", []), "placed, counted, a parcel, a stage: sure")
+check(c.confidence(dict(sure, lat=None)) == ("hand", ["no pin"]), "no pin: needs a hand")
+check(c.confidence(dict(sure, units=None))[0] == "hand", "no home count: needs a hand")
+check(c.confidence(dict(sure, _anchored=False)) == ("likely", ["grouped by street or plat"]), "a judgment-call group")
+check(c.confidence(dict(sure, parcelId="", _unitsFromText=True))[1] == ["homes read from the description", "no parcel"], "two reasons")
+check(c.confidence(dict(sure, partOf={"id": "x", "name": "X"}))[1] == ["may be part of X"], "may be part of a project")
+check(c.confidence(dict(sure, units=1, projectType="House + ADU"))[0] == "sure", "an ADU added to a house can be sure")
+check(c.confidence(dict(sure, units=1))[1] == ["one home"], "a lone townhouse isn't")
+check(c.confidence(dict(sure, name="Triplex Move Retro CO inspection"))[1] == ["may not be new homes"], "legalizing or moving isn't new")
+check(c.confidence({"kind": "fix", "lat": 1, "units": 4}) == ("hand", []), "the build's own to-dos")
+items, rep = run(kodiak + [row("B2600050BLDC", 38, "1015 E 36th Ave", parcelId="35333.1234", lat=47.6, lng=-117.4)])
+levels = {i["name"]: i["confidence"] for i in items}
+check(levels == {"Kodiak Lacey Townhouses": "hand", "1015 E 36th Ave": "sure"} and "_anchored" not in items[0], levels)
+check(rep["confidence"] == {"sure": 1, "likely": 0, "hand": 1} and rep["autoPublish"]["on"] is False, rep["confidence"])
+
 print(f"{ok} checks passed")
