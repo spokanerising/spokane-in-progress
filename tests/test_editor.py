@@ -51,8 +51,17 @@ CANDS = [
     {"key": "B25M0067PDEV", "source": "monthly permit report (Significant PDEV & MFTEs, as of 2026-05-31)", "permits": ["B25M0067PDEV"],
      "name": "Canyon Bluff Apartments", "address": "", "units": 168, "estCost": None, "date": "2026-05-31", "status": "Pre-Application",
      "description": "", "parcelId": "", "reportUrl": ""},
+    # Grouped, filled in from the city's map, and near a project on the map (issue 124).
+    {"key": "B2503736BLDC", "source": "monthly permit report (Raw Data, as of 2026-08-01)", "permits": ["B2503736BLDC", "B2503879BLDR"],
+     "name": "Kodiak Lacey Townhouses", "address": "2715 E Dalke Ln", "units": 4, "estCost": None, "date": "2026-08-01",
+     "status": "Approved", "description": "", "parcelId": "36321.0101", "reportUrl": "", "projectType": "Townhomes",
+     "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?capID3=00123", "lat": 47.7123456, "lng": -117.3654321,
+     "members": [{"permit": "B2503736BLDC", "address": "2715 E Dalke Ln", "units": 3}, {"permit": "B2503879BLDR", "address": "2778 E Dalke Ln", "units": 1}],
+     "partOf": {"id": "some-project", "name": "Dalke Commons"}},
 ]
 json.dump(CANDS, open(os.path.join(site, "data", "candidates.json"), "w"))
+json.dump({"dropped": {"detached single-family houses (issue 123)": 54, "report total lines": 1}},
+          open(os.path.join(site, "data", "candidate-report.json"), "w"))
 json.dump({"builtAt": "2026-11-27T19:00:00Z", "projects": {detailed["id"]: [f"{detailed['name']}: you set 60 units; city permit report says 44. Yours is shown."]},
            "other": ["Monthly: Canyon Bluff Apartments (168 units) has no street address. Not mapped."]},
           open(os.path.join(site, "data", "build-notes.json"), "w"))
@@ -400,7 +409,7 @@ with sync_playwright() as pw:
     # Start from a permit: the picker fills the form from the city's report.
     add.click()
     opts = pg.eval_on_selector_all("#ed-fromPermit option", "os => os.map(o => o.textContent)")
-    check(len(opts) == 3 and opts[0] == "Start from scratch" and "Khinda 4-unit Apartments · 3133 N Stuart · 3 homes · B2610907BLDC" == opts[1], f"permit picker {opts}")
+    check(len(opts) == 4 and opts[0] == "Start from scratch" and "Khinda 4-unit Apartments · 3133 N Stuart · 3 homes · B2610907BLDC" == opts[1], f"permit picker {opts}")
     pg.select_option("#ed-fromPermit", "B2610907BLDC")
     check(val("name") == "Khinda 4-unit Apartments" and val("address") == "3133 N Stuart" and val("permits") == "B2610907BLDC", "filled basics")
     check(val("units") == "3" and val("estCost") == "250000" and val("status") == "Approved" and val("statusUpdated") == "2026-07-27", "filled numbers, stage, date")
@@ -409,6 +418,19 @@ with sync_playwright() as pw:
     pg.wait_for_function("!document.querySelector('dialog.editor').open")
     sent_add = posts[-1]["add"]
     check(sent_add["permits"] == "B2610907BLDC" and sent_add["parcelId"] == "35084.1234" and "lat" not in sent_add and "fromPermit" not in sent_add, f"sent from a permit {sent_add}")
+    # A grouped one from the city's map: pin, portal link and type come along (issue 124).
+    add.click()
+    pg.select_option("#ed-fromPermit", "B2503736BLDC")
+    check(val("permits") == "B2503736BLDC; B2503879BLDR" and val("projectType") == "Townhomes"
+          and val("permitUrl").endswith("capID3=00123") and val("sourceUrls") == "", "grouped permits, type and portal link")
+    check("47.71235, -117.36543" in pg.inner_text("[data-pin-status]"), "pin from the city's map")
+    pg.select_option("#ed-fromPermit", "B25M0067PDEV")
+    check(pg.inner_text("[data-pin-status]").startswith("No pin yet") and val("permitUrl") == "", "switching permits clears the pin and link")
+    pg.select_option("#ed-fromPermit", "B2503736BLDC")
+    pg.click("[data-save]")
+    pg.wait_for_function("!document.querySelector('dialog.editor').open")
+    sent_add = posts[-1]["add"]
+    check(sent_add["lat"] == 47.7123456 and sent_add["lng"] == -117.3654321 and sent_add["projectType"] == "Townhomes", f"sent with its pin {sent_add}")
     # Escape during picking also closes an open project, as it always has; reopen it.
     pg.goto(f"{SITE}/?p={detailed['id']}")
     pg.wait_for_selector("[data-edit-project]")
@@ -496,7 +518,13 @@ with sync_playwright() as pw:
     pg.wait_for_function("document.getElementById('rep-msg').textContent.includes('x-2026-11-25')")
     check(reports[-1]["url"].endswith("/api/report?kind=gazette&date=2026-11-25") and reports[-1]["body"] == b"%PDF-1.7 g",
           f"gazette upload {reports[-1]['url']}")
-    check(pg.locator("#cands li").count() == 2 and "Khinda" in pg.inner_text("#cands"), "permit list on /admin/")
+    check(pg.locator("#cands li").count() == 3 and "Khinda" in pg.inner_text("#cands"), "permit list on /admin/")
+    kodiak = pg.inner_text("#cands li:nth-child(3)")
+    check("2 permits grouped" in kodiak and "4 homes · Townhomes · Approved" in kodiak and "Looks like part of Dalke Commons" in kodiak, kodiak)
+    check(pg.locator("#cands li:nth-child(3) a[href='/p/some-project/']").count() == 1
+          and pg.locator("#cands li:nth-child(3) a", has_text="The city's permit page").count() == 1, "links to the project and the city's page")
+    check("Left out of the list on purpose: 54 detached single-family houses (issue 123); 1 report total lines." == pg.inner_text("#cands-left"),
+          pg.inner_text("#cands-left"))
     skip = pg.locator('[data-skip="B25M0067PDEV"]')
     n = len(posts)
     skip.click()
