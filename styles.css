@@ -2775,6 +2775,7 @@ b.num { font-weight: 700; font-variant-numeric: lining-nums tabular-nums; }
 /* Houses and ADUs (issue 123): faint dots, as on the map. */
 .mapkey__line.is-dot { width: 8px; height: 8px; margin: 0 5px; border: 0; border-radius: 50%; background: currentColor; opacity: 0.85; }
 .mapkey__note--homes { margin-top: 4px; }
+.picker__note--why { color: var(--ink); font-weight: 600; }
 .tip__low { color: var(--muted); }
 
 /* Short portrait phones hide the key's title; a layer's legend needs its own. */

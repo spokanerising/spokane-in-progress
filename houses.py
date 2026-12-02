@@ -427,6 +427,21 @@ def layer_items(items, taken, previously_shown=()):
     return out
 
 
+def add_site_facts(items, zoning=None, transit=None):
+    """Zoning and the walk to frequent transit for each house and ADU, the
+    same lookups projects get (site_facts.py: one zoning query per new map
+    point, cached; transit from the saved stop list), so the Zoning and
+    Frequent transit filters can include them. Returns warnings."""
+    import site_facts
+    warnings = []
+    for step in (zoning or site_facts.fill_zoning, transit or site_facts.fill_transit):
+        try:
+            warnings.extend(step(items))
+        except Exception as error:   # a missing fact never sinks the build
+            warnings.append(f"Houses and ADUs: {error!r}")
+    return warnings
+
+
 def write_layer(items, areas, path=HOUSES_PATH):
     """houses.json: one row per home. No owner or builder names (the city's
     notes carry them, so the notes never leave the build)."""
@@ -439,6 +454,9 @@ def write_layer(items, areas, path=HOUSES_PATH):
             "address": nice_address(it["address"]), "url": it["url"], "filed": it["opened"],
             "hood": hood or "", "district": district,
         }
+        for key in ("zone", "zoneBase", "zoneGroup", "zoneName", "transitMiles"):
+            if it.get(key) not in (None, ""):
+                row[key] = it[key]
         if it["platKind"] == "long":
             row["subdivision"] = it["site"]["displayName"]
         if it["fire"]:

@@ -1637,8 +1637,9 @@ def main():
     # The Houses and ADUs layers (houses.json) and the totals every page reads
     # (issue 123). If sorting failed today, yesterday's houses.json stands.
     if houses_ok:
-        home_rows = houses.write_layer(houses.layer_items(house_items, house_taken, shown_homes),
-                                       houses.load_areas())
+        layer = houses.layer_items(house_items, house_taken, shown_homes)
+        warnings.extend(houses.add_site_facts(layer))
+        home_rows = houses.write_layer(layer, houses.load_areas())
         print(f"Wrote houses.json: {sum(h['kind'] == 'house' for h in home_rows)} houses, "
               f"{sum(h['kind'] == 'adu' for h in home_rows)} ADUs.")
     else:

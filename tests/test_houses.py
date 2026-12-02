@@ -126,6 +126,17 @@ check(row["A5"]["kind"] == "adu" and row["H2"]["address"] == "123 W Main Ave", "
 text = open(tmp).read()
 check("Owner" not in text and "notes" not in text and "SFR" not in text, "no permit notes (owner and builder names) in the file")
 check(houses.load_layer(tmp) == rows, "reads back")
+def fake_zone(items):
+    for i in items: i.update(zone="R1", zoneBase="R1", zoneGroup="Residential")
+    return []
+def fake_transit(items):
+    for i in items: i["transitMiles"] = 0.3
+    return ["transit note"]
+check(houses.add_site_facts(layer, fake_zone, fake_transit) == ["transit note"], "zoning and transit looked up")
+rows = houses.write_layer(layer, areas, tmp)
+check(all(r["zoneBase"] == "R1" and r["transitMiles"] == 0.3 for r in rows), "and written to the layer file")
+check(houses.add_site_facts(layer, lambda i: 1 / 0, fake_transit)[0].startswith("Houses and ADUs: ZeroDivisionError"),
+      "a failed lookup is a warning, not a crash")
 fire = houses.collect({"F": rec("F", "OT-FIRE-26 New SFR")}, [])
 check(fire[0]["fire"], "fire rebuilds are flagged")
 
@@ -217,12 +228,28 @@ with sync_playwright() as pw:
     pg.wait_for_function(f"({count})('houses') === 0")
     note = pg.locator("#mapkey").inner_text()
     check("hidden by Building type" in note, f"the key names the filter that hid them: {note}")
+    pg.locator("#layers > summary").click(); pg.wait_for_selector("[data-homes-why]:not([hidden])")
+    why = pg.locator("[data-homes-why]").inner_text()
+    check("Hidden by Building type" in why and "Clear filters" in why, f"and so does the Layers panel: {why}")
+    pg.locator("[data-homes-clear]").click()
+    pg.wait_for_function(f"({count})('houses') === {n_house}")
+    check(pg.locator("[data-homes-why]").is_hidden(), "Clear filters there brings them back")
+    pg.keyboard.press("Escape")
+
+    # Zoning and Frequent transit filter the dots like projects (Dec. 2 fix).
+    rsf = sum(h["kind"] == "house" and h["zoneBase"] == "RSF" for h in homes_fx)
+    pg.goto(f"{SITE}/?zone=rsf&lines=houses"); pg.wait_for_function(ready)
+    pg.wait_for_function(f"({count})('houses') === {rsf}")
+    check("hidden by" not in pg.locator("#mapkey").inner_text(), "zoning doesn't hide them")
+    near = sum(h["kind"] == "house" and h["transitMiles"] <= 0.25 for h in homes_fx)
+    pg.goto(f"{SITE}/?transit=quarter&lines=houses"); pg.wait_for_function(ready)
+    pg.wait_for_function(f"({count})('houses') === {near}")
     pg.goto(f"{SITE}/?type=apartments&size=100&lines=houses"); pg.wait_for_function(ready)
     pg.wait_for_function(f"({count})('houses') === 0")
     check("hidden by Building type and Project size" in pg.locator("#mapkey").inner_text(), "two filters named")
     pg.goto(f"{SITE}/?stage=pre-application&lines=houses"); pg.wait_for_function(ready)
     pg.wait_for_function(f"({count})('houses') === 0")
-    check("No single-family homes or ADUs at the stages, places and distance picked." in pg.locator("#mapkey").inner_text(),
+    check("No single-family homes or ADUs match the stages, places, distance, zoning or transit picked." in pg.locator("#mapkey").inner_text(),
           "and says when the stage or place filters leave none")
 
     # Search never finds a house, and hides the dots while it's on.

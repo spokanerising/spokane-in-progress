@@ -3430,7 +3430,10 @@ function loadHomes() {
   homesFile.catch(() => { homesFile = null; });
   return homesFile;
 }
-const HOME_FILTERS = ["stage", "hood", "district"];
+// The filters houses and ADUs follow: stage, place, and (from the build's
+// zoning and transit lookups) Zoning and Frequent transit. The rest are
+// about projects (type, size, dates, density, designations) and hide them.
+const HOME_FILTERS = ["stage", "hood", "district", "zone", "transit"];
 const listJoin = (xs) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
 // What's hiding the dots, in the words on screen: ["Building type", "your search"].
 function homesHiddenBy() {
@@ -3441,7 +3444,8 @@ function homesHiddenBy() {
 }
 const homesHiddenByFilters = () =>
   Object.keys(FILTERS).some((k) => !HOME_FILTERS.includes(k) && filterOn(k)) || !!state.query.trim() || !!state.who;
-const asProject = (h) => ({ status: h.stage, neighborhoodCouncil: h.hood || null, councilDistrict: h.district ?? null, lat: h.lat, lng: h.lng });
+const asProject = (h) => ({ status: h.stage, neighborhoodCouncil: h.hood || null, councilDistrict: h.district ?? null, lat: h.lat, lng: h.lng,
+  zone: h.zone || "", zoneBase: h.zoneBase || "", zoneGroup: h.zoneGroup || "", transitMiles: Number.isFinite(h.transitMiles) ? h.transitMiles : null });
 function homesShown(kind) {
   if (homesHiddenByFilters()) return [];
   return (state.homes || []).filter((h) => h.kind === kind && nearOk(h)
@@ -3748,7 +3752,7 @@ function drawLayersPanel() {
   const notes = {
     "Who lives here": `Census figures are ${escapeHtml(vintage)} for each tract; hatching marks the least reliable ones.`,
     Places: "Names appear as you zoom in.",
-    "New homes": "Single-family homes and ADUs built one at a time, as small dots behind the projects. They count in the totals but have no pages; tap one for its permit. They follow the stage, place and Near filters; other filters and search hide them.",
+    "New homes": "Single-family homes and ADUs built one at a time, as small dots behind the projects. They count in the totals but have no pages; tap one for its permit. They follow the stage, place, Near, Zoning and Frequent transit filters; other filters and search hide them.",
   };
   const sect = (g) => {
     const shades = SHADES.filter((d) => d.group === g);
@@ -3761,6 +3765,7 @@ function drawLayersPanel() {
           ${shades.map((d) => layerRow("radio", d, "shade")).join("")}
           ${lines.map((d) => layerRow("checkbox", d)).join("")}
         </div>
+        ${lines.some((d) => d.dots) ? `<p class="picker__note picker__note--why" data-homes-why hidden></p>` : ""}
         ${notes[g] ? `<p class="picker__note">${notes[g]}</p>` : ""}
       </details>`;
   };
@@ -3780,6 +3785,19 @@ function syncLayersPanel() {
   const panel = document.getElementById("layers-panel");
   const details = document.getElementById("layers");
   if (!panel || !details || !details.open) return;
+  // Single-family homes and ADUs: say right here when filters hide them. On a
+  // phone this panel covers the map key, which says it too.
+  const why = panel.querySelector("[data-homes-why]");
+  if (why) {
+    const dotsOn = LINES.some((l) => l.dots && state.lines.has(l.key));
+    const by = dotsOn && state.homes ? homesHiddenBy() : [];
+    const none = dotsOn && state.homes && !by.length && filtersActive()
+      && !Object.values(HOME_LAYERS).some((k) => homesShown(k).length);
+    why.hidden = !(by.length || none);
+    why.innerHTML = by.length
+      ? `Hidden by ${escapeHtml(listJoin(by))}. <button type="button" class="linkbtn" data-homes-clear>Clear filters</button>`
+      : none ? `None match your filters. <button type="button" class="linkbtn" data-homes-clear>Clear filters</button>` : "";
+  }
   panel.querySelectorAll('input[name="shade"]').forEach((input) => { input.checked = input.value === (state.shade || ""); });
   const shown = state.onMap || [];
   LINES.forEach((l) => {
@@ -3833,6 +3851,9 @@ function wireLayers() {
     if (!details.open) return;
     drawLayersPanel();
     placeLayersPanel();
+  });
+  panel.addEventListener("click", (e) => {
+    if (e.target.closest("[data-homes-clear]")) { clearFilters(); syncLayersPanel(); }
   });
   panel.addEventListener("change", (e) => {
     const input = e.target;
@@ -3953,7 +3974,7 @@ function layerKeyHtml() {
       if (by.length) {
         html += `<p class="mapkey__note mapkey__note--homes">Single-family homes and ADUs are hidden by ${escapeHtml(listJoin(by))}. Clear ${by.length > 1 ? "those" : "it"} to see them.</p>`;
       } else if (!shown) {
-        html += `<p class="mapkey__note mapkey__note--homes">No single-family homes or ADUs at the stages, places and distance picked.</p>`;
+        html += `<p class="mapkey__note mapkey__note--homes">No single-family homes or ADUs match the stages, places, distance, zoning or transit picked.</p>`;
       }
     }
   }
