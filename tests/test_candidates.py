@@ -25,8 +25,9 @@ def row(key, units, address="", name="", description="", source="monthly permit 
     r.update(extra)
     return r
 
-def run(rows, records=None, projects=(), skipped=(), review=(), plats=()):
-    return c.finish(rows, records or {}, list(projects), set(skipped), list(review), plats=list(plats), today=TODAY)
+def run(rows, records=None, projects=(), skipped=(), review=(), plats=(), refs=None, lookup=None):
+    return c.finish(rows, records or {}, list(projects), set(skipped), list(review), plats=list(plats), today=TODAY,
+                    refs=refs or {}, lookup=lookup)
 
 def by_name(items):
     return {i["name"]: i for i in items}
@@ -150,5 +151,54 @@ check(items == [] and rep["dropped"]["projects you skipped"] == 1, "skipping any
 place = {"key": "B2406569BLDC", "kind": "place", "permits": ["B2406569BLDC"], "name": "4484 N WILLY LN", "address": "4484 N WILLY LN"}
 items, _ = run([row("B2406569BLDC", 4, "4484 N Willy Ln"), row("B2406570BLDC", 4, "4444 N Willy Ln")], review=[place])
 check(len(items) == 1 and not items[0].get("kind"), "a review item for a permit already listed isn't listed twice")
+
+# ---- phase 2: pins and parcels, asked once each -----------------------------------
+import json, tempfile
+cache = os.path.join(tempfile.mkdtemp(), "cache.json")
+asked = []
+def geo(address):
+    asked.append(("address", address))
+    if "DOWN" in address.upper():
+        raise RuntimeError("locators down")
+    return (47.6512345678, -117.41, address.upper()) if address.startswith("1015") else None
+def at(lat, lng):
+    asked.append(("at", lat, lng))
+    return "35333.1234"
+def pin(parcel):
+    asked.append(("parcel", parcel))
+    return (47.7, -117.3, "77 N NEW ST")
+look = c.Lookup(geocode=geo, parcel_at=at, parcel_pin=pin, path=cache, today=TODAY)
+r = look.locate({"address": "1015 E 36th Ave"})
+check(r["lat"] == 47.651235 and r["pinFrom"] == "address" and r["parcelId"] == "35333.1234" and r["parcelFrom"] == "pin",
+      f"address -> pin -> parcel {r}")
+r = look.locate({"address": "", "parcelId": "36321.0101"})
+check(r["lat"] == 47.7 and r["pinFrom"] == "parcel" and r["address"] == "77 N New St", f"parcel -> pin and address {r}")
+look.locate({"address": "9 W Nowhere St"}); look.locate({"address": "5 W Down St"})
+check(look.errors == 1 and look.asked == 5, (look.asked, look.errors))
+look.save()
+saved = json.load(open(cache))
+check(saved["address"]["9 W NOWHERE ST"] == {"value": None, "checked": "2026-12-01"} and "5 W DOWN ST" not in saved["address"],
+      "a miss is kept; a service that's down isn't recorded as a miss")
+asked.clear()
+again = c.Lookup(geocode=geo, parcel_at=at, parcel_pin=pin, path=cache, today=TODAY)
+r = again.locate({"address": "1015 E 36th Ave"}); again.locate({"address": "9 W Nowhere St"})
+check(asked == [] and r["parcelId"] == "35333.1234", f"answers and recent misses come from the file {asked}")
+later = c.Lookup(geocode=geo, parcel_at=at, parcel_pin=pin, path=cache, today=date(2027, 1, 15))
+later.locate({"address": "9 W Nowhere St"})
+check(asked == [("address", "9 W Nowhere St")], "a miss is asked again after 30 days")
+capped = c.Lookup(geocode=geo, parcel_at=at, parcel_pin=pin, path=os.path.join(tempfile.mkdtemp(), "c.json"), today=TODAY, max_new=1)
+r = capped.locate({"address": "1015 E 36th Ave"})
+check(capped.asked == 1 and "parcelId" not in r, "no more than max_new new questions a build")
+
+r = c.read_text({"units": None, "description": "New 3 story, 29 unit apartment building"})
+check(r["units"] == 29 and r["unitsFrom"] == "description" and r["stories"] == 3, f"homes and stories from text {r}")
+check(c.read_text({"units": 8, "description": "New 12 unit building"})["units"] == 8, "the report's count wins")
+
+refs = {"1015 E 36TH": [{"label": "MFTE contract (2025-02, 38 homes)", "url": "https://x/agenda.pdf"}]}
+look = c.Lookup(geocode=geo, parcel_at=at, parcel_pin=pin, path=os.path.join(tempfile.mkdtemp(), "c.json"), today=TODAY)
+items, rep = run([row("B2600050BLDC", 38, "1015 E 36th Ave")], refs=refs, lookup=look)
+labels = [f["label"] for f in items[0]["found"]]
+check(labels == ["Pin from the address", "Parcel 35333.1234", "MFTE contract (2025-02, 38 homes)"], labels)
+check(rep["pins"]["address lookup"] == 1 and rep["lookups"] == {"asked": 2, "errors": 0}, rep)
 
 print(f"{ok} checks passed")

@@ -214,6 +214,7 @@
         <small>${esc([c.name && c.address && c.name !== c.address ? c.address : "", c.units ? `${c.units} ${c.units === 1 ? "new home" : "homes"}` : "", c.projectType, c.status].filter(Boolean).join(" · "))}</small>
         <small>${esc((c.permits || []).join(", "))}${c.members ? ` (${c.members.length} permits grouped${c.plat ? `, ${esc(c.plat)}` : ""})` : ""}</small>
         <small>${esc(c.source)}${c.date ? ` · ${esc(c.date)}` : ""}${c.url && c.kind !== "fix" ? ` · ${link(c.url, "The city's permit page")}` : ""}${c.reportUrl ? ` · ${link(c.reportUrl, "Report")}` : ""}</small>
+        ${(c.found || []).length ? `<small class="admin__found">Found: ${c.found.map((f) => f.url ? link(f.url, esc(f.label)) : esc(f.label)).join(" · ")}</small>` : ""}
         ${partOf(c)}</span>
       <span class="admin__btns">${c.kind === "fix" ? `<a class="btn btn--ink" href="${esc(c.url)}" target="_blank" rel="noopener">Edit the file</a>`
         : `<button type="button" class="btn btn--ink" data-add="${esc(c.key)}"${email ? "" : " disabled"}>Add to the map</button>`}
