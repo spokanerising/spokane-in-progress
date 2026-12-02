@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-01T08:14:06.427841+00:00",
+  "builtAt": "2026-12-02T06:42:48.935199+00:00",
   "sourceDates": {
     "monthlyTables": "2026-08-01",
     "zoning": "2026-11-27",
@@ -43,7 +43,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-11-28",
       "stageSource": "city permit records: water meter permit filed since the building permit",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Apartments",
       "units": 24,
       "unitsSource": "city monthly permit report (as of 2026-05-31)",
@@ -237,7 +237,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-11-28",
       "stageSource": "city permit records: water meter permit filed since the building permit",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Apartments",
       "units": 236,
       "unitsSource": "city monthly permit report (as of 2026-05-31)",
@@ -735,7 +735,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-11-28",
       "stageSource": "city permit records: water meter permit filed since the building permit",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Apartments",
       "units": 22,
       "unitsSource": "city weekly permit report",
@@ -963,7 +963,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-11-28",
       "stageSource": "city permit records: water meter permit filed since the building permit",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -1131,7 +1131,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-11-28",
       "stageSource": "city permit records: water meter permit filed since the building permit",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -1345,6 +1345,7 @@
       "parcels": [
         "35022.2001"
       ],
+      "acres": 4.42,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -1354,6 +1355,10 @@
       "transitRoutes": [
         "33"
       ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 69600,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -1404,7 +1409,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-11-23",
       "stageSource": "city permit records: 4 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Conversion or addition",
       "units": 96,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -1760,6 +1765,8 @@
       "parcels": [
         "35212.0315"
       ],
+      "acres": 0.07,
+      "homesPerAcre": 342.9,
       "zone": "CC1-EC",
       "zoneBase": "CC1",
       "zoneGroup": "Centers & Corridors",
@@ -1769,6 +1776,16 @@
       "transitRoutes": [
         "9"
       ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 30310,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2022-10-06",
+        "price": 330000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 1,
         "school": 0,
@@ -1829,7 +1846,7 @@
       "status": "Applied",
       "statusUpdated": "2026-11-18",
       "stageSource": "city permit records: in plan review",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Fiveplex or sixplex",
       "units": 12,
       "unitsSource": "edited by hand on 2026-11-27",
@@ -2027,7 +2044,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-11-17",
       "stageSource": "city permit records: 2 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Townhomes",
       "units": 3,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -2289,7 +2306,7 @@
       "status": "Approved",
       "statusUpdated": "2026-11-17",
       "stageSource": "city permit records: building permit issued",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "city weekly permit report",
@@ -2462,7 +2479,7 @@
       "status": "Applied",
       "statusUpdated": "2026-11-12",
       "stageSource": "city permit records: in plan review",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Apartments",
       "units": 18,
       "unitsSource": "edited by hand on 2026-11-27",
@@ -2797,6 +2814,8 @@
       "parcels": [
         "26273.4201"
       ],
+      "acres": 0.98,
+      "homesPerAcre": 6.1,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -2806,6 +2825,16 @@
       "transitRoutes": [
         "33"
       ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 148810,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2001-01-24",
+        "price": 37600,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -2868,7 +2897,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-11-06",
       "stageSource": "city permit records: 2 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -3063,6 +3092,7 @@
       "parcels": [
         "35073.4607"
       ],
+      "acres": 0.09,
       "zone": "CC2-DC",
       "zoneBase": "CC2",
       "zoneGroup": "Centers & Corridors",
@@ -3072,6 +3102,16 @@
       "transitRoutes": [
         "4"
       ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 38000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2020-06-05",
+        "price": 413000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 0,
         "school": 4,
@@ -3132,7 +3172,7 @@
       "status": "Applied",
       "statusUpdated": "2026-11-05",
       "stageSource": "city permit records: in plan review",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "House + ADU",
       "units": 2,
       "unitsSource": "permit description",
@@ -3261,7 +3301,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-11-05",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -3409,7 +3449,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-10-26",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Fiveplex or sixplex",
       "units": 6,
       "unitsSource": "permit description",
@@ -3550,7 +3590,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-10-15",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Townhomes",
       "units": 12,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -3726,7 +3766,7 @@
       "status": "Applied",
       "statusUpdated": "2026-10-01",
       "stageSource": "city permit records: in plan review",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -3863,7 +3903,7 @@
       "status": "Applied",
       "statusUpdated": "2026-09-28",
       "stageSource": "city permit records: in plan review",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "permit description",
@@ -4035,7 +4075,7 @@
       "status": "Applied",
       "statusUpdated": "2026-09-28",
       "stageSource": "city permit records: in plan review",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Townhomes",
       "units": 11,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -4243,7 +4283,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-09-25",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Not yet known",
       "units": null,
       "unitsSource": "",
@@ -4393,7 +4433,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-09-16",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Not yet known",
       "units": null,
       "unitsSource": "",
@@ -4543,7 +4583,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-09-16",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Apartments",
       "units": null,
       "unitsSource": "",
@@ -4680,7 +4720,7 @@
       "status": "Applied",
       "statusUpdated": "2026-09-15",
       "stageSource": "city permit records: in plan review",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Triplex or fourplex",
       "units": 3,
       "unitsSource": "permit description",
@@ -4815,7 +4855,7 @@
       "status": "Applied",
       "statusUpdated": "2026-09-08",
       "stageSource": "city permit records: in plan review",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Townhomes",
       "units": 3,
       "unitsSource": "permit description",
@@ -4956,7 +4996,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-09-03",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Not yet known",
       "units": null,
       "unitsSource": "",
@@ -5078,7 +5118,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-09-02",
       "stageSource": "city permit records: 2 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Townhomes",
       "units": 2,
       "unitsSource": "permit description",
@@ -5403,7 +5443,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-08-26",
       "stageSource": "city permit records: 3 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "city weekly permit report",
@@ -5764,7 +5804,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-08-19",
       "stageSource": "city permit records: 1 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Fiveplex or sixplex",
       "units": 32,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -5784,16 +5824,6 @@
         "Z25-461BLA",
         "B2516032PRKG",
         "P2505664PDEV",
-        "P2604958SEFC",
-        "P2604959SEBL",
-        "P2604960SEBL",
-        "P2604961SEBL",
-        "P2604964WTAP",
-        "P2604965WMTR",
-        "P2604966WTAP",
-        "P2604967WTAP",
-        "P2604968WMTR",
-        "P2604969WMTR",
         "P2604973SEFC",
         "P2604974SEBL",
         "P2604975SEBL",
@@ -5804,6 +5834,16 @@
         "P2604980WMTR",
         "P2604981WTAP",
         "P2604982WMTR",
+        "P2604958SEFC",
+        "P2604959SEBL",
+        "P2604960SEBL",
+        "P2604961SEBL",
+        "P2604964WTAP",
+        "P2604965WMTR",
+        "P2604966WTAP",
+        "P2604967WTAP",
+        "P2604968WMTR",
+        "P2604969WMTR",
         "B2612927ELEC"
       ],
       "permits": [
@@ -5899,76 +5939,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PDE&capID2=00000&capID3=00054&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "P2604958SEFC",
-          "type": "Sewer Full Connect",
-          "status": "Issued",
-          "opened": "2026-08-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01814&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604959SEBL",
-          "type": "Sewer Building Line",
-          "status": "Issued",
-          "opened": "2026-08-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01815&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604960SEBL",
-          "type": "Sewer Building Line",
-          "status": "Issued",
-          "opened": "2026-08-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01816&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604961SEBL",
-          "type": "Sewer Building Line",
-          "status": "Issued",
-          "opened": "2026-08-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01817&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604964WTAP",
-          "type": "Water Tap Permit",
-          "status": "Final",
-          "opened": "2026-08-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00441&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604965WMTR",
-          "type": "Water Meter Permit",
-          "status": "Issued",
-          "opened": "2026-08-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00282&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604966WTAP",
-          "type": "Water Tap Permit",
-          "status": "Final",
-          "opened": "2026-08-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00442&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604967WTAP",
-          "type": "Water Tap Permit",
-          "status": "Final",
-          "opened": "2026-08-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00443&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604968WMTR",
-          "type": "Water Meter Permit",
-          "status": "Issued",
-          "opened": "2026-08-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00283&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604969WMTR",
-          "type": "Water Meter Permit",
-          "status": "Issued",
-          "opened": "2026-08-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00284&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "P2604973SEFC",
           "type": "Sewer Full Connect",
           "status": "Issued",
@@ -6037,6 +6007,76 @@
           "status": "Issued",
           "opened": "2026-08-28",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00287&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604958SEFC",
+          "type": "Sewer Full Connect",
+          "status": "Issued",
+          "opened": "2026-08-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01814&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604959SEBL",
+          "type": "Sewer Building Line",
+          "status": "Issued",
+          "opened": "2026-08-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01815&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604960SEBL",
+          "type": "Sewer Building Line",
+          "status": "Issued",
+          "opened": "2026-08-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01816&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604961SEBL",
+          "type": "Sewer Building Line",
+          "status": "Issued",
+          "opened": "2026-08-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01817&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604964WTAP",
+          "type": "Water Tap Permit",
+          "status": "Final",
+          "opened": "2026-08-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00441&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604965WMTR",
+          "type": "Water Meter Permit",
+          "status": "Issued",
+          "opened": "2026-08-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00282&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604966WTAP",
+          "type": "Water Tap Permit",
+          "status": "Final",
+          "opened": "2026-08-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00442&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604967WTAP",
+          "type": "Water Tap Permit",
+          "status": "Final",
+          "opened": "2026-08-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00443&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604968WMTR",
+          "type": "Water Meter Permit",
+          "status": "Issued",
+          "opened": "2026-08-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00283&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604969WMTR",
+          "type": "Water Meter Permit",
+          "status": "Issued",
+          "opened": "2026-08-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00284&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2612927ELEC",
@@ -6183,7 +6223,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-08-12",
       "stageSource": "city permit records: 3 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -6378,7 +6418,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-08-11",
       "stageSource": "city permit records: 4 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Apartments",
       "units": 20,
       "unitsSource": "city weekly permit report",
@@ -6693,7 +6733,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-08-06",
       "stageSource": "city permit records: 6 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Triplex or fourplex",
       "units": 8,
       "unitsSource": "city weekly permit report",
@@ -6702,12 +6742,12 @@
       "permitNumbers": [
         "B2515401BLDC",
         "B2515403BLDC",
-        "P2604656SEFC",
-        "P2604657WTAP",
-        "P2604658WMTR",
         "P2604653WTAP",
         "P2604654WMTR",
         "P2604655SEFC",
+        "P2604656SEFC",
+        "P2604657WTAP",
+        "P2604658WMTR",
         "B2612205ELEC",
         "B2613860PLMB",
         "B2613861MECH",
@@ -6731,27 +6771,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BCN&capID2=00000&capID3=00413&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "P2604656SEFC",
-          "type": "Sewer Full Connect",
-          "status": "Pending",
-          "opened": "2026-08-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01713&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604657WTAP",
-          "type": "Water Tap Permit",
-          "status": "Pending",
-          "opened": "2026-08-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00431&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604658WMTR",
-          "type": "Water Meter Permit",
-          "status": "Pending",
-          "opened": "2026-08-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00267&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "P2604653WTAP",
           "type": "Water Tap Permit",
           "status": "Issued",
@@ -6771,6 +6790,27 @@
           "status": "Issued",
           "opened": "2026-08-14",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01712&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604656SEFC",
+          "type": "Sewer Full Connect",
+          "status": "Pending",
+          "opened": "2026-08-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01713&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604657WTAP",
+          "type": "Water Tap Permit",
+          "status": "Pending",
+          "opened": "2026-08-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00431&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604658WMTR",
+          "type": "Water Meter Permit",
+          "status": "Pending",
+          "opened": "2026-08-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00267&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2612205ELEC",
@@ -6969,7 +7009,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-08-05",
       "stageSource": "city permit records: electrical permit for the new building issued (the building permit isn't on the city's map)",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Apartments",
       "units": 156,
       "unitsSource": "electrical permit description",
@@ -7794,7 +7834,7 @@
       "status": "Approved",
       "statusUpdated": "2026-07-27",
       "stageSource": "city permit records: building permit issued",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Apartments",
       "units": 82,
       "unitsSource": "city weekly permit report",
@@ -7989,7 +8029,7 @@
       "status": "Complete",
       "statusUpdated": "2026-07-27",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -8097,6 +8137,8 @@
       "parcels": [
         "26244.4413"
       ],
+      "acres": 0.15,
+      "homesPerAcre": 13.3,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -8106,6 +8148,8 @@
       "transitRoutes": [
         "4"
       ],
+      "landValue": 130000,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -8338,7 +8382,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-07-10",
       "stageSource": "city permit records: 1 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Apartments",
       "units": 47,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -8878,7 +8922,7 @@
       "status": "Complete",
       "statusUpdated": "2026-07-09",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -8986,6 +9030,8 @@
       "parcels": [
         "26244.4411"
       ],
+      "acres": 0.14,
+      "homesPerAcre": 14.3,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -8995,6 +9041,8 @@
       "transitRoutes": [
         "4"
       ],
+      "landValue": 130000,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -9057,7 +9105,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-07-01",
       "stageSource": "city permit records: 4 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -9799,7 +9847,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-06-22",
       "stageSource": "city permit records: 5 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "city weekly permit report",
@@ -10024,7 +10072,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-06-19",
       "stageSource": "city permit records: 5 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -10556,7 +10604,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-06-10",
       "stageSource": "city permit records: 4 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Apartments",
       "units": 30,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -10893,7 +10941,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-06-01",
       "stageSource": "city permit records: electrical permit for the new building issued (the building permit isn't on the city's map)",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Duplex",
       "units": 4,
       "unitsSource": "electrical permit description",
@@ -11001,6 +11049,8 @@
       "parcels": [
         "34062.0427"
       ],
+      "acres": 0.16,
+      "homesPerAcre": 25.0,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -11010,6 +11060,14 @@
       "transitRoutes": [
         "4"
       ],
+      "landValue": 135000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2022-09-20",
+        "price": 70000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 1,
         "school": 0,
@@ -12011,7 +12069,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-05-28",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -12150,7 +12208,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-05-27",
       "stageSource": "city permit records: 11 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "city weekly permit report",
@@ -12610,7 +12668,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-05-20",
       "stageSource": "city permit records: 1 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Fiveplex or sixplex",
       "units": 12,
       "unitsSource": "city monthly permit report (as of 2026-05-31)",
@@ -12852,7 +12910,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-05-20",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Fiveplex or sixplex",
       "units": 6,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -13144,7 +13202,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-05-15",
       "stageSource": "city permit records: water meter permit filed since the building permit",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Duplex",
       "units": 8,
       "unitsSource": "permit description",
@@ -13324,6 +13382,8 @@
       "parcels": [
         "35162.3318"
       ],
+      "acres": 0.16,
+      "homesPerAcre": 50.0,
       "zone": "RMF",
       "zoneBase": "RMF",
       "zoneGroup": "Residential",
@@ -13333,6 +13393,14 @@
       "transitRoutes": [
         "1"
       ],
+      "landValue": 80000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2025-09-29",
+        "price": 50000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 2,
         "school": 2,
@@ -13577,7 +13645,7 @@
       "status": "Approved",
       "statusUpdated": "2026-05-14",
       "stageSource": "city permit records: building permit issued",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -13645,6 +13713,8 @@
       "parcels": [
         "35193.2902"
       ],
+      "acres": 0.15,
+      "homesPerAcre": 13.3,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -13654,6 +13724,16 @@
       "transitRoutes": [
         "4"
       ],
+      "siteUse": "Building with two to four homes",
+      "siteUseWhen": "now",
+      "landValue": 105000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2020-10-27",
+        "price": 300000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 2,
         "school": 1,
@@ -13914,7 +13994,7 @@
       "status": "Complete",
       "statusUpdated": "2026-05-11",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Apartments",
       "units": 42,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -14222,7 +14302,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-05-05",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -14355,7 +14435,7 @@
       "lng": -117.40965627188935,
       "status": "Under Construction",
       "statusUpdated": "2026-04-30",
-      "stageSource": "city permit records: 1 trade permit(s) issued since the building permit",
+      "stageSource": "city permit records: 4 trade permit(s) issued since the building permit",
       "lastVerified": "2026-08-28",
       "projectType": "Triplex or fourplex",
       "units": 3,
@@ -14377,6 +14457,9 @@
         "P2606042WMTR",
         "P2606043WMTR",
         "B2613231ELEC",
+        "B2619121PLMB",
+        "B2619120PLMB",
+        "B2619118PLMB",
         "B2606311BLDC"
       ],
       "permits": [
@@ -14477,6 +14560,27 @@
           "status": "Issued",
           "opened": "2026-08-25",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=04568&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2619121PLMB",
+          "type": "Plumbing Permit",
+          "status": "Issued",
+          "opened": "2026-11-30",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=01148&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2619120PLMB",
+          "type": "Plumbing Permit",
+          "status": "Issued",
+          "opened": "2026-11-30",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=01147&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2619118PLMB",
+          "type": "Plumbing Permit",
+          "status": "Issued",
+          "opened": "2026-11-30",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=01146&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2606311BLDC",
@@ -14637,7 +14741,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-04-17",
       "stageSource": "city permit records: electrical permit for the new building issued (the building permit isn't on the city's map)",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Apartments",
       "units": 88,
       "unitsSource": "electrical permit description",
@@ -14905,6 +15009,8 @@
       "parcels": [
         "35064.3614"
       ],
+      "acres": 4.71,
+      "homesPerAcre": 18.7,
       "zone": "RMF",
       "zoneBase": "RMF",
       "zoneGroup": "Residential",
@@ -14914,6 +15020,14 @@
       "transitRoutes": [
         "4"
       ],
+      "landValue": 307750,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2023-09-23",
+        "price": 300000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 1,
         "school": 1,
@@ -14979,7 +15093,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-04-17",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Senior & group living",
       "units": 9,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -15168,7 +15282,7 @@
       "status": "Complete",
       "statusUpdated": "2026-04-14",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -15268,6 +15382,8 @@
       "parcels": [
         "25132.2705"
       ],
+      "acres": 0.14,
+      "homesPerAcre": 14.3,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -15277,6 +15393,14 @@
       "transitRoutes": [
         "21"
       ],
+      "landValue": 90000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2022-12-22",
+        "price": 95000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 0,
         "school": 1,
@@ -15342,7 +15466,7 @@
       "status": "Complete",
       "statusUpdated": "2026-04-08",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -15482,6 +15606,8 @@
       "parcels": [
         "25021.0619"
       ],
+      "acres": 0.2,
+      "homesPerAcre": 10.0,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -15491,6 +15617,8 @@
       "transitRoutes": [
         "33"
       ],
+      "landValue": 75000,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 1,
         "school": 2,
@@ -15561,7 +15689,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-04-03",
       "stageSource": "city permit records: 2 of 6 buildings finaled",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Townhomes",
       "units": 10,
       "unitsSource": "city weekly permit report, permit description",
@@ -16044,7 +16172,7 @@
       "status": "Complete",
       "statusUpdated": "2026-04-03",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -16239,7 +16367,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-03-27",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Conversion or addition",
       "units": 29,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -16315,6 +16443,8 @@
       "parcels": [
         "35163.3001"
       ],
+      "acres": 2.5,
+      "homesPerAcre": 11.6,
       "zone": "CC1-EC",
       "zoneBase": "CC1",
       "zoneGroup": "Centers & Corridors",
@@ -16324,6 +16454,16 @@
       "transitRoutes": [
         "9"
       ],
+      "siteUse": "Wholesale business",
+      "siteUseWhen": "now",
+      "landValue": 380630,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2020-04-14",
+        "price": 950000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 1,
         "school": 0,
@@ -16384,7 +16524,7 @@
       "status": "Complete",
       "statusUpdated": "2026-03-20",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -16492,6 +16632,8 @@
       "parcels": [
         "35342.2827"
       ],
+      "acres": 0.14,
+      "homesPerAcre": 14.3,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -16501,6 +16643,8 @@
       "transitRoutes": [
         "4"
       ],
+      "landValue": 120000,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 2,
         "school": 1,
@@ -16567,7 +16711,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-03-18",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Not yet known",
       "units": null,
       "unitsSource": "",
@@ -16705,7 +16849,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-03-16",
       "stageSource": "city permit records: 4 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -16926,7 +17070,7 @@
       "status": "Applied",
       "statusUpdated": "2026-03-16",
       "stageSource": "city permit records: in plan review",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Apartments",
       "units": 8,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -17146,7 +17290,7 @@
       "status": "Complete",
       "statusUpdated": "2026-03-15",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -17262,6 +17406,8 @@
       "parcels": [
         "25261.1728"
       ],
+      "acres": 0.15,
+      "homesPerAcre": 13.3,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -17271,6 +17417,14 @@
       "transitRoutes": [
         "20"
       ],
+      "landValue": 100000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2025-05-14",
+        "price": 100000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -17341,7 +17495,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-03-12",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Apartments",
       "units": 24,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -17516,7 +17670,7 @@
       "status": "Complete",
       "statusUpdated": "2026-03-11",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Apartments",
       "units": 30,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -17704,6 +17858,8 @@
       "parcels": [
         "34031.9114"
       ],
+      "acres": 2.96,
+      "homesPerAcre": 10.1,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -17713,6 +17869,14 @@
       "transitRoutes": [
         "4"
       ],
+      "landValue": 774210,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2022-07-27",
+        "price": 900000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -17898,7 +18062,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-02-25",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "permit description",
@@ -18033,7 +18197,7 @@
       "status": "Approved",
       "statusUpdated": "2026-02-24",
       "stageSource": "city permit records: plan review approved",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Senior & group living",
       "units": 10,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -18175,7 +18339,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-02-24",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Townhomes",
       "units": 8,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -18373,7 +18537,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-02-24",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Triplex or fourplex",
       "units": 6,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -18433,6 +18597,8 @@
       "parcels": [
         "35084.2909"
       ],
+      "acres": 0.15,
+      "homesPerAcre": 40.0,
       "zone": "CA1",
       "zoneBase": "CA1",
       "zoneGroup": "Centers & Corridors",
@@ -18442,6 +18608,16 @@
       "transitRoutes": [
         "28"
       ],
+      "siteUse": "Single-family home",
+      "siteUseWhen": "now",
+      "landValue": 75000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2023-01-19",
+        "price": 338000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 1,
         "school": 3,
@@ -18502,7 +18678,7 @@
       "status": "Approved",
       "statusUpdated": "2026-02-12",
       "stageSource": "city permit records: building permit issued",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Apartments",
       "units": 24,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -18717,7 +18893,7 @@
       "status": "Complete",
       "statusUpdated": "2026-02-05",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -18833,6 +19009,8 @@
       "parcels": [
         "26244.4412"
       ],
+      "acres": 0.18,
+      "homesPerAcre": 11.1,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -18842,6 +19020,8 @@
       "transitRoutes": [
         "4"
       ],
+      "landValue": 130000,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -18899,7 +19079,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-02-02",
       "stageSource": "city permit records: 9 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Townhomes",
       "units": 3,
       "unitsSource": "permit description",
@@ -18909,23 +19089,23 @@
         "B2510514BLDR",
         "B2510834BLDR",
         "B2510838BLDR",
+        "P2507070SEFC",
+        "P2507072WTAP",
+        "P2507073WTAP",
         "P2507068SEFC",
         "P2507071WTAP",
         "P2507074WMTR",
         "P2507075WMTR",
         "P2507076WMTR",
-        "P2507070SEFC",
-        "P2507072WTAP",
-        "P2507073WTAP",
         "B2601486ELEC",
-        "B2605081MECH",
         "B2605082MECH",
         "B2605083MECH",
+        "B2605081MECH",
         "B2606350ELEC",
         "B2606351ELEC",
-        "B2607119PLMB",
         "B2607120PLMB",
-        "B2607121PLMB"
+        "B2607121PLMB",
+        "B2607119PLMB"
       ],
       "permits": [
         {
@@ -18948,6 +19128,27 @@
           "status": "Issued",
           "opened": "2025-07-01",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=00752&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2507070SEFC",
+          "type": "Sewer Full Connect",
+          "status": "Final",
+          "opened": "2025-12-29",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PSB&capID2=00000&capID3=02589&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2507072WTAP",
+          "type": "Water Tap Permit",
+          "status": "Final",
+          "opened": "2025-12-29",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00661&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2507073WTAP",
+          "type": "Water Tap Permit",
+          "status": "Final",
+          "opened": "2025-12-29",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00662&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "P2507068SEFC",
@@ -18985,39 +19186,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWM&capID2=00000&capID3=00495&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "P2507070SEFC",
-          "type": "Sewer Full Connect",
-          "status": "Final",
-          "opened": "2025-12-29",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PSB&capID2=00000&capID3=02589&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2507072WTAP",
-          "type": "Water Tap Permit",
-          "status": "Final",
-          "opened": "2025-12-29",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00661&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2507073WTAP",
-          "type": "Water Tap Permit",
-          "status": "Final",
-          "opened": "2025-12-29",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00662&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2601486ELEC",
           "type": "Electrical ePermit-New Bldgs & Addtns",
           "status": "Issued",
           "opened": "2026-02-02",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00542&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2605081MECH",
-          "type": "Mechanical Permit",
-          "status": "Issued",
-          "opened": "2026-04-09",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01378&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2605082MECH",
@@ -19034,6 +19207,13 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01380&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
+          "id": "B2605081MECH",
+          "type": "Mechanical Permit",
+          "status": "Issued",
+          "opened": "2026-04-09",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01378&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
           "id": "B2606350ELEC",
           "type": "Electrical ePermit-New Bldgs & Addtns",
           "status": "Issued",
@@ -19048,13 +19228,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=02305&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2607119PLMB",
-          "type": "Plumbing Permit",
-          "status": "Issued",
-          "opened": "2026-05-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00424&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2607120PLMB",
           "type": "Plumbing Permit",
           "status": "Issued",
@@ -19067,6 +19240,13 @@
           "status": "Issued",
           "opened": "2026-05-14",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00426&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2607119PLMB",
+          "type": "Plumbing Permit",
+          "status": "Issued",
+          "opened": "2026-05-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00424&agencyCode=SPOKANE&IsToShowInspection="
         }
       ],
       "drbFile": "",
@@ -19202,7 +19382,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-01-30",
       "stageSource": "city permit records: 6 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "permit description",
@@ -19447,7 +19627,7 @@
       "status": "Complete",
       "statusUpdated": "2026-01-28",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "city weekly permit report",
@@ -19554,6 +19734,8 @@
       "parcels": [
         "35211.5414"
       ],
+      "acres": 0.11,
+      "homesPerAcre": 18.2,
       "zone": "R2",
       "zoneBase": "R2",
       "zoneGroup": "Residential",
@@ -19563,6 +19745,8 @@
       "transitRoutes": [
         "9"
       ],
+      "landValue": 60000,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -19638,7 +19822,7 @@
       "status": "Complete",
       "statusUpdated": "2026-01-23",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Conversion or addition",
       "units": 2,
       "unitsSource": "permit description",
@@ -19754,6 +19938,8 @@
       "parcels": [
         "35084.2806"
       ],
+      "acres": 0.24,
+      "homesPerAcre": 8.3,
       "zone": "RMF-40",
       "zoneBase": "RMF",
       "zoneGroup": "Residential",
@@ -19763,6 +19949,14 @@
       "transitRoutes": [
         "28"
       ],
+      "landValue": 80000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2025-08-13",
+        "price": 394500,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 1,
         "school": 3,
@@ -19824,7 +20018,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-01-23",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Townhomes",
       "units": null,
       "unitsSource": "",
@@ -19953,7 +20147,7 @@
       "status": "Applied",
       "statusUpdated": "2026-01-21",
       "stageSource": "city permit records: in plan review",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Conversion or addition",
       "units": 40,
       "unitsSource": "city monthly permit report (as of 2026-05-31)",
@@ -20157,7 +20351,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-01-20",
       "stageSource": "city permit records: 3 of 6 buildings finaled",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Townhomes",
       "units": 24,
       "unitsSource": "city weekly permit report, permit description",
@@ -20427,7 +20621,7 @@
       "status": "Complete",
       "statusUpdated": "2026-01-14",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Duplex",
       "units": 4,
       "unitsSource": "permit description",
@@ -20587,6 +20781,8 @@
         "35272.5003",
         "35272.5002"
       ],
+      "acres": 0.14,
+      "homesPerAcre": 28.6,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -20596,6 +20792,8 @@
       "transitRoutes": [
         "9"
       ],
+      "landValue": 240000,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 0,
         "school": 2,
@@ -20661,7 +20859,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-01-12",
       "stageSource": "city permit records: 3 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -20829,7 +21027,7 @@
       "status": "Approved",
       "statusUpdated": "2025-11-05",
       "stageSource": "city permit records: building permit issued",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "city weekly permit report",
@@ -20999,7 +21197,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-10-29",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Apartments",
       "units": 16,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -21297,7 +21495,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-10-14",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Apartments",
       "units": 18,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -21434,7 +21632,7 @@
       "status": "Complete",
       "statusUpdated": "2025-10-13",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "city weekly permit report",
@@ -21645,7 +21843,7 @@
       "status": "Approved",
       "statusUpdated": "2025-10-08",
       "stageSource": "city permit records: plan review approved",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Townhomes",
       "units": 2,
       "unitsSource": "permit description",
@@ -21798,7 +21996,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-10-07",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Not yet known",
       "units": 0,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -21946,7 +22144,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-10-07",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Apartments",
       "units": 8,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -22006,6 +22204,8 @@
       "parcels": [
         "35074.5601"
       ],
+      "acres": 0.34,
+      "homesPerAcre": 23.5,
       "zone": "O-55",
       "zoneBase": "O",
       "zoneGroup": "Commercial & mixed use",
@@ -22015,6 +22215,16 @@
       "transitRoutes": [
         "25"
       ],
+      "siteUse": "Office (finance)",
+      "siteUseWhen": "now",
+      "landValue": 105000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2019-10-25",
+        "price": 490000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 0,
         "school": 2,
@@ -22075,7 +22285,7 @@
       "status": "Approved",
       "statusUpdated": "2025-09-26",
       "stageSource": "city permit records: building permit issued",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Townhomes",
       "units": 4,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -22305,7 +22515,7 @@
       "status": "Under Construction",
       "statusUpdated": "2025-09-25",
       "stageSource": "city permit records: 6 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Townhomes",
       "units": null,
       "unitsSource": "",
@@ -22682,7 +22892,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-09-03",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Apartments",
       "units": null,
       "unitsSource": "",
@@ -22873,7 +23083,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-08-26",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Townhomes",
       "units": 4,
       "unitsSource": "edited by hand on 2026-11-27",
@@ -23067,7 +23277,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-08-26",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Cottage housing",
       "units": null,
       "unitsSource": "",
@@ -23215,7 +23425,7 @@
       "status": "Approved",
       "statusUpdated": "2025-08-22",
       "stageSource": "city permit records: building permit issued",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -23352,7 +23562,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-07-21",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Townhomes",
       "units": 6,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -23525,7 +23735,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-07-15",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Apartments",
       "units": 14,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -23714,7 +23924,7 @@
       "status": "Under Construction",
       "statusUpdated": "2025-07-14",
       "stageSource": "city permit records: 1 of 2 buildings finaled",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Conversion or addition",
       "units": 5,
       "unitsSource": "city weekly permit report, permit description",
@@ -23803,7 +24013,7 @@
         {
           "id": "B2617547FENC",
           "type": "Fence Permit",
-          "status": "Issued",
+          "status": "Final",
           "opened": "2026-11-02",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BFE&capID2=00000&capID3=00468&agencyCode=SPOKANE&IsToShowInspection="
         },
@@ -23885,6 +24095,8 @@
       "parcels": [
         "35073.3605"
       ],
+      "acres": 0.14,
+      "homesPerAcre": 35.7,
       "zone": "RHD-55",
       "zoneBase": "RHD",
       "zoneGroup": "Residential",
@@ -23894,6 +24106,14 @@
       "transitRoutes": [
         "4"
       ],
+      "landValue": 65000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2023-08-25",
+        "price": 190000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 0,
         "school": 2,
@@ -23974,7 +24194,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-07-09",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Fiveplex or sixplex",
       "units": 5,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -24111,7 +24331,7 @@
       "status": "Under Construction",
       "statusUpdated": "2025-06-27",
       "stageSource": "city permit records: 17 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Triplex or fourplex",
       "units": 12,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -24605,7 +24825,7 @@
       "status": "Under Construction",
       "statusUpdated": "2025-06-24",
       "stageSource": "city permit records: 2 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Conversion or addition",
       "units": 8,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -24877,7 +25097,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-06-20",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Townhomes",
       "units": 6,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -25062,7 +25282,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-06-17",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Cottage housing",
       "units": null,
       "unitsSource": "",
@@ -25197,7 +25417,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-06-03",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Apartments",
       "units": 53,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -25373,7 +25593,7 @@
       "status": "Under Construction",
       "statusUpdated": "2025-05-19",
       "stageSource": "city permit records: 4 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -25562,7 +25782,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-05-07",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Conversion or addition",
       "units": 10,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -25646,6 +25866,8 @@
       "parcels": [
         "35184.1307"
       ],
+      "acres": 0.15,
+      "homesPerAcre": 66.7,
       "zone": "DTC",
       "zoneBase": "DTC",
       "zoneGroup": "Downtown",
@@ -25655,6 +25877,16 @@
       "transitRoutes": [
         "9"
       ],
+      "siteUse": "Retail - general mrchds",
+      "siteUseWhen": "now",
+      "landValue": 422400,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2025-02-06",
+        "price": 1550000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 1,
         "school": 2,
@@ -25720,7 +25952,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-03-25",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Apartments",
       "units": 101,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -25893,7 +26125,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-03-21",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Townhomes",
       "units": 8,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -26038,7 +26270,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-03-06",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Apartments",
       "units": 76,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -26298,7 +26530,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-02-07",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Apartments",
       "units": 30,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -26441,7 +26673,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-02-07",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Townhomes",
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
@@ -26577,7 +26809,7 @@
       "status": "Applied",
       "statusUpdated": "2025-02-06",
       "stageSource": "city permit records: in plan review",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Apartments",
       "units": 64,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -26752,7 +26984,7 @@
       "status": "Under Construction",
       "statusUpdated": "2025-01-22",
       "stageSource": "city permit records: 10 of 18 buildings finaled",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -26806,9 +27038,9 @@
         "P2403194WTAP",
         "P2403195WTAP",
         "P2403202WTAP",
+        "P2406685WMTR",
         "P2406687WMTR",
         "P2406688WMTR",
-        "P2406685WMTR",
         "P2407061SEBL",
         "P2407064SEBL",
         "P2500092SEBL",
@@ -26838,20 +27070,20 @@
         "B2505287PLMB",
         "B2505518ELEC",
         "B2505580ELEC",
-        "B2505601PLMB",
         "B2505609ELEC",
+        "B2505601PLMB",
         "B2506136ELEC",
         "B2506311PLMB",
         "B2506948ELEC",
         "B2506949ELEC",
         "B2506923PLMB",
         "B2507854MECH",
+        "B2508056MECH",
+        "B2508035PLMB",
         "B2508053MECH",
         "B2508009MECH",
         "B2508055MECH",
-        "B2508056MECH",
         "B2508054MECH",
-        "B2508035PLMB",
         "B2510197PLMB",
         "B2510199PLMB",
         "B2510200PLMB",
@@ -26870,12 +27102,12 @@
         "B2515549ELEC",
         "B2516090ELEC",
         "B2517394ELEC",
-        "B2518501PLMB",
         "B2518502PLMB",
+        "B2518501PLMB",
         "B2518582PLMB",
         "B2518580PLMB",
-        "B2518979MECH",
         "B2518981MECH",
+        "B2518979MECH",
         "B2519049MECH",
         "B2519048MECH",
         "B2519149MECH",
@@ -27244,6 +27476,13 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=24PWT&capID2=00000&capID3=00255&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
+          "id": "P2406685WMTR",
+          "type": "Water Meter Permit",
+          "status": "Final",
+          "opened": "2024-11-25",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=24PWM&capID2=00000&capID3=00550&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
           "id": "P2406687WMTR",
           "type": "Water Meter Permit",
           "status": "Final",
@@ -27256,13 +27495,6 @@
           "status": "Final",
           "opened": "2024-11-25",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=24PWM&capID2=00000&capID3=00553&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2406685WMTR",
-          "type": "Water Meter Permit",
-          "status": "Final",
-          "opened": "2024-11-25",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=24PWM&capID2=00000&capID3=00550&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "P2407061SEBL",
@@ -27468,18 +27700,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=02190&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2505601PLMB",
-          "type": "Plumbing Permit",
-          "status": "Final",
-          "opened": "2025-04-08",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00346&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2505609ELEC",
           "type": "Electrical ePermit-New Bldgs & Addtns",
           "status": "Final",
           "opened": "2025-04-08",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=02198&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2505601PLMB",
+          "type": "Plumbing Permit",
+          "status": "Final",
+          "opened": "2025-04-08",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00346&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2506136ELEC",
@@ -27524,6 +27756,20 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01905&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
+          "id": "B2508056MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-05-19",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01958&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2508035PLMB",
+          "type": "Plumbing Permit",
+          "status": "Final",
+          "opened": "2025-05-19",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00502&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
           "id": "B2508053MECH",
           "type": "Mechanical Permit",
           "status": "Final",
@@ -27545,25 +27791,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01957&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2508056MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-05-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01958&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2508054MECH",
           "type": "Mechanical Permit",
           "status": "Final",
           "opened": "2025-05-19",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01956&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2508035PLMB",
-          "type": "Plumbing Permit",
-          "status": "Final",
-          "opened": "2025-05-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00502&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2510197PLMB",
@@ -27692,18 +27924,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=06498&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2518501PLMB",
-          "type": "Plumbing Permit",
-          "status": "Final",
-          "opened": "2025-11-05",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01151&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2518502PLMB",
           "type": "Plumbing Permit",
           "status": "Final",
           "opened": "2025-11-05",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01152&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2518501PLMB",
+          "type": "Plumbing Permit",
+          "status": "Final",
+          "opened": "2025-11-05",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01151&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2518582PLMB",
@@ -27720,18 +27952,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01155&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2518979MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-11-13",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04795&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2518981MECH",
           "type": "Mechanical Permit",
           "status": "Final",
           "opened": "2025-11-13",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04796&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2518979MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-11-13",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04795&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2519049MECH",
@@ -28140,7 +28372,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2024-12-16",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Townhomes",
       "units": 5,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -28200,6 +28432,8 @@
       "parcels": [
         "35071.1818"
       ],
+      "acres": 0.03,
+      "homesPerAcre": 166.7,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -28209,6 +28443,16 @@
       "transitRoutes": [
         "25"
       ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 5000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2025-11-19",
+        "price": 220000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 2,
         "school": 1,
@@ -28269,7 +28513,7 @@
       "status": "Approved",
       "statusUpdated": "2024-12-13",
       "stageSource": "city permit records: building permit issued",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "permit description",
@@ -28410,7 +28654,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2024-11-26",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Apartments",
       "units": 60,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -28547,7 +28791,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2024-11-25",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "permit description",
@@ -28607,6 +28851,8 @@
       "parcels": [
         "35212.4402"
       ],
+      "acres": 0.14,
+      "homesPerAcre": 28.6,
       "zone": "R2",
       "zoneBase": "R2",
       "zoneGroup": "Residential",
@@ -28616,6 +28862,16 @@
       "transitRoutes": [
         "9"
       ],
+      "siteUse": "Single-family home",
+      "siteUseWhen": "now",
+      "landValue": 70000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2026-10-14",
+        "price": 240000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 1,
         "school": 1,
@@ -28676,7 +28932,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2024-11-12",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -28736,6 +28992,8 @@
       "parcels": [
         "35204.0611"
       ],
+      "acres": 0.12,
+      "homesPerAcre": 16.7,
       "zone": "RMF",
       "zoneBase": "RMF",
       "zoneGroup": "Residential",
@@ -28745,6 +29003,16 @@
       "transitRoutes": [
         "9"
       ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 95000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2021-04-19",
+        "price": 55000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 0,
         "school": 1,
@@ -28801,7 +29069,7 @@
       "status": "Under Construction",
       "statusUpdated": "2024-10-28",
       "stageSource": "city permit records: electrical permit for the new building issued (the building permit isn't on the city's map)",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Apartments",
       "units": null,
       "unitsSource": "",
@@ -28894,7 +29162,7 @@
         {
           "id": "B2619017MECH",
           "type": "Mechanical Permit",
-          "status": "Pending",
+          "status": "Issued",
           "opened": "2026-11-25",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=04842&agencyCode=SPOKANE&IsToShowInspection="
         }
@@ -28947,6 +29215,7 @@
       "parcels": [
         "35092.0609"
       ],
+      "acres": 1.42,
       "zone": "RMF",
       "zoneBase": "RMF",
       "zoneGroup": "Residential",
@@ -28956,6 +29225,14 @@
       "transitRoutes": [
         "28"
       ],
+      "landValue": 434010,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2022-11-10",
+        "price": 650000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 0,
         "school": 2,
@@ -29021,7 +29298,7 @@
       "status": "Under Construction",
       "statusUpdated": "2024-10-23",
       "stageSource": "city permit records: 6 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -29258,7 +29535,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2024-10-16",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "permit description",
@@ -29342,6 +29619,8 @@
       "parcels": [
         "25243.4004"
       ],
+      "acres": 0.13,
+      "homesPerAcre": 30.8,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -29351,6 +29630,16 @@
       "transitRoutes": [
         "1"
       ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 60000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2023-11-10",
+        "price": 239500,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -29403,7 +29692,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2024-10-16",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Fiveplex or sixplex",
       "units": 6,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -29495,6 +29784,8 @@
       "parcels": [
         "25124.5701"
       ],
+      "acres": 0.2,
+      "homesPerAcre": 30.0,
       "zone": "R2",
       "zoneBase": "R2",
       "zoneGroup": "Residential",
@@ -29504,6 +29795,16 @@
       "transitRoutes": [
         "4"
       ],
+      "siteUse": "Single-family home",
+      "siteUseWhen": "now",
+      "landValue": 75000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2022-05-11",
+        "price": 195000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 0,
         "school": 3,
@@ -29564,7 +29865,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2024-10-08",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Apartments",
       "units": 30,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -29648,6 +29949,8 @@
       "parcels": [
         "35273.0309"
       ],
+      "acres": 0.27,
+      "homesPerAcre": 111.1,
       "zone": "O-35",
       "zoneBase": "O",
       "zoneGroup": "Commercial & mixed use",
@@ -29657,6 +29960,16 @@
       "transitRoutes": [
         "4"
       ],
+      "siteUse": "Service - professional",
+      "siteUseWhen": "now",
+      "landValue": 163760,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2011-08-12",
+        "price": 720000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 2,
         "school": 1,
@@ -29717,7 +30030,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2024-09-19",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Duplex",
       "units": 8,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -29777,6 +30090,8 @@
       "parcels": [
         "35211.4016"
       ],
+      "acres": 0.16,
+      "homesPerAcre": 50.0,
       "zone": "R2",
       "zoneBase": "R2",
       "zoneGroup": "Residential",
@@ -29786,6 +30101,16 @@
       "transitRoutes": [
         "9"
       ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 70000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2024-06-18",
+        "price": 212000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 1,
         "school": 0,
@@ -29846,7 +30171,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2024-09-10",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Apartments",
       "units": 12,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -29979,7 +30304,7 @@
       "status": "Approved",
       "statusUpdated": "2024-09-06",
       "stageSource": "city permit records: plan review approved",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Apartments",
       "units": 20,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -30150,7 +30475,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2024-07-31",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Townhomes",
       "units": 17,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -30210,6 +30535,8 @@
       "parcels": [
         "25014.2107"
       ],
+      "acres": 0.19,
+      "homesPerAcre": 89.5,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -30219,6 +30546,16 @@
       "transitRoutes": [
         "4"
       ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 80000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2025-07-28",
+        "price": 120000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 1,
         "school": 2,
@@ -30275,7 +30612,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2024-05-07",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Townhomes",
       "units": 4,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -30335,6 +30672,8 @@
       "parcels": [
         "35162.2501"
       ],
+      "acres": 0.16,
+      "homesPerAcre": 25.0,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -30344,6 +30683,10 @@
       "transitRoutes": [
         "1"
       ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 80000,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 1,
         "school": 2,
@@ -30404,7 +30747,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2024-05-06",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Townhomes",
       "units": 10,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -30528,6 +30871,8 @@
       "parcels": [
         "35162.1504"
       ],
+      "acres": 0.16,
+      "homesPerAcre": 62.5,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -30537,6 +30882,16 @@
       "transitRoutes": [
         "1"
       ],
+      "siteUse": "Single-family home",
+      "siteUseWhen": "now",
+      "landValue": 80000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2026-03-04",
+        "price": 92000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 1,
         "school": 1,
@@ -30597,7 +30952,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2024-04-30",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Fiveplex or sixplex",
       "units": 6,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -30657,6 +31012,8 @@
       "parcels": [
         "35082.0812"
       ],
+      "acres": 0.19,
+      "homesPerAcre": 31.6,
       "zone": "RMF",
       "zoneBase": "RMF",
       "zoneGroup": "Residential",
@@ -30666,6 +31023,16 @@
       "transitRoutes": [
         "25"
       ],
+      "siteUse": "Single-family home",
+      "siteUseWhen": "now",
+      "landValue": 75000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2019-10-30",
+        "price": 161500,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 2,
         "school": 0,
@@ -30726,7 +31093,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2024-04-30",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Fiveplex or sixplex",
       "units": 6,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -30786,6 +31153,8 @@
       "parcels": [
         "35331.3704"
       ],
+      "acres": 0.22,
+      "homesPerAcre": 27.3,
       "zone": "R2",
       "zoneBase": "R2",
       "zoneGroup": "Residential",
@@ -30795,6 +31164,16 @@
       "transitRoutes": [
         "4"
       ],
+      "siteUse": "Building with two to four homes",
+      "siteUseWhen": "now",
+      "landValue": 100000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2019-10-23",
+        "price": 350000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 1,
         "school": 2,
@@ -30855,7 +31234,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2024-04-25",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -30915,6 +31294,8 @@
       "parcels": [
         "35182.2503"
       ],
+      "acres": 0.16,
+      "homesPerAcre": 12.5,
       "zone": "R2",
       "zoneBase": "R2",
       "zoneGroup": "Residential",
@@ -30924,6 +31305,16 @@
       "transitRoutes": [
         "4"
       ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 85000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2026-01-30",
+        "price": 120500,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 0,
         "school": 3,
@@ -30984,7 +31375,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2024-04-22",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Townhomes",
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
@@ -31115,7 +31506,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2024-04-08",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Townhomes",
       "units": 3,
       "unitsSource": "city plat map (homes on the plat)",
@@ -31236,7 +31627,7 @@
       "status": "Approved",
       "statusUpdated": "2024-03-22",
       "stageSource": "city permit records: plan review approved",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Apartments",
       "units": 48,
       "unitsSource": "city monthly permit report (as of 2026-05-31)",
@@ -31392,7 +31783,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2024-03-07",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Townhomes",
       "units": 6,
       "unitsSource": "city plat map (homes on the plat)",
@@ -31519,7 +31910,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2024-02-22",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Townhomes",
       "units": 4,
       "unitsSource": "city plat map (homes on the plat)",
@@ -31644,7 +32035,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2024-02-01",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Apartments",
       "units": 8,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -31797,7 +32188,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2024-01-16",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Triplex or fourplex",
       "units": 8,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -31969,7 +32360,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2024-01-12",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Apartments",
       "units": 108,
       "unitsSource": "city monthly permit report (as of 2026-05-31)",
@@ -32104,7 +32495,7 @@
       "status": "Approved",
       "statusUpdated": "2023-12-07",
       "stageSource": "city permit records: building permit issued",
-      "lastVerified": "2026-12-01",
+      "lastVerified": "2026-12-02",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",

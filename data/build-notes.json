@@ -1,16 +1,18 @@
 {
- "builtAt": "2026-12-01T08:14:06.559807+00:00",
+ "builtAt": "2026-12-02T06:42:49.073263+00:00",
  "projects": {
   "B2607616BLDC": [
    "MHIG Sinto Multi-Family: stage moved from Approved to Under Construction by the city's permit records (water meter permit filed since the building permit). Nothing to do unless that's wrong."
   ],
   "B2606311BLDC": [
-   "37 E Everett Triplex: stage moved from Applied to Under Construction by the city's permit records (1 trade permit(s) issued since the building permit). Nothing to do unless that's wrong."
+   "37 E Everett Triplex: stage moved from Applied to Under Construction by the city's permit records (4 trade permit(s) issued since the building permit). Nothing to do unless that's wrong."
   ],
   "monthly-b2503736": [
    "Kodiak Lacey Townhomes: no parcel_id, and the city's permit map doesn't have B2503736, B2503737, B2503738, B2503739, B2503740, B2503741, B2503742, B2503743, B2503744. Fill lat/lng in by hand. Skipped."
   ],
   "hand-st-agnes-family-haven": [
+   "St. Agnes Family Haven: parcel \"25234.0109\" isn't in the county parcel layer (often a new or adjusted lot), so it was placed from permit B2513640BLDC on the city's permit map.",
+   "St. Agnes Family Haven: located from parcel 25234.0109 (Address added to parent parcel for new address fo). Worth a glance on the map the first time.",
    "St. Agnes Family Haven: stage moved from Approved to Complete by the city's permit records (every building permit is finaled). Nothing to do unless that's wrong."
   ],
   "city-b25m0111pdev": [
@@ -57,8 +59,6 @@
   "Awards: The Collins Building isn't on the map and has no address to place it.",
   "Awards: Cornerstone Courtyard isn't on the map and has no address to place it.",
   "Awards: Chalice Place isn't on the map and has no address to place it.",
-  "Edit 2026/11/20261128T194714Z-city-b2600511bldc-949bc2.json for \"city-b2600511bldc\": no project has that id or any of its permit numbers. Not applied.",
-  "Lot sizes: the county parcel service didn't answer (HTTP Error 403: Forbidden); homes per acre is missing for new projects until the next build.",
-  "Parcel facts: the county's property service didn't answer (HTTP Error 403: Forbidden); kept the saved readings."
+  "Edit 2026/11/20261128T194714Z-city-b2600511bldc-949bc2.json for \"city-b2600511bldc\": no project has that id or any of its permit numbers. Not applied."
  ]
 }

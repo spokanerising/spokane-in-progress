@@ -4,6 +4,11 @@
     "lat": 47.66320391042897,
     "lng": -117.43871689512073
   },
+  "25234.0109": {
+    "address": "Address added to parent parcel for new address fo",
+    "lat": 47.6489887987183,
+    "lng": -117.45435799091929
+  },
   "25261.1521": {
     "address": "3116 W 18TH AVE",
     "lat": 47.638631714171225,
@@ -203,6 +208,11 @@
     "address": "335 S PITTSBURG ST",
     "lat": 47.65282542754864,
     "lng": -117.38389742876525
+  },
+  "permit:B2513640BLDC": {
+    "address": "Address added to parent parcel for new address fo",
+    "lat": 47.6489887987183,
+    "lng": -117.45435799091929
   },
   "permit:B2600346BLDC": {
     "address": "1841 E UPRIVER DR",
