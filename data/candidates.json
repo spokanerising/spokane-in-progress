@@ -37,7 +37,15 @@
   "projectType": "",
   "onCityMap": true,
   "lat": 47.631765,
-  "lng": -117.439468
+  "lng": -117.439468,
+  "found": [
+   {
+    "label": "On the city's permit map"
+   },
+   {
+    "label": "Parcel 25254.0056"
+   }
+  ]
  },
  {
   "key": "B2406567BLDC",
@@ -61,6 +69,7 @@
   "neighborhood": "",
   "projectType": "",
   "onCityMap": false,
+  "stories": 3,
   "members": [
    {
     "permit": "B2406567BLDC",
@@ -82,7 +91,8 @@
     "address": "4416 N Willy Ln",
     "units": 4
    }
-  ]
+  ],
+  "found": []
  },
  {
   "key": "B2406572BLDC",
@@ -106,6 +116,7 @@
   "neighborhood": "",
   "projectType": "",
   "onCityMap": false,
+  "stories": 3,
   "members": [
    {
     "permit": "B2406572BLDC",
@@ -127,7 +138,8 @@
     "address": "4511 N Manzo Ln",
     "units": 4
    }
-  ]
+  ],
+  "found": []
  },
  {
   "key": "B26M0042PDEV",
@@ -149,7 +161,15 @@
   "projectType": "",
   "onCityMap": true,
   "lat": 47.694051,
-  "lng": -117.422949
+  "lng": -117.422949,
+  "found": [
+   {
+    "label": "On the city's permit map"
+   },
+   {
+    "label": "Parcel 35062.1609"
+   }
+  ]
  },
  {
   "key": "B2503736BLDC",
@@ -178,6 +198,7 @@
   "neighborhood": "",
   "projectType": "Townhomes",
   "onCityMap": false,
+  "stories": 3,
   "members": [
    {
     "permit": "B2503736BLDC",
@@ -225,6 +246,7 @@
     "units": 1
    }
   ],
+  "found": [],
   "partOf": {
    "id": "hand-kodiak-lacey-townhomes",
    "name": "Kodiak Lacey Townhomes",
@@ -251,7 +273,15 @@
   "projectType": "House + ADU",
   "onCityMap": true,
   "lat": 47.685611,
-  "lng": -117.348078
+  "lng": -117.348078,
+  "found": [
+   {
+    "label": "On the city's permit map"
+   },
+   {
+    "label": "Parcel 35101.3409"
+   }
+  ]
  },
  {
   "key": "B2502258BLDR",
@@ -273,7 +303,15 @@
   "projectType": "House + ADU",
   "onCityMap": true,
   "lat": 47.706078,
-  "lng": -117.453218
+  "lng": -117.453218,
+  "found": [
+   {
+    "label": "On the city's permit map"
+   },
+   {
+    "label": "Parcel 26363.2105"
+   }
+  ]
  },
  {
   "key": "B2510415BLDR",
@@ -293,7 +331,14 @@
   "url": "",
   "neighborhood": "",
   "projectType": "House + ADU",
-  "onCityMap": false
+  "onCityMap": false,
+  "lat": 47.621707,
+  "lng": -117.394765,
+  "found": [
+   {
+    "label": "Pin from the address"
+   }
+  ]
  },
  {
   "key": "B2514451BLDR",
@@ -313,7 +358,14 @@
   "url": "",
   "neighborhood": "",
   "projectType": "House + ADU",
-  "onCityMap": false
+  "onCityMap": false,
+  "lat": 47.708617,
+  "lng": -117.397346,
+  "found": [
+   {
+    "label": "Pin from the address"
+   }
+  ]
  },
  {
   "key": "B2515236BLDR",
@@ -333,7 +385,18 @@
   "url": "",
   "neighborhood": "",
   "projectType": "House + ADU",
-  "onCityMap": false
+  "onCityMap": false,
+  "lat": 47.64297,
+  "lng": -117.366709,
+  "found": [
+   {
+    "label": "Pin from the address"
+   }
+  ],
+  "partOf": {
+   "id": "city-b25m0093pdev",
+   "name": "Walter 4-Plex"
+  }
  },
  {
   "key": "B2517549BLDR",
@@ -353,7 +416,14 @@
   "url": "",
   "neighborhood": "",
   "projectType": "House + ADU",
-  "onCityMap": false
+  "onCityMap": false,
+  "lat": 47.687287,
+  "lng": -117.446932,
+  "found": [
+   {
+    "label": "Pin from the address"
+   }
+  ]
  },
  {
   "key": "B2601582BLDR",
@@ -373,7 +443,14 @@
   "url": "",
   "neighborhood": "",
   "projectType": "House + ADU",
-  "onCityMap": false
+  "onCityMap": false,
+  "lat": 47.7088,
+  "lng": -117.3757,
+  "found": [
+   {
+    "label": "Pin from the address"
+   }
+  ]
  },
  {
   "key": "B2603626BLDR",
@@ -397,6 +474,8 @@
   "neighborhood": "",
   "projectType": "Townhomes",
   "onCityMap": false,
+  "lat": 47.649941,
+  "lng": -117.384721,
   "members": [
    {
     "permit": "B2603626BLDR",
@@ -418,7 +497,16 @@
     "address": "1796 E Hartson Ave",
     "units": 1
    }
-  ]
+  ],
+  "found": [
+   {
+    "label": "Pin from the address"
+   }
+  ],
+  "partOf": {
+   "id": "mfte-1728-e-hartson-ave",
+   "name": "1728 E Hartson Ave Multifamily"
+  }
  },
  {
   "key": "B2603667BLDR",
@@ -442,6 +530,8 @@
   "neighborhood": "",
   "projectType": "Townhomes",
   "onCityMap": false,
+  "lat": 47.648416,
+  "lng": -117.384621,
   "members": [
    {
     "permit": "B2603667BLDR",
@@ -462,6 +552,11 @@
     "permit": "B2603670BLDR",
     "address": "642 S Pittsburg St",
     "units": 1
+   }
+  ],
+  "found": [
+   {
+    "label": "Pin from the address"
    }
   ]
  },
@@ -498,6 +593,20 @@
     "permit": "B2604679BLDR",
     "address": "3830 E Liberty Ave",
     "units": 1
+   }
+  ],
+  "found": [
+   {
+    "label": "On the city's permit map"
+   },
+   {
+    "label": "Pin from the address"
+   },
+   {
+    "label": "Parcel 35034.0932"
+   },
+   {
+    "label": "Plat: Minnehaha Park Homes"
    }
   ]
  },
@@ -540,6 +649,17 @@
     "address": "5203 N Lincoln St",
     "units": 1
    }
+  ],
+  "found": [
+   {
+    "label": "On the city's permit map"
+   },
+   {
+    "label": "Pin from the address"
+   },
+   {
+    "label": "Parcel 36313.0826"
+   }
   ]
  },
  {
@@ -560,7 +680,14 @@
   "url": "",
   "neighborhood": "",
   "projectType": "House + ADU",
-  "onCityMap": false
+  "onCityMap": false,
+  "lat": 47.643071,
+  "lng": -117.444946,
+  "found": [
+   {
+    "label": "Pin from the address"
+   }
+  ]
  },
  {
   "key": "B2607421BLDR",
@@ -580,7 +707,14 @@
   "url": "",
   "neighborhood": "",
   "projectType": "House + ADU",
-  "onCityMap": false
+  "onCityMap": false,
+  "lat": 47.676894,
+  "lng": -117.438097,
+  "found": [
+   {
+    "label": "Pin from the address"
+   }
+  ]
  },
  {
   "key": "B2608878BLDR",
@@ -602,7 +736,15 @@
   "projectType": "House + ADU",
   "onCityMap": true,
   "lat": 47.648503,
-  "lng": -117.392356
+  "lng": -117.392356,
+  "found": [
+   {
+    "label": "On the city's permit map"
+   },
+   {
+    "label": "Parcel 35204.1233"
+   }
+  ]
  },
  {
   "key": "B2601622BLDR",
@@ -624,7 +766,15 @@
   "projectType": "House + ADU",
   "onCityMap": true,
   "lat": 47.638905,
-  "lng": -117.413125
+  "lng": -117.413125,
+  "found": [
+   {
+    "label": "On the city's permit map"
+   },
+   {
+    "label": "Parcel 35301.1702"
+   }
+  ]
  },
  {
   "key": "B2520147BLDR",
@@ -646,7 +796,15 @@
   "projectType": "House + ADU",
   "onCityMap": true,
   "lat": 47.640757,
-  "lng": -117.433585
+  "lng": -117.433585,
+  "found": [
+   {
+    "label": "On the city's permit map"
+   },
+   {
+    "label": "Parcel 25251.0116"
+   }
+  ]
  },
  {
   "key": "B2601015BLDR",
@@ -668,7 +826,15 @@
   "projectType": "House + ADU",
   "onCityMap": true,
   "lat": 47.631739,
-  "lng": -117.356551
+  "lng": -117.356551,
+  "found": [
+   {
+    "label": "On the city's permit map"
+   },
+   {
+    "label": "Parcel 35274.1318"
+   }
+  ]
  },
  {
   "key": "B2514795BLDR",
@@ -703,6 +869,14 @@
     "address": "1117 E 27th",
     "units": 2
    }
+  ],
+  "found": [
+   {
+    "label": "On the city's permit map"
+   },
+   {
+    "label": "Parcel 35294.2117"
+   }
   ]
  },
  {
@@ -723,7 +897,8 @@
   "url": "",
   "neighborhood": "",
   "projectType": "",
-  "onCityMap": false
+  "onCityMap": false,
+  "found": []
  },
  {
   "key": "B23M0010PDEV",
@@ -743,7 +918,8 @@
   "url": "",
   "neighborhood": "",
   "projectType": "",
-  "onCityMap": false
+  "onCityMap": false,
+  "found": []
  },
  {
   "key": "B23M0039PDEV",
@@ -763,7 +939,8 @@
   "url": "",
   "neighborhood": "",
   "projectType": "",
-  "onCityMap": false
+  "onCityMap": false,
+  "found": []
  },
  {
   "key": "B2316664BLDC",
@@ -789,6 +966,8 @@
   "neighborhood": "",
   "projectType": "",
   "onCityMap": false,
+  "lat": 47.641902,
+  "lng": -117.456189,
   "members": [
    {
     "permit": "B2316664BLDC",
@@ -820,6 +999,11 @@
     "address": "2977 W 14th Ave",
     "units": 48
    }
+  ],
+  "found": [
+   {
+    "label": "Pin from the address"
+   }
   ]
  },
  {
@@ -840,7 +1024,8 @@
   "url": "",
   "neighborhood": "",
   "projectType": "",
-  "onCityMap": false
+  "onCityMap": false,
+  "found": []
  },
  {
   "key": "B25M0019PDEV",
@@ -860,7 +1045,8 @@
   "url": "",
   "neighborhood": "",
   "projectType": "",
-  "onCityMap": false
+  "onCityMap": false,
+  "found": []
  },
  {
   "key": "B23M0148PDEV",
@@ -880,7 +1066,8 @@
   "url": "",
   "neighborhood": "",
   "projectType": "",
-  "onCityMap": false
+  "onCityMap": false,
+  "found": []
  },
  {
   "key": "B23M0140PDEV",
@@ -900,7 +1087,8 @@
   "url": "",
   "neighborhood": "",
   "projectType": "",
-  "onCityMap": false
+  "onCityMap": false,
+  "found": []
  },
  {
   "key": "B23M0047PDEV",
@@ -920,7 +1108,8 @@
   "url": "",
   "neighborhood": "",
   "projectType": "",
-  "onCityMap": false
+  "onCityMap": false,
+  "found": []
  },
  {
   "key": "B23M0068PDEV",
@@ -940,7 +1129,8 @@
   "url": "",
   "neighborhood": "",
   "projectType": "",
-  "onCityMap": false
+  "onCityMap": false,
+  "found": []
  },
  {
   "key": "B24M0010PDEV",
@@ -960,7 +1150,8 @@
   "url": "",
   "neighborhood": "",
   "projectType": "",
-  "onCityMap": false
+  "onCityMap": false,
+  "found": []
  },
  {
   "key": "B23M0126PDEV",
@@ -980,7 +1171,8 @@
   "url": "",
   "neighborhood": "",
   "projectType": "",
-  "onCityMap": false
+  "onCityMap": false,
+  "found": []
  },
  {
   "key": "B23M0061PDEV",
@@ -1000,7 +1192,8 @@
   "url": "",
   "neighborhood": "",
   "projectType": "",
-  "onCityMap": false
+  "onCityMap": false,
+  "found": []
  },
  {
   "key": "B23M0139PDEV",
@@ -1020,7 +1213,8 @@
   "url": "",
   "neighborhood": "",
   "projectType": "",
-  "onCityMap": false
+  "onCityMap": false,
+  "found": []
  },
  {
   "key": "B22M0105PDEV",
@@ -1040,7 +1234,8 @@
   "url": "",
   "neighborhood": "",
   "projectType": "",
-  "onCityMap": false
+  "onCityMap": false,
+  "found": []
  },
  {
   "key": "B2402843BLDC",
@@ -1060,7 +1255,14 @@
   "url": "",
   "neighborhood": "",
   "projectType": "",
-  "onCityMap": false
+  "onCityMap": false,
+  "lat": 47.664616,
+  "lng": -117.432247,
+  "found": [
+   {
+    "label": "Pin from the address"
+   }
+  ]
  },
  {
   "key": "B23M0040PDEV",
@@ -1080,7 +1282,8 @@
   "url": "",
   "neighborhood": "",
   "projectType": "",
-  "onCityMap": false
+  "onCityMap": false,
+  "found": []
  },
  {
   "key": "B24M0056PDEV",
@@ -1103,6 +1306,14 @@
   "onCityMap": true,
   "lat": 47.666711,
   "lng": -117.388248,
+  "found": [
+   {
+    "label": "On the city's permit map"
+   },
+   {
+    "label": "Parcel 35162.3309"
+   }
+  ],
   "partOf": {
    "id": "city-b2607209bldr",
    "name": "1515 E Cataldo Ave Duplexes"
@@ -1128,7 +1339,15 @@
   "projectType": "",
   "onCityMap": true,
   "lat": 47.629833,
-  "lng": -117.377748
+  "lng": -117.377748,
+  "found": [
+   {
+    "label": "On the city's permit map"
+   },
+   {
+    "label": "Parcel 35284.0132"
+   }
+  ]
  },
  {
   "key": "B23M0054PDEV",
@@ -1148,7 +1367,8 @@
   "url": "",
   "neighborhood": "",
   "projectType": "",
-  "onCityMap": false
+  "onCityMap": false,
+  "found": []
  },
  {
   "key": "B23M0056PDEV",
@@ -1168,7 +1388,8 @@
   "url": "",
   "neighborhood": "",
   "projectType": "",
-  "onCityMap": false
+  "onCityMap": false,
+  "found": []
  },
  {
   "key": "B23M0132PDEV",
@@ -1188,7 +1409,8 @@
   "url": "",
   "neighborhood": "",
   "projectType": "",
-  "onCityMap": false
+  "onCityMap": false,
+  "found": []
  },
  {
   "key": "B23M0009PDEV",
@@ -1208,7 +1430,8 @@
   "url": "",
   "neighborhood": "",
   "projectType": "",
-  "onCityMap": false
+  "onCityMap": false,
+  "found": []
  },
  {
   "key": "B23M0087PDEV",
@@ -1228,7 +1451,8 @@
   "url": "",
   "neighborhood": "",
   "projectType": "",
-  "onCityMap": false
+  "onCityMap": false,
+  "found": []
  },
  {
   "key": "B2404031BLDC",
@@ -1249,6 +1473,13 @@
   "neighborhood": "",
   "projectType": "",
   "onCityMap": false,
+  "lat": 47.670381,
+  "lng": -117.419448,
+  "found": [
+   {
+    "label": "Pin from the address"
+   }
+  ],
   "partOf": {
    "id": "B2607616BLDC",
    "name": "MHIG Sinto Multi-Family"
@@ -1272,7 +1503,8 @@
   "url": "",
   "neighborhood": "",
   "projectType": "",
-  "onCityMap": false
+  "onCityMap": false,
+  "found": []
  },
  {
   "key": "B2406223BLDC",
@@ -1305,6 +1537,9 @@
   "neighborhood": "",
   "projectType": "",
   "onCityMap": false,
+  "lat": 47.718736,
+  "lng": -117.381824,
+  "plat": "Lyons Ave Final Short Plat",
   "members": [
    {
     "permit": "B2406223BLDC",
@@ -1371,6 +1606,14 @@
     "address": "2009 E Lyons Ave",
     "units": 6
    }
+  ],
+  "found": [
+   {
+    "label": "Pin from the address"
+   },
+   {
+    "label": "Plat: Lyons Ave Final Short Plat"
+   }
   ]
  },
  {
@@ -1391,7 +1634,8 @@
   "url": "",
   "neighborhood": "",
   "projectType": "",
-  "onCityMap": false
+  "onCityMap": false,
+  "found": []
  },
  {
   "key": "B23M0092PDEV",
@@ -1411,7 +1655,8 @@
   "url": "",
   "neighborhood": "",
   "projectType": "",
-  "onCityMap": false
+  "onCityMap": false,
+  "found": []
  },
  {
   "key": "B23M0106PDEV",
@@ -1431,7 +1676,8 @@
   "url": "",
   "neighborhood": "",
   "projectType": "",
-  "onCityMap": false
+  "onCityMap": false,
+  "found": []
  },
  {
   "key": "B23M0108PDEV",
@@ -1451,7 +1697,8 @@
   "url": "",
   "neighborhood": "",
   "projectType": "",
-  "onCityMap": false
+  "onCityMap": false,
+  "found": []
  },
  {
   "key": "B2322036BLDC",
@@ -1471,7 +1718,14 @@
   "url": "",
   "neighborhood": "",
   "projectType": "",
-  "onCityMap": false
+  "onCityMap": false,
+  "lat": 47.681186,
+  "lng": -117.391168,
+  "found": [
+   {
+    "label": "Pin from the address"
+   }
+  ]
  },
  {
   "key": "B23M0067PDEV",
@@ -1491,7 +1745,8 @@
   "url": "",
   "neighborhood": "",
   "projectType": "",
-  "onCityMap": false
+  "onCityMap": false,
+  "found": []
  },
  {
   "key": "B23M0069PDEV",
@@ -1511,7 +1766,8 @@
   "url": "",
   "neighborhood": "",
   "projectType": "",
-  "onCityMap": false
+  "onCityMap": false,
+  "found": []
  },
  {
   "key": "B23M0117PDEV",
@@ -1531,7 +1787,8 @@
   "url": "",
   "neighborhood": "",
   "projectType": "",
-  "onCityMap": false
+  "onCityMap": false,
+  "found": []
  },
  {
   "key": "B24M0024PDEV",
@@ -1555,6 +1812,17 @@
   "lat": 47.729482,
   "lng": -117.43855,
   "plat": "Avey City Short Plat",
+  "found": [
+   {
+    "label": "On the city's permit map"
+   },
+   {
+    "label": "Parcel 26251.3211"
+   },
+   {
+    "label": "Plat: Avey City Short Plat"
+   }
+  ],
   "partOf": {
    "id": "city-b2516195bldc",
    "name": "Avey Townhomes"
@@ -1601,6 +1869,20 @@
     "units": 1
    }
   ],
+  "found": [
+   {
+    "label": "On the city's permit map"
+   },
+   {
+    "label": "Pin from the address"
+   },
+   {
+    "label": "Parcel 35203.2402"
+   },
+   {
+    "label": "Plat: Hunnel Preliminary Short Plat"
+   }
+  ],
   "partOf": {
    "id": "city-b2516743bldr",
    "name": "324 E 10th Ave Townhomes"
@@ -1625,8 +1907,17 @@
   "neighborhood": "Logan Neighborhood",
   "projectType": "",
   "onCityMap": true,
+  "stories": 3,
   "lat": 47.66719,
-  "lng": -117.394368
+  "lng": -117.394368,
+  "found": [
+   {
+    "label": "On the city's permit map"
+   },
+   {
+    "label": "Parcel 35171.1610"
+   }
+  ]
  },
  {
   "key": "B23M0098PDEV",
@@ -1646,7 +1937,8 @@
   "url": "",
   "neighborhood": "",
   "projectType": "",
-  "onCityMap": false
+  "onCityMap": false,
+  "found": []
  },
  {
   "key": "B2510792BLDR",
@@ -1669,7 +1961,18 @@
   "onCityMap": true,
   "lat": 47.681486,
   "lng": -117.422806,
-  "plat": "York Duplexes Final City Short Plat"
+  "plat": "York Duplexes Final City Short Plat",
+  "found": [
+   {
+    "label": "On the city's permit map"
+   },
+   {
+    "label": "Parcel 35072.4208"
+   },
+   {
+    "label": "Plat: York Duplexes Final City Short Plat"
+   }
+  ]
  },
  {
   "key": "B2315589BLDR",
@@ -1689,7 +1992,14 @@
   "url": "",
   "neighborhood": "",
   "projectType": "House + ADU",
-  "onCityMap": false
+  "onCityMap": false,
+  "lat": 47.682595,
+  "lng": -117.38072,
+  "found": [
+   {
+    "label": "Pin from the address"
+   }
+  ]
  },
  {
   "key": "B2408956BLDR",
@@ -1709,7 +2019,14 @@
   "url": "",
   "neighborhood": "",
   "projectType": "House + ADU",
-  "onCityMap": false
+  "onCityMap": false,
+  "lat": 47.663308,
+  "lng": -117.446256,
+  "found": [
+   {
+    "label": "Pin from the address"
+   }
+  ]
  },
  {
   "key": "B2406426BLDR",
@@ -1731,7 +2048,15 @@
   "projectType": "House + ADU",
   "onCityMap": true,
   "lat": 47.729257,
-  "lng": -117.466862
+  "lng": -117.466862,
+  "found": [
+   {
+    "label": "On the city's permit map"
+   },
+   {
+    "label": "Parcel 26262.3003"
+   }
+  ]
  },
  {
   "key": "B2506414BLDR",
@@ -1751,7 +2076,14 @@
   "url": "",
   "neighborhood": "",
   "projectType": "House + ADU",
-  "onCityMap": false
+  "onCityMap": false,
+  "lat": 47.63653,
+  "lng": -117.349994,
+  "found": [
+   {
+    "label": "Pin from the address"
+   }
+  ]
  },
  {
   "key": "B2508732BLDR",
@@ -1771,7 +2103,14 @@
   "url": "",
   "neighborhood": "",
   "projectType": "House + ADU",
-  "onCityMap": false
+  "onCityMap": false,
+  "lat": 47.626909,
+  "lng": -117.353482,
+  "found": [
+   {
+    "label": "Pin from the address"
+   }
+  ]
  },
  {
   "key": "B2510793BLDR",
@@ -1791,7 +2130,14 @@
   "url": "",
   "neighborhood": "",
   "projectType": "House + ADU",
-  "onCityMap": false
+  "onCityMap": false,
+  "lat": 47.681462,
+  "lng": -117.422931,
+  "found": [
+   {
+    "label": "Pin from the address"
+   }
+  ]
  },
  {
   "key": "B2516447BLDR",
@@ -1813,7 +2159,15 @@
   "projectType": "House + ADU",
   "onCityMap": true,
   "lat": 47.638351,
-  "lng": -117.413125
+  "lng": -117.413125,
+  "found": [
+   {
+    "label": "On the city's permit map"
+   },
+   {
+    "label": "Parcel 35301.1711"
+   }
+  ]
  },
  {
   "key": "B2506415BLDR",
@@ -1833,7 +2187,14 @@
   "url": "",
   "neighborhood": "",
   "projectType": "House + ADU",
-  "onCityMap": false
+  "onCityMap": false,
+  "lat": 47.69096,
+  "lng": -117.405626,
+  "found": [
+   {
+    "label": "Pin from the address"
+   }
+  ]
  },
  {
   "key": "B2519251BLDC",
@@ -1855,7 +2216,15 @@
   "projectType": "",
   "onCityMap": true,
   "lat": 47.700723,
-  "lng": -117.380739
+  "lng": -117.380739,
+  "found": [
+   {
+    "label": "On the city's permit map"
+   },
+   {
+    "label": "Parcel 36333.1112"
+   }
+  ]
  },
  {
   "key": "AWARD-CHALICE-PLACE",
@@ -1965,6 +2334,14 @@
     "permit": "B2518541BLDR",
     "address": "8301 N Phoebe",
     "units": 1
+   }
+  ],
+  "found": [
+   {
+    "label": "On the city's permit map"
+   },
+   {
+    "label": "Parcel 26224.3713"
    }
   ]
  },

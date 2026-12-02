@@ -104,15 +104,24 @@
  "groups": 12,
  "groupedRows": 66,
  "items": 90,
- "partOf": 5,
+ "partOf": 7,
  "filled": {
   "address": 46,
   "parcelId": 22,
-  "lat": 21,
+  "lat": 41,
   "url": 38,
   "units": 85,
   "description": 34,
   "onCityMap": 21
+ },
+ "pins": {
+  "city permit map": 21,
+  "address lookup": 23,
+  "parcel lookup": 0
+ },
+ "lookups": {
+  "asked": 128,
+  "errors": 0
  },
  "byType": {
   "House + ADU": 24,
