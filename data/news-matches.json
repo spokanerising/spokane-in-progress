@@ -1,5 +1,22 @@
 [
  {
+  "date": "2026-05-17",
+  "headline": "The Dirt: Four-story apartments planned near Liberty Park",
+  "link": "https://www.spokesman.com/stories/2026/may/17/the-dirt-four-story-apartments-planned-near-libert/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2606909BLDC",
+   "B25M0097PDEV",
+   "Z26-304BLA",
+   "P2602810PDEV",
+   "B2612652SEPA"
+  ],
+  "project": "B2606909BLDC",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/may/17/the-dirt-four-story-apartments-planned-near-libert",
+  "why": "address 1727 e hartson"
+ },
+ {
   "date": "2026-10-15",
   "headline": "The Dirt: Project seeks to build 11 townhomes near Liberty Park",
   "link": "https://www.spokesman.com/stories/2026/oct/15/the-dirt-project-seeks-to-build-11-townhomes-near-/",
@@ -15,6 +32,20 @@
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/oct/15/the-dirt-project-seeks-to-build-11-townhomes-near-",
   "why": "address 1727 e hartson"
+ },
+ {
+  "date": "2026-05-24",
+  "headline": "The Dirt: Apartment building planned for South Hill",
+  "link": "https://www.spokesman.com/stories/2026/may/24/the-dirt-apartment-building-planned-for-south-hill/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2607178BLDC",
+   "B2606838SEPA"
+  ],
+  "project": "B2607178BLDC",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/may/24/the-dirt-apartment-building-planned-for-south-hill",
+  "why": "address 4911 s freya"
  },
  {
   "date": "2026-07-19",
@@ -82,6 +113,147 @@
   "why": "address 9641 n nevada"
  },
  {
+  "date": "2026-11-19",
+  "headline": "The Dirt: Catholic Charities to renovate downtown building",
+  "link": "https://www.spokesman.com/stories/2026/nov/19/the-dirt-catholic-charities-to-renovate-downtown-b/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B26M0111PDEV"
+  ],
+  "project": "B26M0111PDEV",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/nov/19/the-dirt-catholic-charities-to-renovate-downtown-b",
+  "why": "address 1601 n monroe"
+ },
+ {
+  "date": "2026-11-19",
+  "headline": "The Dirt: Catholic Charities to renovate downtown building",
+  "link": "https://www.spokesman.com/stories/2026/nov/19/the-dirt-catholic-charities-to-renovate-downtown-b/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2616437BLDC",
+   "B2616440BLDC",
+   "B26M0117PDEV",
+   "B2615017DEMO",
+   "B2615018DEMO",
+   "B2615020DEMO",
+   "B2615022DEMO",
+   "P2605600WARE",
+   "P2605601SERE",
+   "P2606427SERE",
+   "B2616600ELEC"
+  ],
+  "project": "B26M0117PDEV",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/nov/19/the-dirt-catholic-charities-to-renovate-downtown-b",
+  "why": "address 5338 w rifle"
+ },
+ {
+  "date": "2026-02-27",
+  "headline": "The Dirt: South Hill Grocery and Liquor planned for 17th and Ray",
+  "link": "https://www.spokesman.com/stories/2026/feb/27/the-dirt-south-hill-grocery-and-liquor-planned-for/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2602644BLDC",
+   "B24M0099PDEV"
+  ],
+  "project": "city-b24m0099pdev",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/feb/27/the-dirt-south-hill-grocery-and-liquor-planned-for",
+  "why": "address 1404 w mallon"
+ },
+ {
+  "date": "2026-02-08",
+  "headline": "The Dirt: 40 housing units planned for Perry District",
+  "link": "https://www.spokesman.com/stories/2026/feb/08/the-dirt-40-housing-units-planned-for-perry-distri/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2600937BLDC",
+   "B25M0042PDEV",
+   "B2600142SEPA",
+   "B2607858BLDC",
+   "B2618622BLDC",
+   "B2611185ELEC"
+  ],
+  "project": "city-b25m0042pdev",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/feb/08/the-dirt-40-housing-units-planned-for-perry-distri",
+  "why": "address 115 s jefferson"
+ },
+ {
+  "date": "2026-01-18",
+  "headline": "The Dirt: Jubilant HollisterStier planning new laboratory",
+  "link": "https://www.spokesman.com/stories/2026/jan/18/the-dirt-jubilant-hollisterstier-planning-new-labo/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2600346BLDC",
+   "B25M0044PDEV",
+   "B2607559DEMO",
+   "P2602931SERE",
+   "P2602933WARE",
+   "B2517307ELEC"
+  ],
+  "project": "city-b25m0044pdev",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/jan/18/the-dirt-jubilant-hollisterstier-planning-new-labo",
+  "why": "address 1841 e upriver"
+ },
+ {
+  "date": "2026-04-16",
+  "headline": "The Dirt: From beauty to bowling, downtown hair school to receive mixed-use remodel",
+  "link": "https://www.spokesman.com/stories/2026/apr/16/the-dirt-from-beauty-to-bowling-downtown-hair-scho/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2604629BLDC",
+   "B25M0048PDEV",
+   "Z26-215BLA",
+   "B2505128ELEC"
+  ],
+  "project": "city-b25m0048pdev",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/apr/16/the-dirt-from-beauty-to-bowling-downtown-hair-scho",
+  "why": "address 309 w riverside"
+ },
+ {
+  "date": "2026-02-01",
+  "headline": "The Dirt: Infamous apartment building gets new life",
+  "link": "https://www.spokesman.com/stories/2026/feb/01/the-dirt-infamous-apartment-building-gets-new-life/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B25M0090PDEV",
+   "B2600967BLDC",
+   "P2606541WMTR",
+   "B2421990MECH",
+   "B2602299ELEC",
+   "B2608472ELEC"
+  ],
+  "project": "city-b25m0090pdev",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/feb/01/the-dirt-infamous-apartment-building-gets-new-life",
+  "why": "address 225 s wall"
+ },
+ {
+  "date": "2026-02-27",
+  "headline": "The Dirt: South Hill Grocery and Liquor planned for 17th and Ray",
+  "link": "https://www.spokesman.com/stories/2026/feb/27/the-dirt-south-hill-grocery-and-liquor-planned-for/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2602118BLDC",
+   "B25M0091PDEV",
+   "B2422330BLDC",
+   "B2601651SEPA",
+   "P2602470PDEV",
+   "B2616684DEMO",
+   "B2616960DEMO",
+   "P2606866WARE",
+   "P2606867SERE"
+  ],
+  "project": "city-b25m0091pdev",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/feb/27/the-dirt-south-hill-grocery-and-liquor-planned-for",
+  "why": "address 5484 s freya"
+ },
+ {
   "date": "2026-09-20",
   "headline": "The Dirt: Apartment units planned near Spokane River",
   "link": "https://www.spokesman.com/stories/2026/sep/20/the-dirt-apartment-units-planned-near-spokane-rive/",
@@ -89,12 +261,69 @@
   "permits": [
    "B2615271BLDC",
    "B25M0093PDEV",
-   "B26M0096PDEV"
+   "B26M0096PDEV",
+   "P2505802WTAP",
+   "P2505803SEPL"
   ],
   "project": "city-b25m0093pdev",
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/sep/20/the-dirt-apartment-units-planned-near-spokane-rive",
   "why": "address 3005 e 14th"
+ },
+ {
+  "date": "2026-04-26",
+  "headline": "The Dirt: McKinley School conversion project resurfaces near Spokane's Sprague Union District",
+  "link": "https://www.spokesman.com/stories/2026/apr/26/the-dirt-mckinley-school-conversion-project-resurf/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2603763BLDC",
+   "B25M0094PDEV",
+   "P2601746PDEV",
+   "B2608867DEMO",
+   "B2608869DEMO",
+   "P2603298SERE",
+   "P2603299WARE",
+   "P2605652WTAP",
+   "P2605653WMTR",
+   "P2605654WTAP",
+   "P2605655WMTR",
+   "P2605656WTAP",
+   "P2605658WMTR",
+   "P2605661SEFC",
+   "P2605662SEFC",
+   "B2612435ELEC",
+   "B2613867MECH",
+   "B2613868PLMB",
+   "B2614672ELEC"
+  ],
+  "project": "city-b25m0094pdev",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/apr/26/the-dirt-mckinley-school-conversion-project-resurf",
+  "why": "address 619 s cedar"
+ },
+ {
+  "date": "2026-02-01",
+  "headline": "The Dirt: Infamous apartment building gets new life",
+  "link": "https://www.spokesman.com/stories/2026/feb/01/the-dirt-infamous-apartment-building-gets-new-life/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2601080BLDC",
+   "B2601185BLDC",
+   "B25M0096PDEV",
+   "P2602231WTAP",
+   "P2602232WMTR",
+   "P2602233WTAP",
+   "P2602234WMTR",
+   "P2602235WTAP",
+   "P2602236WMTR",
+   "P2602242SEFC",
+   "P2602243SEBL",
+   "B2607435ELEC"
+  ],
+  "project": "city-b25m0096pdev",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/feb/01/the-dirt-infamous-apartment-building-gets-new-life",
+  "why": "address 2114 w falls"
  },
  {
   "date": "2026-07-22",
@@ -108,6 +337,103 @@
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/jul/22/large-apartment-building-planned-for-construction-",
   "why": "address 2345 w centennial"
+ },
+ {
+  "date": "2026-05-01",
+  "headline": "The Dirt: Maddie's Place plans overhaul of campus; Development plans submitted for South Regal property near soccer fields",
+  "link": "https://www.spokesman.com/stories/2026/may/01/the-dirt-maddies-place-plans-overhaul-of-campus-de/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2604496BLDC",
+   "B2604498BLDC",
+   "B25M0112PDEV",
+   "P2607048SEFC",
+   "P2607049SEBL",
+   "P2607051SEBL",
+   "P2607052SEBL",
+   "P2607053SEBL",
+   "P2607054SEBL",
+   "P2607055SEBL",
+   "P2607057WTAP",
+   "P2607058WMTR",
+   "B2618497PLMB",
+   "B2618498PLMB"
+  ],
+  "project": "city-b25m0112pdev",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/may/01/the-dirt-maddies-place-plans-overhaul-of-campus-de",
+  "why": "address 6030 n ruby"
+ },
+ {
+  "date": "2023-11-22",
+  "headline": "Apartment complex planned near Corbin Park on North Side",
+  "link": "https://www.spokanejournal.com/articles/15503-apartment-complex-planned-near-corbin-park-on-north-side",
+  "outlet": "Spokane Journal of Business",
+  "permits": [
+   "P2306886PDEV",
+   "P2601384SEFC",
+   "P2601385SEBL",
+   "P2601386SEBL",
+   "P2601387SEBL",
+   "P2601388SEBL",
+   "P2601389WTAP",
+   "P2601390WMTR",
+   "P2601425WTAP",
+   "P2601426WMTR",
+   "P2601427WTAP",
+   "P2601428WMTR",
+   "P2602517WARE",
+   "B2605532ELEC",
+   "B2605533ELEC",
+   "B2605534ELEC",
+   "B2605540ELEC",
+   "B2607055PLMB",
+   "B2608510PLMB",
+   "B2609584PLMB",
+   "B2610410MECH",
+   "B2610412MECH",
+   "B2610414MECH",
+   "B2610417MECH",
+   "B2613434PLMB",
+   "B2614101ELEC",
+   "B2614175ELEC"
+  ],
+  "project": "city-b2605532elec",
+  "tier": "strong",
+  "url": "https://spokanejournal.com/articles/15503-apartment-complex-planned-near-corbin-park-on-north-side",
+  "why": "address 516 w cora"
+ },
+ {
+  "date": "2026-05-01",
+  "headline": "The Dirt: Maddie's Place plans overhaul of campus; Development plans submitted for South Regal property near soccer fields",
+  "link": "https://www.spokesman.com/stories/2026/may/01/the-dirt-maddies-place-plans-overhaul-of-campus-de/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B26M0040PDEV",
+   "B26M0041PDEV",
+   "PROJ-25-0002",
+   "P2506870WARE",
+   "P2506873WARE",
+   "P2506874WARE",
+   "P2506875WARE",
+   "P2506876WARE",
+   "P2506877WARE",
+   "P2506878WARE",
+   "P2506879WARE",
+   "P2602842WARE",
+   "P2603974SEBL",
+   "B2517706ELEC",
+   "B2605860ELEC",
+   "B2609558ELEC",
+   "B2610284ELEC",
+   "B2610813MECH",
+   "B2612084ELEC",
+   "B2612569MECH"
+  ],
+  "project": "city-b2612084elec",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/may/01/the-dirt-maddies-place-plans-overhaul-of-campus-de",
+  "why": "address 5222 s regal"
  },
  {
   "date": "2026-09-27",
@@ -130,7 +456,8 @@
   "permits": [
    "B2615342BLDC",
    "B2615344BLDC",
-   "B2615345BLDC"
+   "B2615345BLDC",
+   "B2615347BLDR"
   ],
   "project": "city-b2615342bldc",
   "tier": "strong",
@@ -138,12 +465,109 @@
   "why": "address 580 s pittsburg"
  },
  {
+  "date": "2026-02-08",
+  "headline": "The Dirt: 40 housing units planned for Perry District",
+  "link": "https://www.spokesman.com/stories/2026/feb/08/the-dirt-40-housing-units-planned-for-perry-distri/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B26M0006PDEV"
+  ],
+  "project": "city-b26m0006pdev",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/feb/08/the-dirt-40-housing-units-planned-for-perry-distri",
+  "why": "name Cleveland Townhomes and street cleveland"
+ },
+ {
+  "date": "2026-03-11",
+  "headline": "The Dirt: Tiny home village slated for Spokane",
+  "link": "https://www.spokesman.com/stories/2026/mar/11/the-dirt-tiny-home-village-slated-for-spokane/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2618601BLDC",
+   "B26M0015PDEV",
+   "Z26-583BLA"
+  ],
+  "project": "city-b26m0015pdev",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/mar/11/the-dirt-tiny-home-village-slated-for-spokane",
+  "why": "address 1611 w 9th"
+ },
+ {
+  "date": "2026-04-05",
+  "headline": "The Dirt: STCU to build 20th Spokane County branch",
+  "link": "https://www.spokesman.com/stories/2026/apr/05/the-dirt-stcu-to-build-20th-spokane-county-branch/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B26M0022PDEV"
+  ],
+  "project": "city-b26m0022pdev",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/apr/05/the-dirt-stcu-to-build-20th-spokane-county-branch",
+  "why": "address 1320 w 12th"
+ },
+ {
+  "date": "2026-04-05",
+  "headline": "The Dirt: STCU to build 20th Spokane County branch",
+  "link": "https://www.spokesman.com/stories/2026/apr/05/the-dirt-stcu-to-build-20th-spokane-county-branch/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B26M0029PDEV"
+  ],
+  "project": "city-b26m0029pdev",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/apr/05/the-dirt-stcu-to-build-20th-spokane-county-branch",
+  "why": "address 1101 w maxwell"
+ },
+ {
+  "date": "2026-03-29",
+  "headline": "The Dirt: Large subdivision planned in Grandview/Thorpe neighborhood",
+  "link": "https://www.spokesman.com/stories/2026/mar/29/the-dirt-large-subdivision-planned-in-grandviewtho/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B26M0032PDEV",
+   "B2520150MECH"
+  ],
+  "project": "city-b26m0032pdev",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/mar/29/the-dirt-large-subdivision-planned-in-grandviewtho",
+  "why": "address 1904 e sharp"
+ },
+ {
+  "date": "2026-04-26",
+  "headline": "The Dirt: McKinley School conversion project resurfaces near Spokane's Sprague Union District",
+  "link": "https://www.spokesman.com/stories/2026/apr/26/the-dirt-mckinley-school-conversion-project-resurf/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B26M0034PDEV",
+   "P2402887PDEV",
+   "B2602202ELEC"
+  ],
+  "project": "city-b26m0034pdev",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/apr/26/the-dirt-mckinley-school-conversion-project-resurf",
+  "why": "address 120 n magnolia"
+ },
+ {
+  "date": "2026-06-07",
+  "headline": "The Dirt: Historic Spokane schoolhouse to see new life",
+  "link": "https://www.spokesman.com/stories/2026/jun/07/the-dirt-historic-spokane-schoolhouse-to-see-new-l/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B26M0055PDEV"
+  ],
+  "project": "city-b26m0055pdev",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/jun/07/the-dirt-historic-spokane-schoolhouse-to-see-new-l",
+  "why": "address 648 s denver"
+ },
+ {
   "date": "2026-09-20",
   "headline": "The Dirt: Apartment units planned near Spokane River",
   "link": "https://www.spokesman.com/stories/2026/sep/20/the-dirt-apartment-units-planned-near-spokane-rive/",
   "outlet": "The Spokesman-Review",
   "permits": [
-   "B26M0097PDEV"
+   "B26M0097PDEV",
+   "B2616539RFSW"
   ],
   "project": "city-b26m0097pdev",
   "tier": "strong",
@@ -156,7 +580,10 @@
   "link": "https://www.spokesman.com/stories/2026/oct/15/the-dirt-project-seeks-to-build-11-townhomes-near-/",
   "outlet": "The Spokesman-Review",
   "permits": [
-   "B26M0099PDEV"
+   "B26M0099PDEV",
+   "B2616139DEMO",
+   "B2617320MANU",
+   "B2617321BLDR"
   ],
   "project": "city-b26m0099pdev",
   "tier": "strong",
@@ -177,6 +604,30 @@
   "why": "address 924 n perry"
  },
  {
+  "date": "2026-01-18",
+  "headline": "The Dirt: Jubilant HollisterStier planning new laboratory",
+  "link": "https://www.spokesman.com/stories/2026/jan/18/the-dirt-jubilant-hollisterstier-planning-new-labo/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2600350BLDC"
+  ],
+  "project": "hand-1777-e-upriver-dr",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/jan/18/the-dirt-jubilant-hollisterstier-planning-new-labo",
+  "why": "address 1777 e upriver"
+ },
+ {
+  "date": "2026-05-31",
+  "headline": "The Dirt: New apartment building planned for Garland District",
+  "link": "https://www.spokesman.com/stories/2026/may/31/the-dirt-new-apartment-building-planned-for-garlan/",
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "project": "mfte-2002-n-monroe-st",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/may/31/the-dirt-new-apartment-building-planned-for-garlan",
+  "why": "address 2002 n monroe"
+ },
+ {
   "date": "2026-11-08",
   "headline": "The Dirt: Millennium Northwest unveils another apartment building",
   "link": "https://www.spokesman.com/stories/2026/nov/08/the-dirt-millennium-northwest-unveils-another-apar/",
@@ -186,5 +637,18 @@
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/nov/08/the-dirt-millennium-northwest-unveils-another-apar",
   "why": "address 2002 n monroe"
+ },
+ {
+  "date": "2026-04-16",
+  "headline": "The Dirt: From beauty to bowling, downtown hair school to receive mixed-use remodel",
+  "link": "https://www.spokesman.com/stories/2026/apr/16/the-dirt-from-beauty-to-bowling-downtown-hair-scho/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B24M0090PDEV"
+  ],
+  "project": "monthly-b24m0090pdev",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/apr/16/the-dirt-from-beauty-to-bowling-downtown-hair-scho",
+  "why": "address 2607 s ray"
  }
 ]
