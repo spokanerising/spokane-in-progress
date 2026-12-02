@@ -537,6 +537,28 @@ with sync_playwright() as pw:
           and pg.locator("#cands [data-level=part] a", has_text="The city's permit page").count() == 1, "links to the project and the city's page")
     check("Left out of the list on purpose: 54 detached single-family houses (issue 123); 1 report total lines." == pg.inner_text("#cands-left"),
           pg.inner_text("#cands-left"))
+    # Phase 4 (issue 124): one-click Approve and Add to X.
+    check(pg.locator('[data-approve="B2610907BLDC"]').inner_text() == "Approve" and pg.locator('[data-add="B2610907BLDC"]').inner_text() == "Edit first",
+          "sure: Approve and Edit first")
+    check(pg.locator('[data-merge="B2503736BLDC"]').inner_text() == "Add to Dalke Commons" and pg.locator('[data-add="B2503736BLDC"]').inner_text() == "Add as new",
+          "part of a project: Add to it, or Add as new")
+    check(pg.locator('[data-add="FILE-X"]').count() == 0 and "Edit the file" in pg.text_content("#cands details"), "a file to fix keeps its link")
+    n = len(posts)
+    appr = pg.locator('[data-approve="B2610907BLDC"]')
+    appr.click()
+    check(len(posts) == n and appr.inner_text() == "Press again to save", "approve arms first")
+    appr.click()
+    pg.wait_for_function("document.querySelector('[data-approve=B2610907BLDC]').textContent.startsWith('Saved')")
+    sent = posts[-1]["add"]
+    check(sent["name"] == "Khinda 4-unit Apartments" and sent["permits"] == "B2610907BLDC" and sent["parcelId"] == "35084.1234"
+          and sent["units"] == 3 and sent["status"] == "Approved" and sent["statusUpdated"] == "2026-07-27"
+          and sent["sourceUrls"] == ["https://example.gov/r.pdf"], f"approve sent {sent}")
+    check(pg.locator('[data-skip="B2610907BLDC"]').is_disabled(), "approved: its other buttons go quiet")
+    merge = pg.locator('[data-merge="B2503736BLDC"]')
+    merge.click(); merge.click()
+    pg.wait_for_function("document.querySelector('[data-merge=B2503736BLDC]').textContent.startsWith('Saved')")
+    check(posts[-1]["project"] == "some-project" and posts[-1]["set"] == {"addPermits": ["B2503736BLDC", "B2503879BLDR"]},
+          f"add to sent {posts[-1]}")
     skip = pg.locator('[data-skip="B25M0067PDEV"]')
     n = len(posts)
     skip.click()
@@ -545,6 +567,8 @@ with sync_playwright() as pw:
     pg.wait_for_function("document.querySelector('[data-skip=B25M0067PDEV]').textContent === 'Skipped'")
     check(posts[-1]["project"] == "candidate-B25M0067PDEV" and posts[-1]["set"] == {"hidden": True}, f"skip sent {posts[-1]}")
     pg.evaluate("localStorage.setItem('sip-editor', '1')")
+    pg.goto(f"{SITE}/admin/")
+    pg.wait_for_selector('[data-add="B2610907BLDC"]')
     pg.click('[data-add="B2610907BLDC"]')
     pg.wait_for_url(f"{SITE}/")
     pg.wait_for_function("document.querySelector('dialog.editor') && document.querySelector('dialog.editor').open")

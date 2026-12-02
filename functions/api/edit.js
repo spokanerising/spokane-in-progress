@@ -23,6 +23,7 @@ const KINDS = {
   lat: "float", lng: "float",
   imagePermission: "permission",
   hidden: "bool",
+  addPermits: "permits",   // more permits for this project, from /admin/'s permit list (issue 124)
 };
 const STAGES = ["Pre-Application", "Applied", "Approved", "Under Construction", "Complete", "Stalled"];
 const PERMISSIONS = ["granted", "public-record", "not-sure", ""];
@@ -45,6 +46,12 @@ function check(key, value) {
   if (kind === "bool") return typeof value === "boolean" ? [value] : [null, "should be true or false"];
   if (kind === "stage") return STAGES.includes(value) ? [value] : [null, "isn't one of the six stages"];
   if (kind === "permission") return PERMISSIONS.includes(value) ? [value] : [null, "isn't a permission choice"];
+  if (kind === "permits") {
+    const list = (Array.isArray(value) ? value : [value]).map((v) => String(v).trim().toUpperCase()).filter(Boolean);
+    if (!list.length || list.length > 100) return [null, "should be 1 to 100 permit numbers"];
+    const bad = list.find((v) => !PERMIT.test(v));
+    return bad ? [null, `has something that isn't a permit number (${bad.slice(0, 40)})`] : [[...new Set(list)]];
+  }
   if (blank(value)) return [kind === "urls" ? [] : null];
   if (kind === "text") return typeof value === "string" && value.length <= 5000 ? [value.trim()] : [null, "should be text (up to 5,000 characters)"];
   if (kind === "date") return /^\d{4}-\d{2}-\d{2}$/.test(value) ? [value] : [null, "should be a date"];
