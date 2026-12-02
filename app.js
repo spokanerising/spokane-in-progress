@@ -156,7 +156,9 @@ const FILTERS = {
   size: {
     param: "size",
     noun: "sizes",
-    options: () => SIZES.map((s) => ({ key: s.key, label: s.label, test: (p) => s.test(p.units) })),
+    // "1 new home" only when some project has one (issue 123).
+    options: () => SIZES.filter((s) => s.key !== "1" || state.projects.some((p) => p.units === 1))
+      .map((s) => ({ key: s.key, label: s.label, test: (p) => s.test(p.units) })),
   },
   filed: {
     param: "filed",
