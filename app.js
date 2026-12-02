@@ -3576,9 +3576,11 @@ function addLayerFile(file, data) {
     map.addLayer({ id: `lyr-${file}-dot`, type: "circle", source: `lyr-${file}`, layout: hidden,
       paint: {
         "circle-color": LAYER_COLOR[LINE_STYLE[file].color],
-        "circle-opacity": 0.55,
-        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 13, 3, 16, 5.5],
-        "circle-stroke-color": BRAND.paper, "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 12, 0, 14, 0.8],
+        // Readable at the city-wide zoom on top of the street map, still
+        // smaller than the smallest project (Dec. 2 fix: too faint to see).
+        "circle-opacity": 0.85,
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 2.6, 11, 3.2, 13, 4.2, 16, 6],
+        "circle-stroke-color": BRAND.paper, "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 9, 0.6, 14, 1],
       } }, lineBelow);
   } else {
     const def = LINES.find((l) => l.file === file);
@@ -4083,7 +4085,7 @@ function drawLayerLegend(ctx, u, side, outW, y0) {
       if (x + w > outW - side) return;
       if (l.fill) { ctx.fillStyle = withAlpha(l.color, 0.18); ctx.fillRect(x, y - 16 * u, 18 * u, 12 * u); }
       if (l.dot) {
-        ctx.fillStyle = withAlpha(l.color, 0.6);
+        ctx.fillStyle = withAlpha(l.color, 0.85);
         ctx.beginPath(); ctx.arc(x + 9 * u, y - 10 * u, 4.5 * u, 0, 2 * Math.PI); ctx.fill();
         ctx.fillStyle = BRAND.ink;
         ctx.fillText(l.label, x + 24 * u, y - 6 * u);
