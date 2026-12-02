@@ -60,8 +60,12 @@ with sync_playwright() as pw:
         check(abs(tb["y"] + tb["height"] - h) <= 1, f"{name}: tab bar at the bottom {tb}")
         key = pg.locator("#mapkey").bounding_box()
         check(key["y"] + key["height"] <= pg.locator("#panel").bounding_box()["y"], f"{name}: map key sits above the sheet")
-        mp = pg.evaluate("map.getPadding().bottom")
-        check(abs(mp - ph) <= 1, f"{name}: map centres above the sheet ({mp} vs {ph})")
+        # The map runs under the frosted bars (#116): padded for them too.
+        mp = pg.evaluate("map.getPadding()")
+        check(abs(mp["bottom"] - ph - tb["height"]) <= 1, f"{name}: map centres above the sheet and tab bar ({mp} vs {ph} + {tb['height']})")
+        check(abs(mp["top"] - pg.locator(".masthead").bounding_box()["height"]) <= 1, f"{name}: and below the top bar ({mp})")
+        mb = pg.locator("#map").bounding_box()
+        check(mb["y"] <= 0.5 and abs(mb["y"] + mb["height"] - h) <= 1, f"{name}: map runs edge to edge under the bars {mb}")
         check(pg.evaluate("!!document.querySelector('#panel .figure')"), f"{name}: stage chart rides in the sheet")
         pg.screenshot(path=f"{SHOTS}/phone-{name}-peek.png")
 
