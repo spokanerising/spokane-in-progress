@@ -2654,11 +2654,32 @@ const Sheets = (() => {
     const px = open ? heights("detail")[out.detailAt] : heights("list")[out.at];
     const full = px >= box() - 1;
     body.style.setProperty("--cover", `${full ? 0 : px}px`);
-    if (typeof map !== "undefined" && map && !full) map.setPadding({ top: 0, left: 0, right: 0, bottom: px });
+    if (typeof map !== "undefined" && map && !full) map.setPadding(out.mapPad(px));
+  }
+
+  // The map runs under the frosted top bar and tab bar (issue 116). Their heights,
+  // as --top-h and --bot-h, extend the map under them; MapLibre is told too.
+  let barsWas = "";
+  function bars() {
+    const m = document.querySelector(".masthead"), t = document.querySelector(".tabbar");
+    return { top: m ? Math.round(m.getBoundingClientRect().height) : 0, bottom: t ? Math.round(t.getBoundingClientRect().height) : 0 };
+  }
+  out.mapPad = (px) => {
+    const b = out.phone() ? bars() : { top: 0, bottom: 0 };
+    return { top: b.top, left: 0, right: 0, bottom: px + b.bottom };
+  };
+  function syncBars() {
+    const b = bars();
+    if (`${b.top},${b.bottom}` === barsWas) return;
+    barsWas = `${b.top},${b.bottom}`;
+    body.style.setProperty("--top-h", `${b.top}px`);
+    body.style.setProperty("--bot-h", `${b.bottom}px`);
+    if (typeof map !== "undefined" && map) map.resize();
   }
 
   function apply() {
     if (!out.phone()) return;
+    syncBars();
     body.style.setProperty("--sheet-h", `${heights("list")[out.at]}px`);
     body.style.setProperty("--detail-h", `${heights("detail")[out.detailAt]}px`);
     body.dataset.sheet = out.at;
@@ -2724,21 +2745,38 @@ const Sheets = (() => {
     let drag = null;
     let movedRecently = false;
 
+    // Past the top or bottom stop the sheet keeps following the finger, with
+    // more and more resistance (iOS's rubber band), and springs back on release.
+    const RUBBER = (d) => (1 - 1 / (d * 0.55 / 300 + 1)) * 300;
+    const FLICK = 0.45;   // px per ms: faster than this moves one stop that way
+
     const begin = (y) => {
-      drag = { y0: y, h0: sheet.getBoundingClientRect().height, last: y, t: performance.now(), v: 0, moved: false };
+      drag = { y0: y, h0: sheet.getBoundingClientRect().height, moved: false, trail: [{ y, t: performance.now() }] };
     };
     const move = (y) => {
       if (!drag) return;
       const now = performance.now();
-      drag.v = (y - drag.last) / Math.max(1, now - drag.t);   // px per ms, down is positive
-      drag.last = y; drag.t = now;
+      drag.trail.push({ y, t: now });
+      while (drag.trail.length > 2 && now - drag.trail[0].t > 100) drag.trail.shift();
       if (!drag.moved && Math.abs(y - drag.y0) < 6) return;
       drag.moved = true;
       sheet.classList.add("is-dragging");
       const hs = heights(kind);
-      const min = kind === "detail" ? 0 : hs.peek * 0.7;
-      const hgt = Math.max(min, Math.min(hs.full, drag.h0 - (y - drag.y0)));
-      body.style.setProperty(kind === "detail" ? "--detail-h" : "--sheet-h", `${hgt}px`);
+      const lo = kind === "detail" ? 0 : hs.peek;
+      let hgt = drag.h0 - (y - drag.y0);
+      if (hgt > hs.full) hgt = hs.full + RUBBER(hgt - hs.full);
+      else if (hgt < lo) hgt = lo - RUBBER(lo - hgt);
+      body.style.setProperty(kind === "detail" ? "--detail-h" : "--sheet-h", `${Math.max(0, hgt)}px`);
+    };
+    // Speed over the last ~80ms of movement, not just the last two samples,
+    // which are often near zero as a finger lifts. A finger that stopped
+    // before lifting has no speed. Down is positive.
+    const speed = (trail) => {
+      const now = performance.now();
+      const last = trail[trail.length - 1];
+      if (now - last.t > 60) return 0;
+      const first = trail.find((p) => last.t - p.t <= 80) || trail[0];
+      return last.t > first.t ? (last.y - first.y) / (last.t - first.t) : 0;
     };
     const end = () => {
       if (!drag) return;
@@ -2749,13 +2787,35 @@ const Sheets = (() => {
       movedRecently = true;
       setTimeout(() => { movedRecently = false; }, 50);
       const hs = heights(kind);
-      // Where the sheet would come to rest given how fast it was moving.
-      const h = sheet.getBoundingClientRect().height - was.v * 180;
-      if (kind === "detail" && h < hs.half * 0.6) { go("closed"); return true; }
-      let best = stops[0];
-      stops.forEach((st) => { if (Math.abs(hs[st] - h) < Math.abs(hs[best] - h)) best = st; });
+      const v = speed(was.trail);
+      const now = sheet.getBoundingClientRect().height;
+      let best;
+      if (Math.abs(v) > FLICK) {
+        // A flick: the next stop in its direction, from where the sheet is or
+        // from the stop it was last sent to, whichever is further along (so
+        // two quick flicks go two stops even if the first is still sliding).
+        const i = stops.indexOf(current());
+        if (v < 0) {
+          const past = stops.findIndex((st) => hs[st] > now + 8);
+          best = stops[Math.min(stops.length - 1, Math.max(past < 0 ? stops.length - 1 : past, i + 1))];
+        } else {
+          let past = -1;
+          stops.forEach((st, j) => { if (hs[st] < now - 8) past = j; });
+          const j = Math.min(past, i - 1);
+          if (j < 0 && kind === "detail") { go("closed"); return true; }
+          best = stops[Math.max(0, j)];
+        }
+        sheet.classList.add("is-flung");
+        setTimeout(() => sheet.classList.remove("is-flung"), 300);
+      } else {
+        // A slow drag: where it would come to rest.
+        const h = now - v * 180;
+        if (kind === "detail" && h < hs.half * 0.6) { go("closed"); return true; }
+        best = stops[0];
+        stops.forEach((st) => { if (Math.abs(hs[st] - h) < Math.abs(hs[best] - h)) best = st; });
+      }
       go(best);
-      if (best === current()) apply();   // same stop: snap back
+      if (best === current()) apply();   // same stop: spring back
       return true;
     };
 
@@ -2848,7 +2908,7 @@ const Sheets = (() => {
     // jumps up (no slide) as the finger lifts, and only then is the field
     // focused: if the field is still low when the keyboard opens, Safari
     // scrolls the whole page up to show it, and once the sheet has risen the
-    // top of the app is left off the screen (#117).
+    // top of the app is left off the screen (issue 117).
     const raise = () => {
       if (!out.phone() || out.at === "full") return;
       el.panel.classList.add("is-dragging");   // no transition
@@ -2894,7 +2954,8 @@ const Sheets = (() => {
       } else {
         delete body.dataset.sheet;
         delete body.dataset.dsheet;
-        ["--sheet-h", "--detail-h"].forEach((v) => body.style.removeProperty(v));
+        ["--sheet-h", "--detail-h", "--top-h", "--bot-h"].forEach((v) => body.style.removeProperty(v));
+        barsWas = "";
         cover();
         if (typeof syncDetailInert === "function") syncDetailInert();
       }
@@ -4425,7 +4486,7 @@ function startMap() {
   // phones, where the sheet covers almost half the map, issue #70).
   const sheetPx = Sheets.phone() ? parseFloat(getComputedStyle(document.body).getPropertyValue("--cover")) || 0 : 0;
   if (sheetPx > 0) {
-    map.setPadding({ top: 0, left: 0, right: 0, bottom: sheetPx });
+    map.setPadding(Sheets.mapPad(sheetPx));
     map.fitBounds(CITY_BOUNDS, { padding: 24, duration: 0 });
   }
 

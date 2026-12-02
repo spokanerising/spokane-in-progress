@@ -60,8 +60,12 @@ with sync_playwright() as pw:
         check(abs(tb["y"] + tb["height"] - h) <= 1, f"{name}: tab bar at the bottom {tb}")
         key = pg.locator("#mapkey").bounding_box()
         check(key["y"] + key["height"] <= pg.locator("#panel").bounding_box()["y"], f"{name}: map key sits above the sheet")
-        mp = pg.evaluate("map.getPadding().bottom")
-        check(abs(mp - ph) <= 1, f"{name}: map centres above the sheet ({mp} vs {ph})")
+        # The map runs under the frosted bars (issue 116): padded for them too.
+        mp = pg.evaluate("map.getPadding()")
+        check(abs(mp["bottom"] - ph - tb["height"]) <= 1, f"{name}: map centres above the sheet and tab bar ({mp} vs {ph} + {tb['height']})")
+        check(abs(mp["top"] - pg.locator(".masthead").bounding_box()["height"]) <= 1, f"{name}: and below the top bar ({mp})")
+        mb = pg.locator("#map").bounding_box()
+        check(mb["y"] <= 0.5 and abs(mb["y"] + mb["height"] - h) <= 1, f"{name}: map runs edge to edge under the bars {mb}")
         check(pg.evaluate("!!document.querySelector('#panel .figure')"), f"{name}: stage chart rides in the sheet")
         pg.screenshot(path=f"{SHOTS}/phone-{name}-peek.png")
 
@@ -106,7 +110,7 @@ with sync_playwright() as pw:
         check(pg.evaluate("document.getElementById('panel').hasAttribute('inert')"), "list inert under the project")
         check(not pg.evaluate("document.querySelector('.mapwrap').hasAttribute('inert')"), "map still usable at half")
         check(not pg.evaluate("document.querySelector('.tabbar').closest('[inert]')"), "tab bar stays live")
-        check(abs(pg.evaluate("map.getPadding().bottom") - d["height"]) <= 2, "map centres the project above its sheet")
+        check(abs(pg.evaluate("map.getPadding().bottom") - d["height"] - pg.locator(".tabbar").bounding_box()["height"]) <= 2, "map centres the project above its sheet and the tab bar")
         check(pg.evaluate("document.activeElement.id") == "detail-close", "focus on Close")
         pg.screenshot(path=f"{SHOTS}/phone-{name}-project.png")
         pg.locator("#detail-handle").tap(); settle(pg)
