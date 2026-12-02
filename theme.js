@@ -141,3 +141,38 @@
 
   window.Theme = { choice, current, set, light };
 })();
+
+// Phones, on Stats, About and the Glossary (issue 116): the top bar stays on screen,
+// and once the page's headline has scrolled up under it, the bar's title
+// changes from "Spokane in Progress" to the page's name, the way an iPhone
+// app's large title collapses into its top bar. --top-h (the bar's height)
+// lets anything else that sticks, like the Stats key, sit just under it.
+(() => {
+  const bar = document.querySelector(".masthead--page");
+  const hed = document.querySelector(".article__hed");
+  const kicker = document.querySelector(".article .kicker");
+  const home = bar && bar.querySelector(".masthead__home");
+  if (!bar || !hed || !kicker || !home || !("IntersectionObserver" in window)) return;
+  const name = document.createElement("span");
+  name.className = "masthead__now";
+  name.setAttribute("aria-hidden", "true");   // the page's own headline is the real one
+  name.textContent = kicker.textContent.trim();
+  home.append(name);
+  const root = document.documentElement;
+  let io = null;
+  let was = -1;
+  const watch = () => {
+    const h = Math.round(bar.getBoundingClientRect().height);
+    if (h === was) return;
+    was = h;
+    root.style.setProperty("--top-h", `${h}px`);
+    document.dispatchEvent(new CustomEvent("topbarchange"));
+    if (io) io.disconnect();
+    io = new IntersectionObserver(([e]) => {
+      root.toggleAttribute("data-condensed", !e.isIntersecting && e.boundingClientRect.top < h);
+    }, { rootMargin: `-${h}px 0px 0px 0px` });
+    io.observe(hed);
+  };
+  watch();
+  if ("ResizeObserver" in window) new ResizeObserver(watch).observe(bar);
+})();
