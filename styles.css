@@ -749,6 +749,10 @@ body[data-panel="closed"] .paneltoggle svg { transform: scaleX(-1); }
   box-shadow: none;
 }
 .tip .maplibregl-popup-tip { display: none; }
+/* A house or ADU's card (issue 123), kept open by a click so its permit link works. */
+.tip--home .maplibregl-popup-content { padding: 8px 26px 9px 11px; font-weight: 400; line-height: 1.4; }
+.tip--home .maplibregl-popup-close-button { width: 24px; height: 24px; font-size: var(--fs-body); color: var(--ink-2); }
+.tip--home a { color: var(--link); }
 
 /* The hover card: stage, name, homes and type, address. */
 .tip .maplibregl-popup-content:has(.tipcard) { padding: 8px 11px 9px; font-weight: 400; }
@@ -2756,6 +2760,9 @@ b.num { font-weight: 700; font-variant-numeric: lining-nums tabular-nums; }
 .mapkey__line.is-dashed { border-top-style: dashed; }
 .mapkey__line.is-dotted { border-top: 3px dotted currentColor; }
 .mapkey__line.is-tint { height: 7px; background: color-mix(in srgb, currentColor 22%, transparent); }
+/* Houses and ADUs (issue 123): faint dots, as on the map. */
+.mapkey__line.is-dot { width: 8px; height: 8px; margin: 0 5px; border: 0; border-radius: 50%; background: currentColor; opacity: 0.6; }
+.mapkey__note--homes { margin-top: 4px; }
 .tip__low { color: var(--muted); }
 
 /* Short portrait phones hide the key's title; a layer's legend needs its own. */

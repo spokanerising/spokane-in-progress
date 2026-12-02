@@ -48,10 +48,10 @@ with sync_playwright() as pw:
     pg.wait_for_selector('#layers-panel input[name="shade"]')
     check(panel.is_visible(), "panel opens")
     check(panel.locator('input[name="shade"]').count() == 11, f"No shading + 10 shaded layers ({panel.locator('input[name=shade]').count()})")
-    check(panel.locator("input[data-line]").count() == 10, "ten outline layers")
+    check(panel.locator("input[data-line]").count() == 12, "ten outline layers, plus houses and ADUs (issue 123)")
     heads = [h.strip() for h in panel.locator(".layersect__head > span:first-child").all_text_contents()]
-    check(heads == ["Places", "Rules and incentives", "Getting around", "Who lives here", "Risk", "History"], heads)
-    check(panel.locator("details.layersect[open]").count() == 6, "every section open on a wide screen")
+    check(heads == ["New homes", "Places", "Rules and incentives", "Getting around", "Who lives here", "Risk", "History"], heads)
+    check(panel.locator("details.layersect[open]").count() == 7, "every section open on a wide screen")
     check(panel.locator("input[data-line-group]").count() == 3, "group boxes where a section has 2+ outlines")
     check(panel.locator('input[name="shade"][value="density"], input[name="shade"][value="year-built"]').count() == 0, "trimmed Census measures gone")
     check(panel.locator(".picker__item").count() >= 20, "built from picker parts")
@@ -241,7 +241,12 @@ with sync_playwright() as pw:
     pg.route(f"{SITE}/layers/meta.json", lambda r: r.fulfill(status=404, body="nope"))
     pg.goto(SITE + "/?layer=zoning"); pg.wait_for_function("map && map.loaded() && state.list")
     pg.wait_for_timeout(300)
-    check(pg.locator("#layers").is_hidden() and pg.evaluate("!map.getLayer('lyr-zoning-fill')"), "no meta, no Layers button")
+    check(pg.evaluate("!map.getLayer('lyr-zoning-fill')"), "no meta, no zoning")
+    # Houses and ADUs (issue 123) don't need the layers folder, so the button stays, offering only them.
+    pg.locator("#layers > summary").click()
+    pg.wait_for_selector('#layers-panel input[data-line="houses"]')
+    offered = pg.evaluate("[...document.querySelectorAll('#layers-panel input[data-line], #layers-panel input[name=shade]:not([value=\"\"])')].filter((i) => !i.disabled).map((i) => i.dataset.line || i.value)")
+    check(offered == ["houses", "adus", "hoods", "districts"], f"no meta: only New homes and Places on offer ({offered})")
     pg.unroute(f"{SITE}/layers/meta.json")
 
     check(not errors, errors)

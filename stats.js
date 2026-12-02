@@ -12,6 +12,7 @@ const UNKNOWN_TYPE = "Not yet known";
 const ZONE_GROUPS = ["Residential", "Centers & Corridors", "Commercial & mixed use", "Downtown", "Industrial", "Other"];
 
 const SIZES = [
+  { label: "1 new home", test: (u) => u === 1 },   // a short plat that keeps its old house (issue 123)
   { label: "2–4 homes", test: (u) => u >= 2 && u <= 4 },
   { label: "5–19 homes", test: (u) => u >= 5 && u <= 19 },
   { label: "20–99 homes", test: (u) => u >= 20 && u <= 99 },
