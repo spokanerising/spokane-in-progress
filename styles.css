@@ -3509,10 +3509,10 @@ html:has(.chartkey) { scroll-padding-top: 84px; }
   @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
     body.page .masthead { background: var(--paper); -webkit-backdrop-filter: none; backdrop-filter: none; }
   }
-  .masthead__home { position: relative; display: block; }
+  .masthead--page .masthead__home { position: relative; display: inline-flex; align-items: center; min-height: 28px; }
   .masthead__title, .masthead__now { transition: opacity 0.2s ease-out, transform 0.2s var(--sheet-ease); }
   .masthead__now {
-    display: block; position: absolute; left: 0; top: 50%;
+    display: block; position: absolute; left: 0; top: 50%; margin: 0;
     font-family: var(--display); font-stretch: var(--display-stretch); font-weight: var(--display-weight);
     font-size: var(--fs-h3); letter-spacing: var(--ls-tight); line-height: 1; white-space: nowrap;
     opacity: 0; transform: translateY(calc(-50% + 10px)); pointer-events: none;
