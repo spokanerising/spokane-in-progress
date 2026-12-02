@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-02T10:08:45.038203+00:00",
+  "builtAt": "2026-12-02T15:19:40.848343+00:00",
   "sourceDates": {
     "monthlyTables": "2026-08-01",
     "zoning": "2026-11-27",
@@ -42,31 +42,31 @@
       },
       "Applied": {
         "projects": 52,
-        "projectHomes": 730,
+        "projectHomes": 711,
         "houses": 20,
         "adus": 4,
-        "homes": 754
+        "homes": 735
       },
       "Approved": {
         "projects": 33,
-        "projectHomes": 358,
+        "projectHomes": 347,
         "houses": 8,
         "adus": 0,
-        "homes": 366
+        "homes": 355
       },
       "Under Construction": {
-        "projects": 58,
-        "projectHomes": 952,
+        "projects": 56,
+        "projectHomes": 943,
         "houses": 148,
         "adus": 28,
-        "homes": 1128
+        "homes": 1119
       },
       "Complete": {
-        "projects": 17,
-        "projectHomes": 150,
+        "projects": 19,
+        "projectHomes": 152,
         "houses": 106,
         "adus": 28,
-        "homes": 284
+        "homes": 286
       },
       "Stalled": {
         "projects": 0,
@@ -131,10 +131,10 @@
         },
         "Applied": {
           "projects": 4,
-          "projectHomes": 16,
+          "projectHomes": 15,
           "houses": 0,
           "adus": 0,
-          "homes": 16
+          "homes": 15
         },
         "Approved": {
           "projects": 0,
@@ -165,6 +165,50 @@
           "homes": 0
         }
       },
+      "Hillyard": {
+        "Pre-Application": {
+          "projects": 5,
+          "projectHomes": 52,
+          "houses": 0,
+          "adus": 0,
+          "homes": 52
+        },
+        "Applied": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Approved": {
+          "projects": 3,
+          "projectHomes": 15,
+          "houses": 0,
+          "adus": 0,
+          "homes": 15
+        },
+        "Under Construction": {
+          "projects": 2,
+          "projectHomes": 4,
+          "houses": 0,
+          "adus": 1,
+          "homes": 5
+        },
+        "Complete": {
+          "projects": 1,
+          "projectHomes": 1,
+          "houses": 0,
+          "adus": 0,
+          "homes": 1
+        },
+        "Stalled": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        }
+      },
       "Nevada Heights": {
         "Pre-Application": {
           "projects": 0,
@@ -175,17 +219,17 @@
         },
         "Applied": {
           "projects": 2,
-          "projectHomes": 4,
+          "projectHomes": 2,
           "houses": 0,
           "adus": 0,
-          "homes": 4
+          "homes": 2
         },
         "Approved": {
           "projects": 3,
-          "projectHomes": 10,
+          "projectHomes": 9,
           "houses": 0,
           "adus": 0,
-          "homes": 10
+          "homes": 9
         },
         "Under Construction": {
           "projects": 5,
@@ -219,17 +263,17 @@
         },
         "Applied": {
           "projects": 8,
-          "projectHomes": 85,
+          "projectHomes": 82,
           "houses": 1,
           "adus": 0,
-          "homes": 86
+          "homes": 83
         },
         "Approved": {
           "projects": 3,
-          "projectHomes": 52,
+          "projectHomes": 51,
           "houses": 0,
           "adus": 0,
-          "homes": 52
+          "homes": 51
         },
         "Under Construction": {
           "projects": 6,
@@ -253,6 +297,50 @@
           "homes": 0
         }
       },
+      "Lincoln Heights": {
+        "Pre-Application": {
+          "projects": 5,
+          "projectHomes": 82,
+          "houses": 0,
+          "adus": 0,
+          "homes": 82
+        },
+        "Applied": {
+          "projects": 3,
+          "projectHomes": 6,
+          "houses": 0,
+          "adus": 0,
+          "homes": 6
+        },
+        "Approved": {
+          "projects": 4,
+          "projectHomes": 10,
+          "houses": 0,
+          "adus": 0,
+          "homes": 10
+        },
+        "Under Construction": {
+          "projects": 7,
+          "projectHomes": 37,
+          "houses": 3,
+          "adus": 1,
+          "homes": 41
+        },
+        "Complete": {
+          "projects": 4,
+          "projectHomes": 9,
+          "houses": 2,
+          "adus": 2,
+          "homes": 13
+        },
+        "Stalled": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        }
+      },
       "West Central": {
         "Pre-Application": {
           "projects": 9,
@@ -263,17 +351,17 @@
         },
         "Applied": {
           "projects": 3,
-          "projectHomes": 216,
+          "projectHomes": 215,
           "houses": 0,
           "adus": 0,
-          "homes": 216
+          "homes": 215
         },
         "Approved": {
           "projects": 4,
-          "projectHomes": 36,
+          "projectHomes": 35,
           "houses": 0,
           "adus": 0,
-          "homes": 36
+          "homes": 35
         },
         "Under Construction": {
           "projects": 2,
@@ -307,17 +395,17 @@
         },
         "Applied": {
           "projects": 7,
-          "projectHomes": 20,
+          "projectHomes": 16,
           "houses": 0,
           "adus": 0,
-          "homes": 20
+          "homes": 16
         },
         "Approved": {
           "projects": 1,
-          "projectHomes": 2,
+          "projectHomes": 1,
           "houses": 0,
           "adus": 0,
-          "homes": 2
+          "homes": 1
         },
         "Under Construction": {
           "projects": 5,
@@ -341,50 +429,6 @@
           "homes": 0
         }
       },
-      "Lincoln Heights": {
-        "Pre-Application": {
-          "projects": 5,
-          "projectHomes": 82,
-          "houses": 0,
-          "adus": 0,
-          "homes": 82
-        },
-        "Applied": {
-          "projects": 3,
-          "projectHomes": 8,
-          "houses": 0,
-          "adus": 0,
-          "homes": 8
-        },
-        "Approved": {
-          "projects": 4,
-          "projectHomes": 12,
-          "houses": 0,
-          "adus": 0,
-          "homes": 12
-        },
-        "Under Construction": {
-          "projects": 8,
-          "projectHomes": 41,
-          "houses": 3,
-          "adus": 1,
-          "homes": 45
-        },
-        "Complete": {
-          "projects": 3,
-          "projectHomes": 8,
-          "houses": 2,
-          "adus": 2,
-          "homes": 12
-        },
-        "Stalled": {
-          "projects": 0,
-          "projectHomes": 0,
-          "houses": 0,
-          "adus": 0,
-          "homes": 0
-        }
-      },
       "West Hills": {
         "Pre-Application": {
           "projects": 1,
@@ -395,10 +439,10 @@
         },
         "Applied": {
           "projects": 3,
-          "projectHomes": 146,
+          "projectHomes": 145,
           "houses": 0,
           "adus": 0,
-          "homes": 146
+          "homes": 145
         },
         "Approved": {
           "projects": 2,
@@ -473,50 +517,6 @@
           "homes": 0
         }
       },
-      "Hillyard": {
-        "Pre-Application": {
-          "projects": 5,
-          "projectHomes": 52,
-          "houses": 0,
-          "adus": 0,
-          "homes": 52
-        },
-        "Applied": {
-          "projects": 0,
-          "projectHomes": 0,
-          "houses": 0,
-          "adus": 0,
-          "homes": 0
-        },
-        "Approved": {
-          "projects": 3,
-          "projectHomes": 15,
-          "houses": 0,
-          "adus": 0,
-          "homes": 15
-        },
-        "Under Construction": {
-          "projects": 3,
-          "projectHomes": 6,
-          "houses": 0,
-          "adus": 1,
-          "homes": 7
-        },
-        "Complete": {
-          "projects": 0,
-          "projectHomes": 0,
-          "houses": 0,
-          "adus": 0,
-          "homes": 0
-        },
-        "Stalled": {
-          "projects": 0,
-          "projectHomes": 0,
-          "houses": 0,
-          "adus": 0,
-          "homes": 0
-        }
-      },
       "Riverside": {
         "Pre-Application": {
           "projects": 3,
@@ -571,17 +571,17 @@
         },
         "Applied": {
           "projects": 2,
-          "projectHomes": 6,
+          "projectHomes": 5,
           "houses": 0,
           "adus": 0,
-          "homes": 6
+          "homes": 5
         },
         "Approved": {
           "projects": 1,
-          "projectHomes": 2,
+          "projectHomes": 1,
           "houses": 0,
           "adus": 0,
-          "homes": 2
+          "homes": 1
         },
         "Under Construction": {
           "projects": 0,
@@ -703,10 +703,10 @@
         },
         "Applied": {
           "projects": 2,
-          "projectHomes": 24,
+          "projectHomes": 23,
           "houses": 0,
           "adus": 0,
-          "homes": 24
+          "homes": 23
         },
         "Approved": {
           "projects": 1,
@@ -761,10 +761,10 @@
         },
         "Under Construction": {
           "projects": 2,
-          "projectHomes": 13,
+          "projectHomes": 12,
           "houses": 53,
           "adus": 1,
-          "homes": 67
+          "homes": 66
         },
         "Complete": {
           "projects": 0,
@@ -791,10 +791,10 @@
         },
         "Applied": {
           "projects": 2,
-          "projectHomes": 7,
+          "projectHomes": 6,
           "houses": 0,
           "adus": 1,
-          "homes": 8
+          "homes": 7
         },
         "Approved": {
           "projects": 0,
@@ -805,10 +805,10 @@
         },
         "Under Construction": {
           "projects": 2,
-          "projectHomes": 11,
+          "projectHomes": 10,
           "houses": 2,
           "adus": 0,
-          "homes": 13
+          "homes": 12
         },
         "Complete": {
           "projects": 0,
@@ -835,17 +835,17 @@
         },
         "Applied": {
           "projects": 1,
-          "projectHomes": 4,
+          "projectHomes": 3,
           "houses": 1,
           "adus": 0,
-          "homes": 5
+          "homes": 4
         },
         "Approved": {
           "projects": 1,
-          "projectHomes": 2,
+          "projectHomes": 1,
           "houses": 0,
           "adus": 0,
-          "homes": 2
+          "homes": 1
         },
         "Under Construction": {
           "projects": 1,
@@ -937,10 +937,10 @@
         },
         "Under Construction": {
           "projects": 4,
-          "projectHomes": 12,
+          "projectHomes": 11,
           "houses": 28,
           "adus": 1,
-          "homes": 41
+          "homes": 40
         },
         "Complete": {
           "projects": 0,
@@ -1062,10 +1062,10 @@
         },
         "Approved": {
           "projects": 2,
-          "projectHomes": 28,
+          "projectHomes": 27,
           "houses": 0,
           "adus": 0,
-          "homes": 28
+          "homes": 27
         },
         "Under Construction": {
           "projects": 1,
@@ -1099,10 +1099,10 @@
         },
         "Applied": {
           "projects": 1,
-          "projectHomes": 2,
+          "projectHomes": 1,
           "houses": 3,
           "adus": 0,
-          "homes": 5
+          "homes": 4
         },
         "Approved": {
           "projects": 0,
@@ -1194,10 +1194,10 @@
         },
         "Approved": {
           "projects": 1,
-          "projectHomes": 2,
+          "projectHomes": 1,
           "houses": 1,
           "adus": 0,
-          "homes": 3
+          "homes": 2
         },
         "Under Construction": {
           "projects": 1,
@@ -1238,10 +1238,10 @@
         },
         "Approved": {
           "projects": 1,
-          "projectHomes": 2,
+          "projectHomes": 1,
           "houses": 0,
           "adus": 0,
-          "homes": 2
+          "homes": 1
         },
         "Under Construction": {
           "projects": 0,
@@ -1365,24 +1365,24 @@
         },
         "Applied": {
           "projects": 19,
-          "projectHomes": 298,
+          "projectHomes": 291,
           "houses": 12,
           "adus": 1,
-          "homes": 311
+          "homes": 304
         },
         "Approved": {
           "projects": 6,
-          "projectHomes": 42,
+          "projectHomes": 40,
           "houses": 6,
           "adus": 0,
-          "homes": 48
+          "homes": 46
         },
         "Under Construction": {
           "projects": 19,
-          "projectHomes": 450,
+          "projectHomes": 449,
           "houses": 68,
           "adus": 7,
-          "homes": 525
+          "homes": 524
         },
         "Complete": {
           "projects": 6,
@@ -1409,31 +1409,31 @@
         },
         "Applied": {
           "projects": 11,
-          "projectHomes": 141,
+          "projectHomes": 136,
           "houses": 1,
           "adus": 3,
-          "homes": 145
+          "homes": 140
         },
         "Approved": {
           "projects": 12,
-          "projectHomes": 166,
+          "projectHomes": 163,
           "houses": 0,
           "adus": 0,
-          "homes": 166
+          "homes": 163
         },
         "Under Construction": {
-          "projects": 16,
-          "projectHomes": 136,
+          "projects": 15,
+          "projectHomes": 133,
           "houses": 4,
           "adus": 6,
-          "homes": 146
+          "homes": 143
         },
         "Complete": {
-          "projects": 1,
-          "projectHomes": 2,
+          "projects": 2,
+          "projectHomes": 3,
           "houses": 6,
           "adus": 3,
-          "homes": 11
+          "homes": 12
         },
         "Stalled": {
           "projects": 0,
@@ -1453,31 +1453,31 @@
         },
         "Applied": {
           "projects": 22,
-          "projectHomes": 291,
+          "projectHomes": 284,
           "houses": 7,
           "adus": 0,
-          "homes": 298
+          "homes": 291
         },
         "Approved": {
           "projects": 15,
-          "projectHomes": 150,
+          "projectHomes": 144,
           "houses": 2,
           "adus": 0,
-          "homes": 152
+          "homes": 146
         },
         "Under Construction": {
-          "projects": 23,
-          "projectHomes": 366,
+          "projects": 22,
+          "projectHomes": 361,
           "houses": 76,
           "adus": 15,
-          "homes": 457
+          "homes": 452
         },
         "Complete": {
-          "projects": 10,
-          "projectHomes": 96,
+          "projects": 11,
+          "projectHomes": 97,
           "houses": 91,
           "adus": 8,
-          "homes": 195
+          "homes": 196
         },
         "Stalled": {
           "projects": 0,
@@ -1809,6 +1809,152 @@
       "people": []
     },
     {
+      "id": "plat-chebotarev",
+      "name": "6206 N Smith St",
+      "address": "6206 N Smith St",
+      "neighborhood": "Hillyard",
+      "parcelId": "36331.3201",
+      "lat": 47.71428109444592,
+      "lng": -117.37155020402739,
+      "status": "Complete",
+      "statusUpdated": "2026-12-02",
+      "stageSource": "city plat map: preliminary plat on file; 1 building permit(s) on its lots",
+      "lastVerified": "2026-12-02",
+      "units": 1,
+      "unitsSource": "city permit map (new homes permitted on the plat's lots)",
+      "stories": null,
+      "description": "A 2-lot short plat, dividing land for 1 new home.",
+      "permitNumbers": [
+        "B2402977BLDR"
+      ],
+      "permits": [
+        {
+          "id": "B2402977BLDR",
+          "type": "Residential Building Permit",
+          "status": "CO Final",
+          "opened": "2024-02-22",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BRN&capID2=00000&capID3=00242&agencyCode=SPOKANE&IsToShowInspection="
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Complete",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Short plat (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "1",
+          "kind": "text"
+        },
+        {
+          "label": "Plat",
+          "value": "Chebotarev: 2-lot short plat; preliminary plat on file",
+          "kind": "text"
+        },
+        {
+          "label": "Permit application",
+          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BRN&capID2=00000&capID3=00242&agencyCode=SPOKANE&IsToShowInspection=",
+          "kind": "link"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane permit and plat maps",
+          "kind": "text"
+        }
+      ],
+      "shortPlat": true,
+      "unitsEstimated": false,
+      "plat": {
+        "name": "Chebotarev",
+        "lots": 2,
+        "type": "SP",
+        "finalDate": ""
+      },
+      "buildingType": "Short plat",
+      "buildingTypeInferred": true,
+      "middleHousing": true,
+      "projectType": "Short plat",
+      "neighborhoodCouncil": "Hillyard",
+      "councilDistrict": 1,
+      "parcels": [
+        "36331.3201"
+      ],
+      "acres": 0.13,
+      "homesPerAcre": 7.7,
+      "zone": "R1",
+      "zoneBase": "R1",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential",
+      "transitMiles": 0.95,
+      "transitStop": "Wellesley @ Lacey",
+      "transitRoutes": [
+        "33"
+      ],
+      "landValue": 75000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2024-11-07",
+        "price": 310000,
+        "parcels": 1,
+        "of": 1
+      },
+      "walk": {
+        "grocery": 1,
+        "school": 1,
+        "park": 3,
+        "library": 0,
+        "food": 2,
+        "nearestGrocery": {
+          "name": "G&B Grocery",
+          "miles": 0.3
+        }
+      },
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": false,
+      "qct": true,
+      "tract": "53063000201",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.3357,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 1393.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.4757,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": -0.0186,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
       "id": "plat-crown-ave-townhomes",
       "name": "Crown Ave Townhomes",
       "address": "824 E Crown Ave",
@@ -1820,10 +1966,10 @@
       "statusUpdated": "2026-12-02",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
       "lastVerified": "2026-12-02",
-      "units": 2,
-      "unitsSource": "city plat map (homes on the plat)",
+      "units": 1,
+      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A 2-lot short plat, dividing land for 1 new home.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -1846,7 +1992,7 @@
         },
         {
           "label": "Housing units",
-          "value": "2",
+          "value": "1",
           "kind": "text"
         },
         {
@@ -1861,7 +2007,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": false,
+      "unitsEstimated": true,
       "plat": {
         "name": "Crown Ave Townhomes",
         "lots": 2,
@@ -1878,7 +2024,7 @@
         "36324.2736"
       ],
       "acres": 0.12,
-      "homesPerAcre": 16.7,
+      "homesPerAcre": 8.3,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -2069,6 +2215,146 @@
       "people": []
     },
     {
+      "id": "plat-emanuel-unit-lot",
+      "name": "Emanuel Unit Lot",
+      "address": "2901 E 18th Ave",
+      "neighborhood": "Lincoln Heights",
+      "parcelId": "35272.4102",
+      "lat": 47.6394485,
+      "lng": -117.36822753189065,
+      "status": "Complete",
+      "statusUpdated": "2026-12-02",
+      "stageSource": "city plat map: preliminary plat on file; 1 building permit(s) on its lots",
+      "lastVerified": "2026-12-02",
+      "units": 1,
+      "unitsSource": "city permit map (new homes permitted on the plat's lots)",
+      "stories": null,
+      "description": "A 2-lot short plat, dividing land for 1 new home.",
+      "permitNumbers": [
+        "B2412743BLDR"
+      ],
+      "permits": [
+        {
+          "id": "B2412743BLDR",
+          "type": "Residential Building Permit",
+          "status": "CO Final",
+          "opened": "2024-07-19",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BRN&capID2=00000&capID3=00900&agencyCode=SPOKANE&IsToShowInspection="
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Complete",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Short plat (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "1",
+          "kind": "text"
+        },
+        {
+          "label": "Plat",
+          "value": "Emanuel Unit Lot: 2-lot short plat; preliminary plat on file",
+          "kind": "text"
+        },
+        {
+          "label": "Permit application",
+          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BRN&capID2=00000&capID3=00900&agencyCode=SPOKANE&IsToShowInspection=",
+          "kind": "link"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane permit and plat maps",
+          "kind": "text"
+        }
+      ],
+      "shortPlat": true,
+      "unitsEstimated": false,
+      "plat": {
+        "name": "Emanuel Unit Lot",
+        "lots": 2,
+        "type": "SP",
+        "finalDate": ""
+      },
+      "buildingType": "Short plat",
+      "buildingTypeInferred": true,
+      "middleHousing": true,
+      "projectType": "Short plat",
+      "neighborhoodCouncil": "Lincoln Heights",
+      "councilDistrict": 2,
+      "parcels": [
+        "35272.4102"
+      ],
+      "acres": 0.1,
+      "homesPerAcre": 10.0,
+      "zone": "R1",
+      "zoneBase": "R1",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential",
+      "transitMiles": 0.86,
+      "transitStop": "29th @ Southeast",
+      "transitRoutes": [
+        "4"
+      ],
+      "landValue": 120000,
+      "landValueYear": 2027,
+      "walk": {
+        "grocery": 0,
+        "school": 3,
+        "park": 2,
+        "library": 0,
+        "food": 1,
+        "nearestGrocery": {
+          "name": "Trader Joe's",
+          "miles": 0.7
+        }
+      },
+      "historicDistrict": "",
+      "mfteArea": "AHEA",
+      "oz2": false,
+      "qct": false,
+      "tract": "53063004601",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.5368,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 972.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.4762,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": 0.1639,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
       "id": "plat-sun-on-summit-townhomes",
       "name": "Sun on Summit Townhomes",
       "address": "1010 N Summit Blvd",
@@ -2218,10 +2504,10 @@
       "statusUpdated": "2026-12-02",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
       "lastVerified": "2026-12-02",
-      "units": 6,
-      "unitsSource": "city plat map (homes on the plat)",
+      "units": 5,
+      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 6-lot short plat, dividing land for 6 new homes.",
+      "description": "A 6-lot short plat, dividing land for 5 new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -2244,7 +2530,7 @@
         },
         {
           "label": "Housing units",
-          "value": "6",
+          "value": "5",
           "kind": "text"
         },
         {
@@ -2259,7 +2545,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": false,
+      "unitsEstimated": true,
       "plat": {
         "name": "Thor Townhomes",
         "lots": 6,
@@ -2276,7 +2562,7 @@
         "35223.0227"
       ],
       "acres": 0.17,
-      "homesPerAcre": 35.3,
+      "homesPerAcre": 29.4,
       "zone": "R2",
       "zoneBase": "R2",
       "zoneGroup": "Residential",
@@ -2430,6 +2716,8 @@
       "parcels": [
         "36324.0405"
       ],
+      "acres": 0.19,
+      "homesPerAcre": 10.5,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -2439,6 +2727,14 @@
       "transitRoutes": [
         "28"
       ],
+      "landValue": 70000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2026-09-15",
+        "price": 345000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 0,
         "school": 2,
@@ -6175,9 +6471,9 @@
     {
       "id": "plat-west-queen-avenue",
       "name": "West Queen Avenue",
-      "address": "",
+      "address": "4004 W Queen Ave",
       "neighborhood": "Northwest",
-      "parcelId": "",
+      "parcelId": "26353.1413",
       "lat": 47.70449283716656,
       "lng": -117.47063490557868,
       "status": "Under Construction",
@@ -6261,7 +6557,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Northwest",
       "councilDistrict": 3,
-      "parcels": [],
+      "parcels": [
+        "26353.1413"
+      ],
+      "acres": 0.4,
+      "homesPerAcre": 5.0,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -6271,6 +6571,14 @@
       "transitRoutes": [
         "33"
       ],
+      "landValue": 85000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2025-12-29",
+        "price": 150000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 0,
         "school": 1,
@@ -9164,12 +9472,12 @@
       "permitNumbers": [
         "B2515401BLDC",
         "B2515403BLDC",
-        "P2604656SEFC",
-        "P2604657WTAP",
-        "P2604658WMTR",
         "P2604653WTAP",
         "P2604654WMTR",
         "P2604655SEFC",
+        "P2604656SEFC",
+        "P2604657WTAP",
+        "P2604658WMTR",
         "B2612205ELEC",
         "B2613860PLMB",
         "B2613861MECH",
@@ -9193,27 +9501,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BCN&capID2=00000&capID3=00413&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "P2604656SEFC",
-          "type": "Sewer Full Connect",
-          "status": "Pending",
-          "opened": "2026-08-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01713&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604657WTAP",
-          "type": "Water Tap Permit",
-          "status": "Pending",
-          "opened": "2026-08-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00431&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604658WMTR",
-          "type": "Water Meter Permit",
-          "status": "Pending",
-          "opened": "2026-08-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00267&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "P2604653WTAP",
           "type": "Water Tap Permit",
           "status": "Issued",
@@ -9233,6 +9520,27 @@
           "status": "Issued",
           "opened": "2026-08-14",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01712&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604656SEFC",
+          "type": "Sewer Full Connect",
+          "status": "Pending",
+          "opened": "2026-08-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01713&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604657WTAP",
+          "type": "Water Tap Permit",
+          "status": "Pending",
+          "opened": "2026-08-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00431&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604658WMTR",
+          "type": "Water Meter Permit",
+          "status": "Pending",
+          "opened": "2026-08-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00267&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2612205ELEC",
@@ -12272,19 +12580,19 @@
     {
       "id": "plat-lincoln-way",
       "name": "Lincoln Way",
-      "address": "",
+      "address": "5010 S Lincoln Way",
       "neighborhood": "Latah/Hangman",
-      "parcelId": "",
+      "parcelId": "34062.6205",
       "lat": 47.60770441047394,
       "lng": -117.42767957903907,
       "status": "Under Construction",
       "statusUpdated": "2026-06-23",
       "stageSource": "city plat map: final plat recorded; 1 building permit(s) on its lots",
       "lastVerified": "2026-12-02",
-      "units": 9,
-      "unitsSource": "city plat map (homes on the plat)",
+      "units": 8,
+      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 9-lot short plat, dividing land for 9 new homes.",
+      "description": "A 9-lot short plat, dividing land for 8 new homes.",
       "permitNumbers": [
         "B2609428BLDR"
       ],
@@ -12317,7 +12625,7 @@
         },
         {
           "label": "Housing units",
-          "value": "9",
+          "value": "8",
           "kind": "text"
         },
         {
@@ -12337,7 +12645,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": false,
+      "unitsEstimated": true,
       "plat": {
         "name": "Lincoln Way",
         "lots": 9,
@@ -12350,7 +12658,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Latah/Hangman",
       "councilDistrict": 2,
-      "parcels": [],
+      "parcels": [
+        "34062.6205"
+      ],
+      "acres": 0.2,
+      "homesPerAcre": 40.0,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -12360,6 +12672,14 @@
       "transitRoutes": [
         "4"
       ],
+      "landValue": 125000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2021-07-06",
+        "price": 90000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -16352,9 +16672,9 @@
     {
       "id": "plat-rowan-and-cochran-unit-lot",
       "name": "Rowan and Cochran Unit Lot",
-      "address": "",
+      "address": "2452 W Rowan Ave",
       "neighborhood": "Northwest",
-      "parcelId": "",
+      "parcelId": "26362.2102",
       "lat": 47.70816756988951,
       "lng": -117.44695156075338,
       "status": "Under Construction",
@@ -16430,7 +16750,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Northwest",
       "councilDistrict": 3,
-      "parcels": [],
+      "parcels": [
+        "26362.2102"
+      ],
+      "acres": 0.12,
+      "homesPerAcre": 16.7,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -16440,6 +16764,14 @@
       "transitRoutes": [
         "33"
       ],
+      "landValue": 75000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2026-11-17",
+        "price": 309000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -17429,9 +17761,9 @@
     {
       "id": "plat-agere-homes",
       "name": "Agere Homes",
-      "address": "",
+      "address": "2711 S Lee St",
       "neighborhood": "Rockwood",
-      "parcelId": "",
+      "parcelId": "35284.0132",
       "lat": 47.62985884065697,
       "lng": -117.37786105789989,
       "status": "Applied",
@@ -17492,7 +17824,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Rockwood",
       "councilDistrict": 2,
-      "parcels": [],
+      "parcels": [
+        "35284.0132"
+      ],
+      "acres": 0.43,
+      "homesPerAcre": 4.7,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -17502,6 +17838,16 @@
       "transitRoutes": [
         "4"
       ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 355110,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2024-11-07",
+        "price": 500000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 2,
         "school": 0,
@@ -17624,6 +17970,8 @@
       "parcels": [
         "36313.0826"
       ],
+      "acres": 0.11,
+      "homesPerAcre": 18.2,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -17633,6 +17981,14 @@
       "transitRoutes": [
         "4"
       ],
+      "landValue": 80000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2026-03-20",
+        "price": 95000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 0,
         "school": 3,
@@ -18404,9 +18760,9 @@
     {
       "id": "plat-atlantic-cottages-unit-lot-subdivision",
       "name": "Atlantic Cottages Unit Lot Subdivision",
-      "address": "",
+      "address": "6209 N Atlantic St",
       "neighborhood": "North Hill",
-      "parcelId": "",
+      "parcelId": "36311.0204",
       "lat": 47.71443921533747,
       "lng": -117.41299634261044,
       "status": "Applied",
@@ -18467,7 +18823,11 @@
       "projectType": "Cottage housing",
       "neighborhoodCouncil": "North Hill",
       "councilDistrict": 3,
-      "parcels": [],
+      "parcels": [
+        "36311.0204"
+      ],
+      "acres": 0.26,
+      "homesPerAcre": 30.8,
       "zone": "RMF",
       "zoneBase": "RMF",
       "zoneGroup": "Residential",
@@ -18477,6 +18837,16 @@
       "transitRoutes": [
         "25"
       ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 85000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2016-08-10",
+        "price": 35000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 3,
         "school": 1,
@@ -18745,20 +19115,20 @@
     },
     {
       "id": "plat-costello",
-      "name": "Costello",
-      "address": "",
+      "name": "6627 N Conestoga St",
+      "address": "6627 N Conestoga St",
       "neighborhood": "Northwest",
-      "parcelId": "",
+      "parcelId": "26273.5803",
       "lat": 47.71849716796992,
       "lng": -117.49438298926293,
       "status": "Under Construction",
       "statusUpdated": "2026-04-07",
       "stageSource": "city plat map: final plat recorded; 1 building permit(s) on its lots",
       "lastVerified": "2026-12-02",
-      "units": 6,
-      "unitsSource": "city plat map (homes on the plat)",
+      "units": 5,
+      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 6-lot short plat, dividing land for 6 new homes.",
+      "description": "A 6-lot short plat, dividing land for 5 new homes.",
       "permitNumbers": [
         "B2604879BLDR"
       ],
@@ -18791,7 +19161,7 @@
         },
         {
           "label": "Housing units",
-          "value": "6",
+          "value": "5",
           "kind": "text"
         },
         {
@@ -18811,7 +19181,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": false,
+      "unitsEstimated": true,
       "plat": {
         "name": "Costello",
         "lots": 6,
@@ -18824,7 +19194,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Northwest",
       "councilDistrict": 3,
-      "parcels": [],
+      "parcels": [
+        "26273.5803"
+      ],
+      "acres": 0.32,
+      "homesPerAcre": 15.6,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -18834,6 +19208,14 @@
       "transitRoutes": [
         "33"
       ],
+      "landValue": 105000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2022-10-20",
+        "price": 620000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -19565,9 +19947,9 @@
     {
       "id": "plat-14th-ave-ferris-ct",
       "name": "14th Ave & Ferris Ct",
-      "address": "",
+      "address": "1364 S Ferris Ct",
       "neighborhood": "Rockwood",
-      "parcelId": "",
+      "parcelId": "35203.4702",
       "lat": 47.64291434498598,
       "lng": -117.40568521222868,
       "status": "Applied",
@@ -19628,7 +20010,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Rockwood",
       "councilDistrict": 2,
-      "parcels": [],
+      "parcels": [
+        "35203.4702"
+      ],
+      "acres": 0.13,
+      "homesPerAcre": 15.4,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -19638,6 +20024,16 @@
       "transitRoutes": [
         "4"
       ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 200000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2026-09-30",
+        "price": 196000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 0,
         "school": 1,
@@ -21995,19 +22391,19 @@
     {
       "id": "plat-spofford-duplexes",
       "name": "Spofford Duplexes",
-      "address": "",
+      "address": "1823 W Spofford Ave",
       "neighborhood": "West Central",
-      "parcelId": "",
+      "parcelId": "25124.7001",
       "lat": 47.67197331008601,
       "lng": -117.43950608053316,
       "status": "Approved",
       "statusUpdated": "2026-02-24",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
       "lastVerified": "2026-12-02",
-      "units": 4,
-      "unitsSource": "city plat map (homes on the plat)",
+      "units": 3,
+      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 4-lot short plat, dividing land for 4 new homes.",
+      "description": "A 4-lot short plat, dividing land for 3 new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -22030,7 +22426,7 @@
         },
         {
           "label": "Housing units",
-          "value": "4",
+          "value": "3",
           "kind": "text"
         },
         {
@@ -22045,7 +22441,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": false,
+      "unitsEstimated": true,
       "plat": {
         "name": "Spofford Duplexes",
         "lots": 4,
@@ -22058,7 +22454,11 @@
       "projectType": "Duplex",
       "neighborhoodCouncil": "West Central",
       "councilDistrict": 3,
-      "parcels": [],
+      "parcels": [
+        "25124.7001"
+      ],
+      "acres": 0.04,
+      "homesPerAcre": 75.0,
       "zone": "R2",
       "zoneBase": "R2",
       "zoneGroup": "Residential",
@@ -22068,6 +22468,10 @@
       "transitRoutes": [
         "21"
       ],
+      "siteUse": "Building with two to four homes",
+      "siteUseWhen": "now",
+      "landValue": 45000,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 0,
         "school": 2,
@@ -22550,13 +22954,13 @@
         "P2507073WTAP",
         "B2601486ELEC",
         "B2605081MECH",
-        "B2605082MECH",
         "B2605083MECH",
+        "B2605082MECH",
         "B2606350ELEC",
         "B2606351ELEC",
         "B2607119PLMB",
-        "B2607120PLMB",
-        "B2607121PLMB"
+        "B2607121PLMB",
+        "B2607120PLMB"
       ],
       "permits": [
         {
@@ -22651,18 +23055,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01378&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2605082MECH",
-          "type": "Mechanical Permit",
-          "status": "Issued",
-          "opened": "2026-04-09",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01379&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2605083MECH",
           "type": "Mechanical Permit",
           "status": "Issued",
           "opened": "2026-04-09",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01380&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2605082MECH",
+          "type": "Mechanical Permit",
+          "status": "Issued",
+          "opened": "2026-04-09",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01379&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2606350ELEC",
@@ -22686,18 +23090,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00424&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2607120PLMB",
-          "type": "Plumbing Permit",
-          "status": "Issued",
-          "opened": "2026-05-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00425&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2607121PLMB",
           "type": "Plumbing Permit",
           "status": "Issued",
           "opened": "2026-05-14",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00426&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2607120PLMB",
+          "type": "Plumbing Permit",
+          "status": "Issued",
+          "opened": "2026-05-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00425&agencyCode=SPOKANE&IsToShowInspection="
         }
       ],
       "drbFile": "",
@@ -24063,20 +24467,20 @@
     },
     {
       "id": "plat-kahrimanovic",
-      "name": "Kahrimanovic",
-      "address": "",
+      "name": "4216 E 23rd Ave",
+      "address": "4216 E 23rd Ave",
       "neighborhood": "Lincoln Heights",
-      "parcelId": "",
+      "parcelId": "35274.4401",
       "lat": 47.633143779840566,
       "lng": -117.34897336795947,
       "status": "Under Construction",
       "statusUpdated": "2026-01-20",
       "stageSource": "city plat map: preliminary plat on file; 1 building permit(s) on its lots",
       "lastVerified": "2026-12-02",
-      "units": 2,
-      "unitsSource": "city plat map (homes on the plat)",
+      "units": 1,
+      "unitsSource": "city permit map (new homes permitted on the plat's lots)",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A 2-lot short plat, dividing land for 1 new home.",
       "permitNumbers": [
         "B2518691BLDR"
       ],
@@ -24109,7 +24513,7 @@
         },
         {
           "label": "Housing units",
-          "value": "2",
+          "value": "1",
           "kind": "text"
         },
         {
@@ -24142,7 +24546,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Lincoln Heights",
       "councilDistrict": 2,
-      "parcels": [],
+      "parcels": [
+        "35274.4401"
+      ],
+      "acres": 0.15,
+      "homesPerAcre": 6.7,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -24152,6 +24560,8 @@
       "transitRoutes": [
         "4"
       ],
+      "landValue": 120000,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -24190,9 +24600,9 @@
     {
       "id": "plat-lincoln-street-subdivision",
       "name": "Lincoln Street Subdivision",
-      "address": "",
+      "address": "5195 N Lincoln St",
       "neighborhood": "North Hill",
-      "parcelId": "",
+      "parcelId": "36313.3401",
       "lat": 47.705235,
       "lng": -117.4249753029197,
       "status": "Applied",
@@ -24253,7 +24663,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "North Hill",
       "councilDistrict": 3,
-      "parcels": [],
+      "parcels": [
+        "36313.3401"
+      ],
+      "acres": 0.09,
+      "homesPerAcre": 22.2,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -24263,6 +24677,10 @@
       "transitRoutes": [
         "4"
       ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 80000,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 0,
         "school": 2,
@@ -24308,10 +24726,10 @@
     },
     {
       "id": "plat-schroeder",
-      "name": "Schroeder",
-      "address": "",
+      "name": "3595 W Princeton Ave",
+      "address": "3595 W Princeton Ave",
       "neighborhood": "Audubon/Downriver",
-      "parcelId": "",
+      "parcelId": "25021.4102",
       "lat": 47.69872,
       "lng": -117.46386075,
       "status": "Applied",
@@ -24372,7 +24790,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Audubon/Downriver",
       "councilDistrict": 3,
-      "parcels": [],
+      "parcels": [
+        "25021.4102"
+      ],
+      "acres": 0.12,
+      "homesPerAcre": 16.7,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -24382,6 +24804,10 @@
       "transitRoutes": [
         "33"
       ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 65000,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 0,
         "school": 1,
@@ -24833,20 +25259,20 @@
     },
     {
       "id": "plat-palazzo-addition",
-      "name": "Palazzo Addition",
-      "address": "",
+      "name": "1707 N Stone St",
+      "address": "1707 N Stone St",
       "neighborhood": "Chief Garry Park",
-      "parcelId": "",
+      "parcelId": "35094.4002",
       "lat": 47.67380969204804,
       "lng": -117.37687411429985,
       "status": "Applied",
       "statusUpdated": "2026-01-06",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
       "lastVerified": "2026-12-02",
-      "units": 2,
-      "unitsSource": "city plat map (homes on the plat)",
+      "units": 1,
+      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A 2-lot short plat, dividing land for 1 new home.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -24869,7 +25295,7 @@
         },
         {
           "label": "Housing units",
-          "value": "2",
+          "value": "1",
           "kind": "text"
         },
         {
@@ -24884,7 +25310,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": false,
+      "unitsEstimated": true,
       "plat": {
         "name": "Palazzo Addition",
         "lots": 2,
@@ -24897,7 +25323,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Chief Garry Park",
       "councilDistrict": 1,
-      "parcels": [],
+      "parcels": [
+        "35094.4002"
+      ],
+      "acres": 0.1,
+      "homesPerAcre": 10.0,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -24907,6 +25337,10 @@
       "transitRoutes": [
         "1"
       ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 65000,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 1,
         "school": 1,
@@ -24953,9 +25387,9 @@
     {
       "id": "plat-greeley-27th-avenue",
       "name": "Greeley 27th Avenue",
-      "address": "",
+      "address": "1123 E 27th Ave",
       "neighborhood": "Rockwood",
-      "parcelId": "",
+      "parcelId": "35294.2804",
       "lat": 47.63022303840382,
       "lng": -117.39336115041952,
       "status": "Under Construction",
@@ -25055,7 +25489,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Rockwood",
       "councilDistrict": 2,
-      "parcels": [],
+      "parcels": [
+        "35294.2804"
+      ],
+      "acres": 0.07,
+      "homesPerAcre": 71.4,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -25065,6 +25503,8 @@
       "transitRoutes": [
         "4"
       ],
+      "landValue": 125000,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 2,
         "school": 2,
@@ -25122,9 +25562,9 @@
     {
       "id": "plat-15th-ave-helena-st",
       "name": "15th Ave. & Helena St.",
-      "address": "",
+      "address": "1595 E 15th Ave",
       "neighborhood": "Lincoln Heights",
-      "parcelId": "",
+      "parcelId": "35282.2002",
       "lat": 47.64185068742678,
       "lng": -117.38719909341158,
       "status": "Complete",
@@ -25208,7 +25648,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Lincoln Heights",
       "councilDistrict": 2,
-      "parcels": [],
+      "parcels": [
+        "35282.2002"
+      ],
+      "acres": 0.09,
+      "homesPerAcre": 22.2,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -25218,6 +25662,14 @@
       "transitRoutes": [
         "4"
       ],
+      "landValue": 86250,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2026-11-18",
+        "price": 625000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 0,
         "school": 1,
@@ -25271,19 +25723,19 @@
     {
       "id": "plat-everett-ave",
       "name": "Everett Ave",
-      "address": "",
+      "address": "27 E Everett Ave",
       "neighborhood": "Nevada Heights",
-      "parcelId": "",
+      "parcelId": "36323.3001",
       "lat": 47.706362999999996,
       "lng": -117.40997382103322,
       "status": "Applied",
       "statusUpdated": "2025-11-25",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
       "lastVerified": "2026-12-02",
-      "units": 2,
-      "unitsSource": "city plat map (homes on the plat)",
+      "units": 1,
+      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A 2-lot short plat, dividing land for 1 new home.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -25306,7 +25758,7 @@
         },
         {
           "label": "Housing units",
-          "value": "2",
+          "value": "1",
           "kind": "text"
         },
         {
@@ -25321,7 +25773,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": false,
+      "unitsEstimated": true,
       "plat": {
         "name": "Everett Ave",
         "lots": 2,
@@ -25334,7 +25786,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Nevada Heights",
       "councilDistrict": 1,
-      "parcels": [],
+      "parcels": [
+        "36323.3001"
+      ],
+      "acres": 0.06,
+      "homesPerAcre": 16.7,
       "zone": "GC-70",
       "zoneBase": "GC",
       "zoneGroup": "Commercial & mixed use",
@@ -25344,6 +25800,10 @@
       "transitRoutes": [
         "25"
       ],
+      "siteUse": "Single-family home",
+      "siteUseWhen": "now",
+      "landValue": 40000,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 2,
         "school": 2,
@@ -25390,19 +25850,19 @@
     {
       "id": "plat-hartson-unit-lot-subdivision",
       "name": "Hartson Unit Lot Subdivision",
-      "address": "",
+      "address": "1728 E Hartson Ave",
       "neighborhood": "East Central",
-      "parcelId": "",
+      "parcelId": "35213.1820",
       "lat": 47.6497315,
       "lng": -117.38486325202703,
       "status": "Applied",
       "statusUpdated": "2025-11-25",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
       "lastVerified": "2026-12-02",
-      "units": 8,
-      "unitsSource": "city plat map (homes on the plat)",
+      "units": 7,
+      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 8-lot short plat, dividing land for 8 new homes.",
+      "description": "A 8-lot short plat, dividing land for 7 new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -25427,7 +25887,7 @@
         },
         {
           "label": "Housing units",
-          "value": "8",
+          "value": "7",
           "kind": "text"
         },
         {
@@ -25447,7 +25907,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": false,
+      "unitsEstimated": true,
       "plat": {
         "name": "Hartson Unit Lot Subdivision",
         "lots": 8,
@@ -25466,7 +25926,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "East Central",
       "councilDistrict": 2,
-      "parcels": [],
+      "parcels": [
+        "35213.1820"
+      ],
+      "acres": 0.31,
+      "homesPerAcre": 22.6,
       "zone": "RMF",
       "zoneBase": "RMF",
       "zoneGroup": "Residential",
@@ -25476,6 +25940,16 @@
       "transitRoutes": [
         "9"
       ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 143750,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2025-07-16",
+        "price": 149900,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 0,
         "school": 1,
@@ -25517,20 +25991,20 @@
     },
     {
       "id": "plat-lincoln-sinto",
-      "name": "Lincoln Sinto",
-      "address": "",
+      "name": "1404 N Lincoln St",
+      "address": "1404 N Lincoln St",
       "neighborhood": "Emerson/Garfield",
-      "parcelId": "",
+      "parcelId": "35182.5101",
       "lat": 47.67038260849229,
       "lng": -117.42466866015721,
       "status": "Approved",
       "statusUpdated": "2025-11-13",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
       "lastVerified": "2026-12-02",
-      "units": 2,
-      "unitsSource": "city plat map (homes on the plat)",
+      "units": 1,
+      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A 2-lot short plat, dividing land for 1 new home.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -25553,7 +26027,7 @@
         },
         {
           "label": "Housing units",
-          "value": "2",
+          "value": "1",
           "kind": "text"
         },
         {
@@ -25568,7 +26042,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": false,
+      "unitsEstimated": true,
       "plat": {
         "name": "Lincoln Sinto",
         "lots": 2,
@@ -25581,7 +26055,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Emerson/Garfield",
       "councilDistrict": 3,
-      "parcels": [],
+      "parcels": [
+        "35182.5101"
+      ],
+      "acres": 0.12,
+      "homesPerAcre": 8.3,
       "zone": "RHD-55",
       "zoneBase": "RHD",
       "zoneGroup": "Residential",
@@ -25591,6 +26069,16 @@
       "transitRoutes": [
         "4"
       ],
+      "siteUse": "Single-family home",
+      "siteUseWhen": "now",
+      "landValue": 65000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2025-11-24",
+        "price": 410000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 0,
         "school": 2,
@@ -25990,9 +26478,9 @@
     {
       "id": "plat-21st-avenue",
       "name": "21st Avenue",
-      "address": "",
+      "address": "4294 E 21st Ave",
       "neighborhood": "Lincoln Heights",
-      "parcelId": "",
+      "parcelId": "35274.4303",
       "lat": 47.63517160356271,
       "lng": -117.34721635620919,
       "status": "Under Construction",
@@ -26068,7 +26556,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Lincoln Heights",
       "councilDistrict": 2,
-      "parcels": [],
+      "parcels": [
+        "35274.4303"
+      ],
+      "acres": 0.09,
+      "homesPerAcre": 33.3,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -26078,6 +26570,14 @@
       "transitRoutes": [
         "4"
       ],
+      "landValue": 120000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2026-10-28",
+        "price": 250000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -26115,10 +26615,10 @@
     },
     {
       "id": "plat-south-riverton",
-      "name": "South Riverton",
-      "address": "",
+      "name": "3028 E South Riverton Ave",
+      "address": "3028 E South Riverton Ave",
       "neighborhood": "Chief Garry Park",
-      "parcelId": "",
+      "parcelId": "35103.0303",
       "lat": 47.67824400000001,
       "lng": -117.36575640075759,
       "status": "Applied",
@@ -26179,7 +26679,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Chief Garry Park",
       "councilDistrict": 1,
-      "parcels": [],
+      "parcels": [
+        "35103.0303"
+      ],
+      "acres": 0.33,
+      "homesPerAcre": 15.2,
       "zone": "RMF",
       "zoneBase": "RMF",
       "zoneGroup": "Residential",
@@ -26189,6 +26693,10 @@
       "transitRoutes": [
         "33"
       ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 93500,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -26234,20 +26742,20 @@
     },
     {
       "id": "plat-wolf",
-      "name": "Wolf",
-      "address": "",
+      "name": "1611 N Adams St",
+      "address": "1611 N Adams St",
       "neighborhood": "West Central",
-      "parcelId": "",
+      "parcelId": "35073.7101",
       "lat": 47.672509311443385,
       "lng": -117.4315716413841,
       "status": "Applied",
       "statusUpdated": "2025-10-21",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
       "lastVerified": "2026-12-02",
-      "units": 2,
-      "unitsSource": "city plat map (homes on the plat)",
+      "units": 1,
+      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A 2-lot short plat, dividing land for 1 new home.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -26270,7 +26778,7 @@
         },
         {
           "label": "Housing units",
-          "value": "2",
+          "value": "1",
           "kind": "text"
         },
         {
@@ -26285,7 +26793,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": false,
+      "unitsEstimated": true,
       "plat": {
         "name": "Wolf",
         "lots": 2,
@@ -26298,7 +26806,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "West Central",
       "councilDistrict": 3,
-      "parcels": [],
+      "parcels": [
+        "35073.7101"
+      ],
+      "acres": 0.07,
+      "homesPerAcre": 14.3,
       "zone": "R2",
       "zoneBase": "R2",
       "zoneGroup": "Residential",
@@ -26308,6 +26820,10 @@
       "transitRoutes": [
         "4"
       ],
+      "siteUse": "Single-family home",
+      "siteUseWhen": "now",
+      "landValue": 60000,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 0,
         "school": 3,
@@ -26855,19 +27371,19 @@
     {
       "id": "plat-minnehaha-park-homes",
       "name": "Minnehaha Park Homes",
-      "address": "",
+      "address": "3828 E Liberty Ave",
       "neighborhood": "Minnehaha",
-      "parcelId": "",
+      "parcelId": "35034.1101",
       "lat": 47.68692044601794,
       "lng": -117.35332734818095,
       "status": "Applied",
       "statusUpdated": "2025-10-08",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
       "lastVerified": "2026-12-02",
-      "units": 2,
-      "unitsSource": "city plat map (homes on the plat)",
+      "units": 1,
+      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A 2-lot short plat, dividing land for 1 new home.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -26890,7 +27406,7 @@
         },
         {
           "label": "Housing units",
-          "value": "2",
+          "value": "1",
           "kind": "text"
         },
         {
@@ -26905,7 +27421,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": false,
+      "unitsEstimated": true,
       "plat": {
         "name": "Minnehaha Park Homes",
         "lots": 2,
@@ -26918,7 +27434,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Minnehaha",
       "councilDistrict": 1,
-      "parcels": [],
+      "parcels": [
+        "35034.1101"
+      ],
+      "acres": 0.06,
+      "homesPerAcre": 16.7,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -26928,6 +27448,10 @@
       "transitRoutes": [
         "33"
       ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 60000,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 0,
         "school": 1,
@@ -26969,10 +27493,10 @@
     },
     {
       "id": "plat-rowan-cochran",
-      "name": "Rowan & Cochran",
-      "address": "",
+      "name": "2214 W Rowan Ave",
+      "address": "2214 W Rowan Ave",
       "neighborhood": "Northwest",
-      "parcelId": "",
+      "parcelId": "26362.2002",
       "lat": 47.708192664266065,
       "lng": -117.4440904163193,
       "status": "Under Construction",
@@ -27048,7 +27572,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Northwest",
       "councilDistrict": 3,
-      "parcels": [],
+      "parcels": [
+        "26362.2002"
+      ],
+      "acres": 0.1,
+      "homesPerAcre": 20.0,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -27058,6 +27586,8 @@
       "transitRoutes": [
         "33"
       ],
+      "landValue": 75000,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 0,
         "school": 1,
@@ -27457,6 +27987,8 @@
       "parcels": [
         "35301.1711"
       ],
+      "acres": 0.15,
+      "homesPerAcre": 13.3,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -27466,6 +27998,8 @@
       "transitRoutes": [
         "4"
       ],
+      "landValue": 250000,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 0,
         "school": 2,
@@ -28115,9 +28649,9 @@
     {
       "id": "plat-cliff-drive",
       "name": "Cliff Drive",
-      "address": "",
+      "address": "780 W Cliff Dr",
       "neighborhood": "Cliff-Cannon",
-      "parcelId": "",
+      "parcelId": "35193.7102",
       "lat": 47.646346955505734,
       "lng": -117.42316547007414,
       "status": "Applied",
@@ -28178,7 +28712,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Cliff-Cannon",
       "councilDistrict": 2,
-      "parcels": [],
+      "parcels": [
+        "35193.7102"
+      ],
+      "acres": 0.14,
+      "homesPerAcre": 14.3,
       "zone": "RMF",
       "zoneBase": "RMF",
       "zoneGroup": "Residential",
@@ -28188,6 +28726,16 @@
       "transitRoutes": [
         "4"
       ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 95000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2026-07-02",
+        "price": 85000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 2,
         "school": 2,
@@ -28903,20 +29451,20 @@
     },
     {
       "id": "plat-strong-raod-resid-dev",
-      "name": "Strong Raod Resid. Dev.",
-      "address": "",
+      "name": "2120 W Strong Rd",
+      "address": "2120 W Strong Rd",
       "neighborhood": "Five Mile Prairie",
-      "parcelId": "",
+      "parcelId": "26245.0054",
       "lat": 47.737490159766665,
       "lng": -117.44285160018508,
       "status": "Applied",
       "statusUpdated": "2025-07-28",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
       "lastVerified": "2026-12-02",
-      "units": 12,
-      "unitsSource": "city plat map (homes on the plat)",
+      "units": 11,
+      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 12-lot short plat, dividing land for 12 new homes.",
+      "description": "A 12-lot short plat, dividing land for 11 new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -28939,7 +29487,7 @@
         },
         {
           "label": "Housing units",
-          "value": "12",
+          "value": "11",
           "kind": "text"
         },
         {
@@ -28954,7 +29502,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": false,
+      "unitsEstimated": true,
       "plat": {
         "name": "Strong Raod Resid. Dev.",
         "lots": 12,
@@ -28967,7 +29515,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Five Mile Prairie",
       "councilDistrict": 3,
-      "parcels": [],
+      "parcels": [
+        "26245.0054"
+      ],
+      "acres": 1.62,
+      "homesPerAcre": 6.8,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -28977,6 +29529,16 @@
       "transitRoutes": [
         "4"
       ],
+      "siteUse": "Single-family home",
+      "siteUseWhen": "now",
+      "landValue": 176700,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2025-03-06",
+        "price": 535000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -29783,20 +30345,20 @@
     },
     {
       "id": "plat-jones",
-      "name": "Jones",
-      "address": "",
+      "name": "1031 S Azalea Dr",
+      "address": "1031 S Azalea Dr",
       "neighborhood": "West Hills",
-      "parcelId": "",
+      "parcelId": "25233.0513",
       "lat": 47.64464178621602,
       "lng": -117.4666754942758,
       "status": "Applied",
       "statusUpdated": "2025-07-02",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
       "lastVerified": "2026-12-02",
-      "units": 4,
-      "unitsSource": "city plat map (homes on the plat)",
+      "units": 3,
+      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 4-lot short plat, dividing land for 4 new homes.",
+      "description": "A 4-lot short plat, dividing land for 3 new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -29819,7 +30381,7 @@
         },
         {
           "label": "Housing units",
-          "value": "4",
+          "value": "3",
           "kind": "text"
         },
         {
@@ -29834,7 +30396,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": false,
+      "unitsEstimated": true,
       "plat": {
         "name": "Jones",
         "lots": 4,
@@ -29847,7 +30409,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "West Hills",
       "councilDistrict": 2,
-      "parcels": [],
+      "parcels": [
+        "25233.0513"
+      ],
+      "acres": 0.77,
+      "homesPerAcre": 3.9,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -29857,6 +30423,16 @@
       "transitRoutes": [
         "20"
       ],
+      "siteUse": "Single-family home",
+      "siteUseWhen": "now",
+      "landValue": 121500,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2018-07-05",
+        "price": 335000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -31353,20 +31929,20 @@
     },
     {
       "id": "plat-ah-land",
-      "name": "AH Land",
-      "address": "",
+      "name": "1728 W Buckeye Ave",
+      "address": "1728 W Buckeye Ave",
       "neighborhood": "Emerson/Garfield",
-      "parcelId": "",
+      "parcelId": "25121.7002",
       "lat": 47.682818956802954,
       "lng": -117.43811052200002,
       "status": "Applied",
       "statusUpdated": "2025-05-12",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
       "lastVerified": "2026-12-02",
-      "units": 2,
-      "unitsSource": "city plat map (homes on the plat)",
+      "units": 1,
+      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A 2-lot short plat, dividing land for 1 new home.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -31389,7 +31965,7 @@
         },
         {
           "label": "Housing units",
-          "value": "2",
+          "value": "1",
           "kind": "text"
         },
         {
@@ -31404,7 +31980,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": false,
+      "unitsEstimated": true,
       "plat": {
         "name": "AH Land",
         "lots": 2,
@@ -31417,7 +31993,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Emerson/Garfield",
       "councilDistrict": 3,
-      "parcels": [],
+      "parcels": [
+        "25121.7002"
+      ],
+      "acres": 0.15,
+      "homesPerAcre": 6.7,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -31427,6 +32007,16 @@
       "transitRoutes": [
         "4"
       ],
+      "siteUse": "Single-family home",
+      "siteUseWhen": "now",
+      "landValue": 65000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2025-08-28",
+        "price": 259900,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 1,
         "school": 3,
@@ -31469,19 +32059,19 @@
     {
       "id": "plat-york-duplexes",
       "name": "York Duplexes",
-      "address": "",
+      "address": "724 W York Ave",
       "neighborhood": "Emerson/Garfield",
-      "parcelId": "",
+      "parcelId": "35072.7001",
       "lat": 47.681548500000005,
       "lng": -117.4229055007622,
       "status": "Applied",
       "statusUpdated": "2025-05-12",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
       "lastVerified": "2026-12-02",
-      "units": 2,
-      "unitsSource": "city plat map (homes on the plat)",
+      "units": 1,
+      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A 2-lot short plat, dividing land for 1 new home.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -31504,7 +32094,7 @@
         },
         {
           "label": "Housing units",
-          "value": "2",
+          "value": "1",
           "kind": "text"
         },
         {
@@ -31519,7 +32109,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": false,
+      "unitsEstimated": true,
       "plat": {
         "name": "York Duplexes",
         "lots": 2,
@@ -31532,7 +32122,11 @@
       "projectType": "Duplex",
       "neighborhoodCouncil": "Emerson/Garfield",
       "councilDistrict": 3,
-      "parcels": [],
+      "parcels": [
+        "35072.7001"
+      ],
+      "acres": 0.13,
+      "homesPerAcre": 7.7,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -31542,6 +32136,10 @@
       "transitRoutes": [
         "4"
       ],
+      "siteUse": "Single-family home",
+      "siteUseWhen": "now",
+      "landValue": 65000,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 0,
         "school": 1,
@@ -31758,19 +32356,19 @@
     {
       "id": "plat-liberty-ave-duplexes",
       "name": "Liberty Ave. Duplexes",
-      "address": "",
+      "address": "3710 E Liberty Ave",
       "neighborhood": "Minnehaha",
-      "parcelId": "",
+      "parcelId": "35034.1001",
       "lat": 47.6869075,
       "lng": -117.35550202847041,
       "status": "Approved",
       "statusUpdated": "2025-04-08",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
       "lastVerified": "2026-12-02",
-      "units": 2,
-      "unitsSource": "city plat map (homes on the plat)",
+      "units": 1,
+      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A 2-lot short plat, dividing land for 1 new home.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -31793,7 +32391,7 @@
         },
         {
           "label": "Housing units",
-          "value": "2",
+          "value": "1",
           "kind": "text"
         },
         {
@@ -31808,7 +32406,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": false,
+      "unitsEstimated": true,
       "plat": {
         "name": "Liberty Ave. Duplexes",
         "lots": 2,
@@ -31821,7 +32419,11 @@
       "projectType": "Duplex",
       "neighborhoodCouncil": "Minnehaha",
       "councilDistrict": 1,
-      "parcels": [],
+      "parcels": [
+        "35034.1001"
+      ],
+      "acres": 0.07,
+      "homesPerAcre": 14.3,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -31831,6 +32433,16 @@
       "transitRoutes": [
         "33"
       ],
+      "siteUse": "Building with two to four homes",
+      "siteUseWhen": "now",
+      "landValue": 60000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2025-10-28",
+        "price": 499900,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 0,
         "school": 1,
@@ -32201,10 +32813,10 @@
     },
     {
       "id": "plat-shirshin",
-      "name": "Shirshin",
-      "address": "",
+      "name": "3817 E 23rd Ave",
+      "address": "3817 E 23rd Ave",
       "neighborhood": "Lincoln Heights",
-      "parcelId": "",
+      "parcelId": "35274.4103",
       "lat": 47.6338681337731,
       "lng": -117.35430527434333,
       "status": "Under Construction",
@@ -32280,7 +32892,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Lincoln Heights",
       "councilDistrict": 2,
-      "parcels": [],
+      "parcels": [
+        "35274.4103"
+      ],
+      "acres": 0.11,
+      "homesPerAcre": 36.4,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -32290,6 +32906,8 @@
       "transitRoutes": [
         "4"
       ],
+      "landValue": 120000,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 0,
         "school": 2,
@@ -32328,19 +32946,19 @@
     {
       "id": "plat-8th-ave-duplexes",
       "name": "8th Ave Duplexes",
-      "address": "",
+      "address": "3613 E 8th Ave",
       "neighborhood": "East Central",
-      "parcelId": "",
+      "parcelId": "35224.6402",
       "lat": 47.64858845094535,
       "lng": -117.35700587650048,
       "status": "Applied",
       "statusUpdated": "2025-03-10",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
       "lastVerified": "2026-12-02",
-      "units": 2,
-      "unitsSource": "city plat map (homes on the plat)",
+      "units": 1,
+      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A 2-lot short plat, dividing land for 1 new home.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -32363,7 +32981,7 @@
         },
         {
           "label": "Housing units",
-          "value": "2",
+          "value": "1",
           "kind": "text"
         },
         {
@@ -32378,7 +32996,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": false,
+      "unitsEstimated": true,
       "plat": {
         "name": "8th Ave Duplexes",
         "lots": 2,
@@ -32391,7 +33009,11 @@
       "projectType": "Duplex",
       "neighborhoodCouncil": "East Central",
       "councilDistrict": 2,
-      "parcels": [],
+      "parcels": [
+        "35224.6402"
+      ],
+      "acres": 0.06,
+      "homesPerAcre": 16.7,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -32401,6 +33023,10 @@
       "transitRoutes": [
         "9"
       ],
+      "siteUse": "Building with two to four homes",
+      "siteUseWhen": "now",
+      "landValue": 50000,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 1,
         "school": 1,
@@ -32443,19 +33069,19 @@
     {
       "id": "plat-lincoln-townhomes",
       "name": "Lincoln Townhomes",
-      "address": "",
+      "address": "5397 N Lincoln St",
       "neighborhood": "North Hill",
-      "parcelId": "",
+      "parcelId": "36313.3301",
       "lat": 47.707080140426285,
       "lng": -117.42516637846656,
       "status": "Applied",
       "statusUpdated": "2025-03-10",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
       "lastVerified": "2026-12-02",
-      "units": 3,
-      "unitsSource": "city plat map (homes on the plat)",
+      "units": 2,
+      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 3-lot short plat, dividing land for 3 new homes.",
+      "description": "A 3-lot short plat, dividing land for 2 new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -32478,7 +33104,7 @@
         },
         {
           "label": "Housing units",
-          "value": "3",
+          "value": "2",
           "kind": "text"
         },
         {
@@ -32493,7 +33119,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": false,
+      "unitsEstimated": true,
       "plat": {
         "name": "Lincoln Townhomes",
         "lots": 3,
@@ -32506,7 +33132,11 @@
       "projectType": "Townhomes",
       "neighborhoodCouncil": "North Hill",
       "councilDistrict": 3,
-      "parcels": [],
+      "parcels": [
+        "36313.3301"
+      ],
+      "acres": 0.07,
+      "homesPerAcre": 28.6,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -32516,6 +33146,10 @@
       "transitRoutes": [
         "4"
       ],
+      "siteUse": "Building with two to four homes",
+      "siteUseWhen": "now",
+      "landValue": 80000,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 0,
         "school": 2,
@@ -32562,9 +33196,9 @@
     {
       "id": "plat-strong-rd",
       "name": "Strong Rd",
-      "address": "",
+      "address": "8733 N Hemlock St",
       "neighborhood": "Five Mile Prairie",
-      "parcelId": "",
+      "parcelId": "26242.1006",
       "lat": 47.73783870004121,
       "lng": -117.44378173969868,
       "status": "Applied",
@@ -32625,7 +33259,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Five Mile Prairie",
       "councilDistrict": 3,
-      "parcels": [],
+      "parcels": [
+        "26242.1006"
+      ],
+      "acres": 0.14,
+      "homesPerAcre": 85.7,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -32635,6 +33273,10 @@
       "transitRoutes": [
         "4"
       ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 21610,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -32932,20 +33574,20 @@
     },
     {
       "id": "plat-baldwin-and-regal",
-      "name": "Baldwin and Regal",
-      "address": "",
+      "name": "2901 E Baldwin Ave",
+      "address": "2901 E Baldwin Ave",
       "neighborhood": "Chief Garry Park",
-      "parcelId": "",
+      "parcelId": "35103.3801",
       "lat": 47.67581581681189,
       "lng": -117.36810404657929,
       "status": "Under Construction",
       "statusUpdated": "2025-02-26",
       "stageSource": "city plat map: preliminary plat on file; 1 building permit(s) on its lots",
       "lastVerified": "2026-12-02",
-      "units": 3,
-      "unitsSource": "city plat map (homes on the plat)",
+      "units": 2,
+      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 3-lot short plat, dividing land for 3 new homes.",
+      "description": "A 3-lot short plat, dividing land for 2 new homes.",
       "permitNumbers": [
         "B2503134BLDR"
       ],
@@ -32978,7 +33620,7 @@
         },
         {
           "label": "Housing units",
-          "value": "3",
+          "value": "2",
           "kind": "text"
         },
         {
@@ -32998,7 +33640,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": false,
+      "unitsEstimated": true,
       "plat": {
         "name": "Baldwin and Regal",
         "lots": 3,
@@ -33011,7 +33653,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Chief Garry Park",
       "councilDistrict": 1,
-      "parcels": [],
+      "parcels": [
+        "35103.3801"
+      ],
+      "acres": 0.11,
+      "homesPerAcre": 18.2,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -33021,6 +33667,8 @@
       "transitRoutes": [
         "33"
       ],
+      "landValue": 65000,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -33479,20 +34127,20 @@
         "B2505287PLMB",
         "B2505518ELEC",
         "B2505580ELEC",
-        "B2505601PLMB",
         "B2505609ELEC",
+        "B2505601PLMB",
         "B2506136ELEC",
         "B2506311PLMB",
         "B2506948ELEC",
         "B2506949ELEC",
         "B2506923PLMB",
         "B2507854MECH",
-        "B2508054MECH",
         "B2508035PLMB",
+        "B2508053MECH",
         "B2508056MECH",
+        "B2508054MECH",
         "B2508009MECH",
         "B2508055MECH",
-        "B2508053MECH",
         "B2510197PLMB",
         "B2510199PLMB",
         "B2510200PLMB",
@@ -33511,14 +34159,14 @@
         "B2515549ELEC",
         "B2516090ELEC",
         "B2517394ELEC",
-        "B2518502PLMB",
         "B2518501PLMB",
-        "B2518580PLMB",
+        "B2518502PLMB",
         "B2518582PLMB",
-        "B2518981MECH",
+        "B2518580PLMB",
         "B2518979MECH",
-        "B2519048MECH",
+        "B2518981MECH",
         "B2519049MECH",
+        "B2519048MECH",
         "B2519149MECH",
         "B2519150MECH",
         "B2519151MECH",
@@ -34109,18 +34757,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=02190&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2505601PLMB",
-          "type": "Plumbing Permit",
-          "status": "Final",
-          "opened": "2025-04-08",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00346&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2505609ELEC",
           "type": "Electrical ePermit-New Bldgs & Addtns",
           "status": "Final",
           "opened": "2025-04-08",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=02198&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2505601PLMB",
+          "type": "Plumbing Permit",
+          "status": "Final",
+          "opened": "2025-04-08",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00346&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2506136ELEC",
@@ -34165,13 +34813,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01905&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2508054MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-05-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01956&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2508035PLMB",
           "type": "Plumbing Permit",
           "status": "Final",
@@ -34179,11 +34820,25 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00502&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
+          "id": "B2508053MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-05-19",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01955&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
           "id": "B2508056MECH",
           "type": "Mechanical Permit",
           "status": "Final",
           "opened": "2025-05-19",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01958&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2508054MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-05-19",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01956&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2508009MECH",
@@ -34198,13 +34853,6 @@
           "status": "Closed",
           "opened": "2025-05-19",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01957&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2508053MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-05-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01955&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2510197PLMB",
@@ -34333,13 +34981,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=06498&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2518502PLMB",
-          "type": "Plumbing Permit",
-          "status": "Final",
-          "opened": "2025-11-05",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01152&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2518501PLMB",
           "type": "Plumbing Permit",
           "status": "Final",
@@ -34347,11 +34988,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01151&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2518580PLMB",
+          "id": "B2518502PLMB",
           "type": "Plumbing Permit",
           "status": "Final",
-          "opened": "2025-11-06",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01155&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2025-11-05",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01152&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2518582PLMB",
@@ -34361,11 +35002,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01156&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2518981MECH",
-          "type": "Mechanical Permit",
+          "id": "B2518580PLMB",
+          "type": "Plumbing Permit",
           "status": "Final",
-          "opened": "2025-11-13",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04796&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2025-11-06",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01155&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2518979MECH",
@@ -34375,11 +35016,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04795&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2519048MECH",
+          "id": "B2518981MECH",
           "type": "Mechanical Permit",
           "status": "Final",
-          "opened": "2025-11-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04823&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2025-11-13",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04796&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2519049MECH",
@@ -34387,6 +35028,13 @@
           "status": "Final",
           "opened": "2025-11-14",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04824&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2519048MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-11-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04823&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2519149MECH",
@@ -35469,20 +36117,20 @@
     },
     {
       "id": "plat-ah-land-sp",
-      "name": "AH Land",
-      "address": "",
+      "name": "1729 W Grace Ave",
+      "address": "1729 W Grace Ave",
       "neighborhood": "Emerson/Garfield",
-      "parcelId": "",
+      "parcelId": "25121.0006",
       "lat": 47.6832080386064,
       "lng": -117.43826511308028,
       "status": "Applied",
       "statusUpdated": "2024-11-06",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
       "lastVerified": "2026-12-02",
-      "units": 2,
-      "unitsSource": "city plat map (homes on the plat)",
+      "units": 1,
+      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A 2-lot short plat, dividing land for 1 new home.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -35505,7 +36153,7 @@
         },
         {
           "label": "Housing units",
-          "value": "2",
+          "value": "1",
           "kind": "text"
         },
         {
@@ -35520,7 +36168,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": false,
+      "unitsEstimated": true,
       "plat": {
         "name": "AH Land",
         "lots": 2,
@@ -35533,7 +36181,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Emerson/Garfield",
       "councilDistrict": 3,
-      "parcels": [],
+      "parcels": [
+        "25121.0006"
+      ],
+      "acres": 0.19,
+      "homesPerAcre": 5.3,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -35543,6 +36195,10 @@
       "transitRoutes": [
         "4"
       ],
+      "siteUse": "Single-family home",
+      "siteUseWhen": "now",
+      "landValue": 65000,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 1,
         "school": 3,
@@ -35584,20 +36240,20 @@
     },
     {
       "id": "plat-locarno",
-      "name": "Locarno",
-      "address": "",
+      "name": "1203 S Crestline St",
+      "address": "1203 S Crestline St",
       "neighborhood": "Lincoln Heights",
-      "parcelId": "",
+      "parcelId": "35214.2912",
       "lat": 47.6443805,
       "lng": -117.37902242490875,
       "status": "Applied",
       "statusUpdated": "2024-11-06",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
       "lastVerified": "2026-12-02",
-      "units": 2,
-      "unitsSource": "city plat map (homes on the plat)",
+      "units": 1,
+      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A 2-lot short plat, dividing land for 1 new home.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -35620,7 +36276,7 @@
         },
         {
           "label": "Housing units",
-          "value": "2",
+          "value": "1",
           "kind": "text"
         },
         {
@@ -35635,7 +36291,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": false,
+      "unitsEstimated": true,
       "plat": {
         "name": "Locarno",
         "lots": 2,
@@ -35648,7 +36304,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Lincoln Heights",
       "councilDistrict": 2,
-      "parcels": [],
+      "parcels": [
+        "35214.2912"
+      ],
+      "acres": 0.23,
+      "homesPerAcre": 4.3,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -35658,6 +36318,16 @@
       "transitRoutes": [
         "9"
       ],
+      "siteUse": "Building with two to four homes",
+      "siteUseWhen": "now",
+      "landValue": 110000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2018-04-19",
+        "price": 167000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 0,
         "school": 1,
@@ -36665,19 +37335,19 @@
     {
       "id": "plat-chernioglo-2nd-addition",
       "name": "Chernioglo 2nd Addition",
-      "address": "",
+      "address": "3913 E 27th Ave",
       "neighborhood": "Lincoln Heights",
-      "parcelId": "",
+      "parcelId": "35274.4202",
       "lat": 47.63056491830177,
       "lng": -117.35322782265783,
       "status": "Applied",
       "statusUpdated": "2024-09-30",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
       "lastVerified": "2026-12-02",
-      "units": 2,
-      "unitsSource": "city plat map (homes on the plat)",
+      "units": 1,
+      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A 2-lot short plat, dividing land for 1 new home.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -36700,7 +37370,7 @@
         },
         {
           "label": "Housing units",
-          "value": "2",
+          "value": "1",
           "kind": "text"
         },
         {
@@ -36715,7 +37385,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": false,
+      "unitsEstimated": true,
       "plat": {
         "name": "Chernioglo 2nd Addition",
         "lots": 2,
@@ -36728,7 +37398,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Lincoln Heights",
       "councilDistrict": 2,
-      "parcels": [],
+      "parcels": [
+        "35274.4202"
+      ],
+      "acres": 0.15,
+      "homesPerAcre": 6.7,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -36738,6 +37412,10 @@
       "transitRoutes": [
         "4"
       ],
+      "siteUse": "Building with two to four homes",
+      "siteUseWhen": "now",
+      "landValue": 120000,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 0,
         "school": 1,
@@ -37358,9 +38036,9 @@
     {
       "id": "plat-sherfey-30th-avenue",
       "name": "Sherfey 30th Avenue",
-      "address": "",
+      "address": "4104 E 30th Ave",
       "neighborhood": "Lincoln Heights",
-      "parcelId": "",
+      "parcelId": "35341.3802",
       "lat": 47.62676173310173,
       "lng": -117.35105670254706,
       "status": "Under Construction",
@@ -37436,7 +38114,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Lincoln Heights",
       "councilDistrict": 2,
-      "parcels": [],
+      "parcels": [
+        "35341.3802"
+      ],
+      "acres": 0.18,
+      "homesPerAcre": 11.1,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -37446,6 +38128,14 @@
       "transitRoutes": [
         "4"
       ],
+      "landValue": 120000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2024-07-24",
+        "price": 125000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -37487,20 +38177,20 @@
     },
     {
       "id": "plat-dziubenko",
-      "name": "Dziubenko",
-      "address": "",
+      "name": "3986 S Trainor Rd",
+      "address": "3986 S Trainor Rd",
       "neighborhood": "Grandview/Thorpe",
-      "parcelId": "",
+      "parcelId": "25354.0201",
       "lat": 47.61898077268898,
       "lng": -117.46433394326226,
       "status": "Applied",
       "statusUpdated": "2024-07-22",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
       "lastVerified": "2026-12-02",
-      "units": 2,
-      "unitsSource": "city plat map (homes on the plat)",
+      "units": 1,
+      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A 2-lot short plat, dividing land for 1 new home.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -37523,7 +38213,7 @@
         },
         {
           "label": "Housing units",
-          "value": "2",
+          "value": "1",
           "kind": "text"
         },
         {
@@ -37538,7 +38228,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": false,
+      "unitsEstimated": true,
       "plat": {
         "name": "Dziubenko",
         "lots": 2,
@@ -37551,7 +38241,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Grandview/Thorpe",
       "councilDistrict": 2,
-      "parcels": [],
+      "parcels": [
+        "25354.0201"
+      ],
+      "acres": 1.41,
+      "homesPerAcre": 0.7,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -37561,6 +38255,10 @@
       "transitRoutes": [
         "20"
       ],
+      "siteUse": "Single-family home",
+      "siteUseWhen": "now",
+      "landValue": 121150,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -37605,155 +38303,21 @@
       "people": []
     },
     {
-      "id": "plat-emanuel-unit-lot",
-      "name": "Emanuel Unit Lot",
-      "address": "",
-      "neighborhood": "Lincoln Heights",
-      "parcelId": "",
-      "lat": 47.6394485,
-      "lng": -117.36822753189065,
-      "status": "Under Construction",
-      "statusUpdated": "2024-07-22",
-      "stageSource": "city plat map: preliminary plat on file; 1 building permit(s) on its lots",
-      "lastVerified": "2026-12-02",
-      "units": 2,
-      "unitsSource": "city plat map (homes on the plat)",
-      "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
-      "permitNumbers": [
-        "B2412743BLDR"
-      ],
-      "permits": [
-        {
-          "id": "B2412743BLDR",
-          "type": "Residential Building Permit",
-          "status": "CO Final",
-          "opened": "2024-07-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BRN&capID2=00000&capID3=00900&agencyCode=SPOKANE&IsToShowInspection="
-        }
-      ],
-      "drbFile": "",
-      "imageUrl": "",
-      "imageCredit": "",
-      "docUrl": "",
-      "docLabel": "",
-      "sourceUrls": [],
-      "autoAdded": true,
-      "fields": [
-        {
-          "label": "Stage",
-          "value": "Under Construction",
-          "kind": "text"
-        },
-        {
-          "kind": "text",
-          "label": "Building type",
-          "value": "Short plat (middle housing)"
-        },
-        {
-          "label": "Housing units",
-          "value": "2",
-          "kind": "text"
-        },
-        {
-          "label": "Plat",
-          "value": "Emanuel Unit Lot: 2-lot short plat; preliminary plat on file",
-          "kind": "text"
-        },
-        {
-          "label": "Permit application",
-          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BRN&capID2=00000&capID3=00900&agencyCode=SPOKANE&IsToShowInspection=",
-          "kind": "link"
-        },
-        {
-          "label": "Source",
-          "value": "City of Spokane permit and plat maps",
-          "kind": "text"
-        }
-      ],
-      "shortPlat": true,
-      "unitsEstimated": false,
-      "plat": {
-        "name": "Emanuel Unit Lot",
-        "lots": 2,
-        "type": "SP",
-        "finalDate": ""
-      },
-      "buildingType": "Short plat",
-      "buildingTypeInferred": true,
-      "middleHousing": true,
-      "projectType": "Short plat",
-      "neighborhoodCouncil": "Lincoln Heights",
-      "councilDistrict": 2,
-      "parcels": [],
-      "zone": "R1",
-      "zoneBase": "R1",
-      "zoneGroup": "Residential",
-      "zoneName": "Residential",
-      "transitMiles": 0.86,
-      "transitStop": "29th @ Southeast",
-      "transitRoutes": [
-        "4"
-      ],
-      "walk": {
-        "grocery": 0,
-        "school": 3,
-        "park": 2,
-        "library": 0,
-        "food": 1,
-        "nearestGrocery": {
-          "name": "Trader Joe's",
-          "miles": 0.7
-        }
-      },
-      "historicDistrict": "",
-      "mfteArea": "AHEA",
-      "oz2": false,
-      "qct": false,
-      "tract": "53063004601",
-      "tractFacts": {
-        "vintage": "ACS 2020\u20132024",
-        "rows": {
-          "renterShare": {
-            "tract": 0.5368,
-            "city": 0.4117
-          },
-          "medianRent": {
-            "tract": 972.0,
-            "city": 1215.0
-          },
-          "rentBurden": {
-            "tract": 0.4762,
-            "city": 0.5291
-          },
-          "popChange": {
-            "tract": 0.1639,
-            "city": 0.0961
-          }
-        }
-      },
-      "fireHazard": 0,
-      "wui": "",
-      "milestones": [],
-      "stageSinceExact": false,
-      "people": []
-    },
-    {
       "id": "plat-garland-avenue",
       "name": "Garland Avenue",
-      "address": "",
+      "address": "1683 E Garland Ave",
       "neighborhood": "Bemiss",
-      "parcelId": "",
+      "parcelId": "35042.4527",
       "lat": 47.693701,
       "lng": -117.3849715,
       "status": "Applied",
       "statusUpdated": "2024-07-22",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
       "lastVerified": "2026-12-02",
-      "units": 4,
-      "unitsSource": "city plat map (homes on the plat)",
+      "units": 3,
+      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 4-lot short plat, dividing land for 4 new homes.",
+      "description": "A 4-lot short plat, dividing land for 3 new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -37776,7 +38340,7 @@
         },
         {
           "label": "Housing units",
-          "value": "4",
+          "value": "3",
           "kind": "text"
         },
         {
@@ -37791,7 +38355,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": false,
+      "unitsEstimated": true,
       "plat": {
         "name": "Garland Avenue",
         "lots": 4,
@@ -37804,7 +38368,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Bemiss",
       "councilDistrict": 1,
-      "parcels": [],
+      "parcels": [
+        "35042.4527"
+      ],
+      "acres": 0.09,
+      "homesPerAcre": 33.3,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -37814,6 +38382,10 @@
       "transitRoutes": [
         "28"
       ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 90000,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 2,
         "school": 1,
@@ -37859,20 +38431,20 @@
     },
     {
       "id": "plat-durkoop-pocket-residential",
-      "name": "Durkoop Pocket Residential",
-      "address": "",
+      "name": "3416 E 17th Ave",
+      "address": "3416 E 17th Ave",
       "neighborhood": "Lincoln Heights",
-      "parcelId": "",
+      "parcelId": "35272.3903",
       "lat": 47.639881393958596,
       "lng": -117.35933891863938,
       "status": "Under Construction",
       "statusUpdated": "2024-06-16",
       "stageSource": "city plat map: final plat recorded; 1 building permit(s) on its lots",
       "lastVerified": "2026-12-02",
-      "units": 4,
-      "unitsSource": "city plat map (homes on the plat)",
+      "units": 3,
+      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 4-lot short plat, dividing land for 4 new homes.",
+      "description": "A 4-lot short plat, dividing land for 3 new homes.",
       "permitNumbers": [
         "B2410427BLDR"
       ],
@@ -37905,7 +38477,7 @@
         },
         {
           "label": "Housing units",
-          "value": "4",
+          "value": "3",
           "kind": "text"
         },
         {
@@ -37925,7 +38497,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": false,
+      "unitsEstimated": true,
       "plat": {
         "name": "Durkoop Pocket Residential",
         "lots": 4,
@@ -37938,7 +38510,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Lincoln Heights",
       "councilDistrict": 2,
-      "parcels": [],
+      "parcels": [
+        "35272.3903"
+      ],
+      "acres": 0.12,
+      "homesPerAcre": 25.0,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -37948,6 +38524,14 @@
       "transitRoutes": [
         "4"
       ],
+      "landValue": 120000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2024-01-30",
+        "price": 489900,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 0,
         "school": 2,
@@ -37997,9 +38581,9 @@
     {
       "id": "plat-south-hill-townhomes-on-34th-ave",
       "name": "South Hill Townhomes on 34th Ave",
-      "address": "",
+      "address": "3938 E 34th Ave",
       "neighborhood": "Lincoln Heights",
-      "parcelId": "",
+      "parcelId": "35341.3706",
       "lat": 47.62337541540498,
       "lng": -117.35264042901007,
       "status": "Approved",
@@ -38060,7 +38644,11 @@
       "projectType": "Townhomes",
       "neighborhoodCouncil": "Lincoln Heights",
       "councilDistrict": 2,
-      "parcels": [],
+      "parcels": [
+        "35341.3706"
+      ],
+      "acres": 0.06,
+      "homesPerAcre": 100.0,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -38070,6 +38658,10 @@
       "transitRoutes": [
         "4"
       ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 60000,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -38463,9 +39055,9 @@
     {
       "id": "plat-oakbridge-subdivision",
       "name": "Oakbridge Subdivision",
-      "address": "",
+      "address": "1722 W Bridge Ave",
       "neighborhood": "West Central",
-      "parcelId": "",
+      "parcelId": "25134.0505",
       "lat": 47.66292112792677,
       "lng": -117.43741318936975,
       "status": "Applied",
@@ -38526,7 +39118,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "West Central",
       "councilDistrict": 3,
-      "parcels": [],
+      "parcels": [
+        "25134.0505"
+      ],
+      "acres": 0.16,
+      "homesPerAcre": 87.5,
       "zone": "CC1-NC",
       "zoneBase": "CC1",
       "zoneGroup": "Centers & Corridors",
@@ -38536,6 +39132,16 @@
       "transitRoutes": [
         "21"
       ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 300000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2022-03-16",
+        "price": 450000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 1,
         "school": 1,
@@ -39004,20 +39610,20 @@
     },
     {
       "id": "plat-cornerstone",
-      "name": "Cornerstone",
-      "address": "",
+      "name": "1324 W Dalton Ave",
+      "address": "1324 W Dalton Ave",
       "neighborhood": "Emerson/Garfield",
-      "parcelId": "",
+      "parcelId": "35063.4802",
       "lat": 47.68734035003639,
       "lng": -117.43208420471484,
       "status": "Applied",
       "statusUpdated": "2024-04-22",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
       "lastVerified": "2026-12-02",
-      "units": 2,
-      "unitsSource": "city plat map (homes on the plat)",
+      "units": 1,
+      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A 2-lot short plat, dividing land for 1 new home.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -39040,7 +39646,7 @@
         },
         {
           "label": "Housing units",
-          "value": "2",
+          "value": "1",
           "kind": "text"
         },
         {
@@ -39055,7 +39661,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": false,
+      "unitsEstimated": true,
       "plat": {
         "name": "Cornerstone",
         "lots": 2,
@@ -39068,7 +39674,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Emerson/Garfield",
       "councilDistrict": 3,
-      "parcels": [],
+      "parcels": [
+        "35063.4802"
+      ],
+      "acres": 0.16,
+      "homesPerAcre": 6.2,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -39078,6 +39688,16 @@
       "transitRoutes": [
         "4"
       ],
+      "siteUse": "Single-family home",
+      "siteUseWhen": "now",
+      "landValue": 65000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2024-06-07",
+        "price": 325000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 0,
         "school": 2,
@@ -39124,9 +39744,9 @@
     {
       "id": "plat-lyons-ave",
       "name": "Lyons Ave",
-      "address": "",
+      "address": "1923 E Lyons Ave",
       "neighborhood": "Shiloh Hills",
-      "parcelId": "",
+      "parcelId": "36283.3920",
       "lat": 47.718819405115795,
       "lng": -117.38078753649005,
       "status": "Applied",
@@ -39187,7 +39807,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Shiloh Hills",
       "councilDistrict": 1,
-      "parcels": [],
+      "parcels": [
+        "36283.3920"
+      ],
+      "acres": 0.12,
+      "homesPerAcre": 108.3,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -39197,6 +39821,16 @@
       "transitRoutes": [
         "28"
       ],
+      "siteUse": "Apartment building (five or more homes)",
+      "siteUseWhen": "now",
+      "landValue": 30250,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2026-07-27",
+        "price": 25000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 2,
         "school": 1,
@@ -39397,145 +40031,11 @@
       "people": []
     },
     {
-      "id": "plat-chebotarev",
-      "name": "Chebotarev",
-      "address": "",
-      "neighborhood": "Hillyard",
-      "parcelId": "",
-      "lat": 47.71428109444592,
-      "lng": -117.37155020402739,
-      "status": "Under Construction",
-      "statusUpdated": "2024-02-22",
-      "stageSource": "city plat map: preliminary plat on file; 1 building permit(s) on its lots",
-      "lastVerified": "2026-12-02",
-      "units": 2,
-      "unitsSource": "city plat map (homes on the plat)",
-      "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
-      "permitNumbers": [
-        "B2402977BLDR"
-      ],
-      "permits": [
-        {
-          "id": "B2402977BLDR",
-          "type": "Residential Building Permit",
-          "status": "CO Final",
-          "opened": "2024-02-22",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BRN&capID2=00000&capID3=00242&agencyCode=SPOKANE&IsToShowInspection="
-        }
-      ],
-      "drbFile": "",
-      "imageUrl": "",
-      "imageCredit": "",
-      "docUrl": "",
-      "docLabel": "",
-      "sourceUrls": [],
-      "autoAdded": true,
-      "fields": [
-        {
-          "label": "Stage",
-          "value": "Under Construction",
-          "kind": "text"
-        },
-        {
-          "kind": "text",
-          "label": "Building type",
-          "value": "Short plat (middle housing)"
-        },
-        {
-          "label": "Housing units",
-          "value": "2",
-          "kind": "text"
-        },
-        {
-          "label": "Plat",
-          "value": "Chebotarev: 2-lot short plat; preliminary plat on file",
-          "kind": "text"
-        },
-        {
-          "label": "Permit application",
-          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BRN&capID2=00000&capID3=00242&agencyCode=SPOKANE&IsToShowInspection=",
-          "kind": "link"
-        },
-        {
-          "label": "Source",
-          "value": "City of Spokane permit and plat maps",
-          "kind": "text"
-        }
-      ],
-      "shortPlat": true,
-      "unitsEstimated": false,
-      "plat": {
-        "name": "Chebotarev",
-        "lots": 2,
-        "type": "SP",
-        "finalDate": ""
-      },
-      "buildingType": "Short plat",
-      "buildingTypeInferred": true,
-      "middleHousing": true,
-      "projectType": "Short plat",
-      "neighborhoodCouncil": "Hillyard",
-      "councilDistrict": 1,
-      "parcels": [],
-      "zone": "R1",
-      "zoneBase": "R1",
-      "zoneGroup": "Residential",
-      "zoneName": "Residential",
-      "transitMiles": 0.95,
-      "transitStop": "Wellesley @ Lacey",
-      "transitRoutes": [
-        "33"
-      ],
-      "walk": {
-        "grocery": 1,
-        "school": 1,
-        "park": 3,
-        "library": 0,
-        "food": 2,
-        "nearestGrocery": {
-          "name": "G&B Grocery",
-          "miles": 0.3
-        }
-      },
-      "historicDistrict": "",
-      "mfteArea": "STIA",
-      "oz2": false,
-      "qct": true,
-      "tract": "53063000201",
-      "tractFacts": {
-        "vintage": "ACS 2020\u20132024",
-        "rows": {
-          "renterShare": {
-            "tract": 0.3357,
-            "city": 0.4117
-          },
-          "medianRent": {
-            "tract": 1393.0,
-            "city": 1215.0
-          },
-          "rentBurden": {
-            "tract": 0.4757,
-            "city": 0.5291
-          },
-          "popChange": {
-            "tract": -0.0186,
-            "city": 0.0961
-          }
-        }
-      },
-      "fireHazard": 0,
-      "wui": "",
-      "milestones": [],
-      "stageSinceExact": false,
-      "people": []
-    },
-    {
       "id": "plat-radezky",
-      "name": "Radezky",
-      "address": "",
+      "name": "524 S Audubon St",
+      "address": "524 S Audubon St",
       "neighborhood": "West Hills",
-      "parcelId": "",
+      "parcelId": "25231.5109",
       "lat": 47.65111341430635,
       "lng": -117.45623162189149,
       "status": "Applied",
@@ -39596,7 +40096,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "West Hills",
       "councilDistrict": 2,
-      "parcels": [],
+      "parcels": [
+        "25231.5109"
+      ],
+      "acres": 0.28,
+      "homesPerAcre": 7.1,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -39606,6 +40110,16 @@
       "transitRoutes": [
         "20"
       ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 125000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2023-06-15",
+        "price": 130000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -39651,20 +40165,20 @@
     },
     {
       "id": "plat-bond",
-      "name": "Bond",
-      "address": "",
+      "name": "1215 E Christmas Tree Ln",
+      "address": "1215 E Christmas Tree Ln",
       "neighborhood": "Rockwood",
-      "parcelId": "",
+      "parcelId": "35294.1001",
       "lat": 47.63337569901854,
       "lng": -117.3919796113791,
       "status": "Approved",
       "statusUpdated": "2024-02-09",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
       "lastVerified": "2026-12-02",
-      "units": 2,
-      "unitsSource": "city plat map (homes on the plat)",
+      "units": 1,
+      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A 2-lot short plat, dividing land for 1 new home.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -39687,7 +40201,7 @@
         },
         {
           "label": "Housing units",
-          "value": "2",
+          "value": "1",
           "kind": "text"
         },
         {
@@ -39702,7 +40216,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": false,
+      "unitsEstimated": true,
       "plat": {
         "name": "Bond",
         "lots": 2,
@@ -39715,7 +40229,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Rockwood",
       "councilDistrict": 2,
-      "parcels": [],
+      "parcels": [
+        "35294.1001"
+      ],
+      "acres": 0.46,
+      "homesPerAcre": 2.2,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -39725,6 +40243,16 @@
       "transitRoutes": [
         "4"
       ],
+      "siteUse": "Single-family home",
+      "siteUseWhen": "now",
+      "landValue": 210000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2024-10-15",
+        "price": 2650000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 0,
         "school": 1,
@@ -39935,19 +40463,19 @@
     {
       "id": "plat-37th-avenue-townhomes",
       "name": "37th Avenue Townhomes",
-      "address": "",
+      "address": "1920 E 37th Ave",
       "neighborhood": "Southgate",
-      "parcelId": "",
+      "parcelId": "35333.3402",
       "lat": 47.6206635,
       "lng": -117.3825819971591,
       "status": "Approved",
       "statusUpdated": "2024-01-29",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
       "lastVerified": "2026-12-02",
-      "units": 4,
-      "unitsSource": "city plat map (homes on the plat)",
+      "units": 3,
+      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 4-lot short plat, dividing land for 4 new homes.",
+      "description": "A 4-lot short plat, dividing land for 3 new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -39970,7 +40498,7 @@
         },
         {
           "label": "Housing units",
-          "value": "4",
+          "value": "3",
           "kind": "text"
         },
         {
@@ -39985,7 +40513,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": false,
+      "unitsEstimated": true,
       "plat": {
         "name": "37th Avenue Townhomes",
         "lots": 4,
@@ -39998,7 +40526,11 @@
       "projectType": "Townhomes",
       "neighborhoodCouncil": "Southgate",
       "councilDistrict": 2,
-      "parcels": [],
+      "parcels": [
+        "35333.3402"
+      ],
+      "acres": 0.05,
+      "homesPerAcre": 60.0,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -40008,6 +40540,10 @@
       "transitRoutes": [
         "4"
       ],
+      "siteUse": "Single-family home",
+      "siteUseWhen": "now",
+      "landValue": 100000,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 0,
         "school": 2,
@@ -40065,9 +40601,9 @@
     {
       "id": "plat-9th-avenue-townhomes",
       "name": "9th Avenue Townhomes",
-      "address": "",
+      "address": "2011 W 9th Ave",
       "neighborhood": "Cliff-Cannon",
-      "parcelId": "",
+      "parcelId": "25244.5903",
       "lat": 47.647083295635184,
       "lng": -117.44230167221029,
       "status": "Approved",
@@ -40075,7 +40611,7 @@
       "stageSource": "city plat map: final plat recorded; no building permit yet",
       "lastVerified": "2026-12-02",
       "units": 1,
-      "unitsSource": "city plat map (homes on the plat)",
+      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
       "description": "A 1-lot short plat, dividing land for 1 new home.",
       "permitNumbers": [],
@@ -40115,7 +40651,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": false,
+      "unitsEstimated": true,
       "plat": {
         "name": "9th Avenue Townhomes",
         "lots": 1,
@@ -40128,7 +40664,11 @@
       "projectType": "Townhomes",
       "neighborhoodCouncil": "Cliff-Cannon",
       "councilDistrict": 2,
-      "parcels": [],
+      "parcels": [
+        "25244.5903"
+      ],
+      "acres": 0.06,
+      "homesPerAcre": 16.7,
       "zone": "RMF",
       "zoneBase": "RMF",
       "zoneGroup": "Residential",
@@ -40138,6 +40678,10 @@
       "transitRoutes": [
         "1"
       ],
+      "siteUse": "Single-family home",
+      "siteUseWhen": "now",
+      "landValue": 80000,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 2,
         "school": 0,
@@ -40502,9 +41046,9 @@
     {
       "id": "plat-clark-53rd",
       "name": "Clark 53rd",
-      "address": "",
+      "address": "3287 E 53rd Ave",
       "neighborhood": "Southgate",
-      "parcelId": "",
+      "parcelId": "34032.9179",
       "lat": 47.60598159990382,
       "lng": -117.36209901112484,
       "status": "Applied",
@@ -40565,7 +41109,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Southgate",
       "councilDistrict": 2,
-      "parcels": [],
+      "parcels": [
+        "34032.9179"
+      ],
+      "acres": 1.85,
+      "homesPerAcre": 0.5,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -40575,6 +41123,10 @@
       "transitRoutes": [
         "4"
       ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 265650,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 1,
         "school": 0,
@@ -40621,19 +41173,19 @@
     {
       "id": "plat-4th-avenue-townhomes",
       "name": "4th Avenue Townhomes",
-      "address": "",
+      "address": "2236 E 4th Ave",
       "neighborhood": "East Central",
-      "parcelId": "",
+      "parcelId": "35211.5704",
       "lat": 47.65238324581516,
       "lng": -117.37694558926225,
       "status": "Approved",
       "statusUpdated": "2023-12-21",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
       "lastVerified": "2026-12-02",
-      "units": 10,
-      "unitsSource": "city plat map (homes on the plat)",
+      "units": 9,
+      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 6-lot short plat, dividing land for 10 new homes.",
+      "description": "A 6-lot short plat, dividing land for 9 new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -40656,7 +41208,7 @@
         },
         {
           "label": "Housing units",
-          "value": "10",
+          "value": "9",
           "kind": "text"
         },
         {
@@ -40671,7 +41223,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": false,
+      "unitsEstimated": true,
       "plat": {
         "name": "4th Avenue Townhomes",
         "lots": 6,
@@ -40684,7 +41236,11 @@
       "projectType": "Townhomes",
       "neighborhoodCouncil": "East Central",
       "councilDistrict": 2,
-      "parcels": [],
+      "parcels": [
+        "35211.5704"
+      ],
+      "acres": 0.06,
+      "homesPerAcre": 150.0,
       "zone": "R2",
       "zoneBase": "R2",
       "zoneGroup": "Residential",
@@ -40694,6 +41250,16 @@
       "transitRoutes": [
         "9"
       ],
+      "siteUse": "Single-family home",
+      "siteUseWhen": "now",
+      "landValue": 60000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2025-08-21",
+        "price": 314500,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 1,
         "school": 1,
@@ -40751,19 +41317,19 @@
     {
       "id": "plat-lacrosse-townhomes",
       "name": "Lacrosse Townhomes",
-      "address": "",
+      "address": "717 E Lacrosse Ave",
       "neighborhood": "Nevada Heights",
-      "parcelId": "",
+      "parcelId": "35051.2833",
       "lat": 47.69557934691352,
       "lng": -117.39844993857442,
       "status": "Approved",
       "statusUpdated": "2023-12-21",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
       "lastVerified": "2026-12-02",
-      "units": 3,
-      "unitsSource": "city plat map (homes on the plat)",
+      "units": 2,
+      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 3-lot short plat, dividing land for 3 new homes.",
+      "description": "A 3-lot short plat, dividing land for 2 new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -40786,7 +41352,7 @@
         },
         {
           "label": "Housing units",
-          "value": "3",
+          "value": "2",
           "kind": "text"
         },
         {
@@ -40801,7 +41367,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": false,
+      "unitsEstimated": true,
       "plat": {
         "name": "Lacrosse Townhomes",
         "lots": 3,
@@ -40814,7 +41380,11 @@
       "projectType": "Townhomes",
       "neighborhoodCouncil": "Nevada Heights",
       "councilDistrict": 1,
-      "parcels": [],
+      "parcels": [
+        "35051.2833"
+      ],
+      "acres": 0.04,
+      "homesPerAcre": 50.0,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -40824,6 +41394,10 @@
       "transitRoutes": [
         "28"
       ],
+      "siteUse": "Single-family home",
+      "siteUseWhen": "now",
+      "landValue": 75000,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 1,
         "school": 1,
@@ -41030,9 +41604,9 @@
     {
       "id": "plat-primrose-lane",
       "name": "Primrose Lane",
-      "address": "",
+      "address": "0 S Azalea Dr",
       "neighborhood": "West Hills",
-      "parcelId": "",
+      "parcelId": "25233.1303",
       "lat": 47.644402799875024,
       "lng": -117.46916140423171,
       "status": "Approved",
@@ -41093,7 +41667,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "West Hills",
       "councilDistrict": 2,
-      "parcels": [],
+      "parcels": [
+        "25233.1303"
+      ],
+      "acres": 0.12,
+      "homesPerAcre": 25.0,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -41103,6 +41681,10 @@
       "transitRoutes": [
         "20"
       ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 85500,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -41159,10 +41741,10 @@
     },
     {
       "id": "plat-double-eagle",
-      "name": "Double Eagle",
-      "address": "",
+      "name": "315 E Francis Ave",
+      "address": "315 E Francis Ave",
       "neighborhood": "Shiloh Hills",
-      "parcelId": "",
+      "parcelId": "36293.2401",
       "lat": 47.71552038366953,
       "lng": -117.40459574804392,
       "status": "Approved",
@@ -41223,7 +41805,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Shiloh Hills",
       "councilDistrict": 1,
-      "parcels": [],
+      "parcels": [
+        "36293.2401"
+      ],
+      "acres": 1.67,
+      "homesPerAcre": 1.2,
       "zone": "GC-70",
       "zoneBase": "GC",
       "zoneGroup": "Commercial & mixed use",
@@ -41233,6 +41819,10 @@
       "transitRoutes": [
         "25"
       ],
+      "siteUse": "Retail - general mrchds",
+      "siteUseWhen": "now",
+      "landValue": 655010,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 2,
         "school": 2,
@@ -41290,19 +41880,19 @@
     {
       "id": "plat-15th-avenue",
       "name": "15th Avenue",
-      "address": "",
+      "address": "3226 E 15th Ave",
       "neighborhood": "Lincoln Heights",
-      "parcelId": "",
+      "parcelId": "35272.4002",
       "lat": 47.641592145391066,
       "lng": -117.36183437036146,
       "status": "Approved",
       "statusUpdated": "2023-05-11",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
       "lastVerified": "2026-12-02",
-      "units": 2,
-      "unitsSource": "city plat map (homes on the plat)",
+      "units": 1,
+      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A 2-lot short plat, dividing land for 1 new home.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -41325,7 +41915,7 @@
         },
         {
           "label": "Housing units",
-          "value": "2",
+          "value": "1",
           "kind": "text"
         },
         {
@@ -41340,7 +41930,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": false,
+      "unitsEstimated": true,
       "plat": {
         "name": "15th Avenue",
         "lots": 2,
@@ -41353,7 +41943,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Lincoln Heights",
       "councilDistrict": 2,
-      "parcels": [],
+      "parcels": [
+        "35272.4002"
+      ],
+      "acres": 0.19,
+      "homesPerAcre": 5.3,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -41363,6 +41957,16 @@
       "transitRoutes": [
         "9"
       ],
+      "siteUse": "Single-family home",
+      "siteUseWhen": "now",
+      "landValue": 130000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2023-06-22",
+        "price": 415000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 0,
         "school": 2,
@@ -41416,19 +42020,19 @@
     {
       "id": "plat-courtland-avenue",
       "name": "Courtland Avenue",
-      "address": "",
+      "address": "2209 E Courtland Ave",
       "neighborhood": "Bemiss",
-      "parcelId": "",
+      "parcelId": "35044.1301",
       "lat": 47.68971700149741,
       "lng": -117.37699953843277,
       "status": "Approved",
       "statusUpdated": "2023-05-01",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
       "lastVerified": "2026-12-02",
-      "units": 2,
-      "unitsSource": "city plat map (homes on the plat)",
+      "units": 1,
+      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A 2-lot short plat, dividing land for 1 new home.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -41451,7 +42055,7 @@
         },
         {
           "label": "Housing units",
-          "value": "2",
+          "value": "1",
           "kind": "text"
         },
         {
@@ -41466,7 +42070,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": false,
+      "unitsEstimated": true,
       "plat": {
         "name": "Courtland Avenue",
         "lots": 2,
@@ -41479,7 +42083,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Bemiss",
       "councilDistrict": 1,
-      "parcels": [],
+      "parcels": [
+        "35044.1301"
+      ],
+      "acres": 0.15,
+      "homesPerAcre": 6.7,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -41489,6 +42097,10 @@
       "transitRoutes": [
         "33"
       ],
+      "siteUse": "Building with two to four homes",
+      "siteUseWhen": "now",
+      "landValue": 80000,
+      "landValueYear": 2027,
       "walk": {
         "grocery": 1,
         "school": 2,
@@ -41546,19 +42158,19 @@
     {
       "id": "plat-luxury-townhomes",
       "name": "Luxury Townhomes",
-      "address": "",
+      "address": "3018 S Manito Blvd",
       "neighborhood": "Comstock",
-      "parcelId": "",
+      "parcelId": "35322.4401",
       "lat": 47.62666,
       "lng": -117.4082065,
       "status": "Approved",
       "statusUpdated": "2023-04-04",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
       "lastVerified": "2026-12-02",
-      "units": 2,
-      "unitsSource": "city plat map (homes on the plat)",
+      "units": 1,
+      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A 2-lot short plat, dividing land for 1 new home.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -41581,7 +42193,7 @@
         },
         {
           "label": "Housing units",
-          "value": "2",
+          "value": "1",
           "kind": "text"
         },
         {
@@ -41596,7 +42208,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": false,
+      "unitsEstimated": true,
       "plat": {
         "name": "Luxury Townhomes",
         "lots": 2,
@@ -41609,7 +42221,11 @@
       "projectType": "Townhomes",
       "neighborhoodCouncil": "Comstock",
       "councilDistrict": 2,
-      "parcels": [],
+      "parcels": [
+        "35322.4401"
+      ],
+      "acres": 0.07,
+      "homesPerAcre": 14.3,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -41619,6 +42235,16 @@
       "transitRoutes": [
         "4"
       ],
+      "siteUse": "Single-family home",
+      "siteUseWhen": "now",
+      "landValue": 153000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2026-07-30",
+        "price": 650000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 2,
         "school": 4,
@@ -41671,20 +42297,20 @@
     },
     {
       "id": "plat-siaz",
-      "name": "Siaz",
-      "address": "",
+      "name": "1107 S Greene St",
+      "address": "1107 S Greene St",
       "neighborhood": "Lincoln Heights",
-      "parcelId": "",
+      "parcelId": "35223.3801",
       "lat": 47.64460144699818,
       "lng": -117.36408836248786,
       "status": "Approved",
       "statusUpdated": "2023-02-01",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
       "lastVerified": "2026-12-02",
-      "units": 2,
-      "unitsSource": "city plat map (homes on the plat)",
+      "units": 1,
+      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A 2-lot short plat, dividing land for 1 new home.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -41707,7 +42333,7 @@
         },
         {
           "label": "Housing units",
-          "value": "2",
+          "value": "1",
           "kind": "text"
         },
         {
@@ -41722,7 +42348,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": false,
+      "unitsEstimated": true,
       "plat": {
         "name": "Siaz",
         "lots": 2,
@@ -41735,7 +42361,11 @@
       "projectType": "Short plat",
       "neighborhoodCouncil": "Lincoln Heights",
       "councilDistrict": 2,
-      "parcels": [],
+      "parcels": [
+        "35223.3801"
+      ],
+      "acres": 0.27,
+      "homesPerAcre": 3.7,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -41745,6 +42375,16 @@
       "transitRoutes": [
         "9"
       ],
+      "siteUse": "Single-family home",
+      "siteUseWhen": "now",
+      "landValue": 140000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2023-03-27",
+        "price": 375000,
+        "parcels": 1,
+        "of": 1
+      },
       "walk": {
         "grocery": 0,
         "school": 2,

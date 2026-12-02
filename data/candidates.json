@@ -546,8 +546,13 @@
     "label": "Pin from the address"
    }
   ],
+  "partOf": {
+   "id": "plat-hartson-unit-lot-subdivision",
+   "name": "Hartson Unit Lot Subdivision"
+  },
   "confidence": "likely",
   "unsure": [
+   "may be part of Hartson Unit Lot Subdivision",
    "grouped by street or plat",
    "no parcel"
   ]
@@ -658,8 +663,13 @@
     "label": "Plat: Minnehaha Park Homes"
    }
   ],
+  "partOf": {
+   "id": "plat-minnehaha-park-homes",
+   "name": "Minnehaha Park Homes"
+  },
   "confidence": "likely",
   "unsure": [
+   "may be part of Minnehaha Park Homes",
    "grouped by street or plat"
   ]
  },
@@ -1394,8 +1404,14 @@
     "label": "Parcel 35284.0132"
    }
   ],
-  "confidence": "sure",
-  "unsure": []
+  "partOf": {
+   "id": "plat-agere-homes",
+   "name": "Agere Homes"
+  },
+  "confidence": "likely",
+  "unsure": [
+   "may be part of Agere Homes"
+  ]
  },
  {
   "key": "B23M0054PDEV",
@@ -2102,8 +2118,14 @@
     "label": "Plat: York Duplexes Final City Short Plat"
    }
   ],
-  "confidence": "sure",
-  "unsure": []
+  "partOf": {
+   "id": "plat-york-duplexes",
+   "name": "York Duplexes"
+  },
+  "confidence": "likely",
+  "unsure": [
+   "may be part of York Duplexes"
+  ]
  },
  {
   "key": "B2315589BLDR",
@@ -2287,8 +2309,13 @@
     "label": "Pin from the address"
    }
   ],
+  "partOf": {
+   "id": "plat-york-duplexes",
+   "name": "York Duplexes"
+  },
   "confidence": "likely",
   "unsure": [
+   "may be part of York Duplexes",
    "no parcel"
   ]
  },

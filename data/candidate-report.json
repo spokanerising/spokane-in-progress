@@ -101,7 +101,7 @@
  "groups": 10,
  "groupedRows": 61,
  "items": 87,
- "partOf": 6,
+ "partOf": 11,
  "filled": {
   "address": 43,
   "parcelId": 19,
@@ -121,8 +121,8 @@
   "errors": 0
  },
  "confidence": {
-  "sure": 12,
-  "likely": 26,
+  "sure": 10,
+  "likely": 28,
   "hand": 49
  },
  "autoPublish": {
