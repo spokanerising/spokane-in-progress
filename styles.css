@@ -3441,6 +3441,9 @@ html:has(.chartkey) { scroll-padding-top: 84px; }
      browsers just load the page as before). */
   @view-transition { navigation: auto; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.16s; animation-timing-function: ease-out; }
+  /* The old page stays up until the new one has drawn (the map, the charts),
+     so the crossfade never passes through an empty page (theme-boot). */
+  html.vt-wait::view-transition-old(root), html.vt-wait::view-transition-new(root) { animation-play-state: paused; }
   .masthead { view-transition-name: topbar; }
   .tabbar { view-transition-name: tabbar; }
   ::view-transition-group(topbar), ::view-transition-group(tabbar) { animation-duration: 0.16s; }
@@ -3490,8 +3493,6 @@ html:has(.chartkey) { scroll-padding-top: 84px; }
 }
 
 /* ---- Phones, native feel round 2, the extras (issue 116, phase 2) ---- */
-/* The switch toggled for an iPhone haptic tap (app.js): never seen or reached. */
-.haptic { position: fixed; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); opacity: 0; pointer-events: none; }
 .masthead__now { display: none; }
 
 @media (max-width: 860px), (max-width: 960px) and (max-height: 520px) {

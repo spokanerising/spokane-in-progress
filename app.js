@@ -2585,29 +2585,14 @@ addEventListener("keydown", (e) => { if (e.key === "Tab" || e.key === "Enter" ||
 addEventListener("pointerdown", () => { lastInputWasKey = false; }, true);
 const PHONE = "(max-width: 860px), (max-width: 960px) and (max-height: 520px)";
 
-// A light tap you can feel, on phones that allow it (issue 116). Android has
-// navigator.vibrate. iPhones ignore that, but since iOS 18 Safari gives a tap
-// when a switch control is toggled, so a hidden one is toggled for us. It
-// follows the phone's own haptics setting; if Apple ever drops it, nothing
-// else changes. Used sparingly: the sheet settling on a new height, and press-
-// and-hold menus.
-let hapticSwitch = null;
+// A light tap you can feel, where the phone allows it (issue 116): Android,
+// through navigator.vibrate. iPhones don't let web pages do this (an iOS 18
+// switch-control workaround was tried and didn't work on a real iPhone).
+// Used sparingly: the sheet settling on a new height, and press-and-hold menus.
 function haptic() {
-  if (navigator.vibrate) { navigator.vibrate(10); return; }
-  if (!/iP(hone|ad|od)/.test(navigator.userAgent) && !(navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) return;
-  if (!hapticSwitch) {
-    hapticSwitch = document.createElement("label");
-    hapticSwitch.className = "haptic";
-    hapticSwitch.setAttribute("aria-hidden", "true");
-    hapticSwitch.innerHTML = '<input type="checkbox" switch tabindex="-1">';
-    // Nothing else on the page should hear these clicks (menus close on clicks).
-    hapticSwitch.addEventListener("click", (e) => e.stopPropagation());
-    document.body.append(hapticSwitch);
-  }
-  const was = document.activeElement;
-  hapticSwitch.click();
-  if (was && document.activeElement !== was && was.focus) was.focus({ preventScroll: true });
+  if (navigator.vibrate) navigator.vibrate(10);
 }
+
 const IS_APP = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 const Memory = (() => {
   const get = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -4538,6 +4523,8 @@ function startMap() {
     fitBoundsOptions: { padding: 24 },
     attributionControl: { compact: true },
   });
+  // The crossfade from the last page waits for this first full draw (theme-boot).
+  map.once("idle", () => document.documentElement.classList.remove("vt-wait"));
   let styled = false;
   let plain = false;
   const fallBack = () => {

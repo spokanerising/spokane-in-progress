@@ -1792,11 +1792,13 @@ async function start() {
     targetSection();
     document.getElementById("download").addEventListener("click", downloadCsv);
     pinChartKey();
+    document.documentElement.classList.remove("vt-wait");   // the crossfade can go (theme-boot)
     // Light/dark switch: redraw in the new colors.
     document.addEventListener("themechange", () => { readColors(); draw(); historyLine(); targetSection(); });
   } catch (error) {
     document.getElementById("dek").textContent = `Could not load the project data. ${error.message}`;
     console.error(error);
+    document.documentElement.classList.remove("vt-wait");
   }
 }
 
