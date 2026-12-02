@@ -11,7 +11,11 @@
    "filed": "2026-05-01",
    "hood": "Emerson/Garfield",
    "district": 3,
-   "subdivision": "The Meadows"
+   "subdivision": "The Meadows",
+   "zone": "RMF",
+   "zoneBase": "RMF",
+   "zoneGroup": "Residential",
+   "transitMiles": 0.15
   },
   {
    "id": "B2600001BLDR",
@@ -24,7 +28,11 @@
    "filed": "2026-05-01",
    "hood": "Hillyard",
    "district": 1,
-   "rebuild": true
+   "rebuild": true,
+   "zone": "RSF",
+   "zoneBase": "RSF",
+   "zoneGroup": "Residential",
+   "transitMiles": 0.25
   },
   {
    "id": "B2600002BLDR",
@@ -36,7 +44,11 @@
    "url": "https://aca.test/B2600002BLDR",
    "filed": "2026-05-01",
    "hood": "Lincoln Heights",
-   "district": 2
+   "district": 2,
+   "zone": "RSF",
+   "zoneBase": "RSF",
+   "zoneGroup": "Residential",
+   "transitMiles": 0.35
   },
   {
    "id": "B2600003BLDR",
@@ -48,7 +60,11 @@
    "url": "https://aca.test/B2600003BLDR",
    "filed": "2026-05-01",
    "hood": "Emerson/Garfield",
-   "district": 3
+   "district": 3,
+   "zone": "RMF",
+   "zoneBase": "RMF",
+   "zoneGroup": "Residential",
+   "transitMiles": 0.45
   },
   {
    "id": "B2600004BLDR",
@@ -60,7 +76,11 @@
    "url": "https://aca.test/B2600004BLDR",
    "filed": "2026-05-01",
    "hood": "Hillyard",
-   "district": 1
+   "district": 1,
+   "zone": "RSF",
+   "zoneBase": "RSF",
+   "zoneGroup": "Residential",
+   "transitMiles": 0.55
   },
   {
    "id": "B2600005BLDR",
@@ -72,7 +92,11 @@
    "url": "https://aca.test/B2600005BLDR",
    "filed": "2026-05-01",
    "hood": "Lincoln Heights",
-   "district": 2
+   "district": 2,
+   "zone": "RSF",
+   "zoneBase": "RSF",
+   "zoneGroup": "Residential",
+   "transitMiles": 0.65
   },
   {
    "id": "B2600006BLDR",
@@ -84,7 +108,11 @@
    "url": "https://aca.test/B2600006BLDR",
    "filed": "2026-05-01",
    "hood": "Emerson/Garfield",
-   "district": 3
+   "district": 3,
+   "zone": "RMF",
+   "zoneBase": "RMF",
+   "zoneGroup": "Residential",
+   "transitMiles": 0.75
   },
   {
    "id": "B2600007BLDR",
@@ -96,7 +124,11 @@
    "url": "https://aca.test/B2600007BLDR",
    "filed": "2026-05-01",
    "hood": "Hillyard",
-   "district": 1
+   "district": 1,
+   "zone": "RSF",
+   "zoneBase": "RSF",
+   "zoneGroup": "Residential",
+   "transitMiles": 0.85
   },
   {
    "id": "B2600008BLDR",
@@ -108,7 +140,11 @@
    "url": "https://aca.test/B2600008BLDR",
    "filed": "2026-05-01",
    "hood": "Lincoln Heights",
-   "district": 2
+   "district": 2,
+   "zone": "RSF",
+   "zoneBase": "RSF",
+   "zoneGroup": "Residential",
+   "transitMiles": 0.95
   },
   {
    "id": "B2600009BLDR",
@@ -120,7 +156,11 @@
    "url": "https://aca.test/B2600009BLDR",
    "filed": "2026-05-01",
    "hood": "Emerson/Garfield",
-   "district": 3
+   "district": 3,
+   "zone": "RMF",
+   "zoneBase": "RMF",
+   "zoneGroup": "Residential",
+   "transitMiles": 1.05
   },
   {
    "id": "B2600010BLDR",
@@ -132,7 +172,11 @@
    "url": "https://aca.test/B2600010BLDR",
    "filed": "2026-05-01",
    "hood": "Hillyard",
-   "district": 1
+   "district": 1,
+   "zone": "RSF",
+   "zoneBase": "RSF",
+   "zoneGroup": "Residential",
+   "transitMiles": 1.15
   },
   {
    "id": "B2600011BLDR",
@@ -144,7 +188,11 @@
    "url": "https://aca.test/B2600011BLDR",
    "filed": "2026-05-01",
    "hood": "Lincoln Heights",
-   "district": 2
+   "district": 2,
+   "zone": "RSF",
+   "zoneBase": "RSF",
+   "zoneGroup": "Residential",
+   "transitMiles": 1.25
   },
   {
    "id": "B2600012BLDR",
@@ -156,7 +204,11 @@
    "url": "https://aca.test/B2600012BLDR",
    "filed": "2026-05-01",
    "hood": "Emerson/Garfield",
-   "district": 3
+   "district": 3,
+   "zone": "RMF",
+   "zoneBase": "RMF",
+   "zoneGroup": "Residential",
+   "transitMiles": 1.35
   },
   {
    "id": "B2600013BLDR",
@@ -168,7 +220,11 @@
    "url": "https://aca.test/B2600013BLDR",
    "filed": "2026-05-01",
    "hood": "Hillyard",
-   "district": 1
+   "district": 1,
+   "zone": "RSF",
+   "zoneBase": "RSF",
+   "zoneGroup": "Residential",
+   "transitMiles": 1.45
   },
   {
    "id": "B2600014BLDR",
@@ -180,7 +236,11 @@
    "url": "https://aca.test/B2600014BLDR",
    "filed": "2026-05-01",
    "hood": "Lincoln Heights",
-   "district": 2
+   "district": 2,
+   "zone": "RSF",
+   "zoneBase": "RSF",
+   "zoneGroup": "Residential",
+   "transitMiles": 1.55
   }
  ]
 }
