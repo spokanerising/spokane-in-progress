@@ -3350,7 +3350,7 @@ const SHADES = [
 const LINES = [
   // Houses and ADUs built one at a time (issue 123): dots, not outlines, from
   // houses.json. No pages and no search; tap one for its permit.
-  { key: "houses", file: "houses", label: "New houses", group: "New homes", dots: "house" },
+  { key: "houses", file: "houses", label: "Single-family homes", group: "New homes", dots: "house" },
   { key: "adus", file: "adus", label: "ADUs", group: "New homes", dots: "adu" },
   { key: "hoods", file: "neighborhoods", label: "Neighborhood councils", group: "Places" },
   { key: "districts", file: "council-districts", label: "City Council districts", group: "Places" },
@@ -3431,6 +3431,14 @@ function loadHomes() {
   return homesFile;
 }
 const HOME_FILTERS = ["stage", "hood", "district"];
+const listJoin = (xs) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
+// What's hiding the dots, in the words on screen: ["Building type", "your search"].
+function homesHiddenBy() {
+  const out = PICKERS.filter((pk) => (pk.parts || []).some((part) => !HOME_FILTERS.includes(part.f) && filterOn(part.f))).map((pk) => pk.label);
+  if (state.query.trim()) out.push("your search");
+  if (state.who) out.push("the developer or architect picked");
+  return out;
+}
 const homesHiddenByFilters = () =>
   Object.keys(FILTERS).some((k) => !HOME_FILTERS.includes(k) && filterOn(k)) || !!state.query.trim() || !!state.who;
 const asProject = (h) => ({ status: h.stage, neighborhoodCouncil: h.hood || null, councilDistrict: h.district ?? null, lat: h.lat, lng: h.lng });
@@ -3740,7 +3748,7 @@ function drawLayersPanel() {
   const notes = {
     "Who lives here": `Census figures are ${escapeHtml(vintage)} for each tract; hatching marks the least reliable ones.`,
     Places: "Names appear as you zoom in.",
-    "New homes": "Houses and ADUs built one at a time, as faint dots behind the projects. They count in the totals but have no pages; tap one for its permit.",
+    "New homes": "Single-family homes and ADUs built one at a time, as small dots behind the projects. They count in the totals but have no pages; tap one for its permit. They follow the stage, place and Near filters; other filters and search hide them.",
   };
   const sect = (g) => {
     const shades = SHADES.filter((d) => d.group === g);
@@ -3918,7 +3926,7 @@ function shadeLegend() {
 const lineLegend = () => activeLines().flatMap((l) => {
   const st = LINE_STYLE[l.key];
   const color = LAYER_COLOR[st.color];
-  if (l.dots) return [{ label: l.dots === "adu" ? "ADU added to a home" : "New house, built one at a time", color, dot: true }];
+  if (l.dots) return [{ label: l.dots === "adu" ? "ADU added to a home" : "Single-family home, built one at a time", color, dot: true }];
   if (l.key === "hpt") return [{ label: "Rapid transit, open", color, dash: null }, { label: "Rapid transit, planned", color, dash: st.plannedDash }];
   return [{ label: l.label, color, dash: st.dash, fill: l.key === "transit" }];
 });
@@ -3939,8 +3947,14 @@ function layerKeyHtml() {
   }
   if (lines.length) {
     html += `<ul class="mapkey__lines">${lines.map((l) => `<li><span class="mapkey__line${l.dot ? " is-dot" : l.dash ? (l.dash[0] < 1 ? " is-dotted" : " is-dashed") : ""}${l.fill ? " is-tint" : ""}" style="color:${l.color}"></span>${escapeHtml(l.label)}</li>`).join("")}</ul>`;
-    if (lines.some((l) => l.dot) && homesHiddenByFilters()) {
-      html += `<p class="mapkey__note mapkey__note--homes">Houses and ADUs hidden by this filter.</p>`;
+    if (lines.some((l) => l.dot) && state.homes) {
+      const by = homesHiddenBy();
+      const shown = Object.values(HOME_LAYERS).reduce((n, k) => n + homesShown(k).length, 0);
+      if (by.length) {
+        html += `<p class="mapkey__note mapkey__note--homes">Single-family homes and ADUs are hidden by ${escapeHtml(listJoin(by))}. Clear ${by.length > 1 ? "those" : "it"} to see them.</p>`;
+      } else if (!shown) {
+        html += `<p class="mapkey__note mapkey__note--homes">No single-family homes or ADUs at the stages, places and distance picked.</p>`;
+      }
     }
   }
   return html;
@@ -3984,7 +3998,7 @@ function areaLines(features) {
 // A house or ADU's card: what, the stage, where, and its city permit.
 const HOME_STAGE = { Applied: "permit applied for", Approved: "permit approved", "Under Construction": "under construction", Complete: "finished" };
 function homeCard(p) {
-  const what = p.kind === "adu" ? "ADU" : "New house";
+  const what = p.kind === "adu" ? "ADU" : "Single-family home";
   return `<b>${escapeHtml(what)}</b> · ${escapeHtml(HOME_STAGE[p.stage] || String(p.stage).toLowerCase())}`
     + (p.address ? `<br>${escapeHtml(p.address)}` : "")
     + (p.subdivision ? `<br>In the ${escapeHtml(String(p.subdivision).replace(/^the\s+/i, ""))} subdivision` : "")
