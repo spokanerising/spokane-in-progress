@@ -583,12 +583,18 @@
   "stage": "Approved"
  },
  "city-b2616976bldr": {
-  "since": "2026-11-17",
-  "stage": "Approved"
+  "exact": true,
+  "since": "2026-12-02",
+  "stage": "Under Construction"
  },
  "city-b2617887bldr": {
   "since": "2026-11-05",
   "stage": "Applied"
+ },
+ "city-b2619205bldr": {
+  "exact": false,
+  "since": "2026-12-01",
+  "stage": "Under Construction"
  },
  "city-b26m0006pdev": {
   "since": "2026-01-23",

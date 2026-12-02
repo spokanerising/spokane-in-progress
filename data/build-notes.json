@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-02T08:34:02.913427+00:00",
+ "builtAt": "2026-12-02T10:08:45.170926+00:00",
  "projects": {
   "B2607616BLDC": [
    "MHIG Sinto Multi-Family: stage moved from Approved to Under Construction by the city's permit records (water meter permit filed since the building permit). Nothing to do unless that's wrong."
@@ -59,7 +59,6 @@
   "Awards: Chalice Place isn't on the map and has no address to place it.",
   "Edit 2026/11/20261128T194714Z-city-b2600511bldc-949bc2.json for \"city-b2600511bldc\": no project has that id or any of its permit numbers. Not applied.",
   "Lot sizes: the county parcel service didn't answer (Expecting value: line 3 column 1 (char 4)); homes per acre is missing for new projects until the next build.",
-  "Parcel facts: the county's property service didn't answer (Expecting value: line 3 column 1 (char 4)); kept the saved readings.",
-  "No longer on the map: 1728 E Hartson Ave Multifamily (\"mfte-1728-e-hartson-ave\", Pre-Application on the last build). Nothing to do if that's expected."
+  "Parcel facts: the county's property service didn't answer (Expecting value: line 3 column 1 (char 4)); kept the saved readings."
  ]
 }
