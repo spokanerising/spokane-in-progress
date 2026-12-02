@@ -137,9 +137,13 @@ with sync_playwright() as pw:
     check(len(rows) == n_districts, f"district: {len(rows)} rows")
     for r in rows:
         d = int(r["label"].split()[-1])
-        check(int(r["homes"]) == sum(units(p) for p in P if p.get("councilDistrict") == d), f"district {d} homes")
+        # Homes count houses and ADUs built one at a time too (issue 123), as the district's page does.
+        single = int(r.get("houses_and_adus") or 0)
+        want_single = sum(b["houses"] + b["adus"] for b in data.get("totals", {}).get("districts", {}).get(str(d), {}).values())
+        check(single == want_single, f"district {d} houses and ADUs")
+        check(int(r["homes"]) == sum(units(p) for p in P if p.get("councilDistrict") == d) + single, f"district {d} homes")
         check(int(r["projects"]) == sum(1 for p in P if p.get("councilDistrict") == d), f"district {d} projects")
-        check(sum(int(v) for k, v in r.items() if k.startswith("homes_")) == int(r["homes"]), "stage columns add up")
+        check(sum(int(v) for k, v in r.items() if k.startswith("homes_")) + single == int(r["homes"]), "stage columns and houses add up")
     page_vals = pg.eval_on_selector_all("#chart-hood .bars__value > b", "els => els.map(e => +e.textContent.replace(/,/g, ''))")
     check(page_vals == [int(r["homes"]) for r in rows], f"CSV matches the page {page_vals}")
     # Census tracts: income or rent burden, one at a time; the download follows.

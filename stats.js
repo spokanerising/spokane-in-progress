@@ -112,21 +112,24 @@ function stackedBars({ id, slug, title, dek = "", rows, note, short, counts = tr
     CHARTS[id] = { kind: "stacked", slug, title, rows: tagged, note, counts, measure, unit, csv: stackedCsv(tagged),
       dek: [dek, unit === "projects" ? "Bars count projects, not homes." : ""].filter(Boolean).join(" ") };
   }
-  const max = Math.max(1, ...rows.filter((r) => !r.header).map((r) => measure(r.items)));
+  // A row's `single`: houses and ADUs built one at a time (issue 123), drawn
+  // as a hatched gray end on the bar, in the homes view only.
+  const extra = (r) => (homesOnly && r.single ? r.single : 0);
+  const max = Math.max(1, ...rows.filter((r) => !r.header).map((r) => measure(r.items) + extra(r)));
   const body = rows
     .map((r, ri) => {
       if (r.header) {
         return `<div class="bars__group">${esc(r.label)}<span>${plural(sumUnits(r.items), "home", "homes")} · ${plural(r.items.length, "project", "projects")}</span></div>`;
       }
-      const total = measure(r.items);
+      const total = measure(r.items) + extra(r);
       const segs = STAGES.map((s, si) => {
         const n = measure(r.items.filter((p) => p.status === s.name));
         return n
           ? `<span class="bars__seg" data-row="${ri}" data-s="${si}" style="width:${(100 * n) / max}%;background:${s.color}"></span>`
           : "";
-      }).join("");
+      }).join("") + (extra(r) ? `<span class="bars__single" style="width:${(100 * extra(r)) / max}%" title="${esc(plural(extra(r), "house or ADU", "houses and ADUs"))} built one at a time"></span>` : "");
       const split = STAGES.map((st) => [st.name, measure(r.items.filter((p) => p.status === st.name))]).filter(([, n]) => n)
-        .map(([name, n]) => `${fmt(n)} ${name.toLowerCase()}`).join(", ");
+        .map(([name, n]) => `${fmt(n)} ${name.toLowerCase()}`).concat(extra(r) ? [`${fmt(extra(r))} in houses and ADUs`] : []).join(", ");
       const missing = unit === "homes" ? r.items.filter((p) => !(p.units > 0)).length : 0;
       const label = r.href ? `<a href="${esc(r.href)}">${esc(r.label)}</a>` : esc(r.label);
       // The side column gives the other count: projects beside homes, homes beside projects.
@@ -707,7 +710,7 @@ function ctlGroup(label, name, value, options) {
 // Every new home, counted once by the build (issue 123): homes in projects
 // plus houses and ADUs built one at a time. The homes headline reads these,
 // so it matches the map's. The charts below count projects of 2+ homes.
-let TOTALS = null;
+let TOTALS = null, TOTALS_ALL = null;
 const totalIn = (names, field = "homes") => names.reduce((n, name) => n + ((TOTALS && TOTALS[name] || {})[field] || 0), 0);
 
 function draw() {
@@ -796,14 +799,27 @@ function drawStats(pipeline = STAT_NUMS[0], building = STAT_NUMS[1]) {
 // all of them) or City Council districts, one chart with a switch (issue 110).
 function drawHood() {
   const m = byCount(), N = countNoun();
+  // Houses and ADUs built one at a time count in each place's homes (issue
+  // 123), from the build's totals, so a place's homes here match its page.
+  const homesView = COUNT !== "projects";
+  const singleIn = (kind, key) => {
+    const b = homesView && TOTALS_ALL && (TOTALS_ALL[kind] || {})[key];
+    return b ? Object.values(b).reduce((n, x) => n + (x.houses || 0) + (x.adus || 0), 0) : 0;
+  };
+  const rowTotal = (r) => m(r.items) + (r.single || 0);
+  const allSingles = (kind) => (homesView && TOTALS_ALL ? Object.keys(TOTALS_ALL[kind] || {}).reduce((n, k) => n + singleIn(kind, k), 0) : 0);
+  const dek = homesView && TOTALS_ALL ? "Gray ends: houses and ADUs built one at a time." : "";
   const place = `<div class="chartctls">${ctlGroup("Show", "place", VIEW.place, [["hood", "Neighborhoods"], ["district", "Council districts"]])}`;
   if (VIEW.place === "district") {
     const districts = [...new Set(projects.map((p) => p.councilDistrict).filter((d) => d != null))].sort();
-    const rows = districts.map((d) => ({ label: `District ${d}`, map: `district=${d}`, items: projects.filter((p) => p.councilDistrict === d) }));
-    const top = [...rows].sort((a, b) => m(b.items) - m(a.items))[0];
+    const rows = districts.map((d) => ({ label: `District ${d}`, map: `district=${d}`, items: projects.filter((p) => p.councilDistrict === d),
+      single: singleIn("districts", String(d)) }));
+    const top = [...rows].sort((a, b) => rowTotal(b) - rowTotal(a))[0];
+    const all = Math.max(1, m(projects) + allSingles("districts"));
     document.getElementById("chart-hood").innerHTML = stackedBars({
       id: "hood", slug: "by-council-district",
-      title: top ? `${top.label} has the most ${N}, ${pct(m(top.items) / Math.max(1, m(projects)))}% of the map’s total` : `${N} by City Council district`,
+      title: top ? `${top.label} has the most ${N}, ${pct(rowTotal(top) / all)}% of the city’s total` : `${N} by City Council district`,
+      dek,
       rows,
       controls: `${place}</div>`,
       note: "Districts are found from each project’s map point.",
@@ -811,26 +827,31 @@ function drawHood() {
     });
     return;
   }
-  const hoods = [...new Set(projects.map((p) => p.neighborhoodCouncil).filter(Boolean))]
-    .map((h) => ({ label: h, map: `hood=${stageSlug(h)}`, items: projects.filter((p) => p.neighborhoodCouncil === h) }));
-  const byHomes = (a, b) => sumUnits(b.items) - sumUnits(a.items) || b.items.length - a.items.length || a.label.localeCompare(b.label);
+  const names = new Set(projects.map((p) => p.neighborhoodCouncil).filter(Boolean));
+  if (homesView && TOTALS_ALL) Object.keys(TOTALS_ALL.hoods || {}).forEach((h) => { if (singleIn("hoods", h)) names.add(h); });
+  const hoods = [...names]
+    .map((h) => ({ label: h, map: `hood=${stageSlug(h)}`, items: projects.filter((p) => p.neighborhoodCouncil === h), single: singleIn("hoods", h) }));
+  const byHomes = (a, b) => rowTotal(b) - rowTotal(a) || b.items.length - a.items.length || a.label.localeCompare(b.label);
   const byProj = (a, b) => b.items.length - a.items.length || sumUnits(b.items) - sumUnits(a.items) || a.label.localeCompare(b.label);
   const ranked = [...hoods].sort(COUNT === "projects" ? byProj : byHomes);
   let rows = VIEW.hoodAll ? ranked : ranked.slice(0, 12);
   if (VIEW.hood === "az") rows = [...rows].sort((a, b) => a.label.localeCompare(b.label));
   // The headline names the leaders; A to Z and the full list are reference views.
-  const lead = ranked.slice(0, 3), total = Math.max(1, m(projects));
+  const lead = ranked.slice(0, 3), total = Math.max(1, m(projects) + allSingles("hoods"));
   const title = VIEW.hood !== "az" && !VIEW.hoodAll && lead.length === 3
-    ? `${lead[0].label}, ${lead[1].label} and ${lead[2].label} hold ${pct(m(lead.flatMap((r) => r.items)) / total)}% of the ${N}`
+    ? `${lead[0].label}, ${lead[1].label} and ${lead[2].label} hold ${pct(lead.reduce((n, r) => n + rowTotal(r), 0) / total)}% of the ${N}`
     : VIEW.hoodAll
-    ? `All ${hoods.length} neighborhood councils with a project on the map${VIEW.hood === "az" ? ", A to Z" : `, by ${N}`}`
+    ? `All ${hoods.length} neighborhood councils with new ${homesView ? "homes" : "projects"}${VIEW.hood === "az" ? ", A to Z" : `, by ${N}`}`
     : `The 12 neighborhood councils with the most ${N}${VIEW.hood === "az" ? ", A to Z" : ""}`;
   document.getElementById("chart-hood").innerHTML = stackedBars({
     id: "hood", slug: VIEW.hoodAll ? "neighborhoods" : "top-neighborhoods",
     title,
+    dek,
     rows,
     controls: `${place}${ctlGroup("Sort", "hood", VIEW.hood, [["most", "Largest"], ["az", "A–Z"]])}${ctlGroup("How many", "hoodAll", VIEW.hoodAll ? "all" : "12", [["12", "Top 12"], ["all", `All ${hoods.length}`]])}</div>`,
-    note: `${hoods.length} of the city’s 29 neighborhood councils have at least one project on the map.`,
+    note: hoods.length >= 29
+      ? `Every one of the city’s 29 neighborhood councils has new ${homesView ? "homes" : "projects"} on the map.`
+      : `${hoods.length} of the city’s 29 neighborhood councils have new ${homesView ? "homes" : "projects"} on the map.`,
   });
 }
 
@@ -1132,10 +1153,12 @@ function stackedSvg(spec) {
   const barW = SVG_W - 2 * PAD - labelW - countW - valueW;
   const plain = spec.rows.filter((r) => !r.header);
   const m = spec.measure || sumUnits;
-  const max = Math.max(1, ...plain.map((r) => m(r.items)));
+  const one = (r) => (spec.unit === "homes" && r.single ? r.single : 0);
+  const max = Math.max(1, ...plain.map((r) => m(r.items) + one(r)));
   return frame(spec, (parts, y) => {
     const present = STAGES.filter((s) => spec.rows.some((r) => r.items.some((p) => p.status === s.name)));
-    y = legendRow(parts, y, present.map((s) => ({ label: stageName(s.name), color: s.color }))) + 8;
+    y = legendRow(parts, y, present.map((s) => ({ label: stageName(s.name), color: s.color }))
+      .concat(plain.some(one) ? [{ label: "Houses and ADUs", color: OTHER }] : [])) + 8;
     spec.rows.forEach((r) => {
       if (r.header) {
         y += 14;
@@ -1155,11 +1178,17 @@ function stackedSvg(spec) {
         parts.push(`<rect x="${x.toFixed(1)}" y="${rowY + 2}" width="${w.toFixed(1)}" height="22" fill="${s.color}"/>`);
         x += w + 2;
       });
+      if (one(r)) {
+        const w = Math.max(2, (barW * one(r)) / max);
+        parts.push(`<rect x="${x.toFixed(1)}" y="${rowY + 2}" width="${w.toFixed(1)}" height="22" fill="${OTHER}"/>`);
+        x += w + 2;
+      }
       const projectsMode = spec.unit === "projects";
       const missing = projectsMode ? 0 : r.items.filter((p) => !(p.units > 0)).length;
-      parts.push(t(x + 8, rowY + 19, fmt(m(r.items)), { size: 17, weight: 700 }));
+      const shown = m(r.items) + one(r);
+      parts.push(t(x + 8, rowY + 19, fmt(shown), { size: 17, weight: 700 }));
       if (missing) {
-        parts.push(t(x + 14 + textWidth(fmt(m(r.items)), 17, 700), rowY + 19, `+${missing} not reported`, { size: 14, fill: MUTED }));
+        parts.push(t(x + 14 + textWidth(fmt(shown), 17, 700), rowY + 19, `+${missing} not reported`, { size: 14, fill: MUTED }));
       }
       const side = projectsMode ? plural(sumUnits(r.items), "home", "homes") : plural(r.items.length, "project", "projects");
       if (spec.counts !== false) parts.push(t(SVG_W - PAD, rowY + 19, side, { size: 15, fill: MUTED, anchor: "end" }));
@@ -1215,7 +1244,7 @@ function sizeSvg(spec) {
   });
 }
 
-const SVG_FOR = { target: targetSvg, stacked: stackedSvg, quarter: quarterSvg, size: sizeSvg, line: lineSvg,
+const SVG_FOR = { mix: mixSvg, target: targetSvg, stacked: stackedSvg, quarter: quarterSvg, size: sizeSvg, line: lineSvg,
   flow: flowSvg, scatter: scatterSvg, waffle: waffleSvg };
 
 // The site's typefaces, embedded so a drawn image uses them. Read once from
@@ -1335,10 +1364,11 @@ function stackedCsv(rows) {
     columns: [
       { label: "group", value: (r) => (r.header ? r.label : r.group || "") },
       { label: "label", value: (r) => (r.header ? "(all)" : r.label) },
-      { label: "homes", value: (r) => sumUnits(r.items) },
+      { label: "homes", value: (r) => sumUnits(r.items) + (r.single || 0) },
       { label: "projects", value: (r) => r.items.length },
       { label: "projects_without_unit_count", value: (r) => r.items.filter((p) => !(p.units > 0)).length },
       ...stageCols,
+      ...(rows.some((r) => r.single) ? [{ label: "houses_and_adus", value: (r) => r.single || 0 }] : []),
     ],
   };
 }
@@ -1426,6 +1456,83 @@ async function targetSection() {
     <p class="source">Note: ${esc(note)} ${esc(source)} <a href="${esc(target.url)}">About the target</a></p>`;
   sec.hidden = false;
   chartTools("target");
+  drawMix(report, year, span);
+}
+
+// What kind of homes (issue 123): each year's homes permitted, split by the
+// city's own categories, from the same monthly report as the target. Every
+// home counts here, houses included; the report doesn't break out ADUs.
+const MIX = [
+  { key: "Multi-Family Residences", label: "Apartments and other multifamily", css: "var(--chart)", ink: "var(--paper)", svg: () => CHART },
+  { key: "Duplex Units", label: "Duplexes", css: "color-mix(in srgb, var(--chart) 50%, var(--paper))", ink: "var(--ink)", svg: () => mixColor(CHART, PAPER, 0.5) },
+  { key: "Single-Family Residences", label: "Single-family houses", css: "var(--ink-2)", ink: "var(--paper)", svg: () => INK2 },
+  { key: "Changes of Use", label: "Conversions of existing buildings", css: "var(--other)", ink: "var(--ink)", svg: () => OTHER },
+];
+function mixColor(a, b, w) {
+  const hex = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+  if (!/^#[0-9a-f]{6}$/i.test(a) || !/^#[0-9a-f]{6}$/i.test(b)) return a;
+  const [x, y] = [hex(a), hex(b)];
+  return `#${x.map((v, i) => Math.round(v * w + y[i] * (1 - w)).toString(16).padStart(2, "0")).join("")}`;
+}
+
+function drawMix(report, year, span) {
+  const box = document.getElementById("mix");
+  if (!box) return;
+  const years = Object.keys(report.permitted).filter((y) => +y >= 2022).sort();
+  const rows = years.map((y) => {
+    const r = report.permitted[y];
+    const parts = MIX.map((c) => r[c.key] || 0);
+    const total = parts.reduce((a, b) => a + b, 0);
+    return { year: y, parts, total, current: y === year };
+  }).filter((r) => r.total > 0);
+  if (!rows.length) return;
+  const now = rows[rows.length - 1];
+  const share = (i) => Math.round((100 * now.parts[i]) / now.total);
+  const partial = span !== "the full year";
+  const title = `Apartments were ${share(0)}% of the homes Spokane permitted ${partial ? "so far " : ""}in ${now.year}; single-family houses, ${share(2)}%`;
+  const note = `Homes the city permitted each year, by the city’s own categories; ${now.year} is ${span}. ` +
+    "Single-family includes houses rebuilt after fires. The city’s report doesn’t break out ADUs. Every home counts here, not just projects.";
+  CHARTS.mix = { kind: "mix", slug: "homes-by-kind", title, note, rows,
+    source: `Source: City of Spokane Development Services Center, monthly permit reports.`,
+    csv: { rows, columns: [{ label: "year", value: (r) => r.year },
+      ...MIX.map((c, i) => ({ label: c.key.toLowerCase().replace(/[^a-z]+/g, "_").replace(/_$/, ""), value: (r) => r.parts[i] })),
+      { label: "total", value: (r) => r.total }] } };
+  const fig = document.getElementById("chart-mix");
+  fig.innerHTML = `<figcaption class="chart__title">${esc(title)}</figcaption>
+    <ul class="legend legend--small">${MIX.map((c) => `<li><i style="background:${c.css}"></i>${esc(c.label)}</li>`).join("")}</ul>
+    <div class="mix" aria-hidden="true">
+      ${rows.map((r) => `<div class="mix__row${r.current ? " mix__row--current" : ""}">
+          <span class="mix__year">${esc(r.year)}${r.current && partial ? "<small>so far</small>" : ""}</span>
+          <span class="mix__bar">${r.parts.map((n, i) => (n ? `<span class="mix__seg" style="flex-grow:${n};background:${MIX[i].css};color:${MIX[i].ink}" title="${esc(MIX[i].label)}: ${fmt(n)}">${(100 * n) / r.total >= 9 ? `${Math.round((100 * n) / r.total)}%` : ""}</span>` : "")).join("")}</span>
+          <span class="mix__n">${fmt(r.total)}</span>
+        </div>`).join("")}
+    </div>
+    ${srTable(title, ["Year", ...MIX.map((c) => c.label), "Total"], rows.map((r) => [r.year, ...r.parts.map(fmt), fmt(r.total)]))}
+    <p class="source">Note: ${esc(note)}</p>`;
+  box.hidden = false;
+  chartTools("mix");
+}
+
+function mixSvg(spec) {
+  const labelW = 110, valueW = 110, barW = SVG_W - 2 * PAD - labelW - valueW, rowH = 34;
+  return frame(spec, (parts, y) => {
+    y = legendRow(parts, y, MIX.map((c) => ({ label: c.label, color: c.svg(), square: true }))) + 14;
+    spec.rows.forEach((r) => {
+      parts.push(t(PAD, y + 20, r.year, { size: 18, weight: r.current ? 700 : 400 }));
+      let x = PAD + labelW;
+      r.parts.forEach((n, i) => {
+        if (!n) return;
+        const w = (barW * n) / r.total;
+        const fill = MIX[i].svg();
+        parts.push(`<rect x="${x.toFixed(1)}" y="${y + 2}" width="${Math.max(1, w - 2).toFixed(1)}" height="26" fill="${fill}"/>`);
+        if (n / r.total >= 0.09) parts.push(t(x + 8, y + 21, `${Math.round((100 * n) / r.total)}%`, { size: 15, weight: 700, fill: i === 0 || i === 2 ? PAPER : INK }));
+        x += w;
+      });
+      parts.push(t(SVG_W - PAD, y + 21, fmt(r.total), { size: 17, weight: 700, anchor: "end" }));
+      y += rowH + 8;
+    });
+    return y;
+  });
 }
 
 function targetSvg(spec) {
@@ -1456,6 +1563,26 @@ function targetSvg(spec) {
 
 // --------------------------------------------------------------------------
 // CSV download, built in the browser from the same data.
+
+// Houses and ADUs built one at a time (issue 123), from houses.json.
+async function downloadHomesCsv() {
+  try {
+    const data = await fetch("houses.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))));
+    const rows = data.homes || [];
+    const csv = Share.toCsv(rows, [
+      { label: "permit", value: (h) => h.id }, { label: "kind", value: (h) => (h.kind === "adu" ? "ADU" : "House") },
+      { label: "stage", value: (h) => h.stage }, { label: "address", value: (h) => h.address },
+      { label: "neighborhood_council", value: (h) => h.hood }, { label: "council_district", value: (h) => h.district ?? "" },
+      { label: "subdivision", value: (h) => h.subdivision || "" }, { label: "fire_rebuild", value: (h) => (h.rebuild ? "yes" : "") },
+      { label: "filed", value: (h) => h.filed }, { label: "latitude", value: (h) => h.lat }, { label: "longitude", value: (h) => h.lng },
+      { label: "permit_url", value: (h) => h.url }]);
+    const name = Share.filename([], "csv", builtAt || new Date()).replace(/\.csv$/, "-houses-and-adus.csv");
+    Share.downloadText(csv, name, "text/csv");
+    Share.toast(`Downloaded ${rows.length} houses and ADUs`);
+  } catch (error) {
+    Share.toast("Couldn’t load the houses and ADUs. Try again in a minute.");
+  }
+}
 
 function downloadCsv() {
   // Same columns as the map page's download (see share.js).
@@ -1798,12 +1925,14 @@ async function start() {
     readColors();   // the brand's colors for this theme, over the data's (light) ones
     projects = payload.projects || [];
     TOTALS = (payload.totals && payload.totals.city) || null;
+    TOTALS_ALL = payload.totals || null;
     builtAt = payload.builtAt ? new Date(payload.builtAt) : new Date();
     Card.init();
     draw();
     historyLine();
     targetSection();
     document.getElementById("download").addEventListener("click", downloadCsv);
+    document.getElementById("download-homes")?.addEventListener("click", downloadHomesCsv);
     pinChartKey();
     document.documentElement.classList.remove("vt-wait");   // the crossfade can go (theme-boot)
     // Light/dark switch: redraw in the new colors.

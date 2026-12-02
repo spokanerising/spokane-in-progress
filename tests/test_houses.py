@@ -256,6 +256,64 @@ with sync_playwright() as pw:
     check(not errors, f"no page errors: {errors}")
     b.close()
 
+# ---- Phase 3: Stats and the Glossary -----------------------------------------
+import shutil
+os.makedirs(os.path.join(site_dir, "data"), exist_ok=True)
+for f in ("housing-target.json", "housing-totals.json"):
+    shutil.copy(os.path.join(REPO, "data", f), os.path.join(site_dir, "data", f))
+tot = json.load(open(os.path.join(REPO, "data", "housing-totals.json")))
+last = tot["reports"][sorted(tot["reports"])[-1]]["permitted"]
+with sync_playwright() as pw:
+    b = pw.chromium.launch()
+    ctx = b.new_context(viewport={"width": 1280, "height": 900}, accept_downloads=True)
+    pg = ctx.new_page(); errors = []
+    pg.on("pageerror", lambda e: errors.append(str(e)))
+    wire(pg, site_dir)
+    pg.goto(f"{SITE}/stats.html")
+    pg.wait_for_selector("#chart-mix .mix__row")
+    yrs = [y for y in last if int(y) >= 2022]
+    check(pg.locator("#chart-mix .mix__row").count() == len(yrs), "a bar a year since 2022")
+    now = last[max(yrs)]
+    share_mf = round(100 * now["Multi-Family Residences"] / sum(now[k] for k in ("Multi-Family Residences", "Duplex Units", "Single-Family Residences", "Changes of Use")))
+    title = pg.locator("#chart-mix .chart__title").inner_text()
+    check(f"Apartments were {share_mf}%" in title, f"mix headline from the city's counts: {title}")
+    check(pg.locator("#chart-mix .chart__tools").count() == 1, "downloadable like every chart")
+    svg = pg.evaluate("String(chartSvg('mix')).length")
+    check(svg > 500, "the chart draws as an image too")
+
+    # Place chart: districts count every home, houses and ADUs as gray ends.
+    pg.goto(f"{SITE}/stats.html")
+    pg.wait_for_selector("#chart-hood .bars__row")
+    pg.locator('#chart-hood button[data-ctl="place"][data-value="district"]').click()
+    pg.wait_for_selector('#chart-hood .bars__row[data-key^="District"]')
+    D = data["totals"]["districts"]
+    for row in pg.locator("#chart-hood .bars__row").all():
+        key = row.get_attribute("data-key").replace("District ", "")
+        want = sum(v["homes"] for v in D.get(key, {}).values())
+        got = int(row.locator(".bars__value > b").inner_text().replace(",", ""))
+        check(got == want, f"District {key}: {got} homes on Stats, {want} in the totals and on its page")
+    check(pg.locator("#chart-hood .bars__single").count() >= 1 and "Gray ends" in pg.locator("#chart-hood").inner_text(),
+          "houses and ADUs drawn as gray ends, and said so")
+    check("houses_and_adus" in pg.evaluate("Share.toCsv(CHARTS.hood.csv.rows, CHARTS.hood.csv.columns)"), "and in the chart's data")
+    pg.goto(f"{SITE}/stats.html?count=projects")
+    pg.wait_for_selector("#chart-hood .bars__row")
+    check(pg.locator("#chart-hood .bars__single").count() == 0, "not when counting projects")
+
+    # Houses and ADUs download.
+    pg.goto(f"{SITE}/stats.html"); pg.wait_for_selector("#download-homes")
+    with pg.expect_download() as dl:
+        pg.locator("#download-homes").click()
+    text = open(dl.value.path(), encoding="utf-8-sig").read()
+    check(text.startswith("permit,kind,stage,address") and len(text.strip().splitlines()) == len(json.load(open(os.path.join(site_dir, "houses.json")))["homes"]) + 1,
+          "houses and ADUs CSV, a row each")
+    check(not errors, f"no page errors: {errors}")
+    b.close()
+
+gl = json.load(open(os.path.join(REPO, "glossary.json")))
+terms = {t["term"]: t["definition"] for g in gl["groups"] for t in g["terms"]}
+check({"Project", "Houses and ADUs built one at a time", "House + ADU", "Long plat (subdivision)"} <= set(terms), "new Glossary terms")
+check("middle housing" in terms["Short plat"] and "ADU" in terms["Homes"], "Short plat and Homes say how they count")
+
 hood = next(iter(data["totals"]["hoods"]))
 slug = re.sub(r"[^a-z0-9]+", "-", hood.lower()).strip("-")
 page = open(os.path.join(site_dir, "n", slug, "index.html"), encoding="utf-8").read()
