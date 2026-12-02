@@ -105,6 +105,8 @@ await bad({ project: "p", set: { status: "Soon" } }, "bad stage");
 await bad({ project: "p", set: { units: "lots" } }, "bad number");
 await bad({ project: "p", set: {} }, "nothing changed");
 await bad({ project: "p", set: { name: "x".repeat(6000) } }, "too long");
+await bad({ project: "p", set: { addPermits: ["B1 BLDC; DROP"] } }, "addPermits: not a permit number");
+await bad({ project: "p", set: { addPermits: [] } }, "addPermits: none");
 // In the news (#88): up to 3 links, web addresses only, dates as dates.
 await bad({ project: "p", set: { news: [{ url: "javascript:alert(1)" }] } }, "news: bad link");
 await bad({ project: "p", set: { news: [1, 2, 3, 4].map((i) => ({ url: `https://n.example/${i}` })) } }, "news: four links");

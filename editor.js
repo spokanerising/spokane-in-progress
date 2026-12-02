@@ -140,6 +140,7 @@
 
   const LABELS = Object.fromEntries(FIELDS.map(([k, l]) => [k, l]));
   LABELS.hidden = "Hidden from map";
+  LABELS.addPermits = "Permits added";
   const day = (iso) => (iso ? new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "");
   const shown = (v) => (v === null || v === undefined || v === "" || (Array.isArray(v) && !v.length) ? "blank"
     : Array.isArray(v) ? v.join(", ") : v === true ? "yes" : v === false ? "no" : String(v));
@@ -152,7 +153,7 @@
     const e = list[i], set = {}, unset = [], was = {};
     const latest = (key) => !list.slice(i + 1).some((later) => touches(later, key));
     for (const key of Object.keys(e.set || {})) {
-      if (!latest(key)) continue;
+      if (!latest(key) || key === "addPermits") continue;   // added permits add up; no one-step undo
       was[key] = e.set[key];
       const prev = list.slice(0, i).reverse().find((x) => touches(x, key));
       if (prev && key in (prev.set || {})) set[key] = prev.set[key];

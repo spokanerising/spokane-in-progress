@@ -28,6 +28,9 @@ Rules:
 - "hidden": true takes the project off the site; "hidden": false (or unset)
   puts it back.
 - A blank value ("" or null) means "show nothing", even if the city has one.
+- "addPermits" adds permit numbers to a project (from /admin/'s permit list,
+  issue 124). Unlike other fields it adds up: every edit's permits count.
+  The project then claims them, so they leave the list.
 - If the id no longer exists (a project's id comes from its earliest permit,
   and grouping can change), the edit finds the project by permit number. If
   nothing matches, it's listed in the build's warnings rather than dropped
@@ -54,6 +57,7 @@ KINDS = {
     "lat": "float", "lng": "float",
     "imagePermission": "permission",
     "hidden": "bool",
+    "addPermits": "permits",
 }
 
 # Fields that also appear in the detail list on the project page, in its order.
@@ -133,6 +137,12 @@ def read_value(key, value, normalise_stage):
         return [str(v).strip() for v in items if str(v).strip()]
     if kind == "news":
         return read_news(value)
+    if kind == "permits":
+        items = value if isinstance(value, list) else str(value).split(";")
+        out = [str(v).strip().upper() for v in items if str(v).strip()]
+        if not out or any(not re.fullmatch(r"[A-Z0-9-]{1,40}", v) for v in out):
+            raise Bad("should be permit numbers")
+        return out
     if kind == "permission":
         if value not in PERMISSIONS:
             raise Bad(f'should be one of: {", ".join(sorted(PERMISSION_OK | {"not-sure"}))}')
@@ -310,6 +320,13 @@ def apply_to(project, values, dates, stage_rank, was=None):
             project["docUrl"] = value or ""
         elif key == "sourceUrls":
             project["sourceUrls"] = value
+        elif key == "addPermits":
+            have = {n.upper() for n in project.get("permitNumbers") or []}
+            new = [n for n in value or [] if n not in have]
+            project["permitNumbers"] = (project.get("permitNumbers") or []) + new
+            if isinstance(project.get("permits"), list):
+                project["permits"] = project["permits"] + [
+                    {"id": n, "type": "", "status": "", "opened": "", "url": ""} for n in new]
         else:
             project[key] = value if value is not None else ""
         edited.append(key)
@@ -374,6 +391,8 @@ def apply(projects, normalise_stage, stage_rank, edits_dir=EDITS_DIR, hidden_out
             try:
                 earlier = v[key] if key in v else _UNSET
                 v[key] = read_value(key, raw, normalise_stage)
+                if key == "addPermits" and earlier is not _UNSET:
+                    v[key] = list(dict.fromkeys(earlier + v[key]))   # these add up
                 if key in URL_KEYS:
                     for url in (v[key] if isinstance(v[key], list) else [v[key]]):
                         check_url(url)

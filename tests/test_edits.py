@@ -197,4 +197,13 @@ check("news" not in out["city-b1bldc"] and any("isn't a web address" in x for x 
 out, w = run([{"project": "city-b1bldc", "at": "2026-11-28T10:00:00Z", "set": {"news": []}}])
 check(out["city-b1bldc"]["news"] == [], "emptied")
 
+# More permits for a project, from /admin/'s permit list (issue 124): they add up.
+out, w = run([{"project": "city-b1bldc", "at": "2026-12-02T10:00:00Z", "set": {"addPermits": ["b9bldr", "B1BLDC"]}},
+              {"project": "city-b1bldc", "at": "2026-12-02T11:00:00Z", "set": {"addPermits": ["B8BLDR"]}}])
+p = out["city-b1bldc"]
+check(p["permitNumbers"] == ["B1BLDC", "B1PDEV", "B9BLDR", "B8BLDR"] and not w, f"permits added up {p['permitNumbers']} {w}")
+check(p["edited"] == ["addPermits"], "listed as edited")
+out, w = run([{"project": "city-b1bldc", "at": "2026-12-02T10:00:00Z", "set": {"addPermits": ["no good!"]}}])
+check(out["city-b1bldc"]["permitNumbers"] == ["B1BLDC", "B1PDEV"] and any("permit numbers" in x for x in w), "bad permit refused")
+
 print(f"{checks} checks passed")

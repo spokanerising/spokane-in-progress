@@ -214,6 +214,18 @@
     try { rep = await (await fetch("/data/candidate-report.json", { cache: "no-store" })).json(); } catch {}
     const left = Object.entries(rep.dropped || {}).map(([why, n]) => `${n} ${why}`);
     if (left.length) document.getElementById("cands-left").textContent = `Left out of the list on purpose: ${left.join("; ")}.`;
+    // Phase 4 (issue 124): Approve adds the project in one go; "Add to X" gives a
+    // project on the map these permits. "Edit first" is the Add form, filled in.
+    const off = email ? "" : " disabled";
+    const buttons = (c) => {
+      if (c.kind === "fix") return `<a class="btn btn--ink" href="${esc(c.url)}" target="_blank" rel="noopener">Edit the file</a>`;
+      const form = (label, ink) => `<button type="button" class="btn${ink ? " btn--ink" : ""}" data-add="${esc(c.key)}"${off}>${label}</button>`;
+      if (c.kind || (c.confidence || "hand") === "hand") return form("Add to the map", true);
+      if (c.partOf && c.partOf.file === undefined) {
+        return `<button type="button" class="btn btn--ink" data-merge="${esc(c.key)}"${off}>Add to ${esc(c.partOf.name)}</button>${form("Add as new", false)}`;
+      }
+      return `<button type="button" class="btn btn--ink" data-approve="${esc(c.key)}"${off}>Approve</button>${form("Edit first", false)}`;
+    };
     const row = (c) => `<li><span><b>${esc(c.name || c.address || c.key)}</b>
         <small>${esc([c.name && c.address && c.name !== c.address ? c.address : "", c.units ? `${c.units} ${c.units === 1 ? "new home" : "homes"}` : "", c.projectType, c.status].filter(Boolean).join(" · "))}</small>
         <small>${esc((c.permits || []).join(", "))}${c.members ? ` (${c.members.length} permits grouped${c.plat ? `, ${esc(c.plat)}` : ""})` : ""}</small>
@@ -221,8 +233,7 @@
         ${(c.found || []).length ? `<small class="admin__found">Found: ${c.found.map((f) => f.url ? link(f.url, esc(f.label)) : esc(f.label)).join(" · ")}</small>` : ""}
         ${(c.unsure || []).length ? `<small class="admin__why">Not automatic: ${esc(c.unsure.join("; "))}.</small>` : ""}
         ${partOf(c)}</span>
-      <span class="admin__btns">${c.kind === "fix" ? `<a class="btn btn--ink" href="${esc(c.url)}" target="_blank" rel="noopener">Edit the file</a>`
-        : `<button type="button" class="btn btn--ink" data-add="${esc(c.key)}"${email ? "" : " disabled"}>Add to the map</button>`}
+      <span class="admin__btns">${buttons(c)}
         <button type="button" class="btn" data-skip="${esc(c.key)}" data-name="${esc(c.name || c.key)}"${email ? "" : " disabled"}>Skip</button></span></li>`;
     // Sections by confidence (issue 124, phase 3). Older lists have no levels: all "Needs a hand".
     const level = (c) => c.confidence || "hand";
@@ -266,6 +277,42 @@
       b.disabled = false; b.classList.remove("is-armed"); b.textContent = "Skip";
       Share.toast(`Couldn't save: ${e.message}`, 8000);
     }
+  }));
+
+  // Approve and Add to X (issue 124, phase 4): press once to arm, again to save.
+  const byKey = {};
+  try { (await (await fetch("/data/candidates.json", { cache: "no-store" })).json()).forEach((c) => { byKey[c.key] = c; }); } catch {}
+  const post = async (url, body) => {
+    const res = await fetch(url, { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    const got = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(got.error || `HTTP ${res.status}`);
+    return got;
+  };
+  const twoStep = (attr, label, save) => candsEl.querySelectorAll(`[${attr}]`).forEach((b) => b.addEventListener("click", async () => {
+    if (!b.classList.contains("is-armed")) { b.classList.add("is-armed"); b.textContent = "Press again to save"; return; }
+    const c = byKey[b.getAttribute(attr)];
+    if (!c) return;
+    b.disabled = true; b.textContent = "Saving…";
+    try {
+      await save(c);
+      b.textContent = "Saved. On the map after the next build";
+      b.closest("li").style.opacity = 0.5;
+      b.closest("li").querySelectorAll("button").forEach((x) => { x.disabled = true; });
+    } catch (e) {
+      b.disabled = false; b.classList.remove("is-armed"); b.textContent = label(c);
+      Share.toast(`Couldn't save: ${e.message}`, 8000);
+    }
+  }));
+  const iso = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(d || "") ? d : "");
+  twoStep("data-approve", () => "Approve", (c) => post("/api/project", {
+    name: c.name || c.address, address: c.address, description: c.description, parcelId: c.parcelId,
+    permits: (c.permits || []).join("; "), status: c.status || "Applied", statusUpdated: iso(c.date),
+    units: c.units ?? "", stories: c.stories ?? "", estCost: c.estCost ?? "", projectType: c.projectType || "",
+    permitUrl: c.url || "", lat: c.lat ?? "", lng: c.lng ?? "", sourceUrls: c.reportUrl ? [c.reportUrl] : [],
+  }));
+  twoStep("data-merge", (c) => `Add to ${c.partOf.name}`, (c) => post("/api/edit", {
+    project: c.partOf.id, name: c.partOf.name, set: { addPermits: c.permits },
+    note: `Added from the permit list (${c.source})`,
   }));
 
   // The build's notes: everything not tied to one project, then a count per project.
