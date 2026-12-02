@@ -3430,7 +3430,7 @@ html:has(.chartkey) { scroll-padding-top: 84px; }
 .waffle__scale i { width: 12px; height: 12px; border-radius: 1px; background: var(--ink-2); }
 
 /* ==========================================================================
-   Phones, native feel round 2 (issue #116)
+   Phones, native feel round 2 (issue 116)
    ========================================================================== */
 @media (max-width: 860px), (max-width: 960px) and (max-height: 520px) {
   /* No white flash between pages, whatever the theme. */
@@ -3459,6 +3459,7 @@ html:has(.chartkey) { scroll-padding-top: 84px; }
   body:not(.page) .maptools { top: calc(var(--top-h, 0px) + 10px); }
   .maplibregl-ctrl-bottom-left, .maplibregl-ctrl-bottom-right { bottom: calc(var(--cover, 0px) + var(--bot-h, 0px)); }
   .mapkey { bottom: calc(var(--cover, 0px) + var(--bot-h, 0px) + 10px); }
+  .a2hs { bottom: calc(var(--cover, 0px) + var(--bot-h, 0px) + 10px); }
   .masthead, .tabbar, body[data-view]:not([data-sheet="full"]) .panel { --muted: var(--ink-2); }
   @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     body:not(.page) .masthead, .tabbar, body[data-view]:not([data-sheet="full"]) .panel {
@@ -3467,6 +3468,9 @@ html:has(.chartkey) { scroll-padding-top: 84px; }
       backdrop-filter: blur(20px) saturate(1.6);
     }
     body[data-view]:not([data-sheet="full"]) .panel .sheet__handle { background: transparent; }
+    /* A blur makes the sheet the frame for anything fixed inside it, so it
+       goes while the full-screen filters (inside the sheet) are open. */
+    body[data-view][data-filters="open"] .panel { -webkit-backdrop-filter: none; backdrop-filter: none; }
   }
   /* Solid wherever that's safer: Reduce Transparency, Increase Contrast. */
   @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {

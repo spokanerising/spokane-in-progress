@@ -2657,7 +2657,7 @@ const Sheets = (() => {
     if (typeof map !== "undefined" && map && !full) map.setPadding(out.mapPad(px));
   }
 
-  // The map runs under the frosted top bar and tab bar (#116). Their heights,
+  // The map runs under the frosted top bar and tab bar (issue 116). Their heights,
   // as --top-h and --bot-h, extend the map under them; MapLibre is told too.
   let barsWas = "";
   function bars() {
@@ -2908,7 +2908,7 @@ const Sheets = (() => {
     // jumps up (no slide) as the finger lifts, and only then is the field
     // focused: if the field is still low when the keyboard opens, Safari
     // scrolls the whole page up to show it, and once the sheet has risen the
-    // top of the app is left off the screen (#117).
+    // top of the app is left off the screen (issue 117).
     const raise = () => {
       if (!out.phone() || out.at === "full") return;
       el.panel.classList.add("is-dragging");   // no transition
