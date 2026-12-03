@@ -7,9 +7,11 @@
   "stia": 0.4867,
   "wui": 0.5477
  },
- "_updated": "2026-11-29T07:07:36+00:00",
+ "_updated": "2026-12-03T15:52:19+00:00",
  "centers": {
   "bytes": 17880,
+  "error": "RuntimeError: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
+  "errorOn": "2026-12-03",
   "features": 23,
   "fetched": "2026-11-29",
   "file": "centers.geojson",
@@ -19,6 +21,8 @@
  },
  "city-limits": {
   "bytes": 11869,
+  "error": "RuntimeError: HTTP Error 403: Forbidden",
+  "errorOn": "2026-12-03",
   "features": 1,
   "fetched": "2026-11-29",
   "file": "city-limits.geojson",
@@ -28,6 +32,8 @@
  },
  "historic-districts": {
   "bytes": 6210,
+  "error": "RuntimeError: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
+  "errorOn": "2026-12-03",
   "features": 7,
   "fetched": "2026-11-29",
   "file": "historic-districts.geojson",
@@ -38,15 +44,34 @@
  "holc": {
   "bytes": 34034,
   "features": 53,
-  "fetched": "2026-11-29",
+  "fetched": "2026-12-03",
   "file": "holc.geojson",
   "source": "Mapping Inequality, Digital Scholarship Lab, University of Richmond (CC BY-NC)",
   "sourceUrl": "https://dsl.richmond.edu/panorama/redlining/static/citiesData/WASpokane1938/geojson.json",
   "title": "1938 HOLC grades",
   "vintage": "1938"
  },
+ "hpt": {
+  "bytes": 96078,
+  "features": 5,
+  "fetched": "2026-12-03",
+  "file": "hpt.geojson",
+  "lines": [
+   "City Line",
+   "Monroe-Regal Line",
+   "Sprague Line",
+   "Division Street BRT",
+   "Wellesley Line"
+  ],
+  "missing": [],
+  "source": "Spokane Transit Authority schedule (GTFS) for today's routes; STA plans for Division Street BRT and the Wellesley Line",
+  "sourceUrl": "https://www.spokanetransit.com/divisionbrt",
+  "title": "High-performance transit lines"
+ },
  "mfte": {
   "bytes": 21436,
+  "error": "RuntimeError: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
+  "errorOn": "2026-12-03",
   "features": 2,
   "fetched": "2026-11-29",
   "file": "mfte.geojson",
@@ -58,7 +83,7 @@
   "bytes": 5998,
   "effective": "2027-01-01",
   "features": 9,
-  "fetched": "2026-11-29",
+  "fetched": "2026-12-03",
   "file": "oz2.geojson",
   "source": "U.S. Treasury / CDFI Fund, Opportunity Zone 2.0 designations (Nov. 2026)",
   "sourceUrl": "https://www.cdfifund.gov/system/files/2026-11/final_oz2_designations.xlsx",
@@ -68,7 +93,7 @@
  "qct": {
   "bytes": 9878,
   "features": 20,
-  "fetched": "2026-11-29",
+  "fetched": "2026-12-03",
   "file": "qct.geojson",
   "source": "U.S. Department of Housing and Urban Development, 2026 Qualified Census Tracts",
   "sourceUrl": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/QUALIFIED_CENSUS_TRACTS_2026/FeatureServer/0",
@@ -87,6 +112,8 @@
    "rentBurden": 0.5291,
    "renterShare": 0.4117
   },
+  "error": "RuntimeError: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
+  "errorOn": "2026-12-03",
   "features": 74,
   "fetched": "2026-11-29",
   "file": "tracts.geojson",
@@ -206,11 +233,9 @@
   "vintage": "ACS 2020\u20132024"
  },
  "transit": {
-  "bytes": 37051,
-  "error": "RuntimeError: schedule download failed (not a zip (text/html, 13008 bytes, from https://www.spokanetransit.com/gtfs): <!DOCTYPE html> <html lang=\"en\"> <head>   <meta charset=\"utf8\">   <meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\">   <script>       (functi); kept the last good file",
-  "errorOn": "2026-11-29",
+  "bytes": 173840,
   "features": 9,
-  "fetched": "2026-11-28",
+  "fetched": "2026-12-03",
   "file": "transit.geojson",
   "routes": [
    "1",
@@ -226,12 +251,14 @@
   "sourceUrl": "https://www.spokanetransit.com/gtfs",
   "stops": 418,
   "title": "Frequent transit",
-  "vintage": "2026-12-02"
+  "vintage": "2026-12-09"
  },
  "wildfire-hazard": {
   "approvedByState": 0,
   "bytes": 46702,
   "draft": true,
+  "error": "RuntimeError: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
+  "errorOn": "2026-12-03",
   "features": 3,
   "fetched": "2026-11-29",
   "file": "wildfire-hazard.geojson",
@@ -251,6 +278,8 @@
  },
  "wui": {
   "bytes": 138930,
+  "error": "RuntimeError: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
+  "errorOn": "2026-12-03",
   "features": 2,
   "fetched": "2026-11-29",
   "file": "wui.geojson",
@@ -261,6 +290,8 @@
  },
  "zoning": {
   "bytes": 103531,
+  "error": "RuntimeError: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
+  "errorOn": "2026-12-03",
   "features": 5,
   "fetched": "2026-11-29",
   "file": "zoning.geojson",
