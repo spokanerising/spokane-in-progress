@@ -1,4 +1,4 @@
-"""incentives.py and agendas.py (issues #72, #139): incentive contracts (MFTE,
+"""incentives.py and agendas.py (issues 72 and 139): incentive contracts (MFTE,
 Parking 2 People, Commercial Conversion) and affordable-housing awards matched to projects by address, nearness or name, units filled
 only when blank, new Pre-Application projects only when nothing covers them,
 and the agenda reader on real council wording. No network."""

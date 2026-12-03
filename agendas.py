@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Incentive contracts from city agendas and Official Gazettes (issues #72, #139):
+Incentive contracts from city agendas and Official Gazettes (issues 72 and 139):
 MFTE, Parking 2 People and Commercial Conversion.
 
 The city's document site blocks scripts, so agenda PDFs are uploaded by hand to

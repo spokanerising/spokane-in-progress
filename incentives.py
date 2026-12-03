@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Housing incentives and affordable-housing awards (issues #72 and #139).
+Housing incentives and affordable-housing awards (issues 72 and 139).
 
 Two hand-kept lists, plus whatever agendas.py reads from uploaded agenda PDFs:
 
