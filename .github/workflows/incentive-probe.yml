@@ -10,6 +10,7 @@ on:
   pull_request:
     paths:
       - tools/incentive_probe.py
+      - tools/aca_incentives_probe.py
       - .github/workflows/incentive-probe.yml
 
 permissions:
@@ -24,8 +25,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: python3 tools/incentive_probe.py
+      - run: python3 tools/aca_incentives_probe.py
       - uses: actions/upload-artifact@v7
         with:
           name: incentive-probe
-          path: incentive-probe.json
+          path: aca-incentives.json
