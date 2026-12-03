@@ -1,0 +1,31 @@
+name: Incentive probe
+
+# Issue 139, phase 0: lists every permit type in the city's permit map
+# services and the Accela portal's record types, and pulls any MFTE,
+# Parking 2 People or Commercial Conversion applications. Changes nothing.
+# Results are on the run's Summary page and in the incentive-probe file.
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - tools/incentive_probe.py
+      - .github/workflows/incentive-probe.yml
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python3 tools/incentive_probe.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: incentive-probe
+          path: incentive-probe.json
