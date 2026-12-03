@@ -79,11 +79,18 @@ def main():
                                              "returnGeometry": "false", "f": "json"})
                     for r in q.get("features", []):
                         report["records"].append({"layer": url, "type": t, **r["attributes"]})
+    try:
+        home = get("https://aca.spokanepermits.org/CitizenAccess/Default.aspx", raw=True)
+        found = sorted(set(re.findall(r"module=([A-Za-z0-9_]+)", home, re.I)))
+        report["aca_modules"] = found
+        MODULES[:] = sorted(set(MODULES) | set(found))
+    except Exception as e:  # noqa: BLE001
+        report["aca_modules"] = [f"error: {e}"]
     for m in MODULES:
         try:
             html = get(ACA.format(m, m), raw=True)
             opts = re.findall(r"<option[^>]*>([^<]{3,120})</option>", html)
-            report["aca"][m] = {"options": len(opts), "incentive": [o for o in opts if LOOKS.search(o)]}
+            report["aca"][m] = {"options": len(opts), "incentive": [o for o in opts if LOOKS.search(o)], "all": opts}
         except Exception as e:  # noqa: BLE001
             report["aca"][m] = {"error": str(e)}
     with open("incentive-probe.json", "w") as f:
@@ -100,6 +107,10 @@ def main():
     lines += ["", "## Accela portal record types", ""]
     for m, v in report["aca"].items():
         lines.append(f"- {m}: {v.get('error') or str(v['options']) + ' options; incentive-looking: ' + (', '.join(v['incentive']) or 'none')}")
+    lines += ["", "Modules on the portal home page: " + ", ".join(report.get("aca_modules", []))]
+    for m, v in report["aca"].items():
+        if v.get("all"):
+            lines.append(f"- **ACA {m} (all)**: " + "; ".join(v["all"]))
     lines += ["", "## Every permit type by layer", ""]
     for l in report["layers"]:
         if l.get("types"):
