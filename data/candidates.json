@@ -20,38 +20,6 @@
   "unsure": []
  },
  {
-  "key": "B24M0128PDEV",
-  "source": "monthly permit report (PDEV-MFTEs, as of 2026-08-01)",
-  "permits": [
-   "B24M0128PDEV"
-  ],
-  "name": "25th Avenue Apartments",
-  "address": "1749 W 25th Ave",
-  "units": 8,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Pre-Application",
-  "description": "",
-  "parcelId": "25254.0056",
-  "reportUrl": "",
-  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00128&agencyCode=SPOKANE&IsToShowInspection=",
-  "neighborhood": "Latah/Hangman Neighborhood",
-  "projectType": "",
-  "onCityMap": true,
-  "lat": 47.631765,
-  "lng": -117.439468,
-  "found": [
-   {
-    "label": "On the city's permit map"
-   },
-   {
-    "label": "Parcel 25254.0056"
-   }
-  ],
-  "confidence": "sure",
-  "unsure": []
- },
- {
   "key": "B2406567BLDC",
   "source": "monthly permit report (Raw Data, as of 2026-08-01)",
   "permits": [
