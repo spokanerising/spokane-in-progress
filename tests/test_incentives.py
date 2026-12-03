@@ -1,5 +1,5 @@
-"""incentives.py and agendas.py (issue #72): MFTE contracts and affordable-
-housing awards matched to projects by address, nearness or name, units filled
+"""incentives.py and agendas.py (issues 72 and 139): incentive contracts (MFTE,
+Parking 2 People, Commercial Conversion) and affordable-housing awards matched to projects by address, nearness or name, units filled
 only when blank, new Pre-Application projects only when nothing covers them,
 and the agenda reader on real council wording. No network."""
 import os, sys
@@ -16,10 +16,10 @@ def check(cond, msg):
     ok += 1
 
 def mfte(**k):
-    row = {"date": "2026-02-09", "address": "", "units": 0, "exemption": "8", "applicant": "", "project": "",
-           "source_url": "https://example.org/agenda.pdf"}
+    row = {"date": "2026-02-09", "program": "mfte", "term": 8, "status": "approved", "address": "", "units": 0,
+           "affordable_units": None, "applicant": "", "project": "", "source_url": "https://example.org/agenda.pdf"}
     row.update(k)
-    row["units"] = int(row["units"])
+    row["units"] = int(row["units"]) if row["units"] is not None else None
     row["_keys"] = inc.address_keys(row["address"])
     return row
 
@@ -61,7 +61,11 @@ rows = [mfte(address="1777 E Upriver Dr; 1841 E Upriver Dr", units=113),
         mfte(address="999 E Nowhere", units=20),
         mfte(address="3164 E 10th Ave", units=8, date="2025-06-02"),   # a building permit is there
         mfte(address="100 W Old St", units=30, date="2019-01-01"),
-        mfte(address="1728 E Hartson Ave", units=8, date="2025-10-22")]
+        mfte(address="1728 E Hartson Ave", units=8, date="2025-10-22"),
+        mfte(address="1777 E Upriver Dr", units=113, program="p2p", term=None, date="2026-03-16"),   # stacks on Riverview
+        mfte(address="655 N Riverpoint Blvd", units=None, program="conversion", term=None, date="", status="approved"),
+        mfte(address="400 W Older Ln", units=40, program="p2p", term=None, date="2024-01-08"),     # too old to publish
+        mfte(address="500 W Done St", units=40, program="conversion", term=None, date="2026-05-01", status="final")]
 awards = [award(project="Threshold Project", address="1727 E Hartson Ave", amount=1599098),
           award(project="The Threshold", program="HOME", amount=250000, affordable_units=20, ami="≤60% AMI"),
           award(project="Chalice Place", affordable_units=85)]
@@ -71,7 +75,6 @@ by = {p["id"]: p for p in projects + out}
 
 up = by["upriver"]
 check(up["units"] == 113 and up["mfteContract"]["units"] == 113 and up["unitsSource"] == "city MFTE contract", up)
-check([f["label"] for f in up["fields"]] == ["Stage", "Housing units", "MFTE contract", "Source"], up["fields"])
 check(up["fields"][2]["value"] == "Conditional contract for 113 homes, 8-year exemption; approved Feb. 9, 2026",
       up["fields"][2])
 check(by["riverpoint"]["units"] == 64 and by["riverpoint"]["mfteContract"], "matched by nearness; hand units kept")
@@ -99,6 +102,28 @@ check(not inc.same_block({"3164 E 10TH"}, {"3196 E 10TH"}), "down the block")
 check(inc.same_block({"3164 E 10TH"}, set()), "no address: nearness decides")
 check("mfteContract" not in by["threshold"], "Threshold (1727) isn't the 1728 contract")
 
+# The incentives list: one entry per program, MFTE first; stacked programs both show.
+check([(e["program"], e["term"], e["status"]) for e in up["incentives"]] == [("mfte", 8, "approved"), ("p2p", None, "approved")],
+      up["incentives"])
+labels = [f["label"] for f in up["fields"]]
+check(labels == ["Stage", "Housing units", "MFTE contract", "Parking 2 People contract", "Source"], labels)
+check(up["fields"][3]["value"] == "Conditional contract for 113 homes; approved March 16, 2026", up["fields"][3])
+rp = by["riverpoint"]
+check([e["program"] for e in rp["incentives"]] == ["mfte", "conversion"] and rp["units"] == 64, rp["incentives"])
+check({f["label"]: f["value"] for f in rp["fields"]}["Commercial Conversion contract"] == "Conditional contract",
+      "an undated contract from the news: no date, no homes")
+check(not any(p["address"] in ("400 W Older Ln", "500 W Done St") for p in out), "old or finished: not published")
+check(inc.incentive_line({"program": "mfte", "term": 12, "status": "final", "units": 44}) ==
+      "Final certificate issued, 12-year exemption", "final MFTE")
+
+# A contract approved more than 5 years ago on a project that never got a permit has lapsed.
+stale = [{"id": "s", "name": "Stale", "address": "1 E Gone Ave", "status": "Pre-Application", "fields": []},
+         {"id": "b", "name": "Built", "address": "2 E Done Ave", "status": "Complete", "fields": []}]
+inc.apply(stale, {}, {}, None, since_for, {}, date(2026, 11, 28),
+          incentive_rows=[mfte(address="1 E Gone Ave", units=10, date="2020-06-01"),
+                          mfte(address="2 E Done Ave", units=10, date="2020-06-01")], award_rows=[])
+check("incentives" not in stale[0] and stale[1]["incentives"][0]["program"] == "mfte", "lapsed vs built")
+
 # Next build: the cache answers, the locator isn't asked again.
 asked.clear()
 inc.apply([dict(p, fields=[]) for p in projects], records, cache, geocode, since_for, {}, date(2026, 11, 28),
@@ -117,11 +142,27 @@ property located at 2002 N. Monroe Street, to create 43dwelling units.
 Conditional Multifamily Tax Exemption contract with Riverview Care Center and Riverview Lutheran
 Retirement Community, for the property located at 1777 and 1841 E Upriver Dr, to create 113 dwelling units."""
 found = agendas.read("official-gazette-2026-09-30.pdf", text)
-check([(r["address"], r["units"], r["exemption"]) for r in found] == [
+check([(r["address"], r["units"], r["term"]) for r in found] == [
     ("1207 W Cora; 2011 W Cora; 1215 W Cora", "12", "8"),
     ("1777 E Upriver Dr; 1841 E Upriver Dr", "113", "8"),
     ("2002 N Monroe Street", "43", "")], found)
-check(all(r["date"] == "2026-09-30" for r in found), "date from the file name")
+check(all(r["date"] == "2026-09-30" and r["program"] == "mfte" for r in found), "date from the file name")
+
+# Parking 2 People and Commercial Conversion wording (Gazettes, March and June 2026; Range, Sept. 2026).
+text = """Parking 2 People Sales and use Tax Deferral and Conditional Agreement with the Northeast Public Development
+Authority for the future mixed-use building at 3011 E. Wellesley Avenue, to create 35 dwelling units.
+Conditional Pavement to People Contract with Millennium Monroe, LLC, for the property located at 2002 N.
+Monroe Street, to create 43 workforce housing units using the sales and use tax deferral.
+Approval of a conditional commercial building conversion contract with Nodo Spokane LLC to create 25 residential
+units on the property at 126 W Sinto Ave in the Emerson/Garfield neighborhood.
+Multiple Family Housing Property Tax Exemption Conditional Agreement with Millennium Monroe 2 for the
+property located at 2002 N. Monroe Street, to create 43dwelling units."""
+found = agendas.read("official-gazette-2026-06-24.pdf", text)
+check([(r["program"], r["address"], r["units"], r["applicant"]) for r in found] == [
+    ("p2p", "3011 E Wellesley Avenue", "35", "the Northeast Public Development Authority"),
+    ("p2p", "2002 N Monroe Street", "43", "Millennium Monroe, LLC"),
+    ("conversion", "126 W Sinto Ave", "25", "Nodo Spokane LLC"),
+    ("mfte", "2002 N Monroe Street", "43", "Millennium Monroe 2")], found)
 
 # The county parcel fallback: one parcel with that address, or nothing.
 one = {"features": [{"attributes": {"PID_NUM": "35073.1212", "site_address": "2002 N MONROE ST"},
@@ -133,7 +174,9 @@ check(inc.county_address("2002 N Monroe St", get=lambda url, params: two) is Non
 check(inc.county_address("Canyon Bluff", get=lambda url, params: one) is None, "no house number: no")
 
 # The hand-kept lists in data/ read cleanly.
-check(len(inc.load_mfte()) >= 10 and all(r["units"] >= 2 for r in inc.load_mfte()), "data/mfte-contracts.csv")
+rows = inc.load_incentives()
+check(len(rows) >= 50 and {r["program"] for r in rows} == {"mfte", "p2p", "conversion"}, "data/incentives.csv")
+check(len({(r["program"], min(r["_keys"])) for r in rows}) == len(rows), "each contract once")
 check(len(inc.load_awards()) >= 5, "data/affordable-awards.csv")
 
 print(f"{ok} checks passed")

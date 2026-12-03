@@ -509,8 +509,9 @@ def read_text(row):
 
 
 def load_refs(folder="data"):
-    """What else the site knows, by address: MFTE contracts and affordable-
-    housing awards (incentives.py's hand-kept and agenda-read CSVs)."""
+    """What else the site knows, by address: incentive contracts (MFTE,
+    Parking 2 People, Commercial Conversion) and affordable-housing awards
+    (incentives.py's hand-kept and agenda-read CSVs)."""
     refs = {}
     def read(name):
         try:
@@ -518,12 +519,16 @@ def load_refs(folder="data"):
                 return list(csv.DictReader(handle))
         except OSError:
             return []
-    for name in ("mfte-contracts.csv", "mfte-from-agendas.csv"):
+    names = {"mfte": "MFTE contract", "p2p": "Parking 2 People contract", "conversion": "Commercial Conversion contract"}
+    for name in ("incentives.csv", "incentives-from-agendas.csv"):
         for r in read(name):
             if address_key(r.get("address")):
                 units = f", {r['units']} homes" if r.get("units") else ""
+                when = r.get("date", "")[:7]
+                bits = ", ".join(b for b in (when, units.lstrip(", ")) if b)
+                label = names.get((r.get("program") or "mfte").lower(), "MFTE contract")
                 refs.setdefault(address_key(r["address"]), []).append(
-                    {"label": f"MFTE contract ({r.get('date', '')[:7]}{units})", "url": r.get("source_url") or ""})
+                    {"label": f"{label} ({bits})" if bits else label, "url": r.get("source_url") or ""})
     for r in read("affordable-awards.csv"):
         if address_key(r.get("address")):
             refs.setdefault(address_key(r["address"]), []).append(

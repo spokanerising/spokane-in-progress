@@ -38,7 +38,7 @@ MONTHLY_URL = ("https://static.spokanecity.org/documents/bcc/committees/urban-de
 GAZETTE_URL = ("https://static.spokanecity.org/documents/officialgazettes/{y}/{m:02d}/"
                "official-gazette-{d}.pdf")
 GAZETTE_INDEX = "https://my.spokanecity.org/gazettes/"
-GAZETTE_FROM = dt.date(2026, 10, 1)     # MFTE contracts before this were typed into data/mfte-contracts.csv
+GAZETTE_FROM = dt.date(2026, 10, 1)     # contracts before this were typed into data/incentives.csv
 GAZETTE_NAME = re.compile(r"official-gazette-(\d{4}-\d{2}-\d{2})", re.I)
 WEEKLY_NAME = re.compile(r"daily-activity-report-(\d{4}-\d{2}-\d{2})", re.I)
 MONTHLY_NAME = re.compile(r"monthly-permit-report-(\d{4})-(\d{2})", re.I)
