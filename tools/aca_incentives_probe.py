@@ -54,6 +54,7 @@ def selects(page):
 
 
 def text(cell):
+    cell = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", cell, flags=re.S | re.I)
     return re.sub(r"\s+", " ", htmlmod.unescape(re.sub(r"<[^>]+>", " ", cell))).strip()
 
 
@@ -87,6 +88,8 @@ def main():
     report["types"] = types
     start_f = next((n for n in report["fields"] if re.search(r"StartDate$", n)), None)
     end_f = next((n for n in report["fields"] if re.search(r"EndDate$", n)), None)
+    report["buttons"] = re.findall(r'<a[^>]+id="[^"]*(?:btnNewSearch|btnSearch)[^"]*"[^>]*>', page)[:3]
+    report["date_fields"] = [start_f, end_f] if False else None
     search_btn = next((n for n in re.findall(r"(ctl00\$PlaceHolderMain\$btnNewSearch)", page)), "ctl00$PlaceHolderMain$btnNewSearch")
     for value, label in types:
         if not value or not WANT.search(label):
@@ -98,6 +101,10 @@ def main():
         if end_f:
             form[end_f] = END
         res = fetch(URL, form)
+        report.setdefault("debug", {})[label] = {
+            "msgs": [text(m) for m in re.findall(r'<div[^>]+class="[^"]*(?:ACA_Message|ACA_Error|ACA_Notice)[^"]*"[^>]*>(.*?)</div>', res, re.S)][:5],
+            "tables": re.findall(r'<table[^>]+id="([^"]+)"', res)[:30],
+            "len": len(res)}
         head, got = rows(res)
         all_rows, seen_pages = list(got), 1
         # Pager: __doPostBack('...gdvPermitList','Page$N')
@@ -131,8 +138,8 @@ def main():
         if s["sample"]:
             lines += ["", "No rows read. Page text: " + s["sample"]]
         lines.append("")
-    if not report["types"]:
-        lines += ["Form fields: " + ", ".join(report["fields"][:80])]
+    lines += ["Form fields: " + ", ".join(report["fields"][:120]), "", "Buttons: " + " || ".join(report.get("buttons", [])),
+              "", "Debug: " + json.dumps(report.get("debug", {}))]
     out = "\n".join(lines)
     print(out)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
