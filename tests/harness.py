@@ -11,6 +11,11 @@ SHOTS = os.environ.get("SHOTS", os.path.join(HERE, ".shots"))
 # changed overnight. SIP_LIVE_DATA=1 uses today's projects.json instead
 # (python3 tests/run.py --live, after each refresh).
 LIVE = os.environ.get("SIP_LIVE_DATA") == "1"
+# Page loads, clicks and waits get 60 s, not Playwright's 30 s. Locally a page
+# loads in a few seconds; on GitHub's 4-processor machines, with four test
+# files each drawing maps in software, a load sometimes ran past 30 s and a
+# random test failed (Dec. 2026). A real bug still fails, just later.
+PAGE_TIMEOUT_MS = 60_000
 DATA_PATH = os.path.join(REPO, "projects.json") if LIVE else os.path.join(HERE, "fixtures", "projects.json")
 
 
@@ -132,6 +137,7 @@ GREY_TILE = _grey_tile()
 def wire(page, site_dir, geocode_fail=False):
     # No service worker here (install.js): it would fetch past page.route.
     # tests/test_offline.py runs one against a real local server instead.
+    page.set_default_timeout(PAGE_TIMEOUT_MS)
     page.add_init_script("window.__SIP_NO_SW = true; window.__SIP_NO_OOPS = true")
     def site(route):
         path = route.request.url.split("site.test/", 1)[1].split("?")[0].split("#")[0]

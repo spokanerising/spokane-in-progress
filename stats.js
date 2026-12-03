@@ -1633,7 +1633,9 @@ const Card = {
 
     document.addEventListener("pointerover", (e) => {
       const t = e.target.closest(HOT);
-      if (!t || e.pointerType !== "mouse" || this.pinned) return;
+      // Not while a menu is open (share.js adds .menu only then): the card sits
+      // above menus, and a pointer on it kept it open over the menu's items.
+      if (!t || e.pointerType !== "mouse" || this.pinned || document.querySelector(".menu")) return;
       clearTimeout(this.timer);
       if (!sameSpot(t, this.anchor) || this.el.hidden) this.show(t, { x: e.clientX });
     });
@@ -1647,6 +1649,7 @@ const Card = {
 
     document.addEventListener("click", (e) => {
       if (e.target.closest(".chartcard__close")) { this.hide(true); return; }
+      if (e.target.closest(".chart__tools")) { this.hide(true); return; }   // its menu opens; the card makes way
       const seg = e.target.closest(PIN);
       // A tap pins the card; a second tap on the same thing closes it.
       if (seg) { if (this.pinned && sameSpot(seg, this.anchor)) this.hide(true); else this.show(seg, { x: e.clientX, pin: true }); return; }
@@ -1953,10 +1956,22 @@ function pinChartKey() {
   // On phones the top bar stays on screen too (issue 116) and the key sticks under it.
   const top = () => (getComputedStyle(key).position === "sticky" ? parseFloat(getComputedStyle(key).top) || 0 : 0);
   let io = null;
+  // Stuck, the key is shorter (no hint). It keeps the room it had as a bottom
+  // margin, so the charts below don't jump up: that jump moved the page back
+  // past the marker, which unstuck the key, which pushed the charts down
+  // again, over and over, for a reader who stopped just past the key (Dec. 2026).
+  const setStuck = (on) => {
+    if (on === key.classList.contains("is-stuck")) return;
+    const before = key.offsetHeight;
+    key.classList.toggle("is-stuck", on);
+    // The margin merges with the next block's top margin, so it carries that too.
+    const next = key.nextElementSibling ? parseFloat(getComputedStyle(key.nextElementSibling).marginTop) || 0 : 0;
+    key.style.marginBottom = on ? `${Math.max(0, before - key.offsetHeight) + next}px` : "";
+  };
   const watch = () => {
     const t = Math.round(top());
     if (io) io.disconnect();
-    io = new IntersectionObserver(([e]) => key.classList.toggle("is-stuck", !e.isIntersecting && e.boundingClientRect.top < t),
+    io = new IntersectionObserver(([e]) => setStuck(!e.isIntersecting && e.boundingClientRect.top < t),
       { rootMargin: `-${t}px 0px 0px 0px` });
     io.observe(pin);
   };

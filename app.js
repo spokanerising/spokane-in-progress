@@ -3406,11 +3406,18 @@ function loadLayerMeta() {
     .then((meta) => {
       layerMeta = meta;
       shadeDef("wildfire").label = fireDraft() ? "Wildfire hazard (draft)" : "Wildfire hazard";
-      // Places alone (from boundaries.geojson) don't show the button: no meta.json, no layers.
-      const any = [...SHADES, ...LINES].some((d) => !LOCAL_LAYERS[d.file] && layerReady(d.file));
-      document.getElementById("layers").hidden = !any;
+      showLayersButton();
       syncLayers();
     });
+}
+
+// Places alone (from boundaries.geojson) don't show the button: no meta.json
+// and no houses or ADUs, no layers. Run again once the project data is in,
+// since the house and ADU counts come with it: without that, a quick
+// meta.json failure could hide the button for good.
+function showLayersButton() {
+  const any = [...SHADES, ...LINES].some((d) => !LOCAL_LAYERS[d.file] && layerReady(d.file));
+  document.getElementById("layers").hidden = !any;
 }
 
 // ---- houses and ADUs (issue 123) ----
@@ -5224,6 +5231,7 @@ async function start() {
     if (Array.isArray(payload.stages) && payload.stages.length) STAGES = withStageColors(payload.stages);
     state.projects = payload.projects || [];
     state.totals = payload.totals || null;
+    showLayersButton();
   } catch (error) {
     showProblem(`Could not load the project data. ${error.message}`);
   }

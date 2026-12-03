@@ -3,10 +3,17 @@
   python3 tests/run.py filters    just the ones whose name contains "filters"
   python3 tests/run.py --live     the checks of today's data (test_real_data.py)
   TEST_WORKERS=1 python3 tests/run.py   one at a time
+  TEST_RETRY=0 python3 tests/run.py     no second try (see below)
 
 Each file works in its own temporary copy of the site, so they can run side
 by side. The slowest start first, so the run ends sooner (issue #41: GitHub's
 machines have 4 processors, and one at a time the suite took ~3 minutes).
+
+A file that fails gets one more run on its own after the rest finish, when
+the machine is quiet: side by side, a busy machine sometimes pushed a page
+load past its time limit (Dec. 2026). It passes only if that run passes, and
+it is still reported as flaky (a warning on the GitHub run), so a test that
+keeps needing the second try gets looked at instead of hidden.
 """
 import glob, os, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -48,7 +55,31 @@ with ThreadPoolExecutor(max_workers=workers) as pool:
         if result.returncode:
             failed.append((path, result))
 
+retry = os.environ.get("TEST_RETRY", "1") != "0"
+flaky = []
+if retry and failed:
+    print(f"\nTrying {len(failed)} failed file(s) again, one at a time:", flush=True)
+    still = []
+    for path, first in failed:
+        _, result, took = run(path)
+        last = (result.stdout.strip().splitlines() or [""])[-1]
+        if result.returncode == 0:
+            print(f"ok   {os.path.basename(path):26s} {took:5.1f}s  passed on the second try (flaky)", flush=True)
+            flaky.append((path, first))
+        else:
+            print(f"FAIL {os.path.basename(path):26s} {took:5.1f}s  {last}", flush=True)
+            still.append((path, result))
+    failed = still
+
+for path, first in flaky:
+    # What went wrong the first time, for whoever looks into it.
+    err = (first.stderr.strip().splitlines() or [""])[-1][:200]
+    print(f"\n==== {os.path.basename(path)} (flaky; first run failed)", first.stderr[-1500:], sep="\n")
+    if os.environ.get("GITHUB_ACTIONS"):
+        print(f"::warning title=Flaky test::{os.path.basename(path)} failed, then passed on its own. First error: {err}")
+
 for path, result in failed:
     print(f"\n==== {os.path.basename(path)}", result.stdout[-2000:], result.stderr[-4000:], sep="\n")
-print(f"\n{len(paths) - len(failed)} of {len(paths)} files passed in {time.time() - began:.0f}s ({workers} at a time).")
+note = f", {len(flaky)} on the second try" if flaky else ""
+print(f"\n{len(paths) - len(failed)} of {len(paths)} files passed{note} in {time.time() - began:.0f}s ({workers} at a time).")
 sys.exit(1 if failed else 0)
