@@ -134,6 +134,26 @@
     "lat": 47.649256498144,
     "lng": -117.39220778469
   },
+  "address:1239 N ATLANTIC ST": {
+    "address": "1239 N Atlantic St, Spokane, WA, 99201",
+    "lat": 47.668653737661,
+    "lng": -117.412865000767
+  },
+  "address:1324 W BROADWAY AVE": {
+    "address": "1324 W Broadway Ave",
+    "lat": 47.664615868596,
+    "lng": -117.432246978019
+  },
+  "address:1525 E DESMET AVE": {
+    "address": "1525 E Desmet Ave",
+    "lat": 47.667832687785,
+    "lng": -117.387641145113
+  },
+  "address:155 E CLEVELAND AVE": {
+    "address": "155 E Cleveland Ave",
+    "lat": 47.684937458558,
+    "lng": -117.408288061324
+  },
   "address:1728 E HARTSON AVE": {
     "address": "1728 E Hartson Ave",
     "lat": 47.649757220588,
@@ -144,15 +164,40 @@
     "lat": 47.676954446968,
     "lng": -117.383521981744
   },
+  "address:1801 W MALLON AVE": {
+    "address": "1801 W Mallon Ave",
+    "lat": 47.6651219129,
+    "lng": -117.438695243172
+  },
+  "address:1911 E LYONS AVE": {
+    "address": "1911 E Lyons Ave",
+    "lat": 47.718736459007,
+    "lng": -117.381823753294
+  },
   "address:2002 N MONROE ST": {
     "address": "2002 N Monroe St",
     "lat": 47.676111318202,
     "lng": -117.426332741452
   },
+  "address:204 S WALL ST": {
+    "address": "204 S Wall St",
+    "lat": 47.654209677583,
+    "lng": -117.422224591171
+  },
+  "address:206 W 8TH AVE": {
+    "address": "206 W 8th Ave",
+    "lat": 47.648616687618,
+    "lng": -117.415222634909
+  },
   "address:2517 E UPRIVER DR": {
     "address": "2517 E Upriver Dr, Spokane, WA, 99207",
     "lat": 47.67975457494,
     "lng": -117.372725647244
+  },
+  "address:2539 N NAPA ST": {
+    "address": "2539 N Napa St",
+    "lat": 47.681211133475,
+    "lng": -117.382311226758
   },
   "address:2607 S RAY": {
     "address": "2607 S Ray St, Spokane, WA, 99223",
@@ -163,6 +208,21 @@
     "address": "2739 E DALKE LN",
     "lat": 47.71282093625509,
     "lng": -117.37059797003559
+  },
+  "address:307 W 4TH AVE": {
+    "address": "307 W 4th Ave",
+    "lat": 47.652290660753,
+    "lng": -117.416913582328
+  },
+  "address:308 W 5TH AVE": {
+    "address": "308 W 5th Ave",
+    "lat": 47.651750887033,
+    "lng": -117.416800691026
+  },
+  "address:3122 E 10TH AVE": {
+    "address": "3122 E 10th Ave",
+    "lat": 47.6466214666,
+    "lng": -117.36549710029
   },
   "address:3123 E 10TH AVE": {
     "address": "3123 E 10th Ave",
@@ -189,6 +249,36 @@
     "lat": 47.631821513423,
     "lng": -117.464078433307
   },
+  "address:411 W 1ST AVE": {
+    "address": "411 W 1st Ave",
+    "lat": 47.656476752885,
+    "lng": -117.418708169216
+  },
+  "address:441 W SHARP AVE": {
+    "address": "441 W Sharp Ave",
+    "lat": 47.669006577134,
+    "lng": -117.419067297705
+  },
+  "address:519 E NORTH FOOTHILLS DR": {
+    "address": "519 E North Foothills Dr",
+    "lat": 47.68340806291,
+    "lng": -117.402647511805
+  },
+  "address:528 E 2ND AVE": {
+    "address": "528 E 2nd Ave",
+    "lat": 47.654306839128,
+    "lng": -117.402365160589
+  },
+  "address:7 W SPOKANE FALLS BLVD": {
+    "address": "7 W Spokane Falls Blvd",
+    "lat": 47.659946959298,
+    "lng": -117.411575132616
+  },
+  "address:713 E 29TH AVE": {
+    "address": "713 E 29th Ave",
+    "lat": 47.628302783326,
+    "lng": -117.400160508003
+  },
   "address:714 N MONROE ST": {
     "address": "714 N Monroe St",
     "lat": 47.663772547729,
@@ -198,6 +288,16 @@
     "address": "714 N MONROE ST, SPOKANE, WA, 99201",
     "lat": 47.663834498117,
     "lng": -117.425899696116
+  },
+  "address:915 E MARTIN LUTHER KING JR WAY": {
+    "address": "915 E Martin Luther King Jr Way",
+    "lat": 47.659021326767,
+    "lng": -117.396863718769
+  },
+  "address:951 W WALTON AVE": {
+    "address": "951 W Walton Ave",
+    "lat": 47.694287622998,
+    "lng": -117.425493718595
   },
   "permit:B24M0105PDEV": {
     "address": "808 E SPRAGUE AVE",

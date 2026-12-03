@@ -1305,6 +1305,10 @@
   "found": [
    {
     "label": "Pin from the address"
+   },
+   {
+    "label": "Parking 2 People contract (18 homes)",
+    "url": "https://www.spokanejournal.com/articles/17465-urbin-developments-diamond-parking-partner-on-redevelopment-projects"
    }
   ],
   "confidence": "likely",
@@ -1706,6 +1710,10 @@
    },
    {
     "label": "Plat: Lyons Ave Final Short Plat"
+   },
+   {
+    "label": "MFTE contract (2023-05, 52 homes)",
+    "url": "https://static.spokanecity.org/documents/officialgazettes/2023/05/official-gazette-2023-05-31.pdf"
    }
   ],
   "confidence": "likely",
