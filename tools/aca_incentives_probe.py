@@ -28,9 +28,16 @@ opener.addheaders = [("User-Agent", "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit
                      ("Accept", "text/html,application/xhtml+xml"), ("Accept-Language", "en-US,en")]
 
 
+ASYNC = os.environ.get("ACA_ASYNC", "1") == "1"
+
+
 def fetch(url, data=None):
     body = urllib.parse.urlencode(data).encode() if data is not None else None
-    with opener.open(url, body, timeout=90) as r:
+    req = urllib.request.Request(url, body)
+    if data is not None and data.get("__ASYNCPOST"):
+        req.add_header("X-MicrosoftAjax", "Delta=true")
+        req.add_header("X-Requested-With", "XMLHttpRequest")
+    with opener.open(req, timeout=90) as r:
         return r.read().decode("utf-8", "replace")
 
 
@@ -40,6 +47,19 @@ def hidden(page):
         tag = m.group(0)
         n = re.search(r'name="([^"]+)"', tag)
         v = re.search(r'value="([^"]*)"', tag)
+        if n:
+            out[n.group(1)] = htmlmod.unescape(v.group(1)) if v else ""
+    return out
+
+
+def defaults(page):
+    """Every select's selected (or first) value and every text input's value."""
+    out = {}
+    for m in re.finditer(r'<select[^>]+name="([^"]+)"[^>]*>(.*?)</select>', page, re.S):
+        sel = re.search(r'<option[^>]*selected[^>]*value="([^"]*)"', m.group(2)) or re.search(r'<option[^>]*value="([^"]*)"', m.group(2))
+        out[m.group(1)] = sel.group(1) if sel else ""
+    for m in re.finditer(r'<input[^>]+type="text"[^>]*>', page):
+        n = re.search(r'name="([^"]+)"', m.group(0)); v = re.search(r'value="([^"]*)"', m.group(0))
         if n:
             out[n.group(1)] = htmlmod.unescape(v.group(1)) if v else ""
     return out
@@ -60,7 +80,7 @@ def text(cell):
 
 def rows(page):
     """Results grid rows: list of cell-text lists, plus the header."""
-    grid = re.search(r'<table[^>]+id="[^"]*gdvPermitList[^"]*"[^>]*>(.*?)</table>\s*</div>', page, re.S) \
+    grid = re.search(r'<table[^>]+id="[^"]*(?:gdvPermitList|PermitList)[^"]*"[^>]*>(.*?)</table>\s*</div>', page, re.S) \
         or re.search(r'<table[^>]+class="[^"]*ACA_GridView[^"]*"[^>]*>(.*)', page, re.S)
     if not grid:
         return [], []
@@ -95,7 +115,14 @@ def main():
         if not value or not WANT.search(label):
             continue
         form = hidden(page)
+        form.update(defaults(page))
         form.update({type_field: value, "__EVENTTARGET": search_btn, "__EVENTARGUMENT": ""})
+        sm = re.search(r"PageRequestManager\._initialize\('([^']+)',\s*'[^']+',\s*\[([^\]]*)\]", page)
+        if sm and ASYNC:
+            panels = [x.strip("'t") for x in sm.group(2).split(",") if "updatePanel" in x or "UpdatePanel" in x]
+            form[sm.group(1)] = (panels[0] if panels else "ctl00$PlaceHolderMain$updatePanel") + "|" + search_btn
+            form["__ASYNCPOST"] = "true"
+            report["scriptManager"] = [sm.group(1), sm.group(2)[:300]]
         if start_f:
             form[start_f] = START
         if end_f:
@@ -104,7 +131,7 @@ def main():
         report.setdefault("debug", {})[label] = {
             "msgs": [text(m) for m in re.findall(r'<div[^>]+class="[^"]*(?:ACA_Message|ACA_Error|ACA_Notice)[^"]*"[^>]*>(.*?)</div>', res, re.S)][:5],
             "tables": re.findall(r'<table[^>]+id="([^"]+)"', res)[:30],
-            "len": len(res)}
+            "len": len(res), "head": text(res)[:600] if len(res) < 20000 else ""}
         head, got = rows(res)
         all_rows, seen_pages = list(got), 1
         # Pager: __doPostBack('...gdvPermitList','Page$N')

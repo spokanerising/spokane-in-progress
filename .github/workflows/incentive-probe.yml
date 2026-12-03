@@ -26,6 +26,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 tools/aca_incentives_probe.py
+      - run: python3 tools/aca_incentives_probe.py
+        env:
+          ACA_ASYNC: "0"
       - uses: actions/upload-artifact@v7
         with:
           name: incentive-probe
