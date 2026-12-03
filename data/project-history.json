@@ -212,9 +212,9 @@
   "stage": "Under Construction"
  },
  "city-b2503883elec": {
-  "exact": false,
-  "since": "2025-03-11",
-  "stage": "Under Construction"
+  "exact": true,
+  "since": "2026-12-03",
+  "stage": "Complete"
  },
  "city-b2504431bldr": {
   "exact": false,
