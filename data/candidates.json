@@ -1481,42 +1481,6 @@
   ]
  },
  {
-  "key": "B2404031BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2404031BLDC"
-  ],
-  "name": "506 W Sinto Ave",
-  "address": "506 W Sinto Ave",
-  "units": 9,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Approved",
-  "description": "MHIG Sinto Multi-Family  Will get new address during BLA",
-  "parcelId": "",
-  "reportUrl": "",
-  "url": "",
-  "neighborhood": "",
-  "projectType": "",
-  "onCityMap": false,
-  "lat": 47.670381,
-  "lng": -117.419448,
-  "found": [
-   {
-    "label": "Pin from the address"
-   }
-  ],
-  "partOf": {
-   "id": "B2607616BLDC",
-   "name": "MHIG Sinto Multi-Family"
-  },
-  "confidence": "likely",
-  "unsure": [
-   "may be part of MHIG Sinto Multi-Family",
-   "no parcel"
-  ]
- },
- {
   "key": "B23M0074PDEV",
   "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
   "permits": [

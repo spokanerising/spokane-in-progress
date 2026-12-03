@@ -785,5 +785,19 @@
    "unset": [],
    "note": "Added from the permit list (monthly permit report (Raw Data, as of 2026-08-01))"
   }
+ ],
+ "B2607616BLDC": [
+  {
+   "at": "2026-12-03T07:02:37Z",
+   "file": "2026/12/20261203T070237Z-B2607616BLDC-85b7fd.json",
+   "set": {
+    "addPermits": [
+     "B2404031BLDC"
+    ]
+   },
+   "was": {},
+   "unset": [],
+   "note": "Added from the permit list (monthly permit report (Raw Data, as of 2026-03-01))"
+  }
  ]
 }
