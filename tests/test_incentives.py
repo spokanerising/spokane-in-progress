@@ -116,6 +116,18 @@ check(not any(p["address"] in ("400 W Older Ln", "500 W Done St") for p in out),
 check(inc.incentive_line({"program": "mfte", "term": 12, "status": "final", "units": 44}) ==
       "Final certificate issued, 12-year exemption", "final MFTE")
 
+# A final certificate issued this year puts a finished project on the map as
+# Complete, even with permits there; one finished before 2026 stays off.
+done = []
+out2, _, _ = inc.apply(done, records, {}, lambda a: places.get(a) or (47.61, -117.41, a.upper()), since_for, {}, date(2026, 11, 28),
+                       incentive_rows=[mfte(address="3164 E 10th Ave", units=8, term=12, status="final", final_date="2026-10-19", date="2025-06-02"),
+                                       mfte(address="9 W Old Ave", units=12, status="final", final_date="2025-12-18", date="2023-01-01")],
+                       award_rows=[])
+check([(p["address"], p["status"], p["statusUpdated"]) for p in out2] == [("3164 E 10th Ave", "Complete", "2026-10-19")], out2)
+check(out2[0]["incentives"][0]["finalDate"] == "2026-10-19" and
+      {f["label"]: f["value"] for f in out2[0]["fields"]}["MFTE contract"] == "Final certificate issued, 12-year exemption; Oct. 19, 2026",
+      out2[0]["fields"])
+
 # A contract approved more than 5 years ago on a project that never got a permit has lapsed.
 stale = [{"id": "s", "name": "Stale", "address": "1 E Gone Ave", "status": "Pre-Application", "fields": []},
          {"id": "b", "name": "Built", "address": "2 E Done Ave", "status": "Complete", "fields": []}]

@@ -10,7 +10,9 @@ Two hand-kept lists, plus whatever agendas.py reads from uploaded agenda PDFs:
                                8, 12 or 20 years), p2p (Parking 2 People) or
                                conversion (Commercial Conversion); status:
                                blank (council approved the conditional
-                               contract) or final
+                               contract) or final (certificate issued on
+                               final_date; the project is built). record:
+                               the city's Accela record numbers, for reference
   data/incentives-from-agendas.csv  the same columns, written by agendas.py
   data/affordable-awards.csv   date, funder, program, project, address,
                                total_units, affordable_units, ami, amount,
@@ -46,7 +48,7 @@ import review_queue
 
 PATHS = [os.path.join("data", "incentives.csv"), os.path.join("data", "incentives-from-agendas.csv")]
 AWARDS_PATH = os.path.join("data", "affordable-awards.csv")
-COLUMNS = ["date", "program", "term", "status", "address", "units", "affordable_units", "applicant", "project",
+COLUMNS = ["date", "program", "term", "status", "final_date", "address", "units", "affordable_units", "applicant", "project",
            "source_url"]
 PROGRAMS = {  # program: (detail label, source line, what it is)
     "mfte": ("MFTE contract", "City of Spokane MFTE contract (City Council)", "Multi-Family Tax Exemption"),
@@ -61,6 +63,7 @@ NEAR_M = 75            # a contract this close to a project (same side of the bl
 BUILT_M = 30           # a building permit this close means the site already has its permit
 LIVE_YEARS = 5         # conditional contracts last 3 years, plus one 2-year extension
 PUBLISH_MONTHS = 24    # an unmatched contract older than this is built under another address, or dead
+COMPLETE_SINCE = "2026-01-01"   # as build.py: finished projects show from this date (issue 109)
 AP_MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."]
 
 
@@ -279,6 +282,8 @@ def incentive_line(row):
         text = ("Final certificate issued" if row.get("program", "mfte") == "mfte" else "Completed")
         if years and row.get("program", "mfte") == "mfte":
             text += f", {years}-year exemption"
+        if row.get("final_date"):
+            text += f"; {nice_date(row['final_date'])}"
     return text
 
 
@@ -286,9 +291,12 @@ mfte_line = incentive_line
 
 
 def incentive_entry(row):
-    return {"program": row["program"], "term": to_int(row.get("term")), "status": row.get("status", "approved"),
-            "date": row.get("date", ""), "units": row.get("units"), "affordable": row.get("affordable_units"),
-            "url": row.get("source_url", "")}
+    entry = {"program": row["program"], "term": to_int(row.get("term")), "status": row.get("status", "approved"),
+             "date": row.get("date", ""), "units": row.get("units"), "affordable": row.get("affordable_units"),
+             "url": row.get("source_url", "")}
+    if row.get("final_date"):
+        entry["finalDate"] = row["final_date"]
+    return entry
 
 
 def attach(p, row):
@@ -297,8 +305,9 @@ def attach(p, row):
     entry = incentive_entry(row)
     have = p.setdefault("incentives", [])
     same = next((e for e in have if e["program"] == entry["program"]), None)
-    if same and (same.get("date") or "") >= (entry.get("date") or ""):
-        return ""                        # one entry per program: the newest contract
+    newest = lambda e: (e.get("status") == "final", e.get("finalDate") or "", e.get("date") or "")
+    if same and newest(same) >= newest(entry):
+        return ""                        # one entry per program: a final certificate, else the newest contract
     if same:
         have.remove(same)
     have.append(entry)
@@ -378,8 +387,13 @@ def apply(projects, records, geocache, geocode, since_for, history, today=None, 
             continue
         label, source, _ = PROGRAMS[row["program"]]
         units = row.get("units") or 0
-        if (row.get("date") or "") < publish_from or row["status"] == "final" or units < 2:
-            continue                     # old, finished or undated: built under another address, or not ours
+        final = row["status"] == "final"
+        if units < 2:
+            continue
+        if final and (row.get("final_date") or "") < COMPLETE_SINCE:
+            continue                     # finished before the map's window
+        if not final and (row.get("date") or "") < publish_from:
+            continue                     # old or undated: built under another address, or not ours
         if place is None:
             warnings.append(f"{label}: couldn't place the contract for {units} homes at {row['address']}. "
                             "It's in the admin page's list to place by hand.")
@@ -389,14 +403,17 @@ def apply(projects, records, geocache, geocode, since_for, history, today=None, 
                              address=row["address"], units=units, status="Pre-Application",
                              date=row.get("date", ""), url=row.get("source_url", ""))
             continue
-        if has_permit(row, place):
+        if not final and has_permit(row, place):
             continue                     # a building permit is there: the city records cover it, or it's built
         address = first_address(row["address"])
         p = new_project(
             row["program"] + "-" + slug(address), row.get("project") or f"{address} Multifamily", address, place,
-            units, "city " + label, f"city {label} approved {nice_date(row.get('date'))}; no building permit yet",
+            units, "city " + label,
+            f"city {label}: final certificate {nice_date(row['final_date'])}" if final
+            else f"city {label} approved {nice_date(row.get('date'))}; no building permit yet",
             [{"label": "Source", "value": source, "kind": "text"}],
-            row.get("source_url"), since_for, history, row.get("date", ""))
+            row.get("source_url"), since_for, history, row["final_date"] if final else row.get("date", ""),
+            stage="Complete" if final else "Pre-Application")
         attach(p, row)
         out.append(p)
         warnings.append(f"{label}: added {p['name']} ({units} homes) from its contract. "
@@ -452,8 +469,7 @@ def apply(projects, records, geocache, geocode, since_for, history, today=None, 
 
 
 def new_project(pid, name, address, place, units, units_source, stage_source, extra_fields, url, since_for,
-                history, fallback):
-    stage = "Pre-Application"
+                history, fallback, stage="Pre-Application"):
     return {
         "id": pid, "name": name, "address": address, "neighborhood": "", "parcelId": "",
         "lat": place[0], "lng": place[1],

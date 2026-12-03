@@ -1763,7 +1763,7 @@ function incentiveRows(p) {
       : `${INCENTIVES[e.program].gives}.`;
     const homes = e.units ? ` for ${plural(e.units, "home", "homes")}` : "";
     const when = e.status === "final"
-      ? (e.program === "mfte" ? "Final certificate issued." : "Completed under the program.")
+      ? `${e.program === "mfte" ? "Final certificate issued" : "Completed under the program"}${e.finalDate ? ` ${escapeHtml(apDate(e.finalDate))}` : ""}.`
       : `Council approved its contract${homes}${e.date ? ` on ${escapeHtml(apDate(e.date))}` : ""}.`;
     const link = /^https?:\/\//i.test(e.url || "") ? ` <a href="${escapeHtml(e.url)}" target="_blank" rel="noopener">Source</a>` : "";
     return [incentiveName(e), `${escapeHtml(what)} ${when}${link}`, e];
