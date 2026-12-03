@@ -305,6 +305,19 @@ with sync_playwright() as pw:
     check(t.startswith("Opportunity Zones cover ") and "% of the city and hold " in t, t)
     check(pg.locator("#chart-desig .bars__row").count() == 5 and "% of the city’s land" in pg.locator("#chart-desig").inner_text(), "designation rows with land shares")
     check(pg.locator("#chart-tracts .bars__row").count() >= 5 and "poorer two-fifths" in pg.locator("#chart-tracts .chart__title").inner_text(), "tract fifths, by income first")
+    # Incentives received (issue 139): a row per program and MFTE term, the
+    # share of homes with any, and a link to each on the map.
+    inc = [p for p in P if p.get("incentives")]
+    def on(prog, term="any"):
+        return [p for p in P if any(e["program"] == prog and (term == "any" or (e.get("term") or None) == term) for e in p.get("incentives") or [])]
+    homes = lambda ps: sum(p["units"] for p in ps if isinstance(p.get("units"), int) and p["units"] > 0)
+    want_rows = [x for x in (on("mfte", 8), on("mfte", 12), on("mfte", 20), on("mfte", None), on("p2p"), on("conversion")) if x]
+    check(pg.locator("#chart-incentives .bars__row").count() == len(want_rows), "a row per program and term with projects")
+    pct = round(100 * homes(inc) / max(1, homes(P)))
+    check(pg.locator("#chart-incentives .chart__title").inner_text() == f"{pct}% of the homes on this map come with a tax break",
+          pg.locator("#chart-incentives .chart__title").inner_text())
+    check(pg.locator("#chart-incentives .bars__row", has_text="Parking 2 People").locator(".bars__value > b").first.inner_text() == f"{homes(on('p2p')):,}", "P2P homes")
+    check(f"{homes(on('mfte')):,} homes" in pg.locator("#chart-incentives .bars__group").inner_text(), "MFTE header totals every term")
     check("Lowest-income fifth" in pg.evaluate("CHARTS.tracts.rows.map(r => r.label).join('|')"), "tract chart data download")
     pg.locator("#chart-tracts [data-ctl='tract'][data-value='burden']").click()
     check("Most rent-burdened fifth" in pg.evaluate("CHARTS.tracts.rows.map(r => r.label).join('|')") and "rent-burdened" in pg.locator("#chart-tracts .chart__title").inner_text(), "the switch shows rent burden (issue 110)")
