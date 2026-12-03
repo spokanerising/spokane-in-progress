@@ -1633,7 +1633,9 @@ const Card = {
 
     document.addEventListener("pointerover", (e) => {
       const t = e.target.closest(HOT);
-      if (!t || e.pointerType !== "mouse" || this.pinned) return;
+      // Not while a menu is open (share.js adds .menu only then): the card sits
+      // above menus, and a pointer on it kept it open over the menu's items.
+      if (!t || e.pointerType !== "mouse" || this.pinned || document.querySelector(".menu")) return;
       clearTimeout(this.timer);
       if (!sameSpot(t, this.anchor) || this.el.hidden) this.show(t, { x: e.clientX });
     });
@@ -1647,6 +1649,7 @@ const Card = {
 
     document.addEventListener("click", (e) => {
       if (e.target.closest(".chartcard__close")) { this.hide(true); return; }
+      if (e.target.closest(".chart__tools")) { this.hide(true); return; }   // its menu opens; the card makes way
       const seg = e.target.closest(PIN);
       // A tap pins the card; a second tap on the same thing closes it.
       if (seg) { if (this.pinned && sameSpot(seg, this.anchor)) this.hide(true); else this.show(seg, { x: e.clientX, pin: true }); return; }
