@@ -231,6 +231,8 @@
     ["miles_to_frequent_transit", (p) => blank(p.transitMiles)],
     ["historic_district", (p) => p.historicDistrict || ""],
     ["mfte_area", (p) => ({ STIA: "Targeted Investment Area", AHEA: "Affordable Housing Emphasis Area" })[p.mfteArea] || ""],
+    ["incentives", (p) => (p.incentives || []).map((e) => (e.program === "mfte" ? (e.term ? `mfte-${e.term}` : "mfte") : e.program)
+      + (e.status === "final" ? " (final)" : "")).join("; ")],
     ["opportunity_zone_2027", (p) => (p.oz2 === undefined ? "" : p.oz2 ? "yes" : "no")],
     ["qualified_census_tract", (p) => (p.qct === undefined ? "" : p.qct ? "yes" : "no")],
     ["wildland_urban_interface", (p) => (p.wui === undefined ? "" : p.wui ? (p.wui === "intermix" ? "intermix" : "yes") : "no")],

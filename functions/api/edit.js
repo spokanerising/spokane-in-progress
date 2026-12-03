@@ -20,6 +20,7 @@ const KINDS = {
   permitUrl: "url", imageUrl: "url", docUrl: "url",
   sourceUrls: "urls",
   news: "news",
+  incentives: "incentives", // up to 3 council-approved contracts (issue 139)
   lat: "float", lng: "float",
   imagePermission: "permission",
   hidden: "bool",
@@ -87,6 +88,27 @@ function check(key, value) {
       if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) return [null, "has a date that isn't a date"];
       out.push({ url, headline: String(x.headline || "").trim().slice(0, 300), outlet: String(x.outlet || "").trim().slice(0, 100),
         date, column: x.column === true });
+    }
+    return [out];
+  }
+  if (kind === "incentives") {
+    // Incentives (issue 139): up to 3, one per program. The build re-checks.
+    if (!Array.isArray(value)) return [null, "should be a list of incentives"];
+    const items = value.filter((x) => x && typeof x === "object" && !blank(x.program));
+    if (items.length > 3) return [null, "has more than 3 incentives"];
+    const out = [];
+    for (const x of items) {
+      const program = String(x.program);
+      if (!["mfte", "p2p", "conversion"].includes(program)) return [null, "has a program that isn't MFTE, Parking 2 People or Commercial Conversion"];
+      if (out.some((o) => o.program === program)) return [null, "lists a program twice"];
+      const term = blank(x.term) ? null : Number(x.term);
+      if (term !== null && ![8, 12, 20].includes(term)) return [null, "has an MFTE term that isn't 8, 12 or 20 years"];
+      const status = x.status === "final" ? "final" : "approved";
+      const date = blank(x.date) ? "" : String(x.date).trim();
+      if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) return [null, "has a date that isn't a date"];
+      const url = blank(x.url) ? "" : String(x.url).trim();
+      if (url && (url.length > 2000 || !/^https?:\/\//i.test(url))) return [null, `has a link that isn't a web address (${url.slice(0, 60)})`];
+      out.push({ program, term: program === "mfte" ? term : null, status, date, url });
     }
     return [out];
   }

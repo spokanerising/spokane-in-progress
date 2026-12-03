@@ -948,6 +948,36 @@ function designationCharts() {
     desigFig.hidden = true;
   }
 
+  // Incentives received (issue 139): council-approved contracts by program.
+  // Programs stack, so the rows add up to more than the "any" total.
+  const incFig = document.getElementById("chart-incentives");
+  const incOf = (p) => (Array.isArray(p.incentives) ? p.incentives : []);
+  const withInc = projects.filter((p) => incOf(p).length);
+  if (incFig && withInc.length) {
+    incFig.hidden = false;
+    const has = (program, term) => projects.filter((p) => incOf(p).some((e) => e.program === program && (term === undefined || (e.term || null) === term)));
+    const mfteRows = [[8, "8-year: market rate"], [12, "12-year: affordable rental"], [20, "20-year: affordable ownership"], [null, "Term not stated"]]
+      .map(([t, label]) => ({ label, indent: true, map: `incentive=mfte${t || ""}`, items: has("mfte", t) }))
+      .filter((row) => row.items.length);
+    const rows = [
+      { header: true, label: "MFTE (tax exemption)", items: has("mfte") },
+      ...mfteRows,
+      { label: "Parking 2 People", sub: "Homes on a former parking lot", map: "incentive=p2p", items: has("p2p") },
+      { label: "Commercial Conversion", sub: "Office or retail turned into homes", map: "incentive=conversion", items: has("conversion") },
+    ].filter((row) => row.header || row.items.length);
+    const pct = share(m(withInc));
+    incFig.innerHTML = stackedBars({
+      id: "incentives", slug: "housing-incentives",
+      title: `${pct < 1 ? "Under 1" : pct}% of the ${N} on this map come with a tax break`,
+      rows,
+      note: "Projects with a conditional contract the City Council has approved, from council agendas, the Official Gazette and city reports. Some older contracts haven’t been found, so these are floors. Programs stack, so a project can be in two rows.",
+      short: "Council-approved contracts on record; some older ones haven’t been found. A project can be in two rows.",
+    });
+    drawn.push("incentives");
+  } else if (incFig) {
+    incFig.hidden = true;
+  }
+
   // Wildfire (issues #56, issue 110): DNR's hazard rating only, all five tiers in
   // order, so the empty high-risk tiers show. Point-in-polygon, so it doesn't
   // lean on the city's permit data being complete.

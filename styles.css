@@ -859,6 +859,10 @@ body[data-panel="closed"] .paneltoggle svg { transform: scaleX(-1); }
   white-space: nowrap;
 }
 
+/* Incentive marks on list rows (issue 139): the program's color, paper text. */
+.tag.tag--inc { margin-left: 6px; border-color: var(--inc); background: var(--inc); color: var(--paper); }
+.tag + .tag--inc, .tag--inc + .tag--inc { margin-left: 4px; }
+
 .empty { color: var(--muted); font-size: var(--fs-body); }
 
 .maperror { margin: 0; padding: 28px var(--gutter); color: var(--muted); font-size: var(--fs-ui); max-width: 42ch; }
@@ -2330,6 +2334,17 @@ body[data-mapkeys="on"] .keyhint { display: block; }
   color: var(--ink);
 }
 .ptags li span { color: var(--ink-2); }
+/* Incentives received (issue 139): solid tags, the program's color with
+   paper-colored text, so they never read like the outlined area tags. */
+.itags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 16px; padding: 0; list-style: none; }
+.itags li {
+  padding: 3px 9px;
+  border-radius: var(--ctl-radius);
+  background: var(--inc);
+  color: var(--paper);
+  font: 700 var(--fs-sm)/1.4 var(--sans);
+}
+.itags .gloss:focus-visible { outline-color: var(--paper); }
 .psec__src { margin: 10px 0 0; }
 
 /* Sections of specs. */
@@ -3264,6 +3279,7 @@ p, li, dd, figcaption { text-wrap: pretty; }
 .ednews__msg { margin: 0; font-size: var(--fs-sm); color: var(--muted); }
 .ednews__msg:empty { display: none; }
 @media (max-width: 520px) { .ednews__row { grid-template-columns: 1fr; } }
+.edinc .ednews__row { grid-template-columns: 1fr; }
 
 /* Project page: In the news (#88). */
 .pnews { margin: 0; padding: 0; list-style: none; }
