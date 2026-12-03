@@ -233,8 +233,8 @@ with sync_playwright() as pw:
     # the page, and Save sends only the filled slots.
     n = len(posts)
     pg.evaluate("SIPEditor.open(SIPApp.projectById(arguments[0]))".replace("arguments[0]", json.dumps(detailed["id"])))
-    check(pg.locator(".ednews__item").count() == 3, "three news slots")
-    slot = pg.locator(".ednews__item").first
+    check(pg.locator(".ednews:not(.edinc) .ednews__item").count() == 3, "three news slots")
+    slot = pg.locator(".ednews:not(.edinc) .ednews__item").first
     slot.locator("[data-n=url]").fill("https://www.inlander.com/news/spokane-rising-the-missing-middle")
     slot.locator("[data-n=url]").dispatch_event("change")
     check(slot.locator("[data-n=outlet]").input_value() == "The Inlander" and slot.locator("[data-n=column]").is_checked(), "outlet and column filled from the address")
@@ -242,7 +242,7 @@ with sync_playwright() as pw:
     pg.wait_for_function("document.querySelector('.ednews__msg').textContent.startsWith('Filled in')")
     check(linkinfo[-1]["url"].endswith("spokane-rising-the-missing-middle"), "asked /api/linkinfo for the link")
     check(slot.locator("[data-n=headline]").input_value() == "The missing middle arrives" and slot.locator("[data-n=date]").input_value() == "2026-11-03", "headline and date filled")
-    second = pg.locator(".ednews__item").nth(1)
+    second = pg.locator(".ednews:not(.edinc) .ednews__item").nth(1)
     second.locator("[data-n=url]").fill("https://www.spokesman.com/stories/2026/oct/01/x")
     second.locator("[data-n=url]").dispatch_event("change")
     check(second.locator("[data-n=outlet]").input_value() == "The Spokesman-Review" and not second.locator("[data-n=column]").is_checked(), "another outlet")
@@ -256,6 +256,30 @@ with sync_playwright() as pw:
          "outlet": "The Inlander", "date": "2026-11-03", "column": True},
         {"url": "https://www.spokesman.com/stories/2026/oct/01/x", "outlet": "The Spokesman-Review"}], sent["set"]["news"])
     check(sent["was"]["news"] == (detailed.get("news") or []), "was: the old list")
+
+    # Incentives (issue 139): three slots; untouched, nothing is sent; the
+    # MFTE term only applies to MFTE; Save sends the filled slots.
+    n = len(posts)
+    pg.evaluate("SIPEditor.open(SIPApp.projectById(arguments[0]))".replace("arguments[0]", json.dumps(detailed["id"])))
+    check(pg.locator(".edinc .edinc__item").count() == 3, "three incentive slots")
+    first = pg.locator(".edinc .edinc__item").first
+    first.locator("[data-i=program]").select_option("p2p")
+    check(first.locator("[data-i=term]").is_disabled(), "term only for MFTE")
+    first.locator("[data-i=date]").fill("2026-03-16")
+    first.locator("[data-i=url]").fill("https://static.spokanecity.org/documents/officialgazettes/2026/03/official-gazette-2026-03-25.pdf")
+    second = pg.locator(".edinc .edinc__item").nth(1)
+    second.locator("[data-i=program]").select_option("mfte")
+    second.locator("[data-i=term]").select_option("12")
+    second.locator("[data-i=status]").select_option("final")
+    pg.locator(".edfield[data-key=incentives]").screenshot(path=os.path.join(SHOTS, "editor-incentives.png"))
+    pg.click("[data-save]")
+    pg.wait_for_function("!document.querySelector('dialog.editor').open")
+    sent = posts[-1]
+    check(len(posts) == n + 1 and list(sent["set"]) == ["incentives"], f"only incentives sent {sent['set']}")
+    check(sent["set"]["incentives"] == [
+        {"program": "p2p", "term": None, "status": "approved", "date": "2026-03-16",
+         "url": "https://static.spokanecity.org/documents/officialgazettes/2026/03/official-gazette-2026-03-25.pdf"},
+        {"program": "mfte", "term": 12, "status": "final"}], sent["set"]["incentives"])
 
     # Picture needs a permission choice.
     n = len(posts)

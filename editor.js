@@ -46,6 +46,8 @@
     ["permitUrl", "Permit application link", "url", (p) => fieldValue(p, "Permit application"), "Links"],
     ["sourceUrls", "Sources (one link per line)", "urls", (p) => (p.sourceUrls || []).join("\n"), "Links"],
     ["news", "Coverage of this project, up to three links (Spokane Rising columns too)", "news", (p) => JSON.stringify(p.news || []), "In the news"],
+    ["incentives", "Council-approved contracts, one per program", "incentives",
+      (p) => JSON.stringify(incentiveList(p.incentives || [])), "Incentives"],
     ["imageUrl", "Picture (link)", "url", (p) => p.imageUrl, "Picture and PDF"],
     ["imageCredit", "Picture credit", "text", (p) => p.imageCredit, "Picture and PDF"],
     ["imagePermission", "Picture permission", "permission", (p) => (p.imageUrl ? "granted" : ""), "Picture and PDF"],
@@ -75,7 +77,20 @@
       return out;
     });
   };
+  // Incentives (issue 139): the same hidden-JSON pattern as news, three slots.
+  const INC_KEYS = ["program", "term", "status", "date", "url"];
+  function incentiveList(v) {
+    let list = v;
+    if (typeof v === "string") { try { list = JSON.parse(v || "[]"); } catch { list = []; } }
+    return (Array.isArray(list) ? list : []).filter((e) => e && String(e.program || "").trim()).map((e) => {
+      const out = {};
+      INC_KEYS.forEach((k) => { const t = String(e[k] ?? "").trim(); if (t && !(k === "status" && t === "approved")) out[k] = t; });
+      if (out.program !== "mfte") delete out.term;
+      return out;
+    });
+  }
   const norm = (type, v) => {
+    if (type === "incentives") return JSON.stringify(incentiveList(v));
     if (type === "news") return JSON.stringify(newsList(v));
     const s = String(v ?? "").trim();
     if (type === "int") return digits(s);
@@ -85,6 +100,7 @@
   };
   const outgoing = (type, v) => {
     if (type === "news") return JSON.parse(v);
+    if (type === "incentives") return JSON.parse(v).map((e) => ({ ...e, term: e.term ? Number(e.term) : null, status: e.status || "approved" }));
     if (type === "urls") return norm(type, v).split("\n").filter(Boolean);
     if (type === "int" || type === "float") return v === "" ? null : Number(v);
     return v === "" ? null : v;
@@ -327,6 +343,24 @@
       return `<input type="hidden" id="${id}" name="${key}" value="${esc(JSON.stringify(list))}">
         <div class="ednews">${[0, 1, 2].map((i) => slot(list[i] || {}, i)).join("")}</div>`;
     }
+    if (type === "incentives") {
+      const list = incentiveList(value);
+      const opt = (pairs, cur) => pairs.map(([v, l]) => `<option value="${v}"${String(cur || "") === v ? " selected" : ""}>${esc(l)}</option>`).join("");
+      const slot = (e, i) => `
+        <div class="ednews__item edinc__item" data-slot="${i}">
+          <div class="ednews__row">
+            <select data-i="program" aria-label="Incentive ${i + 1}: program">${opt([["", "No incentive"], ["mfte", "MFTE"], ["p2p", "Parking 2 People"], ["conversion", "Commercial Conversion"]], e.program)}</select>
+            <select data-i="term" aria-label="Incentive ${i + 1}: MFTE term">${opt([["", "MFTE term not stated"], ["8", "MFTE 8 years"], ["12", "MFTE 12 years"], ["20", "MFTE 20 years"]], e.term)}</select>
+          </div>
+          <div class="ednews__row">
+            <select data-i="status" aria-label="Incentive ${i + 1}: status">${opt([["", "Approved by council"], ["final", "Final (built)"]], e.status)}</select>
+            <input type="date" data-i="date" aria-label="Incentive ${i + 1}: date approved" value="${esc(e.date || "")}">
+          </div>
+          <input type="url" placeholder="Agenda or Gazette link (https://)" data-i="url" aria-label="Incentive ${i + 1}: source link" value="${esc(e.url || "")}">
+        </div>`;
+      return `<input type="hidden" id="${id}" name="${key}" value="${esc(JSON.stringify(list))}">
+        <div class="ednews edinc">${[0, 1, 2].map((i) => slot(list[i] || {}, i)).join("")}</div>`;
+    }
     if (type === "textarea" || type === "urls") {
       return `<textarea id="${id}" name="${key}" rows="${type === "urls" ? 3 : 4}">${esc(value)}</textarea>`;
     }
@@ -514,7 +548,19 @@
       send(p, u.set, u.unset, u.was, `Undo of the edit on ${day(list[i].at)}`, false, say);
     }));
 
-    dialog.querySelectorAll(".ednews").forEach(wireNews);
+    dialog.querySelectorAll(".ednews:not(.edinc)").forEach(wireNews);
+    dialog.querySelectorAll(".edinc").forEach((box) => {
+      const hidden = box.closest(".edfield").querySelector('input[name="incentives"]');
+      const slots = [...box.querySelectorAll(".edinc__item")];
+      const sync = () => (hidden.value = JSON.stringify(slots.map((s) => {
+        const e = {};
+        s.querySelectorAll("[data-i]").forEach((el) => { e[el.dataset.i] = el.value.trim(); });
+        s.querySelector('[data-i="term"]').disabled = e.program !== "mfte";
+        return e;
+      })));
+      slots.forEach((s) => { s.addEventListener("input", sync); s.addEventListener("change", sync); });
+      sync();
+    });
 
     dialog.querySelectorAll("[data-upload]").forEach((input) => input.addEventListener("change", () => {
       const file = input.files && input.files[0];

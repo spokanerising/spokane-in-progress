@@ -298,14 +298,54 @@ const FILTERS = {
       if (state.projects.some((p) => !p.mfteArea)) {
         opts.push({ key: "outside", label: "Outside both", short: "Outside MFTE areas", test: (p) => !p.mfteArea });
       }
-      // A conditional MFTE contract approved by the City Council (incentives.py).
-      if (state.projects.some((p) => p.mfteContract)) {
-        opts.push({ key: "contract", label: "Has an MFTE contract", short: "MFTE contract", test: (p) => !!p.mfteContract });
+      return opts;
+    },
+  },
+  // Incentives the project has received (issue 139): a conditional contract
+  // the City Council approved, by program and MFTE term. Any of the ticked.
+  incentive: {
+    param: "incentive",
+    noun: "incentives",
+    listUpTo: 1,          // the names are long: "2 incentives" past one
+    options: () => {
+      const has = (k) => (p) => incentivesOf(p).some((e) => incentiveKey(e) === k);
+      const opts = INCENTIVE_OPTIONS.filter(([k]) => state.projects.some(has(k)))
+        .map(([key, label, short]) => ({ key, label, short, test: has(key) }));
+      if (opts.length) {
+        opts.push({ key: "norecord", label: "No incentive on record", short: "No incentive on record", test: (p) => !incentivesOf(p).length });
       }
       return opts;
     },
   },
 };
+
+// Housing incentives (issue 139; incentives.py): the program's name, its
+// glossary entry and its color (brand.json). One entry per program a project
+// has: {program, term, status, date, units, affordable, url}.
+const INCENTIVES = {
+  mfte: { name: "MFTE", gloss: "mfte", color: "--inc-mfte", short: "MFTE",
+    gives: "Property-tax break on the new homes" },
+  p2p: { name: "Parking 2 People", gloss: "parking-2-people", color: "--inc-p2p", short: "P2P",
+    gives: "Sales-tax deferral for homes built on a parking lot; half must stay affordable for 10 years" },
+  conversion: { name: "Commercial Conversion", gloss: "commercial-conversion", color: "--inc-conversion", short: "Conversion",
+    gives: "Sales-tax deferral for turning office or retail space into homes; 10% must stay affordable for 10 years" },
+};
+const MFTE_TERMS = {
+  8: "for 8 years; no income limits",
+  12: "for 12 years; 25% to 30% of homes income-restricted",
+  20: "for 20 years; a quarter of homes sold to lower-income buyers",
+};
+const INCENTIVE_OPTIONS = [
+  ["mfte8", "MFTE 8-year (market rate)", "MFTE 8-year"],
+  ["mfte12", "MFTE 12-year (affordable rental)", "MFTE 12-year"],
+  ["mfte20", "MFTE 20-year (affordable ownership)", "MFTE 20-year"],
+  ["mfte", "MFTE, term not stated", "MFTE, term not stated"],
+  ["p2p", "Parking 2 People", "Parking 2 People"],
+  ["conversion", "Commercial Conversion", "Commercial Conversion"],
+];
+const incentivesOf = (p) => (Array.isArray(p.incentives) ? p.incentives.filter((e) => e && INCENTIVES[e.program]) : []);
+const incentiveKey = (e) => (e.program === "mfte" ? (e.term ? `mfte${e.term}` : "mfte") : e.program);
+const incentiveName = (e) => (e.program === "mfte" ? (e.term ? `MFTE ${e.term}-year` : "MFTE") : INCENTIVES[e.program].name);
 
 const ZONE_GROUP_ORDER = ["Residential", "Centers & Corridors", "Commercial & mixed use", "Downtown", "Industrial", "Other"];
 
@@ -324,7 +364,10 @@ const PICKERS = [
   { id: "density", label: "Homes per acre", parts: [{ f: "density" }], all: "Any density" },
   { id: "desig", label: "Designations", all: "Any designation", parts: [
     { f: "desig", head: "Designated areas" },
-    { f: "mfte", head: "MFTE (tax exemption)", note: "The areas show where a project could use the Multi-Family Tax Exemption, and for how long. “Has an MFTE contract” means the City Council has approved one for it." },
+    { f: "mfte", head: "MFTE (tax exemption) areas", note: "Where a project could use the Multi-Family Tax Exemption, and for how long. Incentives shows which projects have one." },
+  ] },
+  { id: "incentive", label: "Incentives", all: "Any or none", parts: [
+    { f: "incentive", head: "Incentives received", note: "Projects with a conditional contract the City Council approved. Programs stack, so a project can be in two. “No incentive on record” may still have one the site hasn't found." },
   ] },
 ];
 
@@ -539,6 +582,8 @@ function searchText(p) {
       p.councilDistrict ? `district ${p.councilDistrict}` : "",
       ...(p.permitNumbers || []), ...(p.people || []).map((x) => x.name),
       ...(p.fields || []).filter((f) => f.kind !== "link").map((f) => f.value),
+      ...incentivesOf(p).map((e) => `${incentiveName(e)} ${INCENTIVES[e.program].name} ${
+        { mfte: "tax exemption incentive", p2p: "p2p pavement to people incentive", conversion: "office conversion incentive" }[e.program]}`),
     ].join(" ")).join(" ")} `;
     searchIndex.set(p, text);
   }
@@ -878,7 +923,7 @@ function partSummary(key) {
   if (key === "type" && same(OTHER_TYPES.map(slug))) return "Other housing";
   const group = F.groupList.find((g) => same(F.opts.filter((o) => o.group === g.key).map((o) => o.key)));
   if (group) return group.label;
-  if (on.length <= 2) return on.map((o) => o.short || o.label).join(", ");
+  if (on.length <= (F.listUpTo ?? 2)) return on.map((o) => o.short || o.label).join(", ");
   return `${on.length} ${F.noun || "selected"}`;
 }
 
@@ -1179,7 +1224,7 @@ function drawPills() {
   box.innerHTML = pills
     .map(([key, label, value]) =>
       `<li><button type="button" class="pill" data-pill="${escapeHtml(key)}" aria-label="Remove filter: ${escapeHtml(label)}, ${escapeHtml(value)}">
-          <span><b>${escapeHtml(label)}</b> ${escapeHtml(value)}</span><span class="pill__x" aria-hidden="true">×</span>
+          <span><b>${escapeHtml(label)}</b> ${key === "picker:incentive" ? `<span class="no-num">${escapeHtml(value)}</span>` : escapeHtml(value)}</span><span class="pill__x" aria-hidden="true">×</span>
         </button></li>`)
     .join("");
   box.hidden = !pills.length;
@@ -1285,7 +1330,9 @@ function drawCards(list) {
         typeOf(p) !== UNKNOWN_TYPE ? escapeHtml(typeOf(p)) : null,
         p.stories ? escapeHtml(plural(p.stories, "story", "stories")) : null,
       ].filter(Boolean);
-      const tag = p.middleHousing ? `<small class="tag">Middle housing</small>` : "";
+      const tag = (p.middleHousing ? `<small class="tag">Middle housing</small>` : "") +
+        incentivesOf(p).map((e) => `<small class="tag tag--inc no-num" style="--inc:var(${INCENTIVES[e.program].color})" title="${escapeHtml(incentiveName(e))}">${
+          escapeHtml(e.program === "mfte" ? incentiveName(e).replace("-year", "") : INCENTIVES[e.program].short)}</small>`).join("");
 
       return `<li>
         <button class="card" data-id="${escapeHtml(p.id)}">
@@ -1683,8 +1730,9 @@ function designationTags(p) {
   if (p.historicDistrict) tag("local-historic-district", "Historic district", p.historicDistrict, "--line-historic");
   // Which MFTE area, by the terms it allows (the 8-year term only in the
   // Targeted Investment Area).
-  if (p.mfteArea === "STIA") tag("mfte", "MFTE-eligible: 8, 12 or 20 years", "Targeted Investment Area", "--line-mfte");
-  if (p.mfteArea === "AHEA") tag("mfte", "MFTE-eligible: 12 or 20 years", "Affordable Housing Emphasis Area", "--line-mfte");
+  const hasMfte = incentivesOf(p).some((e) => e.program === "mfte");
+  if (p.mfteArea === "STIA" && !hasMfte) tag("mfte", "MFTE-eligible: 8, 12 or 20 years", "Targeted Investment Area", "--line-mfte");
+  if (p.mfteArea === "AHEA" && !hasMfte) tag("mfte", "MFTE-eligible: 12 or 20 years", "Affordable Housing Emphasis Area", "--line-mfte");
   if (p.oz2 === true) {
     tag("opportunity-zone", "In an Opportunity Zone", new Date() < new Date("2027-01-01T00:00:00-08:00") ? "from Jan. 1, 2027" : "", "--line-oz");
   }
@@ -1698,6 +1746,30 @@ function designationTags(p) {
   }
   return tags.length ? `<ul class="ptags" aria-label="Designated areas">${tags.join("")}</ul>` : "";
 }
+
+// Incentives received (issue 139), as solid tags in the program's color at
+// the top of the page, and as a section of plain-English lines. The outlined
+// designation tags below say where a project could apply; these say it has.
+function incentiveTags(p) {
+  const list = incentivesOf(p);
+  if (!list.length) return "";
+  return `<ul class="itags" aria-label="Incentives">${list.map((e) =>
+    `<li class="no-num" style="--inc:var(${INCENTIVES[e.program].color})">${glossId(INCENTIVES[e.program].gloss, incentiveName(e))}</li>`).join("")}</ul>`;
+}
+function incentiveRows(p) {
+  return incentivesOf(p).map((e) => {
+    const what = e.program === "mfte"
+      ? `${INCENTIVES.mfte.gives}${e.term && MFTE_TERMS[e.term] ? ` ${MFTE_TERMS[e.term]}` : ""}.`
+      : `${INCENTIVES[e.program].gives}.`;
+    const homes = e.units ? ` for ${plural(e.units, "home", "homes")}` : "";
+    const when = e.status === "final"
+      ? (e.program === "mfte" ? "Final certificate issued." : "Completed under the program.")
+      : `Council approved its contract${homes}${e.date ? ` on ${escapeHtml(apDate(e.date))}` : ""}.`;
+    const link = /^https?:\/\//i.test(e.url || "") ? ` <a href="${escapeHtml(e.url)}" target="_blank" rel="noopener">Source</a>` : "";
+    return [incentiveName(e), `${escapeHtml(what)} ${when}${link}`, e];
+  });
+}
+const INCENTIVE_FIELDS = ["MFTE contract", "Parking 2 People contract", "Commercial Conversion contract"];
 
 // In the news (#88): up to three links Anthony adds in the editor, newest
 // first. Spokane Rising columns carry a small label.
@@ -2019,6 +2091,9 @@ function projectPage(project, stage, color) {
   ].filter(Boolean);
 
   const hasPermits = project.permits && project.permits.length;
+  // Incentive contract lines are drawn from project.incentives instead.
+  const incentives = incentiveRows(project);
+  if (incentives.length) INCENTIVE_FIELDS.forEach((l) => used.add(l));
   used.add("Source");                                  // goes in the foot
   if (hasPermits) used.add("Permit application");     // the table links each permit
   // The stage is already in the line above the picture; repeat it only to
@@ -2056,6 +2131,7 @@ function projectPage(project, stage, color) {
     ${standfirst(project) ? `<p class="standfirst">${escapeHtml(standfirst(project))}</p>` : ""}
     <p class="detail__where">${escapeHtml(where(project))}</p>
     ${statStrip(project)}
+    ${incentiveTags(project)}
 
     <div class="track" style="--stage:${color}" role="img" aria-label="Stage: ${escapeHtml(project.status)}">
       ${STAGES.slice(0, 5).map((_, i) => `<span class="${i <= stage && stage < 5 ? "on" : ""}"></span>`).join("")}
@@ -2072,6 +2148,8 @@ function projectPage(project, stage, color) {
     ${project.description ? `<p class="pdesc">${escapeHtml(project.description)}</p>` : ""}
 
     ${specSection("building", "The building", [...building, ...others])}
+    ${incentives.length ? specSection("incentives", "Incentives", incentives.map(([label, html]) => [label, html]),
+      `<p class="psec__src">From City Council agendas, the Official Gazette and city reports. ${glossId("incentives", "How incentives work")}.</p>`) : ""}
     ${specSection("people", "Who’s behind it", people)}
     ${specSection("progress", "Progress", progress, timeline(project) + permitsTable(project))}
     ${newsSection(project)}
@@ -2327,7 +2405,7 @@ function closeDetail(fromHistory = false) {
 // Links shared before the filters became checklists still work: ?time=filed:90
 // and ?place=district:2 / ?place=hood:Logan are read and rewritten.
 
-const FILTER_ORDER = ["stage", "type", "size", "filed", "since", "district", "hood", "transit", "zone", "density", "desig", "mfte"];
+const FILTER_ORDER = ["stage", "type", "size", "filed", "since", "district", "hood", "transit", "zone", "density", "desig", "mfte", "incentive"];
 
 function urlFromState() {
   const params = new URLSearchParams();
@@ -2417,6 +2495,12 @@ function readUrl() {
     const F = FILTERS[key];
     if (params.has(F.param)) wanted[key] = list(F.param);
   });
+  // ?mfte=contract (before issue 139) is now every MFTE term under Incentives.
+  if (wanted.mfte && wanted.mfte.includes("contract")) {
+    if (!wanted.incentive) wanted.incentive = ["mfte8", "mfte12", "mfte20", "mfte"];
+    wanted.mfte = wanted.mfte.filter((k) => k !== "contract");
+    if (!wanted.mfte.length) delete wanted.mfte;
+  }
   const legacyTime = LEGACY_TIME[params.get("time")];
   if (legacyTime && !wanted[legacyTime[0]]) wanted[legacyTime[0]] = legacyTime[1];
   const place = /^(district|hood):(.*)$/s.exec(params.get("place") || "");

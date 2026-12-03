@@ -38,7 +38,7 @@ with sync_playwright() as pw:
     page = fresh(ctx, errors=errors)
     check(count(page) == N, f"all {N} projects at start: {count(page)}")
     ids = page.eval_on_selector_all(".picker", "els => els.map(e => e.dataset.picker)")
-    check(ids == ["type", "size", "time", "place", "near", "transit", "zone", "density", "desig"], ids)
+    check(ids == ["type", "size", "time", "place", "near", "transit", "zone", "density", "desig", "incentive"], ids)
     check(page.locator("#pills").is_hidden(), "no pills at start")
     page.screenshot(path=f"{OUT}/01-start.png")
 
@@ -231,6 +231,29 @@ with sync_playwright() as pw:
         pg.close()
     pg = fresh(ctx, "?zone=bogus&near=abc")
     check(count(pg) == N and pg.evaluate("state.near") is None, "junk params ignored")
+    pg.close()
+
+    # --- Incentives (issue 139): any of the ticked programs; an old ?mfte=contract
+    # link becomes every MFTE term; the pill names one, counts two or more.
+    def has(p, keys):
+        got = {(e["program"] if e["program"] != "mfte" else f"mfte{e['term'] or ''}") for e in p.get("incentives") or []}
+        return bool(got & set(keys))
+    pg = fresh(ctx, "?incentive=p2p")
+    check(count(pg) == sum(1 for p in P if has(p, ["p2p"])) > 0, f"p2p filter {count(pg)}")
+    check(pg.locator(".pill").inner_text().startswith("Incentives") and "Parking 2 People" in pg.locator(".pill").inner_text(), pg.locator(".pill").inner_text())
+    check(pg.locator(".pill .no-num b.num").count() == 0, "the 2 in Parking 2 People isn't a bold figure")
+    pg.close()
+    pg = fresh(ctx, "?incentive=p2p,conversion")
+    check(count(pg) == sum(1 for p in P if has(p, ["p2p", "conversion"])), "any of the ticked")
+    check(pg.locator('.picker[data-picker="incentive"] .picker__summary').inner_text() == "2 incentives", "summary counts past one")
+    pg.close()
+    pg = fresh(ctx, "?incentive=norecord")
+    check(count(pg) == sum(1 for p in P if not p.get("incentives")), "no incentive on record")
+    pg.close()
+    pg = fresh(ctx, "?mfte=contract")
+    want = {k for k in ("mfte8", "mfte12", "mfte20", "mfte") if any(has(p, [k]) for p in P)}
+    check(set((params(pg).get("incentive") or "").split(",")) == want and "mfte" not in params(pg), params(pg))
+    check(count(pg) == sum(1 for p in P if any(e["program"] == "mfte" for e in p.get("incentives") or [])), "old MFTE contract link")
     pg.close()
 
     # project click still works, and Back closes it

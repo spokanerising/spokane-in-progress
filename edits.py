@@ -54,6 +54,7 @@ KINDS = {
     "permitUrl": "text", "imageUrl": "text", "docUrl": "text",
     "sourceUrls": "list",
     "news": "news",
+    "incentives": "incentives",
     "lat": "float", "lng": "float",
     "imagePermission": "permission",
     "hidden": "bool",
@@ -108,7 +109,7 @@ def read_value(key, value, normalise_stage):
     if value is None or (isinstance(value, str) and not value.strip()):
         if kind == "stage":
             raise Bad("can't be blank")
-        return [] if kind in ("list", "news") else None
+        return [] if kind in ("list", "news", "incentives") else None
     if kind in ("text", "date"):
         if not isinstance(value, (str, int, float)):
             raise Bad("should be text")
@@ -137,6 +138,8 @@ def read_value(key, value, normalise_stage):
         return [str(v).strip() for v in items if str(v).strip()]
     if kind == "news":
         return read_news(value)
+    if kind == "incentives":
+        return read_incentives(value)
     if kind == "permits":
         items = value if isinstance(value, list) else str(value).split(";")
         out = [str(v).strip().upper() for v in items if str(v).strip()]
@@ -183,6 +186,41 @@ def read_news(value):
     if len(out) > NEWS_MAX:
         raise Bad(f"has more than {NEWS_MAX} links")
     return sorted(out, key=lambda n: n.get("date") or "", reverse=True)
+
+
+PROGRAMS = ("mfte", "p2p", "conversion")
+INCENTIVE_FIELDS = ("MFTE contract", "Parking 2 People contract", "Commercial Conversion contract")
+
+
+def read_incentives(value):
+    """Incentives (issue 139): up to three council-approved contracts, one per
+    program, each {program, term, status, date, url}, in program order."""
+    if not isinstance(value, list):
+        raise Bad("should be a list of incentives")
+    out = []
+    for item in value:
+        if not isinstance(item, dict):
+            raise Bad("should be a list of incentives")
+        program = str(item.get("program") or "").strip()
+        if not program:
+            continue
+        if program not in PROGRAMS:
+            raise Bad(f'"{program}" isn\'t MFTE, Parking 2 People or Commercial Conversion')
+        if any(e["program"] == program for e in out):
+            raise Bad("lists a program twice")
+        term = item.get("term")
+        term = None if term in (None, "") else int(term) if str(term).isdigit() else -1
+        if term not in (None, 8, 12, 20):
+            raise Bad("has an MFTE term that isn't 8, 12 or 20 years")
+        date = str(item.get("date") or "").strip()
+        if date and not DATE.match(date):
+            raise Bad(f'"{date}" isn\'t a date')
+        url = str(item.get("url") or "").strip()
+        if url and not url.lower().startswith(("https://", "http://")):
+            raise Bad(f'"{url[:60]}" isn\'t a web address (it should start with https://)')
+        out.append({"program": program, "term": term if program == "mfte" else None,
+                    "status": "final" if item.get("status") == "final" else "approved", "date": date, "url": url[:2000]})
+    return sorted(out, key=lambda e: PROGRAMS.index(e["program"]))
 
 
 def load(edits_dir=EDITS_DIR):
@@ -320,6 +358,14 @@ def apply_to(project, values, dates, stage_rank, was=None):
             project["docUrl"] = value or ""
         elif key == "sourceUrls":
             project["sourceUrls"] = value
+        elif key == "incentives":
+            # Yours replace the build's; homes counts carry over by program.
+            had = {e.get("program"): e for e in project.get("incentives") or [] if isinstance(e, dict)}
+            project["incentives"] = [dict(e, units=(had.get(e["program"]) or {}).get("units"),
+                                          affordable=(had.get(e["program"]) or {}).get("affordable")) for e in value]
+            project["fields"] = [f for f in project.get("fields") or [] if f.get("label") not in INCENTIVE_FIELDS]
+            if not any(e["program"] == "mfte" for e in value):
+                project.pop("mfteContract", None)
         elif key == "addPermits":
             have = {n.upper() for n in project.get("permitNumbers") or []}
             new = [n for n in value or [] if n not in have]
