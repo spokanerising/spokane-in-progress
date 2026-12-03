@@ -99,7 +99,16 @@ def rows(page):
 
 def main():
     report = {"types": [], "fields": [], "searches": {}}
-    page = fetch(URL)
+    import time
+    for attempt in range(6):
+        try:
+            page = fetch(URL)
+        except Exception as e:  # noqa: BLE001
+            page = f"error {e}"
+        if "ddlGSPermitType" in page:
+            break
+        report.setdefault("retries", []).append(text(page)[:300])
+        time.sleep(20 + 20 * attempt)
     sel = selects(page)
     report["fields"] = sorted(n for n in re.findall(r'name="(ctl00\$PlaceHolderMain\$[^"]+)"', page))
     type_field = next((n for n in sel if re.search(r"PermitType|RecordType|ddlGSPermitType", n)), None)
@@ -165,7 +174,7 @@ def main():
         if s["sample"]:
             lines += ["", "No rows read. Page text: " + s["sample"]]
         lines.append("")
-    lines += ["Form fields: " + ", ".join(report["fields"][:120]), "", "Buttons: " + " || ".join(report.get("buttons", [])),
+    lines += ["Retries: " + json.dumps(report.get("retries", []))[:1500], "Form fields: " + ", ".join(report["fields"][:120]), "", "Buttons: " + " || ".join(report.get("buttons", [])),
               "", "Debug: " + json.dumps(report.get("debug", {}))]
     out = "\n".join(lines)
     print(out)
