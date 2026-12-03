@@ -43,7 +43,13 @@ def main():
         for kind in TYPES:
             entry = report[kind] = {"rows": [], "head": [], "error": ""}
             try:
-                page.goto(URL, wait_until="networkidle", timeout=90000)
+                for attempt in range(4):
+                    page.goto(URL, wait_until="networkidle", timeout=90000)
+                    if page.locator(P + "generalSearchForm_ddlGSPermitType").count():
+                        break
+                    entry.setdefault("seen", []).append(page.url + " :: " + page.title() + " :: "
+                                                        + re.sub(r"\s+", " ", page.locator("body").inner_text())[:400])
+                    page.wait_for_timeout(15000 * (attempt + 1))
                 page.select_option(P + "generalSearchForm_ddlGSPermitType", label=kind)
                 page.wait_for_load_state("networkidle")
                 for f, v in (("generalSearchForm_txtGSStartDate", "01/01/2015"), ("generalSearchForm_txtGSEndDate", "12/31/2026")):
@@ -97,6 +103,7 @@ def main():
         json.dump(report, f, indent=1)
     lines = ["# Accela Development module, browser (#139)", ""]
     for kind, e in report.items():
+        lines += [f"Seen instead of the form: {e.get('seen')}"]
         lines += [f"## {kind}: {len(e['rows'])} records" + (f" (error: {e['error']})" if e["error"] else ""), "",
                   "Columns: " + " | ".join(e["head"]), "Message: " + " / ".join(e.get("message") or []), ""]
         for r in e["rows"]:
