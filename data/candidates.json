@@ -496,68 +496,6 @@
   ]
  },
  {
-  "key": "B2603626BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2603626BLDR",
-   "B2603627BLDR",
-   "B2603628BLDR",
-   "B2603629BLDR"
-  ],
-  "name": "1792–1798 E Hartson Ave",
-  "address": "1798 E Hartson Ave",
-  "units": 4,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Approved",
-  "description": "New Residential Attached Townhome- 2 Bedrooms with Covered Deck, Uncovered Deck and Air Conditioning Plan Review Captured under PROJ-26-0010",
-  "parcelId": "",
-  "reportUrl": "",
-  "url": "",
-  "neighborhood": "",
-  "projectType": "Townhomes",
-  "onCityMap": false,
-  "lat": 47.649941,
-  "lng": -117.384721,
-  "members": [
-   {
-    "permit": "B2603626BLDR",
-    "address": "1798 E Hartson Ave",
-    "units": 1
-   },
-   {
-    "permit": "B2603627BLDR",
-    "address": "1792 E Hartson Ave",
-    "units": 1
-   },
-   {
-    "permit": "B2603628BLDR",
-    "address": "1794 E Hartson Ave",
-    "units": 1
-   },
-   {
-    "permit": "B2603629BLDR",
-    "address": "1796 E Hartson Ave",
-    "units": 1
-   }
-  ],
-  "found": [
-   {
-    "label": "Pin from the address"
-   }
-  ],
-  "partOf": {
-   "id": "plat-hartson-unit-lot-subdivision",
-   "name": "Hartson Unit Lot Subdivision"
-  },
-  "confidence": "likely",
-  "unsure": [
-   "may be part of Hartson Unit Lot Subdivision",
-   "grouped by street or plat",
-   "no parcel"
-  ]
- },
- {
   "key": "B2603667BLDR",
   "source": "monthly permit report (Raw Data, as of 2026-08-01)",
   "permits": [
