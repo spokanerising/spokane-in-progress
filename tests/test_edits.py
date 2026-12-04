@@ -156,6 +156,16 @@ with tempfile.TemporaryDirectory() as d:
     out, w = edits.apply(copy.deepcopy(BASE), normalise, rank, edits_dir=d, skipped_out=skipped)
 check(skipped == {"B9BLDC"} and not w and len(out) == 3, f"skips {skipped} {w}")
 
+# "report-<kind>-<date>" edits clear a city report on /admin/ (issue 145); no project warnings.
+with tempfile.TemporaryDirectory() as d:
+    os.makedirs(os.path.join(d, "x"))
+    json.dump({"project": "report-weekly-2026-11-15", "at": "2026-12-03T10:00:00Z", "set": {"hidden": True}}, open(os.path.join(d, "x", "1.json"), "w"))
+    json.dump({"project": "report-monthly-2026-03", "at": "2026-12-03T10:00:00Z", "set": {"hidden": True}}, open(os.path.join(d, "x", "2.json"), "w"))
+    json.dump({"project": "report-monthly-2026-03", "at": "2026-12-04T10:00:00Z", "unset": ["hidden"]}, open(os.path.join(d, "x", "3.json"), "w"))
+    out, w = edits.apply(copy.deepcopy(BASE), normalise, rank, edits_dir=d)
+    cleared = edits.checked_reports(d)
+check(cleared == {"weekly-2026-11-15"} and not w and len(out) == 3, f"cleared reports {cleared} {w}")
+
 # History for the editor, oldest first, under the project's id even when found by permit.
 history = {}
 with tempfile.TemporaryDirectory() as d:
