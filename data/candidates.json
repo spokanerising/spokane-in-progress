@@ -122,38 +122,6 @@
   ]
  },
  {
-  "key": "B26M0042PDEV",
-  "source": "monthly permit report (PDEV-MFTEs, as of 2026-08-01)",
-  "permits": [
-   "B26M0042PDEV"
-  ],
-  "name": "Desmet Student Housing",
-  "address": "3918 N Post St",
-  "units": 4,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Pre-Application",
-  "description": "",
-  "parcelId": "35062.1609",
-  "reportUrl": "",
-  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00042&agencyCode=SPOKANE&IsToShowInspection=",
-  "neighborhood": "North Hill Neighborhood",
-  "projectType": "",
-  "onCityMap": true,
-  "lat": 47.694051,
-  "lng": -117.422949,
-  "found": [
-   {
-    "label": "On the city's permit map"
-   },
-   {
-    "label": "Parcel 35062.1609"
-   }
-  ],
-  "confidence": "sure",
-  "unsure": []
- },
- {
   "key": "B2503736BLDC",
   "source": "monthly permit report (Raw Data, as of 2026-08-01)",
   "permits": [
@@ -238,38 +206,6 @@
   "unsure": [
    "no pin"
   ]
- },
- {
-  "key": "B2411064BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2411064BLDR"
-  ],
-  "name": "4214 E Frederick Ave",
-  "address": "4214 E Frederick Ave",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Approved",
-  "description": "New shop and ADU -T&T PROPERTIES & INVSTMNTS LLC",
-  "parcelId": "35101.3409",
-  "reportUrl": "",
-  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BRN&capID2=00000&capID3=00789&agencyCode=SPOKANE&IsToShowInspection=",
-  "neighborhood": "Minnehaha Neighborhood",
-  "projectType": "House + ADU",
-  "onCityMap": true,
-  "lat": 47.685611,
-  "lng": -117.348078,
-  "found": [
-   {
-    "label": "On the city's permit map"
-   },
-   {
-    "label": "Parcel 35101.3409"
-   }
-  ],
-  "confidence": "sure",
-  "unsure": []
  },
  {
   "key": "B2502258BLDR",
