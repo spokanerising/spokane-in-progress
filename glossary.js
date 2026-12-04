@@ -223,25 +223,52 @@
     window.addEventListener("hashchange", () => mark(false));
   }
 
-  // One term's full entry: lede, then any table, bullets, related terms and sources.
+  // One term's full entry (issue 160): lede, then any table, bullets, related
+  // terms, and a "Learn more" list (the map link, then sources). Sources and
+  // related terms are also linked where the text first mentions them: a
+  // source's `cite` (or its label), the map link's `cite`, a related term's name.
+  const NEW_TAB = `<span class="visually-hidden"> (opens in a new tab)</span>`;
+  const extLink = (url, html) => `<a class="no-num" href="${esc(url)}" rel="noopener" target="_blank">${html}${NEW_TAB}</a>`;
   function entry(t) {
-    let html = `<p>${esc(t.definition)}</p>`;
-    if (t.table && t.table.head && t.table.rows) {
-      html += `<div class="gentry__wrap"><table class="gentry__table"><thead><tr>${t.table.head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead>
-        <tbody>${t.table.rows.map((r) => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-    }
-    if (t.points && t.points.length) html += `<ul class="gentry__points">${t.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
     const see = (t.see || []).filter((id) => byId[id]);
-    if (see.length) {
-      html += `<p class="gentry__see">See also: ${see.map((id) => `<a href="#g-${esc(id)}">${esc(byId[id].term)}</a>`).join(", ")}</p>`;
-    }
-    if (t.map && t.map.label && /^\/\?[\w=&,.-]+$/.test(t.map.href || "")) {
-      html += `<p class="gentry__map"><a href="${esc(t.map.href)}">${esc(t.map.label)} <span aria-hidden="true">→</span></a></p>`;
-    }
     const src = (t.sources || []).filter((x) => x && x.label && /^https:\/\//.test(x.url || ""));
-    if (src.length) {
-      html += `<p class="gentry__src">Read more: ${src.map((x) =>
-        `<a class="no-num" href="${esc(x.url)}" rel="noopener" target="_blank">${esc(x.label)}<span class="visually-hidden"> (opens in a new tab)</span></a>`).join(" · ")}</p>`;
+    const map = t.map && t.map.label && /^\/\?[\w=&,.-]+$/.test(t.map.href || "") ? t.map : null;
+    // Inline links: each phrase linked once, at its first mention in the entry.
+    const todo = [
+      ...(map && map.cite ? [{ text: map.cite, wrap: (h) => `<a href="${esc(map.href)}">${h}</a>` }] : []),
+      ...src.map((x) => ({ text: x.cite || x.label, wrap: (h) => extLink(x.url, h) })),
+      ...see.map((id) => ({ text: byId[id].term, wrap: (h) => `<a href="#g-${esc(id)}">${h}</a>` })),
+    ].filter((x) => x.text && x.text.length > 2);
+    const linked = (text) => {
+      let html = esc(text);
+      for (const x of todo) {
+        if (x.done) continue;
+        const re = new RegExp(`(^|[^\\w-])(${esc(x.text).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})(?![\\w-])`, "i");
+        // Only in text that isn't already a link.
+        const parts = html.split(/(<a\b[^>]*>[\s\S]*?<\/a>)/);
+        for (let i = 0; i < parts.length && !x.done; i += 2) {
+          if (re.test(parts[i])) { parts[i] = parts[i].replace(re, (m, pre, hit) => pre + x.wrap(hit)); x.done = true; }
+        }
+        html = parts.join("");
+      }
+      return html;
+    };
+    let html = `<p class="gentry__lede">${linked(t.definition)}</p>`;
+    if (t.table && t.table.head && t.table.rows) {
+      const head = t.table.head;
+      html += `<table class="gentry__table"><thead><tr>${head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead>
+        <tbody>${t.table.rows.map((r) => `<tr>${r.map((c, i) => i
+          ? `<td data-label="${esc(head[i] || "")}">${linked(c)}</td>`
+          : `<th scope="row">${esc(c)}</th>`).join("")}</tr>`).join("")}</tbody></table>`;
+    }
+    if (t.points && t.points.length) html += `<ul class="gentry__points">${t.points.map((x) => `<li>${linked(x)}</li>`).join("")}</ul>`;
+    if (see.length) {
+      html += `<p class="gentry__see"><span class="gentry__label">Related</span> ${see.map((id) => `<a href="#g-${esc(id)}">${esc(byId[id].term)}</a>`).join(", ")}</p>`;
+    }
+    if (map || src.length) {
+      html += `<div class="gentry__more"><p class="gentry__label">Learn more</p><ul>${
+        map ? `<li><a href="${esc(map.href)}">${esc(map.label)} <span aria-hidden="true">→</span></a></li>` : ""}${
+        src.map((x) => `<li>${extLink(x.url, `${esc(x.label)} <span aria-hidden="true">↗</span>`)}</li>`).join("")}</ul></div>`;
     }
     return html;
   }

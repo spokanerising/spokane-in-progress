@@ -2446,26 +2446,56 @@ body[data-mapkeys="on"] .keyhint { display: block; }
 .glosspop__more { display: inline-block; margin-top: 7px; font: 600 var(--fs-sm) var(--sans); color: var(--link); text-decoration: none; }
 .glosspop__more:hover { text-decoration: underline; }
 
-.deflist--gloss { margin-bottom: 18px; }
-.deflist--gloss dt.is-target { background: var(--paper-2); box-shadow: 0 0 0 4px var(--paper-2); }
-.deflist--gloss dt { scroll-margin-top: 24px; align-self: start; }
-
-/* Glossary page entries (issue 160): lede, then a table, bullets,
-   "See also" and "Read more" sources in small type. */
-.deflist--gloss dd > * + * { margin-top: 8px; }
-.deflist--gloss dd p { margin: 0; }
-.gentry__points { margin: 0; padding-left: 1.1em; }
-.gentry__points li + li { margin-top: 4px; }
-.gentry__wrap { overflow-x: auto; }
-.gentry__table { border-collapse: collapse; font: 400 var(--fs-ui)/1.4 var(--sans); min-width: 100%; }
-.gentry__table th, .gentry__table td { text-align: left; vertical-align: top; padding: 6px 12px 6px 0; border-bottom: 1px solid var(--rule); }
-.gentry__table thead th { font-weight: 600; color: var(--muted); font-size: var(--fs-sm); border-bottom-color: var(--ink); }
+/* Glossary page entries (issue 160): one column, a serif term over its
+   definition, a hairline between entries. Tables, bullets and links keep the
+   body size; only the small labels (Related, Learn more) are smaller. */
+#glossary .deflist--gloss { display: block; margin: 0 0 8px; }
+#glossary .deflist--gloss dt {
+  display: block;
+  margin: 0;
+  padding: 22px 0 6px;
+  border-top: 1px solid var(--rule);
+  font: var(--display-weight) var(--fs-h3)/1.25 var(--display);
+  font-stretch: var(--display-stretch);
+  color: var(--ink);
+  scroll-margin-top: 24px;
+}
+#glossary .deflist--gloss dt:first-child { border-top: 0; padding-top: 6px; }
+#glossary .deflist--gloss dt.is-target { box-shadow: inset 3px 0 0 var(--link); padding-left: 12px; background: none; }
+#glossary .deflist--gloss dd {
+  margin: 0;
+  padding: 0 0 22px;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+#glossary .deflist--gloss dd > * + * { margin-top: 12px; }
+#glossary .deflist--gloss dd p { margin-bottom: 0; }
+#glossary .gentry__lede { color: var(--ink); }
+#glossary .deflist--gloss dd a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.gentry__points { margin: 0; padding-left: 1.2em; }
+.gentry__points li + li { margin-top: 6px; }
+.gentry__table { width: 100%; border-collapse: collapse; font: inherit; line-height: 1.5; }
+.gentry__table th, .gentry__table td { text-align: left; vertical-align: top; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--rule); }
+.gentry__table th:last-child, .gentry__table td:last-child { padding-right: 0; }
+.gentry__table thead th { font-weight: 600; color: var(--ink); border-bottom: 1px solid var(--ink); }
 .gentry__table tbody th { font-weight: 700; color: var(--ink); white-space: nowrap; }
-.gentry__see, .gentry__src { font-size: var(--fs-sm); color: var(--muted); }
-.gentry__see a, .gentry__src a { color: var(--link); }
-.gentry__map { font: 600 var(--fs-ui) var(--sans); }
-.gentry__map a { display: inline-flex; align-items: center; min-height: 24px; color: var(--link); text-decoration: none; }
-.gentry__map a:hover { text-decoration: underline; }
+.gentry__label { margin: 0; font: 700 var(--fs-xs)/1.4 var(--sans); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--muted); }
+.gentry__see .gentry__label { margin-right: 6px; }
+.gentry__more ul { list-style: none; margin: 4px 0 0; padding: 0 !important; }
+.gentry__more li { margin: 0; }
+.gentry__more li a { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; text-decoration: none !important; font-weight: 600; }
+.gentry__more li a:hover { text-decoration: underline !important; }
+/* Phones: each table row stacks, its column names as labels. */
+@media (max-width: 600px) {
+  .gentry__table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .gentry__table tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .gentry__table tbody tr:first-child { border-top: 1px solid var(--ink); }
+  .gentry__table th, .gentry__table td { display: block; padding: 0; border: 0; }
+  .gentry__table tbody th { margin-bottom: 4px; }
+  .gentry__table td + td { margin-top: 6px; }
+  .gentry__table td::before { content: attr(data-label); display: block; font: 700 var(--fs-xs)/1.4 var(--sans); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--muted); }
+}
 
 /* Glossary page: find-a-term box, under the jump links. */
 .glossfind { margin: 16px 0 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
@@ -2482,10 +2512,6 @@ body[data-mapkeys="on"] .keyhint { display: block; }
 .jumps a:hover { border-bottom-color: var(--ink); }
 .jumps span { margin-left: 3px; font-weight: 400; color: var(--muted); font-size: var(--fs-sm); }
 #glossary .section__hed { scroll-margin-top: 16px; }
-/* One definition column for every group, so the page reads as one list. */
-@media (min-width: 601px) {
-  #glossary .deflist--gloss { grid-template-columns: 15em 1fr; }
-}
 
 /* A short pointer under a section's intro: "These counts have limits…" */
 .article .aside { font-size: var(--fs-body); color: var(--ink-2); padding-left: 12px; border-left: 2px solid var(--rule); }
