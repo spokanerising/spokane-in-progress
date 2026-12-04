@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-04T06:16:39.255725+00:00",
+ "builtAt": "2026-12-04T06:29:19.294952+00:00",
  "projects": {
   "B2607616BLDC": [
    "MHIG Sinto Multi-Family: stage moved from Approved to Under Construction by the city's permit records (water meter permit filed since the building permit). Nothing to do unless that's wrong."
@@ -12,12 +12,6 @@
   ],
   "hand-st-agnes-family-haven": [
    "St. Agnes Family Haven: stage moved from Approved to Complete by the city's permit records (every building permit is finaled). Nothing to do unless that's wrong."
-  ],
-  "city-b25m0111pdev": [
-   "Hamblen Condos: you set 16 units; city monthly permit report (as of 2026-08-01) now says 8. Yours is shown."
-  ],
-  "city-b26m0029pdev": [
-   "Maxwell Apartments: you set 24 units; city monthly permit report (as of 2026-08-01) now says 18. Yours is shown."
   ],
   "city-b2604501bldc": [
    "3203 E 27th Ave: you set the stage to Applied; the city's permit records show Under Construction, so it's shown as Under Construction."
