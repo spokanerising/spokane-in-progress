@@ -259,9 +259,11 @@ with sync_playwright() as pw:
     # project click still works, and Back closes it
     page.locator(".card").first.click()
     check(page.evaluate("state.selected") is not None and "p" in params(page), "project opens")
+    page.mouse.move(2, 2); page.locator("#pfull-open").click(); page.wait_for_selector("#pfull .pfull__body")   # Full details (issue 164)
     check(page.locator("#site dt", has_text="Zoning").count() == 1, "zoning shown on the project page")
     check(page.locator("#neighborhood dt", has_text="Frequent transit").count() == 1, "transit shown")
     page.screenshot(path=f"{OUT}/06-detail.png")
+    page.keyboard.press("Escape"); page.wait_for_selector("#pfull", state="hidden")
     page.go_back()
     check(page.evaluate("state.selected") is None, "back closes")
 
