@@ -1627,42 +1627,6 @@
   ]
  },
  {
-  "key": "B2510793BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2510793BLDR"
-  ],
-  "name": "724 W York Ave",
-  "address": "724 W York Ave",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "New Detached ADU - CHECK BUILDER STATUS",
-  "parcelId": "",
-  "reportUrl": "",
-  "url": "",
-  "neighborhood": "",
-  "projectType": "House + ADU",
-  "onCityMap": false,
-  "lat": 47.681462,
-  "lng": -117.422931,
-  "found": [
-   {
-    "label": "Pin from the address"
-   }
-  ],
-  "partOf": {
-   "id": "city-b2510792bldr",
-   "name": "York Duplexes"
-  },
-  "confidence": "likely",
-  "unsure": [
-   "may be part of York Duplexes",
-   "no parcel"
-  ]
- },
- {
   "key": "B2506415BLDR",
   "source": "monthly permit report (Raw Data, as of 2026-03-01)",
   "permits": [

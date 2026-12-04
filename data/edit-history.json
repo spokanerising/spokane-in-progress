@@ -870,5 +870,19 @@
    "unset": [],
    "note": "Added from the permit list (monthly permit report (PDEV-MFTEs, as of 2026-03-01))"
   }
+ ],
+ "city-b2510792bldr": [
+  {
+   "at": "2026-12-04T07:01:26Z",
+   "file": "2026/12/20261204T070126Z-city-b2510792bldr-ca11c9.json",
+   "set": {
+    "addPermits": [
+     "B2510793BLDR"
+    ]
+   },
+   "was": {},
+   "unset": [],
+   "note": "Added from the permit list (monthly permit report (Raw Data, as of 2026-03-01))"
+  }
  ]
 }
