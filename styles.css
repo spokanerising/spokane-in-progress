@@ -2464,7 +2464,7 @@ body[data-mapkeys="on"] .keyhint { display: block; }
 .gentry__see, .gentry__src { font-size: var(--fs-sm); color: var(--muted); }
 .gentry__see a, .gentry__src a { color: var(--link); }
 .gentry__map { font: 600 var(--fs-ui) var(--sans); }
-.gentry__map a { color: var(--link); text-decoration: none; }
+.gentry__map a { display: inline-flex; align-items: center; min-height: 24px; color: var(--link); text-decoration: none; }
 .gentry__map a:hover { text-decoration: underline; }
 
 /* Glossary page: find-a-term box, under the jump links. */
