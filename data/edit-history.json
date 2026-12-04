@@ -829,30 +829,34 @@
    "note": ""
   }
  ],
- "plat-york-duplexes": [
+ "city-b2516743bldr": [
   {
-   "at": "2026-12-04T02:19:53Z",
-   "file": "2026/12/20261204T021953Z-plat-york-duplexes-71d462.json",
+   "at": "2026-12-04T02:20:11Z",
+   "file": "2026/12/20261204T022011Z-city-b2516743bldr-c99c8d.json",
    "set": {
     "addPermits": [
-     "B2510792BLDR"
+     "B24M0049PDEV",
+     "B2507193BLDR",
+     "B2516767BLDR"
     ]
    },
    "was": {},
    "unset": [],
-   "note": "Added from the permit list (monthly permit report (Raw Data, as of 2026-03-01))"
-  },
+   "note": "Added from the permit list (monthly permit report (PDEV-MFTEs, as of 2026-03-01) · monthly permit report (Raw Data, as of 2026-03-01))"
+  }
+ ],
+ "city-b2516195bldc": [
   {
-   "at": "2026-12-04T02:19:57Z",
-   "file": "2026/12/20261204T021957Z-plat-york-duplexes-078bd9.json",
+   "at": "2026-12-04T02:21:33Z",
+   "file": "2026/12/20261204T022133Z-city-b2516195bldc-ea1afe.json",
    "set": {
-    "addPermits": [
-     "B2510793BLDR"
-    ]
+    "description": "New 3 story 4 unit building with site work. B24M0024PDEV"
    },
-   "was": {},
+   "was": {
+    "description": "New 3 story 4 unit building with site work."
+   },
    "unset": [],
-   "note": "Added from the permit list (monthly permit report (Raw Data, as of 2026-03-01))"
+   "note": ""
   }
  ]
 }

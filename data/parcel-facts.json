@@ -164,6 +164,7 @@
   "35201.5323": {"asmtYear": 2027, "checked": "2026-11-29", "landValue": 100000, "sale": {"date": "2026-10-05", "deed": "Other", "excise": "202612332", "price": 85000.0}, "use": "Vacant Land", "vacant": true},
   "35203.1406": {"asmtYear": 2027, "checked": "2026-11-29", "landValue": 95000, "sale": {"date": "2019-08-28", "deed": "Statutory Warranty Deed", "excise": "201913292", "price": 230000.0}, "use": "Two-to-Four Unit", "vacant": false},
   "35203.2402": {"asmtYear": 2027, "checked": "2026-11-29", "landValue": 85000, "sale": {"date": "2016-07-18", "deed": "Statutory Warranty Deed", "excise": "201610589", "price": 157000.0}, "use": "Single Unit", "vacant": true},
+  "35203.2403": {"asmtYear": 2027, "checked": "2026-12-04", "landValue": 85000, "sale": {"date": "2016-07-18", "deed": "Statutory Warranty Deed", "excise": "201610589", "price": 157000.0}, "use": "Vacant Land", "vacant": true},
   "35203.4702": {"asmtYear": 2027, "checked": "2026-12-02", "landValue": 200000, "sale": {"date": "2026-09-30", "deed": "Statutory Warranty Deed", "excise": "202612087", "price": 196000.0}, "use": "Vacant Land", "vacant": true},
   "35204.0203": {"asmtYear": 2027, "checked": "2026-11-29", "landValue": 95000, "use": "Two-to-Four Unit", "vacant": false},
   "35204.0611": {"asmtYear": 2027, "checked": "2026-12-02", "landValue": 95000, "sale": {"date": "2021-04-19", "deed": "Statutory Warranty Deed", "excise": "202105917", "price": 55000.0}, "use": "Vacant Land", "vacant": true},

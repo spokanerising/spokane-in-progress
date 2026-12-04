@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-04T02:21:16.433037+00:00",
+ "builtAt": "2026-12-04T02:23:52.017762+00:00",
  "projects": {
   "B2607616BLDC": [
    "MHIG Sinto Multi-Family: stage moved from Approved to Under Construction by the city's permit records (water meter permit filed since the building permit). Nothing to do unless that's wrong."
@@ -24,22 +24,16 @@
   ]
  },
  "other": [
-  "The city's permit map didn't answer (HTTP Error 403: Forbidden). Used the copy from 2026-12-04T02:19:06+00:00; stages may be a day behind.",
-  "The city's plat map didn't answer (HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound). Used the copy from 2026-12-04T02:19:07+00:00.",
-  "Garnet 4-Plex: no parcel_id, and the city's permit map doesn't have B2618273BLDC. Fill lat/lng in by hand. Skipped.",
   "15th Ave Townhouses: no parcel_id, and the city's permit map doesn't have B25M0017PDEV. Fill lat/lng in by hand. Skipped.",
   "15th & Helena Duplexes: no parcel_id, and the city's permit map doesn't have B25M0026PDEV. Fill lat/lng in by hand. Skipped.",
-  "1777 E Upriver Dr: no parcel_id, and the city's permit map doesn't have B2600350BLDC. Fill lat/lng in by hand. Skipped.",
   "Canyon Bluff Apartments: no parcel_id, and the city's permit map doesn't have B25M0067PDEV. Fill lat/lng in by hand. Skipped.",
   "Casa Mia: no parcel_id, and the city's permit map doesn't have B24M0152PDEV. Fill lat/lng in by hand. Skipped.",
   "Chestnut St Apartments: no parcel_id, and the city's permit map doesn't have B25M0002PDEV. Fill lat/lng in by hand. Skipped.",
   "Crescent Building COU: no parcel_id, and the city's permit map doesn't have B23M0059PDEV. Fill lat/lng in by hand. Skipped.",
-  "Hifumi-en Housing: no parcel_id, and the city's permit map doesn't have B21M0114PDEV. Fill lat/lng in by hand. Skipped.",
   "Red Band Apartments: no parcel_id, and the city's permit map doesn't have B22M0118PDEV. Fill lat/lng in by hand. Skipped.",
   "River Ridge Apartments: no parcel_id, and the city's permit map doesn't have B23M0096PDEV. Fill lat/lng in by hand. Skipped.",
   "Spokane Falls Multi-Family Mixed Use: no parcel_id, and the city's permit map doesn't have B22M0084PDEV. Fill lat/lng in by hand. Skipped.",
   "Stirling Heights Townhomes (27 bldgs): no parcel_id, and the city's permit map doesn't have B26M0031PDEV. Fill lat/lng in by hand. Skipped.",
-  "The James Apartments COU/Addition: no parcel_id, and the city's permit map doesn't have B2510088BLDC. Fill lat/lng in by hand. Skipped.",
   "Monthly: Kendall Yards Mixed Use-Active Adult (200 units) has no street address. It's in the admin page's list to place by hand.",
   "Monthly: Canyon Bluff Apartments (168 units) has no street address. It's in the admin page's list to place by hand.",
   "Monthly: Stirling Heights Townhomes (27 bldgs) (111 units) has no street address. It's in the admin page's list to place by hand.",
@@ -63,10 +57,9 @@
   "Awards: Cornerstone Courtyard isn't on the map and has no address to place it.",
   "Awards: Chalice Place isn't on the map and has no address to place it.",
   "Edit 2026/11/20261128T194714Z-city-b2600511bldc-949bc2.json for \"city-b2600511bldc\": no project has that id or any of its permit numbers. Not applied.",
-  "4 projects left the map in this build (from 241 to 238). Check that a city service didn't fail.",
-  "No longer on the map: Garnet 4-Plex (\"B2618273BLDC\", Applied on the last build). Nothing to do if that's expected.",
-  "No longer on the map: 1777 E Upriver Dr (\"hand-1777-e-upriver-dr\", Approved on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Hifumi-en Housing (\"hand-hifumi-en-housing\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: The James Apartments COU/Addition (\"hand-the-james-apartments-cou-addition\", Applied on the last build). Nothing to do if that's expected."
+  "Edit 2026/12/20261204T021953Z-plat-york-duplexes-71d462.json for \"plat-york-duplexes\": no project has that id, and the edit lists no permit numbers. Not applied.",
+  "Edit 2026/12/20261204T021957Z-plat-york-duplexes-078bd9.json for \"plat-york-duplexes\": no project has that id, and the edit lists no permit numbers. Not applied.",
+  "No longer on the map: The Crest at Riverview Apartments (\"monthly-b2600350\", Applied on the last build). Nothing to do if that's expected.",
+  "No longer on the map: York Duplexes (\"plat-york-duplexes\", Applied on the last build). Nothing to do if that's expected."
  ]
 }

@@ -12,6 +12,7 @@
   <url><loc>https://projects.spokanerising.com/p/B2609573BLDC/</loc></url>
   <url><loc>https://projects.spokanerising.com/p/B2609576BLDC/</loc></url>
   <url><loc>https://projects.spokanerising.com/p/B2610856BLDC/</loc></url>
+  <url><loc>https://projects.spokanerising.com/p/B2618273BLDC/</loc></url>
   <url><loc>https://projects.spokanerising.com/p/B26M0060PDEV/</loc></url>
   <url><loc>https://projects.spokanerising.com/p/B26M0062PDEV/</loc></url>
   <url><loc>https://projects.spokanerising.com/p/B26M0063PDEV/</loc></url>
@@ -72,6 +73,7 @@
   <url><loc>https://projects.spokanerising.com/p/city-b2508117bldc/</loc></url>
   <url><loc>https://projects.spokanerising.com/p/city-b2510514bldr/</loc></url>
   <url><loc>https://projects.spokanerising.com/p/city-b2510687bldr/</loc></url>
+  <url><loc>https://projects.spokanerising.com/p/city-b2510792bldr/</loc></url>
   <url><loc>https://projects.spokanerising.com/p/city-b2511463bldr/</loc></url>
   <url><loc>https://projects.spokanerising.com/p/city-b2511997bldc/</loc></url>
   <url><loc>https://projects.spokanerising.com/p/city-b2512924bldc/</loc></url>
@@ -160,6 +162,7 @@
   <url><loc>https://projects.spokanerising.com/p/hand-1018-e-desmet-ave/</loc></url>
   <url><loc>https://projects.spokanerising.com/p/hand-103-w-18th/</loc></url>
   <url><loc>https://projects.spokanerising.com/p/hand-1527-s-walnut/</loc></url>
+  <url><loc>https://projects.spokanerising.com/p/hand-1777-e-upriver-dr/</loc></url>
   <url><loc>https://projects.spokanerising.com/p/hand-25th-avenue-apartments/</loc></url>
   <url><loc>https://projects.spokanerising.com/p/hand-2827-w-everett-ave/</loc></url>
   <url><loc>https://projects.spokanerising.com/p/hand-3626-e-25th/</loc></url>
@@ -167,16 +170,17 @@
   <url><loc>https://projects.spokanerising.com/p/hand-721-s-ivory/</loc></url>
   <url><loc>https://projects.spokanerising.com/p/hand-7811-n-warren-ln/</loc></url>
   <url><loc>https://projects.spokanerising.com/p/hand-desmet-student-housing/</loc></url>
+  <url><loc>https://projects.spokanerising.com/p/hand-hifumi-en-housing/</loc></url>
   <url><loc>https://projects.spokanerising.com/p/hand-legacy-co-khinda-apartments/</loc></url>
   <url><loc>https://projects.spokanerising.com/p/hand-misty-townhomes/</loc></url>
   <url><loc>https://projects.spokanerising.com/p/hand-st-agnes-family-haven/</loc></url>
+  <url><loc>https://projects.spokanerising.com/p/hand-the-james-apartments-cou-addition/</loc></url>
   <url><loc>https://projects.spokanerising.com/p/mfte-2002-n-monroe-st/</loc></url>
   <url><loc>https://projects.spokanerising.com/p/mfte-2517-e-upriver-dr/</loc></url>
   <url><loc>https://projects.spokanerising.com/p/monthly-b23m0147pdev/</loc></url>
   <url><loc>https://projects.spokanerising.com/p/monthly-b2403380bldc/</loc></url>
   <url><loc>https://projects.spokanerising.com/p/monthly-b24m0090pdev/</loc></url>
   <url><loc>https://projects.spokanerising.com/p/monthly-b2503736/</loc></url>
-  <url><loc>https://projects.spokanerising.com/p/monthly-b2600350/</loc></url>
   <url><loc>https://projects.spokanerising.com/p/monthly-b2601077/</loc></url>
   <url><loc>https://projects.spokanerising.com/p/plat-14th-ave-ferris-ct/</loc></url>
   <url><loc>https://projects.spokanerising.com/p/plat-15th-ave-helena-st/</loc></url>
@@ -241,7 +245,6 @@
   <url><loc>https://projects.spokanerising.com/p/plat-thor-townhomes/</loc></url>
   <url><loc>https://projects.spokanerising.com/p/plat-west-queen-avenue/</loc></url>
   <url><loc>https://projects.spokanerising.com/p/plat-wolf/</loc></url>
-  <url><loc>https://projects.spokanerising.com/p/plat-york-duplexes/</loc></url>
   <url><loc>https://projects.spokanerising.com/n/audubon-downriver/</loc></url>
   <url><loc>https://projects.spokanerising.com/n/balboa-south-indian-trail/</loc></url>
   <url><loc>https://projects.spokanerising.com/n/bemiss/</loc></url>
