@@ -1,0 +1,24 @@
+# Spokane in Progress
+
+> A map and database of every housing project of two or more homes in Spokane, Washington, from the first pre-development meeting with the city through completion. Updated every morning from the City of Spokane's permit records, plus a hand-kept list. Produced by Anthony Gill, writer of Spokane Rising, as an independent project, not affiliated with the City of Spokane.
+
+Each project, neighborhood council, City Council district and frequent developer or architect has its own page with the facts written out. Stages: Pre-application (proposed), Applied (in permit review), Approved, Under construction, Complete, Stalled. "Homes" means housing units. Some figures are estimates, marked "est." on the pages; the About page explains how, and what the records can't tell us.
+
+## Key pages
+
+- [Every project](https://projects.spokanerising.com/projects/): every current project in one table, grouped by stage, with links to each project and area page
+- [Map](https://projects.spokanerising.com/): the interactive map (needs JavaScript)
+- [Stats](https://projects.spokanerising.com/stats): totals and charts, including progress toward Spokane's 2046 housing target
+- [About](https://projects.spokanerising.com/about): how projects are found, sorted and checked, the sources, and the limits of the data
+- [Glossary](https://projects.spokanerising.com/glossary): stages, building types, permit kinds and incentives in plain English
+
+## Data
+
+- [projects.csv](https://projects.spokanerising.com/projects.csv): every project, one row each, stable column names
+- [projects.json](https://projects.spokanerising.com/projects.json): everything the map uses
+
+## Use and citation
+
+The data is licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit it as: "Spokane in Progress, projects.spokanerising.com, by Anthony Gill." When citing one project, link to its own page (projects.spokanerising.com/p/<id>/). Corrections: spokanerising@gmail.com.
+
+AI training crawlers are asked not to crawl these pages (see robots.txt). Search engines and AI answer tools are welcome.

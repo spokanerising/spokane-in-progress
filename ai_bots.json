@@ -1,0 +1,16 @@
+{
+  "_note": "Issue #89, decision B: training crawlers are turned away; search and answer bots are welcome. ai_bots.py writes robots.txt from this list, and functions/_middleware.js answers the same crawlers with a 403 (tests/test_bots.py checks the two lists match). Checked against each company's crawler page Dec. 3, 2026.",
+  "blocked": [
+    {"token": "GPTBot", "company": "OpenAI", "note": "Training. OAI-SearchBot and ChatGPT-User stay allowed.", "source": "https://developers.openai.com/api/docs/bots"},
+    {"token": "ClaudeBot", "company": "Anthropic", "note": "Training. Claude-SearchBot and Claude-User stay allowed.", "source": "https://support.claude.com/en/articles/8896518"},
+    {"token": "Google-Extended", "company": "Google", "note": "A robots.txt switch for Gemini training, not a crawler, so the server never sees it. Googlebot keeps crawling for Search.", "robotsOnly": true, "source": "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers"},
+    {"token": "Applebot-Extended", "company": "Apple", "note": "A robots.txt switch for Apple's model training. Applebot (Siri, Spotlight) stays allowed.", "robotsOnly": true, "source": "https://support.apple.com/en-us/119829"},
+    {"token": "CCBot", "company": "Common Crawl", "note": "Its archive is a main source of training data.", "source": "https://commoncrawl.org/ccbot"},
+    {"token": "Bytespider", "company": "ByteDance", "note": "Training. Known to ignore robots.txt, so the server block matters most here.", "source": "https://darkvisitors.com/agents/bytespider"},
+    {"token": "meta-externalagent", "company": "Meta", "note": "Training. facebookexternalhit (link previews) stays allowed.", "source": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers"},
+    {"token": "cohere-training-data-crawler", "company": "Cohere", "note": "Training.", "source": "https://darkvisitors.com/agents/cohere-training-data-crawler"},
+    {"token": "CohereBot", "company": "Cohere", "note": "Training (named in Cohere's own crawler page).", "source": "https://docs.cohere.com/docs/cohere-web-crawlers"}
+  ],
+  "allowed": ["Googlebot", "Bingbot", "OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User", "PerplexityBot",
+              "Perplexity-User", "Applebot", "DuckDuckBot", "facebookexternalhit", "Bluesky Cardyb", "LinkedInBot", "Slackbot"]
+}
