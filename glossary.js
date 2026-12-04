@@ -1,6 +1,12 @@
 // Glossary: dotted-underlined terms that open a short definition, and the
 // full list on the Glossary page (/glossary, glossary.html). Definitions live in glossary.json.
 //
+// Each term has a `definition` (the lede). Optional, Glossary page only:
+// `points` (bullets), `table` ({head, rows}), `see` (related term ids) and
+// `sources` ([{label, url}], "Read more"). The popover shows `short`, a teaser;
+// a definition longer than LONG characters with no `short` shows its first
+// sentence instead (issue 160).
+//
 //   Gloss.term(id, html)   wrap already-escaped html in a term button
 //   Gloss.stage(status) / Gloss.type(buildingType) / Gloss.permitKind(type) /
 //   Gloss.permitStatus(status)   the glossary id for a value, or ""
@@ -9,6 +15,7 @@
 (function () {
   "use strict";
 
+  const LONG = 280;
   let data = null, loading = null;
   const byId = {};
   function load() {
@@ -34,7 +41,7 @@
     "Under Construction": "under-construction", Complete: "complete", Stalled: "stalled",
   };
   const TYPE = {
-    Townhomes: "townhomes", "Cottage housing": "cottage-housing", "House + ADU": "adu",
+    Townhomes: "townhomes", "Cottage housing": "cottage-housing", "House + ADU": "house-adu",
     "Conversion or addition": "conversion", "Senior & group living": "senior-group", "Middle housing": "middle-housing",
   };
   const KIND = {
@@ -57,6 +64,21 @@
     if (v === "closed") return "closed";
     return "";
   }
+
+  // The popover's text: the teaser, or the first sentence of a long definition.
+  // Abbreviations (U.S., Jan.) don't end a sentence.
+  function firstSentence(text) {
+    const re = /[.!?](?=\s+[A-Z“"(])/g;
+    let m;
+    while ((m = re.exec(text))) {
+      const before = text.slice(0, m.index + 1);
+      if (/(?:\b[A-Z]\.|\b(?:Jan|Feb|Mar|Apr|Aug|Sept|Oct|Nov|Dec|St|No|Mr|Ms|Dr)\.)$/.test(before)) continue;
+      return before;
+    }
+    return text;
+  }
+  const teaser = (t) => t.short || (t.definition.length > LONG ? firstSentence(t.definition) : t.definition);
+  const hasMore = (t) => teaser(t) !== t.definition || !!(t.points || t.table || t.see || t.sources);
 
   // ---- the popover ---------------------------------------------------------
   let pop = null, openFor = null, pinned = false, hoverTimer = 0, leaveTimer = 0, openAt = null;
@@ -97,9 +119,10 @@
     ensurePop();
     const more = onGlossaryPage() ? `#g-${t.id}` : `/glossary#g-${t.id}`;
     pop.setAttribute("aria-label", t.term);
+    const label = hasMore(t) ? "Read more" : "All terms";
     pop.innerHTML = `<p class="glosspop__term">${esc(t.term)}</p>
-      <p class="glosspop__def">${esc(t.definition)}</p>
-      <a class="glosspop__more" href="${more}">All terms <span aria-hidden="true">→</span></a>`;
+      <p class="glosspop__def">${esc(teaser(t))}</p>
+      <a class="glosspop__more" href="${more}">${label} <span aria-hidden="true">→</span></a>`;
     pop.hidden = false;
     place(button);
     openFor = button;
@@ -183,8 +206,9 @@
       <section class="section" aria-labelledby="${esc(g.id)}">
         <h2 class="section__hed" id="${esc(g.id)}">${esc(g.title)}</h2>
         <dl class="deflist deflist--gloss">${g.terms.map((t) =>
-          `<dt id="g-${esc(t.id)}">${esc(t.term)}</dt><dd>${esc(t.definition)}</dd>`).join("")}</dl>
+          `<dt id="g-${esc(t.id)}">${esc(t.term)}</dt><dd>${entry(t)}</dd>`).join("")}</dl>
       </section>`).join("");
+    filter(box);
     // Arriving from a link to a term or group: the target exists only now.
     // Later jumps within the page highlight the term they land on.
     const mark = (scroll) => {
@@ -198,11 +222,58 @@
     window.addEventListener("hashchange", () => mark(false));
   }
 
+  // One term's full entry: lede, then any table, bullets, related terms and sources.
+  function entry(t) {
+    let html = `<p>${esc(t.definition)}</p>`;
+    if (t.table && t.table.head && t.table.rows) {
+      html += `<div class="gentry__wrap"><table class="gentry__table"><thead><tr>${t.table.head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead>
+        <tbody>${t.table.rows.map((r) => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    }
+    if (t.points && t.points.length) html += `<ul class="gentry__points">${t.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+    const see = (t.see || []).filter((id) => byId[id]);
+    if (see.length) {
+      html += `<p class="gentry__see">See also: ${see.map((id) => `<a href="#g-${esc(id)}">${esc(byId[id].term)}</a>`).join(", ")}</p>`;
+    }
+    const src = (t.sources || []).filter((x) => x && x.label && /^https:\/\//.test(x.url || ""));
+    if (src.length) {
+      html += `<p class="gentry__src">Read more: ${src.map((x) =>
+        `<a class="no-num" href="${esc(x.url)}" rel="noopener" target="_blank">${esc(x.label)}<span class="visually-hidden"> (opens in a new tab)</span></a>`).join(" · ")}</p>`;
+    }
+    return html;
+  }
+
+  // The Glossary page's filter box: hides terms (and whole groups) that don't
+  // match. Matches the term and every word of its entry.
+  function filter(box) {
+    const input = document.getElementById("glossary-filter");
+    const note = document.getElementById("glossary-count");
+    if (!input) return;
+    const total = box.querySelectorAll("dt").length;
+    const run = () => {
+      const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      box.querySelectorAll("section").forEach((sec) => {
+        let any = false;
+        sec.querySelectorAll("dt").forEach((dt) => {
+          const dd = dt.nextElementSibling;
+          const text = `${dt.textContent} ${dd.textContent}`.toLowerCase();
+          const hit = words.every((w) => text.includes(w));
+          dt.hidden = dd.hidden = !hit;
+          if (hit) { any = true; shown++; }
+        });
+        sec.hidden = !any;
+      });
+      if (note) note.textContent = words.length ? (shown ? `${shown} of ${total} terms` : "No terms match.") : "";
+    };
+    input.addEventListener("input", run);
+    if (input.value) run();
+  }
+
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire);
   else wire();
 
   window.Gloss = {
-    load, term, list,
+    load, term, list, teaser, LONG,
     stage: (s) => STAGE[s] || "",
     type: (t) => TYPE[t] || "",
     permitKind: (t) => KIND[t] || "",

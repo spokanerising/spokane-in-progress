@@ -24,6 +24,9 @@
   const MONTH = "(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\\.?";
   // Dates ("Nov. 27, 2026", "July 16"), years alone ("2026", "Q3 2025") and quarters.
   const DATE = new RegExp(`\\b${MONTH}\\s+\\d{1,2}(?:,\\s*\\d{4})?|\\bQ[1-4]\\b|\\b(?:19|20)\\d{2}\\b`, "g");
+  // Names and citations that contain digits but aren't quantities (issue 160):
+  // "RCW 84.14", "SMC 17C.111", "Parking 2 People", "Senate Bill 6120", "Opportunity Zones 2.0".
+  const NAME = /\b(?:RCW|WAC|SMC|ESSB|E2SHB|SB|HB)\s+[\dA-Z][\dA-Z.-]*|\bParking 2 People\b|\b(?:Senate|House) Bill \d+|\b(?:Opportunity Zones|OZ) \d\.\d/g;
   // A figure: optional $, digits with thousands commas, a decimal part, an optional %, ½ or ¼.
   const FIGURE = /\$?\d[\d,]*(?:\.\d+)?%?|[½¼¾]/g;
 
@@ -46,6 +49,7 @@
     // Mark the spans that are dates, then wrap every figure outside them.
     const blocked = [];
     text.replace(DATE, (m, i) => { blocked.push([i, i + m.length]); return m; });
+    text.replace(NAME, (m, i) => { blocked.push([i, i + m.length]); return m; });
     const hits = [];
     text.replace(FIGURE, (m, i) => {
       const end = i + m.length;
