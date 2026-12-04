@@ -1190,6 +1190,58 @@ def field(label, value, kind="text"):
     return {"label": label, "value": value, "kind": kind}
 
 
+PARCEL_PERMIT_YEARS = 4     # how far back a parcel's permits can belong to a permit-less project
+
+
+def link_parcel_permits(projects, records, by_parcel, weekly, history, today=None):
+    """Permits for projects that came in with no permit numbers (incentive
+    contracts, monthly-report rows, hand-added projects), now that they have
+    a parcel: the building, change-of-use and pre-development records on
+    that parcel from the last few years that no other project has claimed
+    (issue 155). They give the page its permit list and application link,
+    and can move its stage forward -- never back. Plats are left to plats.py."""
+    today = today or date.today()
+    cutoff = date(today.year - PARCEL_PERMIT_YEARS, today.month, min(today.day, 28)).isoformat()
+    claimed = {n.upper() for p in projects for n in p.get("permitNumbers") or []}
+    notes = []
+    for p in projects:
+        if p.get("permitNumbers") or p.get("id", "").startswith("plat"):
+            continue
+        pins = set(p.get("parcels") or []) | ({p["parcelId"]} if p.get("parcelId") else set())
+        here = [r for pin in pins for r in by_parcel.get(pin, [])]
+        # The contract or report already says it's housing, so its building
+        # records count as housing even when their wording doesn't.
+        own = [dict(r, housing=True) for r in here
+               if r.get("kind") in ("building", "predev") and r["id"].upper() not in claimed
+               and (r.get("opened") or "") >= cutoff]
+        if not own:
+            continue
+        ids = {r["id"] for r in own}
+        siblings = [r for r in here if r["id"] not in ids]
+        shown = shown_permits(own, siblings, [])
+        p["permits"] = shown
+        p["permitNumbers"] = [x["id"] for x in shown]
+        claimed |= {r["id"].upper() for r in own}
+        fields = p.setdefault("fields", [])
+        url = main_permit_url(shown)
+        if url and not any(f.get("label") == "Permit application" for f in fields):
+            at = next((i + 1 for i, f in enumerate(fields) if f.get("label") == "Housing units"), len(fields))
+            fields.insert(at, field("Permit application", url, kind="link"))
+        city_stage, _, _, _, evidence = cr.assess(own, siblings, weekly)
+        if city_stage and p.get("status") != "Stalled" and stage_rank(city_stage) > stage_rank(p.get("status")):
+            notes.append(f'{p.get("name") or p["id"]}: stage moved from {p.get("status")} to {city_stage} '
+                         f'by permits on its parcel ({"; ".join(evidence)}).')
+            p["status"] = city_stage
+            p["stageSource"] = "city permit records on its parcel: " + "; ".join(evidence)
+            fallback = max((r.get("opened") or "" for r in own), default="") or today.isoformat()
+            p["statusUpdated"] = since_for(history, p["id"], city_stage, fallback)
+            for f in fields:
+                if f.get("label") == "Stage":
+                    f["value"] = city_stage
+        print(f"Permits by parcel: {p['id']} gets {', '.join(sorted(ids))}")
+    return notes
+
+
 def main():
     review_queue.reset()
     rows = load_rows()
@@ -1680,6 +1732,8 @@ def main():
     # Parcel numbers for projects that only came with an address, from the
     # county parcel under their pin, before the lot and parcel facts need them.
     soft("Parcel numbers from addresses", fill_parcels, projects, geocache)
+    # ...and, with a parcel, the permits on it for projects that had none.
+    soft("Permits by parcel", link_parcel_permits, projects, records, by_parcel, city, history)
     soft("Lot size, zoning and transit", site_facts.assign, projects, records, cr.kind_of)
     # What's on the site, assessed land value and the last sale, from the
     # County Assessor, by the parcels site_facts found (see parcel_facts.py).

@@ -97,3 +97,43 @@ finally:
     build.net.urlopen = real
 
 print(f"parcel from pin: {ok} checks passed")
+
+# ---- Permits by parcel (issue 155): permit-less projects pick up the
+# building and pre-development records on their parcel.
+def rec(i, t, kind, opened, status="Issued", parcel="35201.0111", housing=False):
+    return {"id": i, "type": t, "kind": kind, "opened": opened, "status": status, "parcel": parcel,
+            "notes": "", "address": "", "aca": f"https://aca/{i}", "lat": None, "lng": None, "housing": housing}
+recs = [rec("B2415022BLDC", "Commercial Change of Use", "building", "2024-08-21"),
+        rec("B2419358ELEC", "Electrical ePermit", "trade", "2024-10-28"),
+        rec("B1900001BLDC", "Commercial Building New", "building", "2019-01-01"),        # too old
+        rec("B2500002BLDC", "Commercial Building New", "building", "2025-01-01", parcel="35201.0222")]  # claimed
+by_parcel = build.by_parcel_index({r["id"]: r for r in recs})
+stage_calls = []
+real_assess = build.cr.assess
+build.cr.assess = lambda own, sib, wk: (stage_calls.append(([r["id"] for r in own], [r["id"] for r in sib]))
+                                        or ("Under Construction", 0, 0, 0, ["building permit issued"]))
+try:
+    ps = [{"id": "conversion-411", "name": "411 W 1st", "parcelId": "35201.0111", "status": "Pre-Application",
+           "permitNumbers": [], "permits": [], "fields": [{"label": "Stage", "value": "Pre-Application"},
+                                                          {"label": "Housing units", "value": "40"}]},
+          {"id": "other", "parcelId": "35201.0222", "permitNumbers": ["B2500002BLDC"], "status": "Applied"},
+          {"id": "mfte-x", "parcelId": "35201.0222", "permitNumbers": [], "status": "Applied", "fields": []},
+          {"id": "plat-y", "parcelId": "35201.0111", "permitNumbers": [], "status": "Applied"},
+          {"id": "stalled", "parcelId": "35201.0111", "permitNumbers": [], "status": "Stalled", "fields": []}]
+    hist = {}
+    notes = build.link_parcel_permits(ps, {r["id"]: r for r in recs}, by_parcel, {}, hist, today=date(2026, 12, 3))
+finally:
+    build.cr.assess = real_assess
+p = ps[0]
+check(p["permitNumbers"][0] == "B2415022BLDC" and "B1900001BLDC" not in p["permitNumbers"],
+      f"recent building record linked, old one not: {p['permitNumbers']}")
+check("B2419358ELEC" in p["permitNumbers"], "trade permits on the parcel listed too")
+check(stage_calls[0][0] == ["B2415022BLDC"], "assessed on its own building record")
+check(p["status"] == "Under Construction" and p["fields"][0]["value"] == "Under Construction", "stage moved forward")
+check(p["fields"][2]["label"] == "Permit application" and p["fields"][2]["value"] == "https://aca/B2415022BLDC",
+      "application link added after Housing units")
+check(any("411 W 1st" in n for n in notes), "build note for the stage move")
+check(ps[2]["permitNumbers"] == [], "a permit another project owns isn't taken")
+check(ps[3]["permitNumbers"] == [], "plats left alone")
+check(ps[4]["permitNumbers"] == [], "first project to claim a permit keeps it")
+print(f"parcel from pin + permits by parcel: {ok} checks passed")
