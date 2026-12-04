@@ -210,7 +210,7 @@
     const link = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${text}</a>`;
     const partOf = (c) => !c.partOf ? "" : c.partOf.file !== undefined
       ? `<small class="admin__hint">Looks like your file <b>${esc(c.partOf.name)}</b>, which isn't on the map yet. Add ${(c.permits || []).length > 1 ? "these permit numbers" : "this permit number"} to it${c.partOf.file ? ` (${link(c.partOf.file, "edit the file")})` : ""}, then skip this.</small>`
-      : `<small class="admin__hint">Looks like part of <a href="/p/${encodeURIComponent(c.partOf.id)}/">${esc(c.partOf.name)}</a>. If so, add ${(c.permits || []).length > 1 ? "these permit numbers" : "this permit number"} to it with the pencil, then skip this.</small>`;
+      : `<small class="admin__hint">Looks like part of <a href="/p/${encodeURIComponent(c.partOf.id)}/">${esc(c.partOf.name)}</a>. If so, press <b>Add to ${esc(c.partOf.name)}</b>: the project takes ${(c.permits || []).length > 1 ? "these permit numbers" : "this permit number"} and this leaves the list.</small>`;
     let rep = {};
     try { rep = await (await fetch("/data/candidate-report.json", { cache: "no-store" })).json(); } catch {}
     const left = Object.entries(rep.dropped || {}).map(([why, n]) => `${n} ${why}`);
@@ -218,13 +218,15 @@
     // Phase 4 (issue 124): Approve adds the project in one go; "Add to X" gives a
     // project on the map these permits. "Edit first" is the Add form, filled in.
     const off = email ? "" : " disabled";
+    const onMap = (c) => !c.kind && c.partOf && c.partOf.file === undefined;
     const buttons = (c) => {
       if (c.kind === "fix") return `<a class="btn btn--ink" href="${esc(c.url)}" target="_blank" rel="noopener">Edit the file</a>`;
       const form = (label, ink) => `<button type="button" class="btn${ink ? " btn--ink" : ""}" data-add="${esc(c.key)}"${off}>${label}</button>`;
-      if (c.kind || (c.confidence || "hand") === "hand") return form("Add to the map", true);
-      if (c.partOf && c.partOf.file === undefined) {
+      // A project on the map gets the permits whatever the confidence (the pencil can't add permits).
+      if (onMap(c)) {
         return `<button type="button" class="btn btn--ink" data-merge="${esc(c.key)}"${off}>Add to ${esc(c.partOf.name)}</button>${form("Add as new", false)}`;
       }
+      if (c.kind || (c.confidence || "hand") === "hand") return form("Add to the map", true);
       return `<button type="button" class="btn btn--ink" data-approve="${esc(c.key)}"${off}>Approve</button>${form("Edit first", false)}`;
     };
     const row = (c) => `<li><span><b>${esc(c.name || c.address || c.key)}</b>
@@ -244,11 +246,11 @@
       ["sure", auto.on ? "Published on their own" : "Would publish on their own",
        auto.on ? "Placed, counted and clearly housing, so the build put them on the map. Skip one to take it off."
          : `Placed, counted and clearly housing. Dry run: nothing goes on the map by itself until the review on issue 124${reviewBy ? ` (around ${reviewBy})` : ""}. Add or skip them as usual meanwhile.`,
-       (c) => level(c) === "sure"],
+       (c) => level(c) === "sure" && !onMap(c)],
       ["part", "Part of a project on the map?", "These look like more permits for something already there.",
-       (c) => level(c) === "likely" && c.partOf],
-      ["likely", "Ready to approve", "Filled in, with one thing to check (it says what).", (c) => level(c) === "likely" && !c.partOf],
-      ["hand", "Needs a hand", "No pin or no home count yet, and the build's own to-dos.", (c) => level(c) === "hand"],
+       (c) => onMap(c)],
+      ["likely", "Ready to approve", "Filled in, with one thing to check (it says what).", (c) => level(c) === "likely" && !onMap(c)],
+      ["hand", "Needs a hand", "No pin or no home count yet, and the build's own to-dos.", (c) => level(c) === "hand" && !onMap(c)],
     ];
     candsEl.innerHTML = cands.length ? sections.map(([id, title, note, test]) => {
       const list = cands.filter(test);
