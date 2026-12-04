@@ -58,7 +58,7 @@ def h(s, n):
 
 SITE_FILES = ["index.html", "brand.css", "about.html", "stats.html", "glossary.html", "privacy.html", "app.js", "about.js", "stats.js", "styles.css", "share.js", "numbers.js", "og-card.png", "robots.txt", "styleguide.html",
               "404.html", "glossary.js", "glossary.json", "favicon.ico", "favicon.svg", "apple-touch-icon.png", "site.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png",
-              "install.js", "sw.js", "oops.js", "theme.js"]
+              "install.js", "sw.js", "oops.js", "theme.js", "page.js", "page.css"]
 
 
 def make_site(with_facts=True):
@@ -104,11 +104,6 @@ def make_site(with_facts=True):
     homes = os.path.join(REPO, "houses.json") if LIVE else os.path.join(HERE, "fixtures", "houses.json")
     if os.path.exists(homes):
         shutil.copy(homes, os.path.join(d, "houses.json"))
-    # The sharing pages (pages.py), written for this copy of the site.
-    import sys
-    sys.path.insert(0, REPO)
-    import pages
-    pages.write_all(data["projects"], d, SITE, data.get("totals"))
     # Fake outlines: a box around each neighborhood's projects, and each district's.
     feats = []
     for kind, keyf in (("hood", lambda p: p.get("neighborhoodCouncil")), ("district", lambda p: p.get("councilDistrict"))):
@@ -122,6 +117,11 @@ def make_site(with_facts=True):
             ring = [[x0, y0], [x0, y1], [x1, y1], [x1, y0], [x0, y0]]
             feats.append({"type": "Feature", "properties": {"kind": kind, "name": name}, "geometry": {"type": "Polygon", "coordinates": [ring]}})
     json.dump({"type": "FeatureCollection", "features": feats}, open(os.path.join(d, "boundaries.geojson"), "w"))
+    # The project and area pages (pages.py), written for this copy of the site.
+    import sys
+    sys.path.insert(0, REPO)
+    import pages
+    pages.write_all(data["projects"], d, SITE, data.get("totals"), data.get("streetViewKey"), (data.get("builtAt") or "")[:10])
     return d, data
 
 

@@ -76,7 +76,7 @@ with sync_playwright() as pw:
     pg.wait_for_timeout(200)
     check("has-more-left" in cls() and "has-more-right" not in cls(), f"chip row fades on the left at the end: {cls()}")
     # Opening a project from a link: Close takes focus without the keyboard ring.
-    pg.goto(f"{SITE}/p/{pid}/"); pg.wait_for_timeout(800)
+    pg.goto(f"{SITE}/?p={pid}"); pg.wait_for_timeout(800)
     check(pg.evaluate("document.activeElement.id") == "detail-close", "Close has focus when a project opens")
     check(pg.evaluate("getComputedStyle(document.activeElement).outlineStyle") == "none", "no focus ring after a tap or page load")
     ctx.close()
@@ -92,7 +92,7 @@ with sync_playwright() as pw:
 
     # About 1000px wide: an open project hides the key card instead of covering it.
     pg = b.new_page(viewport={"width": 1000, "height": 700}); wire(pg, site)
-    pg.goto(f"{SITE}/p/{pid}/"); pg.wait_for_timeout(800)
+    pg.goto(f"{SITE}/?p={pid}"); pg.wait_for_timeout(800)
     check(pg.evaluate("getComputedStyle(document.getElementById('keycard')).visibility") == "hidden", "1000px: key card steps aside for an open project")
     pg.click("#detail-close"); pg.wait_for_timeout(300)
     check(pg.evaluate("getComputedStyle(document.getElementById('keycard')).visibility") == "visible", "1000px: key card returns when the project closes")

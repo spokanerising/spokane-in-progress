@@ -1,8 +1,10 @@
-"""Phase 2 of the sharing plan: a page per project, neighborhood and council
-district (pages.py), with its own link-preview tags, forwarding people to
-the map; pages for things no longer tracked; the sitemap; the site card;
-and share links that use these pages."""
-import html.parser, json, os, shutil, sys, tempfile, urllib.parse
+"""A real page per project, neighborhood, council district and developer
+(pages.py, issue #89): link-preview tags, every fact in the HTML, breadcrumbs
+and links both ways, the five nearest projects, /projects/, pages for things
+no longer tracked, 301s for moved ids, the sitemap, the live maps and share
+buttons, no-JavaScript reading, the page matching the panel, and share links
+that use these pages."""
+import html.parser, os, shutil, sys, tempfile, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import make_site, wire, SITE, REPO, load_data
 sys.path.insert(0, REPO)
@@ -41,20 +43,61 @@ P = data["projects"]
 ORIGIN = "https://projects.spokanerising.com"
 
 # ---- the pages on disk
+import re
+def text_of(path):
+    """What a crawler that doesn't run scripts reads: the page's words."""
+    raw = open(path, encoding="utf-8").read()
+    raw = re.sub(r"<(script|style)\b.*?</\1>", " ", raw, flags=re.S)
+    return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw)))
+
 root = tempfile.mkdtemp()
-check(pages.write_all(P, root, ORIGIN) == [], "no warnings")
+shutil.copy(os.path.join(REPO, "boundaries.geojson"), root)
+check(pages.write_all(P, root, ORIGIN, data.get("totals"), None, "2026-12-01") == [], "no warnings")
 for p in P:
     f = os.path.join(root, "p", p["id"], "index.html")
     check(os.path.isfile(f), f"page for {p['id']}")
+    raw = open(f, encoding="utf-8").read()
+    check("location.replace" not in raw and "http-equiv" not in raw, f"{p['id']}: a page of its own, no forwarding")
+    check("noindex" not in raw, f"{p['id']}: listable")
+    check(f'href="/?p={p["id"]}"' in raw and "Open on the map" in raw, f"{p['id']}: Open on the map")
+    check("This page displays available information at the time of project entry." in raw, "disclaimer")
+    check(raw.count("<h1") == 1, "one headline")
 t = tags(os.path.join(root, "p", P[0]["id"], "index.html"))
-check(t.title == f"{P[0]['name']} · Spokane in Progress", t.title)
+check(t.title.startswith(P[0]["name"]) and t.title.endswith(" · Spokane in Progress"), t.title)
 check(t.meta["og:title"] == P[0]["name"] and t.meta["twitter:title"] == P[0]["name"], t.meta["og:title"])
 check(t.meta["og:url"] == f"{ORIGIN}/p/{P[0]['id']}/" == t.links["canonical"], t.meta["og:url"])
-check(t.meta["og:image"] == f"{ORIGIN}/og-card.png" and t.meta["og:image:width"] == "1200" and t.meta["og:image:height"] == "630", "image tags")
+check(t.meta["og:image:width"] == "1200" and t.meta["og:image:height"] == "630" and t.meta["og:locale"] == "en_US", "image tags")
 check(t.meta["twitter:card"] == "summary_large_image", "twitter card")
 check(t.meta["og:description"] == t.meta["description"] and len(t.meta["description"]) > 20, t.meta["description"])
-check(json.dumps(f"/?p={P[0]['id']}") in "".join(t.scripts), "forwards to the map")
-check(not any("http-equiv" in open(os.path.join(root, "p", P[0]["id"], "index.html")).read() for _ in [0]), "no meta refresh (crawlers would follow it)")
+
+# Every fact the panel shows is in the HTML itself, without scripts.
+rich = max(P, key=lambda p: len(p.get("permits") or []) + 5 * bool(p.get("tractFacts")) + 5 * bool(p.get("walk")))
+words = text_of(os.path.join(root, "p", rich["id"], "index.html"))
+check(len(words.split()) > 150, f"a real page: {len(words.split())} words")
+for x in (rich.get("permits") or []):
+    check(x["id"] in words, f"permit {x['id']} listed")
+for f in rich.get("fields") or []:
+    if f["label"] not in ("Source", "Permit application", "Stage") and f.get("kind") != "link":
+        check(str(f["value"]) in words, f"field {f['label']}: {f['value']}")
+for label in ("The building", "Progress", "The site", "The neighborhood", "Nearest projects"):
+    check(label in words, f"section {label}")
+check(pages.F.standfirst(rich) in words, "standfirst")
+# Breadcrumbs and links both ways: project -> neighborhood -> project.
+hood = rich["neighborhoodCouncil"]; hs = pages.slug(hood)
+raw = open(os.path.join(root, "p", rich["id"], "index.html"), encoding="utf-8").read()
+check('<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Spokane in Progress</a>' in raw and f'href="/n/{hs}/"' in raw, "breadcrumbs")
+check(f'href="/d/{rich["councilDistrict"]}/"' in raw, "links to its district")
+check(f'href="/p/{rich["id"]}/"' in open(os.path.join(root, "n", hs, "index.html"), encoding="utf-8").read(), "neighborhood links back")
+# The five nearest, by distance, each a link.
+near = pages.nearest(rich, P)
+check(len(near) == 5 and [d for d, _ in near] == sorted(d for d, _ in near), "five nearest, closest first")
+for _, q in near:
+    check(f'href="/p/{q["id"]}/"' in raw, f"nearby {q['id']} linked")
+check('<svg class="smap__svg" role="img"' in raw and '"kind":"near"' in raw, "a drawn map, and data for the live one")
+dev = next((p for p in P if any(x["slug"] in os.listdir(os.path.join(root, "by")) for x in p.get("people") or [])), None)
+if dev:
+    s_ = next(x["slug"] for x in dev["people"] if x["slug"] in os.listdir(os.path.join(root, "by")))
+    check(f'href="/by/{s_}/"' in open(os.path.join(root, "p", dev["id"], "index.html")).read(), "developer linked to their page")
 
 hoods = {p["neighborhoodCouncil"] for p in P if p.get("neighborhoodCouncil")}
 check(sorted(os.listdir(os.path.join(root, "n"))) == sorted(pages.slug(h) for h in hoods), "a page per neighborhood with projects")
@@ -62,6 +105,19 @@ check(sorted(os.listdir(os.path.join(root, "d"))) == sorted({str(p["councilDistr
 riv = tags(os.path.join(root, "n", "riverside", "index.html"))
 n_riv = sum(1 for p in P if p.get("neighborhoodCouncil") == "Riverside")
 check(riv.meta["og:description"].startswith(f"{n_riv} housing project") and "Riverside" in riv.meta["og:title"], riv.meta["og:description"])
+rw = text_of(os.path.join(root, "n", "riverside", "index.html"))
+for p in P:
+    if p.get("neighborhoodCouncil") == "Riverside":
+        check(p["name"] in rw, f"Riverside lists {p['name']}")
+check("Homes by stage" in rw and "Every project" in rw and "Open on the map" in rw, "area page parts")
+check('href="/?hood=riverside"' in open(os.path.join(root, "n", "riverside", "index.html")).read(), "area opens on the map")
+
+# /projects/: every current project and every area page.
+idx = open(os.path.join(root, "projects", "index.html"), encoding="utf-8").read()
+for p in P:
+    check(f'href="/p/{p["id"]}/"' in idx, f"/projects/ lists {p['id']}")
+for h in hoods:
+    check(f'href="/n/{pages.slug(h)}/"' in idx, f"/projects/ links {h}")
 
 # Words: escaping, missing data, the est. rule
 odd = {"id": "test-odd", "name": 'The "Quote" & <Tag> Building', "status": "Under Construction",
@@ -80,38 +136,47 @@ check(pages.project_description({"status": "Approved", "statusUpdated": "2026-11
 gone_id = P[0]["id"]
 check(pages.write_all([p for p in P if p["id"] != gone_id], root, ORIGIN) == [], "rewrite without one project")
 g = tags(os.path.join(root, "p", gone_id, "index.html"))
-check("no longer tracked" in g.meta["og:title"] and P[0]["name"] in g.meta["og:title"] and json.dumps("/") in "".join(g.scripts), g.meta["og:title"])
 before = open(os.path.join(root, "p", gone_id, "index.html")).read()
+check("no longer tracked" in g.meta["og:title"] and P[0]["name"] in g.meta["og:title"] and "location.replace" not in before, g.meta["og:title"])
 check('<meta name="robots" content="noindex">' in before, "gone page asks search engines not to list it")
 check(gone_id not in open(os.path.join(root, "sitemap.xml")).read(), "gone page left out of the sitemap")
 pages.write_all([p for p in P if p["id"] != gone_id], root, ORIGIN)
 check(open(os.path.join(root, "p", gone_id, "index.html")).read() == before, "gone page written once, then left alone")
+# An old-style gone page (forwarding script) is rewritten as a plain one, keeping its name.
+open(os.path.join(root, "p", gone_id, "index.html"), "w").write(
+    '<meta name="sip-page" content="gone"><meta property="og:title" content="Old &amp; Gone (no longer tracked)"><script>location.replace("/")</script>')
+pages.write_all([p for p in P if p["id"] != gone_id], root, ORIGIN)
+g = tags(os.path.join(root, "p", gone_id, "index.html"))
+check(g.meta["og:title"] == "Old & Gone (no longer tracked)" and not any("location" in x for x in g.scripts), g.meta["og:title"])
 pages.write_all(P, root, ORIGIN)
 check("no longer tracked" not in tags(os.path.join(root, "p", gone_id, "index.html")).meta["og:title"], "comes back when the project does")
 check("noindex" not in open(os.path.join(root, "p", gone_id, "index.html")).read(), "and can be listed again")
 
-# A project whose id changed (an older permit joined it): its old page forwards
-# to the project under its new id, instead of saying it's no longer tracked.
+# A project whose id changed (an older permit joined it): a 301 in _redirects
+# to the project under its new id, and the old copy goes.
 moved = next(p for p in P if len(p.get("permitNumbers") or []) > 1)
 old_id = "city-" + moved["permitNumbers"][-1].lower()
 assert old_id != moved["id"]
 os.makedirs(os.path.join(root, "p", old_id), exist_ok=True)
-open(os.path.join(root, "p", old_id, "index.html"), "w").write(pages.page(
-    origin=ORIGIN, path=f"/p/{old_id}/", title="Old name", description="", target=f"/?p={old_id}", heading="Old name", kicker=""))
+open(os.path.join(root, "p", old_id, "index.html"), "w").write("<title>Old name</title>")
+open(os.path.join(root, "_redirects"), "w").write("/old-thing /about 301\n")
 pages.write_all(P, root, ORIGIN)
-m = tags(os.path.join(root, "p", old_id, "index.html"))
-check(json.dumps(f"/?p={moved['id']}") in "".join(m.scripts) and moved["name"] in m.meta["og:title"]
-      and "no longer tracked" not in m.meta["og:title"], f"old id forwards to the new one {m.meta['og:title']}")
-check(m.links.get("canonical", "").endswith(f"/p/{moved['id']}/"), "canonical is the new page")
+rules = open(os.path.join(root, "_redirects")).read()
+check(rules.startswith("/old-thing /about 301\n"), "hand-written rules kept")
+check(f"/p/{old_id} /p/{moved['id']}/ 301" in rules and f"/p/{old_id}/* /p/{moved['id']}/ 301" in rules, rules)
+check(not os.path.exists(os.path.join(root, "p", old_id, "index.html")), "old copy removed so the 301 applies")
 check(old_id not in open(os.path.join(root, "sitemap.xml")).read(), "old id left out of the sitemap")
+pages.write_all(P, root, ORIGIN)
+check(open(os.path.join(root, "_redirects")).read() == rules, "the rule stays on the next build")
 w = pages.write_all(P + [{"id": "bad id/../x", "name": "Bad"}], root, ORIGIN)
 check(w and "can't be a page address" in w[0] and not os.path.exists(os.path.join(root, "x")), w)
 w = pages.write_all(P + [dict(P[1])], root, ORIGIN)
 check(w and "duplicate" in w[0], "refuses duplicate ids")
 sm = open(os.path.join(root, "sitemap.xml")).read()
 by = os.listdir(os.path.join(root, "by")) if os.path.isdir(os.path.join(root, "by")) else []
-check(sm.count("<url>") == 5 + len(P) + len(hoods) + len(os.listdir(os.path.join(root, "d"))) + len(by), "sitemap lists everything current")
-check("<loc>https://projects.spokanerising.com/privacy</loc>" in sm or "/privacy</loc>" in sm, "sitemap lists /privacy (#96)")
+check(sm.count("<url>") == 6 + len(P) + len(hoods) + len(os.listdir(os.path.join(root, "d"))) + len(by), "sitemap lists everything current")
+check("/privacy</loc>" in sm, "sitemap lists /privacy (#96)")
+check(f"<loc>{ORIGIN}/projects/</loc>" in sm, "sitemap lists /projects/")
 shutil.rmtree(root)
 
 # The repo's own copy of the pages matches today's data
@@ -134,17 +199,46 @@ with sync_playwright() as pw:
     wire(pg, site)
     target = next(p for p in P if p.get("units"))
     pg.goto(f"{SITE}/p/{target['id']}/")
-    pg.wait_for_url(f"{SITE}/?p={target['id']}")
+    check(pg.locator("h1").inner_text() == target["name"], "project page is a page")
+    pg.wait_for_selector(".smap__live .mdot")
+    check(pg.locator(".smap__live .mdot").count() >= 2 and pg.locator(".mdot--me").count() == 1, "live map: the project and its neighbors")
+    check(pg.locator(".spview:not([hidden])").count() == 1, "picture box shown")
+    check(pg.locator("[data-share]").is_visible() and pg.locator("[data-copy]").is_visible(), "share buttons with the script")
+    pg.locator("[data-copy]").click(); pg.wait_for_selector("#toast.is-on")
+    check(pg.evaluate("navigator.clipboard.readText()") == f"{SITE}/p/{target['id']}/", "copies the page's address")
+    pg.locator(".sbtn--ink").click(); pg.wait_for_url(f"{SITE}/?p={target['id']}")
     pg.wait_for_selector("#detail:not([hidden]) h2")
-    check(pg.locator("#detail h2").inner_text() == target["name"], "project page opens the project on the map")
-    # (An address without the final slash is redirected by Cloudflare itself;
-    # the test browser can't follow a stubbed redirect, so that isn't tested.)
+    check(pg.locator("#detail h2").inner_text() == target["name"], "Open on the map opens the project")
     pg.goto(f"{SITE}/n/riverside/")
-    pg.wait_for_url(f"{SITE}/?hood=riverside")
-    pg.wait_for_function("typeof state !== 'undefined' && state.list && state.list.length > 0")
-    check(pg.evaluate("state.list.length") == n_riv, "neighborhood page opens the filtered map")
-    pg.goto(f"{SITE}/d/2/"); pg.wait_for_url(f"{SITE}/?district=2")
-    check(True, "district page")
+    pg.wait_for_selector(".smap__live .mdot")
+    check(pg.locator(".smap__live .mdot").count() == sum(1 for p in P if p.get("neighborhoodCouncil") == "Riverside"), "a dot per Riverside project")
+    pg.goto(f"{SITE}/d/2/"); check(pg.locator("h1").inner_text() == "City Council District 2", "district page")
+    pg.goto(f"{SITE}/projects/"); check(pg.locator(".ptab tbody th a").count() == len(P), "/projects/ lists them all")
+
+    # Without JavaScript: everything is still there, with a drawn map.
+    nojs = b.new_context(viewport={"width": 390, "height": 844}, java_script_enabled=False)
+    nq = nojs.new_page(); wire(nq, site)
+    nq.goto(f"{SITE}/p/{target['id']}/")
+    check(nq.locator("h1").inner_text() == target["name"] and nq.locator(".psec").count() >= 2, "no-JS: the facts")
+    check(nq.locator(".smap__svg").is_visible() and not nq.locator("[data-share]").is_visible(), "no-JS: drawn map, no dead buttons")
+    check(nq.evaluate("document.documentElement.scrollWidth") <= 390, "no-JS phone: nothing wider than the screen")
+    nojs.close()
+
+    # The page and the panel say the same things (one renderer's twin, issue #89).
+    for p in sorted(P, key=lambda p: -len(p.get("fields") or []))[:5]:
+        pg.goto(f"{SITE}/?p={p['id']}"); pg.wait_for_selector("#detail:not([hidden]) h2")
+        panel = pg.evaluate("[...document.querySelectorAll('#detail .specs dt')].map(d => d.textContent.trim())")
+        panel_dd = pg.evaluate("[...document.querySelectorAll('#detail .specs dd')].map(d => (d.childNodes[0] || {}).textContent || '')")
+        stand = pg.locator("#detail .standfirst").inner_text() if pg.locator("#detail .standfirst").count() else ""
+        pg.goto(f"{SITE}/p/{p['id']}/")
+        page_dt = pg.evaluate("[...document.querySelectorAll('.spage__main .specs dt')].map(d => d.textContent.trim())")
+        body = pg.locator(".spage__main").inner_text()
+        check(set(panel) <= set(page_dt), f"{p['id']}: panel labels {set(panel) - set(page_dt)} missing on the page")
+        for v in panel_dd:
+            v = v.strip()
+            if v and v not in ("View application",):
+                check(v.split(" · ")[0] in body, f"{p['id']}: '{v}' missing on the page")
+        check(not stand or stand in body, f"{p['id']}: standfirst")
 
     # Share links use the pages
     pg.goto(f"{SITE}/?hood=riverside"); pg.wait_for_function("typeof map !== 'undefined' && map && state.list")
