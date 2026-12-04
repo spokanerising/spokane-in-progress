@@ -302,6 +302,21 @@ const top = r.body.errors.find((e) => e.message === "TypeError: x is undefined")
 check(top && top.count === 2 && top.pages.join() === "/,/stats", "grouped by message " + JSON.stringify(top));
 check(r.body.errors.some((e) => e.kind === "csp" && /connect-src: https:\/\/new\.example/.test(e.message)), "CSP reports listed");
 check((await call(errs.onRequestGet, { e: { ...env, MEDIA: EMEDIA } })).status === 401, "the list needs the editor's sign-in");
+// ---- reports kept 90 days (#96): the first report of a day sweeps older ones ----
+const sw = new Map([["_errors/2026-01-01/a.json", "{}"], ["_errors/2026-03-04/b.json", "{}"], ["_errors/2026-03-05/c.json", "{}"],
+                    ["_errors/2026-06-01/d.json", "{}"], ["_errors/.swept/2026-06-02", ""], ["photo.jpg", "x"]]);
+const SB = {
+  async head(k) { return sw.has(k) ? {} : null; },
+  async put(k, v) { sw.set(k, v); },
+  async list({ prefix }) { return { objects: [...sw.keys()].filter((k) => k.startsWith(prefix)).map((key) => ({ key })), truncated: false }; },
+  async delete(ks) { for (const k of [].concat(ks)) sw.delete(k); },
+};
+const june3 = new Date("2026-06-03T12:00:00Z");   // 90 days back: March 5
+check((await oops.sweep(SB, june3)) === 3, "three old things swept");
+check(!sw.has("_errors/2026-01-01/a.json") && !sw.has("_errors/2026-03-04/b.json") && sw.has("_errors/2026-03-05/c.json") && sw.has("_errors/2026-06-01/d.json"), "older than 90 days gone, the rest kept " + [...sw.keys()]);
+check(sw.has("photo.jpg") && sw.has("_errors/.swept/2026-06-03") && !sw.has("_errors/.swept/2026-06-02"), "photos untouched; one marker, today's");
+check((await oops.sweep(SB, june3)) === 0, "once a day");
+check(oops.KEEP_DAYS === 90, "90 days, as /privacy says");
 // ---- /api/linkinfo (#88): the article's own tags, for "Fill in from link" ----
 const li = await import("./linkinfo.mjs");
 const page = `<html><head><title>Old title | The Inlander</title>

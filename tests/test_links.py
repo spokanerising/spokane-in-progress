@@ -26,7 +26,7 @@ with sync_playwright() as pw:
     outside = []
     pg.on("request", lambda r: not r.url.startswith(SITE) and ("unpkg.com" in r.url or "fonts.g" in r.url) and outside.append(r.url))
     for path, ready in [("/", "#cards > *"), (f"/?p={pid}", "#detail:not([hidden])"), ("/stats", ".chart"),
-                        ("/about", "main"), ("/glossary", "#glossary .gloss__term, #glossary dt, #glossary h3"),
+                        ("/about", "main"), ("/glossary", "#glossary .gloss__term, #glossary dt, #glossary h3"), ("/privacy", "main"),
                         ("/nope", "body")]:
         pg.goto(SITE + path)
         pg.wait_for_selector(ready)
@@ -37,7 +37,7 @@ with sync_playwright() as pw:
         check(not bad, f"{path}: links to .html addresses {bad}")
         check(len(own) > 0, f"{path}: has internal links")
         # The extensionless addresses really work here, as on Cloudflare.
-        for h in {h.split("#")[0] for h in own if h.split("#")[0] in ("/stats", "/about", "/glossary")}:
+        for h in {h.split("#")[0] for h in own if h.split("#")[0] in ("/stats", "/about", "/glossary", "/privacy")}:
             check(pg.evaluate("(u) => fetch(u).then(r => r.status)", SITE + h) == 200, f"{h} serves a page")
     check(not outside, f"nothing comes from unpkg or Google Fonts: {outside}")
     # A link to an id that's gone opens the project now carrying that permit,
@@ -67,19 +67,20 @@ with sync_playwright() as pw:
     browser.close()
 
 # Canonical and share addresses, and the sitemap.
-for name in ("stats", "about", "glossary"):
+for name in ("stats", "about", "glossary", "privacy"):
     text = open(os.path.join(REPO, f"{name}.html"), encoding="utf-8").read()
     check(f'rel="canonical" href="https://projects.spokanerising.com/{name}"' in text, f"{name}: canonical without .html")
     check(f'og:url" content="https://projects.spokanerising.com/{name}"' in text, f"{name}: og:url without .html")
 sitemap = open(os.path.join(site, "sitemap.xml"), encoding="utf-8").read()
 check(not re.search(r"<loc>[^<]*\.html</loc>", sitemap), "sitemap has no .html addresses")
 check("<loc>https://site.test/about</loc>" in sitemap, "sitemap lists /about")
+check("<loc>https://site.test/privacy</loc>" in sitemap, "sitemap lists /privacy")
 index = open(os.path.join(REPO, "index.html"), encoding="utf-8").read()
 check("unpkg" not in index and "/vendor/maplibre-gl-4.7.1/maplibre-gl.js" in index, "index.html uses the site's MapLibre")
 # Every page: no Google Fonts, the font stylesheet and preloads point at files that exist.
 import json
 fonts = json.load(open(os.path.join(REPO, "brand", "brand.json"), encoding="utf-8"))["fonts"]
-for rel in ("index.html", "about.html", "stats.html", "glossary.html", "404.html", "styleguide.html", "admin/index.html"):
+for rel in ("index.html", "about.html", "stats.html", "glossary.html", "privacy.html", "404.html", "styleguide.html", "admin/index.html"):
     text = open(os.path.join(REPO, rel), encoding="utf-8").read()
     check("fonts.googleapis" not in text and "fonts.gstatic" not in text, f"{rel}: no Google Fonts")
     check(f'href="{fonts["webfonts"]}"' in text, f"{rel}: loads {fonts['webfonts']}")

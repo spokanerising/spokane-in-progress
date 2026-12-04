@@ -1175,7 +1175,9 @@ function wireNear() {
       syncNearPanel("Finding you…");
       navigator.geolocation.getCurrentPosition(
         (pos) => {
-          const point = { lat: pos.coords.latitude, lng: pos.coords.longitude, label: "your location" };
+          // mine: kept out of the address bar (urlFromState), so a copied or
+          // shared link never carries where the reader is (Privacy, #96).
+          const point = { lat: pos.coords.latitude, lng: pos.coords.longitude, label: "your location", mine: true };
           setNear(point);
           if (milesBetween(point, { lat: 47.6588, lng: -117.426 }) > 25) {
             syncNearPanel("You seem to be outside Spokane, so nothing may be close by.");
@@ -2436,7 +2438,7 @@ function urlFromState() {
     const isMiddle = key === "type" && on.length === middle.length && middle.every((k) => on.includes(k));
     params.set(FILTERS[key].param, isMiddle ? "middle" : on.join(",") || "none");
   });
-  if (state.near) {
+  if (state.near && !state.near.mine) {
     params.set("near", `${state.near.lat.toFixed(5)},${state.near.lng.toFixed(5)},${state.near.miles}`);
     if (state.near.label) params.set("nearlabel", state.near.label);
   }
@@ -2534,6 +2536,8 @@ function readUrl() {
     if (on.length) state.sel[key] = new Set(on); // nothing recognisable: leave the filter off
   });
 
+  // "Use my location" isn't in the address (#96), so Back keeps it.
+  const mine = state.near && state.near.mine ? state.near : null;
   state.near = null;
   const near = list("near").map(Number);
   if (near.length >= 2 && near.slice(0, 2).every(Number.isFinite) && Math.abs(near[0]) <= 90) {
@@ -2541,6 +2545,7 @@ function readUrl() {
     nearMiles = miles;
     state.near = { lat: near[0], lng: near[1], miles, label: (params.get("nearlabel") || "a point on the map").slice(0, 80) };
   }
+  if (!state.near && mine) state.near = mine;
 
   state.sort = SORTS[params.get("sort")] ? params.get("sort") : "recent";
   document.getElementById("sort").value = state.sort;

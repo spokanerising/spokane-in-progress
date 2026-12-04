@@ -81,13 +81,13 @@ for name in set(re.findall(r"var\(--fs-([a-z0-9]+)\)", css_text)):
     check(name in fs, f"styles.css uses --fs-{name}, which brand.json's fonts.scale doesn't define")
 
 # ---- every page loads brand.css before styles.css ----------------------------
-for page in ["index.html", "about.html", "stats.html", "glossary.html", "404.html", "styleguide.html", "admin/index.html"]:
+for page in ["index.html", "about.html", "stats.html", "glossary.html", "privacy.html", "404.html", "styleguide.html", "admin/index.html"]:
     s = open(os.path.join(REPO, page), encoding="utf-8").read()
     b, st = s.find('brand.css" rel="stylesheet"'), s.find('styles.css" rel="stylesheet"')
     check(0 <= b < st, f"{page}: brand.css must be linked before styles.css")
 
 # ---- the header logo on every public page --------------------------------------
-for page in ["index.html", "about.html", "stats.html", "glossary.html", "404.html"]:
+for page in ["index.html", "about.html", "stats.html", "glossary.html", "privacy.html", "404.html"]:
     s = open(os.path.join(REPO, page), encoding="utf-8").read()
     check(f'<a class="lockup__logo" href="{branding.BRAND["parent"]["url"]}">' in s, f"{page}: logo should link to {branding.BRAND['parent']['url']}")
     check(re.search(r'<img class="lockup__img" src="/?' + re.escape(branding.BRAND["logo"]["main"]) + r'" alt="' + re.escape(branding.BRAND["parent"]["name"]) + '"', s), f"{page}: logo image and its name")
@@ -209,7 +209,7 @@ with sync_playwright() as pw:
     # ---- light and dark (issue #97) ------------------------------------------
     D = branding.DARK_COLORS
     PAGES = ["/", "/about.html", "/stats.html", "/glossary.html", "/nope"]
-    for page in ["index.html", "about.html", "stats.html", "glossary.html", "404.html", "styleguide.html", "admin/index.html"]:
+    for page in ["index.html", "about.html", "stats.html", "glossary.html", "privacy.html", "404.html", "styleguide.html", "admin/index.html"]:
         s = open(os.path.join(REPO, page), encoding="utf-8").read()
         boot, css = s.find('<script id="theme-boot">'), s.find('brand.css" rel="stylesheet"')
         check(0 <= boot < s.find("</head>"), f"{page}: the dark-mode start-up line should be in <head>")
