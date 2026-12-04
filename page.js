@@ -229,7 +229,36 @@
     } else go();
   }
 
-  function start() { wireShare(); pictureBox(); maps(); }
+  // The pinned section links (issue 164): the section being read is marked.
+  function sectionNav() {
+    const links = [...document.querySelectorAll(".psnav a")];
+    if (!links.length || !("IntersectionObserver" in window)) return;
+    const seen = new Set();
+    let held = 0;   // after a click, the clicked link stays marked while the page scrolls there
+    const set = (cur) => {
+      links.forEach((a) => (a === cur ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+      // Keep the marked link in view inside the row (never scrolls the page).
+      const row = cur && cur.closest("ul");
+      if (row && (cur.offsetLeft < row.scrollLeft || cur.offsetLeft + cur.offsetWidth > row.scrollLeft + row.clientWidth)) {
+        row.scrollLeft = cur.offsetLeft - 8;
+      }
+    };
+    const mark = () => {
+      if (Date.now() < held) return;
+      const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+      const visible = links.filter((a) => seen.has(a.hash.slice(1)));
+      set(atEnd ? visible[visible.length - 1] : visible[0]);
+    };
+    links.forEach((a) => a.addEventListener("click", () => { set(a); held = Date.now() + 900; }));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => (en.isIntersecting ? seen.add(en.target.id) : seen.delete(en.target.id)));
+      mark();
+    }, { rootMargin: "-60px 0px -55% 0px" });
+    links.forEach((a) => { const s = document.getElementById(a.hash.slice(1)); if (s) io.observe(s); });
+    addEventListener("scroll", () => { if (Date.now() >= held) mark(); }, { passive: true });
+  }
+
+  function start() { wireShare(); pictureBox(); maps(); sectionNav(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();

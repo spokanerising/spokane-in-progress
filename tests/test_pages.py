@@ -177,6 +177,27 @@ by = os.listdir(os.path.join(root, "by")) if os.path.isdir(os.path.join(root, "b
 check(sm.count("<url>") == 6 + len(P) + len(hoods) + len(os.listdir(os.path.join(root, "d"))) + len(by), "sitemap lists everything current")
 check("/privacy</loc>" in sm, "sitemap lists /privacy (#96)")
 check(f"<loc>{ORIGIN}/projects/</loc>" in sm, "sitemap lists /projects/")
+# Readability (issue 164): summaries, section links, permits folded after five.
+F = pages.F
+check(F.span_words(35) == "2 years and 11 months" and F.span_words(12) == "a year" and F.span_words(0) == "less than a month", "spans")
+built = {"permits": [{"opened": "2023-12-20"}], "status": "Under Construction", "statusUpdated": "2026-11-28", "stageSinceExact": True}
+check(F.progress_summary(built) == "Construction started 2 years and 11 months after the first permit was filed.", F.progress_summary(built))
+check(F.progress_summary({**built, "stageSinceExact": False}).startswith("Construction started about "), "estimated dates say about")
+check(F.progress_summary({"permits": [{"opened": "2026-03-02"}], "status": "Applied"}, "2026-12-04")
+      == "In the city’s permit process for 9 months so far.", "applied: time since filing")
+check(F.progress_summary({"permits": [], "status": "Applied"}, "2026-12-04") == "", "no permits, no summary")
+check(F.progress_summary({**built, "status": "Pre-Application"}) == "", "pre-application: no summary")
+check(F.site_summary({"acres": 0.49, "zoneName": "Office Retail", "siteUse": "Single-family home", "siteUseWhen": "now"})
+      == "A 0.49-acre site zoned Office Retail, with a single-family home on it now.", "site summary")
+check(F.site_summary({"acres": 0.49, "siteUse": "Retail - general mrchds"}) == "", "unclear land uses stay out of the summary")
+many = {"id": "x", "name": "X", "status": "Applied", "permits": [{"id": f"P{i}", "type": "Water tap", "opened": f"2026-0{i}-01"} for i in range(1, 8)]
+        + [{"id": "B1", "type": "Commercial Building New", "opened": "2025-01-01"}]}
+tbl = F.permits_table(many)
+check(tbl.index("B1") < tbl.index("P7") and tbl.count("<tr>") == 8 + 2 and "All 8 permits" in tbl, "building permit first; the rest folded")
+nav = pages.section_nav('<section class="psec" id="building"></section><section class="psec" id="site"></section>')
+check('href="#building"' in nav and 'href="#site"' in nav and 'aria-label="Sections of this page"' in nav, "section links")
+check(pages.section_nav('<section class="psec" id="building"></section>') == "", "one section: no links")
+
 shutil.rmtree(root)
 
 # The repo's own copy of the pages matches today's data
@@ -203,6 +224,13 @@ with sync_playwright() as pw:
     pg.wait_for_selector(".smap__live .mdot")
     check(pg.locator(".smap__live .mdot").count() >= 2 and pg.locator(".mdot--me").count() == 1, "live map: the project and its neighbors")
     check(pg.locator(".spview:not([hidden])").count() == 1, "picture box shown")
+    # The section links stay pinned and mark the section being read (issue 164).
+    if pg.locator(".psnav a").count() >= 2:
+        last = pg.locator(".psnav a").last
+        last.click(); pg.wait_for_timeout(400)
+        check(pg.locator(".psnav").bounding_box()["y"] <= 1, "section links pinned to the top")
+        check(last.get_attribute("aria-current") == "true", "the section being read is marked")
+        pg.evaluate("scrollTo(0, 0)")
     check(pg.locator("[data-share]").is_visible() and pg.locator("[data-copy]").is_visible(), "share buttons with the script")
     pg.locator("[data-copy]").click(); pg.wait_for_selector("#toast.is-on")
     check(pg.evaluate("navigator.clipboard.readText()") == f"{SITE}/p/{target['id']}/", "copies the page's address")
@@ -233,6 +261,7 @@ with sync_playwright() as pw:
         pg.goto(f"{SITE}/p/{p['id']}/")
         page_dt = pg.evaluate("[...document.querySelectorAll('.spage__main .specs dt')].map(d => d.textContent.trim())")
         body = pg.locator(".spage__main").inner_text()
+        panel = [pages.F.LABELS.get(x, x) for x in panel]   # shorter labels on the page (issue 164)
         check(set(panel) <= set(page_dt), f"{p['id']}: panel labels {set(panel) - set(page_dt)} missing on the page")
         for v in panel_dd:
             v = v.strip()

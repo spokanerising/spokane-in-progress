@@ -4,15 +4,21 @@ build time (issue #89, phase 1).
 This is the Python twin of the project panel in app.js (projectPage and the
 helpers around it): the same sections in the same order, the same labels,
 the same wording and the same CSS classes, so a project reads the same on its
-own page as in the map's panel. tests/test_static_pages.py opens fixture
+own page as in the map's panel. tests/test_pages.py opens fixture
 projects both ways and checks the same facts appear. When you change a label
 or a sentence in one, change it in the other.
 
 Differences from the panel, on purpose:
   - Glossary terms are plain links to /glossary#g-<id> (no pop-up cards).
-  - Every permit is listed; the panel folds them after six.
   - Key numbers are homes, acres and distance to frequent transit (the
-    page design, Nov. 30); homes per acre stays in The building.
+    page design, Nov. 30).
+  - Readability (issue 164): shorter labels (LABELS), a one-sentence summary
+    under Progress and The site when the data supports one, density under
+    The site, In the news last, and permits folded after five, building
+    permits first. tests/test_inventory.py checks that every fact the panel
+    shows is still on the page.
+  - Issue 164's phase 2 makes this the only renderer: the panel's full view
+    will load what this writes.
 
 Standard library only.
 """
@@ -72,6 +78,15 @@ TRACT_ROWS = [("renterShare", "Homes rented, not owned"), ("medianRent", "Median
               ("popChange", "Population change, 2010–2020")]
 FIRE_LEVELS = ["Very low", "Low", "Moderate", "High", "Very high"]
 WUI_WORDS = {"interface": "wildland-urban interface", "intermix": "wildland-urban intermix", "wui": "wildland-urban interface"}
+# Shorter labels on the page than in the data (issue 164: readability).
+LABELS = {"Building type": "Type", "Housing units": "Homes", "Parking stalls": "Parking",
+          "Neighborhood council": "Neighborhood"}
+# What was on a site, as words that fit "There was ___ on the site" (only
+# the county's clearer land uses; the rest stay in the row only).
+SITE_WORDS = {"Vacant land": "vacant land", "Single-family home": "a single-family home",
+              "Building with two to four homes": "a building with two to four homes",
+              "Apartment building (five or more homes)": "an apartment building",
+              "Trans - parking": "a parking lot"}
 SATELLITE_CREDIT = 'Imagery &copy; <a href="https://www.esri.com/" rel="noopener">Esri</a>, Maxar, Earthstar Geographics'
 
 
@@ -225,12 +240,14 @@ def field_value(field, p):
     return body + note
 
 
-def spec_section(sid, title, rows, extra=""):
-    body = "".join(f"<dt>{e(dt)}</dt><dd>{dd}</dd>" for dt, dd in (r for r in rows if r))
+def spec_section(sid, title, rows, extra="", summary=""):
+    """One section: heading, an optional one-sentence summary, rows, extras."""
+    body = "".join(f"<dt>{e(LABELS.get(dt, dt))}</dt><dd>{dd}</dd>" for dt, dd in (r for r in rows if r))
     if not body and not extra:
         return ""
     return (f'<section class="psec" id="{sid}" aria-labelledby="h-{sid}">'
             f'<h2 class="psec__hed" id="h-{sid}">{e(title)}</h2>'
+            f'{f"<p class=\"psec__dek\">{summary}</p>" if summary else ""}'
             f'{f"<dl class=\"specs\">{body}</dl>" if body else ""}{extra}</section>')
 
 
@@ -263,21 +280,95 @@ def permit_kind(t):
     return PERMIT_KIND.get(t) or ((t[:1].upper() + t[1:].lower()) if t else "")
 
 
+PERMITS_SHOWN = 5
+
+
+def permit_rank(x):
+    """Building permits first (they say the most about a project), then newest."""
+    t = (x.get("type") or "").lower()
+    return (0 if "building" in t else 1, "".join(chr(0x10FFFF - ord(c)) for c in (x.get("opened") or "")))
+
+
 def permits_table(p):
-    rows = sorted(p.get("permits") or [], key=lambda x: x.get("opened") or "", reverse=True)
+    rows = sorted(p.get("permits") or [], key=permit_rank)
     if not rows:
         return ""
-    trs = []
-    for x in rows:
+    def tr(x):
         num = f'<a href="{e(x["url"])}" rel="noopener">{e(x.get("id"))}</a>' if x.get("url") else e(x.get("id"))
         kind = e(permit_kind(x.get("type"))) if x.get("type") else "—"
         when = f'<time datetime="{e(x["opened"])}">{e(ap_date(x["opened"]))}</time>' if x.get("opened") else "—"
-        trs.append(f'<tr><th scope="row">{num}<small class="ptable__kind">{kind}</small></th>'
-                   f'<td class="ptable__date">{when}</td><td>{e(x["status"]) if x.get("status") else "—"}</td></tr>')
+        return (f'<tr><th scope="row">{num}<small class="ptable__kind">{kind}</small></th>'
+                f'<td class="ptable__date">{when}</td><td>{e(x["status"]) if x.get("status") else "—"}</td></tr>')
+    head = '<thead><tr><th scope="col">Permit and kind</th><th scope="col">Filed</th><th scope="col">Status</th></tr></thead>'
+    first, rest = rows[:PERMITS_SHOWN], rows[PERMITS_SHOWN:]
+    more = ""
+    if rest:
+        more = (f'<details class="ptable__all"><summary>All {len(rows)} permits</summary><div class="tablewrap"><table class="ptable">'
+                f'<caption class="visually-hidden">The other {len(rest)} permits</caption>{head}'
+                f'<tbody>{"".join(tr(x) for x in rest)}</tbody></table></div></details>')
     return ('<div class="permitsbox" id="permits"><h3 class="psec__sub">Permits</h3><div class="tablewrap"><table class="ptable">'
-            '<thead><tr><th scope="col">Permit and kind</th><th scope="col">Filed</th><th scope="col">Status</th></tr></thead>'
-            f'<tbody>{"".join(trs)}</tbody></table></div>'
+            f'{head}<tbody>{"".join(tr(x) for x in first)}</tbody></table></div>{more}'
             '<p class="source">Source: City of Spokane permit records. Status is the city’s own word; finaled permits carry no date in the public records.</p></div>')
+
+
+def months_between(a, b):
+    """Whole months from ISO date a to ISO date b (b later)."""
+    ya, ma, da = (int(x) for x in a[:10].split("-"))
+    yb, mb, db = (int(x) for x in b[:10].split("-"))
+    return (yb - ya) * 12 + (mb - ma) - (1 if db < da else 0)
+
+
+def span_words(months):
+    """'7 months', 'a year', '2 years and 3 months', 'less than a month'."""
+    if months < 1:
+        return "less than a month"
+    y, m = divmod(months, 12)
+    parts = [("a year" if y == 1 else f"{y} years") if y else "", ("a month" if m == 1 else f"{m} months") if m else ""]
+    return " and ".join(x for x in parts if x)
+
+
+def progress_summary(p, today=""):
+    """One sentence on how long things have taken, from the first permit filed.
+    Only when both dates are known and the gap is worth saying."""
+    filed, since, status = first_filed(p), p.get("statusUpdated") or "", p.get("status")
+    if not filed or status in ("Pre-Application", "Stalled", None):
+        return ""
+    about = "about " if stage_inferred(p) or not p.get("stageSinceExact") else ""
+    if status == "Applied":
+        if not today or today < filed:
+            return ""
+        gap = months_between(filed, today)
+        if gap < 1:
+            return ""
+        return f"In the city’s permit process for {span_words(gap)} so far."
+    if not since or since < filed or months_between(filed, since) < 1:
+        return ""
+    gap = span_words(months_between(filed, since))
+    lead = {"Approved": "Approved", "Under Construction": "Construction started", "Complete": "Finished"}.get(status)
+    if not lead:
+        return ""
+    if stage_inferred(p) and status == "Under Construction":
+        lead = "Construction likely started"
+        about = "about "
+    return f"{lead} {about}{gap} after the first permit was filed."
+
+
+def site_summary(p):
+    """'A 0.49-acre site zoned Office Retail, with a single-family home on it now.'"""
+    acres = p.get("acres")
+    size = ""
+    if is_num(acres) and acres > 0:
+        a = js_fixed(acres, 2) if acres < 1 else js_fixed(acres, 1) if acres < 10 else str(round(acres))
+        size = f"{a}-acre"
+    zone = p.get("zoneName")
+    what = SITE_WORDS.get(p.get("siteUse") or "")
+    if sum(bool(x) for x in (size, zone, what)) < 2:
+        return ""
+    text = f"A {size + ' ' if size else ''}site{' zoned ' + zone if zone else ''}"
+    if what:
+        when = "before construction" if p.get("siteUseWhen") == "before" else "now"
+        text += f", with {what} on it {when}" if what != "vacant land" else (", vacant before construction" if when != "now" else ", now vacant")
+    return e(text + ".")
 
 
 def county_parcel_url(pid):
@@ -298,9 +389,9 @@ def site_rows(p):
     if is_num(acres) and acres > 0:
         a = js_fixed(acres, 2) if acres < 1 else js_fixed(acres, 1) if acres < 10 else str(round(acres))
         lots = f" across {len(p['parcels'])} parcels" if len(p.get("parcels") or []) > 1 else ""
-        hpa = (f' · {homes_per_acre(p["homesPerAcre"])} {gloss("homes-per-acre", "homes per acre")}'
-               if is_num(p.get("homesPerAcre")) and p["homesPerAcre"] else "")
-        rows.append(("Lot size", f"{e(a)} {'acre' if float(a) == 1 else 'acres'}{e(lots)}{hpa}"))
+        rows.append(("Lot size", f"{e(a)} {'acre' if float(a) == 1 else 'acres'}{e(lots)}"))
+        if is_num(p.get("homesPerAcre")) and p["homesPerAcre"] > 0:
+            rows.append(("Density", f'<b class="num">{homes_per_acre(p["homesPerAcre"])}</b> {gloss("homes-per-acre", "homes per acre")}'))
     if p.get("siteUse"):
         rows.append(("Before construction" if p.get("siteUseWhen") == "before" else "On the site now", e(p["siteUse"])))
     if is_num(p.get("landValue")) and p["landValue"] > 0:
@@ -521,8 +612,6 @@ def body(p, links, meta=None, built_at="", today=""):
 
     building_labels = ["Building type", "Housing units", "Stories", "Floor area", "Parking stalls", "Estimated cost"]
     building = [row(x) for x in building_labels]
-    if is_num(p.get("homesPerAcre")) and p["homesPerAcre"] > 0:
-        building.append(("Density", f'<b class="num">{homes_per_acre(p["homesPerAcre"])}</b> {gloss("homes-per-acre", "homes per acre")}'))
     people = []
     for label in ("Developer", "Architect"):
         r = row(label)
@@ -592,16 +681,17 @@ def body(p, links, meta=None, built_at="", today=""):
         "doc": doc,
         "description": f'<p class="pdesc">{e(p["description"])}</p>' if p.get("description") else "",
     }
+    # Order (issue 164): the project's own story first, then the place, then news.
     sections = "".join([
         spec_section("building", "The building", building + others),
         spec_section("incentives", "Incentives", incentives,
-                     '<p class="psec__src">From City Council agendas, the Official Gazette and city reports. '
+                     '<p class="source psec__src">From City Council agendas, the Official Gazette and city reports. '
                      f'{gloss("incentives", "How incentives work")}.</p>') if incentives else "",
         spec_section("people", "Who’s behind it", people),
-        spec_section("progress", "Progress", progress, timeline(p) + permits_table(p)),
-        news_section(p),
-        spec_section("site", "The site", site, tags + section_sources(site_sources)),
+        spec_section("progress", "Progress", progress, timeline(p) + permits_table(p), progress_summary(p, today)),
+        spec_section("site", "The site", site, tags + section_sources(site_sources), site_summary(p)),
         spec_section("neighborhood", "The neighborhood", hood, tract_table(p) + section_sources(hood_sources)),
+        news_section(p),
     ])
 
     origin = ("From the City of Spokane’s permit records, checked every morning." if p.get("autoAdded")

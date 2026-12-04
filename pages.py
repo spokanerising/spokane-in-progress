@@ -20,7 +20,7 @@ A project that leaves the map keeps its page, reworded to say it's no
 longer tracked and marked noindex. A project whose id changed (its permit
 now belongs to another project) gets a 301 in _redirects instead, so search
 engines carry the old address's credit over. sitemap.xml lists the home
-page, Stats, About, Glossary, /projects/ and every current page.
+page, Stats, About, Glossary, Privacy, /projects/ and every current page.
 
 build.py calls write_all() after writing projects.json. It can also be run
 by itself on the current projects.json:
@@ -353,6 +353,19 @@ def picture(p, street_key):
             f'<figcaption>{caption}</figcaption></figure>')
 
 
+SECTION_NAV = {"building": "Building", "incentives": "Incentives", "people": "People", "progress": "Progress",
+               "site": "Site", "neighborhood": "Neighborhood", "news": "News"}
+
+
+def section_nav(sections):
+    """Links to the sections this project has, pinned while reading (issue 164)."""
+    ids = [i for i in re.findall(r'<section class="psec" id="([a-z]+)"', sections) if i in SECTION_NAV]
+    if len(ids) < 2:
+        return ""
+    return ('<nav class="psnav" aria-label="Sections of this page"><ul>'
+            + "".join(f'<li><a href="#{i}">{SECTION_NAV[i]}</a></li>' for i in ids) + "</ul></nav>")
+
+
 def project_main(p, ctx):
     """(kicker html, main html)."""
     links = ctx["links"]
@@ -370,7 +383,7 @@ def project_main(p, ctx):
         lead["numbers"], lead["incentives"], lead["track"],
         buttons(f"/?p={p['id']}", p.get("name") or ""),
         picture(p, ctx.get("street_key")), lead["places"], lead["doc"], lead["description"],
-        sections, foot,
+        section_nav(sections), sections, foot,
     ])
 
 
