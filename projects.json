@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-04T02:23:51.881364+00:00",
+  "builtAt": "2026-12-04T05:03:42.835738+00:00",
   "sourceDates": {
     "monthlyTables": "2026-08-01",
     "zoning": "2026-11-27",
@@ -35,10 +35,10 @@
     "city": {
       "Pre-Application": {
         "projects": 74,
-        "projectHomes": 1122,
+        "projectHomes": 1135,
         "houses": 0,
         "adus": 0,
-        "homes": 1122
+        "homes": 1135
       },
       "Applied": {
         "projects": 51,
@@ -62,11 +62,11 @@
         "homes": 1118
       },
       "Complete": {
-        "projects": 23,
-        "projectHomes": 156,
+        "projects": 29,
+        "projectHomes": 451,
         "houses": 106,
         "adus": 26,
-        "homes": 288
+        "homes": 583
       },
       "Stalled": {
         "projects": 0,
@@ -77,6 +77,50 @@
       }
     },
     "hoods": {
+      "Bemiss": {
+        "Pre-Application": {
+          "projects": 1,
+          "projectHomes": 6,
+          "houses": 0,
+          "adus": 0,
+          "homes": 6
+        },
+        "Applied": {
+          "projects": 1,
+          "projectHomes": 3,
+          "houses": 1,
+          "adus": 0,
+          "homes": 4
+        },
+        "Approved": {
+          "projects": 1,
+          "projectHomes": 1,
+          "houses": 0,
+          "adus": 0,
+          "homes": 1
+        },
+        "Under Construction": {
+          "projects": 1,
+          "projectHomes": 2,
+          "houses": 1,
+          "adus": 1,
+          "homes": 4
+        },
+        "Complete": {
+          "projects": 1,
+          "projectHomes": 12,
+          "houses": 3,
+          "adus": 0,
+          "homes": 15
+        },
+        "Stalled": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        }
+      },
       "Logan": {
         "Pre-Application": {
           "projects": 7,
@@ -108,10 +152,10 @@
         },
         "Complete": {
           "projects": 2,
-          "projectHomes": 2,
+          "projectHomes": 38,
           "houses": 0,
           "adus": 0,
-          "homes": 2
+          "homes": 38
         },
         "Stalled": {
           "projects": 0,
@@ -327,11 +371,11 @@
           "homes": 88
         },
         "Complete": {
-          "projects": 2,
-          "projectHomes": 4,
+          "projects": 5,
+          "projectHomes": 24,
           "houses": 1,
           "adus": 0,
-          "homes": 5
+          "homes": 25
         },
         "Stalled": {
           "projects": 0,
@@ -431,11 +475,11 @@
       },
       "Emerson/Garfield": {
         "Pre-Application": {
-          "projects": 3,
-          "projectHomes": 56,
+          "projects": 4,
+          "projectHomes": 81,
           "houses": 0,
           "adus": 0,
-          "homes": 56
+          "homes": 81
         },
         "Applied": {
           "projects": 6,
@@ -591,11 +635,11 @@
           "homes": 96
         },
         "Complete": {
-          "projects": 0,
-          "projectHomes": 0,
+          "projects": 1,
+          "projectHomes": 17,
           "houses": 0,
           "adus": 0,
-          "homes": 0
+          "homes": 17
         },
         "Stalled": {
           "projects": 0,
@@ -679,11 +723,11 @@
           "homes": 31
         },
         "Complete": {
-          "projects": 0,
-          "projectHomes": 0,
+          "projects": 1,
+          "projectHomes": 210,
           "houses": 0,
           "adus": 1,
-          "homes": 1
+          "homes": 211
         },
         "Stalled": {
           "projects": 0,
@@ -860,50 +904,6 @@
           "houses": 1,
           "adus": 1,
           "homes": 2
-        },
-        "Stalled": {
-          "projects": 0,
-          "projectHomes": 0,
-          "houses": 0,
-          "adus": 0,
-          "homes": 0
-        }
-      },
-      "Bemiss": {
-        "Pre-Application": {
-          "projects": 2,
-          "projectHomes": 18,
-          "houses": 0,
-          "adus": 0,
-          "homes": 18
-        },
-        "Applied": {
-          "projects": 1,
-          "projectHomes": 3,
-          "houses": 1,
-          "adus": 0,
-          "homes": 4
-        },
-        "Approved": {
-          "projects": 1,
-          "projectHomes": 1,
-          "houses": 0,
-          "adus": 0,
-          "homes": 1
-        },
-        "Under Construction": {
-          "projects": 1,
-          "projectHomes": 2,
-          "houses": 1,
-          "adus": 1,
-          "homes": 4
-        },
-        "Complete": {
-          "projects": 0,
-          "projectHomes": 0,
-          "houses": 3,
-          "adus": 0,
-          "homes": 3
         },
         "Stalled": {
           "projects": 0,
@@ -1357,11 +1357,11 @@
     "districts": {
       "1": {
         "Pre-Application": {
-          "projects": 26,
-          "projectHomes": 233,
+          "projects": 25,
+          "projectHomes": 221,
           "houses": 0,
           "adus": 0,
-          "homes": 233
+          "homes": 221
         },
         "Applied": {
           "projects": 11,
@@ -1385,11 +1385,11 @@
           "homes": 142
         },
         "Complete": {
-          "projects": 3,
-          "projectHomes": 3,
+          "projects": 5,
+          "projectHomes": 68,
           "houses": 6,
           "adus": 3,
-          "homes": 12
+          "homes": 77
         },
         "Stalled": {
           "projects": 0,
@@ -1401,11 +1401,11 @@
       },
       "3": {
         "Pre-Application": {
-          "projects": 25,
-          "projectHomes": 342,
+          "projects": 26,
+          "projectHomes": 367,
           "houses": 0,
           "adus": 0,
-          "homes": 342
+          "homes": 367
         },
         "Applied": {
           "projects": 18,
@@ -1473,11 +1473,11 @@
           "homes": 450
         },
         "Complete": {
-          "projects": 13,
-          "projectHomes": 99,
+          "projects": 17,
+          "projectHomes": 329,
           "houses": 91,
           "adus": 6,
-          "homes": 196
+          "homes": 426
         },
         "Stalled": {
           "projects": 0,
@@ -1488,9 +1488,140 @@
         }
       }
     },
-    "unknownUnits": 14
+    "unknownUnits": 13
   },
   "projects": [
+    {
+      "id": "mfte-2517-e-upriver-dr",
+      "name": "Woodbee Apartments",
+      "address": "2517 E Upriver Dr",
+      "neighborhood": "Bemiss",
+      "parcelId": "",
+      "lat": 47.67975457494,
+      "lng": -117.372725647244,
+      "status": "Complete",
+      "statusUpdated": "2026-12-04",
+      "stageSource": "city MFTE contract: final certificate Nov. 13, 2026",
+      "lastVerified": "2026-11-13",
+      "projectType": "Apartments",
+      "units": 12,
+      "unitsSource": "city MFTE contract",
+      "stories": null,
+      "description": "",
+      "permitNumbers": [],
+      "permits": [],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [
+        "https://static.spokanecity.org/documents/citycouncil/draft-agendas/2025/03/city-council-draft-agenda-2025-03-03.pdf"
+      ],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Complete",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Apartments"
+        },
+        {
+          "label": "Housing units",
+          "value": "12",
+          "kind": "text"
+        },
+        {
+          "label": "MFTE contract",
+          "value": "Final certificate issued, 8-year exemption; Nov. 13, 2026",
+          "kind": "text"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane MFTE contract (City Council)",
+          "kind": "text"
+        }
+      ],
+      "incentives": [
+        {
+          "program": "mfte",
+          "term": 8,
+          "status": "final",
+          "date": "2025-03-03",
+          "units": 12,
+          "affordable": null,
+          "url": "https://static.spokanecity.org/documents/citycouncil/draft-agendas/2025/03/city-council-draft-agenda-2025-03-03.pdf",
+          "finalDate": "2026-11-13"
+        }
+      ],
+      "mfteContract": {
+        "date": "2025-03-03",
+        "units": 12,
+        "exemption": 8,
+        "url": "https://static.spokanecity.org/documents/citycouncil/draft-agendas/2025/03/city-council-draft-agenda-2025-03-03.pdf"
+      },
+      "buildingType": "Apartments",
+      "buildingTypeInferred": true,
+      "middleHousing": false,
+      "neighborhoodCouncil": "Bemiss",
+      "councilDistrict": 1,
+      "parcels": [],
+      "zone": "RMF",
+      "zoneBase": "RMF",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential Multifamily",
+      "transitMiles": 0.41,
+      "transitStop": "Greene @ Jackson",
+      "transitRoutes": [
+        "33"
+      ],
+      "walk": {
+        "grocery": 0,
+        "school": 0,
+        "park": 0,
+        "library": 0,
+        "food": 2,
+        "nearestGrocery": {
+          "name": "Buruk Mini Mart",
+          "miles": 0.7
+        }
+      },
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": false,
+      "qct": true,
+      "tract": "53063001800",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.518,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 1003.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.6074,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": 0.0819,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "interface",
+      "milestones": [],
+      "stageSinceExact": true,
+      "people": []
+    },
     {
       "id": "city-b2503883elec",
       "name": "North Foothills Apartments",
@@ -1504,8 +1635,8 @@
       "stageSource": "city permit records: every new-building electrical permit is finaled (the building permit isn't on the city's map)",
       "lastVerified": "2026-12-04",
       "projectType": "Apartments",
-      "units": null,
-      "unitsSource": "",
+      "units": 36,
+      "unitsSource": "city MFTE contract",
       "stories": null,
       "description": "",
       "permitNumbers": [
@@ -1605,7 +1736,9 @@
       "imageCredit": "",
       "docUrl": "",
       "docLabel": "",
-      "sourceUrls": [],
+      "sourceUrls": [
+        "https://www.rangemedia.co/city-council-spokane-delivery-app-fees/"
+      ],
       "autoAdded": true,
       "fields": [
         {
@@ -1619,8 +1752,18 @@
           "value": "Apartments"
         },
         {
+          "label": "Housing units",
+          "value": "36",
+          "kind": "text"
+        },
+        {
           "label": "Plat",
           "value": "Kennedy Apartments: 1-lot planned unit development; preliminary plat on file",
+          "kind": "text"
+        },
+        {
+          "label": "MFTE contract",
+          "value": "Conditional contract for 36 homes",
           "kind": "text"
         },
         {
@@ -1640,6 +1783,23 @@
         "type": "PUD",
         "finalDate": ""
       },
+      "incentives": [
+        {
+          "program": "mfte",
+          "term": null,
+          "status": "approved",
+          "date": "",
+          "units": 36,
+          "affordable": null,
+          "url": "https://www.rangemedia.co/city-council-spokane-delivery-app-fees/"
+        }
+      ],
+      "mfteContract": {
+        "date": "",
+        "units": 36,
+        "exemption": null,
+        "url": "https://www.rangemedia.co/city-council-spokane-delivery-app-fees/"
+      },
       "edited": [
         "name"
       ],
@@ -1653,6 +1813,7 @@
         "35092.0609"
       ],
       "acres": 1.42,
+      "homesPerAcre": 25.4,
       "zone": "RMF",
       "zoneBase": "RMF",
       "zoneGroup": "Residential",
@@ -3105,7 +3266,7 @@
       "docUrl": "",
       "docLabel": "",
       "sourceUrls": [
-        "https://www.rangemedia.co/spokane-city-may-join-county-in-adding-new-law-enforcement-tax/"
+        "https://storymaps.arcgis.com/stories/b987597007f242e3bb77f78b438e4f67"
       ],
       "autoAdded": true,
       "fields": [
@@ -3125,8 +3286,8 @@
           "kind": "text"
         },
         {
-          "label": "Commercial Conversion contract",
-          "value": "Conditional contract for 25 homes; approved Sept. 28, 2026",
+          "label": "Parking 2 People contract",
+          "value": "Conditional contract for 24 homes",
           "kind": "text"
         },
         {
@@ -3142,13 +3303,13 @@
       ],
       "incentives": [
         {
-          "program": "conversion",
+          "program": "p2p",
           "term": null,
           "status": "approved",
-          "date": "2026-09-28",
-          "units": 25,
+          "date": "",
+          "units": 24,
           "affordable": null,
-          "url": "https://www.rangemedia.co/spokane-city-may-join-county-in-adding-new-law-enforcement-tax/"
+          "url": "https://storymaps.arcgis.com/stories/b987597007f242e3bb77f78b438e4f67"
         }
       ],
       "buildingType": "Apartments",
@@ -3620,9 +3781,7 @@
       "imageCredit": "",
       "docUrl": "",
       "docLabel": "",
-      "sourceUrls": [
-        "https://www.spokanejournal.com/articles/18688-developers-put-commercial-conversion-program-to-work"
-      ],
+      "sourceUrls": [],
       "autoAdded": true,
       "fields": [
         {
@@ -3641,11 +3800,6 @@
           "kind": "text"
         },
         {
-          "label": "Commercial Conversion contract",
-          "value": "Conditional contract for 237 homes",
-          "kind": "text"
-        },
-        {
           "label": "Permit application",
           "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00025&agencyCode=SPOKANE&IsToShowInspection=",
           "kind": "link"
@@ -3654,17 +3808,6 @@
           "label": "Source",
           "value": "City of Spokane permit records",
           "kind": "text"
-        }
-      ],
-      "incentives": [
-        {
-          "program": "conversion",
-          "term": null,
-          "status": "approved",
-          "date": "",
-          "units": 237,
-          "affordable": null,
-          "url": "https://www.spokanejournal.com/articles/18688-developers-put-commercial-conversion-program-to-work"
         }
       ],
       "buildingType": "Apartments",
@@ -5377,6 +5520,137 @@
       "people": []
     },
     {
+      "id": "mfte-3123-e-10th-ave",
+      "name": "Underhill Estates Lot 5 Fourplex",
+      "address": "3123 E 10th Ave",
+      "neighborhood": "East Central",
+      "parcelId": "",
+      "lat": 47.646925751698,
+      "lng": -117.365524032633,
+      "status": "Complete",
+      "statusUpdated": "2026-11-17",
+      "stageSource": "city MFTE contract: final certificate Nov. 17, 2026",
+      "lastVerified": "2026-11-17",
+      "projectType": "Triplex or fourplex",
+      "units": 4,
+      "unitsSource": "city MFTE contract",
+      "stories": null,
+      "description": "",
+      "permitNumbers": [],
+      "permits": [],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [
+        "https://static.spokanecity.org/documents/citycouncil/updated-draft-agendas/2025/03/city-council-updated-draft-agenda-2025-03-31.pdf"
+      ],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Complete",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Triplex or fourplex (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "4",
+          "kind": "text"
+        },
+        {
+          "label": "MFTE contract",
+          "value": "Final certificate issued, 12-year exemption; Nov. 17, 2026",
+          "kind": "text"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane MFTE contract (City Council)",
+          "kind": "text"
+        }
+      ],
+      "incentives": [
+        {
+          "program": "mfte",
+          "term": 12,
+          "status": "final",
+          "date": "2025-03-31",
+          "units": 4,
+          "affordable": null,
+          "url": "https://static.spokanecity.org/documents/citycouncil/updated-draft-agendas/2025/03/city-council-updated-draft-agenda-2025-03-31.pdf",
+          "finalDate": "2026-11-17"
+        }
+      ],
+      "mfteContract": {
+        "date": "2025-03-31",
+        "units": 4,
+        "exemption": 12,
+        "url": "https://static.spokanecity.org/documents/citycouncil/updated-draft-agendas/2025/03/city-council-updated-draft-agenda-2025-03-31.pdf"
+      },
+      "buildingType": "Triplex or fourplex",
+      "buildingTypeInferred": true,
+      "middleHousing": true,
+      "neighborhoodCouncil": "East Central",
+      "councilDistrict": 2,
+      "parcels": [],
+      "zone": "R1",
+      "zoneBase": "R1",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential",
+      "transitMiles": 0.72,
+      "transitStop": "Sprague @ Haven",
+      "transitRoutes": [
+        "9"
+      ],
+      "walk": {
+        "grocery": 1,
+        "school": 0,
+        "park": 2,
+        "library": 0,
+        "food": 2,
+        "nearestGrocery": {
+          "name": "Fred Meyer",
+          "miles": 0.4
+        }
+      },
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": true,
+      "qct": true,
+      "tract": "53063003000",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.3305,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 1107.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.7102,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": -0.0406,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [],
+      "stageSinceExact": false,
+      "people": []
+    },
+    {
       "id": "city-b26m0039pdev",
       "name": "2nd Ave Apartments",
       "address": "2314 W 2nd Ave",
@@ -6488,6 +6762,269 @@
       "people": []
     },
     {
+      "id": "mfte-3140-e-10th-ave",
+      "name": "10th Ave Underhill Development",
+      "address": "3140 E 10th Ave",
+      "neighborhood": "East Central",
+      "parcelId": "",
+      "lat": 47.646626824414,
+      "lng": -117.365130270531,
+      "status": "Complete",
+      "statusUpdated": "2026-10-19",
+      "stageSource": "city MFTE contract: final certificate Oct. 19, 2026",
+      "lastVerified": "2026-10-19",
+      "projectType": "Apartments",
+      "units": 8,
+      "unitsSource": "city MFTE contract",
+      "stories": null,
+      "description": "",
+      "permitNumbers": [],
+      "permits": [],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [
+        "https://static.spokanecity.org/documents/citycouncil/draft-agendas/2025/06/city-council-draft-agenda-2025-06-02.pdf",
+        "https://static.spokanecity.org/documents/officialgazettes/2025/06/official-gazette-2025-06-25.pdf"
+      ],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Complete",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Apartments"
+        },
+        {
+          "label": "Housing units",
+          "value": "8",
+          "kind": "text"
+        },
+        {
+          "label": "MFTE contract",
+          "value": "Final certificate issued, 12-year exemption; Nov. 19, 2026",
+          "kind": "text"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane MFTE contract (City Council)",
+          "kind": "text"
+        }
+      ],
+      "incentives": [
+        {
+          "program": "mfte",
+          "term": 12,
+          "status": "final",
+          "date": "2025-06-25",
+          "units": 12,
+          "affordable": null,
+          "url": "https://static.spokanecity.org/documents/officialgazettes/2025/06/official-gazette-2025-06-25.pdf",
+          "finalDate": "2026-11-19"
+        }
+      ],
+      "mfteContract": {
+        "date": "2025-06-25",
+        "units": 12,
+        "exemption": 12,
+        "url": "https://static.spokanecity.org/documents/officialgazettes/2025/06/official-gazette-2025-06-25.pdf"
+      },
+      "buildingType": "Apartments",
+      "buildingTypeInferred": true,
+      "middleHousing": false,
+      "neighborhoodCouncil": "East Central",
+      "councilDistrict": 2,
+      "parcels": [],
+      "zone": "R1",
+      "zoneBase": "R1",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential",
+      "transitMiles": 0.74,
+      "transitStop": "Sprague @ Haven",
+      "transitRoutes": [
+        "9"
+      ],
+      "walk": {
+        "grocery": 1,
+        "school": 0,
+        "park": 2,
+        "library": 0,
+        "food": 2,
+        "nearestGrocery": {
+          "name": "Fred Meyer",
+          "miles": 0.4
+        }
+      },
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": true,
+      "qct": true,
+      "tract": "53063003000",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.3305,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 1107.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.7102,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": -0.0406,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [],
+      "stageSinceExact": false,
+      "people": []
+    },
+    {
+      "id": "mfte-3164-e-10th-ave",
+      "name": "3164 E 10th Ave Multifamily",
+      "address": "3164 E 10th Ave",
+      "neighborhood": "East Central",
+      "parcelId": "",
+      "lat": 47.646628147356,
+      "lng": -117.364751575818,
+      "status": "Complete",
+      "statusUpdated": "2026-10-19",
+      "stageSource": "city MFTE contract: final certificate Oct. 19, 2026",
+      "lastVerified": "2026-10-19",
+      "projectType": "Apartments",
+      "units": 8,
+      "unitsSource": "city MFTE contract",
+      "stories": null,
+      "description": "",
+      "permitNumbers": [],
+      "permits": [],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [
+        "https://static.spokanecity.org/documents/citycouncil/draft-agendas/2025/06/city-council-draft-agenda-2025-06-02.pdf"
+      ],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Complete",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Apartments"
+        },
+        {
+          "label": "Housing units",
+          "value": "8",
+          "kind": "text"
+        },
+        {
+          "label": "MFTE contract",
+          "value": "Final certificate issued, 12-year exemption; Oct. 19, 2026",
+          "kind": "text"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane MFTE contract (City Council)",
+          "kind": "text"
+        }
+      ],
+      "incentives": [
+        {
+          "program": "mfte",
+          "term": 12,
+          "status": "final",
+          "date": "2025-06-02",
+          "units": 8,
+          "affordable": null,
+          "url": "https://static.spokanecity.org/documents/citycouncil/draft-agendas/2025/06/city-council-draft-agenda-2025-06-02.pdf",
+          "finalDate": "2026-10-19"
+        }
+      ],
+      "mfteContract": {
+        "date": "2025-06-02",
+        "units": 8,
+        "exemption": 12,
+        "url": "https://static.spokanecity.org/documents/citycouncil/draft-agendas/2025/06/city-council-draft-agenda-2025-06-02.pdf"
+      },
+      "buildingType": "Apartments",
+      "buildingTypeInferred": true,
+      "middleHousing": false,
+      "neighborhoodCouncil": "East Central",
+      "councilDistrict": 2,
+      "parcels": [],
+      "zone": "R1",
+      "zoneBase": "R1",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential",
+      "transitMiles": 0.74,
+      "transitStop": "Sprague @ Haven",
+      "transitRoutes": [
+        "9"
+      ],
+      "walk": {
+        "grocery": 1,
+        "school": 0,
+        "park": 2,
+        "library": 0,
+        "food": 2,
+        "nearestGrocery": {
+          "name": "Fred Meyer",
+          "miles": 0.4
+        }
+      },
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": true,
+      "qct": true,
+      "tract": "53063003000",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.3305,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 1107.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.7102,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": -0.0406,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [],
+      "stageSinceExact": false,
+      "people": []
+    },
+    {
       "id": "city-b24m0131pdev",
       "name": "Scott Street Apartments",
       "address": "606 S Scott St",
@@ -6662,6 +7199,131 @@
           "slug": "scott-multi-family-group"
         }
       ]
+    },
+    {
+      "id": "p2p-308-w-5th-ave",
+      "name": "Koz on West 5th",
+      "address": "308 W 5th Ave",
+      "neighborhood": "Cliff-Cannon",
+      "parcelId": "",
+      "lat": 47.651750887033,
+      "lng": -117.416800691026,
+      "status": "Complete",
+      "statusUpdated": "2026-10-07",
+      "stageSource": "city Parking 2 People contract: final certificate Oct. 7, 2026",
+      "lastVerified": "2026-10-07",
+      "projectType": "Apartments",
+      "units": 210,
+      "unitsSource": "city Parking 2 People contract",
+      "stories": null,
+      "description": "",
+      "permitNumbers": [],
+      "permits": [],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [
+        "https://www.krem.com/article/money/economy/boomtown-inland-northwest/former-spokane-parking-lot-becomes-210-apartments-with-help-from-city-tax-incentive/293-ca2f57ff-280f-484d-a459-393111fd955f"
+      ],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Complete",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Apartments"
+        },
+        {
+          "label": "Housing units",
+          "value": "210",
+          "kind": "text"
+        },
+        {
+          "label": "Parking 2 People contract",
+          "value": "Completed; Oct. 7, 2026",
+          "kind": "text"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane Parking 2 People contract (City Council)",
+          "kind": "text"
+        }
+      ],
+      "incentives": [
+        {
+          "program": "p2p",
+          "term": null,
+          "status": "final",
+          "date": "",
+          "units": 210,
+          "affordable": null,
+          "url": "https://www.krem.com/article/money/economy/boomtown-inland-northwest/former-spokane-parking-lot-becomes-210-apartments-with-help-from-city-tax-incentive/293-ca2f57ff-280f-484d-a459-393111fd955f",
+          "finalDate": "2026-10-07"
+        }
+      ],
+      "buildingType": "Apartments",
+      "buildingTypeInferred": true,
+      "middleHousing": false,
+      "neighborhoodCouncil": "Cliff-Cannon",
+      "councilDistrict": 2,
+      "parcels": [],
+      "zone": "OR-150",
+      "zoneBase": "OR",
+      "zoneGroup": "Commercial & mixed use",
+      "zoneName": "Office Retail",
+      "transitMiles": 0.09,
+      "transitStop": "Washington @ 4th",
+      "transitRoutes": [
+        "4"
+      ],
+      "walk": {
+        "grocery": 0,
+        "school": 1,
+        "park": 4,
+        "library": 0,
+        "food": 28,
+        "nearestGrocery": {
+          "name": "Main Market Coop",
+          "miles": 0.6
+        }
+      },
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": true,
+      "qct": false,
+      "tract": "53063003200",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.7509,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 1388.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.5605,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": -0.0068,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [],
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "city-b2615612bldr",
@@ -7333,6 +7995,130 @@
           "slug": "press-architecture"
         }
       ]
+    },
+    {
+      "id": "conversion-126-w-sinto-ave",
+      "name": "Fleet Building Apartments",
+      "address": "126 W Sinto Ave",
+      "neighborhood": "Emerson/Garfield",
+      "parcelId": "",
+      "lat": 47.670812933696,
+      "lng": -117.413741495319,
+      "status": "Pre-Application",
+      "statusUpdated": "2026-09-28",
+      "stageSource": "city Commercial Conversion contract approved Sept. 28, 2026; no building permit yet",
+      "lastVerified": "2026-09-28",
+      "projectType": "Apartments",
+      "units": 25,
+      "unitsSource": "city Commercial Conversion contract",
+      "stories": null,
+      "description": "",
+      "permitNumbers": [],
+      "permits": [],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [
+        "https://www.rangemedia.co/spokane-city-may-join-county-in-adding-new-law-enforcement-tax/"
+      ],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Apartments"
+        },
+        {
+          "label": "Housing units",
+          "value": "25",
+          "kind": "text"
+        },
+        {
+          "label": "Commercial Conversion contract",
+          "value": "Conditional contract for 25 homes; approved Sept. 28, 2026",
+          "kind": "text"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane Commercial Conversion contract (City Council)",
+          "kind": "text"
+        }
+      ],
+      "incentives": [
+        {
+          "program": "conversion",
+          "term": null,
+          "status": "approved",
+          "date": "2026-09-28",
+          "units": 25,
+          "affordable": null,
+          "url": "https://www.rangemedia.co/spokane-city-may-join-county-in-adding-new-law-enforcement-tax/"
+        }
+      ],
+      "buildingType": "Apartments",
+      "buildingTypeInferred": true,
+      "middleHousing": false,
+      "neighborhoodCouncil": "Emerson/Garfield",
+      "councilDistrict": 3,
+      "parcels": [],
+      "zone": "OR-150",
+      "zoneBase": "OR",
+      "zoneGroup": "Commercial & mixed use",
+      "zoneName": "Office Retail",
+      "transitMiles": 0.1,
+      "transitStop": "Mission @ Calispel",
+      "transitRoutes": [
+        "28"
+      ],
+      "walk": {
+        "grocery": 0,
+        "school": 3,
+        "park": 0,
+        "library": 0,
+        "food": 12,
+        "nearestGrocery": {
+          "name": "Main Market Coop",
+          "miles": 0.8
+        }
+      },
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": true,
+      "qct": true,
+      "tract": "53063002400",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.848,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 1132.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.6103,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": 0.2391,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [],
+      "stageSinceExact": false,
+      "people": []
     },
     {
       "id": "city-b26m0099pdev",
@@ -10572,7 +11358,7 @@
         },
         {
           "label": "MFTE contract",
-          "value": "Conditional contract for 113 homes, 8-year exemption; approved Feb. 9, 2026",
+          "value": "Conditional contract for 31 homes, 8-year exemption; approved Feb. 9, 2026",
           "kind": "text"
         }
       ],
@@ -10582,14 +11368,14 @@
           "term": 8,
           "status": "approved",
           "date": "2026-02-09",
-          "units": 113,
+          "units": 31,
           "affordable": null,
           "url": "https://static.spokanecity.org/documents/citycouncil/updated-draft-agendas/2026/02/city-council-updated-draft-agenda-2026-02-09.pdf"
         }
       ],
       "mfteContract": {
         "date": "2026-02-09",
-        "units": 113,
+        "units": 31,
         "exemption": 8,
         "url": "https://static.spokanecity.org/documents/citycouncil/updated-draft-agendas/2026/02/city-council-updated-draft-agenda-2026-02-09.pdf"
       },
@@ -11786,7 +12572,8 @@
       "docUrl": "",
       "docLabel": "",
       "sourceUrls": [
-        "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-08-02.pdf"
+        "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-08-02.pdf",
+        "https://static.spokanecity.org/documents/citycouncil/updated-draft-agendas/2026/02/city-council-updated-draft-agenda-2026-02-09.pdf"
       ],
       "autoAdded": true,
       "fields": [
@@ -11816,6 +12603,11 @@
           "kind": "text"
         },
         {
+          "label": "MFTE contract",
+          "value": "Conditional contract for 82 homes, 8-year exemption; approved Feb. 9, 2026",
+          "kind": "text"
+        },
+        {
           "label": "Permit application",
           "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BCN&capID2=00000&capID3=00008&agencyCode=SPOKANE&IsToShowInspection=",
           "kind": "link"
@@ -11826,6 +12618,23 @@
           "kind": "text"
         }
       ],
+      "incentives": [
+        {
+          "program": "mfte",
+          "term": 8,
+          "status": "approved",
+          "date": "2026-02-09",
+          "units": 82,
+          "affordable": null,
+          "url": "https://static.spokanecity.org/documents/citycouncil/updated-draft-agendas/2026/02/city-council-updated-draft-agenda-2026-02-09.pdf"
+        }
+      ],
+      "mfteContract": {
+        "date": "2026-02-09",
+        "units": 82,
+        "exemption": 8,
+        "url": "https://static.spokanecity.org/documents/citycouncil/updated-draft-agendas/2026/02/city-council-updated-draft-agenda-2026-02-09.pdf"
+      },
       "edited": [
         "name"
       ],
@@ -13025,6 +13834,153 @@
           "estimated": true
         }
       ],
+      "stageSinceExact": false,
+      "people": []
+    },
+    {
+      "id": "conversion-411-w-1st-ave",
+      "name": "Wharton Lofts",
+      "address": "411 W 1st Ave",
+      "neighborhood": "Riverside",
+      "parcelId": "",
+      "lat": 47.656476752885,
+      "lng": -117.418708169216,
+      "status": "Complete",
+      "statusUpdated": "2026-07-07",
+      "stageSource": "city Commercial Conversion contract: final certificate July 7, 2026",
+      "lastVerified": "2026-07-07",
+      "projectType": "Apartments",
+      "units": 17,
+      "unitsSource": "city Commercial Conversion contract",
+      "stories": null,
+      "description": "",
+      "permitNumbers": [],
+      "permits": [],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [
+        "https://www.spokanejournal.com/articles/18688-developers-put-commercial-conversion-program-to-work"
+      ],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Complete",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Apartments"
+        },
+        {
+          "label": "Housing units",
+          "value": "17",
+          "kind": "text"
+        },
+        {
+          "label": "Commercial Conversion contract",
+          "value": "Completed; July 7, 2026",
+          "kind": "text"
+        },
+        {
+          "label": "MFTE contract",
+          "value": "Final certificate issued, 12-year exemption; Aug. 14, 2026",
+          "kind": "text"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane Commercial Conversion contract (City Council)",
+          "kind": "text"
+        }
+      ],
+      "incentives": [
+        {
+          "program": "mfte",
+          "term": 12,
+          "status": "final",
+          "date": "",
+          "units": 17,
+          "affordable": null,
+          "url": "",
+          "finalDate": "2026-08-14"
+        },
+        {
+          "program": "conversion",
+          "term": null,
+          "status": "final",
+          "date": "",
+          "units": 17,
+          "affordable": null,
+          "url": "https://www.spokanejournal.com/articles/18688-developers-put-commercial-conversion-program-to-work",
+          "finalDate": "2026-07-07"
+        }
+      ],
+      "mfteContract": {
+        "date": "",
+        "units": 17,
+        "exemption": 12,
+        "url": ""
+      },
+      "buildingType": "Apartments",
+      "buildingTypeInferred": true,
+      "middleHousing": false,
+      "neighborhoodCouncil": "Riverside",
+      "councilDistrict": 1,
+      "parcels": [],
+      "zone": "DTC",
+      "zoneBase": "DTC",
+      "zoneGroup": "Downtown",
+      "zoneName": "Downtown",
+      "transitMiles": 0.06,
+      "transitStop": "Sprague @ Stevens",
+      "transitRoutes": [
+        "4",
+        "9"
+      ],
+      "walk": {
+        "grocery": 1,
+        "school": 2,
+        "park": 8,
+        "library": 1,
+        "food": 61,
+        "nearestGrocery": {
+          "name": "Main Market Coop",
+          "miles": 0.3
+        }
+      },
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": true,
+      "qct": true,
+      "tract": "53063003500",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.9285,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 809.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.5491,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": 0.4756,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [],
       "stageSinceExact": false,
       "people": []
     },
@@ -19612,7 +20568,8 @@
       "docUrl": "",
       "docLabel": "",
       "sourceUrls": [
-        "https://static.spokanecity.org/documents/officialgazettes/2023/12/official-gazette-2023-12-20.pdf"
+        "https://static.spokanecity.org/documents/officialgazettes/2023/12/official-gazette-2023-12-20.pdf",
+        "https://storymaps.arcgis.com/stories/b987597007f242e3bb77f78b438e4f67"
       ],
       "autoAdded": true,
       "fields": [
@@ -19637,6 +20594,11 @@
           "kind": "text"
         },
         {
+          "label": "Parking 2 People contract",
+          "value": "Conditional contract for 88 homes",
+          "kind": "text"
+        },
+        {
           "label": "Permit application",
           "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=23PDE&capID2=00000&capID3=00048&agencyCode=SPOKANE&IsToShowInspection=",
           "kind": "link"
@@ -19656,6 +20618,15 @@
           "units": 88,
           "affordable": null,
           "url": "https://static.spokanecity.org/documents/officialgazettes/2023/12/official-gazette-2023-12-20.pdf"
+        },
+        {
+          "program": "p2p",
+          "term": null,
+          "status": "approved",
+          "date": "",
+          "units": 88,
+          "affordable": null,
+          "url": "https://storymaps.arcgis.com/stories/b987597007f242e3bb77f78b438e4f67"
         }
       ],
       "mfteContract": {
@@ -25338,23 +26309,23 @@
         "B2510514BLDR",
         "B2510834BLDR",
         "B2510838BLDR",
-        "P2507070SEFC",
-        "P2507072WTAP",
-        "P2507073WTAP",
         "P2507068SEFC",
         "P2507071WTAP",
         "P2507074WMTR",
         "P2507075WMTR",
         "P2507076WMTR",
+        "P2507070SEFC",
+        "P2507072WTAP",
+        "P2507073WTAP",
         "B2601486ELEC",
-        "B2605083MECH",
-        "B2605081MECH",
         "B2605082MECH",
+        "B2605081MECH",
+        "B2605083MECH",
         "B2606350ELEC",
         "B2606351ELEC",
-        "B2607121PLMB",
+        "B2607120PLMB",
         "B2607119PLMB",
-        "B2607120PLMB"
+        "B2607121PLMB"
       ],
       "permits": [
         {
@@ -25377,27 +26348,6 @@
           "status": "Issued",
           "opened": "2025-07-01",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=00752&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2507070SEFC",
-          "type": "Sewer Full Connect",
-          "status": "Final",
-          "opened": "2025-12-29",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PSB&capID2=00000&capID3=02589&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2507072WTAP",
-          "type": "Water Tap Permit",
-          "status": "Final",
-          "opened": "2025-12-29",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00661&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2507073WTAP",
-          "type": "Water Tap Permit",
-          "status": "Final",
-          "opened": "2025-12-29",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00662&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "P2507068SEFC",
@@ -25435,6 +26385,27 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWM&capID2=00000&capID3=00495&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
+          "id": "P2507070SEFC",
+          "type": "Sewer Full Connect",
+          "status": "Final",
+          "opened": "2025-12-29",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PSB&capID2=00000&capID3=02589&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2507072WTAP",
+          "type": "Water Tap Permit",
+          "status": "Final",
+          "opened": "2025-12-29",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00661&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2507073WTAP",
+          "type": "Water Tap Permit",
+          "status": "Final",
+          "opened": "2025-12-29",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00662&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
           "id": "B2601486ELEC",
           "type": "Electrical ePermit-New Bldgs & Addtns",
           "status": "Issued",
@@ -25442,11 +26413,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00542&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2605083MECH",
+          "id": "B2605082MECH",
           "type": "Mechanical Permit",
           "status": "Issued",
           "opened": "2026-04-09",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01380&agencyCode=SPOKANE&IsToShowInspection="
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01379&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2605081MECH",
@@ -25456,11 +26427,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01378&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2605082MECH",
+          "id": "B2605083MECH",
           "type": "Mechanical Permit",
           "status": "Issued",
           "opened": "2026-04-09",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01379&agencyCode=SPOKANE&IsToShowInspection="
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01380&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2606350ELEC",
@@ -25477,11 +26448,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=02305&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2607121PLMB",
+          "id": "B2607120PLMB",
           "type": "Plumbing Permit",
           "status": "Issued",
           "opened": "2026-05-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00426&agencyCode=SPOKANE&IsToShowInspection="
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00425&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2607119PLMB",
@@ -25491,11 +26462,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00424&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2607120PLMB",
+          "id": "B2607121PLMB",
           "type": "Plumbing Permit",
           "status": "Issued",
           "opened": "2026-05-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00425&agencyCode=SPOKANE&IsToShowInspection="
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00426&agencyCode=SPOKANE&IsToShowInspection="
         }
       ],
       "drbFile": "",
@@ -26779,7 +27750,7 @@
         },
         {
           "label": "MFTE contract",
-          "value": "Conditional contract for 4 homes, 12-year exemption; approved March 31, 2025",
+          "value": "Final certificate issued, 12-year exemption; Nov. 19, 2026",
           "kind": "text"
         },
         {
@@ -26797,11 +27768,12 @@
         {
           "program": "mfte",
           "term": 12,
-          "status": "approved",
+          "status": "final",
           "date": "2025-03-31",
           "units": 4,
           "affordable": null,
-          "url": "https://static.spokanecity.org/documents/citycouncil/final-agendas/2025/03/city-council-final-agenda-2025-03-31.pdf"
+          "url": "https://static.spokanecity.org/documents/citycouncil/final-agendas/2025/03/city-council-final-agenda-2025-03-31.pdf",
+          "finalDate": "2026-11-19"
         }
       ],
       "mfteContract": {
@@ -27302,16 +28274,16 @@
       "permitNumbers": [
         "B2511463BLDR",
         "B2511464BLDR",
-        "B2600534ELEC",
         "B2600529ELEC",
-        "B2602270MECH",
-        "B2602272MECH",
+        "B2600534ELEC",
         "B2602267MECH",
         "B2602269MECH",
-        "B2603503PLMB",
+        "B2602270MECH",
+        "B2602272MECH",
         "B2603502PLMB",
-        "B2608550MECH",
-        "B2608548MECH"
+        "B2603503PLMB",
+        "B2608548MECH",
+        "B2608550MECH"
       ],
       "permits": [
         {
@@ -27329,13 +28301,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=00787&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2600534ELEC",
-          "type": "Electrical ePermit-New Bldgs & Addtns",
-          "status": "Final",
-          "opened": "2026-01-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00187&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2600529ELEC",
           "type": "Electrical ePermit-New Bldgs & Addtns",
           "status": "Final",
@@ -27343,18 +28308,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00183&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2602270MECH",
-          "type": "Mechanical Permit",
+          "id": "B2600534ELEC",
+          "type": "Electrical ePermit-New Bldgs & Addtns",
           "status": "Final",
-          "opened": "2026-02-16",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=00654&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2602272MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2026-02-16",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=00655&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2026-01-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00187&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2602267MECH",
@@ -27371,11 +28329,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=00653&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2603503PLMB",
-          "type": "Plumbing Permit",
+          "id": "B2602270MECH",
+          "type": "Mechanical Permit",
           "status": "Final",
-          "opened": "2026-03-12",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00238&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2026-02-16",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=00654&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2602272MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2026-02-16",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=00655&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2603502PLMB",
@@ -27385,11 +28350,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00237&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2608550MECH",
-          "type": "Mechanical Permit",
+          "id": "B2603503PLMB",
+          "type": "Plumbing Permit",
           "status": "Final",
-          "opened": "2026-06-09",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=02193&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2026-03-12",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00238&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2608548MECH",
@@ -27397,6 +28362,13 @@
           "status": "Final",
           "opened": "2026-06-09",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=02191&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2608550MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2026-06-09",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=02193&agencyCode=SPOKANE&IsToShowInspection="
         }
       ],
       "drbFile": "",
@@ -34438,7 +35410,9 @@
       "imageCredit": "",
       "docUrl": "",
       "docLabel": "",
-      "sourceUrls": [],
+      "sourceUrls": [
+        "https://storymaps.arcgis.com/stories/b987597007f242e3bb77f78b438e4f67"
+      ],
       "autoAdded": true,
       "fields": [
         {
@@ -34450,6 +35424,11 @@
           "kind": "text",
           "label": "Building type",
           "value": "Apartments"
+        },
+        {
+          "label": "Parking 2 People contract",
+          "value": "Conditional contract for 53 homes",
+          "kind": "text"
         },
         {
           "label": "Housing units",
@@ -34485,6 +35464,17 @@
           "label": "Source",
           "value": "City of Spokane permit records",
           "kind": "text"
+        }
+      ],
+      "incentives": [
+        {
+          "program": "p2p",
+          "term": null,
+          "status": "approved",
+          "date": "",
+          "units": 53,
+          "affordable": null,
+          "url": "https://storymaps.arcgis.com/stories/b987597007f242e3bb77f78b438e4f67"
         }
       ],
       "edited": [
@@ -36169,136 +37159,6 @@
       "people": []
     },
     {
-      "id": "mfte-2517-e-upriver-dr",
-      "name": "Woodbee Apartments",
-      "address": "2517 E Upriver Dr",
-      "neighborhood": "Bemiss",
-      "parcelId": "",
-      "lat": 47.67975457494,
-      "lng": -117.372725647244,
-      "status": "Pre-Application",
-      "statusUpdated": "2025-03-03",
-      "stageSource": "city MFTE contract approved March 3, 2025; no building permit yet",
-      "lastVerified": "2025-03-03",
-      "projectType": "Apartments",
-      "units": 12,
-      "unitsSource": "city MFTE contract",
-      "stories": null,
-      "description": "",
-      "permitNumbers": [],
-      "permits": [],
-      "drbFile": "",
-      "imageUrl": "",
-      "imageCredit": "",
-      "docUrl": "",
-      "docLabel": "",
-      "sourceUrls": [
-        "https://static.spokanecity.org/documents/citycouncil/draft-agendas/2025/03/city-council-draft-agenda-2025-03-03.pdf"
-      ],
-      "autoAdded": true,
-      "fields": [
-        {
-          "label": "Stage",
-          "value": "Pre-Application",
-          "kind": "text"
-        },
-        {
-          "kind": "text",
-          "label": "Building type",
-          "value": "Apartments"
-        },
-        {
-          "label": "Housing units",
-          "value": "12",
-          "kind": "text"
-        },
-        {
-          "label": "MFTE contract",
-          "value": "Conditional contract for 12 homes, 8-year exemption; approved March 3, 2025",
-          "kind": "text"
-        },
-        {
-          "label": "Source",
-          "value": "City of Spokane MFTE contract (City Council)",
-          "kind": "text"
-        }
-      ],
-      "incentives": [
-        {
-          "program": "mfte",
-          "term": 8,
-          "status": "approved",
-          "date": "2025-03-03",
-          "units": 12,
-          "affordable": null,
-          "url": "https://static.spokanecity.org/documents/citycouncil/draft-agendas/2025/03/city-council-draft-agenda-2025-03-03.pdf"
-        }
-      ],
-      "mfteContract": {
-        "date": "2025-03-03",
-        "units": 12,
-        "exemption": 8,
-        "url": "https://static.spokanecity.org/documents/citycouncil/draft-agendas/2025/03/city-council-draft-agenda-2025-03-03.pdf"
-      },
-      "buildingType": "Apartments",
-      "buildingTypeInferred": true,
-      "middleHousing": false,
-      "neighborhoodCouncil": "Bemiss",
-      "councilDistrict": 1,
-      "parcels": [],
-      "zone": "RMF",
-      "zoneBase": "RMF",
-      "zoneGroup": "Residential",
-      "zoneName": "Residential Multifamily",
-      "transitMiles": 0.41,
-      "transitStop": "Greene @ Jackson",
-      "transitRoutes": [
-        "33"
-      ],
-      "walk": {
-        "grocery": 0,
-        "school": 0,
-        "park": 0,
-        "library": 0,
-        "food": 2,
-        "nearestGrocery": {
-          "name": "Buruk Mini Mart",
-          "miles": 0.7
-        }
-      },
-      "historicDistrict": "",
-      "mfteArea": "STIA",
-      "oz2": false,
-      "qct": true,
-      "tract": "53063001800",
-      "tractFacts": {
-        "vintage": "ACS 2020\u20132024",
-        "rows": {
-          "renterShare": {
-            "tract": 0.518,
-            "city": 0.4117
-          },
-          "medianRent": {
-            "tract": 1003.0,
-            "city": 1215.0
-          },
-          "rentBurden": {
-            "tract": 0.6074,
-            "city": 0.5291
-          },
-          "popChange": {
-            "tract": 0.0819,
-            "city": 0.0961
-          }
-        }
-      },
-      "fireHazard": 0,
-      "wui": "interface",
-      "milestones": [],
-      "stageSinceExact": false,
-      "people": []
-    },
-    {
       "id": "plat-baldwin-and-regal",
       "name": "2901 E Baldwin Ave",
       "address": "2901 E Baldwin Ave",
@@ -36890,12 +37750,12 @@
         "B2506949ELEC",
         "B2506923PLMB",
         "B2507854MECH",
+        "B2508035PLMB",
+        "B2508053MECH",
         "B2508009MECH",
         "B2508055MECH",
-        "B2508053MECH",
-        "B2508035PLMB",
-        "B2508056MECH",
         "B2508054MECH",
+        "B2508056MECH",
         "B2510197PLMB",
         "B2510199PLMB",
         "B2510200PLMB",
@@ -37568,6 +38428,20 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01905&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
+          "id": "B2508035PLMB",
+          "type": "Plumbing Permit",
+          "status": "Final",
+          "opened": "2025-05-19",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00502&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2508053MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-05-19",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01955&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
           "id": "B2508009MECH",
           "type": "Mechanical Permit",
           "status": "Closed",
@@ -37582,18 +38456,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01957&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2508053MECH",
+          "id": "B2508054MECH",
           "type": "Mechanical Permit",
           "status": "Final",
           "opened": "2025-05-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01955&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2508035PLMB",
-          "type": "Plumbing Permit",
-          "status": "Final",
-          "opened": "2025-05-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00502&agencyCode=SPOKANE&IsToShowInspection="
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01956&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2508056MECH",
@@ -37601,13 +38468,6 @@
           "status": "Final",
           "opened": "2025-05-19",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01958&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2508054MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-05-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01956&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2510197PLMB",
@@ -42290,7 +43150,9 @@
       "imageCredit": "",
       "docUrl": "",
       "docLabel": "",
-      "sourceUrls": [],
+      "sourceUrls": [
+        "https://static.spokanecity.org/documents/officialgazettes/2023/05/official-gazette-2023-05-31.pdf"
+      ],
       "autoAdded": true,
       "fields": [
         {
@@ -42314,6 +43176,11 @@
           "kind": "text"
         },
         {
+          "label": "MFTE contract",
+          "value": "Conditional contract for 52 homes; approved May 31, 2023",
+          "kind": "text"
+        },
+        {
           "label": "Source",
           "value": "City of Spokane permit and plat maps",
           "kind": "text"
@@ -42326,6 +43193,23 @@
         "lots": 13,
         "type": "SP",
         "finalDate": ""
+      },
+      "incentives": [
+        {
+          "program": "mfte",
+          "term": null,
+          "status": "approved",
+          "date": "2023-05-31",
+          "units": 52,
+          "affordable": null,
+          "url": "https://static.spokanecity.org/documents/officialgazettes/2023/05/official-gazette-2023-05-31.pdf"
+        }
+      ],
+      "mfteContract": {
+        "date": "2023-05-31",
+        "units": 52,
+        "exemption": null,
+        "url": "https://static.spokanecity.org/documents/officialgazettes/2023/05/official-gazette-2023-05-31.pdf"
       },
       "buildingType": "Short plat",
       "buildingTypeInferred": true,

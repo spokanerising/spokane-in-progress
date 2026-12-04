@@ -681,6 +681,16 @@
   "since": "2026-11-05",
   "stage": "Pre-Application"
  },
+ "conversion-126-w-sinto-ave": {
+  "exact": false,
+  "since": "2026-09-28",
+  "stage": "Pre-Application"
+ },
+ "conversion-411-w-1st-ave": {
+  "exact": false,
+  "since": "2026-07-07",
+  "stage": "Complete"
+ },
  "hand-st-agnes-family-haven": {
   "exact": false,
   "since": "2026-05-31",
@@ -697,9 +707,24 @@
   "stage": "Pre-Application"
  },
  "mfte-2517-e-upriver-dr": {
+  "exact": true,
+  "since": "2026-12-04",
+  "stage": "Complete"
+ },
+ "mfte-3123-e-10th-ave": {
   "exact": false,
-  "since": "2025-03-03",
-  "stage": "Pre-Application"
+  "since": "2026-11-17",
+  "stage": "Complete"
+ },
+ "mfte-3140-e-10th-ave": {
+  "exact": false,
+  "since": "2026-10-19",
+  "stage": "Complete"
+ },
+ "mfte-3164-e-10th-ave": {
+  "exact": false,
+  "since": "2026-10-19",
+  "stage": "Complete"
  },
  "monthly-b23m0147pdev": {
   "since": "2026-05-31",
@@ -731,6 +756,11 @@
  "monthly-b26m0031pdev": {
   "since": "2026-05-31",
   "stage": "Pre-Application"
+ },
+ "p2p-308-w-5th-ave": {
+  "exact": false,
+  "since": "2026-10-07",
+  "stage": "Complete"
  },
  "plat-14th-ave-ferris-ct": {
   "exact": false,
