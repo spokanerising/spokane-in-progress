@@ -142,11 +142,11 @@ def fill_from_portal(row, portal):
     """Fill blanks from data/portal-notes.json. One entry per permit:
     {checked, url, address, parcel, jobValue, description, status, units,
     related: [permit numbers], missing: true when the portal had no record}."""
-    notes = [portal[p] for p in row["permits"] if p in portal]
+    notes = [(p, portal[p]) for p in row["permits"] if p in portal]
     if not notes:
         return row
-    row["_portal"] = max(n.get("checked") or "" for n in notes)
-    for n in notes:
+    row["_portal"] = max(n.get("checked") or "" for _, n in notes)
+    for permit, n in notes:
         if n.get("missing"):
             continue
         row["url"] = row.get("url") or n.get("url") or ""
@@ -157,7 +157,10 @@ def fill_from_portal(row, portal):
             row["estCost"] = int(n["jobValue"])
         if row.get("units") is None and n.get("units"):
             row["units"] = int(n["units"])
-        stage = None if cr.DEAD.search(n.get("status") or "") else cr.stage_of(n.get("status") or "")
+        # A pre-development meeting's "Final" means the meeting was held, not
+        # that anything was built: it stays Pre-Application, like city_records.
+        stage = (None if cr.DEAD.search(n.get("status") or "")
+                 else "Pre-Application" if permit.endswith("PDEV") else cr.stage_of(n.get("status") or ""))
         if stage and not row.get("onCityMap"):
             row["status"] = stage
         if n.get("dead") or cr.DEAD.search(n.get("status") or ""):
