@@ -75,7 +75,7 @@ for f in ["index.html", "about.html", "stats.html", "glossary.html", "404.html"]
         check("/privacy" not in part, f"{f}: not in the header or tab bar")
 check('href="/privacy"' in read("about.html").split('id="h-corrections"')[1], "About mentions it")
 check('href="/privacy"' in read("admin/index.html"), "/admin/ links it")
-check("/privacy</loc>" in read("sitemap.xml"), "sitemap.xml lists it")
+check('f"{origin}/privacy"' in read("pages.py"), "pages.py puts it in the sitemap")
 check('rel="canonical" href="https://projects.spokanerising.com/privacy"' in page, "canonical /privacy")
 check("Last updated" in page and "noindex" not in page, "dated, and indexable")
 
