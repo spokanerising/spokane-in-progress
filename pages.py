@@ -387,6 +387,20 @@ def project_main(p, ctx):
     ])
 
 
+def project_full(p, ctx):
+    """The full record for the map's panel (issue 164, phase 2): written to
+    /p/<id>/full.html and loaded when a reader taps Full details. The panel
+    already shows the name, stage, picture, key numbers and incentive tags, so
+    this starts at the standfirst. The same F.body() as the page: one renderer."""
+    lead, sections, foot = F.body(p, ctx["links"], ctx.get("meta"), "", ctx.get("today", ""))
+    return "".join([
+        '<div class="pfull__body">',
+        f'<p class="standfirst">{e(lead["standfirst"])}</p>' if lead["standfirst"] else "",
+        lead["places"], lead["doc"], lead["description"],
+        section_nav(sections), sections, foot, "</div>\n",
+    ])
+
+
 def nearest(p, others, n=5):
     if not placed(p):
         return []
@@ -670,6 +684,7 @@ def write_all(projects, root=".", origin=ORIGIN, totals=None, street_key=None, t
     for p in ok:
         current["p"].add(p["id"])
         written += write_if_changed(os.path.join(root, "p", p["id"], "index.html"), project_page(p, ctx))
+        written += write_if_changed(os.path.join(root, "p", p["id"], "full.html"), project_full(p, ctx))
 
     tot_hoods = (totals or {}).get("hoods") or {}
     tot_districts = (totals or {}).get("districts") or {}
@@ -765,6 +780,10 @@ def write_all(projects, root=".", origin=ORIGIN, totals=None, street_key=None, t
             index = os.path.join(folder, name, "index.html")
             if name in current[kind] or not os.path.isfile(index):
                 continue
+            # The panel's full details (issue 164) go with the project.
+            if kind == "p" and os.path.isfile(os.path.join(folder, name, "full.html")):
+                os.remove(os.path.join(folder, name, "full.html"))
+                written += 1
             now = moved_to(name) if kind == "p" else None
             if now:
                 moved[name] = now["id"]

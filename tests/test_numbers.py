@@ -44,13 +44,14 @@ with sync_playwright() as pw:
 
     # The project page: units bold, the date and the address plain.
     pg.goto(f"{SITE}/?p={p['id']}")
+    pg.wait_for_selector("#pfull-open"); pg.mouse.move(2, 2); pg.locator("#pfull-open").click(); pg.wait_for_selector("#pfull .pfull__body")   # Full details (issue 164)
     pg.wait_for_selector(".standfirst")
     pg.wait_for_timeout(300)
     stand = pg.evaluate(BOLD, ".standfirst")
     check(f"{p['units']:,}" in stand, f"standfirst units bold: {stand}")
     check(not any(len(n) == 4 and n.startswith("20") for n in stand), f"no years bolded: {stand}")
     check(not pg.evaluate("[...document.querySelectorAll('.detail b.num')].some(b => b.closest('h2, .pkicker, .addr, .detail__where'))"), "name, kicker and address stay plain")
-    units_dd = pg.evaluate("""(() => { const dt = [...document.querySelectorAll('.specs dt')].find(d => /^housing units$/i.test(d.textContent.trim()));
+    units_dd = pg.evaluate("""(() => { const dt = [...document.querySelectorAll('.specs dt')].find(d => /^(housing units|homes)$/i.test(d.textContent.trim()));
                                        return dt ? [...dt.nextElementSibling.querySelectorAll('b.num')].map(b => b.textContent) : null; })()""")
     check(units_dd is None or units_dd, f"housing units spec bold: {units_dd}")
     zone = pg.evaluate("""(() => { const dt = [...document.querySelectorAll('.specs dt')].find(d => /^zoning$/i.test(d.textContent.trim()));

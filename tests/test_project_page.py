@@ -1,4 +1,5 @@
-"""The project page (polish round, phase E; reorganized in #88): kicker,
+"""The project in the map's panel (polish round, phase E; reorganized in #88;
+lean panel and Full details in #164): kicker,
 standfirst and key numbers, specs in sections that only appear when they have
 something, designation tags and source lines, the permits table, the picture
 box (image and satellite, as tabs when both), PDF thumbnails (pdf_thumbs.py),
@@ -103,6 +104,15 @@ big.update({"tract": "53063002502", "tractFacts": {"vintage": "ACS 2020–2024",
     "renterShare": {"tract": 0.712, "city": 0.468}, "medianRent": {"tract": 1393, "city": 1190},
     "popChange": {"tract": -0.0186}}}})
 json.dump(data, open(os.path.join(site, "projects.json"), "w"))
+# Full details comes from the pages (issue 164), so they're rewritten for this data.
+import pages
+pages.write_all(P, site, SITE, data.get("totals"), data.get("streetViewKey"), (data.get("builtAt") or "")[:10])
+
+def full(page):
+    """Open Full details and wait for it."""
+    page.mouse.move(2, 2)
+    page.locator("#pfull-open").click()
+    page.wait_for_selector("#pfull .pfull__body")
 
 with sync_playwright() as pw:
     b = pw.chromium.launch()
@@ -114,8 +124,11 @@ with sync_playwright() as pw:
     pg.on("request", lambda r: tiles.append(r.url) if "arcgisonline" in r.url else None)
 
     pg.goto(f"{SITE}/?p={big['id']}")
-    pg.wait_for_selector(".ptable")
-    body = pg.locator("#detail-body")
+    pg.wait_for_selector("#pfull-open")
+    check(pg.locator("#pfull").is_hidden() and pg.locator("#detail-body .psec").count() == 0, "the lean panel: no sections until Full details")
+    check("Permits" in pg.locator("#pfull-open").inner_text(), pg.locator("#pfull-open").inner_text())
+    full(pg)
+    check(pg.evaluate("location.pathname") == f"/p/{big['id']}/", "Full details: the project page's address")
 
     # Top of the page.
     kicker = pg.locator(".pkicker").inner_text()
@@ -127,12 +140,12 @@ with sync_playwright() as pw:
 
     # Sections, in order, each with a heading and an anchor.
     ids = pg.eval_on_selector_all("#detail-body .psec", "els => els.map(e => e.id)")
-    order = ["building", "people", "progress", "news", "site", "neighborhood"]
+    order = ["building", "incentives", "people", "progress", "site", "neighborhood", "news"]
     check(ids == [i for i in order if i in ids] and "building" in ids and "progress" in ids, ids)
     heads = pg.eval_on_selector_all("#detail-body .psec__hed", "els => els.map(e => e.textContent)")
     check(len(heads) == len(ids), heads)
     check(pg.locator("#site dt", has_text="Zoning").count() == 1, "zoning under The site")
-    check(pg.locator("#building dt", has_text="Building type").count() == 1, "building type under The building")
+    check(pg.locator("#building dt", has_text="Type").count() == 1, "building type under The building")
     if any(f["label"] == "Estimated cost" for f in big["fields"]):
         check(pg.locator("#building dt", has_text="Estimated cost").count() == 1, "estimated cost under The building")
     check(pg.locator("#people dt", has_text="Estimated cost").count() == 0, "not under Who's behind it")
@@ -167,38 +180,36 @@ with sync_playwright() as pw:
     check("ACS 2020–2024" in pg.locator("#neighborhood .psec__src").inner_text(), "vintage in the source line")
     check(pg.locator(".ttable a, #pdetail [data-layer-link], .ttable [href*='layer=']").count() == 0, "no map-layer links on the page (#106)")
 
-    # Key numbers: big bold numbers that match the data, only with two or more.
-    stats = pg.eval_on_selector_all(".pstat", "els => els.map(e => [e.querySelector('dt').textContent, e.querySelector('b').textContent])")
-    if len(stats) >= 2:
-        labels = dict(stats)
-        if big.get("units"):
-            check(labels.get("homes", labels.get("home")) == f"{big['units']:,}", stats)
-        check(pg.eval_on_selector(".pstat dd", "e => getComputedStyle(e).fontWeight") == "700", "bold numbers")
-    else:
-        check(pg.locator(".pstats").count() == 0, "no strip for one number")
+    # Key numbers in the lean panel: homes, stories, distance to frequent transit.
+    stats = pg.eval_on_selector_all("#detail-body > .pstats .pstat", "els => els.map(e => [e.querySelector('dt').textContent, e.querySelector('b').textContent])")
+    labels = dict(stats)
+    if big.get("units"):
+        check(labels.get("homes", labels.get("home")) == f"{big['units']:,}", stats)
+    check("to frequent transit" in labels, stats)
+    check(pg.eval_on_selector(".pstat dd", "e => getComputedStyle(e).fontWeight") == "700", "bold numbers")
     check(pg.locator("#detail-body dt", has_text="Source").count() == 0, "source moved to the foot")
     check(pg.locator("#detail-body dt", has_text="Permit application").count() == 0, "permit link moved into the table")
 
-    # Permits table: every permit, newest first, six at a time.
-    rows = pg.locator(".ptable tbody tr")
-    check(rows.count() == len(big["permits"]), f"{rows.count()} rows")
-    visible = pg.eval_on_selector_all(".ptable tbody tr", "els => els.filter(e => !e.hidden).length")
-    check(visible == min(6, len(big["permits"])), f"{visible} shown at first")
-    dates = pg.eval_on_selector_all(".ptable tbody time", "els => els.map(e => e.getAttribute('datetime'))")
-    check(dates == sorted(dates, reverse=True), "newest first")
-    links = pg.eval_on_selector_all(".ptable tbody th a", "els => els.map(e => [e.textContent, e.href, e.target])")
+    # Permits: building permits first, then newest; five shown, the rest folded.
+    n = len(big["permits"])
+    check(pg.locator("#permits .ptable tbody tr").count() == n, f"{pg.locator('#permits .ptable tbody tr').count()} rows")
+    shown = pg.locator("#permits > .tablewrap .ptable tbody tr").count()
+    check(shown == min(5, n), f"{shown} shown at first")
+    import project_facts
+    want_order = [x["id"] for x in sorted(big["permits"], key=project_facts.permit_rank)]
+    got = pg.eval_on_selector_all("#permits .ptable tbody th", "els => els.map(e => e.childNodes[0].textContent)")
+    check(got == want_order, f"building permits first, then newest {got[:4]}")
+    links = pg.eval_on_selector_all("#permits .ptable tbody th a", "els => els.map(e => [e.textContent, e.href, e.target])")
     want = {x["id"]: x["url"] for x in big["permits"]}
     check(all(want[t] == h and tg == "_blank" for t, h, tg in links), "each permit links to the city's record")
     kinds = pg.eval_on_selector_all(".ptable__kind", "els => els.map(e => e.textContent)")
     check("New building (commercial)" in kinds or all(k for k in kinds), kinds[:3])
-    if len(big["permits"]) > 6:
-        btn = pg.locator("[data-show-permits]")
-        check(btn.inner_text() == f"Show all {len(big['permits'])} permits", btn.inner_text())
-        pg.emulate_media(media="print")
-        check(pg.eval_on_selector_all(".ptable tbody tr", "els => els.filter(e => getComputedStyle(e).display !== 'none').length") == len(big["permits"]), "print shows every permit")
-        pg.emulate_media(media="screen")
-        btn.click()
-        check(pg.eval_on_selector_all(".ptable tbody tr", "els => els.filter(e => !e.hidden).length") == len(big["permits"]) and pg.locator("[data-show-permits]").count() == 0, "Show all")
+    if n > 5:
+        more = pg.locator(".ptable__all summary")
+        check(more.inner_text() == f"All {n} permits", more.inner_text())
+        check(pg.locator(".ptable__all .ptable").is_hidden(), "folded at first")
+        more.click()
+        check(pg.locator(".ptable__all .ptable").is_visible(), "All permits opens")
     table_w = pg.eval_on_selector(".ptable", "e => [e.scrollWidth, e.parentElement.clientWidth]")
     check(table_w[0] <= table_w[1] + 1, f"table fits the panel {table_w}")
 
@@ -217,7 +228,7 @@ with sync_playwright() as pw:
     fix = pg.locator(".pfoot__fix a").get_attribute("href")
     check(fix.startswith("mailto:spokanerising@gmail.com?subject=Correction"), fix)
     foot = pg.locator(".pfoot").inner_text()
-    check("Data as of" in foot and "This page displays available information at the time of project entry." in foot, foot)
+    check("This page displays available information at the time of project entry." in foot, foot)
     pg.screenshot(path=os.path.join(SHOTS, "project-desktop.png"))
 
     # Closing removes the satellite map.
@@ -226,7 +237,7 @@ with sync_playwright() as pw:
 
     # An empty section doesn't appear.
     pg.goto(f"{SITE}/?p={plain['id']}")
-    pg.wait_for_selector(".psec")
+    pg.wait_for_selector("#pfull-open"); full(pg)
     check(pg.locator("#people").count() == 0, "no 'Who's behind it' without developer, architect or cost")
 
     # A project with its own image: Image and Satellite tabs, the image first,
@@ -237,6 +248,7 @@ with sync_playwright() as pw:
     check(tabs == [["Image", "true"], ["Satellite", "false"]], tabs)
     check(pg.locator("#site-map").count() == 0 and pg.evaluate("siteView") is None, "satellite not drawn until asked for")
     check("Image: Test" in pg.locator(".pfig figcaption").inner_text(), "image credit")
+    full(pg)
     check(pg.locator("#news").count() == 0, "no news, no section")
     hood = pg.locator("#neighborhood .specs").inner_text()
     check("No grocery store within ½ mile (nearest: Huckleberry's Natural Market, 0.6 miles), a school and a park" in hood, hood)
@@ -251,18 +263,19 @@ with sync_playwright() as pw:
     pg.focus("[role=tab][data-view=satellite]"); pg.keyboard.press("ArrowLeft")
     check(pg.locator(".pview img").count() == 1 and pg.evaluate("siteView") is None, "arrow keys switch back; satellite map removed")
     check(pg.evaluate("document.activeElement.dataset.view") == "image", "focus moves with the arrow key")
-    after = pg.evaluate("[...document.querySelectorAll('#detail-body > *')].map(e => e.className)")
-    check(after.index("placelinks") == after.index("pfig pview") + 1, f"place links right under the picture {after[:8]}")
+    after = pg.evaluate("[...document.querySelectorAll('.pfull__body > *')].map(e => e.className)")
+    check(after.index("placelinks") <= 1, f"place links open Full details {after[:4]}")
 
     # A PDF with a thumbnail.
     pg.goto(f"{SITE}/?p={docp['id']}")
+    pg.wait_for_selector("#pfull-open"); full(pg)
     pg.wait_for_selector(".doc--thumb")
     check(pg.locator(".doc__thumb").get_attribute("src") == "/og-card.png", "thumbnail shown")
     check("12 pages · PDF" in pg.locator(".doc").inner_text(), pg.locator(".doc").inner_text())
 
-    # A link to a section scrolls the project to it.
+    # A link to a section opens Full details and scrolls the project to it.
     pg.goto(f"{SITE}/?p={big['id']}#permits")
-    pg.wait_for_selector(".ptable")
+    pg.wait_for_selector("#pfull .ptable")
     pg.wait_for_timeout(300)
     top = pg.evaluate("document.getElementById('permits').getBoundingClientRect().top - document.getElementById('detail').getBoundingClientRect().top")
     check(0 <= top < 140, f"#permits scrolled into view ({top}px from the top)")
@@ -279,6 +292,43 @@ with sync_playwright() as pw:
     w = m.evaluate("[document.getElementById('detail').scrollWidth, document.getElementById('detail').clientWidth]")
     check(w[0] <= w[1], f"no sideways scroll in the project {w}")
     m.screenshot(path=os.path.join(SHOTS, "project-phone.png"), full_page=True)
+
+    # Full details in place (issue 164): open, Back, Escape, the section links,
+    # the sheet on phones, the wider panel on desktops.
+    m.goto(f"{SITE}/?p={big['id']}"); m.wait_for_selector("#pfull-open")
+    check(m.evaluate("document.body.dataset.dsheet") == "half", "a project opens half way up")
+    full(m)
+    check(m.evaluate("document.body.dataset.dsheet") == "full" and m.evaluate("location.pathname") == f"/p/{big['id']}/", "phone: full height, page address")
+    check(m.locator("#detail-less").is_visible() and m.locator("#detail-less").inner_text().strip() == "Map", "‹ Map on phones")
+    m.locator(".psnav a", has_text="Site").click(); m.wait_for_timeout(900)
+    check(m.locator('.psnav a[aria-current="true"]').inner_text() == "Site", "the section being read is marked")
+    nav = m.locator(".psnav").bounding_box(); bar = m.locator(".detail__bar").bounding_box()
+    check(abs(nav["y"] - (bar["y"] + bar["height"])) < 3, f"section links pinned under the bar {nav['y']} {bar}")
+    m.locator("#detail-less").click(); m.wait_for_timeout(400)
+    check(m.locator("#pfull").is_hidden() and m.evaluate("document.body.dataset.dsheet") == "half"
+          and m.evaluate("location.search") == f"?p={big['id']}", "‹ Map: back to the lean panel, half way up")
+    full(m); m.go_back(); m.wait_for_timeout(400)
+    check(m.locator("#pfull").is_hidden() and not m.locator("#detail").is_hidden(), "Back: the lean panel, project still open")
+    m.go_forward(); m.wait_for_selector("#pfull .pfull__body")
+    check(m.locator("#pfull").is_visible(), "Forward: Full details again")
+
+    pg.goto(f"{SITE}/?p={big['id']}"); pg.wait_for_selector("#pfull-open")
+    w0 = pg.locator("#detail").bounding_box()["width"]
+    full(pg)
+    check(pg.locator("#detail").bounding_box()["width"] > w0 + 60, "desktop: the panel widens")
+    check(pg.evaluate("document.activeElement.classList.contains('pfull__body')"), "focus moves into Full details")
+    check(pg.locator("#detail-less").inner_text().strip() == "Show less", "Show less on desktops")
+    check(pg.locator("#pfull .gloss").count() > 0 and pg.locator("#pfull a.gterm").count() == 0, "glossary terms open their cards in the panel")
+    pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
+    check(pg.locator("#pfull").is_hidden() and not pg.locator("#detail").is_hidden(), "Escape: back to the lean panel")
+    check(pg.evaluate("document.activeElement.id") == "pfull-open", "focus returns to Full details")
+    pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
+    check(pg.locator("#detail").is_hidden(), "a second Escape closes the project")
+    # A load that fails says so and links to the page.
+    pg.route(f"**/p/{plain['id']}/full.html", lambda r: r.fulfill(status=503, body=""))
+    pg.goto(f"{SITE}/?p={plain['id']}"); pg.wait_for_selector("#pfull-open"); pg.mouse.move(2, 2)
+    pg.locator("#pfull-open").click(); pg.wait_for_selector(".pfull__note a")
+    check(pg.locator(".pfull__note a").get_attribute("href") == f"/p/{plain['id']}/", "failed load: a link to the page")
 
     check(not errors, f"page errors: {errors}")
     b.close()

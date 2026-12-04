@@ -91,8 +91,8 @@ check(cards.needed(root) == (1, True), f"a changed card and site card are notice
 cards.run(root, origin="https://example.test")
 new_path = cards.card_path(few[0], root)
 check(new_path != old_path and os.path.isfile(new_path) and not os.path.exists(old_path), "replaced card")
-check(os.listdir(os.path.join(root, "p", few[0]["id"])) == ["index.html", os.path.basename(new_path)] or
-      sorted(os.listdir(os.path.join(root, "p", few[0]["id"]))) == sorted(["index.html", os.path.basename(new_path)]), "no leftovers")
+left = sorted(x for x in os.listdir(os.path.join(root, "p", few[0]["id"])) if x != "full.html")   # full.html: the panel's Full details (#164)
+check(left == sorted(["index.html", os.path.basename(new_path)]), f"no leftovers {left}")
 check(cards.card_name(few[0]) in open(os.path.join(root, "p", few[0]["id"], "index.html")).read(), "page follows the new card")
 check(os.path.getmtime(os.path.join(root, "og-card.png")) != site_mtime, "site card redrawn when a dot changes")
 
