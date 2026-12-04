@@ -202,7 +202,6 @@ check(labels == ["Pin from the address", "Parcel 35333.1234", "MFTE contract (20
 check(rep["pins"]["address lookup"] == 1 and rep["lookups"] == {"asked": 2, "errors": 0}, rep)
 
 # ---- phase 5: what the city's portal said ------------------------------------------
-import city_records
 portal = {"B23M0010PDEV": {"checked": "2026-12-02", "url": "https://aca.example/?capID3=00010", "address": "601 E 6TH AVE",
                            "parcel": "35211.0101", "jobValue": 2500000, "units": 40, "status": "Plan Review",
                            "description": "Pre-development meeting for a 40 unit apartment building"},
