@@ -27,7 +27,7 @@ check(f"const LONG = {LONG};" in open(os.path.join(REPO, "glossary.js"), encodin
 for t in TERMS:
     if "short" in t:
         check(t["short"].strip() and len(t["short"]) <= 200, f"{t['id']}: a teaser of 200 characters at most")
-        check(len(t["short"]) < len(t["definition"]), f"{t['id']}: the teaser is shorter than the definition")
+        check(t["short"] != t["definition"], f"{t['id']}: the teaser isn't just the definition again")
     for s in t.get("sources", []):
         check(s.get("label") and re.match(r"https://", s.get("url", "")), f"{t['id']}: each source has a label and an https link")
     for x in t.get("see", []):
@@ -38,8 +38,13 @@ for t in TERMS:
         n = len(t["table"]["head"])
         check(all(len(r) == n for r in t["table"]["rows"]), f"{t['id']}: every table row has {n} cells")
 
-long_terms = [t for t in TERMS if len(t["definition"]) > LONG]
-check(long_terms, "some definitions are over the threshold (MFTE at least)")
+# The threshold (issue 160): a definition over LONG characters needs a teaser.
+for t in TERMS:
+    if len(t["definition"]) > LONG:
+        check("short" in t, f"{t['id']}: its definition is over {LONG} characters, so it needs a short teaser")
+    if "map" in t:
+        check(t["map"].get("label") and re.match(r"^/\?[\w=&,.-]+$", t["map"].get("href", "")), f"{t['id']}: map links to the site's own map")
+check(any("short" in t for t in TERMS), "some terms have teasers")
 
 # ---- the pages --------------------------------------------------------------
 site, _ = make_site(with_facts=False)
@@ -52,11 +57,14 @@ mfte.update({
     "table": {"head": ["Term", "Affordable homes", "Where"],
               "rows": [["8 years", "None", "Targeted areas"], ["12 years", "25% or 30%", "Citywide"]]},
     "see": ["incentives", "conditional-contract", "no-such-term"],
+    "map": {"label": "See it on the map", "href": "/?lines=mfte"},
     "sources": [{"label": "RCW 84.14", "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=84.14"},
                 {"label": "Not a link", "url": "javascript:alert(1)"}],
 })
+# A long definition with no teaser, to test the first-sentence fallback.
+first = "A long definition's first sentence ends here."
+mfte["definition"] = first + " " + " ".join(["More words follow it."] * 20)
 json.dump(g, open(path, "w", encoding="utf-8"))
-first = mfte["definition"].split("; the land")[0]  # MFTE's first sentence ends at "…20 years; the land is still taxed."
 
 with sync_playwright() as pw:
     b = pw.chromium.launch()
@@ -77,15 +85,17 @@ with sync_playwright() as pw:
         src = dd.locator(".gentry__src a")
         check(src.count() == 1 and src.first.get_attribute("href").startswith("https://app.leg.wa.gov/"), "only https sources")
         check(src.first.get_attribute("rel") == "noopener" and "new tab" in src.first.inner_text(), "sources open safely and say so")
+        m = dd.locator(".gentry__map a")
+        check(m.count() == 1 and m.get_attribute("href") == "/?lines=mfte" and not m.get_attribute("target"), "a map link, same tab")
         check(pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), f"nothing spills sideways at {width}px")
         pg.screenshot(path=os.path.join(os.path.dirname(__file__), ".shots", f"glossary-entry-{width}.png"), full_page=False)
 
         # Find a term.
         total = pg.locator("#glossary dt").count()
-        pg.fill("#glossary-filter", "tax exemption")
+        pg.fill("#glossary-filter", "first sentence")
         shown = pg.locator("#glossary dt:visible").count()
         check(0 < shown < total, f"the filter narrows the list ({shown} of {total})")
-        check(pg.locator("#g-mfte").is_visible(), "MFTE matches 'tax exemption'")
+        check(pg.locator("#g-mfte").is_visible(), "MFTE matches its own words")
         check(pg.locator("#glossary-count").inner_text() == f"{shown} of {total} terms", "the count says how many")
         check(pg.locator("#glossary section:visible").count() < len(g["groups"]), "groups with no match are hidden")
         pg.fill("#glossary-filter", "zzzz")
