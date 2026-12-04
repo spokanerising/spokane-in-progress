@@ -5,7 +5,7 @@
   "report total lines": 1,
   "permits from old report tables, nothing new since 2026": 12,
   "permits finished before 2026 (filed before Oct. 2025, now final)": 16,
-  "projects you skipped": 1,
+  "projects you skipped": 2,
   "detached single-family houses (issue 123)": 51
  },
  "droppedPermits": {
@@ -100,19 +100,19 @@
  },
  "groups": 8,
  "groupedRows": 55,
- "items": 73,
+ "items": 72,
  "partOf": 7,
  "filled": {
-  "address": 29,
-  "parcelId": 7,
-  "lat": 24,
-  "url": 23,
-  "units": 68,
-  "description": 20,
-  "onCityMap": 6
+  "address": 28,
+  "parcelId": 6,
+  "lat": 23,
+  "url": 22,
+  "units": 67,
+  "description": 19,
+  "onCityMap": 5
  },
  "pins": {
-  "city permit map": 6,
+  "city permit map": 5,
   "address lookup": 19,
   "parcel lookup": 0
  },
@@ -122,7 +122,7 @@
  },
  "confidence": {
   "sure": 0,
-  "likely": 24,
+  "likely": 23,
   "hand": 49
  },
  "autoPublish": {
@@ -132,6 +132,6 @@
  "byType": {
   "House + ADU": 14,
   "Townhomes": 3,
-  "other": 56
+  "other": 55
  }
 }
