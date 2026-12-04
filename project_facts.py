@@ -276,6 +276,27 @@ def timeline(p):
             '<a href="/about#h-limits">What the records can’t tell us</a></p></section>')
 
 
+# Glossary ids for permit kinds and statuses: the same as glossary.js's KIND
+# and permitStatus(), so the permits table links its terms on the page and in
+# the panel's Full details (issue 164).
+GLOSS_KIND = {
+    "Pre-Development Conference": "pre-development-conference", "SEPA Review": "sepa",
+    "Design Review Board": "design-review", "Commercial Change of Use": "change-of-use",
+    "Private Development": "private-development", "Final Short Plat": "short-plat",
+    "Boundary Line Adjustment": "lot-line-adjustment", "Grading Permit": "grading",
+}
+
+
+def gloss_status(s):
+    v = (s or "").lower()
+    for start, gid in (("co final", "co-final"), ("final", "finaled"), ("issued", "issued"),
+                       ("plan review approved", "plan-review-approved"), ("plan review", "plan-review"),
+                       ("revisions", "revisions-required"), ("recording", "recording")):
+        if v.startswith(start):
+            return gid
+    return {"completed": "finaled", "pending": "pending", "closed": "closed"}.get(v, "")
+
+
 def permit_kind(t):
     return PERMIT_KIND.get(t) or ((t[:1].upper() + t[1:].lower()) if t else "")
 
@@ -295,10 +316,11 @@ def permits_table(p):
         return ""
     def tr(x):
         num = f'<a href="{e(x["url"])}" rel="noopener">{e(x.get("id"))}</a>' if x.get("url") else e(x.get("id"))
-        kind = e(permit_kind(x.get("type"))) if x.get("type") else "—"
+        kind = gloss(GLOSS_KIND.get(x.get("type")), e(permit_kind(x.get("type")))) if x.get("type") else "—"
         when = f'<time datetime="{e(x["opened"])}">{e(ap_date(x["opened"]))}</time>' if x.get("opened") else "—"
+        status = gloss(gloss_status(x.get("status")), e(x["status"])) if x.get("status") else "—"
         return (f'<tr><th scope="row">{num}<small class="ptable__kind">{kind}</small></th>'
-                f'<td class="ptable__date">{when}</td><td>{e(x["status"]) if x.get("status") else "—"}</td></tr>')
+                f'<td class="ptable__date">{when}</td><td>{status}</td></tr>')
     head = '<thead><tr><th scope="col">Permit and kind</th><th scope="col">Filed</th><th scope="col">Status</th></tr></thead>'
     first, rest = rows[:PERMITS_SHOWN], rows[PERMITS_SHOWN:]
     more = ""

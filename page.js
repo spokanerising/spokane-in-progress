@@ -258,7 +258,11 @@
     addEventListener("scroll", () => { if (Date.now() >= held) mark(); }, { passive: true });
   }
 
-  function start() { wireShare(); pictureBox(); maps(); sectionNav(); }
+  function start() {
+    wireShare(); pictureBox(); maps(); sectionNav();
+    // Printing shows every permit, folded or not.
+    addEventListener("beforeprint", () => document.querySelectorAll(".ptable__all").forEach((d) => (d.open = true)));
+  }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();

@@ -1,0 +1,8228 @@
+{
+"B2606311BLDC": {
+"dd": [
+"Triplex or fourplex (middle housing)",
+"3",
+"2",
+"4,911",
+"$600,000",
+"Rud Empire",
+"Mason",
+"Under Construction",
+"July 2, 2026",
+"36323.2130",
+"0.30",
+"LI",
+"Nevada Heights",
+"District 1",
+"0.4",
+"Tract 4"
+],
+"desc": [
+"New triplex by an owner-builder in an R1 neighborhood."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stories",
+"Floor area",
+"Estimated cost",
+"Developer",
+"Architect",
+"Stage",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Triplex or fourplex · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Aug. 28, 2026."
+],
+"permits": [
+"PROJ-26-0035",
+"B2610050BLDR",
+"B2610052BLDR",
+"B2610060BLDR",
+"B2606311BLDC"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area"
+],
+"sources": [],
+"standfirst": [
+"3 homes, likely under construction."
+],
+"timeline": [
+"First of 3 building permits filed",
+"First trade permit filed; construction likely under way est.",
+"Water meter permit filed",
+"Under Construction est. (current stage)"
+],
+"track": [
+"Under Construction since April 30, 2026 est."
+],
+"tract": []
+},
+"B2606909BLDC": {
+"dd": [
+"Apartments",
+"43",
+"4",
+"40,457",
+"$3,500,000",
+"City of Spokane 2025 affordable housing round $1,599,098 (2025)",
+"Property-tax break on the new homes. Council approved its contract for 28 homes on Oct. 5, 2022. ",
+"CM Development & Construction",
+"PRESS Architecture",
+"Oct. 2, 2025",
+"35212.2910",
+"1.2",
+"LI",
+"East Central",
+"District 2",
+"0.4",
+"Tract 31"
+],
+"desc": [
+"New 43-unit, 4-story apartment building and associated site improvements."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stories",
+"Floor area",
+"Estimated cost",
+"Funding",
+"MFTE",
+"Developer",
+"Architect",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [
+"MFTE"
+],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Aug. 28, 2026."
+],
+"permits": [
+"B2612652SEPA",
+"P2602810PDEV",
+"Z26-304BLA",
+"B2606909BLDC",
+"B25M0097PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [],
+"sources": [
+"https://static.spokanecity.org/documents/chhs/funding-opportunities/2025-affordable-housing-and-tbra-funded-amounts.pdf"
+],
+"standfirst": [
+"43 homes, in permit review since May 11, 2026."
+],
+"timeline": [
+"Pre-development conference filed",
+"Building permit filed",
+"Applied (current stage)"
+],
+"track": [
+"Applied since May 11, 2026"
+],
+"tract": []
+},
+"B2607178BLDC": {
+"dd": [
+"Apartments",
+"29",
+"3",
+"34,890",
+"$3,300,000",
+"Property-tax break on the new homes for 12 years; 25% to 30% of homes income-restricted. Council approved its contract for 29 homes on April 22, 2026. ",
+"CM Development & Construction",
+"Mercier Architecture & Planning",
+"May 8, 2026",
+"34031.9012",
+"1.2",
+"RSF",
+"Southgate",
+"District 2",
+"1.3",
+"Tract 48"
+],
+"desc": [
+"New 29-unit, three-story apartment building."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stories",
+"Floor area",
+"Estimated cost",
+"MFTE 12-year",
+"Developer",
+"Architect",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [
+"MFTE 12-year"
+],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Aug. 28, 2026."
+],
+"permits": [
+"B2607178BLDC",
+"B2606838SEPA"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"In the wildland-urban intermix"
+],
+"sources": [],
+"standfirst": [
+"29 homes, in permit review since May 14, 2026."
+],
+"timeline": [
+"Building permit filed",
+"Applied (current stage)"
+],
+"track": [
+"Applied since May 14, 2026"
+],
+"tract": []
+},
+"B2607616BLDC": {
+"dd": [
+"Apartments",
+"9",
+"3",
+"8,348",
+"$1,165,000",
+"Property-tax break on the new homes. Council approved its contract for 9 homes on Dec. 20, 2023. ",
+"Ministry Housing Investment Group",
+"Bernardo Wills Architects",
+"May 22, 2026",
+"35181.2923",
+"0.40",
+"DTC-70 · Downtown Core",
+"Emerson/Garfield",
+"District 3",
+"0.1",
+"Tract 24"
+],
+"desc": [
+"Three-story, nine-unit apartment building with parking."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stories",
+"Floor area",
+"Estimated cost",
+"MFTE",
+"Developer",
+"Architect",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [
+"MFTE"
+],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Aug. 28, 2026."
+],
+"permits": [
+"B2607616BLDC"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"In an Opportunity Zone from Jan. 1, 2027",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [],
+"standfirst": [
+"9 homes, under construction since May 22, 2026."
+],
+"timeline": [
+"Building permit filed",
+"Building permit issued",
+"Water meter permit filed",
+"Under Construction (current stage)"
+],
+"track": [
+"Under Construction since May 22, 2026"
+],
+"tract": []
+},
+"B2609572BLDC": {
+"dd": [
+"Townhomes (middle housing)",
+"4",
+"3",
+"6,766",
+"$350,000",
+"Legacy Properties Spokane",
+"Russell Page Architects",
+"Feb. 20, 2025",
+"35063.2824",
+"GC",
+"Emerson/Garfield",
+"District 3",
+"1.0",
+"Tract 20"
+],
+"desc": [
+"One fourplex of a set of three fourplexes on adjacent lots."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stories",
+"Floor area",
+"Estimated cost",
+"Developer",
+"Architect",
+"First filed",
+"Parcel",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Townhomes · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Aug. 28, 2026."
+],
+"permits": [
+"B2609572BLDC",
+"B25M0014PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In an Opportunity Zone from Jan. 1, 2027",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [],
+"standfirst": [
+"4 homes, in permit review since June 24, 2026."
+],
+"timeline": [
+"Pre-development conference filed",
+"Building permit filed",
+"Applied (current stage)"
+],
+"track": [
+"Applied since June 24, 2026"
+],
+"tract": []
+},
+"B2609573BLDC": {
+"dd": [
+"Townhomes (middle housing)",
+"4",
+"3",
+"6,766",
+"$350,000",
+"Legacy Properties Spokane",
+"Russell Page Architects",
+"June 24, 2026",
+"35063.2825",
+"0.40",
+"RMF-70 · Residential Multifamily",
+"Emerson/Garfield",
+"District 3",
+"0.5",
+"Tract 20"
+],
+"desc": [
+"One fourplex of a set of three fourplexes on adjacent lots."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stories",
+"Floor area",
+"Estimated cost",
+"Developer",
+"Architect",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Townhomes · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Aug. 28, 2026."
+],
+"permits": [
+"B2609573BLDC"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In an Opportunity Zone from Jan. 1, 2027",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [],
+"standfirst": [
+"4 homes, in permit review since June 24, 2026."
+],
+"timeline": [
+"Building permit filed",
+"Applied (current stage)"
+],
+"track": [
+"Applied since June 24, 2026"
+],
+"tract": []
+},
+"B2609576BLDC": {
+"dd": [
+"Townhomes (middle housing)",
+"4",
+"3",
+"6,766",
+"$350,000",
+"Property-tax break on the new homes for 8 years; no income limits. Council approved its contract for 12 homes on Sept. 30, 2026. ",
+"Legacy Properties Spokane",
+"Russell Page Architects",
+"35063.2826",
+"0.40",
+"RSF",
+"Emerson/Garfield",
+"District 3",
+"1.2",
+"Tract 20"
+],
+"desc": [
+"One fourplex of a set of three fourplexes on adjacent lots."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stories",
+"Floor area",
+"Estimated cost",
+"MFTE 8-year",
+"Developer",
+"Architect",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [
+"MFTE 8-year"
+],
+"kicker": [
+"Townhomes · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Aug. 28, 2026."
+],
+"permits": [
+"B2609576BLDC"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"In an Opportunity Zone from Jan. 1, 2027",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [
+"https://static.spokanecity.org/documents/officialgazettes/2026/09/official-gazette-2026-09-30.pdf"
+],
+"standfirst": [
+"4 homes, in permit review since June 24, 2026."
+],
+"timeline": [
+"Applied (current stage)"
+],
+"track": [
+"Applied since June 24, 2026"
+],
+"tract": []
+},
+"B2610856BLDC": {
+"dd": [
+"Apartments",
+"200",
+"8",
+"425,830",
+"364",
+"$70,907,175",
+"Property-tax break on the new homes for 8 years; no income limits. Council approved its contract for 200 homes on Nov. 11, 2026.",
+"SRM Development / ",
+"Urbal Architecture",
+"35183.0801",
+"1.5",
+"RSF",
+"West Central",
+"District 3",
+"1.0",
+"Tract 24"
+],
+"desc": [
+"New six-story multifamily building with 200 housing units, ground-floor commercial space, undeground parking, and a rooftop amenity area."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stories",
+"Floor area",
+"Parking stalls",
+"Estimated cost",
+"MFTE 8-year",
+"Developer",
+"Architect",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [
+"MFTE 8-year"
+],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Aug. 28, 2026."
+],
+"permits": [
+"B2610856BLDC"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"In an Opportunity Zone from Jan. 1, 2027",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [],
+"standfirst": [
+"200 homes, in permit review since July 16, 2026."
+],
+"timeline": [
+"Applied (current stage)"
+],
+"track": [
+"Applied since July 16, 2026"
+],
+"tract": []
+},
+"B26M0060PDEV": {
+"dd": [
+"Apartments",
+"18",
+"3",
+"12,468",
+"6",
+"$3,000,000",
+"Trek Architecture",
+"May 27, 2026",
+"35342.2801",
+"LI",
+"Lincoln Heights",
+"District 2",
+"1.2",
+"Tract 47.01"
+],
+"desc": [
+"Demolition of an existing single-family residence and construction of a new, 3- or 4-story apartment building in its place, with 18-24 units depending on the number of floors the developer ultimately chooses to construct."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stories",
+"Floor area",
+"Parking stalls",
+"Estimated cost",
+"Architect",
+"First filed",
+"Parcel",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Aug. 29, 2026."
+],
+"permits": [
+"B26M0060PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 12 or 20 years Affordable Housing Emphasis Area",
+"In the wildland-urban interface"
+],
+"sources": [],
+"standfirst": [
+"18 homes, proposed June 16, 2026."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since June 16, 2026"
+],
+"tract": []
+},
+"B26M0062PDEV": {
+"dd": [
+"Conversion or addition",
+"10",
+"1",
+"4,377",
+"0",
+"$100,000",
+"Swanson Enterprise",
+"May 29, 2026",
+"35192.1923",
+"0.80",
+"RMF-70 · Residential Multifamily",
+"Riverside",
+"District 1",
+"0.8",
+"Tract 35"
+],
+"desc": [
+"Conversion of an old office building into a dormitory for travel nurses. This is an SRO-style development."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stories",
+"Floor area",
+"Parking stalls",
+"Estimated cost",
+"Developer",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Conversion or addition"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Aug. 29, 2026."
+],
+"permits": [
+"B26M0062PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In an Opportunity Zone from Jan. 1, 2027",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [],
+"standfirst": [
+"10 homes, proposed July 9, 2026."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since July 9, 2026"
+],
+"tract": []
+},
+"B26M0063PDEV": {
+"dd": [
+"Apartments",
+"16",
+"$1,300,000",
+"McQixy Investments",
+"May 29, 2026",
+"35183.1804",
+"1.3",
+"LI",
+"West Central",
+"District 3",
+"1.0",
+"Tract 24"
+],
+"desc": [
+"Two eightplexes, to be constructed one at a time."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Estimated cost",
+"Developer",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Aug. 29, 2026."
+],
+"permits": [
+"B26M0063PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In an Opportunity Zone from Jan. 1, 2027",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [],
+"standfirst": [
+"16 homes, proposed June 16, 2026."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since June 16, 2026"
+],
+"tract": []
+},
+"B26M0075PDEV": {
+"dd": [
+"Townhomes (middle housing)",
+"4",
+"3",
+"3,200",
+"4",
+"$1,500,000",
+"McQixy Investments",
+"July 9, 2026",
+"25134.1608",
+"0.60",
+"DTC-70 · Downtown Core",
+"West Central",
+"District 3",
+"1.3",
+"Tract 23"
+],
+"desc": [
+"Four townhouses on one lot, with a separate four-car garage."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stories",
+"Floor area",
+"Parking stalls",
+"Estimated cost",
+"Developer",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Townhomes · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Aug. 29, 2026."
+],
+"permits": [
+"B26M0075PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area"
+],
+"sources": [],
+"standfirst": [
+"4 homes, proposed July 9, 2026."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since July 9, 2026"
+],
+"tract": []
+},
+"B26M0087PDEV": {
+"dd": [
+"Duplex (middle housing)",
+"4",
+"2",
+"5,400",
+"2",
+"$486,000",
+"Michael Krupko",
+"35103.0117",
+"1.3",
+"RMF-70 · Residential Multifamily",
+"Minnehaha",
+"District 1",
+"0.4",
+"Tract 144"
+],
+"desc": [
+"Two duplexes, for four total units, which would be developed by the owner-occupant of an adjacent parcel."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stories",
+"Floor area",
+"Parking stalls",
+"Estimated cost",
+"Developer",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Duplex · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Aug. 27, 2026."
+],
+"permits": [
+"B26M0087PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In the wildland-urban interface"
+],
+"sources": [],
+"standfirst": [
+"4 homes, proposed Aug. 19, 2026."
+],
+"timeline": [
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since Aug. 19, 2026"
+],
+"tract": []
+},
+"B26M0088PDEV": {
+"dd": [
+"Senior & group living",
+"11,000",
+"$5,000,000",
+"Cedar Creek",
+"HDG Architecture",
+"Aug. 27, 2026",
+"36174.1615",
+"RSF",
+"Shiloh Hills",
+"District 1",
+"0.4",
+"Tract 111.02"
+],
+"desc": [
+"Small assisted living facility estimated at $5 million valuation. Estimated to start construction in March 2027."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Floor area",
+"Estimated cost",
+"Developer",
+"Architect",
+"First filed",
+"Parcel",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Senior & group living"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Aug. 27, 2026."
+],
+"permits": [
+"B26M0088PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In the wildland-urban interface"
+],
+"sources": [],
+"standfirst": [
+"Proposed Aug. 27, 2026."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since Aug. 27, 2026"
+],
+"tract": []
+},
+"city-b2321443bldr": {
+"dd": [
+"Duplex (middle housing)",
+"2",
+"Dec. 7, 2023",
+"36334.1913",
+"0.70",
+"CC2",
+"Hillyard",
+"District 1",
+"1.1",
+"Tract 2.02"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Duplex · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"P2401916PDEV",
+"B2321443BLDR"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [],
+"standfirst": [
+"2 homes, approved."
+],
+"timeline": [
+"Building permit filed",
+"Approved est. (current stage)"
+],
+"track": [
+"Approved since Dec. 7, 2023 est."
+],
+"tract": []
+},
+"city-b2322189bldc": {
+"dd": [
+"Apartments",
+"24",
+"Sales-tax deferral for turning office or retail space into homes; 10% must stay affordable for 10 years. Council approved its contract for 25 homes on Sept. 28, 2026. ",
+"Dec. 20, 2023",
+"35181.0511",
+"1.3",
+"DTC-70 · Downtown Core",
+"Emerson/Garfield",
+"District 3",
+"0.8",
+"Tract 24"
+],
+"desc": [],
+"doc": [
+"Design review packet"
+],
+"dt": [
+"Building type",
+"Housing units",
+"Commercial Conversion",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [
+"Commercial Conversion"
+],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2322189BLDC"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In an Opportunity Zone from Jan. 1, 2027",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [],
+"standfirst": [
+"24 homes, under construction since Nov. 28, 2026."
+],
+"timeline": [
+"Building permit filed",
+"Water meter permit filed",
+"Under Construction (current stage)"
+],
+"track": [
+"Under Construction since Nov. 28, 2026"
+],
+"tract": []
+},
+"city-b2322426bldr": {
+"dd": [
+"Townhomes (middle housing)",
+"10",
+"West Mission Ave Townhomes: 2-lot short plat; preliminary plat on file",
+"Dec. 27, 2023",
+"25132.1126",
+"DTC-70 · Downtown Core",
+"West Central",
+"District 3",
+"0.2",
+"Tract 23"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Plat",
+"First filed",
+"Parcel",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Townhomes · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2518742BLDR",
+"B2518745BLDR",
+"B2518747BLDR",
+"B2518749BLDR",
+"B2322482BLDR",
+"B2322426BLDR"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area"
+],
+"sources": [],
+"standfirst": [
+"10 homes, under construction."
+],
+"timeline": [
+"First of 6 building permits filed",
+"Water meter permit filed",
+"First trade permit filed; construction likely under way est.",
+"Under Construction est. (current stage)"
+],
+"track": [
+"Under Construction since April 3, 2026 est."
+],
+"tract": []
+},
+"city-b2400924bldc": {
+"dd": [
+"Apartments",
+"236",
+"Sales-tax deferral for turning office or retail space into homes; 10% must stay affordable for 10 years. Council approved its contract for 237 homes. ",
+"Jan. 17, 2024",
+"35181.0208",
+"0.30",
+"CC2",
+"Emerson/Garfield",
+"District 3",
+"Under ",
+"Tract 24"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Commercial Conversion",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [
+"Commercial Conversion"
+],
+"kicker": [
+"Apartments"
+],
+"news": [
+"A story about it"
+],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2400924BLDC",
+"B2400927BLDC",
+"B2400929BLDC",
+"B2400931BLDC",
+"B2400932BLDC"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In an Opportunity Zone from Jan. 1, 2027",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [],
+"standfirst": [
+"236 homes, under construction since Nov. 28, 2026."
+],
+"timeline": [
+"First of 5 building permits filed",
+"Water meter permit filed",
+"Under Construction (current stage)"
+],
+"track": [
+"Under Construction since Nov. 28, 2026"
+],
+"tract": []
+},
+"city-b2404005bldc": {
+"dd": [
+"Conversion or addition",
+"96",
+"Property-tax break on the new homes for 12 years; 25% to 30% of homes income-restricted. Council approved its contract for 96 homes on Jan. 22, 2024. ",
+"Sales-tax deferral for turning office or retail space into homes; 10% must stay affordable for 10 years. Council approved its contract for 96 homes. ",
+"Under Construction",
+"March 12, 2024",
+"35183.0507",
+"0.30",
+"DTC-70 · Downtown Core",
+"Riverside",
+"District 1",
+"0.2",
+"Tract 35"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"MFTE 12-year",
+"Commercial Conversion",
+"Stage",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [
+"MFTE 12-year",
+"Commercial Conversion"
+],
+"kicker": [
+"Conversion or addition"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2404005BLDC"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"In an Opportunity Zone from Jan. 1, 2027",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [],
+"standfirst": [
+"96 homes, likely under construction."
+],
+"timeline": [
+"Building permit filed",
+"First trade permit filed; construction likely under way est.",
+"Under Construction est. (current stage)"
+],
+"track": [
+"Under Construction since Nov. 23, 2026 est."
+],
+"tract": []
+},
+"city-b2404320bldc": {
+"dd": [
+"Triplex or fourplex (middle housing)",
+"12",
+"3",
+"PRESS Architecture",
+"Under Construction",
+"Feb. 9, 2024",
+"26252.0064",
+"0.30",
+"RMF-70 · Residential Multifamily",
+"Five Mile Prairie",
+"District 3",
+"1.2",
+"Tract 107.02"
+],
+"desc": [
+"Twelve (12)-unit walkup-style apartment building."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stories",
+"Architect",
+"Stage",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Triplex or fourplex · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"P2402082PDEV",
+"B2404320BLDC",
+"B2404321BLDC",
+"B2404322BLDC",
+"B2404323BLDC",
+"B2404324BLDC",
+"B2402242SEPA"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 12 or 20 years Affordable Housing Emphasis Area",
+"In the wildland-urban intermix"
+],
+"sources": [],
+"standfirst": [
+"12 homes, likely under construction."
+],
+"timeline": [
+"First of 5 building permits filed",
+"First trade permit filed; construction likely under way est.",
+"Water meter permit filed",
+"Under Construction est. (current stage)"
+],
+"track": [
+"Under Construction since June 27, 2025 est."
+],
+"tract": []
+},
+"city-b2404761bldc": {
+"dd": [
+"Apartments",
+"48",
+"Red Band: 4-lot short plat; preliminary plat on file",
+"March 22, 2024",
+"25116.0077",
+"1.3",
+"RMF-70 · Residential Multifamily",
+"West Hills",
+"District 2",
+"0.4",
+"Tract 36.01"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Plat",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"P2402231PDEV",
+"B2404761BLDC",
+"B2404762BLDC"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In the wildland-urban interface"
+],
+"sources": [],
+"standfirst": [
+"48 homes, approved."
+],
+"timeline": [
+"First of 2 building permits filed",
+"Approved est. (current stage)"
+],
+"track": [
+"Approved since March 22, 2024 est."
+],
+"tract": []
+},
+"city-b2405741bldc": {
+"dd": [
+"Townhomes (middle housing)",
+"43",
+"The Vistas at Beacon Hill: 36-lot planned unit development; preliminary plat on file",
+"April 8, 2024",
+"35022.0114",
+"0.10",
+"LI",
+"Hillyard",
+"District 1",
+"0.6",
+"Tract 144"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Plat",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Townhomes · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"P2402364PDEV",
+"B2406548BLDC",
+"B2406550BLDC",
+"B2406551BLDC",
+"B2406557BLDC",
+"B2406558BLDC",
+"B2406561BLDC",
+"B2406565BLDC",
+"B2406578BLDC",
+"B2406579BLDC",
+"B2406580BLDC",
+"B2406581BLDC",
+"B2406582BLDC",
+"B2405741BLDC",
+"B2405742BLDC",
+"B2405744BLDC",
+"B2405746BLDC"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In the wildland-urban interface"
+],
+"sources": [],
+"standfirst": [
+"43 homes, under construction."
+],
+"timeline": [
+"First of 16 building permits filed",
+"Water meter permit filed",
+"First trade permit filed; construction likely under way est.",
+"Under Construction est. (current stage)"
+],
+"track": [
+"Under Construction since Jan. 22, 2025 est."
+],
+"tract": []
+},
+"city-b2406272bldr": {
+"dd": [
+"Duplex (middle housing)",
+"2",
+"Under Construction",
+"April 16, 2024",
+"35223.1219",
+"0.30",
+"RSF",
+"East Central",
+"District 2",
+"0.6",
+"Tract 30"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stage",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Duplex · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2406272BLDR"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In an Opportunity Zone from Jan. 1, 2027",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [],
+"standfirst": [
+"2 homes, likely under construction."
+],
+"timeline": [
+"Building permit filed",
+"Water meter permit filed",
+"First trade permit filed; construction likely under way est.",
+"Under Construction est. (current stage)"
+],
+"track": [
+"Under Construction since Oct. 23, 2024 est."
+],
+"tract": []
+},
+"city-b2406546bldc": {
+"dd": [
+"Townhomes (middle housing)",
+"43",
+"The Vistas at Beacon Hill: 36-lot planned unit development; preliminary plat on file",
+"April 19, 2024",
+"35022.0101",
+"0.70",
+"CC2",
+"Hillyard",
+"District 1",
+"1.1"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Plat",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Townhomes · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2406546BLDC",
+"B2406547BLDC"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In the wildland-urban intermix"
+],
+"sources": [],
+"standfirst": [
+"43 homes, complete Nov. 28, 2026."
+],
+"timeline": [
+"First of 2 building permits filed",
+"Water meter permit filed",
+"First trade permit filed; construction likely under way est.",
+"Complete (current stage)"
+],
+"track": [
+"Complete since Nov. 28, 2026"
+],
+"tract": [
+"Homes rented, not owned",
+"Median gross rent"
+]
+},
+"city-b2415962bldc": {
+"dd": [
+"Apartments",
+"30",
+"3",
+"37",
+"$8,500,000",
+"Brian Walters",
+"Evan Verduin / ",
+"Under Construction",
+"Sept. 6, 2024",
+"25136.2075",
+"0.10",
+"CC2",
+"Peaceful Valley",
+"District 3",
+"0.9",
+"Tract 36.01"
+],
+"desc": [
+"Four-building apartment project, with up to 30 units, designed by Trek Architecture."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stories",
+"Parking stalls",
+"Estimated cost",
+"Developer",
+"Architect",
+"Stage",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2508653BLDC",
+"B2415962BLDC",
+"B2415964BLDC",
+"B2415965BLDC"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area"
+],
+"sources": [],
+"standfirst": [
+"30 homes, likely under construction."
+],
+"timeline": [
+"First of 4 building permits filed",
+"Water meter permit filed",
+"First trade permit filed; construction likely under way est.",
+"Under Construction est. (current stage)"
+],
+"track": [
+"Under Construction since June 10, 2026 est."
+],
+"tract": []
+},
+"city-b2415968bldc": {
+"dd": [
+"Apartments",
+"40",
+"May 24, 2024",
+"35182.3201",
+"1.4",
+"GC",
+"West Central",
+"District 3",
+"0.8",
+"Tract 20"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2415968BLDC",
+"B2415969BLDC",
+"Z24-367BLA",
+"B2408891SEPA"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In an Opportunity Zone from Jan. 1, 2027",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [],
+"standfirst": [
+"40 homes, approved."
+],
+"timeline": [
+"First of 2 building permits filed",
+"Approved est. (current stage)"
+],
+"track": [
+"Approved since Sept. 6, 2024 est."
+],
+"tract": []
+},
+"city-b2417372bldr": {
+"dd": [
+"Duplex (middle housing)",
+"2",
+"Under Construction",
+"Sept. 27, 2024",
+"35084.3403",
+"Logan",
+"District 1",
+"0.3",
+"Tract 25.02"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stage",
+"First filed",
+"Parcel",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Duplex · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2417372BLDR"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In an Opportunity Zone from Jan. 1, 2027",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [],
+"standfirst": [
+"2 homes, likely under construction."
+],
+"timeline": [
+"Building permit filed",
+"Water meter permit filed",
+"First trade permit filed; construction likely under way est.",
+"Under Construction est. (current stage)"
+],
+"track": [
+"Under Construction since March 16, 2026 est."
+],
+"tract": []
+},
+"city-b2422146bldc": {
+"dd": [
+"Triplex or fourplex (middle housing)",
+"4",
+"Dec. 13, 2024",
+"35052.2721",
+"0.50",
+"RMF-70 · Residential Multifamily",
+"Nevada Heights",
+"District 1",
+"1.1",
+"Tract 14"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Triplex or fourplex · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2422146BLDC"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area"
+],
+"sources": [],
+"standfirst": [
+"4 homes, approved."
+],
+"timeline": [
+"Building permit filed",
+"Approved est. (current stage)"
+],
+"track": [
+"Approved since Dec. 13, 2024 est."
+],
+"tract": []
+},
+"city-b24m0008pdev": {
+"dd": [
+"Apartments",
+"108",
+"Jan. 12, 2024",
+"35064.3616",
+"1.2",
+"LI",
+"Audubon/Downriver",
+"District 3",
+"0.4",
+"Tract 10"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B24M0008PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 12 or 20 years Affordable Housing Emphasis Area",
+"In the wildland-urban interface"
+],
+"sources": [],
+"standfirst": [
+"108 homes, proposed Jan. 12, 2024."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since Jan. 12, 2024"
+],
+"tract": []
+},
+"city-b24m0105pdev": {
+"dd": [
+"Apartments",
+"64",
+"Aug. 23, 2024",
+"35201.0111",
+"1.3",
+"LI",
+"East Central",
+"District 2",
+"1.0",
+"Tract 145"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B24M0105PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In an Opportunity Zone from Jan. 1, 2027",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [],
+"standfirst": [
+"64 homes, proposed Aug. 23, 2024."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since Aug. 23, 2024"
+],
+"tract": []
+},
+"city-b24m0146pdev": {
+"dd": [
+"Apartments",
+"60",
+"Nov. 26, 2024",
+"35083.2714",
+"1.3",
+"RMF-70 · Residential Multifamily",
+"Logan",
+"District 1",
+"0.4",
+"Tract 25.01"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B24M0146PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [],
+"standfirst": [
+"60 homes, proposed Nov. 26, 2024."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since Nov. 26, 2024"
+],
+"tract": []
+},
+"city-b2500228bldc": {
+"dd": [
+"Townhomes (middle housing)",
+"Under Construction",
+"Jan. 6, 2025",
+"35031.0416",
+"DTC-70 · Downtown Core",
+"Hillyard",
+"District 1",
+"0.7",
+"Tract 144"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Stage",
+"First filed",
+"Parcel",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Townhomes · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"Z26-507BLA",
+"B2606001BLDC",
+"B2603476BLDR",
+"B26M0014PDEV",
+"B2500228BLDC"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In the wildland-urban interface"
+],
+"sources": [],
+"standfirst": [
+"Likely under construction."
+],
+"timeline": [
+"First of 3 building permits filed",
+"Water meter permit filed",
+"First trade permit filed; construction likely under way est.",
+"Pre-development conference filed",
+"Under Construction est. (current stage)"
+],
+"track": [
+"Under Construction since Sept. 25, 2025 est."
+],
+"tract": []
+},
+"city-b2502198bldc": {
+"dd": [
+"Apartments",
+"64",
+"Property-tax break on the new homes for 12 years; 25% to 30% of homes income-restricted. Council approved its contract for 65 homes on March 3, 2025. ",
+"March 26, 2024",
+"35173.3003",
+"1.7",
+"GC",
+"Logan",
+"District 1",
+"0.5",
+"Tract 145"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"MFTE 12-year",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [
+"MFTE 12-year"
+],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"P2501270PDEV",
+"B2502198BLDC",
+"Z24-186DRB"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"In an Opportunity Zone from Jan. 1, 2027",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [
+"https://static.spokanecity.org/documents/citycouncil/final-agendas/2025/03/city-council-final-agenda-2025-03-03.pdf"
+],
+"standfirst": [
+"64 homes, in permit review since Feb. 6, 2025."
+],
+"timeline": [
+"Building permit filed",
+"Applied (current stage)"
+],
+"track": [
+"Applied since Feb. 6, 2025"
+],
+"tract": []
+},
+"city-b2502922bldr": {
+"dd": [
+"Duplex (middle housing)",
+"2",
+"Under Construction",
+"Feb. 21, 2025",
+"35274.1123",
+"CC2",
+"Lincoln Heights",
+"District 2",
+"0.7",
+"Tract 46.02"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stage",
+"First filed",
+"Parcel",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Duplex · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2502922BLDR"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 12 or 20 years Affordable Housing Emphasis Area",
+"In the wildland-urban interface"
+],
+"sources": [],
+"standfirst": [
+"2 homes, likely under construction."
+],
+"timeline": [
+"Building permit filed",
+"First trade permit filed; construction likely under way est.",
+"Water meter permit filed",
+"Under Construction est. (current stage)"
+],
+"track": [
+"Under Construction since May 19, 2025 est."
+],
+"tract": []
+},
+"city-b2505565bldc": {
+"dd": [
+"Triplex or fourplex (middle housing)",
+"4",
+"Under Construction",
+"April 7, 2025",
+"35053.0722",
+"0.70",
+"RMF-70 · Residential Multifamily",
+"Nevada Heights",
+"District 1",
+"0.2",
+"Tract 14"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stage",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Triplex or fourplex · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2505565BLDC"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area"
+],
+"sources": [],
+"standfirst": [
+"4 homes, likely under construction."
+],
+"timeline": [
+"Building permit filed",
+"Water meter permit filed",
+"First trade permit filed; construction likely under way est.",
+"Under Construction est. (current stage)"
+],
+"track": [
+"Under Construction since Jan. 30, 2026 est."
+],
+"tract": []
+},
+"city-b2506988bldc": {
+"dd": [
+"Triplex or fourplex (middle housing)",
+"4",
+"2",
+"$750,000",
+"Under Construction",
+"May 1, 2025",
+"35212.3417",
+"1.5",
+"CC2",
+"East Central",
+"District 2",
+"0.5",
+"Tract 30"
+],
+"desc": [
+"New construction for a single building 2 story - fourplex."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stories",
+"Estimated cost",
+"Stage",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Triplex or fourplex · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2506988BLDC"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In an Opportunity Zone from Jan. 1, 2027",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [
+"https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-04-13.pdf"
+],
+"standfirst": [
+"4 homes, likely under construction."
+],
+"timeline": [
+"Building permit filed",
+"Building permit issued",
+"First trade permit filed; construction likely under way est.",
+"Under Construction est. (current stage)"
+],
+"track": [
+"Under Construction since May 27, 2026 est."
+],
+"tract": []
+},
+"city-b2508117bldc": {
+"dd": [
+"Conversion or addition",
+"8",
+"3",
+"5,813",
+"$750,000",
+"George Janosky",
+"Bernardo Wills Architects",
+"Under Construction",
+"May 20, 2025",
+"35193.0712",
+"0.40",
+"GC",
+"Cliff-Cannon",
+"District 2",
+"0.3",
+"Tract 40.01"
+],
+"desc": [
+"Restoration of portions of building destroyed by fire and addition of new units on the basement level."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stories",
+"Floor area",
+"Estimated cost",
+"Developer",
+"Architect",
+"Stage",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Conversion or addition"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2508117BLDC"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"Historic district Cannon Streetcar Suburb",
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In the wildland-urban interface"
+],
+"sources": [],
+"standfirst": [
+"8 homes, likely under construction."
+],
+"timeline": [
+"Building permit filed",
+"First trade permit filed; construction likely under way est.",
+"Water meter permit filed",
+"Under Construction est. (current stage)"
+],
+"track": [
+"Under Construction since June 24, 2025 est."
+],
+"tract": []
+},
+"city-b2510514bldr": {
+"dd": [
+"Townhomes (middle housing)",
+"3",
+"Under Construction",
+"June 26, 2025",
+"36323.2901",
+"RSF",
+"Nevada Heights",
+"District 1",
+"0.2",
+"Tract 4"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stage",
+"First filed",
+"Parcel",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Townhomes · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2510834BLDR",
+"B2510838BLDR",
+"B2510514BLDR"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area"
+],
+"sources": [],
+"standfirst": [
+"3 homes, likely under construction."
+],
+"timeline": [
+"First of 3 building permits filed",
+"Water meter permit filed",
+"First trade permit filed; construction likely under way est.",
+"Under Construction est. (current stage)"
+],
+"track": [
+"Under Construction since Feb. 2, 2026 est."
+],
+"tract": []
+},
+"city-b2511997bldc": {
+"dd": [
+"Townhomes (middle housing)",
+"24",
+"2",
+"$900,000",
+"Property-tax break on the new homes for 12 years; 25% to 30% of homes income-restricted. Council approved its contract for 4 homes on March 31, 2025. ",
+"July 18, 2025",
+"35223.1617",
+"0.60",
+"GC",
+"East Central",
+"District 2",
+"0.7",
+"Tract 30"
+],
+"desc": [
+"New 2 story 4-Unit Townhome."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stories",
+"Estimated cost",
+"MFTE 12-year",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [
+"MFTE 12-year"
+],
+"kicker": [
+"Townhomes · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2512636BLDC",
+"B2512643BLDC",
+"B2512644BLDC",
+"B2512647BLDC",
+"B2511997BLDC",
+"B2512000BLDC"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"In an Opportunity Zone from Jan. 1, 2027",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [
+"https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-04-05.pdf",
+"https://static.spokanecity.org/documents/citycouncil/final-agendas/2025/03/city-council-final-agenda-2025-03-31.pdf"
+],
+"standfirst": [
+"24 homes, under construction."
+],
+"timeline": [
+"First of 6 building permits filed",
+"First trade permit filed; construction likely under way est.",
+"Building permit issued",
+"Under Construction est. (current stage)"
+],
+"track": [
+"Under Construction since Jan. 20, 2026 est."
+],
+"tract": []
+},
+"city-b2512924bldc": {
+"dd": [
+"Apartments",
+"97",
+"Property-tax break on the new homes for 12 years; 25% to 30% of homes income-restricted. Council approved its contract for 98 homes on Sept. 10, 2025. ",
+"Under Construction",
+"July 18, 2025",
+"35204.0715",
+"0.80",
+"RMF-70 · Residential Multifamily",
+"East Central",
+"District 2",
+"0.8",
+"Tract 31"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"MFTE 12-year",
+"Stage",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [
+"MFTE 12-year"
+],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2609901GRAD",
+"P2506702PDEV",
+"B2512924BLDC",
+"B2512925BLDC",
+"B2512926BLDC",
+"Z25-447BLA"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [],
+"sources": [],
+"standfirst": [
+"97 homes, likely under construction."
+],
+"timeline": [
+"First of 3 building permits filed",
+"First trade permit filed; construction likely under way est.",
+"Under Construction est. (current stage)"
+],
+"track": [
+"Under Construction since July 10, 2026 est."
+],
+"tract": []
+},
+"city-b2514195bldr": {
+"dd": [
+"Duplex (middle housing)",
+"2",
+"Aug. 22, 2025",
+"35341.1140",
+"0.80",
+"Lincoln Heights",
+"District 2",
+"0.4",
+"Tract 47.01"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"First filed",
+"Parcel",
+"Lot size",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Duplex · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2514195BLDR"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 12 or 20 years Affordable Housing Emphasis Area",
+"In the wildland-urban interface"
+],
+"sources": [],
+"standfirst": [
+"2 homes, approved."
+],
+"timeline": [
+"Building permit filed",
+"Approved est. (current stage)"
+],
+"track": [
+"Approved since Aug. 22, 2025 est."
+],
+"tract": []
+},
+"city-b2515144bldr": {
+"dd": [
+"Duplex (middle housing)",
+"2",
+"Sept. 9, 2025",
+"35031.0413",
+"1.3",
+"Hillyard",
+"District 1",
+"0.6",
+"Tract 144"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"First filed",
+"Parcel",
+"Lot size",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Duplex · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B25M0114PDEV",
+"B2515144BLDR"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In the wildland-urban interface"
+],
+"sources": [],
+"standfirst": [
+"2 homes, approved."
+],
+"timeline": [
+"Building permit filed",
+"Pre-development conference filed",
+"Approved est. (current stage)"
+],
+"track": [
+"Approved since Nov. 5, 2025 est."
+],
+"tract": []
+},
+"city-b2515401bldc": {
+"dd": [
+"Triplex or fourplex (middle housing)",
+"8",
+"2",
+"$1,348,952",
+"Under Construction",
+"Sept. 12, 2025",
+"35212.1916",
+"0.30",
+"RSF",
+"East Central",
+"District 2",
+"0.6",
+"Tract 145"
+],
+"desc": [
+"New 2 story Fourplex, 4286 sq. ft."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stories",
+"Estimated cost",
+"Stage",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Triplex or fourplex · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2515401BLDC",
+"B2515403BLDC"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In an Opportunity Zone from Jan. 1, 2027",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [
+"https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-08-02.pdf"
+],
+"standfirst": [
+"8 homes, likely under construction."
+],
+"timeline": [
+"First of 2 building permits filed",
+"Building permit issued",
+"First trade permit filed; construction likely under way est.",
+"Water meter permit filed",
+"Under Construction est. (current stage)"
+],
+"track": [
+"Under Construction since Aug. 6, 2026 est."
+],
+"tract": []
+},
+"city-b2515747bldc": {
+"dd": [
+"Apartments",
+"72",
+"Under Construction",
+"Feb. 21, 2025",
+"25113.2107",
+"0.50",
+"DTC-70 · Downtown Core",
+"West Hills",
+"District 2",
+"0.7",
+"Tract 36.01"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stage",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"P2505664PDEV",
+"B2515747BLDC",
+"B2515748BLDC",
+"B2515749BLDC",
+"B2515751BLDC",
+"B2515757BLDC",
+"Z25-461BLA",
+"B2502889SEPA"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area"
+],
+"sources": [],
+"standfirst": [
+"72 homes, likely under construction."
+],
+"timeline": [
+"First of 5 building permits filed",
+"First trade permit filed; construction likely under way est.",
+"Water meter permit filed",
+"Under Construction est. (current stage)"
+],
+"track": [
+"Under Construction since Aug. 19, 2026 est."
+],
+"tract": []
+},
+"city-b2515824bldr": {
+"dd": [
+"Duplex (middle housing)",
+"2",
+"Under Construction",
+"Sept. 22, 2025",
+"35042.2102",
+"0.30",
+"RMF-70 · Residential Multifamily",
+"Bemiss",
+"District 1",
+"1.2",
+"Tract 15"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stage",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Duplex · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2515824BLDR"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area"
+],
+"sources": [],
+"standfirst": [
+"2 homes, likely under construction."
+],
+"timeline": [
+"Building permit filed",
+"First trade permit filed; construction likely under way est.",
+"Under Construction est. (current stage)"
+],
+"track": [
+"Under Construction since Jan. 12, 2026 est."
+],
+"tract": []
+},
+"city-b2516195bldc": {
+"dd": [
+"Townhomes (middle housing)",
+"24",
+"Sept. 3, 2025",
+"26251.3211",
+"GC",
+"Five Mile Prairie",
+"District 3",
+"1.0",
+"Tract 107.01"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"First filed",
+"Parcel",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Townhomes · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"P2506805PDEV",
+"B2516195BLDC",
+"B2516196BLDC",
+"B2516197BLDC",
+"B2516198BLDC",
+"B2516199BLDC",
+"B2516200BLDC",
+"B2516201BLDC",
+"B2514782SEPA"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 12 or 20 years Affordable Housing Emphasis Area",
+"In the wildland-urban intermix"
+],
+"sources": [],
+"standfirst": [
+"24 homes, approved."
+],
+"timeline": [
+"First of 7 building permits filed",
+"Approved est. (current stage)"
+],
+"track": [
+"Approved since Sept. 26, 2025 est."
+],
+"tract": []
+},
+"city-b2516743bldr": {
+"dd": [
+"Townhomes (middle housing)",
+"2",
+"July 3, 2025",
+"35203.2402",
+"0.40",
+"LI",
+"East Central",
+"District 2",
+"1.0",
+"Tract 31"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Townhomes · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2516865BLDR",
+"B2516743BLDR",
+"Z25-426FSP"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area"
+],
+"sources": [],
+"standfirst": [
+"2 homes, approved."
+],
+"timeline": [
+"First of 2 building permits filed",
+"Approved est. (current stage)"
+],
+"track": [
+"Approved since Oct. 8, 2025 est."
+],
+"tract": []
+},
+"city-b2517162bldr": {
+"dd": [
+"Duplex (middle housing)",
+"2",
+"$558,127",
+"Oct. 13, 2025",
+"35223.1615",
+"1.5",
+"East Central",
+"District 2",
+"0.6",
+"Tract 30"
+],
+"desc": [
+"New 6 Bedroom Duplex - Apartment building 2 units with garage, covered deck, covered entry area, and air conditioning."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Estimated cost",
+"First filed",
+"Parcel",
+"Lot size",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Duplex · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2517162BLDR"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In an Opportunity Zone from Jan. 1, 2027",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [
+"https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-06-07.pdf"
+],
+"standfirst": [
+"2 homes, complete."
+],
+"timeline": [
+"Building permit filed",
+"Building permit issued",
+"Water meter permit filed",
+"First trade permit filed; construction likely under way est.",
+"Complete est. (current stage)"
+],
+"track": [
+"Complete since Oct. 13, 2025 est."
+],
+"tract": []
+},
+"city-b25m0010pdev": {
+"dd": [
+"Apartments",
+"30",
+"Sales-tax deferral for homes built on a parking lot; half must stay affordable for 10 years. Council approved its contract for 35 homes on March 16, 2026. ",
+"Feb. 7, 2025",
+"36343.3007",
+"1.7",
+"GC",
+"Hillyard",
+"District 1",
+"0.5",
+"Tract 2.02"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Parking 2 People",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [
+"Parking 2 People"
+],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2504980SEPA",
+"B25M0010PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In a Qualified Census Tract HUD, 2026",
+"In the wildland-urban interface"
+],
+"sources": [],
+"standfirst": [
+"30 homes, proposed Feb. 7, 2025."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since Feb. 7, 2025"
+],
+"tract": []
+},
+"city-b25m0021pdev": {
+"dd": [
+"Apartments",
+"76",
+"March 6, 2025",
+"25262.0707",
+"0.50",
+"DTC-70 · Downtown Core",
+"West Hills",
+"District 2",
+"0.7",
+"Tract 38"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B25M0021PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In the wildland-urban interface"
+],
+"sources": [],
+"standfirst": [
+"76 homes, proposed March 6, 2025."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since March 6, 2025"
+],
+"tract": []
+},
+"city-b25m0033pdev": {
+"dd": [
+"Apartments",
+"101",
+"March 25, 2025",
+"35212.2204",
+"CC2",
+"East Central",
+"District 2",
+"0.7",
+"Tract 145"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"First filed",
+"Parcel",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B25M0033PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In an Opportunity Zone from Jan. 1, 2027",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [],
+"standfirst": [
+"101 homes, proposed March 25, 2025."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since March 25, 2025"
+],
+"tract": []
+},
+"city-b25m0052pdev": {
+"dd": [
+"May 30, 2025",
+"35152.0507",
+"LI",
+"Chief Garry Park",
+"District 1",
+"0.2",
+"Tract 145"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"First filed",
+"Parcel",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Housing project"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B25M0052PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In an Opportunity Zone from Jan. 1, 2027",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [],
+"standfirst": [
+"Proposed May 30, 2025."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since May 30, 2025"
+],
+"tract": []
+},
+"city-b25m0055pdev": {
+"dd": [
+"Apartments",
+"53",
+"6",
+"63,600",
+"49",
+"PRESS Architecture",
+"June 3, 2025",
+"25134.0201",
+"0.80",
+"RSF",
+"West Central",
+"District 3",
+"0.2",
+"Tract 24"
+],
+"desc": [
+"New multifamily development; interior corridor with elevator. R-2 occupancy with S-2. Grade level structured parking with building above; number of stories/units TBD. The development team is currently considering either a 4-story building or 5-over-1 podium. Type VA construction; if podium, VA over IA. Project may consider IV-C."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stories",
+"Floor area",
+"Parking stalls",
+"Architect",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B25M0055PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In an Opportunity Zone from Jan. 1, 2027",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [],
+"standfirst": [
+"53 homes, proposed June 3, 2025."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since June 3, 2025"
+],
+"tract": []
+},
+"city-b25m0061pdev": {
+"dd": [
+"Cottage housing (middle housing)",
+"Property-tax break on the new homes for 8 years; no income limits. Council approved its contract for 4 homes on Feb. 2, 2026. ",
+"June 17, 2025",
+"35064.3015",
+"RSF",
+"North Hill",
+"District 3",
+"0.2",
+"Tract 13"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"MFTE 8-year",
+"First filed",
+"Parcel",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [
+"MFTE 8-year"
+],
+"kicker": [
+"Cottage housing · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B25M0061PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [],
+"sources": [],
+"standfirst": [
+"Proposed June 17, 2025."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since June 17, 2025"
+],
+"tract": []
+},
+"city-b25m0066pdev": {
+"dd": [
+"Townhomes (middle housing)",
+"6",
+"3",
+"6",
+"$900,000",
+"Matt Hutchins",
+"Matt Hutchins",
+"June 20, 2025",
+"35282.0606",
+"1.5",
+"GC",
+"Lincoln Heights",
+"District 2",
+"Under ",
+"Tract 31"
+],
+"desc": [
+"Six-unit townhome project from Matt Hutchins of CAST Architecture."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stories",
+"Parking stalls",
+"Estimated cost",
+"Developer",
+"Architect",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Townhomes · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B25M0066PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area"
+],
+"sources": [],
+"standfirst": [
+"6 homes, proposed June 20, 2025."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since June 20, 2025"
+],
+"tract": []
+},
+"city-b25m0073pdev": {
+"dd": [
+"Townhomes (middle housing)",
+"8",
+"Property-tax break on the new homes for 8 years; no income limits. Council approved its contract for 8 homes on July 22, 2026. ",
+"Innovia Foundation",
+"Storhäug Architecture",
+"July 8, 2025",
+"25242.1015",
+"RMF-70 · Residential Multifamily",
+"Browne's Addition",
+"District 3",
+"Under ",
+"Tract 36.02"
+],
+"desc": [
+"A 9-lot unit lot subdivision of existing 5 platted lots (3 tax parcels), to facilitate 8 townhome units with a remainder lot."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"MFTE 8-year",
+"Developer",
+"Architect",
+"First filed",
+"Parcel",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [
+"MFTE 8-year"
+],
+"kicker": [
+"Townhomes · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"P2606881PDEV",
+"B26M0020PDEV",
+"B25M0073PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [
+"https://static.spokanecity.org/documents/officialgazettes/2026/08/official-gazette-2026-08-05.pdf"
+],
+"standfirst": [
+"8 homes, proposed."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application est. (current stage)"
+],
+"track": [
+"Pre-Application since Feb. 24, 2026 est."
+],
+"tract": []
+},
+"city-b25m0075pdev": {
+"dd": [
+"Apartments",
+"14",
+"3",
+"10,990",
+"Justin Sandford",
+"Indigo Diggs Architecture",
+"July 15, 2025",
+"36334.1718",
+"CC2",
+"Hillyard",
+"District 1",
+"0.3",
+"Tract 2.02"
+],
+"desc": [
+"Demolition of existing single-family residence and construction of new, 14-unit apartment building."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stories",
+"Floor area",
+"Developer",
+"Architect",
+"First filed",
+"Parcel",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B25M0075PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [],
+"standfirst": [
+"14 homes, proposed July 15, 2025."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since July 15, 2025"
+],
+"tract": []
+},
+"city-b25m0076pdev": {
+"dd": [
+"Townhomes (middle housing)",
+"July 21, 2025",
+"35064.0901",
+"LI",
+"North Hill",
+"District 3",
+"1.0",
+"Tract 13"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"First filed",
+"Parcel",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Townhomes · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B25M0076PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area"
+],
+"sources": [],
+"standfirst": [
+"Proposed July 21, 2025."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since July 21, 2025"
+],
+"tract": []
+},
+"city-b25m0085pdev": {
+"dd": [
+"Townhomes (middle housing)",
+"4",
+"2",
+"7,156",
+"4",
+"$1,500,000",
+"Jesse Wolff",
+"Hoist Architecture",
+"Aug. 26, 2025",
+"35294.1608",
+"1.3",
+"LI",
+"Rockwood",
+"District 2",
+"1.0",
+"Tract 45"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stories",
+"Floor area",
+"Parking stalls",
+"Estimated cost",
+"Developer",
+"Architect",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Townhomes · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B25M0085PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 12 or 20 years Affordable Housing Emphasis Area",
+"In the wildland-urban interface"
+],
+"sources": [],
+"standfirst": [
+"4 homes, proposed Aug. 26, 2025."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since Aug. 26, 2025"
+],
+"tract": []
+},
+"city-b25m0086pdev": {
+"dd": [
+"Cottage housing (middle housing)",
+"Aug. 26, 2025",
+"36311.0206",
+"LI",
+"North Hill",
+"District 3",
+"0.2",
+"Tract 5"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"First filed",
+"Parcel",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Cottage housing · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"P2603027PDEV",
+"B25M0086PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area"
+],
+"sources": [],
+"standfirst": [
+"Proposed Aug. 26, 2025."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since Aug. 26, 2025"
+],
+"tract": []
+},
+"city-b25m0090pdev": {
+"dd": [
+"Apartments",
+"HDG Architecture",
+"Sept. 3, 2025",
+"35191.3147",
+"GC",
+"Riverside",
+"District 1",
+"0.6",
+"Tract 35"
+],
+"desc": [
+"Refresh of existing apartment building, with code-required improvements, new plumbing, new finishes and fixtures."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Architect",
+"First filed",
+"Parcel",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B25M0090PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In an Opportunity Zone from Jan. 1, 2027",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [],
+"standfirst": [
+"Proposed Sept. 3, 2025."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since Sept. 3, 2025"
+],
+"tract": []
+},
+"city-b25m0091pdev": {
+"dd": [
+"Apartments",
+"24",
+"Sept. 5, 2025",
+"34032.0402",
+"0.50",
+"LI",
+"Southgate",
+"District 2",
+"0.3",
+"Tract 50"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"P2602470PDEV",
+"B2602118BLDC",
+"B2601651SEPA",
+"B25M0091PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 12 or 20 years Affordable Housing Emphasis Area",
+"In the wildland-urban interface"
+],
+"sources": [],
+"standfirst": [
+"24 homes, approved."
+],
+"timeline": [
+"Pre-development conference filed",
+"Building permit filed",
+"Approved est. (current stage)"
+],
+"track": [
+"Approved since Feb. 12, 2026 est."
+],
+"tract": []
+},
+"city-b25m0093pdev": {
+"dd": [
+"Triplex or fourplex (middle housing)",
+"4",
+"Sept. 11, 2025",
+"35223.3901",
+"GC",
+"Lincoln Heights",
+"District 2",
+"Under ",
+"Tract 46.01"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"First filed",
+"Parcel",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Triplex or fourplex · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2615271BLDC",
+"B26M0096PDEV",
+"B25M0093PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 12 or 20 years Affordable Housing Emphasis Area"
+],
+"sources": [],
+"standfirst": [
+"4 homes, in permit review since Sept. 28, 2026."
+],
+"timeline": [
+"Pre-development conference filed",
+"Building permit filed",
+"Applied (current stage)"
+],
+"track": [
+"Applied since Sept. 28, 2026"
+],
+"tract": []
+},
+"city-b25m0094pdev": {
+"dd": [
+"Apartments",
+"20",
+"4",
+"$2,976,992",
+"Property-tax break on the new homes for 8 years; no income limits. Council approved its contract for 24 homes on Nov. 26, 2025. ",
+"Under Construction",
+"Sept. 12, 2025",
+"35193.5010",
+"0.60",
+"RSF",
+"Cliff-Cannon",
+"District 2",
+"1.1",
+"Tract 40.01"
+],
+"desc": [
+"New 20 Unit Multifamily Building, 4 stories above grade."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stories",
+"Estimated cost",
+"MFTE 8-year",
+"Stage",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [
+"MFTE 8-year"
+],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"P2601746PDEV",
+"B2603763BLDC",
+"B25M0094PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"Historic district Cannon Streetcar Suburb",
+"In the wildland-urban interface"
+],
+"sources": [
+"https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-08-02.pdf"
+],
+"standfirst": [
+"20 homes, likely under construction."
+],
+"timeline": [
+"Pre-development conference filed",
+"Building permit filed",
+"Building permit issued",
+"First trade permit filed; construction likely under way est.",
+"Water meter permit filed",
+"Under Construction est. (current stage)"
+],
+"track": [
+"Under Construction since Aug. 11, 2026 est."
+],
+"tract": []
+},
+"city-b25m0096pdev": {
+"dd": [
+"Fiveplex or sixplex (middle housing)",
+"12",
+"Property-tax break on the new homes for 8 years; no income limits. Council approved its contract for 12 homes on March 16, 2026. ",
+"Under Construction",
+"Sept. 25, 2025",
+"25133.1510",
+"1.2",
+"RSF",
+"West Central",
+"District 3",
+"1.3",
+"Tract 23"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"MFTE 8-year",
+"Stage",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [
+"MFTE 8-year"
+],
+"kicker": [
+"Fiveplex or sixplex · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2601185BLDC",
+"B2601080BLDC",
+"B25M0096PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [],
+"sources": [],
+"standfirst": [
+"12 homes, likely under construction."
+],
+"timeline": [
+"Pre-development conference filed",
+"First of 2 building permits filed",
+"Water meter permit filed",
+"First trade permit filed; construction likely under way est.",
+"Under Construction est. (current stage)"
+],
+"track": [
+"Under Construction since May 20, 2026 est."
+],
+"tract": []
+},
+"city-b25m0098pdev": {
+"dd": [
+"0",
+"Oct. 7, 2025",
+"25132.2115",
+"DTC-70 · Downtown Core",
+"West Central",
+"District 3",
+"1.1",
+"Tract 23"
+],
+"desc": [
+"Subdivide one parcel into two parcels so each home has its own parcel number and can be sold separately. Each house is already built, the homes are not connected, no shared walls or utilities."
+],
+"doc": [],
+"dt": [
+"Housing units",
+"First filed",
+"Parcel",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Housing project"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B25M0098PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area"
+],
+"sources": [],
+"standfirst": [
+"Proposed Oct. 7, 2025."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since Oct. 7, 2025"
+],
+"tract": []
+},
+"city-b25m0103pdev": {
+"dd": [
+"Apartments",
+"18",
+"Oct. 14, 2025",
+"35322.2803",
+"RMF-70 · Residential Multifamily",
+"Comstock",
+"District 2",
+"1.0",
+"Tract 43"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"First filed",
+"Parcel",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B25M0103PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 12 or 20 years Affordable Housing Emphasis Area",
+"In the wildland-urban intermix"
+],
+"sources": [],
+"standfirst": [
+"18 homes, proposed Oct. 14, 2025."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since Oct. 14, 2025"
+],
+"tract": []
+},
+"city-b25m0111pdev": {
+"dd": [
+"Apartments",
+"16",
+"3",
+"28,664",
+"$1,400,000",
+"Greenstone Homes",
+"Oct. 29, 2025",
+"25133.3603",
+"1.3",
+"GC",
+"West Central",
+"District 3",
+"0.2",
+"Tract 23"
+],
+"desc": [
+"Two new eight-unit condo buildings with associated covered parking. This would be one of the first tests of Washington's new, more permissive condo liability rules for small buildings."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stories",
+"Floor area",
+"Estimated cost",
+"Developer",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B25M0111PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area"
+],
+"sources": [],
+"standfirst": [
+"16 homes, proposed Oct. 29, 2025."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since Oct. 29, 2025"
+],
+"tract": []
+},
+"city-b25m0112pdev": {
+"dd": [
+"Townhomes (middle housing)",
+"Property-tax break on the new homes for 12 years; 25% to 30% of homes income-restricted. Council approved its contract for 7 homes on May 20, 2026. ",
+"Under Construction",
+"Oct. 30, 2025",
+"36322.1018",
+"RSF",
+"Nevada Heights",
+"District 1",
+"1.1",
+"Tract 4"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"MFTE 12-year",
+"Stage",
+"First filed",
+"Parcel",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [
+"MFTE 12-year"
+],
+"kicker": [
+"Townhomes · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2604496BLDC",
+"B2604498BLDC",
+"B25M0112PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [],
+"sources": [],
+"standfirst": [
+"Likely under construction."
+],
+"timeline": [
+"Pre-development conference filed",
+"First of 2 building permits filed",
+"Water meter permit filed",
+"First trade permit filed; construction likely under way est.",
+"Under Construction est. (current stage)"
+],
+"track": [
+"Under Construction since Nov. 17, 2026 est."
+],
+"tract": []
+},
+"city-b2600346bldc": {
+"dd": [
+"Apartments",
+"82",
+"4",
+"$42,000,000",
+"Conditional contract for 113 homes, 8-year exemption; approved Feb. 9, 2026",
+"Jan. 9, 2026",
+"35093.1002",
+"RMF-70 · Residential Multifamily",
+"Logan",
+"District 1",
+"1.0",
+"Tract 18"
+],
+"desc": [
+"New 4 story, 82 unit independent senior housing building."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stories",
+"Estimated cost",
+"MFTE contract",
+"First filed",
+"Parcel",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2600346BLDC"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [
+"https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-08-02.pdf",
+"https://static.spokanecity.org/documents/citycouncil/updated-draft-agendas/2026/02/city-council-updated-draft-agenda-2026-02-09.pdf"
+],
+"standfirst": [
+"82 homes, approved July 27, 2026."
+],
+"timeline": [
+"Building permit filed",
+"Building permit issued",
+"Approved (current stage)"
+],
+"track": [
+"Approved since July 27, 2026"
+],
+"tract": []
+},
+"city-b2600511bldc": {
+"dd": [
+"Apartments",
+"29",
+"3",
+"23,013",
+"$4,000,000",
+"Redband Development",
+"Pondera Architecture",
+"Jan. 13, 2026",
+"36343.2918",
+"1.1",
+"RSF",
+"Hillyard",
+"District 1",
+"0.7",
+"Tract 2.02"
+],
+"desc": [
+"New 29-unit apartment building."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stories",
+"Floor area",
+"Estimated cost",
+"Developer",
+"Architect",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2600511BLDC"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In a Qualified Census Tract HUD, 2026",
+"In the wildland-urban interface"
+],
+"sources": [],
+"standfirst": [
+"29 homes, approved."
+],
+"timeline": [
+"Building permit filed",
+"Approved est. (current stage)"
+],
+"track": [
+"Approved since Jan. 13, 2026 est."
+],
+"tract": []
+},
+"city-b2600702bldr": {
+"dd": [
+"Duplex (middle housing)",
+"2",
+"$384,592",
+"Under Construction",
+"Jan. 16, 2026",
+"36311.0831",
+"1.7",
+"RMF-70 · Residential Multifamily",
+"North Hill",
+"District 3",
+"0.1",
+"Tract 5"
+],
+"desc": [
+"New 5 Bedroom Duplex - One Duplex with covered entry area, and air conditioning."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Estimated cost",
+"Stage",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Duplex · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2600702BLDR"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area"
+],
+"sources": [
+"https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-08-02.pdf"
+],
+"standfirst": [
+"2 homes, likely under construction."
+],
+"timeline": [
+"Building permit filed",
+"Building permit issued",
+"Water meter permit filed",
+"First trade permit filed; construction likely under way est.",
+"Under Construction est. (current stage)"
+],
+"track": [
+"Under Construction since Aug. 26, 2026 est."
+],
+"tract": []
+},
+"city-b2600937bldc": {
+"dd": [
+"Conversion or addition",
+"40",
+"Conditional contract for 38 homes; approved Feb. 3, 2025",
+"Jan. 6, 2026",
+"35192.1201",
+"DTC-70 · Downtown Core",
+"Riverside",
+"District 1",
+"0.5",
+"Tract 35"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"MFTE contract",
+"First filed",
+"Parcel",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Conversion or addition"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2600937BLDC",
+"B2600142SEPA"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In an Opportunity Zone from Jan. 1, 2027",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [
+"https://static.spokanecity.org/documents/citycouncil/draft-agendas/2025/02/city-council-draft-agenda-2025-02-03.pdf"
+],
+"standfirst": [
+"40 homes, in permit review since Jan. 21, 2026."
+],
+"timeline": [
+"Building permit filed",
+"First trade permit filed; construction likely under way est.",
+"Applied (current stage)"
+],
+"track": [
+"Applied since Jan. 21, 2026"
+],
+"tract": []
+},
+"city-b2602644bldc": {
+"dd": [
+"Senior & group living",
+"10",
+"Feb. 24, 2026",
+"25131.4308",
+"West Central",
+"District 3",
+"0.5",
+"Tract 24"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"First filed",
+"Parcel",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Senior & group living"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2602644BLDC"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In an Opportunity Zone from Jan. 1, 2027",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [],
+"standfirst": [
+"10 homes, approved."
+],
+"timeline": [
+"Building permit filed",
+"Approved est. (current stage)"
+],
+"track": [
+"Approved since Feb. 24, 2026 est."
+],
+"tract": []
+},
+"city-b2602760bldr": {
+"dd": [
+"Duplex (middle housing)",
+"2",
+"Under Construction",
+"Feb. 25, 2026",
+"35203.1406",
+"DTC-70 · Downtown Core",
+"East Central",
+"District 2",
+"1.2",
+"Tract 29"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stage",
+"First filed",
+"Parcel",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Duplex · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2602760BLDR"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 12 or 20 years Affordable Housing Emphasis Area"
+],
+"sources": [],
+"standfirst": [
+"2 homes, likely under construction."
+],
+"timeline": [
+"Building permit filed",
+"Water meter permit filed",
+"First trade permit filed; construction likely under way est.",
+"Under Construction est. (current stage)"
+],
+"track": [
+"Under Construction since June 19, 2026 est."
+],
+"tract": []
+},
+"city-b2602761bldr": {
+"dd": [
+"Duplex (middle housing)",
+"2",
+"Under Construction",
+"Feb. 25, 2026",
+"25122.3214",
+"1.2",
+"CC2",
+"Emerson/Garfield",
+"District 3",
+"0.7",
+"Tract 21"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stage",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Duplex · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2602761BLDR"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In the wildland-urban interface"
+],
+"sources": [],
+"standfirst": [
+"2 homes, likely under construction."
+],
+"timeline": [
+"Building permit filed",
+"Water meter permit filed",
+"First trade permit filed; construction likely under way est.",
+"Under Construction est. (current stage)"
+],
+"track": [
+"Under Construction since July 1, 2026 est."
+],
+"tract": []
+},
+"city-b2603688bldc": {
+"dd": [
+"Apartments",
+"8",
+"3",
+"6,637",
+"$1,700,000",
+"Tracy Taylor",
+"Heywood Chan",
+"March 16, 2026",
+"35221.2511",
+"0.80",
+"RSF",
+"East Central",
+"District 2",
+"0.2",
+"Tract 29"
+],
+"desc": [
+"Three-story, eight-unit multifamily building with porch, patio, and balcony space."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stories",
+"Floor area",
+"Estimated cost",
+"Developer",
+"Architect",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2603688BLDC"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 12 or 20 years Affordable Housing Emphasis Area"
+],
+"sources": [],
+"standfirst": [
+"8 homes, in permit review since March 16, 2026."
+],
+"timeline": [
+"Building permit filed",
+"Applied (current stage)"
+],
+"track": [
+"Applied since March 16, 2026"
+],
+"tract": []
+},
+"city-b2604346bldr": {
+"dd": [
+"Duplex (middle housing)",
+"2",
+"$546,244",
+"Under Construction",
+"March 27, 2026",
+"25261.1521",
+"LI",
+"Grandview/Thorpe",
+"District 2",
+"0.2",
+"Tract 136"
+],
+"desc": [
+"New 6 Bedroom Duplex - Apartment building 2 units with garage, covered entry area, and air conditioning."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Estimated cost",
+"Stage",
+"First filed",
+"Parcel",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Duplex · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2604346BLDR"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 12 or 20 years Affordable Housing Emphasis Area",
+"In the wildland-urban intermix"
+],
+"sources": [
+"https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-06-07.pdf"
+],
+"standfirst": [
+"2 homes, likely under construction."
+],
+"timeline": [
+"Building permit filed",
+"Building permit issued",
+"Water meter permit filed",
+"First trade permit filed; construction likely under way est.",
+"Under Construction est. (current stage)"
+],
+"track": [
+"Under Construction since June 22, 2026 est."
+],
+"tract": []
+},
+"city-b2604501bldc": {
+"dd": [
+"Apartments",
+"22",
+"3",
+"$5,500,000",
+"City of Spokane 2025 affordable housing round $885,000 (2025)",
+"March 31, 2026",
+"35273.0618",
+"RMF-70 · Residential Multifamily",
+"Lincoln Heights",
+"District 2",
+"0.7",
+"Tract 46.02"
+],
+"desc": [
+"New 3 story, 12 unit apartment building. New 3 story, 10 unit apartment building."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stories",
+"Estimated cost",
+"Funding",
+"First filed",
+"Parcel",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2610946GRAD",
+"B2604501BLDC",
+"B2604503BLDC"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 12 or 20 years Affordable Housing Emphasis Area"
+],
+"sources": [
+"https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-11-23.pdf",
+"https://static.spokanecity.org/documents/chhs/funding-opportunities/2025-affordable-housing-and-tbra-funded-amounts.pdf"
+],
+"standfirst": [
+"22 homes, under construction since Nov. 28, 2026."
+],
+"timeline": [
+"First of 2 building permits filed",
+"Water meter permit filed",
+"Building permit issued",
+"Under Construction (current stage)"
+],
+"track": [
+"Under Construction since Nov. 28, 2026"
+],
+"tract": []
+},
+"city-b2604790bldr": {
+"dd": [
+"Duplex (middle housing)",
+"2",
+"April 6, 2026",
+"25231.4304",
+"0.60",
+"RSF",
+"West Hills",
+"District 2",
+"1.1",
+"Tract 38"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Duplex · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2604790BLDR"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In the wildland-urban interface"
+],
+"sources": [],
+"standfirst": [
+"2 homes, under construction since Nov. 28, 2026."
+],
+"timeline": [
+"Building permit filed",
+"Water meter permit filed",
+"Under Construction (current stage)"
+],
+"track": [
+"Under Construction since Nov. 28, 2026"
+],
+"tract": []
+},
+"city-b2605678bldr": {
+"dd": [
+"Duplex (middle housing)",
+"2",
+"Under Construction",
+"April 20, 2026",
+"35082.4701",
+"0.20",
+"RSF",
+"Logan",
+"District 1",
+"Under ",
+"Tract 14"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stage",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Duplex · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2605678BLDR"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area"
+],
+"sources": [],
+"standfirst": [
+"2 homes, likely under construction."
+],
+"timeline": [
+"Building permit filed",
+"Water meter permit filed",
+"First trade permit filed; construction likely under way est.",
+"Under Construction est. (current stage)"
+],
+"track": [
+"Under Construction since Aug. 12, 2026 est."
+],
+"tract": []
+},
+"city-b2606433bldr": {
+"dd": [
+"Duplex (middle housing)",
+"2",
+"May 3, 2026",
+"36332.0103",
+"0.10",
+"DTC-70 · Downtown Core",
+"Whitman",
+"District 1",
+"0.4",
+"Tract 3.01"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Duplex · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2606433BLDR"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [],
+"standfirst": [
+"2 homes, under construction since Nov. 28, 2026."
+],
+"timeline": [
+"Building permit filed",
+"Water meter permit filed",
+"Under Construction (current stage)"
+],
+"track": [
+"Under Construction since Nov. 28, 2026"
+],
+"tract": []
+},
+"city-b2609293bldr": {
+"dd": [
+"Townhomes (middle housing)",
+"2",
+"Decatur Ave & Adams St Townhomes: 5-lot short plat; preliminary plat on file",
+"Under Construction",
+"June 2, 2026",
+"36312.2022",
+"RMF-70 · Residential Multifamily",
+"North Hill",
+"District 3",
+"Under ",
+"Tract 6"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Plat",
+"Stage",
+"First filed",
+"Parcel",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Townhomes · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2609293BLDR",
+"Z26-339BLA"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In the wildland-urban interface"
+],
+"sources": [],
+"standfirst": [
+"2 homes, likely under construction."
+],
+"timeline": [
+"Building permit filed",
+"First trade permit filed; construction likely under way est.",
+"Under Construction est. (current stage)"
+],
+"track": [
+"Under Construction since Sept. 2, 2026 est."
+],
+"tract": []
+},
+"city-b2609463bldr": {
+"dd": [
+"Duplex (middle housing)",
+"2",
+"Under Construction",
+"June 23, 2026",
+"26244.4414",
+"0.90",
+"GC",
+"Five Mile Prairie",
+"District 3",
+"1.2",
+"Tract 107.01"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stage",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Duplex · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2609463BLDR"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 12 or 20 years Affordable Housing Emphasis Area",
+"In the wildland-urban intermix"
+],
+"sources": [],
+"standfirst": [
+"2 homes, likely under construction."
+],
+"timeline": [
+"Building permit filed",
+"First trade permit filed; construction likely under way est.",
+"Under Construction est. (current stage)"
+],
+"track": [
+"Under Construction since Nov. 6, 2026 est."
+],
+"tract": []
+},
+"city-b2614022bldc": {
+"dd": [
+"Townhomes (middle housing)",
+"3",
+"Sept. 8, 2026",
+"35223.1429",
+"0.70",
+"CC2",
+"East Central",
+"District 2",
+"1.1",
+"Tract 30"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Townhomes · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2614022BLDC"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In an Opportunity Zone from Jan. 1, 2027",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [],
+"standfirst": [
+"3 homes, in permit review since Sept. 8, 2026."
+],
+"timeline": [
+"Building permit filed",
+"Applied (current stage)"
+],
+"track": [
+"Applied since Sept. 8, 2026"
+],
+"tract": []
+},
+"city-b2614510bldc": {
+"dd": [
+"Triplex or fourplex (middle housing)",
+"3",
+"Sept. 15, 2026",
+"35081.0617",
+"1.5",
+"RMF-70 · Residential Multifamily",
+"Logan",
+"District 1",
+"0.3",
+"Tract 14"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Triplex or fourplex · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2614510BLDC"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area"
+],
+"sources": [],
+"standfirst": [
+"3 homes, in permit review since Sept. 15, 2026."
+],
+"timeline": [
+"Building permit filed",
+"Applied (current stage)"
+],
+"track": [
+"Applied since Sept. 15, 2026"
+],
+"tract": []
+},
+"city-b2615342bldc": {
+"dd": [
+"Townhomes (middle housing)",
+"11",
+"3",
+"$6,000,000",
+"City of Spokane 2025 affordable housing round $1,000,000 (2025)",
+"Josh Cochran",
+"PRESS Architecture",
+"Sept. 28, 2026",
+"35212.2920",
+"RSF",
+"East Central",
+"District 2",
+"0.2",
+"Tract 31"
+],
+"desc": [
+"11 townhomes just south of Liberty Aquatics Center, but apparently more accessible via the South Perry District. Adjacent to a new apartment building."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stories",
+"Estimated cost",
+"Funding",
+"Developer",
+"Architect",
+"First filed",
+"Parcel",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Townhomes · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2615342BLDC",
+"B2615344BLDC",
+"B2615345BLDC"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area"
+],
+"sources": [
+"https://www.spokesman.com/stories/2026/oct/15/the-dirt-project-seeks-to-build-11-townhomes-near-/"
+],
+"standfirst": [
+"11 homes, in permit review since Sept. 28, 2026."
+],
+"timeline": [
+"First of 3 building permits filed",
+"Applied (current stage)"
+],
+"track": [
+"Applied since Sept. 28, 2026"
+],
+"tract": []
+},
+"city-b2615612bldr": {
+"dd": [
+"Duplex (middle housing)",
+"2",
+"Oct. 1, 2026",
+"25013.3010",
+"Audubon/Downriver",
+"District 3",
+"0.5",
+"Tract 11"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"First filed",
+"Parcel",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Duplex · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2615612BLDR"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 12 or 20 years Affordable Housing Emphasis Area",
+"In the wildland-urban interface"
+],
+"sources": [],
+"standfirst": [
+"2 homes, in permit review since Oct. 1, 2026."
+],
+"timeline": [
+"Building permit filed",
+"Applied (current stage)"
+],
+"track": [
+"Applied since Oct. 1, 2026"
+],
+"tract": []
+},
+"city-b2616976bldr": {
+"dd": [
+"Duplex (middle housing)",
+"2",
+"$1,196,488",
+"Oct. 22, 2026",
+"26266.1519",
+"1.5",
+"RMF-70 · Residential Multifamily",
+"Balboa/South Indian Trail",
+"District 3",
+"0.3",
+"Tract 106.04"
+],
+"desc": [
+"New 8 Bedroom Duplex with garage, finished basement, and air conditioning."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Estimated cost",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Duplex · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2616976BLDR"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 12 or 20 years Affordable Housing Emphasis Area"
+],
+"sources": [
+"https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-11-23.pdf"
+],
+"standfirst": [
+"2 homes, approved Nov. 17, 2026."
+],
+"timeline": [
+"Building permit filed",
+"Building permit issued",
+"Approved (current stage)"
+],
+"track": [
+"Approved since Nov. 17, 2026"
+],
+"tract": []
+},
+"city-b2617887bldr": {
+"dd": [
+"House + ADU",
+"2",
+"Nov. 5, 2026",
+"34062.2405",
+"0.90",
+"GC",
+"Latah/Hangman",
+"District 2",
+"1.2",
+"Tract 135.03"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"House + ADU"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2617887BLDR"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 12 or 20 years Affordable Housing Emphasis Area",
+"In the wildland-urban intermix"
+],
+"sources": [],
+"standfirst": [
+"2 homes, in permit review since Nov. 5, 2026."
+],
+"timeline": [
+"Building permit filed",
+"Applied (current stage)"
+],
+"track": [
+"Applied since Nov. 5, 2026"
+],
+"tract": []
+},
+"city-b26m0006pdev": {
+"dd": [
+"Townhomes (middle housing)",
+"Jan. 23, 2026",
+"35082.0936",
+"GC",
+"Logan",
+"District 1",
+"Under ",
+"Tract 14"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"First filed",
+"Parcel",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Townhomes · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B26M0006PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area"
+],
+"sources": [],
+"standfirst": [
+"Proposed Jan. 23, 2026."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since Jan. 23, 2026"
+],
+"tract": []
+},
+"city-b26m0015pdev": {
+"dd": [
+"Fiveplex or sixplex (middle housing)",
+"12",
+"3",
+"Matt Hutchins",
+"Matt Hutchins",
+"Feb. 11, 2026",
+"25244.4303",
+"0.90",
+"GC",
+"Cliff-Cannon",
+"District 2",
+"1.2",
+"Tract 40.02"
+],
+"desc": [
+"Two sixplexes developed by Matt Hutchins of CAST Architecture. Will be similar to the \"Spokane Six\" he completed in 2025 on Grand Boulevard."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stories",
+"Developer",
+"Architect",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Fiveplex or sixplex · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2618601BLDC",
+"Z26-583BLA",
+"B26M0015PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In a Qualified Census Tract HUD, 2026",
+"In the wildland-urban intermix"
+],
+"sources": [],
+"standfirst": [
+"12 homes, in permit review since Nov. 18, 2026."
+],
+"timeline": [
+"Pre-development conference filed",
+"Building permit filed",
+"Applied (current stage)"
+],
+"track": [
+"Applied since Nov. 18, 2026"
+],
+"tract": []
+},
+"city-b26m0022pdev": {
+"dd": [
+"Triplex or fourplex (middle housing)",
+"4",
+"Feb. 25, 2026",
+"35193.1712",
+"0.90",
+"Cliff-Cannon",
+"District 2",
+"0.4",
+"Tract 40.01"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"First filed",
+"Parcel",
+"Lot size",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Triplex or fourplex · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B26M0022PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"Historic district Cannon Streetcar Suburb",
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In the wildland-urban intermix"
+],
+"sources": [],
+"standfirst": [
+"4 homes, proposed Feb. 25, 2026."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since Feb. 25, 2026"
+],
+"tract": []
+},
+"city-b26m0029pdev": {
+"dd": [
+"Apartments",
+"24",
+"$3,034,000",
+"Four Amigos Investments",
+"ROMR Architects",
+"March 12, 2026",
+"35182.2301",
+"0.10",
+"CC2",
+"West Central",
+"District 3",
+"0.9",
+"Tract 20"
+],
+"desc": [
+"Demolish the existing multifamily building and construct a new multifamily structure to support 16-24 units, depending on zoning potential and financing."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Estimated cost",
+"Developer",
+"Architect",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B26M0029PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In an Opportunity Zone from Jan. 1, 2027",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [],
+"standfirst": [
+"24 homes, proposed March 12, 2026."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since March 12, 2026"
+],
+"tract": []
+},
+"city-b26m0032pdev": {
+"dd": [
+"March 18, 2026",
+"35162.1501",
+"DTC-70 · Downtown Core",
+"Chief Garry Park",
+"District 1",
+"0.6",
+"Tract 26"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"First filed",
+"Parcel",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Housing project"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B26M0032PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area"
+],
+"sources": [],
+"standfirst": [
+"Proposed March 18, 2026."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since March 18, 2026"
+],
+"tract": []
+},
+"city-b26m0039pdev": {
+"dd": [
+"Apartments",
+"18",
+"3",
+"7,072",
+"$1,600,000",
+"Steve Widmyer",
+"Fusion Architecture",
+"April 8, 2026",
+"25242.0306",
+"LI",
+"Browne's Addition",
+"District 3",
+"1.2",
+"Tract 36.02"
+],
+"desc": [
+"New 18-unit apartment building with carport parking."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stories",
+"Floor area",
+"Estimated cost",
+"Developer",
+"Architect",
+"First filed",
+"Parcel",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2618248BLDC",
+"B26M0039PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"Historic district Browne's Addition",
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [],
+"standfirst": [
+"18 homes, in permit review since Nov. 12, 2026."
+],
+"timeline": [
+"Pre-development conference filed",
+"Building permit filed",
+"Applied (current stage)"
+],
+"track": [
+"Applied since Nov. 12, 2026"
+],
+"tract": []
+},
+"city-b26m0044pdev": {
+"dd": [
+"Senior & group living",
+"9",
+"3",
+"7,184",
+"0",
+"Saunders Family Revocable Trust",
+"Bernardo Wills Architects",
+"April 17, 2026",
+"35171.1614",
+"RMF-70 · Residential Multifamily",
+"Logan",
+"District 1",
+"Under ",
+"Tract 25.02"
+],
+"desc": [
+"Replace existing single family residence with student oriented housing development, either 4 townhomes or a 3-story, 24 unit apartment building, more in line with the current zoning intensity. Construction not to begin until summer 2027"
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stories",
+"Floor area",
+"Parking stalls",
+"Developer",
+"Architect",
+"First filed",
+"Parcel",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Senior & group living"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B26M0044PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In an Opportunity Zone from Jan. 1, 2027",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [],
+"standfirst": [
+"9 homes, proposed April 17, 2026."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since April 17, 2026"
+],
+"tract": []
+},
+"city-b26m0050pdev": {
+"dd": [
+"Duplex (middle housing)",
+"2",
+"May 5, 2026",
+"25134.3009",
+"1.4",
+"DTC-70 · Downtown Core",
+"Peaceful Valley",
+"District 3",
+"Under ",
+"Tract 36.01"
+],
+"desc": [
+"Relocation of a pre-built mass timber single-family residence (Green Canopy NODE) onto 1805 W Main Ave and new construction of a single-family residence above an attached garage on 1807 Main Ave."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Duplex · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B26M0050PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area"
+],
+"sources": [],
+"standfirst": [
+"2 homes, proposed May 5, 2026."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since May 5, 2026"
+],
+"tract": []
+},
+"city-b26m0055pdev": {
+"dd": [
+"Fiveplex or sixplex (middle housing)",
+"6",
+"3",
+"6,300",
+"B&K Rental Properties",
+"Eighty8 Architecture",
+"May 20, 2026",
+"35204.0203",
+"0.50",
+"GC",
+"East Central",
+"District 2",
+"0.1",
+"Tract 31"
+],
+"desc": [
+"New six-unit apartment building with individual garages."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stories",
+"Floor area",
+"Developer",
+"Architect",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Fiveplex or sixplex · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B26M0055PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area"
+],
+"sources": [],
+"standfirst": [
+"6 homes, proposed May 20, 2026."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since May 20, 2026"
+],
+"tract": []
+},
+"city-b26m0061pdev": {
+"dd": [
+"Duplex (middle housing)",
+"2",
+"May 28, 2026",
+"26273.4001",
+"0.70",
+"DTC-70 · Downtown Core",
+"Northwest",
+"District 3",
+"0.6",
+"Tract 106.01"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Duplex · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B26M0061PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 12 or 20 years Affordable Housing Emphasis Area",
+"In the wildland-urban interface"
+],
+"sources": [],
+"standfirst": [
+"2 homes, proposed May 28, 2026."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since May 28, 2026"
+],
+"tract": []
+},
+"city-b26m0091pdev": {
+"dd": [
+"Sept. 3, 2026",
+"26261.0803",
+"RMF-70 · Residential Multifamily",
+"Five Mile Prairie",
+"District 3",
+"0.9",
+"Tract 107.02"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"First filed",
+"Parcel",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Housing project"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B26M0091PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 12 or 20 years Affordable Housing Emphasis Area",
+"In the wildland-urban intermix"
+],
+"sources": [],
+"standfirst": [
+"Proposed Sept. 3, 2026."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since Sept. 3, 2026"
+],
+"tract": []
+},
+"city-b26m0095pdev": {
+"dd": [
+"Sept. 16, 2026",
+"26276.0052",
+"CC2",
+"Balboa/South Indian Trail",
+"District 3",
+"0.7",
+"Tract 106.04"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"First filed",
+"Parcel",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Housing project"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B26M0095PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 12 or 20 years Affordable Housing Emphasis Area"
+],
+"sources": [],
+"standfirst": [
+"Proposed Sept. 16, 2026."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since Sept. 16, 2026"
+],
+"tract": []
+},
+"city-b26m0097pdev": {
+"dd": [
+"Apartments",
+"Sept. 16, 2026",
+"35094.0715",
+"GC",
+"Chief Garry Park",
+"District 1",
+"0.4",
+"Tract 26"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"First filed",
+"Parcel",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B26M0097PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In the wildland-urban interface"
+],
+"sources": [],
+"standfirst": [
+"Proposed Sept. 16, 2026."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since Sept. 16, 2026"
+],
+"tract": []
+},
+"city-b26m0099pdev": {
+"dd": [
+"Sept. 25, 2026",
+"35031.0310",
+"RMF-70 · Residential Multifamily",
+"Hillyard",
+"District 1",
+"0.5",
+"Tract 144"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"First filed",
+"Parcel",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Housing project"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B26M0099PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In the wildland-urban interface"
+],
+"sources": [],
+"standfirst": [
+"Proposed Sept. 25, 2026."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since Sept. 25, 2026"
+],
+"tract": []
+},
+"city-b26m0104pdev": {
+"dd": [
+"Townhomes (middle housing)",
+"12",
+"30,960",
+"12",
+"$1,200,000",
+"Scott Multi-Family Group",
+"Oct. 15, 2026",
+"35201.5323",
+"1.3",
+"LI",
+"East Central",
+"District 2",
+"1.0",
+"Tract 31"
+],
+"desc": [
+"Twelve (12) townhome units with a boundary line adjustment. Each unit would be three stories with a first-floor garage."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Floor area",
+"Parking stalls",
+"Estimated cost",
+"Developer",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Townhomes · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B26M0104PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area"
+],
+"sources": [],
+"standfirst": [
+"12 homes, proposed Oct. 15, 2026."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since Oct. 15, 2026"
+],
+"tract": []
+},
+"city-b26m0109pdev": {
+"dd": [
+"Fiveplex or sixplex (middle housing)",
+"6",
+"Oct. 26, 2026",
+"35091.0502",
+"1.2",
+"GC",
+"Bemiss",
+"District 1",
+"0.9",
+"Tract 16"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Fiveplex or sixplex · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B26M0109PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In a Qualified Census Tract HUD, 2026",
+"In the wildland-urban interface"
+],
+"sources": [],
+"standfirst": [
+"6 homes, proposed Oct. 26, 2026."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since Oct. 26, 2026"
+],
+"tract": []
+},
+"city-b26m0112pdev": {
+"dd": [
+"Triplex or fourplex (middle housing)",
+"4",
+"2",
+"Nov. 5, 2026",
+"35162.3502",
+"1.3",
+"Chief Garry Park",
+"District 1",
+"0.6",
+"Tract 26"
+],
+"desc": [
+"Fourplex."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Stories",
+"First filed",
+"Parcel",
+"Lot size",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Triplex or fourplex · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B26M0112PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area"
+],
+"sources": [],
+"standfirst": [
+"4 homes, proposed Nov. 5, 2026."
+],
+"timeline": [
+"Pre-development conference filed",
+"Pre-Application (current stage)"
+],
+"track": [
+"Pre-Application since Nov. 5, 2026"
+],
+"tract": []
+},
+"hand-legacy-co-khinda-apartments": {
+"dd": [
+"Conversion or addition",
+"3",
+"$0",
+"July 16, 2026",
+"35053.3614",
+"0.60",
+"CC2",
+"Nevada Heights",
+"District 1",
+"0.5",
+"Tract 14"
+],
+"desc": [
+"Legacy CO /Change of use from SFR to 4 Unit Apartment Building to include Life/fire safety and property maintenance corrections as redlined on plans."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Estimated cost",
+"First filed",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Conversion or addition"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [
+"B2610907BLDC"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area"
+],
+"sources": [
+"https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-08-02.pdf"
+],
+"standfirst": [
+"3 homes, approved July 27, 2026."
+],
+"timeline": [
+"Building permit filed",
+"Building permit issued",
+"Approved (current stage)"
+],
+"track": [
+"Approved since July 27, 2026"
+],
+"tract": []
+},
+"mfte-1728-e-hartson-ave": {
+"dd": [
+"Apartments",
+"8",
+"Conditional contract for 8 homes, 8-year exemption; approved Oct. 22, 2025",
+"Hartson Unit Lot Subdivision: 8-lot short plat; preliminary plat on file",
+"0.30",
+"CC2",
+"East Central",
+"District 2",
+"Under ",
+"Tract 31"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"MFTE contract",
+"Plat",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Oct. 22, 2025."
+],
+"permits": [],
+"places": [
+"Google Maps ↗",
+"Street View ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area"
+],
+"sources": [
+"https://static.spokanecity.org/documents/officialgazettes/2025/10/official-gazette-2025-10-22.pdf"
+],
+"standfirst": [
+"8 homes, proposed."
+],
+"timeline": [
+"Pre-Application est. (current stage)"
+],
+"track": [
+"Pre-Application since Oct. 22, 2025 est."
+],
+"tract": []
+},
+"mfte-2002-n-monroe-st": {
+"dd": [
+"Apartments",
+"43",
+"Property-tax break on the new homes for 8 years; no income limits. Council approved its contract for 43 homes on May 18, 2026. ",
+"Sales-tax deferral for homes built on a parking lot; half must stay affordable for 10 years. Council approved its contract for 43 homes on June 15, 2026. ",
+"GC",
+"Emerson/Garfield",
+"District 3",
+"0.3",
+"Tract 19"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"MFTE 8-year",
+"Parking 2 People",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [
+"MFTE 8-year",
+"Parking 2 People"
+],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked May 18, 2026."
+],
+"permits": [],
+"places": [
+"Google Maps ↗",
+"Street View ↗"
+],
+"ptags": [],
+"sources": [
+"https://static.spokanecity.org/documents/bcc/committees/urban-development/agendas/2026/05/urbdev-agenda-2026-05-18.pdf"
+],
+"standfirst": [
+"43 homes, proposed."
+],
+"timeline": [
+"Pre-Application est. (current stage)"
+],
+"track": [
+"Pre-Application since May 18, 2026 est."
+],
+"tract": []
+},
+"mfte-2517-e-upriver-dr": {
+"dd": [
+"Apartments",
+"12",
+"Property-tax break on the new homes for 8 years; no income limits. Council approved its contract for 12 homes on March 3, 2025. ",
+"0.70",
+"RMF-70 · Residential Multifamily",
+"Bemiss",
+"District 1",
+"0.2",
+"Tract 18"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"MFTE 8-year",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [
+"MFTE 8-year"
+],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked March 3, 2025."
+],
+"permits": [],
+"places": [
+"Google Maps ↗",
+"Street View ↗"
+],
+"ptags": [
+"In a Qualified Census Tract HUD, 2026",
+"In the wildland-urban interface"
+],
+"sources": [
+"https://static.spokanecity.org/documents/citycouncil/draft-agendas/2025/03/city-council-draft-agenda-2025-03-03.pdf"
+],
+"standfirst": [
+"12 homes, proposed."
+],
+"timeline": [
+"Pre-Application est. (current stage)"
+],
+"track": [
+"Pre-Application since March 3, 2025 est."
+],
+"tract": []
+},
+"monthly-b23m0147pdev": {
+"dd": [
+"Apartments",
+"36",
+"$11,500,000",
+"0.80",
+"LI",
+"Cliff-Cannon",
+"District 2",
+"Under ",
+"Tract 32"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Estimated cost",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked May 31, 2026."
+],
+"permits": [
+"B23M0147PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In an Opportunity Zone from Jan. 1, 2027"
+],
+"sources": [],
+"standfirst": [
+"36 homes, proposed."
+],
+"timeline": [
+"Pre-Application est. (current stage)"
+],
+"track": [
+"Pre-Application since May 31, 2026 est."
+],
+"tract": []
+},
+"monthly-b2503736": {
+"dd": [
+"Townhomes (middle housing)",
+"11",
+"$3,425,037",
+"Lacey Townhomes: 8-lot short plat; preliminary plat on file",
+"1.7",
+"DTC-70 · Downtown Core",
+"Hillyard",
+"District 1",
+"1.1",
+"Tract 2.01"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Estimated cost",
+"Plat",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Townhomes · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked May 31, 2026."
+],
+"permits": [
+"B2503736"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [],
+"standfirst": [
+"11 homes, approved."
+],
+"timeline": [
+"Approved est. (current stage)"
+],
+"track": [
+"Approved since May 31, 2026 est."
+],
+"tract": []
+},
+"monthly-b2600350": {
+"dd": [
+"Apartments",
+"31",
+"$10,455,258",
+"1.3",
+"DTC-70 · Downtown Core",
+"Logan",
+"District 1",
+"0.8",
+"Tract 18"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Estimated cost",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked May 31, 2026."
+],
+"permits": [
+"B2600350"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [],
+"standfirst": [
+"31 homes, in permit review."
+],
+"timeline": [
+"Applied est. (current stage)"
+],
+"track": [
+"Applied since May 31, 2026 est."
+],
+"tract": []
+},
+"monthly-b2601077": {
+"dd": [
+"Apartments",
+"40",
+"$5,000,000",
+"0.60",
+"CC2",
+"East Central",
+"District 2",
+"0.5",
+"Tract 31"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Estimated cost",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Apartments"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked May 31, 2026."
+],
+"permits": [
+"B2601077"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area"
+],
+"sources": [],
+"standfirst": [
+"40 homes, approved."
+],
+"timeline": [
+"Approved est. (current stage)"
+],
+"track": [
+"Approved since May 31, 2026 est."
+],
+"tract": []
+},
+"monthly-b26m0031pdev": {
+"dd": [
+"Townhomes (middle housing)",
+"111",
+"$49,000,000",
+"1.1",
+"CC2",
+"Grandview/Thorpe",
+"District 2",
+"0.1",
+"Tract 136"
+],
+"desc": [],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Estimated cost",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Townhomes · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked May 31, 2026."
+],
+"permits": [
+"B26M0031PDEV"
+],
+"places": [
+"Google Maps ↗",
+"Street View ↗"
+],
+"ptags": [
+"MFTE-eligible: 12 or 20 years Affordable Housing Emphasis Area",
+"In the wildland-urban intermix"
+],
+"sources": [],
+"standfirst": [
+"111 homes, proposed."
+],
+"timeline": [
+"Pre-Application est. (current stage)"
+],
+"track": [
+"Pre-Application since May 31, 2026 est."
+],
+"tract": []
+},
+"plat-adams-townhomes": {
+"dd": [
+"Townhomes (middle housing)",
+"3",
+"Adams Townhomes: 2-lot short plat; preliminary plat on file",
+"36312.2024",
+"0.50",
+"CC2",
+"North Hill",
+"District 3",
+"1.3",
+"Tract 6"
+],
+"desc": [
+"A 2-lot short plat for 3 homes."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Plat",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Townhomes · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In the wildland-urban interface"
+],
+"sources": [],
+"standfirst": [
+"3 homes, proposed."
+],
+"timeline": [
+"Pre-Application est. (current stage)"
+],
+"track": [
+"Pre-Application since April 8, 2024 est."
+],
+"tract": []
+},
+"plat-crown-ave-townhomes": {
+"dd": [
+"Townhomes (middle housing)",
+"2",
+"Crown Ave Townhomes: 2-lot short plat; preliminary plat on file",
+"36324.2736",
+"1.3",
+"GC",
+"Nevada Heights",
+"District 1",
+"0.2",
+"Tract 4"
+],
+"desc": [
+"A 2-lot short plat for 2 homes."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Plat",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Townhomes · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area"
+],
+"sources": [],
+"standfirst": [
+"2 homes, proposed."
+],
+"timeline": [
+"Pre-Application est. (current stage)"
+],
+"track": [
+"Pre-Application since April 22, 2024 est."
+],
+"tract": []
+},
+"plat-east-5th-ave-townhomes": {
+"dd": [
+"Townhomes (middle housing)",
+"4",
+"East 5th Ave Townhomes: 4-lot short plat; preliminary plat on file",
+"35211.5805",
+"1.5",
+"RSF",
+"East Central",
+"District 2",
+"1.0",
+"Tract 30"
+],
+"desc": [
+"A 4-lot short plat for 4 homes."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Plat",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Townhomes · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In an Opportunity Zone from Jan. 1, 2027",
+"In a Qualified Census Tract HUD, 2026"
+],
+"sources": [],
+"standfirst": [
+"4 homes, proposed."
+],
+"timeline": [
+"Pre-Application est. (current stage)"
+],
+"track": [
+"Pre-Application since Feb. 22, 2024 est."
+],
+"tract": []
+},
+"plat-sun-on-summit-townhomes": {
+"dd": [
+"Townhomes (middle housing)",
+"2",
+"Sun on Summit Townhomes: 2-lot short plat; final plat recorded Feb. 7, 2025",
+"25141.1801",
+"1.4",
+"DTC-70 · Downtown Core",
+"West Central",
+"District 3",
+"Under ",
+"Tract 23"
+],
+"desc": [
+"A 2-lot short plat for 2 homes."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Plat",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Townhomes · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 8, 12 or 20 years Targeted Investment Area",
+"In the wildland-urban intermix"
+],
+"sources": [],
+"standfirst": [
+"2 homes, proposed."
+],
+"timeline": [
+"Final plat recorded",
+"Final plat recorded",
+"Pre-Application est. (current stage)"
+],
+"track": [
+"Pre-Application since Feb. 7, 2025 est."
+],
+"tract": []
+},
+"plat-thor-townhomes": {
+"dd": [
+"Townhomes (middle housing)",
+"6",
+"Thor Townhomes: 6-lot short plat; preliminary plat on file",
+"35223.0227",
+"1.0",
+"RSF",
+"East Central",
+"District 2",
+"0.1",
+"Tract 29"
+],
+"desc": [
+"A 6-lot short plat for 6 homes."
+],
+"doc": [],
+"dt": [
+"Building type",
+"Housing units",
+"Plat",
+"Parcel",
+"Lot size",
+"Zoning",
+"Neighborhood council",
+"Council district",
+"Frequent transit",
+"Census tract"
+],
+"fix": [
+"Send a correction"
+],
+"itags": [],
+"kicker": [
+"Townhomes · Middle housing"
+],
+"news": [],
+"note": [
+"This page displays available information at the time of project entry. Last checked Nov. 28, 2026."
+],
+"permits": [],
+"places": [
+"Google Maps ↗",
+"Street View ↗",
+"County parcel record ↗"
+],
+"ptags": [
+"MFTE-eligible: 12 or 20 years Affordable Housing Emphasis Area"
+],
+"sources": [],
+"standfirst": [
+"6 homes, proposed."
+],
+"timeline": [
+"Pre-Application est. (current stage)"
+],
+"track": [
+"Pre-Application since March 7, 2024 est."
+],
+"tract": []
+}
+}

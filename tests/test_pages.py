@@ -255,6 +255,7 @@ with sync_playwright() as pw:
     # The page and the panel say the same things (one renderer's twin, issue #89).
     for p in sorted(P, key=lambda p: -len(p.get("fields") or []))[:5]:
         pg.goto(f"{SITE}/?p={p['id']}"); pg.wait_for_selector("#detail:not([hidden]) h2")
+        pg.mouse.move(2, 2); pg.locator("#pfull-open").click(); pg.wait_for_selector("#pfull .pfull__body")   # Full details (issue 164)
         panel = pg.evaluate("[...document.querySelectorAll('#detail .specs dt')].map(d => d.textContent.trim())")
         panel_dd = pg.evaluate("[...document.querySelectorAll('#detail .specs dd')].map(d => (d.childNodes[0] || {}).textContent || '')")
         stand = pg.locator("#detail .standfirst").inner_text() if pg.locator("#detail .standfirst").count() else ""

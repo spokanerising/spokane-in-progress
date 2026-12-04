@@ -372,6 +372,7 @@ const PICKERS = [
 ];
 
 const state = {
+  full: false,          // Full details open in the panel (issue 164)
   projects: [],
   sel: {},          // filter key -> Set of option keys that are ticked
   query: "",
@@ -1553,203 +1554,6 @@ function unitsNote(p) {
   return null;
 }
 
-function renderField(field, project) {
-  const body =
-    field.kind === "link"
-      ? `<a href="${escapeHtml(field.value)}" target="_blank" rel="noopener">View application</a>`
-      : escapeHtml(field.value);
-  let note = "";
-  if (project && field.label === "Housing units") {
-    const n = unitsNote(project);
-    if (n) note = `<small class="prov">${n.estimated ? est(n.text) + " " : ""}${escapeHtml(n.text)}</small>`;
-  }
-  if (project && field.label === "Building type" && project.buildingTypeInferred) {
-    note = `<small class="prov">Worked out from permit descriptions and unit counts</small>`;
-  }
-  if (project && field.label === "Stage" && stageInferred(project)) {
-    note = `<small class="prov">${est()} From trade permits; the city’s public records don’t include inspections</small>`;
-  }
-  return `<dt>${escapeHtml(field.label)}</dt><dd>${body}${note}</dd>`;
-}
-
-// The project's dated events, oldest first, ending with where it stands now.
-function timeline(p) {
-  const items = (p.milestones || []).map(
-    (m) => `<li${m.estimated ? ' class="is-est"' : ""}>
-        <time datetime="${escapeHtml(m.date)}">${escapeHtml(apDate(m.date))}</time>
-        <span>${escapeHtml(m.label)}${m.estimated ? ` ${est()}` : ""}</span>
-      </li>`
-  );
-  if (p.statusUpdated) {
-    items.push(`<li class="is-now" style="--stage:${stageCss(p.status)}">
-        <time datetime="${escapeHtml(p.statusUpdated)}">${escapeHtml(apDate(p.statusUpdated))}</time>
-        <span>${escapeHtml(p.status)}${stageInferred(p) || !p.stageSinceExact ? ` ${est(stageInferred(p) ? EST_TITLE : "This date comes from permit records, not from a build that saw the change happen.")}` : ""} <em>(current stage)</em></span>
-      </li>`);
-  }
-  if (!items.length) return "";
-  return `<section class="timeline" aria-label="Timeline">
-      <h3 class="timeline__hed">Timeline</h3>
-      <ol>${items.join("")}</ol>
-      <p class="timeline__note">Dates come from the city’s permit records. <span class="est">est.</span> marks an estimate. <a href="/about#h-limits">What the records can’t tell us</a></p>
-    </section>`;
-}
-
-// "53063002502" -> "Tract 25.02"; "53063003500" -> "Tract 35".
-function tractName(geoid) {
-  const code = geoid.slice(-6);
-  const whole = String(parseInt(code.slice(0, 4), 10));
-  return `Tract ${code.endsWith("00") ? whole : `${whole}.${code.slice(4)}`}`;
-}
-
-// The site and the neighborhood (site_facts.py, designations.py), as
-// [label, html] rows; html is already escaped. Only what the build found.
-const countyParcelUrl = (id) =>
-  `https://cp.spokanecounty.org/scout/propertyinformation/Summary.aspx?PID=${encodeURIComponent(id)}`;
-
-function siteRows(p) {
-  const rows = [];
-  if (p.parcelId) {
-    rows.push(["Parcel", /^\d{5}\.\d{4}$/.test(p.parcelId)
-      ? `<a href="${escapeHtml(countyParcelUrl(p.parcelId))}" target="_blank" rel="noopener">${escapeHtml(p.parcelId)}</a>`
-      : escapeHtml(p.parcelId)]);
-  }
-  if (p.acres > 0) {
-    const acres = p.acres < 1 ? p.acres.toFixed(2) : p.acres < 10 ? p.acres.toFixed(1) : Math.round(p.acres);
-    const lots = (p.parcels || []).length > 1 ? ` across ${p.parcels.length} parcels` : "";
-    const hpa = p.homesPerAcre
-      ? ` · ${p.homesPerAcre >= 10 ? numberWithCommas(Math.round(p.homesPerAcre)) : p.homesPerAcre.toFixed(1)} ${glossId("homes-per-acre", "homes per acre")}` : "";
-    rows.push(["Lot size", `${escapeHtml(acres)} ${+acres === 1 ? "acre" : "acres"}${escapeHtml(lots)}${hpa}`]);
-  }
-  // From the County Assessor (parcel_facts.py, #88).
-  if (p.siteUse) rows.push([p.siteUseWhen === "before" ? "Before construction" : "On the site now", escapeHtml(p.siteUse)]);
-  if (p.landValue > 0) {
-    const perAcre = p.acres > 0 ? ` · ${money(p.landValue / p.acres, true)} an acre` : "";
-    rows.push(["Land value", `${money(p.landValue)}${perAcre}<small class="prov">The county’s ${p.landValueYear ? `${p.landValueYear} ` : ""}assessment of the land alone, not the buildings</small>`]);
-  }
-  if (p.lastSale && p.lastSale.price > 0) {
-    const s = p.lastSale;
-    const scope = s.of > 1
-      ? (s.parcels === s.of ? ` (all ${s.of} parcels, in one sale)` : ` (${s.parcels === 1 ? "one" : s.parcels} of ${s.of} parcels)`)
-      : "";
-    rows.push(["Last sale", escapeHtml(`${money(s.price)} on ${apDate(s.date)}${scope}`)]);
-  }
-  if (p.zone) rows.push(["Zoning", escapeHtml(`${p.zone}${p.zoneName ? ` · ${p.zoneName}` : ""}`)]);
-  return rows;
-}
-
-// "$255,000" or "$1.2 million"; round: to the nearest thousand below a million.
-function money(n, round = false) {
-  if (n >= 1e6) {
-    const m = n / 1e6;
-    return `$${m >= 10 ? Math.round(m) : m.toFixed(1).replace(/\.0$/, "")} million`;
-  }
-  return `$${numberWithCommas(round ? Math.round(n / 1000) * 1000 : Math.round(n))}`;
-}
-
-function neighborhoodRows(p) {
-  const rows = [];
-  if (councilOf(p)) rows.push(["Neighborhood council", escapeHtml(councilOf(p))]);
-  if (p.councilDistrict) rows.push(["Council district", `District ${escapeHtml(p.councilDistrict)}`]);
-  if (Number.isFinite(p.transitMiles)) {
-    const m = p.transitMiles;
-    const dist = m < 0.1 ? "Under 0.1 mile" : `${m.toFixed(1)} ${m.toFixed(1) === "1.0" ? "mile" : "miles"}`;
-    const routes = (p.transitRoutes || []).length
-      ? ` (${p.transitRoutes.length === 1 ? "route" : "routes"} ${p.transitRoutes.join(", ")})` : "";
-    rows.push(["Frequent transit", escapeHtml(`${dist} to ${p.transitStop || "the nearest frequent stop"}${routes}`)]);
-  }
-  if (p.walk) rows.push(["10-minute walk", `${escapeHtml(walkLine(p.walk))}<small class="prov">Within ½ mile in a straight line; walking routes are longer. From OpenStreetMap, which can miss places.</small>`]);
-  // The tract table below names the tract; without it, a plain row does.
-  if (/^\d{11}$/.test(p.tract || "") && !tractTable(p)) rows.push(["Census tract", glossId("census-tract", tractName(p.tract))]);
-  return rows;
-}
-
-// "2 grocery stores (nearest: Rosauers, 0.3 mile), a school, 3 parks and
-// 14 cafés and restaurants" (walk.py, #88). No grocery store is said out
-// loud; other places just don't appear when there are none.
-const WALK_WORDS = {
-  grocery: ["grocery store", "grocery stores"], school: ["school", "schools"],
-  park: ["park", "parks"], library: ["library", "libraries"], food: ["café or restaurant", "cafés and restaurants"],
-};
-function walkLine(w) {
-  const say = (k) => (w[k] === 1 ? `a ${WALK_WORDS[k][0]}` : `${w[k]} ${WALK_WORDS[k][1]}`);
-  const parts = [];
-  if (w.grocery > 0) {
-    const g = w.nearestGrocery;
-    const mi = g ? (g.miles < 0.1 ? "under 0.1 mile" : `${g.miles.toFixed(1)} mile`) : "";
-    parts.push(say("grocery") + (g ? ` (nearest: ${g.name}, ${mi})` : ""));
-  } else {
-    const g = w.nearestGrocery;
-    parts.push(`no grocery store within ½ mile${g ? ` (nearest: ${g.name}, ${g.miles.toFixed(1)} miles)` : ""}`);
-  }
-  ["school", "park", "library", "food"].forEach((k) => { if (w[k] > 0) parts.push(say(k)); });
-  const text = parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}` : parts[0];
-  return text[0].toUpperCase() + text.slice(1);
-}
-
-// This tract vs. the city (designations.py, #88). Only figures the build
-// judged reliable. Labels are plain text: no map-layer links on project pages (issue 106).
-const TRACT_ROWS = [
-  ["renterShare", "Homes rented, not owned"],
-  ["medianRent", "Median gross rent"],
-  ["rentBurden", "Renters paying 30%+ of income on rent"],
-  ["popChange", "Population change, 2010–2020"],
-];
-function tractFigure(key, v) {
-  if (key === "medianRent") return `$${numberWithCommas(Math.round(v))}`;
-  const pct = Math.round(v * 100);
-  if (key === "popChange") return `${pct > 0 ? "+" : pct < 0 ? "−" : ""}${Math.abs(pct)}%`;
-  return `${pct}%`;
-}
-function tractTable(p) {
-  const t = p.tractFacts;
-  if (!t || !t.rows || !/^\d{11}$/.test(p.tract || "")) return "";
-  const rows = TRACT_ROWS.filter(([k]) => t.rows[k] && Number.isFinite(t.rows[k].tract));
-  if (!rows.length) return "";
-  const hasCity = rows.some(([k]) => Number.isFinite(t.rows[k].city));
-  const body = rows.map(([k, label]) => {
-    const r = t.rows[k];
-    return `<tr>
-        <th scope="row">${escapeHtml(label)}</th>
-        <td><b class="num">${tractFigure(k, r.tract)}</b></td>${hasCity ? `<td>${Number.isFinite(r.city) ? tractFigure(k, r.city) : "—"}</td>` : ""}
-      </tr>`;
-  }).join("");
-  return `<div class="tractbox">
-      <h4 class="psec__sub">${glossId("census-tract", tractName(p.tract))}${hasCity ? " and Spokane" : ""}</h4>
-      <table class="ttable">
-        <thead><tr><th scope="col"><span class="visually-hidden">Measure</span></th><th scope="col">This tract</th>${hasCity ? `<th scope="col">Spokane</th>` : ""}</tr></thead>
-        <tbody>${body}</tbody>
-      </table>
-    </div>`;
-}
-
-// Designated areas as small tags, each opening its glossary entry, with a
-// bar in its map layer's color so the tags read as a key to the map. These
-// say where the site is, not what the project has received: an MFTE area
-// makes a project eligible to apply; a contract shows in The building.
-// Like every field, a tag shows only when it applies.
-function designationTags(p) {
-  const tags = [];
-  const tag = (id, term, rest, color) => tags.push(`<li style="--tag:var(${color})">${glossId(id, term)}${rest ? ` <span>${escapeHtml(rest)}</span>` : ""}</li>`);
-  if (p.historicDistrict) tag("local-historic-district", "Historic district", p.historicDistrict, "--line-historic");
-  // Which MFTE area, by the terms it allows (the 8-year term only in the
-  // Targeted Investment Area).
-  const hasMfte = incentivesOf(p).some((e) => e.program === "mfte");
-  if (p.mfteArea === "STIA" && !hasMfte) tag("mfte", "MFTE-eligible: 8, 12 or 20 years", "Targeted Investment Area", "--line-mfte");
-  if (p.mfteArea === "AHEA" && !hasMfte) tag("mfte", "MFTE-eligible: 12 or 20 years", "Affordable Housing Emphasis Area", "--line-mfte");
-  if (p.oz2 === true) {
-    tag("opportunity-zone", "In an Opportunity Zone", new Date() < new Date("2027-01-01T00:00:00-08:00") ? "from Jan. 1, 2027" : "", "--line-oz");
-  }
-  if (p.qct === true) {
-    const year = layerMeta && layerMeta.qct && layerMeta.qct.year;
-    tag("qualified-census-tract", "In a Qualified Census Tract", year ? `HUD, ${year}` : "HUD", "--line-qct");
-  }
-  if (p.wui) tag("wui", `In the ${WUI_WORDS[p.wui] || WUI_WORDS.wui}`, "", "--line-wui");
-  if (p.fireHazard >= 2) {
-    tag("wildfire-hazard", "Wildfire hazard", `${FIRE_LEVELS[p.fireHazard]}${fireDraft() ? " (draft map)" : ""}`, `--fire-${p.fireHazard + 1}`);
-  }
-  return tags.length ? `<ul class="ptags" aria-label="Designated areas">${tags.join("")}</ul>` : "";
-}
-
 // Incentives received (issue 139), as solid tags in the program's color at
 // the top of the page, and as a section of plain-English lines. The outlined
 // designation tags below say where a project could apply; these say it has.
@@ -1758,66 +1562,6 @@ function incentiveTags(p) {
   if (!list.length) return "";
   return `<ul class="itags" aria-label="Incentives">${list.map((e) =>
     `<li class="no-num" style="--inc:var(${INCENTIVES[e.program].color})">${glossId(INCENTIVES[e.program].gloss, incentiveName(e))}</li>`).join("")}</ul>`;
-}
-function incentiveRows(p) {
-  return incentivesOf(p).map((e) => {
-    const what = e.program === "mfte"
-      ? `${INCENTIVES.mfte.gives}${e.term && MFTE_TERMS[e.term] ? ` ${MFTE_TERMS[e.term]}` : ""}.`
-      : `${INCENTIVES[e.program].gives}.`;
-    const homes = e.units ? ` for ${plural(e.units, "home", "homes")}` : "";
-    const when = e.status === "final"
-      ? `${e.program === "mfte" ? "Final certificate issued" : "Completed under the program"}${e.finalDate ? ` ${escapeHtml(apDate(e.finalDate))}` : ""}.`
-      : `Council approved its contract${homes}${e.date ? ` on ${escapeHtml(apDate(e.date))}` : ""}.`;
-    const link = /^https?:\/\//i.test(e.url || "") ? ` <a href="${escapeHtml(e.url)}" target="_blank" rel="noopener">Source</a>` : "";
-    return [incentiveName(e), `${escapeHtml(what)} ${when}${link}`, e];
-  });
-}
-const INCENTIVE_FIELDS = ["MFTE contract", "Parking 2 People contract", "Commercial Conversion contract"];
-
-// In the news (#88): up to three links Anthony adds in the editor, newest
-// first. Spokane Rising columns carry a small label.
-function newsSection(p) {
-  const items = (p.news || []).filter((n) => n && /^https?:\/\//i.test(n.url || ""));
-  if (!items.length) return "";
-  const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
-  const li = (n) => {
-    const meta = [n.outlet, n.date ? apDate(n.date) : ""].filter(Boolean).map(escapeHtml).join(" · ");
-    return `<li>
-        ${n.column ? `<span class="pnews__col">Spokane Rising</span>` : ""}
-        <a href="${escapeHtml(n.url)}" target="_blank" rel="noopener">${escapeHtml(n.headline || n.outlet || host(n.url))}</a>
-        ${meta ? `<small>${meta}</small>` : ""}
-      </li>`;
-  };
-  return `<section class="psec" id="news" aria-labelledby="h-news">
-      <h3 class="psec__hed" id="h-news">In the news</h3>
-      <ul class="pnews">${items.map(li).join("")}</ul>
-    </section>`;
-}
-
-// One short source line under a section, naming only what it showed.
-const sectionSources = (names) => (names.length ? `<p class="source psec__src">Sources: ${names.join("; ")}.</p>` : "");
-
-// Google Maps, Street View and the county's parcel record. Maps searches the
-// first street address when there is one (a pin with a place card), and falls
-// back to the map point. Street View always opens at the map point.
-function placeLinks(p) {
-  const hasPoint = Number.isFinite(p.lat) && Number.isFinite(p.lng);
-  const firstAddress = (p.address || "").split(/\s*&\s*|\s+and\s+/)[0].trim();
-  const links = [];
-  if (firstAddress || hasPoint) {
-    const query = firstAddress ? `${firstAddress}, Spokane, WA` : `${p.lat},${p.lng}`;
-    links.push(["Google Maps", `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`]);
-  }
-  if (hasPoint) {
-    links.push(["Street View", `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${p.lat},${p.lng}`]);
-  }
-  if (/^\d{5}\.\d{4}$/.test(p.parcelId || "")) {
-    links.push(["County parcel record", countyParcelUrl(p.parcelId)]);
-  }
-  if (!links.length) return "";
-  return `<p class="placelinks">${links
-    .map(([label, url]) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(label)}<span aria-hidden="true"> ↗</span></a>`)
-    .join("")}</p>`;
 }
 
 // Share, copy link and report a correction: icon buttons in the project's top bar.
@@ -1856,80 +1600,11 @@ function drawDetailTools(p) {
   });
 }
 
-// ---- the project page (polish round, phase E) -------------------------------
+// ---- the project panel (issue 164) -------------------------------------------
 //
-// Kicker, name, a one-sentence standfirst, the stage track, a picture (the
-// project's image, or a satellite view of the site), then the specs in four
-// sections: The building, The site, Who's behind it, Progress (timeline and
-// permits table). Empty fields and empty sections don't appear. The foot says
-// where the data came from and how to send a correction.
-
-// The standfirst: "96 homes, likely under construction." Only what the data
-// holds; the same wording as the share pages (pages.py project_description).
-function standfirst(p) {
-  let stage = STAGE_PHRASE[p.status] || (p.status || "").toLowerCase();
-  if (stageInferred(p)) stage = "likely under construction";
-  else if (p.statusUpdated && p.stageSinceExact) {
-    const event = ["Pre-Application", "Approved", "Complete"].includes(p.status);
-    stage += `${event ? " " : " since "}${apDate(p.statusUpdated)}`;
-  }
-  const first = [p.units > 0 ? plural(p.units, "home", "homes") : "", stage].filter(Boolean).join(", ");
-  return first ? first[0].toUpperCase() + first.slice(1) + "." : "";
-}
-
-// Plain names for the city's permit types; anything else keeps the city's
-// own name in sentence case.
-const PERMIT_KIND = {
-  "Commercial Building New": "New building (commercial)",
-  "Residential Building Permit": "Building (residential)",
-  "Commercial Change of Use": "Change of use (commercial)",
-  "Pre-Development Conference": "Pre-development conference",
-  "SEPA Review": "Environmental review (SEPA)",
-  "Boundary Line Adjustment": "Lot line adjustment",
-  "Grading Permit": "Grading",
-  "Design Review Board": "Design review",
-  "Final Short Plat": "Short plat (final)",
-};
-const sentenceCase = (t) => (t ? t[0].toUpperCase() + t.slice(1).toLowerCase() : "");
-const permitKind = (type) => PERMIT_KIND[type] || sentenceCase(type || "");
-
-const PERMITS_SHOWN = 6;
-
-function permitsTable(p) {
-  const rows = [...(p.permits || [])].sort((a, b) => (b.opened || "").localeCompare(a.opened || ""));
-  if (!rows.length) return "";
-  const tr = (x, i) => {
-    const num = x.url ? `<a href="${escapeHtml(x.url)}" target="_blank" rel="noopener">${escapeHtml(x.id)}</a>` : escapeHtml(x.id);
-    const kind = x.type ? glossed("permitKind", x.type, permitKind(x.type)) : "—";
-    return `<tr${i >= PERMITS_SHOWN ? " hidden" : ""}>
-        <th scope="row">${num}<small class="ptable__kind">${kind}</small></th>
-        <td class="ptable__date">${x.opened ? `<time datetime="${escapeHtml(x.opened)}">${escapeHtml(apDate(x.opened))}</time>` : "—"}</td>
-        <td>${x.status ? glossed("permitStatus", x.status) : "—"}</td>
-      </tr>`;
-  };
-  const more = rows.length > PERMITS_SHOWN
-    ? `<button type="button" class="sharebtn ptable__more" data-show-permits aria-expanded="false">Show all ${rows.length} permits</button>` : "";
-  return `<div class="permitsbox" id="permits">
-      <h4 class="psec__sub">Permits</h4>
-      <table class="ptable">
-        <thead><tr><th scope="col">Permit and kind</th><th scope="col">Filed</th><th scope="col">Status</th></tr></thead>
-        <tbody>${rows.map(tr).join("")}</tbody>
-      </table>
-      ${more}
-      <p class="source">Source: City of Spokane permit records. Status is the city’s own word; finaled permits carry no date in the public records.</p>
-    </div>`;
-}
-
-// One section of specs. rows: [[label, html]] (html already escaped);
-// a section with no rows and no extra doesn't appear.
-function specSection(id, title, rows, extra = "") {
-  const body = rows.filter(Boolean).map(([dt, dd]) => `<dt>${escapeHtml(dt)}</dt><dd>${dd}</dd>`).join("");
-  if (!body && !extra) return "";
-  return `<section class="psec" id="${id}" aria-labelledby="h-${id}">
-      <h3 class="psec__hed" id="h-${id}">${escapeHtml(title)}</h3>
-      ${body ? `<dl class="specs">${body}</dl>` : ""}${extra}
-    </section>`;
-}
+// A lean look: kicker, name, stage, picture, key numbers, incentive tags and
+// who's behind it, then Full details, which loads the project page's facts
+// (pages.py writes /p/<id>/full.html) into the panel.
 
 // "Developer: Matt Hutchins" links to everything by Matt Hutchins (#54).
 function personRow(project, [label, html]) {
@@ -1941,8 +1616,8 @@ function personRow(project, [label, html]) {
     : escapeHtml(x.name)).join(" / ")];
 }
 
-// Key numbers under the standfirst, Economist-style: homes, stories, homes
-// per acre, floor area. Shows only with at least two.
+// Key numbers in the lean panel (issue 164): homes, stories, and distance to
+// frequent transit. Shows with at least one.
 function statStrip(p) {
   const fieldNum = (label) => {
     const f = (p.fields || []).find((x) => x.label === label);
@@ -1956,12 +1631,10 @@ function statStrip(p) {
   }
   const stories = p.stories > 0 ? p.stories : fieldNum("Stories");
   if (stories) stats.push([numberWithCommas(stories), stories === 1 ? "story" : "stories"]);
-  if (p.homesPerAcre > 0) {
-    stats.push([p.homesPerAcre >= 10 ? numberWithCommas(Math.round(p.homesPerAcre)) : p.homesPerAcre.toFixed(1), "homes per acre"]);
+  if (Number.isFinite(p.transitMiles)) {
+    stats.push([p.transitMiles < 0.1 ? "<0.1 mi" : `${p.transitMiles.toFixed(1)} mi`, "to frequent transit"]);
   }
-  const sqft = fieldNum("Floor area");
-  if (sqft) stats.push([numberWithCommas(Math.round(sqft)), "sq ft"]);
-  if (stats.length < 2) return "";
+  if (!stats.length) return "";
   return `<dl class="pstats">${stats.map(([n, label, estTitle]) =>
     `<div class="pstat"><dt>${escapeHtml(label)}</dt><dd><b class="num">${escapeHtml(n)}</b>${estTitle ? ` ${est(estTitle)}` : ""}</dd></div>`).join("")}</dl>`;
 }
@@ -2073,83 +1746,21 @@ function wirePictureBox(p) {
 }
 
 function projectPage(project, stage, color) {
-  const field = (label) => project.fields.find((f) => f.label === label);
-  const used = new Set();
-  const row = (label) => {
-    const f = field(label);
-    if (!f) return null;
-    used.add(label);
-    const html = renderField(f, project);           // "<dt>…</dt><dd>…</dd>"
-    return [label, html.replace(/^<dt>.*?<\/dt><dd>/, "").replace(/<\/dd>$/, "")];
-  };
-  const plainRow = (label, text) => (text ? [label, escapeHtml(text)] : null);
-
-  const BUILDING = ["Building type", "Housing units", "Stories", "Floor area", "Parking stalls", "Estimated cost"];
-  const building = BUILDING.map(row);
-  const people = ["Developer", "Architect"].map(row).map((r) => (r ? personRow(project, r) : r));
-
-  // The site: parcel, lot, zoning, then the designated areas as tags.
-  const site = siteRows(project);
-  const tags = designationTags(project);
-  const siteSources = [
-    project.parcelId || project.acres > 0 || project.siteUse || project.landValue || project.lastSale ? "Spokane County Assessor" : "",
-    project.zone ? "City of Spokane zoning" : "",
-    tags ? `designated areas from the sources listed in <a href="/about#h-sources">About</a>` : "",
-  ].filter(Boolean);
-
-  // The neighborhood: council, district, transit, Census tract.
-  const hood = neighborhoodRows(project);
-  const hoodSources = [
-    councilOf(project) || project.councilDistrict ? "City of Spokane boundaries" : "",
-    Number.isFinite(project.transitMiles) ? "Spokane Transit Authority schedules" : "",
-    project.walk ? "© OpenStreetMap contributors" : "",
-    /^\d{11}$/.test(project.tract || "") ? (project.tractFacts && project.tractFacts.vintage
-      ? `U.S. Census Bureau (${escapeHtml(project.tractFacts.vintage)} 5-year estimates; population change from the 2010 and 2020 Census; figures with wide margins of error left out)`
-      : "U.S. Census Bureau") : "",
-  ].filter(Boolean);
-
-  const hasPermits = project.permits && project.permits.length;
-  // Incentive contract lines are drawn from project.incentives instead.
-  const incentives = incentiveRows(project);
-  if (incentives.length) INCENTIVE_FIELDS.forEach((l) => used.add(l));
-  used.add("Source");                                  // goes in the foot
-  if (hasPermits) used.add("Permit application");     // the table links each permit
-  // The stage is already in the line above the picture; repeat it only to
-  // carry its "from trade permits" note.
-  const progress = [
-    stageInferred(project) ? row("Stage") : (used.add("Stage"), null),
-    plainRow("First filed", firstFiled(project) ? apDate(firstFiled(project)) : ""),
-    plainRow("Design review", project.drbFile),
-    hasPermits ? null : row("Permit application"),
-    !hasPermits && project.permitNumbers.length ? plainRow("Permit numbers", project.permitNumbers.join(", ")) : null,
-  ];
-  // Anything new in the sheet that no section names yet still shows.
-  const others = project.fields.filter((f) => !used.has(f.label) && ![...BUILDING, "Developer", "Architect", "Stage"].includes(f.label))
-    .map((f) => row(f.label));
-
+  // The lean panel (issue 164): a one-screen look. Everything else is in
+  // Full details, loaded from the project's own page (pages.py writes
+  // /p/<id>/full.html), so the panel and the page never say different things.
   const kicker = [project.buildingType && project.buildingType !== UNKNOWN_TYPE ? glossed("type", project.buildingType) : "Housing project",
     project.middleHousing ? glossed("type", "Middle housing") : ""].filter(Boolean).join(" · ");
-
-  const doc = project.docUrl
-    ? `<a class="doc${project.docThumb ? " doc--thumb" : ""}" href="${escapeHtml(project.docUrl)}" target="_blank" rel="noopener">
-         ${project.docThumb
-           ? `<img class="doc__thumb" src="${escapeHtml(project.docThumb)}" alt="" loading="lazy">`
-           : `<span class="doc__icon" aria-hidden="true">PDF</span>`}
-         <span class="doc__text"><span>${escapeHtml(project.docLabel)}</span>${project.docPages ? `<small>${plural(project.docPages, "page", "pages")} · PDF</small>` : ""}</span>
-       </a>`
-    : "";
-
-  const origin = project.autoAdded
-    ? "From the City of Spokane’s permit records, checked every morning."
-    : "From Spokane in Progress’s hand-kept list, with permit details from the City of Spokane’s records.";
-
+  const people = ["Developer", "Architect"].map((label) => {
+    const f = project.fields.find((x) => x.label === label);
+    return f ? personRow(project, [label, escapeHtml(f.value)])[1] : "";
+  });
+  const by = [people[0] ? `By ${people[0]}` : "", people[1] ? `${people[0] ? "designed by" : "Designed by"} ${people[1]}` : ""]
+    .filter(Boolean).join(" · ");
   return `
     <p class="kicker pkicker">${kicker}</p>
     <h2>${escapeHtml(project.name)}</h2>
-    ${standfirst(project) ? `<p class="standfirst">${escapeHtml(standfirst(project))}</p>` : ""}
     <p class="detail__where">${escapeHtml(where(project))}</p>
-    ${statStrip(project)}
-    ${incentiveTags(project)}
 
     <div class="track" style="--stage:${color}" role="img" aria-label="Stage: ${escapeHtml(project.status)}">
       ${STAGES.slice(0, 5).map((_, i) => `<span class="${i <= stage && stage < 5 ? "on" : ""}"></span>`).join("")}
@@ -2161,35 +1772,25 @@ function projectPage(project, stage, color) {
     }</p>
 
     ${pictureBox(project)}
-    ${placeLinks(project)}
-    ${doc}
-    ${project.description ? `<p class="pdesc">${escapeHtml(project.description)}</p>` : ""}
+    ${statStrip(project)}
+    ${incentiveTags(project)}
+    ${by ? `<p class="pby">${by}</p>` : ""}
 
-    ${specSection("building", "The building", [...building, ...others])}
-    ${incentives.length ? specSection("incentives", "Incentives", incentives.map(([label, html]) => [label, html]),
-      `<p class="psec__src">From City Council agendas, the Official Gazette and city reports. ${glossId("incentives", "How incentives work")}.</p>`) : ""}
-    ${specSection("people", "Who’s behind it", people)}
-    ${specSection("progress", "Progress", progress, timeline(project) + permitsTable(project))}
-    ${newsSection(project)}
-    ${specSection("site", "The site", site, tags + sectionSources(siteSources))}
-    ${specSection("neighborhood", "The neighborhood", hood, tractTable(project) + sectionSources(hoodSources))}
+    <button type="button" class="pfull__open" id="pfull-open" aria-expanded="false" aria-controls="pfull">
+      <span>Full details</span><span class="pfull__what">${escapeHtml(fullWhat(project))}</span>
+    </button>
+    <div class="pfull" id="pfull" hidden></div>`;
+}
 
-    <footer class="pfoot">
-      <p class="pfoot__fix">Something wrong or missing? <a href="${escapeHtml(correctionMail(project))}">Send a correction</a>.</p>
-      <p>${state.builtAt ? `Data as of ${escapeHtml(apDate(state.builtAt))}. ` : ""}${escapeHtml(origin)}</p>
-      <p class="detail__note">This page displays available information at the time of project entry.${
-        project.lastVerified ? ` Last checked ${escapeHtml(apDate(project.lastVerified))}.` : ""
-      }</p>
-      ${
-        project.sourceUrls.length
-          ? `<div class="detail__sources">Sources
-               <ul>${project.sourceUrls
-                 .map((u) => `<li><a href="${escapeHtml(u)}" rel="noopener">${escapeHtml(u.replace(/^https?:\/\//, "").slice(0, 60))}</a></li>`)
-                 .join("")}</ul>
-             </div>`
-          : ""
-      }
-    </footer>`;
+// What Full details holds, in a few words, for its button.
+function fullWhat(p) {
+  const parts = [];
+  if ((p.permits || []).length || (p.milestones || []).length) parts.push("permits");
+  if (p.parcelId || p.zone || p.acres > 0) parts.push("site");
+  if (p.neighborhoodCouncil || Number.isFinite(p.transitMiles) || p.walk) parts.push("neighborhood");
+  if ((p.news || []).length) parts.push("news");
+  const words = parts.length ? parts.join(", ") : "every fact we have";
+  return words[0].toUpperCase() + words.slice(1);
 }
 
 // The satellite view: a small, still MapLibre map of Esri imagery centered
@@ -2232,6 +1833,147 @@ function startSiteView(p) {
   }
 }
 
+// ---- Full details, in place (issue 164) -------------------------------------
+//
+// The panel's Full details button loads /p/<id>/full.html (written by
+// pages.py from the same code as the project's own page) under the lean look.
+// Phones: the sheet goes to full height. Wider screens: the panel widens.
+// The address bar shows /p/<id>/ while it's open, and Back returns to the
+// lean panel; Escape and "Show less" do too.
+let fullFor = null;          // the project whose details are in the panel
+const FULL_SECTIONS = ["building", "incentives", "people", "progress", "permits", "site", "neighborhood", "news"];
+// Printing shows every permit, folded or not.
+window.addEventListener("beforeprint", () => document.querySelectorAll(".ptable__all").forEach((d) => (d.open = true)));
+
+function wireFull(p) {
+  state.full = false;
+  document.body.dataset.full = "closed";
+  const btn = document.getElementById("pfull-open");
+  if (btn) btn.addEventListener("click", () => openFull());
+  fullFor = null;
+}
+document.getElementById("detail-less")?.addEventListener("click", () => closeFull());
+
+// Glossary links in the loaded HTML become the panel's pop-up terms, and
+// links out open in a new tab like the rest of the panel.
+function adoptFull(box) {
+  if (window.Gloss) {
+    box.querySelectorAll('a.gterm[href^="/glossary#g-"]').forEach((a) => {
+      const t = document.createElement("template");
+      t.innerHTML = Gloss.term(decodeURIComponent(a.getAttribute("href").slice("/glossary#g-".length)), a.innerHTML);
+      a.replaceWith(t.content);
+    });
+  }
+  box.querySelectorAll('a[href^="http"]').forEach((a) => { a.target = "_blank"; a.rel = "noopener"; });
+  wirePanelNav(box);
+}
+
+async function loadFull(p) {
+  const box = document.getElementById("pfull");
+  if (!box || (fullFor === p.id && box.querySelector(".pfull__body"))) return;
+  box.setAttribute("aria-busy", "true");
+  box.innerHTML = '<p class="pfull__note">Loading the full details…</p>';
+  let html = null;
+  try {
+    const res = await fetch(`/p/${encodeURIComponent(p.id)}/full.html`);
+    if (res.ok) html = await res.text();
+  } catch (error) { /* shown below */ }
+  if (state.selected !== p.id || !document.contains(box)) return;   // another project opened meanwhile
+  box.removeAttribute("aria-busy");
+  if (!html || !html.includes("pfull__body")) {
+    box.innerHTML = `<p class="pfull__note">The full details didn’t load. <a href="/p/${encodeURIComponent(p.id)}/">Open the project’s own page</a>.</p>`;
+    return;
+  }
+  box.innerHTML = html;
+  fullFor = p.id;
+  adoptFull(box);
+}
+
+async function openFull(fromHistory = false) {
+  const p = projectById(state.selected);
+  const box = document.getElementById("pfull");
+  const btn = document.getElementById("pfull-open");
+  if (!p || !box || state.full) return;
+  state.full = true;
+  document.body.dataset.full = "open";
+  box.hidden = false;
+  btn.hidden = true;
+  btn.setAttribute("aria-expanded", "true");
+  if (!fromHistory) history.pushState({ full: p.id }, "", `/p/${encodeURIComponent(p.id)}/`);
+  if (Sheets.phone()) Sheets.setDetail("full");
+  else requestAnimationFrame(() => map && map.resize());
+  syncTitle();
+  await loadFull(p);
+  if (!fromHistory && state.full && state.selected === p.id) {
+    const first = box.querySelector(".pfull__body");
+    if (first) { first.tabIndex = -1; first.focus({ preventScroll: true }); }
+    box.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+}
+
+// Back to the lean panel. From a button or Escape this steps Back through the
+// history the open added, so the browser's Back and ours agree.
+function closeFull(fromHistory = false) {
+  if (!state.full) return;
+  if (!fromHistory && history.state && history.state.full === state.selected) { history.back(); return; }
+  const hadFocus = el.detail.contains(document.activeElement) && document.getElementById("pfull")?.contains(document.activeElement);
+  state.full = false;
+  document.body.dataset.full = "closed";
+  const box = document.getElementById("pfull");
+  const btn = document.getElementById("pfull-open");
+  if (box) box.hidden = true;
+  if (btn) { btn.hidden = false; btn.setAttribute("aria-expanded", "false"); }
+  if (Sheets.phone() && Sheets.detailAt === "full") Sheets.setDetail("half");
+  else requestAnimationFrame(() => map && map.resize());
+  el.detail.scrollTop = 0;
+  if (!fromHistory) writeUrl();
+  syncTitle();
+  if (hadFocus && btn) btn.focus({ preventScroll: true });
+}
+
+// The pinned section links inside the panel scroll the panel, not the page,
+// and mark the section being read.
+function pinNavUnderBar() {
+  const bar = el.detail.querySelector(".detail__bar");
+  if (!bar) return;
+  const top = (parseFloat(getComputedStyle(bar).top) || 0) + bar.offsetHeight;
+  el.detail.style.setProperty("--bar-h", `${Math.round(top)}px`);
+}
+window.addEventListener("resize", () => { if (state.full) pinNavUnderBar(); });
+
+function wirePanelNav(box) {
+  const links = [...box.querySelectorAll(".psnav a")];
+  if (!links.length) return;
+  pinNavUnderBar();
+  let held = 0;
+  const seen = new Set();
+  const set = (cur) => {
+    links.forEach((a) => (a === cur ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+    const row = cur && cur.closest("ul");
+    if (row && (cur.offsetLeft < row.scrollLeft || cur.offsetLeft + cur.offsetWidth > row.scrollLeft + row.clientWidth)) row.scrollLeft = cur.offsetLeft - 8;
+  };
+  links.forEach((a) => a.addEventListener("click", (e) => {
+    const target = box.querySelector(`[id="${CSS.escape(a.hash.slice(1))}"]`);
+    if (!target) return;
+    e.preventDefault();
+    set(a);
+    held = Date.now() + 900;
+    target.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }));
+  if (!("IntersectionObserver" in window)) return;
+  const mark = () => {
+    if (Date.now() < held) return;
+    const atEnd = el.detail.scrollTop + el.detail.clientHeight >= el.detail.scrollHeight - 2;
+    const visible = links.filter((a) => seen.has(a.hash.slice(1)));
+    set(atEnd ? visible[visible.length - 1] : visible[0]);
+  };
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => (en.isIntersecting ? seen.add(en.target.id) : seen.delete(en.target.id)));
+    mark();
+  }, { root: el.detail, rootMargin: "-110px 0px -55% 0px" });
+  links.forEach((a) => { const sec = box.querySelector(`[id="${CSS.escape(a.hash.slice(1))}"]`); if (sec) io.observe(sec); });
+}
+
 function select(id, flyTo, fromHistory = false) {
   const project = state.projects.find((p) => p.id === id);
   if (!project) return;
@@ -2257,11 +1999,7 @@ function select(id, flyTo, fromHistory = false) {
   el.detailBody.innerHTML = projectPage(project, stage, color);
 
   drawDetailTools(project);
-  const more = el.detailBody.querySelector("[data-show-permits]");
-  if (more) more.addEventListener("click", () => {
-    el.detailBody.querySelectorAll(".ptable tr[hidden]").forEach((r) => (r.hidden = false));
-    more.remove();
-  });
+  wireFull(project);
 
   const wasHidden = el.detail.hidden;
   el.detail.hidden = false;
@@ -2281,8 +2019,16 @@ function select(id, flyTo, fromHistory = false) {
 
   if (flyTo) flyToProject(project);
   // A link to a section (?p=…#permits) scrolls the project to it.
-  const target = hash.length > 1 && el.detailBody.querySelector(`[id="${CSS.escape(hash.slice(1))}"]`);
+  // Sections live in Full details (issue 164), so a link to one opens it.
+  const want = hash.length > 1 ? hash.slice(1) : "";
+  const target = want && el.detailBody.querySelector(`[id="${CSS.escape(want)}"]`);
   if (target) requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
+  else if (FULL_SECTIONS.includes(want)) {
+    openFull(true).then(() => {
+      const t = el.detailBody.querySelector(`[id="${CSS.escape(want)}"]`);
+      if (t) requestAnimationFrame(() => t.scrollIntoView({ block: "start" }));
+    });
+  }
 }
 
 // Fly after the layout settles: on wide screens the detail column opens and the
@@ -2396,6 +2142,8 @@ function closeDetailAndReturn() {
 }
 
 function closeDetail(fromHistory = false) {
+  state.full = false;
+  document.body.dataset.full = "closed";
   stopSiteView();
   el.detailBody.querySelector(".pview__street")?.remove();   // Google stops with the panel
   el.detail.hidden = true;
@@ -2427,6 +2175,7 @@ function closeDetail(fromHistory = false) {
 const FILTER_ORDER = ["stage", "type", "size", "filed", "since", "district", "hood", "transit", "zone", "density", "desig", "mfte", "incentive"];
 
 function urlFromState() {
+  if (state.full && state.selected) return `/p/${encodeURIComponent(state.selected)}/`;
   const params = new URLSearchParams();
   if (state.selected) params.set("p", state.selected);
   if (state.query.trim()) params.set("q", state.query.trim());
@@ -2447,7 +2196,8 @@ function urlFromState() {
   if (state.sort !== "recent") params.set("sort", state.sort);
   if (document.body.dataset.view === "list") params.set("view", "list");
   const query = params.toString().replace(/%3A/g, ":").replace(/%2C/g, ",");
-  return `${location.pathname}${query ? `?${query}` : ""}`;
+  const path = location.pathname.startsWith("/p/") ? "/" : location.pathname;   // leaving Full details
+  return `${path}${query ? `?${query}` : ""}`;
 }
 
 let urlReady = false; // don't write the address until it has been read
@@ -2899,6 +2649,7 @@ const Sheets = (() => {
     if (stop === "closed") return closeDetailAndReturn();
     out.detailAt = stop;
     apply();
+    if (stop === "half" && state.full) closeFull();
   };
 
   // A project opening: the list tucks away under it, and comes back on close.
@@ -5245,6 +4996,20 @@ async function start() {
   document.getElementById("share-view").addEventListener("click", (e) => { roomForMenu(e.currentTarget); Share.share(e.currentTarget, viewShare()); });
   document.getElementById("download-list").addEventListener("click", (e) => { roomForMenu(e.currentTarget); downloadList(e.currentTarget); });
   window.addEventListener("popstate", () => {
+    // /p/<id>/ in the address: that project, with Full details open (issue 164).
+    const page = /^\/p\/([^/]+)\/$/.exec(location.pathname);
+    if (page) {
+      const pid = resolveId(decodeURIComponent(page[1]));
+      if (pid) {
+        if (state.selected !== pid || el.detail.hidden) select(pid, true, true);
+        openFull(true);
+      }
+      return;
+    }
+    if (state.full) {
+      closeFull(true);
+      if (new URLSearchParams(location.search).get("p") === state.selected) return;
+    }
     const id = resolveId(readUrl());
     if (id) select(id, true, true);
     else if (!el.detail.hidden) closeDetail(true);
@@ -5297,7 +5062,10 @@ async function start() {
   });
   document.addEventListener("keydown", (e) => {
     // An open form (the editor) takes its own Escape; the project stays open.
-    if (e.key === "Escape" && !el.detail.hidden && !document.querySelector(".menu, dialog[open]")) closeDetailAndReturn();
+    if (e.key === "Escape" && !el.detail.hidden && !document.querySelector(".menu, dialog[open]")) {
+      if (state.full) closeFull();
+      else closeDetailAndReturn();
+    }
   });
 
   document.body.dataset.view = "map";

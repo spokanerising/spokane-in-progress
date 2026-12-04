@@ -280,6 +280,7 @@ with sync_playwright() as pw:
     hd = next((p for p in P if p.get("historicDistrict")), None)
     if hd:
         pg.goto(SITE + f"/?p={hd['id']}"); pg.wait_for_function(flt)
+        pg.wait_for_selector("#pfull-open"); pg.mouse.move(2, 2); pg.locator("#pfull-open").click(); pg.wait_for_selector("#pfull .pfull__body")   # Full details (issue 164)
         pg.wait_for_selector(".detail .ptags")
         tags = pg.locator("#site .ptags").inner_text()
         check("Historic district" in tags and hd["historicDistrict"] in tags, tags)
@@ -295,9 +296,12 @@ with sync_playwright() as pw:
     plain = next((p for p in P if p.get("tract") and not p.get("historicDistrict") and not p.get("oz2") and not p.get("qct")
                   and not p.get("mfteArea") and not p.get("wui") and (p.get("fireHazard") or 0) < 2), None)
     if plain:
-        pg.goto(SITE + f"/?p={plain['id']}"); pg.wait_for_function(flt); pg.wait_for_selector(".detail dt")
+        pg.goto(SITE + f"/?p={plain['id']}"); pg.wait_for_function(flt)
+        pg.wait_for_selector("#pfull-open"); pg.mouse.move(2, 2); pg.locator("#pfull-open").click(); pg.wait_for_selector("#pfull .pfull__body")
+        pg.wait_for_selector("#pfull .specs dt")
         check(pg.locator(".detail .ptags").count() == 0, "no tags when no designation applies")
-    check(pg.evaluate("tractName('53063002502')") == "Tract 25.02" and pg.evaluate("tractName('53063003500')") == "Tract 35", "tract names")
+    import project_facts
+    check(project_facts.tract_name("53063002502") == "Tract 25.02" and project_facts.tract_name("53063003500") == "Tract 35", "tract names")
 
     # Stats: the two charts from the layer files, with their downloads.
     pg.goto(SITE + "/stats.html"); pg.wait_for_selector("#chart-tracts .bars__row")
