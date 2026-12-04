@@ -180,12 +180,12 @@ with sync_playwright() as pw:
     check("ACS 2020–2024" in pg.locator("#neighborhood .psec__src").inner_text(), "vintage in the source line")
     check(pg.locator(".ttable a, #pdetail [data-layer-link], .ttable [href*='layer=']").count() == 0, "no map-layer links on the page (#106)")
 
-    # Key numbers in the lean panel: homes, stories, distance to frequent transit.
+    # Key numbers in the lean panel: homes, stories, then pipeline rank or distance to frequent transit.
     stats = pg.eval_on_selector_all("#detail-body > .pstats .pstat", "els => els.map(e => [e.querySelector('dt').textContent, e.querySelector('b').textContent])")
     labels = dict(stats)
     if big.get("units"):
         check(labels.get("homes", labels.get("home")) == f"{big['units']:,}", stats)
-    check("to frequent transit" in labels, stats)
+    check("to frequent transit" in labels or any(l.startswith("largest in") for l in labels), f"rank, else transit (issue 164) {stats}")
     check(pg.eval_on_selector(".pstat dd", "e => getComputedStyle(e).fontWeight") == "700", "bold numbers")
     check(pg.locator("#detail-body dt", has_text="Source").count() == 0, "source moved to the foot")
     check(pg.locator("#detail-body dt", has_text="Permit application").count() == 0, "permit link moved into the table")

@@ -1,0 +1,4424 @@
+{
+ "events": {
+  "B2607616BLDC": [
+   [
+    "2026-11-28",
+    "Moved to under construction"
+   ]
+  ],
+  "B2609576BLDC": [
+   [
+    "2026-11-26",
+    "Added to the map"
+   ]
+  ],
+  "B2618273BLDC": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ]
+  ],
+  "B26M0060PDEV": [
+   [
+    "2026-11-30",
+    "Building permit issued (B2603962BLDR)"
+   ],
+   [
+    "2026-03-20",
+    "Building permit filed (B2603962BLDR)"
+   ]
+  ],
+  "B26M0111PDEV": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2026-11-05",
+    "Pre-development conference filed (B26M0111PDEV)"
+   ]
+  ],
+  "B26M0117PDEV": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2026-11-11",
+    "Pre-development conference filed (B26M0117PDEV)"
+   ],
+   [
+    "2026-10-14",
+    "Building permit filed (B2616437BLDC)"
+   ],
+   [
+    "2026-10-14",
+    "Building permit filed (B2616440BLDC)"
+   ],
+   [
+    "2026-09-22",
+    "Demolition permit filed (B2615017DEMO)"
+   ],
+   [
+    "2026-09-22",
+    "Demolition permit filed (B2615018DEMO)"
+   ],
+   [
+    "2026-09-22",
+    "Demolition permit filed (B2615020DEMO)"
+   ],
+   [
+    "2026-09-22",
+    "Demolition permit filed (B2615022DEMO)"
+   ]
+  ],
+  "B26M0119PDEV": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2026-11-18",
+    "Pre-development conference filed (B26M0119PDEV)"
+   ]
+  ],
+  "B26M0123PDEV": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ]
+  ],
+  "city-b2322189bldc": [
+   [
+    "2026-11-28",
+    "Moved to under construction"
+   ]
+  ],
+  "city-b2400924bldc": [
+   [
+    "2026-11-30",
+    "Building permit issued (B2400940BLDC)"
+   ],
+   [
+    "2026-11-30",
+    "Building permit issued (B2400941BLDC)"
+   ],
+   [
+    "2026-11-30",
+    "Building permit issued (B2400942BLDC)"
+   ],
+   [
+    "2026-11-30",
+    "Building permit issued (B2400944BLDC)"
+   ],
+   [
+    "2026-11-30",
+    "Building permit issued (B2400946BLDC)"
+   ],
+   [
+    "2026-11-28",
+    "Moved to under construction"
+   ],
+   [
+    "2026-09-23",
+    "Change-of-use permit filed (B2615111BLDC)"
+   ],
+   [
+    "2024-01-17",
+    "Building permit filed (B2400940BLDC)"
+   ],
+   [
+    "2024-01-17",
+    "Building permit filed (B2400941BLDC)"
+   ],
+   [
+    "2024-01-17",
+    "Building permit filed (B2400942BLDC)"
+   ],
+   [
+    "2024-01-17",
+    "Building permit filed (B2400944BLDC)"
+   ],
+   [
+    "2024-01-17",
+    "Building permit filed (B2400946BLDC)"
+   ]
+  ],
+  "city-b2404115bldr": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2024-03-13",
+    "Building permit filed (B2404115BLDR)"
+   ]
+  ],
+  "city-b2404320bldc": [
+   [
+    "2026-11-30",
+    "Demolition permit finaled (B2417768DEMO)"
+   ],
+   [
+    "2026-11-30",
+    "Demolition permit finaled (B2417769DEMO)"
+   ],
+   [
+    "2026-11-30",
+    "Demolition permit finaled (B2417772DEMO)"
+   ],
+   [
+    "2026-11-28",
+    "Home count added: 12"
+   ],
+   [
+    "2024-10-04",
+    "Demolition permit filed (B2417768DEMO)"
+   ],
+   [
+    "2024-10-04",
+    "Demolition permit filed (B2417769DEMO)"
+   ],
+   [
+    "2024-10-04",
+    "Demolition permit filed (B2417772DEMO)"
+   ]
+  ],
+  "city-b2404395bldc": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2026-11-30",
+    "Home count added: 30"
+   ],
+   [
+    "2024-03-18",
+    "Building permit filed (B2404395BLDC)"
+   ],
+   [
+    "2024-03-18",
+    "Building permit filed (B2404396BLDC)"
+   ],
+   [
+    "2024-02-08",
+    "Environmental review (SEPA) filed (B2402193SEPA)"
+   ],
+   [
+    "2023-12-27",
+    "Pre-development conference filed (B23M0155PDEV)"
+   ]
+  ],
+  "city-b2405741bldc": [
+   [
+    "2026-11-30",
+    "Building permit finaled (B2405751BLDC)"
+   ],
+   [
+    "2026-11-30",
+    "Building permit finaled (B2405752BLDC)"
+   ],
+   [
+    "2026-11-30",
+    "Building permit issued (B2405772BLDC)"
+   ],
+   [
+    "2026-11-30",
+    "Building permit issued (B2405774BLDC)"
+   ],
+   [
+    "2026-11-30",
+    "Building permit issued (B2405775BLDC)"
+   ],
+   [
+    "2026-11-30",
+    "Building permit finaled (B2420670BLDC)"
+   ],
+   [
+    "2026-11-30",
+    "Building permit finaled (B2420673BLDC)"
+   ],
+   [
+    "2026-11-30",
+    "Building permit finaled (B2420674BLDC)"
+   ],
+   [
+    "2026-11-30",
+    "Building permit finaled (B2420675BLDC)"
+   ],
+   [
+    "2026-11-30",
+    "Building permit finaled (B2420676BLDC)"
+   ],
+   [
+    "2026-11-30",
+    "Building permit finaled (B2420678BLDC)"
+   ],
+   [
+    "2026-11-30",
+    "Building permit finaled (B2420679BLDC)"
+   ],
+   [
+    "2026-11-30",
+    "Building permit finaled (B2420680BLDC)"
+   ],
+   [
+    "2026-11-30",
+    "Building permit finaled (B2420687BLDC)"
+   ],
+   [
+    "2026-11-30",
+    "Building permit finaled (B2420688BLDC)"
+   ],
+   [
+    "2026-11-30",
+    "Building permit issued (B2420690BLDC)"
+   ],
+   [
+    "2026-11-30",
+    "Building permit issued (B2420692BLDC)"
+   ],
+   [
+    "2026-11-30",
+    "Building permit issued (B2420693BLDC)"
+   ],
+   [
+    "2026-11-30",
+    "Building permit issued (B2420696BLDC)"
+   ],
+   [
+    "2026-11-30",
+    "Building permit issued (B2420697BLDC)"
+   ],
+   [
+    "2026-11-30",
+    "Building permit issued (B2420698BLDC)"
+   ],
+   [
+    "2026-11-30",
+    "Building permit issued (B2420699BLDC)"
+   ],
+   [
+    "2026-11-30",
+    "Homes revised from 43 to 4"
+   ],
+   [
+    "2026-11-28",
+    "Home count added: 43"
+   ],
+   [
+    "2026-11-28",
+    "Building permit issued (B2406548BLDC)"
+   ],
+   [
+    "2026-11-28",
+    "Building permit issued (B2406550BLDC)"
+   ],
+   [
+    "2026-11-28",
+    "Building permit finaled (B2406551BLDC)"
+   ],
+   [
+    "2026-11-28",
+    "Building permit issued (B2406557BLDC)"
+   ],
+   [
+    "2026-11-28",
+    "Building permit issued (B2406558BLDC)"
+   ],
+   [
+    "2026-11-28",
+    "Building permit issued (B2406561BLDC)"
+   ]
+  ],
+  "city-b2406546bldc": [
+   [
+    "2026-11-28",
+    "Moved to complete"
+   ]
+  ],
+  "city-b2415962bldc": [
+   [
+    "2026-11-28",
+    "Home count added: 30"
+   ]
+  ],
+  "city-b2415968bldc": [
+   [
+    "2026-11-30",
+    "Pre-development conference held (B24M0021PDEV)"
+   ],
+   [
+    "2026-11-30",
+    "Homes revised from 40 to 20"
+   ],
+   [
+    "2024-02-14",
+    "Pre-development conference filed (B24M0021PDEV)"
+   ]
+  ],
+  "city-b2419730bldc": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2025-07-21",
+    "Building permit filed (B2512139BLDR)"
+   ],
+   [
+    "2024-11-04",
+    "Change-of-use permit filed (B2419730BLDC)"
+   ],
+   [
+    "2024-04-01",
+    "Demolition permit filed (B2405280DEMO)"
+   ],
+   [
+    "2024-04-01",
+    "Demolition permit filed (B2405282DEMO)"
+   ],
+   [
+    "2024-03-07",
+    "Pre-development conference filed (B24M0029PDEV)"
+   ]
+  ],
+  "city-b24m0009pdev": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2025-08-07",
+    "Demolition permit filed (B2513263DEMO)"
+   ],
+   [
+    "2025-08-07",
+    "Demolition permit filed (B2513274DEMO)"
+   ],
+   [
+    "2025-04-07",
+    "Building permit filed (B2505564BLDC)"
+   ],
+   [
+    "2024-07-26",
+    "Environmental review (SEPA) filed (B2413340SEPA)"
+   ],
+   [
+    "2024-01-12",
+    "Pre-development conference filed (B24M0009PDEV)"
+   ]
+  ],
+  "city-b24m0013pdev": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2024-09-13",
+    "Short plat filed (Z24-440PSP)"
+   ],
+   [
+    "2024-01-16",
+    "Pre-development conference filed (B24M0013PDEV)"
+   ]
+  ],
+  "city-b24m0015pdev": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2024-02-01",
+    "Pre-development conference filed (B24M0015PDEV)"
+   ]
+  ],
+  "city-b24m0021pdev": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2024-09-06",
+    "Building permit filed (B2415968BLDC)"
+   ],
+   [
+    "2024-09-06",
+    "Building permit filed (B2415969BLDC)"
+   ],
+   [
+    "2024-05-24",
+    "Environmental review (SEPA) filed (B2408891SEPA)"
+   ],
+   [
+    "2024-02-14",
+    "Pre-development conference filed (B24M0021PDEV)"
+   ]
+  ],
+  "city-b24m0047pdev": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2024-04-25",
+    "Pre-development conference filed (B24M0047PDEV)"
+   ]
+  ],
+  "city-b24m0048pdev": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2025-09-19",
+    "Building permit filed (B2515747BLDC)"
+   ],
+   [
+    "2025-09-19",
+    "Building permit filed (B2515748BLDC)"
+   ],
+   [
+    "2025-09-19",
+    "Building permit filed (B2515749BLDC)"
+   ],
+   [
+    "2025-09-19",
+    "Building permit filed (B2515751BLDC)"
+   ],
+   [
+    "2025-09-19",
+    "Building permit filed (B2515757BLDC)"
+   ],
+   [
+    "2025-09-19",
+    "Building permit filed (B2515760BLDC)"
+   ],
+   [
+    "2025-03-21",
+    "Pre-development conference filed (B25M0028PDEV)"
+   ],
+   [
+    "2025-03-21",
+    "Pre-development conference filed (B25M0029PDEV)"
+   ],
+   [
+    "2025-02-21",
+    "Environmental review (SEPA) filed (B2502889SEPA)"
+   ],
+   [
+    "2024-04-25",
+    "Pre-development conference filed (B24M0048PDEV)"
+   ]
+  ],
+  "city-b24m0052pdev": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2024-04-30",
+    "Pre-development conference filed (B24M0052PDEV)"
+   ]
+  ],
+  "city-b24m0053pdev": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2024-04-30",
+    "Pre-development conference filed (B24M0053PDEV)"
+   ]
+  ],
+  "city-b24m0055pdev": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2026-03-10",
+    "Building permit filed (B2603394BLDR)"
+   ],
+   [
+    "2024-05-06",
+    "Pre-development conference filed (B24M0055PDEV)"
+   ]
+  ],
+  "city-b24m0057pdev": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2024-05-07",
+    "Pre-development conference filed (B24M0057PDEV)"
+   ]
+  ],
+  "city-b24m0094pdev": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2024-07-31",
+    "Pre-development conference filed (B24M0094PDEV)"
+   ]
+  ],
+  "city-b24m0099pdev": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2026-02-24",
+    "Building permit filed (B2602644BLDC)"
+   ],
+   [
+    "2024-08-16",
+    "Pre-development conference filed (B24M0099PDEV)"
+   ]
+  ],
+  "city-b24m0111pdev": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2024-09-10",
+    "Pre-development conference filed (B24M0111PDEV)"
+   ]
+  ],
+  "city-b24m0116pdev": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2024-09-19",
+    "Pre-development conference filed (B24M0116PDEV)"
+   ]
+  ],
+  "city-b24m0122pdev": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2024-10-08",
+    "Pre-development conference filed (B24M0122PDEV)"
+   ],
+   [
+    "2024-10-08",
+    "Pre-development conference filed (B24M0123PDEV)"
+   ]
+  ],
+  "city-b24m0129pdev": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2024-12-12",
+    "Demolition permit filed (B2422039DEMO)"
+   ],
+   [
+    "2024-10-16",
+    "Pre-development conference filed (B24M0129PDEV)"
+   ]
+  ],
+  "city-b24m0130pdev": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2025-07-07",
+    "Short plat filed (Z25-428PSP)"
+   ],
+   [
+    "2024-10-16",
+    "Pre-development conference filed (B24M0130PDEV)"
+   ]
+  ],
+  "city-b24m0131pdev": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2026-10-15",
+    "Pre-development conference filed (B26M0104PDEV)"
+   ],
+   [
+    "2024-10-16",
+    "Pre-development conference filed (B24M0131PDEV)"
+   ]
+  ],
+  "city-b24m0138pdev": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2024-11-12",
+    "Pre-development conference filed (B24M0138PDEV)"
+   ]
+  ],
+  "city-b24m0145pdev": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2024-11-25",
+    "Pre-development conference filed (B24M0145PDEV)"
+   ]
+  ],
+  "city-b24m0151pdev": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2024-12-16",
+    "Pre-development conference filed (B24M0151PDEV)"
+   ]
+  ],
+  "city-b2500228bldc": [
+   [
+    "2026-11-30",
+    "Pre-development conference held (B24M0106PDEV)"
+   ],
+   [
+    "2026-11-30",
+    "Demolition permit finaled (B2418444DEMO)"
+   ],
+   [
+    "2026-11-30",
+    "Demolition permit finaled (B2608254DEMO)"
+   ],
+   [
+    "2026-06-03",
+    "Demolition permit filed (B2608254DEMO)"
+   ],
+   [
+    "2024-10-15",
+    "Demolition permit filed (B2418444DEMO)"
+   ],
+   [
+    "2024-09-03",
+    "Pre-development conference filed (B24M0106PDEV)"
+   ]
+  ],
+  "city-b2503883elec": [
+   [
+    "2026-12-03",
+    "Moved to complete"
+   ],
+   [
+    "2026-12-03",
+    "Home count added: 36"
+   ],
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2025-10-29",
+    "Building permit filed (B2518123BLDC)"
+   ],
+   [
+    "2024-09-16",
+    "Building permit filed (B2416602BLDC)"
+   ]
+  ],
+  "city-b2504431bldr": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2025-03-19",
+    "Building permit filed (B2504431BLDR)"
+   ]
+  ],
+  "city-b2504434elec": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2026-04-14",
+    "Building permit filed (B2605288BLDR)"
+   ]
+  ],
+  "city-b2505564bldc": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2025-08-07",
+    "Demolition permit filed (B2513263DEMO)"
+   ],
+   [
+    "2025-08-07",
+    "Demolition permit filed (B2513274DEMO)"
+   ],
+   [
+    "2025-04-07",
+    "Building permit filed (B2505564BLDC)"
+   ],
+   [
+    "2024-07-26",
+    "Environmental review (SEPA) filed (B2413340SEPA)"
+   ]
+  ],
+  "city-b2506876bldr": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2025-04-29",
+    "Building permit filed (B2506876BLDR)"
+   ]
+  ],
+  "city-b2508117bldc": [
+   [
+    "2026-11-30",
+    "Pre-development conference held (B24M0080PDEV)"
+   ],
+   [
+    "2026-11-30",
+    "Pre-development conference held (B24M0081PDEV)"
+   ],
+   [
+    "2026-11-30",
+    "Pre-development conference held (B24M0082PDEV)"
+   ],
+   [
+    "2026-11-28",
+    "Home count added: 8"
+   ],
+   [
+    "2024-07-08",
+    "Pre-development conference filed (B24M0080PDEV)"
+   ],
+   [
+    "2024-07-08",
+    "Pre-development conference filed (B24M0081PDEV)"
+   ],
+   [
+    "2024-07-08",
+    "Pre-development conference filed (B24M0082PDEV)"
+   ]
+  ],
+  "city-b2510687bldr": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2025-06-30",
+    "Building permit filed (B2510687BLDR)"
+   ]
+  ],
+  "city-b2510792bldr": [
+   [
+    "2026-12-03",
+    "Added to the map"
+   ],
+   [
+    "2025-07-01",
+    "Building permit filed (B2510792BLDR)"
+   ],
+   [
+    "2025-06-27",
+    "Demolition permit filed (B2510553DEMO)"
+   ]
+  ],
+  "city-b2511463bldr": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2025-07-10",
+    "Building permit filed (B2511463BLDR)"
+   ],
+   [
+    "2025-07-10",
+    "Building permit filed (B2511464BLDR)"
+   ]
+  ],
+  "city-b2512924bldc": [
+   [
+    "2026-11-30",
+    "Pre-development conference held (B24M0113PDEV)"
+   ],
+   [
+    "2026-11-30",
+    "Demolition permit issued (B2611598DEMO)"
+   ],
+   [
+    "2026-11-30",
+    "Homes revised from 97 to 47"
+   ],
+   [
+    "2026-07-28",
+    "Demolition permit filed (B2611598DEMO)"
+   ],
+   [
+    "2024-09-16",
+    "Pre-development conference filed (B24M0113PDEV)"
+   ]
+  ],
+  "city-b2512951bldr": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2025-08-02",
+    "Building permit filed (B2512951BLDR)"
+   ]
+  ],
+  "city-b2515144bldr": [
+   [
+    "2026-11-30",
+    "Pre-development conference held (B25M0047PDEV)"
+   ],
+   [
+    "2025-05-02",
+    "Pre-development conference filed (B25M0047PDEV)"
+   ]
+  ],
+  "city-b2515747bldc": [
+   [
+    "2026-11-30",
+    "Homes revised from 72 to 32"
+   ]
+  ],
+  "city-b2516195bldc": [
+   [
+    "2026-11-30",
+    "Building permit issued (B2516320BLDC)"
+   ],
+   [
+    "2026-11-30",
+    "Building permit issued (B2516321BLDC)"
+   ],
+   [
+    "2026-11-30",
+    "Building permit issued (B2516322BLDC)"
+   ],
+   [
+    "2026-11-30",
+    "Building permit issued (B2516323BLDC)"
+   ],
+   [
+    "2026-11-30",
+    "Building permit finaled (B2422585BLDR)"
+   ],
+   [
+    "2026-11-30",
+    "Homes revised from 24 to 4"
+   ],
+   [
+    "2025-09-29",
+    "Building permit filed (B2516320BLDC)"
+   ],
+   [
+    "2025-09-29",
+    "Building permit filed (B2516321BLDC)"
+   ],
+   [
+    "2025-09-29",
+    "Building permit filed (B2516322BLDC)"
+   ],
+   [
+    "2025-09-29",
+    "Building permit filed (B2516323BLDC)"
+   ],
+   [
+    "2024-12-23",
+    "Building permit filed (B2422585BLDR)"
+   ]
+  ],
+  "city-b2516203bldr": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2025-09-26",
+    "Building permit filed (B2516203BLDR)"
+   ]
+  ],
+  "city-b2516447bldr": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2025-10-01",
+    "Building permit filed (B2516447BLDR)"
+   ]
+  ],
+  "city-b2520929bldr": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2025-12-29",
+    "Building permit filed (B2520929BLDR)"
+   ]
+  ],
+  "city-b25m0025pdev": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2025-03-21",
+    "Pre-development conference filed (B25M0025PDEV)"
+   ]
+  ],
+  "city-b25m0030pdev": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2026-03-16",
+    "Building permit filed (B2603688BLDC)"
+   ],
+   [
+    "2025-03-21",
+    "Pre-development conference filed (B25M0030PDEV)"
+   ],
+   [
+    "2024-11-22",
+    "Demolition permit filed (B2420980DEMO)"
+   ]
+  ],
+  "city-b25m0033pdev": [
+   [
+    "2026-11-30",
+    "Demolition permit issued (B2600902DEMO)"
+   ],
+   [
+    "2026-11-30",
+    "Demolition permit issued (B2600903DEMO)"
+   ],
+   [
+    "2026-01-21",
+    "Demolition permit filed (B2600902DEMO)"
+   ],
+   [
+    "2026-01-21",
+    "Demolition permit filed (B2600903DEMO)"
+   ]
+  ],
+  "city-b25m0042pdev": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2026-11-18",
+    "Building permit filed (B2618622BLDC)"
+   ],
+   [
+    "2026-05-28",
+    "Building permit filed (B2607858BLDC)"
+   ],
+   [
+    "2026-01-21",
+    "Change-of-use permit filed (B2600937BLDC)"
+   ],
+   [
+    "2026-01-06",
+    "Environmental review (SEPA) filed (B2600142SEPA)"
+   ],
+   [
+    "2025-04-09",
+    "Pre-development conference filed (B25M0042PDEV)"
+   ]
+  ],
+  "city-b25m0044pdev": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2026-05-21",
+    "Demolition permit filed (B2607559DEMO)"
+   ],
+   [
+    "2026-01-09",
+    "Building permit filed (B2600346BLDC)"
+   ],
+   [
+    "2025-04-18",
+    "Pre-development conference filed (B25M0044PDEV)"
+   ]
+  ],
+  "city-b25m0048pdev": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2026-04-02",
+    "Change-of-use permit filed (B2604629BLDC)"
+   ],
+   [
+    "2025-05-07",
+    "Pre-development conference filed (B25M0048PDEV)"
+   ]
+  ],
+  "city-b25m0055pdev": [
+   [
+    "2026-11-28",
+    "Home count added: 53"
+   ]
+  ],
+  "city-b25m0061pdev": [
+   [
+    "2026-12-02",
+    "Home count added: 4"
+   ]
+  ],
+  "city-b25m0066pdev": [
+   [
+    "2026-11-28",
+    "Home count added: 6"
+   ]
+  ],
+  "city-b25m0073pdev": [
+   [
+    "2026-11-28",
+    "Home count added: 8"
+   ]
+  ],
+  "city-b25m0074pdev": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2025-07-09",
+    "Pre-development conference filed (B25M0074PDEV)"
+   ]
+  ],
+  "city-b25m0075pdev": [
+   [
+    "2026-11-28",
+    "Home count added: 14"
+   ]
+  ],
+  "city-b25m0076pdev": [
+   [
+    "2026-11-30",
+    "Demolition permit finaled (B2600930DEMO)"
+   ],
+   [
+    "2026-11-30",
+    "Demolition permit finaled (B2600931DEMO)"
+   ],
+   [
+    "2026-11-30",
+    "Home count added: 6"
+   ],
+   [
+    "2026-01-21",
+    "Demolition permit filed (B2600930DEMO)"
+   ],
+   [
+    "2026-01-21",
+    "Demolition permit filed (B2600931DEMO)"
+   ]
+  ],
+  "city-b25m0085pdev": [
+   [
+    "2026-11-27",
+    "Home count added: 4"
+   ]
+  ],
+  "city-b25m0090pdev": [
+   [
+    "2026-11-30",
+    "Building permit issued (B2600967BLDC)"
+   ],
+   [
+    "2026-01-22",
+    "Building permit filed (B2600967BLDC)"
+   ]
+  ],
+  "city-b25m0091pdev": [
+   [
+    "2026-11-30",
+    "Building permit issued (B2422330BLDC)"
+   ],
+   [
+    "2026-11-30",
+    "Demolition permit finaled (B2616684DEMO)"
+   ],
+   [
+    "2026-11-30",
+    "Demolition permit finaled (B2616960DEMO)"
+   ],
+   [
+    "2026-10-21",
+    "Demolition permit filed (B2616960DEMO)"
+   ],
+   [
+    "2026-10-19",
+    "Demolition permit filed (B2616684DEMO)"
+   ],
+   [
+    "2024-12-17",
+    "Building permit filed (B2422330BLDC)"
+   ]
+  ],
+  "city-b25m0094pdev": [
+   [
+    "2026-11-30",
+    "Demolition permit issued (B2608867DEMO)"
+   ],
+   [
+    "2026-11-30",
+    "Demolition permit issued (B2608869DEMO)"
+   ],
+   [
+    "2026-06-12",
+    "Demolition permit filed (B2608867DEMO)"
+   ],
+   [
+    "2026-06-12",
+    "Demolition permit filed (B2608869DEMO)"
+   ]
+  ],
+  "city-b25m0098pdev": [
+   [
+    "2026-11-27",
+    "Added to the map"
+   ],
+   [
+    "2025-10-07",
+    "Pre-development conference filed (B25M0098PDEV)"
+   ]
+  ],
+  "city-b25m0100pdev": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2025-10-07",
+    "Pre-development conference filed (B25M0100PDEV)"
+   ]
+  ],
+  "city-b25m0111pdev": [
+   [
+    "2026-11-28",
+    "Home count added: 16"
+   ],
+   [
+    "2026-11-27",
+    "Added to the map"
+   ],
+   [
+    "2025-10-29",
+    "Pre-development conference filed (B25M0111PDEV)"
+   ]
+  ],
+  "city-b25m0112pdev": [
+   [
+    "2026-11-30",
+    "Home count added: 3"
+   ]
+  ],
+  "city-b2600346bldc": [
+   [
+    "2026-11-30",
+    "Pre-development conference held (B25M0044PDEV)"
+   ],
+   [
+    "2026-11-30",
+    "Demolition permit issued (B2607559DEMO)"
+   ],
+   [
+    "2026-05-21",
+    "Demolition permit filed (B2607559DEMO)"
+   ],
+   [
+    "2025-04-18",
+    "Pre-development conference filed (B25M0044PDEV)"
+   ]
+  ],
+  "city-b2600511bldc": [
+   [
+    "2026-11-28",
+    "Home count added: 29"
+   ]
+  ],
+  "city-b2600937bldc": [
+   [
+    "2026-11-30",
+    "Pre-development conference held (B25M0042PDEV)"
+   ],
+   [
+    "2026-11-30",
+    "Building permit finaled (B2607858BLDC)"
+   ],
+   [
+    "2026-11-30",
+    "Building permit issued (B2618622BLDC)"
+   ],
+   [
+    "2026-11-18",
+    "Building permit filed (B2618622BLDC)"
+   ],
+   [
+    "2026-05-28",
+    "Building permit filed (B2607858BLDC)"
+   ],
+   [
+    "2025-04-09",
+    "Pre-development conference filed (B25M0042PDEV)"
+   ]
+  ],
+  "city-b2601049bldr": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2026-01-23",
+    "Building permit filed (B2601049BLDR)"
+   ]
+  ],
+  "city-b2603688bldc": [
+   [
+    "2026-11-30",
+    "Pre-development conference held (B25M0030PDEV)"
+   ],
+   [
+    "2026-11-28",
+    "Home count added: 8"
+   ],
+   [
+    "2025-03-21",
+    "Pre-development conference filed (B25M0030PDEV)"
+   ]
+  ],
+  "city-b2603863bldr": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2026-03-18",
+    "Building permit filed (B2603863BLDR)"
+   ]
+  ],
+  "city-b2604501bldc": [
+   [
+    "2026-11-30",
+    "Building permit issued (B2604508BLDC)"
+   ],
+   [
+    "2026-11-27",
+    "Moved to under construction"
+   ],
+   [
+    "2026-03-31",
+    "Building permit filed (B2604508BLDC)"
+   ]
+  ],
+  "city-b2604790bldr": [
+   [
+    "2026-11-28",
+    "Moved to under construction"
+   ]
+  ],
+  "city-b2605532elec": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ]
+  ],
+  "city-b2605737bldr": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2026-04-21",
+    "Building permit filed (B2605737BLDR)"
+   ],
+   [
+    "2026-04-21",
+    "Building permit filed (B2605738BLDR)"
+   ]
+  ],
+  "city-b2606433bldr": [
+   [
+    "2026-11-28",
+    "Moved to under construction"
+   ]
+  ],
+  "city-b2607148bldr": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2026-05-14",
+    "Building permit filed (B2607148BLDR)"
+   ],
+   [
+    "2026-03-19",
+    "Demolition permit filed (B2603904DEMO)"
+   ]
+  ],
+  "city-b2607209bldr": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2026-05-15",
+    "Building permit filed (B2607209BLDR)"
+   ],
+   [
+    "2026-05-15",
+    "Building permit filed (B2607210BLDR)"
+   ],
+   [
+    "2026-05-15",
+    "Building permit filed (B2607212BLDR)"
+   ],
+   [
+    "2026-05-15",
+    "Building permit filed (B2607215BLDR)"
+   ]
+  ],
+  "city-b2608030elec": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ]
+  ],
+  "city-b2612084elec": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2026-04-09",
+    "Pre-development conference filed (B26M0040PDEV)"
+   ],
+   [
+    "2026-04-09",
+    "Pre-development conference filed (B26M0041PDEV)"
+   ]
+  ],
+  "city-b2615342bldc": [
+   [
+    "2026-11-28",
+    "Home count added: 11"
+   ],
+   [
+    "2026-09-28",
+    "Building permit filed (B2615347BLDR)"
+   ]
+  ],
+  "city-b2616976bldr": [
+   [
+    "2026-12-02",
+    "Moved to under construction"
+   ],
+   [
+    "2026-11-30",
+    "Demolition permit issued (B2613613DEMO)"
+   ],
+   [
+    "2026-08-31",
+    "Demolition permit filed (B2613613DEMO)"
+   ]
+  ],
+  "city-b2619205bldr": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2026-12-01",
+    "Building permit filed (B2619205BLDR)"
+   ]
+  ],
+  "city-b26m0015pdev": [
+   [
+    "2026-11-27",
+    "Homes revised from 6 to 12"
+   ]
+  ],
+  "city-b26m0019pdev": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2026-02-24",
+    "Pre-development conference filed (B26M0019PDEV)"
+   ]
+  ],
+  "city-b26m0029pdev": [
+   [
+    "2026-11-28",
+    "Home count added: 24"
+   ]
+  ],
+  "city-b26m0032pdev": [
+   [
+    "2026-11-27",
+    "Added to the map"
+   ],
+   [
+    "2026-03-18",
+    "Pre-development conference filed (B26M0032PDEV)"
+   ]
+  ],
+  "city-b26m0034pdev": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2026-03-27",
+    "Pre-development conference filed (B26M0034PDEV)"
+   ]
+  ],
+  "city-b26m0039pdev": [
+   [
+    "2026-11-27",
+    "Home count added: 18"
+   ]
+  ],
+  "city-b26m0044pdev": [
+   [
+    "2026-11-28",
+    "Home count added: 9"
+   ]
+  ],
+  "city-b26m0050pdev": [
+   [
+    "2026-11-28",
+    "Home count added: 2"
+   ],
+   [
+    "2026-11-27",
+    "Added to the map"
+   ],
+   [
+    "2026-05-05",
+    "Pre-development conference filed (B26M0050PDEV)"
+   ]
+  ],
+  "city-b26m0055pdev": [
+   [
+    "2026-11-28",
+    "Home count added: 6"
+   ]
+  ],
+  "city-b26m0095pdev": [
+   [
+    "2026-11-30",
+    "Demolition permit issued (B2615671DEMO)"
+   ],
+   [
+    "2026-10-02",
+    "Demolition permit filed (B2615671DEMO)"
+   ]
+  ],
+  "city-b26m0099pdev": [
+   [
+    "2026-11-30",
+    "Demolition permit finaled (B2616139DEMO)"
+   ],
+   [
+    "2026-11-30",
+    "Building permit issued (B2617321BLDR)"
+   ],
+   [
+    "2026-10-28",
+    "Building permit filed (B2617321BLDR)"
+   ],
+   [
+    "2026-10-09",
+    "Demolition permit filed (B2616139DEMO)"
+   ]
+  ],
+  "city-b26m0104pdev": [
+   [
+    "2026-11-28",
+    "Home count added: 12"
+   ]
+  ],
+  "city-b26m0112pdev": [
+   [
+    "2026-11-28",
+    "Home count added: 4"
+   ]
+  ],
+  "conversion-126-w-sinto-ave": [
+   [
+    "2026-12-03",
+    "Added to the map"
+   ]
+  ],
+  "conversion-411-w-1st-ave": [
+   [
+    "2026-12-04",
+    "Change-of-use permit finaled (B2415022BLDC)"
+   ],
+   [
+    "2026-12-04",
+    "Change-of-use permit finaled (B2503216BLDC)"
+   ],
+   [
+    "2026-12-04",
+    "Building permit finaled (B2417438BLDC)"
+   ],
+   [
+    "2026-12-03",
+    "Added to the map"
+   ],
+   [
+    "2025-02-27",
+    "Change-of-use permit filed (B2503216BLDC)"
+   ],
+   [
+    "2024-09-30",
+    "Building permit filed (B2417438BLDC)"
+   ],
+   [
+    "2024-08-21",
+    "Change-of-use permit filed (B2415022BLDC)"
+   ]
+  ],
+  "hand-007-project": [
+   [
+    "2026-12-01",
+    "Added to the map"
+   ],
+   [
+    "2024-08-23",
+    "Pre-development conference filed (B24M0105PDEV)"
+   ]
+  ],
+  "hand-1018-e-desmet-ave": [
+   [
+    "2026-12-03",
+    "Added to the map"
+   ],
+   [
+    "2024-11-12",
+    "Pre-development conference filed (B24M0137PDEV)"
+   ]
+  ],
+  "hand-103-w-18th": [
+   [
+    "2026-12-03",
+    "Added to the map"
+   ],
+   [
+    "2026-02-04",
+    "Building permit filed (B2601622BLDR)"
+   ]
+  ],
+  "hand-1527-s-walnut": [
+   [
+    "2026-12-03",
+    "Added to the map"
+   ],
+   [
+    "2026-03-03",
+    "Demolition permit filed (B2603021DEMO)"
+   ],
+   [
+    "2025-12-09",
+    "Building permit filed (B2520147BLDR)"
+   ]
+  ],
+  "hand-1777-e-upriver-dr": [
+   [
+    "2026-12-01",
+    "Added to the map"
+   ]
+  ],
+  "hand-25th-avenue-apartments": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2024-10-16",
+    "Pre-development conference filed (B24M0128PDEV)"
+   ]
+  ],
+  "hand-2827-w-everett-ave": [
+   [
+    "2026-12-03",
+    "Added to the map"
+   ],
+   [
+    "2025-03-19",
+    "Building permit filed (B2504414BLDR)"
+   ],
+   [
+    "2025-02-09",
+    "Building permit filed (B2502258BLDR)"
+   ]
+  ],
+  "hand-3626-e-25th": [
+   [
+    "2026-12-03",
+    "Added to the map"
+   ],
+   [
+    "2026-01-22",
+    "Building permit filed (B2601015BLDR)"
+   ]
+  ],
+  "hand-4214-e-frederick-ave": [
+   [
+    "2026-12-03",
+    "Added to the map"
+   ],
+   [
+    "2024-06-25",
+    "Building permit filed (B2411064BLDR)"
+   ]
+  ],
+  "hand-721-s-ivory": [
+   [
+    "2026-12-03",
+    "Added to the map"
+   ],
+   [
+    "2026-07-14",
+    "Demolition permit filed (B2610740DEMO)"
+   ],
+   [
+    "2026-06-13",
+    "Building permit filed (B2608878BLDR)"
+   ]
+  ],
+  "hand-7811-n-warren-ln": [
+   [
+    "2026-12-03",
+    "Added to the map"
+   ],
+   [
+    "2024-04-17",
+    "Building permit filed (B2406426BLDR)"
+   ]
+  ],
+  "hand-desmet-student-housing": [
+   [
+    "2026-12-03",
+    "Added to the map"
+   ],
+   [
+    "2026-04-14",
+    "Pre-development conference filed (B26M0042PDEV)"
+   ]
+  ],
+  "hand-hifumi-en-housing": [
+   [
+    "2026-12-01",
+    "Added to the map"
+   ]
+  ],
+  "hand-legacy-co-khinda-apartments": [
+   [
+    "2026-11-27",
+    "Added to the map"
+   ],
+   [
+    "2026-07-16",
+    "Change-of-use permit filed (B2610907BLDC)"
+   ]
+  ],
+  "hand-misty-townhomes": [
+   [
+    "2026-12-03",
+    "Added to the map"
+   ],
+   [
+    "2024-05-06",
+    "Pre-development conference filed (B24M0056PDEV)"
+   ]
+  ],
+  "hand-st-agnes-family-haven": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ],
+   [
+    "2026-07-08",
+    "Building permit filed (B2610370BLDC)"
+   ],
+   [
+    "2026-06-08",
+    "Building permit filed (B2608515BLDC)"
+   ],
+   [
+    "2025-11-27",
+    "Grading permit filed (B2519686GRAD)"
+   ],
+   [
+    "2025-08-13",
+    "Building permit filed (B2513640BLDC)"
+   ],
+   [
+    "2025-08-13",
+    "Building permit filed (B2513641BLDC)"
+   ]
+  ],
+  "hand-the-james-apartments-cou-addition": [
+   [
+    "2026-12-01",
+    "Added to the map"
+   ]
+  ],
+  "mfte-1728-e-hartson-ave": [
+   [
+    "2026-11-28",
+    "Added to the map"
+   ]
+  ],
+  "mfte-2002-n-monroe-st": [
+   [
+    "2026-11-28",
+    "Added to the map"
+   ]
+  ],
+  "mfte-2517-e-upriver-dr": [
+   [
+    "2026-12-03",
+    "Moved to complete"
+   ],
+   [
+    "2026-11-28",
+    "Added to the map"
+   ]
+  ],
+  "mfte-3123-e-10th-ave": [
+   [
+    "2026-12-04",
+    "Pre-development conference held (B25M0013PDEV)"
+   ],
+   [
+    "2026-12-03",
+    "Added to the map"
+   ],
+   [
+    "2025-02-20",
+    "Pre-development conference filed (B25M0013PDEV)"
+   ]
+  ],
+  "mfte-3140-e-10th-ave": [
+   [
+    "2026-12-03",
+    "Added to the map"
+   ]
+  ],
+  "mfte-3164-e-10th-ave": [
+   [
+    "2026-12-03",
+    "Added to the map"
+   ]
+  ],
+  "monthly-b2403380bldc": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ]
+  ],
+  "monthly-b24m0090pdev": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ]
+  ],
+  "monthly-b2503736": [
+   [
+    "2026-11-28",
+    "Added to the map"
+   ]
+  ],
+  "p2p-308-w-5th-ave": [
+   [
+    "2026-12-03",
+    "Added to the map"
+   ]
+  ],
+  "plat-14th-ave-ferris-ct": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ]
+  ],
+  "plat-15th-ave-helena-st": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2025-12-10",
+    "Building permit filed (B2520241BLDR)"
+   ],
+   [
+    "2025-12-10",
+    "Building permit filed (B2520242BLDR)"
+   ]
+  ],
+  "plat-15th-avenue": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2026-12-02",
+    "Homes revised from 2 to 1"
+   ]
+  ],
+  "plat-21st-avenue": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2025-06-16",
+    "Building permit filed (B2509711BLDR)"
+   ]
+  ],
+  "plat-37th-avenue-townhomes": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ]
+  ],
+  "plat-4th-avenue-townhomes": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ]
+  ],
+  "plat-8th-ave-duplexes": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ]
+  ],
+  "plat-9th-avenue-townhomes": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ]
+  ],
+  "plat-adams-townhomes": [
+   [
+    "2026-12-02",
+    "Moved to applied"
+   ],
+   [
+    "2026-11-28",
+    "Added to the map"
+   ]
+  ],
+  "plat-agere-homes": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ]
+  ],
+  "plat-ah-land": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2026-12-02",
+    "Homes revised from 2 to 1"
+   ]
+  ],
+  "plat-ah-land-sp": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2026-12-02",
+    "Homes revised from 2 to 1"
+   ]
+  ],
+  "plat-atlantic-cottages-unit-lot-subdivision": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ]
+  ],
+  "plat-avey-townhomes": [
+   [
+    "2026-11-30",
+    "Added to the map"
+   ]
+  ],
+  "plat-baldwin-and-regal": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2026-12-02",
+    "Homes revised from 3 to 2"
+   ],
+   [
+    "2025-02-26",
+    "Building permit filed (B2503134BLDR)"
+   ]
+  ],
+  "plat-bond": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2026-12-02",
+    "Homes revised from 2 to 1"
+   ]
+  ],
+  "plat-chebotarev": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2026-12-02",
+    "Moved to complete"
+   ],
+   [
+    "2026-12-02",
+    "Homes revised from 2 to 1"
+   ],
+   [
+    "2024-02-22",
+    "Building permit filed (B2402977BLDR)"
+   ]
+  ],
+  "plat-chernioglo-2nd-addition": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ]
+  ],
+  "plat-clark-53rd": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ]
+  ],
+  "plat-cliff-drive": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ]
+  ],
+  "plat-cornerstone": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2026-12-02",
+    "Homes revised from 2 to 1"
+   ]
+  ],
+  "plat-costello": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2026-12-02",
+    "Homes revised from 6 to 5"
+   ],
+   [
+    "2026-04-07",
+    "Building permit filed (B2604879BLDR)"
+   ]
+  ],
+  "plat-courtland-avenue": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2026-12-02",
+    "Homes revised from 2 to 1"
+   ]
+  ],
+  "plat-crown-ave-townhomes": [
+   [
+    "2026-12-02",
+    "Moved to applied"
+   ],
+   [
+    "2026-11-28",
+    "Added to the map"
+   ]
+  ],
+  "plat-double-eagle": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ]
+  ],
+  "plat-durkoop-pocket-residential": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2026-12-02",
+    "Homes revised from 4 to 3"
+   ],
+   [
+    "2024-06-16",
+    "Building permit filed (B2410427BLDR)"
+   ]
+  ],
+  "plat-dziubenko": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2026-12-02",
+    "Homes revised from 2 to 1"
+   ]
+  ],
+  "plat-east-5th-ave-townhomes": [
+   [
+    "2026-12-02",
+    "Moved to applied"
+   ],
+   [
+    "2026-11-28",
+    "Added to the map"
+   ]
+  ],
+  "plat-emanuel-unit-lot": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2026-12-02",
+    "Moved to complete"
+   ],
+   [
+    "2026-12-02",
+    "Homes revised from 2 to 1"
+   ],
+   [
+    "2024-07-19",
+    "Building permit filed (B2412743BLDR)"
+   ]
+  ],
+  "plat-everett-ave": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2026-12-02",
+    "Homes revised from 2 to 1"
+   ]
+  ],
+  "plat-garland-avenue": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2026-12-02",
+    "Homes revised from 4 to 3"
+   ]
+  ],
+  "plat-greeley-27th-avenue": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2025-09-03",
+    "Building permit filed (B2514794BLDR)"
+   ],
+   [
+    "2025-09-03",
+    "Building permit filed (B2514795BLDR)"
+   ],
+   [
+    "2025-09-03",
+    "Building permit filed (B2514796BLDR)"
+   ],
+   [
+    "2025-09-03",
+    "Building permit filed (B2514797BLDR)"
+   ]
+  ],
+  "plat-hartson-unit-lot-subdivision": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2026-12-02",
+    "Homes revised from 8 to 7"
+   ]
+  ],
+  "plat-jones": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2026-12-02",
+    "Homes revised from 4 to 3"
+   ]
+  ],
+  "plat-kahrimanovic": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2026-12-02",
+    "Homes revised from 2 to 1"
+   ],
+   [
+    "2025-11-07",
+    "Building permit filed (B2518691BLDR)"
+   ]
+  ],
+  "plat-lacey-townhomes": [
+   [
+    "2026-11-28",
+    "Added to the map"
+   ]
+  ],
+  "plat-lacrosse-townhomes": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ]
+  ],
+  "plat-liberty-ave-duplexes": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ]
+  ],
+  "plat-lincoln-sinto": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2026-12-02",
+    "Homes revised from 2 to 1"
+   ]
+  ],
+  "plat-lincoln-street-subdivision": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ]
+  ],
+  "plat-lincoln-townhomes": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ]
+  ],
+  "plat-lincoln-way": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2026-12-02",
+    "Homes revised from 9 to 8"
+   ],
+   [
+    "2026-06-23",
+    "Building permit filed (B2609428BLDR)"
+   ]
+  ],
+  "plat-locarno": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2026-12-02",
+    "Homes revised from 2 to 1"
+   ]
+  ],
+  "plat-luxury-townhomes": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ]
+  ],
+  "plat-lyons-ave": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ]
+  ],
+  "plat-minnehaha-park-homes": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2026-12-02",
+    "Homes revised from 2 to 1"
+   ]
+  ],
+  "plat-oakbridge-subdivision": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ]
+  ],
+  "plat-palazzo-addition": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2026-12-02",
+    "Homes revised from 2 to 1"
+   ]
+  ],
+  "plat-primrose-lane": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ]
+  ],
+  "plat-radezky": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ]
+  ],
+  "plat-rowan-and-cochran-unit-lot": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2026-05-13",
+    "Building permit filed (B2607116BLDR)"
+   ]
+  ],
+  "plat-rowan-cochran": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2024-02-29",
+    "Building permit filed (B2403326BLDR)"
+   ]
+  ],
+  "plat-schroeder": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ]
+  ],
+  "plat-sherfey-30th-avenue": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2024-07-30",
+    "Building permit filed (B2413546BLDR)"
+   ]
+  ],
+  "plat-shirshin": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2025-03-20",
+    "Building permit filed (B2504504BLDR)"
+   ]
+  ],
+  "plat-siaz": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2026-12-02",
+    "Homes revised from 2 to 1"
+   ]
+  ],
+  "plat-south-hill-townhomes-on-34th-ave": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ]
+  ],
+  "plat-south-riverton": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ]
+  ],
+  "plat-spofford-duplexes": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ]
+  ],
+  "plat-strong-raod-resid-dev": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2026-12-02",
+    "Homes revised from 12 to 11"
+   ]
+  ],
+  "plat-strong-rd": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ]
+  ],
+  "plat-sun-on-summit-townhomes": [
+   [
+    "2026-12-02",
+    "Moved to approved"
+   ],
+   [
+    "2026-11-28",
+    "Added to the map"
+   ]
+  ],
+  "plat-thor-townhomes": [
+   [
+    "2026-12-02",
+    "Moved to applied"
+   ],
+   [
+    "2026-11-28",
+    "Added to the map"
+   ]
+  ],
+  "plat-west-queen-avenue": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2026-09-29",
+    "Building permit filed (B2615418BLDR)"
+   ],
+   [
+    "2026-05-20",
+    "Building permit filed (B2607455BLDR)"
+   ]
+  ],
+  "plat-wolf": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ],
+   [
+    "2026-12-02",
+    "Homes revised from 2 to 1"
+   ]
+  ],
+  "plat-york-duplexes": [
+   [
+    "2026-12-02",
+    "Added to the map"
+   ]
+  ]
+ },
+ "since": "2026-11-26",
+ "snapshot": {
+  "B2606311BLDC": {
+   "permits": {
+    "B2610050BLDR": "Issued",
+    "B2610052BLDR": "Issued",
+    "B2610060BLDR": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 3
+  },
+  "B2606909BLDC": {
+   "permits": {
+    "B25M0097PDEV": "Final",
+    "B2606909BLDC": "Plan Review",
+    "B2612652SEPA": "Closed"
+   },
+   "status": "Applied",
+   "units": 43
+  },
+  "B2607178BLDC": {
+   "permits": {
+    "B2606838SEPA": "Closed",
+    "B2607178BLDC": "Plan Review"
+   },
+   "status": "Applied",
+   "units": 29
+  },
+  "B2607616BLDC": {
+   "permits": {
+    "B2607616BLDC": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 9
+  },
+  "B2609572BLDC": {
+   "permits": {
+    "B25M0014PDEV": "Final",
+    "B2609572BLDC": "Plan Review"
+   },
+   "status": "Applied",
+   "units": 4
+  },
+  "B2609573BLDC": {
+   "permits": {
+    "B2609573BLDC": "Plan Review"
+   },
+   "status": "Applied",
+   "units": 4
+  },
+  "B2609576BLDC": {
+   "permits": {},
+   "status": "Applied",
+   "units": 4
+  },
+  "B2610856BLDC": {
+   "permits": {},
+   "status": "Applied",
+   "units": 200
+  },
+  "B2618273BLDC": {
+   "permits": {},
+   "status": "Applied",
+   "units": 4
+  },
+  "B26M0060PDEV": {
+   "permits": {
+    "B2603962BLDR": "Issued",
+    "B26M0060PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 18
+  },
+  "B26M0062PDEV": {
+   "permits": {
+    "B26M0062PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 10
+  },
+  "B26M0063PDEV": {
+   "permits": {
+    "B26M0063PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 16
+  },
+  "B26M0075PDEV": {
+   "permits": {
+    "B26M0075PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 4
+  },
+  "B26M0087PDEV": {
+   "permits": {},
+   "status": "Pre-Application",
+   "units": 4
+  },
+  "B26M0088PDEV": {
+   "permits": {
+    "B26M0088PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": null
+  },
+  "B26M0111PDEV": {
+   "permits": {
+    "B26M0111PDEV": "Agenda Sent"
+   },
+   "status": "Pre-Application",
+   "units": null
+  },
+  "B26M0117PDEV": {
+   "permits": {
+    "B2615017DEMO": "Issued",
+    "B2615018DEMO": "Issued",
+    "B2615020DEMO": "Issued",
+    "B2615022DEMO": "Issued",
+    "B2616437BLDC": "Issued",
+    "B2616440BLDC": "Issued",
+    "B26M0117PDEV": "Agenda Sent"
+   },
+   "status": "Pre-Application",
+   "units": 6
+  },
+  "B26M0119PDEV": {
+   "permits": {
+    "B26M0119PDEV": "Agenda Sent"
+   },
+   "status": "Pre-Application",
+   "units": 24
+  },
+  "B26M0123PDEV": {
+   "permits": {},
+   "status": "Pre-Application",
+   "units": null
+  },
+  "city-b2321443bldr": {
+   "permits": {
+    "B2321443BLDR": "Issued"
+   },
+   "status": "Approved",
+   "units": 2
+  },
+  "city-b2322189bldc": {
+   "permits": {
+    "B2322189BLDC": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 24
+  },
+  "city-b2322426bldr": {
+   "permits": {
+    "B2322426BLDR": "CO Final",
+    "B2322482BLDR": "CO Final",
+    "B2518742BLDR": "Issued",
+    "B2518745BLDR": "Issued",
+    "B2518747BLDR": "Issued",
+    "B2518749BLDR": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 10
+  },
+  "city-b2400924bldc": {
+   "permits": {
+    "B2400924BLDC": "Issued",
+    "B2400927BLDC": "Issued",
+    "B2400929BLDC": "Issued",
+    "B2400931BLDC": "Issued",
+    "B2400932BLDC": "Issued",
+    "B2400940BLDC": "Issued",
+    "B2400941BLDC": "Issued",
+    "B2400942BLDC": "Issued",
+    "B2400944BLDC": "Issued",
+    "B2400946BLDC": "Issued",
+    "B2615111BLDC": "Plan Review"
+   },
+   "status": "Under Construction",
+   "units": 236
+  },
+  "city-b2404005bldc": {
+   "permits": {
+    "B2404005BLDC": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 96
+  },
+  "city-b2404115bldr": {
+   "permits": {
+    "B2404115BLDR": "Final Inspection Done"
+   },
+   "status": "Complete",
+   "units": 2
+  },
+  "city-b2404320bldc": {
+   "permits": {
+    "B2402242SEPA": "Closed",
+    "B2404320BLDC": "Issued Extended",
+    "B2404321BLDC": "Issued Extended",
+    "B2404322BLDC": "Issued Extended",
+    "B2404323BLDC": "Issued Extended",
+    "B2404324BLDC": "Issued Extended",
+    "B2417768DEMO": "Final",
+    "B2417769DEMO": "Final",
+    "B2417772DEMO": "Final"
+   },
+   "status": "Under Construction",
+   "units": 12
+  },
+  "city-b2404395bldc": {
+   "permits": {
+    "B23M0155PDEV": "Final",
+    "B2402193SEPA": "Closed",
+    "B2404395BLDC": "CO Final",
+    "B2404396BLDC": "CO Final"
+   },
+   "status": "Complete",
+   "units": 30
+  },
+  "city-b2404761bldc": {
+   "permits": {
+    "B2404761BLDC": "Plan Review Approved Extended",
+    "B2404762BLDC": "Plan Review Approved Extended"
+   },
+   "status": "Approved",
+   "units": 48
+  },
+  "city-b2405741bldc": {
+   "permits": {
+    "B2405741BLDC": "Final Inspection Done",
+    "B2405742BLDC": "Final Inspection Done",
+    "B2405744BLDC": "Issued",
+    "B2405746BLDC": "Issued",
+    "B2405751BLDC": "Final Inspection Done",
+    "B2405752BLDC": "Final Inspection Done",
+    "B2405772BLDC": "Issued",
+    "B2405774BLDC": "Issued",
+    "B2405775BLDC": "Issued",
+    "B2406546BLDC": "CO Final",
+    "B2406547BLDC": "CO Final",
+    "B2406548BLDC": "Issued",
+    "B2406550BLDC": "Issued",
+    "B2406551BLDC": "CO Final",
+    "B2406557BLDC": "Issued",
+    "B2406558BLDC": "Issued",
+    "B2406561BLDC": "Issued",
+    "B2406565BLDC": "Issued",
+    "B2406578BLDC": "CO Final",
+    "B2406579BLDC": "Final Inspection Done",
+    "B2406580BLDC": "CO Final",
+    "B2406581BLDC": "CO Final",
+    "B2406582BLDC": "CO Final",
+    "B2420670BLDC": "Final Inspection Done",
+    "B2420673BLDC": "Final Inspection Done",
+    "B2420674BLDC": "Final Inspection Done",
+    "B2420675BLDC": "Final Inspection Done",
+    "B2420676BLDC": "Final Inspection Done",
+    "B2420678BLDC": "Final Inspection Done",
+    "B2420679BLDC": "Final Inspection Done",
+    "B2420680BLDC": "Final Inspection Done",
+    "B2420687BLDC": "Final Inspection Done",
+    "B2420688BLDC": "Final Inspection Done",
+    "B2420690BLDC": "Issued",
+    "B2420692BLDC": "Issued",
+    "B2420693BLDC": "Issued",
+    "B2420696BLDC": "Issued",
+    "B2420697BLDC": "Issued",
+    "B2420698BLDC": "Issued",
+    "B2420699BLDC": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 4
+  },
+  "city-b2406272bldr": {
+   "permits": {
+    "B2406272BLDR": "Issued Extended"
+   },
+   "status": "Under Construction",
+   "units": 2
+  },
+  "city-b2406546bldc": {
+   "permits": {
+    "B2406546BLDC": "CO Final",
+    "B2406547BLDC": "CO Final"
+   },
+   "status": "Complete",
+   "units": 43
+  },
+  "city-b2415962bldc": {
+   "permits": {
+    "B2415962BLDC": "Issued",
+    "B2415964BLDC": "Issued",
+    "B2415965BLDC": "Issued",
+    "B2508653BLDC": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 30
+  },
+  "city-b2415968bldc": {
+   "permits": {
+    "B2408891SEPA": "Closed",
+    "B2415968BLDC": "Plan Review Approved Extended",
+    "B2415969BLDC": "Plan Review Approved Extended",
+    "B24M0021PDEV": "Final"
+   },
+   "status": "Approved",
+   "units": 20
+  },
+  "city-b2417372bldr": {
+   "permits": {
+    "B2417372BLDR": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 2
+  },
+  "city-b2419730bldc": {
+   "permits": {
+    "B2405280DEMO": "Final",
+    "B2405282DEMO": "Final",
+    "B2419730BLDC": "CO Final",
+    "B24M0029PDEV": "Final",
+    "B2512139BLDR": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 5
+  },
+  "city-b2422146bldc": {
+   "permits": {
+    "B2422146BLDC": "Issued"
+   },
+   "status": "Approved",
+   "units": 4
+  },
+  "city-b24m0008pdev": {
+   "permits": {
+    "B24M0008PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 108
+  },
+  "city-b24m0009pdev": {
+   "permits": {
+    "B2413340SEPA": "Closed",
+    "B24M0009PDEV": "Final",
+    "B2505564BLDC": "CO Final",
+    "B2513263DEMO": "Final",
+    "B2513274DEMO": "Final"
+   },
+   "status": "Complete",
+   "units": 42
+  },
+  "city-b24m0013pdev": {
+   "permits": {
+    "B24M0013PDEV": "Final",
+    "Z24-440PSP": "Technically Complete - NoA"
+   },
+   "status": "Pre-Application",
+   "units": 8
+  },
+  "city-b24m0015pdev": {
+   "permits": {
+    "B24M0015PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 8
+  },
+  "city-b24m0021pdev": {
+   "permits": {
+    "B2408891SEPA": "Closed",
+    "B2415968BLDC": "Plan Review Approved Extended",
+    "B2415969BLDC": "Plan Review Approved Extended",
+    "B24M0021PDEV": "Final"
+   },
+   "status": "Approved",
+   "units": 20
+  },
+  "city-b24m0047pdev": {
+   "permits": {
+    "B24M0047PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 2
+  },
+  "city-b24m0048pdev": {
+   "permits": {
+    "B24M0048PDEV": "Final",
+    "B2502889SEPA": "Closed",
+    "B2515747BLDC": "Issued",
+    "B2515748BLDC": "Issued",
+    "B2515749BLDC": "Issued",
+    "B2515751BLDC": "Issued",
+    "B2515757BLDC": "Issued",
+    "B2515760BLDC": "Issued",
+    "B25M0028PDEV": "Final",
+    "B25M0029PDEV": "Final"
+   },
+   "status": "Under Construction",
+   "units": 32
+  },
+  "city-b24m0052pdev": {
+   "permits": {
+    "B24M0052PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 6
+  },
+  "city-b24m0053pdev": {
+   "permits": {
+    "B24M0053PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 6
+  },
+  "city-b24m0055pdev": {
+   "permits": {
+    "B24M0055PDEV": "Final",
+    "B2603394BLDR": "CO Final"
+   },
+   "status": "Pre-Application",
+   "units": 10
+  },
+  "city-b24m0057pdev": {
+   "permits": {
+    "B24M0057PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 4
+  },
+  "city-b24m0094pdev": {
+   "permits": {
+    "B24M0094PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 17
+  },
+  "city-b24m0099pdev": {
+   "permits": {
+    "B24M0099PDEV": "Final",
+    "B2602644BLDC": "Plan Review Approved"
+   },
+   "status": "Approved",
+   "units": 10
+  },
+  "city-b24m0105pdev": {
+   "permits": {
+    "B24M0105PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 64
+  },
+  "city-b24m0111pdev": {
+   "permits": {
+    "B24M0111PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 12
+  },
+  "city-b24m0116pdev": {
+   "permits": {
+    "B24M0116PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 8
+  },
+  "city-b24m0122pdev": {
+   "permits": {
+    "B24M0122PDEV": "Final",
+    "B24M0123PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 30
+  },
+  "city-b24m0129pdev": {
+   "permits": {
+    "B2422039DEMO": "Issued",
+    "B24M0129PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 4
+  },
+  "city-b24m0130pdev": {
+   "permits": {
+    "B24M0130PDEV": "Final",
+    "Z25-428PSP": "Application Submit In Progress"
+   },
+   "status": "Pre-Application",
+   "units": 6
+  },
+  "city-b24m0131pdev": {
+   "permits": {
+    "B24M0131PDEV": "Final",
+    "B26M0104PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 12
+  },
+  "city-b24m0138pdev": {
+   "permits": {
+    "B24M0138PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 2
+  },
+  "city-b24m0145pdev": {
+   "permits": {
+    "B24M0145PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 4
+  },
+  "city-b24m0146pdev": {
+   "permits": {
+    "B24M0146PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 60
+  },
+  "city-b24m0151pdev": {
+   "permits": {
+    "B24M0151PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 5
+  },
+  "city-b2500228bldc": {
+   "permits": {
+    "B2418444DEMO": "Final",
+    "B24M0106PDEV": "Final",
+    "B2500228BLDC": "Issued",
+    "B2603476BLDR": "Issued",
+    "B2606001BLDC": "Issued",
+    "B2608254DEMO": "Final",
+    "B26M0014PDEV": "Final"
+   },
+   "status": "Under Construction",
+   "units": null
+  },
+  "city-b2502198bldc": {
+   "permits": {
+    "B2502198BLDC": "Plan Review Extended"
+   },
+   "status": "Applied",
+   "units": 64
+  },
+  "city-b2502922bldr": {
+   "permits": {
+    "B2502922BLDR": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 2
+  },
+  "city-b2503883elec": {
+   "permits": {
+    "B2416602BLDC": "Final Inspection Done",
+    "B2518123BLDC": "Final Inspection Done"
+   },
+   "status": "Complete",
+   "units": 36
+  },
+  "city-b2504431bldr": {
+   "permits": {
+    "B2504431BLDR": "CO Final"
+   },
+   "status": "Complete",
+   "units": 2
+  },
+  "city-b2504434elec": {
+   "permits": {
+    "B2605288BLDR": "Final Inspection Done"
+   },
+   "status": "Complete",
+   "units": 2
+  },
+  "city-b2505564bldc": {
+   "permits": {
+    "B2413340SEPA": "Closed",
+    "B2505564BLDC": "CO Final",
+    "B2513263DEMO": "Final",
+    "B2513274DEMO": "Final"
+   },
+   "status": "Complete",
+   "units": null
+  },
+  "city-b2505565bldc": {
+   "permits": {
+    "B2505565BLDC": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 4
+  },
+  "city-b2506876bldr": {
+   "permits": {
+    "B2506876BLDR": "CO Final"
+   },
+   "status": "Complete",
+   "units": 2
+  },
+  "city-b2506988bldc": {
+   "permits": {
+    "B2506988BLDC": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 4
+  },
+  "city-b2508117bldc": {
+   "permits": {
+    "B24M0080PDEV": "Final",
+    "B24M0081PDEV": "Final",
+    "B24M0082PDEV": "Final",
+    "B2508117BLDC": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 8
+  },
+  "city-b2510514bldr": {
+   "permits": {
+    "B2510514BLDR": "Issued",
+    "B2510834BLDR": "Issued",
+    "B2510838BLDR": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 3
+  },
+  "city-b2510687bldr": {
+   "permits": {
+    "B2510687BLDR": "Final Inspection Done"
+   },
+   "status": "Complete",
+   "units": 2
+  },
+  "city-b2510792bldr": {
+   "permits": {
+    "B2510553DEMO": "Final",
+    "B2510792BLDR": "CO Final"
+   },
+   "status": "Complete",
+   "units": 2
+  },
+  "city-b2511463bldr": {
+   "permits": {
+    "B2511463BLDR": "CO Final",
+    "B2511464BLDR": "CO Final"
+   },
+   "status": "Complete",
+   "units": 4
+  },
+  "city-b2511997bldc": {
+   "permits": {
+    "B2511997BLDC": "CO Final",
+    "B2512000BLDC": "CO Final",
+    "B2512636BLDC": "Issued",
+    "B2512643BLDC": "Issued",
+    "B2512644BLDC": "CO Final",
+    "B2512647BLDC": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 24
+  },
+  "city-b2512924bldc": {
+   "permits": {
+    "B24M0113PDEV": "Final",
+    "B2512924BLDC": "Issued",
+    "B2512925BLDC": "Issued",
+    "B2512926BLDC": "Issued",
+    "B2609901GRAD": "Issued",
+    "B2611598DEMO": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 47
+  },
+  "city-b2512951bldr": {
+   "permits": {
+    "B2512951BLDR": "CO Final"
+   },
+   "status": "Complete",
+   "units": 2
+  },
+  "city-b2514195bldr": {
+   "permits": {
+    "B2514195BLDR": "Issued"
+   },
+   "status": "Approved",
+   "units": 2
+  },
+  "city-b2515144bldr": {
+   "permits": {
+    "B2515144BLDR": "Issued",
+    "B25M0047PDEV": "Final",
+    "B25M0114PDEV": "Final"
+   },
+   "status": "Approved",
+   "units": 2
+  },
+  "city-b2515401bldc": {
+   "permits": {
+    "B2515401BLDC": "Issued",
+    "B2515403BLDC": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 8
+  },
+  "city-b2515747bldc": {
+   "permits": {
+    "B2502889SEPA": "Closed",
+    "B2515747BLDC": "Issued",
+    "B2515748BLDC": "Issued",
+    "B2515749BLDC": "Issued",
+    "B2515751BLDC": "Issued",
+    "B2515757BLDC": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 32
+  },
+  "city-b2515824bldr": {
+   "permits": {
+    "B2515824BLDR": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 2
+  },
+  "city-b2516195bldc": {
+   "permits": {
+    "B2422585BLDR": "Final Inspection Done",
+    "B2514782SEPA": "Closed",
+    "B2516195BLDC": "Issued",
+    "B2516196BLDC": "Issued",
+    "B2516197BLDC": "Issued",
+    "B2516198BLDC": "Issued",
+    "B2516199BLDC": "Issued",
+    "B2516200BLDC": "Issued",
+    "B2516201BLDC": "Issued",
+    "B2516320BLDC": "Issued",
+    "B2516321BLDC": "Issued",
+    "B2516322BLDC": "Issued",
+    "B2516323BLDC": "Issued"
+   },
+   "status": "Approved",
+   "units": 4
+  },
+  "city-b2516203bldr": {
+   "permits": {
+    "B2516203BLDR": "Final Inspection Done"
+   },
+   "status": "Complete",
+   "units": 2
+  },
+  "city-b2516447bldr": {
+   "permits": {
+    "B2516447BLDR": "CO Final"
+   },
+   "status": "Complete",
+   "units": 2
+  },
+  "city-b2516743bldr": {
+   "permits": {
+    "B2516743BLDR": "Plan Review Approved",
+    "B2516865BLDR": "Plan Review Approved",
+    "Z25-426FSP": "Application Submit In Progress"
+   },
+   "status": "Approved",
+   "units": 2
+  },
+  "city-b2517162bldr": {
+   "permits": {
+    "B2517162BLDR": "CO Final"
+   },
+   "status": "Complete",
+   "units": 2
+  },
+  "city-b2520929bldr": {
+   "permits": {
+    "B2520929BLDR": "CO Final"
+   },
+   "status": "Complete",
+   "units": 2
+  },
+  "city-b25m0010pdev": {
+   "permits": {
+    "B2504980SEPA": "Closed",
+    "B25M0010PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 30
+  },
+  "city-b25m0021pdev": {
+   "permits": {
+    "B25M0021PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 76
+  },
+  "city-b25m0025pdev": {
+   "permits": {
+    "B25M0025PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 8
+  },
+  "city-b25m0030pdev": {
+   "permits": {
+    "B2420980DEMO": "Issued",
+    "B25M0030PDEV": "Final",
+    "B2603688BLDC": "Plan Review Extended"
+   },
+   "status": "Applied",
+   "units": 8
+  },
+  "city-b25m0033pdev": {
+   "permits": {
+    "B25M0033PDEV": "Final",
+    "B2600902DEMO": "Issued",
+    "B2600903DEMO": "Issued"
+   },
+   "status": "Pre-Application",
+   "units": 101
+  },
+  "city-b25m0042pdev": {
+   "permits": {
+    "B25M0042PDEV": "Final",
+    "B2600142SEPA": "Closed",
+    "B2600937BLDC": "Plan Review Extended",
+    "B2607858BLDC": "Final Inspection Done",
+    "B2618622BLDC": "Issued"
+   },
+   "status": "Applied",
+   "units": 40
+  },
+  "city-b25m0044pdev": {
+   "permits": {
+    "B25M0044PDEV": "Final",
+    "B2600346BLDC": "Issued",
+    "B2607559DEMO": "Issued"
+   },
+   "status": "Approved",
+   "units": 82
+  },
+  "city-b25m0048pdev": {
+   "permits": {
+    "B25M0048PDEV": "Final",
+    "B2604629BLDC": "Plan Review"
+   },
+   "status": "Pre-Application",
+   "units": 10
+  },
+  "city-b25m0052pdev": {
+   "permits": {
+    "B25M0052PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": null
+  },
+  "city-b25m0055pdev": {
+   "permits": {
+    "B25M0055PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 53
+  },
+  "city-b25m0061pdev": {
+   "permits": {
+    "B25M0061PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 4
+  },
+  "city-b25m0066pdev": {
+   "permits": {
+    "B25M0066PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 6
+  },
+  "city-b25m0073pdev": {
+   "permits": {
+    "B25M0073PDEV": "Final",
+    "B26M0020PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 8
+  },
+  "city-b25m0074pdev": {
+   "permits": {
+    "B25M0074PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 5
+  },
+  "city-b25m0075pdev": {
+   "permits": {
+    "B25M0075PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 14
+  },
+  "city-b25m0076pdev": {
+   "permits": {
+    "B25M0076PDEV": "Final",
+    "B2600930DEMO": "Final",
+    "B2600931DEMO": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 6
+  },
+  "city-b25m0085pdev": {
+   "permits": {
+    "B25M0085PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 4
+  },
+  "city-b25m0086pdev": {
+   "permits": {
+    "B25M0086PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": null
+  },
+  "city-b25m0090pdev": {
+   "permits": {
+    "B25M0090PDEV": "Final",
+    "B2600967BLDC": "Issued"
+   },
+   "status": "Pre-Application",
+   "units": null
+  },
+  "city-b25m0091pdev": {
+   "permits": {
+    "B2422330BLDC": "Issued",
+    "B25M0091PDEV": "Final",
+    "B2601651SEPA": "Closed",
+    "B2602118BLDC": "Issued",
+    "B2616684DEMO": "Final",
+    "B2616960DEMO": "Final"
+   },
+   "status": "Approved",
+   "units": 24
+  },
+  "city-b25m0093pdev": {
+   "permits": {
+    "B25M0093PDEV": "Final",
+    "B2615271BLDC": "Plan Review",
+    "B26M0096PDEV": "Final"
+   },
+   "status": "Applied",
+   "units": 4
+  },
+  "city-b25m0094pdev": {
+   "permits": {
+    "B25M0094PDEV": "Final",
+    "B2603763BLDC": "Issued",
+    "B2608867DEMO": "Issued",
+    "B2608869DEMO": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 20
+  },
+  "city-b25m0096pdev": {
+   "permits": {
+    "B25M0096PDEV": "Final",
+    "B2601080BLDC": "Issued",
+    "B2601185BLDC": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 12
+  },
+  "city-b25m0098pdev": {
+   "permits": {
+    "B25M0098PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": null
+  },
+  "city-b25m0100pdev": {
+   "permits": {
+    "B25M0100PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 8
+  },
+  "city-b25m0103pdev": {
+   "permits": {
+    "B25M0103PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 18
+  },
+  "city-b25m0111pdev": {
+   "permits": {
+    "B25M0111PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 16
+  },
+  "city-b25m0112pdev": {
+   "permits": {
+    "B25M0112PDEV": "Final",
+    "B2604496BLDC": "Issued",
+    "B2604498BLDC": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 3
+  },
+  "city-b2600346bldc": {
+   "permits": {
+    "B25M0044PDEV": "Final",
+    "B2600346BLDC": "Issued",
+    "B2607559DEMO": "Issued"
+   },
+   "status": "Approved",
+   "units": 82
+  },
+  "city-b2600511bldc": {
+   "permits": {
+    "B2600511BLDC": "Issued"
+   },
+   "status": "Approved",
+   "units": 29
+  },
+  "city-b2600702bldr": {
+   "permits": {
+    "B2600702BLDR": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 2
+  },
+  "city-b2600937bldc": {
+   "permits": {
+    "B25M0042PDEV": "Final",
+    "B2600142SEPA": "Closed",
+    "B2600937BLDC": "Plan Review Extended",
+    "B2607858BLDC": "Final Inspection Done",
+    "B2618622BLDC": "Issued"
+   },
+   "status": "Applied",
+   "units": 40
+  },
+  "city-b2601049bldr": {
+   "permits": {
+    "B2601049BLDR": "Final Inspection Done"
+   },
+   "status": "Complete",
+   "units": 2
+  },
+  "city-b2602644bldc": {
+   "permits": {
+    "B2602644BLDC": "Plan Review Approved"
+   },
+   "status": "Approved",
+   "units": 10
+  },
+  "city-b2602760bldr": {
+   "permits": {
+    "B2602760BLDR": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 2
+  },
+  "city-b2602761bldr": {
+   "permits": {
+    "B2602761BLDR": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 2
+  },
+  "city-b2603688bldc": {
+   "permits": {
+    "B25M0030PDEV": "Final",
+    "B2603688BLDC": "Plan Review Extended"
+   },
+   "status": "Applied",
+   "units": 8
+  },
+  "city-b2603863bldr": {
+   "permits": {
+    "B2603863BLDR": "CO Final"
+   },
+   "status": "Complete",
+   "units": 2
+  },
+  "city-b2604346bldr": {
+   "permits": {
+    "B2604346BLDR": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 2
+  },
+  "city-b2604501bldc": {
+   "permits": {
+    "B2604501BLDC": "Issued",
+    "B2604503BLDC": "Issued",
+    "B2604508BLDC": "Issued",
+    "B2610946GRAD": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 22
+  },
+  "city-b2604790bldr": {
+   "permits": {
+    "B2604790BLDR": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 2
+  },
+  "city-b2605532elec": {
+   "permits": {},
+   "status": "Under Construction",
+   "units": 88
+  },
+  "city-b2605678bldr": {
+   "permits": {
+    "B2605678BLDR": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 2
+  },
+  "city-b2605737bldr": {
+   "permits": {
+    "B2605737BLDR": "Issued",
+    "B2605738BLDR": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 2
+  },
+  "city-b2606433bldr": {
+   "permits": {
+    "B2606433BLDR": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 2
+  },
+  "city-b2607148bldr": {
+   "permits": {
+    "B2603904DEMO": "Final",
+    "B2607148BLDR": "Issued"
+   },
+   "status": "Approved",
+   "units": 2
+  },
+  "city-b2607209bldr": {
+   "permits": {
+    "B2607209BLDR": "Issued",
+    "B2607210BLDR": "Issued",
+    "B2607212BLDR": "Issued",
+    "B2607215BLDR": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 8
+  },
+  "city-b2608030elec": {
+   "permits": {},
+   "status": "Under Construction",
+   "units": 4
+  },
+  "city-b2609293bldr": {
+   "permits": {
+    "B2609293BLDR": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 2
+  },
+  "city-b2609463bldr": {
+   "permits": {
+    "B2609463BLDR": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 2
+  },
+  "city-b2612084elec": {
+   "permits": {
+    "B26M0040PDEV": "Final",
+    "B26M0041PDEV": "Final"
+   },
+   "status": "Under Construction",
+   "units": 156
+  },
+  "city-b2614022bldc": {
+   "permits": {
+    "B2614022BLDC": "Plan Review"
+   },
+   "status": "Applied",
+   "units": 3
+  },
+  "city-b2614510bldc": {
+   "permits": {
+    "B2614510BLDC": "Plan Review"
+   },
+   "status": "Applied",
+   "units": 3
+  },
+  "city-b2615342bldc": {
+   "permits": {
+    "B2615342BLDC": "Plan Review",
+    "B2615344BLDC": "Plan Review",
+    "B2615345BLDC": "Plan Review",
+    "B2615347BLDR": "Plan Review"
+   },
+   "status": "Applied",
+   "units": 11
+  },
+  "city-b2615612bldr": {
+   "permits": {
+    "B2615612BLDR": "Revisions Required"
+   },
+   "status": "Applied",
+   "units": 2
+  },
+  "city-b2616976bldr": {
+   "permits": {
+    "B2613613DEMO": "Issued",
+    "B2616976BLDR": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 2
+  },
+  "city-b2617887bldr": {
+   "permits": {
+    "B2617887BLDR": "Plan Review"
+   },
+   "status": "Applied",
+   "units": 2
+  },
+  "city-b2619205bldr": {
+   "permits": {
+    "B2619205BLDR": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 2
+  },
+  "city-b26m0006pdev": {
+   "permits": {
+    "B26M0006PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": null
+  },
+  "city-b26m0015pdev": {
+   "permits": {
+    "B2618601BLDC": "Pending",
+    "B26M0015PDEV": "Final"
+   },
+   "status": "Applied",
+   "units": 12
+  },
+  "city-b26m0019pdev": {
+   "permits": {
+    "B26M0019PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 6
+  },
+  "city-b26m0022pdev": {
+   "permits": {
+    "B26M0022PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 4
+  },
+  "city-b26m0029pdev": {
+   "permits": {
+    "B26M0029PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 24
+  },
+  "city-b26m0032pdev": {
+   "permits": {
+    "B26M0032PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": null
+  },
+  "city-b26m0034pdev": {
+   "permits": {
+    "B26M0034PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 29
+  },
+  "city-b26m0039pdev": {
+   "permits": {
+    "B2618248BLDC": "Plan Review",
+    "B26M0039PDEV": "Final"
+   },
+   "status": "Applied",
+   "units": 18
+  },
+  "city-b26m0044pdev": {
+   "permits": {
+    "B26M0044PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 9
+  },
+  "city-b26m0050pdev": {
+   "permits": {
+    "B26M0050PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 2
+  },
+  "city-b26m0055pdev": {
+   "permits": {
+    "B26M0055PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 6
+  },
+  "city-b26m0061pdev": {
+   "permits": {
+    "B26M0061PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 2
+  },
+  "city-b26m0091pdev": {
+   "permits": {
+    "B26M0091PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": null
+  },
+  "city-b26m0095pdev": {
+   "permits": {
+    "B2615671DEMO": "Issued",
+    "B26M0095PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": null
+  },
+  "city-b26m0097pdev": {
+   "permits": {
+    "B26M0097PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": null
+  },
+  "city-b26m0099pdev": {
+   "permits": {
+    "B2616139DEMO": "Final",
+    "B2617321BLDR": "Issued",
+    "B26M0099PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": null
+  },
+  "city-b26m0104pdev": {
+   "permits": {
+    "B26M0104PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 12
+  },
+  "city-b26m0109pdev": {
+   "permits": {
+    "B26M0109PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 6
+  },
+  "city-b26m0112pdev": {
+   "permits": {
+    "B26M0112PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 4
+  },
+  "conversion-126-w-sinto-ave": {
+   "permits": {},
+   "status": "Pre-Application",
+   "units": 25
+  },
+  "conversion-411-w-1st-ave": {
+   "permits": {
+    "B2415022BLDC": "CO Final",
+    "B2417438BLDC": "Final Inspection Done",
+    "B2503216BLDC": "CO Final"
+   },
+   "status": "Complete",
+   "units": 17
+  },
+  "cora-townhomes-a": {
+   "permits": {},
+   "status": "Applied",
+   "units": 4
+  },
+  "hand-007-project": {
+   "permits": {
+    "B24M0105PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 64
+  },
+  "hand-1018-e-desmet-ave": {
+   "permits": {
+    "B24M0137PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 4
+  },
+  "hand-103-w-18th": {
+   "permits": {
+    "B2601622BLDR": "Final Inspection Done"
+   },
+   "status": "Complete",
+   "units": 1
+  },
+  "hand-1527-s-walnut": {
+   "permits": {
+    "B2520147BLDR": "Issued",
+    "B2603021DEMO": "Issued"
+   },
+   "status": "Approved",
+   "units": 1
+  },
+  "hand-1777-e-upriver-dr": {
+   "permits": {},
+   "status": "Approved",
+   "units": 31
+  },
+  "hand-25th-avenue-apartments": {
+   "permits": {
+    "B24M0128PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 8
+  },
+  "hand-2827-w-everett-ave": {
+   "permits": {
+    "B2502258BLDR": "Issued",
+    "B2504414BLDR": "Final"
+   },
+   "status": "Approved",
+   "units": 1
+  },
+  "hand-3626-e-25th": {
+   "permits": {
+    "B2601015BLDR": "CO Final"
+   },
+   "status": "Complete",
+   "units": 1
+  },
+  "hand-4214-e-frederick-ave": {
+   "permits": {
+    "B2411064BLDR": "Issued"
+   },
+   "status": "Approved",
+   "units": 1
+  },
+  "hand-721-s-ivory": {
+   "permits": {
+    "B2608878BLDR": "Issued",
+    "B2610740DEMO": "Issued"
+   },
+   "status": "Approved",
+   "units": 1
+  },
+  "hand-7811-n-warren-ln": {
+   "permits": {
+    "B2406426BLDR": "Issued"
+   },
+   "status": "Approved",
+   "units": 1
+  },
+  "hand-desmet-student-housing": {
+   "permits": {
+    "B26M0042PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 4
+  },
+  "hand-hifumi-en-housing": {
+   "permits": {},
+   "status": "Pre-Application",
+   "units": 60
+  },
+  "hand-legacy-co-khinda-apartments": {
+   "permits": {
+    "B2610907BLDC": "Issued"
+   },
+   "status": "Approved",
+   "units": 3
+  },
+  "hand-misty-townhomes": {
+   "permits": {
+    "B24M0056PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 16
+  },
+  "hand-st-agnes-family-haven": {
+   "permits": {
+    "B2513640BLDC": "Final Inspection Done",
+    "B2513641BLDC": "Final Inspection Done",
+    "B2519686GRAD": "Final Inspection Done",
+    "B2608515BLDC": "Final Inspection Done",
+    "B2610370BLDC": "Issued"
+   },
+   "status": "Complete",
+   "units": 48
+  },
+  "hand-the-james-apartments-cou-addition": {
+   "permits": {},
+   "status": "Applied",
+   "units": 140
+  },
+  "mfte-1728-e-hartson-ave": {
+   "permits": {},
+   "status": "Pre-Application",
+   "units": 8
+  },
+  "mfte-2002-n-monroe-st": {
+   "permits": {},
+   "status": "Pre-Application",
+   "units": 43
+  },
+  "mfte-2517-e-upriver-dr": {
+   "permits": {},
+   "status": "Complete",
+   "units": 12
+  },
+  "mfte-3123-e-10th-ave": {
+   "permits": {
+    "B25M0013PDEV": "Final"
+   },
+   "status": "Complete",
+   "units": 4
+  },
+  "mfte-3140-e-10th-ave": {
+   "permits": {},
+   "status": "Complete",
+   "units": 8
+  },
+  "mfte-3164-e-10th-ave": {
+   "permits": {},
+   "status": "Complete",
+   "units": 8
+  },
+  "monthly-b23m0147pdev": {
+   "permits": {},
+   "status": "Pre-Application",
+   "units": 36
+  },
+  "monthly-b2403380bldc": {
+   "permits": {},
+   "status": "Approved",
+   "units": 22
+  },
+  "monthly-b24m0090pdev": {
+   "permits": {},
+   "status": "Pre-Application",
+   "units": 22
+  },
+  "monthly-b2503736": {
+   "permits": {},
+   "status": "Approved",
+   "units": 11
+  },
+  "monthly-b2600350": {
+   "permits": {},
+   "status": "Applied",
+   "units": 31
+  },
+  "monthly-b2601077": {
+   "permits": {},
+   "status": "Approved",
+   "units": 40
+  },
+  "monthly-b26m0031pdev": {
+   "permits": {},
+   "status": "Pre-Application",
+   "units": 111
+  },
+  "p2p-308-w-5th-ave": {
+   "permits": {},
+   "status": "Complete",
+   "units": 210
+  },
+  "plat-14th-ave-ferris-ct": {
+   "permits": {},
+   "status": "Applied",
+   "units": 2
+  },
+  "plat-15th-ave-helena-st": {
+   "permits": {
+    "B2520241BLDR": "CO Final",
+    "B2520242BLDR": "CO Final"
+   },
+   "status": "Complete",
+   "units": 2
+  },
+  "plat-15th-avenue": {
+   "permits": {},
+   "status": "Approved",
+   "units": 1
+  },
+  "plat-21st-avenue": {
+   "permits": {
+    "B2509711BLDR": "Final Inspection Done"
+   },
+   "status": "Under Construction",
+   "units": 3
+  },
+  "plat-37th-avenue-townhomes": {
+   "permits": {},
+   "status": "Approved",
+   "units": 4
+  },
+  "plat-4th-avenue-townhomes": {
+   "permits": {},
+   "status": "Approved",
+   "units": 10
+  },
+  "plat-8th-ave-duplexes": {
+   "permits": {},
+   "status": "Applied",
+   "units": 2
+  },
+  "plat-9th-avenue-townhomes": {
+   "permits": {},
+   "status": "Approved",
+   "units": 1
+  },
+  "plat-adams-townhomes": {
+   "permits": {},
+   "status": "Applied",
+   "units": 3
+  },
+  "plat-agere-homes": {
+   "permits": {},
+   "status": "Applied",
+   "units": 2
+  },
+  "plat-ah-land": {
+   "permits": {},
+   "status": "Applied",
+   "units": 1
+  },
+  "plat-ah-land-sp": {
+   "permits": {},
+   "status": "Applied",
+   "units": 1
+  },
+  "plat-atlantic-cottages-unit-lot-subdivision": {
+   "permits": {},
+   "status": "Applied",
+   "units": 8
+  },
+  "plat-avey-townhomes": {
+   "permits": {},
+   "status": "Pre-Application",
+   "units": 2
+  },
+  "plat-baldwin-and-regal": {
+   "permits": {
+    "B2503134BLDR": "CO Final"
+   },
+   "status": "Under Construction",
+   "units": 2
+  },
+  "plat-bond": {
+   "permits": {},
+   "status": "Approved",
+   "units": 1
+  },
+  "plat-chebotarev": {
+   "permits": {
+    "B2402977BLDR": "CO Final"
+   },
+   "status": "Complete",
+   "units": 1
+  },
+  "plat-chernioglo-2nd-addition": {
+   "permits": {},
+   "status": "Applied",
+   "units": 2
+  },
+  "plat-clark-53rd": {
+   "permits": {},
+   "status": "Applied",
+   "units": 1
+  },
+  "plat-cliff-drive": {
+   "permits": {},
+   "status": "Applied",
+   "units": 2
+  },
+  "plat-cornerstone": {
+   "permits": {},
+   "status": "Applied",
+   "units": 1
+  },
+  "plat-costello": {
+   "permits": {
+    "B2604879BLDR": "CO Final"
+   },
+   "status": "Under Construction",
+   "units": 5
+  },
+  "plat-courtland-avenue": {
+   "permits": {},
+   "status": "Approved",
+   "units": 1
+  },
+  "plat-crown-ave-townhomes": {
+   "permits": {},
+   "status": "Applied",
+   "units": 2
+  },
+  "plat-double-eagle": {
+   "permits": {},
+   "status": "Approved",
+   "units": 2
+  },
+  "plat-durkoop-pocket-residential": {
+   "permits": {
+    "B2410427BLDR": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 3
+  },
+  "plat-dziubenko": {
+   "permits": {},
+   "status": "Applied",
+   "units": 1
+  },
+  "plat-east-5th-ave-townhomes": {
+   "permits": {},
+   "status": "Applied",
+   "units": 4
+  },
+  "plat-emanuel-unit-lot": {
+   "permits": {
+    "B2412743BLDR": "CO Final"
+   },
+   "status": "Complete",
+   "units": 1
+  },
+  "plat-everett-ave": {
+   "permits": {},
+   "status": "Applied",
+   "units": 1
+  },
+  "plat-garland-avenue": {
+   "permits": {},
+   "status": "Applied",
+   "units": 3
+  },
+  "plat-greeley-27th-avenue": {
+   "permits": {
+    "B2514794BLDR": "Issued",
+    "B2514795BLDR": "Issued",
+    "B2514796BLDR": "Issued",
+    "B2514797BLDR": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 5
+  },
+  "plat-hartson-unit-lot-subdivision": {
+   "permits": {},
+   "status": "Applied",
+   "units": 7
+  },
+  "plat-jones": {
+   "permits": {},
+   "status": "Applied",
+   "units": 3
+  },
+  "plat-kahrimanovic": {
+   "permits": {
+    "B2518691BLDR": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 1
+  },
+  "plat-lacey-townhomes": {
+   "permits": {},
+   "status": "Pre-Application",
+   "units": 8
+  },
+  "plat-lacrosse-townhomes": {
+   "permits": {},
+   "status": "Approved",
+   "units": 3
+  },
+  "plat-liberty-ave-duplexes": {
+   "permits": {},
+   "status": "Approved",
+   "units": 2
+  },
+  "plat-lincoln-sinto": {
+   "permits": {},
+   "status": "Approved",
+   "units": 1
+  },
+  "plat-lincoln-street-subdivision": {
+   "permits": {},
+   "status": "Applied",
+   "units": 2
+  },
+  "plat-lincoln-townhomes": {
+   "permits": {},
+   "status": "Applied",
+   "units": 3
+  },
+  "plat-lincoln-way": {
+   "permits": {
+    "B2609428BLDR": "CO Final"
+   },
+   "status": "Under Construction",
+   "units": 8
+  },
+  "plat-locarno": {
+   "permits": {},
+   "status": "Applied",
+   "units": 1
+  },
+  "plat-luxury-townhomes": {
+   "permits": {},
+   "status": "Approved",
+   "units": 2
+  },
+  "plat-lyons-ave": {
+   "permits": {},
+   "status": "Applied",
+   "units": 13
+  },
+  "plat-minnehaha-park-homes": {
+   "permits": {},
+   "status": "Applied",
+   "units": 1
+  },
+  "plat-oakbridge-subdivision": {
+   "permits": {},
+   "status": "Applied",
+   "units": 14
+  },
+  "plat-palazzo-addition": {
+   "permits": {},
+   "status": "Applied",
+   "units": 1
+  },
+  "plat-primrose-lane": {
+   "permits": {},
+   "status": "Approved",
+   "units": 3
+  },
+  "plat-radezky": {
+   "permits": {},
+   "status": "Applied",
+   "units": 2
+  },
+  "plat-rowan-and-cochran-unit-lot": {
+   "permits": {
+    "B2607116BLDR": "CO Final"
+   },
+   "status": "Under Construction",
+   "units": 2
+  },
+  "plat-rowan-cochran": {
+   "permits": {
+    "B2403326BLDR": "CO Final"
+   },
+   "status": "Under Construction",
+   "units": 2
+  },
+  "plat-schroeder": {
+   "permits": {},
+   "status": "Applied",
+   "units": 2
+  },
+  "plat-sherfey-30th-avenue": {
+   "permits": {
+    "B2413546BLDR": "CO Final"
+   },
+   "status": "Under Construction",
+   "units": 2
+  },
+  "plat-shirshin": {
+   "permits": {
+    "B2504504BLDR": "Issued"
+   },
+   "status": "Under Construction",
+   "units": 4
+  },
+  "plat-siaz": {
+   "permits": {},
+   "status": "Approved",
+   "units": 1
+  },
+  "plat-south-hill-townhomes-on-34th-ave": {
+   "permits": {},
+   "status": "Approved",
+   "units": 6
+  },
+  "plat-south-riverton": {
+   "permits": {},
+   "status": "Applied",
+   "units": 5
+  },
+  "plat-spofford-duplexes": {
+   "permits": {},
+   "status": "Approved",
+   "units": 4
+  },
+  "plat-strong-raod-resid-dev": {
+   "permits": {},
+   "status": "Applied",
+   "units": 11
+  },
+  "plat-strong-rd": {
+   "permits": {},
+   "status": "Applied",
+   "units": 12
+  },
+  "plat-sun-on-summit-townhomes": {
+   "permits": {},
+   "status": "Approved",
+   "units": 2
+  },
+  "plat-thor-townhomes": {
+   "permits": {},
+   "status": "Applied",
+   "units": 6
+  },
+  "plat-west-queen-avenue": {
+   "permits": {
+    "B2607455BLDR": "Issued",
+    "B2615418BLDR": "Revisions Required"
+   },
+   "status": "Under Construction",
+   "units": 2
+  },
+  "plat-wolf": {
+   "permits": {},
+   "status": "Applied",
+   "units": 1
+  },
+  "plat-york-duplexes": {
+   "permits": {},
+   "status": "Applied",
+   "units": 2
+  }
+ }
+}

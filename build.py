@@ -44,6 +44,7 @@ import pages
 import milestones
 import pdf_thumbs
 import pipeline_history
+import changes
 import plats
 import houses
 import incentives
@@ -1819,6 +1820,9 @@ def main():
         print(f"Pipeline on {day['date']}: {day['projects']} projects, {day['homes']:,} homes.")
     except Exception as error:  # never let the log stop the build
         warnings.append(f"Could not update data/pipeline-history.csv: {error}")
+    # What changed on each project since the last build (see changes.py),
+    # read by the pages below.
+    soft("What changed", changes.update, projects)
     # A page per project, neighborhood and district, for link previews.
     soft("Project, neighborhood and developer pages", pages.write_all, projects, ".", pages.ORIGIN, totals)
     soft("Build notes", write_build_notes, projects, warnings)

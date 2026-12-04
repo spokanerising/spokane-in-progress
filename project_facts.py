@@ -228,6 +228,11 @@ def field_value(field, p):
         body = f'<a href="{e(field["value"])}" rel="noopener">View application</a>'
     else:
         body = e(field.get("value"))
+    if field.get("label") == "Parking stalls" and is_num(p.get("units")) and p["units"] > 0:
+        stalls = re.sub(r"[^\d.]", "", str(field.get("value") or ""))
+        if stalls and float(stalls) >= 0:
+            per = float(stalls) / p["units"]
+            body += f" · {js_fixed(per, 2) if per < 10 else round(per)} per home"
     note = ""
     if field.get("label") == "Housing units":
         n = units_note(p)
@@ -240,14 +245,15 @@ def field_value(field, p):
     return body + note
 
 
-def spec_section(sid, title, rows, extra="", summary=""):
-    """One section: heading, an optional one-sentence summary, rows, extras."""
+def spec_section(sid, title, rows, extra="", summary="", figure=""):
+    """One section: heading, an optional one-sentence summary (and a small
+    figure under it), rows, extras."""
     body = "".join(f"<dt>{e(LABELS.get(dt, dt))}</dt><dd>{dd}</dd>" for dt, dd in (r for r in rows if r))
     if not body and not extra:
         return ""
     return (f'<section class="psec" id="{sid}" aria-labelledby="h-{sid}">'
             f'<h2 class="psec__hed" id="h-{sid}">{e(title)}</h2>'
-            f'{f"<p class=\"psec__dek\">{summary}</p>" if summary else ""}'
+            f'{f"<p class=\"psec__dek\">{summary}</p>" if summary else ""}{figure}'
             f'{f"<dl class=\"specs\">{body}</dl>" if body else ""}{extra}</section>')
 
 
@@ -391,6 +397,41 @@ def site_summary(p):
         when = "before construction" if p.get("siteUseWhen") == "before" else "now"
         text += f", with {what} on it {when}" if what != "vacant land" else (", vacant before construction" if when != "now" else ", now vacant")
     return e(text + ".")
+
+
+CHANGES_SHOWN = 5
+
+
+def changes_list(lines, since=""):
+    """'What changed': dated lines from changes.py, newest first; five shown,
+    the rest folded."""
+    if not lines:
+        return ""
+    # Several permits on one day read as one line: "5 building permits issued".
+    grouped, seen = [], {}
+    for d, t in lines:
+        base = re.sub(r" \([A-Z0-9]+\)$", "", t)
+        key = (d, base)
+        if key in seen:
+            grouped[seen[key]][2] += 1
+        else:
+            seen[key] = len(grouped)
+            grouped.append([d, t, 1, base])
+    lines = []
+    for d, t, n, base in grouped:
+        if n > 1:
+            words = re.sub(r"\bpermit\b", "permits", base[:1].lower() + base[1:], count=1)
+            t = f"{n} {words}" if words != base[:1].lower() + base[1:] else f"{base} ({n})"
+        lines.append((d, t))
+    def li(d, t):
+        return f'<li><time datetime="{e(d)}">{e(ap_date(d))}</time> <span>{e(t)}</span></li>'
+    first, rest = lines[:CHANGES_SHOWN], lines[CHANGES_SHOWN:]
+    more = (f'<details class="ptable__all"><summary>All {len(lines)} changes</summary><ul class="pchanges">'
+            f'{"".join(li(d, t) for d, t in rest)}</ul></details>') if rest else ""
+    note = (f'<p class="source">Changes the site’s daily check has seen since {e(ap_date(since))}; '
+            'permit filing dates come from the city’s records.</p>') if since else ""
+    return ('<div class="changesbox" id="changes"><h3 class="psec__sub">What changed</h3>'
+            f'<ul class="pchanges">{"".join(li(d, t) for d, t in first)}</ul>{more}{note}</div>')
 
 
 def county_parcel_url(pid):
@@ -615,7 +656,7 @@ class Links:
         return (f'<a href="/by/{e(s)}/">{e(name)}</a> <small class="prov">{n} projects</small>' if n > 1 else e(name))
 
 
-def body(p, links, meta=None, built_at="", today=""):
+def body(p, links, meta=None, built_at="", today="", extra=None):
     """The project's facts from the kicker's line down to the foot, as HTML.
     Returns (lead, sections, foot): the top block, the spec sections and the
     page foot, so the page can put the picture and buttons between them."""
@@ -705,14 +746,17 @@ def body(p, links, meta=None, built_at="", today=""):
     }
     # Order (issue 164): the project's own story first, then the place, then news.
     sections = "".join([
-        spec_section("building", "The building", building + others),
+        spec_section("building", "The building", building + others, summary=extra["rank"] if extra and extra.get("rank") else ""),
         spec_section("incentives", "Incentives", incentives,
                      '<p class="source psec__src">From City Council agendas, the Official Gazette and city reports. '
                      f'{gloss("incentives", "How incentives work")}.</p>') if incentives else "",
         spec_section("people", "Who’s behind it", people),
-        spec_section("progress", "Progress", progress, timeline(p) + permits_table(p), progress_summary(p, today)),
+        spec_section("progress", "Progress", progress,
+                     timeline(p) + permits_table(p) + changes_list((extra or {}).get("changes"), (extra or {}).get("since", "")),
+                     extra["pace"] if extra and "pace" in extra else e(progress_summary(p, today))),
         spec_section("site", "The site", site, tags + section_sources(site_sources), site_summary(p)),
-        spec_section("neighborhood", "The neighborhood", hood, tract_table(p) + section_sources(hood_sources)),
+        spec_section("neighborhood", "The neighborhood", hood, tract_table(p) + section_sources(hood_sources),
+                     *((extra["hood"][0], extra["hood"][1]) if extra and extra.get("hood") else ("", ""))),
         news_section(p),
     ])
 

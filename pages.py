@@ -38,6 +38,7 @@ import math
 import os
 import re
 
+import changes
 import names
 import project_facts as F
 
@@ -353,6 +354,135 @@ def picture(p, street_key):
             f'<figcaption>{caption}</figcaption></figure>')
 
 
+# ---------------------------------------------------------------------------
+# Facts that need every project (issue 164, phase 3): pace against similar
+# projects, rank by homes, the neighborhood's pipeline, and what changed.
+# app.js works out the same rank for the map's panel (projectRank).
+# ---------------------------------------------------------------------------
+
+PACE_GROUP = {"Apartments": "larger", "Senior & group living": "larger", "Conversion or addition": "larger",
+              "Short plat": "plats"}
+PACE_WORDS = {"larger": "apartment buildings and other larger projects", "middle": "middle-housing projects",
+              "plats": "short plats"}
+PACE_SINCE = "2022-01-01"
+PACE_MIN = 10
+
+
+def pace_group(p):
+    return PACE_GROUP.get(p.get("buildingType"), "middle")
+
+
+def median(xs):
+    xs = sorted(xs)
+    n = len(xs)
+    return (xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2) if n else None
+
+
+def pace_tables(projects):
+    """{(group, "Approved" | "Under Construction"): [(id, months)]}: months
+    from the first permit filed to approval, or to the start of construction,
+    for projects first filed since 2022."""
+    out = {}
+    for p in projects:
+        filed, since, st = F.first_filed(p), p.get("statusUpdated") or "", p.get("status")
+        if st not in ("Approved", "Under Construction") or not filed or filed < PACE_SINCE or not since or since < filed:
+            continue
+        out.setdefault((pace_group(p), st), []).append((p["id"], F.months_between(filed, since)))
+    return out
+
+
+def pace_line(p, tables, today):
+    """The Progress summary, with the median for similar projects when there
+    are at least PACE_MIN of them (the project itself left out)."""
+    base = e(F.progress_summary(p, today))
+    st = p.get("status")
+    key = (pace_group(p), "Approved" if st == "Applied" else st)
+    if not base or st not in ("Applied", "Approved", "Under Construction"):
+        return base
+    others = [m for i, m in tables.get(key, []) if i != p.get("id")]
+    if len(others) < PACE_MIN:
+        return base
+    med = round(median(others))
+    what = PACE_WORDS[key[0]]
+    similar = F.gloss("pace", "similar projects")
+    if st == "Applied":
+        return f"{base} {F.gloss('pace', 'Similar projects')} ({what}) were approved a median of {F.span_words(med)} after their first permit."
+    mine = F.months_between(F.first_filed(p), p["statusUpdated"])
+    if abs(mine - med) <= 1:
+        compare = f"about the same as the median for {similar} ({what})"
+    else:
+        compare = f"{'faster' if mine < med else 'slower'} than the median of {F.span_words(med)} for {similar} ({what})"
+    return f"{base[:-1]}, {compare}." if base.endswith(".") else base
+
+
+def ordinal(n):
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
+def rank_of(p, projects):
+    """("3rd", tied, of, where) or None: rank by homes among projects in the
+    pipeline (applied, approved, under construction). Top 10 citywide, else
+    top 3 in its neighborhood (with at least 3 there)."""
+    if p.get("status") not in PIPELINE or units_of(p) <= 0:
+        return None
+    pool = [q for q in projects if q.get("status") in PIPELINE and units_of(q) > 0]
+    more = sum(1 for q in pool if units_of(q) > units_of(p))
+    tied = sum(1 for q in pool if units_of(q) == units_of(p)) > 1
+    if more < 10:
+        return (more + 1, tied, len(pool), None)
+    hood = p.get("neighborhoodCouncil")
+    local = [q for q in pool if hood and q.get("neighborhoodCouncil") == hood]
+    if len(local) >= 3:
+        more = sum(1 for q in local if units_of(q) > units_of(p))
+        if more < 3:
+            return (more + 1, sum(1 for q in local if units_of(q) == units_of(p)) > 1, len(local), hood)
+    return None
+
+
+def rank_line(r):
+    n, tied, of, hood = r
+    size = "largest" if n == 1 else f"{ordinal(n)}-largest"
+    lead = f"{'Tied for the' if tied else 'The'} {F.gloss('pipeline-rank', size)}"
+    where = f"of {of} projects in {hood}’s pipeline" if hood else f"of {of} projects in Spokane’s pipeline"
+    return f"{lead} {e(where)}, by homes."
+
+
+def hood_line(name, items, bucket, links):
+    """'Hillyard has 14 housing projects with 1,120 homes, 300 of them under
+    construction.' and a bar of homes by stage: the neighborhood page's numbers."""
+    homes, _, _, by = area_homes(items, bucket)
+    if not homes:
+        return ""
+    building = by.get("Under Construction", 0)
+    text = (f"{links.hood(name)} has {plural(len(items), 'housing project', 'housing projects')} with "
+            f"{F.comma(homes)} {'home' if homes == 1 else 'homes'}"
+            + (f", {F.comma(building)} of them under construction" if building else "") + ".")
+    parts = [(st, by.get(st, 0)) for st in F.STAGE_NAMES if by.get(st, 0) > 0]
+    words = ", ".join(f"{F.comma(n)} {STAGE_HEAD[st].lower()}" for st, n in parts)
+    bar = "".join(f'<span style="flex:{n} 1 0;background:var(--stage-{F.stage_index(st)})"></span>' for st, n in parts)
+    key = "".join(f'<li><i style="background:var(--stage-{F.stage_index(st)})" aria-hidden="true"></i>{e(STAGE_HEAD[st])} <b class="num">{F.comma(n)}</b></li>'
+                  for st, n in parts)
+    return (text, f'<div class="sbar sbar--mini" role="img" aria-label="Homes in {e(name)} by stage: {e(words)}.">{bar}</div>'
+                  f'<ul class="sbar__key">{key}</ul>')
+
+
+def insights(projects, hoods, tot_hoods, links, today, root):
+    tables = pace_tables(projects)
+    log = changes.load(os.path.join(root, changes.PATH))
+    hood_bits = {n: hood_line(n, items, tot_hoods.get(n), links) for n, items in hoods.items()}
+    out = {}
+    for p in projects:
+        r = rank_of(p, projects)
+        out[p["id"]] = {
+            "rank": rank_line(r) if r else "",
+            "pace": pace_line(p, tables, today),
+            "hood": hood_bits.get(p.get("neighborhoodCouncil")) or "",
+            "changes": changes.lines_for(log, p["id"]),
+            "since": log.get("since") or "",
+        }
+    return out
+
+
 SECTION_NAV = {"building": "Building", "incentives": "Incentives", "people": "People", "progress": "Progress",
                "site": "Site", "neighborhood": "Neighborhood", "news": "News"}
 
@@ -369,7 +499,7 @@ def section_nav(sections):
 def project_main(p, ctx):
     """(kicker html, main html)."""
     links = ctx["links"]
-    lead, sections, foot = F.body(p, links, ctx.get("meta"), "", ctx.get("today", ""))
+    lead, sections, foot = F.body(p, links, ctx.get("meta"), "", ctx.get("today", ""), ctx.get("insights", {}).get(p["id"]))
     where = [e(p["address"])] if p.get("address") else []
     if p.get("neighborhoodCouncil"):
         where.append(links.hood(p["neighborhoodCouncil"]))
@@ -392,7 +522,7 @@ def project_full(p, ctx):
     /p/<id>/full.html and loaded when a reader taps Full details. The panel
     already shows the name, stage, picture, key numbers and incentive tags, so
     this starts at the standfirst. The same F.body() as the page: one renderer."""
-    lead, sections, foot = F.body(p, ctx["links"], ctx.get("meta"), "", ctx.get("today", ""))
+    lead, sections, foot = F.body(p, ctx["links"], ctx.get("meta"), "", ctx.get("today", ""), ctx.get("insights", {}).get(p["id"]))
     return "".join([
         '<div class="pfull__body">',
         f'<p class="standfirst">{e(lead["standfirst"])}</p>' if lead["standfirst"] else "",
@@ -680,6 +810,7 @@ def write_all(projects, root=".", origin=ORIGIN, totals=None, street_key=None, t
     ctx = {"origin": origin, "root": root, "links": links, "projects": ok, "meta": load_meta(root),
            "street_key": street_key, "today": today}
     outlines = load_outlines(root)
+    ctx["insights"] = insights(ok, hoods, (totals or {}).get("hoods") or {}, links, today, root)
 
     for p in ok:
         current["p"].add(p["id"])
