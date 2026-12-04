@@ -493,23 +493,33 @@
    "B22M0123PDEV"
   ],
   "name": "Howard Street Apartments",
-  "address": "",
+  "address": "603 S Howard St",
   "units": 85,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
+  "description": "HOWARD STREET APTS OVER PARKING New Construction",
+  "parcelId": "35191.5201",
   "reportUrl": "",
   "url": "",
   "neighborhood": "",
   "projectType": "",
   "onCityMap": false,
-  "found": [],
-  "confidence": "hand",
-  "unsure": [
-   "no pin"
-  ]
+  "lat": 47.65018,
+  "lng": -117.420542,
+  "found": [
+   {
+    "label": "Pin from the address"
+   },
+   {
+    "label": "Parcel 35191.5201"
+   },
+   {
+    "label": "Read on the city's permit portal (2026-12-03)"
+   }
+  ],
+  "confidence": "sure",
+  "unsure": []
  },
  {
   "key": "B23M0010PDEV",
@@ -518,23 +528,33 @@
    "B23M0010PDEV"
   ],
   "name": "6th & Bishop Apartments",
-  "address": "",
+  "address": "1118 W 6th Ave",
   "units": 85,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
+  "description": "6TH AND BISHOP APARTMENTS New 85-Unit apartment building over parking garage",
+  "parcelId": "35192.4307",
   "reportUrl": "",
   "url": "",
   "neighborhood": "",
   "projectType": "",
   "onCityMap": false,
-  "found": [],
-  "confidence": "hand",
-  "unsure": [
-   "no pin"
-  ]
+  "lat": 47.650523,
+  "lng": -117.428871,
+  "found": [
+   {
+    "label": "Pin from the address"
+   },
+   {
+    "label": "Parcel 35192.4307"
+   },
+   {
+    "label": "Read on the city's permit portal (2026-12-03)"
+   }
+  ],
+  "confidence": "sure",
+  "unsure": []
  },
  {
   "key": "B23M0039PDEV",
@@ -543,23 +563,33 @@
    "B23M0039PDEV"
   ],
   "name": "Kodiak Illinois Apartments",
-  "address": "",
+  "address": "2600 E Illinois Ave",
   "units": 78,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
+  "description": "KODIAK ILLINOIS APARTMENTS -story Apartments totaling 78 units across three buildings.  Type VB Construction and NFPA 13R sprinklers.  Project also includes a clubhouse and garage building.",
+  "parcelId": "35091.2706",
   "reportUrl": "",
   "url": "",
   "neighborhood": "",
   "projectType": "",
   "onCityMap": false,
-  "found": [],
-  "confidence": "hand",
-  "unsure": [
-   "no pin"
-  ]
+  "lat": 47.681027,
+  "lng": -117.371614,
+  "found": [
+   {
+    "label": "Pin from the address"
+   },
+   {
+    "label": "Parcel 35091.2706"
+   },
+   {
+    "label": "Read on the city's permit portal (2026-12-03)"
+   }
+  ],
+  "confidence": "sure",
+  "unsure": []
  },
  {
   "key": "B2316664BLDC",
@@ -636,23 +666,33 @@
    "B23M0026PDEV"
   ],
   "name": "North Wall Multi-Family",
-  "address": "",
+  "address": "1307 N Wall St",
   "units": 46,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
+  "description": "NORTH WALL MULTI-FAMILY New construction of multi-family unit",
+  "parcelId": "35182.0906",
   "reportUrl": "",
   "url": "",
   "neighborhood": "",
   "projectType": "",
   "onCityMap": false,
-  "found": [],
-  "confidence": "hand",
-  "unsure": [
-   "no pin"
-  ]
+  "lat": 47.669511,
+  "lng": -117.422544,
+  "found": [
+   {
+    "label": "Pin from the address"
+   },
+   {
+    "label": "Parcel 35182.0906"
+   },
+   {
+    "label": "Read on the city's permit portal (2026-12-03)"
+   }
+  ],
+  "confidence": "sure",
+  "unsure": []
  },
  {
   "key": "B25M0019PDEV",
@@ -661,22 +701,37 @@
    "B25M0019PDEV"
   ],
   "name": "Perry District Multi-Family",
-  "address": "",
+  "address": "1207 E Newark Ave",
   "units": 43,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Pre-Application",
-  "description": "",
+  "description": "Perry District Multi-Family Demolition of existing structures on 3 parcels, construction of a 4-story apartment building (43 units) with surface parking and site improvements.",
   "parcelId": "",
   "reportUrl": "",
   "url": "",
   "neighborhood": "",
   "projectType": "",
   "onCityMap": false,
-  "found": [],
-  "confidence": "hand",
+  "stories": 4,
+  "lat": 47.649271,
+  "lng": -117.392426,
+  "found": [
+   {
+    "label": "Pin from the address"
+   },
+   {
+    "label": "Read on the city's permit portal (2026-12-03)"
+   }
+  ],
+  "partOf": {
+   "id": "monthly-b2601077",
+   "name": "Perry District Apartments"
+  },
+  "confidence": "likely",
   "unsure": [
-   "no pin"
+   "may be part of Perry District Apartments",
+   "no parcel"
   ]
  },
  {
@@ -711,23 +766,34 @@
    "B23M0140PDEV"
   ],
   "name": "Cozza Terrace",
-  "address": "",
+  "address": "41 E Cozza Dr",
   "units": 33,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
+  "description": "COZZA TERRACE 33 unit, 3-story, walk-up apartment building",
+  "parcelId": "36292.0005",
   "reportUrl": "",
   "url": "",
   "neighborhood": "",
   "projectType": "",
   "onCityMap": false,
-  "found": [],
-  "confidence": "hand",
-  "unsure": [
-   "no pin"
-  ]
+  "stories": 3,
+  "lat": 47.725279,
+  "lng": -117.409191,
+  "found": [
+   {
+    "label": "Pin from the address"
+   },
+   {
+    "label": "Parcel 36292.0005"
+   },
+   {
+    "label": "Read on the city's permit portal (2026-12-03)"
+   }
+  ],
+  "confidence": "sure",
+  "unsure": []
  },
  {
   "key": "B23M0047PDEV",
@@ -736,23 +802,33 @@
    "B23M0047PDEV"
   ],
   "name": "Thor Project (8 Fourplexes)",
-  "address": "",
+  "address": "3303 E 9th Ave",
   "units": 32,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
+  "description": "THORE PROJECT Eight 4-plexes attached or detached townhouse style",
+  "parcelId": "35223.0916",
   "reportUrl": "",
   "url": "",
   "neighborhood": "",
   "projectType": "",
   "onCityMap": false,
-  "found": [],
-  "confidence": "hand",
-  "unsure": [
-   "no pin"
-  ]
+  "lat": 47.64758,
+  "lng": -117.361671,
+  "found": [
+   {
+    "label": "Pin from the address"
+   },
+   {
+    "label": "Parcel 35223.0916"
+   },
+   {
+    "label": "Read on the city's permit portal (2026-12-03)"
+   }
+  ],
+  "confidence": "sure",
+  "unsure": []
  },
  {
   "key": "B23M0068PDEV",
@@ -761,22 +837,38 @@
    "B23M0068PDEV"
   ],
   "name": "Palouse Landing (8 Fourplexes)",
-  "address": "",
+  "address": "3227 E 53rd AVE",
   "units": 32,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
+  "description": "PALOUSE LANDING ON 53RD Short Plat existing parcels into 8 BOCA 4plex lots and one remainder lot.  Phase 2 of project would be a plat to create additional townhome units.",
+  "parcelId": "34032.9179",
   "reportUrl": "",
   "url": "",
   "neighborhood": "",
   "projectType": "",
   "onCityMap": false,
-  "found": [],
-  "confidence": "hand",
+  "lat": 47.605866,
+  "lng": -117.363023,
+  "found": [
+   {
+    "label": "Pin from the address"
+   },
+   {
+    "label": "Parcel 34032.9179"
+   },
+   {
+    "label": "Read on the city's permit portal (2026-12-03)"
+   }
+  ],
+  "partOf": {
+   "id": "plat-clark-53rd",
+   "name": "Clark 53rd"
+  },
+  "confidence": "likely",
   "unsure": [
-   "no pin"
+   "may be part of Clark 53rd"
   ]
  },
  {
@@ -786,22 +878,31 @@
    "B24M0010PDEV"
   ],
   "name": "Summit 32",
-  "address": "",
+  "address": "2471 W Clarke Ave",
   "units": 32,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Pre-Application",
-  "description": "",
+  "description": "Summit 32 Construct a 32 unit Multi-Family building",
   "parcelId": "",
   "reportUrl": "",
   "url": "",
   "neighborhood": "",
   "projectType": "",
   "onCityMap": false,
-  "found": [],
-  "confidence": "hand",
+  "lat": 47.65816,
+  "lng": -117.448763,
+  "found": [
+   {
+    "label": "Pin from the address"
+   },
+   {
+    "label": "Read on the city's permit portal (2026-12-03)"
+   }
+  ],
+  "confidence": "likely",
   "unsure": [
-   "no pin"
+   "no parcel"
   ]
  },
  {
@@ -811,23 +912,33 @@
    "B23M0126PDEV"
   ],
   "name": "Summit View Townhouses (31)",
-  "address": "",
+  "address": "2725 W College Ave",
   "units": 31,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
+  "description": "SUMMIT VIEW TOWNHOMES New construction of pocket style attached housing development per BOCA standards. We anticipate providing tracts or private access aisles for utilities and access through the site.",
+  "parcelId": "25133.0517",
   "reportUrl": "",
   "url": "",
   "neighborhood": "",
   "projectType": "",
   "onCityMap": false,
-  "found": [],
-  "confidence": "hand",
-  "unsure": [
-   "no pin"
-  ]
+  "lat": 47.663309,
+  "lng": -117.452394,
+  "found": [
+   {
+    "label": "Pin from the address"
+   },
+   {
+    "label": "Parcel 25133.0517"
+   },
+   {
+    "label": "Read on the city's permit portal (2026-12-03)"
+   }
+  ],
+  "confidence": "sure",
+  "unsure": []
  },
  {
   "key": "B23M0061PDEV",
@@ -836,23 +947,34 @@
    "B23M0061PDEV"
   ],
   "name": "Lidgerwood Apartments",
-  "address": "",
+  "address": "6228 N Lidgerwood St",
   "units": 27,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
+  "description": "6228 N. LIDGERWOOD ST. APARTMENTS New construction of 3-Story apartments.  27 units (13 two-bed, 9 one-bed) with on-site parking.",
+  "parcelId": "36322.0424",
   "reportUrl": "",
   "url": "",
   "neighborhood": "",
   "projectType": "",
   "onCityMap": false,
-  "found": [],
-  "confidence": "hand",
-  "unsure": [
-   "no pin"
-  ]
+  "stories": 3,
+  "lat": 47.714898,
+  "lng": -117.405516,
+  "found": [
+   {
+    "label": "Pin from the address"
+   },
+   {
+    "label": "Parcel 36322.0424"
+   },
+   {
+    "label": "Read on the city's permit portal (2026-12-03)"
+   }
+  ],
+  "confidence": "sure",
+  "unsure": []
  },
  {
   "key": "B23M0139PDEV",
@@ -861,23 +983,33 @@
    "B23M0139PDEV"
   ],
   "name": "RiverPoint Multi-Family",
-  "address": "",
+  "address": "639 N Riverpoint Blvd",
   "units": 25,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
+  "description": "RIVERPOINT MULTIFAMILY Construction of a new five (5) story multi-family residential structure of Type V-A construction, NFPA 13 sprinklers, and fire alarm.",
+  "parcelId": "35173.2810",
   "reportUrl": "",
   "url": "",
   "neighborhood": "",
   "projectType": "",
   "onCityMap": false,
-  "found": [],
-  "confidence": "hand",
-  "unsure": [
-   "no pin"
-  ]
+  "lat": 47.663126,
+  "lng": -117.40569,
+  "found": [
+   {
+    "label": "Pin from the address"
+   },
+   {
+    "label": "Parcel 35173.2810"
+   },
+   {
+    "label": "Read on the city's permit portal (2026-12-03)"
+   }
+  ],
+  "confidence": "sure",
+  "unsure": []
  },
  {
   "key": "B22M0105PDEV",
@@ -886,22 +1018,38 @@
    "B22M0105PDEV"
   ],
   "name": "7601 Development-6 Fourplexes",
-  "address": "",
+  "address": "7650 N A St",
   "units": 24,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
+  "description": "7601 DEVELOPMENT- New Address of 7650 North A St. Demolition of existing structure and short plat with multifamily construction on each lot",
+  "parcelId": "26252.0064",
   "reportUrl": "",
   "url": "",
   "neighborhood": "",
   "projectType": "",
   "onCityMap": false,
-  "found": [],
-  "confidence": "hand",
+  "lat": 47.727324,
+  "lng": -117.453847,
+  "found": [
+   {
+    "label": "Pin from the address"
+   },
+   {
+    "label": "Parcel 26252.0064"
+   },
+   {
+    "label": "Read on the city's permit portal (2026-12-03)"
+   }
+  ],
+  "partOf": {
+   "id": "city-b2404320bldc",
+   "name": "5M Apartments Bldg A"
+  },
+  "confidence": "likely",
   "unsure": [
-   "no pin"
+   "may be part of 5M Apartments Bldg A"
   ]
  },
  {
@@ -946,23 +1094,33 @@
    "B23M0040PDEV"
   ],
   "name": "Kodiak Vanetta Apartments",
-  "address": "",
+  "address": "2006 E Vanetta Ave",
   "units": 16,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
+  "description": "KODIAK VANETTA APARTMENTS New construction of 4-plexes",
+  "parcelId": "36283.0319",
   "reportUrl": "",
   "url": "",
   "neighborhood": "",
   "projectType": "",
   "onCityMap": false,
-  "found": [],
-  "confidence": "hand",
-  "unsure": [
-   "no pin"
-  ]
+  "lat": 47.72018,
+  "lng": -117.380005,
+  "found": [
+   {
+    "label": "Pin from the address"
+   },
+   {
+    "label": "Parcel 36283.0319"
+   },
+   {
+    "label": "Read on the city's permit portal (2026-12-03)"
+   }
+  ],
+  "confidence": "sure",
+  "unsure": []
  },
  {
   "key": "B24M0121PDEV",
@@ -1009,23 +1167,33 @@
    "B23M0054PDEV"
   ],
   "name": "Sanson 6-plexes (2)",
-  "address": "",
+  "address": "3014 E Sanson Ave",
   "units": 12,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
+  "description": "3014 E. SANSON 6-PLEX Demolish existing structure and build two 6 plexes on the lot.",
+  "parcelId": "36343.0604",
   "reportUrl": "",
   "url": "",
   "neighborhood": "",
   "projectType": "",
   "onCityMap": false,
-  "found": [],
-  "confidence": "hand",
-  "unsure": [
-   "no pin"
-  ]
+  "lat": 47.706748,
+  "lng": -117.365649,
+  "found": [
+   {
+    "label": "Pin from the address"
+   },
+   {
+    "label": "Parcel 36343.0604"
+   },
+   {
+    "label": "Read on the city's permit portal (2026-12-03)"
+   }
+  ],
+  "confidence": "sure",
+  "unsure": []
  },
  {
   "key": "B23M0056PDEV",
@@ -1034,23 +1202,33 @@
    "B23M0056PDEV"
   ],
   "name": "Augusta 6-plexes (2)",
-  "address": "",
+  "address": "1624 W Augusta Ave",
   "units": 12,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
+  "description": "1624 W. AUGUSTA 6-PLEXES Demolish existing structure and build two 6 plexes on the lot.",
+  "parcelId": "25124.6009",
   "reportUrl": "",
   "url": "",
   "neighborhood": "",
   "projectType": "",
   "onCityMap": false,
-  "found": [],
-  "confidence": "hand",
-  "unsure": [
-   "no pin"
-  ]
+  "lat": 47.673468,
+  "lng": -117.436537,
+  "found": [
+   {
+    "label": "Pin from the address"
+   },
+   {
+    "label": "Parcel 25124.6009"
+   },
+   {
+    "label": "Read on the city's permit portal (2026-12-03)"
+   }
+  ],
+  "confidence": "sure",
+  "unsure": []
  },
  {
   "key": "B23M0132PDEV",
@@ -1059,23 +1237,33 @@
    "B23M0132PDEV"
   ],
   "name": "West 2nd Avenue Apartments",
-  "address": "",
+  "address": "502 W 2nd Ave",
   "units": 12,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
+  "description": "WEST 2ND AVENUE APARTMENTS Office to apartment conversion",
+  "parcelId": "35191.2704",
   "reportUrl": "",
   "url": "",
   "neighborhood": "",
   "projectType": "",
   "onCityMap": false,
-  "found": [],
-  "confidence": "hand",
-  "unsure": [
-   "no pin"
-  ]
+  "lat": 47.654642,
+  "lng": -117.419779,
+  "found": [
+   {
+    "label": "Pin from the address"
+   },
+   {
+    "label": "Parcel 35191.2704"
+   },
+   {
+    "label": "Read on the city's permit portal (2026-12-03)"
+   }
+  ],
+  "confidence": "sure",
+  "unsure": []
  },
  {
   "key": "B23M0009PDEV",
@@ -1084,23 +1272,33 @@
    "B23M0009PDEV"
   ],
   "name": "Monroe Lofts",
-  "address": "",
+  "address": "1306 N Monroe St",
   "units": 11,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
+  "description": "MONROE LOFTS Renovation of a funeral home to apartments",
+  "parcelId": "35182.1104",
   "reportUrl": "",
   "url": "",
   "neighborhood": "",
   "projectType": "",
   "onCityMap": false,
-  "found": [],
-  "confidence": "hand",
-  "unsure": [
-   "no pin"
-  ]
+  "lat": 47.669416,
+  "lng": -117.426401,
+  "found": [
+   {
+    "label": "Pin from the address"
+   },
+   {
+    "label": "Parcel 35182.1104"
+   },
+   {
+    "label": "Read on the city's permit portal (2026-12-03)"
+   }
+  ],
+  "confidence": "sure",
+  "unsure": []
  },
  {
   "key": "B23M0087PDEV",
@@ -1109,22 +1307,42 @@
    "B23M0087PDEV"
   ],
   "name": "Perry Two 9-Plex",
-  "address": "",
+  "address": "1728 E Hartson Ave",
   "units": 9,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
+  "description": "PERRY TWO Construction of 9-Plex",
+  "parcelId": "35213.1820",
   "reportUrl": "",
   "url": "",
   "neighborhood": "",
   "projectType": "",
   "onCityMap": false,
-  "found": [],
-  "confidence": "hand",
+  "lat": 47.649757,
+  "lng": -117.384752,
+  "found": [
+   {
+    "label": "Pin from the address"
+   },
+   {
+    "label": "Parcel 35213.1820"
+   },
+   {
+    "label": "MFTE contract (2025-10, 8 homes)",
+    "url": "https://static.spokanecity.org/documents/officialgazettes/2025/10/official-gazette-2025-10-22.pdf"
+   },
+   {
+    "label": "Read on the city's permit portal (2026-12-03)"
+   }
+  ],
+  "partOf": {
+   "id": "plat-hartson-unit-lot-subdivision",
+   "name": "Hartson Unit Lot Subdivision"
+  },
+  "confidence": "likely",
   "unsure": [
-   "no pin"
+   "may be part of Hartson Unit Lot Subdivision"
   ]
  },
  {
@@ -1134,23 +1352,33 @@
    "B23M0074PDEV"
   ],
   "name": "West 15th Low Intensity Development",
-  "address": "",
+  "address": "209 W 15th Ave",
   "units": 8,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
+  "description": "WEST 15TH LOW INTENSITY RESIDENTIAL Conversion of existing double-lot into two parcels for low-intensity residential development.BLA required in addition to demolition permitting.",
+  "parcelId": "35301.0702",
   "reportUrl": "",
   "url": "",
   "neighborhood": "",
   "projectType": "",
   "onCityMap": false,
-  "found": [],
-  "confidence": "hand",
-  "unsure": [
-   "no pin"
-  ]
+  "lat": 47.641592,
+  "lng": -117.414845,
+  "found": [
+   {
+    "label": "Pin from the address"
+   },
+   {
+    "label": "Parcel 35301.0702"
+   },
+   {
+    "label": "Read on the city's permit portal (2026-12-03)"
+   }
+  ],
+  "confidence": "sure",
+  "unsure": []
  },
  {
   "key": "B2406223BLDC",
@@ -1278,23 +1506,33 @@
    "B23M0072PDEV"
   ],
   "name": "Martin Street Duplexes",
-  "address": "",
+  "address": "2101 E 30th Ave",
   "units": 6,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
+  "description": "MARTIN STREET DUPLEXES Construct 3 single family units on a single parcel, to be leased.",
+  "parcelId": "35332.0010",
   "reportUrl": "",
   "url": "",
   "neighborhood": "",
   "projectType": "",
   "onCityMap": false,
-  "found": [],
-  "confidence": "hand",
-  "unsure": [
-   "no pin"
-  ]
+  "lat": 47.627146,
+  "lng": -117.379652,
+  "found": [
+   {
+    "label": "Pin from the address"
+   },
+   {
+    "label": "Parcel 35332.0010"
+   },
+   {
+    "label": "Read on the city's permit portal (2026-12-03)"
+   }
+  ],
+  "confidence": "sure",
+  "unsure": []
  },
  {
   "key": "B23M0092PDEV",
@@ -1303,23 +1541,33 @@
    "B23M0092PDEV"
   ],
   "name": "Varner Townhouses",
-  "address": "",
+  "address": "716 E Wellesley Ave",
   "units": 6,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
+  "description": "VARNER TOWNHOUSE The scope of work will include demolishing the existing residence and construction of an attached house/ townhouse per BOCA standards.",
+  "parcelId": "35051.0403",
   "reportUrl": "",
   "url": "",
   "neighborhood": "",
   "projectType": "",
   "onCityMap": false,
-  "found": [],
-  "confidence": "hand",
-  "unsure": [
-   "no pin"
-  ]
+  "lat": 47.700528,
+  "lng": -117.398584,
+  "found": [
+   {
+    "label": "Pin from the address"
+   },
+   {
+    "label": "Parcel 35051.0403"
+   },
+   {
+    "label": "Read on the city's permit portal (2026-12-03)"
+   }
+  ],
+  "confidence": "sure",
+  "unsure": []
  },
  {
   "key": "B23M0106PDEV",
@@ -1328,23 +1576,37 @@
    "B23M0106PDEV"
   ],
   "name": "28th Ave Multi-Family (Duplex & 4-Plex)",
-  "address": "",
+  "address": "3137 E 28th Ave",
   "units": 6,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
+  "description": "28TH AVENUE MULTI-FAMILY-DUPLEX DEVELOPMENT Short plat and development of one 4-plex and one duplex",
+  "parcelId": "35273.0415",
   "reportUrl": "",
   "url": "",
   "neighborhood": "",
   "projectType": "",
   "onCityMap": false,
-  "found": [],
-  "confidence": "hand",
-  "unsure": [
-   "no pin"
-  ]
+  "lat": 47.629573,
+  "lng": -117.36423,
+  "plat": "DDT Short Plat",
+  "found": [
+   {
+    "label": "Pin from the address"
+   },
+   {
+    "label": "Parcel 35273.0415"
+   },
+   {
+    "label": "Plat: DDT Short Plat"
+   },
+   {
+    "label": "Read on the city's permit portal (2026-12-03)"
+   }
+  ],
+  "confidence": "sure",
+  "unsure": []
  },
  {
   "key": "B23M0108PDEV",
@@ -1353,23 +1615,33 @@
    "B23M0108PDEV"
   ],
   "name": "12th Avenue Multi-Family",
-  "address": "",
-  "units": 5,
+  "address": "1125 S Cedar St",
+  "units": 1,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
+  "description": "12TH AVENUE MULTI-FAMILY New 4-unit multifamily structure with detached ADU and associated site work",
+  "parcelId": "35193.1711",
   "reportUrl": "",
   "url": "",
   "neighborhood": "",
-  "projectType": "",
+  "projectType": "House + ADU",
   "onCityMap": false,
-  "found": [],
-  "confidence": "hand",
-  "unsure": [
-   "no pin"
-  ]
+  "lat": 47.644622,
+  "lng": -117.432024,
+  "found": [
+   {
+    "label": "Pin from the address"
+   },
+   {
+    "label": "Parcel 35193.1711"
+   },
+   {
+    "label": "Read on the city's permit portal (2026-12-03)"
+   }
+  ],
+  "confidence": "sure",
+  "unsure": []
  },
  {
   "key": "B2322036BLDC",
@@ -1409,23 +1681,37 @@
    "B23M0067PDEV"
   ],
   "name": "30th & Ray Apartments",
-  "address": "",
+  "address": "3203 E 30th Ave",
   "units": 4,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
+  "description": "30TH & RAY APARTMENTS New construction of four-unit building.",
+  "parcelId": "35342.0502",
   "reportUrl": "",
   "url": "",
   "neighborhood": "",
   "projectType": "",
   "onCityMap": false,
-  "found": [],
-  "confidence": "hand",
-  "unsure": [
-   "no pin"
-  ]
+  "lat": 47.627311,
+  "lng": -117.362928,
+  "plat": "Life on 30th Final Short Plat",
+  "found": [
+   {
+    "label": "Pin from the address"
+   },
+   {
+    "label": "Parcel 35342.0502"
+   },
+   {
+    "label": "Plat: Life on 30th Final Short Plat"
+   },
+   {
+    "label": "Read on the city's permit portal (2026-12-03)"
+   }
+  ],
+  "confidence": "sure",
+  "unsure": []
  },
  {
   "key": "B23M0069PDEV",
@@ -1434,22 +1720,38 @@
    "B23M0069PDEV"
   ],
   "name": "Lacrosse Avenue 4-Plex",
-  "address": "",
+  "address": "227 E Lacrosse Ave",
   "units": 4,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
+  "description": "LACROSSE AVE. SITE IMPROVEMENTS Site development",
+  "parcelId": "35052.2721",
   "reportUrl": "",
   "url": "",
   "neighborhood": "",
   "projectType": "",
   "onCityMap": false,
-  "found": [],
-  "confidence": "hand",
+  "lat": 47.695533,
+  "lng": -117.406286,
+  "found": [
+   {
+    "label": "Pin from the address"
+   },
+   {
+    "label": "Parcel 35052.2721"
+   },
+   {
+    "label": "Read on the city's permit portal (2026-12-03)"
+   }
+  ],
+  "partOf": {
+   "id": "city-b2422146bldc",
+   "name": "Bosewell 4-Plex"
+  },
+  "confidence": "likely",
   "unsure": [
-   "no pin"
+   "may be part of Bosewell 4-Plex"
   ]
  },
  {
@@ -1459,23 +1761,33 @@
    "B23M0117PDEV"
   ],
   "name": "1914 W Bridge 4-Plex",
-  "address": "",
+  "address": "1914 W Bridge Ave",
   "units": 4,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
+  "description": "1914 W. BRIDGE 4-PLEX A 4-plex building.",
+  "parcelId": "25134.1709",
   "reportUrl": "",
   "url": "",
   "neighborhood": "",
   "projectType": "",
   "onCityMap": false,
-  "found": [],
-  "confidence": "hand",
-  "unsure": [
-   "no pin"
-  ]
+  "lat": 47.662736,
+  "lng": -117.44102,
+  "found": [
+   {
+    "label": "Pin from the address"
+   },
+   {
+    "label": "Parcel 25134.1709"
+   },
+   {
+    "label": "Read on the city's permit portal (2026-12-03)"
+   }
+  ],
+  "confidence": "sure",
+  "unsure": []
  },
  {
   "key": "B23M0098PDEV",
@@ -1484,23 +1796,33 @@
    "B23M0098PDEV"
   ],
   "name": "Townhouses on Greene",
-  "address": "",
+  "address": "429 S Greene St",
   "units": 3,
   "estCost": null,
   "date": "2026-03-01",
   "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
+  "description": "429 S. GREENE MULTI-FAMILY TOWNHOUSE DEVELOPMENT Construct 3 to 4 townhouse style buildings changing zoning from R2 to R3 or R$",
+  "parcelId": "35222.3711",
   "reportUrl": "",
   "url": "",
   "neighborhood": "",
   "projectType": "",
   "onCityMap": false,
-  "found": [],
-  "confidence": "hand",
-  "unsure": [
-   "no pin"
-  ]
+  "lat": 47.651889,
+  "lng": -117.364151,
+  "found": [
+   {
+    "label": "Pin from the address"
+   },
+   {
+    "label": "Parcel 35222.3711"
+   },
+   {
+    "label": "Read on the city's permit portal (2026-12-03)"
+   }
+  ],
+  "confidence": "sure",
+  "unsure": []
  },
  {
   "key": "B2315589BLDR",

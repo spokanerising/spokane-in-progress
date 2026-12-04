@@ -101,37 +101,37 @@
  "groups": 7,
  "groupedRows": 52,
  "items": 68,
- "partOf": 3,
+ "partOf": 8,
  "filled": {
-  "address": 24,
-  "parcelId": 3,
-  "lat": 19,
+  "address": 52,
+  "parcelId": 29,
+  "lat": 47,
   "url": 19,
   "units": 63,
-  "description": 16,
+  "description": 44,
   "onCityMap": 2
  },
  "pins": {
   "city permit map": 2,
-  "address lookup": 17,
+  "address lookup": 45,
   "parcel lookup": 0
  },
  "lookups": {
-  "asked": 0,
+  "asked": 56,
   "errors": 0
  },
  "confidence": {
-  "sure": 0,
-  "likely": 19,
-  "hand": 49
+  "sure": 22,
+  "likely": 25,
+  "hand": 21
  },
  "autoPublish": {
   "on": false,
   "reviewBy": "2026-12-16"
  },
  "byType": {
-  "House + ADU": 13,
+  "House + ADU": 14,
   "Townhomes": 2,
-  "other": 53
+  "other": 52
  }
 }
