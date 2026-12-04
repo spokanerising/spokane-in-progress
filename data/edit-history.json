@@ -799,5 +799,20 @@
    "unset": [],
    "note": "Added from the permit list (monthly permit report (Raw Data, as of 2026-03-01))"
   }
+ ],
+ "plat-minnehaha-park-homes": [
+  {
+   "at": "2026-12-04T02:12:46Z",
+   "file": "2026/12/20261204T021246Z-plat-minnehaha-park-homes-a94698.json",
+   "set": {
+    "addPermits": [
+     "B2604678BLDR",
+     "B2604679BLDR"
+    ]
+   },
+   "was": {},
+   "unset": [],
+   "note": "Added from the permit list (monthly permit report (Raw Data, as of 2026-08-01))"
+  }
  ]
 }
