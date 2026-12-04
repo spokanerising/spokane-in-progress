@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy — Spokane in Progress</title>
+<meta name="description" content="What Spokane in Progress collects about readers (almost nothing), what stays on your device, and which outside services your browser talks to.">
+<link rel="canonical" href="https://projects.spokanerising.com/privacy">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spokane in Progress">
+<meta property="og:url" content="https://projects.spokanerising.com/privacy">
+<meta property="og:title" content="Privacy · Spokane in Progress">
+<meta property="og:description" content="What Spokane in Progress collects about readers (almost nothing), what stays on your device, and which outside services your browser talks to.">
+<meta property="og:image" content="https://projects.spokanerising.com/og-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spokane in Progress: a map of Spokane with every tracked housing project as a dot, colored by stage.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://projects.spokanerising.com/og-card.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Spokane">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#126781">
+<script id="theme-boot">try{if(/^(light|dark)$/.test(localStorage.getItem("theme")))document.documentElement.dataset.theme=localStorage.getItem("theme")}catch(e){}document.documentElement.classList.add("vt-wait");setTimeout(function(){document.documentElement.classList.remove("vt-wait")},800)</script>
+<link rel="preload" href="/vendor/fonts-5.3.0-sip1/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/vendor/fonts-5.3.0-sip1/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link href="/vendor/fonts-5.3.0-sip1/fonts.css" rel="stylesheet">
+<link href="/brand.css" rel="stylesheet">
+<link href="/styles.css" rel="stylesheet">
+</head>
+<body class="page">
+
+<!-- Privacy policy (issue #96). Linked from every page's footer, About and
+     /admin/, but not from the header nav. Every service named here is checked
+     against the code by tests/test_privacy.py: a new outside service fails
+     that test until it's listed below (data-host on its <dt>). -->
+<header class="masthead masthead--page">
+  <div class="masthead__page">
+    <div class="lockup lockup--page">
+      <a class="lockup__logo" href="https://spokanerising.com"><img class="lockup__img" src="/brand/logo-primary.svg" alt="Spokane Rising" width="42" height="42"></a>
+      <a class="masthead__home" href="/">
+        <span class="masthead__title">Spokane <em>in Progress</em></span>
+      </a>
+    </div>
+    <nav class="pagenav" aria-label="Site">
+      <a href="/">Map</a>
+      <a href="/stats">Stats</a>
+      <a href="/about">About</a>
+      <a href="/glossary">Glossary</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <p class="kicker">Privacy</p>
+  <h1 class="article__hed">What this site knows about you: very little</h1>
+  <p class="article__dek">What Spokane in Progress collects, what stays on your device, and which outside services your browser talks to, and why.</p>
+  <p class="byline"><span class="byline__by">By Anthony Gill, writer of Spokane Rising.</span> Last updated Dec. 3, 2026.</p>
+
+  <section class="section" aria-labelledby="h-short">
+    <h2 id="h-short" class="section__hed">The short version</h2>
+    <p>Spokane in Progress has no accounts, no ads, no tracking pixels and no cookies for readers. It counts visits without identifying anyone, keeps a short note when the site breaks in your browser, and otherwise stays out of your business. If you use “Near me,” your location is used on your device and never sent to the site. Nothing is sold, rented or shared for marketing. The rest of this page is the detail.</p>
+  </section>
+
+  <section class="section" aria-labelledby="h-collects">
+    <h2 id="h-collects" class="section__hed">What the site collects</h2>
+    <dl class="deflist">
+      <dt>Visit counts</dt>
+      <dd>The site uses <strong>Cloudflare Web Analytics</strong>, which sets no cookies and doesn’t fingerprint or follow you across sites. For each page view it records the page’s address, the site that sent you, your country, your browser and device type, and how fast the page loaded. Anthony sees only totals. <em>Why:</em> to know which pages people use and whether the site is fast on phones.</dd>
+      <dt>Error reports</dt>
+      <dd>When something on the site breaks in your browser, it sends a short report: the error message, where in the site’s code it happened, the page’s path (without any search terms) and your browser’s name and version, as it reports them. Browsers also report anything the site’s security rules would block. Reports hold no name, no IP address and no cookie, at most three per page view, and are deleted after 90 days. <em>Why:</em> bugs that only readers hit would otherwise go unseen.</dd>
+      <dt>The web host’s logs</dt>
+      <dd>Like any website, the site’s host, <strong>Cloudflare</strong>, handles your IP address and the details of each request in order to deliver pages and keep out attacks. Anthony doesn’t use this to identify readers. <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a> applies.</dd>
+    </dl>
+  </section>
+
+  <section class="section" aria-labelledby="h-device">
+    <h2 id="h-device" class="section__hed">What stays on your device</h2>
+    <dl class="deflist">
+      <dt>Your location</dt>
+      <dd>“Use my location” in the Near filter asks your browser first. Your location is used on your device to sort and filter the list, and it’s never sent to the site, stored, or put in the page’s address, so a link you copy or share doesn’t carry it. An address you type into Near is different: see <a href="#h-services">outside services</a>.</dd>
+      <dt>Saved settings</dt>
+      <dd>Your browser keeps a few small settings for this site: light or dark, map or satellite, and whether the map’s key and the project list are open. On the Home Screen app it also keeps the last view, so the app opens where you left off; in Safari on iPhone, a visit count, so the Home Screen tip appears only once. None of it leaves your device. Clearing this site’s data in your browser’s settings removes it.</dd>
+      <dt>Offline copy</dt>
+      <dd>So the site loads fast and works with a weak signal, your browser keeps a copy of its pages, project data and recent map tiles. It holds nothing about you.</dd>
+    </dl>
+  </section>
+
+  <section class="section" aria-labelledby="h-services">
+    <h2 id="h-services" class="section__hed">Outside services your browser talks to</h2>
+    <p>A few parts of the site come straight from other services. When they’re used, each one gets your IP address and the ordinary details any browser sends, under its own privacy policy.</p>
+    <dl class="deflist" id="services">
+      <dt data-host="static.cloudflareinsights.com cloudflareinsights.com">Cloudflare</dt>
+      <dd>On every page, for the visit counts above. <a href="https://www.cloudflare.com/privacypolicy/">Privacy policy</a>.</dd>
+      <dt data-host="tiles.openfreemap.org">OpenFreeMap</dt>
+      <dd>The base map, whenever a map is shown. <a href="https://openfreemap.org/privacy/">Privacy policy</a>.</dd>
+      <dt data-host="server.arcgisonline.com">Esri</dt>
+      <dd>Satellite imagery, only when it’s shown: with the map switched to Satellite, or as the picture on a project page that has no photo. <a href="https://www.esri.com/en-us/privacy/overview">Privacy policy</a>.</dd>
+      <dt data-host="services.spokanegis.org">City of Spokane</dt>
+      <dd>When you look up an address, in Near or in search, the address you typed goes to the city’s address locator to find it on the map.</dd>
+      <dt data-host="nominatim.openstreetmap.org">OpenStreetMap</dt>
+      <dd>Only if the city can’t find an address you typed, it’s tried in OpenStreetMap’s search. <a href="https://osmfoundation.org/wiki/Privacy_Policy">Privacy policy</a>.</dd>
+      <dt data-host="www.google.com">Google</dt>
+      <dd>Street View on a project page, only after you press it. Until then nothing is loaded from Google. Google may set its own cookies inside that view. <a href="https://policies.google.com/privacy">Privacy policy</a>.</dd>
+    </dl>
+    <p><strong>Links to other sites</strong>, such as the share buttons (Bluesky, Reddit, LinkedIn, X and email), permit records, news stories and developers’ sites, are plain links. Nothing is sent to them until you click, and then their own policies apply.</p>
+  </section>
+
+  <section class="section" aria-labelledby="h-not">
+    <h2 id="h-not" class="section__hed">What the site doesn’t do</h2>
+    <ul class="limits">
+      <li><strong>No advertising</strong>, ad networks or tracking pixels. No Google Analytics, no Meta pixel.</li>
+      <li><strong>No cookies for readers.</strong> The private editor at /admin/ uses a sign-in cookie, for Anthony only.</li>
+      <li><strong>No accounts</strong>, sign-ups, newsletters or forms that collect your information.</li>
+      <li><strong>Nothing sold</strong>, rented or shared for marketing.</li>
+      <li><strong>No profiles</strong> of individual readers, and nothing combined with data from other sites.</li>
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="h-records">
+    <h2 id="h-records" class="section__hed">The records on the site</h2>
+    <p>The projects come from public records about buildings, not people: the City of Spokane’s permits, plats and maps, Spokane County Assessor parcel records, the Census and other public sources listed on <a href="/about#h-sources">About</a>. Developer and architect names are business information from public permits.</p>
+    <p>Project pages show a parcel’s assessed value and last sale date and price, from the County Assessor’s public records, because they show what a site was worth before it was built on. Owner names aren’t shown. If you own a property and something about it is wrong, email <a href="mailto:spokanerising@gmail.com">spokanerising@gmail.com</a> and it will be checked and fixed.</p>
+  </section>
+
+  <section class="section" aria-labelledby="h-email">
+    <h2 id="h-email" class="section__hed">If you email</h2>
+    <p>Corrections and questions go to <a href="mailto:spokanerising@gmail.com">spokanerising@gmail.com</a>. Your email address and message are used only to reply and to make the fix. They aren’t added to any list.</p>
+  </section>
+
+  <section class="section" aria-labelledby="h-law">
+    <h2 id="h-law" class="section__hed">The legal part</h2>
+    <p>Spokane in Progress is an independent, non-commercial project, not affiliated with any employer or government agency. It collects no health data, so Washington’s My Health My Data Act doesn’t apply. It doesn’t sell or share personal information, so there is nothing to opt out of under California’s privacy law. For visitors from the European Union, the visit counts and error reports rest on legitimate interest: keeping the site working and useful, with no personal data kept. The site isn’t aimed at children and collects no personal information from anyone.</p>
+  </section>
+
+  <section class="section" aria-labelledby="h-changes">
+    <h2 id="h-changes" class="section__hed">Changes</h2>
+    <p>When this page changes in a way that matters, the change is noted here with its date. An automated check compares the outside services the site uses with the list above on every update, so the list can’t quietly fall out of date.</p>
+    <p class="source">Last updated Dec. 3, 2026.</p>
+  </section>
+</main>
+
+<!-- Phones (issue #45): the app's tab bar. Hidden on wider screens. -->
+<nav class="tabbar" aria-label="Sections">
+  <a class="tabbar__tab" href="/" data-tab="map"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 6.5 9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5L3.5 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span>Map</span></a>
+  <a class="tabbar__tab" href="/?view=list" data-tab="list"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 6.5H20M8.5 12H20M8.5 17.5H20"/><circle cx="4.5" cy="6.5" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17.5" r="1"/></svg><span>List</span></a>
+  <a class="tabbar__tab" href="/stats" data-tab="stats"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 20.5h17"/><path d="M6 20V12h3v8M10.5 20V5h3v15M15 20V9h3v11"/></svg><span>Stats</span></a>
+  <a class="tabbar__tab" href="/about" data-tab="about"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.6v.1"/></svg><span>About</span></a>
+</nav>
+
+
+
+<footer class="colophon colophon--page">
+  <p><strong>Spokane in Progress</strong> is produced by Anthony Gill, writer of Spokane Rising. It is an independent project, not affiliated with, endorsed by, or speaking for the City of Spokane. Corrections: <a href="mailto:spokanerising@gmail.com">spokanerising@gmail.com</a>.</p>
+</footer>
+
+<script src="/theme.js"></script>
+<!-- Cloudflare Web Analytics (cookieless, issue 100). One beacon per page: keep the Pages project's automatic setup off. -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0d8e55f3e15f4e3d9fef71d949e24dc5", "spa": true}'></script>
+<script src="/oops.js"></script>
+<script src="/install.js"></script>
+</body>
+</html>

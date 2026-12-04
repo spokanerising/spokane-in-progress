@@ -116,6 +116,7 @@ STATES = {
     "about": goto("/about.html"),
     "stats": goto("/stats.html", "#chart-size .chart__tools"),
     "glossary": goto("/glossary.html"),
+    "privacy": goto("/privacy.html"),
     "404": goto("/no-such-page"),
     "admin": goto("/admin/"),
     "editor": editor,

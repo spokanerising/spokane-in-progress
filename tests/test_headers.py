@@ -38,7 +38,7 @@ check("blob:" in csp["worker-src"], "the map's workers (blob:) allowed")
 
 # Web Analytics beacon (#100): exactly once on every reader-facing page, with the
 # projects.spokanerising.com site token. Not on /admin/ (private).
-for f in ["index.html", "about.html", "glossary.html", "stats.html", "404.html"]:
+for f in ["index.html", "about.html", "glossary.html", "stats.html", "404.html", "privacy.html"]:
     page = open(os.path.join(REPO, f), encoding="utf-8").read()
     check(page.count("static.cloudflareinsights.com/beacon.min.js") == 1, f"{f}: one analytics beacon")
     check("0d8e55f3e15f4e3d9fef71d949e24dc5" in page, f"{f}: beacon has the site token")

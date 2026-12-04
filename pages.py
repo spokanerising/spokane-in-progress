@@ -17,7 +17,8 @@ JavaScript there's a plain link.
 
 A project that leaves the map keeps its page, reworded to say it's no
 longer tracked, so links people already shared still go somewhere useful.
-sitemap.xml lists the home page, About and every current page.
+sitemap.xml lists the home page, Stats, About, Glossary, Privacy and every
+current page.
 
 build.py calls write_all() after writing projects.json. It can also be run
 by itself on the current projects.json:
@@ -318,7 +319,7 @@ def write_all(projects, root=".", origin=ORIGIN, totals=None):
 
     # Cloudflare serves stats.html at /stats (and redirects the .html address
     # there), so the sitemap lists the address a page actually lives at.
-    urls = [f"{origin}/", f"{origin}/stats", f"{origin}/about", f"{origin}/glossary"]
+    urls = [f"{origin}/", f"{origin}/stats", f"{origin}/about", f"{origin}/glossary", f"{origin}/privacy"]
     urls += [f"{origin}/{kind}/{name}/" for kind in ("p", "n", "d", "by") for name in sorted(current[kind])]
     write_if_changed(os.path.join(root, "sitemap.xml"),
                      '<?xml version="1.0" encoding="UTF-8"?>\n'
