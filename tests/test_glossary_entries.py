@@ -53,7 +53,6 @@ g = json.load(open(path, encoding="utf-8"))
 mfte = next(t for gr in g["groups"] for t in gr["terms"] if t["id"] == "mfte")
 mfte.pop("short", None)
 mfte.update({
-    "points": ["The land is still taxed.", "A tag means the council approved a contract."],
     "table": {"head": ["Term", "Affordable homes", "Where"],
               "rows": [["8 years", "None", "Targeted areas"], ["12 years", "25% or 30%", "Citywide"]]},
     "see": ["incentives", "conditional-contract", "no-such-term"],
@@ -63,7 +62,8 @@ mfte.update({
 })
 # A long definition with no teaser, to test the first-sentence fallback.
 first = "A long definition's first sentence ends here."
-mfte["definition"] = first + " " + " ".join(["More words follow it."] * 20)
+mfte["definition"] = first + " " + " ".join(["More words follow it."] * 20) + " See RCW 84.14 and the incentives list; RCW 84.14 again."
+mfte["points"] = ["The land is still taxed under RCW 84.14.", "A tag means the council approved a contract."]
 json.dump(g, open(path, "w", encoding="utf-8"))
 
 with sync_playwright() as pw:
@@ -77,16 +77,32 @@ with sync_playwright() as pw:
         pg.goto(f"{SITE}/glossary.html#g-mfte")
         pg.wait_for_selector("#glossary dt")
         dd = pg.locator("#g-mfte + dd")
-        check(dd.locator("p").first.inner_text() == mfte["definition"], "the full definition leads the entry")
+        lede_text = pg.evaluate("""() => { const p = document.querySelector('#g-mfte + dd p').cloneNode(true);
+                                   p.querySelectorAll('.visually-hidden').forEach((x) => x.remove()); return p.textContent; }""")
+        check(lede_text == mfte["definition"], "the full definition leads the entry")
         check(dd.locator("table th[scope=col]").count() == 3 and dd.locator("tbody tr").count() == 2, "the table")
         check(dd.locator(".gentry__points li").count() == 2, "the bullets")
         see = dd.locator(".gentry__see a")
         check(see.count() == 2 and see.first.get_attribute("href") == "#g-incentives", "See also links to real terms only")
-        src = dd.locator(".gentry__src a")
-        check(src.count() == 1 and src.first.get_attribute("href").startswith("https://app.leg.wa.gov/"), "only https sources")
-        check(src.first.get_attribute("rel") == "noopener" and "new tab" in src.first.inner_text(), "sources open safely and say so")
-        m = dd.locator(".gentry__map a")
-        check(m.count() == 1 and m.get_attribute("href") == "/?lines=mfte" and not m.get_attribute("target"), "a map link, same tab")
+        more = dd.locator(".gentry__more li a")
+        check(more.count() == 2, "Learn more: the map link and the one https source (not the javascript: one)")
+        m = more.nth(0)
+        check(m.get_attribute("href") == "/?lines=mfte" and not m.get_attribute("target"), "the map link comes first, same tab")
+        src = more.nth(1)
+        check(src.get_attribute("href").startswith("https://app.leg.wa.gov/"), "only https sources")
+        check(src.get_attribute("rel") == "noopener" and "new tab" in src.inner_text(), "sources open safely and say so")
+        # Inline links: a source's cite and a related term, at their first mention only.
+        lede = dd.locator(".gentry__lede")
+        check(lede.locator("a[href^='https://app.leg.wa.gov/']").count() == 1, "the source is linked where the text cites it")
+        check(lede.locator("a[href='#g-incentives']").count() == 1, "a related term is linked where the text mentions it")
+        check(dd.locator(".gentry__points a").count() == 0, "each is linked once, not again in the bullets")
+        check(lede.locator("a a").count() == 0, "no link inside a link")
+        cs = pg.evaluate("""() => { const t = document.querySelector('#g-mfte + dd'), f = (s) => getComputedStyle(t.querySelector(s)).fontSize;
+                               return [f('.gentry__lede'), f('.gentry__table td'), f('.gentry__table thead th'), f('.gentry__points li')]; }""")
+        check(len(set(cs)) == 1, f"tables, bullets and the lede share one type size: {cs}")
+        # The entries read as separate: a rule above every term but the first in a group.
+        check(pg.evaluate("getComputedStyle(document.querySelector('#g-mfte')).borderTopStyle") == "solid"
+              or pg.evaluate("document.querySelector('#g-mfte').matches(':first-child')"), "a rule between entries")
         check(pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), f"nothing spills sideways at {width}px")
         pg.screenshot(path=os.path.join(os.path.dirname(__file__), ".shots", f"glossary-entry-{width}.png"), full_page=False)
 
