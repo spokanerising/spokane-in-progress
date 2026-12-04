@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "description": "Which addresses run the Functions (issue #89): the editor's /api/ and /media/, the error reports at /oops, and the pages, where functions/_middleware.js turns AI training crawlers away. Images, scripts, data files and map tiles skip the Functions, so they stay fast and free.",
+  "include": ["/api/*", "/media/*", "/oops", "/", "/index.html", "/p/*", "/n/*", "/d/*", "/by/*", "/projects/*", "/stats", "/stats.html", "/about", "/about.html", "/glossary", "/glossary.html"],
+  "exclude": []
+}
