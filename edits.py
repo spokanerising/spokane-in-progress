@@ -28,6 +28,8 @@ Rules:
 - "hidden": true takes the project off the site; "hidden": false (or unset)
   puts it back.
 - A blank value ("" or null) means "show nothing", even if the city has one.
+- "report-<kind>-<date>" edits with "hidden": true clear a city report that
+  was checked and isn't out (issue 145). They aren't for a project.
 - "addPermits" adds permit numbers to a project (from /admin/'s permit list,
   issue 124). Unlike other fields it adds up: every edit's permits count.
   The project then claims them, so they leave the list.
@@ -397,6 +399,24 @@ _UNSET = object()  # "no earlier edit of this field" (None is a real value)
 # Edits for "candidate-<key>" aren't for a project: "hidden": true there means
 # "skip this permit" in the editor's list of housing permits not on the map.
 CANDIDATE = "candidate-"
+# Edits for "report-<kind>-<date>" mark a city report as checked and not out
+# (issue 145); report_status.py reads them with checked_reports().
+REPORT = "report-"
+
+
+def checked_reports(edits_dir=EDITS_DIR):
+    """Keys like "weekly-2026-11-15" for reports cleared on /admin/."""
+    found, _ = load(edits_dir)
+    out = set()
+    for edit in found:
+        if not edit["project"].startswith(REPORT):
+            continue
+        key = edit["project"][len(REPORT):]
+        if edit.get("set", {}).get("hidden") is True:
+            out.add(key)
+        if "hidden" in edit.get("unset", []):
+            out.discard(key)
+    return out
 
 
 def apply(projects, normalise_stage, stage_rank, edits_dir=EDITS_DIR, hidden_out=None, history_out=None,
@@ -412,6 +432,8 @@ def apply(projects, normalise_stage, stage_rank, edits_dir=EDITS_DIR, hidden_out
 
     skips = {}
     for edit in found:
+        if edit["project"].startswith(REPORT):
+            continue
         if edit["project"].startswith(CANDIDATE):
             key = edit["project"][len(CANDIDATE):]
             if edit.get("set", {}).get("hidden") is True:

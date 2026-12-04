@@ -504,25 +504,27 @@ with sync_playwright() as pw:
     # ---- /admin/ ---------------------------------------------------------------
     ctx = b.new_context(viewport={"width": 1000, "height": 800})
     pg = ctx.new_page()
+    pg.add_init_script("window.SIP_UNDO_MS = 150")   # Undo's wait, shortened
     wire(pg, site)
     pg.route(f"{SITE}/api/**", fake_api)
     pg.goto(f"{SITE}/admin/")
     pg.wait_for_selector("#actions:not([hidden])")
     check("spokanerising@gmail.com" in pg.inner_text("#status"), "admin shows who's signed in")
     check(pg.evaluate("localStorage.getItem('sip-editor')") == "1", "admin turns the editor on")
+    pg.click("#house summary")   # Housekeeping starts closed
     pg.wait_for_selector("[data-unhide]")
     check("Gone One" in pg.inner_text("#hidden"), "hidden list")
     pg.click("[data-unhide]")
     pg.wait_for_function("document.querySelector('[data-unhide]').textContent.includes('few minutes')")
     check(posts[-1]["unset"] == ["hidden"] and posts[-1]["project"] == "gone-one", "put back sent")
     check("Canyon Bluff" in pg.inner_text("#notes") and "1 note(s) about 1 project(s)" in pg.inner_text("#notes"), "admin shows build notes")
-    # Permits not on the map: Skip (two presses), and Add to the map hands over to the map's Add form.
-    # Permit reports: status, missing weeks, upload with the date read from the file name.
+    # Permit reports: status, missing reports (newest first), upload with the date read from the file name.
     rep = pg.inner_text("#rep-status")
     check("6 days ago" in rep and "October 2026" in rep and "Nov. 29 is due" in rep, f"report status {rep!r}")
-    check(pg.locator("#rep-months").is_hidden() and "Missing weeks since Jan. 2026 (1)" in pg.inner_text("#rep-weeks summary"), "missing lists")
-    pg.click("#rep-weeks summary")
-    check(pg.locator("#rep-weeks a").count() == 2, "two links per missing week")
+    check(pg.text_content("#rep-missing-h") == "Missing since Jan. 2026 (3)", pg.text_content("#rep-missing-h"))
+    rows = pg.eval_on_selector_all("#rep-rows tr", "rs => rs.map(r => r.cells[0].textContent)")
+    check(rows == ["Gazette, Nov. 25, 2026", "Week ending Nov. 15", "Gazette, Oct. 7, 2026"], rows)
+    check(pg.locator("#rep-rows a").count() == 4, "two links per missing week, one per Gazette")
     check(pg.locator("#rep-send").is_disabled(), "upload waits for a file")
     pg.set_input_files("#rep-file", files=[{"name": "daily-activity-report-2026-11-30.pdf", "mimeType": "application/pdf", "buffer": b"%PDF-1.7 x"}])
     check(pg.input_value("#rep-date") == "2026-11-30" and not pg.locator("#rep-send").is_disabled(), "date read from the file name")
@@ -535,10 +537,7 @@ with sync_playwright() as pw:
     pg.click("#rep-send")
     pg.wait_for_function("document.getElementById('rep-msg').textContent.includes('Uploaded') && document.getElementById('rep-msg').textContent.includes('" + month + "')")
     check(reports[-1]["url"].endswith(f"kind=monthly&month={month}"), "monthly upload")
-    # The Official Gazette (MFTE contracts): status, missing weeks, date from the file name.
-    rep = pg.inner_text("#rep-status")
-    check("Official Gazette: Nov. 18" in rep and "Nov. 25 Gazette is out" in rep, f"gazette status {rep!r}")
-    check("Missing Gazettes since Oct. 2026 (2)" in pg.inner_text("#rep-gazettes summary"), "missing gazettes")
+    check("Official Gazette Nov. 18" in pg.inner_text("#rep-status") and "Nov. 25 Gazette is out" in pg.inner_text("#rep-status"), "gazette status")
     pg.set_input_files("#rep-file", files=[{"name": "official-gazette-2026-11-25.pdf", "mimeType": "application/pdf", "buffer": b"%PDF-1.7 g"}])
     check(pg.locator("[value=gazette]").is_checked() and pg.input_value("#rep-date") == "2026-11-25"
           and pg.locator("#rep-gazette-note").is_visible() and pg.inner_text("#rep-date-label") == "The Gazette's date",
@@ -547,53 +546,64 @@ with sync_playwright() as pw:
     pg.wait_for_function("document.getElementById('rep-msg').textContent.includes('x-2026-11-25')")
     check(reports[-1]["url"].endswith("/api/report?kind=gazette&date=2026-11-25") and reports[-1]["body"] == b"%PDF-1.7 g",
           f"gazette upload {reports[-1]['url']}")
-    check(pg.locator("#cands li").count() == 4 and "Khinda" in pg.inner_text("#cands"), "permit list on /admin/")
-    heads = pg.eval_on_selector_all("#cands h3", "hs => hs.map(h => h.textContent)")
-    check(heads == ["Would publish on their own (1)", "Part of a project on the map? (1)", "Ready to approve (1)", "Needs a hand (1)"], heads)
-    check("Dry run" in pg.inner_text("#cands") and "around Dec 16" in pg.inner_text("#cands"), "dry run said")
-    check(pg.locator("#cands details[open]").count() == 0 and pg.locator("text=Unplaced File").is_hidden(), "needs a hand starts closed")
-    check("Not automatic: no parcel." in pg.inner_text('#cands [data-level="likely"]'), "why it isn't automatic")
-    kodiak = pg.inner_text('#cands [data-level="part"] li')
-    check("Found: Pin from the address · MFTE contract (2025-02, 4 homes)" in kodiak
-          and pg.locator("#cands [data-level=part] a[href='https://example.gov/agenda.pdf']").count() == 1, "what was found, with links")
-    check("2 permits grouped" in kodiak and "4 homes · Townhomes · Approved" in kodiak and "Looks like part of Dalke Commons" in kodiak, kodiak)
-    check(pg.locator("#cands [data-level=part] a[href='/p/some-project/']").count() == 1
-          and pg.locator("#cands [data-level=part] a", has_text="The city's permit page").count() == 1, "links to the project and the city's page")
-    check("Left out of the list on purpose: 54 detached single-family houses (issue 123); 1 report total lines." == pg.inner_text("#cands-left"),
-          pg.inner_text("#cands-left"))
-    # Phase 4 (issue 124): one-click Approve and Add to X.
-    check(pg.locator('[data-approve="B2610907BLDC"]').inner_text() == "Approve" and pg.locator('[data-add="B2610907BLDC"]').inner_text() == "Edit first",
-          "sure: Approve and Edit first")
-    check(pg.locator('[data-merge="B2503736BLDC"]').inner_text() == "Add to Dalke Commons" and pg.locator('[data-add="B2503736BLDC"]').inner_text() == "Add as new",
-          "part of a project: Add to it, or Add as new")
-    check(pg.locator('[data-add="FILE-X"]').count() == 0 and "Edit the file" in pg.text_content("#cands details"), "a file to fix keeps its link")
+    # Checked, not out (issue 145): Undo first, then for real.
     n = len(posts)
-    appr = pg.locator('[data-approve="B2610907BLDC"]')
-    appr.click()
-    check(len(posts) == n and appr.inner_text() == "Press again to save", "approve arms first")
-    appr.click()
-    pg.wait_for_function("document.querySelector('[data-approve=B2610907BLDC]').textContent.startsWith('Saved')")
+    pg.click('[data-check="report-weekly-2026-11-15"]')
+    pg.click("#rep-rows [data-undo]")
+    pg.wait_for_timeout(250)
+    check(len(posts) == n and pg.locator('[data-check="report-weekly-2026-11-15"]').count() == 1, "undo keeps it")
+    pg.click('[data-check="report-weekly-2026-11-15"]')
+    pg.wait_for_function("[...document.querySelectorAll('#rep-rows .admin__state')].some(s => s.textContent === 'Cleared')")
+    check(posts[-1]["project"] == "report-weekly-2026-11-15" and posts[-1]["set"] == {"hidden": True}, f"cleared sent {posts[-1]}")
+
+    # To review (issues 124, 145): one table, grouped by what to decide.
+    heads = pg.eval_on_selector_all("#cands .admin__grouphead button", "bs => bs.map(b => b.textContent.trim())")
+    check(heads == ["Part of a project on the map? 1", "Would publish on their own 1", "Ready to approve 1", "Fix a file 1"], heads)
+    check("Dry run" in pg.inner_text("#cands") and "around Dec. 16" in pg.inner_text("#cands"), "dry run said")
+    check(pg.locator("text=Unplaced File").is_hidden(), "fix a file starts closed")
+    check("70" not in pg.inner_text("#tally") and "4 to review" in pg.inner_text("#tally") and "2 reports due" in pg.inner_text("#tally"), pg.inner_text("#tally"))
+    kodiak = pg.locator('#cands tr[data-key="B2503736BLDC"]')
+    check("Part of Dalke Commons?" in kodiak.text_content() and "Kodiak Lacey Townhouses" in kodiak.text_content(), kodiak.text_content())
+    check(pg.locator("#d-B2503736BLDC").is_hidden(), "details start closed")
+    kodiak.locator(".admin__open").click()
+    more = pg.inner_text("#d-B2503736BLDC")
+    check("Pin from the address · MFTE contract (2025-02, 4 homes)" in more and "2 grouped" in more and "Townhomes · 3 stories" in more, more)
+    check(pg.locator("#d-B2503736BLDC a[href='https://example.gov/agenda.pdf']").count() == 1
+          and pg.locator("#d-B2503736BLDC a[href='/p/some-project/']").count() == 1
+          and pg.locator("#d-B2503736BLDC a", has_text="The city's permit page").count() == 1, "links to the project and the city's page")
+    check("no parcel" in pg.inner_text('#cands tr[data-key="B25M0067PDEV"] + tr'), "why it isn't automatic")
+    check(pg.inner_text("#cands-left") == "Left out on purpose: 54 detached single-family houses (issue 123); 1 report total lines.", pg.inner_text("#cands-left"))
+    check(pg.locator('[data-act="approve"][data-key="B2610907BLDC"]').inner_text() == "Approve"
+          and pg.locator('[data-act="merge"][data-key="B2503736BLDC"]').inner_text() == "Add to Dalke Commons", "the main buttons")
+    # Approve: Undo, then for real.
+    n = len(posts)
+    pg.click('[data-act="approve"][data-key="B2610907BLDC"]')
+    pg.click("#cands [data-undo]")
+    pg.wait_for_timeout(250)
+    check(len(posts) == n and pg.locator('[data-act="approve"][data-key="B2610907BLDC"]').count() == 1, "undo approve")
+    pg.click('[data-act="approve"][data-key="B2610907BLDC"]')
+    pg.wait_for_function("document.querySelector('tr[data-key=B2610907BLDC]').classList.contains('is-done')")
     sent = posts[-1]["add"]
     check(sent["name"] == "Khinda 4-unit Apartments" and sent["permits"] == "B2610907BLDC" and sent["parcelId"] == "35084.1234"
           and sent["units"] == 3 and sent["status"] == "Approved" and sent["statusUpdated"] == "2026-07-27"
           and sent["sourceUrls"] == ["https://example.gov/r.pdf"], f"approve sent {sent}")
-    check(pg.locator('[data-skip="B2610907BLDC"]').is_disabled(), "approved: its other buttons go quiet")
-    merge = pg.locator('[data-merge="B2503736BLDC"]')
-    merge.click(); merge.click()
-    pg.wait_for_function("document.querySelector('[data-merge=B2503736BLDC]').textContent.startsWith('Saved')")
+    check("3 to review" in pg.inner_text("#tally"), "the tally counts down")
+    pg.click('[data-act="merge"][data-key="B2503736BLDC"]')
+    pg.wait_for_function("document.querySelector('tr[data-key=B2503736BLDC]').classList.contains('is-done')")
     check(posts[-1]["project"] == "some-project" and posts[-1]["set"] == {"addPermits": ["B2503736BLDC", "B2503879BLDR"]},
           f"add to sent {posts[-1]}")
-    skip = pg.locator('[data-skip="B25M0067PDEV"]')
-    n = len(posts)
-    skip.click()
-    check(len(posts) == n and skip.inner_text() == "Press again to skip", "skip arms first")
-    skip.click()
-    pg.wait_for_function("document.querySelector('[data-skip=B25M0067PDEV]').textContent === 'Skipped'")
+    pg.click('tr[data-key="B25M0067PDEV"] .admin__menu summary')
+    pg.click('[data-act="skip"][data-key="B25M0067PDEV"]')
+    pg.wait_for_function("document.querySelector('tr[data-key=B25M0067PDEV]').classList.contains('is-done')")
     check(posts[-1]["project"] == "candidate-B25M0067PDEV" and posts[-1]["set"] == {"hidden": True}, f"skip sent {posts[-1]}")
+    pg.reload()
+    pg.wait_for_selector('tr[data-key="B2610907BLDC"]')
+    check(pg.locator("tr.is-done").count() == 4 and "Skipped" in pg.inner_text('tr[data-key="B25M0067PDEV"]'), "done rows stay done after a reload")
+    pg.evaluate("localStorage.removeItem('sip-admin-done')")
     pg.evaluate("localStorage.setItem('sip-editor', '1')")
     pg.goto(f"{SITE}/admin/")
-    pg.wait_for_selector('[data-add="B2610907BLDC"]')
-    pg.click('[data-add="B2610907BLDC"]')
+    pg.click('tr[data-key="B2610907BLDC"] .admin__menu summary')
+    pg.click('[data-act="add"][data-key="B2610907BLDC"]')
     pg.wait_for_url(f"{SITE}/")
     pg.wait_for_function("document.querySelector('dialog.editor') && document.querySelector('dialog.editor').open")
     check(pg.input_value("#ed-fromPermit") == "B2610907BLDC" and pg.input_value("#ed-name") == "Khinda 4-unit Apartments", "lands on the map with the form filled")
