@@ -2,8 +2,8 @@
 # AI training crawlers are not. The data is free to reuse with credit
 # (CC BY 4.0): https://projects.spokanerising.com/projects.csv, and see https://projects.spokanerising.com/llms.txt.
 User-agent: *
-Allow: /
 Disallow: /admin/
+Allow: /
 Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 User-agent: GPTBot
