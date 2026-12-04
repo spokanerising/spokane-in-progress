@@ -1,0 +1,715 @@
+"""The facts on a project's own page (/p/<id>/), written as plain HTML at
+build time (issue #89, phase 1).
+
+This is the Python twin of the project panel in app.js (projectPage and the
+helpers around it): the same sections in the same order, the same labels,
+the same wording and the same CSS classes, so a project reads the same on its
+own page as in the map's panel. tests/test_pages.py opens fixture
+projects both ways and checks the same facts appear. When you change a label
+or a sentence in one, change it in the other.
+
+Differences from the panel, on purpose:
+  - Glossary terms are plain links to /glossary#g-<id> (no pop-up cards).
+  - Key numbers are homes, acres and distance to frequent transit (the
+    page design, Nov. 30).
+  - Readability (issue 164): shorter labels (LABELS), a one-sentence summary
+    under Progress and The site when the data supports one, density under
+    The site, In the news last, and permits folded after five, building
+    permits first. tests/test_inventory.py checks that every fact the panel
+    shows is still on the page.
+  - Issue 164's phase 2 makes this the only renderer: the panel's full view
+    will load what this writes.
+
+Standard library only.
+"""
+
+import html
+import re
+from urllib.parse import quote, urlencode
+
+AP_MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."]
+MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+          "August", "September", "October", "November", "December"]
+STAGE_NAMES = ["Pre-Application", "Applied", "Approved", "Under Construction", "Complete", "Stalled"]
+STAGE_PHRASE = {
+    "Pre-Application": "proposed", "Applied": "in permit review", "Approved": "approved",
+    "Under Construction": "under construction", "Complete": "complete", "Stalled": "stalled",
+}
+STAGE_LABEL = {"Pre-Application": "Pre-application", "Under Construction": "Under construction"}
+UNKNOWN_TYPE = "Not yet known"
+EST_TITLE = "Estimated from permit records. See About for how."
+
+# Glossary ids (glossary.js) for values in the data.
+GLOSS_STAGE = {"Pre-Application": "pre-application", "Applied": "applied", "Approved": "approved",
+               "Under Construction": "under-construction", "Complete": "complete", "Stalled": "stalled"}
+GLOSS_TYPE = {"Townhomes": "townhomes", "Cottage housing": "cottage-housing", "House + ADU": "adu",
+              "Conversion or addition": "conversion", "Senior & group living": "senior-group",
+              "Middle housing": "middle-housing", "Short plat": "short-plat"}
+
+INCENTIVES = {
+    "mfte": {"name": "MFTE", "gloss": "mfte", "color": "--inc-mfte",
+             "gives": "Property-tax break on the new homes"},
+    "p2p": {"name": "Parking 2 People", "gloss": "parking-2-people", "color": "--inc-p2p",
+            "gives": "Sales-tax deferral for homes built on a parking lot; half must stay affordable for 10 years"},
+    "conversion": {"name": "Commercial Conversion", "gloss": "commercial-conversion", "color": "--inc-conversion",
+                   "gives": "Sales-tax deferral for turning office or retail space into homes; 10% must stay affordable for 10 years"},
+}
+MFTE_TERMS = {8: "for 8 years; no income limits",
+              12: "for 12 years; 25% to 30% of homes income-restricted",
+              20: "for 20 years; a quarter of homes sold to lower-income buyers"}
+INCENTIVE_FIELDS = ["MFTE contract", "Parking 2 People contract", "Commercial Conversion contract"]
+
+PERMIT_KIND = {
+    "Commercial Building New": "New building (commercial)",
+    "Residential Building Permit": "Building (residential)",
+    "Commercial Change of Use": "Change of use (commercial)",
+    "Pre-Development Conference": "Pre-development conference",
+    "SEPA Review": "Environmental review (SEPA)",
+    "Boundary Line Adjustment": "Lot line adjustment",
+    "Grading Permit": "Grading",
+    "Design Review Board": "Design review",
+    "Final Short Plat": "Short plat (final)",
+}
+WALK_WORDS = {"grocery": ("grocery store", "grocery stores"), "school": ("school", "schools"),
+              "park": ("park", "parks"), "library": ("library", "libraries"),
+              "food": ("café or restaurant", "cafés and restaurants")}
+TRACT_ROWS = [("renterShare", "Homes rented, not owned"), ("medianRent", "Median gross rent"),
+              ("rentBurden", "Renters paying 30%+ of income on rent"),
+              ("popChange", "Population change, 2010–2020")]
+FIRE_LEVELS = ["Very low", "Low", "Moderate", "High", "Very high"]
+WUI_WORDS = {"interface": "wildland-urban interface", "intermix": "wildland-urban intermix", "wui": "wildland-urban interface"}
+# Shorter labels on the page than in the data (issue 164: readability).
+LABELS = {"Building type": "Type", "Housing units": "Homes", "Parking stalls": "Parking",
+          "Neighborhood council": "Neighborhood"}
+# What was on a site, as words that fit "There was ___ on the site" (only
+# the county's clearer land uses; the rest stay in the row only).
+SITE_WORDS = {"Vacant land": "vacant land", "Single-family home": "a single-family home",
+              "Building with two to four homes": "a building with two to four homes",
+              "Apartment building (five or more homes)": "an apartment building",
+              "Trans - parking": "a parking lot"}
+SATELLITE_CREDIT = 'Imagery &copy; <a href="https://www.esri.com/" rel="noopener">Esri</a>, Maxar, Earthstar Geographics'
+
+
+def e(s):
+    return html.escape(str(s), quote=True)
+
+
+def comma(n):
+    return f"{n:,}"
+
+
+def plural(n, one, many):
+    return f"{comma(n)} {one if n == 1 else many}"
+
+
+def ap_date(iso):
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})", iso or "")
+    if not m:
+        return ""
+    return f"{AP_MONTHS[int(m.group(2)) - 1]} {int(m.group(3))}, {m.group(1)}"
+
+
+def is_num(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool)
+
+
+def stage_index(status):
+    return STAGE_NAMES.index(status) if status in STAGE_NAMES else len(STAGE_NAMES) - 1
+
+
+def stage_css(status):
+    return f"var(--stage-{stage_index(status)})"
+
+
+def stage_inferred(p):
+    return p.get("status") == "Under Construction" and "trade permit" in (p.get("stageSource") or "").lower()
+
+
+def gloss(gid, text_html):
+    """A term with a glossary entry links to it."""
+    return f'<a class="gterm" href="/glossary#g-{e(gid)}">{text_html}</a>' if gid else text_html
+
+
+def est(title=EST_TITLE):
+    return f'<abbr class="est" title="{e(title)}">est.</abbr>'
+
+
+def money(n, round_=False):
+    if n >= 1e6:
+        m = n / 1e6
+        return f"${round(m) if m >= 10 else f'{m:.1f}'.removesuffix('.0')} million"
+    return f"${comma(round(n / 1000) * 1000 if round_ else round(n))}"
+
+
+def js_fixed(x, digits):
+    """Number.prototype.toFixed: halves round away from zero, as the panel shows them."""
+    from decimal import Decimal, ROUND_HALF_UP
+    return str(Decimal(repr(float(x))).quantize(Decimal(1).scaleb(-digits), rounding=ROUND_HALF_UP))
+
+
+def first_filed(p):
+    dates = sorted(x.get("opened") for x in p.get("permits") or [] if x.get("opened"))
+    return dates[0] if dates else ""
+
+
+def incentives_of(p):
+    return [x for x in p.get("incentives") or [] if isinstance(x, dict) and x.get("program") in INCENTIVES]
+
+
+def incentive_name(x):
+    if x["program"] == "mfte":
+        return f"MFTE {x['term']}-year" if x.get("term") else "MFTE"
+    return INCENTIVES[x["program"]]["name"]
+
+
+def tract_name(geoid):
+    code = geoid[-6:]
+    whole = str(int(code[:4]))
+    return f"Tract {whole if code.endswith('00') else f'{whole}.{code[4:]}'}"
+
+
+# ---------------------------------------------------------------------------
+# Words
+# ---------------------------------------------------------------------------
+
+def standfirst(p):
+    """'96 homes, likely under construction.' The panel's standfirst."""
+    stage = STAGE_PHRASE.get(p.get("status"), (p.get("status") or "").lower())
+    if stage_inferred(p):
+        stage = "likely under construction"
+    elif p.get("statusUpdated") and p.get("stageSinceExact"):
+        event = p.get("status") in ("Pre-Application", "Approved", "Complete")
+        stage += f"{' ' if event else ' since '}{ap_date(p['statusUpdated'])}"
+    units = p.get("units") if is_num(p.get("units")) and p["units"] > 0 else None
+    first = ", ".join(x for x in [plural(units, "home", "homes") if units else "", stage] if x)
+    return first[:1].upper() + first[1:] + "." if first else ""
+
+
+def units_note(p):
+    src = (p.get("unitsSource") or "").lower()
+    if "weekly" in src:
+        return ("From the city’s weekly permit report", False)
+    if "monthly" in src:
+        m = re.search(r"as of (\d{4}-\d{2}-\d{2})", p.get("unitsSource") or "")
+        return (f"From the city’s monthly report{f', last updated {ap_date(m.group(1))}' if m else ''}; may have changed", True)
+    if "description" in src:
+        return ("From the permit description", False)
+    if "plat map" in src and "estimated" in src:
+        return ("Estimated from the plat’s lots, less the house already there", True)
+    if "plat map" in src:
+        return ("From the city’s plat map (lots on the plat)", False)
+    return None
+
+
+def walk_line(w):
+    def say(k):
+        return f"a {WALK_WORDS[k][0]}" if w.get(k) == 1 else f"{w.get(k)} {WALK_WORDS[k][1]}"
+    parts = []
+    g = w.get("nearestGrocery")
+    if (w.get("grocery") or 0) > 0:
+        mi = ("under 0.1 mile" if g["miles"] < 0.1 else f"{js_fixed(g['miles'], 1)} mile") if g else ""
+        parts.append(say("grocery") + (f" (nearest: {g['name']}, {mi})" if g else ""))
+    else:
+        parts.append("no grocery store within ½ mile" + (f" (nearest: {g['name']}, {js_fixed(g['miles'], 1)} miles)" if g else ""))
+    for k in ("school", "park", "library", "food"):
+        if (w.get(k) or 0) > 0:
+            parts.append(say(k))
+    text = f"{', '.join(parts[:-1])} and {parts[-1]}" if len(parts) > 1 else parts[0]
+    return text[:1].upper() + text[1:]
+
+
+# ---------------------------------------------------------------------------
+# Pieces, in the panel's classes
+# ---------------------------------------------------------------------------
+
+def field_value(field, p):
+    """One field from project.fields as the <dd>'s html (renderField)."""
+    if field.get("kind") == "link":
+        body = f'<a href="{e(field["value"])}" rel="noopener">View application</a>'
+    else:
+        body = e(field.get("value"))
+    note = ""
+    if field.get("label") == "Housing units":
+        n = units_note(p)
+        if n:
+            note = f'<small class="prov">{est(n[0]) + " " if n[1] else ""}{e(n[0])}</small>'
+    if field.get("label") == "Building type" and p.get("buildingTypeInferred"):
+        note = '<small class="prov">Worked out from permit descriptions and unit counts</small>'
+    if field.get("label") == "Stage" and stage_inferred(p):
+        note = f'<small class="prov">{est()} From trade permits; the city’s public records don’t include inspections</small>'
+    return body + note
+
+
+def spec_section(sid, title, rows, extra="", summary=""):
+    """One section: heading, an optional one-sentence summary, rows, extras."""
+    body = "".join(f"<dt>{e(LABELS.get(dt, dt))}</dt><dd>{dd}</dd>" for dt, dd in (r for r in rows if r))
+    if not body and not extra:
+        return ""
+    return (f'<section class="psec" id="{sid}" aria-labelledby="h-{sid}">'
+            f'<h2 class="psec__hed" id="h-{sid}">{e(title)}</h2>'
+            f'{f"<p class=\"psec__dek\">{summary}</p>" if summary else ""}'
+            f'{f"<dl class=\"specs\">{body}</dl>" if body else ""}{extra}</section>')
+
+
+def section_sources(names):
+    return f'<p class="source psec__src">Sources: {"; ".join(names)}.</p>' if names else ""
+
+
+def timeline(p):
+    items = []
+    for m in p.get("milestones") or []:
+        items.append(f'<li{" class=\"is-est\"" if m.get("estimated") else ""}>'
+                     f'<time datetime="{e(m.get("date"))}">{e(ap_date(m.get("date")))}</time> '
+                     f'<span>{e(m.get("label"))}{" " + est() if m.get("estimated") else ""}</span></li>')
+    if p.get("statusUpdated"):
+        mark = ""
+        if stage_inferred(p) or not p.get("stageSinceExact"):
+            mark = " " + est(EST_TITLE if stage_inferred(p) else "This date comes from permit records, not from a build that saw the change happen.")
+        items.append(f'<li class="is-now" style="--stage:{stage_css(p.get("status"))}">'
+                     f'<time datetime="{e(p["statusUpdated"])}">{e(ap_date(p["statusUpdated"]))}</time> '
+                     f'<span>{e(p.get("status"))}{mark} <em>(current stage)</em></span></li>')
+    if not items:
+        return ""
+    return ('<section class="timeline" aria-label="Timeline"><h3 class="timeline__hed">Timeline</h3>'
+            f'<ol>{"".join(items)}</ol>'
+            '<p class="timeline__note">Dates come from the city’s permit records. <span class="est">est.</span> marks an estimate. '
+            '<a href="/about#h-limits">What the records can’t tell us</a></p></section>')
+
+
+def permit_kind(t):
+    return PERMIT_KIND.get(t) or ((t[:1].upper() + t[1:].lower()) if t else "")
+
+
+PERMITS_SHOWN = 5
+
+
+def permit_rank(x):
+    """Building permits first (they say the most about a project), then newest."""
+    t = (x.get("type") or "").lower()
+    return (0 if "building" in t else 1, "".join(chr(0x10FFFF - ord(c)) for c in (x.get("opened") or "")))
+
+
+def permits_table(p):
+    rows = sorted(p.get("permits") or [], key=permit_rank)
+    if not rows:
+        return ""
+    def tr(x):
+        num = f'<a href="{e(x["url"])}" rel="noopener">{e(x.get("id"))}</a>' if x.get("url") else e(x.get("id"))
+        kind = e(permit_kind(x.get("type"))) if x.get("type") else "—"
+        when = f'<time datetime="{e(x["opened"])}">{e(ap_date(x["opened"]))}</time>' if x.get("opened") else "—"
+        return (f'<tr><th scope="row">{num}<small class="ptable__kind">{kind}</small></th>'
+                f'<td class="ptable__date">{when}</td><td>{e(x["status"]) if x.get("status") else "—"}</td></tr>')
+    head = '<thead><tr><th scope="col">Permit and kind</th><th scope="col">Filed</th><th scope="col">Status</th></tr></thead>'
+    first, rest = rows[:PERMITS_SHOWN], rows[PERMITS_SHOWN:]
+    more = ""
+    if rest:
+        more = (f'<details class="ptable__all"><summary>All {len(rows)} permits</summary><div class="tablewrap"><table class="ptable">'
+                f'<caption class="visually-hidden">The other {len(rest)} permits</caption>{head}'
+                f'<tbody>{"".join(tr(x) for x in rest)}</tbody></table></div></details>')
+    return ('<div class="permitsbox" id="permits"><h3 class="psec__sub">Permits</h3><div class="tablewrap"><table class="ptable">'
+            f'{head}<tbody>{"".join(tr(x) for x in first)}</tbody></table></div>{more}'
+            '<p class="source">Source: City of Spokane permit records. Status is the city’s own word; finaled permits carry no date in the public records.</p></div>')
+
+
+def months_between(a, b):
+    """Whole months from ISO date a to ISO date b (b later)."""
+    ya, ma, da = (int(x) for x in a[:10].split("-"))
+    yb, mb, db = (int(x) for x in b[:10].split("-"))
+    return (yb - ya) * 12 + (mb - ma) - (1 if db < da else 0)
+
+
+def span_words(months):
+    """'7 months', 'a year', '2 years and 3 months', 'less than a month'."""
+    if months < 1:
+        return "less than a month"
+    y, m = divmod(months, 12)
+    parts = [("a year" if y == 1 else f"{y} years") if y else "", ("a month" if m == 1 else f"{m} months") if m else ""]
+    return " and ".join(x for x in parts if x)
+
+
+def progress_summary(p, today=""):
+    """One sentence on how long things have taken, from the first permit filed.
+    Only when both dates are known and the gap is worth saying."""
+    filed, since, status = first_filed(p), p.get("statusUpdated") or "", p.get("status")
+    if not filed or status in ("Pre-Application", "Stalled", None):
+        return ""
+    about = "about " if stage_inferred(p) or not p.get("stageSinceExact") else ""
+    if status == "Applied":
+        if not today or today < filed:
+            return ""
+        gap = months_between(filed, today)
+        if gap < 1:
+            return ""
+        return f"In the city’s permit process for {span_words(gap)} so far."
+    if not since or since < filed or months_between(filed, since) < 1:
+        return ""
+    gap = span_words(months_between(filed, since))
+    lead = {"Approved": "Approved", "Under Construction": "Construction started", "Complete": "Finished"}.get(status)
+    if not lead:
+        return ""
+    if stage_inferred(p) and status == "Under Construction":
+        lead = "Construction likely started"
+        about = "about "
+    return f"{lead} {about}{gap} after the first permit was filed."
+
+
+def site_summary(p):
+    """'A 0.49-acre site zoned Office Retail, with a single-family home on it now.'"""
+    acres = p.get("acres")
+    size = ""
+    if is_num(acres) and acres > 0:
+        a = js_fixed(acres, 2) if acres < 1 else js_fixed(acres, 1) if acres < 10 else str(round(acres))
+        size = f"{a}-acre"
+    zone = p.get("zoneName")
+    what = SITE_WORDS.get(p.get("siteUse") or "")
+    if sum(bool(x) for x in (size, zone, what)) < 2:
+        return ""
+    text = f"A {size + ' ' if size else ''}site{' zoned ' + zone if zone else ''}"
+    if what:
+        when = "before construction" if p.get("siteUseWhen") == "before" else "now"
+        text += f", with {what} on it {when}" if what != "vacant land" else (", vacant before construction" if when != "now" else ", now vacant")
+    return e(text + ".")
+
+
+def county_parcel_url(pid):
+    return f"https://cp.spokanecounty.org/scout/propertyinformation/Summary.aspx?PID={quote(pid)}"
+
+
+def homes_per_acre(x):
+    return comma(round(x)) if x >= 10 else js_fixed(x, 1)
+
+
+def site_rows(p):
+    rows = []
+    if p.get("parcelId"):
+        pid = p["parcelId"]
+        rows.append(("Parcel", f'<a href="{e(county_parcel_url(pid))}" rel="noopener">{e(pid)}</a>'
+                     if re.match(r"^\d{5}\.\d{4}$", pid) else e(pid)))
+    acres = p.get("acres")
+    if is_num(acres) and acres > 0:
+        a = js_fixed(acres, 2) if acres < 1 else js_fixed(acres, 1) if acres < 10 else str(round(acres))
+        lots = f" across {len(p['parcels'])} parcels" if len(p.get("parcels") or []) > 1 else ""
+        rows.append(("Lot size", f"{e(a)} {'acre' if float(a) == 1 else 'acres'}{e(lots)}"))
+        if is_num(p.get("homesPerAcre")) and p["homesPerAcre"] > 0:
+            rows.append(("Density", f'<b class="num">{homes_per_acre(p["homesPerAcre"])}</b> {gloss("homes-per-acre", "homes per acre")}'))
+    if p.get("siteUse"):
+        rows.append(("Before construction" if p.get("siteUseWhen") == "before" else "On the site now", e(p["siteUse"])))
+    if is_num(p.get("landValue")) and p["landValue"] > 0:
+        per = f" · {money(p['landValue'] / acres, True)} an acre" if is_num(acres) and acres > 0 else ""
+        year = f"{p['landValueYear']} " if p.get("landValueYear") else ""
+        rows.append(("Land value", f'{money(p["landValue"])}{per}<small class="prov">The county’s {year}assessment of the land alone, not the buildings</small>'))
+    s = p.get("lastSale")
+    if isinstance(s, dict) and is_num(s.get("price")) and s["price"] > 0:
+        of = s.get("of") or 1
+        scope = ""
+        if of > 1:
+            scope = (f" (all {of} parcels, in one sale)" if s.get("parcels") == of
+                     else f" ({'one' if s.get('parcels') == 1 else s.get('parcels')} of {of} parcels)")
+        rows.append(("Last sale", e(f"{money(s['price'])} on {ap_date(s.get('date'))}{scope}")))
+    if p.get("zone"):
+        rows.append(("Zoning", e(f"{p['zone']}{' · ' + p['zoneName'] if p.get('zoneName') else ''}")))
+    return rows
+
+
+def tract_figure(key, v):
+    if key == "medianRent":
+        return f"${comma(round(v))}"
+    pct = round(v * 100)
+    if key == "popChange":
+        return f"{'+' if pct > 0 else '−' if pct < 0 else ''}{abs(pct)}%"
+    return f"{pct}%"
+
+
+def tract_table(p):
+    t = p.get("tractFacts")
+    if not isinstance(t, dict) or not t.get("rows") or not re.match(r"^\d{11}$", p.get("tract") or ""):
+        return ""
+    rows = [(k, label) for k, label in TRACT_ROWS if isinstance(t["rows"].get(k), dict) and is_num(t["rows"][k].get("tract"))]
+    if not rows:
+        return ""
+    has_city = any(is_num(t["rows"][k].get("city")) for k, _ in rows)
+    body = "".join(
+        f'<tr><th scope="row">{e(label)}</th><td><b class="num">{tract_figure(k, t["rows"][k]["tract"])}</b></td>'
+        + (f'<td>{tract_figure(k, t["rows"][k]["city"]) if is_num(t["rows"][k].get("city")) else "—"}</td>' if has_city else "")
+        + "</tr>" for k, label in rows)
+    return (f'<div class="tractbox"><h3 class="psec__sub">{gloss("census-tract", e(tract_name(p["tract"])))}{" and Spokane" if has_city else ""}</h3>'
+            '<table class="ttable"><thead><tr><th scope="col"><span class="visually-hidden">Measure</span></th><th scope="col">This tract</th>'
+            f'{"<th scope=\"col\">Spokane</th>" if has_city else ""}</tr></thead><tbody>{body}</tbody></table></div>')
+
+
+def neighborhood_rows(p, links):
+    rows = []
+    if p.get("neighborhoodCouncil"):
+        rows.append(("Neighborhood council", links.hood(p["neighborhoodCouncil"])))
+    if p.get("councilDistrict"):
+        rows.append(("Council district", links.district(p["councilDistrict"])))
+    m = p.get("transitMiles")
+    if is_num(m):
+        dist = "Under 0.1 mile" if m < 0.1 else f"{js_fixed(m, 1)} {'mile' if js_fixed(m, 1) == '1.0' else 'miles'}"
+        r = p.get("transitRoutes") or []
+        routes = f" ({'route' if len(r) == 1 else 'routes'} {', '.join(r)})" if r else ""
+        rows.append(("Frequent transit", e(f"{dist} to {p.get('transitStop') or 'the nearest frequent stop'}{routes}")))
+    if p.get("walk"):
+        rows.append(("10-minute walk", f'{e(walk_line(p["walk"]))}<small class="prov">Within ½ mile in a straight line; walking routes are longer. From OpenStreetMap, which can miss places.</small>'))
+    if re.match(r"^\d{11}$", p.get("tract") or "") and not tract_table(p):
+        rows.append(("Census tract", gloss("census-tract", e(tract_name(p["tract"])))))
+    return rows
+
+
+def designation_tags(p, meta=None, today=""):
+    meta = meta or {}
+    tags = []
+
+    def tag(gid, term, rest, color):
+        tags.append(f'<li style="--tag:var({color})">{gloss(gid, e(term))}{f" <span>{e(rest)}</span>" if rest else ""}</li>')
+    if p.get("historicDistrict"):
+        tag("local-historic-district", "Historic district", p["historicDistrict"], "--line-historic")
+    has_mfte = any(x["program"] == "mfte" for x in incentives_of(p))
+    if p.get("mfteArea") == "STIA" and not has_mfte:
+        tag("mfte", "MFTE-eligible: 8, 12 or 20 years", "Targeted Investment Area", "--line-mfte")
+    if p.get("mfteArea") == "AHEA" and not has_mfte:
+        tag("mfte", "MFTE-eligible: 12 or 20 years", "Affordable Housing Emphasis Area", "--line-mfte")
+    if p.get("oz2") is True:
+        tag("opportunity-zone", "In an Opportunity Zone", "from Jan. 1, 2027" if (today or "") < "2027-01-01" else "", "--line-oz")
+    if p.get("qct") is True:
+        year = (meta.get("qct") or {}).get("year")
+        tag("qualified-census-tract", "In a Qualified Census Tract", f"HUD, {year}" if year else "HUD", "--line-qct")
+    if p.get("wui"):
+        tag("wui", f"In the {WUI_WORDS.get(p['wui'], WUI_WORDS['wui'])}", "", "--line-wui")
+    fire = p.get("fireHazard")
+    if is_num(fire) and fire >= 2:
+        draft = (meta.get("wildfire-hazard") or {}).get("draft") is not False
+        tag("wildfire-hazard", "Wildfire hazard", f"{FIRE_LEVELS[int(fire)]}{' (draft map)' if draft else ''}", f"--fire-{int(fire) + 1}")
+    return f'<ul class="ptags" aria-label="Designated areas">{"".join(tags)}</ul>' if tags else ""
+
+
+def incentive_tags(p):
+    items = incentives_of(p)
+    if not items:
+        return ""
+    return ('<ul class="itags" aria-label="Incentives">' + "".join(
+        f'<li class="no-num" style="--inc:var({INCENTIVES[x["program"]]["color"]})">{gloss(INCENTIVES[x["program"]]["gloss"], e(incentive_name(x)))}</li>'
+        for x in items) + "</ul>")
+
+
+def incentive_rows(p):
+    rows = []
+    for x in incentives_of(p):
+        inc = INCENTIVES[x["program"]]
+        what = (f"{inc['gives']}{' ' + MFTE_TERMS[x['term']] if x.get('term') in MFTE_TERMS else ''}."
+                if x["program"] == "mfte" else f"{inc['gives']}.")
+        homes = f" for {plural(x['units'], 'home', 'homes')}" if x.get("units") else ""
+        if x.get("status") == "final":
+            done = "Final certificate issued" if x["program"] == "mfte" else "Completed under the program"
+            when = f"{done}{' ' + e(ap_date(x['finalDate'])) if x.get('finalDate') else ''}."
+        else:
+            when = f"Council approved its contract{homes}{' on ' + e(ap_date(x['date'])) if x.get('date') else ''}."
+        link = f' <a href="{e(x["url"])}" rel="noopener">Source</a>' if re.match(r"^https?://", x.get("url") or "", re.I) else ""
+        rows.append((incentive_name(x), f"{e(what)} {when}{link}"))
+    return rows
+
+
+def news_section(p):
+    items = [n for n in p.get("news") or [] if isinstance(n, dict) and re.match(r"^https?://", n.get("url") or "", re.I)]
+    if not items:
+        return ""
+    lis = []
+    for n in items:
+        host = re.sub(r"^www\.", "", re.sub(r"^https?://([^/]+).*$", r"\1", n["url"]))
+        meta = " · ".join(e(x) for x in [n.get("outlet"), ap_date(n.get("date")) if n.get("date") else ""] if x)
+        lis.append(f'<li>{"<span class=\"pnews__col\">Spokane Rising</span>" if n.get("column") else ""}'
+                   f'<a href="{e(n["url"])}" rel="noopener">{e(n.get("headline") or n.get("outlet") or host)}</a>'
+                   f'{f"<small>{meta}</small>" if meta else ""}</li>')
+    return ('<section class="psec" id="news" aria-labelledby="h-news"><h2 class="psec__hed" id="h-news">In the news</h2>'
+            f'<ul class="pnews">{"".join(lis)}</ul></section>')
+
+
+def place_links(p):
+    has_point = is_num(p.get("lat")) and is_num(p.get("lng"))
+    first = re.split(r"\s*&\s*|\s+and\s+", p.get("address") or "")[0].strip()
+    links = []
+    if first or has_point:
+        q = f"{first}, Spokane, WA" if first else f"{p['lat']},{p['lng']}"
+        links.append(("Google Maps", "https://www.google.com/maps/search/?" + urlencode({"api": 1, "query": q})))
+    if has_point:
+        links.append(("Street View", f"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint={p['lat']},{p['lng']}"))
+    if re.match(r"^\d{5}\.\d{4}$", p.get("parcelId") or ""):
+        links.append(("County parcel record", county_parcel_url(p["parcelId"])))
+    if not links:
+        return ""
+    return '<p class="placelinks">' + "".join(
+        f'<a href="{e(u)}" rel="noopener">{e(label)}<span aria-hidden="true"> ↗</span></a>' for label, u in links) + "</p>"
+
+
+def key_numbers(p):
+    """Homes, acres and distance to frequent transit, whichever are known."""
+    stats = []
+    if is_num(p.get("units")) and p["units"] > 0:
+        n = units_note(p)
+        stats.append((comma(p["units"]), "home" if p["units"] == 1 else "homes", n[0] if n and n[1] else ""))
+    a = p.get("acres")
+    if is_num(a) and a > 0:
+        v = js_fixed(a, 2) if a < 1 else js_fixed(a, 1) if a < 10 else str(round(a))
+        stats.append((v, "acre" if float(v) == 1 else "acres", ""))
+    m = p.get("transitMiles")
+    if is_num(m):
+        stats.append(("<0.1 mi" if m < 0.1 else f"{js_fixed(m, 1)} mi", "to frequent transit", ""))
+    if not stats:
+        return ""
+    return '<dl class="pstats">' + "".join(
+        f'<div class="pstat"><dt>{e(label)}</dt><dd><b class="num">{e(n)}</b>{" " + est(t) if t else ""}</dd></div>'
+        for n, label, t in stats) + "</dl>"
+
+
+def stage_track(p):
+    i = stage_index(p.get("status"))
+    spans = "".join(f'<span class="{"on" if j <= i and i < 5 else ""}"></span>' for j in range(5))
+    mark = ""
+    if stage_inferred(p) or (p.get("statusUpdated") and not p.get("stageSinceExact")):
+        mark = " " + est(EST_TITLE if stage_inferred(p) else "This date comes from permit records, not from a build that saw the change happen.")
+    since = f" since {e(ap_date(p['statusUpdated']))}" if p.get("statusUpdated") else ""
+    return (f'<div class="track" style="--stage:{stage_css(p.get("status"))}" role="img" aria-label="Stage: {e(p.get("status"))}">{spans}</div>'
+            f'<p class="track__label"><b>{gloss(GLOSS_STAGE.get(p.get("status")), e(p.get("status")))}</b>{since}{mark}</p>')
+
+
+# ---------------------------------------------------------------------------
+# The body of the page: everything the panel shows, in its order
+# ---------------------------------------------------------------------------
+
+class Links:
+    """Where names link: pages that exist get links, others stay text."""
+    def __init__(self, hoods=(), districts=(), who=None, slug=None):
+        self.hoods, self.districts, self.who, self.slug = set(hoods), {str(d) for d in districts}, who or {}, slug
+
+    def hood(self, name):
+        s = self.slug(name)
+        return f'<a href="/n/{e(s)}/">{e(name)}</a>' if s in self.hoods else e(name)
+
+    def district(self, n):
+        return f'<a href="/d/{e(n)}/">District {e(n)}</a>' if str(n) in self.districts else f"District {e(n)}"
+
+    def person(self, s, name):
+        n = self.who.get(s, 0)
+        return (f'<a href="/by/{e(s)}/">{e(name)}</a> <small class="prov">{n} projects</small>' if n > 1 else e(name))
+
+
+def body(p, links, meta=None, built_at="", today=""):
+    """The project's facts from the kicker's line down to the foot, as HTML.
+    Returns (lead, sections, foot): the top block, the spec sections and the
+    page foot, so the page can put the picture and buttons between them."""
+    fields = {f.get("label"): f for f in p.get("fields") or []}
+    used = set()
+
+    def row(label):
+        f = fields.get(label)
+        if not f:
+            return None
+        used.add(label)
+        return (label, field_value(f, p))
+
+    def plain(label, text):
+        return (label, e(text)) if text else None
+
+    building_labels = ["Building type", "Housing units", "Stories", "Floor area", "Parking stalls", "Estimated cost"]
+    building = [row(x) for x in building_labels]
+    people = []
+    for label in ("Developer", "Architect"):
+        r = row(label)
+        if r:
+            mine = [x for x in p.get("people") or [] if x.get("role") == label]
+            if mine:
+                r = (label, " / ".join(links.person(x.get("slug"), x.get("name")) for x in mine))
+        people.append(r)
+
+    site = site_rows(p)
+    tags = designation_tags(p, meta, today)
+    site_sources = [x for x in [
+        "Spokane County Assessor" if p.get("parcelId") or (is_num(p.get("acres")) and p["acres"] > 0) or p.get("siteUse") or p.get("landValue") or p.get("lastSale") else "",
+        "City of Spokane zoning" if p.get("zone") else "",
+        'designated areas from the sources listed in <a href="/about#h-sources">About</a>' if tags else "",
+    ] if x]
+    hood = neighborhood_rows(p, links)
+    vintage = (p.get("tractFacts") or {}).get("vintage") if isinstance(p.get("tractFacts"), dict) else None
+    hood_sources = [x for x in [
+        "City of Spokane boundaries" if p.get("neighborhoodCouncil") or p.get("councilDistrict") else "",
+        "Spokane Transit Authority schedules" if is_num(p.get("transitMiles")) else "",
+        "© OpenStreetMap contributors" if p.get("walk") else "",
+        ((f"U.S. Census Bureau ({e(vintage)} 5-year estimates; population change from the 2010 and 2020 Census; figures with wide margins of error left out)"
+          if vintage else "U.S. Census Bureau") if re.match(r"^\d{11}$", p.get("tract") or "") else ""),
+    ] if x]
+
+    has_permits = bool(p.get("permits"))
+    incentives = incentive_rows(p)
+    if incentives:
+        used.update(INCENTIVE_FIELDS)
+    used.add("Source")
+    if has_permits:
+        used.add("Permit application")
+    if not stage_inferred(p):
+        used.add("Stage")
+    progress = [
+        row("Stage") if stage_inferred(p) else None,
+        plain("First filed", ap_date(first_filed(p)) if first_filed(p) else ""),
+        plain("Design review", p.get("drbFile")),
+        None if has_permits else row("Permit application"),
+        plain("Permit numbers", ", ".join(p.get("permitNumbers") or [])) if not has_permits and p.get("permitNumbers") else None,
+    ]
+    others = [row(f.get("label")) for f in p.get("fields") or []
+              if f.get("label") not in used and f.get("label") not in building_labels + ["Developer", "Architect", "Stage"]]
+
+    btype = p.get("buildingType")
+    kicker = " · ".join(x for x in [
+        gloss(GLOSS_TYPE.get(btype), e(btype)) if btype and btype != UNKNOWN_TYPE else "Housing project",
+        gloss("middle-housing", "Middle housing") if p.get("middleHousing") else "",
+    ] if x)
+
+    doc = ""
+    if p.get("docUrl"):
+        thumb = (f'<img class="doc__thumb" src="{e(p["docThumb"])}" alt="" loading="lazy">' if p.get("docThumb")
+                 else '<span class="doc__icon" aria-hidden="true">PDF</span>')
+        pages_ = f'<small>{plural(p["docPages"], "page", "pages")} · PDF</small>' if p.get("docPages") else ""
+        doc = (f'<a class="doc{" doc--thumb" if p.get("docThumb") else ""}" href="{e(p["docUrl"])}" rel="noopener">{thumb}'
+               f'<span class="doc__text"><span>{e(p.get("docLabel") or "Document")}</span>{pages_}</span></a>')
+
+    lead = {
+        "kicker": kicker,
+        "standfirst": standfirst(p),
+        "numbers": key_numbers(p),
+        "incentives": incentive_tags(p),
+        "track": stage_track(p),
+        "places": place_links(p),
+        "doc": doc,
+        "description": f'<p class="pdesc">{e(p["description"])}</p>' if p.get("description") else "",
+    }
+    # Order (issue 164): the project's own story first, then the place, then news.
+    sections = "".join([
+        spec_section("building", "The building", building + others),
+        spec_section("incentives", "Incentives", incentives,
+                     '<p class="source psec__src">From City Council agendas, the Official Gazette and city reports. '
+                     f'{gloss("incentives", "How incentives work")}.</p>') if incentives else "",
+        spec_section("people", "Who’s behind it", people),
+        spec_section("progress", "Progress", progress, timeline(p) + permits_table(p), progress_summary(p, today)),
+        spec_section("site", "The site", site, tags + section_sources(site_sources), site_summary(p)),
+        spec_section("neighborhood", "The neighborhood", hood, tract_table(p) + section_sources(hood_sources)),
+        news_section(p),
+    ])
+
+    origin = ("From the City of Spokane’s permit records, checked every morning." if p.get("autoAdded")
+              else "From Spokane in Progress’s hand-kept list, with permit details from the City of Spokane’s records.")
+    subject = f"Correction: {p.get('name')} ({p.get('id')})"
+    mail_body = (f"Project: {p.get('name')}\nPage: https://projects.spokanerising.com/p/{p.get('id')}/\n"
+                 f"{f'Data as of: {ap_date(built_at)}' + chr(10) if built_at else ''}\nWhat's wrong:\n\nWhat it should say:\n\nSource, if you have one:\n")
+    mail = f"mailto:spokanerising@gmail.com?subject={quote(subject)}&body={quote(mail_body)}"
+    srcs = [u for u in p.get("sourceUrls") or [] if re.match(r"^https?://", u or "", re.I)]
+    sources = ""
+    if srcs:
+        sources = ('<div class="detail__sources">Sources<ul>' + "".join(
+            f'<li><a href="{e(u)}" rel="noopener">{e(re.sub(r"^https?://", "", u)[:60])}</a></li>' for u in srcs) + "</ul></div>")
+    checked = f" Last checked against city records {e(ap_date(p['lastVerified']))}." if p.get("lastVerified") else ""
+    as_of = f"Data as of {e(ap_date(built_at))}. " if built_at else ""
+    foot = ('<footer class="pfoot">'
+            f'<p class="pfoot__fix">Something wrong or missing? <a href="{e(mail)}">Send a correction</a>.</p>'
+            f'<p>{as_of}{e(origin)}</p>'
+            f'<p class="detail__note">This page displays available information at the time of project entry.{checked}</p>'
+            f'{sources}</footer>')
+    return lead, sections, foot

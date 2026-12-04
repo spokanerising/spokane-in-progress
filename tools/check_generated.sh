@@ -2,7 +2,7 @@
 # Fails if a pull request changes files the data refresh writes (issue #79).
 #
 # Those files (projects.json, the city records, the build notes, the pages in
-# p/, n/, d/ and by/, and so on) are rebuilt on main after every merge. A PR's
+# p/, n/, d/, by/ and projects/, _redirects, and so on) are rebuilt on main after every merge. A PR's
 # copy is built from older data, so merging it can briefly put old data back
 # on the live site, and it collides with the refresh that's saving at the
 # same moment. Code that changes what the build writes is fine: the refresh
@@ -20,7 +20,7 @@ changed=$(git diff --name-only "$from" "$head" | sort -u)
 # Every file a "Refresh project data" commit on main has written lately,
 # plus the outputs the refresh always owns.
 written=$(git log "$base" --since="90 days ago" --grep='^Refresh project data$' --format= --name-only | sort -u)
-owned='^(projects\.json|houses\.json|sitemap\.xml|og-card\.png|boundaries\.geojson|(p|n|d|by)/|data/news-(index|matches|candidates|archive)\.json)'
+owned='^(projects\.json|houses\.json|sitemap\.xml|og-card\.png|boundaries\.geojson|(p|n|d|by|projects)/|_redirects|data/news-(index|matches|candidates|archive)\.json)'
 
 hits=$( { comm -12 <(printf '%s\n' "$changed") <(printf '%s\n' "$written"); printf '%s\n' "$changed" | grep -E "$owned"; } | grep -v '^$' | sort -u || true)
 

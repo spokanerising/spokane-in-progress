@@ -1,0 +1,162 @@
+/* Project, neighborhood, district, developer and /projects/ pages (pages.py,
+   issue #89). They reuse styles.css (the masthead, the project panel's
+   sections, tables and tags) and brand.css's colors, so light and dark
+   follow by themselves. This file is only their layout and the few parts
+   the panel doesn't have. */
+
+.spage__wrap { max-width: 1100px; margin: 0 auto; padding: 18px var(--gutter) 40px; }
+.spage__cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 320px); gap: 48px; align-items: start; }
+.spage__cols--one { grid-template-columns: minmax(0, 760px); }
+@media (max-width: 900px) { .spage__cols { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+.spage__main { min-width: 0; }
+.spage__aside { min-width: 0; font-size: var(--fs-ui); }
+@media (min-width: 901px) { .spage__aside { position: sticky; top: 16px; } }
+
+.crumbs { margin: 0 0 22px; font-size: var(--fs-sm); color: var(--muted); }
+.crumbs a { display: inline-block; min-height: 24px; line-height: 24px; color: var(--link); font-weight: 600; text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; }
+.crumbs > span[aria-hidden] { margin: 0 6px; }
+
+.spage__hed {
+  margin: 0 0 10px;
+  font-family: var(--display); font-stretch: var(--display-stretch);
+  font-weight: var(--display-weight);
+  font-size: var(--fs-display);
+  line-height: 1.08;
+  letter-spacing: var(--ls-tight);
+  overflow-wrap: anywhere;
+}
+.spage__dek { font-size: var(--fs-lead, 1.2rem); margin: 0 0 6px; }
+.spage__where { margin: 0 0 4px; font-size: var(--fs-ui); color: var(--muted); }
+.spage__where a, .specs a, .near a, .slist a, .scols a, .ptab a, .spage__colophon a { color: var(--link); }
+.spage__note { margin: 8px 0 0; font-size: var(--fs-sm); color: var(--muted); }
+.spage .pstats { margin-top: 20px; }
+.spage .track { margin-top: 18px; }
+.spage .pfig { margin: 0 0 10px; }
+.spage .pview__frame img { width: 100%; height: 100%; object-fit: contain; border: none; display: block; }
+.spage .psec { margin-top: 36px; }
+.spage .psec { border-top-width: 2px; }
+.spage .psec__hed { font-family: var(--display); font-stretch: var(--display-stretch); font-weight: var(--display-weight); font-size: var(--fs-h3); letter-spacing: 0; text-transform: none; color: var(--ink); }
+.gterm { color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.gterm:hover { text-decoration-style: solid; }
+.tablewrap { overflow-x: auto; }
+
+/* Readability (issue 164): a one-sentence summary under each section's
+   heading, pinned links to the sections, and permits folded after five. */
+.psec__dek { margin: -2px 0 12px; font-size: var(--fs-body, 1rem); line-height: 1.45; color: var(--ink-2); max-width: 62ch; }
+.spage .specs { max-width: 70ch; }
+.psnav { position: sticky; top: 0; z-index: 5; margin: 28px 0 0; padding: 8px 0;
+  background: var(--paper); border-bottom: 1px solid var(--rule); }
+.psnav ul { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
+.psnav ul::-webkit-scrollbar { display: none; }
+.psnav a {
+  display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 16px;
+  background: var(--paper-2); color: var(--ink); font: 600 var(--fs-sm)/1 var(--sans); text-decoration: none; white-space: nowrap;
+}
+.psnav a:hover { background: var(--rule); }
+.psnav a[aria-current="true"] { background: var(--ink); color: var(--paper); }
+.psnav a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.spage .psec { scroll-margin-top: 60px; }
+.ptable__all { margin-top: 6px; }
+.ptable__all summary { display: inline-flex; align-items: center; min-height: 32px; cursor: pointer; color: var(--link); font: 600 var(--fs-sm)/1 var(--sans); }
+.ptable__all .ptable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media print { .psnav { display: none; } .ptable__all { display: block; } .ptable__all > * { display: block; } }
+
+/* Buttons: "Open on the map" in ink (pressed and primary controls are ink, issue #42). */
+.sbtns { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0; }
+.sbtn {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 0 16px;
+  border: 1px solid var(--rule); border-radius: 4px;
+  background: var(--surface); color: var(--ink);
+  font: 600 var(--fs-ui)/1 var(--sans); text-decoration: none; cursor: pointer;
+}
+.sbtn:hover { border-color: var(--ink); }
+.sbtn--ink { background: var(--ink); border-color: var(--ink); color: var(--paper); padding: 0 20px; }
+.sbtn--ink:hover { opacity: .88; }
+.sbtn:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+/* The side column and its map. */
+.sbox { border-top: 2px solid var(--ink); padding-top: 10px; }
+.sbox + .sbox { margin-top: 28px; }
+.sbox__hed { margin: 0 0 10px; font: 700 var(--fs-xs)/1.3 var(--sans); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--accent); }
+.sbox__sub { margin: 18px 0 2px; font: 700 var(--fs-sm)/1.3 var(--sans); }
+.sbox__more { display: inline-block; min-height: 24px; line-height: 24px; margin-top: 8px; color: var(--link); font-weight: 600; }
+
+.smap { position: relative; aspect-ratio: 34 / 30; border: 1px solid var(--rule); background: var(--map-land); overflow: hidden; }
+.smap--wide { aspect-ratio: 72 / 44; }
+.smap__svg { display: block; width: 100%; height: 100%; }
+.smap__area { fill: var(--map-residential); stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; }
+.smap__ring { fill: none; stroke: var(--ink); stroke-width: 2; }
+.smap__dot { stroke: var(--surface); stroke-width: 2; }
+.smap__num { fill: var(--paper); font: 700 10px var(--sans); text-anchor: middle; }
+.smap > .smap__live { position: absolute; inset: 0; }   /* beats .maplibregl-map's position: relative */
+/* The live map's basemap is light; in dark mode it's turned dark in place.
+   The dots are page elements above it, so they keep their colors. */
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .smap__live .maplibregl-canvas { filter: invert(1) hue-rotate(180deg) brightness(.82) contrast(.9); }
+}
+:root[data-theme="dark"] .smap__live .maplibregl-canvas { filter: invert(1) hue-rotate(180deg) brightness(.82) contrast(.9); }
+.mdot {
+  /* 24px to tap (WCAG 2.2 target size); the dot drawn inside is a little smaller. */
+  display: block; width: 24px; height: 24px; border-radius: 50%;
+  background: radial-gradient(circle closest-side, var(--stage) 0 80%, var(--surface) 81% 99%, transparent 100%);
+  color: var(--paper); font: 700 10px/24px var(--sans); text-align: center; text-decoration: none;
+}
+.mdot--me { box-shadow: 0 0 0 2px var(--ink); }
+.mdot:hover { transform: scale(1.15); }
+.sfig { margin: 0; }
+.sfig figcaption { margin-top: 6px; font-size: var(--fs-sm); color: var(--muted); }
+
+.near { list-style: none; margin: 0; padding: 0; }
+.near li { display: flex; align-items: baseline; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.near__n {
+  flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--stage);
+  color: var(--paper); font: 700 10px/18px var(--sans); text-align: center;
+}
+.near__what { flex: 1; min-width: 0; }
+.near__what a { font-weight: 600; text-decoration: none; }
+.near__what a:hover { text-decoration: underline; }
+.near__what small { display: block; color: var(--muted); font-size: var(--fs-sm); }
+.near__mi { white-space: nowrap; color: var(--muted); font-size: var(--fs-sm); }
+
+.slist { list-style: none; margin: 0; padding: 0; }
+.slist li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.slist a { font-weight: 600; text-decoration: none; }
+.slist a:hover { text-decoration: underline; }
+.slist span { color: var(--muted); white-space: nowrap; }
+
+.scols { columns: 2 220px; gap: 32px; list-style: none; margin: 8px 0 0; padding: 0; }
+.scols li { break-inside: avoid; padding: 4px 0; }
+.scols span { color: var(--muted); font-size: var(--fs-sm); }
+
+/* Homes by stage. */
+.sbar__hed { margin: 22px 0 8px; font: 700 var(--fs-sm)/1.3 var(--sans); }
+.sbar { display: flex; gap: 2px; }
+.sbar span { height: 20px; min-width: 3px; }
+.sbar__key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 0; padding: 0; list-style: none; font-size: var(--fs-sm); color: var(--ink-2); }
+.sbar__key i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; }
+
+/* Every project, grouped by stage. */
+.ptab { width: 100%; min-width: 440px; border-collapse: collapse; font-size: var(--fs-ui); line-height: 1.35; }
+.ptab thead th { padding: 10px 12px 0 0; text-align: left; font: 600 var(--fs-xs)/1.3 var(--sans); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--muted); }
+.ptab th, .ptab td { padding: 8px 12px 8px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); font-weight: 400; }
+.ptab tbody th a { font-weight: 600; }
+.ptab tbody th small { display: block; color: var(--muted); font-size: var(--fs-sm); }
+.ptab .ptab__n { text-align: right; }
+.ptab .ptab__d { text-align: right; white-space: nowrap; color: var(--muted); padding-right: 0; }
+.ptab__group th { padding-top: 20px; border-bottom: 1px solid var(--ink); font-weight: 700; }
+.ptab__group i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
+.ptab__group span { font-weight: 400; color: var(--muted); }
+
+.spage__colophon { max-width: 1100px; }
+.spage__links { font-size: var(--fs-sm); }
+
+@media print {
+  .sbtns, .tabbar, .spage__aside .smap, .pview__tabs { display: none !important; }
+  .spage__cols { display: block; }
+}
+
+/* Parts page.js turns on: hidden until then, whatever their display. */
+.spage [hidden] { display: none !important; }
+@media (max-width: 900px) { .psnav { margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); padding-left: var(--gutter); padding-right: var(--gutter); } }

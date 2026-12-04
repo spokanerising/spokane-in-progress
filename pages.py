@@ -1,24 +1,26 @@
-"""Small pages for sharing: one per project, neighborhood and council district.
+"""A real page for every project, neighborhood, council district and
+developer or architect, plus /projects/ (issue #89, phase 1).
 
-Social sites (Bluesky, Reddit, LinkedIn, X, iMessage, Slack...) don't run
-JavaScript, so a link to the map always previews as the generic site. These
-pages give each project, neighborhood council and council district its own
-address with its own title, description and image in the page's tags, and
-send people straight on to the map:
+Each page is plain HTML with everything on it, so search engines, AI answer
+engines and link previews read the facts without running JavaScript:
 
-  p/<project id>/   ->  /?p=<project id>
-  n/<slug>/         ->  /?hood=<slug>      (a neighborhood council)
-  d/<number>/       ->  /?district=<number>
-  by/<slug>/        ->  /?who=<slug>       (a developer or architect on 2+ projects)
+  p/<project id>/   the project: every fact the map's panel shows
+                    (project_facts.py), its picture, a map of it and the five
+                    nearest projects, and "Open on the map" (/?p=<id>)
+  n/<slug>/         a neighborhood council: totals, homes by stage, a map
+                    and every project, grouped by stage
+  d/<number>/       a City Council district, the same way
+  by/<slug>/        a developer or architect on 2+ projects, the same way
+  projects/         every current project in one table, and every area page
 
-The forwarding is a one-line script, so link-preview crawlers (which don't
-run it) read the tags while people land on the map instantly. Without
-JavaScript there's a plain link.
+page.js adds the live maps, the picture tabs and the share buttons. Without
+it the pages still show everything, with drawn (SVG) maps.
 
 A project that leaves the map keeps its page, reworded to say it's no
-longer tracked, so links people already shared still go somewhere useful.
-sitemap.xml lists the home page, Stats, About, Glossary, Privacy and every
-current page.
+longer tracked and marked noindex. A project whose id changed (its permit
+now belongs to another project) gets a 301 in _redirects instead, so search
+engines carry the old address's credit over. sitemap.xml lists the home
+page, Stats, About, Glossary, Privacy, /projects/ and every current page.
 
 build.py calls write_all() after writing projects.json. It can also be run
 by itself on the current projects.json:
@@ -32,13 +34,12 @@ Standard library only.
 import argparse
 import html
 import json
+import math
 import os
 import re
 
-import branding
 import names
-
-C = branding.COLORS
+import project_facts as F
 
 SITE_NAME = "Spokane in Progress"
 ORIGIN = os.environ.get("SITE_ORIGIN", "https://projects.spokanerising.com").rstrip("/")
@@ -46,19 +47,18 @@ CARD = {"path": "/og-card.png", "width": 1200, "height": 630,
         "alt": "Spokane in Progress: a map of Spokane with every tracked housing project as a dot, colored by stage."}
 SAFE_ID = re.compile(r"^[A-Za-z0-9._-]+$")
 GONE_MARK = '<meta name="sip-page" content="gone">'
-# A page for something no longer on the map still answers old links, but
-# search engines shouldn't list it.
 ROBOTS_GONE = '<meta name="robots" content="noindex">'
-
-STAGE_PHRASE = {
-    "Pre-Application": "proposed",
-    "Applied": "in permit review",
-    "Approved": "approved",
-    "Under Construction": "under construction",
-    "Complete": "complete",
-    "Stalled": "stalled",
-}
-AP_MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."]
+REDIRECTS_START = "# Moved projects (pages.py): an old project id -> the project that has its permit now."
+STAGE_PHRASE = F.STAGE_PHRASE
+AP_MONTHS = F.AP_MONTHS
+PIPELINE = ["Applied", "Approved", "Under Construction"]
+# The stages in the order a reader thinks of them on an area page.
+AREA_ORDER = ["Under Construction", "Approved", "Applied", "Pre-Application", "Complete", "Stalled"]
+STAGE_HEAD = {"Pre-Application": "Proposed", "Applied": "In permit review", "Approved": "Approved",
+              "Under Construction": "Under construction", "Complete": "Complete", "Stalled": "Stalled"}
+e = F.e
+ap_date = F.ap_date
+plural = F.plural
 
 
 def slug(text):
@@ -66,19 +66,11 @@ def slug(text):
     return re.sub(r"[^a-z0-9]+", "-", str(text).lower()).strip("-")
 
 
-def ap_date(iso):
-    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})", iso or "")
-    if not m:
-        return ""
-    return f"{AP_MONTHS[int(m.group(2)) - 1]} {int(m.group(3))}, {m.group(1)}"
+stage_inferred = F.stage_inferred
 
 
-def plural(n, one, many):
-    return f"{n:,} {one if n == 1 else many}"
-
-
-def stage_inferred(p):
-    return p.get("status") == "Under Construction" and "trade permit" in (p.get("stageSource") or "").lower()
+def units_of(p):
+    return p["units"] if F.is_num(p.get("units")) and p["units"] > 0 else 0
 
 
 # ---------------------------------------------------------------------------
@@ -88,7 +80,7 @@ def stage_inferred(p):
 def project_description(p):
     """'Conversion or addition with 96 homes, likely under construction.
     10 N Post St, Riverside.' Only what the data holds, nothing guessed."""
-    units = p.get("units") if isinstance(p.get("units"), int) and p["units"] > 0 else None
+    units = units_of(p) or None
     btype = p.get("buildingType") if p.get("buildingType") not in (None, "", "Not yet known") else ""
     stage = STAGE_PHRASE.get(p.get("status"), (p.get("status") or "").lower())
     if stage_inferred(p):
@@ -104,15 +96,22 @@ def project_description(p):
     return " ".join(x for x in [f"{first}." if first else "", f"{where}." if where else ""] if x)
 
 
-def area_description(name, items, bucket=None):
-    """bucket: this area's totals from projects.json (issue 123), so the
-    homes here match the map's and include houses and ADUs."""
-    homes = sum(p["units"] for p in items if isinstance(p.get("units"), int) and p["units"] > 0)
-    houses = adus = 0
+def area_homes(items, bucket=None):
+    """(homes, houses, adus, by stage {stage: homes}). bucket: this area's
+    totals from projects.json (issue 123), so the homes match the map's and
+    include houses and ADUs."""
     if bucket:
-        houses = sum(b["houses"] for b in bucket.values())
-        adus = sum(b["adus"] for b in bucket.values())
-        homes = sum(b["homes"] for b in bucket.values())
+        by = {s: b.get("homes", 0) for s, b in bucket.items()}
+        return (sum(by.values()), sum(b.get("houses", 0) for b in bucket.values()),
+                sum(b.get("adus", 0) for b in bucket.values()), by)
+    by = {}
+    for p in items:
+        by[p.get("status")] = by.get(p.get("status"), 0) + units_of(p)
+    return sum(by.values()), 0, 0, by
+
+
+def area_description(name, items, bucket=None):
+    homes, houses, adus, _ = area_homes(items, bucket)
     building = sum(1 for p in items if p.get("status") == "Under Construction")
     parts = [f"{plural(len(items), 'housing project', 'housing projects')} in {name}"]
     if homes:
@@ -126,34 +125,57 @@ def area_description(name, items, bucket=None):
     return "; ".join(parts) + ". From first proposals to move-in, tracked by Spokane in Progress."
 
 
+def page_title(title):
+    """'<title> · Spokane in Progress', dropping the site name past ~60 characters."""
+    full = f"{title} · {SITE_NAME}"
+    return full if len(full) <= 70 else title
+
+
 # ---------------------------------------------------------------------------
-# The page
+# The page around the content
 # ---------------------------------------------------------------------------
 
-def page(*, origin, path, title, description, target, heading, kicker, gone=False, card=None):
-    """card: {"path", "width", "height", "alt", "type"} for this page's own
-    image (a project card from cards.py); the site card otherwise."""
-    e = lambda s: html.escape(str(s), quote=True)
+TABBAR = """<nav class="tabbar" aria-label="Sections">
+  <a class="tabbar__tab" href="/" data-tab="map"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 6.5 9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5L3.5 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span>Map</span></a>
+  <a class="tabbar__tab" href="/?view=list" data-tab="list"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 6.5H20M8.5 12H20M8.5 17.5H20"/><circle cx="4.5" cy="6.5" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17.5" r="1"/></svg><span>List</span></a>
+  <a class="tabbar__tab" href="/stats" data-tab="stats"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 20.5h17"/><path d="M6 20V12h3v8M10.5 20V5h3v15M15 20V9h3v11"/></svg><span>Stats</span></a>
+  <a class="tabbar__tab" href="/about" data-tab="about"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.6v.1"/></svg><span>About</span></a>
+</nav>"""
+
+ARROW = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg>'
+
+
+def page(*, origin, path, title, description, heading, kicker="", main="", aside="", crumbs=(),
+         card=None, gone=False, og_title=None, data=None, current=None):
+    """The whole document. main and aside are HTML; crumbs: [(label, href)],
+    the last one the page itself (no href). data: JSON for page.js's map."""
     url = f"{origin}{path}"
     card = card or {**CARD, "type": "image/png"}
     image = f"{origin}{card['path']}"
-    full_title = f"{title} · {SITE_NAME}"
+    og_title = og_title or title
+    crumb_html = ""
+    if crumbs:
+        parts = [f'<a href="{e(h)}">{e(label)}</a>' if h else f'<span aria-current="page">{e(label)}</span>'
+                 for label, h in crumbs]
+        crumb_html = f'<nav class="crumbs" aria-label="Breadcrumb">{"<span aria-hidden=\"true\">›</span>".join(parts)}</nav>'
+    head_note = f"{GONE_MARK}\n{ROBOTS_GONE}\n" if gone else ""
+    data_tag = (f'<script type="application/json" id="page-data">{json.dumps(data, separators=(",", ":")).replace("</", "<\\/")}</script>\n'
+                if data else "")
+    nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if current == h else ""}>{label}</a>'
+                  for label, h in [("Map", "/"), ("Projects", "/projects/"), ("Stats", "/stats"), ("About", "/about")])
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-{GONE_MARK + chr(10) + ROBOTS_GONE if gone else ""}
-<title>{e(full_title)}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{head_note}<title>{e(page_title(title))}</title>
 <meta name="description" content="{e(description)}">
 <link rel="canonical" href="{e(url)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{SITE_NAME}">
+<meta property="og:locale" content="en_US">
 <meta property="og:url" content="{e(url)}">
-<meta property="og:title" content="{e(title)}">
+<meta property="og:title" content="{e(og_title)}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:image" content="{e(image)}">
 <meta property="og:image:type" content="{card['type']}">
@@ -161,30 +183,387 @@ def page(*, origin, path, title, description, target, heading, kicker, gone=Fals
 <meta property="og:image:height" content="{card['height']}">
 <meta property="og:image:alt" content="{e(card['alt'])}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{e(title)}">
+<meta name="twitter:title" content="{e(og_title)}">
 <meta name="twitter:description" content="{e(description)}">
 <meta name="twitter:image" content="{e(image)}">
 <meta name="twitter:image:alt" content="{e(card['alt'])}">
-<script>location.replace({json.dumps(target)} + location.hash);</script>
-<style>
-body {{ margin: 0; background: {C["paper"]}; color: {C["ink"]}; font: 17px/1.5 Georgia, "Times New Roman", serif; }}
-main {{ max-width: 34rem; margin: 12vh auto; padding: 0 24px; }}
-.kicker {{ font: 600 12px/1 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: {C["muted"]}; }}
-h1 {{ margin: .4em 0 .3em; font-size: 2rem; line-height: 1.15; }}
-a {{ color: {C["link"]}; font-family: system-ui, sans-serif; font-weight: 600; }}
-</style>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#126781">
+<script id="theme-boot">try{{if(/^(light|dark)$/.test(localStorage.getItem("theme")))document.documentElement.dataset.theme=localStorage.getItem("theme")}}catch(e){{}}</script>
+<link rel="preload" href="/vendor/fonts-5.3.0-sip1/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/vendor/fonts-5.3.0-sip1/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link href="/vendor/fonts-5.3.0-sip1/fonts.css" rel="stylesheet">
+<link href="/brand.css" rel="stylesheet">
+<link href="/styles.css" rel="stylesheet">
+<link href="/page.css" rel="stylesheet">
 </head>
-<body>
-<main>
-<p class="kicker">{e(kicker)}</p>
-<h1>{e(heading)}</h1>
-<p>{e(description)}</p>
-<p><a href="{e(target)}">{"Go to the map" if gone else "See it on the map"} &rarr;</a></p>
+<body class="page spage">
+
+<header class="masthead masthead--page">
+  <div class="masthead__page">
+    <div class="lockup lockup--page">
+      <a class="lockup__logo" href="https://spokanerising.com"><img class="lockup__img" src="/brand/logo-primary.svg" alt="Spokane Rising" width="42" height="42"></a>
+      <a class="masthead__home" href="/"><span class="masthead__title">Spokane <em>in Progress</em></span></a>
+    </div>
+    <nav class="pagenav" aria-label="Site">{nav}</nav>
+  </div>
+</header>
+
+<div class="spage__wrap">
+{crumb_html}
+<div class="spage__cols{' spage__cols--one' if not aside else ''}">
+<main class="spage__main" id="main">
+{f'<p class="kicker">{kicker}</p>' if kicker else ''}
+<h1 class="spage__hed">{e(heading)}</h1>
+{main}
 </main>
+{f'<aside class="spage__aside" aria-label="Nearby">{aside}</aside>' if aside else ''}
+</div>
+</div>
+
+{TABBAR}
+
+<footer class="colophon colophon--page spage__colophon">
+  <p><strong>Spokane in Progress</strong> is produced by Anthony Gill, writer of <a href="https://spokanerising.com">Spokane Rising</a>. It is an independent project, not affiliated with, endorsed by, or speaking for the City of Spokane. Corrections: <a href="mailto:spokanerising@gmail.com">spokanerising@gmail.com</a>.</p>
+  <p class="spage__links"><a href="/projects/">All projects</a> · <a href="/">Map</a> · <a href="/stats">Stats</a> · <a href="/glossary">Glossary</a> · <a href="/about">About</a></p>
+</footer>
+
+{data_tag}<script src="/theme.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "0d8e55f3e15f4e3d9fef71d949e24dc5", "spa": true}}'></script>
+<script src="/oops.js"></script>
+<script src="/share.js"></script>
+<script src="/page.js"></script>
+<script src="/install.js"></script>
 </body>
 </html>
 """
 
+
+def buttons(map_href, share_title):
+    return (f'<div class="sbtns"><a class="sbtn sbtn--ink" href="{e(map_href)}">Open on the map {ARROW}</a>'
+            f'<button type="button" class="sbtn" data-share data-title="{e(share_title)}" hidden>Share</button>'
+            '<button type="button" class="sbtn" data-copy hidden>Copy link</button></div>')
+
+
+# ---------------------------------------------------------------------------
+# Small drawn maps: the no-JavaScript picture, which page.js swaps for a live map
+# ---------------------------------------------------------------------------
+
+def miles(a, b):
+    dy = (a["lat"] - b["lat"]) * 69.055
+    dx = (a["lng"] - b["lng"]) * 69.055 * math.cos(math.radians((a["lat"] + b["lat"]) / 2))
+    return math.hypot(dx, dy)
+
+
+def placed(p):
+    return F.is_num(p.get("lat")) and F.is_num(p.get("lng"))
+
+
+def rings_of(geom):
+    if not geom:
+        return []
+    if geom["type"] == "Polygon":
+        return geom["coordinates"]
+    if geom["type"] == "MultiPolygon":
+        return [r for poly in geom["coordinates"] for r in poly]
+    return []
+
+
+def svg_map(points, label, outline=None, w=340, h=300, sized=False, ring=None):
+    """points: [{lng, lat, s (stage index), n (number or None), u (homes)}]."""
+    xs = [pt["lng"] for pt in points] + [c[0] for r in rings_of(outline) for c in r]
+    ys = [pt["lat"] for pt in points] + [c[1] for r in rings_of(outline) for c in r]
+    if not xs:
+        return ""
+    k = math.cos(math.radians(sum(ys) / len(ys)))
+    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+    span = max((x1 - x0) * k, y1 - y0, 0.004)
+    pad = 22
+    scale = min((w - 2 * pad) / max((x1 - x0) * k, span * 0.2), (h - 2 * pad) / max(y1 - y0, span * 0.2))
+    ox = (w - (x1 - x0) * k * scale) / 2
+    oy = (h - (y1 - y0) * scale) / 2
+    X = lambda lng: round(ox + (lng - x0) * k * scale, 1)
+    Y = lambda lat: round(oy + (y1 - lat) * scale, 1)
+    out = [f'<svg class="smap__svg" role="img" aria-label="{e(label)}" viewBox="0 0 {w} {h}">']
+    for r in rings_of(outline):
+        d = "M" + " L".join(f"{X(c[0])} {Y(c[1])}" for c in r) + " Z"
+        out.append(f'<path d="{d}" class="smap__area"/>')
+    if ring:
+        out.append(f'<circle cx="{X(ring["lng"])}" cy="{Y(ring["lat"])}" r="15" class="smap__ring"/>')
+    for pt in sorted(points, key=lambda q: -(q.get("u") or 0)):
+        r = (6 + min(10, math.sqrt(pt.get("u") or 1))) if sized else 9
+        out.append(f'<circle cx="{X(pt["lng"])}" cy="{Y(pt["lat"])}" r="{r:.1f}" class="smap__dot" style="fill:var(--stage-{pt["s"]})"/>')
+        if pt.get("n"):
+            out.append(f'<text x="{X(pt["lng"])}" y="{Y(pt["lat"]) + 3.5}" class="smap__num">{pt["n"]}</text>')
+    out.append("</svg>")
+    return "".join(out)
+
+
+def dot(p, n=None):
+    return {"id": p["id"], "name": p.get("name") or "", "lng": round(p["lng"], 6), "lat": round(p["lat"], 6),
+            "s": F.stage_index(p.get("status")), "u": units_of(p), **({"n": n} if n else {})}
+
+
+def round_geom(geom):
+    def r(c):
+        return [round(c[0], 5), round(c[1], 5)]
+    if geom["type"] == "Polygon":
+        return {"type": "Polygon", "coordinates": [[r(c) for c in ring] for ring in geom["coordinates"]]}
+    return {"type": "MultiPolygon", "coordinates": [[[r(c) for c in ring] for ring in poly] for poly in geom["coordinates"]]}
+
+
+# ---------------------------------------------------------------------------
+# A project's page
+# ---------------------------------------------------------------------------
+
+def picture(p, street_key):
+    """The picture box: the project's image first when it has one, else the
+    satellite view; Street View only on a tap. Without JavaScript only the
+    image shows (the satellite view and Street View need the script)."""
+    views = (["image"] if p.get("imageUrl") else []) + (["satellite"] if placed(p) else [])
+    if street_key and p.get("svPano") and views:
+        views.append("street")
+    if not views:
+        return ""
+    label = {"image": "Photo", "satellite": "Satellite", "street": "Street View"}
+    first = views[0]
+    tabs = "".join(f'<button type="button" role="tab" id="pview-tab-{v}" data-view="{v}" aria-controls="pview-frame" '
+                   f'aria-selected="{"true" if v == first else "false"}" tabindex="{0 if v == first else -1}">{label[v]}</button>'
+                   for v in views)
+    m = re.match(r"^(\d{4})-(\d{2})", p.get("svDate") or "")
+    attrs = {
+        "data-lat": p.get("lat"), "data-lng": p.get("lng"), "data-name": p.get("name"),
+        "data-stage": F.stage_index(p.get("status")),
+        **({"data-sv-key": street_key, "data-sv-pano": p["svPano"], "data-sv-heading": p.get("svHeading") or 0,
+            "data-sv-when": f", {F.MONTHS[int(m.group(2)) - 1]} {m.group(1)}" if m else ""} if "street" in views else {}),
+        **({"data-image": p["imageUrl"], "data-credit": p.get("imageCredit") or ""} if "image" in views else {}),
+    }
+    attr = " ".join(f'{k}="{e(v)}"' for k, v in attrs.items())
+    if first == "image":
+        frame = f'<img src="{e(p["imageUrl"])}" alt="Rendering of {e(p.get("name"))}" loading="lazy">'
+        caption = f"Image: {e(p['imageCredit'])}" if p.get("imageCredit") else ""
+    else:
+        frame, caption = "", f"Satellite view of the site; the ring marks the map point. {F.SATELLITE_CREDIT}"
+    return (f'<figure class="pfig pview spview" data-view="{first}" {attr}{"" if first == "image" else " hidden"}>'
+            f'<div class="pview__tabs" role="tablist" aria-label="Picture"{" hidden" if len(views) > 1 else " hidden data-single"}>{tabs}</div>'
+            f'<div class="pview__frame" id="pview-frame" role="tabpanel" aria-labelledby="pview-tab-{first}">{frame}</div>'
+            f'<figcaption>{caption}</figcaption></figure>')
+
+
+SECTION_NAV = {"building": "Building", "incentives": "Incentives", "people": "People", "progress": "Progress",
+               "site": "Site", "neighborhood": "Neighborhood", "news": "News"}
+
+
+def section_nav(sections):
+    """Links to the sections this project has, pinned while reading (issue 164)."""
+    ids = [i for i in re.findall(r'<section class="psec" id="([a-z]+)"', sections) if i in SECTION_NAV]
+    if len(ids) < 2:
+        return ""
+    return ('<nav class="psnav" aria-label="Sections of this page"><ul>'
+            + "".join(f'<li><a href="#{i}">{SECTION_NAV[i]}</a></li>' for i in ids) + "</ul></nav>")
+
+
+def project_main(p, ctx):
+    """(kicker html, main html)."""
+    links = ctx["links"]
+    lead, sections, foot = F.body(p, links, ctx.get("meta"), "", ctx.get("today", ""))
+    where = [e(p["address"])] if p.get("address") else []
+    if p.get("neighborhoodCouncil"):
+        where.append(links.hood(p["neighborhoodCouncil"]))
+    elif p.get("neighborhood"):
+        where.append(e(p["neighborhood"]))
+    if p.get("councilDistrict"):
+        where.append(links.district(p["councilDistrict"]).replace(">District ", ">Council District "))
+    return lead["kicker"], "".join([
+        f'<p class="standfirst spage__dek">{e(lead["standfirst"])}</p>' if lead["standfirst"] else "",
+        f'<p class="spage__where">{" · ".join(where)}</p>' if where else "",
+        lead["numbers"], lead["incentives"], lead["track"],
+        buttons(f"/?p={p['id']}", p.get("name") or ""),
+        picture(p, ctx.get("street_key")), lead["places"], lead["doc"], lead["description"],
+        section_nav(sections), sections, foot,
+    ])
+
+
+def nearest(p, others, n=5):
+    if not placed(p):
+        return []
+    near = sorted(((miles(p, q), q) for q in others if q is not p and placed(q) and q.get("id") != p.get("id")),
+                  key=lambda pair: (pair[0], pair[1].get("id") or ""))
+    return near[:n]
+
+
+def project_aside(p, near):
+    if not placed(p):
+        return "", None
+    pts = [dict(dot(q, i + 1)) for i, (_, q) in enumerate(near)]
+    me = dot(p)
+    label = (f"Map: {p.get('name')}, ringed, and the {len(near)} nearest projects, numbered as in the list below."
+             if near else f"Map: {p.get('name')}, ringed.")
+    svg = svg_map(pts + [me], label, ring=me)
+    items = "".join(
+        f'<li><span class="near__n" style="--stage:var(--stage-{F.stage_index(q.get("status"))})" aria-hidden="true">{i + 1}</span>'
+        f'<span class="near__what"><a href="/p/{e(q["id"])}/">{e(q.get("name"))}</a>'
+        f'<small>{f"<b class=\"num\">{F.comma(units_of(q))}</b> {"home" if units_of(q) == 1 else "homes"} · " if units_of(q) else ""}{e(STAGE_HEAD.get(q.get("status"), q.get("status") or ""))}</small></span>'
+        f'<span class="near__mi">{"<0.1" if d < 0.1 else F.js_fixed(d, 1)} mi</span></li>'
+        for i, (d, q) in enumerate(near))
+    aside = (f'<div class="sbox"><h2 class="sbox__hed">Where it is</h2>'
+             f'<div class="smap" data-map="near">{svg}</div>'
+             + (f'<h3 class="sbox__sub">Nearest projects</h3><ol class="near">{items}</ol>' if near else "")
+             + f'<a class="sbox__more" href="/?p={e(p["id"])}">See everything around it on the map →</a></div>')
+    data = {"kind": "near", "me": me, "dots": pts}
+    return aside, data
+
+
+def project_page(p, ctx):
+    near = nearest(p, ctx["projects"])
+    aside, data = project_aside(p, near)
+    links = ctx["links"]
+    crumbs = [(SITE_NAME, "/")]
+    if p.get("neighborhoodCouncil") and slug(p["neighborhoodCouncil"]) in links.hoods:
+        crumbs.append((p["neighborhoodCouncil"], f"/n/{slug(p['neighborhoodCouncil'])}/"))
+    else:
+        crumbs.append(("All projects", "/projects/"))
+    name = p.get("name") or "Housing project"
+    crumbs.append((name, None))
+    place = p.get("neighborhoodCouncil") or p.get("neighborhood")
+    title = f"{name}, {place}" if place and place not in name and len(f"{name}, {place}") <= 60 else name
+    kicker, main = project_main(p, ctx)
+    return page(origin=ctx["origin"], path=f"/p/{p['id']}/", title=title, og_title=name,
+                description=project_description(p), heading=name, kicker=kicker,
+                main=main, aside=aside, crumbs=crumbs, card=project_card(p, ctx["root"]), data=data)
+
+
+# ---------------------------------------------------------------------------
+# Neighborhood, district and developer pages
+# ---------------------------------------------------------------------------
+
+def stage_bar(by_stage, label_noun="homes"):
+    parts = [(s, by_stage.get(s, 0)) for s in F.STAGE_NAMES if by_stage.get(s, 0) > 0]
+    if not parts:
+        return ""
+    words = ", ".join(f"{F.comma(n)} {STAGE_HEAD[s].lower()}" for s, n in parts)
+    bar = "".join(f'<span style="flex:{n} 1 0;background:var(--stage-{F.stage_index(s)})"></span>' for s, n in parts)
+    key = "".join(f'<li><i style="background:var(--stage-{F.stage_index(s)})" aria-hidden="true"></i>{e(STAGE_HEAD[s])} <b class="num">{F.comma(n)}</b></li>'
+                  for s, n in parts)
+    return (f'<h2 class="sbar__hed">{e(label_noun[:1].upper() + label_noun[1:])} by stage</h2>'
+            f'<div class="sbar" role="img" aria-label="{e(label_noun[:1].upper() + label_noun[1:])} by stage: {e(words)}.">{bar}</div>'
+            f'<ul class="sbar__key">{key}</ul>')
+
+
+def project_table(items, caption=""):
+    groups = []
+    for s in AREA_ORDER:
+        rows = sorted((p for p in items if p.get("status") == s), key=lambda p: (-units_of(p), p.get("name") or ""))
+        if not rows:
+            continue
+        homes = sum(units_of(p) for p in rows)
+        head = (f'<tr class="ptab__group"><th colspan="4" scope="colgroup"><i style="background:var(--stage-{F.stage_index(s)})" aria-hidden="true"></i>'
+                f'{e(STAGE_HEAD[s])} <span>· {plural(len(rows), "project", "projects")}{", " + plural(homes, "home", "homes") if homes else ""}</span></th></tr>')
+        body = "".join(
+            f'<tr><th scope="row"><a href="/p/{e(p["id"])}/">{e(p.get("name"))}</a>'
+            f'{f"<small>{e(p.get("address"))}</small>" if p.get("address") and p.get("address") != p.get("name") else ""}</th>'
+            f'<td>{e(p.get("buildingType")) if p.get("buildingType") not in (None, "", F.UNKNOWN_TYPE) else "—"}</td>'
+            f'<td class="ptab__n">{f"<b class=\"num\">{F.comma(units_of(p))}</b>" if units_of(p) else "—"}</td>'
+            f'<td class="ptab__d">{e(ap_date(p.get("statusUpdated"))) if p.get("statusUpdated") else "—"}</td></tr>'
+            for p in rows)
+        groups.append(f"<tbody>{head}{body}</tbody>")
+    if not groups:
+        return ""
+    return (f'<div class="tablewrap"><table class="ptab">{f"<caption>{caption}</caption>" if caption else ""}'
+            '<thead><tr><th scope="col">Project</th><th scope="col">Type</th><th scope="col" class="ptab__n">Homes</th>'
+            '<th scope="col" class="ptab__d">Stage since</th></tr></thead>' + "".join(groups) + "</table></div>")
+
+
+def area_page(ctx, *, kind, key, name, items, bucket, path, map_href, kicker, crumbs, outline=None, aside="", extra_line=""):
+    homes, houses, adus, by_stage = area_homes(items, bucket)
+    building_homes = by_stage.get("Under Construction", 0)
+    dek = f"{plural(len(items), 'housing project', 'housing projects')}"
+    if homes:
+        dek += f" with {F.comma(homes)} homes"
+        if building_homes:
+            dek += f", {F.comma(building_homes)} of them under construction"
+    dek += "."
+    extra = " and ".join(x for x in [plural(houses, "new house", "new houses") if houses else "",
+                                       plural(adus, "ADU", "ADUs") if adus else ""] if x)
+    note = f'<p class="spage__note">The homes include {extra}, which have no pages of their own.</p>' if extra else ""
+    nums = [(F.comma(len(items)), "project" if len(items) == 1 else "projects"),
+            (F.comma(homes), "home" if homes == 1 else "homes")]
+    if building_homes:
+        nums.append((F.comma(building_homes), "homes under construction"))
+    numbers = '<dl class="pstats">' + "".join(
+        f'<div class="pstat"><dt>{e(l)}</dt><dd><b class="num">{e(n)}</b></dd></div>' for n, l in nums) + "</dl>"
+    dots = [dot(p) for p in items if placed(p)]
+    svg = svg_map(dots, f"Map of {name} with its {plural(len(dots), 'project', 'projects')} as dots, sized by homes and colored by stage.",
+                  outline=outline, w=720, h=440, sized=True)
+    figure = (f'<figure class="sfig"><div class="smap smap--wide" data-map="area">{svg}</div>'
+              '<figcaption>Dots are sized by homes and colored by stage. Select one for its page.</figcaption></figure>') if svg else ""
+    main = "".join([
+        f'<p class="standfirst spage__dek">{e(dek)}</p>',
+        f'<p class="spage__where">{extra_line}</p>' if extra_line else "",
+        numbers, stage_bar(by_stage), note,
+        buttons(map_href, f"{name}: housing projects"),
+        figure,
+        f'<section class="psec" aria-labelledby="h-list"><h2 class="psec__hed" id="h-list">Every project</h2>{project_table(items)}</section>',
+        '<footer class="pfoot"><p class="pfoot__fix">Missing a project? <a href="mailto:spokanerising@gmail.com">Tell us</a>.</p>'
+        '<p>From the City of Spokane’s permit records, checked every morning, and Spokane in Progress’s hand-kept list.</p></footer>',
+    ])
+    data = {"kind": "area", "dots": dots, **({"outline": round_geom(outline)} if outline else {})}
+    title = {"n": f"{name} housing projects", "d": f"City Council District {key} housing projects",
+             "by": f"{name} projects in Spokane"}[kind]
+    desc = area_description(name, items, bucket)
+    if kind == "by":
+        desc = desc.replace(f" in {name}", f" by {name}", 1)
+    return page(origin=ctx["origin"], path=path, title=title, og_title=f"{name}: housing projects",
+                description=desc, heading=name, kicker=kicker, main=main, aside=aside, crumbs=crumbs, data=data)
+
+
+def side_list(title, rows, more=None):
+    """rows: [(label, href, homes)]."""
+    if not rows:
+        return ""
+    lis = "".join(f'<li><a href="{e(h)}">{e(l)}</a><span>'
+                  + (f'<b class="num">{F.comma(n)}</b> {"home" if n == 1 else "homes"}' if n else "homes not yet known")
+                  + "</span></li>" for l, h, n in rows)
+    return (f'<div class="sbox"><h2 class="sbox__hed">{e(title)}</h2><ul class="slist">{lis}</ul>'
+            + (f'<a class="sbox__more" href="{e(more[1])}">{e(more[0])} →</a>' if more else "") + "</div>")
+
+
+# ---------------------------------------------------------------------------
+# /projects/: everything on one page
+# ---------------------------------------------------------------------------
+
+def index_page(ctx, projects, hoods, districts, people, totals):
+    city = (totals or {}).get("city")
+    homes, houses, adus, by_stage = area_homes(projects, city)
+    pipeline = sum(by_stage.get(s, 0) for s in PIPELINE)
+    dek = (f"{plural(len(projects), 'housing project', 'housing projects')} with {F.comma(homes)} homes, "
+           f"{F.comma(pipeline)} of them in the pipeline: applied for, approved or under construction.")
+    area = lambda title, rows: (f'<section class="psec"><h2 class="psec__hed">{e(title)}</h2><ul class="scols">'
+                                + "".join(f'<li><a href="{e(h)}">{e(l)}</a> <span>{plural(n, "project", "projects")}</span></li>' for l, h, n in rows)
+                                + "</ul></section>") if rows else ""
+    main = "".join([
+        f'<p class="standfirst spage__dek">{e(dek)}</p>',
+        stage_bar(by_stage),
+        f'<p class="spage__note">The homes include {plural(houses, "new house", "new houses")} and {plural(adus, "ADU", "ADUs")}, which have no pages of their own.</p>' if houses or adus else "",
+        buttons("/", "Spokane in Progress: every housing project"),
+        f'<section class="psec" aria-labelledby="h-list"><h2 class="psec__hed" id="h-list">Every project</h2>{project_table(projects)}</section>',
+        area("By neighborhood council", [(n, f"/n/{slug(n)}/", len(v)) for n, v in sorted(hoods.items())]),
+        area("By City Council district", [(f"District {d}", f"/d/{d}/", len(v)) for d, v in sorted(districts.items())]),
+        area("By developer or architect", [(d["name"], f"/by/{s}/", len(d["projects"])) for s, d in sorted(people.items(), key=lambda kv: kv[1]["name"].lower())]),
+    ])
+    desc = (f"Every housing project of two or more homes tracked in Spokane, WA: {plural(len(projects), 'project', 'projects')} "
+            f"and {F.comma(homes)} homes, by stage, neighborhood and builder.")
+    return page(origin=ctx["origin"], path="/projects/", title="Every housing project in Spokane", description=desc,
+                heading="Every housing project", kicker=SITE_NAME, main=main,
+                crumbs=[(SITE_NAME, "/"), ("All projects", None)], current="/projects/")
+
+
+# ---------------------------------------------------------------------------
+# Writing
+# ---------------------------------------------------------------------------
 
 def project_card(p, root):
     """The project's own share card, if cards.py has drawn the current one."""
@@ -211,79 +590,172 @@ def write_if_changed(path, text):
     return True
 
 
-def write_all(projects, root=".", origin=ORIGIN, totals=None):
-    """Writes every page and sitemap.xml under root. Returns warnings."""
+def gone_page(origin, kind, name, heading, what):
+    return page(origin=origin, path=f"/{kind}/{name}/", title=f"{heading} (no longer tracked)",
+                description=f"This {what} is no longer on the Spokane in Progress map. It may have been finished, withdrawn or merged with another entry.",
+                heading=heading, kicker=f"{SITE_NAME} · No longer tracked", gone=True,
+                main=f'<p class="standfirst spage__dek">This {e(what)} is no longer on the Spokane in Progress map. It may have been finished, withdrawn or merged with another entry.</p>'
+                     f'<div class="sbtns"><a class="sbtn sbtn--ink" href="/">Go to the map {ARROW}</a><a class="sbtn" href="/projects/">Every current project</a></div>',
+                crumbs=[(SITE_NAME, "/"), ("All projects", "/projects/"), (heading, None)])
+
+
+def read_redirects(root):
+    """The moved-project rules pages.py wrote last time: {old id: new id}."""
+    try:
+        text = open(os.path.join(root, "_redirects"), encoding="utf-8").read()
+    except OSError:
+        return {}, ""
+    before, _, ours = text.partition(REDIRECTS_START)
+    moved = {}
+    for line in ours.splitlines():
+        m = re.match(r"^/p/([A-Za-z0-9._-]+)/\*\s+/p/([A-Za-z0-9._-]+)/\s+301$", line.strip())
+        if m:
+            moved[m.group(1)] = m.group(2)
+    return moved, before.rstrip("\n")
+
+
+def load_meta(root):
+    try:
+        return json.load(open(os.path.join(root, "layers", "meta.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def load_outlines(root):
+    try:
+        g = json.load(open(os.path.join(root, "boundaries.geojson"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return {(f["properties"].get("kind"), str(f["properties"].get("name"))): f["geometry"] for f in g.get("features", [])}
+
+
+def write_all(projects, root=".", origin=ORIGIN, totals=None, street_key=None, today=None):
+    """Writes every page, /projects/, sitemap.xml and the moved-project rules
+    in _redirects under root. Returns warnings."""
     origin = origin.rstrip("/")
     warnings, written, current = [], 0, {"p": set(), "n": set(), "d": set(), "by": set()}
 
     ids = [p.get("id") for p in projects]
     dupes = sorted({i for i in ids if ids.count(i) > 1})
     if dupes:
-        # Two projects would share one page; build.py should have prevented this.
         return [f"Pages not written: duplicate project ids {', '.join(dupes)}."]
 
+    if street_key is None or totals is None or today is None:
+        try:
+            data = json.load(open(os.path.join(root, "projects.json"), encoding="utf-8"))
+        except (OSError, ValueError):
+            data = {}
+        street_key = data.get("streetViewKey") if street_key is None else street_key
+        totals = data.get("totals") if totals is None else totals
+        today = (data.get("builtAt") or "")[:10] if today is None else today
+
+    ok = [p for p in projects if SAFE_ID.match(p.get("id") or "")]
     for p in projects:
-        pid = p.get("id") or ""
-        if not SAFE_ID.match(pid):
-            warnings.append(f'{p.get("name")}: id "{pid}" can\'t be a page address; it shares as a ?p= link.')
-            continue
-        current["p"].add(pid)
-        written += write_if_changed(os.path.join(root, "p", pid, "index.html"), page(
-            card=project_card(p, root),
-            origin=origin, path=f"/p/{pid}/", title=p.get("name") or "Housing project",
-            description=project_description(p), target=f"/?p={pid}",
-            heading=p.get("name") or "Housing project", kicker=f"{SITE_NAME} · {p.get('status') or ''}".rstrip(" ·"),
-        ))
+        if p not in ok:
+            warnings.append(f'{p.get("name")}: id "{p.get("id")}" can\'t be a page address; it shares as a ?p= link.')
 
     hoods, districts = {}, {}
-    for p in projects:
+    for p in ok:
         if p.get("neighborhoodCouncil"):
             hoods.setdefault(p["neighborhoodCouncil"], []).append(p)
         if isinstance(p.get("councilDistrict"), int):
             districts.setdefault(p["councilDistrict"], []).append(p)
+    people = {s: d for s, d in names.directory(ok).items() if len(d["projects"]) >= 2 and SAFE_ID.match(s)}
+    who = {s: len(d["projects"]) for s, d in people.items()}
+    links = F.Links(hoods=[slug(h) for h in hoods], districts=districts, who=who, slug=slug)
+    ctx = {"origin": origin, "root": root, "links": links, "projects": ok, "meta": load_meta(root),
+           "street_key": street_key, "today": today}
+    outlines = load_outlines(root)
+
+    for p in ok:
+        current["p"].add(p["id"])
+        written += write_if_changed(os.path.join(root, "p", p["id"], "index.html"), project_page(p, ctx))
+
+    tot_hoods = (totals or {}).get("hoods") or {}
+    tot_districts = (totals or {}).get("districts") or {}
+    district_of = {}
+    for name, items in hoods.items():
+        counts = {}
+        for p in items:
+            if isinstance(p.get("councilDistrict"), int):
+                counts[p["councilDistrict"]] = counts.get(p["councilDistrict"], 0) + 1
+        district_of[name] = max(counts, key=counts.get) if counts else None
+
+    def hood_homes(n):
+        return area_homes(hoods[n], tot_hoods.get(n))[0]
+
+    city = (totals or {}).get("city")
+    city_pipe = sum(v for s, v in area_homes(ok, city)[3].items() if s in PIPELINE)
     for name, items in hoods.items():
         s = slug(name)
         current["n"].add(s)
-        written += write_if_changed(os.path.join(root, "n", s, "index.html"), page(
-            origin=origin, path=f"/n/{s}/", title=f"{name}: housing projects",
-            description=area_description(name, items, ((totals or {}).get("hoods") or {}).get(name)), target=f"/?hood={s}",
-            heading=name, kicker=f"{SITE_NAME} · Neighborhood council",
-        ))
+        dn = district_of[name]
+        pipe = sum(v for st, v in area_homes(items, tot_hoods.get(name))[3].items() if st in PIPELINE)
+        line = " · ".join(x for x in [
+            f'In <a href="/d/{dn}/">Council District {dn}</a>' if dn in districts else "",
+            f"{round(100 * pipe / city_pipe)}% of the homes in Spokane’s pipeline" if city_pipe and pipe else "",
+        ] if x)
+        others = sorted((n for n in hoods if n != name and district_of[n] == dn), key=lambda n: -hood_homes(n))
+        aside = side_list(f"Elsewhere in District {dn}" if dn else "Other neighborhoods",
+                          [(n, f"/n/{slug(n)}/", hood_homes(n)) for n in others],
+                          (f"All of District {dn}", f"/d/{dn}/") if dn in districts else ("All projects", "/projects/"))
+        crumbs = [(SITE_NAME, "/")] + ([(f"District {dn}", f"/d/{dn}/")] if dn in districts else [("All projects", "/projects/")]) + [(name, None)]
+        written += write_if_changed(os.path.join(root, "n", s, "index.html"), area_page(
+            ctx, kind="n", key=s, name=name, items=items, bucket=tot_hoods.get(name), path=f"/n/{s}/",
+            map_href=f"/?hood={s}", kicker="Neighborhood council", crumbs=crumbs,
+            outline=outlines.get(("hood", name)), aside=aside, extra_line=line))
+
     for number, items in districts.items():
         current["d"].add(str(number))
-        written += write_if_changed(os.path.join(root, "d", str(number), "index.html"), page(
-            origin=origin, path=f"/d/{number}/", title=f"City Council District {number}: housing projects",
-            description=area_description(f"City Council District {number}", items,
-                                          ((totals or {}).get("districts") or {}).get(str(number))),
-            target=f"/?district={number}",
-            heading=f"City Council District {number}", kicker=f"{SITE_NAME} · City Council district",
-        ))
+        mine = sorted((n for n in hoods if district_of[n] == number), key=lambda n: -hood_homes(n))
+        aside = side_list(f"Neighborhoods in District {number}", [(n, f"/n/{slug(n)}/", hood_homes(n)) for n in mine],
+                          ("All projects", "/projects/"))
+        written += write_if_changed(os.path.join(root, "d", str(number), "index.html"), area_page(
+            ctx, kind="d", key=number, name=f"City Council District {number}", items=items,
+            bucket=tot_districts.get(str(number)), path=f"/d/{number}/", map_href=f"/?district={number}",
+            kicker="City Council district", crumbs=[(SITE_NAME, "/"), ("All projects", "/projects/"), (f"District {number}", None)],
+            outline=outlines.get(("district", str(number))), aside=aside))
 
-    for s, d in names.directory(projects).items():
-        if len(d["projects"]) < 2 or not SAFE_ID.match(s):
-            continue
+    for s, d in people.items():
         current["by"].add(s)
         role = " and ".join(sorted(d["roles"], reverse=True)).lower()
-        written += write_if_changed(os.path.join(root, "by", s, "index.html"), page(
-            origin=origin, path=f"/by/{s}/", title=f"{d['name']}: housing projects",
-            description=area_description(d["name"], d["projects"]).replace(f" in {d['name']}", f" by {d['name']}", 1),
-            target=f"/?who={s}", heading=d["name"], kicker=f"{SITE_NAME} · {role[0].upper() + role[1:]}",
-        ))
+        where = {}
+        for p in d["projects"]:
+            if p.get("neighborhoodCouncil"):
+                where[p["neighborhoodCouncil"]] = where.get(p["neighborhoodCouncil"], 0) + units_of(p)
+        aside = side_list("Where they build", [(n, f"/n/{slug(n)}/", h) for n, h in sorted(where.items(), key=lambda kv: -kv[1])],
+                          ("All projects", "/projects/"))
+        written += write_if_changed(os.path.join(root, "by", s, "index.html"), area_page(
+            ctx, kind="by", key=s, name=d["name"], items=d["projects"], bucket=None, path=f"/by/{s}/",
+            map_href=f"/?who={s}", kicker=role[:1].upper() + role[1:],
+            crumbs=[(SITE_NAME, "/"), ("All projects", "/projects/"), (d["name"], None)], aside=aside))
+
+    written += write_if_changed(os.path.join(root, "projects", "index.html"),
+                                index_page(ctx, ok, hoods, districts, people, totals))
 
     # A project page whose id is gone, but whose permit is now part of another
     # project (an older permit joined it, or a hand-curated file took it over):
-    # forward to that project, so links people shared keep working.
+    # a 301 to that project, and the old copy goes.
     by_permit = {}
-    for p in projects:
+    for p in ok:
         for n in p.get("permitNumbers") or []:
             by_permit.setdefault(str(n).upper(), p)
+
     def moved_to(name):
         permit = re.sub(r"^(city|monthly)-", "", name).upper()
         if len(permit) < 8:
             return None
         return by_permit.get(permit) or next((p for n, p in by_permit.items() if n.startswith(permit)), None)
 
-    # Pages for things no longer on the map stay, reworded.
+    moved, before = read_redirects(root)
+    moved = {old: new for old, new in moved.items() if old not in current["p"]}
+    for old in list(moved):
+        now = moved_to(old)
+        if now:
+            moved[old] = now["id"]
+        elif moved[old] not in current["p"]:
+            del moved[old]   # its new home left too; the old address 404s
+
     gone = 0
     for kind, what in (("p", "project"), ("n", "neighborhood"), ("d", "district"), ("by", "developer or architect")):
         folder = os.path.join(root, kind)
@@ -294,32 +766,28 @@ def write_all(projects, root=".", origin=ORIGIN, totals=None):
             if name in current[kind] or not os.path.isfile(index):
                 continue
             now = moved_to(name) if kind == "p" else None
-            if now and SAFE_ID.match(now.get("id") or ""):
-                # Same page as the project's own (its address and card), forwarding to it.
-                written += write_if_changed(index, page(
-                    card=project_card(now, root),
-                    origin=origin, path=f"/p/{now['id']}/", title=now.get("name") or "Housing project",
-                    description=project_description(now), target=f"/?p={now['id']}",
-                    heading=now.get("name") or "Housing project",
-                    kicker=f"{SITE_NAME} · {now.get('status') or ''}".rstrip(" ·"),
-                ))
+            if now:
+                moved[name] = now["id"]
+                os.remove(index)
+                written += 1
                 continue
             with open(index, encoding="utf-8") as handle:
                 old = handle.read()
-            if GONE_MARK in old:
+            if GONE_MARK in old and "location.replace" not in old:
                 continue
-            m = re.search(r'<meta property="og:title" content="([^"]*)"', old)
-            heading = html.unescape(m.group(1)) if m else "This page"
-            write_if_changed(index, page(
-                origin=origin, path=f"/{kind}/{name}/", title=f"{heading} (no longer tracked)",
-                description=f"This {what} is no longer on the Spokane in Progress map. It may have been finished, withdrawn or merged with another entry.",
-                target="/", heading=heading, kicker=f"{SITE_NAME} · No longer tracked", gone=True,
-            ))
+            m = re.search(r'<meta name="sip-heading" content="([^"]*)"', old) or re.search(r'<meta property="og:title" content="([^"]*)"', old)
+            heading = re.sub(r" \(no longer tracked\)$", "", html.unescape(m.group(1))) if m else "This page"
+            write_if_changed(index, gone_page(origin, kind, name, heading, what))
             gone += 1
+
+    rules = "".join(f"/p/{old} /p/{new}/ 301\n/p/{old}/* /p/{new}/ 301\n" for old, new in sorted(moved.items()))
+    text = (before + "\n\n" if before else "") + (REDIRECTS_START + "\n" + rules if rules else "")
+    if text or os.path.exists(os.path.join(root, "_redirects")):
+        write_if_changed(os.path.join(root, "_redirects"), text)
 
     # Cloudflare serves stats.html at /stats (and redirects the .html address
     # there), so the sitemap lists the address a page actually lives at.
-    urls = [f"{origin}/", f"{origin}/stats", f"{origin}/about", f"{origin}/glossary", f"{origin}/privacy"]
+    urls = [f"{origin}/", f"{origin}/projects/", f"{origin}/stats", f"{origin}/about", f"{origin}/glossary", f"{origin}/privacy"]
     urls += [f"{origin}/{kind}/{name}/" for kind in ("p", "n", "d", "by") for name in sorted(current[kind])]
     write_if_changed(os.path.join(root, "sitemap.xml"),
                      '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -328,7 +796,8 @@ def write_all(projects, root=".", origin=ORIGIN, totals=None):
                      + "</urlset>\n")
     total = sum(len(v) for v in current.values())
     print(f"Pages: {total} current ({len(current['p'])} projects, {len(current['n'])} neighborhoods, "
-          f"{len(current['d'])} districts, {len(current['by'])} developers and architects), {written} changed, {gone} marked no longer tracked.")
+          f"{len(current['d'])} districts, {len(current['by'])} developers and architects), {written} changed, "
+          f"{gone} marked no longer tracked, {len(moved)} moved.")
     return warnings
 
 
@@ -339,5 +808,6 @@ if __name__ == "__main__":
     args = ap.parse_args()
     with open(os.path.join(args.root, "projects.json"), encoding="utf-8") as handle:
         data = json.load(handle)
-    for w in write_all(data["projects"], args.root, args.origin, data.get("totals")):
+    for w in write_all(data["projects"], args.root, args.origin, data.get("totals"),
+                       data.get("streetViewKey"), (data.get("builtAt") or "")[:10]):
         print("  -", w)
