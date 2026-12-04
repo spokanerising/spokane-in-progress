@@ -37,6 +37,7 @@ import boundaries
 import designations
 import site_facts
 import parcel_facts
+import streetview
 import walk
 import names
 import pages
@@ -1595,6 +1596,9 @@ def main():
     # Groceries, schools, parks and more within a 10-minute walk, from
     # OpenStreetMap, refreshed weekly (see walk.py).
     soft("10-minute walk", walk.assign, projects)
+    # The nearest Street View panorama and which way to face, from Google's
+    # free metadata service, rechecked monthly (see streetview.py).
+    soft("Street View", streetview.assign, projects)
     # Historic district, MFTE area, Opportunity Zone, QCT and Census tract,
     # from the monthly map layers in layers/ (see designations.py).
     soft("Designated areas", designations.assign, projects)
@@ -1655,6 +1659,8 @@ def main():
                 "sourceDates": source_dates(),
                 "stages": STAGES,
                 "totals": totals,
+                # The page key for the Street View tab; absent, no tab.
+                **({"streetViewKey": streetview.embed_key()} if streetview.embed_key() else {}),
                 "projects": projects,
             },
             handle,

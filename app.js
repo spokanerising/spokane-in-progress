@@ -380,6 +380,7 @@ const state = {
   inViewOnly: false,
   selected: null,
   builtAt: null,
+  streetViewKey: "",
   measure: "homes", // what the stage bar is sized by: "homes" or "projects"
   sort: "recent",   // list order; see SORTS
   shade: null,      // the shaded map layer's key (SHADES), or null; see "Map layers"
@@ -1967,12 +1968,18 @@ function statStrip(p) {
 // phase 6) Street View. With more than one, readers flip between them with
 // tabs; the image comes first when there is one. Only the view on show is
 // drawn, so the satellite map starts only when its tab is open.
-const VIEW_LABEL = { image: "Image", satellite: "Satellite" };
+const VIEW_LABEL = { image: "Image", satellite: "Satellite", street: "Street View" };
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+                "August", "September", "October", "November", "December"];
 
 function pictureViews(p) {
   const views = [];
   if (p.imageUrl) views.push("image");
   if (Number.isFinite(p.lat) && Number.isFinite(p.lng)) views.push("satellite");
+  // Street View needs the page key (projects.json) and a panorama near the
+  // point (streetview.py). Never the first view, so the page loads nothing
+  // from Google until a reader opens the tab.
+  if (state.streetViewKey && p.svPano && views.length) views.push("street");
   return views;
 }
 
@@ -1981,6 +1988,15 @@ function viewFrame(p, view) {
     return {
       html: `<img src="${escapeHtml(p.imageUrl)}" alt="Rendering of ${escapeHtml(p.name)}" loading="lazy">`,
       caption: p.imageCredit ? `Image: ${escapeHtml(p.imageCredit)}` : "",
+    };
+  }
+  if (view === "street") {
+    const q = new URLSearchParams({ key: state.streetViewKey, pano: p.svPano, heading: p.svHeading ?? 0, pitch: 5, fov: 80 });
+    const m = /^(\d{4})-(\d{2})/.exec(p.svDate || "");
+    const when = m ? `, ${MONTHS[+m[2] - 1]} ${m[1]}` : "";
+    return {
+      html: `<iframe class="pview__street" src="https://www.google.com/maps/embed/v1/streetview?${escapeHtml(q.toString())}" title="Google Street View of the site of ${escapeHtml(p.name)}" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`,
+      caption: `Google Street View${when}. It may show the site before work began.`,
     };
   }
   return {
@@ -2379,6 +2395,7 @@ function closeDetailAndReturn() {
 
 function closeDetail(fromHistory = false) {
   stopSiteView();
+  el.detailBody.querySelector(".pview__street")?.remove();   // Google stops with the panel
   el.detail.hidden = true;
   document.body.dataset.detail = "closed";
   Sheets.detailClosed();
@@ -5343,6 +5360,7 @@ async function start() {
 
   if (payload) {
     state.builtAt = payload.builtAt ? new Date(payload.builtAt) : null;
+    state.streetViewKey = typeof payload.streetViewKey === "string" ? payload.streetViewKey : "";
     drawLede();
     drawNote();
     drawMapKey();
