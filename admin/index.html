@@ -39,6 +39,18 @@
     <p class="admin__foot" id="cands-left"></p>
   </section>
 
+  <section aria-labelledby="units-h" id="units" hidden>
+    <h2 id="units-h">Unit updates</h2>
+    <p class="admin__lede">Projects where you set the number of homes and the city has since reported a number it
+      hadn't before, so the site now shows the city's. Press <b>Keep</b> to go back to yours. It holds until the city
+      reports yet another number.</p>
+    <table class="admin__table admin__table--units">
+      <thead><tr><th scope="col">Project</th><th scope="col" class="num">Yours</th><th scope="col" class="num">City now</th>
+        <th scope="col">Since</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+      <tbody id="unit-rows"></tbody>
+    </table>
+  </section>
+
   <section aria-labelledby="reports-h">
     <h2 id="reports-h">Permit reports</h2>
     <p class="admin__repstatus" id="rep-status">Loading…</p>
@@ -75,7 +87,8 @@
     <h3 class="label admin__sub">How editing works</h3>
     <p class="admin__lede">Open a project on the map and press the pencil. Your edits are permanent: the daily rebuild
       never overwrites them, except that the city's records can move a stage forward (never back, never off Stalled).
-      Each edit is its own file in <code>data/edits/</code> on GitHub.</p>
+      One exception for homes: if the city reports a number it hadn't before your edit, the city's is shown and listed
+      under Unit updates. Each edit is its own file in <code>data/edits/</code> on GitHub.</p>
     <h3 class="label admin__sub" id="notes-h">Notes from the last build</h3>
     <ul class="admin__list" id="notes"><li>Loading…</li></ul>
     <h3 class="label admin__sub" id="oops-h">Errors readers hit, last 7 days</h3>
@@ -168,12 +181,14 @@
   }
 
   // ---- The tally -----------------------------------------------------------------------
-  const counts = { due: null, review: null, errors: null };
+  const counts = { due: null, review: null, units: null, errors: null };
   function tally() {
     const open = (sel) => [...document.querySelectorAll(sel)].filter((r) => !r.classList.contains("is-done")).length;
     counts.review = document.querySelector("#cands .admin__row") ? open("#cands .admin__row") : counts.review;
+    if (counts.units !== null) counts.units = open("#unit-rows .admin__row");
     const parts = [
       ["review", "#review-h", counts.review, "to review"],
+      ["units", "#units-h", counts.units, counts.units === 1 ? "unit update" : "unit updates"],
       ["due", "#reports-h", counts.due, counts.due === 1 ? "report due" : "reports due"],
       ["errors", "#oops-h", counts.errors, counts.errors === 1 ? "reader error" : "reader errors"],
     ].filter((p) => p[2] !== null);
@@ -335,6 +350,35 @@
   document.addEventListener("click", (e) => {   // one "More" menu open at a time
     document.querySelectorAll(".admin__menu[open]").forEach((m) => { if (!m.contains(e.target)) m.removeAttribute("open"); });
   });
+  tally();
+
+  // ---- Unit updates (issue 145): the city's new count replaced yours ---------------------
+  const unitRows = $("unit-rows");
+  try {
+    const ups = await get("/data/unit-updates.json");
+    forget("u:", new Set(ups.map((u) => `u:${u.id}:${u.city}`)));
+    if (ups.length) {
+      $("units").hidden = false;
+      counts.units = 0;
+      unitRows.innerHTML = ups.map((u) => {
+        const was = done[`u:${u.id}:${u.city}`];
+        return `<tr class="admin__row${was ? " is-done" : ""}">
+          <td><a href="/p/${encodeURIComponent(u.id)}/">${esc(u.name)}</a><small>${esc(u.source)}</small></td>
+          <td class="num"><b>${Number(u.yours).toLocaleString()}</b></td><td class="num"><b>${Number(u.city).toLocaleString()}</b></td>
+          <td>${isDate(u.since) ? esc(nice(u.since)) : ""}</td>
+          <td class="admin__act">${was ? `<span class="admin__state">${esc(was)}</span>`
+            : `<button type="button" class="btn" data-keep="${esc(u.id)}"${off}>Keep ${Number(u.yours).toLocaleString()}</button>`}</td></tr>`;
+      }).join("");
+      unitRows.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-keep]");
+        if (!b || b.disabled) return;
+        const u = ups.find((x) => x.id === b.dataset.keep);
+        later(b.closest("tr"), `u:${u.id}:${u.city}`, "Keeping yours", `Kept ${u.yours.toLocaleString()} after the next build`,
+          (k) => post("/api/edit", { project: u.id, name: u.name, set: { units: u.yours }, was: { units: u.city },
+            note: `Kept my unit count over the city's ${u.city}` }, k));
+      });
+    }
+  } catch {}
   tally();
 
   // ---- Permit reports ----------------------------------------------------------------
