@@ -16,13 +16,7 @@
   "count": 6,
   "expected": "2026-10",
   "overdue": false,
-  "missing": [
-   {
-    "month": "2026-01",
-    "label": "January 2026",
-    "url": "https://static.spokanecity.org/documents/bcc/committees/urban-development/presentations/2026/02/monthly-permit-report.pdf"
-   }
-  ]
+  "missing": []
  },
  "gazette": {
   "indexUrl": "https://my.spokanecity.org/gazettes/",
