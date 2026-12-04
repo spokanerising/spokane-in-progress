@@ -281,9 +281,16 @@ def lookup_county_parcel(pin):
 
 def lookup_parcel_at(lat, lng):
     """The county parcel number under a pin, or None (issue 124)."""
+    found = lookup_parcel_and_address_at(lat, lng)
+    return found[0] if found else None
+
+
+def lookup_parcel_and_address_at(lat, lng):
+    """(parcel number, site address) of the county parcel under a pin, or None."""
     query = urllib.parse.urlencode({
         "geometry": f"{lng},{lat}", "geometryType": "esriGeometryPoint", "inSR": "4326",
-        "spatialRel": "esriSpatialRelIntersects", "outFields": "PID_NUM", "returnGeometry": "false", "f": "json",
+        "spatialRel": "esriSpatialRelIntersects", "outFields": "PID_NUM,site_address",
+        "returnGeometry": "false", "f": "json",
     })
     request = urllib.request.Request(PARCEL_SERVICE + "?" + query,
                                      headers={"User-Agent": "spokane-in-progress (projects.spokanerising.com)"})
@@ -291,8 +298,74 @@ def lookup_parcel_at(lat, lng):
         payload = json.loads(response.read().decode("utf-8"))
     if payload.get("error"):
         raise RuntimeError(payload["error"].get("message", "parcel service error"))
-    features = payload.get("features") or []
-    return ((features[0].get("attributes") or {}).get("PID_NUM") or None) if features else None
+    for feature in payload.get("features") or []:
+        attrs = feature.get("attributes") or {}
+        if (attrs.get("PID_NUM") or "").strip():
+            return attrs["PID_NUM"].strip(), " ".join((attrs.get("site_address") or "").split())
+    return None
+
+
+PARCEL_PIN = re.compile(r"^\d{5}\.\d{4}$")
+PARCEL_RECHECK_DAYS = 30
+PARCEL_MAX_NEW = 80          # new county questions per build; the rest wait a day
+
+
+def number_fits(address, site_address):
+    """True when a parcel's site address can be the project's address: same
+    house number, or inside a range like "2715-2779 E Dalke". A blank on
+    either side can't disagree (a vacant lot often has no site address)."""
+    m = re.match(r"^\s*(\d+)(?:\s*-\s*(\d+))?\s", (address or "") + " ")
+    theirs = house_number(site_address)
+    if not m or not theirs:
+        return True
+    low, high = int(m.group(1)), int(m.group(2) or m.group(1))
+    return low <= int(theirs) <= max(low, high)
+
+
+def fill_parcels(projects, geocache, lookup=None, today=None):
+    """Parcel numbers for projects that came in with an address but no parcel
+    number (monthly reports, incentive contracts, hand-added projects). Asks
+    the county which parcel sits under the project's pin, which already came
+    from the address or the city's permit map. Kept only when the parcel's
+    site address has the same house number, so a pin that landed in the
+    street or on the lot next door adds nothing rather than a wrong parcel.
+    A typed parcel number is never touched. Answers live in geocache.json;
+    "no parcel there" is asked again after PARCEL_RECHECK_DAYS."""
+    lookup = lookup or lookup_parcel_and_address_at
+    today = today or date.today()
+    cutoff = (today - timedelta(days=PARCEL_RECHECK_DAYS)).isoformat()
+    asked = filled = 0
+    notes = []
+    for p in projects:
+        if PARCEL_PIN.match(p.get("parcelId") or "") or p.get("lat") is None or p.get("lng") is None:
+            continue
+        key = "at:%.6f,%.6f" % (p["lat"], p["lng"])
+        hit = geocache.get(key)
+        if hit is None or (not hit.get("parcel") and hit.get("checked", "") < cutoff):
+            if asked >= PARCEL_MAX_NEW:
+                continue
+            asked += 1
+            try:
+                found = lookup(p["lat"], p["lng"])
+            except Exception:
+                continue                     # county down: not cached, asked next build
+            hit = {"parcel": found[0] if found else None, "address": found[1] if found else "",
+                   "checked": today.isoformat()}
+            geocache[key] = hit
+        pin = hit.get("parcel")
+        if not pin or not PARCEL_PIN.match(pin):
+            continue
+        if not number_fits(p.get("address"), hit.get("address")):
+            name, theirs, ours = p.get("name") or p.get("id"), hit.get("address"), p.get("address")
+            notes.append(f"{name}: the parcel under its pin ({pin}, {theirs}) doesn't match "
+                         f'"{ours}", so no parcel number was added.')
+            continue
+        p["parcelId"] = pin
+        filled += 1
+    if asked:
+        save_geocache(geocache)
+    print(f"Parcel numbers from pins: {filled} filled, {asked} new county lookups.")
+    return notes
 
 
 PERMIT_SERVICE = (
@@ -1604,6 +1677,9 @@ def main():
     soft("Neighborhood outlines", boundaries.write_outlines)
     # Lot size and homes per acre, zoning, and distance to frequent transit
     # (see site_facts.py). Each source fails soft.
+    # Parcel numbers for projects that only came with an address, from the
+    # county parcel under their pin, before the lot and parcel facts need them.
+    soft("Parcel numbers from addresses", fill_parcels, projects, geocache)
     soft("Lot size, zoning and transit", site_facts.assign, projects, records, cr.kind_of)
     # What's on the site, assessed land value and the last sale, from the
     # County Assessor, by the parcels site_facts found (see parcel_facts.py).
