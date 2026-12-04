@@ -98,7 +98,7 @@ finally:
 
 print(f"parcel from pin: {ok} checks passed")
 
-# ---- Permits by parcel (issue #155): permit-less projects pick up the
+# ---- Permits by parcel (issue 155): permit-less projects pick up the
 # building and pre-development records on their parcel.
 def rec(i, t, kind, opened, status="Issued", parcel="35201.0111", housing=False):
     return {"id": i, "type": t, "kind": kind, "opened": opened, "status": status, "parcel": parcel,

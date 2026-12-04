@@ -1198,7 +1198,7 @@ def link_parcel_permits(projects, records, by_parcel, weekly, history, today=Non
     contracts, monthly-report rows, hand-added projects), now that they have
     a parcel: the building, change-of-use and pre-development records on
     that parcel from the last few years that no other project has claimed
-    (issue #155). They give the page its permit list and application link,
+    (issue 155). They give the page its permit list and application link,
     and can move its stage forward -- never back. Plats are left to plats.py."""
     today = today or date.today()
     cutoff = date(today.year - PARCEL_PERMIT_YEARS, today.month, min(today.day, 28)).isoformat()
