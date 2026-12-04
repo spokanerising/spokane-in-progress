@@ -828,5 +828,31 @@
    "unset": [],
    "note": ""
   }
+ ],
+ "plat-york-duplexes": [
+  {
+   "at": "2026-12-04T02:19:53Z",
+   "file": "2026/12/20261204T021953Z-plat-york-duplexes-71d462.json",
+   "set": {
+    "addPermits": [
+     "B2510792BLDR"
+    ]
+   },
+   "was": {},
+   "unset": [],
+   "note": "Added from the permit list (monthly permit report (Raw Data, as of 2026-03-01))"
+  },
+  {
+   "at": "2026-12-04T02:19:57Z",
+   "file": "2026/12/20261204T021957Z-plat-york-duplexes-078bd9.json",
+   "set": {
+    "addPermits": [
+     "B2510793BLDR"
+    ]
+   },
+   "was": {},
+   "unset": [],
+   "note": "Added from the permit list (monthly permit report (Raw Data, as of 2026-03-01))"
+  }
  ]
 }

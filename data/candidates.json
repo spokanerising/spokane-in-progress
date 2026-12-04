@@ -1610,48 +1610,6 @@
   ]
  },
  {
-  "key": "B2510792BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2510792BLDR"
-  ],
-  "name": "720 W York Ave",
-  "address": "720 W York Ave",
-  "units": 2,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Complete",
-  "description": "New Duplex - CHECK BUILDER STATUS",
-  "parcelId": "35072.4208",
-  "reportUrl": "",
-  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=00742&agencyCode=SPOKANE&IsToShowInspection=",
-  "neighborhood": "Emerson/Garfield Neighborhood",
-  "projectType": "",
-  "onCityMap": true,
-  "lat": 47.681486,
-  "lng": -117.422806,
-  "plat": "York Duplexes Final City Short Plat",
-  "found": [
-   {
-    "label": "On the city's permit map"
-   },
-   {
-    "label": "Parcel 35072.4208"
-   },
-   {
-    "label": "Plat: York Duplexes Final City Short Plat"
-   }
-  ],
-  "partOf": {
-   "id": "plat-york-duplexes",
-   "name": "York Duplexes"
-  },
-  "confidence": "likely",
-  "unsure": [
-   "may be part of York Duplexes"
-  ]
- },
- {
   "key": "B2315589BLDR",
   "source": "monthly permit report (Raw Data, as of 2026-03-01)",
   "permits": [
@@ -1772,42 +1730,6 @@
   ],
   "confidence": "likely",
   "unsure": [
-   "no parcel"
-  ]
- },
- {
-  "key": "B2510793BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2510793BLDR"
-  ],
-  "name": "724 W York Ave",
-  "address": "724 W York Ave",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "New Detached ADU - CHECK BUILDER STATUS",
-  "parcelId": "",
-  "reportUrl": "",
-  "url": "",
-  "neighborhood": "",
-  "projectType": "House + ADU",
-  "onCityMap": false,
-  "lat": 47.681462,
-  "lng": -117.422931,
-  "found": [
-   {
-    "label": "Pin from the address"
-   }
-  ],
-  "partOf": {
-   "id": "plat-york-duplexes",
-   "name": "York Duplexes"
-  },
-  "confidence": "likely",
-  "unsure": [
-   "may be part of York Duplexes",
    "no parcel"
   ]
  },
@@ -2040,6 +1962,24 @@
   "unsure": []
  },
  {
+  "key": "FILE-B2618273BLDC",
+  "kind": "fix",
+  "source": "your project file: no map location. Add lat and lng (or a parcel number) to the file",
+  "permits": [],
+  "name": "Garnet 4-Plex",
+  "address": "3714 E Garnet Ave",
+  "units": 4,
+  "estCost": null,
+  "date": "",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": "",
+  "url": "https://github.com/spokanerising/spokane-in-progress/edit/main/data/projects/B2618273BLDC.json",
+  "confidence": "hand",
+  "unsure": []
+ },
+ {
   "key": "FILE-HAND-15TH-AVE-TOWNHOUSES",
   "kind": "fix",
   "source": "your project file: no map location. Add lat and lng (or a parcel number) to the file",
@@ -2072,6 +2012,24 @@
   "parcelId": "",
   "reportUrl": "",
   "url": "https://github.com/spokanerising/spokane-in-progress/edit/main/data/projects/hand-15th-helena-duplexes.json",
+  "confidence": "hand",
+  "unsure": []
+ },
+ {
+  "key": "FILE-HAND-1777-E-UPRIVER-DR",
+  "kind": "fix",
+  "source": "your project file: no map location. Add lat and lng (or a parcel number) to the file",
+  "permits": [],
+  "name": "1777 E Upriver Dr",
+  "address": "1777 E Upriver Dr",
+  "units": 31,
+  "estCost": null,
+  "date": "",
+  "status": "Approved",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": "",
+  "url": "https://github.com/spokanerising/spokane-in-progress/edit/main/data/projects/hand-1777-e-upriver-dr.json",
   "confidence": "hand",
   "unsure": []
  },
@@ -2144,6 +2102,24 @@
   "parcelId": "",
   "reportUrl": "",
   "url": "https://github.com/spokanerising/spokane-in-progress/edit/main/data/projects/hand-crescent-building-cou.json",
+  "confidence": "hand",
+  "unsure": []
+ },
+ {
+  "key": "FILE-HAND-HIFUMI-EN-HOUSING",
+  "kind": "fix",
+  "source": "your project file: no map location. Add lat and lng (or a parcel number) to the file",
+  "permits": [],
+  "name": "Hifumi-en Housing",
+  "address": "926 E 8th Ave",
+  "units": 60,
+  "estCost": null,
+  "date": "",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": "",
+  "url": "https://github.com/spokanerising/spokane-in-progress/edit/main/data/projects/hand-hifumi-en-housing.json",
   "confidence": "hand",
   "unsure": []
  },
@@ -2234,6 +2210,24 @@
   "parcelId": "",
   "reportUrl": "",
   "url": "https://github.com/spokanerising/spokane-in-progress/edit/main/data/projects/hand-stirling-heights-townhomes-27-bldgs.json",
+  "confidence": "hand",
+  "unsure": []
+ },
+ {
+  "key": "FILE-HAND-THE-JAMES-APARTMENTS-COU-ADDITION",
+  "kind": "fix",
+  "source": "your project file: no map location. Add lat and lng (or a parcel number) to the file",
+  "permits": [],
+  "name": "The James Apartments COU/Addition",
+  "address": "1503 S RUSTLE ST",
+  "units": 140,
+  "estCost": null,
+  "date": "",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": "",
+  "url": "https://github.com/spokanerising/spokane-in-progress/edit/main/data/projects/hand-the-james-apartments-cou-addition.json",
   "confidence": "hand",
   "unsure": []
  }
