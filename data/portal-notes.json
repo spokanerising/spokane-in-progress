@@ -1,4 +1,173 @@
 {
- "about": "What Claude read on the city permitting portal (aca.spokanepermits.org), in a browser, on request. One entry per permit number. See claude/runbook.md, Portal pass.",
- "permits": {}
+ "about": "What Claude read on the city permitting portal (aca.spokanepermits.org), in a browser, on request. One entry per permit number. See claude/runbook.md, Portal pass. Entries can also come from a portal export (CSV) Anthony downloads; those have no link, parcel or related records.",
+ "permits": {
+  "B22M0123PDEV": {
+   "checked": "2026-12-03",
+   "address": "603 S HOWARD ST",
+   "status": "Final",
+   "description": "HOWARD STREET APTS OVER PARKING New Construction"
+  },
+  "B23M0010PDEV": {
+   "checked": "2026-12-03",
+   "address": "1118 W 6TH AVE",
+   "status": "Final",
+   "description": "6TH AND BISHOP APARTMENTS New 85-Unit apartment building over parking garage"
+  },
+  "B23M0039PDEV": {
+   "checked": "2026-12-03",
+   "address": "2600 E ILLINOIS AVE",
+   "status": "Final",
+   "description": "KODIAK ILLINOIS APARTMENTS -story Apartments totaling 78 units across three buildings.  Type VB Construction and NFPA 13R sprinklers.  Project also includes a clubhouse and garage building."
+  },
+  "B23M0026PDEV": {
+   "checked": "2026-12-03",
+   "address": "1307 N WALL ST",
+   "status": "Final",
+   "description": "NORTH WALL MULTI-FAMILY New construction of multi-family unit"
+  },
+  "B25M0019PDEV": {
+   "checked": "2026-12-03",
+   "address": "1207 E NEWARK AVE",
+   "status": "Final",
+   "description": "Perry District Multi-Family Demolition of existing structures on 3 parcels, construction of a 4-story apartment building (43 units) with surface parking and site improvements."
+  },
+  "B23M0140PDEV": {
+   "checked": "2026-12-03",
+   "address": "41 E COZZA DR",
+   "status": "Final",
+   "description": "COZZA TERRACE 33 unit, 3-story, walk-up apartment building"
+  },
+  "B23M0047PDEV": {
+   "checked": "2026-12-03",
+   "address": "3303 E 9TH AVE",
+   "status": "Final",
+   "description": "THORE PROJECT Eight 4-plexes attached or detached townhouse style"
+  },
+  "B23M0068PDEV": {
+   "checked": "2026-12-03",
+   "address": "3227 E 53rd AVE",
+   "status": "Final",
+   "description": "PALOUSE LANDING ON 53RD Short Plat existing parcels into 8 BOCA 4plex lots and one remainder lot.  Phase 2 of project would be a plat to create additional townhome units."
+  },
+  "B24M0010PDEV": {
+   "checked": "2026-12-03",
+   "address": "2471 W CLARKE AVE",
+   "status": "Final",
+   "description": "Summit 32 Construct a 32 unit Multi-Family building"
+  },
+  "B23M0126PDEV": {
+   "checked": "2026-12-03",
+   "address": "2725 W COLLEGE AVE",
+   "status": "Final",
+   "description": "SUMMIT VIEW TOWNHOMES New construction of pocket style attached housing development per BOCA standards. We anticipate providing tracts or private access aisles for utilities and access through the site."
+  },
+  "B23M0061PDEV": {
+   "checked": "2026-12-03",
+   "address": "6228 N LIDGERWOOD ST",
+   "status": "Final",
+   "description": "6228 N. LIDGERWOOD ST. APARTMENTS New construction of 3-Story apartments.  27 units (13 two-bed, 9 one-bed) with on-site parking."
+  },
+  "B23M0139PDEV": {
+   "checked": "2026-12-03",
+   "address": "639 N RIVERPOINT BLVD",
+   "status": "Final",
+   "description": "RIVERPOINT MULTIFAMILY Construction of a new five (5) story multi-family residential structure of Type V-A construction, NFPA 13 sprinklers, and fire alarm."
+  },
+  "B22M0105PDEV": {
+   "checked": "2026-12-03",
+   "address": "7650 N A ST",
+   "status": "Final",
+   "description": "7601 DEVELOPMENT- New Address of 7650 North A St. Demolition of existing structure and short plat with multifamily construction on each lot"
+  },
+  "B23M0040PDEV": {
+   "checked": "2026-12-03",
+   "address": "2006 E VANETTA AVE",
+   "status": "Final",
+   "description": "KODIAK VANETTA APARTMENTS New construction of 4-plexes"
+  },
+  "B23M0054PDEV": {
+   "checked": "2026-12-03",
+   "address": "3014 E SANSON AVE",
+   "status": "Final",
+   "description": "3014 E. SANSON 6-PLEX Demolish existing structure and build two 6 plexes on the lot."
+  },
+  "B23M0056PDEV": {
+   "checked": "2026-12-03",
+   "address": "1624 W AUGUSTA AVE",
+   "status": "Final",
+   "description": "1624 W. AUGUSTA 6-PLEXES Demolish existing structure and build two 6 plexes on the lot."
+  },
+  "B23M0132PDEV": {
+   "checked": "2026-12-03",
+   "address": "502 W 2ND AVE",
+   "status": "Final",
+   "description": "WEST 2ND AVENUE APARTMENTS Office to apartment conversion"
+  },
+  "B23M0009PDEV": {
+   "checked": "2026-12-03",
+   "address": "1306 N MONROE ST",
+   "status": "Final",
+   "description": "MONROE LOFTS Renovation of a funeral home to apartments"
+  },
+  "B23M0087PDEV": {
+   "checked": "2026-12-03",
+   "address": "1728 E HARTSON AVE",
+   "status": "Final",
+   "description": "PERRY TWO Construction of 9-Plex"
+  },
+  "B23M0074PDEV": {
+   "checked": "2026-12-03",
+   "address": "209 W 15TH AVE",
+   "status": "Final",
+   "description": "WEST 15TH LOW INTENSITY RESIDENTIAL Conversion of existing double-lot into two parcels for low-intensity residential development.BLA required in addition to demolition permitting."
+  },
+  "B23M0072PDEV": {
+   "checked": "2026-12-03",
+   "address": "2101 E 30TH AVE",
+   "status": "Final",
+   "description": "MARTIN STREET DUPLEXES Construct 3 single family units on a single parcel, to be leased."
+  },
+  "B23M0092PDEV": {
+   "checked": "2026-12-03",
+   "address": "716 E WELLESLEY AVE",
+   "status": "Final",
+   "description": "VARNER TOWNHOUSE The scope of work will include demolishing the existing residence and construction of an attached house/ townhouse per BOCA standards."
+  },
+  "B23M0106PDEV": {
+   "checked": "2026-12-03",
+   "address": "3137 E 28TH AVE",
+   "status": "Final",
+   "description": "28TH AVENUE MULTI-FAMILY-DUPLEX DEVELOPMENT Short plat and development of one 4-plex and one duplex"
+  },
+  "B23M0108PDEV": {
+   "checked": "2026-12-03",
+   "address": "1125 S CEDAR ST",
+   "status": "Final",
+   "description": "12TH AVENUE MULTI-FAMILY New 4-unit multifamily structure with detached ADU and associated site work"
+  },
+  "B23M0067PDEV": {
+   "checked": "2026-12-03",
+   "address": "3203 E 30TH AVE",
+   "status": "Final",
+   "description": "30TH & RAY APARTMENTS New construction of four-unit building."
+  },
+  "B23M0069PDEV": {
+   "checked": "2026-12-03",
+   "address": "227 E LACROSSE AVE",
+   "status": "Final",
+   "description": "LACROSSE AVE. SITE IMPROVEMENTS Site development"
+  },
+  "B23M0117PDEV": {
+   "checked": "2026-12-03",
+   "address": "1914 W BRIDGE AVE",
+   "status": "Final",
+   "description": "1914 W. BRIDGE 4-PLEX A 4-plex building."
+  },
+  "B23M0098PDEV": {
+   "checked": "2026-12-03",
+   "address": "429 S GREENE ST",
+   "status": "Final",
+   "description": "429 S. GREENE MULTI-FAMILY TOWNHOUSE DEVELOPMENT Construct 3 to 4 townhouse style buildings changing zoning from R2 to R3 or R$"
+  }
+ }
 }
