@@ -20,14 +20,20 @@ An edit file:
 
 Rules:
 - Files are applied oldest first; for each field the latest edit wins.
-- Edits are permanent: nothing the build finds later overrides them, with one
-  exception. The city's records can still move a stage FORWARD from the one
-  you set (never back, and never off Stalled). That's the same rule the
-  hand-curated projects have always had.
+- Edits are permanent: nothing the build finds later overrides them, with two
+  exceptions. The city's records can still move a stage FORWARD from the one
+  you set (never back, and never off Stalled). And units (issue 145): if the
+  city reports a number of homes it had NEVER reported before your edit, the
+  city's number is shown, and /admin/ lists it under "Unit updates" with a
+  Keep button. If the city goes back to a number it had reported before your
+  edit, yours stays. The build keeps every number the city has reported, per
+  project, in data/units-history.json (see record_units()).
 - "unset" drops your edit for a field, so it goes back to the automatic value.
 - "hidden": true takes the project off the site; "hidden": false (or unset)
   puts it back.
 - A blank value ("" or null) means "show nothing", even if the city has one.
+- "report-<kind>-<date>" edits with "hidden": true clear a city report that
+  was checked and isn't out (issue 145). They aren't for a project.
 - "addPermits" adds permit numbers to a project (from /admin/'s permit list,
   issue 124). Unlike other fields it adds up: every edit's permits count.
   The project then claims them, so they leave the list.
@@ -54,6 +60,7 @@ KINDS = {
     "permitUrl": "text", "imageUrl": "text", "docUrl": "text",
     "sourceUrls": "list",
     "news": "news",
+    "incentives": "incentives",
     "lat": "float", "lng": "float",
     "imagePermission": "permission",
     "hidden": "bool",
@@ -108,7 +115,7 @@ def read_value(key, value, normalise_stage):
     if value is None or (isinstance(value, str) and not value.strip()):
         if kind == "stage":
             raise Bad("can't be blank")
-        return [] if kind in ("list", "news") else None
+        return [] if kind in ("list", "news", "incentives") else None
     if kind in ("text", "date"):
         if not isinstance(value, (str, int, float)):
             raise Bad("should be text")
@@ -137,6 +144,8 @@ def read_value(key, value, normalise_stage):
         return [str(v).strip() for v in items if str(v).strip()]
     if kind == "news":
         return read_news(value)
+    if kind == "incentives":
+        return read_incentives(value)
     if kind == "permits":
         items = value if isinstance(value, list) else str(value).split(";")
         out = [str(v).strip().upper() for v in items if str(v).strip()]
@@ -183,6 +192,41 @@ def read_news(value):
     if len(out) > NEWS_MAX:
         raise Bad(f"has more than {NEWS_MAX} links")
     return sorted(out, key=lambda n: n.get("date") or "", reverse=True)
+
+
+PROGRAMS = ("mfte", "p2p", "conversion")
+INCENTIVE_FIELDS = ("MFTE contract", "Parking 2 People contract", "Commercial Conversion contract")
+
+
+def read_incentives(value):
+    """Incentives (issue 139): up to three council-approved contracts, one per
+    program, each {program, term, status, date, url}, in program order."""
+    if not isinstance(value, list):
+        raise Bad("should be a list of incentives")
+    out = []
+    for item in value:
+        if not isinstance(item, dict):
+            raise Bad("should be a list of incentives")
+        program = str(item.get("program") or "").strip()
+        if not program:
+            continue
+        if program not in PROGRAMS:
+            raise Bad(f'"{program}" isn\'t MFTE, Parking 2 People or Commercial Conversion')
+        if any(e["program"] == program for e in out):
+            raise Bad("lists a program twice")
+        term = item.get("term")
+        term = None if term in (None, "") else int(term) if str(term).isdigit() else -1
+        if term not in (None, 8, 12, 20):
+            raise Bad("has an MFTE term that isn't 8, 12 or 20 years")
+        date = str(item.get("date") or "").strip()
+        if date and not DATE.match(date):
+            raise Bad(f'"{date}" isn\'t a date')
+        url = str(item.get("url") or "").strip()
+        if url and not url.lower().startswith(("https://", "http://")):
+            raise Bad(f'"{url[:60]}" isn\'t a web address (it should start with https://)')
+        out.append({"program": program, "term": term if program == "mfte" else None,
+                    "status": "final" if item.get("status") == "final" else "approved", "date": date, "url": url[:2000]})
+    return sorted(out, key=lambda e: PROGRAMS.index(e["program"]))
 
 
 def load(edits_dir=EDITS_DIR):
@@ -248,9 +292,34 @@ def set_detail(project, key, value):
     project["fields"] = fields
 
 
-def apply_to(project, values, dates, stage_rank, was=None):
+def from_city(project):
+    """True when a project's units come from the city's records, not a file of yours."""
+    return project.get("unitsSource") not in (None, "", "sheet") and not str(
+        project.get("unitsSource", "")).startswith("edited by hand")
+
+
+def record_units(projects, history, today):
+    """Adds each project's city unit count to history (id -> [{units, first}],
+    oldest first), before your edits are applied. A project seen for the first
+    time is seeded with first "" (reported before records began), so starting
+    the history never overrides an existing edit (issue 145)."""
+    for p in projects:
+        n = p.get("units")
+        if not from_city(p) or not isinstance(n, int) or n <= 0:
+            continue
+        seen = history.setdefault(p["id"], [])
+        if not seen:
+            seen.append({"units": n, "first": ""})
+        elif all(h["units"] != n for h in seen):
+            seen.append({"units": n, "first": today})
+    return history
+
+
+def apply_to(project, values, dates, stage_rank, was=None, city_units=None, updates=None):
     """Applies one project's folded edits. Returns warnings. was: field -> what
-    the site showed just before the latest edit of that field."""
+    the site showed just before the latest edit of that field. city_units: the
+    project's entry in units-history.json. updates: a list for /admin/'s
+    "Unit updates" (issue 145)."""
     was = was or {}
     warnings = []
     label = values.get("name") or project.get("name") or project["id"]
@@ -282,20 +351,26 @@ def apply_to(project, values, dates, stage_rank, was=None):
             set_detail(project, "status", value)
         elif key == "units":
             auto = project.get("units")
-            # Only against the city's numbers: on a hand-curated project the
-            # "automatic" value is just the project file, which is yours too.
-            from_city = project.get("unitsSource") not in (None, "", "sheet")
-            # Said once, not every day: when you saved the edit you saw the
-            # city's number (it's the edit's "was"). Only a change in the city's
-            # number since then is news.
-            seen = was.get("units")
-            if (from_city and value is not None and isinstance(auto, int) and auto > 0 and auto != value
-                    and auto != seen):
-                then = f" (it said {seen:,} when you edited)" if isinstance(seen, int) and seen != value else ""
-                warnings.append(
-                    f"{label}: you set {value:,} units; {project.get('unitsSource') or 'the automatic value'} "
-                    f"now says {auto:,}{then}. Yours is shown."
-                )
+            # Issue 145: a number the city had never reported before your edit
+            # wins. One it had (including the one you saw when you edited, the
+            # edit's "was") doesn't. Only against the city's numbers: on a
+            # hand-curated project the "automatic" value is the file, yours too.
+            # No history (tests, or a build that couldn't read it): yours stays.
+            if (city_units and from_city(project) and value is not None and isinstance(auto, int) and auto > 0
+                    and auto != value):
+                when = dates.get("units", "")[:10]
+                seen = {h["units"] for h in city_units or [] if not h.get("first") or h["first"] <= when}
+                if isinstance(was.get("units"), int):
+                    seen.add(was["units"])
+                if auto not in seen:
+                    since = next((h.get("first", "") for h in city_units or [] if h["units"] == auto), "")
+                    source = project.get("unitsSource") or "the city"
+                    if updates is not None:
+                        updates.append({"id": project["id"], "name": label, "yours": value, "city": auto,
+                                        "since": since, "source": source, "editedAt": dates.get("units", "")})
+                    warnings.append(f"{label}: you set {value:,} units; {source} now says {auto:,}, a number it "
+                                    f"hadn't reported before your edit, so {auto:,} is shown. Keep yours on /admin/.")
+                    continue
             project["units"] = value
             project["unitsSource"] = note if value is not None else ""
             set_detail(project, key, value)
@@ -320,6 +395,14 @@ def apply_to(project, values, dates, stage_rank, was=None):
             project["docUrl"] = value or ""
         elif key == "sourceUrls":
             project["sourceUrls"] = value
+        elif key == "incentives":
+            # Yours replace the build's; homes counts carry over by program.
+            had = {e.get("program"): e for e in project.get("incentives") or [] if isinstance(e, dict)}
+            project["incentives"] = [dict(e, units=(had.get(e["program"]) or {}).get("units"),
+                                          affordable=(had.get(e["program"]) or {}).get("affordable")) for e in value]
+            project["fields"] = [f for f in project.get("fields") or [] if f.get("label") not in INCENTIVE_FIELDS]
+            if not any(e["program"] == "mfte" for e in value):
+                project.pop("mfteContract", None)
         elif key == "addPermits":
             have = {n.upper() for n in project.get("permitNumbers") or []}
             new = [n for n in value or [] if n not in have]
@@ -351,10 +434,28 @@ _UNSET = object()  # "no earlier edit of this field" (None is a real value)
 # Edits for "candidate-<key>" aren't for a project: "hidden": true there means
 # "skip this permit" in the editor's list of housing permits not on the map.
 CANDIDATE = "candidate-"
+# Edits for "report-<kind>-<date>" mark a city report as checked and not out
+# (issue 145); report_status.py reads them with checked_reports().
+REPORT = "report-"
+
+
+def checked_reports(edits_dir=EDITS_DIR):
+    """Keys like "weekly-2026-11-15" for reports cleared on /admin/."""
+    found, _ = load(edits_dir)
+    out = set()
+    for edit in found:
+        if not edit["project"].startswith(REPORT):
+            continue
+        key = edit["project"][len(REPORT):]
+        if edit.get("set", {}).get("hidden") is True:
+            out.add(key)
+        if "hidden" in edit.get("unset", []):
+            out.discard(key)
+    return out
 
 
 def apply(projects, normalise_stage, stage_rank, edits_dir=EDITS_DIR, hidden_out=None, history_out=None,
-          skipped_out=None):
+          skipped_out=None, units_history=None, updates_out=None):
     """Returns (projects with edits applied and hidden ones removed, warnings).
     Always removes the build's internal _cityStage note. Hidden projects are
     added to hidden_out (a list) as {id, name, at}, for the editor's
@@ -366,6 +467,8 @@ def apply(projects, normalise_stage, stage_rank, edits_dir=EDITS_DIR, hidden_out
 
     skips = {}
     for edit in found:
+        if edit["project"].startswith(REPORT):
+            continue
         if edit["project"].startswith(CANDIDATE):
             key = edit["project"][len(CANDIDATE):]
             if edit.get("set", {}).get("hidden") is True:
@@ -421,7 +524,8 @@ def apply(projects, normalise_stage, stage_rank, edits_dir=EDITS_DIR, hidden_out
                                        "at": dates[p["id"]].get("hidden", ""),
                                        "permits": p.get("permitNumbers") or []})
                 continue
-            warnings.extend(apply_to(p, mine, dates[p["id"]], stage_rank, wases.get(p["id"])))
+            warnings.extend(apply_to(p, mine, dates[p["id"]], stage_rank, wases.get(p["id"]),
+                                     (units_history or {}).get(p["id"]), updates_out))
         p.pop("_cityStage", None)
         kept.append(p)
     if skipped_out is not None:

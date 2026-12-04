@@ -14,7 +14,7 @@ export PYTHONUNBUFFERED=1   # keep the log in order
 
 {
   python3 permit_reports.py || echo "::warning::Reading the permit reports failed. The build goes on without new report data."
-  python3 agendas.py        || echo "::warning::Reading uploaded agendas for MFTE contracts failed."
+  python3 agendas.py        || echo "::warning::Reading uploaded agendas for incentive contracts failed."
   python3 report_status.py  || echo "::warning::Checking which permit reports are in failed."
 } 2>&1 | tee -a refresh.log
 

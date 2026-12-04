@@ -1,11 +1,11 @@
 {
- "rows": 202,
- "permits": 202,
+ "rows": 180,
+ "permits": 180,
  "dropped": {
   "report total lines": 1,
   "permits from old report tables, nothing new since 2026": 12,
   "permits finished before 2026 (filed before Oct. 2025, now final)": 16,
-  "projects you skipped": 1,
+  "projects you skipped": 2,
   "detached single-family houses (issue 123)": 51
  },
  "droppedPermits": {
@@ -98,22 +98,22 @@
    "B2507822BLDR"
   ]
  },
- "groups": 10,
- "groupedRows": 61,
- "items": 87,
- "partOf": 6,
+ "groups": 7,
+ "groupedRows": 52,
+ "items": 70,
+ "partOf": 5,
  "filled": {
-  "address": 43,
-  "parcelId": 19,
-  "lat": 38,
-  "url": 35,
-  "units": 82,
-  "description": 31,
-  "onCityMap": 18
+  "address": 26,
+  "parcelId": 4,
+  "lat": 21,
+  "url": 20,
+  "units": 65,
+  "description": 17,
+  "onCityMap": 3
  },
  "pins": {
-  "city permit map": 18,
-  "address lookup": 22,
+  "city permit map": 3,
+  "address lookup": 18,
   "parcel lookup": 0
  },
  "lookups": {
@@ -121,8 +121,8 @@
   "errors": 0
  },
  "confidence": {
-  "sure": 12,
-  "likely": 26,
+  "sure": 0,
+  "likely": 21,
   "hand": 49
  },
  "autoPublish": {
@@ -130,8 +130,8 @@
   "reviewBy": "2026-12-16"
  },
  "byType": {
-  "House + ADU": 21,
-  "Townhomes": 5,
-  "other": 61
+  "House + ADU": 14,
+  "Townhomes": 2,
+  "other": 54
  }
 }

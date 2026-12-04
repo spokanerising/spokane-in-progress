@@ -1,5 +1,23 @@
 [
  {
+  "date": "2022-07-14",
+  "firstSeen": "2026-12-03",
+  "headline": "Seattle developer plans 160-unit apartment building at Iron Bridge",
+  "link": "https://www.spokanejournal.com/articles/468-seattle-developer-plans-160-unit-apartment-building-at-iron-bridge",
+  "outlet": "Spokane Journal of Business",
+  "permits": [
+   "B2606909BLDC",
+   "B25M0097PDEV",
+   "Z26-304BLA",
+   "P2602810PDEV",
+   "B2612652SEPA"
+  ],
+  "project": "B2606909BLDC",
+  "tier": "possible",
+  "url": "https://spokanejournal.com/articles/468-seattle-developer-plans-160-unit-apartment-building-at-iron-bridge",
+  "why": "address 1727 e hartson, but from long before the first permit"
+ },
+ {
   "date": "2026-01-20",
   "firstSeen": "2026-12-02",
   "headline": "Washington affordable housing law could be expanded under proposed bill",
@@ -34,6 +52,34 @@
   "tier": "possible",
   "url": "https://spokesman.com/stories/2026/sep/07/bellingham-waterfront-affordable-housing-community",
   "why": "name The Threshold, without its street"
+ },
+ {
+  "date": "2022-07-14",
+  "firstSeen": "2026-12-03",
+  "headline": "Seattle developer plans 160-unit apartment building at Iron Bridge",
+  "link": "https://www.spokanejournal.com/articles/468-seattle-developer-plans-160-unit-apartment-building-at-iron-bridge",
+  "outlet": "Spokane Journal of Business",
+  "permits": [
+   "B25M0021PDEV"
+  ],
+  "project": "city-b25m0021pdev",
+  "tier": "possible",
+  "url": "https://spokanejournal.com/articles/468-seattle-developer-plans-160-unit-apartment-building-at-iron-bridge",
+  "why": "name Garden Springs and street rustle, but from long before the first permit"
+ },
+ {
+  "date": "2022-09-08",
+  "firstSeen": "2026-12-03",
+  "headline": "Arizona developer plans big apartment project in Garden Springs neighborhood",
+  "link": "https://www.spokanejournal.com/articles/386-arizona-developer-plans-big-apartment-project-in-garden-springs-neighborhood",
+  "outlet": "Spokane Journal of Business",
+  "permits": [
+   "B25M0021PDEV"
+  ],
+  "project": "city-b25m0021pdev",
+  "tier": "possible",
+  "url": "https://spokanejournal.com/articles/386-arizona-developer-plans-big-apartment-project-in-garden-springs-neighborhood",
+  "why": "name Garden Springs, without its street"
  },
  {
   "date": "2026-03-11",
@@ -85,17 +131,5 @@
   "tier": "possible",
   "url": "https://spokesman.com/stories/2026/mar/11/the-dirt-tiny-home-village-slated-for-spokane",
   "why": "developer and street: Catholic Charities of Eastern Washington, government"
- },
- {
-  "date": "2026-03-11",
-  "firstSeen": "2026-12-02",
-  "headline": "The Dirt: Tiny home village slated for Spokane",
-  "link": "https://www.spokesman.com/stories/2026/mar/11/the-dirt-tiny-home-village-slated-for-spokane/",
-  "outlet": "The Spokesman-Review",
-  "permits": [],
-  "project": "plat-cornerstone",
-  "tier": "possible",
-  "url": "https://spokesman.com/stories/2026/mar/11/the-dirt-tiny-home-village-slated-for-spokane",
-  "why": "name Cornerstone, without its street"
  }
 ]

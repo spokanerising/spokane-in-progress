@@ -80,6 +80,8 @@ const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(
 
 // Project size, by every home in the project.
 const SIZES = [
+  // A short plat that keeps its old house can add a single new home (issue 123).
+  { key: "1", label: "1 new home", test: (u) => u === 1 },
   { key: "2-4", label: "2–4 homes", test: (u) => u >= 2 && u <= 4 },
   { key: "5-19", label: "5–19 homes", test: (u) => u >= 5 && u <= 19 },
   { key: "20-99", label: "20–99 homes", test: (u) => u >= 20 && u <= 99 },
@@ -154,7 +156,9 @@ const FILTERS = {
   size: {
     param: "size",
     noun: "sizes",
-    options: () => SIZES.map((s) => ({ key: s.key, label: s.label, test: (p) => s.test(p.units) })),
+    // "1 new home" only when some project has one (issue 123).
+    options: () => SIZES.filter((s) => s.key !== "1" || state.projects.some((p) => p.units === 1))
+      .map((s) => ({ key: s.key, label: s.label, test: (p) => s.test(p.units) })),
   },
   filed: {
     param: "filed",
@@ -294,14 +298,54 @@ const FILTERS = {
       if (state.projects.some((p) => !p.mfteArea)) {
         opts.push({ key: "outside", label: "Outside both", short: "Outside MFTE areas", test: (p) => !p.mfteArea });
       }
-      // A conditional MFTE contract approved by the City Council (incentives.py).
-      if (state.projects.some((p) => p.mfteContract)) {
-        opts.push({ key: "contract", label: "Has an MFTE contract", short: "MFTE contract", test: (p) => !!p.mfteContract });
+      return opts;
+    },
+  },
+  // Incentives the project has received (issue 139): a conditional contract
+  // the City Council approved, by program and MFTE term. Any of the ticked.
+  incentive: {
+    param: "incentive",
+    noun: "incentives",
+    listUpTo: 1,          // the names are long: "2 incentives" past one
+    options: () => {
+      const has = (k) => (p) => incentivesOf(p).some((e) => incentiveKey(e) === k);
+      const opts = INCENTIVE_OPTIONS.filter(([k]) => state.projects.some(has(k)))
+        .map(([key, label, short]) => ({ key, label, short, test: has(key) }));
+      if (opts.length) {
+        opts.push({ key: "norecord", label: "No incentive on record", short: "No incentive on record", test: (p) => !incentivesOf(p).length });
       }
       return opts;
     },
   },
 };
+
+// Housing incentives (issue 139; incentives.py): the program's name, its
+// glossary entry and its color (brand.json). One entry per program a project
+// has: {program, term, status, date, units, affordable, url}.
+const INCENTIVES = {
+  mfte: { name: "MFTE", gloss: "mfte", color: "--inc-mfte", short: "MFTE",
+    gives: "Property-tax break on the new homes" },
+  p2p: { name: "Parking 2 People", gloss: "parking-2-people", color: "--inc-p2p", short: "P2P",
+    gives: "Sales-tax deferral for homes built on a parking lot; half must stay affordable for 10 years" },
+  conversion: { name: "Commercial Conversion", gloss: "commercial-conversion", color: "--inc-conversion", short: "Conversion",
+    gives: "Sales-tax deferral for turning office or retail space into homes; 10% must stay affordable for 10 years" },
+};
+const MFTE_TERMS = {
+  8: "for 8 years; no income limits",
+  12: "for 12 years; 25% to 30% of homes income-restricted",
+  20: "for 20 years; a quarter of homes sold to lower-income buyers",
+};
+const INCENTIVE_OPTIONS = [
+  ["mfte8", "MFTE 8-year (market rate)", "MFTE 8-year"],
+  ["mfte12", "MFTE 12-year (affordable rental)", "MFTE 12-year"],
+  ["mfte20", "MFTE 20-year (affordable ownership)", "MFTE 20-year"],
+  ["mfte", "MFTE, term not stated", "MFTE, term not stated"],
+  ["p2p", "Parking 2 People", "Parking 2 People"],
+  ["conversion", "Commercial Conversion", "Commercial Conversion"],
+];
+const incentivesOf = (p) => (Array.isArray(p.incentives) ? p.incentives.filter((e) => e && INCENTIVES[e.program]) : []);
+const incentiveKey = (e) => (e.program === "mfte" ? (e.term ? `mfte${e.term}` : "mfte") : e.program);
+const incentiveName = (e) => (e.program === "mfte" ? (e.term ? `MFTE ${e.term}-year` : "MFTE") : INCENTIVES[e.program].name);
 
 const ZONE_GROUP_ORDER = ["Residential", "Centers & Corridors", "Commercial & mixed use", "Downtown", "Industrial", "Other"];
 
@@ -320,7 +364,10 @@ const PICKERS = [
   { id: "density", label: "Homes per acre", parts: [{ f: "density" }], all: "Any density" },
   { id: "desig", label: "Designations", all: "Any designation", parts: [
     { f: "desig", head: "Designated areas" },
-    { f: "mfte", head: "MFTE (tax exemption)", note: "The areas show where a project could use the Multi-Family Tax Exemption, and for how long. “Has an MFTE contract” means the City Council has approved one for it." },
+    { f: "mfte", head: "MFTE (tax exemption) areas", note: "Where a project could use the Multi-Family Tax Exemption, and for how long. Incentives shows which projects have one." },
+  ] },
+  { id: "incentive", label: "Incentives", all: "Any or none", parts: [
+    { f: "incentive", head: "Incentives received", note: "Projects with a conditional contract the City Council approved. Programs stack, so a project can be in two. “No incentive on record” may still have one the site hasn't found." },
   ] },
 ];
 
@@ -333,6 +380,7 @@ const state = {
   inViewOnly: false,
   selected: null,
   builtAt: null,
+  streetViewKey: "",
   measure: "homes", // what the stage bar is sized by: "homes" or "projects"
   sort: "recent",   // list order; see SORTS
   shade: null,      // the shaded map layer's key (SHADES), or null; see "Map layers"
@@ -535,6 +583,8 @@ function searchText(p) {
       p.councilDistrict ? `district ${p.councilDistrict}` : "",
       ...(p.permitNumbers || []), ...(p.people || []).map((x) => x.name),
       ...(p.fields || []).filter((f) => f.kind !== "link").map((f) => f.value),
+      ...incentivesOf(p).map((e) => `${incentiveName(e)} ${INCENTIVES[e.program].name} ${
+        { mfte: "tax exemption incentive", p2p: "p2p pavement to people incentive", conversion: "office conversion incentive" }[e.program]}`),
     ].join(" ")).join(" ")} `;
     searchIndex.set(p, text);
   }
@@ -650,7 +700,7 @@ function drawNote() {
   const single = [houses ? plural(houses, "house", "houses") : "", adus ? plural(adus, "ADU", "ADUs") : ""].filter(Boolean).join(" and ");
   note.textContent =
     "Note: " +
-    (single ? `Homes include ${single} built one at a time, which have no project pages. ` : "") +
+    (single ? `Homes include ${single} built one at a time, shown under Layers → New homes. ` : "") +
     (missing ? `Home totals leave out ${plural(missing, "project", "projects")} with no reported unit count. ` : "") +
     `Construction status is estimated from permit activity. ${sourceLine()}`;
 }
@@ -874,7 +924,7 @@ function partSummary(key) {
   if (key === "type" && same(OTHER_TYPES.map(slug))) return "Other housing";
   const group = F.groupList.find((g) => same(F.opts.filter((o) => o.group === g.key).map((o) => o.key)));
   if (group) return group.label;
-  if (on.length <= 2) return on.map((o) => o.short || o.label).join(", ");
+  if (on.length <= (F.listUpTo ?? 2)) return on.map((o) => o.short || o.label).join(", ");
   return `${on.length} ${F.noun || "selected"}`;
 }
 
@@ -1175,7 +1225,7 @@ function drawPills() {
   box.innerHTML = pills
     .map(([key, label, value]) =>
       `<li><button type="button" class="pill" data-pill="${escapeHtml(key)}" aria-label="Remove filter: ${escapeHtml(label)}, ${escapeHtml(value)}">
-          <span><b>${escapeHtml(label)}</b> ${escapeHtml(value)}</span><span class="pill__x" aria-hidden="true">×</span>
+          <span><b>${escapeHtml(label)}</b> ${key === "picker:incentive" ? `<span class="no-num">${escapeHtml(value)}</span>` : escapeHtml(value)}</span><span class="pill__x" aria-hidden="true">×</span>
         </button></li>`)
     .join("");
   box.hidden = !pills.length;
@@ -1281,7 +1331,9 @@ function drawCards(list) {
         typeOf(p) !== UNKNOWN_TYPE ? escapeHtml(typeOf(p)) : null,
         p.stories ? escapeHtml(plural(p.stories, "story", "stories")) : null,
       ].filter(Boolean);
-      const tag = p.middleHousing ? `<small class="tag">Middle housing</small>` : "";
+      const tag = (p.middleHousing ? `<small class="tag">Middle housing</small>` : "") +
+        incentivesOf(p).map((e) => `<small class="tag tag--inc no-num" style="--inc:var(${INCENTIVES[e.program].color})" title="${escapeHtml(incentiveName(e))}">${
+          escapeHtml(e.program === "mfte" ? incentiveName(e).replace("-year", "") : INCENTIVES[e.program].short)}</small>`).join("");
 
       return `<li>
         <button class="card" data-id="${escapeHtml(p.id)}">
@@ -1344,7 +1396,9 @@ function render() {
     markSelected();
   }
   drawInView();
+  syncHomeDots();
   syncLayersPanel();
+  drawMapKey();
   writeUrl();
 }
 
@@ -1677,8 +1731,9 @@ function designationTags(p) {
   if (p.historicDistrict) tag("local-historic-district", "Historic district", p.historicDistrict, "--line-historic");
   // Which MFTE area, by the terms it allows (the 8-year term only in the
   // Targeted Investment Area).
-  if (p.mfteArea === "STIA") tag("mfte", "MFTE-eligible: 8, 12 or 20 years", "Targeted Investment Area", "--line-mfte");
-  if (p.mfteArea === "AHEA") tag("mfte", "MFTE-eligible: 12 or 20 years", "Affordable Housing Emphasis Area", "--line-mfte");
+  const hasMfte = incentivesOf(p).some((e) => e.program === "mfte");
+  if (p.mfteArea === "STIA" && !hasMfte) tag("mfte", "MFTE-eligible: 8, 12 or 20 years", "Targeted Investment Area", "--line-mfte");
+  if (p.mfteArea === "AHEA" && !hasMfte) tag("mfte", "MFTE-eligible: 12 or 20 years", "Affordable Housing Emphasis Area", "--line-mfte");
   if (p.oz2 === true) {
     tag("opportunity-zone", "In an Opportunity Zone", new Date() < new Date("2027-01-01T00:00:00-08:00") ? "from Jan. 1, 2027" : "", "--line-oz");
   }
@@ -1692,6 +1747,30 @@ function designationTags(p) {
   }
   return tags.length ? `<ul class="ptags" aria-label="Designated areas">${tags.join("")}</ul>` : "";
 }
+
+// Incentives received (issue 139), as solid tags in the program's color at
+// the top of the page, and as a section of plain-English lines. The outlined
+// designation tags below say where a project could apply; these say it has.
+function incentiveTags(p) {
+  const list = incentivesOf(p);
+  if (!list.length) return "";
+  return `<ul class="itags" aria-label="Incentives">${list.map((e) =>
+    `<li class="no-num" style="--inc:var(${INCENTIVES[e.program].color})">${glossId(INCENTIVES[e.program].gloss, incentiveName(e))}</li>`).join("")}</ul>`;
+}
+function incentiveRows(p) {
+  return incentivesOf(p).map((e) => {
+    const what = e.program === "mfte"
+      ? `${INCENTIVES.mfte.gives}${e.term && MFTE_TERMS[e.term] ? ` ${MFTE_TERMS[e.term]}` : ""}.`
+      : `${INCENTIVES[e.program].gives}.`;
+    const homes = e.units ? ` for ${plural(e.units, "home", "homes")}` : "";
+    const when = e.status === "final"
+      ? `${e.program === "mfte" ? "Final certificate issued" : "Completed under the program"}${e.finalDate ? ` ${escapeHtml(apDate(e.finalDate))}` : ""}.`
+      : `Council approved its contract${homes}${e.date ? ` on ${escapeHtml(apDate(e.date))}` : ""}.`;
+    const link = /^https?:\/\//i.test(e.url || "") ? ` <a href="${escapeHtml(e.url)}" target="_blank" rel="noopener">Source</a>` : "";
+    return [incentiveName(e), `${escapeHtml(what)} ${when}${link}`, e];
+  });
+}
+const INCENTIVE_FIELDS = ["MFTE contract", "Parking 2 People contract", "Commercial Conversion contract"];
 
 // In the news (#88): up to three links Anthony adds in the editor, newest
 // first. Spokane Rising columns carry a small label.
@@ -1889,12 +1968,18 @@ function statStrip(p) {
 // phase 6) Street View. With more than one, readers flip between them with
 // tabs; the image comes first when there is one. Only the view on show is
 // drawn, so the satellite map starts only when its tab is open.
-const VIEW_LABEL = { image: "Image", satellite: "Satellite" };
+const VIEW_LABEL = { image: "Image", satellite: "Satellite", street: "Street View" };
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+                "August", "September", "October", "November", "December"];
 
 function pictureViews(p) {
   const views = [];
   if (p.imageUrl) views.push("image");
   if (Number.isFinite(p.lat) && Number.isFinite(p.lng)) views.push("satellite");
+  // Street View needs the page key (projects.json) and a panorama near the
+  // point (streetview.py). Never the first view, so the page loads nothing
+  // from Google until a reader opens the tab.
+  if (state.streetViewKey && p.svPano && views.length) views.push("street");
   return views;
 }
 
@@ -1903,6 +1988,15 @@ function viewFrame(p, view) {
     return {
       html: `<img src="${escapeHtml(p.imageUrl)}" alt="Rendering of ${escapeHtml(p.name)}" loading="lazy">`,
       caption: p.imageCredit ? `Image: ${escapeHtml(p.imageCredit)}` : "",
+    };
+  }
+  if (view === "street") {
+    const q = new URLSearchParams({ key: state.streetViewKey, pano: p.svPano, heading: p.svHeading ?? 0, pitch: 5, fov: 80 });
+    const m = /^(\d{4})-(\d{2})/.exec(p.svDate || "");
+    const when = m ? `, ${MONTHS[+m[2] - 1]} ${m[1]}` : "";
+    return {
+      html: `<iframe class="pview__street" src="https://www.google.com/maps/embed/v1/streetview?${escapeHtml(q.toString())}" title="Google Street View of the site of ${escapeHtml(p.name)}" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`,
+      caption: `Google Street View${when}. It may show the site before work began.`,
     };
   }
   return {
@@ -2013,6 +2107,9 @@ function projectPage(project, stage, color) {
   ].filter(Boolean);
 
   const hasPermits = project.permits && project.permits.length;
+  // Incentive contract lines are drawn from project.incentives instead.
+  const incentives = incentiveRows(project);
+  if (incentives.length) INCENTIVE_FIELDS.forEach((l) => used.add(l));
   used.add("Source");                                  // goes in the foot
   if (hasPermits) used.add("Permit application");     // the table links each permit
   // The stage is already in the line above the picture; repeat it only to
@@ -2050,6 +2147,7 @@ function projectPage(project, stage, color) {
     ${standfirst(project) ? `<p class="standfirst">${escapeHtml(standfirst(project))}</p>` : ""}
     <p class="detail__where">${escapeHtml(where(project))}</p>
     ${statStrip(project)}
+    ${incentiveTags(project)}
 
     <div class="track" style="--stage:${color}" role="img" aria-label="Stage: ${escapeHtml(project.status)}">
       ${STAGES.slice(0, 5).map((_, i) => `<span class="${i <= stage && stage < 5 ? "on" : ""}"></span>`).join("")}
@@ -2066,6 +2164,8 @@ function projectPage(project, stage, color) {
     ${project.description ? `<p class="pdesc">${escapeHtml(project.description)}</p>` : ""}
 
     ${specSection("building", "The building", [...building, ...others])}
+    ${incentives.length ? specSection("incentives", "Incentives", incentives.map(([label, html]) => [label, html]),
+      `<p class="psec__src">From City Council agendas, the Official Gazette and city reports. ${glossId("incentives", "How incentives work")}.</p>`) : ""}
     ${specSection("people", "Who’s behind it", people)}
     ${specSection("progress", "Progress", progress, timeline(project) + permitsTable(project))}
     ${newsSection(project)}
@@ -2295,6 +2395,7 @@ function closeDetailAndReturn() {
 
 function closeDetail(fromHistory = false) {
   stopSiteView();
+  el.detailBody.querySelector(".pview__street")?.remove();   // Google stops with the panel
   el.detail.hidden = true;
   document.body.dataset.detail = "closed";
   Sheets.detailClosed();
@@ -2321,7 +2422,7 @@ function closeDetail(fromHistory = false) {
 // Links shared before the filters became checklists still work: ?time=filed:90
 // and ?place=district:2 / ?place=hood:Logan are read and rewritten.
 
-const FILTER_ORDER = ["stage", "type", "size", "filed", "since", "district", "hood", "transit", "zone", "density", "desig", "mfte"];
+const FILTER_ORDER = ["stage", "type", "size", "filed", "since", "district", "hood", "transit", "zone", "density", "desig", "mfte", "incentive"];
 
 function urlFromState() {
   const params = new URLSearchParams();
@@ -2411,6 +2512,12 @@ function readUrl() {
     const F = FILTERS[key];
     if (params.has(F.param)) wanted[key] = list(F.param);
   });
+  // ?mfte=contract (before issue 139) is now every MFTE term under Incentives.
+  if (wanted.mfte && wanted.mfte.includes("contract")) {
+    if (!wanted.incentive) wanted.incentive = ["mfte8", "mfte12", "mfte20", "mfte"];
+    wanted.mfte = wanted.mfte.filter((k) => k !== "contract");
+    if (!wanted.mfte.length) delete wanted.mfte;
+  }
   const legacyTime = LEGACY_TIME[params.get("time")];
   if (legacyTime && !wanted[legacyTime[0]]) wanted[legacyTime[0]] = legacyTime[1];
   const place = /^(district|hood):(.*)$/s.exec(params.get("place") || "");
@@ -3296,7 +3403,7 @@ const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyV
 const LAYER_TOKENS = ["layer-seq-1", "layer-seq-2", "layer-seq-3", "layer-seq-4", "layer-seq-5", "layer-loss", "layer-nodata",
   "zone-res", "zone-cc", "zone-com", "zone-dt", "zone-ind", "holc-a", "holc-b", "holc-c", "holc-d",
   "line-historic", "line-mfte", "line-oz", "line-qct", "line-centers", "line-transit",
-  "fire-1", "fire-2", "fire-3", "fire-4", "fire-5", "line-wui", "line-hood", "line-district", "line-hpt"];
+  "fire-1", "fire-2", "fire-3", "fire-4", "fire-5", "line-wui", "line-hood", "line-district", "line-hpt", "dot-house", "dot-adu"];
 const readLayerColors = (light = false) => {
   const css = getComputedStyle(light && window.Theme ? lightProbe() : document.documentElement);
   return Object.fromEntries(LAYER_TOKENS.map((n) => [n, css.getPropertyValue(`--${n}`).trim()]));
@@ -3342,6 +3449,10 @@ const SHADES = [
 // Outline layers. count: how many projects (with the current filters) sit
 // inside, where the build tags it (tag: the project field it sets).
 const LINES = [
+  // Houses and ADUs built one at a time (issue 123): dots, not outlines, from
+  // houses.json. No pages and no search; tap one for its permit.
+  { key: "houses", file: "houses", label: "Single-family homes", group: "New homes", dots: "house" },
+  { key: "adus", file: "adus", label: "ADUs", group: "New homes", dots: "adu" },
   { key: "hoods", file: "neighborhoods", label: "Neighborhood councils", group: "Places" },
   { key: "districts", file: "council-districts", label: "City Council districts", group: "Places" },
   { key: "historic", file: "historic-districts", label: "Local historic districts", group: "Rules and incentives",
@@ -3356,10 +3467,14 @@ const LINES = [
   { key: "wui", file: "wui", label: "Wildland-urban interface", group: "Risk", tag: "wui", count: (p) => !!p.wui },
 ];
 // The panel's sections, in order (issue 106): by the question a reader is asking.
-const LAYER_SECTIONS = ["Places", "Rules and incentives", "Getting around", "Who lives here", "Risk", "History"];
+const LAYER_SECTIONS = ["New homes", "Places", "Rules and incentives", "Getting around", "Who lives here", "Risk", "History"];
 // Layers drawn from a file the site already has, not from layers/ (issue 106).
 const LOCAL_LAYERS = { neighborhoods: "hood", "council-districts": "district" };
+// The two layers drawn from houses.json, by the kind of home each shows.
+const HOME_LAYERS = { houses: "house", adus: "adu" };
 const LINE_STYLE = {
+  houses: { color: "dot-house" },
+  adus: { color: "dot-adu" },
   hoods: { color: "line-hood", width: 1.1, dash: null, fill: 0 },
   hpt: { color: "line-hpt", width: 4, dash: null, fill: 0, plannedDash: [1.6, 1.2] },
   districts: { color: "line-district", width: 3, dash: null, fill: 0, opacity: 0.45 },
@@ -3380,7 +3495,8 @@ const areaTip = { popup: null };
 
 const shadeDef = (key) => SHADES.find((s) => s.key === key) || null;
 const lineDef = (key) => LINES.find((l) => l.key === key) || null;
-const layerReady = (file) => !!(LOCAL_LAYERS[file] || (layerMeta && layerMeta[file] && layerMeta[file].file));
+const layerReady = (file) => !!(LOCAL_LAYERS[file] || (HOME_LAYERS[file] && homesCount(HOME_LAYERS[file]))
+  || (layerMeta && layerMeta[file] && layerMeta[file].file));
 const activeLines = () => LINES.filter((l) => state.lines.has(l.key) && layerReady(l.file));
 const activeShade = () => (state.shade && layerReady(shadeDef(state.shade)?.file) ? shadeDef(state.shade) : null);
 
@@ -3391,14 +3507,76 @@ function loadLayerMeta() {
     .then((meta) => {
       layerMeta = meta;
       shadeDef("wildfire").label = fireDraft() ? "Wildfire hazard (draft)" : "Wildfire hazard";
-      // Places alone (from boundaries.geojson) don't show the button: no meta.json, no layers.
-      const any = [...SHADES, ...LINES].some((d) => !LOCAL_LAYERS[d.file] && layerReady(d.file));
-      document.getElementById("layers").hidden = !any;
+      showLayersButton();
       syncLayers();
     });
 }
 
+// Places alone (from boundaries.geojson) don't show the button: no meta.json
+// and no houses or ADUs, no layers. Run again once the project data is in,
+// since the house and ADU counts come with it: without that, a quick
+// meta.json failure could hide the button for good.
+function showLayersButton() {
+  const any = [...SHADES, ...LINES].some((d) => !LOCAL_LAYERS[d.file] && layerReady(d.file));
+  document.getElementById("layers").hidden = !any;
+}
+
+// ---- houses and ADUs (issue 123) ----
+//
+// houses.json is fetched the first time either layer is switched on. The
+// dots follow the stage, neighborhood, district and Near filters; a filter
+// only projects have (type, size, zoning, search, a developer...) hides them,
+// and the key says so.
+
+// How many the build counted, from the totals in projects.json.
+const homesCount = (kind) => STAGES.reduce((n, s) => n + ((cityTotals()[s.name] || {})[kind === "adu" ? "adus" : "houses"] || 0), 0);
+let homesFile = null;
+function loadHomes() {
+  homesFile ||= fetch("houses.json")
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`houses.json: ${r.status}`))))
+    .then((data) => { state.homes = data.homes || []; return state.homes; });
+  homesFile.catch(() => { homesFile = null; });
+  return homesFile;
+}
+// The filters houses and ADUs follow: stage, place, and (from the build's
+// zoning and transit lookups) Zoning and Frequent transit. The rest are
+// about projects (type, size, dates, density, designations) and hide them.
+const HOME_FILTERS = ["stage", "hood", "district", "zone", "transit"];
+const listJoin = (xs) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
+// What's hiding the dots, in the words on screen: ["Building type", "your search"].
+function homesHiddenBy() {
+  const out = PICKERS.filter((pk) => (pk.parts || []).some((part) => !HOME_FILTERS.includes(part.f) && filterOn(part.f))).map((pk) => pk.label);
+  if (state.query.trim()) out.push("your search");
+  if (state.who) out.push("the developer or architect picked");
+  return out;
+}
+const homesHiddenByFilters = () =>
+  Object.keys(FILTERS).some((k) => !HOME_FILTERS.includes(k) && filterOn(k)) || !!state.query.trim() || !!state.who;
+const asProject = (h) => ({ status: h.stage, neighborhoodCouncil: h.hood || null, councilDistrict: h.district ?? null, lat: h.lat, lng: h.lng,
+  zone: h.zone || "", zoneBase: h.zoneBase || "", zoneGroup: h.zoneGroup || "", transitMiles: Number.isFinite(h.transitMiles) ? h.transitMiles : null });
+function homesShown(kind) {
+  if (homesHiddenByFilters()) return [];
+  return (state.homes || []).filter((h) => h.kind === kind && nearOk(h)
+    && HOME_FILTERS.every((k) => passes(asProject(h), k)));
+}
+const homeFeatures = (kind) => ({ type: "FeatureCollection", features: homesShown(kind).map((h) => ({ type: "Feature",
+  properties: { id: h.id, kind: h.kind, stage: h.stage, address: h.address, url: h.url, subdivision: h.subdivision || "", rebuild: !!h.rebuild },
+  geometry: { type: "Point", coordinates: [h.lng, h.lat] } })) });
+let homesKey = "";
+function syncHomeDots(force = false) {
+  if (!map || !state.homes) return;
+  const key = HOME_FILTERS.map((k) => [...(state.sel[k] || [])].join(",")).join("|") + JSON.stringify(state.near || null)
+    + homesHiddenByFilters();
+  if (!force && key === homesKey) return;
+  homesKey = key;
+  Object.entries(HOME_LAYERS).forEach(([file, kind]) => {
+    const src = map.getSource(`lyr-${file}`);
+    if (src) src.setData(homeFeatures(kind));
+  });
+}
+
 function loadLayerFile(file) {
+  if (HOME_LAYERS[file]) return loadHomes().then(() => homeFeatures(HOME_LAYERS[file]));
   if (!layerFiles[file]) {
     const kind = LOCAL_LAYERS[file];
     const url = kind ? "boundaries.geojson" : `layers/${file}.geojson`;
@@ -3512,6 +3690,18 @@ function addLayerFile(file, data) {
     map.addLayer({ id: "lyr-wildfire-hazard-fill", type: "fill", source: "lyr-wildfire-hazard", layout: hidden,
       paint: { "fill-color": ["match", ["get", "rank"], ...FIRE_LEVELS.flatMap((_l, i) => [i, fireColor(i)]), LAYER_COLOR["layer-nodata"]],
         "fill-opacity": SHADE_OPACITY.map } }, shadeBelow);
+  } else if (HOME_LAYERS[file]) {
+    // Small, faint and the same size at every count: behind the projects,
+    // which stay the story (issue 123).
+    map.addLayer({ id: `lyr-${file}-dot`, type: "circle", source: `lyr-${file}`, layout: hidden,
+      paint: {
+        "circle-color": LAYER_COLOR[LINE_STYLE[file].color],
+        // Readable at the city-wide zoom on top of the street map, still
+        // smaller than the smallest project (Dec. 2 fix: too faint to see).
+        "circle-opacity": 0.85,
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 2.6, 11, 3.2, 13, 4.2, 16, 6],
+        "circle-stroke-color": BRAND.paper, "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 9, 0.6, 14, 1],
+      } }, lineBelow);
   } else {
     const def = LINES.find((l) => l.file === file);
     const st = LINE_STYLE[def.key];
@@ -3581,7 +3771,7 @@ const fileLayerIds = (m, file) => (m.getStyle().layers || []).map((l) => l.id)
   .filter((id) => id.startsWith(`lyr-${file}-`));
 const hoverLayerIds = () => [
   ...(activeShade() ? [`lyr-${activeShade().file}-fill`] : []),
-  ...activeLines().flatMap((l) => (l.key === "transit" ? [`lyr-transit-fill`, `lyr-transit-line`]
+  ...activeLines().flatMap((l) => (l.dots ? [`lyr-${l.file}-dot`] : l.key === "transit" ? [`lyr-transit-fill`, `lyr-transit-line`]
     : l.key === "hpt" ? ["lyr-hpt-line", "lyr-hpt-line2"] : [`lyr-${l.file}-fill`])),
 ].filter((id) => map && map.getLayer(id));
 
@@ -3611,6 +3801,7 @@ async function syncLayers() {
     Share.toast("Couldn’t load that map layer. Please try again.");
   }
   if (run !== layerSync) return; // a newer change is on its way
+  syncHomeDots(true);
   [...SHADES.map((s) => s.file), ...LINES.map((l) => l.file)].forEach((file) => {
     const on = wanted.has(file);
     fileLayerIds(map, file).forEach((id) => map.setLayoutProperty(id, "visibility", on ? "visible" : "none"));
@@ -3669,6 +3860,7 @@ function drawLayersPanel() {
   const notes = {
     "Who lives here": `Census figures are ${escapeHtml(vintage)} for each tract; hatching marks the least reliable ones.`,
     Places: "Names appear as you zoom in.",
+    "New homes": "Single-family homes and ADUs built one at a time, as small dots behind the projects. They count in the totals but have no pages; tap one for its permit. They follow the stage, place, Near, Zoning and Frequent transit filters; other filters and search hide them.",
   };
   const sect = (g) => {
     const shades = SHADES.filter((d) => d.group === g);
@@ -3676,11 +3868,12 @@ function drawLayersPanel() {
     return `<details class="layersect" data-sect="${escapeHtml(g)}"${sectIsOpen(g) ? " open" : ""}>
         <summary class="layersect__head"><span>${escapeHtml(g)}</span><span class="layersect__on" data-sect-on="${escapeHtml(g)}"></span></summary>
         <div class="picker__group">
-          ${lines.length > 1 ? `<label class="picker__item picker__item--group">
+          ${lines.length > 1 && !lines.some((d) => d.dots) ? `<label class="picker__item picker__item--group">
             <input type="checkbox" data-line-group="${escapeHtml(g)}"><span class="picker__text">All outlines here</span></label>` : ""}
           ${shades.map((d) => layerRow("radio", d, "shade")).join("")}
           ${lines.map((d) => layerRow("checkbox", d)).join("")}
         </div>
+        ${lines.some((d) => d.dots) ? `<p class="picker__note picker__note--why" data-homes-why hidden></p>` : ""}
         ${notes[g] ? `<p class="picker__note">${notes[g]}</p>` : ""}
       </details>`;
   };
@@ -3689,7 +3882,7 @@ function drawLayersPanel() {
       <div class="layers__on" data-layers-on></div>
       <button type="button" class="layers__clear" data-layers-clear>Turn all off</button>
     </div>
-    <p class="picker__note">Round buttons shade the map, one at a time; tap one again to turn it off. Boxes outline areas, any number; counts are projects inside, with your filters.</p>
+    <p class="picker__note">Round buttons shade the map, one at a time; tap one again to turn it off. Boxes add outlines or dots, any number; counts are what’s inside, with your filters.</p>
     <label class="picker__item"><input type="radio" name="shade" value=""><span class="picker__text">No shading</span></label>
     ${LAYER_SECTIONS.map(sect).join("")}`;
   panel.querySelectorAll("details.layersect").forEach((d) => d.addEventListener("toggle", () => { layerSectOpen[d.dataset.sect] = d.open; }));
@@ -3700,6 +3893,19 @@ function syncLayersPanel() {
   const panel = document.getElementById("layers-panel");
   const details = document.getElementById("layers");
   if (!panel || !details || !details.open) return;
+  // Single-family homes and ADUs: say right here when filters hide them. On a
+  // phone this panel covers the map key, which says it too.
+  const why = panel.querySelector("[data-homes-why]");
+  if (why) {
+    const dotsOn = LINES.some((l) => l.dots && state.lines.has(l.key));
+    const by = dotsOn && state.homes ? homesHiddenBy() : [];
+    const none = dotsOn && state.homes && !by.length && filtersActive()
+      && !Object.values(HOME_LAYERS).some((k) => homesShown(k).length);
+    why.hidden = !(by.length || none);
+    why.innerHTML = by.length
+      ? `Hidden by ${escapeHtml(listJoin(by))}. <button type="button" class="linkbtn" data-homes-clear>Clear filters</button>`
+      : none ? `None match your filters. <button type="button" class="linkbtn" data-homes-clear>Clear filters</button>` : "";
+  }
   panel.querySelectorAll('input[name="shade"]').forEach((input) => { input.checked = input.value === (state.shade || ""); });
   const shown = state.onMap || [];
   LINES.forEach((l) => {
@@ -3708,7 +3914,8 @@ function syncLayersPanel() {
     const cell = panel.querySelector(`[data-layer-n="${CSS.escape(l.key)}"]`);
     // A count only once the build has tagged projects for it; until then "0" would mislead.
     const tagged = l.count && state.projects.some((p) => p[l.tag] !== undefined);
-    if (cell) cell.textContent = tagged ? numberWithCommas(shown.filter(l.count).length) : "";
+    if (cell && l.dots) cell.textContent = numberWithCommas(state.homes ? homesShown(l.dots).length : homesCount(l.dots));
+    else if (cell) cell.textContent = tagged ? numberWithCommas(shown.filter(l.count).length) : "";
   });
   const on = [activeShade(), ...activeLines()].filter(Boolean);
   const summary = panel.querySelector("[data-layers-on]");
@@ -3752,6 +3959,9 @@ function wireLayers() {
     if (!details.open) return;
     drawLayersPanel();
     placeLayersPanel();
+  });
+  panel.addEventListener("click", (e) => {
+    if (e.target.closest("[data-homes-clear]")) { clearFilters(); syncLayersPanel(); }
   });
   panel.addEventListener("change", (e) => {
     const input = e.target;
@@ -3820,6 +4030,7 @@ function layerCredits() {
     oz2: () => "U.S. Treasury", qct: () => `HUD${layerMeta.qct && layerMeta.qct.year ? ` (${layerMeta.qct.year})` : ""}`,
     transit: () => "Spokane Transit", hpt: () => "Spokane Transit", neighborhoods: () => "City of Spokane", "council-districts": () => "City of Spokane",
     "wildfire-hazard": () => `Washington DNR ${fireDraft() ? "draft " : ""}hazard map`, wui: () => "Washington DNR WUI map (2019)",
+    houses: () => "City of Spokane permit map", adus: () => "City of Spokane permit map",
   };
   return [...new Set(files.map((f) => credit[f]()))];
 }
@@ -3844,6 +4055,7 @@ function shadeLegend() {
 const lineLegend = () => activeLines().flatMap((l) => {
   const st = LINE_STYLE[l.key];
   const color = LAYER_COLOR[st.color];
+  if (l.dots) return [{ label: l.dots === "adu" ? "ADU added to a home" : "Single-family home, built one at a time", color, dot: true }];
   if (l.key === "hpt") return [{ label: "Rapid transit, open", color, dash: null }, { label: "Rapid transit, planned", color, dash: st.plannedDash }];
   return [{ label: l.label, color, dash: st.dash, fill: l.key === "transit" }];
 });
@@ -3863,7 +4075,16 @@ function layerKeyHtml() {
       <ul class="mapkey__cats">${sh.items.map(([label, c]) => `<li><span class="mapkey__swatch" style="background:${c}"></span>${escapeHtml(label)}</li>`).join("")}</ul></div>`;
   }
   if (lines.length) {
-    html += `<ul class="mapkey__lines">${lines.map((l) => `<li><span class="mapkey__line${l.dash ? (l.dash[0] < 1 ? " is-dotted" : " is-dashed") : ""}${l.fill ? " is-tint" : ""}" style="color:${l.color}"></span>${escapeHtml(l.label)}</li>`).join("")}</ul>`;
+    html += `<ul class="mapkey__lines">${lines.map((l) => `<li><span class="mapkey__line${l.dot ? " is-dot" : l.dash ? (l.dash[0] < 1 ? " is-dotted" : " is-dashed") : ""}${l.fill ? " is-tint" : ""}" style="color:${l.color}"></span>${escapeHtml(l.label)}</li>`).join("")}</ul>`;
+    if (lines.some((l) => l.dot) && state.homes) {
+      const by = homesHiddenBy();
+      const shown = Object.values(HOME_LAYERS).reduce((n, k) => n + homesShown(k).length, 0);
+      if (by.length) {
+        html += `<p class="mapkey__note mapkey__note--homes">Single-family homes and ADUs are hidden by ${escapeHtml(listJoin(by))}. Clear ${by.length > 1 ? "those" : "it"} to see them.</p>`;
+      } else if (!shown) {
+        html += `<p class="mapkey__note mapkey__note--homes">No single-family homes or ADUs match the stages, places, distance, zoning or transit picked.</p>`;
+      }
+    }
   }
   return html;
 }
@@ -3897,9 +4118,37 @@ function areaLines(features) {
     else if (src === "hpt") out.push(`<b>${escapeHtml(p.name)}</b> · ${p.status === "planned" ? "planned" : "open"}${p.note ? `<br>${escapeHtml(p.note)}` : ""}`);
     else if (src === "neighborhoods") out.push(`<b>${escapeHtml(p.name)}</b> neighborhood`);
     else if (src === "council-districts") out.push(`City Council <b>${escapeHtml(p.name)}</b>`);
+    else if (src === "houses" || src === "adus") out.push(homeCard(p));
     else if (src === "wui") out.push(`<b>${escapeHtml(cap(WUI_WORDS[p.kind] || WUI_WORDS.wui))}</b>`);
   });
   return out;
+}
+
+// A house or ADU's card: what, the stage, where, and its city permit.
+const HOME_STAGE = { Applied: "permit applied for", Approved: "permit approved", "Under Construction": "under construction", Complete: "finished" };
+function homeCard(p) {
+  const what = p.kind === "adu" ? "ADU" : "Single-family home";
+  return `<b>${escapeHtml(what)}</b> · ${escapeHtml(HOME_STAGE[p.stage] || String(p.stage).toLowerCase())}`
+    + (p.address ? `<br>${escapeHtml(p.address)}` : "")
+    + (p.subdivision ? `<br>In the ${escapeHtml(String(p.subdivision).replace(/^the\s+/i, ""))} subdivision` : "")
+    + (p.rebuild ? "<br>Rebuilding a home lost to fire" : "")
+    + (p.url ? `<br><a href="${escapeHtml(p.url)}" target="_blank" rel="noopener">Permit ${escapeHtml(p.id)}</a>` : `<br>Permit ${escapeHtml(p.id)}`);
+}
+
+// A click on a house or ADU dot keeps its card open, so the permit link can
+// be followed (hover cards move with the pointer).
+const homeTip = { popup: null };
+function wireHomeClicks() {
+  map.on("click", (e) => {
+    const ids = Object.keys(HOME_LAYERS).map((f) => `lyr-${f}-dot`).filter((id) => map.getLayer(id));
+    if (!ids.length || picking) return;
+    if (map.queryRenderedFeatures(e.point, { layers: ["project-hit"] }).length) return; // the projects win
+    const hit = map.queryRenderedFeatures(e.point, { layers: ids })[0];
+    if (!hit) return;
+    if (areaTip.popup) areaTip.popup.remove();
+    homeTip.popup ||= new maplibregl.Popup({ closeButton: true, closeOnClick: true, offset: 8, maxWidth: "260px", className: "tip tip--home" });
+    homeTip.popup.setLngLat(hit.geometry.coordinates).setHTML(homeCard(hit.properties)).addTo(map);
+  });
 }
 
 function showAreaTip(e) {
@@ -3914,6 +4163,7 @@ function showAreaTip(e) {
 }
 
 function wireAreaTips() {
+  wireHomeClicks();
   const canHover = window.matchMedia("(hover: hover)").matches;
   if (canHover) {
     map.on("mousemove", showAreaTip);
@@ -3922,6 +4172,7 @@ function wireAreaTips() {
     // Phones: a tap on the map (not on a dot) says what's there.
     map.on("click", (e) => {
       if (picking || Date.now() - pickedAt < 400) return;
+      if (homeTip.popup && homeTip.popup.isOpen()) return;   // a house or ADU card opened instead
       showAreaTip(e);
     });
   }
@@ -3976,6 +4227,14 @@ function drawLayerLegend(ctx, u, side, outW, y0) {
       const w = 24 * u + ctx.measureText(l.label).width + 18 * u;
       if (x + w > outW - side) return;
       if (l.fill) { ctx.fillStyle = withAlpha(l.color, 0.18); ctx.fillRect(x, y - 16 * u, 18 * u, 12 * u); }
+      if (l.dot) {
+        ctx.fillStyle = withAlpha(l.color, 0.85);
+        ctx.beginPath(); ctx.arc(x + 9 * u, y - 10 * u, 4.5 * u, 0, 2 * Math.PI); ctx.fill();
+        ctx.fillStyle = BRAND.ink;
+        ctx.fillText(l.label, x + 24 * u, y - 6 * u);
+        x += w;
+        return;
+      }
       ctx.strokeStyle = l.color;
       ctx.lineWidth = 2.2 * u;
       ctx.setLineDash(l.dash ? (l.dash[0] < 1 ? [1.2 * u, 3.5 * u] : [6 * u, 3 * u]) : []);
@@ -5073,6 +5332,7 @@ async function start() {
     if (Array.isArray(payload.stages) && payload.stages.length) STAGES = withStageColors(payload.stages);
     state.projects = payload.projects || [];
     state.totals = payload.totals || null;
+    showLayersButton();
   } catch (error) {
     showProblem(`Could not load the project data. ${error.message}`);
   }
@@ -5100,6 +5360,7 @@ async function start() {
 
   if (payload) {
     state.builtAt = payload.builtAt ? new Date(payload.builtAt) : null;
+    state.streetViewKey = typeof payload.streetViewKey === "string" ? payload.streetViewKey : "";
     drawLede();
     drawNote();
     drawMapKey();

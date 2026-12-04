@@ -13,7 +13,7 @@ the report's last day. A week counts as due two days after it ends.
 Monthly reports: the report for month M is presented to the council in month
 M+1, usually by mid-month, so it counts as due on the 20th of M+1. The city
 skips some months; closing that month's reminder issue by hand stops it coming
-back.
+back, and so does "Checked, not out" on /admin/ (issue 145).
 """
 import datetime as dt
 import json
@@ -38,7 +38,7 @@ MONTHLY_URL = ("https://static.spokanecity.org/documents/bcc/committees/urban-de
 GAZETTE_URL = ("https://static.spokanecity.org/documents/officialgazettes/{y}/{m:02d}/"
                "official-gazette-{d}.pdf")
 GAZETTE_INDEX = "https://my.spokanecity.org/gazettes/"
-GAZETTE_FROM = dt.date(2026, 10, 1)     # MFTE contracts before this were typed into data/mfte-contracts.csv
+GAZETTE_FROM = dt.date(2026, 10, 1)     # contracts before this were typed into data/incentives.csv
 GAZETTE_NAME = re.compile(r"official-gazette-(\d{4}-\d{2}-\d{2})", re.I)
 WEEKLY_NAME = re.compile(r"daily-activity-report-(\d{4}-\d{2}-\d{2})", re.I)
 MONTHLY_NAME = re.compile(r"monthly-permit-report-(\d{4})-(\d{2})", re.I)
@@ -88,7 +88,7 @@ def wednesday_on_or_before(day):
     return day - dt.timedelta(days=(day.weekday() - 2) % 7)
 
 
-def gazette_status(today, files):
+def gazette_status(today, files, checked=frozenset()):
     """The weekly Official Gazette (out on Wednesdays, counted due the day
     after): the latest uploaded, the one due, and the ones missing since
     GAZETTE_FROM. Not a reminder issue, just the editor page."""
@@ -100,16 +100,21 @@ def gazette_status(today, files):
     expected = wednesday_on_or_before(today - dt.timedelta(days=1))
     missing, day = [], wednesday_on_or_before(GAZETTE_FROM + dt.timedelta(days=6))
     while day <= expected:
-        if day not in dates:
+        if day not in dates and f"gazette-{day.isoformat()}" not in checked:
             missing.append({"date": day.isoformat(), "label": f"{nice(day)}, {day.year}",
                             "url": GAZETTE_URL.format(y=day.year, m=day.month, d=day.isoformat())})
         day += dt.timedelta(days=7)
     latest = max(dates) if dates else None
     return {"indexUrl": GAZETTE_INDEX, "latest": latest.isoformat() if latest else None, "count": len(dates),
-            "expected": expected.isoformat(), "overdue": not latest or latest < expected, "missing": missing}
+            "expected": expected.isoformat(),
+            "overdue": (not latest or latest < expected) and f"gazette-{expected.isoformat()}" not in checked,
+            "missing": missing}
 
 
-def status(today, weekly_files, monthly_files, processed=None, gazette_files=()):
+def status(today, weekly_files, monthly_files, processed=None, gazette_files=(), checked=frozenset()):
+    """checked: reports cleared on /admin/ as checked and not out (issue 145),
+    as "weekly-<Sunday>", "monthly-<YYYY-MM>" or "gazette-<Wednesday>". They
+    leave the missing lists and don't count as due."""
     ends = report_ends(processed)
     weeks = {}
     for name in weekly_files:
@@ -123,7 +128,7 @@ def status(today, weekly_files, monthly_files, processed=None, gazette_files=())
     missing_weeks = []
     sunday = sunday_on_or_before(BACKFILL_FROM + dt.timedelta(days=6))
     while sunday <= expected_week:
-        if sunday not in weeks:
+        if sunday not in weeks and f"weekly-{sunday.isoformat()}" not in checked:
             missing_weeks.append({"week": sunday.isoformat(), "label": f"Week ending {nice(sunday)}",
                                   "links": weekly_links(sunday)})
         sunday += dt.timedelta(days=7)
@@ -140,7 +145,7 @@ def status(today, weekly_files, monthly_files, processed=None, gazette_files=())
     y, m = BACKFILL_FROM.year, BACKFILL_FROM.month
     while f"{y}-{m:02d}" <= expected_month:
         ym = f"{y}-{m:02d}"
-        if ym not in months:
+        if ym not in months and f"monthly-{ym}" not in checked:
             cy, cm = month_add(y, m, 1)
             missing_months.append({"month": ym, "label": month_name(ym),
                                    "url": MONTHLY_URL.format(y=cy, m=cm)})
@@ -154,13 +159,15 @@ def status(today, weekly_files, monthly_files, processed=None, gazette_files=())
     return {
         "indexUrl": INDEX_URL,
         "weekly": {"latest": latest, "count": len(weeks), "expected": expected_week.isoformat(),
-                   "overdue": not latest_week or latest_week < expected_week,
+                   "overdue": (not latest_week or latest_week < expected_week)
+                              and f"weekly-{expected_week.isoformat()}" not in checked,
                    "missing": missing_weeks},
         "monthly": {"latest": max(months) if months else None, "count": len(months),
                     "expected": expected_month,
-                    "overdue": not months or max(months) < expected_month,
+                    "overdue": (not months or max(months) < expected_month)
+                               and f"monthly-{expected_month}" not in checked,
                     "missing": missing_months},
-        "gazette": gazette_status(today, gazette_files),
+        "gazette": gazette_status(today, gazette_files, checked),
     }
 
 
@@ -234,7 +241,13 @@ def main(argv):
         processed = json.load(open(PROCESSED, encoding="utf-8"))
     except (OSError, ValueError):
         processed = {}
-    st = status(today, list_pdfs(INBOX), list_pdfs(MONTHLY_INBOX), processed, list_pdfs(GAZETTE_INBOX))
+    try:
+        from edits import checked_reports
+        checked = checked_reports()
+    except Exception as error:   # never let this stop the status page
+        print(f"Couldn't read the cleared reports: {error}")
+        checked = set()
+    st = status(today, list_pdfs(INBOX), list_pdfs(MONTHLY_INBOX), processed, list_pdfs(GAZETTE_INBOX), checked)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as handle:
         json.dump(st, handle, indent=1)

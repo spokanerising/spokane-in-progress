@@ -118,7 +118,12 @@
     "line-wui":    { "value": "#b3361f", "use": "Outline layer: the city's wildland-urban interface (short dashes, light tint)." },
     "line-hood":   { "value": "#6b6359", "use": "Outline layer: neighborhood council areas (thin, solid, names at street zoom)." },
     "line-district":{ "value": "#2b2b2b", "use": "Outline layer: City Council districts (wide, soft, numbered)." },
-    "line-hpt":    { "value": "#14532d", "use": "Line layer: STA high-performance transit lines (solid open, dashed planned)." }
+    "line-hpt":    { "value": "#14532d", "use": "Line layer: STA high-performance transit lines (solid open, dashed planned)." },
+    "dot-house":   { "value": "#4d5966", "use": "Map layer: new houses built one at a time (faint dots behind the projects, issue 123)." },
+    "dot-adu":     { "value": "#0f7891", "use": "Map layer: ADUs added to existing homes (faint dots, issue 123)." },
+    "inc-mfte":    { "value": "#1f4f8f", "use": "Incentive tags and Stats bars (issue 139): MFTE, every term. Paper-colored text on it."},
+    "inc-p2p":     { "value": "#2f7a45", "use": "Incentive tags and Stats bars: Parking 2 People."},
+    "inc-conversion": { "value": "#a0567f", "use": "Incentive tags and Stats bars: Commercial Conversion. The three stay clear of the warm-to-violet stages."}
   },
 
   "stages": [
@@ -182,7 +187,12 @@
       "line-wui":    { "value": "#f0785a", "use": "" },
       "line-hood":   { "value": "#a39d93", "use": "" },
       "line-district":{ "value": "#e6e1d8", "use": "" },
-      "line-hpt":    { "value": "#8fe0b5", "use": "" }
+      "line-hpt":    { "value": "#8fe0b5", "use": "" },
+      "dot-house":   { "value": "#b9c3cd", "use": "" },
+      "dot-adu":     { "value": "#6cc9dd", "use": "" },
+      "inc-mfte":    { "value": "#7fa8de", "use": "" },
+      "inc-p2p":     { "value": "#86d39c", "use": "" },
+      "inc-conversion": { "value": "#e29ac4", "use": "" }
     },
     "stages": [
       { "name": "Pre-Application",    "color": "#febe66" },

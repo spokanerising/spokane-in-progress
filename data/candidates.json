@@ -20,38 +20,6 @@
   "unsure": []
  },
  {
-  "key": "B24M0128PDEV",
-  "source": "monthly permit report (PDEV-MFTEs, as of 2026-08-01)",
-  "permits": [
-   "B24M0128PDEV"
-  ],
-  "name": "25th Avenue Apartments",
-  "address": "1749 W 25th Ave",
-  "units": 8,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Pre-Application",
-  "description": "",
-  "parcelId": "25254.0056",
-  "reportUrl": "",
-  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00128&agencyCode=SPOKANE&IsToShowInspection=",
-  "neighborhood": "Latah/Hangman Neighborhood",
-  "projectType": "",
-  "onCityMap": true,
-  "lat": 47.631765,
-  "lng": -117.439468,
-  "found": [
-   {
-    "label": "On the city's permit map"
-   },
-   {
-    "label": "Parcel 25254.0056"
-   }
-  ],
-  "confidence": "sure",
-  "unsure": []
- },
- {
   "key": "B2406567BLDC",
   "source": "monthly permit report (Raw Data, as of 2026-08-01)",
   "permits": [
@@ -154,38 +122,6 @@
   ]
  },
  {
-  "key": "B26M0042PDEV",
-  "source": "monthly permit report (PDEV-MFTEs, as of 2026-08-01)",
-  "permits": [
-   "B26M0042PDEV"
-  ],
-  "name": "Desmet Student Housing",
-  "address": "3918 N Post St",
-  "units": 4,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Pre-Application",
-  "description": "",
-  "parcelId": "35062.1609",
-  "reportUrl": "",
-  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00042&agencyCode=SPOKANE&IsToShowInspection=",
-  "neighborhood": "North Hill Neighborhood",
-  "projectType": "",
-  "onCityMap": true,
-  "lat": 47.694051,
-  "lng": -117.422949,
-  "found": [
-   {
-    "label": "On the city's permit map"
-   },
-   {
-    "label": "Parcel 35062.1609"
-   }
-  ],
-  "confidence": "sure",
-  "unsure": []
- },
- {
   "key": "B2503736BLDC",
   "source": "monthly permit report (Raw Data, as of 2026-08-01)",
   "permits": [
@@ -270,70 +206,6 @@
   "unsure": [
    "no pin"
   ]
- },
- {
-  "key": "B2411064BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2411064BLDR"
-  ],
-  "name": "4214 E Frederick Ave",
-  "address": "4214 E Frederick Ave",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Approved",
-  "description": "New shop and ADU -T&T PROPERTIES & INVSTMNTS LLC",
-  "parcelId": "35101.3409",
-  "reportUrl": "",
-  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BRN&capID2=00000&capID3=00789&agencyCode=SPOKANE&IsToShowInspection=",
-  "neighborhood": "Minnehaha Neighborhood",
-  "projectType": "House + ADU",
-  "onCityMap": true,
-  "lat": 47.685611,
-  "lng": -117.348078,
-  "found": [
-   {
-    "label": "On the city's permit map"
-   },
-   {
-    "label": "Parcel 35101.3409"
-   }
-  ],
-  "confidence": "sure",
-  "unsure": []
- },
- {
-  "key": "B2502258BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2502258BLDR"
-  ],
-  "name": "2827 W Everett Ave",
-  "address": "2827 W Everett Ave",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Approved",
-  "description": "New ADU with Garage (Garage/Carport/Shed) and changing to ADU - changing loft, storage and work shop area into an ADU. Garage previously started under Permit B2211099BLDR",
-  "parcelId": "26363.2105",
-  "reportUrl": "",
-  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=00148&agencyCode=SPOKANE&IsToShowInspection=",
-  "neighborhood": "Northwest Neighborhood",
-  "projectType": "House + ADU",
-  "onCityMap": true,
-  "lat": 47.706078,
-  "lng": -117.453218,
-  "found": [
-   {
-    "label": "On the city's permit map"
-   },
-   {
-    "label": "Parcel 26363.2105"
-   }
-  ],
-  "confidence": "sure",
-  "unsure": []
  },
  {
   "key": "B2510415BLDR",
@@ -496,63 +368,6 @@
   ]
  },
  {
-  "key": "B2603626BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2603626BLDR",
-   "B2603627BLDR",
-   "B2603628BLDR",
-   "B2603629BLDR"
-  ],
-  "name": "1792–1798 E Hartson Ave",
-  "address": "1798 E Hartson Ave",
-  "units": 4,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Approved",
-  "description": "New Residential Attached Townhome- 2 Bedrooms with Covered Deck, Uncovered Deck and Air Conditioning Plan Review Captured under PROJ-26-0010",
-  "parcelId": "",
-  "reportUrl": "",
-  "url": "",
-  "neighborhood": "",
-  "projectType": "Townhomes",
-  "onCityMap": false,
-  "lat": 47.649941,
-  "lng": -117.384721,
-  "members": [
-   {
-    "permit": "B2603626BLDR",
-    "address": "1798 E Hartson Ave",
-    "units": 1
-   },
-   {
-    "permit": "B2603627BLDR",
-    "address": "1792 E Hartson Ave",
-    "units": 1
-   },
-   {
-    "permit": "B2603628BLDR",
-    "address": "1794 E Hartson Ave",
-    "units": 1
-   },
-   {
-    "permit": "B2603629BLDR",
-    "address": "1796 E Hartson Ave",
-    "units": 1
-   }
-  ],
-  "found": [
-   {
-    "label": "Pin from the address"
-   }
-  ],
-  "confidence": "likely",
-  "unsure": [
-   "grouped by street or plat",
-   "no parcel"
-  ]
- },
- {
   "key": "B2603667BLDR",
   "source": "monthly permit report (Raw Data, as of 2026-08-01)",
   "permits": [
@@ -607,60 +422,6 @@
   "unsure": [
    "grouped by street or plat",
    "no parcel"
-  ]
- },
- {
-  "key": "B2604678BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2604678BLDR",
-   "B2604679BLDR"
-  ],
-  "name": "3828–3830 E Liberty Ave",
-  "address": "3828 E Liberty Ave",
-  "units": 2,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Approved",
-  "description": "New 3 Bedroom New Zero Lot Line SFR, Townhouse Style home - One family house attached with, and air conditioning. Zero lot line townhouse attached to B2604679BLDR",
-  "parcelId": "35034.0932",
-  "reportUrl": "",
-  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BRN&capID2=00000&capID3=00342&agencyCode=SPOKANE&IsToShowInspection=",
-  "neighborhood": "Minnehaha Neighborhood",
-  "projectType": "Townhomes",
-  "onCityMap": true,
-  "lat": 47.686927,
-  "lng": -117.353316,
-  "plat": "Minnehaha Park Homes",
-  "members": [
-   {
-    "permit": "B2604678BLDR",
-    "address": "3828 E Liberty Ave",
-    "units": 1
-   },
-   {
-    "permit": "B2604679BLDR",
-    "address": "3830 E Liberty Ave",
-    "units": 1
-   }
-  ],
-  "found": [
-   {
-    "label": "On the city's permit map"
-   },
-   {
-    "label": "Pin from the address"
-   },
-   {
-    "label": "Parcel 35034.0932"
-   },
-   {
-    "label": "Plat: Minnehaha Park Homes"
-   }
-  ],
-  "confidence": "likely",
-  "unsure": [
-   "grouped by street or plat"
   ]
  },
  {
@@ -724,134 +485,6 @@
   "unsure": [
    "no parcel"
   ]
- },
- {
-  "key": "B2608878BLDR",
-  "source": "weekly permit report",
-  "permits": [
-   "B2608878BLDR"
-  ],
-  "name": "721 S Ivory",
-  "address": "721 S Ivory",
-  "units": 1,
-  "estCost": 117981,
-  "date": "2026-07-30",
-  "status": "Approved",
-  "description": "New null Bedroom New ADU - detached with, carport",
-  "parcelId": "35204.1233",
-  "reportUrl": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-08-02.pdf",
-  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BRN&capID2=00000&capID3=00657&agencyCode=SPOKANE&IsToShowInspection=",
-  "neighborhood": "East Central Neighborhood",
-  "projectType": "House + ADU",
-  "onCityMap": true,
-  "lat": 47.648503,
-  "lng": -117.392356,
-  "found": [
-   {
-    "label": "On the city's permit map"
-   },
-   {
-    "label": "Parcel 35204.1233"
-   }
-  ],
-  "confidence": "sure",
-  "unsure": []
- },
- {
-  "key": "B2601622BLDR",
-  "source": "weekly permit report",
-  "permits": [
-   "B2601622BLDR"
-  ],
-  "name": "103 W 18th",
-  "address": "103 W 18th",
-  "units": 1,
-  "estCost": 139000,
-  "date": "2026-04-10",
-  "status": "Complete",
-  "description": "New 2 Bedroom New ADU - detached with garage, and air conditioning.",
-  "parcelId": "35301.1702",
-  "reportUrl": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-04-13.pdf",
-  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BRN&capID2=00000&capID3=00118&agencyCode=SPOKANE&IsToShowInspection=",
-  "neighborhood": "Manito/Cannon Hill Neighborhood",
-  "projectType": "House + ADU",
-  "onCityMap": true,
-  "lat": 47.638905,
-  "lng": -117.413125,
-  "found": [
-   {
-    "label": "On the city's permit map"
-   },
-   {
-    "label": "Parcel 35301.1702"
-   }
-  ],
-  "confidence": "sure",
-  "unsure": []
- },
- {
-  "key": "B2520147BLDR",
-  "source": "weekly permit report",
-  "permits": [
-   "B2520147BLDR"
-  ],
-  "name": "1527 S Walnut",
-  "address": "1527 S Walnut",
-  "units": 1,
-  "estCost": 390000,
-  "date": "2026-03-22",
-  "status": "Approved",
-  "description": "New null Bedroom New ADU - detached with garage, and air conditioning.",
-  "parcelId": "25251.0116",
-  "reportUrl": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-03-29.pdf",
-  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=01349&agencyCode=SPOKANE&IsToShowInspection=",
-  "neighborhood": "Cliff-Cannon Neighborhood",
-  "projectType": "House + ADU",
-  "onCityMap": true,
-  "lat": 47.640757,
-  "lng": -117.433585,
-  "found": [
-   {
-    "label": "On the city's permit map"
-   },
-   {
-    "label": "Parcel 25251.0116"
-   }
-  ],
-  "confidence": "sure",
-  "unsure": []
- },
- {
-  "key": "B2601015BLDR",
-  "source": "weekly permit report",
-  "permits": [
-   "B2601015BLDR"
-  ],
-  "name": "3626 E 25th",
-  "address": "3626 E 25th",
-  "units": 1,
-  "estCost": 90000,
-  "date": "2026-03-12",
-  "status": "Complete",
-  "description": "New null Bedroom New ADU - detached with, and air conditioning.",
-  "parcelId": "35274.1318",
-  "reportUrl": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-03-15.pdf",
-  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BRN&capID2=00000&capID3=00069&agencyCode=SPOKANE&IsToShowInspection=",
-  "neighborhood": "Lincoln Heights Neighborhood",
-  "projectType": "House + ADU",
-  "onCityMap": true,
-  "lat": 47.631739,
-  "lng": -117.356551,
-  "found": [
-   {
-    "label": "On the city's permit map"
-   },
-   {
-    "label": "Parcel 35274.1318"
-   }
-  ],
-  "confidence": "sure",
-  "unsure": []
  },
  {
   "key": "B22M0123PDEV",
@@ -1295,6 +928,10 @@
   "found": [
    {
     "label": "Pin from the address"
+   },
+   {
+    "label": "Parking 2 People contract (18 homes)",
+    "url": "https://www.spokanejournal.com/articles/17465-urbin-developments-diamond-parking-partner-on-redevelopment-projects"
    }
   ],
   "confidence": "likely",
@@ -1328,44 +965,6 @@
   ]
  },
  {
-  "key": "B24M0056PDEV",
-  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
-  "permits": [
-   "B24M0056PDEV"
-  ],
-  "name": "Misty Townhomes",
-  "address": "1507 E Cataldo Ave",
-  "units": 16,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Pre-Application",
-  "description": "",
-  "parcelId": "35162.3309",
-  "reportUrl": "",
-  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00056&agencyCode=SPOKANE&IsToShowInspection=",
-  "neighborhood": "Chief Garry Park Neighborhood",
-  "projectType": "",
-  "onCityMap": true,
-  "lat": 47.666711,
-  "lng": -117.388248,
-  "found": [
-   {
-    "label": "On the city's permit map"
-   },
-   {
-    "label": "Parcel 35162.3309"
-   }
-  ],
-  "partOf": {
-   "id": "city-b2607209bldr",
-   "name": "1515 E Cataldo Ave Duplexes"
-  },
-  "confidence": "likely",
-  "unsure": [
-   "may be part of 1515 E Cataldo Ave Duplexes"
-  ]
- },
- {
   "key": "B24M0121PDEV",
   "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
   "permits": [
@@ -1394,8 +993,14 @@
     "label": "Parcel 35284.0132"
    }
   ],
-  "confidence": "sure",
-  "unsure": []
+  "partOf": {
+   "id": "plat-agere-homes",
+   "name": "Agere Homes"
+  },
+  "confidence": "likely",
+  "unsure": [
+   "may be part of Agere Homes"
+  ]
  },
  {
   "key": "B23M0054PDEV",
@@ -1520,42 +1125,6 @@
   "confidence": "hand",
   "unsure": [
    "no pin"
-  ]
- },
- {
-  "key": "B2404031BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2404031BLDC"
-  ],
-  "name": "506 W Sinto Ave",
-  "address": "506 W Sinto Ave",
-  "units": 9,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Approved",
-  "description": "MHIG Sinto Multi-Family  Will get new address during BLA",
-  "parcelId": "",
-  "reportUrl": "",
-  "url": "",
-  "neighborhood": "",
-  "projectType": "",
-  "onCityMap": false,
-  "lat": 47.670381,
-  "lng": -117.419448,
-  "found": [
-   {
-    "label": "Pin from the address"
-   }
-  ],
-  "partOf": {
-   "id": "B2607616BLDC",
-   "name": "MHIG Sinto Multi-Family"
-  },
-  "confidence": "likely",
-  "unsure": [
-   "may be part of MHIG Sinto Multi-Family",
-   "no parcel"
   ]
  },
  {
@@ -1690,6 +1259,10 @@
    },
    {
     "label": "Plat: Lyons Ave Final Short Plat"
+   },
+   {
+    "label": "MFTE contract (2023-05, 52 homes)",
+    "url": "https://static.spokanecity.org/documents/officialgazettes/2023/05/official-gazette-2023-05-31.pdf"
    }
   ],
   "confidence": "likely",
@@ -1947,104 +1520,6 @@
   ]
  },
  {
-  "key": "B24M0049PDEV",
-  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01) · monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B24M0049PDEV",
-   "B2507193BLDR",
-   "B2516767BLDR"
-  ],
-  "name": "Hunnel Townhouses",
-  "address": "324 E 10th Ave",
-  "units": 6,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Approved",
-  "description": "New Townhouse - One family house attached-HUNNEL HOME BUILDERS LLC",
-  "parcelId": "35203.2402",
-  "reportUrl": "",
-  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00049&agencyCode=SPOKANE&IsToShowInspection=",
-  "neighborhood": "East Central Neighborhood",
-  "projectType": "Townhomes",
-  "onCityMap": true,
-  "lat": 47.64571,
-  "lng": -117.405635,
-  "plat": "Hunnel Preliminary Short Plat",
-  "members": [
-   {
-    "permit": "B24M0049PDEV",
-    "address": "324 E 10th Ave",
-    "units": 4
-   },
-   {
-    "permit": "B2507193BLDR",
-    "address": "324 E 10th Ave",
-    "units": 1
-   },
-   {
-    "permit": "B2516767BLDR",
-    "address": "328 E 10th Ave",
-    "units": 1
-   }
-  ],
-  "found": [
-   {
-    "label": "On the city's permit map"
-   },
-   {
-    "label": "Pin from the address"
-   },
-   {
-    "label": "Parcel 35203.2402"
-   },
-   {
-    "label": "Plat: Hunnel Preliminary Short Plat"
-   }
-  ],
-  "partOf": {
-   "id": "city-b2516743bldr",
-   "name": "324 E 10th Ave Townhomes"
-  },
-  "confidence": "likely",
-  "unsure": [
-   "may be part of 324 E 10th Ave Townhomes",
-   "grouped by street or plat"
-  ]
- },
- {
-  "key": "B24M0137PDEV",
-  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
-  "permits": [
-   "B24M0137PDEV"
-  ],
-  "name": "1018 E Desmet Ave",
-  "address": "1018 E Desmet Ave",
-  "units": 4,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Pre-Application",
-  "description": "3-Story Fourplex",
-  "parcelId": "35171.1610",
-  "reportUrl": "",
-  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00137&agencyCode=SPOKANE&IsToShowInspection=",
-  "neighborhood": "Logan Neighborhood",
-  "projectType": "",
-  "onCityMap": true,
-  "stories": 3,
-  "lat": 47.66719,
-  "lng": -117.394368,
-  "found": [
-   {
-    "label": "On the city's permit map"
-   },
-   {
-    "label": "Parcel 35171.1610"
-   }
-  ],
-  "confidence": "sure",
-  "unsure": []
- },
- {
   "key": "B23M0098PDEV",
   "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
   "permits": [
@@ -2068,42 +1543,6 @@
   "unsure": [
    "no pin"
   ]
- },
- {
-  "key": "B2510792BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2510792BLDR"
-  ],
-  "name": "720 W York Ave",
-  "address": "720 W York Ave",
-  "units": 2,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Complete",
-  "description": "New Duplex - CHECK BUILDER STATUS",
-  "parcelId": "35072.4208",
-  "reportUrl": "",
-  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=00742&agencyCode=SPOKANE&IsToShowInspection=",
-  "neighborhood": "Emerson/Garfield Neighborhood",
-  "projectType": "",
-  "onCityMap": true,
-  "lat": 47.681486,
-  "lng": -117.422806,
-  "plat": "York Duplexes Final City Short Plat",
-  "found": [
-   {
-    "label": "On the city's permit map"
-   },
-   {
-    "label": "Parcel 35072.4208"
-   },
-   {
-    "label": "Plat: York Duplexes Final City Short Plat"
-   }
-  ],
-  "confidence": "sure",
-  "unsure": []
  },
  {
   "key": "B2315589BLDR",
@@ -2166,38 +1605,6 @@
   "unsure": [
    "no parcel"
   ]
- },
- {
-  "key": "B2406426BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2406426BLDR"
-  ],
-  "name": "7811 N Warren Ln",
-  "address": "7811 N Warren Ln",
-  "units": 1,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Approved",
-  "description": "New detached ADU -Owner Builder BLA must be recorded before issuance",
-  "parcelId": "26262.3003",
-  "reportUrl": "",
-  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BRN&capID2=00000&capID3=00514&agencyCode=SPOKANE&IsToShowInspection=",
-  "neighborhood": "Five Mile Prairie Neighborhood",
-  "projectType": "House + ADU",
-  "onCityMap": true,
-  "lat": 47.729257,
-  "lng": -117.466862,
-  "found": [
-   {
-    "label": "On the city's permit map"
-   },
-   {
-    "label": "Parcel 26262.3003"
-   }
-  ],
-  "confidence": "sure",
-  "unsure": []
  },
  {
   "key": "B2506414BLDR",
@@ -2287,8 +1694,13 @@
     "label": "Pin from the address"
    }
   ],
+  "partOf": {
+   "id": "city-b2510792bldr",
+   "name": "York Duplexes"
+  },
   "confidence": "likely",
   "unsure": [
+   "may be part of York Duplexes",
    "no parcel"
   ]
  },
@@ -2321,40 +1733,6 @@
   "confidence": "likely",
   "unsure": [
    "no parcel"
-  ]
- },
- {
-  "key": "B2519251BLDC",
-  "source": "weekly permit report",
-  "permits": [
-   "B2519251BLDC"
-  ],
-  "name": "Triplex Move Retro CO inspection",
-  "address": "1903 E Wellesley",
-  "units": 3,
-  "estCost": null,
-  "date": "2026-01-08",
-  "status": "Complete",
-  "description": "Safety Inspection to issue CO for triplex at 1903-1905-1907 E Wellesley consisting of two SFR houses moved to site and combined as a duplex and a separate basement conversion to triplex permitted in 1981-1982.",
-  "parcelId": "36333.1112",
-  "reportUrl": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-01-11.pdf",
-  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BCN&capID2=00000&capID3=00506&agencyCode=SPOKANE&IsToShowInspection=",
-  "neighborhood": "Whitman Neighborhood",
-  "projectType": "",
-  "onCityMap": true,
-  "lat": 47.700723,
-  "lng": -117.380739,
-  "found": [
-   {
-    "label": "On the city's permit map"
-   },
-   {
-    "label": "Parcel 36333.1112"
-   }
-  ],
-  "confidence": "likely",
-  "unsure": [
-   "may not be new homes"
   ]
  },
  {

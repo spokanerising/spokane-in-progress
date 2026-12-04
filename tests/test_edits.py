@@ -156,6 +156,16 @@ with tempfile.TemporaryDirectory() as d:
     out, w = edits.apply(copy.deepcopy(BASE), normalise, rank, edits_dir=d, skipped_out=skipped)
 check(skipped == {"B9BLDC"} and not w and len(out) == 3, f"skips {skipped} {w}")
 
+# "report-<kind>-<date>" edits clear a city report on /admin/ (issue 145); no project warnings.
+with tempfile.TemporaryDirectory() as d:
+    os.makedirs(os.path.join(d, "x"))
+    json.dump({"project": "report-weekly-2026-11-15", "at": "2026-12-03T10:00:00Z", "set": {"hidden": True}}, open(os.path.join(d, "x", "1.json"), "w"))
+    json.dump({"project": "report-monthly-2026-03", "at": "2026-12-03T10:00:00Z", "set": {"hidden": True}}, open(os.path.join(d, "x", "2.json"), "w"))
+    json.dump({"project": "report-monthly-2026-03", "at": "2026-12-04T10:00:00Z", "unset": ["hidden"]}, open(os.path.join(d, "x", "3.json"), "w"))
+    out, w = edits.apply(copy.deepcopy(BASE), normalise, rank, edits_dir=d)
+    cleared = edits.checked_reports(d)
+check(cleared == {"weekly-2026-11-15"} and not w and len(out) == 3, f"cleared reports {cleared} {w}")
+
 # History for the editor, oldest first, under the project's id even when found by permit.
 history = {}
 with tempfile.TemporaryDirectory() as d:
@@ -168,18 +178,48 @@ with tempfile.TemporaryDirectory() as d:
 h = history.get("city-b1bldc", [])
 check([e["at"] for e in h] == ["2026-11-26T10:00:00Z", "2026-11-27T10:00:00Z"] and h[1]["was"] == {"units": 44} and h[1]["note"] == "a",
       f"history {history}")
-# A unit count that disagrees with the city's isn't noted when the city's number
-# is the one you saw when you edited ("was")...
-check(not any("you set 50 units" in x for x in w), f"units disagreement you've seen isn't repeated {w}")
+check(not any("you set 50 units" in x for x in w), f"no history: no units note {w}")
 # Editing your own number again keeps what the city said before your first edit.
 out, w = run([{"project": "city-b1bldc", "at": "2026-11-27T10:00:00Z", "set": {"units": 50}, "was": {"units": 44}},
               {"project": "city-b1bldc", "at": "2026-11-28T10:00:00Z", "set": {"units": 52}, "was": {"units": 50}}])
 check(out["city-b1bldc"]["units"] == 52 and not any("you set 52 units" in x for x in w), f"re-edit isn't news {w}")
-# ...but is when the city's number has changed since, or the edit doesn't say.
-for was, expect in (({"units": 40}, "you set 50 units; city permit report now says 44 (it said 40 when you edited)"),
-                    ({}, "you set 50 units; city permit report now says 44. Yours is shown.")):
-    out, w = run([{"project": "city-b1bldc", "at": "2026-11-27T10:00:00Z", "set": {"units": 50}, "was": was}])
-    check(out["city-b1bldc"]["units"] == 50 and any(expect in x for x in w), f"units change since the edit noted {w}")
+# Units (issue 145). The city's count here is 44. A number the city had never
+# reported before your edit wins; one it had (or the one you saw) doesn't.
+def units_run(files, hist, city=44):
+    base = copy.deepcopy(BASE)
+    base[0]["units"] = city
+    with tempfile.TemporaryDirectory() as d:
+        os.makedirs(os.path.join(d, "x"))
+        for i, e in enumerate(files):
+            json.dump(e, open(os.path.join(d, "x", f"{i}.json"), "w"))
+        ups = []
+        out, w = edits.apply(base, normalise, rank, edits_dir=d,
+                             units_history={"city-b1bldc": hist}, updates_out=ups)
+    return {p["id"]: p for p in out}, w, ups
+
+mine = {"project": "city-b1bldc", "at": "2026-11-27T10:00:00Z", "set": {"units": 50}, "was": {"units": 40}}
+out, w, ups = units_run([mine], [{"units": 40, "first": ""}, {"units": 44, "first": "2026-12-01"}])
+p = out["city-b1bldc"]
+check(p["units"] == 44 and label(p, "Housing units") == "44" and "units" not in p.get("edited", []), "a new city number wins")
+check(ups == [{"id": "city-b1bldc", "name": "Corner Flats", "yours": 50, "city": 44, "since": "2026-12-01",
+               "source": "city permit report", "editedAt": "2026-11-27T10:00:00Z"}] and any("Keep yours" in x for x in w), f"listed {ups}")
+out, w, ups = units_run([mine], [{"units": 44, "first": ""}, {"units": 40, "first": "2026-11-01"}])
+check(out["city-b1bldc"]["units"] == 50 and not ups and not w, "the city going back to an old number: yours stays")
+out, w, ups = units_run([mine], [{"units": 40, "first": ""}, {"units": 44, "first": "2026-11-27"}])
+check(out["city-b1bldc"]["units"] == 50 and not ups, "a number first seen the day you edited: you saw it, yours stays")
+keep = {"project": "city-b1bldc", "at": "2026-12-02T10:00:00Z", "set": {"units": 50}, "was": {"units": 44}}
+out, w, ups = units_run([mine, keep], [{"units": 40, "first": ""}, {"units": 44, "first": "2026-12-01"}])
+check(out["city-b1bldc"]["units"] == 50 and not ups, "Keep on /admin/ (a new edit) holds against that number")
+out, w, ups = units_run([mine, keep], [{"units": 40, "first": ""}, {"units": 44, "first": "2026-12-01"}, {"units": 46, "first": "2026-12-09"}], city=46)
+check(out["city-b1bldc"]["units"] == 46 and ups[0]["city"] == 46, "after Keep, a third number wins again")
+hist = edits.record_units([{"id": "a", "units": 10, "unitsSource": "city"}, {"id": "b", "units": 3, "unitsSource": "sheet"}],
+                          {}, "2026-12-04")
+check(hist == {"a": [{"units": 10, "first": ""}]}, f"first sight is seeded as old; your files aren't recorded {hist}")
+edits.record_units([{"id": "a", "units": 12, "unitsSource": "city"}], hist, "2026-12-05")
+edits.record_units([{"id": "a", "units": 10, "unitsSource": "city"}], hist, "2026-12-06")
+check(hist["a"] == [{"units": 10, "first": ""}, {"units": 12, "first": "2026-12-05"}], f"each number once, dated when first seen {hist}")
+out, w = run([{"project": "city-b1bldc", "at": "2026-11-27T10:00:00Z", "set": {"units": 50}}])
+check(out["city-b1bldc"]["units"] == 50, "no history: yours stays")
 
 # In the news (#88): up to three links, newest first, blank slots dropped.
 news = [{"url": "https://www.spokesman.com/a", "headline": "Older", "outlet": "The Spokesman-Review", "date": "2026-05-01"},

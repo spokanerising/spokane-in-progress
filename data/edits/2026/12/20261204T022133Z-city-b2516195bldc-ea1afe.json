@@ -1,0 +1,29 @@
+{
+  "project": "city-b2516195bldc",
+  "permits": [
+    "B2516195BLDC",
+    "B2516196BLDC",
+    "B2516197BLDC",
+    "B2516198BLDC",
+    "B2516199BLDC",
+    "B2516200BLDC",
+    "B2516201BLDC",
+    "B2516320BLDC",
+    "B2516321BLDC",
+    "B2516322BLDC",
+    "B2516323BLDC",
+    "B2422585BLDR",
+    "B2514782SEPA",
+    "P2506805PDEV"
+  ],
+  "at": "2026-12-04T02:21:33Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "description": "New 3 story 4 unit building with site work. B24M0024PDEV"
+  },
+  "was": {
+    "description": "New 3 story 4 unit building with site work."
+  },
+  "unset": [],
+  "note": ""
+}

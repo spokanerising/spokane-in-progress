@@ -37,6 +37,11 @@ jobs:
       # The publish check holds back a build that lost more than 5% of its
       # projects (build.py, #79). The button's box lets one through.
       PUBLISH_ANYWAY: ${{ inputs.publish_anyway && '1' || '' }}
+      # Street View (streetview.py, #88). Both optional: without them the
+      # site has no Street View tab. The build key is a secret; the page key
+      # is a variable, since it ends up in projects.json for the browser.
+      GOOGLE_MAPS_KEY: ${{ secrets.GOOGLE_MAPS_KEY }}
+      GOOGLE_MAPS_EMBED_KEY: ${{ vars.GOOGLE_MAPS_EMBED_KEY }}
     steps:
       - uses: actions/checkout@v7
         with:

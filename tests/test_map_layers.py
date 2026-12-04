@@ -48,10 +48,10 @@ with sync_playwright() as pw:
     pg.wait_for_selector('#layers-panel input[name="shade"]')
     check(panel.is_visible(), "panel opens")
     check(panel.locator('input[name="shade"]').count() == 11, f"No shading + 10 shaded layers ({panel.locator('input[name=shade]').count()})")
-    check(panel.locator("input[data-line]").count() == 10, "ten outline layers")
+    check(panel.locator("input[data-line]").count() == 12, "ten outline layers, plus houses and ADUs (issue 123)")
     heads = [h.strip() for h in panel.locator(".layersect__head > span:first-child").all_text_contents()]
-    check(heads == ["Places", "Rules and incentives", "Getting around", "Who lives here", "Risk", "History"], heads)
-    check(panel.locator("details.layersect[open]").count() == 6, "every section open on a wide screen")
+    check(heads == ["New homes", "Places", "Rules and incentives", "Getting around", "Who lives here", "Risk", "History"], heads)
+    check(panel.locator("details.layersect[open]").count() == 7, "every section open on a wide screen")
     check(panel.locator("input[data-line-group]").count() == 3, "group boxes where a section has 2+ outlines")
     check(panel.locator('input[name="shade"][value="density"], input[name="shade"][value="year-built"]').count() == 0, "trimmed Census measures gone")
     check(panel.locator(".picker__item").count() >= 20, "built from picker parts")
@@ -241,7 +241,12 @@ with sync_playwright() as pw:
     pg.route(f"{SITE}/layers/meta.json", lambda r: r.fulfill(status=404, body="nope"))
     pg.goto(SITE + "/?layer=zoning"); pg.wait_for_function("map && map.loaded() && state.list")
     pg.wait_for_timeout(300)
-    check(pg.locator("#layers").is_hidden() and pg.evaluate("!map.getLayer('lyr-zoning-fill')"), "no meta, no Layers button")
+    check(pg.evaluate("!map.getLayer('lyr-zoning-fill')"), "no meta, no zoning")
+    # Houses and ADUs (issue 123) don't need the layers folder, so the button stays, offering only them.
+    pg.locator("#layers > summary").click()
+    pg.wait_for_selector('#layers-panel input[data-line="houses"]')
+    offered = pg.evaluate("[...document.querySelectorAll('#layers-panel input[data-line], #layers-panel input[name=shade]:not([value=\"\"])')].filter((i) => !i.disabled).map((i) => i.dataset.line || i.value)")
+    check(offered == ["houses", "adus", "hoods", "districts"], f"no meta: only New homes and Places on offer ({offered})")
     pg.unroute(f"{SITE}/layers/meta.json")
 
     check(not errors, errors)
@@ -266,7 +271,7 @@ with sync_playwright() as pw:
         pg.locator('.picker[data-picker="desig"] summary').click()
         pg.wait_for_selector('.picker[data-picker="desig"][open] .picker__item')
         heads = pg.locator('.picker[data-picker="desig"] .picker__item--head').all_inner_texts()
-        check(heads == ["Designated areas", "MFTE (tax exemption)"], heads)
+        check(heads == ["Designated areas", "MFTE (tax exemption) areas"], heads)
         check("could use the Multi-Family Tax Exemption" in pg.locator('.picker[data-picker="desig"] .picker__panel').inner_text(), "MFTE note")
         pg.screenshot(path=f"{SHOTS}/layers-desig-filter.png")
         pg.keyboard.press("Escape")
@@ -300,6 +305,19 @@ with sync_playwright() as pw:
     check(t.startswith("Opportunity Zones cover ") and "% of the city and hold " in t, t)
     check(pg.locator("#chart-desig .bars__row").count() == 5 and "% of the city’s land" in pg.locator("#chart-desig").inner_text(), "designation rows with land shares")
     check(pg.locator("#chart-tracts .bars__row").count() >= 5 and "poorer two-fifths" in pg.locator("#chart-tracts .chart__title").inner_text(), "tract fifths, by income first")
+    # Incentives received (issue 139): a row per program and MFTE term, the
+    # share of homes with any, and a link to each on the map.
+    inc = [p for p in P if p.get("incentives")]
+    def on(prog, term="any"):
+        return [p for p in P if any(e["program"] == prog and (term == "any" or (e.get("term") or None) == term) for e in p.get("incentives") or [])]
+    homes = lambda ps: sum(p["units"] for p in ps if isinstance(p.get("units"), int) and p["units"] > 0)
+    want_rows = [x for x in (on("mfte", 8), on("mfte", 12), on("mfte", 20), on("mfte", None), on("p2p"), on("conversion")) if x]
+    check(pg.locator("#chart-incentives .bars__row").count() == len(want_rows), "a row per program and term with projects")
+    pct = round(100 * homes(inc) / max(1, homes(P)))
+    check(pg.locator("#chart-incentives .chart__title").inner_text() == f"{pct}% of the homes on this map come with a tax break",
+          pg.locator("#chart-incentives .chart__title").inner_text())
+    check(pg.locator("#chart-incentives .bars__row", has_text="Parking 2 People").locator(".bars__value > b").first.inner_text() == f"{homes(on('p2p')):,}", "P2P homes")
+    check(f"{homes(on('mfte')):,} homes" in pg.locator("#chart-incentives .bars__group").inner_text(), "MFTE header totals every term")
     check("Lowest-income fifth" in pg.evaluate("CHARTS.tracts.rows.map(r => r.label).join('|')"), "tract chart data download")
     pg.locator("#chart-tracts [data-ctl='tract'][data-value='burden']").click()
     check("Most rent-burdened fifth" in pg.evaluate("CHARTS.tracts.rows.map(r => r.label).join('|')") and "rent-burdened" in pg.locator("#chart-tracts .chart__title").inner_text(), "the switch shows rent burden (issue 110)")

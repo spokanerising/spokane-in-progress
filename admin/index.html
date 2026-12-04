@@ -17,112 +17,373 @@
 </head>
 <body class="page">
 <main class="admin">
-  <p class="label">Spokane in Progress</p>
-  <h1>Editor</h1>
+  <header class="admin__head">
+    <div>
+      <p class="label">Spokane in Progress</p>
+      <h1>Editor</h1>
+    </div>
+    <p class="admin__who"><span id="status" role="status">Checking your sign-in…</span>
+      <span id="actions" hidden> · <a href="/">Go to the map</a> · <button type="button" class="linkbtn" id="signout">Sign out</button></span></p>
+  </header>
+  <nav class="admin__tally" id="tally" aria-label="What needs you"></nav>
 
-  <div class="admin__status" id="status" role="status">Checking your sign-in…</div>
-  <div class="admin__actions" id="actions" hidden>
-    <a class="btn btn--ink" href="/">Go to the map</a>
-    <button type="button" class="btn" id="signout">Sign out</button>
-  </div>
+  <section aria-labelledby="review-h">
+    <h2 id="review-h">To review</h2>
+    <p class="admin__lede">Housing permits from the city's reports that aren't on the map yet. Each row says what to
+      decide. Click a row for the details. Actions save after a few seconds, so you can undo them.</p>
+    <table class="admin__table" id="cands">
+      <thead><tr><th scope="col">Project</th><th scope="col" class="num">Homes</th><th scope="col">Filed</th>
+        <th scope="col">To decide</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+      <tbody><tr><td colspan="5" class="admin__empty">Loading…</td></tr></tbody>
+    </table>
+    <p class="admin__foot" id="cands-left"></p>
+  </section>
 
-  <h2 id="reports">Permit reports and the Official Gazette</h2>
-  <p class="admin__rep-status" id="rep-status">Loading…</p>
-  <form class="admin__rep" id="rep-form" novalidate>
-    <label class="admin__field">The city's PDF
-      <input type="file" id="rep-file" accept="application/pdf,.pdf"></label>
-    <fieldset class="admin__kind">
-      <legend>Which report</legend>
-      <label><input type="radio" name="rep-kind" value="weekly" checked> Weekly</label>
-      <label><input type="radio" name="rep-kind" value="monthly"> Monthly</label>
-      <label><input type="radio" name="rep-kind" value="gazette"> Official Gazette</label>
-    </fieldset>
-    <p class="muted" id="rep-gazette-note" hidden>The city's weekly Gazette lists every council action. The site reads its
-      MFTE (tax exemption) contracts: the address and exact number of homes, often before plan review.</p>
-    <label class="admin__field" id="rep-date-wrap"><span id="rep-date-label">Date in the file's name</span>
-      <input type="date" id="rep-date"></label>
-    <label class="admin__field" id="rep-month-wrap" hidden>Month the report covers
-      <select id="rep-month"></select></label>
-    <p><button type="submit" class="btn btn--ink" id="rep-send" disabled>Upload</button></p>
-    <p class="muted" id="rep-msg" role="status"></p>
-  </form>
-  <details class="admin__missing" id="rep-weeks" hidden><summary></summary>
-    <p class="muted">The city dates each file the Sunday or the Monday after the week ends, so one of the two links works.
-      Save the PDF, then upload it above.</p><ul></ul></details>
-  <details class="admin__missing" id="rep-months" hidden><summary></summary>
-    <p class="muted">The city skips some months, so a link may not work.</p><ul></ul></details>
-  <details class="admin__missing" id="rep-gazettes" hidden><summary></summary>
-    <p class="muted">The Gazette comes out on Wednesdays. If a link doesn't work, find that week on the
-      <a href="https://my.spokanecity.org/gazettes/" target="_blank" rel="noopener">city's Gazette page</a>.
-      Save the PDF, then upload it above as the Official Gazette.</p><ul></ul></details>
+  <section aria-labelledby="units-h" id="units" hidden>
+    <h2 id="units-h">Unit updates</h2>
+    <p class="admin__lede">Projects where you set the number of homes and the city has since reported a number it
+      hadn't before, so the site now shows the city's. Press <b>Keep</b> to go back to yours. It holds until the city
+      reports yet another number.</p>
+    <table class="admin__table admin__table--units">
+      <thead><tr><th scope="col">Project</th><th scope="col" class="num">Yours</th><th scope="col" class="num">City now</th>
+        <th scope="col">Since</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+      <tbody id="unit-rows"></tbody>
+    </table>
+  </section>
 
-  <h2>How editing works</h2>
-  <p>Open any project on the map and press the pencil in its top bar. Change what you like and press Save. The site
-    updates in a few minutes; until then the pencil shows a blue dot.</p>
-  <p>Your edits are permanent: the daily rebuild never overwrites them. The one exception is the stage, which the
-    city's permit records can still move forward (never back, and never off Stalled). Each edit is saved as its own
-    file in <code>data/edits/</code> on GitHub, so there's a full history.</p>
+  <section aria-labelledby="reports-h">
+    <h2 id="reports-h">Permit reports</h2>
+    <p class="admin__repstatus" id="rep-status">Loading…</p>
+    <form class="admin__rep" id="rep-form" novalidate>
+      <label class="admin__field">The city's PDF <input type="file" id="rep-file" accept="application/pdf,.pdf"></label>
+      <fieldset class="admin__kind">
+        <legend>Which report</legend>
+        <label><input type="radio" name="rep-kind" value="weekly" checked> Weekly</label>
+        <label><input type="radio" name="rep-kind" value="monthly"> Monthly</label>
+        <label><input type="radio" name="rep-kind" value="gazette"> Official Gazette</label>
+      </fieldset>
+      <label class="admin__field" id="rep-date-wrap"><span id="rep-date-label">Date in the file's name</span>
+        <input type="date" id="rep-date"></label>
+      <label class="admin__field" id="rep-month-wrap" hidden>Month it covers <select id="rep-month"></select></label>
+      <button type="submit" class="btn btn--ink" id="rep-send" disabled>Upload</button>
+    </form>
+    <p class="admin__note" id="rep-gazette-note" hidden>The Gazette lists every council action. The site reads its
+      incentive contracts (MFTE, Parking 2 People, Commercial Conversion): the address and exact number of homes.</p>
+    <p class="admin__note" id="rep-msg" role="status"></p>
+    <div id="rep-missing" hidden>
+      <h3 class="label admin__sub" id="rep-missing-h"></h3>
+      <p class="admin__lede">The city dates a weekly file the Sunday or the Monday after the week ends, so one of the
+        two links works. If neither does and the city's <a href="https://my.spokanecity.org/business/resources/"
+        target="_blank" rel="noopener">reports page</a> doesn't have it, press <b>Checked, not out</b> to clear it.</p>
+      <table class="admin__table admin__table--reports">
+        <thead><tr><th scope="col">Report</th><th scope="col">The city's PDF</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+        <tbody id="rep-rows"></tbody>
+      </table>
+    </div>
+  </section>
 
-  <h2>Housing permits not on the map</h2>
-  <p class="muted">From the city's weekly and monthly permit reports: projects with two or more homes, and houses with
-    an ADU, that aren't part of any project on the map. Permits that belong together (a row of townhouses, a house and
-    its ADU) are grouped into one project. Also here: housing the build couldn't place on the map (add it and drop the
-    pin), and new buildings or pre-development meetings whose names don't say if they're housing (the city's page says).
-    <strong>Add to the map</strong> opens the Add form filled in from the permits. <strong>Skip</strong> keeps one off
-    this list for good (for example, when the build already counts it as part of another project).</p>
-  <p class="muted" id="cands-left"></p>
-  <div id="cands"><p class="muted">Loading…</p></div>
-
-  <h2>Notes from the last build</h2>
-  <p class="muted" id="notes-intro">Things the daily build thought worth a look. A project's own notes also show at the top of its edit panel.</p>
-  <ul class="admin__notes" id="notes"><li>Loading…</li></ul>
-
-  <h2>Errors readers hit</h2>
-  <p class="muted">Script errors from readers' browsers in the last 7 days, sent by the site itself (no personal details). Usually empty. If one keeps coming back, ask Claude to look.</p>
-  <ul class="admin__notes" id="oops"><li>Loading…</li></ul>
-
-  <h2>Hidden from the map</h2>
-  <p class="muted">Projects you hid with "Hide from map". Putting one back takes a few minutes, like any edit.</p>
-  <ul class="admin__hidden" id="hidden"><li>Loading…</li></ul>
+  <details class="admin__house" id="house">
+    <summary><h2>Housekeeping</h2></summary>
+    <h3 class="label admin__sub">How editing works</h3>
+    <p class="admin__lede">Open a project on the map and press the pencil. Your edits are permanent: the daily rebuild
+      never overwrites them, except that the city's records can move a stage forward (never back, never off Stalled).
+      One exception for homes: if the city reports a number it hadn't before your edit, the city's is shown and listed
+      under Unit updates. Each edit is its own file in <code>data/edits/</code> on GitHub.</p>
+    <h3 class="label admin__sub" id="notes-h">Notes from the last build</h3>
+    <ul class="admin__list" id="notes"><li>Loading…</li></ul>
+    <h3 class="label admin__sub" id="oops-h">Errors readers hit, last 7 days</h3>
+    <ul class="admin__list" id="oops"><li>Loading…</li></ul>
+    <h3 class="label admin__sub">Hidden from the map</h3>
+    <ul class="admin__list admin__list--rows" id="hidden"><li>Loading…</li></ul>
+  </details>
 </main>
 
 <script src="/theme.js"></script>
 <script src="/share.js"></script>
 <script>
 (async function () {
-  const status = document.getElementById("status");
+  const $ = (id) => document.getElementById(id);
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  const setFlag = (on) => { try { on ? localStorage.setItem("sip-editor", "1") : localStorage.removeItem("sip-editor"); } catch {} };
-
-  let email = "";
-  try {
-    const res = await fetch("/api/me", { credentials: "same-origin", cache: "no-store" });
-    const body = await res.json().catch(() => ({}));
-    if (res.ok && body.email) email = body.email;
-    else status.textContent = body.error || `The sign-in check failed (HTTP ${res.status}).`;
-  } catch (e) {
-    status.textContent = "Couldn't reach the sign-in check. Reload this page to sign in again.";
-  }
-  if (email) {
-    setFlag(true);
-    status.innerHTML = `Signed in as <strong>${esc(email)}</strong>. The pencil now shows on every project in this browser.`;
-    document.getElementById("actions").hidden = false;
-  }
-  document.getElementById("signout").addEventListener("click", () => {
-    setFlag(false);
-    location.href = "/cdn-cgi/access/logout";
-  });
-
-  // Permit reports (report_status.py writes data/report-status.json; /api/report saves the PDF).
+  const get = async (url, opts) => { const r = await fetch(url, { cache: "no-store", ...opts }); if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); };
+  const link = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${text}</a>`;
   const AP = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
   const day = (iso) => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d || 1); };
   const nice = (iso) => { const d = day(iso); return `${AP[d.getMonth()]} ${d.getDate()}`; };
   const monthName = (ym) => day(ym).toLocaleDateString("en-US", { month: "long", year: "numeric" });
   const ago = (iso) => { const t = new Date(); const n = Math.round((new Date(t.getFullYear(), t.getMonth(), t.getDate()) - day(iso)) / 864e5); return n <= 0 ? "today" : n === 1 ? "1 day ago" : `${n} days ago`; };
-  const form = document.getElementById("rep-form");
-  const fileIn = document.getElementById("rep-file"), dateIn = document.getElementById("rep-date");
-  const monthIn = document.getElementById("rep-month"), send = document.getElementById("rep-send");
-  const msg = document.getElementById("rep-msg");
+  const isDate = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d || "");
+
+  // ---- Sign-in -----------------------------------------------------------------
+  let email = "";
+  const status = $("status");
+  try {
+    const res = await fetch("/api/me", { credentials: "same-origin", cache: "no-store" });
+    const body = await res.json().catch(() => ({}));
+    if (res.ok && body.email) email = body.email;
+    else status.textContent = body.error || `The sign-in check failed (HTTP ${res.status}).`;
+  } catch { status.textContent = "Couldn't reach the sign-in check. Reload this page to sign in again."; }
+  const setFlag = (on) => { try { on ? localStorage.setItem("sip-editor", "1") : localStorage.removeItem("sip-editor"); } catch {} };
+  if (email) {
+    setFlag(true);
+    status.innerHTML = `Signed in as <b>${esc(email)}</b>`;
+    $("actions").hidden = false;
+  }
+  $("signout").addEventListener("click", () => { setFlag(false); location.href = "/cdn-cgi/access/logout"; });
+
+  // ---- Saving, with Undo ------------------------------------------------------------
+  // Actions wait UNDO_MS before saving, so a slip can be undone. Saved ones are
+  // remembered here until the build's lists no longer have them ("pending").
+  const UNDO_MS = window.SIP_UNDO_MS ?? 6000;
+  const DONE = "sip-admin-done";
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem(DONE) || "{}") || {}; } catch {}
+  const remember = (id, text) => { done[id] = text; try { localStorage.setItem(DONE, JSON.stringify(done)); } catch {} };
+  // Drops what the build has dealt with, for each list that loaded (prefix "c:" or "r:").
+  const forget = (prefix, live) => { for (const id of Object.keys(done)) if (id.startsWith(prefix) && !live.has(id)) delete done[id]; try { localStorage.setItem(DONE, JSON.stringify(done)); } catch {} };
+  const post = async (url, body, keepalive = false) => {
+    const res = await fetch(url, { method: "POST", credentials: "same-origin", keepalive,
+      headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    const got = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(got.error || `HTTP ${res.status}`);
+    return got;
+  };
+  const waiting = new Set();
+  addEventListener("pagehide", () => waiting.forEach((job) => job.now()));   // leaving early still saves
+  // row: the <tr> whose last cell holds the buttons. what: "Approving", etc.
+  function later(row, id, what, doneText, save) {
+    const cell = row.querySelector(".admin__act"), keep = cell.innerHTML;
+    row.classList.add("is-waiting");
+    cell.innerHTML = `<span class="admin__state">${esc(what)}… <button type="button" class="linkbtn" data-undo>Undo</button></span>`;
+    cell.querySelector("[data-undo]").focus();
+    const job = {
+      timer: setTimeout(() => run(false), UNDO_MS),
+      now: () => { clearTimeout(job.timer); waiting.delete(job); save(true).then(() => remember(id, doneText)).catch(() => {}); },
+    };
+    waiting.add(job);
+    cell.querySelector("[data-undo]").addEventListener("click", () => {
+      clearTimeout(job.timer); waiting.delete(job);
+      row.classList.remove("is-waiting"); cell.innerHTML = keep;
+    });
+    async function run() {
+      waiting.delete(job);
+      cell.innerHTML = `<span class="admin__state">Saving…</span>`;
+      try {
+        await save(false);
+        remember(id, doneText);
+        row.classList.remove("is-waiting"); row.classList.add("is-done");
+        cell.innerHTML = `<span class="admin__state">${esc(doneText)}</span>`;
+        tally();
+      } catch (e) {
+        row.classList.remove("is-waiting"); cell.innerHTML = keep;
+        Share.toast(`Couldn't save: ${e.message}`, 8000);
+      }
+    }
+  }
+
+  // ---- The tally -----------------------------------------------------------------------
+  const counts = { due: null, review: null, units: null, errors: null };
+  function tally() {
+    const open = (sel) => [...document.querySelectorAll(sel)].filter((r) => !r.classList.contains("is-done")).length;
+    counts.review = document.querySelector("#cands .admin__row") ? open("#cands .admin__row") : counts.review;
+    if (counts.units !== null) counts.units = open("#unit-rows .admin__row");
+    const parts = [
+      ["review", "#review-h", counts.review, "to review"],
+      ["units", "#units-h", counts.units, counts.units === 1 ? "unit update" : "unit updates"],
+      ["due", "#reports-h", counts.due, counts.due === 1 ? "report due" : "reports due"],
+      ["errors", "#oops-h", counts.errors, counts.errors === 1 ? "reader error" : "reader errors"],
+    ].filter((p) => p[2] !== null);
+    $("tally").innerHTML = parts.map(([k, href, n, text]) =>
+      `<a href="${href}" data-k="${k}"${n ? ' class="is-on"' : ""}><b>${n}</b> ${text}</a>`).join("");
+  }
+  $("tally").addEventListener("click", (e) => { if (e.target.closest('[data-k="errors"]')) $("house").open = true; });
+
+  // ---- To review -------------------------------------------------------------------------
+  const table = $("cands"), off = email ? "" : " disabled";
+  let cands = [], rep = {}, byId = {};
+  let candsOk = false;
+  try { cands = await get("/data/candidates.json"); candsOk = true; } catch {}
+  try { rep = await get("/data/candidate-report.json"); } catch {}
+  try { (await get("/projects.json")).projects.forEach((p) => { byId[p.id] = p; }); } catch {}
+  const left = Object.entries(rep.dropped || {}).map(([why, n]) => `${n} ${why}`);
+  if (left.length) $("cands-left").textContent = `Left out on purpose: ${left.join("; ")}.`;
+
+  const onMap = (c) => !c.kind && c.partOf && c.partOf.file === undefined;
+  const level = (c) => c.confidence || "hand";
+  const auto = rep.autoPublish || {};
+  const reviewBy = auto.reviewBy ? nice(auto.reviewBy) : "";
+  // Each permit lands in one group; a group says what to decide.
+  const GROUPS = [
+    { id: "part", title: "Part of a project on the map?", tag: (c) => `Part of ${c.partOf.name}?`, test: onMap },
+    { id: "file", title: "Part of a file not on the map yet?", tag: () => "Part of your file?", test: (c) => !c.kind && c.partOf && c.partOf.file !== undefined },
+    { id: "sure", title: auto.on ? "Published on their own" : "Would publish on their own",
+      note: auto.on ? "Skip one to take it off the map." : `Dry run until the review on issue 124${reviewBy ? ` (around ${reviewBy})` : ""}.`,
+      tag: () => (auto.on ? "Published" : "Would publish"), test: (c) => !c.kind && level(c) === "sure" },
+    { id: "likely", title: "Ready to approve", tag: () => "Ready", test: (c) => !c.kind && level(c) === "likely" },
+    { id: "pin", title: "No pin yet", tag: () => "No pin", closed: true,
+      test: (c) => c.kind === "place" || (!c.kind && (c.unsure || []).includes("no pin")) },
+    { id: "count", title: "No home count yet", tag: () => "No home count", closed: true, test: (c) => !c.kind && !c.units },
+    { id: "check", title: "Is it housing?", note: "The name doesn't say. The city's page does.", tag: () => "Is it housing?", closed: true, test: (c) => c.kind === "check" },
+    { id: "fix", title: "Fix a file", note: "A project file the build couldn't read.", tag: () => "Fix the file", closed: true, test: (c) => c.kind === "fix" },
+    { id: "hand", title: "Needs a hand", tag: () => "Needs a hand", closed: true, test: () => true },
+  ];
+  const groupOf = (c) => GROUPS.find((g) => g.test(c));
+
+  const feet = (a, b) => {
+    const R = 20902231, r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r;
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) ** 2;
+    const ft = 2 * R * Math.asin(Math.sqrt(h));
+    return ft < 2640 ? `${Math.round(ft / 50) * 50 || 50} ft` : `${(ft / 5280).toFixed(1)} mi`;
+  };
+  const homes = (n) => (n ? `${n.toLocaleString()} ${n === 1 ? "home" : "homes"}` : "");
+  const facts = (rows) => `<dl class="specs">${rows.filter((r) => r[1]).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`;
+  function detail(c) {
+    const mine = facts([
+      ["Address", esc(c.address)],
+      ["Homes", esc(homes(c.units))],
+      ["Type", esc([c.projectType, c.stories ? `${c.stories} stories` : ""].filter(Boolean).join(" · "))],
+      ["Stage", esc(c.status)],
+      ["Permits", esc((c.permits || []).join(", ")) + (c.members ? ` <span class="admin__dim">(${c.members.length} grouped${c.plat ? `, ${esc(c.plat)}` : ""})</span>` : "")],
+      ["What it is", esc(c.description)],
+      ["From", esc(c.source) + (c.date ? `, ${esc(nice(c.date))}` : "")],
+      ["Links", [c.url && c.kind !== "fix" ? link(c.url, "The city's permit page") : "", c.reportUrl ? link(c.reportUrl, "The report") : "",
+        c.kind === "fix" && c.url ? link(c.url, "The file") : ""].filter(Boolean).join(" · ")],
+      ["Found", (c.found || []).map((f) => (f.url ? link(f.url, esc(f.label)) : esc(f.label))).join(" · ")],
+      ["Not automatic", esc((c.unsure || []).filter((u) => !/^may be part of/.test(u)).join("; "))],
+    ]);
+    if (!c.partOf) return `<div class="admin__detail">${mine}</div>`;
+    const p = byId[c.partOf.id];
+    const theirs = p ? facts([
+      ["Address", esc(p.address)],
+      ["Homes", esc(homes(p.units))],
+      ["Stage", esc(p.status)],
+      ["Apart", c.lat && p.lat ? esc(feet(c, p)) : ""],
+      ["Permits", esc((p.permitNumbers || []).slice(0, 6).join(", ") + ((p.permitNumbers || []).length > 6 ? "…" : ""))],
+    ]) : `<p class="admin__lede">${c.partOf.file ? link(c.partOf.file, "Edit the file") : "Not on the map yet."}</p>`;
+    const name = c.partOf.file === undefined ? `<a href="/p/${encodeURIComponent(c.partOf.id)}/">${esc(c.partOf.name)}</a>` : esc(c.partOf.name);
+    return `<div class="admin__detail admin__detail--two"><div><h4 class="label">This permit</h4>${mine}</div>
+      <div><h4 class="label">${name}</h4>${theirs}</div></div>`;
+  }
+
+  // The one main button, then the rest in a "More" menu.
+  function actions(c, g) {
+    const k = esc(c.key);
+    const btn = (act, label, ink) => `<button type="button" class="btn${ink ? " btn--ink" : ""}" data-act="${act}" data-key="${k}"${off}>${label}</button>`;
+    const item = (act, label) => `<button type="button" data-act="${act}" data-key="${k}"${off}>${label}</button>`;
+    const fileLink = (url) => `<a class="btn btn--ink" href="${esc(url)}" target="_blank" rel="noopener">Edit the file</a>`;
+    let main = "", more = [];
+    if (g.id === "fix") main = fileLink(c.url);
+    else if (g.id === "part") { main = btn("merge", `Add to ${esc(c.partOf.name)}`, true); more = [item("add", "Add as new")]; }
+    else if (g.id === "file") { main = c.partOf.file ? fileLink(c.partOf.file) : btn("add", "Add to the map", true); more = [item("add", "Add as new")]; }
+    else if (g.id === "sure" || g.id === "likely") { main = btn("approve", "Approve", true); more = [item("add", "Edit first")]; }
+    else main = btn("add", "Add to the map", true);
+    more.push(item("skip", "Skip for good"));
+    return `${main}<details class="admin__menu"><summary aria-label="More for ${esc(c.name || c.address || c.key)}">More</summary><div>${more.join("")}</div></details>`;
+  }
+
+  function row(c, g) {
+    const id = `c:${c.key}`, was = done[id];
+    const name = c.name || c.address || c.key;
+    const sub = c.name && c.address && c.name !== c.address ? c.address : "";
+    return `<tr class="admin__row${was ? " is-done" : ""}" data-key="${esc(c.key)}">
+      <td><button type="button" class="admin__open" aria-expanded="false" aria-controls="d-${esc(c.key)}">${esc(name)}</button>${sub ? `<small>${esc(sub)}</small>` : ""}</td>
+      <td class="num">${c.units ? `<b>${c.units.toLocaleString()}</b>` : "<span class=\"admin__dim\">–</span>"}</td>
+      <td>${isDate(c.date) ? esc(nice(c.date)) : ""}</td>
+      <td><span class="tag">${esc(g.tag(c))}</span></td>
+      <td class="admin__act">${was ? `<span class="admin__state">${esc(was)}</span>` : actions(c, g)}</td></tr>
+    <tr class="admin__more" id="d-${esc(c.key)}" hidden><td colspan="5">${detail(c)}</td></tr>`;
+  }
+
+  const byKey = {};
+  cands.forEach((c) => { byKey[c.key] = c; });
+  const tbody = table.querySelector("tbody");
+  if (!candsOk) tbody.innerHTML = `<tr><td colspan="5" class="admin__empty">The list appears after the next build.</td></tr>`;
+  else if (!cands.length) tbody.innerHTML = `<tr><td colspan="5" class="admin__empty">None. Every housing permit in the reports is on the map.</td></tr>`;
+  else {
+    const grouped = GROUPS.map((g) => ({ g, list: [] }));
+    cands.forEach((c) => grouped.find((x) => x.g === groupOf(c)).list.push(c));
+    tbody.remove();
+    table.insertAdjacentHTML("beforeend", grouped.filter((x) => x.list.length).map(({ g, list }) => {
+      const open = !g.closed;
+      return `<tbody class="admin__group${open ? "" : " is-closed"}" data-group="${g.id}">
+        <tr class="admin__grouphead"><th colspan="5" scope="rowgroup"><button type="button" aria-expanded="${open}">${esc(g.title)} <span class="admin__n">${list.length}</span></button>${g.note ? ` <span class="admin__gnote">${esc(g.note)}</span>` : ""}</th></tr>
+        ${list.map((c) => row(c, g)).join("")}</tbody>`;
+    }).join(""));
+  }
+
+  table.addEventListener("click", (e) => {
+    const head = e.target.closest(".admin__grouphead button");
+    if (head) {
+      const open = head.getAttribute("aria-expanded") !== "true";
+      head.setAttribute("aria-expanded", open);
+      head.closest("tbody").classList.toggle("is-closed", !open);
+      return;
+    }
+    const opener = e.target.closest(".admin__open");
+    if (opener) {
+      const more = $(opener.getAttribute("aria-controls")), open = more.hidden;
+      more.hidden = !open; opener.setAttribute("aria-expanded", open);
+      opener.closest("tr").classList.toggle("is-open", open);
+      return;
+    }
+    const b = e.target.closest("[data-act]");
+    if (!b || b.disabled) return;
+    const c = byKey[b.dataset.key], tr = b.closest("tr");
+    b.closest("details")?.removeAttribute("open");
+    if (b.dataset.act === "add") {
+      try { sessionStorage.setItem("sip-add", c.key); } catch {}
+      location.href = "/";
+    } else if (b.dataset.act === "skip") {
+      later(tr, `c:${c.key}`, "Skipping", "Skipped", (k) => post("/api/edit", {
+        project: `candidate-${c.key}`, name: `Skip ${c.name || c.key}`, set: { hidden: true }, note: "Skipped from the permit list" }, k));
+    } else if (b.dataset.act === "approve") {
+      later(tr, `c:${c.key}`, "Approving", "Approved. On the map after the next build", (k) => post("/api/project", {
+        name: c.name || c.address, address: c.address, description: c.description, parcelId: c.parcelId,
+        permits: (c.permits || []).join("; "), status: c.status || "Applied", statusUpdated: isDate(c.date) ? c.date : "",
+        units: c.units ?? "", stories: c.stories ?? "", estCost: c.estCost ?? "", projectType: c.projectType || "",
+        permitUrl: c.url || "", lat: c.lat ?? "", lng: c.lng ?? "", sourceUrls: c.reportUrl ? [c.reportUrl] : [],
+      }, k));
+    } else if (b.dataset.act === "merge") {
+      later(tr, `c:${c.key}`, `Adding to ${c.partOf.name}`, `Added to ${c.partOf.name} after the next build`, (k) => post("/api/edit", {
+        project: c.partOf.id, name: c.partOf.name, set: { addPermits: c.permits }, note: `Added from the permit list (${c.source})` }, k));
+    }
+  });
+  document.addEventListener("click", (e) => {   // one "More" menu open at a time
+    document.querySelectorAll(".admin__menu[open]").forEach((m) => { if (!m.contains(e.target)) m.removeAttribute("open"); });
+  });
+  tally();
+
+  // ---- Unit updates (issue 145): the city's new count replaced yours ---------------------
+  const unitRows = $("unit-rows");
+  try {
+    const ups = await get("/data/unit-updates.json");
+    forget("u:", new Set(ups.map((u) => `u:${u.id}:${u.city}`)));
+    if (ups.length) {
+      $("units").hidden = false;
+      counts.units = 0;
+      unitRows.innerHTML = ups.map((u) => {
+        const was = done[`u:${u.id}:${u.city}`];
+        return `<tr class="admin__row${was ? " is-done" : ""}">
+          <td><a href="/p/${encodeURIComponent(u.id)}/">${esc(u.name)}</a><small>${esc(u.source)}</small></td>
+          <td class="num"><b>${Number(u.yours).toLocaleString()}</b></td><td class="num"><b>${Number(u.city).toLocaleString()}</b></td>
+          <td>${isDate(u.since) ? esc(nice(u.since)) : ""}</td>
+          <td class="admin__act">${was ? `<span class="admin__state">${esc(was)}</span>`
+            : `<button type="button" class="btn" data-keep="${esc(u.id)}"${off}>Keep ${Number(u.yours).toLocaleString()}</button>`}</td></tr>`;
+      }).join("");
+      unitRows.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-keep]");
+        if (!b || b.disabled) return;
+        const u = ups.find((x) => x.id === b.dataset.keep);
+        later(b.closest("tr"), `u:${u.id}:${u.city}`, "Keeping yours", `Kept ${u.yours.toLocaleString()} after the next build`,
+          (k) => post("/api/edit", { project: u.id, name: u.name, set: { units: u.yours }, was: { units: u.city },
+            note: `Kept my unit count over the city's ${u.city}` }, k));
+      });
+    }
+  } catch {}
+  tally();
+
+  // ---- Permit reports ----------------------------------------------------------------
+  const form = $("rep-form"), fileIn = $("rep-file"), dateIn = $("rep-date"), monthIn = $("rep-month");
+  const send = $("rep-send"), msg = $("rep-msg");
   const kind = () => form.querySelector("[name=rep-kind]:checked").value;
   for (let i = 1; i <= 13; i++) {
     const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - i);
@@ -131,10 +392,10 @@
   }
   const dated = () => kind() === "weekly" || kind() === "gazette";
   const showKind = () => {
-    document.getElementById("rep-date-wrap").hidden = !dated();
-    document.getElementById("rep-month-wrap").hidden = kind() !== "monthly";
-    document.getElementById("rep-gazette-note").hidden = kind() !== "gazette";
-    document.getElementById("rep-date-label").textContent = kind() === "gazette" ? "The Gazette's date" : "Date in the file's name";
+    $("rep-date-wrap").hidden = !dated();
+    $("rep-month-wrap").hidden = kind() !== "monthly";
+    $("rep-gazette-note").hidden = kind() !== "gazette";
+    $("rep-date-label").textContent = kind() === "gazette" ? "The Gazette's date" : "Date in the file's name";
   };
   const ready = () => { send.disabled = !email || !fileIn.files.length || (dated() && !dateIn.value); };
   form.addEventListener("change", (e) => {
@@ -157,215 +418,108 @@
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (send.disabled) return;
-    const file = fileIn.files[0];
-    const maxMb = kind() === "gazette" ? 25 : 10;
+    const file = fileIn.files[0], maxMb = kind() === "gazette" ? 25 : 10;
     if (file.size > maxMb * 1024 * 1024) { msg.textContent = `That PDF is over ${maxMb} MB.`; return; }
     const q = dated() ? `kind=${kind()}&date=${dateIn.value}` : `kind=monthly&month=${monthIn.value}`;
     send.disabled = true; send.textContent = "Uploading…"; msg.textContent = "";
     try {
-      const res = await fetch(`/api/report?${q}`, { method: "POST", credentials: "same-origin",
-        headers: { "content-type": "application/pdf" }, body: file });
+      const res = await fetch(`/api/report?${q}`, { method: "POST", credentials: "same-origin", headers: { "content-type": "application/pdf" }, body: file });
       const body = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(body.error || `HTTP ${res.status}`);
       msg.textContent = `Uploaded ${body.path.split("/").pop()}. The site reads it in a few minutes.`;
       form.reset(); showKind();
-    } catch (err) {
-      msg.textContent = `Couldn't upload: ${err.message}`;
-    }
+    } catch (err) { msg.textContent = `Couldn't upload: ${err.message}`; }
     send.textContent = "Upload"; ready();
   });
-  try {
-    const rs = await (await fetch("/data/report-status.json", { cache: "no-store" })).json();
-    const w = rs.weekly, mo = rs.monthly;
-    const lines = [
-      w.latest ? `<b>Weekly:</b> week ending ${esc(nice(w.latest.week))} · ${esc(ago(w.latest.to))}` : "<b>Weekly:</b> none yet",
-      mo.latest ? `<b>Monthly:</b> ${esc(monthName(mo.latest))}` : "<b>Monthly:</b> none yet",
-    ];
-    const gz = rs.gazette;
-    if (gz) lines.push(gz.latest ? `<b>Official Gazette:</b> ${esc(nice(gz.latest))} · ${esc(ago(gz.latest))}` : "<b>Official Gazette:</b> none yet");
-    if (w.overdue) lines.push(`<span class="admin__due">The week ending ${esc(nice(w.expected))} is due.</span>`);
-    if (mo.overdue) lines.push(`<span class="admin__due">${esc(monthName(mo.expected))} is due.</span>`);
-    if (gz && gz.overdue) lines.push(`<span class="admin__due">The ${esc(nice(gz.expected))} Gazette is out.</span>`);
-    document.getElementById("rep-status").innerHTML = lines.join("<br>");
-    const fill = (id, items, label, row) => {
-      const box = document.getElementById(id);
-      if (!items.length) return;
-      box.hidden = false;
-      box.querySelector("summary").textContent = `${label} (${items.length})`;
-      box.querySelector("ul").innerHTML = items.slice().reverse().map(row).join("");
-    };
-    fill("rep-weeks", w.missing, "Missing weeks since Jan. 2026", (m) => `<li><span>${esc(m.label)}</span>
-      <span>${m.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(" · ")}</span></li>`);
-    fill("rep-months", mo.missing, "Missing months since Jan. 2026", (m) => `<li><span>${esc(m.label)}</span>
-      <a href="${esc(m.url)}" target="_blank" rel="noopener">The city's PDF</a></li>`);
-    if (gz) fill("rep-gazettes", gz.missing, "Missing Gazettes since Oct. 2026", (m) => `<li><span>${esc(m.label)}</span>
-      <a href="${esc(m.url)}" target="_blank" rel="noopener">The city's PDF</a></li>`);
-  } catch { document.getElementById("rep-status").textContent = "The report list appears after the next build."; }
 
-  // Housing permits not on the map (data/candidates.json).
-  const candsEl = document.getElementById("cands");
+  const repRows = $("rep-rows");
+  if (candsOk) forget("c:", new Set(cands.map((c) => `c:${c.key}`)));
+  const liveIds = new Set();
   try {
-    const cands = await (await fetch("/data/candidates.json", { cache: "no-store" })).json();
-    const link = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${text}</a>`;
-    const partOf = (c) => !c.partOf ? "" : c.partOf.file !== undefined
-      ? `<small class="admin__hint">Looks like your file <b>${esc(c.partOf.name)}</b>, which isn't on the map yet. Add ${(c.permits || []).length > 1 ? "these permit numbers" : "this permit number"} to it${c.partOf.file ? ` (${link(c.partOf.file, "edit the file")})` : ""}, then skip this.</small>`
-      : `<small class="admin__hint">Looks like part of <a href="/p/${encodeURIComponent(c.partOf.id)}/">${esc(c.partOf.name)}</a>. If so, add ${(c.permits || []).length > 1 ? "these permit numbers" : "this permit number"} to it with the pencil, then skip this.</small>`;
-    let rep = {};
-    try { rep = await (await fetch("/data/candidate-report.json", { cache: "no-store" })).json(); } catch {}
-    const left = Object.entries(rep.dropped || {}).map(([why, n]) => `${n} ${why}`);
-    if (left.length) document.getElementById("cands-left").textContent = `Left out of the list on purpose: ${left.join("; ")}.`;
-    // Phase 4 (issue 124): Approve adds the project in one go; "Add to X" gives a
-    // project on the map these permits. "Edit first" is the Add form, filled in.
-    const off = email ? "" : " disabled";
-    const buttons = (c) => {
-      if (c.kind === "fix") return `<a class="btn btn--ink" href="${esc(c.url)}" target="_blank" rel="noopener">Edit the file</a>`;
-      const form = (label, ink) => `<button type="button" class="btn${ink ? " btn--ink" : ""}" data-add="${esc(c.key)}"${off}>${label}</button>`;
-      if (c.kind || (c.confidence || "hand") === "hand") return form("Add to the map", true);
-      if (c.partOf && c.partOf.file === undefined) {
-        return `<button type="button" class="btn btn--ink" data-merge="${esc(c.key)}"${off}>Add to ${esc(c.partOf.name)}</button>${form("Add as new", false)}`;
-      }
-      return `<button type="button" class="btn btn--ink" data-approve="${esc(c.key)}"${off}>Approve</button>${form("Edit first", false)}`;
-    };
-    const row = (c) => `<li><span><b>${esc(c.name || c.address || c.key)}</b>
-        <small>${esc([c.name && c.address && c.name !== c.address ? c.address : "", c.units ? `${c.units} ${c.units === 1 ? "new home" : "homes"}` : "", c.projectType, c.status].filter(Boolean).join(" · "))}</small>
-        <small>${esc((c.permits || []).join(", "))}${c.members ? ` (${c.members.length} permits grouped${c.plat ? `, ${esc(c.plat)}` : ""})` : ""}</small>
-        <small>${esc(c.source)}${c.date ? ` · ${esc(c.date)}` : ""}${c.url && c.kind !== "fix" ? ` · ${link(c.url, "The city's permit page")}` : ""}${c.reportUrl ? ` · ${link(c.reportUrl, "Report")}` : ""}</small>
-        ${(c.found || []).length ? `<small class="admin__found">Found: ${c.found.map((f) => f.url ? link(f.url, esc(f.label)) : esc(f.label)).join(" · ")}</small>` : ""}
-        ${(c.unsure || []).length ? `<small class="admin__why">Not automatic: ${esc(c.unsure.join("; "))}.</small>` : ""}
-        ${partOf(c)}</span>
-      <span class="admin__btns">${buttons(c)}
-        <button type="button" class="btn" data-skip="${esc(c.key)}" data-name="${esc(c.name || c.key)}"${email ? "" : " disabled"}>Skip</button></span></li>`;
-    // Sections by confidence (issue 124, phase 3). Older lists have no levels: all "Needs a hand".
-    const level = (c) => c.confidence || "hand";
-    const auto = rep.autoPublish || {};
-    const reviewBy = auto.reviewBy ? new Date(auto.reviewBy + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "";
-    const sections = [
-      ["sure", auto.on ? "Published on their own" : "Would publish on their own",
-       auto.on ? "Placed, counted and clearly housing, so the build put them on the map. Skip one to take it off."
-         : `Placed, counted and clearly housing. Dry run: nothing goes on the map by itself until the review on issue 124${reviewBy ? ` (around ${reviewBy})` : ""}. Add or skip them as usual meanwhile.`,
-       (c) => level(c) === "sure"],
-      ["part", "Part of a project on the map?", "These look like more permits for something already there.",
-       (c) => level(c) === "likely" && c.partOf],
-      ["likely", "Ready to approve", "Filled in, with one thing to check (it says what).", (c) => level(c) === "likely" && !c.partOf],
-      ["hand", "Needs a hand", "No pin or no home count yet, and the build's own to-dos.", (c) => level(c) === "hand"],
-    ];
-    candsEl.innerHTML = cands.length ? sections.map(([id, title, note, test]) => {
-      const list = cands.filter(test);
-      if (!list.length) return "";
-      const body = `<p class="muted">${esc(note)}</p><ul class="admin__cands" data-level="${id}">${list.map(row).join("")}</ul>`;
-      return id === "hand" ? `<details class="admin__sec"><summary><h3>${esc(title)} (${list.length})</h3></summary>${body}</details>`
-        : `<section class="admin__sec"><h3>${esc(title)} (${list.length})</h3>${body}</section>`;
-    }).join("") : "<p>None. Every housing permit in the reports is on the map.</p>";
-  } catch { candsEl.innerHTML = "<p>None yet. The list appears after the next build.</p>"; }
-  candsEl.querySelectorAll("[data-add]").forEach((b) => b.addEventListener("click", () => {
-    try { sessionStorage.setItem("sip-add", b.dataset.add); } catch {}
-    location.href = "/";
-  }));
-  candsEl.querySelectorAll("[data-skip]").forEach((b) => b.addEventListener("click", async () => {
-    if (!b.classList.contains("is-armed")) { b.classList.add("is-armed"); b.textContent = "Press again to skip"; return; }
-    b.disabled = true; b.textContent = "Saving…";
-    try {
-      const res = await fetch("/api/edit", {
-        method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ project: `candidate-${b.dataset.skip}`, name: `Skip ${b.dataset.name}`, set: { hidden: true }, note: "Skipped from the permit list" }),
-      });
-      const body = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(body.error || `HTTP ${res.status}`);
-      b.textContent = "Skipped";
-      b.closest("li").style.opacity = 0.5;
-    } catch (e) {
-      b.disabled = false; b.classList.remove("is-armed"); b.textContent = "Skip";
-      Share.toast(`Couldn't save: ${e.message}`, 8000);
+    const rs = await get("/data/report-status.json");
+    const w = rs.weekly, mo = rs.monthly, gz = rs.gazette;
+    const line = (label, text, due) => `<span><b>${label}</b> ${text}${due ? ` <span class="admin__due">${due}</span>` : ""}</span>`;
+    $("rep-status").innerHTML = [
+      line("Weekly", w.latest ? `week ending ${esc(nice(w.latest.week))}, ${esc(ago(w.latest.to))}` : "none yet",
+        w.overdue ? `The week ending ${esc(nice(w.expected))} is due.` : ""),
+      line("Monthly", mo.latest ? esc(monthName(mo.latest)) : "none yet", mo.overdue ? `${esc(monthName(mo.expected))} is due.` : ""),
+      gz ? line("Official Gazette", gz.latest ? `${esc(nice(gz.latest))}, ${esc(ago(gz.latest))}` : "none yet",
+        gz.overdue ? `The ${esc(nice(gz.expected))} Gazette is out.` : "") : "",
+    ].join("");
+    counts.due = [w.overdue, mo.overdue, gz && gz.overdue].filter(Boolean).length;
+    // Every missing report, newest first. "Checked, not out" clears one for good.
+    const items = [
+      ...w.missing.map((m) => ({ id: `report-weekly-${m.week}`, sort: m.week, label: m.label,
+        links: m.links.map((l) => link(l.url, esc(l.label))).join(" · ") })),
+      ...mo.missing.map((m) => ({ id: `report-monthly-${m.month}`, sort: `${m.month}-31`, label: `${m.label} (monthly)`, links: link(m.url, "The PDF") })),
+      ...(gz ? gz.missing : []).map((m) => ({ id: `report-gazette-${m.date}`, sort: m.date, label: `Gazette, ${m.label}`, links: link(m.url, "The PDF") })),
+    ].sort((a, b) => (a.sort < b.sort ? 1 : -1));
+    items.forEach((i) => liveIds.add(`r:${i.id}`));
+    forget("r:", liveIds);
+    if (items.length) {
+      $("rep-missing").hidden = false;
+      $("rep-missing-h").textContent = `Missing since Jan. 2026 (${items.length})`;
+      const SHOW = 6;
+      repRows.innerHTML = items.map((i, n) => {
+        const was = done[`r:${i.id}`];
+        return `<tr class="admin__row${was ? " is-done" : ""}"${n >= SHOW ? " data-extra hidden" : ""}><td>${esc(i.label)}</td><td>${i.links}</td>
+          <td class="admin__act">${was ? `<span class="admin__state">${esc(was)}</span>`
+            : `<button type="button" class="btn" data-check="${esc(i.id)}" data-label="${esc(i.label)}"${off}>Checked, not out</button>`}</td></tr>`;
+      }).join("") + (items.length > SHOW ? `<tr class="admin__morerow"><td colspan="3"><button type="button" class="linkbtn" data-all>Show ${items.length - SHOW} older</button></td></tr>` : "");
     }
-  }));
-
-  // Approve and Add to X (issue 124, phase 4): press once to arm, again to save.
-  const byKey = {};
-  try { (await (await fetch("/data/candidates.json", { cache: "no-store" })).json()).forEach((c) => { byKey[c.key] = c; }); } catch {}
-  const post = async (url, body) => {
-    const res = await fetch(url, { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-    const got = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(got.error || `HTTP ${res.status}`);
-    return got;
-  };
-  const twoStep = (attr, label, save) => candsEl.querySelectorAll(`[${attr}]`).forEach((b) => b.addEventListener("click", async () => {
-    if (!b.classList.contains("is-armed")) { b.classList.add("is-armed"); b.textContent = "Press again to save"; return; }
-    const c = byKey[b.getAttribute(attr)];
-    if (!c) return;
-    b.disabled = true; b.textContent = "Saving…";
-    try {
-      await save(c);
-      b.textContent = "Saved. On the map after the next build";
-      b.closest("li").style.opacity = 0.5;
-      b.closest("li").querySelectorAll("button").forEach((x) => { x.disabled = true; });
-    } catch (e) {
-      b.disabled = false; b.classList.remove("is-armed"); b.textContent = label(c);
-      Share.toast(`Couldn't save: ${e.message}`, 8000);
+  } catch { $("rep-status").textContent = "The report list appears after the next build."; }
+  repRows.addEventListener("click", (e) => {
+    if (e.target.closest("[data-all]")) {
+      repRows.querySelectorAll("[data-extra]").forEach((r) => { r.hidden = false; });
+      e.target.closest("tr").remove();
+      return;
     }
-  }));
-  const iso = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(d || "") ? d : "");
-  twoStep("data-approve", () => "Approve", (c) => post("/api/project", {
-    name: c.name || c.address, address: c.address, description: c.description, parcelId: c.parcelId,
-    permits: (c.permits || []).join("; "), status: c.status || "Applied", statusUpdated: iso(c.date),
-    units: c.units ?? "", stories: c.stories ?? "", estCost: c.estCost ?? "", projectType: c.projectType || "",
-    permitUrl: c.url || "", lat: c.lat ?? "", lng: c.lng ?? "", sourceUrls: c.reportUrl ? [c.reportUrl] : [],
-  }));
-  twoStep("data-merge", (c) => `Add to ${c.partOf.name}`, (c) => post("/api/edit", {
-    project: c.partOf.id, name: c.partOf.name, set: { addPermits: c.permits },
-    note: `Added from the permit list (${c.source})`,
-  }));
+    const b = e.target.closest("[data-check]");
+    if (!b || b.disabled) return;
+    later(b.closest("tr"), `r:${b.dataset.check}`, "Clearing", "Cleared", (k) => post("/api/edit", {
+      project: b.dataset.check, name: `Checked: ${b.dataset.label}`, set: { hidden: true }, note: "Checked: the city hasn't posted it" }, k));
+  });
+  tally();
 
-  // The build's notes: everything not tied to one project, then a count per project.
-  const notesEl = document.getElementById("notes");
+  // ---- Housekeeping --------------------------------------------------------------------
   try {
-    const notes = await (await fetch("/data/build-notes.json", { cache: "no-store" })).json();
+    const notes = await get("/data/build-notes.json");
     const per = Object.values(notes.projects || {}).reduce((n, l) => n + l.length, 0);
     const items = (notes.other || []).map((n) => `<li>${esc(n)}</li>`);
     if (per) items.push(`<li>${per} note(s) about ${Object.keys(notes.projects).length} project(s); open a project's edit panel to see its own.</li>`);
-    notesEl.innerHTML = items.join("") || "<li>None.</li>";
-    if (notes.builtAt) document.getElementById("notes-intro").insertAdjacentText("afterbegin",
-      `Built ${new Date(notes.builtAt).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}. `);
-  } catch { notesEl.innerHTML = "<li>None yet. They appear after the next build.</li>"; }
+    $("notes").innerHTML = items.join("") || "<li>None.</li>";
+    if (notes.builtAt) $("notes-h").textContent += `, ${new Date(notes.builtAt).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}`;
+  } catch { $("notes").innerHTML = "<li>None yet. They appear after the next build.</li>"; }
 
-  // Errors readers hit (functions/oops.js, /api/errors, #79).
-  const oopsEl = document.getElementById("oops");
   try {
-    const res = await fetch("/api/errors", { credentials: "same-origin", cache: "no-store" });
-    const got = await res.json();
-    if (!res.ok) throw new Error(got.error || `HTTP ${res.status}`);
-    const day = (iso) => new Date(iso).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
-    oopsEl.innerHTML = got.errors.length ? got.errors.map((e) => `<li><b>${e.count}×</b> ${esc(e.message)}
-        <small>${e.kind === "csp" ? "Security policy report" : "Script error"}${e.pages.length ? ` · ${esc(e.pages.join(", "))}` : ""} · last ${esc(day(e.last))}${e.example.source ? ` · ${esc(e.example.source)}:${e.example.line}` : ""}</small></li>`).join("")
-      + (got.capped ? "<li>… and more (only the latest 200 are read).</li>" : "") : "<li>None. Good.</li>";
-  } catch (e) { oopsEl.innerHTML = `<li>Couldn't read them: ${esc(e.message)}</li>`; }
+    const got = await get("/api/errors", { credentials: "same-origin" });
+    const when = (iso) => new Date(iso).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+    counts.errors = got.errors.length;
+    $("oops").innerHTML = got.errors.length ? got.errors.map((e) => `<li><b>${e.count}×</b> ${esc(e.message)}
+        <small>${e.kind === "csp" ? "Security policy report" : "Script error"}${e.pages.length ? ` · ${esc(e.pages.join(", "))}` : ""} · last ${esc(when(e.last))}${e.example.source ? ` · ${esc(e.example.source)}:${e.example.line}` : ""}</small></li>`).join("")
+      + (got.capped ? "<li>… and more (only the latest 200 are read).</li>" : "") : "<li>None.</li>";
+  } catch (e) { $("oops").innerHTML = `<li>Couldn't read them: ${esc(e.message)}</li>`; }
+  tally();
 
-  const list = document.getElementById("hidden");
+  const list = $("hidden");
   let hidden = [];
-  try { hidden = await (await fetch("/data/hidden.json", { cache: "no-store" })).json(); } catch {}
-  if (!Array.isArray(hidden) || !hidden.length) {
-    list.innerHTML = "<li>None.</li>";
-    return;
-  }
+  try { hidden = await get("/data/hidden.json"); } catch {}
+  if (!Array.isArray(hidden) || !hidden.length) { list.innerHTML = "<li>None.</li>"; return; }
   const when = (iso) => (iso ? new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "");
   list.innerHTML = hidden.map((h) => `<li><span>${esc(h.name)}<small>${esc(h.id)}${h.at ? ` · hidden ${esc(when(h.at))}` : ""}</small></span>
-    <button type="button" class="btn" data-unhide="${esc(h.id)}" data-name="${esc(h.name)}"${email ? "" : " disabled"}>Put back on the map</button></li>`).join("");
-  list.querySelectorAll("[data-unhide]").forEach((b) => b.addEventListener("click", async () => {
-    b.disabled = true;
-    b.textContent = "Saving…";
+    <button type="button" class="btn" data-unhide="${esc(h.id)}" data-name="${esc(h.name)}"${off}>Put back on the map</button></li>`).join("");
+  list.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-unhide]");
+    if (!b) return;
+    b.disabled = true; b.textContent = "Saving…";
     try {
-      const res = await fetch("/api/edit", {
-        method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ project: b.dataset.unhide, name: b.dataset.name, unset: ["hidden"], was: { hidden: true }, note: "Put back on the map" }),
-      });
-      const body = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(body.error || `HTTP ${res.status}`);
+      await post("/api/edit", { project: b.dataset.unhide, name: b.dataset.name, unset: ["hidden"], was: { hidden: true }, note: "Put back on the map" });
       b.textContent = "Back in a few minutes";
-    } catch (e) {
-      b.disabled = false;
-      b.textContent = "Put back on the map";
-      Share.toast(`Couldn't save: ${e.message}`, 8000);
+    } catch (err) {
+      b.disabled = false; b.textContent = "Put back on the map";
+      Share.toast(`Couldn't save: ${err.message}`, 8000);
     }
-  }));
+  });
 })();
 </script>
 </body>

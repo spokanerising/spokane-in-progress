@@ -307,7 +307,10 @@ def short_plat_homes(site, items, county_use):
     lots), less a house already on the land that stays; never fewer than the
     new homes permitted so far."""
     base = site["units"] or site["lots"] or 0
-    keeps_house = bool(county_use and re.search(r"single unit|two-to-four", county_use, re.I)) and not any(
+    # A plat for duplexes or townhomes (by the city's counts or its name)
+    # usually replaces the old house, so its homes are the city's count.
+    keeps_house = not plats.qualifies(site) and bool(
+        county_use and re.search(r"single unit|two-to-four", county_use, re.I)) and not any(
         i["parcel"] and i["parcel"] == site.get("parcel") for i in items)
     homes = max(base - (1 if keeps_house else 0), 1)
     permitted = sum(homes_of(i["kind"]) for i in items)
@@ -424,6 +427,21 @@ def layer_items(items, taken, previously_shown=()):
     return out
 
 
+def add_site_facts(items, zoning=None, transit=None):
+    """Zoning and the walk to frequent transit for each house and ADU, the
+    same lookups projects get (site_facts.py: one zoning query per new map
+    point, cached; transit from the saved stop list), so the Zoning and
+    Frequent transit filters can include them. Returns warnings."""
+    import site_facts
+    warnings = []
+    for step in (zoning or site_facts.fill_zoning, transit or site_facts.fill_transit):
+        try:
+            warnings.extend(step(items))
+        except Exception as error:   # a missing fact never sinks the build
+            warnings.append(f"Houses and ADUs: {error!r}")
+    return warnings
+
+
 def write_layer(items, areas, path=HOUSES_PATH):
     """houses.json: one row per home. No owner or builder names (the city's
     notes carry them, so the notes never leave the build)."""
@@ -436,6 +454,9 @@ def write_layer(items, areas, path=HOUSES_PATH):
             "address": nice_address(it["address"]), "url": it["url"], "filed": it["opened"],
             "hood": hood or "", "district": district,
         }
+        for key in ("zone", "zoneBase", "zoneGroup", "zoneName", "transitMiles"):
+            if it.get(key) not in (None, ""):
+                row[key] = it[key]
         if it["platKind"] == "long":
             row["subdivision"] = it["site"]["displayName"]
         if it["fire"]:

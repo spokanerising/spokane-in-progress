@@ -63,6 +63,9 @@ def gather():
             add(url, label)
         if isinstance(p.get("mfteContract"), dict) and p["mfteContract"].get("url"):
             add(p["mfteContract"]["url"], label)
+        for e in p.get("incentives") or []:
+            if isinstance(e, dict) and e.get("url"):
+                add(e["url"], label)
         for permit in p.get("permits") or []:
             if permit.get("url"):
                 add(permit["url"], label)

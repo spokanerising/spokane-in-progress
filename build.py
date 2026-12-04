@@ -37,6 +37,7 @@ import boundaries
 import designations
 import site_facts
 import parcel_facts
+import streetview
 import walk
 import names
 import pages
@@ -1546,9 +1547,24 @@ def main():
     # Your edits from the site (data/edits/), applied after everything above so
     # the daily rebuild can't undo them, and before the steps below so zoning,
     # housing type, density and the pipeline counts all use the edited values.
-    hidden, edit_history, skipped = [], {}, set()
+    hidden, edit_history, skipped, unit_updates = [], {}, set(), []
+    # Every unit count the city has reported, per project (issue 145): a new
+    # number since your edit wins; an old one doesn't.
+    units_path = os.path.join("data", "units-history.json")
+    try:
+        with open(units_path, encoding="utf-8") as handle:
+            units_history = json.load(handle)
+    except (OSError, ValueError):
+        units_history = {}
+    edits.record_units(projects, units_history, date.today().isoformat())
     projects, edit_warnings = edits.apply(projects, normalise_stage, stage_rank,
-                                          hidden_out=hidden, history_out=edit_history, skipped_out=skipped)
+                                          hidden_out=hidden, history_out=edit_history, skipped_out=skipped,
+                                          units_history=units_history, updates_out=unit_updates)
+    with open(units_path, "w", encoding="utf-8") as handle:
+        json.dump(units_history, handle, indent=0, sort_keys=True)
+    # /admin/'s "Unit updates": edited counts the city has since replaced.
+    with open(os.path.join("data", "unit-updates.json"), "w", encoding="utf-8") as handle:
+        json.dump(sorted(unit_updates, key=lambda u: u["since"], reverse=True), handle, indent=1, ensure_ascii=False)
     warnings.extend(edit_warnings)
     # The editor's History tab: every edit applied to each project.
     with open(os.path.join("data", "edit-history.json"), "w", encoding="utf-8") as handle:
@@ -1595,6 +1611,9 @@ def main():
     # Groceries, schools, parks and more within a 10-minute walk, from
     # OpenStreetMap, refreshed weekly (see walk.py).
     soft("10-minute walk", walk.assign, projects)
+    # The nearest Street View panorama and which way to face, from Google's
+    # free metadata service, rechecked monthly (see streetview.py).
+    soft("Street View", streetview.assign, projects)
     # Historic district, MFTE area, Opportunity Zone, QCT and Census tract,
     # from the monthly map layers in layers/ (see designations.py).
     soft("Designated areas", designations.assign, projects)
@@ -1637,8 +1656,9 @@ def main():
     # The Houses and ADUs layers (houses.json) and the totals every page reads
     # (issue 123). If sorting failed today, yesterday's houses.json stands.
     if houses_ok:
-        home_rows = houses.write_layer(houses.layer_items(house_items, house_taken, shown_homes),
-                                       houses.load_areas())
+        layer = houses.layer_items(house_items, house_taken, shown_homes)
+        warnings.extend(houses.add_site_facts(layer))
+        home_rows = houses.write_layer(layer, houses.load_areas())
         print(f"Wrote houses.json: {sum(h['kind'] == 'house' for h in home_rows)} houses, "
               f"{sum(h['kind'] == 'adu' for h in home_rows)} ADUs.")
     else:
@@ -1654,6 +1674,8 @@ def main():
                 "sourceDates": source_dates(),
                 "stages": STAGES,
                 "totals": totals,
+                # The page key for the Street View tab; absent, no tab.
+                **({"streetViewKey": streetview.embed_key()} if streetview.embed_key() else {}),
                 "projects": projects,
             },
             handle,

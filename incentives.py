@@ -1,28 +1,37 @@
 #!/usr/bin/env python3
 """
-MFTE contracts and affordable-housing awards (issue #72, phases 3 and 4).
+Housing incentives and affordable-housing awards (issues 72 and 139).
 
 Two hand-kept lists, plus whatever agendas.py reads from uploaded agenda PDFs:
 
-  data/mfte-contracts.csv      date, address, units, exemption, applicant,
-                               project, source_url
-  data/mfte-from-agendas.csv   the same columns, written by agendas.py
+  data/incentives.csv          date, program, term, status, address, units,
+                               affordable_units, applicant, project, source_url
+                               program: mfte (Multi-Family Tax Exemption, term
+                               8, 12 or 20 years), p2p (Parking 2 People) or
+                               conversion (Commercial Conversion); status:
+                               blank (council approved the conditional
+                               contract) or final (certificate issued on
+                               final_date; the project is built). record:
+                               the city's Accela record numbers, for reference
+  data/incentives-from-agendas.csv  the same columns, written by agendas.py
   data/affordable-awards.csv   date, funder, program, project, address,
                                total_units, affordable_units, ami, amount,
                                source_url
 
-The city approves a conditional MFTE contract before plan review, and each
-one states the address and the exact number of homes. Affordable-housing
+The City Council approves each conditional contract before plan review, and
+each one states the address and the exact number of homes. Affordable-housing
 awards name the project and its income-restricted homes, often a year before
 a permit. For each row this module:
 
   - finds the project it belongs to: same house number + street, or within
     75 m of where the city's address locator puts it, or (awards only) the
     same project name;
-  - adds a detail line ("MFTE contract", "Income-restricted homes",
-    "Funding"), the source link, and units when units are blank;
-  - otherwise, for an MFTE contract or an award with an address that's still
-    live and has no building permit nearby, publishes a Pre-Application
+  - adds the project's `incentives` list ({program, term, status, date,
+    units, affordable, url}), a detail line ("MFTE contract", "Parking 2
+    People contract", "Commercial Conversion contract", "Income-restricted
+    homes", "Funding"), the source link, and units when units are blank;
+  - otherwise, for a contract approved in the last two years (or an award
+    still live) with no building permit nearby, publishes a Pre-Application
     project placed by the locator.
 
 Standard library only. Locator answers are cached in the geocache, so each
@@ -37,14 +46,24 @@ from datetime import date, datetime
 
 import review_queue
 
-MFTE_PATHS = [os.path.join("data", "mfte-contracts.csv"), os.path.join("data", "mfte-from-agendas.csv")]
+PATHS = [os.path.join("data", "incentives.csv"), os.path.join("data", "incentives-from-agendas.csv")]
 AWARDS_PATH = os.path.join("data", "affordable-awards.csv")
-MFTE_COLUMNS = ["date", "address", "units", "exemption", "applicant", "project", "source_url"]
+COLUMNS = ["date", "program", "term", "status", "final_date", "address", "units", "affordable_units", "applicant", "project",
+           "source_url"]
+PROGRAMS = {  # program: (detail label, source line, what it is)
+    "mfte": ("MFTE contract", "City of Spokane MFTE contract (City Council)", "Multi-Family Tax Exemption"),
+    "p2p": ("Parking 2 People contract", "City of Spokane Parking 2 People contract (City Council)",
+            "Parking 2 People sales-tax deferral"),
+    "conversion": ("Commercial Conversion contract", "City of Spokane Commercial Conversion contract (City Council)",
+                   "Commercial Conversion sales-tax deferral"),
+}
 AWARD_COLUMNS = ["date", "funder", "program", "project", "address", "total_units", "affordable_units", "ami",
                  "amount", "source_url"]
 NEAR_M = 75            # a contract this close to a project (same side of the block) is that project
 BUILT_M = 30           # a building permit this close means the site already has its permit
 LIVE_YEARS = 5         # conditional contracts last 3 years, plus one 2-year extension
+PUBLISH_MONTHS = 24    # an unmatched contract older than this is built under another address, or dead
+COMPLETE_SINCE = "2026-01-01"   # as build.py: finished projects show from this date (issue 109)
 AP_MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."]
 
 
@@ -140,20 +159,29 @@ def county_address(address, get=None):
     return point[0], point[1], " ".join(((features[0].get("attributes") or {}).get("site_address") or "").split())
 
 
-def load_mfte(paths=MFTE_PATHS):
+def load_incentives(paths=PATHS):
+    """Every contract with an address, once: the same contract typed by hand
+    and read from an agenda counts once (the hand row wins, being first)."""
     rows, seen = [], set()
     for path in paths:
         for row in read_csv(path):
-            units = to_int(row.get("units"))
+            program = (row.get("program") or "mfte").strip().lower()
             keys = address_keys(row.get("address"))
-            if not keys or not units:
+            if program not in PROGRAMS or not keys:
                 continue
-            key = (min(keys), units)
+            key = (program, min(keys))
             if key in seen:
-                continue                 # the same contract typed by hand and read from an agenda
+                continue
             seen.add(key)
-            rows.append(dict(row, units=units, _keys=keys))
+            rows.append(dict(row, program=program, units=to_int(row.get("units")), term=to_int(row.get("term")),
+                             affordable_units=to_int(row.get("affordable_units")),
+                             status="final" if (row.get("status") or "").lower() == "final" else "approved",
+                             _keys=keys))
     return rows
+
+
+def load_mfte(paths=PATHS):
+    return [r for r in load_incentives(paths) if r["program"] == "mfte"]
 
 
 def load_awards(path=AWARDS_PATH):
@@ -239,14 +267,63 @@ def _fill_units(p, units, source):
     return True
 
 
-def mfte_line(row):
-    years = to_int(row.get("exemption"))
-    text = f"Conditional contract for {row['units']:,} homes"
-    if years:
+def incentive_line(row):
+    """'Conditional contract for 113 homes, 8-year exemption; approved Feb. 9, 2026'."""
+    years = to_int(row.get("term"))
+    if row.get("units"):
+        text = f"Conditional contract for {row['units']:,} homes"
+    else:
+        text = "Conditional contract"
+    if years and row.get("program", "mfte") == "mfte":
         text += f", {years}-year exemption"
     if row.get("date"):
         text += f"; approved {nice_date(row['date'])}"
+    if row.get("status") == "final":
+        text = ("Final certificate issued" if row.get("program", "mfte") == "mfte" else "Completed")
+        if years and row.get("program", "mfte") == "mfte":
+            text += f", {years}-year exemption"
+        if row.get("final_date"):
+            text += f"; {nice_date(row['final_date'])}"
     return text
+
+
+mfte_line = incentive_line
+
+
+def incentive_entry(row):
+    entry = {"program": row["program"], "term": to_int(row.get("term")), "status": row.get("status", "approved"),
+             "date": row.get("date", ""), "units": row.get("units"), "affordable": row.get("affordable_units"),
+             "url": row.get("source_url", "")}
+    if row.get("final_date"):
+        entry["finalDate"] = row["final_date"]
+    return entry
+
+
+def attach(p, row):
+    """Put one contract on a project: its incentives entry, detail line, source
+    link, and units when blank. Returns a warning, or ''."""
+    entry = incentive_entry(row)
+    have = p.setdefault("incentives", [])
+    same = next((e for e in have if e["program"] == entry["program"]), None)
+    newest = lambda e: (e.get("status") == "final", e.get("finalDate") or "", e.get("date") or "")
+    if same and newest(same) >= newest(entry):
+        return ""                        # one entry per program: a final certificate, else the newest contract
+    if same:
+        have.remove(same)
+    have.append(entry)
+    have.sort(key=lambda e: list(PROGRAMS).index(e["program"]))
+    label = PROGRAMS[row["program"]][0]
+    fields = p.setdefault("fields", [])
+    fields[:] = [f for f in fields if f.get("label") != label]
+    _insert(fields, {"label": label, "value": incentive_line(row), "kind": "text"})
+    if row["program"] == "mfte":
+        p["mfteContract"] = {"date": row.get("date", ""), "units": row.get("units"),
+                             "exemption": to_int(row.get("term")), "url": row.get("source_url", "")}
+    if row.get("source_url") and row["source_url"] not in p.setdefault("sourceUrls", []):
+        p["sourceUrls"].append(row["source_url"])
+    if row.get("units") and _fill_units(p, row["units"], "city " + label) and not p.get("autoAdded"):
+        return f"{p.get('name')}: housing units set to {row['units']:,} from its {label}."
+    return ""
 
 
 def award_lines(rows):
@@ -265,12 +342,15 @@ def award_lines(rows):
     return restricted_text, "; ".join(f for f in funding if f)
 
 
-def apply(projects, records, geocache, geocode, since_for, history, today=None, mfte_rows=None, award_rows=None):
+def apply(projects, records, geocache, geocode, since_for, history, today=None, mfte_rows=None, award_rows=None,
+          incentive_rows=None):
     """Attach contracts and awards to projects; return (new projects, warnings,
     geocache_changed)."""
     today = today or date.today()
     cutoff = date(today.year - LIVE_YEARS, today.month, min(today.day, 28)).isoformat()
-    mfte_rows = load_mfte() if mfte_rows is None else mfte_rows
+    publish_from = date(today.year - PUBLISH_MONTHS // 12, today.month, min(today.day, 28)).isoformat()
+    rows_in = incentive_rows if incentive_rows is not None else mfte_rows
+    rows_in = load_incentives() if rows_in is None else rows_in
     award_rows = load_awards() if award_rows is None else award_rows
     built = [((r["lat"], r["lng"]), address_keys(r.get("address"))) for r in records.values()
              if r.get("kind") == "building" and r.get("lat") and r.get("lng")]
@@ -289,44 +369,54 @@ def apply(projects, records, geocache, geocode, since_for, history, today=None, 
         changed = changed or new
         return found
 
-    # MFTE contracts
-    for row in sorted(mfte_rows, key=lambda r: r.get("date") or ""):
+    # Incentive contracts: MFTE, Parking 2 People, Commercial Conversion
+    for row in sorted(rows_in, key=lambda r: r.get("date") or "9999"):
+        row.setdefault("program", "mfte")
+        row.setdefault("status", "approved")
         place = None
         p = _find(row, everyone + out, None)
         if p is None:
             place = place_of(row)
             p = _find(row, everyone + out, place)
         if p is not None:
-            p["mfteContract"] = {"date": row.get("date", ""), "units": row["units"],
-                                 "exemption": to_int(row.get("exemption")), "url": row.get("source_url", "")}
-            _insert(p.setdefault("fields", []), {"label": "MFTE contract", "value": mfte_line(row), "kind": "text"})
-            if row.get("source_url") and row["source_url"] not in p.setdefault("sourceUrls", []):
-                p["sourceUrls"].append(row["source_url"])
-            if _fill_units(p, row["units"], "city MFTE contract") and not p.get("autoAdded"):
-                warnings.append(f"{p.get('name')}: housing units set to {row['units']:,} from its MFTE contract.")
+            if row.get("date") and row["date"] < cutoff and p.get("status") == "Pre-Application":
+                continue                 # lapsed: 5 years and still no permit
+            note = attach(p, row)
+            if note:
+                warnings.append(note)
             continue
-        if (row.get("date") or "") < cutoff:
+        label, source, _ = PROGRAMS[row["program"]]
+        units = row.get("units") or 0
+        final = row["status"] == "final"
+        if units < 2:
             continue
+        if final and (row.get("final_date") or "") < COMPLETE_SINCE:
+            continue                     # finished before the map's window
+        if not final and (row.get("date") or "") < publish_from:
+            continue                     # old or undated: built under another address, or not ours
         if place is None:
-            warnings.append(f"MFTE: couldn't place the contract for {row['units']} homes at {row['address']}. "
+            warnings.append(f"{label}: couldn't place the contract for {units} homes at {row['address']}. "
                             "It's in the admin page's list to place by hand.")
-            review_queue.add("mfte-" + slug(row["address"]), row.get("project") or f"{row['address']} Multifamily",
-                             kind="place", reason="city MFTE contract: couldn't find the address. Add it and drop the pin",
-                             address=row["address"], units=row["units"], status="Pre-Application",
+            review_queue.add(row["program"] + "-" + slug(row["address"]),
+                             row.get("project") or f"{row['address']} Multifamily", kind="place",
+                             reason=f"city {label}: couldn't find the address. Add it and drop the pin",
+                             address=row["address"], units=units, status="Pre-Application",
                              date=row.get("date", ""), url=row.get("source_url", ""))
             continue
-        if has_permit(row, place):
+        if not final and has_permit(row, place):
             continue                     # a building permit is there: the city records cover it, or it's built
         address = first_address(row["address"])
-        out.append(new_project(
-            "mfte-" + slug(address), row.get("project") or f"{address} Multifamily", address, place, row["units"],
-            "city MFTE contract", f"city MFTE contract approved {nice_date(row.get('date'))}; no building permit yet",
-            [{"label": "MFTE contract", "value": mfte_line(row), "kind": "text"},
-             {"label": "Source", "value": "City of Spokane MFTE contract (City Council)", "kind": "text"}],
-            row.get("source_url"), since_for, history, row.get("date", "")))
-        out[-1]["mfteContract"] = {"date": row.get("date", ""), "units": row["units"],
-                                   "exemption": to_int(row.get("exemption")), "url": row.get("source_url", "")}
-        warnings.append(f"MFTE: added {out[-1]['name']} ({row['units']} homes) from its contract. "
+        p = new_project(
+            row["program"] + "-" + slug(address), row.get("project") or f"{address} Multifamily", address, place,
+            units, "city " + label,
+            f"city {label}: final certificate {nice_date(row['final_date'])}" if final
+            else f"city {label} approved {nice_date(row.get('date'))}; no building permit yet",
+            [{"label": "Source", "value": source, "kind": "text"}],
+            row.get("source_url"), since_for, history, row["final_date"] if final else row.get("date", ""),
+            stage="Complete" if final else "Pre-Application")
+        attach(p, row)
+        out.append(p)
+        warnings.append(f"{label}: added {p['name']} ({units} homes) from its contract. "
                         "Hide it in the editor if it's already on the map under another address.")
 
     # Affordable-housing awards, grouped by the project they belong to
@@ -379,8 +469,7 @@ def apply(projects, records, geocache, geocode, since_for, history, today=None, 
 
 
 def new_project(pid, name, address, place, units, units_source, stage_source, extra_fields, url, since_for,
-                history, fallback):
-    stage = "Pre-Application"
+                history, fallback, stage="Pre-Application"):
     return {
         "id": pid, "name": name, "address": address, "neighborhood": "", "parcelId": "",
         "lat": place[0], "lng": place[1],

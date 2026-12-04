@@ -78,6 +78,14 @@ opened = [d for a, d in calls if d and "assignees" in d]
 check(opened[0]["assignees"] == ["spokanerising"] and opened[0]["labels"] == ["reminder"], "assigned to Anthony, labeled")
 rs.sync_issues(due, R, "spokanerising")
 check(len(issues) == 1, "not opened twice")
+# Cleared on /admin/ as checked and not out (issue 145): off the lists, not due.
+clr = rs.status(D(2026, 12, 1), weekly, ["monthly-permit-report-2026-10.pdf"], processed,
+                ["official-gazette-2026-11-18.pdf"], {"weekly-2026-11-29", "weekly-2026-11-15", "monthly-2026-03", "gazette-2026-11-25"})
+check(not clr["weekly"]["overdue"] and "2026-11-15" not in [x["week"] for x in clr["weekly"]["missing"]], "cleared weeks")
+check("2026-03" not in [x["month"] for x in clr["monthly"]["missing"]], "cleared month")
+check(not clr["gazette"]["overdue"] and "2026-11-25" not in [x["date"] for x in clr["gazette"]["missing"]], "cleared gazette")
+check(rs.reminders(clr) == {}, "no reminder for a cleared week")
+
 # A week later still nothing uploaded: the old issue closes, a new one opens.
 due2 = rs.reminders(rs.status(D(2026, 12, 8), weekly, ["monthly-permit-report-2026-10.pdf"], processed))
 rs.sync_issues(due2, R, "spokanerising")

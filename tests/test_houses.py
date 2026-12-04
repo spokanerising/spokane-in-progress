@@ -2,7 +2,7 @@
 short plats as projects, House + ADU pairs, the layer file, and one set of
 totals. Then the site: the headline, the stage key, the Stats headline and
 the neighborhood pages all show the same homes. No network."""
-import os, re, sys, tempfile
+import json, os, re, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, REPO); sys.path.insert(0, HERE)
@@ -94,6 +94,8 @@ check(names["Fresh"]["status"] == "Applied" and names["Fresh"]["units"] == 2 and
 covered, _, _ = houses.short_plat_projects([SHORT], items, [{"name": "Elm Duplexes", "lat": 47.6605, "lng": -117.3995}],
                                            since, {}, uses)
 check(covered == [], "a short plat a project already covers isn't added twice")
+dup = dict(SHORT, name="York Duplexes Short Plat", lots=2, units=2)
+check(houses.short_plat_homes(dup, [], "Single Unit")[0] == 2, "a duplex or townhome plat keeps the city's count")
 homes, _, est = houses.short_plat_homes(SHORT, [by["H1"]] * 3, "Single Unit")
 check(homes == 3 and not est, "never fewer than the homes permitted")
 
@@ -124,6 +126,17 @@ check(row["A5"]["kind"] == "adu" and row["H2"]["address"] == "123 W Main Ave", "
 text = open(tmp).read()
 check("Owner" not in text and "notes" not in text and "SFR" not in text, "no permit notes (owner and builder names) in the file")
 check(houses.load_layer(tmp) == rows, "reads back")
+def fake_zone(items):
+    for i in items: i.update(zone="R1", zoneBase="R1", zoneGroup="Residential")
+    return []
+def fake_transit(items):
+    for i in items: i["transitMiles"] = 0.3
+    return ["transit note"]
+check(houses.add_site_facts(layer, fake_zone, fake_transit) == ["transit note"], "zoning and transit looked up")
+rows = houses.write_layer(layer, areas, tmp)
+check(all(r["zoneBase"] == "R1" and r["transitMiles"] == 0.3 for r in rows), "and written to the layer file")
+check(houses.add_site_facts(layer, lambda i: 1 / 0, fake_transit)[0].startswith("Houses and ADUs: ZeroDivisionError"),
+      "a failed lookup is a warning, not a crash")
 fire = houses.collect({"F": rec("F", "OT-FIRE-26 New SFR")}, [])
 check(fire[0]["fire"], "fire rebuilds are flagged")
 
@@ -177,8 +190,164 @@ with sync_playwright() as pw:
     check(f"At least {fmt(pipe)} homes" in dek and f"{fmt(uc)} of them" in dek, f"Stats headline matches: {dek}")
     check(f"{singles[0]} houses and {singles[1]} ADUs" in dek and "projects of two or more homes" in dek,
           "Stats says the charts are about projects")
+    # ---- Phase 2: the Houses and ADUs layers -------------------------------
+    homes_fx = json.load(open(os.path.join(site_dir, "houses.json")))["homes"]
+    n_house = sum(h["kind"] == "house" for h in homes_fx); n_adu = len(homes_fx) - n_house
+    ready = "typeof map !== 'undefined' && map && map.loaded() && state.list && !document.getElementById('layers').hidden"
+    vis = "(id) => map.getLayer(id) ? map.getLayoutProperty(id, 'visibility') : 'missing'"
+    count = "(f) => map.getSource('lyr-' + f) ? map.getSource('lyr-' + f)._data.features.length : -1"
+    pg.goto(f"{SITE}/"); pg.wait_for_function(ready)
+    check(pg.evaluate("!homesFile && !state.homes"), "houses.json isn't fetched until a layer is on")
+    pg.locator("#layers > summary").click()
+    pg.wait_for_selector('#layers-panel input[data-line="houses"]')
+    first = pg.locator("#layers-panel details.layersect").first
+    check(first.get_attribute("data-sect") == "New homes", "New homes is the first section")
+    check(pg.locator('#layers-panel [data-layer-n="houses"]').inner_text() == str(n_house)
+          and pg.locator('#layers-panel [data-layer-n="adus"]').inner_text() == str(n_adu), "counts beside the boxes")
+    pg.locator('#layers-panel input[data-line="houses"]').check()
+    pg.wait_for_function(f"({vis})('lyr-houses-dot') === 'visible' && ({count})('houses') === {n_house}")
+    check("lines=houses" in pg.url, pg.url)
+    key = pg.locator("#mapkey").inner_text()
+    check("Single-family home, built one at a time" in key and "City of Spokane permit map" in key, f"key and credit: {key}")
+    pg.locator('#layers-panel input[data-line="adus"]').check()
+    pg.wait_for_function(f"({vis})('lyr-adus-dot') === 'visible' && ({count})('adus') === {n_adu}")
+    order = pg.evaluate("map.getStyle().layers.map((l) => l.id)")
+    check(order.index("lyr-houses-dot") < order.index("project-hit"), "dots sit behind the projects")
+    pg.keyboard.press("Escape")
+
+    # Filters: stage and place follow; project-only filters hide them.
+    applied = sum(h["kind"] == "house" and h["stage"] == "Applied" for h in homes_fx)
+    pg.goto(f"{SITE}/?stage=applied&lines=houses,adus"); pg.wait_for_function(ready)
+    applied_adu = sum(h["kind"] == "adu" and h["stage"] == "Applied" for h in homes_fx)
+    pg.wait_for_function(f"({count})('houses') === {applied} && ({count})('adus') === {applied_adu}")
+    hood = homes_fx[0]["hood"]; hslug = re.sub(r"[^a-z0-9]+", "-", hood.lower()).strip("-")
+    in_hood = sum(h["kind"] == "house" and h["hood"] == hood for h in homes_fx)
+    pg.goto(f"{SITE}/?hood={hslug}&lines=houses"); pg.wait_for_function(ready)
+    pg.wait_for_function(f"({count})('houses') === {in_hood}")
+    pg.goto(f"{SITE}/?type=apartments&lines=houses"); pg.wait_for_function(ready)
+    pg.wait_for_function(f"({count})('houses') === 0")
+    note = pg.locator("#mapkey").inner_text()
+    check("hidden by Building type" in note, f"the key names the filter that hid them: {note}")
+    pg.locator("#layers > summary").click(); pg.wait_for_selector("[data-homes-why]:not([hidden])")
+    why = pg.locator("[data-homes-why]").inner_text()
+    check("Hidden by Building type" in why and "Clear filters" in why, f"and so does the Layers panel: {why}")
+    pg.locator("[data-homes-clear]").click()
+    pg.wait_for_function(f"({count})('houses') === {n_house}")
+    check(pg.locator("[data-homes-why]").is_hidden(), "Clear filters there brings them back")
+    pg.keyboard.press("Escape")
+
+    # Zoning and Frequent transit filter the dots like projects (Dec. 2 fix).
+    rsf = sum(h["kind"] == "house" and h["zoneBase"] == "RSF" for h in homes_fx)
+    pg.goto(f"{SITE}/?zone=rsf&lines=houses"); pg.wait_for_function(ready)
+    pg.wait_for_function(f"({count})('houses') === {rsf}")
+    check("hidden by" not in pg.locator("#mapkey").inner_text(), "zoning doesn't hide them")
+    near = sum(h["kind"] == "house" and h["transitMiles"] <= 0.25 for h in homes_fx)
+    pg.goto(f"{SITE}/?transit=quarter&lines=houses"); pg.wait_for_function(ready)
+    pg.wait_for_function(f"({count})('houses') === {near}")
+    pg.goto(f"{SITE}/?type=apartments&size=100&lines=houses"); pg.wait_for_function(ready)
+    pg.wait_for_function(f"({count})('houses') === 0")
+    check("hidden by Building type and Project size" in pg.locator("#mapkey").inner_text(), "two filters named")
+    pg.goto(f"{SITE}/?stage=pre-application&lines=houses"); pg.wait_for_function(ready)
+    pg.wait_for_function(f"({count})('houses') === 0")
+    check("No single-family homes or ADUs match the stages, places, distance, zoning or transit picked." in pg.locator("#mapkey").inner_text(),
+          "and says when the stage or place filters leave none")
+
+    # Search never finds a house, and hides the dots while it's on.
+    pg.goto(f"{SITE}/?lines=houses"); pg.wait_for_function(ready)
+    pg.wait_for_function(f"({count})('houses') === {n_house}")
+    pg.locator("#search").fill(homes_fx[2]["address"])
+    pg.wait_for_timeout(400)
+    sugg = pg.evaluate("[...document.querySelectorAll('[role=option]')].map((o) => o.textContent.trim())")
+    check(not [o for o in sugg if homes_fx[2]["address"] in o and not o.startswith("Projects near")],
+          f"no house in the suggestions (only 'Projects near' the address): {sugg}")
+    pg.wait_for_function(f"({count})('houses') === 0")
+    pg.locator("#search").fill("")
+
+    # A click on a dot opens its card, with the permit link.
+    pg.goto(f"{SITE}/?lines=houses"); pg.wait_for_function(ready)
+    # A house with no project's tap area over it (projects win a shared spot).
+    h0 = pt = None
+    for h in [x for x in homes_fx if x["kind"] == "house"]:
+        pg.evaluate(f"map.jumpTo({{center: [{h['lng']}, {h['lat']}], zoom: 17}})")
+        pg.wait_for_function("map.loaded() && !map.isMoving()")
+        pg.wait_for_timeout(250)
+        found = pg.evaluate(f"""(() => {{ const p = map.project([{h['lng']}, {h['lat']}]);
+          if (map.queryRenderedFeatures(p, {{layers: ['project-hit']}}).length || !map.queryRenderedFeatures(p, {{layers: ['lyr-houses-dot']}}).length) return null;
+          const r = map.getCanvas().getBoundingClientRect(); return [r.left + p.x, r.top + p.y]; }})()""")
+        if found:
+            h0, pt = h, found
+            break
+    check(h0 is not None, "some house dot stands clear of the projects")
+    pg.mouse.click(pt[0], pt[1])
+    pg.wait_for_selector(".tip--home")
+    card = pg.locator(".tip--home").inner_text()
+    check("Single-family home" in card and h0["address"] in card and (("subdivision" in card) == bool(h0.get("subdivision"))), f"house card: {card}")
+    check(pg.locator(f'.tip--home a[href="{h0["url"]}"]').count() == 1, "with the permit link")
+    words = pg.evaluate("""homeCard({id: 'B1', kind: 'house', stage: 'Under Construction', address: '1 E A Ave',
+      url: 'https://aca.test/B1', subdivision: 'The Meadows', rebuild: true}).replace(/<[^>]+>/g, ' ')""")
+    check("under construction" in words and "In the Meadows subdivision" in words
+          and "Rebuilding a home lost to fire" in words, f"card wording: {words}")
+    check("ADU" in pg.evaluate("homeCard({id: 'B2', kind: 'adu', stage: 'Complete', address: '', url: ''})"), "ADU card")
     check(not errors, f"no page errors: {errors}")
     b.close()
+
+# ---- Phase 3: Stats and the Glossary -----------------------------------------
+import shutil
+os.makedirs(os.path.join(site_dir, "data"), exist_ok=True)
+for f in ("housing-target.json", "housing-totals.json"):
+    shutil.copy(os.path.join(REPO, "data", f), os.path.join(site_dir, "data", f))
+tot = json.load(open(os.path.join(REPO, "data", "housing-totals.json")))
+last = tot["reports"][sorted(tot["reports"])[-1]]["permitted"]
+with sync_playwright() as pw:
+    b = pw.chromium.launch()
+    ctx = b.new_context(viewport={"width": 1280, "height": 900}, accept_downloads=True)
+    pg = ctx.new_page(); errors = []
+    pg.on("pageerror", lambda e: errors.append(str(e)))
+    wire(pg, site_dir)
+    pg.goto(f"{SITE}/stats.html")
+    pg.wait_for_selector("#chart-mix .mix__row")
+    yrs = [y for y in last if int(y) >= 2022]
+    check(pg.locator("#chart-mix .mix__row").count() == len(yrs), "a bar a year since 2022")
+    now = last[max(yrs)]
+    share_mf = round(100 * now["Multi-Family Residences"] / sum(now[k] for k in ("Multi-Family Residences", "Duplex Units", "Single-Family Residences", "Changes of Use")))
+    title = pg.locator("#chart-mix .chart__title").inner_text()
+    check(f"Apartments were {share_mf}%" in title, f"mix headline from the city's counts: {title}")
+    check(pg.locator("#chart-mix .chart__tools").count() == 1, "downloadable like every chart")
+    svg = pg.evaluate("String(chartSvg('mix')).length")
+    check(svg > 500, "the chart draws as an image too")
+
+    # Place chart: districts count every home, houses and ADUs as gray ends.
+    pg.goto(f"{SITE}/stats.html")
+    pg.wait_for_selector("#chart-hood .bars__row")
+    pg.locator('#chart-hood button[data-ctl="place"][data-value="district"]').click()
+    pg.wait_for_selector('#chart-hood .bars__row[data-key^="District"]')
+    D = data["totals"]["districts"]
+    for row in pg.locator("#chart-hood .bars__row").all():
+        key = row.get_attribute("data-key").replace("District ", "")
+        want = sum(v["homes"] for v in D.get(key, {}).values())
+        got = int(row.locator(".bars__value > b").inner_text().replace(",", ""))
+        check(got == want, f"District {key}: {got} homes on Stats, {want} in the totals and on its page")
+    check(pg.locator("#chart-hood .bars__single").count() >= 1 and "Gray ends" in pg.locator("#chart-hood").inner_text(),
+          "houses and ADUs drawn as gray ends, and said so")
+    check("houses_and_adus" in pg.evaluate("Share.toCsv(CHARTS.hood.csv.rows, CHARTS.hood.csv.columns)"), "and in the chart's data")
+    pg.goto(f"{SITE}/stats.html?count=projects")
+    pg.wait_for_selector("#chart-hood .bars__row")
+    check(pg.locator("#chart-hood .bars__single").count() == 0, "not when counting projects")
+
+    # Houses and ADUs download.
+    pg.goto(f"{SITE}/stats.html"); pg.wait_for_selector("#download-homes")
+    with pg.expect_download() as dl:
+        pg.locator("#download-homes").click()
+    text = open(dl.value.path(), encoding="utf-8-sig").read()
+    check(text.startswith("permit,kind,stage,address") and len(text.strip().splitlines()) == len(json.load(open(os.path.join(site_dir, "houses.json")))["homes"]) + 1,
+          "houses and ADUs CSV, a row each")
+    check(not errors, f"no page errors: {errors}")
+    b.close()
+
+gl = json.load(open(os.path.join(REPO, "glossary.json")))
+terms = {t["term"]: t["definition"] for g in gl["groups"] for t in g["terms"]}
+check({"Project", "Houses and ADUs built one at a time", "House + ADU", "Long plat (subdivision)"} <= set(terms), "new Glossary terms")
+check("middle housing" in terms["Short plat"] and "ADU" in terms["Homes"], "Short plat and Homes say how they count")
 
 hood = next(iter(data["totals"]["hoods"]))
 slug = re.sub(r"[^a-z0-9]+", "-", hood.lower()).strip("-")

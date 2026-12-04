@@ -1,0 +1,26 @@
+{
+  "project": "city-b2503883elec",
+  "permits": [
+    "B2416602BLDC",
+    "B2518123BLDC",
+    "B2516395FENC",
+    "B2419348ELEC",
+    "B2419685PLMB",
+    "B2503883ELEC",
+    "B2511904MECH",
+    "B2511984ELEC",
+    "B2517371ELEC",
+    "B2615444PLMB",
+    "B2619017MECH"
+  ],
+  "at": "2026-12-04T02:15:35Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "name": "North Foothills Apartments"
+  },
+  "was": {
+    "name": "North foothills apartments"
+  },
+  "unset": [],
+  "note": ""
+}
