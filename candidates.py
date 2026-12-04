@@ -37,6 +37,10 @@ import city_records as cr
 
 REPORT_PATH = os.path.join("data", "candidate-report.json")
 CACHE_PATH = os.path.join("data", "candidate-cache.json")
+# Phase 5: what Claude read on the city's permitting portal, in a browser, on
+# request (the portal blocks scripts, so the build never fetches it).
+PORTAL_PATH = os.path.join("data", "portal-notes.json")
+PORTAL_RECHECK_DAYS = 60
 RECHECK_DAYS = 30              # "not found" is asked again after this
 MAX_NEW = 200                  # new outside questions per build; the rest wait for tomorrow
 # Phase 3 dry run: nothing publishes on its own until this is True, after
@@ -124,6 +128,41 @@ def _record_for(permit, records, by_stem):
         return records[permit]
     found = by_stem.get(permit[:8]) if len(permit) == 8 else None
     return found
+
+
+def load_portal(path=PORTAL_PATH):
+    try:
+        with open(path, encoding="utf-8") as handle:
+            return {k.upper(): v for k, v in (json.load(handle).get("permits") or {}).items()}
+    except (OSError, ValueError):
+        return {}
+
+
+def fill_from_portal(row, portal):
+    """Fill blanks from data/portal-notes.json. One entry per permit:
+    {checked, url, address, parcel, jobValue, description, status, units,
+    related: [permit numbers], missing: true when the portal had no record}."""
+    notes = [portal[p] for p in row["permits"] if p in portal]
+    if not notes:
+        return row
+    row["_portal"] = max(n.get("checked") or "" for n in notes)
+    for n in notes:
+        if n.get("missing"):
+            continue
+        row["url"] = row.get("url") or n.get("url") or ""
+        row["address"] = row.get("address") or cr.clean_address(n.get("address") or "")
+        row["parcelId"] = row.get("parcelId") or n.get("parcel") or ""
+        row["description"] = row.get("description") or n.get("description") or ""
+        if row.get("estCost") is None and n.get("jobValue"):
+            row["estCost"] = int(n["jobValue"])
+        if row.get("units") is None and n.get("units"):
+            row["units"] = int(n["units"])
+        stage = None if cr.DEAD.search(n.get("status") or "") else cr.stage_of(n.get("status") or "")
+        if stage and not row.get("onCityMap"):
+            row["status"] = stage
+        if n.get("dead") or cr.DEAD.search(n.get("status") or ""):
+            row["_dead"] = True
+    return row
 
 
 def fill_from_records(row, records, by_stem, by_parcel):
@@ -555,12 +594,15 @@ def evidence(item, members, refs):
             if ref["label"] not in seen:
                 seen.add(ref["label"])
                 found.append(ref)
+    checked = max((m.get("_portal") or "" for m in members), default="")
+    if checked:
+        found.append({"label": f"Read on the city's permit portal ({checked})"})
     if any(m.get("unitsFrom") == "description" for m in members):
         found.append({"label": "Homes read from the description"})
     return found
 
 
-def finish(rows, records, projects, skipped, review_items=(), plats=None, today=None, lookup=None, refs=None):
+def finish(rows, records, projects, skipped, review_items=(), plats=None, today=None, lookup=None, refs=None, portal=None):
     """Report rows -> the list, plus a count of what happened to each row.
     rows: dicts with key, permits, name, address, units, estCost, date, asOf,
     status, description, parcelId, reportUrl, url, source; "_titled" when the
@@ -568,6 +610,7 @@ def finish(rows, records, projects, skipped, review_items=(), plats=None, today=
     today = today or date.today()
     plats = load_plats() if plats is None else plats
     refs = load_refs() if refs is None else refs
+    portal = load_portal() if portal is None else portal
     by_stem = {}
     for rid, r in sorted(records.items()):
         if len(rid) > 8 and r.get("kind") == "building":
@@ -582,6 +625,7 @@ def finish(rows, records, projects, skipped, review_items=(), plats=None, today=
     kept = []
     for row in rows:
         fill_from_records(row, records, by_stem, by_parcel)
+        fill_from_portal(row, portal)
         row["_kind"] = kind_of(row)
         if row["_kind"] == "house_adu" and (row.get("units") or 0) < 2:
             row["units"] = 2          # the new house and its ADU

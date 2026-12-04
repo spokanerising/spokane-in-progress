@@ -1,0 +1,4 @@
+{
+ "about": "What Claude read on the city permitting portal (aca.spokanepermits.org), in a browser, on request. One entry per permit number. See claude/runbook.md, Portal pass.",
+ "permits": {}
+}
