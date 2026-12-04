@@ -1,55 +1,61 @@
-date,program,term,status,address,units,affordable_units,applicant,project,source_url
-2026-09-28,conversion,,,126 W Sinto Ave; 1335 N Normandie St,25,,Nodo Spokane LLC,,https://www.rangemedia.co/spokane-city-may-join-county-in-adding-new-law-enforcement-tax/
-,conversion,,,411 W 1st Ave,17,,RenCorp Realty,Wharton Lofts,https://www.spokanejournal.com/articles/18688-developers-put-commercial-conversion-program-to-work
-,conversion,,,115 S Jefferson St,40,,Chris Batten,Norman-Jefferson Apartments,https://www.spokanejournal.com/articles/18688-developers-put-commercial-conversion-program-to-work
-,conversion,,,115 W Mission Ave,237,,Chris Batten,NODO Normandie,https://www.spokanejournal.com/articles/18688-developers-put-commercial-conversion-program-to-work
-,conversion,,,441 W Sharp Ave,5,,4 Degrees Real Estate,Sharp Lofts,https://www.spokanejournal.com/articles/18688-developers-put-commercial-conversion-program-to-work
-,conversion,,,10 N Post St,96,,4 Degrees Real Estate,Peyton Building,https://www.spokanejournal.com/articles/18688-developers-put-commercial-conversion-program-to-work
-2022-01-24,mfte,,,519 E North Foothills Dr,24,,Foothills Project LLC,Foothills Apartments,https://static.spokanecity.org/documents/citycouncil/advance-agendas/2022/01/city-council-advance-agenda-2022-01-24.pdf
-2022-04-25,mfte,12,,155 E Cleveland Ave,23,,155 E Cleveland Avenue Investments LLC,Cleveland Multifamily,https://static.spokanecity.org/documents/citycouncil/advance-agendas/2022/04/city-council-advance-agenda-2022-04-25.pdf
-2022-07-25,mfte,,,204 S Wall St,24,,"Brick on Wall, LLC",,https://static.spokanecity.org/documents/citycouncil/advance-agendas/2022/07/city-council-advance-agenda-2022-07-25.pdf
-2022-07-25,mfte,,,307 W 4th Ave,260,,Koz on West 4th LLC,Koz on West 5th,https://static.spokanecity.org/documents/citycouncil/advance-agendas/2022/07/city-council-advance-agenda-2022-07-25.pdf
-2022-10-05,mfte,,,7 W Spokane Falls Blvd,167,,"51-09036, LLC",,https://static.spokanecity.org/documents/officialgazettes/2022/10/official-gazette-2022-10-05.pdf
-2022-10-05,mfte,,,1525 E Desmet Ave,4,,Sigitov,,https://static.spokanecity.org/documents/officialgazettes/2022/10/official-gazette-2022-10-05.pdf
-2022-10-05,mfte,,,1727 E Hartson Ave,28,,"1727 E. Hartson, LLC",,https://static.spokanecity.org/documents/officialgazettes/2022/10/official-gazette-2022-10-05.pdf
-2022-10-05,mfte,,,1801 W Mallon Ave,9,,"Idaho, LLC",,https://static.spokanecity.org/documents/officialgazettes/2022/10/official-gazette-2022-10-05.pdf
-2023-04-12,mfte,,,528 E 2nd Ave,4,,"Rad Space, LLC",,https://static.spokanecity.org/documents/officialgazettes/2023/04/official-gazette-2023-04-12.pdf
-2023-05-03,mfte,,,713 E 29th Ave,21,,Jordan Bensen-Piscopo,,https://static.spokanecity.org/documents/officialgazettes/2023/05/official-gazette-2023-05-03.pdf
-2023-05-31,mfte,,,1911 E Lyons Ave,52,,Washington Estate Services LLC,,https://static.spokanecity.org/documents/officialgazettes/2023/05/official-gazette-2023-05-31.pdf
-2023-05-31,mfte,,,206 W 8th Ave,30,,Ryan Towner,,https://static.spokanecity.org/documents/officialgazettes/2023/05/official-gazette-2023-05-31.pdf
-2023-12-20,mfte,,,516 W Cora Ave,88,,"West Cora, LLC",,https://static.spokanecity.org/documents/officialgazettes/2023/12/official-gazette-2023-12-20.pdf
-2023-12-20,mfte,,,504 W Sinto Ave; 506 W Sinto Ave,9,,"Ministry Housing Investment Group, LLC",,https://static.spokanecity.org/documents/officialgazettes/2023/12/official-gazette-2023-12-20.pdf
-2024-01-22,mfte,12,,10 N Post St,96,,Peyton Project LLC,Peyton Building,https://static.spokanecity.org/documents/citycouncil/advance-agendas/2024/01/city-council-advance-agenda-2024-01-22.pdf
-2024-05-01,mfte,,,1239 N Atlantic St,95,,"Atlantic Project, LLC",,https://static.spokanecity.org/documents/officialgazettes/2024/05/official-gazette-2024-05-01.pdf
-2024-05-01,mfte,,,2539 N Napa St,4,,Louis & Debbie Barro,,https://static.spokanecity.org/documents/officialgazettes/2024/05/official-gazette-2024-05-01.pdf
-2024-05-01,mfte,,,717 W Spofford Ave,4,,Jeffrey Utecht and Daneah Galloway,,https://static.spokanecity.org/documents/officialgazettes/2024/05/official-gazette-2024-05-01.pdf
-2024-08-12,mfte,,,915 E Martin Luther King Jr Way,,,,,https://static.spokanecity.org/documents/bcc/committees/urban-development/minutes/2024/08/urbdev-minutes-2024-08-12.pdf
-2024-11-13,mfte,,,441 W Sharp Ave,5,,"Sharp Project, LLC",Sharp Lofts,https://static.spokanecity.org/documents/officialgazettes/2024/11/official-gazette-2024-11-13.pdf
-2025-02-03,mfte,,,115 S Jefferson St,38,,No-Jeff Project,No-Jeff,https://static.spokanecity.org/documents/citycouncil/draft-agendas/2025/02/city-council-draft-agenda-2025-02-03.pdf
-2025-03-03,mfte,8,,2517 E Upriver Dr,12,,Woodbee LLC,Woodbee Apartments,https://static.spokanecity.org/documents/citycouncil/draft-agendas/2025/03/city-council-draft-agenda-2025-03-03.pdf
-2025-03-03,mfte,12,,643 N Riverpoint Blvd,65,,Riverpoint LLC,,https://static.spokanecity.org/documents/citycouncil/final-agendas/2025/03/city-council-final-agenda-2025-03-03.pdf
-2025-03-31,mfte,12,,3123 E 10th Ave,4,,Craftsman Homes,Underhill Estates Lot 5 Fourplex,https://static.spokanecity.org/documents/citycouncil/updated-draft-agendas/2025/03/city-council-updated-draft-agenda-2025-03-31.pdf
-2025-03-31,mfte,12,,3155 E 10th Ave,4,,Craftsman Homes,,https://static.spokanecity.org/documents/citycouncil/final-agendas/2025/03/city-council-final-agenda-2025-03-31.pdf
-2025-06-02,mfte,12,,3140 E 10th Ave,8,,Craftsman Homes LLC,10th Ave Underhill Development,https://static.spokanecity.org/documents/citycouncil/draft-agendas/2025/06/city-council-draft-agenda-2025-06-02.pdf
-2025-06-02,mfte,12,,3164 E 10th Ave,8,,Craftsman Homes,,https://static.spokanecity.org/documents/citycouncil/draft-agendas/2025/06/city-council-draft-agenda-2025-06-02.pdf
-2025-06-25,mfte,12,,3122 E 10th Ave,12,,"Cascade Home Builders, LLC",,https://static.spokanecity.org/documents/officialgazettes/2025/06/official-gazette-2025-06-25.pdf
-2025-09-10,mfte,12,,6019 N Lacey St,11,,Kevin Finnerty,,https://static.spokanecity.org/documents/officialgazettes/2025/09/official-gazette-2025-09-10.pdf
-2025-09-10,mfte,12,,819 S Hatch St,98,,"819 S. Hatch, LLC",,https://static.spokanecity.org/documents/officialgazettes/2025/09/official-gazette-2025-09-10.pdf
-2025-10-22,mfte,8,,1728 E Hartson Ave,8,,GenJet Inc.,,https://static.spokanecity.org/documents/officialgazettes/2025/10/official-gazette-2025-10-22.pdf
-2025-10-22,mfte,12,,2808 W Cincinnati St,18,,Ho S Jun,,https://static.spokanecity.org/documents/officialgazettes/2025/10/official-gazette-2025-10-22.pdf
-2025-11-26,mfte,8,,619 S Cedar St,24,,"Quartzite Ventures, LLC",,https://static.spokanecity.org/documents/officialgazettes/2025/11/official-gazette-2025-11-26.pdf
-2026-02-02,mfte,8,,226 W Courtland Ave,4,,"Gradeway, Inc.",,https://static.spokanecity.org/documents/officialgazettes/2026/02/official-gazette-2026-02-04.pdf
-2026-02-09,mfte,8,,1777 E Upriver Dr; 1841 E Upriver Dr,113,,Riverview Care Center and Riverview Lutheran Retirement Community,,https://static.spokanecity.org/documents/citycouncil/updated-draft-agendas/2026/02/city-council-updated-draft-agenda-2026-02-09.pdf
-2026-03-16,mfte,8,,2114 W Falls Ave,12,,David and Tamala Tucker,,https://static.spokanecity.org/documents/officialgazettes/2026/03/official-gazette-2026-03-25.pdf
-2026-04-22,mfte,12,,4911 S Freya St,29,,5111 S. Freya LLC,Timberline Multi-Family,https://static.spokanecity.org/documents/officialgazettes/2026/04/official-gazette-2026-04-22.pdf
-2026-05-18,mfte,8,,2002 N Monroe St,43,,Millennium Monroe 2,,https://static.spokanecity.org/documents/bcc/committees/urban-development/agendas/2026/05/urbdev-agenda-2026-05-18.pdf
-2026-05-20,mfte,12,,6030 N Ruby St,7,,Quigley 2 LLC,,https://static.spokanecity.org/documents/officialgazettes/2026/05/official-gazette-2026-05-20.pdf
-2026-07-22,mfte,8,,2430 W Pacific Ave,8,,2430 and 2434 W. Pacific Partnership,,https://static.spokanecity.org/documents/officialgazettes/2026/08/official-gazette-2026-08-05.pdf
-2026-09-30,mfte,8,,1207 W Cora Ave; 1215 W Cora Ave,12,,NYG Real Estate Holdings,,https://static.spokanecity.org/documents/officialgazettes/2026/09/official-gazette-2026-09-30.pdf
-,mfte,,final,951 W Walton Ave,44,,,District Lofts at Garland,https://storymaps.arcgis.com/stories/b987597007f242e3bb77f78b438e4f67
-2026-03-16,p2p,,,3011 E Wellesley Ave,35,,Northeast Public Development Authority,,https://static.spokanecity.org/documents/officialgazettes/2026/03/official-gazette-2026-03-25.pdf
-2026-06-15,p2p,,,2002 N Monroe St,43,,Millennium Monroe LLC,,https://static.spokanecity.org/documents/officialgazettes/2026/06/official-gazette-2026-06-24.pdf
-,p2p,,,714 N Monroe St,22,,RenCorp Realty,Linc Lofts,https://www.spokanejournal.com/articles/17465-urbin-developments-diamond-parking-partner-on-redevelopment-projects
-,p2p,,,1324 W Broadway Ave,18,,RenCorp Realty,Broadway Apartments,https://www.spokanejournal.com/articles/17465-urbin-developments-diamond-parking-partner-on-redevelopment-projects
-,p2p,,,308 W 5th Ave,210,,Koz Development,Koz on West 5th,https://www.krem.com/article/money/economy/boomtown-inland-northwest/former-spokane-parking-lot-becomes-210-apartments-with-help-from-city-tax-incentive/293-ca2f57ff-280f-484d-a459-393111fd955f
-,p2p,,final,951 W Walton Ave,44,22,,District Lofts at Garland,https://storymaps.arcgis.com/stories/b987597007f242e3bb77f78b438e4f67
+date,program,term,status,final_date,address,units,affordable_units,applicant,project,source_url,record
+2026-09-28,conversion,,,,126 W Sinto Ave,25,,Nodo Spokane LLC,Fleet Building Apartments,https://www.rangemedia.co/spokane-city-may-join-county-in-adding-new-law-enforcement-tax/,D26-139INCT
+,conversion,,,,10 N Post St,96,,4 Degrees Real Estate,Peyton Building,https://www.spokanejournal.com/articles/18688-developers-put-commercial-conversion-program-to-work,D24-164INCT
+,conversion,,,,115 S Jefferson St,40,,Chris Batten,Norman-Jefferson Apartments,https://www.spokanejournal.com/articles/18688-developers-put-commercial-conversion-program-to-work,D24-189INCT
+,conversion,,final,2026-07-07,411 W 1st Ave,17,,RenCorp Realty,Wharton Lofts,https://www.spokanejournal.com/articles/18688-developers-put-commercial-conversion-program-to-work,D26-110INCT
+,conversion,,,,441 W Sharp Ave,5,,4 Degrees Real Estate,Sharp Lofts,https://www.spokanejournal.com/articles/18688-developers-put-commercial-conversion-program-to-work,D24-156INCT
+2022-01-24,mfte,,,,519 E North Foothills Dr,24,,Foothills Project LLC,Foothills Apartments,https://static.spokanecity.org/documents/citycouncil/advance-agendas/2022/01/city-council-advance-agenda-2022-01-24.pdf,
+2022-04-25,mfte,12,,,155 E Cleveland Ave,23,,155 E Cleveland Avenue Investments LLC,Cleveland Multifamily,https://static.spokanecity.org/documents/citycouncil/advance-agendas/2022/04/city-council-advance-agenda-2022-04-25.pdf,
+2022-07-25,mfte,,,,204 S Wall St,24,,"Brick on Wall, LLC",,https://static.spokanecity.org/documents/citycouncil/advance-agendas/2022/07/city-council-advance-agenda-2022-07-25.pdf,
+2022-07-25,mfte,,,,307 W 4th Ave,260,,Koz on West 4th LLC,Koz on West 5th,https://static.spokanecity.org/documents/citycouncil/advance-agendas/2022/07/city-council-advance-agenda-2022-07-25.pdf,
+2022-10-05,mfte,,,,1525 E Desmet Ave,4,,Sigitov,,https://static.spokanecity.org/documents/officialgazettes/2022/10/official-gazette-2022-10-05.pdf,
+2022-10-05,mfte,,,,1727 E Hartson Ave,28,,"1727 E. Hartson, LLC",,https://static.spokanecity.org/documents/officialgazettes/2022/10/official-gazette-2022-10-05.pdf,
+2022-10-05,mfte,,,,1801 W Mallon Ave,9,,"Idaho, LLC",,https://static.spokanecity.org/documents/officialgazettes/2022/10/official-gazette-2022-10-05.pdf,
+2022-10-05,mfte,,,,7 W Spokane Falls Blvd,167,,"51-09036, LLC",,https://static.spokanecity.org/documents/officialgazettes/2022/10/official-gazette-2022-10-05.pdf,
+2023-04-12,mfte,,,,528 E 2nd Ave,4,,"Rad Space, LLC",,https://static.spokanecity.org/documents/officialgazettes/2023/04/official-gazette-2023-04-12.pdf,
+2023-05-03,mfte,,,,713 E 29th Ave,21,,Jordan Bensen-Piscopo,,https://static.spokanecity.org/documents/officialgazettes/2023/05/official-gazette-2023-05-03.pdf,
+2023-05-31,mfte,,,,1911 E Lyons Ave; 1923 E Lyons Ave,52,,Washington Estate Services LLC,Lyons Fourplexes,https://static.spokanecity.org/documents/officialgazettes/2023/05/official-gazette-2023-05-31.pdf,D23-055INCT
+2023-05-31,mfte,,,,206 W 8th Ave,30,,Ryan Towner,,https://static.spokanecity.org/documents/officialgazettes/2023/05/official-gazette-2023-05-31.pdf,
+2023-12-20,mfte,,,,504 W Sinto Ave; 506 W Sinto Ave,9,,"Ministry Housing Investment Group, LLC",,https://static.spokanecity.org/documents/officialgazettes/2023/12/official-gazette-2023-12-20.pdf,
+2023-12-20,mfte,,,,516 W Cora Ave,88,,"West Cora, LLC",,https://static.spokanecity.org/documents/officialgazettes/2023/12/official-gazette-2023-12-20.pdf,
+2024-01-22,mfte,12,,,10 N Post St,96,,Peyton Project LLC,Peyton Building,https://static.spokanecity.org/documents/citycouncil/advance-agendas/2024/01/city-council-advance-agenda-2024-01-22.pdf,
+2024-05-01,mfte,,,,1239 N Atlantic St,95,,"Atlantic Project, LLC",,https://static.spokanecity.org/documents/officialgazettes/2024/05/official-gazette-2024-05-01.pdf,
+2024-05-01,mfte,,,,2539 N Napa St,4,,Louis & Debbie Barro,,https://static.spokanecity.org/documents/officialgazettes/2024/05/official-gazette-2024-05-01.pdf,
+2024-05-01,mfte,,,,717 W Spofford Ave,4,,Jeffrey Utecht and Daneah Galloway,,https://static.spokanecity.org/documents/officialgazettes/2024/05/official-gazette-2024-05-01.pdf,
+2024-08-12,mfte,,,,915 E Martin Luther King Jr Way,,,,,https://static.spokanecity.org/documents/bcc/committees/urban-development/minutes/2024/08/urbdev-minutes-2024-08-12.pdf,
+2024-11-13,mfte,,,,441 W Sharp Ave,5,,"Sharp Project, LLC",Sharp Lofts,https://static.spokanecity.org/documents/officialgazettes/2024/11/official-gazette-2024-11-13.pdf,
+2025-02-03,mfte,,,,115 S Jefferson St,38,,No-Jeff Project,No-Jeff,https://static.spokanecity.org/documents/citycouncil/draft-agendas/2025/02/city-council-draft-agenda-2025-02-03.pdf,
+2025-03-03,mfte,8,final,2026-11-13,2517 E Upriver Dr,12,,Woodbee LLC,Woodbee Apartments,https://static.spokanecity.org/documents/citycouncil/draft-agendas/2025/03/city-council-draft-agenda-2025-03-03.pdf,D26-187INCT
+2025-03-03,mfte,12,,,643 N Riverpoint Blvd,65,,Riverpoint LLC,,https://static.spokanecity.org/documents/citycouncil/final-agendas/2025/03/city-council-final-agenda-2025-03-03.pdf,
+2025-03-31,mfte,12,final,2026-11-17,3123 E 10th Ave,4,,Craftsman Homes,Underhill Estates Lot 5 Fourplex,https://static.spokanecity.org/documents/citycouncil/updated-draft-agendas/2025/03/city-council-updated-draft-agenda-2025-03-31.pdf,D26-190INCT
+2025-03-31,mfte,12,final,2026-11-19,3155 E 10th Ave,4,,Craftsman Homes,,https://static.spokanecity.org/documents/citycouncil/final-agendas/2025/03/city-council-final-agenda-2025-03-31.pdf,D26-191INCT
+2025-06-02,mfte,12,final,2026-10-19,3140 E 10th Ave,8,,Craftsman Homes LLC,10th Ave Underhill Development,https://static.spokanecity.org/documents/citycouncil/draft-agendas/2025/06/city-council-draft-agenda-2025-06-02.pdf,D26-171INCT
+2025-06-02,mfte,12,final,2026-10-19,3164 E 10th Ave,8,,Craftsman Homes,,https://static.spokanecity.org/documents/citycouncil/draft-agendas/2025/06/city-council-draft-agenda-2025-06-02.pdf,D26-172INCT
+2025-06-25,mfte,12,final,2026-11-19,3122 E 10th Ave,12,,"Cascade Home Builders, LLC",,https://static.spokanecity.org/documents/officialgazettes/2025/06/official-gazette-2025-06-25.pdf,D26-192INCT
+2025-09-10,mfte,12,,,6019 N Lacey St,11,,Kevin Finnerty,,https://static.spokanecity.org/documents/officialgazettes/2025/09/official-gazette-2025-09-10.pdf,
+2025-09-10,mfte,12,,,819 S Hatch St,98,,"819 S. Hatch, LLC",,https://static.spokanecity.org/documents/officialgazettes/2025/09/official-gazette-2025-09-10.pdf,
+2025-10-22,mfte,8,,,1728 E Hartson Ave,8,,GenJet Inc.,,https://static.spokanecity.org/documents/officialgazettes/2025/10/official-gazette-2025-10-22.pdf,
+2025-10-22,mfte,12,,,2808 W Cincinnati St,18,,Ho S Jun,,https://static.spokanecity.org/documents/officialgazettes/2025/10/official-gazette-2025-10-22.pdf,
+2025-11-26,mfte,8,,,619 S Cedar St,24,,"Quartzite Ventures, LLC",,https://static.spokanecity.org/documents/officialgazettes/2025/11/official-gazette-2025-11-26.pdf,
+2026-02-02,mfte,8,,,226 W Courtland Ave,4,,"Gradeway, Inc.",,https://static.spokanecity.org/documents/officialgazettes/2026/02/official-gazette-2026-02-04.pdf,
+2026-02-09,mfte,8,,,1777 E Upriver Dr,31,,Riverview Care Center and Riverview Lutheran Retirement Community,,https://static.spokanecity.org/documents/citycouncil/updated-draft-agendas/2026/02/city-council-updated-draft-agenda-2026-02-09.pdf,D25-140INCT
+2026-02-09,mfte,8,,,1841 E Upriver Dr,82,,Riverview Care Center and Riverview Lutheran Retirement Community,Riverview Heights,https://static.spokanecity.org/documents/citycouncil/updated-draft-agendas/2026/02/city-council-updated-draft-agenda-2026-02-09.pdf,D25-139INCT
+2026-03-16,mfte,8,,,2114 W Falls Ave,12,,David and Tamala Tucker,,https://static.spokanecity.org/documents/officialgazettes/2026/03/official-gazette-2026-03-25.pdf,
+2026-04-22,mfte,12,,,4911 S Freya St,29,,5111 S. Freya LLC,Timberline Multi-Family,https://static.spokanecity.org/documents/officialgazettes/2026/04/official-gazette-2026-04-22.pdf,
+2026-05-18,mfte,8,,,2002 N Monroe St,43,,Millennium Monroe 2,,https://static.spokanecity.org/documents/bcc/committees/urban-development/agendas/2026/05/urbdev-agenda-2026-05-18.pdf,
+2026-05-20,mfte,12,,,6030 N Ruby St,7,,Quigley 2 LLC,,https://static.spokanecity.org/documents/officialgazettes/2026/05/official-gazette-2026-05-20.pdf,
+2026-07-22,mfte,8,,,2430 W Pacific Ave,8,,2430 and 2434 W. Pacific Partnership,,https://static.spokanecity.org/documents/officialgazettes/2026/08/official-gazette-2026-08-05.pdf,
+2026-09-30,mfte,8,,,1207 W Cora Ave; 1215 W Cora Ave,12,,NYG Real Estate Holdings,,https://static.spokanecity.org/documents/officialgazettes/2026/09/official-gazette-2026-09-30.pdf,
+,mfte,,,,1651 E North Foothills Dr,36,,,North Foothills Apartments,https://www.rangemedia.co/city-council-spokane-delivery-app-fees/,D22-101INCT
+,mfte,12,final,2026-08-14,411 W 1st Ave,17,,,Wharton Lofts,,D26-112INCT
+,mfte,,final,2025-12-18,951 W Walton Ave,44,,,District Lofts at Garland,https://storymaps.arcgis.com/stories/b987597007f242e3bb77f78b438e4f67,
+2026-03-16,p2p,,,,3011 E Wellesley Ave,35,,Northeast Public Development Authority,,https://static.spokanecity.org/documents/officialgazettes/2026/03/official-gazette-2026-03-25.pdf,D26-012INCT
+2026-06-15,p2p,,,,2002 N Monroe St,43,,Millennium Monroe LLC,,https://static.spokanecity.org/documents/officialgazettes/2026/06/official-gazette-2026-06-24.pdf,D26-044INCT
+,p2p,,,,1239 N Atlantic St; 1234 N Atlantic St,105,,,Atlantic Apartments,https://storymaps.arcgis.com/stories/b987597007f242e3bb77f78b438e4f67,D24-006INCT
+,p2p,,,,1324 W Broadway Ave,18,,RenCorp Realty,Broadway Apartments,https://www.spokanejournal.com/articles/17465-urbin-developments-diamond-parking-partner-on-redevelopment-projects,D23-154INCT
+,p2p,,,,1335 N Normandie St,24,,,NoDo Sinto,https://storymaps.arcgis.com/stories/b987597007f242e3bb77f78b438e4f67,D25-018INCT
+,p2p,,,,1505 W Broadway Ave,53,,,Broadway & Walnut Apartments,https://storymaps.arcgis.com/stories/b987597007f242e3bb77f78b438e4f67,D25-118INCT
+,p2p,,final,2026-10-07,308 W 5th Ave,210,,Koz Development,Koz on West 5th,https://www.krem.com/article/money/economy/boomtown-inland-northwest/former-spokane-parking-lot-becomes-210-apartments-with-help-from-city-tax-incentive/293-ca2f57ff-280f-484d-a459-393111fd955f,D26-163INCT
+,p2p,,,,516 W Cora Ave,88,,,West Cora (Flats on Cora),https://storymaps.arcgis.com/stories/b987597007f242e3bb77f78b438e4f67,D24-037INCT; D24-182INCT
+,p2p,,,,714 N Monroe St,22,,RenCorp Realty,Linc Lofts,https://www.spokanejournal.com/articles/17465-urbin-developments-diamond-parking-partner-on-redevelopment-projects,D23-153INCT
+,p2p,,final,2025-12-18,951 W Walton Ave,44,22,,District Lofts at Garland,https://storymaps.arcgis.com/stories/b987597007f242e3bb77f78b438e4f67,D26-004INCT
