@@ -3,7 +3,8 @@
 //
 // Each term has a `definition` (the lede). Optional, Glossary page only:
 // `points` (bullets), `table` ({head, rows}), `see` (related term ids) and
-// `sources` ([{label, url}], "Read more"). The popover shows `short`, a teaser;
+// `sources` ([{label, url}], "Read more") and `map` ({label, href}, a link
+// to the site's own map with a layer on, such as /?lines=mfte). The popover shows `short`, a teaser;
 // a definition longer than LONG characters with no `short` shows its first
 // sentence instead (issue 160).
 //
@@ -78,7 +79,7 @@
     return text;
   }
   const teaser = (t) => t.short || (t.definition.length > LONG ? firstSentence(t.definition) : t.definition);
-  const hasMore = (t) => teaser(t) !== t.definition || !!(t.points || t.table || t.see || t.sources);
+  const hasMore = (t) => teaser(t) !== t.definition || !!(t.points || t.table || t.see || t.sources || t.map);
 
   // ---- the popover ---------------------------------------------------------
   let pop = null, openFor = null, pinned = false, hoverTimer = 0, leaveTimer = 0, openAt = null;
@@ -233,6 +234,9 @@
     const see = (t.see || []).filter((id) => byId[id]);
     if (see.length) {
       html += `<p class="gentry__see">See also: ${see.map((id) => `<a href="#g-${esc(id)}">${esc(byId[id].term)}</a>`).join(", ")}</p>`;
+    }
+    if (t.map && t.map.label && /^\/\?[\w=&,.-]+$/.test(t.map.href || "")) {
+      html += `<p class="gentry__map"><a href="${esc(t.map.href)}">${esc(t.map.label)} <span aria-hidden="true">→</span></a></p>`;
     }
     const src = (t.sources || []).filter((x) => x && x.label && /^https:\/\//.test(x.url || ""));
     if (src.length) {
