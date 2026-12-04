@@ -35,7 +35,7 @@ root = tempfile.mkdtemp()
 pages.write_all(ps, root=root, origin="https://x.test")
 check(os.path.isfile(f"{root}/by/trek-architecture/index.html") and not os.path.exists(f"{root}/by/evan-verduin"), "pages for 2+ projects only")
 by = open(f"{root}/by/trek-architecture/index.html").read()
-check('location.replace("/?who=trek-architecture"' in by and "2 housing projects by Trek Architecture" in by, "by page forwards and describes")
+check('href="/?who=trek-architecture"' in by and "location.replace" not in by and "2 housing projects by Trek Architecture" in by, "by page opens on the map and describes")
 check("https://x.test/by/trek-architecture/" in open(f"{root}/sitemap.xml").read(), "sitemap lists by pages")
 
 # ---- in the browser ---------------------------------------------------------
