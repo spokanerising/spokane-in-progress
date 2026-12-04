@@ -1547,9 +1547,24 @@ def main():
     # Your edits from the site (data/edits/), applied after everything above so
     # the daily rebuild can't undo them, and before the steps below so zoning,
     # housing type, density and the pipeline counts all use the edited values.
-    hidden, edit_history, skipped = [], {}, set()
+    hidden, edit_history, skipped, unit_updates = [], {}, set(), []
+    # Every unit count the city has reported, per project (issue 145): a new
+    # number since your edit wins; an old one doesn't.
+    units_path = os.path.join("data", "units-history.json")
+    try:
+        with open(units_path, encoding="utf-8") as handle:
+            units_history = json.load(handle)
+    except (OSError, ValueError):
+        units_history = {}
+    edits.record_units(projects, units_history, date.today().isoformat())
     projects, edit_warnings = edits.apply(projects, normalise_stage, stage_rank,
-                                          hidden_out=hidden, history_out=edit_history, skipped_out=skipped)
+                                          hidden_out=hidden, history_out=edit_history, skipped_out=skipped,
+                                          units_history=units_history, updates_out=unit_updates)
+    with open(units_path, "w", encoding="utf-8") as handle:
+        json.dump(units_history, handle, indent=0, sort_keys=True)
+    # /admin/'s "Unit updates": edited counts the city has since replaced.
+    with open(os.path.join("data", "unit-updates.json"), "w", encoding="utf-8") as handle:
+        json.dump(sorted(unit_updates, key=lambda u: u["since"], reverse=True), handle, indent=1, ensure_ascii=False)
     warnings.extend(edit_warnings)
     # The editor's History tab: every edit applied to each project.
     with open(os.path.join("data", "edit-history.json"), "w", encoding="utf-8") as handle:

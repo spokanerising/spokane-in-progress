@@ -85,6 +85,9 @@ REPORTS = {"indexUrl": "https://example.gov/",
                        "overdue": True, "missing": [{"date": "2026-10-07", "label": "Oct. 7, 2026", "url": "https://example.gov/g1.pdf"},
                                                     {"date": "2026-11-25", "label": "Nov. 25, 2026", "url": "https://example.gov/g2.pdf"}]}}
 json.dump(REPORTS, open(os.path.join(site, "data", "report-status.json"), "w"))
+json.dump([{"id": "some-project", "name": "Dalke Commons", "yours": 44, "city": 52, "since": "2026-12-01",
+            "source": "city permit report", "editedAt": "2026-11-27T10:00:00Z"}],
+          open(os.path.join(site, "data", "unit-updates.json"), "w"))
 
 posts = []
 linkinfo = []
@@ -596,9 +599,16 @@ with sync_playwright() as pw:
     pg.click('[data-act="skip"][data-key="B25M0067PDEV"]')
     pg.wait_for_function("document.querySelector('tr[data-key=B25M0067PDEV]').classList.contains('is-done')")
     check(posts[-1]["project"] == "candidate-B25M0067PDEV" and posts[-1]["set"] == {"hidden": True}, f"skip sent {posts[-1]}")
+    # Unit updates (issue 145): Keep sends your number back, with the city's as "was".
+    check("1 unit update" in pg.inner_text("#tally") and "Dalke Commons" in pg.inner_text("#unit-rows"), "unit updates listed")
+    pg.click('[data-keep="some-project"]')
+    pg.wait_for_function("document.querySelector('#unit-rows tr').classList.contains('is-done')")
+    check(posts[-1] == {"project": "some-project", "name": "Dalke Commons", "set": {"units": 44}, "was": {"units": 52},
+                        "note": "Kept my unit count over the city's 52"}, f"keep sent {posts[-1]}")
+    check("0 unit updates" in pg.inner_text("#tally"), "the tally counts it down")
     pg.reload()
     pg.wait_for_selector('tr[data-key="B2610907BLDC"]')
-    check(pg.locator("tr.is-done").count() == 4 and "Skipped" in pg.inner_text('tr[data-key="B25M0067PDEV"]'), "done rows stay done after a reload")
+    check(pg.locator("tr.is-done").count() == 5 and "Skipped" in pg.inner_text('tr[data-key="B25M0067PDEV"]'), "done rows stay done after a reload")
     pg.evaluate("localStorage.removeItem('sip-admin-done')")
     pg.evaluate("localStorage.setItem('sip-editor', '1')")
     pg.goto(f"{SITE}/admin/")

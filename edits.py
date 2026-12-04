@@ -20,10 +20,14 @@ An edit file:
 
 Rules:
 - Files are applied oldest first; for each field the latest edit wins.
-- Edits are permanent: nothing the build finds later overrides them, with one
-  exception. The city's records can still move a stage FORWARD from the one
-  you set (never back, and never off Stalled). That's the same rule the
-  hand-curated projects have always had.
+- Edits are permanent: nothing the build finds later overrides them, with two
+  exceptions. The city's records can still move a stage FORWARD from the one
+  you set (never back, and never off Stalled). And units (issue 145): if the
+  city reports a number of homes it had NEVER reported before your edit, the
+  city's number is shown, and /admin/ lists it under "Unit updates" with a
+  Keep button. If the city goes back to a number it had reported before your
+  edit, yours stays. The build keeps every number the city has reported, per
+  project, in data/units-history.json (see record_units()).
 - "unset" drops your edit for a field, so it goes back to the automatic value.
 - "hidden": true takes the project off the site; "hidden": false (or unset)
   puts it back.
@@ -288,9 +292,34 @@ def set_detail(project, key, value):
     project["fields"] = fields
 
 
-def apply_to(project, values, dates, stage_rank, was=None):
+def from_city(project):
+    """True when a project's units come from the city's records, not a file of yours."""
+    return project.get("unitsSource") not in (None, "", "sheet") and not str(
+        project.get("unitsSource", "")).startswith("edited by hand")
+
+
+def record_units(projects, history, today):
+    """Adds each project's city unit count to history (id -> [{units, first}],
+    oldest first), before your edits are applied. A project seen for the first
+    time is seeded with first "" (reported before records began), so starting
+    the history never overrides an existing edit (issue 145)."""
+    for p in projects:
+        n = p.get("units")
+        if not from_city(p) or not isinstance(n, int) or n <= 0:
+            continue
+        seen = history.setdefault(p["id"], [])
+        if not seen:
+            seen.append({"units": n, "first": ""})
+        elif all(h["units"] != n for h in seen):
+            seen.append({"units": n, "first": today})
+    return history
+
+
+def apply_to(project, values, dates, stage_rank, was=None, city_units=None, updates=None):
     """Applies one project's folded edits. Returns warnings. was: field -> what
-    the site showed just before the latest edit of that field."""
+    the site showed just before the latest edit of that field. city_units: the
+    project's entry in units-history.json. updates: a list for /admin/'s
+    "Unit updates" (issue 145)."""
     was = was or {}
     warnings = []
     label = values.get("name") or project.get("name") or project["id"]
@@ -322,20 +351,26 @@ def apply_to(project, values, dates, stage_rank, was=None):
             set_detail(project, "status", value)
         elif key == "units":
             auto = project.get("units")
-            # Only against the city's numbers: on a hand-curated project the
-            # "automatic" value is just the project file, which is yours too.
-            from_city = project.get("unitsSource") not in (None, "", "sheet")
-            # Said once, not every day: when you saved the edit you saw the
-            # city's number (it's the edit's "was"). Only a change in the city's
-            # number since then is news.
-            seen = was.get("units")
-            if (from_city and value is not None and isinstance(auto, int) and auto > 0 and auto != value
-                    and auto != seen):
-                then = f" (it said {seen:,} when you edited)" if isinstance(seen, int) and seen != value else ""
-                warnings.append(
-                    f"{label}: you set {value:,} units; {project.get('unitsSource') or 'the automatic value'} "
-                    f"now says {auto:,}{then}. Yours is shown."
-                )
+            # Issue 145: a number the city had never reported before your edit
+            # wins. One it had (including the one you saw when you edited, the
+            # edit's "was") doesn't. Only against the city's numbers: on a
+            # hand-curated project the "automatic" value is the file, yours too.
+            # No history (tests, or a build that couldn't read it): yours stays.
+            if (city_units and from_city(project) and value is not None and isinstance(auto, int) and auto > 0
+                    and auto != value):
+                when = dates.get("units", "")[:10]
+                seen = {h["units"] for h in city_units or [] if not h.get("first") or h["first"] <= when}
+                if isinstance(was.get("units"), int):
+                    seen.add(was["units"])
+                if auto not in seen:
+                    since = next((h.get("first", "") for h in city_units or [] if h["units"] == auto), "")
+                    source = project.get("unitsSource") or "the city"
+                    if updates is not None:
+                        updates.append({"id": project["id"], "name": label, "yours": value, "city": auto,
+                                        "since": since, "source": source, "editedAt": dates.get("units", "")})
+                    warnings.append(f"{label}: you set {value:,} units; {source} now says {auto:,}, a number it "
+                                    f"hadn't reported before your edit, so {auto:,} is shown. Keep yours on /admin/.")
+                    continue
             project["units"] = value
             project["unitsSource"] = note if value is not None else ""
             set_detail(project, key, value)
@@ -420,7 +455,7 @@ def checked_reports(edits_dir=EDITS_DIR):
 
 
 def apply(projects, normalise_stage, stage_rank, edits_dir=EDITS_DIR, hidden_out=None, history_out=None,
-          skipped_out=None):
+          skipped_out=None, units_history=None, updates_out=None):
     """Returns (projects with edits applied and hidden ones removed, warnings).
     Always removes the build's internal _cityStage note. Hidden projects are
     added to hidden_out (a list) as {id, name, at}, for the editor's
@@ -489,7 +524,8 @@ def apply(projects, normalise_stage, stage_rank, edits_dir=EDITS_DIR, hidden_out
                                        "at": dates[p["id"]].get("hidden", ""),
                                        "permits": p.get("permitNumbers") or []})
                 continue
-            warnings.extend(apply_to(p, mine, dates[p["id"]], stage_rank, wases.get(p["id"])))
+            warnings.extend(apply_to(p, mine, dates[p["id"]], stage_rank, wases.get(p["id"]),
+                                     (units_history or {}).get(p["id"]), updates_out))
         p.pop("_cityStage", None)
         kept.append(p)
     if skipped_out is not None:
