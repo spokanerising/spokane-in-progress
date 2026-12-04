@@ -1,0 +1,16 @@
+{
+  "project": "city-b2516743bldr",
+  "permits": [],
+  "at": "2026-12-04T02:20:11Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "addPermits": [
+      "B24M0049PDEV",
+      "B2507193BLDR",
+      "B2516767BLDR"
+    ]
+  },
+  "was": {},
+  "unset": [],
+  "note": "Added from the permit list (monthly permit report (PDEV-MFTEs, as of 2026-03-01) · monthly permit report (Raw Data, as of 2026-03-01))"
+}
