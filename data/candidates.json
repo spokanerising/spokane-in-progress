@@ -1478,48 +1478,6 @@
   ]
  },
  {
-  "key": "B24M0024PDEV",
-  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
-  "permits": [
-   "B24M0024PDEV"
-  ],
-  "name": "Toliver 4-Plex",
-  "address": "7724 N Austin Rd",
-  "units": 4,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Pre-Application",
-  "description": "",
-  "parcelId": "26251.3211",
-  "reportUrl": "",
-  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00024&agencyCode=SPOKANE&IsToShowInspection=",
-  "neighborhood": "Five Mile Prairie Neighborhood",
-  "projectType": "",
-  "onCityMap": true,
-  "lat": 47.729482,
-  "lng": -117.43855,
-  "plat": "Avey City Short Plat",
-  "found": [
-   {
-    "label": "On the city's permit map"
-   },
-   {
-    "label": "Parcel 26251.3211"
-   },
-   {
-    "label": "Plat: Avey City Short Plat"
-   }
-  ],
-  "partOf": {
-   "id": "city-b2516195bldc",
-   "name": "Avey Townhomes"
-  },
-  "confidence": "likely",
-  "unsure": [
-   "may be part of Avey Townhomes"
-  ]
- },
- {
   "key": "B23M0098PDEV",
   "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
   "permits": [
