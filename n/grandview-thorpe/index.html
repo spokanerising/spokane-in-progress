@@ -2,16 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-
-<title>Grandview/Thorpe: housing projects · Spokane in Progress</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grandview/Thorpe housing projects · Spokane in Progress</title>
 <meta name="description" content="4 housing projects in Grandview/Thorpe, with at least 34 homes (including 27 houses); 1 project under construction. From first proposals to move-in, tracked by Spokane in Progress.">
 <link rel="canonical" href="https://projects.spokanerising.com/n/grandview-thorpe/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Spokane in Progress">
+<meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://projects.spokanerising.com/n/grandview-thorpe/">
 <meta property="og:title" content="Grandview/Thorpe: housing projects">
 <meta property="og:description" content="4 housing projects in Grandview/Thorpe, with at least 34 homes (including 27 houses); 1 project under construction. From first proposals to move-in, tracked by Spokane in Progress.">
@@ -25,21 +22,61 @@
 <meta name="twitter:description" content="4 housing projects in Grandview/Thorpe, with at least 34 homes (including 27 houses); 1 project under construction. From first proposals to move-in, tracked by Spokane in Progress.">
 <meta name="twitter:image" content="https://projects.spokanerising.com/og-card.png">
 <meta name="twitter:image:alt" content="Spokane in Progress: a map of Spokane with every tracked housing project as a dot, colored by stage.">
-<script>location.replace("/?hood=grandview-thorpe" + location.hash);</script>
-<style>
-body { margin: 0; background: #f9f8f5; color: #121212; font: 17px/1.5 Georgia, "Times New Roman", serif; }
-main { max-width: 34rem; margin: 12vh auto; padding: 0 24px; }
-.kicker { font: 600 12px/1 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #6b6964; }
-h1 { margin: .4em 0 .3em; font-size: 2rem; line-height: 1.15; }
-a { color: #126781; font-family: system-ui, sans-serif; font-weight: 600; }
-</style>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#126781">
+<script id="theme-boot">try{if(/^(light|dark)$/.test(localStorage.getItem("theme")))document.documentElement.dataset.theme=localStorage.getItem("theme")}catch(e){}</script>
+<link rel="preload" href="/vendor/fonts-5.3.0-sip1/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/vendor/fonts-5.3.0-sip1/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link href="/vendor/fonts-5.3.0-sip1/fonts.css" rel="stylesheet">
+<link href="/brand.css" rel="stylesheet">
+<link href="/styles.css" rel="stylesheet">
+<link href="/page.css" rel="stylesheet">
 </head>
-<body>
-<main>
-<p class="kicker">Spokane in Progress · Neighborhood council</p>
-<h1>Grandview/Thorpe</h1>
-<p>4 housing projects in Grandview/Thorpe, with at least 34 homes (including 27 houses); 1 project under construction. From first proposals to move-in, tracked by Spokane in Progress.</p>
-<p><a href="/?hood=grandview-thorpe">See it on the map &rarr;</a></p>
+<body class="page spage">
+
+<header class="masthead masthead--page">
+  <div class="masthead__page">
+    <div class="lockup lockup--page">
+      <a class="lockup__logo" href="https://spokanerising.com"><img class="lockup__img" src="/brand/logo-primary.svg" alt="Spokane Rising" width="42" height="42"></a>
+      <a class="masthead__home" href="/"><span class="masthead__title">Spokane <em>in Progress</em></span></a>
+    </div>
+    <nav class="pagenav" aria-label="Site"><a href="/">Map</a><a href="/projects/">Projects</a><a href="/stats">Stats</a><a href="/about">About</a></nav>
+  </div>
+</header>
+
+<div class="spage__wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Spokane in Progress</a><span aria-hidden="true">›</span><a href="/d/2/">District 2</a><span aria-hidden="true">›</span><span aria-current="page">Grandview/Thorpe</span></nav>
+<div class="spage__cols">
+<main class="spage__main" id="main">
+<p class="kicker">Neighborhood council</p>
+<h1 class="spage__hed">Grandview/Thorpe</h1>
+<p class="standfirst spage__dek">4 housing projects with 34 homes, 16 of them under construction.</p><p class="spage__where">In <a href="/d/2/">Council District 2</a> · 1% of the homes in Spokane’s pipeline</p><dl class="pstats"><div class="pstat"><dt>projects</dt><dd><b class="num">4</b></dd></div><div class="pstat"><dt>homes</dt><dd><b class="num">34</b></dd></div><div class="pstat"><dt>homes under construction</dt><dd><b class="num">16</b></dd></div></dl><h2 class="sbar__hed">Homes by stage</h2><div class="sbar" role="img" aria-label="Homes by stage: 4 in permit review, 1 approved, 16 under construction, 13 complete."><span style="flex:4 1 0;background:var(--stage-1)"></span><span style="flex:1 1 0;background:var(--stage-2)"></span><span style="flex:16 1 0;background:var(--stage-3)"></span><span style="flex:13 1 0;background:var(--stage-4)"></span></div><ul class="sbar__key"><li><i style="background:var(--stage-1)" aria-hidden="true"></i>In permit review <b class="num">4</b></li><li><i style="background:var(--stage-2)" aria-hidden="true"></i>Approved <b class="num">1</b></li><li><i style="background:var(--stage-3)" aria-hidden="true"></i>Under construction <b class="num">16</b></li><li><i style="background:var(--stage-4)" aria-hidden="true"></i>Complete <b class="num">13</b></li></ul><p class="spage__note">The homes include 27 new houses, which have no pages of their own.</p><div class="sbtns"><a class="sbtn sbtn--ink" href="/?hood=grandview-thorpe">Open on the map <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><button type="button" class="sbtn" data-share data-title="Grandview/Thorpe: housing projects" hidden>Share</button><button type="button" class="sbtn" data-copy hidden>Copy link</button></div><figure class="sfig"><div class="smap smap--wide" data-map="area"><svg class="smap__svg" role="img" aria-label="Map of Grandview/Thorpe with its 4 projects as dots, sized by homes and colored by stage." viewBox="0 0 720 440"><path d="M455.0 79.5 L458.6 93.2 L430.1 91.7 L494.6 418.0 L327.4 417.4 L327.5 374.2 L326.7 372.2 L325.7 241.4 L327.4 241.4 L327.4 239.1 L326.6 198.2 L325.7 197.3 L256.8 197.9 L256.7 162.8 L258.4 161.9 L258.5 158.5 L266.0 154.3 L268.8 150.2 L269.7 146.2 L269.3 142.5 L266.7 136.5 L256.9 142.7 L248.7 142.9 L248.7 144.4 L226.9 161.1 L225.4 158.7 L248.4 142.6 L434.3 22.0 L439.8 29.1 L443.5 36.7 L455.0 79.5 Z" class="smap__area"/><circle cx="373.0" cy="118.2" r="7.4" class="smap__dot" style="fill:var(--stage-3)"/><circle cx="430.8" cy="62.4" r="7.4" class="smap__dot" style="fill:var(--stage-4)"/><circle cx="396.5" cy="124.3" r="7.4" class="smap__dot" style="fill:var(--stage-4)"/><circle cx="329.3" cy="355.1" r="7.0" class="smap__dot" style="fill:var(--stage-1)"/></svg></div><figcaption>Dots are sized by homes and colored by stage. Select one for its page.</figcaption></figure><section class="psec" aria-labelledby="h-list"><h2 class="psec__hed" id="h-list">Every project</h2><div class="tablewrap"><table class="ptab"><thead><tr><th scope="col">Project</th><th scope="col">Type</th><th scope="col" class="ptab__n">Homes</th><th scope="col" class="ptab__d">Stage since</th></tr></thead><tbody><tr class="ptab__group"><th colspan="4" scope="colgroup"><i style="background:var(--stage-3)" aria-hidden="true"></i>Under construction <span>· 1 project, 2 homes</span></th></tr><tr><th scope="row"><a href="/p/city-b2604346bldr/">3116 W 18th Ave Duplex</a><small>3116 W 18th Ave</small></th><td>Duplex</td><td class="ptab__n"><b class="num">2</b></td><td class="ptab__d">June 22, 2026</td></tr></tbody><tbody><tr class="ptab__group"><th colspan="4" scope="colgroup"><i style="background:var(--stage-1)" aria-hidden="true"></i>In permit review <span>· 1 project, 1 home</span></th></tr><tr><th scope="row"><a href="/p/plat-dziubenko/">3986 S Trainor Rd</a></th><td>Short plat</td><td class="ptab__n"><b class="num">1</b></td><td class="ptab__d">July 22, 2024</td></tr></tbody><tbody><tr class="ptab__group"><th colspan="4" scope="colgroup"><i style="background:var(--stage-4)" aria-hidden="true"></i>Complete <span>· 2 projects, 4 homes</span></th></tr><tr><th scope="row"><a href="/p/city-b2510687bldr/">1352 S Lindeke St Duplex</a><small>1352 S Lindeke St</small></th><td>Duplex</td><td class="ptab__n"><b class="num">2</b></td><td class="ptab__d">April 3, 2026</td></tr><tr><th scope="row"><a href="/p/city-b2516203bldr/">2935 W 18th Ave Duplex</a><small>2935 W 18th Ave</small></th><td>Duplex</td><td class="ptab__n"><b class="num">2</b></td><td class="ptab__d">March 15, 2026</td></tr></tbody></table></div></section><footer class="pfoot"><p class="pfoot__fix">Missing a project? <a href="mailto:spokanerising@gmail.com">Tell us</a>.</p><p>From the City of Spokane’s permit records, checked every morning, and Spokane in Progress’s hand-kept list.</p></footer>
 </main>
+<aside class="spage__aside" aria-label="Nearby"><div class="sbox"><h2 class="sbox__hed">Elsewhere in District 2</h2><ul class="slist"><li><a href="/n/east-central/">East Central</a><span><b class="num">566</b> homes</span></li><li><a href="/n/west-hills/">West Hills</a><span><b class="num">354</b> homes</span></li><li><a href="/n/cliff-cannon/">Cliff-Cannon</a><span><b class="num">300</b> homes</span></li><li><a href="/n/southgate/">Southgate</a><span><b class="num">248</b> homes</span></li><li><a href="/n/latah-hangman/">Latah/Hangman</a><span><b class="num">161</b> homes</span></li><li><a href="/n/lincoln-heights/">Lincoln Heights</a><span><b class="num">153</b> homes</span></li><li><a href="/n/comstock/">Comstock</a><span><b class="num">24</b> homes</span></li><li><a href="/n/rockwood/">Rockwood</a><span><b class="num">19</b> homes</span></li><li><a href="/n/manito-cannon-hill/">Manito/Cannon Hill</a><span><b class="num">9</b> homes</span></li></ul><a class="sbox__more" href="/d/2/">All of District 2 →</a></div></aside>
+</div>
+</div>
+
+<nav class="tabbar" aria-label="Sections">
+  <a class="tabbar__tab" href="/" data-tab="map"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 6.5 9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5L3.5 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span>Map</span></a>
+  <a class="tabbar__tab" href="/?view=list" data-tab="list"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 6.5H20M8.5 12H20M8.5 17.5H20"/><circle cx="4.5" cy="6.5" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17.5" r="1"/></svg><span>List</span></a>
+  <a class="tabbar__tab" href="/stats" data-tab="stats"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 20.5h17"/><path d="M6 20V12h3v8M10.5 20V5h3v15M15 20V9h3v11"/></svg><span>Stats</span></a>
+  <a class="tabbar__tab" href="/about" data-tab="about"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.6v.1"/></svg><span>About</span></a>
+</nav>
+
+<footer class="colophon colophon--page spage__colophon">
+  <p><strong>Spokane in Progress</strong> is produced by Anthony Gill, writer of <a href="https://spokanerising.com">Spokane Rising</a>. It is an independent project, not affiliated with, endorsed by, or speaking for the City of Spokane. Corrections: <a href="mailto:spokanerising@gmail.com">spokanerising@gmail.com</a>.</p>
+  <p class="spage__links"><a href="/projects/">All projects</a> · <a href="/">Map</a> · <a href="/stats">Stats</a> · <a href="/glossary">Glossary</a> · <a href="/about">About</a></p>
+</footer>
+
+<script type="application/json" id="page-data">{"kind":"area","dots":[{"id":"city-b2604346bldr","name":"3116 W 18th Ave Duplex","lng":-117.458961,"lat":47.638627,"s":3,"u":2},{"id":"city-b2510687bldr","name":"1352 S Lindeke St Duplex","lng":-117.451847,"lat":47.643247,"s":4,"u":2},{"id":"city-b2516203bldr","name":"2935 W 18th Ave Duplex","lng":-117.456066,"lat":47.638118,"s":4,"u":2},{"id":"plat-dziubenko","name":"3986 S Trainor Rd","lng":-117.464334,"lat":47.618981,"s":1,"u":1}],"outline":{"type":"Polygon","coordinates":[[[-117.44887,47.64183],[-117.44842,47.6407],[-117.45193,47.64082],[-117.44399,47.61377],[-117.46456,47.61382],[-117.46455,47.6174],[-117.46465,47.61757],[-117.46477,47.62841],[-117.46457,47.62841],[-117.46456,47.6286],[-117.46466,47.63199],[-117.46477,47.63207],[-117.47325,47.63202],[-117.47326,47.63493],[-117.47305,47.635],[-117.47304,47.63528],[-117.47212,47.63563],[-117.47177,47.63597],[-117.47166,47.6363],[-117.47171,47.63661],[-117.47203,47.63711],[-117.47324,47.63659],[-117.47425,47.63658],[-117.47425,47.63645],[-117.47693,47.63507],[-117.47712,47.63527],[-117.47428,47.6366],[-117.45142,47.6466],[-117.45074,47.64601],[-117.45028,47.64538],[-117.44887,47.64183]]]}}</script>
+<script src="/theme.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0d8e55f3e15f4e3d9fef71d949e24dc5", "spa": true}'></script>
+<script src="/oops.js"></script>
+<script src="/share.js"></script>
+<script src="/page.js"></script>
+<script src="/install.js"></script>
 </body>
 </html>

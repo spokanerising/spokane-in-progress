@@ -2,16 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-
-<title>Northwest: housing projects · Spokane in Progress</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Northwest housing projects · Spokane in Progress</title>
 <meta name="description" content="6 housing projects in Northwest, with at least 61 homes (including 44 houses and 3 ADUs); 4 projects under construction. From first proposals to move-in, tracked by Spokane in Progress.">
 <link rel="canonical" href="https://projects.spokanerising.com/n/northwest/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Spokane in Progress">
+<meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://projects.spokanerising.com/n/northwest/">
 <meta property="og:title" content="Northwest: housing projects">
 <meta property="og:description" content="6 housing projects in Northwest, with at least 61 homes (including 44 houses and 3 ADUs); 4 projects under construction. From first proposals to move-in, tracked by Spokane in Progress.">
@@ -25,21 +22,61 @@
 <meta name="twitter:description" content="6 housing projects in Northwest, with at least 61 homes (including 44 houses and 3 ADUs); 4 projects under construction. From first proposals to move-in, tracked by Spokane in Progress.">
 <meta name="twitter:image" content="https://projects.spokanerising.com/og-card.png">
 <meta name="twitter:image:alt" content="Spokane in Progress: a map of Spokane with every tracked housing project as a dot, colored by stage.">
-<script>location.replace("/?hood=northwest" + location.hash);</script>
-<style>
-body { margin: 0; background: #f9f8f5; color: #121212; font: 17px/1.5 Georgia, "Times New Roman", serif; }
-main { max-width: 34rem; margin: 12vh auto; padding: 0 24px; }
-.kicker { font: 600 12px/1 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #6b6964; }
-h1 { margin: .4em 0 .3em; font-size: 2rem; line-height: 1.15; }
-a { color: #126781; font-family: system-ui, sans-serif; font-weight: 600; }
-</style>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#126781">
+<script id="theme-boot">try{if(/^(light|dark)$/.test(localStorage.getItem("theme")))document.documentElement.dataset.theme=localStorage.getItem("theme")}catch(e){}</script>
+<link rel="preload" href="/vendor/fonts-5.3.0-sip1/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/vendor/fonts-5.3.0-sip1/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link href="/vendor/fonts-5.3.0-sip1/fonts.css" rel="stylesheet">
+<link href="/brand.css" rel="stylesheet">
+<link href="/styles.css" rel="stylesheet">
+<link href="/page.css" rel="stylesheet">
 </head>
-<body>
-<main>
-<p class="kicker">Spokane in Progress · Neighborhood council</p>
-<h1>Northwest</h1>
-<p>6 housing projects in Northwest, with at least 61 homes (including 44 houses and 3 ADUs); 4 projects under construction. From first proposals to move-in, tracked by Spokane in Progress.</p>
-<p><a href="/?hood=northwest">See it on the map &rarr;</a></p>
+<body class="page spage">
+
+<header class="masthead masthead--page">
+  <div class="masthead__page">
+    <div class="lockup lockup--page">
+      <a class="lockup__logo" href="https://spokanerising.com"><img class="lockup__img" src="/brand/logo-primary.svg" alt="Spokane Rising" width="42" height="42"></a>
+      <a class="masthead__home" href="/"><span class="masthead__title">Spokane <em>in Progress</em></span></a>
+    </div>
+    <nav class="pagenav" aria-label="Site"><a href="/">Map</a><a href="/projects/">Projects</a><a href="/stats">Stats</a><a href="/about">About</a></nav>
+  </div>
+</header>
+
+<div class="spage__wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Spokane in Progress</a><span aria-hidden="true">›</span><a href="/d/3/">District 3</a><span aria-hidden="true">›</span><span aria-current="page">Northwest</span></nav>
+<div class="spage__cols">
+<main class="spage__main" id="main">
+<p class="kicker">Neighborhood council</p>
+<h1 class="spage__hed">Northwest</h1>
+<p class="standfirst spage__dek">6 housing projects with 61 homes, 41 of them under construction.</p><p class="spage__where">In <a href="/d/3/">Council District 3</a> · 3% of the homes in Spokane’s pipeline</p><dl class="pstats"><div class="pstat"><dt>projects</dt><dd><b class="num">6</b></dd></div><div class="pstat"><dt>homes</dt><dd><b class="num">61</b></dd></div><div class="pstat"><dt>homes under construction</dt><dd><b class="num">41</b></dd></div></dl><h2 class="sbar__hed">Homes by stage</h2><div class="sbar" role="img" aria-label="Homes by stage: 2 proposed, 13 in permit review, 3 approved, 41 under construction, 2 complete."><span style="flex:2 1 0;background:var(--stage-0)"></span><span style="flex:13 1 0;background:var(--stage-1)"></span><span style="flex:3 1 0;background:var(--stage-2)"></span><span style="flex:41 1 0;background:var(--stage-3)"></span><span style="flex:2 1 0;background:var(--stage-4)"></span></div><ul class="sbar__key"><li><i style="background:var(--stage-0)" aria-hidden="true"></i>Proposed <b class="num">2</b></li><li><i style="background:var(--stage-1)" aria-hidden="true"></i>In permit review <b class="num">13</b></li><li><i style="background:var(--stage-2)" aria-hidden="true"></i>Approved <b class="num">3</b></li><li><i style="background:var(--stage-3)" aria-hidden="true"></i>Under construction <b class="num">41</b></li><li><i style="background:var(--stage-4)" aria-hidden="true"></i>Complete <b class="num">2</b></li></ul><p class="spage__note">The homes include 44 new houses and 3 ADUs, which have no pages of their own.</p><div class="sbtns"><a class="sbtn sbtn--ink" href="/?hood=northwest">Open on the map <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><button type="button" class="sbtn" data-share data-title="Northwest: housing projects" hidden>Share</button><button type="button" class="sbtn" data-copy hidden>Copy link</button></div><figure class="sfig"><div class="smap smap--wide" data-map="area"><svg class="smap__svg" role="img" aria-label="Map of Northwest with its 6 projects as dots, sized by homes and colored by stage." viewBox="0 0 720 440"><path d="M235.7 136.4 L261.8 164.9 L275.3 178.6 L284.8 183.4 L296.5 187.0 L307.6 189.1 L316.2 192.4 L329.8 202.7 L340.5 217.4 L346.2 221.6 L365.3 219.6 L698.0 219.0 L697.8 408.5 L335.3 406.9 L215.2 404.9 L216.0 399.9 L194.8 361.8 L178.5 348.1 L154.8 333.9 L148.3 326.3 L141.2 284.5 L142.0 274.6 L136.7 251.6 L137.0 240.5 L146.8 219.7 L154.0 199.9 L158.4 178.7 L157.8 171.9 L148.2 159.3 L141.8 153.9 L132.5 148.9 L123.8 148.7 L116.2 150.1 L106.9 148.7 L94.0 149.5 L75.7 153.2 L64.4 153.7 L46.8 148.7 L40.2 145.5 L34.9 141.2 L28.7 134.2 L25.1 124.8 L22.6 111.3 L22.0 101.7 L23.4 91.0 L26.7 79.5 L33.9 60.8 L37.6 55.0 L56.3 31.5 L139.1 31.9 L184.2 81.5 L235.7 136.4 Z" class="smap__area"/><circle cx="196.8" cy="180.0" r="8.2" class="smap__dot" style="fill:var(--stage-3)"/><circle cx="402.2" cy="360.0" r="7.4" class="smap__dot" style="fill:var(--stage-3)"/><circle cx="225.1" cy="134.0" r="7.4" class="smap__dot" style="fill:var(--stage-0)"/><circle cx="606.9" cy="312.8" r="7.4" class="smap__dot" style="fill:var(--stage-3)"/><circle cx="631.7" cy="312.4" r="7.4" class="smap__dot" style="fill:var(--stage-3)"/><circle cx="552.8" cy="339.6" r="7.0" class="smap__dot" style="fill:var(--stage-2)"/></svg></div><figcaption>Dots are sized by homes and colored by stage. Select one for its page.</figcaption></figure><section class="psec" aria-labelledby="h-list"><h2 class="psec__hed" id="h-list">Every project</h2><div class="tablewrap"><table class="ptab"><thead><tr><th scope="col">Project</th><th scope="col">Type</th><th scope="col" class="ptab__n">Homes</th><th scope="col" class="ptab__d">Stage since</th></tr></thead><tbody><tr class="ptab__group"><th colspan="4" scope="colgroup"><i style="background:var(--stage-3)" aria-hidden="true"></i>Under construction <span>· 4 projects, 11 homes</span></th></tr><tr><th scope="row"><a href="/p/plat-costello/">6627 N Conestoga St</a></th><td>Short plat</td><td class="ptab__n"><b class="num">5</b></td><td class="ptab__d">April 7, 2026</td></tr><tr><th scope="row"><a href="/p/plat-rowan-cochran/">2214 W Rowan Ave</a></th><td>Short plat</td><td class="ptab__n"><b class="num">2</b></td><td class="ptab__d">Oct. 8, 2025</td></tr><tr><th scope="row"><a href="/p/plat-rowan-and-cochran-unit-lot/">Rowan and Cochran Unit Lot</a><small>2452 W Rowan Ave</small></th><td>Short plat</td><td class="ptab__n"><b class="num">2</b></td><td class="ptab__d">May 13, 2026</td></tr><tr><th scope="row"><a href="/p/plat-west-queen-avenue/">West Queen Avenue</a><small>4004 W Queen Ave</small></th><td>Short plat</td><td class="ptab__n"><b class="num">2</b></td><td class="ptab__d">Sept. 29, 2026</td></tr></tbody><tbody><tr class="ptab__group"><th colspan="4" scope="colgroup"><i style="background:var(--stage-2)" aria-hidden="true"></i>Approved <span>· 1 project, 1 home</span></th></tr><tr><th scope="row"><a href="/p/hand-2827-w-everett-ave/">2827 W Everett Ave</a></th><td>House + ADU</td><td class="ptab__n"><b class="num">1</b></td><td class="ptab__d">Aug. 1, 2026</td></tr></tbody><tbody><tr class="ptab__group"><th colspan="4" scope="colgroup"><i style="background:var(--stage-0)" aria-hidden="true"></i>Proposed <span>· 1 project, 2 homes</span></th></tr><tr><th scope="row"><a href="/p/city-b26m0061pdev/">Old Fort Dr Duplex Split</a><small>5406 W Old Fort Dr</small></th><td>Duplex</td><td class="ptab__n"><b class="num">2</b></td><td class="ptab__d">May 28, 2026</td></tr></tbody></table></div></section><footer class="pfoot"><p class="pfoot__fix">Missing a project? <a href="mailto:spokanerising@gmail.com">Tell us</a>.</p><p>From the City of Spokane’s permit records, checked every morning, and Spokane in Progress’s hand-kept list.</p></footer>
 </main>
+<aside class="spage__aside" aria-label="Nearby"><div class="sbox"><h2 class="sbox__hed">Elsewhere in District 3</h2><ul class="slist"><li><a href="/n/emerson-garfield/">Emerson/Garfield</a><span><b class="num">418</b> homes</span></li><li><a href="/n/west-central/">West Central</a><span><b class="num">399</b> homes</span></li><li><a href="/n/north-hill/">North Hill</a><span><b class="num">137</b> homes</span></li><li><a href="/n/audubon-downriver/">Audubon/Downriver</a><span><b class="num">134</b> homes</span></li><li><a href="/n/five-mile-prairie/">Five Mile Prairie</a><span><b class="num">57</b> homes</span></li><li><a href="/n/peaceful-valley/">Peaceful Valley</a><span><b class="num">32</b> homes</span></li><li><a href="/n/balboa-south-indian-trail/">Balboa/South Indian Trail</a><span><b class="num">28</b> homes</span></li><li><a href="/n/browne-s-addition/">Browne&#x27;s Addition</a><span><b class="num">26</b> homes</span></li></ul><a class="sbox__more" href="/d/3/">All of District 3 →</a></div></aside>
+</div>
+</div>
+
+<nav class="tabbar" aria-label="Sections">
+  <a class="tabbar__tab" href="/" data-tab="map"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 6.5 9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5L3.5 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span>Map</span></a>
+  <a class="tabbar__tab" href="/?view=list" data-tab="list"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 6.5H20M8.5 12H20M8.5 17.5H20"/><circle cx="4.5" cy="6.5" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17.5" r="1"/></svg><span>List</span></a>
+  <a class="tabbar__tab" href="/stats" data-tab="stats"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 20.5h17"/><path d="M6 20V12h3v8M10.5 20V5h3v15M15 20V9h3v11"/></svg><span>Stats</span></a>
+  <a class="tabbar__tab" href="/about" data-tab="about"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.6v.1"/></svg><span>About</span></a>
+</nav>
+
+<footer class="colophon colophon--page spage__colophon">
+  <p><strong>Spokane in Progress</strong> is produced by Anthony Gill, writer of <a href="https://spokanerising.com">Spokane Rising</a>. It is an independent project, not affiliated with, endorsed by, or speaking for the City of Spokane. Corrections: <a href="mailto:spokanerising@gmail.com">spokanerising@gmail.com</a>.</p>
+  <p class="spage__links"><a href="/projects/">All projects</a> · <a href="/">Map</a> · <a href="/stats">Stats</a> · <a href="/glossary">Glossary</a> · <a href="/about">About</a></p>
+</footer>
+
+<script type="application/json" id="page-data">{"kind":"area","dots":[{"id":"plat-west-queen-avenue","name":"West Queen Avenue","lng":-117.470635,"lat":47.704493,"s":3,"u":2},{"id":"hand-2827-w-everett-ave","name":"2827 W Everett Ave","lng":-117.453218,"lat":47.706078,"s":2,"u":1},{"id":"city-b26m0061pdev","name":"Old Fort Dr Duplex Split","lng":-117.491116,"lat":47.722079,"s":0,"u":2},{"id":"plat-rowan-and-cochran-unit-lot","name":"Rowan and Cochran Unit Lot","lng":-117.446952,"lat":47.708168,"s":3,"u":2},{"id":"plat-costello","name":"6627 N Conestoga St","lng":-117.494383,"lat":47.718497,"s":3,"u":5},{"id":"plat-rowan-cochran","name":"2214 W Rowan Ave","lng":-117.44409,"lat":47.708193,"s":3,"u":2}],"outline":{"type":"Polygon","coordinates":[[[-117.48989,47.72189],[-117.48687,47.71967],[-117.4853,47.71861],[-117.48421,47.71823],[-117.48285,47.71795],[-117.48157,47.71779],[-117.48057,47.71753],[-117.479,47.71673],[-117.47777,47.71559],[-117.47711,47.71526],[-117.4749,47.71542],[-117.43642,47.71546],[-117.43644,47.70072],[-117.47837,47.70084],[-117.49226,47.701],[-117.49216,47.70139],[-117.49462,47.70435],[-117.4965,47.70542],[-117.49924,47.70652],[-117.49999,47.70711],[-117.50081,47.71037],[-117.50072,47.71114],[-117.50134,47.71293],[-117.5013,47.71379],[-117.50017,47.71541],[-117.49933,47.71695],[-117.49882,47.7186],[-117.4989,47.71913],[-117.50001,47.72011],[-117.50075,47.72053],[-117.50182,47.72092],[-117.50283,47.72093],[-117.5037,47.72082],[-117.50478,47.72093],[-117.50627,47.72087],[-117.50839,47.72058],[-117.5097,47.72054],[-117.51173,47.72093],[-117.51249,47.72118],[-117.51311,47.72152],[-117.51382,47.72206],[-117.51424,47.72279],[-117.51453,47.72384],[-117.5146,47.72459],[-117.51444,47.72542],[-117.51406,47.72632],[-117.51322,47.72777],[-117.5128,47.72822],[-117.51063,47.73005],[-117.50106,47.73002],[-117.49584,47.72616],[-117.48989,47.72189]]]}}</script>
+<script src="/theme.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0d8e55f3e15f4e3d9fef71d949e24dc5", "spa": true}'></script>
+<script src="/oops.js"></script>
+<script src="/share.js"></script>
+<script src="/page.js"></script>
+<script src="/install.js"></script>
 </body>
 </html>
