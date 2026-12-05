@@ -48,8 +48,11 @@ check(len(out) == 1 and (out[0]["lat"], out[0]["lng"]) == (47.65, -117.41), f"la
 check(any("kept its last known location" in w for w in warnings), f"said so {warnings}")
 
 # Never on the map and the locator can't place it: left off, as before.
+import review_queue  # noqa: E402
+review_queue.reset()
 out, warnings, changed = run(None, {}, {})
-check(out == [] and any("couldn't place Test Flats" in w for w in warnings), f"not mapped {warnings}")
+check(out == [] and any(i["kind"] == "place" and i["name"] == "Test Flats" for i in review_queue.ITEMS)
+      and not any("Test Flats" in w for w in warnings), f"not mapped: a row to place on /admin/, not a note too {warnings}")
 
 # Leaving the map is noted, unless it was hidden on purpose; a big drop is flagged.
 prev = {f"p{i}": {"id": f"p{i}", "name": f"Project {i}", "status": "Applied"} for i in range(6)}
