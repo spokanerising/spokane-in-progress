@@ -142,8 +142,11 @@ check(rows["B2600512BLDC"]["units"] == "0", "a clubhouse stays 0")
 import incentives
 p = {"units": 3, "unitsSource": "permit description", "fields": [{"label": "Housing units", "value": "3"}]}
 check(incentives._fill_units(p, 4, "city MFTE contract") and p["units"] == 4 and p["fields"][0]["value"] == "4", "contract's 4 over the pre-dev's triplex")
-for src in ("city weekly permit report", "edited by hand on 2026-11-28", "SEPA environmental checklist"):
+for src in ("city weekly permit report", "edited by hand on 2026-11-28"):
     q = {"units": 3, "unitsSource": src, "fields": []}
     check(not incentives._fill_units(q, 4, "city MFTE contract") and q["units"] == 3, f"but not over {src}")
+# The trust ladder (issue 186): a contract sits above a SEPA checklist.
+q = {"units": 3, "unitsSource": "SEPA environmental checklist", "fields": []}
+check(incentives._fill_units(q, 4, "city MFTE contract") and q["units"] == 4, "a contract over a SEPA checklist")
 
 print(f"{ok} checks passed")

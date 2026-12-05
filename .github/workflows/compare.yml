@@ -1,0 +1,47 @@
+name: Map changes
+
+# What a pull request does to the map (issue 186). Builds the site offline
+# (no city servers, so the data is identical) on the base branch and on the
+# pull request, then compares the two project by project. The report is on
+# the run's summary page. Fails when more than 5% of projects would drop.
+
+on:
+  pull_request:
+    paths:
+      - "**.py"
+      - "data/edits/**"
+      - "data/projects/**"
+      - "data/anchors.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compare-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Build the base branch offline
+        run: |
+          git worktree add /tmp/base "${{ github.event.pull_request.base.sha }}"
+          cp tools/compare_builds.py /tmp/compare_builds.py
+          (cd /tmp/base && python3 build.py --offline > /tmp/base.log 2>&1 || true)
+          cp /tmp/base/projects.json /tmp/old.json
+      - name: Build the pull request offline
+        run: |
+          python3 build.py --offline > /tmp/head.log 2>&1 || (tail -40 /tmp/head.log; exit 1)
+          cp projects.json /tmp/new.json
+      - name: Compare
+        run: |
+          set -o pipefail
+          python3 /tmp/compare_builds.py /tmp/old.json /tmp/new.json --max-drop 5 | tee -a "$GITHUB_STEP_SUMMARY"

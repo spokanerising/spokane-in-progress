@@ -45,6 +45,7 @@ import re
 from datetime import date, datetime
 
 import review_queue
+import trust
 
 PATHS = [os.path.join("data", "incentives.csv"), os.path.join("data", "incentives-from-agendas.csv")]
 AWARDS_PATH = os.path.join("data", "affordable-awards.csv")
@@ -256,25 +257,11 @@ def _insert(fields, field, before=("Permit application", "Source")):
 
 
 def _fill_units(p, units, source):
-    """Blank homes, or homes read from a permit's words: a contract the
-    council approved states the count (Courtland Cottages: the pre-dev said
-    "triplex", the contract two duplexes, 4 homes)."""
+    """A contract's or award's homes, by the trust ladder (trust.py, issue
+    186): they replace a pre-development count, never a building permit's."""
     if not units or units < 2:
         return False
-    src = (p.get("unitsSource") or "").lower()
-    guessed = "description" in src and not re.search(r"weekly|monthly|edited|checklist", src)
-    if p.get("units") is not None and not (guessed and p["units"] != units):
-        return False
-    p["units"] = units
-    p["unitsSource"] = source
-    fields = p.setdefault("fields", [])
-    for f in fields:
-        if f.get("label") == "Housing units":
-            f["value"] = f"{units:,}"
-    if not any(f.get("label") == "Housing units" for f in fields):
-        at = next((i + 1 for i, f in enumerate(fields) if f.get("label") == "Stage"), 0)
-        fields.insert(at, {"label": "Housing units", "value": f"{units:,}", "kind": "text"})
-    return True
+    return trust.put(p, "units", units, source, trust.CONTRACT)
 
 
 def incentive_line(row):
@@ -480,7 +467,7 @@ def apply(projects, records, geocache, geocode, since_for, history, today=None, 
 
 def new_project(pid, name, address, place, units, units_source, stage_source, extra_fields, url, since_for,
                 history, fallback, stage="Pre-Application"):
-    return {
+    p = {
         "id": pid, "name": name, "address": address, "neighborhood": "", "parcelId": "",
         "lat": place[0], "lng": place[1],
         "status": stage, "statusUpdated": since_for(history, pid, stage, fallback),
@@ -493,3 +480,5 @@ def new_project(pid, name, address, place, units, units_source, stage_source, ex
         "fields": [{"label": "Stage", "value": stage, "kind": "text"},
                    {"label": "Housing units", "value": f"{units:,}", "kind": "text"}] + extra_fields,
     }
+    trust.seed(p, "units", trust.CONTRACT)
+    return p
