@@ -69,6 +69,13 @@
    "types": [
     "SEPA Review"
    ]
+  },
+  "2026-12-05-residential-building-permit.csv": {
+   "asOf": "2026-12-05",
+   "rows": 8894,
+   "types": [
+    "Residential Building Permit"
+   ]
   }
  },
  "types": {
@@ -107,6 +114,10 @@
   "Pre-Development Conference": {
    "asOf": "2026-12-04",
    "records": 982
+  },
+  "Residential Building Permit": {
+   "asOf": "2026-12-05",
+   "records": 8886
   },
   "SEPA Review": {
    "asOf": "2026-12-04",

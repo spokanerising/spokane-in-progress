@@ -1,24 +1,24 @@
 {
  "applied": {
-  "decided": 622,
+  "decided": 763,
   "issuedOfResolved": {
-   "moved": 463,
-   "n": 610,
+   "moved": 530,
+   "n": 750,
    "published": true,
-   "rate": 0.759
+   "rate": 0.707
   },
   "issuedShare": {
-   "moved": 463,
-   "n": 622,
+   "moved": 530,
+   "n": 763,
    "published": true,
-   "rate": 0.744
+   "rate": 0.695
   },
   "outcomes": {
    "applied": 1,
-   "approved": 11,
-   "built": 358,
-   "dead": 147,
-   "issued": 105
+   "approved": 12,
+   "built": 424,
+   "dead": 220,
+   "issued": 106
   },
   "waitToIssue": {
    "medianMonths": 6.1,
@@ -36,22 +36,22 @@
     "built": 9,
     "issued": 1,
     "n": 27,
-    "noPermit": 16,
-    "permitDead": 1,
-    "reachedPermit": 0.407,
+    "noPermit": 15,
+    "permitDead": 2,
+    "reachedPermit": 0.444,
     "repeatPredev": 1,
     "year": 2020
    },
    {
     "applied": 0,
     "approved": 0,
-    "built": 14,
+    "built": 15,
     "issued": 1,
     "n": 41,
-    "noPermit": 22,
-    "permitDead": 4,
-    "reachedPermit": 0.463,
-    "repeatPredev": 3,
+    "noPermit": 20,
+    "permitDead": 5,
+    "reachedPermit": 0.512,
+    "repeatPredev": 2,
     "year": 2021
    },
    {
@@ -63,19 +63,19 @@
     "noPermit": 36,
     "permitDead": 1,
     "reachedPermit": 0.345,
-    "repeatPredev": 4,
+    "repeatPredev": 3,
     "year": 2022
    },
    {
     "applied": 0,
     "approved": 1,
-    "built": 10,
+    "built": 11,
     "issued": 3,
     "n": 74,
-    "noPermit": 53,
-    "permitDead": 7,
-    "reachedPermit": 0.284,
-    "repeatPredev": 8,
+    "noPermit": 51,
+    "permitDead": 8,
+    "reachedPermit": 0.311,
+    "repeatPredev": 7,
     "year": 2023
    },
    {
@@ -116,51 +116,51 @@
    }
   ],
   "linkedBy": {
-   "addr": 97,
-   "name": 16,
+   "addr": 101,
+   "name": 15,
    "parcel": 63,
-   "project": 33
+   "project": 34
   },
   "waitToPermit": {
    "medianMonths": 6.7,
-   "n": 109,
+   "n": 114,
    "p80Months": 14.8,
-   "within18": 0.862
+   "within18": 0.851
   },
   "windows": {
    "1": {
-    "moved": 77,
+    "moved": 81,
     "n": 314,
     "published": true,
-    "rate": 0.245
+    "rate": 0.258
    },
    "2": {
-    "moved": 83,
+    "moved": 86,
     "n": 255,
     "published": true,
-    "rate": 0.325
+    "rate": 0.337
    },
    "3": {
-    "moved": 66,
+    "moved": 71,
     "n": 196,
     "published": true,
-    "rate": 0.337
+    "rate": 0.362
    }
   }
  },
  "stallMonths": 18,
  "stalledApplied": {
-  "moved": 34,
-  "n": 147,
+  "moved": 51,
+  "n": 220,
   "published": true,
-  "rate": 0.231
+  "rate": 0.232
  },
  "stalledPreApplication": {
-  "anyActivity": 20,
-  "moved": 9,
-  "n": 131,
+  "anyActivity": 19,
+  "moved": 11,
+  "n": 128,
   "published": true,
-  "rate": 0.069
+  "rate": 0.086
  },
  "wouldStall": {
   "applied": [
@@ -196,7 +196,6 @@
    "plat-lincoln-street-subdivision",
    "plat-schroeder",
    "plat-palazzo-addition",
-   "plat-everett-ave",
    "plat-hartson-unit-lot-subdivision",
    "plat-south-riverton",
    "plat-wolf",

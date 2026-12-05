@@ -476,6 +476,38 @@
     "3014 E Sanson Ave"
    ]
   },
+  "3044 E SOUTH RIVERTON AVE": {
+   "checked": "2026-12-05",
+   "value": [
+    47.67849090718,
+    -117.366154859446,
+    "3044 E South Riverton Ave, Spokane, WA, 99207"
+   ]
+  },
+  "3050 E SOUTH RIVERTON AVE": {
+   "checked": "2026-12-05",
+   "value": [
+    47.678469846808,
+    -117.366072394769,
+    "3050 E South Riverton Ave, Spokane, WA, 99207"
+   ]
+  },
+  "3056 E SOUTH RIVERTON AVE": {
+   "checked": "2026-12-05",
+   "value": [
+    47.678448786435,
+    -117.365989930092,
+    "3056 E South Riverton Ave, Spokane, WA, 99207"
+   ]
+  },
+  "3062 E SOUTH RIVERTON AVE": {
+   "checked": "2026-12-05",
+   "value": [
+    47.678427726062,
+    -117.365907465416,
+    "3062 E South Riverton Ave, Spokane, WA, 99207"
+   ]
+  },
   "307 E GORDON AVE": {
    "checked": "2026-12-02",
    "value": [
@@ -953,6 +985,22 @@
   "47.676894,-117.438097": {
    "checked": "2026-12-02",
    "value": null
+  },
+  "47.678428,-117.365907": {
+   "checked": "2026-12-05",
+   "value": "35103.0303"
+  },
+  "47.678449,-117.365990": {
+   "checked": "2026-12-05",
+   "value": "35103.0303"
+  },
+  "47.678470,-117.366072": {
+   "checked": "2026-12-05",
+   "value": "35103.0307"
+  },
+  "47.678491,-117.366155": {
+   "checked": "2026-12-05",
+   "value": "35103.0307"
   },
   "47.681027,-117.371614": {
    "checked": "2026-12-04",

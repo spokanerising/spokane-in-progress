@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-05T19:58:14.387319+00:00",
+ "builtAt": "2026-12-05T20:17:06.066196+00:00",
  "projects": {
   "city-b24m0016pdev": [
    "Barro Multi-Family: you set the stage to Pre-Application; the city's permit records show Complete, so it's shown as Complete."
@@ -77,30 +77,6 @@
   "Edit 2026/12/20261201T081207Z-city-b23m0096pdev-migrated.json for \"city-b23m0096pdev\": no project has that id or any of its permit numbers. Not applied.",
   "Edit 2026/12/20261204T021953Z-plat-york-duplexes-71d462.json for \"plat-york-duplexes\": no project has that id, and the edit lists no permit numbers. Not applied.",
   "Edit 2026/12/20261204T021957Z-plat-york-duplexes-078bd9.json for \"plat-york-duplexes\": no project has that id, and the edit lists no permit numbers. Not applied.",
-  "24 projects left the map in this build (from 293 to 292). Check that a city service didn't fail.",
-  "No longer on the map: St. Agnes Family Haven (\"city-b2513640bldc\", Complete on the last build). Nothing to do if that's expected.",
-  "No longer on the map: 12th Ave basement COU to 4th Unit (\"hand-12th-ave-basement-cou-to-4th-unit\", Approved on the last build). Nothing to do if that's expected.",
-  "No longer on the map: 1914 W Bridge 4-Plex (\"hand-1914-w-bridge-4-plex\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: 28th Ave Multi-Family (Duplex & 4-Plex) (\"hand-28th-ave-multi-family-duplex-4-plex\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: 30th & Ray Apartments (\"hand-30th-ray-apartments\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: 6th & Bishop Apartments (\"hand-6th-bishop-apartments\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Augusta 6-plexes (2) (\"hand-augusta-6-plexes-2\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Barro Multi-Family (\"hand-barro-multi-family\", Complete on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Cozza Terrace (\"hand-cozza-terrace\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Howard Street Apartments (\"hand-howard-street-apartments\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Kodiak Illinois Apartments (\"hand-kodiak-illinois-apartments\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Kodiak Vanetta Apartments (\"hand-kodiak-vanetta-apartments\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Lidgerwood Apartments (\"hand-lidgerwood-apartments\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Martin Street Duplexes (\"hand-martin-street-duplexes\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Monroe Lofts (\"hand-monroe-lofts\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: North Wall Multi-Family (\"hand-north-wall-multi-family\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: RiverPoint Multi-Family (\"hand-riverpoint-multi-family\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Summit View Townhouses (31) (\"hand-summit-view-townhouses-31\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Thor Project (8 Fourplexes) (\"hand-thor-project-8-fourplexes\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Townhouses on Greene (\"hand-townhouses-on-greene\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Upriver Multi-Family (\"hand-upriver-multi-family\", Complete on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Varner Townhouses (\"hand-varner-townhouses\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: West 15th Low Intensity Development (\"hand-west-15th-low-intensity-development\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: West 2nd Avenue Apartments (\"hand-west-2nd-avenue-apartments\", Pre-Application on the last build). Nothing to do if that's expected."
+  "No longer on the map: Everett Ave (\"plat-everett-ave\", Applied on the last build). Nothing to do if that's expected."
  ]
 }

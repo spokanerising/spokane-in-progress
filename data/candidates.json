@@ -60,6 +60,74 @@
   "unsure": []
  },
  {
+  "key": "B2610817BLDR",
+  "source": "Accela export (Residential Building Permit, as of 2026-12-05)",
+  "permits": [
+   "B2610817BLDR",
+   "B2612450BLDR",
+   "B2612451BLDR",
+   "B2612452BLDR"
+  ],
+  "name": "South Riverton -Two-Family Dwelling (Townhouse Style)",
+  "address": "3062 E South Riverton Ave",
+  "units": 8,
+  "estCost": null,
+  "date": "2026-08-11",
+  "status": "Approved",
+  "description": "New 6 Bedroom New Duplex - Apartment building 2 units with, covered entry area, and air conditioning.Habitat for HumanityReference B2612448PRKG for approved civil and landscape plans.",
+  "parcelId": "35103.0303",
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false,
+  "lat": 47.678428,
+  "lng": -117.365907,
+  "plat": "South Riverton Preliminary Short Plat",
+  "members": [
+   {
+    "permit": "B2610817BLDR",
+    "address": "3062 E South Riverton Ave",
+    "units": 2
+   },
+   {
+    "permit": "B2612450BLDR",
+    "address": "3044 E South Riverton Ave",
+    "units": 2
+   },
+   {
+    "permit": "B2612451BLDR",
+    "address": "3050 E South Riverton Ave",
+    "units": 2
+   },
+   {
+    "permit": "B2612452BLDR",
+    "address": "3056 E South Riverton Ave",
+    "units": 2
+   }
+  ],
+  "found": [
+   {
+    "label": "Pin from the address"
+   },
+   {
+    "label": "Parcel 35103.0303"
+   },
+   {
+    "label": "Plat: South Riverton Preliminary Short Plat"
+   }
+  ],
+  "partOf": {
+   "id": "city-b25m0035pdev",
+   "name": "Habitat for Humanity Riverton"
+  },
+  "confidence": "likely",
+  "unsure": [
+   "may be part of Habitat for Humanity Riverton",
+   "grouped by street or plat"
+  ]
+ },
+ {
   "key": "B25M0067PDEV",
   "source": "monthly permit report (PDEV-MFTEs, as of 2026-08-01) · Accela export (Pre-Development Conference, as of 2026-12-04)",
   "permits": [
@@ -337,6 +405,83 @@
   ]
  },
  {
+  "key": "B2602836BLDR",
+  "source": "Accela export (Residential Building Permit, as of 2026-12-05)",
+  "permits": [
+   "B2602836BLDR",
+   "B2602837BLDR"
+  ],
+  "name": "5904 N Addison St",
+  "address": "5904 N Addison St",
+  "units": 4,
+  "estCost": null,
+  "date": "2026-02-26",
+  "status": "Complete",
+  "description": "Description/scope of work updated 04/09/26Alteration to Duplex - 507 E Central- Replacing existing windows in basement rooms on north side of foundation with 4'x4' egress windows. Framing in new breezeway laundry room for as well as misc. framing for basement cabinetry. Total # of bedrooms in this unit= 4 with x2 baths.5904 N Addison Unit- New egress window servicing bedroom space. Framing new bathroom space. Finishing basement space. Total # of bedrooms in this unit= 3 with x2 baths. Separate permits for any electrical, mechanical and plumbing work.",
+  "parcelId": "36322.1509",
+  "reportUrl": "",
+  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BRN&capID2=00000&capID3=00190&agencyCode=SPOKANE&IsToShowInspection=",
+  "neighborhood": "Nevada Heights Neighborhood",
+  "projectType": "",
+  "onCityMap": true,
+  "lat": 47.711649,
+  "lng": -117.403028,
+  "members": [
+   {
+    "permit": "B2602836BLDR",
+    "address": "5904 N Addison St",
+    "units": 2
+   },
+   {
+    "permit": "B2602837BLDR",
+    "address": "507 E Central AVE",
+    "units": 2
+   }
+  ],
+  "found": [
+   {
+    "label": "On the city's permit map"
+   },
+   {
+    "label": "Parcel 36322.1509"
+   }
+  ],
+  "confidence": "sure",
+  "unsure": []
+ },
+ {
+  "key": "B2602687BLDR",
+  "source": "Accela export (Residential Building Permit, as of 2026-12-05)",
+  "permits": [
+   "B2602687BLDR"
+  ],
+  "name": "1119 E Bridgeport AVE",
+  "address": "1119 E Bridgeport AVE",
+  "units": 2,
+  "estCost": null,
+  "date": "2026-02-24",
+  "status": "Approved",
+  "description": "Alteration to Dwelling Unit - ContractorRefinish/Restore Lower Duplex Unit.",
+  "parcelId": "35054.2619",
+  "reportUrl": "",
+  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BRN&capID2=00000&capID3=00180&agencyCode=SPOKANE&IsToShowInspection=",
+  "neighborhood": "Nevada Heights Neighborhood",
+  "projectType": "",
+  "onCityMap": true,
+  "lat": 47.688669,
+  "lng": -117.393058,
+  "found": [
+   {
+    "label": "On the city's permit map"
+   },
+   {
+    "label": "Parcel 35054.2619"
+   }
+  ],
+  "confidence": "sure",
+  "unsure": []
+ },
+ {
   "key": "APPLIED-D26-001INCT",
   "kind": "place",
   "source": "Multi-Family Tax Exemption application (D26-001INCT) in the city's permit portal: no project on the map. Add it if it's new housing",
@@ -373,6 +518,106 @@
   "url": "https://www.novoco.com/public-media/documents/washington-9-percent-allocation-list-2026.pdf",
   "confidence": "hand",
   "unsure": []
+ },
+ {
+  "key": "B2520848BLDR",
+  "source": "Accela export (Residential Building Permit, as of 2026-12-05)",
+  "permits": [
+   "B2520848BLDR"
+  ],
+  "name": "3717 N Perry St",
+  "address": "3717 N Perry St",
+  "units": 2,
+  "estCost": null,
+  "date": "2025-12-24",
+  "status": "Complete",
+  "description": "Alteration to Dwelling Unit - finish the basements in a duplex each getting two egress windows, two bedrooms, a laundry room, and a bathroom in the basement spaces. Each unit to have a total of x4 bedrooms and x2 bathrooms following the remodel. 02/24/26- additional scope of work to include replacing like with like two entry doors, and like for like four small foundation windows.",
+  "parcelId": "35054.0901",
+  "reportUrl": "",
+  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=01384&agencyCode=SPOKANE&IsToShowInspection=",
+  "neighborhood": "Nevada Heights Neighborhood",
+  "projectType": "",
+  "onCityMap": true,
+  "lat": 47.692087,
+  "lng": -117.389936,
+  "found": [
+   {
+    "label": "On the city's permit map"
+   },
+   {
+    "label": "Parcel 35054.0901"
+   }
+  ],
+  "confidence": "sure",
+  "unsure": []
+ },
+ {
+  "key": "B2518701BLDR",
+  "source": "Accela export (Residential Building Permit, as of 2026-12-05)",
+  "permits": [
+   "B2518701BLDR"
+  ],
+  "name": "Konzelman Remodel/COU to Duplex",
+  "address": "2307 S Grand Blvd",
+  "units": 2,
+  "estCost": null,
+  "date": "2025-11-07",
+  "status": "Complete",
+  "description": "Rewire or home to update wiring and replumbing home, HVACRemoval of third cooking appliance (in unit C) and reflect current permitted use of DuplexWall repair of lath and plaster with sheetrock as needed. New CO to be issued for Duplex upon final.",
+  "parcelId": "35293.1018",
+  "reportUrl": "",
+  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=01271&agencyCode=SPOKANE&IsToShowInspection=",
+  "neighborhood": "Rockwood Neighborhood",
+  "projectType": "",
+  "onCityMap": true,
+  "lat": 47.633349,
+  "lng": -117.404389,
+  "found": [
+   {
+    "label": "On the city's permit map"
+   },
+   {
+    "label": "Parcel 35293.1018"
+   }
+  ],
+  "confidence": "likely",
+  "unsure": [
+   "may not be new homes"
+  ]
+ },
+ {
+  "key": "B2518137BLDR",
+  "source": "Accela export (Residential Building Permit, as of 2026-12-05)",
+  "permits": [
+   "B2518137BLDR"
+  ],
+  "name": "925 E Queen AVE",
+  "address": "925 E Queen AVE",
+  "units": 2,
+  "estCost": null,
+  "date": "2025-10-29",
+  "status": "Approved",
+  "description": "Alteration to Duplex- Work area is primarily in northern unit addressed as 925 E Queen- Remodel and rebuild of flooring and rearrange the basement to be livable. New fire separation between two units. New opening between dinning/kitchen. Work on structural load bearing members. Update plumbing and fixtures, repair the broken floor system.",
+  "parcelId": "36324.2732",
+  "reportUrl": "",
+  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=01223&agencyCode=SPOKANE&IsToShowInspection=",
+  "neighborhood": "Nevada Heights Neighborhood",
+  "projectType": "",
+  "onCityMap": true,
+  "lat": 47.704177,
+  "lng": -117.395579,
+  "found": [
+   {
+    "label": "On the city's permit map"
+   },
+   {
+    "label": "Parcel 36324.2732"
+   }
+  ],
+  "confidence": "likely",
+  "unsure": [
+   "may not be new homes"
+  ]
  },
  {
   "key": "MFTE-2808-W-CINCINNATI-ST",
@@ -504,6 +749,94 @@
   "reportUrl": "",
   "url": "",
   "confidence": "hand",
+  "unsure": []
+ },
+ {
+  "key": "B2510826BLDR",
+  "source": "Accela export (Residential Building Permit, as of 2026-12-05)",
+  "permits": [
+   "B2510826BLDR",
+   "B2510827BLDR"
+  ],
+  "name": "5381–5389 N Lincoln St",
+  "address": "5381 N Lincoln St",
+  "units": 4,
+  "estCost": null,
+  "date": "2025-07-01",
+  "status": "Complete",
+  "description": "New 4 Bedroom New Duplex.",
+  "parcelId": "36313.0305",
+  "reportUrl": "",
+  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=00748&agencyCode=SPOKANE&IsToShowInspection=",
+  "neighborhood": "North Hill Neighborhood",
+  "projectType": "",
+  "onCityMap": true,
+  "lat": 47.706939,
+  "lng": -117.424963,
+  "plat": "Lincoln Townhomes Preliminary Short Plat",
+  "members": [
+   {
+    "permit": "B2510826BLDR",
+    "address": "5381 N Lincoln St",
+    "units": 2
+   },
+   {
+    "permit": "B2510827BLDR",
+    "address": "5389 N Lincoln St",
+    "units": 2
+   }
+  ],
+  "found": [
+   {
+    "label": "On the city's permit map"
+   },
+   {
+    "label": "Parcel 36313.0305"
+   },
+   {
+    "label": "Plat: Lincoln Townhomes Preliminary Short Plat"
+   }
+  ],
+  "partOf": {
+   "id": "plat-lincoln-townhomes",
+   "name": "Lincoln Townhomes"
+  },
+  "confidence": "likely",
+  "unsure": [
+   "may be part of Lincoln Townhomes",
+   "grouped by street or plat"
+  ]
+ },
+ {
+  "key": "B2502910BLDR",
+  "source": "Accela export (Residential Building Permit, as of 2026-12-05)",
+  "permits": [
+   "B2502910BLDR"
+  ],
+  "name": "610 E Mission Ave",
+  "address": "610 E Mission Ave",
+  "units": 3,
+  "estCost": null,
+  "date": "2025-02-21",
+  "status": "Approved",
+  "description": "COU and Addition to Dwelling Unit - Last permitted use was a triplex, COU from triplex to SFR as well as addition to expand 8' to some of back of house. Even though it is not fasting Mission, please see plans which fit in with historical design of house.2/10/2026 - updated scope of work to include: Kitchen beam removal, Foundation change to CMU, and Roof overframing.",
+  "parcelId": "35172.0104",
+  "reportUrl": "",
+  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=00191&agencyCode=SPOKANE&IsToShowInspection=",
+  "neighborhood": "Logan Neighborhood",
+  "projectType": "",
+  "onCityMap": true,
+  "lat": 47.671472,
+  "lng": -117.400911,
+  "found": [
+   {
+    "label": "On the city's permit map"
+   },
+   {
+    "label": "Parcel 35172.0104"
+   }
+  ],
+  "confidence": "sure",
   "unsure": []
  }
 ]

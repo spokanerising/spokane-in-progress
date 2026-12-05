@@ -2212,6 +2212,10 @@
    [
     "2026-12-05",
     "Added to the map"
+   ],
+   [
+    "2026-03-16",
+    "Building permit filed (B2603667BLDR)"
    ]
   ],
   "city-b2603688bldc": [
@@ -2286,6 +2290,16 @@
    [
     "2026-04-21",
     "Building permit filed (B2605738BLDR)"
+   ]
+  ],
+  "city-b2606128bldr": [
+   [
+    "2026-12-05",
+    "Added to the map"
+   ],
+   [
+    "2026-04-27",
+    "Building permit filed (B2606128BLDR)"
    ]
   ],
   "city-b2606433bldr": [
@@ -5540,7 +5554,9 @@
    "units": 2
   },
   "city-b2603667bldr": {
-   "permits": {},
+   "permits": {
+    "B2603667BLDR": "Expired"
+   },
    "status": "Approved",
    "units": 4
   },
@@ -5608,6 +5624,13 @@
     "B2605738BLDR": "Issued"
    },
    "status": "Under Construction",
+   "units": 2
+  },
+  "city-b2606128bldr": {
+   "permits": {
+    "B2606128BLDR": "CO Final"
+   },
+   "status": "Complete",
    "units": 2
   },
   "city-b2606433bldr": {

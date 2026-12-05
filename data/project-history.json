@@ -795,9 +795,9 @@
   "stage": "Under Construction"
  },
  "city-b2603667bldr": {
-  "exact": false,
-  "since": "2026-08-01",
-  "stage": "Applied"
+  "exact": true,
+  "since": "2026-12-05",
+  "stage": "Stalled"
  },
  "city-b2603688bldc": {
   "since": "2026-03-16",
@@ -844,6 +844,11 @@
   "exact": false,
   "since": "2026-04-21",
   "stage": "Under Construction"
+ },
+ "city-b2606128bldr": {
+  "exact": false,
+  "since": "2026-04-27",
+  "stage": "Complete"
  },
  "city-b2606433bldr": {
   "exact": true,

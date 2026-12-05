@@ -1,8 +1,8 @@
 {
-  "builtAt": "2026-12-05T19:58:13.037088+00:00",
+  "builtAt": "2026-12-05T20:17:04.100249+00:00",
   "sourceDates": {
     "monthlyTables": "2026-08-01",
-    "cityRecords": "2026-12-05T19:57:48+00:00",
+    "cityRecords": "2026-12-05T20:16:36+00:00",
     "weeklyReport": "2026-11-22",
     "zoning": "2026-11-27",
     "transit": "2026-12-05"
@@ -43,11 +43,11 @@
         "homes": 2195
       },
       "Applied": {
-        "projects": 47,
-        "projectHomes": 730,
+        "projects": 46,
+        "projectHomes": 729,
         "houses": 23,
         "adus": 4,
-        "homes": 757
+        "homes": 756
       },
       "Approved": {
         "projects": 36,
@@ -64,11 +64,11 @@
         "homes": 1343
       },
       "Complete": {
-        "projects": 32,
-        "projectHomes": 559,
+        "projects": 33,
+        "projectHomes": 561,
         "houses": 107,
         "adus": 30,
-        "homes": 696
+        "homes": 698
       },
       "Stalled": {
         "projects": 0,
@@ -484,11 +484,11 @@
           "homes": 33
         },
         "Applied": {
-          "projects": 2,
-          "projectHomes": 3,
+          "projects": 1,
+          "projectHomes": 2,
           "houses": 0,
           "adus": 0,
-          "homes": 3
+          "homes": 2
         },
         "Approved": {
           "projects": 3,
@@ -505,11 +505,11 @@
           "homes": 19
         },
         "Complete": {
-          "projects": 0,
-          "projectHomes": 0,
+          "projects": 1,
+          "projectHomes": 2,
           "houses": 1,
           "adus": 1,
-          "homes": 2
+          "homes": 4
         },
         "Stalled": {
           "projects": 0,
@@ -1454,11 +1454,11 @@
           "homes": 569
         },
         "Applied": {
-          "projects": 11,
-          "projectHomes": 140,
+          "projects": 10,
+          "projectHomes": 139,
           "houses": 1,
           "adus": 3,
-          "homes": 144
+          "homes": 143
         },
         "Approved": {
           "projects": 14,
@@ -1475,11 +1475,11 @@
           "homes": 348
         },
         "Complete": {
-          "projects": 8,
-          "projectHomes": 162,
+          "projects": 9,
+          "projectHomes": 164,
           "houses": 6,
           "adus": 3,
-          "homes": 171
+          "homes": 173
         },
         "Stalled": {
           "projects": 0,
@@ -2035,9 +2035,9 @@
       "permits": [
         {
           "id": "B2603667BLDR",
-          "type": "",
-          "status": "",
-          "opened": "2026-08-01",
+          "type": "Residential Building Permit",
+          "status": "Expired",
+          "opened": "2026-03-16",
           "url": ""
         },
         {
@@ -2156,7 +2156,13 @@
       },
       "fireHazard": 0,
       "wui": "intermix",
-      "milestones": [],
+      "milestones": [
+        {
+          "date": "2026-03-16",
+          "label": "Building permit filed",
+          "estimated": false
+        }
+      ],
       "stageSinceExact": true,
       "people": []
     },
@@ -3909,7 +3915,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "",
+      "description": "New Basement Bathrooms in Duplex (1 per unit) - Owner builder Basement Bathrooms in Duplex (1 per unit) - Owner builder.",
       "permitNumbers": [
         "B2619205BLDR",
         "B2619206ELEC",
@@ -7718,7 +7724,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "",
+      "description": "New Duplex - Owner Builder 6 Bedroom New Duplex with garage, uncovered deck, covered deck, covered entry area, and air conditioning.",
       "permitNumbers": [
         "B2609463BLDR",
         "B2617918PLMB",
@@ -7867,7 +7873,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "",
+      "description": "New SFR and attached ADU - One family house detached with attached ADU 6 Bedroom New SFR and attached ADU - One family house detached with attached ADU with, and air conditioning.",
       "permitNumbers": [
         "B2617887BLDR"
       ],
@@ -9131,7 +9137,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "",
+      "description": "New Duplex - CHECK BUILDER STATUS 4 Bedroom New Duplex with garage, unfinished basement, covered entry area, and air conditioning.",
       "permitNumbers": [
         "B2615612BLDR"
       ],
@@ -10854,7 +10860,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "",
+      "description": "New Duplex - Owner Builder 6 Bedroom New Duplex with, covered entry area, and air conditioning.",
       "permitNumbers": [
         "B2609293BLDR",
         "Z26-339BLA",
@@ -12549,7 +12555,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "",
+      "description": "New Duplex Duplex with 4 bedrooms.",
       "permitNumbers": [
         "B2605678BLDR",
         "P2603948SEFC",
@@ -13102,12 +13108,12 @@
       "permitNumbers": [
         "B2515401BLDC",
         "B2515403BLDC",
-        "P2604653WTAP",
-        "P2604654WMTR",
-        "P2604655SEFC",
         "P2604656SEFC",
         "P2604657WTAP",
         "P2604658WMTR",
+        "P2604653WTAP",
+        "P2604654WMTR",
+        "P2604655SEFC",
         "B2612205ELEC",
         "B2613860PLMB",
         "B2613861MECH",
@@ -13131,27 +13137,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BCN&capID2=00000&capID3=00413&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "P2604653WTAP",
-          "type": "Water Tap Permit",
-          "status": "Issued",
-          "opened": "2026-08-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00430&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604654WMTR",
-          "type": "Water Meter Permit",
-          "status": "Issued",
-          "opened": "2026-08-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00266&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604655SEFC",
-          "type": "Sewer Full Connect",
-          "status": "Issued",
-          "opened": "2026-08-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01712&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "P2604656SEFC",
           "type": "Sewer Full Connect",
           "status": "Pending",
@@ -13171,6 +13156,27 @@
           "status": "Pending",
           "opened": "2026-08-14",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00267&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604653WTAP",
+          "type": "Water Tap Permit",
+          "status": "Issued",
+          "opened": "2026-08-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00430&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604654WMTR",
+          "type": "Water Meter Permit",
+          "status": "Issued",
+          "opened": "2026-08-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00266&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604655SEFC",
+          "type": "Sewer Full Connect",
+          "status": "Issued",
+          "opened": "2026-08-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01712&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2612205ELEC",
@@ -14060,7 +14066,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "",
+      "description": "New Duplex Owner Builder 6 Bedroom New Duplex with garage, covered entry area, and air conditioning. Each unit has x3 bedrooms.",
       "permitNumbers": [
         "B2603863BLDR",
         "P2602821SEBL",
@@ -14879,7 +14885,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "",
+      "description": "New Duplex - Owner Builder - 2018 IRC Review 2018 IRC Review -New 6 Bedroom Duplex with garage, uncovered deck, and air conditioning. OWNER-BUILDER: CANNOT SELL WITHIN YEAR OF ISSUANCE.",
       "permitNumbers": [
         "B2404115BLDR",
         "P2504774SEBL",
@@ -15597,7 +15603,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "",
+      "description": "New Duplex- 2230 & 2232 W York Ave. Duplex added to the rear yard of an existing residence. The scope of work includes full construction and site development as depicted in the plans and specifications.",
       "permitNumbers": [
         "B2602761BLDR",
         "P2503602SERE",
@@ -16425,7 +16431,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "",
+      "description": "New Duplex - detached- 382 E 8th Ave Unit A & B-URBAN EMPIRE HOMES LLC The construction of Duplex in the rear yard of an existing residence. The scope includes construction and site developments as depicted in the plans and specifications.",
       "permitNumbers": [
         "B2602760BLDR",
         "P2602073WTAP",
@@ -16985,7 +16991,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "Becirovic Short Plat Dividing parcel 35342.1121 into 2 parcels, and splitting the currently under construction duplex into 2 units.",
+      "description": "New Duplex - Owner Builder 6 Bedroom New Duplex with garage, covered deck, and air conditioning. Becirovic Short Plat Dividing parcel 35342.1121 into 2 parcels, and splitting the currently under construction duplex into 2 units.",
       "permitNumbers": [
         "B2508146BLDR",
         "B26M0065PDEV",
@@ -20097,7 +20103,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "",
+      "description": "Duplex remodel Install of electrical, plumbing, new heating system, insulation, drywall and roofing.",
       "permitNumbers": [
         "B2607148BLDR",
         "B2603904DEMO"
@@ -21326,6 +21332,152 @@
       "people": []
     },
     {
+      "id": "city-b2606128bldr",
+      "name": "Townhomes in Nevada Heights",
+      "address": "",
+      "neighborhood": "Nevada Heights",
+      "parcelId": "36323.3001",
+      "lat": 47.70629833424261,
+      "lng": -117.41000648728937,
+      "status": "Complete",
+      "statusUpdated": "2026-04-27",
+      "stageSource": "city permit records: every building permit is finaled",
+      "lastVerified": "2026-12-05",
+      "projectType": "Townhomes",
+      "units": 2,
+      "unitsSource": "permit description",
+      "stories": null,
+      "description": "New SFR ATTACHED TOWNHOME - RUD EMPIRE HOMES INC 3 bedroom attached town home, created from previously approved Duplex under permit B2510598BLDR and subdivided prior to final inspection under Z26-105FSP on 2/18/26Created to capture as now an Attached SFR on separate Parcel 36323.3001. CONTRACTOR RELICENSED FROM RUD EMPIRE HOMES TO RUD EMPIRE LLC; IF PERMIT EXPIRES AFTER 2/28/27, MUST TRANSFER PERMIT TO UPDATED BUSINESS LICENSE.",
+      "permitNumbers": [
+        "B2606128BLDR",
+        "P2602060SEFC"
+      ],
+      "permits": [
+        {
+          "id": "B2606128BLDR",
+          "type": "Residential Building Permit",
+          "status": "CO Final",
+          "opened": "2026-04-27",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BRN&capID2=00000&capID3=00459&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2602060SEFC",
+          "type": "Sewer Full Connect",
+          "status": "Final",
+          "opened": "2026-04-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=00738&agencyCode=SPOKANE&IsToShowInspection="
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Complete",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Townhomes (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "2",
+          "kind": "text"
+        },
+        {
+          "label": "Permit application",
+          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BRN&capID2=00000&capID3=00459&agencyCode=SPOKANE&IsToShowInspection=",
+          "kind": "link"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane permit records",
+          "kind": "text"
+        }
+      ],
+      "buildingType": "Townhomes",
+      "buildingTypeInferred": true,
+      "middleHousing": true,
+      "neighborhoodCouncil": "Nevada Heights",
+      "councilDistrict": 1,
+      "parcels": [
+        "36323.3001"
+      ],
+      "acres": 0.06,
+      "homesPerAcre": 33.3,
+      "zone": "GC-70",
+      "zoneBase": "GC",
+      "zoneGroup": "Commercial & mixed use",
+      "zoneName": "General Commercial",
+      "transitMiles": 0.11,
+      "transitStop": "Division @ Rowan (Franklin Park)",
+      "transitRoutes": [
+        "25"
+      ],
+      "siteUse": "Single-family home",
+      "siteUseWhen": "before",
+      "landValue": 40000,
+      "landValueYear": 2027,
+      "walk": {
+        "grocery": 2,
+        "school": 2,
+        "park": 2,
+        "library": 0,
+        "food": 17,
+        "nearestGrocery": {
+          "name": "Trader Joe's",
+          "miles": 0.2
+        }
+      },
+      "svPano": "d8PWGZTEWTNhEODnMtAEGQ",
+      "svHeading": 355,
+      "svDate": "2025-07",
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": false,
+      "qct": false,
+      "tract": "53063000400",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.4583,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 1132.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.2052,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": 0.0192,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [
+        {
+          "date": "2026-04-27",
+          "label": "Building permit filed",
+          "estimated": false
+        }
+      ],
+      "stageSinceExact": false,
+      "people": []
+    },
+    {
       "id": "city-b2605737bldr",
       "name": "New address for Parcel A on Z25-325BLA House + ADU",
       "address": "New address for Parcel A on Z25-325BLA",
@@ -22076,7 +22228,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "",
+      "description": "To Continue B2308879BLDR New Duplex - Owner Builder New 5 Bedroom New Duplex with 2 covered deck(s), carport, and air conditioning.Revision on 03/02/2026 to revise rear uncovered rear deck to a covered rear deck and larger approx. 52sqft. Carport to be permitted separately Owner-builder - no intent to sell within year of issuance of CO OWNER BUILDER - no intent to sell within year of CO.",
       "permitNumbers": [
         "B2605288BLDR",
         "B2422754PLMB",
@@ -22552,7 +22704,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "",
+      "description": "New Duplex - OWNER/BUILDER 5 Bedroom New Duplex with garage, bonus room, covered entry area, and air conditioning. OWNER-BUILDER: CANNOT SELL WITHIN 1 YEAR OF CO ISSUANCE.",
       "permitNumbers": [
         "B2504431BLDR",
         "P2601742SEFC",
@@ -24415,7 +24567,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "",
+      "description": "New Duplex 6 Bedroom New Duplex with covered deck, and air conditioning.",
       "permitNumbers": [
         "B2417372BLDR",
         "P2504655WARE",
@@ -26553,7 +26705,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "",
+      "description": "New Duplex - Owner Builder 6 Bedroom New Duplex with garage, covered deck, covered entry area, and air conditioning. OWNER-BUILDER: CANNOT SELL WITHIN 1 YEAR OF CO ISSUANCE.",
       "permitNumbers": [
         "B2506876BLDR",
         "B2601310FENC",
@@ -26747,23 +26899,23 @@
         "B2510514BLDR",
         "B2510834BLDR",
         "B2510838BLDR",
+        "P2507070SEFC",
+        "P2507072WTAP",
+        "P2507073WTAP",
         "P2507068SEFC",
         "P2507071WTAP",
         "P2507074WMTR",
         "P2507075WMTR",
         "P2507076WMTR",
-        "P2507070SEFC",
-        "P2507072WTAP",
-        "P2507073WTAP",
         "B2601486ELEC",
         "B2605082MECH",
-        "B2605081MECH",
         "B2605083MECH",
+        "B2605081MECH",
         "B2606350ELEC",
         "B2606351ELEC",
         "B2607120PLMB",
-        "B2607119PLMB",
-        "B2607121PLMB"
+        "B2607121PLMB",
+        "B2607119PLMB"
       ],
       "permits": [
         {
@@ -26786,6 +26938,27 @@
           "status": "Issued",
           "opened": "2025-07-01",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=00752&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2507070SEFC",
+          "type": "Sewer Full Connect",
+          "status": "Final",
+          "opened": "2025-12-29",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PSB&capID2=00000&capID3=02589&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2507072WTAP",
+          "type": "Water Tap Permit",
+          "status": "Final",
+          "opened": "2025-12-29",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00661&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2507073WTAP",
+          "type": "Water Tap Permit",
+          "status": "Final",
+          "opened": "2025-12-29",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00662&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "P2507068SEFC",
@@ -26823,27 +26996,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWM&capID2=00000&capID3=00495&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "P2507070SEFC",
-          "type": "Sewer Full Connect",
-          "status": "Final",
-          "opened": "2025-12-29",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PSB&capID2=00000&capID3=02589&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2507072WTAP",
-          "type": "Water Tap Permit",
-          "status": "Final",
-          "opened": "2025-12-29",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00661&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2507073WTAP",
-          "type": "Water Tap Permit",
-          "status": "Final",
-          "opened": "2025-12-29",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00662&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2601486ELEC",
           "type": "Electrical ePermit-New Bldgs & Addtns",
           "status": "Issued",
@@ -26858,18 +27010,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01379&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2605081MECH",
-          "type": "Mechanical Permit",
-          "status": "Issued",
-          "opened": "2026-04-09",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01378&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2605083MECH",
           "type": "Mechanical Permit",
           "status": "Issued",
           "opened": "2026-04-09",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01380&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2605081MECH",
+          "type": "Mechanical Permit",
+          "status": "Issued",
+          "opened": "2026-04-09",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01378&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2606350ELEC",
@@ -26893,18 +27045,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00425&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2607119PLMB",
-          "type": "Plumbing Permit",
-          "status": "Issued",
-          "opened": "2026-05-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00424&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2607121PLMB",
           "type": "Plumbing Permit",
           "status": "Issued",
           "opened": "2026-05-14",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00426&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2607119PLMB",
+          "type": "Plumbing Permit",
+          "status": "Issued",
+          "opened": "2026-05-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00424&agencyCode=SPOKANE&IsToShowInspection="
         }
       ],
       "drbFile": "",
@@ -27500,11 +27652,11 @@
       "statusUpdated": "2026-01-23",
       "stageSource": "city permit records: every building permit is finaled",
       "lastVerified": "2026-12-05",
-      "projectType": "Conversion or addition",
+      "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "Conversion SFR to DUPLEX-Owner Builder.",
+      "description": "COU SFR to DUPLEX-Owner Builder COU SFR to DUPLEX - Update Residential House with egress compliant windows, stairs, update finishes throughout. Add 2nd unit in the basement, 2 bedrooms, kitchen, restroom and egress windows.",
       "permitNumbers": [
         "B2601049BLDR",
         "P2506150SERE",
@@ -27589,7 +27741,7 @@
         {
           "kind": "text",
           "label": "Building type",
-          "value": "Conversion or addition"
+          "value": "Duplex (middle housing)"
         },
         {
           "label": "Housing units",
@@ -27607,9 +27759,9 @@
           "kind": "text"
         }
       ],
-      "buildingType": "Conversion or addition",
+      "buildingType": "Duplex",
       "buildingTypeInferred": true,
-      "middleHousing": false,
+      "middleHousing": true,
       "neighborhoodCouncil": "Logan",
       "councilDistrict": 1,
       "parcels": [
@@ -28775,7 +28927,7 @@
       "units": 4,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "",
+      "description": "New Duplex - URBAN EMPIRE HOMES LLC 4 Bedroom New Duplex with uncovered deck. New Duplex - URBAN EMPIRE HOMES LLC 4 Bedroom New Duplex with covered entry area.",
       "permitNumbers": [
         "B2511463BLDR",
         "B2511464BLDR",
@@ -29876,7 +30028,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "",
+      "description": "New Duplex 4 Bedroom New Duplex with covered deck.",
       "permitNumbers": [
         "B2510792BLDR",
         "B2508488RFSW",
@@ -30110,136 +30262,6 @@
           "estimated": true
         }
       ],
-      "stageSinceExact": false,
-      "people": []
-    },
-    {
-      "id": "plat-everett-ave",
-      "name": "Everett Ave",
-      "address": "27 E Everett Ave",
-      "neighborhood": "Nevada Heights",
-      "parcelId": "36323.3001",
-      "lat": 47.706362999999996,
-      "lng": -117.40997382103322,
-      "status": "Applied",
-      "statusUpdated": "2025-11-25",
-      "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-05",
-      "units": 1,
-      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
-      "stories": null,
-      "description": "A 2-lot short plat, dividing land for 1 new home.",
-      "permitNumbers": [],
-      "permits": [],
-      "drbFile": "",
-      "imageUrl": "",
-      "imageCredit": "",
-      "docUrl": "",
-      "docLabel": "",
-      "sourceUrls": [],
-      "autoAdded": true,
-      "fields": [
-        {
-          "label": "Stage",
-          "value": "Applied",
-          "kind": "text"
-        },
-        {
-          "kind": "text",
-          "label": "Building type",
-          "value": "Short plat (middle housing)"
-        },
-        {
-          "label": "Housing units",
-          "value": "1",
-          "kind": "text"
-        },
-        {
-          "label": "Plat",
-          "value": "Everett Ave: 2-lot short plat; preliminary plat on file",
-          "kind": "text"
-        },
-        {
-          "label": "Source",
-          "value": "City of Spokane permit and plat maps",
-          "kind": "text"
-        }
-      ],
-      "shortPlat": true,
-      "unitsEstimated": true,
-      "plat": {
-        "name": "Everett Ave",
-        "lots": 2,
-        "type": "SP",
-        "finalDate": ""
-      },
-      "buildingType": "Short plat",
-      "buildingTypeInferred": true,
-      "middleHousing": true,
-      "projectType": "Short plat",
-      "neighborhoodCouncil": "Nevada Heights",
-      "councilDistrict": 1,
-      "parcels": [
-        "36323.3001"
-      ],
-      "acres": 0.06,
-      "homesPerAcre": 16.7,
-      "zone": "GC-70",
-      "zoneBase": "GC",
-      "zoneGroup": "Commercial & mixed use",
-      "zoneName": "General Commercial",
-      "transitMiles": 0.11,
-      "transitStop": "Division @ Rowan (Franklin Park)",
-      "transitRoutes": [
-        "25"
-      ],
-      "siteUse": "Single-family home",
-      "siteUseWhen": "now",
-      "landValue": 40000,
-      "landValueYear": 2027,
-      "walk": {
-        "grocery": 2,
-        "school": 2,
-        "park": 2,
-        "library": 0,
-        "food": 17,
-        "nearestGrocery": {
-          "name": "Trader Joe's",
-          "miles": 0.2
-        }
-      },
-      "svPano": "d8PWGZTEWTNhEODnMtAEGQ",
-      "svHeading": 1,
-      "svDate": "2025-07",
-      "historicDistrict": "",
-      "mfteArea": "STIA",
-      "oz2": false,
-      "qct": false,
-      "tract": "53063000400",
-      "tractFacts": {
-        "vintage": "ACS 2020\u20132024",
-        "rows": {
-          "renterShare": {
-            "tract": 0.4583,
-            "city": 0.4117
-          },
-          "medianRent": {
-            "tract": 1132.0,
-            "city": 1215.0
-          },
-          "rentBurden": {
-            "tract": 0.2052,
-            "city": 0.5291
-          },
-          "popChange": {
-            "tract": 0.0192,
-            "city": 0.0961
-          }
-        }
-      },
-      "fireHazard": 0,
-      "wui": "",
-      "milestones": [],
       "stageSinceExact": false,
       "people": []
     },
@@ -33767,7 +33789,7 @@
       "units": 9,
       "unitsSource": "permit description",
       "stories": 2,
-      "description": "Buth Townhouses 4 New Townhouses, 2 stories above grade. All trade permits to be pulled separately. New 3 Unit Townhouse - BUILDING B - OWNER/BUILDER 3 Unit Townhouse. Signature Holdings Townhomes New construction 4-unit under new codes. Buth Townhouses 4 new townhouse buildings, 12 units total.",
+      "description": "Buth Townhouses 4 New Townhouses, 2 stories above grade. All trade permits to be pulled separately. New Duplex - BUILDING A - OWNER/BUILDER 4 Bedroom New Duplex with garage, covered deck, covered entry area, and air conditioning. New 3 Unit Townhouse - BUILDING B - OWNER/BUILDER 3 Unit Townhouse. Signature Holdings Townhomes New construction 4-unit under new codes. Buth Townhouses 4 new townhouse buildings, 12 units total.",
       "permitNumbers": [
         "B2500228BLDC",
         "B2603476BLDR",
@@ -37419,7 +37441,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "",
+      "description": "New Duplex - Owner Builder 6 Bedroom New Duplex with air conditioning. Owner builder, may not sell within one year of CO issuance.",
       "permitNumbers": [
         "B2502922BLDR",
         "P2502704WMTR",
@@ -40689,9 +40711,9 @@
         "P2403194WTAP",
         "P2403195WTAP",
         "P2403202WTAP",
-        "P2406685WMTR",
         "P2406687WMTR",
         "P2406688WMTR",
+        "P2406685WMTR",
         "P2407061SEBL",
         "P2407064SEBL",
         "P2500092SEBL",
@@ -40721,20 +40743,20 @@
         "B2505287PLMB",
         "B2505518ELEC",
         "B2505580ELEC",
-        "B2505609ELEC",
         "B2505601PLMB",
+        "B2505609ELEC",
         "B2506136ELEC",
         "B2506311PLMB",
         "B2506948ELEC",
         "B2506949ELEC",
         "B2506923PLMB",
         "B2507854MECH",
+        "B2508054MECH",
         "B2508056MECH",
         "B2508053MECH",
+        "B2508035PLMB",
         "B2508009MECH",
         "B2508055MECH",
-        "B2508035PLMB",
-        "B2508054MECH",
         "B2510197PLMB",
         "B2510199PLMB",
         "B2510200PLMB",
@@ -40755,12 +40777,12 @@
         "B2517394ELEC",
         "B2518501PLMB",
         "B2518502PLMB",
-        "B2518582PLMB",
         "B2518580PLMB",
+        "B2518582PLMB",
         "B2518979MECH",
         "B2518981MECH",
-        "B2519049MECH",
         "B2519048MECH",
+        "B2519049MECH",
         "B2519149MECH",
         "B2519150MECH",
         "B2519151MECH",
@@ -41127,13 +41149,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=24PWT&capID2=00000&capID3=00255&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "P2406685WMTR",
-          "type": "Water Meter Permit",
-          "status": "Final",
-          "opened": "2024-11-25",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=24PWM&capID2=00000&capID3=00550&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "P2406687WMTR",
           "type": "Water Meter Permit",
           "status": "Final",
@@ -41146,6 +41161,13 @@
           "status": "Final",
           "opened": "2024-11-25",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=24PWM&capID2=00000&capID3=00553&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2406685WMTR",
+          "type": "Water Meter Permit",
+          "status": "Final",
+          "opened": "2024-11-25",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=24PWM&capID2=00000&capID3=00550&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "P2407061SEBL",
@@ -41351,18 +41373,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=02190&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2505609ELEC",
-          "type": "Electrical ePermit-New Bldgs & Addtns",
-          "status": "Final",
-          "opened": "2025-04-08",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=02198&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2505601PLMB",
           "type": "Plumbing Permit",
           "status": "Final",
           "opened": "2025-04-08",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00346&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2505609ELEC",
+          "type": "Electrical ePermit-New Bldgs & Addtns",
+          "status": "Final",
+          "opened": "2025-04-08",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=02198&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2506136ELEC",
@@ -41407,6 +41429,13 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01905&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
+          "id": "B2508054MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-05-19",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01956&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
           "id": "B2508056MECH",
           "type": "Mechanical Permit",
           "status": "Final",
@@ -41421,6 +41450,13 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01955&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
+          "id": "B2508035PLMB",
+          "type": "Plumbing Permit",
+          "status": "Final",
+          "opened": "2025-05-19",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00502&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
           "id": "B2508009MECH",
           "type": "Mechanical Permit",
           "status": "Closed",
@@ -41433,20 +41469,6 @@
           "status": "Closed",
           "opened": "2025-05-19",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01957&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2508035PLMB",
-          "type": "Plumbing Permit",
-          "status": "Final",
-          "opened": "2025-05-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00502&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2508054MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-05-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01956&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2510197PLMB",
@@ -41589,18 +41611,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01152&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2518582PLMB",
-          "type": "Plumbing Permit",
-          "status": "Issued",
-          "opened": "2025-11-06",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01156&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2518580PLMB",
           "type": "Plumbing Permit",
           "status": "Final",
           "opened": "2025-11-06",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01155&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2518582PLMB",
+          "type": "Plumbing Permit",
+          "status": "Issued",
+          "opened": "2025-11-06",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01156&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2518979MECH",
@@ -41617,18 +41639,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04796&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2519049MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-11-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04824&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2519048MECH",
           "type": "Mechanical Permit",
           "status": "Final",
           "opened": "2025-11-14",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04823&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2519049MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-11-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04824&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2519149MECH",
@@ -44080,7 +44102,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "",
+      "description": "New Duplex - Detached Building with 2 units -SUPERIOR HOMES INC 8 Bedroom New Duplex - detached building with 2 units. Each unit has an attached garage, uncovered deck, covered entry area, and air conditioning. Separate permits required for any electrical, mechanical, or plumbing work.",
       "permitNumbers": [
         "B2406272BLDR",
         "P2404517WMTR",
@@ -51738,7 +51760,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "",
+      "description": "New Duplex - Owner Builder 6 Bedroom New Duplex with bonus room, and air conditioning. OWNER-BUILDER: CANNOT SELL WITHIN YEAR OF ISSUANCE.",
       "permitNumbers": [
         "B2321443BLDR",
         "P2401916PDEV"
