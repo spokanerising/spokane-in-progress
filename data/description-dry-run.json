@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-05T21:35:22+00:00",
+ "builtAt": "2026-12-05T21:37:11+00:00",
  "prompt": "3",
  "models": [
   "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
@@ -7,12 +7,12 @@
  ],
  "stats": {
   "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
-   "ok": 85,
-   "rejected": 59
+   "ok": 97,
+   "rejected": 47
   },
   "@cf/google/gemma-4-26b-a4b-it": {
-   "ok": 100,
-   "rejected": 44
+   "ok": 115,
+   "rejected": 29
   }
  },
  "stopped": {},
@@ -316,12 +316,12 @@
     "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
      "output": "A new fourplex with associated site work, a two-story building.",
      "name": null,
-     "reason": "dropped number 14, 3005"
+     "reason": "dropped number 14"
     },
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "A new two-story fourplex with associated site work.",
      "name": null,
-     "reason": "dropped number 14, 3005"
+     "reason": "dropped number 14"
     }
    }
   },
@@ -367,12 +367,12 @@
     "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
      "output": "A short plat with four homes, plus site improvements, including removing a shop and an existing manufactured home, with potential for a second phase adding two to four more homes.",
      "name": null,
-     "reason": "dropped number 1, 145, 4111"
+     "reason": "dropped number 1, 145"
     },
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "Phase 1 includes installing 145ft and placing four homes while the existing manufactured home remains and the current shop is removed. A possible second phase would remove the manufactured home and add two to four additional homes.",
      "name": null,
-     "reason": "dropped number 4111"
+     "reason": null
     }
    }
   },
@@ -435,12 +435,12 @@
     "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
      "output": "A new development with four to six homes to replace a destroyed structure.",
      "name": null,
-     "reason": "dropped number 26, 4406"
+     "reason": null
     },
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "A new 4- to 6-unit multifamily development to replace a structure destroyed by the Complex Fires.",
      "name": null,
-     "reason": "dropped number 26, 4406"
+     "reason": null
     }
    }
   },
@@ -486,12 +486,12 @@
     "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
      "output": "A new three-unit townhouse building with two-story homes.",
      "name": null,
-     "reason": "dropped number 10, 3199"
+     "reason": "dropped number 3"
     },
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "A new two-story townhouse building with three homes.",
      "name": null,
-     "reason": "dropped number 10, 3199"
+     "reason": "dropped number 3"
     }
    }
   },
@@ -520,12 +520,12 @@
     "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
      "output": "A hotel remodel with 22 units, totaling 10,000 square feet.",
      "name": null,
-     "reason": "dropped number 2"
+     "reason": null
     },
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "A 10,000sf hotel remodel with 22 homes.",
      "name": null,
-     "reason": "dropped number 2"
+     "reason": null
     }
    }
   },
@@ -554,12 +554,12 @@
     "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
      "output": "A new construction of four three-story townhouses.",
      "name": null,
-     "reason": "dropped number 4"
+     "reason": null
     },
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "A new construction of four three-story townhouses.",
      "name": null,
-     "reason": "dropped number 4"
+     "reason": null
     }
    }
   },
@@ -639,12 +639,12 @@
     "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
      "output": "A new three-story multifamily building with 18 homes, parking, and site improvements.",
      "name": null,
-     "reason": "dropped number 2"
+     "reason": null
     },
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "A new three-story multifamily building with 18 homes, parking, and site improvements.",
      "name": null,
-     "reason": "dropped number 2"
+     "reason": null
     }
    }
   },
@@ -673,12 +673,12 @@
     "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
      "output": "A conversion of a duplex into a triplex by finishing the basement as a separate unit.",
      "name": null,
-     "reason": "dropped number 720"
+     "reason": null
     },
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "A change of use to convert the unfinished basement of a duplex into a separate unit, creating a triplex.",
      "name": null,
-     "reason": "dropped number 720"
+     "reason": null
     }
    }
   },
@@ -775,7 +775,7 @@
     "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
      "output": "A new duplex added to the rear yard of an existing residence.",
      "name": null,
-     "reason": "dropped number 2230, 2232"
+     "reason": "dropped number 2230"
     },
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "A new duplex at 2230 & 2232 W York Ave. added to the rear yard of an existing residence.",
@@ -826,12 +826,12 @@
     "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
      "output": "A new detached duplex built in the rear yard of an existing residence, with associated site developments.",
      "name": null,
-     "reason": "dropped number 8, 382"
+     "reason": null
     },
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "A new detached duplex in the rear yard of an existing residence, including site developments.",
      "name": null,
-     "reason": "dropped number 8, 382"
+     "reason": null
     }
    }
   },
@@ -860,12 +860,12 @@
     "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
      "output": "Removal of an existing residence and construction of two new townhouses with parking.",
      "name": null,
-     "reason": "dropped number 914"
+     "reason": null
     },
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "Removal of an existing residence to construct two new townhouses with parking.",
      "name": null,
-     "reason": "dropped number 914"
+     "reason": null
     }
    }
   },
@@ -911,7 +911,7 @@
     "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
      "output": "A new two-story fourplex building.",
      "name": null,
-     "reason": "dropped number 4"
+     "reason": null
     },
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "A new two-story fourplex.",
@@ -945,12 +945,12 @@
     "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
      "output": "A new fourplex.",
      "name": null,
-     "reason": "dropped number 5, 1830"
+     "reason": null
     },
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "A new fourplex.",
      "name": null,
-     "reason": "dropped number 5, 1830"
+     "reason": null
     }
    }
   },
@@ -1370,12 +1370,12 @@
     "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
      "output": "A new fourplex multi-family building with four two-bedroom homes, a studio ADU, and a two-car detached garage.",
      "name": null,
-     "reason": "dropped number 12, 560, 900, 1125, 1320"
+     "reason": "dropped number 560, 900"
     },
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "A new fourplex multifamily building with four 2BR homes of approximately 900SF each, a studio ADU of approximately 560SF, and a 2-car detached garage.",
      "name": null,
-     "reason": "dropped number 12, 1125, 1320"
+     "reason": null
     }
    }
   },
@@ -1421,12 +1421,12 @@
     "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
      "output": "A two-level parking garage with apartments and condos above, built over a 90 by 100 foot parking lot.",
      "name": null,
-     "reason": "dropped number 7"
+     "reason": "dropped number 2"
     },
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "A two-level parking garage addition over a 90 x 100 ft parking lot, with apartments/condos above the two-story garage.",
      "name": null,
-     "reason": "dropped number 7"
+     "reason": null
     }
    }
   },
@@ -1659,12 +1659,12 @@
     "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
      "output": "A new infill housing project on a single-family home lot, with attached townhouse-style apartments, totaling approximately 5,000 square feet.",
      "name": null,
-     "reason": "dropped number 8"
+     "reason": null
     },
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "New infill housing of approximately 5000gsf on an R1 zoned lot with an existing single-family house, consisting of attached townhouse style apartments.",
      "name": null,
-     "reason": "dropped number 8"
+     "reason": null
     }
    }
   },
@@ -1749,7 +1749,7 @@
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "A phased development of four lots with multiple townhouses, including one eight-unit building, two three-unit buildings, and one duplex.",
      "name": null,
-     "reason": "dropped number 1, 2"
+     "reason": null
     }
    }
   },
@@ -1851,7 +1851,7 @@
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "Two two-story duplexes.",
      "name": null,
-     "reason": null
+     "reason": "dropped number 2"
     }
    }
   },
@@ -1863,12 +1863,12 @@
     "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
      "output": "A boundary line adjustment of three parcels, followed by the construction of three sixplex buildings, with 18 parking spaces.",
      "name": null,
-     "reason": "dropped number 1517"
+     "reason": null
     },
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "A boundary line adjustment of three parcels to build three sixplexes with 18 parking spaces.",
      "name": null,
-     "reason": "dropped number 1517"
+     "reason": null
     }
    }
   },
@@ -2135,12 +2135,12 @@
     "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
      "output": "A new five-story podium building with 85 homes, plus a parking garage and residential common areas.",
      "name": null,
-     "reason": "dropped number 1, 2, 3, 9644"
+     "reason": "dropped number 1, 9644"
     },
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "A new 5-story podium building with 85 homes and 9,964 GSF of total building area.",
      "name": null,
-     "reason": "dropped number 1, 2, 3, 9644"
+     "reason": "dropped number 1, 9644"
     }
    }
   },
@@ -2412,7 +2412,7 @@
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "Two new three-story apartment buildings with 24 homes each and site work.",
      "name": null,
-     "reason": "dropped number 1618, 1622"
+     "reason": null
     }
    }
   },
@@ -2424,12 +2424,12 @@
     "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
      "output": "Installation of four manufactured homes, each with three bedrooms and two bathrooms.",
      "name": null,
-     "reason": "dropped number 528"
+     "reason": null
     },
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "Site preparation and installation of four 3-bedroom, 2-bath manufactured homes.",
      "name": null,
-     "reason": "dropped number 528"
+     "reason": null
     }
    }
   },

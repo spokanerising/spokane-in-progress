@@ -84,7 +84,7 @@
   "projectName": "Walter Fourplex",
   "prompt": "3",
   "raw": "NAME: Walter Fourplex\nTEXT: A new fourplex with associated site work, a two-story building.",
-  "reason": "dropped number 14, 3005",
+  "reason": "dropped number 14",
   "source": "3005 E 14th 4 Plex New 4plex with associated site work. This will be a two story building. Walter 4-Plex New MFR 4-plex. 14th Ave Fourplex & ADU New fourplex."
  },
  "0a8eb798cec938b38c9d": {
@@ -139,7 +139,7 @@
   "projectName": "Duplex Haven at Sinto (2-duplexes)",
   "prompt": "3",
   "raw": "NAME: Duplex Haven at Sinto\nTEXT: Two two-story duplexes.",
-  "reason": null,
+  "reason": "dropped number 2",
   "source": "2 Plex Haven at Sinto 2, 2 story Duplex units."
  },
  "0e078fd9fe1304b9286a": {
@@ -205,7 +205,7 @@
   "projectName": "380 E 8th Ave Duplex",
   "prompt": "3",
   "raw": "NAME: none\nTEXT: A new detached duplex in the rear yard of an existing residence, including site developments.",
-  "reason": "dropped number 8, 382",
+  "reason": null,
   "source": "New Duplex - detached- 382 E 8th Ave Unit A & B-URBAN EMPIRE HOMES LLC The construction of Duplex in the rear yard of an existing residence. The scope includes construction and site developments as depicted in the plans and specifications."
  },
  "11728d4a392e423e9473": {
@@ -216,7 +216,7 @@
   "projectName": "Two Main Suites",
   "prompt": "3",
   "raw": "NAME: Two Main Suites\nTEXT: A 10,000sf hotel remodel with 22 homes.",
-  "reason": "dropped number 2",
+  "reason": null,
   "source": "Two Main Suites 10,000sf of hotel remodel (22 units)."
  },
  "11d86ef51aa2cf6d8f6d": {
@@ -326,7 +326,7 @@
   "projectName": "Fourplex",
   "prompt": "3",
   "raw": "NAME: Fourplex\nTEXT: A new fourplex multi-family building with four two-bedroom homes, a studio ADU, and a two-car detached garage.",
-  "reason": "dropped number 12, 560, 900, 1125, 1320",
+  "reason": "dropped number 560, 900",
   "source": "1320 W 12th Ave 4-Plex New construction of a 4-unit multi-family building (4x 2BR, ~900SF each) with studio ADU (~560SF) and 2-car detached garage on R-2 zoned lot within the Cannon Streetcar Suburb Historic District. Lot was recently segmented from 1125 S Cedar St."
  },
  "1b95534836def0aea2f5": {
@@ -579,7 +579,7 @@
   "projectName": "15th Ave Townhouses",
   "prompt": "3",
   "raw": "NAME: 15th Ave Townhouses\nTEXT: A new construction of four three-story townhouses.",
-  "reason": "dropped number 4",
+  "reason": null,
   "source": "New construction of four (4), three-story townhouse units."
  },
  "2cf0f1920a1a08d8b3b2": {
@@ -656,7 +656,7 @@
   "projectName": "007 Project",
   "prompt": "3",
   "raw": "NAME: 007 Project\nTEXT: A two-level parking garage addition over a 90 x 100 ft parking lot, with apartments/condos above the two-story garage.",
-  "reason": "dropped number 7",
+  "reason": null,
   "source": "007 Project The current parking lot is roughly 90 x 100 ft, and we would like to put a 2 leveled parking garage above that along with apartments/condos above the 2-story garage addition."
  },
  "3386507d0dcee006b07a": {
@@ -777,7 +777,7 @@
   "projectName": "528 East 2nd Residences",
   "prompt": "3",
   "raw": "NAME: 528 East 2nd Residences\nTEXT: Installation of four manufactured homes, each with three bedrooms and two bathrooms.",
-  "reason": "dropped number 528",
+  "reason": null,
   "source": "528 East 2nd Residences Site preparation and installation of four 3-bedroom 2 bath manufactured homes."
  },
  "3a3a6a0c37bd9d47d213": {
@@ -887,7 +887,7 @@
   "projectName": "3199 E 10th Ave Townhouses",
   "prompt": "3",
   "raw": "NAME: none\nTEXT: A new two-story townhouse building with three homes.",
-  "reason": "dropped number 10, 3199",
+  "reason": "dropped number 3",
   "source": "New 3 Unit Townhouse - 3199 E 10th 2 story and 3 unit townhouse building."
  },
  "41f27ee28de2b31b368c": {
@@ -1283,7 +1283,7 @@
   "projectName": "Atlantic Apartments",
   "prompt": "3",
   "raw": "NAME: Atlantic Apartments\nTEXT: A new 5-story podium building with 85 homes and 9,964 GSF of total building area.",
-  "reason": "dropped number 1, 2, 3, 9644",
+  "reason": "dropped number 1, 9644",
   "source": "Atlantic Apartments New podium building (5-story, Type VA over 1-story Type IA) with R-2 multifamily occupancy,S-2 open parking garage, A-3 assembly (residential common areas), and other S/B occupancies.(85) total units9,9644 GSF +/- total building area."
  },
  "655bc4331fa7f93383d5": {
@@ -1360,7 +1360,7 @@
   "projectName": "4111 Longfellow Multifamily",
   "prompt": "3",
   "raw": "NAME: none\nTEXT: Phase 1 includes installing 145ft and placing four homes while the existing manufactured home remains and the current shop is removed. A possible second phase would remove the manufactured home and add two to four additional homes.",
-  "reason": "dropped number 4111",
+  "reason": null,
   "source": "4111 Longfellow Multifamily Install 145ft and place 4 houses in phase 1 while the existing manufactured home remains. Remove shop currently on property. A possible second phase would remove the existing manufactured home and add 2-4 additional homes."
  },
  "6a66416a1b48fb5014af": {
@@ -1404,7 +1404,7 @@
   "projectName": "Walter Fourplex",
   "prompt": "3",
   "raw": "NAME: Walter Fourplex\nTEXT: A new two-story fourplex with associated site work.",
-  "reason": "dropped number 14, 3005",
+  "reason": "dropped number 14",
   "source": "3005 E 14th 4 Plex New 4plex with associated site work. This will be a two story building. Walter 4-Plex New MFR 4-plex. 14th Ave Fourplex & ADU New fourplex."
  },
  "6dac4b4cc39dbc6e6aeb": {
@@ -1448,7 +1448,7 @@
   "projectName": "Grove on Grand",
   "prompt": "3",
   "raw": "NAME: Grove On Grand\nTEXT: A boundary line adjustment of three parcels to build three sixplexes with 18 parking spaces.",
-  "reason": "dropped number 1517",
+  "reason": null,
   "source": "Grove On Grand Lot boundary adjustment of 3 parcels, then building three sixplexes similar to recent project at 1517 S Grand Blvd, 18 parking spaces."
  },
  "70b4d92a5ffda7d133c6": {
@@ -1580,7 +1580,7 @@
   "projectName": "3199 E 10th Ave Townhouses",
   "prompt": "3",
   "raw": "NAME: 3199 E 10th Ave Townhouses\nTEXT: A new three-unit townhouse building with two-story homes.",
-  "reason": "dropped number 10, 3199",
+  "reason": "dropped number 3",
   "source": "New 3 Unit Townhouse - 3199 E 10th 2 story and 3 unit townhouse building."
  },
  "7ba6d77a8f9978e705fa": {
@@ -1613,7 +1613,7 @@
   "projectName": "Fourplex",
   "prompt": "3",
   "raw": "NAME: 1320 W 12th Ave 4-Plex\nTEXT: A new fourplex multifamily building with four 2BR homes of approximately 900SF each, a studio ADU of approximately 560SF, and a 2-car detached garage.",
-  "reason": "dropped number 12, 1125, 1320",
+  "reason": null,
   "source": "1320 W 12th Ave 4-Plex New construction of a 4-unit multi-family building (4x 2BR, ~900SF each) with studio ADU (~560SF) and 2-car detached garage on R-2 zoned lot within the Cannon Streetcar Suburb Historic District. Lot was recently segmented from 1125 S Cedar St."
  },
  "7c6e771916a427b561ab": {
@@ -1657,7 +1657,7 @@
   "projectName": "Redband Multifamily Buildings C & D",
   "prompt": "3",
   "raw": "NAME: Redband MF Phase 2 Bldg C\nTEXT: Two new three-story apartment buildings with 24 homes each and site work.",
-  "reason": "dropped number 1618, 1622",
+  "reason": null,
   "source": "Redband MF Phase 2 Bldg C New 3 story 24-unit apartment building with site work. Address updated to 1622 N River Ridge Blvd. Redband MF Phase 2 Bldg D New 3 story 24-unit apartment building with site work. Address updated to 1618 N River Ridge Blvd."
  },
  "80b936dabb9d0576df5e": {
@@ -1668,7 +1668,7 @@
   "projectName": "Misty Townhomes",
   "prompt": "3",
   "raw": "NAME: none\nTEXT: A phased development of four lots with multiple townhouses, including one eight-unit building, two three-unit buildings, and one duplex.",
-  "reason": "dropped number 1, 2",
+  "reason": null,
   "source": "Misty Townhomes Four lots with multiple townhomes to be built as a phased development: One (1) 8-unit building; two (2) 3-unit buildings; and one (1) duplex."
  },
  "82120c83fa72a3330000": {
@@ -1778,7 +1778,7 @@
   "projectName": "720 S Lincoln Place Duplex to Triplex Conversion",
   "prompt": "3",
   "raw": "NAME: 720 S Lincoln Place Duplex to Triplex Conversion\nTEXT: A conversion of a duplex into a triplex by finishing the basement as a separate unit.",
-  "reason": "dropped number 720",
+  "reason": null,
   "source": "720 S Lincoln Place Duplex to Triplex COU Convert unfinished basement of duplex into a separate unit (triplex)."
  },
  "8a45da02261c9b10e817": {
@@ -1789,7 +1789,7 @@
   "projectName": "007 Project",
   "prompt": "3",
   "raw": "NAME: 007 Project\nTEXT: A two-level parking garage with apartments and condos above, built over a 90 by 100 foot parking lot.",
-  "reason": "dropped number 7",
+  "reason": "dropped number 2",
   "source": "007 Project The current parking lot is roughly 90 x 100 ft, and we would like to put a 2 leveled parking garage above that along with apartments/condos above the 2-story garage addition."
  },
  "8d403c1976367fcdf596": {
@@ -1800,7 +1800,7 @@
   "projectName": "Broadway Apartments",
   "prompt": "3",
   "raw": "NAME: none\nTEXT: A new three-story multifamily building with 18 homes, parking, and site improvements.",
-  "reason": "dropped number 2",
+  "reason": null,
   "source": "New Construction of a 3-story type VB R-2 Multi-Family building (18 dwelling units) with parking and other site improvements."
  },
  "8d61ab6e255167cffeeb": {
@@ -1877,7 +1877,7 @@
   "projectName": "4406 W Indian Trail Multifamily",
   "prompt": "3",
   "raw": "NAME: none\nTEXT: A new 4- to 6-unit multifamily development to replace a structure destroyed by the Complex Fires.",
-  "reason": "dropped number 26, 4406",
+  "reason": null,
   "source": "OT-FIRE-26 4406 W Indian Trail Multi-Family Build a new 4 to 6 unit development to replace a structure destroyed by the Complex Fires."
  },
  "92bee55aca5cd80c9ee5": {
@@ -1943,7 +1943,7 @@
   "projectName": "380 E 8th Ave Duplex",
   "prompt": "3",
   "raw": "NAME: 380 E 8th Ave Duplex\nTEXT: A new detached duplex built in the rear yard of an existing residence, with associated site developments.",
-  "reason": "dropped number 8, 382",
+  "reason": null,
   "source": "New Duplex - detached- 382 E 8th Ave Unit A & B-URBAN EMPIRE HOMES LLC The construction of Duplex in the rear yard of an existing residence. The scope includes construction and site developments as depicted in the plans and specifications."
  },
  "9464003cde8d5a2b11ac": {
@@ -1987,7 +1987,7 @@
   "projectName": "15th Ave Townhouses",
   "prompt": "3",
   "raw": "NAME: none\nTEXT: A new construction of four three-story townhouses.",
-  "reason": "dropped number 4",
+  "reason": null,
   "source": "New construction of four (4), three-story townhouse units."
  },
  "95a22a59250ef666084b": {
@@ -1998,7 +1998,7 @@
   "projectName": "2226 W York Ave Duplex",
   "prompt": "3",
   "raw": "NAME: 2226 W York Ave Duplex\nTEXT: A new duplex added to the rear yard of an existing residence.",
-  "reason": "dropped number 2230, 2232",
+  "reason": "dropped number 2230",
   "source": "New Duplex- 2230 & 2232 W York Ave. Duplex added to the rear yard of an existing residence. The scope of work includes full construction and site development as depicted in the plans and specifications."
  },
  "95a56c28709444a83641": {
@@ -2086,7 +2086,7 @@
   "projectName": "Grove on Grand",
   "prompt": "3",
   "raw": "NAME: Grove on Grand\nTEXT: A boundary line adjustment of three parcels, followed by the construction of three sixplex buildings, with 18 parking spaces.",
-  "reason": "dropped number 1517",
+  "reason": null,
   "source": "Grove On Grand Lot boundary adjustment of 3 parcels, then building three sixplexes similar to recent project at 1517 S Grand Blvd, 18 parking spaces."
  },
  "9b644ae12298a6fd53bd": {
@@ -2097,7 +2097,7 @@
   "projectName": "East 8th Infill Housing",
   "prompt": "3",
   "raw": "NAME: East 8th Infill Housing\nTEXT: A new infill housing project on a single-family home lot, with attached townhouse-style apartments, totaling approximately 5,000 square feet.",
-  "reason": "dropped number 8",
+  "reason": null,
   "source": "East 8th Infill Housing New infill housing of approximately 5000gsf on a R1 zoned lot with an existing single-family home. Attached housing (townhouse style apartments) construction type V-B and governed by the IRC; non-sprinklered."
  },
  "9d779ff4c29a0875eeb7": {
@@ -2119,7 +2119,7 @@
   "projectName": "East 8th Infill Housing",
   "prompt": "3",
   "raw": "NAME: East 8th Infill Housing\nTEXT: New infill housing of approximately 5000gsf on an R1 zoned lot with an existing single-family house, consisting of attached townhouse style apartments.",
-  "reason": "dropped number 8",
+  "reason": null,
   "source": "East 8th Infill Housing New infill housing of approximately 5000gsf on a R1 zoned lot with an existing single-family home. Attached housing (townhouse style apartments) construction type V-B and governed by the IRC; non-sprinklered."
  },
  "9ee2ce9d3e5d084fd1f0": {
@@ -2273,7 +2273,7 @@
   "projectName": "4406 W Indian Trail Multifamily",
   "prompt": "3",
   "raw": "NAME: 4406 W Indian Trail Multifamily\nTEXT: A new development with four to six homes to replace a destroyed structure.",
-  "reason": "dropped number 26, 4406",
+  "reason": null,
   "source": "OT-FIRE-26 4406 W Indian Trail Multi-Family Build a new 4 to 6 unit development to replace a structure destroyed by the Complex Fires."
  },
  "a6406cb159110eb98e6f": {
@@ -2295,7 +2295,7 @@
   "projectName": "914 W Nora Townhouses",
   "prompt": "3",
   "raw": "NAME: none\nTEXT: Removal of an existing residence to construct two new townhouses with parking.",
-  "reason": "dropped number 914",
+  "reason": null,
   "source": "914 W Nora Townhouses Remove existing residence, construct new townhouses (2) with parking."
  },
  "a88cf4f8b4fc64107e27": {
@@ -2394,7 +2394,7 @@
   "projectName": "South Pittsburg Fourplex",
   "prompt": "3",
   "raw": "NAME: South Pittsburg Fourplex\nTEXT: A new two-story fourplex building.",
-  "reason": "dropped number 4",
+  "reason": null,
   "source": "New construction for a single building 2 story - fourplex."
  },
  "adf8834a3fa19a560280": {
@@ -2427,7 +2427,7 @@
   "projectName": "Broadway Apartments",
   "prompt": "3",
   "raw": "NAME: Broadway Apartments\nTEXT: A new three-story multifamily building with 18 homes, parking, and site improvements.",
-  "reason": "dropped number 2",
+  "reason": null,
   "source": "New Construction of a 3-story type VB R-2 Multi-Family building (18 dwelling units) with parking and other site improvements."
  },
  "afcf546f504720452db8": {
@@ -2592,7 +2592,7 @@
   "projectName": "528 East 2nd Residences",
   "prompt": "3",
   "raw": "NAME: 528 East 2nd Residences\nTEXT: Site preparation and installation of four 3-bedroom, 2-bath manufactured homes.",
-  "reason": "dropped number 528",
+  "reason": null,
   "source": "528 East 2nd Residences Site preparation and installation of four 3-bedroom 2 bath manufactured homes."
  },
  "ba5a9b6a4818df65acf2": {
@@ -2746,7 +2746,7 @@
   "projectName": "4111 Longfellow Multifamily",
   "prompt": "3",
   "raw": "NAME: 4111 Longfellow Multifamily\nTEXT: A short plat with four homes, plus site improvements, including removing a shop and an existing manufactured home, with potential for a second phase adding two to four more homes.",
-  "reason": "dropped number 1, 145, 4111",
+  "reason": "dropped number 1, 145",
   "source": "4111 Longfellow Multifamily Install 145ft and place 4 houses in phase 1 while the existing manufactured home remains. Remove shop currently on property. A possible second phase would remove the existing manufactured home and add 2-4 additional homes."
  },
  "c40a6fe840b4f6178cc9": {
@@ -3109,7 +3109,7 @@
   "projectName": "720 S Lincoln Place Duplex to Triplex Conversion",
   "prompt": "3",
   "raw": "NAME: none\nTEXT: A change of use to convert the unfinished basement of a duplex into a separate unit, creating a triplex.",
-  "reason": "dropped number 720",
+  "reason": null,
   "source": "720 S Lincoln Place Duplex to Triplex COU Convert unfinished basement of duplex into a separate unit (triplex)."
  },
  "dca21e5d326c0d2be8c4": {
@@ -3142,7 +3142,7 @@
   "projectName": "5th Avenue Fourplex",
   "prompt": "3",
   "raw": "NAME: 1830 E 5th Fourplex\nTEXT: A new fourplex.",
-  "reason": "dropped number 5, 1830",
+  "reason": null,
   "source": "1830 E 5th Fourplex New construction. Fourplex."
  },
  "e3afb34993d9c40ec58d": {
@@ -3175,7 +3175,7 @@
   "projectName": "Atlantic Apartments",
   "prompt": "3",
   "raw": "NAME: Atlantic Apartments\nTEXT: A new five-story podium building with 85 homes, plus a parking garage and residential common areas.",
-  "reason": "dropped number 1, 2, 3, 9644",
+  "reason": "dropped number 1, 9644",
   "source": "Atlantic Apartments New podium building (5-story, Type VA over 1-story Type IA) with R-2 multifamily occupancy,S-2 open parking garage, A-3 assembly (residential common areas), and other S/B occupancies.(85) total units9,9644 GSF +/- total building area."
  },
  "e4fe172e2f8e36b80aad": {
@@ -3241,7 +3241,7 @@
   "projectName": "914 W Nora Townhouses",
   "prompt": "3",
   "raw": "NAME: 914 W Nora Townhouses\nTEXT: Removal of an existing residence and construction of two new townhouses with parking.",
-  "reason": "dropped number 914",
+  "reason": null,
   "source": "914 W Nora Townhouses Remove existing residence, construct new townhouses (2) with parking."
  },
  "ed2ce393cdb117339422": {
@@ -3384,7 +3384,7 @@
   "projectName": "Two Main Suites",
   "prompt": "3",
   "raw": "NAME: Two Main Suites\nTEXT: A hotel remodel with 22 units, totaling 10,000 square feet.",
-  "reason": "dropped number 2",
+  "reason": null,
   "source": "Two Main Suites 10,000sf of hotel remodel (22 units)."
  },
  "fa459b3df68898281dde": {
@@ -3417,7 +3417,7 @@
   "projectName": "5th Avenue Fourplex",
   "prompt": "3",
   "raw": "NAME: 5th Avenue Fourplex\nTEXT: A new fourplex.",
-  "reason": "dropped number 5, 1830",
+  "reason": null,
   "source": "1830 E 5th Fourplex New construction. Fourplex."
  },
  "fcba3835a3a1b55536d3": {
