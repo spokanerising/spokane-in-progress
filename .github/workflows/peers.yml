@@ -1,0 +1,42 @@
+name: Refresh peer-city comparison
+
+# How Spokane compares (issue #8): Census permits, households and population
+# for Spokane and its peers. See peers.py.
+on:
+  workflow_dispatch:
+  push:                     # while the #8 PR is open: run on its branch
+    branches: [peers-8]
+    paths:
+      - "peers.py"
+      - ".github/workflows/peers.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh            # shares the daily build's queue, so commits never collide
+  cancel-in-progress: false
+
+jobs:
+  peers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python3 peers.py --probe
+        env:
+          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+      - name: Save the results
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add data/peers-probe.txt
+          git diff --staged --quiet && exit 0
+          git commit -m "Peer-city probe results"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push
