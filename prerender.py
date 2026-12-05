@@ -28,7 +28,7 @@ The blocks:
                            and the Glossary as a DefinedTermSet
 
 The same numbers as the scripts: the homes headline counts every new home
-(the build's totals, issue #123); the tables count projects of two or more.
+(the build's totals, issue 123); the tables count projects of two or more.
 
     python3 prerender.py      # from the current projects.json and glossary.json
 
