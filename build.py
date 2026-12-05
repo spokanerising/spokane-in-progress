@@ -1825,11 +1825,6 @@ def main():
     projects, edit_warnings = edits.apply(projects, normalise_stage, stage_rank,
                                           hidden_out=hidden, history_out=edit_history, skipped_out=skipped,
                                           units_history=units_history, updates_out=unit_updates)
-    def place_address(address):
-        try:
-            return cr.geocode(address) or incentives.county_address(address)
-        except Exception:
-            return None
     relocate(projects, place_address, edit_warnings)
     with open(units_path, "w", encoding="utf-8") as handle:
         json.dump(units_history, handle, indent=0, sort_keys=True)
