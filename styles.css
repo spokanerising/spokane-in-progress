@@ -3737,6 +3737,6 @@ html:has(.chartkey) { scroll-padding-top: 84px; }
 .pchanges li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--rule); }
 .pchanges time { color: var(--muted); white-space: nowrap; }
 
-/* Section links were replaced by sticky headings (#174); hide any left in
+/* Section links were replaced by sticky headings (PR 174); hide any left in
    pages written before the next data refresh. */
 .psnav { display: none; }
