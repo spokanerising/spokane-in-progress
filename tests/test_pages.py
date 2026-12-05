@@ -127,7 +127,7 @@ raw = open(os.path.join(root, "p", "test-odd", "index.html"), encoding="utf-8").
 check("<Tag>" not in raw and "&lt;Tag&gt;" in raw and "&quot;Quote&quot;" in raw, "escaped")
 check("likely under construction" in tags(os.path.join(root, "p", "test-odd", "index.html")).meta["description"], "inferred stage says likely")
 bare = pages.project_description({"name": "x", "status": "Applied"})
-check(bare == "In permit review.", bare)
+check(bare == "In permit review. A housing project in Spokane, WA, tracked by Spokane in Progress.", bare)  # padded to 50+ characters (#89)
 check(pages.project_description({"status": "Approved", "statusUpdated": "2026-11-17", "stageSinceExact": True, "units": 2,
                                  "buildingType": "Duplex", "address": "4332 W Indian Trail Rd", "neighborhood": "Balboa"})
       == "Duplex with 2 homes, approved Nov. 17, 2026. 4332 W Indian Trail Rd, Balboa.", "event wording")
