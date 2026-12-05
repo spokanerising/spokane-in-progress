@@ -1836,5 +1836,19 @@
    "unset": [],
    "note": "Added from the permit list (monthly permit report (PDEV-MFTEs, as of 2026-03-01))"
   }
+ ],
+ "city-b24m0111pdev": [
+  {
+   "at": "2026-12-05T19:50:28Z",
+   "file": "2026/12/20261205T195028Z-city-b24m0111pdev-68fd8f.json",
+   "set": {
+    "description": "Twelve One-bedroom apartments over three levels with four units per floor. The ground level has a Type 'A' unit with three Type 'B' units. The site will have a security fence around it with gate access for the residents."
+   },
+   "was": {
+    "description": "One 31 Baldwin Apartments Twelve One-bedroom apartments over three levels with four units per floor. The ground level has a Type 'A' unit with three Type 'B' units. The site will have a security fence around it with gate access for the residents."
+   },
+   "unset": [],
+   "note": ""
+  }
  ]
 }
