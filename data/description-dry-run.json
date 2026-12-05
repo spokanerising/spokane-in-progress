@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-05T21:31:13+00:00",
+ "builtAt": "2026-12-05T21:31:56+00:00",
  "prompt": "3",
  "models": [
   "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
@@ -7,12 +7,12 @@
  ],
  "stats": {
   "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
-   "ok": 78,
-   "rejected": 66
+   "ok": 85,
+   "rejected": 59
   },
   "@cf/google/gemma-4-26b-a4b-it": {
-   "ok": 99,
-   "rejected": 45
+   "ok": 100,
+   "rejected": 44
   }
  },
  "stopped": {},
@@ -129,7 +129,7 @@
     "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
      "output": "A rezoning from light industrial to planned industrial for a future 30,000-square-foot building with housing, offices, and community space.",
      "name": null,
-     "reason": "dropped number 30"
+     "reason": null
     },
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "A rezone from Light Industrial to Planned Industrial for the future development of a 30,000sf building including housing, offices, and community space.",
@@ -185,7 +185,7 @@
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "Two new three-story apartment buildings, one with 12 homes and one with 10 homes.",
      "name": null,
-     "reason": "added number 1, 2"
+     "reason": null
     }
    }
   },
@@ -197,12 +197,12 @@
     "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
      "output": "A new single-family house with three bedrooms, a detached garage, and air conditioning.",
      "name": null,
-     "reason": "dropped number 1"
+     "reason": null
     },
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "A new three-bedroom detached single-family house with a garage and air conditioning.",
      "name": null,
-     "reason": "dropped number 1"
+     "reason": null
     }
    }
   },
@@ -231,12 +231,12 @@
     "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
      "output": "A new single-family house with six bedrooms, an attached ADU, and air conditioning.",
      "name": null,
-     "reason": "dropped number 1"
+     "reason": null
     },
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "A new six-bedroom single-family house with an attached ADU and air conditioning.",
      "name": null,
-     "reason": "dropped number 1"
+     "reason": null
     }
    }
   },
@@ -299,7 +299,7 @@
     "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
      "output": "A new mixed-use building with a daycare facility on the ground floor and 30 residential homes above.",
      "name": null,
-     "reason": "dropped number 3"
+     "reason": "dropped number 3, 30000"
     },
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "A new mixed-use podium building with a ground floor daycare facility and 30 residential homes above. The building is approximately 30,000sf.",
@@ -367,7 +367,7 @@
     "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
      "output": "A short plat with four homes, plus site improvements, including removing a shop and an existing manufactured home, with potential for a second phase adding two to four more homes.",
      "name": null,
-     "reason": "dropped number 1, 4111"
+     "reason": "dropped number 1, 145, 4111"
     },
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "Phase 1 includes installing 145ft and placing four homes while the existing manufactured home remains and the current shop is removed. A possible second phase would remove the manufactured home and add two to four additional homes.",
@@ -520,7 +520,7 @@
     "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
      "output": "A hotel remodel with 22 units, totaling 10,000 square feet.",
      "name": null,
-     "reason": "dropped number 2, 10"
+     "reason": "dropped number 2"
     },
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "A 10,000sf hotel remodel with 22 homes.",
@@ -1069,7 +1069,7 @@
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "A new attached single-family house with three bedrooms, created from a previously approved duplex.",
      "name": null,
-     "reason": "dropped number 18, 27, 28, 36323.3001"
+     "reason": "dropped number 18, 26, 27, 28, 105, 36323.3001"
     }
    }
   },
@@ -1132,12 +1132,12 @@
     "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
      "output": "A new duplex with five bedrooms, two covered decks, a carport, and air conditioning.",
      "name": null,
-     "reason": "dropped number 3, 2026"
+     "reason": "dropped number 3, 52, 2026"
     },
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "A new five-bedroom duplex with two covered decks, a carport, and air conditioning.",
      "name": null,
-     "reason": "dropped number 3, 2026"
+     "reason": "dropped number 3, 52, 2026"
     }
    }
   },
@@ -1370,7 +1370,7 @@
     "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
      "output": "A new fourplex multi-family building with four two-bedroom homes, a studio ADU, and a two-car detached garage.",
      "name": null,
-     "reason": "dropped number 12, 1125, 1320"
+     "reason": "dropped number 12, 560, 900, 1125, 1320"
     },
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "A new fourplex multifamily building with four 2BR homes of approximately 900SF each, a studio ADU of approximately 560SF, and a 2-car detached garage.",
@@ -1472,7 +1472,7 @@
     "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
      "output": "A triplex with three two-story homes, each approximately 1,200 square feet, plus a primary suite addition to the existing house, about 300 square feet.",
      "name": null,
-     "reason": "dropped number 1"
+     "reason": null
     },
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "A project to add a 300sqft primary suite to the existing house and three two-story homes of approximately 1,200sqft each to the backside.",
@@ -1506,12 +1506,12 @@
     "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
      "output": "A new townhouse with an attached single-family house.",
      "name": null,
-     "reason": "dropped number 1"
+     "reason": null
     },
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "A new townhouse consisting of one attached single-family house.",
      "name": null,
-     "reason": null
+     "reason": "added number 1"
     }
    }
   },
@@ -1676,12 +1676,12 @@
     "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
      "output": "Two new duplexes, each with four bedrooms, one with an uncovered deck and the other with a covered entry area.",
      "name": null,
-     "reason": "added number 1"
+     "reason": null
     },
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "Two new duplexes, each with four bedrooms, one with an uncovered deck and one with a covered entry area.",
      "name": null,
-     "reason": "added number 1"
+     "reason": null
     }
    }
   },
@@ -1727,7 +1727,7 @@
     "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
      "output": "Two new duplexes, each with four bedrooms, and one with a covered deck.",
      "name": null,
-     "reason": "added number 1"
+     "reason": null
     },
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "A new four-bedroom duplex with a covered deck.",
@@ -2050,12 +2050,12 @@
     "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
      "output": "A new eightplex apartment building will be built on a vacant lot, while preserving an existing home on another lot, using a boundary line adjustment.",
      "name": null,
-     "reason": "dropped number 1"
+     "reason": null
     },
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "A boundary line adjustment to create one lot for an eightplex and preserve an existing residential home on another lot.",
      "name": null,
-     "reason": null
+     "reason": "added number 1"
     }
    }
   },
@@ -2101,12 +2101,12 @@
     "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
      "output": "A new 108-unit multifamily apartment building for active adults on a 4.10-acre site, featuring a four-story, 33,000-square-foot building with 158 parking spaces and amenities.",
      "name": null,
-     "reason": null
+     "reason": "dropped number 55"
     },
     "@cf/google/gemma-4-26b-a4b-it": {
      "output": "A new four-story, 33,000 sq. ft. multifamily apartment building with 108 homes and 158 parking spaces on 4.10 acres.",
      "name": null,
-     "reason": null
+     "reason": "dropped number 55"
     }
    }
   },

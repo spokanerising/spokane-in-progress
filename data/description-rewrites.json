@@ -150,7 +150,7 @@
   "projectName": "West Cora Multifamily",
   "prompt": "3",
   "raw": "NAME: East Cora Multi-Family\nTEXT: A new four-story, 33,000 sq. ft. multifamily apartment building with 108 homes and 158 parking spaces on 4.10 acres.",
-  "reason": null,
+  "reason": "dropped number 55",
   "source": "East Cora Multi-Family 108 unit multi-family apartment building targeted/marketed for active adult living on 4.10 acres site in a 4-story wood framed 55ft tall ~33,000 sq. ft. bldg with 158 parking spaces, including EV, ADA, and carports, & amenities."
  },
  "0ec14ae07a076542a5ed": {
@@ -326,7 +326,7 @@
   "projectName": "Fourplex",
   "prompt": "3",
   "raw": "NAME: Fourplex\nTEXT: A new fourplex multi-family building with four two-bedroom homes, a studio ADU, and a two-car detached garage.",
-  "reason": "dropped number 12, 1125, 1320",
+  "reason": "dropped number 12, 560, 900, 1125, 1320",
   "source": "1320 W 12th Ave 4-Plex New construction of a 4-unit multi-family building (4x 2BR, ~900SF each) with studio ADU (~560SF) and 2-car detached garage on R-2 zoned lot within the Cannon Streetcar Suburb Historic District. Lot was recently segmented from 1125 S Cedar St."
  },
  "1b95534836def0aea2f5": {
@@ -403,7 +403,7 @@
   "projectName": "NEPDA Mixed-Use (Apartments over Daycare)",
   "prompt": "3",
   "raw": "NAME: NEPDA Mixed-Use\nTEXT: A new mixed-use building with a daycare facility on the ground floor and 30 residential homes above.",
-  "reason": "dropped number 3",
+  "reason": "dropped number 3, 30000",
   "source": "NEPDA Mixed-Use Wellesley Construction of new mixed-use building. Building will be of a podium construction with ground floor commercial space, with 3 stories of residential units above. Building will be approximately 30,000sf and have around 30 residential units. Ground floor commercial will be a daycare facility."
  },
  "1efb0e6e82eba84d2496": {
@@ -513,7 +513,7 @@
   "projectName": "15th Ave Duplexes",
   "prompt": "3",
   "raw": "NAME: 15th Ave Duplexes\nTEXT: Two new duplexes, each with four bedrooms, one with an uncovered deck and the other with a covered entry area.",
-  "reason": "added number 1",
+  "reason": null,
   "source": "New Duplex - URBAN EMPIRE HOMES LLC 4 Bedroom New Duplex with uncovered deck. New Duplex - URBAN EMPIRE HOMES LLC 4 Bedroom New Duplex with covered entry area."
  },
  "28e758b94fc91da34a8e": {
@@ -546,7 +546,7 @@
   "projectName": "215 E Everett Ave Townhomes",
   "prompt": "3",
   "raw": "NAME: none\nTEXT: A new townhouse consisting of one attached single-family house.",
-  "reason": null,
+  "reason": "added number 1",
   "source": "New Townhouse - One family house attached - MOSKALENKO HMS PRPRTS/RNTL LLC."
  },
  "2b132080d6384837d6e0": {
@@ -590,7 +590,7 @@
   "projectName": "2807 W Gardner Ave Duplex",
   "prompt": "3",
   "raw": "NAME: none\nTEXT: A new five-bedroom duplex with two covered decks, a carport, and air conditioning.",
-  "reason": "dropped number 3, 2026",
+  "reason": "dropped number 3, 52, 2026",
   "source": "To Continue B2308879BLDR New Duplex - Owner Builder New 5 Bedroom New Duplex with 2 covered deck(s), carport, and air conditioning.Revision on 03/02/2026 to revise rear uncovered rear deck to a covered rear deck and larger approx. 52sqft. Carport to be permitted separately Owner-builder - no intent to sell within year of issuance of CO OWNER BUILDER - no intent to sell within year of CO."
  },
  "2e6c4ecab7f5aa21d18f": {
@@ -623,7 +623,7 @@
   "projectName": "Habitat for Humanity-Riverton",
   "prompt": "3",
   "raw": "NAME: Habitat for Humanity-Riverton\nTEXT: A new eightplex apartment building will be built on a vacant lot, while preserving an existing home on another lot, using a boundary line adjustment.",
-  "reason": "dropped number 1",
+  "reason": null,
   "source": "Habitat For Humanity - Riverton A residential home is on the existing lot. The parcel has underlying platted lots. The owner intends to resurrect one of these lots via BLA, and then build an 8-plex on the vacant lot while preserving the existing home on another lot."
  },
  "311a3003eae937663bf6": {
@@ -722,7 +722,7 @@
   "projectName": "3321 W 4th Ave Duplex",
   "prompt": "3",
   "raw": "NAME: none\nTEXT: A new three-bedroom detached single-family house with a garage and air conditioning.",
-  "reason": "dropped number 1",
+  "reason": null,
   "source": "New 3 Bedroom SFR - One family house detached with garage, and air conditioning."
  },
  "38709d937e7857b55cb6": {
@@ -744,7 +744,7 @@
   "projectName": "5204 S Falcon Point Ct House + ADU",
   "prompt": "3",
   "raw": "NAME: none\nTEXT: A new single-family house with six bedrooms, an attached ADU, and air conditioning.",
-  "reason": "dropped number 1",
+  "reason": null,
   "source": "New SFR and attached ADU - One family house detached with attached ADU 6 Bedroom New SFR and attached ADU - One family house detached with attached ADU with, and air conditioning."
  },
  "39d775078f777c4fa778": {
@@ -1030,7 +1030,7 @@
   "projectName": "West Cora Multifamily",
   "prompt": "3",
   "raw": "NAME: West Cora Multifamily\nTEXT: A new 108-unit multifamily apartment building for active adults on a 4.10-acre site, featuring a four-story, 33,000-square-foot building with 158 parking spaces and amenities.",
-  "reason": null,
+  "reason": "dropped number 55",
   "source": "East Cora Multi-Family 108 unit multi-family apartment building targeted/marketed for active adult living on 4.10 acres site in a 4-story wood framed 55ft tall ~33,000 sq. ft. bldg with 158 parking spaces, including EV, ADA, and carports, & amenities."
  },
  "50e99aeb0eeb1c621b0a": {
@@ -1118,7 +1118,7 @@
   "projectName": "Habitat for Humanity-Riverton",
   "prompt": "3",
   "raw": "NAME: none\nTEXT: A boundary line adjustment to create one lot for an eightplex and preserve an existing residential home on another lot.",
-  "reason": null,
+  "reason": "added number 1",
   "source": "Habitat For Humanity - Riverton A residential home is on the existing lot. The parcel has underlying platted lots. The owner intends to resurrect one of these lots via BLA, and then build an 8-plex on the vacant lot while preserving the existing home on another lot."
  },
  "57dd9b74548146ca2f1e": {
@@ -1195,7 +1195,7 @@
   "projectName": "3321 W 4th Ave Duplex",
   "prompt": "3",
   "raw": "NAME: 3321 W 4th Ave Duplex\nTEXT: A new single-family house with three bedrooms, a detached garage, and air conditioning.",
-  "reason": "dropped number 1",
+  "reason": null,
   "source": "New 3 Bedroom SFR - One family house detached with garage, and air conditioning."
  },
  "5cc680aa54a6b092e544": {
@@ -1239,7 +1239,7 @@
   "projectName": "215 E Everett Ave Townhomes",
   "prompt": "3",
   "raw": "NAME: 215 E Everett Ave Townhomes\nTEXT: A new townhouse with an attached single-family house.",
-  "reason": "dropped number 1",
+  "reason": null,
   "source": "New Townhouse - One family house attached - MOSKALENKO HMS PRPRTS/RNTL LLC."
  },
  "601343acf7c4b1bc48fc": {
@@ -1305,7 +1305,7 @@
   "projectName": "3203 E 27th Ave",
   "prompt": "3",
   "raw": "NAME: none\nTEXT: Two new three-story apartment buildings, one with 12 homes and one with 10 homes.",
-  "reason": "added number 1, 2",
+  "reason": null,
   "source": "New 3 story, 12 unit apartment building. New 3 story, 10 unit apartment building."
  },
  "68a3cddd5d0027f135db": {
@@ -1525,7 +1525,7 @@
   "projectName": "Townhomes in Nevada Heights",
   "prompt": "3",
   "raw": "NAME: none\nTEXT: A new attached single-family house with three bedrooms, created from a previously approved duplex.",
-  "reason": "dropped number 18, 27, 28, 36323.3001",
+  "reason": "dropped number 18, 26, 27, 28, 105, 36323.3001",
   "source": "New SFR ATTACHED TOWNHOME - RUD EMPIRE HOMES INC 3 bedroom attached town home, created from previously approved Duplex under permit B2510598BLDR and subdivided prior to final inspection under Z26-105FSP on 2/18/26Created to capture as now an Attached SFR on separate Parcel 36323.3001. CONTRACTOR RELICENSED FROM RUD EMPIRE HOMES TO RUD EMPIRE LLC; IF PERMIT EXPIRES AFTER 2/28/27, MUST TRANSFER PERMIT TO UPDATED BUSINESS LICENSE."
  },
  "791542cf71a2863b7e9c": {
@@ -1558,7 +1558,7 @@
   "projectName": "15th Ave Duplexes",
   "prompt": "3",
   "raw": "NAME: none\nTEXT: Two new duplexes, each with four bedrooms, one with an uncovered deck and one with a covered entry area.",
-  "reason": "added number 1",
+  "reason": null,
   "source": "New Duplex - URBAN EMPIRE HOMES LLC 4 Bedroom New Duplex with uncovered deck. New Duplex - URBAN EMPIRE HOMES LLC 4 Bedroom New Duplex with covered entry area."
  },
  "7a023f030fbd102d8603": {
@@ -1723,7 +1723,7 @@
   "projectName": "Nonstop Tri-Plex",
   "prompt": "3",
   "raw": "NAME: Nonstop Tri-Plex\nTEXT: A triplex with three two-story homes, each approximately 1,200 square feet, plus a primary suite addition to the existing house, about 300 square feet.",
-  "reason": "dropped number 1",
+  "reason": null,
   "source": "Nonstop Tri-Plex The proposed project is to add a primary suite to the existing house about 300sqft. Additionally, we would add three more units to the backside. The units would be two stories each with approximately 1,200sqft."
  },
  "854a1de53574327c15f6": {
@@ -1767,7 +1767,7 @@
   "projectName": "York Duplexes",
   "prompt": "3",
   "raw": "NAME: York Duplexes\nTEXT: Two new duplexes, each with four bedrooms, and one with a covered deck.",
-  "reason": "added number 1",
+  "reason": null,
   "source": "New Duplex 4 Bedroom New Duplex with covered deck."
  },
  "8a39e4e0c659eeaa5d73": {
@@ -2746,7 +2746,7 @@
   "projectName": "4111 Longfellow Multifamily",
   "prompt": "3",
   "raw": "NAME: 4111 Longfellow Multifamily\nTEXT: A short plat with four homes, plus site improvements, including removing a shop and an existing manufactured home, with potential for a second phase adding two to four more homes.",
-  "reason": "dropped number 1, 4111",
+  "reason": "dropped number 1, 145, 4111",
   "source": "4111 Longfellow Multifamily Install 145ft and place 4 houses in phase 1 while the existing manufactured home remains. Remove shop currently on property. A possible second phase would remove the existing manufactured home and add 2-4 additional homes."
  },
  "c40a6fe840b4f6178cc9": {
@@ -2922,7 +2922,7 @@
   "projectName": "Latinos En Spokane Cultural Center and Housing",
   "prompt": "3",
   "raw": "NAME: Latinos En Spokane Cultural Center and Housing\nTEXT: A rezoning from light industrial to planned industrial for a future 30,000-square-foot building with housing, offices, and community space.",
-  "reason": "dropped number 30",
+  "reason": null,
   "source": "Latinos En Spokane Cultural Center and Housing Rezone from Light Industrial to Planned Industrial. Future development of a 30,000sf building including housing, offices, and community space."
  },
  "ceca649dc221d2fd1443": {
@@ -2999,7 +2999,7 @@
   "projectName": "5204 S Falcon Point Ct House + ADU",
   "prompt": "3",
   "raw": "NAME: none\nTEXT: A new six-bedroom single-family house with an attached ADU and air conditioning.",
-  "reason": "dropped number 1",
+  "reason": null,
   "source": "New SFR and attached ADU - One family house detached with attached ADU 6 Bedroom New SFR and attached ADU - One family house detached with attached ADU with, and air conditioning."
  },
  "d68282389e5fa759d3c4": {
@@ -3296,7 +3296,7 @@
   "projectName": "2807 W Gardner Ave Duplex",
   "prompt": "3",
   "raw": "NAME: 2807 W Gardner Ave Duplex\nTEXT: A new duplex with five bedrooms, two covered decks, a carport, and air conditioning.",
-  "reason": "dropped number 3, 2026",
+  "reason": "dropped number 3, 52, 2026",
   "source": "To Continue B2308879BLDR New Duplex - Owner Builder New 5 Bedroom New Duplex with 2 covered deck(s), carport, and air conditioning.Revision on 03/02/2026 to revise rear uncovered rear deck to a covered rear deck and larger approx. 52sqft. Carport to be permitted separately Owner-builder - no intent to sell within year of issuance of CO OWNER BUILDER - no intent to sell within year of CO."
  },
  "f1b4db12c2caa00c8d96": {
@@ -3384,7 +3384,7 @@
   "projectName": "Two Main Suites",
   "prompt": "3",
   "raw": "NAME: Two Main Suites\nTEXT: A hotel remodel with 22 units, totaling 10,000 square feet.",
-  "reason": "dropped number 2, 10",
+  "reason": "dropped number 2",
   "source": "Two Main Suites 10,000sf of hotel remodel (22 units)."
  },
  "fa459b3df68898281dde": {
