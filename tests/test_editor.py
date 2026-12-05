@@ -95,7 +95,8 @@ json.dump({"types": {"Commercial Building New": {"records": 1120, "asOf": "2026-
 # SEPA checklists (issue 156): one that disagrees with the map, one not matched.
 json.dump([{"file": "b2612652sepa-threshold.pdf", "read": "2026-12-04", "method": "ocr", "error": "", "record": "B2612652SEPA",
             "project": "sepa-project", "name": "The Threshold", "found": {"units": 54, "parking": 13}, "unitMix": "",
-            "heightFt": None, "evidence": {}, "differs": [{"key": "units", "label": "Housing units", "map": 43, "checklist": 54}]},
+            "heightFt": None, "evidence": {}, "differs": [{"key": "units", "label": "Housing units", "map": 43, "checklist": 54},
+                                                           {"key": "parking", "label": "Parking stalls", "map": 10, "checklist": 13}]},
            {"file": "scan.pdf", "read": "2026-12-03", "method": "text", "error": "", "record": "", "project": "", "name": "",
             "found": {"units": 8}, "unitMix": "", "heightFt": None, "evidence": {}, "differs": []}],
           open(os.path.join(site, "data", "sepa-review.json"), "w"))
@@ -577,7 +578,7 @@ with sync_playwright() as pw:
           f"each export sent {reports[n:]}")
 
     # SEPA checklists (issue 156): upload by the city's name, or with a project; Use the checklist's number.
-    check("1 checklist difference" in pg.inner_text("#tally"), "the tally counts checklist differences")
+    check("2 checklist differences" in pg.inner_text("#tally"), "the tally counts checklist differences")
     sepa_text = pg.inner_text("#sepa-rows")
     check("The Threshold" in sepa_text and "54 homes · 13 parking spaces" in sepa_text and "map 43, checklist 54" in sepa_text
           and "scan, read by OCR" in sepa_text, f"checklist listed {sepa_text!r}")
@@ -599,11 +600,19 @@ with sync_playwright() as pw:
     pg.click("#sepa-send")
     pg.wait_for_function("document.getElementById('sepa-msg').textContent.includes('Uploaded') && document.getElementById('sepa-file').files.length === 0")
     check("project=" in reports[-1]["url"] and "name=my+scan.pdf" in reports[-1]["url"], f"with its project {reports[-1]['url']}")
+    check(pg.locator('[data-keep-map^="s:sepa-project:units"]').inner_text() == "Keep 43", "Keep shows the map's number")
+    pg.click('[data-keep-map^="s:sepa-project:parking"]')
+    pg.wait_for_function("document.querySelectorAll('#sepa-rows .admin__diff')[1].classList.contains('is-done')")
+    check(posts[-1] == {"project": "sepa-keep-sepa-project--parking--13",
+                        "name": "Keep The Threshold's 10 over the SEPA checklist's 13", "set": {"hidden": True},
+                        "note": "Kept the map's number over the SEPA checklist's"}, f"keep sent {posts[-1]}")
+    check("1 checklist difference" in pg.inner_text("#tally"), "Keep counts it down")
     pg.click('[data-use^="s:sepa-project:units"]')
     pg.wait_for_function("document.querySelector('#sepa-rows .admin__diff').classList.contains('is-done')")
     check(posts[-1] == {"project": "sepa-project", "name": "The Threshold", "set": {"units": 54}, "was": {"units": 43},
                         "note": "From the SEPA environmental checklist"}, f"use sent {posts[-1]}")
     check("0 checklist differences" in pg.inner_text("#tally"), "the tally counts it down")
+
     # Checked, not out (issue 145): Undo first, then for real.
     n = len(posts)
     pg.click('[data-check="report-weekly-2026-11-15"]')

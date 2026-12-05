@@ -56,7 +56,7 @@
     <p class="admin__lede">Checklists you download from the city's <a href="https://my.spokanecity.org/business/commercial/sepa/"
       target="_blank" rel="noopener">SEPA page</a>. The site reads each one and fills the project's blank homes, stories,
       floor area and parking. Where the checklist disagrees with the map, both numbers are below: press <b>Use</b> to take
-      the checklist's. Every project with a SEPA record already links to the city's checklist on its page.</p>
+      the checklist's or <b>Keep</b> to keep the map's. Every project with a SEPA record already links to the city's checklist on its page.</p>
     <form class="admin__rep" id="sepa-form" novalidate>
       <label class="admin__field">The city's PDF <input type="file" id="sepa-file" accept="application/pdf,.pdf"></label>
       <label class="admin__field">Project <small>(only if the file name lacks the SEPA number)</small>
@@ -584,12 +584,23 @@
             return `<div class="admin__row admin__diff${was ? " is-done" : ""}">${esc(d.label)}: map ${fmt(d.map)}, checklist ${fmt(d.checklist)}
               <span class="admin__act">${was ? `<span class="admin__state">${esc(was)}</span>`
                 : `<button type="button" class="btn" data-use="${esc(id)}" data-p="${esc(r.project)}" data-n="${esc(r.name)}"
-                    data-k="${esc(d.key)}" data-v="${d.checklist}" data-was="${d.map}"${off}>Use ${fmt(d.checklist)}</button>`}</span></div>`;
+                    data-k="${esc(d.key)}" data-v="${d.checklist}" data-was="${d.map}"${off}>Use ${fmt(d.checklist)}</button>
+                  <button type="button" class="btn" data-keep-map="${esc(id)}" data-p="${esc(r.project)}" data-n="${esc(r.name)}"
+                    data-k="${esc(d.key)}" data-v="${d.checklist}" data-was="${d.map}"${off}>Keep ${fmt(d.map)}</button>`}</span></div>`;
           }).join("") : "Nothing. Blank fields were filled.";
         return `<tr><td>${who}${sub}</td><td>${says(r)}</td><td>${diffs}</td></tr>`;
       }).join("");
       counts.sepa = sepaRows.querySelectorAll(".admin__diff:not(.is-done)").length;
       sepaRows.addEventListener("click", (e) => {
+        const k = e.target.closest("[data-keep-map]");
+        if (k && !k.disabled) {
+          const was = Number(k.dataset.was);
+          later(k.closest(".admin__diff"), k.dataset.keepMap, "Keeping the map's", `Kept ${was.toLocaleString()}`,
+            (ka) => post("/api/edit", { project: `sepa-keep-${k.dataset.p}--${k.dataset.k}--${k.dataset.v}`,
+              name: `Keep ${k.dataset.n}'s ${was.toLocaleString()} over the SEPA checklist's ${Number(k.dataset.v).toLocaleString()}`,
+              set: { hidden: true }, note: "Kept the map's number over the SEPA checklist's" }, ka));
+          return;
+        }
         const b = e.target.closest("[data-use]");
         if (!b || b.disabled) return;
         const v = Number(b.dataset.v);

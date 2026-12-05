@@ -1823,7 +1823,7 @@ def main():
     def sepa_links():
         reviews, note = sepa.load_index()
         sepa.link(projects, reviews)
-        sepa.review(projects, sepa_extracts)
+        sepa.review(projects, sepa_extracts, kept=edits.kept_checklist_numbers())
         return [note] if note else []
     soft("SEPA checklist links", sepa_links)
 

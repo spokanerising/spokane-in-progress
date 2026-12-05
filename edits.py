@@ -437,6 +437,28 @@ CANDIDATE = "candidate-"
 # Edits for "report-<kind>-<date>" mark a city report as checked and not out
 # (issue 145); report_status.py reads them with checked_reports().
 REPORT = "report-"
+# Edits for "sepa-keep-<project>--<field>--<checklist number>" keep the map's
+# number over an uploaded SEPA checklist's (issue 156); sepa.review() drops
+# that difference from /admin/'s list.
+SEPA_KEEP = "sepa-keep-"
+
+
+def kept_checklist_numbers(edits_dir=EDITS_DIR):
+    """{(project id, field, checklist number)} kept on /admin/."""
+    found, _ = load(edits_dir)
+    out = set()
+    for edit in found:
+        if not edit["project"].startswith(SEPA_KEEP):
+            continue
+        parts = edit["project"][len(SEPA_KEEP):].rsplit("--", 2)
+        if len(parts) != 3 or not parts[2].isdigit():
+            continue
+        key = (parts[0], parts[1], int(parts[2]))
+        if edit.get("set", {}).get("hidden") is True:
+            out.add(key)
+        if "hidden" in edit.get("unset", []):
+            out.discard(key)
+    return out
 
 
 def checked_reports(edits_dir=EDITS_DIR):
@@ -467,7 +489,7 @@ def apply(projects, normalise_stage, stage_rank, edits_dir=EDITS_DIR, hidden_out
 
     skips = {}
     for edit in found:
-        if edit["project"].startswith(REPORT):
+        if edit["project"].startswith((REPORT, SEPA_KEEP)):
             continue
         if edit["project"].startswith(CANDIDATE):
             key = edit["project"][len(CANDIDATE):]
