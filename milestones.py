@@ -116,12 +116,20 @@ def milestones_for(project, records, by_parcel, weekly):
     return events
 
 
+STALL_LABEL = {"Pre-Application": "Stalled: no city filings in 18 months",
+               "Applied": "Stalled: building permits expired or withdrawn"}
+
+
 def add_milestones(projects, records, by_parcel, weekly, history):
     for p in projects:
         try:
             p["milestones"] = milestones_for(p, records, by_parcel, weekly)
         except Exception:  # never let the timeline hold up a build
             p["milestones"] = []
+        if p.get("status") == "Stalled" and p.get("stalledSince"):   # stalls.py, issue 194
+            p["milestones"] = sorted(p["milestones"] + [{
+                "date": p["stalledSince"], "estimated": False,
+                "label": STALL_LABEL.get(p.get("stalledFrom"), "Stalled")}], key=lambda e: e["date"])
         entry = history.get(p.get("id")) or {}
         since = p.get("statusUpdated") or ""
         # Only the event that defines the stage can confirm its date.

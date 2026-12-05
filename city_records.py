@@ -125,6 +125,10 @@ def is_proxy(record):
 
 
 LEGALIZE = re.compile(r"legacy co|legaliz|retro", re.I)
+# Homes named outright, which a deck, TI or office in the same description
+# doesn't cancel (Glen Dow: "Third floor- convert into residential units", issue 194).
+# Not garages: "6 unit garage" stays out.
+HOMES_INSIDE = re.compile(r"(?<!garage )\b(?:residential|dwelling|apartment) units\b|\bconvert\w*\b[^.;]{0,40}\b(?:apartments|residential units|dwelling units)\b", re.I)
 
 
 def is_housing(record, weekly_units=None):
@@ -136,7 +140,7 @@ def is_housing(record, weekly_units=None):
         return True                  # the city's own unit count says so
     if weekly_units is not None and weekly_units <= 0:
         return False
-    if NOT_HOUSING.search(notes):
+    if NOT_HOUSING.search(notes) and not HOMES_INSIDE.search(notes):
         return False
     if record["type"] == "Residential Building Permit":
         return True
@@ -625,8 +629,15 @@ def assess(group_records_, siblings, weekly):
             stage = "Applied"
             evidence.append("in plan review")
     elif buildings:
-        stage = None  # every building permit withdrawn or expired
-        evidence.append("building permits withdrawn or expired")
+        # Every building permit withdrawn or expired (issue 194): stalled,
+        # unless a pre-development meeting since says it's being explored again.
+        newest_predev = max((r["opened"] or "" for r in predevs), default="")
+        if newest_predev and newest_predev > max(r["opened"] or "" for r in buildings):
+            stage = "Pre-Application"
+            evidence.append("pre-development meeting held since the building permits expired")
+        else:
+            stage = "Stalled"
+            evidence.append("building permits withdrawn or expired")
     elif predevs:
         stage = "Pre-Application"
         evidence.append("pre-development meeting held")

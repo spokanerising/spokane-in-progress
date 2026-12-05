@@ -49,6 +49,7 @@ import milestones
 import pdf_thumbs
 import pipeline_history
 import stage_odds
+import stalls
 import changes
 import plats
 import houses
@@ -821,7 +822,7 @@ def city_projects(records, by_parcel, weekly, claimed_ids, claimed_parcels,
         siblings = [r for parcel in group["parcels"] for r in by_parcel.get(parcel, [])
                     if r["id"] not in {o["id"] for o in own}]
         stage, units, unit_sources, cost, evidence = cr.assess(own, siblings, weekly)
-        if stage is None:
+        if stage is None or (stage == "Stalled" and stalls.dead_too_long(own)):
             continue
         if own and all(cr.is_proxy(r) or r["kind"] != "building" for r in own) and any(cr.is_proxy(r) for r in own):
             near = any(address_key(cr.clean_address(r["address"]) or "") in real_addresses for r in own) or any(
@@ -1206,7 +1207,7 @@ def link_parcel_permits(projects, records, by_parcel, weekly, history, today=Non
             at = next((i + 1 for i, f in enumerate(fields) if f.get("label") == "Housing units"), len(fields))
             fields.insert(at, field("Permit application", url, kind="link"))
         city_stage, _, _, _, evidence = cr.assess(own, siblings, weekly)
-        if city_stage and p.get("status") != "Stalled" and stage_rank(city_stage) > stage_rank(p.get("status")):
+        if city_stage and city_stage != "Stalled" and p.get("status") != "Stalled" and stage_rank(city_stage) > stage_rank(p.get("status")):
             notes.append(f'{p.get("name") or p["id"]}: stage moved from {p.get("status")} to {city_stage} '
                          f'by permits on its parcel ({"; ".join(evidence)}).')
             p["status"] = city_stage
@@ -1423,12 +1424,17 @@ def main():
             units_history = json.load(handle)
     except (OSError, ValueError):
         units_history = {}
+    for p in projects:
+        p["_autoStatus"] = p.get("status")   # stalls.py: the stage before your edits
     edits.record_units(projects, units_history, date.today().isoformat())
     trust.strip(projects)
     projects, edit_warnings = edits.apply(projects, normalise_stage, stage_rank,
                                           hidden_out=hidden, history_out=edit_history, skipped_out=skipped,
                                           units_history=units_history, updates_out=unit_updates)
     relocate(projects, place_address, edit_warnings)
+    # Projects that have gone quiet (stalls.py, issue 194): 18 months with no
+    # city filing while being explored, or every building permit dead.
+    edit_warnings.extend(stalls.apply(projects, records, exports, history=edit_history))
     with open(units_path, "w", encoding="utf-8") as handle:
         json.dump(units_history, handle, indent=0, sort_keys=True)
     # /admin/'s "Unit updates": edited counts the city has since replaced.

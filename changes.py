@@ -74,12 +74,20 @@ def snap_of(p):
             "permits": {x["id"]: x.get("status") or "" for x in p.get("permits") or [] if x.get("id") and notable(x)}}
 
 
-def stage_line(old, new):
+STALL_LINES = {"Pre-Application": "Stalled: no city filings in 18 months",
+               "Applied": "Stalled: building permits expired or withdrawn"}
+
+
+def stage_line(old, new, stalled_from=None):
     words = STAGE_WORDS.get(new, (new or "").lower())
+    if new == "Stalled":
+        return STALL_LINES.get(stalled_from, "Marked stalled")
+    if old == "Stalled":                     # issue 194: a new filing brings it back
+        if new == "Pre-Application":
+            return "Back under exploration: new pre-development conference filed"
+        return f"Moving again: {words}"
     if old in STAGE_ORDER and new in STAGE_ORDER and STAGE_ORDER.index(new) < STAGE_ORDER.index(old):
         return f"Stage changed back to {words}"
-    if new == "Stalled":
-        return "Marked stalled"
     return f"Moved to {words}"
 
 
@@ -90,7 +98,7 @@ def diff(before, p, day):
         return [(day, "Added to the map")]
     lines = []
     if before.get("status") != now["status"] and now["status"]:
-        lines.append((day, stage_line(before.get("status"), now["status"])))
+        lines.append((day, stage_line(before.get("status"), now["status"], p.get("stalledFrom"))))
     if before.get("units") != now["units"] and now["units"]:
         lines.append((day, f"Homes revised from {before['units']:,} to {now['units']:,}" if before.get("units")
                       else f"Home count added: {now['units']:,}"))
