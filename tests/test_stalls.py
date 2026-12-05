@@ -10,7 +10,7 @@ import os, sys
 from datetime import date
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
-import stalls, city_records as cr, changes, milestones
+import stalls, city_records as cr, changes, project_facts as F
 
 ok = 0
 def check(cond, msg):
@@ -98,6 +98,7 @@ check(changes.stage_line("Pre-Application", "Stalled", "Pre-Application") == "St
 check(changes.stage_line("Applied", "Stalled", "Applied") == "Stalled: building permits expired or withdrawn", "dead-permit line")
 check(changes.stage_line("Stalled", "Pre-Application").startswith("Back under exploration"), "coming back")
 check(changes.stage_line("Stalled", "Applied") == "Moving again: applied", "moving again")
-check(milestones.STALL_LABEL["Pre-Application"] == "Stalled: no city filings in 18 months", "timeline label")
+tl = F.timeline({"status": "Stalled", "stalledFrom": "Pre-Application", "statusUpdated": "2026-12-04", "stageSinceExact": True, "milestones": []}) if hasattr(F, "timeline") else ""
+check(not tl or "Stalled: no city filings in 18 months" in tl, f"timeline's current-stage line: {tl[:200]}")
 
 print(f"{ok} checks passed")

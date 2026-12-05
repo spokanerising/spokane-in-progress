@@ -65,7 +65,7 @@ AP_MONTHS = F.AP_MONTHS
 PIPELINE = ["Applied", "Approved", "Under Construction"]
 # The stages in the order a reader thinks of them on an area page.
 AREA_ORDER = ["Under Construction", "Approved", "Applied", "Pre-Application", "Complete", "Stalled"]
-STAGE_HEAD = {"Pre-Application": "Proposed", "Applied": "In permit review", "Approved": "Approved",
+STAGE_HEAD = {"Pre-Application": "Under exploration", "Applied": "In permit review", "Approved": "Approved",
               "Under Construction": "Under construction", "Complete": "Complete", "Stalled": "Stalled"}
 e = F.e
 ap_date = F.ap_date
@@ -98,7 +98,7 @@ def project_description(p):
         stage = "likely under construction"
     elif p.get("statusUpdated") and p.get("stageSinceExact"):
         # Events read with a date ("approved Nov. 17, 2026"); states with "since".
-        event = p.get("status") in ("Pre-Application", "Approved", "Complete")
+        event = p.get("status") in ("Approved", "Complete")
         stage += f"{' ' if event else ' since '}{ap_date(p['statusUpdated'])}"
     what = " with ".join(x for x in [btype, plural(units, "home", "homes") if units else ""] if x)
     first = ", ".join(x for x in [what, stage] if x)

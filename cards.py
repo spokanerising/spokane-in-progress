@@ -51,7 +51,7 @@ STATS_DIR = "cards"
 SAMPLES = os.path.join(ROOT, "cards-samples")
 
 STAGE_WORDS = {
-    "Pre-Application": "Proposed",
+    "Pre-Application": "Under exploration",
     "Applied": "In permit review",
     "Approved": "Approved",
     "Under Construction": "Under construction",
@@ -339,7 +339,7 @@ def area_card_html(spec, stages, outlines, fonts_css):
     stats = "pipeline" in spec
     big, unit = (spec["pipeline"], "homes in the permit pipeline") if stats else (spec["homes"], "home" if spec["homes"] == 1 else "homes")
     if stats:
-        line = f"{spec['building']:,} under construction · {spec['proposed']:,} more proposed"
+        line = f"{spec['building']:,} under construction · {spec['proposed']:,} more under exploration"
     else:
         line = f"{spec['projects']:,} {'project' if spec['projects'] == 1 else 'projects'}"
         if spec["building"]:

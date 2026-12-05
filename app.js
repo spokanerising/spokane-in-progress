@@ -453,7 +453,7 @@ const optionCount = (key, option) =>
   state.projects.filter((p) => matches(p, key) && option.test(p)).length;
 
 // Stages that count toward "in the pipeline": filed, not finished, not stalled.
-// Pre-Application is reported separately as "proposed".
+// Pre-Application is reported separately, as "under exploration".
 const PIPELINE = ["Applied", "Approved", "Under Construction"];
 
 const unitsOf = (list) => list.reduce((sum, p) => sum + (p.units > 0 ? p.units : 0), 0);
@@ -644,34 +644,58 @@ const visible = () => state.projects.filter((p) => matches(p));
 
 // --------------------------------------------------------------------------
 
+// The stage bar (issue 194): three groups, not one sequence. A pre-development
+// meeting is exploring an idea, so "Under exploration" stands apart from the
+// permit pipeline, and Built (Complete) sits on its own. Stalled projects sit
+// in gray at the end of the group they stalled from.
+const SPINE_GROUPS = [
+  { label: "Under exploration", stages: ["Pre-Application"], stalled: "Pre-Application" },
+  { label: "In the pipeline", stages: ["Applied", "Approved", "Under Construction"], stalled: "Applied" },
+  { label: "Built", stages: ["Complete"] },
+];
+const stalledFromOf = (p) => (p.stalledFrom === "Pre-Application" ? "Pre-Application" : "Applied");
+
 function drawSpine() {
   const homes = state.measure === "homes";
   const totals = cityTotals();
+  const stalledColor = (STAGES.find((s) => s.name === "Stalled") || {}).css;
   const counts = STAGES.map((s) => {
     const t = totals[s.name] || {};
     return { ...s, projects: t.projects || 0, homes: t.homes || 0 };
   });
+  const byName = Object.fromEntries(counts.map((s) => [s.name, s]));
   const value = (s) => (homes ? s.homes : s.projects);
   const noun = homes ? "homes" : "projects";
   const all = (k) => counts.reduce((n, s) => n + s[k], 0);
+  const stalledFrom = (from) => {
+    const list = state.projects.filter((p) => p.status === "Stalled" && stalledFromOf(p) === from);
+    return homes ? unitsOf(list) : list.length;
+  };
 
   el.countStamp.textContent = homes
     ? `${numberWithCommas(all("homes"))} homes, by stage`
     : `${numberWithCommas(all("projects"))} projects, by stage`;
   el.spine.setAttribute("aria-label", homes ? "Homes by stage" : "Projects by stage");
 
-  el.spine.innerHTML = counts
-    .filter((s) => value(s) > 0)
-    .map(
-      (s) =>
-        `<div class="spine__seg" style="flex-grow:${value(s)};background:${s.css}" title="${numberWithCommas(value(s))} ${noun}: ${escapeHtml(s.name.toLowerCase())}"></div>`
-    )
-    .join("");
+  const seg = (n, css, what) => (n > 0
+    ? `<div class="spine__seg" style="flex-grow:${n};background:${css}" title="${numberWithCommas(n)} ${noun}: ${escapeHtml(what)}"></div>` : "");
+  el.spine.innerHTML = SPINE_GROUPS.map((g) => {
+    const stalled = g.stalled ? stalledFrom(g.stalled) : 0;
+    const total = g.stages.reduce((n, name) => n + value(byName[name] || {}), 0) + stalled;
+    if (!total) return "";
+    const segs = g.stages.map((name) => seg(value(byName[name] || {}), (byName[name] || {}).css, stageName(name).toLowerCase())).join("")
+      + seg(stalled, stalledColor, "stalled");
+    return `<div class="spine__grp" style="flex-grow:${total}">
+      <span class="spine__lbl">${escapeHtml(g.label)}</span>
+      <div class="spine__bar">${segs}</div>
+      <span class="spine__stall">${stalled ? `${numberWithCommas(stalled)} stalled` : ""}</span>
+    </div>`;
+  }).join("");
 
   el.spineKey.innerHTML = counts
     .map(
       (s) =>
-        `<li><i style="background:${s.css}"></i><b>${numberWithCommas(value(s))}</b> ${escapeHtml(s.name.toLowerCase())}</li>`
+        `<li><i style="background:${s.css}"></i>${escapeHtml(stageName(s.name))} <b>${numberWithCommas(value(s))}</b></li>`
     )
     .join("");
 
@@ -693,7 +717,7 @@ function drawLede() {
   box.innerHTML =
     `At least ${n(pipeline)} homes are working their way through Spokane’s permit process, ` +
     `${n(building)} of them under construction.` +
-    (proposed ? ` Developers have proposed ${n(proposed)} more.` : "");
+    (proposed ? ` Developers are exploring ${n(proposed)} more.` : "");
 }
 
 function drawNote() {
@@ -722,9 +746,9 @@ function drawChips() {
       const s = STAGES[i];
       return `<span class="chipwrap">
           <button class="chip" type="button" aria-pressed="true" data-key="${escapeHtml(o.key)}" style="--stage:${s.css}">
-            <i></i>${escapeHtml(s.name)}<span class="chip__n"></span>
+            <i></i>${escapeHtml(stageName(s.name))}<span class="chip__n"></span>
           </button>
-          <button type="button" class="only only--chip" data-only="${escapeHtml(o.key)}" aria-label="Show only ${escapeHtml(s.name)}">only</button>
+          <button type="button" class="only only--chip" data-only="${escapeHtml(o.key)}" aria-label="Show only ${escapeHtml(stageName(s.name))}">only</button>
         </span>`;
     })
     .join("");
@@ -1344,7 +1368,7 @@ function drawCards(list) {
 
       return `<li>
         <button class="card" data-id="${escapeHtml(p.id)}">
-          <div class="card__stage"><i style="background:${stageCss(p.status)}"></i>${escapeHtml(p.status)}${stageInferred(p) ? ` ${est()}` : ""}</div>
+          <div class="card__stage"><i style="background:${stageCss(p.status)}"></i>${escapeHtml(stageName(p.status))}${stageInferred(p) ? ` ${est()}` : ""}</div>
           <h3 class="card__name">${escapeHtml(p.name)}</h3>
           <div class="card__where">${escapeHtml(where(p))}</div>
           ${facts.length || tag ? `<div class="card__facts">${facts.map((f) => `<span>${f}</span>`).join("")}${tag}</div>` : ""}
@@ -1497,7 +1521,10 @@ function wireHowTo() {
     if (e.key === "Escape") { e.stopPropagation(); show(false, true); }
   });
 }
-const STAGE_LABEL = { "Pre-Application": "Pre-application", "Under Construction": "Under construction" };
+// How each stage is named on screen (issue 194: a pre-development meeting is
+// exploring an idea, not applying for anything). Data and URLs keep the keys.
+const STAGE_LABEL = { "Pre-Application": "Under exploration", "Under Construction": "Under construction" };
+function stageName(name) { return STAGE_LABEL[name] || name; }
 
 // The card that shows when a dot is hovered or stepped to with [ and ]:
 // stage, name, homes and building type, address. Empty lines don't render.
@@ -1507,7 +1534,7 @@ function tipHtml(p) {
     typeOf(p) !== UNKNOWN_TYPE ? typeOf(p) : "",
   ].filter(Boolean).join(" · ");
   return `<div class="tipcard">
-    <div class="tipcard__stage"><i style="background:${stageCss(p.status)}"></i>${escapeHtml(p.status)}</div>
+    <div class="tipcard__stage"><i style="background:${stageCss(p.status)}"></i>${escapeHtml(stageName(p.status))}</div>
     <div class="tipcard__name">${escapeHtml(p.name)}</div>
     ${facts ? `<div class="tipcard__facts">${escapeHtml(facts)}</div>` : ""}
     ${where(p) ? `<div class="tipcard__where">${escapeHtml(where(p))}</div>` : ""}
@@ -1796,10 +1823,10 @@ function projectPage(project, stage, color) {
     <h2>${escapeHtml(project.name)}</h2>
     <p class="detail__where">${escapeHtml(where(project))}</p>
 
-    <div class="track" style="--stage:${color}" role="img" aria-label="Stage: ${escapeHtml(project.status)}">
+    <div class="track" style="--stage:${color}" role="img" aria-label="Stage: ${escapeHtml(stageName(project.status))}">
       ${STAGES.slice(0, 5).map((_, i) => `<span class="${i <= stage && stage < 5 ? "on" : ""}"></span>`).join("")}
     </div>
-    <p class="track__label"><b>${glossed("stage", project.status)}</b>${project.statusUpdated ? ` since ${escapeHtml(apDate(project.statusUpdated))}` : ""}${
+    <p class="track__label"><b>${glossed("stage", project.status, stageName(project.status))}</b>${project.statusUpdated ? ` since ${escapeHtml(apDate(project.statusUpdated))}` : ""}${
       stageInferred(project) || (project.statusUpdated && !project.stageSinceExact)
         ? ` ${est(stageInferred(project) ? EST_TITLE : "This date comes from permit records, not from a build that saw the change happen.")}`
         : ""
@@ -1936,7 +1963,8 @@ function select(id, flyTo, fromHistory = false) {
     card.classList.toggle("is-active", card.dataset.id === id);
   });
 
-  const stage = indexOf(project.status);
+  // A stalled project's track shows how far it got, in gray (issue 194).
+  const stage = indexOf(project.status === "Stalled" && project.stalledFrom ? project.stalledFrom : project.status);
   const color = stageCss(project.status);
 
   el.detailBody.innerHTML = projectPage(project, stage, color);
@@ -2255,7 +2283,7 @@ function readUrl() {
 
 // How each stage reads in a sentence: "96 homes, under construction in Riverside".
 const STAGE_PHRASE = {
-  "Pre-Application": "proposed",
+  "Pre-Application": "under exploration",
   "Applied": "in permit review",
   "Approved": "approved",
   "Under Construction": "under construction",
@@ -4096,7 +4124,7 @@ function composeMapImage(mapCanvas, outW, outH, inView) {
   let x = side;
   const ky = outH - bottom + 28 * u;
   present.forEach((s) => {
-    const label = s.name;
+    const label = stageName(s.name);
     const w = 14 * u + ctx.measureText(label).width + 18 * u;
     if (x + w > outW - side) return;
     ctx.fillStyle = s.color;

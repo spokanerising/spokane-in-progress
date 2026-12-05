@@ -32,10 +32,21 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July",
           "August", "September", "October", "November", "December"]
 STAGE_NAMES = ["Pre-Application", "Applied", "Approved", "Under Construction", "Complete", "Stalled"]
 STAGE_PHRASE = {
-    "Pre-Application": "proposed", "Applied": "in permit review", "Approved": "approved",
+    "Pre-Application": "under exploration", "Applied": "in permit review", "Approved": "approved",
     "Under Construction": "under construction", "Complete": "complete", "Stalled": "stalled",
 }
-STAGE_LABEL = {"Pre-Application": "Pre-application", "Under Construction": "Under construction"}
+STAGE_LABEL = {"Pre-Application": "Under exploration", "Under Construction": "Under construction"}
+
+
+# The current-stage line for a stalled project (stalls.py, issue 194).
+STALL_LABEL = {"Pre-Application": "Stalled: no city filings in 18 months",
+               "Applied": "Stalled: building permits expired or withdrawn"}
+
+
+def stage_label(status):
+    """How a stage is named on screen (issue 194); the data keeps its key."""
+    return STAGE_LABEL.get(status, status or "")
+
 UNKNOWN_TYPE = "Not yet known"
 EST_TITLE = "Estimated from permit records. See About for how."
 
@@ -178,7 +189,7 @@ def standfirst(p):
     if stage_inferred(p):
         stage = "likely under construction"
     elif p.get("statusUpdated") and p.get("stageSinceExact"):
-        event = p.get("status") in ("Pre-Application", "Approved", "Complete")
+        event = p.get("status") in ("Approved", "Complete")
         stage += f"{' ' if event else ' since '}{ap_date(p['statusUpdated'])}"
     units = p.get("units") if is_num(p.get("units")) and p["units"] > 0 else None
     first = ", ".join(x for x in [plural(units, "home", "homes") if units else "", stage] if x)
@@ -282,7 +293,7 @@ def timeline(p):
             mark = " " + est(EST_TITLE if stage_inferred(p) else "This date comes from permit records, not from a build that saw the change happen.")
         items.append(f'<li class="is-now" style="--stage:{stage_css(p.get("status"))}">'
                      f'<time datetime="{e(p["statusUpdated"])}">{e(ap_date(p["statusUpdated"]))}</time> '
-                     f'<span>{e(p.get("status"))}{mark} <em>(current stage)</em></span></li>')
+                     f'<span>{e(STALL_LABEL.get(p.get("stalledFrom"), "Stalled") if p.get("status") == "Stalled" else stage_label(p.get("status")))}{mark} <em>(current stage)</em></span></li>')
     if not items:
         return ""
     return ('<section class="timeline" aria-label="Timeline"><h3 class="timeline__hed">Timeline</h3>'
@@ -651,14 +662,15 @@ def key_numbers(p):
 
 
 def stage_track(p):
-    i = stage_index(p.get("status"))
+    # A stalled project shows how far it got, in its gray (issue 194).
+    i = stage_index(p.get("stalledFrom") if p.get("status") == "Stalled" and p.get("stalledFrom") else p.get("status"))
     spans = "".join(f'<span class="{"on" if j <= i and i < 5 else ""}"></span>' for j in range(5))
     mark = ""
     if stage_inferred(p) or (p.get("statusUpdated") and not p.get("stageSinceExact")):
         mark = " " + est(EST_TITLE if stage_inferred(p) else "This date comes from permit records, not from a build that saw the change happen.")
     since = f" since {e(ap_date(p['statusUpdated']))}" if p.get("statusUpdated") else ""
-    return (f'<div class="track" style="--stage:{stage_css(p.get("status"))}" role="img" aria-label="Stage: {e(p.get("status"))}">{spans}</div>'
-            f'<p class="track__label"><b>{gloss(GLOSS_STAGE.get(p.get("status")), e(p.get("status")))}</b>{since}{mark}</p>')
+    return (f'<div class="track" style="--stage:{stage_css(p.get("status"))}" role="img" aria-label="Stage: {e(stage_label(p.get("status")))}">{spans}</div>'
+            f'<p class="track__label"><b>{gloss(GLOSS_STAGE.get(p.get("status")), e(stage_label(p.get("status"))))}</b>{since}{mark}</p>')
 
 
 # ---------------------------------------------------------------------------

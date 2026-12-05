@@ -2,7 +2,7 @@
 
 > A map and database of every housing project of two or more homes in Spokane, Washington, from the first pre-development meeting with the city through completion. Updated every morning from the City of Spokane's permit records, plus a hand-kept list. Produced by Anthony Gill, writer of Spokane Rising, as an independent project, not affiliated with the City of Spokane.
 
-Each project, neighborhood council, City Council district and frequent developer or architect has its own page with the facts written out. Stages: Pre-application (proposed), Applied (in permit review), Approved, Under construction, Complete, Stalled. "Homes" means housing units. Some figures are estimates, marked "est." on the pages; the About page explains how, and what the records can't tell us.
+Each project, neighborhood council, City Council district and frequent developer or architect has its own page with the facts written out. Stages: Under exploration (a pre-development conference, no building permit), Applied (in permit review), Approved, Under construction, Complete, Stalled (no city filings in 18 months, or every building permit expired). "Homes" means housing units. Some figures are estimates, marked "est." on the pages; the About page explains how, and what the records can't tell us.
 
 ## Key pages
 
