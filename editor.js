@@ -397,6 +397,7 @@
       </div>`;
       if (key === "docUrl") html += `<p class="edfield__hint">Link to the PDF where it already lives (the city's permit portal, a design review packet, the developer's site) when you can. Upload only when there's no stable link.</p>`;
       if (key === "imagePermission") html += `<p class="edfield__hint">This also decides whether the PDF's first page is shown as a preview.</p>`;
+      if (key === "lng") html += `<p class="edfield__hint">Clear both to have the map place the project from its address. If the city can't find the address, the old pin stays and the build notes say so. Picking a spot on the map is surer.</p>`;
       if (key === "status") html += `<p class="edfield__hint">The city's permit records can still move the stage forward from what you pick, but never back and never off Stalled.</p>`;
     }
     return html + "</fieldset>";
