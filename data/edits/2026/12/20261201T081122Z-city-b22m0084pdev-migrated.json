@@ -6,6 +6,7 @@
   "at": "2026-12-01T08:11:22Z",
   "by": "migrated from data/projects/hand-spokane-falls-multi-family-mixed-use.json (issue 186)",
   "set": {
+    "name": "Spokane Falls Multi-Family Mixed Use",
     "status": "Pre-Application",
     "addPermits": [
       "B22M0084PDEV"

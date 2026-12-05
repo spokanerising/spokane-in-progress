@@ -6,6 +6,7 @@
   "at": "2026-12-01T08:09:56Z",
   "by": "migrated from data/projects/hand-15th-ave-townhouses.json (issue 186)",
   "set": {
+    "name": "15th Ave Townhouses",
     "status": "Pre-Application",
     "addPermits": [
       "B25M0017PDEV"

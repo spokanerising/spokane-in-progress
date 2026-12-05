@@ -14,8 +14,6 @@ so they win:
           building permit's description, the monthly report's issued table)
   rank 0  fallback only: trade permits (an electrician's "12 unit apartment"),
           demolition, certificate of occupancy. Fills a blank, replaces nothing.
-  rank 9  a hand-curated project file (data/projects/), until issue 186's
-          phase 3 moves them onto city records.
 
 put() is the only way a step should set one of these numbers:
   - a higher rank replaces a lower one, even when the field is filled;
@@ -32,11 +30,11 @@ Standard library only.
 """
 import re
 
-FALLBACK, PREDEV, SEPA, CONTRACT, PLAT, PLAN_REVIEW, BUILDING, FILE = 0, 1, 2, 3, 3, 4, 5, 9
+FALLBACK, PREDEV, SEPA, CONTRACT, PLAT, PLAN_REVIEW, BUILDING = 0, 1, 2, 3, 3, 4, 5
 UNRANKED = BUILDING
 
 NAMES = {0: "fallback", 1: "pre-development", 2: "SEPA checklist", 3: "contract or plat",
-         4: "building permit in review", 5: "issued building permit", 9: "project file"}
+         4: "building permit in review", 5: "issued building permit"}
 
 # Field -> its label in the project's detail list.
 FIELDS = {"units": "Housing units", "estCost": "Estimated cost", "stories": "Stories",
@@ -61,7 +59,7 @@ def current(p, field):
 
 
 # For homes no step ranked, unitsSource says where they came from.
-BY_SOURCE = [("edited by hand", 99), ("sheet", FILE), ("electrical", FALLBACK), ("weekly", BUILDING),
+BY_SOURCE = [("edited by hand", 99), ("electrical", FALLBACK), ("weekly", BUILDING),
              ("monthly", PLAN_REVIEW), ("checklist", SEPA), ("contract", CONTRACT), ("award", CONTRACT),
              ("plat", PLAT), ("description", PREDEV)]
 
@@ -74,8 +72,6 @@ def rank_of(p, field):
         return -1
     if field == "units":
         src = (p.get("unitsSource") or "").lower()
-        if src == "sheet":
-            return FILE
         for word, rank in BY_SOURCE:
             if word in src:
                 return rank

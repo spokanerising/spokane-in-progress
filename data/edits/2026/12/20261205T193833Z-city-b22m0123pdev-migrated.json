@@ -1,0 +1,19 @@
+{
+  "project": "city-b22m0123pdev",
+  "permits": [
+    "B22M0123PDEV"
+  ],
+  "at": "2026-12-05T19:38:33Z",
+  "by": "migrated from data/projects/hand-howard-street-apartments.json (issue 186)",
+  "set": {
+    "name": "Howard Street Apartments",
+    "address": "603 S Howard St",
+    "description": "HOWARD STREET APTS OVER PARKING New Construction",
+    "status": "Pre-Application",
+    "lat": 47.65018,
+    "lng": -117.420542
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

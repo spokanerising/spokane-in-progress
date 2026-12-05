@@ -6,6 +6,7 @@
   "at": "2026-12-01T08:06:24Z",
   "by": "migrated from data/projects/hand-stirling-heights-townhomes-27-bldgs.json (issue 186)",
   "set": {
+    "name": "Stirling Heights Townhomes (27 bldgs)",
     "description": "27 townhome buildings with a total of 111 homes.",
     "status": "Pre-Application",
     "addPermits": [

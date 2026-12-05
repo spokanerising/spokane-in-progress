@@ -359,7 +359,9 @@
       "permit": "B2513640BLDC",
       "name": "St. Agnes Family Haven",
       "permits": [
-        "B2513641BLDC"
+        "B2513641BLDC",
+        "B25M0032PDEV",
+        "B2508588SEPA"
       ],
       "own": true,
       "address": "701 S Government",
@@ -383,6 +385,213 @@
       "name": "The James Apartments COU/Addition",
       "own": true,
       "address": "1503 S RUSTLE ST"
+    },
+    {
+      "permit": "B2604527BLDC",
+      "name": "12th Ave basement COU to 4th Unit",
+      "own": true,
+      "address": "1111 W 12th Ave",
+      "parcel": "35193.2203",
+      "lat": 47.644281,
+      "lng": -117.428529
+    },
+    {
+      "permit": "B23M0117PDEV",
+      "name": "1914 W Bridge 4-Plex",
+      "own": true,
+      "address": "1914 W Bridge Ave",
+      "parcel": "25134.1709",
+      "lat": 47.662736,
+      "lng": -117.44102
+    },
+    {
+      "permit": "B23M0106PDEV",
+      "name": "28th Ave Multi-Family (Duplex & 4-Plex)",
+      "own": true,
+      "address": "3137 E 28th Ave",
+      "parcel": "35273.0415",
+      "lat": 47.629573,
+      "lng": -117.36423
+    },
+    {
+      "permit": "B23M0067PDEV",
+      "name": "30th & Ray Apartments",
+      "own": true,
+      "address": "3203 E 30th Ave",
+      "parcel": "35342.0502",
+      "lat": 47.627311,
+      "lng": -117.362928
+    },
+    {
+      "permit": "B23M0010PDEV",
+      "name": "6th & Bishop Apartments",
+      "own": true,
+      "address": "1118 W 6th Ave",
+      "parcel": "35192.4307",
+      "lat": 47.650523,
+      "lng": -117.428871
+    },
+    {
+      "permit": "B23M0056PDEV",
+      "name": "Augusta 6-plexes (2)",
+      "own": true,
+      "address": "1624 W Augusta Ave",
+      "parcel": "25124.6009",
+      "lat": 47.673468,
+      "lng": -117.436537
+    },
+    {
+      "permit": "B24M0016PDEV",
+      "name": "Barro Multi-Family",
+      "own": true,
+      "address": "2539 N Napa St",
+      "parcel": "35092.4701",
+      "lat": 47.681211,
+      "lng": -117.382311
+    },
+    {
+      "permit": "B23M0140PDEV",
+      "name": "Cozza Terrace",
+      "own": true,
+      "address": "41 E Cozza Dr",
+      "parcel": "36292.0005",
+      "lat": 47.725279,
+      "lng": -117.409191
+    },
+    {
+      "permit": "B22M0123PDEV",
+      "name": "Howard Street Apartments",
+      "own": true,
+      "address": "603 S Howard St",
+      "parcel": "35191.5201",
+      "lat": 47.65018,
+      "lng": -117.420542
+    },
+    {
+      "permit": "B23M0039PDEV",
+      "name": "Kodiak Illinois Apartments",
+      "own": true,
+      "address": "2600 E Illinois Ave",
+      "parcel": "35091.2706",
+      "lat": 47.681027,
+      "lng": -117.371614
+    },
+    {
+      "permit": "B23M0040PDEV",
+      "name": "Kodiak Vanetta Apartments",
+      "own": true,
+      "address": "2006 E Vanetta Ave",
+      "parcel": "36283.0319",
+      "lat": 47.72018,
+      "lng": -117.380005
+    },
+    {
+      "permit": "B23M0061PDEV",
+      "name": "Lidgerwood Apartments",
+      "own": true,
+      "address": "6228 N Lidgerwood St",
+      "parcel": "36322.0424",
+      "lat": 47.714898,
+      "lng": -117.405516
+    },
+    {
+      "permit": "B23M0072PDEV",
+      "name": "Martin Street Duplexes",
+      "own": true,
+      "address": "2101 E 30th Ave",
+      "parcel": "35332.0010",
+      "lat": 47.627146,
+      "lng": -117.379652
+    },
+    {
+      "permit": "B23M0009PDEV",
+      "name": "Monroe Lofts",
+      "own": true,
+      "address": "1306 N Monroe St",
+      "parcel": "35182.1104",
+      "lat": 47.669416,
+      "lng": -117.426401
+    },
+    {
+      "permit": "B23M0026PDEV",
+      "name": "North Wall Multi-Family",
+      "own": true,
+      "address": "1307 N Wall St",
+      "parcel": "35182.0906",
+      "lat": 47.669511,
+      "lng": -117.422544
+    },
+    {
+      "permit": "B23M0139PDEV",
+      "name": "RiverPoint Multi-Family",
+      "own": true,
+      "address": "639 N Riverpoint Blvd",
+      "parcel": "35173.2810",
+      "lat": 47.663126,
+      "lng": -117.40569
+    },
+    {
+      "permit": "B23M0126PDEV",
+      "name": "Summit View Townhouses (31)",
+      "own": true,
+      "address": "2725 W College Ave",
+      "parcel": "25133.0517",
+      "lat": 47.663309,
+      "lng": -117.452394
+    },
+    {
+      "permit": "B23M0047PDEV",
+      "name": "Thor Project (8 Fourplexes)",
+      "own": true,
+      "address": "3303 E 9th Ave",
+      "parcel": "35223.0916",
+      "lat": 47.64758,
+      "lng": -117.361671
+    },
+    {
+      "permit": "B23M0098PDEV",
+      "name": "Townhouses on Greene",
+      "own": true,
+      "address": "429 S Greene St",
+      "parcel": "35222.3711",
+      "lat": 47.651889,
+      "lng": -117.364151
+    },
+    {
+      "permit": "B24M0064PDEV",
+      "name": "Upriver Multi-Family",
+      "own": true,
+      "address": "2571 E Upriver Dr",
+      "parcel": "35091.2914",
+      "lat": 47.680188,
+      "lng": -117.371953
+    },
+    {
+      "permit": "B23M0092PDEV",
+      "name": "Varner Townhouses",
+      "own": true,
+      "address": "716 E Wellesley Ave",
+      "parcel": "35051.0403",
+      "lat": 47.700528,
+      "lng": -117.398584
+    },
+    {
+      "permit": "B23M0074PDEV",
+      "name": "West 15th Low Intensity Development",
+      "own": true,
+      "address": "209 W 15th Ave",
+      "parcel": "35301.0702",
+      "lat": 47.641592,
+      "lng": -117.414845
+    },
+    {
+      "permit": "B23M0132PDEV",
+      "name": "West 2nd Avenue Apartments",
+      "own": true,
+      "address": "502 W 2nd Ave",
+      "parcel": "35191.2704",
+      "lat": 47.654642,
+      "lng": -117.419779
     }
   ]
 }

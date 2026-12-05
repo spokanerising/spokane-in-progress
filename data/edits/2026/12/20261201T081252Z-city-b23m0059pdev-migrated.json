@@ -6,6 +6,7 @@
   "at": "2026-12-01T08:12:52Z",
   "by": "migrated from data/projects/hand-crescent-building-cou.json (issue 186)",
   "set": {
+    "name": "Crescent Building COU",
     "status": "Pre-Application",
     "addPermits": [
       "B23M0059PDEV"

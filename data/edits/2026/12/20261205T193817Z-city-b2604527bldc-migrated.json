@@ -1,0 +1,20 @@
+{
+  "project": "city-b2604527bldc",
+  "permits": [
+    "B2604527BLDC"
+  ],
+  "at": "2026-12-05T19:38:17Z",
+  "by": "migrated from data/projects/hand-12th-ave-basement-cou-to-4th-unit.json (issue 186)",
+  "set": {
+    "name": "12th Ave basement COU to 4th Unit",
+    "address": "1111 W 12th Ave",
+    "description": "Renovate triplex basement to created 4th unit. No structure/no load bearing work, replace old windows(2 bedroom egress, 1 kitchen, 1 living room, 1 utility), frame(bedrooms/closets/living spaces) walls/36in entry/exit doors, install staircases, Install new electrical service/breaker panel/circuits(currently getting quotes), run new electrical wire for outlets/lights/switches, bring hot water tanks up to code, install new bathtub/shower, install new water lines(kitchen, bathroom, laundry), install new/tie into drains/sewer(kitchen, bathroom, laundry), insulate exterior walls(Premier Basement Systems(closed cell foam)), insulate interior walls/ceiling with 2 hour fire rating rockwool insulation for fire barrier, install new mini split(A/C & Heating), install doorbell, install bathroom venting, install range venting, install drywall/mud/tape, paint, install new flooring, install kitchen cabinets/countertop, install bathroom vanity, install toilet, install floor/door trim, install plumbing fixtures(kitchen/bathroom), install light fixtures/outlets/light switches, install appliances(fridge, electric range, dishwasher, electric washer/dryer).",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BCN&capID2=00000&capID3=00173&agencyCode=SPOKANE&IsToShowInspection=",
+    "status": "Approved",
+    "lat": 47.644281,
+    "lng": -117.428529
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

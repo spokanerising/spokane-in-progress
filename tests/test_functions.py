@@ -42,7 +42,7 @@ globalThis.fetch = async (url, init = {}) => {
     if (env.FAIL_GITHUB) return new Response("nope", { status: 403 });
     if (env.DOWN_GITHUB) throw new TypeError("fetch failed");
     if (!init.signal) throw new Error("GitHub asked without a timeout");
-    if (env.EXISTS) return new Response('{"message":"sha wasn\'t supplied"}', { status: 422 });
+    if (env.EXISTS && (env.EXISTS === 1 || url.includes(env.EXISTS))) return new Response('{"message":"sha wasn\'t supplied"}', { status: 422 });
     return new Response(JSON.stringify({ commit: { sha: "abc" } }), { status: 201 });
   }
   throw new Error("unexpected fetch " + url);
@@ -200,41 +200,50 @@ res = await get(jpgKey, { "if-none-match": '"e-' + jpgKey.length + '"' });
 check(res.status === 304, "304 when unchanged");
 check((await get("city-b1/20261127T191705Z-deadbeef.jpg")).status === 404, "missing file 404");
 check((await get("../secret")).status === 404 && (await get("city-b1/notes.txt")).status === 404, "odd paths 404");
-// ---- adding a project (phase 3) ----
+// ---- adding a project: an anchor and an edit (issue 186) ----
 github = [];
 const add = (body, e = env, tok = token({})) => call(proj.onRequestPost, { tok, method: "POST", body, e });
+const decode = (g) => JSON.parse(Buffer.from(g.body.content, "base64").toString("utf8"));
 r = await add({ name: "Corner Flats Phase 2!", address: "1 W Main Ave", status: "Applied", units: "24",
-                lat: 47.6588, lng: -117.4260, permits: "b2600001bldc; B26M0001PDEV", sourceUrls: "https://news.example/a",
-                developer: "Acme", statusUpdated: "2026-11-01" });
-check(r.status === 200 && r.body.id === "hand-corner-flats-phase-2", "added " + JSON.stringify(r));
-let g2 = github[0];
-check(g2.url.endsWith("/contents/data/projects/hand-corner-flats-phase-2.json") && !("sha" in g2.body), "new file, never overwrites");
-check(g2.body.message === "Add project: Corner Flats Phase 2!", "commit message");
-let row = JSON.parse(Buffer.from(g2.body.content, "base64").toString("utf8"));
-check(row.id === "hand-corner-flats-phase-2" && row.published === "TRUE" && row.name === "Corner Flats Phase 2!", "row basics " + JSON.stringify(row));
-check(row.permit_numbers === "B2600001BLDC; B26M0001PDEV" && row.units === "24" && row.lat === "47.6588" && row.status_updated === "2026-11-01", "row columns");
-check(row.source_urls === "https://news.example/a" && row.developer === "Acme" && row.added_by === "spokanerising@gmail.com", "row extras");
-r = await add({ name: "Parcel Only", parcelId: "35192.0101" });
-row = JSON.parse(Buffer.from(github[1].body.content, "base64").toString("utf8"));
-check(r.status === 200 && row.parcel_id === "35192.0101" && row.status === "Pre-Application" && /^\d{4}-\d{2}-\d{2}$/.test(row.status_updated), "parcel only, defaults");
+                lat: 47.6588, lng: -117.4260, permits: "b2600001bldc; B26M0001PDEV", parcelId: "35192.0101",
+                sourceUrls: "https://news.example/a", developer: "Acme", statusUpdated: "2026-11-01" });
+check(r.status === 200 && r.body.id === "city-b2600001bldc", "added " + JSON.stringify(r));
+check(github.length === 2 && !("sha" in github[0].body) && !("sha" in github[1].body), "two new files, never overwrites");
+let ed = github[0], an = github[1];
+check(/\/contents\/data\/edits\/\d{4}\/\d{2}\/\d{8}T\d{6}Z-city-b2600001bldc-[a-z0-9]+\.json$/.test(ed.url), "the edit first: " + ed.url);
+check(an.url.endsWith("/contents/data/anchors/B2600001BLDC.json") && an.body.message === "Add project: Corner Flats Phase 2!",
+      "then the anchor, which starts the build");
+let anchor = decode(an), saved = decode(ed);
+check(anchor.permit === "B2600001BLDC" && JSON.stringify(anchor.permits) === '["B26M0001PDEV"]' && anchor.own === true
+      && anchor.parcel === "35192.0101" && anchor.lat === 47.6588 && anchor.address === "1 W Main Ave"
+      && anchor.added_by === "spokanerising@gmail.com", "anchor " + JSON.stringify(anchor));
+check(saved.project === "city-b2600001bldc" && JSON.stringify(saved.permits) === '["B2600001BLDC","B26M0001PDEV"]'
+      && saved.set.name === "Corner Flats Phase 2!" && saved.set.units === 24 && saved.set.status === "Applied"
+      && saved.set.statusUpdated === "2026-11-01" && saved.set.lat === 47.6588 && saved.set.developer === "Acme"
+      && JSON.stringify(saved.set.sourceUrls) === '["https://news.example/a"]' && !("permits" in saved.set)
+      && !("parcelId" in saved.set), "edit " + JSON.stringify(saved));
+github = [];
+r = await add({ name: "Permit Only", permits: "B26M0002PDEV" });
+saved = decode(github[0]);
+check(r.status === 200 && saved.set.status === "Pre-Application" && Object.keys(saved.set).length === 2, "permit only, defaults");
 github = [];
 const refuse = async (body, what) => {
   const res = await add(body);
   check(res.status === 400 && res.body.error, what + " " + JSON.stringify(res));
 };
-await refuse({ address: "1 W Main", lat: 47.66, lng: -117.42 }, "no name");
-await refuse({ name: "Nowhere" }, "no location");
-await refuse({ name: "Half pin", lat: 47.66 }, "half a pin");
-await refuse({ name: "Seattle", lat: 47.6, lng: -122.3 }, "outside Spokane");
+await refuse({ address: "1 W Main", permits: "B1" }, "no name");
+await refuse({ name: "Nowhere", lat: 47.66, lng: -117.42, parcelId: "35192.0101" }, "no permit number");
+await refuse({ name: "Half pin", permits: "B1", lat: 47.66 }, "half a pin");
+await refuse({ name: "Seattle", permits: "B1", lat: 47.6, lng: -122.3 }, "outside Spokane");
 await refuse({ name: "Bad permit", permits: "B26<script>" }, "bad permit");
-await refuse({ name: "Bad link", lat: 47.66, lng: -117.42, permitUrl: "javascript:x" }, "bad link");
-await refuse({ name: "Bad stage", lat: 47.66, lng: -117.42, status: "Soon" }, "bad stage");
+await refuse({ name: "Bad link", permits: "B1", permitUrl: "javascript:x" }, "bad link");
+await refuse({ name: "Bad stage", permits: "B1", status: "Soon" }, "bad stage");
 check(github.length === 0, "nothing committed for refused projects");
-env.EXISTS = 1;
-r = await add({ name: "Corner Flats Phase 2", lat: 47.66, lng: -117.42 });
-check(r.status === 409 && /already a project file/.test(r.body.error), "existing file not overwritten");
+env.EXISTS = "/data/anchors/";
+r = await add({ name: "Corner Flats Phase 2", permits: "B2600001BLDC" });
+check(r.status === 409 && /already anchored/.test(r.body.error), "an anchor that exists isn't overwritten");
 delete env.EXISTS;
-check((await add({ name: "X", lat: 47.66, lng: -117.42 }, env, token({ email: "x@y.z" }))).status === 401, "only the editor adds");
+check((await add({ name: "X", permits: "B1" }, env, token({ email: "x@y.z" }))).status === 401, "only the editor adds");
 // Permit reports (/api/report)
 async function report(query, bytes, tok = token({}), e = env) {
   const request = new Request(`https://projects.spokanerising.com/api/report?${query}`, {

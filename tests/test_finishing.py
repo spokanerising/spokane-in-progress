@@ -38,7 +38,8 @@ for page in ["index.html", "stats.html", "about.html", "glossary.html", "404.htm
     html = open(os.path.join(REPO, page)).read()
     for tag in ['rel="icon" href="/favicon.ico"', 'rel="icon" href="/favicon.svg"', 'rel="apple-touch-icon"', 'rel="manifest" href="/site.webmanifest"']:
         check(tag in html, f"{page}: {tag}")
-some_page = os.path.join(REPO, "p", sorted(os.listdir(os.path.join(REPO, "p")))[0], "index.html")
+some_page = next(os.path.join(REPO, "p", d, "index.html") for d in sorted(os.listdir(os.path.join(REPO, "p")))
+                 if os.path.isfile(os.path.join(REPO, "p", d, "index.html")))
 check('href="/favicon.svg"' in open(some_page).read(), "project share pages name the icon too")
 
 site, _ = make_site(with_facts=True)

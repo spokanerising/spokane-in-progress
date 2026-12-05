@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """
-Reads the hand-curated projects in data/projects/ and the city's permit
-records, applies your edits from data/edits/, checks everything, and writes
-projects.json.
+Reads the city's permit records (and the reports, exports, plats and
+contracts beside them), makes sure every anchor in data/anchors.json is a
+project (anchors.py), applies your edits from data/edits/, checks
+everything, and writes projects.json.
 
-The hand-curated projects lived in a Google Sheet until Nov. 2026; each row is
-now a file in data/projects/ (see tools/import_sheet.py). Edits made on the
-site land in data/edits/ and are applied last (see edits.py).
+Every project comes from city records (issue 186). The hand-curated project
+files that started as the Google Sheet's rows were moved onto anchors and
+edits on Dec. 5, 2026. Edits made on the site land in data/edits/ and are
+applied last (see edits.py).
 
 Run it with:   python3 build.py
 
@@ -57,8 +59,6 @@ import owners as owner_names
 import trust
 import anchors
 
-# Hand-curated projects, one JSON file each (formerly rows of the Google Sheet).
-PROJECTS_DIR = os.path.join("data", "projects")
 
 # The single source of truth for stages. The website reads this list out of
 # projects.json, so changing a name or colour here changes it everywhere.
@@ -93,13 +93,6 @@ def normalise_stage(value):
 
 # Spokane city limits, roughly. Anything outside gets flagged.
 BOUNDS = dict(min_lat=47.60, max_lat=47.76, min_lng=-117.58, max_lng=-117.28)
-
-def truthy(value):
-    return str(value).strip().lower() in {"true", "yes", "y", "1", "x"}
-
-
-def semicolon_list(value):
-    return [part.strip() for part in str(value or "").split(";") if part.strip()]
 
 
 def to_int(value):
@@ -471,15 +464,11 @@ def load_city_permits():
     return rows
 
 
-def is_building_permit(permit):
-    return permit.endswith("BLDC") or permit.endswith("BLDR")
-
-
-def write_not_on_site(city, sheet_permits):
-    """Issued permits with 2+ units that no row in the sheet mentions yet."""
+def write_not_on_site(city, anchored):
+    """Issued permits with 2+ units that no anchor mentions yet."""
     missing = [
         row for permit, row in city.items()
-        if (to_int(row.get("units")) or 0) >= 2 and permit not in sheet_permits
+        if (to_int(row.get("units")) or 0) >= 2 and permit not in anchored
     ]
 
     def when(row):
@@ -503,13 +492,12 @@ def write_not_on_site(city, sheet_permits):
 # ---------------------------------------------------------------------------
 # Projects published straight from the city's permit reports.
 #
-# Every issued permit with 2+ new units that no sheet row mentions goes on the
-# site automatically. Permits are grouped into one project when they share a
-# parcel or a project name ("Bethany Apartments - Bldg. A" and "- Bldg. B").
+# Every issued permit with 2+ new units goes on the site automatically.
+# Permits are grouped into one project when they share a parcel or a project
+# name ("Bethany Apartments - Bldg. A" and "- Bldg. B"), or an anchor.
 #
-# To take one over: add a sheet row listing its permit number(s). Your row
-#   replaces the automatic one on the next build.
-# To hide one: add a sheet row with its permit number and published = FALSE.
+# To change one: the editor on the site (data/edits/). To hide one: the
+#   editor's Hide.
 # ---------------------------------------------------------------------------
 
 AUTO_MIN_UNITS = 2
@@ -536,13 +524,6 @@ def tidy_name(brief):
     return text.strip(" -")
 
 
-def group_name(brief):
-    """'Bethany Apartments - Bldg. A' and '... - Bldg. B' share 'bethany apartments'."""
-    text = tidy_name(brief)
-    text = re.sub(r"\s*[-,]?\s*(Bldg\.?|Building)\s*\S+$", "", text, flags=re.I)
-    return text.lower().strip()
-
-
 def tidy_description(text):
     """Keep the plain description; drop the '** All trade permits...' boilerplate."""
     text = re.sub(r"^\s*OT-FIRE-\d+\s*-?\s*", "", text or "")
@@ -558,13 +539,6 @@ def nice_case(text):
     return re.sub(r"\b(Ne|Nw|Se|Sw)\b", lambda m: m.group(1).upper(), text)
 
 
-def stage_for(status):
-    status = (status or "").lower()
-    if status.startswith("final") or "co final" in status or status == "closed":
-        return "Complete"
-    return "Approved"
-
-
 def city_report_url(report_file):
     name = os.path.basename(report_file or "")
     match = re.search(r"(\d{4})-\d{2}-\d{2}\.pdf$", name)
@@ -576,11 +550,9 @@ def city_report_url(report_file):
 # ---------------------------------------------------------------------------
 # The city's live permit records (city_records.py).
 #
-# Every build reads the city's permit map. For sheet rows that brings the
-# stage forward (never back, never over Stalled) and lists every permit with a
-# link to its record. Every other active housing project in the city's records
-# is published on its own. A sheet row listing a permit takes that project
-# over; a row with the permit and published = FALSE hides it.
+# Every build reads the city's permit map. Every active housing project in
+# the city's records is published on its own, and anchors (anchors.py) make
+# sure the ones you've added are, however old or oddly filed.
 # ---------------------------------------------------------------------------
 
 COMPLETE_SINCE = "2026-01-01"
@@ -735,20 +707,6 @@ def by_parcel_index(records):
     return index
 
 
-def records_for(permits, parcels, records, by_parcel):
-    """A project's own records (its permits, plus housing building and
-    pre-development records on its parcels) and everything else on those
-    parcels."""
-    own = {p: records[p] for p in permits if p in records}
-    parcels = set(parcels) | {r["parcel"] for r in own.values() if r["parcel"]}
-    for parcel in parcels:
-        for r in by_parcel.get(parcel, []):
-            if r["housing"]:
-                own.setdefault(r["id"], r)
-    siblings = [r for parcel in parcels for r in by_parcel.get(parcel, []) if r["id"] not in own]
-    return list(own.values()), siblings
-
-
 # Records on a project's parcels that aren't about the building: street
 # closures, sidewalk cafes, signs, short-term rentals and the like.
 NOISE_TYPES = re.compile(
@@ -798,19 +756,6 @@ def since_for(history, pid, stage, fallback):
     return since
 
 
-GITHUB_EDIT = "https://github.com/spokanerising/spokane-in-progress/edit/main/data/projects/{}"
-
-
-def unplaced_file(row, label):
-    """A hand-curated project the build couldn't place: listed on /admin/ with
-    a link to its file, where lat and lng can be filled in (issue 109)."""
-    name = row.get("_file") or ""
-    review_queue.add("file-" + (row.get("id") or name), row.get("name") or label, kind="fix",
-                     reason="your project file: no map location. Add lat and lng (or a parcel number) to the file",
-                     address=row.get("address", ""), units=to_int(row.get("units")), status=row.get("status", ""),
-                     url=GITHUB_EDIT.format(os.path.basename(name)) if name else "")
-
-
 def metres(lat1, lng1, lat2, lng2):
     """Rough distance in metres; fine at city scale."""
     dy = (lat1 - lat2) * 111_320
@@ -820,8 +765,7 @@ def metres(lat1, lng1, lat2, lng2):
 
 def city_projects(records, by_parcel, weekly, claimed_ids, claimed_parcels,
                   history, previously_shown, geocache, monthly=None, monthly_used=None, previous=None):
-    """Every active housing project in the city's records that no sheet row
-    covers. Returns (projects, warnings, geocache_changed)."""
+    """Every active housing project in the city's records. Returns (projects, warnings, geocache_changed)."""
     warnings = []
     changed = False
     since_predev = (datetime.now(timezone.utc).date().replace(day=1).toordinal()
@@ -1217,42 +1161,6 @@ def monthly_only_projects(monthly, used, records, projects, history, geocache=No
     return out, warnings, changed
 
 
-def as_text(value):
-    """Project files hold the sheet's columns. The build reads them as text,
-    the way it read the sheet, so numbers and true/false work either way."""
-    if value is None:
-        return ""
-    if isinstance(value, bool):
-        return "TRUE" if value else "FALSE"
-    if isinstance(value, list):
-        return "; ".join(as_text(v) for v in value)
-    return str(value)
-
-
-def load_rows():
-    """Every file in data/projects/, in the sheet's old row order (new
-    projects, which have no order, come after, by file name)."""
-    if not os.path.isdir(PROJECTS_DIR):
-        sys.exit(f"{PROJECTS_DIR}/ is missing. Run tools/import_sheet.py first.")
-    rows = []
-    for name in sorted(os.listdir(PROJECTS_DIR)):
-        if not name.endswith(".json"):
-            continue
-        path = os.path.join(PROJECTS_DIR, name)
-        try:
-            with open(path, encoding="utf-8") as handle:
-                data = json.load(handle)
-        except ValueError as error:
-            sys.exit(f"{path} is not valid JSON: {error}")
-        order = data.pop("order", None)
-        row = {k: as_text(v) for k, v in data.items()}
-        row["_file"] = name
-        rows.append((order if isinstance(order, (int, float)) else float("inf"), name, row))
-    rows.sort(key=lambda r: (r[0], r[1]))
-    print(f"Read {len(rows)} hand-curated project file(s) from {PROJECTS_DIR}/.")
-    return [r[2] for r in rows]
-
-
 def field(label, value, kind="text"):
     """Fields with no value are left out entirely, not rendered as blanks."""
     if value in (None, "", []):
@@ -1330,36 +1238,24 @@ def relocate(projects, place, warnings):
 
 def main():
     review_queue.reset()
-    rows = load_rows()
     warnings = []
     projects = []
-    seen_ids = set()
     geocache = load_geocache()
-    cache_dirty = False
 
     city = load_city_permits()
     if city:
         print(f"Read {len(city)} permits from the city's weekly reports.")
 
-    # Every permit number in the sheet, published or not, and who uses it.
-    permit_owners = {}
-    for raw in rows:
-        row = {(k or "").strip(): (v or "").strip() for k, v in raw.items()}
-        name = row.get("name", "")
-        for permit in semicolon_list(row.get("permit_numbers")):
-            permit_owners.setdefault(permit.upper(), []).append(name or "(unnamed row)")
-    for permit, owners in permit_owners.items():
-        if len(set(owners)) > 1:
-            warnings.append(
-                f'Permit {permit} is listed on more than one project: {", ".join(sorted(set(owners)))}. '
-                f"Usually a copy-paste slip."
-            )
+    # Anchors (anchors.py, issue 186): permit numbers that must be a project,
+    # with the parcels they name. Their records are fetched however old.
+    anchor_list = anchors.load()
+    anchor_permits = {p.upper() for a in anchor_list if not a.get("join")
+                      for p in [a["permit"]] + list(a.get("permits") or [])}
+    anchor_parcels = {a["parcel"] for a in anchor_list if a.get("parcel")}
 
     # Today's city permit records, and what the last build published.
-    sheet_rows = [{(k or "").strip(): (v or "").strip() for k, v in raw.items()} for raw in rows]
-    sheet_parcels = {r.get("parcel_id") for r in sheet_rows if r.get("parcel_id")}
     monthly = load_monthly()
-    records, record_warnings = cr.fetch(set(permit_owners), sheet_parcels, set(city), set(monthly))
+    records, record_warnings = cr.fetch(anchor_permits, anchor_parcels, set(city), set(monthly))
     warnings.extend(record_warnings)
     # Accela exports (accela.py, issue 158): every record seen in a CSV
     # downloaded from the city's permit portal, and the whole description
@@ -1390,316 +1286,13 @@ def main():
     previous = cr.load_json("projects.json", {}).get("projects", [])
     previously_shown = {p for project in previous for p in project.get("permitNumbers", [])}
     previous_by_id = {p["id"]: p for p in previous if p.get("id")}
-    claimed_parcels = set(sheet_parcels)
-    for permit in permit_owners:
-        if permit in records and records[permit]["parcel"]:
-            claimed_parcels.add(records[permit]["parcel"])
-
-    for offset, row in enumerate(rows):
-        row = {(k or "").strip(): (v or "").strip() for k, v in row.items()}
-        line = offset + 2
-        label = row.get("name") or row.get("_file") or f"row {line}"
-
-        if not truthy(row.get("published")):
-            continue
-
-        if not row.get("name"):
-            warnings.append(f"Row {line}: no name. Skipped.")
-            continue
-
-        # Hand-typed coordinates always win. Otherwise derive them from the
-        # parcel number, which is a lookup rather than a guess.
-        try:
-            lat = float(row.get("lat"))
-            lng = float(row.get("lng"))
-        except (TypeError, ValueError):
-            lat = lng = None
-
-        if lat is None:
-            pin = row.get("parcel_id", "")
-            permits = semicolon_list(row.get("permit_numbers"))
-            placed_by_address = False
-            if not pin and not permits:
-                found_at = cr.geocode(row["address"]) if address_key(row.get("address", "")) else None
-                if not found_at:
-                    warnings.append(
-                        f"{label}: no lat/lng, and no parcel_id or permit number to look them up with, and the "
-                        "city's address locator couldn't find its address. Skipped."
-                    )
-                    unplaced_file(row, label)
-                    continue
-                placed_by_address = True                 # skip the lookups below
-                geocache["address:" + row["address"].upper()] = {"lat": found_at[0], "lng": found_at[1],
-                                                                 "address": found_at[2]}
-                cache_dirty = True
-            if placed_by_address:
-                hit = geocache["address:" + row["address"].upper()]
-                lat, lng = hit["lat"], hit["lng"]
-            elif not pin:
-                hit, cache_hit = locate_by_permits(permits, geocache)
-                cache_dirty = cache_dirty or cache_hit
-                if not hit and address_key(row.get("address", "")):
-                    found_at = cr.geocode(row["address"])
-                    if found_at:
-                        hit = (found_at[0], found_at[1], found_at[2], "")
-                if not hit:
-                    warnings.append(
-                        f"{label}: no parcel_id, and the city's permit map doesn't have "
-                        f"{', '.join(permits)}. Fill lat/lng in by hand. Skipped."
-                    )
-                    unplaced_file(row, label)
-                    continue
-                lat, lng = hit[0], hit[1]
-            elif pin in geocache:
-                lat = geocache[pin]["lat"]
-                lng = geocache[pin]["lng"]
-            else:
-                try:
-                    found = lookup_parcel(pin)
-                except Exception as error:
-                    # The county is down: the city's permit map, another permit
-                    # on the parcel, or the address (not cached, so the county
-                    # is asked again next build).
-                    hit, _ = locate_by_permits(permits, {})
-                    if not hit:
-                        on_parcel = [r for r in by_parcel.get(pin, []) if r["lat"] and r["lng"]]
-                        if on_parcel:
-                            hit = (on_parcel[0]["lat"], on_parcel[0]["lng"], on_parcel[0]["address"], "")
-                    if not hit and address_key(row.get("address", "")):
-                        at = cr.geocode(row["address"])
-                        if at:
-                            hit = (at[0], at[1], at[2], "")
-                    if not hit:
-                        warnings.append(
-                            f'{label}: could not reach the county parcel service for '
-                            f'"{pin}" ({error}), and no other lookup found it. Skipped this time; '
-                            "it will retry next build."
-                        )
-                        continue
-                    lat, lng = hit[0], hit[1]
-                    found = "county down"
-                if found == "county down":
-                    pass                     # placed above; not cached, so the county is asked next build
-                elif not found:
-                    # New lots and boundary adjustments can be missing from the
-                    # county layer; the city's permit map still places the permit.
-                    hit, cache_hit = locate_by_permits(permits, geocache)
-                    if not hit:
-                        on_parcel = [r for r in by_parcel.get(pin, []) if r["lat"] and r["lng"]]
-                        if on_parcel:
-                            hit = (on_parcel[0]["lat"], on_parcel[0]["lng"], on_parcel[0]["address"],
-                                   on_parcel[0]["id"])
-                    cache_dirty = cache_dirty or cache_hit
-                    if not hit:
-                        warnings.append(
-                            f'{label}: parcel "{pin}" is not in the county parcel layer, and the '
-                            f"city's permit map doesn't have its permit numbers either. "
-                            f"Check the number, or fill lat/lng in by hand. Skipped."
-                        )
-                        unplaced_file(row, label)
-                        continue
-                    found = (hit[0], hit[1], hit[2])
-                    warnings.append(
-                        f'{label}: parcel "{pin}" isn\'t in the county parcel layer (often a new or '
-                        f"adjusted lot), so it was placed from permit {hit[3]} on the city's permit map."
-                    )
-                if found == "county down":
-                    matched = ""
-                else:
-                    lat, lng, matched = found
-                    geocache[pin] = {"lat": lat, "lng": lng, "address": matched}
-                    cache_dirty = True
-                    warnings.append(
-                        f'{label}: located from parcel {pin} ({matched or "no address on file"}). '
-                        f"Worth a glance on the map the first time."
-                    )
-                sheet_number = house_number(row.get("address"))
-                parcel_number = house_number(matched)
-                if sheet_number and parcel_number and sheet_number != parcel_number:
-                    warnings.append(
-                        f'{label}: the project file says "{row.get("address")}" but parcel {pin} '
-                        f'is "{matched}". One of them is wrong.'
-                    )
-
-        if not (BOUNDS["min_lat"] <= lat <= BOUNDS["max_lat"]) or not (
-            BOUNDS["min_lng"] <= lng <= BOUNDS["max_lng"]
-        ):
-            warnings.append(f"{label}: coordinates fall outside Spokane. Check for a swapped lat/lng.")
-
-        raw_stage = row.get("status", "")
-        stage = normalise_stage(raw_stage)
-        if stage is None:
-            stage = "Stalled"
-            warnings.append(
-                f'{label}: stage "{raw_stage}" is not one of the six allowed values '
-                f'({", ".join(STAGE_NAMES)}). Shown as Stalled until you fix it.'
-            )
-        elif stage != raw_stage:
-            warnings.append(f'{label}: stage "{raw_stage}" read as "{stage}". Pick the stage again in the editor to tidy it.')
-
-        listed = [p.upper() for p in semicolon_list(row.get("permit_numbers"))]
-        own, siblings = records_for(listed, [row.get("parcel_id")] if row.get("parcel_id") else [],
-                                    records, by_parcel)
-        city_stage, _, _, _, evidence = cr.assess(own, siblings, city) if own else (None, 0, 0, 0, [])
-        stage_source = "sheet"
-        if city_stage and stage != "Stalled" and stage_rank(city_stage) > stage_rank(stage):
-            warnings.append(
-                f"{label}: stage moved from {stage} to {city_stage} by the city's permit records "
-                f"({'; '.join(evidence)}). Nothing to do unless that's wrong."
-            )
-            stage = city_stage
-            stage_source = "city permit records: " + "; ".join(evidence)
-        permits_shown = shown_permits(own, siblings, listed)
-        matched_m = monthly_match(own, monthly) if own else None
-        if matched_m:
-            monthly_used.add(matched_m["key"])
-
-        name_id = "".join(c if c.isalnum() else "-" for c in row["name"].lower()).strip("-")
-        name_id = re.sub(r"-{2,}", "-", name_id)
-        project_id = row.get("id") or name_id
-        if project_id in seen_ids:
-            # Two rows with one id would share a link (and, once each project
-            # has its own page, one page would overwrite the other). The later
-            # row uses its name as its id until the sheet is fixed.
-            fallback = name_id or "project"
-            n = 2
-            while fallback in seen_ids:
-                fallback = f"{name_id}-{n}"
-                n += 1
-            warnings.append(
-                f'{label}: duplicate id "{project_id}" (an earlier row already uses it). '
-                f'This project is published as "{fallback}" until its file in data/projects/ is fixed.'
-            )
-            project_id = fallback
-        seen_ids.add(project_id)
-
-        # Images need permission on file. Documents are linked, not rehosted.
-        image_ok = row.get("image_permission") in {"granted", "public-record"}
-        if row.get("image_url") and not image_ok:
-            warnings.append(
-                f'{label}: has an image but image_permission is '
-                f'"{row.get("image_permission") or "blank"}". Image left off the site.'
-            )
-
-        units = to_int(row.get("units"))
-        sqft = to_int(row.get("sqft"))
-        stories = to_int(row.get("stories"))
-        parking = to_int(row.get("parking"))
-        cost = to_int(row.get("est_cost"))
-
-        # Fill blanks from the city's weekly permit reports.
-        units_source = "sheet" if units is not None else ""
-        listed = [p.upper() for p in semicolon_list(row.get("permit_numbers"))]
-        found = [city[p] for p in listed if p in city]
-        if found:
-            # New units only: a demolition on the same project reports -1.
-            city_units = sum(max(to_int(r.get("units")) or 0, 0) for r in found)
-            city_cost = sum(
-                to_int(r.get("valuation")) or 0
-                for r in found if is_building_permit(r["permit"].upper())
-            )
-            pending = [
-                p for p in listed if is_building_permit(p) and p not in city
-            ]
-            partial = (
-                f" Building permit(s) {', '.join(pending)} not issued yet, "
-                f"so this may grow." if pending else ""
-            )
-            if units is None and city_units:
-                units = city_units
-                units_source = "city permit report"
-                warnings.append(
-                    f"{label}: housing units set to {units:,} from the city's permit reports.{partial}"
-                )
-            elif units is not None and city_units and units != city_units:
-                warnings.append(
-                    f"{label}: your project file says {units:,} units; the city's permit reports add up "
-                    f"to {city_units:,} for {', '.join(r['permit'] for r in found)}.{partial} "
-                    f"Kept yours."
-                )
-            if cost is None and city_cost:
-                cost = city_cost
-                warnings.append(
-                    f"{label}: estimated cost set to ${cost:,} from the city's permit reports.{partial}"
-                )
-
-        row_m = None
-        if units is None and own:
-            row_m = monthly_match(own, monthly)
-            if row_m:
-                units = int(row_m["units"])
-                units_source = f"city monthly permit report (as of {row_m['as_of']})"
-                warnings.append(f"{label}: housing units set to {units:,} from the city's monthly "
-                                f"permit report ({row_m['title']}, as of {row_m['as_of']}).")
-
-        fields = [
-            f
-            for f in [
-                field("Stage", stage),
-                field("Type", row.get("project_type")),
-                field("Housing units", f"{units:,}" if units is not None else ""),
-                field("Floor area", f"{sqft:,} sq ft" if sqft is not None else ""),
-                field("Stories", str(stories) if stories is not None else ""),
-                field("Parking stalls", f"{parking:,}" if parking is not None else ""),
-                field("Estimated cost", f"${cost:,}" if cost is not None else ""),
-                field("Developer", row.get("developer")),
-                field("Architect", row.get("architect")),
-                field("Permit application", row.get("permit_url") or main_permit_url(permits_shown), kind="link"),
-            ]
-            if f
-        ]
-
-        projects.append(
-            {
-                "id": project_id,
-                "name": row["name"],
-                "address": row.get("address", ""),
-                "neighborhood": row.get("neighborhood", ""),
-                "parcelId": row.get("parcel_id", ""),
-                "lat": lat,
-                "lng": lng,
-                "status": stage,
-                "statusUpdated": (since_for(history, project_id, stage, row.get("status_updated", ""))
-                                  if stage_source != "sheet" else row.get("status_updated", "")),
-                "stageSource": stage_source,
-                "_cityStage": city_stage,  # edits.py: the city's own stage (removed before writing)
-                "lastVerified": row.get("last_verified", ""),
-                "projectType": row.get("project_type", ""),
-                "units": units,
-                "unitsSource": units_source,
-                "stories": stories,
-                "description": row.get("description", ""),
-                "permitNumbers": [p["id"] for p in permits_shown],
-                "permits": permits_shown,
-                "drbFile": row.get("drb_file", ""),
-                "imageUrl": row.get("image_url", "") if image_ok else "",
-                "imageCredit": row.get("image_credit", ""),
-                "docUrl": row.get("doc_url", ""),
-                "_docThumbOk": image_ok,   # pdf_thumbs.py: page thumbnail allowed (removed before writing)
-                "docLabel": row.get("doc_label") or "Project documents (PDF)",
-                "sourceUrls": semicolon_list(row.get("source_urls")),
-                "fields": fields,
-            }
-        )
-        # The trust ladder (trust.py, issue 186): a project file's own numbers
-        # stay on top until phase 3 moves the files onto city records.
-        p = projects[-1]
-        file_rank = {"sheet": trust.FILE, "city permit report": trust.BUILDING}
-        trust.seed(p, "units", file_rank.get(units_source) or (trust.monthly_rank(row_m) if row_m else trust.FILE))
-        for key in ("stories", "sqft", "parking"):
-            trust.seed(p, key, trust.FILE)
-        trust.seed(p, "estCost", trust.FILE if to_int(row.get("est_cost")) is not None else trust.BUILDING)
-
-    if cache_dirty:
-        save_geocache(geocache)
-
     if city:
-        write_not_on_site(city, set(permit_owners))
+        write_not_on_site(city, anchor_permits)
     # Anchors (anchors.py, issue 186): the permits an anchor lists are one
     # project, and count as housing, so the city's own steps build it.
-    anchors.tag(records, anchors.load())
+    anchors.tag(records, anchor_list)
     auto, auto_warnings, auto_cache = city_projects(
-        records, by_parcel, city, set(permit_owners), claimed_parcels, history,
+        records, by_parcel, city, set(), set(), history,
         previously_shown, geocache, monthly, monthly_used, previous_by_id,
     )
     warnings.extend(auto_warnings)
@@ -1726,7 +1319,7 @@ def main():
             except Exception:
                 return None
         cached = len(geocache)
-        anchored, anchor_warnings = anchors.apply(projects, anchors.load(), records, exports, monthly,
+        anchored, anchor_warnings = anchors.apply(projects, anchor_list, records, exports, monthly,
                                                   place_anchor, lookup_parcel, since_for, history,
                                                   geocache=geocache, previous=previous)
         if len(geocache) != cached:
@@ -1868,7 +1461,7 @@ def main():
 
     # Housing permits in the city's reports that aren't on the map at all, for
     # the editor's "Start from a permit" list.
-    write_candidates(projects, city, monthly, set(permit_owners), hidden, skipped, records, exports)
+    write_candidates(projects, city, monthly, anchor_permits, hidden, skipped, records, exports)
 
     # Last pass: tidy raw city text (abbreviations, shouting, stray notes in
     # addresses). Sheet-typed names and descriptions are left alone.
@@ -1932,8 +1525,8 @@ def main():
         taken_ids.add(p["id"])
 
     # Projects on the last build's map that aren't on this one, and weren't
-    # hidden on purpose: usually expected (finished, merged, claimed by a
-    # hand-curated file), but said out loud so a silent drop can't go unseen.
+    # hidden on purpose: usually expected (finished, merged into
+    # another project), but said out loud so a silent drop can't go unseen.
     warnings.extend(left_the_map(previous_by_id, projects, hidden))
 
     # First-page thumbnails for linked design PDFs (see pdf_thumbs.py).
@@ -2139,8 +1732,7 @@ CANDIDATES_PATH = os.path.join("data", "candidates.json")
 
 def write_candidates(projects, weekly, monthly, curated_permits, hidden, skipped, records=None, exports=None):
     """Housing permits the city's weekly and monthly reports list that aren't on
-    the map at all: not in any project, hidden or hand-curated (a hand-curated
-    file with published = FALSE claims its permits on purpose), and not
+    the map at all: not in any project, hidden or anchored, and not
     skipped in the editor. candidates.py fills them in from the city's
     records, drops what's out of scope and groups them into projects (issue 124).
     Written to data/candidates.json, with counts in data/candidate-report.json."""

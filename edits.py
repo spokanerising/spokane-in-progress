@@ -3,7 +3,7 @@
 The build rebuilds projects.json from scratch every day, so an edit made
 directly to projects.json would be gone the next morning. Instead every Save
 on the site writes one small file to data/edits/, and build.py calls apply()
-after the hand-curated projects and the city's records are assembled.
+after the projects are assembled from the city's records.
 
 An edit file:
 
@@ -356,8 +356,7 @@ def apply_to(project, values, dates, stage_rank, was=None, city_units=None, upda
             auto = project.get("units")
             # Issue 145: a number the city had never reported before your edit
             # wins. One it had (including the one you saw when you edited, the
-            # edit's "was") doesn't. Only against the city's numbers: on a
-            # hand-curated project the "automatic" value is the file, yours too.
+            # edit's "was") doesn't. Only against the city's numbers.
             # No history (tests, or a build that couldn't read it): yours stays.
             if (city_units and from_city(project) and value is not None and isinstance(auto, int) and auto > 0
                     and auto != value):

@@ -1,0 +1,21 @@
+{
+  "project": "city-b24m0016pdev",
+  "permits": [
+    "B24M0016PDEV"
+  ],
+  "at": "2026-12-05T19:41:17Z",
+  "by": "migrated from data/projects/hand-barro-multi-family.json (issue 186)",
+  "set": {
+    "name": "Barro Multi-Family",
+    "address": "2539 N Napa St",
+    "description": "Construction of two duplexes at 1250 square feet each, wood framed buildings on the existing 7,000 square feet vacant lot.",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00016&agencyCode=SPOKANE&IsToShowInspection=",
+    "status": "Pre-Application",
+    "lat": 47.681211,
+    "lng": -117.382311,
+    "units": 4
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

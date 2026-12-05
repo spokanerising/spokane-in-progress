@@ -1,0 +1,18 @@
+{
+  "project": "city-b23m0040pdev",
+  "permits": [
+    "B23M0040PDEV"
+  ],
+  "at": "2026-12-05T19:39:54Z",
+  "by": "migrated from data/projects/hand-kodiak-vanetta-apartments.json (issue 186)",
+  "set": {
+    "address": "2006 E Vanetta Ave",
+    "description": "KODIAK VANETTA APARTMENTS New construction of 4-plexes",
+    "status": "Pre-Application",
+    "lat": 47.72018,
+    "lng": -117.380005
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

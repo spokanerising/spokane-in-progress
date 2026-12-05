@@ -3,15 +3,15 @@
 Tracking Spokane's housing progress: <https://projects.spokanerising.com>
 
 A daily build combines the city's permit records, the city's weekly and monthly
-permit reports, a short hand-kept list of projects and your edits from the site
-into one file, `projects.json`, which the website reads.
+permit reports, the projects you've anchored on city records and your edits from
+the site into one file, `projects.json`, which the website reads.
 
 ## How it fits together
 
 ```
 city permit records (read every build) --------+
 weekly permit reports (permit-reports/) -------+
-data/projects/  (hand-curated, one file each) -+->  build.py  ->  projects.json  ->  the website
+data/anchors.json, data/anchors/ (must-show) --+->  build.py  ->  projects.json  ->  the website
 data/edits/     (your edits, applied last) ----+
 ```
 
@@ -33,7 +33,9 @@ data/edits/     (your edits, applied last) ----+
   The city's records can still move a stage forward, never back. History and Undo are
   in the editor. Rules: `edits.py` and `data/edits/README.md`.
 - **Add a project:** in the editor, "Start from a permit" lists housing permits from the
-  city's reports that aren't on the map. Adding one writes a file to `data/projects/`.
+  city's reports that aren't on the map. Adding one writes an anchor (`data/anchors/`:
+  its permit numbers, so the build always makes it from the city's records) and an edit
+  with the rest of what you typed. Every project needs at least one permit number.
 - **Upload the weekly permit report:** see `permit-reports/README.md`.
 - **Upload a SEPA checklist:** in `/admin/` under SEPA checklists; see `sepa-checklists/README.md`.
 - **Upload Accela exports (monthly):** in `/admin/` under Accela exports; see `accela-exports/README.md`.
@@ -61,9 +63,9 @@ data/edits/     (your edits, applied last) ----+
 | `brand/`, `branding.py`, `brand.css` | Colors, stage colors, fonts, names and logos, in one place. See `brand/README.md`. |
 | `vendor/` | MapLibre, the map library, hosted with the site. See `vendor/README.md`. |
 | `_headers` | How long browsers may keep each kind of file. |
-| `data/` | Everything the build reads and writes besides `projects.json`: hand-curated projects, edits, caches, history, build notes. |
+| `data/` | Everything the build reads and writes besides `projects.json`: anchors, edits, caches, history, build notes. |
 | `tests/` | Headless-browser and build tests. See `tests/README.md`. |
-| `tools/` | The data refresh and its save step (`refresh.sh`, `save_refresh.sh`), the failure issue (`refresh_alert.py`), the monthly outside-link check (`check_links.py`), the quick code checks (`lint.sh`, `eslint.config.mjs`), the pull-request checks (`check_generated.sh`, `drop_generated.sh`, `merge_pr.sh`), and one-off scripts: the logo and icon drawings, the site card, the old sheet import. |
+| `tools/` | The data refresh and its save step (`refresh.sh`, `save_refresh.sh`), the failure issue (`refresh_alert.py`), the monthly outside-link check (`check_links.py`), the quick code checks (`lint.sh`, `eslint.config.mjs`), the pull-request checks (`check_generated.sh`, `drop_generated.sh`, `merge_pr.sh`), and one-off scripts: the logo and icon drawings, the site card, the build-to-build comparison (`compare_builds.py`). |
 | `oops.js`, `functions/oops.js`, `functions/api/errors.js` | Reader error reports (#79): a script error in a reader's browser is sent to `/oops` and kept in the R2 bucket under `_errors/`; `/admin/` lists the last 7 days. The report-only security policy in `_headers` reports there too. |
 | `net.py` | Every outside request the build makes: one retry for a busy server, a server that fails twice is skipped for the run, and `--offline` refuses them all. |
 | `requirements-build.txt`, `requirements-test.txt` | Exact versions of what the refresh and the tests install. |
@@ -84,21 +86,24 @@ Locally, `/stats`, `/about` and `/glossary` don't work: Python's server only kno
 Pre-Application (a pre-application conference held, no permit filed), Applied, Approved,
 Under Construction, Complete, Stalled. Names and colors are defined once, in
 `brand/brand.json`, and flow into `projects.json`, the filters, the map, the stage bar and
-the project pages. After renaming a stage, update any files in `data/projects/` and
+the project pages. After renaming a stage, update any files in
 `data/edits/` that use the old name, then run `python3 build.py`, which lists what still
 needs fixing.
 
-## Hand-curated project files
+## Where projects come from
 
-`data/projects/` holds one file per project (they were rows of a Google Sheet until
-Nov. 2026; the sheet is archived and no longer read). See `data/projects/README.md` for
-the fields. In short:
+Every project is built from the city's records (issue 186). The trust ladder
+(`trust.py`) decides which record's numbers win when they disagree: an issued
+building permit over one in plan review, over a contract or plat, over a SEPA
+checklist, over a pre-development meeting. Anchors (`anchors.py`) are permit numbers
+that must always be a project, however old or oddly filed. Your edits sit on top.
+
+The hand-curated project files (once the Google Sheet's rows) were moved onto anchors
+and edits on Dec. 5, 2026; their old page addresses redirect (`data/moved-pages.json`).
 
 - Leave a field empty and that line simply doesn't appear on the project page. No
   placeholders.
-- `published: FALSE` keeps a project off the map, but it still claims its permits and
-  parcels, which keeps the city's version off the map too.
-- An image only appears when `image_permission` is `granted` or `public-record`.
+- An image only appears when its permission is `granted` or `public-record`.
 - Link to the city's or the applicant's copy of a PDF rather than rehosting it.
 
 Every project page ends with "This page displays available information at the time of

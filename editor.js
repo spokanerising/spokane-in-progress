@@ -60,7 +60,7 @@
     ["", "Not set"], ["granted", "My photo, or the owner gave permission"],
     ["public-record", "Public record (e.g. a city filing)"], ["not-sure", "Not sure (saved, not shown)"],
   ];
-  // Where the current value came from. "sheet" predates data/projects/.
+  // Where the current value came from.
   const handTyped = (s) => (s === "sheet" ? "typed in by hand" : s);
   const SOURCE_NOTE = { units: (p) => handTyped(p.unitsSource), status: (p) => handTyped(p.stageSource) };
 
@@ -612,10 +612,10 @@
   }
 
   // ---- adding a project (phase 3) ----------------------------------------------
-  // A new hand-curated project: /api/project writes data/projects/hand-<name>.json.
-  // It needs a name and somewhere to put it: a pin, a parcel number or a permit
-  // number (the build looks the last two up). Listing permits claims them, so
-  // the city's own version of the project steps aside.
+  // A new project, anchored on city records (issue 186): /api/project writes
+  // data/anchors/<PERMIT>.json (its permits, parcel and pin) and an edit with
+  // the rest. It needs a name and at least one permit number; the build makes
+  // the project from the city's records of those permits.
   const ADD_FIELDS = [
     ["name", "Name", "text", "Basics"], ["address", "Address", "text", "Basics"],
     ["description", "Description", "textarea", "Basics"],
@@ -638,7 +638,7 @@
           html += `<div class="edfield edpin" data-key="pin">
             <span class="edfield__label">Location</span>
             <div class="edupload"><button type="button" class="btn btn--small" data-pick>Pick on map</button>
-            <span class="edupload__status" data-pin-status>No pin yet. Or give a parcel or permit number below and the build will find it.</span></div>
+            <span class="edupload__status" data-pin-status>No pin yet. The build places it from its permit or parcel number below.</span></div>
             <input type="hidden" name="lat"><input type="hidden" name="lng"></div>`;
         }
         section = sec;
@@ -710,7 +710,7 @@
       if (!c) return;
       fillFrom(form, c);
       pinStatus.textContent = c.lat ? `Pin at ${Number(c.lat).toFixed(5)}, ${Number(c.lng).toFixed(5)}, from the city's permit map. Pick again to move it.`
-        : "No pin yet. Or give a parcel or permit number below and the build will find it.";
+        : "No pin yet. The build places it from its permit or parcel number below.";
       fromNote.textContent = `From the ${c.source}. Check the name and details, then Add project. The build finds it on the map from its permit${c.parcelId ? " and parcel" : ""} number.`;
     };
     if (from) {
@@ -742,7 +742,7 @@
       }
       if (form.elements.lat.value) { body.lat = Number(form.elements.lat.value); body.lng = Number(form.elements.lng.value); }
       if (!body.name) { form.elements.name.focus(); return say("Give it a name first.", true); }
-      if (!body.lat && !body.parcelId && !body.permits) return say("Pick it on the map, or give a parcel or permit number, so the map knows where it goes.", true);
+      if (!body.permits) return say("Give at least one permit number: every project is built from the city's records of it.", true);
       const save = dialog.querySelector("[data-save]");
       save.disabled = true;
       save.setAttribute("aria-busy", "true");

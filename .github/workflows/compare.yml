@@ -10,8 +10,8 @@ on:
     paths:
       - "**.py"
       - "data/edits/**"
-      - "data/projects/**"
       - "data/anchors.json"
+      - "data/anchors/**"
 
 permissions:
   contents: read
