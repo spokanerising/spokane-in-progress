@@ -256,11 +256,21 @@ def _insert(fields, field, before=("Permit application", "Source")):
 
 
 def _fill_units(p, units, source):
-    if p.get("units") is not None or not units or units < 2:
+    """Blank homes, or homes read from a permit's words: a contract the
+    council approved states the count (Courtland Cottages: the pre-dev said
+    "triplex", the contract two duplexes, 4 homes)."""
+    if not units or units < 2:
+        return False
+    src = (p.get("unitsSource") or "").lower()
+    guessed = "description" in src and not re.search(r"weekly|monthly|edited|checklist", src)
+    if p.get("units") is not None and not (guessed and p["units"] != units):
         return False
     p["units"] = units
     p["unitsSource"] = source
     fields = p.setdefault("fields", [])
+    for f in fields:
+        if f.get("label") == "Housing units":
+            f["value"] = f"{units:,}"
     if not any(f.get("label") == "Housing units" for f in fields):
         at = next((i + 1 for i, f in enumerate(fields) if f.get("label") == "Stage"), 0)
         fields.insert(at, {"label": "Housing units", "value": f"{units:,}", "kind": "text"})

@@ -138,4 +138,12 @@ rows = build.load_city_permits()
 check(rows["B2600511BLDC"]["units"] == "29" and rows["B2600511BLDC"]["units_from"] == "description", "Great Northern Flats: 29, not 0")
 check(rows["B2600512BLDC"]["units"] == "0", "a clubhouse stays 0")
 
+# --- a council contract beats a description's guess (Courtland Cottages) --------------------------
+import incentives
+p = {"units": 3, "unitsSource": "permit description", "fields": [{"label": "Housing units", "value": "3"}]}
+check(incentives._fill_units(p, 4, "city MFTE contract") and p["units"] == 4 and p["fields"][0]["value"] == "4", "contract's 4 over the pre-dev's triplex")
+for src in ("city weekly permit report", "edited by hand on 2026-11-28", "SEPA environmental checklist"):
+    q = {"units": 3, "unitsSource": src, "fields": []}
+    check(not incentives._fill_units(q, 4, "city MFTE contract") and q["units"] == 3, f"but not over {src}")
+
 print(f"{ok} checks passed")
