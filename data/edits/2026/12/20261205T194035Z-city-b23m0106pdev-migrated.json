@@ -1,0 +1,19 @@
+{
+  "project": "city-b23m0106pdev",
+  "permits": [
+    "B23M0106PDEV"
+  ],
+  "at": "2026-12-05T19:40:35Z",
+  "by": "migrated from data/projects/hand-28th-ave-multi-family-duplex-4-plex.json (issue 186)",
+  "set": {
+    "name": "28th Ave Multi-Family (Duplex & 4-Plex)",
+    "address": "3137 E 28th Ave",
+    "description": "28TH AVENUE MULTI-FAMILY-DUPLEX DEVELOPMENT Short plat and development of one 4-plex and one duplex",
+    "status": "Pre-Application",
+    "lat": 47.629573,
+    "lng": -117.36423
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

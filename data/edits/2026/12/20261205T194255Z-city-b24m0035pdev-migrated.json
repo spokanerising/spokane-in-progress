@@ -1,0 +1,20 @@
+{
+  "project": "city-b24m0035pdev",
+  "permits": [
+    "B23M0039PDEV"
+  ],
+  "at": "2026-12-05T19:42:55Z",
+  "by": "migrated from data/projects/hand-kodiak-illinois-apartments.json (issue 186)",
+  "set": {
+    "name": "Kodiak Illinois Apartments",
+    "address": "2600 E Illinois Ave",
+    "description": "KODIAK ILLINOIS APARTMENTS -story Apartments totaling 78 units across three buildings.  Type VB Construction and NFPA 13R sprinklers.  Project also includes a clubhouse and garage building.",
+    "status": "Pre-Application",
+    "lat": 47.681027,
+    "lng": -117.371614,
+    "units": 78
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

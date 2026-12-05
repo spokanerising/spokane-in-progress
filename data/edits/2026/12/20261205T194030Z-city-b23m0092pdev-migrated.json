@@ -1,0 +1,19 @@
+{
+  "project": "city-b23m0092pdev",
+  "permits": [
+    "B23M0092PDEV"
+  ],
+  "at": "2026-12-05T19:40:30Z",
+  "by": "migrated from data/projects/hand-varner-townhouses.json (issue 186)",
+  "set": {
+    "name": "Varner Townhouses",
+    "address": "716 E Wellesley Ave",
+    "description": "VARNER TOWNHOUSE The scope of work will include demolishing the existing residence and construction of an attached house/ townhouse per BOCA standards.",
+    "status": "Pre-Application",
+    "lat": 47.700528,
+    "lng": -117.398584
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

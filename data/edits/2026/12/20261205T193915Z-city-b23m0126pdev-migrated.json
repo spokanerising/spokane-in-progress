@@ -1,0 +1,19 @@
+{
+  "project": "city-b23m0126pdev",
+  "permits": [
+    "B23M0126PDEV"
+  ],
+  "at": "2026-12-05T19:39:15Z",
+  "by": "migrated from data/projects/hand-summit-view-townhouses-31.json (issue 186)",
+  "set": {
+    "name": "Summit View Townhouses (31)",
+    "address": "2725 W College Ave",
+    "description": "SUMMIT VIEW TOWNHOMES New construction of pocket style attached housing development per BOCA standards. We anticipate providing tracts or private access aisles for utilities and access through the site.",
+    "status": "Pre-Application",
+    "lat": 47.663309,
+    "lng": -117.452394
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

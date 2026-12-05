@@ -1,0 +1,20 @@
+{
+  "project": "city-b24m0064pdev",
+  "permits": [
+    "B24M0064PDEV"
+  ],
+  "at": "2026-12-05T19:41:10Z",
+  "by": "migrated from data/projects/hand-upriver-multi-family.json (issue 186)",
+  "set": {
+    "name": "Upriver Multi-Family",
+    "address": "2571 E Upriver Dr",
+    "description": "12-unit apartment building being added to an existing parcel in the RMF zone with an existing duplex onsite with associated wet and dry utilities and storm drainage facilities New address will be 2571 E Upriver.",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00064&agencyCode=SPOKANE&IsToShowInspection=",
+    "status": "Pre-Application",
+    "lat": 47.680188,
+    "lng": -117.371953
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

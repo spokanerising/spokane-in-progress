@@ -1,0 +1,20 @@
+{
+  "project": "city-b23m0061pdev",
+  "permits": [
+    "B23M0061PDEV"
+  ],
+  "at": "2026-12-05T19:39:23Z",
+  "by": "migrated from data/projects/hand-lidgerwood-apartments.json (issue 186)",
+  "set": {
+    "name": "Lidgerwood Apartments",
+    "address": "6228 N Lidgerwood St",
+    "description": "6228 N. LIDGERWOOD ST. APARTMENTS New construction of 3-Story apartments.  27 units (13 two-bed, 9 one-bed) with on-site parking.",
+    "stories": 3,
+    "status": "Pre-Application",
+    "lat": 47.714898,
+    "lng": -117.405516
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

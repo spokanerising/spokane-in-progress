@@ -105,6 +105,13 @@
   "B2510137ELEC",
   "B2510322MECH"
  ],
+ "hand-12th-ave-basement-cou-to-4th-unit": [
+  "B2604527BLDC",
+  "B2516763MECH",
+  "B2516765ELEC",
+  "B2613140ELEC",
+  "B2618650ELEC"
+ ],
  "hand-15th-ave-townhouses": [
   "B25M0017PDEV"
  ],
@@ -114,14 +121,39 @@
  "hand-1777-e-upriver-dr": [
   "B2600350BLDC"
  ],
+ "hand-1914-w-bridge-4-plex": [
+  "B23M0117PDEV"
+ ],
  "hand-25th-avenue-apartments": [
   "B24M0128PDEV"
+ ],
+ "hand-28th-ave-multi-family-duplex-4-plex": [
+  "B23M0106PDEV"
+ ],
+ "hand-30th-ray-apartments": [
+  "B23M0067PDEV",
+  "P2405837SEFC",
+  "P2405844WMTR",
+  "P2405843WTAP",
+  "P2500032SEBL",
+  "P2500027WARE",
+  "B2418472PLMB",
+  "B2500091ELEC",
+  "B2501561MECH",
+  "B2503194ELEC",
+  "B2506979MECH",
+  "B2509606PLMB",
+  "B2517052ELEC",
+  "B2517141MECH"
  ],
  "hand-636-642-s-pittsburg-st": [
   "B2603667BLDR",
   "B2603668BLDR",
   "B2603669BLDR",
   "B2603670BLDR"
+ ],
+ "hand-6th-bishop-apartments": [
+  "B23M0010PDEV"
  ],
  "hand-7601-development-6-fourplexes": [
   "B22M0105PDEV",
@@ -267,6 +299,12 @@
   "B2602937PLMB",
   "B2602938MECH"
  ],
+ "hand-augusta-6-plexes-2": [
+  "B23M0056PDEV"
+ ],
+ "hand-barro-multi-family": [
+  "B24M0016PDEV"
+ ],
  "hand-broadway-apartments": [
   "B2402843BLDC"
  ],
@@ -275,6 +313,9 @@
  ],
  "hand-chestnut-st-apartments": [
   "B25M0002PDEV"
+ ],
+ "hand-cozza-terrace": [
+  "B23M0140PDEV"
  ],
  "hand-crescent-building-cou": [
   "B23M0059PDEV"
@@ -292,6 +333,12 @@
  "hand-hifumi-en-housing": [
   "B21M0114PDEV"
  ],
+ "hand-howard-street-apartments": [
+  "B22M0123PDEV"
+ ],
+ "hand-kodiak-illinois-apartments": [
+  "B23M0039PDEV"
+ ],
  "hand-kodiak-lacey-townhomes": [
   "B2503736",
   "B2503737",
@@ -303,8 +350,14 @@
   "B2503743",
   "B2503744"
  ],
+ "hand-kodiak-vanetta-apartments": [
+  "B23M0040PDEV"
+ ],
  "hand-legacy-co-khinda-apartments": [
   "B2610907BLDC"
+ ],
+ "hand-lidgerwood-apartments": [
+  "B23M0061PDEV"
  ],
  "hand-lyons-multi-family": [
   "B2406223BLDC",
@@ -321,9 +374,18 @@
   "B2406237BLDC",
   "B2406238BLDC"
  ],
+ "hand-martin-street-duplexes": [
+  "B23M0072PDEV"
+ ],
  "hand-misty-townhomes": [
   "B24M0056PDEV",
   "Z25-305BLA"
+ ],
+ "hand-monroe-lofts": [
+  "B23M0009PDEV"
+ ],
+ "hand-north-wall-multi-family": [
+  "B23M0026PDEV"
  ],
  "hand-palouse-landing-8-fourplexes": [
   "B23M0068PDEV",
@@ -336,6 +398,10 @@
  ],
  "hand-river-ridge-apartments": [
   "B23M0096PDEV"
+ ],
+ "hand-riverpoint-multi-family": [
+  "B23M0139PDEV",
+  "B2407958ELEC"
  ],
  "hand-sanson-6-plexes-2": [
   "B23M0054PDEV"
@@ -389,7 +455,33 @@
  "hand-summit-32": [
   "B24M0010PDEV"
  ],
+ "hand-summit-view-townhouses-31": [
+  "B23M0126PDEV"
+ ],
  "hand-the-james-apartments-cou-addition": [
   "B2510088BLDC"
+ ],
+ "hand-thor-project-8-fourplexes": [
+  "B23M0047PDEV",
+  "P2405810SERE",
+  "B2418569DEMO",
+  "P2405811WARE",
+  "B2418565DEMO"
+ ],
+ "hand-townhouses-on-greene": [
+  "B23M0098PDEV"
+ ],
+ "hand-upriver-multi-family": [
+  "B24M0064PDEV"
+ ],
+ "hand-varner-townhouses": [
+  "B23M0092PDEV"
+ ],
+ "hand-west-15th-low-intensity-development": [
+  "B23M0074PDEV",
+  "B2606451RFSW"
+ ],
+ "hand-west-2nd-avenue-apartments": [
+  "B23M0132PDEV"
  ]
 }

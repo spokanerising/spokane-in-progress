@@ -1,0 +1,18 @@
+{
+  "project": "city-b23m0009pdev",
+  "permits": [
+    "B23M0009PDEV"
+  ],
+  "at": "2026-12-05T19:40:13Z",
+  "by": "migrated from data/projects/hand-monroe-lofts.json (issue 186)",
+  "set": {
+    "address": "1306 N Monroe St",
+    "description": "MONROE LOFTS Renovation of a funeral home to apartments",
+    "status": "Pre-Application",
+    "lat": 47.669416,
+    "lng": -117.426401
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

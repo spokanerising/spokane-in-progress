@@ -1,0 +1,19 @@
+{
+  "project": "city-b23m0098pdev",
+  "permits": [
+    "B23M0098PDEV"
+  ],
+  "at": "2026-12-05T19:41:02Z",
+  "by": "migrated from data/projects/hand-townhouses-on-greene.json (issue 186)",
+  "set": {
+    "name": "Townhouses on Greene",
+    "address": "429 S Greene St",
+    "description": "429 S. GREENE MULTI-FAMILY TOWNHOUSE DEVELOPMENT Construct 3 to 4 townhouse style buildings changing zoning from R2 to R3 or R$",
+    "status": "Pre-Application",
+    "lat": 47.651889,
+    "lng": -117.364151
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

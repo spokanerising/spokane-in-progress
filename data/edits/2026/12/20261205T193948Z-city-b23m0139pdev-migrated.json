@@ -1,0 +1,19 @@
+{
+  "project": "city-b23m0139pdev",
+  "permits": [
+    "B23M0139PDEV"
+  ],
+  "at": "2026-12-05T19:39:48Z",
+  "by": "migrated from data/projects/hand-riverpoint-multi-family.json (issue 186)",
+  "set": {
+    "name": "RiverPoint Multi-Family",
+    "address": "639 N Riverpoint Blvd",
+    "description": "RIVERPOINT MULTIFAMILY Construction of a new five (5) story multi-family residential structure of Type V-A construction, NFPA 13 sprinklers, and fire alarm.",
+    "status": "Pre-Application",
+    "lat": 47.663126,
+    "lng": -117.40569
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

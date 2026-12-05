@@ -1,0 +1,18 @@
+{
+  "project": "city-b23m0067pdev",
+  "permits": [
+    "B23M0067PDEV"
+  ],
+  "at": "2026-12-05T19:40:44Z",
+  "by": "migrated from data/projects/hand-30th-ray-apartments.json (issue 186)",
+  "set": {
+    "address": "3203 E 30th Ave",
+    "description": "30TH & RAY APARTMENTS New construction of four-unit building.",
+    "status": "Pre-Application",
+    "lat": 47.627311,
+    "lng": -117.362928
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

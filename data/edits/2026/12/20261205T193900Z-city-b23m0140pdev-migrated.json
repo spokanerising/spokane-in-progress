@@ -1,0 +1,19 @@
+{
+  "project": "city-b23m0140pdev",
+  "permits": [
+    "B23M0140PDEV"
+  ],
+  "at": "2026-12-05T19:39:00Z",
+  "by": "migrated from data/projects/hand-cozza-terrace.json (issue 186)",
+  "set": {
+    "address": "41 E Cozza Dr",
+    "description": "COZZA TERRACE 33 unit, 3-story, walk-up apartment building",
+    "stories": 3,
+    "status": "Pre-Application",
+    "lat": 47.725279,
+    "lng": -117.409191
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

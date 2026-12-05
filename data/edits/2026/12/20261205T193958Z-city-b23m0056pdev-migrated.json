@@ -1,0 +1,19 @@
+{
+  "project": "city-b23m0056pdev",
+  "permits": [
+    "B23M0056PDEV"
+  ],
+  "at": "2026-12-05T19:39:58Z",
+  "by": "migrated from data/projects/hand-augusta-6-plexes-2.json (issue 186)",
+  "set": {
+    "name": "Augusta 6-plexes (2)",
+    "address": "1624 W Augusta Ave",
+    "description": "1624 W. AUGUSTA 6-PLEXES Demolish existing structure and build two 6 plexes on the lot.",
+    "status": "Pre-Application",
+    "lat": 47.673468,
+    "lng": -117.436537
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

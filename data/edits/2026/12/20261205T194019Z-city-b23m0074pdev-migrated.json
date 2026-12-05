@@ -1,0 +1,19 @@
+{
+  "project": "city-b23m0074pdev",
+  "permits": [
+    "B23M0074PDEV"
+  ],
+  "at": "2026-12-05T19:40:19Z",
+  "by": "migrated from data/projects/hand-west-15th-low-intensity-development.json (issue 186)",
+  "set": {
+    "name": "West 15th Low Intensity Development",
+    "address": "209 W 15th Ave",
+    "description": "WEST 15TH LOW INTENSITY RESIDENTIAL Conversion of existing double-lot into two parcels for low-intensity residential development.BLA required in addition to demolition permitting.",
+    "status": "Pre-Application",
+    "lat": 47.641592,
+    "lng": -117.414845
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

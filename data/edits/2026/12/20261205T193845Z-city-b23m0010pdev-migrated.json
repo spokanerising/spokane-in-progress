@@ -1,0 +1,19 @@
+{
+  "project": "city-b23m0010pdev",
+  "permits": [
+    "B23M0010PDEV"
+  ],
+  "at": "2026-12-05T19:38:45Z",
+  "by": "migrated from data/projects/hand-6th-bishop-apartments.json (issue 186)",
+  "set": {
+    "name": "6th & Bishop Apartments",
+    "address": "1118 W 6th Ave",
+    "description": "6TH AND BISHOP APARTMENTS New 85-Unit apartment building over parking garage",
+    "status": "Pre-Application",
+    "lat": 47.650523,
+    "lng": -117.428871
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

@@ -1,0 +1,19 @@
+{
+  "project": "city-b23m0026pdev",
+  "permits": [
+    "B23M0026PDEV"
+  ],
+  "at": "2026-12-05T19:38:54Z",
+  "by": "migrated from data/projects/hand-north-wall-multi-family.json (issue 186)",
+  "set": {
+    "name": "North Wall Multi-Family",
+    "address": "1307 N Wall St",
+    "description": "NORTH WALL MULTI-FAMILY New construction of multi-family unit",
+    "status": "Pre-Application",
+    "lat": 47.669511,
+    "lng": -117.422544
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

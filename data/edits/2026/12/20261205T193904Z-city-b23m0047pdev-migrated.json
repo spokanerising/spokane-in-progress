@@ -1,0 +1,19 @@
+{
+  "project": "city-b23m0047pdev",
+  "permits": [
+    "B23M0047PDEV"
+  ],
+  "at": "2026-12-05T19:39:04Z",
+  "by": "migrated from data/projects/hand-thor-project-8-fourplexes.json (issue 186)",
+  "set": {
+    "name": "Thor Project (8 Fourplexes)",
+    "address": "3303 E 9th Ave",
+    "description": "THORE PROJECT Eight 4-plexes attached or detached townhouse style",
+    "status": "Pre-Application",
+    "lat": 47.64758,
+    "lng": -117.361671
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

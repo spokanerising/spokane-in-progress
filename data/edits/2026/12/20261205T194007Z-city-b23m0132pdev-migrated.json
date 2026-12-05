@@ -1,0 +1,18 @@
+{
+  "project": "city-b23m0132pdev",
+  "permits": [
+    "B23M0132PDEV"
+  ],
+  "at": "2026-12-05T19:40:07Z",
+  "by": "migrated from data/projects/hand-west-2nd-avenue-apartments.json (issue 186)",
+  "set": {
+    "address": "502 W 2nd Ave",
+    "description": "WEST 2ND AVENUE APARTMENTS Office to apartment conversion",
+    "status": "Pre-Application",
+    "lat": 47.654642,
+    "lng": -117.419779
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}
