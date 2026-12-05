@@ -1,6 +1,9 @@
 // POST /api/report?kind=weekly&date=2026-11-23   (the date in the city's file name)
 // POST /api/report?kind=monthly&month=2026-10    (the month the report covers)
 // POST /api/report?kind=gazette&date=2026-09-30  (the Official Gazette's date)
+// POST /api/report?kind=accela&name=<file name>
+//   A CSV downloaded from the city's permit portal's search (issue 158),
+//   saved to accela-exports/ as "<today>-<name>.csv". accela.py reads it.
 // POST /api/report?kind=sepa&name=<city file name>&project=<id, optional>
 //   A SEPA environmental checklist (issue 156), saved to sepa-checklists/ as
 //   "<project>--<name>.pdf" (or just the name). sepa.py reads it.
@@ -72,7 +75,13 @@ function target(params) {
     }
     return [`sepa-checklists/${project ? `${project}--` : ""}${name}.pdf`, `SEPA checklist ${name}${project ? ` for ${project}` : ""}`];
   }
-  return [null, "Say whether it's the weekly report, the monthly report, the Official Gazette or a SEPA checklist."];
+  if (kind === "accela") {
+    const name = (params.get("name") || "").replace(/\.csv$/i, "").toLowerCase()
+      .replace(/[^a-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80) || "export";
+    const today = new Date(Date.now() - 8 * 3600 * 1000).toISOString().slice(0, 10);   // Spokane's date
+    return [`accela-exports/${today}-${name}.csv`, `Accela export ${name}`];
+  }
+  return [null, "Say whether it's the weekly report, the monthly report, the Official Gazette, a SEPA checklist or an Accela export."];
 }
 
 export async function onRequestPost({ request, env, data }) {
@@ -81,13 +90,19 @@ export async function onRequestPost({ request, env, data }) {
   const [path, message] = target(params);
   if (!path) return json({ error: message }, 400);
   const max = params.get("kind") === "gazette" ? MAX_GAZETTE_BYTES : MAX_BYTES;
-  const tooBig = `That PDF is over ${max / 1024 / 1024} MB.`;
+  const tooBig = `That ${params.get("kind") === "accela" ? "file" : "PDF"} is over ${max / 1024 / 1024} MB.`;
   if (Number(request.headers.get("content-length") || 0) > max) return json({ error: tooBig }, 413);
 
   const bytes = new Uint8Array(await request.arrayBuffer());
   if (!bytes.length) return json({ error: "The file was empty." }, 400);
   if (bytes.length > max) return json({ error: tooBig }, 413);
-  if (String.fromCharCode(...bytes.subarray(0, 5)) !== "%PDF-") return json({ error: "That file isn't a PDF." }, 415);
+  if (params.get("kind") === "accela") {
+    // The city's CSV starts with its column names: "Date","Record Number",...
+    const head = new TextDecoder().decode(bytes.subarray(0, 300)).replace(/^\uFEFF/, "");
+    if (!/record number/i.test(head.split(/\r?\n/)[0])) {
+      return json({ error: "That isn't an export from the permit portal's search (no Record Number column)." }, 415);
+    }
+  } else if (String.fromCharCode(...bytes.subarray(0, 5)) !== "%PDF-") return json({ error: "That file isn't a PDF." }, 415);
 
   const repo = env.GITHUB_REPO || "spokanerising/spokane-in-progress";
   const res = await fetch(`https://api.github.com/repos/${repo}/contents/${path}`, {
@@ -105,7 +120,7 @@ export async function onRequestPost({ request, env, data }) {
   });
   // Without a "sha", GitHub refuses to replace a file that's already there.
   if (res.status === 422) {
-    const what = { gazette: "Gazette", sepa: "checklist" }[params.get("kind")] || "report";
+    const what = { gazette: "Gazette", sepa: "checklist", accela: "export (same name today)" }[params.get("kind")] || "report";
     return json({ error: `That ${what} is already uploaded.`, path }, 409);
   }
   if (!res.ok) {

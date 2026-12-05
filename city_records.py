@@ -44,7 +44,7 @@ ACA = (
 )
 
 STAGES = ["Pre-Application", "Applied", "Approved", "Under Construction", "Complete"]
-PREDEV_MONTHS = 18
+PREDEV_MONTHS = 36          # a pre-development meeting with nothing since drops off after this (Dec. 4, 2026)
 
 # ---------------------------------------------------------------------------
 # What a record is
@@ -637,9 +637,11 @@ def assess(group_records_, siblings, weekly):
         n = None
         if row and str(row.get("units", "")).lstrip("-").isdigit():
             n = max(int(row["units"]), 0)
-            unit_sources.add("city weekly permit report")
+            unit_sources.add("permit description" if row.get("units_from") == "description" else "city weekly permit report")
         else:
             n = units_from_notes(r)
+            if n is None and r.get("fullNotes"):       # the whole description, from an Accela export (issue 158)
+                n = units_from_notes({"notes": r["fullNotes"], "type": r["type"]})
             if n is not None:
                 unit_sources.add("electrical permit description" if is_proxy(r) else "permit description")
         if n is None:
@@ -649,7 +651,8 @@ def assess(group_records_, siblings, weekly):
     if not (live or buildings):
         units = None
         for r in predevs:
-            n = units_from_notes(r)
+            n = units_from_notes(r) or (units_from_notes({"notes": r["fullNotes"], "type": r["type"]})
+                                        if r.get("fullNotes") else None)
             if n:
                 units, unit_sources = n, {"permit description"}
 

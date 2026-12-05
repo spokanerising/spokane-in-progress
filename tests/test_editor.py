@@ -88,6 +88,10 @@ json.dump(REPORTS, open(os.path.join(site, "data", "report-status.json"), "w"))
 json.dump([{"id": "some-project", "name": "Dalke Commons", "yours": 44, "city": 52, "since": "2026-12-01",
             "source": "city permit report", "editedAt": "2026-11-27T10:00:00Z"}],
           open(os.path.join(site, "data", "unit-updates.json"), "w"))
+# Accela exports (issue 158)
+json.dump({"types": {"Commercial Building New": {"records": 1120, "asOf": "2026-12-04"},
+                     "SEPA Review": {"records": 151, "asOf": "2026-09-01"}}, "files": {}},
+          open(os.path.join(site, "data", "accela-exports.json"), "w"))
 # SEPA checklists (issue 156): one that disagrees with the map, one not matched.
 json.dump([{"file": "b2612652sepa-threshold.pdf", "read": "2026-12-04", "method": "ocr", "error": "", "record": "B2612652SEPA",
             "project": "sepa-project", "name": "The Threshold", "found": {"units": 54, "parking": 13}, "unitMix": "",
@@ -557,6 +561,21 @@ with sync_playwright() as pw:
     pg.wait_for_function("document.getElementById('rep-msg').textContent.includes('x-2026-11-25')")
     check(reports[-1]["url"].endswith("/api/report?kind=gazette&date=2026-11-25") and reports[-1]["body"] == b"%PDF-1.7 g",
           f"gazette upload {reports[-1]['url']}")
+    # Accela exports (issue 158): several CSVs at once; how old each type's newest export is.
+    acc = pg.inner_text("#acc-rows")
+    check("Commercial Building New" in acc and "1,120" in acc and "2026-12-04" in acc, f"exports listed {acc!r}")
+    check("days ago" in pg.inner_text("#acc-rows tr:nth-child(2)") and "days ago" not in pg.inner_text("#acc-rows tr:nth-child(1)"),
+          "an old export is flagged")
+    check(pg.locator("#acc-send").is_disabled(), "export upload waits for a file")
+    pg.set_input_files("#acc-file", files=[
+        {"name": "RecordList20261204.csv", "mimeType": "text/csv", "buffer": b'"Date","Record Number"\n'},
+        {"name": "RecordList20261204-2.csv", "mimeType": "text/csv", "buffer": b'"Date","Record Number"\n'}])
+    n = len(reports)
+    pg.click("#acc-send")
+    pg.wait_for_function("document.getElementById('acc-msg').textContent.includes('Uploaded 2 files')")
+    check([r["url"].split("?")[1] for r in reports[n:]] == ["kind=accela&name=RecordList20261204.csv", "kind=accela&name=RecordList20261204-2.csv"],
+          f"each export sent {reports[n:]}")
+
     # SEPA checklists (issue 156): upload by the city's name, or with a project; Use the checklist's number.
     check("1 checklist difference" in pg.inner_text("#tally"), "the tally counts checklist differences")
     sepa_text = pg.inner_text("#sepa-rows")

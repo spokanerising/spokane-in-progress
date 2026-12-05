@@ -14,6 +14,7 @@ on:
     paths:
       - "permit-reports/**"
       - "sepa-checklists/**"  # a SEPA checklist uploaded in /admin/ (sepa.py, issue 156)
+      - "accela-exports/**"   # a CSV from the city's permit portal (accela.py, issue 158)
       - "data/projects/**"
       - "data/edits/**"
       - "layers/**"         # new map layers: re-tag projects (designations.py)
