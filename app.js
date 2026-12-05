@@ -308,9 +308,14 @@ const FILTERS = {
     noun: "incentives",
     listUpTo: 1,          // the names are long: "2 incentives" past one
     options: () => {
-      const has = (k) => (p) => incentivesOf(p).some((e) => incentiveKey(e) === k);
+      const has = (k) => (p) => incentivesOf(p).some((e) => e.status !== "applied" && incentiveKey(e) === k);
       const opts = INCENTIVE_OPTIONS.filter(([k]) => state.projects.some(has(k)))
         .map(([key, label, short]) => ({ key, label, short, test: has(key) }));
+      // An application in the city's permit portal with no approval found (issue 158)
+      const applied = (p) => incentivesOf(p).some((e) => e.status === "applied");
+      if (state.projects.some(applied)) {
+        opts.push({ key: "applied", label: "Applied, no approval on record", short: "Applied for an incentive", test: applied });
+      }
       if (opts.length) {
         opts.push({ key: "norecord", label: "No incentive on record", short: "No incentive on record", test: (p) => !incentivesOf(p).length });
       }
@@ -1334,7 +1339,7 @@ function drawCards(list) {
         p.stories ? escapeHtml(plural(p.stories, "story", "stories")) : null,
       ].filter(Boolean);
       const tag = (p.middleHousing ? `<small class="tag">Middle housing</small>` : "") +
-        incentivesOf(p).map((e) => `<small class="tag tag--inc no-num" style="--inc:var(${INCENTIVES[e.program].color})" title="${escapeHtml(incentiveName(e))}">${
+        incentivesOf(p).map((e) => `<small class="tag tag--inc no-num${e.status === "applied" ? " is-applied" : ""}" style="--inc:var(${INCENTIVES[e.program].color})" title="${escapeHtml(incentiveName(e) + (e.status === "applied" ? ", applied" : ""))}">${
           escapeHtml(e.program === "mfte" ? incentiveName(e).replace("-year", "") : INCENTIVES[e.program].short)}</small>`).join("");
 
       return `<li>
@@ -1561,7 +1566,8 @@ function incentiveTags(p) {
   const list = incentivesOf(p);
   if (!list.length) return "";
   return `<ul class="itags" aria-label="Incentives">${list.map((e) =>
-    `<li class="no-num" style="--inc:var(${INCENTIVES[e.program].color})">${glossId(INCENTIVES[e.program].gloss, incentiveName(e))}</li>`).join("")}</ul>`;
+    `<li class="no-num${e.status === "applied" ? " is-applied" : ""}" style="--inc:var(${INCENTIVES[e.program].color})">${
+      glossId(INCENTIVES[e.program].gloss, incentiveName(e))}${e.status === "applied" ? " <span>applied</span>" : ""}</li>`).join("")}</ul>`;
 }
 
 // Share, copy link and report a correction: icon buttons in the project's top bar.

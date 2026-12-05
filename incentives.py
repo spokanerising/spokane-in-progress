@@ -306,7 +306,15 @@ def incentive_entry(row):
              "url": row.get("source_url", "")}
     if row.get("final_date"):
         entry["finalDate"] = row["final_date"]
+    if entry["status"] == "applied":       # an application in the city's permit portal (accela.py)
+        entry["record"] = row.get("record", "")
+        entry["stage"] = row.get("stage", "conditional")
     return entry
+
+
+STATUS_RANK = {"applied": 0, "approved": 1, "final": 2}
+# A name that's only a street ("Mission Ave") says nothing about which project.
+STREET_ONLY = re.compile(r"^(?:[nsew] )?[a-z0-9]+(?: [a-z]+)? (?:st|street|ave|avenue|blvd|dr|rd|way|ct|ln|pl)(?: townhomes| townhouses| duplexes| multifamily| multi family)?$")
 
 
 def attach(p, row):
@@ -315,13 +323,18 @@ def attach(p, row):
     entry = incentive_entry(row)
     have = p.setdefault("incentives", [])
     same = next((e for e in have if e["program"] == entry["program"]), None)
-    newest = lambda e: (e.get("status") == "final", e.get("finalDate") or "", e.get("date") or "")
+    newest = lambda e: (STATUS_RANK.get(e.get("status"), 1), e.get("finalDate") or "", e.get("date") or "")
     if same and newest(same) >= newest(entry):
-        return ""                        # one entry per program: a final certificate, else the newest contract
+        return ""                        # one entry per program: a final certificate, else the newest contract, else an application
     if same:
         have.remove(same)
     have.append(entry)
     have.sort(key=lambda e: list(PROGRAMS).index(e["program"]))
+    if entry["status"] == "applied":
+        # No detail line: the page's Incentives section says it. Homes only when blank.
+        if row.get("units") and p.get("units") is None:
+            _fill_units(p, row["units"], f"city {PROGRAMS[row['program']][2]} application")
+        return ""
     label = PROGRAMS[row["program"]][0]
     fields = p.setdefault("fields", [])
     fields[:] = [f for f in fields if f.get("label") != label]
@@ -353,7 +366,7 @@ def award_lines(rows):
 
 
 def apply(projects, records, geocache, geocode, since_for, history, today=None, mfte_rows=None, award_rows=None,
-          incentive_rows=None):
+          incentive_rows=None, applied_rows=()):
     """Attach contracts and awards to projects; return (new projects, warnings,
     geocache_changed)."""
     today = today or date.today()
@@ -428,6 +441,41 @@ def apply(projects, records, geocache, geocode, since_for, history, today=None, 
         out.append(p)
         warnings.append(f"{label}: added {p['name']} ({units} homes) from its contract. "
                         "Hide it in the editor if it's already on the map under another address.")
+
+    # Applications in the city's permit portal (accela.py, issue 158): an
+    # "applied" entry on the project they're for. An approved contract or a
+    # final certificate for the same program wins (attach). Never a new
+    # project: unmatched recent ones go to /admin/'s list.
+    for row in sorted(applied_rows, key=lambda r: r.get("date") or ""):
+        if (row.get("date") or "") < cutoff:
+            continue                     # 5 years old: lapsed or long since done
+        row["_keys"] = address_keys(row.get("address"))
+        p = _find(row, everyone + out, None, by_name=True)
+        if p is None and row.get("parcels"):
+            hits = [x for x in everyone + out
+                    if set(row["parcels"]) & ({x.get("parcelId")} | set(x.get("parcels") or []))]
+            p = hits[0] if len(hits) == 1 else None
+        want = name_key(row.get("project"))
+        if p is None and len(want) >= 8 and not STREET_ONLY.match(want):   # "Underhill Townhomes" in "10th Ave Underhill Townhomes"
+            hits = [x for x in everyone + out if want in name_key(x.get("name")) or
+                    (len(name_key(x.get("name"))) >= 8 and name_key(x.get("name")) in want)]
+            p = hits[0] if len(hits) == 1 else None
+        recent = (row.get("date") or "") >= publish_from
+        if p is None and row["_keys"] and recent:
+            p = _find(row, everyone + out, place_of(row))
+        if p is not None:
+            attach(p, row)
+            continue
+        if recent and (row.get("units") or 0) >= 2 and row.get("stage") != "final":
+            # (A final-certificate application means it's built: off the map
+            # because it finished before 2026, or under another address.)
+            label = PROGRAMS[row["program"]][2]
+            review_queue.add(f"applied-{row['record']}", row.get("project") or row.get("address") or f"{label} application {row['record']}",
+                             kind="place", reason=f"{label} application ({row['record']}) in the city's permit portal: "
+                             "no project on the map. Add it if it's new housing",
+                             address=first_address(row.get("address") or ""), units=row.get("units"),
+                             status="Pre-Application", date=row.get("date", ""), permits=(row["record"],),
+                             parcel=(row.get("parcels") or [""])[0])
 
     # Affordable-housing awards, grouped by the project they belong to
     matched = {}

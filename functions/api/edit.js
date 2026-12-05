@@ -103,7 +103,7 @@ function check(key, value) {
       if (out.some((o) => o.program === program)) return [null, "lists a program twice"];
       const term = blank(x.term) ? null : Number(x.term);
       if (term !== null && ![8, 12, 20].includes(term)) return [null, "has an MFTE term that isn't 8, 12 or 20 years"];
-      const status = x.status === "final" ? "final" : "approved";
+      const status = ["final", "applied"].includes(x.status) ? x.status : "approved";
       const date = blank(x.date) ? "" : String(x.date).trim();
       if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) return [null, "has a date that isn't a date"];
       const url = blank(x.url) ? "" : String(x.url).trim();
