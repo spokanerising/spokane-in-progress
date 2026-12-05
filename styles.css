@@ -1438,11 +1438,20 @@ body.page {
 .peers__table .table tr.is-spokane th, .peers__table .table tr.is-spokane td { font-weight: 700; }
 .peers__table .table td { font-variant-numeric: tabular-nums; }
 .peers__table .table th[scope="row"] { white-space: nowrap; }
+.peers__table .table thead th, .peers__table .table thead th:last-child { width: auto; text-align: right; vertical-align: bottom; white-space: nowrap; }
+.peers__table .table thead th:first-child { text-align: left; }
+.peers__table .table caption { caption-side: top; text-align: left; margin: 0 0 10px; font: 700 var(--fs-body)/1.3 var(--sans); color: var(--ink); }
+.peers__table .table :is(th, td):last-child { padding-right: 0; }
+.peers__notes { margin: 12px 0 0; font-size: var(--fs-sm); line-height: 1.5; color: var(--muted); }
+.downloads { display: flex; flex-wrap: wrap; gap: 8px; }
+.downloads .button { display: inline-flex; align-items: center; text-decoration: none; color: var(--paper); }
 @media (max-width: 600px) {
   .dots__row, .mix--peers .mix__row { grid-template-columns: 112px 1fr 40px; gap: 8px; }
   .mix--peers .mix__row { grid-template-columns: 112px 1fr; }
   .trend { grid-template-columns: repeat(2, 1fr); gap: 14px 16px; }
   .trend__y, .trend__x { font-size: var(--fs-ui); }
+  .peers__table .table :is(th, td):is(:nth-child(2), :nth-child(3), :nth-child(4)) { display: none; }   /* the counts; the rates matter more */
+  .peers__table .table thead th, .peers__table .table thead th:last-child, .peers__table .table th[scope="row"] { white-space: normal; }
 }
 .legend .legend__line { width: 16px; height: 0; border-radius: 0; background: none; border-top: 2px dashed var(--ink); }
 

@@ -1774,21 +1774,21 @@ function drawPeerMix(sp, span) {
 
 function drawPeerTable(all, span) {
   const [y0, y1] = PEERS.window, years = y1 - y0 + 1;
-  document.getElementById("peers-table").innerHTML = `<caption class="visually-hidden">Homes permitted in Spokane and its peers, ${esc(span)}</caption>
-    <thead><tr><th scope="col">City</th><th scope="col">Households</th><th scope="col">Residents</th><th scope="col">Homes a year</th>
-      <th scope="col">Per 1,000 households</th><th scope="col">Per 1,000 residents</th><th scope="col">In 5+ buildings</th></tr></thead>
+  document.getElementById("peers-table").innerHTML = `<caption>The numbers, ${esc(span)}</caption>
+    <thead><tr><th scope="col">City</th><th scope="col">Households</th><th scope="col">Residents</th><th scope="col">Homes<br>a year</th>
+      <th scope="col">Per 1,000<br>households</th><th scope="col">Per 1,000<br>residents</th><th scope="col">In 5+ unit<br>buildings</th></tr></thead>
     <tbody>${all.map((c) => `<tr${c.spokane ? ' class="is-spokane"' : ""}><th scope="row">${esc(c.name)}, ${esc(c.state)}</th>
       <td>${fmt(c.households)}</td><td>${fmt(c.population)}</td><td>${fmt(Math.round(c.window.units / years))}</td>
       <td>${one1(c.window.perHousehold)}</td><td>${one1(c.window.perResident)}</td><td>${Math.round(100 * c.window.mix["5+"])}%</td></tr>`).join("")}</tbody>`;
   const ck = PEERS.check;
   const off = ck && ck.years ? ck.years.filter((r) => r.city && Math.abs(r.census / r.city - 1) > 0.1) : [];
   document.getElementById("peers-caveats").innerHTML =
-    `Households and residents are for ${PEERS.householdsYear || y1}; homes a year and the rates are ${esc(span)} averages. ` +
-    `A permit isn’t a finished home, and these counts don’t subtract homes torn down. ` +
-    `Per household leads because high housing costs keep people from forming households of their own; that same squeeze can flatter a city that builds too little, which is why per resident is a click away. ` +
-    `Household counts come from a yearly survey, so the rates average five years; the survey skipped 2020, which is filled in from the years either side. ` +
-    (ck && ck.gap != null ? `For January through ${MONTH_NAMES[ck.month - 1]} of ${ck.years[0].year}–${String(ck.years[ck.years.length - 1].year).slice(2)}, the Census count for Spokane is within ${Math.max(1, Math.round(Math.abs(100 * ck.gap)))}% of the city’s own monthly reports` +
-      (off.length ? `, though ${off.map((r) => r.year).join(" and ")} ${off.length > 1 ? "run" : "runs"} ${off.every((r) => r.census < r.city) ? "lower" : "differently"}.` : ".") : "");
+    `Households and residents are ${PEERS.householdsYear || y1} figures; homes a year and the rates average ${esc(span)}. ` +
+    `Permits aren’t finished homes, and demolitions aren’t subtracted. ` +
+    `Per household leads because high housing costs keep people from forming households of their own; the same squeeze can flatter a city that builds too little, so per resident is a click away. ` +
+    `Household counts come from a yearly survey, which skipped 2020; that year is filled in from the years either side. ` +
+    (ck && ck.gap != null ? `For January–${MONTH_NAMES[ck.month - 1]} of ${ck.years[0].year}–${String(ck.years[ck.years.length - 1].year).slice(2)}, the Census count for Spokane is within ${Math.max(1, Math.round(Math.abs(100 * ck.gap)))}% of the city’s own monthly reports` +
+      (off.length ? `; ${off.map((r) => r.year).join(" and ")} ${off.length > 1 ? "run" : "runs"} ${off.every((r) => r.census < r.city) ? "lower" : "differently"}.` : ".") : "");
 }
 
 function peerDotsSvg(spec) {
