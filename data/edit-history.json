@@ -1822,5 +1822,19 @@
    "unset": [],
    "note": "Moved from the hand-curated project file(s)."
   }
+ ],
+ "city-b2422146bldc": [
+  {
+   "at": "2026-12-05T19:45:57Z",
+   "file": "2026/12/20261205T194557Z-city-b2422146bldc-ea4a7d.json",
+   "set": {
+    "addPermits": [
+     "B23M0069PDEV"
+    ]
+   },
+   "was": {},
+   "unset": [],
+   "note": "Added from the permit list (monthly permit report (PDEV-MFTEs, as of 2026-03-01))"
+  }
  ]
 }

@@ -119,7 +119,7 @@
    "addr": 97,
    "name": 16,
    "parcel": 63,
-   "project": 30
+   "project": 32
   },
   "waitToPermit": {
    "medianMonths": 6.9,
@@ -165,21 +165,14 @@
  "wouldStall": {
   "applied": [
    {
-    "id": "hand-broadway-apartments",
+    "id": "city-b2402843bldc",
     "last": "2024-02-21",
     "name": "Broadway Apartments",
     "units": 18,
     "why": "all permits dead"
    },
    {
-    "id": "hand-lyons-multi-family",
-    "last": "2024-04-15",
-    "name": "Lyons Multi-Family",
-    "units": 78,
-    "why": "the city shows a permit built: the stage is behind, not stalled"
-   },
-   {
-    "id": "hand-the-james-apartments-cou-addition",
+    "id": "city-b2510088bldc",
     "last": "2025-06-20",
     "name": "The James Apartments COU/Addition",
     "units": 140,
@@ -225,18 +218,6 @@
   ],
   "preApplication": [
    {
-    "id": "hand-007-project",
-    "last": "2025-03-25",
-    "name": "007 Project",
-    "units": 64
-   },
-   {
-    "id": "hand-25th-avenue-apartments",
-    "last": "2024-10-16",
-    "name": "25th Avenue Apartments",
-    "units": 8
-   },
-   {
     "id": "monthly-b23m0147pdev",
     "last": "2023-11-03",
     "name": "Senior Housing",
@@ -249,22 +230,112 @@
     "units": 22
    },
    {
-    "id": "hand-misty-townhomes",
-    "last": "2025-04-29",
-    "name": "Misty Townhomes",
-    "units": 16
+    "id": "hand-1914-w-bridge-4-plex",
+    "last": "2023-09-08",
+    "name": "1914 W Bridge 4-Plex",
+    "units": 4
    },
    {
-    "id": "hand-sanson-6-plexes-2",
+    "id": "hand-28th-ave-multi-family-duplex-4-plex",
+    "last": "2023-07-28",
+    "name": "28th Ave Multi-Family (Duplex & 4-Plex)",
+    "units": 6
+   },
+   {
+    "id": "hand-6th-bishop-apartments",
+    "last": "2023-01-10",
+    "name": "6th & Bishop Apartments",
+    "units": 85
+   },
+   {
+    "id": "hand-augusta-6-plexes-2",
     "last": "2023-04-14",
-    "name": "Sanson 6-plexes (2)",
+    "name": "Augusta 6-plexes (2)",
     "units": 12
    },
    {
-    "id": "hand-summit-32",
-    "last": "2024-01-12",
-    "name": "Summit 32",
+    "id": "hand-cozza-terrace",
+    "last": "2023-10-27",
+    "name": "Cozza Terrace",
+    "units": 33
+   },
+   {
+    "id": "hand-howard-street-apartments",
+    "last": "2022-11-04",
+    "name": "Howard Street Apartments",
+    "units": 85
+   },
+   {
+    "id": "hand-kodiak-illinois-apartments",
+    "last": "2024-07-02",
+    "name": "Kodiak Illinois Apartments",
+    "units": 88
+   },
+   {
+    "id": "hand-kodiak-vanetta-apartments",
+    "last": "2023-03-17",
+    "name": "Kodiak Vanetta Apartments",
+    "units": 16
+   },
+   {
+    "id": "hand-lidgerwood-apartments",
+    "last": "2023-04-21",
+    "name": "Lidgerwood Apartments",
+    "units": 27
+   },
+   {
+    "id": "hand-martin-street-duplexes",
+    "last": "2023-05-26",
+    "name": "Martin Street Duplexes",
+    "units": 6
+   },
+   {
+    "id": "hand-monroe-lofts",
+    "last": "2023-01-06",
+    "name": "Monroe Lofts",
+    "units": 11
+   },
+   {
+    "id": "hand-north-wall-multi-family",
+    "last": "2023-02-17",
+    "name": "North Wall Multi-Family",
+    "units": 46
+   },
+   {
+    "id": "hand-riverpoint-multi-family",
+    "last": "2024-05-10",
+    "name": "RiverPoint Multi-Family",
+    "units": 25
+   },
+   {
+    "id": "hand-summit-view-townhouses-31",
+    "last": "2023-09-29",
+    "name": "Summit View Townhouses (31)",
+    "units": 31
+   },
+   {
+    "id": "hand-thor-project-8-fourplexes",
+    "last": "2024-10-16",
+    "name": "Thor Project (8 Fourplexes)",
     "units": 32
+   },
+   {
+    "id": "hand-townhouses-on-greene",
+    "last": "2023-07-28",
+    "name": "Townhouses on Greene",
+    "units": 3
+   },
+   {
+    "id": "hand-varner-townhouses",
+    "last": "2023-07-07",
+    "name": "Varner Townhouses",
+    "units": 6
+   },
+   {
+    "id": "hand-west-2nd-avenue-apartments",
+    "last": "2023-10-05",
+    "name": "West 2nd Avenue Apartments",
+    "units": 12
    },
    {
     "id": "city-b25m0055pdev",
@@ -291,6 +362,12 @@
     "units": null
    },
    {
+    "id": "city-b25m0026pdev",
+    "last": "2025-03-21",
+    "name": "15th & Helena Townhomes (Duplexes)",
+    "units": 4
+   },
+   {
     "id": "city-b25m0021pdev",
     "last": "2025-03-06",
     "name": "Garden Springs",
@@ -301,6 +378,12 @@
     "last": "2025-03-31",
     "name": "Two Main Suites",
     "units": 22
+   },
+   {
+    "id": "city-b25m0017pdev",
+    "last": "2025-03-03",
+    "name": "15th Ave Townhouses",
+    "units": 4
    },
    {
     "id": "city-b25m0010pdev",
@@ -315,10 +398,22 @@
     "units": 3
    },
    {
+    "id": "city-b25m0002pdev",
+    "last": "2025-01-14",
+    "name": "Chestnut St Apartments",
+    "units": 9
+   },
+   {
     "id": "city-b24m0153pdev",
     "last": "2025-04-29",
     "name": "Clarke Ave Multifamily 2.0",
     "units": 6
+   },
+   {
+    "id": "city-b24m0152pdev",
+    "last": "2024-12-20",
+    "name": "Casa MiA",
+    "units": 12
    },
    {
     "id": "city-b24m0151pdev",
@@ -351,6 +446,12 @@
     "units": 2
    },
    {
+    "id": "city-b24m0128pdev",
+    "last": "2024-10-16",
+    "name": "25th Avenue Apartments",
+    "units": 8
+   },
+   {
     "id": "city-b24m0129pdev",
     "last": "2024-12-12",
     "name": "CDA Fourplex",
@@ -361,6 +462,12 @@
     "last": "2024-09-19",
     "name": "4th & Crest Duplexes",
     "units": 8
+   },
+   {
+    "id": "city-b24m0105pdev",
+    "last": "2025-03-25",
+    "name": "007 Project",
+    "units": 64
    },
    {
     "id": "city-b24m0098pdev",
@@ -399,6 +506,12 @@
     "units": 4
    },
    {
+    "id": "city-b24m0056pdev",
+    "last": "2025-04-29",
+    "name": "Misty Townhomes",
+    "units": 16
+   },
+   {
     "id": "city-b24m0052pdev",
     "last": "2024-04-30",
     "name": "Cleveland Multifamily",
@@ -425,20 +538,14 @@
    {
     "id": "city-b24m0040pdev",
     "last": "2024-07-29",
-    "name": "Clark 53rd",
-    "units": 4
+    "name": "Palouse Landing (8 Fourplexes)",
+    "units": 32
    },
    {
     "id": "city-b24m0036pdev",
     "last": "2024-10-29",
     "name": "Thorpe Property",
     "units": 10
-   },
-   {
-    "id": "city-b24m0035pdev",
-    "last": "2024-07-02",
-    "name": "Illinois Assisted Living Conditional Use Permit",
-    "units": 88
    },
    {
     "id": "city-b24m0015pdev",
@@ -459,13 +566,31 @@
     "units": 108
    },
    {
+    "id": "city-b24m0010pdev",
+    "last": "2024-01-12",
+    "name": "Summit 32",
+    "units": 32
+   },
+   {
     "id": "city-b24m0003pdev",
     "last": "2024-01-03",
     "name": "Atlantic Apartments",
     "units": 105
    },
    {
-    "id": "hand-hifumi-en-housing",
+    "id": "city-b23m0059pdev",
+    "last": "2023-04-20",
+    "name": "Crescent Building Cou",
+    "units": 90
+   },
+   {
+    "id": "city-b23m0054pdev",
+    "last": "2023-04-14",
+    "name": "Sanson 6-plexes (2)",
+    "units": 12
+   },
+   {
+    "id": "city-b21m0114pdev",
     "last": "2021-10-01",
     "name": "Hifumi-en Housing",
     "units": 60

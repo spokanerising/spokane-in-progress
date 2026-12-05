@@ -387,47 +387,6 @@
   ]
  },
  {
-  "key": "B23M0069PDEV",
-  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
-  "permits": [
-   "B23M0069PDEV"
-  ],
-  "name": "Lacrosse Avenue 4-Plex",
-  "address": "227 E Lacrosse Ave",
-  "units": 4,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Pre-Application",
-  "description": "LACROSSE AVE. SITE IMPROVEMENTS Site development",
-  "parcelId": "35052.2721",
-  "reportUrl": "",
-  "url": "",
-  "neighborhood": "",
-  "projectType": "",
-  "onCityMap": false,
-  "lat": 47.695533,
-  "lng": -117.406286,
-  "found": [
-   {
-    "label": "Pin from the address"
-   },
-   {
-    "label": "Parcel 35052.2721"
-   },
-   {
-    "label": "Read on the city's permit portal (2026-12-03)"
-   }
-  ],
-  "partOf": {
-   "id": "city-b2422146bldc",
-   "name": "Bosewell 4-Plex"
-  },
-  "confidence": "likely",
-  "unsure": [
-   "may be part of Bosewell 4-Plex"
-  ]
- },
- {
   "key": "APPLIED-D26-001INCT",
   "kind": "place",
   "source": "Multi-Family Tax Exemption application (D26-001INCT) in the city's permit portal: no project on the map. Add it if it's new housing",
