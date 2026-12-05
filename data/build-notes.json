@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-05T07:25:30.280117+00:00",
+ "builtAt": "2026-12-05T07:49:02.664280+00:00",
  "projects": {
   "B2607616BLDC": [
    "MHIG Sinto Multi-Family: stage moved from Approved to Under Construction by the city's permit records (water meter permit filed since the building permit). Nothing to do unless that's wrong."
@@ -20,7 +20,6 @@
  "other": [
   "15th Ave Townhouses: no parcel_id, and the city's permit map doesn't have B25M0017PDEV. Fill lat/lng in by hand. Skipped.",
   "15th & Helena Duplexes: no parcel_id, and the city's permit map doesn't have B25M0026PDEV. Fill lat/lng in by hand. Skipped.",
-  "Canyon Bluff Apartments: no parcel_id, and the city's permit map doesn't have B25M0067PDEV. Fill lat/lng in by hand. Skipped.",
   "Casa Mia: no parcel_id, and the city's permit map doesn't have B24M0152PDEV. Fill lat/lng in by hand. Skipped.",
   "Chestnut St Apartments: no parcel_id, and the city's permit map doesn't have B25M0002PDEV. Fill lat/lng in by hand. Skipped.",
   "Crescent Building COU: no parcel_id, and the city's permit map doesn't have B23M0059PDEV. Fill lat/lng in by hand. Skipped.",
@@ -57,9 +56,6 @@
   "Awards: Cornerstone Courtyard isn't on the map and has no address to place it.",
   "Awards: Chalice Place isn't on the map and has no address to place it.",
   "Edit 2026/12/20261204T021953Z-plat-york-duplexes-71d462.json for \"plat-york-duplexes\": no project has that id, and the edit lists no permit numbers. Not applied.",
-  "Edit 2026/12/20261204T021957Z-plat-york-duplexes-078bd9.json for \"plat-york-duplexes\": no project has that id, and the edit lists no permit numbers. Not applied.",
-  "No longer on the map: Agere Homes (\"plat-agere-homes\", Applied on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Clark 53rd (\"plat-clark-53rd\", Applied on the last build). Nothing to do if that's expected.",
-  "No longer on the map: 1031 S Azalea Dr (\"plat-jones\", Applied on the last build). Nothing to do if that's expected."
+  "Edit 2026/12/20261204T021957Z-plat-york-duplexes-078bd9.json for \"plat-york-duplexes\": no project has that id, and the edit lists no permit numbers. Not applied."
  ]
 }

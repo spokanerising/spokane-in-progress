@@ -80,6 +80,31 @@
   "unsure": []
  },
  {
+  "key": "B25M0067PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-08-01)",
+  "permits": [
+   "B25M0067PDEV"
+  ],
+  "name": "Canyon Bluff Apartments",
+  "address": "",
+  "units": 168,
+  "estCost": null,
+  "date": "2026-08-01",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false,
+  "found": [],
+  "confidence": "hand",
+  "unsure": [
+   "no pin"
+  ]
+ },
+ {
   "key": "B2406567BLDC",
   "source": "monthly permit report (Raw Data, as of 2026-08-01) · Accela export (Commercial Building New, as of 2026-12-04)",
   "permits": [
@@ -1833,24 +1858,6 @@
   "parcelId": "",
   "reportUrl": "",
   "url": "https://github.com/spokanerising/spokane-in-progress/edit/main/data/projects/hand-15th-helena-duplexes.json",
-  "confidence": "hand",
-  "unsure": []
- },
- {
-  "key": "FILE-HAND-CANYON-BLUFF-APARTMENTS",
-  "kind": "fix",
-  "source": "your project file: no map location. Add lat and lng (or a parcel number) to the file",
-  "permits": [],
-  "name": "Canyon Bluff Apartments",
-  "address": "",
-  "units": 168,
-  "estCost": null,
-  "date": "",
-  "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": "",
-  "url": "https://github.com/spokanerising/spokane-in-progress/edit/main/data/projects/hand-canyon-bluff-apartments.json",
   "confidence": "hand",
   "unsure": []
  },
