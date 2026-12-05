@@ -373,7 +373,7 @@ def last_activity(p, records):
 
 
 def would_stall(projects, records, today):
-    """Which projects the 18-month rule (and the Applied rule in #194's
+    """Which projects the 18-month rule (and the Applied rule in issue 194's
     decision 3) would mark stalled today."""
     cut = today - timedelta(days=round(STALL_MONTHS * 30.44))
     pre, applied, undated, plats = [], [], [], []
