@@ -20,46 +20,6 @@
   "unsure": []
  },
  {
-  "key": "APPLIED-D26-170INCT",
-  "kind": "place",
-  "source": "Multi-Family Tax Exemption application (D26-170INCT) in the city's permit portal: no project on the map. Add it if it's new housing",
-  "permits": [
-   "D26-170INCT"
-  ],
-  "name": "Multi-Family Tax Exemption application D26-170INCT",
-  "address": "",
-  "units": 36,
-  "estCost": null,
-  "date": "2026-10-19",
-  "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": "",
-  "url": "",
-  "confidence": "hand",
-  "unsure": []
- },
- {
-  "key": "APPLIED-D26-158INCT",
-  "kind": "place",
-  "source": "Multi-Family Tax Exemption application (D26-158INCT) in the city's permit portal: no project on the map. Add it if it's new housing",
-  "permits": [
-   "D26-158INCT"
-  ],
-  "name": "Longfellow Single Families",
-  "address": "",
-  "units": 6,
-  "estCost": null,
-  "date": "2026-09-28",
-  "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": "",
-  "url": "",
-  "confidence": "hand",
-  "unsure": []
- },
- {
   "key": "B25M0067PDEV",
   "source": "monthly permit report (PDEV-MFTEs, as of 2026-08-01)",
   "permits": [
@@ -271,46 +231,6 @@
   "unsure": [
    "no pin"
   ]
- },
- {
-  "key": "APPLIED-D26-103INCT",
-  "kind": "place",
-  "source": "Multi-Family Tax Exemption application (D26-103INCT) in the city's permit portal: no project on the map. Add it if it's new housing",
-  "permits": [
-   "D26-103INCT"
-  ],
-  "name": "4 plex townhome",
-  "address": "",
-  "units": 4,
-  "estCost": null,
-  "date": "2026-06-17",
-  "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": "",
-  "url": "",
-  "confidence": "hand",
-  "unsure": []
- },
- {
-  "key": "APPLIED-D26-043INCT",
-  "kind": "place",
-  "source": "Multi-Family Tax Exemption application (D26-043INCT) in the city's permit portal: no project on the map. Add it if it's new housing",
-  "permits": [
-   "D26-043INCT"
-  ],
-  "name": "Millennium Monroe 2",
-  "address": "",
-  "units": 43,
-  "estCost": null,
-  "date": "2026-04-14",
-  "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": "",
-  "url": "",
-  "confidence": "hand",
-  "unsure": []
  },
  {
   "key": "B2604527BLDC",
@@ -1127,173 +1047,39 @@
   "unsure": []
  },
  {
-  "key": "APPLIED-D26-001INCT",
-  "kind": "place",
-  "source": "Multi-Family Tax Exemption application (D26-001INCT) in the city's permit portal: no project on the map. Add it if it's new housing",
+  "key": "B25M0013PDEV",
+  "source": "Accela export (Pre-Development Conference, as of 2026-12-04)",
   "permits": [
-   "D26-001INCT"
+   "B25M0013PDEV"
   ],
-  "name": "Falls Ave Multi-Family",
-  "address": "",
-  "units": 12,
-  "estCost": null,
-  "date": "2026-01-09",
-  "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": "",
-  "url": "",
-  "confidence": "hand",
-  "unsure": []
- },
- {
-  "key": "AWARD-CHALICE-PLACE",
-  "kind": "place",
-  "source": "affordable-housing award: no address to place it. Add it and drop the pin",
-  "permits": [],
-  "name": "Chalice Place",
-  "address": "",
-  "units": null,
-  "estCost": null,
-  "date": "2026",
-  "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": "",
-  "url": "https://www.novoco.com/public-media/documents/washington-9-percent-allocation-list-2026.pdf",
-  "confidence": "hand",
-  "unsure": []
- },
- {
-  "key": "MFTE-2808-W-CINCINNATI-ST",
-  "kind": "place",
-  "source": "city MFTE contract: couldn't find the address. Add it and drop the pin",
-  "permits": [],
-  "name": "2808 W Cincinnati St Multifamily",
-  "address": "2808 W Cincinnati St",
-  "units": 18,
-  "estCost": null,
-  "date": "2025-10-22",
-  "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": "",
-  "url": "https://static.spokanecity.org/documents/officialgazettes/2025/10/official-gazette-2025-10-22.pdf",
-  "confidence": "hand",
-  "unsure": []
- },
- {
-  "key": "APPLIED-D25-122INCT",
-  "kind": "place",
-  "source": "Multi-Family Tax Exemption application (D25-122INCT) in the city's permit portal: no project on the map. Add it if it's new housing",
-  "permits": [
-   "D25-122INCT"
-  ],
-  "name": "New Multifamily Development",
-  "address": "",
-  "units": 24,
-  "estCost": null,
-  "date": "2025-08-25",
-  "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": "",
-  "url": "",
-  "confidence": "hand",
-  "unsure": []
- },
- {
-  "key": "AWARD-VOA-EASTERN-WASHINGTON-AND-NORTHERN-IDAHO",
-  "kind": "place",
-  "source": "affordable-housing award: no address to place it. Add it and drop the pin",
-  "permits": [],
-  "name": "VOA Eastern Washington and Northern Idaho",
-  "address": "",
-  "units": null,
-  "estCost": null,
-  "date": "2025-08-19",
-  "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": "",
-  "url": "https://static.spokanecity.org/documents/chhs/funding-opportunities/2025-affordable-housing-and-tbra-funded-amounts.pdf",
-  "confidence": "hand",
-  "unsure": []
- },
- {
-  "key": "AWARD-THE-COLLINS-BUILDING",
-  "kind": "place",
-  "source": "affordable-housing award: no address to place it. Add it and drop the pin",
-  "permits": [],
-  "name": "The Collins Building",
-  "address": "",
-  "units": null,
-  "estCost": null,
-  "date": "2025-08-19",
-  "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": "",
-  "url": "https://static.spokanecity.org/documents/chhs/funding-opportunities/2025-affordable-housing-and-tbra-funded-amounts.pdf",
-  "confidence": "hand",
-  "unsure": []
- },
- {
-  "key": "AWARD-CORNERSTONE-COURTYARD",
-  "kind": "place",
-  "source": "affordable-housing award: no address to place it. Add it and drop the pin",
-  "permits": [],
-  "name": "Cornerstone Courtyard",
-  "address": "",
-  "units": null,
-  "estCost": null,
-  "date": "2025-08-19",
-  "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": "",
-  "url": "https://static.spokanecity.org/documents/chhs/funding-opportunities/2025-affordable-housing-and-tbra-funded-amounts.pdf",
-  "confidence": "hand",
-  "unsure": []
- },
- {
-  "key": "APPLIED-D25-112INCT",
-  "kind": "place",
-  "source": "Multi-Family Tax Exemption application (D25-112INCT) in the city's permit portal: no project on the map. Add it if it's new housing",
-  "permits": [
-   "D25-112INCT"
-  ],
-  "name": "2808 Cincinnati Apartments",
-  "address": "",
-  "units": 18,
-  "estCost": null,
-  "date": "2025-08-11",
-  "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": "",
-  "url": "",
-  "confidence": "hand",
-  "unsure": []
- },
- {
-  "key": "APPLIED-D25-106INCT",
-  "kind": "place",
-  "source": "Multi-Family Tax Exemption application (D25-106INCT) in the city's permit portal: no project on the map. Add it if it's new housing",
-  "permits": [
-   "D25-106INCT"
-  ],
-  "name": "The Switchback",
-  "address": "",
+  "name": "10th Avenue Fourplexes - Underhill Estates",
+  "address": "3123 E 10th Ave",
   "units": 8,
   "estCost": null,
-  "date": "2025-07-18",
+  "date": "2025-02-20",
   "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
+  "description": "Looking to build 2 fourplex buildings or 8 townhouses that would be spread across 2 buildings on the 2 lots.",
+  "parcelId": "35223.1426",
   "reportUrl": "",
-  "url": "",
-  "confidence": "hand",
+  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPD&capID2=00000&capID3=00013&agencyCode=SPOKANE&IsToShowInspection=",
+  "neighborhood": "East Central Neighborhood",
+  "projectType": "",
+  "onCityMap": true,
+  "lat": 47.646926,
+  "lng": -117.365524,
+  "found": [
+   {
+    "label": "On the city's permit map"
+   },
+   {
+    "label": "Parcel 35223.1426"
+   },
+   {
+    "label": "MFTE contract (2025-03, 4 homes)",
+    "url": "https://static.spokanecity.org/documents/citycouncil/updated-draft-agendas/2025/03/city-council-updated-draft-agenda-2025-03-31.pdf"
+   }
+  ],
+  "confidence": "sure",
   "unsure": []
  },
  {
