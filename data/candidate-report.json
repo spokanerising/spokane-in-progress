@@ -1,10 +1,11 @@
 {
- "rows": 178,
- "permits": 178,
+ "rows": 184,
+ "permits": 184,
  "dropped": {
   "report total lines": 1,
   "permits from old report tables, nothing new since 2026": 12,
   "permits finished before 2026 (filed before Oct. 2025, now final)": 16,
+  "lone ADUs (the ADUs layer)": 19,
   "projects you skipped": 2,
   "detached single-family houses (issue 123)": 51
  },
@@ -43,6 +44,27 @@
    "B2513587BLDR",
    "B2513984BLDR",
    "B2514752BLDR"
+  ],
+  "lone ADUs (the ADUs layer)": [
+   "B2608878BLDR",
+   "B2601622BLDR",
+   "B2520147BLDR",
+   "B2601015BLDR",
+   "B23M0108PDEV",
+   "B2411064BLDR",
+   "B2510415BLDR",
+   "B2514451BLDR",
+   "B2515236BLDR",
+   "B2517549BLDR",
+   "B2601582BLDR",
+   "B2606367BLDR",
+   "B2607421BLDR",
+   "B2315589BLDR",
+   "B2408956BLDR",
+   "B2406426BLDR",
+   "B2506414BLDR",
+   "B2508732BLDR",
+   "B2506415BLDR"
   ],
   "detached single-family houses (issue 123)": [
    "B2517759BLDR",
@@ -100,20 +122,20 @@
  },
  "groups": 7,
  "groupedRows": 52,
- "items": 68,
- "partOf": 8,
+ "items": 55,
+ "partOf": 7,
  "filled": {
-  "address": 52,
-  "parcelId": 29,
-  "lat": 47,
+  "address": 39,
+  "parcelId": 28,
+  "lat": 34,
   "url": 19,
-  "units": 63,
-  "description": 44,
+  "units": 50,
+  "description": 32,
   "onCityMap": 2
  },
  "pins": {
   "city permit map": 2,
-  "address lookup": 45,
+  "address lookup": 32,
   "parcel lookup": 0
  },
  "lookups": {
@@ -121,8 +143,8 @@
   "errors": 0
  },
  "confidence": {
-  "sure": 22,
-  "likely": 25,
+  "sure": 21,
+  "likely": 13,
   "hand": 21
  },
  "autoPublish": {
@@ -131,7 +153,7 @@
  },
  "byType": {
   "House + ADU": 1,
-  "ADU": 13,
+  "ADU": 0,
   "Townhomes": 2,
   "other": 52
  }
