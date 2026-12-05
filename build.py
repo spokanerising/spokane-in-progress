@@ -1301,6 +1301,22 @@ def link_parcel_permits(projects, records, by_parcel, weekly, history, today=Non
     return notes
 
 
+def relocate(projects, place, warnings):
+    """Projects whose location was cleared in the editor (edits.py): the pin
+    goes to the address, by the city's locator then the county's parcels.
+    If neither finds it, the pin stays where it was and the build says so."""
+    for p in projects:
+        if not p.pop("_relocate", False):
+            continue
+        hit = place(p.get("address") or "") if p.get("address") else None
+        if hit:
+            p["lat"], p["lng"] = hit[0], hit[1]
+            warnings.append(f"{p.get('name')}: location cleared in the editor; pin moved to {p['address']}.")
+        else:
+            warnings.append(f"{p.get('name')}: location cleared in the editor, but {p.get('address') or 'its address'} "
+                            "couldn't be found, so the pin stays where it was. Pick it on the map in the editor.")
+
+
 def main():
     review_queue.reset()
     rows = load_rows()
@@ -1775,6 +1791,12 @@ def main():
     projects, edit_warnings = edits.apply(projects, normalise_stage, stage_rank,
                                           hidden_out=hidden, history_out=edit_history, skipped_out=skipped,
                                           units_history=units_history, updates_out=unit_updates)
+    def place_address(address):
+        try:
+            return cr.geocode(address) or incentives.county_address(address)
+        except Exception:
+            return None
+    relocate(projects, place_address, edit_warnings)
     with open(units_path, "w", encoding="utf-8") as handle:
         json.dump(units_history, handle, indent=0, sort_keys=True)
     # /admin/'s "Unit updates": edited counts the city has since replaced.

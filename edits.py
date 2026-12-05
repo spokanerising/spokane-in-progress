@@ -32,6 +32,8 @@ Rules:
 - "hidden": true takes the project off the site; "hidden": false (or unset)
   puts it back.
 - A blank value ("" or null) means "show nothing", even if the city has one.
+  Except the location: a blank latitude or longitude means "put the pin at
+  the project's address" (build.relocate), never "no pin".
 - "report-<kind>-<date>" edits with "hidden": true clear a city report that
   was checked and isn't out (issue 145). They aren't for a project.
 - "addPermits" adds permit numbers to a project (from /admin/'s permit list,
@@ -381,7 +383,13 @@ def apply_to(project, values, dates, stage_rank, was=None, city_units=None, upda
         elif key in ("sqft", "parking", "estCost", "developer", "architect", "permitUrl"):
             set_detail(project, key, value)
         elif key in ("lat", "lng"):
-            project[key] = value
+            # A cleared location means "put the pin at the address": the
+            # build places it after the edits (build.relocate). Until then,
+            # and if the address can't be found, the pin stays where it was.
+            if value is None:
+                project["_relocate"] = True
+            else:
+                project[key] = value
         elif key == "imageUrl":
             permission = values.get("imagePermission", "")
             if value and permission not in PERMISSION_OK:

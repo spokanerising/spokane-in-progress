@@ -246,4 +246,24 @@ check(p["edited"] == ["addPermits"], "listed as edited")
 out, w = run([{"project": "city-b1bldc", "at": "2026-12-02T10:00:00Z", "set": {"addPermits": ["no good!"]}}])
 check(out["city-b1bldc"]["permitNumbers"] == ["B1BLDC", "B1PDEV"] and any("permit numbers" in x for x in w), "bad permit refused")
 
+# A cleared location (the editor's Latitude/Longitude emptied) means "put the
+# pin at the address", never "no pin" (Dec. 5, 2026: a cleared pin held the
+# whole build).
+out, w = run([{"project": "city-b1bldc", "at": "2026-12-05T08:00:00Z",
+               "set": {"address": "701 S Government", "lat": None, "lng": None}}])
+p = out["city-b1bldc"]
+check(p["lat"] is not None and p.get("_relocate") is True and p["address"] == "701 S Government",
+      "cleared: the old pin stays until the build places the address")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import build  # noqa: E402
+warn = []
+build.relocate([p], lambda a: (47.6512, -117.4561, a.upper()), warn)
+check((p["lat"], p["lng"]) == (47.6512, -117.4561) and "_relocate" not in p and "pin moved" in warn[0],
+      "the pin goes to the address")
+q = dict(BASE[0], _relocate=True)
+lat = q["lat"]
+warn = []
+build.relocate([q], lambda a: None, warn)
+check(q["lat"] == lat and "_relocate" not in q and "stays where it was" in warn[0], "not found: it stays, said out loud")
+
 print(f"{checks} checks passed")
