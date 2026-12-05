@@ -1,0 +1,24 @@
+{
+  "project": "city-b2607616bldc",
+  "permits": [
+    "B2607616BLDC"
+  ],
+  "at": "2026-11-27T00:00:00Z",
+  "by": "migrated from data/projects/B2607616BLDC.json (issue 186)",
+  "set": {
+    "name": "MHIG Sinto Multi-Family",
+    "address": "506 W Sinto Ave",
+    "description": "Three-story, nine-unit apartment building with parking.",
+    "projectType": "Middle housing",
+    "developer": "Ministry Housing Investment Group, LLC",
+    "architect": "Bernardo Wills",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BCN&capID2=00000&capID3=00248&agencyCode=SPOKANE&IsToShowInspection=",
+    "stories": 3,
+    "sqft": 8348,
+    "status": "Approved",
+    "estCost": 1165000
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

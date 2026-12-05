@@ -220,11 +220,93 @@ corner.update(lat=47.6625)
 two, _ = anchors.apply([corner], [{"permit": "B25M0097PDEV"}], {}, exports, {}, place, None, since_for, {})
 check(len(two) == 1 and not review_queue.ITEMS, "a different address 170 m away: its own project")
 
+# An expired record is Stalled, not gone; half an address is no address; the
+# last map's pin places a permit nothing else can.
+review_queue.reset()
+exp = {"B2510088BLDC": {"id": "B2510088BLDC", "type": "Commercial Building Addition", "title": "THE JAMES",
+                        "description": "140 unit apartments", "address": "7 W, SPOKANE WA", "status": "Expired",
+                        "date": "2025-06-01"}}
+prev = [{"id": "hand-the-james", "name": "The James", "permitNumbers": ["B2510088BLDC"], "lat": 47.63, "lng": -117.37}]
+cache = {}
+j, w = anchors.apply([], [{"permit": "B2510088BLDC"}], {}, exp, {}, place, None, since_for, {}, geocache=cache,
+                     previous=prev)
+check(len(j) == 1 and j[0]["status"] == "Stalled" and j[0]["address"] == "" and j[0]["lat"] == 47.63
+      and "last map" in j[0]["stageSource"], f"expired: Stalled, placed from the last map: {j}")
+check(anchors.street("0 Unassigned Address, Spokane WA") == "" and anchors.street("7 W") == ""
+      and anchors.street("409 S CHESTNUT ST, SPOKANE WA") == "409 S Chestnut St", "half addresses")
+j, w = anchors.apply([], [{"permit": "B23M0059PDEV"}], {}, exports, {}, place, None, since_for, {}, geocache=cache)
+check(cache.get("address:719 W MAIN AVE", {}).get("lat") == 47.65844, "an address answer is kept in the geocache")
+j, w = anchors.apply([], [{"permit": "B23M0059PDEV"}], {}, exports, {}, None, None, since_for, {}, geocache=cache)
+check(len(j) == 1 and j[0]["lat"] == 47.65844, "and used next time, with no locator")
+
+# "join": the anchor IS that project, wherever its record says it is.
+review_queue.reset()
+plat = {"id": "plat-15th", "name": "15th Ave. & Helena St.", "address": "1595 E 15th Ave", "lat": 47.6390,
+        "lng": -117.3870, "units": 2, "permitNumbers": ["B2520241BLDR"], "permits": [], "fields": []}
+j, w = anchors.apply([plat], [{"permit": "B23M0059PDEV", "join": "plat-15th"}, {"permit": "B98M0000PDEV", "join": "plat-15th"}],
+                     {}, exports, {}, place, None, since_for, {})
+check(j == [] and plat["permitNumbers"] == ["B2520241BLDR", "B23M0059PDEV", "B98M0000PDEV"]
+      and plat["units"] == 2 and not review_queue.ITEMS, "joined, with or without a record; 2 homes stand (unranked = rank 5)")
+
 # The anchor's own point wins; the Peyton is 90 m from the Crescent, at another address: no false join.
 review_queue.reset()
 one, _ = anchors.apply([peyton], [{"permit": "B23M0059PDEV", "lat": 47.6584, "lng": -117.4226}], {}, exports, {},
                        None, None, since_for, {})
 check(len(one) == 1 and one[0]["lat"] == 47.6584 and "anchor's own point" in one[0]["stageSource"],
       "a hand point wins, and a different building nearby isn't a match")
+
+# --- the migration's pure parts (tools/migrate_project_files.py) ----------------------------
+sys.path.insert(0, os.path.join(REPO, "tools"))
+import migrate_project_files as mig
+check(mig.shared_name(["Cora Townhomes A", "Cora Townhomes B", "Cora Townhomes C"]) == "Cora Townhomes", "shared name")
+check(mig.shared_name(["Casa Mia"]) == "Casa Mia" and mig.shared_name(["A", "B"]) == "A", "one name; nothing shared")
+cora = {"id": "city-b25m0014pdev", "name": "Cora Townhouses", "units": 8, "unitsSource": "permit description",
+        "permitNumbers": ["B2609572BLDC", "B2609573BLDC", "B25M0014PDEV"],
+        "fields": [{"label": "Estimated cost", "value": "$700,000"}]}
+rows = [("a.json", {"name": "Cora Townhomes A", "permit_numbers": "B2609576BLDC", "units": "4", "est_cost": "350000",
+                    "status": "Applied", "added_at": "2026-11-28T00:00:00Z", "developer": "Inland"}),
+        ("b.json", {"name": "Cora Townhomes B", "permit_numbers": "B2609573BLDC", "units": "4", "est_cost": "350000",
+                    "status": "Approved", "sqft": "6766"}),
+        ("c.json", {"name": "Cora Townhomes C", "permit_numbers": "B2609572BLDC", "units": "4", "est_cost": "350000",
+                    "status": "Applied"})]
+e, notes = mig.edit_for(cora, rows)
+s = e["set"]
+check(s["name"] == "Cora Townhomes" and s["units"] == 12 and s["estCost"] == 1_050_000 and s["status"] == "Approved"
+      and s["addPermits"] == ["B2609576BLDC"] and s["developer"] == "Inland" and "sqft" not in s,
+      f"three buildings, one project: {s}")
+check(e["project"] == "city-b25m0014pdev" and e["at"] == "2026-11-27T00:00:00Z", "the project's id; the oldest date")
+weekly = {"id": "city-x", "name": "Redband", "units": 48, "unitsSource": "city weekly permit report",
+          "permitNumbers": ["B22M0118PDEV"], "fields": []}
+e, notes = mig.edit_for(weekly, [("r.json", {"name": "Redband", "permit_numbers": "B22M0118PDEV", "units": "384"})])
+check("units" not in e["set"] and "name" not in e["set"] and any("trust ladder" in n for n in notes),
+      "an issued building permit's count stands over the file's")
+named = {"id": "monthly-b2600350", "name": "The Crest at Riverview Apartments", "units": 31,
+         "permitNumbers": ["B2600350BLDC"], "fields": []}
+e, _ = mig.edit_for(named, [("u.json", {"name": "1777 E Upriver Dr", "permit_numbers": "B2600350BLDC", "units": "31",
+                                         "address": "1777 E Upriver Dr"})])
+check("name" not in e["set"] and "units" not in e["set"] and e["set"]["address"] == "1777 E Upriver Dr",
+      "an address for a name doesn't replace the city's name; the same homes aren't an edit")
+check(mig.anchor_for("hand-x", {"name": "X", "permit_numbers": "B1; B2", "parcel_id": "1.2", "lat": "47.6", "lng": "-117.4"})
+      == {"permit": "B1", "name": "X", "permits": ["B2"], "own": True, "parcel": "1.2", "lat": 47.6, "lng": -117.4},
+      "an anchor from a file")
+check(mig.anchor_for("hand-red-band-apartments", {"permit_numbers": "B22M0118PDEV"})["join"] == "city-b2404761bldc",
+      "a decided duplicate joins")
+
+# --- tag(): an anchor's permits are one project's housing --------------------------------------
+recs = {"B2406223BLDC": {"id": "B2406223BLDC", "kind": "building", "housing": False, "type": "Commercial Building New",
+                         "notes": "Lyons"},
+        "B2406224BLDC": {"id": "B2406224BLDC", "kind": "building", "housing": False, "type": "Commercial Building New",
+                         "notes": "Lyons"},
+        "B2406225ELEC": {"id": "B2406225ELEC", "kind": "other", "housing": False, "type": "Electrical", "notes": ""},
+        "B2503736BLDC": {"id": "B2503736BLDC", "kind": "building", "housing": False, "type": "Commercial Building New",
+                         "notes": ""}}
+anchors.tag(recs, [{"permit": "B2406223BLDC", "permits": ["B2406224BLDC", "B2406225ELEC"]},
+                   {"permit": "B2503736"}, {"permit": "X", "join": "y"}])
+check(recs["B2406224BLDC"]["anchor_key"] == "B2406223BLDC" and recs["B2406224BLDC"]["housing"]
+      and "anchor_key" not in recs["B2406225ELEC"], "building permits tagged; trades not")
+check(recs["B2503736BLDC"]["anchor_key"] == "B2503736", "an 8-character permit stem")
+grouped = cr.group_records([dict(r, opened="2024-01-01", parcel=p, address="", plat="")
+                            for r, p in ((recs["B2406223BLDC"], "1"), (recs["B2406224BLDC"], "2"))])
+check(len(grouped) == 1, "different parcels, one anchor: one project")
 
 print(f"{ok} checks passed")

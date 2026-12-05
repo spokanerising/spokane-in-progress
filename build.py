@@ -851,7 +851,7 @@ def city_projects(records, by_parcel, weekly, claimed_ids, claimed_parcels,
                 permits=[r["id"]], parcel=r["parcel"], date=r["opened"], url=r["aca"])
         if not r["housing"] or r["id"] in claimed_ids or r["parcel"] in claimed_parcels:
             continue
-        if r["kind"] == "predev" and not r.get("monthly") and (not r["opened"] or
+        if r["kind"] == "predev" and not r.get("monthly") and not r.get("anchor_key") and (not r["opened"] or
                                        datetime.fromisoformat(r["opened"]).toordinal() < since_predev):
             continue
         candidates.append(r)
@@ -897,7 +897,8 @@ def city_projects(records, by_parcel, weekly, claimed_ids, claimed_parcels,
         buildings = [r for r in own if r["kind"] == "building"]
         if units is not None and units < 2:
             continue
-        if units is None and not (len(buildings) > 1 or any(MULTI_SIGNAL.search(r["notes"]) for r in own)):
+        anchored = any(r.get("anchor_key") for r in own)      # anchors.py: always a project
+        if units is None and not anchored and not (len(buildings) > 1 or any(MULTI_SIGNAL.search(r["notes"]) for r in own)):
             continue
         first = sorted(own, key=lambda r: (r["opened"], r["id"]))[0]
         pid = "city-" + first["id"].lower()
@@ -917,7 +918,7 @@ def city_projects(records, by_parcel, weekly, claimed_ids, claimed_parcels,
         # meters), not later remodels.
         latest = max([r["opened"] for r in own + siblings if r.get("opened") and
                       (r in own or cr.ELEC_NEW.search(r["type"]) or cr.METER_TYPES.search(r["type"]))] or [""])
-        if stage == "Complete" and not shown_before and (
+        if stage == "Complete" and not shown_before and not anchored and (
                 latest < COMPLETE_SINCE or not all(r["type"] in NEW_HOUSING_TYPES or cr.is_proxy(r) for r in buildings)
                 or NOT_HOMES.search(" ".join(r["notes"] for r in own)) or not (units or 0) >= 2 and not COMPLETE_MULTI.search(" ".join(r["notes"] for r in own))):
             continue
@@ -1693,6 +1694,9 @@ def main():
 
     if city:
         write_not_on_site(city, set(permit_owners))
+    # Anchors (anchors.py, issue 186): the permits an anchor lists are one
+    # project, and count as housing, so the city's own steps build it.
+    anchors.tag(records, anchors.load())
     auto, auto_warnings, auto_cache = city_projects(
         records, by_parcel, city, set(permit_owners), claimed_parcels, history,
         previously_shown, geocache, monthly, monthly_used, previous_by_id,
@@ -1709,6 +1713,29 @@ def main():
     if extra_cache:
         save_geocache(geocache)
     projects.extend(extra)
+    # Anchors (anchors.py, issue 186): permit numbers in data/anchors.json
+    # that must be a project, even when the city's permit map doesn't return
+    # them. Each joins a project that's already there (same parcel, address,
+    # or within 60 m) or becomes its own; unclear ones go to /admin/. Before
+    # plats and contracts, so those see anchored projects as already there.
+    try:
+        def place_anchor(address):
+            try:
+                return cr.geocode(address) or incentives.county_address(address)
+            except Exception:
+                return None
+        cached = len(geocache)
+        anchored, anchor_warnings = anchors.apply(projects, anchors.load(), records, exports, monthly,
+                                                  place_anchor, lookup_parcel, since_for, history,
+                                                  geocache=geocache, previous=previous)
+        if len(geocache) != cached:
+            save_geocache(geocache)
+        warnings.extend(anchor_warnings)
+        projects.extend(anchored)
+        if anchored:
+            print(f"Published {len(anchored)} anchored project(s) (data/anchors.json).")
+    except Exception as error:
+        warnings.append(f"Anchors: skipped today ({type(error).__name__}: {error}).")
     try:
         plats_used, plat_warnings = plats.enrich(projects, plat_sites, records)
         warnings.extend(plat_warnings)
@@ -1769,24 +1796,6 @@ def main():
             print(f"Published {len(funded)} project(s) known only from MFTE contracts or housing awards.")
     except Exception as error:
         warnings.append(f"MFTE contracts and awards: skipped today ({type(error).__name__}: {error}).")
-    # Anchors (anchors.py, issue 186): permit numbers in data/anchors.json
-    # that must be a project, even when the city's permit map doesn't return
-    # them. Each joins a project that's already there (same parcel, address,
-    # or within 60 m) or becomes its own; unclear ones go to /admin/.
-    try:
-        def place_anchor(address):
-            try:
-                return cr.geocode(address) or incentives.county_address(address)
-            except Exception:
-                return None
-        anchored, anchor_warnings = anchors.apply(projects, anchors.load(), records, exports, monthly,
-                                                  place_anchor, lookup_parcel, since_for, history)
-        warnings.extend(anchor_warnings)
-        projects.extend(anchored)
-        if anchored:
-            print(f"Published {len(anchored)} anchored project(s) (data/anchors.json).")
-    except Exception as error:
-        warnings.append(f"Anchors: skipped today ({type(error).__name__}: {error}).")
     # Homes (by the trust ladder) and blank descriptions from Accela exports
     # (accela.py, issue 158).
     try:

@@ -1,6 +1,8 @@
 {
-  "project": "B2607616BLDC",
-  "permits": [],
+  "project": "city-b2607616bldc",
+  "permits": [
+    "B2607616BLDC"
+  ],
   "at": "2026-12-03T07:02:37Z",
   "by": "spokanerising@gmail.com",
   "set": {

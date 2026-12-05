@@ -58,30 +58,56 @@ def show(v):
     return f"{v:,}" if isinstance(v, int) else str(v)
 
 
+def moves(old, new):
+    """{old id: new id} for projects whose id changed but whose permits
+    didn't go anywhere else: the first new project holding one of its
+    permit numbers (the site redirects the old page there, pages.py)."""
+    holder = {}
+    for pid in sorted(new, key=lambda i: i in old):       # new ids first, then merges into old ones
+        for n in new[pid].get("permitNumbers") or []:
+            holder.setdefault(n.upper(), pid)
+    out = {}
+    for pid in set(old) - set(new):
+        to = next((holder[n.upper()] for n in old[pid].get("permitNumbers") or [] if n.upper() in holder), None)
+        if to:
+            out[pid] = to
+    return out
+
+
 def compare(old, new):
-    gone = sorted(set(old) - set(new), key=lambda i: old[i].get("name", ""))
-    added = sorted(set(new) - set(old), key=lambda i: new[i].get("name", ""))
+    moved = moves(old, new)
+    gone = sorted(set(old) - set(new) - set(moved), key=lambda i: old[i].get("name", ""))
+    added = sorted(set(new) - set(old) - set(moved.values()), key=lambda i: new[i].get("name", ""))
+    merged = {o: n for o, n in moved.items() if n in old}
     changed = []
-    for pid in sorted(set(old) & set(new), key=lambda i: new[i].get("name", "")):
-        a, b = facts(old[pid]), facts(new[pid])
+    pairs = [(p, p) for p in set(old) & set(new)] + sorted((o, n) for o, n in moved.items() if n not in old)
+    for pid, nid in sorted(pairs, key=lambda x: new[x[1]].get("name", "")):
+        a, b = facts(old[pid]), facts(new[nid])
+        if pid != nid:
+            a["page"], b["page"] = f"/p/{pid}/", f"/p/{nid}/"
         diffs = [(k, a[k], b[k]) for k in a if a[k] != b[k]]
-        moved = metres(old[pid], new[pid])
-        if moved > 25:
-            diffs.append(("pin", "", f"moved {moved:,.0f} m" if moved != float("inf") else "placed / unplaced"))
+        dist = metres(old[pid], new[nid])
+        if dist > 25:
+            diffs.append(("pin", "", f"moved {dist:,.0f} m" if dist != float("inf") else "placed / unplaced"))
         if diffs:
-            changed.append((pid, diffs))
-    return gone, added, changed
+            changed.append((nid, diffs))
+    return gone, added, changed, merged
 
 
 def report(old, new):
-    gone, added, changed = compare(old, new)
-    lines = [f"**{len(old)} → {len(new)} projects.** {len(added)} added, {len(gone)} gone, {len(changed)} changed.", ""]
+    gone, added, changed, merged = compare(old, new)
+    lines = [f"**{len(old)} → {len(new)} projects.** {len(added)} added, {len(gone)} gone, {len(merged)} merged, "
+             f"{len(changed)} changed "
+             f"(a new page address counts as a change; the old one redirects).", ""]
 
     def row(p):
         return f"| [{p.get('name') or p['id']}](/p/{p['id']}/) | {p.get('status') or '—'} | {show(p.get('units'))} |"
 
     if gone:
         lines += ["### Gone", "", "| Project | Stage | Homes |", "|---|---|---|"] + [row(old[i]) for i in gone] + [""]
+    if merged:
+        lines += ["### Merged into another project (the old page redirects)", "", "| Project | Now part of |", "|---|---|"]
+        lines += [f"| {old[o].get('name') or o} (`{o}`) | [{new[n].get('name')}](/p/{n}/) |" for o, n in sorted(merged.items())] + [""]
     if added:
         lines += ["### Added", "", "| Project | Stage | Homes |", "|---|---|---|"] + [row(new[i]) for i in added] + [""]
     if changed:

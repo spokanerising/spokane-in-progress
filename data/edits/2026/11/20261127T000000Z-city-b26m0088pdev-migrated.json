@@ -1,0 +1,24 @@
+{
+  "project": "city-b26m0088pdev",
+  "permits": [
+    "B26M0088PDEV"
+  ],
+  "at": "2026-11-27T00:00:00Z",
+  "by": "migrated from data/projects/B26M0088PDEV.json (issue 186)",
+  "set": {
+    "address": "9641 N Nevada St",
+    "description": "Small assisted living facility estimated at $5 million valuation. Estimated to start construction in March 2027.",
+    "projectType": "Housing",
+    "developer": "Cedar Creek LLC",
+    "architect": "HDG Architecture",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00088&agencyCode=SPOKANE&IsToShowInspection=",
+    "sqft": 11000,
+    "status": "Pre-Application",
+    "lat": 47.745556,
+    "lng": -117.397641,
+    "estCost": 5000000
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

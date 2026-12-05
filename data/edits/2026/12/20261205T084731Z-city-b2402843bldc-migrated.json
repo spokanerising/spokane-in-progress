@@ -1,0 +1,17 @@
+{
+  "project": "city-b2402843bldc",
+  "permits": [
+    "B2402843BLDC"
+  ],
+  "at": "2026-12-05T08:47:31Z",
+  "by": "migrated from data/projects/hand-broadway-apartments.json (issue 186)",
+  "set": {
+    "address": "1324 W Broadway Ave",
+    "status": "Applied",
+    "lat": 47.664616,
+    "lng": -117.432247
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

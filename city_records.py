@@ -510,8 +510,9 @@ def street_of(address):
 def group_records(records):
     """Group building and pre-development records into projects: by shared
     parcel, by shared specific name, by shared plat, by the same row of the
-    city's monthly report, or (for generic townhouse and duplex permits) by
-    same street and same builder.
+    city's monthly report, by the same anchor (anchors.py: permits listed
+    together are one project), or (for generic townhouse and duplex permits)
+    by same street and same builder.
 
     Links chain: if A shares a parcel with B, and B a name with C, all three
     are one project. (Until Nov. 2026 a permit joined only the first group it
@@ -536,7 +537,7 @@ def group_records(records):
                                      if builder_of(r["notes"]) else "")
         plat = r.get("plat") or ""       # inside a townhome or unit-lot plat (plats.py)
         mine = {"parcel": r["parcel"], "stem": stem if specific else "", "loose": loose, "plat": plat,
-                "monthly": r.get("monthly_key") or ""}
+                "monthly": r.get("monthly_key") or "", "anchor": r.get("anchor_key") or ""}
         keys.append(mine)
         for kind, value in mine.items():
             if not value:

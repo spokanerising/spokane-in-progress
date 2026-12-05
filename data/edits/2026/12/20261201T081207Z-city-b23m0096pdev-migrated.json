@@ -1,0 +1,18 @@
+{
+  "project": "city-b23m0096pdev",
+  "permits": [
+    "B23M0096PDEV"
+  ],
+  "at": "2026-12-01T08:12:07Z",
+  "by": "migrated from data/projects/hand-river-ridge-apartments.json (issue 186)",
+  "set": {
+    "status": "Pre-Application",
+    "addPermits": [
+      "B23M0096PDEV"
+    ],
+    "units": 112
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

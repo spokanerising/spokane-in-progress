@@ -1,0 +1,26 @@
+{
+  "project": "city-b26m0087pdev",
+  "permits": [
+    "B26M0087PDEV"
+  ],
+  "at": "2026-11-27T00:00:00Z",
+  "by": "migrated from data/projects/B26M0087PDEV.json (issue 186)",
+  "set": {
+    "name": "Montgomery Duplexes",
+    "address": "3450 E Montgomery Ave",
+    "description": "Two duplexes, for four total units, which would be developed by the owner-occupant of an adjacent parcel.",
+    "projectType": "Middle housing",
+    "developer": "Michael Krupko",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00087&agencyCode=SPOKANE&IsToShowInspection=",
+    "stories": 2,
+    "sqft": 5400,
+    "parking": 2,
+    "status": "Pre-Application",
+    "lat": 47.678477,
+    "lng": -117.359655,
+    "estCost": 486000
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

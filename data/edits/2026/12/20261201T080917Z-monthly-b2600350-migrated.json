@@ -1,0 +1,15 @@
+{
+  "project": "monthly-b2600350",
+  "permits": [
+    "B2600350BLDC"
+  ],
+  "at": "2026-12-01T08:09:17Z",
+  "by": "migrated from data/projects/hand-1777-e-upriver-dr.json (issue 186)",
+  "set": {
+    "address": "1777 E Upriver Dr",
+    "status": "Approved"
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

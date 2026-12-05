@@ -10,16 +10,26 @@ one is on the map:
     {"permit": "B23M0059PDEV"},                         the record to build from
     {"permit": "B26M0031PDEV", "address": "3551 W 25th Ave"},   optional help:
     {"permit": "B22M0084PDEV", "parcel": "35191.0101"},          an address, a
-    {"permit": "...", "lat": 47.65, "lng": -117.42}              parcel or a point
+    {"permit": "...", "lat": 47.65, "lng": -117.42},             parcel or a point
+    {"permit": "B22M0118PDEV", "join": "city-b2404761bldc"},  it IS that project
+    {"permit": "B2406223BLDC", "permits": ["B2406224BLDC", ...]}  these are one
+    {"permit": "...", "own": true}       you placed it: no joining by distance
   ]}
 
+Before the city's projects are built, tag() marks the records of each
+anchor's permits as one project's housing, so the usual steps (grouping,
+stage, homes by the trust ladder) build it. apply() then catches what those
+steps can't: permits the city's map doesn't have.
+
 For each anchor, apply():
-  1. A project that already has the permit keeps it. Nothing to do.
+  1. A project that already has the permit keeps it. Nothing to do. With
+     "join", the permit goes to that project (a duplicate you've decided on).
   2. Otherwise the record's facts are gathered from the city's permit map, the
      Accela exports and the monthly report: name, description, address, stage
      and homes (by the trust ladder, trust.py).
   3. It's placed: the anchor's own point, its parcel, the permit map's point,
-     then the address through the city's locator and the county's parcels.
+     its pin on the last published map, then the address through the city's
+     locator and the county's parcels.
   4. Before anything new is made, it's checked against the map: a project
      with the same parcel or address, or within 60 m, IS this project, so the
      permit joins it (and its homes count by the trust ladder). One that
@@ -28,8 +38,9 @@ For each anchor, apply():
      until you decide. Two different addresses farther apart than 60 m are
      two projects (downtown, the Peyton and the Crescent are 90 m apart).
   5. Otherwise it becomes a project of its own, "city-<permit>".
-  Anything that can't be placed, or whose record is withdrawn or void, goes to
-  /admin/ with the reason.
+  Anything that can't be placed goes to /admin/ with the reason. A record
+  that expired makes a Stalled project; one withdrawn, void or denied is
+  left off (the build notes say so).
 
 Your edits (data/edits/) apply to an anchored project like any other.
 
@@ -66,9 +77,28 @@ def load(path=PATH):
     return out
 
 
+def tag(records, anchors):
+    """Marks the city-map records of each anchor's permits (the anchor's own
+    and any it lists under "permits") as one project's housing, so the city's
+    usual steps group and build them together (city_records.group_records)."""
+    for a in anchors:
+        if a.get("join"):
+            continue
+        for permit in [a["permit"]] + [p.upper() for p in a.get("permits") or []]:
+            stem_hits = [r for k, r in records.items() if k == permit or (len(permit) == 8 and k[:8] == permit)]
+            for r in stem_hits:
+                if r["kind"] in ("building", "predev") and not cr.is_proxy(r):
+                    r["anchor_key"] = a["permit"]
+                    r["housing"] = True
+
+
 def street(address):
-    """'1527 E 15TH AVE, SPOKANE WA 00000 United States' -> '1527 E 15th Ave'."""
-    return cr.clean_address((address or "").split(",")[0])
+    """'1527 E 15TH AVE, SPOKANE WA 00000 United States' -> '1527 E 15th Ave'.
+    Half an address ('7 W', '0 Unassigned Address') is no address."""
+    first = (address or "").split(",")[0].strip()
+    if not re.match(r"^[1-9]\d*\s+\S+\s+\S+", first) or re.search(r"unassigned", first, re.I):
+        return ""
+    return cr.clean_address(first)
 
 
 def facts(permit, records, exports, monthly):
@@ -81,8 +111,10 @@ def facts(permit, records, exports, monthly):
     kind = (exp or {}).get("type") or (rec or {}).get("type") or ""
     predev = "PDEV" in permit or "Pre-Development" in kind
     status = (exp or {}).get("status") or (rec or {}).get("status") or ""
-    if cr.DEAD.search(status) or re.match(r"^(void|canceled|cancelled|denied|withdrawn)$", status.strip(), re.I):
-        stage = None
+    if re.search(r"expired|abandon", status, re.I):
+        stage = "Stalled"           # it lapsed; the project may yet come back
+    elif cr.DEAD.search(status):
+        stage = None                # withdrawn, void, denied: it's off
     elif predev:
         stage = "Pre-Application"
     elif exp:
@@ -119,27 +151,42 @@ def facts(permit, records, exports, monthly):
     }
 
 
-def locate(anchor, found, place, lookup_parcel):
-    """(lat, lng, how) or None."""
+def locate(anchor, found, place, lookup_parcel, geocache=None, previous=()):
+    """(lat, lng, how) or None. Answers are kept in the geocache (parcel
+    numbers bare, addresses as "address:<ADDRESS>"), as the rest of the build
+    does, so the lookups run once."""
+    geocache = {} if geocache is None else geocache
     try:
         return float(anchor["lat"]), float(anchor["lng"]), "the anchor's own point"
     except (KeyError, TypeError, ValueError):
         pass
     pin = anchor.get("parcel") or found["parcel"]
-    if pin and lookup_parcel:
-        try:
-            hit = lookup_parcel(pin)
-            if hit:
-                return hit[0], hit[1], f"parcel {pin}"
-        except Exception:
-            pass
+    if pin:
+        hit = geocache.get(pin)
+        if not hit and lookup_parcel:
+            try:
+                got = lookup_parcel(pin)
+                if got:
+                    hit = geocache[pin] = {"lat": got[0], "lng": got[1], "address": got[2]}
+            except Exception:
+                pass
+        if hit:
+            return hit["lat"], hit["lng"], f"parcel {pin}"
     if found["point"]:
         return found["point"][0], found["point"][1], "the city's permit map"
+    for p in previous:
+        if found["permit"] in (p.get("permitNumbers") or []) and p.get("lat") and p.get("lng"):
+            return p["lat"], p["lng"], f"its pin on the last map ({p.get('name')})"
     address = anchor.get("address") or found["address"]
-    if address and place:
-        hit = place(address)
+    if address:
+        key = "address:" + address.upper()
+        hit = geocache.get(key)
+        if not hit and place:
+            got = place(address)
+            if got:
+                hit = geocache[key] = {"lat": got[0], "lng": got[1], "address": got[2] if len(got) > 2 else address}
         if hit:
-            return hit[0], hit[1], f"address {address}"
+            return hit["lat"], hit["lng"], f"address {address}"
     return None
 
 
@@ -147,9 +194,13 @@ def keys(text):
     return {address_key(part) for part in re.split(r"\s*(?:&| and |/)\s*", text or "")} - {""}
 
 
-def match(projects, found, point, parcel, address):
+def match(projects, found, point, parcel, address, own=False):
     """(project, how) when one IS this project; (project, how) with how
-    starting "maybe" when one might be; (None, "") otherwise."""
+    starting "maybe" when one might be; (None, "") otherwise. own: a project
+    you've already placed yourself (a moved project file), so only the same
+    parcel or address joins it, never distance."""
+    if own:
+        point = None
     mine = keys(address)
     best = None
     for p in projects:
@@ -214,7 +265,8 @@ def new_project(found, lat, lng, how, since_for, history):
     return p
 
 
-def apply(projects, anchors, records, exports, monthly, place, lookup_parcel, since_for, history):
+def apply(projects, anchors, records, exports, monthly, place, lookup_parcel, since_for, history,
+          geocache=None, previous=()):
     """Puts every anchor on the map. Returns (new projects, warnings)."""
     out, warnings = [], []
     for a in anchors:
@@ -224,6 +276,13 @@ def apply(projects, anchors, records, exports, monthly, place, lookup_parcel, si
                for p in everything):
             continue
         found = facts(permit, records, exports, monthly)
+        joined = next((p for p in everything if a.get("join") and p.get("id") == a["join"]), None)
+        if joined and found:
+            claim(joined, found)
+            continue
+        if joined:
+            joined.setdefault("permitNumbers", []).append(permit)
+            continue
         if not found:
             warnings.append(f"Anchor {permit}: no city record has it (permit map, Accela exports, monthly report).")
             review_queue.add(permit, a.get("name") or permit, kind="place", permits=[permit],
@@ -233,8 +292,9 @@ def apply(projects, anchors, records, exports, monthly, place, lookup_parcel, si
             warnings.append(f"Anchor {permit}: the city's record is {found['status'] or 'closed'}, so it's left off.")
             continue
         address = a.get("address") or found["address"]
-        spot = locate(a, found, place, lookup_parcel)
-        p, how = match(everything, found, spot[:2] if spot else None, a.get("parcel") or found["parcel"], address)
+        spot = locate(a, found, place, lookup_parcel, geocache, previous)
+        p, how = match(everything, found, spot[:2] if spot else None, a.get("parcel") or found["parcel"], address,
+                       own=bool(a.get("own")))
         if p and not how.startswith("maybe"):
             claim(p, found)
             warnings.append(f"Anchor {permit}: joined {p.get('name')} ({how}).")
@@ -246,6 +306,7 @@ def apply(projects, anchors, records, exports, monthly, place, lookup_parcel, si
                              units=max((o[0] for o in found["offers"]), default=None),
                              reason=f"Anchored; might be {p.get('name')} ({how[7:]}). Add it to that project, "
                                     "or place it as its own")
+            warnings.append(f"Anchor {permit}: might be {p.get('name')} ({how[7:]}); listed on /admin/.")
             continue
         if not spot:
             review_queue.add(permit, found["name"] or address or permit, kind="place", permits=[permit],

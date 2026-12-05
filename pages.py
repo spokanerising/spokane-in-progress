@@ -975,7 +975,16 @@ def write_all(projects, root=".", origin=ORIGIN, totals=None, street_key=None, t
         for n in p.get("permitNumbers") or []:
             by_permit.setdefault(str(n).upper(), p)
 
+    # Pages whose id isn't a permit number (hand-curated project files moved
+    # onto city records, issue 186): their permits, kept by the migration.
+    try:
+        retired = json.load(open(os.path.join(root, "data", "moved-pages.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        retired = {}
+
     def moved_to(name):
+        if name in retired:
+            return next((by_permit[n.upper()] for n in retired[name] if n.upper() in by_permit), None)
         permit = re.sub(r"^(city|monthly)-", "", name).upper()
         if len(permit) < 8:
             return None

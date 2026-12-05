@@ -1,13 +1,15 @@
-# Hand-curated projects
+# Hand-curated projects (being retired, issue 186)
 
-One file per project. These were the rows of the Google Sheet until Nov. 2026
-(imported by `tools/import_sheet.py`). The sheet is archived: changes typed there no
-longer reach the site.
+Until Dec. 5, 2026, this folder held one JSON file per hand-curated project: the
+rows of the old Google Sheet, plus projects added from /admin/. They have moved
+onto city records (`tools/migrate_project_files.py`):
 
-Each file has the sheet's columns: `name`, `permit_numbers` (separated by `;`),
-`parcel_id`, `status`, `units`, `published`, and so on. `order` is the sheet's old row
-order. A file with `published` set to `FALSE` stays off the map, but it still claims its
-permits and parcels, which keeps the city's version of that project off the map too.
+- each project's permit numbers are an anchor in `data/anchors.json`, so the build
+  always makes it from the city's records (`anchors.py`);
+- what the file added (name, description, developer, stage, homes the city never
+  reported, pin…) is an edit in `data/edits/`, dated when the file was added;
+- its old page address redirects to the new one (`data/moved-pages.json`, `pages.py`).
 
-The build never rewrites these files. To change a project, use the editor on the site,
-which saves to `data/edits/`.
+Until /admin/'s "add a project" writes an anchor and an edit itself (issue 186,
+phase 5), new files may still land here. The build still reads them. To move them
+too, run `python3 tools/migrate_project_files.py`.

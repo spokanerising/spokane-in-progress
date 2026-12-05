@@ -1,0 +1,15 @@
+{
+  "project": "city-b24m0105pdev",
+  "permits": [
+    "B24M0105PDEV"
+  ],
+  "at": "2026-12-01T08:07:02Z",
+  "by": "migrated from data/projects/hand-007-project.json (issue 186)",
+  "set": {
+    "status": "Pre-Application",
+    "units": 64
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

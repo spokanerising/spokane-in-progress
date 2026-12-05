@@ -1,0 +1,24 @@
+{
+  "project": "city-b26m0060pdev",
+  "permits": [
+    "B26M0060PDEV"
+  ],
+  "at": "2026-11-27T00:00:00Z",
+  "by": "migrated from data/projects/B26M0060PDEV.json (issue 186)",
+  "set": {
+    "address": "3505 S Regal St",
+    "description": "Demolition of an existing single-family residence and construction of a new, 3- or 4-story apartment building in its place, with 18-24 units depending on the number of floors the developer ultimately chooses to construct.",
+    "projectType": "Housing",
+    "architect": "Trek Architecture",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00060&agencyCode=SPOKANE&IsToShowInspection=",
+    "stories": 3,
+    "sqft": 12468,
+    "parking": 6,
+    "status": "Pre-Application",
+    "units": 18,
+    "estCost": 3000000
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

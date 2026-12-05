@@ -1,0 +1,33 @@
+{
+  "project": "monthly-b2503736",
+  "permits": [
+    "B2503736",
+    "B2503737",
+    "B2503738",
+    "B2503739",
+    "B2503740",
+    "B2503741",
+    "B2503742",
+    "B2503743",
+    "B2503744"
+  ],
+  "at": "2026-11-28T05:54:36Z",
+  "by": "migrated from data/projects/hand-kodiak-lacey-townhomes.json (issue 186)",
+  "set": {
+    "address": "2715 E Dalke",
+    "status": "Applied",
+    "addPermits": [
+      "B2503737",
+      "B2503738",
+      "B2503739",
+      "B2503740",
+      "B2503741",
+      "B2503742",
+      "B2503743",
+      "B2503744"
+    ]
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

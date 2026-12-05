@@ -1,0 +1,18 @@
+{
+  "project": "city-b24m0010pdev",
+  "permits": [
+    "B24M0010PDEV"
+  ],
+  "at": "2026-12-05T08:47:21Z",
+  "by": "migrated from data/projects/hand-summit-32.json (issue 186)",
+  "set": {
+    "address": "2471 W Clarke Ave",
+    "description": "Construct a 32 unit Multi-Family building.",
+    "status": "Pre-Application",
+    "lat": 47.65816,
+    "lng": -117.448763
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

@@ -1,0 +1,21 @@
+{
+  "project": "city-b24m0137pdev",
+  "permits": [
+    "B24M0137PDEV"
+  ],
+  "at": "2026-12-04T02:11:21Z",
+  "by": "migrated from data/projects/hand-1018-e-desmet-ave.json (issue 186)",
+  "set": {
+    "name": "1018 E Desmet Ave",
+    "address": "1018 E Desmet Ave",
+    "description": "3-Story Fourplex",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00137&agencyCode=SPOKANE&IsToShowInspection=",
+    "stories": 3,
+    "status": "Pre-Application",
+    "lat": 47.66719,
+    "lng": -117.394368
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}
