@@ -1626,22 +1626,6 @@
    },
    "unset": [],
    "note": ""
-  },
-  {
-   "at": "2026-12-05T19:42:55Z",
-   "file": "2026/12/20261205T194255Z-city-b24m0035pdev-migrated.json",
-   "set": {
-    "name": "Kodiak Illinois Apartments",
-    "address": "2600 E Illinois Ave",
-    "description": "KODIAK ILLINOIS APARTMENTS -story Apartments totaling 78 units across three buildings.  Type VB Construction and NFPA 13R sprinklers.  Project also includes a clubhouse and garage building.",
-    "status": "Pre-Application",
-    "lat": 47.681027,
-    "lng": -117.371614,
-    "units": 78
-   },
-   "was": {},
-   "unset": [],
-   "note": "Moved from the hand-curated project file(s)."
   }
  ],
  "monthly-b2601077": [
@@ -2210,6 +2194,24 @@
     "lat": 47.681211,
     "lng": -117.382311,
     "units": 4
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b23m0039pdev": [
+  {
+   "at": "2026-12-05T19:42:55Z",
+   "file": "2026/12/20261205T194255Z-city-b23m0039pdev-migrated.json",
+   "set": {
+    "name": "Kodiak Illinois Apartments",
+    "address": "2600 E Illinois Ave",
+    "description": "KODIAK ILLINOIS APARTMENTS -story Apartments totaling 78 units across three buildings.  Type VB Construction and NFPA 13R sprinklers.  Project also includes a clubhouse and garage building.",
+    "status": "Pre-Application",
+    "lat": 47.681027,
+    "lng": -117.371614,
+    "units": 78
    },
    "was": {},
    "unset": [],

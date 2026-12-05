@@ -435,8 +435,8 @@
    {
     "id": "city-b24m0035pdev",
     "last": "2024-07-02",
-    "name": "Kodiak Illinois Apartments",
-    "units": 78
+    "name": "Illinois Assisted Living Conditional Use Permit",
+    "units": 88
    },
    {
     "id": "city-b24m0015pdev",
@@ -563,6 +563,12 @@
     "last": "2023-03-31",
     "name": "Thor Project (8 Fourplexes)",
     "units": 32
+   },
+   {
+    "id": "city-b23m0039pdev",
+    "last": "2023-03-17",
+    "name": "Kodiak Illinois Apartments",
+    "units": 78
    },
    {
     "id": "city-b23m0040pdev",
