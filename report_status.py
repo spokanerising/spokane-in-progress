@@ -105,7 +105,10 @@ def gazette_status(today, files, checked=frozenset()):
                             "url": GAZETTE_URL.format(y=day.year, m=day.month, d=day.isoformat())})
         day += dt.timedelta(days=7)
     latest = max(dates) if dates else None
+    url = lambda d: GAZETTE_URL.format(y=d.year, m=d.month, d=d.isoformat())
+    nxt = expected if not latest or latest < expected else expected + dt.timedelta(days=7)
     return {"indexUrl": GAZETTE_INDEX, "latest": latest.isoformat() if latest else None, "count": len(dates),
+            "latestUrl": url(latest) if latest else None, "next": {"date": nxt.isoformat(), "url": url(nxt)},
             "expected": expected.isoformat(),
             "overdue": (not latest or latest < expected) and f"gazette-{expected.isoformat()}" not in checked,
             "missing": missing}
@@ -154,15 +157,30 @@ def status(today, weekly_files, monthly_files, processed=None, gazette_files=(),
     latest = None
     if latest_week:
         name = weeks[latest_week]
+        dated = WEEKLY_NAME.search(name).group(1)      # the city's file: its own date, not the week's
         latest = {"week": latest_week.isoformat(), "file": name,
-                  "to": (ends.get(name) or latest_week).isoformat()}
+                  "to": (ends.get(name) or latest_week).isoformat(),
+                  "url": WEEKLY_URL.format(y=dated[:4], d=dated)}
+    next_week = expected_week if not latest_week or latest_week < expected_week else expected_week + dt.timedelta(days=7)
+    latest_month = max(months) if months else None
+    def monthly_url(ym):     # posted under the month after the one it covers
+        y, m = month_add(int(ym[:4]), int(ym[5:]), 1)
+        return MONTHLY_URL.format(y=y, m=m)
+    if latest_month and latest_month >= expected_month:
+        ny, nm = month_add(int(latest_month[:4]), int(latest_month[5:]), 1)
+        next_month = f"{ny}-{nm:02d}"
+    else:
+        next_month = expected_month
     return {
         "indexUrl": INDEX_URL,
         "weekly": {"latest": latest, "count": len(weeks), "expected": expected_week.isoformat(),
+                   "next": {"week": next_week.isoformat(), "links": weekly_links(next_week)},
                    "overdue": (not latest_week or latest_week < expected_week)
                               and f"weekly-{expected_week.isoformat()}" not in checked,
                    "missing": missing_weeks},
-        "monthly": {"latest": max(months) if months else None, "count": len(months),
+        "monthly": {"latest": latest_month, "count": len(months),
+                    "latestUrl": monthly_url(latest_month) if latest_month else None,
+                    "next": {"month": next_month, "url": monthly_url(next_month)},
                     "expected": expected_month,
                     "overdue": (not months or max(months) < expected_month)
                                and f"monthly-{expected_month}" not in checked,

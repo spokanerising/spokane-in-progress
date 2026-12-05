@@ -33,6 +33,17 @@ check(w["missing"][0]["links"][0]["url"].endswith("/2026/daily-activity-report-2
 check(m["latest"] == "2026-10" and m["expected"] == "2026-10" and not m["overdue"], m)
 check(m["missing"][0]["url"].endswith("/presentations/2026/02/monthly-permit-report.pdf"), "January report is in the February folder")
 check(not rs.reminders(st), "nothing due on Nov. 28")
+# Direct links to the city's PDFs for the latest and the next report (issue 197).
+check(w["latest"]["url"].endswith("/daily-activity-report/2026/daily-activity-report-2026-11-23.pdf"), "the latest weekly file's own link")
+check(w["next"]["week"] == "2026-11-29" and [l["date"] for l in w["next"]["links"]] == ["2026-11-29", "2026-11-30"], w["next"])
+check(m["latestUrl"].endswith("/presentations/2026/11/monthly-permit-report.pdf")
+      and m["next"] == {"month": "2026-11", "url": m["next"]["url"]} and m["next"]["url"].endswith("/2026/12/monthly-permit-report.pdf"), m["next"])
+late = rs.status(D(2026, 12, 2), weekly, [], processed)["weekly"]
+check(late["overdue"] and late["next"]["week"] == "2026-11-29", "when a week is due, it's the next one to get")
+g = rs.status(D(2026, 12, 5), weekly, [], processed, ["official-gazette-2026-12-02.pdf"])["gazette"]
+check(g["latestUrl"].endswith("/officialgazettes/2026/12/official-gazette-2026-12-02.pdf") and g["next"]["date"] == "2026-12-09"
+      and g["next"]["url"].endswith("/2026/12/official-gazette-2026-12-09.pdf"), g)
+check(rs.status(D(2026, 12, 5), weekly, [], processed, [])["gazette"]["latestUrl"] is None, "no Gazette yet, no link")
 
 # Monday: the week ending Sunday isn't due yet; Tuesday it is.
 check(not rs.status(D(2026, 11, 30), weekly, [], processed)["weekly"]["overdue"], "not due Monday")

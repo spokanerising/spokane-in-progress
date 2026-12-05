@@ -302,7 +302,7 @@
       note: auto.on ? "Skip one to take it off the map." : `Dry run until the review on issue 124${reviewBy ? ` (around ${reviewBy})` : ""}.`,
       tag: () => (auto.on ? "Published" : "Would publish"), test: (c) => !c.kind && level(c) === "sure" },
     { id: "likely", title: "Ready to approve", tag: () => "Ready", test: (c) => !c.kind && level(c) === "likely" },
-    { id: "pin", title: "No pin yet", tag: () => "No pin", closed: true,
+    { id: "pin", title: "No pin yet", note: "Place them here: find the address or click the map.", tag: () => "No pin", closed: true,
       test: (c) => c.kind === "place" || (!c.kind && (c.unsure || []).includes("no pin")) },
     { id: "count", title: "No home count yet", tag: () => "No home count", closed: true, test: (c) => !c.kind && !c.units },
     { id: "check", title: "Is it housing?", note: "The name doesn't say. The city's page does.", tag: () => "Is it housing?", closed: true, test: (c) => c.kind === "check" },
@@ -348,6 +348,80 @@
   }
 
   // The one main button, then the rest in a "More" menu.
+  // ---- Place it (issue 197, phase 3): pin a permit here, without a trip to the map --------------
+  // Same as Approve (an anchor plus an edit, functions/api/project.js) with the pin you chose. It
+  // needs a permit number: a project is always built from the city's record of one.
+  const canPlace = (c) => (c.permits || []).length > 0;
+  const pins = {};    // key -> {lat, lng, how}
+  const typedAddress = (c) => (c.address && !/unassigned/i.test(c.address) ? c.address : "");
+  function placer(c) {
+    const k = esc(c.key);
+    return `<div class="admin__place" data-place="${k}">
+      <h4 class="label">Place it</h4>
+      <div class="admin__placegrid">
+        <div>
+          <form class="admin__find" data-find="${k}" novalidate><label class="visually-hidden" for="pa-${k}">Address</label>
+            <input type="text" id="pa-${k}" value="${esc(typedAddress(c))}" placeholder="Street address" autocomplete="off">
+            <button type="submit" class="btn">Find</button></form>
+          <p class="admin__pinstatus" role="status" data-pin-status>${typedAddress(c) ? "Press Find, or click the map." : "Type the address and press Find, or click the map."}</p>
+          <button type="button" class="btn btn--ink" data-act="placeit" data-key="${k}" disabled>Place it</button>
+        </div>
+        <div class="admin__placemap" data-map="${k}" aria-label="Map: click to put the pin there"></div>
+      </div></div>`;
+  }
+  // The city's address locators, then OpenStreetMap held to Spokane (the map's own search, app.js).
+  async function geocode(text) {
+    const q = encodeURIComponent(text);
+    for (const name of ["AddressPoint", "CompositeAddress"]) {
+      try {
+        const got = await get(`https://services.spokanegis.org/arcgis/rest/services/Locator/${name}/GeocodeServer/findAddressCandidates?SingleLine=${q}&outSR=4326&maxLocations=1&f=json`);
+        const c = (got.candidates || [])[0];
+        if (c && c.score >= 85 && c.location) return { lat: c.location.y, lng: c.location.x, how: `the city's address locator (${c.address})` };
+      } catch {}
+    }
+    try {
+      const hit = (await get(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=us&bounded=1&viewbox=-117.62,47.80,-117.24,47.55&q=${encodeURIComponent(`${text}, Spokane, WA`)}`))[0];
+      if (hit) return { lat: +hit.lat, lng: +hit.lon, how: "OpenStreetMap" };
+    } catch {}
+    return null;
+  }
+  // MapLibre loads only when a Place it panel first opens.
+  let mapLib = null;
+  const loadMapLib = () => mapLib || (mapLib = new Promise((ok, no) => {
+    const css = document.createElement("link");
+    css.rel = "stylesheet"; css.href = "/vendor/maplibre-gl-4.7.1/maplibre-gl.css";
+    document.head.appendChild(css);
+    const js = document.createElement("script");
+    js.src = "/vendor/maplibre-gl-4.7.1/maplibre-gl.js"; js.onload = () => ok(window.maplibregl); js.onerror = no;
+    document.head.appendChild(js);
+  }));
+  const maps = {};
+  function setPin(key, pin) {
+    pins[key] = pin;
+    const box = document.querySelector(`[data-place="${CSS.escape(key)}"]`);
+    box.querySelector("[data-pin-status]").textContent = `Pin at ${pin.lat.toFixed(5)}, ${pin.lng.toFixed(5)}, from ${pin.how}.`;
+    box.querySelector('[data-act="placeit"]').disabled = !email;
+    const m = maps[key];
+    if (m) { m.marker.setLngLat([pin.lng, pin.lat]).addTo(m.map); m.map.easeTo({ center: [pin.lng, pin.lat], zoom: Math.max(m.map.getZoom(), 16) }); }
+  }
+  async function openPlacer(c) {
+    const box = document.querySelector(`[data-place="${CSS.escape(c.key)}"]`), holder = box.querySelector("[data-map]");
+    if (maps[c.key] || holder.dataset.failed) return;
+    try {
+      const gl = await loadMapLib();
+      const map = new gl.Map({ container: holder, style: "https://tiles.openfreemap.org/styles/positron", center: [-117.42, 47.66], zoom: 11,
+        attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false });
+      map.on("error", () => {});
+      const ink = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim();
+      maps[c.key] = { map, marker: new gl.Marker({ color: ink }) };
+      map.on("click", (e) => setPin(c.key, { lat: e.lngLat.lat, lng: e.lngLat.lng, how: "the map" }));
+      if (pins[c.key]) setPin(c.key, pins[c.key]);
+    } catch {
+      holder.dataset.failed = "1";
+      holder.textContent = "The map can't load here. Find the spot by its address.";
+    }
+  }
+
   function actions(c, g) {
     const k = esc(c.key);
     const btn = (act, label, ink) => `<button type="button" class="btn${ink ? " btn--ink" : ""}" data-act="${act}" data-key="${k}" title="${label}"${off}>${label}</button>`;
@@ -358,6 +432,7 @@
     else if (g.id === "part") { main = btn("merge", `Add to ${esc(c.partOf.name)}`, true); more = [item("add", "Add as new")]; }
     else if (g.id === "file") { main = c.partOf.file ? fileLink(c.partOf.file) : btn("add", "Add to the map", true); more = [item("add", "Add as new")]; }
     else if (g.id === "sure" || g.id === "likely") { main = btn("approve", "Approve", true); more = [item("add", "Edit first")]; }
+    else if (g.id === "pin" && canPlace(c)) { main = btn("place", "Place it", true); more = [item("add", "Add on the map instead")]; }
     else main = btn("add", "Add to the map", true);
     more.push(item("skip", "Skip for good"));
     return `${main}<details class="admin__menu"><summary aria-label="More for ${esc(c.name || c.address || c.key)}">More</summary><div>${more.join("")}</div></details>`;
@@ -373,9 +448,15 @@
       <td>${isDate(c.date) ? esc(nice(c.date)) : ""}</td>
       <td><span class="tag">${esc(g.tag(c))}</span></td>
       <td class="admin__act">${was ? `<span class="admin__state">${esc(was)}</span>` : actions(c, g)}</td></tr>
-    <tr class="admin__more" id="d-${esc(c.key)}" hidden><td colspan="5">${detail(c)}</td></tr>`;
+    <tr class="admin__more" id="d-${esc(c.key)}" hidden><td colspan="5">${g.id === "pin" && canPlace(c) ? placer(c) : ""}${detail(c)}</td></tr>`;
   }
 
+  const projectBody = (c, extra = {}) => ({
+    name: c.name || c.address, address: c.address, description: c.description, parcelId: c.parcelId,
+    permits: (c.permits || []).join("; "), status: c.status || "Applied", statusUpdated: isDate(c.date) ? c.date : "",
+    units: c.units ?? "", stories: c.stories ?? "", estCost: c.estCost ?? "", projectType: c.projectType || "",
+    permitUrl: c.url || "", lat: c.lat ?? "", lng: c.lng ?? "", sourceUrls: c.reportUrl ? [c.reportUrl] : [], ...extra,
+  });
   const byKey = {};
   cands.forEach((c) => { byKey[c.key] = c; });
   const COLS = `<colgroup><col style="width:32%"><col style="width:7%"><col style="width:8%"><col style="width:25%"><col style="width:28%"></colgroup>`;
@@ -404,6 +485,8 @@
       const more = $(opener.getAttribute("aria-controls")), open = more.hidden;
       more.hidden = !open; opener.setAttribute("aria-expanded", open);
       opener.closest("tr").classList.toggle("is-open", open);
+      const c = byKey[opener.closest("tr").dataset.key];
+      if (open && more.querySelector("[data-place]")) openPlacer(c);
       return;
     }
     const b = e.target.closest("[data-act]");
@@ -417,16 +500,33 @@
       later(tr, `c:${c.key}`, "Skipping", "Skipped", (k) => post("/api/edit", {
         project: `candidate-${c.key}`, name: `Skip ${c.name || c.key}`, set: { hidden: true }, note: "Skipped from the permit list" }, k));
     } else if (b.dataset.act === "approve") {
-      later(tr, `c:${c.key}`, "Approving", "Approved. On the map after the next build", (k) => post("/api/project", {
-        name: c.name || c.address, address: c.address, description: c.description, parcelId: c.parcelId,
-        permits: (c.permits || []).join("; "), status: c.status || "Applied", statusUpdated: isDate(c.date) ? c.date : "",
-        units: c.units ?? "", stories: c.stories ?? "", estCost: c.estCost ?? "", projectType: c.projectType || "",
-        permitUrl: c.url || "", lat: c.lat ?? "", lng: c.lng ?? "", sourceUrls: c.reportUrl ? [c.reportUrl] : [],
-      }, k));
+      later(tr, `c:${c.key}`, "Approving", "Approved. On the map after the next build", (k) => post("/api/project", projectBody(c), k));
+    } else if (b.dataset.act === "place") {
+      const opener = tr.querySelector(".admin__open");
+      if (opener.getAttribute("aria-expanded") !== "true") opener.click();
+      $(`pa-${c.key}`).focus();
+    } else if (b.dataset.act === "placeit") {
+      const pin = pins[c.key], main = table.querySelector(`tr.admin__row[data-key="${CSS.escape(c.key)}"]`);
+      const typed = $(`pa-${c.key}`).value.trim();
+      $(`d-${c.key}`).hidden = true;
+      main.querySelector(".admin__open").setAttribute("aria-expanded", "false"); main.classList.remove("is-open");
+      later(main, `c:${c.key}`, "Placing", "Placed. On the map after the next build", (k) => post("/api/project",
+        projectBody(c, { lat: Number(pin.lat.toFixed(6)), lng: Number(pin.lng.toFixed(6)), address: typedAddress(c) || typed }), k));
     } else if (b.dataset.act === "merge") {
       later(tr, `c:${c.key}`, `Adding to ${c.partOf.name}`, `Added to ${c.partOf.name} after the next build`, (k) => post("/api/edit", {
         project: c.partOf.id, name: c.partOf.name, set: { addPermits: c.permits }, note: `Added from the permit list (${c.source})` }, k));
     }
+  });
+  table.addEventListener("submit", async (e) => {
+    const f = e.target.closest("[data-find]");
+    if (!f) return;
+    e.preventDefault();
+    const key = f.dataset.find, text = f.querySelector("input").value.trim(), status = f.parentNode.querySelector("[data-pin-status]");
+    if (!text) { status.textContent = "Type the address first."; return; }
+    status.textContent = "Looking…";
+    const hit = await geocode(text);
+    if (hit && hit.lat > 47.5 && hit.lat < 47.85 && hit.lng > -117.7 && hit.lng < -117.15) setPin(key, hit);
+    else status.textContent = "Couldn't find that address in Spokane. Check it, or click the map.";
   });
   document.addEventListener("click", (e) => {   // one "More" menu open at a time
     document.querySelectorAll(".admin__menu[open]").forEach((m) => { if (!m.contains(e.target)) m.removeAttribute("open"); });
@@ -596,7 +696,6 @@
   const haveRow = (id, latest, next, from) => { $(`have-${id}`).innerHTML = `<th scope="row">${$(`have-${id}`).cells[0].innerHTML}</th><td>${latest}</td><td>${next}</td><td>${from}</td>`; };
   const due = (text) => `<span class="admin__due">${text}</span>`;
   const addDays = (iso, n) => { const d = day(iso); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
-  const nextMonth = (ym) => addDays(`${ym}-01`, 32).slice(0, 7);
 
   const repRows = $("rep-rows");
   if (candsOk) forget("c:", new Set(cands.map((c) => `c:${c.key}`)));
@@ -605,14 +704,20 @@
     const rs = await get("/data/report-status.json");
     const w = rs.weekly, mo = rs.monthly, gz = rs.gazette;
     const idx = rs.indexUrl || "https://my.spokanecity.org/business/resources/";
-    haveRow("weekly", w.latest ? `Week ending ${esc(nice(w.latest.week))}<small>${esc(ago(w.latest.to))}</small>` : "None yet",
-      w.overdue ? due(`Week ending ${esc(nice(w.expected))} is due`) : `Week ending ${esc(nice(w.expected || (w.latest && addDays(w.latest.week, 7)) || ""))}`,
+    // Straight to the city's PDFs where the address is known (report_status.py); the index page as a fallback.
+    const pdf = (url, text) => (url ? link(url, text) : text);
+    const nextWeek = w.next ? `Week ending ${esc(nice(w.next.week))}` : "";
+    haveRow("weekly", w.latest ? `${pdf(w.latest.url, `Week ending ${esc(nice(w.latest.week))}`)}<small>${esc(ago(w.latest.to))}</small>` : "None yet",
+      w.next ? `${w.overdue ? due(`${nextWeek} is due`) : nextWeek}<small>${w.next.links.map((l) => link(l.url, esc(l.label))).join(" or ")}</small>` : "",
       link(idx, "Reports page"));
-    haveRow("monthly", mo.latest ? esc(monthName(mo.latest)) : "None yet",
-      mo.overdue ? due(`${esc(monthName(mo.expected))} is due`) : mo.latest ? esc(monthName(nextMonth(mo.latest))) : "", link(idx, "Reports page"));
-    if (gz) haveRow("gazette", gz.latest ? `${esc(nice(gz.latest))}<small>${esc(ago(gz.latest))}</small>` : "None yet",
-      gz.overdue ? due(`The ${esc(nice(gz.expected))} Gazette is out`) : gz.latest ? esc(nice(gz.expected > gz.latest ? gz.expected : addDays(gz.latest, 7))) : "",
-      link(gz.indexUrl || "https://my.spokanecity.org/gazettes/", "Gazettes"));
+    const nextMo = mo.next ? pdf(mo.next.url, esc(monthName(mo.next.month))) : "";
+    haveRow("monthly", mo.latest ? pdf(mo.latestUrl, esc(monthName(mo.latest))) : "None yet",
+      mo.overdue && mo.next ? `${nextMo} ${due("is due")}` : nextMo, link(idx, "Reports page"));
+    if (gz) {
+      const nextGz = gz.next ? pdf(gz.next.url, esc(nice(gz.next.date))) : "";
+      haveRow("gazette", gz.latest ? `${pdf(gz.latestUrl, esc(nice(gz.latest)))}<small>${esc(ago(gz.latest))}</small>` : "None yet",
+        gz.overdue && gz.next ? `${nextGz} ${due("is out")}` : nextGz, link(gz.indexUrl || "https://my.spokanecity.org/gazettes/", "Gazettes"));
+    }
     counts.due = [w.overdue, mo.overdue, gz && gz.overdue].filter(Boolean).length;
     // Every missing report, newest first. "Checked, not out" clears one for good.
     const items = [
