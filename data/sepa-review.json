@@ -22,14 +22,7 @@
    "stories": "0.48 acre site that will house a 3 story, 27,000sf mixed use building. The groun",
    "units": "The project will provide 28 one-bedroom and 7 two-bedroom residential units that will be a mix of workfoce and affordable housing."
   },
-  "differs": [
-   {
-    "key": "units",
-    "label": "Housing units",
-    "map": 30,
-    "checklist": 35
-   }
-  ]
+  "differs": []
  },
  {
   "file": "b2601651sepa-moody-apartments-environmental-checklist.pdf",

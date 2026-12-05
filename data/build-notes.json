@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-05T18:37:47.953864+00:00",
+ "builtAt": "2026-12-05T18:48:20.625570+00:00",
  "projects": {
   "B2607616BLDC": [
    "MHIG Sinto Multi-Family: stage moved from Approved to Under Construction by the city's permit records (water meter permit filed since the building permit). Nothing to do unless that's wrong."
@@ -51,17 +51,20 @@
   "Monthly: 15th Ave Townhouses (4 units) has no street address. It's in the admin page's list to place by hand.",
   "Monthly: 15th & Helena Duplexes (4 units) has no street address. It's in the admin page's list to place by hand.",
   "Monthly: couldn't place  at \"4411 N MANZO LN\". It's in the admin page's list to place by hand.",
-  "MFTE contracts and awards: skipped today (UnboundLocalError: cannot access local variable 'place_address' where it is not associated with a value).",
+  "MFTE contract: added Woodbee Apartments (12 homes) from its contract. Hide it in the editor if it's already on the map under another address.",
+  "MFTE contract: added Underhill Estates Lot 5 Fourplex (4 homes) from its contract. Hide it in the editor if it's already on the map under another address.",
+  "MFTE contract: added 10th Ave Underhill Development (8 homes) from its contract. Hide it in the editor if it's already on the map under another address.",
+  "MFTE contract: added 3164 E 10th Ave Multifamily (8 homes) from its contract. Hide it in the editor if it's already on the map under another address.",
+  "MFTE contract: couldn't place the contract for 18 homes at 2808 W Cincinnati St. It's in the admin page's list to place by hand.",
+  "MFTE contract: added 2002 N Monroe St Multifamily (43 homes) from its contract. Hide it in the editor if it's already on the map under another address.",
+  "Commercial Conversion contract: added Fleet Building Apartments (25 homes) from its contract. Hide it in the editor if it's already on the map under another address.",
+  "Commercial Conversion contract: added Wharton Lofts (17 homes) from its contract. Hide it in the editor if it's already on the map under another address.",
+  "Parking 2 People contract: added Koz on West 5th (210 homes) from its contract. Hide it in the editor if it's already on the map under another address.",
+  "Awards: VOA Eastern Washington and Northern Idaho isn't on the map and has no address to place it.",
+  "Awards: The Collins Building isn't on the map and has no address to place it.",
+  "Awards: Cornerstone Courtyard isn't on the map and has no address to place it.",
+  "Awards: Chalice Place isn't on the map and has no address to place it.",
   "Edit 2026/12/20261204T021953Z-plat-york-duplexes-71d462.json for \"plat-york-duplexes\": no project has that id, and the edit lists no permit numbers. Not applied.",
-  "Edit 2026/12/20261204T021957Z-plat-york-duplexes-078bd9.json for \"plat-york-duplexes\": no project has that id, and the edit lists no permit numbers. Not applied.",
-  "8 projects left the map in this build (from 268 to 260). Check that a city service didn't fail.",
-  "No longer on the map: Fleet Building Apartments (\"conversion-126-w-sinto-ave\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Wharton Lofts (\"conversion-411-w-1st-ave\", Complete on the last build). Nothing to do if that's expected.",
-  "No longer on the map: 2002 N Monroe St Multifamily (\"mfte-2002-n-monroe-st\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Woodbee Apartments (\"mfte-2517-e-upriver-dr\", Complete on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Underhill Estates Lot 5 Fourplex (\"mfte-3123-e-10th-ave\", Complete on the last build). Nothing to do if that's expected.",
-  "No longer on the map: 10th Ave Underhill Development (\"mfte-3140-e-10th-ave\", Complete on the last build). Nothing to do if that's expected.",
-  "No longer on the map: 3164 E 10th Ave Multifamily (\"mfte-3164-e-10th-ave\", Complete on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Koz on West 5th (\"p2p-308-w-5th-ave\", Complete on the last build). Nothing to do if that's expected."
+  "Edit 2026/12/20261204T021957Z-plat-york-duplexes-078bd9.json for \"plat-york-duplexes\": no project has that id, and the edit lists no permit numbers. Not applied."
  ]
 }

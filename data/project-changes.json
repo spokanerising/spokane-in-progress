@@ -386,6 +386,10 @@
   ],
   "city-b24m0003pdev": [
    [
+    "2026-12-05",
+    "Home count added: 105"
+   ],
+   [
     "2026-12-04",
     "Added to the map"
    ],
@@ -395,6 +399,10 @@
    ]
   ],
   "city-b24m0009pdev": [
+   [
+    "2026-12-05",
+    "Homes revised from 42 to 44"
+   ],
    [
     "2026-11-30",
     "Added to the map"
@@ -471,6 +479,10 @@
    ]
   ],
   "city-b24m0032pdev": [
+   [
+    "2026-12-05",
+    "Home count added: 4"
+   ],
    [
     "2026-12-04",
     "Added to the map"
@@ -936,6 +948,10 @@
   ],
   "city-b2503883elec": [
    [
+    "2026-12-05",
+    "Home count added: 36"
+   ],
+   [
     "2026-12-03",
     "Moved to complete"
    ],
@@ -1262,7 +1278,12 @@
     "Pre-development conference filed (B25M0006PDEV)"
    ]
   ],
-  "city-b25m0010pdev": [],
+  "city-b25m0010pdev": [
+   [
+    "2026-12-05",
+    "Homes revised from 30 to 35"
+   ]
+  ],
   "city-b25m0016pdev": [
    [
     "2026-12-04",
@@ -1436,10 +1457,6 @@
    ]
   ],
   "city-b25m0061pdev": [
-   [
-    "2026-12-05",
-    "Homes revised from 4 to 3"
-   ],
    [
     "2026-12-02",
     "Home count added: 4"
@@ -1817,6 +1834,12 @@
    [
     "2026-12-01",
     "Building permit filed (B2619205BLDR)"
+   ]
+  ],
+  "city-b26m0006pdev": [
+   [
+    "2026-12-05",
+    "Home count added: 19"
    ]
   ],
   "city-b26m0015pdev": [
@@ -3353,7 +3376,7 @@
     "B24M0003PDEV": "Final"
    },
    "status": "Pre-Application",
-   "units": null
+   "units": 105
   },
   "city-b24m0008pdev": {
    "permits": {
@@ -3371,7 +3394,7 @@
     "B2513274DEMO": "Final"
    },
    "status": "Complete",
-   "units": 42
+   "units": 44
   },
   "city-b24m0013pdev": {
    "permits": {
@@ -3409,7 +3432,7 @@
     "B2617457BLDR": "Issued"
    },
    "status": "Pre-Application",
-   "units": null
+   "units": 4
   },
   "city-b24m0035pdev": {
    "permits": {
@@ -3691,7 +3714,7 @@
     "B2518123BLDC": "Final Inspection Done"
    },
    "status": "Complete",
-   "units": null
+   "units": 36
   },
   "city-b2504431bldr": {
    "permits": {
@@ -3936,7 +3959,7 @@
     "B25M0010PDEV": "Final"
    },
    "status": "Pre-Application",
-   "units": 30
+   "units": 35
   },
   "city-b25m0016pdev": {
    "permits": {
@@ -4055,7 +4078,7 @@
     "B25M0061PDEV": "Final"
    },
    "status": "Pre-Application",
-   "units": 3
+   "units": 4
   },
   "city-b25m0066pdev": {
    "permits": {
@@ -4425,7 +4448,7 @@
     "B26M0006PDEV": "Final"
    },
    "status": "Pre-Application",
-   "units": null
+   "units": 19
   },
   "city-b26m0015pdev": {
    "permits": {
