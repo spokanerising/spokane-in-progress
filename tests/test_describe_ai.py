@@ -108,4 +108,11 @@ check("| [1915 N Cook St](https://projects.spokanerising.com/p/a/)" in md and "*
 check("✗ A new two-story townhome" in md and "word not allowed" in md, "rejections shown with the reason")
 check(json.load(open(os.path.join(tmp, "cache.json"))), "cache saved")
 
+# Phase 0 round 2: numbers given twice must survive twice; no invented "single-family"; our own plat sentences skipped.
+check(D.check("A 4-lot short plat, dividing land for 4 new homes.", "A four-lot short plat, dividing land for new homes.") == "dropped number 4", "a doubled number dropped once")
+check(D.check("Cook St 6-Plex New 6-Plex apartment building.", "A new sixplex apartment building.", "1915 N Cook St", "Cook St 6-Plex") is None, "the cut name's number doesn't count twice")
+check(D.check("A 2-lot plat for 1 new home.", "A two-lot plat for one new single-family house.").startswith("added word"), "single-family not in source")
+check(not D.eligible({"autoAdded": True, "description": "A 2-lot short plat, dividing land for 1 new home."}), "the build's own plat sentence is skipped")
+check(D.eligible({"autoAdded": True, "description": "A 2-lot short plat, dividing land for 1 new home. Plus a garage."}), "only the exact sentence")
+
 print(f"test_describe_ai: {ok} checks passed")

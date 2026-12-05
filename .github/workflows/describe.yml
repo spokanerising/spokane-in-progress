@@ -12,7 +12,7 @@ on:
     inputs:
       models:
         description: "Workers AI models, comma-separated"
-        default: "@cf/meta/llama-3.1-8b-instruct-fp8-fast,@cf/qwen/qwen3-30b-a3b-fp8"
+        default: "@cf/meta/llama-3.1-8b-instruct-fp8-fast,@cf/google/gemma-4-26b-a4b-it"
       limit:
         description: "Only the first N projects (blank = all)"
         default: ""
