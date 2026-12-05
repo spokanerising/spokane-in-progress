@@ -194,6 +194,38 @@ many = {"id": "x", "name": "X", "status": "Applied", "permits": [{"id": f"P{i}",
         + [{"id": "B1", "type": "Commercial Building New", "opened": "2025-01-01"}]}
 tbl = F.permits_table(many)
 check(tbl.index("B1") < tbl.index("P7") and tbl.count("<tr>") == 8 + 2 and "All 8 permits" in tbl, "building permit first; the rest folded")
+# Phase 3 (issue 164): rank by homes, pace against similar projects, the neighborhood.
+pool = [{"id": f"r{i}", "status": "Applied", "units": 100 - i, "neighborhoodCouncil": "Logan" if i % 2 else "Hillyard"} for i in range(20)]
+check(pages.rank_of(pool[0], pool) == (1, False, 20, None), pages.rank_of(pool[0], pool))
+import re as _re
+plain_text = lambda h: _re.sub(r"<[^>]+>", "", h)
+check(plain_text(pages.rank_line(pages.rank_of(pool[2], pool))) == "The 3rd-largest of 20 projects in Spokane’s pipeline, by homes.", "citywide top 10")
+check('href="/glossary#g-pipeline-rank"' in pages.rank_line(pages.rank_of(pool[2], pool)), "rank links to the glossary")
+check(pages.rank_of(pool[13], pool) is None, "neither top 10 nor top 3 nearby: no rank")
+pv = pool + [{"id": f"pv{i}", "status": "Applied", "units": u, "neighborhoodCouncil": "Peaceful Valley"} for i, u in enumerate((70, 5, 4))]
+check(pages.rank_of(pv[-3], pv) == (1, False, 3, "Peaceful Valley"), pages.rank_of(pv[-3], pv))
+check(plain_text(pages.rank_line(pages.rank_of(pv[-3], pv))) == "The largest of 3 projects in Peaceful Valley’s pipeline, by homes.", "top in its neighborhood")
+check(pages.rank_of(dict(pool[0], status="Complete"), pool) is None and pages.rank_of(dict(pool[0], status="Pre-Application"), pool) is None, "only the pipeline")
+tie = pool + [dict(pool[2], id="twin")]
+check(plain_text(pages.rank_line(pages.rank_of(pool[2], tie))).startswith("Tied for the 3rd-largest"), "ties say so")
+check([pages.ordinal(n) for n in (1, 2, 3, 4, 11, 12, 13, 21, 22)] == ["1st", "2nd", "3rd", "4th", "11th", "12th", "13th", "21st", "22nd"], "ordinals")
+def built(i, months):
+    y, m = divmod(5 + months, 12)
+    return {"id": f"u{i}", "status": "Under Construction", "buildingType": "Apartments", "stageSinceExact": True,
+            "permits": [{"opened": "2023-06-01"}], "statusUpdated": f"{2023 + y}-{m + 1:02d}-01"}
+under = [built(i, 10 + i) for i in range(11)]     # 10 to 20 months: median 15
+tables = pages.pace_tables(under)
+check(plain_text(pages.pace_line(under[0], tables, "2026-12-04")).endswith("faster than the median of a year and 4 months for similar projects (apartment buildings and other larger projects)."),
+      pages.pace_line(under[0], tables, "2026-12-04"))
+check("about the same as the median" in pages.pace_line(under[5], tables, "2026-12-04"), "within a month: about the same")
+check("median" not in pages.pace_line(under[0], pages.pace_tables(under[:5]), "2026-12-04"), "under 10 similar projects: no comparison")
+check("median" not in pages.pace_line(dict(under[0], buildingType="Duplex"), tables, "2026-12-04"), "compared only within its group")
+old = [dict(u, permits=[{"opened": "2020-06-01"}]) for u in under]
+check("median" not in pages.pace_line(under[0], pages.pace_tables(old), "2026-12-04"), "only projects filed since 2022 count")
+hl = pages.hood_line("Logan", [{"status": "Applied", "units": 40}, {"status": "Under Construction", "units": 60}], None,
+                     pages.F.Links(hoods=["logan"], slug=pages.slug))
+check(hl[0].startswith('<a href="/n/logan/">Logan</a> has 2 housing projects with 100 homes, 60 of them under construction.') and "sbar--mini" in hl[1], hl)
+
 nav = pages.section_nav('<section class="psec" id="building"></section><section class="psec" id="site"></section>')
 check('href="#building"' in nav and 'href="#site"' in nav and 'aria-label="Sections of this page"' in nav, "section links")
 check(pages.section_nav('<section class="psec" id="building"></section>') == "", "one section: no links")
@@ -252,6 +284,12 @@ with sync_playwright() as pw:
     check(nq.evaluate("document.documentElement.scrollWidth") <= 390, "no-JS phone: nothing wider than the screen")
     nojs.close()
 
+    # The panel's rank (app.js projectRank) matches the page's (pages.rank_of).
+    pg.goto(f"{SITE}/"); pg.wait_for_function("typeof state !== 'undefined' && state.projects.length")
+    js = pg.evaluate("state.projects.map(p => [p.id, projectRank(p)])")
+    for pid, r in js:
+        py = pages.rank_of(next(p for p in P if p["id"] == pid), P)
+        check((r is None and py is None) or (r and py and (r["n"], r["tied"], r["of"], r["hood"]) == py), f"{pid}: rank {r} vs {py}")
     # The page and the panel say the same things (one renderer's twin, issue #89).
     for p in sorted(P, key=lambda p: -len(p.get("fields") or []))[:5]:
         pg.goto(f"{SITE}/?p={p['id']}"); pg.wait_for_selector("#detail:not([hidden]) h2")

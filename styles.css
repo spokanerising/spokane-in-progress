@@ -3757,3 +3757,14 @@ body[data-full="open"] .detail__tools { margin-left: auto; }
   .detail__less-phone { display: inline; }
   .detail__less-wide { display: none; }
 }
+
+/* Issue 164, phase 3: the neighborhood's homes by stage, and what changed.
+   (page.css has the bar for area pages; these serve the panel and pages.) */
+.sbar--mini { display: flex; gap: 2px; margin: 4px 0 0; }
+.sbar--mini span { height: 12px; min-width: 3px; }
+.psec .sbar__key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0 14px; padding: 0; list-style: none; font-size: var(--fs-sm); color: var(--ink-2); }
+.psec .sbar__key i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; }
+.changesbox { margin-top: 22px; }
+.pchanges { margin: 0; padding: 0; list-style: none; font-size: var(--fs-ui); }
+.pchanges li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--rule); }
+.pchanges time { color: var(--muted); white-space: nowrap; }

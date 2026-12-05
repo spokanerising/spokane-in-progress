@@ -1631,13 +1631,34 @@ function statStrip(p) {
   }
   const stories = p.stories > 0 ? p.stories : fieldNum("Stories");
   if (stories) stats.push([numberWithCommas(stories), stories === 1 ? "story" : "stories"]);
-  if (Number.isFinite(p.transitMiles)) {
+  const rank = projectRank(p);
+  if (rank) stats.push([`${rank.tied ? "=" : ""}${ordinal(rank.n)}`, rank.hood ? `largest in ${rank.hood}` : "largest in the pipeline", "",
+    `${rank.tied ? "Tied for " : ""}${ordinal(rank.n)}-largest of ${rank.of} projects ${rank.hood ? `in ${rank.hood}’s` : "in Spokane’s"} pipeline (applied, approved or under construction), by homes`]);
+  else if (Number.isFinite(p.transitMiles)) {
     stats.push([p.transitMiles < 0.1 ? "<0.1 mi" : `${p.transitMiles.toFixed(1)} mi`, "to frequent transit"]);
   }
   if (!stats.length) return "";
-  return `<dl class="pstats">${stats.map(([n, label, estTitle]) =>
-    `<div class="pstat"><dt>${escapeHtml(label)}</dt><dd><b class="num">${escapeHtml(n)}</b>${estTitle ? ` ${est(estTitle)}` : ""}</dd></div>`).join("")}</dl>`;
+  return `<dl class="pstats">${stats.map(([n, label, estTitle, title]) =>
+    `<div class="pstat"${title ? ` title="${escapeHtml(title)}"` : ""}><dt>${escapeHtml(label)}</dt><dd><b class="num">${escapeHtml(n)}</b>${estTitle ? ` ${est(estTitle)}` : ""}</dd></div>`).join("")}</dl>`;
 }
+
+// Rank by homes among projects in the pipeline (applied, approved, under
+// construction): top 10 citywide, else top 3 in its neighborhood. The same
+// rule as pages.py rank_of(), which writes it on the project's page.
+const RANK_PIPELINE = ["Applied", "Approved", "Under Construction"];
+function projectRank(p) {
+  if (!RANK_PIPELINE.includes(p.status) || !(p.units > 0)) return null;
+  const pool = state.projects.filter((q) => RANK_PIPELINE.includes(q.status) && q.units > 0);
+  const place = (list) => ({ n: list.filter((q) => q.units > p.units).length + 1, tied: list.filter((q) => q.units === p.units).length > 1, of: list.length });
+  const city = place(pool);
+  if (city.n <= 10) return { ...city, hood: null };
+  const hood = p.neighborhoodCouncil;
+  const local = pool.filter((q) => hood && q.neighborhoodCouncil === hood);
+  if (local.length < 3) return null;
+  const here = place(local);
+  return here.n <= 3 ? { ...here, hood } : null;
+}
+const ordinal = (n) => `${n}${n % 100 >= 10 && n % 100 <= 20 ? "th" : { 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th"}`;
 
 // The picture box: the project's image, the satellite view and (from #88
 // phase 6) Street View. With more than one, readers flip between them with
