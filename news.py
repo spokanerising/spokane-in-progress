@@ -76,6 +76,16 @@ HOUSING = re.compile(
     r"\b(apartments?|housing|homes|townho(?:mes?|uses?)|condo(?:s|miniums?)?|duplex(?:es)?|triplex(?:es)?|"
     r"fourplex(?:es)?|sixplex(?:es)?|multifamily|multi-family|mixed[- ]use|units|develop(?:er|ers|ment)|"
     r"rezon\w*|building permits?|construction|middle housing|lofts)\b", re.I)
+# Near an address, a stricter list: "The Dirt" and similar roundups cover a
+# restaurant, a gym and an apartment building in one column, so a housing word
+# anywhere in the story doesn't make every address in it housing. "Construction"
+# and "developer" fit any project, so they don't count here.
+HOUSING_NEAR = re.compile(
+    r"\b(apartments?|housing|homes|townho(?:mes?|uses?)|condo(?:s|miniums?)?|duplex(?:es)?|triplex(?:es)?|"
+    r"fourplex(?:es)?|four-plex|sixplex(?:es)?|multifamily|multi-family|mixed[- ]use|units|lofts|"
+    r"residential|residences|dwellings?|middle housing|studios|bedrooms?)\b", re.I)
+NEAR_CHARS = 300          # in a long paragraph, how far from the address to look
+RECHECK_OPENS = 150       # older stories read again per run to fill in housingNear (about 150 to do once)
 CRIME = re.compile(r"\b(shooting|shot|stabb\w*|arrest\w*|police|homicide|murder\w*|crash\w*|fire|blaze|"
                    r"obituary|died|dies|killed|sheriff|suspect|burglar\w*)\b", re.I)
 LETTER_SLUG = re.compile(r"\bletters\b|\bletter to the editor\b", re.I)
@@ -289,14 +299,16 @@ def street_key(num, street):
 
 def facts(body_html, text):
     """What a match can rest on. Kept in the index instead of the text."""
-    keys, nodir, streets = set(), set(), set()
+    keys, nodir, streets, near = set(), set(), set(), set()
     for m in ADDR.finditer(text):
         a, b, d, st = m.groups()
-        keys.add(addr_key(a, d, st))
+        found = {addr_key(a, d, st)}
         streets.add(st.lower())
         if b and int(b) > int(a) and int(b) - int(a) <= 400:
-            keys.add(f"{int(a)}-{int(b)} {DIRS[d.lower().rstrip('.')]} {st.lower()}")
-            keys.add(addr_key(b, d, st))
+            found |= {f"{int(a)}-{int(b)} {DIRS[d.lower().rstrip('.')]} {st.lower()}", addr_key(b, d, st)}
+        keys |= found
+        if HOUSING_NEAR.search(around(text, m.start(), m.end())):
+            near |= found
     for m in ADDR_NODIR.finditer(text):
         nodir.add(street_key(*m.groups()))
         streets.add(m.group(2).lower())
@@ -311,7 +323,15 @@ def facts(body_html, text):
             caps.add("-".join(x.upper() for x in m.groups()))
     return {"addresses": sorted(keys), "addressesNoDir": sorted(nodir), "streets": sorted(streets),
             "permits": sorted(set(PERMIT.findall(text.upper()))), "ourLinks": sorted(links), "capIds": sorted(caps),
-            "housing": bool(HOUSING.search(text)), "spokane": "spokane" in text.lower()}
+            "housing": bool(HOUSING.search(text)), "housingNear": sorted(near), "spokane": "spokane" in text.lower()}
+
+
+def around(text, start, end):
+    """The address's own paragraph (paragraphs are split by newlines), or
+    NEAR_CHARS either side of it when the paragraph is long or there are none."""
+    a, b = text.rfind("\n", 0, start) + 1, text.find("\n", end)
+    b = len(text) if b < 0 else b
+    return text[max(a, start - NEAR_CHARS):min(b, end + NEAR_CHARS)]
 
 
 ARTICLE_TAG = re.compile(r"<article\b[^>]*>(.*?)</article>", re.I | re.S)
@@ -340,11 +360,14 @@ def article_body(page):
 
 
 def article_text(page):
+    """The story's text, one paragraph per line (matching looks for housing
+    words in an address's own paragraph)."""
     body, _ = article_body(page)
     if "<" not in body[:200] and not P_TAG.search(body):
-        return clean(body)
+        paras = [clean(t) for t in body.split("\n")]
+        return "\n".join(t for t in paras if t)
     paras = [clean(t) for t in P_TAG.findall(body)]
-    return " ".join(t for t in paras if len(t) > 40)
+    return "\n".join(t for t in paras if len(t) > 40)
 
 
 # ---------- projects ----------
@@ -410,9 +433,14 @@ def match(story, pks):
             ranged = [k for k in story.get("addresses", []) if "-" in k.split(" ")[0] and in_range(k, pk)]
             if hit or ranged:
                 why = "address " + (hit or ranged)[0]
-                tier = "strong" if story.get("housing") else "possible"
-                if not story.get("housing"):
-                    why += ", but no housing words"
+                near = story.get("housingNear")
+                if near is not None and set(hit or ranged) & set(near):
+                    tier = "strong"
+                else:
+                    tier = "possible"
+                    why += (", but no housing words" if not story.get("housing") else
+                            ", not yet rechecked for housing words near it" if near is None else
+                            ", but no housing words near it")
             elif pk["name"] and pk["name"].lower() in (story.get("names") or []):
                 # A name alone can be shared; with the project's street, it can't.
                 street = pk["streets"] & set(story.get("streets", []))
@@ -472,7 +500,7 @@ def read_story(web, s, outlet, index, known):
     rec["link"] = s["url"]
     page, text = "", ""
     if s.get("body"):
-        page, text, rec["read"] = s["body"], clean(s["body"]), "ok"
+        page, text, rec["read"] = s["body"], "\n".join(clean(t) for t in P_TAG.findall(s["body"])) or clean(s["body"]), "ok"
     elif outlet.get("read") is False:
         rec["read"] = "headline only"
     else:
@@ -491,7 +519,7 @@ def read_story(web, s, outlet, index, known):
             rec["read"] = "too short"   # paywall or a page we can't read
         else:
             rec["read"] = f"failed: {status}"
-    whole = " ".join([rec["headline"], s.get("summary", ""), text])
+    whole = "\n".join([rec["headline"], s.get("summary", ""), text])
     rec.update(facts(page, whole))
     low = whole.lower()
     rec["names"] = sorted(n for n in known["names"] if n in low)
@@ -502,6 +530,33 @@ def read_story(web, s, outlet, index, known):
         rec["column"] = True
     index[url] = rec
     return rec
+
+
+def recheck(web, sources, index, known, log):
+    """Stories indexed before housingNear existed are read again, a few each
+    run. If a page won't open, the old record stays as it was and it's tried
+    again next run; after RETRIES failures it's left without housing words
+    near its addresses, so its matches wait for review."""
+    by_name = {o["name"]: o for o in sources["outlets"]}
+    todo = [u for u, r in index.items() if "housingNear" not in r and r.get("addresses")]
+    done = 0
+    for url in todo[:RECHECK_OPENS]:
+        old = dict(index[url])
+        o = by_name.get(old.get("outlet"))
+        if not o or old.get("read") != "ok":
+            index[url]["housingNear"] = []
+            continue
+        rec = read_story(web, {"url": old.get("link", url), "date": old.get("date", ""),
+                               "headline": old.get("headline", "")}, o, index, known)
+        if rec.get("read") == "ok":
+            rec["tries"] = old.get("tries", 0)
+            done += 1
+        else:
+            old["recheckTries"] = old.get("recheckTries", 0) + 1
+            if old["recheckTries"] >= RETRIES:
+                old["housingNear"] = []
+            index[url] = old
+    log.append(f"Rechecked {done} older stories for housing words near their addresses; {max(len(todo) - RECHECK_OPENS, 0)} to go")
 
 
 def daily(web, sources, index, known, log):
@@ -670,6 +725,7 @@ def main(argv=None):
         daily(web, sources, index, known, log)
         if not args.no_archive:
             archive_pass(web, sources, index, state, known, log)
+        recheck(web, sources, index, known, log)
         save(INDEX, index)
         save(ARCHIVE, state)
     matches, candidates = rematch(index, projects, sources, load(CANDIDATES, []))

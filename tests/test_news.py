@@ -147,6 +147,24 @@ check(news.parse_list("rss", "<html>not a feed") is None, "a page that isn't a f
 check(news.canon("http://www.Spokesman.com/stories/a/?utm_source=x#top") == "https://spokesman.com/stories/a", "one spelling per story")
 
 # --- a whole run against fake outlets
+# --- housing words must be near the address (roundup columns like "The Dirt")
+t = tiers(story("The developer plans 40 apartments near the river.\n"
+                "A hair school at 2607 S. Ray St. will become a bowling alley and bar."))
+check(t.get("ruby", ("",))[0] == "possible" and "near it" in t["ruby"][1],
+      f"a roundup's housing item doesn't lend its words to the next item's address: {t}")
+t = tiers(story("A bowling alley opens downtown.\nTwelve townhomes are planned at 2607 S. Ray St. this spring."))
+check(t.get("ruby", ("",))[0] == "strong", f"housing words in the address's own paragraph: {t}")
+t = tiers(story("The 36 apartments are framed. " + "The owner also plans a coffee shop and a gym on the corner lot. " * 6
+                + "Separately, a car wash at 2607 S. Ray St. is for sale."))
+check(t.get("ruby", ("",))[0] == "possible", f"in one long paragraph, housing words too far from the address: {t}")
+old = story("Twelve townhomes are planned at 2607 S. Ray St.")
+old.pop("housingNear")
+t = tiers(old)
+check(t.get("ruby", ("",))[0] == "possible" and "not yet rechecked" in t["ruby"][1],
+      "a story indexed before the rule waits until it's read again")
+check(news.article_text("<p>" + "First paragraph about the project. " * 3 + "</p><p>" + "Second paragraph here. " * 3 + "</p>").count("\n") == 1,
+      "article text keeps its paragraph breaks")
+
 FILLER = "<p>" + "Construction is expected to start next year, and the developer said rents have not been set yet. " * 4 + "</p>"
 ARTICLE = """<html><head><meta property="og:title" content="Riverfront apartments"></head><body>
 <p>A developer has filed plans for 236 apartments at 115 W. Mission Ave., across from the Centennial Trail in Spokane.</p>
@@ -241,6 +259,23 @@ with tempfile.TemporaryDirectory() as tmp:
             check(st["todo"] == ["https://www.spokesman.com/sitemap.xml"] and st["fails"][st["todo"][0]] == night,
                   f"night {night}: still waiting, tried once that night: {st}")
     check(not st["todo"] and "https://www.spokesman.com/sitemap.xml" in st["done"], "skipped after 3 nights")
+
+    # Stories indexed before housingNear existed are read again; a failed
+    # read keeps the old record for another try.
+    news.TODAY = date.today()
+    index = json.load(open(news.INDEX))
+    dirt_url = "https://spokesman.com/stories/2026/nov/29/the-dirt-riverfront-apartments"
+    gone_url = "https://spokesman.com/stories/2025/jun/3/the-dirt-ray-street-townhomes"
+    for u in (dirt_url, gone_url):
+        index[u].pop("housingNear")
+    json.dump(index, open(news.INDEX, "w"))
+    saved = PAGES.pop("https://www.spokesman.com/stories/2025/jun/3/the-dirt-ray-street-townhomes/")
+    news.main(["--no-archive"])
+    index = json.load(open(news.INDEX))
+    check(index[dirt_url]["housingNear"] == ["115 w mission"], f"an older story is rechecked: {index[dirt_url]}")
+    check("housingNear" not in index[gone_url] and index[gone_url]["addresses"] == ["2607 s ray"]
+          and index[gone_url].get("recheckTries") == 1, f"a failed recheck keeps the old facts: {index[gone_url]}")
+    PAGES["https://www.spokesman.com/stories/2025/jun/3/the-dirt-ray-street-townhomes/"] = saved
 
     # A robots.txt that says no is obeyed.
     PAGES["https://www.spokesman.com/robots.txt"] = "User-agent: *\nDisallow: /stories/\n"
