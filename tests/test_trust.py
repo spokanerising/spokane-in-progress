@@ -253,6 +253,21 @@ j, w = anchors.apply([plat], [{"permit": "B23M0059PDEV", "join": "plat-15th"}, {
 check(j == [] and plat["permitNumbers"] == ["B2520241BLDR", "B23M0059PDEV", "B98M0000PDEV"]
       and plat["units"] == 2 and not review_queue.ITEMS, "joined, with or without a record; 2 homes stand (unranked = rank 5)")
 
+# A pin from an edit places an anchor nothing else can (River Ridge, picked in /admin/).
+review_queue.reset()
+j, _ = anchors.apply([], [{"permit": "B25M0099PDEV"}], {}, exports, {}, place, None, since_for, {},
+                     pins={"B25M0099PDEV": (47.70, -117.45)})
+check(len(j) == 1 and j[0]["lat"] == 47.70 and "your pin" in j[0]["stageSource"] and not review_queue.ITEMS,
+      "placed by your pin")
+pd = tempfile.mkdtemp()
+os.makedirs(os.path.join(pd, "2026", "12"))
+json.dump({"project": "city-b23m0096pdev", "permits": ["B23M0096PDEV"], "at": "2026-12-05T20:00:00Z",
+           "set": {"lat": 47.7, "lng": -117.4}}, open(os.path.join(pd, "2026", "12", "a.json"), "w"))
+json.dump({"project": "x", "permits": ["B1"], "at": "2026-12-05T20:01:00Z", "set": {"name": "No pin"}},
+          open(os.path.join(pd, "2026", "12", "b.json"), "w"))
+import edits
+check(edits.pins(pd) == {"B23M0096PDEV": (47.7, -117.4)}, "edits.pins()")
+
 # "separate": its own project even on a parcel another project holds.
 review_queue.reset()
 sharer = {"id": "city-b24m0035pdev", "name": "Illinois Assisted Living", "address": "2600 E Illinois Ave",
