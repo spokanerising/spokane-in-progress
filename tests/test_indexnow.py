@@ -1,5 +1,6 @@
 """IndexNow (issue #89, phase 4): the key file is live at the site root, page
-files map to their addresses, only changed pages are sent (deleted ones too),
+files map to their addresses, only changed pages are sent (deleted ones too,
+not a page whose only change is its "Last checked" date),
 nothing is sent on a quiet day, and the refresh runs it after saving."""
 import os, subprocess, sys, tempfile, shutil
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -40,9 +41,12 @@ def put(path, text):
 sh("git", "init", "-q"); sh("git", "config", "user.email", "t@t"); sh("git", "config", "user.name", "t")
 for p in ["p/a/index.html", "p/b/index.html", "p/gone/index.html", "n/logan/index.html"]:
     put(p, "old")
+put("p/b/index.html", "<p>Facts. Last checked against city records Dec. 3, 2026.</p>")
 put("p/a/full.html", "old"); put("projects.json", "{}")
 sh("git", "add", "-A"); sh("git", "commit", "-qm", "one"); one = sh("git", "rev-parse", "HEAD")
-put("p/a/index.html", "new"); put("p/a/full.html", "new"); put("p/new/index.html", "new"); put("projects.json", "{1}")
+put("p/a/index.html", "new"); put("p/a/full.html", "new");
+put("p/b/index.html", "<p>Facts. Last checked against city records Dec. 4, 2026.</p>")  # only the date: not sent
+put("p/new/index.html", "new"); put("projects.json", "{1}")
 os.remove(os.path.join(work, "p/gone/index.html"))
 sh("git", "add", "-A"); sh("git", "commit", "-qm", "two"); two = sh("git", "rev-parse", "HEAD")
 here = os.getcwd(); os.chdir(work)

@@ -20,7 +20,12 @@ A project that leaves the map keeps its page, reworded to say it's no
 longer tracked and marked noindex. A project whose id changed (its permit
 now belongs to another project) gets a 301 in _redirects instead, so search
 engines carry the old address's credit over. sitemap.xml lists the home
-page, Stats, About, Glossary, Privacy, /projects/ and every current page.
+page, Stats, About, Glossary, Privacy, /projects/ and every current page,
+with the date each page's facts last changed (issue #89, phase 3). Those
+dates live in data/page-dates.json, and ignore the "Last checked against city
+records" line, which changes every morning. Every page carries JSON-LD
+(schema.org) breadcrumbs; project pages add the place, its address and its
+map point.
 
 build.py calls write_all() after writing projects.json. It can also be run
 by itself on the current projects.json:
@@ -49,6 +54,11 @@ CARD = {"path": "/og-card.png", "width": 1200, "height": 630,
 SAFE_ID = re.compile(r"^[A-Za-z0-9._-]+$")
 GONE_MARK = '<meta name="sip-page" content="gone">'
 ROBOTS_GONE = '<meta name="robots" content="noindex">'
+DATES_FILE = os.path.join("data", "page-dates.json")
+# The one line on a project page that changes every morning whatever else
+# does. A page whose only change is this hasn't changed, for the sitemap's
+# dates and for IndexNow (indexnow.py).
+LAST_CHECKED = re.compile(r" Last checked against city records [^<]*?\d{4}\.")
 REDIRECTS_START = "# Moved projects (pages.py): an old project id -> the project that has its permit now."
 STAGE_PHRASE = F.STAGE_PHRASE
 AP_MONTHS = F.AP_MONTHS
@@ -146,10 +156,45 @@ TABBAR = """<nav class="tabbar" aria-label="Sections">
 ARROW = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg>'
 
 
+def content_key(text):
+    """A page's text without the daily "Last checked" line."""
+    return LAST_CHECKED.sub("", text)
+
+
+def json_ld(things):
+    """<script type="application/ld+json"> for schema.org objects, safe inside HTML."""
+    if not things:
+        return ""
+    body = things[0] if len(things) == 1 else {"@context": "https://schema.org", "@graph": [
+        {k: v for k, v in t.items() if k != "@context"} for t in things]}
+    text = json.dumps(body, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+    return f'<script type="application/ld+json">{text}</script>\n'
+
+
+def breadcrumbs_ld(origin, url, crumbs):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": label, "item": f"{origin}{h}" if h else url}
+        for i, (label, h) in enumerate(crumbs)]}
+
+
+def place_ld(p, url):
+    """The project as a schema.org Place: what's on the page, nothing more."""
+    out = {"@context": "https://schema.org", "@type": "Place", "name": p.get("name") or "Housing project", "url": url}
+    if p.get("description"):
+        out["description"] = p["description"]
+    if p.get("address"):
+        out["address"] = {"@type": "PostalAddress", "streetAddress": p["address"], "addressLocality": "Spokane",
+                          "addressRegion": "WA", "addressCountry": "US"}
+    if isinstance(p.get("lat"), (int, float)) and isinstance(p.get("lng"), (int, float)):
+        out["geo"] = {"@type": "GeoCoordinates", "latitude": round(p["lat"], 6), "longitude": round(p["lng"], 6)}
+    return out
+
+
 def page(*, origin, path, title, description, heading, kicker="", main="", aside="", crumbs=(),
-         card=None, gone=False, og_title=None, data=None, current=None):
+         card=None, gone=False, og_title=None, data=None, current=None, ld=()):
     """The whole document. main and aside are HTML; crumbs: [(label, href)],
-    the last one the page itself (no href). data: JSON for page.js's map."""
+    the last one the page itself (no href). data: JSON for page.js's map.
+    ld: schema.org objects beyond the breadcrumbs (none on a gone page)."""
     url = f"{origin}{path}"
     card = card or {**CARD, "type": "image/png"}
     image = f"{origin}{card['path']}"
@@ -160,6 +205,7 @@ def page(*, origin, path, title, description, heading, kicker="", main="", aside
                  for label, h in crumbs]
         crumb_html = f'<nav class="crumbs" aria-label="Breadcrumb">{"<span aria-hidden=\"true\">›</span>".join(parts)}</nav>'
     head_note = f"{GONE_MARK}\n{ROBOTS_GONE}\n" if gone else ""
+    ld_tag = "" if gone else json_ld(([breadcrumbs_ld(origin, url, crumbs)] if crumbs else []) + list(ld))
     data_tag = (f'<script type="application/json" id="page-data">{json.dumps(data, separators=(",", ":")).replace("</", "<\\/")}</script>\n'
                 if data else "")
     nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if current == h else ""}>{label}</a>'
@@ -193,7 +239,7 @@ def page(*, origin, path, title, description, heading, kicker="", main="", aside
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#126781">
-<script id="theme-boot">try{{if(/^(light|dark)$/.test(localStorage.getItem("theme")))document.documentElement.dataset.theme=localStorage.getItem("theme")}}catch(e){{}}</script>
+{ld_tag}<script id="theme-boot">try{{if(/^(light|dark)$/.test(localStorage.getItem("theme")))document.documentElement.dataset.theme=localStorage.getItem("theme")}}catch(e){{}}</script>
 <link rel="preload" href="/vendor/fonts-5.3.0-sip1/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/vendor/fonts-5.3.0-sip1/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link href="/vendor/fonts-5.3.0-sip1/fonts.css" rel="stylesheet">
@@ -564,7 +610,8 @@ def project_page(p, ctx):
     kicker, main = project_main(p, ctx)
     return page(origin=ctx["origin"], path=f"/p/{p['id']}/", title=title, og_title=name,
                 description=project_description(p), heading=name, kicker=kicker,
-                main=main, aside=aside, crumbs=crumbs, card=project_card(p, ctx["root"]), data=data)
+                main=main, aside=aside, crumbs=crumbs, card=project_card(p, ctx["root"]), data=data,
+                ld=[place_ld(p, f"{ctx['origin']}/p/{p['id']}/")])
 
 
 # ---------------------------------------------------------------------------
@@ -721,6 +768,14 @@ def write_if_changed(path, text):
     return True
 
 
+def load_dates(root):
+    """{page path: the date its facts last changed}."""
+    try:
+        return json.load(open(os.path.join(root, DATES_FILE), encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
 def gone_page(origin, kind, name, heading, what):
     return page(origin=origin, path=f"/{kind}/{name}/", title=f"{heading} (no longer tracked)",
                 description=f"This {what} is no longer on the Spokane in Progress map. It may have been finished, withdrawn or merged with another entry.",
@@ -799,9 +854,23 @@ def write_all(projects, root=".", origin=ORIGIN, totals=None, street_key=None, t
     outlines = load_outlines(root)
     ctx["insights"] = insights(ok, hoods, (totals or {}).get("hoods") or {}, links, today, root)
 
+    dates = load_dates(root)
+    stamp = today or __import__("datetime").date.today().isoformat()
+
+    def put(path, text):
+        """Writes a page, and dates it today if its facts changed."""
+        url = "/" + os.path.relpath(path, root).replace(os.sep, "/")[:-len("index.html")]
+        try:
+            old = open(path, encoding="utf-8").read()
+        except OSError:
+            old = None
+        if old is None or url not in dates or content_key(old) != content_key(text):
+            dates[url] = stamp
+        return write_if_changed(path, text)
+
     for p in ok:
         current["p"].add(p["id"])
-        written += write_if_changed(os.path.join(root, "p", p["id"], "index.html"), project_page(p, ctx))
+        written += put(os.path.join(root, "p", p["id"], "index.html"), project_page(p, ctx))
         written += write_if_changed(os.path.join(root, "p", p["id"], "full.html"), project_full(p, ctx))
 
     tot_hoods = (totals or {}).get("hoods") or {}
@@ -833,7 +902,7 @@ def write_all(projects, root=".", origin=ORIGIN, totals=None, street_key=None, t
                           [(n, f"/n/{slug(n)}/", hood_homes(n)) for n in others],
                           (f"All of District {dn}", f"/d/{dn}/") if dn in districts else ("All projects", "/projects/"))
         crumbs = [(SITE_NAME, "/")] + ([(f"District {dn}", f"/d/{dn}/")] if dn in districts else [("All projects", "/projects/")]) + [(name, None)]
-        written += write_if_changed(os.path.join(root, "n", s, "index.html"), area_page(
+        written += put(os.path.join(root, "n", s, "index.html"), area_page(
             ctx, kind="n", key=s, name=name, items=items, bucket=tot_hoods.get(name), path=f"/n/{s}/",
             map_href=f"/?hood={s}", kicker="Neighborhood council", crumbs=crumbs,
             outline=outlines.get(("hood", name)), aside=aside, extra_line=line))
@@ -843,7 +912,7 @@ def write_all(projects, root=".", origin=ORIGIN, totals=None, street_key=None, t
         mine = sorted((n for n in hoods if district_of[n] == number), key=lambda n: -hood_homes(n))
         aside = side_list(f"Neighborhoods in District {number}", [(n, f"/n/{slug(n)}/", hood_homes(n)) for n in mine],
                           ("All projects", "/projects/"))
-        written += write_if_changed(os.path.join(root, "d", str(number), "index.html"), area_page(
+        written += put(os.path.join(root, "d", str(number), "index.html"), area_page(
             ctx, kind="d", key=number, name=f"City Council District {number}", items=items,
             bucket=tot_districts.get(str(number)), path=f"/d/{number}/", map_href=f"/?district={number}",
             kicker="City Council district", crumbs=[(SITE_NAME, "/"), ("All projects", "/projects/"), (f"District {number}", None)],
@@ -858,13 +927,13 @@ def write_all(projects, root=".", origin=ORIGIN, totals=None, street_key=None, t
                 where[p["neighborhoodCouncil"]] = where.get(p["neighborhoodCouncil"], 0) + units_of(p)
         aside = side_list("Where they build", [(n, f"/n/{slug(n)}/", h) for n, h in sorted(where.items(), key=lambda kv: -kv[1])],
                           ("All projects", "/projects/"))
-        written += write_if_changed(os.path.join(root, "by", s, "index.html"), area_page(
+        written += put(os.path.join(root, "by", s, "index.html"), area_page(
             ctx, kind="by", key=s, name=d["name"], items=d["projects"], bucket=None, path=f"/by/{s}/",
             map_href=f"/?who={s}", kicker=role[:1].upper() + role[1:],
             crumbs=[(SITE_NAME, "/"), ("All projects", "/projects/"), (d["name"], None)], aside=aside))
 
-    written += write_if_changed(os.path.join(root, "projects", "index.html"),
-                                index_page(ctx, ok, hoods, districts, people, totals))
+    written += put(os.path.join(root, "projects", "index.html"),
+                     index_page(ctx, ok, hoods, districts, people, totals))
 
     # A project page whose id is gone, but whose permit is now part of another
     # project (an older permit joined it, or a hand-curated file took it over):
@@ -924,12 +993,20 @@ def write_all(projects, root=".", origin=ORIGIN, totals=None, street_key=None, t
 
     # Cloudflare serves stats.html at /stats (and redirects the .html address
     # there), so the sitemap lists the address a page actually lives at.
-    urls = [f"{origin}/", f"{origin}/projects/", f"{origin}/stats", f"{origin}/about", f"{origin}/glossary", f"{origin}/privacy"]
-    urls += [f"{origin}/{kind}/{name}/" for kind in ("p", "n", "d", "by") for name in sorted(current[kind])]
+    # <lastmod> is when a page's facts last changed. The home page, Stats and
+    # the Glossary get theirs from prerender.py; About and Privacy go without.
+    paths = ["/", "/projects/", "/stats", "/about", "/glossary", "/privacy"]
+    paths += [f"/{kind}/{name}/" for kind in ("p", "n", "d", "by") for name in sorted(current[kind])]
+    dates = {k: v for k, v in dates.items() if k in paths}
+    write_if_changed(os.path.join(root, DATES_FILE), json.dumps(dates, indent=0, sort_keys=True) + "\n")
+
+    def entry(path):
+        mod = f"<lastmod>{dates[path]}</lastmod>" if re.match(r"^\d{4}-\d{2}-\d{2}$", dates.get(path, "")) else ""
+        return f"  <url><loc>{html.escape(origin + path)}</loc>{mod}</url>\n"
     write_if_changed(os.path.join(root, "sitemap.xml"),
                      '<?xml version="1.0" encoding="UTF-8"?>\n'
                      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                     + "".join(f"  <url><loc>{html.escape(u)}</loc></url>\n" for u in urls)
+                     + "".join(entry(u) for u in paths)
                      + "</urlset>\n")
     total = sum(len(v) for v in current.values())
     print(f"Pages: {total} current ({len(current['p'])} projects, {len(current['n'])} neighborhoods, "

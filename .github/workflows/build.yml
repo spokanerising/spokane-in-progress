@@ -19,6 +19,7 @@ on:
       - "*.py"              # build code merged: rebuild with it, so pull requests
       - "brand/**"          # never need to carry regenerated data (#79)
       - "tools/refresh.sh"
+      - "glossary.json"     # the Glossary's terms, as served without JavaScript (prerender.py)
 
 permissions:
   contents: write

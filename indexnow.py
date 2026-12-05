@@ -4,9 +4,10 @@ IndexNow is one ping shared by Bing, Yandex, Seznam, Naver and others. Bing's
 index also feeds ChatGPT search and Copilot. Instead of waiting days for a
 crawler to come back, the pages a refresh rewrote get looked at again soon.
 
-A page counts as changed only when the build rewrote its file, and the build
-leaves a file alone unless its text changed (pages.write_if_changed). There's
-no site-wide date on the pages, so a quiet day pings nothing.
+A page counts as changed only when its facts changed: the build leaves a file
+alone unless its text changed (pages.write_if_changed), and a project page
+whose only change is its daily "Last checked against city records" date
+doesn't count (pages.content_key). A quiet day pings nothing.
 
 The key is public by design: the file <KEY>.txt at the site root proves the
 pings come from whoever runs the site. It isn't a secret.
@@ -29,6 +30,8 @@ import sys
 import time
 import urllib.error
 import urllib.request
+
+from pages import content_key
 
 ORIGIN = os.environ.get("SITE_ORIGIN", "https://projects.spokanerising.com").rstrip("/")
 KEY = "39c467c18d514422ac410139a4312b68"
@@ -63,8 +66,11 @@ def changed(before, after):
     for line in git("diff", "--name-status", "--no-renames", before, after).splitlines():
         status, path = line.split("\t", 1)
         url = url_for(path)
-        if url:
-            out.append((path, url, status != "D"))
+        if not url:
+            continue
+        if status == "M" and content_key(git("show", f"{before}:{path}")) == content_key(git("show", f"{after}:{path}")):
+            continue  # only the "Last checked" date moved
+        out.append((path, url, status != "D"))
     return out
 
 

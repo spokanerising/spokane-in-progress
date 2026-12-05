@@ -19,6 +19,37 @@ const PATTERN = new RegExp(`(^|[^A-Za-z0-9-])(${TRAINING_BOTS.map(escape).join("
 
 export const isTrainingBot = (ua) => PATTERN.test(ua || "");
 
+// The home page, Stats and the Glossary draw their numbers and terms with
+// JavaScript. As they're served, each spot marked <!--pre:key-->…<!--/pre:key-->
+// gets its block from data/prerender.json (prerender.py, issue #89), so
+// readers and crawlers without JavaScript get the same numbers and words.
+// Anything missing or failing: the page goes out as it is.
+const PRERENDERED = new Set(["/", "/index.html", "/stats", "/stats.html", "/glossary", "/glossary.html"]);
+const MARK = /<!--pre:([a-z-]+)-->([\s\S]*?)<!--\/pre:\1-->/g;
+
+export const fill = (page, blocks) =>
+  page.replace(MARK, (whole, key, inner) => `<!--pre:${key}-->${Object.hasOwn(blocks, key) ? blocks[key] : inner}<!--/pre:${key}-->`);
+
+async function prerendered(context) {
+  // Ask for the whole page every time: the file's own ETag doesn't change
+  // when only the numbers do.
+  const headers = new Headers(context.request.headers);
+  headers.delete("if-none-match");
+  headers.delete("if-modified-since");
+  const res = await context.next(new Request(context.request, { headers }));
+  if (res.status !== 200 || !(res.headers.get("content-type") || "").includes("text/html")) return res;
+  try {
+    const data = await context.env.ASSETS.fetch(new URL("/data/prerender.json", context.request.url));
+    if (!data.ok) return res;
+    const { blocks } = await data.json();
+    const out = new Headers(res.headers);
+    ["content-length", "etag", "last-modified"].forEach((h) => out.delete(h));
+    return new Response(fill(await res.text(), blocks || {}), { status: 200, headers: out });
+  } catch (err) {
+    return res;
+  }
+}
+
 export async function onRequest(context) {
   const path = new URL(context.request.url).pathname;
   if (path !== "/robots.txt" && isTrainingBot(context.request.headers.get("user-agent"))) {
@@ -27,5 +58,6 @@ export async function onRequest(context) {
       headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" },
     });
   }
+  if (context.request.method === "GET" && PRERENDERED.has(path)) return prerendered(context);
   return context.next();
 }
