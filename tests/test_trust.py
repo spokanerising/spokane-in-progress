@@ -253,6 +253,21 @@ j, w = anchors.apply([plat], [{"permit": "B23M0059PDEV", "join": "plat-15th"}, {
 check(j == [] and plat["permitNumbers"] == ["B2520241BLDR", "B23M0059PDEV", "B98M0000PDEV"]
       and plat["units"] == 2 and not review_queue.ITEMS, "joined, with or without a record; 2 homes stand (unranked = rank 5)")
 
+# "separate": its own project even on a parcel another project holds.
+review_queue.reset()
+sharer = {"id": "city-b24m0035pdev", "name": "Illinois Assisted Living", "address": "2600 E Illinois Ave",
+          "parcelId": "35091.2706", "lat": 47.6810, "lng": -117.3716, "units": 88, "permitNumbers": ["B24M0035PDEV"],
+          "permits": [], "fields": []}
+kx = {"B23M0039PDEV": {"id": "B23M0039PDEV", "type": "Pre-Development Conference", "title": "KODIAK ILLINOIS APARTMENTS",
+                       "description": "78 units across three buildings", "address": "2600 E ILLINOIS AVE, SPOKANE WA",
+                       "status": "Final", "date": "2023-03-01"}}
+j, _ = anchors.apply([sharer], [{"permit": "B23M0039PDEV", "parcel": "35091.2706", "lat": 47.681027, "lng": -117.371614,
+                                 "own": True, "separate": True}], {}, kx, {}, place, None, since_for, {})
+check(len(j) == 1 and j[0]["units"] == 78 and sharer["permitNumbers"] == ["B24M0035PDEV"], "separate: two projects")
+j, _ = anchors.apply([sharer], [{"permit": "B23M0039PDEV", "parcel": "35091.2706", "own": True}], {}, kx, {},
+                     place, None, since_for, {})
+check(j == [] and "B23M0039PDEV" in sharer["permitNumbers"], "without it, the same parcel joins")
+
 # The anchor's own point wins; the Peyton is 90 m from the Crescent, at another address: no false join.
 review_queue.reset()
 one, _ = anchors.apply([peyton], [{"permit": "B23M0059PDEV", "lat": 47.6584, "lng": -117.4226}], {}, exports, {},

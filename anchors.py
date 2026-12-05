@@ -15,6 +15,7 @@ one is on the map:
     {"permit": "B22M0118PDEV", "join": "city-b2404761bldc"},  it IS that project
     {"permit": "B2406223BLDC", "permits": ["B2406224BLDC", ...]}  these are one
     {"permit": "...", "own": true}       you placed it: no joining by distance
+    {"permit": "...", "separate": true}  its own project, whatever shares its parcel
   ]}
 
 Before the city's projects are built, tag() marks the records of each
@@ -206,11 +207,15 @@ def keys(text):
     return {address_key(part) for part in re.split(r"\s*(?:&| and |/)\s*", text or "")} - {""}
 
 
-def match(projects, found, point, parcel, address, own=False):
+def match(projects, found, point, parcel, address, own=False, separate=False):
     """(project, how) when one IS this project; (project, how) with how
     starting "maybe" when one might be; (None, "") otherwise. own: a project
     you've already placed yourself (a moved project file), so only the same
-    parcel or address joins it, never distance."""
+    parcel or address joins it, never distance. separate: you've said it's
+    its own project, so nothing joins it (Kodiak Illinois Apartments and the
+    assisted living proposal on the same parcel)."""
+    if separate:
+        return None, ""
     if own:
         point = None
     mine = keys(address)
@@ -306,7 +311,7 @@ def apply(projects, anchors, records, exports, monthly, place, lookup_parcel, si
         address = a.get("address") or found["address"]
         spot = locate(a, found, place, lookup_parcel, geocache, previous)
         p, how = match(everything, found, spot[:2] if spot else None, a.get("parcel") or found["parcel"], address,
-                       own=bool(a.get("own")))
+                       own=bool(a.get("own")), separate=bool(a.get("separate")))
         if p and not how.startswith("maybe"):
             claim(p, found)
             warnings.append(f"Anchor {permit}: joined {p.get('name')} ({how}).")

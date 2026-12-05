@@ -474,7 +474,8 @@
       "address": "2600 E Illinois Ave",
       "parcel": "35091.2706",
       "lat": 47.681027,
-      "lng": -117.371614
+      "lng": -117.371614,
+      "separate": true
     },
     {
       "permit": "B23M0040PDEV",
