@@ -18,8 +18,9 @@ What the build does with them:
     a permit named just "Falls Tower" can still be read as 36 new homes.
   - Housing records the map doesn't have at all go to /admin/'s "To review"
     list (rows()), through the same checks as the permit reports' rows.
-  - Blank homes and descriptions on projects already on the map are filled
-    (fill()). Never over a number the map has: a building permit's count is
+  - Homes on projects already on the map follow the trust ladder (fill(),
+    trust.py, issue 186), and blank descriptions are filled. A building
+    permit's count is used only for a project's one building permit: it's
     often one building's, not the project's.
 
 Incentive records (MFTE, Parking 2 People, Commercial Conversion) are kept
@@ -36,6 +37,7 @@ import re
 from datetime import date, datetime, timedelta
 
 import city_records as cr
+import trust
 
 FOLDER = "accela-exports"
 ARCHIVE = os.path.join("data", "accela-records.json")
@@ -220,28 +222,33 @@ def rows(exports, covered, project_addresses, today=None):
 
 
 def fill(projects, exports):
-    """Blank homes and descriptions on projects already on the map, from
-    their permits' exported descriptions. Homes come from a pre-development
-    meeting or SEPA review (they describe the whole project) when there is
-    one, else a single building permit; never a sum of guesses."""
+    """Homes (by the trust ladder) and blank descriptions on projects
+    already on the map, from their permits' exported descriptions."""
     n = 0
     for p in projects:
         recs = [exports[x] for x in (p.get("permitNumbers") or []) if x in exports]
         recs += [exports[x["id"]] for x in p.get("permits") or [] if x.get("id") in exports and exports[x["id"]] not in recs]
         if not recs:
             continue
-        if p.get("units") is None:
-            whole = [r for r in recs if r.get("type") in ("Pre-Development Conference", "SEPA Review") and units_of(r)]
-            builds = [r for r in recs if r.get("type") in BUILDING_TYPES and units_of(r)]
-            pick = max(whole, key=lambda r: r.get("date", "")) if whole else (builds[0] if len(builds) == 1 else None)
-            units = units_of(pick) if pick else None
-            if units and units >= 2:
-                p["units"] = units
-                p["unitsSource"] = f"permit description ({pick['id']}, from an Accela export)"
-                fields = p.setdefault("fields", [])
-                if not any(f.get("label") == "Housing units" for f in fields):
-                    at = next((i + 1 for i, f in enumerate(fields) if f.get("label") in ("Stage", "Building type")), 0)
-                    fields.insert(at, {"label": "Housing units", "value": f"{units:,}", "kind": "text"})
+        # The trust ladder (trust.py, issue 186). A pre-development meeting
+        # or SEPA review describes the whole project; a building permit's
+        # count is used only when it's the project's one building permit
+        # (never a sum of guesses), and then it sits higher.
+        for r in recs:
+            t = r.get("type")
+            if t in ("Pre-Development Conference", "SEPA Review"):
+                rank = trust.PREDEV if t == "Pre-Development Conference" else trust.SEPA
+            elif t in BUILDING_TYPES and sum((x.get("type") or "") in BUILDING_TYPES
+                                            for x in p.get("permits") or []) <= 1 and \
+                    sum(x.get("type") in BUILDING_TYPES for x in recs) == 1:
+                rank = trust.BUILDING if cr.stage_of(r.get("status") or "") in ("Approved", "Complete") \
+                    else trust.PLAN_REVIEW
+            else:
+                continue
+            units = units_of(r)
+            if units and units >= 2 and trust.put(p, "units", units,
+                                                  f"permit description ({r['id']}, from an Accela export)",
+                                                  rank, r.get("date", "")):
                 n += 1
         if not p.get("description"):
             main = next((r for r in sorted(recs, key=lambda r: (r.get("type") not in BUILDING_TYPES, r.get("date", "")))
