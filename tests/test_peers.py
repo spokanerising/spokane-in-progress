@@ -75,4 +75,38 @@ csv_text = open(pp.OUT_CSV).read()
 check("2020" in csv_text and ",yes" in csv_text, "2020 row is marked as filled in")
 check(json.load(open(pp.OUT_JSON))["cities"][0]["key"] == "spokane", "written to disk")
 
+# ---- On the Stats page ---------------------------------------------------------
+import shutil
+from harness import make_site, wire, SITE
+from playwright.sync_api import sync_playwright
+site_dir, _ = make_site()
+with sync_playwright() as pw:
+    b = pw.chromium.launch()
+    pg = b.new_page(viewport={"width": 1280, "height": 900}); errors = []
+    pg.on("pageerror", lambda e: errors.append(str(e)))
+    wire(pg, site_dir)
+    pg.goto(f"{SITE}/stats.html")
+    pg.wait_for_selector("#chart-quarter .chart__title")
+    pg.wait_for_timeout(500)
+    check(pg.locator("#peers").is_hidden(), "no figures yet: the section stays hidden")
+    os.makedirs(os.path.join(site_dir, "data"), exist_ok=True)
+    shutil.copy(pp.OUT_JSON, os.path.join(site_dir, "data", "peer-permits.json"))
+    pg.reload()
+    pg.wait_for_selector("#peers:not([hidden]) .dots__row--spokane")
+    check(pg.locator("#chart-peers .dots__row:not(.dots__row--axis)").count() == 9, "a row per city")
+    title = pg.locator("#chart-peers .chart__title").inner_text()
+    check(title == "Spokane permits more homes per household than any of its eight Western peers", title)
+    check("Seattle (for scale)" in pg.locator("#chart-peers").inner_text(), "Seattle is labeled as the outlier")
+    check(pg.locator("#chart-peertrend .trend__panel").count() == 9, "a panel per city")
+    check(pg.locator("#chart-peermix .mix__row").count() == 9 and "85% of the homes Spokane permitted" in pg.locator("#chart-peermix .chart__title").inner_text(), "building sizes")
+    check(pg.locator("#peers-table tbody tr").count() == 9, "the table")
+    pg.click('[data-ctl="peer"][data-value="perResident"]')
+    check("per resident" in pg.locator("#chart-peers .chart__title").inner_text(), "the switch changes the measure")
+    check(pg.locator('[data-ctl="peer"][data-value="perResident"]').get_attribute("aria-pressed") == "true", "and shows it pressed")
+    for cid in ("peers", "peertrend", "peermix"):
+        check(pg.evaluate(f"String(chartSvg('{cid}')).length") > 500, f"{cid} draws as an image")
+        check(pg.locator(f"#chart-{cid} .chart__tools").count() == 1, f"{cid} is downloadable")
+    check(not errors, f"no page errors: {errors}")
+    b.close()
+
 print(f"peers: {ok} checks passed")

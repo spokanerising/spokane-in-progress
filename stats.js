@@ -1278,7 +1278,7 @@ function sizeSvg(spec) {
 }
 
 const SVG_FOR = { mix: mixSvg, target: targetSvg, stacked: stackedSvg, quarter: quarterSvg, size: sizeSvg, line: lineSvg,
-  flow: flowSvg, scatter: scatterSvg, waffle: waffleSvg };
+  flow: flowSvg, scatter: scatterSvg, waffle: waffleSvg, peerdots: peerDotsSvg, peertrend: peerTrendSvg, peermix: peerMixSvg };
 
 // The site's typefaces, embedded so a drawn image uses them. Read once from
 // the site's own copy (vendor/fonts-*/fonts.css, latin files only); if that
@@ -1595,6 +1595,274 @@ function targetSvg(spec) {
 }
 
 // --------------------------------------------------------------------------
+// Compared with what? (issue #8): homes permitted per 1,000 households (or
+// residents) in Spokane and eight Western peers, from Census figures that
+// peers.py collects once a month (data/peer-permits.json). Seattle is there
+// for scale. Three charts share one Per household | Per resident switch.
+
+let PEERS = null;
+let PEER_BY = "perHousehold";
+const PEER_UNITS = { perHousehold: ["household", "households"], perResident: ["resident", "residents"] };
+const NUM_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+const numWord = (n) => NUM_WORDS[n] || fmt(n);
+const ordinal = (n) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th"}`;
+const one1 = (v) => (v == null ? "–" : Number(v).toFixed(1));
+const peerName = (c) => (c.outlier ? `${c.name} (for scale)` : c.name);
+const midValue = (list) => { const s = [...list].sort((a, b) => a - b), h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; };
+// A round axis maximum and step (5s and 10s) for a largest value.
+function niceMax(v) {
+  const step = v > 40 ? 20 : v > 16 ? 10 : 5;
+  return { max: Math.max(step, Math.ceil(v / step) * step), step };
+}
+const PEER_MIX = [
+  { key: "5+", label: "Buildings of 5 or more homes", css: "var(--chart)", ink: "var(--paper)", svg: () => CHART, inkSvg: () => PAPER },
+  { key: "2-4", label: "2 to 4 homes", css: "color-mix(in srgb, var(--chart) 50%, var(--paper))", ink: "var(--ink)", svg: () => mixColor(CHART, PAPER, 0.5), inkSvg: () => INK },
+  { key: "1", label: "Houses and townhouses", css: "var(--ink-2)", ink: "var(--paper)", svg: () => INK2, inkSvg: () => PAPER },
+];
+
+async function peerSection() {
+  const sec = document.getElementById("peers");
+  if (!sec) return;
+  if (!PEERS) {
+    try {
+      PEERS = await fetch("data/peer-permits.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null));
+    } catch (error) {
+      console.warn(error);
+    }
+  }
+  if (!PEERS || !Array.isArray(PEERS.cities) || !PEERS.cities.some((c) => c.spokane)) return;
+  drawPeers();
+  sec.hidden = false;
+}
+
+function peerSource() {
+  const v = PEERS.populationVintage ? ` (Vintage ${PEERS.populationVintage})` : "";
+  return `Sources: U.S. Census Bureau, Building Permits Survey; American Community Survey 1-year estimates; Population Estimates Program${v}.`;
+}
+
+function drawPeers() {
+  const by = PEER_BY, [unit, units] = PEER_UNITS[by];
+  const [y0, y1] = PEERS.window, span = `${y0}–${String(y1).slice(2)}`;
+  const all = [...PEERS.cities].sort((a, b) => b.window[by] - a.window[by]);
+  const sp = all.find((c) => c.spokane), peers = all.filter((c) => !c.spokane);
+  const rank = all.indexOf(sp) + 1;
+
+  // The switch, once, above the first chart.
+  document.getElementById("peers-ctl").innerHTML = ctlGroup("Count homes per", "peer", by,
+    [["perHousehold", "Per household"], ["perResident", "Per resident"]]);
+
+  // Intro.
+  const leader = all[0];
+  const sameOrder = ["perHousehold", "perResident"].map((k) => [...PEERS.cities].sort((a, b) => b.window[k] - a.window[k]).map((c) => c.key).join()).reduce((a, b) => a === b);
+  document.getElementById("peers-intro").innerHTML =
+    `From ${y0} to ${y1}, Spokane permitted about <b>${fmt(Math.round(sp.window.units / (y1 - y0 + 1)))}</b> homes a year: ` +
+    `<b>${one1(sp.window[by])}</b> for every 1,000 ${units}. ` +
+    (leader.spokane ? "" : `${esc(leader.name)}, the leader, permitted <b>${one1(leader.window[by])}</b> per 1,000, and the median of its eight peers was <b>${one1(midValue(peers.map((c) => c.window[by])))}</b>. `) +
+    (sameOrder ? "Counted per household or per resident, the nine cities fall in the same order." : "");
+
+  drawPeerDots(all, sp, rank, by, unit, units, span, y1);
+  drawPeerTrend(all, sp, by, units);
+  drawPeerMix(sp, span);
+  drawPeerTable(all, span);
+  ["peers", "peertrend", "peermix"].forEach(chartTools);
+}
+
+function drawPeerDots(all, sp, rank, by, unit, units, span, y1) {
+  const n = all.length, others = numWord(n - 1);
+  const title = rank === n ? `Spokane permits fewer homes per ${unit} than any of its ${others} Western peers`
+    : rank === 1 ? `Spokane permits more homes per ${unit} than any of its ${others} Western peers`
+    : `Spokane ranks ${ordinal(rank)} of ${numWord(n)} Western cities in homes permitted per ${unit}`;
+  const dek = `Homes permitted per 1,000 ${units} a year, ${span} average. Ticks mark ${y1} alone.`;
+  const { max, step } = niceMax(Math.max(...all.flatMap((c) => [c.window[by], c.latest[by] || 0])) * 1.04);
+  const at = (v) => `${((100 * v) / max).toFixed(2)}%`;
+  const rows = all.map((c) => ({ name: peerName(c), spokane: c.spokane, outlier: c.outlier, value: c.window[by], latest: c.latest[by], units: c.window.units }));
+  CHARTS.peers = { kind: "peerdots", slug: `peer-cities-homes-per-${unit}`, title, dek, rows, max, step, y1, span,
+    note: `Seattle is shown for scale, not as a peer of Spokane’s size. Permits are homes authorized by building permits, in city limits; not all get built.`,
+    source: peerSource(),
+    csv: { rows, columns: [{ label: "city", value: (r) => r.name.replace(" (for scale)", "") },
+      { label: `homes_per_1000_${units}_${span.replace("–", "_")}`, value: (r) => r.value },
+      { label: `homes_per_1000_${units}_${y1}`, value: (r) => r.latest }, { label: "homes_permitted", value: (r) => r.units }] } };
+  const ticks = []; for (let v = 0; v <= max; v += step) ticks.push(v);
+  document.getElementById("chart-peers").innerHTML = `<figcaption class="chart__title">${esc(title)}</figcaption>
+    <p class="chart__dek">${esc(dek)}</p>
+    <div class="dots" aria-hidden="true" style="--grid:${((100 * step) / max).toFixed(3)}%">
+      <div class="dots__row dots__row--axis"><span></span><span class="dots__axis">${ticks.map((v) => `<span style="left:${at(v)}">${v}</span>`).join("")}</span><span></span></div>
+      ${rows.map((r) => `<div class="dots__row${r.spokane ? " dots__row--spokane" : ""}${r.outlier ? " dots__row--outlier" : ""}">
+          <span class="dots__name">${esc(r.name)}</span>
+          <span class="dots__track">
+            ${r.latest != null ? `<span class="dots__tick" style="left:${at(r.latest)}" title="${esc(r.name)}, ${y1}: ${one1(r.latest)}"></span>` : ""}
+            <span class="dots__dot" style="left:${at(r.value)}" title="${esc(r.name)}: ${one1(r.value)} homes per 1,000 ${units} a year, ${span} (${fmt(r.units)} homes permitted). ${y1}: ${one1(r.latest)}."></span>
+          </span>
+          <span class="dots__n">${one1(r.value)}</span>
+        </div>`).join("")}
+    </div>
+    <ul class="legend legend--small legend--after"><li><i class="legend__dot"></i>${esc(span)} average</li><li><i class="legend__tick"></i>${y1}</li></ul>
+    <p class="source">Note: ${esc(CHARTS.peers.note)} ${esc(CHARTS.peers.source)}</p>`;
+}
+
+function drawPeerTrend(all, sp, by, units) {
+  const years = sp.trend.map((t) => t.year);
+  const first = years[0], last = years[years.length - 1];
+  const value = (c, y) => (c.trend.find((t) => t.year === y) || {})[by];
+  const back = last - 5;
+  const change = (c) => (value(c, back) ? value(c, last) / value(c, back) - 1 : 0);
+  const peerChange = midValue(all.filter((c) => !c.spokane).map(change)), spChange = change(sp);
+  const title = spChange > 0 && peerChange < 0 ? "Spokane has narrowed the gap as its peers slowed"
+    : spChange > 0 ? "Permitting has picked up across the West, Spokane included"
+    : peerChange < 0 ? "Permitting has slowed across the West, Spokane included"
+    : "Spokane has fallen further behind its peers";
+  const dek = `Homes permitted per 1,000 ${units} a year, three-year rolling average, ${first}–${last}`;
+  const { max, step } = niceMax(Math.max(...all.flatMap((c) => c.trend.map((t) => t[by]))));
+  CHARTS.peertrend = { kind: "peertrend", slug: `peer-cities-trend-per-${PEER_UNITS[by][0]}`, title, dek, by, max, step, first, last,
+    cities: all.map((c) => ({ name: peerName(c), spokane: c.spokane, trend: c.trend.map((t) => ({ year: t.year, v: t[by] })) })),
+    spTrend: sp.trend.map((t) => ({ year: t.year, v: t[by] })),
+    note: `Each point averages three years, so one big apartment permit doesn’t swing a year. The faint line in each panel is Spokane.`,
+    source: peerSource() };
+  CHARTS.peertrend.csv = { rows: CHARTS.peertrend.cities.flatMap((c) => c.trend.map((t) => ({ city: c.name.replace(" (for scale)", ""), ...t }))),
+    columns: [{ label: "city", value: (r) => r.city }, { label: "year", value: (r) => r.year },
+      { label: `homes_per_1000_${units}_3yr_avg`, value: (r) => r.v }] };
+  const W = 240, H = 130, L = 26, R = 8, T = 8, B = 20;
+  const X = (y) => L + ((W - L - R) * (y - first)) / Math.max(1, last - first);
+  const Y = (v) => T + (H - T - B) * (1 - v / max);
+  const path = (tr) => tr.map((t, i) => `${i ? "L" : "M"}${X(t.year).toFixed(1)},${Y(t.v).toFixed(1)}`).join("");
+  const panel = (c) => {
+    const tr = c.trend.map((t) => ({ year: t.year, v: t[by] }));
+    const grid = []; for (let v = step; v <= max; v += step) grid.push(v);
+    return `<div class="trend__panel${c.spokane ? " trend__panel--spokane" : ""}">
+      <p class="trend__name">${esc(peerName(c))} <b>${one1(value(c, last))}</b></p>
+      <svg viewBox="0 0 ${W} ${H}" role="presentation" focusable="false">
+        ${grid.map((v) => `<line x1="${L}" x2="${W - R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" class="trend__grid"/><text x="${L - 4}" y="${(Y(v) + 3.5).toFixed(1)}" class="trend__y">${v}</text>`).join("")}
+        <line x1="${L}" x2="${W - R}" y1="${Y(0)}" y2="${Y(0)}" class="trend__base"/>
+        <text x="${X(first)}" y="${H - 5}" class="trend__x" text-anchor="start">${first}</text>
+        <text x="${X(last)}" y="${H - 5}" class="trend__x" text-anchor="end">${last}</text>
+        ${c.spokane ? "" : `<path d="${path(CHARTS.peertrend.spTrend)}" class="trend__ref"/>`}
+        <path d="${path(tr)}" class="trend__line"><title>${esc(c.name)}: ${tr.map((t) => `${t.year} ${one1(t.v)}`).join(", ")}</title></path>
+      </svg></div>`;
+  };
+  document.getElementById("chart-peertrend").innerHTML = `<figcaption class="chart__title">${esc(title)}</figcaption>
+    <p class="chart__dek">${esc(dek)}</p>
+    <div class="trend" aria-hidden="true">${all.map(panel).join("")}</div>
+    ${srTable(title, ["City", ...years.map(String)], all.map((c) => [peerName(c), ...years.map((y) => one1(value(c, y)))]))}
+    <p class="source">Note: ${esc(CHARTS.peertrend.note)} ${esc(CHARTS.peertrend.source)}</p>`;
+}
+
+function drawPeerMix(sp, span) {
+  const rows = [...PEERS.cities].sort((a, b) => b.window.mix["5+"] - a.window.mix["5+"])
+    .map((c) => ({ name: peerName(c), spokane: c.spokane, units: c.window.units, parts: PEER_MIX.map((m) => c.window.mix[m.key]) }));
+  const p5 = Math.round(100 * sp.window.mix["5+"]);
+  const mid = Math.round(100 * midValue(PEERS.cities.filter((c) => !c.spokane).map((c) => c.window.mix["5+"])));
+  const title = `${p5}% of the homes Spokane permitted were in buildings of five or more, ` +
+    (p5 < mid - 2 ? "a smaller share than in most of its peers" : p5 > mid + 2 ? "a larger share than in most of its peers" : "about the same share as its typical peer");
+  const dek = `Share of homes permitted, by size of building, ${span}`;
+  CHARTS.peermix = { kind: "peermix", slug: "peer-cities-building-size", title, dek, rows,
+    note: `“Houses and townhouses” are one-home buildings, as the Census counts them; townhouses that share walls count here.`,
+    source: peerSource(),
+    csv: { rows, columns: [{ label: "city", value: (r) => r.name.replace(" (for scale)", "") }, { label: "homes_permitted", value: (r) => r.units },
+      ...PEER_MIX.map((m, i) => ({ label: `share_${m.key === "1" ? "1_unit" : m.key === "2-4" ? "2_4_units" : "5_plus_units"}`, value: (r) => r.parts[i] }))] } };
+  document.getElementById("chart-peermix").innerHTML = `<figcaption class="chart__title">${esc(title)}</figcaption>
+    <p class="chart__dek">${esc(dek)}</p>
+    <ul class="legend legend--small">${PEER_MIX.map((m) => `<li><i style="background:${m.css}"></i>${esc(m.label)}</li>`).join("")}</ul>
+    <div class="mix mix--peers" aria-hidden="true">
+      ${rows.map((r) => `<div class="mix__row${r.spokane ? " mix__row--current" : ""}">
+          <span class="mix__year">${esc(r.name)}</span>
+          <span class="mix__bar">${r.parts.map((s, i) => (s ? `<span class="mix__seg" style="flex-grow:${s};background:${PEER_MIX[i].css};color:${PEER_MIX[i].ink}" title="${esc(r.name)}, ${esc(PEER_MIX[i].label.toLowerCase())}: ${Math.round(100 * s)}%">${s >= 0.09 ? `${Math.round(100 * s)}%` : ""}</span>` : "")).join("")}</span>
+        </div>`).join("")}
+    </div>
+    ${srTable(title, ["City", ...PEER_MIX.map((m) => m.label)], rows.map((r) => [r.name, ...r.parts.map((s) => `${Math.round(100 * s)}%`)]))}
+    <p class="source">Note: ${esc(CHARTS.peermix.note)} ${esc(CHARTS.peermix.source)}</p>`;
+}
+
+function drawPeerTable(all, span) {
+  const [y0, y1] = PEERS.window, years = y1 - y0 + 1;
+  document.getElementById("peers-table").innerHTML = `<caption class="visually-hidden">Homes permitted in Spokane and its peers, ${esc(span)}</caption>
+    <thead><tr><th scope="col">City</th><th scope="col">Households</th><th scope="col">Residents</th><th scope="col">Homes a year</th>
+      <th scope="col">Per 1,000 households</th><th scope="col">Per 1,000 residents</th><th scope="col">In 5+ buildings</th></tr></thead>
+    <tbody>${all.map((c) => `<tr${c.spokane ? ' class="is-spokane"' : ""}><th scope="row">${esc(c.name)}, ${esc(c.state)}</th>
+      <td>${fmt(c.households)}</td><td>${fmt(c.population)}</td><td>${fmt(Math.round(c.window.units / years))}</td>
+      <td>${one1(c.window.perHousehold)}</td><td>${one1(c.window.perResident)}</td><td>${Math.round(100 * c.window.mix["5+"])}%</td></tr>`).join("")}</tbody>`;
+  const ck = PEERS.check;
+  const off = ck && ck.years ? ck.years.filter((r) => r.city && Math.abs(r.census / r.city - 1) > 0.1) : [];
+  document.getElementById("peers-caveats").innerHTML =
+    `Households and residents are for ${PEERS.householdsYear || y1}; homes a year and the rates are ${esc(span)} averages. ` +
+    `A permit isn’t a finished home, and these counts don’t subtract homes torn down. ` +
+    `Per household leads because high housing costs keep people from forming households of their own; that same squeeze can flatter a city that builds too little, which is why per resident is a click away. ` +
+    `Household counts come from a yearly survey, so the rates average five years; the survey skipped 2020, which is filled in from the years either side. ` +
+    (ck && ck.gap != null ? `For January through ${MONTH_NAMES[ck.month - 1]} of ${ck.years[0].year}–${String(ck.years[ck.years.length - 1].year).slice(2)}, the Census count for Spokane is within ${Math.max(1, Math.round(Math.abs(100 * ck.gap)))}% of the city’s own monthly reports` +
+      (off.length ? `, though ${off.map((r) => r.year).join(" and ")} ${off.length > 1 ? "run" : "runs"} ${off.every((r) => r.census < r.city) ? "lower" : "differently"}.` : ".") : "");
+}
+
+function peerDotsSvg(spec) {
+  const labelW = 300, valueW = 90, trackW = SVG_W - 2 * PAD - labelW - valueW, rowH = 36;
+  const X = (v) => PAD + labelW + (trackW * v) / spec.max;
+  return frame(spec, (parts, y) => {
+    const avg = `${spec.span} average`, lx = PAD + 20 + textWidth(avg, 17) + 26;
+    parts.push(`<circle cx="${PAD + 6.5}" cy="${y - 5.5}" r="6.5" fill="${INK2}"/>`, t(PAD + 20, y, avg, { size: 17, fill: INK2 }));
+    parts.push(`<line x1="${lx + 3}" x2="${lx + 3}" y1="${y - 14}" y2="${y + 2}" stroke="${INK}" stroke-width="2.5"/>`, t(lx + 14, y, String(spec.y1), { size: 17, fill: INK2 }));
+    y += 36;
+    for (let v = 0; v <= spec.max; v += spec.step) parts.push(t(X(v), y, String(v), { size: 15, fill: MUTED, anchor: "middle" }));
+    y += 12;
+    const top = y;
+    spec.rows.forEach((r, i) => {
+      const cy = y + rowH / 2, col = r.spokane ? CHART : r.outlier ? OTHER : INK2;
+      parts.push(t(PAD, cy + 6, r.name, { size: 18, weight: r.spokane ? 700 : 400, fill: r.outlier ? MUTED : INK }));
+      parts.push(`<line x1="${X(0)}" x2="${X(spec.max)}" y1="${cy}" y2="${cy}" stroke="${RULE}" stroke-width="1"/>`);
+      if (r.latest != null) parts.push(`<line x1="${X(r.latest).toFixed(1)}" x2="${X(r.latest).toFixed(1)}" y1="${cy - 10}" y2="${cy + 10}" stroke="${INK}" stroke-width="2.5"/>`);
+      parts.push(`<circle cx="${X(r.value).toFixed(1)}" cy="${cy}" r="${r.spokane ? 10 : 8}" fill="${col}"/>`);
+      parts.push(t(SVG_W - PAD, cy + 6, one1(r.value), { size: 18, weight: r.spokane ? 700 : 400, anchor: "end" }));
+      y += rowH;
+    });
+    for (let v = spec.step; v <= spec.max; v += spec.step) parts.unshift(`<line x1="${X(v)}" x2="${X(v)}" y1="${top}" y2="${y}" stroke="${RULE}" stroke-width="1" stroke-dasharray="2 4"/>`);
+    return y;
+  });
+}
+
+function peerTrendSvg(spec) {
+  const cols = 3, gap = 36, pw = (SVG_W - 2 * PAD - gap * (cols - 1)) / cols, ph = 170, head = 30;
+  return frame(spec, (parts, y) => {
+    const top = y;
+    spec.cities.forEach((c, i) => {
+      const x0 = PAD + (i % cols) * (pw + gap), y0 = top + Math.floor(i / cols) * (ph + head + 40);
+      const L = 34, B = 24, X = (yr) => x0 + L + ((pw - L) * (yr - spec.first)) / Math.max(1, spec.last - spec.first);
+      const Y = (v) => y0 + head + (ph - B) * (1 - v / spec.max);
+      const line = (tr) => tr.map((p, j) => `${j ? "L" : "M"}${X(p.year).toFixed(1)},${Y(p.v).toFixed(1)}`).join("");
+      const lastV = (c.trend[c.trend.length - 1] || {}).v;
+      parts.push(t(x0, y0 + 18, c.name, { size: 18, weight: c.spokane ? 700 : 600 }));
+      parts.push(t(x0 + pw, y0 + 18, one1(lastV), { size: 18, weight: 700, anchor: "end" }));
+      for (let v = spec.step; v <= spec.max; v += spec.step) {
+        parts.push(`<line x1="${x0 + L}" x2="${x0 + pw}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="${RULE}" stroke-width="1"/>`);
+        parts.push(t(x0 + L - 6, Y(v) + 5, String(v), { size: 13, fill: MUTED, anchor: "end" }));
+      }
+      parts.push(`<line x1="${x0 + L}" x2="${x0 + pw}" y1="${Y(0)}" y2="${Y(0)}" stroke="${INK}" stroke-width="1.5"/>`);
+      parts.push(t(X(spec.first), Y(0) + 19, String(spec.first), { size: 13, fill: MUTED }));
+      parts.push(t(X(spec.last), Y(0) + 19, String(spec.last), { size: 13, fill: MUTED, anchor: "end" }));
+      if (!c.spokane) parts.push(`<path d="${line(spec.spTrend)}" fill="none" stroke="${OTHER}" stroke-width="2"/>`);
+      parts.push(`<path d="${line(c.trend)}" fill="none" stroke="${c.spokane ? CHART : INK2}" stroke-width="3"/>`);
+    });
+    return top + Math.ceil(spec.cities.length / cols) * (ph + head + 40) - 30;
+  });
+}
+
+function peerMixSvg(spec) {
+  const labelW = 300, barW = SVG_W - 2 * PAD - labelW, rowH = 34;
+  return frame(spec, (parts, y) => {
+    y = legendRow(parts, y, PEER_MIX.map((m) => ({ label: m.label, color: m.svg(), square: true }))) + 14;
+    spec.rows.forEach((r) => {
+      parts.push(t(PAD, y + 20, r.name, { size: 18, weight: r.spokane ? 700 : 400 }));
+      let x = PAD + labelW;
+      r.parts.forEach((s, i) => {
+        if (!s) return;
+        const w = barW * s;
+        parts.push(`<rect x="${x.toFixed(1)}" y="${y + 2}" width="${Math.max(1, w - 2).toFixed(1)}" height="26" fill="${PEER_MIX[i].svg()}"/>`);
+        if (s >= 0.09) parts.push(t(x + 8, y + 21, `${Math.round(100 * s)}%`, { size: 15, weight: 700, fill: PEER_MIX[i].inkSvg() }));
+        x += w;
+      });
+      y += rowH + 8;
+    });
+    return y;
+  });
+}
+
+// --------------------------------------------------------------------------
 // CSV download, built in the browser from the same data.
 
 // Houses and ADUs built one at a time (issue 123), from houses.json.
@@ -1894,6 +2162,13 @@ const Card = {
 // Sort and "show all" on the ranked charts. Rows that stay slide to their new
 // places (200 ms, none under reduced motion).
 function setView(ctl, value) {
+  if (ctl === "peer") {   // Per household | Per resident (issue #8)
+    if (!PEER_UNITS[value] || value === PEER_BY) return;
+    PEER_BY = value;
+    drawPeers();
+    document.querySelector(`[data-ctl="peer"][data-value="${value}"]`)?.focus();
+    return;
+  }
   if (ctl === "place") VIEW.place = value;
   else if (ctl === "tract") VIEW.tract = value;
   else if (ctl === "hood") VIEW.hood = value;
@@ -1968,12 +2243,13 @@ async function start() {
     draw();
     historyLine();
     targetSection();
+    peerSection();
     document.getElementById("download").addEventListener("click", downloadCsv);
     document.getElementById("download-homes")?.addEventListener("click", downloadHomesCsv);
     pinChartKey();
     document.documentElement.classList.remove("vt-wait");   // the crossfade can go (theme-boot)
     // Light/dark switch: redraw in the new colors.
-    document.addEventListener("themechange", () => { readColors(); draw(); historyLine(); targetSection(); });
+    document.addEventListener("themechange", () => { readColors(); draw(); historyLine(); targetSection(); peerSection(); });
   } catch (error) {
     document.getElementById("dek").textContent = `Could not load the project data. ${error.message}`;
     console.error(error);
