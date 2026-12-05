@@ -325,6 +325,8 @@ const FLOW_GROUPS = [
   { label: "Built", keys: ["complete"] },
 ];
 const flowStep = (p) => FLOW.find((f) => f.test(p));
+// Stalled while exploring is the exploration gold, fading (issue 194).
+const fadingGold = () => FADING || getComputedStyle(document.documentElement).getPropertyValue("--stalled-explore").trim();
 
 function flowChart() {
   delete CHARTS.flow;
@@ -334,7 +336,8 @@ function flowChart() {
   if (!total) return "";
   const steps = FLOW.map((f) => {
     const list = items.filter((p) => f.test(p));
-    return { ...f, si: STAGES.findIndex((s) => s.name === f.stage), items: list, n: m(list), homes: sumUnits(list), share: m(list) / total };
+    const si = STAGES.findIndex((s) => s.name === f.stage);
+    return { ...f, si, color: f.key === "explore-stalled" ? fadingGold() : (STAGES[si] || {}).color, items: list, n: m(list), homes: sumUnits(list), share: m(list) / total };
   }).filter((f) => f.n > 0 && f.si >= 0);
   let at = 0;
   const groups = FLOW_GROUPS.map((g) => {
@@ -365,11 +368,11 @@ function flowChart() {
       { label: "homes", value: (f) => f.homes }, { label: "projects", value: (f) => f.items.length },
       { label: `share_of_${N}`, value: (f) => f.share.toFixed(4) }] } };
   const segs = steps.map((f, i) =>
-    `<span class="flow__seg" data-row="0" data-s="${f.si}" data-f="${f.key}" data-k="${i}" style="flex-grow:${f.n};background:${STAGES[f.si].color}"></span>`).join("");
+    `<span class="flow__seg" data-row="0" data-s="${f.si}" data-f="${f.key}" data-k="${i}" style="flex-grow:${f.n};background:${f.color}"></span>`).join("");
   const brackets = groups.map((g) =>
     `<div class="flow__group" style="left:${(100 * g.from).toFixed(2)}%;width:${(100 * g.share).toFixed(2)}%"><span class="flow__glabel"><b>${pct(g.share)}%</b>${g.share >= 0.08 ? ` <span>${esc(g.label.toLowerCase())}${g.stalled ? ` · ${fmt(g.stalled)} stalled` : ""}</span>` : ""}</span></div>`).join("");
   const other = (f) => (N === "projects" ? plural(f.homes, "home", "homes") : plural(f.items.length, "project", "projects"));
-  const key = steps.map((f) => `<li data-s="${f.si}"><i style="background:${STAGES[f.si].color}"></i>${esc(f.label)} <b>${fmt(f.n)}</b> <small>${other(f)}</small></li>`).join("");
+  const key = steps.map((f) => `<li data-s="${f.si}"><i style="background:${f.color}"></i>${esc(f.label)} <b>${fmt(f.n)}</b> <small>${other(f)}</small></li>`).join("");
   const short = `“On paper” is under exploration, applied for or approved; stalled is neither; “being built” includes ${done ? plural(done, "finished project", "finished projects") : "finished projects"}.` +
     `${missing ? ` ${plural(missing, "project has", "projects have")} no unit count yet.` : ""} A snapshot, not a forecast of how many proposals get built.`;
   return `<figcaption class="chart__title">${esc(title)}</figcaption>
@@ -406,7 +409,7 @@ function flowSvg(spec) {
       const pts = [[x, y], [x + sw - (last ? 0 : notch), y], [x + sw, y + barH / 2], [x + sw - (last ? 0 : notch), y + barH], [x, y + barH]];
       if (i) pts.push([x + notch, y + barH / 2]);
       if (last) pts.splice(2, 1);
-      parts.push(`<polygon points="${pts.map((p) => p.map((v) => v.toFixed(1)).join(",")).join(" ")}" fill="${STAGES[f.si].color}" stroke="${PAPER}" stroke-width="3" stroke-linejoin="round"/>`);
+      parts.push(`<polygon points="${pts.map((p) => p.map((v) => v.toFixed(1)).join(",")).join(" ")}" fill="${f.key === "explore-stalled" ? FADING : STAGES[f.si].color}" stroke="${PAPER}" stroke-width="3" stroke-linejoin="round"/>`);
       at.push(x + (i ? notch : 0));
       x += sw;
     });
@@ -1084,19 +1087,20 @@ const brandColor = (name) => getComputedStyle(document.documentElement).getPrope
 // Read again when the page switches between light and dark (#97). Downloaded
 // charts are always light, like the share cards: see inLight.
 const COLOR_NAMES = ["ink", "ink-2", "muted", "rule", "other", "paper", "chart", "accent"];
-let INK, INK2, MUTED, RULE, OTHER, PAPER, CHART, ACCENT;
+let INK, INK2, MUTED, RULE, OTHER, PAPER, CHART, ACCENT, FADING;
 function readColors(light = false) {
-  const names = [...COLOR_NAMES, ...STAGES.map((_s, i) => `stage-${i}`)];
+  const names = [...COLOR_NAMES, "stalled-explore", ...STAGES.map((_s, i) => `stage-${i}`)];
   const got = light && window.Theme ? Theme.light(names) : Object.fromEntries(names.map((n) => [n, brandColor(n)]));
   [INK, INK2, MUTED, RULE, OTHER, PAPER, CHART, ACCENT] = COLOR_NAMES.map((n) => got[n]);
+  FADING = got["stalled-explore"];
   STAGES = STAGES.map((s, i) => ({ ...s, color: got[`stage-${i}`] || s.color }));
 }
 readColors();
 function inLight(fn) {
   if (!(window.Theme && Theme.current() === "dark")) return fn();
-  const keep = [INK, INK2, MUTED, RULE, OTHER, PAPER, CHART, ACCENT, STAGES];
+  const keep = [INK, INK2, MUTED, RULE, OTHER, PAPER, CHART, ACCENT, STAGES, FADING];
   readColors(true);
-  try { return fn(); } finally { [INK, INK2, MUTED, RULE, OTHER, PAPER, CHART, ACCENT, STAGES] = keep; }
+  try { return fn(); } finally { [INK, INK2, MUTED, RULE, OTHER, PAPER, CHART, ACCENT, STAGES, FADING] = keep; }
 }
 
 // The Spokane Rising logo, fetched once and drawn into downloaded charts.
@@ -2120,6 +2124,7 @@ const Card = {
     const step = seg.dataset.f ? FLOW.find((f) => f.key === seg.dataset.f) : null;
     const items = row.items.filter((p) => (step ? step.test(p) : p.status === stage.name));
     const stageText = step ? step.label : stageName(stage.name);
+    const dot = step && step.key === "explore-stalled" ? fadingGold() : stage.color;
     const homes = sumUnits(items), unknown = items.filter((p) => !(p.units > 0)).length;
     const share = Math.round((100 * m(items)) / Math.max(1, m(row.items)));
     const big = items.filter((p) => p.units > 0).sort((a, b) => b.units - a.units || a.name.localeCompare(b.name));
@@ -2136,9 +2141,9 @@ const Card = {
     // The flow chart's one bar has no name: the stage is the heading.
     const whole = items.length === row.items.length;
     const head = single && row.items.length === 1 ? "" : whole || !row.label
-      ? `<p class="chartcard__head chartcard__stage"><i style="background:${stage.color}"></i>${esc(row.label || stageText)}</p>`
+      ? `<p class="chartcard__head chartcard__stage"><i style="background:${dot}"></i>${esc(row.label || stageText)}</p>`
       : `<p class="chartcard__head">${esc(row.label)}</p>`;
-    return `${head}${(whole || !row.label) && head ? "" : `<p class="chartcard__stage"><i style="background:${stage.color}"></i>${esc(stageText)}</p>`}
+    return `${head}${(whole || !row.label) && head ? "" : `<p class="chartcard__stage"><i style="background:${dot}"></i>${esc(stageText)}</p>`}
       <p class="chartcard__n">${count}${shareLine}</p>${largest}${more}`;
   },
 

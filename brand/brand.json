@@ -121,6 +121,7 @@
     "line-hpt":    { "value": "#14532d", "use": "Line layer: STA high-performance transit lines (solid open, dashed planned)." },
     "dot-house":   { "value": "#4d5966", "use": "Map layer: new houses built one at a time (faint dots behind the projects, issue 123)." },
     "dot-adu":     { "value": "#0f7891", "use": "Map layer: ADUs added to existing homes (faint dots, issue 123)." },
+    "stalled-explore": { "value": "#d7b787", "use": "Projects stalled while under exploration (issue 194): the exploration gold, fading. Halfway between stage 0 and the paper. Stalled after applying keeps the Stalled gray." },
     "inc-mfte":    { "value": "#1f4f8f", "use": "Incentive tags and Stats bars (issue 139): MFTE, every term. Paper-colored text on it."},
     "inc-p2p":     { "value": "#2f7a45", "use": "Incentive tags and Stats bars: Parking 2 People."},
     "inc-conversion": { "value": "#a0567f", "use": "Incentive tags and Stats bars: Commercial Conversion. The three stay clear of the warm-to-violet stages."}
@@ -190,6 +191,7 @@
       "line-hpt":    { "value": "#8fe0b5", "use": "" },
       "dot-house":   { "value": "#b9c3cd", "use": "" },
       "dot-adu":     { "value": "#6cc9dd", "use": "" },
+      "stalled-explore": { "value": "#8a693c", "use": "" },
       "inc-mfte":    { "value": "#7fa8de", "use": "" },
       "inc-p2p":     { "value": "#86d39c", "use": "" },
       "inc-conversion": { "value": "#e29ac4", "use": "" }

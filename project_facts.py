@@ -132,6 +132,14 @@ def stage_css(status):
     return f"var(--stage-{stage_index(status)})"
 
 
+def project_css(p):
+    """A project's color: stalled while under exploration is the exploration
+    gold, fading (issue 194); otherwise its stage's."""
+    if p.get("status") == "Stalled" and p.get("stalledFrom") == "Pre-Application":
+        return "var(--stalled-explore)"
+    return stage_css(p.get("status"))
+
+
 def stage_inferred(p):
     return p.get("status") == "Under Construction" and "trade permit" in (p.get("stageSource") or "").lower()
 
@@ -291,7 +299,7 @@ def timeline(p):
         mark = ""
         if stage_inferred(p) or not p.get("stageSinceExact"):
             mark = " " + est(EST_TITLE if stage_inferred(p) else "This date comes from permit records, not from a build that saw the change happen.")
-        items.append(f'<li class="is-now" style="--stage:{stage_css(p.get("status"))}">'
+        items.append(f'<li class="is-now" style="--stage:{project_css(p)}">'
                      f'<time datetime="{e(p["statusUpdated"])}">{e(ap_date(p["statusUpdated"]))}</time> '
                      f'<span>{e(STALL_LABEL.get(p.get("stalledFrom"), "Stalled") if p.get("status") == "Stalled" else stage_label(p.get("status")))}{mark} <em>(current stage)</em></span></li>')
     if not items:
@@ -669,7 +677,7 @@ def stage_track(p):
     if stage_inferred(p) or (p.get("statusUpdated") and not p.get("stageSinceExact")):
         mark = " " + est(EST_TITLE if stage_inferred(p) else "This date comes from permit records, not from a build that saw the change happen.")
     since = f" since {e(ap_date(p['statusUpdated']))}" if p.get("statusUpdated") else ""
-    return (f'<div class="track" style="--stage:{stage_css(p.get("status"))}" role="img" aria-label="Stage: {e(stage_label(p.get("status")))}">{spans}</div>'
+    return (f'<div class="track" style="--stage:{project_css(p)}" role="img" aria-label="Stage: {e(stage_label(p.get("status")))}">{spans}</div>'
             f'<p class="track__label"><b>{gloss(GLOSS_STAGE.get(p.get("status")), e(stage_label(p.get("status"))))}</b>{since}{mark}</p>')
 
 

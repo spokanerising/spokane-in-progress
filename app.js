@@ -62,9 +62,15 @@ const SATELLITE_CREDIT =
 const stageOf = (status) => STAGES.find((s) => s.name === status) || STAGES[STAGES.length - 1];
 const colorOf = (status) => stageOf(status).color;
 const stageCss = (status) => stageOf(status).css;
+// Issue 194: a project stalled while under exploration is the exploration
+// gold, fading; stalled after applying keeps the Stalled gray.
+const fading = (p) => p && p.status === "Stalled" && p.stalledFrom === "Pre-Application";
+const projectColor = (p) => (fading(p) ? LAYER_COLOR["stalled-explore"] : colorOf(p.status));
+const projectCss = (p) => (fading(p) ? "var(--stalled-explore)" : stageCss(p.status));
 // A stage's color on the map, by name.
 const stageColorExpr = () =>
-  ["match", ["get", "status"], ...STAGES.flatMap((s) => [s.name, s.color]), STAGES[STAGES.length - 1].color];
+  ["case", ["==", ["get", "stalledFrom"], "Pre-Application"], LAYER_COLOR["stalled-explore"],
+    ["match", ["get", "status"], ...STAGES.flatMap((s) => [s.name, s.color]), STAGES[STAGES.length - 1].color]];
 const indexOf = (status) => STAGES.findIndex((s) => s.name === status);
 
 // Building types, in the order the filter lists them. These names come from
@@ -133,7 +139,7 @@ const ageOptions = (dateOf, buckets) =>
 const FILTERS = {
   stage: {
     param: "stage",
-    options: () => STAGES.map((s) => ({ key: slug(s.name), label: s.name, test: (p) => p.status === s.name })),
+    options: () => STAGES.map((s) => ({ key: slug(s.name), label: stageName(s.name), test: (p) => p.status === s.name })),
   },
   type: {
     param: "type",
@@ -649,7 +655,7 @@ const visible = () => state.projects.filter((p) => matches(p));
 // permit pipeline, and Built (Complete) sits on its own. Stalled projects sit
 // in gray at the end of the group they stalled from.
 const SPINE_GROUPS = [
-  { label: "Under exploration", stages: ["Pre-Application"], stalled: "Pre-Application" },
+  { label: "Under exploration", stages: ["Pre-Application"], stalled: "Pre-Application", stalledCss: "var(--stalled-explore)" },
   { label: "In the pipeline", stages: ["Applied", "Approved", "Under Construction"], stalled: "Applied" },
   { label: "Built", stages: ["Complete"] },
 ];
@@ -684,7 +690,7 @@ function drawSpine() {
     const total = g.stages.reduce((n, name) => n + value(byName[name] || {}), 0) + stalled;
     if (!total) return "";
     const segs = g.stages.map((name) => seg(value(byName[name] || {}), (byName[name] || {}).css, stageName(name).toLowerCase())).join("")
-      + seg(stalled, stalledColor, "stalled");
+      + seg(stalled, g.stalledCss || stalledColor, "stalled");
     return `<div class="spine__grp" style="flex-grow:${total}">
       <span class="spine__lbl">${escapeHtml(g.label)}</span>
       <div class="spine__bar">${segs}</div>
@@ -692,11 +698,11 @@ function drawSpine() {
     </div>`;
   }).join("");
 
-  el.spineKey.innerHTML = counts
-    .map(
-      (s) =>
-        `<li><i style="background:${s.css}"></i>${escapeHtml(stageName(s.name))} <b>${numberWithCommas(value(s))}</b></li>`
-    )
+  // Stalled is two entries, one per color.
+  const keyRows = counts.flatMap((s) => (s.name !== "Stalled" ? [[s.css, stageName(s.name), value(s)]]
+    : [["var(--stalled-explore)", "Stalled, exploring", stalledFrom("Pre-Application")], [s.css, "Stalled, applied", stalledFrom("Applied")]]));
+  el.spineKey.innerHTML = keyRows
+    .map(([css, label, n]) => `<li><i style="background:${css}"></i>${escapeHtml(label)} <b>${numberWithCommas(n)}</b></li>`)
     .join("");
 
   document.querySelectorAll("#measure button").forEach((b) =>
@@ -1368,7 +1374,7 @@ function drawCards(list) {
 
       return `<li>
         <button class="card" data-id="${escapeHtml(p.id)}">
-          <div class="card__stage"><i style="background:${stageCss(p.status)}"></i>${escapeHtml(stageName(p.status))}${stageInferred(p) ? ` ${est()}` : ""}</div>
+          <div class="card__stage"><i style="background:${projectCss(p)}"></i>${escapeHtml(stageName(p.status))}${stageInferred(p) ? ` ${est()}` : ""}</div>
           <h3 class="card__name">${escapeHtml(p.name)}</h3>
           <div class="card__where">${escapeHtml(where(p))}</div>
           ${facts.length || tag ? `<div class="card__facts">${facts.map((f) => `<span>${f}</span>`).join("")}${tag}</div>` : ""}
@@ -1492,8 +1498,9 @@ function toGeoJson(list, faded = []) {
       properties: {
         id: p.id,
         name: p.name,
-        color: colorOf(p.status),
+        color: projectColor(p),
         status: p.status,
+        stalledFrom: p.status === "Stalled" ? p.stalledFrom || "" : "",
         units: p.units > 0 ? p.units : 0,
         faded: i >= list.length,
       },
@@ -1534,7 +1541,7 @@ function tipHtml(p) {
     typeOf(p) !== UNKNOWN_TYPE ? typeOf(p) : "",
   ].filter(Boolean).join(" · ");
   return `<div class="tipcard">
-    <div class="tipcard__stage"><i style="background:${stageCss(p.status)}"></i>${escapeHtml(stageName(p.status))}</div>
+    <div class="tipcard__stage"><i style="background:${projectCss(p)}"></i>${escapeHtml(stageName(p.status))}</div>
     <div class="tipcard__name">${escapeHtml(p.name)}</div>
     ${facts ? `<div class="tipcard__facts">${escapeHtml(facts)}</div>` : ""}
     ${where(p) ? `<div class="tipcard__where">${escapeHtml(where(p))}</div>` : ""}
@@ -1965,7 +1972,7 @@ function select(id, flyTo, fromHistory = false) {
 
   // A stalled project's track shows how far it got, in gray (issue 194).
   const stage = indexOf(project.status === "Stalled" && project.stalledFrom ? project.stalledFrom : project.status);
-  const color = stageCss(project.status);
+  const color = projectCss(project);
 
   el.detailBody.innerHTML = projectPage(project, stage, color);
 
@@ -3128,7 +3135,7 @@ const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyV
 const LAYER_TOKENS = ["layer-seq-1", "layer-seq-2", "layer-seq-3", "layer-seq-4", "layer-seq-5", "layer-loss", "layer-nodata",
   "zone-res", "zone-cc", "zone-com", "zone-dt", "zone-ind", "holc-a", "holc-b", "holc-c", "holc-d",
   "line-historic", "line-mfte", "line-oz", "line-qct", "line-centers", "line-transit",
-  "fire-1", "fire-2", "fire-3", "fire-4", "fire-5", "line-wui", "line-hood", "line-district", "line-hpt", "dot-house", "dot-adu"];
+  "fire-1", "fire-2", "fire-3", "fire-4", "fire-5", "line-wui", "line-hood", "line-district", "line-hpt", "dot-house", "dot-adu", "stalled-explore"];
 const readLayerColors = (light = false) => {
   const css = getComputedStyle(light && window.Theme ? lightProbe() : document.documentElement);
   return Object.fromEntries(LAYER_TOKENS.map((n) => [n, css.getPropertyValue(`--${n}`).trim()]));
