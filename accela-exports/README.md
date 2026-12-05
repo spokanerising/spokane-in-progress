@@ -14,7 +14,9 @@ downloading again.
 
 Worth exporting: Commercial Building New, Commercial Change of Use, Commercial Building Addition,
 Commercial Building Remodel (the site keeps only conversions to homes), Pre-Development Conference,
-SEPA Review, MFTE Incentives, Parking to People, Incentives.
+SEPA Review, MFTE Incentives, Parking to People, Incentives, and Residential Building Permit
+(duplexes, townhouses and small plexes; before mid-2023 the city called it "Residential (New,
+Addition, Alteration or Change of Use)", which the site reads as the same type).
 
 ## What the site does with them
 

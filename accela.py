@@ -48,6 +48,8 @@ PREDEV_MONTHS = cr.PREDEV_MONTHS     # pre-development meetings and SEPA reviews
 COLUMNS = {"record number": "id", "record type": "type", "date": "date", "project title": "title",
            "project name": "title", "description": "description", "address": "address", "status": "status",
            "expiration": "expires", "expiration date": "expires"}
+# Record types the city has renamed: the old name -> today's.
+TYPE_NAMES = {"Residential (New, Addition, Alteration or Change of Use)": "Residential Building Permit"}
 BUILDING_TYPES = {"Commercial Building New", "Commercial Change of Use", "Commercial Building Addition",
                   "Residential Building Permit"}
 INCENTIVE_TYPES = {"MFTE Incentives", "Parking to People", "Incentives"}
@@ -93,6 +95,7 @@ def read_file(path):
             if not rec.get("id"):
                 continue
             rec["id"] = rec["id"].upper()
+            rec["type"] = TYPE_NAMES.get(rec.get("type", ""), rec.get("type", ""))
             rec["date"] = iso(rec.get("date"))
             rec["address"] = ADDRESS_TAIL.sub("", rec.get("address") or "").strip()
             out.append(rec)
