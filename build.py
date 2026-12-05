@@ -52,6 +52,8 @@ import houses
 import incentives
 import sepa
 import accela
+import trust
+import anchors
 
 # Hand-curated projects, one JSON file each (formerly rows of the Google Sheet).
 PROJECTS_DIR = os.path.join("data", "projects")
@@ -866,10 +868,13 @@ def city_projects(records, by_parcel, weekly, claimed_ids, claimed_parcels,
         row = monthly_match(own, monthly) if monthly else None
         if row and monthly_used is not None:
             monthly_used.add(row["key"])
-        if units is None and row:
-            if row:
-                units = int(row["units"])
-                unit_sources = [f"city monthly permit report (as of {row['as_of']})"]
+        # The trust ladder (trust.py, issue 186): the monthly report's number
+        # replaces the permits' own only when its table sits higher.
+        units_rank = cr.units_rank(own, unit_sources) if units is not None else -1
+        if row and (units is None or trust.monthly_rank(row) > units_rank):
+            units = int(row["units"])
+            unit_sources = [f"city monthly permit report (as of {row['as_of']})"]
+            units_rank = trust.monthly_rank(row)
         buildings = [r for r in own if r["kind"] == "building"]
         if units is not None and units < 2:
             continue
@@ -1062,6 +1067,9 @@ def city_projects(records, by_parcel, weekly, claimed_ids, claimed_parcels,
             "autoAdded": True,
             "fields": fields,
         })
+        trust.seed(projects[-1], "units", units_rank, row["as_of"] if row and unit_sources and "monthly" in unit_sources[0] else "")
+        trust.seed(projects[-1], "stories", cr.units_rank(own, ["permit description"]))
+        trust.seed(projects[-1], "estCost", trust.BUILDING)
     return projects, warnings, changed
 
 
@@ -1183,6 +1191,7 @@ def monthly_only_projects(monthly, used, records, projects, history, geocache=No
             "drbFile": "", "imageUrl": "", "imageCredit": "", "docUrl": "", "docLabel": "",
             "sourceUrls": [], "autoAdded": True, "fields": fields,
         })
+        trust.seed(out[-1], "units", trust.monthly_rank(row), row["as_of"])
         taken.add(akey)
     return out, warnings, changed
 
@@ -1577,6 +1586,7 @@ def main():
                     f"{label}: estimated cost set to ${cost:,} from the city's permit reports.{partial}"
                 )
 
+        row_m = None
         if units is None and own:
             row_m = monthly_match(own, monthly)
             if row_m:
@@ -1634,6 +1644,14 @@ def main():
                 "fields": fields,
             }
         )
+        # The trust ladder (trust.py, issue 186): a project file's own numbers
+        # stay on top until phase 3 moves the files onto city records.
+        p = projects[-1]
+        file_rank = {"sheet": trust.FILE, "city permit report": trust.BUILDING}
+        trust.seed(p, "units", file_rank.get(units_source) or (trust.monthly_rank(row_m) if row_m else trust.FILE))
+        for key in ("stories", "sqft", "parking"):
+            trust.seed(p, key, trust.FILE)
+        trust.seed(p, "estCost", trust.FILE if to_int(row.get("est_cost")) is not None else trust.BUILDING)
 
     if cache_dirty:
         save_geocache(geocache)
@@ -1719,15 +1737,35 @@ def main():
             print(f"Published {len(funded)} project(s) known only from MFTE contracts or housing awards.")
     except Exception as error:
         warnings.append(f"MFTE contracts and awards: skipped today ({type(error).__name__}: {error}).")
-    # Blank homes and descriptions from Accela exports (accela.py, issue 158).
+    # Anchors (anchors.py, issue 186): permit numbers in data/anchors.json
+    # that must be a project, even when the city's permit map doesn't return
+    # them. Each joins a project that's already there (same parcel, address,
+    # or within 60 m) or becomes its own; unclear ones go to /admin/.
+    try:
+        def place_anchor(address):
+            try:
+                return cr.geocode(address) or incentives.county_address(address)
+            except Exception:
+                return None
+        anchored, anchor_warnings = anchors.apply(projects, anchors.load(), records, exports, monthly,
+                                                  place_anchor, lookup_parcel, since_for, history)
+        warnings.extend(anchor_warnings)
+        projects.extend(anchored)
+        if anchored:
+            print(f"Published {len(anchored)} anchored project(s) (data/anchors.json).")
+    except Exception as error:
+        warnings.append(f"Anchors: skipped today ({type(error).__name__}: {error}).")
+    # Homes (by the trust ladder) and blank descriptions from Accela exports
+    # (accela.py, issue 158).
     try:
         n = accela.fill(projects, exports)
         if n:
             print(f"Filled {n} blank field(s) from Accela exports.")
     except Exception as error:
         warnings.append(f"Accela exports: filling blanks skipped today ({type(error).__name__}: {error}).")
-    # Uploaded SEPA checklists (sepa.py, issue 156): blank homes, stories,
-    # floor area and parking from checklists read by `python3 sepa.py`.
+    # Uploaded SEPA checklists (sepa.py, issue 156): homes, stories, floor
+    # area and parking from checklists read by `python3 sepa.py`, by the
+    # trust ladder (trust.py, issue 186).
     # Before your edits, so an edit always wins.
     sepa_extracts = sepa.load_extracts()
     try:
@@ -1751,6 +1789,7 @@ def main():
     except (OSError, ValueError):
         units_history = {}
     edits.record_units(projects, units_history, date.today().isoformat())
+    trust.strip(projects)
     projects, edit_warnings = edits.apply(projects, normalise_stage, stage_rank,
                                           hidden_out=hidden, history_out=edit_history, skipped_out=skipped,
                                           units_history=units_history, updates_out=unit_updates)

@@ -37,6 +37,7 @@ import urllib.parse
 import urllib.request
 
 import net
+import trust
 from datetime import date, datetime, timedelta, timezone
 
 SERVICE = "https://services.spokanegis.org/arcgis/rest/services/BDS/Accela_WM_Dynamic/MapServer/{layer}/query"
@@ -407,15 +408,10 @@ def enrich(projects, sites, records):
             at = next((i for i, f in enumerate(fields) if f.get("label") in ("Permit application", "Source")),
                       len(fields))
             fields.insert(at, {"label": "Plat", "value": plat_line(site), "kind": "text"})
-        if p.get("units") is None and qualifies(site) and site["units"] >= 2:
-            p["units"] = site["units"]
-            p["unitsSource"] = "city plat map (homes on the plat)"
-            for f in fields:
-                if f.get("label") == "Housing units":
-                    break
-            else:
-                at = next((i + 1 for i, f in enumerate(fields) if f.get("label") == "Stage"), 0)
-                fields.insert(at, {"label": "Housing units", "value": f"{site['units']:,}", "kind": "text"})
+        # The trust ladder (trust.py, issue 186): a plat's homes replace a
+        # pre-development count, never a building permit's.
+        if qualifies(site) and site["units"] >= 2 and trust.put(
+                p, "units", site["units"], "city plat map (homes on the plat)", trust.PLAT):
             if not p.get("autoAdded"):
                 warnings.append(f"{p.get('name')}: housing units set to {site['units']:,} from the city's "
                                 f"plat map ({site['name']}).")
@@ -552,6 +548,7 @@ def only_projects(sites, used, projects, since_for, history, today=None, get=_ge
                 {"label": "Source", "value": "City of Spokane plat map", "kind": "text"},
             ],
         })
+        trust.seed(out[-1], "units", trust.PLAT)
     if dirty:
         save_cache(cache, cache_path)
     return out, warnings

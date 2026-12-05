@@ -18,9 +18,11 @@ Two parts:
    a project was picked). `python3 sepa.py` reads each new one, from its text,
    its form fields (a fillable checklist keeps its answers there) or, for a
    scan, by OCR (tesseract), and saves what it found to
-   data/sepa-checklists.json. The build (fill()) then fills a matched
-   project's blank homes, stories, floor area and parking, and lists numbers
-   that disagree with the map for /admin/ to decide. It never overwrites.
+   data/sepa-checklists.json. The build (fill()) then sets a matched
+   project's homes, stories, floor area and parking by the trust ladder
+   (trust.py, issue 186: over a pre-development number, never over a
+   building permit's or your edit), and lists numbers that disagree with the
+   map for /admin/ to decide.
 
     python3 sepa.py          read new checklists in sepa-checklists/
 
@@ -40,6 +42,8 @@ import tempfile
 import urllib.request
 from datetime import date
 from html.parser import HTMLParser
+
+import trust
 
 INDEX_URL = "https://my.spokanecity.org/business/commercial/sepa/"
 INDEX_CACHE = os.path.join("data", "sepa-index.json")
@@ -385,7 +389,7 @@ def read_all(inbox=INBOX, out=EXTRACTS, reader=read_checklist):
 
 
 # ---------------------------------------------------------------------------
-# 3. In the build: fill blanks, list disagreements.
+# 3. In the build: the trust ladder, then list disagreements.
 # ---------------------------------------------------------------------------
 
 # key in the extract -> (project key, field label, field text)
@@ -395,7 +399,6 @@ FIELDS = [
     ("sqft", "sqft", "Floor area", lambda v: f"{v:,} sq ft"),
     ("parking", "parking", "Parking stalls", lambda v: f"{v:,}"),
 ]
-FIELD_ORDER = ["Stage", "Building type", "Housing units", "Stories", "Floor area", "Parking stalls"]
 
 
 def load_extracts(path=EXTRACTS):
@@ -434,21 +437,8 @@ def value_of(p, label):
     return int(digits) if digits else None
 
 
-def _set_field(p, label, text):
-    fields = p.setdefault("fields", [])
-    for f in fields:
-        if f.get("label") == label:
-            f.update(value=text, source=SOURCE)
-            return
-    rank = FIELD_ORDER.index(label)
-    at = next((i for i, f in enumerate(fields)
-               if f.get("label") in FIELD_ORDER and FIELD_ORDER.index(f["label"]) > rank)
-              or f.get("label") not in FIELD_ORDER, len(fields))
-    fields.insert(at, {"label": label, "value": text, "kind": "text", "source": SOURCE})
-
-
 def fill(projects, extracts):
-    """Blank fields only. Returns (filled count, warnings)."""
+    """Numbers by the trust ladder. Returns (filled count, warnings)."""
     filled, notes = 0, []
     for name, item in sorted(extracts.items()):
         if item.get("error"):
@@ -458,19 +448,14 @@ def fill(projects, extracts):
         if not p:
             continue
         p.setdefault("sepaFiles", []).append(name)
-        for key, pkey, label, fmt in FIELDS:
+        for key, pkey, *_ in FIELDS:
             v = item.get(key)
             if not v or (key == "units" and v < 2):
                 continue
-            current = p.get("units") if key == "units" else value_of(p, label)
-            if current is not None:
-                continue
-            if key == "units":
-                p["units"], p["unitsSource"] = v, SOURCE
-            elif key == "stories":
-                p["stories"] = v
-            _set_field(p, label, fmt(v))
-            filled += 1
+            # The trust ladder (trust.py, issue 186): a checklist replaces a
+            # pre-development number, never a building permit's or a file's.
+            if trust.put(p, pkey, v, SOURCE, trust.SEPA, note=True):
+                filled += 1
     return filled, notes
 
 

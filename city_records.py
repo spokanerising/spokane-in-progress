@@ -153,7 +153,8 @@ PLEX_SIZES = tuple((w + sep + "plex", n) for w, n in
 PLEX = r"(?:\d{1,2}[- ]?plex|" + "|".join(re.escape(w) for w, _ in PLEX_SIZES) + r")(?:es)?"
 # "six-unit apartment", "6 unit", "24-units", "twelve dwelling units"
 UNIT_COUNT = re.compile(r"\b(?P<count>\d{1,4}|" + "|".join(w for w in NUMBER_WORDS if " " not in w)
-                        + r")[- ](?:new[- ])?(?:dwelling[- ]|residential[- ]|apartment[- ]|housing[- ])?units?\b", re.I)
+                        + r")(?:\s*\(\d{1,4}\))?,?[- ](?:new[- ]|[a-z]+-stor(?:y|ies)[- ]|(?:dwelling|residential|apartment"
+                        r"|housing|townhome|townhouse|multi-?family|condo(?:minium)?)[- ])*units?\b", re.I)
 # "building with six apartments", "8 apartments", "four townhomes", "3 dwellings"
 HOME_COUNT = re.compile(r"\b(?P<count>\d{1,3}|" + "|".join(w for w in NUMBER_WORDS if " " not in w)
                         + r")\s+(?:new\s+|attached\s+)*(?:apartments|apartment homes|dwellings|townhomes|townhouses"
@@ -662,6 +663,22 @@ def assess(group_records_, siblings, weekly):
         if row and str(row.get("valuation", "")).isdigit():
             cost += int(row["valuation"])
     return stage, units or None, sorted(unit_sources), cost or None, evidence
+
+
+def units_rank(group_records_, unit_sources):
+    """Where assess()'s homes number sits on the trust ladder (trust.py,
+    issue 186): an electrician's description is fallback only, a pre-dev's is
+    rank 1, building permits are rank 5 once every live one is issued or
+    approved, else rank 4 (in plan review)."""
+    if not unit_sources:
+        return -1
+    if all("electrical" in s for s in unit_sources):
+        return 0
+    buildings = [r for r in group_records_ if r["kind"] == "building" and r["housing"] and not is_proxy(r)
+                 and stage_of(r["status"]) is not None]
+    if not buildings:
+        return 1
+    return 5 if all(stage_of(r["status"]) in ("Approved", "Complete") for r in buildings) else 4
 
 
 def permit_list(records):
