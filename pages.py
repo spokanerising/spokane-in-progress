@@ -691,11 +691,16 @@ def area_page(ctx, *, kind, key, name, items, bucket, path, map_href, kicker, cr
     data = {"kind": "area", "dots": dots, **({"outline": round_geom(outline)} if outline else {})}
     title = {"n": f"{name} housing projects", "d": f"City Council District {key} housing projects",
              "by": f"{name} projects in Spokane"}[kind]
+    try:
+        import cards
+        card = area_card(ctx, path.strip("/"), cards.area_spec(kicker, name, items, homes, by_stage, outline))
+    except Exception:
+        card = None
     desc = area_description(name, items, bucket)
     if kind == "by":
         desc = desc.replace(f" in {name}", f" by {name}", 1)
     return page(origin=ctx["origin"], path=path, title=title, og_title=f"{name}: housing projects",
-                description=desc, heading=name, kicker=kicker, main=main, aside=aside, crumbs=crumbs, data=data)
+                description=desc, heading=name, kicker=kicker, main=main, aside=aside, crumbs=crumbs, data=data, card=card)
 
 
 def side_list(title, rows, more=None):
@@ -753,6 +758,20 @@ def project_card(p, root):
         return None
     return {"path": f"/p/{p['id']}/{cards.card_name(p)}", "width": 1200, "height": 630,
             "alt": cards.card_alt(p), "type": "image/jpeg"}
+
+
+def area_card(ctx, folder, spec):
+    """Records what an area page's card draws (for cards.py) and returns the
+    card once it's drawn."""
+    try:
+        import cards
+    except Exception:
+        return None
+    ctx.setdefault("area_cards", {})[folder] = spec
+    name = cards.area_card_name(spec)
+    if not os.path.exists(os.path.join(ctx["root"], folder, name)):
+        return None
+    return {"path": f"/{folder}/{name}", "width": 1200, "height": 630, "alt": cards.area_card_alt(spec), "type": "image/jpeg"}
 
 
 def write_if_changed(path, text):
@@ -934,6 +953,15 @@ def write_all(projects, root=".", origin=ORIGIN, totals=None, street_key=None, t
 
     written += put(os.path.join(root, "projects", "index.html"),
                      index_page(ctx, ok, hoods, districts, people, totals))
+
+    # What each area card and the Stats card draw, for cards.py (issue #89).
+    try:
+        import cards
+        ctx.setdefault("area_cards", {})[cards.STATS_DIR] = cards.stats_spec(projects, totals)
+        write_if_changed(os.path.join(root, cards.AREA_CARDS),
+                         json.dumps(ctx["area_cards"], sort_keys=True, separators=(",", ":")) + "\n")
+    except Exception as err:
+        warnings.append(f"Area cards not listed: {err}")
 
     # A project page whose id is gone, but whose permit is now part of another
     # project (an older permit joined it, or a hand-curated file took it over):

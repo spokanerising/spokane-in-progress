@@ -23,6 +23,8 @@ The blocks:
                            in the chart spots the charts later fill
   glossary-jumps,          every Glossary term and definition
   glossary-list
+  stats-card               Stats' share tags, pointing at its own card
+                           (cards.py) once drawn, else the site card
   ld-dataset, ld-glossary  JSON-LD: the data as a schema.org Dataset (home
                            page and Stats; Google Dataset Search reads it)
                            and the Glossary as a DefinedTermSet
@@ -159,7 +161,29 @@ def glossary_blocks(gloss):
             "ld-glossary": ld(terms)}
 
 
-def blocks(data, gloss):
+SITE_CARD = {"path": "/og-card.png", "type": "image/png",
+             "alt": "Spokane in Progress: a map of Spokane with every tracked housing project as a dot, colored by stage."}
+
+
+def stats_card(projects, totals, root):
+    """Stats' share tags: its own card once cards.py has drawn today's."""
+    card = SITE_CARD
+    try:
+        import cards
+        spec = cards.stats_spec(projects, totals)
+        name = cards.stats_card_name(spec)
+        if os.path.exists(os.path.join(root, cards.STATS_DIR, name)):
+            card = {"path": f"/{cards.STATS_DIR}/{name}", "type": "image/jpeg", "alt": cards.area_card_alt(spec)}
+    except Exception:
+        pass
+    url = ORIGIN + card["path"]
+    return (f'<meta property="og:image" content="{e(url)}">\n<meta property="og:image:type" content="{card["type"]}">\n'
+            '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+            f'<meta property="og:image:alt" content="{e(card["alt"])}">\n<meta name="twitter:card" content="summary_large_image">\n'
+            f'<meta name="twitter:image" content="{e(url)}">')
+
+
+def blocks(data, gloss, root="."):
     projects = data.get("projects") or []
     built = data.get("builtAt") or ""
     totals = data.get("totals") or {}
@@ -228,6 +252,7 @@ def blocks(data, gloss):
         + ([("## City Council districts",)] + sorted(district_rows) if district_rows else []),
         "Homes include houses and ADUs built one at a time. A project counts where its map point falls."))
 
+    out["stats-card"] = stats_card(projects, totals, root)
     out["ld-dataset"] = ld(dataset(projects, built))
     out.update(glossary_blocks(gloss))
     return out
@@ -245,8 +270,11 @@ def write(root=".", data=None, today=None):
     Returns True if the blocks changed."""
     if data is None:
         data = json.load(open(os.path.join(root, "projects.json"), encoding="utf-8"))
-    gloss = json.load(open(os.path.join(root, "glossary.json"), encoding="utf-8"))
-    new = blocks(data, gloss)
+    try:
+        gloss = json.load(open(os.path.join(root, "glossary.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        gloss = {"groups": []}
+    new = blocks(data, gloss, root)
     path = os.path.join(root, OUT)
     try:
         old = json.load(open(path, encoding="utf-8")).get("blocks") or {}

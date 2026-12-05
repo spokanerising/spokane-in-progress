@@ -71,7 +71,7 @@ check(wf.index("bash tools/save_refresh.sh") < wf.index("indexnow.py"), "ping co
 check("continue-on-error: true" in step[:400] and "indexnow.py HEAD~1 HEAD" in step, "ping can't fail the refresh")
 save = open(os.path.join(REPO, "tools/save_refresh.sh"), encoding="utf-8").read()
 outputs = save[save.index("OUTPUTS=("):].split(")", 1)[0].split()
-for f in ["projects.csv", "projects", "_redirects", "p", "n", "d", "by", "sitemap.xml"]:
+for f in ["projects.csv", "projects", "cards", "_redirects", "p", "n", "d", "by", "sitemap.xml"]:
     check(f in outputs, f"the refresh saves {f}")
 
 print(f"{ok} checks passed")
