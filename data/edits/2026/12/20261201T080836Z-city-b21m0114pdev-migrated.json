@@ -1,0 +1,16 @@
+{
+  "project": "city-b21m0114pdev",
+  "permits": [
+    "B21M0114PDEV"
+  ],
+  "at": "2026-12-01T08:08:36Z",
+  "by": "migrated from data/projects/hand-hifumi-en-housing.json (issue 186)",
+  "set": {
+    "address": "926 E 8th Ave",
+    "status": "Pre-Application",
+    "estCost": 13350000
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

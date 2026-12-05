@@ -1,0 +1,23 @@
+{
+  "project": "city-b25m0014pdev",
+  "permits": [
+    "B2609572BLDC",
+    "B2609573BLDC",
+    "B2609576BLDC"
+  ],
+  "at": "2026-11-27T00:00:00Z",
+  "by": "migrated from data/projects/B2609572BLDC.json, data/projects/B2609573BLDC.json, data/projects/B2609576BLDC.json (issue 186)",
+  "set": {
+    "name": "Cora Townhomes",
+    "description": "One fourplex of a set of three fourplexes on adjacent lots.",
+    "projectType": "Middle housing",
+    "developer": "Legacy Properties Spokane, LLC",
+    "architect": "Russell Page Architects",
+    "status": "Applied",
+    "units": 12,
+    "estCost": 1050000
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

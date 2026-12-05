@@ -1,0 +1,16 @@
+{
+  "project": "city-b2510088bldc",
+  "permits": [
+    "B2510088BLDC"
+  ],
+  "at": "2026-12-01T08:11:51Z",
+  "by": "migrated from data/projects/hand-the-james-apartments-cou-addition.json (issue 186)",
+  "set": {
+    "name": "The James Apartments COU/Addition",
+    "address": "1503 S RUSTLE ST",
+    "status": "Applied"
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

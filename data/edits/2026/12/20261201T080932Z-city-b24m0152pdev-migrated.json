@@ -1,0 +1,18 @@
+{
+  "project": "city-b24m0152pdev",
+  "permits": [
+    "B24M0152PDEV"
+  ],
+  "at": "2026-12-01T08:09:32Z",
+  "by": "migrated from data/projects/hand-casa-mia.json (issue 186)",
+  "set": {
+    "status": "Pre-Application",
+    "addPermits": [
+      "B24M0152PDEV"
+    ],
+    "units": 12
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

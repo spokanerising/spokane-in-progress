@@ -1,0 +1,47 @@
+{
+  "project": "city-b2406223bldc",
+  "permits": [
+    "B2406223BLDC",
+    "B2406224BLDC",
+    "B2406226BLDC",
+    "B2406227BLDC",
+    "B2406228BLDC",
+    "B2406229BLDC",
+    "B2406230BLDC",
+    "B2406231BLDC",
+    "B2406232BLDC",
+    "B2406233BLDC",
+    "B2406234BLDC",
+    "B2406237BLDC",
+    "B2406238BLDC"
+  ],
+  "at": "2026-12-05T08:47:41Z",
+  "by": "migrated from data/projects/hand-lyons-multi-family.json (issue 186)",
+  "set": {
+    "name": "Lyons Multi-Family",
+    "address": "1911 E Lyons Ave",
+    "description": "New 3 story 6-plex residential building & site work for all 13 buildings. Owner/Builder - Can't sell within 1 year of CO.",
+    "stories": 3,
+    "status": "Applied",
+    "lat": 47.718736,
+    "lng": -117.381824,
+    "addPermits": [
+      "B2406224BLDC",
+      "B2406226BLDC",
+      "B2406227BLDC",
+      "B2406228BLDC",
+      "B2406229BLDC",
+      "B2406230BLDC",
+      "B2406231BLDC",
+      "B2406232BLDC",
+      "B2406233BLDC",
+      "B2406234BLDC",
+      "B2406237BLDC",
+      "B2406238BLDC"
+    ],
+    "units": 78
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

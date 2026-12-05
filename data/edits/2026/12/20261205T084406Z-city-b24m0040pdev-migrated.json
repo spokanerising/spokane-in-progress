@@ -1,0 +1,20 @@
+{
+  "project": "city-b24m0040pdev",
+  "permits": [
+    "B23M0068PDEV"
+  ],
+  "at": "2026-12-05T08:44:06Z",
+  "by": "migrated from data/projects/hand-palouse-landing-8-fourplexes.json (issue 186)",
+  "set": {
+    "name": "Palouse Landing (8 Fourplexes)",
+    "address": "3227 E 53rd AVE",
+    "description": "PALOUSE LANDING ON 53RD Short Plat existing parcels into 8 BOCA 4plex lots and one remainder lot.  Phase 2 of project would be a plat to create additional townhome units.",
+    "status": "Pre-Application",
+    "lat": 47.605866,
+    "lng": -117.363023,
+    "units": 32
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

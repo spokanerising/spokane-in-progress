@@ -1,0 +1,25 @@
+{
+  "project": "city-b26m0075pdev",
+  "permits": [
+    "B26M0075PDEV"
+  ],
+  "at": "2026-11-27T00:00:00Z",
+  "by": "migrated from data/projects/B26M0075PDEV.json (issue 186)",
+  "set": {
+    "name": "College Avenue Townhomes",
+    "address": "1823 W College Ave",
+    "description": "Four townhouses on one lot, with a separate four-car garage.",
+    "projectType": "Middle housing",
+    "developer": "McQixy Investments LLC",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00075&agencyCode=SPOKANE&IsToShowInspection=",
+    "stories": 3,
+    "sqft": 3200,
+    "parking": 4,
+    "status": "Pre-Application",
+    "units": 4,
+    "estCost": 1500000
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

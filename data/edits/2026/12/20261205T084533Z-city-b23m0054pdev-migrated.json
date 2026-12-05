@@ -1,0 +1,19 @@
+{
+  "project": "city-b23m0054pdev",
+  "permits": [
+    "B23M0054PDEV"
+  ],
+  "at": "2026-12-05T08:45:33Z",
+  "by": "migrated from data/projects/hand-sanson-6-plexes-2.json (issue 186)",
+  "set": {
+    "name": "Sanson 6-plexes (2)",
+    "address": "3014 E Sanson Ave",
+    "description": "3014 E. SANSON 6-PLEX Demolish existing structure and build two 6 plexes on the lot.",
+    "status": "Pre-Application",
+    "lat": 47.706748,
+    "lng": -117.365649
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

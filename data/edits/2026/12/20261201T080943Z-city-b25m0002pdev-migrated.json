@@ -1,0 +1,18 @@
+{
+  "project": "city-b25m0002pdev",
+  "permits": [
+    "B25M0002PDEV"
+  ],
+  "at": "2026-12-01T08:09:43Z",
+  "by": "migrated from data/projects/hand-chestnut-st-apartments.json (issue 186)",
+  "set": {
+    "status": "Pre-Application",
+    "addPermits": [
+      "B25M0002PDEV"
+    ],
+    "units": 9
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

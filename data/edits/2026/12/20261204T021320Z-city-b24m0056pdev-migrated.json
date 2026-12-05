@@ -1,0 +1,20 @@
+{
+  "project": "city-b24m0056pdev",
+  "permits": [
+    "B24M0056PDEV"
+  ],
+  "at": "2026-12-04T02:13:20Z",
+  "by": "migrated from data/projects/hand-misty-townhomes.json (issue 186)",
+  "set": {
+    "name": "Misty Townhomes",
+    "address": "1507 E Cataldo Ave",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00056&agencyCode=SPOKANE&IsToShowInspection=",
+    "status": "Pre-Application",
+    "lat": 47.666711,
+    "lng": -117.388248,
+    "units": 16
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

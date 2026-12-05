@@ -1,0 +1,29 @@
+{
+  "project": "city-b2618265bldc",
+  "permits": [
+    "B2618265BLDC",
+    "B2618268BLDC",
+    "B2618269BLDC",
+    "B2618272BLDC"
+  ],
+  "at": "2026-12-05T08:47:03Z",
+  "by": "migrated from data/projects/hand-garnet-4-plex.json (issue 186)",
+  "set": {
+    "name": "Garnet 4-Plex",
+    "address": "3684 E Garnet Ave",
+    "description": "New 2 story 4-plex. Owner/Builder.",
+    "stories": 2,
+    "status": "Applied",
+    "lat": 47.689618,
+    "lng": -117.35629,
+    "addPermits": [
+      "B2618268BLDC",
+      "B2618269BLDC",
+      "B2618272BLDC"
+    ],
+    "units": 16
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

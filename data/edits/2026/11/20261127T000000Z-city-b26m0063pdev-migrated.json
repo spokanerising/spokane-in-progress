@@ -1,0 +1,21 @@
+{
+  "project": "city-b26m0063pdev",
+  "permits": [
+    "B26M0063PDEV"
+  ],
+  "at": "2026-11-27T00:00:00Z",
+  "by": "migrated from data/projects/B26M0063PDEV.json (issue 186)",
+  "set": {
+    "address": "1229 W Broadway Ave",
+    "description": "Two eightplexes, to be constructed one at a time.",
+    "projectType": "Housing",
+    "developer": "McQixy Investments LLC",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00063&agencyCode=SPOKANE&IsToShowInspection=",
+    "status": "Pre-Application",
+    "units": 16,
+    "estCost": 1300000
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

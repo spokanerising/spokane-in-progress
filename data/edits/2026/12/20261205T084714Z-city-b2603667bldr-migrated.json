@@ -1,0 +1,29 @@
+{
+  "project": "city-b2603667bldr",
+  "permits": [
+    "B2603667BLDR",
+    "B2603668BLDR",
+    "B2603669BLDR",
+    "B2603670BLDR"
+  ],
+  "at": "2026-12-05T08:47:14Z",
+  "by": "migrated from data/projects/hand-636-642-s-pittsburg-st.json (issue 186)",
+  "set": {
+    "name": "636–642 S Pittsburg St",
+    "address": "636 S Pittsburg St",
+    "description": "New Residential Attached Townhome- 3 Bedrooms with Covered Deck and Air Conditioning Plan Review Captured under PROJ-26-0010",
+    "projectType": "Townhomes",
+    "status": "Approved",
+    "lat": 47.648416,
+    "lng": -117.384621,
+    "addPermits": [
+      "B2603668BLDR",
+      "B2603669BLDR",
+      "B2603670BLDR"
+    ],
+    "units": 4
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

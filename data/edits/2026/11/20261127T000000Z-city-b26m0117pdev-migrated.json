@@ -1,0 +1,18 @@
+{
+  "project": "city-b26m0117pdev",
+  "permits": [
+    "B26M0117PDEV"
+  ],
+  "at": "2026-11-27T00:00:00Z",
+  "by": "migrated from data/projects/B26M0117PDEV.json (issue 186)",
+  "set": {
+    "address": "5338 W Rifle Club Ct",
+    "description": "Rebuilding a sixplex lost in the recent fires.",
+    "projectType": "Middle housing",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00117&agencyCode=SPOKANE&IsToShowInspection=",
+    "status": "Pre-Application"
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

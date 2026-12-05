@@ -1,0 +1,20 @@
+{
+  "project": "city-b24m0128pdev",
+  "permits": [
+    "B24M0128PDEV"
+  ],
+  "at": "2026-12-03T07:04:11Z",
+  "by": "migrated from data/projects/hand-25th-avenue-apartments.json (issue 186)",
+  "set": {
+    "name": "25th Avenue Apartments",
+    "address": "1749 W 25th Ave",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00128&agencyCode=SPOKANE&IsToShowInspection=",
+    "status": "Pre-Application",
+    "lat": 47.631765,
+    "lng": -117.439468,
+    "units": 8
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

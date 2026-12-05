@@ -1,0 +1,18 @@
+{
+  "project": "city-b26m0123pdev",
+  "permits": [
+    "B26M0123PDEV"
+  ],
+  "at": "2026-11-27T00:00:00Z",
+  "by": "migrated from data/projects/B26M0123PDEV.json (issue 186)",
+  "set": {
+    "name": "Beacon Hill 55+ Mixed Use Site",
+    "description": "Proposed 55+ mixed-use project of 12 buildings: commercial retail, townhomes, stacked flats, single-family homes and multifamily apartments.",
+    "projectType": "Housing",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00123&agencyCode=SPOKANE&IsToShowInspection=",
+    "status": "Pre-Application"
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

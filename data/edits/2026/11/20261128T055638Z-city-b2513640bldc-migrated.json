@@ -1,0 +1,21 @@
+{
+  "project": "city-b2513640bldc",
+  "permits": [
+    "B2513640BLDC",
+    "B2513641BLDC"
+  ],
+  "at": "2026-11-28T05:56:38Z",
+  "by": "migrated from data/projects/hand-st-agnes-family-haven.json (issue 186)",
+  "set": {
+    "address": "701 S Government",
+    "projectType": "Apartments",
+    "developer": "Catholic Charities of Eastern Washington",
+    "architect": "Architecture All Forms",
+    "stories": 3,
+    "status": "Approved",
+    "estCost": 23000000
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

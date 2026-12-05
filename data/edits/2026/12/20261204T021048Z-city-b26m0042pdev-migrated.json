@@ -1,0 +1,19 @@
+{
+  "project": "city-b26m0042pdev",
+  "permits": [
+    "B26M0042PDEV"
+  ],
+  "at": "2026-12-04T02:10:48Z",
+  "by": "migrated from data/projects/hand-desmet-student-housing.json (issue 186)",
+  "set": {
+    "name": "Desmet Student Housing",
+    "address": "3918 N Post St",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00042&agencyCode=SPOKANE&IsToShowInspection=",
+    "status": "Pre-Application",
+    "lat": 47.694051,
+    "lng": -117.422949
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

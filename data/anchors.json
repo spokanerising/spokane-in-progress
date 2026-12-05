@@ -1,3 +1,388 @@
 {
-  "anchors": []
+  "anchors": [
+    {
+      "permit": "B2606311BLDC",
+      "name": "37 E Everett Triplex",
+      "own": true,
+      "address": "37 E Everett Ave",
+      "parcel": "36323.2130"
+    },
+    {
+      "permit": "B2606909BLDC",
+      "name": "The Threshold",
+      "own": true,
+      "address": "1727 E Hartson Ave",
+      "parcel": "35212.2910"
+    },
+    {
+      "permit": "B2607178BLDC",
+      "name": "Timberline Multi-Family",
+      "own": true,
+      "address": "4911 S Freya St",
+      "parcel": "34031.9012"
+    },
+    {
+      "permit": "B2607616BLDC",
+      "name": "MHIG Sinto Multi-Family",
+      "own": true,
+      "address": "506 W Sinto Ave",
+      "parcel": "35181.2923"
+    },
+    {
+      "permit": "B2609572BLDC",
+      "name": "Cora Townhomes C",
+      "own": true,
+      "address": "1215 W Cora Ave",
+      "parcel": "35063.2824"
+    },
+    {
+      "permit": "B2609573BLDC",
+      "name": "Cora Townhomes B",
+      "own": true,
+      "address": "1211 W Cora Ave",
+      "parcel": "35063.2825"
+    },
+    {
+      "permit": "B2609576BLDC",
+      "name": "Cora Townhomes A",
+      "join": "city-b25m0014pdev"
+    },
+    {
+      "permit": "B2610856BLDC",
+      "name": "Kendall Yards Podium",
+      "own": true,
+      "address": "1175 W Summit Pkwy",
+      "parcel": "35183.0801"
+    },
+    {
+      "permit": "B2618273BLDC",
+      "name": "Garnet 4-Plex",
+      "own": true,
+      "address": "3714 E Garnet Ave"
+    },
+    {
+      "permit": "B26M0060PDEV",
+      "name": "Regal Infill",
+      "own": true,
+      "address": "3505 S Regal St",
+      "parcel": "35342.2801"
+    },
+    {
+      "permit": "B26M0062PDEV",
+      "name": "Lincoln Street Lofts",
+      "own": true,
+      "address": "170 S Lincoln St",
+      "parcel": "35192.1923"
+    },
+    {
+      "permit": "B26M0063PDEV",
+      "name": "Broadway 1 & 2",
+      "own": true,
+      "address": "1229 W Broadway Ave",
+      "parcel": "35183.1804"
+    },
+    {
+      "permit": "B26M0075PDEV",
+      "name": "College Avenue Townhomes",
+      "own": true,
+      "address": "1823 W College Ave",
+      "parcel": "25134.1608"
+    },
+    {
+      "permit": "B26M0087PDEV",
+      "name": "Montgomery Duplexes",
+      "own": true,
+      "address": "3450 E Montgomery Ave",
+      "parcel": "35103.0117",
+      "lat": 47.678477,
+      "lng": -117.359655
+    },
+    {
+      "permit": "B26M0088PDEV",
+      "name": "Northpointe Assisted Living",
+      "own": true,
+      "address": "9641 N Nevada St",
+      "parcel": "36174.1615",
+      "lat": 47.745556,
+      "lng": -117.397641
+    },
+    {
+      "permit": "B26M0111PDEV",
+      "name": "Rud Mixed Use Building",
+      "own": true,
+      "address": "1601 N Monroe St",
+      "parcel": "35073.4607"
+    },
+    {
+      "permit": "B26M0117PDEV",
+      "name": "Riverside Village",
+      "own": true,
+      "address": "5338 W Rifle Club Ct",
+      "parcel": "26273.4201"
+    },
+    {
+      "permit": "B26M0119PDEV",
+      "name": "UDV 1st Ave",
+      "own": true,
+      "address": "1801 E 1st Ave",
+      "parcel": "35212.0315"
+    },
+    {
+      "permit": "B26M0123PDEV",
+      "name": "Beacon Hill 55+ Mixed Use Site",
+      "own": true,
+      "parcel": "35022.2001"
+    },
+    {
+      "permit": "B24M0105PDEV",
+      "name": "007 Project",
+      "own": true
+    },
+    {
+      "permit": "B24M0137PDEV",
+      "name": "1018 E Desmet Ave",
+      "own": true,
+      "address": "1018 E Desmet Ave",
+      "parcel": "35171.1610",
+      "lat": 47.66719,
+      "lng": -117.394368
+    },
+    {
+      "permit": "B25M0017PDEV",
+      "name": "15th Ave Townhouses",
+      "own": true
+    },
+    {
+      "permit": "B25M0026PDEV",
+      "name": "15th & Helena Duplexes",
+      "join": "plat-15th-ave-helena-st"
+    },
+    {
+      "permit": "B2600350BLDC",
+      "name": "1777 E Upriver Dr",
+      "own": true,
+      "address": "1777 E Upriver Dr"
+    },
+    {
+      "permit": "B24M0128PDEV",
+      "name": "25th Avenue Apartments",
+      "own": true,
+      "address": "1749 W 25th Ave",
+      "parcel": "25254.0056",
+      "lat": 47.631765,
+      "lng": -117.439468
+    },
+    {
+      "permit": "B2603667BLDR",
+      "name": "636–642 S Pittsburg St",
+      "permits": [
+        "B2603668BLDR",
+        "B2603669BLDR",
+        "B2603670BLDR"
+      ],
+      "own": true,
+      "address": "636 S Pittsburg St",
+      "lat": 47.648416,
+      "lng": -117.384621
+    },
+    {
+      "permit": "B22M0105PDEV",
+      "name": "7601 Development-6 Fourplexes",
+      "own": true,
+      "address": "7650 N A St",
+      "parcel": "26252.0064",
+      "lat": 47.727324,
+      "lng": -117.453847
+    },
+    {
+      "permit": "B2518530BLDR",
+      "name": "8301–8419 N Phoebe",
+      "permits": [
+        "B2518531BLDR",
+        "B2518532BLDR",
+        "B2518533BLDR",
+        "B2518534BLDR",
+        "B2518535BLDR",
+        "B2518536BLDR",
+        "B2518537BLDR",
+        "B2518538BLDR",
+        "B2518539BLDR",
+        "B2518540BLDR",
+        "B2518541BLDR"
+      ],
+      "own": true,
+      "address": "8419 N Phoebe",
+      "parcel": "26224.3713",
+      "lat": 47.734929,
+      "lng": -117.477072
+    },
+    {
+      "permit": "B2402843BLDC",
+      "name": "Broadway Apartments",
+      "own": true,
+      "address": "1324 W Broadway Ave",
+      "lat": 47.664616,
+      "lng": -117.432247
+    },
+    {
+      "permit": "B24M0152PDEV",
+      "name": "Casa Mia",
+      "own": true
+    },
+    {
+      "permit": "B25M0002PDEV",
+      "name": "Chestnut St Apartments",
+      "own": true
+    },
+    {
+      "permit": "B23M0059PDEV",
+      "name": "Crescent Building COU",
+      "own": true
+    },
+    {
+      "permit": "B26M0042PDEV",
+      "name": "Desmet Student Housing",
+      "own": true,
+      "address": "3918 N Post St",
+      "parcel": "35062.1609",
+      "lat": 47.694051,
+      "lng": -117.422949
+    },
+    {
+      "permit": "B2618265BLDC",
+      "name": "Garnet 4-Plex",
+      "permits": [
+        "B2618268BLDC",
+        "B2618269BLDC",
+        "B2618272BLDC"
+      ],
+      "own": true,
+      "address": "3684 E Garnet Ave",
+      "parcel": "35034.0329",
+      "lat": 47.689618,
+      "lng": -117.35629
+    },
+    {
+      "permit": "B21M0114PDEV",
+      "name": "Hifumi-en Housing",
+      "own": true,
+      "address": "926 E 8th Ave"
+    },
+    {
+      "permit": "B2503736",
+      "name": "Kodiak Lacey Townhomes",
+      "permits": [
+        "B2503737",
+        "B2503738",
+        "B2503739",
+        "B2503740",
+        "B2503741",
+        "B2503742",
+        "B2503743",
+        "B2503744"
+      ],
+      "own": true,
+      "address": "2715 E Dalke"
+    },
+    {
+      "permit": "B2610907BLDC",
+      "name": "Legacy CO Khinda Apartments",
+      "own": true,
+      "address": "3133 N Stuart",
+      "parcel": "35053.3614"
+    },
+    {
+      "permit": "B2406223BLDC",
+      "name": "Lyons Multi-Family",
+      "permits": [
+        "B2406224BLDC",
+        "B2406226BLDC",
+        "B2406227BLDC",
+        "B2406228BLDC",
+        "B2406229BLDC",
+        "B2406230BLDC",
+        "B2406231BLDC",
+        "B2406232BLDC",
+        "B2406233BLDC",
+        "B2406234BLDC",
+        "B2406237BLDC",
+        "B2406238BLDC"
+      ],
+      "own": true,
+      "address": "1911 E Lyons Ave",
+      "lat": 47.718736,
+      "lng": -117.381824
+    },
+    {
+      "permit": "B24M0056PDEV",
+      "name": "Misty Townhomes",
+      "own": true,
+      "address": "1507 E Cataldo Ave",
+      "parcel": "35162.3309",
+      "lat": 47.666711,
+      "lng": -117.388248
+    },
+    {
+      "permit": "B23M0068PDEV",
+      "name": "Palouse Landing (8 Fourplexes)",
+      "own": true,
+      "address": "3227 E 53rd AVE",
+      "parcel": "34032.9179",
+      "lat": 47.605866,
+      "lng": -117.363023
+    },
+    {
+      "permit": "B22M0118PDEV",
+      "name": "Red Band Apartments",
+      "join": "city-b2404761bldc"
+    },
+    {
+      "permit": "B23M0096PDEV",
+      "name": "River Ridge Apartments",
+      "own": true
+    },
+    {
+      "permit": "B23M0054PDEV",
+      "name": "Sanson 6-plexes (2)",
+      "own": true,
+      "address": "3014 E Sanson Ave",
+      "parcel": "36343.0604",
+      "lat": 47.706748,
+      "lng": -117.365649
+    },
+    {
+      "permit": "B22M0084PDEV",
+      "name": "Spokane Falls Multi-Family Mixed Use",
+      "own": true
+    },
+    {
+      "permit": "B2513640BLDC",
+      "name": "St. Agnes Family Haven",
+      "permits": [
+        "B2513641BLDC"
+      ],
+      "own": true,
+      "address": "701 S Government",
+      "parcel": "25234.0109"
+    },
+    {
+      "permit": "B26M0031PDEV",
+      "name": "Stirling Heights Townhomes (27 bldgs)",
+      "own": true
+    },
+    {
+      "permit": "B24M0010PDEV",
+      "name": "Summit 32",
+      "own": true,
+      "address": "2471 W Clarke Ave",
+      "lat": 47.65816,
+      "lng": -117.448763
+    },
+    {
+      "permit": "B2510088BLDC",
+      "name": "The James Apartments COU/Addition",
+      "own": true,
+      "address": "1503 S RUSTLE ST"
+    }
+  ]
 }

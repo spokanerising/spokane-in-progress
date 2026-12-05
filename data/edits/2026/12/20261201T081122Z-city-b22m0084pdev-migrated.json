@@ -1,0 +1,18 @@
+{
+  "project": "city-b22m0084pdev",
+  "permits": [
+    "B22M0084PDEV"
+  ],
+  "at": "2026-12-01T08:11:22Z",
+  "by": "migrated from data/projects/hand-spokane-falls-multi-family-mixed-use.json (issue 186)",
+  "set": {
+    "status": "Pre-Application",
+    "addPermits": [
+      "B22M0084PDEV"
+    ],
+    "units": 167
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

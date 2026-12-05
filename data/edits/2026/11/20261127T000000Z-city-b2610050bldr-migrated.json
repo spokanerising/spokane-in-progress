@@ -1,0 +1,28 @@
+{
+  "project": "city-b2610050bldr",
+  "permits": [
+    "B2606311BLDC"
+  ],
+  "at": "2026-11-27T00:00:00Z",
+  "by": "migrated from data/projects/B2606311BLDC.json (issue 186)",
+  "set": {
+    "name": "37 E Everett Triplex",
+    "address": "37 E Everett Ave",
+    "description": "New triplex by an owner-builder in an R1 neighborhood.",
+    "projectType": "Middle housing",
+    "developer": "Rud Empire LLC",
+    "architect": "Mason",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BCN&capID2=00000&capID3=00216&agencyCode=SPOKANE&IsToShowInspection=",
+    "stories": 2,
+    "sqft": 4911,
+    "status": "Applied",
+    "addPermits": [
+      "B2606311BLDC"
+    ],
+    "units": 3,
+    "estCost": 600000
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

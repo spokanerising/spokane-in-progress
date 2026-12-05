@@ -1,0 +1,21 @@
+{
+  "project": "city-b2610907bldc",
+  "permits": [
+    "B2610907BLDC"
+  ],
+  "at": "2026-11-28T05:52:43Z",
+  "by": "migrated from data/projects/hand-legacy-co-khinda-apartments.json (issue 186)",
+  "set": {
+    "name": "Legacy CO Khinda Apartments",
+    "address": "3133 N Stuart",
+    "description": "Legacy CO /Change of use from SFR to 4 Unit Apartment Building to include Life/fire safety and property maintenance corrections as redlined on plans.",
+    "projectType": "Fourplex",
+    "status": "Approved",
+    "sourceUrls": [
+      "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-08-02.pdf"
+    ]
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

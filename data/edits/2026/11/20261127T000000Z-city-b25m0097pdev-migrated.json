@@ -1,0 +1,24 @@
+{
+  "project": "city-b25m0097pdev",
+  "permits": [
+    "B2606909BLDC"
+  ],
+  "at": "2026-11-27T00:00:00Z",
+  "by": "migrated from data/projects/B2606909BLDC.json (issue 186)",
+  "set": {
+    "name": "The Threshold",
+    "address": "1727 E Hartson Ave",
+    "description": "New 43-unit, 4-story apartment building and associated site improvements.",
+    "projectType": "Housing",
+    "developer": "CM Development & Construction",
+    "architect": "PRESS Architecture",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BCN&capID2=00000&capID3=00231&agencyCode=SPOKANE&IsToShowInspection=",
+    "stories": 4,
+    "sqft": 40457,
+    "status": "Applied",
+    "estCost": 3500000
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}

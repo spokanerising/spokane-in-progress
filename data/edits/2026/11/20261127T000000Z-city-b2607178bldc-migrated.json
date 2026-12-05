@@ -1,0 +1,24 @@
+{
+  "project": "city-b2607178bldc",
+  "permits": [
+    "B2607178BLDC"
+  ],
+  "at": "2026-11-27T00:00:00Z",
+  "by": "migrated from data/projects/B2607178BLDC.json (issue 186)",
+  "set": {
+    "name": "Timberline Multi-Family",
+    "address": "4911 S Freya St",
+    "description": "New 29-unit, three-story apartment building.",
+    "projectType": "Housing",
+    "developer": "CM Development & Construction",
+    "architect": "Mercier Architecture & Planning",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BCN&capID2=00000&capID3=00238&agencyCode=SPOKANE&IsToShowInspection=",
+    "stories": 3,
+    "sqft": 34890,
+    "status": "Applied",
+    "estCost": 3300000
+  },
+  "was": {},
+  "unset": [],
+  "note": "Moved from the hand-curated project file(s)."
+}
