@@ -122,4 +122,9 @@ check(D.check("New SFR and attached ADU.", "A new single-family house with an at
 check(D.check("New Duplex - Owner Builder 6 Bedroom New Duplex with garage.", "A new owner-built duplex with six bedrooms and a garage.") is None, "duplex said twice is one fact")
 check(D.check("Cook St 6-Plex New 6-Plex apartment building.", "A new sixplex apartment building.", "Cook St Sixplex") is None, "6-Plex said twice is one fact")
 
+check(D.numbers("a future 30,000sf building") == D.numbers("a future 30,000-square-foot building") == {"30000"}, "units run into the number")
+check(D.check("New 3 Bedroom SFR - One family house detached with garage.", "A new three-bedroom detached single-family house with a garage.") is None, "one-family isn't a count")
+check(D.check("New 3 story, 12 unit apartment building. New 3 story, 10 unit apartment building.",
+              "Two new three-story apartment buildings, one with 12 homes and one with 10 homes.") is None, "one as a pronoun")
+
 print(f"test_describe_ai: {ok} checks passed")

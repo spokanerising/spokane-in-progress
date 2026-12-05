@@ -82,15 +82,24 @@ PLEX = {"duplex": 2, "triplex": 3, "fourplex": 4, "quadplex": 4, "fiveplex": 5, 
         "sevenplex": 7, "eightplex": 8}
 
 
+def not_counts(text):
+    """Lower-cased text without the "numbers" that aren't counts: "one-family"
+    (= single-family) and "one" as a pronoun ("one with 12 homes")."""
+    t = (text or "").lower()
+    t = re.sub(r"\bone[- ]family\b", "single-family", t)
+    return re.sub(r"\bone(?=\s+(with|of|and|another|each)\b)", " ", t)
+
+
 def numbers(text):
     """Every number in the text, as a set of strings: digits, spelled-out
     numbers ("twenty-four"), ordinals and plex words all become digits.
     "12,000" is 12000; "3.3" stays 3.3. Digits inside permit numbers
     (B25M0032) don't count."""
-    t = (text or "").lower()
+    t = not_counts(text)
     found = set()
-    for m in re.finditer(r"(?<![\w.])\d[\d,]*(?:\.\d+)?(?:st|nd|rd|th)?(?!\w)", t):
-        n = re.sub(r"(st|nd|rd|th)$", "", m.group(0)).replace(",", "")
+    # A number may run straight into its unit ("30,000sf", "2nd").
+    for m in re.finditer(r"(?<![\w.])\d[\d,]*(?:\.\d+)?(?=[a-z]*(?![\w]))", t):
+        n = m.group(0).rstrip(",").replace(",", "")
         if "." in n:
             n = n.rstrip("0").rstrip(".")
         found.add(str(int(n)) if n.isdigit() else n)
@@ -113,7 +122,7 @@ def counted(text):
     """How many times each number appears (one sentence's numbers at a time)."""
     from collections import Counter
     c = Counter()
-    for piece in re.findall(r"[\w$.,-]+", text or ""):
+    for piece in re.findall(r"[\w$.,-]+", not_counts(text)):
         # A building type said twice ("New Duplex ... New Duplex", "6-Plex
         # New 6-Plex") is one fact, so plex words count once (as a set).
         if re.search(r"plex(es)?$", piece, re.I):
@@ -311,7 +320,9 @@ def rewrite(p, model, cache, ask=cloudflare, budget=None):
     source, name = p["description"].strip(), (p.get("name") or "").strip()
     k = key(model, name, source)
     if k in cache:
-        return cache[k]
+        r = cache[k]
+        r["reason"] = check(source, r["output"], name, r.get("name"))   # the checks may have changed since
+        return r
     if budget is not None:
         if budget[0] <= 0:
             raise Stop("call limit for this run reached")
