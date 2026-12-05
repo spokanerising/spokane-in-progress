@@ -1,0 +1,898 @@
+{
+ "updated": "2026-12-05",
+ "window": [
+  2021,
+  2025
+ ],
+ "trendYears": 3,
+ "householdsYear": 2025,
+ "populationVintage": 2025,
+ "cities": [
+  {
+   "key": "spokane",
+   "name": "Spokane",
+   "state": "WA",
+   "spokane": true,
+   "outlier": false,
+   "households": 96039,
+   "population": 230783,
+   "window": {
+    "units": 4482,
+    "perHousehold": 9.22,
+    "perResident": 3.89,
+    "mix": {
+     "1": 0.311,
+     "2-4": 0.079,
+     "5+": 0.61
+    }
+   },
+   "latest": {
+    "perHousehold": 7.21,
+    "perResident": 3.0
+   },
+   "trend": [
+    {
+     "year": 2012,
+     "perHousehold": 4.62,
+     "perResident": 1.96
+    },
+    {
+     "year": 2013,
+     "perHousehold": 5.6,
+     "perResident": 2.35
+    },
+    {
+     "year": 2014,
+     "perHousehold": 5.26,
+     "perResident": 2.16
+    },
+    {
+     "year": 2015,
+     "perHousehold": 6.96,
+     "perResident": 2.85
+    },
+    {
+     "year": 2016,
+     "perHousehold": 8.34,
+     "perResident": 3.41
+    },
+    {
+     "year": 2017,
+     "perHousehold": 9.34,
+     "perResident": 3.86
+    },
+    {
+     "year": 2018,
+     "perHousehold": 9.3,
+     "perResident": 3.87
+    },
+    {
+     "year": 2019,
+     "perHousehold": 7.57,
+     "perResident": 3.2
+    },
+    {
+     "year": 2020,
+     "perHousehold": 6.42,
+     "perResident": 2.71
+    },
+    {
+     "year": 2021,
+     "perHousehold": 5.46,
+     "perResident": 2.28
+    },
+    {
+     "year": 2022,
+     "perHousehold": 5.89,
+     "perResident": 2.48
+    },
+    {
+     "year": 2023,
+     "perHousehold": 8.49,
+     "perResident": 3.57
+    },
+    {
+     "year": 2024,
+     "perHousehold": 10.82,
+     "perResident": 4.62
+    },
+    {
+     "year": 2025,
+     "perHousehold": 11.4,
+     "perResident": 4.79
+    }
+   ]
+  },
+  {
+   "key": "boise",
+   "name": "Boise",
+   "state": "ID",
+   "spokane": false,
+   "outlier": false,
+   "households": 104150,
+   "population": 238429,
+   "window": {
+    "units": 7216,
+    "perHousehold": 14.07,
+    "perResident": 6.07,
+    "mix": {
+     "1": 0.401,
+     "2-4": 0.024,
+     "5+": 0.575
+    }
+   },
+   "latest": {
+    "perHousehold": 9.17,
+    "perResident": 4.01
+   },
+   "trend": [
+    {
+     "year": 2012,
+     "perHousehold": 5.76,
+     "perResident": 2.36
+    },
+    {
+     "year": 2013,
+     "perHousehold": 7.15,
+     "perResident": 2.9
+    },
+    {
+     "year": 2014,
+     "perHousehold": 10.4,
+     "perResident": 4.16
+    },
+    {
+     "year": 2015,
+     "perHousehold": 13.33,
+     "perResident": 5.16
+    },
+    {
+     "year": 2016,
+     "perHousehold": 15.92,
+     "perResident": 6.13
+    },
+    {
+     "year": 2017,
+     "perHousehold": 15.22,
+     "perResident": 5.9
+    },
+    {
+     "year": 2018,
+     "perHousehold": 13.41,
+     "perResident": 5.43
+    },
+    {
+     "year": 2019,
+     "perHousehold": 13.75,
+     "perResident": 5.66
+    },
+    {
+     "year": 2020,
+     "perHousehold": 13.27,
+     "perResident": 5.54
+    },
+    {
+     "year": 2021,
+     "perHousehold": 16.19,
+     "perResident": 6.72
+    },
+    {
+     "year": 2022,
+     "perHousehold": 16.07,
+     "perResident": 6.67
+    },
+    {
+     "year": 2023,
+     "perHousehold": 18.24,
+     "perResident": 7.75
+    },
+    {
+     "year": 2024,
+     "perHousehold": 13.71,
+     "perResident": 5.96
+    },
+    {
+     "year": 2025,
+     "perHousehold": 11.42,
+     "perResident": 5.04
+    }
+   ]
+  },
+  {
+   "key": "eugene",
+   "name": "Eugene",
+   "state": "OR",
+   "spokane": false,
+   "outlier": false,
+   "households": 78458,
+   "population": 178618,
+   "window": {
+    "units": 4928,
+    "perHousehold": 12.77,
+    "perResident": 5.48,
+    "mix": {
+     "1": 0.266,
+     "2-4": 0.02,
+     "5+": 0.714
+    }
+   },
+   "latest": {
+    "perHousehold": 10.83,
+    "perResident": 4.76
+   },
+   "trend": [
+    {
+     "year": 2012,
+     "perHousehold": 5.83,
+     "perResident": 2.47
+    },
+    {
+     "year": 2013,
+     "perHousehold": 9.27,
+     "perResident": 3.89
+    },
+    {
+     "year": 2014,
+     "perHousehold": 12.42,
+     "perResident": 5.13
+    },
+    {
+     "year": 2015,
+     "perHousehold": 11.51,
+     "perResident": 4.7
+    },
+    {
+     "year": 2016,
+     "perHousehold": 10.5,
+     "perResident": 4.28
+    },
+    {
+     "year": 2017,
+     "perHousehold": 7.02,
+     "perResident": 2.89
+    },
+    {
+     "year": 2018,
+     "perHousehold": 9.26,
+     "perResident": 3.87
+    },
+    {
+     "year": 2019,
+     "perHousehold": 8.54,
+     "perResident": 3.61
+    },
+    {
+     "year": 2020,
+     "perHousehold": 9.94,
+     "perResident": 4.21
+    },
+    {
+     "year": 2021,
+     "perHousehold": 12.43,
+     "perResident": 5.19
+    },
+    {
+     "year": 2022,
+     "perHousehold": 14.2,
+     "perResident": 5.92
+    },
+    {
+     "year": 2023,
+     "perHousehold": 13.34,
+     "perResident": 5.68
+    },
+    {
+     "year": 2024,
+     "perHousehold": 11.52,
+     "perResident": 4.96
+    },
+    {
+     "year": 2025,
+     "perHousehold": 10.44,
+     "perResident": 4.56
+    }
+   ]
+  },
+  {
+   "key": "missoula",
+   "name": "Missoula",
+   "state": "MT",
+   "spokane": false,
+   "outlier": false,
+   "households": 36927,
+   "population": 78903,
+   "window": {
+    "units": 3952,
+    "perHousehold": 21.94,
+    "perResident": 10.21,
+    "mix": {
+     "1": 0.218,
+     "2-4": 0.033,
+     "5+": 0.749
+    }
+   },
+   "latest": {
+    "perHousehold": 15.06,
+    "perResident": 7.05
+   },
+   "trend": [
+    {
+     "year": 2012,
+     "perHousehold": 12.2,
+     "perResident": 5.14
+    },
+    {
+     "year": 2013,
+     "perHousehold": 13.94,
+     "perResident": 5.87
+    },
+    {
+     "year": 2014,
+     "perHousehold": 13.69,
+     "perResident": 5.79
+    },
+    {
+     "year": 2015,
+     "perHousehold": 15.16,
+     "perResident": 6.49
+    },
+    {
+     "year": 2016,
+     "perHousehold": 18.39,
+     "perResident": 7.87
+    },
+    {
+     "year": 2017,
+     "perHousehold": 20.95,
+     "perResident": 8.97
+    },
+    {
+     "year": 2018,
+     "perHousehold": 21.18,
+     "perResident": 8.99
+    },
+    {
+     "year": 2019,
+     "perHousehold": 17.15,
+     "perResident": 7.42
+    },
+    {
+     "year": 2020,
+     "perHousehold": 14.64,
+     "perResident": 6.45
+    },
+    {
+     "year": 2021,
+     "perHousehold": 25.28,
+     "perResident": 11.29
+    },
+    {
+     "year": 2022,
+     "perHousehold": 28.7,
+     "perResident": 13.06
+    },
+    {
+     "year": 2023,
+     "perHousehold": 27.07,
+     "perResident": 12.4
+    },
+    {
+     "year": 2024,
+     "perHousehold": 16.81,
+     "perResident": 7.91
+    },
+    {
+     "year": 2025,
+     "perHousehold": 13.91,
+     "perResident": 6.55
+    }
+   ]
+  },
+  {
+   "key": "reno",
+   "name": "Reno",
+   "state": "NV",
+   "spokane": false,
+   "outlier": false,
+   "households": 124112,
+   "population": 283621,
+   "window": {
+    "units": 14995,
+    "perHousehold": 25.67,
+    "perResident": 10.84,
+    "mix": {
+     "1": 0.364,
+     "2-4": 0.029,
+     "5+": 0.607
+    }
+   },
+   "latest": {
+    "perHousehold": 11.21,
+    "perResident": 4.9
+   },
+   "trend": [
+    {
+     "year": 2012,
+     "perHousehold": 5.0,
+     "perResident": 1.96
+    },
+    {
+     "year": 2013,
+     "perHousehold": 7.31,
+     "perResident": 2.86
+    },
+    {
+     "year": 2014,
+     "perHousehold": 11.7,
+     "perResident": 4.58
+    },
+    {
+     "year": 2015,
+     "perHousehold": 15.5,
+     "perResident": 6.15
+    },
+    {
+     "year": 2016,
+     "perHousehold": 19.58,
+     "perResident": 7.81
+    },
+    {
+     "year": 2017,
+     "perHousehold": 21.68,
+     "perResident": 8.75
+    },
+    {
+     "year": 2018,
+     "perHousehold": 26.08,
+     "perResident": 10.74
+    },
+    {
+     "year": 2019,
+     "perHousehold": 27.96,
+     "perResident": 11.8
+    },
+    {
+     "year": 2020,
+     "perHousehold": 29.77,
+     "perResident": 12.65
+    },
+    {
+     "year": 2021,
+     "perHousehold": 31.58,
+     "perResident": 13.24
+    },
+    {
+     "year": 2022,
+     "perHousehold": 32.32,
+     "perResident": 13.42
+    },
+    {
+     "year": 2023,
+     "perHousehold": 32.03,
+     "perResident": 13.28
+    },
+    {
+     "year": 2024,
+     "perHousehold": 27.65,
+     "perResident": 11.63
+    },
+    {
+     "year": 2025,
+     "perHousehold": 20.47,
+     "perResident": 8.75
+    }
+   ]
+  },
+  {
+   "key": "slc",
+   "name": "Salt Lake City",
+   "state": "UT",
+   "spokane": false,
+   "outlier": false,
+   "households": 102917,
+   "population": 218428,
+   "window": {
+    "units": 14996,
+    "perHousehold": 31.6,
+    "perResident": 14.16,
+    "mix": {
+     "1": 0.089,
+     "2-4": 0.01,
+     "5+": 0.901
+    }
+   },
+   "latest": {
+    "perHousehold": 31.26,
+    "perResident": 14.73
+   },
+   "trend": [
+    {
+     "year": 2012,
+     "perHousehold": 2.96,
+     "perResident": 1.17
+    },
+    {
+     "year": 2013,
+     "perHousehold": 3.31,
+     "perResident": 1.29
+    },
+    {
+     "year": 2014,
+     "perHousehold": 4.27,
+     "perResident": 1.67
+    },
+    {
+     "year": 2015,
+     "perHousehold": 7.9,
+     "perResident": 3.13
+    },
+    {
+     "year": 2016,
+     "perHousehold": 20.74,
+     "perResident": 8.31
+    },
+    {
+     "year": 2017,
+     "perHousehold": 21.79,
+     "perResident": 8.67
+    },
+    {
+     "year": 2018,
+     "perHousehold": 20.35,
+     "perResident": 8.04
+    },
+    {
+     "year": 2019,
+     "perHousehold": 20.85,
+     "perResident": 8.34
+    },
+    {
+     "year": 2020,
+     "perHousehold": 28.4,
+     "perResident": 11.73
+    },
+    {
+     "year": 2021,
+     "perHousehold": 38.23,
+     "perResident": 16.35
+    },
+    {
+     "year": 2022,
+     "perHousehold": 37.58,
+     "perResident": 16.36
+    },
+    {
+     "year": 2023,
+     "perHousehold": 38.49,
+     "perResident": 16.86
+    },
+    {
+     "year": 2024,
+     "perHousehold": 28.71,
+     "perResident": 12.66
+    },
+    {
+     "year": 2025,
+     "perHousehold": 26.05,
+     "perResident": 11.83
+    }
+   ]
+  },
+  {
+   "key": "tacoma",
+   "name": "Tacoma",
+   "state": "WA",
+   "spokane": false,
+   "outlier": false,
+   "households": 94860,
+   "population": 229816,
+   "window": {
+    "units": 5846,
+    "perHousehold": 12.48,
+    "perResident": 5.2,
+    "mix": {
+     "1": 0.117,
+     "2-4": 0.066,
+     "5+": 0.818
+    }
+   },
+   "latest": {
+    "perHousehold": 7.82,
+    "perResident": 3.23
+   },
+   "trend": [
+    {
+     "year": 2012,
+     "perHousehold": 5.39,
+     "perResident": 2.08
+    },
+    {
+     "year": 2013,
+     "perHousehold": 5.83,
+     "perResident": 2.25
+    },
+    {
+     "year": 2014,
+     "perHousehold": 7.04,
+     "perResident": 2.72
+    },
+    {
+     "year": 2015,
+     "perHousehold": 7.08,
+     "perResident": 2.79
+    },
+    {
+     "year": 2016,
+     "perHousehold": 8.46,
+     "perResident": 3.3
+    },
+    {
+     "year": 2017,
+     "perHousehold": 8.59,
+     "perResident": 3.35
+    },
+    {
+     "year": 2018,
+     "perHousehold": 11.08,
+     "perResident": 4.33
+    },
+    {
+     "year": 2019,
+     "perHousehold": 12.65,
+     "perResident": 4.99
+    },
+    {
+     "year": 2020,
+     "perHousehold": 11.67,
+     "perResident": 4.64
+    },
+    {
+     "year": 2021,
+     "perHousehold": 16.98,
+     "perResident": 6.8
+    },
+    {
+     "year": 2022,
+     "perHousehold": 18.39,
+     "perResident": 7.47
+    },
+    {
+     "year": 2023,
+     "perHousehold": 16.93,
+     "perResident": 7.05
+    },
+    {
+     "year": 2024,
+     "perHousehold": 9.25,
+     "perResident": 3.91
+    },
+    {
+     "year": 2025,
+     "perHousehold": 6.38,
+     "perResident": 2.69
+    }
+   ]
+  },
+  {
+   "key": "vancouver",
+   "name": "Vancouver",
+   "state": "WA",
+   "spokane": false,
+   "outlier": false,
+   "households": 86040,
+   "population": 199698,
+   "window": {
+    "units": 7620,
+    "perHousehold": 18.24,
+    "perResident": 7.74,
+    "mix": {
+     "1": 0.189,
+     "2-4": 0.058,
+     "5+": 0.753
+    }
+   },
+   "latest": {
+    "perHousehold": 8.96,
+    "perResident": 3.86
+   },
+   "trend": [
+    {
+     "year": 2012,
+     "perHousehold": 4.46,
+     "perResident": 1.73
+    },
+    {
+     "year": 2013,
+     "perHousehold": 8.18,
+     "perResident": 3.16
+    },
+    {
+     "year": 2014,
+     "perHousehold": 11.43,
+     "perResident": 4.37
+    },
+    {
+     "year": 2015,
+     "perHousehold": 14.14,
+     "perResident": 5.43
+    },
+    {
+     "year": 2016,
+     "perHousehold": 12.72,
+     "perResident": 4.95
+    },
+    {
+     "year": 2017,
+     "perHousehold": 16.2,
+     "perResident": 6.25
+    },
+    {
+     "year": 2018,
+     "perHousehold": 15.91,
+     "perResident": 6.22
+    },
+    {
+     "year": 2019,
+     "perHousehold": 18.53,
+     "perResident": 7.35
+    },
+    {
+     "year": 2020,
+     "perHousehold": 17.83,
+     "perResident": 7.26
+    },
+    {
+     "year": 2021,
+     "perHousehold": 22.71,
+     "perResident": 9.39
+    },
+    {
+     "year": 2022,
+     "perHousehold": 24.4,
+     "perResident": 10.11
+    },
+    {
+     "year": 2023,
+     "perHousehold": 22.91,
+     "perResident": 9.63
+    },
+    {
+     "year": 2024,
+     "perHousehold": 17.79,
+     "perResident": 7.52
+    },
+    {
+     "year": 2025,
+     "perHousehold": 13.02,
+     "perResident": 5.6
+    }
+   ]
+  },
+  {
+   "key": "seattle",
+   "name": "Seattle",
+   "state": "WA",
+   "spokane": false,
+   "outlier": true,
+   "households": 381340,
+   "population": 784777,
+   "window": {
+    "units": 36530,
+    "perHousehold": 19.76,
+    "perResident": 9.61,
+    "mix": {
+     "1": 0.056,
+     "2-4": 0.144,
+     "5+": 0.8
+    }
+   },
+   "latest": {
+    "perHousehold": 11.45,
+    "perResident": 5.56
+   },
+   "trend": [
+    {
+     "year": 2012,
+     "perHousehold": 15.49,
+     "perResident": 7.04
+    },
+    {
+     "year": 2013,
+     "perHousehold": 19.7,
+     "perResident": 8.96
+    },
+    {
+     "year": 2014,
+     "perHousehold": 24.0,
+     "perResident": 10.92
+    },
+    {
+     "year": 2015,
+     "perHousehold": 27.87,
+     "perResident": 12.65
+    },
+    {
+     "year": 2016,
+     "perHousehold": 30.79,
+     "perResident": 13.91
+    },
+    {
+     "year": 2017,
+     "perHousehold": 32.53,
+     "perResident": 14.67
+    },
+    {
+     "year": 2018,
+     "perHousehold": 28.18,
+     "perResident": 12.74
+    },
+    {
+     "year": 2019,
+     "perHousehold": 28.26,
+     "perResident": 12.84
+    },
+    {
+     "year": 2020,
+     "perHousehold": 23.72,
+     "perResident": 10.92
+    },
+    {
+     "year": 2021,
+     "perHousehold": 27.3,
+     "perResident": 12.79
+    },
+    {
+     "year": 2022,
+     "perHousehold": 25.03,
+     "perResident": 12.0
+    },
+    {
+     "year": 2023,
+     "perHousehold": 24.25,
+     "perResident": 11.71
+    },
+    {
+     "year": 2024,
+     "perHousehold": 18.1,
+     "perResident": 8.84
+    },
+    {
+     "year": 2025,
+     "perHousehold": 13.77,
+     "perResident": 6.71
+    }
+   ]
+  }
+ ],
+ "check": {
+  "month": 10,
+  "years": [
+   {
+    "year": 2022,
+    "census": 501,
+    "city": 678
+   },
+   {
+    "year": 2023,
+    "census": 1205,
+    "city": 1151
+   },
+   {
+    "year": 2024,
+    "census": 1243,
+    "city": 1286
+   },
+   {
+    "year": 2025,
+    "census": 634,
+    "city": 631
+   },
+   {
+    "year": 2026,
+    "census": 1013,
+    "city": 1014
+   }
+  ],
+  "gap": -0.034
+ }
+}
