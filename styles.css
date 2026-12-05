@@ -1398,6 +1398,52 @@ body.page {
   position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none;
   border-top: 2px dashed var(--ink);
 }
+
+/* Compared with what? (issue #8): a dot plot, small multiples and size-of-building bars. */
+.peers__ctl { margin: 4px 0 18px; }
+.peers__ctl .measure { display: inline-flex; }
+.dots { display: grid; gap: 2px; margin: 4px 0 6px; --grid: 25%; }
+.dots__row { display: grid; grid-template-columns: 160px 1fr 48px; align-items: center; gap: 12px; min-height: 28px; }
+.dots__name { font: 400 var(--fs-ui) var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dots__track { position: relative; height: 28px;
+  background: repeating-linear-gradient(90deg, var(--rule) 0 1px, transparent 1px var(--grid)); }
+.dots__track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--rule); }
+.dots__dot, .dots__tick { position: absolute; top: 50%; transform: translate(-50%, -50%); }
+.dots__dot { width: 13px; height: 13px; border-radius: 50%; background: var(--ink-2); }
+.dots__tick { width: 2px; height: 20px; background: var(--ink); z-index: 1; }
+.dots__n { font: 400 var(--fs-ui) var(--sans); text-align: right; font-variant-numeric: tabular-nums; }
+.dots__row--spokane .dots__name, .dots__row--spokane .dots__n { font-weight: 700; }
+.dots__row--spokane .dots__dot { width: 16px; height: 16px; background: var(--chart); }
+.dots__row--outlier .dots__name { color: var(--muted); }
+.dots__row--outlier .dots__dot { background: var(--other); }
+.dots__row--axis { min-height: 18px; }
+.dots__axis { position: relative; height: 18px; }
+.dots__axis span { position: absolute; transform: translateX(-50%); font-size: var(--fs-xs); color: var(--muted); }
+.legend--after { margin: 4px 0 0; }
+.legend .legend__dot { background: var(--ink-2); border-radius: 50%; }
+.legend .legend__tick { width: 2px; height: 14px; border-radius: 0; background: var(--ink); }
+.trend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 24px; margin: 6px 0 4px; }
+.trend__name { margin: 0; font: 400 var(--fs-ui) var(--sans); display: flex; justify-content: space-between; }
+.trend__panel--spokane .trend__name { font-weight: 700; }
+.trend svg { display: block; width: 100%; height: auto; overflow: visible; }
+.trend__grid { stroke: var(--rule); stroke-width: 1; }
+.trend__base { stroke: var(--ink); stroke-width: 1; }
+.trend__y, .trend__x { font: var(--fs-2xs) var(--sans); fill: var(--muted); }
+.trend__y { text-anchor: end; }
+.trend__ref { fill: none; stroke: var(--other); stroke-width: 1.5; }
+.trend__line { fill: none; stroke: var(--ink-2); stroke-width: 2.25; stroke-linejoin: round; }
+.trend__panel--spokane .trend__line { stroke: var(--chart); stroke-width: 2.75; }
+.mix--peers .mix__row { grid-template-columns: 160px 1fr; }
+.peers__table { overflow-x: auto; margin: 22px 0 0; }
+.peers__table .table tr.is-spokane th, .peers__table .table tr.is-spokane td { font-weight: 700; }
+.peers__table .table td { font-variant-numeric: tabular-nums; }
+.peers__table .table th[scope="row"] { white-space: nowrap; }
+@media (max-width: 600px) {
+  .dots__row, .mix--peers .mix__row { grid-template-columns: 112px 1fr 40px; gap: 8px; }
+  .mix--peers .mix__row { grid-template-columns: 112px 1fr; }
+  .trend { grid-template-columns: repeat(2, 1fr); gap: 14px 16px; }
+  .trend__y, .trend__x { font-size: var(--fs-ui); }
+}
 .legend .legend__line { width: 16px; height: 0; border-radius: 0; background: none; border-top: 2px dashed var(--ink); }
 
 /* Table. */

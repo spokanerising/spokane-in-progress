@@ -1,0 +1,45 @@
+name: Refresh peer-city comparison
+
+# How Spokane compares (issue #8): Census permits, households and population
+# for Spokane and eight peers, for the Stats page. See peers.py. The Census
+# updates these about once a year, so once a month is plenty.
+on:
+  workflow_dispatch:        # the "Run workflow" button
+  schedule:
+    - cron: "41 14 3 * *"   # the 3rd of every month, about 6:40am Pacific
+  push:                     # while the #8 PR is open: run on its branch
+    branches: [peer-cities-8]
+    paths:
+      - "peers.py"
+      - ".github/workflows/peers.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh            # shares the daily build's queue, so commits never collide
+  cancel-in-progress: false
+
+jobs:
+  peers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}   # the newest commit, not the one that started this run (#79)
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python3 peers.py --fetch
+        env:
+          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+      - name: Save the new figures
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add data/peers/ data/peer-permits.json data/peer-permits.csv
+          git diff --staged --quiet && exit 0
+          git commit -m "Refresh peer-city comparison"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push
