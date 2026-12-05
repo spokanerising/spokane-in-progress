@@ -1,4 +1,10 @@
 {
+"city-b21m0114pdev": [
+{
+"first": "",
+"units": 60
+}
+],
 "city-b2321443bldr": [
 {
 "first": "",
@@ -17,10 +23,28 @@
 "units": 10
 }
 ],
+"city-b23m0054pdev": [
+{
+"first": "",
+"units": 12
+}
+],
+"city-b23m0059pdev": [
+{
+"first": "",
+"units": 90
+}
+],
 "city-b2400924bldc": [
 {
 "first": "",
 "units": 236
+}
+],
+"city-b2402843bldc": [
+{
+"first": "",
+"units": 18
 }
 ],
 "city-b2404005bldc": [
@@ -61,6 +85,12 @@
 {
 "first": "2026-12-05",
 "units": 195
+}
+],
+"city-b2406223bldc": [
+{
+"first": "",
+"units": 6
 }
 ],
 "city-b2406272bldr": [
@@ -107,6 +137,12 @@
 {
 "first": "2026-12-05",
 "units": 44
+}
+],
+"city-b24m0010pdev": [
+{
+"first": "",
+"units": 32
 }
 ],
 "city-b24m0013pdev": [
@@ -261,6 +297,12 @@
 "units": 12
 }
 ],
+"city-b24m0137pdev": [
+{
+"first": "",
+"units": 4
+}
+],
 "city-b24m0138pdev": [
 {
 "first": "",
@@ -283,6 +325,12 @@
 {
 "first": "",
 "units": 5
+}
+],
+"city-b24m0152pdev": [
+{
+"first": "",
+"units": 12
 }
 ],
 "city-b24m0153pdev": [
@@ -363,6 +411,12 @@
 "units": 2
 }
 ],
+"city-b2510088bldc": [
+{
+"first": "",
+"units": 140
+}
+],
 "city-b2510514bldr": [
 {
 "first": "",
@@ -403,6 +457,12 @@
 {
 "first": "",
 "units": 2
+}
+],
+"city-b2513640bldc": [
+{
+"first": "",
+"units": 48
 }
 ],
 "city-b2514195bldr": [
@@ -469,6 +529,12 @@
 "units": 2
 }
 ],
+"city-b25m0002pdev": [
+{
+"first": "",
+"units": 9
+}
+],
 "city-b25m0006pdev": [
 {
 "first": "",
@@ -485,10 +551,22 @@
 "units": 35
 }
 ],
+"city-b25m0014pdev": [
+{
+"first": "",
+"units": 8
+}
+],
 "city-b25m0016pdev": [
 {
 "first": "",
 "units": 22
+}
+],
+"city-b25m0017pdev": [
+{
+"first": "",
+"units": 4
 }
 ],
 "city-b25m0021pdev": [
@@ -501,6 +579,12 @@
 {
 "first": "",
 "units": 8
+}
+],
+"city-b25m0026pdev": [
+{
+"first": "",
+"units": 4
 }
 ],
 "city-b25m0030pdev": [
@@ -627,6 +711,12 @@
 "units": 12
 }
 ],
+"city-b25m0097pdev": [
+{
+"first": "",
+"units": 43
+}
+],
 "city-b25m0100pdev": [
 {
 "first": "",
@@ -739,10 +829,22 @@
 "units": 2
 }
 ],
+"city-b2607178bldc": [
+{
+"first": "",
+"units": 29
+}
+],
 "city-b2607209bldr": [
 {
 "first": "",
 "units": 8
+}
+],
+"city-b2607616bldc": [
+{
+"first": "",
+"units": 9
 }
 ],
 "city-b2608030elec": [
@@ -761,6 +863,18 @@
 {
 "first": "",
 "units": 2
+}
+],
+"city-b2610856bldc": [
+{
+"first": "",
+"units": 200
+}
+],
+"city-b2610907bldc": [
+{
+"first": "",
+"units": 3
 }
 ],
 "city-b2612084elec": [
@@ -805,6 +919,18 @@
 "units": 2
 }
 ],
+"city-b2618265bldc": [
+{
+"first": "",
+"units": 4
+}
+],
+"city-b2618273bldc": [
+{
+"first": "",
+"units": 4
+}
+],
 "city-b2619205bldr": [
 {
 "first": "",
@@ -845,6 +971,12 @@
 "units": 24
 }
 ],
+"city-b26m0031pdev": [
+{
+"first": "",
+"units": 111
+}
+],
 "city-b26m0032pdev": [
 {
 "first": "",
@@ -857,6 +989,12 @@
 "units": 29
 }
 ],
+"city-b26m0042pdev": [
+{
+"first": "",
+"units": 4
+}
+],
 "city-b26m0044pdev": [
 {
 "first": "",
@@ -867,6 +1005,18 @@
 {
 "first": "",
 "units": 2
+}
+],
+"city-b26m0063pdev": [
+{
+"first": "",
+"units": 8
+}
+],
+"city-b26m0087pdev": [
+{
+"first": "",
+"units": 4
 }
 ],
 "city-b26m0091pdev": [
@@ -897,6 +1047,12 @@
 {
 "first": "",
 "units": 4
+}
+],
+"city-b26m0117pdev": [
+{
+"first": "",
+"units": 6
 }
 ],
 "conversion-126-w-sinto-ave": [
@@ -963,6 +1119,12 @@
 {
 "first": "",
 "units": 11
+}
+],
+"monthly-b2600350": [
+{
+"first": "",
+"units": 31
 }
 ],
 "monthly-b2601077": [

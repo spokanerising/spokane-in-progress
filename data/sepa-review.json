@@ -52,7 +52,7 @@
   "method": "text",
   "error": "",
   "record": "B2606838SEPA",
-  "project": "B2607178BLDC",
+  "project": "city-b2607178bldc",
   "name": "Timberline Multi-Family",
   "found": {
    "units": 29,
@@ -74,7 +74,7 @@
   "method": "ocr",
   "error": "",
   "record": "B2612652SEPA",
-  "project": "B2606909BLDC",
+  "project": "city-b25m0097pdev",
   "name": "The Threshold",
   "found": {
    "units": 54,

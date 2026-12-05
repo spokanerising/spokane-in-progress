@@ -139,6 +139,11 @@
     "lat": 47.653803415416,
     "lng": -117.413940933053
   },
+  "address:1202 E 15TH AVE": {
+    "address": "1202 E 15TH AVE, SPOKANE, WA, 99203",
+    "lat": 47.641547206555,
+    "lng": -117.392413803987
+  },
   "address:1225 E NEWARK": {
     "address": "1225 E Newark Ave, Spokane, WA, 99202",
     "lat": 47.649256498144,
@@ -169,6 +174,11 @@
     "lat": 47.667832687785,
     "lng": -117.387641145113
   },
+  "address:1527 E 15TH AVE": {
+    "address": "1527 E 15th Ave, Spokane, WA, 99203",
+    "lat": 47.64180046244,
+    "lng": -117.388100045863
+  },
   "address:155 E CLEVELAND AVE": {
     "address": "155 E Cleveland Ave",
     "lat": 47.684937458558,
@@ -193,6 +203,11 @@
     "address": "1911 E Lyons Ave",
     "lat": 47.718736459007,
     "lng": -117.381823753294
+  },
+  "address:1919 E DEVOE AVE": {
+    "address": "1919 E Devoe Ave",
+    "lat": 47.721446246824,
+    "lng": -117.380716668617
   },
   "address:2001 W BOONE AVE": {
     "address": "2001 W Boone Ave, Spokane, WA, 99201",
@@ -304,6 +319,16 @@
     "lat": 47.631821513423,
     "lng": -117.464078433307
   },
+  "address:3551 W 25TH AVE": {
+    "address": "3551 W 25TH AVE, SPOKANE, WA, 99224",
+    "lat": 47.631821513423,
+    "lng": -117.464078433307
+  },
+  "address:409 S CHESTNUT ST": {
+    "address": "409 S CHESTNUT ST, SPOKANE, WA, 99201",
+    "lat": 47.652159127197,
+    "lng": -117.442822349221
+  },
   "address:411 W 1ST AVE": {
     "address": "411 W 1st Ave",
     "lat": 47.656476752885,
@@ -313,6 +338,11 @@
     "address": "441 W Sharp Ave",
     "lat": 47.669006577134,
     "lng": -117.419067297705
+  },
+  "address:4911 S FREYA ST": {
+    "address": "4911 S Freya St",
+    "lat": 47.608983195869,
+    "lng": -117.356565642777
   },
   "address:519 E NORTH FOOTHILLS DR": {
     "address": "519 E North Foothills Dr",
@@ -354,6 +384,11 @@
     "lat": 47.628337381825,
     "lng": -117.39993618701
   },
+  "address:719 W MAIN AVE": {
+    "address": "719 W Main Ave",
+    "lat": 47.658826036643,
+    "lng": -117.422976941868
+  },
   "address:803 E SHARP AVE": {
     "address": "803 E Sharp Ave",
     "lat": 47.669720162283,
@@ -377,6 +412,21 @@
   "at:47.630936,-117.363094": {
     "address": "",
     "checked": "2026-12-04",
+    "parcel": null
+  },
+  "at:47.631822,-117.464078": {
+    "address": "3551 W 25TH AVE",
+    "checked": "2026-12-05",
+    "parcel": "25264.0101"
+  },
+  "at:47.641547,-117.392414": {
+    "address": "1202 E 15TH AVE",
+    "checked": "2026-12-05",
+    "parcel": "35291.0730"
+  },
+  "at:47.641800,-117.388100": {
+    "address": "",
+    "checked": "2026-12-05",
     "parcel": null
   },
   "at:47.642217,-117.472603": {
@@ -424,6 +474,11 @@
     "checked": "2026-12-04",
     "parcel": "35191.3812"
   },
+  "at:47.652159,-117.442822": {
+    "address": "409 S CHESTNUT ST",
+    "checked": "2026-12-05",
+    "parcel": "25241.3412"
+  },
   "at:47.656477,-117.418708": {
     "address": "411 W 1ST AVE",
     "checked": "2026-12-04",
@@ -438,6 +493,16 @@
     "address": "",
     "checked": "2026-12-05",
     "parcel": null
+  },
+  "at:47.658826,-117.422977": {
+    "address": "719 W MAIN AVE",
+    "checked": "2026-12-05",
+    "parcel": "35183.3304"
+  },
+  "at:47.661468,-117.429705": {
+    "address": "1175 W SUMMIT PKWY",
+    "checked": "2026-12-05",
+    "parcel": "35183.0801"
   },
   "at:47.663773,-117.425947": {
     "address": "714 N MONROE ST",
@@ -464,15 +529,35 @@
     "checked": "2026-12-04",
     "parcel": "35093.1316"
   },
+  "at:47.678477,-117.359655": {
+    "address": "",
+    "checked": "2026-12-05",
+    "parcel": null
+  },
   "at:47.679755,-117.372726": {
     "address": "",
     "checked": "2026-12-04",
     "parcel": null
   },
+  "at:47.689618,-117.356290": {
+    "address": "3684 E GARNET AVE",
+    "checked": "2026-12-05",
+    "parcel": "35034.0329"
+  },
   "at:47.689619,-117.355478": {
     "address": "3714 E GARNET AVE",
     "checked": "2026-12-04",
     "parcel": "35034.0325"
+  },
+  "at:47.699120,-117.336715": {
+    "address": "4502 N CHRONICLE ST",
+    "checked": "2026-12-05",
+    "parcel": "35022.2002"
+  },
+  "at:47.706748,-117.365649": {
+    "address": "3014 E SANSON AVE",
+    "checked": "2026-12-05",
+    "parcel": "36343.0604"
   },
   "at:47.712821,-117.370598": {
     "address": "2739 E DALKE LN",
@@ -483,6 +568,11 @@
     "address": "1911 E LYONS AVE",
     "checked": "2026-12-05",
     "parcel": "36283.3914"
+  },
+  "at:47.721446,-117.380717": {
+    "address": "1919 E DEVOE AVE",
+    "checked": "2026-12-05",
+    "parcel": "36283.0132"
   },
   "permit:B24M0105PDEV": {
     "address": "808 E SPRAGUE AVE",

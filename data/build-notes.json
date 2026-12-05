@@ -1,23 +1,27 @@
 {
- "builtAt": "2026-12-05T18:48:20.625570+00:00",
+ "builtAt": "2026-12-05T19:23:48.565722+00:00",
  "projects": {
-  "B2607616BLDC": [
-   "MHIG Sinto Multi-Family: stage moved from Approved to Under Construction by the city's permit records (water meter permit filed since the building permit). Nothing to do unless that's wrong."
+  "city-b2404320bldc": [
+   "7601 Development-6 Fourplexes: you set the stage to Pre-Application; the city's permit records show Under Construction, so it's shown as Under Construction."
   ],
-  "B2606311BLDC": [
-   "37 E Everett Triplex: stage moved from Applied to Under Construction by the city's permit records (4 trade permit(s) issued since the building permit). Nothing to do unless that's wrong."
-  ],
-  "hand-7601-development-6-fourplexes": [
-   "7601 Development-6 Fourplexes: stage moved from Pre-Application to Under Construction by the city's permit records (17 trade permit(s) issued since the building permit). Nothing to do unless that's wrong."
-  ],
-  "monthly-b2503736": [
-   "Kodiak Lacey Townhomes: no parcel_id, and the city's permit map doesn't have B2503736, B2503737, B2503738, B2503739, B2503740, B2503741, B2503742, B2503743, B2503744. Fill lat/lng in by hand. Skipped."
-  ],
-  "hand-st-agnes-family-haven": [
-   "St. Agnes Family Haven: stage moved from Approved to Complete by the city's permit records (every building permit is finaled). Nothing to do unless that's wrong."
+  "city-b2513640bldc": [
+   "St. Agnes Family Haven: you set the stage to Approved; the city's permit records show Complete, so it's shown as Complete."
   ],
   "city-b2604501bldc": [
    "3203 E 27th Ave: you set the stage to Applied; the city's permit records show Under Construction, so it's shown as Under Construction."
+  ],
+  "city-b2607616bldc": [
+   "MHIG Sinto Multi-Family: you set the stage to Approved; the city's permit records show Under Construction, so it's shown as Under Construction."
+  ],
+  "city-b2610050bldr": [
+   "37 E Everett Triplex: you set the stage to Applied; the city's permit records show Under Construction, so it's shown as Under Construction."
+  ],
+  "monthly-b2503736": [
+   "Kodiak Lacey Townhomes: you set the stage to Applied; the city's permit records show Approved, so it's shown as Approved.",
+   "Kodiak Lacey Townhomes: the parcel under its pin (36331.3308, 2739 E DALKE LN) doesn't match \"2715 E Dalke\", so no parcel number was added."
+  ],
+  "city-b2406223bldc": [
+   "Lyons Multi-Family: you set the stage to Applied; the city's permit records show Complete, so it's shown as Complete."
   ],
   "city-b24m0008pdev": [
    "West Cora Multifamily: location cleared in the editor; pin moved to 316 W Cora Ave."
@@ -27,15 +31,6 @@
   ]
  },
  "other": [
-  "15th Ave Townhouses: no parcel_id, and the city's permit map doesn't have B25M0017PDEV. Fill lat/lng in by hand. Skipped.",
-  "15th & Helena Duplexes: no parcel_id, and the city's permit map doesn't have B25M0026PDEV. Fill lat/lng in by hand. Skipped.",
-  "Casa Mia: no parcel_id, and the city's permit map doesn't have B24M0152PDEV. Fill lat/lng in by hand. Skipped.",
-  "Chestnut St Apartments: no parcel_id, and the city's permit map doesn't have B25M0002PDEV. Fill lat/lng in by hand. Skipped.",
-  "Crescent Building COU: no parcel_id, and the city's permit map doesn't have B23M0059PDEV. Fill lat/lng in by hand. Skipped.",
-  "Red Band Apartments: no parcel_id, and the city's permit map doesn't have B22M0118PDEV. Fill lat/lng in by hand. Skipped.",
-  "River Ridge Apartments: no parcel_id, and the city's permit map doesn't have B23M0096PDEV. Fill lat/lng in by hand. Skipped.",
-  "Spokane Falls Multi-Family Mixed Use: no parcel_id, and the city's permit map doesn't have B22M0084PDEV. Fill lat/lng in by hand. Skipped.",
-  "Stirling Heights Townhomes (27 bldgs): no parcel_id, and the city's permit map doesn't have B26M0031PDEV. Fill lat/lng in by hand. Skipped.",
   "Monthly: Kendall Yards Mixed Use-Active Adult (200 units) has no street address. It's in the admin page's list to place by hand.",
   "Monthly: Canyon Bluff Apartments (168 units) has no street address. It's in the admin page's list to place by hand.",
   "Monthly: Stirling Heights Townhomes (27 bldgs) (111 units) has no street address. It's in the admin page's list to place by hand.",
@@ -51,6 +46,12 @@
   "Monthly: 15th Ave Townhouses (4 units) has no street address. It's in the admin page's list to place by hand.",
   "Monthly: 15th & Helena Duplexes (4 units) has no street address. It's in the admin page's list to place by hand.",
   "Monthly: couldn't place  at \"4411 N MANZO LN\". It's in the admin page's list to place by hand.",
+  "Anchor B2606311BLDC: the city's record is Withdrawn, so it's left off.",
+  "Anchor B2600350BLDC: joined The Crest at Riverview Apartments (same address (1777 E Upriver Dr)).",
+  "Anchor B22M0105PDEV: joined 5M Apartments Bldg A (same parcel (26252.0064)).",
+  "Anchor B23M0068PDEV: joined Clark 53rd (same address (3227 E 53rd Ave)).",
+  "Anchor B23M0096PDEV: couldn't be placed (no address); listed on /admin/.",
+  "Anchor B22M0084PDEV: couldn't be placed (no address); listed on /admin/.",
   "MFTE contract: added Woodbee Apartments (12 homes) from its contract. Hide it in the editor if it's already on the map under another address.",
   "MFTE contract: added Underhill Estates Lot 5 Fourplex (4 homes) from its contract. Hide it in the editor if it's already on the map under another address.",
   "MFTE contract: added 10th Ave Underhill Development (8 homes) from its contract. Hide it in the editor if it's already on the map under another address.",
@@ -64,7 +65,48 @@
   "Awards: The Collins Building isn't on the map and has no address to place it.",
   "Awards: Cornerstone Courtyard isn't on the map and has no address to place it.",
   "Awards: Chalice Place isn't on the map and has no address to place it.",
+  "Edit 2026/12/20261201T081122Z-city-b22m0084pdev-migrated.json for \"city-b22m0084pdev\": no project has that id or any of its permit numbers. Not applied.",
+  "Edit 2026/12/20261201T081207Z-city-b23m0096pdev-migrated.json for \"city-b23m0096pdev\": no project has that id or any of its permit numbers. Not applied.",
   "Edit 2026/12/20261204T021953Z-plat-york-duplexes-71d462.json for \"plat-york-duplexes\": no project has that id, and the edit lists no permit numbers. Not applied.",
-  "Edit 2026/12/20261204T021957Z-plat-york-duplexes-078bd9.json for \"plat-york-duplexes\": no project has that id, and the edit lists no permit numbers. Not applied."
+  "Edit 2026/12/20261204T021957Z-plat-york-duplexes-078bd9.json for \"plat-york-duplexes\": no project has that id, and the edit lists no permit numbers. Not applied.",
+  "38 projects left the map in this build (from 268 to 271). Check that a city service didn't fail.",
+  "No longer on the map: 37 E Everett Triplex (\"B2606311BLDC\", Under Construction on the last build). Nothing to do if that's expected.",
+  "No longer on the map: The Threshold (\"B2606909BLDC\", Applied on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Timberline Multi-Family (\"B2607178BLDC\", Applied on the last build). Nothing to do if that's expected.",
+  "No longer on the map: MHIG Sinto Multi-Family (\"B2607616BLDC\", Under Construction on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Cora Townhomes C (\"B2609572BLDC\", Applied on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Cora Townhomes B (\"B2609573BLDC\", Applied on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Cora Townhomes A (\"B2609576BLDC\", Applied on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Kendall Yards Podium (\"B2610856BLDC\", Applied on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Garnet 4-Plex (\"B2618273BLDC\", Applied on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Regal Infill (\"B26M0060PDEV\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Lincoln Street Lofts (\"B26M0062PDEV\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Broadway 1 & 2 (\"B26M0063PDEV\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: College Avenue Townhomes (\"B26M0075PDEV\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Montgomery Duplexes (\"B26M0087PDEV\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Northpointe Assisted Living (\"B26M0088PDEV\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Rud Mixed Use Building (\"B26M0111PDEV\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Riverside Village (\"B26M0117PDEV\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: UDV 1st Ave (\"B26M0119PDEV\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Beacon Hill 55+ Mixed Use Site (\"B26M0123PDEV\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: 007 Project (\"hand-007-project\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: 1018 E Desmet Ave (\"hand-1018-e-desmet-ave\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: 1777 E Upriver Dr (\"hand-1777-e-upriver-dr\", Approved on the last build). Nothing to do if that's expected.",
+  "No longer on the map: 25th Avenue Apartments (\"hand-25th-avenue-apartments\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: 636–642 S Pittsburg St (\"hand-636-642-s-pittsburg-st\", Approved on the last build). Nothing to do if that's expected.",
+  "No longer on the map: 7601 Development-6 Fourplexes (\"hand-7601-development-6-fourplexes\", Under Construction on the last build). Nothing to do if that's expected.",
+  "No longer on the map: 8301–8419 N Phoebe (\"hand-8301-8419-n-phoebe\", Complete on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Broadway Apartments (\"hand-broadway-apartments\", Applied on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Desmet Student Housing (\"hand-desmet-student-housing\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Garnet 4-Plex (\"hand-garnet-4-plex\", Applied on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Hifumi-en Housing (\"hand-hifumi-en-housing\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Legacy CO Khinda Apartments (\"hand-legacy-co-khinda-apartments\", Approved on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Lyons Multi-Family (\"hand-lyons-multi-family\", Applied on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Misty Townhomes (\"hand-misty-townhomes\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Palouse Landing (8 Fourplexes) (\"hand-palouse-landing-8-fourplexes\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Sanson 6-plexes (2) (\"hand-sanson-6-plexes-2\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: St. Agnes Family Haven (\"hand-st-agnes-family-haven\", Complete on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Summit 32 (\"hand-summit-32\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: The James Apartments COU/Addition (\"hand-the-james-apartments-cou-addition\", Applied on the last build). Nothing to do if that's expected."
  ]
 }

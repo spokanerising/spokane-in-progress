@@ -1,4 +1,367 @@
 {
+ "city-b25m0014pdev": [
+  {
+   "at": "2026-11-27T00:00:00Z",
+   "file": "2026/11/20261127T000000Z-city-b25m0014pdev-migrated.json",
+   "set": {
+    "name": "Cora Townhomes",
+    "description": "One fourplex of a set of three fourplexes on adjacent lots.",
+    "projectType": "Middle housing",
+    "developer": "Legacy Properties Spokane, LLC",
+    "architect": "Russell Page Architects",
+    "status": "Applied",
+    "units": 12,
+    "estCost": 1050000
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b25m0097pdev": [
+  {
+   "at": "2026-11-27T00:00:00Z",
+   "file": "2026/11/20261127T000000Z-city-b25m0097pdev-migrated.json",
+   "set": {
+    "name": "The Threshold",
+    "address": "1727 E Hartson Ave",
+    "description": "New 43-unit, 4-story apartment building and associated site improvements.",
+    "projectType": "Housing",
+    "developer": "CM Development & Construction",
+    "architect": "PRESS Architecture",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BCN&capID2=00000&capID3=00231&agencyCode=SPOKANE&IsToShowInspection=",
+    "stories": 4,
+    "sqft": 40457,
+    "status": "Applied",
+    "estCost": 3500000
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b2607178bldc": [
+  {
+   "at": "2026-11-27T00:00:00Z",
+   "file": "2026/11/20261127T000000Z-city-b2607178bldc-migrated.json",
+   "set": {
+    "name": "Timberline Multi-Family",
+    "address": "4911 S Freya St",
+    "description": "New 29-unit, three-story apartment building.",
+    "projectType": "Housing",
+    "developer": "CM Development & Construction",
+    "architect": "Mercier Architecture & Planning",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BCN&capID2=00000&capID3=00238&agencyCode=SPOKANE&IsToShowInspection=",
+    "stories": 3,
+    "sqft": 34890,
+    "status": "Applied",
+    "estCost": 3300000
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b2607616bldc": [
+  {
+   "at": "2026-11-27T00:00:00Z",
+   "file": "2026/11/20261127T000000Z-city-b2607616bldc-migrated.json",
+   "set": {
+    "name": "MHIG Sinto Multi-Family",
+    "address": "506 W Sinto Ave",
+    "description": "Three-story, nine-unit apartment building with parking.",
+    "projectType": "Middle housing",
+    "developer": "Ministry Housing Investment Group, LLC",
+    "architect": "Bernardo Wills",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BCN&capID2=00000&capID3=00248&agencyCode=SPOKANE&IsToShowInspection=",
+    "stories": 3,
+    "sqft": 8348,
+    "status": "Approved",
+    "estCost": 1165000
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  },
+  {
+   "at": "2026-12-03T07:02:37Z",
+   "file": "2026/12/20261203T070237Z-B2607616BLDC-85b7fd.json",
+   "set": {
+    "addPermits": [
+     "B2404031BLDC"
+    ]
+   },
+   "was": {},
+   "unset": [],
+   "note": "Added from the permit list (monthly permit report (Raw Data, as of 2026-03-01))"
+  }
+ ],
+ "city-b2610050bldr": [
+  {
+   "at": "2026-11-27T00:00:00Z",
+   "file": "2026/11/20261127T000000Z-city-b2610050bldr-migrated.json",
+   "set": {
+    "name": "37 E Everett Triplex",
+    "address": "37 E Everett Ave",
+    "description": "New triplex by an owner-builder in an R1 neighborhood.",
+    "projectType": "Middle housing",
+    "developer": "Rud Empire LLC",
+    "architect": "Mason",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BCN&capID2=00000&capID3=00216&agencyCode=SPOKANE&IsToShowInspection=",
+    "stories": 2,
+    "sqft": 4911,
+    "status": "Applied",
+    "addPermits": [
+     "B2606311BLDC"
+    ],
+    "units": 3,
+    "estCost": 600000
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b2610856bldc": [
+  {
+   "at": "2026-11-27T00:00:00Z",
+   "file": "2026/11/20261127T000000Z-city-b2610856bldc-migrated.json",
+   "set": {
+    "address": "1175 W Summit Pkwy",
+    "description": "New six-story multifamily building with 200 housing units, ground-floor commercial space, undeground parking, and a rooftop amenity area.",
+    "projectType": "Housing",
+    "developer": "SRM Development/Greenstone Homes",
+    "architect": "Urbal Architecture",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BCN&capID2=00000&capID3=00319&agencyCode=SPOKANE&IsToShowInspection=",
+    "stories": 8,
+    "sqft": 425830,
+    "parking": 364,
+    "status": "Applied",
+    "estCost": 70907175
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b2618273bldc": [
+  {
+   "at": "2026-11-27T00:00:00Z",
+   "file": "2026/11/20261127T000000Z-city-b2618273bldc-migrated.json",
+   "set": {
+    "name": "Garnet 4-Plex",
+    "address": "3714 E Garnet Ave",
+    "description": "New two-story fourplex, owner/builder.",
+    "projectType": "Middle housing",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BCN&capID2=00000&capID3=00510&agencyCode=SPOKANE&IsToShowInspection=",
+    "stories": 2,
+    "status": "Applied"
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b26m0060pdev": [
+  {
+   "at": "2026-11-27T00:00:00Z",
+   "file": "2026/11/20261127T000000Z-city-b26m0060pdev-migrated.json",
+   "set": {
+    "address": "3505 S Regal St",
+    "description": "Demolition of an existing single-family residence and construction of a new, 3- or 4-story apartment building in its place, with 18-24 units depending on the number of floors the developer ultimately chooses to construct.",
+    "projectType": "Housing",
+    "architect": "Trek Architecture",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00060&agencyCode=SPOKANE&IsToShowInspection=",
+    "stories": 3,
+    "sqft": 12468,
+    "parking": 6,
+    "status": "Pre-Application",
+    "units": 18,
+    "estCost": 3000000
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b26m0062pdev": [
+  {
+   "at": "2026-11-27T00:00:00Z",
+   "file": "2026/11/20261127T000000Z-city-b26m0062pdev-migrated.json",
+   "set": {
+    "name": "Lincoln Street Lofts",
+    "address": "170 S Lincoln St",
+    "description": "Conversion of an old office building into a dormitory for travel nurses. This is an SRO-style development.",
+    "projectType": "Housing",
+    "developer": "Swanson Enterprise LLC",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00062&agencyCode=SPOKANE&IsToShowInspection=",
+    "stories": 1,
+    "sqft": 4377,
+    "status": "Pre-Application",
+    "units": 10,
+    "estCost": 100000
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b26m0063pdev": [
+  {
+   "at": "2026-11-27T00:00:00Z",
+   "file": "2026/11/20261127T000000Z-city-b26m0063pdev-migrated.json",
+   "set": {
+    "address": "1229 W Broadway Ave",
+    "description": "Two eightplexes, to be constructed one at a time.",
+    "projectType": "Housing",
+    "developer": "McQixy Investments LLC",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00063&agencyCode=SPOKANE&IsToShowInspection=",
+    "status": "Pre-Application",
+    "units": 16,
+    "estCost": 1300000
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b26m0075pdev": [
+  {
+   "at": "2026-11-27T00:00:00Z",
+   "file": "2026/11/20261127T000000Z-city-b26m0075pdev-migrated.json",
+   "set": {
+    "name": "College Avenue Townhomes",
+    "address": "1823 W College Ave",
+    "description": "Four townhouses on one lot, with a separate four-car garage.",
+    "projectType": "Middle housing",
+    "developer": "McQixy Investments LLC",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00075&agencyCode=SPOKANE&IsToShowInspection=",
+    "stories": 3,
+    "sqft": 3200,
+    "parking": 4,
+    "status": "Pre-Application",
+    "units": 4,
+    "estCost": 1500000
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b26m0087pdev": [
+  {
+   "at": "2026-11-27T00:00:00Z",
+   "file": "2026/11/20261127T000000Z-city-b26m0087pdev-migrated.json",
+   "set": {
+    "name": "Montgomery Duplexes",
+    "address": "3450 E Montgomery Ave",
+    "description": "Two duplexes, for four total units, which would be developed by the owner-occupant of an adjacent parcel.",
+    "projectType": "Middle housing",
+    "developer": "Michael Krupko",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00087&agencyCode=SPOKANE&IsToShowInspection=",
+    "stories": 2,
+    "sqft": 5400,
+    "parking": 2,
+    "status": "Pre-Application",
+    "lat": 47.678477,
+    "lng": -117.359655,
+    "estCost": 486000
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b26m0088pdev": [
+  {
+   "at": "2026-11-27T00:00:00Z",
+   "file": "2026/11/20261127T000000Z-city-b26m0088pdev-migrated.json",
+   "set": {
+    "address": "9641 N Nevada St",
+    "description": "Small assisted living facility estimated at $5 million valuation. Estimated to start construction in March 2027.",
+    "projectType": "Housing",
+    "developer": "Cedar Creek LLC",
+    "architect": "HDG Architecture",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00088&agencyCode=SPOKANE&IsToShowInspection=",
+    "sqft": 11000,
+    "status": "Pre-Application",
+    "lat": 47.745556,
+    "lng": -117.397641,
+    "estCost": 5000000
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b26m0111pdev": [
+  {
+   "at": "2026-11-27T00:00:00Z",
+   "file": "2026/11/20261127T000000Z-city-b26m0111pdev-migrated.json",
+   "set": {
+    "name": "Rud Mixed Use Building",
+    "address": "1601 N Monroe St",
+    "description": "Three-story mixed-use building.",
+    "projectType": "Housing",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00111&agencyCode=SPOKANE&IsToShowInspection=",
+    "stories": 3,
+    "status": "Pre-Application"
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b26m0117pdev": [
+  {
+   "at": "2026-11-27T00:00:00Z",
+   "file": "2026/11/20261127T000000Z-city-b26m0117pdev-migrated.json",
+   "set": {
+    "address": "5338 W Rifle Club Ct",
+    "description": "Rebuilding a sixplex lost in the recent fires.",
+    "projectType": "Middle housing",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00117&agencyCode=SPOKANE&IsToShowInspection=",
+    "status": "Pre-Application"
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b26m0119pdev": [
+  {
+   "at": "2026-11-27T00:00:00Z",
+   "file": "2026/11/20261127T000000Z-city-b26m0119pdev-migrated.json",
+   "set": {
+    "address": "1801 E 1st Ave",
+    "description": "Four-story, 24-unit apartment building with a rated breezeway and two exit stairs; parking and trash enclosure off the alley.",
+    "projectType": "Housing",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00119&agencyCode=SPOKANE&IsToShowInspection=",
+    "stories": 4,
+    "status": "Pre-Application",
+    "units": 24
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b26m0123pdev": [
+  {
+   "at": "2026-11-27T00:00:00Z",
+   "file": "2026/11/20261127T000000Z-city-b26m0123pdev-migrated.json",
+   "set": {
+    "name": "Beacon Hill 55+ Mixed Use Site",
+    "description": "Proposed 55+ mixed-use project of 12 buildings: commercial retail, townhomes, stacked flats, single-family homes and multifamily apartments.",
+    "projectType": "Housing",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00123&agencyCode=SPOKANE&IsToShowInspection=",
+    "status": "Pre-Application"
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
  "city-b26m0015pdev": [
   {
    "at": "2026-11-27T19:17:05Z",
@@ -123,6 +486,66 @@
    },
    "unset": [],
    "note": ""
+  }
+ ],
+ "city-b2610907bldc": [
+  {
+   "at": "2026-11-28T05:52:43Z",
+   "file": "2026/11/20261128T055243Z-city-b2610907bldc-migrated.json",
+   "set": {
+    "name": "Legacy CO Khinda Apartments",
+    "address": "3133 N Stuart",
+    "description": "Legacy CO /Change of use from SFR to 4 Unit Apartment Building to include Life/fire safety and property maintenance corrections as redlined on plans.",
+    "projectType": "Fourplex",
+    "status": "Approved",
+    "sourceUrls": [
+     "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-08-02.pdf"
+    ]
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "monthly-b2503736": [
+  {
+   "at": "2026-11-28T05:54:36Z",
+   "file": "2026/11/20261128T055436Z-monthly-b2503736-migrated.json",
+   "set": {
+    "address": "2715 E Dalke",
+    "status": "Applied",
+    "addPermits": [
+     "B2503737",
+     "B2503738",
+     "B2503739",
+     "B2503740",
+     "B2503741",
+     "B2503742",
+     "B2503743",
+     "B2503744"
+    ]
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b2513640bldc": [
+  {
+   "at": "2026-11-28T05:56:38Z",
+   "file": "2026/11/20261128T055638Z-city-b2513640bldc-migrated.json",
+   "set": {
+    "address": "701 S Government",
+    "projectType": "Apartments",
+    "developer": "Catholic Charities of Eastern Washington",
+    "architect": "Architecture All Forms",
+    "stories": 3,
+    "status": "Approved",
+    "estCost": 23000000
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
   }
  ],
  "city-b2615342bldc": [
@@ -625,7 +1048,7 @@
    "note": ""
   }
  ],
- "hand-7601-development-6-fourplexes": [
+ "city-b2404320bldc": [
   {
    "at": "2026-11-28T23:14:31Z",
    "file": "2026/11/20261128T231431Z-city-b2404320bldc-8be2e7.json",
@@ -649,6 +1072,22 @@
    },
    "unset": [],
    "note": ""
+  },
+  {
+   "at": "2026-12-05T08:45:04Z",
+   "file": "2026/12/20261205T084504Z-city-b2404320bldc-migrated.json",
+   "set": {
+    "name": "7601 Development-6 Fourplexes",
+    "address": "7650 N A St",
+    "description": "7601 DEVELOPMENT- New Address of 7650 North A St. Demolition of existing structure and short plat with multifamily construction on each lot",
+    "status": "Pre-Application",
+    "lat": 47.727324,
+    "lng": -117.453847,
+    "units": 24
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
   }
  ],
  "city-b2606433bldr": [
@@ -801,6 +1240,141 @@
    "note": ""
   }
  ],
+ "city-b26m0031pdev": [
+  {
+   "at": "2026-12-01T08:06:24Z",
+   "file": "2026/12/20261201T080624Z-city-b26m0031pdev-migrated.json",
+   "set": {
+    "description": "27 townhome buildings with a total of 111 homes.",
+    "status": "Pre-Application",
+    "addPermits": [
+     "B26M0031PDEV"
+    ],
+    "units": 111
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b24m0105pdev": [
+  {
+   "at": "2026-12-01T08:07:02Z",
+   "file": "2026/12/20261201T080702Z-city-b24m0105pdev-migrated.json",
+   "set": {
+    "status": "Pre-Application",
+    "units": 64
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b21m0114pdev": [
+  {
+   "at": "2026-12-01T08:08:36Z",
+   "file": "2026/12/20261201T080836Z-city-b21m0114pdev-migrated.json",
+   "set": {
+    "address": "926 E 8th Ave",
+    "status": "Pre-Application",
+    "estCost": 13350000
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "monthly-b2600350": [
+  {
+   "at": "2026-12-01T08:09:17Z",
+   "file": "2026/12/20261201T080917Z-monthly-b2600350-migrated.json",
+   "set": {
+    "address": "1777 E Upriver Dr",
+    "status": "Approved"
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b24m0152pdev": [
+  {
+   "at": "2026-12-01T08:09:32Z",
+   "file": "2026/12/20261201T080932Z-city-b24m0152pdev-migrated.json",
+   "set": {
+    "status": "Pre-Application",
+    "addPermits": [
+     "B24M0152PDEV"
+    ],
+    "units": 12
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b25m0002pdev": [
+  {
+   "at": "2026-12-01T08:09:43Z",
+   "file": "2026/12/20261201T080943Z-city-b25m0002pdev-migrated.json",
+   "set": {
+    "status": "Pre-Application",
+    "addPermits": [
+     "B25M0002PDEV"
+    ],
+    "units": 9
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b25m0017pdev": [
+  {
+   "at": "2026-12-01T08:09:56Z",
+   "file": "2026/12/20261201T080956Z-city-b25m0017pdev-migrated.json",
+   "set": {
+    "status": "Pre-Application",
+    "addPermits": [
+     "B25M0017PDEV"
+    ],
+    "units": 4
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b2510088bldc": [
+  {
+   "at": "2026-12-01T08:11:51Z",
+   "file": "2026/12/20261201T081151Z-city-b2510088bldc-migrated.json",
+   "set": {
+    "name": "The James Apartments COU/Addition",
+    "address": "1503 S RUSTLE ST",
+    "status": "Applied"
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b23m0059pdev": [
+  {
+   "at": "2026-12-01T08:12:52Z",
+   "file": "2026/12/20261201T081252Z-city-b23m0059pdev-migrated.json",
+   "set": {
+    "status": "Pre-Application",
+    "addPermits": [
+     "B23M0059PDEV"
+    ],
+    "units": 90
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
  "plat-hartson-unit-lot-subdivision": [
   {
    "at": "2026-12-03T07:01:46Z",
@@ -830,18 +1404,58 @@
    "note": "Added from the permit list (monthly permit report (PDEV-MFTEs, as of 2026-03-01))"
   }
  ],
- "B2607616BLDC": [
+ "city-b24m0128pdev": [
   {
-   "at": "2026-12-03T07:02:37Z",
-   "file": "2026/12/20261203T070237Z-B2607616BLDC-85b7fd.json",
+   "at": "2026-12-03T07:04:11Z",
+   "file": "2026/12/20261203T070411Z-city-b24m0128pdev-migrated.json",
    "set": {
-    "addPermits": [
-     "B2404031BLDC"
-    ]
+    "name": "25th Avenue Apartments",
+    "address": "1749 W 25th Ave",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00128&agencyCode=SPOKANE&IsToShowInspection=",
+    "status": "Pre-Application",
+    "lat": 47.631765,
+    "lng": -117.439468,
+    "units": 8
    },
    "was": {},
    "unset": [],
-   "note": "Added from the permit list (monthly permit report (Raw Data, as of 2026-03-01))"
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b26m0042pdev": [
+  {
+   "at": "2026-12-04T02:10:48Z",
+   "file": "2026/12/20261204T021048Z-city-b26m0042pdev-migrated.json",
+   "set": {
+    "name": "Desmet Student Housing",
+    "address": "3918 N Post St",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00042&agencyCode=SPOKANE&IsToShowInspection=",
+    "status": "Pre-Application",
+    "lat": 47.694051,
+    "lng": -117.422949
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b24m0137pdev": [
+  {
+   "at": "2026-12-04T02:11:21Z",
+   "file": "2026/12/20261204T021121Z-city-b24m0137pdev-migrated.json",
+   "set": {
+    "name": "1018 E Desmet Ave",
+    "address": "1018 E Desmet Ave",
+    "description": "3-Story Fourplex",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00137&agencyCode=SPOKANE&IsToShowInspection=",
+    "stories": 3,
+    "status": "Pre-Application",
+    "lat": 47.66719,
+    "lng": -117.394368
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
   }
  ],
  "plat-minnehaha-park-homes": [
@@ -857,6 +1471,24 @@
    "was": {},
    "unset": [],
    "note": "Added from the permit list (monthly permit report (Raw Data, as of 2026-08-01))"
+  }
+ ],
+ "city-b24m0056pdev": [
+  {
+   "at": "2026-12-04T02:13:20Z",
+   "file": "2026/12/20261204T021320Z-city-b24m0056pdev-migrated.json",
+   "set": {
+    "name": "Misty Townhomes",
+    "address": "1507 E Cataldo Ave",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00056&agencyCode=SPOKANE&IsToShowInspection=",
+    "status": "Pre-Application",
+    "lat": 47.666711,
+    "lng": -117.388248,
+    "units": 16
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
   }
  ],
  "city-b2503883elec": [
@@ -1005,6 +1637,190 @@
    "was": {},
    "unset": [],
    "note": "Added from the permit list (monthly permit report (PDEV-MFTEs, as of 2026-03-01))"
+  }
+ ],
+ "city-b24m0040pdev": [
+  {
+   "at": "2026-12-05T08:44:06Z",
+   "file": "2026/12/20261205T084406Z-city-b24m0040pdev-migrated.json",
+   "set": {
+    "name": "Palouse Landing (8 Fourplexes)",
+    "address": "3227 E 53rd AVE",
+    "description": "PALOUSE LANDING ON 53RD Short Plat existing parcels into 8 BOCA 4plex lots and one remainder lot.  Phase 2 of project would be a plat to create additional townhome units.",
+    "status": "Pre-Application",
+    "lat": 47.605866,
+    "lng": -117.363023,
+    "units": 32
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b23m0054pdev": [
+  {
+   "at": "2026-12-05T08:45:33Z",
+   "file": "2026/12/20261205T084533Z-city-b23m0054pdev-migrated.json",
+   "set": {
+    "name": "Sanson 6-plexes (2)",
+    "address": "3014 E Sanson Ave",
+    "description": "3014 E. SANSON 6-PLEX Demolish existing structure and build two 6 plexes on the lot.",
+    "status": "Pre-Application",
+    "lat": 47.706748,
+    "lng": -117.365649
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b2618265bldc": [
+  {
+   "at": "2026-12-05T08:47:03Z",
+   "file": "2026/12/20261205T084703Z-city-b2618265bldc-migrated.json",
+   "set": {
+    "name": "Garnet 4-Plex",
+    "address": "3684 E Garnet Ave",
+    "description": "New 2 story 4-plex. Owner/Builder.",
+    "stories": 2,
+    "status": "Applied",
+    "lat": 47.689618,
+    "lng": -117.35629,
+    "addPermits": [
+     "B2618268BLDC",
+     "B2618269BLDC",
+     "B2618272BLDC"
+    ],
+    "units": 16
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b2603667bldr": [
+  {
+   "at": "2026-12-05T08:47:14Z",
+   "file": "2026/12/20261205T084714Z-city-b2603667bldr-migrated.json",
+   "set": {
+    "name": "636–642 S Pittsburg St",
+    "address": "636 S Pittsburg St",
+    "description": "New Residential Attached Townhome- 3 Bedrooms with Covered Deck and Air Conditioning Plan Review Captured under PROJ-26-0010",
+    "projectType": "Townhomes",
+    "status": "Approved",
+    "lat": 47.648416,
+    "lng": -117.384621,
+    "addPermits": [
+     "B2603668BLDR",
+     "B2603669BLDR",
+     "B2603670BLDR"
+    ],
+    "units": 4
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b24m0010pdev": [
+  {
+   "at": "2026-12-05T08:47:21Z",
+   "file": "2026/12/20261205T084721Z-city-b24m0010pdev-migrated.json",
+   "set": {
+    "address": "2471 W Clarke Ave",
+    "description": "Construct a 32 unit Multi-Family building.",
+    "status": "Pre-Application",
+    "lat": 47.65816,
+    "lng": -117.448763
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b2402843bldc": [
+  {
+   "at": "2026-12-05T08:47:31Z",
+   "file": "2026/12/20261205T084731Z-city-b2402843bldc-migrated.json",
+   "set": {
+    "address": "1324 W Broadway Ave",
+    "status": "Applied",
+    "lat": 47.664616,
+    "lng": -117.432247
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b2406223bldc": [
+  {
+   "at": "2026-12-05T08:47:41Z",
+   "file": "2026/12/20261205T084741Z-city-b2406223bldc-migrated.json",
+   "set": {
+    "name": "Lyons Multi-Family",
+    "address": "1911 E Lyons Ave",
+    "description": "New 3 story 6-plex residential building & site work for all 13 buildings. Owner/Builder - Can't sell within 1 year of CO.",
+    "stories": 3,
+    "status": "Applied",
+    "lat": 47.718736,
+    "lng": -117.381824,
+    "addPermits": [
+     "B2406224BLDC",
+     "B2406226BLDC",
+     "B2406227BLDC",
+     "B2406228BLDC",
+     "B2406229BLDC",
+     "B2406230BLDC",
+     "B2406231BLDC",
+     "B2406232BLDC",
+     "B2406233BLDC",
+     "B2406234BLDC",
+     "B2406237BLDC",
+     "B2406238BLDC"
+    ],
+    "units": 78
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b2518530bldr": [
+  {
+   "at": "2026-12-05T08:47:50Z",
+   "file": "2026/12/20261205T084750Z-city-b2518530bldr-migrated.json",
+   "set": {
+    "name": "8301–8419 N Phoebe",
+    "address": "8419 N Phoebe",
+    "description": "Alteration to create ADU - Attached with 755 Sq Ft - Convert unfinished basement to one bedroom ADU. No changes to existing foundation, framing, windows or doors.",
+    "projectType": "House + ADU",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=01249&agencyCode=SPOKANE&IsToShowInspection=",
+    "status": "Complete",
+    "sourceUrls": [
+     "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-01-04.pdf"
+    ],
+    "lat": 47.734929,
+    "lng": -117.477072,
+    "addPermits": [
+     "B2518531BLDR",
+     "B2518532BLDR",
+     "B2518533BLDR",
+     "B2518534BLDR",
+     "B2518535BLDR",
+     "B2518536BLDR",
+     "B2518537BLDR",
+     "B2518538BLDR",
+     "B2518539BLDR",
+     "B2518540BLDR",
+     "B2518541BLDR"
+    ],
+    "units": 12,
+    "estCost": 240000
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
   }
  ]
 }
