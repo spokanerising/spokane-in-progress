@@ -50,6 +50,17 @@ async function prerendered(context) {
   }
 }
 
+// /p/<id>/full.html is the chunk of a project page the map panel loads, not
+// a page. Search engines are told not to list it, so it can't compete with
+// the real page.
+const FRAGMENT = /^\/p\/[^/]+\/full(\.html)?$/;
+
+function noindex(res) {
+  const out = new Response(res.body, res);
+  out.headers.set("x-robots-tag", "noindex");
+  return out;
+}
+
 export async function onRequest(context) {
   const path = new URL(context.request.url).pathname;
   if (path !== "/robots.txt" && isTrainingBot(context.request.headers.get("user-agent"))) {
@@ -59,5 +70,6 @@ export async function onRequest(context) {
     });
   }
   if (context.request.method === "GET" && PRERENDERED.has(path)) return prerendered(context);
+  if (FRAGMENT.test(path)) return noindex(await context.next());
   return context.next();
 }

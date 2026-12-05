@@ -13,6 +13,13 @@
 /vendor/*
   Cache-Control: public, max-age=31536000, immutable
 
+# The map panel's chunk of each project page: not a page, so not for search
+# results. (functions/_middleware.js sets the same header.)
+/p/:id/full.html
+  X-Robots-Tag: noindex
+/p/:id/full
+  X-Robots-Tag: noindex
+
 # Share cards. A changed card gets a new name (card-<hash>.jpg).
 /p/*.jpg
   Cache-Control: public, max-age=31536000, immutable

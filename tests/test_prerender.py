@@ -102,8 +102,10 @@ const r2 = await mw.onRequest(ctx("/stats", new Response("nope", { status: 404 }
 const r3 = await mw.onRequest(ctx("/stats", new Response("{bad json")));
 const r4 = await mw.onRequest(ctx("/p/x/", good()));
 const r5 = await mw.onRequest(ctx("/stats", good(), "HEAD"));
+const r6 = await mw.onRequest(ctx("/p/x/full.html", good()));
+const r7 = await mw.onRequest(ctx("/p/x/full", good()));
 console.log(JSON.stringify({ filled: await r1.text(), etag: r1.headers.get("etag"), len: r1.headers.get("content-length"),
-  missing: await r2.text(), bad: await r3.text(), other: await r4.text(), head: await r5.text(), seen,
+  missing: await r2.text(), bad: await r3.text(), other: await r4.text(), head: await r5.text(), seen, frag: [r6.headers.get("x-robots-tag"), r7.headers.get("x-robots-tag"), r4.headers.get("x-robots-tag"), await r6.text() === page],
   js_fill: mw.fill(page, blocks) }));
 """)
 res = subprocess.run(["node", "t.mjs"], cwd=d, capture_output=True, text=True, timeout=60)
@@ -115,6 +117,7 @@ check(out["filled"] == py and out["etag"] is None and out["len"] is None, "middl
 check(out["missing"] == stats_html and out["bad"] == stats_html, "no data/prerender.json, or a broken one: the page as it is")
 check(out["other"] == stats_html and out["head"] == stats_html, "other pages and HEAD requests pass through")
 check(out["seen"][:3] == [None, None, None], "asks for the whole page (no If-None-Match)")
+check(out["frag"] == ["noindex", "noindex", None, True], f"the panel's full.html chunks are noindex, pages aren't: {out['frag']}")
 shutil.rmtree(d)
 
 # ---- project and area pages: JSON-LD, sitemap dates ---------------------------
