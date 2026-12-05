@@ -9,7 +9,7 @@ hands the rows here. This module:
      address, neighborhood and the permit's own status;
   2. drops what doesn't belong: summary rows, permits that were withdrawn or
      finished before 2026, and detached single-family houses (counting those
-     is issue 123). Houses that come with an ADU stay;
+     is issue 123) and lone ADUs (the ADUs layer, Dec. 4, 2026). Houses that come with an ADU stay;
   3. groups permits into projects: a shared project name in the description
      ("... for Kodiak Lacey Townhouses"), a shared parcel or address, a plat,
      or small attached buildings filed together on the same street;
@@ -431,7 +431,12 @@ def confidence(item):
 
 
 def in_scope(members):
+    """Lone houses and lone ADUs belong in the map's Houses and ADUs layers
+    (houses.py; ADUs since the Dec. 4, 2026 decision), not this list. A house
+    with its ADU, or several ADUs grouped as one project, stays."""
     kinds = {m["_kind"] for m in members}
+    if kinds <= {"house", "adu"} and len(members) == 1:
+        return False
     return bool(kinds - {"house"})
 
 
@@ -648,11 +653,12 @@ def finish(rows, records, projects, skipped, review_items=(), plats=None, today=
         kept.append(row)
 
     items = []
-    houses = 0
     for members in group(kept, plats):
         if not in_scope(members):
-            houses += len(members)
-            report["droppedPermits"].setdefault("detached single-family houses (issue 123)", []).extend(m["key"] for m in members)
+            why = ("lone ADUs (the ADUs layer)" if {m["_kind"] for m in members} == {"adu"}
+                   else "detached single-family houses (issue 123)")
+            report["dropped"][why] = report["dropped"].get(why, 0) + len(members)
+            report["droppedPermits"].setdefault(why, []).extend(m["key"] for m in members)
             continue
         if any(m["key"] in skipped or set(m["permits"]) & skipped for m in members):
             report["dropped"]["projects you skipped"] = report["dropped"].get("projects you skipped", 0) + 1
@@ -663,8 +669,6 @@ def finish(rows, records, projects, skipped, review_items=(), plats=None, today=
         item = merge(members)
         item["found"] = evidence(item, members, refs)
         items.append(item)
-    if houses:
-        report["dropped"]["detached single-family houses (issue 123)"] = houses
 
     unplaced = [{"id": f["key"][5:].lower(), "name": f["name"], "address": f.get("address") or "",
                  "parcelId": f.get("parcelId") or "", "url": f.get("url") or ""}

@@ -165,6 +165,9 @@ check(typed(description="New SFR and attached ADU", units=2)["buildingType"] == 
 check(typed(units=1, fields=[{"label": "Type", "value": "House + ADU"}])["buildingType"] == "ADU", "a one-home House + ADU is an ADU")
 check(typed(units=1, fields=[{"label": "Type", "value": "ADU"}])["buildingTypeInferred"] is False, "ADU typed by hand")
 check(not typed(description="New detached ADU", units=1)["middleHousing"], "ADUs aren't middle housing")
+rb = lambda notes: houses.kind_of({"type": "Residential Building Permit", "notes": notes})
+check(rb("New ADU - detached-NORTHWEST CONST/REMODELING LLC") == "adu", "a builder named 'Remodeling' still builds a new ADU")
+check(rb("Internal ADU Remodel") is None, "remodeling an ADU isn't a new home")
 
 from harness import make_site, wire, SITE
 from playwright.sync_api import sync_playwright
