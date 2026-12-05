@@ -1,0 +1,61 @@
+name: Rewrite descriptions (dry run)
+
+# Issue 204, phase 0. An open model on Cloudflare Workers AI rewrites the city's
+# project descriptions (describe_ai.py) and saves a side-by-side comparison in
+# data/description-dry-run.md. The site doesn't use the rewrites yet.
+# Needs the CF_AI_TOKEN secret and the CF_ACCOUNT_ID variable. Runs only from
+# the "Run workflow" button. Rewrites are cached, so a second run only sends
+# new or changed text.
+
+on:
+  workflow_dispatch:
+    inputs:
+      models:
+        description: "Workers AI models, comma-separated"
+        default: "@cf/meta/llama-3.1-8b-instruct-fp8-fast,@cf/qwen/qwen3-30b-a3b-fp8"
+      limit:
+        description: "Only the first N projects (blank = all)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: describe
+  cancel-in-progress: false
+
+jobs:
+  describe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
+      CF_ACCOUNT_ID: ${{ vars.CF_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Rewrite the descriptions
+        env:
+          MODELS: ${{ inputs.models }}
+          LIMIT: ${{ inputs.limit }}
+        run: python3 describe_ai.py --dry-run --models "$MODELS" ${LIMIT:+--limit "$LIMIT"}
+      - name: Save the comparison
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          for try in 1 2 3; do
+            git add data/description-dry-run.md data/description-dry-run.json data/description-rewrites.json
+            git diff --staged --quiet && { echo "Nothing changed."; exit 0; }
+            git commit --quiet -m "Description rewrites: dry run (#204)"
+            if git pull --quiet --rebase origin "$GITHUB_REF_NAME" && git push --quiet origin "HEAD:$GITHUB_REF_NAME"; then
+              echo "Saved on try $try."; exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            git reset --quiet --soft "origin/$GITHUB_REF_NAME" 2>/dev/null || true
+            sleep 10
+          done
+          echo "::error::Couldn't save the comparison after 3 tries."; exit 1
