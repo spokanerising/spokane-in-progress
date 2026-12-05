@@ -228,7 +228,7 @@ with sync_playwright() as pw:
     fix = pg.locator(".pfoot__fix a").get_attribute("href")
     check(fix.startswith("mailto:spokanerising@gmail.com?subject=Correction"), fix)
     foot = pg.locator(".pfoot").inner_text()
-    check("This page displays available information at the time of project entry." in foot, foot)
+    check("Compiled from public records, which can be incomplete or out of date. Confirm details with the City of Spokane before relying on them." in foot, foot)
     pg.screenshot(path=os.path.join(SHOTS, "project-desktop.png"))
 
     # Closing removes the satellite map.
