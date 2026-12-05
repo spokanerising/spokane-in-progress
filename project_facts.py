@@ -42,7 +42,7 @@ EST_TITLE = "Estimated from permit records. See About for how."
 # Glossary ids (glossary.js) for values in the data.
 GLOSS_STAGE = {"Pre-Application": "pre-application", "Applied": "applied", "Approved": "approved",
                "Under Construction": "under-construction", "Complete": "complete", "Stalled": "stalled"}
-GLOSS_TYPE = {"Townhomes": "townhomes", "Cottage housing": "cottage-housing", "House + ADU": "adu",
+GLOSS_TYPE = {"Townhomes": "townhomes", "Cottage housing": "cottage-housing", "House + ADU": "house-adu", "ADU": "adu",
               "Conversion or addition": "conversion", "Senior & group living": "senior-group",
               "Middle housing": "middle-housing", "Short plat": "short-plat"}
 

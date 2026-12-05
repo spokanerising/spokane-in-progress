@@ -155,6 +155,17 @@ check(sum(b["homes"] for b in t["city"].values()) ==
       sum(p["units"] or 0 for p in projects) + len(rows), "homes = project homes + houses + ADUs")
 
 # ---- the site: one set of numbers everywhere ---------------------------------
+# House + ADU is two new homes; an ADU added where a house stands is one,
+# labeled ADU, whatever the words, the type column or the permit queue said.
+import housing_types as HT
+def typed(**kw):
+    return HT.classify_all([dict({"name": "x", "description": "", "fields": [], "permits": []}, **kw)])[0]
+check(typed(description="New detached ADU", units=1)["buildingType"] == "ADU", "a lone ADU: ADU")
+check(typed(description="New SFR and attached ADU", units=2)["buildingType"] == "House + ADU", "a new house and ADU: House + ADU")
+check(typed(units=1, fields=[{"label": "Type", "value": "House + ADU"}])["buildingType"] == "ADU", "a one-home House + ADU is an ADU")
+check(typed(units=1, fields=[{"label": "Type", "value": "ADU"}])["buildingTypeInferred"] is False, "ADU typed by hand")
+check(not typed(description="New detached ADU", units=1)["middleHousing"], "ADUs aren't middle housing")
+
 from harness import make_site, wire, SITE
 from playwright.sync_api import sync_playwright
 

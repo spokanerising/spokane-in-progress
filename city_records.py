@@ -686,7 +686,7 @@ def name_for(records, units, address):
             if stem and not GENERIC.match(stem) and len(stem) > 3:
                 return nice_case(stem)
     kinds = " ".join(r["notes"].lower() for r in records)
-    kind = ("House + ADU" if "adu" in kinds else
+    kind = (("House + ADU" if (units or 0) >= 2 else "ADU") if "adu" in kinds else
             "Duplex" if units == 2 and "duplex" in kinds else
             "Duplexes" if "duplex" in kinds else
             "Townhomes" if re.search(r"town|attached|zero lot", kinds) else "Multifamily")

@@ -42,7 +42,7 @@
     "Under Construction": "under-construction", Complete: "complete", Stalled: "stalled",
   };
   const TYPE = {
-    Townhomes: "townhomes", "Cottage housing": "cottage-housing", "House + ADU": "house-adu",
+    Townhomes: "townhomes", "Cottage housing": "cottage-housing", "House + ADU": "house-adu", ADU: "adu",
     "Conversion or addition": "conversion", "Senior & group living": "senior-group", "Middle housing": "middle-housing",
   };
   const KIND = {

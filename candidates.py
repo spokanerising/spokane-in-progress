@@ -374,7 +374,9 @@ def merge(members):
         "reportUrl": pick("reportUrl"),
         "url": pick("url"),
         "neighborhood": pick("neighborhood"),
-        "projectType": ("House + ADU" if kinds & {"adu", "house_adu"} else
+        # House + ADU only when both are new (two homes); an ADU alone is one.
+        "projectType": ("House + ADU" if "house_adu" in kinds or ("adu" in kinds and sum(units) >= 2) else
+                        "ADU" if "adu" in kinds else
                         "Townhomes" if "attached" in kinds else ""),
         "onCityMap": any(m.get("onCityMap") for m in members),
     }
@@ -419,7 +421,7 @@ def confidence(item):
         why.append("homes read from the description")
     if not item.get("parcelId"):
         why.append("no parcel")
-    if (item.get("units") or 0) < 2 and item.get("projectType") != "House + ADU":
+    if (item.get("units") or 0) < 2 and item.get("projectType") not in ("House + ADU", "ADU"):
         why.append("one home")
     if NOT_NEW.search(f"{item.get('name', '')} {item.get('description', '')}"):
         why.append("may not be new homes")
@@ -699,7 +701,7 @@ def finish(rows, records, projects, skipped, review_items=(), plats=None, today=
     report["confidence"] = {k: sum(1 for i in items if i["confidence"] == k) for k in ("sure", "likely", "hand")}
     report["autoPublish"] = {"on": AUTO_PUBLISH, "reviewBy": REVIEW_BY}
     report["byType"] = {t or "other": sum(1 for i in items if (i.get("projectType") or "") == t)
-                        for t in ("House + ADU", "Townhomes", "")}
+                        for t in ("House + ADU", "ADU", "Townhomes", "")}
     return items, report
 
 
