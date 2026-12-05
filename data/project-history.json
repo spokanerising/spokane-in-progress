@@ -669,9 +669,9 @@
   "stage": "Pre-Application"
  },
  "city-b25m0048pdev": {
-  "exact": false,
-  "since": "2025-05-07",
-  "stage": "Pre-Application"
+  "exact": true,
+  "since": "2026-12-05",
+  "stage": "Applied"
  },
  "city-b25m0052pdev": {
   "since": "2025-05-30",
