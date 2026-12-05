@@ -46,6 +46,7 @@ import prerender
 import milestones
 import pdf_thumbs
 import pipeline_history
+import stage_odds
 import changes
 import plats
 import houses
@@ -1987,6 +1988,9 @@ def main():
         print(f"Pipeline on {day['date']}: {day['projects']} projects, {day['homes']:,} homes.")
     except Exception as error:  # never let the log stop the build
         warnings.append(f"Could not update data/pipeline-history.csv: {error}")
+    # How often projects move on from each stage (stage_odds.py, issue 194).
+    # Phase 0: data/stage-odds.json only; nothing on the site reads it yet.
+    soft("Stage odds", stage_odds.main, [])
     # What changed on each project since the last build (see changes.py),
     # read by the pages below.
     soft("What changed", changes.update, projects)
