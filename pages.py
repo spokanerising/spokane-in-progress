@@ -104,7 +104,9 @@ def project_description(p):
     first = ", ".join(x for x in [what, stage] if x)
     first = first[:1].upper() + first[1:] if first else ""
     where = ", ".join(x for x in [p.get("address"), p.get("neighborhood") or p.get("neighborhoodCouncil")] if x)
-    return " ".join(x for x in [f"{first}." if first else "", f"{where}." if where else ""] if x)
+    text = " ".join(x for x in [f"{first}." if first else "", f"{where}." if where else ""] if x)
+    # Search engines want 50 or more characters; a sparse project gets the site's line.
+    return text if len(text) >= 50 else f"{text} A housing project in Spokane, WA, tracked by Spokane in Progress.".strip()
 
 
 def area_homes(items, bucket=None):
@@ -133,7 +135,9 @@ def area_description(name, items, bucket=None):
         parts[0] += f" (including {extra})"
     if building:
         parts.append(f"{plural(building, 'project', 'projects')} under construction")
-    return "; ".join(parts) + ". From first proposals to move-in, tracked by Spokane in Progress."
+    text = "; ".join(parts) + "."
+    tail = " From first proposals to move-in, tracked by Spokane in Progress."
+    return text + tail if len(text + tail) <= 160 else text   # search results cut off past ~160
 
 
 def page_title(title):
