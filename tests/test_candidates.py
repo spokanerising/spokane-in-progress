@@ -53,9 +53,8 @@ items, rep = run([
 ])
 names = by_name(items)
 check(rep["dropped"] == {"report total lines": 1, "permits from old report tables, nothing new since 2026": 1,
-                         "detached single-family houses (issue 123)": 1}, rep["dropped"])
-check("200 W Main Ave" in names and names["200 W Main Ave"]["units"] == 1 and names["200 W Main Ave"]["projectType"] == "ADU",
-      "an ADU added to a house stays: 1 new home, labeled ADU (House + ADU is two new homes)")
+                         "detached single-family houses (issue 123)": 1, "lone ADUs (the ADUs layer)": 1}, rep["dropped"])
+check("200 W Main Ave" not in names, "a lone ADU goes to the ADUs layer, not this list (Dec. 4, 2026)")
 check("Gone Fourplex" in names, "a current fourplex stays")
 
 records = {
@@ -72,7 +71,7 @@ check(rep["dropped"].get("permits finished before 2026 (filed before Oct. 2025, 
 check([i["key"] for i in items] == ["B2400005BLDC"] and items[0]["status"] == "Complete",
       "finished, but a new-building electrical permit on its parcel this year: finished in 2026, kept")
 
-weekly_late = row("B2518541BLDR", 1, "8301 N Phoebe", description="Alteration to create ADU - Attached",
+weekly_late = row("B2518541BLDR", 2, "8301 N Phoebe", description="New duplex",   # (a lone ADU would go to the ADUs layer)
                   source="weekly permit report", as_of="2025-12-29")
 items, rep = run([weekly_late], {"B2518541BLDR": {"id": "B2518541BLDR", "kind": "building", "status": "Final",
                                                   "opened": "2025-11-05", "parcel": "4.4"}})
@@ -116,7 +115,7 @@ check("detached single-family houses (issue 123)" not in rep["dropped"], "the ho
 adus = [row(f"B2518{n}BLDR", 1, f"{a} N Phoebe", description="Alteration to create ADU - Attached") for n, a in ((530, 8419), (531, 8407), (532, 8403))]
 adus.append(row("B2518600BLDR", 1, "8500 N Phoebe", description="New ADU - detached"))   # far apart in the numbering
 items, _ = run(adus)
-check(sorted(len(i.get("members") or [1]) for i in items) == [1, 3], "a builder's row of ADUs groups; a neighbour's doesn't")
+check([len(i.get("members") or [1]) for i in items] == [3], "a builder's row of ADUs groups and stays; a neighbour's lone ADU goes to the ADUs layer")
 
 plats = [("final:x", "Hunnel Short Plat", [[[-117.40, 47.60], [-117.39, 47.60], [-117.39, 47.61], [-117.40, 47.61], [-117.40, 47.60]]])]
 recs = {k: {"id": k, "kind": "building", "status": "Issued", "opened": "2026-05-01", "parcel": "", "lat": 47.605, "lng": lng,

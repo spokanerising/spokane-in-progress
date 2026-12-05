@@ -40,7 +40,7 @@ ADU = re.compile(r"\badu\b|accessory dwelling", re.I)
 NOT_NEW = re.compile(
     r"alteration to (?:sfr|dwelling)|addition to sfr|repair|\bramp\b|decrease|to sfr\b|sfr to duplex"
     r"|duplex conversion|conversion of sfr|back to garage|adult family|finished basement|show ?room"
-    r"|remodel(?!.*\badu\b)|legacy co|legaliz|retro", re.I)
+    r"|remodel(?!ing\b)(?!.*\badu\b)|legacy co|legaliz|retro", re.I)   # "REMODELING LLC" is a builder's name
 ATTACHED = re.compile(r"town ?h|town home|house attached|zero lot|duplex|plex\b", re.I)
 FIRE = re.compile(r"\bot-?fire", re.I)
 REISSUE = re.compile(r"(?:finish|complete)\D{0,30}(B\d{7}[A-Z]{4})", re.I)
