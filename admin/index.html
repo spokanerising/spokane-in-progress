@@ -25,70 +25,53 @@
     <p class="admin__who"><span id="status" role="status">Checking your sign-in…</span>
       <span id="actions" hidden> · <a href="/">Go to the map</a> · <button type="button" class="linkbtn" id="signout">Sign out</button></span></p>
   </header>
-  <nav class="admin__tally" id="tally" aria-label="What needs you"></nav>
 
-  <section aria-labelledby="review-h">
-    <h2 id="review-h">To review</h2>
-    <p class="admin__lede">Housing permits from the city's reports that aren't on the map yet. Each row says what to
-      decide. Click a row for the details. Actions save after a few seconds, so you can undo them.</p>
-    <table class="admin__table" id="cands">
-      <thead><tr><th scope="col">Project</th><th scope="col" class="num">Homes</th><th scope="col">Filed</th>
-        <th scope="col">To decide</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
-      <tbody><tr><td colspan="5" class="admin__empty">Loading…</td></tr></tbody>
-    </table>
+  <div class="admin__tabs" role="tablist" aria-label="Editor">
+    <button type="button" role="tab" id="tab-needs" aria-controls="panel-needs" aria-selected="true"><span class="admin__tabname">Needs you<b id="n-needs"></b></span><span class="admin__tabsub" id="s-needs">Loading…</span></button>
+    <button type="button" role="tab" id="tab-upload" aria-controls="panel-upload" aria-selected="false" tabindex="-1"><span class="admin__tabname">Upload<b id="n-upload"></b></span><span class="admin__tabsub" id="s-upload">Loading…</span></button>
+    <button type="button" role="tab" id="tab-log" aria-controls="panel-log" aria-selected="false" tabindex="-1"><span class="admin__tabname">Log<b id="n-log"></b></span><span class="admin__tabsub" id="s-log">Loading…</span></button>
+  </div>
+
+  <!-- Needs you: every decision, one group per kind, put in order by tally() (ORDER). -->
+  <section class="admin__panel" role="tabpanel" id="panel-needs" aria-labelledby="tab-needs" tabindex="0">
+    <div class="admin__chips" id="chips" role="group" aria-label="Show"></div>
+    <div class="admin__colheads" aria-hidden="true"><span>Project</span><span class="num">Homes</span><span>Filed</span><span>To decide</span><span></span></div>
+    <div class="admin__needs" id="cands">
+      <p class="admin__empty" id="cands-empty">Loading…</p>
+
+      <section class="admin__group" data-group="units" id="units" hidden>
+        <h2 class="admin__grouphead"><button type="button" aria-expanded="true">Unit updates <span class="admin__n"></span></button>
+          <span class="admin__gnote">The city reported a home count it hadn't before your edit, so the site shows the city's. Keep goes back to yours.</span></h2>
+        <table class="admin__table admin__table--units">
+          <thead><tr><th scope="col">Project</th><th scope="col" class="num">Yours</th><th scope="col" class="num">City now</th>
+            <th scope="col">Since</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+          <tbody id="unit-rows"></tbody>
+        </table>
+      </section>
+
+      <section class="admin__group" data-group="sepa" id="sepa-group" hidden>
+        <h2 class="admin__grouphead"><button type="button" aria-expanded="true">Checklist differences <span class="admin__n"></span></button>
+          <span class="admin__gnote">Where a SEPA checklist disagrees with the map. Use takes the checklist's number; Keep keeps the map's.</span></h2>
+        <table class="admin__table admin__table--sepa">
+          <thead><tr><th scope="col">Project</th><th scope="col">The checklist says</th><th scope="col">Differs from the map</th></tr></thead>
+          <tbody id="sepa-rows"></tbody>
+        </table>
+      </section>
+
+      <section class="admin__group" data-group="reports" id="rep-missing" hidden>
+        <h2 class="admin__grouphead"><button type="button" aria-expanded="true">Missing reports <span class="admin__n"></span></button>
+          <span class="admin__gnote">A weekly file is dated the Sunday or Monday after the week, so one of the two links works. If neither does and the
+          <a href="https://my.spokanecity.org/business/resources/" target="_blank" rel="noopener">reports page</a> doesn't have it, press Checked, not out.</span></h2>
+        <table class="admin__table admin__table--reports">
+          <thead><tr><th scope="col">Report</th><th scope="col">The city's PDF</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+          <tbody id="rep-rows"></tbody>
+        </table>
+      </section>
+    </div>
     <p class="admin__foot" id="cands-left"></p>
   </section>
 
-  <section aria-labelledby="units-h" id="units" hidden>
-    <h2 id="units-h">Unit updates</h2>
-    <p class="admin__lede">Projects where you set the number of homes and the city has since reported a number it
-      hadn't before, so the site now shows the city's. Press <b>Keep</b> to go back to yours. It holds until the city
-      reports yet another number.</p>
-    <table class="admin__table admin__table--units">
-      <thead><tr><th scope="col">Project</th><th scope="col" class="num">Yours</th><th scope="col" class="num">City now</th>
-        <th scope="col">Since</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
-      <tbody id="unit-rows"></tbody>
-    </table>
-  </section>
-
-  <section aria-labelledby="sepa-h" id="sepa">
-    <h2 id="sepa-h">SEPA checklists</h2>
-    <p class="admin__lede">Checklists you download from the city's <a href="https://my.spokanecity.org/business/commercial/sepa/"
-      target="_blank" rel="noopener">SEPA page</a>. The site reads each one and fills the project's blank homes, stories,
-      floor area and parking. Where the checklist disagrees with the map, both numbers are below: press <b>Use</b> to take
-      the checklist's or <b>Keep</b> to keep the map's. Every project with a SEPA record already links to the city's checklist on its page.</p>
-    <form class="admin__rep" id="sepa-form" novalidate>
-      <label class="admin__field">The city's PDF <input type="file" id="sepa-file" accept="application/pdf,.pdf"></label>
-      <label class="admin__field">Project <small>(only if the file name lacks the SEPA number)</small>
-        <input type="text" id="sepa-project" list="sepa-projects" placeholder="Search by name or address" autocomplete="off"></label>
-      <datalist id="sepa-projects"></datalist>
-      <button type="submit" class="btn btn--ink" id="sepa-send" disabled>Upload</button>
-    </form>
-    <p class="admin__note" id="sepa-msg" role="status"></p>
-    <table class="admin__table admin__table--sepa" id="sepa-table" hidden>
-      <thead><tr><th scope="col">Project</th><th scope="col">The checklist says</th><th scope="col">Differs from the map</th></tr></thead>
-      <tbody id="sepa-rows"></tbody>
-    </table>
-  </section>
-
-  <section aria-labelledby="accela-h" id="accela">
-    <h2 id="accela-h">Accela exports</h2>
-    <p class="admin__lede">Once a month, search each record type on the <a href="https://aca.spokanepermits.org/CitizenAccess/"
-      target="_blank" rel="noopener">permit portal</a> and press <b>Download results</b>. Upload the CSV here as is. The site
-      keeps every record it has seen, reads homes from descriptions, fills blanks and sends housing it hasn't seen to
-      <a href="#review-h">To review</a>.</p>
-    <form class="admin__rep" id="acc-form" novalidate>
-      <label class="admin__field">CSV from the portal <input type="file" id="acc-file" accept=".csv,text/csv" multiple></label>
-      <button type="submit" class="btn btn--ink" id="acc-send" disabled>Upload</button>
-    </form>
-    <p class="admin__note" id="acc-msg" role="status"></p>
-    <table class="admin__table" id="acc-table" hidden>
-      <thead><tr><th scope="col">Record type</th><th scope="col">Records</th><th scope="col">Newest export</th></tr></thead>
-      <tbody id="acc-rows"></tbody>
-    </table>
-  </section>
-
-  <section aria-labelledby="reports-h">
+  <section class="admin__panel" role="tabpanel" id="panel-upload" aria-labelledby="tab-upload" tabindex="0" hidden>
     <h2 id="reports-h">Permit reports</h2>
     <p class="admin__repstatus" id="rep-status">Loading…</p>
     <form class="admin__rep" id="rep-form" novalidate>
@@ -104,37 +87,54 @@
       <label class="admin__field" id="rep-month-wrap" hidden>Month it covers <select id="rep-month"></select></label>
       <button type="submit" class="btn btn--ink" id="rep-send" disabled>Upload</button>
     </form>
-    <p class="admin__note" id="rep-gazette-note" hidden>The Gazette lists every council action. The site reads its
-      incentive contracts (MFTE, Parking 2 People, Commercial Conversion): the address and exact number of homes.</p>
+    <p class="admin__note" id="rep-gazette-note" hidden>The site reads the Gazette's incentive contracts (MFTE, Parking 2 People,
+      Commercial Conversion): the address and exact number of homes.</p>
     <p class="admin__note" id="rep-msg" role="status"></p>
-    <div id="rep-missing" hidden>
-      <h3 class="label admin__sub" id="rep-missing-h"></h3>
-      <p class="admin__lede">The city dates a weekly file the Sunday or the Monday after the week ends, so one of the
-        two links works. If neither does and the city's <a href="https://my.spokanecity.org/business/resources/"
-        target="_blank" rel="noopener">reports page</a> doesn't have it, press <b>Checked, not out</b> to clear it.</p>
-      <table class="admin__table admin__table--reports">
-        <thead><tr><th scope="col">Report</th><th scope="col">The city's PDF</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
-        <tbody id="rep-rows"></tbody>
-      </table>
-    </div>
+
+    <h2 id="sepa-h">SEPA checklists</h2>
+    <p class="admin__lede">From the city's <a href="https://my.spokanecity.org/business/commercial/sepa/" target="_blank" rel="noopener">SEPA page</a>.
+      The site fills the project's blank homes, stories, floor area and parking, and lists disagreements under Needs you.</p>
+    <form class="admin__rep" id="sepa-form" novalidate>
+      <label class="admin__field">The city's PDF <input type="file" id="sepa-file" accept="application/pdf,.pdf"></label>
+      <label class="admin__field">Project <small>(only if the file name lacks the SEPA number)</small>
+        <input type="text" id="sepa-project" list="sepa-projects" placeholder="Search by name or address" autocomplete="off"></label>
+      <datalist id="sepa-projects"></datalist>
+      <button type="submit" class="btn btn--ink" id="sepa-send" disabled>Upload</button>
+    </form>
+    <p class="admin__note" id="sepa-msg" role="status"></p>
+
+    <h2 id="accela-h">Accela exports</h2>
+    <p class="admin__lede">Once a month, search each record type on the <a href="https://aca.spokanepermits.org/CitizenAccess/"
+      target="_blank" rel="noopener">permit portal</a>, press <b>Download results</b> and upload the CSV as is.</p>
+    <form class="admin__rep" id="acc-form" novalidate>
+      <label class="admin__field">CSV from the portal <input type="file" id="acc-file" accept=".csv,text/csv" multiple></label>
+      <button type="submit" class="btn btn--ink" id="acc-send" disabled>Upload</button>
+    </form>
+    <p class="admin__note" id="acc-msg" role="status"></p>
+    <table class="admin__table" id="acc-table" hidden>
+      <thead><tr><th scope="col">Record type</th><th scope="col">Records</th><th scope="col">Newest export</th></tr></thead>
+      <tbody id="acc-rows"></tbody>
+    </table>
   </section>
 
-  <details class="admin__house" id="house">
-    <summary><h2>Housekeeping</h2></summary>
-    <h3 class="label admin__sub">How editing works</h3>
-    <p class="admin__lede">Open a project on the map and press the pencil. Your edits are permanent: the daily rebuild
-      never overwrites them, except that the city's records can move a stage forward (never back, never off Stalled).
-      One exception for homes: if the city reports a number it hadn't before your edit, the city's is shown and listed
-      under Unit updates. Each edit is its own file in <code>data/edits/</code> on GitHub.</p>
-    <h3 class="label admin__sub" id="notes-h">Notes from the last build</h3>
+  <section class="admin__panel" role="tabpanel" id="panel-log" aria-labelledby="tab-log" tabindex="0" hidden>
+    <h2 id="notes-h">Notes from the last build</h2>
     <ul class="admin__list" id="notes"><li>Loading…</li></ul>
-    <h3 class="label admin__sub" id="oops-h">Errors readers hit, last 7 days</h3>
+    <h2 id="oops-h">Errors readers hit, last 7 days</h2>
     <ul class="admin__list" id="oops"><li>Loading…</li></ul>
-    <h3 class="label admin__sub">Hidden from the map</h3>
+    <h2>Hidden from the map</h2>
     <ul class="admin__list admin__list--rows" id="hidden"><li>Loading…</li></ul>
-  </details>
-  <p class="admin__foot admin__privacy">What readers’ browsers send and what’s kept: <a href="/privacy">Privacy</a>. Error reports are deleted after 90 days.</p>
+    <details class="admin__how">
+      <summary>How editing works</summary>
+      <p class="admin__lede">Open a project on the map and press the pencil. Your edits are permanent: the daily rebuild never
+        overwrites them, except that the city's records can move a stage forward (never back, never off Stalled), and a home count
+        the city hadn't reported before your edit replaces yours (listed under Unit updates). Each edit is its own file in
+        <code>data/edits/</code> on GitHub.</p>
+    </details>
+    <p class="admin__foot admin__privacy">What readers’ browsers send and what’s kept: <a href="/privacy">Privacy</a>. Error reports are deleted after 90 days.</p>
+  </section>
 </main>
+
 
 <script src="/theme.js"></script>
 <script src="/share.js"></script>
@@ -150,6 +150,28 @@
   const monthName = (ym) => day(ym).toLocaleDateString("en-US", { month: "long", year: "numeric" });
   const ago = (iso) => { const t = new Date(); const n = Math.round((new Date(t.getFullYear(), t.getMonth(), t.getDate()) - day(iso)) / 864e5); return n <= 0 ? "today" : n === 1 ? "1 day ago" : `${n} days ago`; };
   const isDate = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d || "");
+
+  // ---- Tabs (issue 197): Needs you · Upload · Log, kept in the address ---------------------
+  const TABS = ["needs", "upload", "log"];
+  const fromHash = () => (TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "needs");
+  function show(id, focus) {
+    TABS.forEach((t) => {
+      const b = $(`tab-${t}`), on = t === id;
+      b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; $(`panel-${t}`).hidden = !on;
+    });
+    if (focus) $(`tab-${id}`).focus();
+    if (fromHash() !== id || (id === "needs" && location.hash)) history.replaceState(null, "", id === "needs" ? location.pathname + location.search : `#${id}`);
+  }
+  const tabBar = document.querySelector(".admin__tabs");
+  tabBar.addEventListener("click", (e) => { const b = e.target.closest("[role=tab]"); if (b) show(b.id.slice(4)); });
+  tabBar.addEventListener("keydown", (e) => {
+    const i = TABS.indexOf(fromHash()), to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: TABS.length - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    show(TABS[(to + TABS.length) % TABS.length], true);
+  });
+  addEventListener("hashchange", () => show(fromHash()));
+  show(fromHash());
 
   // ---- Sign-in -----------------------------------------------------------------
   let email = "";
@@ -218,24 +240,51 @@
     }
   }
 
-  // ---- The tally -----------------------------------------------------------------------
-  const counts = { due: null, review: null, units: null, sepa: null, errors: null };
+  // ---- Counts, filter chips and the tabs' lines ----------------------------------------------
+  // Needs you holds one group per kind of decision, in this order.
+  const ORDER = ["units", "part", "likely", "sepa", "reports", "sure", "file", "check", "pin", "count", "fix", "hand"];
+  const SHORT = { units: "Unit updates", part: "Part of a project", file: "Part of your file", sure: "Would publish", likely: "Ready",
+    sepa: "Checklist differences", reports: "Missing reports", check: "Is it housing?", pin: "No pin", count: "No home count",
+    fix: "Fix the file", hand: "Needs a hand" };
+  const counts = { due: null, errors: null, notes: null, stale: 0 };
+  let filter = "all", loaded = false;
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  const openIn = (g) => [...g.querySelectorAll(".admin__diff, tr.admin__row")].filter((r) => !r.classList.contains("is-done")).length;
   function tally() {
-    const open = (sel) => [...document.querySelectorAll(sel)].filter((r) => !r.classList.contains("is-done")).length;
-    counts.review = document.querySelector("#cands .admin__row") ? open("#cands .admin__row") : counts.review;
-    if (counts.units !== null) counts.units = open("#unit-rows .admin__row");
-    if (counts.sepa !== null) counts.sepa = open("#sepa-rows .admin__diff");
-    const parts = [
-      ["review", "#review-h", counts.review, "to review"],
-      ["units", "#units-h", counts.units, counts.units === 1 ? "unit update" : "unit updates"],
-      ["sepa", "#sepa-h", counts.sepa, counts.sepa === 1 ? "checklist difference" : "checklist differences"],
-      ["due", "#reports-h", counts.due, counts.due === 1 ? "report due" : "reports due"],
-      ["errors", "#oops-h", counts.errors, counts.errors === 1 ? "reader error" : "reader errors"],
-    ].filter((p) => p[2] !== null);
-    $("tally").innerHTML = parts.map(([k, href, n, text]) =>
-      `<a href="${href}" data-k="${k}"${n ? ' class="is-on"' : ""}><b>${n}</b> ${text}</a>`).join("");
+    const gs = [...$("cands").querySelectorAll(".admin__group:not([hidden])")]
+      .sort((a, b) => ORDER.indexOf(a.dataset.group) - ORDER.indexOf(b.dataset.group));
+    const all = [...$("cands").querySelectorAll(".admin__group")], sorted = [...all].sort((x, y) => ORDER.indexOf(x.dataset.group) - ORDER.indexOf(y.dataset.group));
+    if (sorted.some((g, i) => g !== all[i])) sorted.forEach((g) => $("cands").appendChild(g));   // reading order = what you see
+    if (!gs.some((g) => g.dataset.group === filter)) filter = "all";
+    let decide = 0, sure = 0;
+    const chips = gs.map((g) => {
+      const k = g.dataset.group, n = openIn(g);
+      g.querySelector(".admin__n").textContent = n;
+      g.classList.toggle("is-filtered", filter !== "all" && filter !== k);
+      if (k === "sure") sure += n; else decide += n;
+      return `<button type="button" class="admin__chip" data-f="${k}" aria-pressed="${filter === k}">${SHORT[k]}<b>${n}</b></button>`;
+    });
+    const focused = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.f;
+    $("chips").innerHTML = gs.length ? `<button type="button" class="admin__chip" data-f="all" aria-pressed="${filter === "all"}">All<b>${decide + sure}</b></button>${chips.join("")}` : "";
+    if (focused) $("chips").querySelector(`[data-f="${focused}"]`)?.focus();
+    $("cands-empty").hidden = !loaded || gs.length > 0;
+    $("cands-empty").textContent = "Nothing needs you.";
+    $("n-needs").textContent = decide || "";
+    $("s-needs").textContent = decide || sure ? `to decide${sure ? ` · plus ${sure} that would publish` : ""}` : loaded ? "Nothing to decide" : "Loading…";
+    if (counts.due !== null) {
+      $("n-upload").textContent = counts.due || "";
+      $("s-upload").textContent = [counts.due ? `${plural(counts.due, "report", "reports")} due` : "Every report is in",
+        counts.stale ? `${plural(counts.stale, "Accela export", "Accela exports")} over 35 days old` : ""].filter(Boolean).join(" · ");
+    }
+    if (counts.errors !== null || counts.notes !== null) {
+      $("n-log").textContent = counts.errors || "";
+      $("s-log").textContent = `${plural(counts.notes || 0, "build note", "build notes")} · ${plural(counts.errors || 0, "reader error", "reader errors")}`;
+    }
   }
-  $("tally").addEventListener("click", (e) => { if (e.target.closest('[data-k="errors"]')) $("house").open = true; });
+  $("chips").addEventListener("click", (e) => {
+    const c = e.target.closest("[data-f]");
+    if (c) { filter = c.dataset.f; tally(); }
+  });
 
   // ---- To review -------------------------------------------------------------------------
   const table = $("cands"), off = email ? "" : " disabled";
@@ -246,6 +295,7 @@
   try { (await get("/projects.json")).projects.forEach((p) => { byId[p.id] = p; }); } catch {}
   const left = Object.entries(rep.dropped || {}).map(([why, n]) => `${n} ${why}`);
   if (left.length) $("cands-left").textContent = `Left out on purpose: ${left.join("; ")}.`;
+  if (!candsOk) $("cands-left").textContent = "The permit list appears after the next build.";
 
   const onMap = (c) => !c.kind && c.partOf && c.partOf.file === undefined;
   const level = (c) => c.confidence || "hand";
@@ -307,7 +357,7 @@
   // The one main button, then the rest in a "More" menu.
   function actions(c, g) {
     const k = esc(c.key);
-    const btn = (act, label, ink) => `<button type="button" class="btn${ink ? " btn--ink" : ""}" data-act="${act}" data-key="${k}"${off}>${label}</button>`;
+    const btn = (act, label, ink) => `<button type="button" class="btn${ink ? " btn--ink" : ""}" data-act="${act}" data-key="${k}" title="${label}"${off}>${label}</button>`;
     const item = (act, label) => `<button type="button" data-act="${act}" data-key="${k}"${off}>${label}</button>`;
     const fileLink = (url) => `<a class="btn btn--ink" href="${esc(url)}" target="_blank" rel="noopener">Edit the file</a>`;
     let main = "", more = [];
@@ -335,18 +385,16 @@
 
   const byKey = {};
   cands.forEach((c) => { byKey[c.key] = c; });
-  const tbody = table.querySelector("tbody");
-  if (!candsOk) tbody.innerHTML = `<tr><td colspan="5" class="admin__empty">The list appears after the next build.</td></tr>`;
-  else if (!cands.length) tbody.innerHTML = `<tr><td colspan="5" class="admin__empty">None. Every housing permit in the reports is on the map.</td></tr>`;
-  else {
+  const COLS = `<colgroup><col style="width:32%"><col style="width:7%"><col style="width:8%"><col style="width:25%"><col style="width:28%"></colgroup>`;
+  const HEAD = `<thead class="visually-hidden"><tr><th scope="col">Project</th><th scope="col">Homes</th><th scope="col">Filed</th><th scope="col">To decide</th><th scope="col">Actions</th></tr></thead>`;
+  if (candsOk && cands.length) {
     const grouped = GROUPS.map((g) => ({ g, list: [] }));
     cands.forEach((c) => grouped.find((x) => x.g === groupOf(c)).list.push(c));
-    tbody.remove();
     table.insertAdjacentHTML("beforeend", grouped.filter((x) => x.list.length).map(({ g, list }) => {
       const open = !g.closed;
-      return `<tbody class="admin__group${open ? "" : " is-closed"}" data-group="${g.id}">
-        <tr class="admin__grouphead"><th colspan="5" scope="rowgroup"><button type="button" aria-expanded="${open}">${esc(g.title)} <span class="admin__n">${list.length}</span></button>${g.note ? ` <span class="admin__gnote">${esc(g.note)}</span>` : ""}</th></tr>
-        ${list.map((c) => row(c, g)).join("")}</tbody>`;
+      return `<section class="admin__group${open ? "" : " is-closed"}" data-group="${g.id}">
+        <h2 class="admin__grouphead"><button type="button" aria-expanded="${open}">${esc(g.title)} <span class="admin__n">${list.length}</span></button>${g.note ? ` <span class="admin__gnote">${esc(g.note)}</span>` : ""}</h2>
+        <table class="admin__table admin__table--cands">${COLS}${HEAD}<tbody>${list.map((c) => row(c, g)).join("")}</tbody></table></section>`;
     }).join(""));
   }
 
@@ -355,7 +403,7 @@
     if (head) {
       const open = head.getAttribute("aria-expanded") !== "true";
       head.setAttribute("aria-expanded", open);
-      head.closest("tbody").classList.toggle("is-closed", !open);
+      head.closest(".admin__group").classList.toggle("is-closed", !open);
       return;
     }
     const opener = e.target.closest(".admin__open");
@@ -399,7 +447,6 @@
     forget("u:", new Set(ups.map((u) => `u:${u.id}:${u.city}`)));
     if (ups.length) {
       $("units").hidden = false;
-      counts.units = 0;
       unitRows.innerHTML = ups.map((u) => {
         const was = done[`u:${u.id}:${u.city}`];
         return `<tr class="admin__row${was ? " is-done" : ""}">
@@ -498,7 +545,6 @@
     forget("r:", liveIds);
     if (items.length) {
       $("rep-missing").hidden = false;
-      $("rep-missing-h").textContent = `Missing since Jan. 2026 (${items.length})`;
       const SHOW = 6;
       repRows.innerHTML = items.map((i, n) => {
         const was = done[`r:${i.id}`];
@@ -561,9 +607,9 @@
     const live = new Set();
     rows.forEach((r) => r.differs.forEach((d) => live.add(`s:${r.project}:${d.key}:${d.checklist}`)));
     forget("s:", live);
-    if (rows.length) {
-      $("sepa-table").hidden = false;
-      counts.sepa = 0;
+    const needs = rows.filter((r) => r.error || !r.project || r.differs.length);
+    if (needs.length) {
+      $("sepa-group").hidden = false;
       const WORDS = { units: ["home", "homes"], stories: ["story", "stories"], sqft: ["sq ft", "sq ft"], parking: ["parking space", "parking spaces"] };
       const says = (r) => {
         const bits = Object.entries(r.found).map(([k, v]) => `${Number(v).toLocaleString()} ${WORDS[k][v === 1 ? 0 : 1]}`
@@ -571,7 +617,7 @@
         if (r.heightFt) bits.push(`${r.heightFt} ft tall`);
         return bits.join(" · ") || "No numbers found";
       };
-      sepaRows.innerHTML = rows.map((r) => {
+      sepaRows.innerHTML = needs.map((r) => {
         const who = r.project ? `<a href="/p/${encodeURIComponent(r.project)}/">${esc(r.name)}</a>`
           : `<b>${esc(r.name || "Not matched to a project")}</b>`;
         const how = { text: "typed", form: "fillable form", ocr: "scan, read by OCR" }[r.method] || "";
@@ -588,9 +634,8 @@
                   <button type="button" class="btn" data-keep-map="${esc(id)}" data-p="${esc(r.project)}" data-n="${esc(r.name)}"
                     data-k="${esc(d.key)}" data-v="${d.checklist}" data-was="${d.map}"${off}>Keep ${fmt(d.map)}</button>`}</span></div>`;
           }).join("") : "Nothing. Blank fields were filled.";
-        return `<tr><td>${who}${sub}</td><td>${says(r)}</td><td>${diffs}</td></tr>`;
+        return `<tr${r.differs.length && !r.error && r.project ? "" : ' class="admin__row"'}><td>${who}${sub}</td><td>${says(r)}</td><td>${diffs}</td></tr>`;
       }).join("");
-      counts.sepa = sepaRows.querySelectorAll(".admin__diff:not(.is-done)").length;
       sepaRows.addEventListener("click", (e) => {
         const k = e.target.closest("[data-keep-map]");
         if (k && !k.disabled) {
@@ -642,21 +687,24 @@
       $("acc-table").hidden = false;
       $("acc-rows").innerHTML = types.map(([t, v]) => {
         const age = Math.round((Date.now() - new Date(`${v.asOf}T12:00:00`)) / 864e5);
+        if (age > 35) counts.stale++;
         return `<tr><td>${esc(t)}</td><td>${v.records.toLocaleString()}</td><td>${esc(v.asOf)}${age > 35
           ? ` <span class="admin__due">${age} days ago</span>` : ""}</td></tr>`;
       }).join("");
     }
   } catch {}
+  tally();
 
-  // ---- Housekeeping --------------------------------------------------------------------
+  // ---- Log --------------------------------------------------------------------
   try {
     const notes = await get("/data/build-notes.json");
     const per = Object.values(notes.projects || {}).reduce((n, l) => n + l.length, 0);
     const items = (notes.other || []).map((n) => `<li>${esc(n)}</li>`);
     if (per) items.push(`<li>${per} note(s) about ${Object.keys(notes.projects).length} project(s); open a project's edit panel to see its own.</li>`);
+    counts.notes = items.length;
     $("notes").innerHTML = items.join("") || "<li>None.</li>";
     if (notes.builtAt) $("notes-h").textContent += `, ${new Date(notes.builtAt).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}`;
-  } catch { $("notes").innerHTML = "<li>None yet. They appear after the next build.</li>"; }
+  } catch { counts.notes = 0; $("notes").innerHTML = "<li>None yet. They appear after the next build.</li>"; }
 
   try {
     const got = await get("/api/errors", { credentials: "same-origin" });
@@ -666,6 +714,7 @@
         <small>${e.kind === "csp" ? "Security policy report" : "Script error"}${e.pages.length ? ` · ${esc(e.pages.join(", "))}` : ""} · last ${esc(when(e.last))}${e.example.source ? ` · ${esc(e.example.source)}:${e.example.line}` : ""}</small></li>`).join("")
       + (got.capped ? "<li>… and more (only the latest 200 are read).</li>" : "") : "<li>None.</li>";
   } catch (e) { $("oops").innerHTML = `<li>Couldn't read them: ${esc(e.message)}</li>`; }
+  loaded = true;
   tally();
 
   const list = $("hidden");

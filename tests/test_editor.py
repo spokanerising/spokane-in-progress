@@ -527,7 +527,13 @@ with sync_playwright() as pw:
     pg.wait_for_selector("#actions:not([hidden])")
     check("spokanerising@gmail.com" in pg.inner_text("#status"), "admin shows who's signed in")
     check(pg.evaluate("localStorage.getItem('sip-editor')") == "1", "admin turns the editor on")
-    pg.click("#house summary")   # Housekeeping starts closed
+    # Tabs (issue 197): Needs you first; the address keeps the tab; arrow keys move along.
+    check(pg.get_attribute("#tab-needs", "aria-selected") == "true" and pg.locator("#panel-upload").is_hidden() and pg.locator("#panel-log").is_hidden(), "opens on Needs you")
+    pg.click("#tab-log")
+    check(pg.url.endswith("/admin/#log") and pg.locator("#panel-log").is_visible() and pg.locator("#panel-needs").is_hidden() and pg.evaluate("scrollY") == 0, "Log tab, in the address")
+    pg.keyboard.press("ArrowLeft")
+    check(pg.url.endswith("#upload") and pg.evaluate("document.activeElement.id") == "tab-upload", "arrow keys move between tabs")
+    pg.keyboard.press("ArrowRight")
     pg.wait_for_selector("[data-unhide]")
     check("Gone One" in pg.inner_text("#hidden"), "hidden list")
     pg.click("[data-unhide]")
@@ -535,9 +541,12 @@ with sync_playwright() as pw:
     check(posts[-1]["unset"] == ["hidden"] and posts[-1]["project"] == "gone-one", "put back sent")
     check("Canyon Bluff" in pg.inner_text("#notes") and "1 note(s) about 1 project(s)" in pg.inner_text("#notes"), "admin shows build notes")
     # Permit reports: status, missing reports (newest first), upload with the date read from the file name.
+    check("build note" in pg.inner_text("#s-log") and "0 reader errors" in pg.inner_text("#s-log"), pg.inner_text("#s-log"))
+    pg.click("#tab-upload")
+    check("2 reports due" in pg.inner_text("#s-upload") and pg.inner_text("#n-upload") == "2", pg.inner_text("#s-upload"))
     rep = pg.inner_text("#rep-status")
     check("6 days ago" in rep and "October 2026" in rep and "Nov. 29 is due" in rep, f"report status {rep!r}")
-    check(pg.text_content("#rep-missing-h") == "Missing since Jan. 2026 (3)", pg.text_content("#rep-missing-h"))
+    check(pg.text_content("#rep-missing .admin__grouphead button").split() == ["Missing", "reports", "3"], pg.text_content("#rep-missing .admin__grouphead button"))
     rows = pg.eval_on_selector_all("#rep-rows tr", "rs => rs.map(r => r.cells[0].textContent)")
     check(rows == ["Gazette, Nov. 25, 2026", "Week ending Nov. 15", "Gazette, Oct. 7, 2026"], rows)
     check(pg.locator("#rep-rows a").count() == 4, "two links per missing week, one per Gazette")
@@ -578,11 +587,14 @@ with sync_playwright() as pw:
           f"each export sent {reports[n:]}")
 
     # SEPA checklists (issue 156): upload by the city's name, or with a project; Use the checklist's number.
-    check("2 checklist differences" in pg.inner_text("#tally"), "the tally counts checklist differences")
+    pg.click("#tab-needs")
+    check(pg.inner_text('#chips [data-f="sepa"] b') == "3", "two differences and one unmatched checklist")
+    pg.click("#tab-upload")
     sepa_text = pg.inner_text("#sepa-rows")
     check("The Threshold" in sepa_text and "54 homes · 13 parking spaces" in sepa_text and "map 43, checklist 54" in sepa_text
           and "scan, read by OCR" in sepa_text, f"checklist listed {sepa_text!r}")
     check("Upload it again with the project picked" in sepa_text, "an unmatched checklist says what to do")
+    check("Nothing. Blank fields were filled." not in sepa_text, "a checklist with nothing to decide stays off Needs you")
     check(pg.locator("#sepa-send").is_disabled(), "checklist upload waits for a file")
     pg.set_input_files("#sepa-file", files=[{"name": "b2606838sepa-timberline-apartments-environmental-checklist.pdf",
                                              "mimeType": "application/pdf", "buffer": b"%PDF-1.7 s"}])
@@ -600,18 +612,19 @@ with sync_playwright() as pw:
     pg.click("#sepa-send")
     pg.wait_for_function("document.getElementById('sepa-msg').textContent.includes('Uploaded') && document.getElementById('sepa-file').files.length === 0")
     check("project=" in reports[-1]["url"] and "name=my+scan.pdf" in reports[-1]["url"], f"with its project {reports[-1]['url']}")
+    pg.click("#tab-needs")
     check(pg.locator('[data-keep-map^="s:sepa-project:units"]').inner_text() == "Keep 43", "Keep shows the map's number")
     pg.click('[data-keep-map^="s:sepa-project:parking"]')
     pg.wait_for_function("document.querySelectorAll('#sepa-rows .admin__diff')[1].classList.contains('is-done')")
     check(posts[-1] == {"project": "sepa-keep-sepa-project--parking--13",
                         "name": "Keep The Threshold's 10 over the SEPA checklist's 13", "set": {"hidden": True},
                         "note": "Kept the map's number over the SEPA checklist's"}, f"keep sent {posts[-1]}")
-    check("1 checklist difference" in pg.inner_text("#tally"), "Keep counts it down")
+    check(pg.inner_text('#chips [data-f="sepa"] b') == "2", "Keep counts it down")
     pg.click('[data-use^="s:sepa-project:units"]')
     pg.wait_for_function("document.querySelector('#sepa-rows .admin__diff').classList.contains('is-done')")
     check(posts[-1] == {"project": "sepa-project", "name": "The Threshold", "set": {"units": 54}, "was": {"units": 43},
                         "note": "From the SEPA environmental checklist"}, f"use sent {posts[-1]}")
-    check("0 checklist differences" in pg.inner_text("#tally"), "the tally counts it down")
+    check(pg.inner_text('#chips [data-f="sepa"] b') == "1", "Use counts it down")
 
     # Checked, not out (issue 145): Undo first, then for real.
     n = len(posts)
@@ -625,10 +638,17 @@ with sync_playwright() as pw:
 
     # To review (issues 124, 145): one table, grouped by what to decide.
     heads = pg.eval_on_selector_all("#cands .admin__grouphead button", "bs => bs.map(b => b.textContent.trim())")
-    check(heads == ["Part of a project on the map? 1", "Would publish on their own 1", "Ready to approve 1", "Fix a file 1"], heads)
+    check(heads == ["Unit updates 1", "Part of a project on the map? 1", "Ready to approve 1", "Checklist differences 1", "Missing reports 2",
+                    "Would publish on their own 1", "Fix a file 1"], heads)
+    chips = pg.eval_on_selector_all("#chips [data-f]", "bs => bs.map(b => b.dataset.f)")
+    check(chips == ["all", "units", "part", "likely", "sepa", "reports", "sure", "fix"], chips)
+    pg.click('#chips [data-f="part"]')
+    shown = pg.eval_on_selector_all("#cands .admin__group", "gs => gs.filter(g => g.offsetParent).map(g => g.dataset.group)")
+    check(shown == ["part"] and pg.get_attribute('#chips [data-f="part"]', "aria-pressed") == "true", f"a chip filters {shown}")
+    pg.click('#chips [data-f="all"]')
     check("Dry run" in pg.inner_text("#cands") and "around Dec. 16" in pg.inner_text("#cands"), "dry run said")
     check(pg.locator("text=Unplaced File").is_hidden(), "fix a file starts closed")
-    check("70" not in pg.inner_text("#tally") and "4 to review" in pg.inner_text("#tally") and "2 reports due" in pg.inner_text("#tally"), pg.inner_text("#tally"))
+    check(pg.inner_text("#n-needs") == "7" and pg.inner_text("#s-needs") == "to decide · plus 1 that would publish", (pg.inner_text("#n-needs"), pg.inner_text("#s-needs")))
     kodiak = pg.locator('#cands tr[data-key="B2503736BLDC"]')
     check("Part of Dalke Commons?" in kodiak.text_content() and "Kodiak Lacey Townhouses" in kodiak.text_content(), kodiak.text_content())
     check(pg.locator("#d-B2503736BLDC").is_hidden(), "details start closed")
@@ -654,7 +674,7 @@ with sync_playwright() as pw:
     check(sent["name"] == "Khinda 4-unit Apartments" and sent["permits"] == "B2610907BLDC" and sent["parcelId"] == "35084.1234"
           and sent["units"] == 3 and sent["status"] == "Approved" and sent["statusUpdated"] == "2026-07-27"
           and sent["sourceUrls"] == ["https://example.gov/r.pdf"], f"approve sent {sent}")
-    check("3 to review" in pg.inner_text("#tally"), "the tally counts down")
+    check(pg.inner_text("#n-needs") == "7" and pg.inner_text("#s-needs") == "to decide", "approving a dry-run row counts down 'would publish'")
     pg.click('[data-act="merge"][data-key="B2503736BLDC"]')
     pg.wait_for_function("document.querySelector('tr[data-key=B2503736BLDC]').classList.contains('is-done')")
     check(posts[-1]["project"] == "some-project" and posts[-1]["set"] == {"addPermits": ["B2503736BLDC", "B2503879BLDR"]},
@@ -664,12 +684,12 @@ with sync_playwright() as pw:
     pg.wait_for_function("document.querySelector('tr[data-key=B25M0067PDEV]').classList.contains('is-done')")
     check(posts[-1]["project"] == "candidate-B25M0067PDEV" and posts[-1]["set"] == {"hidden": True}, f"skip sent {posts[-1]}")
     # Unit updates (issue 145): Keep sends your number back, with the city's as "was".
-    check("1 unit update" in pg.inner_text("#tally") and "Dalke Commons" in pg.inner_text("#unit-rows"), "unit updates listed")
+    check("Dalke Commons" in pg.inner_text("#unit-rows"), "unit updates listed")
     pg.click('[data-keep="some-project"]')
     pg.wait_for_function("document.querySelector('#unit-rows tr').classList.contains('is-done')")
     check(posts[-1] == {"project": "some-project", "name": "Dalke Commons", "set": {"units": 44}, "was": {"units": 52},
                         "note": "Kept my unit count over the city's 52"}, f"keep sent {posts[-1]}")
-    check("0 unit updates" in pg.inner_text("#tally"), "the tally counts it down")
+    check(pg.inner_text('#chips [data-f="units"] b') == "0", "the chip counts it down")
     pg.reload()
     pg.wait_for_selector('tr[data-key="B2610907BLDC"]')
     check(pg.locator("tr.is-done").count() == 5 and "Skipped" in pg.inner_text('tr[data-key="B25M0067PDEV"]'), "done rows stay done after a reload")
