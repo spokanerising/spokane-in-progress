@@ -4,16 +4,37 @@
   "latest": {
    "week": "2026-11-22",
    "file": "daily-activity-report-2026-11-23.pdf",
-   "to": "2026-11-22"
+   "to": "2026-11-22",
+   "url": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-11-23.pdf"
   },
   "count": 18,
   "expected": "2026-11-29",
+  "next": {
+   "week": "2026-11-29",
+   "links": [
+    {
+     "date": "2026-11-29",
+     "label": "Sun., Nov. 29",
+     "url": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-11-29.pdf"
+    },
+    {
+     "date": "2026-11-30",
+     "label": "Mon., Nov. 30",
+     "url": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-11-30.pdf"
+    }
+   ]
+  },
   "overdue": false,
   "missing": []
  },
  "monthly": {
   "latest": "2026-10",
   "count": 6,
+  "latestUrl": "https://static.spokanecity.org/documents/bcc/committees/urban-development/presentations/2026/11/monthly-permit-report.pdf",
+  "next": {
+   "month": "2026-11",
+   "url": "https://static.spokanecity.org/documents/bcc/committees/urban-development/presentations/2026/12/monthly-permit-report.pdf"
+  },
   "expected": "2026-10",
   "overdue": false,
   "missing": []
@@ -22,6 +43,11 @@
   "indexUrl": "https://my.spokanecity.org/gazettes/",
   "latest": "2026-12-02",
   "count": 9,
+  "latestUrl": "https://static.spokanecity.org/documents/officialgazettes/2026/12/official-gazette-2026-12-02.pdf",
+  "next": {
+   "date": "2026-12-09",
+   "url": "https://static.spokanecity.org/documents/officialgazettes/2026/12/official-gazette-2026-12-09.pdf"
+  },
   "expected": "2026-12-02",
   "overdue": false,
   "missing": []
