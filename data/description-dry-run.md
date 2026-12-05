@@ -1,6 +1,6 @@
 # Description rewrites: dry run (issue 204)
 
-Built 2026-12-05 21:31 UTC · prompt v3 · 144 projects · skipped: 79 you edited, 58 the build wrote itself (short plats).
+Built 2026-12-05 21:34 UTC · prompt v3 · 144 projects · skipped: 79 you edited, 58 the build wrote itself (short plats).
 
 - **llama-3.1-8b-instruct-fp8-fast**: 85 usable, 59 rejected (city text kept)
 - **gemma-4-26b-a4b-it**: 100 usable, 44 rejected (city text kept)
