@@ -225,7 +225,8 @@ def read_incentives(value):
         if url and not url.lower().startswith(("https://", "http://")):
             raise Bad(f'"{url[:60]}" isn\'t a web address (it should start with https://)')
         out.append({"program": program, "term": term if program == "mfte" else None,
-                    "status": "final" if item.get("status") == "final" else "approved", "date": date, "url": url[:2000]})
+                    "status": item["status"] if item.get("status") in ("final", "applied") else "approved",
+                    "date": date, "url": url[:2000]})
     return sorted(out, key=lambda e: PROGRAMS.index(e["program"]))
 
 

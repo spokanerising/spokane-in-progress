@@ -1727,8 +1727,10 @@ def main():
                 return cr.geocode(address) or incentives.county_address(address)
             except Exception:
                 return None
+        known = {r.get("record", "").upper() for r in incentives.read_csv(incentives.PATHS[0]) if r.get("record")}
         funded, funded_warnings, funded_cache = incentives.apply(projects, records, geocache, place,
-                                                                  since_for, history)
+                                                                  since_for, history,
+                                                                  applied_rows=accela.applications(exports, known))
         warnings.extend(funded_warnings)
         if funded_cache:
             save_geocache(geocache)

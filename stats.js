@@ -954,7 +954,7 @@ function designationCharts() {
   // Incentives received (issue 139): council-approved contracts by program.
   // Programs stack, so the rows add up to more than the "any" total.
   const incFig = document.getElementById("chart-incentives");
-  const incOf = (p) => (Array.isArray(p.incentives) ? p.incentives : []);
+  const incOf = (p) => (Array.isArray(p.incentives) ? p.incentives.filter((e) => e && e.status !== "applied") : []);   // approvals only
   const withInc = projects.filter((p) => incOf(p).length);
   if (incFig && withInc.length) {
     incFig.hidden = false;

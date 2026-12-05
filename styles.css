@@ -862,6 +862,7 @@ body[data-panel="closed"] .paneltoggle svg { transform: scaleX(-1); }
 /* Incentive marks on list rows (issue 139): the program's color, paper text. */
 .tag.tag--inc { margin-left: 6px; border-color: var(--inc); background: var(--inc); color: var(--paper); }
 .tag + .tag--inc, .tag--inc + .tag--inc { margin-left: 4px; }
+.tag.tag--inc.is-applied { background: transparent; color: var(--inc); }   /* applied, not approved (issue 158) */
 
 .empty { color: var(--muted); font-size: var(--fs-body); }
 
@@ -2347,6 +2348,9 @@ body[data-mapkeys="on"] .keyhint { display: block; }
   font: 700 var(--fs-sm)/1.4 var(--sans);
 }
 .itags .gloss:focus-visible { outline-color: var(--paper); }
+.itags li.is-applied { background: transparent; color: var(--inc); box-shadow: inset 0 0 0 1.5px var(--inc); }
+.itags li.is-applied span { font-weight: 400; }
+.itags li.is-applied .gloss:focus-visible { outline-color: var(--inc); }
 .psec__src { margin: 10px 0 0; }
 
 /* Sections of specs. */

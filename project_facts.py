@@ -547,7 +547,7 @@ def designation_tags(p, meta=None, today=""):
         tags.append(f'<li style="--tag:var({color})">{gloss(gid, e(term))}{f" <span>{e(rest)}</span>" if rest else ""}</li>')
     if p.get("historicDistrict"):
         tag("local-historic-district", "Historic district", p["historicDistrict"], "--line-historic")
-    has_mfte = any(x["program"] == "mfte" for x in incentives_of(p))
+    has_mfte = any(x["program"] == "mfte" and x.get("status") != "applied" for x in incentives_of(p))
     if p.get("mfteArea") == "STIA" and not has_mfte:
         tag("mfte", "MFTE-eligible: 8, 12 or 20 years", "Targeted Investment Area", "--line-mfte")
     if p.get("mfteArea") == "AHEA" and not has_mfte:
@@ -571,7 +571,8 @@ def incentive_tags(p):
     if not items:
         return ""
     return ('<ul class="itags" aria-label="Incentives">' + "".join(
-        f'<li class="no-num" style="--inc:var({INCENTIVES[x["program"]]["color"]})">{gloss(INCENTIVES[x["program"]]["gloss"], e(incentive_name(x)))}</li>'
+        f'<li class="no-num{" is-applied" if x.get("status") == "applied" else ""}" style="--inc:var({INCENTIVES[x["program"]]["color"]})">'
+        f'{gloss(INCENTIVES[x["program"]]["gloss"], e(incentive_name(x)))}{" <span>applied</span>" if x.get("status") == "applied" else ""}</li>'
         for x in items) + "</ul>")
 
 
@@ -582,7 +583,12 @@ def incentive_rows(p):
         what = (f"{inc['gives']}{' ' + MFTE_TERMS[x['term']] if x.get('term') in MFTE_TERMS else ''}."
                 if x["program"] == "mfte" else f"{inc['gives']}.")
         homes = f" for {plural(x['units'], 'home', 'homes')}" if x.get("units") else ""
-        if x.get("status") == "final":
+        if x.get("status") == "applied":       # an application in the city's permit portal (issue 158)
+            on = f" {e(ap_date(x['date']))}" if x.get("date") else ""
+            rec = f" (permit portal record {e(x['record'])})" if x.get("record") else ""
+            when = (f"Applied for its final certificate{on}{rec}." if x.get("stage") == "final"
+                    else f"Applied{on}{rec}. No council approval on record yet.")
+        elif x.get("status") == "final":
             done = "Final certificate issued" if x["program"] == "mfte" else "Completed under the program"
             when = f"{done}{' ' + e(ap_date(x['finalDate'])) if x.get('finalDate') else ''}."
         else:
