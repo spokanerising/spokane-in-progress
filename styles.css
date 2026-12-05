@@ -3765,6 +3765,16 @@ html:has(.chartkey) { scroll-padding-top: 84px; }
 .admin__table--cands { table-layout: fixed; }
 .admin__group > table > thead th { padding-top: 10px; }
 .admin__group[data-group="sure"] .tag { border-color: var(--other); color: var(--muted); }
+/* Place it (issue 197, phase 3): find the address or click the map, then Place it. */
+.admin__place { padding: 6px 20px 16px; border-bottom: 1px solid var(--rule); }
+.admin__place h4 { margin: 8px 0 8px; }
+.admin__placegrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px; align-items: start; }
+.admin__find { display: flex; gap: 8px; }
+.admin__find input { flex: 1 1 auto; min-height: var(--ctl); font: 400 var(--fs-ui)/1.2 var(--sans); }
+.admin__find .btn { min-height: var(--ctl); }
+.admin__pinstatus { margin: 8px 0 12px; color: var(--ink-2); font-size: var(--fs-sm); }
+.admin__placemap { height: 220px; border: 1px solid var(--rule); background: var(--map-bg); color: var(--muted); font-size: var(--fs-sm); }
+.admin__placemap[data-failed] { display: grid; place-items: center; padding: 12px; text-align: center; }
 /* Upload (issue 197, phase 2): one box, a queue, what the site has. */
 .admin__drop { margin-top: 26px; padding: 30px 24px; border: 1px dashed var(--ink-2); border-radius: var(--ctl-radius); background: var(--surface); text-align: center; }
 .admin__drop.is-over { border-style: solid; border-color: var(--ink); background: var(--paper-2); }

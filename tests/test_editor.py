@@ -62,6 +62,12 @@ CANDS = [
      "members": [{"permit": "B2503736BLDC", "address": "2715 E Dalke Ln", "units": 3}, {"permit": "B2503879BLDR", "address": "2778 E Dalke Ln", "units": 1}],
      "partOf": {"id": "some-project", "name": "Dalke Commons"}, "stories": 3, "confidence": "likely", "unsure": ["may be part of Dalke Commons"],
      "found": [{"label": "Pin from the address"}, {"label": "MFTE contract (2025-02, 4 homes)", "url": "https://example.gov/agenda.pdf"}]},
+    # No pin (issue 197, phase 3): one with a permit to place here, one award with none.
+    {"key": "B2699999BLDC", "source": "monthly permit report (Raw Data, as of 2026-11-01)", "permits": ["B2699999BLDC"],
+     "name": "Post Street Flats", "address": "10 N Post St", "units": 12, "date": "2026-11-01", "status": "Applied",
+     "description": "", "parcelId": "", "reportUrl": "https://example.gov/m.pdf", "confidence": "hand", "unsure": ["no pin"], "lat": None},
+    {"key": "AWARD-CHALICE", "kind": "place", "source": "affordable-housing award: no address to place it", "permits": [],
+     "name": "Chalice Place", "address": "", "units": None, "date": "2026", "status": "Applied", "unsure": []},
 ]
 json.dump(CANDS, open(os.path.join(site, "data", "candidates.json"), "w"))
 json.dump({"dropped": {"detached single-family houses (issue 123)": 54, "report total lines": 1},
@@ -75,13 +81,17 @@ json.dump({"builtAt": "2026-11-27T19:00:00Z", "projects": {detailed["id"]: [f"{d
 import datetime as _dt
 _last = (_dt.date.today() - _dt.timedelta(days=6)).isoformat()
 REPORTS = {"indexUrl": "https://example.gov/",
-           "weekly": {"latest": {"week": _last, "file": f"daily-activity-report-{_last}.pdf", "to": _last}, "count": 5,
+           "weekly": {"latest": {"week": _last, "file": f"daily-activity-report-{_last}.pdf", "to": _last, "url": f"https://example.gov/w-{_last}.pdf"}, "count": 5,
+                      "next": {"week": "2026-11-29", "links": [{"date": "2026-11-29", "label": "Sun., Nov. 29", "url": "https://example.gov/w-2026-11-29.pdf"},
+                                                                {"date": "2026-11-30", "label": "Mon., Nov. 30", "url": "https://example.gov/w-2026-11-30.pdf"}]},
                       "expected": "2026-11-29", "overdue": True,
                       "missing": [{"week": "2026-11-15", "label": "Week ending Nov. 15", "links": [
                           {"date": "2026-11-15", "label": "Sun., Nov. 15", "url": "https://example.gov/a.pdf"},
                           {"date": "2026-11-16", "label": "Mon., Nov. 16", "url": "https://example.gov/b.pdf"}]}]},
-           "monthly": {"latest": "2026-10", "count": 1, "expected": "2026-10", "overdue": False, "missing": []},
+           "monthly": {"latest": "2026-10", "count": 1, "expected": "2026-10", "overdue": False, "missing": [],
+                       "latestUrl": "https://example.gov/m-2026-10.pdf", "next": {"month": "2026-11", "url": "https://example.gov/m-2026-11.pdf"}},
            "gazette": {"indexUrl": "https://example.gov/g/", "latest": "2026-11-18", "count": 1, "expected": "2026-11-25",
+                       "latestUrl": "https://example.gov/g-2026-11-18.pdf", "next": {"date": "2026-11-25", "url": "https://example.gov/g-2026-11-25.pdf"},
                        "overdue": True, "missing": [{"date": "2026-10-07", "label": "Oct. 7, 2026", "url": "https://example.gov/g1.pdf"},
                                                     {"date": "2026-11-25", "label": "Nov. 25, 2026", "url": "https://example.gov/g2.pdf"}]}}
 json.dump(REPORTS, open(os.path.join(site, "data", "report-status.json"), "w"))
@@ -454,7 +464,7 @@ with sync_playwright() as pw:
     # Start from a permit: the picker fills the form from the city's report.
     add.click()
     opts = pg.eval_on_selector_all("#ed-fromPermit option", "os => os.map(o => o.textContent)")
-    check(len(opts) == 4 and opts[0] == "Start from scratch" and "Khinda 4-unit Apartments · 3133 N Stuart · 3 homes · B2610907BLDC" == opts[1], f"permit picker {opts}")
+    check(len(opts) == 6 and opts[0] == "Start from scratch" and "Khinda 4-unit Apartments · 3133 N Stuart · 3 homes · B2610907BLDC" == opts[1], f"permit picker {opts}")
     pg.select_option("#ed-fromPermit", "B2610907BLDC")
     check(val("name") == "Khinda 4-unit Apartments" and val("address") == "3133 N Stuart" and val("permits") == "B2610907BLDC", "filled basics")
     check(val("units") == "3" and val("estCost") == "250000" and val("status") == "Approved" and val("statusUpdated") == "2026-07-27", "filled numbers, stage, date")
@@ -549,7 +559,12 @@ with sync_playwright() as pw:
     have = {k: " ".join(pg.inner_text(f"#have-{k}").split()) for k in ("weekly", "monthly", "gazette", "sepa", "accela")}
     check("6 days ago" in have["weekly"] and "Week ending Nov. 29 is due" in have["weekly"] and "Reports page" in have["weekly"], have["weekly"])
     check("October 2026" in have["monthly"] and "November 2026" in have["monthly"], have["monthly"])
-    check("Nov. 18" in have["gazette"] and "The Nov. 25 Gazette is out" in have["gazette"], have["gazette"])
+    check("Nov. 18" in have["gazette"] and "Nov. 25 is out" in have["gazette"], have["gazette"])
+    check("Sun., Nov. 29 or Mon., Nov. 30" in have["weekly"], have["weekly"])
+    hrefs = pg.eval_on_selector_all(".admin__table--have a", "as => as.map(a => a.getAttribute('href'))")
+    check({f"https://example.gov/w-{_last}.pdf", "https://example.gov/w-2026-11-29.pdf", "https://example.gov/w-2026-11-30.pdf",
+           "https://example.gov/m-2026-10.pdf", "https://example.gov/m-2026-11.pdf", "https://example.gov/g-2026-11-18.pdf",
+           "https://example.gov/g-2026-11-25.pdf"} <= set(hrefs), f"straight to the city's PDFs {hrefs}")
     check("2 checklists read" in have["sepa"] and "newest Dec. 4" in have["sepa"], have["sepa"])
     check("Dec. 4" in have["accela"] and "2 record types" in have["accela"] and "1 type is over 35 days old" in have["accela"], have["accela"])
     pg.click("#acc-types summary")
@@ -633,16 +648,16 @@ with sync_playwright() as pw:
     # To review (issues 124, 145): one table, grouped by what to decide.
     heads = pg.eval_on_selector_all("#cands .admin__grouphead button", "bs => bs.map(b => b.textContent.trim())")
     check(heads == ["Unit updates 1", "Part of a project on the map? 1", "Ready to approve 1", "Checklist differences 1", "Missing reports 2",
-                    "Would publish on their own 1", "Fix a file 1"], heads)
+                    "Would publish on their own 1", "No pin yet 2", "Fix a file 1"], heads)
     chips = pg.eval_on_selector_all("#chips [data-f]", "bs => bs.map(b => b.dataset.f)")
-    check(chips == ["all", "units", "part", "likely", "sepa", "reports", "sure", "fix"], chips)
+    check(chips == ["all", "units", "part", "likely", "sepa", "reports", "sure", "pin", "fix"], chips)
     pg.click('#chips [data-f="part"]')
     shown = pg.eval_on_selector_all("#cands .admin__group", "gs => gs.filter(g => g.offsetParent).map(g => g.dataset.group)")
     check(shown == ["part"] and pg.get_attribute('#chips [data-f="part"]', "aria-pressed") == "true", f"a chip filters {shown}")
     pg.click('#chips [data-f="all"]')
     check("Dry run" in pg.inner_text("#cands") and "around Dec. 16" in pg.inner_text("#cands"), "dry run said")
     check(pg.locator("text=Unplaced File").is_hidden(), "fix a file starts closed")
-    check(pg.inner_text("#n-needs") == "7" and pg.inner_text("#s-needs") == "to decide · plus 1 that would publish", (pg.inner_text("#n-needs"), pg.inner_text("#s-needs")))
+    check(pg.inner_text("#n-needs") == "9" and pg.inner_text("#s-needs") == "to decide · plus 1 that would publish", (pg.inner_text("#n-needs"), pg.inner_text("#s-needs")))
     kodiak = pg.locator('#cands tr[data-key="B2503736BLDC"]')
     check("Part of Dalke Commons?" in kodiak.text_content() and "Kodiak Lacey Townhouses" in kodiak.text_content(), kodiak.text_content())
     check(pg.locator("#d-B2503736BLDC").is_hidden(), "details start closed")
@@ -668,7 +683,7 @@ with sync_playwright() as pw:
     check(sent["name"] == "Khinda 4-unit Apartments" and sent["permits"] == "B2610907BLDC" and sent["parcelId"] == "35084.1234"
           and sent["units"] == 3 and sent["status"] == "Approved" and sent["statusUpdated"] == "2026-07-27"
           and sent["sourceUrls"] == ["https://example.gov/r.pdf"], f"approve sent {sent}")
-    check(pg.inner_text("#n-needs") == "7" and pg.inner_text("#s-needs") == "to decide", "approving a dry-run row counts down 'would publish'")
+    check(pg.inner_text("#n-needs") == "9" and pg.inner_text("#s-needs") == "to decide", "approving a dry-run row counts down 'would publish'")
     pg.click('[data-act="merge"][data-key="B2503736BLDC"]')
     pg.wait_for_function("document.querySelector('tr[data-key=B2503736BLDC]').classList.contains('is-done')")
     check(posts[-1]["project"] == "some-project" and posts[-1]["set"] == {"addPermits": ["B2503736BLDC", "B2503879BLDR"]},
@@ -677,6 +692,27 @@ with sync_playwright() as pw:
     pg.click('[data-act="skip"][data-key="B25M0067PDEV"]')
     pg.wait_for_function("document.querySelector('tr[data-key=B25M0067PDEV]').classList.contains('is-done')")
     check(posts[-1]["project"] == "candidate-B25M0067PDEV" and posts[-1]["set"] == {"hidden": True}, f"skip sent {posts[-1]}")
+    # Place it (issue 197, phase 3): find the address here, then Place it sends the pin with the project.
+    pg.click('[data-group="pin"] .admin__grouphead button')
+    check(pg.locator('[data-act="add"][data-key="AWARD-CHALICE"]').inner_text() == "Add to the map", "no permit: still added on the map")
+    pg.click('[data-act="place"][data-key="B2699999BLDC"]')
+    check(pg.locator("#d-B2699999BLDC").is_visible() and pg.evaluate("document.activeElement.id") == "pa-B2699999BLDC"
+          and pg.input_value("#pa-B2699999BLDC") == "10 N Post St", "Place it opens the row with the address ready")
+    check(pg.locator('[data-act="placeit"][data-key="B2699999BLDC"]').is_disabled(), "no pin, no Place it")
+    pg.fill("#pa-B2699999BLDC", "nowhere at all")
+    pg.press("#pa-B2699999BLDC", "Enter")
+    pg.wait_for_function("document.querySelector('#d-B2699999BLDC [data-pin-status]').textContent.includes('Couldn')")
+    pg.fill("#pa-B2699999BLDC", "10 N Post St")
+    pg.click('[data-find="B2699999BLDC"] button')
+    pg.wait_for_function("document.querySelector('#d-B2699999BLDC [data-pin-status]').textContent.startsWith('Pin at')")
+    check("47.65760, -117.42330, from the city's address locator" in pg.inner_text("#d-B2699999BLDC [data-pin-status]"), pg.inner_text("#d-B2699999BLDC [data-pin-status]"))
+    pg.click('[data-act="placeit"][data-key="B2699999BLDC"]')
+    pg.wait_for_function("document.querySelector('tr[data-key=B2699999BLDC]').classList.contains('is-done')")
+    sent = posts[-1]["add"]
+    check(sent["lat"] == 47.6576 and sent["lng"] == -117.4233 and sent["permits"] == "B2699999BLDC" and sent["address"] == "10 N Post St"
+          and sent["name"] == "Post Street Flats" and sent["units"] == 12, f"place sent {sent}")
+    check("Placed" in pg.inner_text('tr[data-key="B2699999BLDC"]') and pg.locator("#d-B2699999BLDC").is_hidden(), "the row says it's placed")
+
     # Unit updates (issue 145): Keep sends your number back, with the city's as "was".
     check("Dalke Commons" in pg.inner_text("#unit-rows"), "unit updates listed")
     pg.click('[data-keep="some-project"]')
@@ -686,7 +722,8 @@ with sync_playwright() as pw:
     check(pg.inner_text('#chips [data-f="units"] b') == "0", "the chip counts it down")
     pg.reload()
     pg.wait_for_selector('tr[data-key="B2610907BLDC"]')
-    check(pg.locator("tr.is-done").count() == 5 and "Skipped" in pg.inner_text('tr[data-key="B25M0067PDEV"]'), "done rows stay done after a reload")
+    pg.wait_for_selector("#rep-rows tr.is-done", state="attached")   # the report list loads after the permits
+    check(pg.locator("tr.is-done").count() == 6 and "Skipped" in pg.inner_text('tr[data-key="B25M0067PDEV"]'), f"done rows stay done after a reload {pg.eval_on_selector_all('tr.is-done', 'rs => rs.map(r => r.dataset.key || r.id || r.parentNode.id)')}")
     pg.evaluate("localStorage.removeItem('sip-admin-done')")
     pg.evaluate("localStorage.setItem('sip-editor', '1')")
     pg.goto(f"{SITE}/admin/")
