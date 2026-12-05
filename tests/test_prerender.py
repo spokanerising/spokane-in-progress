@@ -55,6 +55,9 @@ for f in ("index.html", "stats.html", "glossary.html"):
         if key.startswith("ld-"):
             check(inner == "" and B[key].startswith('<script type="application/ld+json">'), f"{f}: {key} is JSON-LD")
             continue
+        if key == "stats-card":
+            check(re.findall(r'<meta (?:property|name)="([^"]+)"', inner) == re.findall(r'<meta (?:property|name)="([^"]+)"', B[key]), f"{f}: the same share tags")
+            continue
         tag = lambda h: re.match(r"\s*<(\w+)[^>]*\bid=\"([^\"]+)\"", h).groups()
         check(tag(inner) == tag(B[key]), f"{f}: {key} is the same element: {tag(inner)} vs {tag(B[key])}")
     filled = prerender.fill(text, B)

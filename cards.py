@@ -1,5 +1,6 @@
 """Share images: one 1200 x 630 card per project, shown when its page
-(p/<id>/) is shared.
+(p/<id>/) is shared, plus one per neighborhood council, council district,
+developer and architect page (n/, d/, by/) and one for Stats (issue #89).
 
     python3 cards.py                      # draw any card that's missing or out of date
     python3 cards.py --only ID [ID ...]   # draw just these (samples), into cards-samples/
@@ -19,6 +20,14 @@ removed when a new one replaces them. After drawing, the project pages are
 rewritten (pages.py) to point at their cards, and the site-wide card
 (og-card.png) is redrawn if any project's dot on it moved or changed.
 
+Area cards (neighborhoods, districts, developers, architects) show the
+name, homes, projects, homes by stage and a map: the area's outline with its
+projects' dots, or the city with a developer's dots. pages.py lists what
+each one draws in data/area-cards.json; a card is drawn at
+n/<slug>/card-<hash>.jpg and the page uses it once it exists. The Stats
+card (cards/stats-<hash>.jpg) shows that day's totals and every project's
+dot; prerender.py puts it in Stats' share tags.
+
 Needs: pip install playwright && python -m playwright install chromium
 """
 import argparse, glob, hashlib, html, json, math, os, sys
@@ -36,6 +45,9 @@ FALLBACK = branding.FALLBACK_STAGE_COLOR
 
 W, H = 1200, 630
 VERSION = "4"   # bump when the layout changes, so every card is redrawn (brand changes redraw on their own)
+AREA_VERSION = "1"   # the same, for area and Stats cards
+AREA_CARDS = os.path.join("data", "area-cards.json")
+STATS_DIR = "cards"
 SAMPLES = os.path.join(ROOT, "cards-samples")
 
 STAGE_WORDS = {
@@ -206,15 +218,207 @@ h1 {{ margin-top: 18px; font: var(--display-weight) {name_size(d["name"])}px/1.0
 </div></body></html>"""
 
 
-def render(projects, stages, outlines, targets):
+# ---------------------------------------------------------------------------
+# Area and Stats cards (issue #89)
+
+PIPELINE = ["Applied", "Approved", "Under Construction"]
+
+
+def r4(geom):
+    """An outline, rounded to about 10 meters: plenty at card size."""
+    if not geom:
+        return None
+    polys = [geom["coordinates"]] if geom["type"] == "Polygon" else geom["coordinates"]
+    return [[[[round(c[0], 4), round(c[1], 4)] for c in ring] for ring in poly] for poly in polys]
+
+
+def area_dots(items):
+    return sorted([round(p["lat"], 4), round(p["lng"], 4), p.get("status") or "",
+                   p["units"] if isinstance(p.get("units"), int) and p["units"] > 0 else 0]
+                  for p in items if isinstance(p.get("lat"), (int, float)) and isinstance(p.get("lng"), (int, float)))
+
+
+def area_spec(kicker, name, items, homes, by_stage, outline=None):
+    """Everything an area card draws (pages.py builds it). by_stage: homes."""
+    return {"kicker": kicker, "name": name, "projects": len(items), "homes": homes,
+            "building": by_stage.get("Under Construction", 0),
+            "stages": {k: v for k, v in by_stage.items() if v}, "dots": area_dots(items), "outline": r4(outline)}
+
+
+def stats_spec(projects, totals):
+    """What the Stats card draws: the city's homes by stage and every dot."""
+    city = (totals or {}).get("city") or {}
+    by_stage = {k: v.get("homes", 0) for k, v in city.items() if v.get("homes")}
+    if not by_stage:
+        for p in projects:
+            u = p["units"] if isinstance(p.get("units"), int) and p["units"] > 0 else 0
+            by_stage[p.get("status")] = by_stage.get(p.get("status"), 0) + u
+    return {"kicker": "Stats", "name": "Spokane’s housing pipeline", "projects": len(projects),
+            "homes": sum(by_stage.values()), "pipeline": sum(by_stage.get(s, 0) for s in PIPELINE),
+            "building": by_stage.get("Under Construction", 0), "proposed": by_stage.get("Pre-Application", 0),
+            "stages": {k: v for k, v in by_stage.items() if v}, "dots": area_dots(projects), "outline": None}
+
+
+def area_fingerprint(spec):
+    return hashlib.sha1(json.dumps([AREA_VERSION, branding.FINGERPRINT, spec], sort_keys=True).encode()).hexdigest()[:8]
+
+
+def area_card_name(spec):
+    return f"card-{area_fingerprint(spec)}.jpg"
+
+
+def stats_card_name(spec):
+    return f"stats-{area_fingerprint(spec)}.jpg"
+
+
+def area_card_alt(spec):
+    if "pipeline" in spec:
+        return (f"Spokane’s housing pipeline: {spec['pipeline']:,} homes in permit review, approved or under construction, "
+                f"{spec['building']:,} of them under construction, shown on a map of Spokane with every project as a dot.")
+    bits = [spec["name"], f"{spec['projects']:,} {'project' if spec['projects'] == 1 else 'projects'}"]
+    if spec["homes"]:
+        bits.append(f"{spec['homes']:,} {'home' if spec['homes'] == 1 else 'homes'}")
+    where = "its outline" if spec.get("outline") else "a map of Spokane"
+    return ", ".join(bits) + f", shown on {where} with each project as a dot."
+
+
+def area_map(spec, stages, outlines, box_w, box_h):
+    """The area's outline and its dots, or (for developers and Stats) the
+    city's edge and the dots. Dots are sized by homes, colored by stage."""
+    colors = {s["name"]: s["color"] for s in stages}
+    if spec.get("outline"):
+        rings = [ring for poly in spec["outline"] for ring in poly]
+        edge = None
+    else:
+        districts = [f for f in outlines.get("features", []) if f["properties"].get("kind") == "district"]
+        polys = [poly for f in districts for poly in ([f["geometry"]["coordinates"]] if f["geometry"]["type"] == "Polygon" else f["geometry"]["coordinates"])]
+        rings = [ring for poly in polys for ring in poly]
+        edge = True
+    pts = [pt for ring in rings for pt in ring] + [[d[1], d[0]] for d in spec["dots"]]
+    if not pts:
+        return ""
+    lng0, lng1 = min(p[0] for p in pts), max(p[0] for p in pts)
+    lat0, lat1 = min(p[1] for p in pts), max(p[1] for p in pts)
+    kx = math.cos(math.radians((lat0 + lat1) / 2))
+    pad = 16
+    scale = min((box_w - 2 * pad) / max((lng1 - lng0) * kx, 1e-4), (box_h - 2 * pad) / max(lat1 - lat0, 1e-4))
+    ox = (box_w - (lng1 - lng0) * kx * scale) / 2
+    oy = (box_h - (lat1 - lat0) * scale) / 2
+    xy = lambda lng, lat: (ox + (lng - lng0) * kx * scale, oy + (lat1 - lat) * scale)
+    path = lambda ring: "M" + "L".join(f"{x:.1f},{y:.1f}" for x, y in (xy(*pt[:2]) for pt in ring)) + "Z"
+    outline = "".join(path(r) for r in rings)
+    if edge:   # the city's outer edge only (see locator)
+        out = [f'<path d="{outline}" fill="{PAPER2}" stroke="{OTHER}" stroke-width="4" stroke-linejoin="round"/>',
+               f'<path d="{outline}" fill="{PAPER2}" stroke="{PAPER2}" stroke-width="2" stroke-linejoin="round"/>']
+    else:
+        out = [f'<path d="{outline}" fill="{HOOD}" fill-rule="evenodd" stroke="{INK2}" stroke-width="2" stroke-linejoin="round"/>']
+    many = len(spec["dots"]) > 60
+    for lat, lng, status, u in sorted(spec["dots"], key=lambda d: -d[3]):
+        x, y = xy(lng, lat)
+        r = (3 + min(7, math.sqrt(u or 1) * 0.7)) if many else (6 + min(10, math.sqrt(u or 1)))
+        out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{colors.get(status, FALLBACK)}" '
+                   f'stroke="{SURFACE}" stroke-width="{1 if many else 1.5}" fill-opacity="0.92"/>')
+    return f'<svg width="{box_w}" height="{box_h}" viewBox="0 0 {box_w} {box_h}">{"".join(out)}</svg>'
+
+
+def stage_strip(spec, stages):
+    """Homes by stage as one bar, in the stage colors."""
+    parts = [(s["name"], s["color"], spec["stages"].get(s["name"], 0)) for s in stages if spec["stages"].get(s["name"])]
+    if not parts:
+        return ""
+    return ('<div class="strip">' + "".join(f'<i style="flex:{n} 1 0;background:{c}"></i>' for _, c, n in parts) + "</div>"
+            '<p class="strip__key">' + " ".join(f'<span><b style="background:{c}"></b>{e_(STAGE_WORDS.get(name, name))} {n:,}</span>'
+                                                for name, c, n in parts) + "</p>")
+
+
+def e_(s):
+    return html.escape(str(s))
+
+
+def area_card_html(spec, stages, outlines, fonts_css):
+    stats = "pipeline" in spec
+    big, unit = (spec["pipeline"], "homes in the permit pipeline") if stats else (spec["homes"], "home" if spec["homes"] == 1 else "homes")
+    if stats:
+        line = f"{spec['building']:,} under construction · {spec['proposed']:,} more proposed"
+    else:
+        line = f"{spec['projects']:,} {'project' if spec['projects'] == 1 else 'projects'}"
+        if spec["building"]:
+            line += f" · {spec['building']:,} homes under construction"
+    kicker = "Stats" if stats else spec["kicker"]
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>
+{fonts_css}
+* {{ margin: 0; box-sizing: border-box; }}
+body {{ width: {W}px; height: {H}px; background: {PAPER}; color: {INK}; overflow: hidden; font-family: var(--sans); }}
+.card {{ position: relative; width: {W}px; height: {H}px; }}
+.left {{ position: absolute; left: 72px; top: 58px; width: 620px; bottom: 100px; display: flex; flex-direction: column; }}
+.kicker {{ font: 600 16px var(--sans); letter-spacing: 0.09em; text-transform: uppercase; color: {ACCENT}; }}
+h1 {{ margin-top: 18px; padding-bottom: 0.12em; font: var(--display-weight) {name_size(spec["name"])}px/1.04 var(--display); font-stretch: var(--display-stretch); letter-spacing: -0.4px;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }}
+.facts {{ margin-top: auto; }}
+.homes {{ display: flex; align-items: baseline; gap: 12px; }}
+.num {{ font: 700 84px/0.9 var(--sans); font-variant-numeric: lining-nums tabular-nums; }}
+.unit {{ font: 500 {26 if stats else 30}px var(--sans); color: {INK2}; }}
+.line {{ margin-top: 16px; font: 600 22px var(--sans); }}
+.strip {{ display: flex; gap: 3px; width: 560px; height: 14px; margin-top: 16px; }}
+.strip i {{ display: block; min-width: 4px; }}
+.strip__key {{ margin-top: 10px; width: 600px; font: 500 15px/1.5 var(--sans); color: {INK2}; }}
+.strip__key span {{ display: inline-flex; align-items: center; gap: 6px; margin-right: 14px; white-space: nowrap; }}
+.strip__key b {{ width: 10px; height: 10px; border-radius: 50%; display: inline-block; }}
+.map {{ position: absolute; right: 60px; top: 60px; }}
+.rule {{ position: absolute; left: 72px; right: 72px; bottom: 76px; height: 1px; background: {INK}; }}
+.card::before {{ content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: {ACCENT}; }}
+.foot {{ position: absolute; left: 72px; right: 72px; bottom: 26px; display: flex; justify-content: space-between; align-items: center; }}
+.lockup {{ display: flex; align-items: center; gap: 14px; }}
+.lockup img {{ width: 40px; height: 40px; display: block; }}
+.brand {{ font: var(--display-weight) 24px var(--display); font-stretch: var(--display-stretch); }}
+.brand em {{ font-weight: var(--display-em-weight); font-style: var(--display-em-style); }}
+.url {{ font: 600 16px var(--sans); letter-spacing: 0.09em; text-transform: uppercase; color: {INK2}; }}
+</style></head><body><div class="card">
+<div class="left">
+  <p class="kicker">{e_(kicker)}</p>
+  <h1>{e_(spec["name"])}</h1>
+  <div class="facts">
+    <div class="homes"><span class="num">{big:,}</span><span class="unit">{e_(unit)}</span></div>
+    <p class="line">{e_(line)}</p>
+    {stage_strip(spec, stages)}
+  </div>
+</div>
+<div class="map">{area_map(spec, stages, outlines, 400, 430)}</div>
+<div class="rule"></div>
+<div class="foot"><span class="lockup"><img src="{branding.logo_data_uri()}" alt=""><span class="brand">Spokane <em>in Progress</em></span></span><span class="url">projects.spokanerising.com</span></div>
+</div></body></html>"""
+
+
+def area_targets(root, redraw_all=False):
+    """[(spec, output path)] for area and Stats cards that are missing (or
+    every one, with redraw_all), and {folder: card name to keep}."""
+    try:
+        specs = json.load(open(os.path.join(root, AREA_CARDS), encoding="utf-8"))
+    except (OSError, ValueError):
+        specs = {}
+    out, keep = [], {}
+    for folder, spec in specs.items():
+        name = stats_card_name(spec) if folder == STATS_DIR else area_card_name(spec)
+        if folder != STATS_DIR and not os.path.isdir(os.path.join(root, folder)):
+            continue
+        keep[folder] = name
+        path = os.path.join(root, folder, name)
+        if redraw_all or not os.path.exists(path):
+            out.append((spec, path))
+    return out, keep
+
+
+def render(projects, stages, outlines, targets, area=()):
     """targets: [(project, output path)]. Draws them with one browser."""
     from playwright.sync_api import sync_playwright
     fonts_css = font_faces()
     with sync_playwright() as pw:
         b = pw.chromium.launch()
         pg = b.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
-        for p, out in targets:
-            pg.set_content(card_html(p, stages, outlines, fonts_css))
+        jobs = [(card_html(p, stages, outlines, fonts_css), out) for p, out in targets]
+        jobs += [(area_card_html(spec, stages, outlines, fonts_css), out) for spec, out in area]
+        for page_html, out in jobs:
+            pg.set_content(page_html)
             pg.evaluate("document.fonts.ready")
             os.makedirs(os.path.dirname(out), exist_ok=True)
             pg.screenshot(path=out, type="jpeg", quality=90)
@@ -236,6 +440,7 @@ def needed(root=ROOT):
     data = json.load(open(os.path.join(root, "projects.json"), encoding="utf-8"))
     todo = sum(1 for p in data["projects"]
                if os.path.isdir(os.path.join(root, "p", p["id"])) and not os.path.exists(card_path(p, root)))
+    todo += len(area_targets(root)[0])
     try:
         have = json.load(open(os.path.join(root, "data", "site-card.json"))).get("inputs")
     except (OSError, ValueError):
@@ -256,8 +461,9 @@ def run(root=ROOT, redraw_all=False, site_card=True, origin=None):
 
     todo = [(p, card_path(p, root)) for p in projects
             if os.path.isdir(os.path.join(root, "p", p["id"])) and (redraw_all or not os.path.exists(card_path(p, root)))]
-    if todo:
-        render(projects, stages, outlines, todo)
+    area, keep_area = area_targets(root, redraw_all)
+    if todo or area:
+        render(projects, stages, outlines, todo, area)
     removed = 0
     for p in projects:
         keep = card_name(p)
@@ -265,10 +471,21 @@ def run(root=ROOT, redraw_all=False, site_card=True, origin=None):
             if os.path.basename(old) != keep:
                 os.remove(old)
                 removed += 1
-    print(f"Cards: {len(todo)} drawn, {removed} old removed, {len(projects) - len(todo)} unchanged.")
+    for folder, keep in keep_area.items():
+        pattern = "stats-*.jpg" if folder == STATS_DIR else "card-*"
+        for old in glob.glob(os.path.join(root, folder, pattern)):
+            if os.path.basename(old) != keep:
+                os.remove(old)
+                removed += 1
+    print(f"Cards: {len(todo)} project and {len(area)} area/Stats cards drawn, {removed} old removed.")
 
     import pages
+    import prerender
     warnings = pages.write_all(projects, root, origin or pages.ORIGIN, data.get("totals"))
+    try:
+        prerender.write(root, data)   # Stats' share tags point at its new card
+    except Exception as err:
+        warnings.append(f"Stats' share tags not updated: {err}")
 
     if site_card:
         mark = os.path.join(root, "data", "site-card.json")
@@ -290,7 +507,7 @@ def run(root=ROOT, redraw_all=False, site_card=True, origin=None):
 
 def main():
     ap = argparse.ArgumentParser(description="Draw the project share cards.")
-    ap.add_argument("--only", nargs="+", help="project ids to draw as samples into cards-samples/")
+    ap.add_argument("--only", nargs="+", help="project ids, or area folders (n/logan, d/2, by/x, cards), to draw as samples into cards-samples/")
     ap.add_argument("--all", action="store_true", help="redraw every card")
     ap.add_argument("--no-site-card", action="store_true", help="leave og-card.png alone")
     ap.add_argument("--needed", action="store_true",
@@ -308,8 +525,14 @@ def main():
         except (OSError, ValueError):
             outlines = {"features": []}
         chosen = [p for p in data["projects"] if p["id"] in args.only]
-        render(data["projects"], data["stages"], outlines, [(p, os.path.join(SAMPLES, f"{p['id']}.jpg")) for p in chosen])
-        print(f"Drew {len(chosen)} sample card(s) into {SAMPLES}")
+        try:
+            specs = json.load(open(os.path.join(ROOT, AREA_CARDS), encoding="utf-8"))
+        except (OSError, ValueError):
+            specs = {}
+        area = [(spec, os.path.join(SAMPLES, folder.strip("/").replace("/", "-") + ".jpg"))
+                for folder, spec in specs.items() if folder in args.only]
+        render(data["projects"], data["stages"], outlines, [(p, os.path.join(SAMPLES, f"{p['id']}.jpg")) for p in chosen], area)
+        print(f"Drew {len(chosen) + len(area)} sample card(s) into {SAMPLES}")
         return
     for w in run(ROOT, args.all, not args.no_site_card):
         print("  -", w)
