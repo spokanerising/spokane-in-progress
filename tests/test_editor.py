@@ -543,75 +543,69 @@ with sync_playwright() as pw:
     # Permit reports: status, missing reports (newest first), upload with the date read from the file name.
     check("build note" in pg.inner_text("#s-log") and "0 reader errors" in pg.inner_text("#s-log"), pg.inner_text("#s-log"))
     pg.click("#tab-upload")
-    check("2 reports due" in pg.inner_text("#s-upload") and pg.inner_text("#n-upload") == "2", pg.inner_text("#s-upload"))
-    rep = pg.inner_text("#rep-status")
-    check("6 days ago" in rep and "October 2026" in rep and "Nov. 29 is due" in rep, f"report status {rep!r}")
-    check(pg.text_content("#rep-missing .admin__grouphead button").split() == ["Missing", "reports", "3"], pg.text_content("#rep-missing .admin__grouphead button"))
-    rows = pg.eval_on_selector_all("#rep-rows tr", "rs => rs.map(r => r.cells[0].textContent)")
-    check(rows == ["Gazette, Nov. 25, 2026", "Week ending Nov. 15", "Gazette, Oct. 7, 2026"], rows)
-    check(pg.locator("#rep-rows a").count() == 4, "two links per missing week, one per Gazette")
-    check(pg.locator("#rep-send").is_disabled(), "upload waits for a file")
-    pg.set_input_files("#rep-file", files=[{"name": "daily-activity-report-2026-11-30.pdf", "mimeType": "application/pdf", "buffer": b"%PDF-1.7 x"}])
-    check(pg.input_value("#rep-date") == "2026-11-30" and not pg.locator("#rep-send").is_disabled(), "date read from the file name")
-    pg.click("#rep-send")
-    pg.wait_for_function("document.getElementById('rep-msg').textContent.includes('Uploaded')")
-    check(reports[-1]["url"].endswith("/api/report?kind=weekly&date=2026-11-30") and reports[-1]["body"] == b"%PDF-1.7 x", f"weekly upload {reports[-1]['url']}")
-    pg.set_input_files("#rep-file", files=[{"name": "monthly-permit-report.pdf", "mimeType": "application/pdf", "buffer": b"%PDF-1.7 m"}])
-    check(pg.locator("#rep-month-wrap").is_visible() and pg.locator("#rep-date-wrap").is_hidden(), "monthly picks a month, not a date")
-    month = pg.input_value("#rep-month")
-    pg.click("#rep-send")
-    pg.wait_for_function("document.getElementById('rep-msg').textContent.includes('Uploaded') && document.getElementById('rep-msg').textContent.includes('" + month + "')")
-    check(reports[-1]["url"].endswith(f"kind=monthly&month={month}"), "monthly upload")
-    check("Official Gazette Nov. 18" in pg.inner_text("#rep-status") and "Nov. 25 Gazette is out" in pg.inner_text("#rep-status"), "gazette status")
-    pg.set_input_files("#rep-file", files=[{"name": "official-gazette-2026-11-25.pdf", "mimeType": "application/pdf", "buffer": b"%PDF-1.7 g"}])
-    check(pg.locator("[value=gazette]").is_checked() and pg.input_value("#rep-date") == "2026-11-25"
-          and pg.locator("#rep-gazette-note").is_visible() and pg.inner_text("#rep-date-label") == "The Gazette's date",
-          "gazette picked from the file name")
-    pg.click("#rep-send")
-    pg.wait_for_function("document.getElementById('rep-msg').textContent.includes('x-2026-11-25')")
-    check(reports[-1]["url"].endswith("/api/report?kind=gazette&date=2026-11-25") and reports[-1]["body"] == b"%PDF-1.7 g",
-          f"gazette upload {reports[-1]['url']}")
-    # Accela exports (issue 158): several CSVs at once; how old each type's newest export is.
+    check("2 reports due" in pg.inner_text("#s-upload") and "1 Accela export over 35 days old" in pg.inner_text("#s-upload")
+          and pg.inner_text("#n-upload") == "2", pg.inner_text("#s-upload"))
+    # Upload (issue 197, phase 2): what the site has, one row per source.
+    have = {k: " ".join(pg.inner_text(f"#have-{k}").split()) for k in ("weekly", "monthly", "gazette", "sepa", "accela")}
+    check("6 days ago" in have["weekly"] and "Week ending Nov. 29 is due" in have["weekly"] and "Reports page" in have["weekly"], have["weekly"])
+    check("October 2026" in have["monthly"] and "November 2026" in have["monthly"], have["monthly"])
+    check("Nov. 18" in have["gazette"] and "The Nov. 25 Gazette is out" in have["gazette"], have["gazette"])
+    check("2 checklists read" in have["sepa"] and "newest Dec. 4" in have["sepa"], have["sepa"])
+    check("Dec. 4" in have["accela"] and "2 record types" in have["accela"] and "1 type is over 35 days old" in have["accela"], have["accela"])
+    pg.click("#acc-types summary")
     acc = pg.inner_text("#acc-rows")
-    check("Commercial Building New" in acc and "1,120" in acc and "2026-12-04" in acc, f"exports listed {acc!r}")
-    check("days ago" in pg.inner_text("#acc-rows tr:nth-child(2)") and "days ago" not in pg.inner_text("#acc-rows tr:nth-child(1)"),
-          "an old export is flagged")
-    check(pg.locator("#acc-send").is_disabled(), "export upload waits for a file")
-    pg.set_input_files("#acc-file", files=[
+    check("Commercial Building New" in acc and "1,120" in acc and "days ago" in pg.inner_text("#acc-rows tr:nth-child(2)")
+          and "days ago" not in pg.inner_text("#acc-rows tr:nth-child(1)"), f"an old export is flagged {acc!r}")
+    # The box: six files at once, each read from its name; it asks only when it can't tell.
+    check(pg.locator("#queue").is_hidden(), "no queue until files come")
+    pdf = lambda name, body: {"name": name, "mimeType": "application/pdf", "buffer": body}
+    pg.set_input_files("#up-file", files=[
+        pdf("daily-activity-report-2026-11-30.pdf", b"%PDF-1.7 x"),
+        pdf("official-gazette-2026-11-25.pdf", b"%PDF-1.7 g"),
+        pdf("b2606838sepa-timberline-apartments-environmental-checklist.pdf", b"%PDF-1.7 s"),
         {"name": "RecordList20261204.csv", "mimeType": "text/csv", "buffer": b'"Date","Record Number"\n'},
-        {"name": "RecordList20261204-2.csv", "mimeType": "text/csv", "buffer": b'"Date","Record Number"\n'}])
+        pdf("my scan.pdf", b"%PDF-1.7 t"),
+        pdf("monthly-permit-report.pdf", b"%PDF-1.7 m")])
+    rows = pg.eval_on_selector_all("#queue-rows tr", "rs => rs.map(r => r.cells[1].innerText.replace(/\\s+/g, ' ').trim())")
+    check(rows[0] == "Weekly report file dated Nov. 30 Change" and rows[1] == "Official Gazette Nov. 25 Change"
+          and rows[2] == "SEPA checklist found by its number, B2606838SEPA Change" and rows[3] == "Accela export", rows)
+    check(pg.input_value('[data-q="5"] [data-f="kind"]') == "", "an unknown file asks which it is")
+    check(pg.locator('[data-q="6"] [data-f="month"]').count() == 1, "a monthly report without a month asks for one")
+    check(pg.inner_text("#up-send") == "Upload 4 files" and pg.inner_text("#up-msg") == "2 files need an answer first.",
+          (pg.inner_text("#up-send"), pg.inner_text("#up-msg")))
+    pg.select_option('[data-q="5"] [data-f="kind"]', "sepa")
+    check(pg.locator('[data-q="5"] [data-f="project"]').count() == 1, "a renamed checklist asks for its project")
+    pg.wait_for_function("document.querySelectorAll('#sepa-projects option').length > 0")
+    first = pg.eval_on_selector("#sepa-projects option", "o => o.value")
+    pg.fill('[data-q="5"] [data-f="project"]', first)
+    month = pg.eval_on_selector('[data-q="6"] [data-f="month"] option:nth-child(2)', "o => o.value")
+    pg.select_option('[data-q="6"] [data-f="month"]', month)
+    check(pg.inner_text("#up-send") == "Upload 6 files" and pg.inner_text("#up-msg") == "", pg.inner_text("#up-send"))
+    pg.click('[data-q="1"] [data-change]')
+    check(pg.input_value('[data-q="1"] [data-f="kind"]') == "weekly" and pg.input_value('[data-q="1"] [data-f="date"]') == "2026-11-30",
+          "Change shows what it read, ready to correct")
     n = len(reports)
-    pg.click("#acc-send")
-    pg.wait_for_function("document.getElementById('acc-msg').textContent.includes('Uploaded 2 files')")
-    check([r["url"].split("?")[1] for r in reports[n:]] == ["kind=accela&name=RecordList20261204.csv", "kind=accela&name=RecordList20261204-2.csv"],
-          f"each export sent {reports[n:]}")
+    pg.click("#up-send")
+    pg.wait_for_function("document.getElementById('up-msg').textContent.includes('Uploaded 6 files')")
+    sent = [r["url"].split("?")[1] for r in reports[n:]]
+    check(sent[:4] == ["kind=weekly&date=2026-11-30", "kind=gazette&date=2026-11-25",
+                       "kind=sepa&name=b2606838sepa-timberline-apartments-environmental-checklist.pdf", "kind=accela&name=RecordList20261204.csv"]
+          and sent[4].startswith("kind=sepa&name=my+scan.pdf&project=") and sent[5] == f"kind=monthly&month={month}", sent)
+    check([r["body"] for r in reports[n:n + 2]] == [b"%PDF-1.7 x", b"%PDF-1.7 g"], "the files themselves are sent")
+    check(pg.locator("#queue-rows tr.is-done").count() == 6 and "Uploaded as x-" in pg.inner_text("#queue-rows"), "each row says it's done")
+    pg.set_input_files("#up-file", files=[pdf("daily-activity-report-2026-12-07.pdf", b"x" * (10 * 1024 * 1024 + 1))])
+    check(pg.locator("#queue-rows tr").count() == 1 and "Over 10 MB" in pg.inner_text("#queue-rows") and pg.locator("#up-send").is_disabled(),
+          "done rows clear; a file over the limit can't go")
+    pg.click("#queue-rows [data-remove]")
+    check(pg.locator("#queue").is_hidden(), "Remove empties the queue")
 
-    # SEPA checklists (issue 156): upload by the city's name, or with a project; Use the checklist's number.
+    # SEPA checklists (issue 156): differences under Needs you; Use the checklist's number.
     pg.click("#tab-needs")
     check(pg.inner_text('#chips [data-f="sepa"] b') == "3", "two differences and one unmatched checklist")
-    pg.click("#tab-upload")
     sepa_text = pg.inner_text("#sepa-rows")
     check("The Threshold" in sepa_text and "54 homes · 13 parking spaces" in sepa_text and "map 43, checklist 54" in sepa_text
           and "scan, read by OCR" in sepa_text, f"checklist listed {sepa_text!r}")
     check("Upload it again with the project picked" in sepa_text, "an unmatched checklist says what to do")
-    check("Nothing. Blank fields were filled." not in sepa_text, "a checklist with nothing to decide stays off Needs you")
-    check(pg.locator("#sepa-send").is_disabled(), "checklist upload waits for a file")
-    pg.set_input_files("#sepa-file", files=[{"name": "b2606838sepa-timberline-apartments-environmental-checklist.pdf",
-                                             "mimeType": "application/pdf", "buffer": b"%PDF-1.7 s"}])
-    check(not pg.locator("#sepa-send").is_disabled(), "the city's file name is enough")
-    pg.click("#sepa-send")
-    pg.wait_for_function("document.getElementById('sepa-msg').textContent.includes('Uploaded')")
-    check("kind=sepa&name=b2606838sepa-timberline-apartments-environmental-checklist.pdf" in reports[-1]["url"]
-          and "project=" not in reports[-1]["url"], f"checklist upload {reports[-1]['url']}")
-    pg.set_input_files("#sepa-file", files=[{"name": "my scan.pdf", "mimeType": "application/pdf", "buffer": b"%PDF-1.7 t"}])
-    check(pg.locator("#sepa-send").is_disabled(), "a renamed file needs a project")
-    pg.wait_for_function("document.querySelectorAll('#sepa-projects option').length > 0")
-    first = pg.eval_on_selector("#sepa-projects option", "o => o.value")
-    pg.fill("#sepa-project", first)
-    check(not pg.locator("#sepa-send").is_disabled(), "picking a project allows it")
-    pg.click("#sepa-send")
-    pg.wait_for_function("document.getElementById('sepa-msg').textContent.includes('Uploaded') && document.getElementById('sepa-file').files.length === 0")
-    check("project=" in reports[-1]["url"] and "name=my+scan.pdf" in reports[-1]["url"], f"with its project {reports[-1]['url']}")
     pg.click("#tab-needs")
     check(pg.locator('[data-keep-map^="s:sepa-project:units"]').inner_text() == "Keep 43", "Keep shows the map's number")
     pg.click('[data-keep-map^="s:sepa-project:parking"]')
