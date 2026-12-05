@@ -625,7 +625,7 @@
    "note": ""
   }
  ],
- "city-b2404320bldc": [
+ "hand-7601-development-6-fourplexes": [
   {
    "at": "2026-11-28T23:14:31Z",
    "file": "2026/11/20261128T231431Z-city-b2404320bldc-8be2e7.json",
@@ -816,6 +816,18 @@
    "was": {},
    "unset": [],
    "note": "Added from the permit list (monthly permit report (Raw Data, as of 2026-08-01))"
+  },
+  {
+   "at": "2026-12-05T08:46:09Z",
+   "file": "2026/12/20261205T084609Z-plat-hartson-unit-lot-subdivision-ce43b8.json",
+   "set": {
+    "addPermits": [
+     "B23M0087PDEV"
+    ]
+   },
+   "was": {},
+   "unset": [],
+   "note": "Added from the permit list (monthly permit report (PDEV-MFTEs, as of 2026-03-01))"
   }
  ],
  "B2607616BLDC": [
@@ -915,6 +927,84 @@
    "was": {},
    "unset": [],
    "note": "Added from the permit list (monthly permit report (Raw Data, as of 2026-03-01))"
+  }
+ ],
+ "city-b24m0008pdev": [
+  {
+   "at": "2026-12-05T08:06:05Z",
+   "file": "2026/12/20261205T080605Z-city-b24m0008pdev-94398d.json",
+   "set": {
+    "name": "West Cora Multifamily",
+    "lat": null,
+    "lng": null
+   },
+   "was": {
+    "name": "East Cora Multifamily",
+    "lat": 47.688075081046044,
+    "lng": -117.46552455834737
+   },
+   "unset": [],
+   "note": ""
+  }
+ ],
+ "city-b25m0032pdev": [
+  {
+   "at": "2026-12-05T08:09:08Z",
+   "file": "2026/12/20261205T080908Z-city-b25m0032pdev-bcdc67.json",
+   "set": {
+    "address": "701 S Government",
+    "lat": null,
+    "lng": null
+   },
+   "was": {
+    "address": "2834 W Sunset Blvd",
+    "lat": 47.64880739786574,
+    "lng": -117.45410352335215
+   },
+   "unset": [],
+   "note": ""
+  }
+ ],
+ "city-b26m0099pdev": [
+  {
+   "at": "2026-12-05T08:35:21Z",
+   "file": "2026/12/20261205T083521Z-city-b26m0099pdev-fac7a1.json",
+   "set": {
+    "units": 4
+   },
+   "was": {
+    "units": null
+   },
+   "unset": [],
+   "note": ""
+  }
+ ],
+ "city-b24m0035pdev": [
+  {
+   "at": "2026-12-05T08:36:11Z",
+   "file": "2026/12/20261205T083611Z-city-b24m0035pdev-66bf6d.json",
+   "set": {
+    "units": 88
+   },
+   "was": {
+    "units": null
+   },
+   "unset": [],
+   "note": ""
+  }
+ ],
+ "monthly-b2601077": [
+  {
+   "at": "2026-12-05T08:43:53Z",
+   "file": "2026/12/20261205T084353Z-monthly-b2601077-0152ce.json",
+   "set": {
+    "addPermits": [
+     "B25M0019PDEV"
+    ]
+   },
+   "was": {},
+   "unset": [],
+   "note": "Added from the permit list (monthly permit report (PDEV-MFTEs, as of 2026-03-01))"
   }
  ]
 }

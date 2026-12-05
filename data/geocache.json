@@ -129,6 +129,16 @@
     "lat": 47.70634583738461,
     "lng": -117.40965627188935
   },
+  "address:1135 S ARTHUR ST": {
+    "address": "1135 S Arthur St",
+    "lat": 47.645054325745,
+    "lng": -117.395050546607
+  },
+  "address:120 W 3RD AVE": {
+    "address": "120 W 3rd Ave",
+    "lat": 47.653803415416,
+    "lng": -117.413940933053
+  },
   "address:1225 E NEWARK": {
     "address": "1225 E Newark Ave, Spokane, WA, 99202",
     "lat": 47.649256498144,
@@ -148,6 +158,11 @@
     "address": "1324 W Broadway Ave",
     "lat": 47.664615868596,
     "lng": -117.432246978019
+  },
+  "address:1517 S GRAND BLVD": {
+    "address": "1517 S Grand Blvd",
+    "lat": 47.641573814107,
+    "lng": -117.407713182665
   },
   "address:1525 E DESMET AVE": {
     "address": "1525 E Desmet Ave",
@@ -179,6 +194,11 @@
     "lat": 47.718736459007,
     "lng": -117.381823753294
   },
+  "address:2001 W BOONE AVE": {
+    "address": "2001 W Boone Ave, Spokane, WA, 99201",
+    "lat": 47.667947733226,
+    "lng": -117.441926376284
+  },
   "address:2002 N MONROE ST": {
     "address": "2002 N Monroe St",
     "lat": 47.676111318202,
@@ -194,6 +214,16 @@
     "lat": 47.648616687618,
     "lng": -117.415222634909
   },
+  "address:2386 E 30TH AVE": {
+    "address": "2386 E 30th Ave",
+    "lat": 47.626656503686,
+    "lng": -117.377126619865
+  },
+  "address:2404 W COLLEGE AVE": {
+    "address": "2404 W College Ave",
+    "lat": 47.663624493766,
+    "lng": -117.447359812133
+  },
   "address:2517 E UPRIVER DR": {
     "address": "2517 E Upriver Dr, Spokane, WA, 99207",
     "lat": 47.67975457494,
@@ -204,6 +234,11 @@
     "lat": 47.681211133475,
     "lng": -117.382311226758
   },
+  "address:2575 N NAPA ST": {
+    "address": "2575 N Napa St",
+    "lat": 47.68126710786,
+    "lng": -117.382311034508
+  },
   "address:2607 S RAY": {
     "address": "2607 S Ray St, Spokane, WA, 99223",
     "lat": 47.630936043589,
@@ -213,6 +248,11 @@
     "address": "2739 E DALKE LN",
     "lat": 47.71282093625509,
     "lng": -117.37059797003559
+  },
+  "address:3024 E JACKSON AVE": {
+    "address": "3024 E Jackson Ave",
+    "lat": 47.680301106423,
+    "lng": -117.365557848855
   },
   "address:307 W 4TH AVE": {
     "address": "307 W 4th Ave",
@@ -234,6 +274,11 @@
     "lat": 47.646925751698,
     "lng": -117.365524032633
   },
+  "address:3134 N STUART ST": {
+    "address": "3134 N Stuart St",
+    "lat": 47.687222974632,
+    "lng": -117.409915174427
+  },
   "address:3140 E 10TH AVE": {
     "address": "3140 E 10th Ave",
     "lat": 47.646626824414,
@@ -248,6 +293,11 @@
     "address": "3164 E 10th Ave",
     "lat": 47.646628147356,
     "lng": -117.364751575818
+  },
+  "address:3250 S SOUTHEAST BLVD": {
+    "address": "3250 S Southeast Blvd",
+    "lat": 47.625347082121,
+    "lng": -117.375985995707
   },
   "address:3551 W 25TH": {
     "address": "3551 W 25TH AVE, SPOKANE, WA, 99224",
@@ -274,6 +324,11 @@
     "lat": 47.654306839128,
     "lng": -117.402365160589
   },
+  "address:6020 N ASTOR ST": {
+    "address": "6020 N Astor St",
+    "lat": 47.712905077689,
+    "lng": -117.404321608596
+  },
   "address:7 W SPOKANE FALLS BLVD": {
     "address": "7 W Spokane Falls Blvd",
     "lat": 47.659946959298,
@@ -293,6 +348,21 @@
     "address": "714 N MONROE ST, SPOKANE, WA, 99201",
     "lat": 47.663834498117,
     "lng": -117.425899696116
+  },
+  "address:717 E 29TH AVE": {
+    "address": "717 E 29th Ave",
+    "lat": 47.628337381825,
+    "lng": -117.39993618701
+  },
+  "address:803 E SHARP AVE": {
+    "address": "803 E Sharp Ave",
+    "lat": 47.669720162283,
+    "lng": -117.39782123214
+  },
+  "address:849 E MAGNESIUM RD": {
+    "address": "849 E Magnesium Rd",
+    "lat": 47.737131947434,
+    "lng": -117.397102678722
   },
   "address:915 E MARTIN LUTHER KING JR WAY": {
     "address": "915 E Martin Luther King Jr Way",
@@ -339,6 +409,11 @@
     "checked": "2026-12-04",
     "parcel": "35204.0826"
   },
+  "at:47.648416,-117.384621": {
+    "address": "",
+    "checked": "2026-12-05",
+    "parcel": null
+  },
   "at:47.649256,-117.392208": {
     "address": "",
     "checked": "2026-12-04",
@@ -359,10 +434,20 @@
     "checked": "2026-12-04",
     "parcel": "35201.0111"
   },
+  "at:47.658160,-117.448763": {
+    "address": "",
+    "checked": "2026-12-05",
+    "parcel": null
+  },
   "at:47.663773,-117.425947": {
     "address": "714 N MONROE ST",
     "checked": "2026-12-04",
     "parcel": "35183.1408"
+  },
+  "at:47.664616,-117.432247": {
+    "address": "1324 W BROADWAY AVE",
+    "checked": "2026-12-05",
+    "parcel": "35182.4811"
   },
   "at:47.670813,-117.413741": {
     "address": "126 W SINTO AVE",
@@ -393,6 +478,11 @@
     "address": "2739 E DALKE LN",
     "checked": "2026-12-04",
     "parcel": "36331.3308"
+  },
+  "at:47.718736,-117.381824": {
+    "address": "1911 E LYONS AVE",
+    "checked": "2026-12-05",
+    "parcel": "36283.3914"
   },
   "permit:B24M0105PDEV": {
     "address": "808 E SPRAGUE AVE",

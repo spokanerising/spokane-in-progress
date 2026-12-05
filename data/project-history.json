@@ -801,6 +801,11 @@
   "since": "2026-07-07",
   "stage": "Complete"
  },
+ "hand-7601-development-6-fourplexes": {
+  "exact": false,
+  "since": "2026-03-01",
+  "stage": "Under Construction"
+ },
  "hand-st-agnes-family-haven": {
   "exact": false,
   "since": "2026-05-31",
@@ -955,7 +960,7 @@
  "plat-chebotarev": {
   "exact": true,
   "since": "2026-12-05",
-  "stage": "Under Construction"
+  "stage": "Complete"
  },
  "plat-chernioglo-2nd-addition": {
   "exact": false,
@@ -1015,7 +1020,7 @@
  "plat-emanuel-unit-lot": {
   "exact": true,
   "since": "2026-12-05",
-  "stage": "Under Construction"
+  "stage": "Complete"
  },
  "plat-everett-ave": {
   "exact": false,
