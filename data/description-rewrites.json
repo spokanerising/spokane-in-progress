@@ -1,4 +1,15 @@
 {
+ "0404775043c956e91b52": {
+  "at": "2026-12-05",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "name": null,
+  "output": "A new three-story apartment building with 31 homes for active adults.",
+  "projectName": "The Crest at Riverview Apartments",
+  "prompt": "2",
+  "raw": "NAME: The Crest at Riverview Apartments\nTEXT: A new three-story apartment building with 31 homes for active adults.",
+  "reason": null,
+  "source": "New 3 story, 31 unit active adult apartment building."
+ },
  "06270788cd4c82e244f0": {
   "at": "2026-12-05",
   "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
@@ -9,6 +20,50 @@
   "raw": "NAME: 4332 W Indian Trail Rd Duplex\nTEXT: A new eight-bedroom duplex with a garage, a finished basement, and air conditioning.",
   "reason": null,
   "source": "New 8 Bedroom Duplex with garage, finished basement, and air conditioning."
+ },
+ "07037ac0419fe77ab2c1": {
+  "at": "2026-12-05",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "name": null,
+  "output": "A conversion of an existing law office building into a residential duplex.",
+  "projectName": "Boone Duplex",
+  "prompt": "2",
+  "raw": "NAME: Boone Duplex\nTEXT: A conversion of an existing law office building into a residential duplex.",
+  "reason": null,
+  "source": "Boone Duplex Uptic Studios will develop the existing law office building into a residential duplex."
+ },
+ "07c8d9477b7150905417": {
+  "at": "2026-12-05",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "name": null,
+  "output": "A new eight-bedroom duplex with a garage, a finished basement, and air conditioning.",
+  "projectName": "4332 W Indian Trail Rd Duplex",
+  "prompt": "2",
+  "raw": "NAME: 4332 W Indian Trail Rd Duplex\nTEXT: A new eight-bedroom duplex with a garage, a finished basement, and air conditioning.",
+  "reason": null,
+  "source": "New 8 Bedroom Duplex with garage, finished basement, and air conditioning."
+ },
+ "0cf467778d6ebada9b06": {
+  "at": "2026-12-05",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "name": null,
+  "output": "A new three-story multifamily building with 24 homes, parking, and other site improvements.",
+  "projectName": "NODO Sinto",
+  "prompt": "2",
+  "raw": "NAME: NODO Sinto\nTEXT: A new three-story multifamily building with 24 homes, parking, and other site improvements.",
+  "reason": null,
+  "source": "NODO Sinto New 3 story multi-family building with parking and other site improvements. 24 dwelling units."
+ },
+ "0f071618f7c954ec119e": {
+  "at": "2026-12-05",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "name": null,
+  "output": "A new single-family house with three bedrooms, a garage, and air conditioning.",
+  "projectName": "3321 W 4th Ave Duplex",
+  "prompt": "2",
+  "raw": "NAME: 3321 W 4th Ave Duplex\nTEXT: A new single-family house with three bedrooms, a garage, and air conditioning.",
+  "reason": "added word: 'single-family'",
+  "source": "New 3 Bedroom SFR - One family house detached with garage, and air conditioning."
  },
  "2e6c4ecab7f5aa21d18f": {
   "at": "2026-12-05",
@@ -21,6 +76,39 @@
   "reason": null,
   "source": "A 2-lot short plat, dividing land for 2 new homes."
  },
+ "31abbba8e3d218c35a10": {
+  "at": "2026-12-05",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "name": null,
+  "output": "A new sixplex apartment building.",
+  "projectName": "Cook St Sixplex",
+  "prompt": "2",
+  "raw": "NAME: Cook St Sixplex\nTEXT: A new sixplex apartment building.",
+  "reason": "dropped number 6",
+  "source": "Cook St 6-Plex New 6-Plex apartment building."
+ },
+ "3abe43974dbd445aa2e8": {
+  "at": "2026-12-05",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "name": null,
+  "output": "Owner-built basement bathrooms for a duplex, one per unit.",
+  "projectName": "New Basement Bathrooms in Duplex (1 per unit)",
+  "prompt": "2",
+  "raw": "NAME: New Basement Bathrooms in Duplex (1 per unit)\nTEXT: Owner-built basement bathrooms for a duplex, one per unit.",
+  "reason": null,
+  "source": "New Basement Bathrooms in Duplex (1 per unit) - Owner builder Basement Bathrooms in Duplex (1 per unit) - Owner builder."
+ },
+ "41f27ee28de2b31b368c": {
+  "at": "2026-12-05",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "name": null,
+  "output": "A new retaining wall for the Foothills multifamily building.",
+  "projectName": "North Foothills Apartments",
+  "prompt": "2",
+  "raw": "NAME: North Foothills Apartments\nTEXT: A new retaining wall for the Foothills multifamily building.",
+  "reason": null,
+  "source": "New Retaining wall for Foothills Multi Family under permit B2316526BLDC."
+ },
  "575bc07e6d2ea4c97ece": {
   "at": "2026-12-05",
   "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
@@ -31,6 +119,17 @@
   "raw": "NAME: Emanuel Unit Lot\nTEXT: Divides land into two lots for a new single-family house.",
   "reason": "dropped number 1",
   "source": "A 2-lot short plat, dividing land for 1 new home."
+ },
+ "57dd9b74548146ca2f1e": {
+  "at": "2026-12-05",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "name": null,
+  "output": "A new single-family house with six bedrooms, a detached accessory dwelling unit, and air conditioning.",
+  "projectName": "5204 S Falcon Point Ct House + ADU",
+  "prompt": "2",
+  "raw": "NAME: none\nTEXT: A new single-family house with six bedrooms, a detached accessory dwelling unit, and air conditioning.",
+  "reason": "added word: 'single-family'",
+  "source": "New SFR and attached ADU - One family house detached with attached ADU 6 Bedroom New SFR and attached ADU - One family house detached with attached ADU with, and air conditioning."
  },
  "655bc4331fa7f93383d5": {
   "at": "2026-12-05",
@@ -43,6 +142,17 @@
   "reason": "dropped number 2",
   "source": "A 2-lot short plat, dividing land for 3 new homes."
  },
+ "854a1de53574327c15f6": {
+  "at": "2026-12-05",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "name": null,
+  "output": "Four new three-story multifamily buildings with 24 homes each, one new three-story multifamily building with 40 homes, one new three-story multifamily building with 12 homes, and one new four-story multifamily building with 40 homes, along with parking and site improvements.",
+  "projectName": "NODO Normandie",
+  "prompt": "2",
+  "raw": "NAME: NODO Normandie\nTEXT: Four new three-story multifamily buildings with 24 homes each, one new three-story multifamily building with 40 homes, one new three-story multifamily building with 12 homes, and one new four-story multifamily building with 40 homes, along with parking and site improvements.",
+  "reason": "added number 1",
+  "source": "NODO Normandie - BLDG R8 NODO East - New 3 story multi family building with 24 units, parking and site improvements. NODO Normandie - BLDG R9 NODO East - New 3 story multi family building with 24 units, parking and site improvements. NODO Normandie - BLDG R1 NODO West - New 3 story multi family building with 24 units, parking and site improvements. NODO Normandie - BLDG R2 NODO West - New 3 story multi family building with 24 units, parking and site improvements. NODO Normandie - BLDG R10 NODO East - New 3 story multi family building with 12 units, parking and site improvements. NODO Normandie - BLDG R3 NODO West - New 3 story multi family building with 40 units, parking and site improvements. NODO Normandie - BLDG R4 NODO West - New 4 story multi family building with 40 units, parking and site improvements. NODO Normandie - BLDG R5 NODO West - New 3 story multi family building with 24 units, parking and site improvements. NODO Normandie - BLDG R6 NODO West - New 3 story multi family building with 24 units, parking and site improvements."
+ },
  "952aeed29925c1023e97": {
   "at": "2026-12-05",
   "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
@@ -51,6 +161,17 @@
   "projectName": "Glen Dow Mixed-Use",
   "prompt": "1",
   "raw": "NAME: Glen Dow Mixed-Use\nTEXT: Converts a basement into a speakeasy lounge, a restaurant with games and a second-floor deck on the first, mezzanine, and second floors, and residential units on the third floor.",
+  "reason": "dropped number 1913",
+  "source": "1913 Brick & Barrel COU/TI Basement: Convert space into a speakeasy loungeFirst Floor, Mezzanine and 2nd Floor - Convert space into a restaurant with games, addition of 2nd floor deck.Third floor - convert into residential units. Glen Dow Renovations Basement: Convert space into a speakeasy lounge, if this includes a cigar private smoking area, any restrictions?First Floor, Mezzanine and 2nd Floor - Convert space into a restaurant with games, addition of 2nd floor deck.Third floor - convert into residential units."
+ },
+ "9f8e0e6f766ed354645e": {
+  "at": "2026-12-05",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "name": null,
+  "output": "A conversion of the third floor into residential units, and renovations to the basement, first floor, mezzanine, and second floor to create a speakeasy lounge and a restaurant with games and a second-floor deck.",
+  "projectName": "Glen Dow Mixed-Use",
+  "prompt": "2",
+  "raw": "NAME: Glen Dow Mixed-Use\nTEXT: A conversion of the third floor into residential units, and renovations to the basement, first floor, mezzanine, and second floor to create a speakeasy lounge and a restaurant with games and a second-floor deck.",
   "reason": "dropped number 1913",
   "source": "1913 Brick & Barrel COU/TI Basement: Convert space into a speakeasy loungeFirst Floor, Mezzanine and 2nd Floor - Convert space into a restaurant with games, addition of 2nd floor deck.Third floor - convert into residential units. Glen Dow Renovations Basement: Convert space into a speakeasy lounge, if this includes a cigar private smoking area, any restrictions?First Floor, Mezzanine and 2nd Floor - Convert space into a restaurant with games, addition of 2nd floor deck.Third floor - convert into residential units."
  },
@@ -65,6 +186,17 @@
   "reason": null,
   "source": "New Retaining wall for Foothills Multi Family under permit B2316526BLDC."
  },
+ "adf8834a3fa19a560280": {
+  "at": "2026-12-05",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "name": null,
+  "output": "A rezoning from light industrial to planned industrial for a future 30,000sf building with housing, offices, and community space.",
+  "projectName": "Latinos En Spokane Cultural Center and Housing",
+  "prompt": "2",
+  "raw": "NAME: Latinos En Spokane Cultural Center and Housing\nTEXT: A rezoning from light industrial to planned industrial for a future 30,000sf building with housing, offices, and community space.",
+  "reason": null,
+  "source": "Latinos En Spokane Cultural Center and Housing Rezone from Light Industrial to Planned Industrial. Future development of a 30,000sf building including housing, offices, and community space."
+ },
  "b534fc41f05f5af3fdfa": {
   "at": "2026-12-05",
   "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
@@ -75,6 +207,50 @@
   "raw": "NAME: East 5th Ave Townhomes\nTEXT: Divides land into four lots for new homes.",
   "reason": null,
   "source": "A 4-lot short plat, dividing land for 4 new homes."
+ },
+ "bb7468b217806cbcb7c7": {
+  "at": "2026-12-05",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "name": null,
+  "output": "A new three-story multifamily building with 24 homes, plus site improvements.",
+  "projectName": "St. Agnes Family Haven",
+  "prompt": "2",
+  "raw": "NAME: St. Agnes Family Haven\nTEXT: A new three-story multifamily building with 24 homes, plus site improvements.",
+  "reason": null,
+  "source": "New 3 story multi-family building and associated site improvements. 24 dwelling units."
+ },
+ "bf3bd9ef8573f2f74369": {
+  "at": "2026-12-05",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "name": null,
+  "output": "A new duplex with six bedrooms, a garage, an uncovered deck, a covered deck, a covered entry area, and air conditioning.",
+  "projectName": "8514 N Orchard Ct Duplex",
+  "prompt": "2",
+  "raw": "NAME: 8514 N Orchard Ct Duplex\nTEXT: A new duplex with six bedrooms, a garage, an uncovered deck, a covered deck, a covered entry area, and air conditioning.",
+  "reason": "dropped number 2",
+  "source": "New Duplex - Owner Builder 6 Bedroom New Duplex with garage, uncovered deck, covered deck, covered entry area, and air conditioning."
+ },
+ "ce0cb75bf9a698ed3fe2": {
+  "at": "2026-12-05",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "name": null,
+  "output": "Two new apartment buildings: a three-story building with 12 homes and a three-story building with 10 homes.",
+  "projectName": "3203 E 27th Ave",
+  "prompt": "2",
+  "raw": "NAME: none\nTEXT: Two new apartment buildings: a three-story building with 12 homes and a three-story building with 10 homes.",
+  "reason": null,
+  "source": "New 3 story, 12 unit apartment building. New 3 story, 10 unit apartment building."
+ },
+ "d92b8ec678754e346ea2": {
+  "at": "2026-12-05",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "name": null,
+  "output": "A new three-story multifamily building with 24 homes, plus site improvements.",
+  "projectName": "St. Agnes Family Haven",
+  "prompt": "2",
+  "raw": "NAME: none\nTEXT: A new three-story multifamily building with 24 homes, plus site improvements.",
+  "reason": null,
+  "source": "New 3 story multi-family building and associated site improvements. 24 dwelling units."
  },
  "e69dc9f7a1645c26bc45": {
   "at": "2026-12-05",
