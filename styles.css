@@ -3740,3 +3740,7 @@ html:has(.chartkey) { scroll-padding-top: 84px; }
 /* Section links were replaced by sticky headings (PR 174); hide any left in
    pages written before the next data refresh. */
 .psnav { display: none; }
+
+/* Stats' tables for readers without JavaScript (prerender.py, issue #89): the
+   charts replace them; stats.html's <noscript> shows them. */
+.chart__pre { display: none; }

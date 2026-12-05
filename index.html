@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Spokane in Progress</title>
-<meta name="description" content="Learn more about housing projects in development across Spokane.">
+<title>Spokane in Progress: Map of housing being built in Spokane</title>
+<meta name="description" content="Map of every apartment, townhouse and middle-housing project of 2+ homes in Spokane, WA, updated daily from city permit records.">
 <link rel="canonical" href="https://projects.spokanerising.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://projects.spokanerising.com/">
 <meta property="og:site_name" content="Spokane in Progress">
 <meta property="og:title" content="Spokane in Progress">
-<meta property="og:description" content="Learn more about housing projects in development across Spokane.">
+<meta property="og:description" content="Map of every apartment, townhouse and middle-housing project of 2+ homes in Spokane, WA, updated daily from city permit records.">
 <meta property="og:image" content="https://projects.spokanerising.com/og-card.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Spokane in Progress: a map of Spokane with every tracked housing project as a dot, colored by stage.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Spokane in Progress">
-<meta name="twitter:description" content="Learn more about housing projects in development across Spokane.">
+<meta name="twitter:description" content="Map of every apartment, townhouse and middle-housing project of 2+ homes in Spokane, WA, updated daily from city permit records.">
 <meta name="twitter:image" content="https://projects.spokanerising.com/og-card.png">
 <meta name="twitter:image:alt" content="Spokane in Progress: a map of Spokane with every tracked housing project as a dot, colored by stage.">
 
@@ -54,6 +54,8 @@
 <link href="/vendor/maplibre-gl-4.7.1/maplibre-gl.css" rel="stylesheet">
 <link href="brand.css" rel="stylesheet">
 <link href="styles.css" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://projects.spokanerising.com/#site","name":"Spokane in Progress","url":"https://projects.spokanerising.com/","description":"Map of every apartment, townhouse and middle-housing project of 2+ homes in Spokane, WA, updated daily from city permit records.","inLanguage":"en-US","license":"https://creativecommons.org/licenses/by/4.0/","publisher":{"@id":"https://spokanerising.com/#anthony-gill"}},{"@type":"Person","@id":"https://spokanerising.com/#anthony-gill","name":"Anthony Gill","description":"Writer of Spokane Rising, a column on urban issues for the Inlander.","url":"https://spokanerising.com","sameAs":["https://spokanerising.com","https://inlander.com/author/anthony-gill"]}]}</script>
+<!--pre:ld-dataset--><!--/pre:ld-dataset-->
 </head>
 <body>
 <a class="skip" id="skip-list" href="#cards">Skip to the project list</a>
@@ -81,9 +83,9 @@
     <!-- Unplaced until app.js moves it into the key card (wide screens) or
          under the stage chips (phones), so the header never shrinks on load (#79). -->
     <div class="figure figure--unplaced">
-      <p class="lede is-loading" id="lede" aria-live="polite">Counting homes…</p>
+      <!--pre:home-lede--><p class="lede is-loading" id="lede" aria-live="polite">Counting homes…</p><!--/pre:home-lede-->
       <div class="figure__head">
-        <p class="figure__title" id="count-stamp">Loading projects</p>
+        <!--pre:home-stamp--><p class="figure__title" id="count-stamp">Loading projects</p><!--/pre:home-stamp-->
         <div class="measure" id="measure" role="group" aria-label="Size the bar by">
           <button type="button" data-measure="homes" aria-pressed="true">Homes</button>
           <button type="button" data-measure="projects" aria-pressed="false">Projects</button>

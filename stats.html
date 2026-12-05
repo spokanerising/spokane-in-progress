@@ -34,6 +34,8 @@
 <link href="/vendor/fonts-5.3.0-sip1/fonts.css" rel="stylesheet">
 <link href="brand.css" rel="stylesheet">
 <link href="styles.css" rel="stylesheet">
+<noscript><style>.chart__pre { display: block; }</style></noscript>
+<!--pre:ld-dataset--><!--/pre:ld-dataset-->
 </head>
 <body class="page">
 
@@ -57,10 +59,10 @@
 <main class="article">
   <p class="kicker">Stats</p>
   <h1 class="article__hed">What’s being built in Spokane</h1>
-  <p class="article__dek" id="dek">Loading the latest numbers…</p>
-  <p class="byline"><span class="byline__by">By Anthony Gill, writer of Spokane Rising.</span> <span id="asof"></span></p>
+  <!--pre:stats-dek--><p class="article__dek" id="dek">Loading the latest numbers…</p><!--/pre:stats-dek-->
+  <p class="byline"><span class="byline__by">By Anthony Gill, writer of Spokane Rising.</span> <!--pre:stats-asof--><span id="asof"></span><!--/pre:stats-asof--></p>
 
-  <div class="stats" id="stats" aria-live="polite"></div>
+  <!--pre:stats-stats--><div class="stats" id="stats" aria-live="polite"></div><!--/pre:stats-stats-->
 
   <nav class="jumpbar" aria-label="On this page">
     <a href="#pipeline">Pipeline</a><a href="#what">Building types</a><a href="#where">Location</a><a href="#context">Context</a><a href="#time">Pace</a><a href="#data">Data</a>
@@ -80,14 +82,14 @@
   <section class="section" id="pipeline" aria-labelledby="h-pipeline">
     <h2 id="h-pipeline" class="section__hed">Paper and concrete</h2>
     <p class="section__lede">Where every tracked project stands, from a first meeting with the city to move-in.</p>
-    <figure class="chart" id="chart-flow"></figure>
+    <!--pre:stats-flow--><figure class="chart" id="chart-flow"></figure><!--/pre:stats-flow-->
     <figure class="chart" id="chart-top"></figure>
   </section>
 
   <section class="section" id="what" aria-labelledby="h-what">
     <h2 id="h-what" class="section__hed">Apartments and the missing middle</h2>
     <p class="section__lede">What kinds of buildings are coming, and how big.</p>
-    <figure class="chart" id="chart-type"></figure>
+    <!--pre:stats-type--><figure class="chart" id="chart-type"></figure><!--/pre:stats-type-->
     <figure class="chart" id="chart-middle"></figure>
     <figure class="chart" id="chart-size"></figure>
   </section>
@@ -95,7 +97,7 @@
   <section class="section" id="where" aria-labelledby="h-where">
     <h2 id="h-where" class="section__hed">Location, location</h2>
     <p class="section__lede">Which neighborhoods and zones are getting the homes, and how close they sit to a frequent bus.</p>
-    <figure class="chart" id="chart-hood"></figure>
+    <!--pre:stats-hood--><figure class="chart" id="chart-hood"></figure><!--/pre:stats-hood-->
     <figure class="chart" id="chart-zone"></figure>
     <figure class="chart" id="chart-scatter"></figure>
   </section>

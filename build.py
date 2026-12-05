@@ -42,6 +42,7 @@ import walk
 import names
 import pages
 import projects_csv
+import prerender
 import milestones
 import pdf_thumbs
 import pipeline_history
@@ -1824,6 +1825,10 @@ def main():
     # What changed on each project since the last build (see changes.py),
     # read by the pages below.
     soft("What changed", changes.update, projects)
+    # The numbers and terms on the home page, Stats and the Glossary, for
+    # readers and crawlers without JavaScript (see prerender.py). Before the
+    # pages, which write the sitemap's dates.
+    soft("Home, Stats and Glossary text", prerender.write, ".")
     # A page per project, neighborhood and district, for link previews.
     soft("Project, neighborhood and developer pages", pages.write_all, projects, ".", pages.ORIGIN, totals)
     soft("projects.csv", projects_csv.write, projects)
