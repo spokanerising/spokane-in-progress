@@ -1,6 +1,9 @@
 // POST /api/report?kind=weekly&date=2026-11-23   (the date in the city's file name)
 // POST /api/report?kind=monthly&month=2026-10    (the month the report covers)
 // POST /api/report?kind=gazette&date=2026-09-30  (the Official Gazette's date)
+// POST /api/report?kind=sepa&name=<city file name>&project=<id, optional>
+//   A SEPA environmental checklist (issue 156), saved to sepa-checklists/ as
+//   "<project>--<name>.pdf" (or just the name). sepa.py reads it.
 // The body is the PDF itself.
 //
 // Commits the city's permit report to permit-reports/ (weekly) or
@@ -17,6 +20,8 @@ const MAX_BYTES = 10 * 1024 * 1024;
 const MAX_GAZETTE_BYTES = 25 * 1024 * 1024;   // a Gazette with ordinances and maps runs bigger
 const DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 const MONTH = /^(\d{4})-(\d{2})$/;
+const ID = /^[A-Za-z0-9._-]{1,120}$/;
+const SEPA_TOKEN = /b\d{6,8}sepa/i;
 
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -56,7 +61,18 @@ function target(params) {
     }
     return [`permit-reports/agendas/official-gazette-${m[0]}.pdf`, `Official Gazette ${m[0]}`];
   }
-  return [null, "Say whether it's the weekly report, the monthly report or the Official Gazette."];
+  if (kind === "sepa") {
+    const project = params.get("project") || "";
+    if (project && !ID.test(project)) return [null, "That project id doesn't look right."];
+    const name = (params.get("name") || "").replace(/\.pdf$/i, "").toLowerCase()
+      .replace(/[^a-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 120);
+    if (!name) return [null, "The file needs a name."];
+    if (!project && !SEPA_TOKEN.test(name)) {
+      return [null, "Pick the project: the file name doesn't have the city's SEPA number (like b2606838sepa) to find it by."];
+    }
+    return [`sepa-checklists/${project ? `${project}--` : ""}${name}.pdf`, `SEPA checklist ${name}${project ? ` for ${project}` : ""}`];
+  }
+  return [null, "Say whether it's the weekly report, the monthly report, the Official Gazette or a SEPA checklist."];
 }
 
 export async function onRequestPost({ request, env, data }) {
@@ -88,7 +104,10 @@ export async function onRequestPost({ request, env, data }) {
                            content: base64(bytes), branch: env.GITHUB_BRANCH || "main" }),
   });
   // Without a "sha", GitHub refuses to replace a file that's already there.
-  if (res.status === 422) return json({ error: `That ${params.get("kind") === "gazette" ? "Gazette" : "report"} is already uploaded.`, path }, 409);
+  if (res.status === 422) {
+    const what = { gazette: "Gazette", sepa: "checklist" }[params.get("kind")] || "report";
+    return json({ error: `That ${what} is already uploaded.`, path }, 409);
+  }
   if (!res.ok) {
     const detail = (await res.text()).slice(0, 300);
     return json({ error: `GitHub didn't save the report (HTTP ${res.status}). ${detail}` }, 502);

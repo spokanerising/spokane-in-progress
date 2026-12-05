@@ -3686,6 +3686,11 @@ html:has(.chartkey) { scroll-padding-top: 84px; }
 .admin__list--rows { padding: 0; list-style: none; }
 .admin__list--rows li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
 .admin__morerow td { padding: 12px 0 0; }
+.admin__table--sepa thead th:first-child { width: 34%; }
+.admin__table--sepa td:first-child { padding-left: 0; }
+.admin__table--sepa small { display: block; color: var(--muted); }
+.admin__diff { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 3px 0; }
+.admin__diff.is-done { color: var(--muted); }
 .admin__table--units thead th:first-child { width: 44%; }
 .admin__table--units .admin__row td:first-child { padding-left: 0; }
 

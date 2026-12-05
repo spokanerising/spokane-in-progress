@@ -270,6 +270,18 @@ check((await report("kind=weekly&date=2026-11-30", new TextEncoder().encode("hel
 check((await report("kind=weekly&date=2026-11-30", new Uint8Array(10 * 1024 * 1024 + 1).fill(37))).status === 413, "over 10 MB refused");
 check((await report("kind=weekly&date=2026-11-30", reportPdf, token({ email: "x@y.z" }))).status === 401, "only the editor uploads reports");
 check(github.length === 0, "nothing committed for refused reports");
+// SEPA checklists (issue 156)
+github = [];
+r = await report("kind=sepa&name=b2606838sepa-timberline-apartments-environmental-checklist.pdf", reportPdf);
+check(r.status === 200 && r.body.path === "sepa-checklists/b2606838sepa-timberline-apartments-environmental-checklist.pdf", "SEPA checklist saved by its city name " + JSON.stringify(r));
+r = await report("kind=sepa&name=My%20Scan%20(final).PDF&project=B2607178BLDC", reportPdf);
+check(r.status === 200 && r.body.path === "sepa-checklists/B2607178BLDC--my-scan-final.pdf", "a renamed checklist filed under its project " + JSON.stringify(r));
+check(/SEPA checklist .* for B2607178BLDC/.test(github[github.length - 1].body.message), "commit message names the project");
+github = [];
+check((await report("kind=sepa&name=scan.pdf", reportPdf)).status === 400, "a checklist with no SEPA number needs a project");
+check((await report("kind=sepa&name=b2606838sepa.pdf&project=../x", reportPdf)).status === 400, "bad project id refused");
+check((await report("kind=sepa&name=b2606838sepa.pdf", new TextEncoder().encode("hello"))).status === 415, "a non-PDF checklist refused");
+check(github.length === 0, "nothing committed for refused checklists");
 env.EXISTS = 1;
 r = await report("kind=weekly&date=2026-11-23", reportPdf);
 check(r.status === 409 && /already uploaded/.test(r.body.error), "existing report not replaced");

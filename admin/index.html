@@ -51,6 +51,26 @@
     </table>
   </section>
 
+  <section aria-labelledby="sepa-h" id="sepa">
+    <h2 id="sepa-h">SEPA checklists</h2>
+    <p class="admin__lede">Checklists you download from the city's <a href="https://my.spokanecity.org/business/commercial/sepa/"
+      target="_blank" rel="noopener">SEPA page</a>. The site reads each one and fills the project's blank homes, stories,
+      floor area and parking. Where the checklist disagrees with the map, both numbers are below: press <b>Use</b> to take
+      the checklist's. Every project with a SEPA record already links to the city's checklist on its page.</p>
+    <form class="admin__rep" id="sepa-form" novalidate>
+      <label class="admin__field">The city's PDF <input type="file" id="sepa-file" accept="application/pdf,.pdf"></label>
+      <label class="admin__field">Project <small>(only if the file name lacks the SEPA number)</small>
+        <input type="text" id="sepa-project" list="sepa-projects" placeholder="Search by name or address" autocomplete="off"></label>
+      <datalist id="sepa-projects"></datalist>
+      <button type="submit" class="btn btn--ink" id="sepa-send" disabled>Upload</button>
+    </form>
+    <p class="admin__note" id="sepa-msg" role="status"></p>
+    <table class="admin__table admin__table--sepa" id="sepa-table" hidden>
+      <thead><tr><th scope="col">Project</th><th scope="col">The checklist says</th><th scope="col">Differs from the map</th></tr></thead>
+      <tbody id="sepa-rows"></tbody>
+    </table>
+  </section>
+
   <section aria-labelledby="reports-h">
     <h2 id="reports-h">Permit reports</h2>
     <p class="admin__repstatus" id="rep-status">Loading…</p>
@@ -182,14 +202,16 @@
   }
 
   // ---- The tally -----------------------------------------------------------------------
-  const counts = { due: null, review: null, units: null, errors: null };
+  const counts = { due: null, review: null, units: null, sepa: null, errors: null };
   function tally() {
     const open = (sel) => [...document.querySelectorAll(sel)].filter((r) => !r.classList.contains("is-done")).length;
     counts.review = document.querySelector("#cands .admin__row") ? open("#cands .admin__row") : counts.review;
     if (counts.units !== null) counts.units = open("#unit-rows .admin__row");
+    if (counts.sepa !== null) counts.sepa = open("#sepa-rows .admin__diff");
     const parts = [
       ["review", "#review-h", counts.review, "to review"],
       ["units", "#units-h", counts.units, counts.units === 1 ? "unit update" : "unit updates"],
+      ["sepa", "#sepa-h", counts.sepa, counts.sepa === 1 ? "checklist difference" : "checklist differences"],
       ["due", "#reports-h", counts.due, counts.due === 1 ? "report due" : "reports due"],
       ["errors", "#oops-h", counts.errors, counts.errors === 1 ? "reader error" : "reader errors"],
     ].filter((p) => p[2] !== null);
@@ -480,6 +502,86 @@
     later(b.closest("tr"), `r:${b.dataset.check}`, "Clearing", "Cleared", (k) => post("/api/edit", {
       project: b.dataset.check, name: `Checked: ${b.dataset.label}`, set: { hidden: true }, note: "Checked: the city hasn't posted it" }, k));
   });
+  tally();
+
+  // ---- SEPA checklists (issue 156) ------------------------------------------------------
+  const sepaForm = $("sepa-form"), sepaFile = $("sepa-file"), sepaProj = $("sepa-project"), sepaSend = $("sepa-send");
+  let sepaIds = new Map();     // "Name · address" -> id, for the project box
+  get("/projects.json").then((all) => {     // not awaited: the lists below needn't wait for it
+    sepaIds = new Map(all.projects.map((p) => [`${p.name} · ${p.address || p.id}`, p.id]));
+    $("sepa-projects").innerHTML = [...sepaIds.keys()].sort().map((k) => `<option value="${esc(k)}">`).join("");
+    sepaReady();
+  }).catch(() => {});
+  const sepaToken = (name) => /b\d{6,8}sepa/i.test(name || "");
+  const pickedId = () => sepaIds.get(sepaProj.value.trim()) || "";
+  const sepaReady = () => {
+    const f = sepaFile.files[0];
+    sepaSend.disabled = !email || !f || (!sepaToken(f.name) && !pickedId());
+  };
+  sepaForm.addEventListener("input", sepaReady);
+  sepaForm.addEventListener("change", sepaReady);
+  sepaForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (sepaSend.disabled) return;
+    const file = sepaFile.files[0];
+    if (file.size > 10 * 1024 * 1024) { $("sepa-msg").textContent = "That PDF is over 10 MB."; return; }
+    const q = new URLSearchParams({ kind: "sepa", name: file.name });
+    if (pickedId()) q.set("project", pickedId());
+    sepaSend.disabled = true; sepaSend.textContent = "Uploading…"; $("sepa-msg").textContent = "";
+    try {
+      const res = await fetch(`/api/report?${q}`, { method: "POST", credentials: "same-origin", headers: { "content-type": "application/pdf" }, body: file });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(body.error || `HTTP ${res.status}`);
+      $("sepa-msg").textContent = `Uploaded ${body.path.split("/").pop()}. The site reads it in a few minutes.`;
+      sepaForm.reset();
+    } catch (err) { $("sepa-msg").textContent = `Couldn't upload: ${err.message}`; }
+    sepaSend.textContent = "Upload"; sepaReady();
+  });
+
+  const sepaRows = $("sepa-rows");
+  try {
+    const rows = await get("/data/sepa-review.json");
+    const live = new Set();
+    rows.forEach((r) => r.differs.forEach((d) => live.add(`s:${r.project}:${d.key}:${d.checklist}`)));
+    forget("s:", live);
+    if (rows.length) {
+      $("sepa-table").hidden = false;
+      counts.sepa = 0;
+      const WORDS = { units: ["home", "homes"], stories: ["story", "stories"], sqft: ["sq ft", "sq ft"], parking: ["parking space", "parking spaces"] };
+      const says = (r) => {
+        const bits = Object.entries(r.found).map(([k, v]) => `${Number(v).toLocaleString()} ${WORDS[k][v === 1 ? 0 : 1]}`
+          + (k === "units" && r.unitMix ? ` (${esc(r.unitMix)})` : ""));
+        if (r.heightFt) bits.push(`${r.heightFt} ft tall`);
+        return bits.join(" · ") || "No numbers found";
+      };
+      sepaRows.innerHTML = rows.map((r) => {
+        const who = r.project ? `<a href="/p/${encodeURIComponent(r.project)}/">${esc(r.name)}</a>`
+          : `<b>${esc(r.name || "Not matched to a project")}</b>`;
+        const how = { text: "typed", form: "fillable form", ocr: "scan, read by OCR" }[r.method] || "";
+        const sub = `<small>${esc(r.file)}${how ? ` · ${how}` : ""}</small>`;
+        const diffs = r.error ? `<span class="admin__due">This file ${esc(r.error)}.</span>`
+          : !r.project ? "Upload it again with the project picked."
+          : r.differs.length ? r.differs.map((d) => {
+            const id = `s:${r.project}:${d.key}:${d.checklist}`, was = done[id];
+            const fmt = (n) => Number(n).toLocaleString();
+            return `<div class="admin__row admin__diff${was ? " is-done" : ""}">${esc(d.label)}: map ${fmt(d.map)}, checklist ${fmt(d.checklist)}
+              <span class="admin__act">${was ? `<span class="admin__state">${esc(was)}</span>`
+                : `<button type="button" class="btn" data-use="${esc(id)}" data-p="${esc(r.project)}" data-n="${esc(r.name)}"
+                    data-k="${esc(d.key)}" data-v="${d.checklist}" data-was="${d.map}"${off}>Use ${fmt(d.checklist)}</button>`}</span></div>`;
+          }).join("") : "Nothing. Blank fields were filled.";
+        return `<tr><td>${who}${sub}</td><td>${says(r)}</td><td>${diffs}</td></tr>`;
+      }).join("");
+      counts.sepa = sepaRows.querySelectorAll(".admin__diff:not(.is-done)").length;
+      sepaRows.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-use]");
+        if (!b || b.disabled) return;
+        const v = Number(b.dataset.v);
+        later(b.closest(".admin__diff"), b.dataset.use, "Using the checklist's", `Set to ${v.toLocaleString()} after the next build`,
+          (k) => post("/api/edit", { project: b.dataset.p, name: b.dataset.n, set: { [b.dataset.k]: v },
+            was: { [b.dataset.k]: Number(b.dataset.was) }, note: "From the SEPA environmental checklist" }, k));
+      });
+    }
+  } catch {}
   tally();
 
   // ---- Housekeeping --------------------------------------------------------------------

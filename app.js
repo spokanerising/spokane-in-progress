@@ -1547,6 +1547,7 @@ function unitsNote(p) {
     };
   }
   if (src.includes("description")) return { text: "From the permit description", estimated: false };
+  if (src.includes("checklist")) return { text: "From the SEPA environmental checklist", estimated: false };
   if (src.includes("plat map") && src.includes("estimated"))
     return { text: "Estimated from the plat’s lots, less the house already there", estimated: true };
   if (src.includes("plat map")) return { text: "From the city’s plat map (lots on the plat)", estimated: false };
