@@ -113,7 +113,7 @@ with sync_playwright() as pw:
                 check(norm(v) in text, f"{pid}: permit {v} missing in {where}"); seen["permits"] += 1
             for u in panel["sources"]:
                 check(u in hrefs, f"{pid}: source link {u} missing in {where}"); seen["sources"] += 1
-            check("This page displays available information at the time of project entry." in text, f"{pid}: disclaimer in {where}")
+            check("Compiled from public records, which can be incomplete or out of date. Confirm details with the City of Spokane before relying on them." in text, f"{pid}: disclaimer in {where}")
             check("Send a correction" in text, f"{pid}: correction link in {where}")
             m = re.search(r"Last checked (\w+\.? \d+, \d{4})", norm(" ".join(panel["note"])))
             if m:

@@ -776,6 +776,6 @@ def body(p, links, meta=None, built_at="", today="", extra=None):
     foot = ('<footer class="pfoot">'
             f'<p class="pfoot__fix">Something wrong or missing? <a href="{e(mail)}">Send a correction</a>.</p>'
             f'<p>{as_of}{e(origin)}</p>'
-            f'<p class="detail__note">This page displays available information at the time of project entry.{checked}</p>'
+            f'<p class="detail__note">Compiled from public records, which can be incomplete or out of date. Confirm details with the City of Spokane before relying on them.{checked}</p>'
             f'{sources}</footer>')
     return lead, sections, foot

@@ -60,7 +60,7 @@ for p in P:
     check("location.replace" not in raw and "http-equiv" not in raw, f"{p['id']}: a page of its own, no forwarding")
     check("noindex" not in raw, f"{p['id']}: listable")
     check(f'href="/?p={p["id"]}"' in raw and "Open on the map" in raw, f"{p['id']}: Open on the map")
-    check("This page displays available information at the time of project entry." in raw, "disclaimer")
+    check("Compiled from public records, which can be incomplete or out of date. Confirm details with the City of Spokane before relying on them." in raw, "disclaimer")
     check(raw.count("<h1") == 1, "one headline")
 t = tags(os.path.join(root, "p", P[0]["id"], "index.html"))
 check(t.title.startswith(P[0]["name"]) and t.title.endswith(" · Spokane in Progress"), t.title)
