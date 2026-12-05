@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-05T19:23:48.565722+00:00",
+ "builtAt": "2026-12-05T19:37:34.203104+00:00",
  "projects": {
   "city-b2404320bldc": [
    "7601 Development-6 Fourplexes: you set the stage to Pre-Application; the city's permit records show Under Construction, so it's shown as Under Construction."
@@ -68,45 +68,6 @@
   "Edit 2026/12/20261201T081122Z-city-b22m0084pdev-migrated.json for \"city-b22m0084pdev\": no project has that id or any of its permit numbers. Not applied.",
   "Edit 2026/12/20261201T081207Z-city-b23m0096pdev-migrated.json for \"city-b23m0096pdev\": no project has that id or any of its permit numbers. Not applied.",
   "Edit 2026/12/20261204T021953Z-plat-york-duplexes-71d462.json for \"plat-york-duplexes\": no project has that id, and the edit lists no permit numbers. Not applied.",
-  "Edit 2026/12/20261204T021957Z-plat-york-duplexes-078bd9.json for \"plat-york-duplexes\": no project has that id, and the edit lists no permit numbers. Not applied.",
-  "38 projects left the map in this build (from 268 to 271). Check that a city service didn't fail.",
-  "No longer on the map: 37 E Everett Triplex (\"B2606311BLDC\", Under Construction on the last build). Nothing to do if that's expected.",
-  "No longer on the map: The Threshold (\"B2606909BLDC\", Applied on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Timberline Multi-Family (\"B2607178BLDC\", Applied on the last build). Nothing to do if that's expected.",
-  "No longer on the map: MHIG Sinto Multi-Family (\"B2607616BLDC\", Under Construction on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Cora Townhomes C (\"B2609572BLDC\", Applied on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Cora Townhomes B (\"B2609573BLDC\", Applied on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Cora Townhomes A (\"B2609576BLDC\", Applied on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Kendall Yards Podium (\"B2610856BLDC\", Applied on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Garnet 4-Plex (\"B2618273BLDC\", Applied on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Regal Infill (\"B26M0060PDEV\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Lincoln Street Lofts (\"B26M0062PDEV\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Broadway 1 & 2 (\"B26M0063PDEV\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: College Avenue Townhomes (\"B26M0075PDEV\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Montgomery Duplexes (\"B26M0087PDEV\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Northpointe Assisted Living (\"B26M0088PDEV\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Rud Mixed Use Building (\"B26M0111PDEV\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Riverside Village (\"B26M0117PDEV\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: UDV 1st Ave (\"B26M0119PDEV\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Beacon Hill 55+ Mixed Use Site (\"B26M0123PDEV\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: 007 Project (\"hand-007-project\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: 1018 E Desmet Ave (\"hand-1018-e-desmet-ave\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: 1777 E Upriver Dr (\"hand-1777-e-upriver-dr\", Approved on the last build). Nothing to do if that's expected.",
-  "No longer on the map: 25th Avenue Apartments (\"hand-25th-avenue-apartments\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: 636–642 S Pittsburg St (\"hand-636-642-s-pittsburg-st\", Approved on the last build). Nothing to do if that's expected.",
-  "No longer on the map: 7601 Development-6 Fourplexes (\"hand-7601-development-6-fourplexes\", Under Construction on the last build). Nothing to do if that's expected.",
-  "No longer on the map: 8301–8419 N Phoebe (\"hand-8301-8419-n-phoebe\", Complete on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Broadway Apartments (\"hand-broadway-apartments\", Applied on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Desmet Student Housing (\"hand-desmet-student-housing\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Garnet 4-Plex (\"hand-garnet-4-plex\", Applied on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Hifumi-en Housing (\"hand-hifumi-en-housing\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Legacy CO Khinda Apartments (\"hand-legacy-co-khinda-apartments\", Approved on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Lyons Multi-Family (\"hand-lyons-multi-family\", Applied on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Misty Townhomes (\"hand-misty-townhomes\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Palouse Landing (8 Fourplexes) (\"hand-palouse-landing-8-fourplexes\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Sanson 6-plexes (2) (\"hand-sanson-6-plexes-2\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: St. Agnes Family Haven (\"hand-st-agnes-family-haven\", Complete on the last build). Nothing to do if that's expected.",
-  "No longer on the map: Summit 32 (\"hand-summit-32\", Pre-Application on the last build). Nothing to do if that's expected.",
-  "No longer on the map: The James Apartments COU/Addition (\"hand-the-james-apartments-cou-addition\", Applied on the last build). Nothing to do if that's expected."
+  "Edit 2026/12/20261204T021957Z-plat-york-duplexes-078bd9.json for \"plat-york-duplexes\": no project has that id, and the edit lists no permit numbers. Not applied."
  ]
 }

@@ -86,13 +86,6 @@
    "parking": "The apartment project will construct 13 onsite parking stalls to complement the existing 10 offsite parking on Hartson ad",
    "units": "This project proposes approximately 54 housing units (43 apartment units + 11 townhomes). Due to local and feder"
   },
-  "differs": [
-   {
-    "key": "units",
-    "label": "Housing units",
-    "map": 43,
-    "checklist": 54
-   }
-  ]
+  "differs": []
  }
 ]
