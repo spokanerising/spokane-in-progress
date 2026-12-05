@@ -68,6 +68,14 @@ CANDS = [
      "description": "", "parcelId": "", "reportUrl": "https://example.gov/m.pdf", "confidence": "hand", "unsure": ["no pin"], "lat": None},
     {"key": "AWARD-CHALICE", "kind": "place", "source": "affordable-housing award: no address to place it", "permits": [],
      "name": "Chalice Place", "address": "", "units": None, "date": "2026", "status": "Applied", "unsure": []},
+    # Build notes as rows (issue 197, phase 4): a project added from a contract, an edit whose project is gone.
+    {"key": "CONTRACT-MFTE-1-W-MAIN-AVE", "kind": "contract", "projectId": "mfte-1-w-main-ave", "name": "1 W Main Ave Multifamily",
+     "address": "1 W Main Ave", "units": 8, "date": "2026-11-02", "status": "Pre-Application", "permits": [], "unsure": [],
+     "source": "added from its city MFTE contract. Already on the map under another address? Hide this one", "url": "https://example.gov/c.pdf"},
+    {"key": "EDIT-2026-12-20261204T021953Z-plat-york", "kind": "orphan", "name": 'Edit for "plat-york"', "address": "", "units": None,
+     "date": "2026-12-04", "status": "", "permits": [], "unsure": [], "description": "units",
+     "source": "no project has that id, and the edit lists no permit numbers, so it changes nothing on the map",
+     "url": "https://github.com/x/blob/main/data/edits/2026/12/20261204T021953Z-plat-york.json"},
 ]
 json.dump(CANDS, open(os.path.join(site, "data", "candidates.json"), "w"))
 json.dump({"dropped": {"detached single-family houses (issue 123)": 54, "report total lines": 1},
@@ -648,16 +656,16 @@ with sync_playwright() as pw:
     # To review (issues 124, 145): one table, grouped by what to decide.
     heads = pg.eval_on_selector_all("#cands .admin__grouphead button", "bs => bs.map(b => b.textContent.trim())")
     check(heads == ["Unit updates 1", "Part of a project on the map? 1", "Ready to approve 1", "Checklist differences 1", "Missing reports 2",
-                    "Would publish on their own 1", "No pin yet 2", "Fix a file 1"], heads)
+                    "Added from a contract 1", "Would publish on their own 1", "No pin yet 2", "Edits that point nowhere 1", "Fix a file 1"], heads)
     chips = pg.eval_on_selector_all("#chips [data-f]", "bs => bs.map(b => b.dataset.f)")
-    check(chips == ["all", "units", "part", "likely", "sepa", "reports", "sure", "pin", "fix"], chips)
+    check(chips == ["all", "units", "part", "likely", "sepa", "reports", "contract", "sure", "pin", "orphan", "fix"], chips)
     pg.click('#chips [data-f="part"]')
     shown = pg.eval_on_selector_all("#cands .admin__group", "gs => gs.filter(g => g.offsetParent).map(g => g.dataset.group)")
     check(shown == ["part"] and pg.get_attribute('#chips [data-f="part"]', "aria-pressed") == "true", f"a chip filters {shown}")
     pg.click('#chips [data-f="all"]')
     check("Dry run" in pg.inner_text("#cands") and "around Dec. 16" in pg.inner_text("#cands"), "dry run said")
     check(pg.locator("text=Unplaced File").is_hidden(), "fix a file starts closed")
-    check(pg.inner_text("#n-needs") == "9" and pg.inner_text("#s-needs") == "to decide · plus 1 that would publish", (pg.inner_text("#n-needs"), pg.inner_text("#s-needs")))
+    check(pg.inner_text("#n-needs") == "11" and pg.inner_text("#s-needs") == "to decide · plus 1 that would publish", (pg.inner_text("#n-needs"), pg.inner_text("#s-needs")))
     kodiak = pg.locator('#cands tr[data-key="B2503736BLDC"]')
     check("Part of Dalke Commons?" in kodiak.text_content() and "Kodiak Lacey Townhouses" in kodiak.text_content(), kodiak.text_content())
     check(pg.locator("#d-B2503736BLDC").is_hidden(), "details start closed")
@@ -683,7 +691,7 @@ with sync_playwright() as pw:
     check(sent["name"] == "Khinda 4-unit Apartments" and sent["permits"] == "B2610907BLDC" and sent["parcelId"] == "35084.1234"
           and sent["units"] == 3 and sent["status"] == "Approved" and sent["statusUpdated"] == "2026-07-27"
           and sent["sourceUrls"] == ["https://example.gov/r.pdf"], f"approve sent {sent}")
-    check(pg.inner_text("#n-needs") == "9" and pg.inner_text("#s-needs") == "to decide", "approving a dry-run row counts down 'would publish'")
+    check(pg.inner_text("#n-needs") == "11" and pg.inner_text("#s-needs") == "to decide", "approving a dry-run row counts down 'would publish'")
     pg.click('[data-act="merge"][data-key="B2503736BLDC"]')
     pg.wait_for_function("document.querySelector('tr[data-key=B2503736BLDC]').classList.contains('is-done')")
     check(posts[-1]["project"] == "some-project" and posts[-1]["set"] == {"addPermits": ["B2503736BLDC", "B2503879BLDR"]},
@@ -713,6 +721,27 @@ with sync_playwright() as pw:
           and sent["name"] == "Post Street Flats" and sent["units"] == 12, f"place sent {sent}")
     check("Placed" in pg.inner_text('tr[data-key="B2699999BLDC"]') and pg.locator("#d-B2699999BLDC").is_hidden(), "the row says it's placed")
 
+    # Build notes as rows (issue 197, phase 4).
+    contract = pg.locator('#cands tr[data-key="CONTRACT-MFTE-1-W-MAIN-AVE"]')
+    check(pg.locator('[data-act="new"][data-key="CONTRACT-MFTE-1-W-MAIN-AVE"]').inner_text() == "It's new"
+          and "Already on the map?" in contract.text_content(), "a contract project asks if it's a duplicate")
+    contract.locator(".admin__open").click()
+    check(pg.locator("#d-CONTRACT-MFTE-1-W-MAIN-AVE a[href='/p/mfte-1-w-main-ave/']").count() == 1
+          and pg.locator("#d-CONTRACT-MFTE-1-W-MAIN-AVE a", has_text="The contract").count() == 1, "links to it on the map and the contract")
+    pg.click('tr[data-key="CONTRACT-MFTE-1-W-MAIN-AVE"] .admin__menu summary')
+    check(pg.locator('tr[data-key="CONTRACT-MFTE-1-W-MAIN-AVE"] [data-act="skip"]').count() == 0, "no separate Skip: It's new is that")
+    pg.click('[data-act="dup"][data-key="CONTRACT-MFTE-1-W-MAIN-AVE"]')
+    pg.wait_for_function("document.querySelector('tr[data-key=CONTRACT-MFTE-1-W-MAIN-AVE]').classList.contains('is-done')")
+    check(posts[-1] == {"project": "mfte-1-w-main-ave", "name": "1 W Main Ave Multifamily", "set": {"hidden": True},
+                        "note": "Hidden: already on the map under another address"}, f"duplicate hidden {posts[-1]}")
+    pg.click('[data-group="orphan"] .admin__grouphead button')
+    orphan = pg.locator('#cands tr[data-key="EDIT-2026-12-20261204T021953Z-plat-york"]')
+    check(orphan.locator(".admin__menu").count() == 0 and "Points nowhere" in orphan.text_content(), "an orphan edit has one button")
+    pg.click('[data-act="drop"][data-key="EDIT-2026-12-20261204T021953Z-plat-york"]')
+    pg.wait_for_function("document.querySelector('tr[data-key=\"EDIT-2026-12-20261204T021953Z-plat-york\"]').classList.contains('is-done')")
+    check(posts[-1] == {"project": "candidate-EDIT-2026-12-20261204T021953Z-plat-york", "name": 'Drop: Edit for "plat-york"',
+                        "set": {"hidden": True}, "note": "Dropped an edit whose project is gone"}, f"orphan dropped {posts[-1]}")
+
     # Unit updates (issue 145): Keep sends your number back, with the city's as "was".
     check("Dalke Commons" in pg.inner_text("#unit-rows"), "unit updates listed")
     pg.click('[data-keep="some-project"]')
@@ -723,7 +752,7 @@ with sync_playwright() as pw:
     pg.reload()
     pg.wait_for_selector('tr[data-key="B2610907BLDC"]')
     pg.wait_for_selector("#rep-rows tr.is-done", state="attached")   # the report list loads after the permits
-    check(pg.locator("tr.is-done").count() == 6 and "Skipped" in pg.inner_text('tr[data-key="B25M0067PDEV"]'), f"done rows stay done after a reload {pg.eval_on_selector_all('tr.is-done', 'rs => rs.map(r => r.dataset.key || r.id || r.parentNode.id)')}")
+    check(pg.locator("tr.is-done").count() == 8 and "Skipped" in pg.inner_text('tr[data-key="B25M0067PDEV"]'), f"done rows stay done after a reload {pg.eval_on_selector_all('tr.is-done', 'rs => rs.map(r => r.dataset.key || r.id || r.parentNode.id)')}")
     pg.evaluate("localStorage.removeItem('sip-admin-done')")
     pg.evaluate("localStorage.setItem('sip-editor', '1')")
     pg.goto(f"{SITE}/admin/")

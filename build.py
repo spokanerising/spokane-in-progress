@@ -923,8 +923,6 @@ def city_projects(records, by_parcel, weekly, claimed_ids, claimed_parcels,
             warnings.append(f"City: {first['notes'] or first['id']} ({first['id']}): couldn't look up its "
                             "location today; kept its last known location.")
         if lat is None:
-            warnings.append(f"City: {first['notes'] or first['id']} ({first['id']}) has no map location. "
-                            "It's in the admin page's list to place by hand.")
             review_queue.add(first["id"], cr.nice_case(cr.name_stem(first["notes"])) or first["id"], kind="place",
                              reason="city permit map: couldn't find where it is. Add it and drop the pin",
                              address=cr.nice_case(cr.clean_address(first["address"])), units=units, status=stage,
@@ -1091,8 +1089,6 @@ def monthly_only_projects(monthly, used, records, projects, history, geocache=No
             continue
         akey = address_key(row["address"])
         if not akey:
-            warnings.append(f"Monthly: {row['title'] or key} ({row['units']} units) has no street address. "
-                            "It's in the admin page's list to place by hand.")
             review_queue.add(key, row["title"] or row["address"] or key, kind="place",
                              reason="monthly permit report: no street address. Add it and drop the pin",
                              address=row["address"], units=int(row["units"]), permits=permits,
@@ -1122,8 +1118,6 @@ def monthly_only_projects(monthly, used, records, projects, history, geocache=No
                 warnings.append(f"Monthly: couldn't look up {row['title']} at \"{row['address']}\" today; "
                                 "kept its last known location.")
             else:
-                warnings.append(f"Monthly: couldn't place {row['title']} at \"{row['address']}\". "
-                                "It's in the admin page's list to place by hand.")
                 review_queue.add(key, row["title"] or row["address"] or key, kind="place",
                                  reason="monthly permit report: couldn't find the address. Add it and drop the pin",
                                  address=row["address"], units=int(row["units"]), permits=permits,
@@ -1793,8 +1787,10 @@ def write_candidates(projects, weekly, monthly, curated_permits, hidden, skipped
         rows.extend(accela.rows(exports, covered, on_map))
     # Projects the build couldn't place, and new records whose names don't
     # say if they're housing (review_queue.py, issue 109).
+    gone = {h["id"] for h in hidden}      # a contract project you hid as a duplicate (issue 197)
     extra = [item for item in review_queue.ITEMS
-             if item["key"] not in skipped and not any(covered(p) for p in item["permits"])]
+             if item["key"] not in skipped and item.get("projectId") not in gone
+             and (item["kind"] == "orphan" or not any(covered(p) for p in item["permits"]))]
     # Phase 2: pins and parcels from the city's address locators and the
     # county parcel map, asked once per address, pin or parcel.
     lookup = candidates.Lookup(geocode=lambda a: cr.geocode(a, strict=True), parcel_at=lookup_parcel_at,

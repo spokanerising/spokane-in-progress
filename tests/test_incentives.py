@@ -83,7 +83,13 @@ check([p["id"] for p in out] == ["mfte-1728-e-hartson-ave", "mfte-2430-w-pacific
 new = out[1]
 check(new["status"] == "Pre-Application" and new["units"] == 8 and new["name"] == "2430 W Pacific Ave Multifamily"
       and new["lat"] == 47.65, new)
-check(any("couldn't place" in w and "999 E Nowhere" in w for w in warnings), warnings)
+import review_queue  # noqa: E402
+queue = {i["key"]: i for i in review_queue.ITEMS}
+check(any(i["kind"] == "place" and i["address"] == "999 E Nowhere" for i in queue.values())
+      and not any("999 E Nowhere" in w for w in warnings), "unplaced: a row to place on /admin/, not a note too")
+check(queue["CONTRACT-MFTE-2430-W-PACIFIC-AVE"]["kind"] == "contract"
+      and queue["CONTRACT-MFTE-2430-W-PACIFIC-AVE"]["projectId"] == "mfte-2430-w-pacific-ave"
+      and not any("from its contract. Hide" in w for w in warnings), "added from a contract: a row to check, not a note (issue 197)")
 check(not any(p.get("address") == "3164 E 10th Ave" for p in out), "a building permit there: no new project")
 check(not any(p.get("address") == "100 W Old St" for p in out), "an expired contract adds no project")
 check(changed and "address:2430 W PACIFIC AVE" in cache, "locator answers cached")
@@ -93,7 +99,8 @@ labels = {f["label"]: f["value"] for f in th["fields"]}
 check(labels.get("Income-restricted homes") == "20 (≤60% AMI)", labels)
 check(labels.get("Funding") == "City of Spokane 2025 round $1,599,098 (2025); City of Spokane HOME $250,000 (2025)", labels)
 check(th["incomeRestricted"] == 20 and len(th["sourceUrls"]) == 1, th)
-check(any("Chalice Place" in w and "no address" in w for w in warnings), "an award with no address: noted only")
+check("AWARD-CHALICE-PLACE" in {i["key"] for i in review_queue.ITEMS} and not any("Chalice Place" in w for w in warnings)
+      and not any(p.get("name") == "Chalice Place" for p in out), "an award with no address: a row to place, no project, no repeat note")
 
 # Across the street or down the block is another project.
 check(inc.same_block({"643 N RIVERPOINT"}, {"655 N RIVERPOINT"}), "same side, a few doors")

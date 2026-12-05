@@ -686,7 +686,7 @@ def finish(rows, records, projects, skipped, review_items=(), plats=None, today=
     permits = {p for i in items for p in i["permits"]}
     addresses = {address_key(m.get("address")) for i in items for m in i.get("members") or [i]} - {""}
     for extra in review_items:
-        if extra["key"] in keys or (extra.get("kind") != "fix" and (
+        if extra["key"] in keys or (extra.get("kind") not in ("fix", "contract", "orphan") and (
                 set(extra.get("permits") or []) & permits or address_key(extra.get("address")) in addresses)):
             continue
         keys.add(extra["key"])

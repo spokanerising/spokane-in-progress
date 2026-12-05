@@ -407,8 +407,6 @@ def apply(projects, records, geocache, geocode, since_for, history, today=None, 
         if not final and (row.get("date") or "") < publish_from:
             continue                     # old or undated: built under another address, or not ours
         if place is None:
-            warnings.append(f"{label}: couldn't place the contract for {units} homes at {row['address']}. "
-                            "It's in the admin page's list to place by hand.")
             review_queue.add(row["program"] + "-" + slug(row["address"]),
                              row.get("project") or f"{row['address']} Multifamily", kind="place",
                              reason=f"city {label}: couldn't find the address. Add it and drop the pin",
@@ -428,8 +426,11 @@ def apply(projects, records, geocache, geocode, since_for, history, today=None, 
             stage="Complete" if final else "Pre-Application")
         attach(p, row)
         out.append(p)
-        warnings.append(f"{label}: added {p['name']} ({units} homes) from its contract. "
-                        "Hide it in the editor if it's already on the map under another address.")
+        # It may already be on the map under another address: a row on /admin/ (issue 197).
+        review_queue.add("contract-" + p["id"], p["name"], kind="contract", project=p["id"],
+                         reason=f"added from its city {label}. Already on the map under another address? Hide this one",
+                         address=address, units=units, status=p.get("status", ""),
+                         date=(row["final_date"] if final else row.get("date", "")) or "", url=row.get("source_url") or "")
 
     # Applications in the city's permit portal (accela.py, issue 158): an
     # "applied" entry on the project they're for. An approved contract or a
@@ -476,9 +477,11 @@ def apply(projects, records, geocache, geocode, since_for, history, today=None, 
             p = _find(row, everyone + out, place, by_name=True)
         if p is None:
             if not row["_keys"] or (row.get("date") or "") < cutoff or place is None:
-                warnings.append(f"Awards: {row.get('project') or row.get('address')} isn't on the map"
-                                + (" and has no address to place it." if not row["_keys"] else "."))
-                if (row.get("date") or "") >= cutoff and (not row["_keys"] or place is None):
+                queued = (row.get("date") or "") >= cutoff and (not row["_keys"] or place is None)
+                if not queued:     # a queued one is a row on /admin/; the note would only repeat it (issue 197)
+                    warnings.append(f"Awards: {row.get('project') or row.get('address')} isn't on the map"
+                                    + (" and has no address to place it." if not row["_keys"] else "."))
+                if queued:
                     review_queue.add("award-" + slug(row.get("project") or row.get("address") or ""),
                                      row.get("project") or row.get("address") or "", kind="place",
                                      reason="affordable-housing award: no address to place it. Add it and drop the pin",
