@@ -94,7 +94,24 @@ jobs:
       # If another commit landed meanwhile and git can't stack this one on
       # top, the refresh runs again from the newest commit (up to 3 tries).
       - name: Save the new data
-        run: bash tools/save_refresh.sh
+        id: save
+        run: |
+          echo "before=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          bash tools/save_refresh.sh
+
+      # Tell Bing and the other IndexNow engines which pages this refresh
+      # changed, once Cloudflare has published them (indexnow.py, #89). Skipped
+      # when nothing was saved. Never fails the refresh.
+      - name: Ping search engines about changed pages
+        if: success() && github.ref_name == 'main'
+        continue-on-error: true
+        timeout-minutes: 20
+        run: |
+          if [ "$(git rev-parse HEAD)" != "${{ steps.save.outputs.before }}" ]; then
+            python3 indexnow.py HEAD~1 HEAD
+          else
+            echo "Nothing saved, so nothing to send."
+          fi
 
       # One plain-language issue when a refresh on main fails, assigned to
       # Anthony; closed again by the next good run (tools/refresh_alert.py).

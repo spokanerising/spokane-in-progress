@@ -1,4 +1,20 @@
+# Spokane in Progress. Search engines and AI answer bots are welcome;
+# AI training crawlers are not. The data is free to reuse with credit
+# (CC BY 4.0): https://projects.spokanerising.com/projects.csv, and see https://projects.spokanerising.com/llms.txt.
 User-agent: *
-Allow: /
 Disallow: /admin/
+Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: meta-externalagent
+User-agent: cohere-training-data-crawler
+User-agent: CohereBot
+Disallow: /
+
 Sitemap: https://projects.spokanerising.com/sitemap.xml

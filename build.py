@@ -41,6 +41,7 @@ import streetview
 import walk
 import names
 import pages
+import projects_csv
 import milestones
 import pdf_thumbs
 import pipeline_history
@@ -1825,6 +1826,7 @@ def main():
     soft("What changed", changes.update, projects)
     # A page per project, neighborhood and district, for link previews.
     soft("Project, neighborhood and developer pages", pages.write_all, projects, ".", pages.ORIGIN, totals)
+    soft("projects.csv", projects_csv.write, projects)
     soft("Build notes", write_build_notes, projects, warnings)
     if warnings:
         print(f"\n{len(warnings)} thing(s) to look at:")
