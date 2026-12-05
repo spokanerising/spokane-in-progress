@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-05T07:16:08.634557+00:00",
+ "builtAt": "2026-12-05T07:25:30.280117+00:00",
  "projects": {
   "B2607616BLDC": [
    "MHIG Sinto Multi-Family: stage moved from Approved to Under Construction by the city's permit records (water meter permit filed since the building permit). Nothing to do unless that's wrong."
@@ -56,8 +56,10 @@
   "Awards: The Collins Building isn't on the map and has no address to place it.",
   "Awards: Cornerstone Courtyard isn't on the map and has no address to place it.",
   "Awards: Chalice Place isn't on the map and has no address to place it.",
-  "Edit 2026/11/20261128T194714Z-city-b2600511bldc-949bc2.json for \"city-b2600511bldc\": no project has that id or any of its permit numbers. Not applied.",
   "Edit 2026/12/20261204T021953Z-plat-york-duplexes-71d462.json for \"plat-york-duplexes\": no project has that id, and the edit lists no permit numbers. Not applied.",
-  "Edit 2026/12/20261204T021957Z-plat-york-duplexes-078bd9.json for \"plat-york-duplexes\": no project has that id, and the edit lists no permit numbers. Not applied."
+  "Edit 2026/12/20261204T021957Z-plat-york-duplexes-078bd9.json for \"plat-york-duplexes\": no project has that id, and the edit lists no permit numbers. Not applied.",
+  "No longer on the map: Agere Homes (\"plat-agere-homes\", Applied on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Clark 53rd (\"plat-clark-53rd\", Applied on the last build). Nothing to do if that's expected.",
+  "No longer on the map: 1031 S Azalea Dr (\"plat-jones\", Applied on the last build). Nothing to do if that's expected."
  ]
 }

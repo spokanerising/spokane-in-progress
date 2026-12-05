@@ -1,0 +1,116 @@
+{
+ "files": {
+  "2026-12-04-commercial-building-addition.csv": {
+   "asOf": "2026-12-04",
+   "rows": 228,
+   "types": [
+    "Commercial Building Addition"
+   ]
+  },
+  "2026-12-04-commercial-building-new.csv": {
+   "asOf": "2026-12-04",
+   "rows": 1121,
+   "types": [
+    "Commercial Building New"
+   ]
+  },
+  "2026-12-04-commercial-building-remodel.csv": {
+   "asOf": "2026-12-04",
+   "rows": 2632,
+   "types": [
+    "Commercial Building Remodel"
+   ]
+  },
+  "2026-12-04-commercial-change-of-use.csv": {
+   "asOf": "2026-12-04",
+   "rows": 379,
+   "types": [
+    "Commercial Change of Use"
+   ]
+  },
+  "2026-12-04-final-long-plat.csv": {
+   "asOf": "2026-12-04",
+   "rows": 77,
+   "types": [
+    "Final Long Plat"
+   ]
+  },
+  "2026-12-04-incentives.csv": {
+   "asOf": "2026-12-04",
+   "rows": 453,
+   "types": [
+    "Incentives"
+   ]
+  },
+  "2026-12-04-mfte-incentives.csv": {
+   "asOf": "2026-12-04",
+   "rows": 111,
+   "types": [
+    "MFTE Incentives"
+   ]
+  },
+  "2026-12-04-parking-to-people.csv": {
+   "asOf": "2026-12-04",
+   "rows": 17,
+   "types": [
+    "Parking to People"
+   ]
+  },
+  "2026-12-04-pre-development-conference.csv": {
+   "asOf": "2026-12-04",
+   "rows": 982,
+   "types": [
+    "Pre-Development Conference"
+   ]
+  },
+  "2026-12-04-sepa-review.csv": {
+   "asOf": "2026-12-04",
+   "rows": 151,
+   "types": [
+    "SEPA Review"
+   ]
+  }
+ },
+ "types": {
+  "Commercial Building Addition": {
+   "asOf": "2026-12-04",
+   "records": 228
+  },
+  "Commercial Building New": {
+   "asOf": "2026-12-04",
+   "records": 1120
+  },
+  "Commercial Building Remodel": {
+   "asOf": "2026-12-04",
+   "records": 2630
+  },
+  "Commercial Change of Use": {
+   "asOf": "2026-12-04",
+   "records": 379
+  },
+  "Final Long Plat": {
+   "asOf": "2026-12-04",
+   "records": 77
+  },
+  "Incentives": {
+   "asOf": "2026-12-04",
+   "records": 453
+  },
+  "MFTE Incentives": {
+   "asOf": "2026-12-04",
+   "records": 111
+  },
+  "Parking to People": {
+   "asOf": "2026-12-04",
+   "records": 17
+  },
+  "Pre-Development Conference": {
+   "asOf": "2026-12-04",
+   "records": 982
+  },
+  "SEPA Review": {
+   "asOf": "2026-12-04",
+   "records": 151
+  }
+ }
+}

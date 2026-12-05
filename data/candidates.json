@@ -1,5 +1,65 @@
 [
  {
+  "key": "B2618265BLDC",
+  "source": "Accela export (Commercial Building New, as of 2026-12-04)",
+  "permits": [
+   "B2618265BLDC",
+   "B2618268BLDC",
+   "B2618269BLDC",
+   "B2618272BLDC"
+  ],
+  "name": "Garnet 4-Plex",
+  "address": "3684 E Garnet Ave",
+  "units": 16,
+  "estCost": null,
+  "date": "2026-11-12",
+  "status": "Applied",
+  "description": "New 2 story 4-plex. Owner/Builder.",
+  "parcelId": "35034.0329",
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false,
+  "stories": 2,
+  "lat": 47.689618,
+  "lng": -117.35629,
+  "members": [
+   {
+    "permit": "B2618265BLDC",
+    "address": "3684 E Garnet Ave",
+    "units": 4
+   },
+   {
+    "permit": "B2618268BLDC",
+    "address": "3692 E Garnet Ave",
+    "units": 4
+   },
+   {
+    "permit": "B2618269BLDC",
+    "address": "3702 E Garnet Ave",
+    "units": 4
+   },
+   {
+    "permit": "B2618272BLDC",
+    "address": "3708 E Garnet Ave",
+    "units": 4
+   }
+  ],
+  "found": [
+   {
+    "label": "Pin from the address"
+   },
+   {
+    "label": "Parcel 35034.0329"
+   }
+  ],
+  "confidence": "likely",
+  "unsure": [
+   "grouped by street or plat"
+  ]
+ },
+ {
   "key": "B26M0115PDEV",
   "kind": "check",
   "source": "city permit map: the name doesn't say if it's housing. Check the city's page",
@@ -21,14 +81,14 @@
  },
  {
   "key": "B2406567BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01) · Accela export (Commercial Building New, as of 2026-12-04)",
   "permits": [
    "B2406567BLDC",
    "B2406569BLDC",
    "B2406570BLDC",
    "B2406571BLDC"
   ],
-  "name": "4416–4510 N Willy Ln",
+  "name": "Vistas Townhomes Bldg 10",
   "address": "4510 N Willy Ln",
   "units": 16,
   "estCost": null,
@@ -72,14 +132,14 @@
  },
  {
   "key": "B2406572BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01) · Accela export (Commercial Building New, as of 2026-12-04)",
   "permits": [
    "B2406572BLDC",
    "B2406574BLDC",
    "B2406576BLDC",
    "B2406577BLDC"
   ],
-  "name": "4411–4511 N Manzo Ln",
+  "name": "Vistas Townhomes Bldg 14",
   "address": "4411 N Manzo Ln",
   "units": 15,
   "estCost": null,
@@ -123,7 +183,7 @@
  },
  {
   "key": "B2503736BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "source": "monthly permit report (Raw Data, as of 2026-08-01) · Accela export (Commercial Building New, as of 2026-12-04) · monthly permit report (Raw Data, as of 2026-08-01)",
   "permits": [
    "B2503736BLDC",
    "B2503879BLDR",
@@ -265,6 +325,38 @@
   ]
  },
  {
+  "key": "B2604527BLDC",
+  "source": "Accela export (Commercial Change of Use, as of 2026-12-04)",
+  "permits": [
+   "B2604527BLDC"
+  ],
+  "name": "12th Ave basement COU to 4th Unit",
+  "address": "1111 W 12th Ave",
+  "units": 3,
+  "estCost": null,
+  "date": "2026-03-31",
+  "status": "Approved",
+  "description": "Renovate triplex basement to created 4th unit. No structure/no load bearing work, replace old windows(2 bedroom egress, 1 kitchen, 1 living room, 1 utility), frame(bedrooms/closets/living spaces) walls/36in entry/exit doors, install staircases, Install new electrical service/breaker panel/circuits(currently getting quotes), run new electrical wire for outlets/lights/switches, bring hot water tanks up to code, install new bathtub/shower, install new water lines(kitchen, bathroom, laundry), install new/tie into drains/sewer(kitchen, bathroom, laundry), insulate exterior walls(Premier Basement Systems(closed cell foam)), insulate interior walls/ceiling with 2 hour fire rating rockwool insulation for fire barrier, install new mini split(A/C & Heating), install doorbell, install bathroom venting, install range venting, install drywall/mud/tape, paint, install new flooring, install kitchen cabinets/countertop, install bathroom vanity, install toilet, install floor/door trim, install plumbing fixtures(kitchen/bathroom), install light fixtures/outlets/light switches, install appliances(fridge, electric range, dishwasher, electric washer/dryer).",
+  "parcelId": "35193.2203",
+  "reportUrl": "",
+  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BCN&capID2=00000&capID3=00173&agencyCode=SPOKANE&IsToShowInspection=",
+  "neighborhood": "Cliff-Cannon Neighborhood",
+  "projectType": "",
+  "onCityMap": true,
+  "lat": 47.644281,
+  "lng": -117.428529,
+  "found": [
+   {
+    "label": "On the city's permit map"
+   },
+   {
+    "label": "Parcel 35193.2203"
+   }
+  ],
+  "confidence": "sure",
+  "unsure": []
+ },
+ {
   "key": "B22M0123PDEV",
   "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
   "permits": [
@@ -366,75 +458,13 @@
     "label": "Read on the city's permit portal (2026-12-03)"
    }
   ],
-  "confidence": "sure",
-  "unsure": []
- },
- {
-  "key": "B2316664BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2316664BLDC",
-   "B2316669BLDC",
-   "B2316674BLDC",
-   "B2316675BLDC",
-   "B2316676BLDC",
-   "B2316677BLDC"
-  ],
-  "name": "Prose Apartments - 72A",
-  "address": "2977 W 14th Ave",
-  "units": 300,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": "",
-  "url": "",
-  "neighborhood": "",
-  "projectType": "",
-  "onCityMap": false,
-  "lat": 47.641902,
-  "lng": -117.456189,
-  "members": [
-   {
-    "permit": "B2316664BLDC",
-    "address": "2977 W 14th Ave",
-    "units": 72
-   },
-   {
-    "permit": "B2316669BLDC",
-    "address": "2977 W 14th Ave",
-    "units": 72
-   },
-   {
-    "permit": "B2316674BLDC",
-    "address": "2977 W 14th Ave",
-    "units": 24
-   },
-   {
-    "permit": "B2316675BLDC",
-    "address": "2977 W 14th Ave",
-    "units": 36
-   },
-   {
-    "permit": "B2316676BLDC",
-    "address": "2977 W 14th Ave",
-    "units": 48
-   },
-   {
-    "permit": "B2316677BLDC",
-    "address": "2977 W 14th Ave",
-    "units": 48
-   }
-  ],
-  "found": [
-   {
-    "label": "Pin from the address"
-   }
-  ],
+  "partOf": {
+   "id": "city-b24m0035pdev",
+   "name": "Illinois Assisted Living Conditional Use Permit"
+  },
   "confidence": "likely",
   "unsure": [
-   "no parcel"
+   "may be part of Illinois Assisted Living Conditional Use Permit"
   ]
  },
  {
@@ -641,7 +671,7 @@
    }
   ],
   "partOf": {
-   "id": "plat-clark-53rd",
+   "id": "city-b24m0040pdev",
    "name": "Clark 53rd"
   },
   "confidence": "likely",
@@ -651,7 +681,7 @@
  },
  {
   "key": "B24M0010PDEV",
-  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01) · Accela export (Pre-Development Conference, as of 2026-12-04)",
   "permits": [
    "B24M0010PDEV"
   ],
@@ -661,7 +691,7 @@
   "estCost": null,
   "date": "2026-03-01",
   "status": "Pre-Application",
-  "description": "Summit 32 Construct a 32 unit Multi-Family building",
+  "description": "Construct a 32 unit Multi-Family building.",
   "parcelId": "",
   "reportUrl": "",
   "url": "",
@@ -901,44 +931,6 @@
   "unsure": []
  },
  {
-  "key": "B24M0121PDEV",
-  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
-  "permits": [
-   "B24M0121PDEV"
-  ],
-  "name": "Lee St Apartments",
-  "address": "2711 S Lee St",
-  "units": 14,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Pre-Application",
-  "description": "",
-  "parcelId": "35284.0132",
-  "reportUrl": "",
-  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00121&agencyCode=SPOKANE&IsToShowInspection=",
-  "neighborhood": "Rockwood Neighborhood",
-  "projectType": "",
-  "onCityMap": true,
-  "lat": 47.629833,
-  "lng": -117.377748,
-  "found": [
-   {
-    "label": "On the city's permit map"
-   },
-   {
-    "label": "Parcel 35284.0132"
-   }
-  ],
-  "partOf": {
-   "id": "plat-agere-homes",
-   "name": "Agere Homes"
-  },
-  "confidence": "likely",
-  "unsure": [
-   "may be part of Agere Homes"
-  ]
- },
- {
   "key": "B23M0054PDEV",
   "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
   "permits": [
@@ -970,8 +962,14 @@
     "label": "Read on the city's permit portal (2026-12-03)"
    }
   ],
-  "confidence": "sure",
-  "unsure": []
+  "partOf": {
+   "id": "city-b24m0096pdev",
+   "name": "Nonstop Tri-Plex"
+  },
+  "confidence": "likely",
+  "unsure": [
+   "may be part of Nonstop Tri-Plex"
+  ]
  },
  {
   "key": "B23M0056PDEV",
@@ -1160,7 +1158,7 @@
  },
  {
   "key": "B2406223BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
+  "source": "monthly permit report (Raw Data, as of 2026-03-01) · Accela export (Commercial Building New, as of 2026-12-04) · monthly permit report (Raw Data, as of 2026-03-01)",
   "permits": [
    "B2406223BLDC",
    "B2406224BLDC",
@@ -1182,13 +1180,14 @@
   "estCost": null,
   "date": "2026-03-01",
   "status": "Applied",
-  "description": "",
+  "description": "New 3 story 6-plex residential building & site work for all 13 buildings. Owner/Builder - Can't sell within 1 year of CO.",
   "parcelId": "",
   "reportUrl": "",
   "url": "",
   "neighborhood": "",
   "projectType": "",
   "onCityMap": false,
+  "stories": 3,
   "lat": 47.718736,
   "lng": -117.381824,
   "plat": "Lyons Ave Final Short Plat",
@@ -1385,37 +1384,6 @@
   ],
   "confidence": "sure",
   "unsure": []
- },
- {
-  "key": "B2322036BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2322036BLDC"
-  ],
-  "name": "Marietta Townhomes",
-  "address": "1222 E Marietta Ave",
-  "units": 4,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": "",
-  "url": "",
-  "neighborhood": "",
-  "projectType": "",
-  "onCityMap": false,
-  "lat": 47.681186,
-  "lng": -117.391168,
-  "found": [
-   {
-    "label": "Pin from the address"
-   }
-  ],
-  "confidence": "likely",
-  "unsure": [
-   "no parcel"
-  ]
  },
  {
   "key": "B23M0067PDEV",
@@ -1762,6 +1730,74 @@
   "reportUrl": "",
   "url": "https://static.spokanecity.org/documents/chhs/funding-opportunities/2025-affordable-housing-and-tbra-funded-amounts.pdf",
   "confidence": "hand",
+  "unsure": []
+ },
+ {
+  "key": "B24M0064PDEV",
+  "source": "Accela export (Pre-Development Conference, as of 2026-12-04)",
+  "permits": [
+   "B24M0064PDEV"
+  ],
+  "name": "Upriver Multi-Family",
+  "address": "2571 E Upriver Dr",
+  "units": 12,
+  "estCost": null,
+  "date": "2024-05-22",
+  "status": "Pre-Application",
+  "description": "12-unit apartment building being added to an existing parcel in the RMF zone with an existing duplex onsite with associated wet and dry utilities and storm drainage facilities New address will be 2571 E Upriver.",
+  "parcelId": "35091.2914",
+  "reportUrl": "",
+  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00064&agencyCode=SPOKANE&IsToShowInspection=",
+  "neighborhood": "Bemiss Neighborhood",
+  "projectType": "",
+  "onCityMap": true,
+  "lat": 47.680188,
+  "lng": -117.371953,
+  "found": [
+   {
+    "label": "On the city's permit map"
+   },
+   {
+    "label": "Parcel 35091.2914"
+   }
+  ],
+  "confidence": "sure",
+  "unsure": []
+ },
+ {
+  "key": "B24M0016PDEV",
+  "source": "Accela export (Pre-Development Conference, as of 2026-12-04)",
+  "permits": [
+   "B24M0016PDEV"
+  ],
+  "name": "Barro Multi-Family",
+  "address": "2539 N Napa St",
+  "units": 4,
+  "estCost": null,
+  "date": "2024-02-01",
+  "status": "Pre-Application",
+  "description": "Construction of two duplexes at 1250 square feet each, wood framed buildings on the existing 7,000 square feet vacant lot.",
+  "parcelId": "35092.4701",
+  "reportUrl": "",
+  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00016&agencyCode=SPOKANE&IsToShowInspection=",
+  "neighborhood": "Logan Neighborhood",
+  "projectType": "",
+  "onCityMap": true,
+  "lat": 47.681211,
+  "lng": -117.382311,
+  "found": [
+   {
+    "label": "On the city's permit map"
+   },
+   {
+    "label": "Parcel 35092.4701"
+   },
+   {
+    "label": "MFTE contract (2024-05, 4 homes)",
+    "url": "https://static.spokanecity.org/documents/officialgazettes/2024/05/official-gazette-2024-05-01.pdf"
+   }
+  ],
+  "confidence": "sure",
   "unsure": []
  },
  {
