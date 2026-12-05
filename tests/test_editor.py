@@ -88,6 +88,13 @@ json.dump(REPORTS, open(os.path.join(site, "data", "report-status.json"), "w"))
 json.dump([{"id": "some-project", "name": "Dalke Commons", "yours": 44, "city": 52, "since": "2026-12-01",
             "source": "city permit report", "editedAt": "2026-11-27T10:00:00Z"}],
           open(os.path.join(site, "data", "unit-updates.json"), "w"))
+# SEPA checklists (issue 156): one that disagrees with the map, one not matched.
+json.dump([{"file": "b2612652sepa-threshold.pdf", "read": "2026-12-04", "method": "ocr", "error": "", "record": "B2612652SEPA",
+            "project": "sepa-project", "name": "The Threshold", "found": {"units": 54, "parking": 13}, "unitMix": "",
+            "heightFt": None, "evidence": {}, "differs": [{"key": "units", "label": "Housing units", "map": 43, "checklist": 54}]},
+           {"file": "scan.pdf", "read": "2026-12-03", "method": "text", "error": "", "record": "", "project": "", "name": "",
+            "found": {"units": 8}, "unitMix": "", "heightFt": None, "evidence": {}, "differs": []}],
+          open(os.path.join(site, "data", "sepa-review.json"), "w"))
 
 posts = []
 linkinfo = []
@@ -105,7 +112,8 @@ def fake_api(route):
     if "/api/report" in url:
         reports.append({"url": url, "body": route.request.post_data_buffer})
         q = url.split("?", 1)[1]
-        name = q.split("date=")[1] + ".pdf" if "date=" in q else q.split("month=")[1] + ".pdf"
+        name = (q.split("date=")[1] + ".pdf" if "date=" in q else q.split("month=")[1] + ".pdf" if "month=" in q
+                else "sepa.pdf")
         return route.fulfill(status=200, content_type="application/json",
                              body=json.dumps({"ok": True, "path": f"permit-reports/x-{name}", "bytes": 9}))
     if "/api/upload" in url:
@@ -549,6 +557,34 @@ with sync_playwright() as pw:
     pg.wait_for_function("document.getElementById('rep-msg').textContent.includes('x-2026-11-25')")
     check(reports[-1]["url"].endswith("/api/report?kind=gazette&date=2026-11-25") and reports[-1]["body"] == b"%PDF-1.7 g",
           f"gazette upload {reports[-1]['url']}")
+    # SEPA checklists (issue 156): upload by the city's name, or with a project; Use the checklist's number.
+    check("1 checklist difference" in pg.inner_text("#tally"), "the tally counts checklist differences")
+    sepa_text = pg.inner_text("#sepa-rows")
+    check("The Threshold" in sepa_text and "54 homes · 13 parking spaces" in sepa_text and "map 43, checklist 54" in sepa_text
+          and "scan, read by OCR" in sepa_text, f"checklist listed {sepa_text!r}")
+    check("Upload it again with the project picked" in sepa_text, "an unmatched checklist says what to do")
+    check(pg.locator("#sepa-send").is_disabled(), "checklist upload waits for a file")
+    pg.set_input_files("#sepa-file", files=[{"name": "b2606838sepa-timberline-apartments-environmental-checklist.pdf",
+                                             "mimeType": "application/pdf", "buffer": b"%PDF-1.7 s"}])
+    check(not pg.locator("#sepa-send").is_disabled(), "the city's file name is enough")
+    pg.click("#sepa-send")
+    pg.wait_for_function("document.getElementById('sepa-msg').textContent.includes('Uploaded')")
+    check("kind=sepa&name=b2606838sepa-timberline-apartments-environmental-checklist.pdf" in reports[-1]["url"]
+          and "project=" not in reports[-1]["url"], f"checklist upload {reports[-1]['url']}")
+    pg.set_input_files("#sepa-file", files=[{"name": "my scan.pdf", "mimeType": "application/pdf", "buffer": b"%PDF-1.7 t"}])
+    check(pg.locator("#sepa-send").is_disabled(), "a renamed file needs a project")
+    pg.wait_for_function("document.querySelectorAll('#sepa-projects option').length > 0")
+    first = pg.eval_on_selector("#sepa-projects option", "o => o.value")
+    pg.fill("#sepa-project", first)
+    check(not pg.locator("#sepa-send").is_disabled(), "picking a project allows it")
+    pg.click("#sepa-send")
+    pg.wait_for_function("document.getElementById('sepa-msg').textContent.includes('Uploaded') && document.getElementById('sepa-file').files.length === 0")
+    check("project=" in reports[-1]["url"] and "name=my+scan.pdf" in reports[-1]["url"], f"with its project {reports[-1]['url']}")
+    pg.click('[data-use^="s:sepa-project:units"]')
+    pg.wait_for_function("document.querySelector('#sepa-rows .admin__diff').classList.contains('is-done')")
+    check(posts[-1] == {"project": "sepa-project", "name": "The Threshold", "set": {"units": 54}, "was": {"units": 43},
+                        "note": "From the SEPA environmental checklist"}, f"use sent {posts[-1]}")
+    check("0 checklist differences" in pg.inner_text("#tally"), "the tally counts it down")
     # Checked, not out (issue 145): Undo first, then for real.
     n = len(posts)
     pg.click('[data-check="report-weekly-2026-11-15"]')

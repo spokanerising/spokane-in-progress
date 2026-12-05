@@ -13,6 +13,7 @@ on:
     branches: [main]        # added or edited (data/projects/, data/edits/)
     paths:
       - "permit-reports/**"
+      - "sepa-checklists/**"  # a SEPA checklist uploaded in /admin/ (sepa.py, issue 156)
       - "data/projects/**"
       - "data/edits/**"
       - "layers/**"         # new map layers: re-tag projects (designations.py)
@@ -56,13 +57,14 @@ jobs:
 
       # The PDF readers for the permit reports and agendas, and playwright
       # for the share cards, at exact versions (requirements-build.txt);
-      # poppler draws thumbnails of linked design PDFs (pdf_thumbs.py).
+      # poppler draws thumbnails of linked design PDFs (pdf_thumbs.py);
+      # tesseract reads scanned SEPA checklists (sepa.py, issue 156).
       # If an install fails, the build still publishes without that part.
       - name: Install the tools
         continue-on-error: true
         run: |
           pip install --quiet -r requirements-build.txt
-          sudo apt-get install -y --no-install-recommends poppler-utils
+          sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr
 
       # The weekly and monthly permit reports, uploaded agendas (MFTE
       # contracts), which reports are in, then the build. See

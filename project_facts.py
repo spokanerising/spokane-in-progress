@@ -194,6 +194,8 @@ def units_note(p):
         return (f"From the city’s monthly report{f', last updated {ap_date(m.group(1))}' if m else ''}; may have changed", True)
     if "description" in src:
         return ("From the permit description", False)
+    if "checklist" in src:
+        return ("From the SEPA environmental checklist", False)
     if "plat map" in src and "estimated" in src:
         return ("Estimated from the plat’s lots, less the house already there", True)
     if "plat map" in src:
@@ -242,6 +244,8 @@ def field_value(field, p):
         note = '<small class="prov">Worked out from permit descriptions and unit counts</small>'
     if field.get("label") == "Stage" and stage_inferred(p):
         note = f'<small class="prov">{est()} From trade permits; the city’s public records don’t include inspections</small>'
+    if not note and field.get("source"):
+        note = f'<small class="prov">From the {e(field["source"])}</small>'
     return body + note
 
 
@@ -308,6 +312,17 @@ def permit_kind(t):
 
 
 PERMITS_SHOWN = 5
+
+
+def sepa_row(p):
+    """Links to the city's SEPA checklists (sepa.py, issue 156)."""
+    items = [x for x in p.get("sepa") or [] if re.match(r"^https://", x.get("checklist") or "")]
+    if not items:
+        return None
+    links = " · ".join(
+        f'<a href="{e(x["checklist"])}" rel="noopener">{"Checklist" if len(items) == 1 else e(x["record"])} (PDF, City of Spokane)</a>'
+        for x in items)
+    return ("Environmental checklist", gloss("sepa", "SEPA") + " " + links)
 
 
 def permit_rank(x):
@@ -714,6 +729,7 @@ def body(p, links, meta=None, built_at="", today="", extra=None):
         row("Stage") if stage_inferred(p) else None,
         plain("First filed", ap_date(first_filed(p)) if first_filed(p) else ""),
         plain("Design review", p.get("drbFile")),
+        sepa_row(p),
         None if has_permits else row("Permit application"),
         plain("Permit numbers", ", ".join(p.get("permitNumbers") or [])) if not has_permits and p.get("permitNumbers") else None,
     ]

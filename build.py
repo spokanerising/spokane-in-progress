@@ -49,6 +49,7 @@ import changes
 import plats
 import houses
 import incentives
+import sepa
 
 # Hand-curated projects, one JSON file each (formerly rows of the Google Sheet).
 PROJECTS_DIR = os.path.join("data", "projects")
@@ -1670,6 +1671,17 @@ def main():
             print(f"Published {len(funded)} project(s) known only from MFTE contracts or housing awards.")
     except Exception as error:
         warnings.append(f"MFTE contracts and awards: skipped today ({type(error).__name__}: {error}).")
+    # Uploaded SEPA checklists (sepa.py, issue 156): blank homes, stories,
+    # floor area and parking from checklists read by `python3 sepa.py`.
+    # Before your edits, so an edit always wins.
+    sepa_extracts = sepa.load_extracts()
+    try:
+        n, sepa_notes = sepa.fill(projects, sepa_extracts)
+        warnings.extend(sepa_notes)
+        if n:
+            print(f"Filled {n} blank field(s) from uploaded SEPA checklists.")
+    except Exception as error:
+        warnings.append(f"SEPA checklists: skipped today ({type(error).__name__}: {error}).")
 
     # Your edits from the site (data/edits/), applied after everything above so
     # the daily rebuild can't undo them, and before the steps below so zoning,
@@ -1751,6 +1763,14 @@ def main():
     soft("Designated areas", designations.assign, projects)
     # Dated milestones for each project's timeline (see milestones.py).
     soft("Timelines", milestones.add_milestones, projects, records, by_parcel, city, stage_history)
+    # Links to the city's SEPA checklists, and /admin/'s list of uploaded
+    # checklists with any numbers that disagree with the map (sepa.py, issue 156).
+    def sepa_links():
+        reviews, note = sepa.load_index()
+        sepa.link(projects, reviews)
+        sepa.review(projects, sepa_extracts)
+        return [note] if note else []
+    soft("SEPA checklist links", sepa_links)
 
     projects.sort(key=lambda p: p.get("statusUpdated") or "", reverse=True)
 

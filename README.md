@@ -35,6 +35,7 @@ data/edits/     (your edits, applied last) ----+
 - **Add a project:** in the editor, "Start from a permit" lists housing permits from the
   city's reports that aren't on the map. Adding one writes a file to `data/projects/`.
 - **Upload the weekly permit report:** see `permit-reports/README.md`.
+- **Upload a SEPA checklist:** in `/admin/` under SEPA checklists; see `sepa-checklists/README.md`.
 - **Things to look at:** each build lists them (projects it couldn't place, numbers that
   disagree with the city's, projects that left the map). The editor shows a project's
   own notes; `/admin/` shows the rest. They're also in `data/build-notes.json`.
@@ -45,6 +46,7 @@ data/edits/     (your edits, applied last) ----+
 | --- | --- |
 | `build.py` | Reads everything, applies the edits, checks it, writes `projects.json` and the share pages. Python 3, nothing to install. |
 | `city_records.py` | The city's permit records (its nightly permit map), read fresh every build. |
+| `sepa.py` | SEPA environmental checklists (issue 156): links each project to the city's checklist from the city's SEPA page, and reads checklists uploaded in `/admin/` (`sepa-checklists/`) for blank homes, stories, floor area and parking. See `sepa-checklists/README.md`. |
 | `permit_reports.py` | Reads the weekly permit-report PDFs in `permit-reports/` for unit counts and job values. Needs `pdfplumber`; the GitHub job installs it. |
 | `edits.py` | The rules for applying your edits. |
 | `site_facts.py`, `boundaries.py` | Zoning, lot size, distance to frequent transit, neighborhood council and council district for each project, for the filters. Cached in `data/`. |
