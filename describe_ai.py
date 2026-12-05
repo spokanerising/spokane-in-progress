@@ -242,11 +242,14 @@ def cloudflare(model, msgs, account=None, token=None):
             with urllib.request.urlopen(req, timeout=60) as r:
                 data = json.load(r)
             res = data.get("result") or {}
-            if isinstance(res, dict) and "response" in res:
-                return str(res["response"])
-            if isinstance(res, dict) and res.get("choices"):
-                return res["choices"][0]["message"]["content"]
-            raise ValueError(f"unexpected answer: {str(data)[:200]}")
+            text = None
+            if isinstance(res, dict) and res.get("response"):
+                text = res["response"]
+            elif isinstance(res, dict) and res.get("choices"):
+                text = (res["choices"][0].get("message") or {}).get("content")
+            if not isinstance(text, str) or not text.strip():
+                raise ValueError(f"no text in the answer: {json.dumps(data)[:300]}")
+            return text
         except urllib.error.HTTPError as e:
             detail = e.read().decode("utf-8", "replace")[:300]
             if e.code in (401, 403, 404, 410, 429) or "neuron" in detail.lower():
@@ -304,6 +307,7 @@ def rewrite(p, model, cache, ask=cloudflare, budget=None):
         raise
     except Exception as e:  # one bad answer never stops the run
         return {"model": model, "source": source, "output": "", "name": None, "reason": f"error: {e}"}
+    reply = reply if isinstance(reply, str) else ""
     suggested, text = parse(reply)
     if suggested and norm(suggested) == norm(name):
         suggested = None   # the name it stripped is the one the project already has
