@@ -48,6 +48,7 @@ const AP_MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug
 let STAGES = STAGE_ORDER.map((name, i) => ({ name, color: getComputedStyle(document.documentElement).getPropertyValue(`--stage-${i}`).trim() }));
 let projects = [];
 let builtAt = null;
+let sourceDates = {};   // projects.json's sourceDates, for the freshness note (#38)
 
 // --------------------------------------------------------------------------
 
@@ -730,6 +731,8 @@ function draw() {
     ? `<b>${fmt(pipeline)}</b> housing projects are working their way through Spokane’s permits, <b>${fmt(building)}</b> of them already under construction, with <b>${fmt(proposed)}</b> more proposed. Here’s what they are and where.`
     : `At least <b>${fmt(pipeline)}</b> homes are working their way through Spokane’s permits, <b>${fmt(building)}</b> of them already under construction, with <b>${fmt(proposed)}</b> more proposed. Here’s what they are and where.${singleNote}`;
   document.getElementById("asof").textContent = `Data as of ${apDate(builtAt)}, covering ${plural(projects.length, "project", "projects")}. Updated every morning from the city’s permit records.`;
+  const stale = window.Freshness ? window.Freshness.staleNote({ sourceDates }) : "";
+  if (stale) document.getElementById("asof").insertAdjacentHTML("beforeend", ` <strong class="stale">${stale}</strong>`);
   const notesAsof = document.getElementById("notes-asof");
   if (notesAsof) notesAsof.textContent = `, as of ${apDate(builtAt)}`;
   drawStats(pipeline, building);
@@ -1960,6 +1963,7 @@ async function start() {
     TOTALS = (payload.totals && payload.totals.city) || null;
     TOTALS_ALL = payload.totals || null;
     builtAt = payload.builtAt ? new Date(payload.builtAt) : new Date();
+    sourceDates = payload.sourceDates || {};
     Card.init();
     draw();
     historyLine();

@@ -4704,13 +4704,26 @@ async function loadData() {
   const payload = await response.json();
   // The offline copy answered (sw.js): say how old the projects are.
   if (response.headers.get("X-SIP-Offline")) showOffline(payload.builtAt);
+  else showStale(payload);
   return payload;
+}
+
+// The city's permit map hasn't been read in 3+ days (issue #38): a quiet
+// note in the offline note's spot, which the offline note replaces.
+function showStale(payload) {
+  const note = document.getElementById("offline");
+  const text = window.Freshness ? window.Freshness.staleNote(payload) : "";
+  if (!note || !text) return;
+  note.textContent = text;
+  note.classList.add("is-stale");
+  note.hidden = false;
 }
 
 function showOffline(builtAt) {
   const note = document.getElementById("offline");
   if (!note) return;
   const when = builtAt ? ` as of ${apDate(builtAt)}` : " from your last visit";
+  note.classList.remove("is-stale");
   note.textContent = `You’re offline. Showing projects${when}.`;
   note.hidden = false;
   window.addEventListener("online", () => {
