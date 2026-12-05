@@ -642,6 +642,24 @@ def source_dates():
             out["monthlyTables"] = max(dates)
     except OSError:
         pass
+    # When the city's permit map was last read (issue 38): readers see a note
+    # when it's 3+ days old (freshness.js). And the end of the newest weekly
+    # permit report uploaded to permit-reports/.
+    try:
+        value = json.load(open(cr.CACHE_PATH, encoding="utf-8")).get("fetchedAt")
+        if value:
+            out["cityRecords"] = value
+    except (OSError, ValueError, AttributeError):
+        pass
+    try:
+        with open(PERMIT_UNITS_PATH, encoding="utf-8", newline="") as handle:
+            ends = [re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{4})", row.get("report_to") or "")
+                    for row in csv.DictReader(handle)]
+        ends = [f"{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}" for m in ends if m]
+        if ends:
+            out["weeklyReport"] = max(ends)
+    except OSError:
+        pass
     for key, path, field in (("zoning", "zoning-source.json", "found"), ("transit", "transit-meta.json", "fetched")):
         try:
             value = json.load(open(os.path.join("data", path), encoding="utf-8")).get(field)
