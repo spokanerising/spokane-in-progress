@@ -32,6 +32,8 @@ Rules:
 - "hidden": true takes the project off the site; "hidden": false (or unset)
   puts it back.
 - A blank value ("" or null) means "show nothing", even if the city has one.
+  Except the location: a blank latitude or longitude means "put the pin at
+  the project's address" (build.relocate), never "no pin".
 - "report-<kind>-<date>" edits with "hidden": true clear a city report that
   was checked and isn't out (issue 145). They aren't for a project.
 - "addPermits" adds permit numbers to a project (from /admin/'s permit list,
@@ -225,7 +227,8 @@ def read_incentives(value):
         if url and not url.lower().startswith(("https://", "http://")):
             raise Bad(f'"{url[:60]}" isn\'t a web address (it should start with https://)')
         out.append({"program": program, "term": term if program == "mfte" else None,
-                    "status": "final" if item.get("status") == "final" else "approved", "date": date, "url": url[:2000]})
+                    "status": item["status"] if item.get("status") in ("final", "applied") else "approved",
+                    "date": date, "url": url[:2000]})
     return sorted(out, key=lambda e: PROGRAMS.index(e["program"]))
 
 
@@ -380,7 +383,13 @@ def apply_to(project, values, dates, stage_rank, was=None, city_units=None, upda
         elif key in ("sqft", "parking", "estCost", "developer", "architect", "permitUrl"):
             set_detail(project, key, value)
         elif key in ("lat", "lng"):
-            project[key] = value
+            # A cleared location means "put the pin at the address": the
+            # build places it after the edits (build.relocate). Until then,
+            # and if the address can't be found, the pin stays where it was.
+            if value is None:
+                project["_relocate"] = True
+            else:
+                project[key] = value
         elif key == "imageUrl":
             permission = values.get("imagePermission", "")
             if value and permission not in PERMISSION_OK:
@@ -437,6 +446,28 @@ CANDIDATE = "candidate-"
 # Edits for "report-<kind>-<date>" mark a city report as checked and not out
 # (issue 145); report_status.py reads them with checked_reports().
 REPORT = "report-"
+# Edits for "sepa-keep-<project>--<field>--<checklist number>" keep the map's
+# number over an uploaded SEPA checklist's (issue 156); sepa.review() drops
+# that difference from /admin/'s list.
+SEPA_KEEP = "sepa-keep-"
+
+
+def kept_checklist_numbers(edits_dir=EDITS_DIR):
+    """{(project id, field, checklist number)} kept on /admin/."""
+    found, _ = load(edits_dir)
+    out = set()
+    for edit in found:
+        if not edit["project"].startswith(SEPA_KEEP):
+            continue
+        parts = edit["project"][len(SEPA_KEEP):].rsplit("--", 2)
+        if len(parts) != 3 or not parts[2].isdigit():
+            continue
+        key = (parts[0], parts[1], int(parts[2]))
+        if edit.get("set", {}).get("hidden") is True:
+            out.add(key)
+        if "hidden" in edit.get("unset", []):
+            out.discard(key)
+    return out
 
 
 def checked_reports(edits_dir=EDITS_DIR):
@@ -467,7 +498,7 @@ def apply(projects, normalise_stage, stage_rank, edits_dir=EDITS_DIR, hidden_out
 
     skips = {}
     for edit in found:
-        if edit["project"].startswith(REPORT):
+        if edit["project"].startswith((REPORT, SEPA_KEEP)):
             continue
         if edit["project"].startswith(CANDIDATE):
             key = edit["project"][len(CANDIDATE):]

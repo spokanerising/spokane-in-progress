@@ -257,3 +257,74 @@ def fill(projects, exports):
                 p["description"] = tidy(main["description"])
                 n += 1
     return n
+
+
+# ---------------------------------------------------------------------------
+# Incentive applications (issue 158, phase 3): "Applied" tags.
+#
+# The exports' incentive records (MFTE Incentives, Parking to People,
+# Incentives) are applications. They become "applied" entries; council
+# approval and final certificates (incentives.csv, the agendas) stay the only
+# source of "approved" and "final".
+# ---------------------------------------------------------------------------
+
+STREET = (r"(?:St|Street|Ave|Avenue|Blvd|Boulevard|Dr|Drive|Rd|Road|Ct|Court|Ln|Lane|Way|Pl|Place|"
+          r"Pkwy|Parkway|Hwy|Highway|Cir|Circle|Loop|Trl|Trail)\.?")
+ADDRESSES = re.compile(rf"\b(\d{{2,5}}(?:\s*(?:,|and|&|,\s*and)\s*\d{{2,5}})*)\s+([NSEW])\.?\s+([A-Za-z0-9]+(?:\s[A-Za-z]+)?)\s+{STREET}(?![a-z])", re.I)
+TERM = re.compile(r"\b(8|12|20)\s*-?\s*(?:yr|year)s?\b", re.I)
+FINAL = re.compile(r"\bfinal(?:iz\w*)?\b", re.I)
+APP_UNITS = re.compile(r"\b(\d{1,4})\s+(?:(?:total|new|permanent|rental|residential|dwelling|apartment|townhome|affordable|market[- ]rate)\s+)*"
+                       r"(?:units|homes|apartments|townhomes|townhouses)\b", re.I)
+
+
+def addresses_in(text):
+    """'at 3134 and 3165 N Stuart St' -> '3134 N Stuart St; 3165 N Stuart St'."""
+    out = []
+    for m in ADDRESSES.finditer(text or ""):
+        words = f"{m.group(3)} {m.group(0).rsplit(' ', 1)[-1].rstrip('.')}".split()
+        street = m.group(2).upper() + " " + " ".join(w.lower() if w[0].isdigit() else w.capitalize() for w in words)
+        for n in re.findall(r"\d{2,5}", m.group(1)):
+            out.append(f"{n} {street}")
+    return "; ".join(dict.fromkeys(out))
+
+
+def program_of(rec):
+    text = text_of(rec)
+    t = rec.get("type")
+    if re.search(r"commercial (?:building )?conversion|conversion incentive", text, re.I):
+        return "conversion"
+    if t == "Parking to People" or re.search(r"parking (?:2|to) people|pavement to people|\bp2p\b", text, re.I):
+        return "p2p"
+    if t == "MFTE Incentives" or re.search(r"\bmfte\b|multi-?family (?:housing )?(?:property )?tax exemption", text, re.I):
+        return "mfte"
+    return None
+
+
+def applications(exports, known=()):
+    """Incentive rows (incentives.py's shape) with status "applied", one per
+    application record. known: record numbers already in incentives.csv."""
+    out = []
+    for rec in exports.values():
+        if rec.get("type") not in INCENTIVE_TYPES or rec["id"] in known:
+            continue
+        program = program_of(rec)
+        if not program:
+            continue
+        text = text_of(rec)
+        term = TERM.search(text) if program == "mfte" else None
+        address = addresses_in(rec.get("description")) or addresses_in(rec.get("title"))
+        project = rec.get("title") or ""
+        if re.search(r"\b(?:final|conditional|mfte|application|parking (?:2|to) people)\b", project, re.I) or addresses_in(project):
+            project = re.sub(r"^.*?\s[-–]\s", "", project) if " - " in project else ""
+        units = cr.units_from_notes({"notes": rec.get("description") or "", "type": ""})
+        if not units:
+            m = APP_UNITS.search(rec.get("description") or "")
+            units = int(m.group(1)) if m else None
+        out.append({
+            "program": program, "term": int(term.group(1)) if term else None, "status": "applied",
+            "stage": "final" if FINAL.search(text) else "conditional", "date": rec.get("date", ""),
+            "final_date": "", "address": address, "units": units, "affordable_units": None,
+            "applicant": "", "project": project.strip(), "source_url": "", "record": rec["id"],
+            "parcels": sorted(set(re.findall(r"\b\d{5}\.\d{4}\b", text))),
+        })
+    return out

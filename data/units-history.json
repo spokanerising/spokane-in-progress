@@ -979,6 +979,10 @@
 {
 "first": "",
 "units": 1
+},
+{
+"first": "2026-12-05",
+"units": 2
 }
 ],
 "plat-21st-avenue": [
@@ -1027,12 +1031,20 @@
 {
 "first": "",
 "units": 1
+},
+{
+"first": "2026-12-05",
+"units": 2
 }
 ],
 "plat-ah-land-sp": [
 {
 "first": "",
 "units": 1
+},
+{
+"first": "2026-12-05",
+"units": 2
 }
 ],
 "plat-atlantic-cottages-unit-lot-subdivision": [
@@ -1045,18 +1057,30 @@
 {
 "first": "",
 "units": 2
+},
+{
+"first": "2026-12-05",
+"units": 3
 }
 ],
 "plat-bond": [
 {
 "first": "",
 "units": 1
+},
+{
+"first": "2026-12-05",
+"units": 2
 }
 ],
 "plat-chebotarev": [
 {
 "first": "",
 "units": 1
+},
+{
+"first": "2026-12-05",
+"units": 2
 }
 ],
 "plat-chernioglo-2nd-addition": [
@@ -1081,18 +1105,30 @@
 {
 "first": "",
 "units": 1
+},
+{
+"first": "2026-12-05",
+"units": 2
 }
 ],
 "plat-costello": [
 {
 "first": "",
 "units": 5
+},
+{
+"first": "2026-12-05",
+"units": 6
 }
 ],
 "plat-courtland-avenue": [
 {
 "first": "",
 "units": 1
+},
+{
+"first": "2026-12-05",
+"units": 2
 }
 ],
 "plat-crown-ave-townhomes": [
@@ -1111,12 +1147,20 @@
 {
 "first": "",
 "units": 3
+},
+{
+"first": "2026-12-05",
+"units": 4
 }
 ],
 "plat-dziubenko": [
 {
 "first": "",
 "units": 1
+},
+{
+"first": "2026-12-05",
+"units": 2
 }
 ],
 "plat-east-5th-ave-townhomes": [
@@ -1129,18 +1173,30 @@
 {
 "first": "",
 "units": 1
+},
+{
+"first": "2026-12-05",
+"units": 2
 }
 ],
 "plat-everett-ave": [
 {
 "first": "",
 "units": 1
+},
+{
+"first": "2026-12-05",
+"units": 2
 }
 ],
 "plat-garland-avenue": [
 {
 "first": "",
 "units": 3
+},
+{
+"first": "2026-12-05",
+"units": 4
 }
 ],
 "plat-greeley-27th-avenue": [
@@ -1153,6 +1209,10 @@
 {
 "first": "",
 "units": 7
+},
+{
+"first": "2026-12-05",
+"units": 8
 }
 ],
 "plat-jones": [
@@ -1165,6 +1225,10 @@
 {
 "first": "",
 "units": 1
+},
+{
+"first": "2026-12-05",
+"units": 2
 }
 ],
 "plat-lacrosse-townhomes": [
@@ -1183,6 +1247,10 @@
 {
 "first": "",
 "units": 1
+},
+{
+"first": "2026-12-05",
+"units": 2
 }
 ],
 "plat-lincoln-street-subdivision": [
@@ -1201,12 +1269,20 @@
 {
 "first": "",
 "units": 8
+},
+{
+"first": "2026-12-05",
+"units": 9
 }
 ],
 "plat-locarno": [
 {
 "first": "",
 "units": 1
+},
+{
+"first": "2026-12-05",
+"units": 2
 }
 ],
 "plat-luxury-townhomes": [
@@ -1225,6 +1301,10 @@
 {
 "first": "",
 "units": 1
+},
+{
+"first": "2026-12-05",
+"units": 2
 }
 ],
 "plat-oakbridge-subdivision": [
@@ -1237,6 +1317,10 @@
 {
 "first": "",
 "units": 1
+},
+{
+"first": "2026-12-05",
+"units": 2
 }
 ],
 "plat-primrose-lane": [
@@ -1285,6 +1369,10 @@
 {
 "first": "",
 "units": 1
+},
+{
+"first": "2026-12-05",
+"units": 2
 }
 ],
 "plat-south-hill-townhomes-on-34th-ave": [
@@ -1309,6 +1397,10 @@
 {
 "first": "",
 "units": 11
+},
+{
+"first": "2026-12-05",
+"units": 12
 }
 ],
 "plat-strong-rd": [
@@ -1339,6 +1431,10 @@
 {
 "first": "",
 "units": 1
+},
+{
+"first": "2026-12-05",
+"units": 2
 }
 ]
 }

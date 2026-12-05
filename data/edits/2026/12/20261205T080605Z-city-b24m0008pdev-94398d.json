@@ -1,0 +1,20 @@
+{
+  "project": "city-b24m0008pdev",
+  "permits": [
+    "B24M0008PDEV"
+  ],
+  "at": "2026-12-05T08:06:05Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "name": "West Cora Multifamily",
+    "lat": null,
+    "lng": null
+  },
+  "was": {
+    "name": "East Cora Multifamily",
+    "lat": 47.688075081046044,
+    "lng": -117.46552455834737
+  },
+  "unset": [],
+  "note": ""
+}

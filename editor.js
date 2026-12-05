@@ -353,7 +353,7 @@
             <select data-i="term" aria-label="Incentive ${i + 1}: MFTE term">${opt([["", "MFTE term not stated"], ["8", "MFTE 8 years"], ["12", "MFTE 12 years"], ["20", "MFTE 20 years"]], e.term)}</select>
           </div>
           <div class="ednews__row">
-            <select data-i="status" aria-label="Incentive ${i + 1}: status">${opt([["", "Approved by council"], ["final", "Final (built)"]], e.status)}</select>
+            <select data-i="status" aria-label="Incentive ${i + 1}: status">${opt([["applied", "Applied, not approved yet"], ["", "Approved by council"], ["final", "Final (built)"]], e.status)}</select>
             <input type="date" data-i="date" aria-label="Incentive ${i + 1}: date approved" value="${esc(e.date || "")}">
           </div>
           <input type="url" placeholder="Agenda or Gazette link (https://)" data-i="url" aria-label="Incentive ${i + 1}: source link" value="${esc(e.url || "")}">
@@ -397,6 +397,7 @@
       </div>`;
       if (key === "docUrl") html += `<p class="edfield__hint">Link to the PDF where it already lives (the city's permit portal, a design review packet, the developer's site) when you can. Upload only when there's no stable link.</p>`;
       if (key === "imagePermission") html += `<p class="edfield__hint">This also decides whether the PDF's first page is shown as a preview.</p>`;
+      if (key === "lng") html += `<p class="edfield__hint">Clear both to have the map place the project from its address. If the city can't find the address, the old pin stays and the build notes say so. Picking a spot on the map is surer.</p>`;
       if (key === "status") html += `<p class="edfield__hint">The city's permit records can still move the stage forward from what you pick, but never back and never off Stalled.</p>`;
     }
     return html + "</fieldset>";

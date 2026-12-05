@@ -138,6 +138,71 @@ rows = build.load_city_permits()
 check(rows["B2600511BLDC"]["units"] == "29" and rows["B2600511BLDC"]["units_from"] == "description", "Great Northern Flats: 29, not 0")
 check(rows["B2600512BLDC"]["units"] == "0", "a clubhouse stays 0")
 
+# --- incentive applications (phase 3): "applied" rows ---------------------------------------------
+def inct(rid, type_, desc, title="", when="2026-10-19"):
+    return {"id": rid, "type": type_, "description": desc, "title": title, "date": when, "asOf": "2026-12-04", "address": "", "status": ""}
+apps = {a["record"]: a for a in accela.applications({
+    "D26-195INCT": inct("D26-195INCT", "MFTE Incentives", "Final MFTE project creating 15 total units (9 and 6), 12-yr affordable deferral, at 3134 and 3165 N Stuart St."),
+    "D26-170INCT": inct("D26-170INCT", "MFTE Incentives", "MFTE project to construct 36 units, requiring 11 MFTE units, and conditional approval as a 12-year exemption."),
+    "D26-139INCT": inct("D26-139INCT", "Parking to People", "Use of the Commercial Building Conversion incentive to construct 25 new affordable housing units at 126 W Sinto Ave", "Fleet Building Apartments"),
+    "D26-185INCT": inct("D26-185INCT", "Parking to People", "Three-story building with 29 permanent rental homes on parcel 36343.2918", "Great Northern"),
+    "D26-192INCT": inct("D26-192INCT", "MFTE Incentives", "12- Year Final MFTE 3122 E 10th Ave - Underhill Townhomes", "Final MFTE 3122 E 10th Ave - Underhill Townhomes"),
+    "D26-103INCT": inct("D26-103INCT", "MFTE Incentives", "three separate lots located at 1207, 1211, and 1215 W Cora. Each lot will be developed with a four-unit townhome building", "4 plex townhome"),
+    "D20-001INCT": inct("D20-001INCT", "Incentives", "Tax increment financing request", "TIF"),
+    "D25-001INCT": inct("D25-001INCT", "MFTE Incentives", "Known contract", "Known"),
+}, known={"D25-001INCT"})}
+check(set(apps) == {"D26-195INCT", "D26-170INCT", "D26-139INCT", "D26-185INCT", "D26-192INCT", "D26-103INCT"}, f"incentives only, known ones skipped: {sorted(apps)}")
+s = apps["D26-195INCT"]
+check(s["program"] == "mfte" and s["term"] == 12 and s["stage"] == "final" and s["status"] == "applied"
+      and s["address"] == "3134 N Stuart St; 3165 N Stuart St" and s["units"] == 15, f"final application: {s}")
+check(apps["D26-170INCT"]["stage"] == "conditional" and apps["D26-170INCT"]["term"] == 12 and apps["D26-170INCT"]["units"] == 36, "conditional application")
+check(apps["D26-139INCT"]["program"] == "conversion" and apps["D26-139INCT"]["project"] == "Fleet Building Apartments", "conversion filed under Parking to People")
+check(apps["D26-185INCT"]["program"] == "p2p" and apps["D26-185INCT"]["parcels"] == ["36343.2918"] and apps["D26-185INCT"]["address"] == "", "parcel when there's no address")
+check(apps["D26-192INCT"]["project"] == "Underhill Townhomes" and apps["D26-192INCT"]["address"] == "3122 E 10th Ave", "name after the dash; address from the title")
+check(apps["D26-103INCT"]["address"] == "1207 W Cora Ave; 1211 W Cora Ave; 1215 W Cora Ave" or apps["D26-103INCT"]["address"] == "", f"a list of numbers: {apps['D26-103INCT']['address']}")
+
+import incentives as inc
+today = date(2026, 12, 4)
+projects = [
+    {"id": "stuart", "name": "Stuart Townhomes", "address": "3165 N Stuart St", "units": 15, "status": "Complete", "fields": []},
+    {"id": "gn", "name": "Great Northern Flats", "address": "4747 N Haven St", "parcelId": "36343.2918", "units": 29, "status": "Approved", "fields": []},
+    {"id": "both", "name": "Atlantic Apartments", "address": "1234 N Atlantic St", "units": 95, "status": "Approved", "fields": [],
+     "incentives": [{"program": "mfte", "term": 12, "status": "approved", "date": "2024-05-01", "units": 95, "affordable": None, "url": ""}]},
+    {"id": "under", "name": "10th Ave Underhill Townhomes", "address": "3100 E 10th Ave", "units": 32, "status": "Under Construction", "fields": []},
+]
+rows = [dict(apps["D26-195INCT"]), dict(apps["D26-185INCT"]), dict(apps["D26-192INCT"]), dict(apps["D26-170INCT"]),
+        {**apps["D26-170INCT"], "record": "D26-999INCT", "address": "1234 N Atlantic St", "term": None, "date": "2026-11-01"},
+        {**apps["D26-170INCT"], "record": "D19-001INCT", "address": "9 W Old St", "date": "2019-01-01"},
+        {**apps["D26-195INCT"], "record": "D26-998INCT", "address": "77 W Built St", "project": ""}]
+import review_queue
+review_queue.ITEMS.clear()
+out, warns, _ = inc.apply(projects, {}, {}, lambda a: None, lambda h, pid, st, fb: fb, {}, today, [], [], [], applied_rows=rows)
+by = {p["id"]: p for p in projects}
+st = by["stuart"]["incentives"][0]
+check(st["status"] == "applied" and st["stage"] == "final" and st["record"] == "D26-195INCT" and st["term"] == 12, f"matched by address: {st}")
+check(by["gn"]["incentives"][0]["program"] == "p2p" and by["gn"]["incentives"][0]["status"] == "applied", "matched by parcel")
+check(by["under"]["incentives"][0]["record"] == "D26-192INCT", "matched by name inside the project's name")
+check([e["status"] for e in by["both"]["incentives"]] == ["approved"], "an approval wins over an application")
+check(not any(f.get("label") == "MFTE contract" for p in projects for f in p["fields"]), "no detail line for an application")
+check(out == [], "an application never makes a project")
+keys = {i["key"] for i in review_queue.ITEMS}
+check(keys == {"APPLIED-D26-170INCT"}, f"only the recent unmatched conditional application goes to review: {keys}")
+
+import project_facts as pf
+label, html = pf.incentive_rows(by["gn"])[0]
+check(label == "Parking 2 People" and "Applied Oct. 19, 2026 (permit portal record D26-185INCT). No council approval on record yet." in html, html)
+check("Applied for its final certificate" in pf.incentive_rows(by["stuart"])[0][1], "final applications say so")
+tags = pf.incentive_tags(by["gn"])
+check('class="no-num is-applied"' in tags and "<span>applied</span>" in tags, tags)
+check("is-applied" not in pf.incentive_tags(by["both"]), "approved tags stay solid")
+import projects_csv
+check(projects_csv.incentives(by["stuart"]) == "mfte-12 (applied)", "CSV says applied")
+
+import edits
+got = edits.read_value("incentives", [{"program": "p2p", "status": "applied", "date": "2026-11-11"},
+                                      {"program": "mfte", "term": 12, "status": "bogus"}], lambda s: s)
+check([e["status"] for e in got] == ["approved", "applied"], f"the editor can save 'applied': {got}")
+
 # --- a council contract beats a description's guess (Courtland Cottages) --------------------------
 import incentives
 p = {"units": 3, "unitsSource": "permit description", "fields": [{"label": "Housing units", "value": "3"}]}

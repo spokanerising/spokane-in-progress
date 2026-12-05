@@ -249,6 +249,11 @@ def field_value(field, p):
     return body + note
 
 
+# Who's behind it, in order. Owner and Builder only appear when no developer
+# is listed (owners.py, issue 157).
+PEOPLE = ("Developer", "Owner", "Builder", "Owner and builder", "Architect")
+
+
 def spec_section(sid, title, rows, extra="", summary="", figure=""):
     """One section: heading, an optional one-sentence summary (and a small
     figure under it), rows, extras."""
@@ -542,7 +547,7 @@ def designation_tags(p, meta=None, today=""):
         tags.append(f'<li style="--tag:var({color})">{gloss(gid, e(term))}{f" <span>{e(rest)}</span>" if rest else ""}</li>')
     if p.get("historicDistrict"):
         tag("local-historic-district", "Historic district", p["historicDistrict"], "--line-historic")
-    has_mfte = any(x["program"] == "mfte" for x in incentives_of(p))
+    has_mfte = any(x["program"] == "mfte" and x.get("status") != "applied" for x in incentives_of(p))
     if p.get("mfteArea") == "STIA" and not has_mfte:
         tag("mfte", "MFTE-eligible: 8, 12 or 20 years", "Targeted Investment Area", "--line-mfte")
     if p.get("mfteArea") == "AHEA" and not has_mfte:
@@ -566,7 +571,8 @@ def incentive_tags(p):
     if not items:
         return ""
     return ('<ul class="itags" aria-label="Incentives">' + "".join(
-        f'<li class="no-num" style="--inc:var({INCENTIVES[x["program"]]["color"]})">{gloss(INCENTIVES[x["program"]]["gloss"], e(incentive_name(x)))}</li>'
+        f'<li class="no-num{" is-applied" if x.get("status") == "applied" else ""}" style="--inc:var({INCENTIVES[x["program"]]["color"]})">'
+        f'{gloss(INCENTIVES[x["program"]]["gloss"], e(incentive_name(x)))}{" <span>applied</span>" if x.get("status") == "applied" else ""}</li>'
         for x in items) + "</ul>")
 
 
@@ -577,7 +583,12 @@ def incentive_rows(p):
         what = (f"{inc['gives']}{' ' + MFTE_TERMS[x['term']] if x.get('term') in MFTE_TERMS else ''}."
                 if x["program"] == "mfte" else f"{inc['gives']}.")
         homes = f" for {plural(x['units'], 'home', 'homes')}" if x.get("units") else ""
-        if x.get("status") == "final":
+        if x.get("status") == "applied":       # an application in the city's permit portal (issue 158)
+            on = f" {e(ap_date(x['date']))}" if x.get("date") else ""
+            rec = f" (permit portal record {e(x['record'])})" if x.get("record") else ""
+            when = (f"Applied for its final certificate{on}{rec}." if x.get("stage") == "final"
+                    else f"Applied{on}{rec}. No council approval on record yet.")
+        elif x.get("status") == "final":
             done = "Final certificate issued" if x["program"] == "mfte" else "Completed under the program"
             when = f"{done}{' ' + e(ap_date(x['finalDate'])) if x.get('finalDate') else ''}."
         else:
@@ -691,7 +702,7 @@ def body(p, links, meta=None, built_at="", today="", extra=None):
     building_labels = ["Building type", "Housing units", "Stories", "Floor area", "Parking stalls", "Estimated cost"]
     building = [row(x) for x in building_labels]
     people = []
-    for label in ("Developer", "Architect"):
+    for label in PEOPLE:
         r = row(label)
         if r:
             mine = [x for x in p.get("people") or [] if x.get("role") == label]
@@ -734,7 +745,7 @@ def body(p, links, meta=None, built_at="", today="", extra=None):
         plain("Permit numbers", ", ".join(p.get("permitNumbers") or [])) if not has_permits and p.get("permitNumbers") else None,
     ]
     others = [row(f.get("label")) for f in p.get("fields") or []
-              if f.get("label") not in used and f.get("label") not in building_labels + ["Developer", "Architect", "Stage"]]
+              if f.get("label") not in used and f.get("label") not in building_labels + list(PEOPLE) + ["Stage"]]
 
     btype = p.get("buildingType")
     kicker = " · ".join(x for x in [
@@ -766,7 +777,9 @@ def body(p, links, meta=None, built_at="", today="", extra=None):
         spec_section("incentives", "Incentives", incentives,
                      '<p class="source psec__src">From City Council agendas, the Official Gazette and city reports. '
                      f'{gloss("incentives", "How incentives work")}.</p>') if incentives else "",
-        spec_section("people", "Who’s behind it", people),
+        spec_section("people", "Who’s behind it", people,
+                     section_sources(["owner and builder from the City of Spokane’s permit reports and incentive contracts"])
+                     if any(fields.get(x) for x in ("Owner", "Builder", "Owner and builder")) else ""),
         spec_section("progress", "Progress", progress,
                      timeline(p) + permits_table(p) + changes_list((extra or {}).get("changes"), (extra or {}).get("since", "")),
                      extra["pace"] if extra and "pace" in extra else e(progress_summary(p, today))),

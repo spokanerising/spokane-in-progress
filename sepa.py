@@ -459,9 +459,10 @@ def fill(projects, extracts):
     return filled, notes
 
 
-def review(projects, extracts, path=REVIEW):
+def review(projects, extracts, path=REVIEW, kept=()):
     """For /admin/: every uploaded checklist, its project, and each number
-    that disagrees with what the map now shows (after your edits)."""
+    that disagrees with what the map now shows (after your edits). kept:
+    {(project, field, checklist number)} where you kept the map's number."""
     rows = []
     for name, item in sorted(extracts.items(), key=lambda kv: kv[1].get("read", ""), reverse=True):
         p = None if item.get("error") else match(item, projects)
@@ -475,7 +476,7 @@ def review(projects, extracts, path=REVIEW):
             for key, pkey, label, fmt in FIELDS:
                 v = item.get(key)
                 current = p.get("units") if key == "units" else value_of(p, label)
-                if v and current is not None and current != v:
+                if v and current is not None and current != v and (p["id"], pkey, v) not in kept:
                     row["differs"].append({"key": pkey, "label": label, "map": current, "checklist": v})
         rows.append(row)
     with open(path, "w", encoding="utf-8") as handle:

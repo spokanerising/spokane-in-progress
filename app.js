@@ -308,9 +308,14 @@ const FILTERS = {
     noun: "incentives",
     listUpTo: 1,          // the names are long: "2 incentives" past one
     options: () => {
-      const has = (k) => (p) => incentivesOf(p).some((e) => incentiveKey(e) === k);
+      const has = (k) => (p) => incentivesOf(p).some((e) => e.status !== "applied" && incentiveKey(e) === k);
       const opts = INCENTIVE_OPTIONS.filter(([k]) => state.projects.some(has(k)))
         .map(([key, label, short]) => ({ key, label, short, test: has(key) }));
+      // An application in the city's permit portal with no approval found (issue 158)
+      const applied = (p) => incentivesOf(p).some((e) => e.status === "applied");
+      if (state.projects.some(applied)) {
+        opts.push({ key: "applied", label: "Applied, no approval on record", short: "Applied for an incentive", test: applied });
+      }
       if (opts.length) {
         opts.push({ key: "norecord", label: "No incentive on record", short: "No incentive on record", test: (p) => !incentivesOf(p).length });
       }
@@ -1334,7 +1339,7 @@ function drawCards(list) {
         p.stories ? escapeHtml(plural(p.stories, "story", "stories")) : null,
       ].filter(Boolean);
       const tag = (p.middleHousing ? `<small class="tag">Middle housing</small>` : "") +
-        incentivesOf(p).map((e) => `<small class="tag tag--inc no-num" style="--inc:var(${INCENTIVES[e.program].color})" title="${escapeHtml(incentiveName(e))}">${
+        incentivesOf(p).map((e) => `<small class="tag tag--inc no-num${e.status === "applied" ? " is-applied" : ""}" style="--inc:var(${INCENTIVES[e.program].color})" title="${escapeHtml(incentiveName(e) + (e.status === "applied" ? ", applied" : ""))}">${
           escapeHtml(e.program === "mfte" ? incentiveName(e).replace("-year", "") : INCENTIVES[e.program].short)}</small>`).join("");
 
       return `<li>
@@ -1561,7 +1566,8 @@ function incentiveTags(p) {
   const list = incentivesOf(p);
   if (!list.length) return "";
   return `<ul class="itags" aria-label="Incentives">${list.map((e) =>
-    `<li class="no-num" style="--inc:var(${INCENTIVES[e.program].color})">${glossId(INCENTIVES[e.program].gloss, incentiveName(e))}</li>`).join("")}</ul>`;
+    `<li class="no-num${e.status === "applied" ? " is-applied" : ""}" style="--inc:var(${INCENTIVES[e.program].color})">${
+      glossId(INCENTIVES[e.program].gloss, incentiveName(e))}${e.status === "applied" ? " <span>applied</span>" : ""}</li>`).join("")}</ul>`;
 }
 
 // Share, copy link and report a correction: icon buttons in the project's top bar.
@@ -1776,7 +1782,14 @@ function projectPage(project, stage, color) {
     const f = project.fields.find((x) => x.label === label);
     return f ? personRow(project, [label, escapeHtml(f.value)])[1] : "";
   });
-  const by = [people[0] ? `By ${people[0]}` : "", people[1] ? `${people[0] ? "designed by" : "Designed by"} ${people[1]}` : ""]
+  // No developer listed: the owner and builder from permit records (issue 157).
+  const plain = (label) => escapeHtml((project.fields.find((x) => x.label === label) || {}).value || "");
+  const both = people[0] ? "" : plain("Owner and builder");
+  const owner = people[0] ? "" : plain("Owner");
+  const builder = people[0] ? "" : plain("Builder");
+  const by = [people[0] ? `By ${people[0]}` : "", both ? `Owner and builder: ${both}` : "", owner ? `Owner: ${owner}` : "",
+    builder ? `${owner ? "built by" : "Built by"} ${builder}` : "",
+    people[1] ? `${people[0] || both || owner || builder ? "designed by" : "Designed by"} ${people[1]}` : ""]
     .filter(Boolean).join(" · ");
   return `
     <p class="kicker pkicker">${kicker}</p>
@@ -4697,13 +4710,26 @@ async function loadData() {
   const payload = await response.json();
   // The offline copy answered (sw.js): say how old the projects are.
   if (response.headers.get("X-SIP-Offline")) showOffline(payload.builtAt);
+  else showStale(payload);
   return payload;
+}
+
+// The city's permit map hasn't been read in 3+ days (issue #38): a quiet
+// note in the offline note's spot, which the offline note replaces.
+function showStale(payload) {
+  const note = document.getElementById("offline");
+  const text = window.Freshness ? window.Freshness.staleNote(payload) : "";
+  if (!note || !text) return;
+  note.textContent = text;
+  note.classList.add("is-stale");
+  note.hidden = false;
 }
 
 function showOffline(builtAt) {
   const note = document.getElementById("offline");
   if (!note) return;
   const when = builtAt ? ` as of ${apDate(builtAt)}` : " from your last visit";
+  note.classList.remove("is-stale");
   note.textContent = `You’re offline. Showing projects${when}.`;
   note.hidden = false;
   window.addEventListener("online", () => {

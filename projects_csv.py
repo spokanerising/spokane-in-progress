@@ -36,7 +36,7 @@ def incentives(p):
     out = []
     for e in p.get("incentives") or []:
         name = (f"mfte-{e['term']}" if e.get("term") else "mfte") if e.get("program") == "mfte" else e.get("program")
-        out.append(f"{name}{' (final)' if e.get('status') == 'final' else ''}")
+        out.append(f"{name}{' (final)' if e.get('status') == 'final' else ' (applied)' if e.get('status') == 'applied' else ''}")
     return "; ".join(out)
 
 

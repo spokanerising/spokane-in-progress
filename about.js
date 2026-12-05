@@ -28,7 +28,17 @@
       const payload = await response.json();
       (payload.stages || []).forEach((_st, i) => document.body.style.setProperty(`--s${i}`, `var(--stage-${i})`));   // follows light and dark (#97)
       const when = apDate(payload.builtAt);
-      if (when) document.getElementById("asof").textContent = `Data as of ${when}. Updated every morning from the city’s permit records.`;
+      const F = window.Freshness;
+      const weekly = F ? F.weeklyLine(payload) : "";
+      const stale = F ? F.staleNote(payload) : "";
+      const asof = document.getElementById("asof");
+      if (when) asof.textContent = `Data as of ${when}. Updated every morning from the city’s permit records${weekly ? `; ${weekly}` : ""}.`;
+      if (stale) {
+        const note = document.createElement("strong");
+        note.className = "stale";
+        note.textContent = stale;
+        asof.append(" ", note);
+      }
       const dates = payload.sourceDates || {};
       const monthly = apDate(`${dates.monthlyTables || ""}T12:00:00`);
       if (monthly) document.getElementById("asof-monthly").textContent = monthly;

@@ -1,0 +1,21 @@
+{
+  "project": "city-b25m0032pdev",
+  "permits": [
+    "B25M0032PDEV",
+    "B2508588SEPA"
+  ],
+  "at": "2026-12-05T08:09:08Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "address": "701 S Government",
+    "lat": null,
+    "lng": null
+  },
+  "was": {
+    "address": "2834 W Sunset Blvd",
+    "lat": 47.64880739786574,
+    "lng": -117.45410352335215
+  },
+  "unset": [],
+  "note": ""
+}

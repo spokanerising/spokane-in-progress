@@ -1,65 +1,5 @@
 [
  {
-  "key": "B2618265BLDC",
-  "source": "Accela export (Commercial Building New, as of 2026-12-04)",
-  "permits": [
-   "B2618265BLDC",
-   "B2618268BLDC",
-   "B2618269BLDC",
-   "B2618272BLDC"
-  ],
-  "name": "Garnet 4-Plex",
-  "address": "3684 E Garnet Ave",
-  "units": 16,
-  "estCost": null,
-  "date": "2026-11-12",
-  "status": "Applied",
-  "description": "New 2 story 4-plex. Owner/Builder.",
-  "parcelId": "35034.0329",
-  "reportUrl": "",
-  "url": "",
-  "neighborhood": "",
-  "projectType": "",
-  "onCityMap": false,
-  "stories": 2,
-  "lat": 47.689618,
-  "lng": -117.35629,
-  "members": [
-   {
-    "permit": "B2618265BLDC",
-    "address": "3684 E Garnet Ave",
-    "units": 4
-   },
-   {
-    "permit": "B2618268BLDC",
-    "address": "3692 E Garnet Ave",
-    "units": 4
-   },
-   {
-    "permit": "B2618269BLDC",
-    "address": "3702 E Garnet Ave",
-    "units": 4
-   },
-   {
-    "permit": "B2618272BLDC",
-    "address": "3708 E Garnet Ave",
-    "units": 4
-   }
-  ],
-  "found": [
-   {
-    "label": "Pin from the address"
-   },
-   {
-    "label": "Parcel 35034.0329"
-   }
-  ],
-  "confidence": "likely",
-  "unsure": [
-   "grouped by street or plat"
-  ]
- },
- {
   "key": "B26M0115PDEV",
   "kind": "check",
   "source": "city permit map: the name doesn't say if it's housing. Check the city's page",
@@ -76,6 +16,46 @@
   "parcelId": "35191.0701",
   "reportUrl": "",
   "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00115&agencyCode=SPOKANE&IsToShowInspection=",
+  "confidence": "hand",
+  "unsure": []
+ },
+ {
+  "key": "APPLIED-D26-170INCT",
+  "kind": "place",
+  "source": "Multi-Family Tax Exemption application (D26-170INCT) in the city's permit portal: no project on the map. Add it if it's new housing",
+  "permits": [
+   "D26-170INCT"
+  ],
+  "name": "Multi-Family Tax Exemption application D26-170INCT",
+  "address": "",
+  "units": 36,
+  "estCost": null,
+  "date": "2026-10-19",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": "",
+  "url": "",
+  "confidence": "hand",
+  "unsure": []
+ },
+ {
+  "key": "APPLIED-D26-158INCT",
+  "kind": "place",
+  "source": "Multi-Family Tax Exemption application (D26-158INCT) in the city's permit portal: no project on the map. Add it if it's new housing",
+  "permits": [
+   "D26-158INCT"
+  ],
+  "name": "Longfellow Single Families",
+  "address": "",
+  "units": 6,
+  "estCost": null,
+  "date": "2026-09-28",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": "",
+  "url": "",
   "confidence": "hand",
   "unsure": []
  },
@@ -293,61 +273,44 @@
   ]
  },
  {
-  "key": "B2603667BLDR",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
+  "key": "APPLIED-D26-103INCT",
+  "kind": "place",
+  "source": "Multi-Family Tax Exemption application (D26-103INCT) in the city's permit portal: no project on the map. Add it if it's new housing",
   "permits": [
-   "B2603667BLDR",
-   "B2603668BLDR",
-   "B2603669BLDR",
-   "B2603670BLDR"
+   "D26-103INCT"
   ],
-  "name": "636–642 S Pittsburg St",
-  "address": "636 S Pittsburg St",
+  "name": "4 plex townhome",
+  "address": "",
   "units": 4,
   "estCost": null,
-  "date": "2026-08-01",
-  "status": "Approved",
-  "description": "New Residential Attached Townhome- 3 Bedrooms with Covered Deck and Air Conditioning Plan Review Captured under PROJ-26-0010",
+  "date": "2026-06-17",
+  "status": "Pre-Application",
+  "description": "",
   "parcelId": "",
   "reportUrl": "",
   "url": "",
-  "neighborhood": "",
-  "projectType": "Townhomes",
-  "onCityMap": false,
-  "lat": 47.648416,
-  "lng": -117.384621,
-  "members": [
-   {
-    "permit": "B2603667BLDR",
-    "address": "636 S Pittsburg St",
-    "units": 1
-   },
-   {
-    "permit": "B2603668BLDR",
-    "address": "638 S Pittsburg St",
-    "units": 1
-   },
-   {
-    "permit": "B2603669BLDR",
-    "address": "640 S Pittsburg St",
-    "units": 1
-   },
-   {
-    "permit": "B2603670BLDR",
-    "address": "642 S Pittsburg St",
-    "units": 1
-   }
+  "confidence": "hand",
+  "unsure": []
+ },
+ {
+  "key": "APPLIED-D26-043INCT",
+  "kind": "place",
+  "source": "Multi-Family Tax Exemption application (D26-043INCT) in the city's permit portal: no project on the map. Add it if it's new housing",
+  "permits": [
+   "D26-043INCT"
   ],
-  "found": [
-   {
-    "label": "Pin from the address"
-   }
-  ],
-  "confidence": "likely",
-  "unsure": [
-   "grouped by street or plat",
-   "no parcel"
-  ]
+  "name": "Millennium Monroe 2",
+  "address": "",
+  "units": 43,
+  "estCost": null,
+  "date": "2026-04-14",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": "",
+  "url": "",
+  "confidence": "hand",
+  "unsure": []
  },
  {
   "key": "B2604527BLDC",
@@ -528,46 +491,6 @@
   "unsure": []
  },
  {
-  "key": "B25M0019PDEV",
-  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
-  "permits": [
-   "B25M0019PDEV"
-  ],
-  "name": "Perry District Multi-Family",
-  "address": "1207 E Newark Ave",
-  "units": 43,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Pre-Application",
-  "description": "Perry District Multi-Family Demolition of existing structures on 3 parcels, construction of a 4-story apartment building (43 units) with surface parking and site improvements.",
-  "parcelId": "",
-  "reportUrl": "",
-  "url": "",
-  "neighborhood": "",
-  "projectType": "",
-  "onCityMap": false,
-  "stories": 4,
-  "lat": 47.649271,
-  "lng": -117.392426,
-  "found": [
-   {
-    "label": "Pin from the address"
-   },
-   {
-    "label": "Read on the city's permit portal (2026-12-03)"
-   }
-  ],
-  "partOf": {
-   "id": "monthly-b2601077",
-   "name": "Perry District Apartments"
-  },
-  "confidence": "likely",
-  "unsure": [
-   "may be part of Perry District Apartments",
-   "no parcel"
-  ]
- },
- {
   "key": "B23M0148PDEV",
   "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
   "permits": [
@@ -662,81 +585,6 @@
   ],
   "confidence": "sure",
   "unsure": []
- },
- {
-  "key": "B23M0068PDEV",
-  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
-  "permits": [
-   "B23M0068PDEV"
-  ],
-  "name": "Palouse Landing (8 Fourplexes)",
-  "address": "3227 E 53rd AVE",
-  "units": 32,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Pre-Application",
-  "description": "PALOUSE LANDING ON 53RD Short Plat existing parcels into 8 BOCA 4plex lots and one remainder lot.  Phase 2 of project would be a plat to create additional townhome units.",
-  "parcelId": "34032.9179",
-  "reportUrl": "",
-  "url": "",
-  "neighborhood": "",
-  "projectType": "",
-  "onCityMap": false,
-  "lat": 47.605866,
-  "lng": -117.363023,
-  "found": [
-   {
-    "label": "Pin from the address"
-   },
-   {
-    "label": "Parcel 34032.9179"
-   },
-   {
-    "label": "Read on the city's permit portal (2026-12-03)"
-   }
-  ],
-  "partOf": {
-   "id": "city-b24m0040pdev",
-   "name": "Clark 53rd"
-  },
-  "confidence": "likely",
-  "unsure": [
-   "may be part of Clark 53rd"
-  ]
- },
- {
-  "key": "B24M0010PDEV",
-  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01) · Accela export (Pre-Development Conference, as of 2026-12-04)",
-  "permits": [
-   "B24M0010PDEV"
-  ],
-  "name": "Summit 32",
-  "address": "2471 W Clarke Ave",
-  "units": 32,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Pre-Application",
-  "description": "Construct a 32 unit Multi-Family building.",
-  "parcelId": "",
-  "reportUrl": "",
-  "url": "",
-  "neighborhood": "",
-  "projectType": "",
-  "onCityMap": false,
-  "lat": 47.65816,
-  "lng": -117.448763,
-  "found": [
-   {
-    "label": "Pin from the address"
-   },
-   {
-    "label": "Read on the city's permit portal (2026-12-03)"
-   }
-  ],
-  "confidence": "likely",
-  "unsure": [
-   "no parcel"
-  ]
  },
  {
   "key": "B23M0126PDEV",
@@ -845,82 +693,6 @@
   "unsure": []
  },
  {
-  "key": "B22M0105PDEV",
-  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
-  "permits": [
-   "B22M0105PDEV"
-  ],
-  "name": "7601 Development-6 Fourplexes",
-  "address": "7650 N A St",
-  "units": 24,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Pre-Application",
-  "description": "7601 DEVELOPMENT- New Address of 7650 North A St. Demolition of existing structure and short plat with multifamily construction on each lot",
-  "parcelId": "26252.0064",
-  "reportUrl": "",
-  "url": "",
-  "neighborhood": "",
-  "projectType": "",
-  "onCityMap": false,
-  "lat": 47.727324,
-  "lng": -117.453847,
-  "found": [
-   {
-    "label": "Pin from the address"
-   },
-   {
-    "label": "Parcel 26252.0064"
-   },
-   {
-    "label": "Read on the city's permit portal (2026-12-03)"
-   }
-  ],
-  "partOf": {
-   "id": "city-b2404320bldc",
-   "name": "5M Apartments Bldg A"
-  },
-  "confidence": "likely",
-  "unsure": [
-   "may be part of 5M Apartments Bldg A"
-  ]
- },
- {
-  "key": "B2402843BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2402843BLDC"
-  ],
-  "name": "Broadway Apartments",
-  "address": "1324 W Broadway Ave",
-  "units": 18,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": "",
-  "url": "",
-  "neighborhood": "",
-  "projectType": "",
-  "onCityMap": false,
-  "lat": 47.664616,
-  "lng": -117.432247,
-  "found": [
-   {
-    "label": "Pin from the address"
-   },
-   {
-    "label": "Parking 2 People contract (18 homes)",
-    "url": "https://www.spokanejournal.com/articles/17465-urbin-developments-diamond-parking-partner-on-redevelopment-projects"
-   }
-  ],
-  "confidence": "likely",
-  "unsure": [
-   "no parcel"
-  ]
- },
- {
   "key": "B23M0040PDEV",
   "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
   "permits": [
@@ -954,47 +726,6 @@
   ],
   "confidence": "sure",
   "unsure": []
- },
- {
-  "key": "B23M0054PDEV",
-  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
-  "permits": [
-   "B23M0054PDEV"
-  ],
-  "name": "Sanson 6-plexes (2)",
-  "address": "3014 E Sanson Ave",
-  "units": 12,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Pre-Application",
-  "description": "3014 E. SANSON 6-PLEX Demolish existing structure and build two 6 plexes on the lot.",
-  "parcelId": "36343.0604",
-  "reportUrl": "",
-  "url": "",
-  "neighborhood": "",
-  "projectType": "",
-  "onCityMap": false,
-  "lat": 47.706748,
-  "lng": -117.365649,
-  "found": [
-   {
-    "label": "Pin from the address"
-   },
-   {
-    "label": "Parcel 36343.0604"
-   },
-   {
-    "label": "Read on the city's permit portal (2026-12-03)"
-   }
-  ],
-  "partOf": {
-   "id": "city-b24m0096pdev",
-   "name": "Nonstop Tri-Plex"
-  },
-  "confidence": "likely",
-  "unsure": [
-   "may be part of Nonstop Tri-Plex"
-  ]
  },
  {
   "key": "B23M0056PDEV",
@@ -1102,51 +833,6 @@
   "unsure": []
  },
  {
-  "key": "B23M0087PDEV",
-  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
-  "permits": [
-   "B23M0087PDEV"
-  ],
-  "name": "Perry Two 9-Plex",
-  "address": "1728 E Hartson Ave",
-  "units": 9,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Pre-Application",
-  "description": "PERRY TWO Construction of 9-Plex",
-  "parcelId": "35213.1820",
-  "reportUrl": "",
-  "url": "",
-  "neighborhood": "",
-  "projectType": "",
-  "onCityMap": false,
-  "lat": 47.649757,
-  "lng": -117.384752,
-  "found": [
-   {
-    "label": "Pin from the address"
-   },
-   {
-    "label": "Parcel 35213.1820"
-   },
-   {
-    "label": "MFTE contract (2025-10, 8 homes)",
-    "url": "https://static.spokanecity.org/documents/officialgazettes/2025/10/official-gazette-2025-10-22.pdf"
-   },
-   {
-    "label": "Read on the city's permit portal (2026-12-03)"
-   }
-  ],
-  "partOf": {
-   "id": "plat-hartson-unit-lot-subdivision",
-   "name": "Hartson Unit Lot Subdivision"
-  },
-  "confidence": "likely",
-  "unsure": [
-   "may be part of Hartson Unit Lot Subdivision"
-  ]
- },
- {
   "key": "B23M0074PDEV",
   "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
   "permits": [
@@ -1180,126 +866,6 @@
   ],
   "confidence": "sure",
   "unsure": []
- },
- {
-  "key": "B2406223BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-03-01) · Accela export (Commercial Building New, as of 2026-12-04) · monthly permit report (Raw Data, as of 2026-03-01)",
-  "permits": [
-   "B2406223BLDC",
-   "B2406224BLDC",
-   "B2406226BLDC",
-   "B2406227BLDC",
-   "B2406228BLDC",
-   "B2406229BLDC",
-   "B2406230BLDC",
-   "B2406231BLDC",
-   "B2406232BLDC",
-   "B2406233BLDC",
-   "B2406234BLDC",
-   "B2406237BLDC",
-   "B2406238BLDC"
-  ],
-  "name": "Lyons Multi-Family",
-  "address": "1911 E Lyons Ave",
-  "units": 78,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Applied",
-  "description": "New 3 story 6-plex residential building & site work for all 13 buildings. Owner/Builder - Can't sell within 1 year of CO.",
-  "parcelId": "",
-  "reportUrl": "",
-  "url": "",
-  "neighborhood": "",
-  "projectType": "",
-  "onCityMap": false,
-  "stories": 3,
-  "lat": 47.718736,
-  "lng": -117.381824,
-  "plat": "Lyons Ave Final Short Plat",
-  "members": [
-   {
-    "permit": "B2406223BLDC",
-    "address": "1911 E Lyons Ave",
-    "units": 6
-   },
-   {
-    "permit": "B2406224BLDC",
-    "address": "1913 E Lyons Ave",
-    "units": 6
-   },
-   {
-    "permit": "B2406226BLDC",
-    "address": "1915 E Lyons Ave",
-    "units": 6
-   },
-   {
-    "permit": "B2406227BLDC",
-    "address": "1917 E Lyons Ave",
-    "units": 6
-   },
-   {
-    "permit": "B2406228BLDC",
-    "address": "1919 E Lyons Ave",
-    "units": 6
-   },
-   {
-    "permit": "B2406229BLDC",
-    "address": "1921 E Lyons Ave",
-    "units": 6
-   },
-   {
-    "permit": "B2406230BLDC",
-    "address": "1923 E Lyons Ave",
-    "units": 6
-   },
-   {
-    "permit": "B2406231BLDC",
-    "address": "1925 E Lyons Ave",
-    "units": 6
-   },
-   {
-    "permit": "B2406232BLDC",
-    "address": "1927 E Lyons Ave",
-    "units": 6
-   },
-   {
-    "permit": "B2406233BLDC",
-    "address": "2003 E Lyons Ave",
-    "units": 6
-   },
-   {
-    "permit": "B2406234BLDC",
-    "address": "2005 E Lyons Ave",
-    "units": 6
-   },
-   {
-    "permit": "B2406237BLDC",
-    "address": "2007 E Lyons Ave",
-    "units": 6
-   },
-   {
-    "permit": "B2406238BLDC",
-    "address": "2009 E Lyons Ave",
-    "units": 6
-   }
-  ],
-  "found": [
-   {
-    "label": "Pin from the address"
-   },
-   {
-    "label": "Plat: Lyons Ave Final Short Plat"
-   },
-   {
-    "label": "MFTE contract (2023-05, 52 homes)",
-    "url": "https://static.spokanecity.org/documents/officialgazettes/2023/05/official-gazette-2023-05-31.pdf"
-   }
-  ],
-  "confidence": "likely",
-  "unsure": [
-   "grouped by street or plat",
-   "no parcel"
-  ]
  },
  {
   "key": "B23M0072PDEV",
@@ -1561,6 +1127,26 @@
   "unsure": []
  },
  {
+  "key": "APPLIED-D26-001INCT",
+  "kind": "place",
+  "source": "Multi-Family Tax Exemption application (D26-001INCT) in the city's permit portal: no project on the map. Add it if it's new housing",
+  "permits": [
+   "D26-001INCT"
+  ],
+  "name": "Falls Ave Multi-Family",
+  "address": "",
+  "units": 12,
+  "estCost": null,
+  "date": "2026-01-09",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": "",
+  "url": "",
+  "confidence": "hand",
+  "unsure": []
+ },
+ {
   "key": "AWARD-CHALICE-PLACE",
   "kind": "place",
   "source": "affordable-housing award: no address to place it. Add it and drop the pin",
@@ -1579,113 +1165,6 @@
   "unsure": []
  },
  {
-  "key": "B2518530BLDR",
-  "source": "weekly permit report",
-  "permits": [
-   "B2518530BLDR",
-   "B2518531BLDR",
-   "B2518532BLDR",
-   "B2518533BLDR",
-   "B2518534BLDR",
-   "B2518535BLDR",
-   "B2518536BLDR",
-   "B2518537BLDR",
-   "B2518538BLDR",
-   "B2518539BLDR",
-   "B2518540BLDR",
-   "B2518541BLDR"
-  ],
-  "name": "8301–8419 N Phoebe",
-  "address": "8419 N Phoebe",
-  "units": 12,
-  "estCost": 240000,
-  "date": "2025-12-29",
-  "status": "Complete",
-  "description": "Alteration to create ADU - Attached with 755 Sq Ft - Convert unfinished basement to one bedroom ADU. No changes to existing foundation, framing, windows or doors.",
-  "parcelId": "26224.3713",
-  "reportUrl": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-01-04.pdf",
-  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=01249&agencyCode=SPOKANE&IsToShowInspection=",
-  "neighborhood": "North Indian Trail Neighborhood",
-  "projectType": "House + ADU",
-  "onCityMap": true,
-  "lat": 47.734929,
-  "lng": -117.477072,
-  "members": [
-   {
-    "permit": "B2518530BLDR",
-    "address": "8419 N Phoebe",
-    "units": 1
-   },
-   {
-    "permit": "B2518531BLDR",
-    "address": "8407 N Phoebe",
-    "units": 1
-   },
-   {
-    "permit": "B2518532BLDR",
-    "address": "8403 N Phoebe",
-    "units": 1
-   },
-   {
-    "permit": "B2518533BLDR",
-    "address": "8357 N Phoebe",
-    "units": 1
-   },
-   {
-    "permit": "B2518534BLDR",
-    "address": "8345 N Phoebe",
-    "units": 1
-   },
-   {
-    "permit": "B2518535BLDR",
-    "address": "8333 N Phoebe",
-    "units": 1
-   },
-   {
-    "permit": "B2518536BLDR",
-    "address": "8325 N Phoebe",
-    "units": 1
-   },
-   {
-    "permit": "B2518537BLDR",
-    "address": "8315 N Phoebe",
-    "units": 1
-   },
-   {
-    "permit": "B2518538BLDR",
-    "address": "8309 N Phoebe",
-    "units": 1
-   },
-   {
-    "permit": "B2518539BLDR",
-    "address": "8305 N Phoebe",
-    "units": 1
-   },
-   {
-    "permit": "B2518540BLDR",
-    "address": "8303 N Phoebe",
-    "units": 1
-   },
-   {
-    "permit": "B2518541BLDR",
-    "address": "8301 N Phoebe",
-    "units": 1
-   }
-  ],
-  "found": [
-   {
-    "label": "On the city's permit map"
-   },
-   {
-    "label": "Parcel 26224.3713"
-   }
-  ],
-  "confidence": "likely",
-  "unsure": [
-   "grouped by street or plat"
-  ]
- },
- {
   "key": "MFTE-2808-W-CINCINNATI-ST",
   "kind": "place",
   "source": "city MFTE contract: couldn't find the address. Add it and drop the pin",
@@ -1700,6 +1179,26 @@
   "parcelId": "",
   "reportUrl": "",
   "url": "https://static.spokanecity.org/documents/officialgazettes/2025/10/official-gazette-2025-10-22.pdf",
+  "confidence": "hand",
+  "unsure": []
+ },
+ {
+  "key": "APPLIED-D25-122INCT",
+  "kind": "place",
+  "source": "Multi-Family Tax Exemption application (D25-122INCT) in the city's permit portal: no project on the map. Add it if it's new housing",
+  "permits": [
+   "D25-122INCT"
+  ],
+  "name": "New Multifamily Development",
+  "address": "",
+  "units": 24,
+  "estCost": null,
+  "date": "2025-08-25",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": "",
+  "url": "",
   "confidence": "hand",
   "unsure": []
  },
@@ -1754,6 +1253,46 @@
   "parcelId": "",
   "reportUrl": "",
   "url": "https://static.spokanecity.org/documents/chhs/funding-opportunities/2025-affordable-housing-and-tbra-funded-amounts.pdf",
+  "confidence": "hand",
+  "unsure": []
+ },
+ {
+  "key": "APPLIED-D25-112INCT",
+  "kind": "place",
+  "source": "Multi-Family Tax Exemption application (D25-112INCT) in the city's permit portal: no project on the map. Add it if it's new housing",
+  "permits": [
+   "D25-112INCT"
+  ],
+  "name": "2808 Cincinnati Apartments",
+  "address": "",
+  "units": 18,
+  "estCost": null,
+  "date": "2025-08-11",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": "",
+  "url": "",
+  "confidence": "hand",
+  "unsure": []
+ },
+ {
+  "key": "APPLIED-D25-106INCT",
+  "kind": "place",
+  "source": "Multi-Family Tax Exemption application (D25-106INCT) in the city's permit portal: no project on the map. Add it if it's new housing",
+  "permits": [
+   "D25-106INCT"
+  ],
+  "name": "The Switchback",
+  "address": "",
+  "units": 8,
+  "estCost": null,
+  "date": "2025-07-18",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": "",
+  "url": "",
   "confidence": "hand",
   "unsure": []
  },

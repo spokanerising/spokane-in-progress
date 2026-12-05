@@ -52,6 +52,7 @@ import houses
 import incentives
 import sepa
 import accela
+import owners as owner_names
 import trust
 import anchors
 
@@ -641,6 +642,24 @@ def source_dates():
         dates = [d for d in dates if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d or "")]
         if dates:
             out["monthlyTables"] = max(dates)
+    except OSError:
+        pass
+    # When the city's permit map was last read (issue 38): readers see a note
+    # when it's 3+ days old (freshness.js). And the end of the newest weekly
+    # permit report uploaded to permit-reports/.
+    try:
+        value = json.load(open(cr.CACHE_PATH, encoding="utf-8")).get("fetchedAt")
+        if value:
+            out["cityRecords"] = value
+    except (OSError, ValueError, AttributeError):
+        pass
+    try:
+        with open(PERMIT_UNITS_PATH, encoding="utf-8", newline="") as handle:
+            ends = [re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{4})", row.get("report_to") or "")
+                    for row in csv.DictReader(handle)]
+        ends = [f"{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}" for m in ends if m]
+        if ends:
+            out["weeklyReport"] = max(ends)
     except OSError:
         pass
     for key, path, field in (("zoning", "zoning-source.json", "found"), ("transit", "transit-meta.json", "fetched")):
@@ -1291,6 +1310,22 @@ def link_parcel_permits(projects, records, by_parcel, weekly, history, today=Non
     return notes
 
 
+def relocate(projects, place, warnings):
+    """Projects whose location was cleared in the editor (edits.py): the pin
+    goes to the address, by the city's locator then the county's parcels.
+    If neither finds it, the pin stays where it was and the build says so."""
+    for p in projects:
+        if not p.pop("_relocate", False):
+            continue
+        hit = place(p.get("address") or "") if p.get("address") else None
+        if hit:
+            p["lat"], p["lng"] = hit[0], hit[1]
+            warnings.append(f"{p.get('name')}: location cleared in the editor; pin moved to {p['address']}.")
+        else:
+            warnings.append(f"{p.get('name')}: location cleared in the editor, but {p.get('address') or 'its address'} "
+                            "couldn't be found, so the pin stays where it was. Pick it on the map in the editor.")
+
+
 def main():
     review_queue.reset()
     rows = load_rows()
@@ -1720,14 +1755,11 @@ def main():
     # MFTE contracts and affordable-housing awards (incentives.py), from the
     # hand-kept lists in data/ and any agenda PDFs agendas.py has read.
     try:
-        def place(address):
-            # The city's locator, then the county parcel with that address.
-            try:
-                return cr.geocode(address) or incentives.county_address(address)
-            except Exception:
-                return None
+        place = place_address
+        known = {r.get("record", "").upper() for r in incentives.read_csv(incentives.PATHS[0]) if r.get("record")}
         funded, funded_warnings, funded_cache = incentives.apply(projects, records, geocache, place,
-                                                                  since_for, history)
+                                                                  since_for, history,
+                                                                  applied_rows=accela.applications(exports, known))
         warnings.extend(funded_warnings)
         if funded_cache:
             save_geocache(geocache)
@@ -1793,12 +1825,25 @@ def main():
     projects, edit_warnings = edits.apply(projects, normalise_stage, stage_rank,
                                           hidden_out=hidden, history_out=edit_history, skipped_out=skipped,
                                           units_history=units_history, updates_out=unit_updates)
+    def place_address(address):
+        try:
+            return cr.geocode(address) or incentives.county_address(address)
+        except Exception:
+            return None
+    relocate(projects, place_address, edit_warnings)
     with open(units_path, "w", encoding="utf-8") as handle:
         json.dump(units_history, handle, indent=0, sort_keys=True)
     # /admin/'s "Unit updates": edited counts the city has since replaced.
     with open(os.path.join("data", "unit-updates.json"), "w", encoding="utf-8") as handle:
         json.dump(sorted(unit_updates, key=lambda u: u["since"], reverse=True), handle, indent=1, ensure_ascii=False)
     warnings.extend(edit_warnings)
+    # A project with no pin (an edit cleared it, or a source never gave one)
+    # is placed from its address, else keeps the last build's pin, else sits
+    # out this build. One project never holds back the whole refresh.
+    projects, pin_warnings, pin_cache = locate_pinless(projects, geocache, previous_by_id, place_address)
+    warnings.extend(pin_warnings)
+    if pin_cache:
+        save_geocache(geocache)
     # The editor's History tab: every edit applied to each project.
     with open(os.path.join("data", "edit-history.json"), "w", encoding="utf-8") as handle:
         json.dump(edit_history, handle, indent=1, ensure_ascii=False)
@@ -1862,7 +1907,7 @@ def main():
     def sepa_links():
         reviews, note = sepa.load_index()
         sepa.link(projects, reviews)
-        sepa.review(projects, sepa_extracts)
+        sepa.review(projects, sepa_extracts, kept=edits.kept_checklist_numbers())
         return [note] if note else []
     soft("SEPA checklist links", sepa_links)
 
@@ -1888,6 +1933,9 @@ def main():
 
     # First-page thumbnails for linked design PDFs (see pdf_thumbs.py).
     soft("PDF thumbnails", pdf_thumbs.add, projects)
+
+    # Owner and builder, company names only, where no developer is listed (issue 157).
+    soft("Owners and builders", owner_names.assign, projects, city)
 
     # One spelling per developer and architect, for ?who= and /by/ pages (#54).
     soft("Developer and architect names", names.add, projects)
@@ -1952,6 +2000,52 @@ def main():
             print(f"  - {warning}")
     else:
         print("No problems found.")
+
+
+def has_pin(p):
+    lat, lng = p.get("lat"), p.get("lng")
+    return (isinstance(lat, (int, float)) and isinstance(lng, (int, float))
+            and AREA["min_lat"] < lat < AREA["max_lat"] and AREA["min_lng"] < lng < AREA["max_lng"])
+
+
+def place_address(address):
+    """The city's locator, then the county parcel with that address."""
+    try:
+        return cr.geocode(address) or incentives.county_address(address)
+    except Exception:  # noqa: BLE001 - a lookup that fails is just a miss
+        return None
+
+
+def locate_pinless(projects, geocache, previous_by_id, geocode):
+    """Puts a pin on every project that lacks one, in this order:
+      1. its address, through the city's locator (cached in the geocache);
+      2. the pin it had on the last published map;
+      3. otherwise it's left off this build, with a note.
+    Returns (projects kept, warnings, whether the geocache changed)."""
+    kept, warnings, dirty = [], [], False
+    for p in projects:
+        if has_pin(p):
+            kept.append(p)
+            continue
+        label = p.get("name") or p.get("id")
+        found, new = (incentives._locate(p["address"], geocache, geocode) if p.get("address") else (None, False))
+        dirty |= new
+        if found and AREA["min_lat"] < found[0] < AREA["max_lat"] and AREA["min_lng"] < found[1] < AREA["max_lng"]:
+            p["lat"], p["lng"] = found[0], found[1]
+            warnings.append(f"{label}: no pin, so it was placed from its address ({found[2]}).")
+            kept.append(p)
+            continue
+        old = previous_by_id.get(p.get("id")) or {}
+        if has_pin(old):
+            p["lat"], p["lng"] = old["lat"], old["lng"]
+            warnings.append(f"{label}: no pin, and the city's locator couldn't place "
+                            f"\"{p.get('address') or 'its address'}\". Kept the pin from the last map; "
+                            "pick it on the map in the editor to fix.")
+            kept.append(p)
+            continue
+        warnings.append(f"{label}: no pin and no address the city's locator could place, so it's "
+                        "left off the map this build. Pick it on the map in the editor to bring it back.")
+    return kept, warnings, dirty
 
 
 def soft_step(step, fn, args, projects, previous_by_id, warnings):

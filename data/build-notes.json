@@ -1,11 +1,14 @@
 {
- "builtAt": "2026-12-05T07:49:02.664280+00:00",
+ "builtAt": "2026-12-05T18:35:11.195995+00:00",
  "projects": {
   "B2607616BLDC": [
    "MHIG Sinto Multi-Family: stage moved from Approved to Under Construction by the city's permit records (water meter permit filed since the building permit). Nothing to do unless that's wrong."
   ],
   "B2606311BLDC": [
    "37 E Everett Triplex: stage moved from Applied to Under Construction by the city's permit records (4 trade permit(s) issued since the building permit). Nothing to do unless that's wrong."
+  ],
+  "hand-7601-development-6-fourplexes": [
+   "7601 Development-6 Fourplexes: stage moved from Pre-Application to Under Construction by the city's permit records (17 trade permit(s) issued since the building permit). Nothing to do unless that's wrong."
   ],
   "monthly-b2503736": [
    "Kodiak Lacey Townhomes: no parcel_id, and the city's permit map doesn't have B2503736, B2503737, B2503738, B2503739, B2503740, B2503741, B2503742, B2503743, B2503744. Fill lat/lng in by hand. Skipped."
@@ -15,6 +18,12 @@
   ],
   "city-b2604501bldc": [
    "3203 E 27th Ave: you set the stage to Applied; the city's permit records show Under Construction, so it's shown as Under Construction."
+  ],
+  "city-b24m0008pdev": [
+   "West Cora Multifamily: location cleared in the editor; pin moved to 316 W Cora Ave."
+  ],
+  "city-b25m0032pdev": [
+   "St Agnes Family Haven: location cleared in the editor; pin moved to 701 S Government."
   ]
  },
  "other": [
@@ -56,6 +65,8 @@
   "Awards: Cornerstone Courtyard isn't on the map and has no address to place it.",
   "Awards: Chalice Place isn't on the map and has no address to place it.",
   "Edit 2026/12/20261204T021953Z-plat-york-duplexes-71d462.json for \"plat-york-duplexes\": no project has that id, and the edit lists no permit numbers. Not applied.",
-  "Edit 2026/12/20261204T021957Z-plat-york-duplexes-078bd9.json for \"plat-york-duplexes\": no project has that id, and the edit lists no permit numbers. Not applied."
+  "Edit 2026/12/20261204T021957Z-plat-york-duplexes-078bd9.json for \"plat-york-duplexes\": no project has that id, and the edit lists no permit numbers. Not applied.",
+  "No longer on the map: 5M Apartments Building A (\"city-b2404320bldc\", Under Construction on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Lyons Ave (\"plat-lyons-ave\", Applied on the last build). Nothing to do if that's expected."
  ]
 }
