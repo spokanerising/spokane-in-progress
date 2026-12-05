@@ -333,6 +333,8 @@ def apply_to(project, values, dates, stage_rank, was=None, city_units=None, upda
     for key, value in values.items():
         if key in ("hidden", "imagePermission"):
             continue
+        if key in ("lat", "lng") and value is None:
+            continue     # a blank pin means "where the build puts it", never no location (Dec. 5, 2026)
         if key == "status":
             # The city can move it forward from your stage, never back or off Stalled.
             if value != "Stalled" and city_stage and stage_rank(city_stage) > stage_rank(value):

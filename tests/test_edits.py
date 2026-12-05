@@ -246,4 +246,11 @@ check(p["edited"] == ["addPermits"], "listed as edited")
 out, w = run([{"project": "city-b1bldc", "at": "2026-12-02T10:00:00Z", "set": {"addPermits": ["no good!"]}}])
 check(out["city-b1bldc"]["permitNumbers"] == ["B1BLDC", "B1PDEV"] and any("permit numbers" in x for x in w), "bad permit refused")
 
+# A blank pin (Dec. 5, 2026: two edits saved lat/lng as null and the publish check held the build).
+before = run([])[0]["city-b1bldc"]
+out, w = run([{"project": "city-b1bldc", "at": "2026-12-05T08:06:05Z", "set": {"name": "Renamed", "lat": None, "lng": None}}])
+p = out["city-b1bldc"]
+check(isinstance(before.get("lat"), float) and p["name"] == "Renamed" and p.get("lat") == before.get("lat") and p.get("lng") == before.get("lng"), f"a blank pin keeps the location {p.get('lat')}")
+check("lat" not in p.get("edited", []) and "lng" not in p.get("edited", []), "and isn't listed as edited")
+
 print(f"{checks} checks passed")

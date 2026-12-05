@@ -590,7 +590,12 @@
         if (!el || resets.has(key)) continue;
         const before = norm(type, read(p) ?? "");
         const now = norm(type, el.value);
-        if (now !== before) { set[key] = outgoing(type, now); was[key] = outgoing(type, before); }
+        if (now === before) continue;
+        if ((key === "lat" || key === "lng") && now === "") {
+          resets.add(key);      // an emptied pin goes back to the automatic location, never to none
+          continue;
+        }
+        set[key] = outgoing(type, now); was[key] = outgoing(type, before);
       }
       if ("imageUrl" in set && !("imagePermission" in set)) set.imagePermission = form.elements.imagePermission.value;
       if (set.imageUrl && !set.imagePermission) {
