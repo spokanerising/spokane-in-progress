@@ -1,8 +1,8 @@
 {
-  "builtAt": "2026-12-05T19:23:47.774323+00:00",
+  "builtAt": "2026-12-05T19:42:43.458414+00:00",
   "sourceDates": {
     "monthlyTables": "2026-08-01",
-    "cityRecords": "2026-12-05T19:23:12+00:00",
+    "cityRecords": "2026-12-05T19:42:14+00:00",
     "weeklyReport": "2026-11-22",
     "zoning": "2026-11-27",
     "transit": "2026-12-05"
@@ -36,11 +36,11 @@
   "totals": {
     "city": {
       "Pre-Application": {
-        "projects": 103,
-        "projectHomes": 1753,
+        "projects": 120,
+        "projectHomes": 2198,
         "houses": 0,
         "adus": 0,
-        "homes": 1753
+        "homes": 2198
       },
       "Applied": {
         "projects": 47,
@@ -50,11 +50,11 @@
         "homes": 757
       },
       "Approved": {
-        "projects": 36,
-        "projectHomes": 472,
+        "projects": 37,
+        "projectHomes": 475,
         "houses": 6,
         "adus": 0,
-        "homes": 478
+        "homes": 481
       },
       "Under Construction": {
         "projects": 55,
@@ -81,11 +81,11 @@
     "hoods": {
       "East Central": {
         "Pre-Application": {
-          "projects": 14,
-          "projectHomes": 341,
+          "projects": 15,
+          "projectHomes": 373,
           "houses": 0,
           "adus": 0,
-          "homes": 341
+          "homes": 373
         },
         "Applied": {
           "projects": 8,
@@ -125,11 +125,11 @@
       },
       "West Central": {
         "Pre-Application": {
-          "projects": 11,
-          "projectHomes": 126,
+          "projects": 13,
+          "projectHomes": 169,
           "houses": 0,
           "adus": 0,
-          "homes": 126
+          "homes": 169
         },
         "Applied": {
           "projects": 4,
@@ -213,11 +213,11 @@
       },
       "Lincoln Heights": {
         "Pre-Application": {
-          "projects": 8,
-          "projectHomes": 98,
+          "projects": 11,
+          "projectHomes": 114,
           "houses": 0,
           "adus": 0,
-          "homes": 98
+          "homes": 114
         },
         "Applied": {
           "projects": 3,
@@ -301,11 +301,11 @@
       },
       "Logan": {
         "Pre-Application": {
-          "projects": 7,
-          "projectHomes": 116,
+          "projects": 8,
+          "projectHomes": 141,
           "houses": 0,
           "adus": 0,
-          "homes": 116
+          "homes": 141
         },
         "Applied": {
           "projects": 2,
@@ -433,11 +433,11 @@
       },
       "Nevada Heights": {
         "Pre-Application": {
-          "projects": 0,
-          "projectHomes": 0,
+          "projects": 2,
+          "projectHomes": 33,
           "houses": 0,
           "adus": 0,
-          "homes": 0
+          "homes": 33
         },
         "Applied": {
           "projects": 2,
@@ -521,11 +521,11 @@
       },
       "Emerson/Garfield": {
         "Pre-Application": {
-          "projects": 8,
-          "projectHomes": 192,
+          "projects": 10,
+          "projectHomes": 249,
           "houses": 0,
           "adus": 0,
-          "homes": 192
+          "homes": 249
         },
         "Applied": {
           "projects": 4,
@@ -609,11 +609,11 @@
       },
       "Riverside": {
         "Pre-Application": {
-          "projects": 4,
-          "projectHomes": 110,
+          "projects": 5,
+          "projectHomes": 122,
           "houses": 0,
           "adus": 0,
-          "homes": 110
+          "homes": 122
         },
         "Applied": {
           "projects": 1,
@@ -653,11 +653,11 @@
       },
       "Cliff-Cannon": {
         "Pre-Application": {
-          "projects": 3,
-          "projectHomes": 43,
+          "projects": 6,
+          "projectHomes": 221,
           "houses": 0,
           "adus": 0,
-          "homes": 43
+          "homes": 221
         },
         "Applied": {
           "projects": 2,
@@ -667,11 +667,11 @@
           "homes": 14
         },
         "Approved": {
-          "projects": 2,
-          "projectHomes": 3,
+          "projects": 3,
+          "projectHomes": 6,
           "houses": 0,
           "adus": 0,
-          "homes": 3
+          "homes": 6
         },
         "Under Construction": {
           "projects": 2,
@@ -1005,11 +1005,11 @@
       },
       "Shiloh Hills": {
         "Pre-Application": {
-          "projects": 2,
-          "projectHomes": 12,
+          "projects": 4,
+          "projectHomes": 61,
           "houses": 0,
           "adus": 0,
-          "homes": 12
+          "homes": 61
         },
         "Applied": {
           "projects": 0,
@@ -1359,11 +1359,11 @@
     "districts": {
       "2": {
         "Pre-Application": {
-          "projects": 36,
-          "projectHomes": 749,
+          "projects": 43,
+          "projectHomes": 975,
           "houses": 0,
           "adus": 0,
-          "homes": 749
+          "homes": 975
         },
         "Applied": {
           "projects": 19,
@@ -1373,11 +1373,11 @@
           "homes": 288
         },
         "Approved": {
-          "projects": 16,
-          "projectHomes": 151,
+          "projects": 17,
+          "projectHomes": 154,
           "houses": 2,
           "adus": 0,
-          "homes": 153
+          "homes": 156
         },
         "Under Construction": {
           "projects": 22,
@@ -1403,11 +1403,11 @@
       },
       "3": {
         "Pre-Application": {
-          "projects": 35,
-          "projectHomes": 544,
+          "projects": 39,
+          "projectHomes": 644,
           "houses": 0,
           "adus": 0,
-          "homes": 544
+          "homes": 644
         },
         "Applied": {
           "projects": 17,
@@ -1447,11 +1447,11 @@
       },
       "1": {
         "Pre-Application": {
-          "projects": 32,
-          "projectHomes": 460,
+          "projects": 38,
+          "projectHomes": 579,
           "houses": 0,
           "adus": 0,
-          "homes": 460
+          "homes": 579
         },
         "Applied": {
           "projects": 11,
@@ -23376,6 +23376,191 @@
       "people": []
     },
     {
+      "id": "hand-12th-ave-basement-cou-to-4th-unit",
+      "name": "12th Ave basement COU to 4th Unit",
+      "address": "1111 W 12th Ave",
+      "neighborhood": "Cliff-Cannon",
+      "parcelId": "35193.2203",
+      "lat": 47.644281,
+      "lng": -117.428529,
+      "status": "Approved",
+      "statusUpdated": "2026-03-31",
+      "stageSource": "sheet",
+      "lastVerified": "2026-12-05",
+      "projectType": "Conversion or addition",
+      "units": 3,
+      "unitsSource": "sheet",
+      "stories": null,
+      "description": "Renovate triplex basement to created 4th unit. No structure/no load bearing work, replace old windows(2 bedroom egress, 1 kitchen, 1 living room, 1 utility), frame(bedrooms/closets/living spaces) walls/36in entry/exit doors, install staircases, Install new electrical service/breaker panel/circuits(currently getting quotes), run new electrical wire for outlets/lights/switches, bring hot water tanks up to code, install new bathtub/shower, install new water lines(kitchen, bathroom, laundry), install new/tie into drains/sewer(kitchen, bathroom, laundry), insulate exterior walls(Premier Basement Systems(closed cell foam)), insulate interior walls/ceiling with 2 hour fire rating rockwool insulation for fire barrier, install new mini split(A/C & Heating), install doorbell, install bathroom venting, install range venting, install drywall/mud/tape, paint, install new flooring, install kitchen cabinets/countertop, install bathroom vanity, install toilet, install floor/door trim, install plumbing fixtures(kitchen/bathroom), install light fixtures/outlets/light switches, install appliances(fridge, electric range, dishwasher, electric washer/dryer).",
+      "permitNumbers": [
+        "B2604527BLDC",
+        "B2516763MECH",
+        "B2516765ELEC",
+        "B2613140ELEC",
+        "B2618650ELEC"
+      ],
+      "permits": [
+        {
+          "id": "B2604527BLDC",
+          "type": "Commercial Change of Use",
+          "status": "Issued",
+          "opened": "2026-03-31",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BCN&capID2=00000&capID3=00173&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2516763MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-10-07",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04193&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2516765ELEC",
+          "type": "Electrical ePermit - Remodels",
+          "status": "Final",
+          "opened": "2025-10-07",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=06265&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2613140ELEC",
+          "type": "Electrical ePermit - Remodels",
+          "status": "Final",
+          "opened": "2026-08-24",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=04532&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2618650ELEC",
+          "type": "Electrical Permit",
+          "status": "Issued",
+          "opened": "2026-11-18",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=06325&agencyCode=SPOKANE&IsToShowInspection="
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "Project documents (PDF)",
+      "sourceUrls": [],
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Approved",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Conversion or addition"
+        },
+        {
+          "label": "Housing units",
+          "value": "3",
+          "kind": "text"
+        },
+        {
+          "label": "Estimated cost",
+          "value": "$100,000",
+          "kind": "text"
+        },
+        {
+          "label": "Permit application",
+          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BCN&capID2=00000&capID3=00173&agencyCode=SPOKANE&IsToShowInspection=",
+          "kind": "link"
+        }
+      ],
+      "buildingType": "Conversion or addition",
+      "buildingTypeInferred": true,
+      "middleHousing": false,
+      "neighborhoodCouncil": "Cliff-Cannon",
+      "councilDistrict": 2,
+      "parcels": [
+        "35193.2203"
+      ],
+      "acres": 0.14,
+      "homesPerAcre": 21.4,
+      "zone": "R1",
+      "zoneBase": "R1",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential",
+      "transitMiles": 0.6,
+      "transitStop": "Stevens @ 6th",
+      "transitRoutes": [
+        "4"
+      ],
+      "siteUse": "Building with two to four homes",
+      "siteUseWhen": "now",
+      "landValue": 95000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2024-04-23",
+        "price": 830000,
+        "parcels": 1,
+        "of": 1
+      },
+      "walk": {
+        "grocery": 2,
+        "school": 0,
+        "park": 4,
+        "library": 0,
+        "food": 3,
+        "nearestGrocery": {
+          "name": "Huckleberry's Natural Market",
+          "miles": 0.2
+        }
+      },
+      "svPano": "PSMYjg-SZevoEsx67LfwuQ",
+      "svHeading": 184,
+      "svDate": "2025-08",
+      "historicDistrict": "Cannon Streetcar Suburb",
+      "mfteArea": "STIA",
+      "oz2": false,
+      "qct": false,
+      "tract": "53063004001",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.5356,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 1089.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.3361,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": 0.0242,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "interface",
+      "milestones": [
+        {
+          "date": "2026-03-31",
+          "label": "Building permit filed",
+          "estimated": false
+        },
+        {
+          "date": "2026-07-28",
+          "label": "Building permit issued",
+          "estimated": false
+        },
+        {
+          "date": "2026-08-24",
+          "label": "First trade permit filed; construction likely under way",
+          "estimated": true
+        }
+      ],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
       "id": "plat-14th-ave-ferris-ct",
       "name": "14th Ave & Ferris Ct",
       "address": "1364 S Ferris Ct",
@@ -25296,6 +25481,2332 @@
       "people": []
     },
     {
+      "id": "hand-28th-ave-multi-family-duplex-4-plex",
+      "name": "28th Ave Multi-Family (Duplex & 4-Plex)",
+      "address": "3137 E 28th Ave",
+      "neighborhood": "Lincoln Heights",
+      "parcelId": "35273.0415",
+      "lat": 47.629573,
+      "lng": -117.36423,
+      "status": "Pre-Application",
+      "statusUpdated": "2026-03-01",
+      "stageSource": "sheet",
+      "lastVerified": "2026-12-05",
+      "projectType": "Triplex or fourplex",
+      "units": 6,
+      "unitsSource": "sheet",
+      "stories": null,
+      "description": "28TH AVENUE MULTI-FAMILY-DUPLEX DEVELOPMENT Short plat and development of one 4-plex and one duplex",
+      "permitNumbers": [
+        "B23M0106PDEV"
+      ],
+      "permits": [
+        {
+          "id": "B23M0106PDEV",
+          "type": "",
+          "status": "",
+          "opened": "",
+          "url": ""
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "Project documents (PDF)",
+      "sourceUrls": [],
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Triplex or fourplex (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "6",
+          "kind": "text"
+        }
+      ],
+      "buildingType": "Triplex or fourplex",
+      "buildingTypeInferred": true,
+      "middleHousing": true,
+      "neighborhoodCouncil": "Lincoln Heights",
+      "councilDistrict": 2,
+      "parcels": [
+        "35273.0415"
+      ],
+      "acres": 0.41,
+      "homesPerAcre": 14.6,
+      "zone": "R1",
+      "zoneBase": "R1",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential",
+      "transitMiles": 0.47,
+      "transitStop": "Southeast Blvd @ Regal",
+      "transitRoutes": [
+        "4"
+      ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 155000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2023-07-17",
+        "price": 185000,
+        "parcels": 1,
+        "of": 1
+      },
+      "walk": {
+        "grocery": 3,
+        "school": 1,
+        "park": 2,
+        "library": 0,
+        "food": 8,
+        "nearestGrocery": {
+          "name": "Trader Joe's",
+          "miles": 0.1
+        }
+      },
+      "svPano": "0CWC37JixAhNIdRbBsHrjw",
+      "svHeading": 350,
+      "svDate": "2023-05",
+      "historicDistrict": "",
+      "mfteArea": "AHEA",
+      "oz2": false,
+      "qct": false,
+      "tract": "53063004601",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.5368,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 972.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.4762,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": 0.1639,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "interface",
+      "milestones": [],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
+      "id": "hand-30th-ray-apartments",
+      "name": "30th & Ray Apartments",
+      "address": "3203 E 30th Ave",
+      "neighborhood": "Lincoln Heights",
+      "parcelId": "35342.0502",
+      "lat": 47.627311,
+      "lng": -117.362928,
+      "status": "Pre-Application",
+      "statusUpdated": "2026-03-01",
+      "stageSource": "sheet",
+      "lastVerified": "2026-12-05",
+      "projectType": "Triplex or fourplex",
+      "units": 4,
+      "unitsSource": "sheet",
+      "stories": null,
+      "description": "30TH & RAY APARTMENTS New construction of four-unit building.",
+      "permitNumbers": [
+        "P2405837SEFC",
+        "P2405844WMTR",
+        "P2405843WTAP",
+        "P2500032SEBL",
+        "P2500027WARE",
+        "B2418472PLMB",
+        "B2500091ELEC",
+        "B2501561MECH",
+        "B2503194ELEC",
+        "B2506979MECH",
+        "B2509606PLMB",
+        "B2517052ELEC",
+        "B2517141MECH",
+        "B23M0067PDEV"
+      ],
+      "permits": [
+        {
+          "id": "P2405837SEFC",
+          "type": "Sewer Full Connect",
+          "status": "Final",
+          "opened": "2024-10-17",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=24PSB&capID2=00000&capID3=01840&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2405844WMTR",
+          "type": "Water Meter Permit",
+          "status": "Final",
+          "opened": "2024-10-17",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=24PWM&capID2=00000&capID3=00503&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2405843WTAP",
+          "type": "Water Tap Permit",
+          "status": "Final",
+          "opened": "2024-10-17",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=24PWT&capID2=00000&capID3=00382&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2500032SEBL",
+          "type": "Sewer Building Line",
+          "status": "Final",
+          "opened": "2025-01-02",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PSB&capID2=00000&capID3=00012&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2500027WARE",
+          "type": "Water Repair (WARE)",
+          "status": "Finaled",
+          "opened": "2025-01-02",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25CAP&capID2=00000&capID3=0008Z&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2418472PLMB",
+          "type": "Plumbing Permit",
+          "status": "Final",
+          "opened": "2024-10-15",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPL&capID2=00000&capID3=01223&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2500091ELEC",
+          "type": "Electrical ePermit-New Bldgs & Addtns",
+          "status": "Final",
+          "opened": "2025-01-03",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=00038&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2501561MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-01-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=00392&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2503194ELEC",
+          "type": "Electrical ePermit-New Bldgs & Addtns",
+          "status": "Final",
+          "opened": "2025-02-27",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=01301&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2506979MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-05-01",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01714&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2509606PLMB",
+          "type": "Plumbing Permit",
+          "status": "Final",
+          "opened": "2025-06-13",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00594&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2517052ELEC",
+          "type": "Electrical ePermit-New Bldgs & Addtns",
+          "status": "Final",
+          "opened": "2025-10-10",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=06378&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2517141MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-10-13",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04304&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B23M0067PDEV",
+          "type": "",
+          "status": "",
+          "opened": "",
+          "url": ""
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "Project documents (PDF)",
+      "sourceUrls": [],
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Triplex or fourplex (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "4",
+          "kind": "text"
+        },
+        {
+          "label": "Permit application",
+          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=24PSB&capID2=00000&capID3=01840&agencyCode=SPOKANE&IsToShowInspection=",
+          "kind": "link"
+        }
+      ],
+      "buildingType": "Triplex or fourplex",
+      "buildingTypeInferred": true,
+      "middleHousing": true,
+      "neighborhoodCouncil": "Lincoln Heights",
+      "councilDistrict": 2,
+      "parcels": [
+        "35342.0502"
+      ],
+      "acres": 0.08,
+      "homesPerAcre": 50.0,
+      "zone": "R1",
+      "zoneBase": "R1",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential",
+      "transitMiles": 0.39,
+      "transitStop": "Southeast Blvd @ Regal",
+      "transitRoutes": [
+        "4"
+      ],
+      "siteUse": "Single-family home",
+      "siteUseWhen": "now",
+      "landValue": 60000,
+      "landValueYear": 2027,
+      "walk": {
+        "grocery": 2,
+        "school": 1,
+        "park": 1,
+        "library": 0,
+        "food": 8,
+        "nearestGrocery": {
+          "name": "Trader Joe's",
+          "miles": 0.2
+        }
+      },
+      "svPano": "oxb2xhfd-JNJ_eJMcvAuxQ",
+      "svHeading": 76,
+      "svDate": "2025-08",
+      "historicDistrict": "",
+      "mfteArea": "AHEA",
+      "oz2": false,
+      "qct": false,
+      "tract": "53063004701",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.2221,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 1243.0,
+            "city": 1215.0
+          },
+          "popChange": {
+            "tract": 0.2494,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "interface",
+      "milestones": [],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
+      "id": "hand-6th-bishop-apartments",
+      "name": "6th & Bishop Apartments",
+      "address": "1118 W 6th Ave",
+      "neighborhood": "Cliff-Cannon",
+      "parcelId": "35192.4307",
+      "lat": 47.650523,
+      "lng": -117.428871,
+      "status": "Pre-Application",
+      "statusUpdated": "2026-03-01",
+      "stageSource": "sheet",
+      "lastVerified": "2026-12-05",
+      "projectType": "Apartments",
+      "units": 85,
+      "unitsSource": "sheet",
+      "stories": null,
+      "description": "6TH AND BISHOP APARTMENTS New 85-Unit apartment building over parking garage",
+      "permitNumbers": [
+        "B23M0010PDEV"
+      ],
+      "permits": [
+        {
+          "id": "B23M0010PDEV",
+          "type": "",
+          "status": "",
+          "opened": "",
+          "url": ""
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "Project documents (PDF)",
+      "sourceUrls": [],
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Apartments"
+        },
+        {
+          "label": "Housing units",
+          "value": "85",
+          "kind": "text"
+        }
+      ],
+      "buildingType": "Apartments",
+      "buildingTypeInferred": true,
+      "middleHousing": false,
+      "neighborhoodCouncil": "Cliff-Cannon",
+      "councilDistrict": 2,
+      "parcels": [
+        "35192.4307"
+      ],
+      "acres": 0.3,
+      "homesPerAcre": 283.3,
+      "zone": "OR-150",
+      "zoneBase": "OR",
+      "zoneGroup": "Commercial & mixed use",
+      "zoneName": "Office Retail",
+      "transitMiles": 0.43,
+      "transitStop": "1st @ Monroe",
+      "transitRoutes": [
+        "1"
+      ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 167920,
+      "landValueYear": 2027,
+      "walk": {
+        "grocery": 2,
+        "school": 1,
+        "park": 3,
+        "library": 0,
+        "food": 22,
+        "nearestGrocery": {
+          "name": "Huckleberry's Natural Market",
+          "miles": 0.3
+        }
+      },
+      "svPano": "s0CNvFfUIiWQ55uPh0EESw",
+      "svHeading": 2,
+      "svDate": "2025-08",
+      "historicDistrict": "Cannon Streetcar Suburb",
+      "mfteArea": "STIA",
+      "oz2": false,
+      "qct": false,
+      "tract": "53063004001",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.5356,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 1089.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.3361,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": 0.0242,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "interface",
+      "milestones": [],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
+      "id": "hand-augusta-6-plexes-2",
+      "name": "Augusta 6-plexes (2)",
+      "address": "1624 W Augusta Ave",
+      "neighborhood": "West Central",
+      "parcelId": "25124.6009",
+      "lat": 47.673468,
+      "lng": -117.436537,
+      "status": "Pre-Application",
+      "statusUpdated": "2026-03-01",
+      "stageSource": "sheet",
+      "lastVerified": "2026-12-05",
+      "projectType": "Fiveplex or sixplex",
+      "units": 12,
+      "unitsSource": "sheet",
+      "stories": null,
+      "description": "1624 W. AUGUSTA 6-PLEXES Demolish existing structure and build two 6 plexes on the lot.",
+      "permitNumbers": [
+        "B23M0056PDEV"
+      ],
+      "permits": [
+        {
+          "id": "B23M0056PDEV",
+          "type": "",
+          "status": "",
+          "opened": "",
+          "url": ""
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "Project documents (PDF)",
+      "sourceUrls": [],
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Fiveplex or sixplex (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "12",
+          "kind": "text"
+        }
+      ],
+      "buildingType": "Fiveplex or sixplex",
+      "buildingTypeInferred": true,
+      "middleHousing": true,
+      "neighborhoodCouncil": "West Central",
+      "councilDistrict": 3,
+      "parcels": [
+        "25124.6009"
+      ],
+      "acres": 0.14,
+      "homesPerAcre": 85.7,
+      "zone": "CC2-EC",
+      "zoneBase": "CC2",
+      "zoneGroup": "Centers & Corridors",
+      "zoneName": "Centers & Corridors",
+      "transitMiles": 0.34,
+      "transitStop": "Pettet @ Augusta (WCCC)",
+      "transitRoutes": [
+        "21"
+      ],
+      "siteUse": "Single-family home",
+      "siteUseWhen": "now",
+      "landValue": 75000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2023-01-11",
+        "price": 90000,
+        "parcels": 1,
+        "of": 1
+      },
+      "walk": {
+        "grocery": 1,
+        "school": 3,
+        "park": 3,
+        "library": 1,
+        "food": 13,
+        "nearestGrocery": {
+          "name": "Safeway",
+          "miles": 0.5
+        }
+      },
+      "svPano": "wY6mR61SnohVJSshET8rjw",
+      "svHeading": 88,
+      "svDate": "2023-07",
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": true,
+      "qct": true,
+      "tract": "53063002000",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.4848,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 1034.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.6553,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": 0.0554,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
+      "id": "hand-cozza-terrace",
+      "name": "Cozza Terrace",
+      "address": "41 E Cozza Dr",
+      "neighborhood": "Shiloh Hills",
+      "parcelId": "36292.0005",
+      "lat": 47.725279,
+      "lng": -117.409191,
+      "status": "Pre-Application",
+      "statusUpdated": "2026-03-01",
+      "stageSource": "sheet",
+      "lastVerified": "2026-12-05",
+      "projectType": "Apartments",
+      "units": 33,
+      "unitsSource": "sheet",
+      "stories": 3,
+      "description": "COZZA TERRACE 33 unit, 3-story, walk-up apartment building",
+      "permitNumbers": [
+        "B23M0140PDEV"
+      ],
+      "permits": [
+        {
+          "id": "B23M0140PDEV",
+          "type": "",
+          "status": "",
+          "opened": "",
+          "url": ""
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "Project documents (PDF)",
+      "sourceUrls": [],
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Apartments"
+        },
+        {
+          "label": "Housing units",
+          "value": "33",
+          "kind": "text"
+        },
+        {
+          "label": "Stories",
+          "value": "3",
+          "kind": "text"
+        }
+      ],
+      "buildingType": "Apartments",
+      "buildingTypeInferred": true,
+      "middleHousing": false,
+      "neighborhoodCouncil": "Shiloh Hills",
+      "councilDistrict": 1,
+      "parcels": [
+        "36292.0005"
+      ],
+      "acres": 0.55,
+      "homesPerAcre": 60.0,
+      "zone": "O-35",
+      "zoneBase": "O",
+      "zoneGroup": "Commercial & mixed use",
+      "zoneName": "Office",
+      "transitMiles": 0.1,
+      "transitStop": "Division @ Cozza",
+      "transitRoutes": [
+        "25"
+      ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 192950,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2017-11-30",
+        "price": 130000,
+        "parcels": 1,
+        "of": 1
+      },
+      "walk": {
+        "grocery": 1,
+        "school": 0,
+        "park": 3,
+        "library": 0,
+        "food": 10,
+        "nearestGrocery": {
+          "name": "Grocery Outlet",
+          "miles": 0.3
+        }
+      },
+      "svPano": "CAoSF0NJSE0wb2dLRUlDQWdJQ0V2X1NBendF",
+      "svHeading": 186,
+      "svDate": "2014-05",
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": false,
+      "qct": true,
+      "tract": "53063011103",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.7377,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 965.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.7892,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": -0.1771,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
+      "id": "hand-howard-street-apartments",
+      "name": "Howard Street Apartments",
+      "address": "603 S Howard St",
+      "neighborhood": "Cliff-Cannon",
+      "parcelId": "35191.5201",
+      "lat": 47.65018,
+      "lng": -117.420542,
+      "status": "Pre-Application",
+      "statusUpdated": "2026-03-01",
+      "stageSource": "sheet",
+      "lastVerified": "2026-12-05",
+      "projectType": "Apartments",
+      "units": 85,
+      "unitsSource": "sheet",
+      "stories": null,
+      "description": "HOWARD STREET APTS OVER PARKING New Construction",
+      "permitNumbers": [
+        "B22M0123PDEV"
+      ],
+      "permits": [
+        {
+          "id": "B22M0123PDEV",
+          "type": "",
+          "status": "",
+          "opened": "",
+          "url": ""
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "Project documents (PDF)",
+      "sourceUrls": [],
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Apartments"
+        },
+        {
+          "label": "Housing units",
+          "value": "85",
+          "kind": "text"
+        }
+      ],
+      "buildingType": "Apartments",
+      "buildingTypeInferred": true,
+      "middleHousing": false,
+      "neighborhoodCouncil": "Cliff-Cannon",
+      "councilDistrict": 2,
+      "parcels": [
+        "35191.5201"
+      ],
+      "acres": 0.31,
+      "homesPerAcre": 274.2,
+      "zone": "OR-150",
+      "zoneBase": "OR",
+      "zoneGroup": "Commercial & mixed use",
+      "zoneName": "Office Retail",
+      "transitMiles": 0.05,
+      "transitStop": "Stevens @ 6th",
+      "transitRoutes": [
+        "4"
+      ],
+      "siteUse": "Trans - parking",
+      "siteUseWhen": "now",
+      "landValue": 311740,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2019-10-25",
+        "price": 1200000,
+        "parcels": 1,
+        "of": 1
+      },
+      "walk": {
+        "grocery": 1,
+        "school": 1,
+        "park": 3,
+        "library": 0,
+        "food": 22,
+        "nearestGrocery": {
+          "name": "Huckleberry's Natural Market",
+          "miles": 0.4
+        }
+      },
+      "svPano": "bLNdK3Q79M-F4ZRnk4urZQ",
+      "svHeading": 175,
+      "svDate": "2025-08",
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": true,
+      "qct": false,
+      "tract": "53063003200",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.7509,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 1388.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.5605,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": -0.0068,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
+      "id": "hand-kodiak-vanetta-apartments",
+      "name": "Kodiak Vanetta Apartments",
+      "address": "2006 E Vanetta Ave",
+      "neighborhood": "Shiloh Hills",
+      "parcelId": "36283.0319",
+      "lat": 47.72018,
+      "lng": -117.380005,
+      "status": "Pre-Application",
+      "statusUpdated": "2026-03-01",
+      "stageSource": "sheet",
+      "lastVerified": "2026-12-05",
+      "projectType": "Triplex or fourplex",
+      "units": 16,
+      "unitsSource": "sheet",
+      "stories": null,
+      "description": "KODIAK VANETTA APARTMENTS New construction of 4-plexes",
+      "permitNumbers": [
+        "B23M0040PDEV"
+      ],
+      "permits": [
+        {
+          "id": "B23M0040PDEV",
+          "type": "",
+          "status": "",
+          "opened": "",
+          "url": ""
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "Project documents (PDF)",
+      "sourceUrls": [],
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Triplex or fourplex (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "16",
+          "kind": "text"
+        }
+      ],
+      "buildingType": "Triplex or fourplex",
+      "buildingTypeInferred": true,
+      "middleHousing": true,
+      "neighborhoodCouncil": "Shiloh Hills",
+      "councilDistrict": 1,
+      "parcels": [
+        "36283.0319"
+      ],
+      "acres": 0.15,
+      "homesPerAcre": 106.7,
+      "zone": "R1",
+      "zoneBase": "R1",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential",
+      "transitMiles": 0.72,
+      "transitStop": "Nevada @ Lyons",
+      "transitRoutes": [
+        "28"
+      ],
+      "siteUse": "Single-family home",
+      "siteUseWhen": "now",
+      "landValue": 90000,
+      "landValueYear": 2027,
+      "walk": {
+        "grocery": 2,
+        "school": 1,
+        "park": 2,
+        "library": 0,
+        "food": 1,
+        "nearestGrocery": {
+          "name": "Vina Asian Market",
+          "miles": 0.4
+        }
+      },
+      "svPano": "LLyUAVx4PoZSWetqjaw0-g",
+      "svHeading": 191,
+      "svDate": "2011-09",
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": false,
+      "qct": false,
+      "tract": "53063011204",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.3635,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 1214.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.3615,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": 2.7138,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
+      "id": "hand-lidgerwood-apartments",
+      "name": "Lidgerwood Apartments",
+      "address": "6228 N Lidgerwood St",
+      "neighborhood": "Nevada Heights",
+      "parcelId": "36322.0424",
+      "lat": 47.714898,
+      "lng": -117.405516,
+      "status": "Pre-Application",
+      "statusUpdated": "2026-03-01",
+      "stageSource": "sheet",
+      "lastVerified": "2026-12-05",
+      "projectType": "Apartments",
+      "units": 27,
+      "unitsSource": "sheet",
+      "stories": 3,
+      "description": "6228 N. LIDGERWOOD ST. APARTMENTS New construction of 3-Story apartments.  27 units (13 two-bed, 9 one-bed) with on-site parking.",
+      "permitNumbers": [
+        "B23M0061PDEV"
+      ],
+      "permits": [
+        {
+          "id": "B23M0061PDEV",
+          "type": "",
+          "status": "",
+          "opened": "",
+          "url": ""
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "Project documents (PDF)",
+      "sourceUrls": [],
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Apartments"
+        },
+        {
+          "label": "Housing units",
+          "value": "27",
+          "kind": "text"
+        },
+        {
+          "label": "Stories",
+          "value": "3",
+          "kind": "text"
+        }
+      ],
+      "incentives": [
+        {
+          "program": "mfte",
+          "term": null,
+          "status": "applied",
+          "date": "2022-11-28",
+          "units": null,
+          "affordable": null,
+          "url": "",
+          "record": "D22-126INCT",
+          "stage": "conditional"
+        }
+      ],
+      "buildingType": "Apartments",
+      "buildingTypeInferred": true,
+      "middleHousing": false,
+      "neighborhoodCouncil": "Nevada Heights",
+      "councilDistrict": 1,
+      "parcels": [
+        "36322.0424"
+      ],
+      "acres": 0.21,
+      "homesPerAcre": 128.6,
+      "zone": "GC-70",
+      "zoneBase": "GC",
+      "zoneGroup": "Commercial & mixed use",
+      "zoneName": "General Commercial",
+      "transitMiles": 0.29,
+      "transitStop": "Division @ Dalke",
+      "transitRoutes": [
+        "25"
+      ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 99520,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2023-05-26",
+        "price": 360000,
+        "parcels": 1,
+        "of": 1
+      },
+      "walk": {
+        "grocery": 3,
+        "school": 2,
+        "park": 3,
+        "library": 0,
+        "food": 15,
+        "nearestGrocery": {
+          "name": "De Leon Foods",
+          "miles": 0.1
+        }
+      },
+      "svPano": "b6ILCVRBjcnRclfjHRlOvw",
+      "svHeading": 171,
+      "svDate": "2024-09",
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": false,
+      "qct": false,
+      "tract": "53063000400",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.4583,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 1132.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.2052,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": 0.0192,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
+      "id": "hand-martin-street-duplexes",
+      "name": "Martin Street Duplexes",
+      "address": "2101 E 30th Ave",
+      "neighborhood": "Lincoln Heights",
+      "parcelId": "35332.0010",
+      "lat": 47.627146,
+      "lng": -117.379652,
+      "status": "Pre-Application",
+      "statusUpdated": "2026-03-01",
+      "stageSource": "sheet",
+      "lastVerified": "2026-12-05",
+      "projectType": "Duplex",
+      "units": 6,
+      "unitsSource": "sheet",
+      "stories": null,
+      "description": "MARTIN STREET DUPLEXES Construct 3 single family units on a single parcel, to be leased.",
+      "permitNumbers": [
+        "B23M0072PDEV"
+      ],
+      "permits": [
+        {
+          "id": "B23M0072PDEV",
+          "type": "",
+          "status": "",
+          "opened": "",
+          "url": ""
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "Project documents (PDF)",
+      "sourceUrls": [],
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Duplex (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "6",
+          "kind": "text"
+        }
+      ],
+      "buildingType": "Duplex",
+      "buildingTypeInferred": true,
+      "middleHousing": true,
+      "neighborhoodCouncil": "Lincoln Heights",
+      "councilDistrict": 2,
+      "parcels": [
+        "35332.0010"
+      ],
+      "acres": 0.32,
+      "homesPerAcre": 18.8,
+      "zone": "RMF",
+      "zoneBase": "RMF",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential Multifamily",
+      "transitMiles": 0.07,
+      "transitStop": "29th @ Martin",
+      "transitRoutes": [
+        "4"
+      ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 100000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2019-04-08",
+        "price": 100000,
+        "parcels": 1,
+        "of": 1
+      },
+      "walk": {
+        "grocery": 2,
+        "school": 1,
+        "park": 1,
+        "library": 0,
+        "food": 5,
+        "nearestGrocery": {
+          "name": "Safeway",
+          "miles": 0.3
+        }
+      },
+      "svPano": "JMFCT1h6ZsWW_XYPlul5Kg",
+      "svHeading": 276,
+      "svDate": "2025-05",
+      "historicDistrict": "",
+      "mfteArea": "AHEA",
+      "oz2": false,
+      "qct": false,
+      "tract": "53063004702",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.4727,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 1681.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.5574,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": -0.0459,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "interface",
+      "milestones": [],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
+      "id": "hand-monroe-lofts",
+      "name": "Monroe Lofts",
+      "address": "1306 N Monroe St",
+      "neighborhood": "Emerson/Garfield",
+      "parcelId": "35182.1104",
+      "lat": 47.669416,
+      "lng": -117.426401,
+      "status": "Pre-Application",
+      "statusUpdated": "2026-03-01",
+      "stageSource": "sheet",
+      "lastVerified": "2026-12-05",
+      "projectType": "Apartments",
+      "units": 11,
+      "unitsSource": "sheet",
+      "stories": null,
+      "description": "MONROE LOFTS Renovation of a funeral home to apartments",
+      "permitNumbers": [
+        "B23M0009PDEV"
+      ],
+      "permits": [
+        {
+          "id": "B23M0009PDEV",
+          "type": "",
+          "status": "",
+          "opened": "",
+          "url": ""
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "Project documents (PDF)",
+      "sourceUrls": [],
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Apartments"
+        },
+        {
+          "label": "Housing units",
+          "value": "11",
+          "kind": "text"
+        }
+      ],
+      "buildingType": "Apartments",
+      "buildingTypeInferred": true,
+      "middleHousing": false,
+      "neighborhoodCouncil": "Emerson/Garfield",
+      "councilDistrict": 3,
+      "parcels": [
+        "35182.1104"
+      ],
+      "acres": 0.39,
+      "homesPerAcre": 28.2,
+      "zone": "CC2-DC",
+      "zoneBase": "CC2",
+      "zoneGroup": "Centers & Corridors",
+      "zoneName": "Centers & Corridors",
+      "transitMiles": 0.07,
+      "transitStop": "Monroe @ Boone",
+      "transitRoutes": [
+        "4"
+      ],
+      "siteUse": "Service - professional",
+      "siteUseWhen": "now",
+      "landValue": 153360,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2020-11-17",
+        "price": 1100000,
+        "parcels": 1,
+        "of": 1
+      },
+      "walk": {
+        "grocery": 1,
+        "school": 2,
+        "park": 1,
+        "library": 0,
+        "food": 16,
+        "nearestGrocery": {
+          "name": "My Fresh Basket",
+          "miles": 0.5
+        }
+      },
+      "svPano": "l44Kzd7BNUAv0icXhY7iFg",
+      "svHeading": 95,
+      "svDate": "2025-07",
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": true,
+      "qct": true,
+      "tract": "53063002400",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.848,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 1132.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.6103,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": 0.2391,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
+      "id": "hand-north-wall-multi-family",
+      "name": "North Wall Multi-Family",
+      "address": "1307 N Wall St",
+      "neighborhood": "Emerson/Garfield",
+      "parcelId": "35182.0906",
+      "lat": 47.669511,
+      "lng": -117.422544,
+      "status": "Pre-Application",
+      "statusUpdated": "2026-03-01",
+      "stageSource": "sheet",
+      "lastVerified": "2026-12-05",
+      "projectType": "Apartments",
+      "units": 46,
+      "unitsSource": "sheet",
+      "stories": null,
+      "description": "NORTH WALL MULTI-FAMILY New construction of multi-family unit",
+      "permitNumbers": [
+        "B23M0026PDEV"
+      ],
+      "permits": [
+        {
+          "id": "B23M0026PDEV",
+          "type": "",
+          "status": "",
+          "opened": "",
+          "url": ""
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "Project documents (PDF)",
+      "sourceUrls": [],
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Apartments"
+        },
+        {
+          "label": "Housing units",
+          "value": "46",
+          "kind": "text"
+        }
+      ],
+      "buildingType": "Apartments",
+      "buildingTypeInferred": true,
+      "middleHousing": false,
+      "neighborhoodCouncil": "Emerson/Garfield",
+      "councilDistrict": 3,
+      "parcels": [
+        "35182.0906"
+      ],
+      "acres": 0.33,
+      "homesPerAcre": 139.4,
+      "zone": "OR-55",
+      "zoneBase": "OR",
+      "zoneGroup": "Commercial & mixed use",
+      "zoneName": "Office Retail",
+      "transitMiles": 0.2,
+      "transitStop": "Monroe @ Boone",
+      "transitRoutes": [
+        "4"
+      ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 85200,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2019-10-16",
+        "price": 75000,
+        "parcels": 1,
+        "of": 1
+      },
+      "walk": {
+        "grocery": 0,
+        "school": 2,
+        "park": 0,
+        "library": 0,
+        "food": 13,
+        "nearestGrocery": {
+          "name": "My Fresh Basket",
+          "miles": 0.5
+        }
+      },
+      "svPano": "GWyok4_Ctb1X1pc8krRbFA",
+      "svHeading": 275,
+      "svDate": "2025-07",
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": true,
+      "qct": true,
+      "tract": "53063002400",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.848,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 1132.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.6103,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": 0.2391,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
+      "id": "hand-riverpoint-multi-family",
+      "name": "RiverPoint Multi-Family",
+      "address": "639 N Riverpoint Blvd",
+      "neighborhood": "Logan",
+      "parcelId": "35173.2810",
+      "lat": 47.663126,
+      "lng": -117.40569,
+      "status": "Pre-Application",
+      "statusUpdated": "2026-03-01",
+      "stageSource": "sheet",
+      "lastVerified": "2026-12-05",
+      "projectType": "Apartments",
+      "units": 25,
+      "unitsSource": "sheet",
+      "stories": null,
+      "description": "RIVERPOINT MULTIFAMILY Construction of a new five (5) story multi-family residential structure of Type V-A construction, NFPA 13 sprinklers, and fire alarm.",
+      "permitNumbers": [
+        "B2407958ELEC",
+        "B23M0139PDEV"
+      ],
+      "permits": [
+        {
+          "id": "B2407958ELEC",
+          "type": "Limited Energy ePermit",
+          "status": "Final",
+          "opened": "2024-05-10",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BEL&capID2=00000&capID3=03097&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B23M0139PDEV",
+          "type": "",
+          "status": "",
+          "opened": "",
+          "url": ""
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "Project documents (PDF)",
+      "sourceUrls": [],
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Apartments"
+        },
+        {
+          "label": "Housing units",
+          "value": "25",
+          "kind": "text"
+        },
+        {
+          "label": "Permit application",
+          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BEL&capID2=00000&capID3=03097&agencyCode=SPOKANE&IsToShowInspection=",
+          "kind": "link"
+        }
+      ],
+      "buildingType": "Apartments",
+      "buildingTypeInferred": true,
+      "middleHousing": false,
+      "neighborhoodCouncil": "Logan",
+      "councilDistrict": 1,
+      "parcels": [
+        "35173.2810"
+      ],
+      "acres": 0.78,
+      "homesPerAcre": 32.1,
+      "zone": "DTU",
+      "zoneBase": "DTU",
+      "zoneGroup": "Downtown",
+      "zoneName": "Downtown",
+      "transitMiles": 0.2,
+      "transitStop": "Spokane Falls @ Sherman",
+      "transitRoutes": [
+        "1"
+      ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 100,
+      "landValueYear": 2027,
+      "walk": {
+        "grocery": 1,
+        "school": 1,
+        "park": 1,
+        "library": 1,
+        "food": 15,
+        "nearestGrocery": {
+          "name": "Main Market Coop",
+          "miles": 0.4
+        }
+      },
+      "svPano": "gv2gjvE90AUZwZhXChiN-A",
+      "svHeading": 105,
+      "svDate": "2011-08",
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": true,
+      "qct": true,
+      "tract": "53063014500",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.6497,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 835.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.4931,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": 0.3293,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
+      "id": "hand-summit-view-townhouses-31",
+      "name": "Summit View Townhouses (31)",
+      "address": "2725 W College Ave",
+      "neighborhood": "West Central",
+      "parcelId": "25133.0517",
+      "lat": 47.663309,
+      "lng": -117.452394,
+      "status": "Pre-Application",
+      "statusUpdated": "2026-03-01",
+      "stageSource": "sheet",
+      "lastVerified": "2026-12-05",
+      "projectType": "Townhomes",
+      "units": 31,
+      "unitsSource": "sheet",
+      "stories": null,
+      "description": "SUMMIT VIEW TOWNHOMES New construction of pocket style attached housing development per BOCA standards. We anticipate providing tracts or private access aisles for utilities and access through the site.",
+      "permitNumbers": [
+        "B23M0126PDEV"
+      ],
+      "permits": [
+        {
+          "id": "B23M0126PDEV",
+          "type": "",
+          "status": "",
+          "opened": "",
+          "url": ""
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "Project documents (PDF)",
+      "sourceUrls": [],
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Townhomes (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "31",
+          "kind": "text"
+        }
+      ],
+      "buildingType": "Townhomes",
+      "buildingTypeInferred": true,
+      "middleHousing": true,
+      "neighborhoodCouncil": "West Central",
+      "councilDistrict": 3,
+      "parcels": [
+        "25133.0517"
+      ],
+      "acres": 0.87,
+      "homesPerAcre": 35.6,
+      "zone": "R1",
+      "zoneBase": "R1",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential",
+      "transitMiles": 0.09,
+      "transitStop": "Broadway @ Lindeke",
+      "transitRoutes": [
+        "21"
+      ],
+      "siteUse": "Single-family home",
+      "siteUseWhen": "now",
+      "landValue": 615010,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2024-03-20",
+        "price": 850000,
+        "parcels": 1,
+        "of": 1
+      },
+      "walk": {
+        "grocery": 0,
+        "school": 1,
+        "park": 4,
+        "library": 0,
+        "food": 2,
+        "nearestGrocery": {
+          "name": "Rosauers",
+          "miles": 0.9
+        }
+      },
+      "svPano": "gPxOVSQVWrZoIcs7AzWAYg",
+      "svHeading": 185,
+      "svDate": "2025-07",
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": false,
+      "qct": false,
+      "tract": "53063002300",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.322,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 1326.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.4639,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": 0.083,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "intermix",
+      "milestones": [],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
+      "id": "hand-thor-project-8-fourplexes",
+      "name": "Thor Project (8 Fourplexes)",
+      "address": "3303 E 9th Ave",
+      "neighborhood": "East Central",
+      "parcelId": "35223.0916",
+      "lat": 47.64758,
+      "lng": -117.361671,
+      "status": "Pre-Application",
+      "statusUpdated": "2026-03-01",
+      "stageSource": "sheet",
+      "lastVerified": "2026-12-05",
+      "projectType": "Townhomes",
+      "units": 32,
+      "unitsSource": "sheet",
+      "stories": null,
+      "description": "THORE PROJECT Eight 4-plexes attached or detached townhouse style",
+      "permitNumbers": [
+        "P2405810SERE",
+        "B2418569DEMO",
+        "P2405811WARE",
+        "B2418565DEMO",
+        "B23M0047PDEV"
+      ],
+      "permits": [
+        {
+          "id": "P2405810SERE",
+          "type": "Sewer Relay Repair",
+          "status": "Final",
+          "opened": "2024-10-16",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=24PSB&capID2=00000&capID3=01832&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2418569DEMO",
+          "type": "Demolition Permit",
+          "status": "Final",
+          "opened": "2024-10-16",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BDE&capID2=00000&capID3=00094&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2405811WARE",
+          "type": "Water Repair (WARE)",
+          "status": "Finaled",
+          "opened": "2024-10-16",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=24CAP&capID2=00000&capID3=00T5Y&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2418565DEMO",
+          "type": "Demolition Permit",
+          "status": "Final",
+          "opened": "2024-10-16",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BDE&capID2=00000&capID3=00093&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B23M0047PDEV",
+          "type": "",
+          "status": "",
+          "opened": "",
+          "url": ""
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "Project documents (PDF)",
+      "sourceUrls": [],
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Townhomes (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "32",
+          "kind": "text"
+        },
+        {
+          "label": "Permit application",
+          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=24PSB&capID2=00000&capID3=01832&agencyCode=SPOKANE&IsToShowInspection=",
+          "kind": "link"
+        }
+      ],
+      "buildingType": "Townhomes",
+      "buildingTypeInferred": true,
+      "middleHousing": true,
+      "neighborhoodCouncil": "East Central",
+      "councilDistrict": 2,
+      "parcels": [
+        "35223.0916"
+      ],
+      "acres": 1.24,
+      "homesPerAcre": 25.8,
+      "zone": "R2",
+      "zoneBase": "R2",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential",
+      "transitMiles": 0.71,
+      "transitStop": "Sprague @ Freya",
+      "transitRoutes": [
+        "9"
+      ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "now",
+      "landValue": 142500,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2017-10-16",
+        "price": 165000,
+        "parcels": 1,
+        "of": 1
+      },
+      "walk": {
+        "grocery": 1,
+        "school": 1,
+        "park": 2,
+        "library": 0,
+        "food": 2,
+        "nearestGrocery": {
+          "name": "Fred Meyer",
+          "miles": 0.3
+        }
+      },
+      "svPano": "i78wXR2ehI9ZM_H7N0UIXQ",
+      "svHeading": 4,
+      "svDate": "2024-10",
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": true,
+      "qct": true,
+      "tract": "53063003000",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.3305,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 1107.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.7102,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": -0.0406,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
+      "id": "hand-varner-townhouses",
+      "name": "Varner Townhouses",
+      "address": "716 E Wellesley Ave",
+      "neighborhood": "Nevada Heights",
+      "parcelId": "35051.0403",
+      "lat": 47.700528,
+      "lng": -117.398584,
+      "status": "Pre-Application",
+      "statusUpdated": "2026-03-01",
+      "stageSource": "sheet",
+      "lastVerified": "2026-12-05",
+      "projectType": "Townhomes",
+      "units": 6,
+      "unitsSource": "sheet",
+      "stories": null,
+      "description": "VARNER TOWNHOUSE The scope of work will include demolishing the existing residence and construction of an attached house/ townhouse per BOCA standards.",
+      "permitNumbers": [
+        "B23M0092PDEV"
+      ],
+      "permits": [
+        {
+          "id": "B23M0092PDEV",
+          "type": "",
+          "status": "",
+          "opened": "",
+          "url": ""
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "Project documents (PDF)",
+      "sourceUrls": [],
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Townhomes (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "6",
+          "kind": "text"
+        }
+      ],
+      "buildingType": "Townhomes",
+      "buildingTypeInferred": true,
+      "middleHousing": true,
+      "neighborhoodCouncil": "Nevada Heights",
+      "councilDistrict": 1,
+      "parcels": [
+        "35051.0403"
+      ],
+      "acres": 0.23,
+      "homesPerAcre": 26.1,
+      "zone": "R1",
+      "zoneBase": "R1",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential",
+      "transitMiles": 0.04,
+      "transitStop": "Wellesley @ Cincinnati",
+      "transitRoutes": [
+        "33"
+      ],
+      "siteUse": "Building with two to four homes",
+      "siteUseWhen": "now",
+      "landValue": 105000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2005-08-25",
+        "price": 103053,
+        "parcels": 1,
+        "of": 1
+      },
+      "walk": {
+        "grocery": 0,
+        "school": 0,
+        "park": 1,
+        "library": 0,
+        "food": 5,
+        "nearestGrocery": {
+          "name": "Kiev Euro Market",
+          "miles": 0.6
+        }
+      },
+      "svPano": "0vccI80erDDfazunVtRq-Q",
+      "svHeading": 188,
+      "svDate": "2025-08",
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": false,
+      "qct": false,
+      "tract": "53063001400",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.4425,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 1295.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.5402,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": 0.0645,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
+      "id": "hand-west-15th-low-intensity-development",
+      "name": "West 15th Low Intensity Development",
+      "address": "209 W 15th Ave",
+      "neighborhood": "Cliff-Cannon",
+      "parcelId": "35301.0702",
+      "lat": 47.641592,
+      "lng": -117.414845,
+      "status": "Pre-Application",
+      "statusUpdated": "2026-03-01",
+      "stageSource": "sheet",
+      "lastVerified": "2026-12-05",
+      "projectType": "Conversion or addition",
+      "units": 8,
+      "unitsSource": "sheet",
+      "stories": null,
+      "description": "WEST 15TH LOW INTENSITY RESIDENTIAL Conversion of existing double-lot into two parcels for low-intensity residential development.BLA required in addition to demolition permitting.",
+      "permitNumbers": [
+        "B2606451RFSW",
+        "B23M0074PDEV"
+      ],
+      "permits": [
+        {
+          "id": "B2606451RFSW",
+          "type": "Roofing, Siding, Window",
+          "status": "Final",
+          "opened": "2026-05-04",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26RSW&capID2=00000&capID3=00891&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B23M0074PDEV",
+          "type": "",
+          "status": "",
+          "opened": "",
+          "url": ""
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "Project documents (PDF)",
+      "sourceUrls": [],
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Conversion or addition"
+        },
+        {
+          "label": "Housing units",
+          "value": "8",
+          "kind": "text"
+        },
+        {
+          "label": "Permit application",
+          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26RSW&capID2=00000&capID3=00891&agencyCode=SPOKANE&IsToShowInspection=",
+          "kind": "link"
+        }
+      ],
+      "buildingType": "Conversion or addition",
+      "buildingTypeInferred": true,
+      "middleHousing": false,
+      "neighborhoodCouncil": "Cliff-Cannon",
+      "councilDistrict": 2,
+      "parcels": [
+        "35301.0702"
+      ],
+      "acres": 0.3,
+      "homesPerAcre": 26.7,
+      "zone": "R2",
+      "zoneBase": "R2",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential",
+      "transitMiles": 0.29,
+      "transitStop": "Grand @ 12th",
+      "transitRoutes": [
+        "4"
+      ],
+      "siteUse": "Single-family home",
+      "siteUseWhen": "now",
+      "landValue": 90000,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2020-05-01",
+        "price": 280000,
+        "parcels": 1,
+        "of": 1
+      },
+      "walk": {
+        "grocery": 1,
+        "school": 2,
+        "park": 5,
+        "library": 0,
+        "food": 10,
+        "nearestGrocery": {
+          "name": "Rosauers",
+          "miles": 0.5
+        }
+      },
+      "svPano": "pPtN8jMTj_mN-p7_c-3nFQ",
+      "svHeading": 167,
+      "svDate": "2025-08",
+      "historicDistrict": "",
+      "mfteArea": "AHEA",
+      "oz2": false,
+      "qct": false,
+      "tract": "53063004100",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.3876,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 1199.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.4375,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": 0.0467,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
+      "id": "hand-west-2nd-avenue-apartments",
+      "name": "West 2nd Avenue Apartments",
+      "address": "502 W 2nd Ave",
+      "neighborhood": "Riverside",
+      "parcelId": "35191.2704",
+      "lat": 47.654642,
+      "lng": -117.419779,
+      "status": "Pre-Application",
+      "statusUpdated": "2026-03-01",
+      "stageSource": "sheet",
+      "lastVerified": "2026-12-05",
+      "projectType": "Conversion or addition",
+      "units": 12,
+      "unitsSource": "sheet",
+      "stories": null,
+      "description": "WEST 2ND AVENUE APARTMENTS Office to apartment conversion",
+      "permitNumbers": [
+        "B23M0132PDEV"
+      ],
+      "permits": [
+        {
+          "id": "B23M0132PDEV",
+          "type": "",
+          "status": "",
+          "opened": "",
+          "url": ""
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "Project documents (PDF)",
+      "sourceUrls": [],
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Pre-Application",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Conversion or addition"
+        },
+        {
+          "label": "Housing units",
+          "value": "12",
+          "kind": "text"
+        }
+      ],
+      "buildingType": "Conversion or addition",
+      "buildingTypeInferred": true,
+      "middleHousing": false,
+      "neighborhoodCouncil": "Riverside",
+      "councilDistrict": 1,
+      "parcels": [
+        "35191.2704"
+      ],
+      "acres": 0.17,
+      "homesPerAcre": 70.6,
+      "zone": "DTG",
+      "zoneBase": "DTG",
+      "zoneGroup": "Downtown",
+      "zoneName": "Downtown",
+      "transitMiles": 0.14,
+      "transitStop": "Stevens @ 4th",
+      "transitRoutes": [
+        "4"
+      ],
+      "siteUse": "Office (finance)",
+      "siteUseWhen": "now",
+      "landValue": 217920,
+      "landValueYear": 2027,
+      "lastSale": {
+        "date": "2019-03-12",
+        "price": 600000,
+        "parcels": 1,
+        "of": 1
+      },
+      "walk": {
+        "grocery": 1,
+        "school": 2,
+        "park": 9,
+        "library": 1,
+        "food": 58,
+        "nearestGrocery": {
+          "name": "Main Market Coop",
+          "miles": 0.5
+        }
+      },
+      "svPano": "VN-UCiKeHsu-JtQrzaqmgA",
+      "svHeading": 8,
+      "svDate": "2025-08",
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": true,
+      "qct": true,
+      "tract": "53063003500",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.9285,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 809.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.5491,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": 0.4756,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "milestones": [],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
       "id": "city-b26m0022pdev",
       "name": "Fourplex",
       "address": "1320 W 12th Ave",
@@ -26514,22 +29025,22 @@
         "B2510514BLDR",
         "B2510834BLDR",
         "B2510838BLDR",
-        "P2507070SEFC",
-        "P2507072WTAP",
-        "P2507073WTAP",
         "P2507068SEFC",
         "P2507071WTAP",
         "P2507074WMTR",
         "P2507075WMTR",
         "P2507076WMTR",
+        "P2507070SEFC",
+        "P2507072WTAP",
+        "P2507073WTAP",
         "B2601486ELEC",
-        "B2605083MECH",
         "B2605081MECH",
+        "B2605083MECH",
         "B2605082MECH",
         "B2606350ELEC",
         "B2606351ELEC",
-        "B2607121PLMB",
         "B2607119PLMB",
+        "B2607121PLMB",
         "B2607120PLMB"
       ],
       "permits": [
@@ -26553,27 +29064,6 @@
           "status": "Issued",
           "opened": "2025-07-01",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=00752&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2507070SEFC",
-          "type": "Sewer Full Connect",
-          "status": "Final",
-          "opened": "2025-12-29",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PSB&capID2=00000&capID3=02589&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2507072WTAP",
-          "type": "Water Tap Permit",
-          "status": "Final",
-          "opened": "2025-12-29",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00661&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2507073WTAP",
-          "type": "Water Tap Permit",
-          "status": "Final",
-          "opened": "2025-12-29",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00662&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "P2507068SEFC",
@@ -26611,6 +29101,27 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWM&capID2=00000&capID3=00495&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
+          "id": "P2507070SEFC",
+          "type": "Sewer Full Connect",
+          "status": "Final",
+          "opened": "2025-12-29",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PSB&capID2=00000&capID3=02589&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2507072WTAP",
+          "type": "Water Tap Permit",
+          "status": "Final",
+          "opened": "2025-12-29",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00661&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2507073WTAP",
+          "type": "Water Tap Permit",
+          "status": "Final",
+          "opened": "2025-12-29",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00662&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
           "id": "B2601486ELEC",
           "type": "Electrical ePermit-New Bldgs & Addtns",
           "status": "Issued",
@@ -26618,18 +29129,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00542&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2605083MECH",
-          "type": "Mechanical Permit",
-          "status": "Issued",
-          "opened": "2026-04-09",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01380&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2605081MECH",
           "type": "Mechanical Permit",
           "status": "Issued",
           "opened": "2026-04-09",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01378&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2605083MECH",
+          "type": "Mechanical Permit",
+          "status": "Issued",
+          "opened": "2026-04-09",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01380&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2605082MECH",
@@ -26653,18 +29164,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=02305&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2607121PLMB",
-          "type": "Plumbing Permit",
-          "status": "Issued",
-          "opened": "2026-05-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00426&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2607119PLMB",
           "type": "Plumbing Permit",
           "status": "Issued",
           "opened": "2026-05-14",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00424&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2607121PLMB",
+          "type": "Plumbing Permit",
+          "status": "Issued",
+          "opened": "2026-05-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00426&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2607120PLMB",
@@ -28546,16 +31057,16 @@
       "permitNumbers": [
         "B2511463BLDR",
         "B2511464BLDR",
-        "B2600529ELEC",
         "B2600534ELEC",
-        "B2602267MECH",
-        "B2602269MECH",
+        "B2600529ELEC",
         "B2602270MECH",
         "B2602272MECH",
-        "B2603502PLMB",
+        "B2602267MECH",
+        "B2602269MECH",
         "B2603503PLMB",
-        "B2608548MECH",
-        "B2608550MECH"
+        "B2603502PLMB",
+        "B2608550MECH",
+        "B2608548MECH"
       ],
       "permits": [
         {
@@ -28573,13 +31084,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=00787&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2600529ELEC",
-          "type": "Electrical ePermit-New Bldgs & Addtns",
-          "status": "Final",
-          "opened": "2026-01-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00183&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2600534ELEC",
           "type": "Electrical ePermit-New Bldgs & Addtns",
           "status": "Final",
@@ -28587,18 +31091,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00187&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2602267MECH",
-          "type": "Mechanical Permit",
+          "id": "B2600529ELEC",
+          "type": "Electrical ePermit-New Bldgs & Addtns",
           "status": "Final",
-          "opened": "2026-02-16",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=00652&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2602269MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2026-02-16",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=00653&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2026-01-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00183&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2602270MECH",
@@ -28615,11 +31112,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=00655&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2603502PLMB",
-          "type": "Plumbing Permit",
+          "id": "B2602267MECH",
+          "type": "Mechanical Permit",
           "status": "Final",
-          "opened": "2026-03-12",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00237&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2026-02-16",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=00652&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2602269MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2026-02-16",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=00653&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2603503PLMB",
@@ -28629,11 +31133,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00238&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2608548MECH",
-          "type": "Mechanical Permit",
+          "id": "B2603502PLMB",
+          "type": "Plumbing Permit",
           "status": "Final",
-          "opened": "2026-06-09",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=02191&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2026-03-12",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00237&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2608550MECH",
@@ -28641,6 +31145,13 @@
           "status": "Final",
           "opened": "2026-06-09",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=02193&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2608548MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2026-06-09",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=02191&agencyCode=SPOKANE&IsToShowInspection="
         }
       ],
       "drbFile": "",
@@ -38144,7 +40655,7 @@
       "lng": -117.388100045863,
       "status": "Pre-Application",
       "statusUpdated": "2025-03-21",
-      "stageSource": "city permit records: Pre-Development Conference B25M0026PDEV (Final); anchored, placed by address 1527 E 15th Ave",
+      "stageSource": "city permit records: Pre-Development Conference B25M0026PDEV (Final); anchored, placed by its pin on the last map (15th & Helena Townhomes (Duplexes))",
       "lastVerified": "2026-12-05",
       "projectType": "Townhomes",
       "units": 4,
@@ -40032,27 +42543,27 @@
         "B2505287PLMB",
         "B2505518ELEC",
         "B2505580ELEC",
-        "B2505609ELEC",
         "B2505601PLMB",
+        "B2505609ELEC",
         "B2506136ELEC",
         "B2506311PLMB",
         "B2506948ELEC",
         "B2506949ELEC",
         "B2506923PLMB",
         "B2507854MECH",
+        "B2508054MECH",
         "B2508009MECH",
         "B2508055MECH",
         "B2508056MECH",
         "B2508035PLMB",
-        "B2508054MECH",
         "B2508053MECH",
         "B2510197PLMB",
         "B2510199PLMB",
         "B2510200PLMB",
         "B2510705PLMB",
+        "B2513552MECH",
         "B2513514ELEC",
         "B2513553MECH",
-        "B2513552MECH",
         "B2513846ELEC",
         "B2513845ELEC",
         "B2513969ELEC",
@@ -40064,12 +42575,12 @@
         "B2515549ELEC",
         "B2516090ELEC",
         "B2517394ELEC",
-        "B2518502PLMB",
         "B2518501PLMB",
+        "B2518502PLMB",
         "B2518580PLMB",
         "B2518582PLMB",
-        "B2518981MECH",
         "B2518979MECH",
+        "B2518981MECH",
         "B2519048MECH",
         "B2519049MECH",
         "B2519149MECH",
@@ -40662,18 +43173,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=02190&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2505609ELEC",
-          "type": "Electrical ePermit-New Bldgs & Addtns",
-          "status": "Final",
-          "opened": "2025-04-08",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=02198&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2505601PLMB",
           "type": "Plumbing Permit",
           "status": "Final",
           "opened": "2025-04-08",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00346&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2505609ELEC",
+          "type": "Electrical ePermit-New Bldgs & Addtns",
+          "status": "Final",
+          "opened": "2025-04-08",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=02198&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2506136ELEC",
@@ -40718,6 +43229,13 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01905&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
+          "id": "B2508054MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-05-19",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01956&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
           "id": "B2508009MECH",
           "type": "Mechanical Permit",
           "status": "Closed",
@@ -40744,13 +43262,6 @@
           "status": "Final",
           "opened": "2025-05-19",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00502&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2508054MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-05-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01956&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2508053MECH",
@@ -40788,6 +43299,13 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00667&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
+          "id": "B2513552MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-08-12",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=03411&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
           "id": "B2513514ELEC",
           "type": "Electrical ePermit-New Bldgs & Addtns",
           "status": "Final",
@@ -40800,13 +43318,6 @@
           "status": "Final",
           "opened": "2025-08-12",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=03412&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2513552MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-08-12",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=03411&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2513846ELEC",
@@ -40886,18 +43397,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=06498&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2518502PLMB",
-          "type": "Plumbing Permit",
-          "status": "Final",
-          "opened": "2025-11-05",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01152&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2518501PLMB",
           "type": "Plumbing Permit",
           "status": "Final",
           "opened": "2025-11-05",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01151&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2518502PLMB",
+          "type": "Plumbing Permit",
+          "status": "Final",
+          "opened": "2025-11-05",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01152&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2518580PLMB",
@@ -40914,18 +43425,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01156&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2518981MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-11-13",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04796&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2518979MECH",
           "type": "Mechanical Permit",
           "status": "Final",
           "opened": "2025-11-13",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04795&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2518981MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-11-13",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04796&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2519048MECH",

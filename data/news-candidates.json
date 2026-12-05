@@ -1,190 +1,5 @@
 [
  {
-  "date": "2022-07-14",
-  "firstSeen": "2026-12-03",
-  "headline": "Seattle developer plans 160-unit apartment building at Iron Bridge",
-  "link": "https://www.spokanejournal.com/articles/468-seattle-developer-plans-160-unit-apartment-building-at-iron-bridge",
-  "outlet": "Spokane Journal of Business",
-  "permits": [
-   "B2606909BLDC",
-   "B25M0097PDEV",
-   "Z26-304BLA",
-   "P2602810PDEV",
-   "B2612652SEPA"
-  ],
-  "project": "B2606909BLDC",
-  "tier": "possible",
-  "url": "https://spokanejournal.com/articles/468-seattle-developer-plans-160-unit-apartment-building-at-iron-bridge",
-  "why": "address 1727 e hartson, but from long before the first permit"
- },
- {
-  "date": "2025-06-18",
-  "firstSeen": "2026-12-05",
-  "headline": "Seattle’s affordable housing industry is in crisis. City faces tough choices",
-  "link": "https://www.spokesman.com/stories/2025/jun/18/seattles-affordable-housing-industry-is-in-crisis-/",
-  "outlet": "The Spokesman-Review",
-  "permits": [
-   "B2606909BLDC",
-   "B25M0097PDEV",
-   "Z26-304BLA",
-   "P2602810PDEV",
-   "B2612652SEPA"
-  ],
-  "project": "B2606909BLDC",
-  "tier": "possible",
-  "url": "https://spokesman.com/stories/2025/jun/18/seattles-affordable-housing-industry-is-in-crisis-",
-  "why": "name The Threshold, without its street"
- },
- {
-  "date": "2026-01-20",
-  "firstSeen": "2026-12-02",
-  "headline": "Washington affordable housing law could be expanded under proposed bill",
-  "link": "https://www.spokesman.com/stories/2026/jan/20/washington-affordable-housing-law-could-be-expande/",
-  "outlet": "The Spokesman-Review",
-  "permits": [
-   "B2606909BLDC",
-   "B25M0097PDEV",
-   "Z26-304BLA",
-   "P2602810PDEV",
-   "B2612652SEPA"
-  ],
-  "project": "B2606909BLDC",
-  "tier": "possible",
-  "url": "https://spokesman.com/stories/2026/jan/20/washington-affordable-housing-law-could-be-expande",
-  "why": "name The Threshold, without its street"
- },
- {
-  "date": "2026-05-17",
-  "firstSeen": "2026-12-05",
-  "headline": "The Dirt: Four-story apartments planned near Liberty Park",
-  "link": "https://www.spokesman.com/stories/2026/may/17/the-dirt-four-story-apartments-planned-near-libert/",
-  "outlet": "The Spokesman-Review",
-  "permits": [
-   "B2606909BLDC",
-   "B25M0097PDEV",
-   "Z26-304BLA",
-   "P2602810PDEV",
-   "B2612652SEPA"
-  ],
-  "project": "B2606909BLDC",
-  "tier": "possible",
-  "url": "https://spokesman.com/stories/2026/may/17/the-dirt-four-story-apartments-planned-near-libert",
-  "why": "address 1727 e hartson, but no housing words near it"
- },
- {
-  "date": "2026-09-07",
-  "firstSeen": "2026-12-01",
-  "headline": "Bellingham waterfront affordable housing, community project nears construction",
-  "link": "https://www.spokesman.com/stories/2026/sep/07/bellingham-waterfront-affordable-housing-community/",
-  "outlet": "The Spokesman-Review",
-  "permits": [
-   "B2606909BLDC",
-   "B25M0097PDEV",
-   "Z26-304BLA",
-   "P2602810PDEV",
-   "B2612652SEPA"
-  ],
-  "project": "B2606909BLDC",
-  "tier": "possible",
-  "url": "https://spokesman.com/stories/2026/sep/07/bellingham-waterfront-affordable-housing-community",
-  "why": "name The Threshold, without its street"
- },
- {
-  "date": "2026-05-24",
-  "firstSeen": "2026-12-05",
-  "headline": "The Dirt: Apartment building planned for South Hill",
-  "link": "https://www.spokesman.com/stories/2026/may/24/the-dirt-apartment-building-planned-for-south-hill/",
-  "outlet": "The Spokesman-Review",
-  "permits": [
-   "B2607178BLDC",
-   "B2606838SEPA"
-  ],
-  "project": "B2607178BLDC",
-  "tier": "possible",
-  "url": "https://spokesman.com/stories/2026/may/24/the-dirt-apartment-building-planned-for-south-hill",
-  "why": "address 4911 s freya, but no housing words near it"
- },
- {
-  "date": "2026-07-22",
-  "firstSeen": "2026-12-05",
-  "headline": "Large apartment building planned for construction in Kendall Yards",
-  "link": "https://www.spokesman.com/stories/2026/jul/22/large-apartment-building-planned-for-construction-/",
-  "outlet": "The Spokesman-Review",
-  "permits": [
-   "B2610856BLDC"
-  ],
-  "project": "B2610856BLDC",
-  "tier": "possible",
-  "url": "https://spokesman.com/stories/2026/jul/22/large-apartment-building-planned-for-construction-",
-  "why": "address 1175 w summit, but no housing words near it"
- },
- {
-  "date": "2026-07-05",
-  "firstSeen": "2026-12-05",
-  "headline": "The Dirt: Nurse dormitory planned for downtown Spokane",
-  "link": "https://www.spokesman.com/stories/2026/jul/05/the-dirt-nurse-dormitory-planned-for-downtown-spok/",
-  "outlet": "The Spokesman-Review",
-  "permits": [
-   "B26M0063PDEV"
-  ],
-  "project": "B26M0063PDEV",
-  "tier": "possible",
-  "url": "https://spokesman.com/stories/2026/jul/05/the-dirt-nurse-dormitory-planned-for-downtown-spok",
-  "why": "address 1229 w broadway, but no housing words near it"
- },
- {
-  "date": "2026-10-04",
-  "firstSeen": "2026-12-05",
-  "headline": "The Dirt: Ohana Dance secure land for studio",
-  "link": "https://www.spokesman.com/stories/2026/oct/04/the-dirt-ohana-dance-secure-land-for-studio/",
-  "outlet": "The Spokesman-Review",
-  "permits": [
-   "B26M0087PDEV"
-  ],
-  "project": "B26M0087PDEV",
-  "tier": "possible",
-  "url": "https://spokesman.com/stories/2026/oct/04/the-dirt-ohana-dance-secure-land-for-studio",
-  "why": "address 3450 e montgomery, but no housing words near it"
- },
- {
-  "date": "2026-09-13",
-  "firstSeen": "2026-12-05",
-  "headline": "The Dirt: Assisted living facility planned for Newport Highway",
-  "link": "https://www.spokesman.com/stories/2026/sep/13/the-dirt-assisted-living-facility-planned-for-newp/",
-  "outlet": "The Spokesman-Review",
-  "permits": [
-   "B26M0088PDEV"
-  ],
-  "project": "B26M0088PDEV",
-  "tier": "possible",
-  "url": "https://spokesman.com/stories/2026/sep/13/the-dirt-assisted-living-facility-planned-for-newp",
-  "why": "address 9641 n nevada, but no housing words near it"
- },
- {
-  "date": "2026-11-19",
-  "firstSeen": "2026-12-05",
-  "headline": "The Dirt: Catholic Charities to renovate downtown building",
-  "link": "https://www.spokesman.com/stories/2026/nov/19/the-dirt-catholic-charities-to-renovate-downtown-b/",
-  "outlet": "The Spokesman-Review",
-  "permits": [
-   "B2616437BLDC",
-   "B2616440BLDC",
-   "B26M0117PDEV",
-   "B2615017DEMO",
-   "B2615018DEMO",
-   "B2615020DEMO",
-   "B2615022DEMO",
-   "P2605600WARE",
-   "P2605601SERE",
-   "P2606427SERE",
-   "B2616600ELEC"
-  ],
-  "project": "B26M0117PDEV",
-  "tier": "possible",
-  "url": "https://spokesman.com/stories/2026/nov/19/the-dirt-catholic-charities-to-renovate-downtown-b",
-  "why": "address 5338 w rifle, but no housing words near it"
- },
- {
   "date": "2022-05-05",
   "firstSeen": "2026-12-05",
   "headline": "Redband Apartments to add housing near SFCC",
@@ -193,12 +8,27 @@
   "permits": [
    "B2404761BLDC",
    "B2404762BLDC",
-   "P2402231PDEV"
+   "P2402231PDEV",
+   "B22M0118PDEV"
   ],
   "project": "city-b2404761bldc",
   "tier": "possible",
   "url": "https://spokanejournal.com/articles/588-redband-apartments-to-add-housing-near-sfcc",
   "why": "address 1620 n river, but no housing words near it"
+ },
+ {
+  "date": "2024-12-22",
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: Habit Burger planned for West Plains",
+  "link": "https://www.spokesman.com/stories/2024/dec/22/the-dirt-habit-burger-planned-for-west-plains/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2422146BLDC"
+  ],
+  "project": "city-b2422146bldc",
+  "tier": "possible",
+  "url": "https://spokesman.com/stories/2024/dec/22/the-dirt-habit-burger-planned-for-west-plains",
+  "why": "address 227 e lacrosse, but no housing words near it"
  },
  {
   "date": "2025-04-06",
@@ -233,6 +63,188 @@
   "why": "address 1404 w mallon, but no housing words near it"
  },
  {
+  "date": "2024-12-29",
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: Apartments planned for historic building in downtown Spokane",
+  "link": "https://www.spokesman.com/stories/2024/dec/29/the-dirt-apartments-planned-for-historic-building-/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B24M0153PDEV",
+   "B2504375SEPA",
+   "Z25-306BLA"
+  ],
+  "project": "city-b24m0153pdev",
+  "tier": "possible",
+  "url": "https://spokesman.com/stories/2024/dec/29/the-dirt-apartments-planned-for-historic-building-",
+  "why": "address 2423 w bennett, but no housing words near it"
+ },
+ {
+  "date": "2025-01-19",
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: Spokane Falls Tower project advances",
+  "link": "https://www.spokesman.com/stories/2025/jan/19/the-dirt-spokane-falls-tower-project-advances/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2500821BLDC",
+   "B2517848BLDC",
+   "P2307092PDEV",
+   "B2407627BLDC",
+   "B2413255GRAD",
+   "P2404478PDEV",
+   "B2415683BLDC",
+   "Z24-448BLA",
+   "P2407046WTAP",
+   "P2407048WMTR",
+   "P2407049WTAP",
+   "P2407050WMTR",
+   "P2407051WTAP",
+   "P2407052WMTR",
+   "P2407056SEFC",
+   "P2407058SEBL",
+   "P2407059WARE",
+   "B2418664ELEC",
+   "B2421472PLMB"
+  ],
+  "project": "city-b2500821bldc",
+  "tier": "possible",
+  "url": "https://spokesman.com/stories/2025/jan/19/the-dirt-spokane-falls-tower-project-advances",
+  "why": "name Falls Tower in the headline"
+ },
+ {
+  "date": "2025-11-16",
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: More construction planned for the Falls Tower",
+  "link": "https://www.spokesman.com/stories/2025/nov/16/the-dirt-more-construction-planned-for-the-falls-t/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2500821BLDC",
+   "B2517848BLDC",
+   "P2307092PDEV",
+   "B2407627BLDC",
+   "B2413255GRAD",
+   "P2404478PDEV",
+   "B2415683BLDC",
+   "Z24-448BLA",
+   "P2407046WTAP",
+   "P2407048WMTR",
+   "P2407049WTAP",
+   "P2407050WMTR",
+   "P2407051WTAP",
+   "P2407052WMTR",
+   "P2407056SEFC",
+   "P2407058SEBL",
+   "P2407059WARE",
+   "B2418664ELEC",
+   "B2421472PLMB"
+  ],
+  "project": "city-b2500821bldc",
+  "tier": "possible",
+  "url": "https://spokesman.com/stories/2025/nov/16/the-dirt-more-construction-planned-for-the-falls-t",
+  "why": "name Falls Tower in the headline"
+ },
+ {
+  "date": "2025-10-05",
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: New housing planned near Kendall Yards; Salish School readies for relocation",
+  "link": "https://www.spokesman.com/stories/2025/oct/05/the-dirt-new-housing-planned-near-kendall-yards-sa/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2513640BLDC",
+   "B2513641BLDC",
+   "Z25-421BLA",
+   "B2519686GRAD",
+   "P2600714SEFC",
+   "P2600720WTAP",
+   "P2600721WMTR",
+   "P2600722WTAP",
+   "P2600723WMTR",
+   "P2600726WTAP",
+   "P2600727WMTR",
+   "P2600728WTAP",
+   "P2600729WMTR",
+   "P2600730WTAP",
+   "P2600731WMTR",
+   "P2600732WMTR",
+   "P2601316WARE",
+   "P2602113SEFC",
+   "B2608515BLDC",
+   "B2610370BLDC",
+   "B2612556SOLR",
+   "B2612557SOLR",
+   "B2507764ELEC",
+   "B2602693PLMB",
+   "B2602694MECH",
+   "B2602703PLMB",
+   "B2602704MECH",
+   "B2603390ELEC",
+   "B2604021ELEC",
+   "B2604857ELEC",
+   "B2605832MECH",
+   "B2606217ELEC",
+   "B2607306ELEC",
+   "B2608373ELEC",
+   "B2608714ELEC",
+   "B2615203PLMB",
+   "B2615408MECH",
+   "B2615728ELEC"
+  ],
+  "project": "city-b2513640bldc",
+  "tier": "possible",
+  "url": "https://spokesman.com/stories/2025/oct/05/the-dirt-new-housing-planned-near-kendall-yards-sa",
+  "why": "developer and street: Catholic Charities of Eastern Washington, government"
+ },
+ {
+  "date": "2026-03-11",
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: Tiny home village slated for Spokane",
+  "link": "https://www.spokesman.com/stories/2026/mar/11/the-dirt-tiny-home-village-slated-for-spokane/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2513640BLDC",
+   "B2513641BLDC",
+   "Z25-421BLA",
+   "B2519686GRAD",
+   "P2600714SEFC",
+   "P2600720WTAP",
+   "P2600721WMTR",
+   "P2600722WTAP",
+   "P2600723WMTR",
+   "P2600726WTAP",
+   "P2600727WMTR",
+   "P2600728WTAP",
+   "P2600729WMTR",
+   "P2600730WTAP",
+   "P2600731WMTR",
+   "P2600732WMTR",
+   "P2601316WARE",
+   "P2602113SEFC",
+   "B2608515BLDC",
+   "B2610370BLDC",
+   "B2612556SOLR",
+   "B2612557SOLR",
+   "B2507764ELEC",
+   "B2602693PLMB",
+   "B2602694MECH",
+   "B2602703PLMB",
+   "B2602704MECH",
+   "B2603390ELEC",
+   "B2604021ELEC",
+   "B2604857ELEC",
+   "B2605832MECH",
+   "B2606217ELEC",
+   "B2607306ELEC",
+   "B2608373ELEC",
+   "B2608714ELEC",
+   "B2615203PLMB",
+   "B2615408MECH",
+   "B2615728ELEC"
+  ],
+  "project": "city-b2513640bldc",
+  "tier": "possible",
+  "url": "https://spokesman.com/stories/2026/mar/11/the-dirt-tiny-home-village-slated-for-spokane",
+  "why": "developer and street: Catholic Charities of Eastern Washington, government"
+ },
+ {
   "date": "2025-10-05",
   "firstSeen": "2026-12-05",
   "headline": "The Dirt: New housing planned near Kendall Yards; Salish School readies for relocation",
@@ -250,10 +262,11 @@
    "B2516321BLDC",
    "B2516322BLDC",
    "B2516323BLDC",
+   "B24M0024PDEV",
+   "B24M0115PDEV",
    "B2422585BLDR",
    "B2514782SEPA",
-   "P2506805PDEV",
-   "B24M0024PDEV"
+   "P2506805PDEV"
   ],
   "project": "city-b2516195bldc",
   "tier": "possible",
@@ -274,6 +287,20 @@
   "tier": "possible",
   "url": "https://spokesman.com/stories/2025/feb/16/the-dirt-plans-for-hillyard-improvement-project-bo",
   "why": "address 3011 e wellesley, but no housing words near it"
+ },
+ {
+  "date": "2025-03-16",
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: Catholic Charities exploring new project",
+  "link": "https://www.spokesman.com/stories/2025/mar/16/the-dirt-catholic-charities-exploring-new-project/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B25M0017PDEV"
+  ],
+  "project": "city-b25m0017pdev",
+  "tier": "possible",
+  "url": "https://spokesman.com/stories/2025/mar/16/the-dirt-catholic-charities-exploring-new-project",
+  "why": "address 1202 e 15th, but no housing words near it"
  },
  {
   "date": "2022-07-14",
@@ -380,6 +407,22 @@
   "tier": "possible",
   "url": "https://spokesman.com/stories/2025/apr/06/the-dirt-project-planned-next-to-esmeralda-golf-co",
   "why": "name Myrtle 8, without its street"
+ },
+ {
+  "date": "2025-04-06",
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: Project planned next to Esmeralda Golf Course",
+  "link": "https://www.spokesman.com/stories/2025/apr/06/the-dirt-project-planned-next-to-esmeralda-golf-co/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B25M0035PDEV",
+   "P2601381PDEV",
+   "P2604569WARE"
+  ],
+  "project": "city-b25m0035pdev",
+  "tier": "possible",
+  "url": "https://spokesman.com/stories/2025/apr/06/the-dirt-project-planned-next-to-esmeralda-golf-co",
+  "why": "address 3028 e south, but no housing words near it"
  },
  {
   "date": "2025-05-04",
@@ -602,6 +645,96 @@
   "why": "address 2114 w falls, but no housing words near it"
  },
  {
+  "date": "2022-07-14",
+  "firstSeen": "2026-12-05",
+  "headline": "Seattle developer plans 160-unit apartment building at Iron Bridge",
+  "link": "https://www.spokanejournal.com/articles/468-seattle-developer-plans-160-unit-apartment-building-at-iron-bridge",
+  "outlet": "Spokane Journal of Business",
+  "permits": [
+   "B2606909BLDC",
+   "B25M0097PDEV",
+   "Z26-304BLA",
+   "P2602810PDEV",
+   "B2612652SEPA"
+  ],
+  "project": "city-b25m0097pdev",
+  "tier": "possible",
+  "url": "https://spokanejournal.com/articles/468-seattle-developer-plans-160-unit-apartment-building-at-iron-bridge",
+  "why": "address 1727 e hartson, but from long before the first permit"
+ },
+ {
+  "date": "2025-06-18",
+  "firstSeen": "2026-12-05",
+  "headline": "Seattle’s affordable housing industry is in crisis. City faces tough choices",
+  "link": "https://www.spokesman.com/stories/2025/jun/18/seattles-affordable-housing-industry-is-in-crisis-/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2606909BLDC",
+   "B25M0097PDEV",
+   "Z26-304BLA",
+   "P2602810PDEV",
+   "B2612652SEPA"
+  ],
+  "project": "city-b25m0097pdev",
+  "tier": "possible",
+  "url": "https://spokesman.com/stories/2025/jun/18/seattles-affordable-housing-industry-is-in-crisis-",
+  "why": "name The Threshold, without its street"
+ },
+ {
+  "date": "2026-01-20",
+  "firstSeen": "2026-12-05",
+  "headline": "Washington affordable housing law could be expanded under proposed bill",
+  "link": "https://www.spokesman.com/stories/2026/jan/20/washington-affordable-housing-law-could-be-expande/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2606909BLDC",
+   "B25M0097PDEV",
+   "Z26-304BLA",
+   "P2602810PDEV",
+   "B2612652SEPA"
+  ],
+  "project": "city-b25m0097pdev",
+  "tier": "possible",
+  "url": "https://spokesman.com/stories/2026/jan/20/washington-affordable-housing-law-could-be-expande",
+  "why": "name The Threshold, without its street"
+ },
+ {
+  "date": "2026-05-17",
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: Four-story apartments planned near Liberty Park",
+  "link": "https://www.spokesman.com/stories/2026/may/17/the-dirt-four-story-apartments-planned-near-libert/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2606909BLDC",
+   "B25M0097PDEV",
+   "Z26-304BLA",
+   "P2602810PDEV",
+   "B2612652SEPA"
+  ],
+  "project": "city-b25m0097pdev",
+  "tier": "possible",
+  "url": "https://spokesman.com/stories/2026/may/17/the-dirt-four-story-apartments-planned-near-libert",
+  "why": "address 1727 e hartson, but no housing words near it"
+ },
+ {
+  "date": "2026-09-07",
+  "firstSeen": "2026-12-05",
+  "headline": "Bellingham waterfront affordable housing, community project nears construction",
+  "link": "https://www.spokesman.com/stories/2026/sep/07/bellingham-waterfront-affordable-housing-community/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2606909BLDC",
+   "B25M0097PDEV",
+   "Z26-304BLA",
+   "P2602810PDEV",
+   "B2612652SEPA"
+  ],
+  "project": "city-b25m0097pdev",
+  "tier": "possible",
+  "url": "https://spokesman.com/stories/2026/sep/07/bellingham-waterfront-affordable-housing-community",
+  "why": "name The Threshold, without its street"
+ },
+ {
   "date": "2021-07-15",
   "firstSeen": "2026-12-04",
   "headline": "Three new Spokane-area townhome projects in the works",
@@ -627,6 +760,49 @@
   "tier": "possible",
   "url": "https://spokanejournal.com/articles/1094-three-new-spokane-area-townhome-projects-in-the-works",
   "why": "address 6030 n ruby, but from long before the first permit"
+ },
+ {
+  "date": "2026-01-25",
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: Apartments planned for Hillyard",
+  "link": "https://www.spokesman.com/stories/2026/jan/25/the-dirt-apartments-planned-for-hillyard/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2600511BLDC"
+  ],
+  "project": "city-b2600511bldc",
+  "tier": "possible",
+  "url": "https://spokesman.com/stories/2026/jan/25/the-dirt-apartments-planned-for-hillyard",
+  "why": "address 4747 n haven, but no housing words near it"
+ },
+ {
+  "date": "2026-05-24",
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: Apartment building planned for South Hill",
+  "link": "https://www.spokesman.com/stories/2026/may/24/the-dirt-apartment-building-planned-for-south-hill/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2607178BLDC",
+   "B2606838SEPA"
+  ],
+  "project": "city-b2607178bldc",
+  "tier": "possible",
+  "url": "https://spokesman.com/stories/2026/may/24/the-dirt-apartment-building-planned-for-south-hill",
+  "why": "address 4911 s freya, but no housing words near it"
+ },
+ {
+  "date": "2026-07-22",
+  "firstSeen": "2026-12-05",
+  "headline": "Large apartment building planned for construction in Kendall Yards",
+  "link": "https://www.spokesman.com/stories/2026/jul/22/large-apartment-building-planned-for-construction-/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2610856BLDC"
+  ],
+  "project": "city-b2610856bldc",
+  "tier": "possible",
+  "url": "https://spokesman.com/stories/2026/jul/22/large-apartment-building-planned-for-construction-",
+  "why": "address 1175 w summit, but no housing words near it"
  },
  {
   "date": "2025-07-24",
@@ -800,6 +976,48 @@
   "why": "address 120 n magnolia, but no housing words near it"
  },
  {
+  "date": "2026-07-05",
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: Nurse dormitory planned for downtown Spokane",
+  "link": "https://www.spokesman.com/stories/2026/jul/05/the-dirt-nurse-dormitory-planned-for-downtown-spok/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B26M0063PDEV"
+  ],
+  "project": "city-b26m0063pdev",
+  "tier": "possible",
+  "url": "https://spokesman.com/stories/2026/jul/05/the-dirt-nurse-dormitory-planned-for-downtown-spok",
+  "why": "address 1229 w broadway, but no housing words near it"
+ },
+ {
+  "date": "2026-10-04",
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: Ohana Dance secure land for studio",
+  "link": "https://www.spokesman.com/stories/2026/oct/04/the-dirt-ohana-dance-secure-land-for-studio/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B26M0087PDEV"
+  ],
+  "project": "city-b26m0087pdev",
+  "tier": "possible",
+  "url": "https://spokesman.com/stories/2026/oct/04/the-dirt-ohana-dance-secure-land-for-studio",
+  "why": "address 3450 e montgomery, but no housing words near it"
+ },
+ {
+  "date": "2026-09-13",
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: Assisted living facility planned for Newport Highway",
+  "link": "https://www.spokesman.com/stories/2026/sep/13/the-dirt-assisted-living-facility-planned-for-newp/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B26M0088PDEV"
+  ],
+  "project": "city-b26m0088pdev",
+  "tier": "possible",
+  "url": "https://spokesman.com/stories/2026/sep/13/the-dirt-assisted-living-facility-planned-for-newp",
+  "why": "address 9641 n nevada, but no housing words near it"
+ },
+ {
   "date": "2026-09-20",
   "firstSeen": "2026-12-05",
   "headline": "The Dirt: Apartment units planned near Spokane River",
@@ -813,6 +1031,30 @@
   "tier": "possible",
   "url": "https://spokesman.com/stories/2026/sep/20/the-dirt-apartment-units-planned-near-spokane-rive",
   "why": "address 2306 e south, but no housing words near it"
+ },
+ {
+  "date": "2026-11-19",
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: Catholic Charities to renovate downtown building",
+  "link": "https://www.spokesman.com/stories/2026/nov/19/the-dirt-catholic-charities-to-renovate-downtown-b/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2616437BLDC",
+   "B2616440BLDC",
+   "B26M0117PDEV",
+   "B2615017DEMO",
+   "B2615018DEMO",
+   "B2615020DEMO",
+   "B2615022DEMO",
+   "P2605600WARE",
+   "P2605601SERE",
+   "P2606427SERE",
+   "B2616600ELEC"
+  ],
+  "project": "city-b26m0117pdev",
+  "tier": "possible",
+  "url": "https://spokesman.com/stories/2026/nov/19/the-dirt-catholic-charities-to-renovate-downtown-b",
+  "why": "address 5338 w rifle, but no housing words near it"
  },
  {
   "date": "2025-03-09",
@@ -845,122 +1087,6 @@
   "tier": "possible",
   "url": "https://spokesman.com/stories/2025/mar/09/the-dirt-warton-building-to-become-apartments",
   "why": "address 411 w 1st, but no housing words near it"
- },
- {
-  "date": "2026-01-18",
-  "firstSeen": "2026-12-05",
-  "headline": "The Dirt: Jubilant HollisterStier planning new laboratory",
-  "link": "https://www.spokesman.com/stories/2026/jan/18/the-dirt-jubilant-hollisterstier-planning-new-labo/",
-  "outlet": "The Spokesman-Review",
-  "permits": [
-   "B2600350BLDC"
-  ],
-  "project": "hand-1777-e-upriver-dr",
-  "tier": "possible",
-  "url": "https://spokesman.com/stories/2026/jan/18/the-dirt-jubilant-hollisterstier-planning-new-labo",
-  "why": "address 1777 e upriver, but no housing words near it"
- },
- {
-  "date": "2025-10-05",
-  "firstSeen": "2026-12-04",
-  "headline": "The Dirt: New housing planned near Kendall Yards; Salish School readies for relocation",
-  "link": "https://www.spokesman.com/stories/2025/oct/05/the-dirt-new-housing-planned-near-kendall-yards-sa/",
-  "outlet": "The Spokesman-Review",
-  "permits": [
-   "B2513640BLDC",
-   "B2513641BLDC",
-   "Z25-421BLA",
-   "B2519686GRAD",
-   "P2600714SEFC",
-   "P2600720WTAP",
-   "P2600721WMTR",
-   "P2600722WTAP",
-   "P2600723WMTR",
-   "P2600726WTAP",
-   "P2600727WMTR",
-   "P2600728WTAP",
-   "P2600729WMTR",
-   "P2600730WTAP",
-   "P2600731WMTR",
-   "P2600732WMTR",
-   "P2601316WARE",
-   "P2602113SEFC",
-   "B2608515BLDC",
-   "B2610370BLDC",
-   "B2612556SOLR",
-   "B2612557SOLR",
-   "B2507764ELEC",
-   "B2602693PLMB",
-   "B2602694MECH",
-   "B2602703PLMB",
-   "B2602704MECH",
-   "B2603390ELEC",
-   "B2604021ELEC",
-   "B2604857ELEC",
-   "B2605832MECH",
-   "B2606217ELEC",
-   "B2607306ELEC",
-   "B2608373ELEC",
-   "B2608714ELEC",
-   "B2615203PLMB",
-   "B2615408MECH",
-   "B2615728ELEC"
-  ],
-  "project": "hand-st-agnes-family-haven",
-  "tier": "possible",
-  "url": "https://spokesman.com/stories/2025/oct/05/the-dirt-new-housing-planned-near-kendall-yards-sa",
-  "why": "developer and street: Catholic Charities of Eastern Washington, government"
- },
- {
-  "date": "2026-03-11",
-  "firstSeen": "2026-12-02",
-  "headline": "The Dirt: Tiny home village slated for Spokane",
-  "link": "https://www.spokesman.com/stories/2026/mar/11/the-dirt-tiny-home-village-slated-for-spokane/",
-  "outlet": "The Spokesman-Review",
-  "permits": [
-   "B2513640BLDC",
-   "B2513641BLDC",
-   "Z25-421BLA",
-   "B2519686GRAD",
-   "P2600714SEFC",
-   "P2600720WTAP",
-   "P2600721WMTR",
-   "P2600722WTAP",
-   "P2600723WMTR",
-   "P2600726WTAP",
-   "P2600727WMTR",
-   "P2600728WTAP",
-   "P2600729WMTR",
-   "P2600730WTAP",
-   "P2600731WMTR",
-   "P2600732WMTR",
-   "P2601316WARE",
-   "P2602113SEFC",
-   "B2608515BLDC",
-   "B2610370BLDC",
-   "B2612556SOLR",
-   "B2612557SOLR",
-   "B2507764ELEC",
-   "B2602693PLMB",
-   "B2602694MECH",
-   "B2602703PLMB",
-   "B2602704MECH",
-   "B2603390ELEC",
-   "B2604021ELEC",
-   "B2604857ELEC",
-   "B2605832MECH",
-   "B2606217ELEC",
-   "B2607306ELEC",
-   "B2608373ELEC",
-   "B2608714ELEC",
-   "B2615203PLMB",
-   "B2615408MECH",
-   "B2615728ELEC"
-  ],
-  "project": "hand-st-agnes-family-haven",
-  "tier": "possible",
-  "url": "https://spokesman.com/stories/2026/mar/11/the-dirt-tiny-home-village-slated-for-spokane",
-  "why": "developer and street: Catholic Charities of Eastern Washington, government"
  },
  {
   "date": "2026-05-31",
@@ -999,6 +1125,33 @@
   "tier": "possible",
   "url": "https://spokesman.com/stories/2026/apr/16/the-dirt-from-beauty-to-bowling-downtown-hair-scho",
   "why": "address 2607 s ray, but no housing words near it"
+ },
+ {
+  "date": "2026-01-18",
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: Jubilant HollisterStier planning new laboratory",
+  "link": "https://www.spokesman.com/stories/2026/jan/18/the-dirt-jubilant-hollisterstier-planning-new-labo/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2600350",
+   "B2600350BLDC"
+  ],
+  "project": "monthly-b2600350",
+  "tier": "possible",
+  "url": "https://spokesman.com/stories/2026/jan/18/the-dirt-jubilant-hollisterstier-planning-new-labo",
+  "why": "address 1777 e upriver, but no housing words near it"
+ },
+ {
+  "date": "2023-09-28",
+  "firstSeen": "2026-12-05",
+  "headline": "Luxury townhomes to rise at Atlas Waterfront site",
+  "link": "https://www.spokanejournal.com/articles/15218-luxury-townhomes-to-rise-at-atlas-waterfront-site",
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "project": "plat-luxury-townhomes",
+  "tier": "possible",
+  "url": "https://spokanejournal.com/articles/15218-luxury-townhomes-to-rise-at-atlas-waterfront-site",
+  "why": "name Luxury Townhomes, without its street"
  },
  {
   "date": "2025-04-06",

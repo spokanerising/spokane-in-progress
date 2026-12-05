@@ -1,65 +1,5 @@
 [
  {
-  "date": "2025-10-12",
-  "headline": "The Dirt: New restaurant to replace Gordy's Sechuan Cafe; new apartments planned near Liberty Park",
-  "link": "https://www.spokesman.com/stories/2025/oct/12/the-dirt-new-restaurant-to-replace-gordys-szechuan/",
-  "outlet": "The Spokesman-Review",
-  "permits": [
-   "B2606909BLDC",
-   "B25M0097PDEV",
-   "Z26-304BLA",
-   "P2602810PDEV",
-   "B2612652SEPA"
-  ],
-  "project": "B2606909BLDC",
-  "tier": "strong",
-  "url": "https://spokesman.com/stories/2025/oct/12/the-dirt-new-restaurant-to-replace-gordys-szechuan",
-  "why": "address 1727 e hartson"
- },
- {
-  "date": "2026-10-15",
-  "headline": "The Dirt: Project seeks to build 11 townhomes near Liberty Park",
-  "link": "https://www.spokesman.com/stories/2026/oct/15/the-dirt-project-seeks-to-build-11-townhomes-near-/",
-  "outlet": "The Spokesman-Review",
-  "permits": [
-   "B2606909BLDC",
-   "B25M0097PDEV",
-   "Z26-304BLA",
-   "P2602810PDEV",
-   "B2612652SEPA"
-  ],
-  "project": "B2606909BLDC",
-  "tier": "strong",
-  "url": "https://spokesman.com/stories/2026/oct/15/the-dirt-project-seeks-to-build-11-townhomes-near-",
-  "why": "address 1727 e hartson"
- },
- {
-  "date": "2026-07-19",
-  "headline": "The Dirt: Townhomes planned for Cora Avenue",
-  "link": "https://www.spokesman.com/stories/2026/jul/19/the-dirt-townhomes-planned-for-cora-avenue/",
-  "outlet": "The Spokesman-Review",
-  "permits": [
-   "B2609573BLDC"
-  ],
-  "project": "B2609573BLDC",
-  "tier": "strong",
-  "url": "https://spokesman.com/stories/2026/jul/19/the-dirt-townhomes-planned-for-cora-avenue",
-  "why": "address 1211 w cora"
- },
- {
-  "date": "2026-11-19",
-  "headline": "The Dirt: Catholic Charities to renovate downtown building",
-  "link": "https://www.spokesman.com/stories/2026/nov/19/the-dirt-catholic-charities-to-renovate-downtown-b/",
-  "outlet": "The Spokesman-Review",
-  "permits": [
-   "B26M0111PDEV"
-  ],
-  "project": "B26M0111PDEV",
-  "tier": "strong",
-  "url": "https://spokesman.com/stories/2026/nov/19/the-dirt-catholic-charities-to-renovate-downtown-b",
-  "why": "address 1601 n monroe"
- },
- {
   "date": "2023-03-30",
   "headline": "Peyton Building offices to be converted to housing",
   "link": "https://www.spokanejournal.com/articles/37-peyton-building-offices-to-be-converted-to-housing",
@@ -128,6 +68,47 @@
   "why": "address 6019 n lacey"
  },
  {
+  "date": "2025-08-17",
+  "headline": "The Dirt: 67 homes to join hundreds planned for Grandview neighborhood",
+  "link": "https://www.spokesman.com/stories/2025/aug/17/the-dirt-67-homes-to-join-hundreds-planned-for-gra/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B24M0121PDEV",
+   "B25M0080PDEV",
+   "P2604002PDEV"
+  ],
+  "project": "city-b24m0121pdev",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2025/aug/17/the-dirt-67-homes-to-join-hundreds-planned-for-gra",
+  "why": "address 2711 s lee"
+ },
+ {
+  "date": "2024-12-22",
+  "headline": "The Dirt: Habit Burger planned for West Plains",
+  "link": "https://www.spokesman.com/stories/2024/dec/22/the-dirt-habit-burger-planned-for-west-plains/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B24M0151PDEV"
+  ],
+  "project": "city-b24m0151pdev",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2024/dec/22/the-dirt-habit-burger-planned-for-west-plains",
+  "why": "address 202 w buckeye"
+ },
+ {
+  "date": "2024-12-29",
+  "headline": "The Dirt: Apartments planned for historic building in downtown Spokane",
+  "link": "https://www.spokesman.com/stories/2024/dec/29/the-dirt-apartments-planned-for-historic-building-/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B24M0152PDEV"
+  ],
+  "project": "city-b24m0152pdev",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2024/dec/29/the-dirt-apartments-planned-for-historic-building-",
+  "why": "address 1919 e devoe"
+ },
+ {
   "date": "2025-02-23",
   "headline": "The Dirt: New building planned near WSU Spokane campus",
   "link": "https://www.spokesman.com/stories/2025/feb/23/the-dirt-new-building-planned-near-wsu-spokane-cam/",
@@ -179,6 +160,22 @@
   "tier": "strong",
   "url": "https://spokesman.com/stories/2025/dec/07/the-dirt-cannabis-shop-planned-for-west-hills",
   "why": "address 4312 e princeton"
+ },
+ {
+  "date": "2026-07-19",
+  "headline": "The Dirt: Townhomes planned for Cora Avenue",
+  "link": "https://www.spokesman.com/stories/2026/jul/19/the-dirt-townhomes-planned-for-cora-avenue/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2609572BLDC",
+   "B2609573BLDC",
+   "B25M0014PDEV",
+   "B2609576BLDC"
+  ],
+  "project": "city-b25m0014pdev",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/jul/19/the-dirt-townhomes-planned-for-cora-avenue",
+  "why": "address 1211 w cora"
  },
  {
   "date": "2025-03-30",
@@ -333,6 +330,40 @@
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/feb/27/the-dirt-south-hill-grocery-and-liquor-planned-for",
   "why": "address 5484 s freya"
+ },
+ {
+  "date": "2025-10-12",
+  "headline": "The Dirt: New restaurant to replace Gordy's Sechuan Cafe; new apartments planned near Liberty Park",
+  "link": "https://www.spokesman.com/stories/2025/oct/12/the-dirt-new-restaurant-to-replace-gordys-szechuan/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2606909BLDC",
+   "B25M0097PDEV",
+   "Z26-304BLA",
+   "P2602810PDEV",
+   "B2612652SEPA"
+  ],
+  "project": "city-b25m0097pdev",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2025/oct/12/the-dirt-new-restaurant-to-replace-gordys-szechuan",
+  "why": "address 1727 e hartson"
+ },
+ {
+  "date": "2026-10-15",
+  "headline": "The Dirt: Project seeks to build 11 townhomes near Liberty Park",
+  "link": "https://www.spokesman.com/stories/2026/oct/15/the-dirt-project-seeks-to-build-11-townhomes-near-/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2606909BLDC",
+   "B25M0097PDEV",
+   "Z26-304BLA",
+   "P2602810PDEV",
+   "B2612652SEPA"
+  ],
+  "project": "city-b25m0097pdev",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/oct/15/the-dirt-project-seeks-to-build-11-townhomes-near-",
+  "why": "address 1727 e hartson"
  },
  {
   "date": "2025-10-19",
@@ -497,6 +528,19 @@
   "why": "address 4111 e longfellow"
  },
  {
+  "date": "2026-11-19",
+  "headline": "The Dirt: Catholic Charities to renovate downtown building",
+  "link": "https://www.spokesman.com/stories/2026/nov/19/the-dirt-catholic-charities-to-renovate-downtown-b/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B26M0111PDEV"
+  ],
+  "project": "city-b26m0111pdev",
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/nov/19/the-dirt-catholic-charities-to-renovate-downtown-b",
+  "why": "address 1601 n monroe"
+ },
+ {
   "date": "2026-11-29",
   "headline": "The Dirt: Riverfront apartments planned near Gonzaga",
   "link": "https://www.spokesman.com/stories/2026/nov/29/the-dirt-riverfront-apartments-planned/",
@@ -554,16 +598,5 @@
   "tier": "strong",
   "url": "https://spokanejournal.com/articles/539-several-multifamily-projects-proposed-in-spokane",
   "why": "address 714 n monroe"
- },
- {
-  "date": "2025-08-17",
-  "headline": "The Dirt: 67 homes to join hundreds planned for Grandview neighborhood",
-  "link": "https://www.spokesman.com/stories/2025/aug/17/the-dirt-67-homes-to-join-hundreds-planned-for-gra/",
-  "outlet": "The Spokesman-Review",
-  "permits": [],
-  "project": "plat-agere-homes",
-  "tier": "strong",
-  "url": "https://spokesman.com/stories/2025/aug/17/the-dirt-67-homes-to-join-hundreds-planned-for-gra",
-  "why": "address 2711 s lee"
  }
 ]

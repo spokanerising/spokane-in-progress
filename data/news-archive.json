@@ -45,225 +45,16 @@
    "https://www.spokanejournal.com/ext/resources/sitemaps/sitemap_articles_16.xml.gz",
    "https://www.spokanejournal.com/ext/resources/sitemaps/sitemap_articles_17.xml.gz",
    "https://www.spokanejournal.com/ext/resources/sitemaps/sitemap_articles_18.xml.gz",
-   "https://www.spokanejournal.com/ext/resources/sitemaps/sitemap_articles_19.xml.gz"
+   "https://www.spokanejournal.com/ext/resources/sitemaps/sitemap_articles_19.xml.gz",
+   "https://www.spokanejournal.com/ext/resources/sitemaps/sitemap_events.xml.gz",
+   "https://www.spokanejournal.com/ext/resources/sitemaps/sitemap_directories.xml.gz"
   ],
   "fails": {
-   "https://www.spokanejournal.com/ext/resources/sitemaps/sitemap_events.xml.gz": 2
+   "https://www.spokanejournal.com/ext/resources/sitemaps/sitemap_events.xml.gz": 3,
+   "https://www.spokanejournal.com/ext/resources/sitemaps/sitemap_events_upcoming.xml.gz": 1
   },
   "finished": false,
   "queue": [
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/1681-beacon-hill-apartment-project-moves-ahead"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/1691-a-the-journal-s-view-collaboration-encouraging-in-affordable-housing-issue"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/1712-portland-developer-advances-u-district-housing-plans"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/1740-the-airway-heights-housing-boom"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/1785-new-apartment-townhome-projects-to-create-154-units"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/1799-46-million-apartment-complex-eyed-in-spokane-valley"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/1821-next-phase-of-expansion-starts-at-bella-tess-apartment-complex"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/1855-iron-bridge-building-to-be-converted-into-condos"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/1914-two-mixed-use-projects-slated-in-kendall-yards"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/1993-david-condon-to-lead-effort-to-strengthen-premera-s-position-here"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/2049-multifamily-complexes-in-progress-in-spokane-valley"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/2051-tangle-ridge-housing-development-proposed-in-latah-valley"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/2070-aspen-homes-builds-its-first-apartment-complex"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/2136-hayden-homes-to-award-affordable-housing-grants"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/2138-developer-plans-apartments-new-north-central-high-school"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/2147-first-private-housing-project-planned-on-wsu-campus"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/2176-financing-restrictions-eased-for-condo-buyers"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/2223-multiple-in-fill-housing-projects-planned-in-spokane"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/2286-spokane-mayor-david-condon-plans-to-finish-strong"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/2312-millennials-said-to-value-sustainable-apartment-features"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/2319-guest-commentary-statewide-housing-crisis-needs-to-be-addressed"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/2358-cheney-care-community-plans-12-duplex-buildings"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/2363-developer-envisions-riverfront-housing-project"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/2371-spokane-valley-housing-developments-ramp-up"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/2455-duplex-townhome-activity-could-rise-amid-infill-push-in-spokane"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/2476-spokane-housing-market-undergoes-a-remodel-ramp-up"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/2523-is-spokane-s-apartment-market-on-the-brink-of-stability"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/2533-40m-in-new-multifamily-housing-project-slated"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/2541-o-malley-apartments-remodel-project-ramps-up"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/2551-spokane-housing-markets-begins-counterintuitive-trend"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/2568-four-new-apartment-projects-are-in-the-works-in-inw"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/15218-luxury-townhomes-to-rise-at-atlas-waterfront-site"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/2635-two-new-housing-developments-slated-on-west-plains"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/2684-14-million-apartment-complex-planned-in-post-falls"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/2701-the-journal-s-view-condominium-development-regulations-need-to-be-reformed"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/2725-9-5-million-mixed-use-center-planned-on-west-plains"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/2736-spokane-housing-ventures-lands-funding-for-two-projects"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/2740-four-valley-apartment-complexes-change-hands"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/2743-13-5-million-in-multifamily-projects-started-in-spokane-valley"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/2745-housing-organization-to-move-rose-apartments"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/2751-washington-s-condominium-conundrum"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/2820-lexington-homes-starts-6-million-housing-development-in-greenacres"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/2838-nonprofits-landlords-tackle-housing-affordability"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/2906-large-apartment-project-planned-in-post-falls"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/2922-apartment-rents-rise-in-spokane-area"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/2975-townhomes-are-being-developed-in-downtown-coeur-d-alene"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/2998-three-new-spokane-apartment-project-total-nearly-400-units"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/3001-two-townhome-projects-planned-in-spokane-area"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/3021-vinegar-flats-housing-community-envisioned"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/3040-two-apartment-buildings-rising-in-spokane-valley"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/3056-3-4-million-apartment-project-in-the-works-at-five-mile"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/3057-downtowner-motel-eyed-for-apartment-conversion"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/3059-new-statute-affects-condo-homeowners-associations"
-   },
    {
     "date": "2026-11-30",
     "url": "https://www.spokanejournal.com/articles/3140-work-starts-on-20-million-plus-cd-a-apartment-complex"
@@ -2018,8 +1809,6 @@
    }
   ],
   "todo": [
-   "https://www.spokanejournal.com/ext/resources/sitemaps/sitemap_events.xml.gz",
-   "https://www.spokanejournal.com/ext/resources/sitemaps/sitemap_directories.xml.gz",
    "https://www.spokanejournal.com/ext/resources/sitemaps/sitemap_events_upcoming.xml.gz",
    "https://www.spokanejournal.com/ext/resources/sitemaps/sitemap_products.xml.gz"
   ]
@@ -2043,7 +1832,13 @@
    "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-01-31",
    "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-02-05",
    "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-02-06",
-   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-02-10"
+   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-02-10",
+   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-02-12",
+   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-02-13",
+   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-02-14",
+   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-02-20",
+   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-02-21",
+   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-02-27"
   ],
   "fails": {
    "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-01-14": 2,
@@ -2057,12 +1852,6 @@
    }
   ],
   "todo": [
-   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-02-12",
-   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-02-13",
-   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-02-14",
-   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-02-20",
-   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-02-21",
-   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-02-27",
    "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-02-28",
    "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-03-01",
    "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-03-03",
@@ -2354,17 +2143,16 @@
    "https://www.spokesman.com/sitemap-stories.xml?p=2025-04",
    "https://www.spokesman.com/sitemap-stories.xml?p=2025-03",
    "https://www.spokesman.com/sitemap-stories.xml?p=2025-02",
-   "https://www.spokesman.com/sitemap-stories.xml?p=2025-01"
+   "https://www.spokesman.com/sitemap-stories.xml?p=2025-01",
+   "https://www.spokesman.com/sitemap-stories.xml?p=2024-12",
+   "https://www.spokesman.com/sitemap-photosets.xml",
+   "https://www.spokesman.com/sitemap-documents.xml"
   ],
   "fails": {
    "https://www.spokesman.com/sitemap-stories.xml?p=2025-12": 1
   },
-  "finished": false,
+  "finished": true,
   "queue": [],
-  "todo": [
-   "https://www.spokesman.com/sitemap-stories.xml?p=2024-12",
-   "https://www.spokesman.com/sitemap-photosets.xml",
-   "https://www.spokesman.com/sitemap-documents.xml"
-  ]
+  "todo": []
  }
 }

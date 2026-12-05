@@ -2532,6 +2532,16 @@
     "Building permit filed (B2601622BLDR)"
    ]
   ],
+  "hand-12th-ave-basement-cou-to-4th-unit": [
+   [
+    "2026-12-05",
+    "Added to the map"
+   ],
+   [
+    "2026-03-31",
+    "Change-of-use permit filed (B2604527BLDC)"
+   ]
+  ],
   "hand-1527-s-walnut": [
    [
     "2026-12-03",
@@ -2576,6 +2586,18 @@
     "Building permit filed (B2502258BLDR)"
    ]
   ],
+  "hand-28th-ave-multi-family-duplex-4-plex": [
+   [
+    "2026-12-05",
+    "Added to the map"
+   ]
+  ],
+  "hand-30th-ray-apartments": [
+   [
+    "2026-12-05",
+    "Added to the map"
+   ]
+  ],
   "hand-3626-e-25th": [
    [
     "2026-12-03",
@@ -2597,6 +2619,12 @@
    ]
   ],
   "hand-636-642-s-pittsburg-st": [
+   [
+    "2026-12-05",
+    "Added to the map"
+   ]
+  ],
+  "hand-6th-bishop-apartments": [
    [
     "2026-12-05",
     "Added to the map"
@@ -2722,7 +2750,19 @@
     "Building permit filed (B2518541BLDR)"
    ]
   ],
+  "hand-augusta-6-plexes-2": [
+   [
+    "2026-12-05",
+    "Added to the map"
+   ]
+  ],
   "hand-broadway-apartments": [
+   [
+    "2026-12-05",
+    "Added to the map"
+   ]
+  ],
+  "hand-cozza-terrace": [
    [
     "2026-12-05",
     "Added to the map"
@@ -2750,6 +2790,18 @@
     "Added to the map"
    ]
   ],
+  "hand-howard-street-apartments": [
+   [
+    "2026-12-05",
+    "Added to the map"
+   ]
+  ],
+  "hand-kodiak-vanetta-apartments": [
+   [
+    "2026-12-05",
+    "Added to the map"
+   ]
+  ],
   "hand-legacy-co-khinda-apartments": [
    [
     "2026-11-27",
@@ -2760,7 +2812,19 @@
     "Change-of-use permit filed (B2610907BLDC)"
    ]
   ],
+  "hand-lidgerwood-apartments": [
+   [
+    "2026-12-05",
+    "Added to the map"
+   ]
+  ],
   "hand-lyons-multi-family": [
+   [
+    "2026-12-05",
+    "Added to the map"
+   ]
+  ],
+  "hand-martin-street-duplexes": [
    [
     "2026-12-05",
     "Added to the map"
@@ -2776,6 +2840,18 @@
     "Pre-development conference filed (B24M0056PDEV)"
    ]
   ],
+  "hand-monroe-lofts": [
+   [
+    "2026-12-05",
+    "Added to the map"
+   ]
+  ],
+  "hand-north-wall-multi-family": [
+   [
+    "2026-12-05",
+    "Added to the map"
+   ]
+  ],
   "hand-palouse-landing-8-fourplexes": [
    [
     "2026-12-05",
@@ -2784,6 +2860,12 @@
    [
     "2025-07-03",
     "Pre-development conference filed (B25M0071PDEV)"
+   ]
+  ],
+  "hand-riverpoint-multi-family": [
+   [
+    "2026-12-05",
+    "Added to the map"
    ]
   ],
   "hand-sanson-6-plexes-2": [
@@ -2824,9 +2906,47 @@
     "Added to the map"
    ]
   ],
+  "hand-summit-view-townhouses-31": [
+   [
+    "2026-12-05",
+    "Added to the map"
+   ]
+  ],
   "hand-the-james-apartments-cou-addition": [
    [
     "2026-12-01",
+    "Added to the map"
+   ]
+  ],
+  "hand-thor-project-8-fourplexes": [
+   [
+    "2026-12-05",
+    "Added to the map"
+   ],
+   [
+    "2024-10-16",
+    "Demolition permit filed (B2418569DEMO)"
+   ],
+   [
+    "2024-10-16",
+    "Demolition permit filed (B2418565DEMO)"
+   ]
+  ],
+  "hand-varner-townhouses": [
+   [
+    "2026-12-05",
+    "Added to the map"
+   ]
+  ],
+  "hand-west-15th-low-intensity-development": [
+   [
+    "2026-12-05",
+    "Added to the map"
+   ]
+  ],
+  "hand-west-2nd-avenue-apartments": [
+   [
+    "2026-12-05",
     "Added to the map"
    ]
   ],
@@ -5407,6 +5527,13 @@
    "status": "Complete",
    "units": 1
   },
+  "hand-12th-ave-basement-cou-to-4th-unit": {
+   "permits": {
+    "B2604527BLDC": "Issued"
+   },
+   "status": "Approved",
+   "units": 3
+  },
   "hand-1527-s-walnut": {
    "permits": {
     "B2520147BLDR": "Issued",
@@ -5435,6 +5562,16 @@
    "status": "Approved",
    "units": 1
   },
+  "hand-28th-ave-multi-family-duplex-4-plex": {
+   "permits": {},
+   "status": "Pre-Application",
+   "units": 6
+  },
+  "hand-30th-ray-apartments": {
+   "permits": {},
+   "status": "Pre-Application",
+   "units": 4
+  },
   "hand-3626-e-25th": {
    "permits": {
     "B2601015BLDR": "CO Final"
@@ -5453,6 +5590,11 @@
    "permits": {},
    "status": "Approved",
    "units": 4
+  },
+  "hand-6th-bishop-apartments": {
+   "permits": {},
+   "status": "Pre-Application",
+   "units": 85
   },
   "hand-721-s-ivory": {
    "permits": {
@@ -5502,10 +5644,20 @@
    "status": "Complete",
    "units": 12
   },
+  "hand-augusta-6-plexes-2": {
+   "permits": {},
+   "status": "Pre-Application",
+   "units": 12
+  },
   "hand-broadway-apartments": {
    "permits": {},
    "status": "Applied",
    "units": 18
+  },
+  "hand-cozza-terrace": {
+   "permits": {},
+   "status": "Pre-Application",
+   "units": 33
   },
   "hand-desmet-student-housing": {
    "permits": {
@@ -5524,6 +5676,16 @@
    "status": "Pre-Application",
    "units": 60
   },
+  "hand-howard-street-apartments": {
+   "permits": {},
+   "status": "Pre-Application",
+   "units": 85
+  },
+  "hand-kodiak-vanetta-apartments": {
+   "permits": {},
+   "status": "Pre-Application",
+   "units": 16
+  },
   "hand-legacy-co-khinda-apartments": {
    "permits": {
     "B2610907BLDC": "Issued"
@@ -5531,10 +5693,20 @@
    "status": "Approved",
    "units": 3
   },
+  "hand-lidgerwood-apartments": {
+   "permits": {},
+   "status": "Pre-Application",
+   "units": 27
+  },
   "hand-lyons-multi-family": {
    "permits": {},
    "status": "Applied",
    "units": 78
+  },
+  "hand-martin-street-duplexes": {
+   "permits": {},
+   "status": "Pre-Application",
+   "units": 6
   },
   "hand-misty-townhomes": {
    "permits": {
@@ -5543,12 +5715,27 @@
    "status": "Pre-Application",
    "units": 16
   },
+  "hand-monroe-lofts": {
+   "permits": {},
+   "status": "Pre-Application",
+   "units": 11
+  },
+  "hand-north-wall-multi-family": {
+   "permits": {},
+   "status": "Pre-Application",
+   "units": 46
+  },
   "hand-palouse-landing-8-fourplexes": {
    "permits": {
     "B25M0071PDEV": "Final"
    },
    "status": "Pre-Application",
    "units": 32
+  },
+  "hand-riverpoint-multi-family": {
+   "permits": {},
+   "status": "Pre-Application",
+   "units": 25
   },
   "hand-sanson-6-plexes-2": {
    "permits": {},
@@ -5571,10 +5758,38 @@
    "status": "Pre-Application",
    "units": 32
   },
+  "hand-summit-view-townhouses-31": {
+   "permits": {},
+   "status": "Pre-Application",
+   "units": 31
+  },
   "hand-the-james-apartments-cou-addition": {
    "permits": {},
    "status": "Applied",
    "units": 140
+  },
+  "hand-thor-project-8-fourplexes": {
+   "permits": {
+    "B2418565DEMO": "Final",
+    "B2418569DEMO": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 32
+  },
+  "hand-varner-townhouses": {
+   "permits": {},
+   "status": "Pre-Application",
+   "units": 6
+  },
+  "hand-west-15th-low-intensity-development": {
+   "permits": {},
+   "status": "Pre-Application",
+   "units": 8
+  },
+  "hand-west-2nd-avenue-apartments": {
+   "permits": {},
+   "status": "Pre-Application",
+   "units": 12
   },
   "mfte-1728-e-hartson-ave": {
    "permits": {},
