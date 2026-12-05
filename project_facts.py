@@ -249,6 +249,11 @@ def field_value(field, p):
     return body + note
 
 
+# Who's behind it, in order. Owner and Builder only appear when no developer
+# is listed (owners.py, issue 157).
+PEOPLE = ("Developer", "Owner", "Builder", "Owner and builder", "Architect")
+
+
 def spec_section(sid, title, rows, extra="", summary="", figure=""):
     """One section: heading, an optional one-sentence summary (and a small
     figure under it), rows, extras."""
@@ -691,7 +696,7 @@ def body(p, links, meta=None, built_at="", today="", extra=None):
     building_labels = ["Building type", "Housing units", "Stories", "Floor area", "Parking stalls", "Estimated cost"]
     building = [row(x) for x in building_labels]
     people = []
-    for label in ("Developer", "Architect"):
+    for label in PEOPLE:
         r = row(label)
         if r:
             mine = [x for x in p.get("people") or [] if x.get("role") == label]
@@ -734,7 +739,7 @@ def body(p, links, meta=None, built_at="", today="", extra=None):
         plain("Permit numbers", ", ".join(p.get("permitNumbers") or [])) if not has_permits and p.get("permitNumbers") else None,
     ]
     others = [row(f.get("label")) for f in p.get("fields") or []
-              if f.get("label") not in used and f.get("label") not in building_labels + ["Developer", "Architect", "Stage"]]
+              if f.get("label") not in used and f.get("label") not in building_labels + list(PEOPLE) + ["Stage"]]
 
     btype = p.get("buildingType")
     kicker = " · ".join(x for x in [
@@ -766,7 +771,9 @@ def body(p, links, meta=None, built_at="", today="", extra=None):
         spec_section("incentives", "Incentives", incentives,
                      '<p class="source psec__src">From City Council agendas, the Official Gazette and city reports. '
                      f'{gloss("incentives", "How incentives work")}.</p>') if incentives else "",
-        spec_section("people", "Who’s behind it", people),
+        spec_section("people", "Who’s behind it", people,
+                     section_sources(["owner and builder from the City of Spokane’s permit reports and incentive contracts"])
+                     if any(fields.get(x) for x in ("Owner", "Builder", "Owner and builder")) else ""),
         spec_section("progress", "Progress", progress,
                      timeline(p) + permits_table(p) + changes_list((extra or {}).get("changes"), (extra or {}).get("since", "")),
                      extra["pace"] if extra and "pace" in extra else e(progress_summary(p, today))),
