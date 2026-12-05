@@ -1776,7 +1776,14 @@ function projectPage(project, stage, color) {
     const f = project.fields.find((x) => x.label === label);
     return f ? personRow(project, [label, escapeHtml(f.value)])[1] : "";
   });
-  const by = [people[0] ? `By ${people[0]}` : "", people[1] ? `${people[0] ? "designed by" : "Designed by"} ${people[1]}` : ""]
+  // No developer listed: the owner and builder from permit records (issue 157).
+  const plain = (label) => escapeHtml((project.fields.find((x) => x.label === label) || {}).value || "");
+  const both = people[0] ? "" : plain("Owner and builder");
+  const owner = people[0] ? "" : plain("Owner");
+  const builder = people[0] ? "" : plain("Builder");
+  const by = [people[0] ? `By ${people[0]}` : "", both ? `Owner and builder: ${both}` : "", owner ? `Owner: ${owner}` : "",
+    builder ? `${owner ? "built by" : "Built by"} ${builder}` : "",
+    people[1] ? `${people[0] || both || owner || builder ? "designed by" : "Designed by"} ${people[1]}` : ""]
     .filter(Boolean).join(" · ");
   return `
     <p class="kicker pkicker">${kicker}</p>

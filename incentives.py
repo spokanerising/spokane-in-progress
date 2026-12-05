@@ -329,6 +329,8 @@ def attach(p, row):
     if row["program"] == "mfte":
         p["mfteContract"] = {"date": row.get("date", ""), "units": row.get("units"),
                              "exemption": to_int(row.get("term")), "url": row.get("source_url", "")}
+    if row.get("applicant"):             # owners.py: Owner when no developer is listed (issue 157)
+        p.setdefault("_applicants", []).append(row["applicant"])
     if row.get("source_url") and row["source_url"] not in p.setdefault("sourceUrls", []):
         p["sourceUrls"].append(row["source_url"])
     if row.get("units") and _fill_units(p, row["units"], "city " + label) and not p.get("autoAdded"):
