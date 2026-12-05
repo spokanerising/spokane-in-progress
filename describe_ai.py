@@ -87,6 +87,8 @@ def not_counts(text):
     (= single-family) and "one" as a pronoun ("one with 12 homes")."""
     t = (text or "").lower()
     t = re.sub(r"\bone[- ]family\b", "single-family", t)
+    t = re.sub(r"\b(" + "|".join(WORDS) + r")\s*\(\d+\)", r"\1", t)     # legal style: "two (2)"
+    t = re.sub(r"\b[a-z]+-\d+\b", " ", t)                                   # codes like OT-FIRE-26
     return re.sub(r"\bone(?=\s+(with|of|and|another|each)\b)", " ", t)
 
 
@@ -125,7 +127,7 @@ def counted(text):
     for piece in re.findall(r"[\w$.,-]+", not_counts(text)):
         # A building type said twice ("New Duplex ... New Duplex", "6-Plex
         # New 6-Plex") is one fact, so plex words count once (as a set).
-        if re.search(r"plex(es)?$", piece, re.I):
+        if re.search(r"plex(es)?\W*$", piece, re.I):
             continue
         for n in numbers(piece):
             c[n] += 1
@@ -162,7 +164,21 @@ def looks_like_address(name):
     return bool(re.match(r"^\d+\s+\w", (name or "").strip()))
 
 
-def check(source, output, name=None, suggested=None):
+STREET = r"\d{1,6}\s+(?:[NSEW]|north|south|east|west)\.?\s+\w+(?:\s+(?:st|street|ave|avenue|rd|road|blvd|ln|lane|ct|court|dr|drive|pl|place|way|trail|pkwy)\b\.?)?"
+
+
+def strip_names(source, name=None, suggested=None, address=None):
+    """The city's text without what the model is told to cut, or may drop
+    because the page shows it: the project's name, a name it found, the
+    address and any other street address ("1830 E 5th Fourplex")."""
+    t = source
+    for n in (suggested, name, address):
+        if n:
+            t = re.sub(re.escape(n), " ", t, count=1, flags=re.I)
+    return re.sub(STREET, " ", t, flags=re.I)
+
+
+def check(source, output, name=None, suggested=None, address=None):
     """None if the rewrite can be used, else the reason it can't."""
     out = (output or "").strip()
     if not out:
@@ -181,21 +197,17 @@ def check(source, output, name=None, suggested=None):
         m = re.search(pat, out, re.I)
         if m and not re.search(src_pat, source, re.I):
             return f"added word: {m.group(0)!r}"
-    have, got = numbers(source), numbers(out)
+    trimmed = strip_names(source, name, suggested, address)
+    have, got = numbers(trimmed), numbers(out)
     # A number the city gives twice ("a 4-lot plat for 4 new homes") must
     # appear twice: one copy dropped is a dropped fact. Repeated whole lines
     # are the exception, folded into one ("three buildings, each...").
-    # ...not counting a name the model was told to cut ("Cook St 6-Plex New 6-Plex").
-    trimmed = source
-    for n in (suggested, name):
-        if n:
-            trimmed = re.sub(re.escape(n), " ", trimmed, count=1, flags=re.I)
     counts_in, counts_out = counted(trimmed), counted(out)
     short = [n for n in counts_in if counts_out.get(n, 0) < counts_in[n]]
     missing = have - got
     if short and not missing and parts(source) <= 1:
         missing = set(short)
-    extra = got - have
+    extra = got - numbers(source)   # a number from the name or address may stay
     if extra == {str(parts(source))} and parts(source) > 1:
         extra = set()
     if missing:
@@ -321,7 +333,7 @@ def rewrite(p, model, cache, ask=cloudflare, budget=None):
     k = key(model, name, source)
     if k in cache:
         r = cache[k]
-        r["reason"] = check(source, r["output"], name, r.get("name"))   # the checks may have changed since
+        r["reason"] = check(source, r["output"], name, r.get("name"), p.get("address"))   # the checks may have changed since
         return r
     if budget is not None:
         if budget[0] <= 0:
@@ -343,7 +355,7 @@ def rewrite(p, model, cache, ask=cloudflare, budget=None):
         suggested = None
     entry = {"model": model, "prompt": PROMPT_VERSION, "source": source, "projectName": name,
              "raw": reply.strip()[:600], "output": text, "name": suggested,
-             "reason": check(source, text, name, suggested),
+             "reason": check(source, text, name, suggested, p.get("address")),
              "at": datetime.date.today().isoformat()}
     cache[k] = entry
     return entry

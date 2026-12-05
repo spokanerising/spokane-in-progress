@@ -127,4 +127,12 @@ check(D.check("New 3 Bedroom SFR - One family house detached with garage.", "A n
 check(D.check("New 3 story, 12 unit apartment building. New 3 story, 10 unit apartment building.",
               "Two new three-story apartment buildings, one with 12 homes and one with 10 homes.") is None, "one as a pronoun")
 
+check(D.check("1830 E 5th Fourplex New construction. Fourplex.", "A new fourplex.", "5th Avenue Fourplex") is None, "a street address may go")
+check(D.check("720 S Lincoln Place Duplex to Triplex COU Convert basement.", "A change of use converting a duplex into a triplex.", "x", None, "720 S Lincoln Pl") is None, "the address may go")
+check(D.check("007 Project A 2 leveled parking garage.", "A two-level parking garage.", "007 Project") is None, "the project name's numbers may go")
+check(D.check("OT-FIRE-26 Build a new 4 to 6 unit development.", "A new development with four to six homes.") is None, "codes aren't counts")
+check(D.check("One (1) 8-unit building; two (2) 3-unit buildings.", "One eight-unit building and two three-unit buildings.") is None, "legal-style numbers count once")
+check(D.check("1830 E 5th Fourplex New fourplex.", "A new fourplex at 1830 E. 5th Ave.") is None, "an address kept is fine")
+check(D.check("New 4 unit building.", "A new building with four homes at 1830 E 5th Ave.") == "added number 5, 1830", "an address not in the text is added")
+
 print(f"test_describe_ai: {ok} checks passed")
