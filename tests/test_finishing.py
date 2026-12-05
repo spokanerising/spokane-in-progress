@@ -77,7 +77,7 @@ with sync_playwright() as pw:
     pg.emulate_media(media="print")
     vis = lambda sel: pg.eval_on_selector(sel, "e => getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().height > 0")
     check(not vis(".mapwrap") and not vis(".panel") and not vis(".masthead") and not vis(".detail__bar"), "print: map, list and buttons hidden")
-    check(vis("#detail") and vis("#detail-body h2"), "print: the project shows")
+    check(vis("#detail") and vis("#detail-body > h2"), "print: the project shows")
     after = pg.eval_on_selector("#detail", "e => getComputedStyle(e, '::after').content")
     check(f"/p/{pid}/" in after, f"print: page address at the foot {after}")
     pg.pdf(path=os.path.join(SHOTS, "print-project.pdf"))

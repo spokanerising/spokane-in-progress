@@ -109,9 +109,7 @@ import pages
 pages.write_all(P, site, SITE, data.get("totals"), data.get("streetViewKey"), (data.get("builtAt") or "")[:10])
 
 def full(page):
-    """Open Full details and wait for it."""
-    page.mouse.move(2, 2)
-    page.locator("#pfull-open").click()
+    """Wait for the full details, which load with the panel (issue 164 follow-up)."""
     page.wait_for_selector("#pfull .pfull__body")
 
 with sync_playwright() as pw:
@@ -124,11 +122,9 @@ with sync_playwright() as pw:
     pg.on("request", lambda r: tiles.append(r.url) if "arcgisonline" in r.url else None)
 
     pg.goto(f"{SITE}/?p={big['id']}")
-    pg.wait_for_selector("#pfull-open")
-    check(pg.locator("#pfull").is_hidden() and pg.locator("#detail-body .psec").count() == 0, "the lean panel: no sections until Full details")
-    check("Permits" in pg.locator("#pfull-open").inner_text(), pg.locator("#pfull-open").inner_text())
     full(pg)
-    check(pg.evaluate("location.pathname") == f"/p/{big['id']}/", "Full details: the project page's address")
+    check(pg.locator("#pfull-open").count() == 0 and pg.locator("#detail-body .psec").count() >= 2, "a pin opens the full details straight away")
+    check(pg.evaluate("location.search") == f"?p={big['id']}", "the map's address while a project is open")
 
     # Top of the page.
     kicker = pg.locator(".pkicker").inner_text()
@@ -237,7 +233,7 @@ with sync_playwright() as pw:
 
     # An empty section doesn't appear.
     pg.goto(f"{SITE}/?p={plain['id']}")
-    pg.wait_for_selector("#pfull-open"); full(pg)
+    full(pg)
     check(pg.locator("#people").count() == 0, "no 'Who's behind it' without developer, architect or cost")
 
     # A project with its own image: Image and Satellite tabs, the image first,
@@ -268,7 +264,7 @@ with sync_playwright() as pw:
 
     # A PDF with a thumbnail.
     pg.goto(f"{SITE}/?p={docp['id']}")
-    pg.wait_for_selector("#pfull-open"); full(pg)
+    full(pg)
     pg.wait_for_selector(".doc--thumb")
     check(pg.locator(".doc__thumb").get_attribute("src") == "/og-card.png", "thumbnail shown")
     check("12 pages · PDF" in pg.locator(".doc").inner_text(), pg.locator(".doc").inner_text())
@@ -293,41 +289,26 @@ with sync_playwright() as pw:
     check(w[0] <= w[1], f"no sideways scroll in the project {w}")
     m.screenshot(path=os.path.join(SHOTS, "project-phone.png"), full_page=True)
 
-    # Full details in place (issue 164): open, Back, Escape, the section links,
-    # the sheet on phones, the wider panel on desktops.
-    m.goto(f"{SITE}/?p={big['id']}"); m.wait_for_selector("#pfull-open")
+    # Full details in place (issue 164 follow-up): loaded straight away, headings pinned
+    # under the bar, the sheet half way up on phones, a wide panel on desktops.
+    m.goto(f"{SITE}/?p={big['id']}"); full(m)
     check(m.evaluate("document.body.dataset.dsheet") == "half", "a project opens half way up")
-    full(m)
-    check(m.evaluate("document.body.dataset.dsheet") == "full" and m.evaluate("location.pathname") == f"/p/{big['id']}/", "phone: full height, page address")
-    check(m.locator("#detail-less").is_visible() and m.locator("#detail-less").inner_text().strip() == "Map", "‹ Map on phones")
-    m.locator(".psnav a", has_text="Site").click(); m.wait_for_timeout(900)
-    check(m.locator('.psnav a[aria-current="true"]').inner_text() == "Site", "the section being read is marked")
-    nav = m.locator(".psnav").bounding_box(); bar = m.locator(".detail__bar").bounding_box()
-    check(abs(nav["y"] - (bar["y"] + bar["height"])) < 3, f"section links pinned under the bar {nav['y']} {bar}")
-    m.locator("#detail-less").click(); m.wait_for_timeout(400)
-    check(m.locator("#pfull").is_hidden() and m.evaluate("document.body.dataset.dsheet") == "half"
-          and m.evaluate("location.search") == f"?p={big['id']}", "‹ Map: back to the lean panel, half way up")
-    full(m); m.go_back(); m.wait_for_timeout(400)
-    check(m.locator("#pfull").is_hidden() and not m.locator("#detail").is_hidden(), "Back: the lean panel, project still open")
-    m.go_forward(); m.wait_for_selector("#pfull .pfull__body")
-    check(m.locator("#pfull").is_visible(), "Forward: Full details again")
+    check(m.locator(".psnav").count() == 0 and m.locator("#detail-less").count() == 0, "no section links, no ‹ Map")
+    m.evaluate("document.querySelector('#detail .detail__handle, #detail-handle').click()"); m.wait_for_timeout(400)
+    sec = m.locator("#site")
+    m.evaluate("s => { const d = document.getElementById('detail'); d.scrollTop += s.getBoundingClientRect().top - d.getBoundingClientRect().top + 80; }", sec.element_handle())
+    m.wait_for_timeout(150)
+    hed = m.locator("#site .psec__hed").bounding_box(); bar = m.locator(".detail__bar").bounding_box()
+    check(abs(hed["y"] - (bar["y"] + bar["height"])) < 3, f"section heading pinned under the bar {hed['y']} {bar}")
 
-    pg.goto(f"{SITE}/?p={big['id']}"); pg.wait_for_selector("#pfull-open")
-    w0 = pg.locator("#detail").bounding_box()["width"]
-    full(pg)
-    check(pg.locator("#detail").bounding_box()["width"] > w0 + 60, "desktop: the panel widens")
-    check(pg.evaluate("document.activeElement.classList.contains('pfull__body')"), "focus moves into Full details")
-    check(pg.locator("#detail-less").inner_text().strip() == "Show less", "Show less on desktops")
+    pg.goto(f"{SITE}/?p={big['id']}"); full(pg)
+    check(pg.locator("#detail").bounding_box()["width"] >= 500, "desktop: a wide panel")
     check(pg.locator("#pfull .gloss").count() > 0 and pg.locator("#pfull a.gterm").count() == 0, "glossary terms open their cards in the panel")
     pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
-    check(pg.locator("#pfull").is_hidden() and not pg.locator("#detail").is_hidden(), "Escape: back to the lean panel")
-    check(pg.evaluate("document.activeElement.id") == "pfull-open", "focus returns to Full details")
-    pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
-    check(pg.locator("#detail").is_hidden(), "a second Escape closes the project")
+    check(pg.locator("#detail").is_hidden(), "Escape closes the project")
     # A load that fails says so and links to the page.
     pg.route(f"**/p/{plain['id']}/full.html", lambda r: r.fulfill(status=503, body=""))
-    pg.goto(f"{SITE}/?p={plain['id']}"); pg.wait_for_selector("#pfull-open"); pg.mouse.move(2, 2)
-    pg.locator("#pfull-open").click(); pg.wait_for_selector(".pfull__note a")
+    pg.goto(f"{SITE}/?p={plain['id']}"); pg.wait_for_selector(".pfull__note a")
     check(pg.locator(".pfull__note a").get_attribute("href") == f"/p/{plain['id']}/", "failed load: a link to the page")
 
     check(not errors, f"page errors: {errors}")

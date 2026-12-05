@@ -88,12 +88,11 @@ with sync_playwright() as pw:
         page.close()
         # 2. The map's panel with Full details open (issue 164, phase 2).
         pg.mouse.move(5, 5)   # off the panel, so no glossary card opens under the pointer
-        pg.locator("#pfull-open").click()
-        pg.wait_for_selector("#pfull .pfull__body")
+        pg.wait_for_selector("#pfull .pfull__body")   # loads with the panel (issue 164 follow-up)
         views.append(("Full details", norm(pg.evaluate("document.querySelector('#detail').textContent")),
                       set(pg.evaluate("[...document.querySelectorAll('#detail a')].map(a => a.getAttribute('href'))")),
                       set(norm(x) for x in pg.evaluate("[...document.querySelectorAll('#detail .specs dt')].map(d => d.textContent)"))))
-        pg.keyboard.press("Escape"); pg.wait_for_selector("#pfull", state="hidden")
+        pg.keyboard.press("Escape"); pg.wait_for_selector("#detail", state="hidden")
         for where, text, hrefs, dts in views:
             for label in panel["dt"]:
                 want = F.LABELS.get(norm(label), norm(label))

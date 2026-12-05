@@ -83,7 +83,6 @@ with sync_playwright() as pw:
     with_facts = next((p for p in P if p.get("zone") and p.get("transitMiles") is not None), None)
     if with_facts:
         pg.goto(f"{SITE}/?p={with_facts['id']}")
-        pg.mouse.move(2, 2); pg.locator("#pfull-open").click()   # Full details (issue 164)
         pg.wait_for_selector("#site .specs")
         quiet = pg.locator("#site .specs").inner_text() + pg.locator("#neighborhood .specs").inner_text()
         check("ZONING" in quiet.upper() and "FREQUENT TRANSIT" in quiet.upper(), "project page shows zoning and transit")

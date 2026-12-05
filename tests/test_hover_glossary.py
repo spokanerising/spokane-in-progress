@@ -98,7 +98,7 @@ with sync_playwright() as pw:
     gid = pg.evaluate("""() => state.projects.find(p => (p.permits || []).some(x => /^final/i.test(x.status)) && p.buildingType === 'Townhomes'
         || (p.permits || []).some(x => /^final/i.test(x.status)))?.id""")
     pg.evaluate("(id) => select(id, false)", gid)
-    pg.wait_for_selector("#pfull-open"); pg.mouse.move(2, 2); pg.locator("#pfull-open").click(); pg.wait_for_selector("#pfull .pfull__body")   # Full details (issue 164)
+    pg.wait_for_selector("#pfull .pfull__body")   # full details load with the panel (issue 164 follow-up)
     pg.wait_for_selector("#detail:not([hidden]) .ptable")
     check(pg.locator("#detail .track__label .gloss").count() == 1, "the stage is a term")
     final = pg.locator('#detail .ptable .gloss[data-gloss="finaled"]').first
