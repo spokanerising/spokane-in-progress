@@ -32,6 +32,9 @@ check(so.is_housing_building(b("Commercial Building New", "Liberty Apartments", 
 check(not so.is_housing_building(b("Commercial Building New", "Garage Bldg 1", "Detached 6 unit garage")), "a garage with 6 units isn't homes")
 check(so.is_housing_building(b("Commercial Building Remodel", "Collins Apartments Phase 1 - 2nd & 3rd floor build out")), "a remodel building out apartments")
 check(not so.is_housing_building(b("Commercial Building Remodel", "Apartment bathroom remodel")), "a bathroom remodel isn't")
+r = lambda title, desc: {"type": "Residential Building Permit", "title": title, "description": desc}
+check(so.is_housing_building(r("New Duplex - Owner Builder", "New duplex with attached garages and a deck addition")), "a new duplex, whatever the description adds")
+check(not so.is_housing_building(r("**VOID** Residential Basement Remodel and x3 Egress Windows", "")), "a basement remodel isn't")
 check(so.outcome_of("Plan Review Extended") == "applied" and so.outcome_of("Expired") == "dead"
       and so.outcome_of("CO Final") == "built" and so.outcome_of("Issued") == "issued", "outcomes")
 

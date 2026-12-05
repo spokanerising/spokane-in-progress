@@ -214,4 +214,11 @@ for src in ("city weekly permit report", "edited by hand on 2026-11-28"):
 q = {"units": 3, "unitsSource": "SEPA environmental checklist", "fields": []}
 check(incentives._fill_units(q, 4, "city MFTE contract") and q["units"] == 4, "a contract over a SEPA checklist")
 
+# --- the city's old name for residential permits (issue 194) ------------------------------------
+write("RecordList20261205.csv", BLD, [
+    ["03/02/2021", "B2100001BLDR", "Residential (New, Addition, Alteration or Change of Use)", "New Duplex",
+     "New duplex", "12 E X AVE, SPOKANE WA", "", "CO Final"]])
+got = {r["id"]: r for r in accela.read_file(os.path.join("ex", "RecordList20261205.csv"))}
+check(got["B2100001BLDR"]["type"] == "Residential Building Permit", "the old residential type name reads as today's")
+
 print(f"{ok} checks passed")

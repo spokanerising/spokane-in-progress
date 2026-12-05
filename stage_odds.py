@@ -49,6 +49,7 @@ SINGLE_HOUSE = re.compile(r"\bSFR\b|single[- ]family (?:home|house|residence|dwe
 MULTI = re.compile(r"duplex|plex\b|town ?h|apartment|multi[- ]?family|units|condo|cottage|row ?house|stacked", re.I)
 # A remodel that builds out apartments ("Collins Apartments Phase 1 - 2nd & 3rd floor build out").
 BUILD_OUT = re.compile(r"apartments?\b.{0,40}\b(?:build ?-?out|buildout|floor build)|\b(?:build ?-?out|create)\b.{0,30}\b(?:apartments|units|dwelling)", re.I)
+REPAIR = re.compile(r"remodel|basement|egress|repair|re-?roof|siding|windows?\b|\*\*void", re.I)
 STREET_WORDS = {"AVENUE": "AVE", "AV": "AVE", "STREET": "ST", "ROAD": "RD", "DRIVE": "DR", "BOULEVARD": "BLVD",
                 "LANE": "LN", "COURT": "CT", "PLACE": "PL", "PARKWAY": "PKWY", "HIGHWAY": "HWY", "CIRCLE": "CIR"}
 
@@ -99,7 +100,12 @@ def is_housing_building(rec):
     if not text:
         return False
     if t == "Residential Building Permit":
-        return cr.kind_of({"type": t, "notes": text}) == "building" and not cr.LEGALIZE.search(text)
+        # The title says what it is ("New Duplex"); the long description often
+        # mentions an addition or garage beside the new homes.
+        short = " ".join(x for x in (rec.get("title"), rec.get("notes")) if x) or text
+        if REPAIR.search(short):
+            return False
+        return cr.kind_of({"type": t, "notes": short}) == "building" and not cr.LEGALIZE.search(text)
     if t == "Commercial Building Remodel":
         if not (accela.CONVERSION.search(text) or cr.REUSE.search(text) or BUILD_OUT.search(text)):
             return False
