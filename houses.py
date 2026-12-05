@@ -10,7 +10,8 @@ ADU. This module sorts them, first match wins:
   2. Townhouse / attached permits: not handled here (build.py groups them).
   3. A new house and a new ADU on one permit, or on one parcel within a year:
      one "House + ADU" project of two homes, with a page.
-  4. A new ADU on its own (added to an existing home): the ADUs layer.
+  4. A new ADU on its own (added to an existing home, including one made
+     inside an existing building or permitted after the fact): the ADUs layer.
   5. A new detached house (an infill lot or a long-plat lot): the Houses
      layer, one dot at its own address.
 
@@ -42,6 +43,14 @@ NOT_NEW = re.compile(
     r"|duplex conversion|conversion of sfr|back to garage|adult family|finished basement|show ?room"
     r"|remodel(?!ing\b)(?!.*\badu\b)|legacy co|legaliz|retro", re.I)   # "REMODELING LLC" is a builder's name
 ATTACHED = re.compile(r"town ?h|town home|house attached|zero lot|duplex|plex\b", re.I)
+# An ADU made inside a building that's already there (a basement, a garage
+# loft), or permitted after the work started ("retroactive"), is still a new
+# home (Dec. 4, 2026 decision). These win over NOT_NEW; work on an ADU that
+# already exists (a repair, a ramp, a remodel, turning one back) doesn't.
+ADU_MADE = re.compile(
+    r"\b(?:new|create|creating|convert(?:ed|ing)?|conversion|cou)\b.{0,40}\badus?\b"
+    r"|\badus?\b.{0,20}\bconversion\b|\bretroactive\b.{0,20}\badu\b|\bbasement adu\b", re.I)
+ADU_WORK = re.compile(r"back to garage|\bramp\b|repair|remodel(?!ing\b)|adu to sfr|\bdecrease\b", re.I)
 FIRE = re.compile(r"\bot-?fire", re.I)
 REISSUE = re.compile(r"(?:finish|complete)\D{0,30}(B\d{7}[A-Z]{4})", re.I)
 
@@ -75,8 +84,11 @@ def kind_of(record):
     if record.get("type") != "Residential Building Permit":
         return None
     notes = record.get("notes") or ""
-    if NOT_NEW.search(notes) or ATTACHED.search(notes):
+    if ATTACHED.search(notes):
         return None
+    if NOT_NEW.search(notes):
+        made = ADU_MADE.search(notes) and not ADU_WORK.search(notes) and not HOUSE.search(notes)
+        return "adu" if made else None
     house, adu = bool(HOUSE.search(notes)), bool(ADU.search(notes))
     if house and adu:
         return "house+adu"
