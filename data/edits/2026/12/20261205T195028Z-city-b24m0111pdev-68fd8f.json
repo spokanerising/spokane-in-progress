@@ -1,0 +1,17 @@
+{
+  "project": "city-b24m0111pdev",
+  "permits": [
+    "B24M0111PDEV",
+    "Z26-347BLA"
+  ],
+  "at": "2026-12-05T19:50:28Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "description": "Twelve One-bedroom apartments over three levels with four units per floor. The ground level has a Type 'A' unit with three Type 'B' units. The site will have a security fence around it with gate access for the residents."
+  },
+  "was": {
+    "description": "One 31 Baldwin Apartments Twelve One-bedroom apartments over three levels with four units per floor. The ground level has a Type 'A' unit with three Type 'B' units. The site will have a security fence around it with gate access for the residents."
+  },
+  "unset": [],
+  "note": ""
+}
