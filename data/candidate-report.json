@@ -130,7 +130,8 @@
   "reviewBy": "2026-12-16"
  },
  "byType": {
-  "House + ADU": 14,
+  "House + ADU": 1,
+  "ADU": 13,
   "Townhomes": 2,
   "other": 52
  }
