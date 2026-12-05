@@ -22,7 +22,8 @@ Rules:
 - Files are applied oldest first; for each field the latest edit wins.
 - Edits are permanent: nothing the build finds later overrides them, with two
   exceptions. The city's records can still move a stage FORWARD from the one
-  you set (never back, and never off Stalled). And units (issue 145): if the
+  you set (never back). A project you mark Stalled comes back only when the
+  city files something new after the day you marked it (stalls.py, issue 194). And units (issue 145): if the
   city reports a number of homes it had NEVER reported before your edit, the
   city's number is shown, and /admin/ lists it under "Unit updates" with a
   Keep button. If the city goes back to a number it had reported before your
@@ -337,7 +338,7 @@ def apply_to(project, values, dates, stage_rank, was=None, city_units=None, upda
             continue
         if key == "status":
             # The city can move it forward from your stage, never back or off Stalled.
-            if value != "Stalled" and city_stage and stage_rank(city_stage) > stage_rank(value):
+            if value != "Stalled" and city_stage and city_stage != "Stalled" and stage_rank(city_stage) > stage_rank(value):
                 if project.get("status") != city_stage:
                     project["status"] = city_stage
                     project["stageSource"] = "city permit records (moved forward from your edit)"
