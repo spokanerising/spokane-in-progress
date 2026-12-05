@@ -71,6 +71,23 @@
     </table>
   </section>
 
+  <section aria-labelledby="accela-h" id="accela">
+    <h2 id="accela-h">Accela exports</h2>
+    <p class="admin__lede">Once a month, search each record type on the <a href="https://aca.spokanepermits.org/CitizenAccess/"
+      target="_blank" rel="noopener">permit portal</a> and press <b>Download results</b>. Upload the CSV here as is. The site
+      keeps every record it has seen, reads homes from descriptions, fills blanks and sends housing it hasn't seen to
+      <a href="#review-h">To review</a>.</p>
+    <form class="admin__rep" id="acc-form" novalidate>
+      <label class="admin__field">CSV from the portal <input type="file" id="acc-file" accept=".csv,text/csv" multiple></label>
+      <button type="submit" class="btn btn--ink" id="acc-send" disabled>Upload</button>
+    </form>
+    <p class="admin__note" id="acc-msg" role="status"></p>
+    <table class="admin__table" id="acc-table" hidden>
+      <thead><tr><th scope="col">Record type</th><th scope="col">Records</th><th scope="col">Newest export</th></tr></thead>
+      <tbody id="acc-rows"></tbody>
+    </table>
+  </section>
+
   <section aria-labelledby="reports-h">
     <h2 id="reports-h">Permit reports</h2>
     <p class="admin__repstatus" id="rep-status">Loading…</p>
@@ -583,6 +600,42 @@
     }
   } catch {}
   tally();
+
+  // ---- Accela exports (issue 158) -------------------------------------------------------
+  const accFile = $("acc-file"), accSend = $("acc-send");
+  const accReady = () => { accSend.disabled = !email || !accFile.files.length; };
+  accFile.addEventListener("change", accReady);
+  $("acc-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (accSend.disabled) return;
+    const files = [...accFile.files], done = [], failed = [];
+    accSend.disabled = true; accSend.textContent = "Uploading…"; $("acc-msg").textContent = "";
+    for (const file of files) {
+      try {
+        if (file.size > 10 * 1024 * 1024) throw new Error("over 10 MB");
+        const res = await fetch(`/api/report?${new URLSearchParams({ kind: "accela", name: file.name })}`,
+          { method: "POST", credentials: "same-origin", headers: { "content-type": "text/csv" }, body: file });
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(body.error || `HTTP ${res.status}`);
+        done.push(file.name);
+      } catch (err) { failed.push(`${file.name}: ${err.message}`); }
+    }
+    $("acc-msg").textContent = [done.length ? `Uploaded ${done.length} file${done.length === 1 ? "" : "s"}. The site reads them in a few minutes.` : "",
+      failed.length ? `Couldn't upload ${failed.join("; ")}` : ""].filter(Boolean).join(" ");
+    $("acc-form").reset(); accSend.textContent = "Upload"; accReady();
+  });
+  try {
+    const acc = await get("/data/accela-exports.json");
+    const types = Object.entries(acc.types || {}).sort((a, b) => b[1].records - a[1].records);
+    if (types.length) {
+      $("acc-table").hidden = false;
+      $("acc-rows").innerHTML = types.map(([t, v]) => {
+        const age = Math.round((Date.now() - new Date(`${v.asOf}T12:00:00`)) / 864e5);
+        return `<tr><td>${esc(t)}</td><td>${v.records.toLocaleString()}</td><td>${esc(v.asOf)}${age > 35
+          ? ` <span class="admin__due">${age} days ago</span>` : ""}</td></tr>`;
+      }).join("");
+    }
+  } catch {}
 
   // ---- Housekeeping --------------------------------------------------------------------
   try {

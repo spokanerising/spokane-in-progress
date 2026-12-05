@@ -50,6 +50,7 @@ import plats
 import houses
 import incentives
 import sepa
+import accela
 
 # Hand-curated projects, one JSON file each (formerly rows of the Google Sheet).
 PROJECTS_DIR = os.path.join("data", "projects")
@@ -443,12 +444,26 @@ PERMIT_UNITS_PATH = os.path.join("data", "permit-units.csv")
 NOT_ON_SITE_PATH = os.path.join("data", "housing-permits-not-on-site.csv")
 
 
+# A permit that picks up another's work ("New 29 unit apartments building
+# **Commence and complete work from permit B2310948BLDC**"): the weekly report
+# counted its homes on the first permit and lists 0 here (Great Northern Flats).
+CARRIES_ON = re.compile(r"(?:replace|commence and complete work from|re-?issue of|renewal of|continuation of)"
+                        r"\s+(?:permit\s+)?B\d{7}", re.I)
+
+
 def load_city_permits():
     try:
         with open(PERMIT_UNITS_PATH, encoding="utf-8", newline="") as handle:
-            return {row["permit"].upper(): row for row in csv.DictReader(handle)}
+            rows = {row["permit"].upper(): row for row in csv.DictReader(handle)}
     except OSError:
         return {}
+    for row in rows.values():
+        text = f"{row.get('brief_description', '')} {row.get('detailed_description', '')}"
+        if row.get("units") == "0" and CARRIES_ON.search(text):
+            n = cr.units_from_notes({"notes": row.get("detailed_description", ""), "type": ""})
+            if n and n >= 2:
+                row["units"], row["units_from"] = str(n), "description"
+    return rows
 
 
 def is_building_permit(permit):
@@ -684,7 +699,9 @@ def annotate(records, weekly, monthly=None):
             units = int(row["units"])
             if r["kind"] == "other" and units >= 2:
                 r["kind"] = "building"   # e.g. a residential permit worded unusually
-        r["housing"] = r["kind"] in ("building", "predev") and (r["monthly"] or cr.is_housing(r, units))
+        r["housing"] = r["kind"] in ("building", "predev") and (
+            r["monthly"] or cr.is_housing(r, units)
+            or bool(r.get("fullNotes")) and cr.is_housing({"notes": r["fullNotes"], "type": r["type"]}, units))
 
 
 def by_parcel_index(records):
@@ -859,6 +876,12 @@ def city_projects(records, by_parcel, weekly, claimed_ids, claimed_parcels,
             continue
         first = sorted(own, key=lambda r: (r["opened"], r["id"]))[0]
         pid = "city-" + first["id"].lower()
+        # Keep a project's id (its link, its history, edits made to it) when a
+        # newly counted older record joins it, e.g. a pre-development meeting
+        # read as housing from an Accela export's whole description.
+        if pid not in (previous or {}):
+            pid = next((f"city-{r['id'].lower()}" for r in sorted(own, key=lambda r: (r["opened"], r["id"]))
+                        if f"city-{r['id'].lower()}" in (previous or {})), pid)
         shown_before = pid in history or any(r["id"] in previously_shown for r in own)
         # Finished projects stay on the map if they were on it before, and
         # new ones join it if they finished this year (issue 109). The public
@@ -952,6 +975,15 @@ def city_projects(records, by_parcel, weekly, claimed_ids, claimed_parcels,
                     break
         address = " & ".join(addresses[:2]) + (f" and {len(addresses) - 2} more" if len(addresses) > 2 else "")
         name = cr.name_for(own, units, addresses[0] if addresses else "")
+        # Keep last build's name when it came from one of these records: an
+        # older record joining (a pre-development meeting, issue 158) shouldn't
+        # rename a project readers already know.
+        was = (previous or {}).get(pid, {}).get("name")
+        if was and was != name:
+            first_address = addresses[0] if addresses else ""
+            own_names = {cr.name_for([r], units, first_address) for r in own}
+            if was in own_names | {display_tidy.tidy_name(n, first_address, units) for n in own_names}:
+                name = was
         if all(cr.is_proxy(r) for r in buildings) and buildings:
             # Known only from electrical permits: a land-use or design record
             # on the parcel often carries the project's real name.
@@ -972,6 +1004,10 @@ def city_projects(records, by_parcel, weekly, claimed_ids, claimed_parcels,
         description = " / ".join(descriptions)
         if not description and row and row.get("description"):
             description = row["description"]          # the monthly report's words
+        if not description:                           # the whole description, from an Accela export
+            description = " / ".join(dict.fromkeys(
+                accela.tidy(r["fullNotes"]) for r in buildings + [r for r in own if r["kind"] == "predev"]
+                if r.get("fullNotes")))
         stories = [int(n) for n in re.findall(r"(\d+)[- ]stor(?:y|ies)", description, re.I)]
 
         permits = shown_permits(own, siblings, [])
@@ -1278,6 +1314,17 @@ def main():
     monthly = load_monthly()
     records, record_warnings = cr.fetch(set(permit_owners), sheet_parcels, set(city), set(monthly))
     warnings.extend(record_warnings)
+    # Accela exports (accela.py, issue 158): every record seen in a CSV
+    # downloaded from the city's permit portal, and the whole description
+    # for permits the city's map names in a few words.
+    try:
+        exports = accela.update()
+        if exports:
+            print(f"Accela exports: {len(exports)} records; whole descriptions for "
+                  f"{accela.full_notes(records, exports)} permit(s) on the city's map.")
+    except Exception as error:
+        exports = {}
+        warnings.append(f"Accela exports: skipped today ({type(error).__name__}: {error}).")
     annotate(records, city, monthly)
     by_parcel = by_parcel_index(records)
     # The city's plat map (plats.py): permits inside a townhome or unit-lot
@@ -1671,6 +1718,13 @@ def main():
             print(f"Published {len(funded)} project(s) known only from MFTE contracts or housing awards.")
     except Exception as error:
         warnings.append(f"MFTE contracts and awards: skipped today ({type(error).__name__}: {error}).")
+    # Blank homes and descriptions from Accela exports (accela.py, issue 158).
+    try:
+        n = accela.fill(projects, exports)
+        if n:
+            print(f"Filled {n} blank field(s) from Accela exports.")
+    except Exception as error:
+        warnings.append(f"Accela exports: filling blanks skipped today ({type(error).__name__}: {error}).")
     # Uploaded SEPA checklists (sepa.py, issue 156): blank homes, stories,
     # floor area and parking from checklists read by `python3 sepa.py`.
     # Before your edits, so an edit always wins.
@@ -1724,7 +1778,7 @@ def main():
 
     # Housing permits in the city's reports that aren't on the map at all, for
     # the editor's "Start from a permit" list.
-    write_candidates(projects, city, monthly, set(permit_owners), hidden, skipped, records)
+    write_candidates(projects, city, monthly, set(permit_owners), hidden, skipped, records, exports)
 
     # Last pass: tidy raw city text (abbreviations, shouting, stray notes in
     # addresses). Sheet-typed names and descriptions are left alone.
@@ -1937,7 +1991,7 @@ def left_the_map(previous_by_id, projects, hidden):
 CANDIDATES_PATH = os.path.join("data", "candidates.json")
 
 
-def write_candidates(projects, weekly, monthly, curated_permits, hidden, skipped, records=None):
+def write_candidates(projects, weekly, monthly, curated_permits, hidden, skipped, records=None, exports=None):
     """Housing permits the city's weekly and monthly reports list that aren't on
     the map at all: not in any project, hidden or hand-curated (a hand-curated
     file with published = FALSE claims its permits on purpose), and not
@@ -1988,6 +2042,11 @@ def write_candidates(projects, weekly, monthly, curated_permits, hidden, skipped
                            "Approved" if approved else "Applied"),
             "description": tidy_description(row.get("description", "")), "parcelId": "", "reportUrl": "",
         })
+    # Housing records from Accela exports that nothing on the map covers
+    # (accela.py, issue 158). Same checks as the reports' rows below.
+    if exports:
+        on_map = {candidates.address_key(p.get("address")) for p in projects} - {""}
+        rows.extend(accela.rows(exports, covered, on_map))
     # Projects the build couldn't place, and new records whose names don't
     # say if they're housing (review_queue.py, issue 109).
     extra = [item for item in review_queue.ITEMS

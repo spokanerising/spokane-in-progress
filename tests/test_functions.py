@@ -270,6 +270,16 @@ check((await report("kind=weekly&date=2026-11-30", new TextEncoder().encode("hel
 check((await report("kind=weekly&date=2026-11-30", new Uint8Array(10 * 1024 * 1024 + 1).fill(37))).status === 413, "over 10 MB refused");
 check((await report("kind=weekly&date=2026-11-30", reportPdf, token({ email: "x@y.z" }))).status === 401, "only the editor uploads reports");
 check(github.length === 0, "nothing committed for refused reports");
+// Accela exports (issue 158)
+github = [];
+const csvBody = new TextEncoder().encode('\uFEFF"Date","Record Number","Record Type",\n"11/11/2026","D26-185INCT","Parking to People",\n');
+r = await report("kind=accela&name=RecordList20261204-10.csv", csvBody);
+check(r.status === 200 && /^accela-exports\/20\d\d-\d\d-\d\d-recordlist20261204-10\.csv$/.test(r.body.path), "Accela export saved by date " + JSON.stringify(r));
+check(github.length === 1 && /Accela export/.test(github[0].body.message), "Accela export committed");
+github = [];
+check((await report("kind=accela&name=x.csv", new TextEncoder().encode("a,b,c\n1,2,3\n"))).status === 415, "a CSV without Record Number refused");
+check((await report("kind=accela&name=x.csv", reportPdf)).status === 415, "a PDF isn't an export");
+check(github.length === 0, "nothing committed for refused exports");
 // SEPA checklists (issue 156)
 github = [];
 r = await report("kind=sepa&name=b2606838sepa-timberline-apartments-environmental-checklist.pdf", reportPdf);
