@@ -1,9 +1,10 @@
-"""Anchors (issue 186, phase 2): permit numbers that must always be a project.
+"""Anchors (issue 186): permit numbers that must always be a project.
 
 The city's permit map only covers the last three years, and its pre-
 development records are patchy, so some projects the city knows about (in an
 Accela export or the monthly report) never come out of the usual steps.
-data/anchors.json lists their permit numbers, and the build makes sure each
+data/anchors.json lists their permit numbers (and data/anchors/<PERMIT>.json
+holds one each, from the editor's Add project), and the build makes sure each
 one is on the map:
 
   {"anchors": [
@@ -58,16 +59,27 @@ import trust
 from candidates import address_key, metres
 
 PATH = os.path.join("data", "anchors.json")
+FOLDER = os.path.join("data", "anchors")
 SAME = 60       # metres: within this, it's the same project
 MAYBE = 150     # metres: within this, ask
 
 
-def load(path=PATH):
+def load(path=PATH, folder=FOLDER):
+    """data/anchors.json's list, then one file per anchor in data/anchors/
+    (what the editor's Add project writes, functions/api/project.js)."""
+    items = []
     try:
         with open(path, encoding="utf-8") as handle:
             items = json.load(handle).get("anchors") or []
     except (OSError, ValueError):
-        return []
+        pass
+    for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        if name.endswith(".json"):
+            try:
+                with open(os.path.join(folder, name), encoding="utf-8") as handle:
+                    items.append(json.load(handle))
+            except (OSError, ValueError):
+                continue
     out, seen = [], set()
     for a in items:
         permit = (a.get("permit") or "").strip().upper()

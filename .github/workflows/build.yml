@@ -10,12 +10,13 @@ on:
   schedule:
     - cron: "0 12 * * *"    # every day, about 5am Pacific
   push:                     # a permit report was uploaded, or a project was
-    branches: [main]        # added or edited (data/projects/, data/edits/)
+    branches: [main]        # added or edited (data/anchors/, data/edits/)
     paths:
       - "permit-reports/**"
       - "sepa-checklists/**"  # a SEPA checklist uploaded in /admin/ (sepa.py, issue 156)
       - "accela-exports/**"   # a CSV from the city's permit portal (accela.py, issue 158)
-      - "data/projects/**"
+      - "data/anchors.json"
+      - "data/anchors/**"   # Add project in the editor (anchors.py, issue 186)
       - "data/edits/**"
       - "layers/**"         # new map layers: re-tag projects (designations.py)
       - "*.py"              # build code merged: rebuild with it, so pull requests

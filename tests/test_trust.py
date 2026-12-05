@@ -55,7 +55,7 @@ for v in (None, 0, -1, "12"):
     check(not trust.put(proj(), "units", v, "x", trust.BUILDING), f"not a number of homes: {v!r}")
 
 # Numbers no step ranked: read from unitsSource, else rank 5.
-for src, rank in (("edited by hand on 2026-11-28", 99), ("sheet", 9), ("city weekly permit report", 5),
+for src, rank in (("edited by hand on 2026-11-28", 99), ("city weekly permit report", 5),
                   ("city monthly permit report (as of 2026-03-01)", 4), ("SEPA environmental checklist", 2),
                   ("city MFTE contract", 3), ("city plat map (homes on the plat)", 3),
                   ("electrical permit description", 0), ("permit description", 1), ("something new", 5)):
@@ -173,7 +173,12 @@ json.dump({"anchors": items + [{"permit": "B22M0118PDEV"}]}, open(path, "w"))
 loaded = anchors.load(path)
 check([a["permit"] for a in loaded][:2] == ["B26M0001PDEV", "B22M0118PDEV"] and len(loaded) == 8,
       "upper case, no repeats")
-check(anchors.load("/nonexistent.json") == [], "no file, no anchors")
+check(anchors.load("/nonexistent.json", "/nonexistent") == [], "no file, no anchors")
+folder = tempfile.mkdtemp()
+json.dump({"permit": "b26m0099pdev", "name": "From the editor", "own": True}, open(os.path.join(folder, "B26M0099PDEV.json"), "w"))
+open(os.path.join(folder, "broken.json"), "w").write("{")
+both = anchors.load(path, folder)
+check(len(both) == 9 and both[-1]["permit"] == "B26M0099PDEV" and both[-1]["own"], "one file per anchor from Add project, too")
 
 review_queue.reset()
 out, warnings = anchors.apply(projects, loaded, records, exports, monthly, place, lookup_parcel, since_for, {})
@@ -254,43 +259,6 @@ one, _ = anchors.apply([peyton], [{"permit": "B23M0059PDEV", "lat": 47.6584, "ln
                        None, None, since_for, {})
 check(len(one) == 1 and one[0]["lat"] == 47.6584 and "anchor's own point" in one[0]["stageSource"],
       "a hand point wins, and a different building nearby isn't a match")
-
-# --- the migration's pure parts (tools/migrate_project_files.py) ----------------------------
-sys.path.insert(0, os.path.join(REPO, "tools"))
-import migrate_project_files as mig
-check(mig.shared_name(["Cora Townhomes A", "Cora Townhomes B", "Cora Townhomes C"]) == "Cora Townhomes", "shared name")
-check(mig.shared_name(["Casa Mia"]) == "Casa Mia" and mig.shared_name(["A", "B"]) == "A", "one name; nothing shared")
-cora = {"id": "city-b25m0014pdev", "name": "Cora Townhouses", "units": 8, "unitsSource": "permit description",
-        "permitNumbers": ["B2609572BLDC", "B2609573BLDC", "B25M0014PDEV"],
-        "fields": [{"label": "Estimated cost", "value": "$700,000"}]}
-rows = [("a.json", {"name": "Cora Townhomes A", "permit_numbers": "B2609576BLDC", "units": "4", "est_cost": "350000",
-                    "status": "Applied", "added_at": "2026-11-28T00:00:00Z", "developer": "Inland"}),
-        ("b.json", {"name": "Cora Townhomes B", "permit_numbers": "B2609573BLDC", "units": "4", "est_cost": "350000",
-                    "status": "Approved", "sqft": "6766"}),
-        ("c.json", {"name": "Cora Townhomes C", "permit_numbers": "B2609572BLDC", "units": "4", "est_cost": "350000",
-                    "status": "Applied"})]
-e, notes = mig.edit_for(cora, rows)
-s = e["set"]
-check(s["name"] == "Cora Townhomes" and s["units"] == 12 and s["estCost"] == 1_050_000 and s["status"] == "Approved"
-      and s["addPermits"] == ["B2609576BLDC"] and s["developer"] == "Inland" and "sqft" not in s,
-      f"three buildings, one project: {s}")
-check(e["project"] == "city-b25m0014pdev" and e["at"] == "2026-11-27T00:00:00Z", "the project's id; the oldest date")
-weekly = {"id": "city-x", "name": "Redband", "units": 48, "unitsSource": "city weekly permit report",
-          "permitNumbers": ["B22M0118PDEV"], "fields": []}
-e, notes = mig.edit_for(weekly, [("r.json", {"name": "Redband", "permit_numbers": "B22M0118PDEV", "units": "384"})])
-check("units" not in e["set"] and "name" not in e["set"] and any("trust ladder" in n for n in notes),
-      "an issued building permit's count stands over the file's")
-named = {"id": "monthly-b2600350", "name": "The Crest at Riverview Apartments", "units": 31,
-         "permitNumbers": ["B2600350BLDC"], "fields": []}
-e, _ = mig.edit_for(named, [("u.json", {"name": "1777 E Upriver Dr", "permit_numbers": "B2600350BLDC", "units": "31",
-                                         "address": "1777 E Upriver Dr"})])
-check("name" not in e["set"] and "units" not in e["set"] and e["set"]["address"] == "1777 E Upriver Dr",
-      "an address for a name doesn't replace the city's name; the same homes aren't an edit")
-check(mig.anchor_for("hand-x", {"name": "X", "permit_numbers": "B1; B2", "parcel_id": "1.2", "lat": "47.6", "lng": "-117.4"})
-      == {"permit": "B1", "name": "X", "permits": ["B2"], "own": True, "parcel": "1.2", "lat": 47.6, "lng": -117.4},
-      "an anchor from a file")
-check(mig.anchor_for("hand-red-band-apartments", {"permit_numbers": "B22M0118PDEV"})["join"] == "city-b2404761bldc",
-      "a decided duplicate joins")
 
 # --- tag(): an anchor's permits are one project's housing --------------------------------------
 recs = {"B2406223BLDC": {"id": "B2406223BLDC", "kind": "building", "housing": False, "type": "Commercial Building New",

@@ -968,7 +968,7 @@ def write_all(projects, root=".", origin=ORIGIN, totals=None, street_key=None, t
         warnings.append(f"Area cards not listed: {err}")
 
     # A project page whose id is gone, but whose permit is now part of another
-    # project (an older permit joined it, or a hand-curated file took it over):
+    # project (an older permit joined it, or an anchor joined it to another):
     # a 301 to that project, and the old copy goes.
     by_permit = {}
     for p in ok:

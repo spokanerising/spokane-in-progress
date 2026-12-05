@@ -2180,7 +2180,7 @@ const LEGACY_TIME = {
 
 // A link to a project id that's gone. Ids come from a permit number
 // ("city-b2604501bldc"), and an id can change: an older permit joins the
-// project, or a hand-curated file takes it over. Open whichever project now
+// project, or an anchor joins it to another. Open whichever project now
 // carries that permit; null if none does.
 function resolveId(id) {
   if (!id || state.projects.some((p) => p.id === id)) return id;

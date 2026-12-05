@@ -1,11 +1,17 @@
-// POST /api/project: adds a hand-curated project, as a new file
-// data/projects/hand-<name>.json on GitHub (the same columns the sheet had).
+// POST /api/project: adds a project, anchored on city records (issue 186).
 //
-// The sign-in check runs first (_middleware.js). The build places the
-// project from its pin (lat/lng), else its parcel number, else its permit
-// numbers, and a project that lists permits claims them, so the city's own
-// version of that project doesn't also appear. Never overwrites a file.
+// Two new files on GitHub:
+//   data/anchors/<PERMIT>.json  the permit numbers (one project), plus the
+//                               parcel, address and pin, so the build always
+//                               makes it from the city's records (anchors.py)
+//   data/edits/...json          everything else typed in the form (name,
+//                               stage, homes...), as an edit (edits.py), so
+//                               it's yours and the city's records don't
+//                               overwrite it
+// It needs a name and at least one permit number. Never overwrites a file:
+// an anchor that already exists means the project is already on the map.
 //
+// The sign-in check runs first (_middleware.js).
 // Uses the same settings as /api/edit (GITHUB_TOKEN, GITHUB_REPO, GITHUB_BRANCH).
 
 const STAGES = ["Pre-Application", "Applied", "Approved", "Under Construction", "Complete", "Stalled"];
@@ -13,24 +19,24 @@ const PERMIT = /^[A-Za-z0-9-]{1,40}$/;
 const SAFE_URL = /^(https?:\/\/|\/)/i;
 const BOUNDS = { minLat: 47.5, maxLat: 47.85, minLng: -117.7, maxLng: -117.15 };
 
-// Form field -> project file column, and how to check it.
-const COLUMNS = {
-  name: ["name", "text"], address: ["address", "text"], description: ["description", "text"],
-  status: ["status", "stage"], statusUpdated: ["status_updated", "date"],
-  projectType: ["project_type", "text"], units: ["units", "int"], stories: ["stories", "int"],
-  sqft: ["sqft", "int"], parking: ["parking", "int"], estCost: ["est_cost", "int"],
-  developer: ["developer", "text"], architect: ["architect", "text"], permitUrl: ["permit_url", "url"],
-  parcelId: ["parcel_id", "parcel"], permits: ["permit_numbers", "permits"],
-  lat: ["lat", "float"], lng: ["lng", "float"], sourceUrls: ["source_urls", "urls"],
+// Form field -> how to check it. Each goes into the edit, except parcelId,
+// permits and the pin, which go into the anchor (lat/lng into both).
+const FIELDS = {
+  name: "text", address: "text", description: "text",
+  status: "stage", statusUpdated: "date",
+  projectType: "text", units: "int", stories: "int",
+  sqft: "int", parking: "int", estCost: "int",
+  developer: "text", architect: "text", permitUrl: "url",
+  parcelId: "parcel", permits: "permits",
+  lat: "float", lng: "float", sourceUrls: "urls",
 };
+const ANCHOR_ONLY = ["parcelId", "permits"];
 
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), {
     status,
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
   });
-
-const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60).replace(/-$/, "");
 
 function read(kind, value) {
   if (value === null || value === undefined || (typeof value === "string" && !value.trim())) return [""];
@@ -40,19 +46,19 @@ function read(kind, value) {
   if (kind === "date") return /^\d{4}-\d{2}-\d{2}$/.test(text) ? [text] : [null, "should be a date"];
   if (kind === "int") {
     const n = Number(text.replace(/[,$\s]/g, ""));
-    return Number.isFinite(n) && n >= 0 && n < 1e12 ? [String(Math.round(n))] : [null, "should be a whole number"];
+    return Number.isFinite(n) && n >= 0 && n < 1e12 ? [Math.round(n)] : [null, "should be a whole number"];
   }
-  if (kind === "float") return Number.isFinite(Number(text)) ? [String(Number(text))] : [null, "should be a number"];
+  if (kind === "float") return Number.isFinite(Number(text)) ? [Number(text)] : [null, "should be a number"];
   if (kind === "url") return SAFE_URL.test(text) && text.length <= 2000 ? [text] : [null, "should be a web address"];
   if (kind === "parcel") return /^[0-9.\-]{5,20}$/.test(text) ? [text] : [null, "should look like 35192.0101"];
   if (kind === "permits" || kind === "urls") {
     const list = (Array.isArray(value) ? value : text.split(/[;,\s]+/)).map((x) => String(x).trim()).filter(Boolean);
     if (kind === "permits") {
       const bad = list.find((x) => !PERMIT.test(x));
-      return bad ? [null, `has "${bad}", which doesn't look like a permit number`] : [list.map((x) => x.toUpperCase()).join("; ")];
+      return bad ? [null, `has "${bad}", which doesn't look like a permit number`] : [[...new Set(list.map((x) => x.toUpperCase()))]];
     }
     const bad = list.find((x) => !SAFE_URL.test(x));
-    return bad ? [null, "has a link that isn't a web address"] : [list.join("; ")];
+    return bad ? [null, "has a link that isn't a web address"] : [list];
   }
   return [null, "can't be set"];
 }
@@ -60,22 +66,21 @@ function read(kind, value) {
 function validate(body) {
   const problems = [];
   const row = {};
-  for (const [field, [column, kind]] of Object.entries(COLUMNS)) {
+  for (const [field, kind] of Object.entries(FIELDS)) {
     const [value, problem] = read(kind, body[field]);
     if (problem) problems.push(`${field} ${problem}.`);
-    else row[column] = value;
+    else if (value !== "" && !(Array.isArray(value) && !value.length)) row[field] = value;
   }
   if (!row.name) problems.push("A name is needed.");
   if (!row.status) row.status = "Pre-Application";
-  if ((row.lat && !row.lng) || (!row.lat && row.lng)) problems.push("The pin needs both latitude and longitude.");
-  if (row.lat && row.lng) {
-    const lat = Number(row.lat), lng = Number(row.lng);
-    if (lat < BOUNDS.minLat || lat > BOUNDS.maxLat || lng < BOUNDS.minLng || lng > BOUNDS.maxLng) {
+  if (("lat" in row) !== ("lng" in row)) problems.push("The pin needs both latitude and longitude.");
+  if ("lat" in row && "lng" in row) {
+    if (row.lat < BOUNDS.minLat || row.lat > BOUNDS.maxLat || row.lng < BOUNDS.minLng || row.lng > BOUNDS.maxLng) {
       problems.push("The pin is outside the Spokane area.");
     }
   }
-  if (!row.lat && !row.parcel_id && !row.permit_numbers) {
-    problems.push("Drop a pin, or give a parcel number or a permit number, so the map knows where it is.");
+  if (!row.permits) {
+    problems.push("Give at least one permit number: every project is built from the city's records of it.");
   }
   return [problems.length ? null : row, problems];
 }
@@ -97,17 +102,24 @@ export async function onRequestPost({ request, env, data }) {
   const [row, problems] = validate(body);
   if (!row) return json({ error: problems.join(" "), problems }, 400);
 
-  const id = `hand-${slug(row.name) || "project"}`;
-  const today = new Date().toISOString().slice(0, 10);
-  const record = {
-    id, published: "TRUE", ...row,
-    status_updated: row.status_updated || today,
-    last_verified: today,
-    added_by: data.email || "", added_at: new Date().toISOString().replace(/\.\d+Z$/, "Z"),
-  };
-  const path = `data/projects/${id}.json`;
+  const permit = row.permits[0];
+  const id = `city-${permit.toLowerCase()}`;
+  const at = new Date().toISOString().replace(/\.\d+Z$/, "Z");
+  const anchor = { permit, name: row.name, own: true };
+  if (row.permits.length > 1) anchor.permits = row.permits.slice(1);
+  if (row.address) anchor.address = row.address;
+  if (row.parcelId) anchor.parcel = row.parcelId;
+  if ("lat" in row) { anchor.lat = row.lat; anchor.lng = row.lng; }
+  anchor.added_by = data.email || "";
+  anchor.added_at = at;
+
+  const set = {};
+  for (const [field, value] of Object.entries(row)) if (!ANCHOR_ONLY.includes(field)) set[field] = value;
+  const edit = { project: id, permits: row.permits, at, by: data.email || "", set, was: {}, unset: [],
+                 note: "Added with Add project" };
+
   const repo = env.GITHUB_REPO || "spokanerising/spokane-in-progress";
-  const res = await fetch(`https://api.github.com/repos/${repo}/contents/${path}`, {
+  const put = (path, content, message) => fetch(`https://api.github.com/repos/${repo}/contents/${path}`, {
     method: "PUT",
     signal: AbortSignal.timeout(20000),   // don't hang the editor if GitHub doesn't answer (#79)
     headers: {
@@ -118,16 +130,29 @@ export async function onRequestPost({ request, env, data }) {
       "content-type": "application/json",
     },
     // No "sha": GitHub refuses (422) if the file already exists, so nothing is overwritten.
-    body: JSON.stringify({ message: `Add project: ${row.name.slice(0, 80)}`,
-                           content: base64Utf8(JSON.stringify(record, null, 2) + "\n"),
+    body: JSON.stringify({ message, content: base64Utf8(JSON.stringify(content, null, 2) + "\n"),
                            branch: env.GITHUB_BRANCH || "main" }),
   });
-  if (res.status === 422) {
-    return json({ error: `There's already a project file called ${id}. Give this one a different name.` }, 409);
+
+  // The edit first: on its own it waits harmlessly for its project. The
+  // anchor's commit then starts the build with both in place.
+  const stamp = at.replace(/[-:]/g, "");
+  const rand = Math.random().toString(36).slice(2, 8);
+  const editPath = `data/edits/${at.slice(0, 4)}/${at.slice(5, 7)}/${stamp}-${id}-${rand}.json`;
+  const anchorPath = `data/anchors/${permit}.json`;
+  const e = await put(editPath, edit, `Add project (details): ${row.name.slice(0, 80)}`);
+  if (!e.ok) {
+    const detail = (await e.text()).slice(0, 300);
+    return json({ error: `GitHub didn't save the project (HTTP ${e.status}). ${detail}` }, 502);
   }
-  if (!res.ok) {
-    const detail = (await res.text()).slice(0, 300);
-    return json({ error: `GitHub didn't save the project (HTTP ${res.status}). ${detail}` }, 502);
+  const a = await put(anchorPath, anchor, `Add project: ${row.name.slice(0, 80)}`);
+  if (a.status === 422) {
+    return json({ error: `Permit ${permit} is already anchored, so the project is on the map (or on its way). ` +
+                         "Your details were saved as an edit to it." }, 409);
   }
-  return json({ ok: true, id, path, at: record.added_at });
+  if (!a.ok) {
+    const detail = (await a.text()).slice(0, 300);
+    return json({ error: `GitHub saved the details but not the project's anchor (HTTP ${a.status}). ${detail}` }, 502);
+  }
+  return json({ ok: true, id, path: anchorPath, edit: editPath, at });
 }
