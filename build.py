@@ -1737,12 +1737,7 @@ def main():
     # MFTE contracts and affordable-housing awards (incentives.py), from the
     # hand-kept lists in data/ and any agenda PDFs agendas.py has read.
     try:
-        def place(address):
-            # The city's locator, then the county parcel with that address.
-            try:
-                return cr.geocode(address) or incentives.county_address(address)
-            except Exception:
-                return None
+        place = place_address
         known = {r.get("record", "").upper() for r in incentives.read_csv(incentives.PATHS[0]) if r.get("record")}
         funded, funded_warnings, funded_cache = incentives.apply(projects, records, geocache, place,
                                                                   since_for, history,
@@ -1803,6 +1798,13 @@ def main():
     with open(os.path.join("data", "unit-updates.json"), "w", encoding="utf-8") as handle:
         json.dump(sorted(unit_updates, key=lambda u: u["since"], reverse=True), handle, indent=1, ensure_ascii=False)
     warnings.extend(edit_warnings)
+    # A project with no pin (an edit cleared it, or a source never gave one)
+    # is placed from its address, else keeps the last build's pin, else sits
+    # out this build. One project never holds back the whole refresh.
+    projects, pin_warnings, pin_cache = locate_pinless(projects, geocache, previous_by_id, place_address)
+    warnings.extend(pin_warnings)
+    if pin_cache:
+        save_geocache(geocache)
     # The editor's History tab: every edit applied to each project.
     with open(os.path.join("data", "edit-history.json"), "w", encoding="utf-8") as handle:
         json.dump(edit_history, handle, indent=1, ensure_ascii=False)
@@ -1959,6 +1961,52 @@ def main():
             print(f"  - {warning}")
     else:
         print("No problems found.")
+
+
+def has_pin(p):
+    lat, lng = p.get("lat"), p.get("lng")
+    return (isinstance(lat, (int, float)) and isinstance(lng, (int, float))
+            and AREA["min_lat"] < lat < AREA["max_lat"] and AREA["min_lng"] < lng < AREA["max_lng"])
+
+
+def place_address(address):
+    """The city's locator, then the county parcel with that address."""
+    try:
+        return cr.geocode(address) or incentives.county_address(address)
+    except Exception:  # noqa: BLE001 - a lookup that fails is just a miss
+        return None
+
+
+def locate_pinless(projects, geocache, previous_by_id, geocode):
+    """Puts a pin on every project that lacks one, in this order:
+      1. its address, through the city's locator (cached in the geocache);
+      2. the pin it had on the last published map;
+      3. otherwise it's left off this build, with a note.
+    Returns (projects kept, warnings, whether the geocache changed)."""
+    kept, warnings, dirty = [], [], False
+    for p in projects:
+        if has_pin(p):
+            kept.append(p)
+            continue
+        label = p.get("name") or p.get("id")
+        found, new = (incentives._locate(p["address"], geocache, geocode) if p.get("address") else (None, False))
+        dirty |= new
+        if found and AREA["min_lat"] < found[0] < AREA["max_lat"] and AREA["min_lng"] < found[1] < AREA["max_lng"]:
+            p["lat"], p["lng"] = found[0], found[1]
+            warnings.append(f"{label}: no pin, so it was placed from its address ({found[2]}).")
+            kept.append(p)
+            continue
+        old = previous_by_id.get(p.get("id")) or {}
+        if has_pin(old):
+            p["lat"], p["lng"] = old["lat"], old["lng"]
+            warnings.append(f"{label}: no pin, and the city's locator couldn't place "
+                            f"\"{p.get('address') or 'its address'}\". Kept the pin from the last map; "
+                            "pick it on the map in the editor to fix.")
+            kept.append(p)
+            continue
+        warnings.append(f"{label}: no pin and no address the city's locator could place, so it's "
+                        "left off the map this build. Pick it on the map in the editor to bring it back.")
+    return kept, warnings, dirty
 
 
 def soft_step(step, fn, args, projects, previous_by_id, warnings):
