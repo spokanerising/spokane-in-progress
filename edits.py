@@ -255,6 +255,19 @@ def load(edits_dir=EDITS_DIR):
     return found, warnings
 
 
+def pins(edits_dir=EDITS_DIR):
+    """{permit: (lat, lng)} from the latest edit that sets a pin, for every
+    permit it lists: anchors.py places a project nothing else can from it (a
+    pin you picked in /admin/ for a project not on the map yet)."""
+    out = {}
+    for edit in load(edits_dir)[0]:
+        s = edit.get("set") or {}
+        if isinstance(s.get("lat"), (int, float)) and isinstance(s.get("lng"), (int, float)):
+            for permit in edit.get("permits") or []:
+                out[str(permit).upper()] = (float(s["lat"]), float(s["lng"]))
+    return out
+
+
 def find(edit, by_id, projects):
     """The project an edit is for: by id, else by its permit numbers."""
     if edit["project"] in by_id:

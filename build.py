@@ -1321,7 +1321,7 @@ def main():
         cached = len(geocache)
         anchored, anchor_warnings = anchors.apply(projects, anchor_list, records, exports, monthly,
                                                   place_anchor, lookup_parcel, since_for, history,
-                                                  geocache=geocache, previous=previous)
+                                                  geocache=geocache, previous=previous, pins=edits.pins())
         if len(geocache) != cached:
             save_geocache(geocache)
         warnings.extend(anchor_warnings)

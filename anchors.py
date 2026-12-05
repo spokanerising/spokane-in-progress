@@ -15,6 +15,7 @@ one is on the map:
     {"permit": "B22M0118PDEV", "join": "city-b2404761bldc"},  it IS that project
     {"permit": "B2406223BLDC", "permits": ["B2406224BLDC", ...]}  these are one
     {"permit": "...", "own": true}       you placed it: no joining by distance
+    {"permit": "...", "separate": true}  its own project, whatever shares its parcel
   ]}
 
 Before the city's projects are built, tag() marks the records of each
@@ -28,7 +29,9 @@ For each anchor, apply():
   2. Otherwise the record's facts are gathered from the city's permit map, the
      Accela exports and the monthly report: name, description, address, stage
      and homes (by the trust ladder, trust.py).
-  3. It's placed: the anchor's own point, its parcel, the permit map's point,
+  3. It's placed: the anchor's own point, a pin you set in an edit (picking
+     the spot in /admin/ for one that couldn't be placed), its parcel, the
+     permit map's point,
      its pin on the last published map, then the address through the city's
      locator and the county's parcels.
   4. Before anything new is made, it's checked against the map: a project
@@ -163,7 +166,7 @@ def facts(permit, records, exports, monthly):
     }
 
 
-def locate(anchor, found, place, lookup_parcel, geocache=None, previous=()):
+def locate(anchor, found, place, lookup_parcel, geocache=None, previous=(), pins=None):
     """(lat, lng, how) or None. Answers are kept in the geocache (parcel
     numbers bare, addresses as "address:<ADDRESS>"), as the rest of the build
     does, so the lookups run once."""
@@ -172,6 +175,9 @@ def locate(anchor, found, place, lookup_parcel, geocache=None, previous=()):
         return float(anchor["lat"]), float(anchor["lng"]), "the anchor's own point"
     except (KeyError, TypeError, ValueError):
         pass
+    if (pins or {}).get(found["permit"]):
+        lat, lng = pins[found["permit"]]
+        return lat, lng, "your pin (an edit)"
     pin = anchor.get("parcel") or found["parcel"]
     if pin:
         hit = geocache.get(pin)
@@ -206,11 +212,15 @@ def keys(text):
     return {address_key(part) for part in re.split(r"\s*(?:&| and |/)\s*", text or "")} - {""}
 
 
-def match(projects, found, point, parcel, address, own=False):
+def match(projects, found, point, parcel, address, own=False, separate=False):
     """(project, how) when one IS this project; (project, how) with how
     starting "maybe" when one might be; (None, "") otherwise. own: a project
     you've already placed yourself (a moved project file), so only the same
-    parcel or address joins it, never distance."""
+    parcel or address joins it, never distance. separate: you've said it's
+    its own project, so nothing joins it (Kodiak Illinois Apartments and the
+    assisted living proposal on the same parcel)."""
+    if separate:
+        return None, ""
     if own:
         point = None
     mine = keys(address)
@@ -278,7 +288,7 @@ def new_project(found, lat, lng, how, since_for, history):
 
 
 def apply(projects, anchors, records, exports, monthly, place, lookup_parcel, since_for, history,
-          geocache=None, previous=()):
+          geocache=None, previous=(), pins=None):
     """Puts every anchor on the map. Returns (new projects, warnings)."""
     out, warnings = [], []
     for a in anchors:
@@ -304,9 +314,9 @@ def apply(projects, anchors, records, exports, monthly, place, lookup_parcel, si
             warnings.append(f"Anchor {permit}: the city's record is {found['status'] or 'closed'}, so it's left off.")
             continue
         address = a.get("address") or found["address"]
-        spot = locate(a, found, place, lookup_parcel, geocache, previous)
+        spot = locate(a, found, place, lookup_parcel, geocache, previous, pins)
         p, how = match(everything, found, spot[:2] if spot else None, a.get("parcel") or found["parcel"], address,
-                       own=bool(a.get("own")))
+                       own=bool(a.get("own")), separate=bool(a.get("separate")))
         if p and not how.startswith("maybe"):
             claim(p, found)
             warnings.append(f"Anchor {permit}: joined {p.get('name')} ({how}).")

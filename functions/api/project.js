@@ -148,7 +148,7 @@ export async function onRequestPost({ request, env, data }) {
   const a = await put(anchorPath, anchor, `Add project: ${row.name.slice(0, 80)}`);
   if (a.status === 422) {
     return json({ error: `Permit ${permit} is already anchored, so the project is on the map (or on its way). ` +
-                         "Your details were saved as an edit to it." }, 409);
+                         "Your details (and pin, if you picked one) were saved as an edit to it." }, 409);
   }
   if (!a.ok) {
     const detail = (await a.text()).slice(0, 300);
