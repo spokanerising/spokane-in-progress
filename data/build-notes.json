@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-05T07:49:02.664280+00:00",
+ "builtAt": "2026-12-05T07:53:28.194858+00:00",
  "projects": {
   "B2607616BLDC": [
    "MHIG Sinto Multi-Family: stage moved from Approved to Under Construction by the city's permit records (water meter permit filed since the building permit). Nothing to do unless that's wrong."
@@ -42,6 +42,7 @@
   "Monthly: 15th Ave Townhouses (4 units) has no street address. It's in the admin page's list to place by hand.",
   "Monthly: 15th & Helena Duplexes (4 units) has no street address. It's in the admin page's list to place by hand.",
   "Monthly: couldn't place  at \"4411 N MANZO LN\". It's in the admin page's list to place by hand.",
+  "Short plats: the county didn't say what's on the land today (Expecting value: line 3 column 1 (char 4)); home counts are the plats' own.",
   "MFTE contract: added Woodbee Apartments (12 homes) from its contract. Hide it in the editor if it's already on the map under another address.",
   "MFTE contract: added Underhill Estates Lot 5 Fourplex (4 homes) from its contract. Hide it in the editor if it's already on the map under another address.",
   "MFTE contract: added 10th Ave Underhill Development (8 homes) from its contract. Hide it in the editor if it's already on the map under another address.",
