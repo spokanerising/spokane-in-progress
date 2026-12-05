@@ -54,8 +54,8 @@ items, rep = run([
 names = by_name(items)
 check(rep["dropped"] == {"report total lines": 1, "permits from old report tables, nothing new since 2026": 1,
                          "detached single-family houses (issue 123)": 1}, rep["dropped"])
-check("200 W Main Ave" in names and names["200 W Main Ave"]["units"] == 1 and names["200 W Main Ave"]["projectType"] == "House + ADU",
-      "an ADU added to a house stays: 1 new home, House + ADU")
+check("200 W Main Ave" in names and names["200 W Main Ave"]["units"] == 1 and names["200 W Main Ave"]["projectType"] == "ADU",
+      "an ADU added to a house stays: 1 new home, labeled ADU (House + ADU is two new homes)")
 check("Gone Fourplex" in names, "a current fourplex stays")
 
 records = {
@@ -248,7 +248,7 @@ check(c.confidence(dict(sure, units=None))[0] == "hand", "no home count: needs a
 check(c.confidence(dict(sure, _anchored=False)) == ("likely", ["grouped by street or plat"]), "a judgment-call group")
 check(c.confidence(dict(sure, parcelId="", _unitsFromText=True))[1] == ["homes read from the description", "no parcel"], "two reasons")
 check(c.confidence(dict(sure, partOf={"id": "x", "name": "X"}))[1] == ["may be part of X"], "may be part of a project")
-check(c.confidence(dict(sure, units=1, projectType="House + ADU"))[0] == "sure", "an ADU added to a house can be sure")
+check(c.confidence(dict(sure, units=1, projectType="ADU"))[0] == "sure", "an ADU added to a house can be sure")
 check(c.confidence(dict(sure, units=1))[1] == ["one home"], "a lone townhouse isn't")
 check(c.confidence(dict(sure, name="Triplex Move Retro CO inspection"))[1] == ["may not be new homes"], "legalizing or moving isn't new")
 check(c.confidence({"kind": "fix", "lat": 1, "units": 4}) == ("hand", []), "the build's own to-dos")

@@ -70,7 +70,7 @@ const indexOf = (status) => STAGES.findIndex((s) => s.name === status);
 // Building types, in the order the filter lists them. These names come from
 // housing_types.py, which assigns them during the build.
 const MIDDLE_TYPES = ["Duplex", "Triplex or fourplex", "Fiveplex or sixplex", "Townhomes", "Cottage housing", "Short plat"];
-const OTHER_TYPES = ["Apartments", "House + ADU", "Conversion or addition", "Senior & group living"];
+const OTHER_TYPES = ["Apartments", "House + ADU", "ADU", "Conversion or addition", "Senior & group living"];
 const UNKNOWN_TYPE = "Not yet known";
 const ALL_TYPES = [...MIDDLE_TYPES, ...OTHER_TYPES, UNKNOWN_TYPE];
 

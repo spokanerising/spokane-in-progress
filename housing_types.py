@@ -34,13 +34,14 @@ TOWNHOMES = "Townhomes"
 COTTAGES = "Cottage housing"
 APARTMENTS = "Apartments"
 HOUSE_ADU = "House + ADU"
+ADU = "ADU"            # an ADU added where a house already stands: one new home
 SHORT_PLAT = "Short plat"
 CONVERSION = "Conversion or addition"
 GROUP = "Senior & group living"
 UNKNOWN = "Not yet known"
 
 TYPES = [DUPLEX, TRI_FOUR, FIVE_SIX, TOWNHOMES, COTTAGES, SHORT_PLAT,
-         APARTMENTS, HOUSE_ADU, CONVERSION, GROUP, UNKNOWN]
+         APARTMENTS, HOUSE_ADU, ADU, CONVERSION, GROUP, UNKNOWN]
 # Short plats count as middle housing on this site (issue 123): dividing a
 # lot to make room for more than one home, a step past the RCW's list.
 MIDDLE_HOUSING = {DUPLEX, TRI_FOUR, FIVE_SIX, TOWNHOMES, COTTAGES, SHORT_PLAT}
@@ -110,11 +111,21 @@ def classify(project):
     return UNKNOWN
 
 
+def adu_kind(project, kind):
+    """House + ADU means a new house and a new ADU: two new homes. An ADU
+    added where a house already stands is one new home, so a "House + ADU"
+    with one home (from the words, the type column or the permit queue) is
+    an ADU."""
+    if kind == HOUSE_ADU and project.get("units") == 1:
+        return ADU
+    return kind
+
+
 def classify_all(projects):
     for p in projects:
-        kind = classify(p)
+        kind = adu_kind(p, classify(p))
         p["buildingType"] = kind
-        p["buildingTypeInferred"] = _sheet_type(p) is None
+        p["buildingTypeInferred"] = _sheet_type(p) != kind
         p["middleHousing"] = kind in MIDDLE_HOUSING
         p["projectType"] = kind  # kept for older code that reads projectType
 

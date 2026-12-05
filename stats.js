@@ -6,7 +6,7 @@ const STAGE_ORDER = ["Pre-Application", "Applied", "Approved", "Under Constructi
 const PIPELINE = ["Applied", "Approved", "Under Construction"];
 
 const MIDDLE_TYPES = ["Duplex", "Triplex or fourplex", "Fiveplex or sixplex", "Townhomes", "Cottage housing", "Short plat"];
-const OTHER_TYPES = ["Apartments", "House + ADU", "Conversion or addition", "Senior & group living"];
+const OTHER_TYPES = ["Apartments", "House + ADU", "ADU", "Conversion or addition", "Senior & group living"];
 const UNKNOWN_TYPE = "Not yet known";
 // Same order as the map's zoning filter (app.js).
 const ZONE_GROUPS = ["Residential", "Centers & Corridors", "Commercial & mixed use", "Downtown", "Industrial", "Other"];
