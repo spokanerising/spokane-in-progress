@@ -1,0 +1,111 @@
+"""describe_ai.py (issue 204): the model's description rewrites and the checks they must pass."""
+import json, os, sys, tempfile
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import describe_ai as D
+
+ok = 0
+def check(cond, msg):
+    global ok
+    if not cond:
+        raise AssertionError(msg)
+    ok += 1
+
+# Numbers: digits, words, ordinals and plex words all count; permit numbers don't.
+check(D.numbers("New 3 story 4-Unit Townhome") == {"3", "4"}, D.numbers("New 3 story 4-Unit Townhome"))
+check(D.numbers("A new three-story building with four homes") == {"3", "4"}, "spelled out")
+check(D.numbers("twenty-four homes on the first floor") == {"24", "1"}, D.numbers("twenty-four homes on the first floor"))
+check(D.numbers("Cook St 6-Plex") == D.numbers("a sixplex") == {"6"}, "plex words")
+check(D.numbers("12,000 sq. ft. for $3.3 million, B25M0032PDEV") == {"12000", "3.3"}, D.numbers("12,000 sq. ft. for $3.3 million, B25M0032PDEV"))
+check(D.numbers("Duplexes and a 2nd duplex") == {"2"}, "plural plex, ordinal")
+
+src = "New 2 story 4-Unit Townhome."
+check(D.check(src, "A new two-story townhouse building with four homes.") is None, "a good rewrite passes")
+check("dropped number 4" == D.check(src, "A new two-story townhouse building."), "a dropped number")
+check("added number 6" == D.check(src, "A new two-story townhouse building with four homes and six garages."), "an added number")
+check(D.check(src, "A new two-story townhome building with four homes.").startswith("word not allowed"), "townhomes")
+check(D.check(src, "A luxury two-story townhouse building with four homes.").startswith("word not allowed"), "sales words")
+check(D.check(src, "An affordable two-story townhouse building with four homes.").startswith("added word"), "affordable not in source")
+check(D.check("Affordable 4-unit building.", "An affordable building with four homes.") is None, "affordable in source is fine")
+check(D.check(src, "Here is the rewrite: a two-story building with four homes.").startswith("word not allowed"), "chatter")
+check(D.check(src, "") == "empty", "empty")
+check(D.check(src, "A two-story building with four homes.\nSecond paragraph.") == "more than one paragraph", "two paragraphs")
+check(D.check(src, "A two-story building with four homes. " * 6) == "too long", "too long")
+check(D.check("New 12 unit building.", "12 homes in a new building.") == "starts with a numeral", "numeral first")
+three = "New 3 story 3 unit residential building. New 2 story 4 unit residential building. New 3 story 4 unit residential building."
+check(D.check(three, "Three new residential buildings: a three-story building with three homes, a two-story building with four, and a three-story building with four.") is None,
+      "a count of the city's lines may be added")
+two = "New 2 story 4 unit building. New 2 story 4 unit building."
+check(D.check(two, "Two new two-story buildings with four homes each.") is None, "two lines, two buildings")
+check(D.check(two, "Three new two-story buildings with four homes each.") == "added number 3", "a wrong building count")
+check(D.check("MONROE LOFTS Renovation of a funeral home to apartments", "Converts a former funeral home into apartments.",
+              "1 W Monroe", "Monroe Lofts") is None, "a name from the text")
+check(D.check("Renovation of a funeral home", "Converts a former funeral home.", "1 W Monroe", "Monroe Lofts").startswith("name"),
+      "a name not in the text")
+
+# Parsing the model's two lines.
+check(D.parse("NAME: none\nTEXT: A new duplex.") == (None, "A new duplex."), "plain")
+check(D.parse("<think>hmm</think>\n**NAME:** Monroe Lofts\n**TEXT:** \"Converts a funeral home.\"") == ("Monroe Lofts", "Converts a funeral home."), "bold, quotes, thinking")
+check(D.parse("A new duplex.") == (None, "A new duplex."), "no labels")
+
+# Rewriting: who's eligible, the cache, names, errors and Stop.
+calls = []
+def fake(reply):
+    def ask(model, msgs):
+        calls.append(msgs[-1]["content"])
+        if isinstance(reply, Exception):
+            raise reply
+        return reply
+    return ask
+
+p = {"id": "a", "name": "1915 N Cook St", "autoAdded": True, "description": "Cook St 6-Plex New 6-Plex apartment building."}
+check(D.eligible(p), "auto-added with a description")
+check(not D.eligible(dict(p, edited=["description"])), "Anthony's description is never sent")
+check(not D.eligible(dict(p, autoAdded=False)), "only automatic projects")
+check(not D.eligible(dict(p, description=" ")), "no description, nothing to do")
+
+cache = {}
+r = D.rewrite(p, "m", cache, fake("NAME: Cook St 6-Plex\nTEXT: A new sixplex apartment building."))
+check(r["reason"] is None and r["name"] == "Cook St 6-Plex" and r["output"] == "A new sixplex apartment building.", r)
+check("1915 N Cook St" in calls[-1] and "Cook St 6-Plex New" in calls[-1], "name and text sent")
+n = len(calls)
+D.rewrite(p, "m", cache, fake("unused"))
+check(len(calls) == n, "cached: not sent again")
+D.rewrite(dict(p, description=p["description"] + " Two stories."), "m", cache, fake("NAME: none\nTEXT: x"))
+check(len(calls) == n + 1, "changed text is sent again")
+check(D.rewrite(dict(p, name="Cook Street Sixplex"), "m", {}, fake("NAME: Cook St 6-Plex\nTEXT: A new sixplex apartment building."))["name"] is None,
+      "no name offered when the project already has a real one")
+check(D.rewrite(dict(p, edited=["name"]), "m", {}, fake("NAME: Cook St 6-Plex\nTEXT: A new sixplex apartment building."))["name"] is None,
+      "no name offered when Anthony edited it")
+check(D.rewrite(p, "m", {}, fake(RuntimeError("timeout")))["reason"].startswith("error"), "a failed call is a rejected rewrite")
+try:
+    D.rewrite(p, "m", {}, fake(D.Stop("429")))
+    check(False, "Stop should pass through")
+except D.Stop:
+    ok += 1
+try:
+    D.rewrite(p, "m", {}, fake("NAME: none\nTEXT: x"), budget=[0])
+    check(False, "an empty budget stops")
+except D.Stop:
+    ok += 1
+check("/no_think" in D.messages("@cf/qwen/qwen3-30b-a3b-fp8", "n", "s")[-1]["content"], "Qwen3 answers without thinking")
+check("/no_think" not in D.messages("@cf/meta/llama-3.1-8b-instruct-fp8-fast", "n", "s")[-1]["content"], "Llama gets the plain prompt")
+
+# The dry run: both models side by side, edited descriptions skipped, Stop ends one model only.
+tmp = tempfile.mkdtemp()
+projects = [p, dict(p, id="b", name="2 E Main Ave", description="New 2 story 4-Unit Townhome."),
+            dict(p, id="c", edited=["description"]), {"id": "d", "autoAdded": True, "name": "x"}]
+def ask(model, msgs):
+    if model == "bad":
+        raise D.Stop("Cloudflare 429")
+    text = msgs[-1]["content"]
+    return ("NAME: Cook St 6-Plex\nTEXT: A new sixplex apartment building." if "6-Plex" in text
+            else "NAME: none\nTEXT: A new two-story townhome building with four homes.")
+res = D.dry_run(projects, ["good", "bad"], ask, os.path.join(tmp, "cache.json"), os.path.join(tmp, "out"), log=lambda *a: None)
+check(res["skippedEdited"] == 1 and len(res["projects"]) == 2, res)
+check(res["stats"]["good"] == {"ok": 1, "rejected": 1} and "bad" in res["stopped"], res["stats"])
+md = open(os.path.join(tmp, "out.md")).read()
+check("| [1915 N Cook St](https://projects.spokanerising.com/p/a/)" in md and "**Name:** Cook St 6-Plex" in md, md)
+check("✗ A new two-story townhome" in md and "word not allowed" in md, "rejections shown with the reason")
+check(json.load(open(os.path.join(tmp, "cache.json"))), "cache saved")
+
+print(f"test_describe_ai: {ok} checks passed")
