@@ -101,4 +101,21 @@ check(changes.stage_line("Stalled", "Applied") == "Moving again: applied", "movi
 tl = F.timeline({"status": "Stalled", "stalledFrom": "Pre-Application", "statusUpdated": "2026-12-04", "stageSinceExact": True, "milestones": []}) if hasattr(F, "timeline") else ""
 check(not tl or "Stalled: no city filings in 18 months" in tl, f"timeline's current-stage line: {tl[:200]}")
 
+# --- What usually happens next (phase 3) -----------------------------------------------------------
+odds = {"preApplication": {"windows": {"2": {"n": 255, "moved": 86, "rate": 0.337, "published": True}}},
+        "stalledPreApplication": {"n": 128, "moved": 11, "rate": 0.086, "published": True},
+        "applied": {"issuedShare": {"n": 763, "moved": 530, "rate": 0.695, "published": True}},
+        "stalledApplied": {"n": 20, "moved": 5, "rate": 0.25, "published": False}}
+line = lambda p: F.odds_block(p, odds)
+check("About 1 in 3 housing proposals that meet with the city file for a building permit within two years." in line({"status": "Pre-Application"}), "exploring")
+check("Fewer than 1 in 10 housing proposals quiet this long" in line({"status": "Stalled", "stalledFrom": "Pre-Application"}), "stalled exploring")
+check("About 7 in 10 housing building permits filed in Spokane since 2020 were issued." in line({"status": "Applied"}), "applied")
+check(line({"status": "Stalled", "stalledFrom": "Applied"}) == "", "a group under 30 isn't shown")
+check(line({"status": "Approved"}) == "" and F.odds_block({"status": "Applied"}, {}) == "", "no line for other stages, or with no data")
+check([F.odds_words(r) for r in (0.337, 0.086, 0.695, 0.232, 0.45)] == ["About 1 in 3", "Fewer than 1 in 10", "About 7 in 10", "About 1 in 4", "About 45%"], "plain fractions")
+odds["stalledApplied"] = {"n": 220, "moved": 51, "rate": 0.232, "published": True}
+check("About 1 in 4 housing permits that expired or were withdrawn was followed" in line({"status": "Stalled", "stalledFrom": "Applied"}), "1 in 4 … was")
+odds["stalledApplied"]["rate"] = 0.4
+check("About 2 in 5 housing permits that expired or were withdrawn were followed" in line({"status": "Stalled", "stalledFrom": "Applied"}), "2 in 5 … were")
+
 print(f"{ok} checks passed")
