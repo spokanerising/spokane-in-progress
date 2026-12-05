@@ -27,7 +27,7 @@ check(K(rec("a", "New ADU - detached-Owner Builder")) == "adu", "new detached AD
 check(K(rec("a", "Alteration to create ADU - Attached-Owner Builder")) == "adu", "a basement ADU in an existing home")
 check(K(rec("a", "New SFR w/ Internal ADU - Owner Builder")) == "house+adu", "one permit for both")
 for notes in ["Alteration to SFR", "Addition to SFR", "SFR fire damage remodel", "COU decrease units from duplex to SFR",
-              "ADU Ramp", "New Ramp for Adult Family Home", "5plex to SFR COU", "New ADU with Garage ***Retroactive***",
+              "ADU Ramp", "New Ramp for Adult Family Home", "5plex to SFR COU",
               "New Townhouse - One family house attached", "New duplex"]:
     check(K(rec("a", notes)) is None, f"not a new house or ADU: {notes}")
 check(K(rec("a", "New SFR", typ="Electrical Permit")) is None, "only building permits")
@@ -168,6 +168,14 @@ check(not typed(description="New detached ADU", units=1)["middleHousing"], "ADUs
 rb = lambda notes: houses.kind_of({"type": "Residential Building Permit", "notes": notes})
 check(rb("New ADU - detached-NORTHWEST CONST/REMODELING LLC") == "adu", "a builder named 'Remodeling' still builds a new ADU")
 check(rb("Internal ADU Remodel") is None, "remodeling an ADU isn't a new home")
+# An ADU made inside an existing building, or permitted after the fact, is a new home (Dec. 4, 2026).
+for notes in ("New ADU with Garage-Owner Builder ***Retroactive***", "Internal basement ADU conversion (retroactive)",
+              "COU for Retroactive Internal ADU", "Alteration to Dwelling Unit to Create Attached ADU",
+              "Alteration to Dwelling Unit - Internal Residential Basement ADU", "Convert unfinished basement to ADU"):
+    check(rb(notes) == "adu", f"a new home: {notes}")
+for notes in ("Remodel/COU - unpermited ADU back to Garage space", "ADU Ramp", "New CO ADU to SFR",
+              "Alteration to Dwelling Unit - Repair Tree Damage to Detached ADU", "Alteration to SFR"):
+    check(rb(notes) is None, f"not a new home: {notes}")
 
 from harness import make_site, wire, SITE
 from playwright.sync_api import sync_playwright
