@@ -312,56 +312,6 @@
   "unsure": []
  },
  {
-  "key": "B22M0084PDEV",
-  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
-  "permits": [
-   "B22M0084PDEV"
-  ],
-  "name": "Spokane Falls Multi-Family Mixed Use",
-  "address": "",
-  "units": 167,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": "",
-  "url": "",
-  "neighborhood": "",
-  "projectType": "",
-  "onCityMap": false,
-  "found": [],
-  "confidence": "hand",
-  "unsure": [
-   "no pin"
-  ]
- },
- {
-  "key": "B23M0096PDEV",
-  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
-  "permits": [
-   "B23M0096PDEV"
-  ],
-  "name": "River Ridge Apartments",
-  "address": "",
-  "units": 112,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Pre-Application",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": "",
-  "url": "",
-  "neighborhood": "",
-  "projectType": "",
-  "onCityMap": false,
-  "found": [],
-  "confidence": "hand",
-  "unsure": [
-   "no pin"
-  ]
- },
- {
   "key": "B23M0148PDEV",
   "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
   "permits": [

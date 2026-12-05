@@ -5,6 +5,12 @@
 "units": 60
 }
 ],
+"city-b22m0123pdev": [
+{
+"first": "",
+"units": 85
+}
+],
 "city-b2321443bldr": [
 {
 "first": "",
@@ -23,7 +29,43 @@
 "units": 10
 }
 ],
+"city-b23m0009pdev": [
+{
+"first": "",
+"units": 11
+}
+],
+"city-b23m0010pdev": [
+{
+"first": "",
+"units": 85
+}
+],
+"city-b23m0026pdev": [
+{
+"first": "",
+"units": 46
+}
+],
+"city-b23m0040pdev": [
+{
+"first": "",
+"units": 16
+}
+],
+"city-b23m0047pdev": [
+{
+"first": "",
+"units": 32
+}
+],
 "city-b23m0054pdev": [
+{
+"first": "",
+"units": 12
+}
+],
+"city-b23m0056pdev": [
 {
 "first": "",
 "units": 12
@@ -33,6 +75,78 @@
 {
 "first": "",
 "units": 90
+}
+],
+"city-b23m0061pdev": [
+{
+"first": "",
+"units": 27
+}
+],
+"city-b23m0067pdev": [
+{
+"first": "",
+"units": 4
+}
+],
+"city-b23m0072pdev": [
+{
+"first": "",
+"units": 6
+}
+],
+"city-b23m0074pdev": [
+{
+"first": "",
+"units": 8
+}
+],
+"city-b23m0092pdev": [
+{
+"first": "",
+"units": 6
+}
+],
+"city-b23m0098pdev": [
+{
+"first": "",
+"units": 3
+}
+],
+"city-b23m0106pdev": [
+{
+"first": "",
+"units": 6
+}
+],
+"city-b23m0117pdev": [
+{
+"first": "",
+"units": 4
+}
+],
+"city-b23m0126pdev": [
+{
+"first": "",
+"units": 31
+}
+],
+"city-b23m0132pdev": [
+{
+"first": "",
+"units": 12
+}
+],
+"city-b23m0139pdev": [
+{
+"first": "",
+"units": 25
+}
+],
+"city-b23m0140pdev": [
+{
+"first": "",
+"units": 33
 }
 ],
 "city-b2400924bldc": [
@@ -157,6 +271,12 @@
 "units": 8
 }
 ],
+"city-b24m0016pdev": [
+{
+"first": "",
+"units": 2
+}
+],
 "city-b24m0021pdev": [
 {
 "first": "",
@@ -171,6 +291,12 @@
 {
 "first": "",
 "units": 4
+}
+],
+"city-b24m0035pdev": [
+{
+"first": "",
+"units": 78
 }
 ],
 "city-b24m0036pdev": [
@@ -231,6 +357,12 @@
 {
 "first": "",
 "units": 8
+}
+],
+"city-b24m0064pdev": [
+{
+"first": "",
+"units": 12
 }
 ],
 "city-b24m0094pdev": [
@@ -593,6 +725,12 @@
 "units": 8
 }
 ],
+"city-b25m0032pdev": [
+{
+"first": "",
+"units": 48
+}
+],
 "city-b25m0033pdev": [
 {
 "first": "",
@@ -791,6 +929,12 @@
 {
 "first": "",
 "units": 22
+}
+],
+"city-b2604527bldc": [
+{
+"first": "",
+"units": 3
 }
 ],
 "city-b2604790bldr": [

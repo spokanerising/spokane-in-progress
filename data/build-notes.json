@@ -1,23 +1,24 @@
 {
- "builtAt": "2026-12-05T19:54:11.632805+00:00",
+ "builtAt": "2026-12-05T19:58:14.387319+00:00",
  "projects": {
-  "hand-12th-ave-basement-cou-to-4th-unit": [
-   "12th Ave basement COU to 4th Unit: estimated cost set to $100,000 from the city's permit reports."
-  ],
-  "hand-barro-multi-family": [
-   "Barro Multi-Family: stage moved from Pre-Application to Complete by the city's permit records (every building permit is finaled). Nothing to do unless that's wrong."
-  ],
-  "hand-upriver-multi-family": [
-   "Upriver Multi-Family: stage moved from Pre-Application to Complete by the city's permit records (every building permit is finaled). Nothing to do unless that's wrong."
+  "city-b24m0016pdev": [
+   "Barro Multi-Family: you set the stage to Pre-Application; the city's permit records show Complete, so it's shown as Complete."
   ],
   "city-b2404320bldc": [
    "7601 Development-6 Fourplexes: you set the stage to Pre-Application; the city's permit records show Under Construction, so it's shown as Under Construction."
   ],
-  "city-b2513640bldc": [
-   "St. Agnes Family Haven: you set the stage to Approved; the city's permit records show Complete, so it's shown as Complete."
+  "city-b24m0064pdev": [
+   "Upriver Multi-Family: you set the stage to Pre-Application; the city's permit records show Complete, so it's shown as Complete."
+  ],
+  "city-b25m0032pdev": [
+   "St. Agnes Family Haven: you set the stage to Approved; the city's permit records show Complete, so it's shown as Complete.",
+   "St. Agnes Family Haven: location cleared in the editor; pin moved to 701 S Government."
   ],
   "city-b2604501bldc": [
    "3203 E 27th Ave: you set the stage to Applied; the city's permit records show Under Construction, so it's shown as Under Construction."
+  ],
+  "city-b2604527bldc": [
+   "12th Ave basement COU to 4th Unit: you set the stage to Approved; the city's permit records show Under Construction, so it's shown as Under Construction."
   ],
   "city-b2607616bldc": [
    "MHIG Sinto Multi-Family: you set the stage to Approved; the city's permit records show Under Construction, so it's shown as Under Construction."
@@ -34,9 +35,6 @@
   ],
   "city-b24m0008pdev": [
    "West Cora Multifamily: location cleared in the editor; pin moved to 316 W Cora Ave."
-  ],
-  "city-b25m0032pdev": [
-   "St Agnes Family Haven: location cleared in the editor; pin moved to 701 S Government."
   ]
  },
  "other": [
@@ -61,6 +59,7 @@
   "Anchor B23M0068PDEV: joined Clark 53rd (same address (3227 E 53rd Ave)).",
   "Anchor B23M0096PDEV: couldn't be placed (no address); listed on /admin/.",
   "Anchor B22M0084PDEV: couldn't be placed (no address); listed on /admin/.",
+  "Anchor B23M0039PDEV: joined Illinois Assisted Living Conditional Use Permit (same parcel (35091.2706)).",
   "MFTE contract: added Woodbee Apartments (12 homes) from its contract. Hide it in the editor if it's already on the map under another address.",
   "MFTE contract: added Underhill Estates Lot 5 Fourplex (4 homes) from its contract. Hide it in the editor if it's already on the map under another address.",
   "MFTE contract: added 10th Ave Underhill Development (8 homes) from its contract. Hide it in the editor if it's already on the map under another address.",
@@ -77,6 +76,31 @@
   "Edit 2026/12/20261201T081122Z-city-b22m0084pdev-migrated.json for \"city-b22m0084pdev\": no project has that id or any of its permit numbers. Not applied.",
   "Edit 2026/12/20261201T081207Z-city-b23m0096pdev-migrated.json for \"city-b23m0096pdev\": no project has that id or any of its permit numbers. Not applied.",
   "Edit 2026/12/20261204T021953Z-plat-york-duplexes-71d462.json for \"plat-york-duplexes\": no project has that id, and the edit lists no permit numbers. Not applied.",
-  "Edit 2026/12/20261204T021957Z-plat-york-duplexes-078bd9.json for \"plat-york-duplexes\": no project has that id, and the edit lists no permit numbers. Not applied."
+  "Edit 2026/12/20261204T021957Z-plat-york-duplexes-078bd9.json for \"plat-york-duplexes\": no project has that id, and the edit lists no permit numbers. Not applied.",
+  "24 projects left the map in this build (from 293 to 292). Check that a city service didn't fail.",
+  "No longer on the map: St. Agnes Family Haven (\"city-b2513640bldc\", Complete on the last build). Nothing to do if that's expected.",
+  "No longer on the map: 12th Ave basement COU to 4th Unit (\"hand-12th-ave-basement-cou-to-4th-unit\", Approved on the last build). Nothing to do if that's expected.",
+  "No longer on the map: 1914 W Bridge 4-Plex (\"hand-1914-w-bridge-4-plex\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: 28th Ave Multi-Family (Duplex & 4-Plex) (\"hand-28th-ave-multi-family-duplex-4-plex\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: 30th & Ray Apartments (\"hand-30th-ray-apartments\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: 6th & Bishop Apartments (\"hand-6th-bishop-apartments\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Augusta 6-plexes (2) (\"hand-augusta-6-plexes-2\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Barro Multi-Family (\"hand-barro-multi-family\", Complete on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Cozza Terrace (\"hand-cozza-terrace\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Howard Street Apartments (\"hand-howard-street-apartments\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Kodiak Illinois Apartments (\"hand-kodiak-illinois-apartments\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Kodiak Vanetta Apartments (\"hand-kodiak-vanetta-apartments\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Lidgerwood Apartments (\"hand-lidgerwood-apartments\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Martin Street Duplexes (\"hand-martin-street-duplexes\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Monroe Lofts (\"hand-monroe-lofts\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: North Wall Multi-Family (\"hand-north-wall-multi-family\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: RiverPoint Multi-Family (\"hand-riverpoint-multi-family\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Summit View Townhouses (31) (\"hand-summit-view-townhouses-31\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Thor Project (8 Fourplexes) (\"hand-thor-project-8-fourplexes\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Townhouses on Greene (\"hand-townhouses-on-greene\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Upriver Multi-Family (\"hand-upriver-multi-family\", Complete on the last build). Nothing to do if that's expected.",
+  "No longer on the map: Varner Townhouses (\"hand-varner-townhouses\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: West 15th Low Intensity Development (\"hand-west-15th-low-intensity-development\", Pre-Application on the last build). Nothing to do if that's expected.",
+  "No longer on the map: West 2nd Avenue Apartments (\"hand-west-2nd-avenue-apartments\", Pre-Application on the last build). Nothing to do if that's expected."
  ]
 }

@@ -13,6 +13,11 @@
   "since": "2021-10-01",
   "stage": "Pre-Application"
  },
+ "city-b22m0123pdev": {
+  "exact": false,
+  "since": "2022-11-04",
+  "stage": "Pre-Application"
+ },
  "city-b2321443bldr": {
   "since": "2023-12-07",
   "stage": "Approved"
@@ -26,7 +31,37 @@
   "since": "2025-11-10",
   "stage": "Under Construction"
  },
+ "city-b23m0009pdev": {
+  "exact": false,
+  "since": "2023-01-06",
+  "stage": "Pre-Application"
+ },
+ "city-b23m0010pdev": {
+  "exact": false,
+  "since": "2023-01-10",
+  "stage": "Pre-Application"
+ },
+ "city-b23m0026pdev": {
+  "exact": false,
+  "since": "2023-02-17",
+  "stage": "Pre-Application"
+ },
+ "city-b23m0040pdev": {
+  "exact": false,
+  "since": "2023-03-17",
+  "stage": "Pre-Application"
+ },
+ "city-b23m0047pdev": {
+  "exact": false,
+  "since": "2023-03-31",
+  "stage": "Pre-Application"
+ },
  "city-b23m0054pdev": {
+  "exact": false,
+  "since": "2023-04-14",
+  "stage": "Pre-Application"
+ },
+ "city-b23m0056pdev": {
   "exact": false,
   "since": "2023-04-14",
   "stage": "Pre-Application"
@@ -34,6 +69,66 @@
  "city-b23m0059pdev": {
   "exact": false,
   "since": "2023-04-20",
+  "stage": "Pre-Application"
+ },
+ "city-b23m0061pdev": {
+  "exact": false,
+  "since": "2023-04-21",
+  "stage": "Pre-Application"
+ },
+ "city-b23m0067pdev": {
+  "exact": false,
+  "since": "2023-04-21",
+  "stage": "Pre-Application"
+ },
+ "city-b23m0072pdev": {
+  "exact": false,
+  "since": "2023-05-26",
+  "stage": "Pre-Application"
+ },
+ "city-b23m0074pdev": {
+  "exact": false,
+  "since": "2023-06-02",
+  "stage": "Pre-Application"
+ },
+ "city-b23m0092pdev": {
+  "exact": false,
+  "since": "2023-07-07",
+  "stage": "Pre-Application"
+ },
+ "city-b23m0098pdev": {
+  "exact": false,
+  "since": "2023-07-28",
+  "stage": "Pre-Application"
+ },
+ "city-b23m0106pdev": {
+  "exact": false,
+  "since": "2023-07-28",
+  "stage": "Pre-Application"
+ },
+ "city-b23m0117pdev": {
+  "exact": false,
+  "since": "2023-09-08",
+  "stage": "Pre-Application"
+ },
+ "city-b23m0126pdev": {
+  "exact": false,
+  "since": "2023-09-29",
+  "stage": "Pre-Application"
+ },
+ "city-b23m0132pdev": {
+  "exact": false,
+  "since": "2023-10-05",
+  "stage": "Pre-Application"
+ },
+ "city-b23m0139pdev": {
+  "exact": false,
+  "since": "2023-10-27",
+  "stage": "Pre-Application"
+ },
+ "city-b23m0140pdev": {
+  "exact": false,
+  "since": "2023-10-27",
   "stage": "Pre-Application"
  },
  "city-b2400924bldc": {
@@ -136,6 +231,11 @@
   "since": "2024-02-01",
   "stage": "Pre-Application"
  },
+ "city-b24m0016pdev": {
+  "exact": false,
+  "since": "2025-10-01",
+  "stage": "Complete"
+ },
  "city-b24m0021pdev": {
   "exact": false,
   "since": "2024-09-06",
@@ -205,6 +305,11 @@
   "exact": false,
   "since": "2024-05-08",
   "stage": "Pre-Application"
+ },
+ "city-b24m0064pdev": {
+  "exact": false,
+  "since": "2025-10-02",
+  "stage": "Complete"
  },
  "city-b24m0087pdev": {
   "exact": false,
@@ -525,9 +630,9 @@
   "stage": "Applied"
  },
  "city-b25m0032pdev": {
-  "exact": false,
-  "since": "2025-03-25",
-  "stage": "Pre-Application"
+  "exact": true,
+  "since": "2026-12-05",
+  "stage": "Complete"
  },
  "city-b25m0033pdev": {
   "since": "2025-03-25",
@@ -710,6 +815,11 @@
  "city-b2604501bldc": {
   "exact": true,
   "since": "2026-11-28",
+  "stage": "Under Construction"
+ },
+ "city-b2604527bldc": {
+  "exact": false,
+  "since": "2026-03-31",
   "stage": "Under Construction"
  },
  "city-b2604790bldr": {

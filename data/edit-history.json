@@ -530,7 +530,7 @@
    "note": "Moved from the hand-curated project file(s)."
   }
  ],
- "city-b2513640bldc": [
+ "city-b25m0032pdev": [
   {
    "at": "2026-11-28T05:56:38Z",
    "file": "2026/11/20261128T055638Z-city-b2513640bldc-migrated.json",
@@ -546,6 +546,22 @@
    "was": {},
    "unset": [],
    "note": "Moved from the hand-curated project file(s)."
+  },
+  {
+   "at": "2026-12-05T08:09:08Z",
+   "file": "2026/12/20261205T080908Z-city-b25m0032pdev-bcdc67.json",
+   "set": {
+    "address": "701 S Government",
+    "lat": null,
+    "lng": null
+   },
+   "was": {
+    "address": "2834 W Sunset Blvd",
+    "lat": 47.64880739786574,
+    "lng": -117.45410352335215
+   },
+   "unset": [],
+   "note": ""
   }
  ],
  "city-b2615342bldc": [
@@ -1245,6 +1261,7 @@
    "at": "2026-12-01T08:06:24Z",
    "file": "2026/12/20261201T080624Z-city-b26m0031pdev-migrated.json",
    "set": {
+    "name": "Stirling Heights Townhomes (27 bldgs)",
     "description": "27 townhome buildings with a total of 111 homes.",
     "status": "Pre-Application",
     "addPermits": [
@@ -1302,6 +1319,7 @@
    "at": "2026-12-01T08:09:32Z",
    "file": "2026/12/20261201T080932Z-city-b24m0152pdev-migrated.json",
    "set": {
+    "name": "Casa Mia",
     "status": "Pre-Application",
     "addPermits": [
      "B24M0152PDEV"
@@ -1318,6 +1336,7 @@
    "at": "2026-12-01T08:09:43Z",
    "file": "2026/12/20261201T080943Z-city-b25m0002pdev-migrated.json",
    "set": {
+    "name": "Chestnut St Apartments",
     "status": "Pre-Application",
     "addPermits": [
      "B25M0002PDEV"
@@ -1334,6 +1353,7 @@
    "at": "2026-12-01T08:09:56Z",
    "file": "2026/12/20261201T080956Z-city-b25m0017pdev-migrated.json",
    "set": {
+    "name": "15th Ave Townhouses",
     "status": "Pre-Application",
     "addPermits": [
      "B25M0017PDEV"
@@ -1364,6 +1384,7 @@
    "at": "2026-12-01T08:12:52Z",
    "file": "2026/12/20261201T081252Z-city-b23m0059pdev-migrated.json",
    "set": {
+    "name": "Crescent Building COU",
     "status": "Pre-Application",
     "addPermits": [
      "B23M0059PDEV"
@@ -1579,24 +1600,6 @@
    "note": ""
   }
  ],
- "city-b25m0032pdev": [
-  {
-   "at": "2026-12-05T08:09:08Z",
-   "file": "2026/12/20261205T080908Z-city-b25m0032pdev-bcdc67.json",
-   "set": {
-    "address": "701 S Government",
-    "lat": null,
-    "lng": null
-   },
-   "was": {
-    "address": "2834 W Sunset Blvd",
-    "lat": 47.64880739786574,
-    "lng": -117.45410352335215
-   },
-   "unset": [],
-   "note": ""
-  }
- ],
  "city-b26m0099pdev": [
   {
    "at": "2026-12-05T08:35:21Z",
@@ -1611,7 +1614,7 @@
    "note": ""
   }
  ],
- "hand-kodiak-illinois-apartments": [
+ "city-b24m0035pdev": [
   {
    "at": "2026-12-05T08:36:11Z",
    "file": "2026/12/20261205T083611Z-city-b24m0035pdev-66bf6d.json",
@@ -1623,6 +1626,22 @@
    },
    "unset": [],
    "note": ""
+  },
+  {
+   "at": "2026-12-05T19:42:55Z",
+   "file": "2026/12/20261205T194255Z-city-b24m0035pdev-migrated.json",
+   "set": {
+    "name": "Kodiak Illinois Apartments",
+    "address": "2600 E Illinois Ave",
+    "description": "KODIAK ILLINOIS APARTMENTS -story Apartments totaling 78 units across three buildings.  Type VB Construction and NFPA 13R sprinklers.  Project also includes a clubhouse and garage building.",
+    "status": "Pre-Application",
+    "lat": 47.681027,
+    "lng": -117.371614,
+    "units": 78
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
   }
  ],
  "monthly-b2601077": [
@@ -1817,6 +1836,380 @@
     ],
     "units": 12,
     "estCost": 240000
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b2604527bldc": [
+  {
+   "at": "2026-12-05T19:38:17Z",
+   "file": "2026/12/20261205T193817Z-city-b2604527bldc-migrated.json",
+   "set": {
+    "name": "12th Ave basement COU to 4th Unit",
+    "address": "1111 W 12th Ave",
+    "description": "Renovate triplex basement to created 4th unit. No structure/no load bearing work, replace old windows(2 bedroom egress, 1 kitchen, 1 living room, 1 utility), frame(bedrooms/closets/living spaces) walls/36in entry/exit doors, install staircases, Install new electrical service/breaker panel/circuits(currently getting quotes), run new electrical wire for outlets/lights/switches, bring hot water tanks up to code, install new bathtub/shower, install new water lines(kitchen, bathroom, laundry), install new/tie into drains/sewer(kitchen, bathroom, laundry), insulate exterior walls(Premier Basement Systems(closed cell foam)), insulate interior walls/ceiling with 2 hour fire rating rockwool insulation for fire barrier, install new mini split(A/C & Heating), install doorbell, install bathroom venting, install range venting, install drywall/mud/tape, paint, install new flooring, install kitchen cabinets/countertop, install bathroom vanity, install toilet, install floor/door trim, install plumbing fixtures(kitchen/bathroom), install light fixtures/outlets/light switches, install appliances(fridge, electric range, dishwasher, electric washer/dryer).",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BCN&capID2=00000&capID3=00173&agencyCode=SPOKANE&IsToShowInspection=",
+    "status": "Approved",
+    "lat": 47.644281,
+    "lng": -117.428529
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b22m0123pdev": [
+  {
+   "at": "2026-12-05T19:38:33Z",
+   "file": "2026/12/20261205T193833Z-city-b22m0123pdev-migrated.json",
+   "set": {
+    "name": "Howard Street Apartments",
+    "address": "603 S Howard St",
+    "description": "HOWARD STREET APTS OVER PARKING New Construction",
+    "status": "Pre-Application",
+    "lat": 47.65018,
+    "lng": -117.420542
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b23m0010pdev": [
+  {
+   "at": "2026-12-05T19:38:45Z",
+   "file": "2026/12/20261205T193845Z-city-b23m0010pdev-migrated.json",
+   "set": {
+    "name": "6th & Bishop Apartments",
+    "address": "1118 W 6th Ave",
+    "description": "6TH AND BISHOP APARTMENTS New 85-Unit apartment building over parking garage",
+    "status": "Pre-Application",
+    "lat": 47.650523,
+    "lng": -117.428871
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b23m0026pdev": [
+  {
+   "at": "2026-12-05T19:38:54Z",
+   "file": "2026/12/20261205T193854Z-city-b23m0026pdev-migrated.json",
+   "set": {
+    "name": "North Wall Multi-Family",
+    "address": "1307 N Wall St",
+    "description": "NORTH WALL MULTI-FAMILY New construction of multi-family unit",
+    "status": "Pre-Application",
+    "lat": 47.669511,
+    "lng": -117.422544
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b23m0140pdev": [
+  {
+   "at": "2026-12-05T19:39:00Z",
+   "file": "2026/12/20261205T193900Z-city-b23m0140pdev-migrated.json",
+   "set": {
+    "address": "41 E Cozza Dr",
+    "description": "COZZA TERRACE 33 unit, 3-story, walk-up apartment building",
+    "stories": 3,
+    "status": "Pre-Application",
+    "lat": 47.725279,
+    "lng": -117.409191
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b23m0047pdev": [
+  {
+   "at": "2026-12-05T19:39:04Z",
+   "file": "2026/12/20261205T193904Z-city-b23m0047pdev-migrated.json",
+   "set": {
+    "name": "Thor Project (8 Fourplexes)",
+    "address": "3303 E 9th Ave",
+    "description": "THORE PROJECT Eight 4-plexes attached or detached townhouse style",
+    "status": "Pre-Application",
+    "lat": 47.64758,
+    "lng": -117.361671
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b23m0126pdev": [
+  {
+   "at": "2026-12-05T19:39:15Z",
+   "file": "2026/12/20261205T193915Z-city-b23m0126pdev-migrated.json",
+   "set": {
+    "name": "Summit View Townhouses (31)",
+    "address": "2725 W College Ave",
+    "description": "SUMMIT VIEW TOWNHOMES New construction of pocket style attached housing development per BOCA standards. We anticipate providing tracts or private access aisles for utilities and access through the site.",
+    "status": "Pre-Application",
+    "lat": 47.663309,
+    "lng": -117.452394
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b23m0061pdev": [
+  {
+   "at": "2026-12-05T19:39:23Z",
+   "file": "2026/12/20261205T193923Z-city-b23m0061pdev-migrated.json",
+   "set": {
+    "name": "Lidgerwood Apartments",
+    "address": "6228 N Lidgerwood St",
+    "description": "6228 N. LIDGERWOOD ST. APARTMENTS New construction of 3-Story apartments.  27 units (13 two-bed, 9 one-bed) with on-site parking.",
+    "stories": 3,
+    "status": "Pre-Application",
+    "lat": 47.714898,
+    "lng": -117.405516
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b23m0139pdev": [
+  {
+   "at": "2026-12-05T19:39:48Z",
+   "file": "2026/12/20261205T193948Z-city-b23m0139pdev-migrated.json",
+   "set": {
+    "name": "RiverPoint Multi-Family",
+    "address": "639 N Riverpoint Blvd",
+    "description": "RIVERPOINT MULTIFAMILY Construction of a new five (5) story multi-family residential structure of Type V-A construction, NFPA 13 sprinklers, and fire alarm.",
+    "status": "Pre-Application",
+    "lat": 47.663126,
+    "lng": -117.40569
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b23m0040pdev": [
+  {
+   "at": "2026-12-05T19:39:54Z",
+   "file": "2026/12/20261205T193954Z-city-b23m0040pdev-migrated.json",
+   "set": {
+    "address": "2006 E Vanetta Ave",
+    "description": "KODIAK VANETTA APARTMENTS New construction of 4-plexes",
+    "status": "Pre-Application",
+    "lat": 47.72018,
+    "lng": -117.380005
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b23m0056pdev": [
+  {
+   "at": "2026-12-05T19:39:58Z",
+   "file": "2026/12/20261205T193958Z-city-b23m0056pdev-migrated.json",
+   "set": {
+    "name": "Augusta 6-plexes (2)",
+    "address": "1624 W Augusta Ave",
+    "description": "1624 W. AUGUSTA 6-PLEXES Demolish existing structure and build two 6 plexes on the lot.",
+    "status": "Pre-Application",
+    "lat": 47.673468,
+    "lng": -117.436537
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b23m0132pdev": [
+  {
+   "at": "2026-12-05T19:40:07Z",
+   "file": "2026/12/20261205T194007Z-city-b23m0132pdev-migrated.json",
+   "set": {
+    "address": "502 W 2nd Ave",
+    "description": "WEST 2ND AVENUE APARTMENTS Office to apartment conversion",
+    "status": "Pre-Application",
+    "lat": 47.654642,
+    "lng": -117.419779
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b23m0009pdev": [
+  {
+   "at": "2026-12-05T19:40:13Z",
+   "file": "2026/12/20261205T194013Z-city-b23m0009pdev-migrated.json",
+   "set": {
+    "address": "1306 N Monroe St",
+    "description": "MONROE LOFTS Renovation of a funeral home to apartments",
+    "status": "Pre-Application",
+    "lat": 47.669416,
+    "lng": -117.426401
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b23m0074pdev": [
+  {
+   "at": "2026-12-05T19:40:19Z",
+   "file": "2026/12/20261205T194019Z-city-b23m0074pdev-migrated.json",
+   "set": {
+    "name": "West 15th Low Intensity Development",
+    "address": "209 W 15th Ave",
+    "description": "WEST 15TH LOW INTENSITY RESIDENTIAL Conversion of existing double-lot into two parcels for low-intensity residential development.BLA required in addition to demolition permitting.",
+    "status": "Pre-Application",
+    "lat": 47.641592,
+    "lng": -117.414845
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b23m0072pdev": [
+  {
+   "at": "2026-12-05T19:40:25Z",
+   "file": "2026/12/20261205T194025Z-city-b23m0072pdev-migrated.json",
+   "set": {
+    "address": "2101 E 30th Ave",
+    "description": "MARTIN STREET DUPLEXES Construct 3 single family units on a single parcel, to be leased.",
+    "status": "Pre-Application",
+    "lat": 47.627146,
+    "lng": -117.379652
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b23m0092pdev": [
+  {
+   "at": "2026-12-05T19:40:30Z",
+   "file": "2026/12/20261205T194030Z-city-b23m0092pdev-migrated.json",
+   "set": {
+    "name": "Varner Townhouses",
+    "address": "716 E Wellesley Ave",
+    "description": "VARNER TOWNHOUSE The scope of work will include demolishing the existing residence and construction of an attached house/ townhouse per BOCA standards.",
+    "status": "Pre-Application",
+    "lat": 47.700528,
+    "lng": -117.398584
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b23m0106pdev": [
+  {
+   "at": "2026-12-05T19:40:35Z",
+   "file": "2026/12/20261205T194035Z-city-b23m0106pdev-migrated.json",
+   "set": {
+    "name": "28th Ave Multi-Family (Duplex & 4-Plex)",
+    "address": "3137 E 28th Ave",
+    "description": "28TH AVENUE MULTI-FAMILY-DUPLEX DEVELOPMENT Short plat and development of one 4-plex and one duplex",
+    "status": "Pre-Application",
+    "lat": 47.629573,
+    "lng": -117.36423
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b23m0067pdev": [
+  {
+   "at": "2026-12-05T19:40:44Z",
+   "file": "2026/12/20261205T194044Z-city-b23m0067pdev-migrated.json",
+   "set": {
+    "address": "3203 E 30th Ave",
+    "description": "30TH & RAY APARTMENTS New construction of four-unit building.",
+    "status": "Pre-Application",
+    "lat": 47.627311,
+    "lng": -117.362928
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b23m0117pdev": [
+  {
+   "at": "2026-12-05T19:40:56Z",
+   "file": "2026/12/20261205T194056Z-city-b23m0117pdev-migrated.json",
+   "set": {
+    "name": "1914 W Bridge 4-Plex",
+    "address": "1914 W Bridge Ave",
+    "description": "1914 W. BRIDGE 4-PLEX A 4-plex building.",
+    "status": "Pre-Application",
+    "lat": 47.662736,
+    "lng": -117.44102
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b23m0098pdev": [
+  {
+   "at": "2026-12-05T19:41:02Z",
+   "file": "2026/12/20261205T194102Z-city-b23m0098pdev-migrated.json",
+   "set": {
+    "name": "Townhouses on Greene",
+    "address": "429 S Greene St",
+    "description": "429 S. GREENE MULTI-FAMILY TOWNHOUSE DEVELOPMENT Construct 3 to 4 townhouse style buildings changing zoning from R2 to R3 or R$",
+    "status": "Pre-Application",
+    "lat": 47.651889,
+    "lng": -117.364151
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b24m0064pdev": [
+  {
+   "at": "2026-12-05T19:41:10Z",
+   "file": "2026/12/20261205T194110Z-city-b24m0064pdev-migrated.json",
+   "set": {
+    "name": "Upriver Multi-Family",
+    "address": "2571 E Upriver Dr",
+    "description": "12-unit apartment building being added to an existing parcel in the RMF zone with an existing duplex onsite with associated wet and dry utilities and storm drainage facilities New address will be 2571 E Upriver.",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00064&agencyCode=SPOKANE&IsToShowInspection=",
+    "status": "Pre-Application",
+    "lat": 47.680188,
+    "lng": -117.371953
+   },
+   "was": {},
+   "unset": [],
+   "note": "Moved from the hand-curated project file(s)."
+  }
+ ],
+ "city-b24m0016pdev": [
+  {
+   "at": "2026-12-05T19:41:17Z",
+   "file": "2026/12/20261205T194117Z-city-b24m0016pdev-migrated.json",
+   "set": {
+    "name": "Barro Multi-Family",
+    "address": "2539 N Napa St",
+    "description": "Construction of two duplexes at 1250 square feet each, wood framed buildings on the existing 7,000 square feet vacant lot.",
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00016&agencyCode=SPOKANE&IsToShowInspection=",
+    "status": "Pre-Application",
+    "lat": 47.681211,
+    "lng": -117.382311,
+    "units": 4
    },
    "was": {},
    "unset": [],

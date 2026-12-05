@@ -93,12 +93,12 @@
    {
     "applied": 7,
     "approved": 0,
-    "built": 1,
+    "built": 2,
     "issued": 6,
     "n": 55,
-    "noPermit": 41,
+    "noPermit": 40,
     "permitDead": 0,
-    "reachedPermit": 0.255,
+    "reachedPermit": 0.273,
     "repeatPredev": 1,
     "year": 2025
    },
@@ -119,20 +119,20 @@
    "addr": 97,
    "name": 16,
    "parcel": 63,
-   "project": 32
+   "project": 33
   },
   "waitToPermit": {
-   "medianMonths": 6.9,
-   "n": 108,
+   "medianMonths": 6.7,
+   "n": 109,
    "p80Months": 14.8,
-   "within18": 0.861
+   "within18": 0.862
   },
   "windows": {
    "1": {
-    "moved": 76,
+    "moved": 77,
     "n": 314,
     "published": true,
-    "rate": 0.242
+    "rate": 0.245
    },
    "2": {
     "moved": 83,
@@ -230,114 +230,6 @@
     "units": 22
    },
    {
-    "id": "hand-1914-w-bridge-4-plex",
-    "last": "2023-09-08",
-    "name": "1914 W Bridge 4-Plex",
-    "units": 4
-   },
-   {
-    "id": "hand-28th-ave-multi-family-duplex-4-plex",
-    "last": "2023-07-28",
-    "name": "28th Ave Multi-Family (Duplex & 4-Plex)",
-    "units": 6
-   },
-   {
-    "id": "hand-6th-bishop-apartments",
-    "last": "2023-01-10",
-    "name": "6th & Bishop Apartments",
-    "units": 85
-   },
-   {
-    "id": "hand-augusta-6-plexes-2",
-    "last": "2023-04-14",
-    "name": "Augusta 6-plexes (2)",
-    "units": 12
-   },
-   {
-    "id": "hand-cozza-terrace",
-    "last": "2023-10-27",
-    "name": "Cozza Terrace",
-    "units": 33
-   },
-   {
-    "id": "hand-howard-street-apartments",
-    "last": "2022-11-04",
-    "name": "Howard Street Apartments",
-    "units": 85
-   },
-   {
-    "id": "hand-kodiak-illinois-apartments",
-    "last": "2024-07-02",
-    "name": "Kodiak Illinois Apartments",
-    "units": 88
-   },
-   {
-    "id": "hand-kodiak-vanetta-apartments",
-    "last": "2023-03-17",
-    "name": "Kodiak Vanetta Apartments",
-    "units": 16
-   },
-   {
-    "id": "hand-lidgerwood-apartments",
-    "last": "2023-04-21",
-    "name": "Lidgerwood Apartments",
-    "units": 27
-   },
-   {
-    "id": "hand-martin-street-duplexes",
-    "last": "2023-05-26",
-    "name": "Martin Street Duplexes",
-    "units": 6
-   },
-   {
-    "id": "hand-monroe-lofts",
-    "last": "2023-01-06",
-    "name": "Monroe Lofts",
-    "units": 11
-   },
-   {
-    "id": "hand-north-wall-multi-family",
-    "last": "2023-02-17",
-    "name": "North Wall Multi-Family",
-    "units": 46
-   },
-   {
-    "id": "hand-riverpoint-multi-family",
-    "last": "2024-05-10",
-    "name": "RiverPoint Multi-Family",
-    "units": 25
-   },
-   {
-    "id": "hand-summit-view-townhouses-31",
-    "last": "2023-09-29",
-    "name": "Summit View Townhouses (31)",
-    "units": 31
-   },
-   {
-    "id": "hand-thor-project-8-fourplexes",
-    "last": "2024-10-16",
-    "name": "Thor Project (8 Fourplexes)",
-    "units": 32
-   },
-   {
-    "id": "hand-townhouses-on-greene",
-    "last": "2023-07-28",
-    "name": "Townhouses on Greene",
-    "units": 3
-   },
-   {
-    "id": "hand-varner-townhouses",
-    "last": "2023-07-07",
-    "name": "Varner Townhouses",
-    "units": 6
-   },
-   {
-    "id": "hand-west-2nd-avenue-apartments",
-    "last": "2023-10-05",
-    "name": "West 2nd Avenue Apartments",
-    "units": 12
-   },
-   {
     "id": "city-b25m0055pdev",
     "last": "2025-06-03",
     "name": "Broadway & Walnut Apartments",
@@ -354,12 +246,6 @@
     "last": "2025-04-29",
     "name": "Boone Duplex",
     "units": 2
-   },
-   {
-    "id": "city-b25m0032pdev",
-    "last": "2025-05-28",
-    "name": "St Agnes Family Haven",
-    "units": null
    },
    {
     "id": "city-b25m0026pdev",
@@ -412,7 +298,7 @@
    {
     "id": "city-b24m0152pdev",
     "last": "2024-12-20",
-    "name": "Casa MiA",
+    "name": "Casa Mia",
     "units": 12
    },
    {
@@ -548,6 +434,12 @@
     "units": 10
    },
    {
+    "id": "city-b24m0035pdev",
+    "last": "2024-07-02",
+    "name": "Kodiak Illinois Apartments",
+    "units": 78
+   },
+   {
     "id": "city-b24m0015pdev",
     "last": "2024-06-06",
     "name": "Habitat for Humanity-Riverton",
@@ -578,9 +470,81 @@
     "units": 105
    },
    {
+    "id": "city-b23m0140pdev",
+    "last": "2023-10-27",
+    "name": "Cozza Terrace",
+    "units": 33
+   },
+   {
+    "id": "city-b23m0139pdev",
+    "last": "2023-10-27",
+    "name": "RiverPoint Multi-Family",
+    "units": 25
+   },
+   {
+    "id": "city-b23m0132pdev",
+    "last": "2023-10-05",
+    "name": "West 2nd Avenue Apartments",
+    "units": 12
+   },
+   {
+    "id": "city-b23m0126pdev",
+    "last": "2023-09-29",
+    "name": "Summit View Townhouses (31)",
+    "units": 31
+   },
+   {
+    "id": "city-b23m0117pdev",
+    "last": "2023-09-08",
+    "name": "1914 W Bridge 4-Plex",
+    "units": 4
+   },
+   {
+    "id": "city-b23m0106pdev",
+    "last": "2023-07-28",
+    "name": "28th Ave Multi-Family (Duplex & 4-Plex)",
+    "units": 6
+   },
+   {
+    "id": "city-b23m0098pdev",
+    "last": "2023-07-28",
+    "name": "Townhouses on Greene",
+    "units": 3
+   },
+   {
+    "id": "city-b23m0092pdev",
+    "last": "2023-07-07",
+    "name": "Varner Townhouses",
+    "units": 6
+   },
+   {
+    "id": "city-b23m0074pdev",
+    "last": "2023-06-02",
+    "name": "West 15th Low Intensity Development",
+    "units": 8
+   },
+   {
+    "id": "city-b23m0072pdev",
+    "last": "2023-05-26",
+    "name": "Martin Street Duplexes",
+    "units": 6
+   },
+   {
+    "id": "city-b23m0067pdev",
+    "last": "2023-04-21",
+    "name": "30th & Ray Apartments",
+    "units": 4
+   },
+   {
+    "id": "city-b23m0061pdev",
+    "last": "2023-04-21",
+    "name": "Lidgerwood Apartments",
+    "units": 27
+   },
+   {
     "id": "city-b23m0059pdev",
     "last": "2023-04-20",
-    "name": "Crescent Building Cou",
+    "name": "Crescent Building COU",
     "units": 90
    },
    {
@@ -588,6 +552,48 @@
     "last": "2023-04-14",
     "name": "Sanson 6-plexes (2)",
     "units": 12
+   },
+   {
+    "id": "city-b23m0056pdev",
+    "last": "2023-04-14",
+    "name": "Augusta 6-plexes (2)",
+    "units": 12
+   },
+   {
+    "id": "city-b23m0047pdev",
+    "last": "2023-03-31",
+    "name": "Thor Project (8 Fourplexes)",
+    "units": 32
+   },
+   {
+    "id": "city-b23m0040pdev",
+    "last": "2023-03-17",
+    "name": "Kodiak Vanetta Apartments",
+    "units": 16
+   },
+   {
+    "id": "city-b23m0026pdev",
+    "last": "2023-02-17",
+    "name": "North Wall Multi-Family",
+    "units": 46
+   },
+   {
+    "id": "city-b23m0010pdev",
+    "last": "2023-01-10",
+    "name": "6th & Bishop Apartments",
+    "units": 85
+   },
+   {
+    "id": "city-b23m0009pdev",
+    "last": "2023-01-06",
+    "name": "Monroe Lofts",
+    "units": 11
+   },
+   {
+    "id": "city-b22m0123pdev",
+    "last": "2022-11-04",
+    "name": "Howard Street Apartments",
+    "units": 85
    },
    {
     "id": "city-b21m0114pdev",
