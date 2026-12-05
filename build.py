@@ -1851,7 +1851,7 @@ def main():
     # First-page thumbnails for linked design PDFs (see pdf_thumbs.py).
     soft("PDF thumbnails", pdf_thumbs.add, projects)
 
-    # Owner and builder, company names only, where no developer is listed (#157).
+    # Owner and builder, company names only, where no developer is listed (issue 157).
     soft("Owners and builders", owner_names.assign, projects, city)
 
     # One spelling per developer and architect, for ?who= and /by/ pages (#54).
