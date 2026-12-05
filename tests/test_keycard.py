@@ -56,6 +56,12 @@ with sync_playwright() as pw:
             check(w < 1024 or pg.locator(".masthead__tag").is_visible(), "tagline beside the name")
             check(pg.evaluate("document.querySelector('#mapkey .source').textContent") == "", "no second source line in the card")
             check("Source: City of Spokane" in pg.evaluate("document.getElementById('spine-source').textContent"), "note and source at the foot of the card")
+            # Issue 194: three groups, under exploration apart from the pipeline.
+            labels = pg.eval_on_selector_all("#keycard .spine__lbl", "els => els.map(e => e.textContent)")
+            check(labels[:2] == ["Under exploration", "In the pipeline"], f"the bar's groups: {labels}")
+            check("Under exploration" in pg.locator("#spine-key").inner_text() and "Pre-application" not in pg.locator("#keycard").inner_text(),
+                  "the stage is called under exploration")
+            check("Developers are exploring" in pg.locator("#lede").inner_text() or "exploring" not in pg.locator("#lede").inner_text(), "the headline's wording")
             # Whole city fits beside the card, not under it.
             pg.evaluate("showWholeCity()"); pg.wait_for_timeout(1000)
             west = pg.evaluate("map.project(cityBounds()[0]).x + map.getContainer().getBoundingClientRect().left")

@@ -235,12 +235,20 @@ a:hover { text-decoration-thickness: 2px; }
   color: var(--surface);
 }
 
-/* Every tracked project, stacked by stage. A 2px paper gap separates fills. */
+/* Every tracked project, by stage, in three groups (issue 194): under
+   exploration, in the pipeline, built. A 2px paper gap separates fills, a
+   wider one the groups. Stalled sits in gray at the end of its group. */
 .spine {
   display: flex;
-  gap: 2px;
-  height: 12px;
+  gap: 10px;
+  align-items: flex-end;
 }
+.spine__grp { flex: 1 1 0; min-width: 2.6em; display: flex; flex-direction: column; gap: 3px; }
+.spine__lbl, .spine__stall { font-size: var(--fs-xs); line-height: 1.25; white-space: nowrap; }
+.spine__lbl { font-weight: 600; color: var(--ink); }
+.spine__stall { color: var(--muted); text-align: right; min-height: 1.25em; }
+.spine__bar { display: flex; gap: 2px; height: 12px; }
+.keycard[data-open="closed"] .spine__lbl, .keycard[data-open="closed"] .spine__stall { display: none; }
 
 .spine__seg { transition: flex-grow 0.5s ease; min-width: 3px; }
 
@@ -3210,9 +3218,9 @@ body { grid-template-rows: auto minmax(0, 1fr); }
     order: 4;
     display: grid;
     grid-auto-flow: column;
-    grid-template-rows: repeat(3, auto);
+    grid-template-rows: repeat(4, auto);
     justify-content: start;
-    gap: 3px 26px;
+    gap: 3px 20px;
     margin-top: 8px;
   }
   .keycard .mapkey {
@@ -3496,6 +3504,8 @@ html:has(.chartkey) { scroll-padding-top: 84px; }
 .flow__group b { font-size: var(--fs-body); color: var(--ink); }
 .flow__group::after { content: ""; position: absolute; left: 2px; right: 2px; bottom: 0; height: 5px; border: 1px solid var(--ink); border-bottom: 0; }
 .flow__group:last-child { text-align: right; }
+/* The last group can be a sliver (Built): its label hangs left from the bracket's end. */
+.flow__group:last-child .flow__glabel { position: absolute; right: 4px; bottom: 10px; white-space: nowrap; }
 .flow__bar { display: flex; height: 36px; }
 .flow__seg {
   flex: 1 1 0; min-width: 14px;

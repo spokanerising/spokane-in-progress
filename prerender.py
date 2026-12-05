@@ -47,7 +47,7 @@ ORIGIN = os.environ.get("SITE_ORIGIN", "https://projects.spokanerising.com").rst
 OUT = os.path.join("data", "prerender.json")
 DATES_FILE = os.path.join("data", "page-dates.json")
 PIPELINE = ["Applied", "Approved", "Under Construction"]
-STAGE_HEAD = {"Pre-Application": "Proposed", "Applied": "In permit review", "Approved": "Approved",
+STAGE_HEAD = {"Pre-Application": "Under exploration", "Applied": "In permit review", "Approved": "Approved",
               "Under Construction": "Under construction", "Complete": "Complete", "Stalled": "Stalled"}
 CREDIT = "Spokane in Progress, projects.spokanerising.com, by Anthony Gill."
 LICENSE = "https://creativecommons.org/licenses/by/4.0/"
@@ -205,12 +205,12 @@ def blocks(data, gloss, root="."):
     # The home page (app.js drawLede, drawSpine).
     out["home-lede"] = (f'<p class="lede" id="lede" aria-live="polite">At least {b(pipeline)} homes are working their way through '
                         f"Spokane’s permit process, {b(building)} of them under construction."
-                        + (f" Developers have proposed {b(proposed)} more." if proposed else "") + "</p>")
+                        + (f" Developers are exploring {b(proposed)} more." if proposed else "") + "</p>")
     out["home-stamp"] = f'<p class="figure__title" id="count-stamp">{comma(every)} homes, by stage</p>'
 
     # Stats (stats.js draw, drawStats).
     out["stats-dek"] = (f'<p class="article__dek" id="dek">At least {b(pipeline)} homes are working their way through Spokane’s permits, '
-                        f"{b(building)} of them already under construction, with {b(proposed)} more proposed. "
+                        f"{b(building)} of them already under construction; developers are exploring {b(proposed)} more. "
                         f"Here’s what they are and where.{single_note}</p>")
     out["stats-asof"] = (f'<span id="asof">Data as of {F.ap_date(built)}, covering {plural(len(projects), "project", "projects")}. '
                          "Updated every morning from the city’s permit records.</span>") if built else '<span id="asof"></span>'

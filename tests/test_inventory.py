@@ -28,6 +28,14 @@ def check(cond, msg):
 SNAP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "panel-facts.json")
 SNAPSHOT = "--snapshot" in sys.argv
 
+def renamed(v):
+    """The snapshot predates issue 194, which renamed two stages on screen."""
+    v = v.replace("Pre-Application", "Under exploration").replace("Under Construction", "Under construction")
+    v = re.sub(r"\bproposed (?=[A-Z])", "under exploration since ", v)
+    v = re.sub(r"^Proposed (?=[A-Z])", "Under exploration since ", v)
+    return re.sub(r"\bproposed\.$", "under exploration.", re.sub(r"^Proposed\.$", "Under exploration.", v))
+
+
 def norm(s):
     s = re.sub(r"\best\.\s*", "", s or "")
     return re.sub(r"\s+", " ", s).strip()
@@ -103,7 +111,7 @@ with sync_playwright() as pw:
                     check(v.split(" · ")[0] in text, f"{pid}: value '{v}' missing in {where}"); seen["dd"] += 1
             for key in ["standfirst", "kicker", "track", "places", "doc", "desc", "itags", "ptags", "tract", "timeline", "news"]:
                 for v in panel[key]:
-                    v = norm(v).replace(" (current stage)", "")
+                    v = renamed(norm(v).replace(" (current stage)", ""))
                     if key == "places":
                         v = v.rstrip(" ↗")
                     if v:

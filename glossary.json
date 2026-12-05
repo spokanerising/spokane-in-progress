@@ -5,12 +5,12 @@
       "id": "stages",
       "title": "Stages",
       "terms": [
-        { "id": "pre-application", "term": "Pre-application", "definition": "The developer has met the city at a pre-development conference to talk through a proposal, but hasn't filed a building permit. A proposal, not a commitment: many change or never go ahead." },
+        { "id": "pre-application", "term": "Under exploration", "definition": "The developer has met the city at a pre-development conference to talk through an idea, but hasn't filed for a building permit. Exploring, not committed: most never go ahead. After 18 months with no new filing, a project is shown as stalled." },
         { "id": "applied", "term": "Applied", "definition": "A building permit application is on file and the city is reviewing the plans." },
         { "id": "approved", "term": "Approved", "definition": "The city has approved or issued the building permit. Construction may not have started yet." },
         { "id": "under-construction", "term": "Under construction", "definition": "Work is probably under way: the building permit is issued and trade permits (electrical, plumbing, mechanical) have been issued since, or a water meter permit has been filed. The city's public records don't include inspections, so this is an estimate." },
         { "id": "complete", "term": "Complete", "definition": "Finished since Jan. 1, 2026: every building permit in the project has been finaled. Projects on the map at an earlier stage stay when they finish." },
-        { "id": "stalled", "term": "Stalled", "definition": "Marked by hand when a project has clearly stopped." }
+        { "id": "stalled", "term": "Stalled", "definition": "No city filings in 18 months while under exploration, or every building permit expired, withdrawn or voided after applying. A new pre-development conference or building permit brings a project back. Stalled homes aren't in the totals." }
       ]
     },
     {
@@ -20,10 +20,10 @@
         { "id": "homes", "term": "Homes", "definition": "What the city calls units or dwelling units. Each apartment, condo, townhouse, house or ADU counts as one home. The site's home totals count every new home: homes in projects, plus houses and ADUs built one at a time." },
         { "id": "project", "term": "Project", "definition": "A development of two or more new homes: an apartment building, middle housing such as townhomes or a short plat, or a new house built with an ADU. Only projects have pages, appear in the list and turn up in search." },
         { "id": "houses-and-adus", "term": "Houses and ADUs built one at a time", "definition": "New detached houses (on an infill lot or in a subdivision) and ADUs added to existing homes. They count in every home total and appear as faint dots under Layers → New homes, but have no pages. Houses rebuilt after a fire count, as the city counts them." },
-        { "id": "pipeline", "term": "In the permit process", "definition": "Homes that have applied for a building permit, been approved or are under construction: in projects, and in houses and ADUs built one at a time. This is the headline number on the map and the Stats page; proposals at pre-application are counted separately." },
+        { "id": "pipeline", "term": "In the permit process", "definition": "Homes that have applied for a building permit, been approved or are under construction, in projects and in houses and ADUs built one at a time. This is the headline number on the map and the Stats page; homes under exploration are counted separately; stalled ones aren't counted." },
         { "id": "pipeline-rank", "term": "Largest in the pipeline", "definition": "A project's rank by homes among projects that have applied for a building permit, been approved or are under construction. It shows when a project is in the city's top 10, or else its neighborhood's top 3.", "see": ["pipeline"] },
         { "id": "pace", "term": "Similar projects", "definition": "Projects of the same kind (larger buildings, middle housing or short plats) first filed in 2022 or later. The median runs from the first permit to approval or the start of construction, shown with at least 10 of them.", "see": ["pipeline"] },
-        { "id": "proposed-homes", "term": "Proposed homes", "definition": "Homes in projects still at pre-application: a developer has met with the city, but no building permit has been filed. Many proposals change or never go ahead, so they're kept out of the main total." },
+        { "id": "proposed-homes", "term": "Homes under exploration", "definition": "Homes in projects still under exploration: a developer has met with the city, but no building permit has been filed. Most never go ahead, so they're kept out of the main total." },
         { "id": "at-least", "term": "At least", "definition": "Totals include only projects with a reported unit count, so the real numbers are higher. That's why headlines say \"at least.\"" },
         { "id": "hollow-ring", "term": "Hollow ring", "definition": "On the map, a project whose number of homes isn't known yet. It adds nothing to the totals until a count turns up in the city's reports." },
         { "id": "homes-per-acre", "term": "Homes per acre", "definition": "A project's homes divided by the combined area of its county parcels. A rough measure of density: a site can include land that won't be built on." },

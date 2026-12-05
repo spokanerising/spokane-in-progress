@@ -61,6 +61,7 @@
   --line-hpt:         #14532d;   /* Line layer: STA high-performance transit lines (solid open, dashed planned). */
   --dot-house:        #4d5966;   /* Map layer: new houses built one at a time (faint dots behind the projects, issue 123). */
   --dot-adu:          #0f7891;   /* Map layer: ADUs added to existing homes (faint dots, issue 123). */
+  --stalled-explore:  #d7b787;   /* Projects stalled while under exploration (issue 194): the exploration gold, fading. Halfway between stage 0 and the paper. Stalled after applying keeps the Stalled gray. */
   --inc-mfte:         #1f4f8f;   /* Incentive tags and Stats bars (issue 139): MFTE, every term. Paper-colored text on it. */
   --inc-p2p:          #2f7a45;   /* Incentive tags and Stats bars: Parking 2 People. */
   --inc-conversion:   #a0567f;   /* Incentive tags and Stats bars: Commercial Conversion. The three stay clear of the warm-to-violet stages. */
@@ -165,6 +166,7 @@
     --line-hpt: #8fe0b5;
     --dot-house: #b9c3cd;
     --dot-adu: #6cc9dd;
+    --stalled-explore: #8a693c;
     --inc-mfte: #7fa8de;
     --inc-p2p: #86d39c;
     --inc-conversion: #e29ac4;
@@ -233,6 +235,7 @@
     --line-hpt: #8fe0b5;
     --dot-house: #b9c3cd;
     --dot-adu: #6cc9dd;
+    --stalled-explore: #8a693c;
     --inc-mfte: #7fa8de;
     --inc-p2p: #86d39c;
     --inc-conversion: #e29ac4;

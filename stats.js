@@ -61,7 +61,8 @@ const sumUnits = (list) => list.reduce((s, p) => s + units(p), 0);
 // An unknown stage falls back to the last stage color (Stalled's gray), as on the map.
 // Stage names read in sentence case on this page and its images ("Under
 // construction"); the data and the CSVs keep the city's names.
-const stageName = (name) => name.charAt(0) + name.slice(1).toLowerCase();
+// On screen, Pre-Application reads "Under exploration" (issue 194); data keeps the key.
+const stageName = (name) => (name === "Pre-Application" ? "Under exploration" : name.charAt(0) + name.slice(1).toLowerCase());
 const colorOf = (stage) => (STAGES.find((s) => s.name === stage) || {}).color || getComputedStyle(document.documentElement).getPropertyValue("--stage-5").trim();
 const typeOf = (p) => p.buildingType || UNKNOWN_TYPE;
 
@@ -306,62 +307,73 @@ function apportion(values, per) {
 
 // B. Pipeline flow: every project from proposal to built, left to right, as
 // one bar whose pieces are as wide as each stage's homes (or projects).
+// Issue 194: three groups, not one sequence. Stalled projects sit at the end
+// of the group they stalled from.
+const stalledFrom = (p) => (p.stalledFrom === "Pre-Application" ? "Pre-Application" : "Applied");
 const FLOW = [
-  { stage: "Pre-Application", label: "Pre-application" },
-  { stage: "Applied", label: "Applied" },
-  { stage: "Approved", label: "Approved" },
-  { stage: "Under Construction", label: "Under construction" },
-  { stage: "Complete", label: "Complete" },
+  { key: "explore", stage: "Pre-Application", label: "Under exploration", test: (p) => p.status === "Pre-Application" },
+  { key: "explore-stalled", stage: "Stalled", label: "Stalled while exploring", test: (p) => p.status === "Stalled" && stalledFrom(p) === "Pre-Application" },
+  { key: "applied", stage: "Applied", label: "Applied", test: (p) => p.status === "Applied" },
+  { key: "approved", stage: "Approved", label: "Approved", test: (p) => p.status === "Approved" },
+  { key: "building", stage: "Under Construction", label: "Under construction", test: (p) => p.status === "Under Construction" },
+  { key: "applied-stalled", stage: "Stalled", label: "Stalled after applying", test: (p) => p.status === "Stalled" && stalledFrom(p) === "Applied" },
+  { key: "complete", stage: "Complete", label: "Complete", test: (p) => p.status === "Complete" },
 ];
 const FLOW_GROUPS = [
-  { label: "Only proposed", stages: ["Pre-Application"] },
-  { label: "Applied or approved", stages: ["Applied", "Approved"] },
-  { label: "Being built or done", stages: ["Under Construction", "Complete"] },
+  { label: "Under exploration", keys: ["explore", "explore-stalled"] },
+  { label: "In the pipeline", keys: ["applied", "approved", "building", "applied-stalled"] },
+  { label: "Built", keys: ["complete"] },
 ];
+const flowStep = (p) => FLOW.find((f) => f.test(p));
+// Stalled while exploring is the exploration gold, fading (issue 194).
+const fadingGold = () => FADING || getComputedStyle(document.documentElement).getPropertyValue("--stalled-explore").trim();
 
 function flowChart() {
   delete CHARTS.flow;
   const m = byCount(), N = countNoun(), one = N === "projects" ? "project" : "home";
-  const items = projects.filter((p) => FLOW.some((f) => f.stage === p.status));
+  const items = projects.filter((p) => flowStep(p));
   const total = m(items);
   if (!total) return "";
   const steps = FLOW.map((f) => {
-    const list = items.filter((p) => p.status === f.stage);
-    return { ...f, si: STAGES.findIndex((s) => s.name === f.stage), items: list, n: m(list), homes: sumUnits(list), share: m(list) / total };
+    const list = items.filter((p) => f.test(p));
+    const si = STAGES.findIndex((s) => s.name === f.stage);
+    return { ...f, si, color: f.key === "explore-stalled" ? fadingGold() : (STAGES[si] || {}).color, items: list, n: m(list), homes: sumUnits(list), share: m(list) / total };
   }).filter((f) => f.n > 0 && f.si >= 0);
   let at = 0;
   const groups = FLOW_GROUPS.map((g) => {
-    const n = m(items.filter((p) => g.stages.includes(p.status)));
-    const out = { ...g, n, share: n / total, from: at };
+    const inGroup = items.filter((p) => g.keys.includes(flowStep(p).key));
+    const n = m(inGroup), stalled = m(inGroup.filter((p) => p.status === "Stalled"));
+    const out = { ...g, n, stalled, share: n / total, from: at };
     at += n / total;
     return out;
   }).filter((g) => g.n > 0);
   const built = m(items.filter((p) => ["Under Construction", "Complete"].includes(p.status)));
-  const paper = total - built, r = built ? paper / built : 0;
+  const stalledAll = m(items.filter((p) => p.status === "Stalled"));
+  const paper = total - built - stalledAll, r = built ? paper / built : 0;
   const ratio = r >= 10 ? fmt(Math.round(r)) : Number.isInteger(Math.round(r * 10) / 10) ? NUMBER_WORDS[Math.round(r)] : String(Math.round(r * 10) / 10);
   const title = !built ? `None of the ${N} on this map are under construction yet`
     : r >= 1 ? `For every ${one} being built, ${ratio} more ${ratio === "one" ? "is" : "are"} still on paper`
     : `${pct(built / total)}% of the ${N} on this map are already being built`;
   const done = items.filter((p) => p.status === "Complete").length;
-  const left = projects.length - items.length;
+  const left = 0;
   const missing = COUNT === "homes" ? items.filter((p) => !(p.units > 0)).length : 0;
-  const note = `${COUNT === "projects" ? "Widths count projects of every size." : "Widths count homes."} “On paper” means only proposed, applied for or approved; “being built” includes ${done ? plural(done, "finished project", "finished projects") : "finished projects"}. ` +
+  const note = `${COUNT === "projects" ? "Widths count projects of every size." : "Widths count homes."} “On paper” means under exploration, applied for or approved; stalled projects (no city filings in 18 months, or every building permit expired) aren’t counted as either; “being built” includes ${done ? plural(done, "finished project", "finished projects") : "finished projects"}. ` +
     `${missing ? `${plural(missing, "project has", "projects have")} no unit count yet. ` : ""}${left ? `Leaves out ${plural(left, "stalled project", "stalled projects")}. ` : ""}` +
     "A snapshot of where projects stand today: it doesn’t show how many proposals go on to be built.";
   CHARTS.flow = { kind: "flow", slug: "pipeline-flow", title, note, steps, groups, measure: m, unit: N,
     rows: [{ label: "", map: "", items }], shareOf: () => `the ${N} shown`,
     dek: COUNT === "projects" ? "Widths count projects, not homes." : "",
     csv: { rows: steps, columns: [
-      { label: "stage", value: (f) => f.stage }, { label: "group", value: (f) => FLOW_GROUPS.find((g) => g.stages.includes(f.stage)).label },
+      { label: "stage", value: (f) => f.label }, { label: "group", value: (f) => FLOW_GROUPS.find((g) => g.keys.includes(f.key)).label },
       { label: "homes", value: (f) => f.homes }, { label: "projects", value: (f) => f.items.length },
       { label: `share_of_${N}`, value: (f) => f.share.toFixed(4) }] } };
   const segs = steps.map((f, i) =>
-    `<span class="flow__seg" data-row="0" data-s="${f.si}" data-k="${i}" style="flex-grow:${f.n};background:${STAGES[f.si].color}"></span>`).join("");
+    `<span class="flow__seg" data-row="0" data-s="${f.si}" data-f="${f.key}" data-k="${i}" style="flex-grow:${f.n};background:${f.color}"></span>`).join("");
   const brackets = groups.map((g) =>
-    `<div class="flow__group" style="left:${(100 * g.from).toFixed(2)}%;width:${(100 * g.share).toFixed(2)}%"><b>${pct(g.share)}%</b> <span>${esc(g.label.toLowerCase())}</span></div>`).join("");
+    `<div class="flow__group" style="left:${(100 * g.from).toFixed(2)}%;width:${(100 * g.share).toFixed(2)}%"><span class="flow__glabel"><b>${pct(g.share)}%</b>${g.share >= 0.08 ? ` <span>${esc(g.label.toLowerCase())}${g.stalled ? ` · ${fmt(g.stalled)} stalled` : ""}</span>` : ""}</span></div>`).join("");
   const other = (f) => (N === "projects" ? plural(f.homes, "home", "homes") : plural(f.items.length, "project", "projects"));
-  const key = steps.map((f) => `<li data-s="${f.si}"><i style="background:${STAGES[f.si].color}"></i>${esc(f.label)} <b>${fmt(f.n)}</b> <small>${other(f)}</small></li>`).join("");
-  const short = `“On paper” is proposed, applied for or approved; “being built” includes ${done ? plural(done, "finished project", "finished projects") : "finished projects"}.` +
+  const key = steps.map((f) => `<li data-s="${f.si}"><i style="background:${f.color}"></i>${esc(f.label)} <b>${fmt(f.n)}</b> <small>${other(f)}</small></li>`).join("");
+  const short = `“On paper” is under exploration, applied for or approved; stalled is neither; “being built” includes ${done ? plural(done, "finished project", "finished projects") : "finished projects"}.` +
     `${missing ? ` ${plural(missing, "project has", "projects have")} no unit count yet.` : ""} A snapshot, not a forecast of how many proposals get built.`;
   return `<figcaption class="chart__title">${esc(title)}</figcaption>
     <div class="flow"${navAttrs("flow", title)}>
@@ -397,7 +409,7 @@ function flowSvg(spec) {
       const pts = [[x, y], [x + sw - (last ? 0 : notch), y], [x + sw, y + barH / 2], [x + sw - (last ? 0 : notch), y + barH], [x, y + barH]];
       if (i) pts.push([x + notch, y + barH / 2]);
       if (last) pts.splice(2, 1);
-      parts.push(`<polygon points="${pts.map((p) => p.map((v) => v.toFixed(1)).join(",")).join(" ")}" fill="${STAGES[f.si].color}" stroke="${PAPER}" stroke-width="3" stroke-linejoin="round"/>`);
+      parts.push(`<polygon points="${pts.map((p) => p.map((v) => v.toFixed(1)).join(",")).join(" ")}" fill="${f.key === "explore-stalled" ? FADING : STAGES[f.si].color}" stroke="${PAPER}" stroke-width="3" stroke-linejoin="round"/>`);
       at.push(x + (i ? notch : 0));
       x += sw;
     });
@@ -615,7 +627,7 @@ const HISTORY_MIN_DAYS = 30;
 const HISTORY_SERIES = [
   { key: "pipeline", label: "In the permit process", value: (r) => r.applied_homes + r.approved_homes + r.under_construction_homes, color: "ink" },
   { key: "building", label: "Under construction", stage: "Under Construction", value: (r) => r.under_construction_homes },
-  { key: "proposed", label: "Proposed (pre-application)", stage: "Pre-Application", value: (r) => r.pre_application_homes },
+  { key: "proposed", label: "Under exploration", stage: "Pre-Application", value: (r) => r.pre_application_homes },
 ];
 
 function parseHistory(text) {
@@ -728,8 +740,8 @@ function draw() {
   const missing = projects.filter((p) => !(p.units > 0)).length;
 
   document.getElementById("dek").innerHTML = COUNT === "projects"
-    ? `<b>${fmt(pipeline)}</b> housing projects are working their way through Spokane’s permits, <b>${fmt(building)}</b> of them already under construction, with <b>${fmt(proposed)}</b> more proposed. Here’s what they are and where.`
-    : `At least <b>${fmt(pipeline)}</b> homes are working their way through Spokane’s permits, <b>${fmt(building)}</b> of them already under construction, with <b>${fmt(proposed)}</b> more proposed. Here’s what they are and where.${singleNote}`;
+    ? `<b>${fmt(pipeline)}</b> housing projects are working their way through Spokane’s permits, <b>${fmt(building)}</b> of them already under construction; developers are exploring <b>${fmt(proposed)}</b> more. Here’s what they are and where.`
+    : `At least <b>${fmt(pipeline)}</b> homes are working their way through Spokane’s permits, <b>${fmt(building)}</b> of them already under construction; developers are exploring <b>${fmt(proposed)}</b> more. Here’s what they are and where.${singleNote}`;
   document.getElementById("asof").textContent = `Data as of ${apDate(builtAt)}, covering ${plural(projects.length, "project", "projects")}. Updated every morning from the city’s permit records.`;
   const stale = window.Freshness ? window.Freshness.staleNote({ sourceDates }) : "";
   if (stale) document.getElementById("asof").insertAdjacentHTML("beforeend", ` <strong class="stale">${stale}</strong>`);
@@ -1075,19 +1087,20 @@ const brandColor = (name) => getComputedStyle(document.documentElement).getPrope
 // Read again when the page switches between light and dark (#97). Downloaded
 // charts are always light, like the share cards: see inLight.
 const COLOR_NAMES = ["ink", "ink-2", "muted", "rule", "other", "paper", "chart", "accent"];
-let INK, INK2, MUTED, RULE, OTHER, PAPER, CHART, ACCENT;
+let INK, INK2, MUTED, RULE, OTHER, PAPER, CHART, ACCENT, FADING;
 function readColors(light = false) {
-  const names = [...COLOR_NAMES, ...STAGES.map((_s, i) => `stage-${i}`)];
+  const names = [...COLOR_NAMES, "stalled-explore", ...STAGES.map((_s, i) => `stage-${i}`)];
   const got = light && window.Theme ? Theme.light(names) : Object.fromEntries(names.map((n) => [n, brandColor(n)]));
   [INK, INK2, MUTED, RULE, OTHER, PAPER, CHART, ACCENT] = COLOR_NAMES.map((n) => got[n]);
+  FADING = got["stalled-explore"];
   STAGES = STAGES.map((s, i) => ({ ...s, color: got[`stage-${i}`] || s.color }));
 }
 readColors();
 function inLight(fn) {
   if (!(window.Theme && Theme.current() === "dark")) return fn();
-  const keep = [INK, INK2, MUTED, RULE, OTHER, PAPER, CHART, ACCENT, STAGES];
+  const keep = [INK, INK2, MUTED, RULE, OTHER, PAPER, CHART, ACCENT, STAGES, FADING];
   readColors(true);
-  try { return fn(); } finally { [INK, INK2, MUTED, RULE, OTHER, PAPER, CHART, ACCENT, STAGES] = keep; }
+  try { return fn(); } finally { [INK, INK2, MUTED, RULE, OTHER, PAPER, CHART, ACCENT, STAGES, FADING] = keep; }
 }
 
 // The Spokane Rising logo, fetched once and drawn into downloaded charts.
@@ -2107,7 +2120,11 @@ const Card = {
     const stage = STAGES[+seg.dataset.s];
     if (!row || !stage) return "";
     const m = spec.measure || sumUnits;
-    const items = row.items.filter((p) => p.status === stage.name);
+    // A flow piece names its step: two pieces are Stalled (issue 194).
+    const step = seg.dataset.f ? FLOW.find((f) => f.key === seg.dataset.f) : null;
+    const items = row.items.filter((p) => (step ? step.test(p) : p.status === stage.name));
+    const stageText = step ? step.label : stageName(stage.name);
+    const dot = step && step.key === "explore-stalled" ? fadingGold() : stage.color;
     const homes = sumUnits(items), unknown = items.filter((p) => !(p.units > 0)).length;
     const share = Math.round((100 * m(items)) / Math.max(1, m(row.items)));
     const big = items.filter((p) => p.units > 0).sort((a, b) => b.units - a.units || a.name.localeCompare(b.name));
@@ -2124,9 +2141,9 @@ const Card = {
     // The flow chart's one bar has no name: the stage is the heading.
     const whole = items.length === row.items.length;
     const head = single && row.items.length === 1 ? "" : whole || !row.label
-      ? `<p class="chartcard__head chartcard__stage"><i style="background:${stage.color}"></i>${esc(row.label || stageName(stage.name))}</p>`
+      ? `<p class="chartcard__head chartcard__stage"><i style="background:${dot}"></i>${esc(row.label || stageText)}</p>`
       : `<p class="chartcard__head">${esc(row.label)}</p>`;
-    return `${head}${(whole || !row.label) && head ? "" : `<p class="chartcard__stage"><i style="background:${stage.color}"></i>${esc(stageName(stage.name))}</p>`}
+    return `${head}${(whole || !row.label) && head ? "" : `<p class="chartcard__stage"><i style="background:${dot}"></i>${esc(stageText)}</p>`}
       <p class="chartcard__n">${count}${shareLine}</p>${largest}${more}`;
   },
 

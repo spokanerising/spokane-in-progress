@@ -289,7 +289,8 @@ with sync_playwright() as pw:
     check(pg.locator("#chart-middle .waffle__cell.is-on").count() == block.count(), "the whole block lights up")
     text = pg.locator(".chartcard").inner_text()
     want = sum(units(p) for p in counted if not p.get("middleHousing") and p["status"] == s_cell)
-    check("Other housing" in text and s_cell.lower() in text.lower() and f"{want:,} home" in text and "other housing’s homes" in text, f"the block's card: {text!r}")
+    s_label = "Under exploration" if s_cell == "Pre-Application" else s_cell   # issue 194
+    check("Other housing" in text and s_label.lower() in text.lower() and f"{want:,} home" in text and "other housing’s homes" in text, f"the block's card: {text!r}")
     check("type=apartments" in pg.locator(".chartcard__more").get_attribute("href"), "its map link filters to other housing")
     boxes = [block.nth(i).bounding_box() for i in range(block.count())]
     check(not any(overlaps(card_box(pg), bx) for bx in boxes), "the card covers none of the block")
