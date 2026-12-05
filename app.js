@@ -372,7 +372,6 @@ const PICKERS = [
 ];
 
 const state = {
-  full: false,          // Full details open in the panel (issue 164)
   projects: [],
   sel: {},          // filter key -> Set of option keys that are ticked
   query: "",
@@ -1603,8 +1602,8 @@ function drawDetailTools(p) {
 // ---- the project panel (issue 164) -------------------------------------------
 //
 // A lean look: kicker, name, stage, picture, key numbers, incentive tags and
-// who's behind it, then Full details, which loads the project page's facts
-// (pages.py writes /p/<id>/full.html) into the panel.
+// who's behind it, then the full record, loaded straight away from the
+// project page's facts (pages.py writes /p/<id>/full.html).
 
 // "Developer: Matt Hutchins" links to everything by Matt Hutchins (#54).
 function personRow(project, [label, html]) {
@@ -1797,21 +1796,7 @@ function projectPage(project, stage, color) {
     ${incentiveTags(project)}
     ${by ? `<p class="pby">${by}</p>` : ""}
 
-    <button type="button" class="pfull__open" id="pfull-open" aria-expanded="false" aria-controls="pfull">
-      <span>Full details</span><span class="pfull__what">${escapeHtml(fullWhat(project))}</span>
-    </button>
-    <div class="pfull" id="pfull" hidden></div>`;
-}
-
-// What Full details holds, in a few words, for its button.
-function fullWhat(p) {
-  const parts = [];
-  if ((p.permits || []).length || (p.milestones || []).length) parts.push("permits");
-  if (p.parcelId || p.zone || p.acres > 0) parts.push("site");
-  if (p.neighborhoodCouncil || Number.isFinite(p.transitMiles) || p.walk) parts.push("neighborhood");
-  if ((p.news || []).length) parts.push("news");
-  const words = parts.length ? parts.join(", ") : "every fact we have";
-  return words[0].toUpperCase() + words.slice(1);
+    <div class="pfull" id="pfull"></div>`;
 }
 
 // The satellite view: a small, still MapLibre map of Esri imagery centered
@@ -1854,26 +1839,26 @@ function startSiteView(p) {
   }
 }
 
-// ---- Full details, in place (issue 164) -------------------------------------
+// ---- Full details, in place (issue 164 follow-up) --------------------------------
 //
-// The panel's Full details button loads /p/<id>/full.html (written by
-// pages.py from the same code as the project's own page) under the lean look.
-// Phones: the sheet goes to full height. Wider screens: the panel widens.
-// The address bar shows /p/<id>/ while it's open, and Back returns to the
-// lean panel; Escape and "Show less" do too.
+// Opening a project loads /p/<id>/full.html (written by pages.py from the
+// same code as the project's own page) under the lean look straight away, so
+// a tap on a pin shows everything. Wider screens: the panel is wide enough
+// for the tables. Section headings stay pinned while their section scrolls.
 let fullFor = null;          // the project whose details are in the panel
+let fullLoad = null;         // its load, so a section link can wait for it
 const FULL_SECTIONS = ["building", "incentives", "people", "progress", "permits", "site", "neighborhood", "news"];
 // Printing shows every permit, folded or not.
 window.addEventListener("beforeprint", () => document.querySelectorAll(".ptable__all").forEach((d) => (d.open = true)));
 
 function wireFull(p) {
-  state.full = false;
-  document.body.dataset.full = "closed";
-  const btn = document.getElementById("pfull-open");
-  if (btn) btn.addEventListener("click", () => openFull());
+  document.body.dataset.full = "open";
   fullFor = null;
+  pinUnderBar();
+  if (!Sheets.phone()) requestAnimationFrame(() => map && map.resize());
+  fullLoad = loadFull(p);
 }
-document.getElementById("detail-less")?.addEventListener("click", () => closeFull());
+const openFull = () => fullLoad || Promise.resolve();
 
 // Glossary links in the loaded HTML become the panel's pop-up terms, and
 // links out open in a new tab like the rest of the panel.
@@ -1886,7 +1871,6 @@ function adoptFull(box) {
     });
   }
   box.querySelectorAll('a[href^="http"]').forEach((a) => { a.target = "_blank"; a.rel = "noopener"; });
-  wirePanelNav(box);
 }
 
 async function loadFull(p) {
@@ -1910,90 +1894,14 @@ async function loadFull(p) {
   adoptFull(box);
 }
 
-async function openFull(fromHistory = false) {
-  const p = projectById(state.selected);
-  const box = document.getElementById("pfull");
-  const btn = document.getElementById("pfull-open");
-  if (!p || !box || state.full) return;
-  state.full = true;
-  document.body.dataset.full = "open";
-  box.hidden = false;
-  btn.hidden = true;
-  btn.setAttribute("aria-expanded", "true");
-  if (!fromHistory) history.pushState({ full: p.id }, "", `/p/${encodeURIComponent(p.id)}/`);
-  if (Sheets.phone()) Sheets.setDetail("full");
-  else requestAnimationFrame(() => map && map.resize());
-  syncTitle();
-  await loadFull(p);
-  if (!fromHistory && state.full && state.selected === p.id) {
-    const first = box.querySelector(".pfull__body");
-    if (first) { first.tabIndex = -1; first.focus({ preventScroll: true }); }
-    box.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  }
-}
-
-// Back to the lean panel. From a button or Escape this steps Back through the
-// history the open added, so the browser's Back and ours agree.
-function closeFull(fromHistory = false) {
-  if (!state.full) return;
-  if (!fromHistory && history.state && history.state.full === state.selected) { history.back(); return; }
-  const hadFocus = el.detail.contains(document.activeElement) && document.getElementById("pfull")?.contains(document.activeElement);
-  state.full = false;
-  document.body.dataset.full = "closed";
-  const box = document.getElementById("pfull");
-  const btn = document.getElementById("pfull-open");
-  if (box) box.hidden = true;
-  if (btn) { btn.hidden = false; btn.setAttribute("aria-expanded", "false"); }
-  if (Sheets.phone() && Sheets.detailAt === "full") Sheets.setDetail("half");
-  else requestAnimationFrame(() => map && map.resize());
-  el.detail.scrollTop = 0;
-  if (!fromHistory) writeUrl();
-  syncTitle();
-  if (hadFocus && btn) btn.focus({ preventScroll: true });
-}
-
-// The pinned section links inside the panel scroll the panel, not the page,
-// and mark the section being read.
-function pinNavUnderBar() {
+// Section headings pin just under the panel's top bar.
+function pinUnderBar() {
   const bar = el.detail.querySelector(".detail__bar");
   if (!bar) return;
   const top = (parseFloat(getComputedStyle(bar).top) || 0) + bar.offsetHeight;
   el.detail.style.setProperty("--bar-h", `${Math.round(top)}px`);
 }
-window.addEventListener("resize", () => { if (state.full) pinNavUnderBar(); });
-
-function wirePanelNav(box) {
-  const links = [...box.querySelectorAll(".psnav a")];
-  if (!links.length) return;
-  pinNavUnderBar();
-  let held = 0;
-  const seen = new Set();
-  const set = (cur) => {
-    links.forEach((a) => (a === cur ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
-    const row = cur && cur.closest("ul");
-    if (row && (cur.offsetLeft < row.scrollLeft || cur.offsetLeft + cur.offsetWidth > row.scrollLeft + row.clientWidth)) row.scrollLeft = cur.offsetLeft - 8;
-  };
-  links.forEach((a) => a.addEventListener("click", (e) => {
-    const target = box.querySelector(`[id="${CSS.escape(a.hash.slice(1))}"]`);
-    if (!target) return;
-    e.preventDefault();
-    set(a);
-    held = Date.now() + 900;
-    target.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  }));
-  if (!("IntersectionObserver" in window)) return;
-  const mark = () => {
-    if (Date.now() < held) return;
-    const atEnd = el.detail.scrollTop + el.detail.clientHeight >= el.detail.scrollHeight - 2;
-    const visible = links.filter((a) => seen.has(a.hash.slice(1)));
-    set(atEnd ? visible[visible.length - 1] : visible[0]);
-  };
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((en) => (en.isIntersecting ? seen.add(en.target.id) : seen.delete(en.target.id)));
-    mark();
-  }, { root: el.detail, rootMargin: "-110px 0px -55% 0px" });
-  links.forEach((a) => { const sec = box.querySelector(`[id="${CSS.escape(a.hash.slice(1))}"]`); if (sec) io.observe(sec); });
-}
+window.addEventListener("resize", () => { if (!el.detail.hidden) pinUnderBar(); });
 
 function select(id, flyTo, fromHistory = false) {
   const project = state.projects.find((p) => p.id === id);
@@ -2029,6 +1937,7 @@ function select(id, flyTo, fromHistory = false) {
   document.body.dataset.detail = "open";
   if (wasHidden) Sheets.detailOpened();
   wirePictureBox(project);  // once the panel is showing, so the satellite view knows its size
+  pinUnderBar();
   syncDetailInert();
   syncTitle();
   // Focus moves to Close for keyboard and screen-reader users; after a tap or
@@ -2045,7 +1954,7 @@ function select(id, flyTo, fromHistory = false) {
   const target = want && el.detailBody.querySelector(`[id="${CSS.escape(want)}"]`);
   if (target) requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
   else if (FULL_SECTIONS.includes(want)) {
-    openFull(true).then(() => {
+    openFull().then(() => {
       const t = el.detailBody.querySelector(`[id="${CSS.escape(want)}"]`);
       if (t) requestAnimationFrame(() => t.scrollIntoView({ block: "start" }));
     });
@@ -2163,7 +2072,6 @@ function closeDetailAndReturn() {
 }
 
 function closeDetail(fromHistory = false) {
-  state.full = false;
   document.body.dataset.full = "closed";
   stopSiteView();
   el.detailBody.querySelector(".pview__street")?.remove();   // Google stops with the panel
@@ -2196,7 +2104,6 @@ function closeDetail(fromHistory = false) {
 const FILTER_ORDER = ["stage", "type", "size", "filed", "since", "district", "hood", "transit", "zone", "density", "desig", "mfte", "incentive"];
 
 function urlFromState() {
-  if (state.full && state.selected) return `/p/${encodeURIComponent(state.selected)}/`;
   const params = new URLSearchParams();
   if (state.selected) params.set("p", state.selected);
   if (state.query.trim()) params.set("q", state.query.trim());
@@ -2670,7 +2577,6 @@ const Sheets = (() => {
     if (stop === "closed") return closeDetailAndReturn();
     out.detailAt = stop;
     apply();
-    if (stop === "half" && state.full) closeFull();
   };
 
   // A project opening: the list tucks away under it, and comes back on close.
@@ -5017,19 +4923,12 @@ async function start() {
   document.getElementById("share-view").addEventListener("click", (e) => { roomForMenu(e.currentTarget); Share.share(e.currentTarget, viewShare()); });
   document.getElementById("download-list").addEventListener("click", (e) => { roomForMenu(e.currentTarget); downloadList(e.currentTarget); });
   window.addEventListener("popstate", () => {
-    // /p/<id>/ in the address: that project, with Full details open (issue 164).
+    // /p/<id>/ in the address (history from before the issue 164 follow-up): that project.
     const page = /^\/p\/([^/]+)\/$/.exec(location.pathname);
     if (page) {
       const pid = resolveId(decodeURIComponent(page[1]));
-      if (pid) {
-        if (state.selected !== pid || el.detail.hidden) select(pid, true, true);
-        openFull(true);
-      }
+      if (pid && (state.selected !== pid || el.detail.hidden)) select(pid, true, true);
       return;
-    }
-    if (state.full) {
-      closeFull(true);
-      if (new URLSearchParams(location.search).get("p") === state.selected) return;
     }
     const id = resolveId(readUrl());
     if (id) select(id, true, true);
@@ -5084,8 +4983,7 @@ async function start() {
   document.addEventListener("keydown", (e) => {
     // An open form (the editor) takes its own Escape; the project stays open.
     if (e.key === "Escape" && !el.detail.hidden && !document.querySelector(".menu, dialog[open]")) {
-      if (state.full) closeFull();
-      else closeDetailAndReturn();
+      closeDetailAndReturn();
     }
   });
 

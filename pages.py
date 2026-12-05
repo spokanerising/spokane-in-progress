@@ -483,19 +483,6 @@ def insights(projects, hoods, tot_hoods, links, today, root):
     return out
 
 
-SECTION_NAV = {"building": "Building", "incentives": "Incentives", "people": "People", "progress": "Progress",
-               "site": "Site", "neighborhood": "Neighborhood", "news": "News"}
-
-
-def section_nav(sections):
-    """Links to the sections this project has, pinned while reading (issue 164)."""
-    ids = [i for i in re.findall(r'<section class="psec" id="([a-z]+)"', sections) if i in SECTION_NAV]
-    if len(ids) < 2:
-        return ""
-    return ('<nav class="psnav" aria-label="Sections of this page"><ul>'
-            + "".join(f'<li><a href="#{i}">{SECTION_NAV[i]}</a></li>' for i in ids) + "</ul></nav>")
-
-
 def project_main(p, ctx):
     """(kicker html, main html)."""
     links = ctx["links"]
@@ -513,7 +500,7 @@ def project_main(p, ctx):
         lead["numbers"], lead["incentives"], lead["track"],
         buttons(f"/?p={p['id']}", p.get("name") or ""),
         picture(p, ctx.get("street_key")), lead["places"], lead["doc"], lead["description"],
-        section_nav(sections), sections, foot,
+        sections, foot,
     ])
 
 
@@ -527,7 +514,7 @@ def project_full(p, ctx):
         '<div class="pfull__body">',
         f'<p class="standfirst">{e(lead["standfirst"])}</p>' if lead["standfirst"] else "",
         lead["places"], lead["doc"], lead["description"],
-        section_nav(sections), sections, foot, "</div>\n",
+        sections, foot, "</div>\n",
     ])
 
 

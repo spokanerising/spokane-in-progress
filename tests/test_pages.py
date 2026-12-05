@@ -226,10 +226,6 @@ hl = pages.hood_line("Logan", [{"status": "Applied", "units": 40}, {"status": "U
                      pages.F.Links(hoods=["logan"], slug=pages.slug))
 check(hl[0].startswith('<a href="/n/logan/">Logan</a> has 2 housing projects with 100 homes, 60 of them under construction.') and "sbar--mini" in hl[1], hl)
 
-nav = pages.section_nav('<section class="psec" id="building"></section><section class="psec" id="site"></section>')
-check('href="#building"' in nav and 'href="#site"' in nav and 'aria-label="Sections of this page"' in nav, "section links")
-check(pages.section_nav('<section class="psec" id="building"></section>') == "", "one section: no links")
-
 shutil.rmtree(root)
 
 # The repo's own copy of the pages matches today's data
@@ -256,19 +252,19 @@ with sync_playwright() as pw:
     pg.wait_for_selector(".smap__live .mdot")
     check(pg.locator(".smap__live .mdot").count() >= 2 and pg.locator(".mdot--me").count() == 1, "live map: the project and its neighbors")
     check(pg.locator(".spview:not([hidden])").count() == 1, "picture box shown")
-    # The section links stay pinned and mark the section being read (issue 164).
-    if pg.locator(".psnav a").count() >= 2:
-        last = pg.locator(".psnav a").last
-        last.click(); pg.wait_for_timeout(400)
-        check(pg.locator(".psnav").bounding_box()["y"] <= 1, "section links pinned to the top")
-        check(last.get_attribute("aria-current") == "true", "the section being read is marked")
-        pg.evaluate("scrollTo(0, 0)")
+    # Section headings stay pinned while their section scrolls (issue 164 follow-up).
+    check(pg.locator(".psnav").count() == 0, "no section links")
+    hed = pg.locator(".psec__hed").nth(1)
+    pg.evaluate("el => scrollTo(0, el.closest('.psec').getBoundingClientRect().top + scrollY + 60)", hed.element_handle())
+    pg.wait_for_timeout(100)
+    check(abs(hed.bounding_box()["y"]) <= 1, f"section heading pinned to the top {hed.bounding_box()}")
+    pg.evaluate("scrollTo(0, 0)")
     check(pg.locator("[data-share]").is_visible() and pg.locator("[data-copy]").is_visible(), "share buttons with the script")
     pg.locator("[data-copy]").click(); pg.wait_for_selector("#toast.is-on")
     check(pg.evaluate("navigator.clipboard.readText()") == f"{SITE}/p/{target['id']}/", "copies the page's address")
     pg.locator(".sbtn--ink").click(); pg.wait_for_url(f"{SITE}/?p={target['id']}")
-    pg.wait_for_selector("#detail:not([hidden]) h2")
-    check(pg.locator("#detail h2").inner_text() == target["name"], "Open on the map opens the project")
+    pg.wait_for_selector("#detail:not([hidden]) #detail-body > h2")
+    check(pg.locator("#detail-body > h2").inner_text() == target["name"], "Open on the map opens the project")
     pg.goto(f"{SITE}/n/riverside/")
     pg.wait_for_selector(".smap__live .mdot")
     check(pg.locator(".smap__live .mdot").count() == sum(1 for p in P if p.get("neighborhoodCouncil") == "Riverside"), "a dot per Riverside project")
@@ -292,8 +288,8 @@ with sync_playwright() as pw:
         check((r is None and py is None) or (r and py and (r["n"], r["tied"], r["of"], r["hood"]) == py), f"{pid}: rank {r} vs {py}")
     # The page and the panel say the same things (one renderer's twin, issue #89).
     for p in sorted(P, key=lambda p: -len(p.get("fields") or []))[:5]:
-        pg.goto(f"{SITE}/?p={p['id']}"); pg.wait_for_selector("#detail:not([hidden]) h2")
-        pg.mouse.move(2, 2); pg.locator("#pfull-open").click(); pg.wait_for_selector("#pfull .pfull__body")   # Full details (issue 164)
+        pg.goto(f"{SITE}/?p={p['id']}"); pg.wait_for_selector("#detail:not([hidden]) #detail-body > h2")
+        pg.wait_for_selector("#pfull .pfull__body")   # full details load with the panel (issue 164 follow-up)
         panel = pg.evaluate("[...document.querySelectorAll('#detail .specs dt')].map(d => d.textContent.trim())")
         panel_dd = pg.evaluate("[...document.querySelectorAll('#detail .specs dd')].map(d => (d.childNodes[0] || {}).textContent || '')")
         stand = pg.locator("#detail .standfirst").inner_text() if pg.locator("#detail .standfirst").count() else ""

@@ -44,7 +44,7 @@ with sync_playwright() as pw:
 
     # The project page: units bold, the date and the address plain.
     pg.goto(f"{SITE}/?p={p['id']}")
-    pg.wait_for_selector("#pfull-open"); pg.mouse.move(2, 2); pg.locator("#pfull-open").click(); pg.wait_for_selector("#pfull .pfull__body")   # Full details (issue 164)
+    pg.wait_for_selector("#pfull .pfull__body")   # full details load with the panel (issue 164 follow-up)
     pg.wait_for_selector(".standfirst")
     pg.wait_for_timeout(300)
     stand = pg.evaluate(BOLD, ".standfirst")

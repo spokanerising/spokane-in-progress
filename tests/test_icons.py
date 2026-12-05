@@ -83,7 +83,7 @@ with sync_playwright() as pw:
     bar = audit(pg, 36, "project bar")
     check({"Share this project", "Copy link to this project", "Report a correction", "Close project"} <= {f["name"] for f in bar}, bar)
     pid = pg.locator(".card.is-active").get_attribute("data-id")
-    pname = pg.locator("#detail-body h2").inner_text()
+    pname = pg.locator("#detail-body > h2").inner_text()
     pg.locator("[data-copy-project]").click()
     clip = pg.evaluate("navigator.clipboard.readText()")
     check(clip == f"{SITE}/p/{pid}/", f"copied {clip}")

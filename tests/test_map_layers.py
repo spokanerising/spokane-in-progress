@@ -280,7 +280,7 @@ with sync_playwright() as pw:
     hd = next((p for p in P if p.get("historicDistrict")), None)
     if hd:
         pg.goto(SITE + f"/?p={hd['id']}"); pg.wait_for_function(flt)
-        pg.wait_for_selector("#pfull-open"); pg.mouse.move(2, 2); pg.locator("#pfull-open").click(); pg.wait_for_selector("#pfull .pfull__body")   # Full details (issue 164)
+        pg.wait_for_selector("#pfull .pfull__body")   # full details load with the panel (issue 164 follow-up)
         pg.wait_for_selector(".detail .ptags")
         tags = pg.locator("#site .ptags").inner_text()
         check("Historic district" in tags and hd["historicDistrict"] in tags, tags)
@@ -297,7 +297,7 @@ with sync_playwright() as pw:
                   and not p.get("mfteArea") and not p.get("wui") and (p.get("fireHazard") or 0) < 2), None)
     if plain:
         pg.goto(SITE + f"/?p={plain['id']}"); pg.wait_for_function(flt)
-        pg.wait_for_selector("#pfull-open"); pg.mouse.move(2, 2); pg.locator("#pfull-open").click(); pg.wait_for_selector("#pfull .pfull__body")
+        pg.wait_for_selector("#pfull .pfull__body")
         pg.wait_for_selector("#pfull .specs dt")
         check(pg.locator(".detail .ptags").count() == 0, "no tags when no designation applies")
     import project_facts
