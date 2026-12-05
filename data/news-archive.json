@@ -48,54 +48,10 @@
    "https://www.spokanejournal.com/ext/resources/sitemaps/sitemap_articles_19.xml.gz"
   ],
   "fails": {
-   "https://www.spokanejournal.com/ext/resources/sitemaps/sitemap_events.xml.gz": 1
+   "https://www.spokanejournal.com/ext/resources/sitemaps/sitemap_events.xml.gz": 2
   },
   "finished": false,
   "queue": [
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/1347-the-journal-s-view-growth-control-bill-could-compound-housing-woes"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/1348-the-journal-s-view-growth-control-bill-could-compound-housing-woes"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/1425-mixed-use-project-eyed-at-old-mckinley-school-building"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/1435-high-end-high-demand-in-spokane-s-housing-market"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/1449-232-unit-west-plains-apartment-complex-sells-for-33-5-million"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/1475-spokane-city-council-passes-tax-to-finance-affordable-housing"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/1494-strategy-proposed-to-expand-housing-inventory"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/1495-multifamily-complexes-rise-in-spokane-valley-coeur-d-alene"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/1497-offsite-construction-helps-scale-up-housing-projects"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/1557-parting-thoughts-with-spokane-housing-ventures-john-hancock"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/1586-developer-sees-future-in-hybrid-housing-model"
-   },
    {
     "date": "2026-11-30",
     "url": "https://www.spokanejournal.com/articles/1681-beacon-hill-apartment-project-moves-ahead"
@@ -2081,21 +2037,26 @@
    "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-01-19",
    "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-01-21",
    "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-01-22",
-   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-01-23"
+   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-01-23",
+   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-01-28",
+   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-01-30",
+   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-01-31",
+   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-02-05",
+   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-02-06",
+   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-02-10"
   ],
   "fails": {
    "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-01-14": 2,
    "https://www.inlander.com/tncms/sitemap/editorial.xml?year=2026": 1
   },
   "finished": false,
-  "queue": [],
+  "queue": [
+   {
+    "date": "2026-02-10",
+    "url": "https://www.inlander.com/news/manufactured-home-owners-are-reimagining-stable-housing-as-local-communities-face-untenable-rent-increases/article_6f30979a-759b-587e-9181-74ef889d606f.html"
+   }
+  ],
   "todo": [
-   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-01-28",
-   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-01-30",
-   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-01-31",
-   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-02-05",
-   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-02-06",
-   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-02-10",
    "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-02-12",
    "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-02-13",
    "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-02-14",
@@ -2387,7 +2348,13 @@
    "https://www.spokesman.com/sitemap-stories.xml?p=2025-10",
    "https://www.spokesman.com/sitemap-stories.xml?p=2025-09",
    "https://www.spokesman.com/sitemap-stories.xml?p=2025-08",
-   "https://www.spokesman.com/sitemap-stories.xml?p=2025-07"
+   "https://www.spokesman.com/sitemap-stories.xml?p=2025-07",
+   "https://www.spokesman.com/sitemap-stories.xml?p=2025-06",
+   "https://www.spokesman.com/sitemap-stories.xml?p=2025-05",
+   "https://www.spokesman.com/sitemap-stories.xml?p=2025-04",
+   "https://www.spokesman.com/sitemap-stories.xml?p=2025-03",
+   "https://www.spokesman.com/sitemap-stories.xml?p=2025-02",
+   "https://www.spokesman.com/sitemap-stories.xml?p=2025-01"
   ],
   "fails": {
    "https://www.spokesman.com/sitemap-stories.xml?p=2025-12": 1
@@ -2395,12 +2362,6 @@
   "finished": false,
   "queue": [],
   "todo": [
-   "https://www.spokesman.com/sitemap-stories.xml?p=2025-06",
-   "https://www.spokesman.com/sitemap-stories.xml?p=2025-05",
-   "https://www.spokesman.com/sitemap-stories.xml?p=2025-04",
-   "https://www.spokesman.com/sitemap-stories.xml?p=2025-03",
-   "https://www.spokesman.com/sitemap-stories.xml?p=2025-02",
-   "https://www.spokesman.com/sitemap-stories.xml?p=2025-01",
    "https://www.spokesman.com/sitemap-stories.xml?p=2024-12",
    "https://www.spokesman.com/sitemap-photosets.xml",
    "https://www.spokesman.com/sitemap-documents.xml"

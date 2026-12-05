@@ -154,6 +154,7 @@
   "firstSeen": "2026-12-01",
   "headline": "City of Spokane and City Council Announce 2027 Legislative Priorities",
   "housing": true,
+  "housingNear": [],
   "link": "https://my.spokanecity.org/news/releases/2026/11/12/city-of-spokane-and-city-council-announce-2027-legislative-priorities/",
   "names": [],
   "ourLinks": [],
@@ -164,6 +165,7 @@
   "spokane": true,
   "streets": [
    "falls",
+   "gardner",
    "spokane"
   ],
   "tries": 1
@@ -180,6 +182,7 @@
   "firstSeen": "2026-12-01",
   "headline": "Spokane City Council Passes Chronic Nuisance Properties Ordinance",
   "housing": false,
+  "housingNear": [],
   "link": "https://my.spokanecity.org/news/releases/2026/11/12/spokane-city-council-passes-chronic-nuisance-properties-ordinance/",
   "names": [],
   "ourLinks": [],
@@ -190,6 +193,7 @@
   "spokane": true,
   "streets": [
    "falls",
+   "gardner",
    "spokane"
   ],
   "tries": 1
@@ -206,6 +210,7 @@
   "firstSeen": "2026-12-01",
   "headline": "Local Leaders to Celebrate Community Redevelopment in East Central",
   "housing": false,
+  "housingNear": [],
   "link": "https://my.spokanecity.org/news/releases/2026/11/17/local-leaders-celebrate-community-redevelopment-in-east-central/",
   "names": [],
   "ourLinks": [],
@@ -216,6 +221,7 @@
   "spokane": true,
   "streets": [
    "falls",
+   "gardner",
    "spokane"
   ],
   "tries": 1
@@ -232,6 +238,7 @@
   "firstSeen": "2026-12-01",
   "headline": "City Closures Planned for the Thanksgiving Holiday",
   "housing": false,
+  "housingNear": [],
   "link": "https://my.spokanecity.org/news/releases/2026/11/19/city-closures-planned-for-the-thanksgiving-holiday/",
   "names": [],
   "ourLinks": [],
@@ -258,6 +265,7 @@
   "firstSeen": "2026-12-01",
   "headline": "City Responds to SREC's Mischaracterization of Fire Dispatch Delay",
   "housing": false,
+  "housingNear": [],
   "link": "https://my.spokanecity.org/news/releases/2026/11/20/city-responds-to-srecs-mischaracterization-of-fire-dispatch-delay/",
   "names": [],
   "ourLinks": [],
@@ -284,6 +292,7 @@
   "firstSeen": "2026-12-01",
   "headline": "Moody's Moves City of Spokane to Stable Credit Outlook",
   "housing": false,
+  "housingNear": [],
   "link": "https://my.spokanecity.org/news/releases/2026/11/20/moodys-moves-city-of-spokane-to-stable-credit-outlook/",
   "names": [],
   "ourLinks": [],
@@ -294,7 +303,8 @@
   "spokane": true,
   "streets": [
    "falls",
-   "spokane"
+   "spokane",
+   "strong"
   ],
   "tries": 1
  },
@@ -310,6 +320,7 @@
   "firstSeen": "2026-12-01",
   "headline": "City Street Department Outlines Winter Operations",
   "housing": false,
+  "housingNear": [],
   "link": "https://my.spokanecity.org/news/releases/2026/11/24/city-street-department-outlines-winter-operations/",
   "names": [],
   "ourLinks": [],
@@ -336,6 +347,7 @@
   "firstSeen": "2026-12-01",
   "headline": "Spokane Issues 50th Residential Rebuild Permit Following Complex Fire",
   "housing": true,
+  "housingNear": [],
   "link": "https://my.spokanecity.org/news/releases/2026/11/24/spokane-issues-50th-residential-rebuild-permit-following-complex-fire/",
   "names": [],
   "ourLinks": [],
@@ -363,6 +375,7 @@
   "firstSeen": "2026-12-03",
   "headline": "Council Members Introduce Moratorium on Winter Evictions",
   "housing": true,
+  "housingNear": [],
   "link": "https://my.spokanecity.org/news/releases/2026/12/02/council-members-introduce-moratorium-on-winter-evictions/",
   "names": [],
   "ourLinks": [],
@@ -391,6 +404,7 @@
   "firstSeen": "2026-12-03",
   "headline": "Mayor Brown Statement on Major Disaster Declaration Approval",
   "housing": false,
+  "housingNear": [],
   "link": "https://my.spokanecity.org/news/releases/2026/12/02/mayor-brown-statement-on-major-disaster-declaration-approval/",
   "names": [],
   "ourLinks": [],
@@ -419,6 +433,7 @@
   "firstSeen": "2026-12-04",
   "headline": "Coffee with Council District 2 Council Members",
   "housing": false,
+  "housingNear": [],
   "link": "https://my.spokanecity.org/news/releases/2026/12/03/coffee-with-council-district-2-council-members/",
   "names": [],
   "ourLinks": [],
@@ -447,6 +462,7 @@
   "firstSeen": "2026-12-04",
   "headline": "Spokane City Council Approves Land Bank Resolution",
   "housing": true,
+  "housingNear": [],
   "link": "https://my.spokanecity.org/news/releases/2026/12/03/spokane-city-council-approves-land-bank-resolution/",
   "names": [],
   "ourLinks": [],
@@ -463,15 +479,7 @@
   "tries": 1
  },
  "https://rangemedia.co/are-you-there-god-its-me-budget": {
-  "addresses": [
-   "10210 e sprague",
-   "1230 w boone",
-   "200 n bernard",
-   "2111 w wellesley",
-   "22710 e country",
-   "808 w spokane",
-   "9211 w mcfarlane"
-  ],
+  "addresses": [],
   "addressesNoDir": [],
   "capIds": [],
   "crime": false,
@@ -480,26 +488,24 @@
   "firstSeen": "2026-12-01",
   "headline": "Are you there, God? It’s me, Budget!",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.rangemedia.co/are-you-there-god-its-me-budget/",
   "names": [],
   "ourLinks": [],
   "outlet": "RANGE",
   "permits": [],
   "read": "ok",
+  "scope": "article",
   "spokane": true,
   "streets": [
-   "bernard",
-   "boone",
-   "country",
-   "falls",
-   "mcfarlane",
+   "garland",
+   "government",
+   "liberty",
    "monroe",
-   "old",
+   "north",
+   "northwest",
    "perry",
-   "south",
-   "spokane",
-   "sprague",
-   "wellesley"
+   "south"
   ],
   "tries": 0
  },
@@ -547,6 +553,7 @@
   "firstSeen": "2026-12-03",
   "headline": "Student housing portfolio acquired near Gonzaga",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokanejournal.com/articles/1027-student-housing-portfolio-acquired-near-gonzaga",
   "names": [],
   "ourLinks": [],
@@ -575,6 +582,9 @@
   "firstSeen": "2026-12-03",
   "headline": "Mixed-use project planned on Monroe Street",
   "housing": true,
+  "housingNear": [
+   "2002 n monroe"
+  ],
   "link": "https://www.spokanejournal.com/articles/1028-mixed-use-project-planned-on-monroe-street",
   "names": [],
   "ourLinks": [],
@@ -605,6 +615,10 @@
   "firstSeen": "2026-12-03",
   "headline": "Old funeral home to get new life as apartments",
   "housing": true,
+  "housingNear": [
+   "1306 n monroe",
+   "1315 n lincoln"
+  ],
   "link": "https://www.spokanejournal.com/articles/103-old-funeral-home-to-get-new-life-as-apartments",
   "names": [],
   "ourLinks": [],
@@ -667,6 +681,10 @@
   "firstSeen": "2026-12-03",
   "headline": "105 apartment units planned in two projects",
   "housing": true,
+  "housingNear": [
+   "116 n barker",
+   "2310 n perrine"
+  ],
   "link": "https://www.spokanejournal.com/articles/1089-105-apartment-units-planned-in-two-projects",
   "names": [],
   "ourLinks": [],
@@ -720,6 +738,11 @@
   "firstSeen": "2026-12-04",
   "headline": "Three new Spokane-area townhome projects in the works",
   "housing": true,
+  "housingNear": [
+   "1724 n union",
+   "300 e rockwood",
+   "6030 n ruby"
+  ],
   "link": "https://www.spokanejournal.com/articles/1094-three-new-spokane-area-townhome-projects-in-the-works",
   "names": [],
   "ourLinks": [],
@@ -804,6 +827,7 @@
   "firstSeen": "2026-12-04",
   "headline": "Bellwether Brewing owners to develop mixed-use Hillyard building",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokanejournal.com/articles/1201-bellwether-brewing-owners-to-develop-mixed-use-hillyard-building",
   "names": [],
   "ourLinks": [],
@@ -860,6 +884,11 @@
   "firstSeen": "2026-12-04",
   "headline": "160 apartment units planned in three INW projects",
   "housing": true,
+  "housingNear": [
+   "2513 n regal",
+   "701 n conklin",
+   "724 e hastings"
+  ],
   "link": "https://www.spokanejournal.com/articles/1234-160-apartment-units-planned-in-three-inw-projects",
   "names": [],
   "ourLinks": [],
@@ -950,6 +979,13 @@
   "firstSeen": "2026-12-04",
   "headline": "Office-to-apartment trend gains traction in Spokane market",
   "housing": true,
+  "housingNear": [
+   "107 s howard",
+   "1229 w first",
+   "44 w sixth",
+   "612 w main",
+   "926 w sprague"
+  ],
   "link": "https://www.spokanejournal.com/articles/1255-office-to-apartment-trend-gains-traction-in-spokane-market",
   "names": [],
   "ourLinks": [],
@@ -1012,6 +1048,10 @@
   "firstSeen": "2026-12-04",
   "headline": "Three affordable housing projects move forward",
   "housing": true,
+  "housingNear": [
+   "1301 w third",
+   "2821 n nevada"
+  ],
   "link": "https://www.spokanejournal.com/articles/1283-three-affordable-housing-projects-move-forward",
   "names": [],
   "ourLinks": [],
@@ -1047,6 +1087,11 @@
   "firstSeen": "2026-12-04",
   "headline": "Apartment projects sprout in Spokane, Cd'A",
   "housing": true,
+  "housingNear": [
+   "12 n grant",
+   "1940 w riverstone",
+   "6515 n austin"
+  ],
   "link": "https://www.spokanejournal.com/articles/1284-apartment-projects-sprout-in-spokane-cd-a",
   "names": [],
   "ourLinks": [],
@@ -1080,6 +1125,9 @@
   "firstSeen": "2026-12-04",
   "headline": "26-unit duplex project starts in Spokane Valley",
   "housing": true,
+  "housingNear": [
+   "17591 e alki"
+  ],
   "link": "https://www.spokanejournal.com/articles/1329-26-unit-duplex-project-starts-in-spokane-valley",
   "names": [],
   "ourLinks": [],
@@ -1121,6 +1169,264 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/1347-the-journal-s-view-growth-control-bill-could-compound-housing-woes": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2021-02-25",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "The Journal's View: Growth control bill could compound housing woes",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokanejournal.com/articles/1347-the-journal-s-view-growth-control-bill-could-compound-housing-woes",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "liberty",
+   "north",
+   "northwest"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/1348-the-journal-s-view-growth-control-bill-could-compound-housing-woes": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2021-02-25",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "The Journal's View: Growth control bill could compound housing woes",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokanejournal.com/articles/1348-the-journal-s-view-growth-control-bill-could-compound-housing-woes",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "liberty",
+   "north",
+   "northwest"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/1425-mixed-use-project-eyed-at-old-mckinley-school-building": {
+  "addresses": [
+   "120 n magnolia"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2021-01-14",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "Mixed-use project eyed at old McKinley school building",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokanejournal.com/articles/1425-mixed-use-project-eyed-at-old-mckinley-school-building",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "magnolia",
+   "northwest",
+   "old",
+   "scott"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/1435-high-end-high-demand-in-spokane-s-housing-market": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2021-01-14",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "High end, high demand in Spokane's housing market",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokanejournal.com/articles/1435-high-end-high-demand-in-spokane-s-housing-market",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "coeur",
+   "northwest",
+   "rich",
+   "scott",
+   "strong"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/1449-232-unit-west-plains-apartment-complex-sells-for-33-5-million": {
+  "addresses": [
+   "802 s garfield"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2020-12-17",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "232-unit West Plains apartment complex sells for $33.5 million",
+  "housing": true,
+  "housingNear": [
+   "802 s garfield"
+  ],
+  "link": "https://www.spokanejournal.com/articles/1449-232-unit-west-plains-apartment-complex-sells-for-33-5-million",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "garfield",
+   "north",
+   "northwest"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/1475-spokane-city-council-passes-tax-to-finance-affordable-housing": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2020-12-03",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "Spokane City Council passes tax to finance affordable housing",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokanejournal.com/articles/1475-spokane-city-council-passes-tax-to-finance-affordable-housing",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "northwest",
+   "south"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/1494-strategy-proposed-to-expand-housing-inventory": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2020-11-19",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "Strategy proposed to expand housing inventory",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokanejournal.com/articles/1494-strategy-proposed-to-expand-housing-inventory",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "crestline",
+   "grand",
+   "liberty",
+   "lincoln",
+   "north",
+   "northwest",
+   "old",
+   "south"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/1495-multifamily-complexes-rise-in-spokane-valley-coeur-d-alene": {
+  "addresses": [
+   "11911 e mansfield",
+   "18417 e appleway",
+   "1940 w riverstone"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2020-11-19",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "Multifamily complexes rise in Spokane Valley, Coeur d'Alene",
+  "housing": true,
+  "housingNear": [
+   "11911 e mansfield",
+   "18417 e appleway",
+   "1940 w riverstone"
+  ],
+  "link": "https://www.spokanejournal.com/articles/1495-multifamily-complexes-rise-in-spokane-valley-coeur-d-alene",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "appleway",
+   "coeur",
+   "mansfield",
+   "north",
+   "northwest",
+   "river",
+   "riverstone"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/1497-offsite-construction-helps-scale-up-housing-projects": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2020-11-19",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "Offsite construction helps scale up housing projects",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokanejournal.com/articles/1497-offsite-construction-helps-scale-up-housing-projects",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": false,
+  "streets": [
+   "northwest",
+   "post"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/15497-apartments-to-rise-near-wellness-center-in-valley": {
   "addresses": [
    "5900 e fourth",
@@ -1135,6 +1441,9 @@
   "firstSeen": "2026-12-01",
   "headline": "Apartments to rise near wellness center in Valley",
   "housing": true,
+  "housingNear": [
+   "6020 e fourth"
+  ],
   "link": "https://www.spokanejournal.com/articles/15497-apartments-to-rise-near-wellness-center-in-valley",
   "names": [],
   "ourLinks": [],
@@ -1146,7 +1455,8 @@
   "streets": [
    "division",
    "fourth",
-   "monroe"
+   "north",
+   "northwest"
   ],
   "tries": 1
  },
@@ -1162,6 +1472,9 @@
   "firstSeen": "2026-12-01",
   "headline": "Apartment complex planned near Corbin Park on North Side",
   "housing": true,
+  "housingNear": [
+   "516 w cora"
+  ],
   "link": "https://www.spokanejournal.com/articles/15503-apartment-complex-planned-near-corbin-park-on-north-side",
   "names": [],
   "ourLinks": [],
@@ -1172,7 +1485,8 @@
   "spokane": true,
   "streets": [
    "cora",
-   "nevada",
+   "north",
+   "northwest",
    "post"
   ],
   "tries": 1
@@ -1189,6 +1503,7 @@
   "firstSeen": "2026-12-01",
   "headline": "$35 multifamily complex proposed on North Side",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokanejournal.com/articles/15505-35-multifamily-complex-proposed-on-nevada",
   "names": [],
   "ourLinks": [],
@@ -1199,6 +1514,8 @@
   "spokane": true,
   "streets": [
    "nevada",
+   "north",
+   "northwest",
    "south"
   ],
   "tries": 1
@@ -1219,6 +1536,11 @@
   "firstSeen": "2026-12-01",
   "headline": "Mixed-use building to rise at Appleway Quarter",
   "housing": true,
+  "housingNear": [
+   "124 w neider",
+   "295 e appleway",
+   "3119 n second"
+  ],
   "link": "https://www.spokanejournal.com/articles/15535-mixed-use-building-to-rise-at-appleway-quarter",
   "names": [],
   "ourLinks": [],
@@ -1229,10 +1551,13 @@
   "spokane": true,
   "streets": [
    "appleway",
+   "coeur",
    "falls",
    "fifth",
    "main",
    "neider",
+   "north",
+   "northwest",
    "post",
    "second",
    "south"
@@ -1277,6 +1602,9 @@
   "firstSeen": "2026-12-03",
   "headline": "Highland Halls apartment complex sells for $1.57M",
   "housing": true,
+  "housingNear": [
+   "1324 w fifth"
+  ],
   "link": "https://www.spokanejournal.com/articles/15544-highland-halls-apartment-complex-sells-for-157m",
   "names": [],
   "ourLinks": [],
@@ -1292,6 +1620,33 @@
    "northwest",
    "old",
    "south"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/1557-parting-thoughts-with-spokane-housing-ventures-john-hancock": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2020-10-22",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "Parting Thoughts with Spokane Housing Ventures' John Hancock",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokanejournal.com/articles/1557-parting-thoughts-with-spokane-housing-ventures-john-hancock",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "government",
+   "northwest",
+   "ohio",
+   "old"
   ],
   "tries": 1
  },
@@ -1330,6 +1685,7 @@
   "firstSeen": "2026-12-01",
   "headline": "$30 million senior, disabled housing expansion planned in Perry District",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokanejournal.com/articles/15637-expansion-of-affordable-senior-housing-in-east-central",
   "names": [],
   "ourLinks": [],
@@ -1341,8 +1697,49 @@
   "streets": [
    "eighth",
    "monroe",
+   "northwest",
    "perry",
    "south"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/1586-developer-sees-future-in-hybrid-housing-model": {
+  "addresses": [
+   "120 n wall",
+   "1229 w first",
+   "44 w 6th"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2020-10-08",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "Developer sees future in hybrid housing model",
+  "housing": true,
+  "housingNear": [
+   "120 n wall",
+   "1229 w first",
+   "44 w 6th"
+  ],
+  "link": "https://www.spokanejournal.com/articles/1586-developer-sees-future-in-hybrid-housing-model",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "6th",
+   "first",
+   "north",
+   "northwest",
+   "providence",
+   "scott",
+   "south",
+   "stone",
+   "wall"
   ],
   "tries": 1
  },
@@ -1359,6 +1756,10 @@
   "firstSeen": "2026-12-03",
   "headline": "Fat Cat submits new applications for garage condos",
   "housing": true,
+  "housingNear": [
+   "1551 s deer",
+   "9014 w hilton"
+  ],
   "link": "https://www.spokanejournal.com/articles/16-fat-cat-submits-new-applications-for-garage-condos",
   "names": [],
   "ourLinks": [],
@@ -1388,6 +1789,10 @@
   "firstSeen": "2026-12-03",
   "headline": "Loft-style apartments planned near Spokane Arena",
   "housing": true,
+  "housingNear": [
+   "1229 w first",
+   "441 w sharp"
+  ],
   "link": "https://www.spokanejournal.com/articles/168-loft-style-apartments-planned-near-spokane-arena",
   "names": [],
   "ourLinks": [],
@@ -1451,7 +1856,8 @@
  },
  "https://spokanejournal.com/articles/18906-jubilan-hollisterstiers-allergen-facility-shapes-up": {
   "addresses": [
-   "2813 e gordon"
+   "2813 e gordon",
+   "3525 n regal"
   ],
   "addressesNoDir": [],
   "capIds": [],
@@ -1460,16 +1866,22 @@
   "devs": [],
   "firstSeen": "2026-12-01",
   "headline": "Jubilant's new allergens facility makes progress",
-  "housing": false,
+  "housing": true,
+  "housingNear": [],
   "link": "https://www.spokanejournal.com/articles/18906-jubilan-hollisterstiers-allergen-facility-shapes-up",
   "names": [],
   "ourLinks": [],
   "outlet": "Spokane Journal of Business",
   "permits": [],
   "read": "ok",
+  "scope": "page",
   "spokane": true,
   "streets": [
-   "gordon"
+   "gordon",
+   "main",
+   "north",
+   "northwest",
+   "regal"
   ],
   "tries": 0
  },
@@ -1527,15 +1939,22 @@
   "firstSeen": "2026-12-01",
   "headline": "H Mart proposed in former Sears space at NorthTown Mall",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokanejournal.com/articles/18930-h-mart-to-potentially-replace-northtown-mall-sears",
   "names": [],
   "ourLinks": [],
   "outlet": "Spokane Journal of Business",
   "permits": [],
   "read": "ok",
-  "spokane": false,
+  "scope": "page",
+  "spokane": true,
   "streets": [
-   "division"
+   "division",
+   "lee",
+   "northwest",
+   "river",
+   "south",
+   "wellesley"
   ],
   "tries": 0
  },
@@ -1601,25 +2020,43 @@
  },
  "https://spokanejournal.com/articles/18938-downtown-high-rise-slated-for-renovation": {
   "addresses": [
-   "223 n howard"
+   "10 n post",
+   "222 n wall",
+   "223 n howard",
+   "2314 w second",
+   "701 w riverside"
   ],
   "addressesNoDir": [],
   "capIds": [],
   "crime": false,
   "date": "2026-11-19",
-  "devs": [],
+  "devs": [
+   "steve widmyer"
+  ],
   "firstSeen": "2026-12-01",
   "headline": "Downtown high-rise renovation project proposed",
   "housing": true,
+  "housingNear": [
+   "10 n post",
+   "2314 w second"
+  ],
   "link": "https://www.spokanejournal.com/articles/18938-downtown-high-rise-slated-for-renovation",
   "names": [],
   "ourLinks": [],
   "outlet": "Spokane Journal of Business",
   "permits": [],
   "read": "ok",
+  "scope": "page",
   "spokane": true,
   "streets": [
-   "howard"
+   "coeur",
+   "howard",
+   "main",
+   "northwest",
+   "post",
+   "riverside",
+   "second",
+   "wall"
   ],
   "tries": 0
  },
@@ -1677,6 +2114,11 @@
   "firstSeen": "2026-12-03",
   "headline": "Apartments proposed in West Central",
   "housing": true,
+  "housingNear": [
+   "1801 w mallon",
+   "2513 n regal",
+   "6516 e fourth"
+  ],
   "link": "https://www.spokanejournal.com/articles/202-apartments-proposed-in-west-central",
   "names": [],
   "ourLinks": [],
@@ -1737,6 +2179,7 @@
   "firstSeen": "2026-12-03",
   "headline": "Gonzaga to build additional student housing",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokanejournal.com/articles/262-gonzaga-to-build-additional-student-housing",
   "names": [],
   "ourLinks": [],
@@ -1763,6 +2206,9 @@
   "firstSeen": "2026-12-03",
   "headline": "Townhome complex proposed on Moran Prairie",
   "housing": true,
+  "housingNear": [
+   "5216 s palouse"
+  ],
   "link": "https://www.spokanejournal.com/articles/301-townhome-complex-proposed-on-moran-prairie",
   "names": [],
   "ourLinks": [],
@@ -1796,6 +2242,10 @@
   "firstSeen": "2026-12-03",
   "headline": "Real estate group to anchor mixed-use project in Liberty Lake",
   "housing": true,
+  "housingNear": [
+   "21806 e indiana",
+   "23801 e appleway"
+  ],
   "link": "https://www.spokanejournal.com/articles/318-real-estate-group-to-anchor-mixed-use-project-in-liberty-lake",
   "names": [],
   "ourLinks": [],
@@ -1828,6 +2278,7 @@
   "firstSeen": "2026-12-03",
   "headline": "Mixed-use project rises in Hayden",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokanejournal.com/articles/320-mixed-use-project-rises-in-hayden",
   "names": [],
   "ourLinks": [],
@@ -1859,6 +2310,11 @@
   "firstSeen": "2026-12-03",
   "headline": "Three new apartment complexes planned in Spokane area",
   "housing": true,
+  "housingNear": [
+   "1724 n union",
+   "205 s pines",
+   "5155 s freya"
+  ],
   "link": "https://www.spokanejournal.com/articles/321-three-new-apartment-complexes-planned-in-spokane-area",
   "names": [],
   "ourLinks": [],
@@ -1889,6 +2345,9 @@
   "firstSeen": "2026-12-03",
   "headline": "Spokane Valley apartment complex sells for $145M",
   "housing": true,
+  "housingNear": [
+   "12707 e main"
+  ],
   "link": "https://www.spokanejournal.com/articles/345-spokane-valley-apartment-complex-sells-for-145m",
   "names": [],
   "ourLinks": [],
@@ -1919,6 +2378,9 @@
   "firstSeen": "2026-12-03",
   "headline": "Peyton Building offices to be converted to housing",
   "housing": true,
+  "housingNear": [
+   "10 n post"
+  ],
   "link": "https://www.spokanejournal.com/articles/37-peyton-building-offices-to-be-converted-to-housing",
   "names": [],
   "ourLinks": [],
@@ -1949,6 +2411,11 @@
   "firstSeen": "2026-12-03",
   "headline": "Multifamily projects in Spokane area add over 1K units",
   "housing": true,
+  "housingNear": [
+   "1055 e martin",
+   "2002 n monroe",
+   "307 w fourth"
+  ],
   "link": "https://www.spokanejournal.com/articles/38-multifamily-projects-in-spokane-area-add-over-1k-units",
   "names": [],
   "ourLinks": [],
@@ -2011,6 +2478,10 @@
   "firstSeen": "2026-12-03",
   "headline": "Apartments planned at Sunset Hill restaurant site",
   "housing": true,
+  "housingNear": [
+   "1520 s rustle",
+   "720 w hastings"
+  ],
   "link": "https://www.spokanejournal.com/articles/394-apartments-planned-at-sunset-hill-restaurant-site",
   "names": [],
   "ourLinks": [],
@@ -2040,6 +2511,10 @@
   "firstSeen": "2026-12-03",
   "headline": "Two apartment projects planned in Spokane",
   "housing": true,
+  "housingNear": [
+   "102 e farwell",
+   "724 e hastings"
+  ],
   "link": "https://www.spokanejournal.com/articles/395-two-apartment-projects-planned-in-spokane",
   "names": [],
   "ourLinks": [],
@@ -2070,6 +2545,9 @@
   "firstSeen": "2026-12-03",
   "headline": "24-unit apartment project gets nod in Spokane Valley",
   "housing": true,
+  "housingNear": [
+   "1624 n bowdish"
+  ],
   "link": "https://www.spokanejournal.com/articles/396-24-unit-apartment-project-gets-nod-in-spokane-valley",
   "names": [],
   "ourLinks": [],
@@ -2098,6 +2576,7 @@
   "firstSeen": "2026-12-03",
   "headline": "Workforce housing planned on lower South Hill",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokanejournal.com/articles/412-workforce-housing-planned-on-lower-south-hill",
   "names": [],
   "ourLinks": [],
@@ -2178,6 +2657,9 @@
   "firstSeen": "2026-12-03",
   "headline": "Mixed-use project envisioned in Garland District",
   "housing": true,
+  "housingNear": [
+   "706 w garland"
+  ],
   "link": "https://www.spokanejournal.com/articles/466-mixed-use-project-envisioned-in-garland-district",
   "names": [],
   "ourLinks": [],
@@ -2209,6 +2691,10 @@
   "firstSeen": "2026-12-03",
   "headline": "Seattle developer plans 160-unit apartment building at Iron Bridge",
   "housing": true,
+  "housingNear": [
+   "1520 s rustle",
+   "1727 e hartson"
+  ],
   "link": "https://www.spokanejournal.com/articles/468-seattle-developer-plans-160-unit-apartment-building-at-iron-bridge",
   "names": [
    "garden springs"
@@ -2271,6 +2757,9 @@
   "firstSeen": "2026-12-03",
   "headline": "Habitat plans condo complex in Coeur d'Alene",
   "housing": true,
+  "housingNear": [
+   "3246 n second"
+  ],
   "link": "https://www.spokanejournal.com/articles/481-habitat-plans-condo-complex-in-coeur-d-alene",
   "names": [],
   "ourLinks": [],
@@ -2302,6 +2791,7 @@
   "firstSeen": "2026-12-03",
   "headline": "In housing shortage, mobile home values soar",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokanejournal.com/articles/485-in-housing-shortage-mobile-home-values-soar",
   "names": [],
   "ourLinks": [],
@@ -2331,6 +2821,7 @@
   "firstSeen": "2026-12-03",
   "headline": "$45 million condo high-rise is going up in downtown Coeur d'Alene",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokanejournal.com/articles/487-45-million-condo-high-rise-is-going-up-in-downtown-coeur-d-alene",
   "names": [],
   "ourLinks": [],
@@ -2365,6 +2856,11 @@
   "firstSeen": "2026-12-03",
   "headline": "New financing secured for Marjorie Apartments",
   "housing": true,
+  "housingNear": [
+   "107 s howard",
+   "1316 n lincoln",
+   "612 w main"
+  ],
   "link": "https://www.spokanejournal.com/articles/530-new-financing-secured-for-marjorie-apartments",
   "names": [],
   "ourLinks": [],
@@ -2400,6 +2896,13 @@
   "firstSeen": "2026-12-03",
   "headline": "Several multifamily projects proposed in Spokane",
   "housing": true,
+  "housingNear": [
+   "104 s fiske",
+   "2314 w second",
+   "2814 e 31st",
+   "2815 n dakota",
+   "714 n monroe"
+  ],
   "link": "https://www.spokanejournal.com/articles/539-several-multifamily-projects-proposed-in-spokane",
   "names": [],
   "ourLinks": [],
@@ -2434,6 +2937,9 @@
   "firstSeen": "2026-12-03",
   "headline": "What's happening with The District Apartments",
   "housing": true,
+  "housingNear": [
+   "1055 e martin"
+  ],
   "link": "https://www.spokanejournal.com/articles/551-what-s-happening-with-the-district-apartments",
   "names": [],
   "ourLinks": [],
@@ -2466,6 +2972,7 @@
   "firstSeen": "2026-12-03",
   "headline": "Redband Apartments to add housing near SFCC",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokanejournal.com/articles/588-redband-apartments-to-add-housing-near-sfcc",
   "names": [],
   "ourLinks": [],
@@ -2498,6 +3005,10 @@
   "firstSeen": "2026-12-03",
   "headline": "Apartments designed with roommates in mind",
   "housing": true,
+  "housingNear": [
+   "131 s sherman",
+   "17010 e desmet"
+  ],
   "link": "https://www.spokanejournal.com/articles/592-apartments-designed-with-roommates-in-mind",
   "names": [],
   "ourLinks": [],
@@ -2529,6 +3040,7 @@
   "firstSeen": "2026-12-03",
   "headline": "Fourth iteration of Vinegar Flats mixed-use project takes shape",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokanejournal.com/articles/598-fourth-iteration-of-vinegar-flats-mixed-use-project-takes-shape",
   "names": [],
   "ourLinks": [],
@@ -2557,6 +3069,9 @@
   "firstSeen": "2026-12-03",
   "headline": "Apartment project to rise in Bemiss neighborhood",
   "housing": true,
+  "housingNear": [
+   "2520 n regal"
+  ],
   "link": "https://www.spokanejournal.com/articles/605-apartment-project-to-rise-in-bemiss-neighborhood",
   "names": [],
   "ourLinks": [],
@@ -2587,6 +3102,9 @@
   "firstSeen": "2026-12-03",
   "headline": "Second Liberty Apartments structure to be built",
   "housing": true,
+  "housingNear": [
+   "3027 e liberty"
+  ],
   "link": "https://www.spokanejournal.com/articles/609-second-liberty-apartments-structure-to-be-built",
   "names": [],
   "ourLinks": [],
@@ -2613,6 +3131,9 @@
   "firstSeen": "2026-12-03",
   "headline": "Multifamily dwellings envisioned on Mission Avenue",
   "housing": true,
+  "housingNear": [
+   "1618 e mission"
+  ],
   "link": "https://www.spokanejournal.com/articles/610-multifamily-dwellings-envisioned-on-mission-avenue",
   "names": [],
   "ourLinks": [],
@@ -2644,6 +3165,9 @@
   "firstSeen": "2026-12-03",
   "headline": "So Val, So Good: Developments to add 1,000 new housing units at southern end of Spokane Valley",
   "housing": true,
+  "housingNear": [
+   "3177 s highway"
+  ],
   "link": "https://www.spokanejournal.com/articles/625-so-val-so-good-developments-to-add-1-000-new-housing-units-at-southern-end-of-spokane-valley",
   "names": [],
   "ourLinks": [],
@@ -2674,6 +3198,10 @@
   "firstSeen": "2026-12-03",
   "headline": "Cleveland apartment project to rise in Logan neighborhood",
   "housing": true,
+  "housingNear": [
+   "155 e cleveland",
+   "519 e north"
+  ],
   "link": "https://www.spokanejournal.com/articles/637-cleveland-apartment-project-to-rise-in-logan-neighborhood",
   "names": [],
   "ourLinks": [],
@@ -2706,6 +3234,11 @@
   "firstSeen": "2026-12-03",
   "headline": "Six Spokane-area housing developments are rising",
   "housing": true,
+  "housingNear": [
+   "11725 e coyote",
+   "514 s conklin",
+   "777 e magnesium"
+  ],
   "link": "https://www.spokanejournal.com/articles/661-six-spokane-area-housing-developments-are-rising",
   "names": [],
   "ourLinks": [],
@@ -2767,6 +3300,9 @@
   "firstSeen": "2026-12-03",
   "headline": "4 Degrees Real Estate plans apartment complex in Logan neighborhood",
   "housing": true,
+  "housingNear": [
+   "519 e north"
+  ],
   "link": "https://www.spokanejournal.com/articles/710-4-degrees-real-estate-plans-apartment-complex-in-logan-neighborhood",
   "names": [],
   "ourLinks": [],
@@ -2793,6 +3329,7 @@
   "firstSeen": "2026-12-03",
   "headline": "Condominium garage complex planned in west Spokane",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokanejournal.com/articles/712-condominium-garage-complex-planned-in-west-spokane",
   "names": [],
   "ourLinks": [],
@@ -2819,6 +3356,9 @@
   "firstSeen": "2026-12-03",
   "headline": "504-unit apartment complex planned on North Side",
   "housing": true,
+  "housingNear": [
+   "777 e magnesium"
+  ],
   "link": "https://www.spokanejournal.com/articles/757-504-unit-apartment-complex-planned-on-north-side",
   "names": [],
   "ourLinks": [],
@@ -2896,6 +3436,9 @@
   "firstSeen": "2026-12-03",
   "headline": "Contractor selected for Kennedy Apartments",
   "housing": true,
+  "housingNear": [
+   "3028 n madelia"
+  ],
   "link": "https://www.spokanejournal.com/articles/796-contractor-selected-for-kennedy-apartments",
   "names": [],
   "ourLinks": [],
@@ -2922,6 +3465,7 @@
   "firstSeen": "2026-12-03",
   "headline": "Mixed-use development eyed at old Idaho Veneer site",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokanejournal.com/articles/801-mixed-use-development-eyed-at-old-idaho-veneer-site",
   "names": [],
   "ourLinks": [],
@@ -2984,6 +3528,11 @@
   "firstSeen": "2026-12-03",
   "headline": "Cowles division plans apartments at old Chancery building site",
   "housing": true,
+  "housingNear": [
+   "1023 w riverside",
+   "612 w main",
+   "926 w sprague"
+  ],
   "link": "https://www.spokanejournal.com/articles/852-cowles-division-plans-apartments-at-old-chancery-building-site",
   "names": [],
   "ourLinks": [],
@@ -3091,6 +3640,10 @@
   "firstSeen": "2026-12-03",
   "headline": "Housing on the Horizon: $73.3 million in multifamily projects planned in region",
   "housing": true,
+  "housingNear": [
+   "514 s conklin",
+   "724 e hastings"
+  ],
   "link": "https://www.spokanejournal.com/articles/963-housing-on-the-horizon-73-3-million-in-multifamily-projects-planned-in-region",
   "names": [],
   "ourLinks": [],
@@ -3126,6 +3679,9 @@
   "firstSeen": "2026-12-03",
   "headline": "Working-class housing planned in Logan neighborhood",
   "housing": true,
+  "housingNear": [
+   "3028 n madelia"
+  ],
   "link": "https://www.spokanejournal.com/articles/977-working-class-housing-planned-in-logan-neighborhood",
   "names": [],
   "ourLinks": [],
@@ -3190,6 +3746,157 @@
   ],
   "tries": 1
  },
+ "https://spokesman.com/stories/2025/apr/06/the-dirt-project-planned-next-to-esmeralda-golf-co": {
+  "addresses": [
+   "3028 e south",
+   "4002 e fifth",
+   "4011 n ralph"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-04-06",
+  "devs": [
+   "tracy taylor"
+  ],
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: Project planned next to Esmeralda Golf Course",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokesman.com/stories/2025/apr/06/the-dirt-project-planned-next-to-esmeralda-golf-co/",
+  "names": [
+   "myrtle 8"
+  ],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "college",
+   "fifth",
+   "freya",
+   "liberty",
+   "north",
+   "ralph",
+   "river",
+   "south",
+   "stone"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/apr/10/the-dirt-catholic-charities-gift-to-become-new-sal": {
+  "addresses": [
+   "2720 w elliot",
+   "4125 n maple",
+   "6201 n atlantic"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-04-10",
+  "devs": [
+   "catholic charities of eastern washington"
+  ],
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: Catholic Charities gift to become new Salish School",
+  "housing": true,
+  "housingNear": [
+   "2720 w elliot"
+  ],
+  "link": "https://www.spokesman.com/stories/2025/apr/10/the-dirt-catholic-charities-gift-to-become-new-sal/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "atlantic",
+   "elliot",
+   "francis",
+   "grace",
+   "maple",
+   "north",
+   "northwest",
+   "river"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/apr/20/the-dirt-more-than-500-housing-units-planned-along": {
+  "addresses": [
+   "1111 n cincinnati",
+   "319 w sprague",
+   "729 e desmet"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": true,
+  "date": "2025-04-20",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: More than 500 housing units planned along U.S. 195",
+  "housing": true,
+  "housingNear": [
+   "1111 n cincinnati",
+   "729 e desmet"
+  ],
+  "link": "https://www.spokesman.com/stories/2025/apr/20/the-dirt-more-than-500-housing-units-planned-along/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "cincinnati",
+   "desmet",
+   "falls",
+   "hatch",
+   "north",
+   "northwest",
+   "old",
+   "south",
+   "sprague"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/apr/27/the-dirt-developers-planning-42-million-nursing-ho": {
+  "addresses": [
+   "6019 n lacey"
+  ],
+  "addressesNoDir": [
+   "1841 upriver"
+  ],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-04-27",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: Developers planning $42 million nursing home",
+  "housing": true,
+  "housingNear": [
+   "6019 n lacey"
+  ],
+  "link": "https://www.spokesman.com/stories/2025/apr/27/the-dirt-developers-planning-42-million-nursing-ho/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "francis",
+   "lacey",
+   "river",
+   "upriver"
+  ],
+  "tries": 1
+ },
  "https://spokesman.com/stories/2025/aug/03/the-dirt-spokane-county-planning-new-crisis-relief": {
   "addresses": [
    "1302 w gardner",
@@ -3204,6 +3911,7 @@
   "firstSeen": "2026-12-04",
   "headline": "The Dirt: Spokane County planning new crisis relief center",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokesman.com/stories/2025/aug/03/the-dirt-spokane-county-planning-new-crisis-relief/",
   "names": [],
   "ourLinks": [],
@@ -3241,6 +3949,9 @@
   "firstSeen": "2026-12-04",
   "headline": "The Dirt: Apartment complex proposed near Wisconsinburger on lower South Hill",
   "housing": true,
+  "housingNear": [
+   "819 s hatch"
+  ],
   "link": "https://www.spokesman.com/stories/2025/aug/10/the-dirt-apartment-complex-proposed-near-wisconsin/",
   "names": [
    "hatch gardens"
@@ -3302,6 +4013,9 @@
   "firstSeen": "2026-12-04",
   "headline": "The Dirt: 67 homes to join hundreds planned for Grandview neighborhood",
   "housing": true,
+  "housingNear": [
+   "2711 s lee"
+  ],
   "link": "https://www.spokesman.com/stories/2025/aug/17/the-dirt-67-homes-to-join-hundreds-planned-for-gra/",
   "names": [],
   "ourLinks": [],
@@ -3338,6 +4052,7 @@
   "firstSeen": "2026-12-04",
   "headline": "The Dirt: SFCC plans changes to the Lodge",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokesman.com/stories/2025/aug/24/the-dirt-sfcc-plans-changes-to-the-lodge/",
   "names": [],
   "ourLinks": [],
@@ -3370,6 +4085,10 @@
   "firstSeen": "2026-12-04",
   "headline": "The Dirt: New Spokane climbing gym searching for home",
   "housing": true,
+  "housingNear": [
+   "1316 n lincoln",
+   "2832 s garfield"
+  ],
   "link": "https://www.spokesman.com/stories/2025/aug/31/the-dirt-new-spokane-climbing-gym-searching-for-ho/",
   "names": [],
   "ourLinks": [],
@@ -3431,6 +4150,9 @@
   "firstSeen": "2026-12-04",
   "headline": "The Dirt: Cannabis shop planned for West Hills",
   "housing": true,
+  "housingNear": [
+   "4312 e princeton"
+  ],
   "link": "https://www.spokesman.com/stories/2025/dec/07/the-dirt-cannabis-shop-planned-for-west-hills/",
   "names": [],
   "ourLinks": [],
@@ -3489,6 +4211,7 @@
   "firstSeen": "2026-12-04",
   "headline": "The Dirt: Project planned near Lincoln Heights Shopping Center",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokesman.com/stories/2025/dec/14/the-dirt-project-planned-near-lincoln-heights-shop/",
   "names": [],
   "ourLinks": [],
@@ -3572,6 +4295,9 @@
   "firstSeen": "2026-12-04",
   "headline": "The Dirt: Fish and Chips joint planned for Spokane",
   "housing": true,
+  "housingNear": [
+   "2826 w dean"
+  ],
   "link": "https://www.spokesman.com/stories/2025/dec/21/the-dirt-fish-and-chips-joint-planned-for-spokane/",
   "names": [],
   "ourLinks": [],
@@ -3621,6 +4347,444 @@
   ],
   "tries": 1
  },
+ "https://spokesman.com/stories/2025/feb/02/the-dirt-holy-family-hospital-to-undergo-1-million": {
+  "addresses": [
+   "1001 n division",
+   "3204 e 17th",
+   "3707 s grand"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-02-02",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: Holy Family Hospital to undergo $1 million renovation",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokesman.com/stories/2025/feb/02/the-dirt-holy-family-hospital-to-undergo-1-million/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "17th",
+   "division",
+   "grand",
+   "north",
+   "northwest",
+   "ohio",
+   "providence",
+   "south"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/feb/09/how-tariffs-could-impact-the-housing-market": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-02-09",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "How tariffs could impact the housing market",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokesman.com/stories/2025/feb/09/how-tariffs-could-impact-the-housing-market/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": false,
+  "streets": [
+   "strong"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/feb/09/the-dirt-detox-center-planned-for-spokane-valley": {
+  "addresses": [
+   "204 n evergreen",
+   "612 s mcdonald"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-02-09",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: Detox center planned for Spokane Valley",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokesman.com/stories/2025/feb/09/the-dirt-detox-center-planned-for-spokane-valley/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "evergreen",
+   "mcdonald",
+   "north",
+   "south",
+   "strong"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/feb/12/seattle-voters-lean-toward-funding-social-housing-": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-02-12",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "Seattle voters lean toward funding social housing developer with new tax",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokesman.com/stories/2025/feb/12/seattle-voters-lean-toward-funding-social-housing-/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "government",
+   "main",
+   "mission",
+   "northwest",
+   "smith"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/feb/16/the-dirt-plans-for-hillyard-improvement-project-bo": {
+  "addresses": [
+   "1905 n monroe",
+   "3011 e wellesley",
+   "914 w garland"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-02-16",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: Plans for Hillyard improvement project; Bovey on the move",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokesman.com/stories/2025/feb/16/the-dirt-plans-for-hillyard-improvement-project-bo/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "coeur",
+   "garland",
+   "indiana",
+   "monroe",
+   "north",
+   "post",
+   "wellesley"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/feb/18/washington-state-nears-goal-for-housing-formerly-h": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-02-18",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "Washington state nears goal for housing formerly homeless people",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokesman.com/stories/2025/feb/18/washington-state-nears-goal-for-housing-formerly-h/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": false,
+  "streets": [],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/feb/23/the-dirt-new-building-planned-near-wsu-spokane-cam": {
+  "addresses": [
+   "1101 n division",
+   "2517 e upriver",
+   "643 n riverpoint"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-02-23",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: New building planned near WSU Spokane campus",
+  "housing": true,
+  "housingNear": [
+   "2517 e upriver",
+   "643 n riverpoint"
+  ],
+  "link": "https://www.spokesman.com/stories/2025/feb/23/the-dirt-new-building-planned-near-wsu-spokane-cam/",
+  "names": [
+   "riverpoint multifamily",
+   "woodbee apartments"
+  ],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "centennial",
+   "college",
+   "division",
+   "mission",
+   "northwest",
+   "river",
+   "riverpoint",
+   "riverside",
+   "south",
+   "upriver"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/feb/26/people-flocking-to-ridgefield-raises-housing-price": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-02-26",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "People flocking to Ridgefield raises housing prices; booming community strives to keep small city spirit alive",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokesman.com/stories/2025/feb/26/people-flocking-to-ridgefield-raises-housing-price/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": false,
+  "streets": [
+   "lee",
+   "old"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/jan/05/the-dirt-wine-bar-planned-for-east-sprague": {
+  "addresses": [
+   "1919 e sprague",
+   "2314 n nettleton",
+   "319 w sprague",
+   "920 w indiana"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-01-05",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: Paint and wine bar planned for East Sprague",
+  "housing": true,
+  "housingNear": [
+   "2314 n nettleton"
+  ],
+  "link": "https://www.spokesman.com/stories/2025/jan/05/the-dirt-wine-bar-planned-for-east-sprague/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "bridge",
+   "coeur",
+   "indiana",
+   "main",
+   "monroe",
+   "nettleton",
+   "river",
+   "sprague"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/jan/12/the-dirt-june-co-returns-to-downtown-spokane-plus-": {
+  "addresses": [
+   "123 s wall",
+   "215 w main",
+   "515 w sprague"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": true,
+  "date": "2025-01-12",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: June & Co. returns to downtown Spokane, plus, repairs at the fire-ravaged Ridpath",
+  "housing": true,
+  "housingNear": [
+   "515 w sprague"
+  ],
+  "link": "https://www.spokesman.com/stories/2025/jan/12/the-dirt-june-co-returns-to-downtown-spokane-plus-/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "liberty",
+   "main",
+   "south",
+   "sprague",
+   "wall"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/jan/19/the-dirt-spokane-falls-tower-project-advances": {
+  "addresses": [
+   "3520 s geiger",
+   "630 n lincoln",
+   "6715 e mission"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-01-19",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: Spokane Falls Tower project advances",
+  "housing": true,
+  "housingNear": [
+   "630 n lincoln"
+  ],
+  "link": "https://www.spokesman.com/stories/2025/jan/19/the-dirt-spokane-falls-tower-project-advances/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "broadway",
+   "falls",
+   "geiger",
+   "lincoln",
+   "mission",
+   "river",
+   "stone"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/jan/23/person-dies-in-spokane-valley-apartment-fire": {
+  "addresses": [
+   "106 n skipworth"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": true,
+  "date": "2025-01-23",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "One dead in Spokane Valley apartment fire",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokesman.com/stories/2025/jan/23/person-dies-in-spokane-valley-apartment-fire/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "northwest",
+   "skipworth"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/jan/26/the-dirt-transportation-relocating-traffic-managem": {
+  "addresses": [
+   "221 w first",
+   "2802 n mayfair",
+   "702 n division"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-01-26",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: Transportation relocating traffic management services",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokesman.com/stories/2025/jan/26/the-dirt-transportation-relocating-traffic-managem/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "centennial",
+   "division",
+   "first",
+   "mayfair",
+   "river",
+   "ruby",
+   "wall"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/jan/29/seattle-to-vote-on-funding-for-social-housing": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-01-29",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "Seattle to vote on funding for social housing",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokesman.com/stories/2025/jan/29/seattle-to-vote-on-funding-for-social-housing/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": false,
+  "streets": [
+   "government",
+   "mission",
+   "north",
+   "smith"
+  ],
+  "tries": 1
+ },
  "https://spokesman.com/stories/2025/jul/05/stevens-county-housing-project-opens-early-shelter": {
   "addresses": [],
   "addressesNoDir": [],
@@ -3662,6 +4826,7 @@
   "firstSeen": "2026-12-04",
   "headline": "The Dirt: Up to 30 units planned for South Hill",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokesman.com/stories/2025/jul/06/the-dirt-up-to-30-units-planned-for-south-hill/",
   "names": [],
   "ourLinks": [],
@@ -3695,6 +4860,9 @@
   "firstSeen": "2026-12-04",
   "headline": "Developer Jordan Tampien faces foreclosure of Brick West Brewing",
   "housing": true,
+  "housingNear": [
+   "10 n post"
+  ],
   "link": "https://www.spokesman.com/stories/2025/jul/10/developer-jordan-tampien-faces-foreclosure-of-bric/",
   "names": [],
   "ourLinks": [],
@@ -3705,6 +4873,7 @@
   "spokane": true,
   "streets": [
    "garland",
+   "northwest",
    "post",
    "riverside",
    "second",
@@ -3751,6 +4920,7 @@
   "firstSeen": "2026-12-04",
   "headline": "The Dirt: Project planned near South Hill Target",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokesman.com/stories/2025/jul/20/the-dirt-project-planned-near-south-hill-target/",
   "names": [],
   "ourLinks": [],
@@ -3813,6 +4983,9 @@
   "firstSeen": "2026-12-04",
   "headline": "The Dirt: $32 million apartment project planned for South Hill",
   "housing": true,
+  "housingNear": [
+   "2430 w pacific"
+  ],
   "link": "https://www.spokesman.com/stories/2025/jul/24/the-dirt-32-million-apartment-project-planned-for-/",
   "names": [
    "nelson apartments"
@@ -3830,6 +5003,947 @@
    "pacific",
    "regal",
    "south"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/jun/01/federal-budget-cuts-could-push-spokanes-housing-cr": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-06-01",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "Ben Stuckart: Federal budget cuts could push Spokane’s housing crisis past the tipping point",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokesman.com/stories/2025/jun/01/federal-budget-cuts-could-push-spokanes-housing-cr/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "old"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/jun/01/the-dirt-church-in-spokane-planning-57-million-upg": {
+  "addresses": [
+   "1316 n lincoln",
+   "1422 w third"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-06-01",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: Church in Spokane planning $5.7 million upgrade",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokesman.com/stories/2025/jun/01/the-dirt-church-in-spokane-planning-57-million-upg/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "ferris",
+   "lincoln",
+   "north",
+   "third"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/jun/03/charlie-condons-home-run-the-difference-for-indian": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-06-03",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "Charlie Condon slugs 3-run go-ahead homer, Spokane Indians beat Hillsboro 7-5",
+  "housing": false,
+  "housingNear": [],
+  "link": "https://www.spokesman.com/stories/2025/jun/03/charlie-condons-home-run-the-difference-for-indian/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "northwest"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/jun/06/land-mobile-homes-city-center-condos-see-largest-i": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-06-06",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "Land, mobile homes, city center condos see largest increases in value in Spokane County this year",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokesman.com/stories/2025/jun/06/land-mobile-homes-city-center-condos-see-largest-i/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "government",
+   "south"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/jun/15/the-dirt-developers-planning-apartment-building-ne": {
+  "addresses": [
+   "108 n washington",
+   "1505 w broadway",
+   "2211 w wellesley",
+   "319 w 2nd"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-06-15",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: Developers planning apartment building near County Courthouse",
+  "housing": true,
+  "housingNear": [
+   "1505 w broadway"
+  ],
+  "link": "https://www.spokesman.com/stories/2025/jun/15/the-dirt-developers-planning-apartment-building-ne/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "2nd",
+   "broadway",
+   "north",
+   "old",
+   "walnut",
+   "washington",
+   "wellesley"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/jun/18/seattles-affordable-housing-industry-is-in-crisis-": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-06-18",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "Seattle’s affordable housing industry is in crisis. City faces tough choices",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokesman.com/stories/2025/jun/18/seattles-affordable-housing-industry-is-in-crisis-/",
+  "names": [
+   "the threshold"
+  ],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "lee",
+   "mission",
+   "mt",
+   "old",
+   "smith",
+   "south",
+   "stone"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/jun/22/the-dirt-spokane-officials-seek-to-update-multiple": {
+  "addresses": [
+   "2701 n waterworks",
+   "914 e north"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-06-22",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: Spokane officials seek to update multiple facilities",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokesman.com/stories/2025/jun/22/the-dirt-spokane-officials-seek-to-update-multiple/",
+  "names": [
+   "garden springs"
+  ],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "hamilton",
+   "main",
+   "north",
+   "northwest",
+   "old",
+   "upriver",
+   "waterworks"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/jun/24/4-years-after-surfside-condo-collapse-investigator": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": true,
+  "date": "2025-06-24",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "4 years after Surfside condo collapse, investigators zero in on design and construction flaws",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokesman.com/stories/2025/jun/24/4-years-after-surfside-condo-collapse-investigator/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": false,
+  "streets": [
+   "old",
+   "south",
+   "strong",
+   "wall"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/jun/29/the-dirt-167-million-project-planned-for-grandview": {
+  "addresses": [
+   "2950 w sunset"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-06-29",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: $16.7 million project planned for Grandview/Thorpe area",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokesman.com/stories/2025/jun/29/the-dirt-167-million-project-planned-for-grandview/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "college",
+   "falls",
+   "government",
+   "north",
+   "northwest",
+   "pacific",
+   "south",
+   "sunset"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/jun/30/spokane-indians-notebook-charlie-condon-jared-thom": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-06-30",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "Spokane Indians Notebook: Charlie Condon, Jared Thomas to be promoted to Hartford; Split series with Tri-City on tap",
+  "housing": false,
+  "housingNear": [],
+  "link": "https://www.spokesman.com/stories/2025/jun/30/spokane-indians-notebook-charlie-condon-jared-thom/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "everett",
+   "northwest",
+   "old"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/mar/02/the-dirt-griffin-tavern-opening-in-former-brooklyn": {
+  "addresses": [
+   "1001 w first",
+   "1925 w 36th",
+   "2120 w strong"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-03-02",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: Griffin Tavern opening in former Brooklyn Deli location",
+  "housing": true,
+  "housingNear": [
+   "1925 w 36th"
+  ],
+  "link": "https://www.spokesman.com/stories/2025/mar/02/the-dirt-griffin-tavern-opening-in-former-brooklyn/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "36th",
+   "falls",
+   "first",
+   "monroe",
+   "post",
+   "ruby",
+   "south",
+   "strong"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/mar/09/the-dirt-warton-building-to-become-apartments": {
+  "addresses": [
+   "1207 e newark",
+   "3321 w indian",
+   "411 w 1st"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-03-09",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: Warton Building to become apartments",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokesman.com/stories/2025/mar/09/the-dirt-warton-building-to-become-apartments/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "1st",
+   "denver",
+   "francis",
+   "indian",
+   "ivory",
+   "liberty",
+   "newark",
+   "north",
+   "northwest",
+   "perry",
+   "south"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/mar/14/short-of-cash-idaho-fair-housing-nonprofit-sues-do": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-03-14",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "Short of cash, Idaho fair-housing nonprofit sues DOGE — and makes this case for survival",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokesman.com/stories/2025/mar/14/short-of-cash-idaho-fair-housing-nonprofit-sues-do/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": false,
+  "streets": [
+   "ohio",
+   "south"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/mar/16/the-dirt-catholic-charities-exploring-new-project": {
+  "addresses": [
+   "1202 e 15th",
+   "2140 e north"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-03-16",
+  "devs": [
+   "catholic charities of eastern washington"
+  ],
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: Catholic Charities exploring new project",
+  "housing": true,
+  "housingNear": [
+   "2140 e north"
+  ],
+  "link": "https://www.spokesman.com/stories/2025/mar/16/the-dirt-catholic-charities-exploring-new-project/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "15th",
+   "college",
+   "hatch",
+   "ivory",
+   "liberty",
+   "main",
+   "north",
+   "river",
+   "scott"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/mar/17/trump-team-unveils-plans-to-build-housing-on-feder": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-03-17",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "Trump team unveils plans to build housing on federal land",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokesman.com/stories/2025/mar/17/trump-team-unveils-plans-to-build-housing-on-feder/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": false,
+  "streets": [
+   "mission",
+   "nevada",
+   "scott",
+   "wall"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/mar/18/housing-is-health-as-colville-phases-out-homeless-": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-03-18",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "'Housing is health': As Colville phases out homeless camp, students and organizations are stepping up to get people sheltered",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokesman.com/stories/2025/mar/18/housing-is-health-as-colville-phases-out-homeless-/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "government",
+   "providence",
+   "smith"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/mar/23/the-dirt-luxury-apartments-planned-in-spokanes-wes": {
+  "addresses": [
+   "1402 e magnesium",
+   "1805 s rustle",
+   "4301 w sunset",
+   "707 w main",
+   "722 w main"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-03-23",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: Luxury apartments planned in Spokane's West Hills",
+  "housing": true,
+  "housingNear": [
+   "4301 w sunset"
+  ],
+  "link": "https://www.spokesman.com/stories/2025/mar/23/the-dirt-luxury-apartments-planned-in-spokanes-wes/",
+  "names": [
+   "garden springs"
+  ],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "magnesium",
+   "main",
+   "nevada",
+   "north",
+   "northwest",
+   "river",
+   "rustle",
+   "south",
+   "sunset"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/mar/27/modular-housing-may-finally-have-its-day-as-soluti": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-03-27",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "Modular housing may finally have its day — as solution to wildfire rebuilding",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokesman.com/stories/2025/mar/27/modular-housing-may-finally-have-its-day-as-soluti/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": false,
+  "streets": [
+   "government",
+   "old",
+   "pacific",
+   "rich"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/mar/30/the-dirt-hundred-housing-units-planned-for-perry-s": {
+  "addresses": [
+   "1408 e pacific",
+   "1925 w 36th",
+   "2834 w sunset",
+   "4301 w sunset"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-03-30",
+  "devs": [
+   "catholic charities of eastern washington"
+  ],
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: Hundred housing units planned for Perry Street",
+  "housing": true,
+  "housingNear": [
+   "1408 e pacific"
+  ],
+  "link": "https://www.spokesman.com/stories/2025/mar/30/the-dirt-hundred-housing-units-planned-for-perry-s/",
+  "names": [
+   "pacific & perry multifamily"
+  ],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "36th",
+   "liberty",
+   "north",
+   "northwest",
+   "pacific",
+   "perry",
+   "south",
+   "sunset"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/mar/31/spokane-county-set-to-vote-on-housing-climate-poli": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-03-31",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "Spokane County set to vote on housing, climate policies in line with state law but at odds with feds",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokesman.com/stories/2025/mar/31/spokane-county-set-to-vote-on-housing-climate-poli/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "falls",
+   "government",
+   "scott"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/may/04/the-dirt-jefferson-and-norman-buildings-to-be-vaca": {
+  "addresses": [
+   "1121 w 1st",
+   "115 s jefferson",
+   "125 e ermina",
+   "1508 w 6th"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-05-04",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: Jefferson and Norman buildings to be vacant no longer",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokesman.com/stories/2025/may/04/the-dirt-jefferson-and-norman-buildings-to-be-vaca/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "1st",
+   "6th",
+   "ermina",
+   "jefferson",
+   "montgomery",
+   "north",
+   "northwest",
+   "old",
+   "south",
+   "walnut"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/may/07/rent-caps-other-housing-protections-signed-into-wa": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-05-07",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "Rent caps, other housing protections signed into Washington law",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokesman.com/stories/2025/may/07/rent-caps-other-housing-protections-signed-into-wa/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "north"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/may/09/miss-manners-acknowledging-condolences-still-the-p": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-05-09",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "Miss Manners: Acknowledging condolences still the proper thing to do",
+  "housing": false,
+  "housingNear": [],
+  "link": "https://www.spokesman.com/stories/2025/may/09/miss-manners-acknowledging-condolences-still-the-p/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "northwest"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/may/18/the-dirt-catholic-charities-plan-to-rehab-apartmen": {
+  "addresses": [
+   "2240 e north",
+   "6321 e fourth",
+   "7404 n division",
+   "8 n post",
+   "830 w sprague"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-05-18",
+  "devs": [
+   "catholic charities of eastern washington"
+  ],
+  "firstSeen": "2026-12-05",
+  "headline": "The Dirt: Catholic Charities plan to rehab apartment 158 units",
+  "housing": true,
+  "housingNear": [
+   "2240 e north",
+   "6321 e fourth"
+  ],
+  "link": "https://www.spokesman.com/stories/2025/may/18/the-dirt-catholic-charities-plan-to-rehab-apartmen/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "division",
+   "fourth",
+   "greene",
+   "north",
+   "old",
+   "post",
+   "sprague",
+   "stone",
+   "upriver"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/may/19/eight-displaced-in-hillyard-apartment-fire": {
+  "addresses": [
+   "2937 e decatur"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": true,
+  "date": "2025-05-19",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "Eight displaced in Hillyard apartment fire",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokesman.com/stories/2025/may/19/eight-displaced-in-hillyard-apartment-fire/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "decatur",
+   "northwest"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/may/21/charlie-condon-jumps-right-into-the-action-spokane": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-05-21",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "Charlie Condon jumps right into the action, Spokane Indians come from behind to beat Tri-City 6-3",
+  "housing": false,
+  "housingNear": [],
+  "link": "https://www.spokesman.com/stories/2025/may/21/charlie-condon-jumps-right-into-the-action-spokane/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "northwest",
+   "perry",
+   "wall"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/may/21/housing-nutrition-in-peril-as-trump-pulls-back-med": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-05-21",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "Housing, nutrition in peril as Trump pulls back Medicaid social services",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokesman.com/stories/2025/may/21/housing-nutrition-in-peril-as-trump-pulls-back-med/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "government",
+   "mission",
+   "nelson",
+   "north",
+   "northwest",
+   "old"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/may/22/meta-promised-1-billion-for-affordable-housing-the": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-05-22",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "Meta promised $1 billion for affordable housing. Then it quietly walked away",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokesman.com/stories/2025/may/22/meta-promised-1-billion-for-affordable-housing-the/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": false,
+  "streets": [
+   "government",
+   "mission",
+   "ray"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/may/23/lower-south-hill-apartment-fire-leaves-no-injuries": {
+  "addresses": [
+   "1304 w fifth"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": true,
+  "date": "2025-05-23",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "Lower South Hill apartment fire leaves no injuries",
+  "housing": true,
+  "housingNear": [
+   "1304 w fifth"
+  ],
+  "link": "https://www.spokesman.com/stories/2025/may/23/lower-south-hill-apartment-fire-leaves-no-injuries/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "fifth",
+   "northwest",
+   "south"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/may/26/spokane-indians-notebook-charlie-condon-joins-the-": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": true,
+  "date": "2025-05-26",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "Spokane Indians notebook: Charlie Condon joins the roster; Andy Perez takes hot bat into Everett series",
+  "housing": false,
+  "housingNear": [],
+  "link": "https://www.spokesman.com/stories/2025/may/26/spokane-indians-notebook-charlie-condon-joins-the-/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "everett",
+   "old",
+   "strong"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2025/may/30/charlie-condon-homers-in-spokane-indians-8-3-loss-": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2025-05-30",
+  "devs": [],
+  "firstSeen": "2026-12-05",
+  "headline": "Charlie Condon homers in Spokane Indians 8-3 loss to Everett",
+  "housing": false,
+  "housingNear": [],
+  "link": "https://www.spokesman.com/stories/2025/may/30/charlie-condon-homers-in-spokane-indians-8-3-loss-/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "everett",
+   "northwest",
+   "wall"
   ],
   "tries": 1
  },
@@ -3871,6 +5985,7 @@
   "firstSeen": "2026-12-04",
   "headline": "The Dirt: First health simulator planned for Spokane's University District",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokesman.com/stories/2025/nov/02/the-dirt-first-health-simulator-planned-for-spokan/",
   "names": [],
   "ourLinks": [],
@@ -3905,6 +6020,9 @@
   "firstSeen": "2026-12-04",
   "headline": "The Dirt: More construction planned for the Falls Tower",
   "housing": true,
+  "housingNear": [
+   "6321 e fourth"
+  ],
   "link": "https://www.spokesman.com/stories/2025/nov/16/the-dirt-more-construction-planned-for-the-falls-t/",
   "names": [],
   "ourLinks": [],
@@ -3940,6 +6058,9 @@
   "firstSeen": "2026-12-04",
   "headline": "The Dirt: Greenstone eyeing plans for Kendall Yards' undeveloped west end",
   "housing": true,
+  "housingNear": [
+   "2345 w centennial"
+  ],
   "link": "https://www.spokesman.com/stories/2025/nov/23/the-dirt-greenstone-eyeing-plans-for-kendall-yards/",
   "names": [],
   "ourLinks": [],
@@ -4002,6 +6123,7 @@
   "firstSeen": "2026-12-04",
   "headline": "The Dirt: New housing planned near Kendall Yards; Salish School readies for relocation",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokesman.com/stories/2025/oct/05/the-dirt-new-housing-planned-near-kendall-yards-sa/",
   "names": [
    "avey townhomes"
@@ -4063,6 +6185,9 @@
   "firstSeen": "2026-12-04",
   "headline": "The Dirt: New restaurant to replace Gordy's Sechuan Cafe; new apartments planned near Liberty Park",
   "housing": true,
+  "housingNear": [
+   "1727 e hartson"
+  ],
   "link": "https://www.spokesman.com/stories/2025/oct/12/the-dirt-new-restaurant-to-replace-gordys-szechuan/",
   "names": [],
   "ourLinks": [],
@@ -4151,6 +6276,7 @@
   "firstSeen": "2026-12-04",
   "headline": "The Dirt: Apartment buildings planned next to Hart Field",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokesman.com/stories/2025/oct/19/the-dirt-apartment-buildings-planned-next-to-hart-/",
   "names": [
    "grove on grand"
@@ -4310,6 +6436,7 @@
   "firstSeen": "2026-12-04",
   "headline": "The Dirt: Spokane's Globe Building to undergo renovations",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokesman.com/stories/2025/sep/07/the-dirt-spokanes-globe-building-to-undergo-renova/",
   "names": [],
   "ourLinks": [],
@@ -4343,6 +6470,9 @@
   "firstSeen": "2026-12-04",
   "headline": "The Dirt: Demolition to make way for South Hill apartments",
   "housing": true,
+  "housingNear": [
+   "5408 s freya"
+  ],
   "link": "https://www.spokesman.com/stories/2025/sep/14/the-dirt-demolition-to-make-way-for-south-hill-apa/",
   "names": [
    "moody apartments"
@@ -4375,6 +6505,7 @@
   "firstSeen": "2026-12-04",
   "headline": "Election date set for proposed 100-acre housing subdivision in Pasadena Park",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokesman.com/stories/2025/sep/16/election-date-set-for-proposed-100-acre-housing-su/",
   "names": [],
   "ourLinks": [],
@@ -4461,6 +6592,9 @@
   "firstSeen": "2026-12-04",
   "headline": "The Dirt: Sandwich franchise to build first Spokane location",
   "housing": true,
+  "housingNear": [
+   "1441 e first"
+  ],
   "link": "https://www.spokesman.com/stories/2025/sep/21/the-dirt-sandwich-franchise-to-build-first-spokane/",
   "names": [],
   "ourLinks": [],
@@ -4542,6 +6676,7 @@
   "firstSeen": "2026-12-04",
   "headline": "The Dirt: Five Mile lot to become 17 properties",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokesman.com/stories/2025/sep/28/the-dirt-five-mile-lot-to-become-17-properties/",
   "names": [],
   "ourLinks": [],
@@ -4574,6 +6709,7 @@
   "firstSeen": "2026-12-02",
   "headline": "The Dirt: STCU to build 20th Spokane County branch",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokesman.com/stories/2026/apr/05/the-dirt-stcu-to-build-20th-spokane-county-branch/",
   "names": [
    "maxwell apartments"
@@ -4632,6 +6768,7 @@
   "firstSeen": "2026-12-02",
   "headline": "The Dirt: Frontier Behavioral Health planning new Spokane location",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokesman.com/stories/2026/apr/12/the-dirt-frontier-behavioral-health-planning-new-s/",
   "names": [],
   "ourLinks": [],
@@ -4667,6 +6804,7 @@
   "firstSeen": "2026-12-02",
   "headline": "The Dirt: From beauty to bowling, downtown hair school to receive mixed-use remodel",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokesman.com/stories/2026/apr/16/the-dirt-from-beauty-to-bowling-downtown-hair-scho/",
   "names": [],
   "ourLinks": [],
@@ -4676,6 +6814,7 @@
   "scope": "article",
   "spokane": true,
   "streets": [
+   "liberty",
    "lincoln",
    "northwest",
    "ray",
@@ -4721,6 +6860,7 @@
   "firstSeen": "2026-12-02",
   "headline": "The Dirt: McKinley School conversion project resurfaces near Spokane's Sprague Union District",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokesman.com/stories/2026/apr/26/the-dirt-mckinley-school-conversion-project-resurf/",
   "names": [
    "mckinley school conversion"
@@ -4776,6 +6916,7 @@
   "firstSeen": "2026-12-01",
   "headline": "The Dirt: Innovia plans to remodel building",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokesman.com/stories/2026/aug/02/the-dirt-innovia-plans-to-remodel-building/",
   "names": [],
   "ourLinks": [],
@@ -4786,6 +6927,7 @@
   "spokane": true,
   "streets": [
    "falls",
+   "garland",
    "main",
    "riverside",
    "second",
@@ -4874,10 +7016,15 @@
   "capIds": [],
   "crime": false,
   "date": "2026-08-16",
-  "devs": [],
+  "devs": [
+   "catholic charities of eastern washington"
+  ],
   "firstSeen": "2026-12-01",
   "headline": "The Dirt: McDonald's planned for Nevada Street",
   "housing": true,
+  "housingNear": [
+   "715 e sprague"
+  ],
   "link": "https://www.spokesman.com/stories/2026/aug/16/the-dirt-mcdonalds-planned-for-nevada-street/",
   "names": [],
   "ourLinks": [],
@@ -4889,6 +7036,7 @@
   "streets": [
    "francis",
    "nevada",
+   "northwest",
    "pacific",
    "sprague"
   ],
@@ -5026,6 +7174,7 @@
   "firstSeen": "2026-12-01",
   "headline": "The Dirt: Waters Meet Foundation renovating building in Spokane",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokesman.com/stories/2026/aug/30/the-dirt-waters-meet-foundation-renovating-buildin/",
   "names": [],
   "ourLinks": [],
@@ -5037,6 +7186,8 @@
   "streets": [
    "division",
    "lincoln",
+   "north",
+   "northwest",
    "riverside"
   ],
   "tries": 1
@@ -5053,6 +7204,7 @@
   "firstSeen": "2026-12-02",
   "headline": "Developer no longer pursuing $12 million Wraight building project",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokesman.com/stories/2026/dec/01/developer-no-longer-pursuing-12-million-wraight-bu/",
   "names": [],
   "ourLinks": [],
@@ -5082,6 +7234,9 @@
   "firstSeen": "2026-12-02",
   "headline": "The Dirt: Infamous apartment building gets new life",
   "housing": true,
+  "housingNear": [
+   "225 s wall"
+  ],
   "link": "https://www.spokesman.com/stories/2026/feb/01/the-dirt-infamous-apartment-building-gets-new-life/",
   "names": [],
   "ourLinks": [],
@@ -5140,6 +7295,10 @@
   "firstSeen": "2026-12-02",
   "headline": "The Dirt: 40 housing units planned for Perry District",
   "housing": true,
+  "housingNear": [
+   "1121 w first",
+   "115 s jefferson"
+  ],
   "link": "https://www.spokesman.com/stories/2026/feb/08/the-dirt-40-housing-units-planned-for-perry-distri/",
   "names": [
    "cleveland townhomes"
@@ -5173,6 +7332,9 @@
   "firstSeen": "2026-12-02",
   "headline": "Gun goes off during altercation at apartment complex, leading to two dead, court documents say",
   "housing": true,
+  "housingNear": [
+   "7007 n nevada"
+  ],
   "link": "https://www.spokesman.com/stories/2026/feb/12/gun-goes-off-during-altercation-at-apartment-compl/",
   "names": [],
   "ourLinks": [],
@@ -5229,6 +7391,7 @@
   "firstSeen": "2026-12-02",
   "headline": "The Dirt: Spokane Community College plans major renovation",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokesman.com/stories/2026/feb/15/the-dirt-spokane-community-college-plans-major-ren/",
   "names": [],
   "ourLinks": [],
@@ -5266,6 +7429,7 @@
   "firstSeen": "2026-12-02",
   "headline": "The Dirt: Fabrication facility planned near Spokane International Airport",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokesman.com/stories/2026/feb/19/the-dirt-fabrication-facility-planned-near-spokane/",
   "names": [],
   "ourLinks": [],
@@ -5371,6 +7535,9 @@
   "firstSeen": "2026-12-02",
   "headline": "The Dirt: South Hill Grocery and Liquor planned for 17th and Ray",
   "housing": true,
+  "housingNear": [
+   "5484 s freya"
+  ],
   "link": "https://www.spokesman.com/stories/2026/feb/27/the-dirt-south-hill-grocery-and-liquor-planned-for/",
   "names": [
    "moody apartments"
@@ -5471,6 +7638,10 @@
   "firstSeen": "2026-12-02",
   "headline": "The Dirt: Jubilant HollisterStier planning new laboratory",
   "housing": true,
+  "housingNear": [
+   "1841 e upriver",
+   "2825 e gordon"
+  ],
   "link": "https://www.spokesman.com/stories/2026/jan/18/the-dirt-jubilant-hollisterstier-planning-new-labo/",
   "names": [],
   "ourLinks": [],
@@ -5480,6 +7651,7 @@
   "scope": "article",
   "spokane": true,
   "streets": [
+   "ferris",
    "gordon",
    "regal",
    "river",
@@ -5553,6 +7725,7 @@
   "firstSeen": "2026-12-02",
   "headline": "The Dirt: Apartments planned for Hillyard",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokesman.com/stories/2026/jan/25/the-dirt-apartments-planned-for-hillyard/",
   "names": [],
   "ourLinks": [],
@@ -5564,6 +7737,7 @@
   "streets": [
    "division",
    "garland",
+   "greene",
    "haven",
    "north",
    "northwest",
@@ -5605,6 +7779,9 @@
   "firstSeen": "2026-12-02",
   "headline": "Five accused of luring teen to Spokane apartment to blindfold, strip, restrain and beat him with guns to his head and knives to his throat",
   "housing": true,
+  "housingNear": [
+   "8442 n mayfair"
+  ],
   "link": "https://www.spokesman.com/stories/2026/jan/30/five-accused-of-luring-teen-to-spokane-apartment-t/",
   "names": [],
   "ourLinks": [],
@@ -5659,6 +7836,7 @@
   "firstSeen": "2026-12-01",
   "headline": "The Dirt: Nurse dormitory planned for downtown Spokane",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokesman.com/stories/2026/jul/05/the-dirt-nurse-dormitory-planned-for-downtown-spok/",
   "names": [],
   "ourLinks": [],
@@ -5672,6 +7850,7 @@
    "cook",
    "lincoln",
    "market",
+   "north",
    "second",
    "south"
   ],
@@ -5691,6 +7870,7 @@
   "firstSeen": "2026-12-01",
   "headline": "The Dirt: Spokane couple seeks to convert Hillyard warehouse into sports center",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokesman.com/stories/2026/jul/09/the-dirt-spokane-couple-seeks-to-convert-hillyard-/",
   "names": [],
   "ourLinks": [],
@@ -5704,6 +7884,7 @@
    "broadway",
    "centennial",
    "market",
+   "north",
    "old",
    "south"
   ],
@@ -5792,6 +7973,9 @@
   "firstSeen": "2026-12-01",
   "headline": "Woman found dead in Spokane apartment identified; tenant is 'person of interest'",
   "housing": true,
+  "housingNear": [
+   "1528 w gardner"
+  ],
   "link": "https://www.spokesman.com/stories/2026/jul/15/woman-found-dead-in-spokane-apartment-identified-t/",
   "names": [],
   "ourLinks": [],
@@ -5820,6 +8004,9 @@
   "firstSeen": "2026-12-01",
   "headline": "The Dirt: Townhomes planned for Cora Avenue",
   "housing": true,
+  "housingNear": [
+   "1211 w cora"
+  ],
   "link": "https://www.spokesman.com/stories/2026/jul/19/the-dirt-townhomes-planned-for-cora-avenue/",
   "names": [],
   "ourLinks": [],
@@ -5834,7 +8021,9 @@
    "crestline",
    "greene",
    "jefferson",
-   "main"
+   "lyons",
+   "main",
+   "north"
   ],
   "tries": 1
  },
@@ -5853,6 +8042,9 @@
   "firstSeen": "2026-12-01",
   "headline": "Large apartment building planned for construction in Kendall Yards",
   "housing": true,
+  "housingNear": [
+   "2345 w centennial"
+  ],
   "link": "https://www.spokesman.com/stories/2026/jul/22/large-apartment-building-planned-for-construction-/",
   "names": [],
   "ourLinks": [],
@@ -5862,9 +8054,12 @@
   "scope": "article",
   "spokane": true,
   "streets": [
+   "bridge",
    "centennial",
    "falls",
+   "liberty",
    "monroe",
+   "north",
    "old",
    "post",
    "river",
@@ -5999,6 +8194,9 @@
   "firstSeen": "2026-12-02",
   "headline": "The Dirt: Historic Spokane schoolhouse to see new life",
   "housing": true,
+  "housingNear": [
+   "648 s denver"
+  ],
   "link": "https://www.spokesman.com/stories/2026/jun/07/the-dirt-historic-spokane-schoolhouse-to-see-new-l/",
   "names": [],
   "ourLinks": [],
@@ -6032,6 +8230,9 @@
   "firstSeen": "2026-12-02",
   "headline": "The Dirt: Innovative gym planned in downtown Spokane",
   "housing": true,
+  "housingNear": [
+   "1923 w 16th"
+  ],
   "link": "https://www.spokesman.com/stories/2026/jun/11/the-dirt-innovative-gym-planned-in-downtown-spokan/",
   "names": [],
   "ourLinks": [],
@@ -6114,6 +8315,7 @@
   "firstSeen": "2026-12-02",
   "headline": "The Dirt: Airport to spend $11.5 million for administration building",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokesman.com/stories/2026/jun/21/the-dirt-airport-to-spend-115-million-for-administ/",
   "names": [],
   "ourLinks": [],
@@ -6124,6 +8326,7 @@
   "spokane": true,
   "streets": [
    "altamont",
+   "crestline",
    "division",
    "market",
    "north",
@@ -6221,6 +8424,7 @@
   "firstSeen": "2026-12-02",
   "headline": "The Dirt: Washington State Parks to build cabins at Bowl and Pitcher",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokesman.com/stories/2026/mar/08/the-dirt-washington-state-parks-to-build-cabins-at/",
   "names": [],
   "ourLinks": [],
@@ -6231,6 +8435,7 @@
   "spokane": true,
   "streets": [
    "aubrey",
+   "bridge",
    "coeur",
    "hamilton",
    "indiana",
@@ -6253,6 +8458,7 @@
   "firstSeen": "2026-12-02",
   "headline": "South Hill apartment walkway bridge collapses, injuring woman",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokesman.com/stories/2026/mar/11/south-hill-apartment-walkway-bridge-collapses-inju/",
   "names": [],
   "ourLinks": [],
@@ -6262,6 +8468,7 @@
   "scope": "article",
   "spokane": true,
   "streets": [
+   "bridge",
    "centennial",
    "rockwood",
    "south"
@@ -6286,10 +8493,9 @@
   "firstSeen": "2026-12-02",
   "headline": "The Dirt: Tiny home village slated for Spokane",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokesman.com/stories/2026/mar/11/the-dirt-tiny-home-village-slated-for-spokane/",
-  "names": [
-   "cornerstone"
-  ],
+  "names": [],
   "ourLinks": [],
   "outlet": "The Spokesman-Review",
   "permits": [],
@@ -6299,6 +8505,7 @@
   "streets": [
    "9th",
    "audubon",
+   "bridge",
    "cedar",
    "everett",
    "government",
@@ -6307,7 +8514,9 @@
    "north",
    "river",
    "riverside",
-   "south"
+   "smith",
+   "south",
+   "walnut"
   ],
   "tries": 1
  },
@@ -6394,6 +8603,9 @@
   "firstSeen": "2026-12-02",
   "headline": "Spokane apartment with collapsed bridge has no other structural concerns now, city says",
   "housing": true,
+  "housingNear": [
+   "112 e rockwood"
+  ],
   "link": "https://www.spokesman.com/stories/2026/mar/17/spokane-apartment-with-collapsed-bridge-has-no-oth/",
   "names": [],
   "ourLinks": [],
@@ -6403,6 +8615,7 @@
   "scope": "article",
   "spokane": true,
   "streets": [
+   "bridge",
    "rockwood"
   ],
   "tries": 1
@@ -6422,6 +8635,7 @@
   "firstSeen": "2026-12-02",
   "headline": "The Dirt: House-building training facility struggles to find Spokane home",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokesman.com/stories/2026/mar/19/the-dirt-house-building-training-facility-struggle/",
   "names": [],
   "ourLinks": [],
@@ -6433,8 +8647,10 @@
   "streets": [
    "college",
    "courtland",
+   "liberty",
    "pacific",
-   "south"
+   "south",
+   "stone"
   ],
   "tries": 1
  },
@@ -6527,6 +8743,7 @@
   "firstSeen": "2026-12-02",
   "headline": "The Dirt: Large subdivision planned in Grandview/Thorpe neighborhood",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokesman.com/stories/2026/mar/29/the-dirt-large-subdivision-planned-in-grandviewtho/",
   "names": [],
   "ourLinks": [],
@@ -6537,6 +8754,7 @@
   "spokane": true,
   "streets": [
    "fifth",
+   "liberty",
    "north",
    "northwest",
    "scenic",
@@ -6562,6 +8780,9 @@
   "firstSeen": "2026-12-02",
   "headline": "The Dirt: Maddie's Place plans overhaul of campus; Development plans submitted for South Regal property near soccer fields",
   "housing": true,
+  "housingNear": [
+   "6030 n ruby"
+  ],
   "link": "https://www.spokesman.com/stories/2026/may/01/the-dirt-maddies-place-plans-overhaul-of-campus-de/",
   "names": [
    "frequency apartments"
@@ -6644,6 +8865,9 @@
   "firstSeen": "2026-12-02",
   "headline": "The Dirt: MLK Center adding community center, apartments",
   "housing": true,
+  "housingNear": [
+   "845 s sherman"
+  ],
   "link": "https://www.spokesman.com/stories/2026/may/10/the-dirt-mlk-center-adding-community-center-apartm/",
   "names": [],
   "ourLinks": [],
@@ -6705,6 +8929,9 @@
   "firstSeen": "2026-12-02",
   "headline": "The Dirt: Four-story apartments planned near Liberty Park",
   "housing": true,
+  "housingNear": [
+   "3827 e rich"
+  ],
   "link": "https://www.spokesman.com/stories/2026/may/17/the-dirt-four-story-apartments-planned-near-libert/",
   "names": [
    "the threshold"
@@ -6719,6 +8946,7 @@
    "21st",
    "hartson",
    "howard",
+   "liberty",
    "north",
    "northwest",
    "rich",
@@ -6741,6 +8969,9 @@
   "firstSeen": "2026-12-02",
   "headline": "The Dirt: Apartment building planned for South Hill",
   "housing": true,
+  "housingNear": [
+   "715 e sprague"
+  ],
   "link": "https://www.spokesman.com/stories/2026/may/24/the-dirt-apartment-building-planned-for-south-hill/",
   "names": [],
   "ourLinks": [],
@@ -6849,6 +9080,10 @@
   "firstSeen": "2026-12-02",
   "headline": "The Dirt: New apartment building planned for Garland District",
   "housing": true,
+  "housingNear": [
+   "726 w garland",
+   "951 w walton"
+  ],
   "link": "https://www.spokesman.com/stories/2026/may/31/the-dirt-new-apartment-building-planned-for-garlan/",
   "names": [],
   "ourLinks": [],
@@ -6885,6 +9120,9 @@
   "firstSeen": "2026-12-01",
   "headline": "The Dirt: Millennium Northwest unveils another apartment building",
   "housing": true,
+  "housingNear": [
+   "2813 e gordon"
+  ],
   "link": "https://www.spokesman.com/stories/2026/nov/08/the-dirt-millennium-northwest-unveils-another-apar/",
   "names": [],
   "ourLinks": [],
@@ -6894,8 +9132,11 @@
   "scope": "article",
   "spokane": true,
   "streets": [
+   "garland",
    "gordon",
    "monroe",
+   "north",
+   "northwest",
    "providence",
    "regal",
    "scott"
@@ -6915,6 +9156,7 @@
   "firstSeen": "2026-12-01",
   "headline": "Zeal Church plans to create long-term housing for survivors of trafficking, addiction in 'King of Glory' building",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokesman.com/stories/2026/nov/09/zeal-church-plans-to-create-long-term-housing-for-/",
   "names": [],
   "ourLinks": [],
@@ -6925,6 +9167,7 @@
   "spokane": true,
   "streets": [
    "howard",
+   "ray",
    "third"
   ],
   "tries": 1
@@ -6965,6 +9208,7 @@
   "firstSeen": "2026-12-01",
   "headline": "The Dirt: Washington Trust Bank to open new restaurant downtown",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokesman.com/stories/2026/nov/12/the-dirt-washington-trust-bank-to-open-new-restaur/",
   "names": [],
   "ourLinks": [],
@@ -7042,10 +9286,16 @@
   "capIds": [],
   "crime": false,
   "date": "2026-11-19",
-  "devs": [],
+  "devs": [
+   "catholic charities of eastern washington"
+  ],
   "firstSeen": "2026-12-01",
   "headline": "The Dirt: Catholic Charities to renovate downtown building",
   "housing": true,
+  "housingNear": [
+   "152 s browne",
+   "1601 n monroe"
+  ],
   "link": "https://www.spokesman.com/stories/2026/nov/19/the-dirt-catholic-charities-to-renovate-downtown-b/",
   "names": [],
   "ourLinks": [],
@@ -7057,9 +9307,11 @@
   "streets": [
    "browne",
    "monroe",
+   "north",
    "old",
    "rifle",
-   "south"
+   "south",
+   "spofford"
   ],
   "tries": 1
  },
@@ -7192,6 +9444,9 @@
   "firstSeen": "2026-12-01",
   "headline": "The Dirt: Riverfront apartments planned near Gonzaga",
   "housing": true,
+  "housingNear": [
+   "924 n perry"
+  ],
   "link": "https://www.spokesman.com/stories/2026/nov/29/the-dirt-riverfront-apartments-planned/",
   "names": [],
   "ourLinks": [],
@@ -7201,11 +9456,12 @@
   "scope": "article",
   "spokane": true,
   "streets": [
+   "bridge",
    "perry",
    "pittsburg",
    "river",
-   "south",
-   "sprague"
+   "riverside",
+   "south"
   ],
   "tries": 1
  },
@@ -7316,6 +9572,7 @@
   "firstSeen": "2026-12-01",
   "headline": "The Dirt: Ohana Dance secure land for studio",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokesman.com/stories/2026/oct/04/the-dirt-ohana-dance-secure-land-for-studio/",
   "names": [],
   "ourLinks": [],
@@ -7328,6 +9585,7 @@
    "college",
    "division",
    "montgomery",
+   "north",
    "old",
    "rebecca",
    "river"
@@ -7346,6 +9604,9 @@
   "firstSeen": "2026-12-01",
   "headline": "Spokane Housing Authority grants available for Spokane Complex, Upriver fire victims",
   "housing": true,
+  "housingNear": [
+   "25 w nora"
+  ],
   "link": "https://www.spokesman.com/stories/2026/oct/05/spokane-housing-authority-grants-available-for-spo/",
   "names": [],
   "ourLinks": [],
@@ -7356,6 +9617,7 @@
   "spokane": true,
   "streets": [
    "nora",
+   "northwest",
    "upriver"
   ],
   "tries": 1
@@ -7398,6 +9660,9 @@
   "firstSeen": "2026-12-01",
   "headline": "Woman found decomposing in Spokane apartment died of drug overdose",
   "housing": true,
+  "housingNear": [
+   "1528 w gardner"
+  ],
   "link": "https://www.spokesman.com/stories/2026/oct/09/woman-found-decomposing-in-spokane-apartment-died-/",
   "names": [],
   "ourLinks": [],
@@ -7428,6 +9693,11 @@
   "firstSeen": "2026-12-01",
   "headline": "The Dirt: Project seeks to build 11 townhomes near Liberty Park",
   "housing": true,
+  "housingNear": [
+   "1727 e hartson",
+   "4111 e longfellow",
+   "580 s pittsburg"
+  ],
   "link": "https://www.spokesman.com/stories/2026/oct/15/the-dirt-project-seeks-to-build-11-townhomes-near-/",
   "names": [
    "ben burr townhomes"
@@ -7440,7 +9710,9 @@
   "spokane": true,
   "streets": [
    "college",
+   "government",
    "hartson",
+   "liberty",
    "longfellow",
    "mission",
    "pittsburg",
@@ -7484,6 +9756,7 @@
   "firstSeen": "2026-12-01",
   "headline": "The Dirt: City of Spokane begins work to revitalize parks",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokesman.com/stories/2026/oct/25/the-dirt-city-of-spokane-begins-work-to-revitalize/",
   "names": [],
   "ourLinks": [],
@@ -7493,7 +9766,10 @@
   "scope": "article",
   "spokane": true,
   "streets": [
+   "coeur",
    "lincoln",
+   "north",
+   "northwest",
    "second",
    "south",
    "woodside"
@@ -7537,6 +9813,7 @@
   "firstSeen": "2026-12-01",
   "headline": "The Dirt: Brewery planned for Spokane's Market Street",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokesman.com/stories/2026/sep/06/the-dirt-brewery-planned-for-spokahes-market-stree/",
   "names": [],
   "ourLinks": [],
@@ -7616,6 +9893,9 @@
   "firstSeen": "2026-12-01",
   "headline": "The Dirt: Assisted living facility planned for Newport Highway",
   "housing": true,
+  "housingNear": [
+   "1110 e westview"
+  ],
   "link": "https://www.spokesman.com/stories/2026/sep/13/the-dirt-assisted-living-facility-planned-for-newp/",
   "names": [],
   "ourLinks": [],
@@ -7626,7 +9906,9 @@
   "spokane": true,
   "streets": [
    "division",
+   "mt",
    "nevada",
+   "north",
    "old",
    "rich",
    "south",
@@ -7646,6 +9928,9 @@
   "firstSeen": "2026-12-01",
   "headline": "Liberty Lake apartment fire displaces at least 20 people",
   "housing": true,
+  "housingNear": [
+   "22809 e country"
+  ],
   "link": "https://www.spokesman.com/stories/2026/sep/18/liberty-lake-apartment-fire-displaces-22/",
   "names": [],
   "ourLinks": [],
@@ -7655,7 +9940,8 @@
   "scope": "article",
   "spokane": false,
   "streets": [
-   "country"
+   "country",
+   "liberty"
   ],
   "tries": 1
  },
@@ -7697,6 +9983,7 @@
   "firstSeen": "2026-12-01",
   "headline": "The Dirt: Apartment units planned near Spokane River",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokesman.com/stories/2026/sep/20/the-dirt-apartment-units-planned-near-spokane-rive/",
   "names": [
    "riverview apartments"
@@ -7711,6 +9998,7 @@
    "14th",
    "cook",
    "florida",
+   "north",
    "rich",
    "river",
    "south"
@@ -7759,6 +10047,7 @@
   "firstSeen": "2026-12-01",
   "headline": "The Dirt: Planet Fitness coming to South Hill; Matt Shea buys Division Street building for ministry",
   "housing": true,
+  "housingNear": [],
   "link": "https://www.spokesman.com/stories/2026/sep/27/the-dirt-planet-fitness-coming-to-south-hill-matt-/",
   "names": [],
   "ourLinks": [],
@@ -7773,6 +10062,7 @@
    "hamilton",
    "nevada",
    "newport",
+   "north",
    "northwest",
    "old",
    "regal",
