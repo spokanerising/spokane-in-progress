@@ -991,9 +991,19 @@
   "since": "2026-03-01",
   "stage": "Under Construction"
  },
+ "hand-barro-multi-family": {
+  "exact": false,
+  "since": "2024-02-01",
+  "stage": "Complete"
+ },
  "hand-st-agnes-family-haven": {
   "exact": false,
   "since": "2026-05-31",
+  "stage": "Complete"
+ },
+ "hand-upriver-multi-family": {
+  "exact": false,
+  "since": "2024-05-22",
   "stage": "Complete"
  },
  "mfte-1728-e-hartson-ave": {

@@ -1,8 +1,14 @@
 {
- "builtAt": "2026-12-05T19:42:44.128430+00:00",
+ "builtAt": "2026-12-05T19:45:20.106184+00:00",
  "projects": {
   "hand-12th-ave-basement-cou-to-4th-unit": [
    "12th Ave basement COU to 4th Unit: estimated cost set to $100,000 from the city's permit reports."
+  ],
+  "hand-barro-multi-family": [
+   "Barro Multi-Family: stage moved from Pre-Application to Complete by the city's permit records (every building permit is finaled). Nothing to do unless that's wrong."
+  ],
+  "hand-upriver-multi-family": [
+   "Upriver Multi-Family: stage moved from Pre-Application to Complete by the city's permit records (every building permit is finaled). Nothing to do unless that's wrong."
   ],
   "city-b2404320bldc": [
    "7601 Development-6 Fourplexes: you set the stage to Pre-Application; the city's permit records show Under Construction, so it's shown as Under Construction."
@@ -71,6 +77,7 @@
   "Edit 2026/12/20261201T081122Z-city-b22m0084pdev-migrated.json for \"city-b22m0084pdev\": no project has that id or any of its permit numbers. Not applied.",
   "Edit 2026/12/20261201T081207Z-city-b23m0096pdev-migrated.json for \"city-b23m0096pdev\": no project has that id or any of its permit numbers. Not applied.",
   "Edit 2026/12/20261204T021953Z-plat-york-duplexes-71d462.json for \"plat-york-duplexes\": no project has that id, and the edit lists no permit numbers. Not applied.",
-  "Edit 2026/12/20261204T021957Z-plat-york-duplexes-078bd9.json for \"plat-york-duplexes\": no project has that id, and the edit lists no permit numbers. Not applied."
+  "Edit 2026/12/20261204T021957Z-plat-york-duplexes-078bd9.json for \"plat-york-duplexes\": no project has that id, and the edit lists no permit numbers. Not applied.",
+  "No longer on the map: Illinois Assisted Living Conditional Use Permit (\"city-b24m0035pdev\", Pre-Application on the last build). Nothing to do if that's expected."
  ]
 }

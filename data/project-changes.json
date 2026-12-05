@@ -2562,6 +2562,12 @@
     "Added to the map"
    ]
   ],
+  "hand-1914-w-bridge-4-plex": [
+   [
+    "2026-12-05",
+    "Added to the map"
+   ]
+  ],
   "hand-25th-avenue-apartments": [
    [
     "2026-12-02",
@@ -2756,6 +2762,24 @@
     "Added to the map"
    ]
   ],
+  "hand-barro-multi-family": [
+   [
+    "2026-12-05",
+    "Added to the map"
+   ],
+   [
+    "2024-09-03",
+    "Building permit filed (B2415761BLDC)"
+   ],
+   [
+    "2024-03-13",
+    "Building permit filed (B2404127BLDR)"
+   ],
+   [
+    "2024-02-01",
+    "Pre-development conference filed (B24M0016PDEV)"
+   ]
+  ],
   "hand-broadway-apartments": [
    [
     "2026-12-05",
@@ -2794,6 +2818,16 @@
    [
     "2026-12-05",
     "Added to the map"
+   ]
+  ],
+  "hand-kodiak-illinois-apartments": [
+   [
+    "2026-12-05",
+    "Added to the map"
+   ],
+   [
+    "2024-03-20",
+    "Pre-development conference filed (B24M0035PDEV)"
    ]
   ],
   "hand-kodiak-vanetta-apartments": [
@@ -2930,6 +2964,26 @@
    [
     "2024-10-16",
     "Demolition permit filed (B2418565DEMO)"
+   ]
+  ],
+  "hand-townhouses-on-greene": [
+   [
+    "2026-12-05",
+    "Added to the map"
+   ]
+  ],
+  "hand-upriver-multi-family": [
+   [
+    "2026-12-05",
+    "Added to the map"
+   ],
+   [
+    "2025-02-12",
+    "Building permit filed (B2502478BLDC)"
+   ],
+   [
+    "2024-05-22",
+    "Pre-development conference filed (B24M0064PDEV)"
    ]
   ],
   "hand-varner-townhouses": [
@@ -5547,6 +5601,11 @@
    "status": "Approved",
    "units": 31
   },
+  "hand-1914-w-bridge-4-plex": {
+   "permits": {},
+   "status": "Pre-Application",
+   "units": 4
+  },
   "hand-25th-avenue-apartments": {
    "permits": {
     "B24M0128PDEV": "Final"
@@ -5649,6 +5708,15 @@
    "status": "Pre-Application",
    "units": 12
   },
+  "hand-barro-multi-family": {
+   "permits": {
+    "B2404127BLDR": "CO Final",
+    "B2415761BLDC": "Final Inspection Done",
+    "B24M0016PDEV": "Final"
+   },
+   "status": "Complete",
+   "units": 4
+  },
   "hand-broadway-apartments": {
    "permits": {},
    "status": "Applied",
@@ -5680,6 +5748,13 @@
    "permits": {},
    "status": "Pre-Application",
    "units": 85
+  },
+  "hand-kodiak-illinois-apartments": {
+   "permits": {
+    "B24M0035PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 88
   },
   "hand-kodiak-vanetta-apartments": {
    "permits": {},
@@ -5775,6 +5850,19 @@
    },
    "status": "Pre-Application",
    "units": 32
+  },
+  "hand-townhouses-on-greene": {
+   "permits": {},
+   "status": "Pre-Application",
+   "units": 3
+  },
+  "hand-upriver-multi-family": {
+   "permits": {
+    "B24M0064PDEV": "Final",
+    "B2502478BLDC": "CO Final"
+   },
+   "status": "Complete",
+   "units": 12
   },
   "hand-varner-townhouses": {
    "permits": {},

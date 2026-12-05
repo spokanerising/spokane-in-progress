@@ -362,47 +362,6 @@
   ]
  },
  {
-  "key": "B23M0039PDEV",
-  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
-  "permits": [
-   "B23M0039PDEV"
-  ],
-  "name": "Kodiak Illinois Apartments",
-  "address": "2600 E Illinois Ave",
-  "units": 78,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Pre-Application",
-  "description": "KODIAK ILLINOIS APARTMENTS -story Apartments totaling 78 units across three buildings.  Type VB Construction and NFPA 13R sprinklers.  Project also includes a clubhouse and garage building.",
-  "parcelId": "35091.2706",
-  "reportUrl": "",
-  "url": "",
-  "neighborhood": "",
-  "projectType": "",
-  "onCityMap": false,
-  "lat": 47.681027,
-  "lng": -117.371614,
-  "found": [
-   {
-    "label": "Pin from the address"
-   },
-   {
-    "label": "Parcel 35091.2706"
-   },
-   {
-    "label": "Read on the city's permit portal (2026-12-03)"
-   }
-  ],
-  "partOf": {
-   "id": "city-b24m0035pdev",
-   "name": "Illinois Assisted Living Conditional Use Permit"
-  },
-  "confidence": "likely",
-  "unsure": [
-   "may be part of Illinois Assisted Living Conditional Use Permit"
-  ]
- },
- {
   "key": "B23M0148PDEV",
   "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
   "permits": [
@@ -467,76 +426,6 @@
   "unsure": [
    "may be part of Bosewell 4-Plex"
   ]
- },
- {
-  "key": "B23M0117PDEV",
-  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
-  "permits": [
-   "B23M0117PDEV"
-  ],
-  "name": "1914 W Bridge 4-Plex",
-  "address": "1914 W Bridge Ave",
-  "units": 4,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Pre-Application",
-  "description": "1914 W. BRIDGE 4-PLEX A 4-plex building.",
-  "parcelId": "25134.1709",
-  "reportUrl": "",
-  "url": "",
-  "neighborhood": "",
-  "projectType": "",
-  "onCityMap": false,
-  "lat": 47.662736,
-  "lng": -117.44102,
-  "found": [
-   {
-    "label": "Pin from the address"
-   },
-   {
-    "label": "Parcel 25134.1709"
-   },
-   {
-    "label": "Read on the city's permit portal (2026-12-03)"
-   }
-  ],
-  "confidence": "sure",
-  "unsure": []
- },
- {
-  "key": "B23M0098PDEV",
-  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
-  "permits": [
-   "B23M0098PDEV"
-  ],
-  "name": "Townhouses on Greene",
-  "address": "429 S Greene St",
-  "units": 3,
-  "estCost": null,
-  "date": "2026-03-01",
-  "status": "Pre-Application",
-  "description": "429 S. GREENE MULTI-FAMILY TOWNHOUSE DEVELOPMENT Construct 3 to 4 townhouse style buildings changing zoning from R2 to R3 or R$",
-  "parcelId": "35222.3711",
-  "reportUrl": "",
-  "url": "",
-  "neighborhood": "",
-  "projectType": "",
-  "onCityMap": false,
-  "lat": 47.651889,
-  "lng": -117.364151,
-  "found": [
-   {
-    "label": "Pin from the address"
-   },
-   {
-    "label": "Parcel 35222.3711"
-   },
-   {
-    "label": "Read on the city's permit portal (2026-12-03)"
-   }
-  ],
-  "confidence": "sure",
-  "unsure": []
  },
  {
   "key": "APPLIED-D26-001INCT",
@@ -706,74 +595,6 @@
   "reportUrl": "",
   "url": "",
   "confidence": "hand",
-  "unsure": []
- },
- {
-  "key": "B24M0064PDEV",
-  "source": "Accela export (Pre-Development Conference, as of 2026-12-04)",
-  "permits": [
-   "B24M0064PDEV"
-  ],
-  "name": "Upriver Multi-Family",
-  "address": "2571 E Upriver Dr",
-  "units": 12,
-  "estCost": null,
-  "date": "2024-05-22",
-  "status": "Pre-Application",
-  "description": "12-unit apartment building being added to an existing parcel in the RMF zone with an existing duplex onsite with associated wet and dry utilities and storm drainage facilities New address will be 2571 E Upriver.",
-  "parcelId": "35091.2914",
-  "reportUrl": "",
-  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00064&agencyCode=SPOKANE&IsToShowInspection=",
-  "neighborhood": "Bemiss Neighborhood",
-  "projectType": "",
-  "onCityMap": true,
-  "lat": 47.680188,
-  "lng": -117.371953,
-  "found": [
-   {
-    "label": "On the city's permit map"
-   },
-   {
-    "label": "Parcel 35091.2914"
-   }
-  ],
-  "confidence": "sure",
-  "unsure": []
- },
- {
-  "key": "B24M0016PDEV",
-  "source": "Accela export (Pre-Development Conference, as of 2026-12-04)",
-  "permits": [
-   "B24M0016PDEV"
-  ],
-  "name": "Barro Multi-Family",
-  "address": "2539 N Napa St",
-  "units": 4,
-  "estCost": null,
-  "date": "2024-02-01",
-  "status": "Pre-Application",
-  "description": "Construction of two duplexes at 1250 square feet each, wood framed buildings on the existing 7,000 square feet vacant lot.",
-  "parcelId": "35092.4701",
-  "reportUrl": "",
-  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00016&agencyCode=SPOKANE&IsToShowInspection=",
-  "neighborhood": "Logan Neighborhood",
-  "projectType": "",
-  "onCityMap": true,
-  "lat": 47.681211,
-  "lng": -117.382311,
-  "found": [
-   {
-    "label": "On the city's permit map"
-   },
-   {
-    "label": "Parcel 35092.4701"
-   },
-   {
-    "label": "MFTE contract (2024-05, 4 homes)",
-    "url": "https://static.spokanecity.org/documents/officialgazettes/2024/05/official-gazette-2024-05-01.pdf"
-   }
-  ],
-  "confidence": "sure",
   "unsure": []
  }
 ]
