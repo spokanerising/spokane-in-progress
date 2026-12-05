@@ -101,7 +101,7 @@ def ask(model, msgs):
     return ("NAME: Cook St 6-Plex\nTEXT: A new sixplex apartment building." if "6-Plex" in text
             else "NAME: none\nTEXT: A new two-story townhome building with four homes.")
 res = D.dry_run(projects, ["good", "bad"], ask, os.path.join(tmp, "cache.json"), os.path.join(tmp, "out"), log=lambda *a: None)
-check(res["skippedEdited"] == 1 and len(res["projects"]) == 2, res)
+check(res["skippedEdited"] == 1 and res["skippedOurs"] == 0 and len(res["projects"]) == 2, res)
 check(res["stats"]["good"] == {"ok": 1, "rejected": 1} and "bad" in res["stopped"], res["stats"])
 md = open(os.path.join(tmp, "out.md")).read()
 check("| [1915 N Cook St](https://projects.spokanerising.com/p/a/)" in md and "**Name:** Cook St 6-Plex" in md, md)
@@ -114,5 +114,12 @@ check(D.check("Cook St 6-Plex New 6-Plex apartment building.", "A new sixplex ap
 check(D.check("A 2-lot plat for 1 new home.", "A two-lot plat for one new single-family house.").startswith("added word"), "single-family not in source")
 check(not D.eligible({"autoAdded": True, "description": "A 2-lot short plat, dividing land for 1 new home."}), "the build's own plat sentence is skipped")
 check(D.eligible({"autoAdded": True, "description": "A 2-lot short plat, dividing land for 1 new home. Plus a garage."}), "only the exact sentence")
+
+# Round 3: SFR means single-family; ADU stays ADU; repeated building types count once.
+check(D.check("New 3 Bedroom SFR with garage.", "A new single-family house with three bedrooms and a garage.") is None, "SFR allows single-family")
+check(D.check("New SFR and attached ADU.", "A new single-family house with a detached ADU.").startswith("added word"), "detached not in source")
+check(D.check("New SFR and attached ADU.", "A new single-family house with an attached accessory dwelling unit.").startswith("added word"), "ADU spelled out")
+check(D.check("New Duplex - Owner Builder 6 Bedroom New Duplex with garage.", "A new owner-built duplex with six bedrooms and a garage.") is None, "duplex said twice is one fact")
+check(D.check("Cook St 6-Plex New 6-Plex apartment building.", "A new sixplex apartment building.", "Cook St Sixplex") is None, "6-Plex said twice is one fact")
 
 print(f"test_describe_ai: {ok} checks passed")

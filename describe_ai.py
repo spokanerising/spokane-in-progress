@@ -29,7 +29,7 @@ import time
 import urllib.error
 import urllib.request
 
-PROMPT_VERSION = "2"
+PROMPT_VERSION = "3"
 # Qwen3 30B was retired by Cloudflare on Nov. 20, 2026; Gemma 4 26B is the similar-cost stand-in.
 MODELS = ["@cf/meta/llama-3.1-8b-instruct-fp8-fast", "@cf/google/gemma-4-26b-a4b-it"]
 CACHE = os.path.join("data", "description-rewrites.json")
@@ -46,7 +46,7 @@ Rules:
 - Keep the city's terms for the kind of project: short plat, unit lot subdivision, mixed-use, multifamily, change of use. Never call something single-family unless the text does.
 - Use plex words, never digits: duplex, triplex, fourplex, sixplex, eightplex ("6-Plex" becomes "sixplex").
 - Write "townhouses", never "townhomes".
-- Spell out city shorthand: COU is "change of use", BLA is "boundary line adjustment", SFR is "single-family house". Keep "ADU".
+- Spell out city shorthand: COU is "change of use", BLA is "boundary line adjustment", SFR is "single-family house". Keep "ADU" as "ADU", and keep "attached" or "detached" exactly as the text says.
 - Sentence case. Keep proper names capitalized. Use the Oxford comma and AP street abbreviations (St., Ave., Blvd.).
 - Cut permit-office boilerplate ("trade permits to be pulled separately", "per plans", "see attached") and repeated lines.
 - Never mention the project's name; the page's title already shows it. If the description begins with the project's name, or with another clear project name, cut it from the text.
@@ -114,6 +114,10 @@ def counted(text):
     from collections import Counter
     c = Counter()
     for piece in re.findall(r"[\w$.,-]+", text or ""):
+        # A building type said twice ("New Duplex ... New Duplex", "6-Plex
+        # New 6-Plex") is one fact, so plex words count once (as a set).
+        if re.search(r"plex(es)?$", piece, re.I):
+            continue
         for n in numbers(piece):
             c[n] += 1
     return c
@@ -130,8 +134,12 @@ def parts(text):
 BANNED = [r"\bluxur", r"\bstunning\b", r"\bmuch[- ]needed\b", r"\bvibrant\b", r"\bstate[- ]of[- ]the[- ]art\b",
           r"\bboasts?\b", r"\bnestled\b", r"\bcharming\b", r"\bexciting\b", r"\bhere is\b",
           r"\bhere's\b", r"^sure\b", r"\bI\b", r"\brewrit", r"\bcity'?s? (text|description)\b", r"\btownhomes?\b"]
-ONLY_IF_SOURCE = [r"\baffordab", r"\bsenior", r"\bmodern\b", r"\bmarket[- ]rate\b", r"\bincome\b",
-                  r"\bsingle[- ]family\b"]
+# Words a rewrite may use only when the city's text has them (or its shorthand).
+ONLY_IF_SOURCE = [(r"\baffordab", r"\baffordab"), (r"\bsenior", r"\bsenior"), (r"\bmodern\b", r"\bmodern\b"),
+                  (r"\bmarket[- ]rate\b", r"\bmarket[- ]rate\b"), (r"\bincome\b", r"\bincome\b"),
+                  (r"\bsingle[- ]family\b", r"\bsingle[- ]family\b|\bSFR\b|\bone[- ]family\b"),
+                  (r"\bdetached\b", r"\bdetached\b|\bDADU\b"), (r"\battached\b", r"\battached\b"),
+                  (r"\baccessory dwelling\b", r"\baccessory dwelling\b")]
 # Sentences the build writes itself (houses.py's short plats): already clean,
 # and their number style changes with the rules in phase 1, not the model.
 OURS = re.compile(r"^A \d+-lot [\w -]+, dividing land for \d+ new homes?\.$")
@@ -160,9 +168,9 @@ def check(source, output, name=None, suggested=None):
         m = re.search(pat, out, re.I if pat != r"\bI\b" else 0)
         if m:
             return f"word not allowed: {m.group(0)!r}"
-    for pat in ONLY_IF_SOURCE:
+    for pat, src_pat in ONLY_IF_SOURCE:
         m = re.search(pat, out, re.I)
-        if m and not re.search(pat, source, re.I):
+        if m and not re.search(src_pat, source, re.I):
             return f"added word: {m.group(0)!r}"
     have, got = numbers(source), numbers(out)
     # A number the city gives twice ("a 4-lot plat for 4 new homes") must
@@ -234,7 +242,12 @@ def cloudflare(model, msgs, account=None, token=None):
     if not account or not token:
         raise Stop("CF_ACCOUNT_ID or CF_AI_TOKEN isn't set")
     url = f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/{model}"
-    body = json.dumps({"messages": msgs, "max_tokens": 220, "temperature": 0.2}).encode()
+    payload = {"messages": msgs, "max_tokens": 220, "temperature": 0.2}
+    if "gemma-4" in model or "qwen3" in model:
+        # Reasoning models: ask for no thinking, and leave room in case they think anyway.
+        payload.update(max_tokens=1200, max_completion_tokens=1200,
+                       chat_template_kwargs={"enable_thinking": False})
+    body = json.dumps(payload).encode()
     for attempt in range(2):
         req = urllib.request.Request(url, data=body, method="POST", headers={
             "Authorization": f"Bearer {token}", "Content-Type": "application/json"})
@@ -246,9 +259,11 @@ def cloudflare(model, msgs, account=None, token=None):
             if isinstance(res, dict) and res.get("response"):
                 text = res["response"]
             elif isinstance(res, dict) and res.get("choices"):
-                text = (res["choices"][0].get("message") or {}).get("content")
+                choice = res["choices"][0]
+                text = (choice.get("message") or {}).get("content")
             if not isinstance(text, str) or not text.strip():
-                raise ValueError(f"no text in the answer: {json.dumps(data)[:300]}")
+                why = res.get("choices", [{}])[0].get("finish_reason") if isinstance(res, dict) and res.get("choices") else None
+                raise ValueError(f"no text in the answer (finish: {why}): {json.dumps(res)[-300:]}")
             return text
         except urllib.error.HTTPError as e:
             detail = e.read().decode("utf-8", "replace")[:300]
@@ -332,7 +347,8 @@ def cell(s):
 def dry_run(projects, models, ask=cloudflare, cache_path=CACHE, out=OUT, limit=None, log=print):
     cache = load_cache(cache_path)
     todo = [p for p in projects if eligible(p)]
-    skipped = sum(1 for p in projects if (p.get("description") or "").strip() and not eligible(p))
+    skipped = sum(1 for p in projects if p.get("autoAdded") and "description" in (p.get("edited") or []))
+    ours = sum(1 for p in projects if OURS.match((p.get("description") or "").strip()))
     if limit:
         todo = todo[:limit]
     rows, stopped = [], {}
@@ -360,7 +376,7 @@ def dry_run(projects, models, ask=cloudflare, cache_path=CACHE, out=OUT, limit=N
 
     result = {"builtAt": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
               "prompt": PROMPT_VERSION, "models": models, "stats": stats, "stopped": stopped,
-              "skippedEdited": skipped,
+              "skippedEdited": skipped, "skippedOurs": ours,
               "projects": [{"id": pid, "name": p.get("name"), "source": p["description"],
                             "rewrites": {m: {k: r.get(k) for k in ("output", "name", "reason")} for m, r in rs.items()}}
                            for pid, (p, rs) in by_project.items()]}
@@ -372,7 +388,7 @@ def dry_run(projects, models, ask=cloudflare, cache_path=CACHE, out=OUT, limit=N
     short = {m: m.split("/")[-1] for m in models}
     lines = ["# Description rewrites: dry run (issue 204)", "",
              f"Built {result['builtAt'][:16].replace('T', ' ')} UTC · prompt v{PROMPT_VERSION} · "
-             f"{len(by_project)} projects · {skipped} skipped because you edited the description.", ""]
+             f"{len(by_project)} projects · skipped: {skipped} you edited, {ours} the build wrote itself (short plats).", ""]
     for m in models:
         s = stats[m]
         lines.append(f"- **{short[m]}**: {s['ok']} usable, {s['rejected']} rejected (city text kept)"
