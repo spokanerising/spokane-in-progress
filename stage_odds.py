@@ -29,7 +29,6 @@ Known gaps (each makes the rates a floor, not a ceiling):
 Standard library only.
 """
 
-import json
 import os
 import re
 import statistics
