@@ -1,11 +1,11 @@
 {
- "rows": 184,
- "permits": 184,
+ "rows": 185,
+ "permits": 185,
  "dropped": {
   "report total lines": 1,
   "permits from old report tables, nothing new since 2026": 12,
   "permits finished before 2026 (filed before Oct. 2025, now final)": 16,
-  "lone ADUs (the ADUs layer)": 19,
+  "lone ADUs (the ADUs layer)": 20,
   "projects you skipped": 2,
   "detached single-family houses (issue 123)": 51
  },
@@ -52,6 +52,7 @@
    "B2601015BLDR",
    "B23M0108PDEV",
    "B2411064BLDR",
+   "B2502258BLDR",
    "B2510415BLDR",
    "B2514451BLDR",
    "B2515236BLDR",
