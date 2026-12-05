@@ -149,6 +149,21 @@ check(by["b2606838sepa-timberline.pdf"]["differs"] == [], "nothing to decide onc
 check(by["b2699999sepa-nowhere.pdf"]["project"] == "", "an unmatched checklist listed without a project")
 check(by["broken.pdf"]["error"], "and an unreadable one")
 check(json.load(open("data/review.json")) == rows, "written for /admin/")
+rows = sepa.review(projects, extracts, "data/review.json", kept={("hand-bethany", "units", 24)})
+check({r["file"]: r for r in rows}["hand-bethany--b250976sepa.pdf"]["differs"] == [], "a number you kept isn't listed")
+
+# Keep, saved as an edit with no project (edits.py)
+import edits
+os.makedirs("edits/2026/12")
+def save(name, body):
+    json.dump(dict({"at": "2026-12-05T08:00:00Z", "by": "x", "set": {}, "was": {}, "unset": [], "note": ""}, **body),
+              open(f"edits/2026/12/{name}.json", "w"))
+save("a", {"project": "sepa-keep-B2606909BLDC--units--54", "set": {"hidden": True}})
+save("b", {"project": "sepa-keep-hand-x--parking--13", "set": {"hidden": True}})
+save("c", {"project": "sepa-keep-hand-x--parking--13", "unset": ["hidden"]})
+check(edits.kept_checklist_numbers("edits") == {("B2606909BLDC", "units", 54)}, "kept numbers read; an undone one dropped")
+kept_out, warns = edits.apply([], lambda s: s, lambda s: 0, edits_dir="edits")
+check(not any("sepa-keep" in w for w in warns), f"not treated as a missing project: {warns}")
 
 # --- on the project page ----------------------------------------------------------------------
 import project_facts as pf
