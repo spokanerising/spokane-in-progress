@@ -1,0 +1,192 @@
+{
+ "builtAt": "2026-12-05T21:18:26+00:00",
+ "prompt": "1",
+ "models": [
+  "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "@cf/qwen/qwen3-30b-a3b-fp8"
+ ],
+ "stats": {
+  "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
+   "ok": 6,
+   "rejected": 4
+  },
+  "@cf/qwen/qwen3-30b-a3b-fp8": {
+   "ok": 0,
+   "rejected": 10
+  }
+ },
+ "stopped": {},
+ "skippedEdited": 79,
+ "projects": [
+  {
+   "id": "city-b25m0032pdev",
+   "name": "St. Agnes Family Haven",
+   "source": "New 3 story multi-family building and associated site improvements. 24 dwelling units.",
+   "rewrites": {
+    "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
+     "output": "A new three-story building with 24 dwelling units and associated site improvements.",
+     "name": null,
+     "reason": null
+    },
+    "@cf/qwen/qwen3-30b-a3b-fp8": {
+     "output": "",
+     "name": null,
+     "reason": "error: Cloudflare 410: {\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives: https://developers.cloudflare.com/workers-ai/models/ (36541dd6-9b45-4b4b-bdfe-3c4fcc4514ec)\",\"code\":5028}],\"success\":false,\"result\":{},\"messages"
+    }
+   }
+  },
+  {
+   "id": "city-b25m0048pdev",
+   "name": "Glen Dow Mixed-Use",
+   "source": "1913 Brick & Barrel COU/TI Basement: Convert space into a speakeasy loungeFirst Floor, Mezzanine and 2nd Floor - Convert space into a restaurant with games, addition of 2nd floor deck.Third floor - convert into residential units. Glen Dow Renovations Basement: Convert space into a speakeasy lounge, if this includes a cigar private smoking area, any restrictions?First Floor, Mezzanine and 2nd Floor - Convert space into a restaurant with games, addition of 2nd floor deck.Third floor - convert into residential units.",
+   "rewrites": {
+    "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
+     "output": "Converts a basement into a speakeasy lounge, a restaurant with games and a second-floor deck on the first, mezzanine, and second floors, and residential units on the third floor.",
+     "name": null,
+     "reason": "dropped number 1913"
+    },
+    "@cf/qwen/qwen3-30b-a3b-fp8": {
+     "output": "",
+     "name": null,
+     "reason": "error: Cloudflare 410: {\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives: https://developers.cloudflare.com/workers-ai/models/ (cad57bc0-349d-4e67-ab56-ef891c3c9103)\",\"code\":5028}],\"success\":false,\"result\":{},\"messages"
+    }
+   }
+  },
+  {
+   "id": "plat-chebotarev",
+   "name": "6206 N Smith St",
+   "source": "A 2-lot short plat, dividing land for 1 new home.",
+   "rewrites": {
+    "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
+     "output": "Divides two lots to make way for a new single-family house.",
+     "name": null,
+     "reason": "dropped number 1"
+    },
+    "@cf/qwen/qwen3-30b-a3b-fp8": {
+     "output": "",
+     "name": null,
+     "reason": "error: Cloudflare 410: {\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives: https://developers.cloudflare.com/workers-ai/models/ (0531ae3f-f56c-4894-90c5-215f8382c64b)\",\"code\":5028}],\"success\":false,\"result\":{},\"messages"
+    }
+   }
+  },
+  {
+   "id": "plat-emanuel-unit-lot",
+   "name": "Emanuel Unit Lot",
+   "source": "A 2-lot short plat, dividing land for 1 new home.",
+   "rewrites": {
+    "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
+     "output": "Divides land into two lots for a new single-family house.",
+     "name": null,
+     "reason": "dropped number 1"
+    },
+    "@cf/qwen/qwen3-30b-a3b-fp8": {
+     "output": "",
+     "name": null,
+     "reason": "error: Cloudflare 410: {\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives: https://developers.cloudflare.com/workers-ai/models/ (c5dad4f0-29ac-4a28-b208-9fa7414426f0)\",\"code\":5028}],\"success\":false,\"result\":{},\"messages"
+    }
+   }
+  },
+  {
+   "id": "city-b2503883elec",
+   "name": "North Foothills Apartments",
+   "source": "New Retaining wall for Foothills Multi Family under permit B2316526BLDC.",
+   "rewrites": {
+    "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
+     "output": "A new retaining wall for the North Foothills Apartments.",
+     "name": null,
+     "reason": null
+    },
+    "@cf/qwen/qwen3-30b-a3b-fp8": {
+     "output": "",
+     "name": null,
+     "reason": "error: Cloudflare 410: {\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives: https://developers.cloudflare.com/workers-ai/models/ (b569c532-4bee-4365-8df5-25986eb349af)\",\"code\":5028}],\"success\":false,\"result\":{},\"messages"
+    }
+   }
+  },
+  {
+   "id": "city-b2616976bldr",
+   "name": "4332 W Indian Trail Rd Duplex",
+   "source": "New 8 Bedroom Duplex with garage, finished basement, and air conditioning.",
+   "rewrites": {
+    "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
+     "output": "A new eight-bedroom duplex with a garage, a finished basement, and air conditioning.",
+     "name": null,
+     "reason": null
+    },
+    "@cf/qwen/qwen3-30b-a3b-fp8": {
+     "output": "",
+     "name": null,
+     "reason": "error: Cloudflare 410: {\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives: https://developers.cloudflare.com/workers-ai/models/ (14d753c5-fb62-46d6-857a-ce67965a96c9)\",\"code\":5028}],\"success\":false,\"result\":{},\"messages"
+    }
+   }
+  },
+  {
+   "id": "plat-adams-townhomes",
+   "name": "Adams Townhomes",
+   "source": "A 2-lot short plat, dividing land for 3 new homes.",
+   "rewrites": {
+    "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
+     "output": "Divides land into three new homes.",
+     "name": null,
+     "reason": "dropped number 2"
+    },
+    "@cf/qwen/qwen3-30b-a3b-fp8": {
+     "output": "",
+     "name": null,
+     "reason": "error: Cloudflare 410: {\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives: https://developers.cloudflare.com/workers-ai/models/ (f799e80b-2c7f-4dd9-a444-2cdba417c5e4)\",\"code\":5028}],\"success\":false,\"result\":{},\"messages"
+    }
+   }
+  },
+  {
+   "id": "plat-crown-ave-townhomes",
+   "name": "Crown Ave Townhomes",
+   "source": "A 2-lot short plat, dividing land for 2 new homes.",
+   "rewrites": {
+    "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
+     "output": "Divides land into two lots for two new homes.",
+     "name": null,
+     "reason": null
+    },
+    "@cf/qwen/qwen3-30b-a3b-fp8": {
+     "output": "",
+     "name": null,
+     "reason": "error: Cloudflare 410: {\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives: https://developers.cloudflare.com/workers-ai/models/ (a9abfa0e-a574-4bd1-be2e-dbeebbb11dc1)\",\"code\":5028}],\"success\":false,\"result\":{},\"messages"
+    }
+   }
+  },
+  {
+   "id": "plat-east-5th-ave-townhomes",
+   "name": "East 5th Ave Townhomes",
+   "source": "A 4-lot short plat, dividing land for 4 new homes.",
+   "rewrites": {
+    "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
+     "output": "Divides land into four lots for new homes.",
+     "name": null,
+     "reason": null
+    },
+    "@cf/qwen/qwen3-30b-a3b-fp8": {
+     "output": "",
+     "name": null,
+     "reason": "error: Cloudflare 410: {\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives: https://developers.cloudflare.com/workers-ai/models/ (4a04dda5-9d25-4c39-9c73-80c33b18d956)\",\"code\":5028}],\"success\":false,\"result\":{},\"messages"
+    }
+   }
+  },
+  {
+   "id": "plat-sun-on-summit-townhomes",
+   "name": "Sun on Summit Townhomes",
+   "source": "A 2-lot short plat, dividing land for 2 new homes.",
+   "rewrites": {
+    "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
+     "output": "Divides land into two lots for two new homes.",
+     "name": null,
+     "reason": null
+    },
+    "@cf/qwen/qwen3-30b-a3b-fp8": {
+     "output": "",
+     "name": null,
+     "reason": "error: Cloudflare 410: {\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives: https://developers.cloudflare.com/workers-ai/models/ (7364fe3d-587f-44e1-97a2-a8f5459cb0c4)\",\"code\":5028}],\"success\":false,\"result\":{},\"messages"
+    }
+   }
+  }
+ ]
+}

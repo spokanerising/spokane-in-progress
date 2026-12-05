@@ -1,0 +1,112 @@
+{
+ "06270788cd4c82e244f0": {
+  "at": "2026-12-05",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "name": null,
+  "output": "A new eight-bedroom duplex with a garage, a finished basement, and air conditioning.",
+  "projectName": "4332 W Indian Trail Rd Duplex",
+  "prompt": "1",
+  "raw": "NAME: 4332 W Indian Trail Rd Duplex\nTEXT: A new eight-bedroom duplex with a garage, a finished basement, and air conditioning.",
+  "reason": null,
+  "source": "New 8 Bedroom Duplex with garage, finished basement, and air conditioning."
+ },
+ "2e6c4ecab7f5aa21d18f": {
+  "at": "2026-12-05",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "name": null,
+  "output": "Divides land into two lots for two new homes.",
+  "projectName": "Sun on Summit Townhomes",
+  "prompt": "1",
+  "raw": "NAME: Sun on Summit Townhomes\nTEXT: Divides land into two lots for two new homes.",
+  "reason": null,
+  "source": "A 2-lot short plat, dividing land for 2 new homes."
+ },
+ "575bc07e6d2ea4c97ece": {
+  "at": "2026-12-05",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "name": null,
+  "output": "Divides land into two lots for a new single-family house.",
+  "projectName": "Emanuel Unit Lot",
+  "prompt": "1",
+  "raw": "NAME: Emanuel Unit Lot\nTEXT: Divides land into two lots for a new single-family house.",
+  "reason": "dropped number 1",
+  "source": "A 2-lot short plat, dividing land for 1 new home."
+ },
+ "655bc4331fa7f93383d5": {
+  "at": "2026-12-05",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "name": null,
+  "output": "Divides land into three new homes.",
+  "projectName": "Adams Townhomes",
+  "prompt": "1",
+  "raw": "NAME: Adams Townhomes\nTEXT: Divides land into three new homes.",
+  "reason": "dropped number 2",
+  "source": "A 2-lot short plat, dividing land for 3 new homes."
+ },
+ "952aeed29925c1023e97": {
+  "at": "2026-12-05",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "name": null,
+  "output": "Converts a basement into a speakeasy lounge, a restaurant with games and a second-floor deck on the first, mezzanine, and second floors, and residential units on the third floor.",
+  "projectName": "Glen Dow Mixed-Use",
+  "prompt": "1",
+  "raw": "NAME: Glen Dow Mixed-Use\nTEXT: Converts a basement into a speakeasy lounge, a restaurant with games and a second-floor deck on the first, mezzanine, and second floors, and residential units on the third floor.",
+  "reason": "dropped number 1913",
+  "source": "1913 Brick & Barrel COU/TI Basement: Convert space into a speakeasy loungeFirst Floor, Mezzanine and 2nd Floor - Convert space into a restaurant with games, addition of 2nd floor deck.Third floor - convert into residential units. Glen Dow Renovations Basement: Convert space into a speakeasy lounge, if this includes a cigar private smoking area, any restrictions?First Floor, Mezzanine and 2nd Floor - Convert space into a restaurant with games, addition of 2nd floor deck.Third floor - convert into residential units."
+ },
+ "a91fe1b670ec01537b61": {
+  "at": "2026-12-05",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "name": null,
+  "output": "A new retaining wall for the North Foothills Apartments.",
+  "projectName": "North Foothills Apartments",
+  "prompt": "1",
+  "raw": "NAME: North Foothills Apartments\nTEXT: A new retaining wall for the North Foothills Apartments.",
+  "reason": null,
+  "source": "New Retaining wall for Foothills Multi Family under permit B2316526BLDC."
+ },
+ "b534fc41f05f5af3fdfa": {
+  "at": "2026-12-05",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "name": null,
+  "output": "Divides land into four lots for new homes.",
+  "projectName": "East 5th Ave Townhomes",
+  "prompt": "1",
+  "raw": "NAME: East 5th Ave Townhomes\nTEXT: Divides land into four lots for new homes.",
+  "reason": null,
+  "source": "A 4-lot short plat, dividing land for 4 new homes."
+ },
+ "e69dc9f7a1645c26bc45": {
+  "at": "2026-12-05",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "name": null,
+  "output": "A new three-story building with 24 dwelling units and associated site improvements.",
+  "projectName": "St. Agnes Family Haven",
+  "prompt": "1",
+  "raw": "NAME: St. Agnes Family Haven\nTEXT: A new three-story building with 24 dwelling units and associated site improvements.",
+  "reason": null,
+  "source": "New 3 story multi-family building and associated site improvements. 24 dwelling units."
+ },
+ "f751f789e2ea894efe2d": {
+  "at": "2026-12-05",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "name": null,
+  "output": "Divides land into two lots for two new homes.",
+  "projectName": "Crown Ave Townhomes",
+  "prompt": "1",
+  "raw": "NAME: Crown Ave Townhomes\nTEXT: Divides land into two lots for two new homes.",
+  "reason": null,
+  "source": "A 2-lot short plat, dividing land for 2 new homes."
+ },
+ "fcba3835a3a1b55536d3": {
+  "at": "2026-12-05",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "name": null,
+  "output": "Divides two lots to make way for a new single-family house.",
+  "projectName": "6206 N Smith St",
+  "prompt": "1",
+  "raw": "NAME: none\nTEXT: Divides two lots to make way for a new single-family house.",
+  "reason": "dropped number 1",
+  "source": "A 2-lot short plat, dividing land for 1 new home."
+ }
+}
