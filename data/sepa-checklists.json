@@ -1,0 +1,86 @@
+{
+ "b2504980sepa-mixed-use-wellesley-environmental-checklist.pdf": {
+  "evidence": {
+   "heightFt": "48ft. Exterior building materials will be a combination of concrete, metal siding, wood, and stone/masonry",
+   "parking": "Project will add 9 parking spaces. There is currently no parking on the site, so no parking i",
+   "sqft": "48 acre site that will house a 3 story, 27,000sf mixed use building. The ground floor wi",
+   "stories": "0.48 acre site that will house a 3 story, 27,000sf mixed use building. The groun",
+   "units": "The project will provide 28 one-bedroom and 7 two-bedroom residential units that will be a mix of workfoce and affordable housing."
+  },
+  "heightFt": 48,
+  "method": "form",
+  "name": "NEPDA Mixed-Use Wellesley",
+  "parcels": [
+   "36343.3007"
+  ],
+  "parking": 9,
+  "project": "",
+  "read": "2026-12-05",
+  "record": "B2504980SEPA",
+  "sha": "7bb35e0a62d2fcfc",
+  "sqft": 27000,
+  "stories": 3,
+  "unitMix": "28 one-bedroom, 7 two-bedroom",
+  "units": 35,
+  "version": 1
+ },
+ "b2601651sepa-moody-apartments-environmental-checklist.pdf": {
+  "evidence": {
+   "parking": "The project proposes approximately 36 parking spaces, of which one is proposed to be a standard ADA parking spac",
+   "stories": "ess roads and parking, and building the 3-story, 24-unit structure. The project propose",
+   "units": "Approximately 24 additional middle-income housing units are proposed to be provided with this project."
+  },
+  "method": "text",
+  "name": "Moody Apartments",
+  "parcels": [
+   "34032.0402"
+  ],
+  "parking": 36,
+  "project": "",
+  "read": "2026-12-05",
+  "record": "B2601651SEPA",
+  "sha": "63b6ff3bd52d201b",
+  "stories": 3,
+  "units": 24,
+  "version": 1
+ },
+ "b2606838sepa-timberline-apartments-environmental-checklist.pdf": {
+  "evidence": {
+   "parking": "The project proposes approximately 40 additional parking spaces, of which 1 is proposed to be a standard DA parking space, ",
+   "stories": "ess roads and parking, and building the 3-story, 29-unit structure. The single- family ",
+   "units": "Approximately 29 additional middle-income housing units are proposed to be provided with this project."
+  },
+  "method": "text",
+  "name": "Freya Apartments Phase 2",
+  "parcels": [
+   "34031.9012"
+  ],
+  "parking": 40,
+  "project": "",
+  "read": "2026-12-05",
+  "record": "B2606838SEPA",
+  "sha": "e91f3a370f8133f0",
+  "stories": 3,
+  "units": 29,
+  "version": 1
+ },
+ "b2612652sepa-threshold-apartments-and-ben-burr-townhomes-environmental-checklist.pdf": {
+  "evidence": {
+   "parking": "The apartment project will construct 13 onsite parking stalls to complement the existing 10 offsite parking on Hartson ad",
+   "units": "This project proposes approximately 54 housing units (43 apartment units + 11 townhomes). Due to local and feder"
+  },
+  "method": "ocr",
+  "name": "Threshold Apartments (B2606909BLDC) & Ben Burr Townhomes",
+  "parcels": [
+   "35212.2919",
+   "35212.2920"
+  ],
+  "parking": 13,
+  "project": "",
+  "read": "2026-12-05",
+  "record": "B2612652SEPA",
+  "sha": "471b906ff92b489d",
+  "units": 54,
+  "version": 1
+ }
+}

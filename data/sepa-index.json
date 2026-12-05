@@ -1,0 +1,421 @@
+{
+ "checked": "2026-12-05",
+ "reviews": {
+  "2005610": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2005610-paw-print-genetics/b2005610sepa-checklist.pdf",
+   "files": 2
+  },
+  "2006395": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2006395-gonzaga-haven/b2006395sepa-gonzaga-haven-checklist.pdf",
+   "files": 7
+  },
+  "2009011": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2009011-beacon-hill-water-tank/b2009011sepa-beacon-hill-water-tank-checklist.pdf",
+   "files": 3
+  },
+  "2011673": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2011673-regal-apartments/b2011673sepa-regal-apartments-checklists.pdf",
+   "files": 3
+  },
+  "2011973": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2011973-wsecu-division-and-francis/b2011973sepa-environmental-checklist.pdf",
+   "files": 4
+  },
+  "2017540": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2017540-206-riverside-building/b2017540sepa-enviromental-checklist.pdf",
+   "files": 2
+  },
+  "2018140": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2018140-copper-creek/b2018140sepa-copper-creek-landscaping-office-and-remodel-checklist.pdf",
+   "files": 3
+  },
+  "2101508": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2101508-eastern-wa-intl-housing/b2101508sepa-revised-sepa-checklist.pdf",
+   "files": 3
+  },
+  "2101522": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2101522-5th-and-conklin-townhomes/b2101522sepa-5th-and-conklin-townhomes-sepa-checklist.pdf",
+   "files": 3
+  },
+  "2102670": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2102670-liberty-apartment/b2102670sepa-liberty-apartment-sepa-checklist.pdf",
+   "files": 2
+  },
+  "2103073": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2103073-panda-express/b2103073sepa-panda-express-sepa-checklist.pdf",
+   "files": 2
+  },
+  "2108650": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2108650sepa-macfarlane-2/b2108650sepa-checklist.pdf",
+   "files": 3
+  },
+  "2111993": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2111993-rosewood-commercial-park/b2111993sepa-checklist.pdf",
+   "files": 3
+  },
+  "2113203": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2113203-freds-appliance-distribution-center/b2113203sepa-environmental-checklist.pdf",
+   "files": 3
+  },
+  "2113674": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2113674-jubilant-holister-stier-fill-line-3-expansion/b2113674sepa-jubilant-holister-stiler-checklist.pdf",
+   "files": 3
+  },
+  "2115172": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2115172-ferry-warehouse/b2115172sepa-ferry-warehouse-sepa-checklist.pdf",
+   "files": 3
+  },
+  "2117116": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2117116-avista-metro-substation/b2117116sepa-avista-metro-substation-checklist.pdf",
+   "files": 3
+  },
+  "2118534": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2118534sepa-cedar-storage/b2118534sepa-checklist-2021-11-30.pdf",
+   "files": 3
+  },
+  "2119792": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2119792-mckinley-school-adaptive-reuse/b2119792sepa-mckinley-school-adaptive-reuse-checklist.pdf",
+   "files": 3
+  },
+  "2120313": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2120313-liberty-apartments-phase-2/b2120313sepa-liberty-apartments-phase-2-checklist.pdf",
+   "files": 3
+  },
+  "2121101": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2121101-hillyard-conoco/b2121101sepa-conoco-n-market-fuel-installation-checklist.pdf",
+   "files": 3
+  },
+  "2121189": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2121189-north-foothills-multi-family/b2121189sepa-north-foothills-multi-family-checklist.pdf",
+   "files": 3
+  },
+  "2121508": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2121508-goodwill-west-plains-facility/b2121508sepa-goodwill-west-plains-facility-checklist.pdf",
+   "files": 3
+  },
+  "2122395": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2122395-garage-lodge-condos/b2122395sepa-checklist.pdf",
+   "files": 3
+  },
+  "2200343": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2200343-nodo-spokane/b2200343sepa-checklist.pdf",
+   "files": 3
+  },
+  "2204095": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2204095sepa-magnesium-village/b2204095sepa-checklist.pdf",
+   "files": 3
+  },
+  "2205641": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2205641sepa-21st-and-cuba-development/b2205641sepa-checklist.pdf",
+   "files": 3
+  },
+  "2206149": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/2206149sepa-25204-9092-grading-plan/b2206149sepa-checklist.pdf",
+   "files": 3
+  },
+  "2206165": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2206165sepa-rustle-multi-family/b2206165sepa-checklist.pdf",
+   "files": 3
+  },
+  "2206893": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2206893sepa-44th-and-regal/b2206893sepa-sepa-checklist.pdf",
+   "files": 3
+  },
+  "2210491": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2210491sepa-411-e-sprague-ave-demolition/b2210491sepa-checklist.pdf",
+   "files": 3
+  },
+  "2210512": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2210512sepa-millennium-north-hill-apartments/b2210512sepa-checklist.pdf",
+   "files": 3
+  },
+  "2211156": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2211156sepa-chas-parking-lot-expansion/b2211156sepa-checklist.pdf",
+   "files": 3
+  },
+  "2211237": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2211237sepa-801-n-regal-demolition/b2211237sepa-checklist.pdf",
+   "files": 3
+  },
+  "2211378": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2211378sepa-nomnom-fuel-tank-and-canopy-replacement/b2211378sepa-checklist.pdf",
+   "files": 3
+  },
+  "2211586": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2211586sepa-numerica-credit-union/b2211586sepa-checklist.pdf",
+   "files": 3
+  },
+  "2212071": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2212071sepa-barnes-warehouse/b2212071sepa-checklist.pdf",
+   "files": 3
+  },
+  "2212112": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2212112sepa-koz-on-fourth/b2212112sepa-checklist.pdf",
+   "files": 3
+  },
+  "2212278": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2212278sepa-circle-k/b2212278sepa-checklist.pdf",
+   "files": 3
+  },
+  "2212882": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2212882sepa-garden-springs-apartments/b2212882sepa-checklist.pdf",
+   "files": 3
+  },
+  "2215787": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2215787sepa-prose-spokane/b2215787sepa-checklist.pdf",
+   "files": 2
+  },
+  "2215863": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2215863sepa-brick-west-production-facility/b2215863sepa-checklist-and-site-plan.pdf",
+   "files": 2
+  },
+  "221589": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b221589sepa-holy-cross-funeral-home/b221589sepa-checklist.pdf",
+   "files": 2
+  },
+  "2300947": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2300947sepa-mcfarlane-3/b2300947sepa-environmental-checklist.pdf",
+   "files": 3
+  },
+  "2301729": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2301729sepa-children-and-youth-services-center/b2301729sepa-checklist.pdf",
+   "files": 2
+  },
+  "2303084": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2303084sepa-voa-crosswalk/b2303084sepa-checklist.pdf",
+   "files": 2
+  },
+  "2305888": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2305888sepa-nomnom-illinois/b2305888sepa-environmental-checklist.pdf",
+   "files": 3
+  },
+  "2305981": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2305981sepa-avista-metro-sunset-rebuild/b2305981sepa-environmental-checklist.pdf",
+   "files": 3
+  },
+  "2306896": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2306896sepa-nodo-east-side/b2306896sepa-environmental-checklist.pdf",
+   "files": 3
+  },
+  "2308473": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2308473sepa-avenue-29/b2308473sepa-sepa-checklist.pdf",
+   "files": 3
+  },
+  "2313111": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2313111sepa-vineyard-park/b2313111sepa-environmental-checklist.pdf",
+   "files": 3
+  },
+  "2313706": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2313706sepa-815-n-lincoln/b2313706sepa-environmental-checklist-and-site-plan.pdf",
+   "files": 2
+  },
+  "2314968": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2314968sepa-31st-ave-multi-family/b2314968sepa-checklist.pdf",
+   "files": 3
+  },
+  "231655": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b231655sepa-alcobra-metals/b231655sepa-environmental-checklist.pdf",
+   "files": 3
+  },
+  "2316998": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2316998sepa-peyton-building-adaptive-re-use/b2316998sepa-environmental-checklist.pdf",
+   "files": 3
+  },
+  "2317369": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2317369sepa-815-n-lincoln-st/b2317369sepa-checklist.pdf",
+   "files": 3
+  },
+  "2317840": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2317840sepa-jubilant-hollister-stier-fill-line-4/b2317840sepa-environmental-checklist.pdf",
+   "files": 3
+  },
+  "2321579": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2321579sepa-hifumi-en-affordable-housing-development/b2321579sepa-checklist-with-site-plan.pdf",
+   "files": 2
+  },
+  "2321663": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2321663sepa-nevada-apartments/b2321663sepa-nevada-apartments-sepa-checklist.pdf",
+   "files": 3
+  },
+  "2322035": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2322035sepa-fuel-tank-canopy-replacement/b2322035sepa-fuel-tank-canopy-replacement-sepa-checklist.pdf",
+   "files": 3
+  },
+  "2400229": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2400229sepa-iccu-south-hill-development/b2400229sepa-iccu-spokane-south-hills-sepa-checklist.pdf",
+   "files": 3
+  },
+  "2400230": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2400230sepa-ruby-sinto-chick-fil-a/b2400230sepa-ruby-sinto-chick-fil-a-sepa-checklist.pdf",
+   "files": 3
+  },
+  "2400242": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2400242sepa-home-depot-south-spokane/b2400242sepa-home-depot-south-spokane-sepa-checklist.pdf",
+   "files": 3
+  },
+  "2400805": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2400805sepa-garland-apartments/b2400805sepa-garland-apartments-sepa-checklist.pdf",
+   "files": 3
+  },
+  "2400988": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2400988sepa-king-beverage-corporation-warehouse/b2400988sepa-king-beverage-corporation-warehouse-sepa-checklist.pdf",
+   "files": 3
+  },
+  "2402179": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2402179sepa-dp-nicoli-inc/b2402179sepa-dp-nicoli-inc-sepa-checklist.pdf",
+   "files": 3
+  },
+  "2402193": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2402193sepa-south-freya-multi-family/b2402193sepa-south-freya-multi-family-sepa-checklist.pdf",
+   "files": 3
+  },
+  "2402242": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2402242sepa-five-mile-apartments/b2402242sepa-five-mile-apartments-sepa-checklist.pdf",
+   "files": 3
+  },
+  "2402251": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2402251sepa-pacific-northwest-technology-park/b2402251sepa-pacific-northwest-technology-park-sepa-checklist.pdf",
+   "files": 3
+  },
+  "2404737": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2404737sepa-mcx2-expansion/b2404737sepa-mcx2-expansion-sepa-checklist.pdf",
+   "files": 3
+  },
+  "2406320": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2406320sepa-spokane-hardware-supply/b2406320sepa-spokane-hardware-supply-sepa-checklist.pdf",
+   "files": 2
+  },
+  "2408891": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2408891sepa-madison-and-sharp-multi-family/b2408891sepa-madison-and-sharp-multi-family-sepa-checklist.pdf",
+   "files": 3
+  },
+  "240959": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b240959sepa-williams-lane-warehouse/b240959sepa-williams-lane-warehouse-sepa-checklist.pdf",
+   "files": 3
+  },
+  "2410915": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2410915sepa-clarke-ave-apartments/b2410915sepa-clarke-ave-apartments-sepa-checklist.pdf",
+   "files": 3
+  },
+  "2413340": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2413340sepa-wellness-properties-nw-blvd/b2413340sepa-wellness-properties-nw-blvd-sepa-checklist.pdf",
+   "files": 3
+  },
+  "2413460": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2413460sepa-thrive-apartments-nevada/b2413460sepa-thrive-apartments-nevada-sepa-checklist.pdf",
+   "files": 3
+  },
+  "2504285": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2504285sepa-adams-tractor/b2504285sepa-adams-tractor-checklist.pdf",
+   "files": 3
+  },
+  "2504375": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2504375sepa-clarke-ave-multifamily/b2504375sepa-clarke-ave-multifamily-checklist.pdf",
+   "files": 3
+  },
+  "2504980": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2504980sepa-mixed-use-wellesley/b2504980sepa-mixed-use-wellesley-environmental-checklist.pdf",
+   "files": 4
+  },
+  "2507091": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2507091sepa-granite-petro-nw-blvd/b2507091sepa-granite-petro-nw-blvd-checklist.pdf",
+   "files": 3
+  },
+  "2507109": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2507109sepa-south-hill-grocery-liquor-and-gas/b2507109sepa-south-hill-grocery-liquor-and-gas-checklist.pdf",
+   "files": 3
+  },
+  "2508379": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2508379sepa-meadowglen-park/b2508379sepa-meadowglen-park-checklist.pdf",
+   "files": 3
+  },
+  "2508588": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2508588sepa-st-agnes-haven/b2508588sepa-st-agnes-haven-sepa-checklist.pdf",
+   "files": 3
+  },
+  "2509755": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2509755sepa-darigold-silo-addition/b2509755sepa-darigold-silo-addition-checklist.pdf",
+   "files": 3
+  },
+  "250976": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b250976sepa-bethany-village/b250976sepa-bethany-village-checklist.pdf",
+   "files": 5
+  },
+  "2509824": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2509824sepa-perry-district-apartments/b2509824sepa-perry-district-apartments-checklist.pdf",
+   "files": 3
+  },
+  "2512387": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2512387sepa-true-hope-church/b2512387sepa-true-hope-church-checklist.pdf",
+   "files": 3
+  },
+  "2512898": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2512898sepa-sunset-gas-station/b2512898sepa-sunset-gas-station-checklist.pdf",
+   "files": 3
+  },
+  "2513918": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2513918sepa-hatch-gardens-apartments/b2513918sepa-hatch-gardens-apartments-checklist.pdf",
+   "files": 3
+  },
+  "2514782": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2514782sepa-avey-townhomes/b2514782sepa-avey-townhomes-checklist.pdf",
+   "files": 3
+  },
+  "2515735": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2515735sepa-new-roots-village/b2515735sepa-new-roots-village-checklist.pdf",
+   "files": 3
+  },
+  "2516373": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2516373-trent-demolition/b2516373sepa-trent-demolition-sepa-checklist.pdf",
+   "files": 3
+  },
+  "2517372": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2517372sepa-midwest-motor/b2517372sepa-midwest-motor-checklist.pdf",
+   "files": 5
+  },
+  "2518838": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2518838sepa-ust-system-removal-safeway-fule-center/b2518838sepa-ust-system-removal-safeway-fule-center-checklist.pdf",
+   "files": 3
+  },
+  "2600142": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2600142sepa-no-jeff/b2600142sepa-no-jeff-environmental-checklist.pdf",
+   "files": 3
+  },
+  "2600356": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2600356sepa-1808-w-sinto-demolition/b2600356sepa-1808-w-sinto-demolition-environmental-checklist.pdf",
+   "files": 3
+  },
+  "2600574": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2600574sepa-kxly-am-communications-tower-demolition/b2600574sepa-kxly-am-communications-tower-demolition-environmental-checklist.pdf",
+   "files": 3
+  },
+  "2601573": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2601573sepa-spokane-falls-recovery-center-building-111/b2601573sepa-spokane-falls-recovery-center-building-111-environmental-checklist.pdf",
+   "files": 3
+  },
+  "2601651": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2601651sepa-moody-apartments/b2601651sepa-moody-apartments-environmental-checklist.pdf",
+   "files": 3
+  },
+  "2603599": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2603599sepa-mckinstry-spokane-shop-2/b2603599sepa-mckinstry-spokane-shop-2-environmental-checklist.pdf",
+   "files": 5
+  },
+  "2606838": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2606838sepa-timberline-apartments/b2606838sepa-timberline-apartments-environmental-checklist.pdf",
+   "files": 5
+  },
+  "2610421": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2610421sepa-market-st-market/b2610421sepa-market-st-market-sepa-checklist.pdf",
+   "files": 3
+  },
+  "2611739": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2611739sepa-jhs-allergens-facility/b2611739sepa-jhs-allergens-facility-sepa-checklist.pdf",
+   "files": 3
+  },
+  "2612652": {
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2612652-threshold-apartments-and-ben-burr-townhomes/b2612652sepa-threshold-apartments-and-ben-burr-townhomes-environmental-checklist.pdf",
+   "files": 5
+  }
+ }
+}

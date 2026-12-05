@@ -1,0 +1,105 @@
+[
+ {
+  "file": "b2504980sepa-mixed-use-wellesley-environmental-checklist.pdf",
+  "read": "2026-12-05",
+  "method": "form",
+  "error": "",
+  "record": "B2504980SEPA",
+  "project": "city-b25m0010pdev",
+  "name": "NEPDA Mixed-Use (Apartments over Daycare)",
+  "found": {
+   "units": 35,
+   "stories": 3,
+   "sqft": 27000,
+   "parking": 9
+  },
+  "unitMix": "28 one-bedroom, 7 two-bedroom",
+  "heightFt": 48,
+  "evidence": {
+   "heightFt": "48ft. Exterior building materials will be a combination of concrete, metal siding, wood, and stone/masonry",
+   "parking": "Project will add 9 parking spaces. There is currently no parking on the site, so no parking i",
+   "sqft": "48 acre site that will house a 3 story, 27,000sf mixed use building. The ground floor wi",
+   "stories": "0.48 acre site that will house a 3 story, 27,000sf mixed use building. The groun",
+   "units": "The project will provide 28 one-bedroom and 7 two-bedroom residential units that will be a mix of workfoce and affordable housing."
+  },
+  "differs": [
+   {
+    "key": "units",
+    "label": "Housing units",
+    "map": 30,
+    "checklist": 35
+   }
+  ]
+ },
+ {
+  "file": "b2601651sepa-moody-apartments-environmental-checklist.pdf",
+  "read": "2026-12-05",
+  "method": "text",
+  "error": "",
+  "record": "B2601651SEPA",
+  "project": "city-b25m0091pdev",
+  "name": "Moody Apartments",
+  "found": {
+   "units": 24,
+   "stories": 3,
+   "parking": 36
+  },
+  "unitMix": "",
+  "heightFt": null,
+  "evidence": {
+   "parking": "The project proposes approximately 36 parking spaces, of which one is proposed to be a standard ADA parking spac",
+   "stories": "ess roads and parking, and building the 3-story, 24-unit structure. The project propose",
+   "units": "Approximately 24 additional middle-income housing units are proposed to be provided with this project."
+  },
+  "differs": []
+ },
+ {
+  "file": "b2606838sepa-timberline-apartments-environmental-checklist.pdf",
+  "read": "2026-12-05",
+  "method": "text",
+  "error": "",
+  "record": "B2606838SEPA",
+  "project": "B2607178BLDC",
+  "name": "Timberline Multi-Family",
+  "found": {
+   "units": 29,
+   "stories": 3,
+   "parking": 40
+  },
+  "unitMix": "",
+  "heightFt": null,
+  "evidence": {
+   "parking": "The project proposes approximately 40 additional parking spaces, of which 1 is proposed to be a standard DA parking space, ",
+   "stories": "ess roads and parking, and building the 3-story, 29-unit structure. The single- family ",
+   "units": "Approximately 29 additional middle-income housing units are proposed to be provided with this project."
+  },
+  "differs": []
+ },
+ {
+  "file": "b2612652sepa-threshold-apartments-and-ben-burr-townhomes-environmental-checklist.pdf",
+  "read": "2026-12-05",
+  "method": "ocr",
+  "error": "",
+  "record": "B2612652SEPA",
+  "project": "B2606909BLDC",
+  "name": "The Threshold",
+  "found": {
+   "units": 54,
+   "parking": 13
+  },
+  "unitMix": "",
+  "heightFt": null,
+  "evidence": {
+   "parking": "The apartment project will construct 13 onsite parking stalls to complement the existing 10 offsite parking on Hartson ad",
+   "units": "This project proposes approximately 54 housing units (43 apartment units + 11 townhomes). Due to local and feder"
+  },
+  "differs": [
+   {
+    "key": "units",
+    "label": "Housing units",
+    "map": 43,
+    "checklist": 54
+   }
+  ]
+ }
+]
