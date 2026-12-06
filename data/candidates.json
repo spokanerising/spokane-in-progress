@@ -187,91 +187,6 @@
   ]
  },
  {
-  "key": "B2503736BLDC",
-  "source": "monthly permit report (Raw Data, as of 2026-08-01)",
-  "permits": [
-   "B2503736BLDC",
-   "B2503879BLDR",
-   "B2504017BLDR",
-   "B2504021BLDR",
-   "B2504025BLDR",
-   "B2504028BLDR",
-   "B2504033BLDR",
-   "B2504046BLDR",
-   "B2504047BLDR"
-  ],
-  "name": "Kodiak Lacey Townhouses",
-  "address": "2715 E Dalke Ln",
-  "units": 11,
-  "estCost": null,
-  "date": "2026-08-01",
-  "status": "Approved",
-  "description": "New 2 Bedroom attached townhouse with attached garage for Kodiak Lacey Townhouses",
-  "parcelId": "",
-  "reportUrl": "",
-  "url": "",
-  "neighborhood": "",
-  "projectType": "Townhomes",
-  "onCityMap": false,
-  "stories": 3,
-  "members": [
-   {
-    "permit": "B2503736BLDC",
-    "address": "2715 E Dalke Ln",
-    "units": 3
-   },
-   {
-    "permit": "B2503879BLDR",
-    "address": "2778 E Dalke Ln",
-    "units": 1
-   },
-   {
-    "permit": "B2504017BLDR",
-    "address": "2779 E Dalke Ln",
-    "units": 1
-   },
-   {
-    "permit": "B2504021BLDR",
-    "address": "2765 E Dalke Ln",
-    "units": 1
-   },
-   {
-    "permit": "B2504025BLDR",
-    "address": "2753 E Dalke Ln",
-    "units": 1
-   },
-   {
-    "permit": "B2504028BLDR",
-    "address": "2752 E Dalke Ln",
-    "units": 1
-   },
-   {
-    "permit": "B2504033BLDR",
-    "address": "2739 E Dalke Ln",
-    "units": 1
-   },
-   {
-    "permit": "B2504046BLDR",
-    "address": "2738 E Dalke Ln",
-    "units": 1
-   },
-   {
-    "permit": "B2504047BLDR",
-    "address": "2764 E Dalke Ln",
-    "units": 1
-   }
-  ],
-  "found": [],
-  "partOf": {
-   "id": "monthly-b2503736",
-   "name": "Kodiak Lacey Townhomes"
-  },
-  "confidence": "hand",
-  "unsure": [
-   "no pin"
-  ]
- },
- {
   "key": "APPLIED-D26-103INCT",
   "kind": "place",
   "source": "Multi-Family Tax Exemption application (D26-103INCT) in the city's permit portal: no project on the map. Add it if it's new housing",
@@ -484,40 +399,6 @@
   "unsure": []
  },
  {
-  "key": "B2518701BLDR",
-  "source": "Accela export (Residential Building Permit, as of 2026-12-05)",
-  "permits": [
-   "B2518701BLDR"
-  ],
-  "name": "Konzelman Remodel/COU to Duplex",
-  "address": "2307 S Grand Blvd",
-  "units": 2,
-  "estCost": null,
-  "date": "2025-11-07",
-  "status": "Complete",
-  "description": "Rewire or home to update wiring and replumbing home, HVACRemoval of third cooking appliance (in unit C) and reflect current permitted use of DuplexWall repair of lath and plaster with sheetrock as needed. New CO to be issued for Duplex upon final.",
-  "parcelId": "35293.1018",
-  "reportUrl": "",
-  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=01271&agencyCode=SPOKANE&IsToShowInspection=",
-  "neighborhood": "Rockwood Neighborhood",
-  "projectType": "",
-  "onCityMap": true,
-  "lat": 47.633349,
-  "lng": -117.404389,
-  "found": [
-   {
-    "label": "On the city's permit map"
-   },
-   {
-    "label": "Parcel 35293.1018"
-   }
-  ],
-  "confidence": "likely",
-  "unsure": [
-   "may not be new homes"
-  ]
- },
- {
   "key": "B2518137BLDR",
   "source": "Accela export (Residential Building Permit, as of 2026-12-05)",
   "permits": [
@@ -682,62 +563,6 @@
   "url": "",
   "confidence": "hand",
   "unsure": []
- },
- {
-  "key": "B2510826BLDR",
-  "source": "Accela export (Residential Building Permit, as of 2026-12-05)",
-  "permits": [
-   "B2510826BLDR",
-   "B2510827BLDR"
-  ],
-  "name": "5381–5389 N Lincoln St",
-  "address": "5381 N Lincoln St",
-  "units": 4,
-  "estCost": null,
-  "date": "2025-07-01",
-  "status": "Complete",
-  "description": "New 4 Bedroom New Duplex.",
-  "parcelId": "36313.0305",
-  "reportUrl": "",
-  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=00748&agencyCode=SPOKANE&IsToShowInspection=",
-  "neighborhood": "North Hill Neighborhood",
-  "projectType": "",
-  "onCityMap": true,
-  "lat": 47.706939,
-  "lng": -117.424963,
-  "plat": "Lincoln Townhomes Preliminary Short Plat",
-  "members": [
-   {
-    "permit": "B2510826BLDR",
-    "address": "5381 N Lincoln St",
-    "units": 2
-   },
-   {
-    "permit": "B2510827BLDR",
-    "address": "5389 N Lincoln St",
-    "units": 2
-   }
-  ],
-  "found": [
-   {
-    "label": "On the city's permit map"
-   },
-   {
-    "label": "Parcel 36313.0305"
-   },
-   {
-    "label": "Plat: Lincoln Townhomes Preliminary Short Plat"
-   }
-  ],
-  "partOf": {
-   "id": "plat-lincoln-townhomes",
-   "name": "Lincoln Townhomes"
-  },
-  "confidence": "likely",
-  "unsure": [
-   "may be part of Lincoln Townhomes",
-   "grouped by street or plat"
-  ]
  },
  {
   "key": "B2502910BLDR",

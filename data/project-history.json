@@ -507,6 +507,11 @@
   "since": "2025-12-09",
   "stage": "Complete"
  },
+ "city-b2510826bldr": {
+  "exact": false,
+  "since": "2025-11-21",
+  "stage": "Complete"
+ },
  "city-b2511463bldr": {
   "exact": false,
   "since": "2026-01-14",

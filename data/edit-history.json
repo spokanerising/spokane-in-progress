@@ -528,6 +528,26 @@
    "was": {},
    "unset": [],
    "note": "Moved from the hand-curated project file(s)."
+  },
+  {
+   "at": "2026-12-06T01:03:46Z",
+   "file": "2026/12/20261206T010346Z-monthly-b2503736-e55280.json",
+   "set": {
+    "addPermits": [
+     "B2503736BLDC",
+     "B2503879BLDR",
+     "B2504017BLDR",
+     "B2504021BLDR",
+     "B2504025BLDR",
+     "B2504028BLDR",
+     "B2504033BLDR",
+     "B2504046BLDR",
+     "B2504047BLDR"
+    ]
+   },
+   "was": {},
+   "unset": [],
+   "note": "Added from the permit list (monthly permit report (Raw Data, as of 2026-08-01))"
   }
  ],
  "city-b25m0032pdev": [
@@ -2261,6 +2281,26 @@
    "was": {},
    "unset": [],
    "note": "Added from the permit list (Accela export (Residential Building Permit, as of 2026-12-05))"
+  }
+ ],
+ "city-b2510826bldr": [
+  {
+   "at": "2026-12-06T01:03:57Z",
+   "file": "2026/12/20261206T010357Z-city-b2510826bldr-70rcz2.json",
+   "set": {
+    "name": "5381–5389 N Lincoln St",
+    "address": "5381 N Lincoln St",
+    "description": "New 4 Bedroom New Duplex.",
+    "status": "Complete",
+    "statusUpdated": "2025-07-01",
+    "units": 4,
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=00748&agencyCode=SPOKANE&IsToShowInspection=",
+    "lat": 47.706939,
+    "lng": -117.424963
+   },
+   "was": {},
+   "unset": [],
+   "note": "Added with Add project"
   }
  ]
 }

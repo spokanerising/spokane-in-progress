@@ -1714,6 +1714,28 @@
     "Demolition permit filed (B2510553DEMO)"
    ]
   ],
+  "city-b2510826bldr": [
+   [
+    "2026-12-05",
+    "Added to the map"
+   ],
+   [
+    "2025-07-01",
+    "Building permit filed (B2510826BLDR)"
+   ],
+   [
+    "2025-07-01",
+    "Building permit filed (B2510827BLDR)"
+   ],
+   [
+    "2025-03-17",
+    "Demolition permit filed (B2504249DEMO)"
+   ],
+   [
+    "2025-03-17",
+    "Demolition permit filed (B2504254DEMO)"
+   ]
+  ],
   "city-b2511463bldr": [
    [
     "2026-11-30",
@@ -5341,6 +5363,16 @@
    },
    "status": "Complete",
    "units": 2
+  },
+  "city-b2510826bldr": {
+   "permits": {
+    "B2504249DEMO": "Final",
+    "B2504254DEMO": "Final",
+    "B2510826BLDR": "CO Final",
+    "B2510827BLDR": "CO Final"
+   },
+   "status": "Complete",
+   "units": 4
   },
   "city-b2511463bldr": {
    "permits": {
