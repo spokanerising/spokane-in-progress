@@ -45,17 +45,18 @@ with sync_playwright() as pw:
     # The panel: the filter checklist's parts, radio rows for shading, grouped checkboxes for outlines.
     pg.locator("#layers > summary").click()
     panel = pg.locator("#layers-panel")
-    pg.wait_for_selector('#layers-panel input[name="shade"]')
+    pg.wait_for_selector('#layers-panel input[name="shade"]', state="attached")
     check(panel.is_visible(), "panel opens")
-    check(panel.locator('input[name="shade"]').count() == 14, f"No shading + 13 shaded layers ({panel.locator('input[name=shade]').count()})")
+    check(panel.locator('input[name="shade"]').count() == 13, f"13 shaded layers ({panel.locator('input[name=shade]').count()})")
     check(panel.locator("input[data-line]").count() == 12, "ten outline layers, plus houses and ADUs (issue 123)")
     heads = [h.strip() for h in panel.locator(".layersect__head > span:first-child").all_text_contents()]
-    check(heads == ["New homes", "Places", "Rules and incentives", "Getting around", "Who lives here", "Risk", "History"], heads)
-    check(panel.locator("details.layersect[open]").count() == 7, "every section open on a wide screen")
-    check(panel.locator("input[data-line-group]").count() == 3, "group boxes where a section has 2+ outlines")
+    check(heads == ["New homes", "Places", "Rules and incentives", "Getting around", "Who lives here", "Environment", "History"], heads)
+    check(panel.locator("details.layersect[open]").count() == 0, "every section starts closed: a short list of headings")
+    check(panel.locator("input[data-line-group]").count() == 0, "no all-outlines boxes")
+    pg.evaluate("document.querySelectorAll('#layers-panel details.layersect').forEach((d) => { d.open = true; })")
     check(panel.locator('input[name="shade"][value="density"], input[name="shade"][value="year-built"]').count() == 0, "trimmed Census measures gone")
     check(panel.locator(".picker__item").count() >= 20, "built from picker parts")
-    check(panel.locator('input[name="shade"][value=""]').is_checked(), "'Nothing' ticked")
+    check(panel.locator('input[name="shade"][value=""]').count() == 0 and panel.locator('input[name="shade"]:checked').count() == 0, "no 'No shading' row; nothing ticked")
     pr = panel.bounding_box(); mr = pg.locator("#map").bounding_box()
     check(pr["y"] + pr["height"] <= mr["y"] + mr["height"] + 1, "panel stays inside the map")
     pg.screenshot(path=f"{SHOTS}/layers-panel.png")
@@ -73,7 +74,7 @@ with sync_playwright() as pw:
     check(pg.evaluate("layerFiles.wui.then(d => d.features.every(f => ['interface', 'intermix'].includes(f.properties.kind)))"), "WUI kinds")
     pg.screenshot(path=f"{SHOTS}/layers-wildfire.png")
     panel.locator('input[data-line="wui"]').uncheck()
-    panel.locator('input[name="shade"][value=""]').check()
+    panel.locator('[data-layer-off="shade"]').click()
     pg.wait_for_function(f"({vis})('lyr-wildfire-hazard-fill') === 'none' && ({vis})('lyr-wui-line') === 'none'")
 
     # Places (#106): neighborhoods and council districts, from boundaries.geojson.
@@ -88,7 +89,7 @@ with sync_playwright() as pw:
     words = pg.evaluate("areaLines([{source:'lyr-neighborhoods',properties:{name:'Logan'}},{source:'lyr-council-districts',properties:{name:'District 1'}}]).join(' | ')")
     check("Logan</b> neighborhood" in words and "City Council <b>District 1" in words, words)
     pg.screenshot(path=f"{SHOTS}/layers-places.png")
-    panel.locator('input[data-line-group="Places"]').uncheck()
+    panel.locator('input[data-line="hoods"]').uncheck(); panel.locator('input[data-line="districts"]').uncheck()
     pg.wait_for_function(f"({vis})('lyr-neighborhoods-line') === 'none' && state.lines.size === 0")
 
     # High-performance transit lines (issue 106): open solid, planned dashed.
@@ -101,7 +102,7 @@ with sync_playwright() as pw:
          "geometry": {"type": "LineString", "coordinates": [[-117.411, 47.66], [-117.411, 47.72]]}}]}
     pg.route("**/layers/hpt.geojson", lambda r: r.fulfill(status=200, content_type="application/json", body=_json.dumps(fake)))
     pg.evaluate("layerMeta.hpt = { file: 'hpt.geojson' }; document.getElementById('layers').open = false")
-    pg.locator("#layers > summary").click(); pg.wait_for_selector('#layers-panel input[data-line="hpt"]:not([disabled])')
+    pg.locator("#layers > summary").click(); pg.wait_for_selector('#layers-panel input[data-line="hpt"]:not([disabled])', state="attached")
     panel.locator('input[data-line="hpt"]').check()
     pg.wait_for_function(f"({vis})('lyr-hpt-line') === 'visible' && ({vis})('lyr-hpt-line2') === 'visible'")
     check(pg.evaluate("JSON.stringify(map.getFilter('lyr-hpt-line2'))") == '["==",["get","status"],"planned"]', "planned lines on their own layer")
@@ -128,9 +129,9 @@ with sync_playwright() as pw:
     pg.evaluate("""layerMeta.ehd = { file: 'ehd.geojson', draft: true, measures: { rank: { breaks: [2, 4, 6, 8] } } };
       layerMeta.trees = { file: 'trees.geojson', vintage: '2026', measures: { canopy: { breaks: [0.1, 0.2, 0.3, 0.4] }, heat: { breaks: [-6, -2, 2, 6] } } };
       document.getElementById('layers').open = false""")
-    pg.locator("#layers > summary").click(); pg.wait_for_selector('#layers-panel input[name="shade"][value="canopy"]:not([disabled])')
-    risk = panel.locator('details.layersect[data-sect="Risk"]')
-    check(risk.locator('input[name="shade"]').count() == 4, "Risk holds wildfire, health disparities, canopy and heat")
+    pg.locator("#layers > summary").click(); pg.wait_for_selector('#layers-panel input[name="shade"][value="canopy"]:not([disabled])', state="attached")
+    env = panel.locator('details.layersect[data-sect="Environment"]')
+    check(env.locator('input[name="shade"]').evaluate_all("els => els.map(e => e.value).join()") == "canopy,heat,wildfire,ehd", "Environment: canopy, heat, wildfire, health disparities")
     panel.locator('input[name="shade"][value="ehd"]').check()
     pg.wait_for_function(f"({vis})('lyr-ehd-fill') === 'visible'")
     check("layer=ehd" in pg.url, pg.url)
@@ -152,7 +153,7 @@ with sync_playwright() as pw:
     check("Summer heat" in key and "+6°" in key and "−6°" in key, key[:300])
     check("+7°" in pg.evaluate("areaLines([{source:'lyr-trees',properties:{geoid:'530630025001',canopy:0.06,heat:7.4}}]).join()"), "heat hover")
     pg.screenshot(path=f"{SHOTS}/layers-heat.png")
-    panel.locator('input[name="shade"][value=""]').check()
+    panel.locator('[data-layer-off="shade"]').click()
     pg.wait_for_function(f"({vis})('lyr-trees-fill') === 'none' && state.shade === null")
 
     # One shaded layer: rent burden.
@@ -180,16 +181,15 @@ with sync_playwright() as pw:
     panel.locator('input[data-line="oz"]').check()
     pg.wait_for_function(f"({vis})('lyr-historic-districts-line') === 'visible' && ({vis})('lyr-oz2-line') === 'visible'")
     check("lines=historic,oz" in pg.url, pg.url)
-    grp = panel.locator('input[data-line-group="Rules and incentives"]')
-    check(grp.evaluate("e => e.indeterminate") and not grp.is_checked(), "group box half-ticked")
     check(pg.locator("#mapkey .mapkey__lines li").count() == 2 and pg.locator("#layers-count").inner_text() == "3", "two outlines in the key; 3 on")
     n_oz = pg.evaluate("state.onMap.filter(p => p.oz2 === true).length")
     tagged = pg.evaluate("state.projects.some(p => p.oz2 !== undefined)")
     check(panel.locator('[data-layer-n="oz"]').inner_text() == (str(n_oz) if tagged else ""), "Opportunity Zone count: tagged projects, blank before the build tags them")
     check(panel.locator('[data-layer-n="mfte"]').inner_text() == "", "no count for MFTE (it covers the whole city)")
-    grp.check()
+    for k in ("mfte", "qct", "centers"):
+        panel.locator(f'input[data-line="{k}"]').check()
     pg.wait_for_function(f"({vis})('lyr-mfte-line') === 'visible' && ({vis})('lyr-qct-line') === 'visible'")
-    check(grp.is_checked() and pg.evaluate("state.lines.size") == 5, "group box turns on the whole group")
+    check(pg.evaluate("state.lines.size") == 5, "five outlines on")
     check(panel.locator('[data-sect-on="Rules and incentives"]').inner_text() == "5 on", "section counts what's on")
     check(panel.locator("[data-layer-off]").count() == 6, "an off button for each layer that's on")
     # The top bar stays in view when the panel is scrolled to the bottom (issue 106).
@@ -285,7 +285,7 @@ with sync_playwright() as pw:
     check(pg.evaluate("!map.getLayer('lyr-zoning-fill')"), "no meta, no zoning")
     # Houses and ADUs (issue 123) don't need the layers folder, so the button stays, offering only them.
     pg.locator("#layers > summary").click()
-    pg.wait_for_selector('#layers-panel input[data-line="houses"]')
+    pg.wait_for_selector('#layers-panel input[data-line="houses"]', state="attached")
     offered = pg.evaluate("[...document.querySelectorAll('#layers-panel input[data-line], #layers-panel input[name=shade]:not([value=\"\"])')].filter((i) => !i.disabled).map((i) => i.dataset.line || i.value)")
     check(offered == ["houses", "adus", "hoods", "districts"], f"no meta: only New homes and Places on offer ({offered})")
     pg.unroute(f"{SITE}/layers/meta.json")
@@ -393,7 +393,7 @@ with sync_playwright() as pw:
     check(s.evaluate("document.getElementById('layers').querySelector('summary').getAttribute('aria-label')") == "Layers", "name kept for screen readers")
     s.close()
     m.locator("#layers > summary").tap()
-    m.wait_for_selector('#layers-panel input[name="shade"]')
+    m.wait_for_selector('#layers-panel input[name="shade"]', state="attached")
     check(m.locator("#layers-panel details.layersect[open]").count() == 0, "phones: sections start closed")
     m.locator('#layers-panel details[data-sect="Who lives here"] summary').tap()
     m.locator('#layers-panel input[name="shade"][value="income"]').tap()

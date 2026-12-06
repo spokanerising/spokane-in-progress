@@ -221,7 +221,8 @@ with sync_playwright() as pw:
     pg.goto(f"{SITE}/"); pg.wait_for_function(ready)
     check(pg.evaluate("!homesFile && !state.homes"), "houses.json isn't fetched until a layer is on")
     pg.locator("#layers > summary").click()
-    pg.wait_for_selector('#layers-panel input[data-line="houses"]')
+    pg.wait_for_selector('#layers-panel input[data-line="houses"]', state="attached")
+    pg.locator('#layers-panel details[data-sect="New homes"] summary').click()
     first = pg.locator("#layers-panel details.layersect").first
     check(first.get_attribute("data-sect") == "New homes", "New homes is the first section")
     check(pg.locator('#layers-panel [data-layer-n="houses"]').inner_text() == str(n_house)
