@@ -119,6 +119,29 @@
   "streets": [],
   "tries": 0
  },
+ "https://krem.com/article/news/nation-world/woman-tossed-baby-from-balcony-south-carolina-apartment-fire/507-85a39e30-1c78-4c9f-af60-862755aef60c": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": true,
+  "date": "2026-12-05",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Woman tossed baby to neighbors below, then jumped to escape South Carolina apartment fire, officials say",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.krem.com/article/news/nation-world/woman-tossed-baby-from-balcony-south-carolina-apartment-fire/507-85a39e30-1c78-4c9f-af60-862755aef60c",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "KREM",
+  "permits": [],
+  "read": "headline only",
+  "spokane": false,
+  "streets": [
+   "south"
+  ],
+  "tries": 0
+ },
  "https://kxly.com/lifestyle/laughter-and-slow-reading-proust-how-one-artist-tackles-life-s-toughest-moments/article_5f79f62c-d721-5717-8878-5e825850b7ac.html": {
   "addresses": [],
   "addressesNoDir": [],
@@ -3932,6 +3955,100 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/3140-work-starts-on-20-million-plus-cd-a-apartment-complex": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2018-06-07",
+  "devs": [
+   "greenstone homes"
+  ],
+  "firstSeen": "2026-12-06",
+  "headline": "Work starts on $20 million-plus Cd'A apartment complex",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokanejournal.com/articles/3140-work-starts-on-20-million-plus-cd-a-apartment-complex",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "coeur",
+   "liberty",
+   "north",
+   "northwest"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/3144-15-unit-apartment-project-rises-near-south-perry-district": {
+  "addresses": [
+   "712 s scott",
+   "743 s scott"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2018-06-07",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "15-unit apartment project rises near South Perry District",
+  "housing": true,
+  "housingNear": [
+   "712 s scott",
+   "743 s scott"
+  ],
+  "link": "https://www.spokanejournal.com/articles/3144-15-unit-apartment-project-rises-near-south-perry-district",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "northwest",
+   "perry",
+   "scott",
+   "south"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/3165-smart-housing-project-planned-in-south-perry-district": {
+  "addresses": [
+   "1410 e 10th"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2018-06-07",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Smart housing project planned in South Perry District",
+  "housing": true,
+  "housingNear": [
+   "1410 e 10th"
+  ],
+  "link": "https://www.spokanejournal.com/articles/3165-smart-housing-project-planned-in-south-perry-district",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "10th",
+   "northwest",
+   "perry",
+   "south",
+   "wall"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/318-real-estate-group-to-anchor-mixed-use-project-in-liberty-lake": {
   "addresses": [
    "21806 e indiana",
@@ -4035,6 +4152,140 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/3221-expansion-planned-at-south-hill-apartment-complex": {
+  "addresses": [
+   "230 n division",
+   "5317 s palouse",
+   "940 n ruby"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2018-04-26",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Expansion planned at South Hill apartment complex",
+  "housing": true,
+  "housingNear": [
+   "5317 s palouse",
+   "940 n ruby"
+  ],
+  "link": "https://www.spokanejournal.com/articles/3221-expansion-planned-at-south-hill-apartment-complex",
+  "names": [
+   "falls tower"
+  ],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "division",
+   "falls",
+   "north",
+   "northwest",
+   "palouse",
+   "river",
+   "riverpoint",
+   "ruby",
+   "south"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/3229-seven-story-mixed-use-structure-envisioned-in-downtown-spokane": {
+  "addresses": [
+   "112 s adams",
+   "1303 w first",
+   "1309 w first"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2018-04-26",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Seven-story, mixed-use structure envisioned in downtown Spokane",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokanejournal.com/articles/3229-seven-story-mixed-use-structure-envisioned-in-downtown-spokane",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "adams",
+   "first",
+   "northwest",
+   "pacific",
+   "river",
+   "scott",
+   "south"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/3324-ridpath-apartments-near-completion": {
+  "addresses": [
+   "515 w sprague"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2018-03-29",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Ridpath apartments near completion",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokanejournal.com/articles/3324-ridpath-apartments-near-completion",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "northwest",
+   "sprague"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/3443-126-unit-apartment-complex-slated-for-spokane-valley": {
+  "addresses": [
+   "16511 e sprague"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2018-02-01",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "126-unit apartment complex slated for Spokane Valley",
+  "housing": true,
+  "housingNear": [
+   "16511 e sprague"
+  ],
+  "link": "https://www.spokanejournal.com/articles/3443-126-unit-apartment-complex-slated-for-spokane-valley",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "hogan",
+   "napa",
+   "nora",
+   "northwest",
+   "sprague"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/345-spokane-valley-apartment-complex-sells-for-145m": {
   "addresses": [
    "12707 e main",
@@ -4069,6 +4320,176 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/3472-work-starts-on-upscale-cd-a-apartment-complex": {
+  "addresses": [
+   "821 e mullan"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2018-01-18",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Work starts on upscale Cd'A apartment complex",
+  "housing": true,
+  "housingNear": [
+   "821 e mullan"
+  ],
+  "link": "https://www.spokanejournal.com/articles/3472-work-starts-on-upscale-cd-a-apartment-complex",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "coeur",
+   "hamilton",
+   "mullan",
+   "northwest"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/3522-18-1-million-apartment-project-planned-in-spokane-valley": {
+  "addresses": [
+   "2702 n pines",
+   "3611 e killdeer"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2017-12-07",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "$18.1 million apartment project planned in Spokane Valley",
+  "housing": true,
+  "housingNear": [
+   "2702 n pines",
+   "3611 e killdeer"
+  ],
+  "link": "https://www.spokanejournal.com/articles/3522-18-1-million-apartment-project-planned-in-spokane-valley",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "falls",
+   "government",
+   "killdeer",
+   "northwest",
+   "pines",
+   "post"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/3545-apartment-complex-to-be-build-in-cliff-cannon-neighborhood": {
+  "addresses": [
+   "1021 w ninth"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2017-11-22",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Apartment complex to be build in Cliff Cannon neighborhood",
+  "housing": true,
+  "housingNear": [
+   "1021 w ninth"
+  ],
+  "link": "https://www.spokanejournal.com/articles/3545-apartment-complex-to-be-build-in-cliff-cannon-neighborhood",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "cliff",
+   "monroe",
+   "ninth",
+   "north",
+   "northwest",
+   "south"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/3620-13-7-million-apartment-complex-planned-in-hayden": {
+  "addresses": [
+   "16102 e broadway",
+   "9118 e columbia"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2017-10-26",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "$13.7 million apartment complex planned in Hayden",
+  "housing": true,
+  "housingNear": [
+   "16102 e broadway",
+   "9118 e columbia"
+  ],
+  "link": "https://www.spokanejournal.com/articles/3620-13-7-million-apartment-complex-planned-in-hayden",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "broadway",
+   "coeur",
+   "columbia",
+   "falls",
+   "liberty",
+   "north",
+   "northwest",
+   "post"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/3679-california-developer-to-buy-update-two-spokane-apartment-complexes": {
+  "addresses": [
+   "1600 w pacific",
+   "1814 n post"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2017-09-28",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "California developer to buy, update two Spokane apartment complexes",
+  "housing": true,
+  "housingNear": [
+   "1600 w pacific",
+   "1814 n post"
+  ],
+  "link": "https://www.spokanejournal.com/articles/3679-california-developer-to-buy-update-two-spokane-apartment-complexes",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "garfield",
+   "north",
+   "northwest",
+   "pacific",
+   "post"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/37-peyton-building-offices-to-be-converted-to-housing": {
   "addresses": [
    "10 n post"
@@ -4096,6 +4517,155 @@
    "northwest",
    "post",
    "scott"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/3703-housing-study-says-supply-won-t-meet-demand-in-spokane-area": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2017-09-14",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Housing study says supply won't meet demand in Spokane area",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokanejournal.com/articles/3703-housing-study-says-supply-won-t-meet-demand-in-spokane-area",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "liberty",
+   "lincoln",
+   "northwest",
+   "summit"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/3725-apartment-project-rises-in-wandermere-district": {
+  "addresses": [
+   "514 e hastings"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2017-08-31",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Apartment project rises in Wandermere district",
+  "housing": true,
+  "housingNear": [
+   "514 e hastings"
+  ],
+  "link": "https://www.spokanejournal.com/articles/3725-apartment-project-rises-in-wandermere-district",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "austin",
+   "cedar",
+   "hastings",
+   "haven",
+   "north",
+   "northwest"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/3726-viking-construction-starts-third-phase-of-post-falls-apartments": {
+  "addresses": [
+   "1702 e tango"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2017-08-31",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Viking Construction starts third phase of Post Falls apartments",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokanejournal.com/articles/3726-viking-construction-starts-third-phase-of-post-falls-apartments",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "falls",
+   "north",
+   "northwest",
+   "post",
+   "scott",
+   "tango"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/3779-condon-names-city-business-development-manager": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2017-08-03",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Condon names city business development manager",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokanejournal.com/articles/3779-condon-names-city-business-development-manager",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "northwest",
+   "post"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/3798-new-buildings-planned-at-blake-apartments-in-valley": {
+  "addresses": [
+   "13313 e 4th",
+   "17016 e indiana"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2017-07-20",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "New buildings planned at Blake Apartments in Valley",
+  "housing": true,
+  "housingNear": [
+   "13313 e 4th",
+   "17016 e indiana"
+  ],
+  "link": "https://www.spokanejournal.com/articles/3798-new-buildings-planned-at-blake-apartments-in-valley",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "4th",
+   "indiana",
+   "north",
+   "northwest"
   ],
   "tries": 1
  },
@@ -4140,6 +4710,88 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/3808-brown-contracting-erects-apartment-complex-near-ui": {
+  "addresses": [
+   "1104 s main"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2017-07-20",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Brown Contracting erects apartment complex near UI",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokanejournal.com/articles/3808-brown-contracting-erects-apartment-complex-near-ui",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "main",
+   "northwest",
+   "scott",
+   "south"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/3811-waterfront-condominium-building-to-be-constructed-in-sandpoint": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2017-07-20",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Waterfront condominium building to be constructed in Sandpoint",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokanejournal.com/articles/3811-waterfront-condominium-building-to-be-constructed-in-sandpoint",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "north",
+   "northwest",
+   "river"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/3818-old-cheney-high-school-converting-to-apartments": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2017-07-20",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Old Cheney High School converting to apartments",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokanejournal.com/articles/3818-old-cheney-high-school-converting-to-apartments",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "northwest",
+   "old",
+   "scott",
+   "south"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/386-arizona-developer-plans-big-apartment-project-in-garden-springs-neighborhood": {
   "addresses": [],
   "addressesNoDir": [],
@@ -4165,6 +4817,159 @@
    "north",
    "northwest",
    "south"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/3870-single-family-multifamily-markets-still-hot": {
+  "addresses": [
+   "12930 e mansfield",
+   "13808 e 32nd",
+   "15001 n wandermere",
+   "17016 e indiana",
+   "3711 s state",
+   "926 w sprague"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2017-03-30",
+  "devs": [
+   "greenstone homes"
+  ],
+  "firstSeen": "2026-12-06",
+  "headline": "Single-family, multifamily markets still hot",
+  "housing": true,
+  "housingNear": [
+   "12930 e mansfield",
+   "13808 e 32nd",
+   "17016 e indiana",
+   "926 w sprague"
+  ],
+  "link": "https://www.spokanejournal.com/articles/3870-single-family-multifamily-markets-still-hot",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "32nd",
+   "centennial",
+   "coeur",
+   "falls",
+   "hatch",
+   "indiana",
+   "liberty",
+   "mansfield",
+   "north",
+   "northwest",
+   "orchard",
+   "post",
+   "river",
+   "scott",
+   "south",
+   "sprague",
+   "state",
+   "strong",
+   "wandermere"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/3893-transitions-plans-6-million-cottage-housing-project": {
+  "addresses": [
+   "2176 w fairview",
+   "3128 n hemlock"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2017-06-22",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Transitions plans $6 million cottage housing project",
+  "housing": true,
+  "housingNear": [
+   "3128 n hemlock"
+  ],
+  "link": "https://www.spokanejournal.com/articles/3893-transitions-plans-6-million-cottage-housing-project",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "fairview",
+   "hemlock",
+   "north",
+   "northwest",
+   "smith",
+   "south"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/3895-city-explores-housing-quality-action": {
+  "addresses": [
+   "906 w main"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2017-06-22",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "City explores housing quality action",
+  "housing": true,
+  "housingNear": [
+   "906 w main"
+  ],
+  "link": "https://www.spokanejournal.com/articles/3895-city-explores-housing-quality-action",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "main",
+   "northwest"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/3905-work-starts-on-two-big-valley-apartment-projects": {
+  "addresses": [
+   "16807 e mission",
+   "17016 e indiana"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2017-06-08",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Work starts on two big Valley apartment projects",
+  "housing": true,
+  "housingNear": [
+   "16807 e mission",
+   "17016 e indiana"
+  ],
+  "link": "https://www.spokanejournal.com/articles/3905-work-starts-on-two-big-valley-apartment-projects",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "indiana",
+   "mission",
+   "north",
+   "northwest",
+   "river"
   ],
   "tries": 1
  },
@@ -4266,6 +5071,93 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/3962-the-journal-s-view-home-lot-shortage-weighs-on-housing-market": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2017-05-11",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "The Journal's View: Home-lot shortage weighs on housing market",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokanejournal.com/articles/3962-the-journal-s-view-home-lot-shortage-weighs-on-housing-market",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "liberty",
+   "northwest"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/4009-apartment-building-slated-neighboring-kendall-yards": {
+  "addresses": [
+   "1318 w college"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2017-04-27",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Apartment building slated neighboring Kendall Yards",
+  "housing": true,
+  "housingNear": [
+   "1318 w college"
+  ],
+  "link": "https://www.spokanejournal.com/articles/4009-apartment-building-slated-neighboring-kendall-yards",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "cedar",
+   "college",
+   "north",
+   "northwest"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/4074-upscale-apartment-project-slated-in-cd-a": {
+  "addresses": [
+   "315 e coeur"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2017-03-16",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Upscale apartment project slated in Cd'A",
+  "housing": true,
+  "housingNear": [
+   "315 e coeur"
+  ],
+  "link": "https://www.spokanejournal.com/articles/4074-upscale-apartment-project-slated-in-cd-a",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "coeur",
+   "hamilton",
+   "northwest",
+   "rich"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/412-workforce-housing-planned-on-lower-south-hill": {
   "addresses": [
    "307 w fourth",
@@ -4294,6 +5186,177 @@
    "fourth",
    "northwest",
    "scott",
+   "south"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/4150-the-journal-s-view-housing-gains-raise-affordability-concerns": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2017-02-02",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "The Journal's View: Housing gains raise affordability concerns",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokanejournal.com/articles/4150-the-journal-s-view-housing-gains-raise-affordability-concerns",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "northwest",
+   "strong"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/4171-retail-center-going-up-at-valley-apartment-complex": {
+  "addresses": [
+   "120 s washington",
+   "12930 e mansfield",
+   "1617 n ruby",
+   "2011 w sinto",
+   "210 s broad",
+   "2739 w seltice",
+   "314 e jackson",
+   "3755 e poleline",
+   "5999 w seltice",
+   "703 w 15th",
+   "703-811 w 15th",
+   "7520 n market",
+   "811 w 15th",
+   "9708 n nevada"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2017-02-02",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Retail center going up at Valley apartment complex",
+  "housing": true,
+  "housingNear": [
+   "12930 e mansfield",
+   "703 w 15th",
+   "703-811 w 15th",
+   "811 w 15th"
+  ],
+  "link": "https://www.spokanejournal.com/articles/4171-retail-center-going-up-at-valley-apartment-complex",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "15th",
+   "broad",
+   "coeur",
+   "falls",
+   "jackson",
+   "mansfield",
+   "market",
+   "nevada",
+   "northwest",
+   "poleline",
+   "post",
+   "ruby",
+   "seltice",
+   "sinto",
+   "washington"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/4188-muneris-to-build-temporary-housing-for-cancer-patients": {
+  "addresses": [
+   "1026 n lake",
+   "308 e 10th"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2017-01-19",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Muneris to build temporary housing for cancer patients",
+  "housing": true,
+  "housingNear": [
+   "308 e 10th"
+  ],
+  "link": "https://www.spokanejournal.com/articles/4188-muneris-to-build-temporary-housing-for-cancer-patients",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "10th",
+   "lake",
+   "northwest",
+   "south",
+   "stone"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/4263-spokane-area-apartment-occupancy-rate-ranks-high-nationally": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2016-12-01",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Spokane-area apartment occupancy rate ranks high nationally",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokanejournal.com/articles/4263-spokane-area-apartment-occupancy-rate-ranks-high-nationally",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "grand",
+   "northwest"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/4357-south-hill-senior-apartment-complex-to-undergo-renovation": {
+  "addresses": [
+   "1010 s rockwood"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2016-10-20",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "South Hill senior apartment complex to undergo renovation",
+  "housing": true,
+  "housingNear": [
+   "1010 s rockwood"
+  ],
+  "link": "https://www.spokanejournal.com/articles/4357-south-hill-senior-apartment-complex-to-undergo-renovation",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "northwest",
+   "rockwood",
    "south"
   ],
   "tries": 1
@@ -4348,6 +5411,323 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/4400-multifamily-housing-construction-momentum-mounts": {
+  "addresses": [
+   "10308 e 32nd",
+   "12928 e mansfield",
+   "1403 s assembly",
+   "1421 e hartson",
+   "17016 e indiana",
+   "2911 w fort",
+   "3711 s state",
+   "4805 s ben",
+   "610 s scott",
+   "618 s denver",
+   "940 n ruby"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2016-10-06",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Multifamily-housing construction momentum mounts",
+  "housing": true,
+  "housingNear": [
+   "12928 e mansfield",
+   "1403 s assembly",
+   "1421 e hartson",
+   "17016 e indiana",
+   "2911 w fort",
+   "4805 s ben",
+   "610 s scott",
+   "618 s denver",
+   "940 n ruby"
+  ],
+  "link": "https://www.spokanejournal.com/articles/4400-multifamily-housing-construction-momentum-mounts",
+  "names": [
+   "falls tower"
+  ],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "32nd",
+   "assembly",
+   "ben",
+   "coeur",
+   "denver",
+   "division",
+   "falls",
+   "fort",
+   "hamilton",
+   "hartson",
+   "indian",
+   "indiana",
+   "liberty",
+   "mansfield",
+   "north",
+   "northwest",
+   "perry",
+   "ruby",
+   "scott",
+   "south",
+   "state"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/4458-townhome-style-rental-project-rises-in-hayden": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2016-08-25",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Townhome-style rental project rises in Hayden",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokanejournal.com/articles/4458-townhome-style-rental-project-rises-in-hayden",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": false,
+  "streets": [
+   "coeur",
+   "falls",
+   "north",
+   "northwest",
+   "post"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/4488-recall-charges-filed-against-mayor-condon": {
+  "addresses": [
+   "528 e spokane"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": true,
+  "date": "2016-08-16",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Recall charges filed against Mayor Condon",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokanejournal.com/articles/4488-recall-charges-filed-against-mayor-condon",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "falls",
+   "northwest",
+   "spokane"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/4539-big-liberty-lake-apartment-complex-proposed": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2016-07-28",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Big Liberty Lake apartment complex proposed",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokanejournal.com/articles/4539-big-liberty-lake-apartment-complex-proposed",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "coeur",
+   "liberty",
+   "main",
+   "north",
+   "northwest",
+   "river",
+   "south"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/4544-chewelah-ski-area-starts-work-on-condo-townhome-project": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2016-07-14",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Chewelah ski area starts work on condo, townhome project",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokanejournal.com/articles/4544-chewelah-ski-area-starts-work-on-condo-townhome-project",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "nelson",
+   "north",
+   "northwest"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/4548-housing-market-prompts-realtor-rebound": {
+  "addresses": [
+   "706 w garland"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2016-07-14",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Housing market prompts Realtor rebound",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokanejournal.com/articles/4548-housing-market-prompts-realtor-rebound",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "garland",
+   "north",
+   "northwest",
+   "old",
+   "scott",
+   "strong"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/4595-yost-gallagher-awarded-south-hill-apartment-project": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2016-06-30",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Yost Gallagher awarded South Hill apartment project",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokanejournal.com/articles/4595-yost-gallagher-awarded-south-hill-apartment-project",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "grand",
+   "northwest",
+   "south"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/4649-apartments-abound-in-spokane-market": {
+  "addresses": [
+   "1030 w first",
+   "15011 n wandermere",
+   "17016 e indiana",
+   "202 e short",
+   "223 e second",
+   "24 w second",
+   "2410 n pines",
+   "2814 e 31st",
+   "315 w mission",
+   "5000 s palouse",
+   "528 n cedar",
+   "5805 s ben",
+   "9118 e columbia",
+   "940 n division"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2016-06-02",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Apartments abound in Spokane market",
+  "housing": true,
+  "housingNear": [
+   "1030 w first",
+   "15011 n wandermere",
+   "17016 e indiana",
+   "202 e short",
+   "223 e second",
+   "24 w second",
+   "2410 n pines",
+   "2814 e 31st",
+   "315 w mission",
+   "5000 s palouse",
+   "528 n cedar",
+   "5805 s ben",
+   "9118 e columbia",
+   "940 n division"
+  ],
+  "link": "https://www.spokanejournal.com/articles/4649-apartments-abound-in-spokane-market",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "31st",
+   "ben",
+   "cedar",
+   "coeur",
+   "columbia",
+   "division",
+   "elm",
+   "falls",
+   "first",
+   "francis",
+   "haven",
+   "indiana",
+   "liberty",
+   "mission",
+   "north",
+   "northwest",
+   "palouse",
+   "pines",
+   "post",
+   "river",
+   "second",
+   "short",
+   "south",
+   "sprague",
+   "strong",
+   "summit",
+   "wandermere"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/466-mixed-use-project-envisioned-in-garland-district": {
   "addresses": [
    "706 w garland"
@@ -4377,6 +5757,42 @@
    "north",
    "northwest",
    "wall"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/4670-chronicle-building-apartments-planned": {
+  "addresses": [
+   "912 w sprague",
+   "926 w sprague"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2016-06-02",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Chronicle Building apartments planned",
+  "housing": true,
+  "housingNear": [
+   "912 w sprague",
+   "926 w sprague"
+  ],
+  "link": "https://www.spokanejournal.com/articles/4670-chronicle-building-apartments-planned",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "centennial",
+   "haven",
+   "main",
+   "northwest",
+   "river",
+   "sprague",
+   "strong"
   ],
   "tries": 1
  },
@@ -4420,6 +5836,81 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/4690-sherwood-apartments-building-to-undergo-facelift": {
+  "addresses": [
+   "301 w main"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2016-05-19",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Sherwood Apartments building to undergo facelift",
+  "housing": true,
+  "housingNear": [
+   "301 w main"
+  ],
+  "link": "https://www.spokanejournal.com/articles/4690-sherwood-apartments-building-to-undergo-facelift",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "main",
+   "northwest",
+   "old"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/4745-bobby-brett-led-group-acquires-madison-apartments-in-downtown-spokane": {
+  "addresses": [
+   "1005 w first",
+   "1011 w first",
+   "1015 w first",
+   "157 s howard",
+   "415 w main",
+   "421 w main",
+   "502 w riverside",
+   "901 w first",
+   "901 w sprague",
+   "909 w first"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2016-04-21",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Bobby Brett-led group acquires Madison Apartments in downtown Spokane",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokanejournal.com/articles/4745-bobby-brett-led-group-acquires-madison-apartments-in-downtown-spokane",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "first",
+   "howard",
+   "jefferson",
+   "main",
+   "north",
+   "northwest",
+   "old",
+   "riverside",
+   "ruby",
+   "south",
+   "sprague"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/476-missing-middle-housing-could-address-region-s-woes": {
   "addresses": [],
   "addressesNoDir": [],
@@ -4445,6 +5936,37 @@
    "northwest",
    "post",
    "york"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/4772-mcdowell-reworks-condo-plan": {
+  "addresses": [
+   "41 w riverside"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2016-04-07",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "McDowell reworks condo plan",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokanejournal.com/articles/4772-mcdowell-reworks-condo-plan",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "cedar",
+   "coeur",
+   "north",
+   "northwest",
+   "ohio",
+   "riverside"
   ],
   "tries": 1
  },
@@ -4481,6 +6003,50 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/4823-california-investor-buys-south-hill-apartment-complex": {
+  "addresses": [
+   "1300 n mullan",
+   "14819 e mission",
+   "2001 s hayford",
+   "2302 n argonne",
+   "2707 e 37th",
+   "3420 n tschirley"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2016-02-25",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "California investor buys South Hill apartment complex",
+  "housing": true,
+  "housingNear": [
+   "14819 e mission",
+   "2707 e 37th"
+  ],
+  "link": "https://www.spokanejournal.com/articles/4823-california-investor-buys-south-hill-apartment-complex",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "37th",
+   "argonne",
+   "hayford",
+   "mission",
+   "mullan",
+   "nelson",
+   "northwest",
+   "river",
+   "south",
+   "stone",
+   "tschirley"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/485-in-housing-shortage-mobile-home-values-soar": {
   "addresses": [
    "11705 n wilson",
@@ -4509,6 +6075,114 @@
    "north",
    "northwest",
    "wilson"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/4855-wsu-s-senior-housing-management-class-grows": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2016-02-11",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "WSU's senior housing management class grows",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokanejournal.com/articles/4855-wsu-s-senior-housing-management-class-grows",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": false,
+  "streets": [
+   "division",
+   "northwest",
+   "old",
+   "strong"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/4861-upscale-apartments-nearly-completed-near-spokane-s-university-district": {
+  "addresses": [
+   "722 n superior"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2016-02-11",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Upscale apartments nearly completed near Spokane's University District",
+  "housing": true,
+  "housingNear": [
+   "722 n superior"
+  ],
+  "link": "https://www.spokanejournal.com/articles/4861-upscale-apartments-nearly-completed-near-spokane-s-university-district",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "bridge",
+   "centennial",
+   "north",
+   "northwest",
+   "river",
+   "south",
+   "superior"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/4862-central-valley-school-district-buys-broadway-square-apartment-complex": {
+  "addresses": [
+   "11707 e sprague",
+   "11910 e broadway",
+   "1334 n whitman",
+   "4727 n division",
+   "510 e sherman",
+   "519 e sherman",
+   "607 n pines",
+   "9405 e sprague"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2016-02-11",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Central Valley School District buys Broadway Square apartment complex",
+  "housing": true,
+  "housingNear": [
+   "11910 e broadway"
+  ],
+  "link": "https://www.spokanejournal.com/articles/4862-central-valley-school-district-buys-broadway-square-apartment-complex",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "broadway",
+   "christmas",
+   "coeur",
+   "division",
+   "liberty",
+   "main",
+   "north",
+   "northwest",
+   "old",
+   "pines",
+   "sherman",
+   "sprague",
+   "whitman"
   ],
   "tries": 1
  },
@@ -4542,6 +6216,433 @@
    "post",
    "strong",
    "third"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/4933-jefferson-norman-project-to-feature-high-end-condos": {
+  "addresses": [
+   "122 n napa",
+   "216 w indiana",
+   "3808 n sullivan",
+   "4313 s fosseen",
+   "6225 n malvern"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2015-12-17",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Jefferson-Norman project to feature high-end condos",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokanejournal.com/articles/4933-jefferson-norman-project-to-feature-high-end-condos",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "crown",
+   "fosseen",
+   "indiana",
+   "jefferson",
+   "malvern",
+   "napa",
+   "north",
+   "northwest",
+   "strong",
+   "sullivan"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/4982-1-5-million-townhome-project-starts-in-u-district": {
+  "addresses": [
+   "815 e sharp"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2015-12-03",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "$1.5 million townhome project starts in U-District",
+  "housing": true,
+  "housingNear": [
+   "815 e sharp"
+  ],
+  "link": "https://www.spokanejournal.com/articles/4982-1-5-million-townhome-project-starts-in-u-district",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "northwest",
+   "sharp",
+   "stone"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/5000-homebuilder-erects-third-apartment-complex-in-north-idaho": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2015-11-19",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Homebuilder erects third apartment complex in North Idaho",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokanejournal.com/articles/5000-homebuilder-erects-third-apartment-complex-in-north-idaho",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "coeur",
+   "falls",
+   "main",
+   "north",
+   "northwest",
+   "post",
+   "scott"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/5003-west-side-investor-buys-north-side-apartment-complex": {
+  "addresses": [
+   "104 w third",
+   "115 s jefferson",
+   "117 n howard",
+   "2015 n division",
+   "2110 e broadway",
+   "2528 n sullivan",
+   "3012 n sullivan",
+   "5894 e seltice",
+   "8805 n colton",
+   "8827 n government"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2015-11-19",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "West Side investor buys North Side apartment complex",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokanejournal.com/articles/5003-west-side-investor-buys-north-side-apartment-complex",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "broadway",
+   "cedar",
+   "colton",
+   "crown",
+   "division",
+   "falls",
+   "government",
+   "howard",
+   "jefferson",
+   "lidgerwood",
+   "main",
+   "nevada",
+   "north",
+   "northwest",
+   "pacific",
+   "post",
+   "regal",
+   "seltice",
+   "south",
+   "stuart",
+   "sullivan",
+   "third"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/5089-senior-housing-complex-rising-in-coeur-d-alene": {
+  "addresses": [
+   "5000 s palouse"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2015-10-08",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Senior housing complex rising in Coeur d'Alene",
+  "housing": true,
+  "housingNear": [
+   "5000 s palouse"
+  ],
+  "link": "https://www.spokanejournal.com/articles/5089-senior-housing-complex-rising-in-coeur-d-alene",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "coeur",
+   "north",
+   "northwest",
+   "palouse",
+   "regal",
+   "south",
+   "summit"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/5093-kendall-yards-developer-applies-for-condo-permit": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2015-10-08",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Kendall Yards developer applies for condo permit",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokanejournal.com/articles/5093-kendall-yards-developer-applies-for-condo-permit",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "elm",
+   "falls",
+   "liberty",
+   "north",
+   "northwest",
+   "river",
+   "summit"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/5098-affordable-housing-advocate-community-frameworks-ramps-up-its-development-activity": {
+  "addresses": [
+   "10309 e fourth",
+   "12204 e fourth",
+   "14521 e rockwell",
+   "225 s farr",
+   "3024 e hoffman",
+   "315 w mission",
+   "424 w seventh",
+   "905 w riverside"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2015-10-08",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Affordable housing advocate Community Frameworks ramps up its development activity",
+  "housing": true,
+  "housingNear": [
+   "12204 e fourth",
+   "14521 e rockwell",
+   "225 s farr",
+   "3024 e hoffman",
+   "424 w seventh"
+  ],
+  "link": "https://www.spokanejournal.com/articles/5098-affordable-housing-advocate-community-frameworks-ramps-up-its-development-activity",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "farr",
+   "fourth",
+   "francis",
+   "hoffman",
+   "main",
+   "mission",
+   "north",
+   "northwest",
+   "riverside",
+   "rockwell",
+   "seventh",
+   "south",
+   "strong"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/5107-veteran-developers-plan-apartment-complex-in-cheney": {
+  "addresses": [
+   "1030 w first"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2015-10-08",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Veteran developers plan apartment complex in Cheney",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokanejournal.com/articles/5107-veteran-developers-plan-apartment-complex-in-cheney",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "college",
+   "first",
+   "northwest",
+   "south"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/5111-seven-story-mixed-use-building-eyed-on-lower-south-hill": {
+  "addresses": [
+   "2020 w seventh"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2015-10-08",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Seven-story, mixed-use building eyed on lower South Hill",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokanejournal.com/articles/5111-seven-story-mixed-use-building-eyed-on-lower-south-hill",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "main",
+   "northwest",
+   "seventh",
+   "south"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/5173-low-income-apartments-proposed-on-south-hill": {
+  "addresses": [
+   "3211 e 55th",
+   "3307 e 55th"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2015-08-27",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Low-income apartments proposed on South Hill",
+  "housing": true,
+  "housingNear": [
+   "3211 e 55th",
+   "3307 e 55th"
+  ],
+  "link": "https://www.spokanejournal.com/articles/5173-low-income-apartments-proposed-on-south-hill",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "55th",
+   "north",
+   "northwest",
+   "regal",
+   "south",
+   "summit"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/5232-senior-housing-placement-needs-grow": {
+  "addresses": [
+   "319 w hastings"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2015-07-30",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Senior housing placement needs grow",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.spokanejournal.com/articles/5232-senior-housing-placement-needs-grow",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "coeur",
+   "government",
+   "hastings",
+   "north",
+   "northwest",
+   "rich"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/5253-rudeen-company-to-erect-9-9-million-99-unit-apartment-complex": {
+  "addresses": [
+   "15001 n wandermere"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2015-07-16",
+  "devs": [],
+  "firstSeen": "2026-12-06",
+  "headline": "Rudeen company to erect $9.9 million, 99-unit apartment complex",
+  "housing": true,
+  "housingNear": [
+   "15001 n wandermere"
+  ],
+  "link": "https://www.spokanejournal.com/articles/5253-rudeen-company-to-erect-9-9-million-99-unit-apartment-complex",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "hatch",
+   "liberty",
+   "north",
+   "northwest",
+   "south",
+   "wandermere"
   ],
   "tries": 1
  },

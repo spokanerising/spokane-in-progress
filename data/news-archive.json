@@ -51,250 +51,10 @@
   ],
   "fails": {
    "https://www.spokanejournal.com/ext/resources/sitemaps/sitemap_events.xml.gz": 3,
-   "https://www.spokanejournal.com/ext/resources/sitemaps/sitemap_events_upcoming.xml.gz": 1
+   "https://www.spokanejournal.com/ext/resources/sitemaps/sitemap_events_upcoming.xml.gz": 2
   },
   "finished": false,
   "queue": [
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/3140-work-starts-on-20-million-plus-cd-a-apartment-complex"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/3144-15-unit-apartment-project-rises-near-south-perry-district"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/3165-smart-housing-project-planned-in-south-perry-district"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/3221-expansion-planned-at-south-hill-apartment-complex"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/3229-seven-story-mixed-use-structure-envisioned-in-downtown-spokane"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/3324-ridpath-apartments-near-completion"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/3443-126-unit-apartment-complex-slated-for-spokane-valley"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/3472-work-starts-on-upscale-cd-a-apartment-complex"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/3522-18-1-million-apartment-project-planned-in-spokane-valley"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/3545-apartment-complex-to-be-build-in-cliff-cannon-neighborhood"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/3620-13-7-million-apartment-complex-planned-in-hayden"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/3679-california-developer-to-buy-update-two-spokane-apartment-complexes"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/3703-housing-study-says-supply-won-t-meet-demand-in-spokane-area"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/3725-apartment-project-rises-in-wandermere-district"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/3726-viking-construction-starts-third-phase-of-post-falls-apartments"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/3779-condon-names-city-business-development-manager"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/3798-new-buildings-planned-at-blake-apartments-in-valley"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/3808-brown-contracting-erects-apartment-complex-near-ui"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/3811-waterfront-condominium-building-to-be-constructed-in-sandpoint"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/3818-old-cheney-high-school-converting-to-apartments"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/3870-single-family-multifamily-markets-still-hot"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/3893-transitions-plans-6-million-cottage-housing-project"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/3895-city-explores-housing-quality-action"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/3905-work-starts-on-two-big-valley-apartment-projects"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/3962-the-journal-s-view-home-lot-shortage-weighs-on-housing-market"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/4009-apartment-building-slated-neighboring-kendall-yards"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/4074-upscale-apartment-project-slated-in-cd-a"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/4150-the-journal-s-view-housing-gains-raise-affordability-concerns"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/4171-retail-center-going-up-at-valley-apartment-complex"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/4188-muneris-to-build-temporary-housing-for-cancer-patients"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/4263-spokane-area-apartment-occupancy-rate-ranks-high-nationally"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/4357-south-hill-senior-apartment-complex-to-undergo-renovation"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/4400-multifamily-housing-construction-momentum-mounts"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/4458-townhome-style-rental-project-rises-in-hayden"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/4488-recall-charges-filed-against-mayor-condon"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/4539-big-liberty-lake-apartment-complex-proposed"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/4544-chewelah-ski-area-starts-work-on-condo-townhome-project"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/4548-housing-market-prompts-realtor-rebound"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/4595-yost-gallagher-awarded-south-hill-apartment-project"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/4649-apartments-abound-in-spokane-market"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/4670-chronicle-building-apartments-planned"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/4690-sherwood-apartments-building-to-undergo-facelift"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/4745-bobby-brett-led-group-acquires-madison-apartments-in-downtown-spokane"
-   },
-   {
-    "date": "2026-11-30",
-    "url": "https://www.spokanejournal.com/articles/4772-mcdowell-reworks-condo-plan"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/4823-california-investor-buys-south-hill-apartment-complex"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/4855-wsu-s-senior-housing-management-class-grows"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/4861-upscale-apartments-nearly-completed-near-spokane-s-university-district"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/4862-central-valley-school-district-buys-broadway-square-apartment-complex"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/4933-jefferson-norman-project-to-feature-high-end-condos"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/4982-1-5-million-townhome-project-starts-in-u-district"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/5000-homebuilder-erects-third-apartment-complex-in-north-idaho"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/5003-west-side-investor-buys-north-side-apartment-complex"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/5089-senior-housing-complex-rising-in-coeur-d-alene"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/5093-kendall-yards-developer-applies-for-condo-permit"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/5098-affordable-housing-advocate-community-frameworks-ramps-up-its-development-activity"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/5107-veteran-developers-plan-apartment-complex-in-cheney"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/5111-seven-story-mixed-use-building-eyed-on-lower-south-hill"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/5173-low-income-apartments-proposed-on-south-hill"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/5232-senior-housing-placement-needs-grow"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/5253-rudeen-company-to-erect-9-9-million-99-unit-apartment-complex"
-   },
    {
     "date": "2026-12-02",
     "url": "https://www.spokanejournal.com/articles/5255-joint-venture-buys-three-spokane-valley-apartment-complexes"
@@ -1838,10 +1598,13 @@
    "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-02-14",
    "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-02-20",
    "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-02-21",
-   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-02-27"
+   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-02-27",
+   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-02-28",
+   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-03-01"
   ],
   "fails": {
    "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-01-14": 2,
+   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-03-03": 1,
    "https://www.inlander.com/tncms/sitemap/editorial.xml?year=2026": 1
   },
   "finished": false,
@@ -1852,8 +1615,6 @@
    }
   ],
   "todo": [
-   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-02-28",
-   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-03-01",
    "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-03-03",
    "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-03-04",
    "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-03-05",
