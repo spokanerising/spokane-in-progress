@@ -62,6 +62,21 @@
   --dot-house:        #4d5966;   /* Map layer: new houses built one at a time (faint dots behind the projects, issue 123). */
   --dot-adu:          #0f7891;   /* Map layer: ADUs added to existing homes (faint dots, issue 123). */
   --stalled-explore:  #d7b787;   /* Projects stalled while under exploration (issue 194): the exploration gold, fading. Halfway between stage 0 and the paper. Stalled after applying keeps the Stalled gray. */
+  --ehd-1:            #f2eff4;   /* Environmental health disparities layer (issue 106): rank 1-2. A pale-to-plum ramp, apart from the slate Census ramp and the ember wildfire one. */
+  --ehd-2:            #ddd2e6;   /* Environmental health disparities: rank 3-4. */
+  --ehd-3:            #bba6cf;   /* Environmental health disparities: rank 5-6. */
+  --ehd-4:            #8e70a8;   /* Environmental health disparities: rank 7-8. */
+  --ehd-5:            #5a3f77;   /* Environmental health disparities: rank 9-10. */
+  --canopy-1:         #f1efe3;   /* Tree canopy layer (issue 106): least canopy. Straw to deep leaf green. */
+  --canopy-2:         #d3dfb9;   /* Tree canopy: second fifth. */
+  --canopy-3:         #a3c48c;   /* Tree canopy: middle fifth. */
+  --canopy-4:         #67995f;   /* Tree canopy: fourth fifth. */
+  --canopy-5:         #2f6a3a;   /* Tree canopy: most canopy. */
+  --heat-1:           #5b86a8;   /* Summer heat layer (issue 106): much cooler than the area average. Cool blue through neutral to hot red, centered on average. */
+  --heat-2:           #b2c8d8;   /* Summer heat: cooler. */
+  --heat-3:           #ece9e1;   /* Summer heat: about average. */
+  --heat-4:           #e4a47c;   /* Summer heat: hotter. */
+  --heat-5:           #b4472b;   /* Summer heat: much hotter. */
   --inc-mfte:         #1f4f8f;   /* Incentive tags and Stats bars (issue 139): MFTE, every term. Paper-colored text on it. */
   --inc-p2p:          #2f7a45;   /* Incentive tags and Stats bars: Parking 2 People. */
   --inc-conversion:   #a0567f;   /* Incentive tags and Stats bars: Commercial Conversion. The three stay clear of the warm-to-violet stages. */
@@ -167,6 +182,21 @@
     --dot-house: #b9c3cd;
     --dot-adu: #6cc9dd;
     --stalled-explore: #8a693c;
+    --ehd-1: #24212a;
+    --ehd-2: #3c3148;
+    --ehd-3: #5e4b78;
+    --ehd-4: #8b72ab;
+    --ehd-5: #c4b0e0;
+    --canopy-1: #22241f;
+    --canopy-2: #33402a;
+    --canopy-3: #4c6a3d;
+    --canopy-4: #6f9a5c;
+    --canopy-5: #a3d08c;
+    --heat-1: #7fa6c6;
+    --heat-2: #3d5466;
+    --heat-3: #2a2926;
+    --heat-4: #7a4a33;
+    --heat-5: #e0704f;
     --inc-mfte: #7fa8de;
     --inc-p2p: #86d39c;
     --inc-conversion: #e29ac4;
@@ -236,6 +266,21 @@
     --dot-house: #b9c3cd;
     --dot-adu: #6cc9dd;
     --stalled-explore: #8a693c;
+    --ehd-1: #24212a;
+    --ehd-2: #3c3148;
+    --ehd-3: #5e4b78;
+    --ehd-4: #8b72ab;
+    --ehd-5: #c4b0e0;
+    --canopy-1: #22241f;
+    --canopy-2: #33402a;
+    --canopy-3: #4c6a3d;
+    --canopy-4: #6f9a5c;
+    --canopy-5: #a3d08c;
+    --heat-1: #7fa6c6;
+    --heat-2: #3d5466;
+    --heat-3: #2a2926;
+    --heat-4: #7a4a33;
+    --heat-5: #e0704f;
     --inc-mfte: #7fa8de;
     --inc-p2p: #86d39c;
     --inc-conversion: #e29ac4;

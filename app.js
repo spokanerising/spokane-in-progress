@@ -3135,7 +3135,9 @@ const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyV
 const LAYER_TOKENS = ["layer-seq-1", "layer-seq-2", "layer-seq-3", "layer-seq-4", "layer-seq-5", "layer-loss", "layer-nodata",
   "zone-res", "zone-cc", "zone-com", "zone-dt", "zone-ind", "holc-a", "holc-b", "holc-c", "holc-d",
   "line-historic", "line-mfte", "line-oz", "line-qct", "line-centers", "line-transit",
-  "fire-1", "fire-2", "fire-3", "fire-4", "fire-5", "line-wui", "line-hood", "line-district", "line-hpt", "dot-house", "dot-adu", "stalled-explore"];
+  "fire-1", "fire-2", "fire-3", "fire-4", "fire-5", "line-wui", "line-hood", "line-district", "line-hpt", "dot-house", "dot-adu", "stalled-explore",
+  "ehd-1", "ehd-2", "ehd-3", "ehd-4", "ehd-5", "canopy-1", "canopy-2", "canopy-3", "canopy-4", "canopy-5",
+  "heat-1", "heat-2", "heat-3", "heat-4", "heat-5"];
 const readLayerColors = (light = false) => {
   const css = getComputedStyle(light && window.Theme ? lightProbe() : document.documentElement);
   return Object.fromEntries(LAYER_TOKENS.map((n) => [n, css.getPropertyValue(`--${n}`).trim()]));
@@ -3158,6 +3160,20 @@ const CENSUS = [
     breaks: [0, 0.05, 0.1, 0.25], colors: () => [LAYER_COLOR["layer-loss"], SEQ[1], SEQ[2], SEQ[3], SEQ[4]] },
   { key: "pre-1940", m: "pre1940", label: "Homes built before 1940", unit: "share", group: "Age of homes" },
 ];
+// Other shaded measures drawn the Census way (issue 106): one value per area,
+// five classes. file: the layers/ file; m: its property. Breaks come from
+// meta.json unless fixed here.
+const ramp = (name) => () => [1, 2, 3, 4, 5].map((i) => LAYER_COLOR[`${name}-${i}`]);
+const MEASURES = [
+  { key: "ehd", file: "ehd", m: "rank", label: "Environmental health disparities", unit: "rank",
+    breaks: [2, 4, 6, 8], colors: ramp("ehd"), ticks: ["2", "4", "6", "8"],
+    note: "Washington rank, 1 (least) to 10 (most), by tract" },
+  { key: "canopy", file: "trees", m: "canopy", label: "Tree canopy", unit: "share", colors: ramp("canopy"),
+    note: "Share of the ground under trees, by block group" },
+  { key: "heat", file: "trees", m: "heat", label: "Summer heat", unit: "degrees", colors: ramp("heat"),
+    note: "Summer surface heat vs. the Spokane-area average" },
+];
+const MEASURE_FILES = new Set(MEASURES.map((d) => d.file));
 const ZONE_FAMILIES = [
   ["Residential", "zone-res"], ["Centers & Corridors", "zone-cc"], ["Commercial & mixed use", "zone-com"],
   ["Downtown", "zone-dt"], ["Industrial", "zone-ind"],
@@ -3177,6 +3193,7 @@ const SHADES = [
   { key: "zoning", file: "zoning", label: "Zoning", group: "Rules and incentives" },
   { key: "redlining", file: "holc", label: "1938 redlining grades", group: "History" },
   { key: "wildfire", file: "wildfire-hazard", label: "Wildfire hazard (draft)", group: "Risk" },
+  ...MEASURES.map((d) => ({ ...d, measure: true, group: "Risk" })),
 ];
 // Outline layers. count: how many projects (with the current filters) sit
 // inside, where the build tags it (tag: the project field it sets).
@@ -3314,7 +3331,8 @@ function loadLayerFile(file) {
     const url = kind ? "boundaries.geojson" : `layers/${file}.geojson`;
     layerFiles[file] = fetch(url)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`${url}: ${r.status}`))))
-      .then((data) => (file === "tracts" ? prepTracts(data) : kind ? localLayer(data, kind) : data));
+      .then((data) => (file === "tracts" ? prepTracts(data) : MEASURE_FILES.has(file) ? prepMeasures(data, file)
+        : kind ? localLayer(data, kind) : data));
     layerFiles[file].catch(() => { delete layerFiles[file]; }); // try again next time
   }
   return layerFiles[file];
@@ -3331,7 +3349,8 @@ function localLayer(data, kind) {
 // five equal-count classes from meta.json.
 function breaksOf(c) {
   if (c.breaks) return c.breaks;
-  const m = layerMeta && layerMeta.tracts && layerMeta.tracts.measures && layerMeta.tracts.measures[c.m];
+  const f = layerMeta && layerMeta[c.file || "tracts"];
+  const m = f && f.measures && f.measures[c.m];
   return (m && m.breaks) || [];
 }
 const colorsOf = (c) => (c.colors ? c.colors() : SEQ);
@@ -3353,6 +3372,13 @@ function prepTracts(data) {
   return data;
 }
 
+// The same c_<measure> classes for the other measure files (issue 106).
+function prepMeasures(data, file) {
+  const defs = MEASURES.filter((d) => d.file === file);
+  data.features.forEach((f) => defs.forEach((d) => { f.properties[`c_${d.m}`] = classOf(f.properties[d.m], breaksOf(d)); }));
+  return data;
+}
+
 // Numbers as the key and the hover card show them.
 function layerNumber(value, unit, short = false) {
   if (value === null || value === undefined) return "no estimate";
@@ -3361,6 +3387,8 @@ function layerNumber(value, unit, short = false) {
   if (unit === "dollars") return short && value >= 1000 ? `$${Math.round(value / 1000)}k` : `$${numberWithCommas(Math.round(value))}`;
   if (unit === "count") return short && value >= 1000 ? `${(value / 1000).toFixed(1)}k` : numberWithCommas(Math.round(value));
   if (unit === "year") return String(Math.round(value));
+  if (unit === "degrees") return `${value > 0 ? "+" : value < 0 ? "−" : ""}${Math.abs(Math.round(value))}°`;
+  if (unit === "rank") return `${Math.round(value)} of 10`;
   return String(value);
 }
 function layerMargin(moe, unit) {
@@ -3422,6 +3450,11 @@ function addLayerFile(file, data) {
     map.addLayer({ id: "lyr-wildfire-hazard-fill", type: "fill", source: "lyr-wildfire-hazard", layout: hidden,
       paint: { "fill-color": ["match", ["get", "rank"], ...FIRE_LEVELS.flatMap((_l, i) => [i, fireColor(i)]), LAYER_COLOR["layer-nodata"]],
         "fill-opacity": SHADE_OPACITY.map } }, shadeBelow);
+  } else if (MEASURE_FILES.has(file)) {
+    map.addLayer({ id: `lyr-${file}-fill`, type: "fill", source: `lyr-${file}`, layout: hidden,
+      paint: { "fill-color": censusFill(MEASURES.find((d) => d.file === file)), "fill-opacity": SHADE_OPACITY.map } }, shadeBelow);
+    map.addLayer({ id: `lyr-${file}-line`, type: "line", source: `lyr-${file}`, layout: hidden,
+      paint: { "line-color": BRAND.surface, "line-width": file === "trees" ? 0.5 : 0.8, "line-opacity": 0.9 } }, shadeBelow);
   } else if (HOME_LAYERS[file]) {
     // Small, faint and the same size at every count: behind the projects,
     // which stay the story (issue 123).
@@ -3508,7 +3541,7 @@ const hoverLayerIds = () => [
 ].filter((id) => map && map.getLayer(id));
 
 function setShadeOpacity(m, satellite) {
-  ["lyr-tracts-fill", "lyr-zoning-fill", "lyr-holc-fill", "lyr-wildfire-hazard-fill"].forEach((id) => {
+  ["lyr-tracts-fill", "lyr-zoning-fill", "lyr-holc-fill", "lyr-wildfire-hazard-fill", ...[...MEASURE_FILES].map((f) => `lyr-${f}-fill`)].forEach((id) => {
     if (m.getLayer(id)) m.setPaintProperty(id, "fill-opacity", satellite ? SHADE_OPACITY.satellite : SHADE_OPACITY.map);
   });
 }
@@ -3541,6 +3574,9 @@ async function syncLayers() {
   if (shade && shade.census && map.getLayer("lyr-tracts-fill")) {
     map.setPaintProperty("lyr-tracts-fill", "fill-color", censusFill(shade));
     map.setFilter("lyr-tracts-hatch", ["==", ["get", `lr_${shade.m}`], 1]);
+  }
+  if (shade && shade.measure && map.getLayer(`lyr-${shade.file}-fill`)) {
+    map.setPaintProperty(`lyr-${shade.file}-fill`, "fill-color", censusFill(shade));
   }
   setShadeOpacity(map, savedBasemap() === "satellite");
   if (!hoverLayerIds().length && areaTip.popup) areaTip.popup.remove();
@@ -3592,6 +3628,7 @@ function drawLayersPanel() {
   const notes = {
     "Who lives here": `Census figures are ${escapeHtml(vintage)} for each tract; hatching marks the least reliable ones.`,
     Places: "Names appear as you zoom in.",
+    Risk: "Health disparities are the state’s draft ranking of pollution and vulnerability, by tract. Tree canopy and summer heat are American Forests’ figures for smaller block groups; heat compares the hottest summer surfaces with the Spokane-area average.",
     "New homes": "Single-family homes and ADUs built one at a time, as small dots behind the projects. They count in the totals but have no pages; tap one for its permit. They follow the stage, place, Near, Zoning and Frequent transit filters; other filters and search hide them.",
   };
   const sect = (g) => {
@@ -3763,6 +3800,8 @@ function layerCredits() {
     transit: () => "Spokane Transit", hpt: () => "Spokane Transit", neighborhoods: () => "City of Spokane", "council-districts": () => "City of Spokane",
     "wildfire-hazard": () => `Washington DNR ${fireDraft() ? "draft " : ""}hazard map`, wui: () => "Washington DNR WUI map (2019)",
     houses: () => "City of Spokane permit map", adus: () => "City of Spokane permit map",
+    ehd: () => `Washington DOH${layerMeta.ehd && layerMeta.ehd.draft === false ? "" : " (draft)"}`,
+    trees: () => `Tree Equity Score, American Forests${layerMeta.trees && layerMeta.trees.vintage ? ` (${layerMeta.trees.vintage})` : ""}`,
   };
   return [...new Set(files.map((f) => credit[f]()))];
 }
@@ -3777,6 +3816,10 @@ function shadeLegend() {
     const colors = colorsOf(s);
     const ticks = s.key === "growth" ? ["0%", "+5%", "+10%", "+25%"] : breaks.map((b) => layerNumber(b, s.unit, true));
     return { kind: "ramp", title: s.label, colors, ticks, note: s.key === "growth" ? "Darkest grew most; tan lost people" : "Estimates; hatched where least reliable" };
+  }
+  if (s.measure) {
+    const ticks = s.ticks || breaksOf(s).map((b) => layerNumber(b, s.unit, true));
+    return { kind: "ramp", title: s.label, colors: colorsOf(s), ticks, note: s.note };
   }
   if (s.key === "zoning") return { kind: "cats", title: "Zoning", items: ZONE_FAMILIES.map(([f, c]) => [f, LAYER_COLOR[c]]) };
   if (s.key === "wildfire") {
@@ -3836,6 +3879,10 @@ function areaLines(features) {
     if (src === "tracts" && s && s.census) {
       const low = p[`lr_${s.m}`] === 1 ? " <span class=\"tip__low\">(less reliable)</span>" : "";
       out.push(`<b>${escapeHtml(p.name)}</b><br>${escapeHtml(s.label)}: ${escapeHtml(layerNumber(p[s.m], s.unit))}${escapeHtml(layerMargin(p[`${s.m}Moe`], s.unit))}${low}`);
+    } else if (s && s.measure && src === s.file) {
+      const where = p.name ? `<b>${escapeHtml(p.name)}</b><br>` : "";
+      out.push(`${where}${escapeHtml(s.label)}: <b>${escapeHtml(layerNumber(p[s.m], s.unit))}</b>`
+        + (s.key === "ehd" && p.impacted ? "<br>A highly impacted community (state list)" : ""));
     } else if (src === "zoning") out.push(`Zoning: <b>${escapeHtml(p.family)}</b>`);
     else if (src === "holc") {
       const g = HOLC_GRADES.find(([x]) => x === p.grade);

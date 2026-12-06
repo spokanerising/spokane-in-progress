@@ -47,7 +47,7 @@ with sync_playwright() as pw:
     panel = pg.locator("#layers-panel")
     pg.wait_for_selector('#layers-panel input[name="shade"]')
     check(panel.is_visible(), "panel opens")
-    check(panel.locator('input[name="shade"]').count() == 11, f"No shading + 10 shaded layers ({panel.locator('input[name=shade]').count()})")
+    check(panel.locator('input[name="shade"]').count() == 14, f"No shading + 13 shaded layers ({panel.locator('input[name=shade]').count()})")
     check(panel.locator("input[data-line]").count() == 12, "ten outline layers, plus houses and ADUs (issue 123)")
     heads = [h.strip() for h in panel.locator(".layersect__head > span:first-child").all_text_contents()]
     check(heads == ["New homes", "Places", "Rules and incentives", "Getting around", "Who lives here", "Risk", "History"], heads)
@@ -113,6 +113,47 @@ with sync_playwright() as pw:
     pg.screenshot(path=f"{SHOTS}/layers-hpt.png")
     panel.locator('input[data-line="hpt"]').uncheck()
     pg.wait_for_function(f"({vis})('lyr-hpt-line') === 'none' && state.lines.size === 0")
+
+    # Health disparities, tree canopy and summer heat (issue 106), in Risk.
+    # Until layers.py writes ehd.geojson and trees.geojson on GitHub, stand-ins.
+    sq = lambda x, y: {"type": "Polygon", "coordinates": [[[x, y], [x + .02, y], [x + .02, y + .02], [x, y + .02], [x, y]]]}
+    fake_ehd = {"type": "FeatureCollection", "features": [
+        {"type": "Feature", "properties": {"geoid": "53063002500", "name": "Census tract 25", "rank": 9, "impacted": True}, "geometry": sq(-117.43, 47.65)},
+        {"type": "Feature", "properties": {"geoid": "53063004400", "name": "Census tract 44", "rank": 3}, "geometry": sq(-117.41, 47.65)}]}
+    fake_trees = {"type": "FeatureCollection", "features": [
+        {"type": "Feature", "properties": {"geoid": "530630025001", "canopy": 0.06, "heat": 7.4}, "geometry": sq(-117.43, 47.67)},
+        {"type": "Feature", "properties": {"geoid": "530630044002", "canopy": 0.41, "heat": -5.2}, "geometry": sq(-117.41, 47.67)}]}
+    pg.route("**/layers/ehd.geojson", lambda r: r.fulfill(status=200, content_type="application/json", body=_json.dumps(fake_ehd)))
+    pg.route("**/layers/trees.geojson", lambda r: r.fulfill(status=200, content_type="application/json", body=_json.dumps(fake_trees)))
+    pg.evaluate("""layerMeta.ehd = { file: 'ehd.geojson', draft: true, measures: { rank: { breaks: [2, 4, 6, 8] } } };
+      layerMeta.trees = { file: 'trees.geojson', vintage: '2026', measures: { canopy: { breaks: [0.1, 0.2, 0.3, 0.4] }, heat: { breaks: [-6, -2, 2, 6] } } };
+      document.getElementById('layers').open = false""")
+    pg.locator("#layers > summary").click(); pg.wait_for_selector('#layers-panel input[name="shade"][value="canopy"]:not([disabled])')
+    risk = panel.locator('details.layersect[data-sect="Risk"]')
+    check(risk.locator('input[name="shade"]').count() == 4, "Risk holds wildfire, health disparities, canopy and heat")
+    panel.locator('input[name="shade"][value="ehd"]').check()
+    pg.wait_for_function(f"({vis})('lyr-ehd-fill') === 'visible'")
+    check("layer=ehd" in pg.url, pg.url)
+    check(pg.evaluate("layerFiles.ehd.then(d => d.features.map(f => f.properties.c_rank).join())") == "4,1", "ranks 9 and 3 in classes 4 and 1")
+    key = pg.locator("#mapkey").inner_text()
+    check("Environmental health disparities" in key and "1 (least) to 10 (most)" in key and "Washington DOH (draft)" in key, key[:300])
+    words = pg.evaluate("areaLines([{source:'lyr-ehd',properties:{geoid:'53063002500',name:'Census tract 25',rank:9,impacted:true}}]).join()")
+    check("Census tract 25" in words and "9 of 10" in words and "highly impacted" in words, words)
+    panel.locator('input[name="shade"][value="canopy"]').check()
+    pg.wait_for_function(f"({vis})('lyr-trees-fill') === 'visible' && ({vis})('lyr-ehd-fill') === 'none'")
+    check(pg.evaluate("JSON.stringify(map.getPaintProperty('lyr-trees-fill', 'fill-color'))").startswith('["match",["get","c_canopy"]'), "trees colored by canopy")
+    key = pg.locator("#mapkey").inner_text()
+    check("Tree canopy" in key and "40%" in key and "American Forests (2026)" in key, key[:300])
+    check("41%" in pg.evaluate("areaLines([{source:'lyr-trees',properties:{geoid:'530630044002',canopy:0.41,heat:-5.2}}]).join()"), "canopy hover")
+    panel.locator('input[name="shade"][value="heat"]').check()
+    pg.wait_for_function("JSON.stringify(map.getPaintProperty('lyr-trees-fill', 'fill-color')).includes('c_heat')")
+    check(pg.evaluate("layerFiles.trees.then(d => d.features.map(f => f.properties.c_heat).join())") == "4,1", "heat classes either side of average")
+    key = pg.locator("#mapkey").inner_text()
+    check("Summer heat" in key and "+6°" in key and "−6°" in key, key[:300])
+    check("+7°" in pg.evaluate("areaLines([{source:'lyr-trees',properties:{geoid:'530630025001',canopy:0.06,heat:7.4}}]).join()"), "heat hover")
+    pg.screenshot(path=f"{SHOTS}/layers-heat.png")
+    panel.locator('input[name="shade"][value=""]').check()
+    pg.wait_for_function(f"({vis})('lyr-trees-fill') === 'none' && state.shade === null")
 
     # One shaded layer: rent burden.
     panel.locator('input[name="shade"][value="rent-burden"]').check()

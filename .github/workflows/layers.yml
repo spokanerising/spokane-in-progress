@@ -3,7 +3,8 @@ name: Refresh map layers
 # The map's optional layers (issue #5): zoning, Census tracts, historic
 # districts, MFTE areas, Opportunity Zones, QCTs, the 1938 HOLC map,
 # centers and corridors, frequent transit, and wildfire hazard and the
-# wildland-urban interface (issue #56). See layers.py.
+# wildland-urban interface (issue #56), and DOH health disparities and
+# American Forests' tree canopy and summer heat (issue 106). See layers.py.
 on:
   workflow_dispatch:        # the "Run workflow" button
     inputs:

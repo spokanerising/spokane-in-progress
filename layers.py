@@ -29,6 +29,10 @@ Files (all GeoJSON, lng/lat, coordinates rounded to 5 decimals, about 1 m):
   transit.geojson             frequent routes (lines) and the 1/4-mile area
   wildfire-hazard.geojson     DNR wildfire hazard (draft), merged by rating     rank, rating
   wui.geojson                 DNR's 2019 WA-WUI map: interface, intermix        kind
+  ehd.geojson                 DOH Environmental Health Disparities rank (1-10) by tract,
+                              on tracts.geojson's shapes (issue 106)    geoid, name, rank, impacted
+  trees.geojson               Tree Equity Score block groups in the city (issue 106): tree canopy
+                              share and summer heat vs. the urban area     geoid, canopy, heat
   meta.json                   source, vintage, credit and fetch date for each,
                               and the Census class breaks
 
@@ -88,6 +92,19 @@ HAZARD_DRAFT = True
 # WUI code uses to say where its rules apply (WAC 51-55-0300). The city's
 # Community Wildfire Protection Plan map isn't published as GIS data.
 DNR_WUI = "https://gis.dnr.wa.gov/site3/rest/services/Public_Wildfire/WADNR_PUBLIC_WD_WUI/MapServer"
+# Washington DOH's Environmental Health Disparities map, version 3 (a draft,
+# winter 2026): the full extract, one row per 2020 tract, ranked 1 to 10
+# statewide. Issue 106.
+EHD = ("https://services8.arcgis.com/rGGrs6HCnw87OFOT/ArcGIS/rest/services/"
+       "Full_Extract_Environmental_Health_Disparities_Map_Version3/FeatureServer/0")
+EHD_PAGE = ("https://doh.wa.gov/data-and-statistical-reports/washington-tracking-network-wtn/"
+            "washington-environmental-health-disparities-map")
+EHD_DRAFT = True
+# American Forests' Tree Equity Score: tree canopy and summer heat for every
+# urban 2020 block group, one zip per state. Issue 106. The year in the path
+# is the release; try next year's first so a new one is picked up on its own.
+TES = "https://tes-app-data-share.s3.amazonaws.com/{year}/wa/wa_geojson.zip"
+TES_PAGE = "https://www.treeequityscore.org/methodology?tab=data-download"
 
 # Spokane County, with a margin, lng/lat: every layer must fall inside it.
 # (Tracts that cross the city edge reach well into the county.)
@@ -659,6 +676,128 @@ def hpt():
                  "missing": [n for r, n, _s, _n in HPT_LINES if r not in routes]}
 
 
+# -- environment (issue 106) ---------------------------------------------------
+
+def ehd_row(props):
+    """(geoid, rank 1-10, highly impacted) from one row of DOH's extract, or
+    None. The tract number comes as a float (53063000100.0)."""
+    raw = props.get("CensusTract2020")
+    try:
+        geoid = f"{int(float(raw)):011d}"
+        rank = int(round(float(props.get("Cumulative_EHD_Rank"))))
+    except (TypeError, ValueError):
+        return None
+    if not 1 <= rank <= 10:
+        return None
+    flag = str(props.get("HighlyImpacted") or "").strip().lower() in ("yes", "y", "true", "1", "highly impacted")
+    return geoid, rank, flag
+
+
+def ehd():
+    """DOH's rank for each tract on the map's Census layer, drawn with that
+    layer's own shapes (tracts.geojson), so the two line up exactly."""
+    with open(os.path.join(OUT_DIR, "tracts.geojson"), encoding="utf-8") as handle:
+        ours = {f["properties"]["geoid"]: f for f in json.load(handle)["features"]}
+    lo, hi = int(f"{STATE}{COUNTY}000000"), int(f"{STATE}{COUNTY}999999")
+    rows = fetch(EHD + "/query", {"where": f"CensusTract2020 >= {lo} AND CensusTract2020 <= {hi}",
+                                  "outFields": "CensusTract2020,Cumulative_EHD_Rank,HighlyImpacted",
+                                  "returnGeometry": "false", "f": "json"}, timeout=120)
+    if rows.get("error"):
+        raise RuntimeError(f"EHD: {rows['error']}")
+    ranks = {}
+    for r in rows.get("features") or []:
+        got = ehd_row(r.get("attributes") or {})
+        if got:
+            ranks[got[0]] = got[1:]
+    out = []
+    for geoid, f in sorted(ours.items()):
+        if geoid not in ranks:
+            continue
+        rank, flag = ranks[geoid]
+        out.append({"type": "Feature", "geometry": f["geometry"], "properties": {
+            "geoid": geoid, "name": f["properties"].get("name", ""), "rank": rank, **({"impacted": True} if flag else {})}})
+    if len(out) < 0.9 * len(ours):
+        raise RuntimeError(f"only {len(out)} of {len(ours)} tracts have a DOH rank; kept the last good file")
+    return out, {"title": "Environmental health disparities", "minFeatures": 50, "draft": EHD_DRAFT,
+                 "source": "Washington State Department of Health, Environmental Health Disparities Map, version 3"
+                           + (" (draft)" if EHD_DRAFT else ""),
+                 "sourceUrl": EHD_PAGE, "vintage": "Version 3.0, 2026",
+                 "measures": {"rank": {"label": "Environmental health disparities", "unit": "rank",
+                                       "breaks": [2, 4, 6, 8], "tracts": len(out)}}}
+
+
+def heat_breaks(values):
+    """Four breaks for heat, centered on the area average (0): out to the
+    80th percentile of how far block groups sit from it, in whole degrees,
+    so the middle class is always 'about average'."""
+    spread = sorted(abs(v) for v in values if v is not None)
+    if len(spread) < 5:
+        return []
+    top = max(2, round(spread[int(0.8 * (len(spread) - 1))]))
+    inner = max(1, round(top / 3))
+    return [-top, -inner, inner, top]
+
+
+def tes_rows(zip_bytes):
+    """The block groups in Spokane County out of American Forests' state zip."""
+    with zipfile.ZipFile(io.BytesIO(zip_bytes)) as z:
+        names = [n for n in z.namelist() if n.lower().endswith((".geojson", ".json"))]
+        if not names:
+            raise RuntimeError(f"no GeoJSON in the Tree Equity Score zip ({z.namelist()[:5]})")
+        data = json.loads(z.read(names[0]).decode("utf-8"))
+    prefix = f"{STATE}{COUNTY}"
+    return [f for f in data.get("features") or []
+            if str((f.get("properties") or {}).get("GEOID", "")).zfill(12).startswith(prefix) and f.get("geometry")]
+
+
+def num_or_none(value):
+    try:
+        v = float(value)
+    except (TypeError, ValueError):
+        return None
+    return v if math.isfinite(v) else None
+
+
+def trees():
+    """Tree canopy (share of the ground under trees) and summer heat (degrees
+    above or below the urban area's average) for block groups in the city."""
+    body, year = None, None
+    for y in (date.today().year + 1, date.today().year, date.today().year - 1, date.today().year - 2):
+        try:
+            body, year = fetch(TES.format(year=y), raw=True, timeout=300), y
+            break
+        except RuntimeError:
+            continue
+    if body is None:
+        raise RuntimeError("no Tree Equity Score download found for the last few years")
+    city = unary_union([shape(f["geometry"]) for f in arcgis_features(LAYERS["city"], where="NAME='Spokane'",
+                                                                        fields="NAME")])
+    city_m = transform(to_m, city).buffer(-30)
+    out, canopy, heat = [], [], []
+    for f in tes_rows(body):
+        geom = shape(f["geometry"])
+        if not transform(to_m, geom).intersects(city_m):
+            continue
+        p = f["properties"]
+        c, h = num_or_none(p.get("treecanopy")), num_or_none(p.get("temp_diff"))
+        if c is not None and c > 1.5:   # a percentage, not a share
+            c /= 100
+        out.append(feature(simplified(geom, 6), {
+            "geoid": str(p["GEOID"]).zfill(12),
+            "canopy": None if c is None else round(c, 3), "heat": None if h is None else round(h, 1)}))
+        canopy.append(c)
+        heat.append(h)
+    return sorted(out, key=lambda f: f["properties"]["geoid"]), {
+        "title": "Tree canopy and summer heat", "minFeatures": 100,
+        "source": f"Tree Equity Score. {year}. American Forests",
+        "sourceUrl": TES_PAGE, "vintage": str(year),
+        "measures": {
+            "canopy": {"label": "Tree canopy", "unit": "share",
+                       "breaks": [round(b, 3) for b in quantile_breaks(canopy)], "areas": sum(v is not None for v in canopy)},
+            "heat": {"label": "Summer heat", "unit": "degrees", "breaks": heat_breaks(heat),
+                     "areas": sum(v is not None for v in heat)}}}
+
+
 # -- wildfire (issue #56) -------------------------------------------------------
 
 HAZARD_LEVELS = ["Very low", "Low", "Moderate", "High", "Very high"]
@@ -833,7 +972,7 @@ def wui():
 BUILDERS = {
     "city-limits": city_limits, "historic-districts": historic_districts, "mfte": mfte, "centers": centers,
     "zoning": zoning, "tracts": tracts, "oz2": oz2, "qct": qct, "holc": holc, "transit": transit, "hpt": hpt,
-    "wildfire-hazard": wildfire_hazard, "wui": wui,
+    "wildfire-hazard": wildfire_hazard, "wui": wui, "ehd": ehd, "trees": trees,
 }
 
 
