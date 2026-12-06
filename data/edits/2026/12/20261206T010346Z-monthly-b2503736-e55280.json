@@ -1,0 +1,22 @@
+{
+  "project": "monthly-b2503736",
+  "permits": [],
+  "at": "2026-12-06T01:03:46Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "addPermits": [
+      "B2503736BLDC",
+      "B2503879BLDR",
+      "B2504017BLDR",
+      "B2504021BLDR",
+      "B2504025BLDR",
+      "B2504028BLDR",
+      "B2504033BLDR",
+      "B2504046BLDR",
+      "B2504047BLDR"
+    ]
+  },
+  "was": {},
+  "unset": [],
+  "note": "Added from the permit list (monthly permit report (Raw Data, as of 2026-08-01))"
+}
