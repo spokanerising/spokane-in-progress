@@ -217,4 +217,22 @@ check([r["id"] for r in rv] == ["e", "a"] and rv[1]["name"] == "Cook St 6-Plex" 
       and rv[1]["ai"] == "A new sixplex apartment building." and rv[1]["since"], rv)
 check(project_facts.description_html({"description": ""}) == "", "nothing without a description")
 
+# Issue 229: numbers that aren't facts about the building may be dropped.
+C = D.check
+check(C("25th Ave Apartments 8-unit walk-up apartment building.", "An eight-unit walk-up apartment building.", "25th Avenue Apartments") is None, "numbered street in the name")
+check(C("29th & Garfield Townhomes Construct 4 new townhomes.", "Four new townhouses.", "29th & Garfield Townhouses") is None, "intersection")
+check(C("Excelsior 2303 NW Blvd New 3 story building.", "A new three-story building.") is None, "NW street address")
+check(C("Clarke Ave Multi-Family 2.0 3 story building, 6 units.", "A new three-story building with six homes.", "Clarke Ave Multifamily 2.0") is None, "name matched loosely")
+check(C("New Duplex - 2018 IRC Review - New 6 Bedroom Duplex. OWNER-BUILDER: CANNOT SELL WITHIN 1 YEAR OF CO ISSUANCE.", "A new six-bedroom duplex.") is None, "years and resale boilerplate")
+check(C("Attached SFR on Parcel 36323.3001, subdivided under Z26-105FSP on 2/18/26Created as 3 bedroom.", "An attached single-family house with three bedrooms.") is None, "parcel, code, date")
+check(C("New 5 Bedroom Duplex - One Duplex with air conditioning.", "A new five-bedroom duplex with air conditioning.") is None, "One Duplex = a duplex")
+check(C("Toliver 4-plex Construct of a new 4-unit building.", "A new fourplex building.") is None, "4-unit = fourplex")
+check(C("Basement retail, L2/L3 apartments.", "Retail in the basement and apartments on the second and third levels.") is None, "L2/L3 floors")
+check(C("Each unit has x3 bedrooms.", "Each home has three bedrooms.") is None, "x3")
+# ...but real facts still have to stay.
+check(C("New 2 story duplex.", "A new duplex.") == "dropped number 2", "stories dropped from a duplex")
+check(C("New 3 story building, 2000 sq ft.", "A new three-story building.") == "dropped number 2000", "square footage isn't a year")
+check(C("New building, 1 bathroom per unit.", "A new building.") == "dropped number 1", "a digit 1 still counts")
+check(C("New 4-unit building.", "A new building.") == "dropped number 4", "unit count dropped")
+
 print(f"test_describe_ai: {ok} checks passed")
