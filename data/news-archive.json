@@ -47,254 +47,16 @@
    "https://www.spokanejournal.com/ext/resources/sitemaps/sitemap_articles_18.xml.gz",
    "https://www.spokanejournal.com/ext/resources/sitemaps/sitemap_articles_19.xml.gz",
    "https://www.spokanejournal.com/ext/resources/sitemaps/sitemap_events.xml.gz",
-   "https://www.spokanejournal.com/ext/resources/sitemaps/sitemap_directories.xml.gz"
+   "https://www.spokanejournal.com/ext/resources/sitemaps/sitemap_directories.xml.gz",
+   "https://www.spokanejournal.com/ext/resources/sitemaps/sitemap_events_upcoming.xml.gz",
+   "https://www.spokanejournal.com/ext/resources/sitemaps/sitemap_products.xml.gz"
   ],
   "fails": {
    "https://www.spokanejournal.com/ext/resources/sitemaps/sitemap_events.xml.gz": 3,
-   "https://www.spokanejournal.com/ext/resources/sitemaps/sitemap_events_upcoming.xml.gz": 2
+   "https://www.spokanejournal.com/ext/resources/sitemaps/sitemap_events_upcoming.xml.gz": 3
   },
   "finished": false,
   "queue": [
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/5255-joint-venture-buys-three-spokane-valley-apartment-complexes"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/5308-lanzce-douglass-ponders-26-story-mixed-use-tower"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/5317-seattle-investors-buy-two-multifamily-properties"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/5345-confidence-in-multifamily-market-is-strong-in-index"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/5406-christopher-morlan-architecture-takes-on-cottage-housing-project"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/5447-work-to-start-on-big-apartment-building-next-to-gu"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/5488-10-unit-apartment-project-mulled-on-north-driscoll"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/5489-several-housing-projects-here-ok-d-for-financing"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/5495-townhome-project-gears-up-on-lower-south-hill"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/5510-townhome-project-looks-to-bring-green"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/5669-new-multifamily-trade-group-forms-starts-chapter-here"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/5671-historic-jenkins-building-poised-to-add-apartments"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/5824-catholic-charities-plans-51-unit-housing-project-east-of-downtown-spokane"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/5882-another-mixed-use-building-planned-at-kendall-yards"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/5973-fire-damaged-apartment-structure-is-being-rebuilt"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/5982-apartment-project-gets-under-way-in-lake-city"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/6044-low-income-senior-housing-projects-dry-up"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/6061-senior-housing-complex-rises-in-coeur-d-alene"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/6161-housing-program-issues-funding-recommendations"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/6296-regal-arms-apartment-complex-sold-renovations-to-begin-soon"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/6316-multifamily-magnetism"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/6356-g-b-to-oversee-iconic-1909-apartment-building"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/6362-liberty-lake-developer-mulls-big-housing-projects"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/6477-more-apartments-to-rise-at-riverstone"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/6572-wandermere-glen-apartment-complex-goes-up-north-of-spokane"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/6657-mixed-use-structure-slated-to-be-built-in-perry-district"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/6658-spokane-team-set-to-expand-wsu-apartment-complex"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/6662-delaney-apartments-get-3-5-million-renovation"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/6761-apartment-complex-goes-up-on-old-tidyman-s-site-art-only"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/6856-housing-recovery-not-being-felt-by-all-report-concludes"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/6871-greenstone-seeks-permits-for-another-28-townhomes"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/6885-35-5-million-in-apartment-projects-permitted-in-spokane-valley"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/6913-housing-market-recovering-market-challenges-remain"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/6958-ml-architect-sees-spike-in-multifamily-projects"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/6989-four-story-6-million-mixed-use-project-mulled-near-gonzaga"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/6993-inland-group-kalispel-tribe-plan-23-million-housing-complex-in-airway-heights"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/7107-11-2-million-carrington-place-apartment-project-starts-in-cd-a"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/7180-solar-world-estates-apartment-complexes-to-be-auctioned"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/7232-b-of-a-helps-provide-more-than-2-6-billion-in-housing"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/7334-rudeen-development-starts-coeur-d-alene-apartment-project"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/7367-nonprofit-here-set-to-begin-two-senior-housing-projects"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/7394-timber-industry-assisted-by-the-rallying-housing-market"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/7483-lakeview-apartments-envisioned-in-cd-a-art-only"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/7535-mixed-use-project-set-at-five-mile"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/7656-144-unit-canyon-pointe-apartments-project-revisited-in-west-spokane"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/7692-greenstone-corp-subsidiary-plans-liberty-lake-apartment-complex"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/7757-rezone-approved-in-spokane-valley-for-big-apartment-complex"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/7785-workforce-housing-project-rises-art-only"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/7793-greenstone-corp-affiliate-proposes-9-5-million-apartment-complex-at-kendall-yards"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/7837-canyon-bluffs-apartment-developer-refinances-13-1-million-mortgage"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/7969-douglass-to-build-24-unit-apartment-building-here"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/7989-elk-ridge-housing-development-in-valley-re-energizes"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/8021-apartment-development-planned-north-of-central-valley-high-school"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/8026-the-wolff-co-plans-24-5-million-apartment-complex-in-spokane-valley"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/8087-whitewater-creek-proposes-tullamore-housing-projects"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/8105-wsu-housing-project-on-jensen-byrd-site-could-be-delayed-a-year"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/8166-housing-affordability-climbs-to-record-level-data-show"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/8209-urban-infill-housing-project-is-launched-near-gonzaga"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/8246-urban-infill-housing-project-is-launched-near-gonzaga"
-   },
-   {
-    "date": "2026-12-02",
-    "url": "https://www.spokanejournal.com/articles/8283-emtman-concern-to-develop-townhomes"
-   },
    {
     "date": "2026-12-02",
     "url": "https://www.spokanejournal.com/articles/8354-investors-look-to-spokane-coeur-d-alene-apartment-markets-to-boost-returns"
@@ -1568,10 +1330,7 @@
     "url": "https://www.spokanejournal.com/articles/17574-deer-park-golf-subdivision-gets-preliminary-nod"
    }
   ],
-  "todo": [
-   "https://www.spokanejournal.com/ext/resources/sitemaps/sitemap_events_upcoming.xml.gz",
-   "https://www.spokanejournal.com/ext/resources/sitemaps/sitemap_products.xml.gz"
-  ]
+  "todo": []
  },
  "The Inlander": {
   "done": [
@@ -1604,7 +1363,7 @@
   ],
   "fails": {
    "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-01-14": 2,
-   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-03-03": 1,
+   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-03-03": 2,
    "https://www.inlander.com/tncms/sitemap/editorial.xml?year=2026": 1
   },
   "finished": false,
