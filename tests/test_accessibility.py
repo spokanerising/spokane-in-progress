@@ -103,6 +103,13 @@ def editor(pg):
     pg.goto(f"{SITE}/?p={detailed['id']}"); pg.wait_for_selector("[data-edit-project]", state="attached"); pg.wait_for_timeout(300)
     pg.locator("[data-edit-project]:visible").first.click(); pg.wait_for_selector("dialog.editor[open]"); pg.wait_for_timeout(300)
 
+def charts_settings(pg):
+    # The chart builder's settings, with a filter open; on phones, in their sheet (issue 217).
+    goto("/charts/?f_stage=Applied", "#plot svg")(pg)
+    if pg.locator("#sheet-open").is_visible():
+        pg.click("#sheet-open"); pg.wait_for_timeout(400)
+    pg.click("#chips [data-edit=stage]"); pg.wait_for_timeout(300)
+
 STATES = {
     "map": home,
     "list": goto("/?view=list", ".card"),
@@ -115,6 +122,9 @@ STATES = {
     "district": goto("/?district=2", ".card"),
     "about": goto("/about.html"),
     "stats": goto("/stats.html", "#chart-size .chart__tools"),
+    "charts": goto("/charts/", "#plot svg"),
+    "charts-heatmap": goto("/charts/?by=hood&split=type&type=heatmap&n=all", "#plot table"),
+    "charts-settings": charts_settings,
     "glossary": goto("/glossary.html"),
     "privacy": goto("/privacy.html"),
     "404": goto("/no-such-page"),

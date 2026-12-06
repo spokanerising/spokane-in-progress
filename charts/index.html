@@ -60,7 +60,13 @@
   <p class="builder__intro">Count Spokane’s housing pipeline your way, by neighborhood, zoning, incentive and more. Write your own headline, then download the chart or share a link to it.</p>
 
   <div class="builder__grid">
-    <form class="builder__controls" id="controls" aria-label="Chart settings" novalidate>
+    <div class="bsheetbar" id="sheetbar">
+      <button type="button" class="button" id="sheet-open" aria-expanded="false" aria-controls="controls">Edit chart</button>
+      <span class="bsheetbar__sum" id="sheet-sum"></span>
+    </div>
+    <div class="bscrim" id="scrim" hidden></div>
+    <form class="builder__controls" id="controls" aria-label="Chart settings" tabindex="-1" novalidate>
+      <div class="bsheet__head"><h2 class="bsheet__title">Chart settings</h2><button type="button" class="button" id="sheet-done">Done</button></div>
       <fieldset class="bfield">
         <legend class="bfield__label">1 · Count</legend>
         <div class="measure bfield__measure" role="group" aria-label="Count">
@@ -98,15 +104,16 @@
 
     <div class="builder__out">
       <figure class="builder__chart" id="figure" aria-labelledby="hed">
-        <p class="builder__hint">The headline, subtitle and note are yours to edit</p>
-        <h2 class="builder__hed" id="hed" contenteditable="plaintext-only" spellcheck="true" aria-label="Chart headline (you can edit it)"></h2>
-        <p class="builder__sub" id="sub" contenteditable="plaintext-only" spellcheck="true" aria-label="Chart subtitle (you can edit it)"></p>
+        <p class="builder__hint" id="edit-hint">The headline, subtitle and note are yours to edit</p>
+        <h2 class="builder__hed" id="hed" contenteditable="plaintext-only" spellcheck="true" aria-describedby="edit-hint"></h2>
+        <p class="builder__sub" id="sub" role="textbox" contenteditable="plaintext-only" spellcheck="true" aria-label="Chart subtitle"></p>
         <p class="builder__reset" id="text-reset" hidden><button type="button" class="linkbtn">Use the suggested headline and subtitle</button></p>
         <ul class="legend legend--small" id="legend" aria-label="Key"></ul>
         <div class="builder__plot" id="plot"><p class="builder__loading">Loading the latest numbers…</p></div>
-        <p class="builder__note" id="note" contenteditable="plaintext-only" spellcheck="true" data-placeholder="Add a note (optional)" aria-label="Chart note (optional, you can edit it)"></p>
+        <p class="builder__note" id="note" role="textbox" contenteditable="plaintext-only" spellcheck="true" data-placeholder="Add a note (optional)" aria-label="Chart note (optional)"></p>
         <div class="builder__locked" id="locked"></div>
       </figure>
+      <p class="visually-hidden" id="status" aria-live="polite"></p>
       <div class="builder__tools">
         <p class="builder__dl">Download: <button type="button" class="linkbtn" data-dl="png">image</button> · <button type="button" class="linkbtn" data-dl="svg">SVG</button> · <button type="button" class="linkbtn" data-dl="csv">data (CSV)</button></p>
         <div class="builder__link">
