@@ -49,6 +49,17 @@
         </table>
       </section>
 
+      <section class="admin__group" data-group="desc" id="desc-group" hidden>
+        <h2 class="admin__grouphead"><button type="button" aria-expanded="true">AI descriptions <span class="admin__n"></span></button>
+          <span class="admin__gnote">New this fortnight: city descriptions an AI model tidied (issue 204). Looks right clears one;
+          Use city text puts the city's words back for good. To write your own, use the pencil on the project.</span></h2>
+        <table class="admin__table admin__table--desc">
+          <thead><tr><th scope="col">Project</th><th scope="col">On the site now · <span class="admin__muted">the city's text</span></th>
+            <th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+          <tbody id="desc-rows"></tbody>
+        </table>
+      </section>
+
       <section class="admin__group" data-group="sepa" id="sepa-group" hidden>
         <h2 class="admin__grouphead"><button type="button" aria-expanded="true">Checklist differences <span class="admin__n"></span></button>
           <span class="admin__gnote">Where a SEPA checklist disagrees with the map. Use takes the checklist's number; Keep keeps the map's.</span></h2>
@@ -235,8 +246,8 @@
 
   // ---- Counts, filter chips and the tabs' lines ----------------------------------------------
   // Needs you holds one group per kind of decision, in this order.
-  const ORDER = ["units", "part", "likely", "sepa", "reports", "contract", "sure", "file", "check", "pin", "count", "orphan", "fix", "hand"];
-  const SHORT = { units: "Unit updates", part: "Part of a project", file: "Part of your file", sure: "Would publish", likely: "Ready",
+  const ORDER = ["units", "part", "likely", "sepa", "reports", "contract", "sure", "desc", "file", "check", "pin", "count", "orphan", "fix", "hand"];
+  const SHORT = { desc: "AI descriptions", units: "Unit updates", part: "Part of a project", file: "Part of your file", sure: "Would publish", likely: "Ready",
     sepa: "Checklist differences", reports: "Missing reports", contract: "From a contract", orphan: "Points nowhere", check: "Is it housing?", pin: "No pin", count: "No home count",
     fix: "Fix the file", hand: "Needs a hand" };
   const counts = { due: null, errors: null, notes: null, stale: 0 };
@@ -249,21 +260,22 @@
     const all = [...$("cands").querySelectorAll(".admin__group")], sorted = [...all].sort((x, y) => ORDER.indexOf(x.dataset.group) - ORDER.indexOf(y.dataset.group));
     if (sorted.some((g, i) => g !== all[i])) sorted.forEach((g) => $("cands").appendChild(g));   // reading order = what you see
     if (!gs.some((g) => g.dataset.group === filter)) filter = "all";
-    let decide = 0, sure = 0;
+    let decide = 0, sure = 0, check = 0;
     const chips = gs.map((g) => {
       const k = g.dataset.group, n = openIn(g);
       g.querySelector(".admin__n").textContent = n;
       g.classList.toggle("is-filtered", filter !== "all" && filter !== k);
-      if (k === "sure") sure += n; else decide += n;
+      if (k === "sure") sure += n; else if (k === "desc") check += n; else decide += n;
       return `<button type="button" class="admin__chip" data-f="${k}" aria-pressed="${filter === k}">${SHORT[k]}<b>${n}</b></button>`;
     });
     const focused = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.f;
-    $("chips").innerHTML = gs.length ? `<button type="button" class="admin__chip" data-f="all" aria-pressed="${filter === "all"}">All<b>${decide + sure}</b></button>${chips.join("")}` : "";
+    $("chips").innerHTML = gs.length ? `<button type="button" class="admin__chip" data-f="all" aria-pressed="${filter === "all"}">All<b>${decide + sure + check}</b></button>${chips.join("")}` : "";
     if (focused) $("chips").querySelector(`[data-f="${focused}"]`)?.focus();
     $("cands-empty").hidden = !loaded || gs.length > 0;
     $("cands-empty").textContent = "Nothing needs you.";
     $("n-needs").textContent = decide || "";
-    $("s-needs").textContent = decide || sure ? `to decide${sure ? ` · plus ${sure} that would publish` : ""}` : loaded ? "Nothing to decide" : "Loading…";
+    const extra = [sure ? `${sure} that would publish` : "", check ? `${plural(check, "AI description", "AI descriptions")} to check` : ""].filter(Boolean).join(", ");
+    $("s-needs").textContent = decide || extra ? `${decide ? "to decide" : "Nothing to decide"}${extra ? ` · plus ${extra}` : ""}` : loaded ? "Nothing to decide" : "Loading…";
     if (counts.due !== null) {
       $("n-upload").textContent = counts.due || "";
       $("s-upload").textContent = [counts.due ? `${plural(counts.due, "report", "reports")} due` : "Every report is in",
@@ -572,6 +584,45 @@
         later(b.closest("tr"), `u:${u.id}:${u.city}`, "Keeping yours", `Kept ${u.yours.toLocaleString()} after the next build`,
           (k) => post("/api/edit", { project: u.id, name: u.name, set: { units: u.yours }, was: { units: u.city },
             note: `Kept my unit count over the city's ${u.city}` }, k));
+      });
+    }
+  } catch {}
+  tally();
+
+  // ---- AI descriptions (issue 204, phase 2): check the model's rewrites ---------------------
+  // Rewrites first made in the last 14 days. Looks right only clears the row
+  // here; Use city text saves an edit, so the model never touches it again.
+  const descRows = $("desc-rows");
+  try {
+    const since = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
+    const all = await get("/data/description-review.json");
+    forget("d:", new Set(all.map((d) => `d:${d.id}:${d.since}`)));
+    const fresh = all.filter((d) => d.since >= since);
+    if (fresh.length) {
+      $("desc-group").hidden = false;
+      descRows.innerHTML = fresh.map((d) => {
+        const was = done[`d:${d.id}:${d.since}`];
+        return `<tr class="admin__row${was ? " is-done" : ""}">
+          <td><a href="/p/${encodeURIComponent(d.id)}/">${esc(d.name)}</a><small>${isDate(d.since) ? esc(nice(d.since)) : ""}</small></td>
+          <td><span class="admin__ai">${esc(d.ai)}</span><small>${esc(d.city)}</small></td>
+          <td class="admin__act">${was ? `<span class="admin__state">${esc(was)}</span>`
+            : `<button type="button" class="btn" data-ok="${esc(d.id)}">Looks right</button>
+               <button type="button" class="btn" data-city="${esc(d.id)}"${off}>Use city text</button>`}</td></tr>`;
+      }).join("");
+      descRows.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-ok], [data-city]");
+        if (!b || b.disabled) return;
+        const d = fresh.find((x) => x.id === (b.dataset.ok || b.dataset.city)), id = `d:${d.id}:${d.since}`, row = b.closest("tr");
+        if (b.dataset.ok) {
+          remember(id, "Looks right");
+          row.classList.add("is-done");
+          row.querySelector(".admin__act").innerHTML = `<span class="admin__state">Looks right</span>`;
+          tally();
+          return;
+        }
+        later(row, id, "Using the city's text", "City text after the next build",
+          (k) => post("/api/edit", { project: d.id, name: d.name, set: { description: d.city }, was: { description: d.ai },
+            note: "Used the city's description instead of the AI rewrite" }, k));
       });
     }
   } catch {}

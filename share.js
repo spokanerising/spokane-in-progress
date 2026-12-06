@@ -516,4 +516,18 @@
     projectUrl, hoodUrl, districtUrl, PROJECT_COLUMNS, projectsCsv, projectsGeoJson,
     menu, closeMenu, share,
   };
+  // ---- AI-tidied descriptions (issue 204) ----------------------------------------
+  //
+  // The sparkle after a description shows and hides the city's own text.
+  // Delegated, so it works on project pages and in the map's panel, which
+  // is filled in after this script runs.
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest(".aimark");
+    if (!b) return;
+    const box = document.getElementById(b.getAttribute("aria-controls"));
+    if (!box) return;
+    const open = b.getAttribute("aria-expanded") !== "true";
+    b.setAttribute("aria-expanded", String(open));
+    box.hidden = !open;
+  });
 })();

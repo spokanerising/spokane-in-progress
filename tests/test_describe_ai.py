@@ -166,7 +166,7 @@ def ask2(model, msgs):
     return "NAME: Elm Fourplex\nTEXT: A new two-story building with four homes."
 ps = build_projects()
 ask3 = ask2
-n = D.apply(ps, ask3, cache_path=cpath, log=lambda *a: None)
+n = D.apply(ps, ask3, cache_path=cpath, review_path=None, log=lambda *a: None)
 check(n == 2, n)
 check(ps[0]["description"] == "A new sixplex apartment building." and ps[0]["descriptionCity"].startswith("Cook St 6-Plex"), ps[0])
 check(ps[0]["name"] == "Cook St 6-Plex", "a clear name replaces an address-only name")
@@ -178,15 +178,15 @@ check(ps[4]["name"] == "3 W Elm St" and ps[4]["description"] == "A new two-story
 # Next build: everything from the cache, nothing sent, even without a key.
 sent.clear()
 ps = build_projects()
-D.apply(ps, None, cache_path=cpath, log=lambda *a: None)
+D.apply(ps, None, cache_path=cpath, review_path=None, log=lambda *a: None)
 check(not sent and ps[0]["description"] == "A new sixplex apartment building.", "cache only without a key")
 # Your later edit wins over an earlier rewrite; clearing it brings the rewrite back.
 ps = build_projects(); ps[0]["description"] = "Typed by Anthony."; ps[0]["edited"] = ["description"]
-D.apply(ps, ask3, cache_path=cpath, log=lambda *a: None)
+D.apply(ps, ask3, cache_path=cpath, review_path=None, log=lambda *a: None)
 check(ps[0]["description"] == "Typed by Anthony." and "descriptionCity" not in ps[0], "edit after the rewrite wins")
 # A stale descriptionCity from a previous build is cleared.
 ps = build_projects(); ps[1]["descriptionCity"] = "old"
-D.apply(ps, None, cache_path=cpath, log=lambda *a: None)
+D.apply(ps, None, cache_path=cpath, review_path=None, log=lambda *a: None)
 check("descriptionCity" not in ps[1], "stale city text cleared")
 # Limits: no more than BUILD_CALLS a build; a Cloudflare refusal stops asking but keeps the cache.
 notes = []
@@ -203,9 +203,18 @@ check("stopped asking: Cloudflare 429" in notes[-1], notes[-1])
 
 # The page: a fold with the city's words, only when the text was rewritten.
 import project_facts
-html = project_facts.description_html({"description": "A new sixplex.", "descriptionCity": "Cook St 6-Plex <New>"})
-check('<p class="pdesc">A new sixplex.</p>' in html and "<details class=\"pdesc__city\">" in html and "Cook St 6-Plex &lt;New&gt;" in html, html)
-check("details" not in project_facts.description_html({"description": "Same.", "descriptionCity": "Same."}), "no fold when nothing changed")
+html = project_facts.description_html({"id": "city-b1", "description": "A new sixplex.", "descriptionCity": "Cook St 6-Plex <New>"})
+check(html.startswith('<p class="pdesc">A new sixplex.<button type="button" class="aimark" aria-expanded="false" aria-controls="pdesc-city-city-b1"')
+      and 'aria-label="Tidied by an AI model' in html and '<p class="pdesc__city" id="pdesc-city-city-b1" hidden>' in html
+      and "Cook St 6-Plex &lt;New&gt;" in html, html)
+check("aimark" not in project_facts.description_html({"description": "Same.", "descriptionCity": "Same."}), "no sparkle when nothing changed")
+
+# The review list for /admin/.
+rp = os.path.join(tmp2, "review.json")
+D.apply(build_projects(), None, cache_path=cpath, review_path=rp, log=lambda *a: None)
+rv = json.load(open(rp))
+check([r["id"] for r in rv] == ["e", "a"] and rv[1]["name"] == "Cook St 6-Plex" and rv[1]["city"].startswith("Cook St 6-Plex New")
+      and rv[1]["ai"] == "A new sixplex apartment building." and rv[1]["since"], rv)
 check(project_facts.description_html({"description": ""}) == "", "nothing without a description")
 
 print(f"test_describe_ai: {ok} checks passed")

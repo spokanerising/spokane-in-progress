@@ -106,6 +106,12 @@ json.dump(REPORTS, open(os.path.join(site, "data", "report-status.json"), "w"))
 json.dump([{"id": "some-project", "name": "Dalke Commons", "yours": 44, "city": 52, "since": "2026-12-01",
             "source": "city permit report", "editedAt": "2026-11-27T10:00:00Z"}],
           open(os.path.join(site, "data", "unit-updates.json"), "w"))
+# AI descriptions (issue 204): two new this fortnight, one too old to list.
+_today = _dt.date.today().isoformat()
+json.dump([{"id": "desc-a", "name": "Cook St Sixplex", "ai": "A new sixplex apartment building.", "city": "Cook St 6-Plex New 6-Plex apartment building.", "since": _today},
+           {"id": "desc-b", "name": "Riverpoint", "ai": "A new five-story apartment building with 64 homes.", "city": "New 5 Story Apartment Building 64 Residences.", "since": _today},
+           {"id": "desc-old", "name": "Old One", "ai": "Old.", "city": "OLD.", "since": "2026-01-01"}],
+          open(os.path.join(site, "data", "description-review.json"), "w"))
 # Accela exports (issue 158)
 json.dump({"types": {"Commercial Building New": {"records": 1120, "asOf": "2026-12-04"},
                      "SEPA Review": {"records": 151, "asOf": "2026-09-01"}}, "files": {}},
@@ -656,16 +662,16 @@ with sync_playwright() as pw:
     # To review (issues 124, 145): one table, grouped by what to decide.
     heads = pg.eval_on_selector_all("#cands .admin__grouphead button", "bs => bs.map(b => b.textContent.trim())")
     check(heads == ["Unit updates 1", "Part of a project on the map? 1", "Ready to approve 1", "Checklist differences 1", "Missing reports 2",
-                    "Added from a contract 1", "Would publish on their own 1", "No pin yet 2", "Edits that point nowhere 1", "Fix a file 1"], heads)
+                    "Added from a contract 1", "Would publish on their own 1", "AI descriptions 2", "No pin yet 2", "Edits that point nowhere 1", "Fix a file 1"], heads)
     chips = pg.eval_on_selector_all("#chips [data-f]", "bs => bs.map(b => b.dataset.f)")
-    check(chips == ["all", "units", "part", "likely", "sepa", "reports", "contract", "sure", "pin", "orphan", "fix"], chips)
+    check(chips == ["all", "units", "part", "likely", "sepa", "reports", "contract", "sure", "desc", "pin", "orphan", "fix"], chips)
     pg.click('#chips [data-f="part"]')
     shown = pg.eval_on_selector_all("#cands .admin__group", "gs => gs.filter(g => g.offsetParent).map(g => g.dataset.group)")
     check(shown == ["part"] and pg.get_attribute('#chips [data-f="part"]', "aria-pressed") == "true", f"a chip filters {shown}")
     pg.click('#chips [data-f="all"]')
     check("Dry run" in pg.inner_text("#cands") and "around Dec. 16" in pg.inner_text("#cands"), "dry run said")
     check(pg.locator("text=Unplaced File").is_hidden(), "fix a file starts closed")
-    check(pg.inner_text("#n-needs") == "11" and pg.inner_text("#s-needs") == "to decide · plus 1 that would publish", (pg.inner_text("#n-needs"), pg.inner_text("#s-needs")))
+    check(pg.inner_text("#n-needs") == "11" and pg.inner_text("#s-needs") == "to decide · plus 1 that would publish, 2 AI descriptions to check", (pg.inner_text("#n-needs"), pg.inner_text("#s-needs")))
     kodiak = pg.locator('#cands tr[data-key="B2503736BLDC"]')
     check("Part of Dalke Commons?" in kodiak.text_content() and "Kodiak Lacey Townhouses" in kodiak.text_content(), kodiak.text_content())
     check(pg.locator("#d-B2503736BLDC").is_hidden(), "details start closed")
@@ -691,7 +697,7 @@ with sync_playwright() as pw:
     check(sent["name"] == "Khinda 4-unit Apartments" and sent["permits"] == "B2610907BLDC" and sent["parcelId"] == "35084.1234"
           and sent["units"] == 3 and sent["status"] == "Approved" and sent["statusUpdated"] == "2026-07-27"
           and sent["sourceUrls"] == ["https://example.gov/r.pdf"], f"approve sent {sent}")
-    check(pg.inner_text("#n-needs") == "11" and pg.inner_text("#s-needs") == "to decide", "approving a dry-run row counts down 'would publish'")
+    check(pg.inner_text("#n-needs") == "11" and pg.inner_text("#s-needs") == "to decide · plus 2 AI descriptions to check", "approving a dry-run row counts down 'would publish'")
     pg.click('[data-act="merge"][data-key="B2503736BLDC"]')
     pg.wait_for_function("document.querySelector('tr[data-key=B2503736BLDC]').classList.contains('is-done')")
     check(posts[-1]["project"] == "some-project" and posts[-1]["set"] == {"addPermits": ["B2503736BLDC", "B2503879BLDR"]},
@@ -749,10 +755,24 @@ with sync_playwright() as pw:
     check(posts[-1] == {"project": "some-project", "name": "Dalke Commons", "set": {"units": 44}, "was": {"units": 52},
                         "note": "Kept my unit count over the city's 52"}, f"keep sent {posts[-1]}")
     check(pg.inner_text('#chips [data-f="units"] b') == "0", "the chip counts it down")
+
+    # AI descriptions (issue 204): the rewrite over the city's text; Looks right
+    # just clears it here; Use city text saves the city's words as your edit.
+    rows = pg.inner_text("#desc-rows")
+    check("A new sixplex apartment building." in rows and "Cook St 6-Plex New 6-Plex" in rows and "Old One" not in rows, rows)
+    n = len(posts)
+    pg.click('[data-ok="desc-a"]')
+    check(len(posts) == n and "Looks right" in pg.inner_text("#desc-rows tr:first-child"), "looks right sends nothing")
+    pg.click('[data-city="desc-b"]')
+    pg.wait_for_function("document.querySelectorAll('#desc-rows tr.is-done').length === 2")
+    check(posts[-1] == {"project": "desc-b", "name": "Riverpoint", "set": {"description": "New 5 Story Apartment Building 64 Residences."},
+                        "was": {"description": "A new five-story apartment building with 64 homes."},
+                        "note": "Used the city's description instead of the AI rewrite"}, f"city text sent {posts[-1]}")
+    check(pg.inner_text('#chips [data-f="desc"] b') == "0", "the AI chip counts down")
     pg.reload()
     pg.wait_for_selector('tr[data-key="B2610907BLDC"]')
     pg.wait_for_selector("#rep-rows tr.is-done", state="attached")   # the report list loads after the permits
-    check(pg.locator("tr.is-done").count() == 8 and "Skipped" in pg.inner_text('tr[data-key="B25M0067PDEV"]'), f"done rows stay done after a reload {pg.eval_on_selector_all('tr.is-done', 'rs => rs.map(r => r.dataset.key || r.id || r.parentNode.id)')}")
+    check(pg.locator("tr.is-done").count() == 10 and "Skipped" in pg.inner_text('tr[data-key="B25M0067PDEV"]'), f"done rows stay done after a reload {pg.eval_on_selector_all('tr.is-done', 'rs => rs.map(r => r.dataset.key || r.id || r.parentNode.id)')}")
     pg.evaluate("localStorage.removeItem('sip-admin-done')")
     pg.evaluate("localStorage.setItem('sip-editor', '1')")
     pg.goto(f"{SITE}/admin/")

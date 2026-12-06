@@ -38,6 +38,7 @@ PROMPT_VERSION = "3"
 # Qwen3 30B was retired by Cloudflare on Nov. 20, 2026; Gemma 4 26B is the similar-cost stand-in.
 MODELS = ["@cf/meta/llama-3.1-8b-instruct-fp8-fast", "@cf/google/gemma-4-26b-a4b-it"]
 CACHE = os.path.join("data", "description-rewrites.json")
+REVIEW = os.path.join("data", "description-review.json")   # /admin/'s "AI descriptions" (phase 2)
 OUT = os.path.join("data", "description-dry-run")
 BUILD_MODEL = "@cf/google/gemma-4-26b-a4b-it"
 MAX_CALLS = 1500          # per run, per model: well inside Cloudflare's free daily allowance
@@ -383,7 +384,7 @@ def rewrite(p, model, cache, ask=cloudflare, budget=None):
 
 # ---------------------------------------------------------------- the build
 
-def apply(projects, ask=None, model=BUILD_MODEL, cache_path=CACHE, log=print, clock=time.monotonic):
+def apply(projects, ask=None, model=BUILD_MODEL, cache_path=CACHE, log=print, clock=time.monotonic, review_path=REVIEW):
     """Phase 1, called by build.py: give each eligible project its rewrite.
     Cached rewrites are used even without a Cloudflare key; new or changed
     text is sent only when the key is set, up to BUILD_CALLS and BUILD_SECONDS
@@ -395,7 +396,7 @@ def apply(projects, ask=None, model=BUILD_MODEL, cache_path=CACHE, log=print, cl
         ask = cloudflare
     cache = load_cache(cache_path)
     budget = [BUILD_CALLS if ask else 0]
-    start, used, sent, stopped = clock(), 0, 0, None
+    start, used, sent, stopped, review = clock(), 0, 0, None, []
     for p in projects:
         p.pop("descriptionCity", None)
         if not eligible(p):
@@ -413,6 +414,8 @@ def apply(projects, ask=None, model=BUILD_MODEL, cache_path=CACHE, log=print, cl
         sent += before - budget[0]
         if r.get("reason") or not r.get("output"):
             continue
+        review.append({"id": p.get("id"), "name": p.get("name"), "ai": r["output"], "city": p["description"],
+                       "since": r.get("at") or datetime.date.today().isoformat()})
         p["descriptionCity"] = p["description"]
         p["description"] = r["output"]
         used += 1
@@ -420,6 +423,14 @@ def apply(projects, ask=None, model=BUILD_MODEL, cache_path=CACHE, log=print, cl
         if r.get("name") and looks_like_address(p.get("name")) and "name" not in edited:
             p["name"] = r["name"]
     save_cache(cache, cache_path)
+    for item in review:                     # the name as the site shows it, after any taken from the text
+        item["name"] = next((p.get("name") for p in projects if p.get("id") == item["id"]), item["name"])
+    if review_path:
+        with open(review_path, "w", encoding="utf-8") as f:
+            review.sort(key=lambda x: (x["name"] or "").lower())
+            review.sort(key=lambda x: x["since"], reverse=True)   # newest first, then by name
+            json.dump(review, f, indent=1, ensure_ascii=False)
+            f.write("\n")
     note = f"Descriptions: {used} rewritten by {model.split('/')[-1]} ({sent} sent today)"
     if stopped:
         note += f"; stopped asking: {stopped}"

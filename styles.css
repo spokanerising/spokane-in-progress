@@ -2336,10 +2336,18 @@ body[data-mapkeys="on"] .keyhint { display: block; }
 }
 /* The project description is reading text, so it takes the serif (issue #42). */
 .pdesc { margin: 0 0 4px; font-family: var(--deck); font-weight: var(--deck-weight); font-size: var(--fs-body); line-height: 1.6; color: var(--ink-2); }
-/* The city's own words under an AI-tidied description (issue 204). */
-.pdesc__city { margin: 0 0 8px; font-size: var(--fs-sm); line-height: 1.45; color: var(--muted); }
-.pdesc__city summary { cursor: pointer; width: fit-content; }
-.pdesc__city p { margin: 4px 0 0; color: var(--ink-2); }
+/* The sparkle after an AI-tidied description, and the city's own words it
+   reveals (issue 204; toggled by share.js). 24px target, 14px mark. */
+.aimark {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; margin: 0 0 0 2px; padding: 0; vertical-align: -5px;
+  border: 0; border-radius: 50%; background: none; color: var(--link); cursor: pointer;
+}
+.aimark:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.aimark[aria-expanded="true"] { color: var(--ink); }
+.pdesc__city { margin: 2px 0 8px; padding-left: 10px; border-left: 2px solid var(--rule);
+  font-size: var(--fs-sm); line-height: 1.45; color: var(--ink-2); }
+.pdesc__city span { color: var(--muted); }
 
 /* Key numbers under the standfirst (#88): big bold sans numbers over small caps labels. */
 .pstats {
@@ -3831,6 +3839,13 @@ html:has(.chartkey) { scroll-padding-top: 84px; }
 .admin__how > summary { color: var(--link); font-weight: 600; cursor: pointer; }
 .admin__table--units thead th:first-child { width: 44%; }
 .admin__table--units .admin__row td:first-child { padding-left: 0; }
+/* AI descriptions (issue 204): the rewrite on top, the city's words under it. */
+.admin__table--desc thead th:first-child { width: 24%; }
+.admin__table--desc thead th:last-child { width: 220px; }
+.admin__table--desc .admin__row td:first-child { padding-left: 0; }
+.admin__table--desc td small { display: block; margin-top: 4px; color: var(--muted); font-size: var(--fs-sm); line-height: 1.4; }
+.admin__table--desc .admin__act { white-space: nowrap; }
+.admin__muted { color: var(--muted); font-weight: 400; }
 
 /* ---------- the lean panel and Full details (issue 164) ---------- */
 .pby { margin: 4px 0 0; font-size: var(--fs-ui); line-height: 1.45; color: var(--ink-2); }

@@ -772,19 +772,25 @@ class Links:
 
 
 
+SPARKLE = ('<svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="currentColor">'
+           '<path d="M8 1c.6 3.8 3.2 6.4 7 7-3.8.6-6.4 3.2-7 7-.6-3.8-3.2-6.4-7-7 3.8-.6 6.4-3.2 7-7z"/></svg>')
+
+
 def description_html(p):
     """The description; when an AI model rewrote the city's text (issue 204),
-    a small fold underneath shows the city's own words."""
+    a small sparkle after it shows the city's own words when pressed
+    (share.js does the toggling, on pages and in the map's panel)."""
     d = p.get("description")
     if not d:
         return ""
-    out = f'<p class="pdesc">{e(d)}</p>'
     city = p.get("descriptionCity")
-    if city and city != d:
-        out += ('<details class="pdesc__city"><summary>Tidied by an AI model. '
-                'Show the city’s original text</summary>'
-                f'<p>{e(city)}</p></details>')
-    return out
+    if not city or city == d:
+        return f'<p class="pdesc">{e(d)}</p>'
+    cid = "pdesc-city-" + re.sub(r"[^\w-]", "", str(p.get("id") or "x"))
+    label = "Tidied by an AI model. Show the city’s original text"
+    return (f'<p class="pdesc">{e(d)}<button type="button" class="aimark" aria-expanded="false" '
+            f'aria-controls="{cid}" aria-label="{label}" title="{label}">{SPARKLE}</button></p>'
+            f'<p class="pdesc__city" id="{cid}" hidden><span>The city’s text, before an AI model tidied it:</span> {e(city)}</p>')
 
 def body(p, links, meta=None, built_at="", today="", extra=None):
     """The project's facts from the kicker's line down to the foot, as HTML.
