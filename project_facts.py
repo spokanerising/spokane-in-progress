@@ -771,6 +771,21 @@ class Links:
         return (f'<a href="/by/{e(s)}/">{e(name)}</a> <small class="prov">{n} projects</small>' if n > 1 else e(name))
 
 
+
+def description_html(p):
+    """The description; when an AI model rewrote the city's text (issue 204),
+    a small fold underneath shows the city's own words."""
+    d = p.get("description")
+    if not d:
+        return ""
+    out = f'<p class="pdesc">{e(d)}</p>'
+    city = p.get("descriptionCity")
+    if city and city != d:
+        out += ('<details class="pdesc__city"><summary>Tidied by an AI model. '
+                'Show the city’s original text</summary>'
+                f'<p>{e(city)}</p></details>')
+    return out
+
 def body(p, links, meta=None, built_at="", today="", extra=None):
     """The project's facts from the kicker's line down to the foot, as HTML.
     Returns (lead, sections, foot): the top block, the spec sections and the
@@ -858,7 +873,7 @@ def body(p, links, meta=None, built_at="", today="", extra=None):
         "track": stage_track(p),
         "places": place_links(p),
         "doc": doc,
-        "description": f'<p class="pdesc">{e(p["description"])}</p>' if p.get("description") else "",
+        "description": description_html(p),
     }
     # Order (issue 164): the project's own story first, then the place, then news.
     sections = "".join([

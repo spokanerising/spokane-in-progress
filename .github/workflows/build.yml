@@ -46,6 +46,10 @@ jobs:
       # is a variable, since it ends up in projects.json for the browser.
       GOOGLE_MAPS_KEY: ${{ secrets.GOOGLE_MAPS_KEY }}
       GOOGLE_MAPS_EMBED_KEY: ${{ vars.GOOGLE_MAPS_EMBED_KEY }}
+      # Description rewrites (describe_ai.py, #204). Optional: without them
+      # the build uses rewrites already cached and sends nothing new.
+      CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
+      CF_ACCOUNT_ID: ${{ vars.CF_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@v7
         with:

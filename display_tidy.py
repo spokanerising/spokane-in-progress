@@ -107,6 +107,20 @@ def sentence(text):
     return text
 
 
+SMALL = "zero one two three four five six seven eight nine".split()
+
+
+def ap_number(n):
+    """AP style for descriptions (issue 204): one through nine spelled out, 10 and up as numerals."""
+    return SMALL[n] if isinstance(n, int) and 0 <= n <= 9 else f"{n:,}" if isinstance(n, int) else str(n)
+
+
+def article(word):
+    """"a" or "an" before a number word or numeral: an eight-lot, an 11-lot, an 18-lot, an 80-lot."""
+    w = str(word).lower()
+    return "an" if w.startswith("eight") or w[:1] == "8" or re.match(r"^(11|18)(\D|$)", w) else "a"
+
+
 def tidy_description(text):
     """City descriptions from several permits arrive joined with ' / '. Each part
     becomes its own sentence, and repeats are dropped."""
