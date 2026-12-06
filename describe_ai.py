@@ -91,14 +91,28 @@ PLEX = {"duplex": 2, "triplex": 3, "fourplex": 4, "quadplex": 4, "fiveplex": 5, 
         "sevenplex": 7, "eightplex": 8}
 
 
+PLEX_WORD = {2: "duplex", 3: "triplex", 4: "fourplex", 5: "fiveplex", 6: "sixplex", 7: "sevenplex", 8: "eightplex"}
+
+
 def not_counts(text):
     """Lower-cased text without the "numbers" that aren't counts: "one-family"
-    (= single-family) and "one" as a pronoun ("one with 12 homes")."""
+    (= single-family) and "one" as a pronoun ("one with 12 homes"). "4-unit" and "4 plex" become "fourplex", so a
+    rewrite that says "fourplex" keeps the fact. "L2" (a floor) is level 2,
+    "x3" is 3."""
     t = (text or "").lower()
     t = re.sub(r"\bone[- ]family\b", "single-family", t)
     t = re.sub(r"\b(" + "|".join(WORDS) + r")\s*\(\d+\)", r"\1", t)     # legal style: "two (2)"
-    t = re.sub(r"\b[a-z]+-\d+\b", " ", t)                                   # codes like OT-FIRE-26
+    t = re.sub(r"\b[a-z]+\d*-\d+[a-z]*\b", " ", t)                         # codes like OT-FIRE-26, Z26-105FSP
+    t = re.sub(r"\b([2-8])[- ]?(?:units?|plex(?:es)?)\b", lambda m: PLEX_WORD[int(m.group(1))], t)
+    t = re.sub(r"\bl(\d)\b", r"level \1", t)
+    t = re.sub(r"\bx(\d+)\b", r"\1", t)
     return re.sub(r"\bone(?=\s+(with|of|and|another|each)\b)", " ", t)
+
+
+def only_bare_one(text):
+    """True when the text's only 1 is the plain word "one", which reads the
+    same as "a" ("One Duplex" = "a duplex"), so it may come or go."""
+    return "1" in numbers(text) and "1" not in numbers(re.sub(r"\bone\b(?!-)", " ", text, flags=re.I))
 
 
 def numbers(text):
@@ -180,18 +194,47 @@ def looks_like_address(name):
     return bool(re.match(r"^\d+\s+\w", (name or "").strip()))
 
 
-STREET = r"\d{1,6}\s+(?:[NSEW]|north|south|east|west)\.?\s+\w+(?:\s+(?:st|street|ave|avenue|rd|road|blvd|ln|lane|ct|court|dr|drive|pl|place|way|trail|pkwy)\b\.?)?"
+SUFFIX = r"(?:st|street|ave|avenue|rd|road|blvd|ln|lane|ct|court|dr|drive|pl|place|way|trail|pkwy)"
+STREET = r"\d{1,6}\s+(?:[NSEW]|NE|NW|SE|SW|north|south|east|west)\.?\s+\w+(?:\s+" + SUFFIX + r"\b\.?)?"
+# Street names by number ("25th Ave", "29th & Garfield"), with no house number.
+ORDINAL_STREET = r"\b\d+(?:st|nd|rd|th)(?=\s+(?:" + SUFFIX + r"\b|&|and\b))"
+# What the model is told to cut, or may leave out, so a number in it is no
+# loss: dates and years, parcel numbers, lot and plan numbers in a plat
+# proposal, bedroom/bath splits like "(5/3)", owner-builder resale rules and
+# revision notes, and years ("2018 IRC", "late fall of 2025").
+BOILERPLATE = [
+    r"\brevision on \S+ to\b(?:approx\.|[^.])*\.",
+    r"\b\d{1,2}/\d{1,2}/\d{2,4}(?!\d)",
+    r"\b(?:19|20)\d\d\b(?!\s*(?:sq|sf|square|gsf|ft|feet|units?|homes|acres|stalls|spaces)\b)",
+    r"\bparcel\s*#?\s*[\d.-]+",
+    r"\blots?\s+\d+(?:\s*(?:,|and|&)\s*(?:and\s+)?\d+)*",
+    r"\b(?:lot\s*)?plan\s*\d+",
+    r"\(\d+/\d+\)",
+    r"\b(?:cannot|can not|may not|no intent to)\s+sell\s+within\s+(?:\d+|one)?\s*years?\b",
+]
+
+
+def loose(name):
+    """A pattern for a name that ignores spacing and punctuation, so
+    "Multifamily" matches the city's "Multi-Family"."""
+    chars = [re.escape(c) for c in name if c.isalnum()]
+    return r"[^a-z0-9]*".join(chars)
 
 
 def strip_names(source, name=None, suggested=None, address=None):
     """The city's text without what the model is told to cut, or may drop
     because the page shows it: the project's name, a name it found, the
-    address and any other street address ("1830 E 5th Fourplex")."""
+    address, any other street address ("1830 E 5th Fourplex") or numbered
+    street, and boilerplate."""
     t = source
     for n in (suggested, name, address):
-        if n:
-            t = re.sub(re.escape(n), " ", t, count=1, flags=re.I)
-    return re.sub(STREET, " ", t, flags=re.I)
+        if n and loose(n):
+            t = re.sub(loose(n), " ", t, count=1, flags=re.I)
+    t = re.sub(STREET, " ", t, flags=re.I)
+    t = re.sub(ORDINAL_STREET, " ", t, flags=re.I)
+    for pat in BOILERPLATE:
+        t = re.sub(pat, " ", t, flags=re.I)
+    return t
 
 
 def check(source, output, name=None, suggested=None, address=None):
@@ -221,11 +264,16 @@ def check(source, output, name=None, suggested=None, address=None):
     counts_in, counts_out = counted(trimmed), counted(out)
     short = [n for n in counts_in if counts_out.get(n, 0) < counts_in[n]]
     missing = have - got
+    if only_bare_one(trimmed):
+        missing.discard("1")
+        short = [n for n in short if n != "1"]
     if short and not missing and parts(source) <= 1:
         missing = set(short)
     extra = got - numbers(source)   # a number from the name or address may stay
     if extra == {str(parts(source))} and parts(source) > 1:
         extra = set()
+    if only_bare_one(out):
+        extra.discard("1")
     if missing:
         return "dropped number " + ", ".join(sorted(missing, key=lambda x: float(x)))
     if extra:
