@@ -67,6 +67,8 @@
       if (tracts && meta.tracts && meta.tracts.vintage) tracts.textContent = `; now ${meta.tracts.vintage.replace("ACS ", "the ")} estimates`;
       const qct = document.getElementById("asof-qct");
       if (qct && meta.qct && meta.qct.year) qct.textContent = `, ${meta.qct.year} list`;
+      const trees = document.getElementById("asof-trees");
+      if (trees && meta.trees && /^\d{4}$/.test(meta.trees.vintage || "")) trees.textContent = meta.trees.vintage;
       const fire = document.getElementById("asof-wildfire");
       const fv = meta["wildfire-hazard"] && meta["wildfire-hazard"].vintage;
       if (fire && /^\d{4}-\d\d-\d\d$/.test(fv || "")) {

@@ -123,4 +123,15 @@ try:
 except RuntimeError:
     check(True, "refuses a place that isn't Spokane city")
 
+# Issue 106: DOH's EHD rows and the heat breaks.
+check(ly.ehd_row({"CensusTract2020": 53063002500.0, "Cumulative_EHD_Rank": 9, "HighlyImpacted": "Yes"}) == ("53063002500", 9, True), "EHD row")
+check(ly.ehd_row({"CensusTract2020": "53063004400", "Cumulative_EHD_Rank": 3.0, "HighlyImpacted": None}) == ("53063004400", 3, False), "EHD string tract, no flag")
+check(ly.ehd_row({"CensusTract2020": 53063004400, "Cumulative_EHD_Rank": None}) is None, "no rank, no row")
+check(ly.ehd_row({"CensusTract2020": 53063004400, "Cumulative_EHD_Rank": 11}) is None, "rank out of range")
+b = ly.heat_breaks([-9, -6, -3, -1, 0, 1, 2, 4, 7, 12])
+check(b[0] == -b[3] and b[1] == -b[2] and b[2] > 0 and b[3] > b[2], f"heat breaks symmetric around 0: {b}")
+check(ly.heat_breaks([0.1, 0.2, -0.1, 0.3, 0.2]) == [-2, -1, 1, 2], f"a flat city still gets usable breaks: {ly.heat_breaks([0.1, 0.2, -0.1, 0.3, 0.2])}")
+check(ly.heat_breaks([1, 2, None]) == [], "too few values")
+check(ly.num_or_none("NaN") is None and ly.num_or_none("0.25") == 0.25 and ly.num_or_none(None) is None, "numbers")
+
 print(f"{ok} checks passed")
