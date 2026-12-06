@@ -410,6 +410,105 @@
     return shown ? `${p.id} · ${shown}` : p.id;
   }
 
+  // ---- Permits and merge (issue 201, phase 3) ---------------------------------
+  // Split off: a building or pre-dev permit becomes its own project, and the build never groups it
+  // with another again (functions/api/split.js). Merge with…: this project and another on the map
+  // are one; the choices and what gets saved come from /merge-panel.js, shared with /admin/.
+  const splittable = (x) => /(BLD[CR]|PDEV)$/i.test(x.id) || /Building New|Pre-Development|Change of Use/i.test(x.type || "");
+  function mergeTabHtml(p) {
+    const own = (p.permits || []).filter(splittable), rest = (p.permitNumbers || []).length - own.length;
+    const many = (p.permitNumbers || []).length > 1;
+    const others = (App.projects ? App.projects() : []).filter((q) => q.id !== p.id);
+    return `
+      <fieldset class="edmerge__set"><legend class="label">Permits</legend>
+        <ul class="edpermits">${own.map((x) => `<li data-permit="${esc(x.id)}">
+          <span><b>${esc(x.id)}</b> ${esc([x.type, x.status].filter(Boolean).join(" · "))}</span>
+          ${many ? `<button type="button" class="btn btn--quiet" data-split="${esc(x.id)}">Split off</button>` : ""}</li>`).join("")
+          || "<li>None from the city's permit map.</li>"}</ul>
+        ${rest > 0 ? `<p class="edfield__note">Plus ${rest} trade, utility and other permit${rest === 1 ? "" : "s"}, which follow their building.</p>` : ""}
+        <p class="edfield__note">Split off makes a permit its own project for good, even on a parcel this one shares.</p>
+      </fieldset>
+      <fieldset class="edmerge__set"><legend class="label">Merge with another project</legend>
+        <div class="edmerge__find" data-merge-find>
+          <label class="visually-hidden" for="ed-merge">Project on the map</label>
+          <input type="text" id="ed-merge" list="ed-merge-list" placeholder="Search by name or address" autocomplete="off">
+          <datalist id="ed-merge-list">${others.map((q) => `<option value="${esc(`${q.name} · ${q.address || q.id}`)}">`).join("")}</datalist>
+          <button type="button" class="btn" data-merge-compare>Compare</button>
+        </div>
+        <div data-merge-panel></div>
+      </fieldset>
+      <p class="edmerge__msg" data-merge-msg role="status" aria-live="polite"></p>`;
+  }
+  async function postApi(url, body) {
+    const res = await fetch(url, { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" },
+                                   body: JSON.stringify(body) });
+    const { problem, reply } = await readReply(res);
+    if (problem === "signin") { session.state = "out"; throw new Error("Your sign-in has run out. Open the editor page in a new tab to sign in again."); }
+    if (problem === "server") throw new Error(SERVER_TROUBLE);
+    if (!res.ok) throw new Error(reply.error || `That didn't save (HTTP ${res.status}).`);
+    session.state = "in";
+    return reply;
+  }
+  function wireMerge(p) {
+    const box = dialog.querySelector('[data-panel="merge"]'), note = box.querySelector("[data-merge-msg]");
+    const tell = (text, bad = false) => { note.textContent = text; note.classList.toggle("is-bad", bad); };
+    box.addEventListener("click", async (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      const li = b.closest("[data-permit]");
+      if (b.dataset.split) {          // first press asks, with what goes with it
+        const named = p.id === `city-${b.dataset.split.toLowerCase()}`;
+        li.querySelector("[data-split]").outerHTML = `<span class="edpermits__ask">${named ? "This project's page goes with it; the rest get a new page. " : ""}Split it off?
+          <button type="button" class="btn btn--ink" data-split-yes="${esc(b.dataset.split)}">Split off</button>
+          <button type="button" class="btn" data-split-no>Keep</button></span>`;
+        li.querySelector("[data-split-yes]").focus();
+      } else if (b.dataset.splitNo !== undefined) {
+        li.querySelector(".edpermits__ask").outerHTML = `<button type="button" class="btn btn--quiet" data-split="${esc(li.dataset.permit)}">Split off</button>`;
+      } else if (b.dataset.splitYes) {
+        b.disabled = true;
+        try {
+          await postApi("/api/split", { permit: b.dataset.splitYes, project: p.id, name: p.name });
+          li.querySelector(".edpermits__ask").outerHTML = `<span class="edpermits__done">Split off. On its own after the next build.</span>`;
+          tell("");
+        } catch (error) { b.disabled = false; tell(error.message, true); }
+      } else if (b.dataset.mergeCancel !== undefined) {
+        box.querySelector("[data-merge-panel]").innerHTML = "";
+      } else if (b.dataset.mergeYes !== undefined) {
+        const m = box._merge;
+        const body = MergePanel.body(MergePanel.chosenSet(box, "ed", m.rows, m.keep, m.other), m.keep, m.other, m.mode);
+        b.disabled = true;
+        try {
+          await postApi("/api/merge", body);
+          dialog.close();
+          Share.toast(`Merged into ${m.keep.name}. The map updates in a few minutes.`, 6000);
+        } catch (error) { b.disabled = false; tell(error.message, true); }
+      }
+    });
+    // Inside the editor's own form, so a plain box: Compare, or Enter in the search.
+    box.querySelector("#ed-merge").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); compare(); }
+    });
+    box.querySelector("[data-merge-compare]").addEventListener("click", compare);
+    function compare() {
+      const text = box.querySelector("#ed-merge").value.trim();
+      const q = (App.projects ? App.projects() : []).find((x) => x.id !== p.id && `${x.name} · ${x.address || x.id}` === text);
+      if (!q) { tell("Pick a project from the list.", true); return; }
+      if (!window.MergePanel) { tell("The merge panel is still loading. Try again in a moment.", true); return; }
+      tell("");
+      const m = MergePanel.arrange(p, q);
+      m.rows = MergePanel.choices(m.other, m.keep);
+      box._merge = m;
+      const label = (x) => (x.id === p.id ? "This project" : "The other project");
+      box.querySelector("[data-merge-panel]").innerHTML = `
+        <p class="edmerge__note"><b>${esc(m.keep.name)}</b> keeps its page; ${esc(m.other.name)}${/s$/i.test(m.other.name) ? "'" : "'s"} page redirects to it.
+          Every permit, link and document from both stays; homes follow the most trusted permit.</p>
+        ${MergePanel.fieldsHtml("ed", m.rows, label(m.other), label(m.keep))}
+        <div class="edmerge__bar"><button type="button" class="btn btn--ink" data-merge-yes>Merge</button>
+          <button type="button" class="btn" data-merge-cancel>Cancel</button></div>`;
+      box.querySelector("[data-merge-panel] input, [data-merge-yes]").focus();
+    }
+  }
+
   function formHtml(p) {
     return `
       <form method="dialog" class="editor__form" novalidate>
@@ -424,8 +523,10 @@
         <div class="edtabs" role="tablist">
           <button type="button" role="tab" aria-selected="true" data-tab="edit">Edit</button>
           <button type="button" role="tab" aria-selected="false" data-tab="history">History (${(side.history[p.id] || []).length})</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="merge">Permits and merge</button>
         </div>
         <div class="editor__body editor__history" data-panel="history" hidden>${historyHtml(p)}</div>
+        <div class="editor__body" data-panel="merge" hidden>${mergeTabHtml(p)}</div>
         <div class="editor__body" data-panel="edit">
           ${notesHtml(p)}
           ${session.state === "out" ? `<p class="editor__alert" role="alert">You're signed out. <a href="/admin/" target="_blank" rel="noopener">Sign in again</a> in a new tab, then press Save.</p>` : ""}
@@ -519,6 +620,7 @@
     const say = (text, bad = false) => { msg.textContent = text; msg.classList.toggle("is-bad", bad); };
 
     dialog.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => dialog.close()));
+    wireMerge(p);
     dialog.querySelectorAll("[data-reset]").forEach((b) => b.addEventListener("click", () => {
       const key = b.dataset.reset;
       const row = b.closest(".edfield");
@@ -607,7 +709,7 @@
     });
 
     openDialog(dialog);
-    const first = dialog.querySelector("input, textarea, select");
+    const first = dialog.querySelector('[data-panel="edit"] :is(input, textarea, select)');
     if (first) first.focus();
   }
 
@@ -853,6 +955,11 @@
   }
 
   window.SIPEditor = { tools, open, openAdd, session: () => session, undoFor, loaded: () => loadSide() };
+  if (!window.MergePanel) {          // the merge panel's logic, shared with /admin/ (issue 201)
+    const s = document.createElement("script");
+    s.src = "/merge-panel.js";
+    document.head.append(s);
+  }
   document.body.dataset.editor = "checking";
   checkSession();
   addButton();

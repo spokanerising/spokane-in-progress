@@ -4778,6 +4778,7 @@ function showOffline(builtAt) {
 window.SIPApp = {
   stages: () => STAGES,
   projectById: (id) => projectById(id),
+  projects: () => state.projects,          // the editor's Merge with… search (issue 201)
   redrawTools: () => { const p = state.selected && projectById(state.selected); if (p) drawDetailTools(p); },
   // One click on the map for the editor: done({lat, lng}), or done(null) on Cancel/Escape.
   pickPoint: (done, text = "Click the map where the project is") => {

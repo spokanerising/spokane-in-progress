@@ -142,6 +142,7 @@
 
 <script src="/theme.js"></script>
 <script src="/share.js"></script>
+<script src="/merge-panel.js"></script>
 <script>
 (async function () {
   const $ = (id) => document.getElementById(id);
@@ -442,20 +443,10 @@
   // ---- Merge (issue 201, phase 2): two records are one project; you choose what shows ----------
   // The project on the map keeps its page. For each field that differs, the default is your own
   // edit, else the side with the more trusted permit (a building permit beats a pre-dev meeting).
-  const rank = (permits) => Math.max(0, ...(permits || []).map((n) => (/BLD[CR]$/i.test(n) ? 3 : /PDEV$/i.test(n) ? 1 : 2)));
-  const alike = (a, b) => String(a ?? "").trim().toLowerCase() === String(b ?? "").trim().toLowerCase();
-  const short = (t, n = 180) => (String(t || "").length > n ? `${String(t).slice(0, n - 1)}…` : String(t || ""));
+  // The choices and what gets saved live in /merge-panel.js, shared with the map's pencil editor.
   const merging = {};      // key -> {keep, other, mode, rows}
-  function choices(other, keep) {
-    const edited = (x, f) => (x.edited || []).some((e) => (f === "address" ? ["address", "lat", "lng"].includes(e) : e === f));
-    const pick = (f) => (edited(keep, f) ? "keep" : edited(other, f) ? "other" : rank(other.permits) > rank(keep.permitNumbers) ? "other" : "keep");
-    const usable = (f, v) => v && !(f === "address" && /unassigned/i.test(v));   // "0 Unassigned Address" is no address
-    return [["name", "Name"], ["description", "Description"], ["address", "Address and pin"]]
-      .filter(([f]) => usable(f, other[f]) && !alike(other[f], keep[f]))
-      .map(([f, label]) => ({ field: f, label, other: other[f], keep: keep[f] || "", pick: pick(f) }));
-  }
   function openMerge(c, keep, other, mode) {
-    const k = c.key, rows = choices(other, keep), box = $(`d-${k}`).querySelector("td");
+    const k = c.key, rows = MergePanel.choices(other, keep), box = $(`d-${k}`).querySelector("td");
     merging[k] = { keep, other, mode, rows };
     box.querySelector("[data-merge]")?.remove();
     const otherLabel = mode === "contract" ? "From the contract" : "This permit";
@@ -463,11 +454,7 @@
       <h4 class="label">Merge</h4>
       <p class="admin__mergenote"><b>${esc(keep.name)}</b> keeps its page${mode === "contract" ? `, and the contract's page redirects to it` : ""}.
         Every permit, link and document from both stays; homes follow the most trusted permit.</p>
-      ${rows.length ? rows.map((r) => `<fieldset class="admin__pick"><legend>${r.label}</legend>
-        ${[["other", r.other, otherLabel], ["keep", r.keep, "On the map"]].map(([v, text, who]) => `<label>
-          <input type="radio" name="m-${esc(k)}-${r.field}" value="${v}"${r.pick === v ? " checked" : ""}>
-          <span>${esc(short(text)) || '<span class="admin__dim">None</span>'}</span> <small>${who}</small></label>`).join("")}</fieldset>`).join("")
-        : `<p class="admin__mergenote">They agree on the name, description and address: nothing to choose.</p>`}
+      ${MergePanel.fieldsHtml(k, rows, otherLabel, "On the map")}
       <p class="admin__mergebar"><button type="button" class="btn btn--ink" data-act="mergeit" data-key="${esc(k)}"${email ? "" : " disabled"}>Merge</button>
         <button type="button" class="btn" data-act="mergecancel" data-key="${esc(k)}">Cancel</button></p></div>`);
     box.querySelector("[data-merge] input, [data-merge] button")?.focus();
@@ -493,22 +480,8 @@
     if (opener.getAttribute("aria-expanded") !== "true") opener.click();
   }
   function mergeBody(c) {
-    const m = merging[c.key], set = {}, box = document.querySelector(`[data-merge="${CSS.escape(c.key)}"]`);
-    for (const r of m.rows) {
-      const side = box.querySelector(`input[name="m-${CSS.escape(c.key)}-${r.field}"]:checked`)?.value || r.pick;
-      // A name is always saved when the two differ: the build would otherwise name a project after
-      // a permit's record. A description or address is saved only when it comes from the other side.
-      if (r.field === "name") set.name = side === "other" ? m.other.name : m.keep.name;
-      else if (side === "other" && r.field === "description") set.description = m.other.description;
-      else if (side === "other" && r.field === "address") {
-        set.address = m.other.address;
-        if (Number.isFinite(m.other.lat) && Number.isFinite(m.other.lng)) Object.assign(set, { lat: m.other.lat, lng: m.other.lng });
-      }
-    }
-    const body = { into: m.keep.id, intoName: m.keep.name, intoPermits: m.keep.permitNumbers || [], fromName: m.other.name,
-                   permits: m.other.permits || [], set };
-    if (m.mode === "contract") Object.assign(body, { from: c.projectId, contract: c.projectId });
-    return body;
+    const m = merging[c.key], box = document.querySelector(`[data-merge="${CSS.escape(c.key)}"]`);
+    return MergePanel.body(MergePanel.chosenSet(box, c.key, m.rows, m.keep, m.other), m.keep, m.other, m.mode);
   }
 
   function actions(c, g) {
