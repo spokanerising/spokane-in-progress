@@ -948,7 +948,7 @@ body[data-panel="closed"] .paneltoggle svg { transform: scaleX(-1); }
 
 .detail img { width: 100%; height: auto; border: 1px solid var(--rule); display: block; }
 .detail figure { margin: 0 0 18px; }
-.detail figcaption { font-size: var(--fs-xs); color: var(--muted); padding-top: 6px; }
+.detail figcaption, .pview figcaption { font-size: var(--fs-xs); line-height: 1.45; color: var(--muted); padding-top: 6px; }
 
 .track { display: flex; gap: 2px; margin: 0 0 7px; }
 .track span { height: 6px; flex: 1; background: var(--rule); }
@@ -2356,7 +2356,7 @@ body[data-mapkeys="on"] .keyhint { display: block; }
 .pdesc__city span { color: var(--muted); }
 .pdesc__city a { color: var(--link); }
 
-/* Key numbers under the standfirst (#88): big bold sans numbers over small caps labels. */
+/* Key numbers (#88): big bold sans numbers over small caps labels. */
 .pstats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
@@ -3896,9 +3896,9 @@ html:has(.chartkey) { scroll-padding-top: 84px; }
 .admin__muted { color: var(--muted); font-weight: 400; }
 
 /* ---------- the lean panel and Full details (issue 164) ---------- */
-.pby { margin: 4px 0 0; font-size: var(--fs-ui); line-height: 1.45; color: var(--ink-2); }
-.pby a { color: var(--link); }
-.pfull { margin-top: 18px; }
+.pfull { margin-top: 14px; }
+/* Tags sit tight under the key numbers (issue 231). */
+.pstats + .itags { margin-top: -4px; }
 .pfull__body:focus { outline: none; }
 .pfull__note { color: var(--muted); font-size: var(--fs-ui); }
 .pfull .standfirst { margin-top: 4px; }

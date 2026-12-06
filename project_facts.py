@@ -27,7 +27,7 @@ import html
 import json
 import os
 import re
-from urllib.parse import quote, urlencode
+from urllib.parse import quote
 
 AP_MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."]
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
@@ -192,19 +192,6 @@ def tract_name(geoid):
 # ---------------------------------------------------------------------------
 # Words
 # ---------------------------------------------------------------------------
-
-def standfirst(p):
-    """'96 homes, likely under construction.' The panel's standfirst."""
-    stage = STAGE_PHRASE.get(p.get("status"), (p.get("status") or "").lower())
-    if stage_inferred(p):
-        stage = "likely under construction"
-    elif p.get("statusUpdated") and p.get("stageSinceExact"):
-        event = p.get("status") in ("Approved", "Complete")
-        stage += f"{' ' if event else ' since '}{ap_date(p['statusUpdated'])}"
-    units = p.get("units") if is_num(p.get("units")) and p["units"] > 0 else None
-    first = ", ".join(x for x in [plural(units, "home", "homes") if units else "", stage] if x)
-    return first[:1].upper() + first[1:] + "." if first else ""
-
 
 def units_note(p):
     src = (p.get("unitsSource") or "").lower()
@@ -641,23 +628,6 @@ def news_section(p):
             f'<ul class="pnews">{"".join(lis)}</ul>{src}</section>')
 
 
-def place_links(p):
-    has_point = is_num(p.get("lat")) and is_num(p.get("lng"))
-    first = re.split(r"\s*&\s*|\s+and\s+", p.get("address") or "")[0].strip()
-    links = []
-    if first or has_point:
-        q = f"{first}, Spokane, WA" if first else f"{p['lat']},{p['lng']}"
-        links.append(("Google Maps", "https://www.google.com/maps/search/?" + urlencode({"api": 1, "query": q})))
-    if has_point:
-        links.append(("Street View", f"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint={p['lat']},{p['lng']}"))
-    if re.match(r"^\d{5}\.\d{4}$", p.get("parcelId") or ""):
-        links.append(("County parcel record", county_parcel_url(p["parcelId"])))
-    if not links:
-        return ""
-    return '<p class="placelinks">' + "".join(
-        f'<a href="{e(u)}" rel="noopener">{e(label)}<span aria-hidden="true"> ↗</span></a>' for label, u in links) + "</p>"
-
-
 def key_numbers(p):
     """Homes, acres and distance to frequent transit, whichever are known."""
     stats = []
@@ -745,6 +715,15 @@ def odds_block(p, odds=None):
             f'Updated daily. {gloss("stalled", "How stalling works")}</p></div>')
 
 
+def stage_since(p):
+    """' since Nov. 3, 2026' for a state, ' Nov. 3, 2026' for an event
+    (approved, complete): 'Approved July 27, 2026', not 'Approved since'."""
+    if not p.get("statusUpdated"):
+        return ""
+    event = p.get("status") in ("Approved", "Complete")
+    return f"{' ' if event else ' since '}{e(ap_date(p['statusUpdated']))}"
+
+
 def stage_track(p):
     # A stalled project shows how far it got, in its gray (issue 194).
     i = stage_index(p.get("stalledFrom") if p.get("status") == "Stalled" and p.get("stalledFrom") else p.get("status"))
@@ -752,7 +731,7 @@ def stage_track(p):
     mark = ""
     if stage_inferred(p) or (p.get("statusUpdated") and not p.get("stageSinceExact")):
         mark = " " + est(EST_TITLE if stage_inferred(p) else "This date comes from permit records, not from a build that saw the change happen.")
-    since = f" since {e(ap_date(p['statusUpdated']))}" if p.get("statusUpdated") else ""
+    since = stage_since(p)
     return (f'<div class="track" style="--stage:{project_css(p)}" role="img" aria-label="Stage: {e(stage_label(p.get("status")))}">{spans}</div>'
             f'<p class="track__label"><b>{gloss(GLOSS_STAGE.get(p.get("status")), e(stage_label(p.get("status"))))}</b>{since}{mark}</p>')
 
@@ -775,7 +754,7 @@ class Links:
 
     def person(self, s, name):
         n = self.who.get(s, 0)
-        return (f'<a href="/by/{e(s)}/">{e(name)}</a> <small class="prov">{n} projects</small>' if n > 1 else e(name))
+        return (f'<a href="/by/{e(s)}/" data-who="{e(s)}">{e(name)}</a> <small class="prov">{n} projects</small>' if n > 1 else e(name))
 
 
 
@@ -886,11 +865,9 @@ def body(p, links, meta=None, built_at="", today="", extra=None):
 
     lead = {
         "kicker": kicker,
-        "standfirst": standfirst(p),
         "numbers": key_numbers(p),
         "incentives": incentive_tags(p),
         "track": stage_track(p),
-        "places": place_links(p),
         "doc": doc,
         "description": description_html(p),
     }

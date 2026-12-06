@@ -45,10 +45,11 @@ with sync_playwright() as pw:
     # The project page: units bold, the date and the address plain.
     pg.goto(f"{SITE}/?p={p['id']}")
     pg.wait_for_selector("#pfull .pfull__body")   # full details load with the panel (issue 164 follow-up)
-    pg.wait_for_selector(".standfirst")
     pg.wait_for_timeout(300)
-    stand = pg.evaluate(BOLD, ".standfirst")
-    check(f"{p['units']:,}" in stand, f"standfirst units bold: {stand}")
+    # Issue 231: no standfirst; the homes are bold in the key numbers, the stage date plain.
+    stats = pg.evaluate(BOLD, "#detail .pstats")
+    check(f"{p['units']:,}" in stats, f"key numbers units bold: {stats}")
+    stand = pg.evaluate(BOLD, "#detail .track__label")
     check(not any(len(n) == 4 and n.startswith("20") for n in stand), f"no years bolded: {stand}")
     check(not pg.evaluate("[...document.querySelectorAll('.detail b.num')].some(b => b.closest('h2, .pkicker, .addr, .detail__where'))"), "name, kicker and address stay plain")
     units_dd = pg.evaluate("""(() => { const dt = [...document.querySelectorAll('.specs dt')].find(d => /^(housing units|homes)$/i.test(d.textContent.trim()));

@@ -558,12 +558,15 @@ def project_main(p, ctx):
         where.append(e(p["neighborhood"]))
     if p.get("councilDistrict"):
         where.append(links.district(p["councilDistrict"]).replace(">District ", ">Council District "))
+    # The top (issue 231): where, stage, the picture, the numbers, tags and
+    # the description, in the map panel's order. No standfirst (the numbers and
+    # stage line say it) and no outside map links (the picture box has both).
     return lead["kicker"], "".join([
-        f'<p class="standfirst spage__dek">{e(lead["standfirst"])}</p>' if lead["standfirst"] else "",
         f'<p class="spage__where">{" · ".join(where)}</p>' if where else "",
-        lead["numbers"], lead["incentives"], lead["track"],
+        lead["track"],
         buttons(f"/?p={p['id']}", p.get("name") or ""),
-        picture(p, ctx.get("street_key")), lead["places"], lead["doc"], lead["description"],
+        picture(p, ctx.get("street_key")),
+        lead["numbers"], lead["incentives"], lead["description"], lead["doc"],
         sections, foot,
     ])
 
@@ -572,12 +575,11 @@ def project_full(p, ctx):
     """The full record for the map's panel (issue 164, phase 2): written to
     /p/<id>/full.html and loaded when a reader taps Full details. The panel
     already shows the name, stage, picture, key numbers and incentive tags, so
-    this starts at the standfirst. The same F.body() as the page: one renderer."""
+    this starts at the description. The same F.body() as the page: one renderer."""
     lead, sections, foot = F.body(p, ctx["links"], ctx.get("meta"), "", ctx.get("today", ""), ctx.get("insights", {}).get(p["id"]))
     return "".join([
         '<div class="pfull__body">',
-        f'<p class="standfirst">{e(lead["standfirst"])}</p>' if lead["standfirst"] else "",
-        lead["places"], lead["doc"], lead["description"],
+        lead["description"], lead["doc"],
         sections, foot, "</div>\n",
     ])
 

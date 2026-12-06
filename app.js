@@ -1642,19 +1642,9 @@ function drawDetailTools(p) {
 
 // ---- the project panel (issue 164) -------------------------------------------
 //
-// A lean look: kicker, name, stage, picture, key numbers, incentive tags and
-// who's behind it, then the full record, loaded straight away from the
+// A lean look: kicker, name, stage, picture, key numbers and incentive tags
+// (issue 231: no by-line or outside map links), then the full record, loaded straight away from the
 // project page's facts (pages.py writes /p/<id>/full.html).
-
-// "Developer: Matt Hutchins" links to everything by Matt Hutchins (#54).
-function personRow(project, [label, html]) {
-  const mine = (project.people || []).filter((x) => x.role === label);
-  if (!mine.length) return [label, html];
-  const n = (s) => state.projects.filter((p) => (p.people || []).some((x) => x.slug === s)).length;
-  return [label, mine.map((x) => n(x.slug) > 1
-    ? `<a href="/?who=${encodeURIComponent(x.slug)}" data-who="${escapeHtml(x.slug)}">${escapeHtml(x.name)}</a> <small class="prov">${n(x.slug)} projects</small>`
-    : escapeHtml(x.name)).join(" / ")];
-}
 
 // Key numbers in the lean panel (issue 164): homes, stories, and distance to
 // frequent transit. Shows with at least one.
@@ -1812,19 +1802,6 @@ function projectPage(project, stage, color) {
   // /p/<id>/full.html), so the panel and the page never say different things.
   const kicker = [project.buildingType && project.buildingType !== UNKNOWN_TYPE ? glossed("type", project.buildingType) : "Housing project",
     project.middleHousing ? glossed("type", "Middle housing") : ""].filter(Boolean).join(" · ");
-  const people = ["Developer", "Architect"].map((label) => {
-    const f = project.fields.find((x) => x.label === label);
-    return f ? personRow(project, [label, escapeHtml(f.value)])[1] : "";
-  });
-  // No developer listed: the owner and builder from permit records (issue 157).
-  const plain = (label) => escapeHtml((project.fields.find((x) => x.label === label) || {}).value || "");
-  const both = people[0] ? "" : plain("Owner and builder");
-  const owner = people[0] ? "" : plain("Owner");
-  const builder = people[0] ? "" : plain("Builder");
-  const by = [people[0] ? `By ${people[0]}` : "", both ? `Owner and builder: ${both}` : "", owner ? `Owner: ${owner}` : "",
-    builder ? `${owner ? "built by" : "Built by"} ${builder}` : "",
-    people[1] ? `${people[0] || both || owner || builder ? "designed by" : "Designed by"} ${people[1]}` : ""]
-    .filter(Boolean).join(" · ");
   return `
     <p class="kicker pkicker">${kicker}</p>
     <h2>${escapeHtml(project.name)}</h2>
@@ -1833,7 +1810,7 @@ function projectPage(project, stage, color) {
     <div class="track" style="--stage:${color}" role="img" aria-label="Stage: ${escapeHtml(stageName(project.status))}">
       ${STAGES.slice(0, 5).map((_, i) => `<span class="${i <= stage && stage < 5 ? "on" : ""}"></span>`).join("")}
     </div>
-    <p class="track__label"><b>${glossed("stage", project.status, stageName(project.status))}</b>${project.statusUpdated ? ` since ${escapeHtml(apDate(project.statusUpdated))}` : ""}${
+    <p class="track__label"><b>${glossed("stage", project.status, stageName(project.status))}</b>${project.statusUpdated ? `${["Approved", "Complete"].includes(project.status) ? "" : " since"} ${escapeHtml(apDate(project.statusUpdated))}` : ""}${
       stageInferred(project) || (project.statusUpdated && !project.stageSinceExact)
         ? ` ${est(stageInferred(project) ? EST_TITLE : "This date comes from permit records, not from a build that saw the change happen.")}`
         : ""
@@ -1842,7 +1819,6 @@ function projectPage(project, stage, color) {
     ${pictureBox(project)}
     ${statStrip(project)}
     ${incentiveTags(project)}
-    ${by ? `<p class="pby">${by}</p>` : ""}
 
     <div class="pfull" id="pfull"></div>`;
 }

@@ -109,13 +109,16 @@ with sync_playwright() as pw:
                 v = norm(v)
                 if v and v != "View application":
                     check(v.split(" · ")[0] in text, f"{pid}: value '{v}' missing in {where}"); seen["dd"] += 1
-            for key in ["standfirst", "kicker", "track", "places", "doc", "desc", "itags", "ptags", "tract", "timeline", "news"]:
+            # Issue 231 removed the standfirst (its homes and stage are in the key
+            # numbers and stage line) and the outside map links (the picture box has
+            # satellite and Street View; the parcel record is in The site), and an
+            # approved or complete stage reads "Approved July 27, 2026", not "since".
+            for key in ["kicker", "track", "doc", "desc", "itags", "ptags", "tract", "timeline", "news"]:
                 for v in panel[key]:
                     v = renamed(norm(v).replace(" (current stage)", ""))
-                    if key == "places":
-                        v = v.rstrip(" ↗")
                     if v:
-                        check(v in text, f"{pid}: {key} '{v}' missing in {where}"); seen[key] += 1
+                        check(v in text or (key == "track" and v.replace(" since ", " ") in text),
+                              f"{pid}: {key} '{v}' missing in {where}"); seen[key] += 1
             for v in panel["permits"]:
                 check(norm(v) in text, f"{pid}: permit {v} missing in {where}"); seen["permits"] += 1
             for u in panel["sources"]:
@@ -134,5 +137,7 @@ if SNAPSHOT:
 
 # The test only means something if the data exercises every kind of fact.
 for k, n in seen.items():
+    if k in ("standfirst", "places"):   # removed on purpose (issue 231)
+        continue
     check(n > 0, f"no project in the test data has any {k}; the check for it never ran")
 print(f"{ok} checks passed ({len(P)} projects; " + ", ".join(f"{k} {n}" for k, n in seen.items()) + ")")

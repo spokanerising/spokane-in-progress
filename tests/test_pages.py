@@ -81,7 +81,8 @@ for f in rich.get("fields") or []:
         check(str(f["value"]) in words, f"field {f['label']}: {f['value']}")
 for label in ("The building", "Progress", "The site", "The neighborhood", "Nearest projects"):
     check(label in words, f"section {label}")
-check(pages.F.standfirst(rich) in words, "standfirst")
+check("track__label" in open(os.path.join(root, "p", rich["id"], "index.html"), encoding="utf-8").read(), "stage line")
+check("placelinks" not in words and "Google Maps" not in words, "no outside map links (issue 231)")
 # Breadcrumbs and links both ways: project -> neighborhood -> project.
 hood = rich["neighborhoodCouncil"]; hs = pages.slug(hood)
 raw = open(os.path.join(root, "p", rich["id"], "index.html"), encoding="utf-8").read()
