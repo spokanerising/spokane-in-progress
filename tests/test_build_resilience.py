@@ -70,5 +70,9 @@ notes = build.left_the_map(was, [{"id": "city-b2", "name": "Riverside Lofts", "p
                                  {"id": "x", "permitNumbers": ["B9"]}], [])
 check(notes[0] == 'Now part of Riverside Lofts: Maple Court ("city-b1"). Its page redirects.'
       and notes[1].startswith("No longer on the map: Split up"), notes)
+notes = build.left_the_map({"mfte-x": {"id": "mfte-x", "name": "Woodbee Apartments", "permitNumbers": []}},
+                           [{"id": "city-b2", "name": "Upriver Flats", "permitNumbers": ["B2"]}], [],
+                           {"mfte-x": {"into": "city-b2", "intoPermits": ["B2"]}})
+check(notes == ['Now part of Upriver Flats: Woodbee Apartments ("mfte-x"). Its page redirects.'], f"same as {notes}")
 
 print(f"{ok} checks passed")

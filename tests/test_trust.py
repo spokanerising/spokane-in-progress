@@ -362,4 +362,16 @@ check(held in everyone and held["permitNumbers"] == ["B2400010BLDC"] and held["p
 check(anchors.rejoin(everyone, [{"permit": "B2400010BLDC", "join": "nowhere"}], {}, {}, {}) == []
       and "B2400010BLDC" in held["permitNumbers"], "no project to join: nothing moves")
 
+# Same as… names contract projects in a merge file; the newest merge wins.
+folder = tempfile.mkdtemp()
+json.dump({"via": "merge", "at": "2026-12-05T10:00:00Z", "into": "city-a", "intoPermits": ["b1"], "contracts": ["mfte-x"],
+           "anchors": []}, open(os.path.join(folder, "merge-1.json"), "w"))
+json.dump({"via": "merge", "at": "2026-12-05T12:00:00Z", "into": "city-b", "contracts": ["mfte-x", "p2p-y"], "anchors": []},
+          open(os.path.join(folder, "merge-2.json"), "w"))
+json.dump({"permit": "B5"}, open(os.path.join(folder, "B5.json"), "w"))
+aliases = anchors.contract_aliases(folder)
+check(sorted(aliases) == ["mfte-x", "p2p-y"] and aliases["mfte-x"]["into"] == "city-b", f"contract aliases {aliases}")
+check(anchors.find_alias([{"id": "city-z", "permitNumbers": ["B1"]}], {"into": "city-a", "intoPermits": ["B1"]})["id"] == "city-z"
+      and anchors.find_alias([], {"into": "city-a"}) is None, "found by id, else by permits")
+
 print(f"{ok} checks passed")

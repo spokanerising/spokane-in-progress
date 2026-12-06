@@ -439,6 +439,78 @@
     }
   }
 
+  // ---- Merge (issue 201, phase 2): two records are one project; you choose what shows ----------
+  // The project on the map keeps its page. For each field that differs, the default is your own
+  // edit, else the side with the more trusted permit (a building permit beats a pre-dev meeting).
+  const rank = (permits) => Math.max(0, ...(permits || []).map((n) => (/BLD[CR]$/i.test(n) ? 3 : /PDEV$/i.test(n) ? 1 : 2)));
+  const alike = (a, b) => String(a ?? "").trim().toLowerCase() === String(b ?? "").trim().toLowerCase();
+  const short = (t, n = 180) => (String(t || "").length > n ? `${String(t).slice(0, n - 1)}…` : String(t || ""));
+  const merging = {};      // key -> {keep, other, mode, rows}
+  function choices(other, keep) {
+    const edited = (x, f) => (x.edited || []).some((e) => (f === "address" ? ["address", "lat", "lng"].includes(e) : e === f));
+    const pick = (f) => (edited(keep, f) ? "keep" : edited(other, f) ? "other" : rank(other.permits) > rank(keep.permitNumbers) ? "other" : "keep");
+    const usable = (f, v) => v && !(f === "address" && /unassigned/i.test(v));   // "0 Unassigned Address" is no address
+    return [["name", "Name"], ["description", "Description"], ["address", "Address and pin"]]
+      .filter(([f]) => usable(f, other[f]) && !alike(other[f], keep[f]))
+      .map(([f, label]) => ({ field: f, label, other: other[f], keep: keep[f] || "", pick: pick(f) }));
+  }
+  function openMerge(c, keep, other, mode) {
+    const k = c.key, rows = choices(other, keep), box = $(`d-${k}`).querySelector("td");
+    merging[k] = { keep, other, mode, rows };
+    box.querySelector("[data-merge]")?.remove();
+    const otherLabel = mode === "contract" ? "From the contract" : "This permit";
+    box.insertAdjacentHTML("afterbegin", `<div class="admin__merge" data-merge="${esc(k)}">
+      <h4 class="label">Merge</h4>
+      <p class="admin__mergenote"><b>${esc(keep.name)}</b> keeps its page${mode === "contract" ? `, and the contract's page redirects to it` : ""}.
+        Every permit, link and document from both stays; homes follow the most trusted permit.</p>
+      ${rows.length ? rows.map((r) => `<fieldset class="admin__pick"><legend>${r.label}</legend>
+        ${[["other", r.other, otherLabel], ["keep", r.keep, "On the map"]].map(([v, text, who]) => `<label>
+          <input type="radio" name="m-${esc(k)}-${r.field}" value="${v}"${r.pick === v ? " checked" : ""}>
+          <span>${esc(short(text)) || '<span class="admin__dim">None</span>'}</span> <small>${who}</small></label>`).join("")}</fieldset>`).join("")
+        : `<p class="admin__mergenote">They agree on the name, description and address: nothing to choose.</p>`}
+      <p class="admin__mergebar"><button type="button" class="btn btn--ink" data-act="mergeit" data-key="${esc(k)}"${email ? "" : " disabled"}>Merge</button>
+        <button type="button" class="btn" data-act="mergecancel" data-key="${esc(k)}">Cancel</button></p></div>`);
+    box.querySelector("[data-merge] input, [data-merge] button")?.focus();
+  }
+  const projectChoices = () => Object.values(byId).map((p) => [`${p.name} · ${p.address || p.id}`, p.id]);
+  function openSameAs(c) {
+    const k = c.key, box = $(`d-${k}`).querySelector("td");
+    if (!$("merge-projects")) {
+      document.body.insertAdjacentHTML("beforeend", `<datalist id="merge-projects">${projectChoices()
+        .map(([label]) => `<option value="${esc(label)}">`).join("")}</datalist>`);
+    }
+    box.querySelector("[data-merge]")?.remove();
+    box.insertAdjacentHTML("afterbegin", `<div class="admin__merge" data-merge="${esc(k)}">
+      <h4 class="label">Same as a project on the map</h4>
+      <form class="admin__find" data-same="${esc(k)}" novalidate><label class="visually-hidden" for="sa-${esc(k)}">Project on the map</label>
+        <input type="text" id="sa-${esc(k)}" list="merge-projects" placeholder="Search by name or address" autocomplete="off">
+        <button type="submit" class="btn">Compare</button></form>
+      <p class="admin__pinstatus" role="status" data-same-status>Pick the project this contract is for.</p></div>`);
+    $(`sa-${k}`).focus();
+  }
+  function openRow(tr) {
+    const opener = tr.querySelector(".admin__open");
+    if (opener.getAttribute("aria-expanded") !== "true") opener.click();
+  }
+  function mergeBody(c) {
+    const m = merging[c.key], set = {}, box = document.querySelector(`[data-merge="${CSS.escape(c.key)}"]`);
+    for (const r of m.rows) {
+      const side = box.querySelector(`input[name="m-${CSS.escape(c.key)}-${r.field}"]:checked`)?.value || r.pick;
+      // A name is always saved when the two differ: the build would otherwise name a project after
+      // a permit's record. A description or address is saved only when it comes from the other side.
+      if (r.field === "name") set.name = side === "other" ? m.other.name : m.keep.name;
+      else if (side === "other" && r.field === "description") set.description = m.other.description;
+      else if (side === "other" && r.field === "address") {
+        set.address = m.other.address;
+        if (Number.isFinite(m.other.lat) && Number.isFinite(m.other.lng)) Object.assign(set, { lat: m.other.lat, lng: m.other.lng });
+      }
+    }
+    const body = { into: m.keep.id, intoName: m.keep.name, intoPermits: m.keep.permitNumbers || [], fromName: m.other.name,
+                   permits: m.other.permits || [], set };
+    if (m.mode === "contract") Object.assign(body, { from: c.projectId, contract: c.projectId });
+    return body;
+  }
+
   function actions(c, g) {
     const k = esc(c.key);
     const btn = (act, label, ink) => `<button type="button" class="btn${ink ? " btn--ink" : ""}" data-act="${act}" data-key="${k}" title="${label}"${off}>${label}</button>`;
@@ -446,11 +518,14 @@
     const fileLink = (url) => `<a class="btn btn--ink" href="${esc(url)}" target="_blank" rel="noopener">Edit the file</a>`;
     let main = "", more = [];
     if (g.id === "fix") main = fileLink(c.url);
-    else if (g.id === "part") { main = btn("merge", `Add to ${esc(c.partOf.name)}`, true); more = [item("add", "Add as new")]; }
+    else if (g.id === "part") {
+      main = btn("merge", `Add to ${esc(c.partOf.name)}`, true);
+      more = [item("mergepanel", "Merge, choosing what shows"), item("add", "Add as new")];
+    }
     else if (g.id === "file") { main = c.partOf.file ? fileLink(c.partOf.file) : btn("add", "Add to the map", true); more = [item("add", "Add as new")]; }
     else if (g.id === "sure" || g.id === "likely") { main = btn("approve", "Approve", true); more = [item("add", "Edit first")]; }
     else if (g.id === "pin" && canPlace(c)) { main = btn("place", "Place it", true); more = [item("add", "Add on the map instead")]; }
-    else if (g.id === "contract") { main = btn("new", "It's new", true); more = [item("dup", "Hide it: a duplicate")]; }
+    else if (g.id === "contract") { main = btn("new", "It's new", true); more = [item("sameas", "Same as… a project on the map"), item("dup", "Hide it: a duplicate")]; }
     else if (g.id === "orphan") main = btn("drop", "Drop the edit", true);
     else main = btn("add", "Add to the map", true);
     if (g.id === "orphan") return main;
@@ -524,6 +599,22 @@
       later(tr, `c:${c.key}`, drop ? "Dropping" : "Keeping", drop ? "Dropped" : "Kept as new", (k) => post("/api/edit", {
         project: `candidate-${c.key}`, name: `${drop ? "Drop" : "New"}: ${c.name || c.key}`, set: { hidden: true },
         note: drop ? "Dropped an edit whose project is gone" : "Checked: not on the map twice" }, k));
+    } else if (b.dataset.act === "mergepanel") {
+      const keep = byId[c.partOf.id];
+      openRow(tr);
+      if (!keep) { $(`d-${c.key}`).querySelector("td").insertAdjacentHTML("afterbegin", `<p class="admin__pinstatus" data-merge>That project isn't on the map now. Reload after the next build.</p>`); return; }
+      openMerge(c, keep, { name: c.name, description: c.description, address: c.address, lat: c.lat, lng: c.lng,
+                           permits: c.permits, edited: [] }, "permit");
+    } else if (b.dataset.act === "sameas") {
+      openRow(tr);
+      openSameAs(c);
+    } else if (b.dataset.act === "mergecancel") {
+      document.querySelector(`[data-merge="${CSS.escape(c.key)}"]`)?.remove();
+    } else if (b.dataset.act === "mergeit") {
+      const body = mergeBody(c), main = table.querySelector(`tr.admin__row[data-key="${CSS.escape(c.key)}"]`);
+      $(`d-${c.key}`).hidden = true;
+      main.querySelector(".admin__open").setAttribute("aria-expanded", "false"); main.classList.remove("is-open");
+      later(main, `c:${c.key}`, "Merging", `Merged into ${merging[c.key].keep.name} after the next build`, (k) => post("/api/merge", body, k));
     } else if (b.dataset.act === "dup") {
       later(tr, `c:${c.key}`, "Hiding", "Hidden after the next build", (k) => post("/api/edit", {
         project: c.projectId, name: c.name, set: { hidden: true }, note: "Hidden: already on the map under another address" }, k));
@@ -544,6 +635,17 @@
       later(tr, `c:${c.key}`, `Adding to ${c.partOf.name}`, `Added to ${c.partOf.name} after the next build`, (k) => post("/api/edit", {
         project: c.partOf.id, name: c.partOf.name, set: { addPermits: c.permits }, note: `Added from the permit list (${c.source})` }, k));
     }
+  });
+  table.addEventListener("submit", (e) => {
+    const f = e.target.closest("[data-same]");
+    if (!f) return;
+    e.preventDefault();
+    const c = byKey[f.dataset.same], text = f.querySelector("input").value.trim();
+    const id = (projectChoices().find(([label]) => label === text) || [])[1];
+    const status = f.parentNode.querySelector("[data-same-status]");
+    if (!id || id === c.projectId) { status.textContent = "Pick a project from the list."; return; }
+    const contract = byId[c.projectId] || { id: c.projectId, name: c.name, address: c.address, permitNumbers: [] };
+    openMerge(c, byId[id], { ...contract, permits: contract.permitNumbers || [] }, "contract");
   });
   table.addEventListener("submit", async (e) => {
     const f = e.target.closest("[data-find]");
