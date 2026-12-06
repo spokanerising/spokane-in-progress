@@ -1,0 +1,14 @@
+{
+  "permit": "B2510826BLDR",
+  "name": "5381–5389 N Lincoln St",
+  "own": true,
+  "permits": [
+    "B2510827BLDR"
+  ],
+  "address": "5381 N Lincoln St",
+  "parcel": "36313.0305",
+  "lat": 47.706939,
+  "lng": -117.424963,
+  "added_by": "spokanerising@gmail.com",
+  "added_at": "2026-12-06T01:03:57Z"
+}
