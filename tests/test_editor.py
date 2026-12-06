@@ -19,6 +19,7 @@ os.makedirs(SHOTS, exist_ok=True)
 
 site, data = make_site(with_facts=True)
 shutil.copy(os.path.join(REPO, "editor.js"), site)
+shutil.copy(os.path.join(REPO, "merge-panel.js"), site)   # the merge panel (issue 201)
 shutil.copytree(os.path.join(REPO, "admin"), os.path.join(site, "admin"))
 os.makedirs(os.path.join(site, "data"), exist_ok=True)
 projects = data["projects"]
@@ -439,6 +440,45 @@ with sync_playwright() as pw:
     pg.click('[data-tab="history"]')
     check("No edits yet" in pg.locator(".editor__history").inner_text() and pg.locator(".ednotes").count() == 0, "no history, no notes")
     pg.keyboard.press("Escape")
+
+    # ---- Permits and merge (issue 201, phase 3): Split off and Merge with… in the pencil editor ----
+    import re as _re
+    nodo = next(p for p in projects if p["id"] == "city-b2400924bldc")
+    own = [x["id"] for x in nodo["permits"] if _re.search(r"(BLD[CR]|PDEV)$", x["id"], _re.I)
+           or _re.search(r"Building New|Pre-Development|Change of Use", x.get("type") or "")]
+    pg.evaluate(f"SIPEditor.open(SIPApp.projectById({json.dumps(nodo['id'])}))")
+    pg.click('[data-tab="merge"]')
+    check(pg.locator(".edpermits [data-split]").count() == len(own) >= 2 and pg.locator(".editor__actions").is_hidden(),
+          f"each building permit can be split off; no Save on this tab {own}")
+    pg.click(f'[data-split="{own[1]}"]')
+    ask = pg.locator(f'[data-permit="{own[1]}"] .edpermits__ask').inner_text()
+    check("Split it off?" in ask and "page goes with it" not in ask, ask)
+    pg.click(f'[data-permit="{own[1]}"] [data-split-no]')
+    check(pg.locator(f'[data-split="{own[1]}"]').count() == 1, "Keep puts the button back")
+    pg.click('[data-split="B2400924BLDC"]')
+    check("This project's page goes with it" in pg.inner_text('[data-permit="B2400924BLDC"]'), "splitting the permit the page is named for says so")
+    pg.click('[data-split-yes="B2400924BLDC"]')
+    pg.wait_for_selector('[data-permit="B2400924BLDC"] .edpermits__done')
+    check(posts[-1] == {"permit": "B2400924BLDC", "project": "city-b2400924bldc", "name": nodo["name"]}, f"split sent {posts[-1]}")
+    pg.fill("#ed-merge", "Nowhere at all")
+    pg.press("#ed-merge", "Enter")
+    check("Pick a project from the list" in pg.inner_text("[data-merge-msg]"), "an unknown project is refused")
+    pg.fill("#ed-merge", "Dalke Commons · 2700 E Dalke Ln")
+    pg.click("[data-merge-compare]")
+    panel = pg.locator("[data-merge-panel]")
+    check("Dalke Commons keeps its page" in panel.inner_text() and "NODO Normandie's page redirects to it" in panel.inner_text(),
+          "a project not built from city records keeps its page and takes the permits")
+    picked = pg.eval_on_selector_all("[data-merge-panel] input:checked", "is => is.map(i => i.name.split('-').pop() + ':' + i.value)")
+    check(picked and all(x.endswith(":other") for x in picked), f"NODO's building permits beat a pre-dev meeting {picked}")
+    pg.click("[data-merge-yes]")
+    pg.wait_for_function("!document.querySelector('dialog.editor').open")
+    want = {"name": nodo["name"]}
+    if nodo.get("description") and nodo["description"] != "Townhouses on Dalke Lane":
+        want["description"] = nodo["description"]
+    if nodo.get("address"):
+        want.update({"address": nodo["address"], "lat": nodo["lat"], "lng": nodo["lng"]})
+    check(posts[-1] == {"into": "some-project", "intoName": "Dalke Commons", "intoPermits": ["B25M0001PDEV"], "fromName": nodo["name"],
+                        "permits": nodo["permitNumbers"], "set": want, "from": "city-b2400924bldc"}, f"merge sent {posts[-1]}")
 
     # ---- phase 3: adding a project ----
     add = pg.locator("[data-add-project]")

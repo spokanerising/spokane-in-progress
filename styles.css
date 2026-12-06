@@ -3811,15 +3811,32 @@ html:has(.chartkey) { scroll-padding-top: 84px; }
 .admin__table--cands { table-layout: fixed; }
 .admin__group > table > thead th { padding-top: 10px; }
 .admin__group[data-group="sure"] .tag { border-color: var(--other); color: var(--muted); }
+/* The editor's Permits and merge tab (issue 201, phase 3). */
+.editor fieldset.edmerge__set { display: block; }
+.edmerge__set legend { margin-bottom: 6px; }
+.edpermits { margin: 0 0 8px; padding: 0; list-style: none; }
+.edpermits li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.edpermits b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.edpermits__ask { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--ink-2); font-size: var(--fs-sm); }
+.edpermits__done { color: var(--muted); font-size: var(--fs-sm); }
+.edmerge__find { display: flex; gap: 8px; margin-bottom: 12px; }
+.edmerge__find input { flex: 1 1 auto; min-width: 0; min-height: var(--ctl); }
+.edmerge__note { margin: 0 0 12px; color: var(--ink-2); }
+.edmerge__bar { display: flex; gap: 10px; }
+.edmerge__msg { min-height: 1.4em; margin: 8px 0 0; font-size: var(--fs-ui); color: var(--ink-2); }
+.edmerge__msg.is-bad { color: var(--alert); font-weight: 600; }
+.editor .mergepick { grid-template-columns: minmax(0, 1fr); margin-top: 12px; }
+.editor .mergepick input[type="radio"] { flex: none; width: auto; min-height: 0; margin: 0; }
 /* Merge (issue 201, phase 2): a choice for each field that differs, then Merge. */
 .admin__merge { padding: 6px 20px 16px; border-bottom: 1px solid var(--rule); }
 .admin__merge h4 { margin: 8px 0 6px; }
 .admin__mergenote { margin: 0 0 12px; max-width: 70ch; color: var(--ink-2); }
-.admin__pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 24px; margin: 0 0 12px; padding: 0; border: 0; }
-.admin__pick legend { grid-column: 1 / -1; padding: 0 0 4px; font-weight: 600; }
-.admin__pick label { display: flex; gap: 8px; align-items: baseline; padding: 8px 10px; border: 1px solid var(--rule); border-radius: var(--ctl-radius); background: var(--surface); cursor: pointer; }
-.admin__pick label:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-.admin__pick small { margin-left: auto; color: var(--muted); font-size: var(--fs-xs); white-space: nowrap; }
+.mergepick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 24px; margin: 0 0 12px; padding: 0; border: 0; }
+.mergepick legend { grid-column: 1 / -1; padding: 0 0 4px; font-weight: 600; }
+.mergepick label { display: flex; gap: 8px; align-items: baseline; padding: 8px 10px; border: 1px solid var(--rule); border-radius: var(--ctl-radius); background: var(--surface); cursor: pointer; }
+.mergepick label:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.mergepick small { margin-left: auto; color: var(--muted); font-size: var(--fs-xs); white-space: nowrap; }
+.mergepick__none { margin: 0 0 12px; color: var(--ink-2); }
 .admin__mergebar { display: flex; gap: 10px; margin: 4px 0 0; }
 /* Place it (issue 197, phase 3): find the address or click the map, then Place it. */
 .admin__place { padding: 6px 20px 16px; border-bottom: 1px solid var(--rule); }
