@@ -2109,6 +2109,47 @@ document.addEventListener("keydown", (e) => {
   else if (!e.shiftKey && at === last) { e.preventDefault(); first.focus(); }
 });
 
+// ---- keyboard shortcuts (issue 233) ---------------------------------------
+//
+// / search (wired in wireSuggest), Esc close, j / k the next or previous
+// project in the list, ? this card. Never while typing in a field, with a
+// menu or dialog open, or with a modifier key held.
+const SHORTCUTS = [["/", "Search"], ["j", "Next project in the list"], ["k", "Previous project in the list"],
+  ["Esc", "Close the project or menu"], ["?", "Show these shortcuts"]];
+function stepProject(by) {
+  const list = state.list || [];
+  if (!list.length) return;
+  const at = list.findIndex((p) => p.id === state.selected);
+  const next = list[at < 0 ? (by > 0 ? 0 : list.length - 1) : Math.min(list.length - 1, Math.max(0, at + by))];
+  if (!next || next.id === state.selected) return;
+  select(next.id, true);
+  const card = el.cards.querySelector(`.card[data-id="${CSS.escape(next.id)}"]`);
+  if (card) card.scrollIntoView({ block: "nearest" });
+}
+function showShortcuts() {
+  let d = document.getElementById("shortcuts");
+  if (!d) {
+    d = document.createElement("dialog");
+    d.id = "shortcuts";
+    d.className = "shortcuts";
+    d.setAttribute("aria-labelledby", "shortcuts-hed");
+    d.innerHTML = `<h2 id="shortcuts-hed">Keyboard shortcuts</h2>
+      <dl>${SHORTCUTS.map(([k, what]) => `<div><dt><kbd>${k}</kbd></dt><dd>${what}</dd></div>`).join("")}</dl>
+      <p>On the map itself: arrow keys pan, + and − zoom, [ and ] step through the projects in view.</p>
+      <form method="dialog"><button class="btn">Close</button></form>`;
+    d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
+    document.body.append(d);
+  }
+  d.showModal();
+}
+document.addEventListener("keydown", (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
+  if (e.target.closest("input, textarea, select, [contenteditable], .maplibregl-canvas")) return;
+  if (document.querySelector(".menu, dialog[open]")) return;
+  if (e.key === "?") { e.preventDefault(); showShortcuts(); }
+  else if (e.key === "j" || e.key === "k") { e.preventDefault(); stepProject(e.key === "j" ? 1 : -1); }
+});
+
 // Close from the × or Escape, and put focus back where it came from: the row
 // (redrawn rows are found again by id) or the map.
 function closeDetailAndReturn() {
@@ -4269,6 +4310,33 @@ function showWholeCity() {
 }
 
 // A map button under + and −: zoom out to the whole city.
+// Scale bar in miles (issue 233): "¼ mi", "½ mi", "1 mi", never feet. The
+// longest of these steps that fits in 110px, measured across the map's middle.
+const MILE_STEPS = [[1 / 8, "⅛"], [1 / 4, "¼"], [1 / 2, "½"], [1, "1"], [2, "2"], [5, "5"], [10, "10"], [20, "20"]];
+class MilesScale {
+  onAdd(m) {
+    this.map = m;
+    this.box = document.createElement("div");
+    this.box.className = "maplibregl-ctrl maplibregl-ctrl-scale mscale";
+    this.box.setAttribute("aria-hidden", "true");
+    this.draw = () => {
+      const h = m.getContainer().clientHeight / 2;
+      const a = m.unproject([0, h]), b = m.unproject([100, h]);
+      const pxPerMile = 100 / (a.distanceTo(b) / 1609.344);
+      if (!Number.isFinite(pxPerMile) || pxPerMile <= 0) return;
+      const fit = MILE_STEPS.filter(([mi]) => mi * pxPerMile <= 110);
+      const [mi, label] = fit.length ? fit[fit.length - 1] : MILE_STEPS[0];
+      this.box.style.width = `${Math.round(mi * pxPerMile)}px`;
+      this.box.textContent = `${label} mi`;
+    };
+    m.on("move", this.draw);
+    m.on("resize", this.draw);
+    this.draw();
+    return this.box;
+  }
+  onRemove() { this.map.off("move", this.draw); this.map.off("resize", this.draw); this.box.remove(); }
+}
+
 class WholeCityControl {
   onAdd() {
     this.box = document.createElement("div");
@@ -4603,7 +4671,7 @@ function startMap() {
 
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
   map.addControl(new WholeCityControl(), "top-right");
-  map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "imperial" }), "bottom-right");
+  map.addControl(new MilesScale(), "bottom-right");
   wireMapKeys();
 
   map.on("load", () => {
