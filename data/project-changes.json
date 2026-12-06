@@ -2160,6 +2160,10 @@
     "Stalled: no city filings in 18 months"
    ],
    [
+    "2026-12-05",
+    "Back under exploration: new pre-development conference filed"
+   ],
+   [
     "2026-12-04",
     "Added to the map"
    ],
@@ -5602,7 +5606,7 @@
    "permits": {
     "B25M0035PDEV": "Final"
    },
-   "status": "Stalled",
+   "status": "Pre-Application",
    "units": 4
   },
   "city-b25m0039pdev": {

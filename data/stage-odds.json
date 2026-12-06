@@ -26,7 +26,7 @@
    "within12": 0.857
   }
  },
- "asOf": "2026-12-05",
+ "asOf": "2026-12-06",
  "minGroup": 30,
  "preApplication": {
   "cohorts": [
@@ -94,11 +94,11 @@
     "applied": 7,
     "approved": 0,
     "built": 2,
-    "issued": 6,
+    "issued": 7,
     "n": 55,
-    "noPermit": 40,
+    "noPermit": 39,
     "permitDead": 0,
-    "reachedPermit": 0.273,
+    "reachedPermit": 0.291,
     "repeatPredev": 1,
     "year": 2025
    },
@@ -119,13 +119,13 @@
    "addr": 101,
    "name": 15,
    "parcel": 63,
-   "project": 34
+   "project": 35
   },
   "waitToPermit": {
    "medianMonths": 6.7,
-   "n": 114,
-   "p80Months": 14.8,
-   "within18": 0.851
+   "n": 115,
+   "p80Months": 15.0,
+   "within18": 0.852
   },
   "windows": {
    "1": {

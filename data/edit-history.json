@@ -2245,5 +2245,22 @@
    "unset": [],
    "note": ""
   }
+ ],
+ "city-b25m0035pdev": [
+  {
+   "at": "2026-12-06T01:03:26Z",
+   "file": "2026/12/20261206T010326Z-city-b25m0035pdev-56e594.json",
+   "set": {
+    "addPermits": [
+     "B2610817BLDR",
+     "B2612450BLDR",
+     "B2612451BLDR",
+     "B2612452BLDR"
+    ]
+   },
+   "was": {},
+   "unset": [],
+   "note": "Added from the permit list (Accela export (Residential Building Permit, as of 2026-12-05))"
+  }
  ]
 }
