@@ -112,7 +112,7 @@ with sync_playwright() as pw:
     check(drawn >= 11 and sum(f["name"] == "Download this chart" for f in found) == drawn, (drawn, found))
     pg.locator("#chart-size .iconbtn").click()
     items = pg.eval_on_selector_all(".menu .menu__item", "els => els.map(e => e.dataset.item)")
-    check(items == ["png", "svg", "csv"], items)
+    check(items == ["png", "svg", "csv", "remix"], items)   # remix: the chart builder (issue 217)
     pg.keyboard.press("Escape")
 
     # Phones: 40px, and no tooltips (no hover on touch).
