@@ -156,12 +156,25 @@ check(len(items) == 2 and items[0]["date"] == "2026-11-17" and items[0]["url"].s
 check(news.parse_list("rss", "<html>not a feed") is None, "a page that isn't a feed")
 check(news.canon("http://www.Spokesman.com/stories/a/?utm_source=x#top") == "https://spokesman.com/stories/a", "one spelling per story")
 
+# --- share images and roundup leads (issue 242)
+img = lambda c: news.share_image(f'<meta property="og:image" content="{c}">', "https://www.spokesman.com/stories/x/")
+check(img("/photos/a.jpg") == "https://www.spokesman.com/photos/a.jpg", "a relative image address made whole")
+check(img("http://cdn.x.com/a.jpg") == "https://cdn.x.com/a.jpg", "http becomes https")
+check(img("https://www.spokesman.com/img/sr-logo.png") == "" and img("https://x.com/og-default.jpg") == "", "outlet logos and stock images left out")
+check(news.share_image("<p>no meta</p>", "https://x.com/") == "", "none")
+pk = PKS[0]
+dirt_story = {"headline": "The Dirt: Gym opens; apartments on Mission", "lead": {"addresses": ["10 n post"], "addressesNoDir": [], "names": []}}
+check(news.is_lead(dirt_story, pk) is False, "a roundup that leads with something else: no photo for this project")
+check(news.is_lead(dict(dirt_story, lead={"addresses": ["115 w mission"], "addressesNoDir": [], "names": []}), pk) is True, "...leads with it: photo")
+check(news.is_lead({"headline": "The Dirt: Gym opens"}, pk) is None, "opening not read yet: unknown")
+check(news.is_lead({"headline": "Apartments planned on Mission"}, pk) is True, "a standalone story")
+
 # --- a whole run against fake outlets
 check(news.article_text("<p>" + "First paragraph about the project. " * 3 + "</p><p>" + "Second paragraph here. " * 3 + "</p>").count("\n") == 1,
       "article text keeps its paragraph breaks")
 
 FILLER = "<p>" + "Construction is expected to start next year, and the developer said rents have not been set yet. " * 4 + "</p>"
-ARTICLE = """<html><head><meta property="og:title" content="Riverfront apartments"></head><body>
+ARTICLE = """<html><head><meta property="og:title" content="Riverfront apartments"><meta property="og:image" content="//thumbor.spokesman.com/riverfront.jpg?w=1200&amp;h=630"></head><body>
 <p>A developer has filed plans for 236 apartments at 115 W. Mission Ave., across from the Centennial Trail in Spokane.</p>
 <p>The project, which the city approved last year, will add homes to the Logan neighborhood near Gonzaga University.</p>""" + FILLER + "</body></html>"
 PAGES = {
@@ -216,7 +229,16 @@ with tempfile.TemporaryDirectory() as tmp:
     dirt = index["https://spokesman.com/stories/2026/nov/29/the-dirt-riverfront-apartments"]
     check(dirt["read"] == "ok" and "115 w mission" in dirt["addresses"], f"facts kept: {dirt}")
     check(not any(len(str(v)) > 400 for v in dirt.values()), "no article text in the index")
+    # Share images and a roundup's first item (issue 242).
+    check(dirt["image"] == "https://thumbor.spokesman.com/riverfront.jpg?w=1200&h=630", f"share image, made a full https address: {dirt}")
+    check("115 w mission" in dirt["lead"]["addresses"], "the opening's addresses are kept")
+    ray = index["https://spokesman.com/stories/2025/jun/3/the-dirt-ray-street-townhomes"]
+    check(ray["image"] == "", "no share image: none kept")
     by = {(m["project"], m["outlet"]): m for m in matches}
+    lead = by[("city-b2400924bldc", "The Spokesman-Review")]
+    check(lead["lead"] is True and lead["roundup"] and lead["image"].startswith("https://"), f"a roundup's first item carries its photo: {lead}")
+    check(by[("threshold", "City of Spokane")]["lead"] is True and "roundup" not in by[("threshold", "City of Spokane")],
+          "a standalone story is about its project")
     check(("city-b2400924bldc", "The Spokesman-Review") in by, f"Dirt story included: {matches}")
     check(("threshold", "City of Spokane") in by, "city release included")
     check(("threshold", "RANGE") in by and by[("threshold", "RANGE")]["tier"] == "strong", "RANGE full text from the feed, no page opened")
@@ -245,6 +267,22 @@ with tempfile.TemporaryDirectory() as tmp:
     check(not any(x["url"] == krem_url for x in json.load(open(news.CANDIDATES)) + json.load(open(news.MATCHES))), "a rejected story is gone")
     json.dump({"projects": PROJECTS}, open("projects.json", "w"))
     news.main(["--rematch"])
+
+    # Stories matched before images were kept get one more look (issue 242).
+    idx = json.load(open(news.INDEX))
+    for u in idx:
+        idx[u].pop("image", None)
+        idx[u].pop("lead", None)
+    json.dump(idx, open(news.INDEX, "w"))
+    fetched.clear()
+    news.main(["--no-archive"])
+    idx = json.load(open(news.INDEX))
+    check(idx["https://spokesman.com/stories/2026/nov/29/the-dirt-riverfront-apartments"]["image"].startswith("https://thumbor"),
+          f"the image pass re-opened a matched story: {fetched}")
+    check(not any("krem.com/article" in u for u in fetched), "...never KREM")
+    fetched.clear()
+    news.main(["--no-archive"])
+    check(not any("/stories/2026/nov/29" in u for u in fetched), "...and only once")
 
     # A second day: nothing re-fetched, candidates keep their first-seen date.
     before = len(fetched)

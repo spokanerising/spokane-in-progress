@@ -52,6 +52,7 @@ import pipeline_history
 import stage_odds
 import stalls
 import changes
+import latest
 import plats
 import houses
 import incentives
@@ -1605,6 +1606,9 @@ def main():
     # What changed on each project since the last build (see changes.py),
     # read by the pages below.
     soft("What changed", changes.update, projects)
+    # The Latest page's feed (latest.py, issue 242). Phase 0: data/latest.json
+    # and a dry-run list only; nothing on the site reads them yet.
+    soft("Latest feed", latest.update, projects)
     # The numbers and terms on the home page, Stats and the Glossary, for
     # readers and crawlers without JavaScript (see prerender.py). Before the
     # pages, which write the sitemap's dates.
