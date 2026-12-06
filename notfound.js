@@ -52,7 +52,7 @@
     const paths = rings.map((r) => `<path d="M${r.map((c) => `${X(c[0])},${Y(c[1])}`).join("L")}Z"/>`).join("");
     const dots = pts.sort((a, b) => (b.units || 0) - (a.units || 0)).map((p) =>
       `<a href="/p/${encodeURIComponent(p.id)}/"><title>${esc(p.name)}</title><circle cx="${X(p.lng)}" cy="${Y(p.lat)}" r="${(2.2 + Math.min(7, Math.sqrt(p.units || 1) * 0.55)).toFixed(1)}" style="fill:var(--stage-${STAGE[p.status] ?? 5})"/></a>`).join("");
-    mapBox.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of Spokane with every tracked project; each dot opens its project."><g class="nf__city">${paths}</g><g class="nf__dots">${dots}</g></svg>`;
+    mapBox.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Map of Spokane with every tracked project; each dot opens its project."><g class="nf__city">${paths}</g><g class="nf__dots">${dots}</g></svg>`;
   }
 
   input.addEventListener("input", () => search(input.value));

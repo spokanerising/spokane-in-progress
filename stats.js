@@ -203,7 +203,7 @@ function quarterColumns() {
       const mid = list.filter((p) => p.middleHousing).length;
       const partial = k === last || k === partialFirst;
       const [yy, qq] = k.split("-");
-      return `<div class="cols__col${partial ? " cols__col--partial" : ""}" title="${qq} ${yy}: ${plural(list.length, "project", "projects")}, ${plural(sumUnits(list), "home", "homes")}${partial ? " (partial quarter)" : ""}">
+      return `<div class="cols__col${partial ? " cols__col--partial" : ""}" data-at="${k}" title="${qq} ${yy}: ${plural(list.length, "project", "projects")}, ${plural(sumUnits(list), "home", "homes")}${partial ? " (partial quarter)" : ""}">
           <span class="cols__n">${list.length || ""}</span>
           <span class="cols__bar" style="height:${(100 * list.length) / max}%">
             <span class="cols__mid" style="height:${list.length ? (100 * mid) / list.length : 0}%"></span>
@@ -659,14 +659,14 @@ async function historyLine() {
   const title = change === 0
     ? `Homes in the permit process have held at ${fmt(p1)} since ${apDate(first.date)}`
     : `Homes in the permit process have ${change > 0 ? "risen" : "fallen"} by ${fmt(Math.abs(change))} since ${apDate(first.date)}`;
-  const note = "Counted each morning from the map. Homes without a reported home count aren’t included. A jump can mean a large project changed stage or was added, or a change in how the map reads the city’s records.";
+  const note = "Counted each morning from the map. Projects with no reported number of homes aren’t included. A jump can mean a large project changed stage or was added, or a change in how the map reads the city’s records.";
   CHARTS.history = { kind: "line", slug: "pipeline-over-time", title, note, rows,
     csv: { rows, columns: [{ label: "date", value: (r) => r.date },
       ...HISTORY_SERIES.map((s) => ({ label: `homes_${s.key}`, value: (r) => s.value(r) }))] } };
   fig.hidden = false;
   fig.innerHTML = `<figcaption class="chart__title">${esc(title)}</figcaption>
     <ul class="legend legend--small">${HISTORY_SERIES.map((s) => `<li><i style="background:${seriesColor(s)}"></i>${esc(s.label)}</li>`).join("")}</ul>
-    <div class="linechart" aria-hidden="true">${lineSvgInner(rows, 640, 240, 13, true)}</div>
+    <div class="linechart" aria-hidden="true">${lineSvgInner(rows, 640, 240, 13, true, notesFor("history"))}</div>
     ${srTable(`${title} (weekly)`, ["Date", ...HISTORY_SERIES.map((x) => x.label)],
       rows.filter((r, i) => i % 7 === 0 || i === rows.length - 1).map((r) => [apDate(r.date), ...HISTORY_SERIES.map((x) => fmt(x.value(r)))]))}
     ${pageNote(note)}`;
@@ -674,7 +674,7 @@ async function historyLine() {
 }
 
 // The plot itself: shared by the page (viewBox scales it) and the download.
-function lineSvgInner(rows, w, h, size, standalone) {
+function lineSvgInner(rows, w, h, size, standalone, notes = []) {
   const left = 52, right = 16, top = 10, bottom = 28;
   const pw = w - left - right, ph = h - top - bottom;
   const max = Math.max(10, ...rows.flatMap((r) => HISTORY_SERIES.map((s) => s.value(r))));
@@ -700,6 +700,13 @@ function lineSvgInner(rows, w, h, size, standalone) {
     const path = rows.map((r, i) => `${i ? "L" : "M"}${X(r.date).toFixed(1)},${Y(s.value(r)).toFixed(1)}`).join("");
     parts.push(`<path d="${path}" fill="none" stroke="${color}" stroke-width="${s.stage ? 2 : 2.5}" stroke-linejoin="round"/>`);
   });
+  // Chart notes (issue 236): a dashed rule at the date, the words at its top.
+  notes.forEach((n) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(n.at) || +new Date(n.at) < t0 || +new Date(n.at) > t1) return;
+    const x = X(n.at), right = x > left + pw * 0.7;
+    parts.push(`<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${top}" y2="${top + ph}" stroke="${INK2}" stroke-width="1" stroke-dasharray="3 3"/>`);
+    parts.push(`<text x="${(x + (right ? -5 : 5)).toFixed(1)}" y="${(top + size).toFixed(1)}" font-family="${esc(SANS)}" font-size="${size}" fill="${INK2}" text-anchor="${right ? "end" : "start"}">${esc(n.text)}</text>`);
+  });
   const body = parts.join("");
   return standalone ? `<svg viewBox="0 0 ${w} ${h}" width="100%" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${body}</svg>` : body;
 }
@@ -707,7 +714,7 @@ function lineSvgInner(rows, w, h, size, standalone) {
 function lineSvg(spec) {
   return frame(spec, (parts, y) => {
     y = legendRow(parts, y, HISTORY_SERIES.map((s) => ({ label: s.label, color: s.stage ? colorOf(s.stage) : INK, square: true }))) + 8;
-    parts.push(`<g transform="translate(${PAD - 10},${y})">${lineSvgInner(spec.rows, SVG_W - 2 * PAD + 10, 380, 16, false)}</g>`);
+    parts.push(`<g transform="translate(${PAD - 10},${y})">${lineSvgInner(spec.rows, SVG_W - 2 * PAD + 10, 380, 16, false, notesFor("history"))}</g>`);
     return y + 380;
   });
 }
@@ -1195,6 +1202,7 @@ function legendRow(parts, y, items) {
 }
 
 function stackedSvg(spec) {
+  spec = { ...spec, notes: notesFor(Object.keys(CHARTS).find((k) => CHARTS[k] === spec)) };
   const labelW = 300, countW = 140, valueW = 150;
   const barW = SVG_W - 2 * PAD - labelW - countW - valueW;
   const plain = spec.rows.filter((r) => !r.header);
@@ -1239,8 +1247,22 @@ function stackedSvg(spec) {
       const side = projectsMode ? plural(sumUnits(r.items), "home", "homes") : plural(r.items.length, "project", "projects");
       if (spec.counts !== false) parts.push(t(SVG_W - PAD, rowY + 19, side, { size: 15, fill: MUTED, anchor: "end" }));
       y += 34;
+      const note = spec.notes && spec.notes.find((n) => n.at === r.label);
+      if (note) { parts.push(t(PAD + labelW, y + 10, note.text, { size: 15, fill: INK2 })); y += 24; }
     });
     return y;
+  });
+}
+
+// Notes over columns (issue 236): the words in a band above the plot, a thin
+// rule down to the column's number. Right-hand columns read right to left.
+function columnNotes(parts, notes, cols, xOf, topOf, bandY) {
+  (notes || []).forEach((n) => {
+    const i = cols.findIndex((c) => c.at === n.at);
+    if (i < 0) return;
+    const cx = xOf(i), right = cx > SVG_W * 0.62;
+    parts.push(t(cx + (right ? 4 : -4), bandY, n.text, { size: 15, fill: INK2, anchor: right ? "end" : "start" }));
+    parts.push(`<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${bandY + 6}" y2="${(topOf(i) - 4).toFixed(1)}" stroke="${INK2}" stroke-width="1"/>`);
   });
 }
 
@@ -1250,7 +1272,11 @@ function quarterSvg(spec) {
   const max = Math.max(1, ...spec.cols.map((c) => c.projects));
   return frame(spec, (parts, y) => {
     y = legendRow(parts, y, [{ label: "Middle housing", color: CHART, square: true }, { label: "Other housing", color: OTHER, square: true }]) + 22;
+    const notes = notesFor("quarter");
+    if (notes.length) y += 40;
     const base = y + chartH;
+    columnNotes(parts, notes, spec.cols.map((c) => ({ at: c.key })), (i) => PAD + i * (colW + gap) + colW / 2,
+      (i) => base - (chartH * spec.cols[i].projects) / max - 26, y - 18);
     spec.cols.forEach((c, i) => {
       const x = PAD + i * (colW + gap);
       const bw = Math.min(colW, 64), bx = x + (colW - bw) / 2;
@@ -1382,6 +1408,52 @@ async function downloadChart(id, format, button) {
   }
 }
 
+// ---- chart notes (issue 236) ------------------------------------------------
+//
+// Short notes on charts ("City Line opens", "HB 1110 takes effect"), written
+// by Anthony in the Stats page's editor (chart-notes-editor.js) and kept in
+// data/chart-notes.json: { notes: [{ id, chart, at, text }] }. `at` is a bar's
+// label on bar charts, "2025-Q3" or "2025" on column charts, a date on the line
+// chart. Drawn on the page and in the PNG and SVG downloads; never automatic.
+let NOTES = [];
+const NOTE_KINDS = ["stacked", "quarter", "target", "line"];
+const notesFor = (id) => (id ? NOTES.filter((n) => n.chart === id) : []);
+async function loadNotes() {
+  try {
+    const res = await fetch("data/chart-notes.json", { cache: "no-store" });
+    if (res.ok) NOTES = ((await res.json()).notes || []).filter((n) => n && n.chart && n.at && n.text);
+  } catch (error) { /* no notes */ }
+}
+function paintNotes(id) {
+  const fig = document.getElementById(`chart-${id}`);
+  const kind = CHARTS[id] && CHARTS[id].kind;
+  if (!fig || !NOTE_KINDS.includes(kind) || kind === "line") return;   // the line chart draws its own
+  fig.querySelectorAll(".cnote, .cnote__rule").forEach((n) => n.remove());
+  const list = notesFor(id);
+  const columns = kind === "quarter" || kind === "target";
+  fig.classList.toggle("has-colnotes", columns && list.some((n) => [...fig.querySelectorAll(".cols__col")].some((c) => c.dataset.at === n.at)));
+  list.forEach((n) => {
+    if (!columns) {
+      const row = [...fig.querySelectorAll(".bars__row")].find((r) => r.dataset.key === n.at);
+      if (row) row.insertAdjacentHTML("beforeend", `<p class="cnote cnote--row">${esc(n.text)}</p>`);
+      return;
+    }
+    const col = [...fig.querySelectorAll(".cols__col")].find((c) => c.dataset.at === n.at);
+    if (!col) return;
+    const label = document.createElement("span");
+    label.className = "cnote cnote--col";
+    label.textContent = n.text;
+    const rule = document.createElement("span");
+    rule.className = "cnote__rule";
+    col.append(label, rule);
+    const box = fig.querySelector(".cols").getBoundingClientRect(), c = col.getBoundingClientRect();
+    if (c.left + c.width / 2 - box.left > box.width * 0.62) label.classList.add("cnote--right");
+    const num = col.querySelector(".cols__n") || col.querySelector(".cols__bar");
+    const gap = num.getBoundingClientRect().top - c.top;
+    if (gap > 0) rule.style.height = `${gap + 4}px`;
+  });
+}
+
 // "Remix this chart" (issue 217): the chart builder's settings for the Stats
 // charts it can make, following the Homes | Projects switch and the
 // neighborhood/district switch. Charts it can't make (largest projects, the
@@ -1400,6 +1472,7 @@ function remixUrl(id) {
 function chartTools(id) {
   const fig = document.getElementById(`chart-${id}`);
   if (!fig || !CHARTS[id]) return;
+  paintNotes(id);
   fig.querySelector(":scope > .chart__tools")?.remove();   // drawn again on a light/dark switch
   const p = document.createElement("p");
   p.className = "chart__tools";
@@ -1416,6 +1489,7 @@ function chartTools(id) {
     { label: "Download this chart" });
   });
   fig.appendChild(p);
+  if (window.ChartNotesEditor && NOTE_KINDS.includes(CHARTS[id].kind)) window.ChartNotesEditor.tools(id, p);
 }
 
 // Data behind each kind of chart, as CSV.
@@ -1509,7 +1583,7 @@ async function targetSection() {
     </ul>
     <div class="cols cols--target" aria-hidden="true">
       <span class="cols__ref" style="bottom:calc(28px + (100% - 28px) * ${(pace / max).toFixed(4)})"></span>
-      ${cols.map((c) => `<div class="cols__col${c.current ? " cols__col--current" : ""}" title="${c.year}, ${esc(span)}: ${plural(c.homes, "home", "homes")} permitted">
+      ${cols.map((c) => `<div class="cols__col${c.current ? " cols__col--current" : ""}" data-at="${c.year}" title="${c.year}, ${esc(span)}: ${plural(c.homes, "home", "homes")} permitted">
           <span class="cols__n">${fmt(c.homes)}</span>
           <span class="cols__bar" style="height:${(100 * c.homes) / max}%"></span>
           <span class="cols__q">${c.year}</span>
@@ -1666,7 +1740,11 @@ function targetSvg(spec) {
   return frame(spec, (parts, y) => {
     y = legendRow(parts, y, [{ label: spec.cols[n - 1].year, color: CHART, square: true }, { label: "Earlier years", color: OTHER, square: true },
       { label: `Target pace (${fmt(spec.pace)})`, color: INK, dash: true }]) + 22;
+    const notes = notesFor("target");
+    if (notes.length) y += 40;
     const base = y + chartH, ry = base - (chartH * spec.pace) / max;
+    columnNotes(parts, notes, spec.cols.map((c) => ({ at: String(c.year) })), (i) => PAD + i * (colW + gap) + colW / 2,
+      (i) => base - (chartH * spec.cols[i].homes) / max - 26, y - 18);
     const labels = [];
     spec.cols.forEach((c, i) => {
       const x = PAD + i * (colW + gap), bw = Math.min(colW, 120), bx = x + (colW - bw) / 2, cx = x + colW / 2;
@@ -2320,9 +2398,30 @@ async function loadLayerFacts() {
   }
 }
 
+// The notes editor loads only where Anthony has signed in at /admin/.
+function loadNotesEditor() {
+  let on = false;
+  try { on = localStorage.getItem("sip-editor") === "1"; } catch { /* storage blocked */ }
+  if (!on) return;
+  window.ChartNotes = {
+    all: () => NOTES, set: (list) => { NOTES = list; }, kinds: NOTE_KINDS,
+    kindOf: (id) => CHARTS[id] && CHARTS[id].kind,
+    redraw: (id) => (CHARTS[id] && CHARTS[id].kind === "line" ? historyLine() : paintNotes(id)),
+  };
+  const s = document.createElement("script");
+  s.src = "chart-notes-editor.js";
+  s.onload = () => Object.keys(CHARTS).forEach((id) => {
+    const p = document.querySelector(`#chart-${id} > .chart__tools`);
+    if (p && NOTE_KINDS.includes(CHARTS[id].kind)) window.ChartNotesEditor.tools(id, p);
+  });
+  document.head.append(s);
+}
+
 async function start() {
   try {
     const layersReady = loadLayerFacts();
+    const notesReady = loadNotes();
+    loadNotesEditor();
     const response = await fetch("projects.json", { cache: "no-store" });
     if (!response.ok) throw new Error(`projects.json returned HTTP ${response.status}`);
     const payload = await response.json();
@@ -2334,6 +2433,7 @@ async function start() {
     TOTALS_ALL = payload.totals || null;
     builtAt = payload.builtAt ? new Date(payload.builtAt) : new Date();
     sourceDates = payload.sourceDates || {};
+    await notesReady;
     Card.init();
     draw();
     historyLine();
