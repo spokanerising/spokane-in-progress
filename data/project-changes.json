@@ -3758,6 +3758,10 @@
   ],
   "plat-15th-ave-helena-st": [
    [
+    "2026-12-05",
+    "Pre-development conference held (B25M0026PDEV)"
+   ],
+   [
     "2026-12-02",
     "Added to the map"
    ],
@@ -3768,6 +3772,10 @@
    [
     "2025-12-10",
     "Building permit filed (B2520242BLDR)"
+   ],
+   [
+    "2025-03-21",
+    "Pre-development conference filed (B25M0026PDEV)"
    ]
   ],
   "plat-15th-avenue": [
@@ -6816,7 +6824,8 @@
   "plat-15th-ave-helena-st": {
    "permits": {
     "B2520241BLDR": "CO Final",
-    "B2520242BLDR": "CO Final"
+    "B2520242BLDR": "CO Final",
+    "B25M0026PDEV": "Final"
    },
    "status": "Complete",
    "units": 2
