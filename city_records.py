@@ -515,8 +515,9 @@ def group_records(records):
     """Group building and pre-development records into projects: by shared
     parcel, by shared specific name, by shared plat, by the same row of the
     city's monthly report, by the same anchor (anchors.py: permits listed
-    together are one project), or (for generic townhouse and duplex permits)
-    by same street and same builder.
+    together are one project), by a merge, or (for generic townhouse and
+    duplex permits) by same street and same builder. A permit split off
+    (anchors.py, issue 201) is grouped by nothing but its own anchor.
 
     Links chain: if A shares a parcel with B, and B a name with C, all three
     are one project. (Until Nov. 2026 a permit joined only the first group it
@@ -541,7 +542,10 @@ def group_records(records):
                                      if builder_of(r["notes"]) else "")
         plat = r.get("plat") or ""       # inside a townhome or unit-lot plat (plats.py)
         mine = {"parcel": r["parcel"], "stem": stem if specific else "", "loose": loose, "plat": plat,
-                "monthly": r.get("monthly_key") or "", "anchor": r.get("anchor_key") or ""}
+                "monthly": r.get("monthly_key") or "", "anchor": r.get("anchor_key") or "",
+                "join": r.get("join_key") or ""}             # Merge (anchors.py, issue 201)
+        if r.get("separate"):                                 # Split off: nothing but its own anchor
+            mine = {k: (v if k in ("anchor", "join") else "") for k, v in mine.items()}
         keys.append(mine)
         for kind, value in mine.items():
             if not value:

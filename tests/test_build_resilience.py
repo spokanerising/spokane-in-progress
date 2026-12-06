@@ -63,5 +63,12 @@ check(not any("left the map in this build" in n for n in notes), f"three isn't a
 notes = build.left_the_map(prev, [], [])
 check(notes[0].startswith("6 projects left the map"), f"big drop flagged {notes}")
 check(build.left_the_map(prev, list(prev.values()), []) == [], "nothing gone, nothing said")
+# Merged (issue 201): its permits are all in one project now, so it's "now part of" that one, not gone.
+was = {"city-b1": {"id": "city-b1", "name": "Maple Court", "permitNumbers": ["B1", "B1E"]},
+       "city-b9": {"id": "city-b9", "name": "Split up", "permitNumbers": ["B9", "B8"]}}
+notes = build.left_the_map(was, [{"id": "city-b2", "name": "Riverside Lofts", "permitNumbers": ["B2", "B1", "B1E"]},
+                                 {"id": "x", "permitNumbers": ["B9"]}], [])
+check(notes[0] == 'Now part of Riverside Lofts: Maple Court ("city-b1"). Its page redirects.'
+      and notes[1].startswith("No longer on the map: Split up"), notes)
 
 print(f"{ok} checks passed")

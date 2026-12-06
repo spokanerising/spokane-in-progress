@@ -170,7 +170,7 @@ items = [{"permit": x} for x in ("b26m0001pdev", "B22M0118PDEV", "B23M0059PDEV",
 import json, tempfile
 path = os.path.join(tempfile.mkdtemp(), "anchors.json")
 json.dump({"anchors": items + [{"permit": "B22M0118PDEV"}]}, open(path, "w"))
-loaded = anchors.load(path, folder=os.path.join(tempfile.mkdtemp(), "none"))   # not the real data/anchors/
+loaded = anchors.load(path, tempfile.mkdtemp())   # not the repo's own data/anchors/
 check([a["permit"] for a in loaded][:2] == ["B26M0001PDEV", "B22M0118PDEV"] and len(loaded) == 8,
       "upper case, no repeats")
 check(anchors.load("/nonexistent.json", "/nonexistent") == [], "no file, no anchors")
@@ -306,5 +306,60 @@ check(recs["B2503736BLDC"]["anchor_key"] == "B2503736", "an 8-character permit s
 grouped = cr.group_records([dict(r, opened="2024-01-01", parcel=p, address="", plat="")
                             for r, p in ((recs["B2406223BLDC"], "1"), (recs["B2406224BLDC"], "2"))])
 check(len(grouped) == 1, "different parcels, one anchor: one project")
+
+# ---- Merge and Split off (issue 201) ----
+# The newest anchor for a permit wins: a merge or split file beats data/anchors.json and older files.
+path = os.path.join(tempfile.mkdtemp(), "anchors.json")
+json.dump({"anchors": [{"permit": "B2400001BLDC"}, {"permit": "B2400002BLDC", "permits": ["B2400003BLDC"]},
+                       {"permit": "B2400004BLDC", "join": "city-b2400001bldc"}]}, open(path, "w"))
+folder = tempfile.mkdtemp()
+json.dump({"via": "merge", "at": "2026-12-05T10:00:00Z", "into": "city-b2400001bldc", "intoPermits": ["B2400001BLDC"],
+           "anchors": [{"permit": "B2400003BLDC", "join": "city-b2400001bldc"}]},
+          open(os.path.join(folder, "merge-20261205T100000Z-aaa.json"), "w"))
+json.dump({"via": "split", "at": "2026-12-05T11:00:00Z", "anchors": [{"permit": "B2400004BLDC", "separate": True}]},
+          open(os.path.join(folder, "split-20261205T110000Z-B2400004BLDC.json"), "w"))
+json.dump({"via": "split", "at": "2026-12-05T09:00:00Z", "anchors": [{"permit": "B2400003BLDC", "separate": True}]},
+          open(os.path.join(folder, "split-20261205T090000Z-B2400003BLDC.json"), "w"))
+got = {a["permit"]: a for a in anchors.load(path, folder)}
+check(list(got) == ["B2400001BLDC", "B2400002BLDC", "B2400004BLDC", "B2400003BLDC"], f"one each, first place kept {list(got)}")
+check(got["B2400003BLDC"].get("join") == "city-b2400001bldc" and got["B2400003BLDC"]["intoPermits"] == ["B2400001BLDC"]
+      and not got["B2400003BLDC"].get("separate"), "the 10:00 merge beats the 09:00 split")
+check(got["B2400004BLDC"].get("separate") and not got["B2400004BLDC"].get("join"), "a split beats the list's join")
+check(got["B2400002BLDC"]["permits"] == [], "a newer anchor takes its permit out of an older anchor's list")
+
+# Merge two city projects: their records share a join key, so they're grouped (and built) as one.
+def rec(rid, parcel, notes):
+    return {"id": rid, "kind": "building", "type": "Commercial Building New", "notes": notes, "parcel": parcel,
+            "address": "", "plat": "", "opened": "2024-01-0" + rid[-5], "status": "Issued"}
+two = {"B2400001BLDC": rec("B2400001BLDC", "11", "Riverside Lofts new apartments"),
+       "B2400005BLDC": rec("B2400005BLDC", "22", "Maple Court new apartments")}
+check(len(cr.group_records(list(two.values()))) == 2, "two parcels, two names: two projects")
+anchors.tag(two, [{"permit": "B2400005BLDC", "join": "city-b2400001bldc"}])
+check(len(cr.group_records(list(two.values()))) == 1 and two["B2400005BLDC"]["join_key"] == "city-b2400001bldc",
+      "merged: one project")
+# Split off: a permit on a shared parcel stands alone; the others stay together.
+three = {k: rec(k, "33", n) for k, n in (("B2400006BLDC", "Elm Row new duplex"), ("B2400007BLDC", "Elm Row new duplex"),
+                                         ("B2400008BLDC", "Elm Row new duplex"))}
+check(len(cr.group_records(list(three.values()))) == 1, "one parcel, one name: one project")
+anchors.tag(three, [{"permit": "B2400007BLDC", "separate": True}])
+groups = cr.group_records(list(three.values()))
+check(sorted(len(g["records"]) for g in groups) == [1, 2]
+      and [r["id"] for g in groups if len(g["records"]) == 1 for r in g["records"]] == ["B2400007BLDC"], "split off: its own project")
+
+# Merge into a project not built from city records (a contract): the permit moves after the build.
+review_queue.reset()
+contract = {"id": "mfte-1-w-main-ave", "name": "1 W Main Multifamily", "permitNumbers": [], "permits": [], "fields": []}
+city = {"id": "city-b2400009bldc", "name": "B2400009BLDC", "permitNumbers": ["B2400009BLDC"], "fields": [],
+        "permits": [{"id": "B2400009BLDC", "type": "Commercial Building New"}]}
+held = {"id": "city-b2400010bldc", "name": "Two permits", "permitNumbers": ["B2400010BLDC", "B2400011BLDC"], "fields": [],
+        "permits": [{"id": "B2400010BLDC"}, {"id": "B2400011BLDC"}]}
+everyone = [contract, city, held]
+w = anchors.rejoin(everyone, [{"permit": "B2400009BLDC", "join": "mfte-1-w-main-ave"},
+                              {"permit": "B2400011BLDC", "join": "gone-id", "intoPermits": ["B2400009BLDC"]}], {}, {}, {})
+check(city not in everyone and contract["permitNumbers"] == ["B2400009BLDC", "B2400011BLDC"], f"merged into the contract {w}")
+check(held in everyone and held["permitNumbers"] == ["B2400010BLDC"] and held["permits"] == [{"id": "B2400010BLDC"}],
+      "found by its permits when its id changed; a project keeping other permits stays")
+check(anchors.rejoin(everyone, [{"permit": "B2400010BLDC", "join": "nowhere"}], {}, {}, {}) == []
+      and "B2400010BLDC" in held["permitNumbers"], "no project to join: nothing moves")
 
 print(f"{ok} checks passed")

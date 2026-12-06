@@ -821,7 +821,8 @@ def city_projects(records, by_parcel, weekly, claimed_ids, claimed_parcels,
     for group in cr.group_records(candidates):
         own = group["records"]
         siblings = [r for parcel in group["parcels"] for r in by_parcel.get(parcel, [])
-                    if r["id"] not in {o["id"] for o in own}]
+                    if r["id"] not in {o["id"] for o in own}
+                    and not (r.get("separate") and not any(o.get("separate") for o in own))]   # split off (issue 201)
         stage, units, unit_sources, cost, evidence = cr.assess(own, siblings, weekly)
         if stage is None or (stage == "Stalled" and stalls.dead_too_long(own)):
             continue
@@ -1407,6 +1408,13 @@ def main():
     except Exception as error:
         warnings.append(f"SEPA checklists: skipped today ({type(error).__name__}: {error}).")
 
+    # Merges into a project not built from city records (anchors.py, issue 201):
+    # after contracts and plats exist, joined permits move to the project they join.
+    try:
+        warnings.extend(anchors.rejoin(projects, anchor_list, records, exports, monthly))
+    except Exception as error:
+        warnings.append(f"Merges: skipped today ({type(error).__name__}: {error}).")
+
     # Your edits from the site (data/edits/), applied after everything above so
     # the daily rebuild can't undo them, and before the steps below so zoning,
     # housing type, density and the pipeline counts all use the edited values.
@@ -1723,9 +1731,19 @@ def publish_check(projects, previous, hidden):
 def left_the_map(previous_by_id, projects, hidden):
     """A note for each project the last build showed that this one doesn't."""
     now = {p["id"] for p in projects}
-    gone = [p for pid, p in previous_by_id.items() if pid not in now and pid not in {h["id"] for h in hidden}]
-    notes = [f"No longer on the map: {p.get('name') or p['id']} (\"{p['id']}\", {p.get('status') or 'no stage'} "
-             "on the last build). Nothing to do if that's expected." for p in sorted(gone, key=lambda p: p["id"])]
+    holder = {n: p for p in projects for n in p.get("permitNumbers") or []}
+    gone, notes = [], []
+    for pid, p in sorted(previous_by_id.items()):
+        if pid in now or pid in {h["id"] for h in hidden}:
+            continue
+        into = {holder[n]["id"]: holder[n] for n in p.get("permitNumbers") or [] if n in holder}
+        if p.get("permitNumbers") and len(into) == 1 and all(n in holder for n in p["permitNumbers"]):
+            q = next(iter(into.values()))     # merged (issue 201): its page redirects there (pages.py)
+            notes.append(f"Now part of {q.get('name') or q['id']}: {p.get('name') or pid} (\"{pid}\"). Its page redirects.")
+            continue
+        gone.append(p)
+    notes += [f"No longer on the map: {p.get('name') or p['id']} (\"{p['id']}\", {p.get('status') or 'no stage'} "
+              "on the last build). Nothing to do if that's expected." for p in gone]
     if len(gone) > 3:
         notes.insert(0, f"{len(gone)} projects left the map in this build (from {len(previous_by_id)} to "
                         f"{len(projects)}). Check that a city service didn't fail.")

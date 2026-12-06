@@ -13,6 +13,8 @@ const me = await import("./me.mjs");
 const up = await import("./upload.mjs");
 const media = await import("./media.mjs");
 const proj = await import("./project.mjs");
+const merge = await import("./merge.mjs");
+const split = await import("./split.mjs");
 const rep = await import("./report.mjs");
 const oops = await import("./oops.mjs");
 const errs = await import("./errors.mjs");
@@ -244,6 +246,47 @@ r = await add({ name: "Corner Flats Phase 2", permits: "B2600001BLDC" });
 check(r.status === 409 && /already anchored/.test(r.body.error), "an anchor that exists isn't overwritten");
 delete env.EXISTS;
 check((await add({ name: "X", permits: "B1" }, env, token({ email: "x@y.z" }))).status === 401, "only the editor adds");
+// ---- Merge and Split off (issue 201): new anchor files, never overwriting ----
+github = [];
+const merging = (body, tok = token({})) => call(merge.onRequestPost, { tok, method: "POST", body, e: env });
+r = await merging({ into: "city-b2400001bldc", intoName: "Riverside Lofts", intoPermits: ["B2400001BLDC"],
+                    from: "city-b2400005bldc", fromName: "Maple Court", permits: "b2400005bldc; B2400001BLDC, B24M0002PDEV",
+                    set: { name: "Maple Court", lat: 47.66, lng: -117.42 } });
+check(r.status === 200 && JSON.stringify(r.body.moved) === '["B2400005BLDC","B24M0002PDEV"]', "merged " + JSON.stringify(r));
+check(github.length === 2 && !("sha" in github[0].body) && !("sha" in github[1].body), "two new files, never overwriting");
+ed = decode(github[0]); an = decode(github[1]);
+check(/\/contents\/data\/edits\/\d{4}\/\d{2}\/\d{8}T\d{6}Z-city-b2400001bldc-merge-[a-z0-9]+\.json$/.test(github[0].url)
+      && ed.project === "city-b2400001bldc" && JSON.stringify(ed.set) === '{"name":"Maple Court","lat":47.66,"lng":-117.42}'
+      && JSON.stringify(ed.permits) === '["B2400001BLDC","B2400005BLDC","B24M0002PDEV"]' && ed.note === "Merged Maple Court into Riverside Lofts",
+      "the fields you chose: an edit to the project that stays " + JSON.stringify(ed));
+check(/\/contents\/data\/anchors\/merge-\d{8}T\d{6}Z-[a-z0-9]+\.json$/.test(github[1].url) && an.via === "merge"
+      && an.into === "city-b2400001bldc" && an.by === "spokanerising@gmail.com" && /^\d{4}-\d\d-\d\dT/.test(an.at)
+      && JSON.stringify(an.anchors) === '[{"permit":"B2400005BLDC","join":"city-b2400001bldc"},{"permit":"B24M0002PDEV","join":"city-b2400001bldc"}]'
+      && github[1].body.message === "Merge: Maple Court into Riverside Lofts", "then the anchors, which start the build " + JSON.stringify(an));
+github = [];
+r = await merging({ into: "mfte-1-w-main-ave", permits: ["B2400009BLDC"] });
+check(r.status === 200 && github.length === 1 && r.body.edit === "" && decode(github[0]).anchors[0].join === "mfte-1-w-main-ave",
+      "nothing chosen: no edit, just the anchors");
+github = [];
+const refuseMerge = async (body, what) => { const res = await merging(body); check(res.status === 400 && res.body.error, what + " " + JSON.stringify(res)); };
+await refuseMerge({ permits: ["B1"] }, "no project to keep");
+await refuseMerge({ into: "city-b1", from: "city-b1", permits: ["B2"] }, "a project into itself");
+await refuseMerge({ into: "city-b1", intoPermits: ["B1"], permits: ["B1"] }, "nothing would move");
+await refuseMerge({ into: "city-b1", permits: ["B<1>"] }, "a bad permit");
+await refuseMerge({ into: "city-b1", permits: ["B2"], set: { lat: 47.66 } }, "half a pin");
+await refuseMerge({ into: "city-b1", permits: ["B2"], set: { lat: 47.6, lng: -122.3 } }, "a pin in Seattle");
+await refuseMerge({ into: "City B1!", permits: ["B2"] }, "an odd id");
+check(github.length === 0, "nothing committed for refused merges");
+check((await merging({ into: "city-b1", permits: ["B2"] }, token({ email: "x@y.z" }))).status === 401, "only the editor merges");
+const splitting = (body, tok = token({})) => call(split.onRequestPost, { tok, method: "POST", body, e: env });
+r = await splitting({ permit: "b2400007bldc", project: "city-b2400006bldc", name: "Elm Row" });
+an = decode(github[0]);
+check(r.status === 200 && /\/contents\/data\/anchors\/split-\d{8}T\d{6}Z-B2400007BLDC\.json$/.test(github[0].url)
+      && !("sha" in github[0].body) && JSON.stringify(an.anchors) === '[{"permit":"B2400007BLDC","separate":true}]'
+      && an.via === "split" && an.from === "city-b2400006bldc" && github[0].body.message === "Split off: B2400007BLDC from Elm Row",
+      "split off: one new anchor file " + JSON.stringify(an));
+check((await splitting({ permit: "B<7>" })).status === 400 && (await splitting({ permit: "B7", project: "Nope!" })).status === 400, "split checks its input");
+check((await splitting({ permit: "B7" }, token({ email: "x@y.z" }))).status === 401, "only the editor splits");
 // Permit reports (/api/report)
 async function report(query, bytes, tok = token({}), e = env) {
   const request = new Request(`https://projects.spokanerising.com/api/report?${query}`, {
@@ -381,8 +424,9 @@ console.log(`${ok} checks passed`);
 """
 
 d = tempfile.mkdtemp(prefix="funcs-")
-for name in ("_middleware", "edit", "me", "upload", "project", "report"):
+for name in ("_middleware", "edit", "me", "upload", "project", "report", "merge"):
     shutil.copy(os.path.join(FUNCS, f"{name}.js"), os.path.join(d, f"{name}.mjs"))
+open(os.path.join(d, "split.mjs"), "w").write(open(os.path.join(FUNCS, "split.js")).read().replace('"./merge.js"', '"./merge.mjs"'))
 shutil.copy(os.path.join(FUNCS, "..", "media", "[[path]].js"), os.path.join(d, "media.mjs"))
 shutil.copy(os.path.join(FUNCS, "..", "oops.js"), os.path.join(d, "oops.mjs"))
 shutil.copy(os.path.join(FUNCS, "errors.js"), os.path.join(d, "errors.mjs"))

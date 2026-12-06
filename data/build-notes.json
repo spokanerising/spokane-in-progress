@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-06T01:10:19.463712+00:00",
+ "builtAt": "2026-12-06T01:16:15.802391+00:00",
  "projects": {
   "city-b24m0016pdev": [
    "Barro Multi-Family: you set the stage to Pre-Application; the city's permit records show Complete, so it's shown as Complete."
@@ -38,43 +38,9 @@
   ]
  },
  "other": [
-  "Monthly: Kendall Yards Mixed Use-Active Adult (200 units) has no street address. It's in the admin page's list to place by hand.",
-  "Monthly: Canyon Bluff Apartments (168 units) has no street address. It's in the admin page's list to place by hand.",
-  "Monthly: Stirling Heights Townhomes (27 bldgs) (111 units) has no street address. It's in the admin page's list to place by hand.",
-  "Monthly: Casa Mia (12 units) has no street address. It's in the admin page's list to place by hand.",
-  "Monthly: Chestnut St Apartments (9 units) has no street address. It's in the admin page's list to place by hand.",
-  "Monthly: couldn't place  at \"4510 N WILLY LN\". It's in the admin page's list to place by hand.",
-  "Monthly: couldn't place  at \"4484 N WILLY LN\". It's in the admin page's list to place by hand.",
-  "Monthly: couldn't place  at \"4444 N WILLY LN\". It's in the admin page's list to place by hand.",
-  "Monthly: couldn't place  at \"4416 N WILLY LN\". It's in the admin page's list to place by hand.",
-  "Monthly: couldn't place  at \"4421 N MANZO LN\". It's in the admin page's list to place by hand.",
-  "Monthly: couldn't place  at \"4475 N MANZO LN\". It's in the admin page's list to place by hand.",
-  "Monthly: couldn't place  at \"4511 N MANZO LN\". It's in the admin page's list to place by hand.",
-  "Monthly: 15th Ave Townhouses (4 units) has no street address. It's in the admin page's list to place by hand.",
-  "Monthly: 15th & Helena Duplexes (4 units) has no street address. It's in the admin page's list to place by hand.",
-  "Monthly: couldn't place  at \"4411 N MANZO LN\". It's in the admin page's list to place by hand.",
   "Anchor B2606311BLDC: the city's record is Withdrawn, so it's left off.",
   "Anchor B2600350BLDC: joined The Crest at Riverview Apartments (same address (1777 E Upriver Dr)).",
   "Anchor B22M0105PDEV: joined 5M Apartments Bldg A (same parcel (26252.0064)).",
-  "Anchor B23M0068PDEV: joined Clark 53rd (same address (3227 E 53rd Ave)).",
-  "Anchor B23M0096PDEV: couldn't be placed (no address); listed on /admin/.",
-  "Anchor B22M0084PDEV: couldn't be placed (no address); listed on /admin/.",
-  "MFTE contract: added Woodbee Apartments (12 homes) from its contract. Hide it in the editor if it's already on the map under another address.",
-  "MFTE contract: added Underhill Estates Lot 5 Fourplex (4 homes) from its contract. Hide it in the editor if it's already on the map under another address.",
-  "MFTE contract: added 10th Ave Underhill Development (8 homes) from its contract. Hide it in the editor if it's already on the map under another address.",
-  "MFTE contract: added 3164 E 10th Ave Multifamily (8 homes) from its contract. Hide it in the editor if it's already on the map under another address.",
-  "MFTE contract: couldn't place the contract for 18 homes at 2808 W Cincinnati St. It's in the admin page's list to place by hand.",
-  "MFTE contract: added 2002 N Monroe St Multifamily (43 homes) from its contract. Hide it in the editor if it's already on the map under another address.",
-  "Commercial Conversion contract: added Fleet Building Apartments (25 homes) from its contract. Hide it in the editor if it's already on the map under another address.",
-  "Commercial Conversion contract: added Wharton Lofts (17 homes) from its contract. Hide it in the editor if it's already on the map under another address.",
-  "Parking 2 People contract: added Koz on West 5th (210 homes) from its contract. Hide it in the editor if it's already on the map under another address.",
-  "Awards: VOA Eastern Washington and Northern Idaho isn't on the map and has no address to place it.",
-  "Awards: The Collins Building isn't on the map and has no address to place it.",
-  "Awards: Cornerstone Courtyard isn't on the map and has no address to place it.",
-  "Awards: Chalice Place isn't on the map and has no address to place it.",
-  "Edit 2026/12/20261201T081122Z-city-b22m0084pdev-migrated.json for \"city-b22m0084pdev\": no project has that id or any of its permit numbers. Not applied.",
-  "Edit 2026/12/20261201T081207Z-city-b23m0096pdev-migrated.json for \"city-b23m0096pdev\": no project has that id or any of its permit numbers. Not applied.",
-  "Edit 2026/12/20261204T021953Z-plat-york-duplexes-71d462.json for \"plat-york-duplexes\": no project has that id, and the edit lists no permit numbers. Not applied.",
-  "Edit 2026/12/20261204T021957Z-plat-york-duplexes-078bd9.json for \"plat-york-duplexes\": no project has that id, and the edit lists no permit numbers. Not applied."
+  "Anchor B23M0068PDEV: joined Clark 53rd (same address (3227 E 53rd Ave))."
  ]
 }
