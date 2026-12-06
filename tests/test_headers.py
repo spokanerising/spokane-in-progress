@@ -20,14 +20,15 @@ for name, want in [("X-Content-Type-Options", "nosniff"), ("Referrer-Policy", "s
                    ("X-Frame-Options", "SAMEORIGIN"), ("Strict-Transport-Security", "max-age=")]:
     check(want in headers.get(name, ""), f"{name}: {headers.get(name)}")
 check("geolocation=(self)" in headers.get("Permissions-Policy", ""), "Near me can still ask for your location")
-csp = dict(d.strip().split(" ", 1) for d in headers["Content-Security-Policy-Report-Only"].split(";") if " " in d.strip())
+check("Content-Security-Policy-Report-Only" not in headers, "the policy is enforced, not report-only")
+csp = dict(d.strip().split(" ", 1) for d in headers["Content-Security-Policy"].split(";") if " " in d.strip())
 check(csp.get("report-uri") == "/oops", "reports go to /oops")
 
 # Every host the scripts fetch from (not plain links) is allowed.
 FETCHED = {"tiles.openfreemap.org", "services.spokanegis.org", "nominatim.openstreetmap.org", "server.arcgisonline.com"}
 LINKS = {"bsky.app", "cp.spokanecounty.org", "www.esri.com", "www.google.com", "www.linkedin.com", "www.reddit.com", "x.com"}
 seen = set()
-for f in ["app.js", "stats.js", "share.js", "glossary.js", "install.js", "numbers.js", "editor.js", "about.js", "sw.js", "oops.js"]:
+for f in ["app.js", "stats.js", "share.js", "glossary.js", "install.js", "numbers.js", "editor.js", "about.js", "sw.js", "oops.js", "page.js", "merge-panel.js", "theme.js"]:
     seen |= set(re.findall(r"https://([a-z0-9.-]+)", open(os.path.join(REPO, f), encoding="utf-8").read()))
 new = seen - FETCHED - LINKS
 check(not new, f"a script uses a new outside site: {sorted(new)}. If it fetches from it, add it to connect-src in _headers (and FETCHED here); if it only links to it, add it to LINKS")

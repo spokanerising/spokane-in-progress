@@ -52,11 +52,13 @@
 
 # Go-live security headers (issue #79). Different headers from the ones
 # above, so they don't conflict.
-# - The Content Security Policy is report-only for now: it blocks nothing,
-#   and browsers report what it would have blocked to /oops (listed on
-#   /admin/). Once the reports are quiet, it can be switched on for real by
-#   renaming the header to Content-Security-Policy. tests/test_headers.py
-#   checks that every outside service the scripts use is listed in it.
+# - The Content Security Policy is enforced (since Dec. 5, 2026; report-only
+#   from Nov. 28): browsers refuse anything it doesn't list, and report each
+#   refusal to /oops (listed on /admin/). A new outside service (a map tile
+#   host, an embed) must be added here or it won't load. To go back to
+#   watching without blocking, rename the header to
+#   Content-Security-Policy-Report-Only. tests/test_headers.py checks that
+#   every outside service the scripts use is listed in it.
 # - X-Frame-Options: other sites can't show this one in a frame. Change it if
 #   the embeddable map (#22) is built.
 /*
@@ -65,4 +67,4 @@
   Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=(), usb=()
   X-Frame-Options: SAMEORIGIN
   Strict-Transport-Security: max-age=31536000
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' https://tiles.openfreemap.org https://services.spokanegis.org https://nominatim.openstreetmap.org https://server.arcgisonline.com https://cloudflareinsights.com; worker-src 'self' blob:; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; report-uri /oops
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' https://tiles.openfreemap.org https://services.spokanegis.org https://nominatim.openstreetmap.org https://server.arcgisonline.com https://cloudflareinsights.com; worker-src 'self' blob:; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; report-uri /oops
