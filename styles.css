@@ -3389,6 +3389,9 @@ p, li, dd, figcaption { text-wrap: pretty; }
 .ednews__msg:empty { display: none; }
 @media (max-width: 520px) { .ednews__row { grid-template-columns: 1fr; } }
 .edinc .ednews__row { grid-template-columns: 1fr; }
+/* Map: stories waiting in /admin/'s News to review (#15). */
+.edreview { font: 600 var(--fs-xs)/1.2 var(--sans); color: var(--ink); white-space: nowrap; padding: 3px 8px; border: 1px solid var(--rule); border-radius: 999px; text-decoration: none; }
+.edreview:hover { border-color: var(--ink); }
 /* Editor: automatic news links, read-only (#15). */
 .edauto { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .edauto__item { display: grid; gap: 2px; padding: 8px 10px; border: 1px solid var(--rule); }
@@ -3885,6 +3888,11 @@ html:has(.chartkey) { scroll-padding-top: 84px; }
 .admin__table--desc .admin__row td:first-child { padding-left: 0; }
 .admin__table--desc td small { display: block; margin-top: 4px; color: var(--muted); font-size: var(--fs-sm); line-height: 1.4; }
 .admin__table--desc .admin__act { white-space: nowrap; }
+.admin__table--news thead th:first-child { width: 42%; }
+.admin__table--news td:first-child { padding-left: 0; vertical-align: top; }
+.admin__table--news td small { display: block; margin-top: 4px; color: var(--muted); font-size: var(--fs-sm); line-height: 1.4; }
+.admin__table--news .admin__act { white-space: nowrap; }
+.admin__table--news .admin__row--more td { border-top: 1px dotted var(--rule); }
 .admin__muted { color: var(--muted); font-weight: 400; }
 
 /* ---------- the lean panel and Full details (issue 164) ---------- */

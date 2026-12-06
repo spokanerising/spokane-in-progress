@@ -59,6 +59,19 @@ check([n["url"] for n in got["b"]] == ["https://inlander.com/news/spokane-rising
 check([n["url"] for n in got["new-id"]] == ["https://spokesman.com/s/9"], "a match follows its project's new id through the permits")
 check(all("tier" not in n and "why" not in n for v in got.values() for n in v), "only display fields are kept")
 
+# Phase 3: a link you included from /admin/ shows straight away (from the
+# candidates file), ahead of the automatic ones, and counts toward the five.
+with tempfile.TemporaryDirectory() as tmp:
+    mp, cp = os.path.join(tmp, "m.json"), os.path.join(tmp, "c.json")
+    json.dump(MATCHES, open(mp, "w"))
+    json.dump([m("a", "https://www.spokanejournal.com/s/x/", "2019-01-01", tier="possible"),
+               m("a", "https://spokanejournal.com/s/y", "2019-01-01", tier="possible")], open(cp, "w"))
+    proj = {"id": "a", "news": [], "newsApproved": ["https://spokanejournal.com/s/x"], "permitNumbers": []}
+    news_links.apply([proj], mp, cp)
+    urls = [n["url"] for n in proj["newsAuto"]]
+    check(urls[0] == "https://www.spokanejournal.com/s/x/" and len(urls) == 5 and "https://spokanejournal.com/s/y" not in urls,
+          f"an included link first, even when older; one not included stays out: {urls}")
+
 # The page: your links and the automatic ones together, columns first, then newest.
 html = project_facts.news_section({"news": [{"url": "https://a.com/x", "headline": "Mine", "date": "2024-06-01"}],
                                    "newsAuto": got["b"] + [{"url": "https://spokesman.com/s/1", "headline": "Auto", "date": "2026-01-01"}]})

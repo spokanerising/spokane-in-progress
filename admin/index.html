@@ -69,6 +69,16 @@
         </table>
       </section>
 
+      <section class="admin__group" data-group="news" id="news-group" hidden>
+        <h2 class="admin__grouphead"><button type="button" aria-expanded="true">News to review <span class="admin__n"></span></button>
+          <span class="admin__gnote">Stories that might be about a project, but not surely enough to publish on their own (issue 15).
+          Include adds the link to the project's page; Reject keeps it off for good. Rows you leave alone expire after 60 days, unpublished.</span></h2>
+        <table class="admin__table admin__table--news">
+          <thead><tr><th scope="col">Story</th><th scope="col">Might be about</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+          <tbody id="news-rows"></tbody>
+        </table>
+      </section>
+
       <section class="admin__group" data-group="reports" id="rep-missing" hidden>
         <h2 class="admin__grouphead"><button type="button" aria-expanded="true">Missing reports <span class="admin__n"></span></button>
           <span class="admin__gnote">A weekly file is dated the Sunday or Monday after the week, so one of the two links works. If neither does and the
@@ -247,9 +257,9 @@
 
   // ---- Counts, filter chips and the tabs' lines ----------------------------------------------
   // Needs you holds one group per kind of decision, in this order.
-  const ORDER = ["units", "part", "likely", "sepa", "reports", "contract", "sure", "desc", "file", "check", "pin", "count", "orphan", "fix", "hand"];
+  const ORDER = ["units", "part", "likely", "sepa", "news", "reports", "contract", "sure", "desc", "file", "check", "pin", "count", "orphan", "fix", "hand"];
   const SHORT = { desc: "AI descriptions", units: "Unit updates", part: "Part of a project", file: "Part of your file", sure: "Would publish", likely: "Ready",
-    sepa: "Checklist differences", reports: "Missing reports", contract: "From a contract", orphan: "Points nowhere", check: "Is it housing?", pin: "No pin", count: "No home count",
+    sepa: "Checklist differences", news: "News to review", reports: "Missing reports", contract: "From a contract", orphan: "Points nowhere", check: "Is it housing?", pin: "No pin", count: "No home count",
     fix: "Fix the file", hand: "Needs a hand" };
   const counts = { due: null, errors: null, notes: null, stale: 0 };
   let filter = "all", loaded = false;
@@ -699,6 +709,56 @@
           (k) => post("/api/edit", { project: d.id, name: d.name, set: { description: d.city }, was: { description: d.ai },
             note: "Used the city's description instead of the AI rewrite" }, k));
       });
+    }
+  } catch {}
+  tally();
+
+  // ---- News to review (issue 15, phase 3): stories that might be about a project ----------------
+  // One row per story and project; a story that might fit several projects
+  // shows once, with a row for each. Include and Reject save the project's
+  // whole newsApproved or newsHidden list, so the lists start from
+  // projects.json plus the calls saved here since the last build.
+  const newsRows = $("news-rows");
+  try {
+    const ncands = await get("/data/news-candidates.json");
+    const key = (c) => `n:${c.project}:${c.url}`;
+    const lists = {};
+    const listFor = (pid) => (lists[pid] ||= { newsApproved: [...(byId[pid]?.newsApproved || [])], newsHidden: [...(byId[pid]?.newsHidden || [])] });
+    for (const c of ncands) {
+      const was = done[key(c)];
+      const list = was && listFor(c.project)[was.startsWith("Included") ? "newsApproved" : "newsHidden"];
+      if (list && !list.includes(c.url)) list.push(c.url);
+    }
+    forget("n:", new Set(ncands.map(key)));
+    const decided = (c) => !done[key(c)] && [...(byId[c.project]?.newsApproved || []), ...(byId[c.project]?.newsHidden || [])].includes(c.url);
+    const open = ncands.filter((c) => byId[c.project] && !decided(c));
+    const stories = new Map();
+    open.forEach((c) => stories.set(c.url, [...(stories.get(c.url) || []), c]));
+    if (open.length) {
+      $("news-group").hidden = false;
+      newsRows.innerHTML = [...stories.values()].map((group) => group.map((c, i) => {
+        const was = done[key(c)];
+        return `<tr class="admin__row${was ? " is-done" : ""}${i ? " admin__row--more" : ""}">
+          ${i ? "" : `<td rowspan="${group.length}">${link(c.link || c.url, esc(c.headline || c.url))}<small>${esc([c.outlet, isDate(c.date) ? `${nice(c.date)}, ${c.date.slice(0, 4)}` : ""].filter(Boolean).join(" · "))}</small></td>`}
+          <td><a href="/p/${encodeURIComponent(c.project)}/">${esc(byId[c.project].name)}</a><small>${esc(c.why.replace(/^\w/, (x) => x.toUpperCase()))}</small></td>
+          <td class="admin__act">${was ? `<span class="admin__state">${esc(was)}</span>`
+            : `<button type="button" class="btn" data-include="${esc(key(c))}"${off}>Include</button> <button type="button" class="btn btn--quiet" data-reject="${esc(key(c))}"${off}>Reject</button>`}</td></tr>`;
+      }).join("")).join("");
+      newsRows.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-include], [data-reject]");
+        if (!b || b.disabled) return;
+        const yes = "include" in b.dataset, c = open.find((x) => key(x) === (b.dataset.include || b.dataset.reject));
+        const field = yes ? "newsApproved" : "newsHidden", list = listFor(c.project)[field];
+        later(b.closest("tr"), key(c), yes ? "Including" : "Rejecting", yes ? "Included after the next build" : "Rejected",
+          async (k) => {
+            const before = [...list], after = [...new Set([...list, c.url])];
+            await post("/api/edit", { project: c.project, name: byId[c.project].name, permits: byId[c.project].permitNumbers || [],
+              set: { [field]: after }, was: { [field]: before },
+              note: `${yes ? "Included" : "Rejected"} news link: ${c.headline || c.url}`.slice(0, 300) }, k);
+            list.splice(0, list.length, ...after);
+          });
+      });
+      if (new URLSearchParams(location.search).get("f") === "news") filter = "news";
     }
   } catch {}
   tally();

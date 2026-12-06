@@ -945,6 +945,28 @@
     box.prepend(btn);
   }
 
+  // News to review (#15, Phase 3): how many stories wait in /admin/, beside
+  // the add button, so you see them without visiting the editor page.
+  async function reviewCount() {
+    const box = document.querySelector(".listtools__actions");
+    if (!box || box.querySelector(".edreview")) return;
+    for (let i = 0; i < 40 && !App.projects().length; i++) await new Promise((r) => setTimeout(r, 250));   // data still loading
+    try {
+      const res = await fetch("data/news-candidates.json", { cache: "no-store" });
+      if (!res.ok) return;
+      const open = (await res.json()).filter((c) => {
+        const p = App.projectById(c.project);
+        return p && ![...(p.newsApproved || []), ...(p.newsHidden || [])].includes(c.url);
+      });
+      if (!open.length) return;
+      const a = document.createElement("a");
+      a.className = "edreview";
+      a.href = "/admin/?f=news";
+      a.textContent = `${open.length} ${open.length === 1 ? "story" : "stories"} to review`;
+      box.prepend(a);
+    } catch { /* the count is a nicety */ }
+  }
+
   async function send(p, set, unset, was, note, hide, say) {
     const save = dialog.querySelector("[data-save]");
     dialog.querySelectorAll(".editor__actions button").forEach((b) => (b.disabled = true));
@@ -1017,6 +1039,7 @@
   document.body.dataset.editor = "checking";
   checkSession();
   addButton();
+  reviewCount();
   // "Add to the map" on /admin/ hands over a permit to start from.
   loadSide().then(() => {
     let key = "";
