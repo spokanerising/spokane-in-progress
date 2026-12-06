@@ -772,14 +772,16 @@ class Links:
 
 
 
-SPARKLE = ('<svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="currentColor">'
-           '<path d="M8 1c.6 3.8 3.2 6.4 7 7-3.8.6-6.4 3.2-7 7-.6-3.8-3.2-6.4-7-7 3.8-.6 6.4-3.2 7-7z"/></svg>')
+SPARKLES = ('<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">'
+            '<path d="M6.5 3c.5 3 2.5 5 5.5 5.5-3 .5-5 2.5-5.5 5.5C6 11 4 9 1 8.5 4 8 6 6 6.5 3z"/>'
+            '<path d="M12.5 0c.25 1.5 1.25 2.5 2.75 2.75-1.5.25-2.5 1.25-2.75 2.75-.25-1.5-1.25-2.5-2.75-2.75C11.25 2.5 12.25 1.5 12.5 0z"/>'
+            '<path d="M13 10.5c.2 1.1.9 1.8 2 2-1.1.2-1.8.9-2 2-.2-1.1-.9-1.8-2-2 1.1-.2 1.8-.9 2-2z"/></svg>')
 
 
 def description_html(p):
     """The description; when an AI model rewrote the city's text (issue 204),
-    a small sparkle after it shows the city's own words when pressed
-    (share.js does the toggling, on pages and in the map's panel)."""
+    a small "Tidied by AI" button under it opens a note and the city's own
+    words (share.js does the toggling, on pages and in the map's panel)."""
     d = p.get("description")
     if not d:
         return ""
@@ -787,10 +789,14 @@ def description_html(p):
     if not city or city == d:
         return f'<p class="pdesc">{e(d)}</p>'
     cid = "pdesc-city-" + re.sub(r"[^\w-]", "", str(p.get("id") or "x"))
-    label = "Tidied by an AI model. Show the city’s original text"
-    return (f'<p class="pdesc">{e(d)}<button type="button" class="aimark" aria-expanded="false" '
-            f'aria-controls="{cid}" aria-label="{label}" title="{label}">{SPARKLE}</button></p>'
-            f'<p class="pdesc__city" id="{cid}" hidden><span>The city’s text, before an AI model tidied it:</span> {e(city)}</p>')
+    return (f'<p class="pdesc">{e(d)}</p>'
+            f'<button type="button" class="aimark" aria-expanded="false" aria-controls="{cid}">{SPARKLES}Tidied by AI</button>'
+            f'<div class="pdesc__city" id="{cid}" hidden>'
+            '<p>An open-source AI model rewrote the city’s permit description in plain English. '
+            'Automatic checks made sure it kept every number and added none; if it hadn’t, the city’s text would show instead. '
+            '<a href="/about#notes">More in the data notes</a></p>'
+            f'<p><span>The city’s text:</span> {e(city)}</p></div>')
+
 
 def body(p, links, meta=None, built_at="", today="", extra=None):
     """The project's facts from the kicker's line down to the foot, as HTML.
