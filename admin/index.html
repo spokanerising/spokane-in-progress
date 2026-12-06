@@ -235,9 +235,9 @@
 
   // ---- Counts, filter chips and the tabs' lines ----------------------------------------------
   // Needs you holds one group per kind of decision, in this order.
-  const ORDER = ["units", "part", "likely", "sepa", "reports", "sure", "file", "check", "pin", "count", "fix", "hand"];
+  const ORDER = ["units", "part", "likely", "sepa", "reports", "contract", "sure", "file", "check", "pin", "count", "orphan", "fix", "hand"];
   const SHORT = { units: "Unit updates", part: "Part of a project", file: "Part of your file", sure: "Would publish", likely: "Ready",
-    sepa: "Checklist differences", reports: "Missing reports", check: "Is it housing?", pin: "No pin", count: "No home count",
+    sepa: "Checklist differences", reports: "Missing reports", contract: "From a contract", orphan: "Points nowhere", check: "Is it housing?", pin: "No pin", count: "No home count",
     fix: "Fix the file", hand: "Needs a hand" };
   const counts = { due: null, errors: null, notes: null, stale: 0 };
   let filter = "all", loaded = false;
@@ -298,6 +298,10 @@
   const GROUPS = [
     { id: "part", title: "Part of a project on the map?", tag: (c) => `Part of ${c.partOf.name}?`, test: onMap },
     { id: "file", title: "Part of a file not on the map yet?", tag: () => "Part of your file?", test: (c) => !c.kind && c.partOf && c.partOf.file !== undefined },
+    { id: "contract", title: "Added from a contract", note: "The build added these from an incentive contract. One already on the map under another address is a duplicate: hide it.",
+      tag: () => "Already on the map?", test: (c) => c.kind === "contract" },
+    { id: "orphan", title: "Edits that point nowhere", note: "Their project is gone, so they change nothing. Drop one and the build stops checking it.",
+      tag: () => "Points nowhere", closed: true, test: (c) => c.kind === "orphan" },
     { id: "sure", title: auto.on ? "Published on their own" : "Would publish on their own",
       note: auto.on ? "Skip one to take it off the map." : `Dry run until the review on issue 124${reviewBy ? ` (around ${reviewBy})` : ""}.`,
       tag: () => (auto.on ? "Published" : "Would publish"), test: (c) => !c.kind && level(c) === "sure" },
@@ -328,7 +332,8 @@
       ["Permits", esc((c.permits || []).join(", ")) + (c.members ? ` <span class="admin__dim">(${c.members.length} grouped${c.plat ? `, ${esc(c.plat)}` : ""})</span>` : "")],
       ["What it is", esc(c.description)],
       ["From", esc(c.source) + (c.date ? `, ${esc(nice(c.date))}` : "")],
-      ["Links", [c.url && c.kind !== "fix" ? link(c.url, "The city's permit page") : "", c.reportUrl ? link(c.reportUrl, "The report") : "",
+      ["Links", [c.projectId ? `<a href="/p/${encodeURIComponent(c.projectId)}/">On the map</a>` : "",
+        c.url && c.kind !== "fix" ? link(c.url, { orphan: "The edit on GitHub", contract: "The contract" }[c.kind] || "The city's permit page") : "", c.reportUrl ? link(c.reportUrl, "The report") : "",
         c.kind === "fix" && c.url ? link(c.url, "The file") : ""].filter(Boolean).join(" · ")],
       ["Found", (c.found || []).map((f) => (f.url ? link(f.url, esc(f.label)) : esc(f.label))).join(" · ")],
       ["Not automatic", esc((c.unsure || []).filter((u) => !/^may be part of/.test(u)).join("; "))],
@@ -433,8 +438,11 @@
     else if (g.id === "file") { main = c.partOf.file ? fileLink(c.partOf.file) : btn("add", "Add to the map", true); more = [item("add", "Add as new")]; }
     else if (g.id === "sure" || g.id === "likely") { main = btn("approve", "Approve", true); more = [item("add", "Edit first")]; }
     else if (g.id === "pin" && canPlace(c)) { main = btn("place", "Place it", true); more = [item("add", "Add on the map instead")]; }
+    else if (g.id === "contract") { main = btn("new", "It's new", true); more = [item("dup", "Hide it: a duplicate")]; }
+    else if (g.id === "orphan") main = btn("drop", "Drop the edit", true);
     else main = btn("add", "Add to the map", true);
-    more.push(item("skip", "Skip for good"));
+    if (g.id === "orphan") return main;
+    if (g.id !== "contract") more.push(item("skip", "Skip for good"));
     return `${main}<details class="admin__menu"><summary aria-label="More for ${esc(c.name || c.address || c.key)}">More</summary><div>${more.join("")}</div></details>`;
   }
 
@@ -499,6 +507,14 @@
     } else if (b.dataset.act === "skip") {
       later(tr, `c:${c.key}`, "Skipping", "Skipped", (k) => post("/api/edit", {
         project: `candidate-${c.key}`, name: `Skip ${c.name || c.key}`, set: { hidden: true }, note: "Skipped from the permit list" }, k));
+    } else if (b.dataset.act === "new" || b.dataset.act === "drop") {
+      const drop = b.dataset.act === "drop";
+      later(tr, `c:${c.key}`, drop ? "Dropping" : "Keeping", drop ? "Dropped" : "Kept as new", (k) => post("/api/edit", {
+        project: `candidate-${c.key}`, name: `${drop ? "Drop" : "New"}: ${c.name || c.key}`, set: { hidden: true },
+        note: drop ? "Dropped an edit whose project is gone" : "Checked: not on the map twice" }, k));
+    } else if (b.dataset.act === "dup") {
+      later(tr, `c:${c.key}`, "Hiding", "Hidden after the next build", (k) => post("/api/edit", {
+        project: c.projectId, name: c.name, set: { hidden: true }, note: "Hidden: already on the map under another address" }, k));
     } else if (b.dataset.act === "approve") {
       later(tr, `c:${c.key}`, "Approving", "Approved. On the map after the next build", (k) => post("/api/project", projectBody(c), k));
     } else if (b.dataset.act === "place") {

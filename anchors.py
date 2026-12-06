@@ -328,7 +328,6 @@ def apply(projects, anchors, records, exports, monthly, place, lookup_parcel, si
                              units=max((o[0] for o in found["offers"]), default=None),
                              reason=f"Anchored; might be {p.get('name')} ({how[7:]}). Add it to that project, "
                                     "or place it as its own")
-            warnings.append(f"Anchor {permit}: might be {p.get('name')} ({how[7:]}); listed on /admin/.")
             continue
         if not spot:
             review_queue.add(permit, found["name"] or address or permit, kind="place", permits=[permit],
@@ -336,7 +335,6 @@ def apply(projects, anchors, records, exports, monthly, place, lookup_parcel, si
                              description=found["description"],
                              units=max((o[0] for o in found["offers"]), default=None),
                              reason="Anchored, but its address couldn't be placed on the map")
-            warnings.append(f"Anchor {permit}: couldn't be placed ({address or 'no address'}); listed on /admin/.")
             continue
         out.append(new_project(found, spot[0], spot[1], spot[2], since_for, history))
     return out, warnings

@@ -10,6 +10,11 @@ Two kinds:
 - "check": a new building or pre-development meeting on the city's permit map
   whose name doesn't say whether it's housing ("Riverside Village", "UDV 1st
   Ave"). The city's page has the full description, one click away.
+- "contract": a project the build added from an incentive contract (issue
+  197), which may already be on the map under another address. "project" is
+  its id. It's new: skip the row. A duplicate: hide the project.
+- "orphan": an edit file whose project is gone (issue 197). It changes
+  nothing; skipping the row stops the build checking it (edits.py).
 
 Each build starts empty; build.py and incentives.py call add().
 """
@@ -22,7 +27,7 @@ def reset():
 
 
 def add(key, name, *, kind, reason, address="", units=None, status="", permits=(), parcel="",
-        date="", url="", description="", cost=None):
+        date="", url="", description="", cost=None, project=""):
     key = (key or name or address).upper()
     if not key or any(i["key"] == key for i in ITEMS):
         return
@@ -31,4 +36,5 @@ def add(key, name, *, kind, reason, address="", units=None, status="", permits=(
         "name": name or "", "address": address or "", "units": units, "estCost": cost,
         "date": date or "", "status": status or "", "description": description or "",
         "parcelId": parcel or "", "reportUrl": "", "url": url or "",
+        **({"projectId": project} if project else {}),
     })

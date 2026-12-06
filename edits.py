@@ -50,6 +50,8 @@ import json
 import os
 import re
 
+import review_queue
+
 EDITS_DIR = os.path.join("data", "edits")
 
 # Field name in an edit -> how to read it.
@@ -267,6 +269,15 @@ def pins(edits_dir=EDITS_DIR):
             for permit in edit.get("permits") or []:
                 out[str(permit).upper()] = (float(s["lat"]), float(s["lng"]))
     return out
+
+
+EDIT_URL = ("https://github.com/" + os.environ.get("GITHUB_REPOSITORY", "spokanerising/spokane-in-progress")
+            + "/blob/main/data/edits/{file}")
+
+
+def orphan_key(file):
+    """The /admin/ row key for an edit file: EDIT-2026-12-<name>, safe for /api/edit."""
+    return "EDIT-" + re.sub(r"[^A-Za-z0-9._-]+", "-", file.removesuffix(".json")).strip("-")
 
 
 def find(edit, by_id, projects):
@@ -510,19 +521,26 @@ def apply(projects, normalise_stage, stage_rank, edits_dir=EDITS_DIR, hidden_out
     values, dates, wases = {}, {}, {}  # project id -> field -> value / time / shown before
 
     skips = {}
-    for edit in found:
-        if edit["project"].startswith((REPORT, SEPA_KEEP)):
-            continue
+    for edit in found:      # skips first, so a dropped edit is known before it's met (issue 197)
         if edit["project"].startswith(CANDIDATE):
             key = edit["project"][len(CANDIDATE):]
             if edit.get("set", {}).get("hidden") is True:
                 skips[key] = True
             if "hidden" in edit.get("unset", []):
                 skips.pop(key, None)
+    dropped = {k.upper() for k in skips}
+    for edit in found:
+        if edit["project"].startswith((REPORT, SEPA_KEEP, CANDIDATE)):
             continue
         project, problem = find(edit, by_id, projects)
         if problem:
-            warnings.append(f'Edit {edit["_file"]} for "{edit["project"]}": {problem}. Not applied.')
+            # An edit whose project is gone: a row on /admin/ (review_queue.py), unless dropped there.
+            key = orphan_key(edit["_file"])
+            if key.upper() not in dropped:
+                review_queue.add(key, f'Edit for "{edit["project"]}"', kind="orphan", permits=edit.get("permits") or [],
+                                 reason=f"{problem}, so it changes nothing on the map",
+                                 date=(edit.get("at") or "")[:10], url=EDIT_URL.format(file=edit["_file"]),
+                                 description=edit.get("note") or ", ".join(sorted(edit.get("set") or {})))
             continue
         pid = project["id"]
         v, d, before = values.setdefault(pid, {}), dates.setdefault(pid, {}), wases.setdefault(pid, {})

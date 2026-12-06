@@ -113,8 +113,17 @@ check("other" in out, "un-hidden")
 # The id changed: found by permit number. No match: a warning, not a crash.
 out, w = run([{"project": "city-b1pdev", "permits": ["B1PDEV"], "at": "2026-11-27T10:00:00Z", "set": {"units": 7}}])
 check(out["city-b1bldc"]["units"] == 7, "found by permit number")
+import review_queue  # noqa: E402
+review_queue.reset()
 out, w = run([{"project": "gone", "permits": ["ZZZ"], "at": "2026-11-27T10:00:00Z", "set": {"units": 7}}])
-check(any("Not applied" in x for x in w), "orphan reported")
+orphans = [i for i in review_queue.ITEMS if i["kind"] == "orphan"]
+check(len(orphans) == 1 and orphans[0]["key"].startswith("EDIT-") and 'Edit for "gone"' == orphans[0]["name"]
+      and "changes nothing" in orphans[0]["source"] and orphans[0]["url"].startswith("https://github.com/"), f"orphan: a row on /admin/ {orphans}")
+key = orphans[0]["key"]
+review_queue.reset()
+out, w = run([{"project": "gone", "permits": ["ZZZ"], "at": "2026-11-27T10:00:00Z", "set": {"units": 7}},
+              {"project": "candidate-" + key, "at": "2026-11-28T10:00:00Z", "set": {"hidden": True}}])
+check(not [i for i in review_queue.ITEMS if i["kind"] == "orphan"], "dropped on /admin/: no longer listed")
 
 # Photo needs permission; text is kept as typed; blanks clear.
 out, w = run([{"project": "other", "at": "2026-11-27T10:00:00Z", "set": {"imageUrl": "/media/a.jpg"}}])
