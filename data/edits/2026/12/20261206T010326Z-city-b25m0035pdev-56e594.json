@@ -1,0 +1,17 @@
+{
+  "project": "city-b25m0035pdev",
+  "permits": [],
+  "at": "2026-12-06T01:03:26Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "addPermits": [
+      "B2610817BLDR",
+      "B2612450BLDR",
+      "B2612451BLDR",
+      "B2612452BLDR"
+    ]
+  },
+  "was": {},
+  "unset": [],
+  "note": "Added from the permit list (Accela export (Residential Building Permit, as of 2026-12-05))"
+}
