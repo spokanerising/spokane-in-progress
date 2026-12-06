@@ -442,6 +442,11 @@ def tracts():
         m["density"] = ((pop20 / land_sq_mi) if pop20 is not None and land_sq_mi > 0.05 else None, None)
         before = pop10.get(geoid)
         m["popChange"] = (((pop20 - before) / before) if pop20 is not None and before and before > 50 else None, None)
+        # Households (occupied homes, B25003_001), not shaded on the map: they're
+        # shared out to neighborhoods and districts for the chart builder's map (issue 217).
+        households = num(acs.get(geoid, {}), "B25003_001E")
+        if households is not None:
+            props["households"] = int(round(households))
         for key, (estimate, moe) in m.items():
             props[key] = None if estimate is None else round(estimate, 4)
             if moe is not None:
@@ -1031,6 +1036,35 @@ def city_shares(meta, out_dir=OUT_DIR):
     meta["_cityShare"] = shares
 
 
+def area_households(meta, out_dir=OUT_DIR, boundaries="boundaries.geojson"):
+    """Households in each neighborhood council and council district, for the
+    chart builder's map (homes per 1,000 households, issue 217). Each tract's
+    households are shared out by how much of its land falls in the area: an
+    estimate, as good as the assumption that a tract's homes are spread evenly."""
+    try:
+        with open(os.path.join(out_dir, "tracts.geojson"), encoding="utf-8") as handle:
+            tracts = [(transform(to_m, shape(f["geometry"])).buffer(0), f["properties"].get("households"))
+                      for f in json.load(handle)["features"]]
+        with open(boundaries, encoding="utf-8") as handle:
+            areas = json.load(handle)["features"]
+    except (OSError, ValueError, KeyError):
+        return
+    tracts = [(g, h) for g, h in tracts if h is not None and g.area > 0]
+    if not tracts:
+        return
+    out = {"hoods": {}, "districts": {}}
+    for f in areas:
+        kind, name = f["properties"].get("kind"), f["properties"].get("name")
+        if kind not in ("hood", "district") or name is None:
+            continue
+        area = transform(to_m, shape(f["geometry"])).buffer(0)
+        total = sum(h * g.intersection(area).area / g.area for g, h in tracts if g.intersects(area))
+        out["hoods" if kind == "hood" else "districts"][str(name)] = int(round(total))
+    meta["_households"] = {**out, "vintage": (meta.get("tracts") or {}).get("vintage"),
+                           "source": "U.S. Census Bureau, American Community Survey 5-year estimates (households, "
+                                     "B25003), shared out from Census tracts by land area"}
+
+
 def main(names):
     if shape is None:
         sys.exit("layers.py needs shapely: pip install shapely openpyxl pillow")
@@ -1056,6 +1090,7 @@ def main(names):
             entry["errorOn"] = date.today().isoformat()
             print(f"FAIL {name}: {entry['error']}")
     city_shares(meta)
+    area_households(meta)
     meta["_updated"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     with open(META_PATH, "w", encoding="utf-8") as handle:
         json.dump(meta, handle, indent=1, sort_keys=True)
