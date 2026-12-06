@@ -65,6 +65,7 @@ KINDS = {
     "permitUrl": "text", "imageUrl": "text", "docUrl": "text",
     "sourceUrls": "list",
     "news": "news",
+    "newsHidden": "list",   # automatic news links removed in the editor (#15); they never come back
     "incentives": "incentives",
     "lat": "float", "lng": "float",
     "imagePermission": "permission",

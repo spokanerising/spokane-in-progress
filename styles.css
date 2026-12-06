@@ -3389,6 +3389,12 @@ p, li, dd, figcaption { text-wrap: pretty; }
 .ednews__msg:empty { display: none; }
 @media (max-width: 520px) { .ednews__row { grid-template-columns: 1fr; } }
 .edinc .ednews__row { grid-template-columns: 1fr; }
+/* Editor: automatic news links, read-only (#15). */
+.edauto { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.edauto__item { display: grid; gap: 2px; padding: 8px 10px; border: 1px solid var(--rule); }
+.edauto__item small { color: var(--muted); font-size: var(--fs-xs); }
+.edauto__btns { display: flex; gap: 14px; }
+.edauto__item.is-removed a { text-decoration: line-through; color: var(--muted); }
 
 /* Project page: In the news (#88). */
 .pnews { margin: 0; padding: 0; list-style: none; }

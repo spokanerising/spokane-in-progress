@@ -18,6 +18,7 @@ on:
       - "data/anchors.json"
       - "data/anchors/**"   # Add project in the editor (anchors.py, issue 186)
       - "data/edits/**"
+      - "data/news-matches.json"   # the morning news run (news.py, #15)
       - "layers/**"         # new map layers: re-tag projects (designations.py)
       - "*.py"              # build code merged: rebuild with it, so pull requests
       - "brand/**"          # never need to carry regenerated data (#79)
