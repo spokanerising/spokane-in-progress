@@ -225,7 +225,7 @@ old = [dict(u, permits=[{"opened": "2020-06-01"}]) for u in under]
 check("median" not in pages.pace_line(under[0], pages.pace_tables(old), "2026-12-04"), "only projects filed since 2022 count")
 hl = pages.hood_line("Logan", [{"status": "Applied", "units": 40}, {"status": "Under Construction", "units": 60}], None,
                      pages.F.Links(hoods=["logan"], slug=pages.slug))
-check(hl[0].startswith('<a href="/n/logan/">Logan</a> has 2 housing projects with 100 homes, 60 of them under construction.') and "sbar--mini" in hl[1], hl)
+check(hl[0].startswith('<a href="/n/logan/">Logan</a> has 2 housing projects with 100 homes, 60 of them under construction.') and "spine__grp" in hl[1], hl)
 
 shutil.rmtree(root)
 

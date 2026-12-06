@@ -131,7 +131,7 @@ function stackedBars({ id, slug, title, dek = "", rows, note, short, counts = tr
           : "";
       }).join("") + (extra(r) ? `<span class="bars__single" style="width:${(100 * extra(r)) / max}%" title="${esc(plural(extra(r), "house or ADU", "houses and ADUs"))} built one at a time"></span>` : "");
       const split = STAGES.map((st) => [st.name, measure(r.items.filter((p) => p.status === st.name))]).filter(([, n]) => n)
-        .map(([name, n]) => `${fmt(n)} ${name.toLowerCase()}`).concat(extra(r) ? [`${fmt(extra(r))} in houses and ADUs`] : []).join(", ");
+        .map(([name, n]) => `${fmt(n)} ${stageName(name).toLowerCase()}`).concat(extra(r) ? [`${fmt(extra(r))} in houses and ADUs`] : []).join(", ");
       const missing = unit === "homes" ? r.items.filter((p) => !(p.units > 0)).length : 0;
       const label = r.href ? `<a href="${esc(r.href)}">${esc(r.label)}</a>` : esc(r.label);
       // The side column gives the other count: projects beside homes, homes beside projects.
@@ -1454,6 +1454,21 @@ function paintNotes(id) {
   });
 }
 
+// "Remix this chart" (issue 217): the chart builder's settings for the Stats
+// charts it can make, following the Homes | Projects switch and the
+// neighborhood/district switch. Charts it can't make (largest projects, the
+// scatter, Census tracts, pace, peers) get no remix.
+const REMIX = {
+  flow: "by=stage&split=none", type: "by=type", middle: "by=type&split=none", size: "by=size",
+  zone: "by=zone", desig: "by=area", incentives: "by=incentive", quarter: "by=quarter",
+};
+function remixUrl(id) {
+  const base = id === "hood" ? (VIEW.place === "district" ? "by=district" : VIEW.hoodAll ? "n=all" : "") : REMIX[id];
+  if (base === undefined) return "";
+  const q = [base, COUNT === "projects" ? "m=projects" : ""].filter(Boolean).join("&");
+  return `/charts/${q ? `?${q}` : ""}`;
+}
+
 function chartTools(id) {
   const fig = document.getElementById(`chart-${id}`);
   if (!fig || !CHARTS[id]) return;
@@ -1469,7 +1484,9 @@ function chartTools(id) {
       { id: "png", label: "Image (PNG)", note: "For posts and slides", onSelect: () => downloadChart(id, "png", button) },
       { id: "svg", label: "Vector (SVG)", note: "For print and editing", onSelect: () => downloadChart(id, "svg", button) },
       { id: "csv", label: "Data (CSV)", note: "The numbers behind the chart", onSelect: () => downloadChart(id, "csv", button) },
-    ], { label: "Download this chart" });
+    ].concat(remixUrl(id) ? [{ divider: true },
+      { id: "remix", label: "Remix this chart", note: "Change it in the chart builder", onSelect: () => { location.href = remixUrl(id); } }] : []),
+    { label: "Download this chart" });
   });
   fig.appendChild(p);
   if (window.ChartNotesEditor && NOTE_KINDS.includes(CHARTS[id].kind)) window.ChartNotesEditor.tools(id, p);

@@ -166,12 +166,45 @@
   const dpOf = (m) => (m === "medianDensity" ? 1 : M[m].kind === "median" ? 1 : 0);
   const valueText = (v, m) => (v == null ? "–" : fmt(v, dpOf(m)));
 
-  function suggestedHed() {
+  // What the chart measures: "Homes by neighborhood and stage".
+  function measured() {
     const m = { homes: "Homes", projects: "Projects", medianHomes: "Median homes per project", medianStories: "Median stories", medianDensity: "Median homes per acre" }[S.m];
     const by = V[S.by].label.toLowerCase(), split = S.split ? V[S.split].label.toLowerCase() : "";
     const run = V[S.by].time && S.run === "total" && additive({ measure: S.m }) ? "Running total of " + m.toLowerCase() : m;
     return `${run} by ${by}${split ? ` and ${split}` : ""}`;
   }
+
+  // The suggested headline states the finding (house style, claude/style-guide.md);
+  // the subtitle says what's measured. With no clear finding (a tie, a blocked
+  // median, a single bar), the headline names what's measured instead.
+  const STAGE_PHRASE = { "Pre-Application": "under exploration", Applied: "applied for", Approved: "approved",
+    "Under Construction": "under construction", Complete: "complete", Stalled: "stalled" };
+  function finding(res) {
+    if (!res || res.blocked) return "";
+    const m = M[res.measure], noun = unitOf(res.measure);
+    const rows = res.rows.filter((r) => !r.unknown && r.value != null);
+    if (rows.length < 2) return "";
+    const byValue = (xs) => [...xs].sort((a, b) => b.value - a.value);
+    if (V[res.by].time) {
+      if (m.kind === "median") return "";
+      if (S.run === "total") return `${plural(rows.reduce((t, r) => t + r.value, 0), noun[0], noun[1])} filed since ${rows[0].label}`;
+      const top = byValue(rows);
+      return top[0].value === top[1].value ? "" : `Filings peaked in ${top[0].label}, at ${plural(top[0].value, noun[0], noun[1])}`;
+    }
+    const pool = V[res.by].multi ? rows.filter((r) => !/^None/.test(r.key)) : rows;
+    const top = byValue(pool);
+    if (!top.length || (top[1] && top[0].value === top[1].value)) return "";
+    const lead = top[0];
+    if (m.kind === "median") {
+      const [what, unit] = { medianHomes: ["the largest projects", "homes"], medianStories: ["the tallest projects", "stories"], medianDensity: ["the densest projects", "homes per acre"] }[res.measure];
+      return `${lead.label} has ${what}, at a median of ${fmt(lead.value, dpOf(res.measure))} ${unit}`;
+    }
+    if (V[res.by].multi) return `${lead.label} leads, with ${plural(lead.value, noun[0], noun[1])}`;
+    const share = res.total.value ? Math.round((100 * lead.value) / res.total.value) : 0;
+    if (res.by === "stage") return `${share}% of the ${noun[1]} are ${STAGE_PHRASE[lead.key] || lead.label.toLowerCase()}`;
+    return `${lead.label} leads, with ${share}% of the ${noun[1]}`;
+  }
+  const suggestedHed = (res) => finding(res) || measured();
 
   function listWords(xs) {
     return xs.length <= 2 ? xs.join(" and ") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`;
@@ -179,6 +212,7 @@
 
   function suggestedSub(res) {
     const parts = [];
+    if (finding(res)) parts.push(measured());
     for (const [k, keep] of Object.entries(S.filters)) {
       const names = keep.map((x) => labelOf(k, x));
       parts.push(k === "stage" ? listWords(names) : `${V[k].label}: ${names.length > 3 ? `${names.length} picked` : listWords(names)}`);
@@ -188,7 +222,7 @@
       parts.push(S.from && S.to ? `Filed ${d(S.from)} to ${d(S.to)}` : S.from ? `Filed since ${d(S.from)}` : `Filed by ${d(S.to)}`);
     }
     if (ranked() && S.n !== "all" && res.all > +S.n) parts.push(`Top ${S.n} of ${fmt(res.all)} ${V[S.by].label.toLowerCase()}s`);
-    if (!parts.length) parts.push(S.m === "homes" && S.houses ? "Every tracked project, plus houses and ADUs built one at a time" : "Every tracked project");
+    if (parts.length < 2 && !Object.keys(S.filters).length && !S.from && !S.to) parts.push(S.m === "homes" && S.houses ? "Every tracked project, plus houses and ADUs built one at a time" : "Every tracked project");
     return parts.join(" · ");
   }
 
@@ -202,7 +236,7 @@
     const out = [];
     const n = res.notes, m = M[res.measure];
     if (m.kind === "median") out.push(`Medians count the ${plural(n.projects - n.noValue, "project", "projects")} with a value (${Math.round(100 * res.coverage)}%). Houses and ADUs built one at a time aren’t projects, so they’re left out.`);
-    else if (res.measure === "homes" && n.noValue) out.push(`Not shown: ${plural(n.noValue, "project", "projects")} with no unit count yet. Counts are a floor.`);
+    else if (res.measure === "homes" && n.noValue) out.push(`Not shown: ${plural(n.noValue, "project", "projects")} with no home count yet. Counts are a floor.`);
     if (n.housesLeftOut) out.push(`Not included: ${plural(n.housesLeftOut, "house or ADU", "houses and ADUs")} built one at a time, since ${[res.by, res.split, ...Object.keys(S.filters)].filter((k) => k && !V[k].house).map((k) => V[k].label.toLowerCase())[0] || "that"} isn’t known for them.`);
     else if (n.houses) out.push(`Includes ${plural(n.houses, "house or ADU", "houses and ADUs")} built one at a time.`);
     if (n.multi) {
@@ -510,7 +544,7 @@
         const s = heat && !isTotal ? shade(x.v, t.max) : -1;
         const x1 = labelW + colW * j;
         if (s >= 0) svg += R(x1 + 1, y + 1, colW - 2, rowH - 2, c.seq[s]);
-        svg += T(x1 + colW - 5, y + rowH / 2 + fs * 0.35, cellText(x, m), { size: fs, weight: isTotal ? 700 : 400, fill: s >= 3 ? c.paper : c.ink, anchor: "end" });
+        svg += T(x1 + colW - 5, y + rowH / 2 + fs * 0.35, cellText(x, m), { size: fs, weight: isTotal ? 700 : 400, fill: s >= 4 ? c.paper : c.ink, anchor: "end" });
       });
       y += rowH;
       svg += `<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="${c.rule}"/>`;
@@ -551,6 +585,22 @@
     syncControls(res);
     drawPage(res);
     saveState();
+    $("#sheet-sum").textContent = [M[S.m].label, `${V[S.by].label}${S.split ? ` × ${V[S.split].label}` : ""}`, TYPE_LABELS[TYPE_NOW],
+      Object.keys(S.filters).length ? plural(Object.keys(S.filters).length, "filter", "filters") : ""].filter(Boolean).join(" · ");
+    clearTimeout(render.timer);
+    render.timer = setTimeout(() => { $("#status").textContent = `Chart updated: ${$("#hed").textContent}`; }, 700);
+  }
+
+  // Phones: the settings open as a sheet over the chart (issue 217, phase 2).
+  const PHONE = window.matchMedia("(max-width: 860px), (max-width: 960px) and (max-height: 520px)");
+  function sheet(open, focus = true) {
+    const form = $("#controls");
+    form.classList.toggle("is-open", open);
+    form.inert = PHONE.matches && !open;
+    $("#scrim").hidden = !open;
+    $("#sheet-open").setAttribute("aria-expanded", String(open));
+    document.body.classList.toggle("has-sheet", open);
+    if (focus) (open ? form : $("#sheet-open")).focus();
   }
 
   function setEditable(el, text, suggested) {
@@ -561,7 +611,7 @@
 
   function drawPage(res) {
     const c = colors(false);
-    setEditable($("#hed"), S.h, suggestedHed());
+    setEditable($("#hed"), S.h, suggestedHed(res));
     setEditable($("#sub"), S.d, suggestedSub(res));
     setEditable($("#note"), S.note, "");
     $("#text-reset").hidden = !(S.h || S.d);
@@ -682,7 +732,7 @@
       });
       el.addEventListener("input", () => {
         const text = el.textContent.replace(/\s+/g, " ").trim().slice(0, max);
-        const suggested = key === "h" ? suggestedHed() : key === "d" ? suggestedSub(RES) : "";
+        const suggested = key === "h" ? suggestedHed(RES) : key === "d" ? suggestedSub(RES) : "";
         S[key] = text === suggested ? "" : text;
         el.classList.toggle("is-edited", !!S[key]);
         $("#text-reset").hidden = !(S.h || S.d);
@@ -698,6 +748,18 @@
       try { await navigator.clipboard.writeText(url); Share.toast("Link copied"); } catch (e) { $("#link").select(); Share.toast("Press Ctrl+C (or ⌘C) to copy the link"); }
     });
     $("#link").addEventListener("focus", () => $("#link").select());
+    $("#sheet-open").addEventListener("click", () => sheet(true));
+    $("#sheet-done").addEventListener("click", () => sheet(false));
+    $("#scrim").addEventListener("click", () => sheet(false));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && $("#controls").classList.contains("is-open") && !e.defaultPrevented) {
+        if (!$("#filter-panel").hidden && $("#filter-panel").contains(document.activeElement)) { closeFilter(); $("#chips .bchip--add")?.focus(); return; }
+        sheet(false);
+      }
+    });
+    const phoneChange = () => { if (!PHONE.matches) sheet(false, false); else $("#controls").inert = !$("#controls").classList.contains("is-open"); };
+    PHONE.addEventListener ? PHONE.addEventListener("change", phoneChange) : PHONE.addListener(phoneChange);
+    phoneChange();
   }
 
   function syncControls(res) {
@@ -720,7 +782,7 @@
     $("#chips").innerHTML = Object.entries(S.filters).map(([k, keep]) => {
       const total = filterValues(k).length;
       const what = keep.length === 1 ? labelOf(k, keep[0]) : `${keep.length} of ${total}`;
-      return `<span class="bchip"><button type="button" class="bchip__edit" data-edit="${k}" aria-label="Change the ${esc(V[k].label.toLowerCase())} filter">${esc(V[k].label)}: ${esc(what)}</button><button type="button" class="bchip__x" data-remove="${k}" aria-label="Remove the ${esc(V[k].label.toLowerCase())} filter">✕</button></span>`;
+      return `<span class="bchip"><button type="button" class="bchip__edit" data-edit="${k}">${esc(V[k].label)}: ${esc(what)}<span class="visually-hidden"> (change)</span></button><button type="button" class="bchip__x" data-remove="${k}" aria-label="Remove the ${esc(V[k].label.toLowerCase())} filter">✕</button></span>`;
     }).join("") + `<button type="button" class="bchip bchip--add" data-edit="">+ Add a filter</button>`;
 
     // Chart types.
@@ -729,6 +791,7 @@
       b.setAttribute("aria-pressed", String(b.dataset.type === TYPE_NOW));
       b.setAttribute("aria-disabled", String(!fit.ok));
       b.title = fit.ok ? "" : fit.why;
+      if (fit.ok) b.removeAttribute("aria-describedby"); else b.setAttribute("aria-describedby", "why");
     });
 
     // Show: Top N and sorting for ranked breakdowns; each quarter or a running total over time.
