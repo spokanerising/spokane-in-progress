@@ -1542,6 +1542,14 @@ body.page {
    Timeline on the project page (item 20).
    ========================================================================== */
 
+/* What usually happens next (issue 194): the city's record for this stage. */
+.odds { margin: 14px 0 18px; padding-top: 12px; border-top: 1px solid var(--rule); }
+.odds__hed { margin: 0 0 6px; font-size: var(--fs-xs); font-weight: 600; letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--muted); }
+.odds__line { margin: 0 0 8px; font-family: var(--deck); font-size: var(--fs-lead); line-height: 1.4; color: var(--ink); text-wrap: pretty; }
+.odds__bar { height: 6px; max-width: 320px; background: var(--paper-3); }
+.odds__bar span { display: block; height: 100%; }
+.odds__src { margin: 7px 0 0; font-size: var(--fs-xs); color: var(--muted); }
+
 .timeline { margin: 4px 0 20px; padding-top: 12px; border-top: 1px solid var(--rule); }
 
 .timeline__hed {

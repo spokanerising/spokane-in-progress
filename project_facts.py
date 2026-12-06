@@ -24,6 +24,8 @@ Standard library only.
 """
 
 import html
+import json
+import os
 import re
 from urllib.parse import quote, urlencode
 
@@ -669,6 +671,73 @@ def key_numbers(p):
         for n, label, t in stats) + "</dl>"
 
 
+# ---------------------------------------------------------------------------
+# What usually happens next (issue 194, phase 3): the city's own record of how
+# often projects at this stage move on, from data/stage-odds.json
+# (stage_odds.py, rebuilt every morning). Shown only for groups of 30 or more.
+# ---------------------------------------------------------------------------
+
+ODDS_PATH = os.path.join("data", "stage-odds.json")
+_odds = {}
+
+
+def stage_odds(path=None):
+    path = path or ODDS_PATH
+    if path not in _odds:
+        try:
+            with open(path, encoding="utf-8") as handle:
+                _odds[path] = json.load(handle)
+        except (OSError, ValueError):
+            _odds[path] = {}
+    return _odds[path]
+
+
+def odds_words(rate):
+    """0.337 -> 'About 1 in 3'; under 0.1 -> 'Fewer than 1 in 10'."""
+    if rate < 0.1:
+        return "Fewer than 1 in 10"
+    # The closest of the plain fractions (halves, thirds, quarters, fifths,
+    # tenths); a percent when none is within three points.
+    options = [(abs(rate - n / d), d, n) for d in (2, 3, 4, 5, 10) for n in range(1, d)]
+    err, d, n = min(options)
+    return f"About {n} in {d}" if err <= 0.03 else f"About {round(rate * 100)}%"
+
+
+def odds_block(p, odds=None):
+    odds = stage_odds() if odds is None else odds
+    status, frm = p.get("status"), p.get("stalledFrom")
+    pick = None
+    if status == "Pre-Application":
+        w = ((odds.get("preApplication") or {}).get("windows") or {}).get("2") or {}
+        pick = (w, "housing proposals that meet with the city file for a building permit within two years",
+                "housing pre-development conferences held since 2020", "var(--stage-1)")
+    elif status == "Stalled" and frm == "Pre-Application":
+        pick = (odds.get("stalledPreApplication") or {}, "housing proposals quiet this long later filed for a building permit",
+                "housing proposals that went 18 months without a filing", "var(--stage-1)")
+    elif status == "Applied":
+        pick = ((odds.get("applied") or {}).get("issuedShare") or {}, "housing building permits filed in Spokane since 2020 were issued",
+                "housing building permits filed since 2020", "var(--stage-2)")
+    elif status == "Stalled":
+        pick = (odds.get("stalledApplied") or {}, "housing permits that expired or were withdrawn was followed by a new permit on the same site",
+                "housing building permits that expired or were withdrawn", "var(--stage-1)")
+    if not pick:
+        return ""
+    group, words, base, color = pick
+    rate = group.get("rate")
+    if rate is None or not group.get("published"):
+        return ""
+    lead = odds_words(rate)
+    # "About 1 in 4 … was followed": a single subject only after "1 in".
+    if " was " in words and not re.search(r"\b1 in \d+$", lead):
+        words = words.replace(" was ", " were ")
+    pct = max(1, min(100, round(rate * 100)))
+    return ('<div class="odds"><p class="odds__hed">What usually happens next</p>'
+            f'<p class="odds__line">{e(lead)} {e(words)}.</p>'
+            f'<div class="odds__bar" role="img" aria-label="{pct}%"><span style="width:{pct}%;background:{color}"></span></div>'
+            f'<p class="odds__src">From {comma(group.get("n") or 0)} {e(base)}, in the City of Spokane’s permit records. '
+            f'Updated daily. {gloss("stalled", "How stalling works")}</p></div>')
+
+
 def stage_track(p):
     # A stalled project shows how far it got, in its gray (issue 194).
     i = stage_index(p.get("stalledFrom") if p.get("status") == "Stalled" and p.get("stalledFrom") else p.get("status"))
@@ -801,7 +870,7 @@ def body(p, links, meta=None, built_at="", today="", extra=None):
                      section_sources(["owner and builder from the City of Spokane’s permit reports and incentive contracts"])
                      if any(fields.get(x) for x in ("Owner", "Builder", "Owner and builder")) else ""),
         spec_section("progress", "Progress", progress,
-                     timeline(p) + permits_table(p) + changes_list((extra or {}).get("changes"), (extra or {}).get("since", "")),
+                     odds_block(p) + timeline(p) + permits_table(p) + changes_list((extra or {}).get("changes"), (extra or {}).get("since", "")),
                      extra["pace"] if extra and "pace" in extra else e(progress_summary(p, today))),
         spec_section("site", "The site", site, tags + section_sources(site_sources), site_summary(p)),
         spec_section("neighborhood", "The neighborhood", hood, tract_table(p) + section_sources(hood_sources),
