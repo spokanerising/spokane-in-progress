@@ -2336,6 +2336,10 @@ body[data-mapkeys="on"] .keyhint { display: block; }
 }
 /* The project description is reading text, so it takes the serif (issue #42). */
 .pdesc { margin: 0 0 4px; font-family: var(--deck); font-weight: var(--deck-weight); font-size: var(--fs-body); line-height: 1.6; color: var(--ink-2); }
+/* The city's own words under an AI-tidied description (issue 204). */
+.pdesc__city { margin: 0 0 8px; font-size: var(--fs-sm); line-height: 1.45; color: var(--muted); }
+.pdesc__city summary { cursor: pointer; width: fit-content; }
+.pdesc__city p { margin: 4px 0 0; color: var(--ink-2); }
 
 /* Key numbers under the standfirst (#88): big bold sans numbers over small caps labels. */
 .pstats {
