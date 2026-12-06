@@ -65,9 +65,11 @@ STAGE_PHRASE = F.STAGE_PHRASE
 AP_MONTHS = F.AP_MONTHS
 PIPELINE = ["Applied", "Approved", "Under Construction"]
 # The stages in the order a reader thinks of them on an area page.
-AREA_ORDER = ["Under Construction", "Approved", "Applied", "Pre-Application", "Complete", "Stalled"]
-STAGE_HEAD = {"Pre-Application": "Under exploration", "Applied": "In permit review", "Approved": "Approved",
-              "Under Construction": "Under construction", "Complete": "Complete", "Stalled": "Stalled"}
+AREA_ORDER = ["Under Construction", "Approved", "Applied", "Pre-Application", "Complete", "Stalled, applied", "Stalled, exploring"]
+STALLED_GROUP = {"Stalled, applied": "Applied", "Stalled, exploring": "Pre-Application"}
+STAGE_HEAD = {"Pre-Application": "Under exploration", "Applied": "Applied", "Approved": "Approved",
+              "Under Construction": "Under construction", "Complete": "Complete", "Stalled": "Stalled",
+              "Stalled, applied": "Stalled, applied", "Stalled, exploring": "Stalled, exploring"}
 e = F.e
 ap_date = F.ap_date
 plural = F.plural
@@ -540,13 +542,7 @@ def hood_line(name, items, bucket, links):
     text = (f"{links.hood(name)} has {plural(len(items), 'housing project', 'housing projects')} with "
             f"{F.comma(homes)} {'home' if homes == 1 else 'homes'}"
             + (f", {F.comma(building)} of them under construction" if building else "") + ".")
-    parts = [(st, by.get(st, 0)) for st in F.STAGE_NAMES if by.get(st, 0) > 0]
-    words = ", ".join(f"{F.comma(n)} {STAGE_HEAD[st].lower()}" for st, n in parts)
-    bar = "".join(f'<span style="flex:{n} 1 0;background:var(--stage-{F.stage_index(st)})"></span>' for st, n in parts)
-    key = "".join(f'<li><i style="background:var(--stage-{F.stage_index(st)})" aria-hidden="true"></i>{e(STAGE_HEAD[st])} <b class="num">{F.comma(n)}</b></li>'
-                  for st, n in parts)
-    return (text, f'<div class="sbar sbar--mini" role="img" aria-label="Homes in {e(name)} by stage: {e(words)}.">{bar}</div>'
-                  f'<ul class="sbar__key">{key}</ul>')
+    return (text, spine(by, items, f"Homes in {name} by stage"))
 
 
 def insights(projects, hoods, tot_hoods, links, today, root):
@@ -657,27 +653,72 @@ def project_page(p, ctx):
 # Neighborhood, district and developer pages
 # ---------------------------------------------------------------------------
 
-def stage_bar(by_stage, label_noun="homes"):
-    parts = [(s, by_stage.get(s, 0)) for s in F.STAGE_NAMES if by_stage.get(s, 0) > 0]
-    if not parts:
+# The stage bar, drawn exactly as the home page's (app.js drawSpine, issue
+# 194): three groups — under exploration, in the pipeline, built — with
+# stalled projects at the end of the group they stalled from, in their own
+# color, and a key that names both kinds of stalled.
+SPINE_GROUPS = [("Under exploration", ["Pre-Application"], "Pre-Application"),
+                ("In the pipeline", ["Applied", "Approved", "Under Construction"], "Applied"),
+                ("Built", ["Complete"], None)]
+STALLED_CSS = {"Pre-Application": "var(--stalled-explore)", "Applied": f"var(--stage-{F.stage_index('Stalled')})"}
+STALLED_KEY = {"Pre-Application": "Stalled, exploring", "Applied": "Stalled, applied"}
+
+
+def stalled_from(p):
+    return "Pre-Application" if p.get("stalledFrom") == "Pre-Application" else "Applied"
+
+
+def stalled_split(by_stage, items):
+    """Stalled homes by where they stalled. The total stays the bucket's (so it
+    matches the header numbers); the exploring share comes from the projects."""
+    explore = sum(units_of(p) for p in items if p.get("status") == "Stalled" and stalled_from(p) == "Pre-Application")
+    total = by_stage.get("Stalled", 0)
+    explore = min(explore, total)
+    return {"Pre-Application": explore, "Applied": total - explore}
+
+
+def spine(by_stage, items, label):
+    stalled = stalled_split(by_stage, items)
+    if not sum(by_stage.values()):
         return ""
-    words = ", ".join(f"{F.comma(n)} {STAGE_HEAD[s].lower()}" for s, n in parts)
-    bar = "".join(f'<span style="flex:{n} 1 0;background:var(--stage-{F.stage_index(s)})"></span>' for s, n in parts)
-    key = "".join(f'<li><i style="background:var(--stage-{F.stage_index(s)})" aria-hidden="true"></i>{e(STAGE_HEAD[s])} <b class="num">{F.comma(n)}</b></li>'
-                  for s, n in parts)
-    return (f'<h2 class="sbar__hed">{e(label_noun[:1].upper() + label_noun[1:])} by stage</h2>'
-            f'<div class="sbar" role="img" aria-label="{e(label_noun[:1].upper() + label_noun[1:])} by stage: {e(words)}.">{bar}</div>'
-            f'<ul class="sbar__key">{key}</ul>')
+    seg = lambda n, css, what: (f'<div class="spine__seg" style="flex-grow:{n};background:{css}" title="{F.comma(n)} homes: {e(what)}"></div>'
+                                if n > 0 else "")
+    groups, words = [], []
+    for head, stages, frm in SPINE_GROUPS:
+        st = stalled.get(frm, 0) if frm else 0
+        total = sum(by_stage.get(s, 0) for s in stages) + st
+        if not total:
+            continue
+        segs = "".join(seg(by_stage.get(s, 0), f"var(--stage-{F.stage_index(s)})", STAGE_HEAD[s].lower()) for s in stages)
+        segs += seg(st, STALLED_CSS.get(frm, ""), "stalled")
+        groups.append(f'<div class="spine__grp" style="flex-grow:{total}"><span class="spine__lbl">{e(head)}</span>'
+                      f'<div class="spine__bar">{segs}</div>'
+                      f'<span class="spine__stall">{f"{F.comma(st)} stalled" if st else ""}</span></div>')
+    rows = [(f"var(--stage-{F.stage_index(s)})", STAGE_HEAD[s], by_stage.get(s, 0)) for s in F.STAGE_NAMES if s != "Stalled"]
+    rows += [(STALLED_CSS[k], STALLED_KEY[k], stalled[k]) for k in ("Pre-Application", "Applied")]
+    words = ", ".join(f"{F.comma(n)} {l.lower()}" for _c, l, n in rows if n)
+    key = "".join(f'<li><i style="background:{c}" aria-hidden="true"></i>{e(l)} <b class="num">{F.comma(n)}</b></li>' for c, l, n in rows if n)
+    return (f'<div class="spine spine--page" role="img" aria-label="{e(label)}: {e(words)}.">{"".join(groups)}</div>'
+            f'<ul class="spine__key spine__key--page">{key}</ul>')
+
+
+def stage_bar(by_stage, items, label_noun="homes"):
+    head = label_noun[:1].upper() + label_noun[1:] + " by stage"
+    bar = spine(by_stage, items, head)
+    return f'<h2 class="sbar__hed">{e(head)}</h2>{bar}' if bar else ""
 
 
 def project_table(items, caption=""):
     groups = []
     for s in AREA_ORDER:
-        rows = sorted((p for p in items if p.get("status") == s), key=lambda p: (-units_of(p), p.get("name") or ""))
+        frm = STALLED_GROUP.get(s)
+        rows = sorted((p for p in items if ((p.get("status") == "Stalled" and stalled_from(p) == frm) if frm else p.get("status") == s)),
+                      key=lambda p: (-units_of(p), p.get("name") or ""))
         if not rows:
             continue
         homes = sum(units_of(p) for p in rows)
-        head = (f'<tr class="ptab__group"><th colspan="4" scope="colgroup"><i style="background:var(--stage-{F.stage_index(s)})" aria-hidden="true"></i>'
+        css = STALLED_CSS[frm] if frm else f"var(--stage-{F.stage_index(s)})"
+        head = (f'<tr class="ptab__group"><th colspan="4" scope="colgroup"><i style="background:{css}" aria-hidden="true"></i>'
                 f'{e(STAGE_HEAD[s])} <span>· {plural(len(rows), "project", "projects")}{", " + plural(homes, "home", "homes") if homes else ""}</span></th></tr>')
         body = "".join(
             f'<tr><th scope="row"><a href="/p/{e(p["id"])}/">{e(p.get("name"))}</a>'
@@ -720,7 +761,7 @@ def area_page(ctx, *, kind, key, name, items, bucket, path, map_href, kicker, cr
     main = "".join([
         f'<p class="standfirst spage__dek">{e(dek)}</p>',
         f'<p class="spage__where">{extra_line}</p>' if extra_line else "",
-        numbers, stage_bar(by_stage), note,
+        numbers, stage_bar(by_stage, items), note,
         buttons(map_href, f"{name}: housing projects"),
         figure,
         f'<section class="psec" aria-labelledby="h-list"><h2 class="psec__hed" id="h-list">Every project</h2>{project_table(items)}</section>',
@@ -768,7 +809,7 @@ def index_page(ctx, projects, hoods, districts, people, totals):
                                 + "</ul></section>") if rows else ""
     main = "".join([
         f'<p class="standfirst spage__dek">{e(dek)}</p>',
-        stage_bar(by_stage),
+        stage_bar(by_stage, projects),
         f'<p class="spage__note">The homes include {plural(houses, "new house", "new houses")} and {plural(adus, "ADU", "ADUs")}, which have no pages of their own.</p>' if houses or adus else "",
         buttons("/", "Spokane in Progress: every housing project"),
         f'<section class="psec" aria-labelledby="h-list"><h2 class="psec__hed" id="h-list">Every project</h2>{project_table(projects)}</section>',

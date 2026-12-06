@@ -123,10 +123,6 @@
 
 /* Homes by stage. */
 .sbar__hed { margin: 22px 0 8px; font: 700 var(--fs-sm)/1.3 var(--sans); }
-.sbar { display: flex; gap: 2px; }
-.sbar span { height: 20px; min-width: 3px; }
-.sbar__key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 0; padding: 0; list-style: none; font-size: var(--fs-sm); color: var(--ink-2); }
-.sbar__key i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; }
 
 /* Every project, grouped by stage. */
 .ptab { width: 100%; min-width: 440px; border-collapse: collapse; font-size: var(--fs-ui); line-height: 1.35; }
