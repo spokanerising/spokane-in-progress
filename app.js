@@ -1497,6 +1497,7 @@ function render() {
 let hovered = null;
 
 function setHover(id, from) {
+  prefetchFull(id);
   if (hovered === id) return;
   if (map && map.getSource("projects")) {
     if (hovered) map.setFeatureState({ source: "projects", id: hovered }, { hover: false });
@@ -1766,7 +1767,7 @@ function pictureViews(p) {
 function viewFrame(p, view) {
   if (view === "image") {
     return {
-      html: `<img src="${escapeHtml(p.imageUrl)}" alt="Rendering of ${escapeHtml(p.name)}" loading="lazy">`,
+      html: Share.photo(p.imageUrl, `Rendering of ${p.name}`, "(max-width: 860px) 100vw, 480px"),
       caption: p.imageCredit ? `Image: ${escapeHtml(p.imageCredit)}` : "",
     };
   }
@@ -1951,16 +1952,29 @@ function adoptFull(box) {
   box.querySelectorAll('a[href^="http"]').forEach((a) => { a.target = "_blank"; a.rel = "noopener"; });
 }
 
+// Full details load as soon as a pointer rests on a project (issue 234), so
+// they're usually there by the time it's opened. One fetch per project.
+const fullCache = new Map();
+let fullHoverTimer = 0;
+function fetchFull(id) {
+  if (!fullCache.has(id)) {
+    fullCache.set(id, fetch(`/p/${encodeURIComponent(id)}/full.html`)
+      .then((res) => (res.ok ? res.text() : null))
+      .then((html) => { if (!html) fullCache.delete(id); return html; }, () => { fullCache.delete(id); return null; }));
+  }
+  return fullCache.get(id);
+}
+function prefetchFull(id) {
+  clearTimeout(fullHoverTimer);
+  if (id && !fullCache.has(id)) fullHoverTimer = setTimeout(() => fetchFull(id), 150);
+}
+
 async function loadFull(p) {
   const box = document.getElementById("pfull");
   if (!box || (fullFor === p.id && box.querySelector(".pfull__body"))) return;
   box.setAttribute("aria-busy", "true");
   box.innerHTML = '<p class="pfull__note">Loading the full details…</p>';
-  let html = null;
-  try {
-    const res = await fetch(`/p/${encodeURIComponent(p.id)}/full.html`);
-    if (res.ok) html = await res.text();
-  } catch (error) { /* shown below */ }
+  const html = await fetchFull(p.id);
   if (state.selected !== p.id || !document.contains(box)) return;   // another project opened meanwhile
   box.removeAttribute("aria-busy");
   if (!html || !html.includes("pfull__body")) {

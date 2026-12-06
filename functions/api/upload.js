@@ -28,6 +28,27 @@ const json = (body, status = 200) =>
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
   });
 
+// Smaller copies of an uploaded photo (issue 234), made in the browser:
+// ?project=<id>&variant=<the original's key>&w=<width>, body a WebP. Saved
+// next to the original as <stem>-w<width>.webp. Never overwrites the original.
+const WIDTHS = [32, 480, 960, 1600];
+const ORIGINAL = /^([A-Za-z0-9._-]{1,120})\/([0-9TZ]{16}-[0-9a-f]{8})\.(jpg|png|webp)$/;
+
+async function saveVariant({ url, env, data, bytes, project }) {
+  const m = ORIGINAL.exec(url.searchParams.get("variant") || "");
+  const w = Number(url.searchParams.get("w"));
+  if (!m || m[1] !== project || !WIDTHS.includes(w)) return json({ error: "Unknown photo or size." }, 400);
+  if (!TYPES.webp.test(bytes)) return json({ error: "Smaller copies must be WebP." }, 415);
+  if (bytes.length > 4 * 1024 * 1024) return json({ error: "That copy is too big." }, 413);
+  if (!(await env.MEDIA.head(`${m[1]}/${m[2]}.${m[3]}`))) return json({ error: "The original photo isn't there." }, 404);
+  const key = `${m[1]}/${m[2]}-w${w}.webp`;
+  await env.MEDIA.put(key, bytes, {
+    httpMetadata: { contentType: "image/webp" },
+    customMetadata: { by: data.email || "", project, variantOf: m[0] },
+  });
+  return json({ ok: true, url: `${url.origin}/media/${key}`, key, bytes: bytes.length });
+}
+
 export async function onRequestPost({ request, env, data }) {
   if (!env.MEDIA) return json({ error: "File storage isn't set up yet: the MEDIA bucket isn't connected." }, 503);
   const url = new URL(request.url);
@@ -38,6 +59,7 @@ export async function onRequestPost({ request, env, data }) {
 
   const bytes = new Uint8Array(await request.arrayBuffer());
   if (!bytes.length) return json({ error: "The file was empty." }, 400);
+  if (url.searchParams.has("variant")) return saveVariant({ url, env, data, bytes, project });
   if (bytes.length > MAX_BYTES) return json({ error: "That file is over 25 MB." }, 413);
   // What the file really is, from its first bytes, not its name.
   const ext = Object.keys(TYPES).find((k) => TYPES[k].test(bytes));

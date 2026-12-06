@@ -303,6 +303,11 @@
       if (!res.ok) throw new Error(reply.error || `The upload failed (HTTP ${res.status}).`);
       form.elements[key].value = reply.url;
       status.textContent = `Uploaded (${size}${kb(reply.bytes || body.size)}). Press Save to add it to the project.`;
+      // Smaller copies for phones and the panel (issue 234). Best effort: the
+      // original stands in for any that fail.
+      if (photo && reply.key && window.Share && Share.makeVariants) {
+        Share.makeVariants(body, reply.key, p.id).catch(() => {});
+      }
       if (photo) {
         const old = status.parentElement.querySelector(".edupload__preview");
         if (old) old.remove();

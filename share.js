@@ -506,6 +506,44 @@
   if (document.body) { addSprite(); wireTips(); }
   else document.addEventListener("DOMContentLoaded", () => { addSprite(); wireTips(); });
 
+
+  // ---- photos at the right size (issue 234) --------------------------------
+  //
+  // Uploaded photos (/media/<project>/<stamp>.jpg) have smaller WebP copies
+  // beside them: -w480, -w960, -w1600, and a 32px one shown, softened, while
+  // the photo loads. The server stands the original in for a copy not yet made.
+  const MEDIA = /^(.*\/media\/[A-Za-z0-9._-]+\/[0-9TZ]{16}-[0-9a-f]{8})\.(jpg|png|webp)$/;
+  const PHOTO_WIDTHS = [480, 960, 1600];
+  function photo(url, alt, sizes = "(max-width: 860px) 100vw, 760px") {
+    const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const m = MEDIA.exec(url || "");
+    if (!m) return `<img src="${esc(url)}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+    const set = PHOTO_WIDTHS.map((w) => `${m[1]}-w${w}.webp ${w}w`).join(", ");
+    return `<img class="photo" src="${esc(url)}" srcset="${esc(set)}" sizes="${esc(sizes)}" alt="${esc(alt)}" loading="lazy" decoding="async"`
+      + ` style="background-image:url('${esc(m[1])}-w32.webp')" onload="this.classList.add('is-in')">`;
+  }
+  // The editor's half: draws the copies from a photo and uploads each
+  // (best effort: a copy that fails just leaves the original standing in).
+  async function makeVariants(source, key, projectId) {
+    const bitmap = source instanceof ImageBitmap ? source : await createImageBitmap(source, { imageOrientation: "from-image" });
+    const made = [];
+    for (const w of [32, ...PHOTO_WIDTHS]) {
+      if (w > 32 && w >= bitmap.width * 1.15) continue;   // no copy as big as the original
+      const scale = w / bitmap.width, h = Math.max(1, Math.round(bitmap.height * scale));
+      const c = document.createElement("canvas");
+      c.width = w; c.height = h;
+      const ctx = c.getContext("2d");
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(bitmap, 0, 0, w, h);
+      const blob = await new Promise((done) => c.toBlob(done, "image/webp", w === 32 ? 0.5 : 0.8));
+      if (!blob || blob.type !== "image/webp") continue;   // a browser that can't write WebP
+      const res = await fetch(`/api/upload?project=${encodeURIComponent(projectId)}&variant=${encodeURIComponent(key)}&w=${w}`,
+        { method: "POST", credentials: "same-origin", headers: { "content-type": "image/webp" }, body: blob });
+      if (res.ok) made.push(w);
+    }
+    return made;
+  }
+
   window.Share = {
     icon, retip, hideTip,
     SITE_NAME, SITE_HOST,
@@ -516,6 +554,7 @@
     creditLine, fontsReady, brandFonts,
     projectUrl, hoodUrl, districtUrl, PROJECT_COLUMNS, projectsCsv, projectsGeoJson,
     menu, closeMenu, share,
+    photo, makeVariants,
   };
   // ---- AI-tidied descriptions (issue 204) ----------------------------------------
   //
