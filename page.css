@@ -80,7 +80,7 @@
 .smap__area { fill: var(--map-residential); stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; }
 .smap__ring { fill: none; stroke: var(--ink); stroke-width: 2; }
 .smap__dot { stroke: var(--surface); stroke-width: 2; }
-.smap__num { fill: var(--paper); font: 700 10px var(--sans); text-anchor: middle; }
+.smap__num { fill: var(--paper); font: 700 var(--fs-2xs) var(--sans); text-anchor: middle; }
 .smap > .smap__live { position: absolute; inset: 0; }   /* beats .maplibregl-map's position: relative */
 /* The live map's basemap is light; in dark mode it's turned dark in place.
    The dots are page elements above it, so they keep their colors. */
@@ -92,7 +92,7 @@
   /* 24px to tap (WCAG 2.2 target size); the dot drawn inside is a little smaller. */
   display: block; width: 24px; height: 24px; border-radius: 50%;
   background: radial-gradient(circle closest-side, var(--stage) 0 80%, var(--surface) 81% 99%, transparent 100%);
-  color: var(--paper); font: 700 10px/24px var(--sans); text-align: center; text-decoration: none;
+  color: var(--paper); font: 700 var(--fs-2xs)/24px var(--sans); text-align: center; text-decoration: none;
 }
 .mdot--me { box-shadow: 0 0 0 2px var(--ink); }
 .mdot:hover { transform: scale(1.15); }
@@ -103,7 +103,7 @@
 .near li { display: flex; align-items: baseline; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
 .near__n {
   flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--stage);
-  color: var(--paper); font: 700 10px/18px var(--sans); text-align: center;
+  color: var(--paper); font: 700 var(--fs-2xs)/18px var(--sans); text-align: center;
 }
 .near__what { flex: 1; min-width: 0; }
 .near__what a { font-weight: 600; text-decoration: none; }

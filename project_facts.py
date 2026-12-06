@@ -249,7 +249,7 @@ def field_value(field, p):
         if n:
             note = f'<small class="prov">{est(n[0]) + " " if n[1] else ""}{e(n[0])}</small>'
     if field.get("label") == "Building type" and p.get("buildingTypeInferred"):
-        note = '<small class="prov">Worked out from permit descriptions and unit counts</small>'
+        note = '<small class="prov">Worked out from permit descriptions and home counts</small>'
     if field.get("label") == "Stage" and stage_inferred(p):
         note = f'<small class="prov">{est()} From trade permits; the city’s public records don’t include inspections</small>'
     if not note and field.get("source"):

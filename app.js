@@ -512,6 +512,40 @@ const escapeHtml = (value) =>
 
 const numberWithCommas = (n) => n.toLocaleString("en-US");
 
+// Counting numbers (issue 232): when a count changes, its digits run from
+// the old number to the new one over ~250 ms instead of jumping. Only when the
+// words around the numbers stay the same ("12 projects with 450 homes" →
+// "9 projects with 301 homes"); anything else is just set. Live regions are
+// marked busy while they count, so screen readers hear the final text once.
+const NUM_RE = /\d[\d,]*/g;
+const REDUCED_MOTION = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)");
+function countText(node, text) {
+  if (!node) return;
+  const from = node.textContent;
+  if (from === text) return;
+  cancelAnimationFrame(node._count || 0);
+  const a = from.match(NUM_RE) || [], b = text.match(NUM_RE) || [];
+  // Automated browsers (the tests) read counts at once, so they skip it unless a test asks.
+  const still = (REDUCED_MOTION && REDUCED_MOTION.matches) || (navigator.webdriver && !window.SIP_ANIMATE);
+  if (!from || still || !b.length || a.length !== b.length
+      || from.replace(NUM_RE, "#") !== text.replace(NUM_RE, "#")) {
+    node.textContent = text;
+    return;
+  }
+  const n0 = a.map((x) => +x.replace(/,/g, "")), n1 = b.map((x) => +x.replace(/,/g, ""));
+  const live = node.hasAttribute("aria-live");
+  if (live) node.setAttribute("aria-busy", "true");
+  const start = performance.now(), ms = 250;
+  const step = (now) => {
+    const t = Math.min(1, (now - start) / ms), k = 1 - Math.pow(1 - t, 3);
+    let i = 0;
+    node.textContent = t < 1 ? text.replace(NUM_RE, () => { const v = Math.round(n0[i] + (n1[i] - n0[i]) * k); i++; return numberWithCommas(v); }) : text;
+    if (t < 1) node._count = requestAnimationFrame(step);
+    else if (live) node.removeAttribute("aria-busy");
+  };
+  node._count = requestAnimationFrame(step);
+}
+
 // "Address · Neighborhood", without a stray dot when either is missing.
 const where = (p) => [p.address, p.neighborhood].filter(Boolean).join(" · ");
 
@@ -678,14 +712,14 @@ function drawSpine() {
     return homes ? unitsOf(list) : list.length;
   };
 
-  el.countStamp.textContent = homes
+  countText(el.countStamp, homes
     ? `${numberWithCommas(all("homes"))} homes, by stage`
-    : `${numberWithCommas(all("projects"))} projects, by stage`;
+    : `${numberWithCommas(all("projects"))} projects, by stage`);
   el.spine.setAttribute("aria-label", homes ? "Homes by stage" : "Projects by stage");
 
   const seg = (n, css, what) => (n > 0
     ? `<div class="spine__seg" style="flex-grow:${n};background:${css}" title="${numberWithCommas(n)} ${noun}: ${escapeHtml(what)}"></div>` : "");
-  el.spine.innerHTML = SPINE_GROUPS.map((g) => {
+  const spineHtml = SPINE_GROUPS.map((g) => {
     const stalled = g.stalled ? stalledFrom(g.stalled) : 0;
     const total = g.stages.reduce((n, name) => n + value(byName[name] || {}), 0) + stalled;
     if (!total) return "";
@@ -697,13 +731,32 @@ function drawSpine() {
       <span class="spine__stall">${stalled ? `${numberWithCommas(stalled)} stalled` : ""}</span>
     </div>`;
   }).join("");
+  // Same groups and segments as before (the Homes | Projects switch): change
+  // sizes in place so the bars slide (CSS transition), not redraw (issue 232).
+  const next = document.createElement("div");
+  next.innerHTML = spineHtml;
+  const shape = (root) => [...root.querySelectorAll(".spine__grp")].map((g) => g.querySelectorAll(".spine__seg").length).join();
+  if (el.spine.children.length && shape(next) === shape(el.spine)) {
+    const olds = el.spine.querySelectorAll(".spine__grp, .spine__seg, .spine__stall");
+    next.querySelectorAll(".spine__grp, .spine__seg, .spine__stall").forEach((n, i) => {
+      const o = olds[i];
+      if (n.classList.contains("spine__stall")) { countText(o, n.textContent); return; }
+      o.style.flexGrow = n.style.flexGrow;
+      if (n.title) o.title = n.title;
+    });
+  } else {
+    el.spine.innerHTML = spineHtml;
+  }
 
   // Stalled is two entries, one per color.
   const keyRows = counts.flatMap((s) => (s.name !== "Stalled" ? [[s.css, stageName(s.name), value(s)]]
     : [["var(--stalled-explore)", "Stalled, exploring", stalledFrom("Pre-Application")], [s.css, "Stalled, applied", stalledFrom("Applied")]]));
-  el.spineKey.innerHTML = keyRows
+  const keyHtml = keyRows
     .map(([css, label, n]) => `<li><i style="background:${css}"></i>${escapeHtml(label)} <b>${numberWithCommas(n)}</b></li>`)
     .join("");
+  const oldNums = el.spineKey.querySelectorAll("b");
+  if (oldNums.length === keyRows.length) keyRows.forEach(([, , n], i) => countText(oldNums[i], numberWithCommas(n)));
+  else el.spineKey.innerHTML = keyHtml;
 
   document.querySelectorAll("#measure button").forEach((b) =>
     b.setAttribute("aria-pressed", String(b.dataset.measure === state.measure))
@@ -736,7 +789,7 @@ function drawNote() {
   note.textContent =
     "Note: " +
     (single ? `Homes include ${single} built one at a time, shown under Layers → New homes. ` : "") +
-    (missing ? `Home totals leave out ${plural(missing, "project", "projects")} with no reported unit count. ` : "") +
+    (missing ? `Home totals leave out ${plural(missing, "project", "projects")} with no reported home count. ` : "") +
     `Construction status is estimated from permit activity. ${sourceLine()}`;
 }
 
@@ -766,7 +819,7 @@ function syncChips() {
     if (!o) return;
     const n = optionCount("stage", o);
     chip.setAttribute("aria-pressed", String(state.sel.stage.has(o.key)));
-    chip.querySelector(".chip__n").textContent = numberWithCommas(n);
+    countText(chip.querySelector(".chip__n"), numberWithCommas(n));
     chip.classList.toggle("is-zero", n === 0);
   });
 }
@@ -1364,7 +1417,7 @@ function drawCards(list) {
   el.cards.innerHTML = list
     .map((p) => {
       const facts = [
-        p.units ? `<b>${numberWithCommas(p.units)}</b> ${p.units === 1 ? "unit" : "units"}` : null,
+        p.units ? `<b>${numberWithCommas(p.units)}</b> ${p.units === 1 ? "home" : "homes"}` : null,
         typeOf(p) !== UNKNOWN_TYPE ? escapeHtml(typeOf(p)) : null,
         p.stories ? escapeHtml(plural(p.stories, "story", "stories")) : null,
       ].filter(Boolean);
@@ -1397,11 +1450,11 @@ function drawCards(list) {
 
   el.empty.hidden = list.length > 0;
   const homes = unitsOf(list);
-  el.tally.textContent =
+  countText(el.tally,
     (list.length === state.projects.length
       ? plural(list.length, "project", "projects")
       : `${numberWithCommas(list.length)} of ${plural(state.projects.length, "project", "projects")}`) +
-    (homes ? ` with ${plural(homes, "home", "homes")}` : "");
+    (homes ? ` with ${plural(homes, "home", "homes")}` : ""));
   document.getElementById("clear-filters").hidden = !filtersActive();
   drawMoreFilters();
 }
@@ -1480,10 +1533,10 @@ function drawInView() {
   const bounds = map.getBounds();
   const inView = state.list.filter((p) => Number.isFinite(p.lng) && bounds.contains([p.lng, p.lat]));
   const homes = unitsOf(inView);
-  box.textContent =
+  countText(box,
     inView.length === state.list.length
       ? `All ${plural(inView.length, "project", "projects")} in view`
-      : `${plural(inView.length, "project", "projects")}${homes ? ` with ${plural(homes, "home", "homes")}` : ""} in view`;
+      : `${plural(inView.length, "project", "projects")}${homes ? ` with ${plural(homes, "home", "homes")}` : ""} in view`);
 }
 
 // --------------------------------------------------------------------------
@@ -2967,7 +3020,7 @@ function drawMapKey() {
   const dot = (r, cls = "") =>
     `<span class="mapkey__dot ${cls}" style="width:${(2 * r).toFixed(1)}px;height:${(2 * r).toFixed(1)}px"></span>`;
   box.innerHTML = `
-    <p class="mapkey__title">Circle size shows housing units</p>
+    <p class="mapkey__title">Circle size shows homes</p>
     <ul class="mapkey__sizes">
       ${samples.map((n) => `<li>${dot(radiusAt(zoom, n))}<span>${n}</span></li>`).join("")}
       <li>${dot(radiusAt(zoom, 0), "mapkey__dot--unknown")}<span>Not reported</span></li>
@@ -4678,7 +4731,7 @@ function startMap() {
 
     map.addSource("projects", { type: "geojson", data: toGeoJson(state.list || visible()), promoteId: "id" });
 
-    // One layer. Filled circles sized by units; projects with no unit count
+    // One layer. Filled circles sized by homes; projects with no home count
     // are hollow rings at the smallest size rather than a guessed size.
     // Bigger projects draw first so small ones on top stay clickable.
     const known = [">", ["get", "units"], 0];
@@ -4902,7 +4955,7 @@ function suggestions(q) {
   const hits = state.projects.filter((p) => searchHit(p, q))
     .sort((x, y) => (name(y).startsWith(first) - name(x).startsWith(first)) || (wordsHit(y.name, q) - wordsHit(x.name, q)) || ((y.units || 0) - (x.units || 0)));
   hits.slice(0, SUGGEST_MAX.projects).forEach((p) =>
-    out.push({ group: "Projects", kind: "project", label: p.name, note: [p.address, p.status].filter(Boolean).join(" · "), value: p.id }));
+    out.push({ group: "Projects", kind: "project", label: p.name, note: [p.address, p.status && stageName(p.status)].filter(Boolean).join(" · "), value: p.id }));
   const places = [];
   (FILTERS.district.opts || []).forEach((o) => { if (o.key !== "outside" && wordsHit(`${o.label} council district`, q)) places.push({ f: "district", o }); });
   (FILTERS.hood.opts || []).forEach((o) => { if (o.key !== "outside" && wordsHit(o.label, q)) places.push({ f: "hood", o }); });

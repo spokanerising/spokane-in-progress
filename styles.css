@@ -243,14 +243,15 @@ a:hover { text-decoration-thickness: 2px; }
   gap: 10px;
   align-items: flex-end;
 }
-.spine__grp { flex: 1 1 0; min-width: 2.6em; display: flex; flex-direction: column; gap: 3px; }
+.spine__grp { flex: 1 1 0; min-width: 2.6em; display: flex; flex-direction: column; gap: 3px; transition: flex-grow 0.35s ease; }
 .spine__lbl, .spine__stall { font-size: var(--fs-xs); line-height: 1.25; white-space: nowrap; }
 .spine__lbl { font-weight: 600; color: var(--ink); }
 .spine__stall { color: var(--muted); text-align: right; min-height: 1.25em; }
 .spine__bar { display: flex; gap: 2px; height: 12px; }
 .keycard[data-open="closed"] .spine__lbl, .keycard[data-open="closed"] .spine__stall { display: none; }
 
-.spine__seg { transition: flex-grow 0.5s ease; min-width: 3px; }
+.spine__seg { transition: flex-grow 0.35s ease; min-width: 3px; }
+@media (prefers-reduced-motion: reduce) { .spine__grp, .spine__seg { transition: none; } }
 
 .spine__key {
   min-width: 0;
@@ -3403,8 +3404,13 @@ body { grid-template-rows: auto minmax(0, 1fr); }
 .stat { align-content: start; }
 
 /* Headlines break evenly; running text avoids one-word last lines. */
-h1, h2, h3, .lede, .detail__title { text-wrap: balance; }
-p, li, dd, figcaption { text-wrap: pretty; }
+/* Even line breaks (issue 232): headlines, titles, decks and short labels
+   balance their lines; running text avoids a lone last word. */
+h1, h2, h3, h4, .lede, .detail__title, .kicker, .article__hed, .article__dek, .section__hed, .section__sub,
+.section__lede, .chart__title, .chart__dek, .chartcard__head, .figure__title, .figure__head, .psec__hed,
+.psec__sub, .sbox__hed, .sbox__sub, .odds__hed, .card__name, .spage__dek, .track__label, .tip,
+.pstats span, .legend li, caption { text-wrap: balance; }
+p, li, dd, figcaption, .prov, .note, .chart__note { text-wrap: pretty; }
 
 @keyframes sip-reveal { to { visibility: visible; } }
 

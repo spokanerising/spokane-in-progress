@@ -2,7 +2,7 @@
 // The page reads fine without this script. It adds three live touches:
 //   - the "Data as of" date and the stage colors, from projects.json
 //   - when the monthly tables, zoning and transit were last updated
-//   - the count in "N projects have no unit count yet", from projects.json
+//   - the count in "N projects have no home count yet", from projects.json
 //   - the stage definitions, from glossary.json, so they always match the
 //     Glossary page and the map's popovers (the HTML holds a copy as a fallback)
 
@@ -50,7 +50,7 @@
       const unitsLimit = document.getElementById("limit-units");
       if (unitsLimit && missing) {
         unitsLimit.querySelector("strong").textContent =
-          `${fmt(missing)} ${missing === 1 ? "project has" : "projects have"} no unit count yet.`;
+          `${fmt(missing)} ${missing === 1 ? "project has" : "projects have"} no home count yet.`;
       }
     } catch (error) {
       console.warn(error);   // the page still reads fine with its default text
