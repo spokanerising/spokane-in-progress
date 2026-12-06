@@ -18,7 +18,7 @@
 // be skipped: notes.noValue (projects with no unit count), notes.housesLeftOut
 // (a variable houses don't carry), coverage and blocked (a median from under
 // 60% of the projects), and `thin` on any bar or cell built on fewer than 3.
-(function (root) {
+(function () {
   "use strict";
 
   // Kept in step with stats.js (tests/test_chart_data.py compares them).
@@ -339,6 +339,5 @@
 
   const api = { VARIABLES, MEASURES, TYPES, STAGE_ORDER, MIDDLE_TYPES, OTHER_TYPES, UNKNOWN_TYPE, ZONE_GROUPS,
     SIZES, MIN_COVERAGE, SMALL_N, UNKNOWN, crosstab, fits, suggest, firstFiled };
-  if (typeof module === "object" && module.exports) module.exports = api;
-  else root.ChartData = api;
-})(typeof window !== "undefined" ? window : this);
+  window.ChartData = api;
+})();

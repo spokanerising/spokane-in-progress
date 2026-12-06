@@ -7,7 +7,7 @@ them; filters, dates, sorting, limits and the Not known row; medians and the
 60% coverage rule; small numbers flagged; incentives and areas counted in
 each; and which chart types fit which settings."""
 import os, statistics, sys
-from collections import Counter, defaultdict
+from collections import Counter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import make_site, wire, SITE
 from playwright.sync_api import sync_playwright
