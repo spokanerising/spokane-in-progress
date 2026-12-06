@@ -193,12 +193,12 @@ notes = []
 ps = [dict(p, id=str(i), description=f"New {i + 10} unit building.") for i, p in enumerate([build_projects()[2]] * 5)]
 old = D.BUILD_CALLS; D.BUILD_CALLS = 2
 sent.clear()
-D.apply(ps, lambda m, msgs: (sent.append(1), "NAME: none\nTEXT: A new building.")[1], cache_path=os.path.join(tmp2, "c2.json"), log=notes.append)
+D.apply(ps, lambda m, msgs: (sent.append(1), "NAME: none\nTEXT: A new building.")[1], cache_path=os.path.join(tmp2, "c2.json"), review_path=None, log=notes.append)
 D.BUILD_CALLS = old
 check(len(sent) == 2 and "2 sent today" in notes[-1], notes)
 def refuse(m, msgs):
     raise D.Stop("Cloudflare 429: out of neurons")
-D.apply(build_projects(), refuse, cache_path=os.path.join(tmp2, "c3.json"), log=notes.append)
+D.apply(build_projects(), refuse, cache_path=os.path.join(tmp2, "c3.json"), review_path=None, log=notes.append)
 check("stopped asking: Cloudflare 429" in notes[-1], notes[-1])
 
 # The page: a fold with the city's words, only when the text was rewritten.
