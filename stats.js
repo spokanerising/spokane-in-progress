@@ -1472,7 +1472,7 @@ function chartTools(id) {
     ], { label: "Download this chart" });
   });
   fig.appendChild(p);
-  if (window.ChartNotesEditor && NOTE_KINDS.includes(CHARTS[id].kind)) ChartNotesEditor.tools(id, p);
+  if (window.ChartNotesEditor && NOTE_KINDS.includes(CHARTS[id].kind)) window.ChartNotesEditor.tools(id, p);
 }
 
 // Data behind each kind of chart, as CSV.
@@ -2395,7 +2395,7 @@ function loadNotesEditor() {
   s.src = "chart-notes-editor.js";
   s.onload = () => Object.keys(CHARTS).forEach((id) => {
     const p = document.querySelector(`#chart-${id} > .chart__tools`);
-    if (p && NOTE_KINDS.includes(CHARTS[id].kind)) ChartNotesEditor.tools(id, p);
+    if (p && NOTE_KINDS.includes(CHARTS[id].kind)) window.ChartNotesEditor.tools(id, p);
   });
   document.head.append(s);
 }
