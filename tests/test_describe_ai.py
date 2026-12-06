@@ -139,7 +139,7 @@ check(D.check("New 4 unit building.", "A new building with four homes at 1830 E 
 check(D.finish("A 10,000sf hotel remodel.") == "A 10,000 sq. ft. hotel remodel.", D.finish("A 10,000sf hotel remodel."))
 check(D.finish("About 30,000 sq ft. of space.") == "About 30,000 sq. ft. of space.", D.finish("About 30,000 sq ft. of space."))
 check(D.finish("A 30,000-square-foot building.") == "A 30,000-square-foot building.", "square-foot left alone")
-import houses, display_tidy
+import houses
 check(houses.plat_sentence(2, "short plat", 1) == "A two-lot short plat, dividing land for one new home.", houses.plat_sentence(2, "short plat", 1))
 check(houses.plat_sentence(8, "short plat", 8) == "An eight-lot short plat, dividing land for eight new homes.", "an eight")
 check(houses.plat_sentence(11, "unit lot subdivision", 11) == "An 11-lot unit lot subdivision, dividing land for 11 new homes.", "an 11")
