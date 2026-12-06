@@ -25,7 +25,9 @@ with sync_playwright() as pw:
     b = pw.chromium.launch()
     pg = b.new_page(viewport={"width": 1280, "height": 900}, accept_downloads=True)
     errors = []
-    pg.on("pageerror", lambda e: errors.append(str(e)))
+    # The browser's own note when a test navigates mid-crossfade (issue 234's
+    # page transitions): not the site's code, and harmless to a reader.
+    pg.on("pageerror", lambda e: None if "Transition was aborted" in str(e) else errors.append(str(e)))
     wire(pg, site)
 
     def go(q=""):
