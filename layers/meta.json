@@ -7,13 +7,11 @@
   "stia": 0.4867,
   "wui": 0.5477
  },
- "_updated": "2026-12-03T15:52:19+00:00",
+ "_updated": "2026-12-06T07:04:34+00:00",
  "centers": {
   "bytes": 17880,
-  "error": "RuntimeError: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
-  "errorOn": "2026-12-03",
   "features": 23,
-  "fetched": "2026-11-29",
+  "fetched": "2026-12-06",
   "file": "centers.geojson",
   "source": "City of Spokane GIS (Comprehensive Plan)",
   "sourceUrl": "https://services.spokanegis.org/arcgis/rest/services/PublicData/Planning_WM_Dynamic/MapServer/13",
@@ -21,21 +19,41 @@
  },
  "city-limits": {
   "bytes": 11869,
-  "error": "RuntimeError: HTTP Error 403: Forbidden",
-  "errorOn": "2026-12-03",
   "features": 1,
-  "fetched": "2026-11-29",
+  "fetched": "2026-12-06",
   "file": "city-limits.geojson",
   "source": "City of Spokane GIS",
   "sourceUrl": "https://services.spokanegis.org/arcgis/rest/services/PublicData/Boundaries_WM_Dynamic/MapServer/1",
   "title": "City limits"
  },
+ "ehd": {
+  "bytes": 69242,
+  "draft": true,
+  "features": 74,
+  "fetched": "2026-12-06",
+  "file": "ehd.geojson",
+  "measures": {
+   "rank": {
+    "breaks": [
+     2,
+     4,
+     6,
+     8
+    ],
+    "label": "Environmental health disparities",
+    "tracts": 74,
+    "unit": "rank"
+   }
+  },
+  "source": "Washington State Department of Health, Environmental Health Disparities Map, version 3 (draft)",
+  "sourceUrl": "https://doh.wa.gov/data-and-statistical-reports/washington-tracking-network-wtn/washington-environmental-health-disparities-map",
+  "title": "Environmental health disparities",
+  "vintage": "Version 3.0, 2026"
+ },
  "historic-districts": {
   "bytes": 6210,
-  "error": "RuntimeError: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
-  "errorOn": "2026-12-03",
   "features": 7,
-  "fetched": "2026-11-29",
+  "fetched": "2026-12-06",
   "file": "historic-districts.geojson",
   "source": "City of Spokane GIS (Spokane Register of Historic Places)",
   "sourceUrl": "https://services.spokanegis.org/arcgis/rest/services/PublicData/Economic_WM_Dynamic/MapServer/8",
@@ -44,7 +62,7 @@
  "holc": {
   "bytes": 34034,
   "features": 53,
-  "fetched": "2026-12-03",
+  "fetched": "2026-12-06",
   "file": "holc.geojson",
   "source": "Mapping Inequality, Digital Scholarship Lab, University of Richmond (CC BY-NC)",
   "sourceUrl": "https://dsl.richmond.edu/panorama/redlining/static/citiesData/WASpokane1938/geojson.json",
@@ -54,7 +72,7 @@
  "hpt": {
   "bytes": 96078,
   "features": 5,
-  "fetched": "2026-12-03",
+  "fetched": "2026-12-06",
   "file": "hpt.geojson",
   "lines": [
    "City Line",
@@ -70,10 +88,8 @@
  },
  "mfte": {
   "bytes": 21436,
-  "error": "RuntimeError: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
-  "errorOn": "2026-12-03",
   "features": 2,
-  "fetched": "2026-11-29",
+  "fetched": "2026-12-06",
   "file": "mfte.geojson",
   "source": "City of Spokane GIS (SMC 8.15)",
   "sourceUrl": "https://services.spokanegis.org/arcgis/rest/services/PublicData/Economic_WM_Dynamic/MapServer/2",
@@ -83,7 +99,7 @@
   "bytes": 5998,
   "effective": "2027-01-01",
   "features": 9,
-  "fetched": "2026-12-03",
+  "fetched": "2026-12-06",
   "file": "oz2.geojson",
   "source": "U.S. Treasury / CDFI Fund, Opportunity Zone 2.0 designations (Nov. 2026)",
   "sourceUrl": "https://www.cdfifund.gov/system/files/2026-11/final_oz2_designations.xlsx",
@@ -93,7 +109,7 @@
  "qct": {
   "bytes": 9878,
   "features": 20,
-  "fetched": "2026-12-03",
+  "fetched": "2026-12-06",
   "file": "qct.geojson",
   "source": "U.S. Department of Housing and Urban Development, 2026 Qualified Census Tracts",
   "sourceUrl": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/QUALIFIED_CENSUS_TRACTS_2026/FeatureServer/0",
@@ -112,10 +128,8 @@
    "rentBurden": 0.5291,
    "renterShare": 0.4117
   },
-  "error": "RuntimeError: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
-  "errorOn": "2026-12-03",
   "features": 74,
-  "fetched": "2026-11-29",
+  "fetched": "2026-12-06",
   "file": "tracts.geojson",
   "measures": {
    "density": {
@@ -235,7 +249,7 @@
  "transit": {
   "bytes": 173840,
   "features": 9,
-  "fetched": "2026-12-03",
+  "fetched": "2026-12-06",
   "file": "transit.geojson",
   "routes": [
    "1",
@@ -253,14 +267,46 @@
   "title": "Frequent transit",
   "vintage": "2026-12-09"
  },
+ "trees": {
+  "bytes": 106235,
+  "features": 197,
+  "fetched": "2026-12-06",
+  "file": "trees.geojson",
+  "measures": {
+   "canopy": {
+    "areas": 197,
+    "breaks": [
+     0.124,
+     0.159,
+     0.206,
+     0.279
+    ],
+    "label": "Tree canopy",
+    "unit": "share"
+   },
+   "heat": {
+    "areas": 197,
+    "breaks": [
+     -5,
+     -2,
+     2,
+     5
+    ],
+    "label": "Summer heat",
+    "unit": "degrees"
+   }
+  },
+  "source": "Tree Equity Score. 2026. American Forests",
+  "sourceUrl": "https://www.treeequityscore.org/methodology?tab=data-download",
+  "title": "Tree canopy and summer heat",
+  "vintage": "2026"
+ },
  "wildfire-hazard": {
   "approvedByState": 0,
-  "bytes": 46702,
+  "bytes": 48263,
   "draft": true,
-  "error": "RuntimeError: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
-  "errorOn": "2026-12-03",
   "features": 3,
-  "fetched": "2026-11-29",
+  "fetched": "2026-12-06",
   "file": "wildfire-hazard.geojson",
   "levels": [
    "Very low",
@@ -274,14 +320,12 @@
   "sourceUrl": "https://gis.dnr.wa.gov/site3/rest/services/Wildfire/SB6120_Wildfire_Hazard_Risk/MapServer/5",
   "title": "Wildfire hazard (draft)",
   "units": 1286,
-  "vintage": "2026-07-01"
+  "vintage": "2026-11-03"
  },
  "wui": {
   "bytes": 138930,
-  "error": "RuntimeError: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
-  "errorOn": "2026-12-03",
   "features": 2,
-  "fetched": "2026-11-29",
+  "fetched": "2026-12-06",
   "file": "wui.geojson",
   "source": "Washington State Department of Natural Resources, Washington Wildland-Urban Interface map (WA-WUI, 2019), traced from DNR's image service at about 20 m and smoothed to about 40 m",
   "sourceUrl": "https://gis.dnr.wa.gov/site3/rest/services/Public_Wildfire/WADNR_PUBLIC_WD_WUI/MapServer",
@@ -290,10 +334,8 @@
  },
  "zoning": {
   "bytes": 103531,
-  "error": "RuntimeError: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
-  "errorOn": "2026-12-03",
   "features": 5,
-  "fetched": "2026-11-29",
+  "fetched": "2026-12-06",
   "file": "zoning.geojson",
   "source": "City of Spokane GIS",
   "sourceUrl": "https://services.spokanegis.org/arcgis/rest/services/PublicData/Planning_WM_Dynamic/MapServer/33",
