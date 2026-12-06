@@ -21,7 +21,7 @@ REPO = os.path.dirname(HERE)
 sys.path.insert(0, REPO)
 import branding  # noqa: E402
 
-PAGES = ["index.html", "about.html", "stats.html", "glossary.html", "404.html", "styleguide.html", "admin/index.html"]
+PAGES = ["index.html", "about.html", "stats.html", "charts/index.html", "glossary.html", "404.html", "styleguide.html", "admin/index.html"]
 
 
 def svg_url(svg):
