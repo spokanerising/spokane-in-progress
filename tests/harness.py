@@ -104,6 +104,11 @@ def make_site(with_facts=True):
     homes = os.path.join(REPO, "houses.json") if LIVE else os.path.join(HERE, "fixtures", "houses.json")
     if os.path.exists(homes):
         shutil.copy(homes, os.path.join(d, "houses.json"))
+    # How often projects move on from each stage (issue 194): a frozen copy.
+    os.makedirs(os.path.join(d, "data"), exist_ok=True)
+    odds = os.path.join(REPO, "data", "stage-odds.json") if LIVE else os.path.join(HERE, "fixtures", "stage-odds.json")
+    if os.path.exists(odds):
+        shutil.copy(odds, os.path.join(d, "data", "stage-odds.json"))
     # Fake outlines: a box around each neighborhood's projects, and each district's.
     feats = []
     for kind, keyf in (("hood", lambda p: p.get("neighborhoodCouncil")), ("district", lambda p: p.get("councilDistrict"))):

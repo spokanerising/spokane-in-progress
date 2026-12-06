@@ -1,0 +1,209 @@
+{
+ "applied": {
+  "decided": 763,
+  "issuedOfResolved": {
+   "moved": 530,
+   "n": 750,
+   "published": true,
+   "rate": 0.707
+  },
+  "issuedShare": {
+   "moved": 530,
+   "n": 763,
+   "published": true,
+   "rate": 0.695
+  },
+  "outcomes": {
+   "applied": 1,
+   "approved": 12,
+   "built": 424,
+   "dead": 220,
+   "issued": 106
+  },
+  "waitToIssue": {
+   "medianMonths": 6.1,
+   "n": 28,
+   "within12": 0.857
+  }
+ },
+ "asOf": "2026-12-06",
+ "minGroup": 30,
+ "preApplication": {
+  "cohorts": [
+   {
+    "applied": 0,
+    "approved": 0,
+    "built": 9,
+    "issued": 1,
+    "n": 27,
+    "noPermit": 15,
+    "permitDead": 2,
+    "reachedPermit": 0.444,
+    "repeatPredev": 1,
+    "year": 2020
+   },
+   {
+    "applied": 0,
+    "approved": 0,
+    "built": 15,
+    "issued": 1,
+    "n": 41,
+    "noPermit": 20,
+    "permitDead": 5,
+    "reachedPermit": 0.512,
+    "repeatPredev": 2,
+    "year": 2021
+   },
+   {
+    "applied": 3,
+    "approved": 0,
+    "built": 12,
+    "issued": 3,
+    "n": 55,
+    "noPermit": 36,
+    "permitDead": 1,
+    "reachedPermit": 0.345,
+    "repeatPredev": 3,
+    "year": 2022
+   },
+   {
+    "applied": 0,
+    "approved": 1,
+    "built": 11,
+    "issued": 3,
+    "n": 74,
+    "noPermit": 51,
+    "permitDead": 8,
+    "reachedPermit": 0.311,
+    "repeatPredev": 7,
+    "year": 2023
+   },
+   {
+    "applied": 1,
+    "approved": 3,
+    "built": 8,
+    "issued": 7,
+    "n": 62,
+    "noPermit": 42,
+    "permitDead": 1,
+    "reachedPermit": 0.323,
+    "repeatPredev": 3,
+    "year": 2024
+   },
+   {
+    "applied": 7,
+    "approved": 0,
+    "built": 2,
+    "issued": 7,
+    "n": 55,
+    "noPermit": 39,
+    "permitDead": 0,
+    "reachedPermit": 0.291,
+    "repeatPredev": 1,
+    "year": 2025
+   },
+   {
+    "applied": 3,
+    "approved": 0,
+    "built": 0,
+    "issued": 1,
+    "n": 39,
+    "noPermit": 35,
+    "permitDead": 0,
+    "reachedPermit": 0.103,
+    "repeatPredev": 0,
+    "year": 2026
+   }
+  ],
+  "linkedBy": {
+   "addr": 101,
+   "name": 15,
+   "parcel": 63,
+   "project": 35
+  },
+  "waitToPermit": {
+   "medianMonths": 6.7,
+   "n": 115,
+   "p80Months": 15.0,
+   "within18": 0.852
+  },
+  "windows": {
+   "1": {
+    "moved": 81,
+    "n": 314,
+    "published": true,
+    "rate": 0.258
+   },
+   "2": {
+    "moved": 86,
+    "n": 255,
+    "published": true,
+    "rate": 0.337
+   },
+   "3": {
+    "moved": 71,
+    "n": 196,
+    "published": true,
+    "rate": 0.362
+   }
+  }
+ },
+ "stallMonths": 18,
+ "stalledApplied": {
+  "moved": 51,
+  "n": 220,
+  "published": true,
+  "rate": 0.232
+ },
+ "stalledPreApplication": {
+  "anyActivity": 19,
+  "moved": 11,
+  "n": 128,
+  "published": true,
+  "rate": 0.086
+ },
+ "wouldStall": {
+  "applied": [
+   {
+    "id": "city-b2502198bldc",
+    "last": "2025-03-24",
+    "name": "Riverpoint Multifamily",
+    "units": 64,
+    "why": "quiet, but a permit was extended: kept"
+   }
+  ],
+  "appliedPlats": [
+   "plat-adams-townhomes",
+   "plat-crown-ave-townhomes",
+   "plat-east-5th-ave-townhomes",
+   "plat-thor-townhomes",
+   "plat-atlantic-cottages-unit-lot-subdivision",
+   "plat-14th-ave-ferris-ct",
+   "plat-lincoln-street-subdivision",
+   "plat-schroeder",
+   "plat-palazzo-addition",
+   "plat-hartson-unit-lot-subdivision",
+   "plat-south-riverton",
+   "plat-wolf",
+   "plat-minnehaha-park-homes",
+   "plat-cliff-drive",
+   "plat-strong-raod-resid-dev",
+   "plat-ah-land",
+   "plat-8th-ave-duplexes",
+   "plat-strong-rd",
+   "plat-ah-land-sp",
+   "plat-locarno",
+   "plat-chernioglo-2nd-addition",
+   "plat-dziubenko",
+   "plat-garland-avenue",
+   "plat-oakbridge-subdivision",
+   "plat-cornerstone",
+   "plat-radezky"
+  ],
+  "preApplication": [],
+  "undatedPreApplication": [
+   "conversion-126-w-sinto-ave",
+   "mfte-2002-n-monroe-st"
+  ]
+ }
+}

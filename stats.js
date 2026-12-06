@@ -1505,6 +1505,65 @@ async function targetSection() {
   drawMix(report, year, span);
 }
 
+// What became of proposals (issue 194, phase 4): housing pre-development
+// conferences by the year they were held, and where those projects stand
+// today, from data/stage-odds.json (stage_odds.py, rebuilt every morning).
+// A year joins once its meetings are all 18 months old; years with fewer
+// than 30 meetings are left out, like every number from that file. Shares
+// are printed on the stage colors only: on the gray and the fading gold no
+// text color passes in both themes, and the right column gives the rest.
+const COHORT = [
+  { key: "built", label_: true, label: "Under construction or built", css: "var(--stage-3)", ink: "var(--paper)", svg: () => (STAGES[3] || {}).color },
+  { key: "approved", label_: true, label: "Approved", css: "var(--stage-2)", ink: "var(--paper)", svg: () => (STAGES[2] || {}).color },
+  { key: "applied", label_: true, label: "Applied", css: "var(--stage-1)", ink: "var(--paper)", svg: () => (STAGES[1] || {}).color },
+  { key: "permitDead", label: "Permit expired or withdrawn", css: "var(--stage-5)", ink: "var(--paper)", svg: () => (STAGES[5] || {}).color },
+  { key: "noPermit", label: "Never reached a permit", css: "var(--stalled-explore)", ink: "var(--ink)", svg: () => FADING },
+];
+let ODDS = null;
+async function cohortChart() {
+  const fig = document.getElementById("chart-cohort");
+  if (!fig) return;
+  try {
+    ODDS = ODDS || await fetch("data/stage-odds.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null));
+  } catch (_e) { ODDS = null; }
+  const asOf = ODDS && ODDS.asOf ? new Date(`${ODDS.asOf}T12:00:00`) : null;
+  const min = (ODDS && ODDS.minGroup) || 30;
+  const ripe = (y) => asOf && new Date(y + 2, 5, 30) <= asOf;     // Dec. 31 + 18 months
+  const rows = ((ODDS && ODDS.preApplication && ODDS.preApplication.cohorts) || [])
+    .filter((c) => c.n >= min && ripe(c.year))
+    .map((c) => ({ year: String(c.year), n: c.n, parts: [c.built + c.issued, c.approved, c.applied, c.permitDead, c.noPermit], total: c.n,
+      reached: c.n - c.noPermit }));
+  if (!rows.length) { fig.hidden = true; return; }
+  const all = rows.reduce((a, r) => a + r.n, 0), reached = rows.reduce((a, r) => a + r.reached, 0);
+  const share = reached / all;
+  const title = share < 0.5 ? "Most housing proposals never reach a building permit" : "Most housing proposals go on to a building permit";
+  const dek = `Housing pre-development conferences with the city, by year held, and where those projects stand today. ` +
+    `Of the ${fmt(all)} held from ${rows[0].year} to ${rows[rows.length - 1].year}, ${Math.round(100 * share)}% have reached a building permit.`;
+  const note = "A meeting is linked to a later building permit on the same parcel, at the same address or under the same project name. " +
+    "A year appears once its meetings are all 18 months old. Counts are a floor: some links are missed.";
+  CHARTS.cohort = { kind: "mix", slug: "what-became-of-proposals", title, dek, note, rows, cats: COHORT, valueW: 150,
+    value: (r) => `${Math.round((100 * r.reached) / r.n)}%`,
+    source: "Source: City of Spokane permit records (Accela), linked by Spokane in Progress.",
+    csv: { rows, columns: [{ label: "year_held", value: (r) => r.year }, { label: "meetings", value: (r) => r.n },
+      ...COHORT.map((c, i) => ({ label: c.key.replace(/[A-Z]/g, (x) => `_${x.toLowerCase()}`), value: (r) => r.parts[i] })),
+      { label: "reached_permit", value: (r) => r.reached }] } };
+  fig.innerHTML = `<figcaption class="chart__title">${esc(title)}</figcaption>
+    <p class="chart__dek">${esc(dek)}</p>
+    <ul class="legend legend--small">${COHORT.map((c) => `<li><i style="background:${c.css}"></i>${esc(c.label)}</li>`).join("")}</ul>
+    <div class="mix mix--cohort" aria-hidden="true">
+      ${rows.map((r) => `<div class="mix__row">
+          <span class="mix__year">${esc(r.year)}</span>
+          <span class="mix__bar">${r.parts.map((n, i) => (n ? `<span class="mix__seg" style="flex-grow:${n};background:${COHORT[i].css};color:${COHORT[i].ink}" title="${esc(COHORT[i].label)}: ${fmt(n)} of ${fmt(r.n)}">${(100 * n) / r.n >= 9 && COHORT[i].label_ ? `${Math.round((100 * n) / r.n)}%` : ""}</span>` : "")).join("")}</span>
+          <span class="mix__n">${Math.round((100 * r.reached) / r.n)}%<small>reached a permit</small></span>
+        </div>`).join("")}
+    </div>
+    ${srTable(title, ["Year held", "Meetings", ...COHORT.map((c) => c.label), "Reached a permit"],
+      rows.map((r) => [r.year, fmt(r.n), ...r.parts.map(fmt), `${Math.round((100 * r.reached) / r.n)}%`]))}
+    <p class="source">Note: ${esc(note)}</p>`;
+  fig.hidden = false;
+  chartTools("cohort");
+}
+
 // What kind of homes (issue 123): each year's homes permitted, split by the
 // city's own categories, from the same monthly report as the target. Every
 // home counts here, houses included; the report doesn't break out ADUs.
@@ -1560,21 +1619,23 @@ function drawMix(report, year, span) {
 }
 
 function mixSvg(spec) {
-  const labelW = 110, valueW = 110, barW = SVG_W - 2 * PAD - labelW - valueW, rowH = 34;
+  const cats = spec.cats || MIX;
+  const labelW = 110, valueW = spec.valueW || 110, barW = SVG_W - 2 * PAD - labelW - valueW, rowH = 34;
   return frame(spec, (parts, y) => {
-    y = legendRow(parts, y, MIX.map((c) => ({ label: c.label, color: c.svg(), square: true }))) + 14;
+    y = legendRow(parts, y, cats.map((c) => ({ label: c.label, color: c.svg(), square: true }))) + 14;
     spec.rows.forEach((r) => {
       parts.push(t(PAD, y + 20, r.year, { size: 18, weight: r.current ? 700 : 400 }));
       let x = PAD + labelW;
       r.parts.forEach((n, i) => {
         if (!n) return;
         const w = (barW * n) / r.total;
-        const fill = MIX[i].svg();
+        const fill = cats[i].svg();
         parts.push(`<rect x="${x.toFixed(1)}" y="${y + 2}" width="${Math.max(1, w - 2).toFixed(1)}" height="26" fill="${fill}"/>`);
-        if (n / r.total >= 0.09) parts.push(t(x + 8, y + 21, `${Math.round((100 * n) / r.total)}%`, { size: 15, weight: 700, fill: i === 0 || i === 2 ? PAPER : INK }));
+        const onDark = spec.cats ? cats[i].ink === "var(--paper)" : i === 0 || i === 2;
+        if (n / r.total >= 0.09 && (!spec.cats || cats[i].label_)) parts.push(t(x + 8, y + 21, `${Math.round((100 * n) / r.total)}%`, { size: 15, weight: 700, fill: onDark ? PAPER : INK }));
         x += w;
       });
-      parts.push(t(SVG_W - PAD, y + 21, fmt(r.total), { size: 17, weight: 700, anchor: "end" }));
+      parts.push(t(SVG_W - PAD, y + 21, spec.value ? spec.value(r) : fmt(r.total), { size: 17, weight: 700, anchor: "end" }));
       y += rowH + 8;
     });
     return y;
@@ -2259,6 +2320,7 @@ async function start() {
     Card.init();
     draw();
     historyLine();
+    cohortChart();
     targetSection();
     peerSection();
     document.getElementById("download").addEventListener("click", downloadCsv);
@@ -2266,7 +2328,7 @@ async function start() {
     pinChartKey();
     document.documentElement.classList.remove("vt-wait");   // the crossfade can go (theme-boot)
     // Light/dark switch: redraw in the new colors.
-    document.addEventListener("themechange", () => { readColors(); draw(); historyLine(); targetSection(); peerSection(); });
+    document.addEventListener("themechange", () => { readColors(); draw(); historyLine(); cohortChart(); targetSection(); peerSection(); });
   } catch (error) {
     document.getElementById("dek").textContent = `Could not load the project data. ${error.message}`;
     console.error(error);

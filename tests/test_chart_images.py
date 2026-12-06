@@ -56,6 +56,11 @@ with sync_playwright() as pw:
     check(IDS == drawn, f"a download button under every chart; none under {sorted(set(drawn) - set(IDS))}")
     check(pg.locator(".chart__tools .iconbtn[aria-label='Download this chart']").count() == len(IDS), "each is a labelled icon")
     check(pg.locator("#chart-history").is_hidden(), "no pipeline-over-time chart without 30 days of history")
+    # What became of proposals (issue 194): one bar per year whose meetings are all 18 months old.
+    years = pg.eval_on_selector_all("#chart-cohort .mix__year", "els => els.map(e => e.textContent)")
+    check("cohort" in drawn and years and "2025" not in years and "2020" not in years,
+          f"the proposals chart: years with 30+ meetings, 18 months old: {years}")
+    check("never reach" in pg.locator("#chart-cohort .chart__title").inner_text() or "go on to" in pg.locator("#chart-cohort .chart__title").inner_text(), "its headline")
     check(not set(drawn) & {"stage", "density", "district", "transit"}, "the charts cut in #110 stay gone")
     pg.locator("#chart-hood").screenshot(path=f"{SHOTS}/p5-page-hood.png")
 
