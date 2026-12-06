@@ -66,7 +66,7 @@ with sync_playwright() as pw:
     pg.wait_for_function(f"({vis})('lyr-wildfire-hazard-fill') === 'visible'")
     check("layer=wildfire" in pg.url, pg.url)
     key = pg.locator("#mapkey").inner_text()
-    check("Wildfire hazard (draft)" in key and all(w in key for w in ("Very low", "Moderate", "Very high")), key[:200])
+    check("Wildfire hazard" in key and "(draft)" not in key.split("Layers:")[0] and all(w in key for w in ("Very low", "Moderate", "Very high")), key[:200])
     check("Washington DNR draft hazard map" in pg.locator("#mapkey .source").inner_text(), "DNR draft credit")
     panel.locator('input[data-line="wui"]').check()
     pg.wait_for_function(f"({vis})('lyr-wui-line') === 'visible'")

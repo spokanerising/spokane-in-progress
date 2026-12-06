@@ -2922,7 +2922,7 @@ b.num { font-weight: 700; font-variant-numeric: lining-nums tabular-nums; }
   .layers__panel { left: 0; width: min(330px, calc(100vw - 20px)); }
 }
 /* Radio rows aren't under a group box, so they aren't indented. */
-.layers__panel .picker__item:has(input[type="radio"]) { padding-left: 0; }
+.layers__panel .picker__item { padding-left: 0; }   /* shading and outlines line up (issue 225) */
 /* Long choices ("MFTE: Targeted Investment Area") shorten with an ellipsis
    instead of widening their grid cell. */
 .selects > * { min-width: 0; }

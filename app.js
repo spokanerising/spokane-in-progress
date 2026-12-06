@@ -3194,7 +3194,7 @@ const SHADES = [
   { key: "redlining", file: "holc", label: "1938 redlining grades", group: "History" },
   // Environment: the physical measures first, then hazard, then the composite.
   ...["canopy", "heat"].map((k) => ({ ...MEASURES.find((d) => d.key === k), measure: true, group: "Environment" })),
-  { key: "wildfire", file: "wildfire-hazard", label: "Wildfire hazard (draft)", group: "Environment" },
+  { key: "wildfire", file: "wildfire-hazard", label: "Wildfire hazard", group: "Environment" },
   { ...MEASURES.find((d) => d.key === "ehd"), measure: true, group: "Environment" },
 ];
 // Outline layers. count: how many projects (with the current filters) sit
@@ -3257,7 +3257,6 @@ function loadLayerMeta() {
     .catch(() => null)
     .then((meta) => {
       layerMeta = meta;
-      shadeDef("wildfire").label = fireDraft() ? "Wildfire hazard (draft)" : "Wildfire hazard";
       showLayersButton();
       syncLayers();
     });
@@ -3810,7 +3809,7 @@ function shadeLegend() {
   }
   if (s.key === "zoning") return { kind: "cats", title: "Zoning", items: ZONE_FAMILIES.map(([f, c]) => [f, LAYER_COLOR[c]]) };
   if (s.key === "wildfire") {
-    return { kind: "cats", title: `Wildfire hazard${fireDraft() ? " (draft)" : ""}`, items: FIRE_LEVELS.map((l, i) => [l, fireColor(i)]) };
+    return { kind: "cats", title: "Wildfire hazard", items: FIRE_LEVELS.map((l, i) => [l, fireColor(i)]) };
   }
   return { kind: "cats", title: "1938 HOLC grades", items: HOLC_GRADES.map(([g, word, c]) => [`${g} “${word}”`, LAYER_COLOR[c]]) };
 }
@@ -3880,7 +3879,7 @@ function areaLines(features) {
     else if (src === "qct") out.push(`<b>HUD Qualified Census Tract</b>${p.year ? ` (${p.year})` : ""}`);
     else if (src === "centers") out.push(`<b>${escapeHtml(p.name)}</b>${p.kind ? ` · ${escapeHtml(p.kind)}` : ""}`);
     else if (src === "transit") out.push(p.part === "route" ? `Frequent bus: <b>Route ${escapeHtml(p.route)}</b>` : "Within ¼ mile of a frequent bus stop");
-    else if (src === "wildfire-hazard") out.push(`Wildfire hazard: <b>${escapeHtml(FIRE_LEVELS[p.rank] || "")}</b>${fireDraft() ? " (draft)" : ""}`);
+    else if (src === "wildfire-hazard") out.push(`Wildfire hazard: <b>${escapeHtml(FIRE_LEVELS[p.rank] || "")}</b>`);
     else if (src === "hpt") out.push(`<b>${escapeHtml(p.name)}</b> · ${p.status === "planned" ? "planned" : "open"}${p.note ? `<br>${escapeHtml(p.note)}` : ""}`);
     else if (src === "neighborhoods") out.push(`<b>${escapeHtml(p.name)}</b> neighborhood`);
     else if (src === "council-districts") out.push(`City Council <b>${escapeHtml(p.name)}</b>`);
