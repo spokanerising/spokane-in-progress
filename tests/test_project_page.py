@@ -131,8 +131,10 @@ with sync_playwright() as pw:
     check(big["buildingType"].upper() in kicker.upper(), kicker)
     if big.get("middleHousing"):
         check("MIDDLE HOUSING" in kicker.upper(), kicker)
-    sf = pg.locator(".standfirst").inner_text()
-    check(sf.endswith(".") and (str(big["units"]) in sf if big.get("units") else True), sf)
+    # Issue 231: no standfirst, by-line or outside map links at the top.
+    check(pg.locator("#detail .standfirst, #detail .pby, #detail .placelinks").count() == 0, "a clean top")
+    lab = pg.locator("#detail .track__label").inner_text()
+    check(" since " not in lab if big["status"] in ("Approved", "Complete") else True, lab)
 
     # Sections, in order, each with a heading and an anchor.
     ids = pg.eval_on_selector_all("#detail-body .psec", "els => els.map(e => e.id)")
@@ -260,7 +262,7 @@ with sync_playwright() as pw:
     check(pg.locator(".pview img").count() == 1 and pg.evaluate("siteView") is None, "arrow keys switch back; satellite map removed")
     check(pg.evaluate("document.activeElement.dataset.view") == "image", "focus moves with the arrow key")
     after = pg.evaluate("[...document.querySelectorAll('.pfull__body > *')].map(e => e.className)")
-    check(after.index("placelinks") <= 1, f"place links open Full details {after[:4]}")
+    check("placelinks" not in after and (not after or after[0] in ("pdesc", "doc", "doc doc--thumb", "psec")), f"description opens Full details {after[:4]}")
 
     # A PDF with a thumbnail.
     pg.goto(f"{SITE}/?p={docp['id']}")
