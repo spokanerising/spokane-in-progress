@@ -2538,6 +2538,16 @@
     "Building permit filed (B2601049BLDR)"
    ]
   ],
+  "city-b2602687bldr": [
+   [
+    "2026-12-05",
+    "Added to the map"
+   ],
+   [
+    "2026-02-24",
+    "Building permit filed (B2602687BLDR)"
+   ]
+  ],
   "city-b2603667bldr": [
    [
     "2026-12-05",
@@ -5898,6 +5908,13 @@
    },
    "status": "Approved",
    "units": 10
+  },
+  "city-b2602687bldr": {
+   "permits": {
+    "B2602687BLDR": "Issued"
+   },
+   "status": "Approved",
+   "units": 1
   },
   "city-b2602760bldr": {
    "permits": {

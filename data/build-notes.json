@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-06T01:07:26.074908+00:00",
+ "builtAt": "2026-12-06T01:10:19.463712+00:00",
  "projects": {
   "city-b24m0016pdev": [
    "Barro Multi-Family: you set the stage to Pre-Application; the city's permit records show Complete, so it's shown as Complete."
@@ -75,7 +75,6 @@
   "Edit 2026/12/20261201T081122Z-city-b22m0084pdev-migrated.json for \"city-b22m0084pdev\": no project has that id or any of its permit numbers. Not applied.",
   "Edit 2026/12/20261201T081207Z-city-b23m0096pdev-migrated.json for \"city-b23m0096pdev\": no project has that id or any of its permit numbers. Not applied.",
   "Edit 2026/12/20261204T021953Z-plat-york-duplexes-71d462.json for \"plat-york-duplexes\": no project has that id, and the edit lists no permit numbers. Not applied.",
-  "Edit 2026/12/20261204T021957Z-plat-york-duplexes-078bd9.json for \"plat-york-duplexes\": no project has that id, and the edit lists no permit numbers. Not applied.",
-  "No longer on the map: Lincoln Townhomes (\"plat-lincoln-townhomes\", Applied on the last build). Nothing to do if that's expected."
+  "Edit 2026/12/20261204T021957Z-plat-york-duplexes-078bd9.json for \"plat-york-duplexes\": no project has that id, and the edit lists no permit numbers. Not applied."
  ]
 }

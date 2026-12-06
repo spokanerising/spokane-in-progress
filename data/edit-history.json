@@ -2302,5 +2302,25 @@
    "unset": [],
    "note": "Added with Add project"
   }
+ ],
+ "city-b2602687bldr": [
+  {
+   "at": "2026-12-06T01:07:06Z",
+   "file": "2026/12/20261206T010706Z-city-b2602687bldr-vxnw3e.json",
+   "set": {
+    "name": "1119 E Bridgeport AVE",
+    "address": "1119 E Bridgeport AVE",
+    "description": "Alteration to Dwelling Unit - ContractorRefinish/Restore Lower Duplex Unit.",
+    "status": "Approved",
+    "statusUpdated": "2026-02-24",
+    "units": 1,
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BRN&capID2=00000&capID3=00180&agencyCode=SPOKANE&IsToShowInspection=",
+    "lat": 47.688669,
+    "lng": -117.393058
+   },
+   "was": {},
+   "unset": [],
+   "note": "Added with Add project"
+  }
  ]
 }
