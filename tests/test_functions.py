@@ -18,6 +18,7 @@ const split = await import("./split.mjs");
 const rep = await import("./report.mjs");
 const oops = await import("./oops.mjs");
 const errs = await import("./errors.mjs");
+const cn = await import("./chart-notes.mjs");
 let ok = 0;
 const check = (cond, what) => { if (!cond) { console.log("FAIL: " + what); process.exit(1); } ok++; };
 
@@ -221,6 +222,44 @@ check((await get("../secret")).status === 404 && (await get("city-b1/notes.txt")
   check((await get(`${stem}-w960.jpg`)).status === 404 && (await get(`${stem}-w700.webp`)).status === 404, "only real copy names");
   check((await get("city-b1/20261127T191705Z-deadbeef-w480.webp")).status === 404, "no copy, no original: 404");
   for (const k of [...store.keys()]) if (/-w\d+\.webp$/.test(k)) store.delete(k);
+}
+
+// ---- chart notes (issue 236): one file, read and written back with its sha ----
+{
+  const realFetch = globalThis.fetch;
+  let file = null, puts = [];
+  globalThis.fetch = async (url, init = {}) => {
+    url = String(url);
+    if (url === `https://${TEAM}/cdn-cgi/access/certs`) return new Response(JSON.stringify({ keys: [jwk] }));
+    if (!url.startsWith("https://api.github.com/repos/spokanerising/spokane-in-progress/contents/data/chart-notes.json")) throw new Error("unexpected " + url);
+    if (!init.signal) throw new Error("GitHub asked without a timeout");
+    if ((init.method || "GET") === "GET") {
+      return file ? new Response(JSON.stringify({ sha: file.sha, content: Buffer.from(file.text).toString("base64") })) : new Response("{}", { status: 404 });
+    }
+    const body = JSON.parse(init.body);
+    puts.push(body);
+    if (file && body.sha !== file.sha) return new Response("{}", { status: 409 });
+    file = { sha: "s" + puts.length, text: Buffer.from(body.content, "base64").toString("utf8") };
+    return new Response(JSON.stringify({ commit: { sha: "c" } }), { status: 200 });
+  };
+  const notes = (b, tok = token({})) => call(cn.onRequestPost, { tok, method: "POST", body: b });
+  let r = await notes({ note: { chart: "quarter", at: "2025-Q3", text: "  City Line   opens " } });
+  check(r.status === 200 && r.body.notes.length === 1 && r.body.note.text === "City Line opens" && /^[0-9]{14}-[a-z0-9]+$/.test(r.body.note.id), "note added " + JSON.stringify(r));
+  check(!("sha" in puts[0]) && JSON.parse(file.text).notes[0].at === "2025-Q3" && !JSON.stringify(file.text).includes("gmail"), "new file, no email in it");
+  const id = r.body.note.id;
+  r = await notes({ note: { chart: "type", at: "Apartments", text: "Two" } });
+  check(r.status === 200 && r.body.notes.length === 2 && puts[1].sha === "s1", "second note sent with the file's sha");
+  r = await notes({ note: { id, chart: "quarter", at: "2025-Q4", text: "Moved" } });
+  check(r.status === 200 && r.body.notes.find((n) => n.id === id).at === "2025-Q4" && r.body.notes.length === 2, "note changed");
+  check((await notes({ note: { chart: "quarter", at: "x", text: "y".repeat(81) } })).status === 400, "81 characters refused");
+  check((await notes({ note: { chart: "Bad Chart!", at: "x", text: "y" } })).status === 400, "odd chart refused");
+  check((await notes({ note: { chart: "quarter", at: "", text: "y" } })).status === 400, "needs a place");
+  check((await notes({ note: { id: "nope", chart: "quarter", at: "x", text: "y" } })).status === 404, "changing a missing note");
+  r = await notes({ remove: id });
+  check(r.status === 200 && r.body.notes.length === 1 && !r.body.notes.some((n) => n.id === id), "note removed");
+  check((await notes({ remove: id })).status === 404, "removing twice");
+  check((await notes({ note: { chart: "quarter", at: "x", text: "y" } }, token({ email: "x@y.z" }))).status === 401, "only the editor");
+  globalThis.fetch = realFetch;
 }
 // ---- adding a project: an anchor and an edit (issue 186) ----
 github = [];
@@ -453,7 +492,7 @@ console.log(`${ok} checks passed`);
 """
 
 d = tempfile.mkdtemp(prefix="funcs-")
-for name in ("_middleware", "edit", "me", "upload", "project", "report", "merge"):
+for name in ("_middleware", "edit", "me", "upload", "project", "report", "merge", "chart-notes"):
     shutil.copy(os.path.join(FUNCS, f"{name}.js"), os.path.join(d, f"{name}.mjs"))
 open(os.path.join(d, "split.mjs"), "w").write(open(os.path.join(FUNCS, "split.js")).read().replace('"./merge.js"', '"./merge.mjs"'))
 shutil.copy(os.path.join(FUNCS, "..", "media", "[[path]].js"), os.path.join(d, "media.mjs"))
