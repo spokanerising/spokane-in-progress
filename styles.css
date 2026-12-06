@@ -2259,7 +2259,7 @@ button:disabled, select:disabled, input:disabled { opacity: 0.45; cursor: defaul
 }
 .maplibregl-ctrl-group .citybtn.iconbtn:hover { background: var(--paper-2); }
 
-/* Scale bar: an ink bracket with the distance ("1 mi", "2000 ft"). */
+/* Scale bar: an ink bracket with the distance in miles ("¼ mi", "1 mi"; issue 233). */
 .maplibregl-ctrl-scale {
   margin: 0 10px 6px 0 !important;
   padding: 0 4px 1px;
@@ -2269,6 +2269,24 @@ button:disabled, select:disabled, input:disabled { opacity: 0.45; cursor: defaul
   font: 600 var(--fs-xs)/1.6 var(--sans);
   color: var(--ink);
 }
+
+.mscale { box-sizing: border-box; text-align: left; white-space: nowrap; transition: width .15s ease-out; }
+@media (prefers-reduced-motion: reduce) { .mscale { transition: none; } }
+
+/* Keyboard shortcuts card (issue 233). */
+.shortcuts { max-width: 360px; padding: 20px 22px 18px; border: 1px solid var(--ink); border-radius: var(--ctl-radius, 2px);
+  background: var(--paper); color: var(--ink); font: var(--fs-ui)/1.45 var(--sans); }
+.shortcuts::backdrop { background: color-mix(in srgb, var(--ink) 35%, transparent); }
+.shortcuts h2 { margin: 0 0 12px; font: var(--display-weight) var(--fs-lead)/1.2 var(--display); }
+.shortcuts dl { margin: 0 0 12px; }
+.shortcuts dl div { display: grid; grid-template-columns: 52px 1fr; align-items: baseline; padding: 5px 0; border-top: 1px solid var(--rule); }
+.shortcuts dt, .shortcuts dd { margin: 0; }
+.shortcuts kbd { display: inline-block; min-width: 22px; padding: 1px 6px; border: 1px solid var(--ink-2); border-bottom-width: 2px; border-radius: 3px;
+  font: 600 var(--fs-sm)/1.4 var(--sans); text-align: center; }
+.shortcuts p { margin: 0 0 14px; color: var(--muted); font-size: var(--fs-sm); }
+.shortcuts form { margin: 0; }
+.shortcuts .btn { min-height: var(--ctl); padding: 0 16px; border: 1px solid var(--ink); border-radius: var(--ctl-radius); background: var(--ink); color: var(--paper);
+  font: 600 var(--fs-sm)/1 var(--sans); cursor: pointer; }
 
 /* The map itself takes the focus ring, drawn inside its edge. */
 .maplibregl-canvas:focus-visible { outline: 2px solid var(--link); outline-offset: -3px; }
