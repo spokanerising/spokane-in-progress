@@ -192,6 +192,19 @@ def place_ld(p, url):
                           "addressRegion": "WA", "addressCountry": "US"}
     if isinstance(p.get("lat"), (int, float)) and isinstance(p.get("lng"), (int, float)):
         out["geo"] = {"@type": "GeoCoordinates", "latitude": round(p["lat"], 6), "longitude": round(p["lng"], 6)}
+    # The page's In the news links, yours and automatic (#15), one NewsArticle each.
+    news = []
+    for n in (p.get("news") or []) + (p.get("newsAuto") or []):
+        if not isinstance(n, dict) or not str(n.get("url") or "").lower().startswith(("https://", "http://")):
+            continue
+        art = {"@type": "NewsArticle", "url": n["url"], "headline": n.get("headline") or n.get("outlet") or n["url"]}
+        if n.get("date"):
+            art["datePublished"] = n["date"]
+        if n.get("outlet"):
+            art["publisher"] = {"@type": "Organization", "name": n["outlet"]}
+        news.append(art)
+    if news:
+        out["subjectOf"] = news
     return out
 
 

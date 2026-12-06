@@ -85,4 +85,13 @@ check(project_facts.news_section({}) == "", "no section without links")
 check(edits.read_value("newsHidden", ["https://a.com/x", " https://b.com/y "], None) == ["https://a.com/x", "https://b.com/y"],
       "newsHidden saves a list of addresses")
 
+# Structured data: each link on the page is a NewsArticle about the Place.
+import pages
+ld = pages.place_ld({"name": "X", "news": [{"url": "https://a.com/x", "headline": "Mine", "outlet": "RANGE", "date": "2024-06-01"}],
+                     "newsAuto": [{"url": "https://spokesman.com/s/1"}, {"url": "javascript:alert(1)"}]}, "https://p/x/")
+check([a["url"] for a in ld["subjectOf"]] == ["https://a.com/x", "https://spokesman.com/s/1"]
+      and ld["subjectOf"][0] == {"@type": "NewsArticle", "url": "https://a.com/x", "headline": "Mine", "datePublished": "2024-06-01",
+                                 "publisher": {"@type": "Organization", "name": "RANGE"}}, f"NewsArticle per link: {ld}")
+check("subjectOf" not in pages.place_ld({"name": "X"}, "https://p/x/"), "none without links")
+
 print(f"news links: {ok} checks passed")
