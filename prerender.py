@@ -238,7 +238,7 @@ def blocks(data, gloss, root="."):
     out["stats-type"] = figure("type", table(
         "Projects and homes by building type", ["Building type", "Projects", "Homes"],
         ([("## Middle housing",)] + type_rows(middle) if middle else []) + ([("## Other housing",)] + type_rows(other) if other else []),
-        "Projects of two or more homes. Building types are inferred from permit descriptions and unit counts."))
+        "Projects of two or more homes. Building types are inferred from permit descriptions and home counts."))
 
     def area_rows(buckets, label=lambda k: k):
         rows = [(label(k), sum(x.get("projects", 0) for x in v.values()), sum(x.get("homes", 0) for x in v.values()))

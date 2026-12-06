@@ -113,8 +113,8 @@
   --fs-ui: 13.5px;   /* Controls, list details, tables, most interface text. */
   --fs-body: 16px;   /* Running text and phone form fields (16px stops iPhones zooming in). */
   --fs-lead: 17px;   /* Article body on About and Glossary; small headlines. */
-  --fs-deck: clamp(16px, 1.4vw, 19px);   /* Serif reading lines: tagline, headline sentence, project summaries. */
-  --fs-intro: clamp(18px, 1.9vw, 21px);   /* Page intros under a page headline. */
+  --fs-deck: clamp(17px, 1.4vw, 19px);   /* Serif reading lines: tagline, headline sentence, project summaries. Same step as h3 (issue 232). */
+  --fs-intro: clamp(17px, 1.4vw, 19px);   /* Page intros under a page headline. Same step as h3 (issue 232). */
   --fs-h3: clamp(17px, 1.4vw, 19px);   /* Project names in the list; small heads. */
   --fs-h2: clamp(21px, 2.2vw, 25px);   /* Section heads; editor heads. */
   --fs-h1: clamp(24px, 2.6vw, 29px);   /* Project page names; page titles in the small header. */

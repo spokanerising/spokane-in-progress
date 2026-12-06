@@ -42,6 +42,16 @@ with sync_playwright() as pw:
     # Names and addresses in the list stay plain.
     check(not pg.evaluate("document.querySelector('.card__name b.num, .card__where b.num')"), "no bold numbers in list names or addresses")
 
+    # Counts run from the old number to the new one (issue 232), then land on the right text.
+    pg.evaluate("window.SIP_ANIMATE = true; clearFilters()"); pg.wait_for_timeout(400)
+    pg.evaluate("document.querySelectorAll('.chip')[0].click()"); pg.wait_for_timeout(400)
+    pg.evaluate("document.querySelectorAll('.chip')[1].click()"); pg.wait_for_timeout(60)
+    check(pg.locator("#tally").get_attribute("aria-busy") == "true", "tally counts (busy while counting)")
+    pg.wait_for_timeout(500)
+    n = pg.evaluate("state.list.length")
+    check(pg.locator("#tally").get_attribute("aria-busy") is None and pg.locator("#tally").inner_text().lower().startswith(f"{n:,} of"), "tally lands on the count")
+    pg.evaluate("window.SIP_ANIMATE = false; clearFilters()")
+
     # The project page: units bold, the date and the address plain.
     pg.goto(f"{SITE}/?p={p['id']}")
     pg.wait_for_selector("#pfull .pfull__body")   # full details load with the panel (issue 164 follow-up)

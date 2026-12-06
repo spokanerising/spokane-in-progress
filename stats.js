@@ -358,7 +358,7 @@ function flowChart() {
   const left = 0;
   const missing = COUNT === "homes" ? items.filter((p) => !(p.units > 0)).length : 0;
   const note = `${COUNT === "projects" ? "Widths count projects of every size." : "Widths count homes."} “On paper” means under exploration, applied for or approved; stalled projects (no city filings in 18 months, or every building permit expired) aren’t counted as either; “being built” includes ${done ? plural(done, "finished project", "finished projects") : "finished projects"}. ` +
-    `${missing ? `${plural(missing, "project has", "projects have")} no unit count yet. ` : ""}${left ? `Leaves out ${plural(left, "stalled project", "stalled projects")}. ` : ""}` +
+    `${missing ? `${plural(missing, "project has", "projects have")} no home count yet. ` : ""}${left ? `Leaves out ${plural(left, "stalled project", "stalled projects")}. ` : ""}` +
     "A snapshot of where projects stand today: it doesn’t show how many proposals go on to be built.";
   CHARTS.flow = { kind: "flow", slug: "pipeline-flow", title, note, steps, groups, measure: m, unit: N,
     rows: [{ label: "", map: "", items }], shareOf: () => `the ${N} shown`,
@@ -374,7 +374,7 @@ function flowChart() {
   const other = (f) => (N === "projects" ? plural(f.homes, "home", "homes") : plural(f.items.length, "project", "projects"));
   const key = steps.map((f) => `<li data-s="${f.si}"><i style="background:${f.color}"></i>${esc(f.label)} <b>${fmt(f.n)}</b> <small>${other(f)}</small></li>`).join("");
   const short = `“On paper” is under exploration, applied for or approved; stalled is neither; “being built” includes ${done ? plural(done, "finished project", "finished projects") : "finished projects"}.` +
-    `${missing ? ` ${plural(missing, "project has", "projects have")} no unit count yet.` : ""} A snapshot, not a forecast of how many proposals get built.`;
+    `${missing ? ` ${plural(missing, "project has", "projects have")} no home count yet.` : ""} A snapshot, not a forecast of how many proposals get built.`;
   return `<figcaption class="chart__title">${esc(title)}</figcaption>
     <div class="flow"${navAttrs("flow", title)}>
       <div aria-hidden="true">
@@ -452,14 +452,14 @@ function scatterChart() {
     : ratio
     ? `Near frequent buses, the typical project builds ${mid(near)} homes per acre; farther out, ${mid(far)}`
     : "Homes per acre and distance to frequent transit";
-  const note = `One dot per project with both a unit count and a known site size (${plural(list.length, "project", "projects")} of ${fmt(projects.length)}), sized by its homes. “Near” is within half a mile in a straight line of a stop where a bus runs every 15 minutes or better, 10 a.m. to 2 p.m. on weekdays; “typical” is the median. Homes per acre is on a logarithmic scale: each step is a multiple.`;
+  const note = `One dot per project with both a home count and a known site size (${plural(list.length, "project", "projects")} of ${fmt(projects.length)}), sized by its homes. “Near” is within half a mile in a straight line of a stop where a bus runs every 15 minutes or better, 10 a.m. to 2 p.m. on weekdays; “typical” is the median. Homes per acre is on a logarithmic scale: each step is a multiple.`;
   const byMiles = [...list].sort((a, b) => a.transitMiles - b.transitMiles || a.homesPerAcre - b.homesPerAcre);
   const order = new Map(byMiles.map((p, i) => [p.id, i]));
   const m = byCount(), N = countNoun(), placed = projects.filter((p) => Number.isFinite(p.transitMiles));
   const near2 = m(placed.filter((p) => p.transitMiles <= 0.5));
   const dek = [ratio >= 1.5 ? `The typical project within half a mile of a frequent bus has ${mid(near)} homes per acre; farther out, ${mid(far)}.` : "",
     m(placed) ? `Across the map, ${pct(near2 / m(placed))}% of the ${N} are within half a mile of a frequent bus stop.` : ""].filter(Boolean).join(" ");
-  const short = `One dot per project with a unit count and a known site size (${fmt(list.length)} of ${fmt(projects.length)}), sized by its homes. “Typical” is the median. Homes per acre is on a logarithmic scale.`;
+  const short = `One dot per project with a home count and a known site size (${fmt(list.length)} of ${fmt(projects.length)}), sized by its homes. “Typical” is the median. Homes per acre is on a logarithmic scale.`;
   CHARTS.scatter = { kind: "scatter", slug: "density-vs-transit", title, dek, note, list, scale: sc, xMax,
     csv: { rows: byMiles, columns: [
       { label: "project", value: (p) => p.name }, { label: "id", value: (p) => p.id }, { label: "stage", value: (p) => p.status },
@@ -491,7 +491,7 @@ function scatterChart() {
       </div>
     </div>
     ${srTable(title, ["Project", "Stage", "Homes", "Homes per acre", "Miles to frequent transit"],
-      byMiles.map((p) => [p.name, p.status, fmt(p.units), fmt(hpaRound(p.homesPerAcre)), p.transitMiles.toFixed(2)]))}
+      byMiles.map((p) => [p.name, stageName(p.status), fmt(p.units), fmt(hpaRound(p.homesPerAcre)), p.transitMiles.toFixed(2)]))}
     ${pageNote(short)}`;
 }
 
@@ -553,7 +553,7 @@ function waffleChart() {
     ? `Middle housing is most of the projects but only ${pct(shareH)}% of the homes`
     : `Middle housing is ${pct(shareP)}% of the projects and ${pct(shareH)}% of the homes`;
   const unsized = projects.filter((p) => !(p.units > 0)), unsizedMid = unsized.filter((p) => p.middleHousing).length;
-  const left = unsized.length ? ` Leaves out ${plural(unsized.length, "project", "projects")} with no unit count yet${unsizedMid ? `, ${fmt(unsizedMid)} of them middle housing` : ""}.` : "";
+  const left = unsized.length ? ` Leaves out ${plural(unsized.length, "project", "projects")} with no home count yet${unsizedMid ? `, ${fmt(unsizedMid)} of them middle housing` : ""}.` : "";
   const byP = COUNT === "projects", per = byP ? 1 : 10, m = byP ? byProjects : sumUnits, N = countNoun();
   const scale = byP ? "Each square is one project" : `Each square is ${per} homes`;
   const groups = [
@@ -564,8 +564,8 @@ function waffleChart() {
     const squares = apportion(stages.map((b) => m(b.items)), per);
     return { ...g, n: m(g.items), share: m(g.items) / Math.max(1, m(counted)), blocks: stages.map((b, i) => ({ ...b, squares: squares[i] })) };
   });
-  const note = `Counts the ${plural(counted.length, "project", "projects")} with a unit count, at every stage.${left}${byP ? "" : " Squares are rounded to the nearest 10 homes, so a stage with fewer than 5 homes in a group may have none."} Middle housing follows Washington’s definition: duplexes through sixplexes, townhouses, stacked flats, courtyard apartments and cottage housing.`;
-  const short = `Counts the ${plural(counted.length, "project", "projects")} with a unit count.${left}${byP ? "" : " Squares are rounded to the nearest 10 homes."}`;
+  const note = `Counts the ${plural(counted.length, "project", "projects")} with a home count, at every stage.${left}${byP ? "" : " Squares are rounded to the nearest 10 homes, so a stage with fewer than 5 homes in a group may have none."} Middle housing follows Washington’s definition: duplexes through sixplexes, townhouses, stacked flats, courtyard apartments and cottage housing.`;
+  const short = `Counts the ${plural(counted.length, "project", "projects")} with a home count.${left}${byP ? "" : " Squares are rounded to the nearest 10 homes."}`;
   const csvRows = groups.flatMap((g) => g.blocks.map((b) => ({ g, b })));
   CHARTS.middle = { kind: "waffle", slug: "middle-housing-share", title, note, groups, per, scale, measure: m, unit: N,
     rows: groups, shareOf: (row) => `${row.label.toLowerCase()}’s ${N}`,
@@ -659,7 +659,7 @@ async function historyLine() {
   const title = change === 0
     ? `Homes in the permit process have held at ${fmt(p1)} since ${apDate(first.date)}`
     : `Homes in the permit process have ${change > 0 ? "risen" : "fallen"} by ${fmt(Math.abs(change))} since ${apDate(first.date)}`;
-  const note = "Counted each morning from the map. Homes without a reported unit count aren’t included. A jump can mean a large project changed stage or was added, or a change in how the map reads the city’s records.";
+  const note = "Counted each morning from the map. Homes without a reported home count aren’t included. A jump can mean a large project changed stage or was added, or a change in how the map reads the city’s records.";
   CHARTS.history = { kind: "line", slug: "pipeline-over-time", title, note, rows,
     csv: { rows, columns: [{ label: "date", value: (r) => r.date },
       ...HISTORY_SERIES.map((s) => ({ label: `homes_${s.key}`, value: (r) => s.value(r) }))] } };
@@ -778,9 +778,9 @@ function draw() {
       ...typeRows([UNKNOWN_TYPE]).map((r) => ({ ...r, label: "Type not yet known", indent: false })),
     ],
     note: COUNT === "projects"
-      ? "Bars count projects of every size. Building types are inferred from permit descriptions and unit counts."
-      : `Bars count homes; ${plural(missing, "project", "projects")} with no reported unit count are listed as “not reported.” Building types are inferred from permit descriptions and unit counts.`,
-    short: COUNT === "projects" ? "" : `${plural(missing, "project", "projects")} with no reported unit count show as “not reported.”`,
+      ? "Bars count projects of every size. Building types are inferred from permit descriptions and home counts."
+      : `Bars count homes; ${plural(missing, "project", "projects")} with no reported home count are listed as “not reported.” Building types are inferred from permit descriptions and home counts.`,
+    short: COUNT === "projects" ? "" : `${plural(missing, "project", "projects")} with no reported home count show as “not reported.”`,
   });
 
   drawHood();
@@ -1025,7 +1025,7 @@ function designationCharts() {
   const measures = layerMeta && layerMeta.tracts && layerMeta.tracts.measures;
   const placed = projects.filter((p) => tractFacts[p.tract]);
   if (measures && placed.length) {
-    const money = (v) => `$${Math.round(v / 1000)}k`;
+    const money = (v) => `$${(Math.round(v / 1000) * 1000).toLocaleString("en-US")}`;   // "$51,000", never "$51k" (house style)
     const percent = (v) => `${Math.round(100 * v)}%`;
     const fifths = (m, names, format) => {
       const breaks = (measures[m] && measures[m].breaks) || [];
@@ -2190,7 +2190,7 @@ const Card = {
     const share = Math.round((100 * m(items)) / Math.max(1, m(row.items)));
     const big = items.filter((p) => p.units > 0).sort((a, b) => b.units - a.units || a.name.localeCompare(b.name));
     const single = items.length === 1 ? items[0] : null;
-    const count = `<b>${plural(homes, "home", "homes")}</b> in ${plural(items.length, "project", "projects")}${unknown ? ` (${fmt(unknown)} without a unit count)` : ""}`;
+    const count = `<b>${plural(homes, "home", "homes")}</b> in ${plural(items.length, "project", "projects")}${unknown ? ` (${fmt(unknown)} without a home count)` : ""}`;
     const shareLine = row.items.length > items.length ? ` · ${share}% of ${spec.shareOf ? spec.shareOf(row) : `the ${spec.unit} in this bar`}` : "";
     const largest = !single && big.length
       ? `<p class="chartcard__top">Largest: ${big.slice(0, 3).map((p) => `<a href="p/${encodeURIComponent(p.id)}/">${esc(p.name)}</a> (${fmt(p.units)})`).join(", ")}${big.length > 3 ? "…" : ""}</p>` : "";
@@ -2218,7 +2218,7 @@ const Card = {
     const transit = scatter && Number.isFinite(p.transitMiles)
       ? `<p class="chartcard__top">${esc(milesText(p.transitMiles).replace(/^u/, "U"))} to a frequent bus stop${p.transitStop ? ` (${esc(p.transitStop)})` : ""}</p>` : "";
     return `<p class="chartcard__head">${esc(p.name)}</p>
-      <p class="chartcard__stage"><i style="background:${colorOf(p.status)}"></i>${esc(p.status)}</p>
+      <p class="chartcard__stage"><i style="background:${colorOf(p.status)}"></i>${esc(stageName(p.status))}</p>
       <p class="chartcard__n"><b>${fmt(hpa)} homes per acre</b> · ${plural(p.units, "home", "homes")} on ${fmt(p.acres)} acres</p>${transit}
       ${scatter ? `<a class="chartcard__more" href="${esc(this.href)}">Project page →</a>` : ""}`;
   },
