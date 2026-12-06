@@ -1509,11 +1509,13 @@ async function targetSection() {
 // conferences by the year they were held, and where those projects stand
 // today, from data/stage-odds.json (stage_odds.py, rebuilt every morning).
 // A year joins once its meetings are all 18 months old; years with fewer
-// than 30 meetings are left out, like every number from that file.
+// than 30 meetings are left out, like every number from that file. Shares
+// are printed on the stage colors only: on the gray and the fading gold no
+// text color passes in both themes, and the right column gives the rest.
 const COHORT = [
-  { key: "built", label: "Under construction or built", css: "var(--stage-3)", ink: "var(--paper)", svg: () => (STAGES[3] || {}).color },
-  { key: "approved", label: "Approved", css: "var(--stage-2)", ink: "var(--paper)", svg: () => (STAGES[2] || {}).color },
-  { key: "applied", label: "Applied", css: "var(--stage-1)", ink: "var(--paper)", svg: () => (STAGES[1] || {}).color },
+  { key: "built", label_: true, label: "Under construction or built", css: "var(--stage-3)", ink: "var(--paper)", svg: () => (STAGES[3] || {}).color },
+  { key: "approved", label_: true, label: "Approved", css: "var(--stage-2)", ink: "var(--paper)", svg: () => (STAGES[2] || {}).color },
+  { key: "applied", label_: true, label: "Applied", css: "var(--stage-1)", ink: "var(--paper)", svg: () => (STAGES[1] || {}).color },
   { key: "permitDead", label: "Permit expired or withdrawn", css: "var(--stage-5)", ink: "var(--paper)", svg: () => (STAGES[5] || {}).color },
   { key: "noPermit", label: "Never reached a permit", css: "var(--stalled-explore)", ink: "var(--ink)", svg: () => FADING },
 ];
@@ -1551,7 +1553,7 @@ async function cohortChart() {
     <div class="mix mix--cohort" aria-hidden="true">
       ${rows.map((r) => `<div class="mix__row">
           <span class="mix__year">${esc(r.year)}</span>
-          <span class="mix__bar">${r.parts.map((n, i) => (n ? `<span class="mix__seg" style="flex-grow:${n};background:${COHORT[i].css};color:${COHORT[i].ink}" title="${esc(COHORT[i].label)}: ${fmt(n)} of ${fmt(r.n)}">${(100 * n) / r.n >= 9 ? `${Math.round((100 * n) / r.n)}%` : ""}</span>` : "")).join("")}</span>
+          <span class="mix__bar">${r.parts.map((n, i) => (n ? `<span class="mix__seg" style="flex-grow:${n};background:${COHORT[i].css};color:${COHORT[i].ink}" title="${esc(COHORT[i].label)}: ${fmt(n)} of ${fmt(r.n)}">${(100 * n) / r.n >= 9 && COHORT[i].label_ ? `${Math.round((100 * n) / r.n)}%` : ""}</span>` : "")).join("")}</span>
           <span class="mix__n">${Math.round((100 * r.reached) / r.n)}%<small>reached a permit</small></span>
         </div>`).join("")}
     </div>
@@ -1630,7 +1632,7 @@ function mixSvg(spec) {
         const fill = cats[i].svg();
         parts.push(`<rect x="${x.toFixed(1)}" y="${y + 2}" width="${Math.max(1, w - 2).toFixed(1)}" height="26" fill="${fill}"/>`);
         const onDark = spec.cats ? cats[i].ink === "var(--paper)" : i === 0 || i === 2;
-        if (n / r.total >= 0.09) parts.push(t(x + 8, y + 21, `${Math.round((100 * n) / r.total)}%`, { size: 15, weight: 700, fill: onDark ? PAPER : INK }));
+        if (n / r.total >= 0.09 && (!spec.cats || cats[i].label_)) parts.push(t(x + 8, y + 21, `${Math.round((100 * n) / r.total)}%`, { size: 15, weight: 700, fill: onDark ? PAPER : INK }));
         x += w;
       });
       parts.push(t(SVG_W - PAD, y + 21, spec.value ? spec.value(r) : fmt(r.total), { size: 17, weight: 700, anchor: "end" }));
