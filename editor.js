@@ -475,7 +475,7 @@
         box.querySelector("[data-merge-panel]").innerHTML = "";
       } else if (b.dataset.mergeYes !== undefined) {
         const m = box._merge;
-        const body = MergePanel.body(MergePanel.chosenSet(box, "ed", m.rows, m.keep, m.other), m.keep, m.other, m.mode);
+        const body = window.MergePanel.body(window.MergePanel.chosenSet(box, "ed", m.rows, m.keep, m.other), m.keep, m.other, m.mode);
         b.disabled = true;
         try {
           await postApi("/api/merge", body);
@@ -495,14 +495,14 @@
       if (!q) { tell("Pick a project from the list.", true); return; }
       if (!window.MergePanel) { tell("The merge panel is still loading. Try again in a moment.", true); return; }
       tell("");
-      const m = MergePanel.arrange(p, q);
-      m.rows = MergePanel.choices(m.other, m.keep);
+      const m = window.MergePanel.arrange(p, q);
+      m.rows = window.MergePanel.choices(m.other, m.keep);
       box._merge = m;
       const label = (x) => (x.id === p.id ? "This project" : "The other project");
       box.querySelector("[data-merge-panel]").innerHTML = `
         <p class="edmerge__note"><b>${esc(m.keep.name)}</b> keeps its page; ${esc(m.other.name)}${/s$/i.test(m.other.name) ? "'" : "'s"} page redirects to it.
           Every permit, link and document from both stays; homes follow the most trusted permit.</p>
-        ${MergePanel.fieldsHtml("ed", m.rows, label(m.other), label(m.keep))}
+        ${window.MergePanel.fieldsHtml("ed", m.rows, label(m.other), label(m.keep))}
         <div class="edmerge__bar"><button type="button" class="btn btn--ink" data-merge-yes>Merge</button>
           <button type="button" class="btn" data-merge-cancel>Cancel</button></div>`;
       box.querySelector("[data-merge-panel] input, [data-merge-yes]").focus();
