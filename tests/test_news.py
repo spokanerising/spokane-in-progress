@@ -1,4 +1,4 @@
-"""news.py (#15, Phase 1): reading outlets' lists, which stories get opened,
+"""news.py (#15, Phase 1; rules revised after the Dec. 5 dry-run review): reading outlets' lists, which stories get opened,
 the facts kept from a story, and matching tiers. No network: the outlets are
 faked."""
 import gzip, json, os, sys, tempfile
@@ -38,7 +38,7 @@ SOURCES = {"outlets": [
 ]}
 
 
-def story(text, html_="", headline="Story", read="ok", when=TODAY, outlet="The Spokesman-Review"):
+def story(text, html_="", headline="Apartments planned", read="ok", when=TODAY, outlet="The Spokesman-Review"):
     s = {"headline": headline, "read": read, "date": when, "outlet": outlet}
     s.update(news.facts(html_, headline + " " + text))
     s["names"] = sorted(n for n in {"nodo normandie", "the threshold"} if n in (headline + " " + text).lower())
@@ -62,11 +62,15 @@ check(tiers(story("Plans for 119-131 W. Mission Ave. include 40 apartments."))
       .get("city-b2400924bldc", ("",))[0] == "strong", "an address range covering the project")
 check("city-b2400924bldc" not in tiers(story("Plans for 116-130 W. Mission Ave. include 40 apartments.")),
       "a range on the other side of the street")
-t = tiers(story("A sandwich shop opens at 37 E. Everett Ave. next month."))
-check(t.get("city-b2606311bldc", ("",))[0] == "possible" and "no housing words" in t["city-b2606311bldc"][1],
-      "address without housing words waits for review")
+t = tiers(story("A sandwich shop opens at 37 E. Everett Ave. next month.", headline="Sandwich shop opens"))
+check(t.get("city-b2606311bldc", ("",))[0] == "possible" and "headline isn't about housing" in t["city-b2606311bldc"][1],
+      "a standalone story whose headline isn't about housing waits for review")
 t = tiers(story("The triplex at 37 Everett Avenue adds three homes and new units."))
-check(t.get("city-b2606311bldc", ("",))[0] == "possible", "address without a direction waits for review")
+check(t.get("city-b2606311bldc", ("",))[0] == "strong", "an address without a direction counts like one with it")
+t = tiers(story("A hair school at 2607 S. Ray St. will become a bowling alley.", headline="The Dirt: Bowling alley planned"))
+check(t.get("ruby", ("",))[0] == "strong", f"in a roundup column, the address alone is enough: {t}")
+t = tiers(story("A hair school at 2607 S. Ray St. will become a bowling alley.", headline="Bowling alley planned downtown"))
+check(t.get("ruby", ("",))[0] == "possible", f"in a standalone story, it isn't: {t}")
 
 # --- certain: our link, a permit number, the city's permit link
 t = tiers(story("A column.", html_='<a href="https://projects.spokanerising.com/p/city-b2606311bldc/">this triplex</a>'))
@@ -81,24 +85,30 @@ check(tiers(story("Filed.", html_=f'<a href="{PERMIT_URL.replace("&", "&amp;")}"
 t = tiers(story("The Threshold, 43 apartments on Hartson Avenue in East Central Spokane, broke ground."))
 check(t.get("threshold", ("",))[0] == "strong", "a distinctive name with its street, Spokane and housing words")
 t = tiers(story("The Threshold, 43 apartments in East Central Spokane, broke ground."))
-check(t.get("threshold", ("",))[0] == "possible", "a name without its street waits for review")
+check("threshold" not in t, "a name without its street is dropped")
+t = tiers(story("The project broke ground this week.", headline="The Threshold breaks ground"))
+check(t.get("threshold", ("",))[0] == "strong", "a distinctive name in the headline")
+places = news.project_keys([{"id": "g", "name": "Garden Springs"}, {"id": "l", "name": "Luxury Townhomes"},
+                            {"id": "n", "name": "Lincoln Heights Commons", "neighborhood": "Lincoln Heights"},
+                            {"id": "h", "name": "Lincoln Heights", "neighborhood": "Lincoln Heights"}])
+check([pk["name"] for pk in places] == ["", "", "Lincoln Heights Commons", ""], f"place names and generic names don't count: {places}")
 generic = news.project_keys([{"id": "x", "name": "Senior Housing", "address": "1 N A St"}, {"id": "y", "name": "Cottage Homes"}])
 check(not any(g["name"] for g in generic), "all-generic names never count")
 check(not any(pk["name"] for pk in PKS if pk["id"] in ("ruby", "city-b2606311bldc")),
       "address-style and street-style names never count as distinctive")
 t = tiers(story("The Threshold is a new play about apartments in Seattle."))
-check(t.get("threshold", ("",))[0] == "possible", "a name without Spokane waits for review")
+check("threshold" not in t, "a name without its street or Spokane is dropped")
 check(news.project_keys([{"id": "z", "name": "NODO Normandie"}])[0]["name"], "a real name counts")
 
 # --- guardrails
 t = tiers(story("Police arrested a suspect after a shooting at the apartments at 115 W. Mission Ave."))
 check(t["city-b2400924bldc"][0] == "possible" and "crime" in t["city-b2400924bldc"][1], "crime words send it to review")
 t = tiers(story("Apartments planned at 115 W. Mission Ave.", when="2021-03-01"))
-check(t["city-b2400924bldc"][0] == "possible" and "long before" in t["city-b2400924bldc"][1], "a story from long before the first permit")
+check(t["city-b2400924bldc"][0] == "strong", "a story from years before the first permit still counts (projects get press early)")
 t = tiers(story("Apartments planned at 115 W. Mission Ave.", read="headline only"))
 check(t["city-b2400924bldc"][0] == "possible", "a story we couldn't open is never automatic")
 t = tiers(story("CM Development plans 43 apartments on Hartson in Spokane."))
-check(t.get("threshold", ("",))[0] == "possible" and "developer and street" in t["threshold"][1], "developer + street waits for review")
+check("threshold" not in t, "developer + street is dropped")
 check(news.is_letter("https://www.spokesman.com/stories/2026/nov/30/letters-more-housing/"), "letters to the editor are recognized")
 check(news.is_letter("https://x.com/a", "Letters: more housing, please"), "...by headline too")
 check(not news.is_letter("https://x.com/city-sends-letter-to-developer", "City sends letter to developer"), "a story about a letter isn't one")
@@ -147,21 +157,6 @@ check(news.parse_list("rss", "<html>not a feed") is None, "a page that isn't a f
 check(news.canon("http://www.Spokesman.com/stories/a/?utm_source=x#top") == "https://spokesman.com/stories/a", "one spelling per story")
 
 # --- a whole run against fake outlets
-# --- housing words must be near the address (roundup columns like "The Dirt")
-t = tiers(story("The developer plans 40 apartments near the river.\n"
-                "A hair school at 2607 S. Ray St. will become a bowling alley and bar."))
-check(t.get("ruby", ("",))[0] == "possible" and "near it" in t["ruby"][1],
-      f"a roundup's housing item doesn't lend its words to the next item's address: {t}")
-t = tiers(story("A bowling alley opens downtown.\nTwelve townhomes are planned at 2607 S. Ray St. this spring."))
-check(t.get("ruby", ("",))[0] == "strong", f"housing words in the address's own paragraph: {t}")
-t = tiers(story("The 36 apartments are framed. " + "The owner also plans a coffee shop and a gym on the corner lot. " * 6
-                + "Separately, a car wash at 2607 S. Ray St. is for sale."))
-check(t.get("ruby", ("",))[0] == "possible", f"in one long paragraph, housing words too far from the address: {t}")
-old = story("Twelve townhomes are planned at 2607 S. Ray St.")
-old.pop("housingNear")
-t = tiers(old)
-check(t.get("ruby", ("",))[0] == "possible" and "not yet rechecked" in t["ruby"][1],
-      "a story indexed before the rule waits until it's read again")
 check(news.article_text("<p>" + "First paragraph about the project. " * 3 + "</p><p>" + "Second paragraph here. " * 3 + "</p>").count("\n") == 1,
       "article text keeps its paragraph breaks")
 
@@ -259,23 +254,6 @@ with tempfile.TemporaryDirectory() as tmp:
             check(st["todo"] == ["https://www.spokesman.com/sitemap.xml"] and st["fails"][st["todo"][0]] == night,
                   f"night {night}: still waiting, tried once that night: {st}")
     check(not st["todo"] and "https://www.spokesman.com/sitemap.xml" in st["done"], "skipped after 3 nights")
-
-    # Stories indexed before housingNear existed are read again; a failed
-    # read keeps the old record for another try.
-    news.TODAY = date.today()
-    index = json.load(open(news.INDEX))
-    dirt_url = "https://spokesman.com/stories/2026/nov/29/the-dirt-riverfront-apartments"
-    gone_url = "https://spokesman.com/stories/2025/jun/3/the-dirt-ray-street-townhomes"
-    for u in (dirt_url, gone_url):
-        index[u].pop("housingNear")
-    json.dump(index, open(news.INDEX, "w"))
-    saved = PAGES.pop("https://www.spokesman.com/stories/2025/jun/3/the-dirt-ray-street-townhomes/")
-    news.main(["--no-archive"])
-    index = json.load(open(news.INDEX))
-    check(index[dirt_url]["housingNear"] == ["115 w mission"], f"an older story is rechecked: {index[dirt_url]}")
-    check("housingNear" not in index[gone_url] and index[gone_url]["addresses"] == ["2607 s ray"]
-          and index[gone_url].get("recheckTries") == 1, f"a failed recheck keeps the old facts: {index[gone_url]}")
-    PAGES["https://www.spokesman.com/stories/2025/jun/3/the-dirt-ray-street-townhomes/"] = saved
 
     # A robots.txt that says no is obeyed.
     PAGES["https://www.spokesman.com/robots.txt"] = "User-agent: *\nDisallow: /stories/\n"

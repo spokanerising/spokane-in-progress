@@ -63,7 +63,6 @@ ARCHIVE_MAPS = 6          # archive sitemaps read per outlet per run
 ARCHIVE_YEARS = 2
 RETRIES = 3               # a page that fails is tried again on later days
 CANDIDATE_DAYS = 60       # unreviewed suggestions expire
-OLD_DAYS = 730            # a story this long before the first permit is suspect
 
 # Opening a page: the headline, summary or address must look like housing.
 LOOKS_HOUSING = re.compile(
@@ -85,7 +84,24 @@ HOUSING_NEAR = re.compile(
     r"fourplex(?:es)?|four-plex|sixplex(?:es)?|multifamily|multi-family|mixed[- ]use|units|lofts|"
     r"residential|residences|dwellings?|middle housing|studios|bedrooms?)\b", re.I)
 NEAR_CHARS = 300          # in a long paragraph, how far from the address to look
-RECHECK_OPENS = 150       # older stories read again per run to fill in housingNear (about 150 to do once)
+# A standalone story (not a roundup column) needs one of these in its headline
+# for an address match to publish without review. From the Dec. 5 dry-run
+# review: every standalone story Anthony approved had one; the two he sent to
+# admin (10 N Post mentioned in passing) didn't.
+HEAD_HOUSING = re.compile(
+    r"\b(apartments?|housing|homes|townho(?:mes?|uses?)|condo(?:s|miniums?)?|duplex(?:es)?|triplex(?:es)?|"
+    r"fourplex(?:es)?|four-plex|sixplex(?:es)?|multifamily|multi-family|mixed[- ]use|units|lofts|"
+    r"residential|residences|dwellings?|middle housing|assisted living|senior living|nursing home|dorm\w*)\b", re.I)
+# Roundup columns cover several projects; the headline names only the first,
+# so an address anywhere in one is enough.
+ROUNDUP = re.compile(r"\bthe dirt\b", re.I)
+# Place names that are also project names ("Garden Springs") match stories
+# about the area, not the project. Official neighborhoods are added from
+# projects.json at run time.
+PLACES = {"garden springs", "kendall yards", "university district", "perry district", "south perry",
+          "south hill", "east sprague", "sprague union", "garland", "garland district", "hamilton",
+          "liberty park", "iron bridge", "riverpoint", "west plains", "five mile", "indian trail",
+          "nevada lidgerwood", "lidgerwood", "downtown", "gonzaga", "spokane", "millwood", "airway heights"}
 CRIME = re.compile(r"\b(shooting|shot|stabb\w*|arrest\w*|police|homicide|murder\w*|crash\w*|fire|blaze|"
                    r"obituary|died|dies|killed|sheriff|suspect|burglar\w*)\b", re.I)
 LETTER_SLUG = re.compile(r"\bletters\b|\bletter to the editor\b", re.I)
@@ -112,7 +128,8 @@ GENERIC = re.compile(r"\b(st|street|ave|avenue|rd|blvd|dr|ln|ct|way|pl|pkwy)\b|^
 KIND_WORDS = set("""the a an at on in of and & + - / apartments apartment homes home housing townhomes townhouses
 townhome condos condo duplex duplexes triplex fourplex sixplex multifamily multi-family mixed-use mixed use
 building buildings senior student cottage cottages lofts flats complex development conversion infill phase
-unit units lot subdivision two four new a b c d 1 2 3""".split())
+unit units lot subdivision two four new a b c d 1 2 3 luxury affordable modern urban tiny micro workforce family
+residential residences plat""".split())
 
 TODAY = date.today()
 
@@ -375,6 +392,10 @@ def article_text(page):
 def project_keys(projects):
     """Per project: what a story would have to contain to be about it."""
     out = []
+    places = set(PLACES)
+    for p in projects:
+        for k in ("neighborhood", "neighborhoodCouncil"):
+            places |= {n.strip().lower() for n in (p.get(k) or "").split("/") if n.strip()}
     for p in projects:
         keys, nodir, streets = set(), set(), set()
         for part in re.split(r"\s*(?:&|;|\band\b)\s*", p.get("address") or ""):
@@ -392,7 +413,7 @@ def project_keys(projects):
         dates += [x.get("date") for x in p.get("milestones") or [] if x.get("date") and not x.get("estimated")]
         name = (p.get("name") or "").strip()
         own = [w for w in re.findall(r"[\w'’-]+", name.lower()) if w not in KIND_WORDS]
-        distinctive = len(name) >= 8 and bool(own) and not GENERIC.search(name)
+        distinctive = len(name) >= 8 and bool(own) and not GENERIC.search(name) and name.lower() not in places
         devs = [x["name"] for x in p.get("people") or [] if x.get("role") == "Developer" and len(x.get("name", "")) >= 5]
         out.append({"id": p["id"], "permits": [x.upper() for x in p.get("permitNumbers") or []],
                     "keys": keys, "nodir": nodir, "streets": streets, "caps": caps,
@@ -418,7 +439,8 @@ def match(story, pks):
     """[(project id, tier, why)] for one indexed story."""
     out = []
     readable = story.get("read") == "ok"
-    words = story.get("headline", "").lower()
+    # No headline (some archive pages): the story's web address stands in.
+    words = (story.get("headline") or slug_words(story.get("link", ""))).lower()
     crime = story.get("crime", False)
     for pk in pks:
         tier, why = None, ""
@@ -431,40 +453,31 @@ def match(story, pks):
         else:
             hit = sorted(pk["keys"] & set(story.get("addresses", [])))
             ranged = [k for k in story.get("addresses", []) if "-" in k.split(" ")[0] and in_range(k, pk)]
-            if hit or ranged:
-                why = "address " + (hit or ranged)[0]
-                near = story.get("housingNear")
-                if near is not None and set(hit or ranged) & set(near):
+            nodir = sorted(pk["nodir"] & set(story.get("addressesNoDir", [])))
+            named = pk["name"] and pk["name"].lower()
+            street = pk["streets"] & set(story.get("streets", []))
+            if hit or ranged or nodir:
+                # The project is already housing, so the address is the test.
+                # Rules from the Dec. 5 dry-run review on #15.
+                why = ("address " + (hit or ranged)[0]) if hit or ranged else "address without a direction " + nodir[0]
+                if ROUNDUP.search(words):
+                    tier = "strong"
+                elif HEAD_HOUSING.search(words):
                     tier = "strong"
                 else:
-                    tier = "possible"
-                    why += (", but no housing words" if not story.get("housing") else
-                            ", not yet rechecked for housing words near it" if near is None else
-                            ", but no housing words near it")
-            elif pk["name"] and pk["name"].lower() in (story.get("names") or []):
-                # A name alone can be shared; with the project's street, it can't.
-                street = pk["streets"] & set(story.get("streets", []))
-                why = "name " + pk["name"] + (" and street " + sorted(street)[0] if street else "")
-                tier = "strong" if street and story.get("housing") and story.get("spokane") else "possible"
-                if tier == "possible":
-                    why += ", without its street" if not street else ", without Spokane or housing words"
-            elif pk["name"] and pk["name"].lower() in words:
-                tier, why = "possible", "name " + pk["name"] + " in the headline"
-            elif pk["nodir"] & set(story.get("addressesNoDir", [])):
-                tier, why = "possible", "address without a direction " + sorted(pk["nodir"] & set(story["addressesNoDir"]))[0]
-            elif pk["streets"] & set(story.get("streets", [])) and \
-                    any(d.lower() in (story.get("devs") or []) for d in pk["devs"]):
-                dev = next(d for d in pk["devs"] if d.lower() in story["devs"])
-                tier, why = "possible", f"developer and street: {dev}, {sorted(pk['streets'] & set(story['streets']))[0]}"
+                    tier, why = "possible", why + ", in a story whose headline isn't about housing"
+            elif named and named in words:
+                tier, why = "strong", "name " + pk["name"] + " in the headline"
+            elif named and named in (story.get("names") or []) and street:
+                tier, why = "strong", "name " + pk["name"] + " and street " + sorted(street)[0]
+            # A name in the text without the street, or a developer and a
+            # street, matched the wrong project almost every time: dropped.
         if not tier:
             continue
         if tier != "possible" and not readable:
             tier, why = "possible", why + " (headline only)"
         if tier == "strong" and crime:
             tier, why = "possible", why + ", but crime or accident words"
-        if tier != "possible" and pk["first"] and story.get("date") and \
-                story["date"] < (date.fromisoformat(pk["first"]) - timedelta(days=OLD_DAYS)).isoformat():
-            tier, why = "possible", why + ", but from long before the first permit"
         out.append((pk["id"], tier, why))
     return out
 
@@ -530,33 +543,6 @@ def read_story(web, s, outlet, index, known):
         rec["column"] = True
     index[url] = rec
     return rec
-
-
-def recheck(web, sources, index, known, log):
-    """Stories indexed before housingNear existed are read again, a few each
-    run. If a page won't open, the old record stays as it was and it's tried
-    again next run; after RETRIES failures it's left without housing words
-    near its addresses, so its matches wait for review."""
-    by_name = {o["name"]: o for o in sources["outlets"]}
-    todo = [u for u, r in index.items() if "housingNear" not in r and r.get("addresses")]
-    done = 0
-    for url in todo[:RECHECK_OPENS]:
-        old = dict(index[url])
-        o = by_name.get(old.get("outlet"))
-        if not o or old.get("read") != "ok":
-            index[url]["housingNear"] = []
-            continue
-        rec = read_story(web, {"url": old.get("link", url), "date": old.get("date", ""),
-                               "headline": old.get("headline", "")}, o, index, known)
-        if rec.get("read") == "ok":
-            rec["tries"] = old.get("tries", 0)
-            done += 1
-        else:
-            old["recheckTries"] = old.get("recheckTries", 0) + 1
-            if old["recheckTries"] >= RETRIES:
-                old["housingNear"] = []
-            index[url] = old
-    log.append(f"Rechecked {done} older stories for housing words near their addresses; {max(len(todo) - RECHECK_OPENS, 0)} to go")
 
 
 def daily(web, sources, index, known, log):
@@ -725,7 +711,6 @@ def main(argv=None):
         daily(web, sources, index, known, log)
         if not args.no_archive:
             archive_pass(web, sources, index, state, known, log)
-        recheck(web, sources, index, known, log)
         save(INDEX, index)
         save(ARCHIVE, state)
     matches, candidates = rematch(index, projects, sources, load(CANDIDATES, []))
