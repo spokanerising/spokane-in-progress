@@ -27,7 +27,7 @@ import html
 import json
 import os
 import re
-from urllib.parse import quote, urlencode
+from urllib.parse import quote
 
 AP_MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."]
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
@@ -747,7 +747,7 @@ class Links:
 
     def person(self, s, name):
         n = self.who.get(s, 0)
-        return (f'<a href="/by/{e(s)}/">{e(name)}</a> <small class="prov">{n} projects</small>' if n > 1 else e(name))
+        return (f'<a href="/by/{e(s)}/" data-who="{e(s)}">{e(name)}</a> <small class="prov">{n} projects</small>' if n > 1 else e(name))
 
 
 

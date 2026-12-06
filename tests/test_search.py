@@ -151,7 +151,9 @@ with sync_playwright() as pw:
     page.evaluate("clearFilters()")
     pid = who["projects"][0]["id"]
     page.evaluate(f"select({json.dumps(pid)}, true)")
+    page.wait_for_selector("#pfull .pfull__body")   # the name is under Who's behind it (issue 231)
     link = page.locator(f'#detail a[data-who="{who_slug}"]').first
+    link.scroll_into_view_if_needed()
     check(link.is_visible(), "developer/architect name is a link")
     link.click()
     check(params(page).get("who") == who_slug and page.locator("#detail").is_hidden(), "link filters and closes the project")
