@@ -204,9 +204,9 @@ check("stopped asking: Cloudflare 429" in notes[-1], notes[-1])
 # The page: a fold with the city's words, only when the text was rewritten.
 import project_facts
 html = project_facts.description_html({"id": "city-b1", "description": "A new sixplex.", "descriptionCity": "Cook St 6-Plex <New>"})
-check(html.startswith('<p class="pdesc">A new sixplex.<button type="button" class="aimark" aria-expanded="false" aria-controls="pdesc-city-city-b1"')
-      and 'aria-label="Tidied by an AI model' in html and '<p class="pdesc__city" id="pdesc-city-city-b1" hidden>' in html
-      and "Cook St 6-Plex &lt;New&gt;" in html, html)
+check(html.startswith('<p class="pdesc">A new sixplex.</p><button type="button" class="aimark" aria-expanded="false" aria-controls="pdesc-city-city-b1">')
+      and "Tidied by AI</button>" in html and html.count("<path") == 3 and '<div class="pdesc__city" id="pdesc-city-city-b1" hidden>' in html
+      and "kept every number" in html and "Cook St 6-Plex &lt;New&gt;" in html, html)
 check("aimark" not in project_facts.description_html({"description": "Same.", "descriptionCity": "Same."}), "no sparkle when nothing changed")
 
 # The review list for /admin/.
