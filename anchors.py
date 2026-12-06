@@ -18,6 +18,13 @@ one is on the map:
     {"permit": "...", "separate": true}  its own project, whatever shares its parcel
   ]}
 
+Merge and Split off (issue 201) write their own files in data/anchors/, each
+a list with the time it was made: merge-<time>-<rand>.json joins one
+project's permits to another ({"permit", "join"}), split-<time>-<permit>.json
+sets a permit apart ({"permit", "separate"}). For each permit the newest
+anchor wins, so a merge or split always overrides an older one, and the list
+in data/anchors.json (no time) is the oldest of all.
+
 Before the city's projects are built, tag() marks the records of each
 anchor's permits as one project's housing, so the usual steps (grouping,
 stage, homes by the trust ladder) build it. apply() then catches what those
@@ -68,27 +75,42 @@ MAYBE = 150     # metres: within this, ask
 
 
 def load(path=PATH, folder=FOLDER):
-    """data/anchors.json's list, then one file per anchor in data/anchors/
-    (what the editor's Add project writes, functions/api/project.js)."""
+    """Every anchor, one per permit: data/anchors.json's list, then the files
+    in data/anchors/ (one anchor each from the editor's Add project, or a list
+    from Merge and Split off). For a permit named more than once the newest
+    wins (its "added_at", or its file's "at"); the list has no time, so it's
+    the oldest. A newer anchor for a permit also takes it out of an older
+    anchor's "permits"."""
     items = []
     try:
         with open(path, encoding="utf-8") as handle:
-            items = json.load(handle).get("anchors") or []
+            items = [("", a) for a in json.load(handle).get("anchors") or []]
     except (OSError, ValueError):
         pass
     for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
-        if name.endswith(".json"):
-            try:
-                with open(os.path.join(folder, name), encoding="utf-8") as handle:
-                    items.append(json.load(handle))
-            except (OSError, ValueError):
-                continue
-    out, seen = [], set()
-    for a in items:
+        if not name.endswith(".json"):
+            continue
+        try:
+            with open(os.path.join(folder, name), encoding="utf-8") as handle:
+                got = json.load(handle)
+        except (OSError, ValueError):
+            continue
+        if isinstance(got.get("anchors"), list):          # Merge or Split off (issue 201)
+            extra = {k: got[k] for k in ("via", "into", "intoPermits") if got.get(k)}
+            items += [(got.get("at") or "", dict(a, **extra)) for a in got["anchors"] if isinstance(a, dict)]
+        else:
+            items.append((got.get("added_at") or got.get("at") or "", got))
+    best, first = {}, {}          # the newest anchor per permit, kept where the permit first appeared
+    for order, (when, a) in enumerate(items):
         permit = (a.get("permit") or "").strip().upper()
-        if permit and permit not in seen:
-            seen.add(permit)
-            out.append(dict(a, permit=permit))
+        if permit:
+            first.setdefault(permit, order)
+            if permit not in best or when >= best[permit][0]:
+                best[permit] = (when, order, dict(a, permit=permit))
+    out = [best[p][2] for p in sorted(best, key=first.get)]
+    for a in out:
+        if a.get("permits"):
+            a["permits"] = [p for p in a["permits"] if p.upper() not in best or best[p.upper()][2] is a]
     return out
 
 
@@ -96,15 +118,28 @@ def tag(records, anchors):
     """Marks the city-map records of each anchor's permits (the anchor's own
     and any it lists under "permits") as one project's housing, so the city's
     usual steps group and build them together (city_records.group_records)."""
+    def hits(permit):
+        return [r for k, r in records.items() if (k == permit or (len(permit) == 8 and k[:8] == permit))
+                and r["kind"] in ("building", "predev") and not cr.is_proxy(r)]
+
     for a in anchors:
         if a.get("join"):
+            # Merge (issue 201): with a city project, both sides share a join key, so
+            # they're grouped as one and built together. The project's own record
+            # is the one its id names. Any other project is joined after it's built (rejoin()).
+            target = a["join"]
+            own = hits(target[5:].upper()) if target.startswith("city-") else []
+            if own:
+                for r in own + hits(a["permit"]):
+                    r["join_key"] = target
+                    r["housing"] = True
             continue
         for permit in [a["permit"]] + [p.upper() for p in a.get("permits") or []]:
-            stem_hits = [r for k, r in records.items() if k == permit or (len(permit) == 8 and k[:8] == permit)]
-            for r in stem_hits:
-                if r["kind"] in ("building", "predev") and not cr.is_proxy(r):
-                    r["anchor_key"] = a["permit"]
-                    r["housing"] = True
+            for r in hits(permit):
+                r["anchor_key"] = a["permit"]
+                r["housing"] = True
+                if a.get("separate"):
+                    r["separate"] = True     # Split off: grouped by nothing but its anchor
 
 
 def street(address):
@@ -285,6 +320,35 @@ def new_project(found, lat, lng, how, since_for, history):
     if p["units"]:
         p["projectType"] = "Housing" if p["units"] >= 10 else "Middle housing"
     return p
+
+
+def rejoin(projects, anchors, records, exports, monthly):
+    """Merge into a project that isn't built from city records (an incentive
+    contract, an award, a plat; issue 201): after every project is built, each
+    joined permit moves from the project holding it to the one it joins. A
+    project left with no permits goes. The joined project is found by its id,
+    or by its permits if its id changed. Returns warnings (none yet)."""
+    warnings = []
+    for a in anchors:
+        if not a.get("join"):
+            continue
+        permit, mine = a["permit"], {p.upper() for p in a.get("intoPermits") or []}
+        has = lambda p, n: n in (p.get("permitNumbers") or []) or any(x.get("id") == n for x in p.get("permits") or [])
+        target = next((p for p in projects if p.get("id") == a["join"]), None) \
+            or next((p for p in projects if any(has(p, n) for n in mine)), None)
+        holder = next((p for p in projects if p is not target and has(p, permit)), None)
+        if not target or not holder:
+            continue
+        holder["permitNumbers"] = [n for n in holder.get("permitNumbers") or [] if n != permit]
+        holder["permits"] = [x for x in holder.get("permits") or [] if x.get("id") != permit]
+        found = facts(permit, records, exports, monthly)
+        if found:
+            claim(target, found)
+        elif permit not in (target.get("permitNumbers") or []):
+            target.setdefault("permitNumbers", []).append(permit)
+        if not holder["permitNumbers"] and not holder["permits"]:
+            projects.remove(holder)       # the build notes say "Now part of ..." (build.left_the_map)
+    return warnings
 
 
 def apply(projects, anchors, records, exports, monthly, place, lookup_parcel, since_for, history,
