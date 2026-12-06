@@ -1382,6 +1382,21 @@ async function downloadChart(id, format, button) {
   }
 }
 
+// "Remix this chart" (issue 217): the chart builder's settings for the Stats
+// charts it can make, following the Homes | Projects switch and the
+// neighborhood/district switch. Charts it can't make (largest projects, the
+// scatter, Census tracts, pace, peers) get no remix.
+const REMIX = {
+  flow: "by=stage&split=none", type: "by=type", middle: "by=type&split=none", size: "by=size",
+  zone: "by=zone", desig: "by=area", incentives: "by=incentive", quarter: "by=quarter",
+};
+function remixUrl(id) {
+  const base = id === "hood" ? (VIEW.place === "district" ? "by=district" : VIEW.hoodAll ? "n=all" : "") : REMIX[id];
+  if (base === undefined) return "";
+  const q = [base, COUNT === "projects" ? "m=projects" : ""].filter(Boolean).join("&");
+  return `/charts/${q ? `?${q}` : ""}`;
+}
+
 function chartTools(id) {
   const fig = document.getElementById(`chart-${id}`);
   if (!fig || !CHARTS[id]) return;
@@ -1396,7 +1411,9 @@ function chartTools(id) {
       { id: "png", label: "Image (PNG)", note: "For posts and slides", onSelect: () => downloadChart(id, "png", button) },
       { id: "svg", label: "Vector (SVG)", note: "For print and editing", onSelect: () => downloadChart(id, "svg", button) },
       { id: "csv", label: "Data (CSV)", note: "The numbers behind the chart", onSelect: () => downloadChart(id, "csv", button) },
-    ], { label: "Download this chart" });
+    ].concat(remixUrl(id) ? [{ divider: true },
+      { id: "remix", label: "Remix this chart", note: "Change it in the chart builder", onSelect: () => { location.href = remixUrl(id); } }] : []),
+    { label: "Download this chart" });
   });
   fig.appendChild(p);
 }

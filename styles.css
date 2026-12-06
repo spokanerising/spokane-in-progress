@@ -4018,10 +4018,30 @@ html.vt-wait::view-transition-old(root), html.vt-wait::view-transition-new(root)
 .builder__grid { display: flex; flex-wrap: wrap; gap: 28px 36px; align-items: flex-start; padding-top: 20px; border-top: 1px solid var(--ink); }
 .builder__controls { flex: 1 1 280px; max-width: 330px; display: grid; gap: 22px; font-size: var(--fs-ui); }
 .builder__out { flex: 999 1 560px; min-width: 0; display: grid; gap: 14px; }
-@media (max-width: 860px) {
-  .builder__out { order: -1; }
-  .builder__controls { max-width: none; }
+/* Phones: the chart fills the page; the settings open as a sheet from the bar
+   above the tab bar (phase 2). */
+.bsheetbar, .bsheet__head, .bscrim { display: none; }
+@media (max-width: 860px), (max-width: 960px) and (max-height: 520px) {
+  .builder { padding-bottom: 88px; }
+  .builder__grid { padding-top: 14px; }
+  .bsheetbar { display: flex; align-items: center; gap: 12px; position: fixed; left: 0; right: 0; z-index: 30;
+    bottom: calc(var(--tabbar-h, 0px) + env(safe-area-inset-bottom)); padding: 8px var(--gutter); background: var(--paper); border-top: 1px solid var(--rule); }
+  .bsheetbar .button { flex: none; }
+  .bsheetbar__sum { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-sm); color: var(--ink-2); }
+  .builder__controls { position: fixed; left: 0; right: 0; bottom: calc(var(--tabbar-h, 0px) + env(safe-area-inset-bottom)); z-index: 41; max-width: none;
+    max-height: calc(88dvh - var(--tabbar-h, 0px)); overflow-y: auto; overscroll-behavior: contain;
+    padding: 0 var(--gutter) 24px; background: var(--paper); border-top: 1px solid var(--ink); border-radius: 12px 12px 0 0;
+    box-shadow: 0 -8px 24px color-mix(in srgb, var(--shadow) 18%, transparent);
+    transform: translateY(105%); visibility: hidden; transition: transform 0.28s var(--sheet-ease), visibility 0s linear 0.28s; }
+  .builder__controls.is-open { transform: none; visibility: visible; transition: transform 0.28s var(--sheet-ease); }
+  .builder__controls:focus { outline: none; }
+  .bsheet__head { display: flex; position: sticky; top: 0; z-index: 1; align-items: center; justify-content: space-between; margin: 0 calc(-1 * var(--gutter));
+    padding: 12px var(--gutter) 10px; background: var(--paper); border-bottom: 1px solid var(--rule); }
+  .bsheet__title { margin: 0; font-family: var(--display); font-weight: var(--display-weight); font-size: var(--fs-h3); }
+  .bscrim { display: block; position: fixed; inset: 0; z-index: 40; background: color-mix(in srgb, var(--shadow) 35%, transparent); }
+  body.has-sheet { overflow: hidden; }
 }
+@media (prefers-reduced-motion: reduce) { .builder__controls { transition: none !important; } }
 .bfield { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
 .bfield__label { padding: 0; font-size: var(--fs-xs); font-weight: 700; letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--ink); }
 .bfield__label small { font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--muted); }
@@ -4035,6 +4055,8 @@ html.vt-wait::view-transition-old(root), html.vt-wait::view-transition-new(root)
 .bchip--add:hover { border-color: var(--ink); color: var(--ink); }
 .bfilter { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--rule); background: var(--surface); }
 .bfilter__list { display: grid; gap: 4px; max-height: 260px; overflow-y: auto; }
+.bfilter__list .bcheck { align-items: center; min-height: 30px; }
+.bfilter__list .bcheck input { width: 20px; height: 20px; margin: 0; }
 .bfilter__foot { display: flex; align-items: center; gap: 6px; margin: 0; font-size: var(--fs-sm); }
 .bfilter__done { margin-left: auto; min-height: 32px; padding: 4px 14px; }
 .bcheck { display: flex; gap: 8px; align-items: flex-start; font-size: var(--fs-sm); color: var(--ink-2); cursor: pointer; }
@@ -4087,9 +4109,13 @@ html.vt-wait::view-transition-old(root), html.vt-wait::view-transition-new(root)
 .btable .hm-1 { background: var(--layer-seq-1); color: var(--ink); }
 .btable .hm-2 { background: var(--layer-seq-2); color: var(--ink); }
 .btable .hm-3 { background: var(--layer-seq-3); color: var(--ink); }
-.btable .hm-4 { background: var(--layer-seq-4); color: var(--paper); }
+.btable .hm-4 { background: var(--layer-seq-4); color: var(--ink); }
 .btable .hm-5 { background: var(--layer-seq-5); color: var(--paper); }
 .btable .hm { padding-right: 8px; }
+.btable .hm b { color: inherit; }
+/* Dark mode runs the ramp dark to light, so the fourth step takes dark text. */
+@media screen and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btable .hm-4 { color: var(--paper); } }
+:root[data-theme="dark"] .btable .hm-4 { color: var(--paper); }
 
 /* Stats' way in to the builder. */
 .buildcard { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 16px 0 0; padding: 14px 16px; border: 1px solid var(--ink); border-radius: var(--ctl-radius); background: var(--surface); color: var(--ink); text-decoration: none; }

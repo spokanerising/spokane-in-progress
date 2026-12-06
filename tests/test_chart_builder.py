@@ -5,7 +5,7 @@ setting and the edited text go in the address, and the address brings the
 chart back exactly; greyed-out chart types say why; filters, medians and the
 locked lines; downloads (PNG, SVG, CSV) carry what they must; Stats links in;
 no overflow on a phone; no script errors, light or dark."""
-import csv, io, os, sys, urllib.parse
+import csv, io, os, re, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import make_site, wire, SITE
 from playwright.sync_api import sync_playwright
@@ -38,8 +38,10 @@ with sync_playwright() as pw:
     # 1. The default chart: neighborhood × stage, stacked, top 10, the engine's numbers.
     go()
     check(pg.evaluate("ChartBuilder.type()") == "stacked", "opens on stacked bars")
-    check(pg.locator("#hed").inner_text() == "Homes by neighborhood and stage", "suggested headline")
-    check("Top 10 of" in pg.locator("#sub").inner_text(), "subtitle says it's the top 10")
+    hed, top = pg.locator("#hed").inner_text(), max((r for r in R()["rows"] if not r["unknown"]), key=lambda r: r["value"])
+    pct = round(100 * top["value"] / R()["total"]["value"])
+    check(hed == f"{top['label']} leads, with {pct}% of the homes", f"the headline states the finding (house style): {hed}")
+    check(pg.locator("#sub").inner_text().startswith("Homes by neighborhood and stage · Top 10 of"), "the subtitle says what's measured")
     res = R()
     check(len([r for r in res["rows"] if not r["unknown"]]) == 10, "ten neighborhoods")
     labels = pg.evaluate("[...document.querySelectorAll('#plot svg text')].map((t) => t.textContent)")
@@ -62,7 +64,8 @@ with sync_playwright() as pw:
     pg.select_option("#by", "district")
     pg.wait_for_function("ChartBuilder.state().by === 'district'")
     check(params().get("by") == ["district"], "by= in the address")
-    check(pg.locator("#hed").inner_text() == "Homes by council district and stage", "headline follows")
+    check(re.fullmatch(r"District \d leads, with \d+% of the homes", pg.locator("#hed").inner_text()), f"headline follows: {pg.locator('#hed').inner_text()}")
+    check(pg.locator("#sub").inner_text().startswith("Homes by council district and stage"), "subtitle follows")
     pg.click("[data-count=projects]")
     check(params().get("m") == ["projects"] and S()["houses"] is True, "projects: m=projects")
     check(pg.locator("#houses").is_disabled(), "houses and ADUs can't be projects")
@@ -106,7 +109,7 @@ with sync_playwright() as pw:
     check(pg2.locator("#plot").inner_html() == before[2], "and draws the same chart")
     pg2.close()
     pg.click("#text-reset button")
-    check(pg.locator("#hed").inner_text() == "Homes by zoning" and "h" not in params(), "back to the suggested headline")
+    check(pg.locator("#hed").inner_text().endswith("% of the homes") and "h" not in params(), "back to the suggested headline")
 
     # 5. Filters: add, narrow, remove.
     go("?by=hood&split=none")
@@ -142,7 +145,8 @@ with sync_playwright() as pw:
     # 7. Over time and the running total.
     go("?by=quarter&split=none&run=total")
     check(pg.evaluate("ChartBuilder.type()") == "time" and pg.locator("#plot polyline").count() == 1, "running total is a line")
-    check(pg.locator("#hed").inner_text() == "Running total of homes by quarter filed", "and says so")
+    check(re.fullmatch(r"[\d,]+ homes filed since Q\d \d{4}", pg.locator("#hed").inner_text()), f"and the headline gives the total: {pg.locator('#hed').inner_text()}")
+    check(pg.locator("#sub").inner_text().startswith("Running total of homes by quarter filed"), "the subtitle says it's a running total")
 
     # 8. Downloads.
     go("?by=district")
@@ -156,10 +160,10 @@ with sync_playwright() as pw:
     check(len(rows) == 1 + len(res["rows"]), "one row per bar, nothing else")
     check(d.value.suggested_filename.endswith("-chart-district-by-stage.csv"), d.value.suggested_filename)
     svg = pg.evaluate("ChartBuilder.svg()")
-    check(svg.startswith("<svg") and "Homes by council district and stage" in svg, "SVG has the headline")
+    check(svg.startswith("<svg") and pg.locator("#hed").inner_text() in svg and "Homes by council district and stage" in svg, "SVG has the headline and subtitle")
     check("CC BY 4.0" in svg and "Source: City of Spokane permit records" in svg and "PROJECTS.SPOKANERISING.COM" in svg, "SVG carries the source and the site")
     if res["notes"]["noValue"]:
-        check("with no unit count yet" in svg, "SVG carries the locked lines")
+        check("with no home count yet" in svg, "SVG carries the locked lines")
     with pg.expect_download() as d:
         pg.click("[data-dl=png]")
     check(d.value.suggested_filename.endswith(".png") and os.path.getsize(d.value.path()) > 20000, "PNG saved")
@@ -184,6 +188,62 @@ with sync_playwright() as pw:
     pg.goto(f"{SITE}/stats")
     check(pg.locator("a.buildcard[href='/charts/']").count() == 1, "Stats card")
     check(pg.locator(".pagenav a[href='/charts/'], nav a[href='/charts/']").count() >= 1, "jump bar link")
+
+    # 11. More findings: stages and medians.
+    pg.emulate_media(color_scheme="light")
+    go("?by=stage&split=none")
+    check(re.fullmatch(r"\d+% of the homes are [a-z ]+", pg.locator("#hed").inner_text()), f"stage finding: {pg.locator('#hed').inner_text()}")
+    go("?by=district&split=none&m=medianHomes")
+    check(re.fullmatch(r"District \d has the largest projects, at a median of [\d.]+ homes", pg.locator("#hed").inner_text()), f"median finding: {pg.locator('#hed').inner_text()}")
+
+    # 12. Phones: the chart fills the page, the settings open as a sheet.
+    pg.set_viewport_size({"width": 390, "height": 844})
+    go("?by=zone")
+    check(pg.locator("#sheet-open").is_visible() and not pg.locator("#controls").is_visible(), "settings tucked away on a phone")
+    check(pg.evaluate("document.getElementById('controls').inert"), "and out of the tab order")
+    check("Zoning × Stage" in pg.locator("#sheet-sum").inner_text(), f"the bar sums up the settings: {pg.locator('#sheet-sum').inner_text()}")
+    box = pg.locator("#plot").bounding_box()
+    check(box["y"] < 700, "the chart is on the first screen")
+    pg.click("#sheet-open")
+    pg.wait_for_timeout(400)
+    check(pg.locator("#controls").is_visible() and pg.locator("#sheet-open").get_attribute("aria-expanded") == "true", "Edit chart opens the sheet")
+    check(pg.evaluate("document.activeElement.id") == "controls", "focus moves into the sheet")
+    pg.select_option("#by", "district")
+    check(S()["by"] == "district", "settings work in the sheet")
+    pg.keyboard.press("Escape")
+    pg.wait_for_timeout(400)
+    check(not pg.locator("#controls").is_visible() and pg.evaluate("document.activeElement.id") == "sheet-open", "Escape closes it and focus comes back")
+    pg.click("#sheet-open"); pg.wait_for_timeout(400)
+    pg.click("#sheet-done"); pg.wait_for_timeout(400)
+    check(not pg.locator("#controls").is_visible(), "Done closes it")
+    check(not pg.evaluate("document.documentElement.scrollWidth > innerWidth"), "no sideways scroll with the sheet")
+    pg.set_viewport_size({"width": 1280, "height": 900})
+    pg.wait_for_timeout(200)
+    check(pg.locator("#controls").is_visible() and not pg.evaluate("document.getElementById('controls').inert"), "wide again: settings back beside the chart")
+
+    # 13. A live region says the chart changed.
+    pg.select_option("#by", "type")
+    pg.wait_for_timeout(900)
+    check(pg.locator("#status").inner_text().startswith("Chart updated: "), "screen readers hear the change")
+
+    # 14. Stats: Remix this chart opens the same chart in the builder.
+    pg.goto(f"{SITE}/stats")
+    pg.wait_for_selector("#chart-zone .chart__tools button")
+    pg.click("#chart-zone .chart__tools button")
+    check(pg.locator(".menu__item[data-item=remix]").count() == 1, "Remix in the zoning chart's menu")
+    pg.click(".menu__item[data-item=remix]")
+    pg.wait_for_selector(READY)
+    check(pg.url.endswith("/charts/?by=zone") and S()["by"] == "zone" and S()["split"] == "stage", f"remix lands on zoning × stage: {pg.url}")
+    pg.goto(f"{SITE}/stats?count=projects")
+    pg.wait_for_selector("#chart-type .chart__tools button")
+    pg.click("#chart-type .chart__tools button")
+    pg.click(".menu__item[data-item=remix]")
+    pg.wait_for_selector(READY)
+    check(S()["m"] == "projects" and S()["by"] == "type", "remix keeps the Homes | Projects switch")
+    pg.goto(f"{SITE}/stats")
+    pg.wait_for_selector("#chart-scatter .chart__tools button")
+    pg.click("#chart-scatter .chart__tools button")
+    check(pg.locator(".menu__item[data-item=remix]").count() == 0, "no remix for a chart the builder can't make")
 
     check(not errors, f"no script errors: {errors}")
     b.close()
