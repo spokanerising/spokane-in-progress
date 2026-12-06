@@ -29,6 +29,7 @@ import json
 import re
 from datetime import date, timedelta
 
+import display_tidy
 import plats
 
 HOUSES_PATH = "houses.json"
@@ -124,6 +125,15 @@ ALTERATION = re.compile(r"\balteration\b|\balter\b", re.I)
 PLACE_WORDS = re.compile(
     r"\d|\b(?:ave(?:nue)?|st(?:reet)?|r(?:oa)?d|dr(?:ive)?|ct|court|lane|ln|way|blvd|boulevard|place|pl|park|hill|view"
     r"|town ?(?:home|house)s?|duplex(?:es)?|plex|cottages?|homes|housing|unit lot|subdivision|habitat)\b", re.I)
+
+
+def plat_sentence(lots, kind, homes):
+    """"A two-lot short plat, dividing land for one new home." Numbers in AP
+    style, like the rewritten descriptions (issue 204); describe_ai.OURS
+    recognizes this sentence so the model leaves it alone."""
+    lots_w = display_tidy.ap_number(lots)
+    return (f"{display_tidy.article(lots_w).capitalize()} {lots_w}-lot {kind}, dividing land for "
+            f"{display_tidy.ap_number(homes)} new {'home' if homes == 1 else 'homes'}.")
 
 
 def plat_name(site):
@@ -410,8 +420,7 @@ def short_plat_projects(sites, items, projects, since_for, history, county=None,
             lat, lng, nice_address(s.get("address")), s.get("parcel", ""),
             [{"label": "Plat", "value": plats.plat_line(s), "kind": "text"}],
             since_for(history, pid, stage, max([i["opened"] for i in mine] + [s["finalDate"] or s["updated"] or ""])),
-            f"A {s['lots']}-lot {kind}, dividing land for {homes} new {'home' if homes == 1 else 'homes'}."
-            if s["lots"] else "",
+            plat_sentence(s["lots"], kind, homes) if s["lots"] else "",
             "city plat map: " + ("final plat recorded" if s["finalDate"] else "preliminary plat on file")
             + (f"; {len(mine)} building permit(s) on its lots" if mine else "; no building permit yet"))
         p["shortPlat"] = True

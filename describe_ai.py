@@ -6,9 +6,14 @@ in PROMPT. Every rewrite has to pass `check()`: the same numbers as the
 city's text, no new name, no sales words, a sane length. A rewrite that
 fails is never used; the rules-only text from display_tidy.py stays.
 
-Phase 0 is a dry run: `python3 describe_ai.py --dry-run` rewrites the
-descriptions in projects.json and writes a side-by-side comparison to
-data/description-dry-run.md (and .json). The site doesn't use it yet.
+The daily build calls `apply()` right after display_tidy.polish (phase 1):
+a usable rewrite becomes the project's `description`, and the rules-only
+text is kept as `descriptionCity` so the page can show the city's version.
+Model: Gemma 4 26B (BUILD_MODEL), chosen from the phase 0 dry run.
+
+`python3 describe_ai.py --dry-run` still rewrites the descriptions in
+projects.json with one or more models and writes a side-by-side comparison
+to data/description-dry-run.md (and .json), for trying prompt changes.
 
 Descriptions Anthony typed or edited are never sent ("description" in a
 project's `edited` list). Results are cached in data/description-rewrites.json
@@ -33,8 +38,12 @@ PROMPT_VERSION = "3"
 # Qwen3 30B was retired by Cloudflare on Nov. 20, 2026; Gemma 4 26B is the similar-cost stand-in.
 MODELS = ["@cf/meta/llama-3.1-8b-instruct-fp8-fast", "@cf/google/gemma-4-26b-a4b-it"]
 CACHE = os.path.join("data", "description-rewrites.json")
+REVIEW = os.path.join("data", "description-review.json")   # /admin/'s "AI descriptions" (phase 2)
 OUT = os.path.join("data", "description-dry-run")
+BUILD_MODEL = "@cf/google/gemma-4-26b-a4b-it"
 MAX_CALLS = 1500          # per run, per model: well inside Cloudflare's free daily allowance
+BUILD_CALLS = 60          # per daily build: new or changed text only; the rest waits a day
+BUILD_SECONDS = 150       # and no more than this long, so the refresh stays quick
 SITE = "https://projects.spokanerising.com"
 
 PROMPT = """You tidy up building-permit descriptions for a public housing tracker in Spokane, Washington. You get a project's name and the city's description. Rewrite the description in clean, plain English.
@@ -153,7 +162,14 @@ ONLY_IF_SOURCE = [(r"\baffordab", r"\baffordab"), (r"\bsenior", r"\bsenior"), (r
                   (r"\baccessory dwelling\b", r"\baccessory dwelling\b")]
 # Sentences the build writes itself (houses.py's short plats): already clean,
 # and their number style changes with the rules in phase 1, not the model.
-OURS = re.compile(r"^A \d+-lot [\w -]+, dividing land for \d+ new homes?\.$")
+OURS = re.compile(r"^An? [\w-]+-lot [\w -]+, dividing land for [\w-]+ new homes?\.$")
+
+
+def finish(text):
+    """House-style fixes the model doesn't always make: "10,000sf" and
+    "10,000 sq ft" become "10,000 sq. ft."."""
+    t = re.sub(r"(\d[\d,]*)\s?(?:sf|sq\.?\s?ft)\b\.?", r"\1 sq. ft.", text or "", flags=re.I)
+    return re.sub(r"sq\. ft\.\.", "sq. ft.", t)
 
 
 def norm(s):
@@ -253,6 +269,9 @@ def messages(model, name, source):
     return msgs
 
 
+LIMIT = "call limit for this run reached"
+
+
 class Stop(Exception):
     """Cloudflare said no more today (quota, bad token): stop asking this run."""
 
@@ -333,11 +352,12 @@ def rewrite(p, model, cache, ask=cloudflare, budget=None):
     k = key(model, name, source)
     if k in cache:
         r = cache[k]
+        r["output"] = finish(r["output"])
         r["reason"] = check(source, r["output"], name, r.get("name"), p.get("address"))   # the checks may have changed since
         return r
     if budget is not None:
         if budget[0] <= 0:
-            raise Stop("call limit for this run reached")
+            raise Stop(LIMIT)
         budget[0] -= 1
     try:
         reply = ask(model, messages(model, name, source))
@@ -347,6 +367,7 @@ def rewrite(p, model, cache, ask=cloudflare, budget=None):
         return {"model": model, "source": source, "output": "", "name": None, "reason": f"error: {e}"}
     reply = reply if isinstance(reply, str) else ""
     suggested, text = parse(reply)
+    text = finish(text)
     if suggested and norm(suggested) == norm(name):
         suggested = None   # the name it stripped is the one the project already has
     # A name is only offered when the project's name is just its address and
@@ -359,6 +380,62 @@ def rewrite(p, model, cache, ask=cloudflare, budget=None):
              "at": datetime.date.today().isoformat()}
     cache[k] = entry
     return entry
+
+
+# ---------------------------------------------------------------- the build
+
+def apply(projects, ask=None, model=BUILD_MODEL, cache_path=CACHE, log=print, clock=time.monotonic, review_path=REVIEW):
+    """Phase 1, called by build.py: give each eligible project its rewrite.
+    Cached rewrites are used even without a Cloudflare key; new or changed
+    text is sent only when the key is set, up to BUILD_CALLS and BUILD_SECONDS
+    a build. Anything not rewritten keeps the rules-only text. Your edited
+    descriptions are never touched (eligible()), and a name is only taken
+    from the text when the project's name is just its address and you
+    haven't renamed it."""
+    if ask is None and os.environ.get("CF_ACCOUNT_ID") and os.environ.get("CF_AI_TOKEN"):
+        ask = cloudflare
+    cache = load_cache(cache_path)
+    budget = [BUILD_CALLS if ask else 0]
+    start, used, sent, stopped, review = clock(), 0, 0, None, []
+    for p in projects:
+        p.pop("descriptionCity", None)
+        if not eligible(p):
+            continue
+        if clock() - start > BUILD_SECONDS:
+            budget[0] = 0
+        before = budget[0]
+        try:
+            r = rewrite(p, model, cache, ask or cloudflare, budget)   # budget 0 without a key: cache only
+        except Stop as e:
+            if str(e) != LIMIT and not stopped:
+                stopped = str(e)
+            budget[0] = 0
+            continue
+        sent += before - budget[0]
+        if r.get("reason") or not r.get("output"):
+            continue
+        review.append({"id": p.get("id"), "name": p.get("name"), "ai": r["output"], "city": p["description"],
+                       "since": r.get("at") or datetime.date.today().isoformat()})
+        p["descriptionCity"] = p["description"]
+        p["description"] = r["output"]
+        used += 1
+        edited = p.get("edited") or []
+        if r.get("name") and looks_like_address(p.get("name")) and "name" not in edited:
+            p["name"] = r["name"]
+    save_cache(cache, cache_path)
+    for item in review:                     # the name as the site shows it, after any taken from the text
+        item["name"] = next((p.get("name") for p in projects if p.get("id") == item["id"]), item["name"])
+    if review_path:
+        with open(review_path, "w", encoding="utf-8") as f:
+            review.sort(key=lambda x: (x["name"] or "").lower())
+            review.sort(key=lambda x: x["since"], reverse=True)   # newest first, then by name
+            json.dump(review, f, indent=1, ensure_ascii=False)
+            f.write("\n")
+    note = f"Descriptions: {used} rewritten by {model.split('/')[-1]} ({sent} sent today)"
+    if stopped:
+        note += f"; stopped asking: {stopped}"
+    log(note + ".")
+    return used
 
 
 # ---------------------------------------------------------------- dry run

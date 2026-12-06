@@ -1,8 +1,8 @@
 {
-  "builtAt": "2026-12-06T01:16:14.362388+00:00",
+  "builtAt": "2026-12-06T01:49:08.478924+00:00",
   "sourceDates": {
     "monthlyTables": "2026-08-01",
-    "cityRecords": "2026-12-06T01:16:01+00:00",
+    "cityRecords": "2026-12-06T01:48:44+00:00",
     "weeklyReport": "2026-11-22",
     "zoning": "2026-11-27",
     "transit": "2026-12-05"
@@ -64,9 +64,9 @@
         "homes": 1343
       },
       "Complete": {
-        "projects": 34,
-        "projectHomes": 565,
-        "houses": 107,
+        "projects": 33,
+        "projectHomes": 563,
+        "houses": 109,
         "adus": 30,
         "homes": 702
       },
@@ -241,9 +241,9 @@
           "homes": 42
         },
         "Complete": {
-          "projects": 5,
-          "projectHomes": 11,
-          "houses": 2,
+          "projects": 4,
+          "projectHomes": 9,
+          "houses": 4,
           "adus": 3,
           "homes": 16
         },
@@ -1387,9 +1387,9 @@
           "homes": 455
         },
         "Complete": {
-          "projects": 16,
-          "projectHomes": 329,
-          "houses": 92,
+          "projects": 15,
+          "projectHomes": 327,
+          "houses": 94,
           "adus": 10,
           "homes": 431
         },
@@ -1510,7 +1510,7 @@
       "units": 48,
       "unitsSource": "city weekly permit report",
       "stories": 3,
-      "description": "New 3 story multi-family building and associated site improvements. 24 dwelling units.",
+      "description": "A new three-story multifamily building with 24 homes and associated site improvements.",
       "permitNumbers": [
         "B2513640BLDC",
         "B2513641BLDC",
@@ -1903,6 +1903,7 @@
       ],
       "editedAt": "2026-12-05T08:09:08Z",
       "lastActivity": "2026-07-08",
+      "descriptionCity": "New 3 story multi-family building and associated site improvements. 24 dwelling units.",
       "buildingType": "Apartments",
       "buildingTypeInferred": false,
       "middleHousing": false,
@@ -2199,7 +2200,7 @@
       "units": 1,
       "unitsSource": "city permit map (new homes permitted on the plat's lots)",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 1 new home.",
+      "description": "A two-lot short plat, dividing land for one new home.",
       "permitNumbers": [
         "B2402977BLDR"
       ],
@@ -2348,7 +2349,7 @@
       "units": 1,
       "unitsSource": "city permit map (new homes permitted on the plat's lots)",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 1 new home.",
+      "description": "A two-lot short plat, dividing land for one new home.",
       "permitNumbers": [
         "B2412743BLDR"
       ],
@@ -2631,7 +2632,7 @@
       "units": 36,
       "unitsSource": "city MFTE contract",
       "stories": null,
-      "description": "New Retaining wall for Foothills Multi Family under permit B2316526BLDC.",
+      "description": "A new retaining wall for a multifamily project.",
       "permitNumbers": [
         "B2416602BLDC",
         "B2518123BLDC",
@@ -2798,6 +2799,7 @@
       ],
       "editedAt": "2026-12-04T02:15:35Z",
       "lastActivity": "2025-10-29",
+      "descriptionCity": "New Retaining wall for Foothills Multi Family under permit B2316526BLDC.",
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -3098,7 +3100,7 @@
       "units": 2,
       "unitsSource": "city weekly permit report",
       "stories": null,
-      "description": "New 8 Bedroom Duplex with garage, finished basement, and air conditioning.",
+      "description": "A new duplex with eight bedrooms, a garage, a finished basement, and air conditioning.",
       "permitNumbers": [
         "B2616976BLDR",
         "B2613613DEMO",
@@ -3198,6 +3200,7 @@
         }
       ],
       "lastActivity": "2026-10-22",
+      "descriptionCity": "New 8 Bedroom Duplex with garage, finished basement, and air conditioning.",
       "buildingType": "Duplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -3300,7 +3303,7 @@
       "units": 3,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 3 new homes.",
+      "description": "A two-lot short plat, dividing land for three new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -3426,7 +3429,7 @@
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A two-lot short plat, dividing land for two new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -3562,7 +3565,7 @@
       "units": 4,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A 4-lot short plat, dividing land for 4 new homes.",
+      "description": "A four-lot short plat, dividing land for four new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -3692,7 +3695,7 @@
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A two-lot short plat, dividing land for two new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -3833,7 +3836,7 @@
       "units": 6,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A 6-lot short plat, dividing land for 6 new homes.",
+      "description": "A six-lot short plat, dividing land for six new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -3966,7 +3969,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "New Basement Bathrooms in Duplex (1 per unit) - Owner builder Basement Bathrooms in Duplex (1 per unit) - Owner builder.",
+      "description": "Installation of new basement bathrooms in a duplex, with one bathroom per home.",
       "permitNumbers": [
         "B2619205BLDR",
         "B2619206ELEC",
@@ -4038,6 +4041,7 @@
         }
       ],
       "lastActivity": "2026-12-01",
+      "descriptionCity": "New Basement Bathrooms in Duplex (1 per unit) - Owner builder Basement Bathrooms in Duplex (1 per unit) - Owner builder.",
       "buildingType": "Duplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -4130,7 +4134,7 @@
       "units": 31,
       "unitsSource": "permit description (B2600350BLDC, from an Accela export)",
       "stories": null,
-      "description": "New 3 story, 31 unit active adult apartment building.",
+      "description": "A new three-story active adult apartment building with 31 homes.",
       "permitNumbers": [
         "B2600350",
         "B2600350BLDC"
@@ -4215,6 +4219,7 @@
       ],
       "editedAt": "2026-12-01T08:09:17Z",
       "lastActivity": "2026-01-09",
+      "descriptionCity": "New 3 story, 31 unit active adult apartment building.",
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -4312,7 +4317,7 @@
       "units": null,
       "unitsSource": "",
       "stories": null,
-      "description": "Latinos En Spokane Cultural Center and Housing Rezone from Light Industrial to Planned Industrial. Future development of a 30,000sf building including housing, offices, and community space.",
+      "description": "A rezone from Light Industrial to Planned Industrial for the future development of a 30,000 sq. ft. building including housing, offices, and community space.",
       "permitNumbers": [
         "B25M0052PDEV"
       ],
@@ -4352,6 +4357,7 @@
       "lastActivity": "2025-05-30",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2026-11-30",
+      "descriptionCity": "Latinos En Spokane Cultural Center and Housing Rezone from Light Industrial to Planned Industrial. Future development of a 30,000sf building including housing, offices, and community space.",
       "buildingType": "Not yet known",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -4442,7 +4448,7 @@
       "units": 24,
       "unitsSource": "city monthly permit report (as of 2026-05-31)",
       "stories": 3,
-      "description": "NODO Sinto New 3 story multi-family building with parking and other site improvements. 24 dwelling units.",
+      "description": "A new three-story multifamily building with 24 homes, parking, and site improvements.",
       "permitNumbers": [
         "B2322189BLDC",
         "P2605775SEFC",
@@ -4569,6 +4575,7 @@
         }
       ],
       "lastActivity": "2023-12-20",
+      "descriptionCity": "NODO Sinto New 3 story multi-family building with parking and other site improvements. 24 dwelling units.",
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -5183,7 +5190,7 @@
       "units": 22,
       "unitsSource": "city weekly permit report",
       "stories": 3,
-      "description": "New 3 story, 12 unit apartment building. New 3 story, 10 unit apartment building.",
+      "description": "Two new three-story apartment buildings, one with 12 homes and one with 10 homes.",
       "permitNumbers": [
         "B2604501BLDC",
         "B2604503BLDC",
@@ -5328,6 +5335,7 @@
       ],
       "editedAt": "2026-12-01T07:45:26Z",
       "lastActivity": "2026-03-31",
+      "descriptionCity": "New 3 story, 12 unit apartment building. New 3 story, 10 unit apartment building.",
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -5425,7 +5433,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "New 3 Bedroom SFR - One family house detached with garage, and air conditioning.",
+      "description": "A new three-bedroom detached single-family house with a garage and air conditioning.",
       "permitNumbers": [
         "B2604790BLDR",
         "P2604918SEFC",
@@ -5497,6 +5505,7 @@
         }
       ],
       "lastActivity": "2026-04-06",
+      "descriptionCity": "New 3 Bedroom SFR - One family house detached with garage, and air conditioning.",
       "buildingType": "Duplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -7782,7 +7791,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "New Duplex - Owner Builder 6 Bedroom New Duplex with garage, uncovered deck, covered deck, covered entry area, and air conditioning.",
+      "description": "A new six-bedroom duplex with a garage, an uncovered deck, a covered deck, a covered entry area, and air conditioning.",
       "permitNumbers": [
         "B2609463BLDR",
         "B2617918PLMB",
@@ -7846,6 +7855,7 @@
         }
       ],
       "lastActivity": "2026-06-23",
+      "descriptionCity": "New Duplex - Owner Builder 6 Bedroom New Duplex with garage, uncovered deck, covered deck, covered entry area, and air conditioning.",
       "buildingType": "Duplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -7932,7 +7942,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "New SFR and attached ADU - One family house detached with attached ADU 6 Bedroom New SFR and attached ADU - One family house detached with attached ADU with, and air conditioning.",
+      "description": "A new six-bedroom single-family house with an attached ADU and air conditioning.",
       "permitNumbers": [
         "B2617887BLDR"
       ],
@@ -7980,6 +7990,7 @@
         }
       ],
       "lastActivity": "2026-11-05",
+      "descriptionCity": "New SFR and attached ADU - One family house detached with attached ADU 6 Bedroom New SFR and attached ADU - One family house detached with attached ADU with, and air conditioning.",
       "buildingType": "House + ADU",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -8359,11 +8370,11 @@
       "statusUpdated": "2026-10-29",
       "stageSource": "city permit records: no filings since 2025-04-29 (18 months)",
       "lastVerified": "2026-12-06",
-      "projectType": "Duplex",
+      "projectType": "Conversion or addition",
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "Boone Duplex Uptic Studios will develop the existing law office building into a residential duplex.",
+      "description": "A conversion of an existing law office building into a residential duplex.",
       "permitNumbers": [
         "B25M0046PDEV"
       ],
@@ -8392,7 +8403,7 @@
         {
           "kind": "text",
           "label": "Building type",
-          "value": "Duplex (middle housing)"
+          "value": "Conversion or addition"
         },
         {
           "label": "Housing units",
@@ -8413,9 +8424,10 @@
       "lastActivity": "2025-04-29",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2026-10-29",
-      "buildingType": "Duplex",
+      "descriptionCity": "Boone Duplex Uptic Studios will develop the existing law office building into a residential duplex.",
+      "buildingType": "Conversion or addition",
       "buildingTypeInferred": true,
-      "middleHousing": true,
+      "middleHousing": false,
       "neighborhoodCouncil": "West Central",
       "councilDistrict": 3,
       "parcels": [
@@ -8510,7 +8522,7 @@
       "units": 6,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "Cook St 6-Plex New 6-Plex apartment building.",
+      "description": "A new sixplex apartment building.",
       "permitNumbers": [
         "B26M0109PDEV"
       ],
@@ -8558,6 +8570,7 @@
         }
       ],
       "lastActivity": "2026-10-26",
+      "descriptionCity": "Cook St 6-Plex New 6-Plex apartment building.",
       "buildingType": "Fiveplex or sixplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -9348,7 +9361,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "New Duplex - CHECK BUILDER STATUS 4 Bedroom New Duplex with garage, unfinished basement, covered entry area, and air conditioning.",
+      "description": "A new duplex with four bedrooms, a garage, an unfinished basement, a covered entry area, and air conditioning.",
       "permitNumbers": [
         "B2615612BLDR"
       ],
@@ -9396,6 +9409,7 @@
         }
       ],
       "lastActivity": "2026-10-01",
+      "descriptionCity": "New Duplex - CHECK BUILDER STATUS 4 Bedroom New Duplex with garage, unfinished basement, covered entry area, and air conditioning.",
       "buildingType": "Duplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -9488,7 +9502,7 @@
       "units": 2,
       "unitsSource": "city permit map (new homes permitted on the plat's lots)",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A two-lot short plat, dividing land for two new homes.",
       "permitNumbers": [
         "B2607455BLDR",
         "B2615418BLDR"
@@ -10370,7 +10384,7 @@
       "units": 101,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
       "stories": 4,
-      "description": "Pacific and Perry Multi-Family Building A is a 4-story double-loaded corridor building containing 70 dwelling units. Building B is a 4-story walk-up apartment building containing 31 dwelling units. All existing structures will be demolished. Alleyway and East 2nd (upper) Ave will receive street improvements.",
+      "description": "A new four-story Building A with 70 homes and a four-story Building B walk-up with 31 homes, plus demolition of all existing structures and street improvements to the alleyway and E. 2nd Ave.",
       "permitNumbers": [
         "B25M0033PDEV",
         "B2600902DEMO",
@@ -10457,6 +10471,7 @@
       "lastActivity": "2025-03-25",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2026-09-25",
+      "descriptionCity": "Pacific and Perry Multi-Family Building A is a 4-story double-loaded corridor building containing 70 dwelling units. Building B is a 4-story walk-up apartment building containing 31 dwelling units. All existing structures will be demolished. Alleyway and East 2nd (upper) Ave will receive street improvements.",
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -10554,7 +10569,7 @@
       "units": 4,
       "unitsSource": "edited by hand on 2026-12-05",
       "stories": null,
-      "description": "4111 Longfellow Multifamily Install 145ft and place 4 houses in phase 1 while the existing manufactured home remains. Remove shop currently on property. A possible second phase would remove the existing manufactured home and add 2-4 additional homes.",
+      "description": "Phase 1 includes installing 145ft and placing four homes while the existing manufactured home remains and the current shop is removed. A possible second phase would remove the manufactured home and add two to four additional homes.",
       "permitNumbers": [
         "B26M0099PDEV",
         "B2616139DEMO",
@@ -10630,6 +10645,7 @@
       ],
       "editedAt": "2026-12-05T08:35:21Z",
       "lastActivity": "2026-10-28",
+      "descriptionCity": "4111 Longfellow Multifamily Install 145ft and place 4 houses in phase 1 while the existing manufactured home remains. Remove shop currently on property. A possible second phase would remove the existing manufactured home and add 2-4 additional homes.",
       "buildingType": "Triplex or fourplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -10723,7 +10739,7 @@
       "units": 8,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
       "stories": null,
-      "description": "Byers Townhome Development Construction of two 4-plex apartment buildings and a carport.",
+      "description": "Construction of two fourplex apartment buildings and a carport.",
       "permitNumbers": [
         "B25M0025PDEV",
         "P2604865SEPL",
@@ -10789,6 +10805,7 @@
       "lastActivity": "2025-03-21",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2026-09-21",
+      "descriptionCity": "Byers Townhome Development Construction of two 4-plex apartment buildings and a carport.",
       "buildingType": "Townhomes",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -10864,8 +10881,8 @@
       "address": "1527 E 15th Ave",
       "neighborhood": "Lincoln Heights",
       "parcelId": "",
-      "lat": 47.64180046244,
-      "lng": -117.388100045863,
+      "lat": 47.64185068742678,
+      "lng": -117.38719909341158,
       "status": "Stalled",
       "statusUpdated": "2026-09-21",
       "stageSource": "city permit records: no filings since 2025-03-21 (18 months)",
@@ -10874,7 +10891,7 @@
       "units": 4,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
       "stories": null,
-      "description": "Construction of two, townhome style duplexes with associated storm drainage facilities and wet & dry utilities.",
+      "description": "Construction of two townhouse-style duplexes with associated storm drainage facilities and wet and dry utilities.",
       "permitNumbers": [
         "B25M0026PDEV"
       ],
@@ -10919,6 +10936,7 @@
       "lastActivity": "2025-03-21",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2026-09-21",
+      "descriptionCity": "Construction of two, townhome style duplexes with associated storm drainage facilities and wet & dry utilities.",
       "buildingType": "Townhomes",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -10929,8 +10947,8 @@
       "zoneBase": "R1",
       "zoneGroup": "Residential",
       "zoneName": "Residential",
-      "transitMiles": 0.91,
-      "transitStop": "Grand @ 18th",
+      "transitMiles": 0.94,
+      "transitStop": "29th @ Pittsburg",
       "transitRoutes": [
         "4"
       ],
@@ -10942,11 +10960,11 @@
         "food": 1,
         "nearestGrocery": {
           "name": "Safeway",
-          "miles": 1.1
+          "miles": 1.0
         }
       },
-      "svPano": "yK394ZZXP1pw7kPBMr8l6g",
-      "svHeading": 341,
+      "svPano": "J2VH-JDMtHoYEDgv6tQjlQ",
+      "svHeading": 284,
       "svDate": "2025-05",
       "historicDistrict": "",
       "mfteArea": "STIA",
@@ -11160,7 +11178,7 @@
       "units": 6,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "OT-FIRE-26 4406 W Indian Trail Multi-Family Build a new 4 to 6 unit development to replace a structure destroyed by the Complex Fires.",
+      "description": "A new 4- to 6-unit multifamily development to replace a structure destroyed by the Complex Fires.",
       "permitNumbers": [
         "B26M0095PDEV",
         "B2615671DEMO",
@@ -11232,6 +11250,7 @@
         }
       ],
       "lastActivity": "2026-09-16",
+      "descriptionCity": "OT-FIRE-26 4406 W Indian Trail Multi-Family Build a new 4 to 6 unit development to replace a structure destroyed by the Complex Fires.",
       "buildingType": "Fiveplex or sixplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -11325,7 +11344,7 @@
       "units": 3,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "Riverview Apartments Demo existing SFR and triplex - replace with apartments.",
+      "description": "A demolition of an existing single-family house and triplex to be replaced with apartments.",
       "permitNumbers": [
         "B26M0097PDEV",
         "B2616539RFSW"
@@ -11381,6 +11400,7 @@
         }
       ],
       "lastActivity": "2026-09-16",
+      "descriptionCity": "Riverview Apartments Demo existing SFR and triplex - replace with apartments.",
       "buildingType": "Triplex or fourplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -11632,7 +11652,7 @@
       "units": 3,
       "unitsSource": "permit description",
       "stories": 3,
-      "description": "Hamilton Triplex New 3 story triplex with site improvements.",
+      "description": "A new three-story triplex with site improvements.",
       "permitNumbers": [
         "B2614510BLDC"
       ],
@@ -11685,6 +11705,7 @@
         }
       ],
       "lastActivity": "2026-09-15",
+      "descriptionCity": "Hamilton Triplex New 3 story triplex with site improvements.",
       "buildingType": "Triplex or fourplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -11923,7 +11944,7 @@
       "units": 76,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
       "stories": 4,
-      "description": "Garden Springs Housing Construction of a R-2 housing project composed of one below grade parking level, one on grade parking level and building lobby, and 4 stories of R-2 residential. Site development includes site improvements to create a \"campus\" with existing adjacent office building.",
+      "description": "A new R-2 housing project with four stories of R-2 residential, one below-grade parking level, one on-grade parking level, and a building lobby, plus site improvements to create a campus with an existing adjacent office building.",
       "permitNumbers": [
         "B25M0021PDEV"
       ],
@@ -11978,6 +11999,7 @@
       "lastActivity": "2025-03-06",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2026-09-06",
+      "descriptionCity": "Garden Springs Housing Construction of a R-2 housing project composed of one below grade parking level, one on grade parking level and building lobby, and 4 stories of R-2 residential. Site development includes site improvements to create a \"campus\" with existing adjacent office building.",
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -12075,7 +12097,7 @@
       "units": 22,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "Two Main Suites 10,000sf of hotel remodel (22 units).",
+      "description": "A 10,000 sq. ft. hotel remodel with 22 homes.",
       "permitNumbers": [
         "B25M0016PDEV",
         "B2410184BLDC",
@@ -12149,6 +12171,7 @@
       "lastActivity": "2025-03-03",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2026-09-03",
+      "descriptionCity": "Two Main Suites 10,000sf of hotel remodel (22 units).",
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -12246,7 +12269,7 @@
       "units": 8,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "F Street Multi Family New construction 6-8 units, whatever density will allow.",
+      "description": "New construction of a multifamily building with six to eight homes.",
       "permitNumbers": [
         "B26M0091PDEV"
       ],
@@ -12294,6 +12317,7 @@
         }
       ],
       "lastActivity": "2026-09-03",
+      "descriptionCity": "F Street Multi Family New construction 6-8 units, whatever density will allow.",
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -12383,7 +12407,7 @@
       "units": 4,
       "unitsSource": "edited by hand on 2026-12-01",
       "stories": null,
-      "description": "New construction of four (4), three-story townhouse units.",
+      "description": "A new construction of four three-story townhouses.",
       "permitNumbers": [
         "B25M0017PDEV"
       ],
@@ -12435,6 +12459,7 @@
       "lastActivity": "2025-03-03",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2026-09-03",
+      "descriptionCity": "New construction of four (4), three-story townhouse units.",
       "buildingType": "Townhomes",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -12528,7 +12553,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "New Duplex - Owner Builder 6 Bedroom New Duplex with, covered entry area, and air conditioning.",
+      "description": "A new six-bedroom duplex with a covered entry area and air conditioning.",
       "permitNumbers": [
         "B2609293BLDR",
         "Z26-339BLA",
@@ -12611,6 +12636,7 @@
         "finalDate": ""
       },
       "lastActivity": "2026-06-21",
+      "descriptionCity": "New Duplex - Owner Builder 6 Bedroom New Duplex with, covered entry area, and air conditioning.",
       "buildingType": "Townhomes",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -14230,7 +14256,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "New Duplex Duplex with 4 bedrooms.",
+      "description": "A new duplex with four bedrooms.",
       "permitNumbers": [
         "B2605678BLDR",
         "P2603948SEFC",
@@ -14330,6 +14356,7 @@
       ],
       "editedAt": "2026-12-01T07:51:50Z",
       "lastActivity": "2026-04-20",
+      "descriptionCity": "New Duplex Duplex with 4 bedrooms.",
       "buildingType": "Duplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -14429,7 +14456,7 @@
       "units": 20,
       "unitsSource": "city weekly permit report",
       "stories": 4,
-      "description": "New 20 Unit Multifamily Building, 4 stories above grade.",
+      "description": "A new 20-home multifamily building with four stories above grade.",
       "permitNumbers": [
         "B2603763BLDC",
         "B25M0094PDEV",
@@ -14666,6 +14693,7 @@
         "url": "https://static.spokanecity.org/documents/officialgazettes/2025/11/official-gazette-2025-11-26.pdf"
       },
       "lastActivity": "2026-09-17",
+      "descriptionCity": "New 20 Unit Multifamily Building, 4 stories above grade.",
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -14781,7 +14809,7 @@
       "units": 18,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
       "stories": null,
-      "description": "New Construction of a 3-story type VB R-2 Multi-Family building (18 dwelling units) with parking and other site improvements.",
+      "description": "A new three-story multifamily building with 18 homes, parking, and site improvements.",
       "permitNumbers": [
         "B2402843BLDC"
       ],
@@ -14856,6 +14884,7 @@
       "lastActivity": "2024-02-21",
       "stalledFrom": "Applied",
       "stalledSince": "2026-08-08",
+      "descriptionCity": "New Construction of a 3-story type VB R-2 Multi-Family building (18 dwelling units) with parking and other site improvements.",
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -14957,12 +14986,12 @@
       "permitNumbers": [
         "B2515401BLDC",
         "B2515403BLDC",
-        "P2604653WTAP",
-        "P2604654WMTR",
-        "P2604655SEFC",
         "P2604656SEFC",
         "P2604657WTAP",
         "P2604658WMTR",
+        "P2604653WTAP",
+        "P2604654WMTR",
+        "P2604655SEFC",
         "B2612205ELEC",
         "B2613860PLMB",
         "B2613861MECH",
@@ -14986,27 +15015,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BCN&capID2=00000&capID3=00413&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "P2604653WTAP",
-          "type": "Water Tap Permit",
-          "status": "Issued",
-          "opened": "2026-08-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00430&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604654WMTR",
-          "type": "Water Meter Permit",
-          "status": "Issued",
-          "opened": "2026-08-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00266&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604655SEFC",
-          "type": "Sewer Full Connect",
-          "status": "Issued",
-          "opened": "2026-08-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01712&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "P2604656SEFC",
           "type": "Sewer Full Connect",
           "status": "Pending",
@@ -15026,6 +15034,27 @@
           "status": "Pending",
           "opened": "2026-08-14",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00267&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604653WTAP",
+          "type": "Water Tap Permit",
+          "status": "Issued",
+          "opened": "2026-08-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00430&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604654WMTR",
+          "type": "Water Meter Permit",
+          "status": "Issued",
+          "opened": "2026-08-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00266&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604655SEFC",
+          "type": "Sewer Full Connect",
+          "status": "Issued",
+          "opened": "2026-08-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01712&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2612205ELEC",
@@ -15238,7 +15267,7 @@
       "units": 156,
       "unitsSource": "electrical permit description",
       "stories": null,
-      "description": "New drive through restaurant.",
+      "description": "A new drive-through restaurant.",
       "permitNumbers": [
         "B26M0040PDEV",
         "B26M0041PDEV",
@@ -15438,6 +15467,7 @@
         }
       ],
       "lastActivity": "2026-08-05",
+      "descriptionCity": "New drive through restaurant.",
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -15692,7 +15722,7 @@
       "units": 3,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "720 S Lincoln Place Duplex to Triplex COU Convert unfinished basement of duplex into a separate unit (triplex).",
+      "description": "A change of use to convert the unfinished basement of a duplex into a separate unit, creating a triplex.",
       "permitNumbers": [
         "B25M0006PDEV",
         "B2421622MECH",
@@ -15774,6 +15804,7 @@
       "lastActivity": "2025-01-31",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2026-07-31",
+      "descriptionCity": "720 S Lincoln Place Duplex to Triplex COU Convert unfinished basement of duplex into a separate unit (triplex).",
       "buildingType": "Conversion or addition",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -15871,7 +15902,7 @@
       "units": 82,
       "unitsSource": "city weekly permit report",
       "stories": 4,
-      "description": "New 4 story, 82 unit independent senior housing building.",
+      "description": "A new four-story independent senior housing building with 82 homes.",
       "permitNumbers": [
         "B2600346BLDC",
         "B25M0044PDEV",
@@ -16003,6 +16034,7 @@
       ],
       "editedAt": "2026-12-01T08:04:36Z",
       "lastActivity": "2026-01-09",
+      "descriptionCity": "New 4 story, 82 unit independent senior housing building.",
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -16668,7 +16700,7 @@
       "units": 9,
       "unitsSource": "edited by hand on 2026-12-01",
       "stories": null,
-      "description": "Nine-unit walk-up style apartment building.",
+      "description": "A nine-unit walk-up apartment building.",
       "permitNumbers": [
         "B25M0002PDEV"
       ],
@@ -16720,6 +16752,7 @@
       "lastActivity": "2025-01-14",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2026-07-14",
+      "descriptionCity": "Nine-unit walk-up style apartment building.",
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -16811,7 +16844,7 @@
       "units": 47,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
       "stories": 4,
-      "description": "New 4 story 47 unit multifamily apartment building with a fire suppression system.",
+      "description": "A new four-story multifamily apartment building with 47 homes and a fire suppression system.",
       "permitNumbers": [
         "B2512924BLDC",
         "B2512925BLDC",
@@ -16973,6 +17006,7 @@
         "url": "https://static.spokanecity.org/documents/officialgazettes/2025/09/official-gazette-2025-09-10.pdf"
       },
       "lastActivity": "2025-08-01",
+      "descriptionCity": "New 4 story 47 unit multifamily apartment building with a fire suppression system.",
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -17784,7 +17818,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "New Duplex- 2230 & 2232 W York Ave. Duplex added to the rear yard of an existing residence. The scope of work includes full construction and site development as depicted in the plans and specifications.",
+      "description": "A new duplex at 2230 & 2232 W York Ave. added to the rear yard of an existing residence.",
       "permitNumbers": [
         "B2602761BLDR",
         "P2503602SERE",
@@ -17896,6 +17930,7 @@
         }
       ],
       "lastActivity": "2026-02-25",
+      "descriptionCity": "New Duplex- 2230 & 2232 W York Ave. Duplex added to the rear yard of an existing residence. The scope of work includes full construction and site development as depicted in the plans and specifications.",
       "buildingType": "Duplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -18237,7 +18272,7 @@
       "units": 8,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 9-lot short plat, dividing land for 8 new homes.",
+      "description": "A nine-lot short plat, dividing land for eight new homes.",
       "permitNumbers": [
         "B2609428BLDR"
       ],
@@ -18386,7 +18421,7 @@
       "units": 2,
       "unitsSource": "city weekly permit report",
       "stories": null,
-      "description": "New 6 Bedroom Duplex - Apartment building 2 units with garage, covered entry area, and air conditioning.",
+      "description": "A new duplex apartment building with six bedrooms, two homes, a garage, a covered entry area, and air conditioning.",
       "permitNumbers": [
         "B2604346BLDR",
         "P2602907SEFC",
@@ -18505,6 +18540,7 @@
         }
       ],
       "lastActivity": "2026-09-01",
+      "descriptionCity": "New 6 Bedroom Duplex - Apartment building 2 units with garage, covered entry area, and air conditioning.",
       "buildingType": "Duplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -18615,7 +18651,7 @@
       "units": 12,
       "unitsSource": "edited by hand on 2026-12-01",
       "stories": null,
-      "description": "New construction of 12 - 13 apartment units with a mix of single story and townhouses consisting of one and two bedrooms. The design is centered around the Casa Grande with amenities for the residents of the complex with both indoor and outdoor spaces.",
+      "description": "A new construction of 12 to 13 apartment homes, including a mix of single-story homes and townhouses with one and two bedrooms.",
       "permitNumbers": [
         "B24M0152PDEV"
       ],
@@ -18667,6 +18703,7 @@
       "lastActivity": "2024-12-20",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2026-06-20",
+      "descriptionCity": "New construction of 12 - 13 apartment units with a mix of single story and townhouses consisting of one and two bedrooms. The design is centered around the Casa Grande with amenities for the residents of the complex with both indoor and outdoor spaces.",
       "buildingType": "Townhomes",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -18758,7 +18795,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "New Duplex - detached- 382 E 8th Ave Unit A & B-URBAN EMPIRE HOMES LLC The construction of Duplex in the rear yard of an existing residence. The scope includes construction and site developments as depicted in the plans and specifications.",
+      "description": "A new detached duplex in the rear yard of an existing residence, including site developments.",
       "permitNumbers": [
         "B2602760BLDR",
         "P2602073WTAP",
@@ -18878,6 +18915,7 @@
         }
       ],
       "lastActivity": "2026-06-19",
+      "descriptionCity": "New Duplex - detached- 382 E 8th Ave Unit A & B-URBAN EMPIRE HOMES LLC The construction of Duplex in the rear yard of an existing residence. The scope includes construction and site developments as depicted in the plans and specifications.",
       "buildingType": "Duplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -18979,7 +19017,7 @@
       "units": 5,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
       "stories": null,
-      "description": "Buckeye Townhouses 5 townhouses with single car garages and alley access.",
+      "description": "Five townhouses with single car garages and alley access.",
       "permitNumbers": [
         "B24M0151PDEV"
       ],
@@ -19029,6 +19067,7 @@
       "lastActivity": "2024-12-16",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2026-06-16",
+      "descriptionCity": "Buckeye Townhouses 5 townhouses with single car garages and alley access.",
       "buildingType": "Townhomes",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -19126,7 +19165,7 @@
       "units": null,
       "unitsSource": "",
       "stories": null,
-      "description": "914 W Nora Townhouses Remove existing residence, construct new townhouses (2) with parking.",
+      "description": "Removal of an existing residence to construct two new townhouses with parking.",
       "permitNumbers": [
         "B24M0148PDEV"
       ],
@@ -19171,6 +19210,7 @@
       "lastActivity": "2024-12-11",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2026-06-11",
+      "descriptionCity": "914 W Nora Townhouses Remove existing residence, construct new townhouses (2) with parking.",
       "buildingType": "Townhomes",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -19608,7 +19648,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "New Duplex - Owner Builder 6 Bedroom New Duplex with garage, covered deck, and air conditioning. Becirovic Short Plat Dividing parcel 35342.1121 into 2 parcels, and splitting the currently under construction duplex into 2 units.",
+      "description": "A short plat dividing parcel 35342.1121 into two parcels and splitting a duplex under construction into two homes. The new duplex includes six bedrooms, a garage, a covered deck, and air conditioning.",
       "permitNumbers": [
         "B2508146BLDR",
         "B26M0065PDEV",
@@ -19760,6 +19800,7 @@
         }
       ],
       "lastActivity": "2026-06-08",
+      "descriptionCity": "New Duplex - Owner Builder 6 Bedroom New Duplex with garage, covered deck, and air conditioning. Becirovic Short Plat Dividing parcel 35342.1121 into 2 parcels, and splitting the currently under construction duplex into 2 units.",
       "buildingType": "Duplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -20812,7 +20853,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "Old Fort Dr Duplex Split Split existing duplex from a one owner structure to multiple owner structure.",
+      "description": "A split of an existing duplex from a one-owner structure to a multiple-owner structure.",
       "permitNumbers": [
         "B26M0061PDEV",
         "B2513504MECH"
@@ -20868,6 +20909,7 @@
         }
       ],
       "lastActivity": "2026-05-28",
+      "descriptionCity": "Old Fort Dr Duplex Split Split existing duplex from a one owner structure to multiple owner structure.",
       "buildingType": "Duplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -20955,7 +20997,7 @@
       "units": 4,
       "unitsSource": "city weekly permit report",
       "stories": 2,
-      "description": "New construction for a single building 2 story - fourplex.",
+      "description": "A new two-story fourplex.",
       "permitNumbers": [
         "B2506988BLDC",
         "P2602015SEFC",
@@ -21127,6 +21169,7 @@
         }
       ],
       "lastActivity": "2026-08-12",
+      "descriptionCity": "New construction for a single building 2 story - fourplex.",
       "buildingType": "Triplex or fourplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -21416,7 +21459,7 @@
       "units": 60,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
       "stories": null,
-      "description": "Baldwin Apartments Combine 3 existing parcels, demo existing buildings on the parcels, construct two apartment buildings on the 3 parcels.",
+      "description": "A combination of three existing parcels, demolition of existing buildings, and construction of two apartment buildings on the three parcels.",
       "permitNumbers": [
         "B24M0146PDEV"
       ],
@@ -21466,6 +21509,7 @@
       "lastActivity": "2024-11-26",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2026-05-26",
+      "descriptionCity": "Baldwin Apartments Combine 3 existing parcels, demo existing buildings on the parcels, construct two apartment buildings on the 3 parcels.",
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -21559,7 +21603,7 @@
       "units": 4,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "1830 E 5th Fourplex New construction. Fourplex.",
+      "description": "A new fourplex.",
       "permitNumbers": [
         "B24M0145PDEV"
       ],
@@ -21609,6 +21653,7 @@
       "lastActivity": "2024-11-25",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2026-05-25",
+      "descriptionCity": "1830 E 5th Fourplex New construction. Fourplex.",
       "buildingType": "Triplex or fourplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -21960,7 +22005,7 @@
       "units": 12,
       "unitsSource": "city monthly permit report (as of 2026-05-31)",
       "stories": 3,
-      "description": "Falls Ave Multi-Family - Building A New 3 - story apartment building with parking and site work. 6 units. Falls Ave Multi-Family - Building B New 3 - story apartment building with parking and site work. 6 units. Falls Ave Multi-Family Two (2) new 3-story multi-family buildings with a total of 10 dwelling units associated parking. Building A (along Falls) would have 6 units and Building B (along Ohio) would have 4 uits.",
+      "description": "Two new three-story multifamily buildings with 10 homes and parking, including a six-home building along Falls Ave. and a four-home building along Ohio St.",
       "permitNumbers": [
         "B2601080BLDC",
         "B2601185BLDC",
@@ -22125,6 +22170,7 @@
         "url": "https://static.spokanecity.org/documents/officialgazettes/2026/03/official-gazette-2026-03-25.pdf"
       },
       "lastActivity": "2026-01-26",
+      "descriptionCity": "Falls Ave Multi-Family - Building A New 3 - story apartment building with parking and site work. 6 units. Falls Ave Multi-Family - Building B New 3 - story apartment building with parking and site work. 6 units. Falls Ave Multi-Family Two (2) new 3-story multi-family buildings with a total of 10 dwelling units associated parking. Building A (along Falls) would have 6 units and Building B (along Ohio) would have 4 uits.",
       "buildingType": "Fiveplex or sixplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -22573,7 +22619,7 @@
       "units": 8,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "New 4 Bedroom, 4 Bathroom Residential Duplex with covered entry.",
+      "description": "A new four-bedroom, four-bathroom residential duplex with a covered entry.",
       "permitNumbers": [
         "B2607209BLDR",
         "B2607210BLDR",
@@ -22741,6 +22787,7 @@
         }
       ],
       "lastActivity": "2026-05-15",
+      "descriptionCity": "New 4 Bedroom, 4 Bathroom Residential Duplex with covered entry.",
       "buildingType": "Duplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -22841,7 +22888,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "Duplex remodel Install of electrical, plumbing, new heating system, insulation, drywall and roofing.",
+      "description": "A duplex remodel including electrical, plumbing, a new heating system, insulation, drywall, and roofing.",
       "permitNumbers": [
         "B2607148BLDR",
         "B2603904DEMO"
@@ -22897,6 +22944,7 @@
         }
       ],
       "lastActivity": "2026-05-14",
+      "descriptionCity": "Duplex remodel Install of electrical, plumbing, new heating system, insulation, drywall and roofing.",
       "buildingType": "Duplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -23221,7 +23269,7 @@
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A two-lot short plat, dividing land for two new homes.",
       "permitNumbers": [
         "B2607116BLDR"
       ],
@@ -23562,7 +23610,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "Mani Duplex New construction, 2 duplexes.",
+      "description": "New construction of two duplexes.",
       "permitNumbers": [
         "B24M0138PDEV"
       ],
@@ -23612,6 +23660,7 @@
       "lastActivity": "2024-11-12",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2026-05-12",
+      "descriptionCity": "Mani Duplex New construction, 2 duplexes.",
       "buildingType": "Duplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -24428,7 +24477,7 @@
       "units": 10,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "Thorpe Property Horizontal and possible vertical construction including design, engineering and all civil/sitework for infrastructure of a new 38 lot subdivision. Build approximately 34 single family homes and 4-5 duplexes if possible.",
+      "description": "A new 38-lot subdivision including design, engineering, and site work for approximately 34 single-family houses and four to five duplexes.",
       "permitNumbers": [
         "B24M0036PDEV",
         "B24M0135PDEV"
@@ -24486,6 +24535,7 @@
       "lastActivity": "2024-10-29",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2026-04-29",
+      "descriptionCity": "Thorpe Property Horizontal and possible vertical construction including design, engineering and all civil/sitework for infrastructure of a new 38 lot subdivision. Build approximately 34 single family homes and 4-5 duplexes if possible.",
       "buildingType": "Duplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -25617,7 +25667,7 @@
       "units": 4,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "Coeur d' Alene Fourplex Two-level fourplex building.",
+      "description": "A two-level fourplex building.",
       "permitNumbers": [
         "B24M0129PDEV",
         "B2422039DEMO",
@@ -25691,6 +25741,7 @@
       "lastActivity": "2024-10-16",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2026-04-16",
+      "descriptionCity": "Coeur d' Alene Fourplex Two-level fourplex building.",
       "buildingType": "Triplex or fourplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -25968,7 +26019,7 @@
       "units": 4,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
       "stories": null,
-      "description": "This project will include but is not limited to: Boundary line adjustments of existing parcels, demolition of existing residential structures and site elements on existing northern properties, preparation and installation of new utilities, new site grading, construction of new townhouse style multi-family dwellings.",
+      "description": "A boundary line adjustment, demolition of existing residential structures and site elements, utility installation, site grading, and construction of new townhouse-style multifamily dwellings.",
       "permitNumbers": [
         "B26M0042PDEV"
       ],
@@ -26025,6 +26076,7 @@
       ],
       "editedAt": "2026-12-04T02:10:48Z",
       "lastActivity": "2026-04-14",
+      "descriptionCity": "This project will include but is not limited to: Boundary line adjustments of existing parcels, demolition of existing residential structures and site elements on existing northern properties, preparation and installation of new utilities, new site grading, construction of new townhouse style multi-family dwellings.",
       "buildingType": "Senior & group living",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -26121,7 +26173,7 @@
       "units": 8,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A 8-lot short plat, dividing land for 8 new homes.",
+      "description": "An eight-lot short plat, dividing land for eight new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -26258,7 +26310,7 @@
       "units": 30,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "Sleep Dentistry - Multifamily New 30 unit apartment building.",
+      "description": "A new 30-home apartment building.",
       "permitNumbers": [
         "B24M0122PDEV",
         "B24M0123PDEV",
@@ -26332,6 +26384,7 @@
       "lastActivity": "2024-10-08",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2026-04-08",
+      "descriptionCity": "Sleep Dentistry - Multifamily New 30 unit apartment building.",
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -26655,7 +26708,7 @@
       "units": 5,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 6-lot short plat, dividing land for 5 new homes.",
+      "description": "A six-lot short plat, dividing land for five new homes.",
       "permitNumbers": [
         "B2604879BLDR"
       ],
@@ -26812,7 +26865,7 @@
       "units": 10,
       "unitsSource": "city weekly permit report, permit description",
       "stories": null,
-      "description": "New 4 Bedroom Duplex with covered entry area.",
+      "description": "A new duplex with four bedrooms and a covered entry area.",
       "permitNumbers": [
         "B2322426BLDR",
         "B2322482BLDR",
@@ -27203,6 +27256,7 @@
         "finalDate": ""
       },
       "lastActivity": "2026-06-01",
+      "descriptionCity": "New 4 Bedroom Duplex with covered entry area.",
       "buildingType": "Townhomes",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -27304,7 +27358,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "New Duplex.",
+      "description": "A new duplex.",
       "permitNumbers": [
         "B2510687BLDR",
         "Z25-460BLA",
@@ -27416,6 +27470,7 @@
         }
       ],
       "lastActivity": "2026-03-26",
+      "descriptionCity": "New Duplex.",
       "buildingType": "Duplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -27502,7 +27557,7 @@
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A two-lot short plat, dividing land for two new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -27639,7 +27694,7 @@
       "units": 29,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
       "stories": null,
-      "description": "McKinley School TI Renovation of the existing McKinley School building into 29 apartment units and a main floor retail use. Staff Comment: Site plan reflects 3 new buildings and site work in addition to the remodel. Future phase.",
+      "description": "A renovation of the existing McKinley School building into 29 homes and a main floor retail use, plus three new buildings and site work.",
       "permitNumbers": [
         "B26M0034PDEV",
         "P2402887PDEV",
@@ -27716,6 +27771,7 @@
         }
       ],
       "lastActivity": "2026-03-27",
+      "descriptionCity": "McKinley School TI Renovation of the existing McKinley School building into 29 apartment units and a main floor retail use. Staff Comment: Site plan reflects 3 new buildings and site work in addition to the remodel. Future phase.",
       "buildingType": "Conversion or addition",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -27813,7 +27869,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "New Duplex - OPN CAPITAL LLC.",
+      "description": "A new duplex.",
       "permitNumbers": [
         "B2512951BLDR",
         "P2600915WTAP",
@@ -27909,6 +27965,7 @@
         }
       ],
       "lastActivity": "2025-08-02",
+      "descriptionCity": "New Duplex - OPN CAPITAL LLC.",
       "buildingType": "Duplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -28004,7 +28061,7 @@
       "units": 8,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
       "stories": 2,
-      "description": "4th & Crest Duplexes Our vision for 4th & Crest is for 2 bedroom, 2-story duplexes, four total, to include detached garages and outdoor space for residents. The outdoor space will provide a gathering place for neighbors with sustainable landscape. The plan will also include 2 ADUs. We imagine the units to blend with the neighborhood architecture to provide tasteful, comfortable homes.",
+      "description": "Four new two-story duplexes with two bedrooms, detached garages, outdoor space, and two ADUs.",
       "permitNumbers": [
         "B24M0116PDEV"
       ],
@@ -28059,6 +28116,7 @@
       "lastActivity": "2024-09-19",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2026-03-19",
+      "descriptionCity": "4th & Crest Duplexes Our vision for 4th & Crest is for 2 bedroom, 2-story duplexes, four total, to include detached garages and outdoor space for residents. The outdoor space will provide a gathering place for neighbors with sustainable landscape. The plan will also include 2 ADUs. We imagine the units to blend with the neighborhood architecture to provide tasteful, comfortable homes.",
       "buildingType": "House + ADU",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -28451,7 +28509,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "New Duplex 6 Bedroom New Duplex with covered deck, and air conditioning.",
+      "description": "A new six-bedroom duplex with a covered deck and air conditioning.",
       "permitNumbers": [
         "B2417372BLDR",
         "P2504655WARE",
@@ -28571,6 +28629,7 @@
         }
       ],
       "lastActivity": "2026-09-29",
+      "descriptionCity": "New Duplex 6 Bedroom New Duplex with covered deck, and air conditioning.",
       "buildingType": "Duplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -28900,7 +28959,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "New Duplex - Owner Builder.",
+      "description": "A new duplex.",
       "permitNumbers": [
         "B2516203BLDR",
         "P2504171SEPL",
@@ -29004,6 +29063,7 @@
         }
       ],
       "lastActivity": "2025-09-26",
+      "descriptionCity": "New Duplex - Owner Builder.",
       "buildingType": "Duplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -29105,11 +29165,11 @@
       "statusUpdated": "2026-03-13",
       "stageSource": "city permit records: no filings since 2024-09-13 (18 months)",
       "lastVerified": "2026-12-06",
-      "projectType": "Townhomes",
+      "projectType": "Triplex or fourplex",
       "units": 8,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "Kodiak Lacey Townhouses Subdivision of existing lot. Build a 4-plex on each lot with shared driveway down the center.",
+      "description": "A unit lot subdivision of an existing lot to build a fourplex on each lot with a shared driveway down the center.",
       "permitNumbers": [
         "B24M0013PDEV",
         "P2400161WARE",
@@ -29172,7 +29232,7 @@
         {
           "kind": "text",
           "label": "Building type",
-          "value": "Townhomes (middle housing)"
+          "value": "Triplex or fourplex (middle housing)"
         },
         {
           "label": "Housing units",
@@ -29226,7 +29286,8 @@
       "lastActivity": "2024-09-13",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2026-03-13",
-      "buildingType": "Townhomes",
+      "descriptionCity": "Kodiak Lacey Townhouses Subdivision of existing lot. Build a 4-plex on each lot with shared driveway down the center.",
+      "buildingType": "Triplex or fourplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
       "neighborhoodCouncil": "Hillyard",
@@ -29490,7 +29551,7 @@
       "units": 30,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
       "stories": 3,
-      "description": "S Freya Multi-Family New 3 Story 30 unit apartment building with leasing office. S. Freya Multi-Family Construction of a 30-unit apartment building with on/off site improvements.",
+      "description": "A new three-story multifamily apartment building with 30 homes, a leasing office, and on/off site improvements.",
       "permitNumbers": [
         "B2404395BLDC",
         "B2404396BLDC",
@@ -29671,6 +29732,7 @@
         }
       ],
       "lastActivity": "2025-11-05",
+      "descriptionCity": "S Freya Multi-Family New 3 Story 30 unit apartment building with leasing office. S. Freya Multi-Family Construction of a 30-unit apartment building with on/off site improvements.",
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -29930,7 +29992,7 @@
       "units": 4,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "1320 W 12th Ave 4-Plex New construction of a 4-unit multi-family building (4x 2BR, ~900SF each) with studio ADU (~560SF) and 2-car detached garage on R-2 zoned lot within the Cannon Streetcar Suburb Historic District. Lot was recently segmented from 1125 S Cedar St.",
+      "description": "A new fourplex multifamily building with four 2BR homes of approximately 900 sq. ft. each, a studio ADU of approximately 560 sq. ft., and a 2-car detached garage.",
       "permitNumbers": [
         "B26M0022PDEV"
       ],
@@ -29978,6 +30040,7 @@
         }
       ],
       "lastActivity": "2026-02-25",
+      "descriptionCity": "1320 W 12th Ave 4-Plex New construction of a 4-unit multi-family building (4x 2BR, ~900SF each) with studio ADU (~560SF) and 2-car detached garage on R-2 zoned lot within the Cannon Streetcar Suburb Historic District. Lot was recently segmented from 1125 S Cedar St.",
       "buildingType": "House + ADU",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -30069,7 +30132,7 @@
       "units": 20,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "The construction of a new 20 unit building that will provide increased access for oncology patients' access to housing during cancer treatment in Spokane. Ten units will be used for short term housing for patients while the other ten units will be rentals intended to be leased to hospitals.",
+      "description": "A new 20-unit building with 10 homes for short-term patient housing and 10 rental homes to be leased to hospitals.",
       "permitNumbers": [
         "B2602644BLDC",
         "B24M0099PDEV"
@@ -30125,6 +30188,7 @@
         }
       ],
       "lastActivity": "2026-02-24",
+      "descriptionCity": "The construction of a new 20 unit building that will provide increased access for oncology patients' access to housing during cancer treatment in Spokane. Ten units will be used for short term housing for patients while the other ten units will be rentals intended to be leased to hospitals.",
       "buildingType": "Senior & group living",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -30428,7 +30492,7 @@
       "units": 6,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
       "stories": null,
-      "description": "910 & 914 Indiana Development Building a triplex on each lot.",
+      "description": "A triplex is being built on each lot at 910 and 914 Indiana.",
       "permitNumbers": [
         "B26M0019PDEV"
       ],
@@ -30476,6 +30540,7 @@
         }
       ],
       "lastActivity": "2026-02-24",
+      "descriptionCity": "910 & 914 Indiana Development Building a triplex on each lot.",
       "buildingType": "Triplex or fourplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -30723,7 +30788,7 @@
       "units": 4,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A 4-lot short plat, dividing land for 4 new homes.",
+      "description": "A four-lot short plat, dividing land for four new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -30861,7 +30926,7 @@
       "units": 64,
       "unitsSource": "edited by hand on 2026-12-01",
       "stories": 2,
-      "description": "007 Project The current parking lot is roughly 90 x 100 ft, and we would like to put a 2 leveled parking garage above that along with apartments/condos above the 2-story garage addition.",
+      "description": "A two-level parking garage addition over a 90 x 100 ft parking lot, with apartments/condos above the two-story garage.",
       "permitNumbers": [
         "B24M0105PDEV",
         "B2504720ELEC"
@@ -30929,6 +30994,7 @@
       "lastActivity": "2024-08-23",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2026-02-23",
+      "descriptionCity": "007 Project The current parking lot is roughly 90 x 100 ft, and we would like to put a 2 leveled parking garage above that along with apartments/condos above the 2-story garage addition.",
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -31026,7 +31092,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "Frederick Ave Duplex/ADU We are proposing to add a small duplex to the existing site. It would be located in the north side of the existing dwelling.",
+      "description": "A new duplex located on the north side of the existing dwelling.",
       "permitNumbers": [
         "B24M0098PDEV"
       ],
@@ -31076,6 +31142,7 @@
       "lastActivity": "2024-08-12",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2026-02-12",
+      "descriptionCity": "Frederick Ave Duplex/ADU We are proposing to add a small duplex to the existing site. It would be located in the north side of the existing dwelling.",
       "buildingType": "House + ADU",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -31173,7 +31240,7 @@
       "units": 24,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
       "stories": 3,
-      "description": "New 24 unit apartment building and attached amenity space with leasing office and bike storage. This building will be 3 stories above grade.",
+      "description": "A new three-story apartment building with 24 homes and attached amenity space, a leasing office, and bike storage.",
       "permitNumbers": [
         "B2602118BLDC",
         "B25M0091PDEV",
@@ -31299,6 +31366,7 @@
         "b2601651sepa-moody-apartments-environmental-checklist.pdf"
       ],
       "lastActivity": "2026-02-12",
+      "descriptionCity": "New 24 unit apartment building and attached amenity space with leasing office and bike storage. This building will be 3 stories above grade.",
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -31407,7 +31475,7 @@
       "units": null,
       "unitsSource": "",
       "stories": null,
-      "description": "Nonstop Tri-Plex The proposed project is to add a primary suite to the existing house about 300sqft. Additionally, we would add three more units to the backside. The units would be two stories each with approximately 1,200sqft.",
+      "description": "A project to add a 300 sq. ft. primary suite to the existing house and three two-story homes of approximately 1,200 sq. ft. each to the backside.",
       "permitNumbers": [
         "B24M0096PDEV"
       ],
@@ -31452,6 +31520,7 @@
       "lastActivity": "2024-08-06",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2026-02-06",
+      "descriptionCity": "Nonstop Tri-Plex The proposed project is to add a primary suite to the existing house about 300sqft. Additionally, we would add three more units to the backside. The units would be two stories each with approximately 1,200sqft.",
       "buildingType": "Triplex or fourplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -31743,23 +31812,23 @@
         "B2510514BLDR",
         "B2510834BLDR",
         "B2510838BLDR",
+        "P2507070SEFC",
+        "P2507072WTAP",
+        "P2507073WTAP",
         "P2507068SEFC",
         "P2507071WTAP",
         "P2507074WMTR",
         "P2507075WMTR",
         "P2507076WMTR",
-        "P2507070SEFC",
-        "P2507072WTAP",
-        "P2507073WTAP",
         "B2601486ELEC",
-        "B2605082MECH",
-        "B2605081MECH",
         "B2605083MECH",
+        "B2605081MECH",
+        "B2605082MECH",
         "B2606350ELEC",
         "B2606351ELEC",
-        "B2607120PLMB",
+        "B2607121PLMB",
         "B2607119PLMB",
-        "B2607121PLMB"
+        "B2607120PLMB"
       ],
       "permits": [
         {
@@ -31782,6 +31851,27 @@
           "status": "Issued",
           "opened": "2025-07-01",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=00752&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2507070SEFC",
+          "type": "Sewer Full Connect",
+          "status": "Final",
+          "opened": "2025-12-29",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PSB&capID2=00000&capID3=02589&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2507072WTAP",
+          "type": "Water Tap Permit",
+          "status": "Final",
+          "opened": "2025-12-29",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00661&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2507073WTAP",
+          "type": "Water Tap Permit",
+          "status": "Final",
+          "opened": "2025-12-29",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00662&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "P2507068SEFC",
@@ -31819,27 +31909,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWM&capID2=00000&capID3=00495&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "P2507070SEFC",
-          "type": "Sewer Full Connect",
-          "status": "Final",
-          "opened": "2025-12-29",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PSB&capID2=00000&capID3=02589&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2507072WTAP",
-          "type": "Water Tap Permit",
-          "status": "Final",
-          "opened": "2025-12-29",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00661&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2507073WTAP",
-          "type": "Water Tap Permit",
-          "status": "Final",
-          "opened": "2025-12-29",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00662&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2601486ELEC",
           "type": "Electrical ePermit-New Bldgs & Addtns",
           "status": "Issued",
@@ -31847,11 +31916,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00542&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2605082MECH",
+          "id": "B2605083MECH",
           "type": "Mechanical Permit",
           "status": "Issued",
           "opened": "2026-04-09",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01379&agencyCode=SPOKANE&IsToShowInspection="
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01380&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2605081MECH",
@@ -31861,11 +31930,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01378&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2605083MECH",
+          "id": "B2605082MECH",
           "type": "Mechanical Permit",
           "status": "Issued",
           "opened": "2026-04-09",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01380&agencyCode=SPOKANE&IsToShowInspection="
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01379&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2606350ELEC",
@@ -31882,11 +31951,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=02305&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2607120PLMB",
+          "id": "B2607121PLMB",
           "type": "Plumbing Permit",
           "status": "Issued",
           "opened": "2026-05-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00425&agencyCode=SPOKANE&IsToShowInspection="
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00426&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2607119PLMB",
@@ -31896,11 +31965,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00424&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2607121PLMB",
+          "id": "B2607120PLMB",
           "type": "Plumbing Permit",
           "status": "Issued",
           "opened": "2026-05-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00426&agencyCode=SPOKANE&IsToShowInspection="
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00425&agencyCode=SPOKANE&IsToShowInspection="
         }
       ],
       "drbFile": "",
@@ -32045,7 +32114,7 @@
       "units": 17,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
       "stories": null,
-      "description": "Dalton Road Townhomes Several groups of attached townhomes.",
+      "description": "Several groups of attached townhouses.",
       "permitNumbers": [
         "B24M0094PDEV"
       ],
@@ -32095,6 +32164,7 @@
       "lastActivity": "2024-07-31",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2026-01-31",
+      "descriptionCity": "Dalton Road Townhomes Several groups of attached townhomes.",
       "buildingType": "Townhomes",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -32185,7 +32255,7 @@
       "units": 4,
       "unitsSource": "permit description",
       "stories": 2,
-      "description": "Oxbow Properties 4 Unit Apartment Building New 2 story 4 unit apartment building.",
+      "description": "A new two-story apartment building with four homes.",
       "permitNumbers": [
         "B2505565BLDC",
         "P2505737SEFC",
@@ -32334,6 +32404,7 @@
         }
       ],
       "lastActivity": "2026-04-02",
+      "descriptionCity": "Oxbow Properties 4 Unit Apartment Building New 2 story 4 unit apartment building.",
       "buildingType": "Triplex or fourplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -32439,7 +32510,7 @@
       "units": 2,
       "unitsSource": "city weekly permit report",
       "stories": null,
-      "description": "New 6 Bedroom Duplex - Apartment building 2 units with, covered entry area, and air conditioning.",
+      "description": "A new duplex apartment building with six bedrooms, two homes, a covered entry area, and air conditioning.",
       "permitNumbers": [
         "B2520929BLDR",
         "P2600381SEFC",
@@ -32539,6 +32610,7 @@
         }
       ],
       "lastActivity": "2025-12-29",
+      "descriptionCity": "New 6 Bedroom Duplex - Apartment building 2 units with, covered entry area, and air conditioning.",
       "buildingType": "Duplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -32639,11 +32711,11 @@
       "statusUpdated": "2026-01-23",
       "stageSource": "city permit records: every building permit is finaled",
       "lastVerified": "2026-12-06",
-      "projectType": "Duplex",
+      "projectType": "Conversion or addition",
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "COU SFR to DUPLEX-Owner Builder COU SFR to DUPLEX - Update Residential House with egress compliant windows, stairs, update finishes throughout. Add 2nd unit in the basement, 2 bedrooms, kitchen, restroom and egress windows.",
+      "description": "A change of use from a single-family house to a duplex. The project includes updating the house with egress compliant windows, stairs, and finishes, plus adding a second unit in the basement with two bedrooms, a kitchen, a restroom, and egress windows.",
       "permitNumbers": [
         "B2601049BLDR",
         "P2506150SERE",
@@ -32728,7 +32800,7 @@
         {
           "kind": "text",
           "label": "Building type",
-          "value": "Duplex (middle housing)"
+          "value": "Conversion or addition"
         },
         {
           "label": "Housing units",
@@ -32747,9 +32819,10 @@
         }
       ],
       "lastActivity": "2026-01-23",
-      "buildingType": "Duplex",
+      "descriptionCity": "COU SFR to DUPLEX-Owner Builder COU SFR to DUPLEX - Update Residential House with egress compliant windows, stairs, update finishes throughout. Add 2nd unit in the basement, 2 bedrooms, kitchen, restroom and egress windows.",
+      "buildingType": "Conversion or addition",
       "buildingTypeInferred": true,
-      "middleHousing": true,
+      "middleHousing": false,
       "neighborhoodCouncil": "Logan",
       "councilDistrict": 1,
       "parcels": [
@@ -32843,7 +32916,7 @@
       "units": 19,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "Cleveland Townhomes Subdivision of seven lots into 19 townhouse units.",
+      "description": "A subdivision of seven lots into 19 townhouses.",
       "permitNumbers": [
         "B26M0006PDEV"
       ],
@@ -32891,6 +32964,7 @@
         }
       ],
       "lastActivity": "2026-01-23",
+      "descriptionCity": "Cleveland Townhomes Subdivision of seven lots into 19 townhouse units.",
       "buildingType": "Townhomes",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -32982,7 +33056,7 @@
       "units": 22,
       "unitsSource": "city monthly permit report (as of 2026-05-31)",
       "stories": null,
-      "description": "Demolition of existing church building. Construction of a new community building to house worship space, childcare/preschool, leasing offices, gathering space, etc. Two three-story buildings with 22 apartments, associated parking, play area, landscaping and site utilities.",
+      "description": "Demolition of an existing church and construction of a new community building with worship space, childcare/preschool, leasing offices, and gathering space. Two three-story buildings include 22 apartments, parking, a play area, landscaping, and site utilities.",
       "permitNumbers": [
         "B24M0090PDEV"
       ],
@@ -33032,6 +33106,7 @@
       "lastActivity": "2024-07-23",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2026-01-23",
+      "descriptionCity": "Demolition of existing church building. Construction of a new community building to house worship space, childcare/preschool, leasing offices, gathering space, etc. Two three-story buildings with 22 apartments, associated parking, play area, landscaping and site utilities.",
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -33641,7 +33716,7 @@
       "units": 1,
       "unitsSource": "city permit map (new homes permitted on the plat's lots)",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 1 new home.",
+      "description": "A two-lot short plat, dividing land for one new home.",
       "permitNumbers": [
         "B2518691BLDR"
       ],
@@ -33776,7 +33851,7 @@
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A two-lot short plat, dividing land for two new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -33906,7 +33981,7 @@
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A two-lot short plat, dividing land for two new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -34037,7 +34112,7 @@
       "units": null,
       "unitsSource": "",
       "stories": null,
-      "description": "East 8th Infill Housing New infill housing of approximately 5000gsf on a R1 zoned lot with an existing single-family home. Attached housing (townhouse style apartments) construction type V-B and governed by the IRC; non-sprinklered.",
+      "description": "New infill housing of approximately 5000gsf on an R1 zoned lot with an existing single-family house, consisting of attached townhouse style apartments.",
       "permitNumbers": [
         "B24M0087PDEV",
         "B2402573RFSW"
@@ -34090,6 +34165,7 @@
       "lastActivity": "2024-07-19",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2026-01-19",
+      "descriptionCity": "East 8th Infill Housing New infill housing of approximately 5000gsf on a R1 zoned lot with an existing single-family home. Attached housing (townhouse style apartments) construction type V-B and governed by the IRC; non-sprinklered.",
       "buildingType": "Townhomes",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -34186,7 +34262,7 @@
       "units": 4,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "New Duplex - URBAN EMPIRE HOMES LLC 4 Bedroom New Duplex with uncovered deck. New Duplex - URBAN EMPIRE HOMES LLC 4 Bedroom New Duplex with covered entry area.",
+      "description": "Two new duplexes, each with four bedrooms, one with an uncovered deck and one with a covered entry area.",
       "permitNumbers": [
         "B2511463BLDR",
         "B2511464BLDR",
@@ -34333,6 +34409,7 @@
         "finalDate": ""
       },
       "lastActivity": "2025-07-10",
+      "descriptionCity": "New Duplex - URBAN EMPIRE HOMES LLC 4 Bedroom New Duplex with uncovered deck. New Duplex - URBAN EMPIRE HOMES LLC 4 Bedroom New Duplex with covered entry area.",
       "buildingType": "Duplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -34641,7 +34718,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "New Duplex - Owner Builder.",
+      "description": "A new duplex.",
       "permitNumbers": [
         "B2515824BLDR",
         "B2600445ELEC",
@@ -34713,6 +34790,7 @@
         }
       ],
       "lastActivity": "2025-09-22",
+      "descriptionCity": "New Duplex - Owner Builder.",
       "buildingType": "Duplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -34812,7 +34890,7 @@
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 1 new home.",
+      "description": "A two-lot short plat, dividing land for one new home.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -34943,7 +35021,7 @@
       "units": 140,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
       "stories": null,
-      "description": "Converting existing hotel into studio apartments and enclosing portico.",
+      "description": "A change of use and addition to convert an existing hotel into studio apartments and enclose a portico.",
       "permitNumbers": [
         "B2510088BLDC"
       ],
@@ -34994,6 +35072,7 @@
       "lastActivity": "2025-06-20",
       "stalledFrom": "Applied",
       "stalledSince": "2025-12-17",
+      "descriptionCity": "Converting existing hotel into studio apartments and enclosing portico.",
       "buildingType": "Conversion or addition",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -35084,7 +35163,7 @@
       "units": 5,
       "unitsSource": "city permit map (new homes permitted on the plat's lots)",
       "stories": null,
-      "description": "A 4-lot short plat, dividing land for 5 new homes.",
+      "description": "A four-lot short plat, dividing land for five new homes.",
       "permitNumbers": [
         "B2514794BLDR",
         "B2514795BLDR",
@@ -35253,170 +35332,6 @@
       "people": []
     },
     {
-      "id": "plat-15th-ave-helena-st",
-      "name": "15th Ave. & Helena St.",
-      "address": "1595 E 15th Ave",
-      "neighborhood": "Lincoln Heights",
-      "parcelId": "35282.2002",
-      "lat": 47.64185068742678,
-      "lng": -117.38719909341158,
-      "status": "Complete",
-      "statusUpdated": "2025-12-10",
-      "stageSource": "city plat map: final plat recorded; 2 building permit(s) on its lots",
-      "lastVerified": "2026-12-06",
-      "units": 2,
-      "unitsSource": "city permit map (new homes permitted on the plat's lots)",
-      "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
-      "permitNumbers": [
-        "B2520241BLDR",
-        "B2520242BLDR"
-      ],
-      "permits": [
-        {
-          "id": "B2520241BLDR",
-          "type": "Residential Building Permit",
-          "status": "CO Final",
-          "opened": "2025-12-10",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=01354&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2520242BLDR",
-          "type": "Residential Building Permit",
-          "status": "CO Final",
-          "opened": "2025-12-10",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=01355&agencyCode=SPOKANE&IsToShowInspection="
-        }
-      ],
-      "drbFile": "",
-      "imageUrl": "",
-      "imageCredit": "",
-      "docUrl": "",
-      "docLabel": "",
-      "sourceUrls": [],
-      "autoAdded": true,
-      "fields": [
-        {
-          "label": "Stage",
-          "value": "Complete",
-          "kind": "text"
-        },
-        {
-          "kind": "text",
-          "label": "Building type",
-          "value": "Short plat (middle housing)"
-        },
-        {
-          "label": "Housing units",
-          "value": "2",
-          "kind": "text"
-        },
-        {
-          "label": "Plat",
-          "value": "15th Ave. & Helena St.: 2-lot short plat; final plat recorded Nov. 14, 2025",
-          "kind": "text"
-        },
-        {
-          "label": "Permit application",
-          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=01354&agencyCode=SPOKANE&IsToShowInspection=",
-          "kind": "link"
-        },
-        {
-          "label": "Source",
-          "value": "City of Spokane permit and plat maps",
-          "kind": "text"
-        }
-      ],
-      "shortPlat": true,
-      "unitsEstimated": false,
-      "plat": {
-        "name": "15th Ave. & Helena St.",
-        "lots": 2,
-        "type": "SP",
-        "finalDate": "2025-11-14"
-      },
-      "buildingType": "Short plat",
-      "buildingTypeInferred": true,
-      "middleHousing": true,
-      "projectType": "Short plat",
-      "neighborhoodCouncil": "Lincoln Heights",
-      "councilDistrict": 2,
-      "parcels": [
-        "35282.2002"
-      ],
-      "acres": 0.09,
-      "homesPerAcre": 22.2,
-      "zone": "R1",
-      "zoneBase": "R1",
-      "zoneGroup": "Residential",
-      "zoneName": "Residential",
-      "transitMiles": 0.94,
-      "transitStop": "29th @ Pittsburg",
-      "transitRoutes": [
-        "4"
-      ],
-      "landValue": 86250,
-      "landValueYear": 2027,
-      "lastSale": {
-        "date": "2026-11-18",
-        "price": 625000,
-        "parcels": 1,
-        "of": 1
-      },
-      "walk": {
-        "grocery": 0,
-        "school": 1,
-        "park": 2,
-        "library": 0,
-        "food": 1,
-        "nearestGrocery": {
-          "name": "Safeway",
-          "miles": 1.0
-        }
-      },
-      "svPano": "J2VH-JDMtHoYEDgv6tQjlQ",
-      "svHeading": 284,
-      "svDate": "2025-05",
-      "historicDistrict": "",
-      "mfteArea": "STIA",
-      "oz2": false,
-      "qct": false,
-      "tract": "53063003100",
-      "tractFacts": {
-        "vintage": "ACS 2020\u20132024",
-        "rows": {
-          "renterShare": {
-            "tract": 0.5454,
-            "city": 0.4117
-          },
-          "rentBurden": {
-            "tract": 0.5697,
-            "city": 0.5291
-          },
-          "popChange": {
-            "tract": 0.0328,
-            "city": 0.0961
-          }
-        }
-      },
-      "fireHazard": 0,
-      "wui": "",
-      "milestones": [
-        {
-          "date": "2025-11-14",
-          "label": "Final plat recorded",
-          "estimated": false
-        },
-        {
-          "date": "2025-11-14",
-          "label": "Final plat recorded",
-          "estimated": false
-        }
-      ],
-      "stageSinceExact": false,
-      "people": []
-    },
-    {
       "id": "city-b2510792bldr",
       "name": "York Duplexes",
       "address": "724 W York Ave",
@@ -35432,7 +35347,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "New Duplex 4 Bedroom New Duplex with covered deck.",
+      "description": "A new four-bedroom duplex with a covered deck.",
       "permitNumbers": [
         "B2510792BLDR",
         "B2508488RFSW",
@@ -35591,6 +35506,7 @@
       ],
       "editedAt": "2026-12-04T07:01:26Z",
       "lastActivity": "2025-12-09",
+      "descriptionCity": "New Duplex 4 Bedroom New Duplex with covered deck.",
       "buildingType": "Duplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -35685,7 +35601,7 @@
       "units": 7,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 8-lot short plat, dividing land for 7 new homes.",
+      "description": "An eight-lot short plat, dividing land for seven new homes.",
       "permitNumbers": [
         "B2603626BLDR",
         "B2603627BLDR",
@@ -35892,7 +35808,7 @@
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 1 new home.",
+      "description": "A two-lot short plat, dividing land for one new home.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -36040,7 +35956,7 @@
       "units": 8,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "Misty Townhomes Four lots with multiple townhomes to be built as a phased development: One (1) 8-unit building; two (2) 3-unit buildings; and one (1) duplex.",
+      "description": "A phased development of four lots with multiple townhouses, including one eight-unit building, two three-unit buildings, and one duplex.",
       "permitNumbers": [
         "B24M0058PDEV",
         "Z24-499BLA"
@@ -36098,6 +36014,7 @@
       "lastActivity": "2024-05-08",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2025-11-08",
+      "descriptionCity": "Misty Townhomes Four lots with multiple townhomes to be built as a phased development: One (1) 8-unit building; two (2) 3-unit buildings; and one (1) duplex.",
       "buildingType": "Townhomes",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -36183,7 +36100,7 @@
       "units": 4,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
       "stories": null,
-      "description": "1804 Boone 4 fee simple homes/townhouses.",
+      "description": "Four fee simple townhouses at 1804 Boone.",
       "permitNumbers": [
         "B24M0057PDEV"
       ],
@@ -36233,6 +36150,7 @@
       "lastActivity": "2024-05-07",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2025-11-07",
+      "descriptionCity": "1804 Boone 4 fee simple homes/townhouses.",
       "buildingType": "Townhomes",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -36324,7 +36242,7 @@
       "units": 16,
       "unitsSource": "edited by hand on 2026-12-04",
       "stories": null,
-      "description": "Cataldo Unit Lot Subdivision Short plat - fee simple lots.",
+      "description": "A Cataldo unit lot subdivision and short plat for fee simple lots.",
       "permitNumbers": [
         "B24M0056PDEV",
         "Z25-305BLA"
@@ -36392,6 +36310,7 @@
       "lastActivity": "2024-05-06",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2025-11-06",
+      "descriptionCity": "Cataldo Unit Lot Subdivision Short plat - fee simple lots.",
       "buildingType": "Townhomes",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -36477,7 +36396,7 @@
       "units": 2,
       "unitsSource": "city weekly permit report",
       "stories": null,
-      "description": "New Duplex 6 bedroom Duplex.",
+      "description": "A new six-bedroom duplex.",
       "permitNumbers": [
         "B2515144BLDR",
         "B25M0047PDEV",
@@ -36553,6 +36472,7 @@
         }
       ],
       "lastActivity": "2025-11-05",
+      "descriptionCity": "New Duplex 6 bedroom Duplex.",
       "buildingType": "Duplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -36898,7 +36818,7 @@
       "units": 6,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "Cleveland Multi-Family 6-unit apartment building with associated onsite wet and dry utilities and storm drainage facilities.",
+      "description": "A new six-unit apartment building with onsite wet and dry utilities and storm drainage facilities.",
       "permitNumbers": [
         "B24M0052PDEV"
       ],
@@ -36948,6 +36868,7 @@
       "lastActivity": "2024-04-30",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2025-10-30",
+      "descriptionCity": "Cleveland Multi-Family 6-unit apartment building with associated onsite wet and dry utilities and storm drainage facilities.",
       "buildingType": "Fiveplex or sixplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -37045,7 +36966,7 @@
       "units": 6,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "Mt Vernon Multi-Family 6-unit apartment building with associated onsite wet & dry utilities and storm drainage facilities.",
+      "description": "A new six-unit apartment building with onsite wet and dry utilities and storm drainage facilities.",
       "permitNumbers": [
         "B24M0053PDEV"
       ],
@@ -37095,6 +37016,7 @@
       "lastActivity": "2024-04-30",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2025-10-30",
+      "descriptionCity": "Mt Vernon Multi-Family 6-unit apartment building with associated onsite wet & dry utilities and storm drainage facilities.",
       "buildingType": "Fiveplex or sixplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -37367,7 +37289,7 @@
       "units": 3,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A 3-lot short plat, dividing land for 3 new homes.",
+      "description": "A three-lot short plat, dividing land for three new homes.",
       "permitNumbers": [
         "B2509711BLDR"
       ],
@@ -37508,7 +37430,7 @@
       "units": 5,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A 5-lot short plat, dividing land for 5 new homes.",
+      "description": "A five-lot short plat, dividing land for five new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -37790,7 +37712,7 @@
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 1 new home.",
+      "description": "A two-lot short plat, dividing land for one new home.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -37921,7 +37843,7 @@
       "units": 18,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
       "stories": null,
-      "description": "Grove On Grand Lot boundary adjustment of 3 parcels, then building three sixplexes similar to recent project at 1517 S Grand Blvd, 18 parking spaces.",
+      "description": "A boundary line adjustment of three parcels to build three sixplexes with 18 parking spaces.",
       "permitNumbers": [
         "B25M0103PDEV"
       ],
@@ -37969,6 +37891,7 @@
         }
       ],
       "lastActivity": "2025-10-14",
+      "descriptionCity": "Grove On Grand Lot boundary adjustment of 3 parcels, then building three sixplexes similar to recent project at 1517 S Grand Blvd, 18 parking spaces.",
       "buildingType": "Fiveplex or sixplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -38062,7 +37985,7 @@
       "units": 2,
       "unitsSource": "city weekly permit report",
       "stories": null,
-      "description": "New 6 Bedroom Duplex - Apartment building 2 units with garage, covered deck, covered entry area, and air conditioning.",
+      "description": "A new six-bedroom duplex apartment building with two homes, a garage, a covered deck, a covered entry area, and air conditioning.",
       "permitNumbers": [
         "B2517162BLDR",
         "P2603214WMTR",
@@ -38173,6 +38096,7 @@
         }
       ],
       "lastActivity": "2026-07-11",
+      "descriptionCity": "New 6 Bedroom Duplex - Apartment building 2 units with garage, covered deck, covered entry area, and air conditioning.",
       "buildingType": "Duplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -38424,7 +38348,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "New townhouse.",
+      "description": "A new townhouse.",
       "permitNumbers": [
         "B2516743BLDR",
         "B2516865BLDR",
@@ -38548,6 +38472,7 @@
       ],
       "editedAt": "2026-12-04T02:20:11Z",
       "lastActivity": "2025-10-08",
+      "descriptionCity": "New townhouse.",
       "buildingType": "Townhomes",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -38646,7 +38571,7 @@
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 1 new home.",
+      "description": "A two-lot short plat, dividing land for one new home.",
       "permitNumbers": [
         "B2604678BLDR",
         "B2604679BLDR"
@@ -38805,7 +38730,7 @@
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A two-lot short plat, dividing land for two new homes.",
       "permitNumbers": [
         "B2403326BLDR"
       ],
@@ -39097,7 +39022,7 @@
       "units": 8,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "Indiana Terrace We want to build two new 4-plexes on 3 lots we currently own.",
+      "description": "Two new fourplexes on three lots.",
       "permitNumbers": [
         "B25M0100PDEV"
       ],
@@ -39145,6 +39070,7 @@
         }
       ],
       "lastActivity": "2025-10-07",
+      "descriptionCity": "Indiana Terrace We want to build two new 4-plexes on 3 lots we currently own.",
       "buildingType": "Triplex or fourplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -40006,7 +39932,7 @@
       "units": 2,
       "unitsSource": "city permit map (a new house and an ADU)",
       "stories": null,
-      "description": "A new house with an accessory dwelling unit.",
+      "description": "A new house with an ADU.",
       "permitNumbers": [
         "B2516447BLDR"
       ],
@@ -40054,6 +39980,7 @@
         }
       ],
       "lastActivity": "2025-10-01",
+      "descriptionCity": "A new house with an accessory dwelling unit.",
       "buildingType": "House + ADU",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -40397,7 +40324,7 @@
       "units": 9,
       "unitsSource": "permit description",
       "stories": 2,
-      "description": "Buth Townhouses 4 New Townhouses, 2 stories above grade. All trade permits to be pulled separately. New Duplex - BUILDING A - OWNER/BUILDER 4 Bedroom New Duplex with garage, covered deck, covered entry area, and air conditioning. New 3 Unit Townhouse - BUILDING B - OWNER/BUILDER 3 Unit Townhouse. Signature Holdings Townhomes New construction 4-unit under new codes. Buth Townhouses 4 new townhouse buildings, 12 units total.",
+      "description": "Four new townhouse buildings with 12 homes, including a four-unit building, a duplex with four bedrooms, a garage, a covered deck, a covered entry area, and air conditioning, and a three-unit townhouse.",
       "permitNumbers": [
         "B2500228BLDC",
         "B2603476BLDR",
@@ -40690,6 +40617,7 @@
         }
       ],
       "lastActivity": "2026-04-24",
+      "descriptionCity": "Buth Townhouses 4 New Townhouses, 2 stories above grade. All trade permits to be pulled separately. New Duplex - BUILDING A - OWNER/BUILDER 4 Bedroom New Duplex with garage, covered deck, covered entry area, and air conditioning. New 3 Unit Townhouse - BUILDING B - OWNER/BUILDER 3 Unit Townhouse. Signature Holdings Townhomes New construction 4-unit under new codes. Buth Townhouses 4 new townhouse buildings, 12 units total.",
       "buildingType": "Townhomes",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -40797,7 +40725,7 @@
       "units": 88,
       "unitsSource": "edited by hand on 2026-12-05",
       "stories": null,
-      "description": "Illinois Assisted Living Conditional Use Permit Conditional Use Permit to construct one, 16-bed Enhanced Service Facility and one 72-bed Enhanced Adult Residential Care building.",
+      "description": "A conditional use permit to construct one 16-bed enhanced service facility and one 72-bed enhanced adult residential care building.",
       "permitNumbers": [
         "B24M0035PDEV",
         "Z24-329CUP3"
@@ -40859,6 +40787,7 @@
       "lastActivity": "2024-03-20",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2025-09-20",
+      "descriptionCity": "Illinois Assisted Living Conditional Use Permit Conditional Use Permit to construct one, 16-bed Enhanced Service Facility and one 72-bed Enhanced Adult Residential Care building.",
       "buildingType": "Senior & group living",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -40949,7 +40878,7 @@
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A two-lot short plat, dividing land for two new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -41489,7 +41418,7 @@
       "units": null,
       "unitsSource": "",
       "stories": null,
-      "description": "Cottage Homes Development and construction of 8 cottage style homes.",
+      "description": "Development and construction of eight cottage style homes.",
       "permitNumbers": [
         "B25M0086PDEV",
         "P2603027PDEV",
@@ -41556,6 +41485,7 @@
         }
       ],
       "lastActivity": "2025-08-26",
+      "descriptionCity": "Cottage Homes Development and construction of 8 cottage style homes.",
       "buildingType": "Cottage housing",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -41641,7 +41571,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "New Duplex - Owner Builder.",
+      "description": "A new duplex.",
       "permitNumbers": [
         "B2514195BLDR"
       ],
@@ -41689,6 +41619,7 @@
         }
       ],
       "lastActivity": "2025-08-22",
+      "descriptionCity": "New Duplex - Owner Builder.",
       "buildingType": "Duplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -42069,7 +42000,7 @@
       "units": 6,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
       "stories": null,
-      "description": "Providence Ave Townhomes Demolish existing dilapidated single-family home. Build new 6 townhome building.",
+      "description": "A demolition of an existing single-family house to build a new six-unit townhouses building.",
       "permitNumbers": [
         "B25M0076PDEV",
         "B2600930DEMO",
@@ -42149,6 +42080,7 @@
         }
       ],
       "lastActivity": "2025-07-21",
+      "descriptionCity": "Providence Ave Townhomes Demolish existing dilapidated single-family home. Build new 6 townhome building.",
       "buildingType": "Townhomes",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -42439,7 +42371,7 @@
       "units": 5,
       "unitsSource": "city weekly permit report, permit description",
       "stories": null,
-      "description": "New 1952 sq. ft. Duplex with garages, A/C and covered decks. (Being built on lot with a separate triplex)",
+      "description": "A new 1,952 sq. ft. duplex with garages, A/C, and covered decks, built on a lot with a separate triplex.",
       "permitNumbers": [
         "B2419730BLDC",
         "B2512139BLDR",
@@ -42626,6 +42558,7 @@
         "url": "https://static.spokanecity.org/documents/officialgazettes/2024/05/official-gazette-2024-05-01.pdf"
       },
       "lastActivity": "2025-07-21",
+      "descriptionCity": "New 1952 sq. ft. Duplex with garages, A/C and covered decks. (Being built on lot with a separate triplex)",
       "buildingType": "Conversion or addition",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -44750,7 +44683,7 @@
       "units": 4,
       "unitsSource": "city MFTE contract",
       "stories": null,
-      "description": "Courtland Cottages Develop and build triplex on bare land.",
+      "description": "A triplex to be built on bare land.",
       "permitNumbers": [
         "B25M0061PDEV"
       ],
@@ -44827,6 +44760,7 @@
         "url": "https://static.spokanecity.org/documents/officialgazettes/2026/02/official-gazette-2026-02-04.pdf"
       },
       "lastActivity": "2025-06-17",
+      "descriptionCity": "Courtland Cottages Develop and build triplex on bare land.",
       "buildingType": "Cottage housing",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -45116,7 +45050,7 @@
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 1 new home.",
+      "description": "A two-lot short plat, dividing land for one new home.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -45249,7 +45183,7 @@
       "units": 36,
       "unitsSource": "city monthly permit report (as of 2026-05-31)",
       "stories": null,
-      "description": "Tear down existing 3-story medical office building. Construct new 3-story apartment building. Adapt existing west parking and provide new parking on east side.",
+      "description": "A new three-story apartment building replaces an existing three-story medical office building, with adaptations to the west parking and new parking on the east side.",
       "permitNumbers": [
         "B23M0147PDEV"
       ],
@@ -45299,6 +45233,7 @@
       "lastActivity": "2023-11-03",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2025-05-03",
+      "descriptionCity": "Tear down existing 3-story medical office building. Construct new 3-story apartment building. Adapt existing west parking and provide new parking on east side.",
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -45690,7 +45625,7 @@
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A two-lot short plat, dividing land for two new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -45984,7 +45919,7 @@
       "units": 3,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "Nightmares on Elm Street Develop three townhouses on subject lot.",
+      "description": "Development of three townhouses on the subject lot.",
       "permitNumbers": [
         "B25M0039PDEV",
         "B2615052BLDR"
@@ -46040,6 +45975,7 @@
         }
       ],
       "lastActivity": "2026-09-23",
+      "descriptionCity": "Nightmares on Elm Street Develop three townhouses on subject lot.",
       "buildingType": "Townhomes",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -46288,7 +46224,7 @@
       "units": 4,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "Habitat for Humanity Riverton A unit lot subdivision project with 5 lots proposed. One meter is proposed per lot. The project will require a 4\u201d or 6\u201d public water main installation in Fiske St. Lots B, C, D, and E will be built in phase 1 and will consist of 2 duplexes with zero lot lines (4 units constructed total). Lot A will be built at a future date when financing options become available.",
+      "description": "A unit lot subdivision with five proposed lots and one meter per lot. Phase 1 includes two duplexes with zero lot lines on lots B, C, D, and E, plus a 4\u201d or 6\u201d public water main installation on Fiske St.",
       "permitNumbers": [
         "B25M0035PDEV",
         "P2601381PDEV",
@@ -46388,6 +46324,7 @@
       ],
       "editedAt": "2026-12-06T01:03:26Z",
       "lastActivity": "2026-08-11",
+      "descriptionCity": "Habitat for Humanity Riverton A unit lot subdivision project with 5 lots proposed. One meter is proposed per lot. The project will require a 4\u201d or 6\u201d public water main installation in Fiske St. Lots B, C, D, and E will be built in phase 1 and will consist of 2 duplexes with zero lot lines (4 units constructed total). Lot A will be built at a future date when financing options become available.",
       "buildingType": "Townhomes",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -46478,7 +46415,7 @@
       "units": 4,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A 4-lot short plat, dividing land for 4 new homes.",
+      "description": "A four-lot short plat, dividing land for four new homes.",
       "permitNumbers": [
         "B2504504BLDR"
       ],
@@ -46613,7 +46550,7 @@
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A two-lot short plat, dividing land for two new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -47012,7 +46949,7 @@
       "units": 2,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 3-lot short plat, dividing land for 2 new homes.",
+      "description": "A three-lot short plat, dividing land for two new homes.",
       "permitNumbers": [
         "B2503134BLDR"
       ],
@@ -47156,7 +47093,7 @@
       "units": 64,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
       "stories": 5,
-      "description": "New 5 Story Apartment Building 64 Residences.",
+      "description": "A new five-story apartment building with 64 homes.",
       "permitNumbers": [
         "B2502198BLDC",
         "Z24-186DRB",
@@ -47254,6 +47191,7 @@
         "url": "https://static.spokanecity.org/documents/citycouncil/final-agendas/2025/03/city-council-final-agenda-2025-03-03.pdf"
       },
       "lastActivity": "2025-02-06",
+      "descriptionCity": "New 5 Story Apartment Building 64 Residences.",
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -47647,7 +47585,7 @@
       "units": 195,
       "unitsSource": "city weekly permit report, permit description",
       "stories": 3,
-      "description": "New 3 story 3 unit residential building. New 2 story 4 unit residential building. New 3 story 4 unit residential building.",
+      "description": "Three new residential buildings: a three-story building with three homes, a two-story building with four, and a three-story building with four.",
       "permitNumbers": [
         "B2405741BLDC",
         "B2405742BLDC",
@@ -47728,20 +47666,20 @@
         "B2505287PLMB",
         "B2505518ELEC",
         "B2505580ELEC",
-        "B2505609ELEC",
         "B2505601PLMB",
+        "B2505609ELEC",
         "B2506136ELEC",
         "B2506311PLMB",
         "B2506948ELEC",
         "B2506949ELEC",
         "B2506923PLMB",
         "B2507854MECH",
-        "B2508056MECH",
-        "B2508053MECH",
+        "B2508054MECH",
         "B2508035PLMB",
         "B2508009MECH",
         "B2508055MECH",
-        "B2508054MECH",
+        "B2508053MECH",
+        "B2508056MECH",
         "B2510197PLMB",
         "B2510199PLMB",
         "B2510200PLMB",
@@ -47760,14 +47698,14 @@
         "B2515549ELEC",
         "B2516090ELEC",
         "B2517394ELEC",
-        "B2518501PLMB",
         "B2518502PLMB",
-        "B2518582PLMB",
+        "B2518501PLMB",
         "B2518580PLMB",
-        "B2518979MECH",
+        "B2518582PLMB",
         "B2518981MECH",
-        "B2519049MECH",
+        "B2518979MECH",
         "B2519048MECH",
+        "B2519049MECH",
         "B2519149MECH",
         "B2519150MECH",
         "B2519151MECH",
@@ -48358,18 +48296,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=02190&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2505609ELEC",
-          "type": "Electrical ePermit-New Bldgs & Addtns",
-          "status": "Final",
-          "opened": "2025-04-08",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=02198&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2505601PLMB",
           "type": "Plumbing Permit",
           "status": "Final",
           "opened": "2025-04-08",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00346&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2505609ELEC",
+          "type": "Electrical ePermit-New Bldgs & Addtns",
+          "status": "Final",
+          "opened": "2025-04-08",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=02198&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2506136ELEC",
@@ -48414,18 +48352,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01905&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2508056MECH",
+          "id": "B2508054MECH",
           "type": "Mechanical Permit",
           "status": "Final",
           "opened": "2025-05-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01958&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2508053MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-05-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01955&agencyCode=SPOKANE&IsToShowInspection="
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01956&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2508035PLMB",
@@ -48449,11 +48380,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01957&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2508054MECH",
+          "id": "B2508053MECH",
           "type": "Mechanical Permit",
           "status": "Final",
           "opened": "2025-05-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01956&agencyCode=SPOKANE&IsToShowInspection="
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01955&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2508056MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-05-19",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01958&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2510197PLMB",
@@ -48582,13 +48520,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=06498&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2518501PLMB",
-          "type": "Plumbing Permit",
-          "status": "Final",
-          "opened": "2025-11-05",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01151&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2518502PLMB",
           "type": "Plumbing Permit",
           "status": "Final",
@@ -48596,11 +48527,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01152&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2518582PLMB",
+          "id": "B2518501PLMB",
           "type": "Plumbing Permit",
-          "status": "Issued",
-          "opened": "2025-11-06",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01156&agencyCode=SPOKANE&IsToShowInspection="
+          "status": "Final",
+          "opened": "2025-11-05",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01151&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2518580PLMB",
@@ -48610,11 +48541,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01155&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2518979MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-11-13",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04795&agencyCode=SPOKANE&IsToShowInspection="
+          "id": "B2518582PLMB",
+          "type": "Plumbing Permit",
+          "status": "Issued",
+          "opened": "2025-11-06",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01156&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2518981MECH",
@@ -48624,11 +48555,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04796&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2519049MECH",
+          "id": "B2518979MECH",
           "type": "Mechanical Permit",
           "status": "Final",
-          "opened": "2025-11-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04824&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2025-11-13",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04795&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2519048MECH",
@@ -48636,6 +48567,13 @@
           "status": "Final",
           "opened": "2025-11-14",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04823&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2519049MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-11-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04824&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2519149MECH",
@@ -48944,6 +48882,7 @@
         "finalDate": ""
       },
       "lastActivity": "2026-05-11",
+      "descriptionCity": "New 3 story 3 unit residential building. New 2 story 4 unit residential building. New 3 story 4 unit residential building.",
       "buildingType": "Fiveplex or sixplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -49046,7 +48985,7 @@
       "units": 36,
       "unitsSource": "permit description",
       "stories": 12,
-      "description": "Falls Tower New multifamily residential building with 12 stories above grade, 1 partial level below grade, 36 residential units.",
+      "description": "A new multifamily residential building with 12 stories above grade, one partial level below grade, and 36 homes.",
       "permitNumbers": [
         "B2500821BLDC",
         "B2517848BLDC",
@@ -49243,6 +49182,7 @@
         }
       ],
       "lastActivity": "2025-10-23",
+      "descriptionCity": "Falls Tower New multifamily residential building with 12 stories above grade, 1 partial level below grade, 36 residential units.",
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -49480,7 +49420,7 @@
       "units": 4,
       "unitsSource": "permit description",
       "stories": 2,
-      "description": "Boswell 4-Plex New 2 story 5,122 sq. ft. apartment building.",
+      "description": "A new two-story fourplex apartment building with 5,122 sq. ft.",
       "permitNumbers": [
         "B2422146BLDC",
         "B23M0069PDEV"
@@ -49545,6 +49485,7 @@
       ],
       "editedAt": "2026-12-05T19:45:57Z",
       "lastActivity": "2024-12-13",
+      "descriptionCity": "Boswell 4-Plex New 2 story 5,122 sq. ft. apartment building.",
       "buildingType": "Triplex or fourplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -49942,7 +49883,7 @@
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 1 new home.",
+      "description": "A two-lot short plat, dividing land for one new home.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -50068,7 +50009,7 @@
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 1 new home.",
+      "description": "A two-lot short plat, dividing land for one new home.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -50205,7 +50146,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "New Duplex - Detached Building with 2 units -SUPERIOR HOMES INC 8 Bedroom New Duplex - detached building with 2 units. Each unit has an attached garage, uncovered deck, covered entry area, and air conditioning. Separate permits required for any electrical, mechanical, or plumbing work.",
+      "description": "A new detached duplex with eight bedrooms. Each home has an attached garage, uncovered deck, covered entry area, and air conditioning.",
       "permitNumbers": [
         "B2406272BLDR",
         "P2404517WMTR",
@@ -50341,6 +50282,7 @@
         }
       ],
       "lastActivity": "2024-04-16",
+      "descriptionCity": "New Duplex - Detached Building with 2 units -SUPERIOR HOMES INC 8 Bedroom New Duplex - detached building with 2 units. Each unit has an attached garage, uncovered deck, covered entry area, and air conditioning. Separate permits required for any electrical, mechanical, or plumbing work.",
       "buildingType": "Duplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -50743,7 +50685,7 @@
       "units": 90,
       "unitsSource": "edited by hand on 2026-12-01",
       "stories": null,
-      "description": "The proposed project is to redevelop the interior of the Crescent Building with the exterior facade remaining unchanged due to its historical significance with minor modifications if necessary and acceptable. From a preliminary perspective, the project proposes the development of 5 floors of multifamily units with 21 units on each of Floors 3 and 4, and 15 units on each of floors 5, 6, and 7. The project may include converting the existing unoccupied basement into a parking garage specifically for the proposed residential use with the intent to utilize the existing elevator that services all floors of the building. The existing bathrooms located in the unoccupied basement will be removed.",
+      "description": "A change of use to develop five floors of multifamily homes, including 21 homes on each of floors 3 and 4, and 15 homes on each of floors 5, 6, and 7.",
       "permitNumbers": [
         "B23M0059PDEV"
       ],
@@ -50795,6 +50737,7 @@
       "lastActivity": "2023-04-20",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2024-10-20",
+      "descriptionCity": "The proposed project is to redevelop the interior of the Crescent Building with the exterior facade remaining unchanged due to its historical significance with minor modifications if necessary and acceptable. From a preliminary perspective, the project proposes the development of 5 floors of multifamily units with 21 units on each of Floors 3 and 4, and 15 units on each of floors 5, 6, and 7. The project may include converting the existing unoccupied basement into a parking garage specifically for the proposed residential use with the intent to utilize the existing elevator that services all floors of the building. The existing bathrooms located in the unoccupied basement will be removed.",
       "buildingType": "Conversion or addition",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -50886,7 +50829,7 @@
       "units": 6,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "Ford Apartments 6-unit walk-up style apartment building with associated open space, existing single-family residence to remain - short plat is in the works.",
+      "description": "A six-unit walk-up apartment building with associated open space, where an existing single-family house remains.",
       "permitNumbers": [
         "B24M0130PDEV",
         "Z25-428PSP",
@@ -50966,6 +50909,7 @@
         }
       ],
       "lastActivity": "2025-07-07",
+      "descriptionCity": "Ford Apartments 6-unit walk-up style apartment building with associated open space, existing single-family residence to remain - short plat is in the works.",
       "buildingType": "Fiveplex or sixplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -51365,7 +51309,7 @@
       "units": null,
       "unitsSource": "",
       "stories": null,
-      "description": "Lee St Apartments New 14-unit apartment building with parking and open space.",
+      "description": "A new 14-home apartment building with parking and open space.",
       "permitNumbers": [
         "B24M0121PDEV",
         "B25M0080PDEV",
@@ -51424,6 +51368,7 @@
         }
       ],
       "lastActivity": "2025-08-08",
+      "descriptionCity": "Lee St Apartments New 14-unit apartment building with parking and open space.",
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -51670,7 +51615,7 @@
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A two-lot short plat, dividing land for two new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -52260,7 +52205,7 @@
       "units": 40,
       "unitsSource": "permit description",
       "stories": 4,
-      "description": "New 4 story apartment building. 20 Units.",
+      "description": "A new four-story apartment building with 20 homes.",
       "permitNumbers": [
         "B2415968BLDC",
         "B2415969BLDC",
@@ -52345,6 +52290,7 @@
         }
       ],
       "lastActivity": "2024-09-06",
+      "descriptionCity": "New 4 story apartment building. 20 Units.",
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -52591,7 +52537,7 @@
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A two-lot short plat, dividing land for two new homes.",
       "permitNumbers": [
         "B2413546BLDR"
       ],
@@ -52736,7 +52682,7 @@
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 1 new home.",
+      "description": "A two-lot short plat, dividing land for one new home.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -52866,7 +52812,7 @@
       "units": 3,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 4-lot short plat, dividing land for 3 new homes.",
+      "description": "A four-lot short plat, dividing land for three new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -53291,7 +53237,7 @@
       "units": 3,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 4-lot short plat, dividing land for 3 new homes.",
+      "description": "A four-lot short plat, dividing land for three new homes.",
       "permitNumbers": [
         "B2410427BLDR"
       ],
@@ -53443,7 +53389,7 @@
       "units": 6,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A 6-lot short plat, dividing land for 6 new homes.",
+      "description": "A six-lot short plat, dividing land for six new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -53581,7 +53527,7 @@
       "units": 10,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
       "stories": null,
-      "description": "E Sharp Ave Short plat. Utility connections.",
+      "description": "A short plat on E Sharp Ave with utility connections.",
       "permitNumbers": [
         "B24M0055PDEV",
         "B2603394BLDR",
@@ -53693,6 +53639,7 @@
         }
       ],
       "lastActivity": "2026-03-10",
+      "descriptionCity": "E Sharp Ave Short plat. Utility connections.",
       "buildingType": "Townhomes",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -54076,7 +54023,7 @@
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 1 new home.",
+      "description": "A two-lot short plat, dividing land for one new home.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -54494,7 +54441,7 @@
       "units": 48,
       "unitsSource": "permit description",
       "stories": 3,
-      "description": "Redband MF Phase 2 Bldg C New 3 story 24-unit apartment building with site work. Address updated to 1622 N River Ridge Blvd. Redband MF Phase 2 Bldg D New 3 story 24-unit apartment building with site work. Address updated to 1618 N River Ridge Blvd.",
+      "description": "Two new three-story apartment buildings with 24 homes each and site work.",
       "permitNumbers": [
         "B2404761BLDC",
         "B2404762BLDC",
@@ -54582,6 +54529,7 @@
         "finalDate": ""
       },
       "lastActivity": "2024-03-22",
+      "descriptionCity": "Redband MF Phase 2 Bldg C New 3 story 24-unit apartment building with site work. Address updated to 1622 N River Ridge Blvd. Redband MF Phase 2 Bldg D New 3 story 24-unit apartment building with site work. Address updated to 1618 N River Ridge Blvd.",
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -54672,7 +54620,7 @@
       "units": 4,
       "unitsSource": "city MFTE contract",
       "stories": null,
-      "description": "528 East 2nd Residences Site preparation and installation of four 3-bedroom 2 bath manufactured homes.",
+      "description": "Site preparation and installation of four 3-bedroom, 2-bath manufactured homes.",
       "permitNumbers": [
         "B24M0032PDEV",
         "B25M0049PDEV",
@@ -54917,6 +54865,7 @@
         "url": "https://static.spokanecity.org/documents/officialgazettes/2023/04/official-gazette-2023-04-12.pdf"
       },
       "lastActivity": "2026-10-29",
+      "descriptionCity": "528 East 2nd Residences Site preparation and installation of four 3-bedroom 2 bath manufactured homes.",
       "buildingType": "Triplex or fourplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -55013,7 +54962,7 @@
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A two-lot short plat, dividing land for two new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -55149,7 +55098,7 @@
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 1 new home.",
+      "description": "A two-lot short plat, dividing land for one new home.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -55296,7 +55245,7 @@
       "units": 4,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A 4-lot short plat, dividing land for 4 new homes.",
+      "description": "A four-lot short plat, dividing land for four new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -55437,7 +55386,7 @@
       "units": 1,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A 1-lot short plat, dividing land for 1 new home.",
+      "description": "A one-lot short plat, dividing land for one new home.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -55578,7 +55527,7 @@
       "units": 10,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A 6-lot short plat, dividing land for 10 new homes.",
+      "description": "A six-lot short plat, dividing land for 10 new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -55725,7 +55674,7 @@
       "units": 3,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A 3-lot short plat, dividing land for 3 new homes.",
+      "description": "A three-lot short plat, dividing land for three new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -55867,7 +55816,7 @@
       "units": 2,
       "unitsSource": "permit description",
       "stories": null,
-      "description": "New Duplex - Owner Builder 6 Bedroom New Duplex with bonus room, and air conditioning. OWNER-BUILDER: CANNOT SELL WITHIN YEAR OF ISSUANCE.",
+      "description": "A new six-bedroom duplex with a bonus room and air conditioning.",
       "permitNumbers": [
         "B2321443BLDR",
         "P2401916PDEV"
@@ -55923,6 +55872,7 @@
         }
       ],
       "lastActivity": "2023-12-07",
+      "descriptionCity": "New Duplex - Owner Builder 6 Bedroom New Duplex with bonus room, and air conditioning. OWNER-BUILDER: CANNOT SELL WITHIN YEAR OF ISSUANCE.",
       "buildingType": "Duplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -56019,7 +55969,7 @@
       "units": 3,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A 3-lot short plat, dividing land for 3 new homes.",
+      "description": "A three-lot short plat, dividing land for three new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -56160,7 +56110,7 @@
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A two-lot short plat, dividing land for two new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -56301,7 +56251,7 @@
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 1 new home.",
+      "description": "A two-lot short plat, dividing land for one new home.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -56444,7 +56394,7 @@
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 1 new home.",
+      "description": "A two-lot short plat, dividing land for one new home.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -56585,7 +56535,7 @@
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 2 new homes.",
+      "description": "A two-lot short plat, dividing land for two new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -56729,7 +56679,7 @@
       "units": 60,
       "unitsSource": "city monthly permit report (as of 2022-11-15)",
       "stories": null,
-      "description": "Pre-Development Conference - DEMOLITION OF EXISTING BUILDING; CONSTRUCTION OF NEW 2-STORY, 100% AFFORDABLE HOUSING RESIDENTIAL BUILDING WITH 60 1-BEDROOM LIVING UNITS, RESIDENTIAL-RELATED SPACES (LEASING/OFFICE, COMMON AREAS, UTILITY ROOMS, LAUNDRY), AND EXTERIOR SPACES (OPEN COURTYARD, PARKING STALLS/DRIVE AISLES, PEDESTRIAN WALKWAYS, LANDSCAPING).",
+      "description": "Demolition of an existing building and construction of a new two-story, 100% affordable residential building with 60 one-bedroom homes, residential-related spaces, and exterior spaces.",
       "permitNumbers": [
         "B21M0114PDEV"
       ],
@@ -56785,6 +56735,7 @@
       "lastActivity": "2021-10-01",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2023-04-01",
+      "descriptionCity": "Pre-Development Conference - DEMOLITION OF EXISTING BUILDING; CONSTRUCTION OF NEW 2-STORY, 100% AFFORDABLE HOUSING RESIDENTIAL BUILDING WITH 60 1-BEDROOM LIVING UNITS, RESIDENTIAL-RELATED SPACES (LEASING/OFFICE, COMMON AREAS, UTILITY ROOMS, LAUNDRY), AND EXTERIOR SPACES (OPEN COURTYARD, PARKING STALLS/DRIVE AISLES, PEDESTRIAN WALKWAYS, LANDSCAPING).",
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -56871,7 +56822,7 @@
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
-      "description": "A 2-lot short plat, dividing land for 1 new home.",
+      "description": "A two-lot short plat, dividing land for one new home.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",

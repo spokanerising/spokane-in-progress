@@ -135,4 +135,86 @@ check(D.check("One (1) 8-unit building; two (2) 3-unit buildings.", "One eight-u
 check(D.check("1830 E 5th Fourplex New fourplex.", "A new fourplex at 1830 E. 5th Ave.") is None, "an address kept is fine")
 check(D.check("New 4 unit building.", "A new building with four homes at 1830 E 5th Ave.") == "added number 5, 1830", "an address not in the text is added")
 
+# Phase 1: the build's step.
+check(D.finish("A 10,000sf hotel remodel.") == "A 10,000 sq. ft. hotel remodel.", D.finish("A 10,000sf hotel remodel."))
+check(D.finish("About 30,000 sq ft. of space.") == "About 30,000 sq. ft. of space.", D.finish("About 30,000 sq ft. of space."))
+check(D.finish("A 30,000-square-foot building.") == "A 30,000-square-foot building.", "square-foot left alone")
+import houses
+check(houses.plat_sentence(2, "short plat", 1) == "A two-lot short plat, dividing land for one new home.", houses.plat_sentence(2, "short plat", 1))
+check(houses.plat_sentence(8, "short plat", 8) == "An eight-lot short plat, dividing land for eight new homes.", "an eight")
+check(houses.plat_sentence(11, "unit lot subdivision", 11) == "An 11-lot unit lot subdivision, dividing land for 11 new homes.", "an 11")
+check(all(D.OURS.match(houses.plat_sentence(n, "short plat", n)) for n in (1, 2, 8, 10, 11, 25)), "the model skips the plat sentence")
+
+tmp2 = tempfile.mkdtemp()
+cpath = os.path.join(tmp2, "c.json")
+def build_projects():
+    return [
+        {"id": "a", "name": "1915 N Cook St", "autoAdded": True, "description": "Cook St 6-Plex New 6-Plex apartment building."},
+        {"id": "b", "name": "Mine", "autoAdded": True, "description": "My words.", "edited": ["description"]},
+        {"id": "c", "name": "2 E Main Ave", "autoAdded": True, "description": "New 2 story 4-Unit Townhome."},
+        {"id": "d", "name": "Plat", "autoAdded": True, "description": houses.plat_sentence(2, "short plat", 1)},
+        {"id": "e", "name": "3 W Elm St", "autoAdded": True, "description": "New 2 story 4 unit building.", "edited": ["name"]},
+    ]
+sent = []
+def ask2(model, msgs):
+    sent.append(msgs[-1]["content"])
+    t = msgs[-1]["content"]
+    if "6-Plex" in t:
+        return "NAME: Cook St 6-Plex\nTEXT: A new sixplex apartment building."
+    if "Townhome" in t:
+        return "NAME: none\nTEXT: A new two-story building with six homes."   # wrong number: rejected
+    return "NAME: Elm Fourplex\nTEXT: A new two-story building with four homes."
+ps = build_projects()
+ask3 = ask2
+n = D.apply(ps, ask3, cache_path=cpath, review_path=None, log=lambda *a: None)
+check(n == 2, n)
+check(ps[0]["description"] == "A new sixplex apartment building." and ps[0]["descriptionCity"].startswith("Cook St 6-Plex"), ps[0])
+check(ps[0]["name"] == "Cook St 6-Plex", "a clear name replaces an address-only name")
+check(ps[1]["description"] == "My words." and "descriptionCity" not in ps[1], "your description always wins")
+check(ps[2]["description"] == "New 2 story 4-Unit Townhome." and "descriptionCity" not in ps[2], "a rejected rewrite keeps the city text")
+check(ps[3]["description"].startswith("A two-lot") and len(sent) == 3, "the plat sentence is never sent")
+check(ps[4]["name"] == "3 W Elm St" and ps[4]["description"] == "A new two-story building with four homes.", "your name stays even when the model offers one")
+
+# Next build: everything from the cache, nothing sent, even without a key.
+sent.clear()
+ps = build_projects()
+D.apply(ps, None, cache_path=cpath, review_path=None, log=lambda *a: None)
+check(not sent and ps[0]["description"] == "A new sixplex apartment building.", "cache only without a key")
+# Your later edit wins over an earlier rewrite; clearing it brings the rewrite back.
+ps = build_projects(); ps[0]["description"] = "Typed by Anthony."; ps[0]["edited"] = ["description"]
+D.apply(ps, ask3, cache_path=cpath, review_path=None, log=lambda *a: None)
+check(ps[0]["description"] == "Typed by Anthony." and "descriptionCity" not in ps[0], "edit after the rewrite wins")
+# A stale descriptionCity from a previous build is cleared.
+ps = build_projects(); ps[1]["descriptionCity"] = "old"
+D.apply(ps, None, cache_path=cpath, review_path=None, log=lambda *a: None)
+check("descriptionCity" not in ps[1], "stale city text cleared")
+# Limits: no more than BUILD_CALLS a build; a Cloudflare refusal stops asking but keeps the cache.
+notes = []
+ps = [dict(p, id=str(i), description=f"New {i + 10} unit building.") for i, p in enumerate([build_projects()[2]] * 5)]
+old = D.BUILD_CALLS; D.BUILD_CALLS = 2
+sent.clear()
+D.apply(ps, lambda m, msgs: (sent.append(1), "NAME: none\nTEXT: A new building.")[1], cache_path=os.path.join(tmp2, "c2.json"), review_path=None, log=notes.append)
+D.BUILD_CALLS = old
+check(len(sent) == 2 and "2 sent today" in notes[-1], notes)
+def refuse(m, msgs):
+    raise D.Stop("Cloudflare 429: out of neurons")
+D.apply(build_projects(), refuse, cache_path=os.path.join(tmp2, "c3.json"), review_path=None, log=notes.append)
+check("stopped asking: Cloudflare 429" in notes[-1], notes[-1])
+
+# The page: a fold with the city's words, only when the text was rewritten.
+import project_facts
+html = project_facts.description_html({"id": "city-b1", "description": "A new sixplex.", "descriptionCity": "Cook St 6-Plex <New>"})
+check(html.startswith('<p class="pdesc">A new sixplex.<button type="button" class="aimark" aria-expanded="false" aria-controls="pdesc-city-city-b1"')
+      and 'aria-label="Tidied by an AI model' in html and '<p class="pdesc__city" id="pdesc-city-city-b1" hidden>' in html
+      and "Cook St 6-Plex &lt;New&gt;" in html, html)
+check("aimark" not in project_facts.description_html({"description": "Same.", "descriptionCity": "Same."}), "no sparkle when nothing changed")
+
+# The review list for /admin/.
+rp = os.path.join(tmp2, "review.json")
+D.apply(build_projects(), None, cache_path=cpath, review_path=rp, log=lambda *a: None)
+rv = json.load(open(rp))
+check([r["id"] for r in rv] == ["e", "a"] and rv[1]["name"] == "Cook St 6-Plex" and rv[1]["city"].startswith("Cook St 6-Plex New")
+      and rv[1]["ai"] == "A new sixplex apartment building." and rv[1]["since"], rv)
+check(project_facts.description_html({"description": ""}) == "", "nothing without a description")
+
 print(f"test_describe_ai: {ok} checks passed")

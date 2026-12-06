@@ -32,6 +32,7 @@ import city_records as cr
 import review_queue
 import candidates
 import branding
+import describe_ai
 import display_tidy
 import edits
 import housing_types
@@ -1481,6 +1482,10 @@ def main():
         return soft_step(step, fn, args, projects, previous_by_id, warnings)
 
     soft("Tidying names and addresses", display_tidy.polish, projects)
+    # City descriptions rewritten into clean sentences by an open model on
+    # Cloudflare Workers AI, every rewrite checked first (describe_ai.py, issue 204).
+    # Your edited descriptions are never touched.
+    soft("Description rewrites", describe_ai.apply, projects)
     # Building type and the middle-housing flag (see housing_types.py).
     soft("Building types", housing_types.classify_all, projects)
     # Official neighborhood council and council district (see boundaries.py).

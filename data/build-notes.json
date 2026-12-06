@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-06T01:16:15.802391+00:00",
+ "builtAt": "2026-12-06T01:49:10.196200+00:00",
  "projects": {
   "city-b24m0016pdev": [
    "Barro Multi-Family: you set the stage to Pre-Application; the city's permit records show Complete, so it's shown as Complete."
@@ -35,12 +35,16 @@
   ],
   "city-b24m0008pdev": [
    "West Cora Multifamily: location cleared in the editor; pin moved to 316 W Cora Ave."
+  ],
+  "city-b25m0026pdev": [
+   "15th & Helena Townhomes (Duplexes): the parcel under its pin (35282.2002, 1595 E 15TH AVE) doesn't match \"1527 E 15th Ave\", so no parcel number was added."
   ]
  },
  "other": [
   "Anchor B2606311BLDC: the city's record is Withdrawn, so it's left off.",
   "Anchor B2600350BLDC: joined The Crest at Riverview Apartments (same address (1777 E Upriver Dr)).",
   "Anchor B22M0105PDEV: joined 5M Apartments Bldg A (same parcel (26252.0064)).",
-  "Anchor B23M0068PDEV: joined Clark 53rd (same address (3227 E 53rd Ave))."
+  "Anchor B23M0068PDEV: joined Clark 53rd (same address (3227 E 53rd Ave)).",
+  "No longer on the map: 15th Ave. & Helena St. (\"plat-15th-ave-helena-st\", Complete on the last build). Nothing to do if that's expected."
  ]
 }

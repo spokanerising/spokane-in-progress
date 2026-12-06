@@ -771,6 +771,27 @@ class Links:
         return (f'<a href="/by/{e(s)}/">{e(name)}</a> <small class="prov">{n} projects</small>' if n > 1 else e(name))
 
 
+
+SPARKLE = ('<svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="currentColor">'
+           '<path d="M8 1c.6 3.8 3.2 6.4 7 7-3.8.6-6.4 3.2-7 7-.6-3.8-3.2-6.4-7-7 3.8-.6 6.4-3.2 7-7z"/></svg>')
+
+
+def description_html(p):
+    """The description; when an AI model rewrote the city's text (issue 204),
+    a small sparkle after it shows the city's own words when pressed
+    (share.js does the toggling, on pages and in the map's panel)."""
+    d = p.get("description")
+    if not d:
+        return ""
+    city = p.get("descriptionCity")
+    if not city or city == d:
+        return f'<p class="pdesc">{e(d)}</p>'
+    cid = "pdesc-city-" + re.sub(r"[^\w-]", "", str(p.get("id") or "x"))
+    label = "Tidied by an AI model. Show the city’s original text"
+    return (f'<p class="pdesc">{e(d)}<button type="button" class="aimark" aria-expanded="false" '
+            f'aria-controls="{cid}" aria-label="{label}" title="{label}">{SPARKLE}</button></p>'
+            f'<p class="pdesc__city" id="{cid}" hidden><span>The city’s text, before an AI model tidied it:</span> {e(city)}</p>')
+
 def body(p, links, meta=None, built_at="", today="", extra=None):
     """The project's facts from the kicker's line down to the foot, as HTML.
     Returns (lead, sections, foot): the top block, the spec sections and the
@@ -858,7 +879,7 @@ def body(p, links, meta=None, built_at="", today="", extra=None):
         "track": stage_track(p),
         "places": place_links(p),
         "doc": doc,
-        "description": f'<p class="pdesc">{e(p["description"])}</p>' if p.get("description") else "",
+        "description": description_html(p),
     }
     # Order (issue 164): the project's own story first, then the place, then news.
     sections = "".join([
