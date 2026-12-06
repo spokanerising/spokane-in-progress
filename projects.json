@@ -1,8 +1,8 @@
 {
-  "builtAt": "2026-12-06T08:15:25.948542+00:00",
+  "builtAt": "2026-12-06T08:22:52.070055+00:00",
   "sourceDates": {
     "monthlyTables": "2026-08-01",
-    "cityRecords": "2026-12-06T08:15:00+00:00",
+    "cityRecords": "2026-12-06T08:22:31+00:00",
     "weeklyReport": "2026-11-22",
     "zoning": "2026-11-27",
     "transit": "2026-12-05"
@@ -2392,6 +2392,14 @@
       ],
       "lastActivity": "2026-04-02",
       "descriptionCity": "1913 Brick & Barrel COU/TI Basement: Convert space into a speakeasy loungeFirst Floor, Mezzanine and 2nd Floor - Convert space into a restaurant with games, addition of 2nd floor deck.Third floor - convert into residential units. Glen Dow Renovations Basement: Convert space into a speakeasy lounge, if this includes a cigar private smoking area, any restrictions?First Floor, Mezzanine and 2nd Floor - Convert space into a restaurant with games, addition of 2nd floor deck.Third floor - convert into residential units.",
+      "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2026/apr/16/the-dirt-from-beauty-to-bowling-downtown-hair-scho/",
+          "headline": "The Dirt: From beauty to bowling, downtown hair school to receive mixed-use remodel",
+          "outlet": "The Spokesman-Review",
+          "date": "2026-04-16"
+        }
+      ],
       "buildingType": "Conversion or addition",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -4237,6 +4245,14 @@
       "editedAt": "2026-12-01T08:09:17Z",
       "lastActivity": "2026-01-09",
       "descriptionCity": "New 3 story, 31 unit active adult apartment building.",
+      "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2026/jan/18/the-dirt-jubilant-hollisterstier-planning-new-labo/",
+          "headline": "The Dirt: Jubilant HollisterStier planning new laboratory",
+          "outlet": "The Spokesman-Review",
+          "date": "2026-01-18"
+        }
+      ],
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -6055,18 +6071,6 @@
       "lastActivity": "2024-03-12",
       "newsAuto": [
         {
-          "url": "https://www.spokanejournal.com/articles/18938-downtown-high-rise-slated-for-renovation",
-          "headline": "Downtown high-rise renovation project proposed",
-          "outlet": "Spokane Journal of Business",
-          "date": "2026-11-19"
-        },
-        {
-          "url": "https://www.spokesman.com/stories/2025/jul/10/developer-jordan-tampien-faces-foreclosure-of-bric/",
-          "headline": "Developer Jordan Tampien faces foreclosure of Brick West Brewing",
-          "outlet": "The Spokesman-Review",
-          "date": "2025-07-10"
-        },
-        {
           "url": "https://www.spokanejournal.com/articles/37-peyton-building-offices-to-be-converted-to-housing",
           "headline": "Peyton Building offices to be converted to housing",
           "outlet": "Spokane Journal of Business",
@@ -6262,6 +6266,14 @@
       ],
       "editedAt": "2026-11-27T19:38:19Z",
       "lastActivity": "2026-11-18",
+      "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2026/mar/11/the-dirt-tiny-home-village-slated-for-spokane/",
+          "headline": "The Dirt: Tiny home village slated for Spokane",
+          "outlet": "The Spokesman-Review",
+          "date": "2026-03-11"
+        }
+      ],
       "buildingType": "Fiveplex or sixplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -6732,6 +6744,12 @@
           "headline": "The Dirt: Maddie's Place plans overhaul of campus; Development plans submitted for South Regal property near soccer fields",
           "outlet": "The Spokesman-Review",
           "date": "2026-05-01"
+        },
+        {
+          "url": "https://www.spokanejournal.com/articles/1094-three-new-spokane-area-townhome-projects-in-the-works",
+          "headline": "Three new Spokane-area townhome projects in the works",
+          "outlet": "Spokane Journal of Business",
+          "date": "2021-07-15"
         }
       ],
       "buildingType": "Townhomes",
@@ -7737,6 +7755,14 @@
       ],
       "editedAt": "2026-11-27T00:00:00Z",
       "lastActivity": "2026-11-11",
+      "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2026/nov/19/the-dirt-catholic-charities-to-renovate-downtown-b/",
+          "headline": "The Dirt: Catholic Charities to renovate downtown building",
+          "outlet": "The Spokesman-Review",
+          "date": "2026-11-19"
+        }
+      ],
       "buildingType": "Fiveplex or sixplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -9823,6 +9849,14 @@
       "lastActivity": "2025-03-28",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2026-09-28",
+      "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2025/feb/16/the-dirt-plans-for-hillyard-improvement-project-bo/",
+          "headline": "The Dirt: Plans for Hillyard improvement project; Bovey on the move",
+          "outlet": "The Spokesman-Review",
+          "date": "2025-02-16"
+        }
+      ],
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -10001,6 +10035,20 @@
       ],
       "lastActivity": "2026-09-28",
       "descriptionCity": "3005 E 14th 4 Plex New 4plex with associated site work. This will be a two story building. Walter 4-Plex New MFR 4-plex. 14th Ave Fourplex & ADU New fourplex.",
+      "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2026/sep/20/the-dirt-apartment-units-planned-near-spokane-rive/",
+          "headline": "The Dirt: Apartment units planned near Spokane River",
+          "outlet": "The Spokesman-Review",
+          "date": "2026-09-20"
+        },
+        {
+          "url": "https://www.spokesman.com/stories/2025/sep/28/the-dirt-five-mile-lot-to-become-17-properties/",
+          "headline": "The Dirt: Five Mile lot to become 17 properties",
+          "outlet": "The Spokesman-Review",
+          "date": "2025-09-28"
+        }
+      ],
       "buildingType": "Triplex or fourplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -10892,6 +10940,20 @@
       "stalledFrom": "Pre-Application",
       "stalledSince": "2026-09-21",
       "descriptionCity": "Byers Townhome Development Construction of two 4-plex apartment buildings and a carport.",
+      "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2025/sep/14/the-dirt-demolition-to-make-way-for-south-hill-apa/",
+          "headline": "The Dirt: Demolition to make way for South Hill apartments",
+          "outlet": "The Spokesman-Review",
+          "date": "2025-09-14"
+        },
+        {
+          "url": "https://www.spokesman.com/stories/2025/apr/10/the-dirt-catholic-charities-gift-to-become-new-sal/",
+          "headline": "The Dirt: Catholic Charities gift to become new Salish School",
+          "outlet": "The Spokesman-Review",
+          "date": "2025-04-10"
+        }
+      ],
       "buildingType": "Townhomes",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -11174,6 +11236,14 @@
       "stalledFrom": "Pre-Application",
       "stalledSince": "2026-09-19",
       "descriptionCity": "Clarke Ave Multi-Family 2.0 3 story multi-family building, 1440SF footprint, 6 units.",
+      "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2024/dec/29/the-dirt-apartments-planned-for-historic-building-/",
+          "headline": "The Dirt: Apartments planned for historic building in downtown Spokane",
+          "outlet": "The Spokesman-Review",
+          "date": "2024-12-29"
+        }
+      ],
       "buildingType": "Fiveplex or sixplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -11488,6 +11558,14 @@
       ],
       "lastActivity": "2026-09-16",
       "descriptionCity": "Riverview Apartments Demo existing SFR and triplex - replace with apartments.",
+      "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2026/sep/20/the-dirt-apartment-units-planned-near-spokane-rive/",
+          "headline": "The Dirt: Apartment units planned near Spokane River",
+          "outlet": "The Spokesman-Review",
+          "date": "2026-09-20"
+        }
+      ],
       "buildingType": "Triplex or fourplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -11793,6 +11871,14 @@
       ],
       "lastActivity": "2026-09-15",
       "descriptionCity": "Hamilton Triplex New 3 story triplex with site improvements.",
+      "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2026/sep/27/the-dirt-planet-fitness-coming-to-south-hill-matt-/",
+          "headline": "The Dirt: Planet Fitness coming to South Hill; Matt Shea buys Division Street building for ministry",
+          "outlet": "The Spokesman-Review",
+          "date": "2026-09-27"
+        }
+      ],
       "buildingType": "Triplex or fourplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -12088,6 +12174,14 @@
       "stalledFrom": "Pre-Application",
       "stalledSince": "2026-09-06",
       "descriptionCity": "Garden Springs Housing Construction of a R-2 housing project composed of one below grade parking level, one on grade parking level and building lobby, and 4 stories of R-2 residential. Site development includes site improvements to create a \"campus\" with existing adjacent office building.",
+      "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2025/mar/23/the-dirt-luxury-apartments-planned-in-spokanes-wes/",
+          "headline": "The Dirt: Luxury apartments planned in Spokane's West Hills",
+          "outlet": "The Spokesman-Review",
+          "date": "2025-03-23"
+        }
+      ],
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -12548,6 +12642,14 @@
       "stalledFrom": "Pre-Application",
       "stalledSince": "2026-09-03",
       "descriptionCity": "New construction of four (4), three-story townhouse units.",
+      "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2025/mar/16/the-dirt-catholic-charities-exploring-new-project/",
+          "headline": "The Dirt: Catholic Charities exploring new project",
+          "outlet": "The Spokesman-Review",
+          "date": "2025-03-16"
+        }
+      ],
       "buildingType": "Townhomes",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -12888,6 +12990,14 @@
       ],
       "editedAt": "2026-11-27T00:00:00Z",
       "lastActivity": "2026-08-27",
+      "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2026/sep/13/the-dirt-assisted-living-facility-planned-for-newp/",
+          "headline": "The Dirt: Assisted living facility planned for Newport Highway",
+          "outlet": "The Spokesman-Review",
+          "date": "2026-09-13"
+        }
+      ],
       "buildingType": "Senior & group living",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -13763,16 +13873,6 @@
         "Z25-461BLA",
         "B2516032PRKG",
         "P2505664PDEV",
-        "P2604958SEFC",
-        "P2604959SEBL",
-        "P2604960SEBL",
-        "P2604961SEBL",
-        "P2604964WTAP",
-        "P2604965WMTR",
-        "P2604966WTAP",
-        "P2604967WTAP",
-        "P2604968WMTR",
-        "P2604969WMTR",
         "P2604973SEFC",
         "P2604974SEBL",
         "P2604975SEBL",
@@ -13783,6 +13883,16 @@
         "P2604980WMTR",
         "P2604981WTAP",
         "P2604982WMTR",
+        "P2604958SEFC",
+        "P2604959SEBL",
+        "P2604960SEBL",
+        "P2604961SEBL",
+        "P2604964WTAP",
+        "P2604965WMTR",
+        "P2604966WTAP",
+        "P2604967WTAP",
+        "P2604968WMTR",
+        "P2604969WMTR",
         "B2612927ELEC"
       ],
       "permits": [
@@ -13878,76 +13988,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PDE&capID2=00000&capID3=00054&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "P2604958SEFC",
-          "type": "Sewer Full Connect",
-          "status": "Issued",
-          "opened": "2026-08-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01814&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604959SEBL",
-          "type": "Sewer Building Line",
-          "status": "Issued",
-          "opened": "2026-08-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01815&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604960SEBL",
-          "type": "Sewer Building Line",
-          "status": "Issued",
-          "opened": "2026-08-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01816&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604961SEBL",
-          "type": "Sewer Building Line",
-          "status": "Issued",
-          "opened": "2026-08-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01817&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604964WTAP",
-          "type": "Water Tap Permit",
-          "status": "Final",
-          "opened": "2026-08-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00441&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604965WMTR",
-          "type": "Water Meter Permit",
-          "status": "Issued",
-          "opened": "2026-08-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00282&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604966WTAP",
-          "type": "Water Tap Permit",
-          "status": "Final",
-          "opened": "2026-08-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00442&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604967WTAP",
-          "type": "Water Tap Permit",
-          "status": "Final",
-          "opened": "2026-08-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00443&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604968WMTR",
-          "type": "Water Meter Permit",
-          "status": "Issued",
-          "opened": "2026-08-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00283&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604969WMTR",
-          "type": "Water Meter Permit",
-          "status": "Issued",
-          "opened": "2026-08-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00284&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "P2604973SEFC",
           "type": "Sewer Full Connect",
           "status": "Issued",
@@ -14016,6 +14056,76 @@
           "status": "Issued",
           "opened": "2026-08-28",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00287&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604958SEFC",
+          "type": "Sewer Full Connect",
+          "status": "Issued",
+          "opened": "2026-08-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01814&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604959SEBL",
+          "type": "Sewer Building Line",
+          "status": "Issued",
+          "opened": "2026-08-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01815&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604960SEBL",
+          "type": "Sewer Building Line",
+          "status": "Issued",
+          "opened": "2026-08-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01816&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604961SEBL",
+          "type": "Sewer Building Line",
+          "status": "Issued",
+          "opened": "2026-08-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01817&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604964WTAP",
+          "type": "Water Tap Permit",
+          "status": "Final",
+          "opened": "2026-08-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00441&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604965WMTR",
+          "type": "Water Meter Permit",
+          "status": "Issued",
+          "opened": "2026-08-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00282&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604966WTAP",
+          "type": "Water Tap Permit",
+          "status": "Final",
+          "opened": "2026-08-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00442&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604967WTAP",
+          "type": "Water Tap Permit",
+          "status": "Final",
+          "opened": "2026-08-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00443&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604968WMTR",
+          "type": "Water Meter Permit",
+          "status": "Issued",
+          "opened": "2026-08-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00283&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604969WMTR",
+          "type": "Water Meter Permit",
+          "status": "Issued",
+          "opened": "2026-08-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00284&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2612927ELEC",
@@ -14260,6 +14370,14 @@
       ],
       "editedAt": "2026-11-27T00:00:00Z",
       "lastActivity": "2026-08-19",
+      "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2026/oct/04/the-dirt-ohana-dance-secure-land-for-studio/",
+          "headline": "The Dirt: Ohana Dance secure land for studio",
+          "outlet": "The Spokesman-Review",
+          "date": "2026-10-04"
+        }
+      ],
       "buildingType": "Duplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -14783,6 +14901,20 @@
       },
       "lastActivity": "2026-09-17",
       "descriptionCity": "New 20 Unit Multifamily Building, 4 stories above grade.",
+      "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2026/apr/26/the-dirt-mckinley-school-conversion-project-resurf/",
+          "headline": "The Dirt: McKinley School conversion project resurfaces near Spokane's Sprague Union District",
+          "outlet": "The Spokesman-Review",
+          "date": "2026-04-26"
+        },
+        {
+          "url": "https://www.spokesman.com/stories/2025/sep/21/the-dirt-sandwich-franchise-to-build-first-spokane/",
+          "headline": "The Dirt: Sandwich franchise to build first Spokane location",
+          "outlet": "The Spokesman-Review",
+          "date": "2025-09-21"
+        }
+      ],
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -15557,6 +15689,20 @@
       ],
       "lastActivity": "2026-08-05",
       "descriptionCity": "New drive through restaurant.",
+      "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2026/may/01/the-dirt-maddies-place-plans-overhaul-of-campus-de/",
+          "headline": "The Dirt: Maddie's Place plans overhaul of campus; Development plans submitted for South Regal property near soccer fields",
+          "outlet": "The Spokesman-Review",
+          "date": "2026-05-01"
+        },
+        {
+          "url": "https://www.spokesman.com/stories/2025/jul/24/the-dirt-32-million-apartment-project-planned-for-/",
+          "headline": "The Dirt: $32 million apartment project planned for South Hill",
+          "outlet": "The Spokesman-Review",
+          "date": "2025-07-24"
+        }
+      ],
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -16138,6 +16284,12 @@
           "headline": "The Dirt: Jubilant HollisterStier planning new laboratory",
           "outlet": "The Spokesman-Review",
           "date": "2026-01-18"
+        },
+        {
+          "url": "https://www.spokesman.com/stories/2025/apr/27/the-dirt-developers-planning-42-million-nursing-ho/",
+          "headline": "The Dirt: Developers planning $42 million nursing home",
+          "outlet": "The Spokesman-Review",
+          "date": "2025-04-27"
         }
       ],
       "buildingType": "Apartments",
@@ -16698,6 +16850,14 @@
       ],
       "editedAt": "2026-11-27T00:00:00Z",
       "lastActivity": "2026-07-16",
+      "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2026/jul/22/large-apartment-building-planned-for-construction-/",
+          "headline": "Large apartment building planned for construction in Kendall Yards",
+          "outlet": "The Spokesman-Review",
+          "date": "2026-07-22"
+        }
+      ],
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -17827,6 +17987,14 @@
         "exemption": 12,
         "url": ""
       },
+      "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2025/mar/09/the-dirt-warton-building-to-become-apartments/",
+          "headline": "The Dirt: Warton Building to become apartments",
+          "outlet": "The Spokesman-Review",
+          "date": "2025-03-09"
+        }
+      ],
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -20895,6 +21063,14 @@
       ],
       "editedAt": "2026-11-27T00:00:00Z",
       "lastActivity": "2026-05-29",
+      "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2026/jul/05/the-dirt-nurse-dormitory-planned-for-downtown-spok/",
+          "headline": "The Dirt: Nurse dormitory planned for downtown Spokane",
+          "outlet": "The Spokesman-Review",
+          "date": "2026-07-05"
+        }
+      ],
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -22310,6 +22486,20 @@
       },
       "lastActivity": "2026-01-26",
       "descriptionCity": "Falls Ave Multi-Family - Building A New 3 - story apartment building with parking and site work. 6 units. Falls Ave Multi-Family - Building B New 3 - story apartment building with parking and site work. 6 units. Falls Ave Multi-Family Two (2) new 3-story multi-family buildings with a total of 10 dwelling units associated parking. Building A (along Falls) would have 6 units and Building B (along Ohio) would have 4 uits.",
+      "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2026/feb/01/the-dirt-infamous-apartment-building-gets-new-life/",
+          "headline": "The Dirt: Infamous apartment building gets new life",
+          "outlet": "The Spokesman-Review",
+          "date": "2026-02-01"
+        },
+        {
+          "url": "https://www.spokesman.com/stories/2025/oct/05/the-dirt-new-housing-planned-near-kendall-yards-sa/",
+          "headline": "The Dirt: New housing planned near Kendall Yards; Salish School readies for relocation",
+          "outlet": "The Spokesman-Review",
+          "date": "2025-10-05"
+        }
+      ],
       "buildingType": "Fiveplex or sixplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -22682,6 +22872,18 @@
         "url": "https://static.spokanecity.org/documents/bcc/committees/urban-development/agendas/2026/05/urbdev-agenda-2026-05-18.pdf"
       },
       "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2026/nov/08/the-dirt-millennium-northwest-unveils-another-apar/",
+          "headline": "The Dirt: Millennium Northwest unveils another apartment building",
+          "outlet": "The Spokesman-Review",
+          "date": "2026-11-08"
+        },
+        {
+          "url": "https://www.spokesman.com/stories/2026/may/31/the-dirt-new-apartment-building-planned-for-garlan/",
+          "headline": "The Dirt: New apartment building planned for Garland District",
+          "outlet": "The Spokesman-Review",
+          "date": "2026-05-31"
+        },
         {
           "url": "https://www.spokanejournal.com/articles/38-multifamily-projects-in-spokane-area-add-over-1k-units",
           "headline": "Multifamily projects in Spokane area add over 1K units",
@@ -23320,6 +23522,14 @@
       ],
       "editedAt": "2026-11-27T00:00:00Z",
       "lastActivity": "2026-05-14",
+      "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2026/may/24/the-dirt-apartment-building-planned-for-south-hill/",
+          "headline": "The Dirt: Apartment building planned for South Hill",
+          "outlet": "The Spokesman-Review",
+          "date": "2026-05-24"
+        }
+      ],
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -24406,10 +24616,22 @@
           "date": "2026-10-15"
         },
         {
+          "url": "https://www.spokesman.com/stories/2026/may/17/the-dirt-four-story-apartments-planned-near-libert/",
+          "headline": "The Dirt: Four-story apartments planned near Liberty Park",
+          "outlet": "The Spokesman-Review",
+          "date": "2026-05-17"
+        },
+        {
           "url": "https://www.spokesman.com/stories/2025/oct/12/the-dirt-new-restaurant-to-replace-gordys-szechuan/",
           "headline": "The Dirt: New restaurant to replace Gordy's Sechuan Cafe; new apartments planned near Liberty Park",
           "outlet": "The Spokesman-Review",
           "date": "2025-10-12"
+        },
+        {
+          "url": "https://www.spokanejournal.com/articles/468-seattle-developer-plans-160-unit-apartment-building-at-iron-bridge",
+          "headline": "Seattle developer plans 160-unit apartment building at Iron Bridge",
+          "outlet": "Spokane Journal of Business",
+          "date": "2022-07-14"
         }
       ],
       "buildingType": "Apartments",
@@ -27960,6 +28182,20 @@
       ],
       "lastActivity": "2026-03-27",
       "descriptionCity": "McKinley School TI Renovation of the existing McKinley School building into 29 apartment units and a main floor retail use. Staff Comment: Site plan reflects 3 new buildings and site work in addition to the remodel. Future phase.",
+      "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2026/apr/26/the-dirt-mckinley-school-conversion-project-resurf/",
+          "headline": "The Dirt: McKinley School conversion project resurfaces near Spokane's Sprague Union District",
+          "outlet": "The Spokesman-Review",
+          "date": "2026-04-26"
+        },
+        {
+          "url": "https://www.spokanejournal.com/articles/1425-mixed-use-project-eyed-at-old-mckinley-school-building",
+          "headline": "Mixed-use project eyed at old McKinley school building",
+          "outlet": "Spokane Journal of Business",
+          "date": "2021-01-14"
+        }
+      ],
       "buildingType": "Conversion or addition",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -28459,6 +28695,14 @@
       ],
       "lastActivity": "2026-03-18",
       "descriptionCity": "E Sharp Unit Lot Subdivision Add one duplex (5/3) and three new single-family (2/2) homes. All homes are HUD-compliant 2-section manufactured homes.",
+      "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2026/mar/29/the-dirt-large-subdivision-planned-in-grandviewtho/",
+          "headline": "The Dirt: Large subdivision planned in Grandview/Thorpe neighborhood",
+          "outlet": "The Spokesman-Review",
+          "date": "2026-03-29"
+        }
+      ],
       "buildingType": "Duplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -29640,6 +29884,14 @@
       ],
       "editedAt": "2026-11-28T19:35:39Z",
       "lastActivity": "2026-03-12",
+      "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2026/apr/05/the-dirt-stcu-to-build-20th-spokane-county-branch/",
+          "headline": "The Dirt: STCU to build 20th Spokane County branch",
+          "outlet": "The Spokesman-Review",
+          "date": "2026-04-05"
+        }
+      ],
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -30238,6 +30490,14 @@
       ],
       "lastActivity": "2026-02-25",
       "descriptionCity": "1320 W 12th Ave 4-Plex New construction of a 4-unit multi-family building (4x 2BR, ~900SF each) with studio ADU (~560SF) and 2-car detached garage on R-2 zoned lot within the Cannon Streetcar Suburb Historic District. Lot was recently segmented from 1125 S Cedar St.",
+      "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2026/apr/05/the-dirt-stcu-to-build-20th-spokane-county-branch/",
+          "headline": "The Dirt: STCU to build 20th Spokane County branch",
+          "outlet": "The Spokesman-Review",
+          "date": "2026-04-05"
+        }
+      ],
       "buildingType": "House + ADU",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -30386,6 +30646,14 @@
       ],
       "lastActivity": "2026-02-24",
       "descriptionCity": "The construction of a new 20 unit building that will provide increased access for oncology patients' access to housing during cancer treatment in Spokane. Ten units will be used for short term housing for patients while the other ten units will be rentals intended to be leased to hospitals.",
+      "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2026/feb/27/the-dirt-south-hill-grocery-and-liquor-planned-for/",
+          "headline": "The Dirt: South Hill Grocery and Liquor planned for 17th and Ray",
+          "outlet": "The Spokesman-Review",
+          "date": "2026-02-27"
+        }
+      ],
       "buildingType": "Senior & group living",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -32032,22 +32300,22 @@
         "B2510514BLDR",
         "B2510834BLDR",
         "B2510838BLDR",
-        "P2507070SEFC",
-        "P2507072WTAP",
-        "P2507073WTAP",
         "P2507068SEFC",
         "P2507071WTAP",
         "P2507074WMTR",
         "P2507075WMTR",
         "P2507076WMTR",
+        "P2507070SEFC",
+        "P2507072WTAP",
+        "P2507073WTAP",
         "B2601486ELEC",
-        "B2605083MECH",
         "B2605081MECH",
+        "B2605083MECH",
         "B2605082MECH",
         "B2606350ELEC",
         "B2606351ELEC",
-        "B2607121PLMB",
         "B2607119PLMB",
+        "B2607121PLMB",
         "B2607120PLMB"
       ],
       "permits": [
@@ -32071,27 +32339,6 @@
           "status": "Issued",
           "opened": "2025-07-01",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=00752&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2507070SEFC",
-          "type": "Sewer Full Connect",
-          "status": "Final",
-          "opened": "2025-12-29",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PSB&capID2=00000&capID3=02589&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2507072WTAP",
-          "type": "Water Tap Permit",
-          "status": "Final",
-          "opened": "2025-12-29",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00661&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2507073WTAP",
-          "type": "Water Tap Permit",
-          "status": "Final",
-          "opened": "2025-12-29",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00662&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "P2507068SEFC",
@@ -32129,6 +32376,27 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWM&capID2=00000&capID3=00495&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
+          "id": "P2507070SEFC",
+          "type": "Sewer Full Connect",
+          "status": "Final",
+          "opened": "2025-12-29",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PSB&capID2=00000&capID3=02589&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2507072WTAP",
+          "type": "Water Tap Permit",
+          "status": "Final",
+          "opened": "2025-12-29",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00661&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2507073WTAP",
+          "type": "Water Tap Permit",
+          "status": "Final",
+          "opened": "2025-12-29",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00662&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
           "id": "B2601486ELEC",
           "type": "Electrical ePermit-New Bldgs & Addtns",
           "status": "Issued",
@@ -32136,18 +32404,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00542&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2605083MECH",
-          "type": "Mechanical Permit",
-          "status": "Issued",
-          "opened": "2026-04-09",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01380&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2605081MECH",
           "type": "Mechanical Permit",
           "status": "Issued",
           "opened": "2026-04-09",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01378&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2605083MECH",
+          "type": "Mechanical Permit",
+          "status": "Issued",
+          "opened": "2026-04-09",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01380&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2605082MECH",
@@ -32171,18 +32439,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=02305&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2607121PLMB",
-          "type": "Plumbing Permit",
-          "status": "Issued",
-          "opened": "2026-05-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00426&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2607119PLMB",
           "type": "Plumbing Permit",
           "status": "Issued",
           "opened": "2026-05-14",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00424&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2607121PLMB",
+          "type": "Plumbing Permit",
+          "status": "Issued",
+          "opened": "2026-05-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00426&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2607120PLMB",
@@ -33336,6 +33604,14 @@
       "stalledFrom": "Pre-Application",
       "stalledSince": "2026-01-23",
       "descriptionCity": "Demolition of existing church building. Construction of a new community building to house worship space, childcare/preschool, leasing offices, gathering space, etc. Two three-story buildings with 22 apartments, associated parking, play area, landscaping and site utilities.",
+      "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2026/apr/16/the-dirt-from-beauty-to-bowling-downtown-hair-scho/",
+          "headline": "The Dirt: From beauty to bowling, downtown hair school to receive mixed-use remodel",
+          "outlet": "The Spokesman-Review",
+          "date": "2026-04-16"
+        }
+      ],
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -33549,6 +33825,18 @@
           "headline": "The Dirt: 40 housing units planned for Perry District",
           "outlet": "The Spokesman-Review",
           "date": "2026-02-08"
+        },
+        {
+          "url": "https://www.spokesman.com/stories/2025/may/04/the-dirt-jefferson-and-norman-buildings-to-be-vaca/",
+          "headline": "The Dirt: Jefferson and Norman buildings to be vacant no longer",
+          "outlet": "The Spokesman-Review",
+          "date": "2025-05-04"
+        },
+        {
+          "url": "https://www.spokanejournal.com/articles/5003-west-side-investor-buys-north-side-apartment-complex",
+          "headline": "West Side investor buys North Side apartment complex",
+          "outlet": "Spokane Journal of Business",
+          "date": "2015-11-19"
         }
       ],
       "buildingType": "Conversion or addition",
@@ -34844,6 +35132,14 @@
       ],
       "editedAt": "2026-11-28T19:47:14Z",
       "lastActivity": "2026-01-13",
+      "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2026/jan/25/the-dirt-apartments-planned-for-hillyard/",
+          "headline": "The Dirt: Apartments planned for Hillyard",
+          "outlet": "The Spokesman-Review",
+          "date": "2026-01-25"
+        }
+      ],
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -37736,6 +38032,14 @@
         "type": "SP",
         "finalDate": ""
       },
+      "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2025/apr/06/the-dirt-project-planned-next-to-esmeralda-golf-co/",
+          "headline": "The Dirt: Project planned next to Esmeralda Golf Course",
+          "outlet": "The Spokesman-Review",
+          "date": "2025-04-06"
+        }
+      ],
       "buildingType": "Short plat",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -40510,6 +40814,14 @@
       ],
       "editedAt": "2026-12-04T07:00:15Z",
       "lastActivity": "2025-09-29",
+      "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2025/oct/05/the-dirt-new-housing-planned-near-kendall-yards-sa/",
+          "headline": "The Dirt: New housing planned near Kendall Yards; Salish School readies for relocation",
+          "outlet": "The Spokesman-Review",
+          "date": "2025-10-05"
+        }
+      ],
       "buildingType": "Townhomes",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -42076,6 +42388,14 @@
       "stalledFrom": "Pre-Application",
       "stalledSince": "2025-08-01",
       "descriptionCity": "Habitat For Humanity - Riverton A residential home is on the existing lot. The parcel has underlying platted lots. The owner intends to resurrect one of these lots via BLA, and then build an 8-plex on the vacant lot while preserving the existing home on another lot.",
+      "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2025/apr/06/the-dirt-project-planned-next-to-esmeralda-golf-co/",
+          "headline": "The Dirt: Project planned next to Esmeralda Golf Course",
+          "outlet": "The Spokesman-Review",
+          "date": "2025-04-06"
+        }
+      ],
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -42205,6 +42525,14 @@
         "type": "SP",
         "finalDate": ""
       },
+      "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2025/mar/02/the-dirt-griffin-tavern-opening-in-former-brooklyn/",
+          "headline": "The Dirt: Griffin Tavern opening in former Brooklyn Deli location",
+          "outlet": "The Spokesman-Review",
+          "date": "2025-03-02"
+        }
+      ],
       "buildingType": "Short plat",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -42552,6 +42880,14 @@
       ],
       "editedAt": "2026-11-28T19:49:59Z",
       "lastActivity": "2025-07-15",
+      "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2025/jul/24/the-dirt-32-million-apartment-project-planned-for-/",
+          "headline": "The Dirt: $32 million apartment project planned for South Hill",
+          "outlet": "The Spokesman-Review",
+          "date": "2025-07-24"
+        }
+      ],
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -43591,19 +43927,19 @@
         "B2519418ELEC",
         "B2519421ELEC",
         "B2519574PLMB",
-        "B2519576PLMB",
         "B2519575PLMB",
+        "B2519576PLMB",
         "B2519953MECH",
-        "B2519954MECH",
         "B2519952MECH",
-        "B2600005ELEC",
+        "B2519954MECH",
         "B2600004ELEC",
-        "B2607599MECH",
-        "B2607625PLMB",
+        "B2600005ELEC",
         "B2607598MECH",
         "B2607624PLMB",
-        "B2607885ELEC",
-        "B2607887ELEC"
+        "B2607599MECH",
+        "B2607625PLMB",
+        "B2607887ELEC",
+        "B2607885ELEC"
       ],
       "permits": [
         {
@@ -43733,18 +44069,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01205&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2519576PLMB",
-          "type": "Plumbing Permit",
-          "status": "Final",
-          "opened": "2025-11-24",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01207&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2519575PLMB",
           "type": "Plumbing Permit",
           "status": "Final",
           "opened": "2025-11-24",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01206&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2519576PLMB",
+          "type": "Plumbing Permit",
+          "status": "Final",
+          "opened": "2025-11-24",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01207&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2519953MECH",
@@ -43754,13 +44090,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=05093&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2519954MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-12-04",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=05094&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2519952MECH",
           "type": "Mechanical Permit",
           "status": "Final",
@@ -43768,11 +44097,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=05092&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2600005ELEC",
-          "type": "Electrical ePermit - Remodels",
+          "id": "B2519954MECH",
+          "type": "Mechanical Permit",
           "status": "Final",
-          "opened": "2026-01-02",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00004&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2025-12-04",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=05094&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2600004ELEC",
@@ -43782,18 +44111,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00003&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2607599MECH",
-          "type": "Mechanical Permit",
+          "id": "B2600005ELEC",
+          "type": "Electrical ePermit - Remodels",
           "status": "Final",
-          "opened": "2026-05-22",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01961&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2607625PLMB",
-          "type": "Plumbing Permit",
-          "status": "Issued",
-          "opened": "2026-05-22",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00454&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2026-01-02",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00004&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2607598MECH",
@@ -43810,11 +44132,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00453&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2607885ELEC",
-          "type": "Electrical Permit",
+          "id": "B2607599MECH",
+          "type": "Mechanical Permit",
           "status": "Final",
-          "opened": "2026-05-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=02799&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2026-05-22",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01961&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2607625PLMB",
+          "type": "Plumbing Permit",
+          "status": "Issued",
+          "opened": "2026-05-22",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00454&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2607887ELEC",
@@ -43822,6 +44151,13 @@
           "status": "Final",
           "opened": "2026-05-28",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=02800&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2607885ELEC",
+          "type": "Electrical Permit",
+          "status": "Final",
+          "opened": "2026-05-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=02799&agencyCode=SPOKANE&IsToShowInspection="
         }
       ],
       "drbFile": "",
@@ -46616,6 +46952,14 @@
       "editedAt": "2026-12-06T01:03:26Z",
       "lastActivity": "2026-08-11",
       "descriptionCity": "Habitat for Humanity Riverton A unit lot subdivision project with 5 lots proposed. One meter is proposed per lot. The project will require a 4\u201d or 6\u201d public water main installation in Fiske St. Lots B, C, D, and E will be built in phase 1 and will consist of 2 duplexes with zero lot lines (4 units constructed total). Lot A will be built at a future date when financing options become available.",
+      "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2025/apr/06/the-dirt-project-planned-next-to-esmeralda-golf-co/",
+          "headline": "The Dirt: Project planned next to Esmeralda Golf Course",
+          "outlet": "The Spokesman-Review",
+          "date": "2025-04-06"
+        }
+      ],
       "buildingType": "Townhomes",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -47933,9 +48277,9 @@
         "P2403194WTAP",
         "P2403195WTAP",
         "P2403202WTAP",
-        "P2406685WMTR",
         "P2406687WMTR",
         "P2406688WMTR",
+        "P2406685WMTR",
         "P2407061SEBL",
         "P2407064SEBL",
         "P2500092SEBL",
@@ -47965,20 +48309,20 @@
         "B2505287PLMB",
         "B2505518ELEC",
         "B2505580ELEC",
-        "B2505601PLMB",
         "B2505609ELEC",
+        "B2505601PLMB",
         "B2506136ELEC",
         "B2506311PLMB",
         "B2506948ELEC",
         "B2506949ELEC",
         "B2506923PLMB",
         "B2507854MECH",
-        "B2508054MECH",
-        "B2508053MECH",
-        "B2508056MECH",
         "B2508009MECH",
         "B2508055MECH",
         "B2508035PLMB",
+        "B2508053MECH",
+        "B2508056MECH",
+        "B2508054MECH",
         "B2510197PLMB",
         "B2510199PLMB",
         "B2510200PLMB",
@@ -47999,12 +48343,12 @@
         "B2517394ELEC",
         "B2518502PLMB",
         "B2518501PLMB",
-        "B2518580PLMB",
         "B2518582PLMB",
+        "B2518580PLMB",
         "B2518981MECH",
         "B2518979MECH",
-        "B2519048MECH",
         "B2519049MECH",
+        "B2519048MECH",
         "B2519149MECH",
         "B2519150MECH",
         "B2519151MECH",
@@ -48371,13 +48715,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=24PWT&capID2=00000&capID3=00255&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "P2406685WMTR",
-          "type": "Water Meter Permit",
-          "status": "Final",
-          "opened": "2024-11-25",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=24PWM&capID2=00000&capID3=00550&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "P2406687WMTR",
           "type": "Water Meter Permit",
           "status": "Final",
@@ -48390,6 +48727,13 @@
           "status": "Final",
           "opened": "2024-11-25",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=24PWM&capID2=00000&capID3=00553&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2406685WMTR",
+          "type": "Water Meter Permit",
+          "status": "Final",
+          "opened": "2024-11-25",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=24PWM&capID2=00000&capID3=00550&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "P2407061SEBL",
@@ -48595,18 +48939,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=02190&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2505601PLMB",
-          "type": "Plumbing Permit",
-          "status": "Final",
-          "opened": "2025-04-08",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00346&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2505609ELEC",
           "type": "Electrical ePermit-New Bldgs & Addtns",
           "status": "Final",
           "opened": "2025-04-08",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=02198&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2505601PLMB",
+          "type": "Plumbing Permit",
+          "status": "Final",
+          "opened": "2025-04-08",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00346&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2506136ELEC",
@@ -48651,27 +48995,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01905&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2508054MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-05-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01956&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2508053MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-05-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01955&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2508056MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-05-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01958&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2508009MECH",
           "type": "Mechanical Permit",
           "status": "Closed",
@@ -48691,6 +49014,27 @@
           "status": "Final",
           "opened": "2025-05-19",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00502&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2508053MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-05-19",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01955&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2508056MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-05-19",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01958&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2508054MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-05-19",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01956&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2510197PLMB",
@@ -48833,18 +49177,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01151&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2518580PLMB",
-          "type": "Plumbing Permit",
-          "status": "Final",
-          "opened": "2025-11-06",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01155&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2518582PLMB",
           "type": "Plumbing Permit",
           "status": "Issued",
           "opened": "2025-11-06",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01156&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2518580PLMB",
+          "type": "Plumbing Permit",
+          "status": "Final",
+          "opened": "2025-11-06",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01155&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2518981MECH",
@@ -48861,18 +49205,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04795&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2519048MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-11-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04823&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2519049MECH",
           "type": "Mechanical Permit",
           "status": "Final",
           "opened": "2025-11-14",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04824&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2519048MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-11-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04823&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2519149MECH",
@@ -49482,6 +49826,20 @@
       ],
       "lastActivity": "2025-10-23",
       "descriptionCity": "Falls Tower New multifamily residential building with 12 stories above grade, 1 partial level below grade, 36 residential units.",
+      "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2025/nov/16/the-dirt-more-construction-planned-for-the-falls-t/",
+          "headline": "The Dirt: More construction planned for the Falls Tower",
+          "outlet": "The Spokesman-Review",
+          "date": "2025-11-16"
+        },
+        {
+          "url": "https://www.spokesman.com/stories/2025/jan/19/the-dirt-spokane-falls-tower-project-advances/",
+          "headline": "The Dirt: Spokane Falls Tower project advances",
+          "outlet": "The Spokesman-Review",
+          "date": "2025-01-19"
+        }
+      ],
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -49785,6 +50143,14 @@
       "editedAt": "2026-12-05T19:45:57Z",
       "lastActivity": "2024-12-13",
       "descriptionCity": "Boswell 4-Plex New 2 story 5,122 sq. ft. apartment building.",
+      "newsAuto": [
+        {
+          "url": "https://www.spokesman.com/stories/2024/dec/22/the-dirt-habit-burger-planned-for-west-plains/",
+          "headline": "The Dirt: Habit Burger planned for West Plains",
+          "outlet": "The Spokesman-Review",
+          "date": "2024-12-22"
+        }
+      ],
       "buildingType": "Triplex or fourplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -54846,6 +55212,14 @@
       },
       "lastActivity": "2024-03-22",
       "descriptionCity": "Redband MF Phase 2 Bldg C New 3 story 24-unit apartment building with site work. Address updated to 1622 N River Ridge Blvd. Redband MF Phase 2 Bldg D New 3 story 24-unit apartment building with site work. Address updated to 1618 N River Ridge Blvd.",
+      "newsAuto": [
+        {
+          "url": "https://www.spokanejournal.com/articles/588-redband-apartments-to-add-housing-near-sfcc",
+          "headline": "Redband Apartments to add housing near SFCC",
+          "outlet": "Spokane Journal of Business",
+          "date": "2022-05-05"
+        }
+      ],
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
