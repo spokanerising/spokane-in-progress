@@ -134,4 +134,29 @@ check(ly.heat_breaks([0.1, 0.2, -0.1, 0.3, 0.2]) == [-2, -1, 1, 2], f"a flat cit
 check(ly.heat_breaks([1, 2, None]) == [], "too few values")
 check(ly.num_or_none("NaN") is None and ly.num_or_none("0.25") == 0.25 and ly.num_or_none(None) is None, "numbers")
 
+# Households shared out to neighborhoods and districts by land (issue 217).
+import json as _json, tempfile as _tempfile
+_d = _tempfile.mkdtemp()
+_sq = lambda x0, y0, x1, y1: {"type": "Polygon", "coordinates": [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]]}
+with open(os.path.join(_d, "tracts.geojson"), "w") as _h:
+    _json.dump({"features": [
+        {"geometry": _sq(-117.50, 47.60, -117.40, 47.70), "properties": {"households": 1000}},
+        {"geometry": _sq(-117.40, 47.60, -117.30, 47.70), "properties": {"households": 600}},
+        {"geometry": _sq(-117.30, 47.60, -117.20, 47.70), "properties": {}}]}, _h)
+with open(os.path.join(_d, "boundaries.geojson"), "w") as _h:
+    _json.dump({"features": [
+        {"geometry": _sq(-117.45, 47.60, -117.35, 47.70), "properties": {"kind": "hood", "name": "Middle"}},
+        {"geometry": _sq(-117.50, 47.60, -117.30, 47.70), "properties": {"kind": "district", "name": 1}},
+        {"geometry": _sq(-117.29, 47.60, -117.21, 47.70), "properties": {"kind": "hood", "name": "No data"}}]}, _h)
+_meta = {"tracts": {"vintage": "ACS 2020–2024"}}
+ly.area_households(_meta, out_dir=_d, boundaries=os.path.join(_d, "boundaries.geojson"))
+_hh = _meta.get("_households") or {}
+check(_hh.get("hoods", {}).get("Middle") == 800, f"half of each tract: 500 + 300 = 800 ({_hh})")
+check(_hh.get("districts", {}).get("1") == 1600, "a district covering both tracts gets all of them")
+check(_hh.get("hoods", {}).get("No data") == 0, "a tract with no household count adds nothing")
+check(_hh.get("vintage") == "ACS 2020–2024" and "B25003" in _hh.get("source", ""), "vintage and source travel with it")
+_meta2 = {}
+ly.area_households(_meta2, out_dir=os.path.join(_d, "missing"))
+check("_households" not in _meta2, "no tracts file: nothing written, nothing breaks")
+
 print(f"{ok} checks passed")

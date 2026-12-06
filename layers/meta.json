@@ -7,7 +7,47 @@
   "stia": 0.4867,
   "wui": 0.5477
  },
- "_updated": "2026-12-06T07:04:34+00:00",
+ "_households": {
+  "districts": {
+   "1": 30298,
+   "2": 32187,
+   "3": 30874
+  },
+  "hoods": {
+   "Audubon/Downriver": 3846,
+   "Balboa/South Indian Trail": 2602,
+   "Bemiss": 3058,
+   "Browne's Addition": 1176,
+   "Chief Garry Park": 2904,
+   "Cliff-Cannon": 4573,
+   "Comstock": 3577,
+   "East Central": 4792,
+   "Emerson/Garfield": 4205,
+   "Five Mile Prairie": 1471,
+   "Grandview/Thorpe": 328,
+   "Hillyard": 3630,
+   "Latah/Hangman": 1713,
+   "Lincoln Heights": 6725,
+   "Logan": 4116,
+   "Manito/Cannon Hill": 2004,
+   "Minnehaha": 776,
+   "Nevada Heights": 5132,
+   "North Hill": 5351,
+   "North Indian Trail": 3235,
+   "Northwest": 5016,
+   "Peaceful Valley": 274,
+   "Riverside": 2705,
+   "Rockwood": 2039,
+   "Shiloh Hills": 6488,
+   "Southgate": 3766,
+   "West Central": 3564,
+   "West Hills": 2845,
+   "Whitman": 1479
+  },
+  "source": "U.S. Census Bureau, American Community Survey 5-year estimates (households, B25003), shared out from Census tracts by land area",
+  "vintage": "ACS 2020\u20132024"
+ },
+ "_updated": "2026-12-06T23:13:19+00:00",
  "centers": {
   "bytes": 17880,
   "features": 23,
@@ -119,7 +159,7 @@
  },
  "tracts": {
   "acsYear": 2024,
-  "bytes": 94991,
+  "bytes": 96314,
   "city": {
    "medianIncome": 70064.0,
    "medianRent": 1215.0,

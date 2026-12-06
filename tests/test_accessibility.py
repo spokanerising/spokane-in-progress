@@ -125,6 +125,7 @@ STATES = {
     "charts": goto("/charts/", "#plot svg"),
     "charts-heatmap": goto("/charts/?by=hood&split=type&type=heatmap&n=all", "#plot table"),
     "charts-settings": charts_settings,
+    "charts-map": goto("/charts/?split=none&type=map", "#plot svg path"),
     "glossary": goto("/glossary.html"),
     "privacy": goto("/privacy.html"),
     "404": goto("/no-such-page"),
