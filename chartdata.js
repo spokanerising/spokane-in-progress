@@ -323,7 +323,9 @@
       case "time": return by.time ? { ok: true } : no("Needs quarter filed as the breakdown.");
       case "table": return { ok: true };
       case "heatmap": return split ? { ok: true } : no("Needs a split.");
-      case "map": return no("Coming later.");
+      case "map":
+        if (res.by !== "hood" && res.by !== "district") return no("Needs neighborhood or council district as the breakdown.");
+        return split ? no("Shows one breakdown, with no split.") : { ok: true };
       default: return no("Unknown chart type.");
     }
   }

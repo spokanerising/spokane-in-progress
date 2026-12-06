@@ -24,19 +24,22 @@
   const isoDate = (s) => (/^\d{4}-\d{2}-\d{2}$/.test(s || "") ? s : "");
 
   let PROJECTS = [], HOMES = [], BUILT = null;
+  // The map (phase 3): neighborhood and district outlines, and households per
+  // area from layers/meta.json (ACS, shared out from tracts by land area).
+  let GEO = null, HH = null;
 
   // Series colors for splits other than stage: --cat-1 to --cat-7 in brand.css
   // (brand/brand.json), in a fixed order, checked for color-vision separation
   // in light and dark. Seven at most; the rest fold into "Other". Stages keep their own.
   const MAX_COLORS = 7;
   const COLOR_NAMES = ["ink", "ink-2", "muted", "rule", "other", "paper", "chart", "accent", "surface",
-    "layer-seq-1", "layer-seq-2", "layer-seq-3", "layer-seq-4", "layer-seq-5", ...CD.STAGE_ORDER.map((_s, i) => `stage-${i}`),
+    "paper-2", "layer-seq-1", "layer-seq-2", "layer-seq-3", "layer-seq-4", "layer-seq-5", ...CD.STAGE_ORDER.map((_s, i) => `stage-${i}`),
     ...[1, 2, 3, 4, 5, 6, 7].map((i) => `cat-${i}`)];
   function colors(light) {
     const css = getComputedStyle(document.documentElement);
     const got = light && window.Theme ? Theme.light(COLOR_NAMES) : Object.fromEntries(COLOR_NAMES.map((n) => [n, css.getPropertyValue(`--${n}`).trim()]));
     return {
-      ink: got.ink, ink2: got["ink-2"], muted: got.muted, rule: got.rule, other: got.other, paper: got.paper,
+      ink: got.ink, ink2: got["ink-2"], paper2: got["paper-2"], muted: got.muted, rule: got.rule, other: got.other, paper: got.paper,
       chart: got.chart, accent: got.accent, surface: got.surface,
       seq: [1, 2, 3, 4, 5].map((i) => got[`layer-seq-${i}`]),
       stage: CD.STAGE_ORDER.map((_s, i) => got[`stage-${i}`]),
@@ -108,14 +111,18 @@
   function compute() {
     const opts = { by: S.by, split: S.split, measure: S.m, filters: S.filters, from: S.from, to: S.to, houses: S.houses };
     if (S.sort && !(S.sort === "natural" && ranked())) opts.sort = S.sort;
-    if (ranked() && S.n !== "all") opts.limit = +S.n;
+    if (ranked() && S.n !== "all" && S.type !== "map") opts.limit = +S.n;
     const res = CD.crosstab(PROJECTS, HOMES, opts);
     res.all = ranked() ? CD.crosstab(PROJECTS, HOMES, { ...opts, limit: 0 }).rows.filter((r) => !r.unknown).length : res.rows.length;
     return res;
   }
 
+  function fitsNow(type, res) {
+    if (type === "map" && !(GEO && HH)) return { ok: false, why: "The neighborhood and district outlines haven’t loaded." };
+    return CD.fits(type, res);
+  }
   function chartType(res) {
-    if (S.type && CD.fits(S.type, res).ok) return S.type;
+    if (S.type && fitsNow(S.type, res).ok) return S.type;
     return CD.suggest(res);
   }
 
@@ -171,6 +178,7 @@
     const m = { homes: "Homes", projects: "Projects", medianHomes: "Median homes per project", medianStories: "Median stories", medianDensity: "Median homes per acre" }[S.m];
     const by = V[S.by].label.toLowerCase(), split = S.split ? V[S.split].label.toLowerCase() : "";
     const run = V[S.by].time && S.run === "total" && additive({ measure: S.m }) ? "Running total of " + m.toLowerCase() : m;
+    if (TYPE_NOW === "map" && additive({ measure: S.m })) return `${m} per 1,000 households, by ${by}`;
     return `${run} by ${by}${split ? ` and ${split}` : ""}`;
   }
 
@@ -190,6 +198,12 @@
       if (S.run === "total") return `${plural(rows.reduce((t, r) => t + r.value, 0), noun[0], noun[1])} filed since ${rows[0].label}`;
       const top = byValue(rows);
       return top[0].value === top[1].value ? "" : `Filings peaked in ${top[0].label}, at ${plural(top[0].value, noun[0], noun[1])}`;
+    }
+    if (TYPE_NOW === "map" && additive(res)) {
+      // Areas with few households don't lead: one project swings their rate.
+      const rated = rows.map((r) => ({ ...r, rate: rateOf(res, r) })).filter((r) => r.rate != null && hhOf(res, r.key) >= SMALL_HH).sort((a, b) => b.rate - a.rate);
+      if (rated.length < 2 || rated[0].rate === rated[1].rate) return "";
+      return `${rated[0].label} leads, with ${rateText(rated[0].rate)} ${noun[1]} per 1,000 households`;
     }
     const pool = V[res.by].multi ? rows.filter((r) => !/^None/.test(r.key)) : rows;
     const top = byValue(pool);
@@ -221,7 +235,7 @@
       const d = (s) => apDate(new Date(`${s}T12:00:00`));
       parts.push(S.from && S.to ? `Filed ${d(S.from)} to ${d(S.to)}` : S.from ? `Filed since ${d(S.from)}` : `Filed by ${d(S.to)}`);
     }
-    if (ranked() && S.n !== "all" && res.all > +S.n) parts.push(`Top ${S.n} of ${fmt(res.all)} ${V[S.by].label.toLowerCase()}s`);
+    if (ranked() && S.n !== "all" && TYPE_NOW !== "map" && res.all > +S.n) parts.push(`Top ${S.n} of ${fmt(res.all)} ${V[S.by].label.toLowerCase()}s`);
     if (parts.length < 2 && !Object.keys(S.filters).length && !S.from && !S.to) parts.push(S.m === "homes" && S.houses ? "Every tracked project, plus houses and ADUs built one at a time" : "Every tracked project");
     return parts.join(" · ");
   }
@@ -245,6 +259,12 @@
     }
     if (extra.folded) out.push(`“Other” combines the ${fmt(extra.folded)} smaller ${V[res.split].label.toLowerCase()} groups.`);
     if (extra.noDate) out.push(`Not shown: ${plural(extra.noDate, "record", "records")} with no filing date.`);
+    if (extra.map) {
+      if (additive(res)) out.push(`Households: ${HH.source}${HH.vintage ? ` (${HH.vintage})` : ""}. Rates are estimates.`);
+      const away = res.rows.find((r) => r.unknown);
+      if (away && away.value) out.push(`Not mapped: ${plural(away.value, unitOf(res.measure) ? unitOf(res.measure)[0] : "value", unitOf(res.measure) ? unitOf(res.measure)[1] : "values")} outside any ${res.by === "hood" ? "neighborhood council" : "council district"}.`);
+      if (extra.small && extra.small.length) out.push(`${listWords(extra.small)} ${extra.small.length === 1 ? "has" : "have"} fewer than ${fmt(SMALL_HH)} households, so ${extra.small.length === 1 ? "its rate swings" : "their rates swing"} widely.`);
+    }
     if (n.thin) out.push("‡ Fewer than 3 projects.");
     return out;
   }
@@ -490,6 +510,14 @@
   // ramp of the map's Census layers, so it never reads as a stage).
   function tableModel(res) {
     const m = res.measure;
+    if (TYPE_NOW === "map" && additive(res) && HH) {
+      const body = res.rows.map((r) => {
+        const hh = r.unknown ? null : hhOf(res, r.key), rate = r.unknown ? null : rateOf(res, r);
+        return { label: r.label, unknown: r.unknown, cells: [{ v: r.value, n: r.n || 1, thin: r.thin }, { v: hh, n: hh ? 1 : 0 }],
+          total: { v: rate == null ? null : Math.round(rate * 10) / 10, n: rate == null ? 0 : 1 } };
+      });
+      return { head: [V[res.by].label, M[m].label, "Households (est.)", "Per 1,000 households"], body, max: 1 };
+    }
     const head = [V[res.by].label, ...(res.split ? res.cols.map((x) => x.label) : []), res.split ? "Total" : M[m].label];
     const body = res.rows.map((r) => ({
       label: r.label, unknown: r.unknown,
@@ -552,10 +580,107 @@
     return { h: y + 2, svg };
   }
 
+  // ---- the map ------------------------------------------------------------------------
+
+  const hhOf = (res, key) => (HH ? HH[res.by === "hood" ? "hoods" : "districts"][key] : null);
+  // Homes (or projects) per 1,000 households; a median is shaded as it is.
+  function rateOf(res, row) {
+    if (!additive(res)) return row.value;
+    const hh = hhOf(res, row.key);
+    return hh > 0 ? (1000 * (row.value || 0)) / hh : null;
+  }
+  const SMALL_HH = 500;   // fewer households than this and a rate swings on one project
+  const rateText = (v) => fmt(v, v >= 10 ? 0 : 1);
+
+  function nice(v) {
+    if (!(v > 0)) return 0;
+    const p = Math.pow(10, Math.floor(Math.log10(v)) - 1);
+    return Math.round(v / p) * p;
+  }
+  // Up to five bins from the quantiles of the areas that have any, rounded; zero is its own class.
+  function mapBins(values) {
+    const xs = values.filter((v) => v > 0).sort((a, b) => a - b);
+    if (!xs.length) return [];
+    const cuts = [...new Set([0.2, 0.4, 0.6, 0.8].map((q) => nice(xs[Math.min(xs.length - 1, Math.floor(q * xs.length))])))]
+      .filter((v) => v > 0 && v < xs[xs.length - 1]);
+    return cuts;
+  }
+  const binOf = (v, cuts) => (v > 0 ? cuts.filter((x) => v >= x).length : -1);
+
+  function mapFeatures(res) {
+    const kind = res.by === "hood" ? "hood" : "district";
+    return (GEO.features || []).filter((f) => f.properties.kind === kind);
+  }
+  function rings(geom) {
+    return geom.type === "Polygon" ? [geom.coordinates] : geom.type === "MultiPolygon" ? geom.coordinates : [];
+  }
+  function ringArea(r) {
+    let a = 0;
+    for (let i = 0, j = r.length - 1; i < r.length; j = i++) a += (r[j][0] + r[i][0]) * (r[j][1] - r[i][1]);
+    return a / 2;
+  }
+  function ringCentroid(r) {
+    let x = 0, y = 0, a = 0;
+    for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+      const f = r[j][0] * r[i][1] - r[i][0] * r[j][1];
+      x += (r[j][0] + r[i][0]) * f; y += (r[j][1] + r[i][1]) * f; a += f;
+    }
+    return a ? [x / (3 * a), y / (3 * a)] : r[0];
+  }
+
+  function drawMap(res, { W, fs, c }) {
+    const feats = mapFeatures(res);
+    const K = Math.cos((47.66 * Math.PI) / 180);
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    feats.forEach((f) => rings(f.geometry).forEach((poly) => poly[0].forEach(([x, y]) => {
+      x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+    })));
+    const spanX = (x1 - x0) * K, spanY = y1 - y0;
+    const scale = Math.min(W / spanX, (W * 1.05) / spanY);
+    const H = spanY * scale, off = (W - spanX * scale) / 2;
+    const P = ([x, y]) => [off + (x - x0) * K * scale, (y1 - y) * scale];
+    const rowFor = new Map(res.rows.map((r) => [r.key, r]));
+    const rates = feats.map((f) => {
+      const row = rowFor.get(String(f.properties.name));
+      return row ? rateOf(res, row) : (additive(res) ? 0 : null);
+    });
+    const cuts = mapBins(rates.filter((v) => v != null));
+    const dp = additive(res) ? 1 : dpOf(res.measure);
+    let svg = "";
+    const labels = [];
+    feats.forEach((f, i) => {
+      const key = String(f.properties.name), row = rowFor.get(key), rate = rates[i], hh = hhOf(res, key);
+      const label = res.by === "district" ? `District ${key}` : key;
+      const fill = rate == null ? c.paper2 : rate > 0 ? c.seq[Math.min(4, binOf(rate, cuts))] : c.paper2;
+      const d = rings(f.geometry).map((poly) => poly.map((ring) => `M${ring.map((pt) => P(pt).map((v) => v.toFixed(1)).join(",")).join("L")}Z`).join("")).join("");
+      const what = additive(res)
+        ? `${label}: ${rate == null ? "no household count" : `${fmt(rate, 1)} per 1,000 households`} (${valueText(row ? row.value : 0, res.measure)} ${unitOf(res.measure)[1]}${hh ? `, about ${fmt(hh)} households` : ""})`
+        : `${label}: ${row ? valueText(row.value, res.measure) : "none"}`;
+      svg += `<path d="${d}" fill="${fill}" stroke="${c.surface}" stroke-width="1" fill-rule="evenodd"><title>${esc(what)}${row && row.thin ? " ‡" : ""}${additive(res) && hh && hh < SMALL_HH ? " (few households: the rate swings widely)" : ""}</title></path>`;
+      const biggest = rings(f.geometry).map((poly) => poly[0]).sort((a, b) => Math.abs(ringArea(b)) - Math.abs(ringArea(a)))[0];
+      if (biggest) labels.push({ label, rate, small: additive(res) && !(hh >= SMALL_HH), at: P(ringCentroid(biggest)) });
+    });
+    // Label every district, or the top three neighborhoods by rate.
+    const show = res.by === "district" ? labels : labels.filter((l) => l.rate > 0 && !l.small).sort((a, b) => b.rate - a.rate).slice(0, 3);
+    show.forEach((l) => {
+      const val = l.rate == null ? "" : additive(res) ? rateText(l.rate) : fmt(l.rate, dp);
+      const halo = `stroke="${c.surface}" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke"`;
+      svg += `<text x="${l.at[0].toFixed(1)}" y="${(l.at[1] - 2).toFixed(1)}" font-family="${esc(TYPE.sans)}" font-size="${fs * 0.9}" font-weight="600" fill="${c.ink}" text-anchor="middle" ${halo}>${esc(l.label)}</text>`;
+      if (val) svg += `<text x="${l.at[0].toFixed(1)}" y="${(l.at[1] + fs * 0.95).toFixed(1)}" font-family="${esc(TYPE.sans)}" font-size="${fs * 0.9}" font-weight="700" fill="${c.ink}" text-anchor="middle" ${halo}>${esc(val)}</text>`;
+    });
+    const bounds = [0, ...cuts];
+    const legend = [{ label: additive(res) ? "None" : "No data", color: c.paper2 }].concat(bounds.map((lo, i) => ({
+      label: i === bounds.length - 1 ? `${fmt(lo || 0, dp)}+` : i === 0 ? `Under ${fmt(bounds[1], dp)}` : `${fmt(lo, dp)}–${fmt(bounds[i + 1], dp)}`,
+      color: c.seq[Math.min(4, i)],
+    })));
+    const small = additive(res) ? feats.map((f) => String(f.properties.name)).filter((k) => { const h = hhOf(res, k); return h > 0 && h < SMALL_HH; }) : [];
+    return { h: H, svg, legend, small };
+  }
+
   const DRAW = {
     bars: drawBars, stacked: (r, x) => drawStacked(r, x, false), stacked100: (r, x) => drawStacked(r, x, true),
     multiples: drawMultiples, waffle: drawWaffle, time: drawTime,
-    table: (r, x) => drawTable(r, x, false), heatmap: (r, x) => drawTable(r, x, true),
+    table: (r, x) => drawTable(r, x, false), heatmap: (r, x) => drawTable(r, x, true), map: drawMap,
   };
 
   // The key: split series, or the waffle's groups with their shares.
@@ -634,6 +759,7 @@
       const fs = W < 480 ? 12.5 : 13.5;
       const drawn = DRAW[TYPE_NOW](res, { W, fs, c });
       extra.folded = drawn.folded || 0;
+      if (TYPE_NOW === "map") { extra.map = true; extra.small = drawn.small; }
       const aria = `${TYPE_LABELS[TYPE_NOW]} chart: ${$("#hed").textContent}. The table below gives every number.`;
       plot.innerHTML = `<svg class="builder__svg" role="img" aria-label="${esc(aria)}" width="${W}" height="${Math.ceil(drawn.h)}" viewBox="0 0 ${W} ${Math.ceil(drawn.h)}">${drawn.svg}</svg>` +
         `<div class="visually-hidden">${tableHtml(res, false)}</div>`;
@@ -692,7 +818,7 @@
     $("#types").addEventListener("click", (e) => {
       const b = e.target.closest(".btype");
       if (!b) return;
-      const fit = CD.fits(b.dataset.type, RES);
+      const fit = fitsNow(b.dataset.type, RES);
       if (!fit.ok) { $("#why").textContent = `${TYPE_LABELS[b.dataset.type]}: ${fit.why}`; return; }
       $("#why").textContent = "";
       S.type = b.dataset.type;
@@ -700,7 +826,7 @@
     });
     $("#types").addEventListener("mouseover", (e) => {
       const b = e.target.closest(".btype[aria-disabled='true']");
-      if (b) $("#why").textContent = `${TYPE_LABELS[b.dataset.type]}: ${CD.fits(b.dataset.type, RES).why}`;
+      if (b) $("#why").textContent = `${TYPE_LABELS[b.dataset.type]}: ${fitsNow(b.dataset.type, RES).why}`;
     });
     $("#show").addEventListener("click", (e) => {
       const b = e.target.closest("button[data-k]");
@@ -787,7 +913,7 @@
 
     // Chart types.
     document.querySelectorAll(".btype").forEach((b) => {
-      const fit = CD.fits(b.dataset.type, res);
+      const fit = fitsNow(b.dataset.type, res);
       b.setAttribute("aria-pressed", String(b.dataset.type === TYPE_NOW));
       b.setAttribute("aria-disabled", String(!fit.ok));
       b.title = fit.ok ? "" : fit.why;
@@ -951,6 +1077,10 @@
     const cols = [{ label: V[res.by].label, value: (r) => r.label }];
     if (res.split) res.cols.forEach((col, j) => cols.push({ label: col.label, value: (r) => (r.cells[j].value == null ? "" : r.cells[j].value) }));
     cols.push({ label: res.split ? `Total (${M[m].label.toLowerCase()})` : M[m].label, value: (r) => (r.value == null ? "" : r.value) });
+    if (TYPE_NOW === "map" && additive(res) && HH) {
+      cols.push({ label: "Households (estimate)", value: (r) => (r.unknown ? "" : hhOf(res, r.key) ?? "") });
+      cols.push({ label: "Per 1,000 households", value: (r) => { const v = r.unknown ? null : rateOf(res, r); return v == null ? "" : Math.round(v * 10) / 10; } });
+    }
     cols.push({ label: "Records", value: (r) => r.n });
     cols.push({ label: "Fewer than 3", value: (r) => (r.thin ? "yes" : "") });
     // A plain table, header row first, nothing else: notes above or below the
@@ -992,6 +1122,13 @@
       return;
     }
     render();
+    Promise.all([
+      fetch("/boundaries.geojson").then((r) => (r.ok ? r.json() : null)),
+      fetch("/layers/meta.json").then((r) => (r.ok ? r.json() : null)),
+    ]).then(([geo, meta]) => {
+      const hh = meta && meta._households;
+      if (geo && hh && Object.keys(hh.hoods || {}).length) { GEO = geo; HH = hh; render(); }
+    }).catch(() => {});
     const logo = getComputedStyle(document.documentElement).getPropertyValue("--logo-src").trim().replace(/^["']|["']$/g, "");
     if (logo) fetch(logo).then((r) => (r.ok ? r.text() : "")).then((svg) => { LOGO_INNER = svg.trim().replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, ""); }).catch(() => {});
     let width = $("#plot").clientWidth;
