@@ -28,7 +28,7 @@ check(csp.get("report-uri") == "/oops", "reports go to /oops")
 FETCHED = {"tiles.openfreemap.org", "services.spokanegis.org", "nominatim.openstreetmap.org", "server.arcgisonline.com"}
 LINKS = {"bsky.app", "cp.spokanecounty.org", "www.esri.com", "www.google.com", "www.linkedin.com", "www.reddit.com", "x.com"}
 seen = set()
-for f in ["app.js", "stats.js", "share.js", "glossary.js", "install.js", "numbers.js", "editor.js", "about.js", "sw.js", "oops.js", "page.js", "merge-panel.js", "theme.js"]:
+for f in ["app.js", "stats.js", "share.js", "glossary.js", "install.js", "numbers.js", "editor.js", "about.js", "sw.js", "oops.js", "page.js", "merge-panel.js", "theme.js", "chartdata.js", "chart-builder.js"]:
     seen |= set(re.findall(r"https://([a-z0-9.-]+)", open(os.path.join(REPO, f), encoding="utf-8").read()))
 new = seen - FETCHED - LINKS
 check(not new, f"a script uses a new outside site: {sorted(new)}. If it fetches from it, add it to connect-src in _headers (and FETCHED here); if it only links to it, add it to LINKS")
@@ -39,7 +39,7 @@ check("blob:" in csp["worker-src"], "the map's workers (blob:) allowed")
 
 # Web Analytics beacon (#100): exactly once on every reader-facing page, with the
 # projects.spokanerising.com site token. Not on /admin/ (private).
-for f in ["index.html", "about.html", "glossary.html", "stats.html", "404.html", "privacy.html"]:
+for f in ["index.html", "about.html", "glossary.html", "stats.html", "charts/index.html", "404.html", "privacy.html"]:
     page = open(os.path.join(REPO, f), encoding="utf-8").read()
     check(page.count("static.cloudflareinsights.com/beacon.min.js") == 1, f"{f}: one analytics beacon")
     check("0d8e55f3e15f4e3d9fef71d949e24dc5" in page, f"{f}: beacon has the site token")

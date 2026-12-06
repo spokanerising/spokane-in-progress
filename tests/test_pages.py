@@ -175,7 +175,7 @@ w = pages.write_all(P + [dict(P[1])], root, ORIGIN)
 check(w and "duplicate" in w[0], "refuses duplicate ids")
 sm = open(os.path.join(root, "sitemap.xml")).read()
 by = os.listdir(os.path.join(root, "by")) if os.path.isdir(os.path.join(root, "by")) else []
-check(sm.count("<url>") == 6 + len(P) + len(hoods) + len(os.listdir(os.path.join(root, "d"))) + len(by), "sitemap lists everything current")
+check(sm.count("<url>") == 7 + len(P) + len(hoods) + len(os.listdir(os.path.join(root, "d"))) + len(by), "sitemap lists everything current")
 check("/privacy</loc>" in sm, "sitemap lists /privacy (#96)")
 check(f"<loc>{ORIGIN}/projects/</loc>" in sm, "sitemap lists /projects/")
 # Readability (issue 164): summaries, section links, permits folded after five.

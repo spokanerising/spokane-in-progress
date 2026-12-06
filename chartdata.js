@@ -332,7 +332,7 @@
   function suggest(res) {
     if (fits("time", res).ok) return "time";
     if (!res.split) return "bars";
-    if (res.rows.length * res.cols.length > 40) return "heatmap";
+    if (res.cols.length > 8) return "heatmap";   // too many series to tell apart by color
     if (fits("stacked", res).ok) return "stacked";
     return fits("multiples", res).ok ? "multiples" : "heatmap";
   }

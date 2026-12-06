@@ -41,7 +41,7 @@ AGENT = "SpokaneInProgress-IndexNow/1.0 (+https://projects.spokanerising.com/abo
 # Pages with their own address: a project, neighborhood, district, developer
 # or architect, and the full list. full.html is the panel's fragment, not a page.
 FOLDER_PAGE = re.compile(r"^(p|n|d|by)/[^/]+/index\.html$|^projects/index\.html$")
-TOP_PAGES = {"index.html": "/", "stats.html": "/stats", "about.html": "/about",
+TOP_PAGES = {"index.html": "/", "stats.html": "/stats", "charts/index.html": "/charts/", "about.html": "/about",
              "glossary.html": "/glossary", "privacy.html": "/privacy"}
 
 

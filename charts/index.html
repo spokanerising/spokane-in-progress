@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Build your own chart — Spokane in Progress</title>
+<meta name="description" content="Make your own chart of Spokane’s housing pipeline: count homes or projects by neighborhood, zoning, stage, incentive and more, then download it or share a link.">
+<link rel="canonical" href="https://projects.spokanerising.com/charts/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spokane in Progress">
+<meta property="og:url" content="https://projects.spokanerising.com/charts/">
+<meta property="og:title" content="Build your own chart · Spokane in Progress">
+<meta property="og:description" content="Make your own chart of Spokane’s housing pipeline: count homes or projects by neighborhood, zoning, stage, incentive and more, then download it or share a link.">
+<meta property="og:image" content="https://projects.spokanerising.com/og-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spokane in Progress: a map of Spokane with every tracked housing project as a dot, colored by stage.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://projects.spokanerising.com/og-card.png">
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Spokane">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#126781">
+<script id="theme-boot">try{if(/^(light|dark)$/.test(localStorage.getItem("theme")))document.documentElement.dataset.theme=localStorage.getItem("theme")}catch(e){}document.documentElement.classList.add("vt-wait");setTimeout(function(){document.documentElement.classList.remove("vt-wait")},800)</script>
+<link rel="preload" href="/vendor/fonts-5.3.0-sip1/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/vendor/fonts-5.3.0-sip1/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link href="/vendor/fonts-5.3.0-sip1/fonts.css" rel="stylesheet">
+<link href="/brand.css" rel="stylesheet">
+<link href="/styles.css" rel="stylesheet">
+</head>
+<body class="page">
+
+<header class="masthead masthead--page">
+  <div class="masthead__page">
+    <div class="lockup lockup--page">
+      <a class="lockup__logo" href="https://spokanerising.com"><img class="lockup__img" src="/brand/logo-primary.svg" alt="Spokane Rising" width="42" height="42"></a>
+      <a class="masthead__home" href="/">
+        <span class="masthead__title">Spokane <em>in Progress</em></span>
+      </a>
+    </div>
+    <nav class="pagenav" aria-label="Site">
+      <a href="/">Map</a>
+      <a href="/stats" aria-current="page">Stats</a>
+      <a href="/about">About</a>
+      <a href="/glossary">Glossary</a>
+    </nav>
+  </div>
+</header>
+
+<main class="builder">
+  <p class="kicker"><a href="/stats">Stats</a> <span aria-hidden="true">›</span> Chart builder</p>
+  <h1 class="article__hed">Build your own chart</h1>
+  <p class="builder__intro">Count Spokane’s housing pipeline your way, by neighborhood, zoning, incentive and more. Write your own headline, then download the chart or share a link to it.</p>
+
+  <div class="builder__grid">
+    <form class="builder__controls" id="controls" aria-label="Chart settings" novalidate>
+      <fieldset class="bfield">
+        <legend class="bfield__label">1 · Count</legend>
+        <div class="measure bfield__measure" role="group" aria-label="Count">
+          <button type="button" data-count="homes" aria-pressed="true">Homes</button>
+          <button type="button" data-count="projects" aria-pressed="false">Projects</button>
+          <button type="button" data-count="median" aria-pressed="false">Median</button>
+        </div>
+        <label class="select bfield__median" id="median-wrap" hidden><span class="visually-hidden">Median of</span>
+          <select id="median"><option value="medianHomes">Homes per project</option><option value="medianStories">Stories</option><option value="medianDensity">Homes per acre</option></select>
+        </label>
+      </fieldset>
+      <label class="select bfield"><span class="bfield__label">2 · Break down by</span><select id="by"></select></label>
+      <label class="select bfield"><span class="bfield__label">3 · Split each bar by <small>(optional)</small></span><select id="split"></select></label>
+      <fieldset class="bfield">
+        <legend class="bfield__label">4 · Filter</legend>
+        <div class="bchips" id="chips"></div>
+        <div class="bfilter" id="filter-panel" hidden></div>
+        <div class="bdates">
+          <label><span>Filed from</span><input type="date" id="from"></label>
+          <label><span>to</span><input type="date" id="to"></label>
+        </div>
+        <label class="bcheck"><input type="checkbox" id="houses" checked> <span>Include houses and ADUs built one at a time, as the site’s headline numbers do</span></label>
+      </fieldset>
+      <fieldset class="bfield">
+        <legend class="bfield__label">5 · Chart type</legend>
+        <div class="btypes" id="types"></div>
+        <p class="bfield__why" id="why" aria-live="polite"></p>
+      </fieldset>
+      <fieldset class="bfield" id="show-wrap">
+        <legend class="bfield__label">6 · Show</legend>
+        <div class="bshow" id="show"></div>
+      </fieldset>
+      <p><button type="button" class="linkbtn" id="reset">Start over</button></p>
+    </form>
+
+    <div class="builder__out">
+      <figure class="builder__chart" id="figure" aria-labelledby="hed">
+        <p class="builder__hint">The headline, subtitle and note are yours to edit</p>
+        <h2 class="builder__hed" id="hed" contenteditable="plaintext-only" spellcheck="true" aria-label="Chart headline (you can edit it)"></h2>
+        <p class="builder__sub" id="sub" contenteditable="plaintext-only" spellcheck="true" aria-label="Chart subtitle (you can edit it)"></p>
+        <p class="builder__reset" id="text-reset" hidden><button type="button" class="linkbtn">Use the suggested headline and subtitle</button></p>
+        <ul class="legend legend--small" id="legend" aria-label="Key"></ul>
+        <div class="builder__plot" id="plot"><p class="builder__loading">Loading the latest numbers…</p></div>
+        <p class="builder__note" id="note" contenteditable="plaintext-only" spellcheck="true" data-placeholder="Add a note (optional)" aria-label="Chart note (optional, you can edit it)"></p>
+        <div class="builder__locked" id="locked"></div>
+      </figure>
+      <div class="builder__tools">
+        <p class="builder__dl">Download: <button type="button" class="linkbtn" data-dl="png">image</button> · <button type="button" class="linkbtn" data-dl="svg">SVG</button> · <button type="button" class="linkbtn" data-dl="csv">data (CSV)</button></p>
+        <div class="builder__link">
+          <label class="visually-hidden" for="link">Link to this chart</label>
+          <input id="link" readonly>
+          <button type="button" class="button" id="copy">Copy link</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Phones (issue #45): the app's tab bar. Hidden on wider screens. -->
+<nav class="tabbar" aria-label="Sections">
+  <a class="tabbar__tab" href="/" data-tab="map"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 6.5 9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5L3.5 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span>Map</span></a>
+  <a class="tabbar__tab" href="/?view=list" data-tab="list"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 6.5H20M8.5 12H20M8.5 17.5H20"/><circle cx="4.5" cy="6.5" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17.5" r="1"/></svg><span>List</span></a>
+  <a class="tabbar__tab" href="/stats" data-tab="stats" aria-current="page"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 20.5h17"/><path d="M6 20V12h3v8M10.5 20V5h3v15M15 20V9h3v11"/></svg><span>Stats</span></a>
+  <a class="tabbar__tab" href="/about" data-tab="about"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.6v.1"/></svg><span>About</span></a>
+</nav>
+
+
+<footer class="colophon colophon--page">
+  <p><strong>Spokane in Progress</strong> is produced by Anthony Gill, writer of Spokane Rising. It is an independent project, not affiliated with, endorsed by, or speaking for the City of Spokane. Information is from public records and may be incomplete, out of date, or wrong. Check with the City of Spokane before relying on it. Text and data are free to reuse under <a href="/about#h-reuse">CC BY 4.0</a>. Corrections: <a href="mailto:spokanerising@gmail.com">spokanerising@gmail.com</a>.</p>
+  <p class="colophon__links"><a href="/projects/">Every project, in one list</a> · <a href="/privacy">Privacy</a></p>
+</footer>
+
+<script src="/theme.js"></script>
+<!-- Cloudflare Web Analytics (cookieless, issue 100). One beacon per page: keep the Pages project's automatic setup off. -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0d8e55f3e15f4e3d9fef71d949e24dc5", "spa": true}'></script>
+<script src="/oops.js"></script>
+<script src="/numbers.js"></script>
+<script src="/freshness.js"></script>
+<script src="/share.js"></script>
+<script src="/chartdata.js"></script>
+<script src="/chart-builder.js"></script>
+<script src="/install.js"></script>
+</body>
+</html>
