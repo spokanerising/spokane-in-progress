@@ -149,6 +149,20 @@ inc.apply([dict(p, fields=[]) for p in projects], records, cache, geocode, since
           [mfte(address="2430 W Pacific Ave", units=8, date="2026-07-22")], [])
 check(asked == [], asked)
 
+# Same as… (issue 201): the 2430 W Pacific contract is The Threshold under another address, so it
+# attaches there and no project of its own is made; found by permits when The Threshold's id changes.
+mine = [dict(p, fields=[], incentives=[]) for p in projects]
+mine[2]["permitNumbers"] = ["B2499999BLDC"]
+got, _, _ = inc.apply(mine, records, cache, geocode, since_for, {}, date(2026, 11, 28),
+                      [mfte(address="2430 W Pacific Ave", units=8, date="2026-07-22")], [],
+                      same_as={"mfte-2430-w-pacific-ave": {"into": "threshold", "intoPermits": []}})
+check(got == [] and [e["program"] for e in mine[2]["incentives"]] == ["mfte"], "same as: the contract is The Threshold's")
+mine = [dict(p, fields=[], incentives=[]) for p in mine]
+got, _, _ = inc.apply(mine, records, cache, geocode, since_for, {}, date(2026, 11, 28),
+                      [mfte(address="2430 W Pacific Ave", units=8, date="2026-07-22")], [],
+                      same_as={"mfte-2430-w-pacific-ave": {"into": "gone", "intoPermits": ["B2499999BLDC"]}})
+check(got == [] and mine[2]["incentives"], "same as: found by its permits")
+
 # The agenda reader on the city's own wording.
 text = """OPR 2026-0671 Conditional Multifamily Tax Exemption Contract with NYG Real Estate Holdings, for the
 property located at 1207 W. Cora, 2011 W. Cora, and 1215 W. Cora to create 12 dwelling units. Following

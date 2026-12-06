@@ -114,6 +114,35 @@ def load(path=PATH, folder=FOLDER):
     return out
 
 
+def contract_aliases(folder=FOLDER):
+    """Same as… (issue 201): a project added from an incentive contract that's
+    already on the map under another address. A merge file can name such
+    projects in "contracts"; the contract then attaches to the project it's
+    merged into, and no project of its own is made (incentives.py). Returns
+    {contract project id: {"into", "intoPermits"}}, the newest merge winning."""
+    out = {}
+    for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        if not name.endswith(".json"):
+            continue
+        try:
+            with open(os.path.join(folder, name), encoding="utf-8") as handle:
+                got = json.load(handle)
+        except (OSError, ValueError):
+            continue
+        for pid in got.get("contracts") or [] if isinstance(got, dict) and got.get("into") else []:
+            if pid not in out or (got.get("at") or "") >= out[pid]["at"]:
+                out[pid] = {"into": got["into"], "intoPermits": [p.upper() for p in got.get("intoPermits") or []],
+                            "at": got.get("at") or ""}
+    return out
+
+
+def find_alias(projects, alias):
+    """The project a Same as… merge points at: by its id, or by its permits if the id changed."""
+    mine = set(alias.get("intoPermits") or [])
+    return next((p for p in projects if p.get("id") == alias["into"]), None) \
+        or next((p for p in projects if mine & set(p.get("permitNumbers") or [])), None)
+
+
 def tag(records, anchors):
     """Marks the city-map records of each anchor's permits (the anchor's own
     and any it lists under "permits") as one project's housing, so the city's

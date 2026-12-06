@@ -1,9 +1,12 @@
 // POST /api/merge: two projects are one (issue 201).
 //
-// Body: { into, intoName, intoPermits, from, fromName, permits, set }
+// Body: { into, intoName, intoPermits, from, fromName, permits, contract, set }
 //   into      the project that keeps its page (the one already on the map;
 //             of two on the map, the older)
 //   permits   the other side's permit numbers: a project's, or a new permit's
+//   contract  Same as…: the id of a project added from an incentive contract
+//             that's really "into" (it usually has no permits to move). The
+//             contract then attaches to "into" and no project is made for it.
 //   set       what you chose to show from the other side: name, description,
 //             address and the pin (lat/lng together). Optional.
 //
@@ -39,10 +42,12 @@ export function validate(body) {
   const into = String(body.into || ""), from = String(body.from || "");
   if (!ID.test(into)) problems.push("Say which project keeps its page.");
   if (from && (!ID.test(from) || from === into)) problems.push("The other project isn't a different project.");
-  const permits = permitList(body.permits), intoPermits = permitList(body.intoPermits || []);
+  const permits = permitList(body.permits || []), intoPermits = permitList(body.intoPermits || []);
+  const contract = String(body.contract || "");
+  if (contract && (!ID.test(contract) || contract === into)) problems.push("The contract project isn't a different project.");
   if (!permits || !intoPermits) problems.push("A permit number doesn't look like one.");
   const moving = (permits || []).filter((p) => !(intoPermits || []).includes(p));
-  if (permits && !moving.length) problems.push("Give the other side's permit numbers: nothing would move.");
+  if (permits && !moving.length && !contract) problems.push("Give the other side's permit numbers: nothing would move.");
   const set = {}, s = body.set && typeof body.set === "object" ? body.set : {};
   for (const [field, max] of [["name", 300], ["description", 5000], ["address", 300]]) {
     if (field in s) { const v = text(s[field], max); if (v) set[field] = v; else problems.push(`The ${field} can't be used.`); }
@@ -53,8 +58,8 @@ export function validate(body) {
         || lng < BOUNDS.minLng || lng > BOUNDS.maxLng) problems.push("The pin needs both coordinates, inside Spokane.");
     else Object.assign(set, { lat, lng });
   }
-  const names = { into: text(body.intoName, 300) || into, from: text(body.fromName, 300) || from || moving[0] };
-  return problems.length ? [null, problems] : [{ into, from, permits: moving, intoPermits, set, names }, []];
+  const names = { into: text(body.intoName, 300) || into, from: text(body.fromName, 300) || from || contract || moving[0] };
+  return problems.length ? [null, problems] : [{ into, from, permits: moving, intoPermits, contract, set, names }, []];
 }
 
 function base64Utf8(textValue) {
@@ -113,7 +118,7 @@ export async function onRequestPost({ request, env, data }) {
   }
   const path = `data/anchors/merge-${stamp}-${rand}.json`;
   const a = await put(path, { via: "merge", at, by, into: m.into, intoName: m.names.into, intoPermits: m.intoPermits,
-                              from: m.from, fromName: m.names.from,
+                              from: m.from, fromName: m.names.from, ...(m.contract ? { contracts: [m.contract] } : {}),
                               anchors: m.permits.map((permit) => ({ permit, join: m.into })) }, title);
   if (!a.ok) {
     const detail = (await a.text()).slice(0, 300);

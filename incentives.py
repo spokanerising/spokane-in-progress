@@ -44,6 +44,7 @@ import os
 import re
 from datetime import date, datetime
 
+import anchors
 import review_queue
 import trust
 
@@ -355,9 +356,11 @@ def award_lines(rows):
 
 
 def apply(projects, records, geocache, geocode, since_for, history, today=None, mfte_rows=None, award_rows=None,
-          incentive_rows=None, applied_rows=()):
+          incentive_rows=None, applied_rows=(), same_as=None):
     """Attach contracts and awards to projects; return (new projects, warnings,
-    geocache_changed)."""
+    geocache_changed). same_as: {contract project id: merge} from Same as…
+    (anchors.contract_aliases, issue 201)."""
+    same_as = same_as or {}
     today = today or date.today()
     cutoff = date(today.year - LIVE_YEARS, today.month, min(today.day, 28)).isoformat()
     publish_from = date(today.year - PUBLISH_MONTHS // 12, today.month, min(today.day, 28)).isoformat()
@@ -416,6 +419,13 @@ def apply(projects, records, geocache, geocode, since_for, history, today=None, 
         if not final and has_permit(row, place):
             continue                     # a building permit is there: the city records cover it, or it's built
         address = first_address(row["address"])
+        alias = same_as.get(row["program"] + "-" + slug(address))
+        target = anchors.find_alias(everyone + out, alias) if alias else None
+        if target is not None:           # Same as… (issue 201): it's that project's contract
+            note = attach(target, row)
+            if note:
+                warnings.append(note)
+            continue
         p = new_project(
             row["program"] + "-" + slug(address), row.get("project") or f"{address} Multifamily", address, place,
             units, "city " + label,

@@ -3792,6 +3792,16 @@ html:has(.chartkey) { scroll-padding-top: 84px; }
 .admin__table--cands { table-layout: fixed; }
 .admin__group > table > thead th { padding-top: 10px; }
 .admin__group[data-group="sure"] .tag { border-color: var(--other); color: var(--muted); }
+/* Merge (issue 201, phase 2): a choice for each field that differs, then Merge. */
+.admin__merge { padding: 6px 20px 16px; border-bottom: 1px solid var(--rule); }
+.admin__merge h4 { margin: 8px 0 6px; }
+.admin__mergenote { margin: 0 0 12px; max-width: 70ch; color: var(--ink-2); }
+.admin__pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 24px; margin: 0 0 12px; padding: 0; border: 0; }
+.admin__pick legend { grid-column: 1 / -1; padding: 0 0 4px; font-weight: 600; }
+.admin__pick label { display: flex; gap: 8px; align-items: baseline; padding: 8px 10px; border: 1px solid var(--rule); border-radius: var(--ctl-radius); background: var(--surface); cursor: pointer; }
+.admin__pick label:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.admin__pick small { margin-left: auto; color: var(--muted); font-size: var(--fs-xs); white-space: nowrap; }
+.admin__mergebar { display: flex; gap: 10px; margin: 4px 0 0; }
 /* Place it (issue 197, phase 3): find the address or click the map, then Place it. */
 .admin__place { padding: 6px 20px 16px; border-bottom: 1px solid var(--rule); }
 .admin__place h4 { margin: 8px 0 8px; }

@@ -43,6 +43,7 @@ import math
 import os
 import re
 
+import anchors
 import changes
 import names
 import project_facts as F
@@ -982,7 +983,13 @@ def write_all(projects, root=".", origin=ORIGIN, totals=None, street_key=None, t
     except (OSError, ValueError):
         retired = {}
 
+    # A contract project merged into another with Same as… (issue 201).
+    aliases = anchors.contract_aliases(os.path.join(root, "data", "anchors"))
+    by_id = {p["id"]: p for p in ok}
+
     def moved_to(name):
+        if name in aliases:
+            return anchors.find_alias(list(by_id.values()), aliases[name])
         if name in retired:
             return next((by_permit[n.upper()] for n in retired[name] if n.upper() in by_permit), None)
         permit = re.sub(r"^(city|monthly)-", "", name).upper()

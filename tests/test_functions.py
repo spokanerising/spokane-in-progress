@@ -268,6 +268,13 @@ r = await merging({ into: "mfte-1-w-main-ave", permits: ["B2400009BLDC"] });
 check(r.status === 200 && github.length === 1 && r.body.edit === "" && decode(github[0]).anchors[0].join === "mfte-1-w-main-ave",
       "nothing chosen: no edit, just the anchors");
 github = [];
+r = await merging({ into: "city-b2400001bldc", intoPermits: ["B2400001BLDC"], contract: "mfte-2517-e-upriver-dr",
+                    fromName: "Woodbee Apartments", set: { name: "Woodbee Apartments" } });
+an = decode(github[1]);
+check(r.status === 200 && JSON.stringify(an.contracts) === '["mfte-2517-e-upriver-dr"]' && JSON.stringify(an.anchors) === "[]"
+      && an.fromName === "Woodbee Apartments" && decode(github[0]).set.name === "Woodbee Apartments",
+      "same as: a contract project with no permits " + JSON.stringify(an));
+github = [];
 const refuseMerge = async (body, what) => { const res = await merging(body); check(res.status === 400 && res.body.error, what + " " + JSON.stringify(res)); };
 await refuseMerge({ permits: ["B1"] }, "no project to keep");
 await refuseMerge({ into: "city-b1", from: "city-b1", permits: ["B2"] }, "a project into itself");
@@ -276,6 +283,8 @@ await refuseMerge({ into: "city-b1", permits: ["B<1>"] }, "a bad permit");
 await refuseMerge({ into: "city-b1", permits: ["B2"], set: { lat: 47.66 } }, "half a pin");
 await refuseMerge({ into: "city-b1", permits: ["B2"], set: { lat: 47.6, lng: -122.3 } }, "a pin in Seattle");
 await refuseMerge({ into: "City B1!", permits: ["B2"] }, "an odd id");
+await refuseMerge({ into: "city-b1", contract: "city-b1" }, "a contract into itself");
+await refuseMerge({ into: "city-b1", contract: "Bad Id" }, "an odd contract id");
 check(github.length === 0, "nothing committed for refused merges");
 check((await merging({ into: "city-b1", permits: ["B2"] }, token({ email: "x@y.z" }))).status === 401, "only the editor merges");
 const splitting = (body, tok = token({})) => call(split.onRequestPost, { tok, method: "POST", body, e: env });

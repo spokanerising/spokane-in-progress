@@ -1376,7 +1376,8 @@ def main():
         known = {r.get("record", "").upper() for r in incentives.read_csv(incentives.PATHS[0]) if r.get("record")}
         funded, funded_warnings, funded_cache = incentives.apply(projects, records, geocache, place,
                                                                   since_for, history,
-                                                                  applied_rows=accela.applications(exports, known))
+                                                                  applied_rows=accela.applications(exports, known),
+                                                                  same_as=anchors.contract_aliases())
         warnings.extend(funded_warnings)
         if funded_cache:
             save_geocache(geocache)
@@ -1535,7 +1536,7 @@ def main():
     # Projects on the last build's map that aren't on this one, and weren't
     # hidden on purpose: usually expected (finished, merged into
     # another project), but said out loud so a silent drop can't go unseen.
-    warnings.extend(left_the_map(previous_by_id, projects, hidden))
+    warnings.extend(left_the_map(previous_by_id, projects, hidden, anchors.contract_aliases()))
 
     # First-page thumbnails for linked design PDFs (see pdf_thumbs.py).
     soft("PDF thumbnails", pdf_thumbs.add, projects)
@@ -1723,8 +1724,9 @@ def publish_check(projects, previous, hidden):
     return "The publish check failed: " + "; ".join(problems[:8]) + more + "."
 
 
-def left_the_map(previous_by_id, projects, hidden):
-    """A note for each project the last build showed that this one doesn't."""
+def left_the_map(previous_by_id, projects, hidden, aliases=None):
+    """A note for each project the last build showed that this one doesn't.
+    aliases: Same as… merges (anchors.contract_aliases), also "now part of"."""
     now = {p["id"] for p in projects}
     holder = {n: p for p in projects for n in p.get("permitNumbers") or []}
     gone, notes = [], []
@@ -1732,6 +1734,10 @@ def left_the_map(previous_by_id, projects, hidden):
         if pid in now or pid in {h["id"] for h in hidden}:
             continue
         into = {holder[n]["id"]: holder[n] for n in p.get("permitNumbers") or [] if n in holder}
+        q = anchors.find_alias(projects, aliases[pid]) if pid in (aliases or {}) else None
+        if q:
+            notes.append(f"Now part of {q.get('name') or q['id']}: {p.get('name') or pid} (\"{pid}\"). Its page redirects.")
+            continue
         if p.get("permitNumbers") and len(into) == 1 and all(n in holder for n in p["permitNumbers"]):
             q = next(iter(into.values()))     # merged (issue 201): its page redirects there (pages.py)
             notes.append(f"Now part of {q.get('name') or q['id']}: {p.get('name') or pid} (\"{pid}\"). Its page redirects.")
