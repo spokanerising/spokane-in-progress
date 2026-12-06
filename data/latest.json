@@ -1,0 +1,1988 @@
+{
+ "built": "2026-12-06",
+ "held": [],
+ "posts": [
+  {
+   "date": "2026-12-06",
+   "headline": "The Dirt: Marijuana dispensary to replace Enterprise location",
+   "id": "news:https://spokesman.com/stories/2026/dec/06/the-dirt-marijuana-dispensary-to-replace-enterpris",
+   "kind": "news",
+   "link": "https://www.spokesman.com/stories/2026/dec/06/the-dirt-marijuana-dispensary-to-replace-enterpris/",
+   "names": [
+    "Garnet 4-Plex"
+   ],
+   "outlet": "The Spokesman-Review",
+   "projects": [
+    "city-b2618273bldc"
+   ],
+   "source": "news",
+   "url": "https://spokesman.com/stories/2026/dec/06/the-dirt-marijuana-dispensary-to-replace-enterpris"
+  },
+  {
+   "date": "2026-12-01",
+   "homes": 2,
+   "id": "filed:city-b2619205bldr:2026-12-01",
+   "kind": "filed",
+   "name": "New Basement Bathrooms in Duplex (1 per unit)",
+   "neighborhood": "Nevada Heights",
+   "project": "city-b2619205bldr",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Building permit filed for New Basement Bathrooms in Duplex (1 per unit), two homes in Nevada Heights."
+  },
+  {
+   "date": "2026-11-29",
+   "headline": "The Dirt: Riverfront apartments planned near Gonzaga",
+   "id": "news:https://spokesman.com/stories/2026/nov/29/the-dirt-riverfront-apartments-planned",
+   "kind": "news",
+   "link": "https://www.spokesman.com/stories/2026/nov/29/the-dirt-riverfront-apartments-planned/",
+   "names": [
+    "Perry Street Fourplex"
+   ],
+   "outlet": "The Spokesman-Review",
+   "projects": [
+    "city-b26m0112pdev"
+   ],
+   "source": "news",
+   "url": "https://spokesman.com/stories/2026/nov/29/the-dirt-riverfront-apartments-planned"
+  },
+  {
+   "date": "2026-11-24",
+   "homes": null,
+   "id": "predev:city-b26m0123pdev:2026-11-24",
+   "kind": "predev",
+   "name": "Beacon Hill 55+ Mixed Use Site",
+   "neighborhood": "Hillyard",
+   "project": "city-b26m0123pdev",
+   "source": "city",
+   "stage": "Pre-Application",
+   "text": "Pre-development conference filed for Beacon Hill 55+ Mixed Use Site in Hillyard."
+  },
+  {
+   "date": "2026-11-19",
+   "headline": "The Dirt: Catholic Charities to renovate downtown building",
+   "id": "news:https://spokesman.com/stories/2026/nov/19/the-dirt-catholic-charities-to-renovate-downtown-b",
+   "kind": "news",
+   "link": "https://www.spokesman.com/stories/2026/nov/19/the-dirt-catholic-charities-to-renovate-downtown-b/",
+   "names": [
+    "Rud Mixed Use Building",
+    "Riverside Village"
+   ],
+   "outlet": "The Spokesman-Review",
+   "projects": [
+    "city-b26m0111pdev",
+    "city-b26m0117pdev"
+   ],
+   "source": "news",
+   "url": "https://spokesman.com/stories/2026/nov/19/the-dirt-catholic-charities-to-renovate-downtown-b"
+  },
+  {
+   "date": "2026-11-18",
+   "homes": 24,
+   "id": "predev:city-b26m0119pdev:2026-11-18",
+   "kind": "predev",
+   "name": "UDV 1st Ave",
+   "neighborhood": "East Central",
+   "project": "city-b26m0119pdev",
+   "source": "city",
+   "stage": "Pre-Application",
+   "text": "Pre-development conference filed for UDV 1st Ave, 24 homes in East Central."
+  },
+  {
+   "date": "2026-11-18",
+   "homes": 9,
+   "id": "issued:city-b2607616bldc:2026-11-18",
+   "kind": "issued",
+   "name": "MHIG Sinto Multi-Family",
+   "neighborhood": "Emerson/Garfield",
+   "project": "city-b2607616bldc",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Building permit issued for MHIG Sinto Multi-Family, nine homes in Emerson/Garfield."
+  },
+  {
+   "date": "2026-11-18",
+   "homes": 12,
+   "id": "filed:city-b26m0015pdev:2026-11-18",
+   "kind": "filed",
+   "name": "Two 9th Avenue Sixplexes",
+   "neighborhood": "Cliff-Cannon",
+   "project": "city-b26m0015pdev",
+   "source": "city",
+   "stage": "Applied",
+   "text": "Building permit filed for Two 9th Avenue Sixplexes, 12 homes in Cliff-Cannon."
+  },
+  {
+   "date": "2026-11-17",
+   "homes": 2,
+   "id": "issued:city-b2616976bldr:2026-11-17",
+   "kind": "issued",
+   "name": "4332 W Indian Trail Rd Duplex",
+   "neighborhood": "Balboa/South Indian Trail",
+   "project": "city-b2616976bldr",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Building permit issued for 4332 W Indian Trail Rd Duplex, two homes in Balboa/South Indian Trail."
+  },
+  {
+   "date": "2026-11-16",
+   "homes": 22,
+   "id": "issued:city-b2604501bldc:2026-11-16",
+   "kind": "issued",
+   "name": "3203 E 27th Ave",
+   "neighborhood": "Lincoln Heights",
+   "project": "city-b2604501bldc",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Building permit issued for 3203 E 27th Ave, 22 homes in Lincoln Heights."
+  },
+  {
+   "date": "2026-11-12",
+   "homes": 18,
+   "id": "filed:city-b26m0039pdev:2026-11-12",
+   "kind": "filed",
+   "name": "2nd Ave Apartments",
+   "neighborhood": "Browne's Addition",
+   "project": "city-b26m0039pdev",
+   "source": "city",
+   "stage": "Applied",
+   "text": "Building permit filed for 2nd Ave Apartments, 18 homes in Browne’s Addition."
+  },
+  {
+   "date": "2026-11-12",
+   "homes": 4,
+   "id": "filed:city-b2618273bldc:2026-11-12",
+   "kind": "filed",
+   "name": "Garnet 4-Plex",
+   "neighborhood": "Minnehaha",
+   "project": "city-b2618273bldc",
+   "source": "city",
+   "stage": "Applied",
+   "text": "Building permit filed for Garnet 4-Plex, four homes in Minnehaha."
+  },
+  {
+   "date": "2026-11-12",
+   "homes": 16,
+   "id": "filed:city-b2618265bldc:2026-11-12",
+   "kind": "filed",
+   "name": "Garnet 4-Plex",
+   "neighborhood": "Minnehaha",
+   "project": "city-b2618265bldc",
+   "source": "city",
+   "stage": "Applied",
+   "text": "Building permit filed for Garnet 4-Plex, 16 homes in Minnehaha."
+  },
+  {
+   "date": "2026-11-11",
+   "homes": 6,
+   "id": "predev:city-b26m0117pdev:2026-11-11",
+   "kind": "predev",
+   "name": "Riverside Village",
+   "neighborhood": "Balboa/South Indian Trail",
+   "project": "city-b26m0117pdev",
+   "source": "city",
+   "stage": "Pre-Application",
+   "text": "Pre-development conference filed for Riverside Village, six homes in Balboa/South Indian Trail."
+  },
+  {
+   "date": "2026-11-11",
+   "homes": 200,
+   "id": "council:city-b2610856bldc:2026-11-11:mfte",
+   "kind": "council",
+   "name": "Kendall Yards Podium",
+   "neighborhood": "West Central",
+   "program": "mfte",
+   "project": "city-b2610856bldc",
+   "source": "council",
+   "stage": "Applied",
+   "text": "City Council approved a multifamily tax exemption (MFTE) contract for Kendall Yards Podium, 200 homes in West Central."
+  },
+  {
+   "date": "2026-11-11",
+   "homes": 29,
+   "id": "council:city-b2600511bldc:2026-11-11:p2p",
+   "kind": "council",
+   "name": "Great Northern Flats Apartments",
+   "neighborhood": "Hillyard",
+   "program": "p2p",
+   "project": "city-b2600511bldc",
+   "source": "council",
+   "stage": "Approved",
+   "text": "City Council approved a Parking 2 People contract for Great Northern Flats Apartments, 29 homes in Hillyard."
+  },
+  {
+   "date": "2026-11-08",
+   "headline": "The Dirt: Millennium Northwest unveils another apartment building",
+   "id": "news:https://spokesman.com/stories/2026/nov/08/the-dirt-millennium-northwest-unveils-another-apar",
+   "kind": "news",
+   "link": "https://www.spokesman.com/stories/2026/nov/08/the-dirt-millennium-northwest-unveils-another-apar/",
+   "names": [
+    "2002 N Monroe St Multifamily"
+   ],
+   "outlet": "The Spokesman-Review",
+   "projects": [
+    "mfte-2002-n-monroe-st"
+   ],
+   "source": "news",
+   "url": "https://spokesman.com/stories/2026/nov/08/the-dirt-millennium-northwest-unveils-another-apar"
+  },
+  {
+   "date": "2026-11-05",
+   "homes": 4,
+   "id": "predev:city-b26m0112pdev:2026-11-05",
+   "kind": "predev",
+   "name": "Perry Street Fourplex",
+   "neighborhood": "Chief Garry Park",
+   "project": "city-b26m0112pdev",
+   "source": "city",
+   "stage": "Pre-Application",
+   "text": "Pre-development conference filed for Perry Street Fourplex, four homes in Chief Garry Park."
+  },
+  {
+   "date": "2026-11-05",
+   "homes": null,
+   "id": "predev:city-b26m0111pdev:2026-11-05",
+   "kind": "predev",
+   "name": "Rud Mixed Use Building",
+   "neighborhood": "West Central",
+   "project": "city-b26m0111pdev",
+   "source": "city",
+   "stage": "Pre-Application",
+   "text": "Pre-development conference filed for Rud Mixed Use Building in West Central."
+  },
+  {
+   "date": "2026-11-05",
+   "homes": 2,
+   "id": "filed:city-b2617887bldr:2026-11-05",
+   "kind": "filed",
+   "name": "5204 S Falcon Point Ct House + ADU",
+   "neighborhood": "Latah/Hangman",
+   "project": "city-b2617887bldr",
+   "source": "city",
+   "stage": "Applied",
+   "text": "Building permit filed for 5204 S Falcon Point Ct House + ADU, two homes in Latah/Hangman."
+  },
+  {
+   "date": "2026-10-26",
+   "homes": 6,
+   "id": "predev:city-b26m0109pdev:2026-10-26",
+   "kind": "predev",
+   "name": "Cook St Sixplex",
+   "neighborhood": "Bemiss",
+   "project": "city-b26m0109pdev",
+   "source": "city",
+   "stage": "Pre-Application",
+   "text": "Pre-development conference filed for Cook St Sixplex, six homes in Bemiss."
+  },
+  {
+   "date": "2026-10-22",
+   "homes": 2,
+   "id": "filed:city-b2616976bldr:2026-10-22",
+   "kind": "filed",
+   "name": "4332 W Indian Trail Rd Duplex",
+   "neighborhood": "Balboa/South Indian Trail",
+   "project": "city-b2616976bldr",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Building permit filed for 4332 W Indian Trail Rd Duplex, two homes in Balboa/South Indian Trail."
+  },
+  {
+   "date": "2026-10-15",
+   "headline": "The Dirt: Project seeks to build 11 townhomes near Liberty Park",
+   "id": "news:https://spokesman.com/stories/2026/oct/15/the-dirt-project-seeks-to-build-11-townhomes-near-",
+   "kind": "news",
+   "link": "https://www.spokesman.com/stories/2026/oct/15/the-dirt-project-seeks-to-build-11-townhomes-near-/",
+   "names": [
+    "The Threshold",
+    "Ben Burr Townhomes",
+    "4111 Longfellow Multifamily"
+   ],
+   "outlet": "The Spokesman-Review",
+   "projects": [
+    "city-b25m0097pdev",
+    "city-b2615342bldc",
+    "city-b26m0099pdev"
+   ],
+   "source": "news",
+   "url": "https://spokesman.com/stories/2026/oct/15/the-dirt-project-seeks-to-build-11-townhomes-near-"
+  },
+  {
+   "date": "2026-10-14",
+   "homes": 6,
+   "id": "filed:city-b26m0117pdev:2026-10-14",
+   "kind": "filed",
+   "name": "Riverside Village",
+   "neighborhood": "Balboa/South Indian Trail",
+   "of": 2,
+   "project": "city-b26m0117pdev",
+   "source": "city",
+   "stage": "Pre-Application",
+   "text": "First of two building permits filed for Riverside Village, six homes in Balboa/South Indian Trail."
+  },
+  {
+   "date": "2026-10-04",
+   "headline": "The Dirt: Ohana Dance secure land for studio",
+   "id": "news:https://spokesman.com/stories/2026/oct/04/the-dirt-ohana-dance-secure-land-for-studio",
+   "kind": "news",
+   "link": "https://www.spokesman.com/stories/2026/oct/04/the-dirt-ohana-dance-secure-land-for-studio/",
+   "names": [
+    "Montgomery Duplexes"
+   ],
+   "outlet": "The Spokesman-Review",
+   "projects": [
+    "city-b26m0087pdev"
+   ],
+   "source": "news",
+   "url": "https://spokesman.com/stories/2026/oct/04/the-dirt-ohana-dance-secure-land-for-studio"
+  },
+  {
+   "date": "2026-10-01",
+   "homes": 2,
+   "id": "filed:city-b2615612bldr:2026-10-01",
+   "kind": "filed",
+   "name": "2502 W Courtland Ave Duplex",
+   "neighborhood": "Audubon/Downriver",
+   "project": "city-b2615612bldr",
+   "source": "city",
+   "stage": "Applied",
+   "text": "Building permit filed for 2502 W Courtland Ave Duplex, two homes in Audubon/Downriver."
+  },
+  {
+   "date": "2026-09-30",
+   "homes": 12,
+   "id": "council:city-b25m0014pdev:2026-09-30:mfte",
+   "kind": "council",
+   "name": "Cora Townhomes",
+   "neighborhood": "Emerson/Garfield",
+   "program": "mfte",
+   "project": "city-b25m0014pdev",
+   "source": "council",
+   "stage": "Applied",
+   "text": "City Council approved a multifamily tax exemption (MFTE) contract for Cora Townhomes, 12 homes in Emerson/Garfield."
+  },
+  {
+   "date": "2026-09-28",
+   "homes": 11,
+   "id": "filed:city-b2615342bldc:2026-09-28",
+   "kind": "filed",
+   "name": "Ben Burr Townhomes",
+   "neighborhood": "East Central",
+   "of": 4,
+   "project": "city-b2615342bldc",
+   "source": "city",
+   "stage": "Applied",
+   "text": "First of four building permits filed for Ben Burr Townhomes, 11 homes in East Central."
+  },
+  {
+   "date": "2026-09-28",
+   "homes": 4,
+   "id": "filed:city-b25m0093pdev:2026-09-28",
+   "kind": "filed",
+   "name": "Walter Fourplex",
+   "neighborhood": "Lincoln Heights",
+   "project": "city-b25m0093pdev",
+   "source": "city",
+   "stage": "Applied",
+   "text": "Building permit filed for Walter Fourplex, four homes in Lincoln Heights."
+  },
+  {
+   "date": "2026-09-28",
+   "homes": 25,
+   "id": "council:conversion-126-w-sinto-ave:2026-09-28:conversion",
+   "kind": "council",
+   "name": "Fleet Building Apartments",
+   "neighborhood": "Emerson/Garfield",
+   "program": "conversion",
+   "project": "conversion-126-w-sinto-ave",
+   "source": "council",
+   "stage": "Pre-Application",
+   "text": "City Council approved a Commercial Conversion contract for Fleet Building Apartments, 25 homes in Emerson/Garfield."
+  },
+  {
+   "date": "2026-09-27",
+   "headline": "The Dirt: Planet Fitness coming to South Hill; Matt Shea buys Division Street building for ministry",
+   "id": "news:https://spokesman.com/stories/2026/sep/27/the-dirt-planet-fitness-coming-to-south-hill-matt-",
+   "kind": "news",
+   "link": "https://www.spokesman.com/stories/2026/sep/27/the-dirt-planet-fitness-coming-to-south-hill-matt-/",
+   "names": [
+    "Hamilton Triplex"
+   ],
+   "outlet": "The Spokesman-Review",
+   "projects": [
+    "city-b2614510bldc"
+   ],
+   "source": "news",
+   "url": "https://spokesman.com/stories/2026/sep/27/the-dirt-planet-fitness-coming-to-south-hill-matt-"
+  },
+  {
+   "date": "2026-09-25",
+   "homes": 4,
+   "id": "predev:city-b26m0099pdev:2026-09-25",
+   "kind": "predev",
+   "name": "4111 Longfellow Multifamily",
+   "neighborhood": "Hillyard",
+   "project": "city-b26m0099pdev",
+   "source": "city",
+   "stage": "Pre-Application",
+   "text": "Pre-development conference filed for 4111 Longfellow Multifamily, four homes in Hillyard."
+  },
+  {
+   "date": "2026-09-20",
+   "headline": "The Dirt: Apartment units planned near Spokane River",
+   "id": "news:https://spokesman.com/stories/2026/sep/20/the-dirt-apartment-units-planned-near-spokane-rive",
+   "kind": "news",
+   "link": "https://www.spokesman.com/stories/2026/sep/20/the-dirt-apartment-units-planned-near-spokane-rive/",
+   "names": [
+    "Walter Fourplex",
+    "Riverview Apartments"
+   ],
+   "outlet": "The Spokesman-Review",
+   "projects": [
+    "city-b25m0093pdev",
+    "city-b26m0097pdev"
+   ],
+   "source": "news",
+   "url": "https://spokesman.com/stories/2026/sep/20/the-dirt-apartment-units-planned-near-spokane-rive"
+  },
+  {
+   "date": "2026-09-16",
+   "homes": 3,
+   "id": "predev:city-b26m0097pdev:2026-09-16",
+   "kind": "predev",
+   "name": "Riverview Apartments",
+   "neighborhood": "Chief Garry Park",
+   "project": "city-b26m0097pdev",
+   "source": "city",
+   "stage": "Pre-Application",
+   "text": "Pre-development conference filed for Riverview Apartments, three homes in Chief Garry Park."
+  },
+  {
+   "date": "2026-09-16",
+   "homes": 6,
+   "id": "predev:city-b26m0095pdev:2026-09-16",
+   "kind": "predev",
+   "name": "4406 W Indian Trail Multifamily",
+   "neighborhood": "Balboa/South Indian Trail",
+   "project": "city-b26m0095pdev",
+   "source": "city",
+   "stage": "Pre-Application",
+   "text": "Pre-development conference filed for 4406 W Indian Trail Multifamily, six homes in Balboa/South Indian Trail."
+  },
+  {
+   "date": "2026-09-15",
+   "homes": 3,
+   "id": "filed:city-b2614510bldc:2026-09-15",
+   "kind": "filed",
+   "name": "Hamilton Triplex",
+   "neighborhood": "Logan",
+   "project": "city-b2614510bldc",
+   "source": "city",
+   "stage": "Applied",
+   "text": "Building permit filed for Hamilton Triplex, three homes in Logan."
+  },
+  {
+   "date": "2026-09-13",
+   "headline": "The Dirt: Assisted living facility planned for Newport Highway",
+   "id": "news:https://spokesman.com/stories/2026/sep/13/the-dirt-assisted-living-facility-planned-for-newp",
+   "kind": "news",
+   "link": "https://www.spokesman.com/stories/2026/sep/13/the-dirt-assisted-living-facility-planned-for-newp/",
+   "names": [
+    "Northpointe Assisted Living"
+   ],
+   "outlet": "The Spokesman-Review",
+   "projects": [
+    "city-b26m0088pdev"
+   ],
+   "source": "news",
+   "url": "https://spokesman.com/stories/2026/sep/13/the-dirt-assisted-living-facility-planned-for-newp"
+  },
+  {
+   "date": "2026-09-08",
+   "homes": 3,
+   "id": "filed:city-b2614022bldc:2026-09-08",
+   "kind": "filed",
+   "name": "3199 E 10th Ave Townhouses",
+   "neighborhood": "East Central",
+   "project": "city-b2614022bldc",
+   "source": "city",
+   "stage": "Applied",
+   "text": "Building permit filed for 3199 E 10th Ave Townhouses, three homes in East Central."
+  },
+  {
+   "date": "2026-09-03",
+   "homes": 8,
+   "id": "predev:city-b26m0091pdev:2026-09-03",
+   "kind": "predev",
+   "name": "F Street Multifamily",
+   "neighborhood": "Five Mile Prairie",
+   "project": "city-b26m0091pdev",
+   "source": "city",
+   "stage": "Pre-Application",
+   "text": "Pre-development conference filed for F Street Multifamily, eight homes in Five Mile Prairie."
+  },
+  {
+   "date": "2026-08-27",
+   "homes": null,
+   "id": "predev:city-b26m0088pdev:2026-08-27",
+   "kind": "predev",
+   "name": "Northpointe Assisted Living",
+   "neighborhood": "Shiloh Hills",
+   "project": "city-b26m0088pdev",
+   "source": "city",
+   "stage": "Pre-Application",
+   "text": "Pre-development conference filed for Northpointe Assisted Living in Shiloh Hills."
+  },
+  {
+   "date": "2026-08-19",
+   "homes": 4,
+   "id": "predev:city-b26m0087pdev:2026-08-19",
+   "kind": "predev",
+   "name": "Montgomery Duplexes",
+   "neighborhood": "Minnehaha",
+   "project": "city-b26m0087pdev",
+   "source": "city",
+   "stage": "Pre-Application",
+   "text": "Pre-development conference filed for Montgomery Duplexes, four homes in Minnehaha."
+  },
+  {
+   "date": "2026-08-05",
+   "homes": 156,
+   "id": "filed:city-b2612084elec:2026-08-05",
+   "kind": "filed",
+   "name": "Frequency Apartments",
+   "neighborhood": "Southgate",
+   "project": "city-b2612084elec",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Building permit filed for Frequency Apartments, 156 homes in Southgate."
+  },
+  {
+   "date": "2026-07-30",
+   "homes": 2,
+   "id": "issued:city-b2600702bldr:2026-07-30",
+   "kind": "issued",
+   "name": "6127 N Howard Duplex",
+   "neighborhood": "North Hill",
+   "project": "city-b2600702bldr",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Building permit issued for 6127 N Howard Duplex, two homes in North Hill."
+  },
+  {
+   "date": "2026-07-28",
+   "homes": 3,
+   "id": "issued:city-b2604527bldc:2026-07-28",
+   "kind": "issued",
+   "name": "12th Ave basement COU to 4th Unit",
+   "neighborhood": "Cliff-Cannon",
+   "project": "city-b2604527bldc",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Building permit issued for 12th Ave basement COU to 4th Unit, three homes in Cliff-Cannon."
+  },
+  {
+   "date": "2026-07-28",
+   "homes": 20,
+   "id": "issued:city-b25m0094pdev:2026-07-28",
+   "kind": "issued",
+   "name": "619 S Cedar Apartments",
+   "neighborhood": "Cliff-Cannon",
+   "project": "city-b25m0094pdev",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Building permit issued for 619 S Cedar Apartments, 20 homes in Cliff-Cannon."
+  },
+  {
+   "date": "2026-07-27",
+   "homes": 3,
+   "id": "issued:city-b2610907bldc:2026-07-27",
+   "kind": "issued",
+   "name": "Legacy CO Khinda Apartments",
+   "neighborhood": "Nevada Heights",
+   "project": "city-b2610907bldc",
+   "source": "city",
+   "stage": "Approved",
+   "text": "Building permit issued for Legacy CO Khinda Apartments, three homes in Nevada Heights."
+  },
+  {
+   "date": "2026-07-27",
+   "homes": 82,
+   "id": "issued:city-b25m0044pdev:2026-07-27",
+   "kind": "issued",
+   "name": "Riverview Heights",
+   "neighborhood": "Logan",
+   "project": "city-b25m0044pdev",
+   "source": "city",
+   "stage": "Approved",
+   "text": "Building permit issued for Riverview Heights, 82 homes in Logan."
+  },
+  {
+   "date": "2026-07-27",
+   "homes": 8,
+   "id": "issued:city-b2515401bldc:2026-07-27",
+   "kind": "issued",
+   "name": "Fourplex",
+   "neighborhood": "East Central",
+   "project": "city-b2515401bldc",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Building permit issued for Fourplex, eight homes in East Central."
+  },
+  {
+   "date": "2026-07-22",
+   "headline": "Large apartment building planned for construction in Kendall Yards",
+   "id": "news:https://spokesman.com/stories/2026/jul/22/large-apartment-building-planned-for-construction-",
+   "kind": "news",
+   "link": "https://www.spokesman.com/stories/2026/jul/22/large-apartment-building-planned-for-construction-/",
+   "names": [
+    "Hamblen Condos",
+    "Kendall Yards Podium"
+   ],
+   "outlet": "The Spokesman-Review",
+   "projects": [
+    "city-b25m0111pdev",
+    "city-b2610856bldc"
+   ],
+   "source": "news",
+   "url": "https://spokesman.com/stories/2026/jul/22/large-apartment-building-planned-for-construction-"
+  },
+  {
+   "date": "2026-07-22",
+   "homes": 8,
+   "id": "council:city-b25m0073pdev:2026-07-22:mfte",
+   "kind": "council",
+   "name": "Pacific Avenue Townhomes",
+   "neighborhood": "Browne's Addition",
+   "program": "mfte",
+   "project": "city-b25m0073pdev",
+   "source": "council",
+   "stage": "Pre-Application",
+   "text": "City Council approved a multifamily tax exemption (MFTE) contract for Pacific Avenue Townhomes, eight homes in Browne’s Addition."
+  },
+  {
+   "date": "2026-07-19",
+   "headline": "The Dirt: Townhomes planned for Cora Avenue",
+   "id": "news:https://spokesman.com/stories/2026/jul/19/the-dirt-townhomes-planned-for-cora-avenue",
+   "kind": "news",
+   "link": "https://www.spokesman.com/stories/2026/jul/19/the-dirt-townhomes-planned-for-cora-avenue/",
+   "names": [
+    "Cora Townhomes"
+   ],
+   "outlet": "The Spokesman-Review",
+   "projects": [
+    "city-b25m0014pdev"
+   ],
+   "source": "news",
+   "url": "https://spokesman.com/stories/2026/jul/19/the-dirt-townhomes-planned-for-cora-avenue"
+  },
+  {
+   "date": "2026-07-16",
+   "homes": 3,
+   "id": "filed:city-b2610907bldc:2026-07-16",
+   "kind": "filed",
+   "name": "Legacy CO Khinda Apartments",
+   "neighborhood": "Nevada Heights",
+   "project": "city-b2610907bldc",
+   "source": "city",
+   "stage": "Approved",
+   "text": "Building permit filed for Legacy CO Khinda Apartments, three homes in Nevada Heights."
+  },
+  {
+   "date": "2026-07-16",
+   "homes": 200,
+   "id": "filed:city-b2610856bldc:2026-07-16",
+   "kind": "filed",
+   "name": "Kendall Yards Podium",
+   "neighborhood": "West Central",
+   "project": "city-b2610856bldc",
+   "source": "city",
+   "stage": "Applied",
+   "text": "Building permit filed for Kendall Yards Podium, 200 homes in West Central."
+  },
+  {
+   "date": "2026-07-09",
+   "homes": 4,
+   "id": "predev:city-b26m0075pdev:2026-07-09",
+   "kind": "predev",
+   "name": "College Avenue Townhomes",
+   "neighborhood": "West Central",
+   "project": "city-b26m0075pdev",
+   "source": "city",
+   "stage": "Pre-Application",
+   "text": "Pre-development conference filed for College Avenue Townhomes, four homes in West Central."
+  },
+  {
+   "date": "2026-07-05",
+   "headline": "The Dirt: Nurse dormitory planned for downtown Spokane",
+   "id": "news:https://spokesman.com/stories/2026/jul/05/the-dirt-nurse-dormitory-planned-for-downtown-spok",
+   "kind": "news",
+   "link": "https://www.spokesman.com/stories/2026/jul/05/the-dirt-nurse-dormitory-planned-for-downtown-spok/",
+   "names": [
+    "Broadway 1 & 2"
+   ],
+   "outlet": "The Spokesman-Review",
+   "projects": [
+    "city-b26m0063pdev"
+   ],
+   "source": "news",
+   "url": "https://spokesman.com/stories/2026/jul/05/the-dirt-nurse-dormitory-planned-for-downtown-spok"
+  },
+  {
+   "date": "2026-07-02",
+   "homes": 3,
+   "id": "filed:city-b2610050bldr:2026-07-02",
+   "kind": "filed",
+   "name": "37 E Everett Triplex",
+   "neighborhood": "Nevada Heights",
+   "of": 3,
+   "project": "city-b2610050bldr",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "First of three building permits filed for 37 E Everett Triplex, three homes in Nevada Heights."
+  },
+  {
+   "date": "2026-06-24",
+   "homes": 12,
+   "id": "filed:city-b25m0014pdev:2026-06-24",
+   "kind": "filed",
+   "name": "Cora Townhomes",
+   "neighborhood": "Emerson/Garfield",
+   "of": 3,
+   "project": "city-b25m0014pdev",
+   "source": "city",
+   "stage": "Applied",
+   "text": "First of three building permits filed for Cora Townhomes, 12 homes in Emerson/Garfield."
+  },
+  {
+   "date": "2026-06-23",
+   "homes": 2,
+   "id": "filed:city-b2609463bldr:2026-06-23",
+   "kind": "filed",
+   "name": "8514 N Orchard Ct Duplex",
+   "neighborhood": "Five Mile Prairie",
+   "project": "city-b2609463bldr",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Building permit filed for 8514 N Orchard Ct Duplex, two homes in Five Mile Prairie."
+  },
+  {
+   "date": "2026-06-21",
+   "homes": 2,
+   "id": "filed:city-b2609293bldr:2026-06-21",
+   "kind": "filed",
+   "name": "Decatur Ave & Adams St Townhomes",
+   "neighborhood": "North Hill",
+   "project": "city-b2609293bldr",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Building permit filed for Decatur Ave & Adams St Townhomes, two homes in North Hill."
+  },
+  {
+   "date": "2026-06-15",
+   "homes": 43,
+   "id": "council:mfte-2002-n-monroe-st:2026-06-15:p2p",
+   "kind": "council",
+   "name": "2002 N Monroe St Multifamily",
+   "neighborhood": "Emerson/Garfield",
+   "program": "p2p",
+   "project": "mfte-2002-n-monroe-st",
+   "source": "council",
+   "stage": "Pre-Application",
+   "text": "City Council approved a Parking 2 People contract for 2002 N Monroe St Multifamily, 43 homes in Emerson/Garfield."
+  },
+  {
+   "date": "2026-06-08",
+   "homes": 2,
+   "id": "predev:city-b2508146bldr:2026-06-08",
+   "kind": "predev",
+   "name": "Becirovic Short Plat",
+   "neighborhood": "Lincoln Heights",
+   "project": "city-b2508146bldr",
+   "source": "city",
+   "stage": "Complete",
+   "text": "Pre-development conference filed for Becirovic Short Plat, two homes in Lincoln Heights."
+  },
+  {
+   "date": "2026-06-07",
+   "headline": "The Dirt: Historic Spokane schoolhouse to see new life",
+   "id": "news:https://spokesman.com/stories/2026/jun/07/the-dirt-historic-spokane-schoolhouse-to-see-new-l",
+   "kind": "news",
+   "link": "https://www.spokesman.com/stories/2026/jun/07/the-dirt-historic-spokane-schoolhouse-to-see-new-l/",
+   "names": [
+    "Denver St Apartments"
+   ],
+   "outlet": "The Spokesman-Review",
+   "projects": [
+    "city-b26m0055pdev"
+   ],
+   "source": "news",
+   "url": "https://spokesman.com/stories/2026/jun/07/the-dirt-historic-spokane-schoolhouse-to-see-new-l"
+  },
+  {
+   "date": "2026-06-01",
+   "homes": 2,
+   "id": "issued:city-b2604346bldr:2026-06-01",
+   "kind": "issued",
+   "name": "3116 W 18th Ave Duplex",
+   "neighborhood": "Grandview/Thorpe",
+   "project": "city-b2604346bldr",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Building permit issued for 3116 W 18th Ave Duplex, two homes in Grandview/Thorpe."
+  },
+  {
+   "date": "2026-06-01",
+   "homes": 2,
+   "id": "issued:city-b2517162bldr:2026-06-01",
+   "kind": "issued",
+   "name": "3196 E 10th Ave Duplex",
+   "neighborhood": "East Central",
+   "project": "city-b2517162bldr",
+   "source": "city",
+   "stage": "Complete",
+   "text": "Building permit issued for 3196 E 10th Ave Duplex, two homes in East Central."
+  },
+  {
+   "date": "2026-06-01",
+   "homes": 4,
+   "id": "filed:city-b2608030elec:2026-06-01",
+   "kind": "filed",
+   "name": "1231 W Bolan Ave Duplexes",
+   "neighborhood": "Latah/Hangman",
+   "of": 2,
+   "project": "city-b2608030elec",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "First of two building permits filed for 1231 W Bolan Ave Duplexes, four homes in Latah/Hangman."
+  },
+  {
+   "date": "2026-05-31",
+   "headline": "The Dirt: New apartment building planned for Garland District",
+   "id": "news:https://spokesman.com/stories/2026/may/31/the-dirt-new-apartment-building-planned-for-garlan",
+   "kind": "news",
+   "link": "https://www.spokesman.com/stories/2026/may/31/the-dirt-new-apartment-building-planned-for-garlan/",
+   "names": [
+    "2002 N Monroe St Multifamily"
+   ],
+   "outlet": "The Spokesman-Review",
+   "projects": [
+    "mfte-2002-n-monroe-st"
+   ],
+   "source": "news",
+   "url": "https://spokesman.com/stories/2026/may/31/the-dirt-new-apartment-building-planned-for-garlan"
+  },
+  {
+   "date": "2026-05-29",
+   "homes": 16,
+   "id": "predev:city-b26m0063pdev:2026-05-29",
+   "kind": "predev",
+   "name": "Broadway 1 & 2",
+   "neighborhood": "West Central",
+   "project": "city-b26m0063pdev",
+   "source": "city",
+   "stage": "Pre-Application",
+   "text": "Pre-development conference filed for Broadway 1 & 2, 16 homes in West Central."
+  },
+  {
+   "date": "2026-05-29",
+   "homes": 10,
+   "id": "predev:city-b26m0062pdev:2026-05-29",
+   "kind": "predev",
+   "name": "Lincoln Street Lofts",
+   "neighborhood": "Riverside",
+   "project": "city-b26m0062pdev",
+   "source": "city",
+   "stage": "Pre-Application",
+   "text": "Pre-development conference filed for Lincoln Street Lofts, 10 homes in Riverside."
+  },
+  {
+   "date": "2026-05-28",
+   "homes": 2,
+   "id": "predev:city-b26m0061pdev:2026-05-28",
+   "kind": "predev",
+   "name": "Old Fort Dr Duplex Split",
+   "neighborhood": "Northwest",
+   "project": "city-b26m0061pdev",
+   "source": "city",
+   "stage": "Pre-Application",
+   "text": "Pre-development conference filed for Old Fort Dr Duplex Split, two homes in Northwest."
+  },
+  {
+   "date": "2026-05-27",
+   "homes": 18,
+   "id": "predev:city-b26m0060pdev:2026-05-27",
+   "kind": "predev",
+   "name": "Regal Infill",
+   "neighborhood": "Lincoln Heights",
+   "project": "city-b26m0060pdev",
+   "source": "city",
+   "stage": "Pre-Application",
+   "text": "Pre-development conference filed for Regal Infill, 18 homes in Lincoln Heights."
+  },
+  {
+   "date": "2026-05-24",
+   "headline": "The Dirt: Apartment building planned for South Hill",
+   "id": "news:https://spokesman.com/stories/2026/may/24/the-dirt-apartment-building-planned-for-south-hill",
+   "kind": "news",
+   "link": "https://www.spokesman.com/stories/2026/may/24/the-dirt-apartment-building-planned-for-south-hill/",
+   "names": [
+    "Timberline Multi-Family"
+   ],
+   "outlet": "The Spokesman-Review",
+   "projects": [
+    "city-b2607178bldc"
+   ],
+   "source": "news",
+   "url": "https://spokesman.com/stories/2026/may/24/the-dirt-apartment-building-planned-for-south-hill"
+  },
+  {
+   "date": "2026-05-22",
+   "homes": 9,
+   "id": "filed:city-b2607616bldc:2026-05-22",
+   "kind": "filed",
+   "name": "MHIG Sinto Multi-Family",
+   "neighborhood": "Emerson/Garfield",
+   "project": "city-b2607616bldc",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Building permit filed for MHIG Sinto Multi-Family, nine homes in Emerson/Garfield."
+  },
+  {
+   "date": "2026-05-20",
+   "homes": 6,
+   "id": "predev:city-b26m0055pdev:2026-05-20",
+   "kind": "predev",
+   "name": "Denver St Apartments",
+   "neighborhood": "East Central",
+   "project": "city-b26m0055pdev",
+   "source": "city",
+   "stage": "Pre-Application",
+   "text": "Pre-development conference filed for Denver St Apartments, six homes in East Central."
+  },
+  {
+   "date": "2026-05-20",
+   "homes": 7,
+   "id": "council:city-b25m0112pdev:2026-05-20:mfte",
+   "kind": "council",
+   "name": "6030 N Ruby St",
+   "neighborhood": "Nevada Heights",
+   "program": "mfte",
+   "project": "city-b25m0112pdev",
+   "source": "council",
+   "stage": "Under Construction",
+   "text": "City Council approved a multifamily tax exemption (MFTE) contract for 6030 N Ruby St, seven homes in Nevada Heights."
+  },
+  {
+   "date": "2026-05-18",
+   "homes": 43,
+   "id": "council:mfte-2002-n-monroe-st:2026-05-18:mfte",
+   "kind": "council",
+   "name": "2002 N Monroe St Multifamily",
+   "neighborhood": "Emerson/Garfield",
+   "program": "mfte",
+   "project": "mfte-2002-n-monroe-st",
+   "source": "council",
+   "stage": "Pre-Application",
+   "text": "City Council approved a multifamily tax exemption (MFTE) contract for 2002 N Monroe St Multifamily, 43 homes in Emerson/Garfield."
+  },
+  {
+   "date": "2026-05-17",
+   "headline": "The Dirt: Four-story apartments planned near Liberty Park",
+   "id": "news:https://spokesman.com/stories/2026/may/17/the-dirt-four-story-apartments-planned-near-libert",
+   "kind": "news",
+   "link": "https://www.spokesman.com/stories/2026/may/17/the-dirt-four-story-apartments-planned-near-libert/",
+   "names": [
+    "The Threshold"
+   ],
+   "outlet": "The Spokesman-Review",
+   "projects": [
+    "city-b25m0097pdev"
+   ],
+   "source": "news",
+   "url": "https://spokesman.com/stories/2026/may/17/the-dirt-four-story-apartments-planned-near-libert"
+  },
+  {
+   "date": "2026-05-15",
+   "homes": 8,
+   "id": "filed:city-b2607209bldr:2026-05-15",
+   "kind": "filed",
+   "name": "1515 E Cataldo Ave Duplexes",
+   "neighborhood": "Chief Garry Park",
+   "of": 4,
+   "project": "city-b2607209bldr",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "First of four building permits filed for 1515 E Cataldo Ave Duplexes, eight homes in Chief Garry Park."
+  },
+  {
+   "date": "2026-05-14",
+   "homes": 29,
+   "id": "filed:city-b2607178bldc:2026-05-14",
+   "kind": "filed",
+   "name": "Timberline Multi-Family",
+   "neighborhood": "Southgate",
+   "project": "city-b2607178bldc",
+   "source": "city",
+   "stage": "Applied",
+   "text": "Building permit filed for Timberline Multi-Family, 29 homes in Southgate."
+  },
+  {
+   "date": "2026-05-14",
+   "homes": 2,
+   "id": "filed:city-b2607148bldr:2026-05-14",
+   "kind": "filed",
+   "name": "1027 W 10th Ave Duplex",
+   "neighborhood": "Cliff-Cannon",
+   "project": "city-b2607148bldr",
+   "source": "city",
+   "stage": "Approved",
+   "text": "Building permit filed for 1027 W 10th Ave Duplex, two homes in Cliff-Cannon."
+  },
+  {
+   "date": "2026-05-11",
+   "homes": 43,
+   "id": "filed:city-b25m0097pdev:2026-05-11",
+   "kind": "filed",
+   "name": "The Threshold",
+   "neighborhood": "East Central",
+   "project": "city-b25m0097pdev",
+   "source": "city",
+   "stage": "Applied",
+   "text": "Building permit filed for The Threshold, 43 homes in East Central."
+  },
+  {
+   "date": "2026-05-05",
+   "homes": 2,
+   "id": "predev:city-b26m0050pdev:2026-05-05",
+   "kind": "predev",
+   "name": "Delaney Two-Home Development",
+   "neighborhood": "Peaceful Valley",
+   "project": "city-b26m0050pdev",
+   "source": "city",
+   "stage": "Pre-Application",
+   "text": "Pre-development conference filed for Delaney Two-Home Development, two homes in Peaceful Valley."
+  },
+  {
+   "date": "2026-05-03",
+   "homes": 2,
+   "id": "filed:city-b2606433bldr:2026-05-03",
+   "kind": "filed",
+   "name": "2020 E Francis Ave",
+   "neighborhood": "Whitman",
+   "project": "city-b2606433bldr",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Building permit filed for 2020 E Francis Ave, two homes in Whitman."
+  },
+  {
+   "date": "2026-05-01",
+   "headline": "The Dirt: Maddie's Place plans overhaul of campus; Development plans submitted for South Regal property near soccer fields",
+   "id": "news:https://spokesman.com/stories/2026/may/01/the-dirt-maddies-place-plans-overhaul-of-campus-de",
+   "kind": "news",
+   "link": "https://www.spokesman.com/stories/2026/may/01/the-dirt-maddies-place-plans-overhaul-of-campus-de/",
+   "names": [
+    "6030 N Ruby St",
+    "Frequency Apartments"
+   ],
+   "outlet": "The Spokesman-Review",
+   "projects": [
+    "city-b25m0112pdev",
+    "city-b2612084elec"
+   ],
+   "source": "news",
+   "url": "https://spokesman.com/stories/2026/may/01/the-dirt-maddies-place-plans-overhaul-of-campus-de"
+  },
+  {
+   "date": "2026-04-27",
+   "homes": 2,
+   "id": "filed:city-b2606128bldr:2026-04-27",
+   "kind": "filed",
+   "name": "Townhomes in Nevada Heights",
+   "neighborhood": "Nevada Heights",
+   "project": "city-b2606128bldr",
+   "source": "city",
+   "stage": "Complete",
+   "text": "Building permit filed for Townhomes in Nevada Heights, two homes in Nevada Heights."
+  },
+  {
+   "date": "2026-04-26",
+   "headline": "The Dirt: McKinley School conversion project resurfaces near Spokane's Sprague Union District",
+   "id": "news:https://spokesman.com/stories/2026/apr/26/the-dirt-mckinley-school-conversion-project-resurf",
+   "kind": "news",
+   "link": "https://www.spokesman.com/stories/2026/apr/26/the-dirt-mckinley-school-conversion-project-resurf/",
+   "names": [
+    "619 S Cedar Apartments",
+    "McKinley School Conversion"
+   ],
+   "outlet": "The Spokesman-Review",
+   "projects": [
+    "city-b25m0094pdev",
+    "city-b26m0034pdev"
+   ],
+   "source": "news",
+   "url": "https://spokesman.com/stories/2026/apr/26/the-dirt-mckinley-school-conversion-project-resurf"
+  },
+  {
+   "date": "2026-04-20",
+   "homes": 2,
+   "id": "filed:city-b2605678bldr:2026-04-20",
+   "kind": "filed",
+   "name": "Duplex",
+   "neighborhood": "Logan",
+   "project": "city-b2605678bldr",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Building permit filed for Duplex, two homes in Logan."
+  },
+  {
+   "date": "2026-04-17",
+   "homes": 9,
+   "id": "predev:city-b26m0044pdev:2026-04-17",
+   "kind": "predev",
+   "name": "Desmet Student Housing",
+   "neighborhood": "Logan",
+   "project": "city-b26m0044pdev",
+   "source": "city",
+   "stage": "Pre-Application",
+   "text": "Pre-development conference filed for Desmet Student Housing, nine homes in Logan."
+  },
+  {
+   "date": "2026-04-17",
+   "homes": 88,
+   "id": "filed:city-b2605532elec:2026-04-17",
+   "kind": "filed",
+   "name": "516 W Cora Ave Multifamily",
+   "neighborhood": "North Hill",
+   "of": 4,
+   "project": "city-b2605532elec",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "First of four building permits filed for 516 W Cora Ave Multifamily, 88 homes in North Hill."
+  },
+  {
+   "date": "2026-04-16",
+   "headline": "The Dirt: From beauty to bowling, downtown hair school to receive mixed-use remodel",
+   "id": "news:https://spokesman.com/stories/2026/apr/16/the-dirt-from-beauty-to-bowling-downtown-hair-scho",
+   "kind": "news",
+   "link": "https://www.spokesman.com/stories/2026/apr/16/the-dirt-from-beauty-to-bowling-downtown-hair-scho/",
+   "names": [
+    "Glen Dow Mixed-Use",
+    "Ray Housing & Community Building"
+   ],
+   "outlet": "The Spokesman-Review",
+   "projects": [
+    "city-b25m0048pdev",
+    "monthly-b24m0090pdev"
+   ],
+   "source": "news",
+   "url": "https://spokesman.com/stories/2026/apr/16/the-dirt-from-beauty-to-bowling-downtown-hair-scho"
+  },
+  {
+   "date": "2026-04-14",
+   "homes": 4,
+   "id": "predev:city-b26m0042pdev:2026-04-14",
+   "kind": "predev",
+   "name": "Desmet Student Housing",
+   "neighborhood": "North Hill",
+   "project": "city-b26m0042pdev",
+   "source": "city",
+   "stage": "Pre-Application",
+   "text": "Pre-development conference filed for Desmet Student Housing, four homes in North Hill."
+  },
+  {
+   "date": "2026-04-10",
+   "homes": 4,
+   "id": "issued:city-b2506988bldc:2026-04-10",
+   "kind": "issued",
+   "name": "South Pittsburg Fourplex",
+   "neighborhood": "East Central",
+   "project": "city-b2506988bldc",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Building permit issued for South Pittsburg Fourplex, four homes in East Central."
+  },
+  {
+   "date": "2026-04-09",
+   "homes": 156,
+   "id": "predev:city-b2612084elec:2026-04-09",
+   "kind": "predev",
+   "name": "Frequency Apartments",
+   "neighborhood": "Southgate",
+   "project": "city-b2612084elec",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Pre-development conference filed for Frequency Apartments, 156 homes in Southgate."
+  },
+  {
+   "date": "2026-04-08",
+   "homes": 18,
+   "id": "predev:city-b26m0039pdev:2026-04-08",
+   "kind": "predev",
+   "name": "2nd Ave Apartments",
+   "neighborhood": "Browne's Addition",
+   "project": "city-b26m0039pdev",
+   "source": "city",
+   "stage": "Applied",
+   "text": "Pre-development conference filed for 2nd Ave Apartments, 18 homes in Browne’s Addition."
+  },
+  {
+   "date": "2026-04-06",
+   "homes": 2,
+   "id": "filed:city-b2604790bldr:2026-04-06",
+   "kind": "filed",
+   "name": "3321 W 4th Ave Duplex",
+   "neighborhood": "West Hills",
+   "project": "city-b2604790bldr",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Building permit filed for 3321 W 4th Ave Duplex, two homes in West Hills."
+  },
+  {
+   "date": "2026-04-05",
+   "headline": "The Dirt: STCU to build 20th Spokane County branch",
+   "id": "news:https://spokesman.com/stories/2026/apr/05/the-dirt-stcu-to-build-20th-spokane-county-branch",
+   "kind": "news",
+   "link": "https://www.spokesman.com/stories/2026/apr/05/the-dirt-stcu-to-build-20th-spokane-county-branch/",
+   "names": [
+    "Fourplex",
+    "Maxwell Apartments"
+   ],
+   "outlet": "The Spokesman-Review",
+   "projects": [
+    "city-b26m0022pdev",
+    "city-b26m0029pdev"
+   ],
+   "source": "news",
+   "url": "https://spokesman.com/stories/2026/apr/05/the-dirt-stcu-to-build-20th-spokane-county-branch"
+  },
+  {
+   "date": "2026-04-02",
+   "homes": 1,
+   "id": "filed:plat-minnehaha-park-homes:2026-04-02",
+   "kind": "filed",
+   "name": "Minnehaha Park Homes",
+   "neighborhood": "Minnehaha",
+   "project": "plat-minnehaha-park-homes",
+   "source": "city",
+   "stage": "Applied",
+   "text": "Building permit filed for Minnehaha Park Homes, one home in Minnehaha."
+  },
+  {
+   "date": "2026-04-02",
+   "homes": 10,
+   "id": "filed:city-b25m0048pdev:2026-04-02",
+   "kind": "filed",
+   "name": "Glen Dow Mixed-Use",
+   "neighborhood": "Riverside",
+   "project": "city-b25m0048pdev",
+   "source": "city",
+   "stage": "Applied",
+   "text": "Building permit filed for Glen Dow Mixed-Use, 10 homes in Riverside."
+  },
+  {
+   "date": "2026-03-31",
+   "homes": 3,
+   "id": "filed:city-b2604527bldc:2026-03-31",
+   "kind": "filed",
+   "name": "12th Ave basement COU to 4th Unit",
+   "neighborhood": "Cliff-Cannon",
+   "project": "city-b2604527bldc",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Building permit filed for 12th Ave basement COU to 4th Unit, three homes in Cliff-Cannon."
+  },
+  {
+   "date": "2026-03-31",
+   "homes": 22,
+   "id": "filed:city-b2604501bldc:2026-03-31",
+   "kind": "filed",
+   "name": "3203 E 27th Ave",
+   "neighborhood": "Lincoln Heights",
+   "of": 3,
+   "project": "city-b2604501bldc",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "First of three building permits filed for 3203 E 27th Ave, 22 homes in Lincoln Heights."
+  },
+  {
+   "date": "2026-03-31",
+   "homes": 7,
+   "id": "filed:city-b25m0112pdev:2026-03-31",
+   "kind": "filed",
+   "name": "6030 N Ruby St",
+   "neighborhood": "Nevada Heights",
+   "of": 2,
+   "project": "city-b25m0112pdev",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "First of two building permits filed for 6030 N Ruby St, seven homes in Nevada Heights."
+  },
+  {
+   "date": "2026-03-29",
+   "headline": "The Dirt: Large subdivision planned in Grandview/Thorpe neighborhood",
+   "id": "news:https://spokesman.com/stories/2026/mar/29/the-dirt-large-subdivision-planned-in-grandviewtho",
+   "kind": "news",
+   "link": "https://www.spokesman.com/stories/2026/mar/29/the-dirt-large-subdivision-planned-in-grandviewtho/",
+   "names": [
+    "E Sharp Unit Lot Subdivision"
+   ],
+   "outlet": "The Spokesman-Review",
+   "projects": [
+    "city-b26m0032pdev"
+   ],
+   "source": "news",
+   "url": "https://spokesman.com/stories/2026/mar/29/the-dirt-large-subdivision-planned-in-grandviewtho"
+  },
+  {
+   "date": "2026-03-27",
+   "homes": 29,
+   "id": "predev:city-b26m0034pdev:2026-03-27",
+   "kind": "predev",
+   "name": "McKinley School Conversion",
+   "neighborhood": "East Central",
+   "project": "city-b26m0034pdev",
+   "source": "city",
+   "stage": "Pre-Application",
+   "text": "Pre-development conference filed for McKinley School Conversion, 29 homes in East Central."
+  },
+  {
+   "date": "2026-03-27",
+   "homes": 2,
+   "id": "filed:city-b2604346bldr:2026-03-27",
+   "kind": "filed",
+   "name": "3116 W 18th Ave Duplex",
+   "neighborhood": "Grandview/Thorpe",
+   "of": 2,
+   "project": "city-b2604346bldr",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "First of two building permits filed for 3116 W 18th Ave Duplex, two homes in Grandview/Thorpe."
+  },
+  {
+   "date": "2026-03-18",
+   "homes": 2,
+   "id": "predev:city-b26m0032pdev:2026-03-18",
+   "kind": "predev",
+   "name": "E Sharp Unit Lot Subdivision",
+   "neighborhood": "Chief Garry Park",
+   "project": "city-b26m0032pdev",
+   "source": "city",
+   "stage": "Pre-Application",
+   "text": "Pre-development conference filed for E Sharp Unit Lot Subdivision, two homes in Chief Garry Park."
+  },
+  {
+   "date": "2026-03-18",
+   "homes": 2,
+   "id": "filed:city-b2603863bldr:2026-03-18",
+   "kind": "filed",
+   "name": "8522 N Orchard Ct Duplex",
+   "neighborhood": "Five Mile Prairie",
+   "of": 2,
+   "project": "city-b2603863bldr",
+   "source": "city",
+   "stage": "Complete",
+   "text": "First of two building permits filed for 8522 N Orchard Ct Duplex, two homes in Five Mile Prairie."
+  },
+  {
+   "date": "2026-03-17",
+   "homes": 111,
+   "id": "predev:city-b26m0031pdev:2026-03-17",
+   "kind": "predev",
+   "name": "Stirling Heights Townhomes (27 bldgs)",
+   "neighborhood": "Grandview/Thorpe",
+   "project": "city-b26m0031pdev",
+   "source": "city",
+   "stage": "Pre-Application",
+   "text": "Pre-development conference filed for Stirling Heights Townhomes (27 bldgs), 111 homes in Grandview/Thorpe."
+  },
+  {
+   "date": "2026-03-17",
+   "homes": 20,
+   "id": "filed:city-b25m0094pdev:2026-03-17",
+   "kind": "filed",
+   "name": "619 S Cedar Apartments",
+   "neighborhood": "Cliff-Cannon",
+   "of": 2,
+   "project": "city-b25m0094pdev",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "First of two building permits filed for 619 S Cedar Apartments, 20 homes in Cliff-Cannon."
+  },
+  {
+   "date": "2026-03-16",
+   "homes": 4,
+   "id": "filed:city-b2603667bldr:2026-03-16",
+   "kind": "filed",
+   "name": "636–642 S Pittsburg St",
+   "neighborhood": "East Central",
+   "project": "city-b2603667bldr",
+   "source": "city",
+   "stage": "Stalled",
+   "stalledFrom": "Applied",
+   "text": "Building permit filed for 636–642 S Pittsburg St, four homes in East Central."
+  },
+  {
+   "date": "2026-03-16",
+   "homes": 8,
+   "id": "filed:city-b25m0030pdev:2026-03-16",
+   "kind": "filed",
+   "name": "Myrtle 8",
+   "neighborhood": "East Central",
+   "project": "city-b25m0030pdev",
+   "source": "city",
+   "stage": "Applied",
+   "text": "Building permit filed for Myrtle 8, eight homes in East Central."
+  },
+  {
+   "date": "2026-03-16",
+   "homes": 12,
+   "id": "council:city-b25m0096pdev:2026-03-16:mfte",
+   "kind": "council",
+   "name": "Falls Ave Multifamily",
+   "neighborhood": "West Central",
+   "program": "mfte",
+   "project": "city-b25m0096pdev",
+   "source": "council",
+   "stage": "Under Construction",
+   "text": "City Council approved a multifamily tax exemption (MFTE) contract for Falls Ave Multifamily, 12 homes in West Central."
+  },
+  {
+   "date": "2026-03-16",
+   "homes": 35,
+   "id": "council:city-b25m0010pdev:2026-03-16:p2p",
+   "kind": "council",
+   "name": "NEPDA Mixed-Use (Apartments over Daycare)",
+   "neighborhood": "Hillyard",
+   "program": "p2p",
+   "project": "city-b25m0010pdev",
+   "source": "council",
+   "stage": "Stalled",
+   "stalledFrom": "Pre-Application",
+   "text": "City Council approved a Parking 2 People contract for NEPDA Mixed-Use (Apartments over Daycare), 35 homes in Hillyard."
+  },
+  {
+   "date": "2026-03-12",
+   "homes": 24,
+   "id": "predev:city-b26m0029pdev:2026-03-12",
+   "kind": "predev",
+   "name": "Maxwell Apartments",
+   "neighborhood": "West Central",
+   "project": "city-b26m0029pdev",
+   "source": "city",
+   "stage": "Pre-Application",
+   "text": "Pre-development conference filed for Maxwell Apartments, 24 homes in West Central."
+  },
+  {
+   "date": "2026-03-11",
+   "headline": "The Dirt: Tiny home village slated for Spokane",
+   "id": "news:https://spokesman.com/stories/2026/mar/11/the-dirt-tiny-home-village-slated-for-spokane",
+   "kind": "news",
+   "link": "https://www.spokesman.com/stories/2026/mar/11/the-dirt-tiny-home-village-slated-for-spokane/",
+   "names": [
+    "Two 9th Avenue Sixplexes"
+   ],
+   "outlet": "The Spokesman-Review",
+   "projects": [
+    "city-b26m0015pdev"
+   ],
+   "source": "news",
+   "url": "https://spokesman.com/stories/2026/mar/11/the-dirt-tiny-home-village-slated-for-spokane"
+  },
+  {
+   "date": "2026-03-05",
+   "homes": 10,
+   "id": "issued:city-b2322426bldr:2026-03-05",
+   "kind": "issued",
+   "name": "West Mission Ave Townhomes",
+   "neighborhood": "West Central",
+   "project": "city-b2322426bldr",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Building permit issued for West Mission Ave Townhomes, 10 homes in West Central."
+  },
+  {
+   "date": "2026-03-02",
+   "homes": 4,
+   "id": "filed:mfte-3123-e-10th-ave:2026-03-02",
+   "kind": "filed",
+   "name": "Underhill Estates Lot 5 Fourplex",
+   "neighborhood": "East Central",
+   "project": "mfte-3123-e-10th-ave",
+   "source": "city",
+   "stage": "Complete",
+   "text": "Building permit filed for Underhill Estates Lot 5 Fourplex, four homes in East Central."
+  },
+  {
+   "date": "2026-02-27",
+   "headline": "The Dirt: South Hill Grocery and Liquor planned for 17th and Ray",
+   "id": "news:https://spokesman.com/stories/2026/feb/27/the-dirt-south-hill-grocery-and-liquor-planned-for",
+   "kind": "news",
+   "link": "https://www.spokesman.com/stories/2026/feb/27/the-dirt-south-hill-grocery-and-liquor-planned-for/",
+   "names": [
+    "Cancer Can't Lodge",
+    "Moody Apartments"
+   ],
+   "outlet": "The Spokesman-Review",
+   "projects": [
+    "city-b24m0099pdev",
+    "city-b25m0091pdev"
+   ],
+   "source": "news",
+   "url": "https://spokesman.com/stories/2026/feb/27/the-dirt-south-hill-grocery-and-liquor-planned-for"
+  },
+  {
+   "date": "2026-02-25",
+   "homes": 4,
+   "id": "predev:city-b26m0022pdev:2026-02-25",
+   "kind": "predev",
+   "name": "Fourplex",
+   "neighborhood": "Cliff-Cannon",
+   "project": "city-b26m0022pdev",
+   "source": "city",
+   "stage": "Pre-Application",
+   "text": "Pre-development conference filed for Fourplex, four homes in Cliff-Cannon."
+  },
+  {
+   "date": "2026-02-25",
+   "homes": 2,
+   "id": "filed:city-b2602761bldr:2026-02-25",
+   "kind": "filed",
+   "name": "2226 W York Ave Duplex",
+   "neighborhood": "Emerson/Garfield",
+   "project": "city-b2602761bldr",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Building permit filed for 2226 W York Ave Duplex, two homes in Emerson/Garfield."
+  },
+  {
+   "date": "2026-02-25",
+   "homes": 2,
+   "id": "filed:city-b2602760bldr:2026-02-25",
+   "kind": "filed",
+   "name": "380 E 8th Ave Duplex",
+   "neighborhood": "East Central",
+   "of": 2,
+   "project": "city-b2602760bldr",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "First of two building permits filed for 380 E 8th Ave Duplex, two homes in East Central."
+  },
+  {
+   "date": "2026-02-25",
+   "homes": 29,
+   "id": "council:city-b2607178bldc:2026-02-25:mfte",
+   "kind": "council",
+   "name": "Timberline Multi-Family",
+   "neighborhood": "Southgate",
+   "program": "mfte",
+   "project": "city-b2607178bldc",
+   "source": "council",
+   "stage": "Applied",
+   "text": "City Council approved a multifamily tax exemption (MFTE) contract for Timberline Multi-Family, 29 homes in Southgate."
+  },
+  {
+   "date": "2026-02-24",
+   "homes": 6,
+   "id": "predev:city-b26m0019pdev:2026-02-24",
+   "kind": "predev",
+   "name": "Indiana Devleopment Triplexes",
+   "neighborhood": "Logan",
+   "project": "city-b26m0019pdev",
+   "source": "city",
+   "stage": "Pre-Application",
+   "text": "Pre-development conference filed for Indiana Devleopment Triplexes, six homes in Logan."
+  },
+  {
+   "date": "2026-02-24",
+   "homes": 4,
+   "id": "plat:plat-spofford-duplexes:2026-02-24",
+   "kind": "plat",
+   "name": "Spofford Duplexes",
+   "neighborhood": "West Central",
+   "project": "plat-spofford-duplexes",
+   "source": "city",
+   "stage": "Approved",
+   "text": "Final plat recorded for Spofford Duplexes, four homes in West Central."
+  },
+  {
+   "date": "2026-02-24",
+   "homes": 20,
+   "id": "filed:city-b24m0099pdev:2026-02-24",
+   "kind": "filed",
+   "name": "Cancer Can't Lodge",
+   "neighborhood": "West Central",
+   "project": "city-b24m0099pdev",
+   "source": "city",
+   "stage": "Approved",
+   "text": "Building permit filed for Cancer Can’t Lodge, 20 homes in West Central."
+  },
+  {
+   "date": "2026-02-13",
+   "homes": 48,
+   "id": "issued:city-b25m0032pdev:2026-02-13",
+   "kind": "issued",
+   "name": "St. Agnes Family Haven",
+   "neighborhood": "West Hills",
+   "project": "city-b25m0032pdev",
+   "source": "city",
+   "stage": "Complete",
+   "text": "Building permit issued for St. Agnes Family Haven, 48 homes in West Hills."
+  },
+  {
+   "date": "2026-02-13",
+   "homes": 8,
+   "id": "filed:mfte-3164-e-10th-ave:2026-02-13",
+   "kind": "filed",
+   "name": "3164 E 10th Ave Multifamily",
+   "neighborhood": "East Central",
+   "project": "mfte-3164-e-10th-ave",
+   "source": "city",
+   "stage": "Complete",
+   "text": "Building permit filed for 3164 E 10th Ave Multifamily, eight homes in East Central."
+  },
+  {
+   "date": "2026-02-12",
+   "homes": 24,
+   "id": "filed:city-b25m0091pdev:2026-02-12",
+   "kind": "filed",
+   "name": "Moody Apartments",
+   "neighborhood": "Southgate",
+   "project": "city-b25m0091pdev",
+   "source": "city",
+   "stage": "Approved",
+   "text": "Building permit filed for Moody Apartments, 24 homes in Southgate."
+  },
+  {
+   "date": "2026-02-11",
+   "homes": 12,
+   "id": "predev:city-b26m0015pdev:2026-02-11",
+   "kind": "predev",
+   "name": "Two 9th Avenue Sixplexes",
+   "neighborhood": "Cliff-Cannon",
+   "project": "city-b26m0015pdev",
+   "source": "city",
+   "stage": "Applied",
+   "text": "Pre-development conference filed for Two 9th Avenue Sixplexes, 12 homes in Cliff-Cannon."
+  },
+  {
+   "date": "2026-02-09",
+   "homes": 31,
+   "id": "council:monthly-b2600350:2026-02-09:mfte",
+   "kind": "council",
+   "name": "The Crest at Riverview Apartments",
+   "neighborhood": "Logan",
+   "program": "mfte",
+   "project": "monthly-b2600350",
+   "source": "council",
+   "stage": "Approved",
+   "text": "City Council approved a multifamily tax exemption (MFTE) contract for The Crest at Riverview Apartments, 31 homes in Logan."
+  },
+  {
+   "date": "2026-02-09",
+   "homes": 82,
+   "id": "council:city-b25m0044pdev:2026-02-09:mfte",
+   "kind": "council",
+   "name": "Riverview Heights",
+   "neighborhood": "Logan",
+   "program": "mfte",
+   "project": "city-b25m0044pdev",
+   "source": "council",
+   "stage": "Approved",
+   "text": "City Council approved a multifamily tax exemption (MFTE) contract for Riverview Heights, 82 homes in Logan."
+  },
+  {
+   "date": "2026-02-08",
+   "headline": "The Dirt: 40 housing units planned for Perry District",
+   "id": "news:https://spokesman.com/stories/2026/feb/08/the-dirt-40-housing-units-planned-for-perry-distri",
+   "kind": "news",
+   "link": "https://www.spokesman.com/stories/2026/feb/08/the-dirt-40-housing-units-planned-for-perry-distri/",
+   "names": [
+    "Norman/Jefferson Mixed-Use Conversion",
+    "Cleveland Townhomes"
+   ],
+   "outlet": "The Spokesman-Review",
+   "projects": [
+    "city-b25m0042pdev",
+    "city-b26m0006pdev"
+   ],
+   "source": "news",
+   "url": "https://spokesman.com/stories/2026/feb/08/the-dirt-40-housing-units-planned-for-perry-distri"
+  },
+  {
+   "date": "2026-02-03",
+   "homes": 2,
+   "id": "issued:city-b2515144bldr:2026-02-03",
+   "kind": "issued",
+   "name": "E Princeton Duplexes",
+   "neighborhood": "Hillyard",
+   "project": "city-b2515144bldr",
+   "source": "city",
+   "stage": "Approved",
+   "text": "Building permit issued for E Princeton Duplexes, two homes in Hillyard."
+  },
+  {
+   "date": "2026-02-02",
+   "homes": 4,
+   "id": "council:city-b25m0061pdev:2026-02-02:mfte",
+   "kind": "council",
+   "name": "Courtland Cottages",
+   "neighborhood": "North Hill",
+   "program": "mfte",
+   "project": "city-b25m0061pdev",
+   "source": "council",
+   "stage": "Pre-Application",
+   "text": "City Council approved a multifamily tax exemption (MFTE) contract for Courtland Cottages, four homes in North Hill."
+  },
+  {
+   "date": "2026-02-01",
+   "headline": "The Dirt: Infamous apartment building gets new life",
+   "id": "news:https://spokesman.com/stories/2026/feb/01/the-dirt-infamous-apartment-building-gets-new-life",
+   "kind": "news",
+   "link": "https://www.spokesman.com/stories/2026/feb/01/the-dirt-infamous-apartment-building-gets-new-life/",
+   "names": [
+    "The Oxford Apartments",
+    "Falls Ave Multifamily"
+   ],
+   "outlet": "The Spokesman-Review",
+   "projects": [
+    "city-b25m0090pdev",
+    "city-b25m0096pdev"
+   ],
+   "source": "news",
+   "url": "https://spokesman.com/stories/2026/feb/01/the-dirt-infamous-apartment-building-gets-new-life"
+  },
+  {
+   "date": "2026-01-28",
+   "homes": 2,
+   "id": "issued:city-b2520929bldr:2026-01-28",
+   "kind": "issued",
+   "name": "2311 E Hartson Duplex",
+   "neighborhood": "East Central",
+   "project": "city-b2520929bldr",
+   "source": "city",
+   "stage": "Complete",
+   "text": "Building permit issued for 2311 E Hartson Duplex, two homes in East Central."
+  },
+  {
+   "date": "2026-01-27",
+   "homes": 5,
+   "id": "issued:city-b2419730bldc:2026-01-27",
+   "kind": "issued",
+   "name": "717 W Spofford",
+   "neighborhood": "Emerson/Garfield",
+   "project": "city-b2419730bldc",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Building permit issued for 717 W Spofford, five homes in Emerson/Garfield."
+  },
+  {
+   "date": "2026-01-25",
+   "headline": "The Dirt: Apartments planned for Hillyard",
+   "id": "news:https://spokesman.com/stories/2026/jan/25/the-dirt-apartments-planned-for-hillyard",
+   "kind": "news",
+   "link": "https://www.spokesman.com/stories/2026/jan/25/the-dirt-apartments-planned-for-hillyard/",
+   "names": [
+    "Great Northern Flats Apartments"
+   ],
+   "outlet": "The Spokesman-Review",
+   "projects": [
+    "city-b2600511bldc"
+   ],
+   "source": "news",
+   "url": "https://spokesman.com/stories/2026/jan/25/the-dirt-apartments-planned-for-hillyard"
+  },
+  {
+   "date": "2026-01-23",
+   "homes": 19,
+   "id": "predev:city-b26m0006pdev:2026-01-23",
+   "kind": "predev",
+   "name": "Cleveland Townhomes",
+   "neighborhood": "Logan",
+   "project": "city-b26m0006pdev",
+   "source": "city",
+   "stage": "Pre-Application",
+   "text": "Pre-development conference filed for Cleveland Townhomes, 19 homes in Logan."
+  },
+  {
+   "date": "2026-01-23",
+   "homes": 24,
+   "id": "issued:city-b2511997bldc:2026-01-23",
+   "kind": "issued",
+   "name": "10th Avenue Fourplexes Phase 2",
+   "neighborhood": "East Central",
+   "project": "city-b2511997bldc",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Building permit issued for 10th Avenue Fourplexes Phase 2, 24 homes in East Central."
+  },
+  {
+   "date": "2026-01-23",
+   "homes": 2,
+   "id": "filed:city-b2601049bldr:2026-01-23",
+   "kind": "filed",
+   "name": "803 E Nora Ave",
+   "neighborhood": "Logan",
+   "project": "city-b2601049bldr",
+   "source": "city",
+   "stage": "Complete",
+   "text": "Building permit filed for 803 E Nora Ave, two homes in Logan."
+  },
+  {
+   "date": "2026-01-23",
+   "homes": 12,
+   "id": "filed:city-b25m0096pdev:2026-01-23",
+   "kind": "filed",
+   "name": "Falls Ave Multifamily",
+   "neighborhood": "West Central",
+   "of": 2,
+   "project": "city-b25m0096pdev",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "First of two building permits filed for Falls Ave Multifamily, 12 homes in West Central."
+  },
+  {
+   "date": "2026-01-21",
+   "homes": 40,
+   "id": "filed:city-b25m0042pdev:2026-01-21",
+   "kind": "filed",
+   "name": "Norman/Jefferson Mixed-Use Conversion",
+   "neighborhood": "Riverside",
+   "project": "city-b25m0042pdev",
+   "source": "city",
+   "stage": "Applied",
+   "text": "Building permit filed for Norman/Jefferson Mixed-Use Conversion, 40 homes in Riverside."
+  },
+  {
+   "date": "2026-01-18",
+   "headline": "The Dirt: Jubilant HollisterStier planning new laboratory",
+   "id": "news:https://spokesman.com/stories/2026/jan/18/the-dirt-jubilant-hollisterstier-planning-new-labo",
+   "kind": "news",
+   "link": "https://www.spokesman.com/stories/2026/jan/18/the-dirt-jubilant-hollisterstier-planning-new-labo/",
+   "names": [
+    "Riverview Heights",
+    "The Crest at Riverview Apartments"
+   ],
+   "outlet": "The Spokesman-Review",
+   "projects": [
+    "city-b25m0044pdev",
+    "monthly-b2600350"
+   ],
+   "source": "news",
+   "url": "https://spokesman.com/stories/2026/jan/18/the-dirt-jubilant-hollisterstier-planning-new-labo"
+  },
+  {
+   "date": "2026-01-16",
+   "homes": 2,
+   "id": "filed:city-b2600702bldr:2026-01-16",
+   "kind": "filed",
+   "name": "6127 N Howard Duplex",
+   "neighborhood": "North Hill",
+   "of": 2,
+   "project": "city-b2600702bldr",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "First of two building permits filed for 6127 N Howard Duplex, two homes in North Hill."
+  },
+  {
+   "date": "2026-01-13",
+   "homes": 29,
+   "id": "issued:city-b2600511bldc:2026-01-13",
+   "kind": "issued",
+   "name": "Great Northern Flats Apartments",
+   "neighborhood": "Hillyard",
+   "project": "city-b2600511bldc",
+   "source": "city",
+   "stage": "Approved",
+   "text": "Building permit issued for Great Northern Flats Apartments, 29 homes in Hillyard."
+  },
+  {
+   "date": "2026-01-13",
+   "homes": 29,
+   "id": "filed:city-b2600511bldc:2026-01-13",
+   "kind": "filed",
+   "name": "Great Northern Flats Apartments",
+   "neighborhood": "Hillyard",
+   "project": "city-b2600511bldc",
+   "source": "city",
+   "stage": "Approved",
+   "text": "Building permit filed for Great Northern Flats Apartments, 29 homes in Hillyard."
+  },
+  {
+   "date": "2026-01-09",
+   "homes": 31,
+   "id": "filed:monthly-b2600350:2026-01-09",
+   "kind": "filed",
+   "name": "The Crest at Riverview Apartments",
+   "neighborhood": "Logan",
+   "project": "monthly-b2600350",
+   "source": "city",
+   "stage": "Approved",
+   "text": "Building permit filed for The Crest at Riverview Apartments, 31 homes in Logan."
+  },
+  {
+   "date": "2026-01-09",
+   "homes": 82,
+   "id": "filed:city-b25m0044pdev:2026-01-09",
+   "kind": "filed",
+   "name": "Riverview Heights",
+   "neighborhood": "Logan",
+   "project": "city-b25m0044pdev",
+   "source": "city",
+   "stage": "Approved",
+   "text": "Building permit filed for Riverview Heights, 82 homes in Logan."
+  },
+  {
+   "date": "2025-12-30",
+   "homes": 195,
+   "id": "issued:city-b2405741bldc:2025-12-30",
+   "kind": "issued",
+   "name": "Vistas Apartments at Beacon Hill",
+   "neighborhood": "Hillyard",
+   "project": "city-b2405741bldc",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Building permit issued for Vistas Apartments at Beacon Hill, 195 homes in Hillyard."
+  },
+  {
+   "date": "2025-12-29",
+   "homes": 2,
+   "id": "filed:city-b2520929bldr:2025-12-29",
+   "kind": "filed",
+   "name": "2311 E Hartson Duplex",
+   "neighborhood": "East Central",
+   "project": "city-b2520929bldr",
+   "source": "city",
+   "stage": "Complete",
+   "text": "Building permit filed for 2311 E Hartson Duplex, two homes in East Central."
+  },
+  {
+   "date": "2025-12-15",
+   "homes": 5,
+   "id": "plat:plat-greeley-27th-avenue:2025-12-15",
+   "kind": "plat",
+   "name": "Greeley 27th Avenue",
+   "neighborhood": "Rockwood",
+   "project": "plat-greeley-27th-avenue",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Final plat recorded for Greeley 27th Avenue, five homes in Rockwood."
+  },
+  {
+   "date": "2025-12-07",
+   "headline": "The Dirt: Cannabis shop planned for West Hills",
+   "id": "news:https://spokesman.com/stories/2025/dec/07/the-dirt-cannabis-shop-planned-for-west-hills",
+   "kind": "news",
+   "link": "https://www.spokesman.com/stories/2025/dec/07/the-dirt-cannabis-shop-planned-for-west-hills/",
+   "names": [
+    "E Princeton Duplexes"
+   ],
+   "outlet": "The Spokesman-Review",
+   "projects": [
+    "city-b2515144bldr"
+   ],
+   "source": "news",
+   "url": "https://spokesman.com/stories/2025/dec/07/the-dirt-cannabis-shop-planned-for-west-hills"
+  }
+ ],
+ "since": "2026-12-06"
+}

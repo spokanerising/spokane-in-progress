@@ -1,0 +1,2172 @@
+{
+ "pending": {},
+ "since": "2026-12-06",
+ "snapshot": {
+  "city-b21m0114pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 60
+  },
+  "city-b22m0123pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 85
+  },
+  "city-b2321443bldr": {
+   "permits": {
+    "B2321443BLDR": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 2
+  },
+  "city-b2322189bldc": {
+   "permits": {
+    "B2322189BLDC": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 24
+  },
+  "city-b2322426bldr": {
+   "permits": {
+    "B2322426BLDR": "CO Final",
+    "B2322482BLDR": "CO Final",
+    "B2518742BLDR": "Issued",
+    "B2518745BLDR": "Issued",
+    "B2518747BLDR": "Issued",
+    "B2518749BLDR": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 10
+  },
+  "city-b23m0009pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 11
+  },
+  "city-b23m0010pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 85
+  },
+  "city-b23m0026pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 46
+  },
+  "city-b23m0039pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 78
+  },
+  "city-b23m0040pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 16
+  },
+  "city-b23m0047pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 32
+  },
+  "city-b23m0054pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 12
+  },
+  "city-b23m0056pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 12
+  },
+  "city-b23m0059pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 90
+  },
+  "city-b23m0061pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 27
+  },
+  "city-b23m0067pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 4
+  },
+  "city-b23m0072pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 6
+  },
+  "city-b23m0074pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 8
+  },
+  "city-b23m0092pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 6
+  },
+  "city-b23m0098pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 3
+  },
+  "city-b23m0106pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 6
+  },
+  "city-b23m0117pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 4
+  },
+  "city-b23m0126pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 31
+  },
+  "city-b23m0132pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 12
+  },
+  "city-b23m0139pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 25
+  },
+  "city-b23m0140pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 33
+  },
+  "city-b2400924bldc": {
+   "permits": {
+    "B2400924BLDC": "Issued",
+    "B2400927BLDC": "Issued",
+    "B2400929BLDC": "Issued",
+    "B2400931BLDC": "Issued",
+    "B2400932BLDC": "Issued",
+    "B2400940BLDC": "Issued",
+    "B2400941BLDC": "Issued",
+    "B2400942BLDC": "Issued",
+    "B2400944BLDC": "Issued",
+    "B2400946BLDC": "Issued",
+    "B2615111BLDC": "Plan Review"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 236
+  },
+  "city-b2402843bldc": {
+   "permits": {
+    "B2402843BLDC": "Expired"
+   },
+   "stalledFrom": "Applied",
+   "status": "Stalled",
+   "units": 18
+  },
+  "city-b2404005bldc": {
+   "permits": {
+    "B2404005BLDC": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 96
+  },
+  "city-b2404115bldr": {
+   "permits": {
+    "B2404115BLDR": "Final Inspection Done"
+   },
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 2
+  },
+  "city-b2404320bldc": {
+   "permits": {
+    "B2404320BLDC": "Issued Extended",
+    "B2404321BLDC": "Issued Extended",
+    "B2404322BLDC": "Issued Extended",
+    "B2404323BLDC": "Issued Extended",
+    "B2404324BLDC": "Issued Extended",
+    "B2417768DEMO": "Final",
+    "B2417769DEMO": "Final",
+    "B2417772DEMO": "Final"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 24
+  },
+  "city-b2404395bldc": {
+   "permits": {
+    "B2404395BLDC": "CO Final",
+    "B2404396BLDC": "CO Final"
+   },
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 30
+  },
+  "city-b2404761bldc": {
+   "permits": {
+    "B2404761BLDC": "Plan Review Approved Extended",
+    "B2404762BLDC": "Plan Review Approved Extended"
+   },
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 48
+  },
+  "city-b2405741bldc": {
+   "permits": {
+    "B2405741BLDC": "Final Inspection Done",
+    "B2405742BLDC": "Final Inspection Done",
+    "B2405744BLDC": "Issued",
+    "B2405746BLDC": "Issued",
+    "B2405751BLDC": "Final Inspection Done",
+    "B2405752BLDC": "Final Inspection Done",
+    "B2405772BLDC": "Issued",
+    "B2405774BLDC": "Issued",
+    "B2405775BLDC": "Issued",
+    "B2406546BLDC": "CO Final",
+    "B2406547BLDC": "CO Final",
+    "B2406548BLDC": "Issued",
+    "B2406550BLDC": "Issued",
+    "B2406551BLDC": "CO Final",
+    "B2406557BLDC": "Issued",
+    "B2406558BLDC": "Issued",
+    "B2406561BLDC": "Issued",
+    "B2406565BLDC": "Issued",
+    "B2406578BLDC": "CO Final",
+    "B2406579BLDC": "Final Inspection Done",
+    "B2406580BLDC": "CO Final",
+    "B2406581BLDC": "CO Final",
+    "B2406582BLDC": "CO Final",
+    "B2420670BLDC": "Final Inspection Done",
+    "B2420673BLDC": "Final Inspection Done",
+    "B2420674BLDC": "Final Inspection Done",
+    "B2420675BLDC": "Final Inspection Done",
+    "B2420676BLDC": "Final Inspection Done",
+    "B2420678BLDC": "Final Inspection Done",
+    "B2420679BLDC": "Final Inspection Done",
+    "B2420680BLDC": "Final Inspection Done",
+    "B2420687BLDC": "Final Inspection Done",
+    "B2420688BLDC": "Final Inspection Done",
+    "B2420690BLDC": "Issued",
+    "B2420692BLDC": "Issued",
+    "B2420693BLDC": "Issued",
+    "B2420696BLDC": "Issued",
+    "B2420697BLDC": "Issued",
+    "B2420698BLDC": "Issued",
+    "B2420699BLDC": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 195
+  },
+  "city-b2406223bldc": {
+   "permits": {
+    "B2406223BLDC": "Final Inspection Done"
+   },
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 78
+  },
+  "city-b2406272bldr": {
+   "permits": {
+    "B2406272BLDR": "Issued Extended"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 2
+  },
+  "city-b2415962bldc": {
+   "permits": {
+    "B2415962BLDC": "Issued",
+    "B2415964BLDC": "Issued",
+    "B2415965BLDC": "Issued",
+    "B2508653BLDC": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 30
+  },
+  "city-b2417372bldr": {
+   "permits": {
+    "B2417372BLDR": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 2
+  },
+  "city-b2419730bldc": {
+   "permits": {
+    "B2405280DEMO": "Final",
+    "B2405282DEMO": "Final",
+    "B2419730BLDC": "CO Final",
+    "B2512139BLDR": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 5
+  },
+  "city-b2422146bldc": {
+   "permits": {
+    "B2422146BLDC": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 4
+  },
+  "city-b24m0003pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 105
+  },
+  "city-b24m0008pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 108
+  },
+  "city-b24m0009pdev": {
+   "permits": {
+    "B2505564BLDC": "CO Final",
+    "B2513263DEMO": "Final",
+    "B2513274DEMO": "Final"
+   },
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 44
+  },
+  "city-b24m0010pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 32
+  },
+  "city-b24m0013pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 8
+  },
+  "city-b24m0015pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 8
+  },
+  "city-b24m0016pdev": {
+   "permits": {
+    "B2404127BLDR": "CO Final"
+   },
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 4
+  },
+  "city-b24m0021pdev": {
+   "permits": {
+    "B2415968BLDC": "Plan Review Approved Extended",
+    "B2415969BLDC": "Plan Review Approved Extended"
+   },
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 40
+  },
+  "city-b24m0032pdev": {
+   "permits": {
+    "B2415179BLDR": "Closed",
+    "B2415260BLDR": "Closed",
+    "B2617457BLDR": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 4
+  },
+  "city-b24m0035pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 88
+  },
+  "city-b24m0036pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 10
+  },
+  "city-b24m0040pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 32
+  },
+  "city-b24m0045pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 4
+  },
+  "city-b24m0047pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 2
+  },
+  "city-b24m0048pdev": {
+   "permits": {
+    "B2515747BLDC": "Issued",
+    "B2515748BLDC": "Issued",
+    "B2515749BLDC": "Issued",
+    "B2515751BLDC": "Issued",
+    "B2515757BLDC": "Issued",
+    "B2515760BLDC": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 32
+  },
+  "city-b24m0052pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 6
+  },
+  "city-b24m0053pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 6
+  },
+  "city-b24m0055pdev": {
+   "permits": {
+    "B2603394BLDR": "CO Final"
+   },
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 10
+  },
+  "city-b24m0056pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 16
+  },
+  "city-b24m0057pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 4
+  },
+  "city-b24m0058pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 8
+  },
+  "city-b24m0064pdev": {
+   "permits": {
+    "B2502478BLDC": "CO Final"
+   },
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 12
+  },
+  "city-b24m0087pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": null
+  },
+  "city-b24m0094pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 17
+  },
+  "city-b24m0096pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": null
+  },
+  "city-b24m0098pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 2
+  },
+  "city-b24m0099pdev": {
+   "permits": {
+    "B2602644BLDC": "Plan Review Approved"
+   },
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 20
+  },
+  "city-b24m0105pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 64
+  },
+  "city-b24m0111pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 12
+  },
+  "city-b24m0116pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 8
+  },
+  "city-b24m0117pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 4
+  },
+  "city-b24m0121pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": null
+  },
+  "city-b24m0122pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 30
+  },
+  "city-b24m0128pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 8
+  },
+  "city-b24m0129pdev": {
+   "permits": {
+    "B2422039DEMO": "Issued"
+   },
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 4
+  },
+  "city-b24m0130pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 6
+  },
+  "city-b24m0131pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 12
+  },
+  "city-b24m0137pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 4
+  },
+  "city-b24m0138pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 2
+  },
+  "city-b24m0145pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 4
+  },
+  "city-b24m0146pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 60
+  },
+  "city-b24m0148pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": null
+  },
+  "city-b24m0151pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 5
+  },
+  "city-b24m0152pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 12
+  },
+  "city-b24m0153pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 6
+  },
+  "city-b2500228bldc": {
+   "permits": {
+    "B2418444DEMO": "Final",
+    "B2500228BLDC": "Issued",
+    "B2603476BLDR": "Issued",
+    "B2606001BLDC": "Issued",
+    "B2608254DEMO": "Final"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 9
+  },
+  "city-b2500821bldc": {
+   "permits": {
+    "B2500821BLDC": "Issued",
+    "B2517848BLDC": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 36
+  },
+  "city-b2502198bldc": {
+   "permits": {
+    "B2502198BLDC": "Plan Review Extended"
+   },
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 64
+  },
+  "city-b2502922bldr": {
+   "permits": {
+    "B2502922BLDR": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 2
+  },
+  "city-b2503883elec": {
+   "permits": {
+    "B2416602BLDC": "Final Inspection Done",
+    "B2518123BLDC": "Final Inspection Done"
+   },
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 36
+  },
+  "city-b2504431bldr": {
+   "permits": {
+    "B2504431BLDR": "CO Final"
+   },
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 2
+  },
+  "city-b2504434elec": {
+   "permits": {
+    "B2605288BLDR": "Final Inspection Done"
+   },
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 2
+  },
+  "city-b2505565bldc": {
+   "permits": {
+    "B2505565BLDC": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 4
+  },
+  "city-b2506876bldr": {
+   "permits": {
+    "B2506876BLDR": "CO Final"
+   },
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 2
+  },
+  "city-b2506988bldc": {
+   "permits": {
+    "B2506988BLDC": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 4
+  },
+  "city-b2508117bldc": {
+   "permits": {
+    "B2508117BLDC": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 8
+  },
+  "city-b2508146bldr": {
+   "permits": {
+    "B2508146BLDR": "CO Final"
+   },
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 2
+  },
+  "city-b2510088bldc": {
+   "permits": {},
+   "stalledFrom": "Applied",
+   "status": "Stalled",
+   "units": 140
+  },
+  "city-b2510514bldr": {
+   "permits": {
+    "B2510514BLDR": "Issued",
+    "B2510834BLDR": "Issued",
+    "B2510838BLDR": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 3
+  },
+  "city-b2510687bldr": {
+   "permits": {
+    "B2510687BLDR": "Final Inspection Done"
+   },
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 2
+  },
+  "city-b2510792bldr": {
+   "permits": {
+    "B2510553DEMO": "Final",
+    "B2510792BLDR": "CO Final"
+   },
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 2
+  },
+  "city-b2510826bldr": {
+   "permits": {
+    "B2504249DEMO": "Final",
+    "B2504254DEMO": "Final",
+    "B2510826BLDR": "CO Final",
+    "B2510827BLDR": "CO Final"
+   },
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 4
+  },
+  "city-b2511463bldr": {
+   "permits": {
+    "B2511463BLDR": "CO Final",
+    "B2511464BLDR": "CO Final"
+   },
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 4
+  },
+  "city-b2511997bldc": {
+   "permits": {
+    "B2511997BLDC": "CO Final",
+    "B2512000BLDC": "CO Final",
+    "B2512636BLDC": "Issued",
+    "B2512643BLDC": "Issued",
+    "B2512644BLDC": "CO Final",
+    "B2512647BLDC": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 24
+  },
+  "city-b2512924bldc": {
+   "permits": {
+    "B2512924BLDC": "Issued",
+    "B2512925BLDC": "Issued",
+    "B2512926BLDC": "Issued",
+    "B2611598DEMO": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 47
+  },
+  "city-b2512951bldr": {
+   "permits": {
+    "B2512951BLDR": "CO Final"
+   },
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 2
+  },
+  "city-b2514195bldr": {
+   "permits": {
+    "B2514195BLDR": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 2
+  },
+  "city-b2515144bldr": {
+   "permits": {
+    "B2515144BLDR": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 2
+  },
+  "city-b2515401bldc": {
+   "permits": {
+    "B2515401BLDC": "Issued",
+    "B2515403BLDC": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 8
+  },
+  "city-b2515824bldr": {
+   "permits": {
+    "B2515824BLDR": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 2
+  },
+  "city-b2516195bldc": {
+   "permits": {
+    "B2422585BLDR": "Final Inspection Done",
+    "B2516195BLDC": "Issued",
+    "B2516196BLDC": "Issued",
+    "B2516197BLDC": "Issued",
+    "B2516198BLDC": "Issued",
+    "B2516199BLDC": "Issued",
+    "B2516200BLDC": "Issued",
+    "B2516201BLDC": "Issued",
+    "B2516320BLDC": "Issued",
+    "B2516321BLDC": "Issued",
+    "B2516322BLDC": "Issued",
+    "B2516323BLDC": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 24
+  },
+  "city-b2516203bldr": {
+   "permits": {
+    "B2516203BLDR": "Final Inspection Done"
+   },
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 2
+  },
+  "city-b2516447bldr": {
+   "permits": {
+    "B2516447BLDR": "CO Final"
+   },
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 2
+  },
+  "city-b2516743bldr": {
+   "permits": {
+    "B2410843DEMO": "Final",
+    "B2410844DEMO": "Final",
+    "B2516743BLDR": "Plan Review Approved",
+    "B2516865BLDR": "Plan Review Approved"
+   },
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 2
+  },
+  "city-b2517162bldr": {
+   "permits": {
+    "B2517162BLDR": "CO Final"
+   },
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 2
+  },
+  "city-b2518530bldr": {
+   "permits": {
+    "B2518530BLDR": "Final"
+   },
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 12
+  },
+  "city-b2520929bldr": {
+   "permits": {
+    "B2520929BLDR": "CO Final"
+   },
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 2
+  },
+  "city-b25m0002pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 9
+  },
+  "city-b25m0006pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 3
+  },
+  "city-b25m0010pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 35
+  },
+  "city-b25m0014pdev": {
+   "permits": {
+    "B2609572BLDC": "Plan Review",
+    "B2609573BLDC": "Plan Review",
+    "B2609576BLDC": "Plan Review"
+   },
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 12
+  },
+  "city-b25m0016pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 22
+  },
+  "city-b25m0017pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 4
+  },
+  "city-b25m0021pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 76
+  },
+  "city-b25m0025pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 8
+  },
+  "city-b25m0026pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 4
+  },
+  "city-b25m0030pdev": {
+   "permits": {
+    "B2420980DEMO": "Issued",
+    "B2603688BLDC": "Plan Review Extended"
+   },
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 8
+  },
+  "city-b25m0032pdev": {
+   "permits": {
+    "B2513640BLDC": "Final Inspection Done",
+    "B2513641BLDC": "Final Inspection Done"
+   },
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 48
+  },
+  "city-b25m0033pdev": {
+   "permits": {
+    "B2600902DEMO": "Issued",
+    "B2600903DEMO": "Issued"
+   },
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 101
+  },
+  "city-b25m0035pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 4
+  },
+  "city-b25m0039pdev": {
+   "permits": {
+    "B2615052BLDR": "Revisions Required"
+   },
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 3
+  },
+  "city-b25m0042pdev": {
+   "permits": {
+    "B2600937BLDC": "Plan Review Extended"
+   },
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 40
+  },
+  "city-b25m0044pdev": {
+   "permits": {
+    "B2600346BLDC": "Issued",
+    "B2607559DEMO": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 82
+  },
+  "city-b25m0046pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 2
+  },
+  "city-b25m0048pdev": {
+   "permits": {
+    "B2604629BLDC": "Plan Review"
+   },
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 10
+  },
+  "city-b25m0052pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": null
+  },
+  "city-b25m0055pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 53
+  },
+  "city-b25m0061pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 4
+  },
+  "city-b25m0066pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 6
+  },
+  "city-b25m0073pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 8
+  },
+  "city-b25m0074pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 5
+  },
+  "city-b25m0075pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 14
+  },
+  "city-b25m0076pdev": {
+   "permits": {
+    "B2600930DEMO": "Final",
+    "B2600931DEMO": "Final"
+   },
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 6
+  },
+  "city-b25m0085pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 4
+  },
+  "city-b25m0086pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": null
+  },
+  "city-b25m0090pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": null
+  },
+  "city-b25m0091pdev": {
+   "permits": {
+    "B2602118BLDC": "Issued",
+    "B2616684DEMO": "Final",
+    "B2616960DEMO": "Final"
+   },
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 24
+  },
+  "city-b25m0093pdev": {
+   "permits": {
+    "B2615271BLDC": "Plan Review"
+   },
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 4
+  },
+  "city-b25m0094pdev": {
+   "permits": {
+    "B2603763BLDC": "Issued",
+    "B2608867DEMO": "Issued",
+    "B2608869DEMO": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 20
+  },
+  "city-b25m0096pdev": {
+   "permits": {
+    "B2601080BLDC": "Issued",
+    "B2601185BLDC": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 12
+  },
+  "city-b25m0097pdev": {
+   "permits": {
+    "B2606909BLDC": "Plan Review"
+   },
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 43
+  },
+  "city-b25m0098pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": null
+  },
+  "city-b25m0100pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 8
+  },
+  "city-b25m0103pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 18
+  },
+  "city-b25m0111pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 16
+  },
+  "city-b25m0112pdev": {
+   "permits": {
+    "B2604496BLDC": "Issued",
+    "B2604498BLDC": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 7
+  },
+  "city-b2600511bldc": {
+   "permits": {
+    "B2600511BLDC": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 29
+  },
+  "city-b2600702bldr": {
+   "permits": {
+    "B2600702BLDR": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 2
+  },
+  "city-b2601049bldr": {
+   "permits": {
+    "B2601049BLDR": "Final Inspection Done"
+   },
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 2
+  },
+  "city-b2602687bldr": {
+   "permits": {
+    "B2602687BLDR": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 1
+  },
+  "city-b2602760bldr": {
+   "permits": {
+    "B2602760BLDR": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 2
+  },
+  "city-b2602761bldr": {
+   "permits": {
+    "B2602761BLDR": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 2
+  },
+  "city-b2603667bldr": {
+   "permits": {
+    "B2603667BLDR": "Expired"
+   },
+   "stalledFrom": "Applied",
+   "status": "Stalled",
+   "units": 4
+  },
+  "city-b2603863bldr": {
+   "permits": {
+    "B2603863BLDR": "CO Final"
+   },
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 2
+  },
+  "city-b2604346bldr": {
+   "permits": {
+    "B2604346BLDR": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 2
+  },
+  "city-b2604501bldc": {
+   "permits": {
+    "B2604501BLDC": "Issued",
+    "B2604503BLDC": "Issued",
+    "B2604508BLDC": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 22
+  },
+  "city-b2604527bldc": {
+   "permits": {
+    "B2604527BLDC": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 3
+  },
+  "city-b2604790bldr": {
+   "permits": {
+    "B2604790BLDR": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 2
+  },
+  "city-b2605532elec": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 88
+  },
+  "city-b2605678bldr": {
+   "permits": {
+    "B2605678BLDR": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 2
+  },
+  "city-b2605737bldr": {
+   "permits": {
+    "B2605737BLDR": "Issued",
+    "B2605738BLDR": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 2
+  },
+  "city-b2606128bldr": {
+   "permits": {
+    "B2606128BLDR": "CO Final"
+   },
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 2
+  },
+  "city-b2606433bldr": {
+   "permits": {
+    "B2606433BLDR": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 2
+  },
+  "city-b2607148bldr": {
+   "permits": {
+    "B2603904DEMO": "Final",
+    "B2607148BLDR": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 2
+  },
+  "city-b2607178bldc": {
+   "permits": {
+    "B2607178BLDC": "Plan Review"
+   },
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 29
+  },
+  "city-b2607209bldr": {
+   "permits": {
+    "B2607209BLDR": "Issued",
+    "B2607210BLDR": "Issued",
+    "B2607212BLDR": "Issued",
+    "B2607215BLDR": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 8
+  },
+  "city-b2607616bldc": {
+   "permits": {
+    "B2607616BLDC": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 9
+  },
+  "city-b2608030elec": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 4
+  },
+  "city-b2609293bldr": {
+   "permits": {
+    "B2609293BLDR": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 2
+  },
+  "city-b2609463bldr": {
+   "permits": {
+    "B2609463BLDR": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 2
+  },
+  "city-b2610050bldr": {
+   "permits": {
+    "B2610050BLDR": "Issued",
+    "B2610052BLDR": "Issued",
+    "B2610060BLDR": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 3
+  },
+  "city-b2610856bldc": {
+   "permits": {
+    "B2610856BLDC": "Plan Review"
+   },
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 200
+  },
+  "city-b2610907bldc": {
+   "permits": {
+    "B2610907BLDC": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 3
+  },
+  "city-b2612084elec": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 156
+  },
+  "city-b2614022bldc": {
+   "permits": {
+    "B2614022BLDC": "Plan Review"
+   },
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 3
+  },
+  "city-b2614510bldc": {
+   "permits": {
+    "B2614510BLDC": "Plan Review"
+   },
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 3
+  },
+  "city-b2615342bldc": {
+   "permits": {
+    "B2615342BLDC": "Plan Review",
+    "B2615344BLDC": "Plan Review",
+    "B2615345BLDC": "Plan Review",
+    "B2615347BLDR": "Plan Review"
+   },
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 11
+  },
+  "city-b2615612bldr": {
+   "permits": {
+    "B2615612BLDR": "Revisions Required"
+   },
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 2
+  },
+  "city-b2616976bldr": {
+   "permits": {
+    "B2613613DEMO": "Issued",
+    "B2616976BLDR": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 2
+  },
+  "city-b2617887bldr": {
+   "permits": {
+    "B2617887BLDR": "Plan Review"
+   },
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 2
+  },
+  "city-b2618265bldc": {
+   "permits": {
+    "B2618265BLDC": "Plan Review"
+   },
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 16
+  },
+  "city-b2618273bldc": {
+   "permits": {
+    "B2618273BLDC": "Plan Review"
+   },
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 4
+  },
+  "city-b2619205bldr": {
+   "permits": {
+    "B2619205BLDR": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 2
+  },
+  "city-b26m0006pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 19
+  },
+  "city-b26m0015pdev": {
+   "permits": {
+    "B2618601BLDC": "Pending"
+   },
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 12
+  },
+  "city-b26m0019pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 6
+  },
+  "city-b26m0022pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 4
+  },
+  "city-b26m0029pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 24
+  },
+  "city-b26m0031pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 111
+  },
+  "city-b26m0032pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 2
+  },
+  "city-b26m0034pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 29
+  },
+  "city-b26m0039pdev": {
+   "permits": {
+    "B2618248BLDC": "Plan Review"
+   },
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 18
+  },
+  "city-b26m0042pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 4
+  },
+  "city-b26m0044pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 9
+  },
+  "city-b26m0050pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 2
+  },
+  "city-b26m0055pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 6
+  },
+  "city-b26m0060pdev": {
+   "permits": {
+    "B2603962BLDR": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 18
+  },
+  "city-b26m0061pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 2
+  },
+  "city-b26m0062pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 10
+  },
+  "city-b26m0063pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 16
+  },
+  "city-b26m0075pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 4
+  },
+  "city-b26m0087pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 4
+  },
+  "city-b26m0088pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": null
+  },
+  "city-b26m0091pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 8
+  },
+  "city-b26m0095pdev": {
+   "permits": {
+    "B2615671DEMO": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 6
+  },
+  "city-b26m0097pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 3
+  },
+  "city-b26m0099pdev": {
+   "permits": {
+    "B2616139DEMO": "Final",
+    "B2617321BLDR": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 4
+  },
+  "city-b26m0109pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 6
+  },
+  "city-b26m0111pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": null
+  },
+  "city-b26m0112pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 4
+  },
+  "city-b26m0117pdev": {
+   "permits": {
+    "B2615017DEMO": "Issued",
+    "B2615018DEMO": "Issued",
+    "B2615020DEMO": "Issued",
+    "B2615022DEMO": "Issued",
+    "B2616437BLDC": "Issued",
+    "B2616440BLDC": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 6
+  },
+  "city-b26m0119pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 24
+  },
+  "city-b26m0123pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": null
+  },
+  "conversion-126-w-sinto-ave": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 25
+  },
+  "conversion-411-w-1st-ave": {
+   "permits": {
+    "B2415022BLDC": "CO Final",
+    "B2503216BLDC": "CO Final"
+   },
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 17
+  },
+  "mfte-2002-n-monroe-st": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 43
+  },
+  "mfte-2517-e-upriver-dr": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 12
+  },
+  "mfte-3123-e-10th-ave": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 4
+  },
+  "mfte-3140-e-10th-ave": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 8
+  },
+  "mfte-3164-e-10th-ave": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 8
+  },
+  "monthly-b23m0147pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 36
+  },
+  "monthly-b2403380bldc": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 22
+  },
+  "monthly-b24m0090pdev": {
+   "permits": {},
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
+   "units": 22
+  },
+  "monthly-b2503736": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 11
+  },
+  "monthly-b2600350": {
+   "permits": {
+    "B2600350BLDC": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 31
+  },
+  "monthly-b2601077": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 40
+  },
+  "p2p-308-w-5th-ave": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 210
+  },
+  "plat-14th-ave-ferris-ct": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 2
+  },
+  "plat-15th-avenue": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 1
+  },
+  "plat-21st-avenue": {
+   "permits": {
+    "B2509711BLDR": "Final Inspection Done"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 3
+  },
+  "plat-37th-avenue-townhomes": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 4
+  },
+  "plat-4th-avenue-townhomes": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 10
+  },
+  "plat-8th-ave-duplexes": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 2
+  },
+  "plat-9th-avenue-townhomes": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 1
+  },
+  "plat-adams-townhomes": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 3
+  },
+  "plat-ah-land": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 1
+  },
+  "plat-ah-land-sp": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 1
+  },
+  "plat-atlantic-cottages-unit-lot-subdivision": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 8
+  },
+  "plat-baldwin-and-regal": {
+   "permits": {
+    "B2503134BLDR": "CO Final"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 2
+  },
+  "plat-bond": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 1
+  },
+  "plat-chebotarev": {
+   "permits": {
+    "B2402977BLDR": "CO Final"
+   },
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 1
+  },
+  "plat-chernioglo-2nd-addition": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 2
+  },
+  "plat-cliff-drive": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 2
+  },
+  "plat-cornerstone": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 1
+  },
+  "plat-costello": {
+   "permits": {
+    "B2604879BLDR": "CO Final"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 5
+  },
+  "plat-courtland-avenue": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 1
+  },
+  "plat-crown-ave-townhomes": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 2
+  },
+  "plat-double-eagle": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 2
+  },
+  "plat-durkoop-pocket-residential": {
+   "permits": {
+    "B2410427BLDR": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 3
+  },
+  "plat-dziubenko": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 1
+  },
+  "plat-east-5th-ave-townhomes": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 4
+  },
+  "plat-emanuel-unit-lot": {
+   "permits": {
+    "B2412743BLDR": "CO Final"
+   },
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 1
+  },
+  "plat-garland-avenue": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 3
+  },
+  "plat-greeley-27th-avenue": {
+   "permits": {
+    "B2514794BLDR": "Issued",
+    "B2514795BLDR": "Issued",
+    "B2514796BLDR": "Issued",
+    "B2514797BLDR": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 5
+  },
+  "plat-hartson-unit-lot-subdivision": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 7
+  },
+  "plat-kahrimanovic": {
+   "permits": {
+    "B2518691BLDR": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 1
+  },
+  "plat-lacrosse-townhomes": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 3
+  },
+  "plat-liberty-ave-duplexes": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 2
+  },
+  "plat-lincoln-sinto": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 1
+  },
+  "plat-lincoln-street-subdivision": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 2
+  },
+  "plat-lincoln-way": {
+   "permits": {
+    "B2609428BLDR": "CO Final"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 8
+  },
+  "plat-locarno": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 1
+  },
+  "plat-luxury-townhomes": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 2
+  },
+  "plat-minnehaha-park-homes": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 1
+  },
+  "plat-oakbridge-subdivision": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 14
+  },
+  "plat-palazzo-addition": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 1
+  },
+  "plat-primrose-lane": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 3
+  },
+  "plat-radezky": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 2
+  },
+  "plat-rowan-and-cochran-unit-lot": {
+   "permits": {
+    "B2607116BLDR": "CO Final"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 2
+  },
+  "plat-rowan-cochran": {
+   "permits": {
+    "B2403326BLDR": "CO Final"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 2
+  },
+  "plat-schroeder": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 2
+  },
+  "plat-sherfey-30th-avenue": {
+   "permits": {
+    "B2413546BLDR": "CO Final"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 2
+  },
+  "plat-shirshin": {
+   "permits": {
+    "B2504504BLDR": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 4
+  },
+  "plat-siaz": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 1
+  },
+  "plat-south-hill-townhomes-on-34th-ave": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 6
+  },
+  "plat-south-riverton": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 5
+  },
+  "plat-spofford-duplexes": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 4
+  },
+  "plat-strong-raod-resid-dev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 11
+  },
+  "plat-strong-rd": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 12
+  },
+  "plat-sun-on-summit-townhomes": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 2
+  },
+  "plat-thor-townhomes": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 6
+  },
+  "plat-west-queen-avenue": {
+   "permits": {
+    "B2607455BLDR": "Issued",
+    "B2615418BLDR": "Revisions Required"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 2
+  },
+  "plat-wolf": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Applied",
+   "units": 1
+  }
+ }
+}
