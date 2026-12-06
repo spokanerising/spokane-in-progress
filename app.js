@@ -1629,7 +1629,8 @@ function drawDetailTools(p) {
   box.innerHTML = `
     <button type="button" class="iconbtn" data-share-project aria-label="Share this project" aria-haspopup="menu" aria-expanded="false">${Share.icon("share")}</button>
     <button type="button" class="iconbtn" data-copy-project aria-label="Copy link to this project">${Share.icon("link")}</button>
-    <a class="iconbtn" data-correction href="${escapeHtml(correctionMail(p))}" aria-label="Report a correction">${Share.icon("mail")}</a>`;
+    <a class="iconbtn" data-correction href="${escapeHtml(correctionMail(p))}" aria-label="Report a correction">${Share.icon("mail")}</a>
+    <a class="iconbtn" data-print-project href="/p/${encodeURIComponent(p.id)}/?print" target="_blank" rel="noopener" aria-label="Print this project">${Share.icon("print")}</a>`;
   // The editor's pencil, only in a signed-in browser (editor.js).
   if (window.SIPEditor) window.SIPEditor.tools(p, box);
   box.querySelector("[data-share-project]").addEventListener("click", (e) => Share.share(e.currentTarget, projectShare(p)));

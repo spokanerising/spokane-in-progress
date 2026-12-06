@@ -143,9 +143,23 @@
 .spage__colophon { max-width: 1100px; }
 .spage__links { font-size: var(--fs-sm); }
 
+/* Print (issue 235): the page as a clean record. Controls go; a photo prints,
+   a live satellite or Street View doesn't (it can print blank), so the box
+   goes unless it shows the photo; the drawn map prints instead of the live one. */
+.printline { display: none; }
 @media print {
-  .sbtns, .tabbar, .spage__aside .smap, .pview__tabs { display: none !important; }
+  @page { margin: 0.6in 0.6in 0.7in; }
+  .sbtns, .tabbar, .pview__tabs, .pagenav, .crumbs, .colophon__links, .aimark, .themebtn, .smap__live,
+  .maplibregl-ctrl, .sbox__more, .pfoot__fix, .spview:not([data-view="image"]) { display: none !important; }
   .spage__cols { display: block; }
+  .spage__aside { margin-top: 18px; break-inside: avoid; }
+  .smap { max-width: 4in; }
+  .smap .smap__svg { visibility: visible !important; }
+  .psec { break-inside: auto; }
+  .psec__hed, .sbox__hed { break-after: avoid; }
+  .specs > div, .near li, .ptable tr { break-inside: avoid; }
+  .spage a { color: var(--ink); text-decoration: none; }
+  .printline { display: block; max-width: 1100px; margin: 24px auto 0; padding-top: 8px; border-top: 1px solid var(--ink); font-size: var(--fs-xs); color: var(--muted); }
 }
 
 /* Parts page.js turns on: hidden until then, whatever their display. */

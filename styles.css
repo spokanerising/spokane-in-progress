@@ -2219,6 +2219,26 @@ button:disabled, select:disabled, input:disabled { opacity: 0.45; cursor: defaul
 /* 404 page: the ink button is a link here. */
 .notfound__map { display: inline-flex; align-items: center; color: var(--paper); text-decoration: none; }
 .notfound__map:hover { color: var(--paper); }
+/* The page-not-found page (issue 235): search, results and the city's projects. */
+.nf__search { display: flex; gap: 8px; margin: 18px 0 6px; }
+.nf__search[hidden] { display: none; }
+.nf__search input { flex: 1; min-width: 0; height: var(--ctl); padding: 0 12px; border: 1px solid var(--ink-2); border-radius: var(--ctl-radius);
+  background: var(--surface); color: var(--ink); font: var(--fs-ui) var(--sans); }
+.nf__results { margin: 0 0 18px; padding: 0; list-style: none; }
+.nf__results li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.nf__results a { color: var(--ink); font: var(--display-weight) var(--fs-lead)/1.25 var(--display); text-decoration: none; }
+.nf__results a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.nf__results i { display: inline-block; width: 9px; height: 9px; margin-right: 8px; border-radius: 50%; background: var(--stage); vertical-align: 0.1em; }
+.nf__results small { color: var(--muted); font-size: var(--fs-sm); }
+.nf__none { color: var(--muted); }
+.nf__map { margin: 6px 0 18px; }
+.nf__map svg { display: block; width: 100%; height: auto; max-height: 440px; }
+.nf__city path { fill: var(--paper-2); stroke: var(--rule); stroke-width: 1; }
+.nf__dots circle { stroke: var(--paper); stroke-width: 0.8; }
+.nf__dots a:hover circle, .nf__dots a:focus circle { stroke: var(--ink); stroke-width: 2; }
+.nf__links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+.nf__links a:not(.button) { color: var(--link); }
+.nf__note { color: var(--muted); font-size: var(--fs-sm); }
 
 /* Printing. With a project open, the printout is that project's page: no
    map, list or buttons, with its address at the foot. Otherwise the list. */

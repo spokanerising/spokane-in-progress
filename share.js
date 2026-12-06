@@ -422,6 +422,7 @@
     download: '<path d="M10 3v10"/><path d="M6.5 9.5 10 13l3.5-3.5"/><path d="M4 16.5h12"/>',
     link: '<path d="M8.6 11.4l2.8-2.8"/><path d="M9.3 6.4l1.2-1.2a3.1 3.1 0 0 1 4.4 4.4l-1.2 1.2"/><path d="M10.7 13.6l-1.2 1.2a3.1 3.1 0 0 1-4.4-4.4l1.2-1.2"/>',
     mail: '<rect x="3" y="5" width="14" height="10"/><path d="M3.5 5.5 10 11l6.5-5.5"/>',
+    print: '<path d="M6 7V3.5h8V7"/><path d="M6 13.5H3.5V7h13v6.5H14"/><path d="M6 11h8v5.5H6z"/>',
     camera: '<path d="M3 7h3.2l1.4-2h4.8l1.4 2H17v9H3z"/><circle cx="10" cy="11.3" r="2.7"/>',
     close: '<path d="M5 5l10 10M15 5 5 15"/>',
     city: '<path d="M3 7.5V3h4.5M12.5 3H17v4.5M17 12.5V17h-4.5M7.5 17H3v-4.5"/>',
