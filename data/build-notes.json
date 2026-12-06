@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-06T08:35:51.640018+00:00",
+ "builtAt": "2026-12-06T17:44:15.172003+00:00",
  "projects": {
   "city-b24m0016pdev": [
    "Barro Multi-Family: you set the stage to Pre-Application; the city's permit records show Complete, so it's shown as Complete."
@@ -44,7 +44,6 @@
   "Anchor B2606311BLDC: the city's record is Withdrawn, so it's left off.",
   "Anchor B2600350BLDC: joined The Crest at Riverview Apartments (same address (1777 E Upriver Dr)).",
   "Anchor B22M0105PDEV: joined 5M Apartments Bldg A (same parcel (26252.0064)).",
-  "Anchor B23M0068PDEV: joined Clark 53rd (same address (3227 E 53rd Ave)).",
-  "Short plats: the county didn't say what's on the land today (Expecting value: line 3 column 1 (char 4)); home counts are the plats' own."
+  "Anchor B23M0068PDEV: joined Clark 53rd (same address (3227 E 53rd Ave))."
  ]
 }
