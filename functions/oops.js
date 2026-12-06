@@ -1,5 +1,5 @@
 // POST /oops: a script error a reader's browser hit (oops.js), or a Content
-// Security Policy report (the report-only policy in _headers). Public on
+// Security Policy report (the policy in _headers). Public on
 // purpose: anyone's browser may send one. Kept small and dull: one JSON file
 // per report in the R2 bucket bound as MEDIA, under _errors/<day>/, which
 // /media/ never serves. /api/errors lists them for /admin/ (issue #79).
