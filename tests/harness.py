@@ -177,6 +177,8 @@ def wire(page, site_dir, geocode_fail=False):
     # square here, so no test depends on the live site (#79).
     page.route("https://projects.spokanerising.com/media/**", lambda r: r.fulfill(status=200, body=GREY_TILE, content_type="image/png"))
     # Fonts come from the site's own copy too (vendor/fonts-*, issue #41).
+    # Cloudflare Web Analytics: never count a test as a visit, never need the network.
+    page.route("https://static.cloudflareinsights.com/**", lambda r: r.fulfill(status=200, body="", content_type="text/javascript"))
     page.route("https://fonts.googleapis.com/**", lambda r: r.fulfill(status=404, body="Google Fonts is not used"))
     page.route("https://fonts.gstatic.com/**", lambda r: r.fulfill(status=404, body="Google Fonts is not used"))
 

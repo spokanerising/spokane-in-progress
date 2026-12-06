@@ -51,7 +51,10 @@ with sync_playwright() as pw:
     wire(pg, site)
     # Stats reads a few of the build's data files; serve today's (#79).
     os.makedirs(os.path.join(site, "data"), exist_ok=True)
-    for f in ("housing-target.json", "housing-totals.json", "pipeline-history.csv"):
+    # Every data/ file stats.js names, so a new chart's file can't 404 here (#208).
+    import re
+    stats_files = sorted(set(re.findall(r"data/([a-z0-9-]+\.(?:json|csv))", open(os.path.join(REPO, "stats.js")).read())))
+    for f in stats_files:
         if os.path.exists(os.path.join(REPO, "data", f)):
             shutil.copy(os.path.join(REPO, "data", f), os.path.join(site, "data", f))
 

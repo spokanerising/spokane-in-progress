@@ -767,6 +767,7 @@ def metres(lat1, lng1, lat2, lng2):
     return (dx * dx + dy * dy) ** 0.5
 
 
+# ---- city records → projects ----------------------------------------------
 def city_projects(records, by_parcel, weekly, claimed_ids, claimed_parcels,
                   history, previously_shown, geocache, monthly=None, monthly_used=None, previous=None):
     """Every active housing project in the city's records. Returns (projects, warnings, geocache_changed)."""
@@ -1062,6 +1063,7 @@ def last_known(previous, pid):
     return None
 
 
+# ---- projects only the monthly report knows about ---------------------------
 def monthly_only_projects(monthly, used, records, projects, history, geocache=None, previous=None, plat_sites=()):
     """Projects the monthly report lists that neither the permit map nor the
     sheet covers, placed by the city's address locator. Places found are kept
@@ -1235,6 +1237,7 @@ def relocate(projects, place, warnings):
                             "couldn't be found, so the pin stays where it was. Pick it on the map in the editor.")
 
 
+# ---- main(): the whole build, step by step ----------------------------------
 def main():
     review_queue.reset()
     warnings = []
@@ -1625,6 +1628,7 @@ def main():
         print("No problems found.")
 
 
+# ---- placing projects with no pin -------------------------------------------
 def has_pin(p):
     lat, lng = p.get("lat"), p.get("lng")
     return (isinstance(lat, (int, float)) and isinstance(lng, (int, float))
@@ -1707,6 +1711,7 @@ MAX_DROP = 0.05
 AREA = dict(min_lat=47.45, max_lat=47.90, min_lng=-117.75, max_lng=-117.05)
 
 
+# ---- the publish guard and what left the map ---------------------------------
 def publish_check(projects, previous, hidden):
     """The publish gate (#79). Returns why this build must not be published,
     or "" if it's fine. PUBLISH_ANYWAY=1 skips the project-count rule (the
@@ -1767,6 +1772,7 @@ def left_the_map(previous_by_id, projects, hidden, aliases=None):
 CANDIDATES_PATH = os.path.join("data", "candidates.json")
 
 
+# ---- files for /admin/: candidates and build notes ---------------------------
 def write_candidates(projects, weekly, monthly, curated_permits, hidden, skipped, records=None, exports=None):
     """Housing permits the city's weekly and monthly reports list that aren't on
     the map at all: not in any project, hidden or anchored, and not
