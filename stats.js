@@ -1557,7 +1557,7 @@ async function cohortChart() {
     </div>
     ${srTable(title, ["Year held", "Meetings", ...COHORT.map((c) => c.label), "Reached a permit"],
       rows.map((r) => [r.year, fmt(r.n), ...r.parts.map(fmt), `${Math.round((100 * r.reached) / r.n)}%`]))}
-    <p class="source">Note: ${esc(note)} ${esc(CHARTS.cohort.source)}</p>`;
+    <p class="source">Note: ${esc(note)}</p>`;
   fig.hidden = false;
   chartTools("cohort");
 }
