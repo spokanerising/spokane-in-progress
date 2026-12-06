@@ -182,3 +182,30 @@
 if (!document.getElementById("map") && !document.getElementById("dek")) {   // #dek: Stats
   document.documentElement.classList.remove("vt-wait");
 }
+
+// Prefetch (issue 234): pages a reader is about to open load while the pointer
+// rests on the link (or as a finger presses it), so the next page appears at
+// once. Pages only, never the admin or API; nothing runs, it's only fetched.
+(function () {
+  try {
+    if (!HTMLScriptElement.supports || !HTMLScriptElement.supports("speculationrules")) return;
+    const s = document.createElement("script");
+    s.type = "speculationrules";
+    s.textContent = JSON.stringify({ prefetch: [{
+      where: { and: [
+        { href_matches: "/*" },
+        { not: { href_matches: "/admin/*" } }, { not: { href_matches: "/api/*" } }, { not: { href_matches: "/media/*" } },
+      ] },
+      eagerness: "moderate",
+    }] });
+    document.head.append(s);
+  } catch (e) { /* older browsers just load pages as before */ }
+})();
+
+// (pagereveal is caught in the theme-boot line in each page's head.)
+// A page change that's cut short (a quick second click, Back mid-fade) ends its
+// transition early; that's expected, not an error worth reporting.
+["pageswap"].forEach((type) => addEventListener(type, (e) => {
+  const vt = e.viewTransition;
+  if (vt) [vt.ready, vt.finished, vt.updateCallbackDone].forEach((pr) => pr && pr.catch(() => {}));
+}));

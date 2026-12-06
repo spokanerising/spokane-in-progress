@@ -88,7 +88,7 @@
         t.tabIndex = on ? 0 : -1;
       });
       if (view === "image") {
-        frame.innerHTML = `<img src="${esc(d.image)}" alt="Rendering of ${esc(d.name)}">`;
+        frame.innerHTML = window.Share && Share.photo ? Share.photo(d.image, `Rendering of ${d.name}`) : `<img src="${esc(d.image)}" alt="Rendering of ${esc(d.name)}">`;
         caption.textContent = d.credit ? `Image: ${d.credit}` : "";
       } else if (view === "street") {
         const q = new URLSearchParams({ key: d.svKey, pano: d.svPano, heading: d.svHeading || 0, pitch: 5, fov: 80 });

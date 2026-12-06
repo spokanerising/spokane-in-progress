@@ -244,7 +244,7 @@ def page(*, origin, path, title, description, heading, kicker="", main="", aside
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#126781">
-{ld_tag}<script id="theme-boot">try{{if(/^(light|dark)$/.test(localStorage.getItem("theme")))document.documentElement.dataset.theme=localStorage.getItem("theme")}}catch(e){{}}</script>
+{ld_tag}<script id="theme-boot">try{{if(/^(light|dark)$/.test(localStorage.getItem("theme")))document.documentElement.dataset.theme=localStorage.getItem("theme")}}catch(e){{}}addEventListener("pagereveal",function(e){{var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){{p&&p.catch(function(){{}})}})}});addEventListener("unhandledrejection",function(e){{var r=e.reason;if(r&&r.name==="InvalidStateError"&&/^Transition was/.test(r.message))e.preventDefault()}})</script>
 <link rel="preload" href="/vendor/fonts-5.3.0-sip1/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/vendor/fonts-5.3.0-sip1/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link href="/vendor/fonts-5.3.0-sip1/fonts.css" rel="stylesheet">
@@ -371,6 +371,24 @@ def round_geom(geom):
 # A project's page
 # ---------------------------------------------------------------------------
 
+# Photos at the right size (issue 234): the same markup as Share.photo in
+# share.js. Uploaded photos have -w480/-w960/-w1600 WebP copies and a 32px one
+# shown, softened, while the photo loads; the server stands the original in
+# for any copy not made yet.
+MEDIA_PHOTO = re.compile(r"^(.*/media/[A-Za-z0-9._-]+/[0-9TZ]{16}-[0-9a-f]{8})\.(jpg|png|webp)$")
+
+
+def photo_img(url, alt, sizes="(max-width: 860px) 100vw, 760px"):
+    # Eager: on its own page the photo is the first thing a reader sees.
+    m = MEDIA_PHOTO.match(url or "")
+    if not m:
+        return f'<img src="{e(url)}" alt="{e(alt)}" fetchpriority="high">'
+    stem = m.group(1)
+    srcset = ", ".join(f"{stem}-w{w}.webp {w}w" for w in (480, 960, 1600))
+    return (f'<img class="photo" src="{e(url)}" srcset="{e(srcset)}" sizes="{e(sizes)}" alt="{e(alt)}" fetchpriority="high"'
+            f' style="background-image:url(&#39;{e(stem)}-w32.webp&#39;)" onload="this.classList.add(&#39;is-in&#39;)">')
+
+
 def picture(p, street_key):
     """The picture box: the project's image first when it has one, else the
     satellite view; Street View only on a tap. Without JavaScript only the
@@ -395,7 +413,7 @@ def picture(p, street_key):
     }
     attr = " ".join(f'{k}="{e(v)}"' for k, v in attrs.items())
     if first == "image":
-        frame = f'<img src="{e(p["imageUrl"])}" alt="Rendering of {e(p.get("name"))}" loading="lazy">'
+        frame = photo_img(p["imageUrl"], f"Rendering of {p.get('name') or ''}")
         caption = f"Image: {e(p['imageCredit'])}" if p.get("imageCredit") else ""
     else:
         frame, caption = "", f"Satellite view of the site; the ring marks the map point. {F.SATELLITE_CREDIT}"

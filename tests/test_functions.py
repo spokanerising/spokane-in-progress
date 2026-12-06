@@ -147,6 +147,7 @@ check(r.status === 503, "no token says so");
 const store = new Map();
 const MEDIA = {
   async put(key, bytes, opts) { store.set(key, { bytes: new Uint8Array(bytes), opts }); },
+  async head(key) { return store.has(key) ? { key } : null; },
   async get(key, opts) {
     const hit = store.get(key);
     if (!hit) return null;
@@ -202,6 +203,25 @@ res = await get(jpgKey, { "if-none-match": '"e-' + jpgKey.length + '"' });
 check(res.status === 304, "304 when unchanged");
 check((await get("city-b1/20261127T191705Z-deadbeef.jpg")).status === 404, "missing file 404");
 check((await get("../secret")).status === 404 && (await get("city-b1/notes.txt")).status === 404, "odd paths 404");
+// ---- smaller photo copies (issue 234) ----
+{
+  const webp = new Uint8Array([0x52, 0x49, 0x46, 0x46, 0, 0, 0, 0, 0x57, 0x45, 0x42, 0x50, 1, 2]);
+  const stem = jpgKey.replace(/\.jpg$/, "");
+  r = await send(`?project=city-b1&variant=${encodeURIComponent(jpgKey)}&w=480`, webp);
+  check(r.status === 200 && r.body.key === `${stem}-w480.webp` && store.get(`${stem}-w480.webp`).opts.httpMetadata.contentType === "image/webp", "copy saved beside the photo " + JSON.stringify(r));
+  check((await send(`?project=city-b1&variant=${encodeURIComponent(jpgKey)}&w=500`, webp)).status === 400, "only the set widths");
+  check((await send(`?project=city-b2&variant=${encodeURIComponent(jpgKey)}&w=480`, webp)).status === 400, "copy must match its project");
+  check((await send(`?project=city-b1&variant=${encodeURIComponent(jpgKey)}&w=960`, jpeg)).status === 415, "copies are WebP");
+  check((await send(`?project=city-b1&variant=city-b1/20261127T191705Z-deadbeef.jpg&w=960`, webp)).status === 404, "no copy of a missing photo");
+  check((await send(`?project=city-b1&variant=${encodeURIComponent(jpgKey)}&w=480`, webp, menv, token({ email: "x@y.z" }))).status === 401, "only the editor makes copies");
+  let v = await get(`${stem}-w480.webp`);
+  check(v.status === 200 && v.headers.get("content-type") === "image/webp" && v.headers.get("x-sip-variant") === "ok" && /immutable/.test(v.headers.get("cache-control")), "copy served");
+  v = await get(`${stem}-w960.webp`);
+  check(v.status === 200 && v.headers.get("content-type") === "image/jpeg" && v.headers.get("x-sip-variant") === "missing" && !/immutable/.test(v.headers.get("cache-control")), "the original stands in for a missing copy, briefly cached");
+  check((await get(`${stem}-w960.jpg`)).status === 404 && (await get(`${stem}-w700.webp`)).status === 404, "only real copy names");
+  check((await get("city-b1/20261127T191705Z-deadbeef-w480.webp")).status === 404, "no copy, no original: 404");
+  for (const k of [...store.keys()]) if (/-w\d+\.webp$/.test(k)) store.delete(k);
+}
 // ---- adding a project: an anchor and an edit (issue 186) ----
 github = [];
 const add = (body, e = env, tok = token({})) => call(proj.onRequestPost, { tok, method: "POST", body, e });

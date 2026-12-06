@@ -146,7 +146,11 @@ LOGO_IMG = re.compile(r'(<img class="lockup__img" src=")(/?)[^"]*(" alt=")[^"]*(
 BOOT = ('<script id="theme-boot">try{if(/^(light|dark)$/.test(localStorage.getItem("theme")))'
         'document.documentElement.dataset.theme=localStorage.getItem("theme")}catch(e){}'
         'document.documentElement.classList.add("vt-wait");'
-        'setTimeout(function(){document.documentElement.classList.remove("vt-wait")},800)</script>')
+        'setTimeout(function(){document.documentElement.classList.remove("vt-wait")},800);'
+        # A crossfade cut short (a quick second click) is expected, not an error (issue 234).
+        'addEventListener("pagereveal",function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone]'
+        '.forEach(function(p){p&&p.catch(function(){})})});'
+        'addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&r.name==="InvalidStateError"&&/^Transition was/.test(r.message))e.preventDefault()})</script>')
 BOOT_RE = re.compile(r'\n?<script id="theme-boot">.*?</script>')
 
 
