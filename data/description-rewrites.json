@@ -139,7 +139,7 @@
   "projectName": "Duplex Haven at Sinto (2-duplexes)",
   "prompt": "3",
   "raw": "NAME: Duplex Haven at Sinto\nTEXT: Two two-story duplexes.",
-  "reason": "dropped number 2",
+  "reason": null,
   "source": "2 Plex Haven at Sinto 2, 2 story Duplex units."
  },
  "0e078fd9fe1304b9286a": {
@@ -227,7 +227,7 @@
   "projectName": "8548 N Orchard Ct Duplex",
   "prompt": "3",
   "raw": "NAME: none\nTEXT: A new six-bedroom duplex with a garage, uncovered deck, and air conditioning.",
-  "reason": "dropped number 2018",
+  "reason": null,
   "source": "New Duplex - Owner Builder - 2018 IRC Review 2018 IRC Review -New 6 Bedroom Duplex with garage, uncovered deck, and air conditioning. OWNER-BUILDER: CANNOT SELL WITHIN YEAR OF ISSUANCE."
  },
  "120f69ad75ecd7fcdda0": {
@@ -293,7 +293,7 @@
   "projectName": "8536 N Orchard Ct Duplex",
   "prompt": "3",
   "raw": "NAME: none\nTEXT: A new six-bedroom duplex with a garage, covered deck, covered entry area, and air conditioning.",
-  "reason": "dropped number 1",
+  "reason": null,
   "source": "New Duplex - Owner Builder 6 Bedroom New Duplex with garage, covered deck, covered entry area, and air conditioning. OWNER-BUILDER: CANNOT SELL WITHIN 1 YEAR OF CO ISSUANCE."
  },
  "191668e8cbeb9dc6fb1e": {
@@ -315,7 +315,7 @@
   "projectName": "10th Avenue Fourplexes Phase 2",
   "prompt": "3",
   "raw": "NAME: none\nTEXT: A new two-story fourplex townhouse.",
-  "reason": "dropped number 4",
+  "reason": null,
   "source": "New 2 story 4-Unit Townhome."
  },
  "19d84896dc7e7b9b3a4f": {
@@ -546,7 +546,7 @@
   "projectName": "215 E Everett Ave Townhomes",
   "prompt": "3",
   "raw": "NAME: none\nTEXT: A new townhouse consisting of one attached single-family house.",
-  "reason": "added number 1",
+  "reason": null,
   "source": "New Townhouse - One family house attached - MOSKALENKO HMS PRPRTS/RNTL LLC."
  },
  "2b132080d6384837d6e0": {
@@ -590,7 +590,7 @@
   "projectName": "2807 W Gardner Ave Duplex",
   "prompt": "3",
   "raw": "NAME: none\nTEXT: A new five-bedroom duplex with two covered decks, a carport, and air conditioning.",
-  "reason": "dropped number 3, 52, 2026",
+  "reason": null,
   "source": "To Continue B2308879BLDR New Duplex - Owner Builder New 5 Bedroom New Duplex with 2 covered deck(s), carport, and air conditioning.Revision on 03/02/2026 to revise rear uncovered rear deck to a covered rear deck and larger approx. 52sqft. Carport to be permitted separately Owner-builder - no intent to sell within year of issuance of CO OWNER BUILDER - no intent to sell within year of CO."
  },
  "2e6c4ecab7f5aa21d18f": {
@@ -887,7 +887,7 @@
   "projectName": "3199 E 10th Ave Townhouses",
   "prompt": "3",
   "raw": "NAME: none\nTEXT: A new two-story townhouse building with three homes.",
-  "reason": "dropped number 3",
+  "reason": null,
   "source": "New 3 Unit Townhouse - 3199 E 10th 2 story and 3 unit townhouse building."
  },
  "41f27ee28de2b31b368c": {
@@ -942,7 +942,7 @@
   "projectName": "Glen Dow Mixed-Use",
   "prompt": "3",
   "raw": "NAME: none\nTEXT: A change of use and tenant improvement to convert a basement into a speakeasy lounge, the first floor, mezzanine, and second floor into a restaurant with games and a second-floor deck, and the third floor into residential units.",
-  "reason": "dropped number 1913",
+  "reason": null,
   "source": "1913 Brick & Barrel COU/TI Basement: Convert space into a speakeasy loungeFirst Floor, Mezzanine and 2nd Floor - Convert space into a restaurant with games, addition of 2nd floor deck.Third floor - convert into residential units. Glen Dow Renovations Basement: Convert space into a speakeasy lounge, if this includes a cigar private smoking area, any restrictions?First Floor, Mezzanine and 2nd Floor - Convert space into a restaurant with games, addition of 2nd floor deck.Third floor - convert into residential units."
  },
  "455decc4edcd03458715": {
@@ -953,7 +953,7 @@
   "projectName": "Excelsior",
   "prompt": "3",
   "raw": "NAME: none\nTEXT: A new three-story garden style walk up multifamily building with a parking lot and site work, following the demolition of existing structures.",
-  "reason": "dropped number 2303",
+  "reason": null,
   "source": "Excelsior NW Blvd. Apartments New 3 story garden style walk up apartment building with associated parking lot and site work. Excelsior 2303 NW Blvd This project will include, but not limited to: Demo of existing structures, site development to support the construction of a new multi-family residential building and associated parking."
  },
  "4799638b5ade296c1c30": {
@@ -1008,7 +1008,7 @@
   "projectName": "Jones Short Plat",
   "prompt": "3",
   "raw": "NAME: Jones Short Plat\nTEXT: A four-lot short plat with one single-family house and two duplexes, or a six-lot short plat with four attached townhouses.",
-  "reason": "dropped number 3, 5",
+  "reason": null,
   "source": "Jones Short Plat We are proposing to create a 4 lot short plat (see concept lot plan 1) or a 6 lot short plat (see concept lotplan 2) at the project site. Lot 2 will most likely be a single-family residence. Lots 3 and 4 in concept lot plan1 would most likely be duplexes. Lots 3, 4, 5, and 6 in concept lot plan 2 would be 4 attached townhomes."
  },
  "4f17a181bc676938299c": {
@@ -1118,7 +1118,7 @@
   "projectName": "Habitat for Humanity-Riverton",
   "prompt": "3",
   "raw": "NAME: none\nTEXT: A boundary line adjustment to create one lot for an eightplex and preserve an existing residential home on another lot.",
-  "reason": "added number 1",
+  "reason": null,
   "source": "Habitat For Humanity - Riverton A residential home is on the existing lot. The parcel has underlying platted lots. The owner intends to resurrect one of these lots via BLA, and then build an 8-plex on the vacant lot while preserving the existing home on another lot."
  },
  "57dd9b74548146ca2f1e": {
@@ -1217,7 +1217,7 @@
   "projectName": "3823 E 27th Ave Duplex",
   "prompt": "3",
   "raw": "NAME: none\nTEXT: A new six-bedroom duplex with air conditioning.",
-  "reason": "dropped number 1",
+  "reason": null,
   "source": "New Duplex - Owner Builder 6 Bedroom New Duplex with air conditioning. Owner builder, may not sell within one year of CO issuance."
  },
  "5cd8755166f9a9016de3": {
@@ -1404,7 +1404,7 @@
   "projectName": "Walter Fourplex",
   "prompt": "3",
   "raw": "NAME: Walter Fourplex\nTEXT: A new two-story fourplex with associated site work.",
-  "reason": "dropped number 14",
+  "reason": null,
   "source": "3005 E 14th 4 Plex New 4plex with associated site work. This will be a two story building. Walter 4-Plex New MFR 4-plex. 14th Ave Fourplex & ADU New fourplex."
  },
  "6dac4b4cc39dbc6e6aeb": {
@@ -1525,7 +1525,7 @@
   "projectName": "Townhomes in Nevada Heights",
   "prompt": "3",
   "raw": "NAME: none\nTEXT: A new attached single-family house with three bedrooms, created from a previously approved duplex.",
-  "reason": "dropped number 18, 26, 27, 28, 105, 36323.3001",
+  "reason": null,
   "source": "New SFR ATTACHED TOWNHOME - RUD EMPIRE HOMES INC 3 bedroom attached town home, created from previously approved Duplex under permit B2510598BLDR and subdivided prior to final inspection under Z26-105FSP on 2/18/26Created to capture as now an Attached SFR on separate Parcel 36323.3001. CONTRACTOR RELICENSED FROM RUD EMPIRE HOMES TO RUD EMPIRE LLC; IF PERMIT EXPIRES AFTER 2/28/27, MUST TRANSFER PERMIT TO UPDATED BUSINESS LICENSE."
  },
  "791542cf71a2863b7e9c": {
@@ -1547,7 +1547,7 @@
   "projectName": "29th & Garfield Townhouses",
   "prompt": "3",
   "raw": "NAME: none\nTEXT: Four new townhouses with attached garages, four additional surface parking spaces, and a new curb cut and driveway access.",
-  "reason": "dropped number 29",
+  "reason": null,
   "source": "29th & Garfield Townhomes Construct 4 new townhomes with attached garages including 4 additional surface parking spaces. New curb cut and driveway access."
  },
  "79a9c077a0b24f9262e6": {
@@ -1745,7 +1745,7 @@
   "projectName": "E Sharp Unit Lot Subdivision",
   "prompt": "3",
   "raw": "NAME: E Sharp Unit Lot Subdivision\nTEXT: A unit lot subdivision adding one duplex and three new single-family houses, all of which are HUD-compliant 2-section manufactured homes.",
-  "reason": "dropped number 5",
+  "reason": null,
   "source": "E Sharp Unit Lot Subdivision Add one duplex (5/3) and three new single-family (2/2) homes. All homes are HUD-compliant 2-section manufactured homes."
  },
  "88a9fc0670a52056ace6": {
@@ -1822,7 +1822,7 @@
   "projectName": "6127 N Howard Duplex",
   "prompt": "3",
   "raw": "NAME: none\nTEXT: A new five-bedroom duplex with a covered entry area and air conditioning.",
-  "reason": "dropped number 1",
+  "reason": null,
   "source": "New 5 Bedroom Duplex - One Duplex with covered entry area, and air conditioning."
  },
  "8e866090c926ce06652c": {
@@ -1855,7 +1855,7 @@
   "projectName": "25th Avenue Apartments",
   "prompt": "3",
   "raw": "NAME: 25th Avenue Apartments\nTEXT: An eight-unit walk-up style apartment building with associated parking and open space.",
-  "reason": "dropped number 25",
+  "reason": null,
   "source": "25th Ave Apartments 8-unit walk-up style apartment building with associated parking and open space."
  },
  "8ee0bb71ada8470a6eb5": {
@@ -2141,7 +2141,7 @@
   "projectName": "Norman/Jefferson Mixed-Use Conversion",
   "prompt": "3",
   "raw": "NAME: none\nTEXT: A change of use and tenant improvement to renovate the building by combining two buildings into one, featuring retail/commercial space on the first level and residential apartments on the second and third levels.",
-  "reason": "added number 3",
+  "reason": null,
   "source": "Norman/Jefferson COU/TI Renovation of the Norman/Jefferson Building. Program: Basement - TBD, L1 Street Level - Retail/Commercial, L2/L3 - R2 residential apartments. Combining 2 buildings into 1. Customer was told that they will need to complete a boundary line adjustment as well. Norman/Jefferson Renovation of the Norman/Jefferson Building. Program: Basement - TBD, L1 Street Level - Retail/Commercial, L2/L3 - R2 residential apartments."
  },
  "9f61d439625d5cd21d0e": {
@@ -2229,7 +2229,7 @@
   "projectName": "Clarke Ave Multifamily 2.0",
   "prompt": "3",
   "raw": "NAME: Clarke Ave Multifamily 2.0\nTEXT: A new three-story multifamily building with a 1440SF footprint and six homes.",
-  "reason": "dropped number 2",
+  "reason": null,
   "source": "Clarke Ave Multi-Family 2.0 3 story multi-family building, 1440SF footprint, 6 units."
  },
  "a46ddb52caee9e8101fa": {
@@ -2251,7 +2251,7 @@
   "projectName": "Toliver Fourplex",
   "prompt": "3",
   "raw": "NAME: Toliver Fourplex\nTEXT: Construction of a new fourplex building.",
-  "reason": "dropped number 4",
+  "reason": null,
   "source": "Toliver 4-plex Construct of a new 4-unit building."
  },
  "a4c489d714fb86652019": {
@@ -2680,7 +2680,7 @@
   "projectName": "Kalpakchi Hillside",
   "prompt": "3",
   "raw": "NAME: Kalpakchi Hillside\nTEXT: A multifamily housing project in R2 zoning.",
-  "reason": "dropped number 2025",
+  "reason": null,
   "source": "Kalpakchi Hillside Multi-family housing in R2 zoning.Planning to start construction in the late fall of 2025.Plans that are included will be altered and I don’t have foundation, truss/roof design completed. I am planning to complete them after preliminary rough plans are approved."
  },
  "bd74c26b0e3161c63893": {
@@ -2889,7 +2889,7 @@
   "projectName": "3221 W Princeton Ave Duplex",
   "prompt": "3",
   "raw": "NAME: none\nTEXT: A new duplex with five bedrooms, a garage, a bonus room, a covered entry area, and air conditioning.",
-  "reason": "dropped number 1",
+  "reason": null,
   "source": "New Duplex - OWNER/BUILDER 5 Bedroom New Duplex with garage, bonus room, covered entry area, and air conditioning. OWNER-BUILDER: CANNOT SELL WITHIN 1 YEAR OF CO ISSUANCE."
  },
  "ce0cb75bf9a698ed3fe2": {
@@ -3439,7 +3439,7 @@
   "projectName": "8522 N Orchard Ct Duplex",
   "prompt": "3",
   "raw": "NAME: none\nTEXT: A new duplex with six bedrooms, a garage, a covered entry area, and air conditioning, where each unit has three bedrooms.",
-  "reason": "added number 3",
+  "reason": null,
   "source": "New Duplex Owner Builder 6 Bedroom New Duplex with garage, covered entry area, and air conditioning. Each unit has x3 bedrooms."
  },
  "fecce2908798449107aa": {

@@ -21,6 +21,13 @@
   "since": "2026-12-05"
  },
  {
+  "id": "city-b2511997bldc",
+  "name": "10th Avenue Fourplexes Phase 2",
+  "ai": "A new two-story fourplex townhouse.",
+  "city": "New 2 story 4-Unit Townhome.",
+  "since": "2026-12-05"
+ },
+ {
   "id": "city-b2510687bldr",
   "name": "1352 S Lindeke St Duplex",
   "ai": "A new duplex.",
@@ -63,6 +70,13 @@
   "since": "2026-12-05"
  },
  {
+  "id": "city-b2510514bldr",
+  "name": "215 E Everett Ave Townhomes",
+  "ai": "A new townhouse consisting of one attached single-family house.",
+  "city": "New Townhouse - One family house attached - MOSKALENKO HMS PRPRTS/RNTL LLC.",
+  "since": "2026-12-05"
+ },
+ {
   "id": "city-b2602761bldr",
   "name": "2226 W York Ave Duplex",
   "ai": "A new duplex at 2230 & 2232 W York Ave. added to the rear yard of an existing residence.",
@@ -84,6 +98,13 @@
   "since": "2026-12-05"
  },
  {
+  "id": "city-b24m0128pdev",
+  "name": "25th Avenue Apartments",
+  "ai": "An eight-unit walk-up style apartment building with associated parking and open space.",
+  "city": "25th Ave Apartments 8-unit walk-up style apartment building with associated parking and open space.",
+  "since": "2026-12-05"
+ },
+ {
   "id": "city-b2321443bldr",
   "name": "2609 E Wabash Ave Duplex",
   "ai": "A new six-bedroom duplex with a bonus room and air conditioning.",
@@ -91,10 +112,24 @@
   "since": "2026-12-05"
  },
  {
+  "id": "city-b2504434elec",
+  "name": "2807 W Gardner Ave Duplex",
+  "ai": "A new five-bedroom duplex with two covered decks, a carport, and air conditioning.",
+  "city": "To Continue B2308879BLDR New Duplex - Owner Builder New 5 Bedroom New Duplex with 2 covered deck(s), carport, and air conditioning.Revision on 03/02/2026 to revise rear uncovered rear deck to a covered rear deck and larger approx. 52sqft. Carport to be permitted separately Owner-builder - no intent to sell within year of issuance of CO OWNER BUILDER - no intent to sell within year of CO.",
+  "since": "2026-12-05"
+ },
+ {
   "id": "city-b2516203bldr",
   "name": "2935 W 18th Ave Duplex",
   "ai": "A new duplex.",
   "city": "New Duplex - Owner Builder.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b25m0085pdev",
+  "name": "29th & Garfield Townhouses",
+  "ai": "Four new townhouses with attached garages, four additional surface parking spaces, and a new curb cut and driveway access.",
+  "city": "29th & Garfield Townhomes Construct 4 new townhomes with attached garages including 4 additional surface parking spaces. New curb cut and driveway access.",
   "since": "2026-12-05"
  },
  {
@@ -119,10 +154,24 @@
   "since": "2026-12-05"
  },
  {
+  "id": "city-b2614022bldc",
+  "name": "3199 E 10th Ave Townhouses",
+  "ai": "A new two-story townhouse building with three homes.",
+  "city": "New 3 Unit Townhouse - 3199 E 10th 2 story and 3 unit townhouse building.",
+  "since": "2026-12-05"
+ },
+ {
   "id": "city-b2604501bldc",
   "name": "3203 E 27th Ave",
   "ai": "Two new three-story apartment buildings, one with 12 homes and one with 10 homes.",
   "city": "New 3 story, 12 unit apartment building. New 3 story, 10 unit apartment building.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2504431bldr",
+  "name": "3221 W Princeton Ave Duplex",
+  "ai": "A new duplex with five bedrooms, a garage, a bonus room, a covered entry area, and air conditioning.",
+  "city": "New Duplex - OWNER/BUILDER 5 Bedroom New Duplex with garage, bonus room, covered entry area, and air conditioning. OWNER-BUILDER: CANNOT SELL WITHIN 1 YEAR OF CO ISSUANCE.",
   "since": "2026-12-05"
  },
  {
@@ -151,6 +200,13 @@
   "name": "380 E 8th Ave Duplex",
   "ai": "A new detached duplex in the rear yard of an existing residence, including site developments.",
   "city": "New Duplex - detached- 382 E 8th Ave Unit A & B-URBAN EMPIRE HOMES LLC The construction of Duplex in the rear yard of an existing residence. The scope includes construction and site developments as depicted in the plans and specifications.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2502922bldr",
+  "name": "3823 E 27th Ave Duplex",
+  "ai": "A new six-bedroom duplex with air conditioning.",
+  "city": "New Duplex - Owner Builder 6 Bedroom New Duplex with air conditioning. Owner builder, may not sell within one year of CO issuance.",
   "since": "2026-12-05"
  },
  {
@@ -210,6 +266,13 @@
   "since": "2026-12-05"
  },
  {
+  "id": "city-b2600702bldr",
+  "name": "6127 N Howard Duplex",
+  "ai": "A new five-bedroom duplex with a covered entry area and air conditioning.",
+  "city": "New 5 Bedroom Duplex - One Duplex with covered entry area, and air conditioning.",
+  "since": "2026-12-05"
+ },
+ {
   "id": "city-b25m0094pdev",
   "name": "619 S Cedar Apartments",
   "ai": "A new 20-home multifamily building with four stories above grade.",
@@ -242,6 +305,27 @@
   "name": "8514 N Orchard Ct Duplex",
   "ai": "A new six-bedroom duplex with a garage, an uncovered deck, a covered deck, a covered entry area, and air conditioning.",
   "city": "New Duplex - Owner Builder 6 Bedroom New Duplex with garage, uncovered deck, covered deck, covered entry area, and air conditioning.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2603863bldr",
+  "name": "8522 N Orchard Ct Duplex",
+  "ai": "A new duplex with six bedrooms, a garage, a covered entry area, and air conditioning, where each unit has three bedrooms.",
+  "city": "New Duplex Owner Builder 6 Bedroom New Duplex with garage, covered entry area, and air conditioning. Each unit has x3 bedrooms.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2506876bldr",
+  "name": "8536 N Orchard Ct Duplex",
+  "ai": "A new six-bedroom duplex with a garage, covered deck, covered entry area, and air conditioning.",
+  "city": "New Duplex - Owner Builder 6 Bedroom New Duplex with garage, covered deck, covered entry area, and air conditioning. OWNER-BUILDER: CANNOT SELL WITHIN 1 YEAR OF CO ISSUANCE.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2404115bldr",
+  "name": "8548 N Orchard Ct Duplex",
+  "ai": "A new six-bedroom duplex with a garage, uncovered deck, and air conditioning.",
+  "city": "New Duplex - Owner Builder - 2018 IRC Review 2018 IRC Review -New 6 Bedroom Duplex with garage, uncovered deck, and air conditioning. OWNER-BUILDER: CANNOT SELL WITHIN YEAR OF ISSUANCE.",
   "since": "2026-12-05"
  },
  {
@@ -350,6 +434,13 @@
   "since": "2026-12-05"
  },
  {
+  "id": "city-b24m0153pdev",
+  "name": "Clarke Ave Multifamily 2.0",
+  "ai": "A new three-story multifamily building with a 1440 sq. ft. footprint and six homes.",
+  "city": "Clarke Ave Multi-Family 2.0 3 story multi-family building, 1440SF footprint, 6 units.",
+  "since": "2026-12-05"
+ },
+ {
   "id": "city-b24m0052pdev",
   "name": "Cleveland Multifamily",
   "ai": "A new six-unit apartment building with onsite wet and dry utilities and storm drainage facilities.",
@@ -420,6 +511,13 @@
   "since": "2026-12-05"
  },
  {
+  "id": "city-b24m0047pdev",
+  "name": "Duplex Haven at Sinto (2-duplexes)",
+  "ai": "Two two-story duplexes.",
+  "city": "2 Plex Haven at Sinto 2, 2 story Duplex units.",
+  "since": "2026-12-05"
+ },
+ {
   "id": "city-b2515144bldr",
   "name": "E Princeton Duplexes",
   "ai": "A new six-bedroom duplex.",
@@ -427,10 +525,24 @@
   "since": "2026-12-05"
  },
  {
+  "id": "city-b26m0032pdev",
+  "name": "E Sharp Unit Lot Subdivision",
+  "ai": "A unit lot subdivision adding one duplex and three new single-family houses, all of which are HUD-compliant 2-section manufactured homes.",
+  "city": "E Sharp Unit Lot Subdivision Add one duplex (5/3) and three new single-family (2/2) homes. All homes are HUD-compliant 2-section manufactured homes.",
+  "since": "2026-12-05"
+ },
+ {
   "id": "city-b24m0087pdev",
   "name": "East 8th Infill Housing",
   "ai": "New infill housing of approximately 5000gsf on an R1 zoned lot with an existing single-family house, consisting of attached townhouse style apartments.",
   "city": "East 8th Infill Housing New infill housing of approximately 5000gsf on a R1 zoned lot with an existing single-family home. Attached housing (townhouse style apartments) construction type V-B and governed by the IRC; non-sprinklered.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b24m0009pdev",
+  "name": "Excelsior",
+  "ai": "A new three-story garden style walk up multifamily building with a parking lot and site work, following the demolition of existing structures.",
+  "city": "Excelsior NW Blvd. Apartments New 3 story garden style walk up apartment building with associated parking lot and site work. Excelsior 2303 NW Blvd This project will include, but not limited to: Demo of existing structures, site development to support the construction of a new multi-family residential building and associated parking.",
   "since": "2026-12-05"
  },
  {
@@ -490,6 +602,13 @@
   "since": "2026-12-05"
  },
  {
+  "id": "city-b25m0048pdev",
+  "name": "Glen Dow Mixed-Use",
+  "ai": "A change of use and tenant improvement to convert a basement into a speakeasy lounge, the first floor, mezzanine, and second floor into a restaurant with games and a second-floor deck, and the third floor into residential units.",
+  "city": "1913 Brick & Barrel COU/TI Basement: Convert space into a speakeasy loungeFirst Floor, Mezzanine and 2nd Floor - Convert space into a restaurant with games, addition of 2nd floor deck.Third floor - convert into residential units. Glen Dow Renovations Basement: Convert space into a speakeasy lounge, if this includes a cigar private smoking area, any restrictions?First Floor, Mezzanine and 2nd Floor - Convert space into a restaurant with games, addition of 2nd floor deck.Third floor - convert into residential units.",
+  "since": "2026-12-05"
+ },
+ {
   "id": "city-b25m0103pdev",
   "name": "Grove on Grand",
   "ai": "A boundary line adjustment of three parcels to build three sixplexes with 18 parking spaces.",
@@ -501,6 +620,13 @@
   "name": "Habitat for Humanity Riverton",
   "ai": "A unit lot subdivision with five proposed lots and one meter per lot. Phase 1 includes two duplexes with zero lot lines on lots B, C, D, and E, plus a 4” or 6” public water main installation on Fiske St.",
   "city": "Habitat for Humanity Riverton A unit lot subdivision project with 5 lots proposed. One meter is proposed per lot. The project will require a 4” or 6” public water main installation in Fiske St. Lots B, C, D, and E will be built in phase 1 and will consist of 2 duplexes with zero lot lines (4 units constructed total). Lot A will be built at a future date when financing options become available.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b24m0015pdev",
+  "name": "Habitat for Humanity-Riverton",
+  "ai": "A boundary line adjustment to create one lot for an eightplex and preserve an existing residential home on another lot.",
+  "city": "Habitat For Humanity - Riverton A residential home is on the existing lot. The parcel has underlying platted lots. The owner intends to resurrect one of these lots via BLA, and then build an 8-plex on the vacant lot while preserving the existing home on another lot.",
   "since": "2026-12-05"
  },
  {
@@ -543,6 +669,20 @@
   "name": "Indiana Terrace",
   "ai": "Two new fourplexes on three lots.",
   "city": "Indiana Terrace We want to build two new 4-plexes on 3 lots we currently own.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b24m0117pdev",
+  "name": "Jones Short Plat",
+  "ai": "A four-lot short plat with one single-family house and two duplexes, or a six-lot short plat with four attached townhouses.",
+  "city": "Jones Short Plat We are proposing to create a 4 lot short plat (see concept lot plan 1) or a 6 lot short plat (see concept lotplan 2) at the project site. Lot 2 will most likely be a single-family residence. Lots 3 and 4 in concept lot plan1 would most likely be duplexes. Lots 3, 4, 5, and 6 in concept lot plan 2 would be 4 attached townhomes.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b25m0074pdev",
+  "name": "Kalpakchi Hillside",
+  "ai": "A multifamily housing project in R2 zoning.",
+  "city": "Kalpakchi Hillside Multi-family housing in R2 zoning.Planning to start construction in the late fall of 2025.Plans that are included will be altered and I don’t have foundation, truss/roof design completed. I am planning to complete them after preliminary rough plans are approved.",
   "since": "2026-12-05"
  },
  {
@@ -641,6 +781,13 @@
   "name": "Nonstop Tri-Plex",
   "ai": "A project to add a 300 sq. ft. primary suite to the existing house and three two-story homes of approximately 1,200 sq. ft. each to the backside.",
   "city": "Nonstop Tri-Plex The proposed project is to add a primary suite to the existing house about 300sqft. Additionally, we would add three more units to the backside. The units would be two stories each with approximately 1,200sqft.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b25m0042pdev",
+  "name": "Norman/Jefferson Mixed-Use Conversion",
+  "ai": "A change of use and tenant improvement to renovate the building by combining two buildings into one, featuring retail/commercial space on the first level and residential apartments on the second and third levels.",
+  "city": "Norman/Jefferson COU/TI Renovation of the Norman/Jefferson Building. Program: Basement - TBD, L1 Street Level - Retail/Commercial, L2/L3 - R2 residential apartments. Combining 2 buildings into 1. Customer was told that they will need to complete a boundary line adjustment as well. Norman/Jefferson Renovation of the Norman/Jefferson Building. Program: Basement - TBD, L1 Street Level - Retail/Commercial, L2/L3 - R2 residential apartments.",
   "since": "2026-12-05"
  },
  {
@@ -777,6 +924,20 @@
   "since": "2026-12-05"
  },
  {
+  "id": "city-b24m0045pdev",
+  "name": "Toliver Fourplex",
+  "ai": "Construction of a new fourplex building.",
+  "city": "Toliver 4-plex Construct of a new 4-unit building.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2606128bldr",
+  "name": "Townhomes in Nevada Heights",
+  "ai": "A new attached single-family house with three bedrooms, created from a previously approved duplex.",
+  "city": "New SFR ATTACHED TOWNHOME - RUD EMPIRE HOMES INC 3 bedroom attached town home, created from previously approved Duplex under permit B2510598BLDR and subdivided prior to final inspection under Z26-105FSP on 2/18/26Created to capture as now an Attached SFR on separate Parcel 36323.3001. CONTRACTOR RELICENSED FROM RUD EMPIRE HOMES TO RUD EMPIRE LLC; IF PERMIT EXPIRES AFTER 2/28/27, MUST TRANSFER PERMIT TO UPDATED BUSINESS LICENSE.",
+  "since": "2026-12-05"
+ },
+ {
   "id": "city-b25m0016pdev",
   "name": "Two Main Suites",
   "ai": "A 10,000 sq. ft. hotel remodel with 22 homes.",
@@ -788,6 +949,13 @@
   "name": "Vistas Apartments at Beacon Hill",
   "ai": "Three new residential buildings: a three-story building with three homes, a two-story building with four, and a three-story building with four.",
   "city": "New 3 story 3 unit residential building. New 2 story 4 unit residential building. New 3 story 4 unit residential building.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b25m0093pdev",
+  "name": "Walter Fourplex",
+  "ai": "A new two-story fourplex with associated site work.",
+  "city": "3005 E 14th 4 Plex New 4plex with associated site work. This will be a two story building. Walter 4-Plex New MFR 4-plex. 14th Ave Fourplex & ADU New fourplex.",
   "since": "2026-12-05"
  },
  {
