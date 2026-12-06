@@ -20,6 +20,7 @@ const KINDS = {
   permitUrl: "url", imageUrl: "url", docUrl: "url",
   sourceUrls: "urls",
   news: "news",
+  newsHidden: "urls",   // automatic news links removed in the editor (#15)
   incentives: "incentives", // up to 3 council-approved contracts (issue 139)
   lat: "float", lng: "float",
   imagePermission: "permission",

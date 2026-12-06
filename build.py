@@ -58,6 +58,7 @@ import incentives
 import sepa
 import accela
 import owners as owner_names
+import news_links
 import trust
 import anchors
 
@@ -1486,6 +1487,9 @@ def main():
     # Cloudflare Workers AI, every rewrite checked first (describe_ai.py, issue 204).
     # Your edited descriptions are never touched.
     soft("Description rewrites", describe_ai.apply, projects)
+    # Automatic "In the news" links from data/news-matches.json (news_links.py, #15):
+    # up to five with your hand-entered ones, one TV story at most, and never one you removed.
+    soft("News links", news_links.apply, projects)
     # Building type and the middle-housing flag (see housing_types.py).
     soft("Building types", housing_types.classify_all, projects)
     # Official neighborhood council and council district (see boundaries.py).

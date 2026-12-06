@@ -39,7 +39,11 @@ pictured["imageUrl"] = "/media/x.jpg"
 # The project the "Part of" rows point at (merge, issue 201).
 projects.append({"id": "some-project", "name": "Dalke Commons", "address": "2700 E Dalke Ln", "lat": 47.7120, "lng": -117.3650,
                  "status": "Applied", "units": 44, "permitNumbers": ["B25M0001PDEV"], "description": "Townhouses on Dalke Lane",
-                 "fields": [], "permits": []})
+                 "fields": [], "permits": [],
+                 # Automatic news links (#15, Phase 2): read-only rows with Keep and Remove.
+                 "newsAuto": [{"url": "https://spokesman.com/stories/2026/may/01/the-dirt-dalke", "headline": "The Dirt: Townhomes on Dalke",
+                               "outlet": "The Spokesman-Review", "date": "2026-05-01"},
+                              {"url": "https://khq.com/news/dalke", "headline": "Dalke townhomes", "outlet": "KHQ", "date": "2026-04-01"}]})
 json.dump(data, open(os.path.join(site, "projects.json"), "w"))
 json.dump([{"id": "gone-one", "name": "Gone One", "at": "2026-11-20T10:00:00Z"}], open(os.path.join(site, "data", "hidden.json"), "w"))
 # History and build notes for the detailed project (phase 3).
@@ -309,6 +313,30 @@ with sync_playwright() as pw:
          "outlet": "The Inlander", "date": "2026-11-03", "column": True},
         {"url": "https://www.spokesman.com/stories/2026/oct/01/x", "outlet": "The Spokesman-Review"}], sent["set"]["news"])
     check(sent["was"]["news"] == (detailed.get("news") or []), "was: the old list")
+
+    # Automatic news links (#15, Phase 2): Keep copies one into an empty
+    # slot; Remove saves it in newsHidden, and Undo takes that back.
+    n = len(posts)
+    pg.evaluate("SIPEditor.open(SIPApp.projectById('some-project'))")
+    rows = pg.locator(".edauto__item")
+    check(rows.count() == 2 and "The Dirt: Townhomes on Dalke" in rows.first.inner_text(), "automatic links listed")
+    rows.first.locator("[data-keep]").click()
+    slot = pg.locator(".ednews:not(.edinc) .ednews__item").first
+    check(slot.locator("[data-n=url]").input_value().endswith("the-dirt-dalke") and slot.locator("[data-n=date]").input_value() == "2026-05-01"
+          and slot.locator("[data-n=outlet]").input_value() == "The Spokesman-Review", "Keep fills the first empty slot")
+    rows.first.locator("[data-keep]").click()
+    check("Already in your links" in rows.first.inner_text(), "Keep twice doesn't copy twice")
+    rows.nth(1).locator("[data-remove]").click()
+    rows.nth(1).locator("[data-remove]").click()
+    check(pg.locator("input[name=newsHidden]").input_value() == "", "Undo takes a Remove back")
+    rows.nth(1).locator("[data-remove]").click()
+    pg.locator(".edfield[data-key=newsHidden]").screenshot(path=os.path.join(SHOTS, "editor-news-auto.png"))
+    pg.click("[data-save]")
+    pg.wait_for_function("!document.querySelector('dialog.editor').open")
+    sent = posts[-1]
+    check(len(posts) == n + 1 and sorted(sent["set"]) == ["news", "newsHidden"], f"news and newsHidden sent: {sent['set']}")
+    check(sent["set"]["newsHidden"] == ["https://khq.com/news/dalke"] and sent["was"]["newsHidden"] == [], f"removed link saved: {sent}")
+    check(sent["set"]["news"][0]["url"].endswith("the-dirt-dalke"), "kept link saved as yours")
 
     # Incentives (issue 139): three slots; untouched, nothing is sent; the
     # MFTE term only applies to MFTE; Save sends the filled slots.

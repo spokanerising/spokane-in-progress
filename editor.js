@@ -46,6 +46,8 @@
     ["permitUrl", "Permit application link", "url", (p) => fieldValue(p, "Permit application"), "Links"],
     ["sourceUrls", "Sources (one link per line)", "urls", (p) => (p.sourceUrls || []).join("\n"), "Links"],
     ["news", "Coverage of this project, up to three links (Spokane Rising columns too)", "news", (p) => JSON.stringify(p.news || []), "In the news"],
+    // Automatic links (#15): read-only rows with Keep and Remove; this field saves the removed ones.
+    ["newsHidden", "Found automatically from local news", "autonews", (p) => (p.newsHidden || []).join("\n"), "In the news"],
     ["incentives", "Council-approved contracts, one per program", "incentives",
       (p) => JSON.stringify(incentiveList(p.incentives || [])), "Incentives"],
     ["imageUrl", "Picture (link)", "url", (p) => p.imageUrl, "Picture and PDF"],
@@ -95,13 +97,13 @@
     const s = String(v ?? "").trim();
     if (type === "int") return digits(s);
     if (type === "float") return s === "" ? "" : String(Number(s));
-    if (type === "urls") return s.split(/\s*\n\s*/).filter(Boolean).join("\n");
+    if (type === "urls" || type === "autonews") return s.split(/\s*\n\s*/).filter(Boolean).join("\n");
     return s;
   };
   const outgoing = (type, v) => {
     if (type === "news") return JSON.parse(v);
     if (type === "incentives") return JSON.parse(v).map((e) => ({ ...e, term: e.term ? Number(e.term) : null, status: e.status || "approved" }));
-    if (type === "urls") return norm(type, v).split("\n").filter(Boolean);
+    if (type === "urls" || type === "autonews") return norm(type, v).split("\n").filter(Boolean);
     if (type === "int" || type === "float") return v === "" ? null : Number(v);
     return v === "" ? null : v;
   };
@@ -342,6 +344,23 @@
         </div>`;
       return `<input type="hidden" id="${id}" name="${key}" value="${esc(JSON.stringify(list))}">
         <div class="ednews">${[0, 1, 2].map((i) => slot(list[i] || {}, i)).join("")}</div>`;
+    }
+    if (type === "autonews") {
+      const auto = (p.newsAuto || []).filter((n) => n && n.url);
+      const row = (n) => `
+        <li class="edauto__item" data-url="${esc(n.url)}">
+          <a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.headline || n.url)}</a>
+          <small>${esc([n.outlet, n.date].filter(Boolean).join(" · "))}</small>
+          <span class="edauto__btns">
+            <button type="button" class="linkbtn" data-keep>Keep</button>
+            <button type="button" class="linkbtn" data-remove>Remove</button>
+          </span>
+          <p class="ednews__msg" role="status"></p>
+        </li>`;
+      const gone = (p.newsHidden || []).length;
+      return `<input type="hidden" id="${id}" name="${key}" value="${esc(value)}">
+        ${auto.length ? `<ul class="edauto">${auto.map(row).join("")}</ul>` : `<p class="edfield__hint">None found yet.</p>`}
+        <p class="edfield__hint">Keep copies a link into an empty slot above. Remove takes it off the page for good${gone ? ` (${gone} removed so far)` : ""}.</p>`;
     }
     if (type === "incentives") {
       const list = incentiveList(value);
@@ -606,6 +625,40 @@
     });
   }
 
+  // Automatic links (#15). Remove adds the address to newsHidden (saved with
+  // the form); Keep copies the link into the first empty hand slot.
+  function wireAutoNews(list) {
+    const hidden = list.closest(".edfield").querySelector('input[name="newsHidden"]');
+    const urls = () => hidden.value.split("\n").filter(Boolean);
+    list.querySelectorAll(".edauto__item").forEach((row) => {
+      const url = row.dataset.url, msg = row.querySelector(".ednews__msg");
+      const remove = row.querySelector("[data-remove]");
+      remove.addEventListener("click", () => {
+        const on = !urls().includes(url);
+        hidden.value = (on ? [...urls(), url] : urls().filter((u) => u !== url)).join("\n");
+        row.classList.toggle("is-removed", on);
+        remove.textContent = on ? "Undo" : "Remove";
+        msg.textContent = on ? "Comes off the page when you save." : "";
+      });
+      row.querySelector("[data-keep]").addEventListener("click", () => {
+        const box = dialog.querySelector(".ednews:not(.edinc)");
+        const slots = [...box.querySelectorAll(".ednews__item")];
+        const field = (s, n) => s.querySelector(`[data-n="${n}"]`);
+        if (slots.some((s) => field(s, "url").value.trim() === url)) { msg.textContent = "Already in your links."; return; }
+        const slot = slots.find((s) => !field(s, "url").value.trim());
+        if (!slot) { msg.textContent = "All three slots are full. Clear one first."; return; }
+        const a = row.querySelector("a"), when = row.querySelector("small").textContent.split(" · ");
+        field(slot, "url").value = url;
+        field(slot, "headline").value = a.textContent === url ? "" : a.textContent;
+        field(slot, "outlet").value = outletFor(url) || (when.length > 1 ? when[0] : "");
+        field(slot, "date").value = when.find((x) => /^\d{4}-\d{2}-\d{2}$/.test(x)) || "";
+        field(slot, "column").checked = /inlander\.com\/.*spokane-rising/i.test(url);
+        slot.dispatchEvent(new Event("input", { bubbles: true }));
+        msg.textContent = `Copied into link ${slots.indexOf(slot) + 1}. Press Save to keep it.`;
+      });
+    });
+  }
+
   function open(p) {
     if (!dialog) {
       dialog = document.createElement("dialog");
@@ -652,6 +705,7 @@
     }));
 
     dialog.querySelectorAll(".ednews:not(.edinc)").forEach(wireNews);
+    dialog.querySelectorAll(".edauto").forEach(wireAutoNews);
     dialog.querySelectorAll(".edinc").forEach((box) => {
       const hidden = box.closest(".edfield").querySelector('input[name="incentives"]');
       const slots = [...box.querySelectorAll(".edinc__item")];

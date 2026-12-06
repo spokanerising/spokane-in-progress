@@ -620,7 +620,13 @@ def incentive_rows(p):
 
 
 def news_section(p):
-    items = [n for n in p.get("news") or [] if isinstance(n, dict) and re.match(r"^https?://", n.get("url") or "", re.I)]
+    """Your links (`news`) and the automatic ones (`newsAuto`, news_links.py, #15),
+    Spokane Rising columns first, then newest first."""
+    ok = lambda n: isinstance(n, dict) and re.match(r"^https?://", n.get("url") or "", re.I)
+    hand = [n for n in p.get("news") or [] if ok(n)]
+    auto = [n for n in p.get("newsAuto") or [] if ok(n)]
+    items = sorted(hand + auto, key=lambda n: n.get("date") or "", reverse=True)
+    items.sort(key=lambda n: not n.get("column"))
     if not items:
         return ""
     lis = []
@@ -630,8 +636,9 @@ def news_section(p):
         lis.append(f'<li>{"<span class=\"pnews__col\">Spokane Rising</span>" if n.get("column") else ""}'
                    f'<a href="{e(n["url"])}" rel="noopener">{e(n.get("headline") or n.get("outlet") or host)}</a>'
                    f'{f"<small>{meta}</small>" if meta else ""}</li>')
+    src = '<p class="source psec__src">Some links found automatically from local news outlets.</p>' if auto else ""
     return ('<section class="psec" id="news" aria-labelledby="h-news"><h2 class="psec__hed" id="h-news">In the news</h2>'
-            f'<ul class="pnews">{"".join(lis)}</ul></section>')
+            f'<ul class="pnews">{"".join(lis)}</ul>{src}</section>')
 
 
 def place_links(p):
