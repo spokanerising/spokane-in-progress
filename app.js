@@ -3192,8 +3192,10 @@ const SHADES = [
   ...CENSUS.map((c) => ({ ...c, file: "tracts", census: true, group: "Who lives here" })),
   { key: "zoning", file: "zoning", label: "Zoning", group: "Rules and incentives" },
   { key: "redlining", file: "holc", label: "1938 redlining grades", group: "History" },
-  { key: "wildfire", file: "wildfire-hazard", label: "Wildfire hazard (draft)", group: "Risk" },
-  ...MEASURES.map((d) => ({ ...d, measure: true, group: "Risk" })),
+  // Environment: the physical measures first, then hazard, then the composite.
+  ...["canopy", "heat"].map((k) => ({ ...MEASURES.find((d) => d.key === k), measure: true, group: "Environment" })),
+  { key: "wildfire", file: "wildfire-hazard", label: "Wildfire hazard", group: "Environment" },
+  { ...MEASURES.find((d) => d.key === "ehd"), measure: true, group: "Environment" },
 ];
 // Outline layers. count: how many projects (with the current filters) sit
 // inside, where the build tags it (tag: the project field it sets).
@@ -3213,10 +3215,10 @@ const LINES = [
   { key: "transit", file: "transit", label: "Frequent transit, ¼ mile", group: "Getting around", tag: "transitMiles",
     count: (p) => Number.isFinite(p.transitMiles) && p.transitMiles <= 0.25 },
   { key: "hpt", file: "hpt", label: "High-performance transit lines", group: "Getting around" },
-  { key: "wui", file: "wui", label: "Wildland-urban interface", group: "Risk", tag: "wui", count: (p) => !!p.wui },
+  { key: "wui", file: "wui", label: "Wildland-urban interface", group: "Environment", tag: "wui", count: (p) => !!p.wui },
 ];
 // The panel's sections, in order (issue 106): by the question a reader is asking.
-const LAYER_SECTIONS = ["New homes", "Places", "Rules and incentives", "Getting around", "Who lives here", "Risk", "History"];
+const LAYER_SECTIONS = ["New homes", "Places", "Rules and incentives", "Getting around", "Who lives here", "Environment", "History"];
 // Layers drawn from a file the site already has, not from layers/ (issue 106).
 const LOCAL_LAYERS = { neighborhoods: "hood", "council-districts": "district" };
 // The two layers drawn from houses.json, by the kind of home each shows.
@@ -3255,7 +3257,6 @@ function loadLayerMeta() {
     .catch(() => null)
     .then((meta) => {
       layerMeta = meta;
-      shadeDef("wildfire").label = fireDraft() ? "Wildfire hazard (draft)" : "Wildfire hazard";
       showLayersButton();
       syncLayers();
     });
@@ -3616,20 +3617,20 @@ function layerRow(type, def, name) {
     </label>`;
 }
 
-// Which sections are open: wide screens start with all open, phones with
-// all closed; a section holding a layer that's on always opens (issue 106).
+// Which sections are open (issue 106).
 const layerSectOpen = {};
-const sectIsOpen = (g) => layerSectOpen[g] ?? (!matchMedia("(max-width: 720px)").matches
-  || SHADES.some((d) => d.group === g && d.key === state.shade) || LINES.some((d) => d.group === g && state.lines.has(d.key)));
+// Every section starts closed, so the panel opens as a short list of
+// headings; one holding a layer that's on opens.
+const sectIsOpen = (g) => layerSectOpen[g] ?? (SHADES.some((d) => d.group === g && d.key === state.shade) || LINES.some((d) => d.group === g && state.lines.has(d.key)));
 
 function drawLayersPanel() {
   const panel = document.getElementById("layers-panel");
   const vintage = layerMeta && layerMeta.tracts && layerMeta.tracts.vintage ? `${layerMeta.tracts.vintage} estimates` : "estimates";
   const notes = {
-    "Who lives here": `Census figures are ${escapeHtml(vintage)} for each tract; hatching marks the least reliable ones.`,
+    "Who lives here": `Census ${escapeHtml(vintage)} by tract. Hatching marks the least reliable.`,
     Places: "Names appear as you zoom in.",
-    Risk: "Health disparities are the state’s draft ranking of pollution and vulnerability, by tract. Tree canopy and summer heat are American Forests’ figures for smaller block groups; heat compares the hottest summer surfaces with the Spokane-area average.",
-    "New homes": "Single-family homes and ADUs built one at a time, as small dots behind the projects. They count in the totals but have no pages; tap one for its permit. They follow the stage, place, Near, Zoning and Frequent transit filters; other filters and search hide them.",
+    Environment: "Canopy and heat by block group (American Forests); heat is summer surface temperature vs. the Spokane-area average. Health disparities: Washington DOH’s draft 1-to-10 rank, by tract.",
+    "New homes": "Houses and ADUs built one at a time, shown as small dots; tap one for its permit. Search and some filters hide them.",
   };
   const sect = (g) => {
     const shades = SHADES.filter((d) => d.group === g);
@@ -3637,8 +3638,6 @@ function drawLayersPanel() {
     return `<details class="layersect" data-sect="${escapeHtml(g)}"${sectIsOpen(g) ? " open" : ""}>
         <summary class="layersect__head"><span>${escapeHtml(g)}</span><span class="layersect__on" data-sect-on="${escapeHtml(g)}"></span></summary>
         <div class="picker__group">
-          ${lines.length > 1 && !lines.some((d) => d.dots) ? `<label class="picker__item picker__item--group">
-            <input type="checkbox" data-line-group="${escapeHtml(g)}"><span class="picker__text">All outlines here</span></label>` : ""}
           ${shades.map((d) => layerRow("radio", d, "shade")).join("")}
           ${lines.map((d) => layerRow("checkbox", d)).join("")}
         </div>
@@ -3651,8 +3650,7 @@ function drawLayersPanel() {
       <div class="layers__on" data-layers-on></div>
       <button type="button" class="layers__clear" data-layers-clear>Turn all off</button>
     </div>
-    <p class="picker__note">Round buttons shade the map, one at a time; tap one again to turn it off. Boxes add outlines or dots, any number; counts are what’s inside, with your filters.</p>
-    <label class="picker__item"><input type="radio" name="shade" value=""><span class="picker__text">No shading</span></label>
+    <p class="picker__note">Round buttons shade the map, one at a time. Boxes add outlines and dots. Numbers count the projects inside, with your filters.</p>
     ${LAYER_SECTIONS.map(sect).join("")}`;
   panel.querySelectorAll("details.layersect").forEach((d) => d.addEventListener("toggle", () => { layerSectOpen[d.dataset.sect] = d.open; }));
   syncLayersPanel();
@@ -3702,12 +3700,6 @@ function syncLayersPanel() {
     const n = on.filter((d) => d.group === cell.dataset.sectOn).length;
     cell.textContent = n ? `${n} on` : "";
   });
-  panel.querySelectorAll("input[data-line-group]").forEach((box) => {
-    const items = LINES.filter((l) => l.group === box.dataset.lineGroup && layerReady(l.file));
-    const on = items.filter((l) => state.lines.has(l.key)).length;
-    box.checked = items.length > 0 && on === items.length;
-    box.indeterminate = on > 0 && on < items.length;
-  });
 }
 
 // Keeps the open panel inside the map, which is short on phones.
@@ -3736,12 +3728,6 @@ function wireLayers() {
     const input = e.target;
     if (input.name === "shade") return setShade(input.value || null);
     if (input.dataset.line) return setLine(input.dataset.line, input.checked);
-    if (input.dataset.lineGroup !== undefined) {
-      LINES.filter((l) => l.group === input.dataset.lineGroup && layerReady(l.file))
-        .forEach((l) => (input.checked ? state.lines.add(l.key) : state.lines.delete(l.key)));
-      syncLayers();
-      writeUrl();
-    }
   });
   // A shading that's already on turns off when it's picked again (issue 106).
   panel.addEventListener("pointerdown", (e) => {
@@ -3823,7 +3809,7 @@ function shadeLegend() {
   }
   if (s.key === "zoning") return { kind: "cats", title: "Zoning", items: ZONE_FAMILIES.map(([f, c]) => [f, LAYER_COLOR[c]]) };
   if (s.key === "wildfire") {
-    return { kind: "cats", title: `Wildfire hazard${fireDraft() ? " (draft)" : ""}`, items: FIRE_LEVELS.map((l, i) => [l, fireColor(i)]) };
+    return { kind: "cats", title: "Wildfire hazard", items: FIRE_LEVELS.map((l, i) => [l, fireColor(i)]) };
   }
   return { kind: "cats", title: "1938 HOLC grades", items: HOLC_GRADES.map(([g, word, c]) => [`${g} “${word}”`, LAYER_COLOR[c]]) };
 }
@@ -3893,7 +3879,7 @@ function areaLines(features) {
     else if (src === "qct") out.push(`<b>HUD Qualified Census Tract</b>${p.year ? ` (${p.year})` : ""}`);
     else if (src === "centers") out.push(`<b>${escapeHtml(p.name)}</b>${p.kind ? ` · ${escapeHtml(p.kind)}` : ""}`);
     else if (src === "transit") out.push(p.part === "route" ? `Frequent bus: <b>Route ${escapeHtml(p.route)}</b>` : "Within ¼ mile of a frequent bus stop");
-    else if (src === "wildfire-hazard") out.push(`Wildfire hazard: <b>${escapeHtml(FIRE_LEVELS[p.rank] || "")}</b>${fireDraft() ? " (draft)" : ""}`);
+    else if (src === "wildfire-hazard") out.push(`Wildfire hazard: <b>${escapeHtml(FIRE_LEVELS[p.rank] || "")}</b>`);
     else if (src === "hpt") out.push(`<b>${escapeHtml(p.name)}</b> · ${p.status === "planned" ? "planned" : "open"}${p.note ? `<br>${escapeHtml(p.note)}` : ""}`);
     else if (src === "neighborhoods") out.push(`<b>${escapeHtml(p.name)}</b> neighborhood`);
     else if (src === "council-districts") out.push(`City Council <b>${escapeHtml(p.name)}</b>`);
