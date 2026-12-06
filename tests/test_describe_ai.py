@@ -101,11 +101,38 @@ def ask(model, msgs):
     return ("NAME: Cook St 6-Plex\nTEXT: A new sixplex apartment building." if "6-Plex" in text
             else "NAME: none\nTEXT: A new two-story townhome building with four homes.")
 res = D.dry_run(projects, ["good", "bad"], ask, os.path.join(tmp, "cache.json"), os.path.join(tmp, "out"), log=lambda *a: None)
-check(res["skippedEdited"] == 1 and len(res["projects"]) == 2, res)
+check(res["skippedEdited"] == 1 and res["skippedOurs"] == 0 and len(res["projects"]) == 2, res)
 check(res["stats"]["good"] == {"ok": 1, "rejected": 1} and "bad" in res["stopped"], res["stats"])
 md = open(os.path.join(tmp, "out.md")).read()
 check("| [1915 N Cook St](https://projects.spokanerising.com/p/a/)" in md and "**Name:** Cook St 6-Plex" in md, md)
 check("✗ A new two-story townhome" in md and "word not allowed" in md, "rejections shown with the reason")
 check(json.load(open(os.path.join(tmp, "cache.json"))), "cache saved")
+
+# Phase 0 round 2: numbers given twice must survive twice; no invented "single-family"; our own plat sentences skipped.
+check(D.check("A 4-lot short plat, dividing land for 4 new homes.", "A four-lot short plat, dividing land for new homes.") == "dropped number 4", "a doubled number dropped once")
+check(D.check("Cook St 6-Plex New 6-Plex apartment building.", "A new sixplex apartment building.", "1915 N Cook St", "Cook St 6-Plex") is None, "the cut name's number doesn't count twice")
+check(D.check("A 2-lot plat for 1 new home.", "A two-lot plat for one new single-family house.").startswith("added word"), "single-family not in source")
+check(not D.eligible({"autoAdded": True, "description": "A 2-lot short plat, dividing land for 1 new home."}), "the build's own plat sentence is skipped")
+check(D.eligible({"autoAdded": True, "description": "A 2-lot short plat, dividing land for 1 new home. Plus a garage."}), "only the exact sentence")
+
+# Round 3: SFR means single-family; ADU stays ADU; repeated building types count once.
+check(D.check("New 3 Bedroom SFR with garage.", "A new single-family house with three bedrooms and a garage.") is None, "SFR allows single-family")
+check(D.check("New SFR and attached ADU.", "A new single-family house with a detached ADU.").startswith("added word"), "detached not in source")
+check(D.check("New SFR and attached ADU.", "A new single-family house with an attached accessory dwelling unit.").startswith("added word"), "ADU spelled out")
+check(D.check("New Duplex - Owner Builder 6 Bedroom New Duplex with garage.", "A new owner-built duplex with six bedrooms and a garage.") is None, "duplex said twice is one fact")
+check(D.check("Cook St 6-Plex New 6-Plex apartment building.", "A new sixplex apartment building.", "Cook St Sixplex") is None, "6-Plex said twice is one fact")
+
+check(D.numbers("a future 30,000sf building") == D.numbers("a future 30,000-square-foot building") == {"30000"}, "units run into the number")
+check(D.check("New 3 Bedroom SFR - One family house detached with garage.", "A new three-bedroom detached single-family house with a garage.") is None, "one-family isn't a count")
+check(D.check("New 3 story, 12 unit apartment building. New 3 story, 10 unit apartment building.",
+              "Two new three-story apartment buildings, one with 12 homes and one with 10 homes.") is None, "one as a pronoun")
+
+check(D.check("1830 E 5th Fourplex New construction. Fourplex.", "A new fourplex.", "5th Avenue Fourplex") is None, "a street address may go")
+check(D.check("720 S Lincoln Place Duplex to Triplex COU Convert basement.", "A change of use converting a duplex into a triplex.", "x", None, "720 S Lincoln Pl") is None, "the address may go")
+check(D.check("007 Project A 2 leveled parking garage.", "A two-level parking garage.", "007 Project") is None, "the project name's numbers may go")
+check(D.check("OT-FIRE-26 Build a new 4 to 6 unit development.", "A new development with four to six homes.") is None, "codes aren't counts")
+check(D.check("One (1) 8-unit building; two (2) 3-unit buildings.", "One eight-unit building and two three-unit buildings.") is None, "legal-style numbers count once")
+check(D.check("1830 E 5th Fourplex New fourplex.", "A new fourplex at 1830 E. 5th Ave.") is None, "an address kept is fine")
+check(D.check("New 4 unit building.", "A new building with four homes at 1830 E 5th Ave.") == "added number 5, 1830", "an address not in the text is added")
 
 print(f"test_describe_ai: {ok} checks passed")

@@ -29,8 +29,9 @@ import time
 import urllib.error
 import urllib.request
 
-PROMPT_VERSION = "1"
-MODELS = ["@cf/meta/llama-3.1-8b-instruct-fp8-fast", "@cf/qwen/qwen3-30b-a3b-fp8"]
+PROMPT_VERSION = "3"
+# Qwen3 30B was retired by Cloudflare on Nov. 20, 2026; Gemma 4 26B is the similar-cost stand-in.
+MODELS = ["@cf/meta/llama-3.1-8b-instruct-fp8-fast", "@cf/google/gemma-4-26b-a4b-it"]
 CACHE = os.path.join("data", "description-rewrites.json")
 OUT = os.path.join("data", "description-dry-run")
 MAX_CALLS = 1500          # per run, per model: well inside Cloudflare's free daily allowance
@@ -41,14 +42,15 @@ PROMPT = """You tidy up building-permit descriptions for a public housing tracke
 Rules:
 - Keep every fact and every number in the city's text. Never add, round, or total numbers. Never add facts, adjectives, opinions, dates, or names that are not in the text. Never use sales words like luxury, stunning, or much-needed. Do not say "affordable" unless the text does.
 - Numbers in AP style: spell out one through nine, use numerals for 10 and up ("a three-story building with six homes", "29 homes"). Hyphenate before a noun ("a six-unit building", "a 29-unit building", "three-story"), not after ("three stories"). Always use numerals for money, area, and percentages, written exactly as in the text. Never start a sentence with a numeral.
-- Count dwellings as homes where it reads naturally ("an apartment building with 29 homes").
+- Count dwellings as homes, not units or dwelling units, where it reads naturally ("an apartment building with 29 homes"); "N-unit" is fine before a noun.
+- Keep the city's terms for the kind of project: short plat, unit lot subdivision, mixed-use, multifamily, change of use. Never call something single-family unless the text does.
 - Use plex words, never digits: duplex, triplex, fourplex, sixplex, eightplex ("6-Plex" becomes "sixplex").
 - Write "townhouses", never "townhomes".
-- Spell out city shorthand: COU is "change of use", BLA is "boundary line adjustment", SFR is "single-family house". Keep "ADU".
+- Spell out city shorthand: COU is "change of use", BLA is "boundary line adjustment", SFR is "single-family house". Keep "ADU" as "ADU", and keep "attached" or "detached" exactly as the text says.
 - Sentence case. Keep proper names capitalized. Use the Oxford comma and AP street abbreviations (St., Ave., Blvd.).
 - Cut permit-office boilerplate ("trade permits to be pulled separately", "per plans", "see attached") and repeated lines.
-- If the description begins with the project's name, or with another clear project name, cut it from the text.
-- One or two complete sentences, present tense, under 40 words. Lead with what is being built.
+- Never mention the project's name; the page's title already shows it. If the description begins with the project's name, or with another clear project name, cut it from the text.
+- One or two complete sentences, present tense, under 40 words. Start with what is being built, as a noun: "A new...", "A conversion of...", "A short plat...". Never start with a verb.
 
 Answer in exactly two lines and nothing else:
 NAME: the clear project name the description begins with, if it has one that is not just an address, else none
@@ -56,7 +58,9 @@ TEXT: the rewritten description"""
 
 EXAMPLES = [
     ("Monroe Lofts", "MONROE LOFTS Renovation of a funeral home to apartments",
-     "NAME: Monroe Lofts\nTEXT: Converts a former funeral home into apartments."),
+     "NAME: Monroe Lofts\nTEXT: A conversion of a former funeral home into apartments."),
+    ("St. Agnes Family Haven", "New 3 story multi-family building and associated site improvements. 24 dwelling units.",
+     "NAME: none\nTEXT: A new three-story multifamily building with 24 homes, plus site improvements."),
     ("1915 N Cook St", "Cook St 6-Plex New 6-Plex apartment building.",
      "NAME: Cook St 6-Plex\nTEXT: A new sixplex apartment building."),
     ("2410 E Hartson Ave",
@@ -78,15 +82,26 @@ PLEX = {"duplex": 2, "triplex": 3, "fourplex": 4, "quadplex": 4, "fiveplex": 5, 
         "sevenplex": 7, "eightplex": 8}
 
 
+def not_counts(text):
+    """Lower-cased text without the "numbers" that aren't counts: "one-family"
+    (= single-family) and "one" as a pronoun ("one with 12 homes")."""
+    t = (text or "").lower()
+    t = re.sub(r"\bone[- ]family\b", "single-family", t)
+    t = re.sub(r"\b(" + "|".join(WORDS) + r")\s*\(\d+\)", r"\1", t)     # legal style: "two (2)"
+    t = re.sub(r"\b[a-z]+-\d+\b", " ", t)                                   # codes like OT-FIRE-26
+    return re.sub(r"\bone(?=\s+(with|of|and|another|each)\b)", " ", t)
+
+
 def numbers(text):
     """Every number in the text, as a set of strings: digits, spelled-out
     numbers ("twenty-four"), ordinals and plex words all become digits.
     "12,000" is 12000; "3.3" stays 3.3. Digits inside permit numbers
     (B25M0032) don't count."""
-    t = (text or "").lower()
+    t = not_counts(text)
     found = set()
-    for m in re.finditer(r"(?<![\w.])\d[\d,]*(?:\.\d+)?(?:st|nd|rd|th)?(?!\w)", t):
-        n = re.sub(r"(st|nd|rd|th)$", "", m.group(0)).replace(",", "")
+    # A number may run straight into its unit ("30,000sf", "2nd").
+    for m in re.finditer(r"(?<![\w.])\d[\d,]*(?:\.\d+)?(?=[a-z]*(?![\w]))", t):
+        n = m.group(0).rstrip(",").replace(",", "")
         if "." in n:
             n = n.rstrip("0").rstrip(".")
         found.add(str(int(n)) if n.isdigit() else n)
@@ -105,6 +120,20 @@ def numbers(text):
     return found
 
 
+def counted(text):
+    """How many times each number appears (one sentence's numbers at a time)."""
+    from collections import Counter
+    c = Counter()
+    for piece in re.findall(r"[\w$.,-]+", not_counts(text)):
+        # A building type said twice ("New Duplex ... New Duplex", "6-Plex
+        # New 6-Plex") is one fact, so plex words count once (as a set).
+        if re.search(r"plex(es)?\W*$", piece, re.I):
+            continue
+        for n in numbers(piece):
+            c[n] += 1
+    return c
+
+
 def parts(text):
     """How many separate lines the city's text has (sentences or ' / ' parts):
     the only number the model may add, as a count of buildings."""
@@ -116,7 +145,15 @@ def parts(text):
 BANNED = [r"\bluxur", r"\bstunning\b", r"\bmuch[- ]needed\b", r"\bvibrant\b", r"\bstate[- ]of[- ]the[- ]art\b",
           r"\bboasts?\b", r"\bnestled\b", r"\bcharming\b", r"\bexciting\b", r"\bhere is\b",
           r"\bhere's\b", r"^sure\b", r"\bI\b", r"\brewrit", r"\bcity'?s? (text|description)\b", r"\btownhomes?\b"]
-ONLY_IF_SOURCE = [r"\baffordab", r"\bsenior", r"\bmodern\b", r"\bmarket[- ]rate\b", r"\bincome\b"]
+# Words a rewrite may use only when the city's text has them (or its shorthand).
+ONLY_IF_SOURCE = [(r"\baffordab", r"\baffordab"), (r"\bsenior", r"\bsenior"), (r"\bmodern\b", r"\bmodern\b"),
+                  (r"\bmarket[- ]rate\b", r"\bmarket[- ]rate\b"), (r"\bincome\b", r"\bincome\b"),
+                  (r"\bsingle[- ]family\b", r"\bsingle[- ]family\b|\bSFR\b|\bone[- ]family\b"),
+                  (r"\bdetached\b", r"\bdetached\b|\bDADU\b"), (r"\battached\b", r"\battached\b"),
+                  (r"\baccessory dwelling\b", r"\baccessory dwelling\b")]
+# Sentences the build writes itself (houses.py's short plats): already clean,
+# and their number style changes with the rules in phase 1, not the model.
+OURS = re.compile(r"^A \d+-lot [\w -]+, dividing land for \d+ new homes?\.$")
 
 
 def norm(s):
@@ -127,7 +164,21 @@ def looks_like_address(name):
     return bool(re.match(r"^\d+\s+\w", (name or "").strip()))
 
 
-def check(source, output, name=None, suggested=None):
+STREET = r"\d{1,6}\s+(?:[NSEW]|north|south|east|west)\.?\s+\w+(?:\s+(?:st|street|ave|avenue|rd|road|blvd|ln|lane|ct|court|dr|drive|pl|place|way|trail|pkwy)\b\.?)?"
+
+
+def strip_names(source, name=None, suggested=None, address=None):
+    """The city's text without what the model is told to cut, or may drop
+    because the page shows it: the project's name, a name it found, the
+    address and any other street address ("1830 E 5th Fourplex")."""
+    t = source
+    for n in (suggested, name, address):
+        if n:
+            t = re.sub(re.escape(n), " ", t, count=1, flags=re.I)
+    return re.sub(STREET, " ", t, flags=re.I)
+
+
+def check(source, output, name=None, suggested=None, address=None):
     """None if the rewrite can be used, else the reason it can't."""
     out = (output or "").strip()
     if not out:
@@ -142,13 +193,21 @@ def check(source, output, name=None, suggested=None):
         m = re.search(pat, out, re.I if pat != r"\bI\b" else 0)
         if m:
             return f"word not allowed: {m.group(0)!r}"
-    for pat in ONLY_IF_SOURCE:
+    for pat, src_pat in ONLY_IF_SOURCE:
         m = re.search(pat, out, re.I)
-        if m and not re.search(pat, source, re.I):
+        if m and not re.search(src_pat, source, re.I):
             return f"added word: {m.group(0)!r}"
-    have, got = numbers(source), numbers(out)
+    trimmed = strip_names(source, name, suggested, address)
+    have, got = numbers(trimmed), numbers(out)
+    # A number the city gives twice ("a 4-lot plat for 4 new homes") must
+    # appear twice: one copy dropped is a dropped fact. Repeated whole lines
+    # are the exception, folded into one ("three buildings, each...").
+    counts_in, counts_out = counted(trimmed), counted(out)
+    short = [n for n in counts_in if counts_out.get(n, 0) < counts_in[n]]
     missing = have - got
-    extra = got - have
+    if short and not missing and parts(source) <= 1:
+        missing = set(short)
+    extra = got - numbers(source)   # a number from the name or address may stay
     if extra == {str(parts(source))} and parts(source) > 1:
         extra = set()
     if missing:
@@ -204,7 +263,12 @@ def cloudflare(model, msgs, account=None, token=None):
     if not account or not token:
         raise Stop("CF_ACCOUNT_ID or CF_AI_TOKEN isn't set")
     url = f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/{model}"
-    body = json.dumps({"messages": msgs, "max_tokens": 220, "temperature": 0.2}).encode()
+    payload = {"messages": msgs, "max_tokens": 220, "temperature": 0.2}
+    if "gemma-4" in model or "qwen3" in model:
+        # Reasoning models: ask for no thinking, and leave room in case they think anyway.
+        payload.update(max_tokens=1200, max_completion_tokens=1200,
+                       chat_template_kwargs={"enable_thinking": False})
+    body = json.dumps(payload).encode()
     for attempt in range(2):
         req = urllib.request.Request(url, data=body, method="POST", headers={
             "Authorization": f"Bearer {token}", "Content-Type": "application/json"})
@@ -212,14 +276,19 @@ def cloudflare(model, msgs, account=None, token=None):
             with urllib.request.urlopen(req, timeout=60) as r:
                 data = json.load(r)
             res = data.get("result") or {}
-            if isinstance(res, dict) and "response" in res:
-                return str(res["response"])
-            if isinstance(res, dict) and res.get("choices"):
-                return res["choices"][0]["message"]["content"]
-            raise ValueError(f"unexpected answer: {str(data)[:200]}")
+            text = None
+            if isinstance(res, dict) and res.get("response"):
+                text = res["response"]
+            elif isinstance(res, dict) and res.get("choices"):
+                choice = res["choices"][0]
+                text = (choice.get("message") or {}).get("content")
+            if not isinstance(text, str) or not text.strip():
+                why = res.get("choices", [{}])[0].get("finish_reason") if isinstance(res, dict) and res.get("choices") else None
+                raise ValueError(f"no text in the answer (finish: {why}): {json.dumps(res)[-300:]}")
+            return text
         except urllib.error.HTTPError as e:
             detail = e.read().decode("utf-8", "replace")[:300]
-            if e.code in (401, 403, 429) or "neuron" in detail.lower():
+            if e.code in (401, 403, 404, 410, 429) or "neuron" in detail.lower():
                 raise Stop(f"Cloudflare {e.code}: {detail}")
             if attempt:
                 raise RuntimeError(f"Cloudflare {e.code}: {detail}")
@@ -252,7 +321,8 @@ def save_cache(cache, path=CACHE):
 
 def eligible(p):
     """Projects whose description the model may rewrite."""
-    return bool(p.get("autoAdded") and (p.get("description") or "").strip()
+    d = (p.get("description") or "").strip()
+    return bool(p.get("autoAdded") and d and not OURS.match(d)
                 and "description" not in (p.get("edited") or []))
 
 
@@ -262,7 +332,9 @@ def rewrite(p, model, cache, ask=cloudflare, budget=None):
     source, name = p["description"].strip(), (p.get("name") or "").strip()
     k = key(model, name, source)
     if k in cache:
-        return cache[k]
+        r = cache[k]
+        r["reason"] = check(source, r["output"], name, r.get("name"), p.get("address"))   # the checks may have changed since
+        return r
     if budget is not None:
         if budget[0] <= 0:
             raise Stop("call limit for this run reached")
@@ -273,6 +345,7 @@ def rewrite(p, model, cache, ask=cloudflare, budget=None):
         raise
     except Exception as e:  # one bad answer never stops the run
         return {"model": model, "source": source, "output": "", "name": None, "reason": f"error: {e}"}
+    reply = reply if isinstance(reply, str) else ""
     suggested, text = parse(reply)
     if suggested and norm(suggested) == norm(name):
         suggested = None   # the name it stripped is the one the project already has
@@ -282,7 +355,7 @@ def rewrite(p, model, cache, ask=cloudflare, budget=None):
         suggested = None
     entry = {"model": model, "prompt": PROMPT_VERSION, "source": source, "projectName": name,
              "raw": reply.strip()[:600], "output": text, "name": suggested,
-             "reason": check(source, text, name, suggested),
+             "reason": check(source, text, name, suggested, p.get("address")),
              "at": datetime.date.today().isoformat()}
     cache[k] = entry
     return entry
@@ -297,7 +370,8 @@ def cell(s):
 def dry_run(projects, models, ask=cloudflare, cache_path=CACHE, out=OUT, limit=None, log=print):
     cache = load_cache(cache_path)
     todo = [p for p in projects if eligible(p)]
-    skipped = sum(1 for p in projects if (p.get("description") or "").strip() and not eligible(p))
+    skipped = sum(1 for p in projects if p.get("autoAdded") and "description" in (p.get("edited") or []))
+    ours = sum(1 for p in projects if OURS.match((p.get("description") or "").strip()))
     if limit:
         todo = todo[:limit]
     rows, stopped = [], {}
@@ -325,7 +399,7 @@ def dry_run(projects, models, ask=cloudflare, cache_path=CACHE, out=OUT, limit=N
 
     result = {"builtAt": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
               "prompt": PROMPT_VERSION, "models": models, "stats": stats, "stopped": stopped,
-              "skippedEdited": skipped,
+              "skippedEdited": skipped, "skippedOurs": ours,
               "projects": [{"id": pid, "name": p.get("name"), "source": p["description"],
                             "rewrites": {m: {k: r.get(k) for k in ("output", "name", "reason")} for m, r in rs.items()}}
                            for pid, (p, rs) in by_project.items()]}
@@ -337,7 +411,7 @@ def dry_run(projects, models, ask=cloudflare, cache_path=CACHE, out=OUT, limit=N
     short = {m: m.split("/")[-1] for m in models}
     lines = ["# Description rewrites: dry run (issue 204)", "",
              f"Built {result['builtAt'][:16].replace('T', ' ')} UTC · prompt v{PROMPT_VERSION} · "
-             f"{len(by_project)} projects · {skipped} skipped because you edited the description.", ""]
+             f"{len(by_project)} projects · skipped: {skipped} you edited, {ours} the build wrote itself (short plats).", ""]
     for m in models:
         s = stats[m]
         lines.append(f"- **{short[m]}**: {s['ok']} usable, {s['rejected']} rejected (city text kept)"
