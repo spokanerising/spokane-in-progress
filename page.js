@@ -258,10 +258,38 @@
     addEventListener("scroll", () => { if (Date.now() >= held) mark(); }, { passive: true });
   }
 
+  // Print (issue 235): a Print button, and ?print (the map panel's print
+  // icon opens the page that way) prints as soon as the page has settled.
+  // The foot gets the page's address and the day it was printed.
+  function printing() {
+    const url = (document.querySelector('link[rel="canonical"]') || {}).href || location.href.split("?")[0];
+    const main = document.querySelector(".spage__main") || document.querySelector("main");
+    addEventListener("beforeprint", () => {
+      document.querySelectorAll(".ptable__all").forEach((d) => (d.open = true));   // every permit, folded or not
+      if (!main) return;
+      let line = document.querySelector(".printline");
+      if (!line) {
+        line = document.createElement("p"); line.className = "printline";
+        const foot = document.querySelector("footer.colophon");
+        foot ? foot.before(line) : main.appendChild(line);
+      }
+      const d = new Date();
+      const mon = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."][d.getMonth()];
+      line.textContent = `Printed ${mon} ${d.getDate()}, ${d.getFullYear()}, from ${url.replace(/^https?:\/\//, "")}`;
+    });
+    document.querySelectorAll("[data-print]").forEach((b) => {
+      if (typeof window.print !== "function") return;
+      b.hidden = false;
+      b.addEventListener("click", () => window.print());
+    });
+    if (new URLSearchParams(location.search).has("print")) {
+      history.replaceState(null, "", location.pathname + location.hash);
+      addEventListener("load", () => setTimeout(() => window.print(), 600), { once: true });
+    }
+  }
+
   function start() {
-    wireShare(); pictureBox(); maps(); sectionNav();
-    // Printing shows every permit, folded or not.
-    addEventListener("beforeprint", () => document.querySelectorAll(".ptable__all").forEach((d) => (d.open = true)));
+    wireShare(); pictureBox(); maps(); sectionNav(); printing();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();

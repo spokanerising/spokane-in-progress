@@ -41,12 +41,19 @@
   </div>
 </header>
 
-<main class="article">
+<main class="article nf">
   <p class="kicker">Page not found</p>
   <h1 class="article__hed">There’s nothing at this address</h1>
-  <p class="article__dek">The link may be mistyped, or the page may have moved. Every project tracked by Spokane in Progress is on the map.</p>
-  <p><a class="button notfound__map" href="/">Go to the map</a></p>
-  <p>Looking for a project that used to be here? Projects that leave the city’s records are marked “no longer tracked” rather than removed, so if a link of yours stopped working, <a href="mailto:spokanerising@gmail.com?subject=Broken%20link%20on%20Spokane%20in%20Progress">tell me which one</a>.</p>
+  <p class="article__dek">The link may be mistyped, or the page may have moved. Search for the project you were after, or pick it off the map.</p>
+  <form class="nf__search" id="nf-search" role="search" hidden>
+    <label class="visually-hidden" for="nf-q">Search projects, streets, neighborhoods, developers</label>
+    <input id="nf-q" type="search" placeholder="Search projects, streets, neighborhoods, developers" autocomplete="off" spellcheck="false">
+    <button type="submit" class="button">Search</button>
+  </form>
+  <ul class="nf__results" id="nf-results" aria-live="polite"></ul>
+  <div class="nf__map" id="nf-map"></div>
+  <p class="nf__links"><a class="button notfound__map" href="/">Go to the map</a> <a href="/stats">Stats</a> <a href="/about">About</a> <a href="/glossary">Glossary</a></p>
+  <p class="nf__note">Looking for a project that used to be here? Projects that leave the city’s records are marked “no longer tracked” rather than removed, so if a link of yours stopped working, <a href="mailto:spokanerising@gmail.com?subject=Broken%20link%20on%20Spokane%20in%20Progress">tell me which one</a>.</p>
 </main>
 
 <!-- Phones (issue #45): the app's tab bar. Hidden on wider screens. -->
@@ -63,6 +70,7 @@
   <p class="colophon__links"><a href="/privacy">Privacy</a></p>
 </footer>
 <script src="/theme.js"></script>
+<script src="/notfound.js" defer></script>
 <!-- Cloudflare Web Analytics (cookieless, issue 100). One beacon per page: keep the Pages project's automatic setup off. -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0d8e55f3e15f4e3d9fef71d949e24dc5", "spa": true}'></script>
 <script src="/oops.js"></script>

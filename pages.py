@@ -310,7 +310,8 @@ def page(*, origin, path, title, description, heading, kicker="", main="", aside
 def buttons(map_href, share_title):
     return (f'<div class="sbtns"><a class="sbtn sbtn--ink" href="{e(map_href)}">Open on the map {ARROW}</a>'
             f'<button type="button" class="sbtn" data-share data-title="{e(share_title)}" hidden>Share</button>'
-            '<button type="button" class="sbtn" data-copy hidden>Copy link</button></div>')
+            '<button type="button" class="sbtn" data-copy hidden>Copy link</button>'
+            '<button type="button" class="sbtn" data-print hidden>Print</button></div>')
 
 
 # ---------------------------------------------------------------------------
