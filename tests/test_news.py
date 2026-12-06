@@ -232,6 +232,20 @@ with tempfile.TemporaryDirectory() as tmp:
     state = json.load(open(news.ARCHIVE))
     check(state["The Spokesman-Review"]["finished"], "the archive pass knows when it's done")
 
+    # Your calls in /admin/ (Phase 3): an included story becomes a match, a
+    # rejected one leaves the review list.
+    krem_url = krem[0]["url"]
+    json.dump({"projects": [dict(p, newsApproved=[krem_url]) if p["id"] == "city-b2400924bldc" else p for p in PROJECTS]}, open("projects.json", "w"))
+    news.main(["--rematch"])
+    inc = [x for x in json.load(open(news.MATCHES)) if x["url"] == krem_url]
+    check(inc and inc[0]["tier"] == "included" and "you included it" in inc[0]["why"], f"an included story is a match: {inc}")
+    check(not any(x["url"] == krem_url for x in json.load(open(news.CANDIDATES))), "...and no longer waits for review")
+    json.dump({"projects": [dict(p, newsHidden=[krem_url]) if p["id"] == "city-b2400924bldc" else p for p in PROJECTS]}, open("projects.json", "w"))
+    news.main(["--rematch"])
+    check(not any(x["url"] == krem_url for x in json.load(open(news.CANDIDATES)) + json.load(open(news.MATCHES))), "a rejected story is gone")
+    json.dump({"projects": PROJECTS}, open("projects.json", "w"))
+    news.main(["--rematch"])
+
     # A second day: nothing re-fetched, candidates keep their first-seen date.
     before = len(fetched)
     news.TODAY = date.today() + timedelta(days=1)

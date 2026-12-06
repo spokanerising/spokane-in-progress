@@ -651,10 +651,18 @@ def rematch(index, projects, sources, old_candidates):
     by_name = {o["name"]: o for o in sources["outlets"]}
     first_seen = {(c["project"], c["url"]): c.get("firstSeen", TODAY.isoformat()) for c in old_candidates}
     permits = {pk["id"]: pk["permits"] for pk in pks}
+    # Your calls in /admin/'s News to review (Phase 3): Include and Reject,
+    # saved as edits, reach projects.json with the next build.
+    included = {p["id"]: {canon(u) for u in p.get("newsApproved") or []} for p in projects}
+    rejected = {p["id"]: {canon(u) for u in p.get("newsHidden") or []} for p in projects}
     matches, candidates = [], []
     for url, s in index.items():
         o = by_name.get(s.get("outlet"), {})
         for pid, tier, why in match(s, pks):
+            if url in rejected.get(pid, ()):
+                continue
+            if tier == "possible" and url in included.get(pid, ()):
+                tier, why = "included", why + " (you included it)"
             rec = {"project": pid, "permits": permits[pid], "url": url, "link": s.get("link", url),
                    "headline": s.get("headline", ""), "outlet": s.get("outlet", ""), "date": s.get("date", ""),
                    "tier": tier, "why": why}

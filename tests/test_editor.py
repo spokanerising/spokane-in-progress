@@ -129,6 +129,18 @@ json.dump([{"id": "desc-a", "name": "Cook St Sixplex", "ai": "A new sixplex apar
            {"id": "desc-b", "name": "Riverpoint", "ai": "A new five-story apartment building with 64 homes.", "city": "New 5 Story Apartment Building 64 Residences.", "since": _today},
            {"id": "desc-old", "name": "Old One", "ai": "Old.", "city": "OLD.", "since": "2026-01-01"}],
           open(os.path.join(site, "data", "description-review.json"), "w"))
+# News to review (#15, Phase 3): story A might fit two projects; story B was
+# already rejected for the detailed project, so it doesn't list.
+STORY_A, STORY_B = "https://spokesman.com/stories/2026/may/03/the-dirt-a", "https://spokanejournal.com/articles/9-b"
+detailed["newsHidden"] = [STORY_B]
+json.dump(data, open(os.path.join(site, "projects.json"), "w"))
+json.dump([{"project": "some-project", "permits": [], "url": STORY_A, "link": STORY_A, "headline": "The Dirt: Two projects on Dalke",
+            "outlet": "The Spokesman-Review", "date": "2026-05-03", "tier": "possible", "why": "address 2700 e dalke, in a story whose headline isn't about housing", "firstSeen": _today},
+           {"project": detailed["id"], "permits": [], "url": STORY_A, "link": STORY_A, "headline": "The Dirt: Two projects on Dalke",
+            "outlet": "The Spokesman-Review", "date": "2026-05-03", "tier": "possible", "why": "address 1 n x (headline only)", "firstSeen": _today},
+           {"project": detailed["id"], "permits": [], "url": STORY_B, "link": STORY_B, "headline": "Old news",
+            "outlet": "Spokane Journal of Business", "date": "2026-04-01", "tier": "possible", "why": "address 1 n x", "firstSeen": _today}],
+          open(os.path.join(site, "data", "news-candidates.json"), "w"))
 # Accela exports (issue 158)
 json.dump({"types": {"Commercial Building New": {"records": 1120, "asOf": "2026-12-04"},
                      "SEPA Review": {"records": 151, "asOf": "2026-09-01"}}, "files": {}},
@@ -318,6 +330,8 @@ with sync_playwright() as pw:
     # slot; Remove saves it in newsHidden, and Undo takes that back.
     n = len(posts)
     pg.evaluate("SIPEditor.open(SIPApp.projectById('some-project'))")
+    check(pg.inner_text(".edreview") == "2 stories to review" and pg.get_attribute(".edreview", "href") == "/admin/?f=news",
+          "the map counts stories waiting in /admin/")
     rows = pg.locator(".edauto__item")
     check(rows.count() == 2 and "The Dirt: Townhomes on Dalke" in rows.first.inner_text(), "automatic links listed")
     rows.first.locator("[data-keep]").click()
@@ -741,17 +755,17 @@ with sync_playwright() as pw:
 
     # To review (issues 124, 145): one table, grouped by what to decide.
     heads = pg.eval_on_selector_all("#cands .admin__grouphead button", "bs => bs.map(b => b.textContent.trim())")
-    check(heads == ["Unit updates 1", "Part of a project on the map? 2", "Ready to approve 1", "Checklist differences 1", "Missing reports 2",
+    check(heads == ["Unit updates 1", "Part of a project on the map? 2", "Ready to approve 1", "Checklist differences 1", "News to review 2", "Missing reports 2",
                     "Added from a contract 2", "Would publish on their own 1", "AI descriptions 2", "No pin yet 2", "Edits that point nowhere 1", "Fix a file 1"], heads)
     chips = pg.eval_on_selector_all("#chips [data-f]", "bs => bs.map(b => b.dataset.f)")
-    check(chips == ["all", "units", "part", "likely", "sepa", "reports", "contract", "sure", "desc", "pin", "orphan", "fix"], chips)
+    check(chips == ["all", "units", "part", "likely", "sepa", "news", "reports", "contract", "sure", "desc", "pin", "orphan", "fix"], chips)
     pg.click('#chips [data-f="part"]')
     shown = pg.eval_on_selector_all("#cands .admin__group", "gs => gs.filter(g => g.offsetParent).map(g => g.dataset.group)")
     check(shown == ["part"] and pg.get_attribute('#chips [data-f="part"]', "aria-pressed") == "true", f"a chip filters {shown}")
     pg.click('#chips [data-f="all"]')
     check("Dry run" in pg.inner_text("#cands") and "around Dec. 16" in pg.inner_text("#cands"), "dry run said")
     check(pg.locator("text=Unplaced File").is_hidden(), "fix a file starts closed")
-    check(pg.inner_text("#n-needs") == "13" and pg.inner_text("#s-needs") == "to decide · plus 1 that would publish, 2 AI descriptions to check", (pg.inner_text("#n-needs"), pg.inner_text("#s-needs")))
+    check(pg.inner_text("#n-needs") == "15" and pg.inner_text("#s-needs") == "to decide · plus 1 that would publish, 2 AI descriptions to check", (pg.inner_text("#n-needs"), pg.inner_text("#s-needs")))
     kodiak = pg.locator('#cands tr[data-key="B2503736BLDC"]')
     check("Part of Dalke Commons?" in kodiak.text_content() and "Kodiak Lacey Townhouses" in kodiak.text_content(), kodiak.text_content())
     check(pg.locator("#d-B2503736BLDC").is_hidden(), "details start closed")
@@ -777,7 +791,7 @@ with sync_playwright() as pw:
     check(sent["name"] == "Khinda 4-unit Apartments" and sent["permits"] == "B2610907BLDC" and sent["parcelId"] == "35084.1234"
           and sent["units"] == 3 and sent["status"] == "Approved" and sent["statusUpdated"] == "2026-07-27"
           and sent["sourceUrls"] == ["https://example.gov/r.pdf"], f"approve sent {sent}")
-    check(pg.inner_text("#n-needs") == "13" and pg.inner_text("#s-needs") == "to decide · plus 2 AI descriptions to check", "approving a dry-run row counts down 'would publish'")
+    check(pg.inner_text("#n-needs") == "15" and pg.inner_text("#s-needs") == "to decide · plus 2 AI descriptions to check", "approving a dry-run row counts down 'would publish'")
     pg.click('[data-act="merge"][data-key="B2503736BLDC"]')
     pg.wait_for_function("document.querySelector('tr[data-key=B2503736BLDC]').classList.contains('is-done')")
     check(posts[-1]["project"] == "some-project" and posts[-1]["set"] == {"addPermits": ["B2503736BLDC", "B2503879BLDR"]},
@@ -876,6 +890,22 @@ with sync_playwright() as pw:
                         "note": "Kept my unit count over the city's 52"}, f"keep sent {posts[-1]}")
     check(pg.inner_text('#chips [data-f="units"] b') == "0", "the chip counts it down")
 
+    # News to review (#15, Phase 3): one story, a row per project; Include and
+    # Reject save the project's whole list, with the old one as "was".
+    rows = pg.locator("#news-rows tr")
+    check(rows.count() == 2 and pg.locator("#news-rows td[rowspan='2']").count() == 1 and "Old news" not in pg.inner_text("#news-rows"),
+          "a story shows once for both projects; a rejected one doesn't list")
+    pg.locator("#news-group").screenshot(path=os.path.join(SHOTS, "admin-news.png"))
+    pg.click(f'[data-include="n:some-project:{STORY_A}"]')
+    pg.wait_for_function("document.querySelector('#news-rows tr').classList.contains('is-done')")
+    check(posts[-1]["set"] == {"newsApproved": [STORY_A]} and posts[-1]["was"] == {"newsApproved": []} and posts[-1]["project"] == "some-project",
+          f"include sent {posts[-1]}")
+    pg.click(f'[data-reject="n:{detailed["id"]}:{STORY_A}"]')
+    pg.wait_for_function("document.querySelectorAll('#news-rows tr.is-done').length === 2")
+    check(posts[-1]["set"] == {"newsHidden": [STORY_B, STORY_A]} and posts[-1]["was"] == {"newsHidden": [STORY_B]},
+          f"reject keeps the earlier rejection {posts[-1]}")
+    check(pg.inner_text('#chips [data-f="news"] b') == "0", "the news chip counts down")
+
     # AI descriptions (issue 204): the rewrite over the city's text; Looks right
     # just clears it here; Use city text saves the city's words as your edit.
     rows = pg.inner_text("#desc-rows")
@@ -892,7 +922,7 @@ with sync_playwright() as pw:
     pg.reload()
     pg.wait_for_selector('tr[data-key="B2610907BLDC"]')
     pg.wait_for_selector("#rep-rows tr.is-done", state="attached")   # the report list loads after the permits
-    check(pg.locator("tr.is-done").count() == 12 and "Skipped" in pg.inner_text('tr[data-key="B25M0067PDEV"]'), f"done rows stay done after a reload {pg.eval_on_selector_all('tr.is-done', 'rs => rs.map(r => r.dataset.key || r.id || r.parentNode.id)')}")
+    check(pg.locator("tr.is-done").count() == 14 and "Skipped" in pg.inner_text('tr[data-key="B25M0067PDEV"]'), f"done rows stay done after a reload {pg.eval_on_selector_all('tr.is-done', 'rs => rs.map(r => r.dataset.key || r.id || r.parentNode.id)')}")
     pg.evaluate("localStorage.removeItem('sip-admin-done')")
     pg.evaluate("localStorage.setItem('sip-editor', '1')")
     pg.goto(f"{SITE}/admin/")

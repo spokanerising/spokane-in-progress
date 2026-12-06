@@ -5,6 +5,9 @@ data/news-matches.json. This step, run by build.py after the edits, picks
 which of those appear on each project:
 
 - Hand-entered links (the editor's three slots, `news`) always show.
+- Links you included from /admin/'s News to review (`newsApproved`) come
+  next. Until the morning news run files them as matches, they're found in
+  data/news-candidates.json, so an Include shows on the next build.
 - Automatic links fill the rest, up to five links in all, newest first.
 - A link removed in the editor (`newsHidden`) never comes back.
 - No duplicates: addresses are compared without tracking codes, www. or a
@@ -21,16 +24,23 @@ import os
 from news import canon
 
 MATCHES = os.path.join("data", "news-matches.json")
+CANDIDATES = os.path.join("data", "news-candidates.json")
 MAX_LINKS = 5
 MAX_TV = 1
 
 
-def apply(projects, path=MATCHES):
+def load(path):
     try:
         with open(path, encoding="utf-8") as handle:
-            matches = json.load(handle)
+            return json.load(handle)
     except FileNotFoundError:
-        matches = []
+        return []
+
+
+def apply(projects, path=MATCHES, candidates_path=CANDIDATES):
+    matches = load(path)
+    approved = {(p["id"], canon(u)) for p in projects for u in p.get("newsApproved") or []}
+    matches += [c for c in load(candidates_path) if (c.get("project"), canon(c.get("url") or "")) in approved]
     ids = {p["id"] for p in projects}
     by_permit = {}
     for p in projects:
@@ -49,7 +59,10 @@ def apply(projects, path=MATCHES):
         room = MAX_LINKS - len(hand)
         seen = {canon(n["url"]) for n in hand} | {canon(u) for u in p.get("newsHidden") or []}
         out, tv = [], 0
-        for m in sorted(found.get(p["id"], []), key=lambda m: m.get("date") or "", reverse=True):
+        mine = {canon(u) for u in p.get("newsApproved") or []}
+        ranked = sorted(found.get(p["id"], []), key=lambda m: m.get("date") or "", reverse=True)
+        ranked.sort(key=lambda m: canon(m.get("url") or "") not in mine)   # yours first, newest first within each
+        for m in ranked:
             key = canon(m.get("link") or m.get("url") or "")
             if len(out) >= room or not key or key in seen or (m.get("tv") and tv >= MAX_TV):
                 continue
