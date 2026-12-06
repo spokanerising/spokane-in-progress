@@ -1,0 +1,807 @@
+[
+ {
+  "id": "city-b24m0105pdev",
+  "name": "007 Project",
+  "ai": "A two-level parking garage addition over a 90 x 100 ft parking lot, with apartments/condos above the two-story garage.",
+  "city": "007 Project The current parking lot is roughly 90 x 100 ft, and we would like to put a 2 leveled parking garage above that along with apartments/condos above the 2-story garage addition.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2607148bldr",
+  "name": "1027 W 10th Ave Duplex",
+  "ai": "A duplex remodel including electrical, plumbing, a new heating system, insulation, drywall, and roofing.",
+  "city": "Duplex remodel Install of electrical, plumbing, new heating system, insulation, drywall and roofing.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2516447bldr",
+  "name": "104 W 19th Ave House + ADU",
+  "ai": "A new house with an ADU.",
+  "city": "A new house with an accessory dwelling unit.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2510687bldr",
+  "name": "1352 S Lindeke St Duplex",
+  "ai": "A new duplex.",
+  "city": "New Duplex.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2607209bldr",
+  "name": "1515 E Cataldo Ave Duplexes",
+  "ai": "A new four-bedroom, four-bathroom residential duplex with a covered entry.",
+  "city": "New 4 Bedroom, 4 Bathroom Residential Duplex with covered entry.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b25m0026pdev",
+  "name": "15th & Helena Townhomes (Duplexes)",
+  "ai": "Construction of two townhouse-style duplexes with associated storm drainage facilities and wet and dry utilities.",
+  "city": "Construction of two, townhome style duplexes with associated storm drainage facilities and wet & dry utilities.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2511463bldr",
+  "name": "15th Ave Duplexes",
+  "ai": "Two new duplexes, each with four bedrooms, one with an uncovered deck and one with a covered entry area.",
+  "city": "New Duplex - URBAN EMPIRE HOMES LLC 4 Bedroom New Duplex with uncovered deck. New Duplex - URBAN EMPIRE HOMES LLC 4 Bedroom New Duplex with covered entry area.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b25m0017pdev",
+  "name": "15th Ave Townhouses",
+  "ai": "A new construction of four three-story townhouses.",
+  "city": "New construction of four (4), three-story townhouse units.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2515824bldr",
+  "name": "2020 E Heroy Ave Duplex",
+  "ai": "A new duplex.",
+  "city": "New Duplex - Owner Builder.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2602761bldr",
+  "name": "2226 W York Ave Duplex",
+  "ai": "A new duplex at 2230 & 2232 W York Ave. added to the rear yard of an existing residence.",
+  "city": "New Duplex- 2230 & 2232 W York Ave. Duplex added to the rear yard of an existing residence. The scope of work includes full construction and site development as depicted in the plans and specifications.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2520929bldr",
+  "name": "2311 E Hartson Duplex",
+  "ai": "A new duplex apartment building with six bedrooms, two homes, a covered entry area, and air conditioning.",
+  "city": "New 6 Bedroom Duplex - Apartment building 2 units with, covered entry area, and air conditioning.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2615612bldr",
+  "name": "2502 W Courtland Ave Duplex",
+  "ai": "A new duplex with four bedrooms, a garage, an unfinished basement, a covered entry area, and air conditioning.",
+  "city": "New Duplex - CHECK BUILDER STATUS 4 Bedroom New Duplex with garage, unfinished basement, covered entry area, and air conditioning.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2321443bldr",
+  "name": "2609 E Wabash Ave Duplex",
+  "ai": "A new six-bedroom duplex with a bonus room and air conditioning.",
+  "city": "New Duplex - Owner Builder 6 Bedroom New Duplex with bonus room, and air conditioning. OWNER-BUILDER: CANNOT SELL WITHIN YEAR OF ISSUANCE.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2516203bldr",
+  "name": "2935 W 18th Ave Duplex",
+  "ai": "A new duplex.",
+  "city": "New Duplex - Owner Builder.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2512951bldr",
+  "name": "3001 E 36th Ave Duplex",
+  "ai": "A new duplex.",
+  "city": "New Duplex - OPN CAPITAL LLC.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2604346bldr",
+  "name": "3116 W 18th Ave Duplex",
+  "ai": "A new duplex apartment building with six bedrooms, two homes, a garage, a covered entry area, and air conditioning.",
+  "city": "New 6 Bedroom Duplex - Apartment building 2 units with garage, covered entry area, and air conditioning.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2517162bldr",
+  "name": "3196 E 10th Ave Duplex",
+  "ai": "A new six-bedroom duplex apartment building with two homes, a garage, a covered deck, a covered entry area, and air conditioning.",
+  "city": "New 6 Bedroom Duplex - Apartment building 2 units with garage, covered deck, covered entry area, and air conditioning.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2604501bldc",
+  "name": "3203 E 27th Ave",
+  "ai": "Two new three-story apartment buildings, one with 12 homes and one with 10 homes.",
+  "city": "New 3 story, 12 unit apartment building. New 3 story, 10 unit apartment building.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2516743bldr",
+  "name": "324 E 10th Ave Townhomes",
+  "ai": "A new townhouse.",
+  "city": "New townhouse.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2406272bldr",
+  "name": "3312 E 9th Ave Duplex",
+  "ai": "A new detached duplex with eight bedrooms. Each home has an attached garage, uncovered deck, covered entry area, and air conditioning.",
+  "city": "New Duplex - Detached Building with 2 units -SUPERIOR HOMES INC 8 Bedroom New Duplex - detached building with 2 units. Each unit has an attached garage, uncovered deck, covered entry area, and air conditioning. Separate permits required for any electrical, mechanical, or plumbing work.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2604790bldr",
+  "name": "3321 W 4th Ave Duplex",
+  "ai": "A new three-bedroom detached single-family house with a garage and air conditioning.",
+  "city": "New 3 Bedroom SFR - One family house detached with garage, and air conditioning.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2602760bldr",
+  "name": "380 E 8th Ave Duplex",
+  "ai": "A new detached duplex in the rear yard of an existing residence, including site developments.",
+  "city": "New Duplex - detached- 382 E 8th Ave Unit A & B-URBAN EMPIRE HOMES LLC The construction of Duplex in the rear yard of an existing residence. The scope includes construction and site developments as depicted in the plans and specifications.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2514195bldr",
+  "name": "3921 E 32nd Ave Duplex",
+  "ai": "A new duplex.",
+  "city": "New Duplex - Owner Builder.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b26m0099pdev",
+  "name": "4111 Longfellow Multifamily",
+  "ai": "Phase 1 includes installing 145ft and placing four homes while the existing manufactured home remains and the current shop is removed. A possible second phase would remove the manufactured home and add two to four additional homes.",
+  "city": "4111 Longfellow Multifamily Install 145ft and place 4 houses in phase 1 while the existing manufactured home remains. Remove shop currently on property. A possible second phase would remove the existing manufactured home and add 2-4 additional homes.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2616976bldr",
+  "name": "4332 W Indian Trail Rd Duplex",
+  "ai": "A new duplex with eight bedrooms, a garage, a finished basement, and air conditioning.",
+  "city": "New 8 Bedroom Duplex with garage, finished basement, and air conditioning.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b26m0095pdev",
+  "name": "4406 W Indian Trail Multifamily",
+  "ai": "A new 4- to 6-unit multifamily development to replace a structure destroyed by the Complex Fires.",
+  "city": "OT-FIRE-26 4406 W Indian Trail Multi-Family Build a new 4 to 6 unit development to replace a structure destroyed by the Complex Fires.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b24m0116pdev",
+  "name": "4th & Crest Duplexes",
+  "ai": "Four new two-story duplexes with two bedrooms, detached garages, outdoor space, and two ADUs.",
+  "city": "4th & Crest Duplexes Our vision for 4th & Crest is for 2 bedroom, 2-story duplexes, four total, to include detached garages and outdoor space for residents. The outdoor space will provide a gathering place for neighbors with sustainable landscape. The plan will also include 2 ADUs. We imagine the units to blend with the neighborhood architecture to provide tasteful, comfortable homes.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2617887bldr",
+  "name": "5204 S Falcon Point Ct House + ADU",
+  "ai": "A new six-bedroom single-family house with an attached ADU and air conditioning.",
+  "city": "New SFR and attached ADU - One family house detached with attached ADU 6 Bedroom New SFR and attached ADU - One family house detached with attached ADU with, and air conditioning.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b24m0032pdev",
+  "name": "528 East 2nd Residences",
+  "ai": "Site preparation and installation of four 3-bedroom, 2-bath manufactured homes.",
+  "city": "528 East 2nd Residences Site preparation and installation of four 3-bedroom 2 bath manufactured homes.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b24m0145pdev",
+  "name": "5th Avenue Fourplex",
+  "ai": "A new fourplex.",
+  "city": "1830 E 5th Fourplex New construction. Fourplex.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b25m0094pdev",
+  "name": "619 S Cedar Apartments",
+  "ai": "A new 20-home multifamily building with four stories above grade.",
+  "city": "New 20 Unit Multifamily Building, 4 stories above grade.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2419730bldc",
+  "name": "717 W Spofford",
+  "ai": "A new 1,952 sq. ft. duplex with garages, A/C, and covered decks, built on a lot with a separate triplex.",
+  "city": "New 1952 sq. ft. Duplex with garages, A/C and covered decks. (Being built on lot with a separate triplex)",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b25m0006pdev",
+  "name": "720 S Lincoln Place Duplex to Triplex Conversion",
+  "ai": "A change of use to convert the unfinished basement of a duplex into a separate unit, creating a triplex.",
+  "city": "720 S Lincoln Place Duplex to Triplex COU Convert unfinished basement of duplex into a separate unit (triplex).",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2601049bldr",
+  "name": "803 E Nora Ave",
+  "ai": "A change of use from a single-family house to a duplex. The project includes updating the house with egress compliant windows, stairs, and finishes, plus adding a second unit in the basement with two bedrooms, a kitchen, a restroom, and egress windows.",
+  "city": "COU SFR to DUPLEX-Owner Builder COU SFR to DUPLEX - Update Residential House with egress compliant windows, stairs, update finishes throughout. Add 2nd unit in the basement, 2 bedrooms, kitchen, restroom and egress windows.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2609463bldr",
+  "name": "8514 N Orchard Ct Duplex",
+  "ai": "A new six-bedroom duplex with a garage, an uncovered deck, a covered deck, a covered entry area, and air conditioning.",
+  "city": "New Duplex - Owner Builder 6 Bedroom New Duplex with garage, uncovered deck, covered deck, covered entry area, and air conditioning.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b24m0148pdev",
+  "name": "914 W Nora Townhouses",
+  "ai": "Removal of an existing residence to construct two new townhouses with parking.",
+  "city": "914 W Nora Townhouses Remove existing residence, construct new townhouses (2) with parking.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2417372bldr",
+  "name": "938 E Nora Ave Duplex",
+  "ai": "A new six-bedroom duplex with a covered deck and air conditioning.",
+  "city": "New Duplex 6 Bedroom New Duplex with covered deck, and air conditioning.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b24m0146pdev",
+  "name": "Baldwin Apartments",
+  "ai": "A combination of three existing parcels, demolition of existing buildings, and construction of two apartment buildings on the three parcels.",
+  "city": "Baldwin Apartments Combine 3 existing parcels, demo existing buildings on the parcels, construct two apartment buildings on the 3 parcels.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2508146bldr",
+  "name": "Becirovic Short Plat",
+  "ai": "A short plat dividing parcel 35342.1121 into two parcels and splitting a duplex under construction into two homes. The new duplex includes six bedrooms, a garage, a covered deck, and air conditioning.",
+  "city": "New Duplex - Owner Builder 6 Bedroom New Duplex with garage, covered deck, and air conditioning. Becirovic Short Plat Dividing parcel 35342.1121 into 2 parcels, and splitting the currently under construction duplex into 2 units.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b25m0046pdev",
+  "name": "Boone Duplex",
+  "ai": "A conversion of an existing law office building into a residential duplex.",
+  "city": "Boone Duplex Uptic Studios will develop the existing law office building into a residential duplex.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b24m0057pdev",
+  "name": "Boone Townhomes",
+  "ai": "Four fee simple townhouses at 1804 Boone.",
+  "city": "1804 Boone 4 fee simple homes/townhouses.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2422146bldc",
+  "name": "Bosewell Fourplex",
+  "ai": "A new two-story fourplex apartment building with 5,122 sq. ft.",
+  "city": "Boswell 4-Plex New 2 story 5,122 sq. ft. apartment building.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2402843bldc",
+  "name": "Broadway Apartments",
+  "ai": "A new three-story multifamily building with 18 homes, parking, and site improvements.",
+  "city": "New Construction of a 3-story type VB R-2 Multi-Family building (18 dwelling units) with parking and other site improvements.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b24m0151pdev",
+  "name": "Buckeye Townhouses",
+  "ai": "Five townhouses with single car garages and alley access.",
+  "city": "Buckeye Townhouses 5 townhouses with single car garages and alley access.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2500228bldc",
+  "name": "Buth Townhouses",
+  "ai": "Four new townhouse buildings with 12 homes, including a four-unit building, a duplex with four bedrooms, a garage, a covered deck, a covered entry area, and air conditioning, and a three-unit townhouse.",
+  "city": "Buth Townhouses 4 New Townhouses, 2 stories above grade. All trade permits to be pulled separately. New Duplex - BUILDING A - OWNER/BUILDER 4 Bedroom New Duplex with garage, covered deck, covered entry area, and air conditioning. New 3 Unit Townhouse - BUILDING B - OWNER/BUILDER 3 Unit Townhouse. Signature Holdings Townhomes New construction 4-unit under new codes. Buth Townhouses 4 new townhouse buildings, 12 units total.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b25m0025pdev",
+  "name": "Byers Townhome Development",
+  "ai": "Construction of two fourplex apartment buildings and a carport.",
+  "city": "Byers Townhome Development Construction of two 4-plex apartment buildings and a carport.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b24m0099pdev",
+  "name": "Cancer Can't Lodge",
+  "ai": "A new 20-unit building with 10 homes for short-term patient housing and 10 rental homes to be leased to hospitals.",
+  "city": "The construction of a new 20 unit building that will provide increased access for oncology patients' access to housing during cancer treatment in Spokane. Ten units will be used for short term housing for patients while the other ten units will be rentals intended to be leased to hospitals.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b24m0152pdev",
+  "name": "Casa Mia",
+  "ai": "A new construction of 12 to 13 apartment homes, including a mix of single-story homes and townhouses with one and two bedrooms.",
+  "city": "New construction of 12 - 13 apartment units with a mix of single story and townhouses consisting of one and two bedrooms. The design is centered around the Casa Grande with amenities for the residents of the complex with both indoor and outdoor spaces.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b24m0129pdev",
+  "name": "CDA Fourplex",
+  "ai": "A two-level fourplex building.",
+  "city": "Coeur d' Alene Fourplex Two-level fourplex building.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b25m0002pdev",
+  "name": "Chestnut St Apartments",
+  "ai": "A nine-unit walk-up apartment building.",
+  "city": "Nine-unit walk-up style apartment building.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b24m0052pdev",
+  "name": "Cleveland Multifamily",
+  "ai": "A new six-unit apartment building with onsite wet and dry utilities and storm drainage facilities.",
+  "city": "Cleveland Multi-Family 6-unit apartment building with associated onsite wet and dry utilities and storm drainage facilities.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b26m0006pdev",
+  "name": "Cleveland Townhomes",
+  "ai": "A subdivision of seven lots into 19 townhouses.",
+  "city": "Cleveland Townhomes Subdivision of seven lots into 19 townhouse units.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b26m0109pdev",
+  "name": "Cook St Sixplex",
+  "ai": "A new sixplex apartment building.",
+  "city": "Cook St 6-Plex New 6-Plex apartment building.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b25m0086pdev",
+  "name": "Cottage Homes",
+  "ai": "Development and construction of eight cottage style homes.",
+  "city": "Cottage Homes Development and construction of 8 cottage style homes.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b25m0061pdev",
+  "name": "Courtland Cottages",
+  "ai": "A triplex to be built on bare land.",
+  "city": "Courtland Cottages Develop and build triplex on bare land.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b23m0059pdev",
+  "name": "Crescent Building COU",
+  "ai": "A change of use to develop five floors of multifamily homes, including 21 homes on each of floors 3 and 4, and 15 homes on each of floors 5, 6, and 7.",
+  "city": "The proposed project is to redevelop the interior of the Crescent Building with the exterior facade remaining unchanged due to its historical significance with minor modifications if necessary and acceptable. From a preliminary perspective, the project proposes the development of 5 floors of multifamily units with 21 units on each of Floors 3 and 4, and 15 units on each of floors 5, 6, and 7. The project may include converting the existing unoccupied basement into a parking garage specifically for the proposed residential use with the intent to utilize the existing elevator that services all floors of the building. The existing bathrooms located in the unoccupied basement will be removed.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b24m0094pdev",
+  "name": "Dalton Avenue Townhouses",
+  "ai": "Several groups of attached townhouses.",
+  "city": "Dalton Road Townhomes Several groups of attached townhomes.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2609293bldr",
+  "name": "Decatur Ave & Adams St Townhomes",
+  "ai": "A new six-bedroom duplex with a covered entry area and air conditioning.",
+  "city": "New Duplex - Owner Builder 6 Bedroom New Duplex with, covered entry area, and air conditioning.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b26m0042pdev",
+  "name": "Desmet Student Housing",
+  "ai": "A boundary line adjustment, demolition of existing residential structures and site elements, utility installation, site grading, and construction of new townhouse-style multifamily dwellings.",
+  "city": "This project will include but is not limited to: Boundary line adjustments of existing parcels, demolition of existing residential structures and site elements on existing northern properties, preparation and installation of new utilities, new site grading, construction of new townhouse style multi-family dwellings.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2605678bldr",
+  "name": "Duplex",
+  "ai": "A new duplex with four bedrooms.",
+  "city": "New Duplex Duplex with 4 bedrooms.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2515144bldr",
+  "name": "E Princeton Duplexes",
+  "ai": "A new six-bedroom duplex.",
+  "city": "New Duplex 6 bedroom Duplex.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b24m0087pdev",
+  "name": "East 8th Infill Housing",
+  "ai": "New infill housing of approximately 5000gsf on an R1 zoned lot with an existing single-family house, consisting of attached townhouse style apartments.",
+  "city": "East 8th Infill Housing New infill housing of approximately 5000gsf on a R1 zoned lot with an existing single-family home. Attached housing (townhouse style apartments) construction type V-B and governed by the IRC; non-sprinklered.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b26m0091pdev",
+  "name": "F Street Multifamily",
+  "ai": "New construction of a multifamily building with six to eight homes.",
+  "city": "F Street Multi Family New construction 6-8 units, whatever density will allow.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b25m0096pdev",
+  "name": "Falls Ave Multifamily",
+  "ai": "Two new three-story multifamily buildings with 10 homes and parking, including a six-home building along Falls Ave. and a four-home building along Ohio St.",
+  "city": "Falls Ave Multi-Family - Building A New 3 - story apartment building with parking and site work. 6 units. Falls Ave Multi-Family - Building B New 3 - story apartment building with parking and site work. 6 units. Falls Ave Multi-Family Two (2) new 3-story multi-family buildings with a total of 10 dwelling units associated parking. Building A (along Falls) would have 6 units and Building B (along Ohio) would have 4 uits.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2500821bldc",
+  "name": "Falls Tower",
+  "ai": "A new multifamily residential building with 12 stories above grade, one partial level below grade, and 36 homes.",
+  "city": "Falls Tower New multifamily residential building with 12 stories above grade, 1 partial level below grade, 36 residential units.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b24m0130pdev",
+  "name": "Ford Apartments",
+  "ai": "A six-unit walk-up apartment building with associated open space, where an existing single-family house remains.",
+  "city": "Ford Apartments 6-unit walk-up style apartment building with associated open space, existing single-family residence to remain - short plat is in the works.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b26m0022pdev",
+  "name": "Fourplex",
+  "ai": "A new fourplex multifamily building with four 2BR homes of approximately 900 sq. ft. each, a studio ADU of approximately 560 sq. ft., and a 2-car detached garage.",
+  "city": "1320 W 12th Ave 4-Plex New construction of a 4-unit multi-family building (4x 2BR, ~900SF each) with studio ADU (~560SF) and 2-car detached garage on R-2 zoned lot within the Cannon Streetcar Suburb Historic District. Lot was recently segmented from 1125 S Cedar St.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b24m0098pdev",
+  "name": "Frederick Ave Duplex/ADU",
+  "ai": "A new duplex located on the north side of the existing dwelling.",
+  "city": "Frederick Ave Duplex/ADU We are proposing to add a small duplex to the existing site. It would be located in the north side of the existing dwelling.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2612084elec",
+  "name": "Frequency Apartments",
+  "ai": "A new drive-through restaurant.",
+  "city": "New drive through restaurant.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b25m0021pdev",
+  "name": "Garden Springs",
+  "ai": "A new R-2 housing project with four stories of R-2 residential, one below-grade parking level, one on-grade parking level, and a building lobby, plus site improvements to create a campus with an existing adjacent office building.",
+  "city": "Garden Springs Housing Construction of a R-2 housing project composed of one below grade parking level, one on grade parking level and building lobby, and 4 stories of R-2 residential. Site development includes site improvements to create a \"campus\" with existing adjacent office building.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b25m0103pdev",
+  "name": "Grove on Grand",
+  "ai": "A boundary line adjustment of three parcels to build three sixplexes with 18 parking spaces.",
+  "city": "Grove On Grand Lot boundary adjustment of 3 parcels, then building three sixplexes similar to recent project at 1517 S Grand Blvd, 18 parking spaces.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b25m0035pdev",
+  "name": "Habitat for Humanity Riverton",
+  "ai": "A unit lot subdivision with five proposed lots and one meter per lot. Phase 1 includes two duplexes with zero lot lines on lots B, C, D, and E, plus a 4” or 6” public water main installation on Fiske St.",
+  "city": "Habitat for Humanity Riverton A unit lot subdivision project with 5 lots proposed. One meter is proposed per lot. The project will require a 4” or 6” public water main installation in Fiske St. Lots B, C, D, and E will be built in phase 1 and will consist of 2 duplexes with zero lot lines (4 units constructed total). Lot A will be built at a future date when financing options become available.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2614510bldc",
+  "name": "Hamilton Triplex",
+  "ai": "A new three-story triplex with site improvements.",
+  "city": "Hamilton Triplex New 3 story triplex with site improvements.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2512924bldc",
+  "name": "Hatch Gardens",
+  "ai": "A new four-story multifamily apartment building with 47 homes and a fire suppression system.",
+  "city": "New 4 story 47 unit multifamily apartment building with a fire suppression system.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b21m0114pdev",
+  "name": "Hifumi-en Housing",
+  "ai": "Demolition of an existing building and construction of a new two-story, 100% affordable residential building with 60 one-bedroom homes, residential-related spaces, and exterior spaces.",
+  "city": "Pre-Development Conference - DEMOLITION OF EXISTING BUILDING; CONSTRUCTION OF NEW 2-STORY, 100% AFFORDABLE HOUSING RESIDENTIAL BUILDING WITH 60 1-BEDROOM LIVING UNITS, RESIDENTIAL-RELATED SPACES (LEASING/OFFICE, COMMON AREAS, UTILITY ROOMS, LAUNDRY), AND EXTERIOR SPACES (OPEN COURTYARD, PARKING STALLS/DRIVE AISLES, PEDESTRIAN WALKWAYS, LANDSCAPING).",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b24m0035pdev",
+  "name": "Illinois Assisted Living Conditional Use Permit",
+  "ai": "A conditional use permit to construct one 16-bed enhanced service facility and one 72-bed enhanced adult residential care building.",
+  "city": "Illinois Assisted Living Conditional Use Permit Conditional Use Permit to construct one, 16-bed Enhanced Service Facility and one 72-bed Enhanced Adult Residential Care building.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b26m0019pdev",
+  "name": "Indiana Devleopment Triplexes",
+  "ai": "A triplex is being built on each lot at 910 and 914 Indiana.",
+  "city": "910 & 914 Indiana Development Building a triplex on each lot.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b25m0100pdev",
+  "name": "Indiana Terrace",
+  "ai": "Two new fourplexes on three lots.",
+  "city": "Indiana Terrace We want to build two new 4-plexes on 3 lots we currently own.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b24m0013pdev",
+  "name": "Kodiak Lacey Fourplexes",
+  "ai": "A unit lot subdivision of an existing lot to build a fourplex on each lot with a shared driveway down the center.",
+  "city": "Kodiak Lacey Townhouses Subdivision of existing lot. Build a 4-plex on each lot with shared driveway down the center.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b25m0052pdev",
+  "name": "Latinos En Spokane Cultural Center and Housing",
+  "ai": "A rezone from Light Industrial to Planned Industrial for the future development of a 30,000 sq. ft. building including housing, offices, and community space.",
+  "city": "Latinos En Spokane Cultural Center and Housing Rezone from Light Industrial to Planned Industrial. Future development of a 30,000sf building including housing, offices, and community space.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b24m0121pdev",
+  "name": "Lee St Apartments",
+  "ai": "A new 14-home apartment building with parking and open space.",
+  "city": "Lee St Apartments New 14-unit apartment building with parking and open space.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b24m0021pdev",
+  "name": "Madison/Sharp Multifamily",
+  "ai": "A new four-story apartment building with 20 homes.",
+  "city": "New 4 story apartment building. 20 Units.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b24m0138pdev",
+  "name": "Mani Duplexes",
+  "ai": "New construction of two duplexes.",
+  "city": "Mani Duplex New construction, 2 duplexes.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b26m0034pdev",
+  "name": "McKinley School Conversion",
+  "ai": "A renovation of the existing McKinley School building into 29 homes and a main floor retail use, plus three new buildings and site work.",
+  "city": "McKinley School TI Renovation of the existing McKinley School building into 29 apartment units and a main floor retail use. Staff Comment: Site plan reflects 3 new buildings and site work in addition to the remodel. Future phase.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b24m0056pdev",
+  "name": "Misty Townhomes",
+  "ai": "A Cataldo unit lot subdivision and short plat for fee simple lots.",
+  "city": "Cataldo Unit Lot Subdivision Short plat - fee simple lots.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b24m0058pdev",
+  "name": "Misty Townhomes",
+  "ai": "A phased development of four lots with multiple townhouses, including one eight-unit building, two three-unit buildings, and one duplex.",
+  "city": "Misty Townhomes Four lots with multiple townhomes to be built as a phased development: One (1) 8-unit building; two (2) 3-unit buildings; and one (1) duplex.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b25m0091pdev",
+  "name": "Moody Apartments",
+  "ai": "A new three-story apartment building with 24 homes and attached amenity space, a leasing office, and bike storage.",
+  "city": "New 24 unit apartment building and attached amenity space with leasing office and bike storage. This building will be 3 stories above grade.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b24m0053pdev",
+  "name": "Mt. Vernon Multifamily",
+  "ai": "A new six-unit apartment building with onsite wet and dry utilities and storm drainage facilities.",
+  "city": "Mt Vernon Multi-Family 6-unit apartment building with associated onsite wet & dry utilities and storm drainage facilities.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2619205bldr",
+  "name": "New Basement Bathrooms in Duplex (1 per unit)",
+  "ai": "Installation of new basement bathrooms in a duplex, with one bathroom per home.",
+  "city": "New Basement Bathrooms in Duplex (1 per unit) - Owner builder Basement Bathrooms in Duplex (1 per unit) - Owner builder.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b25m0039pdev",
+  "name": "Nightmares on Elm Street",
+  "ai": "Development of three townhouses on the subject lot.",
+  "city": "Nightmares on Elm Street Develop three townhouses on subject lot.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2322189bldc",
+  "name": "NODO Sinto",
+  "ai": "A new three-story multifamily building with 24 homes, parking, and site improvements.",
+  "city": "NODO Sinto New 3 story multi-family building with parking and other site improvements. 24 dwelling units.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b24m0096pdev",
+  "name": "Nonstop Tri-Plex",
+  "ai": "A project to add a 300 sq. ft. primary suite to the existing house and three two-story homes of approximately 1,200 sq. ft. each to the backside.",
+  "city": "Nonstop Tri-Plex The proposed project is to add a primary suite to the existing house about 300sqft. Additionally, we would add three more units to the backside. The units would be two stories each with approximately 1,200sqft.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2503883elec",
+  "name": "North Foothills Apartments",
+  "ai": "A new retaining wall for a multifamily project.",
+  "city": "New Retaining wall for Foothills Multi Family under permit B2316526BLDC.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b26m0061pdev",
+  "name": "Old Fort Dr Duplex Split",
+  "ai": "A split of an existing duplex from a one-owner structure to a multiple-owner structure.",
+  "city": "Old Fort Dr Duplex Split Split existing duplex from a one owner structure to multiple owner structure.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2505565bldc",
+  "name": "Oxbow Properties 4 Unit Apartment Building",
+  "ai": "A new two-story apartment building with four homes.",
+  "city": "Oxbow Properties 4 Unit Apartment Building New 2 story 4 unit apartment building.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b25m0033pdev",
+  "name": "Pacific & Perry Multifamily",
+  "ai": "A new four-story Building A with 70 homes and a four-story Building B walk-up with 31 homes, plus demolition of all existing structures and street improvements to the alleyway and E. 2nd Ave.",
+  "city": "Pacific and Perry Multi-Family Building A is a 4-story double-loaded corridor building containing 70 dwelling units. Building B is a 4-story walk-up apartment building containing 31 dwelling units. All existing structures will be demolished. Alleyway and East 2nd (upper) Ave will receive street improvements.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b25m0076pdev",
+  "name": "Providence Ave Townhomes",
+  "ai": "A demolition of an existing single-family house to build a new six-unit townhouses building.",
+  "city": "Providence Ave Townhomes Demolish existing dilapidated single-family home. Build new 6 townhome building.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "monthly-b24m0090pdev",
+  "name": "Ray Housing & Community Building",
+  "ai": "Demolition of an existing church and construction of a new community building with worship space, childcare/preschool, leasing offices, and gathering space. Two three-story buildings include 22 apartments, parking, a play area, landscaping, and site utilities.",
+  "city": "Demolition of existing church building. Construction of a new community building to house worship space, childcare/preschool, leasing offices, gathering space, etc. Two three-story buildings with 22 apartments, associated parking, play area, landscaping and site utilities.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2404761bldc",
+  "name": "Redband Multifamily Buildings C & D",
+  "ai": "Two new three-story apartment buildings with 24 homes each and site work.",
+  "city": "Redband MF Phase 2 Bldg C New 3 story 24-unit apartment building with site work. Address updated to 1622 N River Ridge Blvd. Redband MF Phase 2 Bldg D New 3 story 24-unit apartment building with site work. Address updated to 1618 N River Ridge Blvd.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2502198bldc",
+  "name": "Riverpoint Multifamily",
+  "ai": "A new five-story apartment building with 64 homes.",
+  "city": "New 5 Story Apartment Building 64 Residences.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b26m0097pdev",
+  "name": "Riverview Apartments",
+  "ai": "A demolition of an existing single-family house and triplex to be replaced with apartments.",
+  "city": "Riverview Apartments Demo existing SFR and triplex - replace with apartments.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b25m0044pdev",
+  "name": "Riverview Heights",
+  "ai": "A new four-story independent senior housing building with 82 homes.",
+  "city": "New 4 story, 82 unit independent senior housing building.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2404395bldc",
+  "name": "S Freya Multifamily",
+  "ai": "A new three-story multifamily apartment building with 30 homes, a leasing office, and on/off site improvements.",
+  "city": "S Freya Multi-Family New 3 Story 30 unit apartment building with leasing office. S. Freya Multi-Family Construction of a 30-unit apartment building with on/off site improvements.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "monthly-b23m0147pdev",
+  "name": "Senior Housing",
+  "ai": "A new three-story apartment building replaces an existing three-story medical office building, with adaptations to the west parking and new parking on the east side.",
+  "city": "Tear down existing 3-story medical office building. Construct new 3-story apartment building. Adapt existing west parking and provide new parking on east side.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b24m0055pdev",
+  "name": "Sharp Townhomes",
+  "ai": "A short plat on E Sharp Ave with utility connections.",
+  "city": "E Sharp Ave Short plat. Utility connections.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b24m0122pdev",
+  "name": "Sleep Dentistry Multifamily",
+  "ai": "A new 30-home apartment building.",
+  "city": "Sleep Dentistry - Multifamily New 30 unit apartment building.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2506988bldc",
+  "name": "South Pittsburg Fourplex",
+  "ai": "A new two-story fourplex.",
+  "city": "New construction for a single building 2 story - fourplex.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b25m0032pdev",
+  "name": "St. Agnes Family Haven",
+  "ai": "A new three-story multifamily building with 24 homes and associated site improvements.",
+  "city": "New 3 story multi-family building and associated site improvements. 24 dwelling units.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "monthly-b2600350",
+  "name": "The Crest at Riverview Apartments",
+  "ai": "A new three-story active adult apartment building with 31 homes.",
+  "city": "New 3 story, 31 unit active adult apartment building.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2510088bldc",
+  "name": "The James Apartments COU/Addition",
+  "ai": "A change of use and addition to convert an existing hotel into studio apartments and enclose a portico.",
+  "city": "Converting existing hotel into studio apartments and enclosing portico.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b24m0036pdev",
+  "name": "Thorpe Property",
+  "ai": "A new 38-lot subdivision including design, engineering, and site work for approximately 34 single-family houses and four to five duplexes.",
+  "city": "Thorpe Property Horizontal and possible vertical construction including design, engineering and all civil/sitework for infrastructure of a new 38 lot subdivision. Build approximately 34 single family homes and 4-5 duplexes if possible.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b25m0016pdev",
+  "name": "Two Main Suites",
+  "ai": "A 10,000 sq. ft. hotel remodel with 22 homes.",
+  "city": "Two Main Suites 10,000sf of hotel remodel (22 units).",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2405741bldc",
+  "name": "Vistas Apartments at Beacon Hill",
+  "ai": "Three new residential buildings: a three-story building with three homes, a two-story building with four, and a three-story building with four.",
+  "city": "New 3 story 3 unit residential building. New 2 story 4 unit residential building. New 3 story 4 unit residential building.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2322426bldr",
+  "name": "West Mission Ave Townhomes",
+  "ai": "A new duplex with four bedrooms and a covered entry area.",
+  "city": "New 4 Bedroom Duplex with covered entry area.",
+  "since": "2026-12-05"
+ },
+ {
+  "id": "city-b2510792bldr",
+  "name": "York Duplexes",
+  "ai": "A new four-bedroom duplex with a covered deck.",
+  "city": "New Duplex 4 Bedroom New Duplex with covered deck.",
+  "since": "2026-12-05"
+ }
+]
