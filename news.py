@@ -62,6 +62,9 @@ ARCHIVE_OPENS = 60        # and for the archive pass
 ARCHIVE_MAPS = 6          # archive sitemaps read per outlet per run
 ARCHIVE_YEARS = 2
 RETRIES = 3               # a page that fails is tried again on later days
+IMAGE_OPENS = 20          # matched stories re-opened per run for their share image (issue 242)
+LEAD_PARAS = 3            # a roundup's first item: its first paragraphs
+LEAD_CHARS = 1200
 CANDIDATE_DAYS = 60       # unreviewed suggestions expire
 
 # Opening a page: the headline, summary or address must look like housing.
@@ -290,6 +293,32 @@ def meta(page, names):
     return ""
 
 
+# A share image that's the outlet's logo or a stock fallback says nothing
+# about the story, so it's left out.
+STOCK_IMAGE = re.compile(r"logo|default|placeholder|fallback|og-image\.|share-image\.|social[-_]?share", re.I)
+
+
+def share_image(page, url):
+    """The story's share image (og:image), as a full https address, or ""."""
+    src = meta(page, ["og:image", "og:image:secure_url", "twitter:image", "twitter:image:src"])
+    if not src:
+        return ""
+    src = urllib.parse.urljoin(url, html.unescape(src).strip())
+    if src.startswith("http://"):
+        src = "https://" + src[7:]
+    if not src.startswith("https://") or STOCK_IMAGE.search(urllib.parse.urlsplit(src).path):
+        return ""
+    return src
+
+
+def lead_facts(text):
+    """The addresses in the story's opening paragraphs: in a roundup like The
+    Dirt, its first item, the one the share image shows (issue 242)."""
+    opening = "\n".join(text.split("\n")[:LEAD_PARAS])[:LEAD_CHARS]
+    f = facts("", opening)
+    return {"addresses": f["addresses"], "addressesNoDir": f["addressesNoDir"], "text": opening.lower()}
+
+
 LD_DATE = re.compile(r'"datePublished"\s*:\s*"([^"]+)"')
 TIME_TAG = re.compile(r"<time\b[^>]*\bdatetime\s*=\s*[\"']([^\"']+)", re.I)
 
@@ -514,6 +543,7 @@ def read_story(web, s, outlet, index, known):
     page, text = "", ""
     if s.get("body"):
         page, text, rec["read"] = s["body"], "\n".join(clean(t) for t in P_TAG.findall(s["body"])) or clean(s["body"]), "ok"
+        rec.setdefault("image", "")   # full text from the feed: the page isn't opened, even for a photo
     elif outlet.get("read") is False:
         rec["read"] = "headline only"
     else:
@@ -522,6 +552,7 @@ def read_story(web, s, outlet, index, known):
         text = article_text(page) if status == 200 else ""
         if status == 200 and len(text) >= 400:
             rec["read"] = "ok"
+            rec["image"] = share_image(page, s["url"])
             rec["headline"] = rec["headline"] or meta(page, ["og:title", "twitter:title"])
             # The page's own publish date beats an archive sitemap's "last changed".
             rec["date"] = published(page) or rec["date"]
@@ -534,6 +565,10 @@ def read_story(web, s, outlet, index, known):
             rec["read"] = f"failed: {status}"
     whole = "\n".join([rec["headline"], s.get("summary", ""), text])
     rec.update(facts(page, whole))
+    if text:
+        lead = lead_facts(text)
+        rec["lead"] = {"addresses": lead["addresses"], "addressesNoDir": lead["addressesNoDir"],
+                       "names": sorted(n for n in known["names"] if n in lead["text"])}
     low = whole.lower()
     rec["names"] = sorted(n for n in known["names"] if n in low)
     rec["devs"] = sorted(d for d in known["devs"] if d in low)
@@ -645,12 +680,52 @@ def archive_pass(web, sources, index, state, known, log):
     return opens
 
 
+def is_lead(story, pk):
+    """Is the story about this project, so its share image shows it? Yes for a
+    standalone story; for a roundup, only when the project is its first item.
+    None until the story's opening has been read (issue 242)."""
+    words = (story.get("headline") or slug_words(story.get("link", ""))).lower()
+    if not ROUNDUP.search(words):
+        return True
+    lead = story.get("lead")
+    if lead is None:
+        return None
+    return bool(pk["keys"] & set(lead.get("addresses", [])) or pk["nodir"] & set(lead.get("addressesNoDir", []))
+                or (pk["name"] and pk["name"].lower() in lead.get("names", [])))
+
+
+def image_pass(web, index, matches, sources, known, log):
+    """Matched stories read before share images were kept: open each again,
+    a few a night, for its image and opening (issue 242)."""
+    by_name = {o["name"]: o for o in sources["outlets"]}
+    todo = sorted({m["url"] for m in matches if index.get(m["url"], {}).get("read") == "ok"
+                   and "image" not in index[m["url"]]}, key=lambda u: index[u].get("date", ""), reverse=True)
+    for url in todo[:IMAGE_OPENS]:
+        rec, o = index[url], by_name.get(index[url].get("outlet"), {})
+        if o.get("read") is False:
+            rec["image"] = ""
+            continue
+        status, page = web.get(rec.get("link") or url)
+        if status != 200:
+            continue                   # tried again another night
+        rec["image"] = share_image(page, rec.get("link") or url)
+        text = article_text(page)
+        if text:
+            lead = lead_facts(text)
+            rec["lead"] = {"addresses": lead["addresses"], "addressesNoDir": lead["addressesNoDir"],
+                           "names": sorted(n for n in known["names"] if n in lead["text"])}
+    left = max(0, len(todo) - IMAGE_OPENS)
+    if todo:
+        log.append(f"Share images: {min(len(todo), IMAGE_OPENS)} matched stories checked, {left} to go")
+
+
 def rematch(index, projects, sources, old_candidates):
     """Every story against every project. Returns (matches, candidates)."""
     pks = project_keys(projects)
     by_name = {o["name"]: o for o in sources["outlets"]}
     first_seen = {(c["project"], c["url"]): c.get("firstSeen", TODAY.isoformat()) for c in old_candidates}
     permits = {pk["id"]: pk["permits"] for pk in pks}
+    pk_by_id = {pk["id"]: pk for pk in pks}
     # Your calls in /admin/'s News to review (Phase 3): Include and Reject,
     # saved as edits, reach projects.json with the next build.
     included = {p["id"]: {canon(u) for u in p.get("newsApproved") or []} for p in projects}
@@ -666,6 +741,13 @@ def rematch(index, projects, sources, old_candidates):
             rec = {"project": pid, "permits": permits[pid], "url": url, "link": s.get("link", url),
                    "headline": s.get("headline", ""), "outlet": s.get("outlet", ""), "date": s.get("date", ""),
                    "tier": tier, "why": why}
+            if s.get("image"):
+                rec["image"] = s["image"]
+            lead = is_lead(s, pk_by_id[pid])
+            if lead is not None:
+                rec["lead"] = lead
+            if ROUNDUP.search((s.get("headline") or slug_words(s.get("link", ""))).lower()):
+                rec["roundup"] = True
             if s.get("column"):
                 rec["column"] = True
             if o.get("tv"):
@@ -722,6 +804,10 @@ def main(argv=None):
         save(INDEX, index)
         save(ARCHIVE, state)
     matches, candidates = rematch(index, projects, sources, load(CANDIDATES, []))
+    if not args.rematch and matches:
+        image_pass(web, index, matches, sources, known, log)
+        save(INDEX, index)
+        matches, candidates = rematch(index, projects, sources, load(CANDIDATES, []))
     save(MATCHES, matches)
     save(CANDIDATES, candidates)
     report = summary(matches, candidates, projects, log)

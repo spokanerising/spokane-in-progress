@@ -1,0 +1,150 @@
+"""latest.py (issue 242, Phase 0): the Latest page's feed. Posts dated by the
+city, posts the daily build notices (and the guards on them), news stories,
+and the dry-run list. No site pages yet."""
+import copy, json, os, sys, tempfile
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, REPO)
+import latest
+
+ok = 0
+def check(cond, msg):
+    global ok
+    assert cond, msg
+    ok += 1
+
+
+def proj(pid, **kw):
+    base = {"id": pid, "name": pid.title(), "neighborhood": "Logan", "status": "Applied", "units": 12, "permits": [], "milestones": []}
+    base.update(kw)
+    return base
+
+
+BLDG = {"id": "B2600001BLDC", "type": "Commercial Building New", "status": "Plan Review", "opened": "2026-10-01"}
+DEMO = {"id": "B2600002DEMO", "type": "Demolition Permit", "status": "Pending", "opened": "2026-10-01"}
+TRADE = {"id": "B2600003ELEC", "type": "Electrical ePermit", "status": "Pending", "opened": "2026-10-01"}
+PROJECTS = [
+    proj("alpha", permits=[BLDG, DEMO, TRADE], milestones=[
+        {"date": "2026-11-05", "label": "Pre-development conference filed (B26M0001PDEV)"},
+        {"date": "2026-11-12", "label": "First of 3 building permits filed"},
+        {"date": "2026-11-20", "label": "First trade permit filed; construction likely under way", "estimated": True},
+        {"date": "2024-01-01", "label": "Pre-development conference filed (B24M0001PDEV)"}]),
+    proj("beta", status="Under Construction", units=4, neighborhood="Browne's Addition",
+         milestones=[{"date": "2026-11-16", "label": "Building permit issued (B2600010BLDC)"}],
+         incentives=[{"program": "mfte", "date": "2026-11-11", "status": "approved"},
+                     {"program": "p2p", "date": "", "status": "approved"}]),
+    proj("gamma", status="Under Construction", units=40),
+    proj("delta", status="Applied", units=None, neighborhood=""),
+]
+MATCHES = [
+    {"project": "alpha", "url": "https://spokesman.com/a", "link": "https://www.spokesman.com/a", "headline": "The Dirt: Gym; Alpha",
+     "outlet": "The Spokesman-Review", "date": "2026-11-29", "roundup": True, "lead": False, "image": "https://img/a.jpg"},
+    {"project": "beta", "url": "https://spokesman.com/a", "link": "https://www.spokesman.com/a", "headline": "The Dirt: Gym; Alpha",
+     "outlet": "The Spokesman-Review", "date": "2026-11-29", "roundup": True, "lead": True, "image": "https://img/a.jpg"},
+    {"project": "gamma", "url": "https://spokanejournal.com/b", "headline": "Apartments planned", "outlet": "Spokane Journal of Business",
+     "date": "2026-10-01", "lead": True},
+    {"project": "gone", "url": "https://spokesman.com/c", "headline": "X", "outlet": "The Spokesman-Review", "date": "2026-10-01"},
+    {"project": "alpha", "url": "https://spokesman.com/old", "headline": "Old", "outlet": "The Spokesman-Review", "date": "2020-01-01"},
+]
+
+# --- words
+check(latest.num(4) == "four" and latest.num(10) == "10" and latest.num(1200) == "1,200", "AP numbers in sentences")
+check(latest.sentence("predev", PROJECTS[0]) == "Pre-development conference filed for Alpha, 12 homes in Logan.", "predev sentence")
+check(latest.sentence("filed", PROJECTS[0], {"of": 3}) == "First of three building permits filed for Alpha, 12 homes in Logan.", "first of several")
+check(latest.sentence("issued", PROJECTS[3]) == "Building permit issued for Delta.", "no homes, no neighborhood: left out, no filler")
+check(latest.sentence("stalled", PROJECTS[2], {"from": "Applied"}).endswith("has stalled: its building permits expired or were withdrawn."), "stall after applying")
+check("no city filings in 18 months" in latest.sentence("stalled", PROJECTS[2], {"from": "Pre-Application"}), "stall while exploring")
+check(latest.sentence("homes", PROJECTS[2], {"from": 43, "to": 195}) == "The city’s records now show 195 homes for Gamma in Logan, up from 43.", "revised count")
+check(latest.sentence("council", PROJECTS[1], {"program": "mfte"}).startswith("City Council approved a multifamily tax exemption (MFTE) contract"),
+      "council: the program spelled out")
+check(latest.sentence("demolition", PROJECTS[0]) == "Demolition permit issued for Alpha, clearing the site for 12 homes in Logan.", "demolition")
+check(latest.sentence("finished", PROJECTS[1]) == "Construction finished on Beta, four homes in Browne’s Addition.", "curly apostrophes")
+
+with tempfile.TemporaryDirectory() as tmp:
+    paths = {k: os.path.join(tmp, k) for k in ("feed_path", "state_path", "news_path", "dry_path")}
+    json.dump(MATCHES, open(paths["news_path"], "w"))
+    run = lambda projects, day: latest.update(projects, day=day, **paths)
+
+    # Day 1: the first run starts watching; only city-dated posts and news.
+    feed = run(PROJECTS, "2026-12-01")
+    kinds = sorted((x["kind"], x["project"] if "project" in x else x["headline"]) for x in feed["posts"])
+    check(feed["since"] == "2026-12-01", "watching since the first run")
+    check(("predev", "alpha") in kinds and ("filed", "alpha") in kinds and ("issued", "beta") in kinds and ("council", "beta") in kinds,
+          f"posts dated by the city: {kinds}")
+    check(not any(x["date"] < "2025-12-01" for x in feed["posts"]), "nothing older than a year")
+    check(not any(x.get("detected") for x in feed["posts"]), "first run: nothing noticed")
+    check(sum(x["kind"] == "council" for x in feed["posts"]) == 1, "an incentive with no date isn't posted")
+    news = [x for x in feed["posts"] if x["kind"] == "news"]
+    dirt = next(x for x in news if x["url" if "url" in x else "id"].endswith("/a"))
+    check(dirt["projects"] == ["alpha", "beta"] and dirt["names"] == ["Alpha", "Beta"], f"one post per story, every project: {dirt}")
+    check(dirt["photo"] == "https://img/a.jpg" and dirt.get("roundup"), "the photo, because the roundup leads with one of its projects")
+    jb = next(x for x in news if "spokanejournal" in x["id"])
+    check("photo" not in jb, "no share image, no photo")
+    check(not any("spokesman.com/c" in x["id"] for x in news), "a story about a project no longer on the map: left out")
+    check([x["date"] for x in feed["posts"]] == sorted([x["date"] for x in feed["posts"]], reverse=True), "newest first")
+    check(not any("First trade permit" in x.get("text", "") for x in feed["posts"]), "estimated milestones aren't posted")
+
+    # Day 2: a permit issued, a demolition, a stage and a home count change.
+    p2 = copy.deepcopy(PROJECTS)
+    p2[0]["permits"][0]["status"] = "Issued"
+    p2[0]["permits"][1]["status"] = "Issued"
+    p2[0]["permits"][2]["status"] = "Issued"          # electrical: not news
+    p2[2]["status"] = "Complete"
+    p2[2]["units"] = 80
+    p2[3]["status"] = "Stalled"
+    p2[3]["stalledFrom"] = "Applied"
+    p2.append(proj("epsilon", status="Complete"))       # new to the map: not news here
+    feed = run(p2, "2026-12-02")
+    noticed = sorted((x["kind"], x["project"]) for x in feed["posts"] if x.get("detected"))
+    check(noticed == [("demolition", "alpha"), ("issued", "alpha")], f"permits post at once; stages and counts wait a build: {noticed}")
+    issued = next(x for x in feed["posts"] if x["kind"] == "issued" and x["project"] == "alpha")
+    check(issued["date"] == "2026-12-02" and issued["text"].startswith("Building permit issued for Alpha"), "dated the day it was noticed")
+
+    # Day 3: the stage and count held, so they post, dated the day first seen.
+    feed = run(p2, "2026-12-03")
+    noticed = sorted((x["kind"], x["project"], x["date"]) for x in feed["posts"] if x.get("detected"))
+    check(("finished", "gamma", "2026-12-02") in noticed and ("stalled", "delta", "2026-12-02") in noticed
+          and ("homes", "gamma", "2026-12-02") in noticed, f"held for two builds, dated when first seen: {noticed}")
+    stalled = next(x for x in feed["posts"] if x["kind"] == "stalled")
+    check(stalled["stalledFrom"] == "Applied" and "expired or were withdrawn" in stalled["text"], "stall reason")
+    check(not any(x["project"] == "epsilon" for x in feed["posts"] if "project" in x), "a project new to the map brings no posts")
+    check(len([x for x in feed["posts"] if x.get("detected")]) == 5, "posts aren't repeated on later builds")
+
+    # A stage that flips and flips back posts nothing.
+    p3 = copy.deepcopy(p2)
+    p3[0]["status"] = "Complete"
+    run(p3, "2026-12-04")
+    run(p2, "2026-12-05")
+    feed = run(p2, "2026-12-06")
+    check(not any(x["kind"] == "finished" and x["project"] == "alpha" for x in feed["posts"]), "a flip-flop never posts")
+
+    # A small home-count change isn't news.
+    p4 = copy.deepcopy(p2)
+    p4[2]["units"] = 84
+    run(p4, "2026-12-07")
+    feed = run(p4, "2026-12-08")
+    check(not any(x["kind"] == "homes" and x.get("to") == 84 for x in feed["posts"]), "80 to 84 homes: not posted")
+
+    # A noticed issue date that a weekly report also dates: one post.
+    p5 = copy.deepcopy(p4)
+    p5[1]["permits"] = [dict(BLDG, id="B2600010BLDC", status="Pending")]
+    run(p5, "2026-12-09")
+    p5[1]["permits"][0]["status"] = "Issued"
+    p5[1]["milestones"].append({"date": "2026-12-08", "label": "Building permit issued (B2600010BLDC)"})
+    feed = run(p5, "2026-12-10")
+    check(sum(x["kind"] == "issued" and x["project"] == "beta" and x["date"] >= "2026-12-01" for x in feed["posts"]) == 1,
+          "the report's date wins over the day noticed")
+
+    # More than HOLD_OVER of one kind in a build (a rule change): held, not posted.
+    many = [proj(f"p{i}", status="Applied") for i in range(latest.HOLD_OVER + 5)]
+    run(p5 + many, "2026-12-11")
+    for p in many:
+        p["status"], p["stalledFrom"] = "Stalled", "Applied"
+    run(p5 + many, "2026-12-12")
+    feed = run(p5 + many, "2026-12-13")
+    check(not any(x["kind"] == "stalled" and x["project"].startswith("p") for x in feed["posts"] if "project" in x), "a flood is held back")
+    check(feed["held"] and feed["held"][-1]["kind"] == "stalled" and feed["held"][-1]["count"] == latest.HOLD_OVER + 5, f"...and listed: {feed['held']}")
+
+    md = open(paths["dry_path"]).read()
+    check(md.startswith("# Latest: dry run (2026-12-13)") and "(noticed)" in md and "Held back" in md, "the dry-run list")
+
+print(f"latest: {ok} checks passed")
