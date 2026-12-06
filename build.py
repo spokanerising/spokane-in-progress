@@ -1474,7 +1474,7 @@ def main():
 
     soft("Tidying names and addresses", display_tidy.polish, projects)
     # City descriptions rewritten into clean sentences by an open model on
-    # Cloudflare Workers AI, every rewrite checked first (describe_ai.py, #204).
+    # Cloudflare Workers AI, every rewrite checked first (describe_ai.py, issue 204).
     # Your edited descriptions are never touched.
     soft("Description rewrites", describe_ai.apply, projects)
     # Building type and the middle-housing flag (see housing_types.py).

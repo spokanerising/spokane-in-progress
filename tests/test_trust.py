@@ -170,7 +170,7 @@ items = [{"permit": x} for x in ("b26m0001pdev", "B22M0118PDEV", "B23M0059PDEV",
 import json, tempfile
 path = os.path.join(tempfile.mkdtemp(), "anchors.json")
 json.dump({"anchors": items + [{"permit": "B22M0118PDEV"}]}, open(path, "w"))
-loaded = anchors.load(path)
+loaded = anchors.load(path, folder=os.path.join(tempfile.mkdtemp(), "none"))   # not the real data/anchors/
 check([a["permit"] for a in loaded][:2] == ["B26M0001PDEV", "B22M0118PDEV"] and len(loaded) == 8,
       "upper case, no repeats")
 check(anchors.load("/nonexistent.json", "/nonexistent") == [], "no file, no anchors")
