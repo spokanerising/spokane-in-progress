@@ -1,0 +1,23 @@
+{
+  "project": "city-b2510826bldr",
+  "permits": [
+    "B2510826BLDR",
+    "B2510827BLDR"
+  ],
+  "at": "2026-12-06T01:03:57Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "name": "5381–5389 N Lincoln St",
+    "address": "5381 N Lincoln St",
+    "description": "New 4 Bedroom New Duplex.",
+    "status": "Complete",
+    "statusUpdated": "2025-07-01",
+    "units": 4,
+    "permitUrl": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=00748&agencyCode=SPOKANE&IsToShowInspection=",
+    "lat": 47.706939,
+    "lng": -117.424963
+  },
+  "was": {},
+  "unset": [],
+  "note": "Added with Add project"
+}
