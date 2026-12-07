@@ -59,7 +59,7 @@ def h(s, n):
 SITE_FILES = ["index.html", "brand.css", "about.html", "stats.html", "glossary.html", "privacy.html", "app.js", "about.js", "stats.js", "styles.css", "share.js", "numbers.js", "freshness.js", "og-card.png", "robots.txt", "styleguide.html",
               "404.html", "glossary.js", "glossary.json", "favicon.ico", "favicon.svg", "apple-touch-icon.png", "site.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png",
               "install.js", "sw.js", "oops.js", "chartdata.js", "chart-builder.js", "theme.js", "page.js", "page.css",
-              "notfound.js", "chart-notes-editor.js"]
+              "notfound.js", "chart-notes-editor.js", "latest.html", "latest.js"]
 
 
 def make_site(with_facts=True):
@@ -111,6 +111,10 @@ def make_site(with_facts=True):
     odds = os.path.join(REPO, "data", "stage-odds.json") if LIVE else os.path.join(HERE, "fixtures", "stage-odds.json")
     if os.path.exists(odds):
         shutil.copy(odds, os.path.join(d, "data", "stage-odds.json"))
+    # The Latest page's feed (issue 242): a frozen copy, or today's with live data.
+    feed = os.path.join(REPO, "data", "latest.json") if LIVE else os.path.join(HERE, "fixtures", "latest.json")
+    if os.path.exists(feed):
+        shutil.copy(feed, os.path.join(d, "data", "latest.json"))
     # Fake outlines: a box around each neighborhood's projects, and each district's.
     feats = []
     for kind, keyf in (("hood", lambda p: p.get("neighborhoodCouncil")), ("district", lambda p: p.get("councilDistrict"))):

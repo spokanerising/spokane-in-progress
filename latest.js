@@ -1,0 +1,237 @@
+// Spokane in Progress — the Latest page (latest.html, issue 242).
+// Reads data/latest.json, which latest.py writes on every refresh, and draws
+// it as a feed: one post per news story or city action, newest first.
+// Signed in, each post gets Hide (saved as latestHidden on its project).
+
+(() => {
+  const feed = document.getElementById("feed");
+  const more = document.getElementById("feed-more");
+  const PAGE = 25;
+  const AP_MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
+  const STAGES = ["Pre-Application", "Applied", "Approved", "Under Construction", "Complete"];
+  const STAGE_LABEL = { "Pre-Application": "Under exploration", Applied: "Applied", Approved: "Approved",
+    "Under Construction": "Under construction", Complete: "Complete", Stalled: "Stalled" };
+  const TRACK = ["Exploring", "Applied", "Approved", "Building", "Done"];
+  const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+  const PROGRAM = { mfte: "MFTE", p2p: "Parking 2 People", conversion: "Commercial Conversion" };
+  // Outlets' initials for their badges (no outlet logos).
+  const INITIALS = { "The Spokesman-Review": "S-R", "Spokane Journal of Business": "JB", "The Inlander": "IN",
+    RANGE: "RA", "Spokane Public Radio": "SPR", KREM: "KREM", KXLY: "KXLY", KHQ: "KHQ", "City of Spokane": "CITY" };
+  const ICON = {
+    predev: '<path d="M4 5h11v8H9l-4 3v-3H4zM15 9h5v8h-1v3l-4-3h-4v-2"/>',
+    filed: '<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',
+    issued: '<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 14l2.2 2.2L15.5 12"/>',
+    demolition: '<path d="M4 20h16M6 20v-6h6v6M15 4l5 5M14 10l-3-3 4-4 3 3zM16 8l-4 4"/>',
+    finished: '<path d="M4 11l8-6 8 6v9H4zM9 15l2 2 4-4"/>',
+    stalled: '<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',
+    homes: '<path d="M7 20V5M3 9l4-4 4 4M17 4v15M13 15l4 4 4-4"/>',
+    plat: '<path d="M4 4h16v16H4zM4 12h16M12 4v16"/>',
+    council: '<path d="M14 3l7 7M11 6l7 7M12.5 4.5l-5 5 7 7 5-5M10 12l-7 7M4 21h9"/>',
+    share: '<path d="M12 4v11M8 8l4-4 4 4M5 13v6h14v-6"/>',
+    map: '<path d="M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11z"/><circle cx="12" cy="10" r="2.5"/>',
+    hide: '<path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-2.6 3.2M6.6 6.6C4.4 8.1 3 12 3 12s4 6 9 6a9 9 0 0 0 4.4-1.1"/>',
+  };
+
+  let data = null, shown = PAGE, show = "all", signedIn = false;
+
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const svg = (name, cls = "latest__icon") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICON[name] || ""}</svg>`;
+  const num = (n) => (n >= 0 && n < 10 ? WORDS[n] : n.toLocaleString("en-US"));
+  const homes = (n) => `${n.toLocaleString("en-US")} home${n === 1 ? "" : "s"}`;
+  function apDate(iso, year = true) {
+    const [y, m, d] = iso.split("-").map(Number);
+    const thisYear = new Date().getFullYear();
+    return `${AP_MONTHS[m - 1]} ${d}${year && y !== thisYear ? `, ${y}` : ""}`;
+  }
+  const stageVar = (p) => (p.stage === "Stalled"
+    ? (p.stalledFrom === "Pre-Application" ? "var(--stalled-explore)" : "var(--stage-5)")
+    : `var(--stage-${Math.max(0, STAGES.indexOf(p.stage))})`);
+
+  // ---- the opening numbers ------------------------------------------------
+  function dek() {
+    const t = data.tally || {};
+    const parts = [];
+    if (t.permitted) parts.push(`the city issued permits for <b>${t.permitted.toLocaleString("en-US")}</b> homes`);
+    if (t.finished) parts.push(`crews finished <b>${t.finished.toLocaleString("en-US")}</b>`);
+    if (t.filed) parts.push(`developers filed for <b>${t.filed.toLocaleString("en-US")}</b> ${parts.length ? "more" : "homes"}`);
+    if (t.proposals) parts.push(`<b>${num(t.proposals)}</b> new project${t.proposals === 1 ? "" : "s"} came in for a first meeting with the city`);
+    let text = "";
+    if (parts.length) {
+      const list = parts.length > 2 ? `${parts.slice(0, -1).join(", ")}, and ${parts.at(-1)}` : parts.join(" and ");
+      text = `In the past four weeks, ${list}.`;
+    }
+    if (t.covered) text += ` Local news covered <b>${num(t.covered)}</b> project${t.covered === 1 ? "" : "s"} on the map.`;
+    if (text) document.getElementById("latest-dek").innerHTML = text.trim();
+    document.getElementById("latest-byline").textContent =
+      `Updated every morning from city records and local news. Data as of ${apDate(data.built)}, ${data.built.slice(0, 4)}.`;
+  }
+
+  // ---- posts --------------------------------------------------------------
+  function track(p) {
+    const at = STAGES.indexOf(p.stage === "Stalled" ? p.stalledFrom : p.stage);
+    const color = stageVar(p);
+    return `<span class="pcard__track" aria-hidden="true">${TRACK.map((_, i) =>
+      `<i${i <= at ? ` style="background:${color}"` : ""}></i>`).join("")}</span>` +
+      `<span class="pcard__steps" aria-hidden="true">${TRACK.map((t) => `<span>${t}</span>`).join("")}</span>`;
+  }
+
+  function projectCard(id, extra = "") {
+    const p = data.projects[id];
+    if (!p) return "";
+    const stage = p.stage === "Stalled"
+      ? `Stalled after ${p.stalledFrom === "Applied" ? "applying" : "exploring"}` : STAGE_LABEL[p.stage] || p.stage;
+    const where = [p.neighborhood, stage].filter(Boolean).map(esc).join(" · ");
+    return `<a class="pcard" href="/p/${encodeURIComponent(id)}/">
+      <span class="pcard__name"><i class="pcard__dot" style="background:${stageVar(p)}"></i>${esc(p.name)}</span>
+      ${p.homes ? `<span class="pcard__homes"><b>${p.homes.toLocaleString("en-US")}</b><small>${p.homes === 1 ? "home" : "homes"}</small></span>` : ""}
+      <span class="pcard__where">${where}${extra}</span>
+      ${track(p)}
+    </a>`;
+  }
+
+  function chip(id) {
+    const p = data.projects[id];
+    if (!p) return "";
+    return `<a class="lchip" href="/p/${encodeURIComponent(id)}/"><i class="pcard__dot" style="background:${stageVar(p)}"></i>` +
+      `${esc(p.name)}${p.homes ? ` <b>${p.homes.toLocaleString("en-US")}</b>` : ""}</a>`;
+  }
+
+  function actions(x, shareUrl, title, mapId) {
+    return `<div class="post__acts">
+      <button type="button" class="post__act" data-share="${esc(shareUrl)}" data-title="${esc(title)}">${svg("share")}Share</button>
+      ${mapId ? `<a class="post__act" href="/?p=${encodeURIComponent(mapId)}">${svg("map")}Show on map</a>` : ""}
+      ${signedIn ? `<button type="button" class="post__act post__hide" data-hide="${esc(x.id)}">${svg("hide")}Hide</button>` : ""}
+    </div>`;
+  }
+
+  function newsPost(x) {
+    const host = (() => { try { return new URL(x.link).hostname.replace(/^www\./, ""); } catch { return ""; } })();
+    const ini = INITIALS[x.outlet] || x.outlet.split(/\s+/).filter((w) => !/^the$/i.test(w)).map((w) => w[0]).join("").slice(0, 3).toUpperCase();
+    const photo = x.photo
+      ? `<span class="lcard__photo"><img src="${esc(x.photo)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="1200" height="675"></span>` : "";
+    return `<article class="post post--news" data-id="${esc(x.id)}">
+      <div class="post__av post__av--news" aria-hidden="true">${esc(ini)}</div>
+      <div class="post__body">
+        <p class="post__who"><b>${esc(x.outlet)}</b> <span>· ${apDate(x.date)}</span></p>
+        <a class="lcard" href="${esc(x.link)}" rel="noopener">
+          ${photo}
+          <span class="lcard__text"><span class="lcard__host">${esc(host)} ↗</span><span class="lcard__hed">${esc(x.headline)}</span>
+          ${x.photo ? `<span class="lcard__credit">Photo: ${esc(x.outlet)}</span>` : ""}</span>
+        </a>
+        <p class="post__chips"><span>${x.roundup ? "In this roundup:" : "Mentions:"}</span>${x.projects.map(chip).join("")}</p>
+        ${actions(x, x.link, x.headline, x.projects[0])}
+      </div>
+    </article>`;
+  }
+
+  function cityPost(x) {
+    const p = data.projects[x.project] || {};
+    const council = x.kind === "council";
+    const color = council ? `var(--inc-${x.program || "mfte"})` : stageVar(p.stage ? p : { stage: x.stage, stalledFrom: x.stalledFrom });
+    const extra = council && PROGRAM[x.program] ? ` · <span class="pcard__inc" style="color:${color}">${esc(PROGRAM[x.program])}: approved</span>` : "";
+    return `<article class="post post--city" data-id="${esc(x.id)}">
+      <div class="post__av post__av--${council ? "council" : "city"}" style="--av:${color}">${svg(x.kind)}</div>
+      <div class="post__body">
+        <p class="post__who"><b>${council ? "Spokane City Council" : "City permit records"}</b> <span>· ${apDate(x.date)}</span></p>
+        <p class="post__text">${esc(x.text)}</p>
+        ${projectCard(x.project, extra)}
+        ${actions(x, `${location.origin}/p/${encodeURIComponent(x.project)}/`, p.name || x.name, x.project)}
+      </div>
+    </article>`;
+  }
+
+  function visible() {
+    return data.posts.filter((x) => (show === "all" || (show === "news" ? x.kind === "news" : x.kind !== "news")) &&
+      !(x.kind === "news" ? x.projects.some((id) => (data.projects[id]?.latestHidden || []).includes(x.id))
+        : (data.projects[x.project]?.latestHidden || []).includes(x.id)));
+  }
+
+  function draw() {
+    const list = visible();
+    feed.innerHTML = list.length
+      ? list.slice(0, shown).map((x) => (x.kind === "news" ? newsPost(x) : cityPost(x))).join("")
+      : `<p class="feed__empty">${show === "news" ? "No news stories in the past year." : "Nothing here yet."}</p>`;
+    more.hidden = list.length <= shown;
+    feed.querySelectorAll(".lcard__photo img").forEach((img) => {
+      img.addEventListener("error", () => img.closest(".lcard__photo").remove(), { once: true });
+    });
+  }
+
+  // ---- the editor's Hide --------------------------------------------------
+  async function hide(button) {
+    const id = button.dataset.hide;
+    const x = data.posts.find((p) => p.id === id);
+    if (!x) return;
+    if (button.dataset.confirm !== "yes") {
+      button.dataset.confirm = "yes";
+      button.lastChild.textContent = "Hide for good?";
+      setTimeout(() => { if (button.isConnected) { delete button.dataset.confirm; button.lastChild.textContent = "Hide"; } }, 5000);
+      return;
+    }
+    const project = x.kind === "news" ? x.projects[0] : x.project;
+    const p = data.projects[project];
+    const list = [...new Set([...(p.latestHidden || []), id])];
+    button.disabled = true;
+    try {
+      const res = await fetch("/api/edit", {
+        method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ project, name: p.name, set: { latestHidden: list }, note: "Hidden on Latest" }),
+      });
+      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || `HTTP ${res.status}`);
+      p.latestHidden = list;
+      draw();
+      window.Share?.toast("Hidden. It’s gone for everyone after the next build, in a minute or two.", 6000);
+    } catch (err) {
+      button.disabled = false;
+      window.Share?.toast(`Couldn’t hide it: ${err.message}`, 8000);
+    }
+  }
+
+  feed.addEventListener("click", (e) => {
+    const share = e.target.closest("[data-share]");
+    if (share) {
+      window.Share?.share(share, { url: share.dataset.share, title: share.dataset.title, text: share.dataset.title });
+      return;
+    }
+    const h = e.target.closest("[data-hide]");
+    if (h) hide(h);
+  });
+  more.addEventListener("click", () => { shown += PAGE; draw(); });
+  document.querySelectorAll('input[name="show"]').forEach((input) => input.addEventListener("change", () => {
+    show = input.value;
+    shown = PAGE;
+    const url = new URL(location.href);
+    if (show === "all") url.searchParams.delete("show"); else url.searchParams.set("show", show);
+    history.replaceState(null, "", url);
+    draw();
+  }));
+
+  async function start() {
+    const asked = new URLSearchParams(location.search).get("show");
+    if (["news", "city"].includes(asked)) {
+      show = asked;
+      document.querySelector(`input[name="show"][value="${asked}"]`).checked = true;
+    }
+    try {
+      const res = await fetch("/data/latest.json", { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      data = await res.json();
+    } catch {
+      feed.innerHTML = '<p class="feed__empty">The latest updates didn’t load. Try reloading the page.</p>';
+      return;
+    }
+    data.projects ||= {};
+    dek();
+    draw();
+    // Hide is for the editor: only a browser that signed in at /admin/ asks.
+    let editor = false;
+    try { editor = localStorage.getItem("sip-editor") === "1"; } catch { /* storage blocked */ }
+    if (!editor) return;
+    try {
+      const me = await fetch("/api/me", { credentials: "same-origin", cache: "no-store" });
+      signedIn = me.ok && !!(await me.json()).email;
+    } catch { signedIn = false; }
+    if (signedIn) draw();
+  }
+  start();
+})();

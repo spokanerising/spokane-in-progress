@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Latest — Spokane in Progress</title>
+<meta name="description" content="What’s new in Spokane housing each morning: permits filed and issued, projects finished or stalled, council incentive votes, and local news.">
+<link rel="canonical" href="https://projects.spokanerising.com/latest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spokane in Progress">
+<meta property="og:url" content="https://projects.spokanerising.com/latest">
+<meta property="og:title" content="Latest · Spokane in Progress">
+<meta property="og:description" content="What’s new in Spokane housing each morning: permits filed and issued, projects finished or stalled, council incentive votes, and local news.">
+<meta property="og:image" content="https://projects.spokanerising.com/og-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spokane in Progress: a map of Spokane with every tracked housing project as a dot, colored by stage.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://projects.spokanerising.com/og-card.png">
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Spokane">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#126781">
+<script id="theme-boot">try{if(/^(light|dark)$/.test(localStorage.getItem("theme")))document.documentElement.dataset.theme=localStorage.getItem("theme")}catch(e){}document.documentElement.classList.add("vt-wait");setTimeout(function(){document.documentElement.classList.remove("vt-wait")},800);addEventListener("pagereveal",function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p&&p.catch(function(){})})});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&r.name==="InvalidStateError"&&/^Transition was/.test(r.message))e.preventDefault()})</script>
+<link rel="preload" href="/vendor/fonts-5.3.0-sip1/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/vendor/fonts-5.3.0-sip1/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link href="/vendor/fonts-5.3.0-sip1/fonts.css" rel="stylesheet">
+<link href="brand.css" rel="stylesheet">
+<link href="styles.css" rel="stylesheet">
+</head>
+<body class="page page--latest">
+
+<header class="masthead masthead--page">
+  <div class="masthead__page">
+    <div class="lockup lockup--page">
+      <a class="lockup__logo" href="https://spokanerising.com"><img class="lockup__img" src="brand/logo-primary.svg" alt="Spokane Rising" width="42" height="42"></a>
+      <a class="masthead__home" href="./">
+        <span class="masthead__title">Spokane <em>in Progress</em></span>
+      </a>
+    </div>
+    <nav class="pagenav" aria-label="Site">
+      <a href="./">Map</a>
+      <a href="/latest" aria-current="page">Latest</a>
+      <a href="/stats">Stats</a>
+      <a href="/about">About</a>
+      <a href="/glossary">Glossary</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article latest">
+  <p class="kicker">Latest</p>
+  <h1 class="article__hed">What’s new in Spokane housing</h1>
+  <p class="article__dek" id="latest-dek">Building permits filed and issued, projects finished or stalled, City Council votes, and local news about projects on the map.</p>
+  <p class="byline" id="latest-byline">Updated every morning from city records and local news.</p>
+
+  <div class="latest__bar">
+    <fieldset class="seg latest__show">
+      <legend class="visually-hidden">Show</legend>
+      <label><input type="radio" name="show" value="all" checked><span>Everything</span></label>
+      <label><input type="radio" name="show" value="news"><span>News stories</span></label>
+      <label><input type="radio" name="show" value="city"><span>City records</span></label>
+    </fieldset>
+  </div>
+
+  <div class="feed" id="feed" aria-live="polite">
+    <noscript><p>The Latest page needs JavaScript. Every project is also in <a href="/projects/">one list</a>.</p></noscript>
+  </div>
+  <p class="feed__more"><button type="button" class="button" id="feed-more" hidden>Show older</button></p>
+
+  <p class="latest__note">Stories are matched to projects automatically by address and permit number. Permits issued, projects finished, and stalls are dated the morning the site first saw them in the city’s records. <a href="/about#h-latest">How Latest works</a>. Spot a wrong match? Email <a href="mailto:spokanerising@gmail.com">spokanerising@gmail.com</a>.</p>
+</main>
+
+<!-- Phones (issue #45): the app's tab bar. Hidden on wider screens. -->
+<nav class="tabbar" aria-label="Sections">
+  <a class="tabbar__tab" href="/" data-tab="map"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 6.5 9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5L3.5 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span>Map</span></a>
+  <a class="tabbar__tab" href="/?view=list" data-tab="list"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 6.5H20M8.5 12H20M8.5 17.5H20"/><circle cx="4.5" cy="6.5" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17.5" r="1"/></svg><span>List</span></a>
+  <a class="tabbar__tab" href="/latest" data-tab="latest" aria-current="page"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12.5h7M7 16h4"/></svg><span>Latest</span></a>
+  <a class="tabbar__tab" href="/stats" data-tab="stats"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 20.5h17"/><path d="M6 20V12h3v8M10.5 20V5h3v15M15 20V9h3v11"/></svg><span>Stats</span></a>
+  <a class="tabbar__tab" href="/about" data-tab="about"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.6v.1"/></svg><span>About</span></a>
+</nav>
+
+
+<footer class="colophon colophon--page">
+  <p><strong>Spokane in Progress</strong> is produced by Anthony Gill, writer of Spokane Rising. It is an independent project, not affiliated with, endorsed by, or speaking for the City of Spokane. Information is from public records and may be incomplete, out of date, or wrong. Check with the City of Spokane before relying on it. Text and data are free to reuse under <a href="/about#h-reuse">CC BY 4.0</a>. Corrections: <a href="mailto:spokanerising@gmail.com">spokanerising@gmail.com</a>.</p>
+  <p class="colophon__links"><a href="/projects/">Every project, in one list</a> · <a href="/privacy">Privacy</a></p>
+</footer>
+
+<script src="/theme.js"></script>
+<!-- Cloudflare Web Analytics (cookieless, issue 100). One beacon per page: keep the Pages project's automatic setup off. -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0d8e55f3e15f4e3d9fef71d949e24dc5", "spa": true}'></script>
+<script src="/oops.js"></script>
+<script src="/share.js"></script>
+<script src="/latest.js"></script>
+<script src="/install.js"></script>
+</body>
+</html>

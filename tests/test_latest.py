@@ -144,7 +144,22 @@ with tempfile.TemporaryDirectory() as tmp:
     check(not any(x["kind"] == "stalled" and x["project"].startswith("p") for x in feed["posts"] if "project" in x), "a flood is held back")
     check(feed["held"] and feed["held"][-1]["kind"] == "stalled" and feed["held"][-1]["count"] == latest.HOLD_OVER + 5, f"...and listed: {feed['held']}")
 
+    # What the page needs: today's project cards, the tally, hidden posts gone.
+    check(feed["projects"]["gamma"] == {"name": "Gamma", "stage": "Complete", "homes": 84, "neighborhood": "Logan"}, f"cards: {feed['projects'].get('gamma')}")
+    check(set(feed["tally"]) >= {"permitted", "finished", "filed", "proposals", "stories", "covered"}, "the tally")
+    recent = [x for x in feed["posts"] if x["date"] >= feed["tally"]["from"]]
+    check(feed["tally"]["finished"] == sum(x.get("homes") or 0 for x in recent if x["kind"] == "finished"), "tally = the posts")
+    victim = next(x for x in feed["posts"] if x["kind"] == "predev")
+    p6 = copy.deepcopy(p5 + many)
+    next(p for p in p6 if p["id"] == victim["project"])["latestHidden"] = [victim["id"]]
+    feed = run(p6, "2026-12-14")
+    check(not any(x["id"] == victim["id"] for x in feed["posts"]), "a post hidden in the editor is gone")
+    check(feed["projects"][victim["project"]]["latestHidden"] == [victim["id"]], "...and the page knows the list, to add to it")
+    gone = [p for p in p6 if p["id"] != "gamma"]
+    feed = run(gone, "2026-12-15")
+    check(not any(x.get("project") == "gamma" for x in feed["posts"]), "a project no longer on the map: its posts go")
+
     md = open(paths["dry_path"]).read()
-    check(md.startswith("# Latest: dry run (2026-12-13)") and "(noticed)" in md and "Held back" in md, "the dry-run list")
+    check(md.startswith("# Latest: dry run (2026-12-15)") and "(noticed)" in md and "Held back" in md, "the dry-run list")
 
 print(f"latest: {ok} checks passed")

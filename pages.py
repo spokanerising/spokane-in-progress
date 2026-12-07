@@ -156,6 +156,7 @@ def page_title(title):
 TABBAR = """<nav class="tabbar" aria-label="Sections">
   <a class="tabbar__tab" href="/" data-tab="map"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 6.5 9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5L3.5 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span>Map</span></a>
   <a class="tabbar__tab" href="/?view=list" data-tab="list"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 6.5H20M8.5 12H20M8.5 17.5H20"/><circle cx="4.5" cy="6.5" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17.5" r="1"/></svg><span>List</span></a>
+  <a class="tabbar__tab" href="/latest" data-tab="latest"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12.5h7M7 16h4"/></svg><span>Latest</span></a>
   <a class="tabbar__tab" href="/stats" data-tab="stats"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 20.5h17"/><path d="M6 20V12h3v8M10.5 20V5h3v15M15 20V9h3v11"/></svg><span>Stats</span></a>
   <a class="tabbar__tab" href="/about" data-tab="about"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.6v.1"/></svg><span>About</span></a>
 </nav>"""
@@ -229,7 +230,7 @@ def page(*, origin, path, title, description, heading, kicker="", main="", aside
     data_tag = (f'<script type="application/json" id="page-data">{json.dumps(data, separators=(",", ":")).replace("</", "<\\/")}</script>\n'
                 if data else "")
     nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if current == h else ""}>{label}</a>'
-                  for label, h in [("Map", "/"), ("Projects", "/projects/"), ("Stats", "/stats"), ("About", "/about")])
+                  for label, h in [("Map", "/"), ("Latest", "/latest"), ("Projects", "/projects/"), ("Stats", "/stats"), ("About", "/about")])
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -1118,7 +1119,7 @@ def write_all(projects, root=".", origin=ORIGIN, totals=None, street_key=None, t
     # there), so the sitemap lists the address a page actually lives at.
     # <lastmod> is when a page's facts last changed. The home page, Stats and
     # the Glossary get theirs from prerender.py; About and Privacy go without.
-    paths = ["/", "/projects/", "/stats", "/charts/", "/about", "/glossary", "/privacy"]
+    paths = ["/", "/latest", "/projects/", "/stats", "/charts/", "/about", "/glossary", "/privacy"]
     paths += [f"/{kind}/{name}/" for kind in ("p", "n", "d", "by") for name in sorted(current[kind])]
     dates = {k: v for k, v in dates.items() if k in paths}
     write_if_changed(os.path.join(root, DATES_FILE), json.dumps(dates, indent=0, sort_keys=True) + "\n")

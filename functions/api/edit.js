@@ -22,6 +22,7 @@ const KINDS = {
   news: "news",
   newsHidden: "urls",   // automatic news links removed in the editor (#15)
   newsApproved: "urls", // news links included from /admin/ (#15)
+  latestHidden: "postids", // posts hidden on the Latest page (issue 242)
   incentives: "incentives", // up to 3 council-approved contracts (issue 139)
   lat: "float", lng: "float",
   imagePermission: "permission",
@@ -76,6 +77,12 @@ function check(key, value) {
     if (clean.length > 20) return [null, "has more than 20 links"];
     const bad = clean.find((u) => u.length > 2000 || !SAFE_URL.test(u));
     return bad ? [null, `has a link that isn't a web address (${bad.slice(0, 60)})`] : [clean];
+  }
+  if (kind === "postids") {
+    const list = (Array.isArray(value) ? value : [value]).map((v) => String(v).trim()).filter(Boolean);
+    if (list.length > 300) return [null, "has more than 300 posts"];
+    const bad = list.find((v) => v.length > 2100 || !/^[a-z]+:\S+$/.test(v));
+    return bad ? [null, `has something that isn't a post (${bad.slice(0, 60)})`] : [[...new Set(list)]];
   }
   if (kind === "news") {
     // In the news (#88): up to 3 links. The build (edits.py) re-checks and sorts.
