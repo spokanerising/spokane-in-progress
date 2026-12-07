@@ -2396,5 +2396,19 @@
    "unset": [],
    "note": ""
   }
+ ],
+ "city-b24m0003pdev": [
+  {
+   "at": "2026-12-07T04:05:29Z",
+   "file": "2026/12/20261207T040529Z-city-b24m0003pdev-f58780.json",
+   "set": {
+    "description": "A new five-story apartment building over a one-story parking garage, with 85 homes and residential common areas."
+   },
+   "was": {
+    "description": "Atlantic Apartments New podium building (5-story, Type VA over 1-story Type IA) with R-2 multifamily occupancy,S-2 open parking garage, A-3 assembly (residential common areas), and other S/B occupancies.(85) total units9,9644 GSF +/- total building area."
+   },
+   "unset": [],
+   "note": ""
+  }
  ]
 }
