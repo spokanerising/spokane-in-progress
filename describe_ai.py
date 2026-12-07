@@ -166,9 +166,10 @@ def parts(text):
 
 # ---------------------------------------------------------------- checks
 
+ME = r"(?<!Phase )(?<!Type )(?<!Class )\bI\b"   # the model talking, not "Phase I" or "Type I"
 BANNED = [r"\bluxur", r"\bstunning\b", r"\bmuch[- ]needed\b", r"\bvibrant\b", r"\bstate[- ]of[- ]the[- ]art\b",
           r"\bboasts?\b", r"\bnestled\b", r"\bcharming\b", r"\bexciting\b", r"\bhere is\b",
-          r"\bhere's\b", r"^sure\b", r"\bI\b", r"\brewrit", r"\bcity'?s? (text|description)\b", r"\btownhomes?\b"]
+          r"\bhere's\b", r"^sure\b", ME, r"\brewrit", r"\bcity'?s? (text|description)\b", r"\btownhomes?\b"]
 # Words a rewrite may use only when the city's text has them (or its shorthand).
 ONLY_IF_SOURCE = [(r"\baffordab", r"\baffordab"), (r"\bsenior", r"\bsenior"), (r"\bmodern\b", r"\bmodern\b"),
                   (r"\bmarket[- ]rate\b", r"\bmarket[- ]rate\b"), (r"\bincome\b", r"\bincome\b"),
@@ -250,7 +251,7 @@ def check(source, output, name=None, suggested=None, address=None):
     if len(re.findall(r"\w+", out)) > 55:
         return "more than 55 words"
     for pat in BANNED:
-        m = re.search(pat, out, re.I if pat != r"\bI\b" else 0)
+        m = re.search(pat, out, re.I if pat != ME else 0)
         if m:
             return f"word not allowed: {m.group(0)!r}"
     for pat, src_pat in ONLY_IF_SOURCE:

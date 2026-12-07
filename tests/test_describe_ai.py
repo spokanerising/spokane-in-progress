@@ -42,6 +42,9 @@ check(D.check("MONROE LOFTS Renovation of a funeral home to apartments", "Conver
 check(D.check("Renovation of a funeral home", "Converts a former funeral home.", "1 W Monroe", "Monroe Lofts").startswith("name"),
       "a name not in the text")
 
+check(D.check("Phase I of a 3 story building.", "Phase I of a three-story building.") is None, "Phase I isn't the model talking")
+check(D.check("New 3 story building.", "I made a three-story building.").startswith("word not allowed"), "but I still is")
+
 # Parsing the model's two lines.
 check(D.parse("NAME: none\nTEXT: A new duplex.") == (None, "A new duplex."), "plain")
 check(D.parse("<think>hmm</think>\n**NAME:** Monroe Lofts\n**TEXT:** \"Converts a funeral home.\"") == ("Monroe Lofts", "Converts a funeral home."), "bold, quotes, thinking")
