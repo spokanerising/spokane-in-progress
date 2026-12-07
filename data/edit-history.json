@@ -2336,5 +2336,19 @@
    "unset": [],
    "note": ""
   }
+ ],
+ "mfte-2002-n-monroe-st": [
+  {
+   "at": "2026-12-07T01:56:49Z",
+   "file": "2026/12/20261207T015649Z-mfte-2002-n-monroe-st-c430b8.json",
+   "set": {
+    "name": "Millennium Monroe - Phase 2"
+   },
+   "was": {
+    "name": "2002 N Monroe St Multifamily"
+   },
+   "unset": [],
+   "note": ""
+  }
  ]
 }

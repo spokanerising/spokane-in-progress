@@ -1970,6 +1970,20 @@
   "reason": null,
   "source": "New construction of 12 - 13 apartment units with a mix of single story and townhouses consisting of one and two bedrooms. The design is centered around the Casa Grande with amenities for the residents of the complex with both indoor and outdoor spaces."
  },
+ "92f5cb6f85b01a85e7c4": {
+  "at": "2026-12-07",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "name": null,
+  "output": "A new four-story multifamily residential building of 32,988 sq. ft. with 43 homes.",
+  "projectName": "Millennium Monroe - Phase 2",
+  "prompt": "3",
+  "raw": "NAME: Millennium Monroe - Phase 2\nTEXT: A new four-story multifamily residential building of 32,988 SF with 43 homes.",
+  "reason": "added number 32988",
+  "retried": true,
+  "retryOutput": "A new four-story multifamily residential building with 43 homes and 32988 sq. ft.",
+  "retryReason": "added number 32988",
+  "source": "Multifamily residential building. Site and utility improvements are on permit B2218338PRKG. Resubmitted under B2617652BLDC Millennium Monroe Phase II -Multifamily residential building 4 story building with 43 units32988 SFSite and Utility work on permit B2218338PRKG."
+ },
  "92fc8718eb67b3945428": {
   "at": "2026-12-05",
   "model": "@cf/google/gemma-4-26b-a4b-it",

@@ -19,4 +19,4 @@ Watching since 2026-12-06. 16 posts.
 - 2026-11-11 · predev · Pre-development conference filed for Riverside Village, six homes in Balboa/South Indian Trail.
 - 2026-11-11 · council · City Council approved a multifamily tax exemption (MFTE) contract for Kendall Yards Podium, 200 homes in West Central.
 - 2026-11-11 · council · City Council approved a Parking 2 People contract for Great Northern Flats Apartments, 29 homes in Hillyard.
-- 2026-11-08 · news · The Spokesman-Review: [The Dirt: Millennium Northwest unveils another apartment building](https://www.spokesman.com/stories/2026/nov/08/the-dirt-millennium-northwest-unveils-another-apar/) → 2002 N Monroe St Multifamily
+- 2026-11-08 · news · The Spokesman-Review: [The Dirt: Millennium Northwest unveils another apartment building](https://www.spokesman.com/stories/2026/nov/08/the-dirt-millennium-northwest-unveils-another-apar/) → Millennium Monroe - Phase 2

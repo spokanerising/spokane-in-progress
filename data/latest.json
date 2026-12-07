@@ -7,10 +7,6 @@
    "stories": 3
   },
   {
-   "project": "mfte-2002-n-monroe-st",
-   "stories": 2
-  },
-  {
    "project": "city-b25m0094pdev",
    "stories": 2
   },
@@ -20,6 +16,10 @@
   },
   {
    "project": "city-b25m0096pdev",
+   "stories": 2
+  },
+  {
+   "project": "city-b2500821bldc",
    "stories": 2
   }
  ],
@@ -248,7 +248,7 @@
    "kind": "news",
    "link": "https://www.spokesman.com/stories/2026/nov/08/the-dirt-millennium-northwest-unveils-another-apar/",
    "names": [
-    "2002 N Monroe St Multifamily"
+    "Millennium Monroe - Phase 2"
    ],
    "outlet": "The Spokesman-Review",
    "projects": [
@@ -872,13 +872,13 @@
    "homes": 43,
    "id": "council:mfte-2002-n-monroe-st:2026-06-15:p2p",
    "kind": "council",
-   "name": "2002 N Monroe St Multifamily",
+   "name": "Millennium Monroe - Phase 2",
    "neighborhood": "Emerson/Garfield",
    "program": "p2p",
    "project": "mfte-2002-n-monroe-st",
    "source": "council",
    "stage": "Pre-Application",
-   "text": "City Council approved a Parking 2 People contract for 2002 N Monroe St Multifamily, 43 homes in Emerson/Garfield."
+   "text": "City Council approved a Parking 2 People contract for Millennium Monroe - Phase 2, 43 homes in Emerson/Garfield."
   },
   {
    "date": "2026-06-08",
@@ -958,7 +958,7 @@
    "kind": "news",
    "link": "https://www.spokesman.com/stories/2026/may/31/the-dirt-new-apartment-building-planned-for-garlan/",
    "names": [
-    "2002 N Monroe St Multifamily"
+    "Millennium Monroe - Phase 2"
    ],
    "outlet": "The Spokesman-Review",
    "projects": [
@@ -1085,13 +1085,13 @@
    "id": "council:mfte-2002-n-monroe-st:2026-05-18:mfte",
    "inThread": "news:https://spokesman.com/stories/2026/may/31/the-dirt-new-apartment-building-planned-for-garlan",
    "kind": "council",
-   "name": "2002 N Monroe St Multifamily",
+   "name": "Millennium Monroe - Phase 2",
    "neighborhood": "Emerson/Garfield",
    "program": "mfte",
    "project": "mfte-2002-n-monroe-st",
    "source": "council",
    "stage": "Pre-Application",
-   "text": "City Council approved a multifamily tax exemption (MFTE) contract for 2002 N Monroe St Multifamily, 43 homes in Emerson/Garfield."
+   "text": "City Council approved a multifamily tax exemption (MFTE) contract for Millennium Monroe - Phase 2, 43 homes in Emerson/Garfield."
   },
   {
    "date": "2026-05-17",
@@ -2202,6 +2202,12 @@
    "neighborhood": "West Central",
    "stage": "Approved"
   },
+  "city-b2500821bldc": {
+   "homes": 36,
+   "name": "Falls Tower",
+   "neighborhood": "Riverside",
+   "stage": "Approved"
+  },
   "city-b2506988bldc": {
    "homes": 4,
    "name": "South Pittsburg Fourplex",
@@ -2743,7 +2749,7 @@
   },
   "mfte-2002-n-monroe-st": {
    "homes": 43,
-   "name": "2002 N Monroe St Multifamily",
+   "name": "Millennium Monroe - Phase 2",
    "neighborhood": "Emerson/Garfield",
    "stage": "Pre-Application"
   },
