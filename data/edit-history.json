@@ -1170,6 +1170,20 @@
    },
    "unset": [],
    "note": "Rejected news link: Downtown high-rise renovation project proposed"
+  },
+  {
+   "at": "2026-12-07T02:20:24Z",
+   "file": "2026/12/20261207T022024Z-city-b2404005bldc-2f56d3.json",
+   "set": {
+    "newsApproved": [
+     "https://spokesman.com/stories/2025/jul/10/developer-jordan-tampien-faces-foreclosure-of-bric"
+    ]
+   },
+   "was": {
+    "newsApproved": []
+   },
+   "unset": [],
+   "note": "Included news link: Developer Jordan Tampien faces foreclosure of Brick West Brewing"
   }
  ],
  "city-b25m0112pdev": [
