@@ -166,7 +166,7 @@
 :root:has(body.wpage) { overflow-x: clip; }
 .wpage { overflow-x: clip; display: block; height: auto; min-height: 100dvh; background: var(--wrapped-navy); color: var(--paper); }
 .wpage a { color: inherit; }
-.wbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px clamp(16px, 4vw, 40px);
+.wbar { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px clamp(16px, 4vw, 40px);
   padding-top: max(14px, env(safe-area-inset-top)); }
 .wbar__home { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: var(--display-weight) 19px var(--display); }
 .wbar__home em { font-style: var(--display-em-style); font-weight: var(--display-em-weight); }
@@ -210,19 +210,21 @@
 .wabout { max-width: 44em; margin-top: 64px; padding-top: 28px; border-top: 1px solid color-mix(in srgb, var(--paper) 30%, transparent);
   color: color-mix(in srgb, var(--paper) 82%, transparent); line-height: 1.55; }
 .wabout h2 { font-size: 24px; color: var(--paper); margin-bottom: 12px; }
+.wfoot strong { color: var(--wrapped-lime); }
 .wfoot { background: transparent; color: color-mix(in srgb, var(--paper) 75%, transparent); border-top: 1px solid color-mix(in srgb, var(--paper) 30%, transparent); }
 .wpage .tabbar { display: none; }
 
 /* The story: full screen on phones, a tall column centered on wider screens. */
 .story { position: fixed; inset: 0; z-index: 1000; display: flex; justify-content: center; align-items: center;
-  background: color-mix(in srgb, var(--wbg, var(--wrapped-navy)) 70%, var(--ink)); transition: background 0.4s; }
+  background: color-mix(in srgb, var(--wbg, var(--wrapped-navy)) 70%, var(--ink)); transition: background 0.4s;
+  touch-action: none; overscroll-behavior: contain; }  /* nothing to scroll: taps, holds and swipes are ours */
 .story[hidden] { display: none; }
 html.story-open, html.story-open body { overflow: hidden; }
 .story__frame { position: relative; width: 100vw; height: 100dvh; }
 @media (min-width: 700px) { .story__frame { height: min(94dvh, 960px); width: calc(min(94dvh, 960px) * 9 / 16); }
   .story__frame .wcard__in { border-radius: 18px; } }
 .story__stage, .story__stage .wcard, .story__stage .wcard__in { height: 100%; }
-.story__stage .wcard__in { aspect-ratio: auto; padding-top: calc(6.5cqw + 34px); padding-bottom: 76px; }
+.story__stage .wcard__in { aspect-ratio: auto; padding-top: calc(6.5cqw + 34px); padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 .story__stage .wcard__foot { padding-bottom: 0; }
 /* Bigger words than the images: the screen is taller than 4:5, and closer to the eye. */
 .story__stage .wcard__kicker { font-size: 2.9cqw; }
@@ -255,13 +257,15 @@ html.story-open, html.story-open body { overflow: hidden; }
 .story__btn .i-play { display: none; fill: currentColor; }
 .story.paused .story__btn .i-play { display: block; }
 .story.paused .story__btn .i-pause { display: none; }
-.story__tap { position: absolute; z-index: 2; top: 70px; bottom: 76px; border: 0; padding: 0; background: transparent; cursor: pointer;
+.story__tap { position: absolute; z-index: 2; top: 70px; bottom: calc(84px + env(safe-area-inset-bottom)); border: 0; padding: 0; background: transparent; cursor: pointer;
   -webkit-tap-highlight-color: transparent; }
 .story__tap:focus-visible { outline: 3px solid var(--wrapped-lime); outline-offset: -6px; }
 .story__tap--prev { left: 0; width: 33%; }
 .story__tap--next { right: 0; width: 67%; }
 .story.at-outro .story__tap { display: none; }
-.story__act { position: absolute; z-index: 4; left: 0; right: 0; bottom: max(16px, env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 10px; }
+/* Two equal buttons, lined up with the card's text, below its footer. */
+.story__act { position: absolute; z-index: 4; left: 0; right: 0; bottom: max(16px, env(safe-area-inset-bottom));
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 20px; max-width: 440px; margin: 0 auto; }
 .story__act[hidden] { display: none; }
 
 .wcard--outro .wsh--a { width: 100cqw; height: 100cqw; right: -40cqw; top: -50cqw; }
