@@ -78,7 +78,7 @@
  {
   "key": "CONTRACT-MFTE-3123-E-10TH-AVE",
   "kind": "contract",
-  "source": "added from its city MFTE contract. Already on the map under another address? Hide this one",
+  "source": "added from its city MFTE contract",
   "permits": [],
   "name": "Underhill Estates Lot 5 Fourplex",
   "address": "3123 E 10th Ave",
@@ -97,7 +97,7 @@
  {
   "key": "CONTRACT-MFTE-2517-E-UPRIVER-DR",
   "kind": "contract",
-  "source": "added from its city MFTE contract. Already on the map under another address? Hide this one",
+  "source": "added from its city MFTE contract",
   "permits": [],
   "name": "Woodbee Apartments",
   "address": "2517 E Upriver Dr",
@@ -116,7 +116,7 @@
  {
   "key": "CONTRACT-MFTE-3140-E-10TH-AVE",
   "kind": "contract",
-  "source": "added from its city MFTE contract. Already on the map under another address? Hide this one",
+  "source": "added from its city MFTE contract",
   "permits": [],
   "name": "10th Ave Underhill Development",
   "address": "3140 E 10th Ave",
@@ -135,7 +135,7 @@
  {
   "key": "CONTRACT-MFTE-3164-E-10TH-AVE",
   "kind": "contract",
-  "source": "added from its city MFTE contract. Already on the map under another address? Hide this one",
+  "source": "added from its city MFTE contract",
   "permits": [],
   "name": "3164 E 10th Ave Multifamily",
   "address": "3164 E 10th Ave",
@@ -174,7 +174,7 @@
  {
   "key": "CONTRACT-P2P-308-W-5TH-AVE",
   "kind": "contract",
-  "source": "added from its city Parking 2 People contract. Already on the map under another address? Hide this one",
+  "source": "added from its city Parking 2 People contract",
   "permits": [],
   "name": "Koz on West 5th",
   "address": "308 W 5th Ave",
@@ -193,7 +193,7 @@
  {
   "key": "CONTRACT-CONVERSION-126-W-SINTO-AVE",
   "kind": "contract",
-  "source": "added from its city Commercial Conversion contract. Already on the map under another address? Hide this one",
+  "source": "added from its city Commercial Conversion contract",
   "permits": [],
   "name": "Fleet Building Apartments",
   "address": "126 W Sinto Ave",
@@ -379,7 +379,7 @@
  {
   "key": "CONTRACT-CONVERSION-411-W-1ST-AVE",
   "kind": "contract",
-  "source": "added from its city Commercial Conversion contract. Already on the map under another address? Hide this one",
+  "source": "added from its city Commercial Conversion contract",
   "permits": [],
   "name": "Wharton Lofts",
   "address": "411 W 1st Ave",
