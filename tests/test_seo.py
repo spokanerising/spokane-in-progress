@@ -41,7 +41,7 @@ pages.write_all(_data["projects"], REPO, "https://projects.spokanerising.com", _
 prerender.write(REPO, _data)
 
 ORIGIN = "https://projects.spokanerising.com"
-TOP = {"/": "index.html", "/stats": "stats.html", "/about": "about.html", "/glossary": "glossary.html", "/privacy": "privacy.html"}
+TOP = {"/": "index.html", "/latest": "latest.html", "/stats": "stats.html", "/about": "about.html", "/glossary": "glossary.html", "/privacy": "privacy.html"}
 
 ok, problems = 0, []
 def check(cond, msg):
