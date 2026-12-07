@@ -143,14 +143,17 @@
   "source": "2 Plex Haven at Sinto 2, 2 story Duplex units."
  },
  "0e078fd9fe1304b9286a": {
-  "at": "2026-12-05",
+  "at": "2026-12-07",
+  "firstOutput": "A new four-story, 33,000 sq. ft. multifamily apartment building with 108 homes and 158 parking spaces on 4.10 acres.",
+  "firstReason": "dropped number 55",
   "model": "@cf/google/gemma-4-26b-a4b-it",
   "name": null,
-  "output": "A new four-story, 33,000 sq. ft. multifamily apartment building with 108 homes and 158 parking spaces on 4.10 acres.",
+  "output": "A new four-story, 55ft tall, 33,000 sq. ft. multifamily apartment building with 108 homes and 158 parking spaces, including EV, ADA, and carports, on 4.10 acres.",
   "projectName": "West Cora Multifamily",
   "prompt": "3",
-  "raw": "NAME: East Cora Multi-Family\nTEXT: A new four-story, 33,000 sq. ft. multifamily apartment building with 108 homes and 158 parking spaces on 4.10 acres.",
-  "reason": "dropped number 55",
+  "raw": "NAME: East Cora Multi-Family\nTEXT: A new four-story, 55ft tall, 33,000 sq. ft. multifamily apartment building with 108 homes and 158 parking spaces, including EV, ADA, and carports, on 4.10 acres.",
+  "reason": null,
+  "retried": true,
   "source": "East Cora Multi-Family 108 unit multi-family apartment building targeted/marketed for active adult living on 4.10 acres site in a 4-story wood framed 55ft tall ~33,000 sq. ft. bldg with 158 parking spaces, including EV, ADA, and carports, & amenities."
  },
  "0ec14ae07a076542a5ed": {
@@ -283,6 +286,9 @@
   "prompt": "3",
   "raw": "NAME: none\nTEXT: Nine new multifamily buildings with 24, 24, 24, 24, 12, 40, 40, 24, and 24 homes, plus parking and site improvements.",
   "reason": "dropped number 3, 4",
+  "retried": true,
+  "retryOutput": "Nine new multifamily buildings: four three-story buildings with 24 homes, one three-story building with 12 homes, one three-story building with 40 homes, one four-story building with 40 homes, two three-story buildings with 24 homes, and one three-story building with 24 homes, plus parking and site improvements.",
+  "retryReason": "added number 2, 9",
   "source": "NODO Normandie - BLDG R8 NODO East - New 3 story multi family building with 24 units, parking and site improvements. NODO Normandie - BLDG R9 NODO East - New 3 story multi family building with 24 units, parking and site improvements. NODO Normandie - BLDG R1 NODO West - New 3 story multi family building with 24 units, parking and site improvements. NODO Normandie - BLDG R2 NODO West - New 3 story multi family building with 24 units, parking and site improvements. NODO Normandie - BLDG R10 NODO East - New 3 story multi family building with 12 units, parking and site improvements. NODO Normandie - BLDG R3 NODO West - New 3 story multi family building with 40 units, parking and site improvements. NODO Normandie - BLDG R4 NODO West - New 4 story multi family building with 40 units, parking and site improvements. NODO Normandie - BLDG R5 NODO West - New 3 story multi family building with 24 units, parking and site improvements. NODO Normandie - BLDG R6 NODO West - New 3 story multi family building with 24 units, parking and site improvements."
  },
  "188777ac225f22e18c11": {
@@ -328,6 +334,20 @@
   "raw": "NAME: Fourplex\nTEXT: A new fourplex multi-family building with four two-bedroom homes, a studio ADU, and a two-car detached garage.",
   "reason": "dropped number 560, 900",
   "source": "1320 W 12th Ave 4-Plex New construction of a 4-unit multi-family building (4x 2BR, ~900SF each) with studio ADU (~560SF) and 2-car detached garage on R-2 zoned lot within the Cannon Streetcar Suburb Historic District. Lot was recently segmented from 1125 S Cedar St."
+ },
+ "1b3c0abb3f448390319e": {
+  "at": "2026-12-07",
+  "firstOutput": "Two new apartment buildings with surface parking and site improvements: a three-story building with 12 homes and a four-story building with 32 homes.",
+  "firstReason": "added number 2",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "name": null,
+  "output": "A new three-story apartment building with 12 homes, surface parking, and site improvements, and a new four-story apartment building with 32 homes, surface parking, and site improvements.",
+  "projectName": "516 W Cora Ave Multifamily",
+  "prompt": "3",
+  "raw": "NAME: none\nTEXT: A new three-story apartment building with 12 homes, surface parking, and site improvements, and a new four-story apartment building with 32 homes, surface parking, and site improvements.",
+  "reason": null,
+  "retried": true,
+  "source": "New 3 Story apartment building with surface parking and site improvements. 12 Units See B2319570BLDC for approved plan sets. New 4 Story apartment building with surface parking and site improvements. 32 Units See B2319570BLDC for approved plan sets."
  },
  "1b95534836def0aea2f5": {
   "at": "2026-12-05",
@@ -660,15 +680,32 @@
   "source": "007 Project The current parking lot is roughly 90 x 100 ft, and we would like to put a 2 leveled parking garage above that along with apartments/condos above the 2-story garage addition."
  },
  "3386507d0dcee006b07a": {
-  "at": "2026-12-05",
+  "at": "2026-12-07",
+  "firstOutput": "A new mixed-use podium building with a ground floor daycare facility and 30 residential homes above. The building is approximately 30,000 sq. ft.",
+  "firstReason": "dropped number 3",
   "model": "@cf/google/gemma-4-26b-a4b-it",
   "name": null,
-  "output": "A new mixed-use podium building with a ground floor daycare facility and 30 residential homes above. The building is approximately 30,000 sq. ft.",
+  "output": "A new mixed-use podium building with a ground floor daycare facility and 3 stories of residential homes above. The building is approximately 30,000 sq. ft. and has around 30 residential homes.",
   "projectName": "NEPDA Mixed-Use (Apartments over Daycare)",
   "prompt": "3",
-  "raw": "NAME: NEPDA Mixed-Use Wellesley\nTEXT: A new mixed-use podium building with a ground floor daycare facility and 30 residential homes above. The building is approximately 30,000sf.",
-  "reason": "dropped number 3",
+  "raw": "NAME: NEPDA Mixed-Use Wellesley\nTEXT: A new mixed-use podium building with a ground floor daycare facility and 3 stories of residential homes above. The building is approximately 30,000sf and has around 30 residential homes.",
+  "reason": null,
+  "retried": true,
   "source": "NEPDA Mixed-Use Wellesley Construction of new mixed-use building. Building will be of a podium construction with ground floor commercial space, with 3 stories of residential units above. Building will be approximately 30,000sf and have around 30 residential units. Ground floor commercial will be a daycare facility."
+ },
+ "33bb2443ac760e9bd5e2": {
+  "at": "2026-12-07",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "name": "Millennium Monroe Phase II",
+  "output": "A new four-story multifamily residential building with 43 homes and 32,988 sq. ft.",
+  "projectName": "2002 N Monroe St Multifamily",
+  "prompt": "3",
+  "raw": "NAME: Millennium Monroe Phase II\nTEXT: A new four-story multifamily residential building with 43 homes and 32,988 SF.",
+  "reason": "added number 32988",
+  "retried": true,
+  "retryOutput": "A new four-story multifamily residential building with 43 homes and 32988 sq. ft.",
+  "retryReason": "added number 32988",
+  "source": "Multifamily residential building. Site and utility improvements are on permit B2218338PRKG. Resubmitted under B2617652BLDC Millennium Monroe Phase II -Multifamily residential building 4 story building with 43 units32988 SFSite and Utility work on permit B2218338PRKG."
  },
  "3514bdc9497dfc275c03": {
   "at": "2026-12-05",
@@ -702,6 +739,17 @@
   "raw": "NAME: none\nTEXT: A new detached duplex with eight bedrooms. Each home has an attached garage, uncovered deck, covered entry area, and air conditioning.",
   "reason": null,
   "source": "New Duplex - Detached Building with 2 units -SUPERIOR HOMES INC 8 Bedroom New Duplex - detached building with 2 units. Each unit has an attached garage, uncovered deck, covered entry area, and air conditioning. Separate permits required for any electrical, mechanical, or plumbing work."
+ },
+ "375a822b6b2e7430d0e8": {
+  "at": "2026-12-07",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "name": null,
+  "output": "A new two-story fourplex of townhouses.",
+  "projectName": "Underhill Estates Lot 5 Fourplex",
+  "prompt": "3",
+  "raw": "NAME: none\nTEXT: A new two-story fourplex of townhouses.",
+  "reason": null,
+  "source": "New 2 story 4-Unit Townhome."
  },
  "383fc78febdc63047ab7": {
   "at": "2026-12-05",
@@ -823,6 +871,20 @@
   "raw": "NAME: Lee St Apartments\nTEXT: A new 14-home apartment building with parking and open space.",
   "reason": null,
   "source": "Lee St Apartments New 14-unit apartment building with parking and open space."
+ },
+ "3b3d9a10e16a0f647fe9": {
+  "at": "2026-12-07",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "name": null,
+  "output": "Phase I of a multifamily residential apartment building includes grading, site work, foundation, and two floors of concrete structure. A new multifamily building with 210 homes is planned over a structured parking garage.",
+  "projectName": "Koz on West 5th",
+  "prompt": "3",
+  "raw": "NAME: none\nTEXT: Phase I of a multifamily residential apartment building includes grading, site work, foundation, and two floors of concrete structure. A new multifamily building with 210 homes is planned over a structured parking garage.",
+  "reason": "word not allowed: 'I'",
+  "retried": true,
+  "retryOutput": "Phase I of a multifamily residential apartment building includes grading, site work, foundation, and two floors of concrete structure. A new multifamily building with 210 homes is planned over a structured parking garage.",
+  "retryReason": "word not allowed: 'I'",
+  "source": "Phase I of multifamily residential apartment building - Grading, site work, foundation, and 2 floors of concrete structure. See B2315942BLDC for apartment structure above podium. Address updated to 308 W 5th Ave. New multifamily building - 210 residential apartment units over structured parking garage. See B2308504BLDC for garage/podium construction, grading, and site work. Address updated to 308 W 5th Ave."
  },
  "3bea2bf11b0c5ce2beeb": {
   "at": "2026-12-05",
@@ -1010,6 +1072,17 @@
   "raw": "NAME: Jones Short Plat\nTEXT: A four-lot short plat with one single-family house and two duplexes, or a six-lot short plat with four attached townhouses.",
   "reason": null,
   "source": "Jones Short Plat We are proposing to create a 4 lot short plat (see concept lot plan 1) or a 6 lot short plat (see concept lotplan 2) at the project site. Lot 2 will most likely be a single-family residence. Lots 3 and 4 in concept lot plan1 would most likely be duplexes. Lots 3, 4, 5, and 6 in concept lot plan 2 would be 4 attached townhomes."
+ },
+ "4c97c9ea45cee467a8b7": {
+  "at": "2026-12-07",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "name": null,
+  "output": "A new two-story four-unit townhouse.",
+  "projectName": "10th Ave Underhill Development",
+  "prompt": "3",
+  "raw": "NAME: none\nTEXT: A new two-story four-unit townhouse.",
+  "reason": null,
+  "source": "New 2 story 4-Unit Townhome."
  },
  "4f17a181bc676938299c": {
   "at": "2026-12-05",
@@ -1221,14 +1294,17 @@
   "source": "New Duplex - Owner Builder 6 Bedroom New Duplex with air conditioning. Owner builder, may not sell within one year of CO issuance."
  },
  "5cd8755166f9a9016de3": {
-  "at": "2026-12-05",
+  "at": "2026-12-07",
+  "firstOutput": "A new single-family house with an ADU.",
+  "firstReason": "added word: 'single-family'",
   "model": "@cf/google/gemma-4-26b-a4b-it",
   "name": null,
-  "output": "A new single-family house with an ADU.",
+  "output": "A new house with an ADU.",
   "projectName": "New address for Parcel A on Z25-325BLA House + ADU",
   "prompt": "3",
-  "raw": "NAME: none\nTEXT: A new single-family house with an ADU.",
-  "reason": "added word: 'single-family'",
+  "raw": "NAME: none\nTEXT: A new house with an ADU.",
+  "reason": null,
+  "retried": true,
   "source": "A new house with an accessory dwelling unit."
  },
  "5da612a32f493d410a89": {
@@ -1284,6 +1360,9 @@
   "prompt": "3",
   "raw": "NAME: Atlantic Apartments\nTEXT: A new 5-story podium building with 85 homes and 9,964 GSF of total building area.",
   "reason": "dropped number 1, 9644",
+  "retried": true,
+  "retryOutput": "A new 5-story Type VA podium building over a 1-story Type IA structure with 85 homes and 9,964 GSF of total building area.",
+  "retryReason": "dropped number 9644",
   "source": "Atlantic Apartments New podium building (5-story, Type VA over 1-story Type IA) with R-2 multifamily occupancy,S-2 open parking garage, A-3 assembly (residential common areas), and other S/B occupancies.(85) total units9,9644 GSF +/- total building area."
  },
  "655bc4331fa7f93383d5": {
@@ -2408,6 +2487,17 @@
   "reason": null,
   "source": "Latinos En Spokane Cultural Center and Housing Rezone from Light Industrial to Planned Industrial. Future development of a 30,000sf building including housing, offices, and community space."
  },
+ "ae30cf4f5d2ab8c21932": {
+  "at": "2026-12-07",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "name": null,
+  "output": "Construction of a four-story apartment building with 40 homes, surface parking, and site improvements.",
+  "projectName": "Perry District Apartments",
+  "prompt": "3",
+  "raw": "NAME: none\nTEXT: Construction of a four-story apartment building with 40 homes, surface parking, and site improvements.",
+  "reason": null,
+  "source": "Construction of a 4-story apartment building (40 units) with surface parking and site improvements."
+ },
  "ae7d85c9b71682568ccd": {
   "at": "2026-12-05",
   "model": "@cf/google/gemma-4-26b-a4b-it",
@@ -2528,6 +2618,17 @@
   "raw": "NAME: Buth Townhouses\nTEXT: Four new townhouse buildings with a total of 12 homes, each two stories above grade, and including features such as garages, covered decks, and air conditioning.",
   "reason": "dropped number 3",
   "source": "Buth Townhouses 4 New Townhouses, 2 stories above grade. All trade permits to be pulled separately. New Duplex - BUILDING A - OWNER/BUILDER 4 Bedroom New Duplex with garage, covered deck, covered entry area, and air conditioning. New 3 Unit Townhouse - BUILDING B - OWNER/BUILDER 3 Unit Townhouse. Signature Holdings Townhomes New construction 4-unit under new codes. Buth Townhouses 4 new townhouse buildings, 12 units total."
+ },
+ "b58583869fb96d82f9c3": {
+  "at": "2026-12-07",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "name": null,
+  "output": "Two new three-story townhouses, one with three homes and one with four homes.",
+  "projectName": "Kodiak Lacey Townhomes",
+  "prompt": "3",
+  "raw": "NAME: none\nTEXT: Two new three-story townhouses, one with three homes and one with four homes.",
+  "reason": null,
+  "source": "New 3 story townhouses with 3 dwelling units. New 3 story townhouses with 4 dwelling units."
  },
  "b7f201907def5451700b": {
   "at": "2026-12-05",
@@ -2760,6 +2861,17 @@
   "reason": "dropped number 10",
   "source": "The construction of a new 20 unit building that will provide increased access for oncology patients' access to housing during cancer treatment in Spokane. Ten units will be used for short term housing for patients while the other ten units will be rentals intended to be leased to hospitals."
  },
+ "c431d06db046e6311337": {
+  "at": "2026-12-07",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "name": null,
+  "output": "A new two-story four-unit townhouse.",
+  "projectName": "3164 E 10th Ave Multifamily",
+  "prompt": "3",
+  "raw": "NAME: none\nTEXT: A new two-story four-unit townhouse.",
+  "reason": null,
+  "source": "New 2 story 4-Unit Townhome."
+ },
  "c55039e3f727477c5533": {
   "at": "2026-12-05",
   "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
@@ -2814,6 +2926,17 @@
   "raw": "NAME: none\nTEXT: A new five-story apartment building with 64 homes.",
   "reason": null,
   "source": "New 5 Story Apartment Building 64 Residences."
+ },
+ "c870a98779c4e73b5e41": {
+  "at": "2026-12-07",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "name": null,
+  "output": "A conversion of an existing historical building into 17 apartments with a new roof deck.",
+  "projectName": "Wharton Lofts",
+  "prompt": "3",
+  "raw": "NAME: Wharton Lofts\nTEXT: A conversion of an existing historical building into 17 apartments with a new roof deck.",
+  "reason": null,
+  "source": "Conversion of existing historical building to 17 apartments. New roof deck, street level suites are under separate permits."
  },
  "c8fa9f5a1312309358c5": {
   "at": "2026-12-05",

@@ -1,5 +1,75 @@
 [
  {
+  "id": "mfte-3140-e-10th-ave",
+  "name": "10th Ave Underhill Development",
+  "ai": "A new two-story four-unit townhouse.",
+  "city": "New 2 story 4-Unit Townhome.",
+  "since": "2026-12-07"
+ },
+ {
+  "id": "mfte-3164-e-10th-ave",
+  "name": "3164 E 10th Ave Multifamily",
+  "ai": "A new two-story four-unit townhouse.",
+  "city": "New 2 story 4-Unit Townhome.",
+  "since": "2026-12-07"
+ },
+ {
+  "id": "city-b2605532elec",
+  "name": "516 W Cora Ave Multifamily",
+  "ai": "A new three-story apartment building with 12 homes, surface parking, and site improvements, and a new four-story apartment building with 32 homes, surface parking, and site improvements.",
+  "city": "New 3 Story apartment building with surface parking and site improvements. 12 Units See B2319570BLDC for approved plan sets. New 4 Story apartment building with surface parking and site improvements. 32 Units See B2319570BLDC for approved plan sets.",
+  "since": "2026-12-07"
+ },
+ {
+  "id": "monthly-b2503736",
+  "name": "Kodiak Lacey Townhomes",
+  "ai": "Two new three-story townhouses, one with three homes and one with four homes.",
+  "city": "New 3 story townhouses with 3 dwelling units. New 3 story townhouses with 4 dwelling units.",
+  "since": "2026-12-07"
+ },
+ {
+  "id": "city-b25m0010pdev",
+  "name": "NEPDA Mixed-Use (Apartments over Daycare)",
+  "ai": "A new mixed-use podium building with a ground floor daycare facility and 3 stories of residential homes above. The building is approximately 30,000 sq. ft. and has around 30 residential homes.",
+  "city": "NEPDA Mixed-Use Wellesley Construction of new mixed-use building. Building will be of a podium construction with ground floor commercial space, with 3 stories of residential units above. Building will be approximately 30,000sf and have around 30 residential units. Ground floor commercial will be a daycare facility.",
+  "since": "2026-12-07"
+ },
+ {
+  "id": "city-b2605737bldr",
+  "name": "New address for Parcel A on Z25-325BLA House + ADU",
+  "ai": "A new house with an ADU.",
+  "city": "A new house with an accessory dwelling unit.",
+  "since": "2026-12-07"
+ },
+ {
+  "id": "monthly-b2601077",
+  "name": "Perry District Apartments",
+  "ai": "Construction of a four-story apartment building with 40 homes, surface parking, and site improvements.",
+  "city": "Construction of a 4-story apartment building (40 units) with surface parking and site improvements.",
+  "since": "2026-12-07"
+ },
+ {
+  "id": "mfte-3123-e-10th-ave",
+  "name": "Underhill Estates Lot 5 Fourplex",
+  "ai": "A new two-story fourplex of townhouses.",
+  "city": "New 2 story 4-Unit Townhome.",
+  "since": "2026-12-07"
+ },
+ {
+  "id": "city-b24m0008pdev",
+  "name": "West Cora Multifamily",
+  "ai": "A new four-story, 55ft tall, 33,000 sq. ft. multifamily apartment building with 108 homes and 158 parking spaces, including EV, ADA, and carports, on 4.10 acres.",
+  "city": "East Cora Multi-Family 108 unit multi-family apartment building targeted/marketed for active adult living on 4.10 acres site in a 4-story wood framed 55ft tall ~33,000 sq. ft. bldg with 158 parking spaces, including EV, ADA, and carports, & amenities.",
+  "since": "2026-12-07"
+ },
+ {
+  "id": "conversion-411-w-1st-ave",
+  "name": "Wharton Lofts",
+  "ai": "A conversion of an existing historical building into 17 apartments with a new roof deck.",
+  "city": "Conversion of existing historical building to 17 apartments. New roof deck, street level suites are under separate permits.",
+  "since": "2026-12-07"
+ },
+ {
   "id": "city-b24m0105pdev",
   "name": "007 Project",
   "ai": "A two-level parking garage addition over a 90 x 100 ft parking lot, with apartments/condos above the two-story garage.",
