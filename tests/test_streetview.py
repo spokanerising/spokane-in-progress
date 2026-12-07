@@ -3,7 +3,7 @@
 and the page's Street View tab: never first, nothing from Google until it's
 clicked, gone when switching tabs or closing the project, absent without the
 page key or a panorama."""
-import json, os, sys, tempfile
+import json, os, re, sys, tempfile
 from datetime import date, timedelta
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -151,9 +151,11 @@ with sync_playwright() as pw:
     check(pg.locator(".pview [data-view=street]").count() == 0, "no key, no tab")
     br.close()
 
-# The security policy lets in Google's frames and nothing else.
+# The security policy lets in Google's frames (Street View) and Turnstile's
+# (the spam check on Suggest an edit, issue 269), and nothing else.
 csp = next(l for l in open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "_headers"))
            if "Content-Security-Policy" in l and not l.lstrip().startswith("#"))
-check("frame-src https://www.google.com;" in csp, csp)
+frames = re.search(r"frame-src ([^;]+);", csp)
+check(frames and set(frames.group(1).split()) == {"https://www.google.com", "https://challenges.cloudflare.com"}, csp)
 
 print(f"test_streetview: {ok} checks passed")
