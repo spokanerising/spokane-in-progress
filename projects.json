@@ -1,8 +1,8 @@
 {
-  "builtAt": "2026-12-07T04:55:53.856767+00:00",
+  "builtAt": "2026-12-07T05:02:51.476739+00:00",
   "sourceDates": {
     "monthlyTables": "2026-08-01",
-    "cityRecords": "2026-12-07T04:44:07+00:00",
+    "cityRecords": "2026-12-07T04:58:32+00:00",
     "weeklyReport": "2026-11-22",
     "zoning": "2026-11-27",
     "transit": "2026-12-05"
@@ -165,6 +165,50 @@
           "houses": 0,
           "adus": 0,
           "homes": 90
+        }
+      },
+      "West Hills": {
+        "Pre-Application": {
+          "projects": 1,
+          "projectHomes": 4,
+          "houses": 0,
+          "adus": 0,
+          "homes": 4
+        },
+        "Applied": {
+          "projects": 1,
+          "projectHomes": 2,
+          "houses": 0,
+          "adus": 0,
+          "homes": 2
+        },
+        "Approved": {
+          "projects": 2,
+          "projectHomes": 51,
+          "houses": 0,
+          "adus": 0,
+          "homes": 51
+        },
+        "Under Construction": {
+          "projects": 2,
+          "projectHomes": 34,
+          "houses": 0,
+          "adus": 0,
+          "homes": 34
+        },
+        "Complete": {
+          "projects": 1,
+          "projectHomes": 48,
+          "houses": 0,
+          "adus": 0,
+          "homes": 48
+        },
+        "Stalled": {
+          "projects": 2,
+          "projectHomes": 216,
+          "houses": 0,
+          "adus": 0,
+          "homes": 216
         }
       },
       "Riverside": {
@@ -605,50 +649,6 @@
           "houses": 0,
           "adus": 0,
           "homes": 173
-        }
-      },
-      "West Hills": {
-        "Pre-Application": {
-          "projects": 1,
-          "projectHomes": 4,
-          "houses": 0,
-          "adus": 0,
-          "homes": 4
-        },
-        "Applied": {
-          "projects": 1,
-          "projectHomes": 2,
-          "houses": 0,
-          "adus": 0,
-          "homes": 2
-        },
-        "Approved": {
-          "projects": 2,
-          "projectHomes": 51,
-          "houses": 0,
-          "adus": 0,
-          "homes": 51
-        },
-        "Under Construction": {
-          "projects": 2,
-          "projectHomes": 34,
-          "houses": 0,
-          "adus": 0,
-          "homes": 34
-        },
-        "Complete": {
-          "projects": 0,
-          "projectHomes": 0,
-          "houses": 0,
-          "adus": 0,
-          "homes": 0
-        },
-        "Stalled": {
-          "projects": 2,
-          "projectHomes": 216,
-          "houses": 0,
-          "adus": 0,
-          "homes": 216
         }
       },
       "Whitman": {
@@ -1431,11 +1431,11 @@
           "homes": 455
         },
         "Complete": {
-          "projects": 14,
-          "projectHomes": 279,
+          "projects": 15,
+          "projectHomes": 327,
           "houses": 94,
           "adus": 10,
-          "homes": 383
+          "homes": 431
         },
         "Stalled": {
           "projects": 31,
@@ -1591,6 +1591,14 @@
       ],
       "landValue": 75000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2024-11-07",
+          "price": 310000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2024-11-07",
         "price": 310000,
@@ -1792,8 +1800,8 @@
       "address": "701 S Government",
       "neighborhood": "West Hills",
       "parcelId": "25243.1103",
-      "lat": 47.64930468468249,
-      "lng": -117.45472833618169,
+      "lat": 47.6489887969,
+      "lng": -117.454357990927,
       "status": "Complete",
       "statusUpdated": "2026-12-05",
       "stageSource": "city permit records: every building permit is finaled",
@@ -2199,11 +2207,17 @@
       "buildingType": "Apartments",
       "buildingTypeInferred": false,
       "middleHousing": false,
+      "neighborhoodCouncil": "West Hills",
+      "councilDistrict": 2,
       "parcels": [
         "25243.1103",
         "25234.0109"
       ],
-      "transitMiles": 0.34,
+      "zone": "NR-35",
+      "zoneBase": "NR",
+      "zoneGroup": "Commercial & mixed use",
+      "zoneName": "Neighborhood Retail",
+      "transitMiles": 0.36,
       "transitStop": "Riverside @ A St",
       "transitRoutes": [
         "20"
@@ -2219,9 +2233,9 @@
           "miles": 0.8
         }
       },
-      "svPano": "81wd5b08k0-Z14snw-PjMA",
-      "svHeading": 96,
-      "svDate": "2022-08",
+      "svPano": "ZIbw25fKLlL6R9TugcBbmw",
+      "svHeading": 196,
+      "svDate": "2025-08",
       "historicDistrict": "",
       "mfteArea": "STIA",
       "oz2": false,
@@ -2249,7 +2263,7 @@
         }
       },
       "fireHazard": 0,
-      "wui": "interface",
+      "wui": "intermix",
       "milestones": [
         {
           "date": "2025-03-25",
@@ -2417,6 +2431,14 @@
       "siteUseWhen": "now",
       "landValue": 422400,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2025-02-06",
+          "price": 1550000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2025-02-06",
         "price": 1550000,
@@ -2832,6 +2854,14 @@
       ],
       "landValue": 434010,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2022-11-10",
+          "price": 650000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2022-11-10",
         "price": 650000,
@@ -3039,12 +3069,53 @@
       "siteUseWhen": "now",
       "landValue": 94080,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2025-04-25",
+          "price": 330000,
+          "parcels": 1,
+          "of": 1
+        },
+        {
+          "date": "2018-08-10",
+          "price": 77978,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2025-04-25",
         "price": 330000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 94080,
+          "land": 94080
+        },
+        {
+          "year": 2026,
+          "total": 94080,
+          "land": 94080
+        },
+        {
+          "year": 2025,
+          "total": 94080,
+          "land": 94080
+        },
+        {
+          "year": 2024,
+          "total": 40320,
+          "land": 40320
+        },
+        {
+          "year": 2023,
+          "total": 40320,
+          "land": 40320
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 1,
@@ -3243,12 +3314,47 @@
       "siteUseWhen": "before",
       "landValue": 95000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2015-04-22",
+          "price": 220000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2015-04-22",
         "price": 220000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 95000,
+          "land": 95000
+        },
+        {
+          "year": 2026,
+          "total": 471400,
+          "land": 95000
+        },
+        {
+          "year": 2025,
+          "total": 488100,
+          "land": 85000
+        },
+        {
+          "year": 2024,
+          "total": 469300,
+          "land": 76500
+        },
+        {
+          "year": 2023,
+          "total": 466300,
+          "land": 76500
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -3517,6 +3623,14 @@
       "siteUseWhen": "now",
       "landValue": 70000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2024-02-15",
+          "price": 298700,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2024-02-15",
         "price": 298700,
@@ -3783,6 +3897,23 @@
       "siteUseWhen": "now",
       "landValue": 110000,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 110000,
+          "land": 110000
+        },
+        {
+          "year": 2026,
+          "total": 100000,
+          "land": 100000
+        },
+        {
+          "year": 2025,
+          "total": 45000,
+          "land": 45000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 1,
@@ -3924,6 +4055,14 @@
       "siteUseWhen": "now",
       "landValue": 75000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2024-04-16",
+          "price": 302135,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2024-04-16",
         "price": 302135,
@@ -4105,6 +4244,14 @@
       "siteUseWhen": "now",
       "landValue": 331610,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2016-05-16",
+          "price": 420000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2016-05-16",
         "price": 420000,
@@ -5223,6 +5370,14 @@
       ],
       "landValue": 745010,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2011-10-11",
+          "price": 700000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2011-10-11",
         "price": 700000,
@@ -5393,12 +5548,47 @@
       ],
       "landValue": 88000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2025-11-13",
+          "price": 255000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2025-11-13",
         "price": 255000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 88000,
+          "land": 88000
+        },
+        {
+          "year": 2026,
+          "total": 88000,
+          "land": 88000
+        },
+        {
+          "year": 2025,
+          "total": 85000,
+          "land": 85000
+        },
+        {
+          "year": 2024,
+          "total": 63000,
+          "land": 63000
+        },
+        {
+          "year": 2023,
+          "total": 63000,
+          "land": 63000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -5570,6 +5760,14 @@
       ],
       "landValue": 60000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2025-12-30",
+          "price": 331500,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2025-12-30",
         "price": 331500,
@@ -5945,6 +6143,14 @@
       ],
       "landValue": 1140900,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2023-02-17",
+          "price": 12248000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2023-02-17",
         "price": 12248000,
@@ -6144,12 +6350,47 @@
       "siteUseWhen": "now",
       "landValue": 115000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2026-02-25",
+          "price": 490000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2026-02-25",
         "price": 490000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 480900,
+          "land": 115000
+        },
+        {
+          "year": 2026,
+          "total": 513000,
+          "land": 125000
+        },
+        {
+          "year": 2025,
+          "total": 531400,
+          "land": 142000
+        },
+        {
+          "year": 2024,
+          "total": 514800,
+          "land": 142000
+        },
+        {
+          "year": 2023,
+          "total": 584100,
+          "land": 142000
+        }
+      ],
       "walk": {
         "grocery": 3,
         "school": 0,
@@ -6320,6 +6561,14 @@
       "siteUseWhen": "now",
       "landValue": 30310,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2022-10-06",
+          "price": 330000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2022-10-06",
         "price": 330000,
@@ -7056,12 +7305,47 @@
       "siteUseWhen": "now",
       "landValue": 95000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2026-01-29",
+          "price": 450000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2026-01-29",
         "price": 450000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 297700,
+          "land": 95000
+        },
+        {
+          "year": 2026,
+          "total": 300300,
+          "land": 85000
+        },
+        {
+          "year": 2025,
+          "total": 351400,
+          "land": 112500
+        },
+        {
+          "year": 2024,
+          "total": 335000,
+          "land": 112500
+        },
+        {
+          "year": 2023,
+          "total": 253500,
+          "land": 112500
+        }
+      ],
       "walk": {
         "grocery": 2,
         "school": 0,
@@ -7642,12 +7926,47 @@
       "siteUseWhen": "now",
       "landValue": 148810,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2001-01-24",
+          "price": 37600,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2001-01-24",
         "price": 37600,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 148810,
+          "land": 148810
+        },
+        {
+          "year": 2026,
+          "total": 1824100,
+          "land": 148810
+        },
+        {
+          "year": 2025,
+          "total": 1819200,
+          "land": 148810
+        },
+        {
+          "year": 2024,
+          "total": 1936000,
+          "land": 148810
+        },
+        {
+          "year": 2023,
+          "total": 1852700,
+          "land": 148810
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -7804,6 +8123,28 @@
       ],
       "landValue": 130000,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 130000,
+          "land": 130000
+        },
+        {
+          "year": 2026,
+          "total": 120000,
+          "land": 120000
+        },
+        {
+          "year": 2025,
+          "total": 118000,
+          "land": 118000
+        },
+        {
+          "year": 2024,
+          "total": 12640,
+          "land": 12640
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -7941,12 +8282,59 @@
       "siteUseWhen": "now",
       "landValue": 275000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2026-06-12",
+          "price": 325000,
+          "parcels": 1,
+          "of": 1
+        },
+        {
+          "date": "2021-07-29",
+          "price": 205000,
+          "parcels": 1,
+          "of": 1
+        },
+        {
+          "date": "2018-12-14",
+          "price": 170000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2026-06-12",
         "price": 325000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 275000,
+          "land": 275000
+        },
+        {
+          "year": 2026,
+          "total": 243750,
+          "land": 243750
+        },
+        {
+          "year": 2025,
+          "total": 240000,
+          "land": 240000
+        },
+        {
+          "year": 2024,
+          "total": 232000,
+          "land": 232000
+        },
+        {
+          "year": 2023,
+          "total": 232000,
+          "land": 232000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -8083,6 +8471,14 @@
       "siteUseWhen": "now",
       "landValue": 38000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2020-06-05",
+          "price": 413000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2020-06-05",
         "price": 413000,
@@ -8391,12 +8787,47 @@
       "siteUseWhen": "now",
       "landValue": 46030,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2001-07-16",
+          "price": 115500,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2001-07-16",
         "price": 115500,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 366730,
+          "land": 46030
+        },
+        {
+          "year": 2026,
+          "total": 366730,
+          "land": 46030
+        },
+        {
+          "year": 2025,
+          "total": 373830,
+          "land": 46030
+        },
+        {
+          "year": 2024,
+          "total": 373830,
+          "land": 46030
+        },
+        {
+          "year": 2023,
+          "total": 324130,
+          "land": 46030
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 2,
@@ -8537,6 +8968,14 @@
       "siteUseWhen": "now",
       "landValue": 80000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2021-04-23",
+          "price": 65000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2021-04-23",
         "price": 65000,
@@ -8696,6 +9135,14 @@
       ],
       "landValue": 75000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2025-05-02",
+          "price": 220000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2025-05-02",
         "price": 220000,
@@ -8911,6 +9358,14 @@
       ],
       "landValue": 75000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2025-05-02",
+          "price": 220000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2025-05-02",
         "price": 220000,
@@ -9379,12 +9834,47 @@
       "siteUseWhen": "now",
       "landValue": 70000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2013-02-20",
+          "price": 125000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2013-02-20",
         "price": 125000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 70000,
+          "land": 70000
+        },
+        {
+          "year": 2026,
+          "total": 70000,
+          "land": 70000
+        },
+        {
+          "year": 2025,
+          "total": 65000,
+          "land": 65000
+        },
+        {
+          "year": 2024,
+          "total": 65000,
+          "land": 65000
+        },
+        {
+          "year": 2023,
+          "total": 60000,
+          "land": 60000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 4,
@@ -9538,12 +10028,47 @@
       ],
       "landValue": 85000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2025-12-29",
+          "price": 150000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2025-12-29",
         "price": 150000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 0,
+          "land": 0
+        },
+        {
+          "year": 2026,
+          "total": 155000,
+          "land": 80000
+        },
+        {
+          "year": 2025,
+          "total": 138800,
+          "land": 75000
+        },
+        {
+          "year": 2024,
+          "total": 133800,
+          "land": 70000
+        },
+        {
+          "year": 2023,
+          "total": 223600,
+          "land": 60000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 1,
@@ -10481,6 +11006,14 @@
       "siteUseWhen": "now",
       "landValue": 70000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2026-06-25",
+          "price": 240000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2026-06-25",
         "price": 240000,
@@ -10663,6 +11196,14 @@
       "siteUseWhen": "now",
       "landValue": 115000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2024-04-30",
+          "price": 239000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2024-04-30",
         "price": 239000,
@@ -11291,12 +11832,47 @@
       "siteUseWhen": "now",
       "landValue": 95000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2023-09-27",
+          "price": 535000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2023-09-27",
         "price": 535000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 95000,
+          "land": 95000
+        },
+        {
+          "year": 2026,
+          "total": 462900,
+          "land": 95000
+        },
+        {
+          "year": 2025,
+          "total": 472300,
+          "land": 85000
+        },
+        {
+          "year": 2024,
+          "total": 415400,
+          "land": 76500
+        },
+        {
+          "year": 2023,
+          "total": 415400,
+          "land": 76500
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -11907,6 +12483,14 @@
       "siteUseWhen": "now",
       "landValue": 75000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2026-01-02",
+          "price": 203000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2026-01-02",
         "price": 203000,
@@ -12065,12 +12649,47 @@
       "siteUseWhen": "now",
       "landValue": 113750,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2022-05-04",
+          "price": 380000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2022-05-04",
         "price": 380000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 113750,
+          "land": 113750
+        },
+        {
+          "year": 2026,
+          "total": 97500,
+          "land": 97500
+        },
+        {
+          "year": 2025,
+          "total": 97500,
+          "land": 97500
+        },
+        {
+          "year": 2024,
+          "total": 130000,
+          "land": 130000
+        },
+        {
+          "year": 2023,
+          "total": 65000,
+          "land": 65000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -12237,6 +12856,14 @@
       "siteUseWhen": "now",
       "landValue": 130000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2024-08-29",
+          "price": 1625000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2024-08-29",
         "price": 1625000,
@@ -12383,12 +13010,47 @@
       "siteUseWhen": "now",
       "landValue": 140000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2021-10-25",
+          "price": 199000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2021-10-25",
         "price": 199000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 140000,
+          "land": 140000
+        },
+        {
+          "year": 2026,
+          "total": 152000,
+          "land": 152000
+        },
+        {
+          "year": 2025,
+          "total": 145000,
+          "land": 145000
+        },
+        {
+          "year": 2024,
+          "total": 1000,
+          "land": 1000
+        },
+        {
+          "year": 2023,
+          "total": 184000,
+          "land": 184000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 1,
@@ -12533,6 +13195,14 @@
       "siteUseWhen": "now",
       "landValue": 120000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2024-04-15",
+          "price": 105000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2024-04-15",
         "price": 105000,
@@ -12880,6 +13550,14 @@
       "siteUseWhen": "now",
       "landValue": 236540,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2020-06-09",
+          "price": 192274,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2020-06-09",
         "price": 192274,
@@ -13096,6 +13774,14 @@
       ],
       "landValue": 80000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2025-11-17",
+          "price": 85000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2025-11-17",
         "price": 85000,
@@ -13634,6 +14320,14 @@
       "siteUseWhen": "before",
       "landValue": 95000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2024-04-23",
+          "price": 830000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2024-04-23",
         "price": 830000,
@@ -14796,6 +15490,14 @@
       ],
       "landValue": 105000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2025-07-24",
+          "price": 264262,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2025-07-24",
         "price": 264262,
@@ -14989,6 +15691,14 @@
       "siteUseWhen": "now",
       "landValue": 213090,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2021-03-19",
+          "price": 220675,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2021-03-19",
         "price": 220675,
@@ -15067,12 +15777,12 @@
       "permitNumbers": [
         "B2515401BLDC",
         "B2515403BLDC",
-        "P2604656SEFC",
-        "P2604657WTAP",
-        "P2604658WMTR",
         "P2604653WTAP",
         "P2604654WMTR",
         "P2604655SEFC",
+        "P2604656SEFC",
+        "P2604657WTAP",
+        "P2604658WMTR",
         "B2612205ELEC",
         "B2613860PLMB",
         "B2613861MECH",
@@ -15096,27 +15806,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BCN&capID2=00000&capID3=00413&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "P2604656SEFC",
-          "type": "Sewer Full Connect",
-          "status": "Pending",
-          "opened": "2026-08-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01713&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604657WTAP",
-          "type": "Water Tap Permit",
-          "status": "Pending",
-          "opened": "2026-08-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00431&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604658WMTR",
-          "type": "Water Meter Permit",
-          "status": "Pending",
-          "opened": "2026-08-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00267&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "P2604653WTAP",
           "type": "Water Tap Permit",
           "status": "Issued",
@@ -15136,6 +15825,27 @@
           "status": "Issued",
           "opened": "2026-08-14",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01712&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604656SEFC",
+          "type": "Sewer Full Connect",
+          "status": "Pending",
+          "opened": "2026-08-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01713&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604657WTAP",
+          "type": "Water Tap Permit",
+          "status": "Pending",
+          "opened": "2026-08-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00431&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604658WMTR",
+          "type": "Water Meter Permit",
+          "status": "Pending",
+          "opened": "2026-08-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00267&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2612205ELEC",
@@ -15259,6 +15969,20 @@
       ],
       "landValue": 140000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2026-06-24",
+          "price": 841000,
+          "parcels": 1,
+          "of": 2
+        },
+        {
+          "date": "2024-06-06",
+          "price": 75000,
+          "parcels": 1,
+          "of": 2
+        }
+      ],
       "lastSale": {
         "date": "2026-06-24",
         "price": 841000,
@@ -15757,6 +16481,14 @@
       "siteUseWhen": "now",
       "landValue": 81600,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2015-02-27",
+          "price": 801000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2015-02-27",
         "price": 801000,
@@ -15931,6 +16663,14 @@
       "siteUseWhen": "now",
       "landValue": 85000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2020-09-25",
+          "price": 355000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2020-09-25",
         "price": 355000,
@@ -16365,6 +17105,28 @@
       ],
       "landValue": 130000,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 390000,
+          "land": 130000
+        },
+        {
+          "year": 2026,
+          "total": 120000,
+          "land": 120000
+        },
+        {
+          "year": 2025,
+          "total": 118000,
+          "land": 118000
+        },
+        {
+          "year": 2024,
+          "total": 12640,
+          "land": 12640
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -16517,6 +17279,14 @@
       "siteUseWhen": "now",
       "landValue": 75000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2015-03-29",
+          "price": 180000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2015-03-29",
         "price": 180000,
@@ -16902,6 +17672,33 @@
       "siteUseWhen": "now",
       "landValue": 95000,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 95000,
+          "land": 95000
+        },
+        {
+          "year": 2026,
+          "total": 85000,
+          "land": 85000
+        },
+        {
+          "year": 2025,
+          "total": 75000,
+          "land": 75000
+        },
+        {
+          "year": 2024,
+          "total": 75000,
+          "land": 75000
+        },
+        {
+          "year": 2023,
+          "total": 61600,
+          "land": 61600
+        }
+      ],
       "walk": {
         "grocery": 2,
         "school": 0,
@@ -17350,6 +18147,28 @@
       ],
       "landValue": 130000,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 393900,
+          "land": 130000
+        },
+        {
+          "year": 2026,
+          "total": 120000,
+          "land": 120000
+        },
+        {
+          "year": 2025,
+          "total": 118000,
+          "land": 118000
+        },
+        {
+          "year": 2024,
+          "total": 12640,
+          "land": 12640
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -17531,12 +18350,53 @@
       "siteUseWhen": "now",
       "landValue": 90000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2018-09-05",
+          "price": 90000,
+          "parcels": 1,
+          "of": 1
+        },
+        {
+          "date": "2018-04-30",
+          "price": 25000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2018-09-05",
         "price": 90000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 90000,
+          "land": 90000
+        },
+        {
+          "year": 2026,
+          "total": 90000,
+          "land": 90000
+        },
+        {
+          "year": 2025,
+          "total": 80000,
+          "land": 80000
+        },
+        {
+          "year": 2024,
+          "total": 65000,
+          "land": 65000
+        },
+        {
+          "year": 2023,
+          "total": 65000,
+          "land": 65000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 1,
@@ -17878,6 +18738,14 @@
       ],
       "landValue": 204680,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2022-12-07",
+          "price": 880000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2022-12-07",
         "price": 880000,
@@ -18096,12 +18964,47 @@
       ],
       "landValue": 65000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2020-01-16",
+          "price": 200000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2020-01-16",
         "price": 200000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 319200,
+          "land": 65000
+        },
+        {
+          "year": 2026,
+          "total": 311900,
+          "land": 60000
+        },
+        {
+          "year": 2025,
+          "total": 290500,
+          "land": 58000
+        },
+        {
+          "year": 2024,
+          "total": 290500,
+          "land": 58000
+        },
+        {
+          "year": 2023,
+          "total": 287500,
+          "land": 55000
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 3,
@@ -18335,6 +19238,14 @@
       "siteUseWhen": "now",
       "landValue": 196000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2025-12-18",
+          "price": 270000,
+          "parcels": 2,
+          "of": 2
+        }
+      ],
       "lastSale": {
         "date": "2025-12-18",
         "price": 270000,
@@ -18506,12 +19417,47 @@
       ],
       "landValue": 125000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2021-07-06",
+          "price": 90000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2021-07-06",
         "price": 90000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 596600,
+          "land": 125000
+        },
+        {
+          "year": 2026,
+          "total": 647100,
+          "land": 135000
+        },
+        {
+          "year": 2025,
+          "total": 626500,
+          "land": 100000
+        },
+        {
+          "year": 2024,
+          "total": 613900,
+          "land": 100000
+        },
+        {
+          "year": 2023,
+          "total": 597300,
+          "land": 75000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -18714,12 +19660,47 @@
       ],
       "landValue": 100000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2024-09-12",
+          "price": 105000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2024-09-12",
         "price": 105000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 100000,
+          "land": 100000
+        },
+        {
+          "year": 2026,
+          "total": 95000,
+          "land": 95000
+        },
+        {
+          "year": 2025,
+          "total": 90000,
+          "land": 90000
+        },
+        {
+          "year": 2024,
+          "total": 90000,
+          "land": 90000
+        },
+        {
+          "year": 2023,
+          "total": 70000,
+          "land": 70000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -19097,6 +20078,14 @@
       ],
       "landValue": 95000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2019-08-28",
+          "price": 230000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2019-08-28",
         "price": 230000,
@@ -19259,6 +20248,14 @@
       "siteUseWhen": "now",
       "landValue": 5000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2025-11-19",
+          "price": 220000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2025-11-19",
         "price": 220000,
@@ -19401,6 +20398,14 @@
       "siteUseWhen": "now",
       "landValue": 65000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2024-10-07",
+          "price": 380000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2024-10-07",
         "price": 380000,
@@ -19990,6 +20995,14 @@
       ],
       "landValue": 120000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2021-07-12",
+          "price": 80000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2021-07-12",
         "price": 80000,
@@ -20192,12 +21205,53 @@
       ],
       "landValue": 135000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2022-09-20",
+          "price": 70000,
+          "parcels": 1,
+          "of": 1
+        },
+        {
+          "date": "2019-06-13",
+          "price": 60000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2022-09-20",
         "price": 70000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 533300,
+          "land": 135000
+        },
+        {
+          "year": 2026,
+          "total": 150000,
+          "land": 150000
+        },
+        {
+          "year": 2025,
+          "total": 125000,
+          "land": 125000
+        },
+        {
+          "year": 2024,
+          "total": 125000,
+          "land": 125000
+        },
+        {
+          "year": 2023,
+          "total": 70000,
+          "land": 70000
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 0,
@@ -21111,6 +22165,33 @@
       "siteUseWhen": "now",
       "landValue": 85000,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 85000,
+          "land": 85000
+        },
+        {
+          "year": 2026,
+          "total": 609800,
+          "land": 85000
+        },
+        {
+          "year": 2025,
+          "total": 585250,
+          "land": 90250
+        },
+        {
+          "year": 2024,
+          "total": 585250,
+          "land": 90250
+        },
+        {
+          "year": 2023,
+          "total": 559150,
+          "land": 90250
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -21561,6 +22642,14 @@
       "siteUseWhen": "now",
       "landValue": 120000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2026-05-04",
+          "price": 256000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2026-05-04",
         "price": 256000,
@@ -21711,6 +22800,14 @@
       "siteUseWhen": "now",
       "landValue": 113600,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2014-03-25",
+          "price": 89000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2014-03-25",
         "price": 89000,
@@ -21855,6 +22952,14 @@
       "siteUseWhen": "now",
       "landValue": 70000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2026-10-14",
+          "price": 240000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2026-10-14",
         "price": 240000,
@@ -22384,12 +23489,47 @@
       ],
       "landValue": 199170,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2025-12-03",
+          "price": 399000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2025-12-03",
         "price": 399000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 199170,
+          "land": 199170
+        },
+        {
+          "year": 2026,
+          "total": 187500,
+          "land": 187500
+        },
+        {
+          "year": 2025,
+          "total": 187500,
+          "land": 187500
+        },
+        {
+          "year": 2024,
+          "total": 168750,
+          "land": 168750
+        },
+        {
+          "year": 2023,
+          "total": 168750,
+          "land": 168750
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 1,
@@ -22848,6 +23988,14 @@
       ],
       "landValue": 80000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2025-09-29",
+          "price": 50000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2025-09-29",
         "price": 50000,
@@ -23007,6 +24155,14 @@
       "siteUseWhen": "now",
       "landValue": 105000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2020-10-27",
+          "price": 300000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2020-10-27",
         "price": 300000,
@@ -23229,12 +24385,47 @@
       "siteUseWhen": "now",
       "landValue": 376640,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2025-10-07",
+          "price": 825000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2025-10-07",
         "price": 825000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 761740,
+          "land": 376640
+        },
+        {
+          "year": 2026,
+          "total": 521350,
+          "land": 178150
+        },
+        {
+          "year": 2025,
+          "total": 509480,
+          "land": 172180
+        },
+        {
+          "year": 2024,
+          "total": 510350,
+          "land": 159250
+        },
+        {
+          "year": 2023,
+          "total": 510350,
+          "land": 159250
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -23398,12 +24589,27 @@
       ],
       "landValue": 75000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2026-11-17",
+          "price": 309000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2026-11-17",
         "price": 309000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 201100,
+          "land": 75000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -23583,6 +24789,14 @@
       "siteUseWhen": "now",
       "landValue": 100000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2025-02-28",
+          "price": 318000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2025-02-28",
         "price": 318000,
@@ -23731,6 +24945,14 @@
       "siteUseWhen": "now",
       "landValue": 95000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2021-04-19",
+          "price": 55000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2021-04-19",
         "price": 55000,
@@ -24633,12 +25855,47 @@
       "siteUseWhen": "now",
       "landValue": 53010,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2024-08-05",
+          "price": 350000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2024-08-05",
         "price": 350000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 53010,
+          "land": 53010
+        },
+        {
+          "year": 2026,
+          "total": 135800,
+          "land": 135800
+        },
+        {
+          "year": 2025,
+          "total": 126100,
+          "land": 126100
+        },
+        {
+          "year": 2024,
+          "total": 82450,
+          "land": 82450
+        },
+        {
+          "year": 2023,
+          "total": 70000,
+          "land": 70000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -24933,6 +26190,14 @@
       ],
       "landValue": 80000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2026-03-20",
+          "price": 95000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2026-03-20",
         "price": 95000,
@@ -25331,6 +26596,14 @@
       ],
       "landValue": 307750,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2023-09-23",
+          "price": 300000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2023-09-23",
         "price": 300000,
@@ -25518,6 +26791,14 @@
       "siteUseWhen": "now",
       "landValue": 100000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2025-02-07",
+          "price": 450000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2025-02-07",
         "price": 450000,
@@ -25687,12 +26968,47 @@
       "siteUseWhen": "now",
       "landValue": 60000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2022-05-11",
+          "price": 150000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2022-05-11",
         "price": 150000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 148000,
+          "land": 60000
+        },
+        {
+          "year": 2026,
+          "total": 143000,
+          "land": 55000
+        },
+        {
+          "year": 2025,
+          "total": 151300,
+          "land": 69000
+        },
+        {
+          "year": 2024,
+          "total": 154600,
+          "land": 69000
+        },
+        {
+          "year": 2023,
+          "total": 140600,
+          "land": 46000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -25851,12 +27167,47 @@
       "siteUseWhen": "now",
       "landValue": 60000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2023-11-10",
+          "price": 239500,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2023-11-10",
         "price": 239500,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 60000,
+          "land": 60000
+        },
+        {
+          "year": 2026,
+          "total": 55000,
+          "land": 55000
+        },
+        {
+          "year": 2025,
+          "total": 155500,
+          "land": 60000
+        },
+        {
+          "year": 2024,
+          "total": 154400,
+          "land": 60000
+        },
+        {
+          "year": 2023,
+          "total": 134900,
+          "land": 40000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -26027,12 +27378,53 @@
       ],
       "landValue": 90000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2022-12-22",
+          "price": 95000,
+          "parcels": 1,
+          "of": 1
+        },
+        {
+          "date": "2021-06-18",
+          "price": 75000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2022-12-22",
         "price": 95000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 493500,
+          "land": 90000
+        },
+        {
+          "year": 2026,
+          "total": 345300,
+          "land": 90000
+        },
+        {
+          "year": 2025,
+          "total": 80000,
+          "land": 80000
+        },
+        {
+          "year": 2024,
+          "total": 65000,
+          "land": 65000
+        },
+        {
+          "year": 2023,
+          "total": 65000,
+          "land": 65000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 1,
@@ -26187,6 +27579,14 @@
       "siteUseWhen": "now",
       "landValue": 37200,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2024-10-24",
+          "price": 450000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2024-10-24",
         "price": 450000,
@@ -26511,6 +27911,14 @@
       "siteUseWhen": "now",
       "landValue": 85000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2016-08-10",
+          "price": 35000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2016-08-10",
         "price": 35000,
@@ -26677,6 +28085,14 @@
       "siteUseWhen": "now",
       "landValue": 163760,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2011-08-12",
+          "price": 720000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2011-08-12",
         "price": 720000,
@@ -26901,6 +28317,33 @@
       ],
       "landValue": 75000,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 628600,
+          "land": 75000
+        },
+        {
+          "year": 2026,
+          "total": 75000,
+          "land": 75000
+        },
+        {
+          "year": 2025,
+          "total": 65000,
+          "land": 65000
+        },
+        {
+          "year": 2024,
+          "total": 60000,
+          "land": 60000
+        },
+        {
+          "year": 2023,
+          "total": 55000,
+          "land": 55000
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 2,
@@ -27060,12 +28503,53 @@
       ],
       "landValue": 105000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2022-10-20",
+          "price": 620000,
+          "parcels": 1,
+          "of": 1
+        },
+        {
+          "date": "2021-02-28",
+          "price": 135000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2022-10-20",
         "price": 620000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 586800,
+          "land": 105000
+        },
+        {
+          "year": 2026,
+          "total": 586800,
+          "land": 105000
+        },
+        {
+          "year": 2025,
+          "total": 607800,
+          "land": 145000
+        },
+        {
+          "year": 2024,
+          "total": 606100,
+          "land": 145000
+        },
+        {
+          "year": 2023,
+          "total": 606100,
+          "land": 145000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -27896,6 +29380,14 @@
       "siteUseWhen": "now",
       "landValue": 200000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2026-09-30",
+          "price": 196000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2026-09-30",
         "price": 196000,
@@ -28079,6 +29571,14 @@
       "siteUseWhen": "now",
       "landValue": 380630,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2020-04-14",
+          "price": 950000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2020-04-14",
         "price": 950000,
@@ -28424,6 +29924,14 @@
       "siteUseWhen": "now",
       "landValue": 70000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2024-06-18",
+          "price": 212000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2024-06-18",
         "price": 212000,
@@ -28586,6 +30094,14 @@
       "siteUseWhen": "now",
       "landValue": 90000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2026-05-05",
+          "price": 300000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2026-05-05",
         "price": 300000,
@@ -28734,6 +30250,33 @@
       "siteUseWhen": "now",
       "landValue": 130000,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 130000,
+          "land": 130000
+        },
+        {
+          "year": 2026,
+          "total": 130000,
+          "land": 130000
+        },
+        {
+          "year": 2025,
+          "total": 92000,
+          "land": 92000
+        },
+        {
+          "year": 2024,
+          "total": 19500,
+          "land": 19500
+        },
+        {
+          "year": 2023,
+          "total": 19500,
+          "land": 19500
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -28944,6 +30487,14 @@
       ],
       "landValue": 80000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2024-07-25",
+          "price": 255000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2024-07-25",
         "price": 255000,
@@ -29166,6 +30717,14 @@
       "siteUseWhen": "now",
       "landValue": 75000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2023-08-07",
+          "price": 255000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2023-08-07",
         "price": 255000,
@@ -29378,12 +30937,53 @@
       ],
       "landValue": 100000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2025-05-14",
+          "price": 100000,
+          "parcels": 1,
+          "of": 1
+        },
+        {
+          "date": "2020-05-28",
+          "price": 27500,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2025-05-14",
         "price": 100000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 603400,
+          "land": 100000
+        },
+        {
+          "year": 2026,
+          "total": 95000,
+          "land": 95000
+        },
+        {
+          "year": 2025,
+          "total": 72000,
+          "land": 72000
+        },
+        {
+          "year": 2024,
+          "total": 72000,
+          "land": 72000
+        },
+        {
+          "year": 2023,
+          "total": 56000,
+          "land": 56000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -29775,6 +31375,14 @@
       "siteUseWhen": "now",
       "landValue": 42600,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2017-02-08",
+          "price": 224500,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2017-02-08",
         "price": 224500,
@@ -30063,12 +31671,47 @@
       ],
       "landValue": 774210,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2022-07-27",
+          "price": 900000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2022-07-27",
         "price": 900000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 7444200,
+          "land": 774210
+        },
+        {
+          "year": 2026,
+          "total": 915240,
+          "land": 516140
+        },
+        {
+          "year": 2025,
+          "total": 823740,
+          "land": 516140
+        },
+        {
+          "year": 2024,
+          "total": 828840,
+          "land": 516140
+        },
+        {
+          "year": 2023,
+          "total": 898540,
+          "land": 516140
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -30740,12 +32383,53 @@
       "siteUseWhen": "now",
       "landValue": 95000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2025-04-22",
+          "price": 325000,
+          "parcels": 1,
+          "of": 1
+        },
+        {
+          "date": "2022-11-10",
+          "price": 312500,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2025-04-22",
         "price": 325000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 95000,
+          "land": 95000
+        },
+        {
+          "year": 2026,
+          "total": 85000,
+          "land": 85000
+        },
+        {
+          "year": 2025,
+          "total": 112640,
+          "land": 112640
+        },
+        {
+          "year": 2024,
+          "total": 96550,
+          "land": 96550
+        },
+        {
+          "year": 2023,
+          "total": 96550,
+          "land": 96550
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 0,
@@ -30897,6 +32581,14 @@
       "siteUseWhen": "now",
       "landValue": 75000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2023-01-19",
+          "price": 338000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2023-01-19",
         "price": 338000,
@@ -31054,6 +32746,14 @@
       "siteUseWhen": "now",
       "landValue": 70000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2002-02-14",
+          "price": 74800,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2002-02-14",
         "price": 74800,
@@ -31190,6 +32890,18 @@
       "siteUseWhen": "now",
       "landValue": 45000,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 207100,
+          "land": 45000
+        },
+        {
+          "year": 2026,
+          "total": 18750,
+          "land": 18750
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 2,
@@ -31351,6 +33063,14 @@
       "siteUseWhen": "now",
       "landValue": 514270,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2022-09-01",
+          "price": 1300000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2022-09-01",
         "price": 1300000,
@@ -31499,6 +33219,14 @@
       "siteUseWhen": "now",
       "landValue": 70000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2006-06-27",
+          "price": 149950,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2006-06-27",
         "price": 149950,
@@ -31737,12 +33465,47 @@
       "siteUseWhen": "now",
       "landValue": 247000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2024-06-19",
+          "price": 390000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2024-06-19",
         "price": 390000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 247000,
+          "land": 247000
+        },
+        {
+          "year": 2026,
+          "total": 371000,
+          "land": 247000
+        },
+        {
+          "year": 2025,
+          "total": 367900,
+          "land": 247000
+        },
+        {
+          "year": 2024,
+          "total": 369900,
+          "land": 247000
+        },
+        {
+          "year": 2023,
+          "total": 355100,
+          "land": 247000
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 0,
@@ -31890,6 +33653,14 @@
       "siteUseWhen": "now",
       "landValue": 70000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2023-07-06",
+          "price": 249500,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2023-07-06",
         "price": 249500,
@@ -32090,6 +33861,28 @@
       ],
       "landValue": 130000,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 653300,
+          "land": 130000
+        },
+        {
+          "year": 2026,
+          "total": 120000,
+          "land": 120000
+        },
+        {
+          "year": 2025,
+          "total": 118000,
+          "land": 118000
+        },
+        {
+          "year": 2024,
+          "total": 12640,
+          "land": 12640
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -32169,13 +33962,13 @@
         "P2507075WMTR",
         "P2507076WMTR",
         "B2601486ELEC",
-        "B2605083MECH",
         "B2605082MECH",
+        "B2605083MECH",
         "B2605081MECH",
         "B2606350ELEC",
         "B2606351ELEC",
-        "B2607121PLMB",
         "B2607120PLMB",
+        "B2607121PLMB",
         "B2607119PLMB"
       ],
       "permits": [
@@ -32264,18 +34057,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00542&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2605083MECH",
-          "type": "Mechanical Permit",
-          "status": "Issued",
-          "opened": "2026-04-09",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01380&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2605082MECH",
           "type": "Mechanical Permit",
           "status": "Issued",
           "opened": "2026-04-09",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01379&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2605083MECH",
+          "type": "Mechanical Permit",
+          "status": "Issued",
+          "opened": "2026-04-09",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01380&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2605081MECH",
@@ -32299,18 +34092,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=02305&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2607121PLMB",
-          "type": "Plumbing Permit",
-          "status": "Issued",
-          "opened": "2026-05-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00426&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2607120PLMB",
           "type": "Plumbing Permit",
           "status": "Issued",
           "opened": "2026-05-14",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00425&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2607121PLMB",
+          "type": "Plumbing Permit",
+          "status": "Issued",
+          "opened": "2026-05-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00426&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2607119PLMB",
@@ -32379,6 +34172,14 @@
       ],
       "landValue": 120000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2025-03-27",
+          "price": 120000,
+          "parcels": 3,
+          "of": 3
+        }
+      ],
       "lastSale": {
         "date": "2025-03-27",
         "price": 120000,
@@ -32537,12 +34338,59 @@
       "siteUseWhen": "now",
       "landValue": 80000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2025-07-28",
+          "price": 120000,
+          "parcels": 1,
+          "of": 1
+        },
+        {
+          "date": "2024-09-05",
+          "price": 170000,
+          "parcels": 1,
+          "of": 1
+        },
+        {
+          "date": "2019-02-08",
+          "price": 85000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2025-07-28",
         "price": 120000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 80000,
+          "land": 80000
+        },
+        {
+          "year": 2026,
+          "total": 80000,
+          "land": 80000
+        },
+        {
+          "year": 2025,
+          "total": 70000,
+          "land": 70000
+        },
+        {
+          "year": 2024,
+          "total": 70000,
+          "land": 70000
+        },
+        {
+          "year": 2023,
+          "total": 65000,
+          "land": 65000
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 2,
@@ -32775,6 +34623,14 @@
       ],
       "landValue": 75000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2022-04-04",
+          "price": 50000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2022-04-04",
         "price": 50000,
@@ -33190,6 +35046,14 @@
       ],
       "landValue": 80000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2025-08-13",
+          "price": 394500,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2025-08-13",
         "price": 394500,
@@ -33722,6 +35586,14 @@
       "siteUseWhen": "now",
       "landValue": 225820,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2024-11-06",
+          "price": 1100000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2024-11-06",
         "price": 1100000,
@@ -34020,6 +35892,14 @@
       ],
       "landValue": 75000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2025-05-02",
+          "price": 220000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2025-05-02",
         "price": 220000,
@@ -34437,6 +36317,18 @@
       "siteUseWhen": "now",
       "landValue": 65000,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 78400,
+          "land": 65000
+        },
+        {
+          "year": 2026,
+          "total": 53400,
+          "land": 40000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 1,
@@ -34575,6 +36467,14 @@
       "siteUseWhen": "now",
       "landValue": 95000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2024-03-14",
+          "price": 400000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2024-03-14",
         "price": 400000,
@@ -35023,6 +36923,14 @@
       "siteUseWhen": "now",
       "landValue": 192100,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2026-10-08",
+          "price": 650000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2026-10-08",
         "price": 650000,
@@ -35207,6 +37115,14 @@
       ],
       "landValue": 90000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2025-08-05",
+          "price": 95000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2025-08-05",
         "price": 95000,
@@ -35491,12 +37407,53 @@
       "siteUseWhen": "now",
       "landValue": 802390,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2020-12-31",
+          "price": 3180623,
+          "parcels": 1,
+          "of": 1
+        },
+        {
+          "date": "2017-03-22",
+          "price": 2916000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2020-12-31",
         "price": 3180623,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 3097890,
+          "land": 802390
+        },
+        {
+          "year": 2026,
+          "total": 2887160,
+          "land": 668660
+        },
+        {
+          "year": 2025,
+          "total": 2881160,
+          "land": 668660
+        },
+        {
+          "year": 2024,
+          "total": 2813700,
+          "land": 668700
+        },
+        {
+          "year": 2023,
+          "total": 2813660,
+          "land": 668660
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -36140,6 +38097,14 @@
       "siteUseWhen": "now",
       "landValue": 143750,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2025-07-16",
+          "price": 149900,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2025-07-16",
         "price": 149900,
@@ -36272,6 +38237,14 @@
       "siteUseWhen": "now",
       "landValue": 65000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2025-11-24",
+          "price": 410000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2025-11-24",
         "price": 410000,
@@ -36899,6 +38872,14 @@
       "siteUseWhen": "now",
       "landValue": 95000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2024-10-02",
+          "price": 97500,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2024-10-02",
         "price": 97500,
@@ -37163,6 +39144,28 @@
       ],
       "landValue": 140000,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 584000,
+          "land": 140000
+        },
+        {
+          "year": 2026,
+          "total": 518600,
+          "land": 130000
+        },
+        {
+          "year": 2025,
+          "total": 125000,
+          "land": 125000
+        },
+        {
+          "year": 2024,
+          "total": 20770,
+          "land": 20770
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -37295,6 +39298,14 @@
       "siteUseWhen": "now",
       "landValue": 75000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2019-10-30",
+          "price": 161500,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2019-10-30",
         "price": 161500,
@@ -37443,6 +39454,14 @@
       "siteUseWhen": "now",
       "landValue": 100000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2019-10-23",
+          "price": 350000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2019-10-23",
         "price": 350000,
@@ -37633,6 +39652,33 @@
       "siteUseWhen": "now",
       "landValue": 17500,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 17500,
+          "land": 17500
+        },
+        {
+          "year": 2026,
+          "total": 17500,
+          "land": 17500
+        },
+        {
+          "year": 2025,
+          "total": 17500,
+          "land": 17500
+        },
+        {
+          "year": 2024,
+          "total": 17500,
+          "land": 17500
+        },
+        {
+          "year": 2023,
+          "total": 17500,
+          "land": 17500
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -37788,6 +39834,14 @@
       ],
       "landValue": 120000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2026-10-28",
+          "price": 250000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2026-10-28",
         "price": 250000,
@@ -38065,6 +40119,14 @@
       "siteUseWhen": "now",
       "landValue": 85000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2026-01-30",
+          "price": 120500,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2026-01-30",
         "price": 120500,
@@ -38349,6 +40411,14 @@
       "siteUseWhen": "now",
       "landValue": 72000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2021-08-26",
+          "price": 375000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2021-08-26",
         "price": 375000,
@@ -38709,6 +40779,14 @@
       "siteUseWhen": "now",
       "landValue": 58500,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2019-08-22",
+          "price": 28700,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2019-08-22",
         "price": 28700,
@@ -38932,6 +41010,14 @@
       "siteUseWhen": "now",
       "landValue": 170000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2016-07-18",
+          "price": 157000,
+          "parcels": 2,
+          "of": 2
+        }
+      ],
       "lastSale": {
         "date": "2016-07-18",
         "price": 157000,
@@ -39247,6 +41333,28 @@
       ],
       "landValue": 75000,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 399300,
+          "land": 75000
+        },
+        {
+          "year": 2026,
+          "total": 392800,
+          "land": 75000
+        },
+        {
+          "year": 2025,
+          "total": 70000,
+          "land": 70000
+        },
+        {
+          "year": 2024,
+          "total": 65000,
+          "land": 65000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 1,
@@ -39383,12 +41491,47 @@
       "siteUseWhen": "now",
       "landValue": 90000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2026-05-11",
+          "price": 430000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2026-05-11",
         "price": 430000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 405200,
+          "land": 90000
+        },
+        {
+          "year": 2026,
+          "total": 405200,
+          "land": 90000
+        },
+        {
+          "year": 2025,
+          "total": 410300,
+          "land": 80000
+        },
+        {
+          "year": 2024,
+          "total": 395300,
+          "land": 65000
+        },
+        {
+          "year": 2023,
+          "total": 350300,
+          "land": 65000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 1,
@@ -39529,6 +41672,14 @@
       "siteUseWhen": "now",
       "landValue": 105000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2019-10-25",
+          "price": 490000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2019-10-25",
         "price": 490000,
@@ -39991,6 +42142,14 @@
       ],
       "landValue": 119490,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2024-07-08",
+          "price": 930000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2024-07-08",
         "price": 930000,
@@ -40279,6 +42438,14 @@
       ],
       "landValue": 80000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2020-06-30",
+          "price": 140000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2020-06-30",
         "price": 140000,
@@ -41083,6 +43250,20 @@
       ],
       "landValue": 220000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2025-06-04",
+          "price": 150000,
+          "parcels": 1,
+          "of": 2
+        },
+        {
+          "date": "2024-07-19",
+          "price": 155000,
+          "parcels": 1,
+          "of": 2
+        }
+      ],
       "lastSale": {
         "date": "2025-06-04",
         "price": 150000,
@@ -41390,6 +43571,14 @@
       "siteUseWhen": "now",
       "landValue": 95000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2026-07-02",
+          "price": 85000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2026-07-02",
         "price": 85000,
@@ -41591,6 +43780,14 @@
       "siteUseWhen": "now",
       "landValue": 245700,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2024-07-26",
+          "price": 535000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2024-07-26",
         "price": 535000,
@@ -41793,6 +43990,14 @@
       "siteUseWhen": "now",
       "landValue": 384000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2025-12-17",
+          "price": 400000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2025-12-17",
         "price": 400000,
@@ -42103,6 +44308,14 @@
       "siteUseWhen": "now",
       "landValue": 120000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2023-11-17",
+          "price": 135000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2023-11-17",
         "price": 135000,
@@ -42417,12 +44630,53 @@
       "siteUseWhen": "now",
       "landValue": 176700,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2025-03-06",
+          "price": 535000,
+          "parcels": 1,
+          "of": 1
+        },
+        {
+          "date": "2018-04-11",
+          "price": 265000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2025-03-06",
         "price": 535000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 475400,
+          "land": 176700
+        },
+        {
+          "year": 2026,
+          "total": 476900,
+          "land": 171700
+        },
+        {
+          "year": 2025,
+          "total": 456320,
+          "land": 160120
+        },
+        {
+          "year": 2024,
+          "total": 400420,
+          "land": 129920
+        },
+        {
+          "year": 2023,
+          "total": 404580,
+          "land": 112680
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -42581,6 +44835,14 @@
       "siteUseWhen": "now",
       "landValue": 85000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2024-09-26",
+          "price": 110000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2024-09-26",
         "price": 110000,
@@ -42771,6 +45033,14 @@
       "siteUseWhen": "now",
       "landValue": 75000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2024-03-01",
+          "price": 275000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2024-03-01",
         "price": 275000,
@@ -43065,6 +45335,14 @@
       ],
       "landValue": 65000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2023-08-25",
+          "price": 190000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2023-08-25",
         "price": 190000,
@@ -43149,8 +45427,8 @@
       "address": "316 W Cora Ave",
       "neighborhood": "North Hill",
       "parcelId": "35064.3616",
-      "lat": 47.68821998777672,
-      "lng": -117.41564829620025,
+      "lat": 47.688221303146,
+      "lng": -117.415649716027,
       "status": "Stalled",
       "statusUpdated": "2025-07-12",
       "stageSource": "city permit records: no filings since 2024-01-12 (18 months)",
@@ -43698,6 +45976,14 @@
       "siteUseWhen": "now",
       "landValue": 213000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2021-12-08",
+          "price": 900000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2021-12-08",
         "price": 900000,
@@ -43791,20 +46077,20 @@
         "B2519233ELEC",
         "B2519418ELEC",
         "B2519421ELEC",
-        "B2519576PLMB",
-        "B2519575PLMB",
         "B2519574PLMB",
-        "B2519954MECH",
-        "B2519952MECH",
+        "B2519575PLMB",
+        "B2519576PLMB",
         "B2519953MECH",
-        "B2600005ELEC",
+        "B2519952MECH",
+        "B2519954MECH",
         "B2600004ELEC",
-        "B2607599MECH",
-        "B2607625PLMB",
+        "B2600005ELEC",
         "B2607598MECH",
         "B2607624PLMB",
-        "B2607885ELEC",
-        "B2607887ELEC"
+        "B2607599MECH",
+        "B2607625PLMB",
+        "B2607887ELEC",
+        "B2607885ELEC"
       ],
       "permits": [
         {
@@ -43927,11 +46213,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=07229&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2519576PLMB",
+          "id": "B2519574PLMB",
           "type": "Plumbing Permit",
           "status": "Final",
           "opened": "2025-11-24",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01207&agencyCode=SPOKANE&IsToShowInspection="
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01205&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2519575PLMB",
@@ -43941,25 +46227,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01206&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2519574PLMB",
+          "id": "B2519576PLMB",
           "type": "Plumbing Permit",
           "status": "Final",
           "opened": "2025-11-24",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01205&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2519954MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-12-04",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=05094&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2519952MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-12-04",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=05092&agencyCode=SPOKANE&IsToShowInspection="
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01207&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2519953MECH",
@@ -43969,11 +46241,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=05093&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2600005ELEC",
-          "type": "Electrical ePermit - Remodels",
+          "id": "B2519952MECH",
+          "type": "Mechanical Permit",
           "status": "Final",
-          "opened": "2026-01-02",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00004&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2025-12-04",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=05092&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2519954MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-12-04",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=05094&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2600004ELEC",
@@ -43983,18 +46262,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00003&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2607599MECH",
-          "type": "Mechanical Permit",
+          "id": "B2600005ELEC",
+          "type": "Electrical ePermit - Remodels",
           "status": "Final",
-          "opened": "2026-05-22",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01961&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2607625PLMB",
-          "type": "Plumbing Permit",
-          "status": "Issued",
-          "opened": "2026-05-22",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00454&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2026-01-02",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00004&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2607598MECH",
@@ -44011,11 +46283,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00453&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2607885ELEC",
-          "type": "Electrical Permit",
+          "id": "B2607599MECH",
+          "type": "Mechanical Permit",
           "status": "Final",
-          "opened": "2026-05-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=02799&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2026-05-22",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01961&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2607625PLMB",
+          "type": "Plumbing Permit",
+          "status": "Issued",
+          "opened": "2026-05-22",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00454&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2607887ELEC",
@@ -44023,6 +46302,13 @@
           "status": "Final",
           "opened": "2026-05-28",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=02800&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2607885ELEC",
+          "type": "Electrical Permit",
+          "status": "Final",
+          "opened": "2026-05-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=02799&agencyCode=SPOKANE&IsToShowInspection="
         }
       ],
       "drbFile": "",
@@ -44608,12 +46894,47 @@
       ],
       "landValue": 546240,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2022-10-12",
+          "price": 550000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2022-10-12",
         "price": 550000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 3200940,
+          "land": 546240
+        },
+        {
+          "year": 2026,
+          "total": 546240,
+          "land": 546240
+        },
+        {
+          "year": 2025,
+          "total": 166450,
+          "land": 166450
+        },
+        {
+          "year": 2024,
+          "total": 387130,
+          "land": 133830
+        },
+        {
+          "year": 2023,
+          "total": 373300,
+          "land": 116100
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -44885,6 +47206,14 @@
       ],
       "landValue": 137460,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2016-05-10",
+          "price": 439000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2016-05-10",
         "price": 439000,
@@ -45093,6 +47422,14 @@
       "siteUseWhen": "now",
       "landValue": 115000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2014-05-15",
+          "price": 70000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2014-05-15",
         "price": 70000,
@@ -45275,6 +47612,14 @@
       "siteUseWhen": "now",
       "landValue": 78750,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2009-10-28",
+          "price": 51500,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2009-10-28",
         "price": 51500,
@@ -45467,6 +47812,14 @@
       ],
       "landValue": 120000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2025-01-13",
+          "price": 130000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2025-01-13",
         "price": 130000,
@@ -45611,12 +47964,32 @@
       "siteUseWhen": "now",
       "landValue": 65000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2025-08-28",
+          "price": 259900,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2025-08-28",
         "price": 259900,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 248100,
+          "land": 65000
+        },
+        {
+          "year": 2026,
+          "total": 239900,
+          "land": 60000
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 3,
@@ -45749,6 +48122,14 @@
       "siteUseWhen": "now",
       "landValue": 448800,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2022-04-13",
+          "price": 2785000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2022-04-13",
         "price": 2785000,
@@ -45899,6 +48280,14 @@
       "siteUseWhen": "now",
       "landValue": 192950,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2017-11-30",
+          "price": 130000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2017-11-30",
         "price": 130000,
@@ -46186,6 +48575,14 @@
       "siteUseWhen": "now",
       "landValue": 60000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2025-10-28",
+          "price": 499900,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2025-10-28",
         "price": 499900,
@@ -46337,6 +48734,14 @@
       "siteUseWhen": "now",
       "landValue": 217920,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2019-03-12",
+          "price": 600000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2019-03-12",
         "price": 600000,
@@ -46491,12 +48896,47 @@
       "siteUseWhen": "now",
       "landValue": 70000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2020-03-18",
+          "price": 10000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2020-03-18",
         "price": 10000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 70000,
+          "land": 70000
+        },
+        {
+          "year": 2026,
+          "total": 70000,
+          "land": 70000
+        },
+        {
+          "year": 2025,
+          "total": 65000,
+          "land": 65000
+        },
+        {
+          "year": 2024,
+          "total": 50000,
+          "land": 50000
+        },
+        {
+          "year": 2023,
+          "total": 45000,
+          "land": 45000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 2,
@@ -46642,12 +49082,42 @@
       "siteUseWhen": "now",
       "landValue": 615010,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2024-03-20",
+          "price": 850000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2024-03-20",
         "price": 850000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 695310,
+          "land": 615010
+        },
+        {
+          "year": 2026,
+          "total": 692010,
+          "land": 615010
+        },
+        {
+          "year": 2025,
+          "total": 786610,
+          "land": 615010
+        },
+        {
+          "year": 2024,
+          "total": 327100,
+          "land": 156000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 1,
@@ -47245,6 +49715,13 @@
       "siteUseWhen": "now",
       "landValue": 21610,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 21610,
+          "land": 21610
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -47376,12 +49853,47 @@
       "siteUseWhen": "now",
       "landValue": 90000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2023-07-03",
+          "price": 96500,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2023-07-03",
         "price": 96500,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 90000,
+          "land": 90000
+        },
+        {
+          "year": 2026,
+          "total": 90000,
+          "land": 90000
+        },
+        {
+          "year": 2025,
+          "total": 80000,
+          "land": 80000
+        },
+        {
+          "year": 2024,
+          "total": 65000,
+          "land": 65000
+        },
+        {
+          "year": 2023,
+          "total": 65000,
+          "land": 65000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 1,
@@ -47723,6 +50235,14 @@
       "siteUseWhen": "now",
       "landValue": 850560,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2024-06-20",
+          "price": 850000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2024-06-20",
         "price": 850000,
@@ -47874,6 +50394,14 @@
       "siteUseWhen": "now",
       "landValue": 155000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2023-07-17",
+          "price": 185000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2023-07-17",
         "price": 185000,
@@ -48174,27 +50702,27 @@
         "B2505287PLMB",
         "B2505518ELEC",
         "B2505580ELEC",
-        "B2505601PLMB",
         "B2505609ELEC",
+        "B2505601PLMB",
         "B2506136ELEC",
         "B2506311PLMB",
         "B2506948ELEC",
         "B2506949ELEC",
         "B2506923PLMB",
         "B2507854MECH",
-        "B2508053MECH",
-        "B2508054MECH",
         "B2508035PLMB",
         "B2508056MECH",
+        "B2508053MECH",
         "B2508009MECH",
         "B2508055MECH",
+        "B2508054MECH",
         "B2510197PLMB",
         "B2510199PLMB",
         "B2510200PLMB",
         "B2510705PLMB",
-        "B2513552MECH",
         "B2513514ELEC",
         "B2513553MECH",
+        "B2513552MECH",
         "B2513846ELEC",
         "B2513845ELEC",
         "B2513969ELEC",
@@ -48206,12 +50734,12 @@
         "B2515549ELEC",
         "B2516090ELEC",
         "B2517394ELEC",
-        "B2518502PLMB",
         "B2518501PLMB",
+        "B2518502PLMB",
         "B2518582PLMB",
         "B2518580PLMB",
-        "B2518981MECH",
         "B2518979MECH",
+        "B2518981MECH",
         "B2519049MECH",
         "B2519048MECH",
         "B2519149MECH",
@@ -48804,18 +51332,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=02190&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2505601PLMB",
-          "type": "Plumbing Permit",
-          "status": "Final",
-          "opened": "2025-04-08",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00346&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2505609ELEC",
           "type": "Electrical ePermit-New Bldgs & Addtns",
           "status": "Final",
           "opened": "2025-04-08",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=02198&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2505601PLMB",
+          "type": "Plumbing Permit",
+          "status": "Final",
+          "opened": "2025-04-08",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00346&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2506136ELEC",
@@ -48860,20 +51388,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01905&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2508053MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-05-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01955&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2508054MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-05-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01956&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2508035PLMB",
           "type": "Plumbing Permit",
           "status": "Final",
@@ -48888,6 +51402,13 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01958&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
+          "id": "B2508053MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-05-19",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01955&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
           "id": "B2508009MECH",
           "type": "Mechanical Permit",
           "status": "Closed",
@@ -48900,6 +51421,13 @@
           "status": "Closed",
           "opened": "2025-05-19",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01957&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2508054MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-05-19",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01956&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2510197PLMB",
@@ -48930,13 +51458,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00667&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2513552MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-08-12",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=03411&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2513514ELEC",
           "type": "Electrical ePermit-New Bldgs & Addtns",
           "status": "Final",
@@ -48949,6 +51470,13 @@
           "status": "Final",
           "opened": "2025-08-12",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=03412&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2513552MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-08-12",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=03411&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2513846ELEC",
@@ -49028,18 +51556,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=06498&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2518502PLMB",
-          "type": "Plumbing Permit",
-          "status": "Final",
-          "opened": "2025-11-05",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01152&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2518501PLMB",
           "type": "Plumbing Permit",
           "status": "Final",
           "opened": "2025-11-05",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01151&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2518502PLMB",
+          "type": "Plumbing Permit",
+          "status": "Final",
+          "opened": "2025-11-05",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01152&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2518582PLMB",
@@ -49056,18 +51584,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01155&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2518981MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-11-13",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04796&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2518979MECH",
           "type": "Mechanical Permit",
           "status": "Final",
           "opened": "2025-11-13",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04795&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2518981MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-11-13",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04796&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2519049MECH",
@@ -49868,6 +52396,14 @@
       "siteUseWhen": "now",
       "landValue": 105000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2005-08-25",
+          "price": 103053,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2005-08-25",
         "price": 103053,
@@ -50039,6 +52575,14 @@
       "siteUseWhen": "now",
       "landValue": 75000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2024-04-10",
+          "price": 130000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2024-04-10",
         "price": 130000,
@@ -50190,6 +52734,14 @@
       "siteUseWhen": "now",
       "landValue": 90000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2020-05-01",
+          "price": 280000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2020-05-01",
         "price": 280000,
@@ -50340,6 +52892,14 @@
       "siteUseWhen": "now",
       "landValue": 100000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2019-04-08",
+          "price": 100000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2019-04-08",
         "price": 100000,
@@ -50482,6 +53042,33 @@
       "siteUseWhen": "now",
       "landValue": 65000,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 218500,
+          "land": 65000
+        },
+        {
+          "year": 2026,
+          "total": 210900,
+          "land": 60000
+        },
+        {
+          "year": 2025,
+          "total": 207300,
+          "land": 58000
+        },
+        {
+          "year": 2024,
+          "total": 207300,
+          "land": 58000
+        },
+        {
+          "year": 2023,
+          "total": 206400,
+          "land": 55000
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 3,
@@ -50608,6 +53195,14 @@
       "siteUseWhen": "now",
       "landValue": 110000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2018-04-19",
+          "price": 167000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2018-04-19",
         "price": 167000,
@@ -50834,6 +53429,14 @@
       ],
       "landValue": 95000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2022-07-29",
+          "price": 115000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2022-07-29",
         "price": 115000,
@@ -51141,6 +53744,14 @@
       "siteUseWhen": "now",
       "landValue": 99520,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2023-05-26",
+          "price": 360000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2023-05-26",
         "price": 360000,
@@ -51463,12 +54074,47 @@
       "siteUseWhen": "now",
       "landValue": 75000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2022-05-11",
+          "price": 195000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2022-05-11",
         "price": 195000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 195400,
+          "land": 75000
+        },
+        {
+          "year": 2026,
+          "total": 197700,
+          "land": 75000
+        },
+        {
+          "year": 2025,
+          "total": 191900,
+          "land": 66000
+        },
+        {
+          "year": 2024,
+          "total": 196300,
+          "land": 60000
+        },
+        {
+          "year": 2023,
+          "total": 191000,
+          "land": 50000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 3,
@@ -51614,6 +54260,14 @@
       "siteUseWhen": "now",
       "landValue": 70000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2022-11-18",
+          "price": 119556,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2022-11-18",
         "price": 119556,
@@ -51765,12 +54419,47 @@
       "siteUseWhen": "now",
       "landValue": 75000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2023-01-11",
+          "price": 90000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2023-01-11",
         "price": 90000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 181900,
+          "land": 75000
+        },
+        {
+          "year": 2026,
+          "total": 183800,
+          "land": 75000
+        },
+        {
+          "year": 2025,
+          "total": 169500,
+          "land": 66000
+        },
+        {
+          "year": 2024,
+          "total": 60000,
+          "land": 60000
+        },
+        {
+          "year": 2023,
+          "total": 174800,
+          "land": 50000
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 3,
@@ -51929,6 +54618,14 @@
       "siteUseWhen": "now",
       "landValue": 355110,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2024-11-07",
+          "price": 500000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2024-11-07",
         "price": 500000,
@@ -52080,6 +54777,14 @@
       "siteUseWhen": "now",
       "landValue": 142500,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2017-10-16",
+          "price": 165000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2017-10-16",
         "price": 165000,
@@ -52380,12 +55085,47 @@
       "siteUseWhen": "now",
       "landValue": 121500,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2018-07-05",
+          "price": 335000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2018-07-05",
         "price": 335000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 493100,
+          "land": 121500
+        },
+        {
+          "year": 2026,
+          "total": 493100,
+          "land": 121500
+        },
+        {
+          "year": 2025,
+          "total": 557120,
+          "land": 136620
+        },
+        {
+          "year": 2024,
+          "total": 534350,
+          "land": 113850
+        },
+        {
+          "year": 2023,
+          "total": 501950,
+          "land": 113850
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -53003,6 +55743,14 @@
       "siteUseWhen": "now",
       "landValue": 85200,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2019-10-16",
+          "price": 75000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2019-10-16",
         "price": 75000,
@@ -53158,6 +55906,14 @@
       ],
       "landValue": 120000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2024-07-24",
+          "price": 125000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2024-07-24",
         "price": 125000,
@@ -53290,6 +56046,23 @@
       "siteUseWhen": "now",
       "landValue": 121150,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 837950,
+          "land": 121150
+        },
+        {
+          "year": 2026,
+          "total": 802150,
+          "land": 121150
+        },
+        {
+          "year": 2025,
+          "total": 104510,
+          "land": 104510
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -53711,6 +56484,14 @@
       "siteUseWhen": "now",
       "landValue": 153360,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2020-11-17",
+          "price": 1100000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2020-11-17",
         "price": 1100000,
@@ -53866,6 +56647,14 @@
       ],
       "landValue": 120000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2024-01-30",
+          "price": 489900,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2024-01-30",
         "price": 489900,
@@ -54210,6 +56999,14 @@
       "siteUseWhen": "now",
       "landValue": 80000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2026-03-04",
+          "price": 92000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2026-03-04",
         "price": 92000,
@@ -54352,12 +57149,47 @@
       "siteUseWhen": "now",
       "landValue": 300000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2022-03-16",
+          "price": 450000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2022-03-16",
         "price": 450000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 300000,
+          "land": 300000
+        },
+        {
+          "year": 2026,
+          "total": 300000,
+          "land": 300000
+        },
+        {
+          "year": 2025,
+          "total": 300000,
+          "land": 300000
+        },
+        {
+          "year": 2024,
+          "total": 65000,
+          "land": 65000
+        },
+        {
+          "year": 2023,
+          "total": 186500,
+          "land": 65000
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 1,
@@ -54497,6 +57329,14 @@
       "siteUseWhen": "now",
       "landValue": 311740,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2019-10-25",
+          "price": 1200000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2019-10-25",
         "price": 1200000,
@@ -54639,6 +57479,14 @@
       "siteUseWhen": "now",
       "landValue": 65000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2024-06-07",
+          "price": 325000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2024-06-07",
         "price": 325000,
@@ -54914,6 +57762,14 @@
       "siteUseWhen": "before",
       "landValue": 41760,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2026-07-27",
+          "price": 25000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2026-07-27",
         "price": 25000,
@@ -55444,6 +58300,14 @@
       "siteUseWhen": "now",
       "landValue": 95000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2021-04-20",
+          "price": 180000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2021-04-20",
         "price": 180000,
@@ -55586,12 +58450,53 @@
       "siteUseWhen": "now",
       "landValue": 125000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2023-06-15",
+          "price": 130000,
+          "parcels": 1,
+          "of": 1
+        },
+        {
+          "date": "2016-06-20",
+          "price": 20000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2023-06-15",
         "price": 130000,
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 125000,
+          "land": 125000
+        },
+        {
+          "year": 2026,
+          "total": 125000,
+          "land": 125000
+        },
+        {
+          "year": 2025,
+          "total": 125000,
+          "land": 125000
+        },
+        {
+          "year": 2024,
+          "total": 103260,
+          "land": 103260
+        },
+        {
+          "year": 2023,
+          "total": 103260,
+          "land": 103260
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -55722,6 +58627,14 @@
       "siteUseWhen": "now",
       "landValue": 210000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2024-10-15",
+          "price": 2650000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2024-10-15",
         "price": 2650000,
@@ -56010,6 +58923,28 @@
       "siteUseWhen": "now",
       "landValue": 80000,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 524900,
+          "land": 80000
+        },
+        {
+          "year": 2026,
+          "total": 524900,
+          "land": 80000
+        },
+        {
+          "year": 2025,
+          "total": 90000,
+          "land": 90000
+        },
+        {
+          "year": 2024,
+          "total": 22000,
+          "land": 22000
+        }
+      ],
       "walk": {
         "grocery": 2,
         "school": 0,
@@ -56151,6 +59086,14 @@
       "siteUseWhen": "now",
       "landValue": 60000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2025-08-21",
+          "price": 314500,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2025-08-21",
         "price": 314500,
@@ -56451,6 +59394,14 @@
       "siteUseWhen": "now",
       "landValue": 65000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2021-11-16",
+          "price": 180000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2021-11-16",
         "price": 180000,
@@ -56593,6 +59544,28 @@
       "siteUseWhen": "now",
       "landValue": 85500,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 85500,
+          "land": 85500
+        },
+        {
+          "year": 2026,
+          "total": 85500,
+          "land": 85500
+        },
+        {
+          "year": 2025,
+          "total": 81000,
+          "land": 81000
+        },
+        {
+          "year": 2024,
+          "total": 67500,
+          "land": 67500
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -56875,6 +59848,14 @@
       "siteUseWhen": "now",
       "landValue": 130000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2023-06-22",
+          "price": 415000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2023-06-22",
         "price": 415000,
@@ -57159,6 +60140,14 @@
       "siteUseWhen": "now",
       "landValue": 153000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2026-07-30",
+          "price": 650000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2026-07-30",
         "price": 650000,
@@ -57446,6 +60435,14 @@
       "siteUseWhen": "now",
       "landValue": 140000,
       "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2023-03-27",
+          "price": 375000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
       "lastSale": {
         "date": "2023-03-27",
         "price": 375000,
