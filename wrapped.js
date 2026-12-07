@@ -115,7 +115,7 @@
     document.documentElement.classList.add("story-open");
     pause(false);
     show(start);
-    $("story-close").focus();
+    story.focus();                 // the dialog, not the X: no ring on open; Tab reaches the buttons
   }
 
   // A downward swipe (phones) leaves Wrapped for the map. On the page itself
