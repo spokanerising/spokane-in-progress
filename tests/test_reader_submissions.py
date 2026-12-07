@@ -209,15 +209,17 @@ with sync_playwright() as pw:
     pg.on("pageerror", lambda e: errors.append(str(e)))
     wire(pg, site)
     pid = next(x for x in os.listdir(os.path.join(site, "p")) if os.path.isfile(os.path.join(site, "p", x, "index.html")))
-    # Off (no site key, as shipped): the button stays hidden; the email link stands.
+    # Off (a blank site key): the button stays hidden; the email link stands.
+    js = open(os.path.join(site, "suggest.js")).read()
+    key = re.findall(r'const SITE_KEY = "([^"]*)";', js)
+    check(len(key) == 1 and re.fullmatch(r"(0x[0-9A-Za-z_-]{10,})?", key[0]), "one site key to set, a Turnstile one")
+    open(os.path.join(site, "suggest.js"), "w").write(js.replace(f'const SITE_KEY = "{key[0]}";', 'const SITE_KEY = "";'))
     pg.goto(f"{SITE}/p/{pid}/")
     check(pg.locator("[data-suggest]").count() == 1 and pg.locator("[data-suggest]").is_hidden(), "off: no button")
     check(pg.locator(".pfoot__fix a").inner_text() == "Send a correction", "off: the email link stands")
 
     # On: the reader's form.
-    js = open(os.path.join(site, "suggest.js")).read()
-    check(js.count('const SITE_KEY = "";') == 1, "one site key to set")
-    open(os.path.join(site, "suggest.js"), "w").write(js.replace('const SITE_KEY = "";', 'const SITE_KEY = "test-key";'))
+    open(os.path.join(site, "suggest.js"), "w").write(js.replace(f'const SITE_KEY = "{key[0]}";', 'const SITE_KEY = "test-key";'))
     pg.route("https://challenges.cloudflare.com/**", lambda r: r.fulfill(status=200, body=FAKE_TURNSTILE, content_type="text/javascript"))
     sent = []
     def suggest(route):

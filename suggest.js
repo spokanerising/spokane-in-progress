@@ -7,12 +7,12 @@
 // leaves their location and camera data behind (the server strips any that's
 // left). Cloudflare Turnstile checks for spam, usually without a puzzle.
 //
-// Off until SITE_KEY is set (the Turnstile widget's site key; its secret is
+// Off when SITE_KEY is blank (the Turnstile widget's site key; its secret is
 // TURNSTILE_SECRET in Cloudflare): then the page keeps its "Send a
 // correction" email link and nothing here shows.
 (function () {
   "use strict";
-  const SITE_KEY = "";
+  const SITE_KEY = "0x4AAAAAAGj-OrjM_CXWxnYJ";
   const MAX_PHOTOS = 3;
   const LONG_SIDE = 2000;
   const TURNSTILE = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
