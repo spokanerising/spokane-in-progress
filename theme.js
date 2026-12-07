@@ -177,6 +177,35 @@
   if ("ResizeObserver" in window) new ResizeObserver(watch).observe(bar);
 })();
 
+// iPhone, back from another app (Dec. 2026): iOS can bring the page back with
+// its fixed and sticky parts laid out for the wrong screen height, so the tab
+// bar floats halfway up and the top bar is gone until the reader scrolls. A
+// one-pixel scroll there and back makes iOS measure again. Only on touch
+// screens, only on return, never while someone is typing.
+(() => {
+  if (!("ontouchend" in document) || !document.querySelector(".tabbar")) return;
+  const typing = () => {
+    const a = document.activeElement;
+    return a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName));
+  };
+  const nudge = () => {
+    if (document.hidden || typing()) return;
+    const x = scrollX, y = scrollY;
+    scrollTo(x, y > 0 ? y - 1 : y + 1);
+    scrollTo(x, y);
+    // The bar, too: a fresh layer puts it back at the bottom of the screen.
+    document.querySelectorAll(".tabbar, .masthead--page").forEach((el) => {
+      el.style.transform = "translateZ(0)";
+      requestAnimationFrame(() => { el.style.transform = ""; });
+    });
+  };
+  // iOS settles the screen size a moment after the page shows, so try again.
+  const back = () => [0, 120, 500].forEach((ms) => setTimeout(nudge, ms));
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) back(); });
+  addEventListener("pageshow", (e) => { if (e.persisted) back(); });
+  addEventListener("focus", back);
+})();
+
 // Pages with nothing drawn later let the crossfade from the last page run at
 // once; the map (app.js) and Stats (stats.js) wait until they're drawn (issue 116).
 if (!document.getElementById("map") && !document.getElementById("dek")) {   // #dek: Stats

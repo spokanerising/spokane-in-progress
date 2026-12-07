@@ -79,9 +79,12 @@
 
   <div class="chartkey-pin" aria-hidden="true"></div>
   <div class="chartkey">
-    <div class="measure countswitch" role="group" aria-label="Count">
-      <button type="button" data-count="homes" aria-pressed="true">Homes</button>
-      <button type="button" data-count="projects" aria-pressed="false">Projects</button>
+    <div class="chartkey__ctls">
+      <div class="measure countswitch" role="group" aria-label="Count">
+        <button type="button" data-count="homes" aria-pressed="true">Homes</button>
+        <button type="button" data-count="projects" aria-pressed="false">Projects</button>
+      </div>
+      <button type="button" class="switch" data-stalled aria-pressed="false" hidden><i class="switch__track" aria-hidden="true"></i><span>Hide stalled</span></button>
     </div>
     <ul class="legend" id="legend" aria-label="Stages: pick one to highlight it on every chart"></ul>
     <p class="chartkey__hint"><span id="charts-intro">Bars count homes, colored by stage; darker is further along.</span> Pick a stage to highlight it; hover or tap for details.</p>
