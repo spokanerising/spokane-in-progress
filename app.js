@@ -1692,7 +1692,7 @@ function drawDetailTools(p) {
   box.innerHTML = `
     <button type="button" class="iconbtn" data-share-project aria-label="Share this project" aria-haspopup="menu" aria-expanded="false">${Share.icon("share")}</button>
     <button type="button" class="iconbtn" data-copy-project aria-label="Copy link to this project">${Share.icon("link")}</button>
-    <a class="iconbtn" data-correction href="${escapeHtml(correctionMail(p))}" aria-label="Report a correction">${Share.icon("mail")}</a>
+    <a class="iconbtn" data-correction href="${escapeHtml(correctionMail(p))}" aria-label="${window.SIPSuggest ? "Suggest an edit" : "Report a correction"}">${Share.icon(window.SIPSuggest ? "pencil" : "mail")}</a>
     <a class="iconbtn" data-print-project href="/p/${encodeURIComponent(p.id)}/?print" target="_blank" rel="noopener" aria-label="Print this project">${Share.icon("print")}</a>`;
   // The editor's pencil, only in a signed-in browser (editor.js).
   if (window.SIPEditor) window.SIPEditor.tools(p, box);
@@ -1702,6 +1702,14 @@ function drawDetailTools(p) {
     if (await Share.copyText(url)) Share.toast(`Link to ${p.name} copied`);
     else Share.toast(`Copy this link: ${url}`, 8000);
   });
+  // Readers' suggestions and photos (issue 269, suggest.js): the panel's two
+  // buttons and the envelope open the form; without it, the envelope emails.
+  if (window.SIPSuggest) {
+    box.querySelector("[data-correction]").addEventListener("click", (e) => { e.preventDefault(); SIPSuggest.open(p, false); });
+    el.detail.querySelectorAll("[data-suggest-act]").forEach((b) => {   // onclick: the tools can be redrawn
+      b.onclick = () => SIPSuggest.open(p, b.dataset.suggestAct === "photo");
+    });
+  }
 }
 
 // ---- the project panel (issue 164) -------------------------------------------
@@ -1881,6 +1889,9 @@ function projectPage(project, stage, color) {
     }</p>
 
     ${pictureBox(project)}
+    ${window.SIPSuggest ? `<div class="pacts">
+      <button type="button" class="pact" data-suggest-act="photo">${Share.icon("camera")}Add a photo</button>
+      <button type="button" class="pact" data-suggest-act="edit">${Share.icon("pencil")}Suggest an edit</button></div>` : ""}
     ${statStrip(project)}
     ${incentiveTags(project)}
 
@@ -1993,6 +2004,7 @@ async function loadFull(p) {
   box.innerHTML = html;
   fullFor = p.id;
   adoptFull(box);
+  if (window.SIPSuggest) SIPSuggest.adopt(box, p);
 }
 
 // Section headings pin just under the panel's top bar.

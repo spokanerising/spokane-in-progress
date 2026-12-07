@@ -331,9 +331,12 @@ def suggest_button(p):
     now = {k: (detail.get(label) if label else p.get(k)) for k, label in SUGGEST_FIELDS}
     data = {"id": p["id"], "name": p.get("name") or "", **{k: "" if v is None else str(v) for k, v in now.items()},
             "stages": [[k, v] for k, v in branding.STAGE_LABEL.items()]}
-    return (f'<button type="button" class="sbtn" data-suggest=\'{e(json.dumps(data, separators=(",", ":")))}\' hidden>'
-            '<svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" '
-            'stroke-width="1.6"><path d="M11 2.5l2.5 2.5L6 12.5H3.5V10z"/></svg>Suggest an edit</button>')
+    icon = ('<svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" '
+            'stroke-width="1.6" stroke-linejoin="round">{}</svg>')
+    return ('<button type="button" class="sbtn" data-suggest-photo hidden>'
+            + icon.format('<path d="M3 7h3.2l1.4-2h4.8l1.4 2H17v9H3z"/><circle cx="10" cy="11.3" r="2.7"/>') + 'Add a photo</button>'
+            f'<button type="button" class="sbtn" data-suggest=\'{e(json.dumps(data, separators=(",", ":")))}\' hidden>'
+            + icon.format('<path d="M4 16l.8-3.6L13 4.2 15.8 7l-8.2 8.2z"/><path d="M11.4 5.8l2.8 2.8"/>') + 'Suggest an edit</button>')
 
 
 def reader_photos(p):

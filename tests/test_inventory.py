@@ -124,9 +124,8 @@ with sync_playwright() as pw:
             for u in panel["sources"]:
                 check(u in hrefs, f"{pid}: source link {u} missing in {where}"); seen["sources"] += 1
             check("Compiled from public records, which can be incomplete or out of date. Confirm details with the City of Spokane before relying on them." in text, f"{pid}: disclaimer in {where}")
-            # The project page's own form (suggest.js, issue 269) takes over its email link.
-            fix = "Suggest an edit" if where == "the page" else "Send a correction"
-            check(fix in text, f"{pid}: correction link in {where}")
+            # The reader form (suggest.js, issue 269) takes over the email link on the page and in the panel.
+            check("Suggest an edit" in text, f"{pid}: correction link in {where}")
             m = re.search(r"Last checked (\w+\.? \d+, \d{4})", norm(" ".join(panel["note"])))
             if m:
                 check(m.group(1) in text, f"{pid}: last-checked date in {where}")
