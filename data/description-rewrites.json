@@ -880,7 +880,7 @@
   "projectName": "Koz on West 5th",
   "prompt": "3",
   "raw": "NAME: none\nTEXT: Phase I of a multifamily residential apartment building includes grading, site work, foundation, and two floors of concrete structure. A new multifamily building with 210 homes is planned over a structured parking garage.",
-  "reason": "word not allowed: 'I'",
+  "reason": null,
   "retried": true,
   "retryOutput": "Phase I of a multifamily residential apartment building includes grading, site work, foundation, and two floors of concrete structure. A new multifamily building with 210 homes is planned over a structured parking garage.",
   "retryReason": "word not allowed: 'I'",

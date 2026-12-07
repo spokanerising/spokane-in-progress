@@ -1,23 +1,5 @@
 [
  {
-  "key": "EDIT-2026-12-20261207T015649Z-MFTE-2002-N-MONROE-ST-C430B8",
-  "kind": "orphan",
-  "source": "no project has that id, and the edit lists no permit numbers, so it changes nothing on the map",
-  "permits": [],
-  "name": "Edit for \"mfte-2002-n-monroe-st\"",
-  "address": "",
-  "units": null,
-  "estCost": null,
-  "date": "2026-12-07",
-  "status": "",
-  "description": "name",
-  "parcelId": "",
-  "reportUrl": "",
-  "url": "https://github.com/spokanerising/spokane-in-progress/blob/main/data/edits/2026/12/20261207T015649Z-mfte-2002-n-monroe-st-c430b8.json",
-  "confidence": "hand",
-  "unsure": []
- },
- {
   "key": "EDIT-2026-12-20261204T021953Z-PLAT-YORK-DUPLEXES-71D462",
   "kind": "orphan",
   "source": "no project has that id, and the edit lists no permit numbers, so it changes nothing on the map",
