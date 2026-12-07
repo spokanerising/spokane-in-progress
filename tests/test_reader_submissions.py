@@ -257,6 +257,31 @@ with sync_playwright() as pw:
     shot = pg.evaluate("Math.max(...[...document.querySelectorAll('.sg *')].map(e => e.getBoundingClientRect().right))")
     check(shot <= 391, f"the form fits a phone ({shot})")
     pg.click(".sg__close")
+    check(pg.locator(".sbtns [data-suggest-photo]").is_visible(), "Add a photo beside Suggest an edit on the page")
+    with pg.expect_file_chooser() as fc:
+        pg.click(".sbtns [data-suggest-photo]")
+    check(fc.value.is_multiple() and pg.locator("dialog.sg[open]").is_visible(), "Add a photo opens the form and the photo picker")
+    pg.keyboard.press("Escape")
+
+    # The map's project panel, on a phone (from the list or a pin): the same form.
+    pg.goto(f"{SITE}/?p={pid}")
+    pg.wait_for_selector("#detail-body .pacts")
+    name = pg.locator("#detail-body h2").first.inner_text()
+    check(pg.locator(".pacts [data-suggest-act=photo]").is_visible() and pg.locator(".pacts [data-suggest-act=edit]").is_visible(), "both buttons in the panel")
+    with pg.expect_file_chooser() as fc:
+        pg.click(".pacts [data-suggest-act=photo]")
+    check(pg.locator("dialog.sg[open]").is_visible() and name in pg.inner_text("dialog.sg .sg__bar"), "Add a photo in the panel: the form for that project, picker open")
+    fc.value.set_files([{"name": "a.jpg", "mimeType": "image/jpeg", "buffer": photo_with_exif()}])
+    pg.wait_for_selector(".sg__thumbs li")
+    check(pg.locator(".sg__perm").is_visible(), "the chosen photo is in the form")
+    pg.keyboard.press("Escape")
+    pg.click("#detail-tools [data-correction]")
+    check(pg.locator("dialog.sg[open]").is_visible() and pg.locator(".sg__thumbs li").count() == 1, "the envelope opens the same form, photo kept")
+    pg.keyboard.press("Escape")
+    pg.wait_for_selector("#pfull .pfoot__fix a")
+    check(pg.locator("#pfull .pfoot__fix a").inner_text() == "Suggest an edit", "Full details' foot link opens the form too")
+    wide = pg.evaluate("Math.max(...[...document.querySelectorAll('.pacts *')].map(e => e.getBoundingClientRect().right))")
+    check(wide <= 390, f"the buttons fit a phone ({wide})")
 
     # /admin/'s From readers tab.
     admin = b.new_context(viewport={"width": 1280, "height": 900}).new_page()

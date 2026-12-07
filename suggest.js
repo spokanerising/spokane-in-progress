@@ -1,4 +1,5 @@
-// Suggest an edit (issue 269): the reader's form on a project page. It starts
+// Suggest an edit (issue 269): the reader's form, on a project page and in the
+// map's project panel (app.js calls SIPSuggest.open). It starts
 // from what the page shows; readers change what's wrong, add a note, a source
 // and up to 3 photos, and send it to /suggest (functions/suggest.js). Nothing
 // is published until Anthony does, from /admin/'s From readers tab.
@@ -17,10 +18,8 @@
   const LONG_SIDE = 2000;
   const TURNSTILE = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 
-  const btn = document.querySelector("[data-suggest]");
-  if (!SITE_KEY || !btn || !window.fetch || !window.FormData || typeof HTMLDialogElement !== "function") return;
-  let info;
-  try { info = JSON.parse(btn.dataset.suggest); } catch { return; }
+  if (!SITE_KEY || !window.fetch || !window.FormData || typeof HTMLDialogElement !== "function") return;
+  let info = null;
 
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const FIELDS = [
@@ -210,25 +209,53 @@
     }
   }
 
-  function open(pickPhoto) {
-    if (!dialog) build();
-    if (!dialog.querySelector(".sg__done").hidden) {   // sent one already: start a fresh form
-      dialog.remove(); dialog = null; photos = []; widget = null; token = "";
+  // What a project's form starts from, from a project in projects.json (the
+  // map's panel). Project pages carry the same in their button (pages.py).
+  function infoFor(p) {
+    const field = (label) => ((p.fields || []).find((f) => f && f.label === label) || {}).value;
+    const text = (v) => (v === null || v === undefined ? "" : String(v));
+    return { id: p.id, name: p.name || "", status: text(p.status), units: text(p.units), stories: text(p.stories),
+             developer: text(field("Developer")), architect: text(field("Architect")),
+             stages: window.Stages ? Stages.list.map((st) => [st.name, st.label]) : [] };
+  }
+
+  // Opens the form for a project (its info: infoFor or a page's data-suggest);
+  // pickPhoto also opens the phone's photo picker (or camera) straight away.
+  function open(next, pickPhoto) {
+    const fresh = !dialog || !info || next.id !== info.id || !dialog.querySelector(".sg__done").hidden;
+    if (fresh) {   // another project, or sent one already: start a new form
+      if (dialog) dialog.remove();
+      dialog = null; photos = []; widget = null; token = "";
+      info = next;
       build();
     }
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
     loadCheck();
     if (pickPhoto) dialog.querySelector('input[type="file"]').click();
   }
 
-  btn.hidden = false;
-  btn.addEventListener("click", () => open(false));
-  const add = document.querySelector("[data-suggest-photo]");
-  if (add) { add.hidden = false; add.addEventListener("click", () => open(true)); }
-  const mail = document.querySelector(".pfoot__fix a[href^='mailto:']");
-  if (mail) {
+  // Turns a "Send a correction" email link into the form.
+  function adopt(box, p) {
+    const mail = box.querySelector(".pfoot__fix a[href^='mailto:']");
+    if (!mail) return;
     mail.textContent = "Suggest an edit";
-    mail.addEventListener("click", (ev) => { ev.preventDefault(); open(false); });
+    mail.addEventListener("click", (ev) => { ev.preventDefault(); open(p, false); });
   }
-  if (location.hash === "#suggest") open(false);
+
+  // For the map's panel (app.js), with a project from projects.json.
+  window.SIPSuggest = Object.freeze({ open: (p, pickPhoto) => open(infoFor(p), pickPhoto), adopt: (box, p) => adopt(box, infoFor(p)) });
+
+  // A project's own page: its buttons, the Add a photo tile and the foot link.
+  const btn = document.querySelector("[data-suggest]");
+  if (!btn) return;
+  let page;
+  try { page = JSON.parse(btn.dataset.suggest); } catch { return; }
+  btn.hidden = false;
+  btn.addEventListener("click", () => open(page, false));
+  document.querySelectorAll("[data-suggest-photo]").forEach((add) => {
+    add.hidden = false;
+    add.addEventListener("click", () => open(page, true));
+  });
+  adopt(document, page);
+  if (location.hash === "#suggest") open(page, false);
 })();
