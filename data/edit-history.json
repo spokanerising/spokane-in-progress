@@ -1156,6 +1156,20 @@
    },
    "unset": [],
    "note": ""
+  },
+  {
+   "at": "2026-12-07T02:11:00Z",
+   "file": "2026/12/20261207T021100Z-city-b2404005bldc-601b15.json",
+   "set": {
+    "newsHidden": [
+     "https://spokanejournal.com/articles/18938-downtown-high-rise-slated-for-renovation"
+    ]
+   },
+   "was": {
+    "newsHidden": []
+   },
+   "unset": [],
+   "note": "Rejected news link: Downtown high-rise renovation project proposed"
   }
  ],
  "city-b25m0112pdev": [
