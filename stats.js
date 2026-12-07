@@ -371,7 +371,11 @@ function flowChart() {
   const done = items.filter((p) => p.status === "Complete").length;
   const left = 0;
   const missing = COUNT === "homes" ? items.filter((p) => !(p.units > 0)).length : 0;
-  const note = `${COUNT === "projects" ? "Widths count projects of every size." : "Widths count homes."} “On paper” means under exploration, applied for or approved; stalled projects (no city filings in 18 months, or every building permit expired) aren’t counted as either; “being built” includes ${done ? plural(done, "finished project", "finished projects") : "finished projects"}. ` +
+  // Projects only: say so, so the stage numbers don't look like they disagree
+  // with the totals at the top, which add houses and ADUs (issue 247, finding 4).
+  const singles = COUNT === "homes" && TOTALS ? Object.values(TOTALS).reduce((n, s) => n + (s.houses || 0) + (s.adus || 0), 0) : 0;
+  const apart = singles ? `Counts projects of two or more homes, so it leaves out the ${fmt(singles)} houses and ADUs built one at a time that the totals at the top include. ` : "";
+  const note = apart + `${COUNT === "projects" ? "Widths count projects of every size." : "Widths count homes."} “On paper” means under exploration, applied for or approved; stalled projects (no city filings in 18 months, or every building permit expired) aren’t counted as either; “being built” includes ${done ? plural(done, "finished project", "finished projects") : "finished projects"}. ` +
     `${missing ? `${plural(missing, "project has", "projects have")} no home count yet. ` : ""}${left ? `Leaves out ${plural(left, "stalled project", "stalled projects")}. ` : ""}` +
     "A snapshot of where projects stand today: it doesn’t show how many proposals go on to be built.";
   CHARTS.flow = { kind: "flow", slug: "pipeline-flow", title, note, steps, groups, measure: m, unit: N,
@@ -387,7 +391,7 @@ function flowChart() {
     `<div class="flow__group" style="left:${(100 * g.from).toFixed(2)}%;width:${(100 * g.share).toFixed(2)}%"><span class="flow__glabel"><b>${pct(g.share)}%</b>${g.share >= 0.08 ? ` <span>${esc(g.label.toLowerCase())}${g.stalled ? ` · ${fmt(g.stalled)} stalled` : ""}</span>` : ""}</span></div>`).join("");
   const other = (f) => (N === "projects" ? plural(f.homes, "home", "homes") : plural(f.items.length, "project", "projects"));
   const key = steps.map((f) => `<li data-s="${f.si}"><i style="background:${f.color}"></i>${esc(f.label)} <b>${fmt(f.n)}</b> <small>${other(f)}</small></li>`).join("");
-  const short = `“On paper” is under exploration, applied for or approved; stalled is neither; “being built” includes ${done ? plural(done, "finished project", "finished projects") : "finished projects"}.` +
+  const short = apart + `“On paper” is under exploration, applied for or approved; stalled is neither; “being built” includes ${done ? plural(done, "finished project", "finished projects") : "finished projects"}.` +
     `${missing ? ` ${plural(missing, "project has", "projects have")} no home count yet.` : ""} A snapshot, not a forecast of how many proposals get built.`;
   return `<figcaption class="chart__title">${esc(title)}</figcaption>
     <div class="flow"${navAttrs("flow", title)}>
