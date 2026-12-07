@@ -1,0 +1,16 @@
+{
+  "project": "city-b23m0010pdev",
+  "permits": [
+    "B23M0010PDEV"
+  ],
+  "at": "2026-12-07T06:23:20Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "description": "A new 85-unit apartment building over a parking garage."
+  },
+  "was": {
+    "description": "6TH AND BISHOP APARTMENTS New 85-Unit apartment building over parking garage"
+  },
+  "unset": [],
+  "note": "Issue 247 finding 7: tidied city wording, approved by Anthony"
+}

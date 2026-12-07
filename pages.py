@@ -365,7 +365,7 @@ def svg_map(points, label, outline=None, w=340, h=300, sized=False, ring=None):
         out.append(f'<circle cx="{X(ring["lng"])}" cy="{Y(ring["lat"])}" r="15" class="smap__ring"/>')
     for pt in sorted(points, key=lambda q: -(q.get("u") or 0)):
         r = (6 + min(10, math.sqrt(pt.get("u") or 1))) if sized else 9
-        out.append(f'<circle cx="{X(pt["lng"])}" cy="{Y(pt["lat"])}" r="{r:.1f}" class="smap__dot" style="fill:var(--stage-{pt["s"]})"/>')
+        out.append(f'<circle cx="{X(pt["lng"])}" cy="{Y(pt["lat"])}" r="{r:.1f}" class="smap__dot" style="fill:{pt["c"]}"/>')   # the project's own color: stalled kinds differ (issue 194)
         if pt.get("n"):
             out.append(f'<text x="{X(pt["lng"])}" y="{Y(pt["lat"]) + 3.5}" class="smap__num">{pt["n"]}</text>')
     out.append("</svg>")
@@ -374,7 +374,7 @@ def svg_map(points, label, outline=None, w=340, h=300, sized=False, ring=None):
 
 def dot(p, n=None):
     return {"id": p["id"], "name": p.get("name") or "", "lng": round(p["lng"], 6), "lat": round(p["lat"], 6),
-            "s": F.stage_index(p.get("status")), "u": units_of(p), **({"n": n} if n else {})}
+            "s": F.stage_index(p.get("status")), "c": F.project_css(p), "u": units_of(p), **({"n": n} if n else {})}
 
 
 def round_geom(geom):

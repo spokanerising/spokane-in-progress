@@ -1,0 +1,16 @@
+{
+  "project": "city-b26m0044pdev",
+  "permits": [
+    "B26M0044PDEV"
+  ],
+  "at": "2026-12-07T06:23:10Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "description": "Student housing in place of a house: either four townhouses or a three-story, 24-unit apartment building. Construction is not due to start before summer 2027."
+  },
+  "was": {
+    "description": "Replace existing single family residence with student oriented housing development, either 4 townhomes or a 3-story, 24 unit apartment building, more in line with the current zoning intensity. Construction not to begin until summer 2027"
+  },
+  "unset": [],
+  "note": "Issue 247 finding 7: tidied city wording, approved by Anthony"
+}

@@ -993,6 +993,8 @@ body[data-panel="closed"] .paneltoggle svg { transform: scaleX(-1); }
 .detail__sources { font-size: var(--fs-sm); color: var(--muted); border-top: 1px solid var(--rule); padding-top: 14px; margin-top: 18px; }
 .detail__sources ul { margin: 6px 0 0; padding-left: 18px; }
 .detail__sources li { overflow-wrap: anywhere; }
+/* Links stacked in a list or a table cell: 24px tall to tap (WCAG 2.2 target size, issue 247). */
+.detail__sources li a, .ptable th a, .ptable__kind .gterm { display: inline-block; padding-block: 4px; }
 
 .doc {
   display: flex;

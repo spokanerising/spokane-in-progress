@@ -131,6 +131,8 @@ with sync_playwright() as pw:
         pg.goto(f"{SITE}/stats")
         pg.wait_for_selector("#legend .legend__btn")
         agree(pg, f"Stats key ({scheme})", "#legend .legend__btn")
+        check("houses and ADUs built one at a time that the totals at the top include" in pg.inner_text("#chart-flow"),
+              "the pipeline flow says it leaves out houses and ADUs (#247 finding 4)")
         flow = pg.eval_on_selector_all(".flow__key li, [class*='flow'] li[data-s]", "els => els.map(e => e.textContent)")
         check(any(k["label"] in " ".join(flow) for k in branding.STALLED), f"Stats flow names the stalled kinds: {flow[:8]}")
 
@@ -158,6 +160,9 @@ with sync_playwright() as pw:
             check(label == branding.stalled_kind(p)["label"], f"{p['name']}: track says {label!r}")
             track = pg.evaluate("document.querySelector('.track').style.getPropertyValue('--stage').trim()")
             check(track == branding.stalled_kind(p)["css"], f"{p['name']}: track color {track}")
+            # Its dot on the page's small map, in the project's own color (#247 finding 1).
+            fills = pg.eval_on_selector_all(".smap__dot", "els => els.map(e => e.style.fill)")
+            check(any(branding.stalled_kind(p)["css"].replace(" ", "") in f.replace(" ", "") for f in fills), f"{p['name']}: small map dot colors {set(fills)}")
 
         pg.goto(f"{SITE}/about.html")
         agree(pg, f"About ({scheme})", "#stage-list dt:not(.deflist__kinds), #stage-list .deflist__kinds span")

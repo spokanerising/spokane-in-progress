@@ -1,0 +1,16 @@
+{
+  "project": "city-b23m0026pdev",
+  "permits": [
+    "B23M0026PDEV"
+  ],
+  "at": "2026-12-07T06:23:19Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "description": "A new apartment building."
+  },
+  "was": {
+    "description": "NORTH WALL MULTI-FAMILY New construction of multi-family unit"
+  },
+  "unset": [],
+  "note": "Issue 247 finding 7: tidied city wording, approved by Anthony"
+}

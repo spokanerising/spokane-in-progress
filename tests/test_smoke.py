@@ -47,7 +47,9 @@ if os.path.exists(os.path.join(REPO, "latest.html")):   # the Latest page (issue
     for f in ("latest.js",):
         if os.path.exists(os.path.join(REPO, f)):
             shutil.copy(os.path.join(REPO, f), site)
-    PAGES.append(("/latest.html", "document.querySelector('main h1, main h2')"))
+    # Before /admin/, whose "signed out" (401) can arrive after the next page
+    # has started and be counted against it (issue 247, finding 5).
+    PAGES.insert(PAGES.index(next(x for x in PAGES if x[0] == "/admin/")), ("/latest.html", "document.querySelector('main h1, main h2')"))
 
 with sync_playwright() as pw:
     b = pw.chromium.launch()
