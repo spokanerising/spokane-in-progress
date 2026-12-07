@@ -26,7 +26,7 @@
       <p class="wcard__kicker"><span>Housing Wrapped ${year}</span><em>Your turn</em></p>
       <h2 class="wcard__hed">Now, your neighborhood</h2>
       <div class="wcard__body"><p class="wsub">Pick one to see its year.</p><ul class="wpills">${pills}</ul>
-      <p class="wagain"><button type="button" class="wbtn wbtn--ghost" data-again>Watch again</button></p></div>
+      <p class="wagain"><button type="button" class="wbtn" data-all>See every card</button> <button type="button" class="wbtn wbtn--ghost" data-again>Watch again</button></p></div>
       <footer class="wcard__foot"><span class="wcard__brand"><img src="/brand/logo-primary.svg" alt=""><span>Spokane <em>in Progress</em></span></span>
       <span class="wcard__url">projects.spokanerising.com/wrapped</span></footer></div></article>`;
   }
@@ -78,9 +78,20 @@
     card.querySelectorAll(".wpill").forEach((b) => b.addEventListener("click", () => pickInStory(b.dataset.hood)));
     const again = card.querySelector("[data-again]");
     if (again) again.addEventListener("click", () => show(0));
+    const all = card.querySelector("[data-all]");
+    if (all) all.addEventListener("click", finish);
     story.classList.toggle("at-outro", s.kind === "outro");
+    if (s.kind === "outro") fitPills(card);
     // The last slide waits for a choice.
     story.classList.toggle("at-end", at === slides.length - 1);
+  }
+
+  // Every neighborhood on one screen: shrink the buttons until the slide fits.
+  function fitPills(card) {
+    const ul = card.querySelector(".wpills"), last = card.querySelector(".wagain"), foot = card.querySelector(".wcard__foot");
+    if (!ul || !last || !foot) return;
+    const over = () => last.getBoundingClientRect().bottom > foot.getBoundingClientRect().top - 8;
+    for (let f = 3.4; f >= 2.2 && over(); f -= 0.2) ul.style.setProperty("--pf", `${f.toFixed(1)}cqw`);
   }
 
   function pickInStory(key) {
@@ -129,6 +140,13 @@
     else location.href = "/";
   }
 
+  // Past the last slide: the page with every card, ready to save or share.
+  function finish() {
+    close();
+    const one = $("hood-one"), to = one && !one.hidden ? one : $("wall");
+    if (to && !to.hidden) to.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+
   function close() {
     story.hidden = true;
     stage.innerHTML = "";
@@ -140,7 +158,9 @@
   let held = null, wasPaused = false;
   function wire() {
     $("story-prev").addEventListener("click", () => show(at - 1));
-    $("story-next").addEventListener("click", () => (at < slides.length - 1 ? show(at + 1) : null));
+    $("story-next").addEventListener("click", () => (at < slides.length - 1 ? show(at + 1) : finish()));
+    // On the last slide (no tap zones, so its buttons work) a tap anywhere else ends the story too.
+    stage.addEventListener("click", (e) => { if (story.classList.contains("at-outro") && !e.target.closest("button, a")) finish(); });
     $("story-close").addEventListener("click", close);
     $("story-pause").addEventListener("click", () => pause(!paused));
     ["story-prev", "story-next"].forEach((id) => {
@@ -157,7 +177,7 @@
     swipeDown(story, () => true);
     story.addEventListener("keydown", (e) => {
       if (e.key === "Escape") close();
-      else if (e.key === "ArrowRight") show(at + 1);
+      else if (e.key === "ArrowRight") (at < slides.length - 1 ? show(at + 1) : finish());
       else if (e.key === "ArrowLeft") show(at - 1);
       else if (e.key === " " && e.target.tagName !== "BUTTON") { e.preventDefault(); pause(!paused); }
       else if (e.key === "Tab") {      // keep focus in the story

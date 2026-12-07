@@ -68,8 +68,22 @@
     a.innerHTML = `<span class="wpromo-bubble__ring"><span>${YEAR}</span></span><span class="wpromo-bubble__label">Wrapped</span>`;
     a.setAttribute("aria-label", `Play Housing Wrapped ${YEAR}`);
     tools.parentElement.append(a);
-    // Below the map buttons and "N projects in view" (styles.css .inview, 54px down on phones).
-    a.style.top = `${tools.offsetTop + tools.offsetHeight + 44}px`;
+    // Below the map buttons and "N projects in view", measured from where they
+    // really are, and again whenever they move or the page comes back (closing
+    // Wrapped returns here from the back/forward cache, before layout settles).
+    const inview = document.getElementById("inview");
+    const place = () => {
+      const box = a.offsetParent;
+      if (!box) return;
+      let bottom = tools.getBoundingClientRect().bottom;
+      if (inview && inview.offsetHeight && inview.textContent.trim()) bottom = Math.max(bottom, inview.getBoundingClientRect().bottom);
+      a.style.top = `${Math.round(bottom - box.getBoundingClientRect().top + 10)}px`;
+    };
+    place();
+    requestAnimationFrame(place);
+    window.addEventListener("resize", place, { passive: true });
+    window.addEventListener("pageshow", () => requestAnimationFrame(place));
+    if (window.ResizeObserver) { const ro = new ResizeObserver(place); ro.observe(tools); if (inview) ro.observe(inview); ro.observe(a.offsetParent || document.body); }
     // The card shrinks into the bubble: start the bubble where the card was.
     if (from && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const b = a.getBoundingClientRect();

@@ -273,4 +273,8 @@ html.story-open, html.story-open body { overflow: hidden; }
 .wpill { min-height: 36px; padding: 1.6cqw 3.4cqw; border-radius: 99px; border: 0.4cqw solid var(--wpop); background: transparent;
   color: var(--wfg); font: 700 3.3cqw var(--sans); cursor: pointer; }
 .wpill:hover { background: var(--wpop); color: var(--ink); }
-.wagain { margin-top: 4cqw; }
+.wagain { margin-top: 4cqw; display: flex; flex-wrap: wrap; gap: 10px; }
+/* In the story, every neighborhood has to fit on one screen: nothing scrolls there. */
+.story__stage .wpills { gap: 1.4cqw; overflow: visible; }
+.story__stage .wpill { min-height: calc(var(--pf, 3.4cqw) * 2.5); padding: 0.9cqw 3cqw; font-size: var(--pf, 3.4cqw); }  /* --pf: wrapped.js shrinks it to fit */
+.story__stage .wagain .wbtn { min-height: 40px; padding: 6px 18px; font-size: 15px; }
