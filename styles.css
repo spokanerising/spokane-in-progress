@@ -3803,6 +3803,8 @@ html.vt-wait::view-transition-old(root), html.vt-wait::view-transition-new(root)
 .admin__open:hover { text-decoration: underline; text-underline-offset: 3px; }
 .admin__act { width: 1%; white-space: nowrap; text-align: right; }
 .admin__act > * { vertical-align: middle; }
+.admin__two { display: inline-flex; flex-direction: column; align-items: stretch; gap: 6px; }
+.admin__two .btn { max-width: none; }
 .admin__state { color: var(--ink-2); font-size: var(--fs-sm); }
 .admin__row.is-done > td { color: var(--muted); }
 .admin__row.is-done .admin__open, .admin__row.is-done b { color: var(--muted); }

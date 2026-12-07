@@ -438,7 +438,7 @@ def apply(projects, records, geocache, geocode, since_for, history, today=None, 
         out.append(p)
         # It may already be on the map under another address: a row on /admin/ (issue 197).
         review_queue.add("contract-" + p["id"], p["name"], kind="contract", project=p["id"],
-                         reason=f"added from its city {label}. Already on the map under another address? Hide this one",
+                         reason=f"added from its city {label}",
                          address=address, units=units, status=p.get("status", ""),
                          date=(row["final_date"] if final else row.get("date", "")) or "", url=row.get("source_url") or "")
 
