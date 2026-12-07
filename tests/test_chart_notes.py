@@ -100,6 +100,8 @@ with sync_playwright() as pw:
     dlg.locator("button[type=submit]").click()
     check("Pick where" in dlg.locator(".editor__msg").inner_text(), "asks where")
     dlg.locator("[data-close]").first.click()
+    # The dialog leaves after its close handler runs; wait for it rather than race it (#247).
+    pg.wait_for_function("!document.querySelector('dialog.cnedit')", timeout=3000)
     check(pg.locator("dialog.cnedit").count() == 0, "closes")
     check(not errors, errors)
     b.close()

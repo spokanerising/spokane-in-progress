@@ -5,3 +5,4 @@ tools/.fonts/
 cards-samples/
 refresh.log
 candidate-probe.json
+node_modules/

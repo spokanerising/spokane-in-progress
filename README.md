@@ -65,6 +65,7 @@ data/edits/     (your edits, applied last) ----+
 | `_headers` | How long browsers may keep each kind of file. |
 | `data/` | Everything the build reads and writes besides `projects.json`: anchors, edits, caches, history, build notes. |
 | `tests/` | Headless-browser and build tests. See `tests/README.md`. |
+| `CLAUDE.md` | How Claude works on the site: rules, commands, where things live. |
 | `tools/` | The data refresh and its save step (`refresh.sh`, `save_refresh.sh`), the failure issue (`refresh_alert.py`), the monthly outside-link check (`check_links.py`), the quick code checks (`lint.sh`, `eslint.config.mjs`), the pull-request checks (`check_generated.sh`, `drop_generated.sh`, `merge_pr.sh`), and one-off scripts: the logo and icon drawings, the site card, the build-to-build comparison (`compare_builds.py`). |
 | `oops.js`, `functions/oops.js`, `functions/api/errors.js` | Reader error reports (#79): a script error in a reader's browser is sent to `/oops` and kept in the R2 bucket under `_errors/`; `/admin/` lists the last 7 days. The security policy in `_headers` (enforced since Dec. 5, 2026) reports what it blocks there too. |
 | `net.py` | Every outside request the build makes: one retry for a busy server, a server that fails twice is skipped for the run, and `--offline` refuses them all. |
@@ -75,7 +76,9 @@ data/edits/     (your edits, applied last) ----+
 ```
 python3 build.py                  # rebuild projects.json and report problems
 python3 -m http.server 8000       # then open http://localhost:8000
-python3 tests/run.py              # the tests (needs: pip install playwright && python3 -m playwright install chromium)
+bash tools/setup.sh               # once: what the tests need
+python3 tests/run.py --quick      # ~15 seconds: every page loads with no errors
+python3 tests/run.py              # all the tests
 ```
 
 Locally, `/stats`, `/about` and `/glossary` don't work: Python's server only knows
@@ -106,7 +109,7 @@ and edits on Dec. 5, 2026; their old page addresses redirect (`data/moved-pages.
 - An image only appears when its permission is `granted` or `public-record`.
 - Link to the city's or the applicant's copy of a PDF rather than rehosting it.
 
-Every project page ends with "This page displays available information at the time of
-project entry."
+Every project page ends with a note that it's compiled from public records, which can be
+incomplete or out of date (issue 171).
 
 Corrections: spokanerising@gmail.com. Produced by Anthony Gill, writer of Spokane Rising.

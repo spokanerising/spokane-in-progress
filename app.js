@@ -503,7 +503,7 @@ let map;
 // back. (Their halo color comes from baseHalo, which knows light and dark.)
 let labelLayers = [];
 
-// --------------------------------------------------------------------------
+// ---- helpers: escaping and number formats ---------------------------------
 
 const escapeHtml = (value) =>
   String(value ?? "").replace(/[&<>"']/g, (c) =>
@@ -682,7 +682,7 @@ const sorted = (list) => [...list].sort((a, b) => SORTS[state.sort](a, b) || a.n
 const forMap = () => state.projects.filter((p) => matches(p, "inview"));
 const visible = () => state.projects.filter((p) => matches(p));
 
-// --------------------------------------------------------------------------
+// ---- the stage bar (issue 194) --------------------------------------------
 
 // The stage bar (issue 194): three groups, not one sequence. A pre-development
 // meeting is exploring an idea, so "Under exploration" stands apart from the
@@ -1540,7 +1540,7 @@ function drawInView() {
       : `${plural(inView.length, "project", "projects")}${homes ? ` with ${plural(homes, "home", "homes")}` : ""} in view`);
 }
 
-// --------------------------------------------------------------------------
+// ---- the map's data: projects as GeoJSON ----------------------------------
 
 function toGeoJson(list, faded = []) {
   return {
@@ -2978,7 +2978,7 @@ const Sheets = (() => {
   return out;
 })();
 
-// --------------------------------------------------------------------------
+// ---- basemaps and the map itself ------------------------------------------
 
 function savedBasemap() {
   try {
@@ -4863,7 +4863,7 @@ function startMap() {
   });
 }
 
-// --------------------------------------------------------------------------
+// ---- loading the data, and what readers see when it fails -----------------
 
 function showProblem(message) {
   el.countStamp.textContent = "Something is wrong";

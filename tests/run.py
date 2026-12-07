@@ -2,6 +2,10 @@
   python3 tests/run.py            all of them
   python3 tests/run.py filters    just the ones whose name contains "filters"
   python3 tests/run.py --live     the checks of today's data (test_real_data.py)
+  python3 tests/run.py --quick    lint + the smoke test, ~30 seconds (issue 247)
+  python3 tests/run.py --changed  lint + smoke + only the tests for files changed on
+                                  this branch (tests/pick.py says why). Never instead
+                                  of the full run: every pull request still runs it all.
   TEST_WORKERS=1 python3 tests/run.py   one at a time
   TEST_RETRY=0 python3 tests/run.py     no second try (see below)
 
@@ -25,7 +29,13 @@ here = os.path.dirname(os.path.abspath(__file__))
 LIVE = ["test_real_data.py"]
 args = sys.argv[1:]
 live = "--live" in args
-args = [a for a in args if a != "--live"]
+quick = "--quick" in args
+changed = "--changed" in args
+args = [a for a in args if a not in ("--live", "--quick", "--changed")]
+if quick or changed:
+    # Typos first: seconds, and they'd fail the slow tests anyway.
+    if subprocess.run(["bash", os.path.join(os.path.dirname(here), "tools", "lint.sh")]).returncode:
+        sys.exit(1)
 pick = args[0] if args else ""
 if live:
     os.environ["SIP_LIVE_DATA"] = "1"
@@ -35,6 +45,16 @@ SLOW_FIRST = ["test_accessibility.py", "test_filters.py", "test_map_image.py", "
 
 paths = [p for p in sorted(glob.glob(os.path.join(here, "test_*.py"))) if pick in os.path.basename(p)
          and (live == (os.path.basename(p) in LIVE) or pick)]
+if quick:
+    paths = [os.path.join(here, "test_smoke.py")]
+elif changed:
+    sys.path.insert(0, here)
+    import pick as picker   # "pick" above is the name filter
+    chosen, why = picker.pick(picker.changed_files())
+    print("\n".join(why) or "No changed files.")
+    if chosen != picker.ALL:   # today's-data checks stay with the refresh (--live)
+        paths = [os.path.join(here, t) for t in sorted(chosen) if os.path.exists(os.path.join(here, t)) and t not in LIVE]
+    print(f"Running {len(paths)} of {len(picker.tests())} test files.\n", flush=True)
 paths.sort(key=lambda p: SLOW_FIRST.index(os.path.basename(p)) if os.path.basename(p) in SLOW_FIRST else len(SLOW_FIRST))
 
 
