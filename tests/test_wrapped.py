@@ -109,6 +109,28 @@ with sync_playwright() as pw:
           "picking a neighborhood on the page shows its card")
     check(not problems, f"no script errors: {problems}")
 
+    # ---- usability (Anthony, Dec 7) ------------------------------------------------
+    pg = b.new_page(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
+    wire(pg, site)
+    pg.goto(SITE + "/wrapped.html")
+    pg.wait_for_selector("#play:not([disabled])")
+    hit = "(s) => { const r = document.querySelector(s).getBoundingClientRect(); const e = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return !!e && !!e.closest(s); }"
+    check(pg.evaluate(hit, ".wbar__map") and pg.evaluate(hit, ".wbar__home"), "phones: nothing covers the header links")
+    check(pg.evaluate("getComputedStyle(document.querySelector('.wfoot strong')).color") == pg.evaluate("(() => { const d = document.createElement('i'); d.style.color = 'var(--wrapped-lime)'; document.body.append(d); const c = getComputedStyle(d).color; d.remove(); return c; })()"),
+          "the footer's name is lime, not dark on navy")
+    pg.click("#play")
+    pg.wait_for_selector("#story:not([hidden])")
+    a, sh, sv = (pg.evaluate(f"JSON.parse(JSON.stringify(document.querySelector('{q}').getBoundingClientRect()))") for q in (".story__stage .wcard__foot", "#story-share", "#story-save"))
+    check(abs(sh["width"] - sv["width"]) < 2 and sh["top"] >= a["bottom"], "story: Share and Save are the same size, below the card's footer")
+    check(pg.evaluate("getComputedStyle(document.getElementById('story')).touchAction") == "none", "story: no page scrolling behind it")
+    pg.evaluate("""() => { const s = document.getElementById('story');
+      const t = (type, y) => new TouchEvent(type, {bubbles: true, touches: type === 'touchend' ? [] : [new Touch({identifier: 1, target: s, clientX: 200, clientY: y})],
+                                                   changedTouches: [new Touch({identifier: 1, target: s, clientX: 200, clientY: y})]});
+      s.dispatchEvent(t('touchstart', 200)); s.dispatchEvent(t('touchend', 400)); }""")
+    pg.wait_for_url(SITE + "/", timeout=5000)
+    check(True, "story: a swipe down goes back to the map")
+    pg.close()
+
     # ---- the way in, through PROMO_END --------------------------------------------
     theme = open(os.path.join(REPO, "theme.js")).read()
     check(f'WRAPPED_UNTIL = "{wrapped.PROMO_END}"' in theme, "theme.js and wrapped.py end the way in on the same day")

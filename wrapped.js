@@ -107,6 +107,28 @@
     $("story-close").focus();
   }
 
+  // A downward swipe (phones) leaves Wrapped for the map. On the page itself
+  // only from the very top, so it never fights ordinary scrolling.
+  function swipeDown(el, ok) {
+    let x0 = 0, y0 = 0, on = false;
+    el.addEventListener("touchstart", (e) => {
+      on = e.touches.length === 1 && ok();
+      if (on) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }
+    }, { passive: true });
+    el.addEventListener("touchend", (e) => {
+      if (!on) return;
+      on = false;
+      const t = e.changedTouches[0], dy = t.clientY - y0, dx = Math.abs(t.clientX - x0);
+      if (dy > 90 && dy > dx * 1.5 && ok()) toMap();
+    }, { passive: true });
+  }
+  function toMap() {
+    let back = false;
+    try { const r = new URL(document.referrer); back = r.origin === location.origin && (r.pathname === "/" || r.pathname === "/index.html"); } catch (e) { /* no referrer */ }
+    if (back && history.length > 1) history.back();
+    else location.href = "/";
+  }
+
   function close() {
     story.hidden = true;
     stage.innerHTML = "";
@@ -131,6 +153,8 @@
       });
       el.addEventListener("click", (e) => { if (el.dataset.skip) { delete el.dataset.skip; e.stopImmediatePropagation(); } }, true);
     });
+    // Swipe down anywhere, as in Instagram or Snapchat stories: back to the map.
+    swipeDown(story, () => true);
     story.addEventListener("keydown", (e) => {
       if (e.key === "Escape") close();
       else if (e.key === "ArrowRight") show(at + 1);
@@ -248,5 +272,6 @@
     if (location.hash === "#play") open(0);
   }
 
+  swipeDown(document, () => story.hidden && window.scrollY <= 0);
   init();
 })();
