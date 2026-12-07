@@ -1029,6 +1029,18 @@
    },
    "unset": [],
    "note": ""
+  },
+  {
+   "at": "2026-12-07T06:23:10Z",
+   "file": "2026/12/20261207T062310Z-city-b26m0044pdev-ec3b94.json",
+   "set": {
+    "description": "Student housing in place of a house: either four townhouses or a three-story, 24-unit apartment building. Construction is not due to start before summer 2027."
+   },
+   "was": {
+    "description": "Replace existing single family residence with student oriented housing development, either 4 townhomes or a 3-story, 24 unit apartment building, more in line with the current zoning intensity. Construction not to begin until summer 2027"
+   },
+   "unset": [],
+   "note": "Issue 247 finding 7: tidied city wording, approved by Anthony"
   }
  ],
  "city-b26m0112pdev": [
@@ -1151,6 +1163,18 @@
    "was": {},
    "unset": [],
    "note": "Moved from the hand-curated project file(s)."
+  },
+  {
+   "at": "2026-12-07T06:23:12Z",
+   "file": "2026/12/20261207T062312Z-city-b2404320bldc-1aa898.json",
+   "set": {
+    "description": "A short plat at 7650 N A St, replacing an existing building, with a fourplex on each new lot."
+   },
+   "was": {
+    "description": "7601 DEVELOPMENT- New Address of 7650 North A St. Demolition of existing structure and short plat with multifamily construction on each lot"
+   },
+   "unset": [],
+   "note": "Issue 247 finding 7: tidied city wording, approved by Anthony"
   }
  ],
  "city-b2606433bldr": [
@@ -1257,6 +1281,18 @@
    },
    "unset": [],
    "note": ""
+  },
+  {
+   "at": "2026-12-07T06:23:08Z",
+   "file": "2026/12/20261207T062308Z-city-b24m0048pdev-e43bbc.json",
+   "set": {
+    "description": "A new four-story apartment building, with site improvements."
+   },
+   "was": {
+    "description": "New 4-story multi-family building and associated site improvements. All trade permits are pulled separately"
+   },
+   "unset": [],
+   "note": "Issue 247 finding 7: tidied city wording, approved by Anthony"
   }
  ],
  "city-b2605678bldr": [
@@ -1552,6 +1588,18 @@
    "was": {},
    "unset": [],
    "note": "Moved from the hand-curated project file(s)."
+  },
+  {
+   "at": "2026-12-07T06:23:09Z",
+   "file": "2026/12/20261207T062309Z-city-b24m0137pdev-5d3f09.json",
+   "set": {
+    "description": "A three-story fourplex."
+   },
+   "was": {
+    "description": "3-Story Fourplex"
+   },
+   "unset": [],
+   "note": "Issue 247 finding 7: tidied city wording, approved by Anthony"
   }
  ],
  "plat-minnehaha-park-homes": [
@@ -1641,6 +1689,18 @@
    "was": {},
    "unset": [],
    "note": "Added from the permit list (monthly permit report (PDEV-MFTEs, as of 2026-03-01))"
+  },
+  {
+   "at": "2026-12-07T06:23:11Z",
+   "file": "2026/12/20261207T062311Z-city-b2516195bldc-1624d1.json",
+   "set": {
+    "description": "Three-story buildings of four townhouses each, with site work."
+   },
+   "was": {
+    "description": "New 3 story 4 unit building with site work. B24M0024PDEV"
+   },
+   "unset": [],
+   "note": "Issue 247 finding 7: tidied city wording, approved by Anthony"
   }
  ],
  "city-b2510792bldr": [
@@ -1798,6 +1858,18 @@
    "was": {},
    "unset": [],
    "note": "Moved from the hand-curated project file(s)."
+  },
+  {
+   "at": "2026-12-07T06:23:07Z",
+   "file": "2026/12/20261207T062307Z-city-b2603667bldr-7e002d.json",
+   "set": {
+    "description": "Attached three-bedroom townhouses with covered decks and air conditioning."
+   },
+   "was": {
+    "description": "New Residential Attached Townhome- 3 Bedrooms with Covered Deck and Air Conditioning Plan Review Captured under PROJ-26-0010"
+   },
+   "unset": [],
+   "note": "Issue 247 finding 7: tidied city wording, approved by Anthony"
   }
  ],
  "city-b24m0010pdev": [
@@ -1934,6 +2006,18 @@
    "was": {},
    "unset": [],
    "note": "Moved from the hand-curated project file(s)."
+  },
+  {
+   "at": "2026-12-07T06:23:22Z",
+   "file": "2026/12/20261207T062322Z-city-b22m0123pdev-7d1c29.json",
+   "set": {
+    "description": "A new apartment building over parking."
+   },
+   "was": {
+    "description": "HOWARD STREET APTS OVER PARKING New Construction"
+   },
+   "unset": [],
+   "note": "Issue 247 finding 7: tidied city wording, approved by Anthony"
   }
  ],
  "city-b23m0010pdev": [
@@ -1951,6 +2035,18 @@
    "was": {},
    "unset": [],
    "note": "Moved from the hand-curated project file(s)."
+  },
+  {
+   "at": "2026-12-07T06:23:20Z",
+   "file": "2026/12/20261207T062320Z-city-b23m0010pdev-46ebfd.json",
+   "set": {
+    "description": "A new 85-unit apartment building over a parking garage."
+   },
+   "was": {
+    "description": "6TH AND BISHOP APARTMENTS New 85-Unit apartment building over parking garage"
+   },
+   "unset": [],
+   "note": "Issue 247 finding 7: tidied city wording, approved by Anthony"
   }
  ],
  "city-b23m0026pdev": [
@@ -1968,6 +2064,18 @@
    "was": {},
    "unset": [],
    "note": "Moved from the hand-curated project file(s)."
+  },
+  {
+   "at": "2026-12-07T06:23:19Z",
+   "file": "2026/12/20261207T062319Z-city-b23m0026pdev-499142.json",
+   "set": {
+    "description": "A new apartment building."
+   },
+   "was": {
+    "description": "NORTH WALL MULTI-FAMILY New construction of multi-family unit"
+   },
+   "unset": [],
+   "note": "Issue 247 finding 7: tidied city wording, approved by Anthony"
   }
  ],
  "city-b23m0140pdev": [
@@ -1985,6 +2093,18 @@
    "was": {},
    "unset": [],
    "note": "Moved from the hand-curated project file(s)."
+  },
+  {
+   "at": "2026-12-07T06:23:13Z",
+   "file": "2026/12/20261207T062313Z-city-b23m0140pdev-44eb3b.json",
+   "set": {
+    "description": "A three-story, 33-unit walk-up apartment building."
+   },
+   "was": {
+    "description": "COZZA TERRACE 33 unit, 3-story, walk-up apartment building"
+   },
+   "unset": [],
+   "note": "Issue 247 finding 7: tidied city wording, approved by Anthony"
   }
  ],
  "city-b23m0047pdev": [
@@ -2002,6 +2122,18 @@
    "was": {},
    "unset": [],
    "note": "Moved from the hand-curated project file(s)."
+  },
+  {
+   "at": "2026-12-07T06:23:17Z",
+   "file": "2026/12/20261207T062317Z-city-b23m0047pdev-5350f2.json",
+   "set": {
+    "description": "Eight townhouse-style fourplexes, attached or detached."
+   },
+   "was": {
+    "description": "THORE PROJECT Eight 4-plexes attached or detached townhouse style"
+   },
+   "unset": [],
+   "note": "Issue 247 finding 7: tidied city wording, approved by Anthony"
   }
  ],
  "city-b23m0126pdev": [
@@ -2070,6 +2202,18 @@
    "was": {},
    "unset": [],
    "note": "Moved from the hand-curated project file(s)."
+  },
+  {
+   "at": "2026-12-07T06:23:18Z",
+   "file": "2026/12/20261207T062318Z-city-b23m0040pdev-3e9f11.json",
+   "set": {
+    "description": "New fourplexes."
+   },
+   "was": {
+    "description": "KODIAK VANETTA APARTMENTS New construction of 4-plexes"
+   },
+   "unset": [],
+   "note": "Issue 247 finding 7: tidied city wording, approved by Anthony"
   }
  ],
  "city-b23m0056pdev": [
@@ -2103,6 +2247,18 @@
    "was": {},
    "unset": [],
    "note": "Moved from the hand-curated project file(s)."
+  },
+  {
+   "at": "2026-12-07T06:23:14Z",
+   "file": "2026/12/20261207T062314Z-city-b23m0132pdev-9cc158.json",
+   "set": {
+    "description": "An office building converted to apartments."
+   },
+   "was": {
+    "description": "WEST 2ND AVENUE APARTMENTS Office to apartment conversion"
+   },
+   "unset": [],
+   "note": "Issue 247 finding 7: tidied city wording, approved by Anthony"
   }
  ],
  "city-b23m0009pdev": [
@@ -2119,6 +2275,18 @@
    "was": {},
    "unset": [],
    "note": "Moved from the hand-curated project file(s)."
+  },
+  {
+   "at": "2026-12-07T06:23:21Z",
+   "file": "2026/12/20261207T062321Z-city-b23m0009pdev-e1ccbd.json",
+   "set": {
+    "description": "A former funeral home converted to apartments."
+   },
+   "was": {
+    "description": "MONROE LOFTS Renovation of a funeral home to apartments"
+   },
+   "unset": [],
+   "note": "Issue 247 finding 7: tidied city wording, approved by Anthony"
   }
  ],
  "city-b23m0074pdev": [
@@ -2186,6 +2354,18 @@
    "was": {},
    "unset": [],
    "note": "Moved from the hand-curated project file(s)."
+  },
+  {
+   "at": "2026-12-07T06:23:15Z",
+   "file": "2026/12/20261207T062315Z-city-b23m0106pdev-7334ab.json",
+   "set": {
+    "description": "A short plat with one fourplex and one duplex."
+   },
+   "was": {
+    "description": "28TH AVENUE MULTI-FAMILY-DUPLEX DEVELOPMENT Short plat and development of one 4-plex and one duplex"
+   },
+   "unset": [],
+   "note": "Issue 247 finding 7: tidied city wording, approved by Anthony"
   }
  ],
  "city-b23m0067pdev": [
@@ -2236,6 +2416,18 @@
    "was": {},
    "unset": [],
    "note": "Moved from the hand-curated project file(s)."
+  },
+  {
+   "at": "2026-12-07T06:23:16Z",
+   "file": "2026/12/20261207T062316Z-city-b23m0098pdev-a3d08e.json",
+   "set": {
+    "description": "Three or four townhouse buildings at 429 S Greene St, with a rezone from R2 to R3."
+   },
+   "was": {
+    "description": "429 S. GREENE MULTI-FAMILY TOWNHOUSE DEVELOPMENT Construct 3 to 4 townhouse style buildings changing zoning from R2 to R3 or R$"
+   },
+   "unset": [],
+   "note": "Issue 247 finding 7: tidied city wording, approved by Anthony"
   }
  ],
  "city-b24m0064pdev": [
