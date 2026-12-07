@@ -162,4 +162,45 @@ with tempfile.TemporaryDirectory() as tmp:
     md = open(paths["dry_path"]).read()
     check(md.startswith("# Latest: dry run (2026-12-15)") and "(noticed)" in md and "Held back" in md, "the dry-run list")
 
+# --- context lines and threads (Phase 2)
+def mk(pid, hood, units, ms, permits=None, status="Applied", btype="Apartments"):
+    return proj(pid, neighborhood=hood, units=units, status=status, buildingType=btype, milestones=ms,
+                permits=permits or [])
+F = lambda d, n=None: {"date": d, "label": "Building permit filed" if not n else f"First of {n} building permits filed"}
+PD = lambda d: {"date": d, "label": "Pre-development conference filed (X)"}
+C = [mk("old", "Logan", 200, [F("2026-02-01")]),
+     mk("mid", "Logan", 60, [F("2026-05-01")]),
+     mk("big", "Hillyard", 80, [F("2026-11-01")]),          # largest since "old" (200)? no: 80 < 200
+     mk("huge", "Hillyard", 300, [F("2026-10-01")]),         # the largest in 2026
+     mk("first", "Peaceful Valley", 4, [F("2026-09-01")]),   # first in its neighborhood, 8 months in
+     mk("early", "Bemiss", 4, [F("2026-02-15")]),            # first, but too early in the records to say so
+     mk("pre2025", "Logan", 500, [F("2025-06-01")]),         # before the records are complete: not compared
+     mk("iss", "Logan", 12, [{"date": "2026-08-01", "label": "Building permit issued (B1)"}], btype="Duplex",
+        permits=[{"id": "B1", "type": "Residential Building Permit", "status": "Issued", "opened": "2026-05-01"}])]
+posts = latest.dated_posts(C, "2025-01-01")
+latest.context(posts, C)
+ctx = {x["project"]: x.get("context", "") for x in posts}
+check(ctx["huge"] == "The largest housing permit filed in 2026.", f"largest this year: {ctx['huge']}")
+check(ctx["big"] == "", f"80 homes after a 300 a month before: nothing to say: {ctx['big']}")
+check(ctx["first"] == "The first housing permit filed in Peaceful Valley in 2026.", f"first in a neighborhood: {ctx['first']}")
+check(ctx["early"] == "", "too early in the year to call anything the first")
+check(ctx["pre2025"] == "", "before the complete records: no claims")
+check(ctx["mid"] == "", "60 homes, three months after 200: nothing")
+check(ctx["iss"] == "Issued 3 months after its first permit was filed.", f"issued: time since filing: {ctx['iss']}")
+later = latest.dated_posts([mk("next", "Logan", 250, [F("2027-03-01")])] + C, "2025-01-01")
+latest.context(later, C + [mk("next", "Logan", 250, [F("2027-03-01")])])
+nxt = next(x for x in later if x["project"] == "next")
+check(nxt["context"] == "The largest housing permit filed since Huge (300 homes) in October 2026.", f"largest since, across a year end: {nxt['context']}")
+homes_post = latest.post("homes", "2026-12-01", C[0], True, {"from": 43, "to": 195})
+latest.context([homes_post], C)
+check(homes_post["context"] == "The map and its totals now use the new number.", "revised count")
+
+story = {"id": "news:x", "kind": "news", "date": "2026-11-29", "projects": ["mid", "first"]}
+old_post = latest.post("filed", "2026-05-01", C[1], False)        # too long before the story
+near = [latest.post("predev", f"2026-11-0{i}", C[4], False) for i in range(1, 6)]
+feed_posts = [story, old_post] + near
+latest.threads(feed_posts)
+check(story["thread"] == [x["id"] for x in near[-3:]], f"a story gathers its projects' recent posts, three at most, oldest first: {story.get('thread')}")
+check(all(x.get("inThread") == "news:x" for x in near[-3:]) and "inThread" not in old_post and "inThread" not in near[0], "...and only those")
+
 print(f"latest: {ok} checks passed")

@@ -13,7 +13,8 @@
    "stage": "Complete",
    "homes": 22,
    "text": "Construction finished on Bethany Apartments, 22 homes in Lincoln Heights.",
-   "detected": true
+   "detected": true,
+   "context": "Finished 8 months after its first permit was filed."
   },
   {
    "id": "news:https://www.spokesman.com/stories/2026/nov/29/the-dirt-a/",
@@ -25,14 +26,17 @@
    "url": "https://www.spokesman.com/stories/2026/nov/29/the-dirt-a/",
    "link": "https://www.spokesman.com/stories/2026/nov/29/the-dirt-a/",
    "projects": [
-    "city-b2322189bldc",
+    "city-b26m0015pdev",
     "city-b2400924bldc"
    ],
    "names": [
-    "NODO Sinto",
+    "1611 W 9th Sixplexes",
     "NODO Normandie"
    ],
-   "roundup": true
+   "roundup": true,
+   "thread": [
+    "filed:city-b26m0015pdev:2026-11-18"
+   ]
   },
   {
    "id": "news:https://www.spokanejournal.com/articles/b",
@@ -60,7 +64,8 @@
    "neighborhood": "North Central",
    "stage": "Under Construction",
    "homes": 9,
-   "text": "Building permit issued for MHIG Sinto Multi-Family, nine homes in North Central."
+   "text": "Building permit issued for MHIG Sinto Multi-Family, nine homes in North Central.",
+   "context": "Issued 5 months after its first permit was filed."
   },
   {
    "id": "filed:city-b26m0015pdev:2026-11-18",
@@ -72,7 +77,8 @@
    "neighborhood": "Cliff-Cannon",
    "stage": "Applied",
    "homes": 12,
-   "text": "Building permit filed for 1611 W 9th Sixplexes, 12 homes in Cliff-Cannon."
+   "text": "Building permit filed for 1611 W 9th Sixplexes, 12 homes in Cliff-Cannon.",
+   "inThread": "news:https://www.spokesman.com/stories/2026/nov/29/the-dirt-a/"
   },
   {
    "id": "issued:city-b2616976bldr:2026-11-17",
@@ -84,7 +90,8 @@
    "neighborhood": "Balboa/South Indian Trail",
    "stage": "Approved",
    "homes": 2,
-   "text": "Building permit issued for 4332 W Indian Trail Rd Duplex, two homes in Balboa/South Indian Trail."
+   "text": "Building permit issued for 4332 W Indian Trail Rd Duplex, two homes in Balboa/South Indian Trail.",
+   "context": "Issued 26 days after its first permit was filed."
   },
   {
    "id": "issued:city-b2604501bldc:2026-11-16",
@@ -96,7 +103,8 @@
    "neighborhood": "Lincoln Heights",
    "stage": "Complete",
    "homes": 22,
-   "text": "Building permit issued for Bethany Apartments, 22 homes in Lincoln Heights."
+   "text": "Building permit issued for Bethany Apartments, 22 homes in Lincoln Heights.",
+   "context": "Issued 7 months after its first permit was filed."
   },
   {
    "id": "filed:city-b26m0039pdev:2026-11-12",
@@ -108,7 +116,8 @@
    "neighborhood": "Browne's Addition",
    "stage": "Applied",
    "homes": 18,
-   "text": "Building permit filed for 2nd Ave Apartments, 18 homes in Browne’s Addition."
+   "text": "Building permit filed for 2nd Ave Apartments, 18 homes in Browne’s Addition.",
+   "context": "The largest housing permit filed since Timberline Multi-Family (29 homes) in May."
   },
   {
    "id": "council:B2610856BLDC:2026-11-11:mfte",
@@ -145,7 +154,8 @@
    "neighborhood": "Latah/Hangman",
    "stage": "Applied",
    "homes": 2,
-   "text": "Building permit filed for 5204 S Falcon Point Ct House + ADU, two homes in Latah/Hangman."
+   "text": "Building permit filed for 5204 S Falcon Point Ct House + ADU, two homes in Latah/Hangman.",
+   "context": "The first housing permit filed in Latah/Hangman in 2026."
   },
   {
    "id": "predev:city-b26m0109pdev:2026-10-26",
@@ -157,7 +167,8 @@
    "neighborhood": "Bemiss",
    "stage": "Pre-Application",
    "homes": 6,
-   "text": "Pre-development conference filed for Cook St Sixplex, six homes in Bemiss."
+   "text": "Pre-development conference filed for Cook St Sixplex, six homes in Bemiss.",
+   "context": "The first pre-development conference filed in Bemiss in 2026."
   },
   {
    "id": "filed:city-b2616976bldr:2026-10-22",
@@ -169,7 +180,8 @@
    "neighborhood": "Balboa/South Indian Trail",
    "stage": "Approved",
    "homes": 2,
-   "text": "Building permit filed for 4332 W Indian Trail Rd Duplex, two homes in Balboa/South Indian Trail."
+   "text": "Building permit filed for 4332 W Indian Trail Rd Duplex, two homes in Balboa/South Indian Trail.",
+   "context": "The first housing permit filed in Balboa/South Indian Trail in 2026."
   },
   {
    "id": "predev:city-b26m0104pdev:2026-10-15",
@@ -181,7 +193,8 @@
    "neighborhood": "East Central",
    "stage": "Pre-Application",
    "homes": 12,
-   "text": "Pre-development conference filed for Scott Townhomes, 12 homes in East Central."
+   "text": "Pre-development conference filed for Scott Townhomes, 12 homes in East Central.",
+   "context": "The largest pre-development conference filed since Broadway 1 & 2 (16 homes) in May."
   },
   {
    "id": "filed:city-b2615612bldr:2026-10-01",
@@ -193,7 +206,8 @@
    "neighborhood": "Audubon/Downriver",
    "stage": "Applied",
    "homes": 2,
-   "text": "Building permit filed for 2502 W Courtland Ave Duplex, two homes in Audubon/Downriver."
+   "text": "Building permit filed for 2502 W Courtland Ave Duplex, two homes in Audubon/Downriver.",
+   "context": "The first housing permit filed in Audubon/Downriver in 2026."
   },
   {
    "id": "council:B2609576BLDC:2026-09-30:mfte",
@@ -219,7 +233,8 @@
    "stage": "Applied",
    "homes": 11,
    "text": "First of three building permits filed for Ben Burr Townhomes, 11 homes in East Central.",
-   "of": 3
+   "of": 3,
+   "context": "The largest housing permit filed since Timberline Multi-Family (29 homes) in May."
   },
   {
    "id": "filed:city-b25m0093pdev:2026-09-28",
@@ -280,7 +295,8 @@
    "neighborhood": "Balboa/South Indian Trail",
    "stage": "Pre-Application",
    "homes": null,
-   "text": "Pre-development conference filed for 4406 W Indian Trail Multifamily in Balboa/South Indian Trail."
+   "text": "Pre-development conference filed for 4406 W Indian Trail Multifamily in Balboa/South Indian Trail.",
+   "context": "The first pre-development conference filed in Balboa/South Indian Trail in 2026."
   },
   {
    "id": "filed:city-b2614510bldc:2026-09-15",
@@ -316,7 +332,8 @@
    "neighborhood": "Five Mile Prairie",
    "stage": "Pre-Application",
    "homes": null,
-   "text": "Pre-development conference filed for F Street Multifamily in Five Mile Prairie."
+   "text": "Pre-development conference filed for F Street Multifamily in Five Mile Prairie.",
+   "context": "The first pre-development conference filed in Five Mile Prairie in 2026."
   },
   {
    "id": "predev:B26M0088PDEV:2026-08-27",
@@ -328,7 +345,8 @@
    "neighborhood": "Country Homes",
    "stage": "Pre-Application",
    "homes": null,
-   "text": "Pre-development conference filed for Northpointe Assisted Living in Country Homes."
+   "text": "Pre-development conference filed for Northpointe Assisted Living in Country Homes.",
+   "context": "The first pre-development conference filed in Country Homes in 2026."
   },
   {
    "id": "issued:city-b2600702bldr:2026-07-30",
@@ -340,7 +358,8 @@
    "neighborhood": "North Hill",
    "stage": "Under Construction",
    "homes": 2,
-   "text": "Building permit issued for 6127 N Howard St Duplex, two homes in North Hill."
+   "text": "Building permit issued for 6127 N Howard St Duplex, two homes in North Hill.",
+   "context": "Issued 6 months after its first permit was filed."
   },
   {
    "id": "issued:city-b25m0094pdev:2026-07-28",
@@ -352,7 +371,8 @@
    "neighborhood": "Cliff-Cannon",
    "stage": "Under Construction",
    "homes": 20,
-   "text": "Building permit issued for 619 S Cedar Apartments, 20 homes in Cliff-Cannon."
+   "text": "Building permit issued for 619 S Cedar Apartments, 20 homes in Cliff-Cannon.",
+   "context": "Issued 10 months after its first permit was filed."
   },
   {
    "id": "issued:hand-legacy-co-khinda-apartments:2026-07-27",
@@ -364,7 +384,8 @@
    "neighborhood": "Nevada Heights",
    "stage": "Approved",
    "homes": 3,
-   "text": "Building permit issued for Legacy CO Khinda Apartments, three homes in Nevada Heights."
+   "text": "Building permit issued for Legacy CO Khinda Apartments, three homes in Nevada Heights.",
+   "context": "Issued 11 days after its first permit was filed."
   },
   {
    "id": "issued:city-b2600346bldc:2026-07-27",
@@ -376,7 +397,8 @@
    "neighborhood": "Logan",
    "stage": "Approved",
    "homes": 82,
-   "text": "Building permit issued for The Riverview Heights, 82 homes in Logan."
+   "text": "Building permit issued for The Riverview Heights, 82 homes in Logan.",
+   "context": "Issued 6 months after its first permit was filed."
   },
   {
    "id": "issued:city-b2515401bldc:2026-07-27",
@@ -388,7 +410,8 @@
    "neighborhood": "East Central",
    "stage": "Under Construction",
    "homes": 8,
-   "text": "Building permit issued for 1st Avenue Fourplex, eight homes in East Central."
+   "text": "Building permit issued for 1st Avenue Fourplex, eight homes in East Central.",
+   "context": "Issued 10 months after its first permit was filed."
   },
   {
    "id": "council:city-b25m0073pdev:2026-07-22:mfte",
@@ -438,7 +461,8 @@
    "stage": "Under Construction",
    "homes": 3,
    "text": "First of three building permits filed for 37 E Everett Triplex, three homes in Northtown.",
-   "of": 3
+   "of": 3,
+   "context": "The first housing permit filed in Northtown in 2026."
   },
   {
    "id": "filed:B2609573BLDC:2026-06-24",
@@ -511,7 +535,8 @@
    "neighborhood": "Grandview/Thorpe",
    "stage": "Under Construction",
    "homes": 2,
-   "text": "Building permit issued for 3116 W 18th Ave Duplex, two homes in Grandview/Thorpe."
+   "text": "Building permit issued for 3116 W 18th Ave Duplex, two homes in Grandview/Thorpe.",
+   "context": "Issued 2 months after its first permit was filed."
   },
   {
    "id": "issued:city-b2517162bldr:2026-06-01",
@@ -523,7 +548,8 @@
    "neighborhood": "East Central",
    "stage": "Complete",
    "homes": 2,
-   "text": "Building permit issued for 3196 E 10th Ave Duplex, two homes in East Central."
+   "text": "Building permit issued for 3196 E 10th Ave Duplex, two homes in East Central.",
+   "context": "Issued 7 months after its first permit was filed."
   },
   {
    "id": "predev:B26M0063PDEV:2026-05-29",
@@ -645,7 +671,8 @@
    "neighborhood": "South Perry",
    "stage": "Applied",
    "homes": 43,
-   "text": "Building permit filed for The Threshold, 43 homes in South Perry."
+   "text": "Building permit filed for The Threshold, 43 homes in South Perry.",
+   "context": "The largest housing permit filed since The Riverview Heights (82 homes) in January."
   },
   {
    "id": "predev:city-b26m0050pdev:2026-05-05",
@@ -718,7 +745,8 @@
    "neighborhood": "East Central",
    "stage": "Under Construction",
    "homes": 4,
-   "text": "Building permit issued for South Pittsburg Fourplex, four homes in East Central."
+   "text": "Building permit issued for South Pittsburg Fourplex, four homes in East Central.",
+   "context": "Issued 11 months after its first permit was filed."
   },
   {
    "id": "predev:city-b26m0039pdev:2026-04-08",
@@ -754,7 +782,8 @@
    "neighborhood": "East Central",
    "stage": "Under Construction",
    "homes": 24,
-   "text": "Building permit issued for 10th Avenue Fourplexes Phase 2, 24 homes in East Central."
+   "text": "Building permit issued for 10th Avenue Fourplexes Phase 2, 24 homes in East Central.",
+   "context": "Issued 8 months after its first permit was filed."
   },
   {
    "id": "filed:city-b2604501bldc:2026-03-31",

@@ -27,6 +27,7 @@
     homes: '<path d="M7 20V5M3 9l4-4 4 4M17 4v15M13 15l4 4 4-4"/>',
     plat: '<path d="M4 4h16v16H4zM4 12h16M12 4v16"/>',
     council: '<path d="M14 3l7 7M11 6l7 7M12.5 4.5l-5 5 7 7 5-5M10 12l-7 7M4 21h9"/>',
+    context: '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
     share: '<path d="M12 4v11M8 8l4-4 4 4M5 13v6h14v-6"/>',
     map: '<path d="M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11z"/><circle cx="12" cy="10" r="2.5"/>',
     hide: '<path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-2.6 3.2M6.6 6.6C4.4 8.1 3 12 3 12s4 6 9 6a9 9 0 0 0 4.4-1.1"/>',
@@ -104,12 +105,29 @@
     </div>`;
   }
 
+  // A story's thread (Phase 2): the city posts about its projects from the
+  // months before it, oldest first, as one line each.
+  function threadOf(x) {
+    const rows = (x.thread || []).map((id) => data.posts.find((p) => p.id === id)).filter(Boolean);
+    if (!rows.length) return "";
+    const many = new Set(rows.map((r) => r.project)).size > 1;
+    return `<p class="thread__lab">Earlier on ${many ? "these projects" : "this project"}</p>` + rows.map((r) => {
+      const p = data.projects[r.project] || {};
+      const color = r.kind === "council" ? `var(--inc-${r.program || "mfte"})` : stageVar(p.stage ? p : { stage: r.stage, stalledFrom: r.stalledFrom });
+      return `<div class="tpost" data-id="${esc(r.id)}">
+        <div class="post__av post__av--${r.kind === "council" ? "council" : "city"} post__av--small" style="--av:${color}">${svg(r.kind)}</div>
+        <p class="tpost__body"><b>${r.kind === "council" ? "Spokane City Council" : "City permit records"}</b> <span>· ${apDate(r.date)}</span><br>${esc(r.text)}</p>
+      </div>`;
+    }).join("");
+  }
+
   function newsPost(x) {
     const host = (() => { try { return new URL(x.link).hostname.replace(/^www\./, ""); } catch { return ""; } })();
     const ini = INITIALS[x.outlet] || x.outlet.split(/\s+/).filter((w) => !/^the$/i.test(w)).map((w) => w[0]).join("").slice(0, 3).toUpperCase();
     const photo = x.photo
       ? `<span class="lcard__photo"><img src="${esc(x.photo)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="1200" height="675"></span>` : "";
-    return `<article class="post post--news" data-id="${esc(x.id)}">
+    return `<article class="post post--news${x.thread ? " post--thread" : ""}" data-id="${esc(x.id)}">
+      ${threadOf(x)}
       <div class="post__av post__av--news" aria-hidden="true">${esc(ini)}</div>
       <div class="post__body">
         <p class="post__who"><b>${esc(x.outlet)}</b> <span>· ${apDate(x.date)}</span></p>
@@ -134,6 +152,7 @@
       <div class="post__body">
         <p class="post__who"><b>${council ? "Spokane City Council" : "City permit records"}</b> <span>· ${apDate(x.date)}</span></p>
         <p class="post__text">${esc(x.text)}</p>
+        ${x.context ? `<p class="post__context">${svg("context")}<span>${esc(x.context)}</span></p>` : ""}
         ${projectCard(x.project, extra)}
         ${actions(x, `${location.origin}/p/${encodeURIComponent(x.project)}/`, p.name || x.name, x.project)}
       </div>
@@ -141,7 +160,7 @@
   }
 
   function visible() {
-    return data.posts.filter((x) => (show === "all" || (show === "news" ? x.kind === "news" : x.kind !== "news")) &&
+    return data.posts.filter((x) => (show === "all" ? !x.inThread : show === "news" ? x.kind === "news" : x.kind !== "news") &&
       !(x.kind === "news" ? x.projects.some((id) => (data.projects[id]?.latestHidden || []).includes(x.id))
         : (data.projects[x.project]?.latestHidden || []).includes(x.id)));
   }
