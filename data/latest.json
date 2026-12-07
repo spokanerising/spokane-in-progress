@@ -1613,18 +1613,6 @@
    "text": "Building permit issued for West Mission Ave Townhomes, 10 homes in West Central."
   },
   {
-   "date": "2026-03-02",
-   "homes": 4,
-   "id": "filed:mfte-3123-e-10th-ave:2026-03-02",
-   "kind": "filed",
-   "name": "Underhill Estates Lot 5 Fourplex",
-   "neighborhood": "East Central",
-   "project": "mfte-3123-e-10th-ave",
-   "source": "city",
-   "stage": "Complete",
-   "text": "Building permit filed for Underhill Estates Lot 5 Fourplex, four homes in East Central."
-  },
-  {
    "date": "2026-02-27",
    "headline": "The Dirt: South Hill Grocery and Liquor planned for 17th and Ray",
    "id": "news:https://spokesman.com/stories/2026/feb/27/the-dirt-south-hill-grocery-and-liquor-planned-for",
@@ -1748,18 +1736,6 @@
    "source": "city",
    "stage": "Complete",
    "text": "Building permit issued for St. Agnes Family Haven, 48 homes in West Hills."
-  },
-  {
-   "date": "2026-02-13",
-   "homes": 8,
-   "id": "filed:mfte-3164-e-10th-ave:2026-02-13",
-   "kind": "filed",
-   "name": "3164 E 10th Ave Multifamily",
-   "neighborhood": "East Central",
-   "project": "mfte-3164-e-10th-ave",
-   "source": "city",
-   "stage": "Complete",
-   "text": "Building permit filed for 3164 E 10th Ave Multifamily, eight homes in East Central."
   },
   {
    "date": "2026-02-12",
@@ -2715,18 +2691,6 @@
    "neighborhood": "Emerson/Garfield",
    "stage": "Pre-Application"
   },
-  "mfte-3123-e-10th-ave": {
-   "homes": 4,
-   "name": "Underhill Estates Lot 5 Fourplex",
-   "neighborhood": "East Central",
-   "stage": "Complete"
-  },
-  "mfte-3164-e-10th-ave": {
-   "homes": 8,
-   "name": "3164 E 10th Ave Multifamily",
-   "neighborhood": "East Central",
-   "stage": "Complete"
-  },
   "monthly-b24m0090pdev": {
    "homes": 22,
    "name": "Ray Housing & Community Building",
@@ -2777,11 +2741,11 @@
     "month": "2026-01"
    },
    {
-    "homes": 56,
+    "homes": 48,
     "month": "2026-02"
    },
    {
-    "homes": 72,
+    "homes": 68,
     "month": "2026-03"
    },
    {
@@ -2825,7 +2789,7 @@
   "from": "2026-11-30",
   "permitted": 0,
   "proposals": 0,
-  "sentence": "November’s 52 homes filed is below the monthly average of 90 since January.",
+  "sentence": "November’s 52 homes filed is below the monthly average of 89 since January.",
   "to": "2026-12-06"
  }
 }

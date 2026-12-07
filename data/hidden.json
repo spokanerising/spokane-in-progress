@@ -1,5 +1,17 @@
 [
   {
+    "id": "mfte-3140-e-10th-ave",
+    "name": "10th Ave Underhill Development",
+    "at": "2026-12-07T04:29:11Z",
+    "permits": []
+  },
+  {
+    "id": "mfte-3164-e-10th-ave",
+    "name": "3164 E 10th Ave Multifamily",
+    "at": "2026-12-07T04:28:54Z",
+    "permits": []
+  },
+  {
     "id": "p2p-308-w-5th-ave",
     "name": "Koz on West 5th",
     "at": "2026-12-07T04:28:17Z",
@@ -15,5 +27,17 @@
       "B2619207MECH",
       "B2619208PLMB"
     ]
+  },
+  {
+    "id": "mfte-3123-e-10th-ave",
+    "name": "Underhill Estates Lot 5 Fourplex",
+    "at": "2026-12-07T04:29:44Z",
+    "permits": []
+  },
+  {
+    "id": "mfte-2517-e-upriver-dr",
+    "name": "Woodbee Apartments",
+    "at": "2026-12-07T04:29:28Z",
+    "permits": []
   }
 ]

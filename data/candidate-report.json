@@ -1,6 +1,6 @@
 {
- "rows": 323,
- "permits": 302,
+ "rows": 324,
+ "permits": 303,
  "dropped": {
   "report total lines": 1,
   "permits from old report tables, nothing new since 2026": 13,
@@ -310,19 +310,19 @@
  },
  "groups": 2,
  "groupedRows": 8,
- "items": 27,
+ "items": 24,
  "partOf": 0,
  "filled": {
-  "address": 10,
-  "parcelId": 0,
-  "lat": 0,
-  "url": 15,
-  "units": 19,
-  "description": 7,
-  "onCityMap": 0
+  "address": 7,
+  "parcelId": 1,
+  "lat": 1,
+  "url": 12,
+  "units": 16,
+  "description": 8,
+  "onCityMap": 1
  },
  "pins": {
-  "city permit map": 0,
+  "city permit map": 1,
   "address lookup": 0,
   "parcel lookup": 0
  },
@@ -331,9 +331,9 @@
   "errors": 0
  },
  "confidence": {
-  "sure": 0,
+  "sure": 1,
   "likely": 0,
-  "hand": 27
+  "hand": 23
  },
  "autoPublish": {
   "on": false,
@@ -343,6 +343,6 @@
   "House + ADU": 0,
   "ADU": 0,
   "Townhomes": 0,
-  "other": 27
+  "other": 24
  }
 }
