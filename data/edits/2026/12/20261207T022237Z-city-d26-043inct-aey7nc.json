@@ -1,0 +1,20 @@
+{
+  "project": "city-d26-043inct",
+  "permits": [
+    "D26-043INCT"
+  ],
+  "at": "2026-12-07T02:22:37Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "name": "Millennium Monroe 2",
+    "address": "2002 N Monroe",
+    "status": "Pre-Application",
+    "statusUpdated": "2026-04-14",
+    "units": 43,
+    "lat": 47.676111,
+    "lng": -117.426333
+  },
+  "was": {},
+  "unset": [],
+  "note": "Added with Add project"
+}
