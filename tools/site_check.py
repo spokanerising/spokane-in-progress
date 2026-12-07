@@ -13,6 +13,8 @@ and desktop widths, in light and dark. For each it notes:
     python3 tools/site_check.py                  # this copy of the site, served locally
     python3 tools/site_check.py --only /p/       # just the addresses that start with /p/
     python3 tools/site_check.py --json out.json  # also save every finding
+    python3 tools/site_check.py --issue          # weekly (site-check.yml): open, update or close
+                                                 # one "Site check" issue, assigned to Anthony
 
 Locally, outside services (map tiles, satellite, the address lookup) get the
 test harness's stand-ins, so nothing depends on the network. Exits 1 when
@@ -161,6 +163,46 @@ def visit(batch):
     return out
 
 
+LABEL, TITLE = "site-check", "Site check found problems"
+
+
+def report(by_what, total):
+    """One open issue at a time: opened when something breaks, rewritten only
+    when the list changes, closed once a check finds nothing (issue 247)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from check_links import gh
+    repo = os.environ.get("GITHUB_REPOSITORY", "spokanerising/spokane-in-progress")
+    open_issues = gh(f"repos/{repo}/issues?labels={LABEL}&state=open&per_page=5") or []
+    if not by_what:
+        for issue in open_issues:
+            gh("-X", "POST", f"repos/{repo}/issues/{issue['number']}/comments",
+               data={"body": f"This week's check of all {total} pages found nothing wrong. Closing."})
+            gh("-X", "PATCH", f"repos/{repo}/issues/{issue['number']}", data={"state": "closed"})
+        return
+    n = sum(len(rows) for rows in by_what.values())
+    lines = [f"The weekly site check opened all {total} pages at phone, tablet and desktop widths, "
+             f"in light and dark, and found **{n} problem(s)**. Ask Claude to fix them.\n"]
+    for what, rows in sorted(by_what.items(), key=lambda kv: -len(kv[1])):
+        lines.append(f"\n**{what}** ({len(rows)})\n")
+        lines += [f"- `{page}` {detail} ({', '.join(where) if len(where) < 6 else 'everywhere'})"
+                  for page, detail, where in rows[:25]]
+        if len(rows) > 25:
+            lines.append(f"- … and {len(rows) - 25} more")
+    lines.append("\nRun it yourself: `python3 tools/site_check.py`. This issue closes itself once a weekly check finds nothing.")
+    body = "\n".join(lines)
+    if open_issues:
+        if open_issues[0].get("body") != body:
+            gh("-X", "PATCH", f"repos/{repo}/issues/{open_issues[0]['number']}", data={"body": body})
+        return
+    try:
+        gh("-X", "POST", f"repos/{repo}/labels", data={"name": LABEL, "color": "fbca04",
+           "description": "Problems the weekly site check found (opened and closed automatically)"})
+    except RuntimeError:
+        pass
+    gh("-X", "POST", f"repos/{repo}/issues", data={"title": TITLE, "body": body, "labels": [LABEL],
+                                                   "assignees": [os.environ.get("ALERT_ASSIGNEE", repo.split("/")[0])]})
+
+
 def kind(path):
     m = re.match(r"^/(p|n|d|by)/", path)
     return {"p": "project page", "n": "neighborhood page", "d": "district page", "by": "developer page"}[m.group(1)] if m else path
@@ -171,6 +213,7 @@ def main(argv):
     ap.add_argument("--only", default="")
     ap.add_argument("--json", default="")
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--issue", action="store_true")
     a = ap.parse_args(argv)
     paths = [p for p in addresses() if p.startswith(a.only)]
     from harness import ensure_maplibre
@@ -205,9 +248,11 @@ def main(argv):
     for k, v in sorted(speed.items(), key=lambda kv: -max(kv[1])):
         v = sorted(v)
         print(f"  {k}: {v[len(v) // 2]:.1f}, {v[-1]:.1f}  ({len(v)} pages)")
+    if a.issue:
+        report(by_what, len(paths))
     if a.json:
         json.dump({"found": found, "timings": timings}, open(a.json, "w"), indent=1)
-    return 1 if found else 0
+    return 0 if a.issue else (1 if found else 0)
 
 
 if __name__ == "__main__":

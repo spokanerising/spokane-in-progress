@@ -1,0 +1,31 @@
+name: Site check
+
+# Once a week, opens every page of the site (tools/site_check.py) at phone,
+# tablet and desktop widths, in light and dark, and opens or updates one
+# "Site check found problems" issue, assigned to Anthony, that closes itself
+# once a check finds nothing (#247). Checks main, which is what's live.
+on:
+  schedule:
+    - cron: "17 14 * * 1"   # Mondays, about 6:15am Pacific, after the daily refresh
+  workflow_dispatch:        # the "Run workflow" button
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install the test browser
+        run: |
+          pip install --quiet -r requirements-test.txt
+          python -m playwright install --with-deps chromium
+      - run: python3 tools/site_check.py --issue
+        env:
+          GH_TOKEN: ${{ github.token }}
