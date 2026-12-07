@@ -145,7 +145,9 @@ def _grey_tile():
 GREY_TILE = _grey_tile()
 
 
-def wire(page, site_dir, geocode_fail=False):
+def wire(page, site_dir, geocode_fail=False, csp=None):
+    # csp: a Content-Security-Policy to send with every page, as Cloudflare does
+    # from _headers (tools/site_check.py). Blocked loads show as console errors.
     # No service worker here (install.js): it would fetch past page.route.
     # tests/test_offline.py runs one against a real local server instead.
     page.set_default_timeout(PAGE_TIMEOUT_MS)
@@ -167,9 +169,11 @@ def wire(page, site_dir, geocode_fail=False):
             # Cloudflare Pages serves the site's 404.html, when there is one.
             nf = os.path.join(site_dir, "404.html")
             if os.path.isfile(nf):
-                return route.fulfill(status=404, body=open(nf, "rb").read(), content_type="text/html")
+                return route.fulfill(status=404, body=open(nf, "rb").read(), content_type="text/html", headers=extra)
             return route.fulfill(status=404, body="nope")
-        route.fulfill(status=200, body=open(full, "rb").read(), content_type=mimetypes.guess_type(full)[0] or "application/octet-stream")
+        kind = mimetypes.guess_type(full)[0] or "application/octet-stream"
+        route.fulfill(status=200, body=open(full, "rb").read(), content_type=kind, headers=extra if kind == "text/html" else None)
+    extra = {"Content-Security-Policy": csp} if csp else None
     page.route(f"{SITE}/**", site)
     # The site no longer loads anything from unpkg; a request there is a bug.
     page.route("https://unpkg.com/**", lambda r: r.fulfill(status=404, body="unpkg is not used"))

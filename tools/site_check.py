@@ -8,6 +8,7 @@ and desktop widths, in light and dark. For each it notes:
   - pages that scroll sideways
   - images that don't load
   - links to the site's own pages or #anchors that go nowhere (desktop, light)
+  - anything the site's Content Security Policy (from _headers) blocks
   - slow pages: how long each kind of page takes to load (desktop, light)
 
     python3 tools/site_check.py                  # this copy of the site, served locally
@@ -41,6 +42,7 @@ READY = {
 # Pages whose #anchors are drawn by their script (the glossary's terms come
 # from glossary.json), so the written file doesn't have them yet.
 SCRIPT_DRAWN = {"/glossary"}
+CSP = None   # set in visit()
 
 
 def addresses():
@@ -103,9 +105,22 @@ def static_links():
     return found
 
 
+def policy():
+    """The live site's Content-Security-Policy, from _headers, minus where reports go."""
+    for line in open(os.path.join(REPO, "_headers"), encoding="utf-8"):
+        if line.strip().startswith("Content-Security-Policy:"):
+            keep = [d.strip() for d in line.split(":", 1)[1].split(";") if not d.strip().startswith("report-uri")]
+            # Here the site is served from site.test, so "the site itself" ('self')
+            # must also cover its real address, which a few scripts use in full.
+            return "; ".join(keep).replace("'self'", "'self' https://projects.spokanerising.com")
+    return None
+
+
 def visit(batch):
     from harness import wire, SITE
     from playwright.sync_api import sync_playwright
+    global CSP
+    CSP = policy()
     out = []
     with sync_playwright() as pw:
         b = pw.chromium.launch()
@@ -116,7 +131,7 @@ def visit(batch):
                 if path == "/admin/" and width_name != "desktop":
                     continue   # desktop only, by decision (issue 145)
                 pg = ctx.new_page()
-                wire(pg, REPO)
+                wire(pg, REPO, csp=CSP)
                 pg.route(f"{SITE}/api/**", lambda r: r.fulfill(status=401, content_type="application/json", body='{"error": "signed out"}'))
                 got = []
                 pg.on("pageerror", lambda e: got.append(("script error", str(e).splitlines()[0][:200])))
@@ -128,8 +143,12 @@ def visit(batch):
                     pg.goto(SITE + path, wait_until="load", timeout=30000)
                     load = time.time() - t0
                     ready = READY.get(path)
-                    if ready:
-                        pg.wait_for_function(ready, timeout=20000)
+                    if ready:   # polled from here: the policy blocks wait_for_function's eval
+                        until = time.time() + 20
+                        while not pg.evaluate(f"() => {{ try {{ return !!({ready}); }} catch {{ return false; }} }}"):
+                            if time.time() > until:
+                                raise TimeoutError(f"not drawn after 20s: {ready}")
+                            pg.wait_for_timeout(100)
                     pg.wait_for_timeout(400)
                     drawn = time.time() - t0
                 except Exception as e:   # noqa: BLE001  (a page that never draws is a finding)
