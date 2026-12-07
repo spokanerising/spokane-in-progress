@@ -57,7 +57,7 @@ data/edits/     (your edits, applied last) ----+
 | `housing_types.py`, `milestones.py`, `display_tidy.py`, `pipeline_history.py` | Building type, timeline dates, tidier city text, and the daily pipeline count (`data/pipeline-history.csv`). |
 | `pages.py`, `cards.py`, `pdf_thumbs.py` | Share pages (`p/`, `n/`, `d/`) and `sitemap.xml`, the share-card pictures, and thumbnails of linked PDFs. |
 | `index.html`, `app.js`, `styles.css` | The map and list. |
-| `latest.html` + `latest.js` | The Latest page (`/latest`, issue 242): a feed of news stories and city actions, drawn from `data/latest.json`, which `latest.py` writes on every refresh. Signed in, each post has Hide (saved as `latestHidden` on its project). |
+| `latest.html` + `latest.js` | The Latest page (`/latest`, issue 242): a feed of news stories and city actions, drawn from `data/latest.json`, which `latest.py` writes on every refresh, with an RSS copy at `/data/latest.xml` and a share card (`cards/latest-<hash>.jpg`). Desktop shows a sidebar with the week's wrap-up and the most-covered projects. Signed in, each post has Hide (saved as `latestHidden` on its project). |
 | `stats.html` + `stats.js`, `about.html` + `about.js`, `glossary.html` + `glossary.js` | The Stats, About and Glossary pages (served at `/stats`, `/about`, `/glossary`). Glossary text lives in `glossary.json`. |
 | `share.js`, `editor.js`, `admin/` | Sharing and downloads; the editor (loaded only when signed in); the editor's page. |
 | `functions/` | Cloudflare functions for the editor: sign-in check, saving edits and new projects to GitHub, uploads, and serving uploaded files at `/media/`. |

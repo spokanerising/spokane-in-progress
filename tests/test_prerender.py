@@ -46,7 +46,7 @@ type_projects = sum(int(p.replace(",", "")) for _, p, _ in re.findall(r'<th scop
 check(type_projects == len(data["projects"]), "stats-type: every project once")
 
 # ---- a block for every spot, the same element --------------------------------
-for f in ("index.html", "stats.html", "glossary.html"):
+for f in ("index.html", "stats.html", "glossary.html", "latest.html"):
     text = open(os.path.join(REPO, f), encoding="utf-8").read()
     spots = prerender.MARK.findall(text)
     check(spots, f"{f}: has marked spots")
@@ -55,7 +55,7 @@ for f in ("index.html", "stats.html", "glossary.html"):
         if key.startswith("ld-"):
             check(inner == "" and B[key].startswith('<script type="application/ld+json">'), f"{f}: {key} is JSON-LD")
             continue
-        if key == "stats-card":
+        if key in ("stats-card", "latest-card"):
             check(re.findall(r'<meta (?:property|name)="([^"]+)"', inner) == re.findall(r'<meta (?:property|name)="([^"]+)"', B[key]), f"{f}: the same share tags")
             continue
         tag = lambda h: re.match(r"\s*<(\w+)[^>]*\bid=\"([^\"]+)\"", h).groups()

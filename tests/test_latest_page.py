@@ -1,8 +1,8 @@
-"""The Latest page (latest.html, issue 242, Phases 1–2): the feed from
+"""The Latest page (latest.html, issue 242, Phases 1–3): the feed from
 data/latest.json. News posts (outlet badge, link card, banner photo only when
 the story leads with the project, chips) and city posts (stage-colored badge,
 sentence, project card with stage track); the opening numbers match the
-feed's tally; the News / City records filter; Show older; a story's thread of earlier city posts, and context lines; Hide for a
+feed's tally; the News / City records filter; Show older; a story's thread of earlier city posts, and context lines; the desktop sidebar (the week, Most covered; on phones only Most covered, after the feed); the RSS link; Hide for a
 signed-in editor; a broken photo falls back to the text card; nothing runs
 off a phone screen; Latest is in every page's nav and the phone tab bar."""
 import json, os, sys
@@ -55,6 +55,19 @@ with sync_playwright() as pw:
     check(pg.locator("#feed-more").is_visible(), "Show older")
     pg.click("#feed-more")
     check(pg.locator("#feed > .post").count() == min(50, len(top)), "Show older adds 25")
+
+    # ---- the sidebar (Phase 3): the week and Most covered
+    wk = feed["week"]
+    check(pg.locator("#wrapup").is_visible() and pg.locator(".latest__rail").bounding_box()["x"] > pg.locator("#feed").bounding_box()["x"] + 300,
+          "wrap-up in a sidebar beside the feed")
+    tiles = pg.eval_on_selector_all(".wrapup__tiles b", "els => els.map(e => e.textContent)")
+    check(tiles == [f"{wk['permitted']:,}", f"{wk['finished']:,}", f"{wk['proposals']:,}"], f"the week's numbers: {tiles}")
+    check(pg.locator(".wrapup__chart i").count() == len(wk["filed"]), "a bar a month")
+    if wk.get("sentence"):
+        check(wk["sentence"] in pg.locator("#wrapup").inner_text(), "the comparison")
+    names = pg.eval_on_selector_all(".covered li a", "els => els.map(e => e.textContent)")
+    check(names == [feed["projects"][r["project"]]["name"] for r in feed["mostCovered"]], f"Most covered: {names}")
+    check(pg.locator('link[rel="alternate"][type="application/rss+xml"]').get_attribute("href") == "/data/latest.xml", "RSS link")
 
     # ---- a news post: badge, link card, photo, chips
     roundup = next(x for x in news if x.get("roundup"))
@@ -147,6 +160,9 @@ with sync_playwright() as pw:
     ph.goto(f"{SITE}/latest")
     ph.wait_for_selector("#feed .post")
     check(ph.evaluate("document.documentElement.scrollWidth <= innerWidth"), "nothing wider than a phone")
+    check(not ph.locator("#wrapup").is_visible(), "no wrap-up on phones")
+    if feed["mostCovered"]:
+        check(ph.locator("#covered").is_visible() and ph.locator("#covered").bounding_box()["y"] > ph.locator("#feed").bounding_box()["y"], "Most covered after the feed")
     tabs = ph.eval_on_selector_all(".tabbar__tab", "els => els.map(e => e.dataset.tab)")
     check(tabs == ["map", "list", "latest", "stats", "about"], f"five tabs: {tabs}")
     check(ph.locator('.tabbar__tab[data-tab="latest"]').get_attribute("aria-current") == "page", "Latest tab current")

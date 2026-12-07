@@ -445,6 +445,75 @@ def card(p):
     return out
 
 
+def wrapup(posts, day):
+    """The weekly wrap-up in the desktop sidebar: the past seven days, and
+    homes filed by month this year (filings have complete dates; permits
+    issued don't, so they aren't charted)."""
+    cut = (date.fromisoformat(day) - timedelta(days=6)).isoformat()
+    week = [x for x in posts if x["date"] >= cut]
+    homes = lambda rows, kind: sum(x.get("homes") or 0 for x in rows if x["kind"] == kind)
+    months = defaultdict(int)
+    for x in posts:
+        if x["kind"] == "filed" and x["date"] >= RECORDS_FROM:
+            months[x["date"][:7]] += x.get("homes") or 0
+    first = max(RECORDS_FROM[:7], (date.fromisoformat(day[:8] + "01") - timedelta(days=330)).isoformat()[:7])
+    keys, y, m = [], int(first[:4]), int(first[5:7])
+    while f"{y:04d}-{m:02d}" <= day[:7]:
+        keys.append(f"{y:04d}-{m:02d}")
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    chart = [{"month": k, "homes": months.get(k, 0)} for k in keys]
+    done = chart[:-1]                       # the current month is only partway through
+    out = {"from": cut, "to": day, "permitted": homes(week, "issued"), "finished": homes(week, "finished"),
+           "proposals": sum(x["kind"] == "predev" for x in week), "filed": chart}
+    if len(done) >= 3:
+        last, avg = done[-1], round(sum(c["homes"] for c in done) / len(done))
+        name = MONTHS[int(last["month"][5:7]) - 1]
+        if abs(last["homes"] - avg) <= max(2, avg // 10):
+            how = "about the same as"
+        else:
+            how = "above" if last["homes"] > avg else "below"
+        out["sentence"] = (f"{name}’s {last['homes']:,} homes filed is {how} "
+                           f"the monthly average of {avg:,} since {MONTHS[int(done[0]['month'][5:7]) - 1]}.")
+    return out
+
+
+def most_covered(matches, names, day, limit=5):
+    """Projects with the most stories in the past two years (two or more)."""
+    since = (date.fromisoformat(day) - timedelta(days=730)).isoformat()
+    count = defaultdict(int)
+    for x in news_posts(matches, names, since):
+        for pid in x["projects"]:
+            count[pid] += 1
+    rows = sorted(((n, pid) for pid, n in count.items() if n >= 2), key=lambda r: (-r[0], names[r[1]]))
+    return [{"project": pid, "stories": n} for n, pid in rows[:limit]]
+
+
+def rss(feed, origin="https://projects.spokanerising.com"):
+    """data/latest.xml: the newest 50 posts as an RSS feed."""
+    from email.utils import format_datetime
+    from datetime import datetime, timezone
+    from xml.sax.saxutils import escape as x_
+    items = []
+    for x in feed["posts"][:50]:
+        when = format_datetime(datetime.fromisoformat(x["date"] + "T12:00:00").replace(tzinfo=timezone.utc))
+        if x["kind"] == "news":
+            title, link = f"{x['outlet']}: {x['headline']}", x["link"]
+            body = ("In this roundup: " if x.get("roundup") else "Mentions: ") + ", ".join(feed["projects"][p]["name"] for p in x["projects"]
+                                                                                        if p in feed["projects"])
+        else:
+            title, link = x["text"], f"{origin}/p/{x['project']}/"
+            body = x.get("context") or x["text"]
+        items.append(f"<item><title>{x_(title)}</title><link>{x_(link)}</link>"
+                     f"<guid isPermaLink=\"false\">{x_(x['id'])}</guid><pubDate>{when}</pubDate>"
+                     f"<description>{x_(body)}</description></item>")
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
+            "<title>Spokane in Progress: Latest</title>"
+            f"<link>{origin}/latest</link>"
+            "<description>What’s new in Spokane housing: permits filed and issued, projects finished or stalled, "
+            "council incentive votes, and local news about projects on the map.</description>"
+            "<language>en-us</language>" + "".join(items) + "</channel></rss>\n")
+
+
 def tally(posts, day):
     """The page's opening numbers: the last four weeks of posts."""
     cut = (date.fromisoformat(day) - timedelta(days=TALLY_DAYS - 1)).isoformat()
@@ -510,11 +579,16 @@ def update(projects, day=None, feed_path=FEED, state_path=STATE, news_path=NEWS,
         x.pop("inThread", None)
     context(posts, projects)
     threads(posts)
-    used = {x["project"] for x in posts if "project" in x} | {pid for x in posts for pid in x.get("projects", [])}
+    covered = most_covered(load(news_path, []), names, day)
+    used = ({x["project"] for x in posts if "project" in x} | {pid for x in posts for pid in x.get("projects", [])}
+            | {r["project"] for r in covered})
     feed = {"since": state["since"], "built": day, "posts": posts, "tally": tally(posts, day),
+            "week": wrapup(posts, day), "mostCovered": covered,
             "projects": {p["id"]: card(p) for p in projects if p.get("id") in used},
             "held": [{k: h[k] for k in ("day", "kind", "count")} for h in state.get("held", [])]}
     save(feed_path, feed)
+    with open(os.path.join(os.path.dirname(feed_path) or ".", "latest.xml"), "w", encoding="utf-8") as handle:
+        handle.write(rss(feed))
     with open(dry_path, "w", encoding="utf-8") as handle:
         handle.write(dry_run(feed, names, day))
     kinds = defaultdict(int)
@@ -523,3 +597,18 @@ def update(projects, day=None, feed_path=FEED, state_path=STATE, news_path=NEWS,
     print(f"Latest feed: {len(posts)} posts ({', '.join(f'{k} {v}' for k, v in sorted(kinds.items()))}); "
           f"{len(new)} noticed today, {sum(h['count'] for h in held)} held.")
     return feed
+
+
+KIND_WORDS = {"issued": "permits issued", "demolition": "demolition permits", "finished": "projects finished",
+              "stalled": "projects stalled", "homes": "home-count changes"}
+
+
+def run(projects):
+    """build.py's step: the feed, plus a build note for /admin/ about any
+    updates held back in the past week (they show under Needs you)."""
+    feed = update(projects)
+    week = (date.fromisoformat(feed["built"]) - timedelta(days=6)).isoformat()
+    return [f"Latest: {h['count']} {KIND_WORDS.get(h['kind'], h['kind'])} were held back on {AP[int(h['day'][5:7]) - 1]} "
+            f"{int(h['day'][8:10])}: more than {HOLD_OVER} of one kind in one build usually means a rule change or a backfill, "
+            "not news. They aren't posted; ask Claude to post them if they're real."
+            for h in feed["held"] if h["day"] >= week]

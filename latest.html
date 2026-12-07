@@ -11,13 +11,13 @@
 <meta property="og:url" content="https://projects.spokanerising.com/latest">
 <meta property="og:title" content="Latest · Spokane in Progress">
 <meta property="og:description" content="What’s new in Spokane housing each morning: permits filed and issued, projects finished or stalled, council incentive votes, and local news.">
-<meta property="og:image" content="https://projects.spokanerising.com/og-card.png">
+<!--pre:latest-card--><meta property="og:image" content="https://projects.spokanerising.com/og-card.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Spokane in Progress: a map of Spokane with every tracked housing project as a dot, colored by stage.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://projects.spokanerising.com/og-card.png">
+<meta name="twitter:image" content="https://projects.spokanerising.com/og-card.png"><!--/pre:latest-card-->
 
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -27,6 +27,7 @@
 <meta name="apple-mobile-web-app-title" content="Spokane">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Spokane in Progress: Latest" href="/data/latest.xml">
 <meta name="theme-color" content="#126781">
 <script id="theme-boot">try{if(/^(light|dark)$/.test(localStorage.getItem("theme")))document.documentElement.dataset.theme=localStorage.getItem("theme")}catch(e){}document.documentElement.classList.add("vt-wait");setTimeout(function(){document.documentElement.classList.remove("vt-wait")},800);addEventListener("pagereveal",function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p&&p.catch(function(){})})});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&r.name==="InvalidStateError"&&/^Transition was/.test(r.message))e.preventDefault()})</script>
 <link rel="preload" href="/vendor/fonts-5.3.0-sip1/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -70,12 +71,20 @@
     </fieldset>
   </div>
 
-  <div class="feed" id="feed" aria-live="polite">
-    <noscript><p>The Latest page needs JavaScript. Every project is also in <a href="/projects/">one list</a>.</p></noscript>
+  <div class="latest__cols">
+    <div class="latest__main">
+      <div class="feed" id="feed" aria-live="polite">
+        <noscript><p>The Latest page needs JavaScript. Every project is also in <a href="/projects/">one list</a>.</p></noscript>
+      </div>
+      <p class="feed__more"><button type="button" class="button" id="feed-more" hidden>Show older</button></p>
+    </div>
+    <aside class="latest__rail" aria-label="This week and most covered">
+      <section class="wrapup" id="wrapup" hidden></section>
+      <section class="covered" id="covered" hidden></section>
+    </aside>
   </div>
-  <p class="feed__more"><button type="button" class="button" id="feed-more" hidden>Show older</button></p>
 
-  <p class="latest__note">Stories are matched to projects automatically by address and permit number. Permits issued, projects finished, and stalls are dated the morning the site first saw them in the city’s records. <a href="/about#h-latest">How Latest works</a>. Spot a wrong match? Email <a href="mailto:spokanerising@gmail.com">spokanerising@gmail.com</a>.</p>
+  <p class="latest__note">Stories are matched to projects automatically by address and permit number. Permits issued, projects finished, and stalls are dated the morning the site first saw them in the city’s records. <a href="/about#h-latest">How Latest works</a>. Spot a wrong match? Email <a href="mailto:spokanerising@gmail.com">spokanerising@gmail.com</a>. Follow along with the <a href="/data/latest.xml">RSS feed</a>.</p>
 </main>
 
 <!-- Phones (issue #45): the app's tab bar. Hidden on wider screens. -->

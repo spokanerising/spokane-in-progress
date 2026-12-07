@@ -526,6 +526,25 @@
    "program": "p2p"
   },
   {
+   "id": "news:https://www.spokanejournal.com/articles/c",
+   "kind": "news",
+   "source": "news",
+   "date": "2026-06-02",
+   "outlet": "Spokane Journal of Business",
+   "headline": "Apartments planned near the river",
+   "url": "https://www.spokanejournal.com/articles/c",
+   "link": "https://www.spokanejournal.com/articles/c",
+   "projects": [
+    "city-b26m0015pdev"
+   ],
+   "names": [
+    "1611 W 9th Sixplexes"
+   ],
+   "thread": [
+    "predev:city-b26m0015pdev:2026-02-11"
+   ]
+  },
+  {
    "id": "issued:city-b2604346bldr:2026-06-01",
    "kind": "issued",
    "source": "city",
@@ -967,7 +986,8 @@
    "neighborhood": "Cliff-Cannon",
    "stage": "Applied",
    "homes": 12,
-   "text": "Pre-development conference filed for 1611 W 9th Sixplexes, 12 homes in Cliff-Cannon."
+   "text": "Pre-development conference filed for 1611 W 9th Sixplexes, 12 homes in Cliff-Cannon.",
+   "inThread": "news:https://www.spokanejournal.com/articles/c"
   },
   {
    "id": "predev:city-b2500228bldc:2026-02-10",
@@ -1078,6 +1098,70 @@
   "stories": 2,
   "covered": 3
  },
+ "week": {
+  "from": "2026-12-01",
+  "to": "2026-12-07",
+  "permitted": 0,
+  "finished": 22,
+  "proposals": 0,
+  "filed": [
+   {
+    "month": "2026-01",
+    "homes": 165
+   },
+   {
+    "month": "2026-02",
+    "homes": 38
+   },
+   {
+    "month": "2026-03",
+    "homes": 52
+   },
+   {
+    "month": "2026-04",
+    "homes": 4
+   },
+   {
+    "month": "2026-05",
+    "homes": 83
+   },
+   {
+    "month": "2026-06",
+    "homes": 12
+   },
+   {
+    "month": "2026-07",
+    "homes": 6
+   },
+   {
+    "month": "2026-08",
+    "homes": 0
+   },
+   {
+    "month": "2026-09",
+    "homes": 21
+   },
+   {
+    "month": "2026-10",
+    "homes": 4
+   },
+   {
+    "month": "2026-11",
+    "homes": 32
+   },
+   {
+    "month": "2026-12",
+    "homes": 0
+   }
+  ],
+  "sentence": "November’s 32 homes filed is below the monthly average of 38 since January."
+ },
+ "mostCovered": [
+  {
+   "project": "city-b26m0015pdev",
+   "stories": 2
+  }
+ ],
  "projects": {
   "city-b2322189bldc": {
    "name": "NODO Sinto",

@@ -31,7 +31,7 @@ check(cards.STATS_DIR in specs, "the Stats card is listed")
 for kind in ("n/", "d/", "by/"):
     check(any(k.startswith(kind) for k in specs), f"{kind} cards are listed")
 for folder in specs:
-    if folder != cards.STATS_DIR:
+    if folder not in (cards.STATS_DIR, cards.LATEST_KEY):
         check(os.path.exists(os.path.join(site, folder, "index.html")), f"{folder}: a card for a page that exists")
 
 hood = next(k for k in specs if k.startswith("n/"))
@@ -82,6 +82,24 @@ check(cards.area_targets(site)[0] == [], "no area card left to draw")
 blocks = json.load(open(os.path.join(site, prerender.OUT)))["blocks"]
 stats_url = f"{prerender.ORIGIN}/{cards.STATS_DIR}/{keep[cards.STATS_DIR]}"
 check(f'content="{stats_url}"' in blocks["stats-card"] and blocks["stats-card"].count(stats_url) == 2, "Stats' share tags use its card")
+
+# The Latest page's card (issue 242): drawn into cards/ as latest-<hash>.jpg
+# from data/latest.json, and Latest's share tags use it once it exists.
+feed = json.load(open(os.path.join(REPO, "tests", "fixtures", "latest.json")))
+os.makedirs(os.path.join(site, "data"), exist_ok=True)
+json.dump(feed, open(os.path.join(site, "data", "latest.json"), "w"))
+pages.write_all(data["projects"], site, SITE, data.get("totals"))
+lspec = json.load(open(os.path.join(site, cards.AREA_CARDS)))[cards.LATEST_KEY]
+check(lspec == cards.latest_spec(feed, data["projects"]) and lspec["permitted"] == feed["tally"]["permitted"], "the Latest card's numbers are the page's")
+area, keep = cards.area_targets(site)
+lpath = os.path.join(site, cards.STATS_DIR, keep[cards.LATEST_KEY])
+check(keep[cards.LATEST_KEY].startswith("latest-"), "the Latest card is listed, in cards/")
+cards.render(data["projects"], data["stages"], json.load(open(os.path.join(site, "boundaries.geojson"))), [], [(lspec, lpath)])
+check(Image.open(lpath).size == (1200, 630), "drawn")
+prerender.write(site, data)
+blocks = json.load(open(os.path.join(site, prerender.OUT)))["blocks"]
+check(f"{prerender.ORIGIN}/{cards.STATS_DIR}/{keep[cards.LATEST_KEY]}" in blocks["latest-card"], "Latest's share tags use its card")
+check(os.path.exists(os.path.join(site, cards.STATS_DIR, keep[cards.STATS_DIR])), "the Stats card is still there")
 
 # cards.run() wiring: it rewrites the pages and Stats' tags after drawing.
 src = open(os.path.join(REPO, "cards.py"), encoding="utf-8").read()

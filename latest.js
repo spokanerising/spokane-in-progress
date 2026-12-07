@@ -8,6 +8,7 @@
   const more = document.getElementById("feed-more");
   const PAGE = 25;
   const AP_MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const STAGES = ["Pre-Application", "Applied", "Approved", "Under Construction", "Complete"];
   const STAGE_LABEL = { "Pre-Application": "Under exploration", Applied: "Applied", Approved: "Approved",
     "Under Construction": "Under construction", Complete: "Complete", Stalled: "Stalled" };
@@ -176,6 +177,37 @@
     });
   }
 
+  // ---- the sidebar: the week, and the most-covered projects (Phase 3) ------
+  function rail() {
+    const w = data.week, box = document.getElementById("wrapup");
+    if (w && box) {
+      const bars = w.filed || [];
+      const top = Math.max(1, ...bars.map((b) => b.homes));
+      const month = (k) => `${MONTHS[+k.slice(5, 7) - 1]} ${k.slice(0, 4)}`;
+      box.innerHTML = `<div class="rail__hed"><h2>This week</h2><small>${apDate(w.from, false)}–${apDate(w.to, false)}</small></div>
+        <p class="wrapup__who"><img src="/brand/logo-primary.svg" alt="" width="28" height="28"><b>Spokane in Progress</b><span>· Weekly wrap-up</span></p>
+        <div class="wrapup__tiles"><div><b>${w.permitted.toLocaleString("en-US")}</b><span>homes permitted</span></div>
+          <div><b>${w.finished.toLocaleString("en-US")}</b><span>homes finished</span></div>
+          <div><b>${w.proposals.toLocaleString("en-US")}</b><span>new ${w.proposals === 1 ? "proposal" : "proposals"}</span></div></div>
+        ${bars.length > 1 ? `<p><b>Homes filed by month.</b> ${esc(month(bars.at(-1).month))} so far is outlined.</p>
+        <div class="wrapup__chart" role="img" aria-label="${esc(bars.map((b) => `${month(b.month)}: ${b.homes}`).join("; "))}">
+          ${bars.map((b, i) => `<i class="${i === bars.length - 1 ? "is-partial" : i === bars.length - 2 ? "is-last" : ""}" style="height:${Math.max(1.5, (100 * b.homes) / top)}%"></i>`).join("")}</div>
+        <p class="wrapup__ends" aria-hidden="true"><span>${esc(month(bars[0].month))}</span><span>${esc(month(bars.at(-1).month))}</span></p>` : ""}
+        ${w.sentence ? `<p>${esc(w.sentence)}</p>` : ""}`;
+      box.hidden = false;
+    }
+    const rows = (data.mostCovered || []).filter((r) => data.projects[r.project]);
+    const list = document.getElementById("covered");
+    if (rows.length && list) {
+      const most = rows[0].stories;
+      list.innerHTML = `<div class="rail__hed"><h2>Most covered</h2><small>Past two years</small></div><ol>${rows.map((r) =>
+        `<li><span><a href="/p/${encodeURIComponent(r.project)}/">${esc(data.projects[r.project].name)}</a>` +
+        `<span class="covered__bar" style="width:${(100 * r.stories) / most}%"></span></span><b>${r.stories}</b></li>`).join("")}</ol>
+        <p>Local news stories matched to each project.</p>`;
+      list.hidden = false;
+    }
+  }
+
   // ---- the editor's Hide --------------------------------------------------
   async function hide(button) {
     const id = button.dataset.hide;
@@ -241,6 +273,7 @@
     }
     data.projects ||= {};
     dek();
+    rail();
     draw();
     // Hide is for the editor: only a browser that signed in at /admin/ asks.
     let editor = false;

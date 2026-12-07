@@ -203,4 +203,41 @@ latest.threads(feed_posts)
 check(story["thread"] == [x["id"] for x in near[-3:]], f"a story gathers its projects' recent posts, three at most, oldest first: {story.get('thread')}")
 check(all(x.get("inThread") == "news:x" for x in near[-3:]) and "inThread" not in old_post and "inThread" not in near[0], "...and only those")
 
+# --- Phase 3: the weekly wrap-up, Most covered, RSS, the held-back note
+WEEK = [{"id": "a", "kind": "issued", "date": "2026-12-05", "homes": 31}, {"id": "b", "kind": "finished", "date": "2026-12-03", "homes": 48},
+        {"id": "c", "kind": "predev", "date": "2026-12-01", "homes": None}, {"id": "d", "kind": "issued", "date": "2026-11-20", "homes": 9},
+        {"id": "e", "kind": "filed", "date": "2026-11-12", "homes": 18}, {"id": "f", "kind": "filed", "date": "2026-10-02", "homes": 30},
+        {"id": "g", "kind": "filed", "date": "2026-09-02", "homes": 30}, {"id": "h", "kind": "filed", "date": "2025-12-02", "homes": 99}]
+w = latest.wrapup(WEEK, "2026-12-06")
+check((w["from"], w["permitted"], w["finished"], w["proposals"]) == ("2026-11-30", 31, 48, 1), f"the week: {w}")
+check(w["filed"][0]["month"] == "2026-01" and w["filed"][-1]["month"] == "2026-12", "months from January (complete records) to now")
+check(sum(m["homes"] for m in w["filed"]) == 78, "2025 filings left out of the chart")
+check(w["sentence"] == "November’s 18 homes filed is above the monthly average of 7 since January.", f"sentence: {w.get('sentence')}")
+NEWS3 = [{"project": "alpha", "url": f"https://x/{i}", "headline": "H", "outlet": "O", "date": "2026-0%d-01" % (i + 1)} for i in range(3)]
+NEWS3 += [{"project": "beta", "url": "https://x/9", "headline": "H", "outlet": "O", "date": "2026-05-01"},
+          {"project": "gamma", "url": "https://x/old", "headline": "H", "outlet": "O", "date": "2023-01-01"},
+          {"project": "gamma", "url": "https://x/old2", "headline": "H", "outlet": "O", "date": "2026-02-01"}]
+mc = latest.most_covered(NEWS3, {"alpha": "Alpha", "beta": "Beta", "gamma": "Gamma"}, "2026-12-06")
+check(mc == [{"project": "alpha", "stories": 3}], f"two stories or more, in the past two years: {mc}")
+feedx = {"posts": [{"id": "news:https://x/1", "kind": "news", "date": "2026-12-01", "outlet": "The Spokesman-Review", "headline": "A & B",
+                    "link": "https://x/1", "projects": ["alpha"], "roundup": True},
+                   {"id": "issued:alpha:2026-11-30", "kind": "issued", "date": "2026-11-30", "project": "alpha", "text": "Building permit issued for Alpha.",
+                    "context": "Issued 3 months after its first permit was filed."}], "projects": {"alpha": {"name": "Alpha"}}}
+x = latest.rss(feedx)
+check(x.startswith('<?xml') and x.count("<item>") == 2 and "A &amp; B" in x and "/p/alpha/" in x and "In this roundup: Alpha" in x, "RSS")
+import xml.dom.minidom
+xml.dom.minidom.parseString(x.encode())
+check(True, "RSS parses")
+with tempfile.TemporaryDirectory() as tmp:
+    paths = {k: os.path.join(tmp, k) for k in ("feed_path", "state_path", "news_path", "dry_path")}
+    json.dump([], open(paths["news_path"], "w"))
+    latest.update(PROJECTS, day="2026-12-01", **paths)
+    check(os.path.exists(os.path.join(tmp, "latest.xml")), "data/latest.xml written beside the feed")
+    real_update = latest.update
+    latest.update = lambda projects: {"built": "2026-12-10", "held": [{"day": "2026-12-09", "kind": "stalled", "count": 71},
+                                                                      {"day": "2026-11-01", "kind": "issued", "count": 30}]}
+    notes = latest.run(PROJECTS)
+    latest.update = real_update
+    check(len(notes) == 1 and notes[0].startswith("Latest: 71 projects stalled were held back on Dec. 9"), f"a build note for /admin/, past week only: {notes}")
+
 print(f"latest: {ok} checks passed")
