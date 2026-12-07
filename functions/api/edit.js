@@ -28,12 +28,14 @@ const KINDS = {
   imagePermission: "permission",
   hidden: "bool",
   addPermits: "permits",   // more permits for this project, from /admin/'s permit list (issue 124)
+  readerPhotos: "readerphotos", // photos readers sent, published from /admin/'s From readers (issue 269)
 };
 const STAGES = ["Pre-Application", "Applied", "Approved", "Under Construction", "Complete", "Stalled"];
 const PERMISSIONS = ["granted", "public-record", "not-sure", ""];
 const ID = /^[A-Za-z0-9._-]{1,120}$/;
 const PERMIT = /^[A-Za-z0-9-]{1,40}$/;
 const SAFE_URL = /^(https?:\/\/|\/)/i;
+const READER_PHOTO = /^(https:\/\/[a-z0-9.-]+)?\/media\/[A-Za-z0-9._-]{1,120}\/[0-9TZ]{16}-[0-9a-f]{8}\.jpg$/;
 
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -100,6 +102,20 @@ function check(key, value) {
     }
     return [out];
   }
+  if (kind === "readerphotos") {
+    // Photos from readers (issue 269): only this site's uploads, with a credit and a date.
+    if (!Array.isArray(value)) return [null, "should be a list of photos"];
+    if (value.length > 60) return [null, "has more than 60 photos"];
+    const out = [];
+    for (const x of value) {
+      const url = x && typeof x === "object" ? String(x.url || "").trim() : "";
+      if (!READER_PHOTO.test(url)) return [null, `has a photo that isn't one of this site's (${url.slice(0, 60)})`];
+      const date = blank(x.date) ? "" : String(x.date).trim();
+      if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) return [null, "has a date that isn't a date"];
+      out.push({ url, credit: String(x.credit || "").trim().slice(0, 80), date });
+    }
+    return [out];
+  }
   if (kind === "incentives") {
     // Incentives (issue 139): up to 3, one per program. The build re-checks.
     if (!Array.isArray(value)) return [null, "should be a list of incentives"];
@@ -124,7 +140,7 @@ function check(key, value) {
   return [null, "can't be edited"];
 }
 
-function validate(body) {
+export function validate(body) {
   const problems = [];
   if (!body || typeof body !== "object" || Array.isArray(body)) return [null, ["The edit is empty."]];
   if (typeof body.project !== "string" || !ID.test(body.project)) problems.push("Unknown project.");
@@ -140,7 +156,8 @@ function validate(body) {
   const was = {};
   for (const [key, value] of Object.entries(body.was && typeof body.was === "object" ? body.was : {})) {
     if (key in KINDS && (key in set || unset.includes(key))) {
-      was[key] = typeof value === "string" ? value.slice(0, 5000) : Array.isArray(value) ? value.slice(0, 20).map((v) => String(v).slice(0, 2000)) : value;
+      was[key] = typeof value === "string" ? value.slice(0, 5000)
+        : Array.isArray(value) ? value.slice(0, 60).map((v) => (v && typeof v === "object" ? v : String(v).slice(0, 2000))) : value;
     }
   }
   const note = typeof body.note === "string" ? body.note.trim().slice(0, 2000) : "";
@@ -156,6 +173,56 @@ function base64Utf8(text) {
   return btoa(out);
 }
 
+const GITHUB_HEADERS = (env) => ({
+  authorization: `Bearer ${env.GITHUB_TOKEN}`,
+  accept: "application/vnd.github+json",
+  "x-github-api-version": "2022-11-28",
+  "user-agent": "spokane-in-progress-editor",
+  "content-type": "application/json",
+});
+
+// Commits one checked edit (from validate) as a new file in data/edits/.
+// Returns { path, at, commit, sha } or { error, status }. /api/inbox uses it too.
+export async function saveEdit(env, edit, { by = "", name = "" } = {}) {
+  const now = new Date();
+  const at = now.toISOString().replace(/\.\d+Z$/, "Z");
+  const record = { project: edit.project, permits: edit.permits, at, by, set: edit.set,
+                   was: edit.was, unset: edit.unset, note: edit.note };
+  const stamp = at.replace(/[-:]/g, "").replace(/Z$/, "Z");         // 20261127T091244Z
+  const rand = crypto.getRandomValues(new Uint8Array(3)).reduce((s, b) => s + b.toString(16).padStart(2, "0"), "");
+  const path = `data/edits/${at.slice(0, 4)}/${at.slice(5, 7)}/${stamp}-${edit.project}-${rand}.json`;
+  const fields = [...Object.keys(edit.set), ...edit.unset.map((k) => `reset ${k}`)];
+  const message = `Edit: ${name || edit.project} (${fields.join(", ")})`;
+  const repo = env.GITHUB_REPO || "spokanerising/spokane-in-progress";
+  const res = await fetch(`https://api.github.com/repos/${repo}/contents/${path}`, {
+    method: "PUT",
+    signal: AbortSignal.timeout(20000),   // don't hang the editor if GitHub doesn't answer (#79)
+    headers: GITHUB_HEADERS(env),
+    body: JSON.stringify({ message, content: base64Utf8(JSON.stringify(record, null, 2) + "\n"),
+                           branch: env.GITHUB_BRANCH || "main" }),
+  });
+  if (!res.ok) {
+    const detail = (await res.text()).slice(0, 300);
+    return { error: `GitHub didn't save the edit (HTTP ${res.status}). ${detail}`, status: 502 };
+  }
+  const saved = await res.json();
+  return { path, at, commit: saved.commit && saved.commit.sha, sha: saved.content && saved.content.sha };
+}
+
+// Removes an edit file saved by saveEdit (Undo on /admin/'s From readers).
+export async function dropEdit(env, path, sha, message) {
+  if (!/^data\/edits\/\d{4}\/\d{2}\/[\w.-]+\.json$/.test(path || "") || !sha) return { error: "Unknown edit.", status: 400 };
+  const repo = env.GITHUB_REPO || "spokanerising/spokane-in-progress";
+  const res = await fetch(`https://api.github.com/repos/${repo}/contents/${path}`, {
+    method: "DELETE",
+    signal: AbortSignal.timeout(20000),
+    headers: GITHUB_HEADERS(env),
+    body: JSON.stringify({ message, sha, branch: env.GITHUB_BRANCH || "main" }),
+  });
+  if (!res.ok) return { error: `GitHub didn't undo the edit (HTTP ${res.status}).`, status: 502 };
+  return { ok: true };
+}
+
 export async function onRequestPost({ request, env, data }) {
   if (!env.GITHUB_TOKEN) return json({ error: "The editor isn't set up yet: GITHUB_TOKEN is missing." }, 503);
   const text = await request.text();
@@ -164,36 +231,8 @@ export async function onRequestPost({ request, env, data }) {
   try { body = JSON.parse(text); } catch { return json({ error: "That edit couldn't be read." }, 400); }
   const [edit, problems] = validate(body);
   if (!edit) return json({ error: problems.join(" "), problems }, 400);
-
-  const now = new Date();
-  const at = now.toISOString().replace(/\.\d+Z$/, "Z");
-  const record = { project: edit.project, permits: edit.permits, at, by: data.email, set: edit.set,
-                   was: edit.was, unset: edit.unset, note: edit.note };
-  const stamp = at.replace(/[-:]/g, "").replace(/Z$/, "Z");         // 20261127T091244Z
-  const rand = crypto.getRandomValues(new Uint8Array(3)).reduce((s, b) => s + b.toString(16).padStart(2, "0"), "");
-  const path = `data/edits/${at.slice(0, 4)}/${at.slice(5, 7)}/${stamp}-${edit.project}-${rand}.json`;
-  const fields = [...Object.keys(edit.set), ...edit.unset.map((k) => `reset ${k}`)];
   const name = typeof body.name === "string" && body.name.trim() ? body.name.trim().slice(0, 80) : edit.project;
-  const message = `Edit: ${name} (${fields.join(", ")})`;
-
-  const repo = env.GITHUB_REPO || "spokanerising/spokane-in-progress";
-  const res = await fetch(`https://api.github.com/repos/${repo}/contents/${path}`, {
-    method: "PUT",
-    signal: AbortSignal.timeout(20000),   // don't hang the editor if GitHub doesn't answer (#79)
-    headers: {
-      authorization: `Bearer ${env.GITHUB_TOKEN}`,
-      accept: "application/vnd.github+json",
-      "x-github-api-version": "2022-11-28",
-      "user-agent": "spokane-in-progress-editor",
-      "content-type": "application/json",
-    },
-    body: JSON.stringify({ message, content: base64Utf8(JSON.stringify(record, null, 2) + "\n"),
-                           branch: env.GITHUB_BRANCH || "main" }),
-  });
-  if (!res.ok) {
-    const detail = (await res.text()).slice(0, 300);
-    return json({ error: `GitHub didn't save the edit (HTTP ${res.status}). ${detail}` }, 502);
-  }
-  const saved = await res.json();
-  return json({ ok: true, path, at, commit: saved.commit && saved.commit.sha });
+  const saved = await saveEdit(env, edit, { by: data.email, name });
+  if (saved.error) return json({ error: saved.error }, saved.status);
+  return json({ ok: true, path: saved.path, at: saved.at, commit: saved.commit });
 }

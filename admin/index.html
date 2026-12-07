@@ -27,10 +27,18 @@
   </header>
 
   <div class="admin__tabs" role="tablist" aria-label="Editor">
+    <button type="button" role="tab" id="tab-readers" aria-controls="panel-readers" aria-selected="false" tabindex="-1"><span class="admin__tabname">From readers<b id="n-readers"></b></span><span class="admin__tabsub" id="s-readers">Loading…</span></button>
     <button type="button" role="tab" id="tab-needs" aria-controls="panel-needs" aria-selected="true"><span class="admin__tabname">Needs you<b id="n-needs"></b></span><span class="admin__tabsub" id="s-needs">Loading…</span></button>
     <button type="button" role="tab" id="tab-upload" aria-controls="panel-upload" aria-selected="false" tabindex="-1"><span class="admin__tabname">Upload<b id="n-upload"></b></span><span class="admin__tabsub" id="s-upload">Loading…</span></button>
     <button type="button" role="tab" id="tab-log" aria-controls="panel-log" aria-selected="false" tabindex="-1"><span class="admin__tabname">Log<b id="n-log"></b></span><span class="admin__tabsub" id="s-log">Loading…</span></button>
   </div>
+
+  <!-- From readers (issue 269): suggestions and photos sent from project pages, one card each (admin/readers.js). -->
+  <section class="admin__panel rv" role="tabpanel" id="panel-readers" aria-labelledby="tab-readers" tabindex="0" hidden>
+    <div class="rv__top"><h2 id="rv-h">From readers</h2><p>Oldest first. Nothing here is public until you publish it.</p></div>
+    <div id="rv-cards" aria-live="polite"><p class="rv__empty">Loading…</p></div>
+    <div id="rv-done"></div>
+  </section>
 
   <!-- Needs you: every decision, one group per kind, put in order by tally() (ORDER). -->
   <section class="admin__panel" role="tabpanel" id="panel-needs" aria-labelledby="tab-needs" tabindex="0">
@@ -155,6 +163,8 @@
 <script src="/share.js"></script>
 <script src="/merge-panel.js"></script>
 <script src="/admin/photos.js" defer></script>
+<script src="/stages.js"></script>
+<script src="/admin/readers.js" defer></script>
 <script>
 (async function () {
   const $ = (id) => document.getElementById(id);
@@ -168,8 +178,8 @@
   const ago = (iso) => { const t = new Date(); const n = Math.round((new Date(t.getFullYear(), t.getMonth(), t.getDate()) - day(iso)) / 864e5); return n <= 0 ? "today" : n === 1 ? "1 day ago" : `${n} days ago`; };
   const isDate = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d || "");
 
-  // ---- Tabs (issue 197): Needs you · Upload · Log, kept in the address ---------------------
-  const TABS = ["needs", "upload", "log"];
+  // ---- Tabs (issue 197): From readers (269) · Needs you · Upload · Log, kept in the address ---------------------
+  const TABS = ["readers", "needs", "upload", "log"];
   const fromHash = () => (TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "needs");
   function show(id, focus) {
     TABS.forEach((t) => {

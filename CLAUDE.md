@@ -55,6 +55,7 @@ The repo is big (data history): clone with `--depth 50` and push with `git -c pu
 | Project, area and developer pages (`/p/`, `/n/`, `/d/`, `/by/`) | `pages.py` writes them, `project_facts.py` (the shared renderer, also the map's Full details), `page.js`, `page.css` |
 | Stats | `stats.html`, `stats.js`; chart builder `/charts/`: `charts/index.html`, `chart-builder.js`, `chartdata.js` (counting engine shared with Stats) |
 | Latest (issue 242) | `latest.py` → `data/latest.json` (+ `data/latest.xml` RSS) → `latest.html` + `latest.js` (`/latest`); card in `cards.py`; Hide saves `latestHidden` |
+| Reader suggestions and photos (issue 269) | `suggest.js` (the form; off until `SITE_KEY` is set), `functions/suggest.js` (public `/suggest`, Turnstile, R2 `_inbox/`), `functions/api/inbox.js` + `admin/readers.js` (From readers tab), `readerPhotos` in `edits.py`, strip in `pages.py` |
 | Editor | `/admin/` (`admin/index.html`, desktop only), `editor.js` (pencil on the map), `merge-panel.js`, `functions/api/*` (Cloudflare functions: edit, upload, merge, split) |
 | The daily build | `build.py` (entry), `city_records.py`, `trust.py`, `anchors.py`, `accela.py`, `sepa.py`, `permit_reports.py`, `houses.py`, `stalls.py`, `changes.py`, `news.py`/`news_links.py`, `describe_ai.py` |
 | Look and brand | `brand/brand.json` → `tools/make_brand.py` → `brand.css` + `stages.js` (stage names and the two kinds of Stalled, for every page: never type a stage name in code; use `Stages.label()` / `branding.STAGE_LABEL`); `theme.js` (dark mode) |

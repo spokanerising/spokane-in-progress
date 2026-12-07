@@ -26,12 +26,16 @@ check(csp.get("report-uri") == "/oops", "reports go to /oops")
 
 # Every host the scripts fetch from (not plain links) is allowed.
 FETCHED = {"tiles.openfreemap.org", "services.spokanegis.org", "nominatim.openstreetmap.org", "server.arcgisonline.com"}
+# Loaded as a script and a frame, not fetched: Turnstile, the spam check on Suggest an edit (issue 269).
+SCRIPTED = {"challenges.cloudflare.com"}
 LINKS = {"bsky.app", "cp.spokanecounty.org", "www.esri.com", "www.google.com", "www.linkedin.com", "www.reddit.com", "x.com"}
 seen = set()
-for f in ["app.js", "stats.js", "share.js", "glossary.js", "install.js", "numbers.js", "editor.js", "about.js", "sw.js", "oops.js", "page.js", "merge-panel.js", "theme.js", "chartdata.js", "chart-builder.js"]:
+for f in ["app.js", "stats.js", "share.js", "glossary.js", "install.js", "numbers.js", "editor.js", "about.js", "sw.js", "oops.js", "page.js", "merge-panel.js", "theme.js", "chartdata.js", "chart-builder.js", "suggest.js"]:
     seen |= set(re.findall(r"https://([a-z0-9.-]+)", open(os.path.join(REPO, f), encoding="utf-8").read()))
-new = seen - FETCHED - LINKS
+new = seen - FETCHED - LINKS - SCRIPTED
 check(not new, f"a script uses a new outside site: {sorted(new)}. If it fetches from it, add it to connect-src in _headers (and FETCHED here); if it only links to it, add it to LINKS")
+for host in SCRIPTED:
+    check(f"https://{host}" in csp["script-src"] and f"https://{host}" in csp["frame-src"], f"script-src and frame-src have {host}")
 for host in FETCHED:
     check(f"https://{host}" in csp["connect-src"], f"connect-src has {host}")
 check("https://static.cloudflareinsights.com" in csp["script-src"] and "https://cloudflareinsights.com" in csp["connect-src"], "Cloudflare Web Analytics allowed")
