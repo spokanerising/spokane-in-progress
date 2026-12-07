@@ -21,8 +21,8 @@ def check(cond, msg):
 SHOTS = os.path.join(os.path.dirname(__file__), ".shots")
 os.makedirs(SHOTS, exist_ok=True)
 GLOSS = json.load(open(os.path.join(REPO, "glossary.json")))
-PAGES = {"stats.html": "Stats", "about.html": "About", "glossary.html": "Glossary"}
-NAV = ["Map", "Stats", "About", "Glossary"]
+PAGES = {"latest.html": "Latest", "stats.html": "Stats", "about.html": "About", "glossary.html": "Glossary"}
+NAV = ["Map", "Latest", "Stats", "About", "Glossary"]
 
 site, data = make_site(with_facts=False)
 missing = sum(1 for p in data["projects"] if not (p.get("units") or 0) > 0)
@@ -42,7 +42,7 @@ with sync_playwright() as pw:
         check(pg.locator("title").inner_text().startswith(name), f"{f}: title starts with {name}")
         check(pg.locator('link[rel="canonical"]').get_attribute("href").endswith("/" + f[:-5]), f"{f}: canonical (no .html: Cloudflare redirects it)")
     nf = open(os.path.join(REPO, "404.html")).read()
-    for href in ('href="/stats"', 'href="/about"', 'href="/glossary"'):
+    for href in ('href="/latest"', 'href="/stats"', 'href="/about"', 'href="/glossary"'):
         check(href in nf, f"404 nav has {href}")
 
     # ---- Stats ----------------------------------------------------------------
@@ -139,7 +139,7 @@ with sync_playwright() as pw:
     # ---- the map links to all three ---------------------------------------------
     pg.goto(f"{SITE}/index.html")
     hrefs = pg.evaluate("[...document.querySelectorAll('.masthead__nav a')].map(a => a.getAttribute('href'))")
-    check(hrefs == ["/stats", "/about", "/glossary"], f"map nav {hrefs}")
+    check(hrefs == ["/latest", "/stats", "/about", "/glossary"], f"map nav {hrefs}")
 
     # ---- phones and tablets: nothing runs off the side ------------------------
     for w in (320, 390, 700, 1024):

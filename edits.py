@@ -67,6 +67,7 @@ KINDS = {
     "news": "news",
     "newsHidden": "list",   # automatic news links removed in the editor (#15); they never come back
     "newsApproved": "list",   # news links included from /admin/'s News to review (#15)
+    "latestHidden": "list",   # posts hidden on the Latest page (issue 242); they never come back
     "incentives": "incentives",
     "lat": "float", "lng": "float",
     "imagePermission": "permission",

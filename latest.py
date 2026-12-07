@@ -158,6 +158,7 @@ def post(kind, day, p, detected, extra=None, key=""):
 
 # ---------- dated by the city ----------
 
+ROUNDUP = re.compile(r"^the dirt\b", re.I)    # roundup columns; news.py marks them too
 FIRST_OF = re.compile(r"^First of (\d+) building permits filed")
 
 
@@ -312,9 +313,38 @@ def news_posts(matches, names, since):
             x["names"].append(names[m["project"]])
         if m.get("image") and m.get("lead") and not x.get("photo"):
             x["photo"] = m["image"]                 # only when the story is about this project
-        if m.get("roundup"):
+        if m.get("roundup") or ROUNDUP.search(m.get("headline", "")):
             x["roundup"] = True
     return list(by_url.values())
+
+
+# ---------- what the page needs besides the posts ----------
+
+TALLY_DAYS = 28
+
+
+def card(p):
+    """A project as the page's cards show it: as it stands today."""
+    out = {"name": p.get("name") or p.get("address") or "", "stage": p.get("status") or ""}
+    if isinstance(p.get("units"), int) and p["units"] > 0:
+        out["homes"] = p["units"]
+    for key, field in (("neighborhood", "neighborhood"), ("stalledFrom", "stalledFrom")):
+        if p.get(field):
+            out[key] = p[field]
+    if p.get("latestHidden"):
+        out["latestHidden"] = p["latestHidden"]       # the editor adds to this list
+    return out
+
+
+def tally(posts, day):
+    """The page's opening numbers: the last four weeks of posts."""
+    cut = (date.fromisoformat(day) - timedelta(days=TALLY_DAYS - 1)).isoformat()
+    recent = [x for x in posts if x["date"] >= cut]
+    homes = lambda kind: sum(x.get("homes") or 0 for x in recent if x["kind"] == kind)
+    return {"days": TALLY_DAYS, "from": cut, "permitted": homes("issued"), "finished": homes("finished"),
+            "filed": homes("filed"), "proposals": sum(x["kind"] == "predev" for x in recent),
+            "stories": sum(x["kind"] == "news" for x in recent),
+            "covered": len({pid for x in recent if x["kind"] == "news" for pid in x["projects"]})}
 
 
 # ---------- the run ----------
@@ -361,9 +391,15 @@ def update(projects, day=None, feed_path=FEED, state_path=STATE, news_path=NEWS,
             report[x["project"]].append(date.fromisoformat(x["date"]))
     posts = [x for x in posts if not (x["kind"] == "issued" and x.get("detected") and any(
         abs((d - date.fromisoformat(x["date"])).days) <= 30 for d in report[x["project"]]))]
+    # Posts hidden on the Latest page (the editor's Hide, saved as latestHidden
+    # on the post's project), and posts about projects no longer on the map.
+    hidden = {h for p in projects for h in p.get("latestHidden") or []}
+    posts = [x for x in posts if x["id"] not in hidden and (x.get("project") in names if "project" in x else x["projects"])]
     posts.sort(key=lambda x: (x["date"], x["source"] == "news", x["id"]), reverse=True)
-    feed = {"since": state["since"], "built": day, "posts": posts, "held": [
-        {k: h[k] for k in ("day", "kind", "count")} for h in state.get("held", [])]}
+    used = {x["project"] for x in posts if "project" in x} | {pid for x in posts for pid in x.get("projects", [])}
+    feed = {"since": state["since"], "built": day, "posts": posts, "tally": tally(posts, day),
+            "projects": {p["id"]: card(p) for p in projects if p.get("id") in used},
+            "held": [{k: h[k] for k in ("day", "kind", "count")} for h in state.get("held", [])]}
     save(feed_path, feed)
     with open(dry_path, "w", encoding="utf-8") as handle:
         handle.write(dry_run(feed, names, day))

@@ -1,0 +1,142 @@
+"""The Latest page (latest.html, issue 242, Phase 1): the feed from
+data/latest.json. News posts (outlet badge, link card, banner photo only when
+the story leads with the project, chips) and city posts (stage-colored badge,
+sentence, project card with stage track); the opening numbers match the
+feed's tally; the News / City records filter; Show older; Hide for a
+signed-in editor; a broken photo falls back to the text card; nothing runs
+off a phone screen; Latest is in every page's nav and the phone tab bar."""
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from harness import make_site, wire, SITE, REPO
+from playwright.sync_api import sync_playwright
+
+ok = 0
+def check(cond, msg):
+    global ok
+    if not cond:
+        raise AssertionError(msg)
+    ok += 1
+
+site, data = make_site(with_facts=False)
+feed_path = os.path.join(site, "data", "latest.json")
+feed = json.load(open(feed_path))
+# One story with a photo, and enough posts to need Show older.
+for x in feed["posts"]:
+    if x["kind"] == "news" and x.get("roundup"):
+        x["photo"] = "https://img.test/riverfront.jpg"
+json.dump(feed, open(feed_path, "w"))
+posts, t = feed["posts"], feed["tally"]
+news = [x for x in posts if x["kind"] == "news"]
+
+with sync_playwright() as pw:
+    b = pw.chromium.launch()
+    pg = b.new_page(viewport={"width": 1280, "height": 900})
+    errors = []
+    pg.on("pageerror", lambda e: errors.append(str(e)))
+    wire(pg, site)
+    tiny = b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x06\x00\x00\x00\x1f\x15\xc4\x89\x00\x00\x00\rIDATx\x9cc\xf8\x0f\x00\x00\x01\x01\x00\x05\x18\xd8N\x00\x00\x00\x00IEND\xaeB`\x82"
+    pg.route("https://img.test/**", lambda r: r.fulfill(status=200, body=tiny, content_type="image/png"))
+
+    pg.goto(f"{SITE}/latest")
+    pg.wait_for_selector("#feed .post")
+    # ---- the opening numbers come from the feed's tally
+    dek = pg.locator("#latest-dek").inner_text()
+    for n in (t["permitted"], t["filed"], t["finished"]):
+        if n:
+            check(f"{n:,}" in dek, f"dek has {n}: {dek}")
+    check("In the past four weeks" in dek and "Local news covered" in dek, f"dek: {dek}")
+    check("Data as of" in pg.locator("#latest-byline").inner_text(), "data date")
+
+    # ---- posts, newest first, 25 at a time
+    check(pg.locator("#feed .post").count() == min(25, len(posts)), "first 25 posts")
+    ids = pg.eval_on_selector_all("#feed .post", "els => els.map(e => e.dataset.id)")
+    check(ids == [x["id"] for x in posts[:25]], "in the feed's order")
+    check(pg.locator("#feed-more").is_visible(), "Show older")
+    pg.click("#feed-more")
+    check(pg.locator("#feed .post").count() == min(50, len(posts)), "Show older adds 25")
+
+    # ---- a news post: badge, link card, photo, chips
+    roundup = next(x for x in news if x.get("roundup"))
+    post = pg.locator(f'.post[data-id="{roundup["id"]}"]')
+    check(post.locator(".post__av--news").inner_text() == "S-R", "outlet initials")
+    check(post.locator(".lcard").get_attribute("href") == roundup["link"], "card opens the story")
+    check(post.locator(".lcard__photo img").get_attribute("src") == "https://img.test/riverfront.jpg", "banner photo")
+    check("Photo: The Spokesman-Review" in post.inner_text(), "photo credit")
+    check("In this roundup:" in post.inner_text() and post.locator(".lchip").count() == len(roundup["projects"]), "roundup chips")
+    plain = next(x for x in news if not x.get("roundup"))
+    p2 = pg.locator(f'.post[data-id="{plain["id"]}"]')
+    check(p2.locator(".lcard__photo").count() == 0 and "Mentions:" in p2.inner_text(), "no photo, Mentions")
+    box = post.locator(".lcard__photo").bounding_box()
+    card = post.locator(".lcard").bounding_box()
+    check(box["height"] <= 301 and abs(box["width"] - card["width"]) <= 2, f"banner: full card width, at most 300px tall {box}")
+
+    # ---- a city post: badge color = stage, sentence, project card, track
+    city = next(x for x in posts if x["kind"] == "finished")
+    cp = pg.locator(f'.post[data-id="{city["id"]}"]')
+    check(cp.locator(".post__who b").inner_text() == "City permit records", "account")
+    check(cp.locator(".post__text").inner_text() == city["text"], "sentence")
+    check(cp.locator(".pcard").get_attribute("href") == f"/p/{city['project']}/", "card opens the project page")
+    check(cp.locator(".pcard__track i[style]").count() == 5, "Complete fills the whole track")
+    check(cp.locator('a.post__act[href^="/?p="]').count() == 1, "Show on map")
+    council = next((x for x in posts if x["kind"] == "council"), None)
+    if council:
+        cc = pg.locator(f'.post[data-id="{council["id"]}"]')
+        check(cc.locator(".post__who b").inner_text() == "Spokane City Council" and cc.locator(".post__av--council").count() == 1, "council post")
+    check(pg.locator(".post__hide").count() == 0, "no Hide for readers")
+
+    # ---- filter
+    pg.click('label:has(input[value="news"])')
+    check(pg.locator("#feed .post").count() == len(news) and pg.locator("#feed .post--city").count() == 0, "News stories only")
+    check("show=news" in pg.url, "the filter is in the address")
+    pg.click('label:has(input[value="city"])')
+    check(pg.locator("#feed .post--news").count() == 0, "City records only")
+    pg.goto(f"{SITE}/latest?show=news")
+    pg.wait_for_selector("#feed .post")
+    check(pg.locator("#feed .post--city").count() == 0 and pg.locator('input[value="news"]').is_checked(), "a shared filtered link")
+
+    # ---- a photo that won't load: the text card stays, with no gap
+    pg.unroute("https://img.test/**")
+    pg.route("https://img.test/**", lambda r: r.fulfill(status=404, body=""))
+    pg.goto(f"{SITE}/latest?show=news")
+    pg.wait_for_selector("#feed .post")
+    pg.wait_for_function("!document.querySelector('.lcard__photo')")
+    check(pg.locator(f'.post[data-id="{roundup["id"]}"] .lcard__hed').count() == 1, "broken photo: text card")
+
+    # ---- Hide, for the signed-in editor
+    saved = []
+    pg.add_init_script("localStorage.setItem('sip-editor', '1')")
+    pg.route(f"{SITE}/api/me", lambda r: r.fulfill(status=200, body='{"email":"spokanerising@gmail.com"}', content_type="application/json"))
+    pg.route(f"{SITE}/api/edit", lambda r: (saved.append(json.loads(r.request.post_data)),
+                                            r.fulfill(status=200, body='{"ok":true}', content_type="application/json")))
+    pg.goto(f"{SITE}/latest?show=city")
+    pg.wait_for_selector(".post__hide")
+    first = pg.locator("#feed .post").first
+    pid = first.get_attribute("data-id")
+    first.locator(".post__hide").click()
+    check(first.locator(".post__hide").inner_text().strip() == "Hide for good?", "asks once")
+    first.locator(".post__hide").click()
+    pg.wait_for_function(f"!document.querySelector('.post[data-id=\"{pid}\"]')")
+    target = next(x for x in posts if x["id"] == pid)
+    check(saved and saved[0]["project"] == target["project"] and pid in saved[0]["set"]["latestHidden"], f"saved as latestHidden: {saved}")
+
+    # ---- phones: nothing runs off, five tabs
+    ph = b.new_page(viewport={"width": 360, "height": 780}, is_mobile=True, has_touch=True)
+    wire(ph, site)
+    ph.route("https://img.test/**", lambda r: r.fulfill(status=200, body=tiny, content_type="image/png"))
+    ph.goto(f"{SITE}/latest")
+    ph.wait_for_selector("#feed .post")
+    check(ph.evaluate("document.documentElement.scrollWidth <= innerWidth"), "nothing wider than a phone")
+    tabs = ph.eval_on_selector_all(".tabbar__tab", "els => els.map(e => e.dataset.tab)")
+    check(tabs == ["map", "list", "latest", "stats", "about"], f"five tabs: {tabs}")
+    check(ph.locator('.tabbar__tab[data-tab="latest"]').get_attribute("aria-current") == "page", "Latest tab current")
+    check(not errors, f"no script errors: {errors}")
+    b.close()
+
+# Latest in every page's nav and tab bar.
+for f in ("index.html", "stats.html", "about.html", "glossary.html", "privacy.html", "404.html", os.path.join("charts", "index.html")):
+    text = open(os.path.join(REPO, f), encoding="utf-8").read()
+    check(text.count('href="/latest"') >= 2, f"{f}: Latest in the nav and the tab bar")
+pages = open(os.path.join(REPO, "pages.py"), encoding="utf-8").read()
+check('("Latest", "/latest")' in pages and 'data-tab="latest"' in pages, "project and area pages too")
+
+print(f"latest page: {ok} checks passed")

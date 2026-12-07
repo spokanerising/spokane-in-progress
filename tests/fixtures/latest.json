@@ -1,0 +1,1459 @@
+{
+ "since": "2026-12-05",
+ "built": "2026-12-07",
+ "posts": [
+  {
+   "id": "finished:city-b2604501bldc:2026-12-06",
+   "kind": "finished",
+   "source": "city",
+   "date": "2026-12-06",
+   "project": "city-b2604501bldc",
+   "name": "Bethany Apartments",
+   "neighborhood": "Lincoln Heights",
+   "stage": "Complete",
+   "homes": 22,
+   "text": "Construction finished on Bethany Apartments, 22 homes in Lincoln Heights.",
+   "detected": true
+  },
+  {
+   "id": "news:https://www.spokesman.com/stories/2026/nov/29/the-dirt-a/",
+   "kind": "news",
+   "source": "news",
+   "date": "2026-11-29",
+   "outlet": "The Spokesman-Review",
+   "headline": "The Dirt: Riverfront apartments planned",
+   "url": "https://www.spokesman.com/stories/2026/nov/29/the-dirt-a/",
+   "link": "https://www.spokesman.com/stories/2026/nov/29/the-dirt-a/",
+   "projects": [
+    "city-b2322189bldc",
+    "city-b2400924bldc"
+   ],
+   "names": [
+    "NODO Sinto",
+    "NODO Normandie"
+   ],
+   "roundup": true
+  },
+  {
+   "id": "news:https://www.spokanejournal.com/articles/b",
+   "kind": "news",
+   "source": "news",
+   "date": "2026-11-20",
+   "outlet": "Spokane Journal of Business",
+   "headline": "Apartments planned on the North Side",
+   "url": "https://www.spokanejournal.com/articles/b",
+   "link": "https://www.spokanejournal.com/articles/b",
+   "projects": [
+    "city-b2406546bldc"
+   ],
+   "names": [
+    "The Vistas Townhomes - Phase 3"
+   ]
+  },
+  {
+   "id": "issued:B2607616BLDC:2026-11-18",
+   "kind": "issued",
+   "source": "city",
+   "date": "2026-11-18",
+   "project": "B2607616BLDC",
+   "name": "MHIG Sinto Multi-Family",
+   "neighborhood": "North Central",
+   "stage": "Under Construction",
+   "homes": 9,
+   "text": "Building permit issued for MHIG Sinto Multi-Family, nine homes in North Central."
+  },
+  {
+   "id": "filed:city-b26m0015pdev:2026-11-18",
+   "kind": "filed",
+   "source": "city",
+   "date": "2026-11-18",
+   "project": "city-b26m0015pdev",
+   "name": "1611 W 9th Sixplexes",
+   "neighborhood": "Cliff-Cannon",
+   "stage": "Applied",
+   "homes": 12,
+   "text": "Building permit filed for 1611 W 9th Sixplexes, 12 homes in Cliff-Cannon."
+  },
+  {
+   "id": "issued:city-b2616976bldr:2026-11-17",
+   "kind": "issued",
+   "source": "city",
+   "date": "2026-11-17",
+   "project": "city-b2616976bldr",
+   "name": "4332 W Indian Trail Rd Duplex",
+   "neighborhood": "Balboa/South Indian Trail",
+   "stage": "Approved",
+   "homes": 2,
+   "text": "Building permit issued for 4332 W Indian Trail Rd Duplex, two homes in Balboa/South Indian Trail."
+  },
+  {
+   "id": "issued:city-b2604501bldc:2026-11-16",
+   "kind": "issued",
+   "source": "city",
+   "date": "2026-11-16",
+   "project": "city-b2604501bldc",
+   "name": "Bethany Apartments",
+   "neighborhood": "Lincoln Heights",
+   "stage": "Complete",
+   "homes": 22,
+   "text": "Building permit issued for Bethany Apartments, 22 homes in Lincoln Heights."
+  },
+  {
+   "id": "filed:city-b26m0039pdev:2026-11-12",
+   "kind": "filed",
+   "source": "city",
+   "date": "2026-11-12",
+   "project": "city-b26m0039pdev",
+   "name": "2nd Ave Apartments",
+   "neighborhood": "Browne's Addition",
+   "stage": "Applied",
+   "homes": 18,
+   "text": "Building permit filed for 2nd Ave Apartments, 18 homes in Browne’s Addition."
+  },
+  {
+   "id": "council:B2610856BLDC:2026-11-11:mfte",
+   "kind": "council",
+   "source": "council",
+   "date": "2026-11-11",
+   "project": "B2610856BLDC",
+   "name": "Kendall Yards Podium",
+   "neighborhood": "Kendall Yards",
+   "stage": "Applied",
+   "homes": 200,
+   "text": "City Council approved a multifamily tax exemption (MFTE) contract for Kendall Yards Podium, 200 homes in Kendall Yards.",
+   "program": "mfte"
+  },
+  {
+   "id": "predev:city-b26m0112pdev:2026-11-05",
+   "kind": "predev",
+   "source": "city",
+   "date": "2026-11-05",
+   "project": "city-b26m0112pdev",
+   "name": "924 N Perry Multifamily",
+   "neighborhood": "Chief Garry Park",
+   "stage": "Pre-Application",
+   "homes": 4,
+   "text": "Pre-development conference filed for 924 N Perry Multifamily, four homes in Chief Garry Park."
+  },
+  {
+   "id": "filed:city-b2617887bldr:2026-11-05",
+   "kind": "filed",
+   "source": "city",
+   "date": "2026-11-05",
+   "project": "city-b2617887bldr",
+   "name": "5204 S Falcon Point Ct House + ADU",
+   "neighborhood": "Latah/Hangman",
+   "stage": "Applied",
+   "homes": 2,
+   "text": "Building permit filed for 5204 S Falcon Point Ct House + ADU, two homes in Latah/Hangman."
+  },
+  {
+   "id": "predev:city-b26m0109pdev:2026-10-26",
+   "kind": "predev",
+   "source": "city",
+   "date": "2026-10-26",
+   "project": "city-b26m0109pdev",
+   "name": "Cook St Sixplex",
+   "neighborhood": "Bemiss",
+   "stage": "Pre-Application",
+   "homes": 6,
+   "text": "Pre-development conference filed for Cook St Sixplex, six homes in Bemiss."
+  },
+  {
+   "id": "filed:city-b2616976bldr:2026-10-22",
+   "kind": "filed",
+   "source": "city",
+   "date": "2026-10-22",
+   "project": "city-b2616976bldr",
+   "name": "4332 W Indian Trail Rd Duplex",
+   "neighborhood": "Balboa/South Indian Trail",
+   "stage": "Approved",
+   "homes": 2,
+   "text": "Building permit filed for 4332 W Indian Trail Rd Duplex, two homes in Balboa/South Indian Trail."
+  },
+  {
+   "id": "predev:city-b26m0104pdev:2026-10-15",
+   "kind": "predev",
+   "source": "city",
+   "date": "2026-10-15",
+   "project": "city-b26m0104pdev",
+   "name": "Scott Townhomes",
+   "neighborhood": "East Central",
+   "stage": "Pre-Application",
+   "homes": 12,
+   "text": "Pre-development conference filed for Scott Townhomes, 12 homes in East Central."
+  },
+  {
+   "id": "filed:city-b2615612bldr:2026-10-01",
+   "kind": "filed",
+   "source": "city",
+   "date": "2026-10-01",
+   "project": "city-b2615612bldr",
+   "name": "2502 W Courtland Ave Duplex",
+   "neighborhood": "Audubon/Downriver",
+   "stage": "Applied",
+   "homes": 2,
+   "text": "Building permit filed for 2502 W Courtland Ave Duplex, two homes in Audubon/Downriver."
+  },
+  {
+   "id": "council:B2609576BLDC:2026-09-30:mfte",
+   "kind": "council",
+   "source": "council",
+   "date": "2026-09-30",
+   "project": "B2609576BLDC",
+   "name": "Cora Townhomes A",
+   "neighborhood": "Emerson-Garfield",
+   "stage": "Applied",
+   "homes": 4,
+   "text": "City Council approved a multifamily tax exemption (MFTE) contract for Cora Townhomes A, four homes in Emerson-Garfield.",
+   "program": "mfte"
+  },
+  {
+   "id": "filed:city-b2615342bldc:2026-09-28",
+   "kind": "filed",
+   "source": "city",
+   "date": "2026-09-28",
+   "project": "city-b2615342bldc",
+   "name": "Ben Burr Townhomes",
+   "neighborhood": "East Central",
+   "stage": "Applied",
+   "homes": 11,
+   "text": "First of three building permits filed for Ben Burr Townhomes, 11 homes in East Central.",
+   "of": 3
+  },
+  {
+   "id": "filed:city-b25m0093pdev:2026-09-28",
+   "kind": "filed",
+   "source": "city",
+   "date": "2026-09-28",
+   "project": "city-b25m0093pdev",
+   "name": "Walter Fourplex",
+   "neighborhood": "Lincoln Heights",
+   "stage": "Applied",
+   "homes": 4,
+   "text": "Building permit filed for Walter Fourplex, four homes in Lincoln Heights."
+  },
+  {
+   "id": "council:city-b2322189bldc:2026-09-28:conversion",
+   "kind": "council",
+   "source": "council",
+   "date": "2026-09-28",
+   "project": "city-b2322189bldc",
+   "name": "NODO Sinto",
+   "neighborhood": "Emerson/Garfield",
+   "stage": "Under Construction",
+   "homes": 24,
+   "text": "City Council approved a Commercial Conversion contract for NODO Sinto, 24 homes in Emerson/Garfield.",
+   "program": "conversion"
+  },
+  {
+   "id": "predev:city-b26m0099pdev:2026-09-25",
+   "kind": "predev",
+   "source": "city",
+   "date": "2026-09-25",
+   "project": "city-b26m0099pdev",
+   "name": "4111 Longfellow Multifamily",
+   "neighborhood": "Hillyard",
+   "stage": "Pre-Application",
+   "homes": null,
+   "text": "Pre-development conference filed for 4111 Longfellow Multifamily in Hillyard."
+  },
+  {
+   "id": "predev:city-b26m0097pdev:2026-09-16",
+   "kind": "predev",
+   "source": "city",
+   "date": "2026-09-16",
+   "project": "city-b26m0097pdev",
+   "name": "Riverview Apartments",
+   "neighborhood": "Chief Garry Park",
+   "stage": "Pre-Application",
+   "homes": null,
+   "text": "Pre-development conference filed for Riverview Apartments in Chief Garry Park."
+  },
+  {
+   "id": "predev:city-b26m0095pdev:2026-09-16",
+   "kind": "predev",
+   "source": "city",
+   "date": "2026-09-16",
+   "project": "city-b26m0095pdev",
+   "name": "4406 W Indian Trail Multifamily",
+   "neighborhood": "Balboa/South Indian Trail",
+   "stage": "Pre-Application",
+   "homes": null,
+   "text": "Pre-development conference filed for 4406 W Indian Trail Multifamily in Balboa/South Indian Trail."
+  },
+  {
+   "id": "filed:city-b2614510bldc:2026-09-15",
+   "kind": "filed",
+   "source": "city",
+   "date": "2026-09-15",
+   "project": "city-b2614510bldc",
+   "name": "Hamilton Triplex",
+   "neighborhood": "Logan",
+   "stage": "Applied",
+   "homes": 3,
+   "text": "Building permit filed for Hamilton Triplex, three homes in Logan."
+  },
+  {
+   "id": "filed:city-b2614022bldc:2026-09-08",
+   "kind": "filed",
+   "source": "city",
+   "date": "2026-09-08",
+   "project": "city-b2614022bldc",
+   "name": "3199 E 10th Ave Townhouses",
+   "neighborhood": "East Central",
+   "stage": "Applied",
+   "homes": 3,
+   "text": "Building permit filed for 3199 E 10th Ave Townhouses, three homes in East Central."
+  },
+  {
+   "id": "predev:city-b26m0091pdev:2026-09-03",
+   "kind": "predev",
+   "source": "city",
+   "date": "2026-09-03",
+   "project": "city-b26m0091pdev",
+   "name": "F Street Multifamily",
+   "neighborhood": "Five Mile Prairie",
+   "stage": "Pre-Application",
+   "homes": null,
+   "text": "Pre-development conference filed for F Street Multifamily in Five Mile Prairie."
+  },
+  {
+   "id": "predev:B26M0088PDEV:2026-08-27",
+   "kind": "predev",
+   "source": "city",
+   "date": "2026-08-27",
+   "project": "B26M0088PDEV",
+   "name": "Northpointe Assisted Living",
+   "neighborhood": "Country Homes",
+   "stage": "Pre-Application",
+   "homes": null,
+   "text": "Pre-development conference filed for Northpointe Assisted Living in Country Homes."
+  },
+  {
+   "id": "issued:city-b2600702bldr:2026-07-30",
+   "kind": "issued",
+   "source": "city",
+   "date": "2026-07-30",
+   "project": "city-b2600702bldr",
+   "name": "6127 N Howard St Duplex",
+   "neighborhood": "North Hill",
+   "stage": "Under Construction",
+   "homes": 2,
+   "text": "Building permit issued for 6127 N Howard St Duplex, two homes in North Hill."
+  },
+  {
+   "id": "issued:city-b25m0094pdev:2026-07-28",
+   "kind": "issued",
+   "source": "city",
+   "date": "2026-07-28",
+   "project": "city-b25m0094pdev",
+   "name": "619 S Cedar Apartments",
+   "neighborhood": "Cliff-Cannon",
+   "stage": "Under Construction",
+   "homes": 20,
+   "text": "Building permit issued for 619 S Cedar Apartments, 20 homes in Cliff-Cannon."
+  },
+  {
+   "id": "issued:hand-legacy-co-khinda-apartments:2026-07-27",
+   "kind": "issued",
+   "source": "city",
+   "date": "2026-07-27",
+   "project": "hand-legacy-co-khinda-apartments",
+   "name": "Legacy CO Khinda Apartments",
+   "neighborhood": "Nevada Heights",
+   "stage": "Approved",
+   "homes": 3,
+   "text": "Building permit issued for Legacy CO Khinda Apartments, three homes in Nevada Heights."
+  },
+  {
+   "id": "issued:city-b2600346bldc:2026-07-27",
+   "kind": "issued",
+   "source": "city",
+   "date": "2026-07-27",
+   "project": "city-b2600346bldc",
+   "name": "The Riverview Heights",
+   "neighborhood": "Logan",
+   "stage": "Approved",
+   "homes": 82,
+   "text": "Building permit issued for The Riverview Heights, 82 homes in Logan."
+  },
+  {
+   "id": "issued:city-b2515401bldc:2026-07-27",
+   "kind": "issued",
+   "source": "city",
+   "date": "2026-07-27",
+   "project": "city-b2515401bldc",
+   "name": "1st Avenue Fourplex",
+   "neighborhood": "East Central",
+   "stage": "Under Construction",
+   "homes": 8,
+   "text": "Building permit issued for 1st Avenue Fourplex, eight homes in East Central."
+  },
+  {
+   "id": "council:city-b25m0073pdev:2026-07-22:mfte",
+   "kind": "council",
+   "source": "council",
+   "date": "2026-07-22",
+   "project": "city-b25m0073pdev",
+   "name": "Pacific Ave Duplexes",
+   "neighborhood": "Browne's Addition",
+   "stage": "Pre-Application",
+   "homes": 8,
+   "text": "City Council approved a multifamily tax exemption (MFTE) contract for Pacific Ave Duplexes, eight homes in Browne’s Addition.",
+   "program": "mfte"
+  },
+  {
+   "id": "filed:hand-legacy-co-khinda-apartments:2026-07-16",
+   "kind": "filed",
+   "source": "city",
+   "date": "2026-07-16",
+   "project": "hand-legacy-co-khinda-apartments",
+   "name": "Legacy CO Khinda Apartments",
+   "neighborhood": "Nevada Heights",
+   "stage": "Approved",
+   "homes": 3,
+   "text": "Building permit filed for Legacy CO Khinda Apartments, three homes in Nevada Heights."
+  },
+  {
+   "id": "predev:B26M0075PDEV:2026-07-09",
+   "kind": "predev",
+   "source": "city",
+   "date": "2026-07-09",
+   "project": "B26M0075PDEV",
+   "name": "College Avenue Townhomes",
+   "neighborhood": "West Central",
+   "stage": "Pre-Application",
+   "homes": 4,
+   "text": "Pre-development conference filed for College Avenue Townhomes, four homes in West Central."
+  },
+  {
+   "id": "filed:B2606311BLDC:2026-07-02",
+   "kind": "filed",
+   "source": "city",
+   "date": "2026-07-02",
+   "project": "B2606311BLDC",
+   "name": "37 E Everett Triplex",
+   "neighborhood": "Northtown",
+   "stage": "Under Construction",
+   "homes": 3,
+   "text": "First of three building permits filed for 37 E Everett Triplex, three homes in Northtown.",
+   "of": 3
+  },
+  {
+   "id": "filed:B2609573BLDC:2026-06-24",
+   "kind": "filed",
+   "source": "city",
+   "date": "2026-06-24",
+   "project": "B2609573BLDC",
+   "name": "Cora Townhomes B",
+   "neighborhood": "Emerson-Garfield",
+   "stage": "Applied",
+   "homes": 4,
+   "text": "Building permit filed for Cora Townhomes B, four homes in Emerson-Garfield."
+  },
+  {
+   "id": "filed:B2609572BLDC:2026-06-24",
+   "kind": "filed",
+   "source": "city",
+   "date": "2026-06-24",
+   "project": "B2609572BLDC",
+   "name": "Cora Townhomes C",
+   "neighborhood": "Emerson-Garfield",
+   "stage": "Applied",
+   "homes": 4,
+   "text": "Building permit filed for Cora Townhomes C, four homes in Emerson-Garfield."
+  },
+  {
+   "id": "filed:city-b2609463bldr:2026-06-23",
+   "kind": "filed",
+   "source": "city",
+   "date": "2026-06-23",
+   "project": "city-b2609463bldr",
+   "name": "8514 N Orchard Ct Duplex",
+   "neighborhood": "Five Mile Prairie",
+   "stage": "Under Construction",
+   "homes": 2,
+   "text": "Building permit filed for 8514 N Orchard Ct Duplex, two homes in Five Mile Prairie."
+  },
+  {
+   "id": "filed:city-b2609293bldr:2026-06-21",
+   "kind": "filed",
+   "source": "city",
+   "date": "2026-06-21",
+   "project": "city-b2609293bldr",
+   "name": "Decatur Ave & Adams St Townhomes",
+   "neighborhood": "North Hill",
+   "stage": "Under Construction",
+   "homes": 2,
+   "text": "Building permit filed for Decatur Ave & Adams St Townhomes, two homes in North Hill."
+  },
+  {
+   "id": "council:mfte-2002-n-monroe-st:2026-06-15:p2p",
+   "kind": "council",
+   "source": "council",
+   "date": "2026-06-15",
+   "project": "mfte-2002-n-monroe-st",
+   "name": "2002 N Monroe St Multifamily",
+   "neighborhood": "Emerson/Garfield",
+   "stage": "Pre-Application",
+   "homes": 43,
+   "text": "City Council approved a Parking 2 People contract for 2002 N Monroe St Multifamily, 43 homes in Emerson/Garfield.",
+   "program": "p2p"
+  },
+  {
+   "id": "issued:city-b2604346bldr:2026-06-01",
+   "kind": "issued",
+   "source": "city",
+   "date": "2026-06-01",
+   "project": "city-b2604346bldr",
+   "name": "3116 W 18th Ave Duplex",
+   "neighborhood": "Grandview/Thorpe",
+   "stage": "Under Construction",
+   "homes": 2,
+   "text": "Building permit issued for 3116 W 18th Ave Duplex, two homes in Grandview/Thorpe."
+  },
+  {
+   "id": "issued:city-b2517162bldr:2026-06-01",
+   "kind": "issued",
+   "source": "city",
+   "date": "2026-06-01",
+   "project": "city-b2517162bldr",
+   "name": "3196 E 10th Ave Duplex",
+   "neighborhood": "East Central",
+   "stage": "Complete",
+   "homes": 2,
+   "text": "Building permit issued for 3196 E 10th Ave Duplex, two homes in East Central."
+  },
+  {
+   "id": "predev:B26M0063PDEV:2026-05-29",
+   "kind": "predev",
+   "source": "city",
+   "date": "2026-05-29",
+   "project": "B26M0063PDEV",
+   "name": "Broadway 1 & 2",
+   "neighborhood": "West Central",
+   "stage": "Pre-Application",
+   "homes": 16,
+   "text": "Pre-development conference filed for Broadway 1 & 2, 16 homes in West Central."
+  },
+  {
+   "id": "predev:B26M0062PDEV:2026-05-29",
+   "kind": "predev",
+   "source": "city",
+   "date": "2026-05-29",
+   "project": "B26M0062PDEV",
+   "name": "Lincoln Street Lofts",
+   "neighborhood": "Riverside (Downtown)",
+   "stage": "Pre-Application",
+   "homes": 10,
+   "text": "Pre-development conference filed for Lincoln Street Lofts, 10 homes in Riverside (Downtown)."
+  },
+  {
+   "id": "predev:city-b26m0061pdev:2026-05-28",
+   "kind": "predev",
+   "source": "city",
+   "date": "2026-05-28",
+   "project": "city-b26m0061pdev",
+   "name": "Old Fort Dr Duplex Split",
+   "neighborhood": "Northwest",
+   "stage": "Pre-Application",
+   "homes": 2,
+   "text": "Pre-development conference filed for Old Fort Dr Duplex Split, two homes in Northwest."
+  },
+  {
+   "id": "predev:B26M0060PDEV:2026-05-27",
+   "kind": "predev",
+   "source": "city",
+   "date": "2026-05-27",
+   "project": "B26M0060PDEV",
+   "name": "Regal Infill",
+   "neighborhood": "Lincoln Heights",
+   "stage": "Pre-Application",
+   "homes": 18,
+   "text": "Pre-development conference filed for Regal Infill, 18 homes in Lincoln Heights."
+  },
+  {
+   "id": "filed:B2607616BLDC:2026-05-22",
+   "kind": "filed",
+   "source": "city",
+   "date": "2026-05-22",
+   "project": "B2607616BLDC",
+   "name": "MHIG Sinto Multi-Family",
+   "neighborhood": "North Central",
+   "stage": "Under Construction",
+   "homes": 9,
+   "text": "Building permit filed for MHIG Sinto Multi-Family, nine homes in North Central."
+  },
+  {
+   "id": "predev:city-b26m0055pdev:2026-05-20",
+   "kind": "predev",
+   "source": "city",
+   "date": "2026-05-20",
+   "project": "city-b26m0055pdev",
+   "name": "Denver St Apartments",
+   "neighborhood": "East Central",
+   "stage": "Pre-Application",
+   "homes": 6,
+   "text": "Pre-development conference filed for Denver St Apartments, six homes in East Central."
+  },
+  {
+   "id": "council:city-b25m0112pdev:2026-05-20:mfte",
+   "kind": "council",
+   "source": "council",
+   "date": "2026-05-20",
+   "project": "city-b25m0112pdev",
+   "name": "Ruby St Townhouses",
+   "neighborhood": "Nevada Heights",
+   "stage": "Under Construction",
+   "homes": null,
+   "text": "City Council approved a multifamily tax exemption (MFTE) contract for Ruby St Townhouses in Nevada Heights.",
+   "program": "mfte"
+  },
+  {
+   "id": "council:mfte-2002-n-monroe-st:2026-05-18:mfte",
+   "kind": "council",
+   "source": "council",
+   "date": "2026-05-18",
+   "project": "mfte-2002-n-monroe-st",
+   "name": "2002 N Monroe St Multifamily",
+   "neighborhood": "Emerson/Garfield",
+   "stage": "Pre-Application",
+   "homes": 43,
+   "text": "City Council approved a multifamily tax exemption (MFTE) contract for 2002 N Monroe St Multifamily, 43 homes in Emerson/Garfield.",
+   "program": "mfte"
+  },
+  {
+   "id": "filed:B2607178BLDC:2026-05-14",
+   "kind": "filed",
+   "source": "city",
+   "date": "2026-05-14",
+   "project": "B2607178BLDC",
+   "name": "Timberline Multi-Family",
+   "neighborhood": "Southgate",
+   "stage": "Applied",
+   "homes": 29,
+   "text": "Building permit filed for Timberline Multi-Family, 29 homes in Southgate."
+  },
+  {
+   "id": "filed:B2606909BLDC:2026-05-11",
+   "kind": "filed",
+   "source": "city",
+   "date": "2026-05-11",
+   "project": "B2606909BLDC",
+   "name": "The Threshold",
+   "neighborhood": "South Perry",
+   "stage": "Applied",
+   "homes": 43,
+   "text": "Building permit filed for The Threshold, 43 homes in South Perry."
+  },
+  {
+   "id": "predev:city-b26m0050pdev:2026-05-05",
+   "kind": "predev",
+   "source": "city",
+   "date": "2026-05-05",
+   "project": "city-b26m0050pdev",
+   "name": "Delaney Two-Home Development",
+   "neighborhood": "Peaceful Valley",
+   "stage": "Pre-Application",
+   "homes": 2,
+   "text": "Pre-development conference filed for Delaney Two-Home Development, two homes in Peaceful Valley."
+  },
+  {
+   "id": "filed:city-b2606433bldr:2026-05-03",
+   "kind": "filed",
+   "source": "city",
+   "date": "2026-05-03",
+   "project": "city-b2606433bldr",
+   "name": "2020 E Francis Ave Duplex",
+   "neighborhood": "Whitman",
+   "stage": "Under Construction",
+   "homes": 2,
+   "text": "Building permit filed for 2020 E Francis Ave Duplex, two homes in Whitman."
+  },
+  {
+   "id": "council:B2607178BLDC:2026-04-22:mfte",
+   "kind": "council",
+   "source": "council",
+   "date": "2026-04-22",
+   "project": "B2607178BLDC",
+   "name": "Timberline Multi-Family",
+   "neighborhood": "Southgate",
+   "stage": "Applied",
+   "homes": 29,
+   "text": "City Council approved a multifamily tax exemption (MFTE) contract for Timberline Multi-Family, 29 homes in Southgate.",
+   "program": "mfte"
+  },
+  {
+   "id": "filed:city-b2605678bldr:2026-04-20",
+   "kind": "filed",
+   "source": "city",
+   "date": "2026-04-20",
+   "project": "city-b2605678bldr",
+   "name": "Duplex in Logan",
+   "neighborhood": "Logan",
+   "stage": "Under Construction",
+   "homes": 2,
+   "text": "Building permit filed for Duplex in Logan, two homes in Logan."
+  },
+  {
+   "id": "predev:city-b26m0044pdev:2026-04-17",
+   "kind": "predev",
+   "source": "city",
+   "date": "2026-04-17",
+   "project": "city-b26m0044pdev",
+   "name": "Desmet Student Housing",
+   "neighborhood": "Logan",
+   "stage": "Pre-Application",
+   "homes": 9,
+   "text": "Pre-development conference filed for Desmet Student Housing, nine homes in Logan."
+  },
+  {
+   "id": "issued:city-b2506988bldc:2026-04-10",
+   "kind": "issued",
+   "source": "city",
+   "date": "2026-04-10",
+   "project": "city-b2506988bldc",
+   "name": "South Pittsburg Fourplex",
+   "neighborhood": "East Central",
+   "stage": "Under Construction",
+   "homes": 4,
+   "text": "Building permit issued for South Pittsburg Fourplex, four homes in East Central."
+  },
+  {
+   "id": "predev:city-b26m0039pdev:2026-04-08",
+   "kind": "predev",
+   "source": "city",
+   "date": "2026-04-08",
+   "project": "city-b26m0039pdev",
+   "name": "2nd Ave Apartments",
+   "neighborhood": "Browne's Addition",
+   "stage": "Applied",
+   "homes": 18,
+   "text": "Pre-development conference filed for 2nd Ave Apartments, 18 homes in Browne’s Addition."
+  },
+  {
+   "id": "filed:city-b2604790bldr:2026-04-06",
+   "kind": "filed",
+   "source": "city",
+   "date": "2026-04-06",
+   "project": "city-b2604790bldr",
+   "name": "3321 W 4th Ave Duplex",
+   "neighborhood": "West Hills",
+   "stage": "Under Construction",
+   "homes": 2,
+   "text": "Building permit filed for 3321 W 4th Ave Duplex, two homes in West Hills."
+  },
+  {
+   "id": "issued:city-b2511997bldc:2026-04-01",
+   "kind": "issued",
+   "source": "city",
+   "date": "2026-04-01",
+   "project": "city-b2511997bldc",
+   "name": "10th Avenue Fourplexes Phase 2",
+   "neighborhood": "East Central",
+   "stage": "Under Construction",
+   "homes": 24,
+   "text": "Building permit issued for 10th Avenue Fourplexes Phase 2, 24 homes in East Central."
+  },
+  {
+   "id": "filed:city-b2604501bldc:2026-03-31",
+   "kind": "filed",
+   "source": "city",
+   "date": "2026-03-31",
+   "project": "city-b2604501bldc",
+   "name": "Bethany Apartments",
+   "neighborhood": "Lincoln Heights",
+   "stage": "Complete",
+   "homes": 22,
+   "text": "First of two building permits filed for Bethany Apartments, 22 homes in Lincoln Heights.",
+   "of": 2
+  },
+  {
+   "id": "filed:city-b25m0112pdev:2026-03-31",
+   "kind": "filed",
+   "source": "city",
+   "date": "2026-03-31",
+   "project": "city-b25m0112pdev",
+   "name": "Ruby St Townhouses",
+   "neighborhood": "Nevada Heights",
+   "stage": "Under Construction",
+   "homes": null,
+   "text": "First of two building permits filed for Ruby St Townhouses in Nevada Heights.",
+   "of": 2
+  },
+  {
+   "id": "filed:city-b2604346bldr:2026-03-27",
+   "kind": "filed",
+   "source": "city",
+   "date": "2026-03-27",
+   "project": "city-b2604346bldr",
+   "name": "3116 W 18th Ave Duplex",
+   "neighborhood": "Grandview/Thorpe",
+   "stage": "Under Construction",
+   "homes": 2,
+   "text": "Building permit filed for 3116 W 18th Ave Duplex, two homes in Grandview/Thorpe."
+  },
+  {
+   "id": "predev:city-b26m0032pdev:2026-03-18",
+   "kind": "predev",
+   "source": "city",
+   "date": "2026-03-18",
+   "project": "city-b26m0032pdev",
+   "name": "E Sharp Unit Lot Subdivision",
+   "neighborhood": "Chief Garry Park",
+   "stage": "Pre-Application",
+   "homes": null,
+   "text": "Pre-development conference filed for E Sharp Unit Lot Subdivision in Chief Garry Park."
+  },
+  {
+   "id": "filed:city-b25m0094pdev:2026-03-17",
+   "kind": "filed",
+   "source": "city",
+   "date": "2026-03-17",
+   "project": "city-b25m0094pdev",
+   "name": "619 S Cedar Apartments",
+   "neighborhood": "Cliff-Cannon",
+   "stage": "Under Construction",
+   "homes": 20,
+   "text": "Building permit filed for 619 S Cedar Apartments, 20 homes in Cliff-Cannon."
+  },
+  {
+   "id": "filed:city-b2603688bldc:2026-03-16",
+   "kind": "filed",
+   "source": "city",
+   "date": "2026-03-16",
+   "project": "city-b2603688bldc",
+   "name": "Tremmel Apartments Myrtle 8",
+   "neighborhood": "East Central",
+   "stage": "Applied",
+   "homes": 8,
+   "text": "Building permit filed for Tremmel Apartments Myrtle 8, eight homes in East Central."
+  },
+  {
+   "id": "council:city-b25m0096pdev:2026-03-16:mfte",
+   "kind": "council",
+   "source": "council",
+   "date": "2026-03-16",
+   "project": "city-b25m0096pdev",
+   "name": "Falls Ave Multifamily",
+   "neighborhood": "West Central",
+   "stage": "Under Construction",
+   "homes": 12,
+   "text": "City Council approved a multifamily tax exemption (MFTE) contract for Falls Ave Multifamily, 12 homes in West Central.",
+   "program": "mfte"
+  },
+  {
+   "id": "council:city-b25m0010pdev:2026-03-16:p2p",
+   "kind": "council",
+   "source": "council",
+   "date": "2026-03-16",
+   "project": "city-b25m0010pdev",
+   "name": "NEPDA Mixed-Use (Apartments over Daycare)",
+   "neighborhood": "Hillyard",
+   "stage": "Pre-Application",
+   "homes": 30,
+   "text": "City Council approved a Parking 2 People contract for NEPDA Mixed-Use (Apartments over Daycare), 30 homes in Hillyard.",
+   "program": "p2p"
+  },
+  {
+   "id": "predev:city-b26m0029pdev:2026-03-12",
+   "kind": "predev",
+   "source": "city",
+   "date": "2026-03-12",
+   "project": "city-b26m0029pdev",
+   "name": "Maxwell Apartments",
+   "neighborhood": "West Central",
+   "stage": "Pre-Application",
+   "homes": 24,
+   "text": "Pre-development conference filed for Maxwell Apartments, 24 homes in West Central."
+  },
+  {
+   "id": "predev:city-b26m0022pdev:2026-02-25",
+   "kind": "predev",
+   "source": "city",
+   "date": "2026-02-25",
+   "project": "city-b26m0022pdev",
+   "name": "1320 W 12th Ave Fourplex",
+   "neighborhood": "Cliff-Cannon",
+   "stage": "Pre-Application",
+   "homes": 4,
+   "text": "Pre-development conference filed for 1320 W 12th Ave Fourplex, four homes in Cliff-Cannon."
+  },
+  {
+   "id": "filed:city-b2602761bldr:2026-02-25",
+   "kind": "filed",
+   "source": "city",
+   "date": "2026-02-25",
+   "project": "city-b2602761bldr",
+   "name": "2226 W York Ave Duplex",
+   "neighborhood": "Emerson/Garfield",
+   "stage": "Under Construction",
+   "homes": 2,
+   "text": "Building permit filed for 2226 W York Ave Duplex, two homes in Emerson/Garfield."
+  },
+  {
+   "id": "filed:city-b2602760bldr:2026-02-25",
+   "kind": "filed",
+   "source": "city",
+   "date": "2026-02-25",
+   "project": "city-b2602760bldr",
+   "name": "380 E 8th Ave Duplex",
+   "neighborhood": "East Central",
+   "stage": "Under Construction",
+   "homes": 2,
+   "text": "Building permit filed for 380 E 8th Ave Duplex, two homes in East Central."
+  },
+  {
+   "id": "filed:city-b2602644bldc:2026-02-24",
+   "kind": "filed",
+   "source": "city",
+   "date": "2026-02-24",
+   "project": "city-b2602644bldc",
+   "name": "Cancer Can't Lodge",
+   "neighborhood": "West Central",
+   "stage": "Approved",
+   "homes": 10,
+   "text": "Building permit filed for Cancer Can’t Lodge, 10 homes in West Central."
+  },
+  {
+   "id": "filed:city-b25m0091pdev:2026-02-12",
+   "kind": "filed",
+   "source": "city",
+   "date": "2026-02-12",
+   "project": "city-b25m0091pdev",
+   "name": "Moody Apartments",
+   "neighborhood": "Southgate",
+   "stage": "Approved",
+   "homes": 24,
+   "text": "Building permit filed for Moody Apartments, 24 homes in Southgate."
+  },
+  {
+   "id": "predev:city-b26m0015pdev:2026-02-11",
+   "kind": "predev",
+   "source": "city",
+   "date": "2026-02-11",
+   "project": "city-b26m0015pdev",
+   "name": "1611 W 9th Sixplexes",
+   "neighborhood": "Cliff-Cannon",
+   "stage": "Applied",
+   "homes": 12,
+   "text": "Pre-development conference filed for 1611 W 9th Sixplexes, 12 homes in Cliff-Cannon."
+  },
+  {
+   "id": "predev:city-b2500228bldc:2026-02-10",
+   "kind": "predev",
+   "source": "city",
+   "date": "2026-02-10",
+   "project": "city-b2500228bldc",
+   "name": "Buth Townhouses",
+   "neighborhood": "Hillyard",
+   "stage": "Under Construction",
+   "homes": null,
+   "text": "Pre-development conference filed for Buth Townhouses in Hillyard."
+  },
+  {
+   "id": "council:city-b25m0061pdev:2026-02-02:mfte",
+   "kind": "council",
+   "source": "council",
+   "date": "2026-02-02",
+   "project": "city-b25m0061pdev",
+   "name": "Courtland Cottages",
+   "neighborhood": "North Hill",
+   "stage": "Pre-Application",
+   "homes": null,
+   "text": "City Council approved a multifamily tax exemption (MFTE) contract for Courtland Cottages in North Hill.",
+   "program": "mfte"
+  },
+  {
+   "id": "predev:city-b26m0006pdev:2026-01-23",
+   "kind": "predev",
+   "source": "city",
+   "date": "2026-01-23",
+   "project": "city-b26m0006pdev",
+   "name": "Cleveland Townhomes",
+   "neighborhood": "Logan",
+   "stage": "Pre-Application",
+   "homes": null,
+   "text": "Pre-development conference filed for Cleveland Townhomes in Logan."
+  },
+  {
+   "id": "filed:city-b25m0096pdev:2026-01-23",
+   "kind": "filed",
+   "source": "city",
+   "date": "2026-01-23",
+   "project": "city-b25m0096pdev",
+   "name": "Falls Ave Multifamily",
+   "neighborhood": "West Central",
+   "stage": "Under Construction",
+   "homes": 12,
+   "text": "First of two building permits filed for Falls Ave Multifamily, 12 homes in West Central.",
+   "of": 2
+  },
+  {
+   "id": "filed:city-b2600937bldc:2026-01-21",
+   "kind": "filed",
+   "source": "city",
+   "date": "2026-01-21",
+   "project": "city-b2600937bldc",
+   "name": "Norman/Jefferson Mixed-Use Conversion",
+   "neighborhood": "Riverside",
+   "stage": "Applied",
+   "homes": 40,
+   "text": "Building permit filed for Norman/Jefferson Mixed-Use Conversion, 40 homes in Riverside."
+  },
+  {
+   "id": "filed:city-b2600702bldr:2026-01-16",
+   "kind": "filed",
+   "source": "city",
+   "date": "2026-01-16",
+   "project": "city-b2600702bldr",
+   "name": "6127 N Howard St Duplex",
+   "neighborhood": "North Hill",
+   "stage": "Under Construction",
+   "homes": 2,
+   "text": "Building permit filed for 6127 N Howard St Duplex, two homes in North Hill."
+  },
+  {
+   "id": "filed:city-b2600511bldc:2026-01-13",
+   "kind": "filed",
+   "source": "city",
+   "date": "2026-01-13",
+   "project": "city-b2600511bldc",
+   "name": "Great Northern Flats Apartments",
+   "neighborhood": "Hillyard",
+   "stage": "Approved",
+   "homes": 29,
+   "text": "Building permit filed for Great Northern Flats Apartments, 29 homes in Hillyard."
+  },
+  {
+   "id": "filed:city-b2600346bldc:2026-01-09",
+   "kind": "filed",
+   "source": "city",
+   "date": "2026-01-09",
+   "project": "city-b2600346bldc",
+   "name": "The Riverview Heights",
+   "neighborhood": "Logan",
+   "stage": "Approved",
+   "homes": 82,
+   "text": "Building permit filed for The Riverview Heights, 82 homes in Logan."
+  }
+ ],
+ "tally": {
+  "days": 28,
+  "from": "2026-11-10",
+  "permitted": 33,
+  "finished": 22,
+  "filed": 30,
+  "proposals": 0,
+  "stories": 2,
+  "covered": 3
+ },
+ "projects": {
+  "city-b2322189bldc": {
+   "name": "NODO Sinto",
+   "stage": "Under Construction",
+   "homes": 24,
+   "neighborhood": "Emerson/Garfield"
+  },
+  "city-b2400924bldc": {
+   "name": "NODO Normandie",
+   "stage": "Under Construction",
+   "homes": 236,
+   "neighborhood": "Emerson/Garfield"
+  },
+  "city-b2406546bldc": {
+   "name": "The Vistas Townhomes - Phase 3",
+   "stage": "Complete",
+   "homes": 43,
+   "neighborhood": "Hillyard"
+  },
+  "city-b2604501bldc": {
+   "name": "Bethany Apartments",
+   "stage": "Complete",
+   "homes": 22,
+   "neighborhood": "Lincoln Heights"
+  },
+  "city-b2604790bldr": {
+   "name": "3321 W 4th Ave Duplex",
+   "stage": "Under Construction",
+   "homes": 2,
+   "neighborhood": "West Hills"
+  },
+  "city-b2606433bldr": {
+   "name": "2020 E Francis Ave Duplex",
+   "stage": "Under Construction",
+   "homes": 2,
+   "neighborhood": "Whitman"
+  },
+  "city-b26m0015pdev": {
+   "name": "1611 W 9th Sixplexes",
+   "stage": "Applied",
+   "homes": 12,
+   "neighborhood": "Cliff-Cannon"
+  },
+  "city-b25m0112pdev": {
+   "name": "Ruby St Townhouses",
+   "stage": "Under Construction",
+   "neighborhood": "Nevada Heights"
+  },
+  "city-b2616976bldr": {
+   "name": "4332 W Indian Trail Rd Duplex",
+   "stage": "Approved",
+   "homes": 2,
+   "neighborhood": "Balboa/South Indian Trail"
+  },
+  "city-b26m0039pdev": {
+   "name": "2nd Ave Apartments",
+   "stage": "Applied",
+   "homes": 18,
+   "neighborhood": "Browne's Addition"
+  },
+  "city-b2609463bldr": {
+   "name": "8514 N Orchard Ct Duplex",
+   "stage": "Under Construction",
+   "homes": 2,
+   "neighborhood": "Five Mile Prairie"
+  },
+  "city-b2617887bldr": {
+   "name": "5204 S Falcon Point Ct House + ADU",
+   "stage": "Applied",
+   "homes": 2,
+   "neighborhood": "Latah/Hangman"
+  },
+  "city-b26m0112pdev": {
+   "name": "924 N Perry Multifamily",
+   "stage": "Pre-Application",
+   "homes": 4,
+   "neighborhood": "Chief Garry Park"
+  },
+  "city-b26m0109pdev": {
+   "name": "Cook St Sixplex",
+   "stage": "Pre-Application",
+   "homes": 6,
+   "neighborhood": "Bemiss"
+  },
+  "city-b26m0104pdev": {
+   "name": "Scott Townhomes",
+   "stage": "Pre-Application",
+   "homes": 12,
+   "neighborhood": "East Central"
+  },
+  "city-b2615612bldr": {
+   "name": "2502 W Courtland Ave Duplex",
+   "stage": "Applied",
+   "homes": 2,
+   "neighborhood": "Audubon/Downriver"
+  },
+  "city-b25m0093pdev": {
+   "name": "Walter Fourplex",
+   "stage": "Applied",
+   "homes": 4,
+   "neighborhood": "Lincoln Heights"
+  },
+  "city-b2615342bldc": {
+   "name": "Ben Burr Townhomes",
+   "stage": "Applied",
+   "homes": 11,
+   "neighborhood": "East Central"
+  },
+  "city-b26m0099pdev": {
+   "name": "4111 Longfellow Multifamily",
+   "stage": "Pre-Application",
+   "neighborhood": "Hillyard"
+  },
+  "city-b26m0095pdev": {
+   "name": "4406 W Indian Trail Multifamily",
+   "stage": "Pre-Application",
+   "neighborhood": "Balboa/South Indian Trail"
+  },
+  "city-b26m0097pdev": {
+   "name": "Riverview Apartments",
+   "stage": "Pre-Application",
+   "neighborhood": "Chief Garry Park"
+  },
+  "city-b2614510bldc": {
+   "name": "Hamilton Triplex",
+   "stage": "Applied",
+   "homes": 3,
+   "neighborhood": "Logan"
+  },
+  "city-b2614022bldc": {
+   "name": "3199 E 10th Ave Townhouses",
+   "stage": "Applied",
+   "homes": 3,
+   "neighborhood": "East Central"
+  },
+  "city-b26m0091pdev": {
+   "name": "F Street Multifamily",
+   "stage": "Pre-Application",
+   "neighborhood": "Five Mile Prairie"
+  },
+  "city-b2609293bldr": {
+   "name": "Decatur Ave & Adams St Townhomes",
+   "stage": "Under Construction",
+   "homes": 2,
+   "neighborhood": "North Hill"
+  },
+  "B26M0088PDEV": {
+   "name": "Northpointe Assisted Living",
+   "stage": "Pre-Application",
+   "neighborhood": "Country Homes"
+  },
+  "city-b2600702bldr": {
+   "name": "6127 N Howard St Duplex",
+   "stage": "Under Construction",
+   "homes": 2,
+   "neighborhood": "North Hill"
+  },
+  "city-b2605678bldr": {
+   "name": "Duplex in Logan",
+   "stage": "Under Construction",
+   "homes": 2,
+   "neighborhood": "Logan"
+  },
+  "city-b25m0094pdev": {
+   "name": "619 S Cedar Apartments",
+   "stage": "Under Construction",
+   "homes": 20,
+   "neighborhood": "Cliff-Cannon"
+  },
+  "city-b2515401bldc": {
+   "name": "1st Avenue Fourplex",
+   "stage": "Under Construction",
+   "homes": 8,
+   "neighborhood": "East Central"
+  },
+  "hand-legacy-co-khinda-apartments": {
+   "name": "Legacy CO Khinda Apartments",
+   "stage": "Approved",
+   "homes": 3,
+   "neighborhood": "Nevada Heights"
+  },
+  "city-b2600346bldc": {
+   "name": "The Riverview Heights",
+   "stage": "Approved",
+   "homes": 82,
+   "neighborhood": "Logan"
+  },
+  "B2610856BLDC": {
+   "name": "Kendall Yards Podium",
+   "stage": "Applied",
+   "homes": 200,
+   "neighborhood": "Kendall Yards"
+  },
+  "B26M0075PDEV": {
+   "name": "College Avenue Townhomes",
+   "stage": "Pre-Application",
+   "homes": 4,
+   "neighborhood": "West Central"
+  },
+  "B26M0062PDEV": {
+   "name": "Lincoln Street Lofts",
+   "stage": "Pre-Application",
+   "homes": 10,
+   "neighborhood": "Riverside (Downtown)"
+  },
+  "city-b2602761bldr": {
+   "name": "2226 W York Ave Duplex",
+   "stage": "Under Construction",
+   "homes": 2,
+   "neighborhood": "Emerson/Garfield"
+  },
+  "B2609576BLDC": {
+   "name": "Cora Townhomes A",
+   "stage": "Applied",
+   "homes": 4,
+   "neighborhood": "Emerson-Garfield"
+  },
+  "B2609573BLDC": {
+   "name": "Cora Townhomes B",
+   "stage": "Applied",
+   "homes": 4,
+   "neighborhood": "Emerson-Garfield"
+  },
+  "B2609572BLDC": {
+   "name": "Cora Townhomes C",
+   "stage": "Applied",
+   "homes": 4,
+   "neighborhood": "Emerson-Garfield"
+  },
+  "city-b2604346bldr": {
+   "name": "3116 W 18th Ave Duplex",
+   "stage": "Under Construction",
+   "homes": 2,
+   "neighborhood": "Grandview/Thorpe"
+  },
+  "city-b2602760bldr": {
+   "name": "380 E 8th Ave Duplex",
+   "stage": "Under Construction",
+   "homes": 2,
+   "neighborhood": "East Central"
+  },
+  "B26M0063PDEV": {
+   "name": "Broadway 1 & 2",
+   "stage": "Pre-Application",
+   "homes": 16,
+   "neighborhood": "West Central"
+  },
+  "B26M0060PDEV": {
+   "name": "Regal Infill",
+   "stage": "Pre-Application",
+   "homes": 18,
+   "neighborhood": "Lincoln Heights"
+  },
+  "city-b26m0061pdev": {
+   "name": "Old Fort Dr Duplex Split",
+   "stage": "Pre-Application",
+   "homes": 2,
+   "neighborhood": "Northwest"
+  },
+  "city-b2506988bldc": {
+   "name": "South Pittsburg Fourplex",
+   "stage": "Under Construction",
+   "homes": 4,
+   "neighborhood": "East Central"
+  },
+  "B2607616BLDC": {
+   "name": "MHIG Sinto Multi-Family",
+   "stage": "Under Construction",
+   "homes": 9,
+   "neighborhood": "North Central"
+  },
+  "city-b25m0096pdev": {
+   "name": "Falls Ave Multifamily",
+   "stage": "Under Construction",
+   "homes": 12,
+   "neighborhood": "West Central"
+  },
+  "city-b26m0055pdev": {
+   "name": "Denver St Apartments",
+   "stage": "Pre-Application",
+   "homes": 6,
+   "neighborhood": "East Central"
+  },
+  "mfte-2002-n-monroe-st": {
+   "name": "2002 N Monroe St Multifamily",
+   "stage": "Pre-Application",
+   "homes": 43,
+   "neighborhood": "Emerson/Garfield"
+  },
+  "B2607178BLDC": {
+   "name": "Timberline Multi-Family",
+   "stage": "Applied",
+   "homes": 29,
+   "neighborhood": "Southgate"
+  },
+  "B2606909BLDC": {
+   "name": "The Threshold",
+   "stage": "Applied",
+   "homes": 43,
+   "neighborhood": "South Perry"
+  },
+  "city-b26m0050pdev": {
+   "name": "Delaney Two-Home Development",
+   "stage": "Pre-Application",
+   "homes": 2,
+   "neighborhood": "Peaceful Valley"
+  },
+  "B2606311BLDC": {
+   "name": "37 E Everett Triplex",
+   "stage": "Under Construction",
+   "homes": 3,
+   "neighborhood": "Northtown"
+  },
+  "city-b26m0044pdev": {
+   "name": "Desmet Student Housing",
+   "stage": "Pre-Application",
+   "homes": 9,
+   "neighborhood": "Logan"
+  },
+  "city-b26m0032pdev": {
+   "name": "E Sharp Unit Lot Subdivision",
+   "stage": "Pre-Application",
+   "neighborhood": "Chief Garry Park"
+  },
+  "city-b2603688bldc": {
+   "name": "Tremmel Apartments Myrtle 8",
+   "stage": "Applied",
+   "homes": 8,
+   "neighborhood": "East Central"
+  },
+  "city-b26m0029pdev": {
+   "name": "Maxwell Apartments",
+   "stage": "Pre-Application",
+   "homes": 24,
+   "neighborhood": "West Central"
+  },
+  "city-b26m0022pdev": {
+   "name": "1320 W 12th Ave Fourplex",
+   "stage": "Pre-Application",
+   "homes": 4,
+   "neighborhood": "Cliff-Cannon"
+  },
+  "city-b25m0073pdev": {
+   "name": "Pacific Ave Duplexes",
+   "stage": "Pre-Application",
+   "homes": 8,
+   "neighborhood": "Browne's Addition"
+  },
+  "city-b2602644bldc": {
+   "name": "Cancer Can't Lodge",
+   "stage": "Approved",
+   "homes": 10,
+   "neighborhood": "West Central"
+  },
+  "city-b25m0091pdev": {
+   "name": "Moody Apartments",
+   "stage": "Approved",
+   "homes": 24,
+   "neighborhood": "Southgate"
+  },
+  "city-b26m0006pdev": {
+   "name": "Cleveland Townhomes",
+   "stage": "Pre-Application",
+   "neighborhood": "Logan"
+  },
+  "city-b2600937bldc": {
+   "name": "Norman/Jefferson Mixed-Use Conversion",
+   "stage": "Applied",
+   "homes": 40,
+   "neighborhood": "Riverside"
+  },
+  "city-b2511997bldc": {
+   "name": "10th Avenue Fourplexes Phase 2",
+   "stage": "Under Construction",
+   "homes": 24,
+   "neighborhood": "East Central"
+  },
+  "city-b2600511bldc": {
+   "name": "Great Northern Flats Apartments",
+   "stage": "Approved",
+   "homes": 29,
+   "neighborhood": "Hillyard"
+  },
+  "city-b2517162bldr": {
+   "name": "3196 E 10th Ave Duplex",
+   "stage": "Complete",
+   "homes": 2,
+   "neighborhood": "East Central"
+  },
+  "city-b2500228bldc": {
+   "name": "Buth Townhouses",
+   "stage": "Under Construction",
+   "neighborhood": "Hillyard"
+  },
+  "city-b25m0061pdev": {
+   "name": "Courtland Cottages",
+   "stage": "Pre-Application",
+   "neighborhood": "North Hill"
+  },
+  "city-b25m0010pdev": {
+   "name": "NEPDA Mixed-Use (Apartments over Daycare)",
+   "stage": "Pre-Application",
+   "homes": 30,
+   "neighborhood": "Hillyard"
+  }
+ },
+ "held": []
+}
