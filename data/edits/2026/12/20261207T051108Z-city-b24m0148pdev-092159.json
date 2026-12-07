@@ -1,0 +1,22 @@
+{
+  "project": "city-b24m0148pdev",
+  "permits": [
+    "B24M0148PDEV"
+  ],
+  "at": "2026-12-07T05:11:08Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "description": "Removal of an existing residence to construct two new townhouse buildings with parking. One building would have one unit, and the other would have five.",
+    "units": 6,
+    "stories": 3,
+    "architect": "PRESS Architecture"
+  },
+  "was": {
+    "description": "Removal of an existing residence to construct two new townhouses with parking.",
+    "units": null,
+    "stories": null,
+    "architect": null
+  },
+  "unset": [],
+  "note": ""
+}
