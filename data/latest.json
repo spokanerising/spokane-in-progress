@@ -17,6 +17,9 @@
    ],
    "roundup": true,
    "source": "news",
+   "thread": [
+    "filed:city-b2618273bldc:2026-11-12"
+   ],
    "url": "https://spokesman.com/stories/2026/dec/06/the-dirt-marijuana-dispensary-to-replace-enterpris"
   },
   {
@@ -46,6 +49,9 @@
    ],
    "roundup": true,
    "source": "news",
+   "thread": [
+    "predev:city-b26m0112pdev:2026-11-05"
+   ],
    "url": "https://spokesman.com/stories/2026/nov/29/the-dirt-riverfront-apartments-planned"
   },
   {
@@ -77,9 +83,15 @@
    ],
    "roundup": true,
    "source": "news",
+   "thread": [
+    "filed:city-b26m0117pdev:2026-10-14",
+    "predev:city-b26m0111pdev:2026-11-05",
+    "predev:city-b26m0117pdev:2026-11-11"
+   ],
    "url": "https://spokesman.com/stories/2026/nov/19/the-dirt-catholic-charities-to-renovate-downtown-b"
   },
   {
+   "context": "The largest pre-development conference filed since Frequency Apartments (156 homes) in April.",
    "date": "2026-11-18",
    "homes": 24,
    "id": "predev:city-b26m0119pdev:2026-11-18",
@@ -92,6 +104,7 @@
    "text": "Pre-development conference filed for UDV 1st Ave, 24 homes in East Central."
   },
   {
+   "context": "Issued 5 months after its first permit was filed.",
    "date": "2026-11-18",
    "homes": 9,
    "id": "issued:city-b2607616bldc:2026-11-18",
@@ -116,6 +129,7 @@
    "text": "Building permit filed for Two 9th Avenue Sixplexes, 12 homes in Cliff-Cannon."
   },
   {
+   "context": "Issued 2 months after its first permit was filed.",
    "date": "2026-11-17",
    "homes": 2,
    "id": "issued:city-b2616976bldr:2026-11-17",
@@ -128,6 +142,7 @@
    "text": "Building permit issued for 4332 W Indian Trail Rd Duplex, two homes in Balboa/South Indian Trail."
   },
   {
+   "context": "Issued 7 months after its first permit was filed.",
    "date": "2026-11-16",
    "homes": 22,
    "id": "issued:city-b2604501bldc:2026-11-16",
@@ -140,6 +155,7 @@
    "text": "Building permit issued for 3203 E 27th Ave, 22 homes in Lincoln Heights."
   },
   {
+   "context": "The first housing permit filed in Browne’s Addition in 2026.",
    "date": "2026-11-12",
    "homes": 18,
    "id": "filed:city-b26m0039pdev:2026-11-12",
@@ -155,6 +171,7 @@
    "date": "2026-11-12",
    "homes": 4,
    "id": "filed:city-b2618273bldc:2026-11-12",
+   "inThread": "news:https://spokesman.com/stories/2026/dec/06/the-dirt-marijuana-dispensary-to-replace-enterpris",
    "kind": "filed",
    "name": "Garnet 4-Plex",
    "neighborhood": "Minnehaha",
@@ -179,6 +196,7 @@
    "date": "2026-11-11",
    "homes": 6,
    "id": "predev:city-b26m0117pdev:2026-11-11",
+   "inThread": "news:https://spokesman.com/stories/2026/nov/19/the-dirt-catholic-charities-to-renovate-downtown-b",
    "kind": "predev",
    "name": "Riverside Village",
    "neighborhood": "Balboa/South Indian Trail",
@@ -234,6 +252,7 @@
    "date": "2026-11-05",
    "homes": 4,
    "id": "predev:city-b26m0112pdev:2026-11-05",
+   "inThread": "news:https://spokesman.com/stories/2026/nov/29/the-dirt-riverfront-apartments-planned",
    "kind": "predev",
    "name": "Perry Street Fourplex",
    "neighborhood": "Chief Garry Park",
@@ -246,6 +265,7 @@
    "date": "2026-11-05",
    "homes": null,
    "id": "predev:city-b26m0111pdev:2026-11-05",
+   "inThread": "news:https://spokesman.com/stories/2026/nov/19/the-dirt-catholic-charities-to-renovate-downtown-b",
    "kind": "predev",
    "name": "Rud Mixed Use Building",
    "neighborhood": "West Central",
@@ -267,6 +287,7 @@
    "text": "Building permit filed for 5204 S Falcon Point Ct House + ADU, two homes in Latah/Hangman."
   },
   {
+   "context": "The first pre-development conference filed in Bemiss in 2026.",
    "date": "2026-10-26",
    "homes": 6,
    "id": "predev:city-b26m0109pdev:2026-10-26",
@@ -309,12 +330,18 @@
    ],
    "roundup": true,
    "source": "news",
+   "thread": [
+    "predev:city-b26m0099pdev:2026-09-25",
+    "filed:city-b2615342bldc:2026-09-28"
+   ],
    "url": "https://spokesman.com/stories/2026/oct/15/the-dirt-project-seeks-to-build-11-townhomes-near-"
   },
   {
+   "context": "The first housing permit filed in Balboa/South Indian Trail in 2026.",
    "date": "2026-10-14",
    "homes": 6,
    "id": "filed:city-b26m0117pdev:2026-10-14",
+   "inThread": "news:https://spokesman.com/stories/2026/nov/19/the-dirt-catholic-charities-to-renovate-downtown-b",
    "kind": "filed",
    "name": "Riverside Village",
    "neighborhood": "Balboa/South Indian Trail",
@@ -339,9 +366,13 @@
    ],
    "roundup": true,
    "source": "news",
+   "thread": [
+    "predev:city-b26m0087pdev:2026-08-19"
+   ],
    "url": "https://spokesman.com/stories/2026/oct/04/the-dirt-ohana-dance-secure-land-for-studio"
   },
   {
+   "context": "The first housing permit filed in Audubon/Downriver in 2026.",
    "date": "2026-10-01",
    "homes": 2,
    "id": "filed:city-b2615612bldr:2026-10-01",
@@ -370,6 +401,7 @@
    "date": "2026-09-28",
    "homes": 11,
    "id": "filed:city-b2615342bldc:2026-09-28",
+   "inThread": "news:https://spokesman.com/stories/2026/oct/15/the-dirt-project-seeks-to-build-11-townhomes-near-",
    "kind": "filed",
    "name": "Ben Burr Townhomes",
    "neighborhood": "East Central",
@@ -419,12 +451,17 @@
    ],
    "roundup": true,
    "source": "news",
+   "thread": [
+    "filed:city-b2614510bldc:2026-09-15"
+   ],
    "url": "https://spokesman.com/stories/2026/sep/27/the-dirt-planet-fitness-coming-to-south-hill-matt-"
   },
   {
+   "context": "The first pre-development conference filed in Hillyard in 2026.",
    "date": "2026-09-25",
    "homes": 4,
    "id": "predev:city-b26m0099pdev:2026-09-25",
+   "inThread": "news:https://spokesman.com/stories/2026/oct/15/the-dirt-project-seeks-to-build-11-townhomes-near-",
    "kind": "predev",
    "name": "4111 Longfellow Multifamily",
    "neighborhood": "Hillyard",
@@ -450,12 +487,16 @@
    ],
    "roundup": true,
    "source": "news",
+   "thread": [
+    "predev:city-b26m0097pdev:2026-09-16"
+   ],
    "url": "https://spokesman.com/stories/2026/sep/20/the-dirt-apartment-units-planned-near-spokane-rive"
   },
   {
    "date": "2026-09-16",
    "homes": 3,
    "id": "predev:city-b26m0097pdev:2026-09-16",
+   "inThread": "news:https://spokesman.com/stories/2026/sep/20/the-dirt-apartment-units-planned-near-spokane-rive",
    "kind": "predev",
    "name": "Riverview Apartments",
    "neighborhood": "Chief Garry Park",
@@ -465,6 +506,7 @@
    "text": "Pre-development conference filed for Riverview Apartments, three homes in Chief Garry Park."
   },
   {
+   "context": "The first pre-development conference filed in Balboa/South Indian Trail in 2026.",
    "date": "2026-09-16",
    "homes": 6,
    "id": "predev:city-b26m0095pdev:2026-09-16",
@@ -480,6 +522,7 @@
    "date": "2026-09-15",
    "homes": 3,
    "id": "filed:city-b2614510bldc:2026-09-15",
+   "inThread": "news:https://spokesman.com/stories/2026/sep/27/the-dirt-planet-fitness-coming-to-south-hill-matt-",
    "kind": "filed",
    "name": "Hamilton Triplex",
    "neighborhood": "Logan",
@@ -503,6 +546,9 @@
    ],
    "roundup": true,
    "source": "news",
+   "thread": [
+    "predev:city-b26m0088pdev:2026-08-27"
+   ],
    "url": "https://spokesman.com/stories/2026/sep/13/the-dirt-assisted-living-facility-planned-for-newp"
   },
   {
@@ -518,6 +564,7 @@
    "text": "Building permit filed for 3199 E 10th Ave Townhouses, three homes in East Central."
   },
   {
+   "context": "The first pre-development conference filed in Five Mile Prairie in 2026.",
    "date": "2026-09-03",
    "homes": 8,
    "id": "predev:city-b26m0091pdev:2026-09-03",
@@ -530,9 +577,11 @@
    "text": "Pre-development conference filed for F Street Multifamily, eight homes in Five Mile Prairie."
   },
   {
+   "context": "The first pre-development conference filed in Shiloh Hills in 2026.",
    "date": "2026-08-27",
    "homes": null,
    "id": "predev:city-b26m0088pdev:2026-08-27",
+   "inThread": "news:https://spokesman.com/stories/2026/sep/13/the-dirt-assisted-living-facility-planned-for-newp",
    "kind": "predev",
    "name": "Northpointe Assisted Living",
    "neighborhood": "Shiloh Hills",
@@ -542,9 +591,11 @@
    "text": "Pre-development conference filed for Northpointe Assisted Living in Shiloh Hills."
   },
   {
+   "context": "The first pre-development conference filed in Minnehaha in 2026.",
    "date": "2026-08-19",
    "homes": 4,
    "id": "predev:city-b26m0087pdev:2026-08-19",
+   "inThread": "news:https://spokesman.com/stories/2026/oct/04/the-dirt-ohana-dance-secure-land-for-studio",
    "kind": "predev",
    "name": "Montgomery Duplexes",
    "neighborhood": "Minnehaha",
@@ -566,6 +617,7 @@
    "text": "Building permit filed for Frequency Apartments, 156 homes in Southgate."
   },
   {
+   "context": "Issued 6 months after its first permit was filed.",
    "date": "2026-07-30",
    "homes": 2,
    "id": "issued:city-b2600702bldr:2026-07-30",
@@ -578,6 +630,7 @@
    "text": "Building permit issued for 6127 N Howard Duplex, two homes in North Hill."
   },
   {
+   "context": "Issued 9 months after its first permit was filed.",
    "date": "2026-07-28",
    "homes": 3,
    "id": "issued:city-b2604527bldc:2026-07-28",
@@ -590,6 +643,7 @@
    "text": "Building permit issued for 12th Ave basement COU to 4th Unit, three homes in Cliff-Cannon."
   },
   {
+   "context": "Issued 10 months after its first permit was filed.",
    "date": "2026-07-28",
    "homes": 20,
    "id": "issued:city-b25m0094pdev:2026-07-28",
@@ -602,6 +656,7 @@
    "text": "Building permit issued for 619 S Cedar Apartments, 20 homes in Cliff-Cannon."
   },
   {
+   "context": "Issued 11 days after its first permit was filed.",
    "date": "2026-07-27",
    "homes": 3,
    "id": "issued:city-b2610907bldc:2026-07-27",
@@ -614,6 +669,7 @@
    "text": "Building permit issued for Legacy CO Khinda Apartments, three homes in Nevada Heights."
   },
   {
+   "context": "Issued a year and 3 months after its first permit was filed.",
    "date": "2026-07-27",
    "homes": 82,
    "id": "issued:city-b25m0044pdev:2026-07-27",
@@ -626,6 +682,7 @@
    "text": "Building permit issued for Riverview Heights, 82 homes in Logan."
   },
   {
+   "context": "Issued 10 months after its first permit was filed.",
    "date": "2026-07-27",
    "homes": 8,
    "id": "issued:city-b2515401bldc:2026-07-27",
@@ -653,6 +710,9 @@
     "city-b2610856bldc"
    ],
    "source": "news",
+   "thread": [
+    "filed:city-b2610856bldc:2026-07-16"
+   ],
    "url": "https://spokesman.com/stories/2026/jul/22/large-apartment-building-planned-for-construction-"
   },
   {
@@ -683,6 +743,9 @@
    ],
    "roundup": true,
    "source": "news",
+   "thread": [
+    "filed:city-b25m0014pdev:2026-06-24"
+   ],
    "url": "https://spokesman.com/stories/2026/jul/19/the-dirt-townhomes-planned-for-cora-avenue"
   },
   {
@@ -698,9 +761,11 @@
    "text": "Building permit filed for Legacy CO Khinda Apartments, three homes in Nevada Heights."
   },
   {
+   "context": "The largest housing permit filed in 2026.",
    "date": "2026-07-16",
    "homes": 200,
    "id": "filed:city-b2610856bldc:2026-07-16",
+   "inThread": "news:https://spokesman.com/stories/2026/jul/22/large-apartment-building-planned-for-construction-",
    "kind": "filed",
    "name": "Kendall Yards Podium",
    "neighborhood": "West Central",
@@ -736,6 +801,9 @@
    ],
    "roundup": true,
    "source": "news",
+   "thread": [
+    "predev:city-b26m0063pdev:2026-05-29"
+   ],
    "url": "https://spokesman.com/stories/2026/jul/05/the-dirt-nurse-dormitory-planned-for-downtown-spok"
   },
   {
@@ -755,6 +823,7 @@
    "date": "2026-06-24",
    "homes": 12,
    "id": "filed:city-b25m0014pdev:2026-06-24",
+   "inThread": "news:https://spokesman.com/stories/2026/jul/19/the-dirt-townhomes-planned-for-cora-avenue",
    "kind": "filed",
    "name": "Cora Townhomes",
    "neighborhood": "Emerson/Garfield",
@@ -828,9 +897,13 @@
    ],
    "roundup": true,
    "source": "news",
+   "thread": [
+    "predev:city-b26m0055pdev:2026-05-20"
+   ],
    "url": "https://spokesman.com/stories/2026/jun/07/the-dirt-historic-spokane-schoolhouse-to-see-new-l"
   },
   {
+   "context": "Issued 2 months after its first permit was filed.",
    "date": "2026-06-01",
    "homes": 2,
    "id": "issued:city-b2604346bldr:2026-06-01",
@@ -843,6 +916,7 @@
    "text": "Building permit issued for 3116 W 18th Ave Duplex, two homes in Grandview/Thorpe."
   },
   {
+   "context": "Issued 7 months after its first permit was filed.",
    "date": "2026-06-01",
    "homes": 2,
    "id": "issued:city-b2517162bldr:2026-06-01",
@@ -882,12 +956,16 @@
    ],
    "roundup": true,
    "source": "news",
+   "thread": [
+    "council:mfte-2002-n-monroe-st:2026-05-18:mfte"
+   ],
    "url": "https://spokesman.com/stories/2026/may/31/the-dirt-new-apartment-building-planned-for-garlan"
   },
   {
    "date": "2026-05-29",
    "homes": 16,
    "id": "predev:city-b26m0063pdev:2026-05-29",
+   "inThread": "news:https://spokesman.com/stories/2026/jul/05/the-dirt-nurse-dormitory-planned-for-downtown-spok",
    "kind": "predev",
    "name": "Broadway 1 & 2",
    "neighborhood": "West Central",
@@ -947,6 +1025,10 @@
    ],
    "roundup": true,
    "source": "news",
+   "thread": [
+    "council:city-b2607178bldc:2026-02-25:mfte",
+    "filed:city-b2607178bldc:2026-05-14"
+   ],
    "url": "https://spokesman.com/stories/2026/may/24/the-dirt-apartment-building-planned-for-south-hill"
   },
   {
@@ -965,6 +1047,7 @@
    "date": "2026-05-20",
    "homes": 6,
    "id": "predev:city-b26m0055pdev:2026-05-20",
+   "inThread": "news:https://spokesman.com/stories/2026/jun/07/the-dirt-historic-spokane-schoolhouse-to-see-new-l",
    "kind": "predev",
    "name": "Denver St Apartments",
    "neighborhood": "East Central",
@@ -990,6 +1073,7 @@
    "date": "2026-05-18",
    "homes": 43,
    "id": "council:mfte-2002-n-monroe-st:2026-05-18:mfte",
+   "inThread": "news:https://spokesman.com/stories/2026/may/31/the-dirt-new-apartment-building-planned-for-garlan",
    "kind": "council",
    "name": "2002 N Monroe St Multifamily",
    "neighborhood": "Emerson/Garfield",
@@ -1014,6 +1098,9 @@
    ],
    "roundup": true,
    "source": "news",
+   "thread": [
+    "filed:city-b25m0097pdev:2026-05-11"
+   ],
    "url": "https://spokesman.com/stories/2026/may/17/the-dirt-four-story-apartments-planned-near-libert"
   },
   {
@@ -1033,6 +1120,7 @@
    "date": "2026-05-14",
    "homes": 29,
    "id": "filed:city-b2607178bldc:2026-05-14",
+   "inThread": "news:https://spokesman.com/stories/2026/may/24/the-dirt-apartment-building-planned-for-south-hill",
    "kind": "filed",
    "name": "Timberline Multi-Family",
    "neighborhood": "Southgate",
@@ -1057,6 +1145,7 @@
    "date": "2026-05-11",
    "homes": 43,
    "id": "filed:city-b25m0097pdev:2026-05-11",
+   "inThread": "news:https://spokesman.com/stories/2026/may/17/the-dirt-four-story-apartments-planned-near-libert",
    "kind": "filed",
    "name": "The Threshold",
    "neighborhood": "East Central",
@@ -1106,6 +1195,10 @@
    ],
    "roundup": true,
    "source": "news",
+   "thread": [
+    "filed:city-b25m0112pdev:2026-03-31",
+    "predev:city-b2612084elec:2026-04-09"
+   ],
    "url": "https://spokesman.com/stories/2026/may/01/the-dirt-maddies-place-plans-overhaul-of-campus-de"
   },
   {
@@ -1137,6 +1230,10 @@
    ],
    "roundup": true,
    "source": "news",
+   "thread": [
+    "filed:city-b25m0094pdev:2026-03-17",
+    "predev:city-b26m0034pdev:2026-03-27"
+   ],
    "url": "https://spokesman.com/stories/2026/apr/26/the-dirt-mckinley-school-conversion-project-resurf"
   },
   {
@@ -1193,6 +1290,9 @@
    ],
    "roundup": true,
    "source": "news",
+   "thread": [
+    "filed:city-b25m0048pdev:2026-04-02"
+   ],
    "url": "https://spokesman.com/stories/2026/apr/16/the-dirt-from-beauty-to-bowling-downtown-hair-scho"
   },
   {
@@ -1208,6 +1308,7 @@
    "text": "Pre-development conference filed for Desmet Student Housing, four homes in North Hill."
   },
   {
+   "context": "Issued 11 months after its first permit was filed.",
    "date": "2026-04-10",
    "homes": 4,
    "id": "issued:city-b2506988bldc:2026-04-10",
@@ -1223,6 +1324,7 @@
    "date": "2026-04-09",
    "homes": 156,
    "id": "predev:city-b2612084elec:2026-04-09",
+   "inThread": "news:https://spokesman.com/stories/2026/may/01/the-dirt-maddies-place-plans-overhaul-of-campus-de",
    "kind": "predev",
    "name": "Frequency Apartments",
    "neighborhood": "Southgate",
@@ -1272,6 +1374,10 @@
    ],
    "roundup": true,
    "source": "news",
+   "thread": [
+    "predev:city-b26m0022pdev:2026-02-25",
+    "predev:city-b26m0029pdev:2026-03-12"
+   ],
    "url": "https://spokesman.com/stories/2026/apr/05/the-dirt-stcu-to-build-20th-spokane-county-branch"
   },
   {
@@ -1290,6 +1396,7 @@
    "date": "2026-04-02",
    "homes": 10,
    "id": "filed:city-b25m0048pdev:2026-04-02",
+   "inThread": "news:https://spokesman.com/stories/2026/apr/16/the-dirt-from-beauty-to-bowling-downtown-hair-scho",
    "kind": "filed",
    "name": "Glen Dow Mixed-Use",
    "neighborhood": "Riverside",
@@ -1327,6 +1434,7 @@
    "date": "2026-03-31",
    "homes": 7,
    "id": "filed:city-b25m0112pdev:2026-03-31",
+   "inThread": "news:https://spokesman.com/stories/2026/may/01/the-dirt-maddies-place-plans-overhaul-of-campus-de",
    "kind": "filed",
    "name": "6030 N Ruby St",
    "neighborhood": "Nevada Heights",
@@ -1351,12 +1459,16 @@
    ],
    "roundup": true,
    "source": "news",
+   "thread": [
+    "predev:city-b26m0032pdev:2026-03-18"
+   ],
    "url": "https://spokesman.com/stories/2026/mar/29/the-dirt-large-subdivision-planned-in-grandviewtho"
   },
   {
    "date": "2026-03-27",
    "homes": 29,
    "id": "predev:city-b26m0034pdev:2026-03-27",
+   "inThread": "news:https://spokesman.com/stories/2026/apr/26/the-dirt-mckinley-school-conversion-project-resurf",
    "kind": "predev",
    "name": "McKinley School Conversion",
    "neighborhood": "East Central",
@@ -1382,6 +1494,7 @@
    "date": "2026-03-18",
    "homes": 2,
    "id": "predev:city-b26m0032pdev:2026-03-18",
+   "inThread": "news:https://spokesman.com/stories/2026/mar/29/the-dirt-large-subdivision-planned-in-grandviewtho",
    "kind": "predev",
    "name": "E Sharp Unit Lot Subdivision",
    "neighborhood": "Chief Garry Park",
@@ -1419,6 +1532,7 @@
    "date": "2026-03-17",
    "homes": 20,
    "id": "filed:city-b25m0094pdev:2026-03-17",
+   "inThread": "news:https://spokesman.com/stories/2026/apr/26/the-dirt-mckinley-school-conversion-project-resurf",
    "kind": "filed",
    "name": "619 S Cedar Apartments",
    "neighborhood": "Cliff-Cannon",
@@ -1484,6 +1598,7 @@
    "date": "2026-03-12",
    "homes": 24,
    "id": "predev:city-b26m0029pdev:2026-03-12",
+   "inThread": "news:https://spokesman.com/stories/2026/apr/05/the-dirt-stcu-to-build-20th-spokane-county-branch",
    "kind": "predev",
    "name": "Maxwell Apartments",
    "neighborhood": "West Central",
@@ -1507,9 +1622,13 @@
    ],
    "roundup": true,
    "source": "news",
+   "thread": [
+    "predev:city-b26m0015pdev:2026-02-11"
+   ],
    "url": "https://spokesman.com/stories/2026/mar/11/the-dirt-tiny-home-village-slated-for-spokane"
   },
   {
+   "context": "Issued 2 years and 2 months after its first permit was filed.",
    "date": "2026-03-05",
    "homes": 10,
    "id": "issued:city-b2322426bldr:2026-03-05",
@@ -1550,12 +1669,17 @@
    ],
    "roundup": true,
    "source": "news",
+   "thread": [
+    "filed:city-b25m0091pdev:2026-02-12",
+    "filed:city-b24m0099pdev:2026-02-24"
+   ],
    "url": "https://spokesman.com/stories/2026/feb/27/the-dirt-south-hill-grocery-and-liquor-planned-for"
   },
   {
    "date": "2026-02-25",
    "homes": 4,
    "id": "predev:city-b26m0022pdev:2026-02-25",
+   "inThread": "news:https://spokesman.com/stories/2026/apr/05/the-dirt-stcu-to-build-20th-spokane-county-branch",
    "kind": "predev",
    "name": "Fourplex",
    "neighborhood": "Cliff-Cannon",
@@ -1593,6 +1717,7 @@
    "date": "2026-02-25",
    "homes": 29,
    "id": "council:city-b2607178bldc:2026-02-25:mfte",
+   "inThread": "news:https://spokesman.com/stories/2026/may/24/the-dirt-apartment-building-planned-for-south-hill",
    "kind": "council",
    "name": "Timberline Multi-Family",
    "neighborhood": "Southgate",
@@ -1630,6 +1755,7 @@
    "date": "2026-02-24",
    "homes": 20,
    "id": "filed:city-b24m0099pdev:2026-02-24",
+   "inThread": "news:https://spokesman.com/stories/2026/feb/27/the-dirt-south-hill-grocery-and-liquor-planned-for",
    "kind": "filed",
    "name": "Cancer Can't Lodge",
    "neighborhood": "West Central",
@@ -1639,6 +1765,7 @@
    "text": "Building permit filed for Cancer Can’t Lodge, 20 homes in West Central."
   },
   {
+   "context": "Issued 10 months after its first permit was filed.",
    "date": "2026-02-13",
    "homes": 48,
    "id": "issued:city-b25m0032pdev:2026-02-13",
@@ -1666,6 +1793,7 @@
    "date": "2026-02-12",
    "homes": 24,
    "id": "filed:city-b25m0091pdev:2026-02-12",
+   "inThread": "news:https://spokesman.com/stories/2026/feb/27/the-dirt-south-hill-grocery-and-liquor-planned-for",
    "kind": "filed",
    "name": "Moody Apartments",
    "neighborhood": "Southgate",
@@ -1678,6 +1806,7 @@
    "date": "2026-02-11",
    "homes": 12,
    "id": "predev:city-b26m0015pdev:2026-02-11",
+   "inThread": "news:https://spokesman.com/stories/2026/mar/11/the-dirt-tiny-home-village-slated-for-spokane",
    "kind": "predev",
    "name": "Two 9th Avenue Sixplexes",
    "neighborhood": "Cliff-Cannon",
@@ -1729,9 +1858,14 @@
    ],
    "roundup": true,
    "source": "news",
+   "thread": [
+    "filed:city-b25m0042pdev:2026-01-21",
+    "predev:city-b26m0006pdev:2026-01-23"
+   ],
    "url": "https://spokesman.com/stories/2026/feb/08/the-dirt-40-housing-units-planned-for-perry-distri"
   },
   {
+   "context": "Issued 9 months after its first permit was filed.",
    "date": "2026-02-03",
    "homes": 2,
    "id": "issued:city-b2515144bldr:2026-02-03",
@@ -1773,9 +1907,13 @@
    ],
    "roundup": true,
    "source": "news",
+   "thread": [
+    "filed:city-b25m0096pdev:2026-01-23"
+   ],
    "url": "https://spokesman.com/stories/2026/feb/01/the-dirt-infamous-apartment-building-gets-new-life"
   },
   {
+   "context": "Issued 30 days after its first permit was filed.",
    "date": "2026-01-28",
    "homes": 2,
    "id": "issued:city-b2520929bldr:2026-01-28",
@@ -1788,6 +1926,7 @@
    "text": "Building permit issued for 2311 E Hartson Duplex, two homes in East Central."
   },
   {
+   "context": "Issued a year and 10 months after its first permit was filed.",
    "date": "2026-01-27",
    "homes": 5,
    "id": "issued:city-b2419730bldc:2026-01-27",
@@ -1814,12 +1953,17 @@
    ],
    "roundup": true,
    "source": "news",
+   "thread": [
+    "filed:city-b2600511bldc:2026-01-13",
+    "issued:city-b2600511bldc:2026-01-13"
+   ],
    "url": "https://spokesman.com/stories/2026/jan/25/the-dirt-apartments-planned-for-hillyard"
   },
   {
    "date": "2026-01-23",
    "homes": 19,
    "id": "predev:city-b26m0006pdev:2026-01-23",
+   "inThread": "news:https://spokesman.com/stories/2026/feb/08/the-dirt-40-housing-units-planned-for-perry-distri",
    "kind": "predev",
    "name": "Cleveland Townhomes",
    "neighborhood": "Logan",
@@ -1829,6 +1973,7 @@
    "text": "Pre-development conference filed for Cleveland Townhomes, 19 homes in Logan."
   },
   {
+   "context": "Issued 6 months after its first permit was filed.",
    "date": "2026-01-23",
    "homes": 24,
    "id": "issued:city-b2511997bldc:2026-01-23",
@@ -1856,6 +2001,7 @@
    "date": "2026-01-23",
    "homes": 12,
    "id": "filed:city-b25m0096pdev:2026-01-23",
+   "inThread": "news:https://spokesman.com/stories/2026/feb/01/the-dirt-infamous-apartment-building-gets-new-life",
    "kind": "filed",
    "name": "Falls Ave Multifamily",
    "neighborhood": "West Central",
@@ -1869,6 +2015,7 @@
    "date": "2026-01-21",
    "homes": 40,
    "id": "filed:city-b25m0042pdev:2026-01-21",
+   "inThread": "news:https://spokesman.com/stories/2026/feb/08/the-dirt-40-housing-units-planned-for-perry-distri",
    "kind": "filed",
    "name": "Norman/Jefferson Mixed-Use Conversion",
    "neighborhood": "Riverside",
@@ -1894,6 +2041,10 @@
    ],
    "roundup": true,
    "source": "news",
+   "thread": [
+    "filed:city-b25m0044pdev:2026-01-09",
+    "filed:monthly-b2600350:2026-01-09"
+   ],
    "url": "https://spokesman.com/stories/2026/jan/18/the-dirt-jubilant-hollisterstier-planning-new-labo"
   },
   {
@@ -1913,6 +2064,7 @@
    "date": "2026-01-13",
    "homes": 29,
    "id": "issued:city-b2600511bldc:2026-01-13",
+   "inThread": "news:https://spokesman.com/stories/2026/jan/25/the-dirt-apartments-planned-for-hillyard",
    "kind": "issued",
    "name": "Great Northern Flats Apartments",
    "neighborhood": "Hillyard",
@@ -1925,6 +2077,7 @@
    "date": "2026-01-13",
    "homes": 29,
    "id": "filed:city-b2600511bldc:2026-01-13",
+   "inThread": "news:https://spokesman.com/stories/2026/jan/25/the-dirt-apartments-planned-for-hillyard",
    "kind": "filed",
    "name": "Great Northern Flats Apartments",
    "neighborhood": "Hillyard",
@@ -1937,6 +2090,7 @@
    "date": "2026-01-09",
    "homes": 31,
    "id": "filed:monthly-b2600350:2026-01-09",
+   "inThread": "news:https://spokesman.com/stories/2026/jan/18/the-dirt-jubilant-hollisterstier-planning-new-labo",
    "kind": "filed",
    "name": "The Crest at Riverview Apartments",
    "neighborhood": "Logan",
@@ -1949,6 +2103,7 @@
    "date": "2026-01-09",
    "homes": 82,
    "id": "filed:city-b25m0044pdev:2026-01-09",
+   "inThread": "news:https://spokesman.com/stories/2026/jan/18/the-dirt-jubilant-hollisterstier-planning-new-labo",
    "kind": "filed",
    "name": "Riverview Heights",
    "neighborhood": "Logan",
@@ -1958,6 +2113,7 @@
    "text": "Building permit filed for Riverview Heights, 82 homes in Logan."
   },
   {
+   "context": "Issued a year and 8 months after its first permit was filed.",
    "date": "2025-12-30",
    "homes": 195,
    "id": "issued:city-b2405741bldc:2025-12-30",
