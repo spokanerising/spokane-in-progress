@@ -2382,5 +2382,19 @@
    "unset": [],
    "note": "Added with Add project"
   }
+ ],
+ "city-b2400924bldc": [
+  {
+   "at": "2026-12-07T04:04:26Z",
+   "file": "2026/12/20261207T040426Z-city-b2400924bldc-a00bd7.json",
+   "set": {
+    "description": "Nine new multifamily buildings totaling 236 homes with parking and site improvements: eight three-story buildings (six with 24 homes, one with 40, and one with 12) and one four-story building with 40 homes."
+   },
+   "was": {
+    "description": "NODO Normandie - BLDG R8 NODO East - New 3 story multi family building with 24 units, parking and site improvements. NODO Normandie - BLDG R9 NODO East - New 3 story multi family building with 24 units, parking and site improvements. NODO Normandie - BLDG R1 NODO West - New 3 story multi family building with 24 units, parking and site improvements. NODO Normandie - BLDG R2 NODO West - New 3 story multi family building with 24 units, parking and site improvements. NODO Normandie - BLDG R10 NODO East - New 3 story multi family building with 12 units, parking and site improvements. NODO Normandie - BLDG R3 NODO West - New 3 story multi family building with 40 units, parking and site improvements. NODO Normandie - BLDG R4 NODO West - New 4 story multi family building with 40 units, parking and site improvements. NODO Normandie - BLDG R5 NODO West - New 3 story multi family building with 24 units, parking and site improvements. NODO Normandie - BLDG R6 NODO West - New 3 story multi family building with 24 units, parking and site improvements."
+   },
+   "unset": [],
+   "note": ""
+  }
  ]
 }
