@@ -123,6 +123,19 @@ with sync_playwright() as pw:
     a, sh, sv = (pg.evaluate(f"JSON.parse(JSON.stringify(document.querySelector('{q}').getBoundingClientRect()))") for q in (".story__stage .wcard__foot", "#story-share", "#story-save"))
     check(abs(sh["width"] - sv["width"]) < 2 and sh["top"] >= a["bottom"], "story: Share and Save are the same size, below the card's footer")
     check(pg.evaluate("getComputedStyle(document.getElementById('story')).touchAction") == "none", "story: no page scrolling behind it")
+    n = pg.evaluate("document.querySelectorAll('#story-bars span').length")
+    for _ in range(n - 1):
+        pg.click("#story-next")
+    pg.wait_for_selector("#story.at-outro")
+    pg.wait_for_timeout(400)
+    check(pg.evaluate("document.querySelector('.story__stage .wagain').getBoundingClientRect().bottom <= document.querySelector('.story__stage .wcard__foot').getBoundingClientRect().top"),
+          "story: every neighborhood fits on the last slide")
+    pg.click(".story__stage .wcard__hed")
+    pg.wait_for_selector("#story", state="hidden")
+    pg.wait_for_function("scrollY > 0", timeout=4000)
+    check(True, "story: one more tap on the last slide goes to every card")
+    pg.click("#play")
+    pg.wait_for_selector("#story:not([hidden])")
     pg.evaluate("""() => { const s = document.getElementById('story');
       const t = (type, y) => new TouchEvent(type, {bubbles: true, touches: type === 'touchend' ? [] : [new Touch({identifier: 1, target: s, clientX: 200, clientY: y})],
                                                    changedTouches: [new Touch({identifier: 1, target: s, clientX: 200, clientY: y})]});
@@ -155,6 +168,9 @@ with sync_playwright() as pw:
         pg.wait_for_selector(".wpromo-bubble")
         check(pg.evaluate("document.querySelector('.wpromo-card') === null"), "closing the welcome card turns it into the bubble")
         check(pg.get_attribute(".wpromo-bubble", "href") == "/wrapped#play", "the bubble plays the story")
+        pg.wait_for_timeout(300)
+        check(pg.evaluate("(() => { const b = document.querySelector('.wpromo-bubble').getBoundingClientRect(); return [...document.querySelectorAll('.maptools, #inview')].every((e) => { const r = e.getBoundingClientRect(); return !r.height || b.top >= r.bottom; }); })()"),
+              "the bubble sits below the map buttons and the count")
         pg.reload()
         pg.wait_for_selector(".wpromo-bubble")
         pg.wait_for_timeout(1200)
