@@ -46,7 +46,8 @@ const AP_MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug
 
 // Replaced by the stages in projects.json once it loads; until then, the brand.css copies.
 let STAGES = STAGE_ORDER.map((name, i) => ({ name, color: getComputedStyle(document.documentElement).getPropertyValue(`--stage-${i}`).trim() }));
-let projects = [];
+let projects = [];   // what the charts count: every project, or all but the stalled ones
+let ALL = [];        // every project in projects.json
 let builtAt = null;
 let sourceDates = {};   // projects.json's sourceDates, for the freshness note (#38)
 
@@ -85,6 +86,11 @@ const byProjects = (list) => list.length;
 const byCount = () => (COUNT === "projects" ? byProjects : sumUnits);
 const countNoun = () => COUNT;                       // "homes" / "projects"
 const countWord = (n, m = COUNT) => (m === "projects" ? plural(n, "project", "projects") : plural(n, "home", "homes"));
+// Leave out stalled projects (?stalled=hide), for the charts that count the
+// map's projects; the city-total charts (pace, peers) are unchanged.
+let HIDE_STALLED = new URLSearchParams(location.search).get("stalled") === "hide";
+const stalledOut = (stage) => HIDE_STALLED && stage === "Stalled";
+function applyStalled() { projects = HIDE_STALLED ? ALL.filter((p) => p.status !== "Stalled") : ALL; }
 // How the ranked charts are ordered and how many rows they show.
 const VIEW = { place: "hood", hood: "most", hoodAll: false, top: 10, zone: "grouped", tract: "income" };
 const stageSlug = (name) => String(name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -369,11 +375,11 @@ function flowChart() {
     : r >= 1 ? `For every ${one} being built, ${ratio} more ${ratio === "one" ? "is" : "are"} still on paper`
     : `${pct(built / total)}% of the ${N} on this map are already being built`;
   const done = items.filter((p) => p.status === "Complete").length;
-  const left = 0;
+  const left = HIDE_STALLED ? ALL.filter((p) => p.status === "Stalled").length : 0;
   const missing = COUNT === "homes" ? items.filter((p) => !(p.units > 0)).length : 0;
   // Projects only: say so, so the stage numbers don't look like they disagree
   // with the totals at the top, which add houses and ADUs (issue 247, finding 4).
-  const singles = COUNT === "homes" && TOTALS ? Object.values(TOTALS).reduce((n, s) => n + (s.houses || 0) + (s.adus || 0), 0) : 0;
+  const singles = COUNT === "homes" && TOTALS ? Object.entries(TOTALS).filter(([st]) => !stalledOut(st)).reduce((n, [, s]) => n + (s.houses || 0) + (s.adus || 0), 0) : 0;
   const apart = singles ? `Counts projects of two or more homes, so it leaves out the ${fmt(singles)} houses and ADUs built one at a time that the totals at the top include. ` : "";
   const note = apart + `${COUNT === "projects" ? "Widths count projects of every size." : "Widths count homes."} “On paper” means under exploration, applied for or approved; stalled projects (no city filings in 18 months, or every building permit expired) aren’t counted as either; “being built” includes ${done ? plural(done, "finished project", "finished projects") : "finished projects"}. ` +
     `${missing ? `${plural(missing, "project has", "projects have")} no home count yet. ` : ""}${left ? `Leaves out ${plural(left, "stalled project", "stalled projects")}. ` : ""}` +
@@ -750,7 +756,7 @@ function ctlGroup(label, name, value, options) {
 // plus houses and ADUs built one at a time. The homes headline reads these,
 // so it matches the map's. The charts below count projects of 2+ homes.
 let TOTALS = null, TOTALS_ALL = null;
-const totalIn = (names, field = "homes") => names.reduce((n, name) => n + ((TOTALS && TOTALS[name] || {})[field] || 0), 0);
+const totalIn = (names, field = "homes") => names.filter((name) => !stalledOut(name)).reduce((n, name) => n + ((TOTALS && TOTALS[name] || {})[field] || 0), 0);
 
 function draw() {
   const inStages = (names) => projects.filter((p) => names.includes(p.status));
@@ -768,14 +774,14 @@ function draw() {
   document.getElementById("dek").innerHTML = COUNT === "projects"
     ? `<b>${fmt(pipeline)}</b> housing projects are working their way through Spokane’s permits, <b>${fmt(building)}</b> of them already under construction; developers are exploring <b>${fmt(proposed)}</b> more. Here’s what they are and where.`
     : `At least <b>${fmt(pipeline)}</b> homes are working their way through Spokane’s permits, <b>${fmt(building)}</b> of them already under construction; developers are exploring <b>${fmt(proposed)}</b> more. Here’s what they are and where.${singleNote}`;
-  document.getElementById("asof").textContent = `Data as of ${apDate(builtAt)}, covering ${plural(projects.length, "project", "projects")}. Updated every morning from the city’s permit records.`;
+  document.getElementById("asof").textContent = `Data as of ${apDate(builtAt)}, covering ${plural(ALL.length, "project", "projects")}. Updated every morning from the city’s permit records.`;
   const stale = window.Freshness ? window.Freshness.staleNote({ sourceDates }) : "";
   if (stale) document.getElementById("asof").insertAdjacentHTML("beforeend", ` <strong class="stale">${stale}</strong>`);
   const notesAsof = document.getElementById("notes-asof");
   if (notesAsof) notesAsof.textContent = `, as of ${apDate(builtAt)}`;
   drawStats(pipeline, building);
   const intro = document.getElementById("charts-intro");
-  if (intro) intro.textContent = `Bars count ${COUNT === "projects" ? "projects" : "homes"}, colored by stage; darker is further along.`;
+  if (intro) intro.textContent = `Bars count ${COUNT === "projects" ? "projects" : "homes"}, colored by stage; darker is further along.${HIDE_STALLED ? ` ${cap(Stages.phrase("Stalled"))} projects are left out.` : ""}`;
 
   STAGES.forEach((st, i) => document.body.style.setProperty(`--s${i}`, st.color));
 
@@ -785,6 +791,7 @@ function draw() {
     .map(([s, i]) => `<li><button type="button" class="legend__btn" data-s="${i}" aria-pressed="${String(Card.highlight === i)}"><i style="background:${s.color}"></i>${esc(s.label)}</button></li>`)
     .join("");
   syncCountSwitch();
+  syncStalledSwitch();
 
   // Building type, grouped.
   const typeRows = (list) => list.map((t) => ({ label: t, indent: true, map: `type=${stageSlug(t)}`, items: projects.filter((p) => typeOf(p) === t) })).filter((r) => r.items.length);
@@ -846,7 +853,7 @@ function drawHood() {
   const homesView = COUNT !== "projects";
   const singleIn = (kind, key) => {
     const b = homesView && TOTALS_ALL && (TOTALS_ALL[kind] || {})[key];
-    return b ? Object.values(b).reduce((n, x) => n + (x.houses || 0) + (x.adus || 0), 0) : 0;
+    return b ? Object.entries(b).filter(([st]) => !stalledOut(st)).reduce((n, [, x]) => n + (x.houses || 0) + (x.adus || 0), 0) : 0;
   };
   const rowTotal = (r) => m(r.items) + (r.single || 0);
   const allSingles = (kind) => (homesView && TOTALS_ALL ? Object.keys(TOTALS_ALL[kind] || {}).reduce((n, k) => n + singleIn(kind, k), 0) : 0);
@@ -1484,7 +1491,7 @@ const REMIX = {
 };
 function remixUrl(id) {
   const base = id === "hood" ? (VIEW.place === "district" ? "by=district" : VIEW.hoodAll ? "n=all" : "") : REMIX[id];
-  if (base === undefined) return "";
+  if (base === undefined || HIDE_STALLED) return "";   // the builder always counts stalled projects
   const q = [base, COUNT === "projects" ? "m=projects" : ""].filter(Boolean).join("&");
   return `/charts/${q ? `?${q}` : ""}`;
 }
@@ -1492,6 +1499,10 @@ function remixUrl(id) {
 function chartTools(id) {
   const fig = document.getElementById(`chart-${id}`);
   if (!fig || !CHARTS[id]) return;
+  if (HIDE_STALLED && id !== "flow" && CHARTS[id].note && !CHARTS[id].stalledNote) {
+    CHARTS[id].note += ` Leaves out ${Stages.phrase("Stalled")} projects.`;
+    CHARTS[id].stalledNote = true;
+  }
   paintNotes(id);
   fig.querySelector(":scope > .chart__tools")?.remove();   // drawn again on a light/dark switch
   const p = document.createElement("p");
@@ -2150,6 +2161,7 @@ const Card = {
       if (key) { this.highlight = this.highlight === +key.dataset.s ? null : +key.dataset.s; this.preview = null; this.applyHighlight(); }
       const count = e.target.closest("[data-count]");
       if (count) setCount(count.dataset.count);
+      if (e.target.closest("[data-stalled]")) setStalled(!HIDE_STALLED);
     });
     // Resting on a stage in the key previews it.
     document.addEventListener("pointerover", (e) => {
@@ -2394,8 +2406,43 @@ function setCount(value) {
   if (COUNT === "projects") url.searchParams.set("count", "projects");
   else url.searchParams.delete("count");
   history.replaceState(history.state, "", `${url.pathname}${url.search}${url.hash}`);
-  draw();
+  keepPlace(draw);
   document.querySelector(`[data-count="${COUNT}"]`)?.focus();
+}
+
+// Redrawing changes the charts' heights; keep the first heading or chart below
+// the pinned key where it was, so a switch doesn't move the reader's place.
+function keepPlace(redraw) {
+  const key = document.querySelector(".chartkey");
+  const below = key ? key.getBoundingClientRect().bottom : 0;
+  const anchor = [...document.querySelectorAll("main .section__hed, main .section__sub, main .chart")]
+    .find((el) => el.getClientRects().length && el.getBoundingClientRect().top >= below);
+  const was = anchor ? anchor.getBoundingClientRect().top : 0;
+  redraw();
+  const moved = anchor && anchor.isConnected ? anchor.getBoundingClientRect().top - was : 0;
+  if (Math.abs(moved) > 1) scrollTo({ top: scrollY + moved, behavior: "instant" });
+}
+
+// Hide stalled, for the whole page; kept in the address (?stalled=hide).
+function setStalled(hide) {
+  HIDE_STALLED = hide;
+  applyStalled();
+  // A highlighted stalled key has nothing left to pick out.
+  const seg = stageSegs()[Card.highlight];
+  if (hide && seg && seg.key) Card.highlight = null;
+  const url = new URL(location.href);
+  if (hide) url.searchParams.set("stalled", "hide");
+  else url.searchParams.delete("stalled");
+  history.replaceState(history.state, "", `${url.pathname}${url.search}${url.hash}`);
+  keepPlace(draw);
+}
+
+function syncStalledSwitch() {
+  const b = document.querySelector("[data-stalled]");
+  if (!b) return;
+  b.setAttribute("aria-pressed", String(HIDE_STALLED));
+  b.querySelector("span").textContent = `Hide ${Stages.phrase("Stalled")}`;
+  b.hidden = !ALL.some((p) => p.status === "Stalled");
 }
 
 function syncCountSwitch() {
@@ -2448,7 +2495,8 @@ async function start() {
     await layersReady;
     if (Array.isArray(payload.stages) && payload.stages.length) STAGES = payload.stages;
     readColors();   // the brand's colors for this theme, over the data's (light) ones
-    projects = payload.projects || [];
+    ALL = payload.projects || [];
+    applyStalled();
     TOTALS = (payload.totals && payload.totals.city) || null;
     TOTALS_ALL = payload.totals || null;
     builtAt = payload.builtAt ? new Date(payload.builtAt) : new Date();
