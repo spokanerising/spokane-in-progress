@@ -73,6 +73,7 @@ KINDS = {
     "imagePermission": "permission",
     "hidden": "bool",
     "addPermits": "permits",
+    "readerPhotos": "readerphotos",   # photos readers sent, published from /admin/ (issue 269)
 }
 
 # Fields that also appear in the detail list on the project page, in its order.
@@ -123,7 +124,7 @@ def read_value(key, value, normalise_stage):
     if value is None or (isinstance(value, str) and not value.strip()):
         if kind == "stage":
             raise Bad("can't be blank")
-        return [] if kind in ("list", "news", "incentives") else None
+        return [] if kind in ("list", "news", "incentives", "readerphotos") else None
     if kind in ("text", "date"):
         if not isinstance(value, (str, int, float)):
             raise Bad("should be text")
@@ -160,10 +161,32 @@ def read_value(key, value, normalise_stage):
         if not out or any(not re.fullmatch(r"[A-Z0-9-]{1,40}", v) for v in out):
             raise Bad("should be permit numbers")
         return out
+    if kind == "readerphotos":
+        return read_reader_photos(value)
     if kind == "permission":
         if value not in PERMISSIONS:
             raise Bad(f'should be one of: {", ".join(sorted(PERMISSION_OK | {"not-sure"}))}')
         return value
+
+
+# Photos from readers (issue 269): this site's own uploads only, each with a
+# credit and the day it was sent. Readers ticked "I took this photo, and
+# Spokane in Progress may publish it with credit" before sending.
+READER_PHOTO = re.compile(r"^(https://[a-z0-9.-]+)?/media/[A-Za-z0-9._-]{1,120}/[0-9TZ]{16}-[0-9a-f]{8}\.jpg$")
+
+
+def read_reader_photos(value):
+    if not isinstance(value, list):
+        raise Bad("should be a list of photos")
+    out = []
+    for x in value:
+        url = str((x or {}).get("url") or "").strip() if isinstance(x, dict) else ""
+        if not READER_PHOTO.match(url):
+            raise Bad(f"has a photo that isn't one of this site's ({url[:60]})")
+        date = str(x.get("date") or "").strip()
+        out.append({"url": url, "credit": str(x.get("credit") or "").strip()[:80] or "a reader",
+                    "date": date if DATE.match(date) else ""})
+    return out
 
 
 NEWS_MAX = 3

@@ -306,17 +306,55 @@ def page(*, origin, path, title, description, heading, kicker="", main="", aside
 <script src="/oops.js"></script>
 <script src="/share.js"></script>
 <script src="/page.js"></script>
+<script src="/suggest.js"></script>
 <script src="/install.js"></script>
 </body>
 </html>
 """
 
 
-def buttons(map_href, share_title):
+def buttons(map_href, share_title, suggest=""):
     return (f'<div class="sbtns"><a class="sbtn sbtn--ink" href="{e(map_href)}">Open on the map {ARROW}</a>'
             f'<button type="button" class="sbtn" data-share data-title="{e(share_title)}" hidden>Share</button>'
             '<button type="button" class="sbtn" data-copy hidden>Copy link</button>'
-            '<button type="button" class="sbtn" data-print hidden>Print</button></div>')
+            f'<button type="button" class="sbtn" data-print hidden>Print</button>{suggest}</div>')
+
+
+# Suggest an edit (issue 269): suggest.js shows the button, and the form it
+# opens, once the spam check is set up; until then the page's "Send a
+# correction" email link stands. The form starts from what the page shows.
+SUGGEST_FIELDS = (("status", None), ("units", None), ("stories", None), ("developer", "Developer"), ("architect", "Architect"))
+
+
+def suggest_button(p):
+    detail = {f.get("label"): f.get("value") for f in p.get("fields") or [] if isinstance(f, dict)}
+    now = {k: (detail.get(label) if label else p.get(k)) for k, label in SUGGEST_FIELDS}
+    data = {"id": p["id"], "name": p.get("name") or "", **{k: "" if v is None else str(v) for k, v in now.items()},
+            "stages": [[k, v] for k, v in branding.STAGE_LABEL.items()]}
+    return (f'<button type="button" class="sbtn" data-suggest=\'{e(json.dumps(data, separators=(",", ":")))}\' hidden>'
+            '<svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" '
+            'stroke-width="1.6"><path d="M11 2.5l2.5 2.5L6 12.5H3.5V10z"/></svg>Suggest an edit</button>')
+
+
+def reader_photos(p):
+    """Photos from readers (issue 269), newest first, under the main picture.
+    Only published ones reach projects.json; nothing renders without one."""
+    photos = [x for x in p.get("readerPhotos") or [] if isinstance(x, dict) and MEDIA_PHOTO.match(x.get("url") or "")]
+    if not photos:
+        return ""
+    items = []
+    for x in sorted(photos, key=lambda x: x.get("date") or "", reverse=True):
+        stem = MEDIA_PHOTO.match(x["url"]).group(1)
+        when = F.ap_date(x["date"]) if x.get("date") else ""
+        line = " · ".join(v for v in (e(when), f"Photo: {e(x.get('credit') or 'a reader')}") if v)
+        items.append(f'<li><a href="{e(x["url"])}"><img src="{e(stem)}-w480.webp" '
+                     f'srcset="{e(stem)}-w480.webp 480w, {e(stem)}-w960.webp 960w" sizes="(max-width: 600px) 50vw, 240px" '
+                     f'alt="Photo of {e(p.get("name") or "the project")} from a reader" loading="lazy"></a>'
+                     f'<span>{line}</span></li>')
+    return ('<section class="rphotos" aria-labelledby="rphotos-h">'
+            f'<h2 class="rphotos__hed" id="rphotos-h">Photos from readers <b class="num">{len(items)}</b></h2>'
+            f'<ul>{"".join(items)}</ul>'
+            '<button type="button" class="rphotos__add" data-suggest-photo hidden>+ Add a photo</button></section>')
 
 
 # ---------------------------------------------------------------------------
@@ -582,8 +620,9 @@ def project_main(p, ctx):
     return lead["kicker"], "".join([
         f'<p class="spage__where">{" · ".join(where)}</p>' if where else "",
         lead["track"],
-        buttons(f"/?p={p['id']}", p.get("name") or ""),
+        buttons(f"/?p={p['id']}", p.get("name") or "", suggest_button(p)),
         picture(p, ctx.get("street_key")),
+        reader_photos(p),
         lead["numbers"], lead["incentives"], lead["description"], lead["doc"],
         sections, foot,
     ])

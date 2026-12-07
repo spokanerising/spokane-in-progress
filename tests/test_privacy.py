@@ -42,7 +42,7 @@ for d in csp.split(";"):
 # Plain links (nothing is sent until a reader clicks), as test_headers.py
 # sorts them; every other host in the scripts is fetched or framed.
 LINKS = {"bsky.app", "cp.spokanecounty.org", "www.esri.com", "www.linkedin.com", "www.reddit.com", "x.com"}
-for f in ["app.js", "stats.js", "share.js", "glossary.js", "install.js", "numbers.js", "about.js", "sw.js", "oops.js", "theme.js"]:
+for f in ["app.js", "stats.js", "share.js", "glossary.js", "install.js", "numbers.js", "about.js", "sw.js", "oops.js", "theme.js", "suggest.js"]:
     used |= set(re.findall(r"https://([a-z0-9.-]+)", read(f))) - LINKS
 for f in ["index.html", "about.html", "stats.html", "glossary.html", "404.html", "privacy.html"]:
     used |= set(re.findall(r'<script[^>]+src="https://([a-z0-9.-]+)', read(f)))
@@ -65,6 +65,9 @@ check("Saved settings" in page and "Clearing this site’s data" in page, "the p
 # ---- error reports: 90 days -----------------------------------------------------
 check(re.search(r"export const KEEP_DAYS = 90;", read("functions/oops.js")), "oops.js keeps 90 days")
 check("deleted after 90 days" in page, "and the page says 90 days")
+# Suggestions (issue 269): kept at most 90 days, as the page says.
+check(re.search(r"export const KEEP_DAYS = 90;", read("functions/suggest.js")), "suggest.js keeps 90 days")
+check("deleted within 90 days" in page and "Suggest an edit" in page, "and the page says so")
 
 # ---- links: footer, About, admin, sitemap; never the header ------------------
 for f in ["index.html", "about.html", "stats.html", "glossary.html", "404.html"]:
