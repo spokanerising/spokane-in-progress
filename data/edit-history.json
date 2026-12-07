@@ -2410,5 +2410,17 @@
    "unset": [],
    "note": ""
   }
+ ],
+ "p2p-308-w-5th-ave": [
+  {
+   "at": "2026-12-07T04:28:17Z",
+   "file": "2026/12/20261207T042817Z-p2p-308-w-5th-ave-49cab4.json",
+   "set": {
+    "hidden": true
+   },
+   "was": {},
+   "unset": [],
+   "note": "Hidden: already on the map under another address"
+  }
  ]
 }

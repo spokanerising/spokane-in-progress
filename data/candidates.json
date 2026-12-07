@@ -172,25 +172,6 @@
   "unsure": []
  },
  {
-  "key": "CONTRACT-P2P-308-W-5TH-AVE",
-  "kind": "contract",
-  "source": "added from its city Parking 2 People contract. Already on the map under another address? Hide this one",
-  "permits": [],
-  "name": "Koz on West 5th",
-  "address": "308 W 5th Ave",
-  "units": 210,
-  "estCost": null,
-  "date": "2026-10-07",
-  "status": "Complete",
-  "description": "",
-  "parcelId": "",
-  "reportUrl": "",
-  "url": "https://www.krem.com/article/money/economy/boomtown-inland-northwest/former-spokane-parking-lot-becomes-210-apartments-with-help-from-city-tax-incentive/293-ca2f57ff-280f-484d-a459-393111fd955f",
-  "projectId": "p2p-308-w-5th-ave",
-  "confidence": "hand",
-  "unsure": []
- },
- {
   "key": "CONTRACT-CONVERSION-126-W-SINTO-AVE",
   "kind": "contract",
   "source": "added from its city Commercial Conversion contract. Already on the map under another address? Hide this one",
