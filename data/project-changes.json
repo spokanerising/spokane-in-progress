@@ -1308,6 +1308,10 @@
   ],
   "city-b24m0121pdev": [
    [
+    "2026-12-07",
+    "Home count added: 14"
+   ],
+   [
     "2026-12-04",
     "Added to the map"
    ],
@@ -2372,6 +2376,12 @@
    [
     "2026-11-27",
     "Home count added: 4"
+   ]
+  ],
+  "city-b25m0086pdev": [
+   [
+    "2026-12-07",
+    "Home count added: 8"
    ]
   ],
   "city-b25m0090pdev": [
@@ -5202,7 +5212,7 @@
     "B25M0080PDEV": "Final"
    },
    "status": "Pre-Application",
-   "units": null
+   "units": 14
   },
   "city-b24m0122pdev": {
    "permits": {
@@ -5831,7 +5841,7 @@
     "B25M0086PDEV": "Final"
    },
    "status": "Pre-Application",
-   "units": null
+   "units": 8
   },
   "city-b25m0090pdev": {
    "permits": {
