@@ -177,6 +177,11 @@
     });
     map.touchZoomRotate.disableRotation();
     map.addControl(new ml.NavigationControl({ showCompass: false }), "top-right");
+    // Hidden from screen readers (the list is its text version), so its canvas,
+    // zoom buttons and credit link stay out of the Tab order too (issue 247).
+    const unfocus = () => holder.querySelectorAll("a, button, canvas, [tabindex]").forEach((n) => { n.tabIndex = -1; });
+    map.on("load", unfocus);
+    map.on("idle", unfocus);
     let shown = false;
     const giveUp = setTimeout(() => { if (!shown) { map.remove(); holder.remove(); } }, 9000);
     map.on("error", (ev) => { if (!shown && /style|source/i.test(String(ev && ev.error && ev.error.message))) { clearTimeout(giveUp); map.remove(); holder.remove(); } });
@@ -192,7 +197,7 @@
         a.className = `mdot${me ? " mdot--me" : ""}`;
         a.tabIndex = -1;
         a.title = d.name;
-        a.style.setProperty("--stage", `var(--stage-${d.s})`);
+        a.style.setProperty("--stage", d.c || `var(--stage-${d.s})`);   // the project's own color (issue 194)
         if (data.kind === "area") {
           const size = Math.round(24 + Math.min(14, Math.sqrt(d.u || 1) * 1.4));
           a.style.width = a.style.height = `${size}px`;

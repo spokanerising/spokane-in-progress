@@ -1,0 +1,49 @@
+{
+  "project": "city-b24m0048pdev",
+  "permits": [
+    "B2515747BLDC",
+    "B2515748BLDC",
+    "B2515749BLDC",
+    "B2515751BLDC",
+    "B2515757BLDC",
+    "B2515760BLDC",
+    "B24M0048PDEV",
+    "B25M0028PDEV",
+    "B25M0029PDEV",
+    "B2502889SEPA",
+    "Z25-461BLA",
+    "B2516032PRKG",
+    "P2505664PDEV",
+    "P2604973SEFC",
+    "P2604974SEBL",
+    "P2604975SEBL",
+    "P2604976SEBL",
+    "P2604977WTAP",
+    "P2604978WMTR",
+    "P2604979WTAP",
+    "P2604980WMTR",
+    "P2604981WTAP",
+    "P2604982WMTR",
+    "P2604958SEFC",
+    "P2604959SEBL",
+    "P2604960SEBL",
+    "P2604961SEBL",
+    "P2604964WTAP",
+    "P2604965WMTR",
+    "P2604966WTAP",
+    "P2604967WTAP",
+    "P2604968WMTR",
+    "P2604969WMTR",
+    "B2612927ELEC"
+  ],
+  "at": "2026-12-07T06:23:08Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "description": "A new four-story apartment building, with site improvements."
+  },
+  "was": {
+    "description": "New 4-story multi-family building and associated site improvements. All trade permits are pulled separately"
+  },
+  "unset": [],
+  "note": "Issue 247 finding 7: tidied city wording, approved by Anthony"
+}

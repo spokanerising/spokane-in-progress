@@ -96,7 +96,7 @@ def goto(path, ready=None):
     def f(pg):
         pg.goto(SITE + path)
         if ready: pg.wait_for_selector(ready, state="attached")
-        pg.wait_for_timeout(700)
+        pg.wait_for_timeout(1500 if path.startswith(("/p/", "/n/")) else 700)   # the live map draws in
     return f
 
 def editor(pg):
@@ -126,6 +126,10 @@ STATES = {
     "charts-heatmap": goto("/charts/?by=hood&split=type&type=heatmap&n=all", "#plot table"),
     "charts-settings": charts_settings,
     "charts-map": goto("/charts/?split=none&type=map", "#plot svg path"),
+    # The written pages (pages.py) and Latest, with their small live maps (issue 247, Phase 1).
+    "project-page": goto(f"/p/{detailed['id']}/", ".smap"),
+    "area-page": goto(f"/n/{sorted(os.listdir(os.path.join(site, 'n')))[0]}/", ".smap"),
+    "latest": goto("/latest.html", "#feed > *"),
     "glossary": goto("/glossary.html"),
     "privacy": goto("/privacy.html"),
     "404": goto("/no-such-page"),
