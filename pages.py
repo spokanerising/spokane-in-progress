@@ -47,6 +47,7 @@ import anchors
 import branding
 import changes
 import names
+import wrapped
 import project_facts as F
 
 SITE_NAME = "Spokane in Progress"
@@ -737,6 +738,23 @@ def project_table(items, caption=""):
             '<th scope="col" class="ptab__d">Stage since</th></tr></thead>' + "".join(groups) + "</table></div>")
 
 
+def wrapped_hoods(root, today):
+    """{neighborhood council: its Housing Wrapped page}, through wrapped.PROMO_END."""
+    try:
+        if not today or today > wrapped.PROMO_END:
+            return {}
+        data = json.load(open(os.path.join(root, wrapped.OUT), encoding="utf-8"))
+        return {h["name"]: f"/wrapped/{h['key']}/" for h in data.get("hoods") or []}
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
+def wrapped_button(name, href, year):
+    return (f'<a class="wpromo-hood theme-light" href="{e(href)}"><span class="wpromo-hood__ring"><span>{year}</span></span>'
+            f'<span class="wpromo-hood__t"><strong>See {e(name)}’s {year} Wrapped</strong>'
+            '<small>Its year in housing, as a card to share</small></span></a>')
+
+
 def area_page(ctx, *, kind, key, name, items, bucket, path, map_href, kicker, crumbs, outline=None, aside="", extra_line=""):
     homes, houses, adus, by_stage = area_homes(items, bucket)
     building_homes = by_stage.get("Under Construction", 0)
@@ -763,6 +781,7 @@ def area_page(ctx, *, kind, key, name, items, bucket, path, map_href, kicker, cr
     main = "".join([
         f'<p class="standfirst spage__dek">{e(dek)}</p>',
         f'<p class="spage__where">{extra_line}</p>' if extra_line else "",
+        wrapped_button(name, ctx["wrapped"][name], wrapped.YEAR) if kind == "n" and name in ctx.get("wrapped", {}) else "",
         numbers, stage_bar(by_stage, items), note,
         buttons(map_href, f"{name}: housing projects"),
         figure,
@@ -954,6 +973,7 @@ def write_all(projects, root=".", origin=ORIGIN, totals=None, street_key=None, t
            "street_key": street_key, "today": today}
     outlines = load_outlines(root)
     ctx["insights"] = insights(ok, hoods, (totals or {}).get("hoods") or {}, links, today, root)
+    ctx["wrapped"] = wrapped_hoods(root, today)
 
     dates = load_dates(root)
     stamp = today or __import__("datetime").date.today().isoformat()

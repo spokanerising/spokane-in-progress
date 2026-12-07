@@ -97,6 +97,8 @@
   --wrapped-pink:     #ffa8cf;   /* Housing Wrapped: pop color. */
   --wrapped-gold:     #ffc94a;   /* Housing Wrapped: pop color. */
   --wrapped-sky:      #97dcf0;   /* Housing Wrapped: pop color. */
+  --wrapped-purple:   #8f63ff;   /* Housing Wrapped's way in (wrapped-promo.css): the purple-pink-blue gradient on the header pill, story bubble and welcome card, with the pink above. Ink text on it. */
+  --wrapped-blue:     #4fb3ff;   /* Housing Wrapped's way in: the gradient's blue end. */
 
   /* Stages, in order. The map and charts get these from projects.json; CSS uses them for keys and samples. */
   --stage-0: #b5771a;   /* Pre-Application */

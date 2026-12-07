@@ -108,6 +108,44 @@ with sync_playwright() as pw:
     check(pg.evaluate("document.querySelector('#hood-one .wcard--hood') !== null") and pg.url.endswith(f"/wrapped/{first['key']}/"),
           "picking a neighborhood on the page shows its card")
     check(not problems, f"no script errors: {problems}")
+
+    # ---- the way in, through PROMO_END --------------------------------------------
+    theme = open(os.path.join(REPO, "theme.js")).read()
+    check(f'WRAPPED_UNTIL = "{wrapped.PROMO_END}"' in theme, "theme.js and wrapped.py end the way in on the same day")
+    import datetime  # noqa: E402
+    if datetime.date.today().isoformat() < wrapped.PROMO_END:
+        def fresh(w, h):
+            pg = b.new_page(viewport={"width": w, "height": h})
+            pg.on("pageerror", lambda e: problems.append(str(e)))
+            wire(pg, site)
+            pg.add_init_script("window.__SIP_NO_PROMO = false")
+            return pg
+        pg = fresh(1280, 800)
+        pg.goto(SITE + "/stats.html")
+        pg.wait_for_selector(".pagenav .wpromo-pill")
+        check(pg.get_attribute(".wpromo-pill", "href") == "/wrapped", "wide screens: the header pill")
+        check(pg.evaluate("document.querySelector('.wpromo-card, .wpromo-bubble') === null"), "...and no phone card on a wide screen")
+        pg = fresh(390, 844)
+        pg.goto(SITE + "/")
+        pg.wait_for_selector(".wpromo-card", timeout=8000)
+        check(not pg.is_visible(".wpromo-pill"), "phones: no pill in the header")
+        pg.click(".wpromo-card__no")
+        pg.wait_for_selector(".wpromo-bubble")
+        check(pg.evaluate("document.querySelector('.wpromo-card') === null"), "closing the welcome card turns it into the bubble")
+        check(pg.get_attribute(".wpromo-bubble", "href") == "/wrapped#play", "the bubble plays the story")
+        pg.reload()
+        pg.wait_for_selector(".wpromo-bubble")
+        pg.wait_for_timeout(1200)
+        check(pg.evaluate("document.querySelector('.wpromo-card') === null"), "the welcome card shows once")
+        pg.goto(SITE + "/wrapped.html")
+        pg.wait_for_timeout(500)
+        check(pg.evaluate("document.querySelector('.wpromo-pill, .wpromo-bubble') === null"), "nothing extra on /wrapped itself")
+        check(not problems, f"no script errors: {problems}")
     b.close()
+
+# Neighborhood pages: a button to their card, through PROMO_END, then gone.
+import pages  # noqa: E402
+check(pages.wrapped_hoods(site, "2026-12-08").get(first["name"]) == f"/wrapped/{first['key']}/", "a neighborhood's button goes to its card")
+check(pages.wrapped_hoods(site, wrapped.PROMO_END) and pages.wrapped_hoods(site, "2027-01-16") == {}, "the buttons go away after Jan. 15")
 
 print(f"ok   {ok} checks passed")

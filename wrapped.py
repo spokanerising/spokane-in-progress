@@ -39,6 +39,7 @@ import project_facts as F
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 YEAR = 2026                 # the year being wrapped; bump each December
+PROMO_END = "2027-01-15"    # the last day the site points readers here (theme.js WRAPPED_UNTIL, pages.py)
 VERSION = "1"               # bump when the drawing changes, so every image is redrawn
 OUT = os.path.join("data", "wrapped.json")
 PAGE = "wrapped.html"

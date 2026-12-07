@@ -60,7 +60,8 @@ SITE_FILES = ["index.html", "brand.css", "stages.js", "about.html", "stats.html"
               "404.html", "glossary.js", "glossary.json", "favicon.ico", "favicon.svg", "apple-touch-icon.png", "site.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png",
               "install.js", "sw.js", "oops.js", "chartdata.js", "chart-builder.js", "theme.js", "page.js", "page.css",
               "notfound.js", "chart-notes-editor.js", "latest.html", "latest.js",
-              "wrapped.html", "wrapped.js", "wrapped.css"]
+              "wrapped.html", "wrapped.js", "wrapped.css",
+              "wrapped-promo.js", "wrapped-promo.css"]
 
 
 def make_site(with_facts=True):
@@ -150,7 +151,7 @@ def wire(page, site_dir, geocode_fail=False):
     # No service worker here (install.js): it would fetch past page.route.
     # tests/test_offline.py runs one against a real local server instead.
     page.set_default_timeout(PAGE_TIMEOUT_MS)
-    page.add_init_script("window.__SIP_NO_SW = true; window.__SIP_NO_OOPS = true")
+    page.add_init_script("window.__SIP_NO_SW = true; window.__SIP_NO_OOPS = true; window.__SIP_NO_PROMO = true")
     def site(route):
         path = route.request.url.split("site.test/", 1)[1].split("?")[0].split("#")[0]
         full = os.path.join(site_dir, path)
