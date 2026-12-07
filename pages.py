@@ -44,6 +44,7 @@ import os
 import re
 
 import anchors
+import branding
 import changes
 import names
 import project_facts as F
@@ -65,11 +66,11 @@ STAGE_PHRASE = F.STAGE_PHRASE
 AP_MONTHS = F.AP_MONTHS
 PIPELINE = ["Applied", "Approved", "Under Construction"]
 # The stages in the order a reader thinks of them on an area page.
-AREA_ORDER = ["Under Construction", "Approved", "Applied", "Pre-Application", "Complete", "Stalled, applied", "Stalled, exploring"]
-STALLED_GROUP = {"Stalled, applied": "Applied", "Stalled, exploring": "Pre-Application"}
-STAGE_HEAD = {"Pre-Application": "Under exploration", "Applied": "Applied", "Approved": "Approved",
-              "Under Construction": "Under construction", "Complete": "Complete", "Stalled": "Stalled",
-              "Stalled, applied": "Stalled, applied", "Stalled, exploring": "Stalled, exploring"}
+# Stalled after applying, then after exploring: the two kinds of Stalled by
+# their keys (brand/brand.json, issue 247 part B).
+AREA_ORDER = ["Under Construction", "Approved", "Applied", "Pre-Application", "Complete", "stalled-applied", "stalled-exploring"]
+STALLED_GROUP = {k["key"]: k["from"] for k in branding.STALLED}
+STAGE_HEAD = {**branding.STAGE_LABEL, **{k["key"]: k["label"] for k in branding.STALLED}}
 e = F.e
 ap_date = F.ap_date
 plural = F.plural
@@ -619,7 +620,7 @@ def project_aside(p, near):
     items = "".join(
         f'<li><span class="near__n" style="--stage:{F.project_css(q)}" aria-hidden="true">{i + 1}</span>'
         f'<span class="near__what"><a href="/p/{e(q["id"])}/">{e(q.get("name"))}</a>'
-        f'<small>{f"<b class=\"num\">{F.comma(units_of(q))}</b> {"home" if units_of(q) == 1 else "homes"} · " if units_of(q) else ""}{e(STAGE_HEAD.get(q.get("status"), q.get("status") or ""))}</small></span>'
+        f'<small>{f"<b class=\"num\">{F.comma(units_of(q))}</b> {"home" if units_of(q) == 1 else "homes"} · " if units_of(q) else ""}{e(branding.project_stage_label(q))}</small></span>'
         f'<span class="near__mi">{"<0.1" if d < 0.1 else F.js_fixed(d, 1)} mi</span></li>'
         for i, (d, q) in enumerate(near))
     aside = (f'<div class="sbox"><h2 class="sbox__hed">Where it is</h2>'
@@ -658,11 +659,11 @@ def project_page(p, ctx):
 # 194): three groups — under exploration, in the pipeline, built — with
 # stalled projects at the end of the group they stalled from, in their own
 # color, and a key that names both kinds of stalled.
-SPINE_GROUPS = [("Under exploration", ["Pre-Application"], "Pre-Application"),
+SPINE_GROUPS = [(branding.STAGE_LABEL["Pre-Application"], ["Pre-Application"], "Pre-Application"),
                 ("In the pipeline", ["Applied", "Approved", "Under Construction"], "Applied"),
                 ("Built", ["Complete"], None)]
-STALLED_CSS = {"Pre-Application": "var(--stalled-explore)", "Applied": f"var(--stage-{F.stage_index('Stalled')})"}
-STALLED_KEY = {"Pre-Application": "Stalled, exploring", "Applied": "Stalled, applied"}
+STALLED_CSS = {k["from"]: k["css"] for k in branding.STALLED}
+STALLED_KEY = {k["from"]: k["label"] for k in branding.STALLED}
 
 
 def stalled_from(p):
@@ -691,7 +692,7 @@ def spine(by_stage, items, label):
         if not total:
             continue
         segs = "".join(seg(by_stage.get(s, 0), f"var(--stage-{F.stage_index(s)})", STAGE_HEAD[s].lower()) for s in stages)
-        segs += seg(st, STALLED_CSS.get(frm, ""), "stalled")
+        segs += seg(st, STALLED_CSS.get(frm, ""), STALLED_KEY.get(frm, "stalled").lower())
         groups.append(f'<div class="spine__grp" style="flex-grow:{total}"><span class="spine__lbl">{e(head)}</span>'
                       f'<div class="spine__bar">{segs}</div>'
                       f'<span class="spine__stall">{f"{F.comma(st)} stalled" if st else ""}</span></div>')

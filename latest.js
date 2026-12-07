@@ -10,9 +10,8 @@
   const AP_MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const STAGES = ["Pre-Application", "Applied", "Approved", "Under Construction", "Complete"];
-  const STAGE_LABEL = { "Pre-Application": "Under exploration", Applied: "Applied", Approved: "Approved",
-    "Under Construction": "Under construction", Complete: "Complete", Stalled: "Stalled" };
-  const TRACK = ["Exploring", "Applied", "Approved", "Building", "Done"];
+  // Stage words and the stalled kinds come from brand/brand.json (stages.js).
+  const TRACK = STAGES.map((s) => Stages.short(s));
   const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
   const PROGRAM = { mfte: "MFTE", p2p: "Parking 2 People", conversion: "Commercial Conversion" };
   // Outlets' initials for their badges (no outlet logos).
@@ -45,8 +44,7 @@
     const thisYear = new Date().getFullYear();
     return `${AP_MONTHS[m - 1]} ${d}${year && y !== thisYear ? `, ${y}` : ""}`;
   }
-  const stageVar = (p) => (p.stage === "Stalled"
-    ? (p.stalledFrom === "Pre-Application" ? "var(--stalled-explore)" : "var(--stage-5)")
+  const stageVar = (p) => (p.stage === "Stalled" ? Stages.stalledOf(p).css
     : `var(--stage-${Math.max(0, STAGES.indexOf(p.stage))})`);
 
   // ---- the opening numbers ------------------------------------------------
@@ -80,8 +78,7 @@
   function projectCard(id, extra = "") {
     const p = data.projects[id];
     if (!p) return "";
-    const stage = p.stage === "Stalled"
-      ? `Stalled after ${p.stalledFrom === "Applied" ? "applying" : "exploring"}` : STAGE_LABEL[p.stage] || p.stage;
+    const stage = Stages.of({ status: p.stage, stalledFrom: p.stalledFrom });
     const where = [p.neighborhood, stage].filter(Boolean).map(esc).join(" · ");
     return `<a class="pcard" href="/p/${encodeURIComponent(id)}/">
       <span class="pcard__name"><i class="pcard__dot" style="background:${stageVar(p)}"></i>${esc(p.name)}</span>

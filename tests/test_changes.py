@@ -54,7 +54,7 @@ d = changes.update([c], path, day="2026-12-07")
 check(("2026-12-07", "Pre-development conference held (P1)") in changes.lines_for(d, "c"), changes.lines_for(d, "c"))
 c["status"] = "Pre-Application"
 d = changes.update([c], path, day="2026-12-08")
-check(("2026-12-08", "Stage changed back to pre-application") in changes.lines_for(d, "c"), "a step back says so")
+check(("2026-12-08", "Stage changed back to under exploration") in changes.lines_for(d, "c"), "a step back says so")
 
 # On the page: grouped, five shown, the rest folded, the tracking date.
 lines = [("2026-11-30", f"Building permit issued (B{i})") for i in range(4)] + [(f"2026-11-{20 - i:02d}", f"Line {i}") for i in range(6)]

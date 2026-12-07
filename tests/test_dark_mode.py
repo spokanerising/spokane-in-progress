@@ -149,8 +149,7 @@ with sync_playwright() as pw:
 
     # ---- About's stage samples --------------------------------------------------
     pg.goto(f"{SITE}/about.html")
-    pg.wait_for_function("() => document.body.style.getPropertyValue('--s0')")
-    s0 = pg.evaluate("() => { const e = document.createElement('i'); e.style.background = 'var(--s0)'; document.body.append(e); const c = getComputedStyle(e).backgroundColor; e.remove(); return c; }")
+    s0 = pg.evaluate("() => getComputedStyle(document.querySelector('#stage-pre-application i')).backgroundColor")
     check(s0 == rgb(DS[0]), f"About's stage samples follow dark: {s0}")
 
     check(not errors, f"script errors: {errors}")

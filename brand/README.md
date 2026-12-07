@@ -4,7 +4,7 @@ Everything about how the site looks lives here: colors, stage colors, fonts, nam
 
 | File | What it is |
 | --- | --- |
-| `brand.json` | Colors (each with a note on where it's used), the six stage colors in order, fonts, the site's name and links, and the address-bar color. |
+| `brand.json` | Colors (each with a note on where it's used), the six stages in order (each with its color and the words pages show: `label`, `short`, `phrase`), the two kinds of Stalled (`stalled.kinds`: name, color, map key), fonts, the site's name and links, and the address-bar color. |
 | `logo-primary.svg` | The primary logo (teal square), as plain shapes. The site's main logo since issue #42: headers, icons, share cards and downloads. |
 | `logo.svg` | The secondary (framed) logo, as plain shapes. Kept for reference. |
 | `logo-mark.svg`, `logo-mark-16.svg` | The "SR" favicon mark, drawn from the logo's own S and R; white on teal like the primary logo; the 16 px version has bigger letters. |
@@ -13,7 +13,7 @@ Everything about how the site looks lives here: colors, stage colors, fonts, nam
 ## Changing the look
 
 1. Edit `brand.json` (or replace the logo files).
-2. Run `python3 tools/make_brand.py`. It rewrites `brand.css`, `site.webmanifest`, and the `theme-color` and dark-mode start-up lines in each page.
+2. Run `python3 tools/make_brand.py`. It rewrites `brand.css`, `stages.js`, `site.webmanifest`, and the `theme-color` and dark-mode start-up lines in each page.
 3. If you changed stage colors, run `python3 build.py` so `projects.json` carries them too.
 4. Run `python3 tests/run.py brand`. It fails if:
    - a page's text drops below 4.5:1 contrast, or a map dot below 3:1 on the paper or basemap
@@ -27,6 +27,14 @@ Everything about how the site looks lives here: colors, stage colors, fonts, nam
 - **CSS:** `brand.css` defines `--ink`, `--paper`, `--stage-0` … `--stage-5`, the fonts (`--display`, `--deck`, `--sans`), the type scale (`--fs-*`, `--ls-*`), and three small icons. `styles.css` uses only these variables for color, font size and letter-spacing.
 - **JavaScript:** `app.js` and `stats.js` read the same variables from the page at start-up. Stage colors also travel in `projects.json`.
 - **Python** (share cards, sharing pages, icons, the build): `import branding`, then `branding.COLORS["ink"]`, `branding.STAGES`.
+
+## Where the stage names go (issue 247, part B)
+
+The data keeps its stage keys (`Pre-Application`); every page shows the words in `brand.json`. Change a name there, run `tools/make_brand.py`, and the map, list, Stats, chart builder, Latest, project and area pages, About, share cards and timelines all follow.
+
+- **JavaScript:** `stages.js` (loaded before each page's own script) gives `Stages.label(name)`, `Stages.of(project)` (a stalled project reads "Stalled after exploring" or "Stalled after applying"), `Stages.stalled` and `Stages.stalledOf(project)` with each kind's color.
+- **Python:** `branding.STAGE_LABEL`, `branding.project_stage_label(p)`, `branding.STALLED`, `branding.stalled_kind(p)`.
+- `tests/test_stage_words.py` fails if a script types a stage name of its own, or if a page shows a stage name beside the wrong color.
 
 ## Dark mode (issue #97)
 

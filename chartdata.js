@@ -47,8 +47,14 @@
 
   const units = (p) => (p.units > 0 ? p.units : null);
   const pos = (v) => (Number.isFinite(v) && v > 0 ? v : null);
-  // On screen, Pre-Application reads "Under exploration" (issue 194); stats.js does the same.
-  const stageName = (s) => (s === "Pre-Application" ? "Under exploration" : s.charAt(0) + s.slice(1).toLowerCase());
+  // On screen, Pre-Application reads "Under exploration" (issue 194); the words
+  // come from brand/brand.json through stages.js, as on Stats and the map.
+  // Stalled is two categories, one per color (issue 247 part B): a project
+  // stalled after exploring, and one stalled after applying.
+  const STALLED_KEYS = Object.fromEntries(Stages.stalled.map((k) => [k.key, k]));
+  const STAGE_KEYS = [...STAGE_ORDER.filter((s) => s !== "Stalled"), ...Stages.stalled.map((k) => k.key)];
+  const stageName = (s) => (STALLED_KEYS[s] ? STALLED_KEYS[s].label : Stages.label(s));
+  const stageKey = (p) => (p.status === "Stalled" ? Stages.stalledOf(p).key : p.status || null);
   const firstFiled = (p) => (p.permits || []).map((x) => x.opened).filter(Boolean).sort()[0] || "";
   const quarterOf = (iso) => (iso ? `${iso.slice(0, 4)}-Q${Math.floor((+iso.slice(5, 7) - 1) / 3) + 1}` : null);
   const quarterName = (k) => `Q${k.slice(6)} ${k.slice(0, 4)}`;
@@ -62,8 +68,8 @@
   // order: the natural order (stages, sizes, bands); none means largest first.
   const VARIABLES = {
     stage: {
-      label: "Stage", order: STAGE_ORDER, name: stageName,
-      of: (p) => p.status || null, house: (h) => h.stage || null,
+      label: "Stage", order: STAGE_KEYS, name: stageName,
+      of: stageKey, house: (h) => h.stage || null,
     },
     type: {
       label: "Building type", order: [...MIDDLE_TYPES, ...OTHER_TYPES, HOUSE, UNKNOWN_TYPE],
@@ -339,7 +345,7 @@
     return fits("multiples", res).ok ? "multiples" : "heatmap";
   }
 
-  const api = { VARIABLES, MEASURES, TYPES, STAGE_ORDER, MIDDLE_TYPES, OTHER_TYPES, UNKNOWN_TYPE, ZONE_GROUPS,
+  const api = { VARIABLES, MEASURES, TYPES, STAGE_ORDER, STAGE_KEYS, MIDDLE_TYPES, OTHER_TYPES, UNKNOWN_TYPE, ZONE_GROUPS,
     SIZES, MIN_COVERAGE, SMALL_N, UNKNOWN, crosstab, fits, suggest, firstFiled };
   window.ChartData = api;
 })();

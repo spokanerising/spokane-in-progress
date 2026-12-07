@@ -144,10 +144,8 @@ const FILTERS = {
     // applying (gray). Old ?stage=stalled links tick both.
     options: () => STAGES.flatMap((s) => (s.name !== "Stalled"
       ? [{ key: slug(s.name), label: stageName(s.name), css: s.css, test: (p) => p.status === s.name }]
-      : [{ key: "stalled-exploring", label: "Stalled, exploring", css: "var(--stalled-explore)",
-        test: (p) => p.status === "Stalled" && stalledFromOf(p) === "Pre-Application" },
-      { key: "stalled-applied", label: "Stalled, applied", css: s.css,
-        test: (p) => p.status === "Stalled" && stalledFromOf(p) === "Applied" }])),
+      : Stages.stalled.map((k) => ({ key: k.key, label: k.label, css: k.css,
+        test: (p) => p.status === "Stalled" && stalledFromOf(p) === k.from })))),
     legacy: (values) => (values.includes("stalled")
       ? [...values.filter((v) => v !== "stalled"), "stalled-exploring", "stalled-applied"] : null),
   },
@@ -699,7 +697,7 @@ const visible = () => state.projects.filter((p) => matches(p));
 // permit pipeline, and Built (Complete) sits on its own. Stalled projects sit
 // in gray at the end of the group they stalled from.
 const SPINE_GROUPS = [
-  { label: "Under exploration", stages: ["Pre-Application"], stalled: "Pre-Application", stalledCss: "var(--stalled-explore)" },
+  { label: Stages.label("Pre-Application"), stages: ["Pre-Application"], stalled: "Pre-Application", stalledCss: Stages.stalledOf({ stalledFrom: "Pre-Application" }).css },
   { label: "In the pipeline", stages: ["Applied", "Approved", "Under Construction"], stalled: "Applied" },
   { label: "Built", stages: ["Complete"] },
 ];
@@ -734,7 +732,7 @@ function drawSpine() {
     const total = g.stages.reduce((n, name) => n + value(byName[name] || {}), 0) + stalled;
     if (!total) return "";
     const segs = g.stages.map((name) => seg(value(byName[name] || {}), (byName[name] || {}).css, stageName(name).toLowerCase())).join("")
-      + seg(stalled, g.stalledCss || stalledColor, "stalled");
+      + seg(stalled, g.stalledCss || stalledColor, Stages.stalledOf({ stalledFrom: g.stalled }).label.toLowerCase());
     return `<div class="spine__grp" style="flex-grow:${total}">
       <span class="spine__lbl">${escapeHtml(g.label)}</span>
       <div class="spine__bar">${segs}</div>
@@ -760,7 +758,7 @@ function drawSpine() {
 
   // Stalled is two entries, one per color.
   const keyRows = counts.flatMap((s) => (s.name !== "Stalled" ? [[s.css, stageName(s.name), value(s)]]
-    : [["var(--stalled-explore)", "Stalled, exploring", stalledFrom("Pre-Application")], [s.css, "Stalled, applied", stalledFrom("Applied")]]));
+    : Stages.stalled.map((k) => [k.css, k.label, stalledFrom(k.from)])));
   const keyHtml = keyRows
     .map(([css, label, n]) => `<li><i style="background:${css}"></i>${escapeHtml(label)} <b>${numberWithCommas(n)}</b></li>`)
     .join("");
@@ -1436,7 +1434,7 @@ function drawCards(list) {
 
       return `<li>
         <button class="card" data-id="${escapeHtml(p.id)}">
-          <div class="card__stage"><i style="background:${projectCss(p)}"></i>${escapeHtml(stageName(p.status))}${stageInferred(p) ? ` ${est()}` : ""}</div>
+          <div class="card__stage"><i style="background:${projectCss(p)}"></i>${escapeHtml(Stages.of(p))}${stageInferred(p) ? ` ${est()}` : ""}</div>
           <h3 class="card__name">${escapeHtml(p.name)}</h3>
           <div class="card__where">${escapeHtml(where(p))}</div>
           ${facts.length || tag ? `<div class="card__facts">${facts.map((f) => `<span>${f}</span>`).join("")}${tag}</div>` : ""}
@@ -1580,8 +1578,10 @@ function wireHowTo() {
     panel.hidden = !on;
     button.setAttribute("aria-expanded", String(on));
     if (on) {
-      document.getElementById("howto-stages").innerHTML = STAGES.map((s) =>
-        `<li><i style="background:${s.css}"></i>${glossed("stage", s.name, STAGE_LABEL[s.name] || s.name)}</li>`).join("");
+      // Stalled is two entries, one per color, as in the key and the chips.
+      document.getElementById("howto-stages").innerHTML = STAGES.flatMap((s) => (s.name !== "Stalled"
+        ? [`<li><i style="background:${s.css}"></i>${glossed("stage", s.name, stageName(s.name))}</li>`]
+        : Stages.stalled.map((k) => `<li><i style="background:${k.css}"></i>${glossed("stage", s.name, k.label)}</li>`))).join("");
       panel.focus();
     } else if (returnFocus) button.focus();
   };
@@ -1593,8 +1593,8 @@ function wireHowTo() {
 }
 // How each stage is named on screen (issue 194: a pre-development meeting is
 // exploring an idea, not applying for anything). Data and URLs keep the keys.
-const STAGE_LABEL = { "Pre-Application": "Under exploration", "Under Construction": "Under construction" };
-function stageName(name) { return STAGE_LABEL[name] || name; }
+// The words come from brand/brand.json through stages.js, the same everywhere.
+function stageName(name) { return Stages.label(name); }
 
 // The card that shows when a dot is hovered or stepped to with [ and ]:
 // stage, name, homes and building type, address. Empty lines don't render.
@@ -1604,7 +1604,7 @@ function tipHtml(p) {
     typeOf(p) !== UNKNOWN_TYPE ? typeOf(p) : "",
   ].filter(Boolean).join(" · ");
   return `<div class="tipcard">
-    <div class="tipcard__stage"><i style="background:${projectCss(p)}"></i>${escapeHtml(stageName(p.status))}</div>
+    <div class="tipcard__stage"><i style="background:${projectCss(p)}"></i>${escapeHtml(Stages.of(p))}</div>
     <div class="tipcard__name">${escapeHtml(p.name)}</div>
     ${facts ? `<div class="tipcard__facts">${escapeHtml(facts)}</div>` : ""}
     ${where(p) ? `<div class="tipcard__where">${escapeHtml(where(p))}</div>` : ""}
@@ -1871,10 +1871,10 @@ function projectPage(project, stage, color) {
     <h2>${escapeHtml(project.name)}</h2>
     <p class="detail__where">${escapeHtml(where(project))}</p>
 
-    <div class="track" style="--stage:${color}" role="img" aria-label="Stage: ${escapeHtml(stageName(project.status))}">
+    <div class="track" style="--stage:${color}" role="img" aria-label="Stage: ${escapeHtml(Stages.of(project))}">
       ${STAGES.slice(0, 5).map((_, i) => `<span class="${i <= stage && stage < 5 ? "on" : ""}"></span>`).join("")}
     </div>
-    <p class="track__label"><b>${glossed("stage", project.status, stageName(project.status))}</b>${project.statusUpdated ? `${["Approved", "Complete"].includes(project.status) ? "" : " since"} ${escapeHtml(apDate(project.statusUpdated))}` : ""}${
+    <p class="track__label"><b>${glossed("stage", project.status, Stages.of(project))}</b>${project.statusUpdated ? `${["Approved", "Complete"].includes(project.status) ? "" : " since"} ${escapeHtml(apDate(project.statusUpdated))}` : ""}${
       stageInferred(project) || (project.statusUpdated && !project.stageSinceExact)
         ? ` ${est(stageInferred(project) ? EST_TITLE : "This date comes from permit records, not from a build that saw the change happen.")}`
         : ""
@@ -2382,15 +2382,6 @@ function readUrl() {
 
 // ---- sharing and downloads (share.js does the work) -------------------------
 
-// How each stage reads in a sentence: "96 homes, under construction in Riverside".
-const STAGE_PHRASE = {
-  "Pre-Application": "under exploration",
-  "Applied": "in permit review",
-  "Approved": "approved",
-  "Under Construction": "under construction",
-  "Complete": "complete",
-  "Stalled": "stalled",
-};
 
 // Press and hold a project in the list (touch screens) for a quick menu:
 // open it on the map, share it, or copy its link (issue 116), like a long-press in
@@ -2445,7 +2436,7 @@ function projectShare(p) {
   const place = p.neighborhood || councilOf(p);
   const what = [
     p.units > 0 ? plural(p.units, "home", "homes") : "",
-    [STAGE_PHRASE[p.status] || (p.status || "").toLowerCase(), place ? `in ${place}` : ""].filter(Boolean).join(" "),
+    [Stages.phrase(p.status), place ? `in ${place}` : ""].filter(Boolean).join(" "),
   ].filter(Boolean).join(", ");
   return {
     url: Share.projectUrl(p.id),
@@ -4978,7 +4969,7 @@ function suggestions(q) {
   const hits = state.projects.filter((p) => searchHit(p, q))
     .sort((x, y) => (name(y).startsWith(first) - name(x).startsWith(first)) || (wordsHit(y.name, q) - wordsHit(x.name, q)) || ((y.units || 0) - (x.units || 0)));
   hits.slice(0, SUGGEST_MAX.projects).forEach((p) =>
-    out.push({ group: "Projects", kind: "project", label: p.name, note: [p.address, p.status && stageName(p.status)].filter(Boolean).join(" · "), value: p.id }));
+    out.push({ group: "Projects", kind: "project", label: p.name, note: [p.address, p.status && Stages.of(p)].filter(Boolean).join(" · "), value: p.id }));
   const places = [];
   (FILTERS.district.opts || []).forEach((o) => { if (o.key !== "outside" && wordsHit(`${o.label} council district`, q)) places.push({ f: "district", o }); });
   (FILTERS.hood.opts || []).forEach((o) => { if (o.key !== "outside" && wordsHit(o.label, q)) places.push({ f: "hood", o }); });

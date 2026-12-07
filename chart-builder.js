@@ -33,7 +33,7 @@
   // in light and dark. Seven at most; the rest fold into "Other". Stages keep their own.
   const MAX_COLORS = 7;
   const COLOR_NAMES = ["ink", "ink-2", "muted", "rule", "other", "paper", "chart", "accent", "surface",
-    "paper-2", "layer-seq-1", "layer-seq-2", "layer-seq-3", "layer-seq-4", "layer-seq-5", ...CD.STAGE_ORDER.map((_s, i) => `stage-${i}`),
+    "paper-2", "layer-seq-1", "layer-seq-2", "layer-seq-3", "layer-seq-4", "layer-seq-5", ...CD.STAGE_ORDER.map((_s, i) => `stage-${i}`), "stalled-explore",
     ...[1, 2, 3, 4, 5, 6, 7].map((i) => `cat-${i}`)];
   function colors(light) {
     const css = getComputedStyle(document.documentElement);
@@ -42,7 +42,13 @@
       ink: got.ink, ink2: got["ink-2"], paper2: got["paper-2"], muted: got.muted, rule: got.rule, other: got.other, paper: got.paper,
       chart: got.chart, accent: got.accent, surface: got.surface,
       seq: [1, 2, 3, 4, 5].map((i) => got[`layer-seq-${i}`]),
-      stage: CD.STAGE_ORDER.map((_s, i) => got[`stage-${i}`]),
+      // By the stage variable's keys (CD.STAGE_KEYS): the two kinds of Stalled
+      // take their own colors, as on the map (issue 194).
+      stage: CD.STAGE_KEYS.map((k) => {
+        const kind = Stages.stalled.find((x) => x.key === k);
+        if (kind) return kind.from === "Pre-Application" ? got["stalled-explore"] : got[`stage-${CD.STAGE_ORDER.indexOf("Stalled")}`];
+        return got[`stage-${CD.STAGE_ORDER.indexOf(k)}`];
+      }),
       cat: [1, 2, 3, 4, 5, 6, 7].map((i) => got[`cat-${i}`]),
     };
   }
@@ -72,6 +78,10 @@
     for (const k of Object.keys(V)) {
       const keep = q.getAll(`f_${k}`).filter(Boolean);
       if (keep.length) s.filters[k] = keep;
+    }
+    // Old links filtered on one Stalled; it's two now (issue 247 part B).
+    if (s.filters.stage && s.filters.stage.includes("Stalled")) {
+      s.filters.stage = [...new Set(s.filters.stage.flatMap((x) => (x === "Stalled" ? Stages.stalled.map((k) => k.key) : [x])))];
     }
     s.h = (q.get("h") || "").slice(0, 200);
     s.d = (q.get("d") || "").slice(0, 300);
@@ -146,7 +156,7 @@
     cols.forEach((col, i) => {
       if (col.unknown) col.color = c.rule;
       else if (col.other) col.color = c.other;
-      else if (res.split === "stage") col.color = c.stage[CD.STAGE_ORDER.indexOf(col.key)] || c.other;
+      else if (res.split === "stage") col.color = c.stage[CD.STAGE_KEYS.indexOf(col.key)] || c.other;
       else if (v.order && v.order.includes(col.key)) col.color = c.cat[v.order.indexOf(col.key) % MAX_COLORS];
       else col.color = c.cat[i % MAX_COLORS];
     });
@@ -161,7 +171,7 @@
   // One color per row, for bars and the waffle: stages by stage, the rest teal or in order.
   function rowColor(res, row, c, i, many) {
     if (row.unknown) return c.rule;
-    if (res.by === "stage") return c.stage[CD.STAGE_ORDER.indexOf(row.key)] || c.other;
+    if (res.by === "stage") return c.stage[CD.STAGE_KEYS.indexOf(row.key)] || c.other;
     if (!many) return c.chart;
     const v = V[res.by];
     return v.order && v.order.includes(row.key) ? c.cat[v.order.indexOf(row.key) % MAX_COLORS] : c.cat[i % MAX_COLORS];
@@ -185,8 +195,6 @@
   // The suggested headline states the finding (house style, claude/style-guide.md);
   // the subtitle says what's measured. With no clear finding (a tie, a blocked
   // median, a single bar), the headline names what's measured instead.
-  const STAGE_PHRASE = { "Pre-Application": "under exploration", Applied: "applied for", Approved: "approved",
-    "Under Construction": "under construction", Complete: "complete", Stalled: "stalled" };
   function finding(res) {
     if (!res || res.blocked) return "";
     const m = M[res.measure], noun = unitOf(res.measure);
@@ -215,7 +223,7 @@
     }
     if (V[res.by].multi) return `${lead.label} leads, with ${plural(lead.value, noun[0], noun[1])}`;
     const share = res.total.value ? Math.round((100 * lead.value) / res.total.value) : 0;
-    if (res.by === "stage") return `${share}% of the ${noun[1]} are ${STAGE_PHRASE[lead.key] || lead.label.toLowerCase()}`;
+    if (res.by === "stage") return `${share}% of the ${noun[1]} are ${CD.STAGE_ORDER.includes(lead.key) ? Stages.phrase(lead.key) : lead.label.toLowerCase()}`;
     return `${lead.label} leads, with ${share}% of the ${noun[1]}`;
   }
   const suggestedHed = (res) => finding(res) || measured();

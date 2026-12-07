@@ -32,6 +32,15 @@ def load(path=PATH):
     for s in b["stages"]:
         if not HEX.match(s["color"]):
             raise ValueError(f"brand.json: stage {s['name']!r} must be a 6-digit lowercase hex, not {s['color']!r}")
+        for k in ("label", "short", "phrase", "glossary"):
+            if not s.get(k):
+                raise ValueError(f"brand.json: stage {s['name']!r} needs a {k!r}")
+    names = [s["name"] for s in b["stages"]]
+    for k in b["stalled"]["kinds"]:
+        if k["from"] not in names or not k.get("label") or not k.get("key"):
+            raise ValueError(f"brand.json: stalled kind {k!r} needs a stage 'from', a 'label' and a 'key'")
+        if k["color"] not in b["colors"] and not re.fullmatch(r"stage-[0-9]", k["color"]):
+            raise ValueError(f"brand.json: stalled kind {k['label']!r}: color must name a color or stage-N, not {k['color']!r}")
     return b
 
 
@@ -68,6 +77,37 @@ STAGES = [{"name": s["name"], "color": s["color"]} for s in BRAND["stages"]]
 STAGE_COLOR = {s["name"]: s["color"] for s in STAGES}
 FALLBACK_STAGE_COLOR = STAGES[-1]["color"]   # Stalled's gray, for anything unrecognized
 FONTS = BRAND["fonts"]
+
+# Stage names on screen (issue 194, issue 247 part B). The data keeps its keys
+# ("Pre-Application"); every page shows these words, from brand.json.
+STAGE_NAMES = [s["name"] for s in BRAND["stages"]]
+STAGE_LABEL = {s["name"]: s["label"] for s in BRAND["stages"]}
+STAGE_SHORT = {s["name"]: s["short"] for s in BRAND["stages"]}
+STAGE_PHRASE = {s["name"]: s["phrase"] for s in BRAND["stages"]}   # in a sentence: "96 homes, in permit review"
+GLOSS_STAGE = {s["name"]: s["glossary"] for s in BRAND["stages"]}
+STALLED = [dict(k, css=f"var(--{k['color']})") for k in BRAND["stalled"]["kinds"]]
+STALLED_BY_FROM = {k["from"]: k for k in STALLED}
+
+
+def stalled_kind(p):
+    """Which kind of Stalled a project is. No stalledFrom reads as stalled
+    after applying, the same default every page uses."""
+    return STALLED_BY_FROM.get(p.get("stalledFrom")) or STALLED_BY_FROM["Applied"]
+
+
+def stalled_hex(kind, dark=False):
+    """A stalled kind's color as hex, for images drawn in Python."""
+    c = kind["color"]
+    if c.startswith("stage-"):
+        return (DARK_STAGES if dark else STAGES)[int(c[6:])]["color"]
+    return (DARK_COLORS if dark else COLORS)[c]
+
+
+def project_stage_label(p):
+    """What a project's stage reads as: a stalled one says how far it got."""
+    if p.get("status") == "Stalled":
+        return stalled_kind(p)["label"]
+    return STAGE_LABEL.get(p.get("status"), p.get("status") or "")
 
 
 def rgb(name_or_hex):

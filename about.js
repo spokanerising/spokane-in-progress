@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  const STAGE_IDS = ["pre-application", "applied", "approved", "under-construction", "complete", "stalled"];
+  const STAGE_IDS = Stages.list.map((s) => s.glossary);   // brand/brand.json
   const AP_MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
 
   const esc = (v) =>
@@ -26,7 +26,6 @@
       const response = await fetch("projects.json", { cache: "no-store" });
       if (!response.ok) throw new Error(`projects.json returned HTTP ${response.status}`);
       const payload = await response.json();
-      (payload.stages || []).forEach((_st, i) => document.body.style.setProperty(`--s${i}`, `var(--stage-${i})`));   // follows light and dark (#97)
       const when = apDate(payload.builtAt);
       const F = window.Freshness;
       const weekly = F ? F.weeklyLine(payload) : "";
@@ -90,7 +89,12 @@
       if (!group) return;
       box.innerHTML = group.terms.map((t) => {
         const i = STAGE_IDS.indexOf(t.id);
-        const dot = i >= 0 ? `<i style="--c:var(--s${i})"></i>` : "";
+        // Stalled is its two kinds, each in its own color, as on the map (issue 194).
+        if (t.id === "stalled" && window.Stages) {
+          return `<dt id="stage-stalled" class="deflist__kinds">${Stages.stalled.map((k) =>
+            `<span><i style="--c:${k.css}"></i>${esc(k.label)}</span>`).join("")}</dt><dd>${esc(t.definition)}</dd>`;
+        }
+        const dot = i >= 0 ? `<i style="--c:var(--stage-${i})"></i>` : "";
         return `<dt id="stage-${esc(t.id)}">${dot}${esc(t.term)}</dt><dd>${esc(t.definition)}</dd>`;
       }).join("");
     } catch (error) {

@@ -29,20 +29,21 @@ import os
 import re
 from urllib.parse import quote
 
+import branding
+
 AP_MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."]
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
           "August", "September", "October", "November", "December"]
-STAGE_NAMES = ["Pre-Application", "Applied", "Approved", "Under Construction", "Complete", "Stalled"]
-STAGE_PHRASE = {
-    "Pre-Application": "under exploration", "Applied": "in permit review", "Approved": "approved",
-    "Under Construction": "under construction", "Complete": "complete", "Stalled": "stalled",
-}
-STAGE_LABEL = {"Pre-Application": "Under exploration", "Under Construction": "Under construction"}
+# Stage words on screen, and the two kinds of Stalled: one list for every page,
+# in brand/brand.json (issue 247 part B).
+STAGE_NAMES = branding.STAGE_NAMES
+STAGE_PHRASE = branding.STAGE_PHRASE
+STAGE_LABEL = branding.STAGE_LABEL
 
 
-# The current-stage line for a stalled project (stalls.py, issue 194).
-STALL_LABEL = {"Pre-Application": "Stalled: no city filings in 18 months",
-               "Applied": "Stalled: building permits expired or withdrawn"}
+# The current-stage line for a stalled project (stalls.py, issue 194):
+# "Stalled after exploring: no city filings in 18 months".
+STALL_LABEL = {k["from"]: f'{k["label"]}: {k["why"]}' for k in branding.STALLED}
 
 
 def stage_label(status):
@@ -53,8 +54,7 @@ UNKNOWN_TYPE = "Not yet known"
 EST_TITLE = "Estimated from permit records. See About for how."
 
 # Glossary ids (glossary.js) for values in the data.
-GLOSS_STAGE = {"Pre-Application": "pre-application", "Applied": "applied", "Approved": "approved",
-               "Under Construction": "under-construction", "Complete": "complete", "Stalled": "stalled"}
+GLOSS_STAGE = branding.GLOSS_STAGE
 GLOSS_TYPE = {"Townhomes": "townhomes", "Cottage housing": "cottage-housing", "House + ADU": "house-adu", "ADU": "adu",
               "Conversion or addition": "conversion", "Senior & group living": "senior-group",
               "Middle housing": "middle-housing", "Short plat": "short-plat"}
@@ -137,8 +137,8 @@ def stage_css(status):
 def project_css(p):
     """A project's color: stalled while under exploration is the exploration
     gold, fading (issue 194); otherwise its stage's."""
-    if p.get("status") == "Stalled" and p.get("stalledFrom") == "Pre-Application":
-        return "var(--stalled-explore)"
+    if p.get("status") == "Stalled":
+        return branding.stalled_kind(p)["css"]
     return stage_css(p.get("status"))
 
 
@@ -290,7 +290,7 @@ def timeline(p):
             mark = " " + est(EST_TITLE if stage_inferred(p) else "This date comes from permit records, not from a build that saw the change happen.")
         items.append(f'<li class="is-now" style="--stage:{project_css(p)}">'
                      f'<time datetime="{e(p["statusUpdated"])}">{e(ap_date(p["statusUpdated"]))}</time> '
-                     f'<span>{e(STALL_LABEL.get(p.get("stalledFrom"), "Stalled") if p.get("status") == "Stalled" else stage_label(p.get("status")))}{mark} <em>(current stage)</em></span></li>')
+                     f'<span>{e(STALL_LABEL[branding.stalled_kind(p)["from"]] if p.get("status") == "Stalled" else stage_label(p.get("status")))}{mark} <em>(current stage)</em></span></li>')
     if not items:
         return ""
     return ('<section class="timeline" aria-label="Timeline"><h3 class="timeline__hed">Timeline</h3>'
@@ -774,8 +774,8 @@ def stage_track(p):
     if stage_inferred(p) or (p.get("statusUpdated") and not p.get("stageSinceExact")):
         mark = " " + est(EST_TITLE if stage_inferred(p) else "This date comes from permit records, not from a build that saw the change happen.")
     since = stage_since(p)
-    return (f'<div class="track" style="--stage:{project_css(p)}" role="img" aria-label="Stage: {e(stage_label(p.get("status")))}">{spans}</div>'
-            f'<p class="track__label"><b>{gloss(GLOSS_STAGE.get(p.get("status")), e(stage_label(p.get("status"))))}</b>{since}{mark}</p>')
+    return (f'<div class="track" style="--stage:{project_css(p)}" role="img" aria-label="Stage: {e(branding.project_stage_label(p))}">{spans}</div>'
+            f'<p class="track__label"><b>{gloss(GLOSS_STAGE.get(p.get("status")), e(branding.project_stage_label(p)))}</b>{since}{mark}</p>')
 
 
 # ---------------------------------------------------------------------------

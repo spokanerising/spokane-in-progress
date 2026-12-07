@@ -61,7 +61,7 @@ data/edits/     (your edits, applied last) ----+
 | `stats.html` + `stats.js`, `about.html` + `about.js`, `glossary.html` + `glossary.js` | The Stats, About and Glossary pages (served at `/stats`, `/about`, `/glossary`). Glossary text lives in `glossary.json`. |
 | `share.js`, `editor.js`, `admin/` | Sharing and downloads; the editor (loaded only when signed in); the editor's page. |
 | `functions/` | Cloudflare functions for the editor: sign-in check, saving edits and new projects to GitHub, uploads, and serving uploaded files at `/media/`. |
-| `brand/`, `branding.py`, `brand.css` | Colors, stage colors, fonts, names and logos, in one place. See `brand/README.md`. |
+| `brand/`, `branding.py`, `brand.css`, `stages.js` | Colors, stage colors, stage names (and the two kinds of Stalled), fonts, names and logos, in one place. Every page reads stage words and colors from here. See `brand/README.md`. |
 | `vendor/` | MapLibre, the map library, hosted with the site. See `vendor/README.md`. |
 | `_headers` | How long browsers may keep each kind of file. |
 | `data/` | Everything the build reads and writes besides `projects.json`: anchors, edits, caches, history, build notes. |

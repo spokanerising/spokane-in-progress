@@ -10,7 +10,7 @@ export default [
     languageOptions: {
       ecmaVersion: 2023,
       sourceType: "script",
-      globals: { ...globals.browser, maplibregl: "readonly", Share: "readonly", Gloss: "readonly", Theme: "readonly" },
+      globals: { ...globals.browser, maplibregl: "readonly", Share: "readonly", Gloss: "readonly", Theme: "readonly", Stages: "readonly" },
     },
     rules: { "no-undef": "error" },
   },

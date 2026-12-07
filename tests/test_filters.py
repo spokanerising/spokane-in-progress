@@ -163,8 +163,8 @@ with sync_playwright() as pw:
 
     # Stalled is two chips, matching the stage bar's key: exploring (fading gold) and applied (gray).
     chips = page.eval_on_selector_all(".chip", "els => els.map(e => [e.dataset.key, [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim(), e.style.getPropertyValue('--stage')])")
-    check(chips[-2:] == [["stalled-exploring", "Stalled, exploring", "var(--stalled-explore)"],
-                         ["stalled-applied", "Stalled, applied", "var(--stage-5)"]], f"stalled chips {chips[-2:]}")
+    check(chips[-2:] == [["stalled-exploring", "Stalled after exploring", "var(--stalled-explore)"],
+                         ["stalled-applied", "Stalled after applying", "var(--stage-5)"]], f"stalled chips {chips[-2:]}")
     split = page.evaluate("""() => { const o = Object.fromEntries(FILTERS.stage.opts.map(x => [x.key, x.test]));
       const ex = { status: "Stalled", stalledFrom: "Pre-Application" }, ap = { status: "Stalled", stalledFrom: "Applied" }, old = { status: "Stalled" };
       return [o["stalled-exploring"](ex), o["stalled-exploring"](ap), o["stalled-applied"](ap), o["stalled-applied"](old), o["stalled-applied"](ex)]; }""")

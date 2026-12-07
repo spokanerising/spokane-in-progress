@@ -24,10 +24,13 @@ import json
 import os
 import re
 
+import branding
+
 PATH = os.path.join("data", "project-changes.json")
 MAX_PER_PROJECT = 30
 STAGE_ORDER = ["Pre-Application", "Applied", "Approved", "Under Construction", "Complete"]
-STAGE_WORDS = {"Pre-Application": "pre-application", "Under Construction": "under construction"}
+# "Moved to under exploration": the stage words every page uses (brand/brand.json).
+STAGE_WORDS = {name: label.lower() for name, label in branding.STAGE_LABEL.items()}
 # Permits worth a line. Trades and utilities (electrical, plumbing, water
 # meters, sewer taps...) come in dozens and say little on their own.
 NOTABLE = re.compile(r"building|demolition|grading|plat|sepa|pre-development|change of use|design review", re.I)
@@ -74,8 +77,7 @@ def snap_of(p):
             "permits": {x["id"]: x.get("status") or "" for x in p.get("permits") or [] if x.get("id") and notable(x)}}
 
 
-STALL_LINES = {"Pre-Application": "Stalled: no city filings in 18 months",
-               "Applied": "Stalled: building permits expired or withdrawn"}
+STALL_LINES = {k["from"]: f'{k["label"]}: {k["why"]}' for k in branding.STALLED}
 
 
 def stage_line(old, new, stalled_from=None):
@@ -191,6 +193,13 @@ def update(projects, path=PATH, day=None, write=True):
     return data
 
 
+# Lines saved before the stage words were shared (issue 247 part B), read in
+# today's words so a project's timeline matches the rest of the site.
+OLD_WORDS = {f"Stalled: {k['why']}": STALL_LINES[k["from"]] for k in branding.STALLED}
+OLD_WORDS.update({"Moved to pre-application": f"Moved to {STAGE_WORDS['Pre-Application']}",
+                  "Stage changed back to pre-application": f"Stage changed back to {STAGE_WORDS['Pre-Application']}"})
+
+
 def lines_for(data, pid):
     """[(date, text)] newest first, for a project's page."""
-    return [tuple(e) for e in (data or {}).get("events", {}).get(pid, [])]
+    return [(e[0], OLD_WORDS.get(e[1], e[1]), *e[2:]) for e in (data or {}).get("events", {}).get(pid, [])]

@@ -47,8 +47,7 @@ ORIGIN = os.environ.get("SITE_ORIGIN", "https://projects.spokanerising.com").rst
 OUT = os.path.join("data", "prerender.json")
 DATES_FILE = os.path.join("data", "page-dates.json")
 PIPELINE = ["Applied", "Approved", "Under Construction"]
-STAGE_HEAD = {"Pre-Application": "Under exploration", "Applied": "In permit review", "Approved": "Approved",
-              "Under Construction": "Under construction", "Complete": "Complete", "Stalled": "Stalled"}
+STAGE_HEAD = F.STAGE_LABEL   # brand/brand.json, the same words as every page
 CREDIT = "Spokane in Progress, projects.spokanerising.com, by Anthony Gill."
 LICENSE = "https://creativecommons.org/licenses/by/4.0/"
 # Which blocks belong to which page, for the sitemap's dates. A date line
