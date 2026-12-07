@@ -1178,6 +1178,10 @@
   ],
   "city-b24m0087pdev": [
    [
+    "2026-12-06",
+    "Home count added: 6"
+   ],
+   [
     "2026-12-05",
     "Stalled: no city filings in 18 months"
    ],
@@ -5108,7 +5112,7 @@
     "B24M0087PDEV": "Final"
    },
    "status": "Stalled",
-   "units": null
+   "units": 6
   },
   "city-b24m0094pdev": {
    "permits": {

@@ -2570,6 +2570,52 @@
    },
    "unset": [],
    "note": ""
+  },
+  {
+   "at": "2026-12-07T05:11:08Z",
+   "file": "2026/12/20261207T051108Z-city-b24m0148pdev-092159.json",
+   "set": {
+    "description": "Removal of an existing residence to construct two new townhouse buildings with parking. One building would have one unit, and the other would have five.",
+    "units": 6,
+    "stories": 3,
+    "architect": "PRESS Architecture"
+   },
+   "was": {
+    "description": "Removal of an existing residence to construct two new townhouses with parking.",
+    "units": null,
+    "stories": null,
+    "architect": null
+   },
+   "unset": [],
+   "note": ""
+  },
+  {
+   "at": "2026-12-07T05:13:21Z",
+   "file": "2026/12/20261207T051321Z-city-b24m0148pdev-0dd897.json",
+   "set": {
+    "units": 2,
+    "parking": 6
+   },
+   "was": {
+    "units": null,
+    "parking": null
+   },
+   "unset": [],
+   "note": ""
+  }
+ ],
+ "city-b24m0087pdev": [
+  {
+   "at": "2026-12-07T05:12:24Z",
+   "file": "2026/12/20261207T051224Z-city-b24m0087pdev-0d47b6.json",
+   "set": {
+    "units": 6
+   },
+   "was": {
+    "units": null
+   },
+   "unset": [],
+   "note": ""
   }
  ]
 }

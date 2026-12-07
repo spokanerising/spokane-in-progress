@@ -413,13 +413,6 @@
   "since": "2026-12-05"
  },
  {
-  "id": "city-b24m0148pdev",
-  "name": "914 W Nora Townhouses",
-  "ai": "Removal of an existing residence to construct two new townhouses with parking.",
-  "city": "914 W Nora Townhouses Remove existing residence, construct new townhouses (2) with parking.",
-  "since": "2026-12-05"
- },
- {
   "id": "city-b2417372bldr",
   "name": "938 E Nora Ave Duplex",
   "ai": "A new six-bedroom duplex with a covered deck and air conditioning.",
