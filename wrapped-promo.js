@@ -35,6 +35,13 @@
         .some((e) => { const t = document.createRange(); t.selectNodeContents(e); const q = t.getBoundingClientRect(); return q.width && q.right > r.left - 8 && q.left < r.right && q.bottom > r.top && q.top < r.bottom; });
     };
     const check = () => {
+      // Same line and same gap as the menu's own links.
+      const nav = a.parentElement, link = nav.querySelector("a:not(.wpromo-pill)");
+      if (link) {
+        const n = nav.getBoundingClientRect(), l = link.getBoundingClientRect();
+        a.style.top = `${l.top + l.height / 2 - n.top}px`;
+      }
+      a.style.right = `calc(100% + ${parseFloat(getComputedStyle(nav).columnGap) || 18}px)`;
       a.classList.remove("wpromo-pill--mini", "wpromo-pill--off");
       if (clash()) a.classList.add("wpromo-pill--mini");
       if (clash()) a.classList.add("wpromo-pill--off");

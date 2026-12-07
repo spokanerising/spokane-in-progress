@@ -1,43 +1,32 @@
 /* Housing Wrapped's way in (wrapped-promo.js), through Jan. 15 only.
    Loud on purpose: it's meant to look like Wrapped, not like the rest of
-   the site. Archivo Expanded is trimmed to one weight and basic letters
-   (vendor/archivo-5.3.1, SIL Open Font License). */
-@font-face {
-  font-family: "Archivo Expanded";
-  font-weight: 800;
-  font-display: swap;
-  src: url(/vendor/archivo-5.3.1/archivo-expanded-800.woff2) format("woff2");
-}
+   the site, in Wrapped's own navy, lime and pink. */
 .wpromo-pill, .wpromo-bubble, .wpromo-card {
   --wgrad: linear-gradient(115deg, var(--wrapped-purple), var(--wrapped-pink) 50%, var(--wrapped-blue), var(--wrapped-purple));
-  --wfont: "Archivo Expanded", var(--sans);
+  --wfont: var(--sans);
 }
 
-/* Wide screens: a gradient pill hung just left of the site menu (absolute, so
-   the header doesn't shift when it arrives). The menu's own link styles
-   (small caps, underline) are undone here. */
+/* Wide screens: a navy pill hung just left of the site menu, on the same line
+   and with the same gap as its links (wrapped-promo.js lines it up). It's
+   absolute so the header doesn't shift when it arrives. The menu's own link
+   styles (small caps, underline) are undone here. */
 .masthead__nav .wpromo-pill, .pagenav .wpromo-pill {
-  display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
-  position: absolute; right: calc(100% + 16px); top: 50%; translate: 0 -50%;
-  margin: 0; padding: 4px 14px 4px 4px; border: 0; border-radius: 99px;
-  background: var(--wgrad); background-size: 300% 100%; background-position: 0 50%;
-  color: transparent; text-decoration: none; text-transform: none; letter-spacing: 0;
-  box-shadow: 0 3px 14px color-mix(in srgb, var(--wrapped-purple) 40%, transparent);
-  transition: background-position 0.8s ease, transform 0.2s ease;
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  position: absolute; right: calc(100% + 18px); top: 50%; translate: 0 -50%;
+  margin: 0; padding: 3px 11px 3px 3px; border: 0; border-radius: 99px;
+  background: var(--wrapped-navy); color: var(--wrapped-pink);
+  text-decoration: none; text-transform: none; letter-spacing: 0; line-height: 1;
+  transition: transform 0.2s ease;
 }
-.wpromo-pill--mini { padding: 4px; }
+.wpromo-pill--mini { padding: 3px; }
 .wpromo-pill--mini .wpromo-pill__w { display: none; }
 .wpromo-pill--off { visibility: hidden; }
-.wpromo-pill:hover { background-position: 100% 50%; transform: translateY(-1px); }
-.wpromo-pill:focus-visible { outline: 3px solid var(--wrapped-purple); outline-offset: 3px; }
-.wpromo-pill__y { padding: 4px 8px; border-radius: 99px; background: var(--wrapped-navy); color: var(--wrapped-lime);
-  font: 800 11px/1 var(--wfont); letter-spacing: -0.01em; }
-.wpromo-pill__w { color: var(--wrapped-navy); font: 800 13px/1 var(--wfont); letter-spacing: -0.02em; }
-@media (prefers-reduced-motion: no-preference) {
-  .wpromo-pill { animation: wpromo-shimmer 6s ease-in-out infinite alternate; }
-  .wpromo-pill:hover { animation-play-state: paused; }
-}
-@keyframes wpromo-shimmer { to { background-position: 100% 50%; } }
+.wpromo-pill:hover { transform: translateY(-1px); }
+.wpromo-pill:hover .wpromo-pill__w { text-decoration: underline; text-underline-offset: 2px; }
+.wpromo-pill:focus-visible { outline: 3px solid var(--wrapped-pink); outline-offset: 3px; }
+.wpromo-pill__y { padding: 3px 7px; border-radius: 99px; background: var(--wrapped-lime); color: var(--wrapped-navy);
+  font: 800 11px/1 var(--wfont); }
+.wpromo-pill__w { color: var(--wrapped-pink); font: 800 13px/1 var(--wfont); letter-spacing: -0.01em; }
 
 /* Phones: the story bubble, under "N projects in view" at the top of the map. */
 .wpromo-bubble { position: absolute; z-index: 3; left: 10px; top: 92px; display: flex; flex-direction: column; align-items: center; gap: 3px;

@@ -27,7 +27,7 @@
       <h2 class="wcard__hed">Now, your neighborhood</h2>
       <div class="wcard__body"><p class="wsub">Pick one to see its year.</p><ul class="wpills">${pills}</ul>
       <p class="wagain"><button type="button" class="wbtn wbtn--ghost" data-again>Watch again</button></p></div>
-      <footer class="wcard__foot"><span class="wcard__brand"><img src="/brand/logo-primary.svg" alt="">Spokane <em>in Progress</em></span>
+      <footer class="wcard__foot"><span class="wcard__brand"><img src="/brand/logo-primary.svg" alt=""><span>Spokane <em>in Progress</em></span></span>
       <span class="wcard__url">projects.spokanerising.com/wrapped</span></footer></div></article>`;
   }
 

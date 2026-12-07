@@ -231,7 +231,7 @@ def frame(kind, hed, body, source, year, theme=None, wide=False, kicker=""):
             f'<h2 class="wcard__hed">{hed}</h2><div class="wcard__body">{body}</div>'
             + (f'<p class="wcard__src">{source}</p>' if source else "")
             + '<footer class="wcard__foot"><span class="wcard__brand">'
-            f'<img src="{branding.logo_data_uri()}" alt="">Spokane <em>in Progress</em></span>'
+            f'<img src="{branding.logo_data_uri()}" alt=""><span>Spokane <em>in Progress</em></span></span>'
             '<span class="wcard__url">projects.spokanerising.com/wrapped</span></footer></div></article>')
 
 
