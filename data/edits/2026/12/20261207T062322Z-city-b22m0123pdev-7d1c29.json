@@ -1,0 +1,16 @@
+{
+  "project": "city-b22m0123pdev",
+  "permits": [
+    "B22M0123PDEV"
+  ],
+  "at": "2026-12-07T06:23:22Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "description": "A new apartment building over parking."
+  },
+  "was": {
+    "description": "HOWARD STREET APTS OVER PARKING New Construction"
+  },
+  "unset": [],
+  "note": "Issue 247 finding 7: tidied city wording, approved by Anthony"
+}

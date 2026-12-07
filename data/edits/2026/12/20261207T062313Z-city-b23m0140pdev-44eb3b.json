@@ -1,0 +1,16 @@
+{
+  "project": "city-b23m0140pdev",
+  "permits": [
+    "B23M0140PDEV"
+  ],
+  "at": "2026-12-07T06:23:13Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "description": "A three-story, 33-unit walk-up apartment building."
+  },
+  "was": {
+    "description": "COZZA TERRACE 33 unit, 3-story, walk-up apartment building"
+  },
+  "unset": [],
+  "note": "Issue 247 finding 7: tidied city wording, approved by Anthony"
+}

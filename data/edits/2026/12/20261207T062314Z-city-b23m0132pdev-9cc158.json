@@ -1,0 +1,16 @@
+{
+  "project": "city-b23m0132pdev",
+  "permits": [
+    "B23M0132PDEV"
+  ],
+  "at": "2026-12-07T06:23:14Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "description": "An office building converted to apartments."
+  },
+  "was": {
+    "description": "WEST 2ND AVENUE APARTMENTS Office to apartment conversion"
+  },
+  "unset": [],
+  "note": "Issue 247 finding 7: tidied city wording, approved by Anthony"
+}

@@ -1,0 +1,31 @@
+{
+  "project": "city-b2516195bldc",
+  "permits": [
+    "B2516195BLDC",
+    "B2516196BLDC",
+    "B2516197BLDC",
+    "B2516198BLDC",
+    "B2516199BLDC",
+    "B2516200BLDC",
+    "B2516201BLDC",
+    "B2516320BLDC",
+    "B2516321BLDC",
+    "B2516322BLDC",
+    "B2516323BLDC",
+    "B24M0024PDEV",
+    "B24M0115PDEV",
+    "B2422585BLDR",
+    "B2514782SEPA",
+    "P2506805PDEV"
+  ],
+  "at": "2026-12-07T06:23:11Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "description": "Three-story buildings of four townhouses each, with site work."
+  },
+  "was": {
+    "description": "New 3 story 4 unit building with site work. B24M0024PDEV"
+  },
+  "unset": [],
+  "note": "Issue 247 finding 7: tidied city wording, approved by Anthony"
+}
