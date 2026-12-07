@@ -1491,8 +1491,8 @@ const REMIX = {
 };
 function remixUrl(id) {
   const base = id === "hood" ? (VIEW.place === "district" ? "by=district" : VIEW.hoodAll ? "n=all" : "") : REMIX[id];
-  if (base === undefined || HIDE_STALLED) return "";   // the builder always counts stalled projects
-  const q = [base, COUNT === "projects" ? "m=projects" : ""].filter(Boolean).join("&");
+  if (base === undefined) return "";
+  const q = [base, COUNT === "projects" ? "m=projects" : "", HIDE_STALLED ? "stalled=hide" : ""].filter(Boolean).join("&");
   return `/charts/${q ? `?${q}` : ""}`;
 }
 
