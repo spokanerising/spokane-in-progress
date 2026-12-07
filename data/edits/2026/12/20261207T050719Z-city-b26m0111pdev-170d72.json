@@ -1,0 +1,19 @@
+{
+  "project": "city-b26m0111pdev",
+  "permits": [
+    "B26M0111PDEV"
+  ],
+  "at": "2026-12-07T05:07:19Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "units": 4
+  },
+  "was": {
+    "units": null,
+    "projectType": "Not yet known"
+  },
+  "unset": [
+    "projectType"
+  ],
+  "note": ""
+}
