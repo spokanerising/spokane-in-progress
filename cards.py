@@ -50,14 +50,8 @@ AREA_CARDS = os.path.join("data", "area-cards.json")
 STATS_DIR = "cards"
 SAMPLES = os.path.join(ROOT, "cards-samples")
 
-STAGE_WORDS = {
-    "Pre-Application": "Under exploration",
-    "Applied": "In permit review",
-    "Approved": "Approved",
-    "Under Construction": "Under construction",
-    "Complete": "Complete",
-    "Stalled": "Stalled",
-}
+# Stage words, the same as every page (brand/brand.json, issue 247 part B).
+STAGE_WORDS = branding.STAGE_LABEL
 
 
 def stage_inferred(p):
@@ -73,6 +67,8 @@ def drawn(p):
         "units": p.get("units") if isinstance(p.get("units"), int) and p["units"] > 0 else None,
         "type": p.get("buildingType") if p.get("buildingType") not in (None, "", "Not yet known") else "",
         "status": p.get("status") or "", "est": stage_inferred(p),
+        # A stalled project's kind (issue 194): it names and colors the card.
+        "stalledFrom": branding.stalled_kind(p)["from"] if p.get("status") == "Stalled" else "",
         "at": [round(p["lat"], 4), round(p["lng"], 4)] if isinstance(p.get("lat"), (int, float)) and isinstance(p.get("lng"), (int, float)) else None,
     }
 
@@ -89,13 +85,25 @@ def card_path(p, root=ROOT):
     return os.path.join(root, "p", p["id"], card_name(p))
 
 
+def shown_stage(d):
+    """What a card's stage reads as: a stalled project says how far it got."""
+    return branding.project_stage_label({"status": d["status"], "stalledFrom": d.get("stalledFrom")})
+
+
+def shown_color(d, stages):
+    """A card's stage color: the stalled kinds keep their own, as on the map."""
+    if d["status"] == "Stalled":
+        return branding.stalled_hex(branding.stalled_kind({"stalledFrom": d.get("stalledFrom")}))
+    return {s["name"]: s["color"] for s in stages}.get(d["status"], FALLBACK)
+
+
 def card_alt(p):
     """Words for people who can't see the card."""
     d = drawn(p)
     bits = [d["name"]]
     if d["units"]:
         bits.append(f'{d["units"]:,} {"home" if d["units"] == 1 else "homes"}')
-    stage = STAGE_WORDS.get(d["status"], d["status"]).lower()
+    stage = shown_stage(d).lower()
     bits.append(f"{stage}{' (estimated)' if d['est'] else ''}")
     if d["hood"]:
         bits.append(f"in {d['hood']}")
@@ -125,7 +133,7 @@ def locator(d, outlines, stages, box_w, box_h):
     oy = (box_h - (lat1 - lat0) * scale) / 2
     xy = lambda lng, lat: (ox + (lng - lng0) * kx * scale, oy + (lat1 - lat) * scale)
     path = lambda ring: "M" + "L".join(f"{x:.1f},{y:.1f}" for x, y in (xy(*pt[:2]) for pt in ring)) + "Z"
-    color = {s["name"]: s["color"] for s in stages}.get(d["status"], FALLBACK)
+    color = shown_color(d, stages)
     # Just the city's outer edge: the districts drawn twice, first with a
     # wide edge, then filled (with a thin same-color edge) on top, which
     # hides every inside border and any hairline gaps between districts.
@@ -145,8 +153,10 @@ def locator(d, outlines, stages, box_w, box_h):
 def track(d, stages):
     """The detail panel's five-step stage track."""
     names = [s["name"] for s in stages][:5]
-    color = {s["name"]: s["color"] for s in stages}.get(d["status"], FALLBACK)
-    at = names.index(d["status"]) if d["status"] in names else -1
+    color = shown_color(d, stages)
+    # A stalled project shows how far it got, as on its page (issue 194).
+    now = d.get("stalledFrom") or d["status"] if d["status"] == "Stalled" else d["status"]
+    at = names.index(now) if now in names else -1
     segs = "".join(f'<i style="background:{color if i <= at else TRACK_OFF}"></i>' for i in range(len(names)))
     return f'<div class="track">{segs}</div>'
 
@@ -161,8 +171,8 @@ def name_size(name):
 def card_html(p, stages, outlines, fonts_css):
     d = drawn(p)
     e = lambda s: html.escape(str(s))
-    color = {s["name"]: s["color"] for s in stages}.get(d["status"], FALLBACK)
-    stage = STAGE_WORDS.get(d["status"], d["status"])
+    color = shown_color(d, stages)
+    stage = shown_stage(d)
     if d["est"]:
         stage += " (estimated)"
     # Projects the city added are often named after their address
@@ -232,8 +242,13 @@ def r4(geom):
     return [[[[round(c[0], 4), round(c[1], 4)] for c in ring] for ring in poly] for poly in polys]
 
 
+def dot_key(p):
+    """A dot's color key: the stage, or the stalled kind's key (issue 194)."""
+    return branding.stalled_kind(p)["key"] if p.get("status") == "Stalled" else p.get("status") or ""
+
+
 def area_dots(items):
-    return sorted([round(p["lat"], 4), round(p["lng"], 4), p.get("status") or "",
+    return sorted([round(p["lat"], 4), round(p["lng"], 4), dot_key(p),
                    p["units"] if isinstance(p.get("units"), int) and p["units"] > 0 else 0]
                   for p in items if isinstance(p.get("lat"), (int, float)) and isinstance(p.get("lng"), (int, float)))
 
@@ -312,7 +327,7 @@ def area_card_alt(spec):
 def area_map(spec, stages, outlines, box_w, box_h):
     """The area's outline and its dots, or (for developers and Stats) the
     city's edge and the dots. Dots are sized by homes, colored by stage."""
-    colors = {s["name"]: s["color"] for s in stages}
+    colors = {**{s["name"]: s["color"] for s in stages}, **{k["key"]: branding.stalled_hex(k) for k in branding.STALLED}}
     if spec.get("outline"):
         rings = [ring for poly in spec["outline"] for ring in poly]
         edge = None

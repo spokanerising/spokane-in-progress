@@ -1503,6 +1503,9 @@ body.page {
 .deflist { margin: 0; display: grid; grid-template-columns: minmax(140px, max-content) 1fr; gap: 10px 18px; font-size: var(--fs-body); }
 .deflist dt { font-weight: 600; display: flex; align-items: baseline; gap: 8px; }
 .deflist dt i { width: 10px; height: 10px; border-radius: 50%; background: var(--c, var(--muted)); flex: none; transform: translateY(1px); }
+/* Stalled on About: its two kinds, one per line, each with its own dot (issue 194). */
+.deflist dt.deflist__kinds { flex-direction: column; align-items: flex-start; gap: 4px; }
+.deflist__kinds span { display: flex; align-items: baseline; gap: 8px; }
 .deflist dd { margin: 0; color: var(--ink-2); }
 
 .limits li, .sources li { margin-bottom: 10px; }
@@ -3307,10 +3310,15 @@ body { grid-template-rows: auto minmax(0, 1fr); }
     display: grid;
     grid-auto-flow: column;
     grid-template-rows: repeat(4, auto);
+    /* The second column may wrap a long name ("Stalled after exploring") rather than run out of the card. */
+    grid-template-columns: max-content minmax(0, 1fr);
     justify-content: start;
     gap: 3px 20px;
     margin-top: 8px;
   }
+  .keycard .spine__key li { display: block; padding-left: 15px; text-indent: -15px; white-space: normal; }
+  .keycard .spine__key li i { display: inline-block; margin-right: 6px; vertical-align: 1px; text-indent: 0; }
+  .keycard .spine__key b { white-space: nowrap; }
   .keycard .mapkey {
     order: 5;
     position: static;

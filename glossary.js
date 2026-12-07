@@ -37,10 +37,7 @@
     id ? `<button type="button" class="gloss" data-gloss="${esc(id)}" aria-expanded="false">${html}</button>` : html;
 
   // Values in the data mapped to glossary ids.
-  const STAGE = {
-    "Pre-Application": "pre-application", Applied: "applied", Approved: "approved",
-    "Under Construction": "under-construction", Complete: "complete", Stalled: "stalled",
-  };
+  const STAGE = Object.fromEntries(Stages.list.map((s) => [s.name, s.glossary]));   // brand/brand.json
   const TYPE = {
     Townhomes: "townhomes", "Cottage housing": "cottage-housing", "House + ADU": "house-adu", ADU: "adu",
     "Conversion or addition": "conversion", "Senior & group living": "senior-group", "Middle housing": "middle-housing",

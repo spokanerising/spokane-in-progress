@@ -106,17 +106,17 @@
     <h2 id="h-sorted" class="section__hed">How projects are sorted</h2>
     <h3 class="subhed">Stages</h3>
     <dl class="deflist" id="stage-list">
-      <dt id="stage-pre-application"><i style="--c:var(--s0)"></i>Under exploration</dt>
+      <dt id="stage-pre-application"><i style="--c:var(--stage-0)"></i>Under exploration</dt>
       <dd>The developer has met the city at a pre-development conference to talk through an idea, but hasn’t filed for a building permit. Exploring, not committed: most never go ahead. After 18 months with no new filing, a project is shown as stalled.</dd>
-      <dt id="stage-applied"><i style="--c:var(--s1)"></i>Applied</dt>
+      <dt id="stage-applied"><i style="--c:var(--stage-1)"></i>Applied</dt>
       <dd>A building permit application is on file and the city is reviewing the plans.</dd>
-      <dt id="stage-approved"><i style="--c:var(--s2)"></i>Approved</dt>
+      <dt id="stage-approved"><i style="--c:var(--stage-2)"></i>Approved</dt>
       <dd>The city has approved or issued the building permit. Construction may not have started yet.</dd>
-      <dt id="stage-under-construction"><i style="--c:var(--s3)"></i>Under construction</dt>
+      <dt id="stage-under-construction"><i style="--c:var(--stage-3)"></i>Under construction</dt>
       <dd>Work is probably under way: the building permit is issued and trade permits (electrical, plumbing, mechanical) have been issued since, or a water meter permit has been filed. The city’s public records don’t include inspections, so this is an estimate.</dd>
-      <dt id="stage-complete"><i style="--c:var(--s4)"></i>Complete</dt>
+      <dt id="stage-complete"><i style="--c:var(--stage-4)"></i>Complete</dt>
       <dd>Finished since Jan. 1, 2026: every building permit in the project has been finaled. Projects that were on the map at an earlier stage stay on it when they finish. The city’s public records don’t date a final, so “since Jan. 1” is read from the last permit filed on the site.</dd>
-      <dt id="stage-stalled"><i style="--c:var(--s5)"></i>Stalled</dt>
+      <dt id="stage-stalled" class="deflist__kinds"><span><i style="--c:var(--stalled-explore)"></i>Stalled after exploring</span><span><i style="--c:var(--stage-5)"></i>Stalled after applying</span></dt>
       <dd>No city filings in 18 months while under exploration, or every building permit expired, withdrawn or voided after applying. A new pre-development conference or building permit brings a project back. Stalled homes aren’t in the totals.</dd>
     </dl>
 
@@ -261,6 +261,7 @@
 </footer>
 
 <script src="/theme.js"></script>
+<script src="/stages.js"></script>
 <!-- Cloudflare Web Analytics (cookieless, issue 100). One beacon per page: keep the Pages project's automatic setup off. -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0d8e55f3e15f4e3d9fef71d949e24dc5", "spa": true}'></script>
 <script src="/oops.js"></script>

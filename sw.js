@@ -32,7 +32,7 @@ const SLOW_MS = 4000;
 // Kept on install, so the app opens offline even before you've visited every page.
 const PRECACHE = [
   "/", "/latest", "/stats", "/charts/", "/about", "/glossary",
-  "/styles.css", "/brand.css",
+  "/styles.css", "/brand.css", "/stages.js",
   "/app.js", "/latest.js", "/share.js", "/numbers.js", "/freshness.js", "/glossary.js", "/glossary.json", "/stats.js", "/chartdata.js", "/chart-builder.js", "/about.js", "/install.js", "/oops.js", "/theme.js",
   "/projects.json", "/boundaries.geojson",
   "/site.webmanifest", "/favicon.svg", "/apple-touch-icon.png", "/brand/logo-primary.svg",

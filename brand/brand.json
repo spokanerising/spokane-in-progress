@@ -150,13 +150,21 @@
   },
 
   "stages": [
-    { "name": "Pre-Application",    "color": "#b5771a", "note": "pre-application conference held" },
-    { "name": "Applied",            "color": "#a94418", "note": "permit application filed" },
-    { "name": "Approved",           "color": "#7e3b4f" },
-    { "name": "Under Construction", "color": "#4f2f75" },
-    { "name": "Complete",           "color": "#071b38" },
-    { "name": "Stalled",            "color": "#857f76" }
+    { "name": "Pre-Application",    "color": "#b5771a", "label": "Under exploration",  "short": "Exploring", "phrase": "under exploration", "glossary": "pre-application",    "note": "pre-application conference held" },
+    { "name": "Applied",            "color": "#a94418", "label": "Applied",            "short": "Applied", "phrase": "in permit review",   "glossary": "applied",            "note": "permit application filed" },
+    { "name": "Approved",           "color": "#7e3b4f", "label": "Approved",           "short": "Approved", "phrase": "approved",  "glossary": "approved" },
+    { "name": "Under Construction", "color": "#4f2f75", "label": "Under construction", "short": "Building", "phrase": "under construction",  "glossary": "under-construction" },
+    { "name": "Complete",           "color": "#071b38", "label": "Complete",           "short": "Done", "phrase": "complete",      "glossary": "complete" },
+    { "name": "Stalled",            "color": "#857f76", "label": "Stalled",            "short": "Stalled", "phrase": "stalled",   "glossary": "stalled" }
   ],
+
+  "stalled": {
+    "_about": "The two kinds of Stalled (issue 194), named and colored the same on every page: map chips and key, list, Stats, chart builder, Latest, project and area pages, About, share cards. 'from' is the stage the project stalled from (stalledFrom in projects.json); 'key' is the map's ?stage= value, so old links keep working; 'color' names a color above or 'stage-N'; 'why' follows the label on a project's timeline. Every page reads these through branding.py (Python) or stages.js (written by tools/make_brand.py).",
+    "kinds": [
+      { "from": "Pre-Application", "key": "stalled-exploring", "label": "Stalled after exploring", "color": "stalled-explore", "why": "no city filings in 18 months" },
+      { "from": "Applied",         "key": "stalled-applied",   "label": "Stalled after applying",  "color": "stage-5",         "why": "building permits expired or withdrawn" }
+    ]
+  },
 
   "dark": {
     "_about": "Dark mode (issue #97): used when the reader's device is set to dark, or they pick Dark on the site. Only the colors that change are listed; everything else stays as above. A value may name another color here or above ('link'). Share cards, saved images and printing always use the light colors. Same checks as light: text 4.5:1, stage dots 3:1 on the dark paper and dark map, stages kept apart for color-vision differences.",

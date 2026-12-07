@@ -61,8 +61,20 @@ const sumUnits = (list) => list.reduce((s, p) => s + units(p), 0);
 // An unknown stage falls back to the last stage color (Stalled's gray), as on the map.
 // Stage names read in sentence case on this page and its images ("Under
 // construction"); the data and the CSVs keep the city's names.
-// On screen, Pre-Application reads "Under exploration" (issue 194); data keeps the key.
-const stageName = (name) => (name === "Pre-Application" ? "Under exploration" : name.charAt(0) + name.slice(1).toLowerCase());
+// On screen, Pre-Application reads "Under exploration" (issue 194); data keeps
+// the key. The words come from brand/brand.json through stages.js.
+const stageName = (name) => Stages.label(name);
+// The pieces every stage chart draws, and the key that highlights them: the
+// five stages, then the two kinds of Stalled in their own colors, as on the map
+// (issue 247 part B). A piece's index is its data-s. name is for downloads.
+function stageSegs() {
+  const gray = (STAGES.find((s) => s.name === "Stalled") || {}).color;
+  return [...STAGES.filter((s) => s.name !== "Stalled").map((s) => ({ ...s, label: stageName(s.name), test: (p) => p.status === s.name })),
+    ...Stages.stalled.map((k) => ({ name: k.label, label: k.label, key: k.key,
+      color: k.from === "Pre-Application" ? fadingGold() : gray,
+      test: (p) => p.status === "Stalled" && Stages.stalledOf(p).key === k.key }))];
+}
+const segOf = (p) => stageSegs().findIndex((s) => s.test(p));
 const colorOf = (stage) => (STAGES.find((s) => s.name === stage) || {}).color || getComputedStyle(document.documentElement).getPropertyValue("--stage-5").trim();
 const typeOf = (p) => p.buildingType || UNKNOWN_TYPE;
 
@@ -124,14 +136,14 @@ function stackedBars({ id, slug, title, dek = "", rows, note, short, counts = tr
         return `<div class="bars__group">${esc(r.label)}<span>${plural(sumUnits(r.items), "home", "homes")} · ${plural(r.items.length, "project", "projects")}</span></div>`;
       }
       const total = measure(r.items) + extra(r);
-      const segs = STAGES.map((s, si) => {
-        const n = measure(r.items.filter((p) => p.status === s.name));
+      const pieces = stageSegs().map((s, si) => {
+        const n = measure(r.items.filter(s.test));
         return n
           ? `<span class="bars__seg" data-row="${ri}" data-s="${si}" style="width:${(100 * n) / max}%;background:${s.color}"></span>`
           : "";
       }).join("") + (extra(r) ? `<span class="bars__single" style="width:${(100 * extra(r)) / max}%" title="${esc(plural(extra(r), "house or ADU", "houses and ADUs"))} built one at a time"></span>` : "");
-      const split = STAGES.map((st) => [st.name, measure(r.items.filter((p) => p.status === st.name))]).filter(([, n]) => n)
-        .map(([name, n]) => `${fmt(n)} ${stageName(name).toLowerCase()}`).concat(extra(r) ? [`${fmt(extra(r))} in houses and ADUs`] : []).join(", ");
+      const split = stageSegs().map((st) => [st.label, measure(r.items.filter(st.test))]).filter(([, n]) => n)
+        .map(([label, n]) => `${fmt(n)} ${label.toLowerCase()}`).concat(extra(r) ? [`${fmt(extra(r))} in houses and ADUs`] : []).join(", ");
       const missing = unit === "homes" ? r.items.filter((p) => !(p.units > 0)).length : 0;
       const label = r.href ? `<a href="${esc(r.href)}">${esc(r.label)}</a>` : esc(r.label);
       // The side column gives the other count: projects beside homes, homes beside projects.
@@ -139,7 +151,7 @@ function stackedBars({ id, slug, title, dek = "", rows, note, short, counts = tr
       const one = unit === "projects" ? "project" : "home", many = unit;
       return `<div class="bars__row${r.indent ? " bars__row--indent" : ""}${counts ? "" : " bars__row--nocount"}" data-key="${esc(r.label)}">
           <div class="bars__label">${label}${r.sub ? `<small>${esc(r.sub)}</small>` : ""}</div>
-          <div class="bars__track">${segs}<span class="bars__value"><b>${fmt(total)}</b><span class="visually-hidden"> ${total === 1 ? one : many}${split ? ` (${split})` : ""}</span>${missing ? `<small> +${missing} not reported</small>` : ""}</span></div>
+          <div class="bars__track">${pieces}<span class="bars__value"><b>${fmt(total)}</b><span class="visually-hidden"> ${total === 1 ? one : many}${split ? ` (${split})` : ""}</span>${missing ? `<small> +${missing} not reported</small>` : ""}</span></div>
           ${counts ? `<div class="bars__n">${side}</div>` : ""}
         </div>`;
     })
@@ -311,16 +323,16 @@ function apportion(values, per) {
 // of the group they stalled from.
 const stalledFrom = (p) => (p.stalledFrom === "Pre-Application" ? "Pre-Application" : "Applied");
 const FLOW = [
-  { key: "explore", stage: "Pre-Application", label: "Under exploration", test: (p) => p.status === "Pre-Application" },
-  { key: "explore-stalled", stage: "Stalled", label: "Stalled while exploring", test: (p) => p.status === "Stalled" && stalledFrom(p) === "Pre-Application" },
-  { key: "applied", stage: "Applied", label: "Applied", test: (p) => p.status === "Applied" },
-  { key: "approved", stage: "Approved", label: "Approved", test: (p) => p.status === "Approved" },
-  { key: "building", stage: "Under Construction", label: "Under construction", test: (p) => p.status === "Under Construction" },
-  { key: "applied-stalled", stage: "Stalled", label: "Stalled after applying", test: (p) => p.status === "Stalled" && stalledFrom(p) === "Applied" },
-  { key: "complete", stage: "Complete", label: "Complete", test: (p) => p.status === "Complete" },
+  { key: "explore", stage: "Pre-Application", label: Stages.label("Pre-Application"), test: (p) => p.status === "Pre-Application" },
+  { key: "explore-stalled", stage: "Stalled", label: Stages.stalledOf({ stalledFrom: "Pre-Application" }).label, test: (p) => p.status === "Stalled" && stalledFrom(p) === "Pre-Application" },
+  { key: "applied", stage: "Applied", label: Stages.label("Applied"), test: (p) => p.status === "Applied" },
+  { key: "approved", stage: "Approved", label: Stages.label("Approved"), test: (p) => p.status === "Approved" },
+  { key: "building", stage: "Under Construction", label: Stages.label("Under Construction"), test: (p) => p.status === "Under Construction" },
+  { key: "applied-stalled", stage: "Stalled", label: Stages.stalledOf({ stalledFrom: "Applied" }).label, test: (p) => p.status === "Stalled" && stalledFrom(p) === "Applied" },
+  { key: "complete", stage: "Complete", label: Stages.label("Complete"), test: (p) => p.status === "Complete" },
 ];
 const FLOW_GROUPS = [
-  { label: "Under exploration", keys: ["explore", "explore-stalled"] },
+  { label: Stages.label("Pre-Application"), keys: ["explore", "explore-stalled"] },
   { label: "In the pipeline", keys: ["applied", "approved", "building", "applied-stalled"] },
   { label: "Built", keys: ["complete"] },
 ];
@@ -336,8 +348,10 @@ function flowChart() {
   if (!total) return "";
   const steps = FLOW.map((f) => {
     const list = items.filter((p) => f.test(p));
-    const si = STAGES.findIndex((s) => s.name === f.stage);
-    return { ...f, si, color: f.key === "explore-stalled" ? fadingGold() : (STAGES[si] || {}).color, items: list, n: m(list), homes: sumUnits(list), share: m(list) / total };
+    // The piece's index in stageSegs(), so the key highlights it with the rest.
+    const sample = { status: f.stage, stalledFrom: f.key === "explore-stalled" ? "Pre-Application" : "Applied" };
+    const si = stageSegs().findIndex((s) => s.test(sample));
+    return { ...f, si, color: (stageSegs()[si] || {}).color, items: list, n: m(list), homes: sumUnits(list), share: m(list) / total };
   }).filter((f) => f.n > 0 && f.si >= 0);
   let at = 0;
   const groups = FLOW_GROUPS.map((g) => {
@@ -409,7 +423,7 @@ function flowSvg(spec) {
       const pts = [[x, y], [x + sw - (last ? 0 : notch), y], [x + sw, y + barH / 2], [x + sw - (last ? 0 : notch), y + barH], [x, y + barH]];
       if (i) pts.push([x + notch, y + barH / 2]);
       if (last) pts.splice(2, 1);
-      parts.push(`<polygon points="${pts.map((p) => p.map((v) => v.toFixed(1)).join(",")).join(" ")}" fill="${f.key === "explore-stalled" ? FADING : STAGES[f.si].color}" stroke="${PAPER}" stroke-width="3" stroke-linejoin="round"/>`);
+      parts.push(`<polygon points="${pts.map((p) => p.map((v) => v.toFixed(1)).join(",")).join(" ")}" fill="${stageSegs()[f.si].color}" stroke="${PAPER}" stroke-width="3" stroke-linejoin="round"/>`);
       at.push(x + (i ? notch : 0));
       x += sw;
     });
@@ -470,7 +484,7 @@ function scatterChart() {
   const left = (mi) => (100 * X(mi)).toFixed(2);
   const dots = [...list].sort((a, b) => b.units - a.units).map((p) => {
     const d = 2 * DOT_R(p.units);
-    return `<span class="scatter__dot" data-id="${esc(p.id)}" data-s="${STAGES.findIndex((s) => s.name === p.status)}" data-k="${order.get(p.id)}" style="left:${left(p.transitMiles)}%;top:${top(p.homesPerAcre)}%;width:${d}px;height:${d}px;background:${colorOf(p.status)}"></span>`;
+    return `<span class="scatter__dot" data-id="${esc(p.id)}" data-s="${segOf(p)}" data-k="${order.get(p.id)}" style="left:${left(p.transitMiles)}%;top:${top(p.homesPerAcre)}%;width:${d}px;height:${d}px;background:${(stageSegs()[segOf(p)] || {}).color || colorOf(p.status)}"></span>`;
   }).join("");
   const grid = sc.ticks.map((v) => `<span class="scatter__grid" style="top:${top(v)}%"><span>${fmt(v)}</span></span>`).join("");
   const xticks = [];
@@ -491,7 +505,7 @@ function scatterChart() {
       </div>
     </div>
     ${srTable(title, ["Project", "Stage", "Homes", "Homes per acre", "Miles to frequent transit"],
-      byMiles.map((p) => [p.name, stageName(p.status), fmt(p.units), fmt(hpaRound(p.homesPerAcre)), p.transitMiles.toFixed(2)]))}
+      byMiles.map((p) => [p.name, Stages.of(p), fmt(p.units), fmt(hpaRound(p.homesPerAcre)), p.transitMiles.toFixed(2)]))}
     ${pageNote(short)}`;
 }
 
@@ -500,8 +514,8 @@ function scatterSvg(spec) {
   const w = right - left;
   const X = (mi) => left + (w * Math.min(mi, spec.xMax)) / spec.xMax;
   return frame(spec, (parts, y) => {
-    const present = STAGES.filter((s) => spec.list.some((p) => p.status === s.name));
-    y = legendRow(parts, y, present.map((s) => ({ label: stageName(s.name), color: s.color })));
+    const present = stageSegs().filter((s) => spec.list.some(s.test));
+    y = legendRow(parts, y, present.map((s) => ({ label: s.label, color: s.color })));
     // Dot sizes.
     let sx = PAD;
     parts.push(t(sx, y + 8, "Dot size:", { size: 16, fill: INK2 }));
@@ -560,7 +574,7 @@ function waffleChart() {
     { label: "Middle housing", map: "type=middle", items: mid },
     { label: "Other housing", map: `type=${[...OTHER_TYPES, UNKNOWN_TYPE].map(stageSlug).join(",")}`, items: counted.filter((p) => !p.middleHousing) },
   ].map((g) => {
-    const stages = STAGES.map((s, si) => ({ si, items: g.items.filter((p) => p.status === s.name) })).filter((b) => b.items.length);
+    const stages = stageSegs().map((s, si) => ({ si, items: g.items.filter(s.test) })).filter((b) => b.items.length);
     const squares = apportion(stages.map((b) => m(b.items)), per);
     return { ...g, n: m(g.items), share: m(g.items) / Math.max(1, m(counted)), blocks: stages.map((b, i) => ({ ...b, squares: squares[i] })) };
   });
@@ -571,13 +585,13 @@ function waffleChart() {
     rows: groups, shareOf: (row) => `${row.label.toLowerCase()}’s ${N}`,
     dek: byP ? "Squares count projects, not homes." : "",
     csv: { rows: csvRows, columns: [
-      { label: "group", value: (r) => r.g.label }, { label: "stage", value: (r) => STAGES[r.b.si].name },
+      { label: "group", value: (r) => r.g.label }, { label: "stage", value: (r) => stageSegs()[r.b.si].name },
       { label: "homes", value: (r) => sumUnits(r.b.items) }, { label: "projects", value: (r) => r.b.items.length },
       { label: byP ? "squares_one_project_each" : `squares_${per}_homes_each`, value: (r) => r.b.squares }] } };
   let k = 0;
   const panels = groups.map((g, gi) => {
     const cells = g.blocks.flatMap((b) => Array.from({ length: b.squares }, (_v, j) =>
-      `<span class="waffle__cell" data-row="${gi}" data-s="${b.si}"${j ? "" : ` data-k="${k++}"`} style="background:${STAGES[b.si].color}"></span>`)).join("");
+      `<span class="waffle__cell" data-row="${gi}" data-s="${b.si}"${j ? "" : ` data-k="${k++}"`} style="background:${stageSegs()[b.si].color}"></span>`)).join("");
     return `<div class="waffle__panel">
         <p class="waffle__head"><b>${esc(g.label)}</b> ${countWord(g.n)} · ${pct(g.share)}%</p>
         <div class="waffle__grid" style="--cols:${WAFFLE_COLS}">${cells}</div>
@@ -590,15 +604,16 @@ function waffleChart() {
     <p class="waffle__scale" aria-hidden="true"><i></i>${esc(scale)}</p>
     ${srTable(`${title} (${byP ? "projects" : "homes"} by stage)`, ["Group and stage", "Homes", "Projects"],
       groups.flatMap((g) => [[`${g.label}, all stages`, fmt(sumUnits(g.items)), fmt(g.items.length)],
-        ...g.blocks.map((b) => [`${g.label}, ${STAGES[b.si].name.toLowerCase()}`, fmt(sumUnits(b.items)), fmt(b.items.length)])]))}
+        ...g.blocks.map((b) => [`${g.label}, ${stageSegs()[b.si].label.toLowerCase()}`, fmt(sumUnits(b.items)), fmt(b.items.length)])]))}
     ${pageNote(short)}`;
 }
 
 function waffleSvg(spec) {
   const cell = 22, gap = 3, step = cell + gap, panelW = WAFFLE_COLS * step - gap, between = 60;
   return frame(spec, (parts, y) => {
-    const present = STAGES.filter((s) => spec.groups.some((g) => g.blocks.some((b) => STAGES[b.si].name === s.name && b.squares)));
-    y = legendRow(parts, y, [...present.map((s) => ({ label: stageName(s.name), color: s.color, square: true }))]);
+    const all = stageSegs();
+    const present = all.filter((s, si) => spec.groups.some((g) => g.blocks.some((b) => b.si === si && b.squares)));
+    y = legendRow(parts, y, [...present.map((s) => ({ label: s.label, color: s.color, square: true }))]);
     parts.push(t(PAD, y + 4, spec.scale, { size: 17, fill: INK2 }));
     y += 40;
     let bottom = y;
@@ -610,7 +625,7 @@ function waffleSvg(spec) {
       g.blocks.forEach((b) => {
         for (let j = 0; j < b.squares; j++, i++) {
           const cx = x + (i % WAFFLE_COLS) * step, cy = y + 16 + Math.floor(i / WAFFLE_COLS) * step;
-          parts.push(`<rect x="${cx}" y="${cy}" width="${cell}" height="${cell}" fill="${STAGES[b.si].color}"/>`);
+          parts.push(`<rect x="${cx}" y="${cy}" width="${cell}" height="${cell}" fill="${stageSegs()[b.si].color}"/>`);
         }
       });
       bottom = Math.max(bottom, y + 16 + Math.ceil(i / WAFFLE_COLS) * step);
@@ -626,8 +641,8 @@ function waffleSvg(spec) {
 const HISTORY_MIN_DAYS = 30;
 const HISTORY_SERIES = [
   { key: "pipeline", label: "In the permit process", value: (r) => r.applied_homes + r.approved_homes + r.under_construction_homes, color: "ink" },
-  { key: "building", label: "Under construction", stage: "Under Construction", value: (r) => r.under_construction_homes },
-  { key: "proposed", label: "Under exploration", stage: "Pre-Application", value: (r) => r.pre_application_homes },
+  { key: "building", label: Stages.label("Under Construction"), stage: "Under Construction", value: (r) => r.under_construction_homes },
+  { key: "proposed", label: Stages.label("Pre-Application"), stage: "Pre-Application", value: (r) => r.pre_application_homes },
 ];
 
 function parseHistory(text) {
@@ -761,8 +776,9 @@ function draw() {
   STAGES.forEach((st, i) => document.body.style.setProperty(`--s${i}`, st.color));
 
   // The key doubles as a highlighter: pick a stage to pick it out on every chart.
-  document.getElementById("legend").innerHTML = STAGES.map((s, i) => [s, i]).filter(([s]) => projects.some((p) => p.status === s.name))
-    .map(([s, i]) => `<li><button type="button" class="legend__btn" data-s="${i}" aria-pressed="${String(Card.highlight === i)}"><i style="background:${s.color}"></i>${esc(stageName(s.name))}</button></li>`)
+  // Stalled is two keys, one per color, as on the map (issue 194).
+  document.getElementById("legend").innerHTML = stageSegs().map((s, i) => [s, i]).filter(([s]) => projects.some(s.test))
+    .map(([s, i]) => `<li><button type="button" class="legend__btn" data-s="${i}" aria-pressed="${String(Card.highlight === i)}"><i style="background:${s.color}"></i>${esc(s.label)}</button></li>`)
     .join("");
   syncCountSwitch();
 
@@ -1210,8 +1226,8 @@ function stackedSvg(spec) {
   const one = (r) => (spec.unit === "homes" && r.single ? r.single : 0);
   const max = Math.max(1, ...plain.map((r) => m(r.items) + one(r)));
   return frame(spec, (parts, y) => {
-    const present = STAGES.filter((s) => spec.rows.some((r) => r.items.some((p) => p.status === s.name)));
-    y = legendRow(parts, y, present.map((s) => ({ label: stageName(s.name), color: s.color }))
+    const present = stageSegs().filter((s) => spec.rows.some((r) => r.items.some(s.test)));
+    y = legendRow(parts, y, present.map((s) => ({ label: s.label, color: s.color }))
       .concat(plain.some(one) ? [{ label: "Houses and ADUs", color: OTHER }] : [])) + 8;
     spec.rows.forEach((r) => {
       if (r.header) {
@@ -1225,8 +1241,8 @@ function stackedSvg(spec) {
       const rowY = y;
       parts.push(t(PAD + (r.indent ? 18 : 0), rowY + 19, fitText(r.label, 18, labelW - 16 - (r.indent ? 18 : 0)), { size: 18 }));
       let x = PAD + labelW;
-      STAGES.forEach((s) => {
-        const n = m(r.items.filter((p) => p.status === s.name));
+      stageSegs().forEach((s) => {
+        const n = m(r.items.filter(s.test));
         if (!n) return;
         const w = Math.max(2, (barW * n) / max);
         parts.push(`<rect x="${x.toFixed(1)}" y="${rowY + 2}" width="${w.toFixed(1)}" height="22" fill="${s.color}"/>`);
@@ -2273,14 +2289,14 @@ const Card = {
     const bars = seg.closest("[data-chart]");
     const spec = bars && CHARTS[bars.dataset.chart];
     const row = spec && spec.rows && spec.rows[+seg.dataset.row];
-    const stage = STAGES[+seg.dataset.s];
+    const stage = stageSegs()[+seg.dataset.s];
     if (!row || !stage) return "";
     const m = spec.measure || sumUnits;
     // A flow piece names its step: two pieces are Stalled (issue 194).
     const step = seg.dataset.f ? FLOW.find((f) => f.key === seg.dataset.f) : null;
-    const items = row.items.filter((p) => (step ? step.test(p) : p.status === stage.name));
-    const stageText = step ? step.label : stageName(stage.name);
-    const dot = step && step.key === "explore-stalled" ? fadingGold() : stage.color;
+    const items = row.items.filter((p) => (step ? step.test(p) : stage.test(p)));
+    const stageText = step ? step.label : stage.label;
+    const dot = stage.color;
     const homes = sumUnits(items), unknown = items.filter((p) => !(p.units > 0)).length;
     const share = Math.round((100 * m(items)) / Math.max(1, m(row.items)));
     const big = items.filter((p) => p.units > 0).sort((a, b) => b.units - a.units || a.name.localeCompare(b.name));
@@ -2313,7 +2329,7 @@ const Card = {
     const transit = scatter && Number.isFinite(p.transitMiles)
       ? `<p class="chartcard__top">${esc(milesText(p.transitMiles).replace(/^u/, "U"))} to a frequent bus stop${p.transitStop ? ` (${esc(p.transitStop)})` : ""}</p>` : "";
     return `<p class="chartcard__head">${esc(p.name)}</p>
-      <p class="chartcard__stage"><i style="background:${colorOf(p.status)}"></i>${esc(stageName(p.status))}</p>
+      <p class="chartcard__stage"><i style="background:${(stageSegs()[segOf(p)] || {}).color || colorOf(p.status)}"></i>${esc(Stages.of(p))}</p>
       <p class="chartcard__n"><b>${fmt(hpa)} homes per acre</b> · ${plural(p.units, "home", "homes")} on ${fmt(p.acres)} acres</p>${transit}
       ${scatter ? `<a class="chartcard__more" href="${esc(this.href)}">Project page →</a>` : ""}`;
   },

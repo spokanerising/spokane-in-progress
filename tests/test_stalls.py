@@ -94,12 +94,12 @@ check(cr.is_housing({"notes": glen, "type": "Commercial Change of Use"}), "Glen 
 check(not cr.is_housing({"notes": "Detached 6 unit Garage", "type": "Commercial Building New"}), "a 6-unit garage still isn't")
 
 # --- What changed and the timeline -----------------------------------------------------------------
-check(changes.stage_line("Pre-Application", "Stalled", "Pre-Application") == "Stalled: no city filings in 18 months", "stall line")
-check(changes.stage_line("Applied", "Stalled", "Applied") == "Stalled: building permits expired or withdrawn", "dead-permit line")
+check(changes.stage_line("Pre-Application", "Stalled", "Pre-Application") == "Stalled after exploring: no city filings in 18 months", "stall line")
+check(changes.stage_line("Applied", "Stalled", "Applied") == "Stalled after applying: building permits expired or withdrawn", "dead-permit line")
 check(changes.stage_line("Stalled", "Pre-Application").startswith("Back under exploration"), "coming back")
 check(changes.stage_line("Stalled", "Applied") == "Moving again: applied", "moving again")
 tl = F.timeline({"status": "Stalled", "stalledFrom": "Pre-Application", "statusUpdated": "2026-12-04", "stageSinceExact": True, "milestones": []}) if hasattr(F, "timeline") else ""
-check(not tl or "Stalled: no city filings in 18 months" in tl, f"timeline's current-stage line: {tl[:200]}")
+check(not tl or "Stalled after exploring: no city filings in 18 months" in tl, f"timeline's current-stage line: {tl[:200]}")
 
 # --- What usually happens next (phase 3) -----------------------------------------------------------
 odds = {"preApplication": {"windows": {"2": {"n": 255, "moved": 86, "rate": 0.337, "published": True}}},

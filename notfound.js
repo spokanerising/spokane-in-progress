@@ -4,6 +4,8 @@
 (function () {
   "use strict";
   const STAGE = { "Pre-Application": 0, Applied: 1, Approved: 2, "Under Construction": 3, Complete: 4, Stalled: 5 };
+  // A project's dot: the stalled kinds keep their own colors, as on the map (issue 194).
+  const dot = (p) => (p.status === "Stalled" ? Stages.stalledOf(p).css : `var(--stage-${STAGE[p.status] ?? 5})`);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
   const box = document.getElementById("nf-search");
@@ -25,7 +27,7 @@
       .sort((a, b) => b.score - a.score || (b.p.units || 0) - (a.p.units || 0))
       .slice(0, 8);
     out.innerHTML = hits.length
-      ? hits.map(({ p }) => `<li><a href="/p/${encodeURIComponent(p.id)}/"><i style="--stage:var(--stage-${STAGE[p.status] ?? 5})" aria-hidden="true"></i>${esc(p.name)}</a><small>${[
+      ? hits.map(({ p }) => `<li><a href="/p/${encodeURIComponent(p.id)}/"><i style="--stage:${dot(p)}" aria-hidden="true"></i>${esc(p.name)}</a><small>${[
         p.units > 0 ? `${p.units.toLocaleString("en-US")} ${p.units === 1 ? "home" : "homes"}` : "",
         p.neighborhoodCouncil || ""].filter(Boolean).map(esc).join(" · ")}</small></li>`).join("")
       : `<li class="nf__none">No project matches “${esc(q)}”. Try a street name or neighborhood.</li>`;
@@ -51,7 +53,7 @@
     const X = (lng) => (ox + (lng * k - x0) * s).toFixed(1), Y = (lat) => (oy + (y1 - lat) * s).toFixed(1);
     const paths = rings.map((r) => `<path d="M${r.map((c) => `${X(c[0])},${Y(c[1])}`).join("L")}Z"/>`).join("");
     const dots = pts.sort((a, b) => (b.units || 0) - (a.units || 0)).map((p) =>
-      `<a href="/p/${encodeURIComponent(p.id)}/"><title>${esc(p.name)}</title><circle cx="${X(p.lng)}" cy="${Y(p.lat)}" r="${(2.2 + Math.min(7, Math.sqrt(p.units || 1) * 0.55)).toFixed(1)}" style="fill:var(--stage-${STAGE[p.status] ?? 5})"/></a>`).join("");
+      `<a href="/p/${encodeURIComponent(p.id)}/"><title>${esc(p.name)}</title><circle cx="${X(p.lng)}" cy="${Y(p.lat)}" r="${(2.2 + Math.min(7, Math.sqrt(p.units || 1) * 0.55)).toFixed(1)}" style="fill:${dot(p)}"/></a>`).join("");
     mapBox.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Map of Spokane with every tracked project; each dot opens its project."><g class="nf__city">${paths}</g><g class="nf__dots">${dots}</g></svg>`;
   }
 
