@@ -3930,6 +3930,10 @@ html.vt-wait::view-transition-old(root), html.vt-wait::view-transition-new(root)
 .admin__find { display: flex; gap: 8px; }
 .admin__find input { flex: 1 1 auto; min-height: var(--ctl); font: 400 var(--fs-ui)/1.2 var(--sans); }
 .admin__find .btn { min-height: var(--ctl); }
+.admin__samelist { display: flex; flex-wrap: wrap; gap: 8px; }
+.admin__samelist:empty { display: none; }
+.admin__samelist .btn { display: flex; flex-direction: column; align-items: flex-start; text-align: left; height: auto; padding-block: 6px; }
+.admin__samelist small { color: var(--ink-2); font-weight: 400; }
 .admin__pinstatus { margin: 8px 0 12px; color: var(--ink-2); font-size: var(--fs-sm); }
 .admin__placemap { height: 220px; border: 1px solid var(--rule); background: var(--map-bg); color: var(--muted); font-size: var(--fs-sm); }
 .admin__placemap[data-failed] { display: grid; place-items: center; padding: 12px; text-align: center; }

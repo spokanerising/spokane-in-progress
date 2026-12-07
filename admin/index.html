@@ -481,11 +481,31 @@
     box.querySelector("[data-merge]")?.remove();
     box.insertAdjacentHTML("afterbegin", `<div class="admin__merge" data-merge="${esc(k)}">
       <h4 class="label">Same as a project on the map</h4>
+      <p class="admin__mergenote">Which project on the map is this ${c.kind === "contract" ? "contract" : "permit"} for?</p>
       <form class="admin__find" data-same="${esc(k)}" novalidate><label class="visually-hidden" for="sa-${esc(k)}">Project on the map</label>
         <input type="text" id="sa-${esc(k)}" list="merge-projects" placeholder="Search by name or address" autocomplete="off">
         <button type="submit" class="btn">Compare</button></form>
-      <p class="admin__pinstatus" role="status" data-same-status>Pick the project this contract is for.</p></div>`);
+      <p class="admin__pinstatus" role="status" data-same-status>Type part of its name or address, then Compare.</p>
+      <div class="admin__samelist" data-same-list></div></div>`);
     $(`sa-${k}`).focus();
+  }
+  // Same as…: the projects that fit what was typed. A pick from the list matches exactly; otherwise
+  // any project whose name, address or id holds every word typed (so "foothills" finds North Foothills).
+  function sameMatches(c, text) {
+    const all = Object.values(byId).filter((p) => p.id !== c.projectId);
+    const exact = all.filter((p) => `${p.name} · ${p.address || p.id}` === text);
+    if (exact.length) return exact;
+    const words = text.toLowerCase().replace(/·/g, " ").split(/\s+/).filter(Boolean);
+    return words.length ? all.filter((p) => { const hay = `${p.name} ${p.address || ""} ${p.id}`.toLowerCase(); return words.every((w) => hay.includes(w)); }) : [];
+  }
+  function compareSameAs(c, keep) {
+    if (c.kind === "contract") {
+      const contract = byId[c.projectId] || { id: c.projectId, name: c.name, address: c.address, permitNumbers: [] };
+      openMerge(c, keep, { ...contract, permits: contract.permitNumbers || [] }, "contract");
+    } else {
+      openMerge(c, keep, { name: c.name, description: c.description, address: c.address, lat: c.lat, lng: c.lng,
+                           permits: c.permits, edited: [] }, "permit");
+    }
   }
   function openRow(tr) {
     const opener = tr.querySelector(".admin__open");
@@ -514,6 +534,7 @@
     else if (g.id === "orphan") main = btn("drop", "Drop the edit", true);
     else main = btn("add", "Add to the map", true);
     if (g.id === "orphan") return main;
+    if (!["contract", "part", "fix"].includes(g.id) && (c.permits || []).length) more.push(item("sameas", "Same as… a project on the map"));
     if (g.id !== "contract") more.push(item("skip", "Skip for good"));
     return `${main}<details class="admin__menu"><summary aria-label="More for ${esc(c.name || c.address || c.key)}">More</summary><div>${more.join("")}</div></details>`;
   }
@@ -593,6 +614,8 @@
     } else if (b.dataset.act === "sameas") {
       openRow(tr);
       openSameAs(c);
+    } else if (b.dataset.act === "samepick") {
+      if (byId[b.dataset.id]) compareSameAs(c, byId[b.dataset.id]);
     } else if (b.dataset.act === "mergecancel") {
       document.querySelector(`[data-merge="${CSS.escape(c.key)}"]`)?.remove();
     } else if (b.dataset.act === "mergeit") {
@@ -626,11 +649,17 @@
     if (!f) return;
     e.preventDefault();
     const c = byKey[f.dataset.same], text = f.querySelector("input").value.trim();
-    const id = (projectChoices().find(([label]) => label === text) || [])[1];
-    const status = f.parentNode.querySelector("[data-same-status]");
-    if (!id || id === c.projectId) { status.textContent = "Pick a project from the list."; return; }
-    const contract = byId[c.projectId] || { id: c.projectId, name: c.name, address: c.address, permitNumbers: [] };
-    openMerge(c, byId[id], { ...contract, permits: contract.permitNumbers || [] }, "contract");
+    const status = f.parentNode.querySelector("[data-same-status]"), list = f.parentNode.querySelector("[data-same-list]");
+    const found = sameMatches(c, text);
+    list.innerHTML = "";
+    if (found.length === 1) { compareSameAs(c, found[0]); return; }
+    const say = !text ? "Type part of its name or address first." : !found.length ? `No project on the map matches “${text}”. Try fewer words.`
+      : found.length > 12 ? `${found.length} projects match. Type a bit more.` : `${found.length} projects match. Which one?`;
+    status.textContent = "";
+    requestAnimationFrame(() => { status.textContent = say; });   // said again even when it's the same words
+    if (found.length > 1 && found.length <= 12) {
+      list.innerHTML = found.map((p) => `<button type="button" class="btn" data-act="samepick" data-key="${esc(c.key)}" data-id="${esc(p.id)}">${esc(p.name)}<small>${esc(p.address || "")}</small></button>`).join("");
+    }
   });
   table.addEventListener("submit", async (e) => {
     const f = e.target.closest("[data-find]");

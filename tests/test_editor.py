@@ -869,8 +869,9 @@ with sync_playwright() as pw:
     check(pg.evaluate("document.activeElement.id") == "sa-CONTRACT-P2P-308-W-5TH-AVE", "Same as opens a project search")
     pg.fill("#sa-CONTRACT-P2P-308-W-5TH-AVE", "nonsense")
     pg.press("#sa-CONTRACT-P2P-308-W-5TH-AVE", "Enter")
-    check("Pick a project from the list" in pg.inner_text('[data-merge="CONTRACT-P2P-308-W-5TH-AVE"]'), "an unknown project is refused")
-    pg.fill("#sa-CONTRACT-P2P-308-W-5TH-AVE", "Dalke Commons · 2700 E Dalke Ln")
+    pg.wait_for_function("/No project on the map matches/.test(document.querySelector('[data-merge=CONTRACT-P2P-308-W-5TH-AVE]').innerText)")
+    # Typing part of the name and address is enough; a pick from the list is not required (the bug was that it was).
+    pg.fill("#sa-CONTRACT-P2P-308-W-5TH-AVE", "dalke commons 2700")
     pg.click('[data-same="CONTRACT-P2P-308-W-5TH-AVE"] button')
     sa = pg.locator('[data-merge="CONTRACT-P2P-308-W-5TH-AVE"]')
     check("the contract's page redirects to it" in sa.inner_text() and sa.locator("legend").all_inner_texts() == ["Name", "Address and pin"]
