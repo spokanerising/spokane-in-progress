@@ -625,7 +625,7 @@
    "permits": {},
    "stalledFrom": "Pre-Application",
    "status": "Stalled",
-   "units": null
+   "units": 2
   },
   "city-b24m0151pdev": {
    "permits": {},
@@ -1680,7 +1680,7 @@
    "permits": {},
    "stalledFrom": "",
    "status": "Pre-Application",
-   "units": null
+   "units": 4
   },
   "city-b26m0112pdev": {
    "permits": {},

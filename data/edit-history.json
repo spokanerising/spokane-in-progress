@@ -310,6 +310,21 @@
    "was": {},
    "unset": [],
    "note": "Moved from the hand-curated project file(s)."
+  },
+  {
+   "at": "2026-12-07T05:07:19Z",
+   "file": "2026/12/20261207T050719Z-city-b26m0111pdev-170d72.json",
+   "set": {
+    "units": 4
+   },
+   "was": {
+    "units": null,
+    "projectType": "Not yet known"
+   },
+   "unset": [
+    "projectType"
+   ],
+   "note": ""
   }
  ],
  "city-b26m0117pdev": [
@@ -945,6 +960,18 @@
    },
    "was": {
     "units": null
+   },
+   "unset": [],
+   "note": ""
+  },
+  {
+   "at": "2026-12-07T05:06:08Z",
+   "file": "2026/12/20261207T050608Z-city-b25m0098pdev-476850.json",
+   "set": {
+    "hidden": true
+   },
+   "was": {
+    "hidden": false
    },
    "unset": [],
    "note": ""
@@ -2529,6 +2556,20 @@
     "hidden"
    ],
    "note": "Put back on the map (undo an accidental hide)"
+  }
+ ],
+ "city-b24m0148pdev": [
+  {
+   "at": "2026-12-07T05:07:50Z",
+   "file": "2026/12/20261207T050750Z-city-b24m0148pdev-1bfa59.json",
+   "set": {
+    "units": 2
+   },
+   "was": {
+    "units": null
+   },
+   "unset": [],
+   "note": ""
   }
  ]
 }

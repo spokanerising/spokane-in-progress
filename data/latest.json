@@ -256,7 +256,7 @@
   },
   {
    "date": "2026-11-05",
-   "homes": null,
+   "homes": 4,
    "id": "predev:city-b26m0111pdev:2026-11-05",
    "inThread": "news:https://spokesman.com/stories/2026/nov/19/the-dirt-catholic-charities-to-renovate-downtown-b",
    "kind": "predev",
@@ -265,7 +265,7 @@
    "project": "city-b26m0111pdev",
    "source": "city",
    "stage": "Pre-Application",
-   "text": "Pre-development conference filed for Rud Mixed Use Building in West Central."
+   "text": "Pre-development conference filed for Rud Mixed Use Building, four homes in West Central."
   },
   {
    "date": "2026-11-05",
@@ -2676,6 +2676,7 @@
    "stage": "Pre-Application"
   },
   "city-b26m0111pdev": {
+   "homes": 4,
    "name": "Rud Mixed Use Building",
    "neighborhood": "West Central",
    "stage": "Pre-Application"

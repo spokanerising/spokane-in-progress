@@ -1,8 +1,8 @@
 {
-  "builtAt": "2026-12-07T05:09:31.832812+00:00",
+  "builtAt": "2026-12-07T05:16:36.136840+00:00",
   "sourceDates": {
     "monthlyTables": "2026-08-01",
-    "cityRecords": "2026-12-07T05:04:56+00:00",
+    "cityRecords": "2026-12-07T05:11:47+00:00",
     "weeklyReport": "2026-11-22",
     "zoning": "2026-11-27",
     "transit": "2026-12-05"
@@ -36,11 +36,11 @@
   "totals": {
     "city": {
       "Pre-Application": {
-        "projects": 50,
-        "projectHomes": 488,
+        "projects": 49,
+        "projectHomes": 492,
         "houses": 0,
         "adus": 0,
-        "homes": 488
+        "homes": 492
       },
       "Applied": {
         "projects": 45,
@@ -72,10 +72,10 @@
       },
       "Stalled": {
         "projects": 73,
-        "projectHomes": 1904,
+        "projectHomes": 1906,
         "houses": 0,
         "adus": 0,
-        "homes": 1904
+        "homes": 1906
       }
     },
     "hoods": {
@@ -345,11 +345,11 @@
       },
       "West Central": {
         "Pre-Application": {
-          "projects": 8,
-          "projectHomes": 69,
+          "projects": 7,
+          "projectHomes": 73,
           "houses": 0,
           "adus": 0,
-          "homes": 69
+          "homes": 73
         },
         "Applied": {
           "projects": 3,
@@ -645,10 +645,10 @@
         },
         "Stalled": {
           "projects": 7,
-          "projectHomes": 173,
+          "projectHomes": 175,
           "houses": 0,
           "adus": 0,
-          "homes": 173
+          "homes": 175
         }
       },
       "Whitman": {
@@ -1447,11 +1447,11 @@
       },
       "3": {
         "Pre-Application": {
-          "projects": 20,
-          "projectHomes": 148,
+          "projects": 19,
+          "projectHomes": 152,
           "houses": 0,
           "adus": 0,
-          "homes": 148
+          "homes": 152
         },
         "Applied": {
           "projects": 16,
@@ -1483,14 +1483,14 @@
         },
         "Stalled": {
           "projects": 20,
-          "projectHomes": 475,
+          "projectHomes": 477,
           "houses": 0,
           "adus": 0,
-          "homes": 475
+          "homes": 477
         }
       }
     },
-    "unknownUnits": 11
+    "unknownUnits": 8
   },
   "streetViewKey": "AIzaSyAreaGN70akUqiiz5OEd0NiuJG-9yNMTBU",
   "projects": [
@@ -1748,6 +1748,23 @@
       ],
       "landValue": 120000,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 428700,
+          "land": 120000
+        },
+        {
+          "year": 2026,
+          "total": 423800,
+          "land": 100000
+        },
+        {
+          "year": 2025,
+          "total": 95000,
+          "land": 95000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 3,
@@ -2445,6 +2462,33 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 1119000,
+          "land": 422400
+        },
+        {
+          "year": 2026,
+          "total": 1465100,
+          "land": 320000
+        },
+        {
+          "year": 2025,
+          "total": 2014300,
+          "land": 320000
+        },
+        {
+          "year": 2024,
+          "total": 2071800,
+          "land": 320000
+        },
+        {
+          "year": 2023,
+          "total": 1988600,
+          "land": 320000
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 2,
@@ -3794,6 +3838,23 @@
       "siteUseWhen": "now",
       "landValue": 60000,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 60000,
+          "land": 60000
+        },
+        {
+          "year": 2026,
+          "total": 45000,
+          "land": 45000
+        },
+        {
+          "year": 2025,
+          "total": 45000,
+          "land": 45000
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 1,
@@ -4096,6 +4157,28 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 266100,
+          "land": 75000
+        },
+        {
+          "year": 2026,
+          "total": 275200,
+          "land": 75000
+        },
+        {
+          "year": 2025,
+          "total": 251000,
+          "land": 60000
+        },
+        {
+          "year": 2024,
+          "total": 177200,
+          "land": 27500
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 1,
@@ -4687,6 +4770,33 @@
       ],
       "landValue": 170400,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 179600,
+          "land": 170400
+        },
+        {
+          "year": 2026,
+          "total": 179600,
+          "land": 170400
+        },
+        {
+          "year": 2025,
+          "total": 177800,
+          "land": 170400
+        },
+        {
+          "year": 2024,
+          "total": 177800,
+          "land": 170400
+        },
+        {
+          "year": 2023,
+          "total": 177800,
+          "land": 170400
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 2,
@@ -5211,6 +5321,28 @@
       ],
       "landValue": 550930,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 550930,
+          "land": 550930
+        },
+        {
+          "year": 2026,
+          "total": 550930,
+          "land": 550930
+        },
+        {
+          "year": 2025,
+          "total": 550930,
+          "land": 550930
+        },
+        {
+          "year": 2024,
+          "total": 550930,
+          "land": 550930
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 3,
@@ -6251,6 +6383,12 @@
           "price": 12248000,
           "parcels": 1,
           "of": 1
+        },
+        {
+          "date": "2021-09-07",
+          "price": 11400000,
+          "parcels": 1,
+          "of": 1
         }
       ],
       "lastSale": {
@@ -6259,6 +6397,33 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 10079200,
+          "land": 1140900
+        },
+        {
+          "year": 2026,
+          "total": 10925660,
+          "land": 1216960
+        },
+        {
+          "year": 2025,
+          "total": 10987560,
+          "land": 1216960
+        },
+        {
+          "year": 2024,
+          "total": 11536660,
+          "land": 1216960
+        },
+        {
+          "year": 2023,
+          "total": 10217360,
+          "land": 1216960
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 2,
@@ -6669,6 +6834,12 @@
           "price": 330000,
           "parcels": 1,
           "of": 1
+        },
+        {
+          "date": "2016-09-15",
+          "price": 500000,
+          "parcels": 1,
+          "of": 1
         }
       ],
       "lastSale": {
@@ -6677,6 +6848,33 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 30310,
+          "land": 30310
+        },
+        {
+          "year": 2026,
+          "total": 30310,
+          "land": 30310
+        },
+        {
+          "year": 2025,
+          "total": 30310,
+          "land": 30310
+        },
+        {
+          "year": 2024,
+          "total": 28790,
+          "land": 28790
+        },
+        {
+          "year": 2023,
+          "total": 18190,
+          "land": 18190
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 0,
@@ -7217,6 +7415,28 @@
       ],
       "landValue": 75000,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 1021800,
+          "land": 75000
+        },
+        {
+          "year": 2026,
+          "total": 40000,
+          "land": 40000
+        },
+        {
+          "year": 2025,
+          "total": 40000,
+          "land": 40000
+        },
+        {
+          "year": 2024,
+          "total": 42520,
+          "land": 42520
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 0,
@@ -8508,11 +8728,11 @@
       "lng": -117.42700775711656,
       "status": "Pre-Application",
       "statusUpdated": "2026-11-05",
-      "stageSource": "edited by hand on 2026-11-27",
+      "stageSource": "edited by hand on 2026-12-07",
       "lastVerified": "2026-12-07",
-      "projectType": "Not yet known",
-      "units": null,
-      "unitsSource": "",
+      "projectType": "Triplex or fourplex",
+      "units": 4,
+      "unitsSource": "edited by hand on 2026-12-07",
       "stories": 3,
       "description": "Three-story mixed-use building.",
       "permitNumbers": [
@@ -8541,6 +8761,16 @@
           "kind": "text"
         },
         {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Triplex or fourplex (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "4",
+          "kind": "text"
+        },
+        {
           "label": "Stories",
           "value": "3",
           "kind": "text"
@@ -8561,11 +8791,11 @@
         "description",
         "name",
         "permitUrl",
-        "projectType",
         "status",
-        "stories"
+        "stories",
+        "units"
       ],
-      "editedAt": "2026-11-27T00:00:00Z",
+      "editedAt": "2026-12-07T05:07:19Z",
       "lastActivity": "2026-11-05",
       "newsAuto": [
         {
@@ -8575,15 +8805,16 @@
           "date": "2026-11-19"
         }
       ],
-      "buildingType": "Not yet known",
+      "buildingType": "Triplex or fourplex",
       "buildingTypeInferred": true,
-      "middleHousing": false,
+      "middleHousing": true,
       "neighborhoodCouncil": "West Central",
       "councilDistrict": 3,
       "parcels": [
         "35073.4607"
       ],
       "acres": 0.09,
+      "homesPerAcre": 44.4,
       "zone": "CC2-DC",
       "zoneBase": "CC2",
       "zoneGroup": "Centers & Corridors",
@@ -9356,6 +9587,28 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 1011700,
+          "land": 75000
+        },
+        {
+          "year": 2026,
+          "total": 40000,
+          "land": 40000
+        },
+        {
+          "year": 2025,
+          "total": 40000,
+          "land": 40000
+        },
+        {
+          "year": 2024,
+          "total": 42520,
+          "land": 42520
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 0,
@@ -9579,6 +9832,28 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 846400,
+          "land": 75000
+        },
+        {
+          "year": 2026,
+          "total": 40000,
+          "land": 40000
+        },
+        {
+          "year": 2025,
+          "total": 40000,
+          "land": 40000
+        },
+        {
+          "year": 2024,
+          "total": 42520,
+          "land": 42520
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 0,
@@ -9759,6 +10034,33 @@
       "siteUseWhen": "now",
       "landValue": 100000,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 100000,
+          "land": 100000
+        },
+        {
+          "year": 2026,
+          "total": 90000,
+          "land": 90000
+        },
+        {
+          "year": 2025,
+          "total": 75000,
+          "land": 75000
+        },
+        {
+          "year": 2024,
+          "total": 75000,
+          "land": 75000
+        },
+        {
+          "year": 2023,
+          "total": 71470,
+          "land": 71470
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 1,
@@ -9907,6 +10209,13 @@
       ],
       "landValue": 1035000,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 15713200,
+          "land": 1035000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 1,
@@ -10664,6 +10973,23 @@
       "siteUseWhen": "now",
       "landValue": 130000,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 130000,
+          "land": 130000
+        },
+        {
+          "year": 2026,
+          "total": 110000,
+          "land": 110000
+        },
+        {
+          "year": 2025,
+          "total": 105000,
+          "land": 105000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 2,
@@ -10882,6 +11208,13 @@
       "siteUseWhen": "now",
       "landValue": 226770,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 226770,
+          "land": 226770
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 1,
@@ -11032,6 +11365,28 @@
       "siteUseWhen": "now",
       "landValue": 178240,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 295940,
+          "land": 178240
+        },
+        {
+          "year": 2026,
+          "total": 293740,
+          "land": 178240
+        },
+        {
+          "year": 2025,
+          "total": 281140,
+          "land": 178240
+        },
+        {
+          "year": 2024,
+          "total": 284300,
+          "land": 178200
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 3,
@@ -11219,6 +11574,18 @@
           "price": 240000,
           "parcels": 1,
           "of": 1
+        },
+        {
+          "date": "2025-10-30",
+          "price": 680000,
+          "parcels": 1,
+          "of": 1
+        },
+        {
+          "date": "2024-09-06",
+          "price": 234500,
+          "parcels": 1,
+          "of": 1
         }
       ],
       "lastSale": {
@@ -11227,6 +11594,33 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 247400,
+          "land": 70000
+        },
+        {
+          "year": 2026,
+          "total": 238300,
+          "land": 75000
+        },
+        {
+          "year": 2025,
+          "total": 234500,
+          "land": 70000
+        },
+        {
+          "year": 2024,
+          "total": 240100,
+          "land": 70000
+        },
+        {
+          "year": 2023,
+          "total": 232260,
+          "land": 66560
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 0,
@@ -12754,6 +13148,28 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 75000,
+          "land": 75000
+        },
+        {
+          "year": 2026,
+          "total": 40000,
+          "land": 40000
+        },
+        {
+          "year": 2025,
+          "total": 40000,
+          "land": 40000
+        },
+        {
+          "year": 2024,
+          "total": 42520,
+          "land": 42520
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 0,
@@ -14610,6 +15026,12 @@
           "price": 830000,
           "parcels": 1,
           "of": 1
+        },
+        {
+          "date": "2017-03-14",
+          "price": 250000,
+          "parcels": 1,
+          "of": 1
         }
       ],
       "lastSale": {
@@ -14618,6 +15040,33 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 750200,
+          "land": 95000
+        },
+        {
+          "year": 2026,
+          "total": 805500,
+          "land": 95000
+        },
+        {
+          "year": 2025,
+          "total": 749700,
+          "land": 100000
+        },
+        {
+          "year": 2024,
+          "total": 510800,
+          "land": 100000
+        },
+        {
+          "year": 2023,
+          "total": 516600,
+          "land": 100000
+        }
+      ],
       "walk": {
         "grocery": 2,
         "school": 0,
@@ -15787,6 +16236,12 @@
           "price": 264262,
           "parcels": 1,
           "of": 1
+        },
+        {
+          "date": "2020-06-18",
+          "price": 260000,
+          "parcels": 1,
+          "of": 1
         }
       ],
       "lastSale": {
@@ -15795,6 +16250,33 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 105000,
+          "land": 105000
+        },
+        {
+          "year": 2026,
+          "total": 449200,
+          "land": 90000
+        },
+        {
+          "year": 2025,
+          "total": 452510,
+          "land": 124710
+        },
+        {
+          "year": 2024,
+          "total": 430010,
+          "land": 124710
+        },
+        {
+          "year": 2023,
+          "total": 352290,
+          "land": 48990
+        }
+      ],
       "walk": {
         "grocery": 3,
         "school": 0,
@@ -15996,6 +16478,33 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 213090,
+          "land": 213090
+        },
+        {
+          "year": 2026,
+          "total": 213090,
+          "land": 213090
+        },
+        {
+          "year": 2025,
+          "total": 213090,
+          "land": 213090
+        },
+        {
+          "year": 2024,
+          "total": 213090,
+          "land": 213090
+        },
+        {
+          "year": 2023,
+          "total": 213090,
+          "land": 213090
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 1,
@@ -16272,6 +16781,12 @@
           "price": 75000,
           "parcels": 1,
           "of": 2
+        },
+        {
+          "date": "2023-05-08",
+          "price": 75000,
+          "parcels": 1,
+          "of": 2
         }
       ],
       "lastSale": {
@@ -16280,6 +16795,33 @@
         "parcels": 1,
         "of": 2
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 140000,
+          "land": 140000
+        },
+        {
+          "year": 2026,
+          "total": 150000,
+          "land": 150000
+        },
+        {
+          "year": 2025,
+          "total": 140750,
+          "land": 138750
+        },
+        {
+          "year": 2024,
+          "total": 140750,
+          "land": 138750
+        },
+        {
+          "year": 2023,
+          "total": 106060,
+          "land": 104060
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 0,
@@ -16786,6 +17328,33 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 84800,
+          "land": 81600
+        },
+        {
+          "year": 2026,
+          "total": 84800,
+          "land": 81600
+        },
+        {
+          "year": 2025,
+          "total": 146000,
+          "land": 144000
+        },
+        {
+          "year": 2024,
+          "total": 146000,
+          "land": 144000
+        },
+        {
+          "year": 2023,
+          "total": 146000,
+          "land": 144000
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 2,
@@ -16960,6 +17529,30 @@
           "price": 355000,
           "parcels": 1,
           "of": 1
+        },
+        {
+          "date": "2018-07-18",
+          "price": 315000,
+          "parcels": 1,
+          "of": 1
+        },
+        {
+          "date": "2017-08-17",
+          "price": 264448,
+          "parcels": 1,
+          "of": 1
+        },
+        {
+          "date": "2016-02-24",
+          "price": 107101,
+          "parcels": 1,
+          "of": 1
+        },
+        {
+          "date": "2015-10-01",
+          "price": 141517,
+          "parcels": 1,
+          "of": 1
         }
       ],
       "lastSale": {
@@ -16968,6 +17561,33 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 622400,
+          "land": 85000
+        },
+        {
+          "year": 2026,
+          "total": 561700,
+          "land": 75000
+        },
+        {
+          "year": 2025,
+          "total": 565500,
+          "land": 75000
+        },
+        {
+          "year": 2024,
+          "total": 579100,
+          "land": 75000
+        },
+        {
+          "year": 2023,
+          "total": 516700,
+          "land": 60000
+        }
+      ],
       "walk": {
         "grocery": 2,
         "school": 1,
@@ -17830,6 +18450,33 @@
       "siteUseWhen": "now",
       "landValue": 2757360,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 2757360,
+          "land": 2757360
+        },
+        {
+          "year": 2026,
+          "total": 2757360,
+          "land": 2757360
+        },
+        {
+          "year": 2025,
+          "total": 2757360,
+          "land": 2757360
+        },
+        {
+          "year": 2024,
+          "total": 2757360,
+          "land": 2757360
+        },
+        {
+          "year": 2023,
+          "total": 2527580,
+          "land": 2527580
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 2,
@@ -19070,6 +19717,33 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 1642200,
+          "land": 204680
+        },
+        {
+          "year": 2026,
+          "total": 1026980,
+          "land": 204680
+        },
+        {
+          "year": 2025,
+          "total": 944700,
+          "land": 204680
+        },
+        {
+          "year": 2024,
+          "total": 950970,
+          "land": 260970
+        },
+        {
+          "year": 2023,
+          "total": 954850,
+          "land": 225150
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 2,
@@ -20424,6 +21098,18 @@
           "price": 230000,
           "parcels": 1,
           "of": 1
+        },
+        {
+          "date": "2017-07-18",
+          "price": 195000,
+          "parcels": 1,
+          "of": 1
+        },
+        {
+          "date": "2016-10-07",
+          "price": 52777,
+          "parcels": 1,
+          "of": 1
         }
       ],
       "lastSale": {
@@ -20432,6 +21118,33 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 369500,
+          "land": 95000
+        },
+        {
+          "year": 2026,
+          "total": 355800,
+          "land": 95000
+        },
+        {
+          "year": 2025,
+          "total": 298100,
+          "land": 51800
+        },
+        {
+          "year": 2024,
+          "total": 298100,
+          "land": 51800
+        },
+        {
+          "year": 2023,
+          "total": 279330,
+          "land": 45330
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 1,
@@ -20700,8 +21413,8 @@
       "stageSource": "city permit records: no filings since 2024-12-11 (18 months)",
       "lastVerified": "2026-12-07",
       "projectType": "Townhomes",
-      "units": null,
-      "unitsSource": "",
+      "units": 2,
+      "unitsSource": "edited by hand on 2026-12-07",
       "stories": null,
       "description": "Removal of an existing residence to construct two new townhouses with parking.",
       "permitNumbers": [
@@ -20735,6 +21448,11 @@
           "value": "Townhomes (middle housing)"
         },
         {
+          "label": "Housing units",
+          "value": "2",
+          "kind": "text"
+        },
+        {
           "label": "Permit application",
           "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BPD&capID2=00000&capID3=00148&agencyCode=SPOKANE&IsToShowInspection=",
           "kind": "link"
@@ -20745,6 +21463,10 @@
           "kind": "text"
         }
       ],
+      "edited": [
+        "units"
+      ],
+      "editedAt": "2026-12-07T05:07:50Z",
       "lastActivity": "2024-12-11",
       "stalledFrom": "Pre-Application",
       "stalledSince": "2026-06-11",
@@ -20758,6 +21480,7 @@
         "35073.6105"
       ],
       "acres": 0.14,
+      "homesPerAcre": 14.3,
       "zone": "RHD-55",
       "zoneBase": "RHD",
       "zoneGroup": "Residential",
@@ -22423,6 +23146,33 @@
       "siteUseWhen": "now",
       "landValue": 172800,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 172800,
+          "land": 172800
+        },
+        {
+          "year": 2026,
+          "total": 172800,
+          "land": 172800
+        },
+        {
+          "year": 2025,
+          "total": 172800,
+          "land": 172800
+        },
+        {
+          "year": 2024,
+          "total": 162000,
+          "land": 162000
+        },
+        {
+          "year": 2023,
+          "total": 162000,
+          "land": 162000
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 1,
@@ -23405,6 +24155,33 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 215500,
+          "land": 70000
+        },
+        {
+          "year": 2026,
+          "total": 213100,
+          "land": 75000
+        },
+        {
+          "year": 2025,
+          "total": 211400,
+          "land": 70000
+        },
+        {
+          "year": 2024,
+          "total": 217200,
+          "land": 70000
+        },
+        {
+          "year": 2023,
+          "total": 223420,
+          "land": 63520
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 1,
@@ -23638,6 +24415,23 @@
       ],
       "landValue": 120470,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 1123500,
+          "land": 120470
+        },
+        {
+          "year": 2026,
+          "total": 1150000,
+          "land": 120470
+        },
+        {
+          "year": 2025,
+          "total": 1456400,
+          "land": 115600
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 2,
@@ -24162,6 +24956,33 @@
       "siteUseWhen": "now",
       "landValue": 95000,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 304700,
+          "land": 95000
+        },
+        {
+          "year": 2026,
+          "total": 291600,
+          "land": 95000
+        },
+        {
+          "year": 2025,
+          "total": 351230,
+          "land": 91130
+        },
+        {
+          "year": 2024,
+          "total": 341100,
+          "land": 81000
+        },
+        {
+          "year": 2023,
+          "total": 330030,
+          "land": 50630
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 1,
@@ -24620,6 +25441,33 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 544900,
+          "land": 105000
+        },
+        {
+          "year": 2026,
+          "total": 555000,
+          "land": 90000
+        },
+        {
+          "year": 2025,
+          "total": 541900,
+          "land": 90000
+        },
+        {
+          "year": 2024,
+          "total": 525300,
+          "land": 85000
+        },
+        {
+          "year": 2023,
+          "total": 474500,
+          "land": 72000
+        }
+      ],
       "walk": {
         "grocery": 2,
         "school": 1,
@@ -25443,6 +26291,33 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 95000,
+          "land": 95000
+        },
+        {
+          "year": 2026,
+          "total": 95000,
+          "land": 95000
+        },
+        {
+          "year": 2025,
+          "total": 72710,
+          "land": 72710
+        },
+        {
+          "year": 2024,
+          "total": 64630,
+          "land": 64630
+        },
+        {
+          "year": 2023,
+          "total": 40400,
+          "land": 40400
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 1,
@@ -29998,6 +30873,13 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 200000,
+          "land": 200000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 1,
@@ -30575,6 +31457,28 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 70000,
+          "land": 70000
+        },
+        {
+          "year": 2026,
+          "total": 75000,
+          "land": 75000
+        },
+        {
+          "year": 2025,
+          "total": 70000,
+          "land": 70000
+        },
+        {
+          "year": 2024,
+          "total": 70000,
+          "land": 70000
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 0,
@@ -31434,6 +32338,33 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 75000,
+          "land": 75000
+        },
+        {
+          "year": 2026,
+          "total": 75000,
+          "land": 75000
+        },
+        {
+          "year": 2025,
+          "total": 225000,
+          "land": 60000
+        },
+        {
+          "year": 2024,
+          "total": 243900,
+          "land": 55000
+        },
+        {
+          "year": 2023,
+          "total": 238000,
+          "land": 55000
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 1,
@@ -32092,6 +33023,33 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 605300,
+          "land": 42600
+        },
+        {
+          "year": 2026,
+          "total": 603000,
+          "land": 42600
+        },
+        {
+          "year": 2025,
+          "total": 704100,
+          "land": 42600
+        },
+        {
+          "year": 2024,
+          "total": 715000,
+          "land": 42600
+        },
+        {
+          "year": 2023,
+          "total": 611600,
+          "land": 42600
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 3,
@@ -32727,6 +33685,28 @@
       "siteUseWhen": "now",
       "landValue": 77860,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 77860,
+          "land": 77860
+        },
+        {
+          "year": 2026,
+          "total": 54960,
+          "land": 54960
+        },
+        {
+          "year": 2025,
+          "total": 54960,
+          "land": 54960
+        },
+        {
+          "year": 2024,
+          "total": 45800,
+          "land": 45800
+        }
+      ],
       "walk": {
         "grocery": 2,
         "school": 0,
@@ -33834,6 +34814,33 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 1064270,
+          "land": 514270
+        },
+        {
+          "year": 2026,
+          "total": 1083070,
+          "land": 514270
+        },
+        {
+          "year": 2025,
+          "total": 1227570,
+          "land": 514270
+        },
+        {
+          "year": 2024,
+          "total": 1283670,
+          "land": 514270
+        },
+        {
+          "year": 2023,
+          "total": 1699070,
+          "land": 514270
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -34746,13 +35753,13 @@
         "P2507072WTAP",
         "P2507073WTAP",
         "B2601486ELEC",
-        "B2605081MECH",
         "B2605082MECH",
+        "B2605081MECH",
         "B2605083MECH",
         "B2606350ELEC",
         "B2606351ELEC",
-        "B2607119PLMB",
         "B2607120PLMB",
+        "B2607119PLMB",
         "B2607121PLMB"
       ],
       "permits": [
@@ -34841,18 +35848,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00542&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2605081MECH",
-          "type": "Mechanical Permit",
-          "status": "Issued",
-          "opened": "2026-04-09",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01378&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2605082MECH",
           "type": "Mechanical Permit",
           "status": "Issued",
           "opened": "2026-04-09",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01379&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2605081MECH",
+          "type": "Mechanical Permit",
+          "status": "Issued",
+          "opened": "2026-04-09",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01378&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2605083MECH",
@@ -34876,18 +35883,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=02305&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2607119PLMB",
-          "type": "Plumbing Permit",
-          "status": "Issued",
-          "opened": "2026-05-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00424&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2607120PLMB",
           "type": "Plumbing Permit",
           "status": "Issued",
           "opened": "2026-05-14",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00425&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2607119PLMB",
+          "type": "Plumbing Permit",
+          "status": "Issued",
+          "opened": "2026-05-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00424&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2607121PLMB",
@@ -35660,6 +36667,18 @@
       ],
       "landValue": 60000,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 553000,
+          "land": 60000
+        },
+        {
+          "year": 2026,
+          "total": 65000,
+          "land": 65000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -36469,6 +37488,18 @@
           "price": 1100000,
           "parcels": 1,
           "of": 1
+        },
+        {
+          "date": "2019-05-28",
+          "price": 2500000,
+          "parcels": 1,
+          "of": 1
+        },
+        {
+          "date": "2015-06-15",
+          "price": 675000,
+          "parcels": 1,
+          "of": 1
         }
       ],
       "lastSale": {
@@ -36477,6 +37508,33 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 428020,
+          "land": 225820
+        },
+        {
+          "year": 2026,
+          "total": 516520,
+          "land": 225820
+        },
+        {
+          "year": 2025,
+          "total": 500990,
+          "land": 225790
+        },
+        {
+          "year": 2024,
+          "total": 1284020,
+          "land": 225820
+        },
+        {
+          "year": 2023,
+          "total": 1270640,
+          "land": 214140
+        }
+      ],
       "walk": {
         "grocery": 3,
         "school": 1,
@@ -36783,6 +37841,28 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 1011700,
+          "land": 75000
+        },
+        {
+          "year": 2026,
+          "total": 40000,
+          "land": 40000
+        },
+        {
+          "year": 2025,
+          "total": 40000,
+          "land": 40000
+        },
+        {
+          "year": 2024,
+          "total": 42520,
+          "land": 42520
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 0,
@@ -37350,6 +38430,18 @@
           "price": 400000,
           "parcels": 1,
           "of": 1
+        },
+        {
+          "date": "2021-05-04",
+          "price": 225000,
+          "parcels": 1,
+          "of": 1
+        },
+        {
+          "date": "2019-09-25",
+          "price": 120000,
+          "parcels": 1,
+          "of": 1
         }
       ],
       "lastSale": {
@@ -37358,6 +38450,33 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 376200,
+          "land": 95000
+        },
+        {
+          "year": 2026,
+          "total": 376200,
+          "land": 95000
+        },
+        {
+          "year": 2025,
+          "total": 393560,
+          "land": 90560
+        },
+        {
+          "year": 2024,
+          "total": 402700,
+          "land": 80500
+        },
+        {
+          "year": 2023,
+          "total": 396310,
+          "land": 50310
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -39014,6 +40133,12 @@
           "price": 149900,
           "parcels": 1,
           "of": 1
+        },
+        {
+          "date": "2019-01-02",
+          "price": 115000,
+          "parcels": 1,
+          "of": 1
         }
       ],
       "lastSale": {
@@ -39022,6 +40147,33 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 143750,
+          "land": 143750
+        },
+        {
+          "year": 2026,
+          "total": 131250,
+          "land": 131250
+        },
+        {
+          "year": 2025,
+          "total": 131250,
+          "land": 131250
+        },
+        {
+          "year": 2024,
+          "total": 85000,
+          "land": 85000
+        },
+        {
+          "year": 2023,
+          "total": 85000,
+          "land": 85000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 1,
@@ -39162,6 +40314,23 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 251400,
+          "land": 65000
+        },
+        {
+          "year": 2026,
+          "total": 255700,
+          "land": 65000
+        },
+        {
+          "year": 2025,
+          "total": 245700,
+          "land": 40000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 2,
@@ -41139,6 +42308,18 @@
           "price": 120500,
           "parcels": 1,
           "of": 1
+        },
+        {
+          "date": "2024-04-11",
+          "price": 120000,
+          "parcels": 1,
+          "of": 1
+        },
+        {
+          "date": "2018-10-24",
+          "price": 30735,
+          "parcels": 1,
+          "of": 1
         }
       ],
       "lastSale": {
@@ -41147,6 +42328,33 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 109200,
+          "land": 85000
+        },
+        {
+          "year": 2026,
+          "total": 94500,
+          "land": 85000
+        },
+        {
+          "year": 2025,
+          "total": 60200,
+          "land": 42600
+        },
+        {
+          "year": 2024,
+          "total": 60200,
+          "land": 42600
+        },
+        {
+          "year": 2023,
+          "total": 48700,
+          "land": 42600
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 3,
@@ -41643,6 +42851,28 @@
       ],
       "landValue": 75000,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 347400,
+          "land": 75000
+        },
+        {
+          "year": 2026,
+          "total": 24000,
+          "land": 24000
+        },
+        {
+          "year": 2025,
+          "total": 24000,
+          "land": 24000
+        },
+        {
+          "year": 2024,
+          "total": 21260,
+          "land": 21260
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 0,
@@ -42072,6 +43302,33 @@
         "parcels": 2,
         "of": 2
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 170000,
+          "land": 170000
+        },
+        {
+          "year": 2026,
+          "total": 150000,
+          "land": 150000
+        },
+        {
+          "year": 2025,
+          "total": 433700,
+          "land": 162000
+        },
+        {
+          "year": 2024,
+          "total": 523700,
+          "land": 252000
+        },
+        {
+          "year": 2023,
+          "total": 449300,
+          "land": 157500
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -42443,193 +43700,6 @@
       "wui": "",
       "milestones": [],
       "stageSinceExact": false,
-      "people": []
-    },
-    {
-      "id": "city-b25m0098pdev",
-      "name": "Sharp/Nettleton Unit Lot Subdivision",
-      "address": "2301 W Sharp",
-      "neighborhood": "West Central",
-      "parcelId": "25132.2115",
-      "lat": 47.66873279776036,
-      "lng": -117.44602909547258,
-      "status": "Pre-Application",
-      "statusUpdated": "2025-10-07",
-      "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-07",
-      "projectType": "Not yet known",
-      "units": 0,
-      "unitsSource": "edited by hand on 2026-11-28",
-      "stories": null,
-      "description": "Subdivide one parcel into two parcels so each home has its own parcel number and can be sold separately. Each house is already built, the homes are not connected, no shared walls or utilities.",
-      "permitNumbers": [
-        "B25M0098PDEV",
-        "B2517774MECH"
-      ],
-      "permits": [
-        {
-          "id": "B25M0098PDEV",
-          "type": "Pre-Development Conference",
-          "status": "Final",
-          "opened": "2025-10-07",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPD&capID2=00000&capID3=00098&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2517774MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-10-23",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04469&agencyCode=SPOKANE&IsToShowInspection="
-        }
-      ],
-      "drbFile": "",
-      "imageUrl": "",
-      "imageCredit": "",
-      "docUrl": "",
-      "docLabel": "",
-      "sourceUrls": [],
-      "autoAdded": true,
-      "fields": [
-        {
-          "label": "Stage",
-          "value": "Pre-Application",
-          "kind": "text"
-        },
-        {
-          "label": "Housing units",
-          "value": "0",
-          "kind": "text"
-        },
-        {
-          "label": "Permit application",
-          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPD&capID2=00000&capID3=00098&agencyCode=SPOKANE&IsToShowInspection=",
-          "kind": "link"
-        },
-        {
-          "label": "Source",
-          "value": "City of Spokane permit records",
-          "kind": "text"
-        }
-      ],
-      "edited": [
-        "description",
-        "units"
-      ],
-      "editedAt": "2026-11-28T19:32:52Z",
-      "lastActivity": "2025-10-07",
-      "buildingType": "Not yet known",
-      "buildingTypeInferred": true,
-      "middleHousing": false,
-      "neighborhoodCouncil": "West Central",
-      "councilDistrict": 3,
-      "parcels": [
-        "25132.2115"
-      ],
-      "acres": 0.11,
-      "zone": "R1",
-      "zoneBase": "R1",
-      "zoneGroup": "Residential",
-      "zoneName": "Residential",
-      "transitMiles": 0.2,
-      "transitStop": "Mission @ Nettleton",
-      "transitRoutes": [
-        "21"
-      ],
-      "siteUse": "Single-family home",
-      "siteUseWhen": "now",
-      "landValue": 90000,
-      "landValueYear": 2027,
-      "sales": [
-        {
-          "date": "2026-05-11",
-          "price": 430000,
-          "parcels": 1,
-          "of": 1
-        }
-      ],
-      "lastSale": {
-        "date": "2026-05-11",
-        "price": 430000,
-        "parcels": 1,
-        "of": 1
-      },
-      "values": [
-        {
-          "year": 2027,
-          "total": 405200,
-          "land": 90000
-        },
-        {
-          "year": 2026,
-          "total": 405200,
-          "land": 90000
-        },
-        {
-          "year": 2025,
-          "total": 410300,
-          "land": 80000
-        },
-        {
-          "year": 2024,
-          "total": 395300,
-          "land": 65000
-        },
-        {
-          "year": 2023,
-          "total": 350300,
-          "land": 65000
-        }
-      ],
-      "walk": {
-        "grocery": 0,
-        "school": 1,
-        "park": 5,
-        "library": 1,
-        "food": 3,
-        "nearestGrocery": {
-          "name": "Safeway",
-          "miles": 0.9
-        }
-      },
-      "svPano": "O5s9tYdWNCqcIgCmmxzxGg",
-      "svHeading": 164,
-      "svDate": "2025-07",
-      "historicDistrict": "",
-      "mfteArea": "STIA",
-      "oz2": false,
-      "qct": false,
-      "tract": "53063002300",
-      "tractFacts": {
-        "vintage": "ACS 2020\u20132024",
-        "rows": {
-          "renterShare": {
-            "tract": 0.322,
-            "city": 0.4117
-          },
-          "medianRent": {
-            "tract": 1326.0,
-            "city": 1215.0
-          },
-          "rentBurden": {
-            "tract": 0.4639,
-            "city": 0.5291
-          },
-          "popChange": {
-            "tract": 0.083,
-            "city": 0.0961
-          }
-        }
-      },
-      "fireHazard": 0,
-      "wui": "",
-      "milestones": [
-        {
-          "date": "2025-10-07",
-          "label": "Pre-development conference filed",
-          "estimated": false
-        }
-      ],
-      "stageSinceExact": true,
       "people": []
     },
     {
@@ -44780,6 +45850,18 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 95000,
+          "land": 95000
+        },
+        {
+          "year": 2026,
+          "total": 127000,
+          "land": 90000
+        }
+      ],
       "walk": {
         "grocery": 2,
         "school": 2,
@@ -44989,6 +46071,33 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 1179400,
+          "land": 245700
+        },
+        {
+          "year": 2026,
+          "total": 1284500,
+          "land": 229320
+        },
+        {
+          "year": 2025,
+          "total": 1408000,
+          "land": 229320
+        },
+        {
+          "year": 2024,
+          "total": 1364600,
+          "land": 225230
+        },
+        {
+          "year": 2023,
+          "total": 1293900,
+          "land": 225230
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 2,
@@ -47264,6 +48373,12 @@
           "price": 900000,
           "parcels": 1,
           "of": 1
+        },
+        {
+          "date": "2018-01-31",
+          "price": 620000,
+          "parcels": 1,
+          "of": 1
         }
       ],
       "lastSale": {
@@ -47272,6 +48387,33 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 782200,
+          "land": 213000
+        },
+        {
+          "year": 2026,
+          "total": 776600,
+          "land": 213000
+        },
+        {
+          "year": 2025,
+          "total": 773200,
+          "land": 213000
+        },
+        {
+          "year": 2024,
+          "total": 769500,
+          "land": 213000
+        },
+        {
+          "year": 2023,
+          "total": 719500,
+          "land": 213000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 2,
@@ -47359,20 +48501,20 @@
         "B2519233ELEC",
         "B2519418ELEC",
         "B2519421ELEC",
-        "B2519575PLMB",
         "B2519576PLMB",
         "B2519574PLMB",
-        "B2519952MECH",
+        "B2519575PLMB",
         "B2519954MECH",
         "B2519953MECH",
-        "B2600004ELEC",
+        "B2519952MECH",
         "B2600005ELEC",
-        "B2607598MECH",
-        "B2607624PLMB",
+        "B2600004ELEC",
         "B2607599MECH",
         "B2607625PLMB",
-        "B2607887ELEC",
-        "B2607885ELEC"
+        "B2607598MECH",
+        "B2607624PLMB",
+        "B2607885ELEC",
+        "B2607887ELEC"
       ],
       "permits": [
         {
@@ -47495,13 +48637,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=07229&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2519575PLMB",
-          "type": "Plumbing Permit",
-          "status": "Final",
-          "opened": "2025-11-24",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01206&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2519576PLMB",
           "type": "Plumbing Permit",
           "status": "Final",
@@ -47516,11 +48651,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01205&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2519952MECH",
-          "type": "Mechanical Permit",
+          "id": "B2519575PLMB",
+          "type": "Plumbing Permit",
           "status": "Final",
-          "opened": "2025-12-04",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=05092&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2025-11-24",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01206&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2519954MECH",
@@ -47537,11 +48672,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=05093&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2600004ELEC",
-          "type": "Electrical ePermit - Remodels",
+          "id": "B2519952MECH",
+          "type": "Mechanical Permit",
           "status": "Final",
-          "opened": "2026-01-02",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00003&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2025-12-04",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=05092&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2600005ELEC",
@@ -47551,18 +48686,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00004&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2607598MECH",
-          "type": "Mechanical Permit",
+          "id": "B2600004ELEC",
+          "type": "Electrical ePermit - Remodels",
           "status": "Final",
-          "opened": "2026-05-22",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01960&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2607624PLMB",
-          "type": "Plumbing Permit",
-          "status": "Issued",
-          "opened": "2026-05-22",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00453&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2026-01-02",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00003&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2607599MECH",
@@ -47579,11 +48707,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00454&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2607887ELEC",
-          "type": "Electrical Permit",
+          "id": "B2607598MECH",
+          "type": "Mechanical Permit",
           "status": "Final",
-          "opened": "2026-05-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=02800&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2026-05-22",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01960&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2607624PLMB",
+          "type": "Plumbing Permit",
+          "status": "Issued",
+          "opened": "2026-05-22",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00453&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2607885ELEC",
@@ -47591,6 +48726,13 @@
           "status": "Final",
           "opened": "2026-05-28",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=02799&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2607887ELEC",
+          "type": "Electrical Permit",
+          "status": "Final",
+          "opened": "2026-05-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=02800&agencyCode=SPOKANE&IsToShowInspection="
         }
       ],
       "drbFile": "",
@@ -48502,6 +49644,33 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 626890,
+          "land": 137460
+        },
+        {
+          "year": 2026,
+          "total": 659800,
+          "land": 124960
+        },
+        {
+          "year": 2025,
+          "total": 711200,
+          "land": 124960
+        },
+        {
+          "year": 2024,
+          "total": 698200,
+          "land": 124960
+        },
+        {
+          "year": 2023,
+          "total": 652400,
+          "land": 124960
+        }
+      ],
       "walk": {
         "grocery": 3,
         "school": 0,
@@ -49445,6 +50614,33 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 1701200,
+          "land": 448800
+        },
+        {
+          "year": 2026,
+          "total": 1586400,
+          "land": 448800
+        },
+        {
+          "year": 2025,
+          "total": 1865300,
+          "land": 448800
+        },
+        {
+          "year": 2024,
+          "total": 1895400,
+          "land": 448800
+        },
+        {
+          "year": 2023,
+          "total": 1670300,
+          "land": 448800
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 2,
@@ -50096,6 +51292,33 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 581220,
+          "land": 217920
+        },
+        {
+          "year": 2026,
+          "total": 593920,
+          "land": 217920
+        },
+        {
+          "year": 2025,
+          "total": 632220,
+          "land": 217920
+        },
+        {
+          "year": 2024,
+          "total": 646760,
+          "land": 210660
+        },
+        {
+          "year": 2023,
+          "total": 566660,
+          "land": 199760
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 2,
@@ -50959,6 +52182,18 @@
       "siteUseWhen": "now",
       "landValue": 50000,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 327300,
+          "land": 50000
+        },
+        {
+          "year": 2026,
+          "total": 159100,
+          "land": 50000
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 1,
@@ -51631,6 +52866,33 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 850560,
+          "land": 850560
+        },
+        {
+          "year": 2026,
+          "total": 850560,
+          "land": 850560
+        },
+        {
+          "year": 2025,
+          "total": 520030,
+          "land": 520030
+        },
+        {
+          "year": 2024,
+          "total": 520030,
+          "land": 520030
+        },
+        {
+          "year": 2023,
+          "total": 520030,
+          "land": 520030
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 0,
@@ -51935,6 +53197,33 @@
       "siteUseWhen": "now",
       "landValue": 75000,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 164700,
+          "land": 75000
+        },
+        {
+          "year": 2026,
+          "total": 164700,
+          "land": 75000
+        },
+        {
+          "year": 2025,
+          "total": 146600,
+          "land": 60000
+        },
+        {
+          "year": 2024,
+          "total": 150500,
+          "land": 44000
+        },
+        {
+          "year": 2023,
+          "total": 158200,
+          "land": 55000
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 2,
@@ -52092,19 +53381,19 @@
         "B2506949ELEC",
         "B2506923PLMB",
         "B2507854MECH",
-        "B2508035PLMB",
-        "B2508056MECH",
-        "B2508054MECH",
         "B2508009MECH",
         "B2508055MECH",
+        "B2508035PLMB",
+        "B2508054MECH",
         "B2508053MECH",
+        "B2508056MECH",
         "B2510197PLMB",
         "B2510199PLMB",
         "B2510200PLMB",
         "B2510705PLMB",
-        "B2513552MECH",
         "B2513514ELEC",
         "B2513553MECH",
+        "B2513552MECH",
         "B2513846ELEC",
         "B2513845ELEC",
         "B2513969ELEC",
@@ -52116,12 +53405,12 @@
         "B2515549ELEC",
         "B2516090ELEC",
         "B2517394ELEC",
-        "B2518501PLMB",
         "B2518502PLMB",
+        "B2518501PLMB",
         "B2518580PLMB",
         "B2518582PLMB",
-        "B2518979MECH",
         "B2518981MECH",
+        "B2518979MECH",
         "B2519048MECH",
         "B2519049MECH",
         "B2519149MECH",
@@ -52770,27 +54059,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01905&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2508035PLMB",
-          "type": "Plumbing Permit",
-          "status": "Final",
-          "opened": "2025-05-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00502&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2508056MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-05-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01958&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2508054MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-05-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01956&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2508009MECH",
           "type": "Mechanical Permit",
           "status": "Closed",
@@ -52805,11 +54073,32 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01957&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
+          "id": "B2508035PLMB",
+          "type": "Plumbing Permit",
+          "status": "Final",
+          "opened": "2025-05-19",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00502&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2508054MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-05-19",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01956&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
           "id": "B2508053MECH",
           "type": "Mechanical Permit",
           "status": "Final",
           "opened": "2025-05-19",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01955&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2508056MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-05-19",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01958&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2510197PLMB",
@@ -52840,13 +54129,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00667&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2513552MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-08-12",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=03411&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2513514ELEC",
           "type": "Electrical ePermit-New Bldgs & Addtns",
           "status": "Final",
@@ -52859,6 +54141,13 @@
           "status": "Final",
           "opened": "2025-08-12",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=03412&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2513552MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-08-12",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=03411&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2513846ELEC",
@@ -52938,18 +54227,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=06498&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2518501PLMB",
-          "type": "Plumbing Permit",
-          "status": "Final",
-          "opened": "2025-11-05",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01151&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2518502PLMB",
           "type": "Plumbing Permit",
           "status": "Final",
           "opened": "2025-11-05",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01152&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2518501PLMB",
+          "type": "Plumbing Permit",
+          "status": "Final",
+          "opened": "2025-11-05",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01151&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2518580PLMB",
@@ -52966,18 +54255,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01156&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2518979MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-11-13",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04795&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2518981MECH",
           "type": "Mechanical Permit",
           "status": "Final",
           "opened": "2025-11-13",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04796&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2518979MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-11-13",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04795&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2519048MECH",
@@ -54657,6 +55946,33 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 358100,
+          "land": 110000
+        },
+        {
+          "year": 2026,
+          "total": 355300,
+          "land": 95000
+        },
+        {
+          "year": 2025,
+          "total": 361100,
+          "land": 85000
+        },
+        {
+          "year": 2024,
+          "total": 351100,
+          "land": 75000
+        },
+        {
+          "year": 2023,
+          "total": 351100,
+          "land": 75000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 1,
@@ -54891,6 +56207,33 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 951600,
+          "land": 95000
+        },
+        {
+          "year": 2026,
+          "total": 437700,
+          "land": 95000
+        },
+        {
+          "year": 2025,
+          "total": 80000,
+          "land": 80000
+        },
+        {
+          "year": 2024,
+          "total": 55000,
+          "land": 55000
+        },
+        {
+          "year": 2023,
+          "total": 120800,
+          "land": 55000
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 1,
@@ -55350,6 +56693,33 @@
       "siteUseWhen": "now",
       "landValue": 100,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 100,
+          "land": 100
+        },
+        {
+          "year": 2026,
+          "total": 100,
+          "land": 100
+        },
+        {
+          "year": 2025,
+          "total": 100,
+          "land": 100
+        },
+        {
+          "year": 2024,
+          "total": 100,
+          "land": 100
+        },
+        {
+          "year": 2023,
+          "total": 100,
+          "land": 100
+        }
+      ],
       "walk": {
         "grocery": 2,
         "school": 1,
@@ -56239,6 +57609,33 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 142500,
+          "land": 142500
+        },
+        {
+          "year": 2026,
+          "total": 142500,
+          "land": 142500
+        },
+        {
+          "year": 2025,
+          "total": 120000,
+          "land": 120000
+        },
+        {
+          "year": 2024,
+          "total": 311600,
+          "land": 75000
+        },
+        {
+          "year": 2023,
+          "total": 306600,
+          "land": 70000
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 1,
@@ -57232,6 +58629,33 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 85200,
+          "land": 85200
+        },
+        {
+          "year": 2026,
+          "total": 85200,
+          "land": 85200
+        },
+        {
+          "year": 2025,
+          "total": 85200,
+          "land": 85200
+        },
+        {
+          "year": 2024,
+          "total": 76680,
+          "land": 76680
+        },
+        {
+          "year": 2023,
+          "total": 76680,
+          "land": 76680
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 2,
@@ -57819,6 +59243,33 @@
       "siteUseWhen": "now",
       "landValue": 167920,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 167920,
+          "land": 167920
+        },
+        {
+          "year": 2026,
+          "total": 180840,
+          "land": 180840
+        },
+        {
+          "year": 2025,
+          "total": 180840,
+          "land": 180840
+        },
+        {
+          "year": 2024,
+          "total": 155000,
+          "land": 155000
+        },
+        {
+          "year": 2023,
+          "total": 64590,
+          "land": 64590
+        }
+      ],
       "walk": {
         "grocery": 2,
         "school": 1,
@@ -57985,6 +59436,33 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 549660,
+          "land": 153360
+        },
+        {
+          "year": 2026,
+          "total": 514460,
+          "land": 153360
+        },
+        {
+          "year": 2025,
+          "total": 508860,
+          "land": 153360
+        },
+        {
+          "year": 2024,
+          "total": 869660,
+          "land": 153360
+        },
+        {
+          "year": 2023,
+          "total": 1009460,
+          "land": 153360
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 2,
@@ -58148,6 +59626,33 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 455900,
+          "land": 120000
+        },
+        {
+          "year": 2026,
+          "total": 456300,
+          "land": 100000
+        },
+        {
+          "year": 2025,
+          "total": 455900,
+          "land": 95000
+        },
+        {
+          "year": 2024,
+          "total": 486200,
+          "land": 75000
+        },
+        {
+          "year": 2023,
+          "total": 460700,
+          "land": 80000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 2,
@@ -58857,6 +60362,33 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 320640,
+          "land": 311740
+        },
+        {
+          "year": 2026,
+          "total": 307090,
+          "land": 298190
+        },
+        {
+          "year": 2025,
+          "total": 303890,
+          "land": 298190
+        },
+        {
+          "year": 2024,
+          "total": 303890,
+          "land": 298190
+        },
+        {
+          "year": 2023,
+          "total": 169850,
+          "land": 162650
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 1,
@@ -59845,6 +61377,33 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 444800,
+          "land": 95000
+        },
+        {
+          "year": 2026,
+          "total": 447600,
+          "land": 85000
+        },
+        {
+          "year": 2025,
+          "total": 71000,
+          "land": 71000
+        },
+        {
+          "year": 2024,
+          "total": 71000,
+          "land": 71000
+        },
+        {
+          "year": 2023,
+          "total": 242500,
+          "land": 71000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 0,
@@ -60631,6 +62190,28 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 314500,
+          "land": 60000
+        },
+        {
+          "year": 2026,
+          "total": 299500,
+          "land": 45000
+        },
+        {
+          "year": 2025,
+          "total": 45000,
+          "land": 45000
+        },
+        {
+          "year": 2024,
+          "total": 28000,
+          "land": 28000
+        }
+      ],
       "walk": {
         "grocery": 1,
         "school": 1,
@@ -61415,6 +62996,28 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 425700,
+          "land": 130000
+        },
+        {
+          "year": 2026,
+          "total": 420000,
+          "land": 110000
+        },
+        {
+          "year": 2025,
+          "total": 283300,
+          "land": 105000
+        },
+        {
+          "year": 2024,
+          "total": 276400,
+          "land": 85000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 2,
@@ -61878,6 +63481,28 @@
       "siteUseWhen": "now",
       "landValue": 866590,
       "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 11651100,
+          "land": 866590
+        },
+        {
+          "year": 2026,
+          "total": 1996000,
+          "land": 866590
+        },
+        {
+          "year": 2025,
+          "total": 3698500,
+          "land": 522140
+        },
+        {
+          "year": 2024,
+          "total": 4051290,
+          "land": 522140
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 1,
@@ -62024,6 +63649,33 @@
         "parcels": 1,
         "of": 1
       },
+      "values": [
+        {
+          "year": 2027,
+          "total": 398900,
+          "land": 140000
+        },
+        {
+          "year": 2026,
+          "total": 391800,
+          "land": 120000
+        },
+        {
+          "year": 2025,
+          "total": 383500,
+          "land": 115000
+        },
+        {
+          "year": 2024,
+          "total": 394100,
+          "land": 105000
+        },
+        {
+          "year": 2023,
+          "total": 311000,
+          "land": 40000
+        }
+      ],
       "walk": {
         "grocery": 0,
         "school": 2,

@@ -1440,6 +1440,10 @@
   ],
   "city-b24m0148pdev": [
    [
+    "2026-12-06",
+    "Home count added: 2"
+   ],
+   [
     "2026-12-05",
     "Stalled: no city filings in 18 months"
    ],
@@ -3047,6 +3051,10 @@
    ]
   ],
   "city-b26m0111pdev": [
+   [
+    "2026-12-06",
+    "Home count added: 4"
+   ],
    [
     "2026-12-05",
     "Added to the map"
@@ -5240,7 +5248,7 @@
     "B24M0148PDEV": "Final"
    },
    "status": "Stalled",
-   "units": null
+   "units": 2
   },
   "city-b24m0151pdev": {
    "permits": {
@@ -6390,7 +6398,7 @@
     "B26M0111PDEV": "Agenda Sent"
    },
    "status": "Pre-Application",
-   "units": null
+   "units": 4
   },
   "city-b26m0112pdev": {
    "permits": {
