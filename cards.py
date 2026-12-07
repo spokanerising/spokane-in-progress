@@ -259,6 +259,30 @@ def stats_spec(projects, totals):
             "stages": {k: v for k, v in by_stage.items() if v}, "dots": area_dots(projects), "outline": None}
 
 
+LATEST_KEY = "latest"      # the Latest page's card (issue 242): cards/latest-<hash>.jpg
+
+
+def latest_spec(feed, projects):
+    """What the Latest card draws: the past four weeks' numbers, and a dot
+    for every project with a post in them."""
+    t = feed.get("tally") or {}
+    recent = {x.get("project") for x in feed.get("posts", []) if x["date"] >= t.get("from", "9999")} | {
+        pid for x in feed.get("posts", []) if x["date"] >= t.get("from", "9999") for pid in x.get("projects", [])}
+    items = [p for p in projects if p.get("id") in recent]
+    by_stage = {}
+    for p in items:
+        u = p["units"] if isinstance(p.get("units"), int) and p["units"] > 0 else 0
+        by_stage[p.get("status")] = by_stage.get(p.get("status"), 0) + u
+    return {"kicker": "Latest", "name": "What’s new in Spokane housing", "kind": "latest", "projects": len(items),
+            "homes": sum(by_stage.values()), "permitted": t.get("permitted", 0), "filed": t.get("filed", 0),
+            "finished": t.get("finished", 0), "proposals": t.get("proposals", 0), "building": 0,
+            "stages": {}, "dots": area_dots(items), "outline": None}     # dots only: a stage bar would mix in older homes
+
+
+def latest_card_name(spec):
+    return f"latest-{area_fingerprint(spec)}.jpg"
+
+
 def area_fingerprint(spec):
     return hashlib.sha1(json.dumps([AREA_VERSION, branding.FINGERPRINT, spec], sort_keys=True).encode()).hexdigest()[:8]
 
@@ -272,6 +296,9 @@ def stats_card_name(spec):
 
 
 def area_card_alt(spec):
+    if spec.get("kind") == "latest":
+        return (f"What’s new in Spokane housing: in the past four weeks, permits for {spec['permitted']:,} homes, "
+                f"{spec['filed']:,} more filed, shown on a map of Spokane with each project as a dot.")
     if "pipeline" in spec:
         return (f"Spokane’s housing pipeline: {spec['pipeline']:,} homes in permit review, approved or under construction, "
                 f"{spec['building']:,} of them under construction, shown on a map of Spokane with every project as a dot.")
@@ -338,13 +365,21 @@ def e_(s):
 def area_card_html(spec, stages, outlines, fonts_css):
     stats = "pipeline" in spec
     big, unit = (spec["pipeline"], "homes in the permit pipeline") if stats else (spec["homes"], "home" if spec["homes"] == 1 else "homes")
-    if stats:
+    if spec.get("kind") == "latest":
+        lead = "permitted" if spec["permitted"] else "filed"
+        big, unit = spec[lead], f"homes {lead} in the past four weeks"
+        bits = [f"{spec['filed']:,} more filed" if lead == "permitted" and spec["filed"] else "",
+                f"{spec['finished']:,} finished" if spec["finished"] else "",
+                f"{spec['proposals']:,} new {'proposal' if spec['proposals'] == 1 else 'proposals'}" if spec["proposals"] else ""]
+        line = " · ".join(b for b in bits if b) or "Updated every morning"
+    elif stats:
         line = f"{spec['building']:,} under construction · {spec['proposed']:,} more under exploration"
     else:
         line = f"{spec['projects']:,} {'project' if spec['projects'] == 1 else 'projects'}"
         if spec["building"]:
             line += f" · {spec['building']:,} homes under construction"
     kicker = "Stats" if stats else spec["kicker"]
+    stats = stats or spec.get("kind") == "latest"     # the smaller unit line
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>
 {fonts_css}
 * {{ margin: 0; box-sizing: border-box; }}
@@ -398,11 +433,12 @@ def area_targets(root, redraw_all=False):
         specs = {}
     out, keep = [], {}
     for folder, spec in specs.items():
-        name = stats_card_name(spec) if folder == STATS_DIR else area_card_name(spec)
-        if folder != STATS_DIR and not os.path.isdir(os.path.join(root, folder)):
+        name = (stats_card_name(spec) if folder == STATS_DIR else latest_card_name(spec) if folder == LATEST_KEY
+                else area_card_name(spec))
+        if folder not in (STATS_DIR, LATEST_KEY) and not os.path.isdir(os.path.join(root, folder)):
             continue
         keep[folder] = name
-        path = os.path.join(root, folder, name)
+        path = os.path.join(root, STATS_DIR if folder == LATEST_KEY else folder, name)
         if redraw_all or not os.path.exists(path):
             out.append((spec, path))
     return out, keep
@@ -472,8 +508,8 @@ def run(root=ROOT, redraw_all=False, site_card=True, origin=None):
                 os.remove(old)
                 removed += 1
     for folder, keep in keep_area.items():
-        pattern = "stats-*.jpg" if folder == STATS_DIR else "card-*"
-        for old in glob.glob(os.path.join(root, folder, pattern)):
+        pattern = "stats-*.jpg" if folder == STATS_DIR else "latest-*.jpg" if folder == LATEST_KEY else "card-*"
+        for old in glob.glob(os.path.join(root, STATS_DIR if folder == LATEST_KEY else folder, pattern)):
             if os.path.basename(old) != keep:
                 os.remove(old)
                 removed += 1

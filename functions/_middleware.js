@@ -24,7 +24,7 @@ export const isTrainingBot = (ua) => PATTERN.test(ua || "");
 // gets its block from data/prerender.json (prerender.py, issue #89), so
 // readers and crawlers without JavaScript get the same numbers and words.
 // Anything missing or failing: the page goes out as it is.
-const PRERENDERED = new Set(["/", "/index.html", "/stats", "/stats.html", "/glossary", "/glossary.html"]);
+const PRERENDERED = new Set(["/", "/index.html", "/stats", "/stats.html", "/glossary", "/glossary.html", "/latest", "/latest.html"]);
 const MARK = /<!--pre:([a-z-]+)-->([\s\S]*?)<!--\/pre:\1-->/g;
 
 export const fill = (page, blocks) =>

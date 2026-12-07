@@ -1039,6 +1039,11 @@ def write_all(projects, root=".", origin=ORIGIN, totals=None, street_key=None, t
     try:
         import cards
         ctx.setdefault("area_cards", {})[cards.STATS_DIR] = cards.stats_spec(projects, totals)
+        try:                                                    # the Latest page's card (issue 242)
+            feed = json.load(open(os.path.join(root, "data", "latest.json"), encoding="utf-8"))
+            ctx["area_cards"][cards.LATEST_KEY] = cards.latest_spec(feed, projects)
+        except (OSError, ValueError):
+            pass
         write_if_changed(os.path.join(root, cards.AREA_CARDS),
                          json.dumps(ctx["area_cards"], sort_keys=True, separators=(",", ":")) + "\n")
     except Exception as err:

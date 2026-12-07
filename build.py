@@ -1609,9 +1609,9 @@ def main():
     # What changed on each project since the last build (see changes.py),
     # read by the pages below.
     soft("What changed", changes.update, projects)
-    # The Latest page's feed (latest.py, issue 242). Phase 0: data/latest.json
-    # and a dry-run list only; nothing on the site reads them yet.
-    soft("Latest feed", latest.update, projects)
+    # The Latest page's feed (latest.py, issue 242): data/latest.json and
+    # data/latest.xml (RSS); held-back updates become build notes for /admin/.
+    soft("Latest feed", latest.run, projects)
     # The numbers and terms on the home page, Stats and the Glossary, for
     # readers and crawlers without JavaScript (see prerender.py). Before the
     # pages, which write the sitemap's dates.

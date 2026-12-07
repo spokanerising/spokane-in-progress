@@ -55,7 +55,8 @@ LICENSE = "https://creativecommons.org/licenses/by/4.0/"
 # alone doesn't make a page new.
 PAGES = {"/": ["home-lede", "home-stamp"],
          "/stats": ["stats-dek", "stats-stats", "stats-flow", "stats-type", "stats-hood"],
-         "/glossary": ["glossary-jumps", "glossary-list"]}
+         "/glossary": ["glossary-jumps", "glossary-list"],
+         "/latest": ["latest-card"]}
 MARK = re.compile(r"<!--pre:([a-z-]+)-->(.*?)<!--/pre:\1-->", re.S)
 
 e = F.e
@@ -165,6 +166,29 @@ SITE_CARD = {"path": "/og-card.png", "type": "image/png",
              "alt": "Spokane in Progress: a map of Spokane with every tracked housing project as a dot, colored by stage."}
 
 
+def latest_card(projects, root):
+    """The Latest page's share tags: its own card once cards.py has drawn it."""
+    card = SITE_CARD
+    try:
+        import cards
+        feed = json.load(open(os.path.join(root, "data", "latest.json"), encoding="utf-8"))
+        spec = cards.latest_spec(feed, projects)
+        name = cards.latest_card_name(spec)
+        if os.path.exists(os.path.join(root, cards.STATS_DIR, name)):
+            card = {"path": f"/{cards.STATS_DIR}/{name}", "type": "image/jpeg", "alt": cards.area_card_alt(spec)}
+    except Exception:
+        pass
+    return share_tags(card)
+
+
+def share_tags(card):
+    url = ORIGIN + card["path"]
+    return (f'<meta property="og:image" content="{e(url)}">\n<meta property="og:image:type" content="{card["type"]}">\n'
+            '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+            f'<meta property="og:image:alt" content="{e(card["alt"])}">\n<meta name="twitter:card" content="summary_large_image">\n'
+            f'<meta name="twitter:image" content="{e(url)}">')
+
+
 def stats_card(projects, totals, root):
     """Stats' share tags: its own card once cards.py has drawn today's."""
     card = SITE_CARD
@@ -253,6 +277,7 @@ def blocks(data, gloss, root="."):
         "Homes include houses and ADUs built one at a time. A project counts where its map point falls."))
 
     out["stats-card"] = stats_card(projects, totals, root)
+    out["latest-card"] = latest_card(projects, root)
     out["ld-dataset"] = ld(dataset(projects, built))
     out.update(glossary_blocks(gloss))
     return out
