@@ -1289,8 +1289,8 @@
  },
  "plat-chebotarev": {
   "exact": true,
-  "since": "2026-12-06",
-  "stage": "Complete"
+  "since": "2026-12-07",
+  "stage": "Under Construction"
  },
  "plat-chernioglo-2nd-addition": {
   "exact": false,
@@ -1349,8 +1349,8 @@
  },
  "plat-emanuel-unit-lot": {
   "exact": true,
-  "since": "2026-12-06",
-  "stage": "Complete"
+  "since": "2026-12-07",
+  "stage": "Under Construction"
  },
  "plat-everett-ave": {
   "exact": false,

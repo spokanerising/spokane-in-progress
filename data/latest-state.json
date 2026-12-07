@@ -1,7 +1,110 @@
 {
  "held": [],
  "log": [],
- "pending": {},
+ "pending": {
+  "plat-15th-avenue": {
+   "units": {
+    "seen": "2026-12-07",
+    "value": 2
+   }
+  },
+  "plat-ah-land": {
+   "units": {
+    "seen": "2026-12-07",
+    "value": 2
+   }
+  },
+  "plat-ah-land-sp": {
+   "units": {
+    "seen": "2026-12-07",
+    "value": 2
+   }
+  },
+  "plat-baldwin-and-regal": {
+   "units": {
+    "seen": "2026-12-07",
+    "value": 3
+   }
+  },
+  "plat-bond": {
+   "units": {
+    "seen": "2026-12-07",
+    "value": 2
+   }
+  },
+  "plat-chebotarev": {
+   "units": {
+    "seen": "2026-12-07",
+    "value": 2
+   }
+  },
+  "plat-cornerstone": {
+   "units": {
+    "seen": "2026-12-07",
+    "value": 2
+   }
+  },
+  "plat-courtland-avenue": {
+   "units": {
+    "seen": "2026-12-07",
+    "value": 2
+   }
+  },
+  "plat-dziubenko": {
+   "units": {
+    "seen": "2026-12-07",
+    "value": 2
+   }
+  },
+  "plat-emanuel-unit-lot": {
+   "units": {
+    "seen": "2026-12-07",
+    "value": 2
+   }
+  },
+  "plat-kahrimanovic": {
+   "units": {
+    "seen": "2026-12-07",
+    "value": 2
+   }
+  },
+  "plat-lincoln-sinto": {
+   "units": {
+    "seen": "2026-12-07",
+    "value": 2
+   }
+  },
+  "plat-locarno": {
+   "units": {
+    "seen": "2026-12-07",
+    "value": 2
+   }
+  },
+  "plat-minnehaha-park-homes": {
+   "units": {
+    "seen": "2026-12-07",
+    "value": 2
+   }
+  },
+  "plat-palazzo-addition": {
+   "units": {
+    "seen": "2026-12-07",
+    "value": 2
+   }
+  },
+  "plat-siaz": {
+   "units": {
+    "seen": "2026-12-07",
+    "value": 2
+   }
+  },
+  "plat-wolf": {
+   "units": {
+    "seen": "2026-12-07",
+    "value": 2
+   }
+  }
+ },
  "since": "2026-12-06",
  "snapshot": {
   "city-b21m0114pdev": {
@@ -1895,7 +1998,7 @@
     "B2402977BLDR": "CO Final"
    },
    "stalledFrom": "",
-   "status": "Complete",
+   "status": "Under Construction",
    "units": 1
   },
   "plat-chernioglo-2nd-addition": {
@@ -1922,7 +2025,7 @@
    },
    "stalledFrom": "",
    "status": "Under Construction",
-   "units": 5
+   "units": 6
   },
   "plat-courtland-avenue": {
    "permits": {},
@@ -1948,7 +2051,7 @@
    },
    "stalledFrom": "",
    "status": "Under Construction",
-   "units": 3
+   "units": 4
   },
   "plat-dziubenko": {
    "permits": {},
@@ -1967,14 +2070,14 @@
     "B2412743BLDR": "CO Final"
    },
    "stalledFrom": "",
-   "status": "Complete",
+   "status": "Under Construction",
    "units": 1
   },
   "plat-garland-avenue": {
    "permits": {},
    "stalledFrom": "",
    "status": "Applied",
-   "units": 3
+   "units": 4
   },
   "plat-greeley-27th-avenue": {
    "permits": {
@@ -1991,7 +2094,7 @@
    "permits": {},
    "stalledFrom": "",
    "status": "Applied",
-   "units": 7
+   "units": 8
   },
   "plat-kahrimanovic": {
    "permits": {
@@ -2031,7 +2134,7 @@
    },
    "stalledFrom": "",
    "status": "Under Construction",
-   "units": 8
+   "units": 9
   },
   "plat-locarno": {
    "permits": {},
@@ -2141,7 +2244,7 @@
    "permits": {},
    "stalledFrom": "",
    "status": "Applied",
-   "units": 11
+   "units": 12
   },
   "plat-strong-rd": {
    "permits": {},
