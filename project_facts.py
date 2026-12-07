@@ -490,7 +490,7 @@ def site_rows(p):
         year = f"{p['landValueYear']} " if p.get("landValueYear") else ""
         rows.append(("Land value", f'{money(p["landValue"])}{per}<small class="prov">The county’s {year}assessment of the land alone, not the buildings</small>'))
     s = p.get("lastSale")
-    if isinstance(s, dict) and is_num(s.get("price")) and s["price"] > 0:
+    if len(sale_rows(p)) < 2 and isinstance(s, dict) and is_num(s.get("price")) and s["price"] > 0:
         of = s.get("of") or 1
         scope = ""
         if of > 1:
@@ -500,6 +500,48 @@ def site_rows(p):
     if p.get("zone"):
         rows.append(("Zoning", e(f"{p['zone']}{' · ' + p['zoneName'] if p.get('zoneName') else ''}")))
     return rows
+
+
+def sale_rows(p):
+    return [s for s in p.get("sales") or [] if isinstance(s, dict) and is_num(s.get("price")) and s["price"] > 0 and s.get("date")]
+
+
+def value_rows(p):
+    return [v for v in p.get("values") or [] if isinstance(v, dict) and isinstance(v.get("year"), int) and is_num(v.get("total"))]
+
+
+def parcel_history(p):
+    """The sales and assessed-value tables under The site, shown when there
+    are two or more of each (one sale stays a "Last sale" row)."""
+    out = ""
+    sales = sale_rows(p)
+    if len(sales) >= 2:
+        def scope(s):
+            of, n = s.get("of") or 1, s.get("parcels") or 1
+            return "" if of < 2 or n == of else f'<small class="prov">{"one" if n == 1 else n} of {of} parcels</small>'
+        body = "".join(f'<tr><th scope="row">{e(ap_date(s["date"]))}{scope(s)}</th><td><b class="num">${comma(round(s["price"]))}</b></td></tr>'
+                       for s in sales)
+        out += ('<div class="histbox" id="sales"><h3 class="psec__sub">Sales</h3>'
+                '<table class="ttable"><thead><tr><th scope="col">Date</th><th scope="col">Price</th></tr></thead>'
+                f'<tbody>{body}</tbody></table>'
+                '<p class="source">Sales of $1,000 or more recorded with Spokane County, whose online sales records '
+                'start in 2015.</p></div>')
+    values = value_rows(p)
+    if len(values) >= 2:
+        land = all(is_num(v.get("land")) and v["land"] <= v["total"] for v in values)
+        def cells(v):
+            t = round(v["total"])
+            if not land:
+                return f'<td><b class="num">${comma(t)}</b></td>'
+            lv = round(v["land"])
+            return f'<td>${comma(lv)}</td><td>${comma(t - lv)}</td><td><b class="num">${comma(t)}</b></td>'
+        head = ('<th scope="col">Land</th><th scope="col">Buildings</th>' if land else "") + '<th scope="col">Total</th>'
+        body = "".join(f'<tr><th scope="row">{v["year"]}</th>{cells(v)}</tr>' for v in values)
+        out += ('<div class="histbox" id="assessed"><h3 class="psec__sub">Assessed value</h3>'
+                f'<table class="ttable"><thead><tr><th scope="col">Tax year</th>{head}</tr></thead><tbody>{body}</tbody></table>'
+                '<p class="source">The county assessor’s market value for each tax year, from SCOUT. '
+                'The value for a tax year is set the year before.</p></div>')
+    return out
 
 
 def tract_figure(key, v):
@@ -815,7 +857,7 @@ def body(p, links, meta=None, built_at="", today="", extra=None):
     site = site_rows(p)
     tags = designation_tags(p, meta, today)
     site_sources = [x for x in [
-        "Spokane County Assessor" if p.get("parcelId") or (is_num(p.get("acres")) and p["acres"] > 0) or p.get("siteUse") or p.get("landValue") or p.get("lastSale") else "",
+        "Spokane County Assessor" if p.get("parcelId") or (is_num(p.get("acres")) and p["acres"] > 0) or p.get("siteUse") or p.get("landValue") or p.get("lastSale") or p.get("values") else "",
         "City of Spokane zoning" if p.get("zone") else "",
         'designated areas from the sources listed in <a href="/about#h-sources">About</a>' if tags else "",
     ] if x]
@@ -883,7 +925,7 @@ def body(p, links, meta=None, built_at="", today="", extra=None):
         spec_section("progress", "Progress", progress,
                      odds_block(p) + timeline(p) + permits_table(p) + changes_list((extra or {}).get("changes"), (extra or {}).get("since", "")),
                      extra["pace"] if extra and "pace" in extra else e(progress_summary(p, today))),
-        spec_section("site", "The site", site, tags + section_sources(site_sources), site_summary(p)),
+        spec_section("site", "The site", site, parcel_history(p) + tags + section_sources(site_sources), site_summary(p)),
         spec_section("neighborhood", "The neighborhood", hood, tract_table(p) + section_sources(hood_sources),
                      *((extra["hood"][0], extra["hood"][1]) if extra and extra.get("hood") else ("", ""))),
         news_section(p),

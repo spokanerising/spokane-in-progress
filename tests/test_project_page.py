@@ -89,7 +89,10 @@ docp["docUrl"] = "https://example.org/plans.pdf"; docp["docLabel"] = "Design rev
 # County Assessor facts (#88 phase 2) on the big project; a "before" reading on the image one.
 big.update({"siteUse": "Single-family home (2 parcels)", "siteUseWhen": "now", "landValue": 1234567,
             "landValueYear": 2026, "acres": 0.5, "lastSale": {"date": "2024-03-01", "price": 900000, "parcels": 2, "of": 3}})
-pic.update({"siteUse": "Church", "siteUseWhen": "before", "landValue": 400000, "acres": 2.0})
+pic.update({"siteUse": "Church", "siteUseWhen": "before", "landValue": 400000, "acres": 2.0,
+            "sales": [{"date": "2025-07-28", "price": 1200000, "parcels": 1, "of": 2}, {"date": "2019-02-08", "price": 85000, "parcels": 2, "of": 2}],
+            "lastSale": {"date": "2025-07-28", "price": 1200000, "parcels": 1, "of": 2},
+            "values": [{"year": 2027, "total": 900000, "land": 400000}, {"year": 2026, "total": 850000, "land": 380000}]})
 # In the news (#88 phase 5), as the build leaves it: newest first.
 big["news"] = [{"url": "https://www.inlander.com/news/spokane-rising-x", "headline": "The missing middle arrives",
                 "outlet": "The Inlander", "date": "2026-11-03", "column": True},
@@ -252,6 +255,12 @@ with sync_playwright() as pw:
     check("No grocery store within ½ mile (nearest: Huckleberry's Natural Market, 0.6 miles), a school and a park" in hood, hood)
     t = pg.locator("#site .specs").inner_text()
     check("BEFORE CONSTRUCTION" in t.upper() and "Church" in t and "$400,000 · $200,000 an acre" in t and "Last sale" not in t, t)
+    # Two or more sales and tax years: tables, not a "Last sale" row (sales and value history).
+    sales = pg.eval_on_selector_all("#sales tbody tr", "els => els.map(e => [...e.children].map(c => c.innerText.replace(/\\s+/g, ' ').trim()))")
+    check(sales == [["July 28, 2025 one of 2 parcels", "$1,200,000"], ["Feb. 8, 2019", "$85,000"]], sales)
+    vals = pg.eval_on_selector_all("#assessed tbody tr", "els => els.map(e => [...e.children].map(c => c.textContent.trim()))")
+    check(vals == [["2027", "$400,000", "$500,000", "$900,000"], ["2026", "$380,000", "$470,000", "$850,000"]], vals)
+    check("start in 2015" in pg.locator("#sales").inner_text() and "SCOUT" in pg.locator("#assessed").inner_text(), "source notes")
     frame = pg.locator(".pview__frame").bounding_box()
     pg.locator("[role=tab][data-view=satellite]").click()
     pg.wait_for_selector("#site-map canvas")
