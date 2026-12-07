@@ -28,6 +28,13 @@
   "since": "2026-12-07"
  },
  {
+  "id": "city-d26-043inct",
+  "name": "Millennium Monroe 2",
+  "ai": "A second phase of the Millennium Monroe Project to add 43 new homes to a new four-story, elevator-served, slab on grade multifamily building.",
+  "city": "A second phase of the Millennium Monroe Project to add 43 new apartment units to a new, 4-story, elevator served, slab on grade, multifamily building.",
+  "since": "2026-12-07"
+ },
+ {
   "id": "city-b25m0010pdev",
   "name": "NEPDA Mixed-Use (Apartments over Daycare)",
   "ai": "A new mixed-use podium building with a ground floor daycare facility and 3 stories of residential homes above. The building is approximately 30,000 sq. ft. and has around 30 residential homes.",

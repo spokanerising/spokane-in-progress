@@ -3116,6 +3116,12 @@
     "Pre-development conference filed (B26M0123PDEV)"
    ]
   ],
+  "city-d26-043inct": [
+   [
+    "2026-12-06",
+    "Added to the map"
+   ]
+  ],
   "conversion-126-w-sinto-ave": [
    [
     "2026-12-03",
@@ -6419,6 +6425,11 @@
    },
    "status": "Pre-Application",
    "units": null
+  },
+  "city-d26-043inct": {
+   "permits": {},
+   "status": "Applied",
+   "units": 43
   },
   "conversion-126-w-sinto-ave": {
    "permits": {},

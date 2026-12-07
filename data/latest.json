@@ -242,23 +242,6 @@
    "text": "City Council approved a Parking 2 People contract for Great Northern Flats Apartments, 29 homes in Hillyard."
   },
   {
-   "date": "2026-11-08",
-   "headline": "The Dirt: Millennium Northwest unveils another apartment building",
-   "id": "news:https://spokesman.com/stories/2026/nov/08/the-dirt-millennium-northwest-unveils-another-apar",
-   "kind": "news",
-   "link": "https://www.spokesman.com/stories/2026/nov/08/the-dirt-millennium-northwest-unveils-another-apar/",
-   "names": [
-    "Millennium Monroe - Phase 2"
-   ],
-   "outlet": "The Spokesman-Review",
-   "projects": [
-    "mfte-2002-n-monroe-st"
-   ],
-   "roundup": true,
-   "source": "news",
-   "url": "https://spokesman.com/stories/2026/nov/08/the-dirt-millennium-northwest-unveils-another-apar"
-  },
-  {
    "date": "2026-11-05",
    "homes": 4,
    "id": "predev:city-b26m0112pdev:2026-11-05",
@@ -870,15 +853,15 @@
   {
    "date": "2026-06-15",
    "homes": 43,
-   "id": "council:mfte-2002-n-monroe-st:2026-06-15:p2p",
+   "id": "council:city-d26-043inct:2026-06-15:p2p",
    "kind": "council",
-   "name": "Millennium Monroe - Phase 2",
+   "name": "Millennium Monroe 2",
    "neighborhood": "Emerson/Garfield",
    "program": "p2p",
-   "project": "mfte-2002-n-monroe-st",
+   "project": "city-d26-043inct",
    "source": "council",
-   "stage": "Pre-Application",
-   "text": "City Council approved a Parking 2 People contract for Millennium Monroe - Phase 2, 43 homes in Emerson/Garfield."
+   "stage": "Applied",
+   "text": "City Council approved a Parking 2 People contract for Millennium Monroe 2, 43 homes in Emerson/Garfield."
   },
   {
    "date": "2026-06-08",
@@ -950,26 +933,6 @@
    "source": "city",
    "stage": "Under Construction",
    "text": "First of two building permits filed for 1231 W Bolan Ave Duplexes, four homes in Latah/Hangman."
-  },
-  {
-   "date": "2026-05-31",
-   "headline": "The Dirt: New apartment building planned for Garland District",
-   "id": "news:https://spokesman.com/stories/2026/may/31/the-dirt-new-apartment-building-planned-for-garlan",
-   "kind": "news",
-   "link": "https://www.spokesman.com/stories/2026/may/31/the-dirt-new-apartment-building-planned-for-garlan/",
-   "names": [
-    "Millennium Monroe - Phase 2"
-   ],
-   "outlet": "The Spokesman-Review",
-   "projects": [
-    "mfte-2002-n-monroe-st"
-   ],
-   "roundup": true,
-   "source": "news",
-   "thread": [
-    "council:mfte-2002-n-monroe-st:2026-05-18:mfte"
-   ],
-   "url": "https://spokesman.com/stories/2026/may/31/the-dirt-new-apartment-building-planned-for-garlan"
   },
   {
    "date": "2026-05-29",
@@ -1082,16 +1045,15 @@
   {
    "date": "2026-05-18",
    "homes": 43,
-   "id": "council:mfte-2002-n-monroe-st:2026-05-18:mfte",
-   "inThread": "news:https://spokesman.com/stories/2026/may/31/the-dirt-new-apartment-building-planned-for-garlan",
+   "id": "council:city-d26-043inct:2026-05-18:mfte",
    "kind": "council",
-   "name": "Millennium Monroe - Phase 2",
+   "name": "Millennium Monroe 2",
    "neighborhood": "Emerson/Garfield",
    "program": "mfte",
-   "project": "mfte-2002-n-monroe-st",
+   "project": "city-d26-043inct",
    "source": "council",
-   "stage": "Pre-Application",
-   "text": "City Council approved a multifamily tax exemption (MFTE) contract for Millennium Monroe - Phase 2, 43 homes in Emerson/Garfield."
+   "stage": "Applied",
+   "text": "City Council approved a multifamily tax exemption (MFTE) contract for Millennium Monroe 2, 43 homes in Emerson/Garfield."
   },
   {
    "date": "2026-05-17",
@@ -2741,15 +2703,15 @@
    "neighborhood": "Hillyard",
    "stage": "Pre-Application"
   },
+  "city-d26-043inct": {
+   "homes": 43,
+   "name": "Millennium Monroe 2",
+   "neighborhood": "Emerson/Garfield",
+   "stage": "Applied"
+  },
   "conversion-126-w-sinto-ave": {
    "homes": 25,
    "name": "Fleet Building Apartments",
-   "neighborhood": "Emerson/Garfield",
-   "stage": "Pre-Application"
-  },
-  "mfte-2002-n-monroe-st": {
-   "homes": 43,
-   "name": "Millennium Monroe - Phase 2",
    "neighborhood": "Emerson/Garfield",
    "stage": "Pre-Application"
   },

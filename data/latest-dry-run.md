@@ -2,7 +2,7 @@
 
 What the Latest page (issue 242) would show for the last 30 days. Nothing on the site reads this yet.
 
-Watching since 2026-12-06. 16 posts.
+Watching since 2026-12-06. 15 posts.
 
 - 2026-12-06 · news · The Spokesman-Review: [The Dirt: Marijuana dispensary to replace Enterprise location](https://www.spokesman.com/stories/2026/dec/06/the-dirt-marijuana-dispensary-to-replace-enterpris/) → Garnet 4-Plex
 - 2026-11-29 · news · The Spokesman-Review: [The Dirt: Riverfront apartments planned near Gonzaga](https://www.spokesman.com/stories/2026/nov/29/the-dirt-riverfront-apartments-planned/) → Perry Street Fourplex
@@ -19,4 +19,3 @@ Watching since 2026-12-06. 16 posts.
 - 2026-11-11 · predev · Pre-development conference filed for Riverside Village, six homes in Balboa/South Indian Trail.
 - 2026-11-11 · council · City Council approved a multifamily tax exemption (MFTE) contract for Kendall Yards Podium, 200 homes in West Central.
 - 2026-11-11 · council · City Council approved a Parking 2 People contract for Great Northern Flats Apartments, 29 homes in Hillyard.
-- 2026-11-08 · news · The Spokesman-Review: [The Dirt: Millennium Northwest unveils another apartment building](https://www.spokesman.com/stories/2026/nov/08/the-dirt-millennium-northwest-unveils-another-apar/) → Millennium Monroe - Phase 2
