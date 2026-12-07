@@ -50,6 +50,10 @@ if os.path.exists(os.path.join(REPO, "latest.html")):   # the Latest page (issue
     # Before /admin/, whose "signed out" (401) can arrive after the next page
     # has started and be counted against it (issue 247, finding 5).
     PAGES.insert(PAGES.index(next(x for x in PAGES if x[0] == "/admin/")), ("/latest.html", "document.querySelector('main h1, main h2')"))
+# Housing Wrapped: its data written from the test copy (no images: those need the daily job).
+import wrapped  # noqa: E402
+wrapped.run(site)
+PAGES.insert(PAGES.index(next(x for x in PAGES if x[0] == "/admin/")), ("/wrapped.html", "document.querySelectorAll('#grid .wcard').length > 3"))
 
 with sync_playwright() as pw:
     b = pw.chromium.launch()

@@ -1,0 +1,76 @@
+/* Housing Wrapped's way in (wrapped-promo.js), through Jan. 15 only.
+   Loud on purpose: it's meant to look like Wrapped, not like the rest of
+   the site, in Wrapped's own navy, lime and pink. */
+.wpromo-pill, .wpromo-bubble, .wpromo-card {
+  --wgrad: linear-gradient(115deg, var(--wrapped-purple), var(--wrapped-pink) 50%, var(--wrapped-blue), var(--wrapped-purple));
+  --wfont: var(--sans);
+}
+
+/* Wide screens: a navy pill hung just left of the site menu, on the same line
+   and with the same gap as its links (wrapped-promo.js lines it up). It's
+   absolute so the header doesn't shift when it arrives. The menu's own link
+   styles (small caps, underline) are undone here. */
+.masthead__nav .wpromo-pill, .pagenav .wpromo-pill {
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  position: absolute; right: calc(100% + 18px); top: 50%; translate: 0 -50%;
+  margin: 0; padding: 3px 11px 3px 3px; border: 0; border-radius: 99px;
+  background: var(--wrapped-navy); color: var(--wrapped-pink);
+  text-decoration: none; text-transform: none; letter-spacing: 0; line-height: 1;
+  transition: transform 0.2s ease;
+}
+.wpromo-pill--mini { padding: 3px; }
+.wpromo-pill--mini .wpromo-pill__w { display: none; }
+.wpromo-pill--off { visibility: hidden; }
+.wpromo-pill:hover { transform: translateY(-1px); }
+.wpromo-pill:hover .wpromo-pill__w { text-decoration: underline; text-underline-offset: 2px; }
+.wpromo-pill:focus-visible { outline: 3px solid var(--wrapped-pink); outline-offset: 3px; }
+.wpromo-pill__y { padding: 3px 7px; border-radius: 99px; background: var(--wrapped-lime); color: var(--wrapped-navy);
+  font: 800 11px/1 var(--wfont); }
+.wpromo-pill__w { color: var(--wrapped-pink); font: 800 13px/1 var(--wfont); letter-spacing: -0.01em; }
+
+/* Phones: the story bubble, under "N projects in view" at the top of the map. */
+.wpromo-bubble { position: absolute; z-index: 3; left: 10px; top: 92px; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.wpromo-bubble__ring { display: block; width: 60px; height: 60px; padding: 3px; border-radius: 50%;
+  background: conic-gradient(var(--wrapped-purple), var(--wrapped-pink), var(--wrapped-blue), var(--wrapped-purple));
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--wrapped-navy) 35%, transparent); }
+.wpromo-bubble__ring span { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%;
+  border: 2.5px solid var(--wrapped-navy); background: var(--wrapped-navy); color: var(--wrapped-lime);
+  font: 800 12px/1 var(--wfont); letter-spacing: -0.03em; }
+.wpromo-bubble__label { padding: 2px 7px; border-radius: 99px; background: var(--wrapped-navy); color: var(--wrapped-lime);
+  font: 800 10px/1.2 var(--wfont); }
+.wpromo-bubble:focus-visible { outline: none; }
+.wpromo-bubble:focus-visible .wpromo-bubble__ring { outline: 3px solid var(--wrapped-purple); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .wpromo-bubble__ring { animation: wpromo-spin 8s linear infinite; }
+  .wpromo-bubble__ring span { animation: wpromo-spin 8s linear infinite reverse; }
+}
+@keyframes wpromo-spin { to { transform: rotate(1turn); } }
+
+/* Phones: the welcome card, once, above the tab bar. */
+.wpromo-card { position: fixed; z-index: 70; left: 12px; right: 12px; bottom: calc(76px + env(safe-area-inset-bottom));
+  margin: 0; padding: 22px 20px 18px; border-radius: 22px; overflow: hidden;
+  background: var(--wrapped-navy); color: var(--wrapped-sky);
+  box-shadow: 0 14px 44px color-mix(in srgb, var(--shadow) 45%, transparent);
+  animation: wpromo-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.wpromo-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 7px; background: var(--wgrad); }
+.wpromo-card::after { content: ""; position: absolute; z-index: -1; width: 220px; height: 220px; right: -70px; top: -90px; border-radius: 50%;
+  background: color-mix(in srgb, var(--wrapped-pink) 22%, transparent); }
+.wpromo-card { isolation: isolate; }
+.wpromo-card p { margin: 0; }
+.wpromo-card__k { display: inline-block; padding: 5px 10px; border-radius: 99px; background: var(--wrapped-lime); color: var(--wrapped-navy);
+  font: 800 10px/1 var(--wfont); letter-spacing: 0.06em; text-transform: uppercase; }
+.wpromo-card__hed { margin: 12px 0 8px; color: var(--wrapped-lime); font: 800 25px/1.02 var(--wfont); letter-spacing: -0.04em; text-wrap: balance; }
+.wpromo-card__hed b { color: var(--wrapped-pink); }
+.wpromo-card__s { font: 500 15px/1.4 var(--sans); }
+.wpromo-card__r { display: flex; gap: 10px; margin-top: 16px !important; }
+.wpromo-card__go, .wpromo-card__no { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 99px;
+  font: 800 14px var(--wfont); letter-spacing: -0.02em; text-decoration: none; cursor: pointer; }
+.wpromo-card__go { background: var(--wgrad); color: var(--wrapped-navy); border: 0; }
+.wpromo-card__no { background: transparent; color: var(--wrapped-sky); border: 2px solid var(--wrapped-sky); }
+.wpromo-card__x { position: absolute; right: 8px; top: 14px; width: 44px; height: 44px; display: grid; place-items: center;
+  border: 0; background: transparent; color: var(--wrapped-sky); cursor: pointer; }
+.wpromo-card__x svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.wpromo-card :focus-visible { outline: 3px solid var(--wrapped-lime); outline-offset: 2px; }
+@keyframes wpromo-in { from { opacity: 0; transform: translateY(24px) scale(0.96); } }
+@media (prefers-reduced-motion: reduce) { .wpromo-card { animation: none; } }

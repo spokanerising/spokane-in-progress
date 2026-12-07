@@ -146,7 +146,19 @@
     "heat-5": { "value": "#b4472b", "use": "Summer heat: much hotter." },
     "inc-mfte":    { "value": "#1f4f8f", "use": "Incentive tags and Stats bars (issue 139): MFTE, every term. Paper-colored text on it."},
     "inc-p2p":     { "value": "#2f7a45", "use": "Incentive tags and Stats bars: Parking 2 People."},
-    "inc-conversion": { "value": "#a0567f", "use": "Incentive tags and Stats bars: Commercial Conversion. The three stay clear of the warm-to-violet stages."}
+    "inc-conversion": { "value": "#a0567f", "use": "Incentive tags and Stats bars: Commercial Conversion. The three stay clear of the warm-to-violet stages."},
+    "wrapped-navy":     { "value": "#0b1d3a", "use": "Housing Wrapped (/wrapped): slide backgrounds, paper text on them. Each slide pairs one with a pop color. The same in dark mode: the slides are their own world."},
+    "wrapped-teal":     { "value": "#0b5a6e", "use": "Housing Wrapped: slide background."},
+    "wrapped-violet":   { "value": "#3b2470", "use": "Housing Wrapped: slide background."},
+    "wrapped-rust":     { "value": "#93300f", "use": "Housing Wrapped: slide background."},
+    "wrapped-forest":   { "value": "#17533a", "use": "Housing Wrapped: slide background."},
+    "wrapped-plum":     { "value": "#5c1f45", "use": "Housing Wrapped: slide background."},
+    "wrapped-lime":     { "value": "#d7f36b", "use": "Housing Wrapped: pop color for big numbers, shapes and highlighted bars, 4.4:1 or better on every slide background."},
+    "wrapped-pink":     { "value": "#ffa8cf", "use": "Housing Wrapped: pop color."},
+    "wrapped-gold":     { "value": "#ffc94a", "use": "Housing Wrapped: pop color."},
+    "wrapped-sky":      { "value": "#97dcf0", "use": "Housing Wrapped: pop color."},
+    "wrapped-purple":   { "value": "#8f63ff", "use": "Housing Wrapped's way in (wrapped-promo.css): the purple-pink-blue gradient on the header pill, story bubble and welcome card, with the pink above. Ink text on it."},
+    "wrapped-blue":     { "value": "#4fb3ff", "use": "Housing Wrapped's way in: the gradient's blue end."}
   },
 
   "stages": [

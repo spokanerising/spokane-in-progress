@@ -202,6 +202,26 @@ if (!document.getElementById("map") && !document.getElementById("dek")) {   // #
   } catch (e) { /* older browsers just load pages as before */ }
 })();
 
+// Housing Wrapped's way in (wrapped-promo.js): the header pill, and on phones
+// the welcome card and story bubble. Loaded only through WRAPPED_UNTIL
+// (Pacific time; keep in step with wrapped.py PROMO_END), so after that every
+// page is back to normal with no code left running.
+(() => {
+  const WRAPPED_UNTIL = "2027-01-15";
+  try {
+    const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
+    if (today > WRAPPED_UNTIL || /^\/(wrapped|admin)/.test(location.pathname) || window.__SIP_NO_PROMO) return;
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "/wrapped-promo.css";
+    document.head.append(css);
+    const js = document.createElement("script");
+    js.src = "/wrapped-promo.js";
+    js.defer = true;
+    document.head.append(js);
+  } catch (e) { /* no way in, no harm */ }
+})();
+
 // (pagereveal is caught in the theme-boot line in each page's head.)
 // A page change that's cut short (a quick second click, Back mid-fade) ends its
 // transition early; that's expected, not an error worth reporting.
