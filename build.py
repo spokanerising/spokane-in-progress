@@ -1486,6 +1486,8 @@ def main():
     def soft(step, fn, *args):
         return soft_step(step, fn, args, projects, previous_by_id, warnings)
 
+    # Blank descriptions again, now that edits and merges may have added permits (accela.py).
+    soft("Blank descriptions from permits", accela.fill_descriptions, projects, exports)
     soft("Tidying names and addresses", display_tidy.polish, projects)
     # City descriptions rewritten into clean sentences by an open model on
     # Cloudflare Workers AI, every rewrite checked first (describe_ai.py, issue 204).

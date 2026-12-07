@@ -262,6 +262,65 @@ def fill(projects, exports):
     return n
 
 
+HOUSING_WORDS = re.compile(r"\b(?:units?|apartments?|dwellings?|homes?|townho\w*|residential|multi-?family|\w*plex(?:es)?"
+                           r"|condo\w*|ADUs?)\b", re.I)
+NOT_NEW_HOMES = re.compile(r"\b(?:alteration|remodel|renovat\w*|repair|tenant improvement|deck|retaining wall)\b", re.I)
+BARE_PERMIT = re.compile(r"^[A-Z]\d{7}$")   # the monthly reports' "B2601077", which the exports call B2601077BLDC
+
+
+def description_from(recs):
+    """A blank project's description from its permits' exported text: the
+    building permits that are about homes, joined with " / " in permit order
+    as build.py joins the city's own (display_tidy makes each a sentence), else
+    the newest pre-development meeting or SEPA review about homes, else the
+    first building permit's text as fill() does. None if nothing fits."""
+    usable = [r for r in recs if len(r.get("description") or "") > 25 and r.get("type") not in INCENTIVE_TYPES]
+    housing = [r for r in usable if HOUSING_WORDS.search(r["description"]) and not NOT_NEW_HOMES.match(r["description"])]
+    buildings = [r for r in housing if r.get("type") in BUILDING_TYPES]
+    # Townhouses on unit lots get a commercial permit per building and a
+    # residential one per home; the building permits alone say it once.
+    buildings = [r for r in buildings if r.get("type") != "Residential Building Permit"] or buildings
+    if buildings:
+        return " / ".join(dict.fromkeys(tidy(r["description"]) for r in sorted(buildings, key=lambda r: r.get("id", ""))[:12]))
+    if housing:
+        return tidy(max(housing, key=lambda r: r.get("date", ""))["description"])
+    main = next(iter(sorted(usable, key=lambda r: (r.get("type") not in BUILDING_TYPES, r.get("date", "")))), None)
+    return tidy(main["description"]) if main else None
+
+
+def fill_descriptions(projects, exports):
+    """Blank descriptions still left after your edits and merges (which can
+    add permits), from the exports; fill() has already tried the plain way.
+    Permits match exactly, or by the bare number the monthly reports use; a
+    project with no matching permit tries the exports at its exact address.
+    A description you cleared stays clear."""
+    import candidates
+    by_base, by_address = {}, {}
+    for k, r in exports.items():
+        by_base.setdefault(k[:8], []).append(r)
+        a = candidates.address_key(r.get("address"))
+        if a:
+            by_address.setdefault(a, []).append(r)
+    n = 0
+    for p in projects:
+        if (p.get("description") or "").strip() or "description" in (p.get("edited") or []):
+            continue
+        ids = list(p.get("permitNumbers") or []) + [x.get("id") for x in p.get("permits") or [] if x.get("id")]
+        recs = []
+        for x in ids:
+            for r in [exports[x]] if x in exports else by_base.get(x, []) if BARE_PERMIT.match(x) else []:
+                if r not in recs:
+                    recs.append(r)
+        text = description_from(recs)
+        if not text:
+            key = candidates.address_key(p.get("address"))
+            text = description_from(by_address.get(key, [])) if key else None
+        if text:
+            p["description"] = text
+            n += 1
+    return n
+
+
 # ---------------------------------------------------------------------------
 # Incentive applications (issue 158, phase 3): "Applied" tags.
 #
