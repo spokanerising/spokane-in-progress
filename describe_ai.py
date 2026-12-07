@@ -4,7 +4,8 @@ An open model (Llama or Qwen) on Cloudflare Workers AI rewrites each
 description that the build added automatically, following the house style
 in PROMPT. Every rewrite has to pass `check()`: the same numbers as the
 city's text, no new name, no sales words, a sane length. A rewrite that
-fails is never used; the rules-only text from display_tidy.py stays.
+fails gets one second try, told why (second_try()); if that fails too it
+is never used, and the rules-only text from display_tidy.py stays.
 
 The daily build calls `apply()` right after display_tidy.polish (phase 1):
 a usable rewrite becomes the project's `description`, and the rules-only
@@ -402,7 +403,7 @@ def rewrite(p, model, cache, ask=cloudflare, budget=None):
         r = cache[k]
         r["output"] = finish(r["output"])
         r["reason"] = check(source, r["output"], name, r.get("name"), p.get("address"))   # the checks may have changed since
-        return r
+        return second_try(p, model, r, ask, budget)
     if budget is not None:
         if budget[0] <= 0:
             raise Stop(LIMIT)
@@ -413,6 +414,17 @@ def rewrite(p, model, cache, ask=cloudflare, budget=None):
         raise
     except Exception as e:  # one bad answer never stops the run
         return {"model": model, "source": source, "output": "", "name": None, "reason": f"error: {e}"}
+    reply, text, suggested, reason = answer(p, reply)
+    entry = {"model": model, "prompt": PROMPT_VERSION, "source": source, "projectName": name,
+             "raw": reply.strip()[:600], "output": text, "name": suggested, "reason": reason,
+             "at": datetime.date.today().isoformat()}
+    cache[k] = entry
+    return second_try(p, model, entry, ask, budget)
+
+
+def answer(p, reply):
+    """The model's reply → (reply, text, suggested name, reason it can't be used or None)."""
+    source, name = p["description"].strip(), (p.get("name") or "").strip()
     reply = reply if isinstance(reply, str) else ""
     suggested, text = parse(reply)
     text = finish(text)
@@ -422,12 +434,52 @@ def rewrite(p, model, cache, ask=cloudflare, budget=None):
     # Anthony hasn't edited it (Dec. 1 naming rule).
     if suggested and (not looks_like_address(name) or "name" in (p.get("edited") or [])):
         suggested = None
-    entry = {"model": model, "prompt": PROMPT_VERSION, "source": source, "projectName": name,
-             "raw": reply.strip()[:600], "output": text, "name": suggested,
-             "reason": check(source, text, name, suggested, p.get("address")),
-             "at": datetime.date.today().isoformat()}
-    cache[k] = entry
-    return entry
+    return reply, text, suggested, check(source, text, name, suggested, p.get("address"))
+
+
+def feedback(reason):
+    """What to tell the model when its first rewrite failed a check."""
+    fmt = " Answer in the same two lines. You may use up to 50 words if you need them to keep every fact."
+    if reason.startswith("dropped number"):
+        return (f"Your rewrite left out facts. These numbers from the city's text are missing: {reason[15:]}. "
+                "Every number is a fact (stories, height, floor area, homes, buildings). Rewrite it again with all of them, "
+                "as words or numerals by the style rules." + fmt)
+    if reason.startswith("added number"):
+        return (f"Your rewrite added numbers that are not in the city's text: {reason[13:]}. "
+                "Rewrite it again with only the city's numbers." + fmt)
+    if reason.startswith(("added word", "word not allowed")):
+        word = reason.split(":", 1)[1].strip()
+        return f"Your rewrite says {word}, which the rules don't allow for this text. Rewrite it again without it." + fmt
+    return f"Your rewrite can't be used ({reason}). Rewrite it again, following every rule." + fmt
+
+
+def second_try(p, model, r, ask, budget):
+    """One more call when a rewrite fails a check (not a failed call): the
+    model sees its answer and the reason, and tries again. Every check
+    still applies, and each rewrite gets one second try at most. Only in
+    runs with a call budget (the build and the dry run), out of that budget."""
+    reason = r.get("reason")
+    if (not reason or reason.startswith("error") or r.get("retried") or not r.get("raw")
+            or budget is None or budget[0] <= 0):
+        return r
+    budget[0] -= 1
+    msgs = messages(model, (p.get("name") or "").strip(), p["description"].strip()) + [
+        {"role": "assistant", "content": r["raw"]}, {"role": "user", "content": feedback(reason)}]
+    try:
+        reply = ask(model, msgs)
+    except Stop:
+        budget[0] += 1     # not spent; asked again on a day Cloudflare says yes
+        raise
+    except Exception:  # noqa: BLE001 - a failed second try leaves the first rejection
+        return r
+    r["retried"] = True
+    reply, text, suggested, why = answer(p, reply)
+    if why:
+        r.update(retryOutput=text, retryReason=why)
+    else:
+        r.update(firstOutput=r["output"], firstReason=reason, raw=reply.strip()[:600], output=text,
+                 name=suggested, reason=None, at=datetime.date.today().isoformat())
+    return r
 
 
 # ---------------------------------------------------------------- the build

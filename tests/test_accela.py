@@ -125,6 +125,26 @@ check(b["units"] is None, "two buildings' counts aren't added up")
 check(c["units"] == 9 and c["description"] == "Typed by hand.", "one building's count; a description isn't replaced")
 check(d["units"] == 12 and d["description"].startswith("New 3 story 9 unit"), "a number on the map stays; a blank description is filled")
 
+# --- blank descriptions left after edits and merges: bare report numbers, exact address ---------
+exports2 = {
+    "B2503736BLDC": rec("Commercial Building New", "Kodiak", "New 3 story townhouses with 3 dwelling units. ** All trade permits to be pulled separately", rid="B2503736BLDC"),
+    "B2503737BLDC": rec("Commercial Building New", "Kodiak", "New 3 story townhouses with 4 dwelling units.", rid="B2503737BLDC"),
+    "B2503738BLDR": rec("Residential Building Permit", "Kodiak", "New 2 Bedroom attached townhouse with attached garage", rid="B2503738BLDR"),
+    "B2503741BLDR": rec("Residential Building Permit", "x", "Alteration to Dwelling Unit - cosmetic renovation throughout", rid="B2503741BLDR"),
+    "B2319559BLDC": rec("Commercial Building New", "Bldg A", "New 3 Story apartment building. 12 Units", rid="B2319559BLDC", address="516 W CORA AVE, BLDG A"),
+}
+projects = [
+    {"id": "k", "permits": [{"id": "B2503736"}, {"id": "B2503737"}, {"id": "B2503738"}, {"id": "B2503741"}], "description": ""},
+    {"id": "c", "address": "516 W Cora Ave", "permits": [{"id": "B2605532ELEC"}], "description": ""},
+    {"id": "x", "address": "516 W Cora Ave", "permits": [], "description": "", "edited": ["description"]},
+    {"id": "y", "address": "1 N Nowhere St", "permits": [], "description": ""},
+]
+check(accela.fill_descriptions(projects, exports2) == 2, "two filled")
+k, c, x, y = projects
+check(k["description"] == "New 3 story townhouses with 3 dwelling units. / New 3 story townhouses with 4 dwelling units.", k["description"])
+check(c["description"].startswith("New 3 Story apartment building. 12 Units"), "by exact address when no permit matches")
+check(x["description"] == "" and y["description"] == "", "a cleared description stays clear; no match, no text")
+
 # --- the weekly report's 0 for a permit that carries on another's work ---------------------------
 import build
 with open("units.csv", "w", newline="") as handle:

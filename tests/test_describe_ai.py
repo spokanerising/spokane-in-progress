@@ -172,7 +172,8 @@ check(ps[0]["description"] == "A new sixplex apartment building." and ps[0]["des
 check(ps[0]["name"] == "Cook St 6-Plex", "a clear name replaces an address-only name")
 check(ps[1]["description"] == "My words." and "descriptionCity" not in ps[1], "your description always wins")
 check(ps[2]["description"] == "New 2 story 4-Unit Townhome." and "descriptionCity" not in ps[2], "a rejected rewrite keeps the city text")
-check(ps[3]["description"].startswith("A two-lot") and len(sent) == 3, "the plat sentence is never sent")
+check(ps[3]["description"].startswith("A two-lot") and len(sent) == 4 and sent[2].startswith("Your rewrite left out facts"),
+      "the plat sentence is never sent; the rejected rewrite gets one second try")
 check(ps[4]["name"] == "3 W Elm St" and ps[4]["description"] == "A new two-story building with four homes.", "your name stays even when the model offers one")
 
 # Next build: everything from the cache, nothing sent, even without a key.
@@ -234,5 +235,38 @@ check(C("New 2 story duplex.", "A new duplex.") == "dropped number 2", "stories 
 check(C("New 3 story building, 2000 sq ft.", "A new three-story building.") == "dropped number 2000", "square footage isn't a year")
 check(C("New building, 1 bathroom per unit.", "A new building.") == "dropped number 1", "a digit 1 still counts")
 check(C("New 4-unit building.", "A new building.") == "dropped number 4", "unit count dropped")
+
+# A rewrite that fails a check gets one second try, told why; every check still applies.
+nodo = {"id": "n", "name": "NODO Normandie", "autoAdded": True,
+        "description": "New 3 story building with 24 units. New 4 story building with 40 units."}
+tries = []
+def fixer(model, msgs):
+    tries.append(msgs)
+    if len(tries) == 1:
+        return "NAME: none\nTEXT: Two new buildings with 24 and 40 homes."
+    return "NAME: none\nTEXT: Two new buildings: a three-story one with 24 homes and a four-story one with 40."
+c2 = {}
+r = D.rewrite(nodo, "m", c2, fixer, budget=[5])
+check(r["reason"] is None and r["output"].startswith("Two new buildings: a three-story") and r["retried"]
+      and r["firstReason"] == "dropped number 3, 4", r)
+check(tries[1][-2] == {"role": "assistant", "content": "NAME: none\nTEXT: Two new buildings with 24 and 40 homes."}
+      and "3, 4" in tries[1][-1]["content"], "the second try sees its answer and the reason")
+D.rewrite(nodo, "m", c2, fixer, budget=[5])
+check(len(tries) == 2, "a fixed rewrite comes from the cache")
+tries.clear()
+c3 = {}
+bad = lambda m, msgs: (tries.append(1), "NAME: none\nTEXT: Two new buildings with 24 and 40 homes.")[1]
+r = D.rewrite(nodo, "m", c3, bad, budget=[5])
+check(r["reason"] == "dropped number 3, 4" and r["retried"] and r["retryReason"] and len(tries) == 2, r)
+D.rewrite(nodo, "m", c3, bad, budget=[5])
+check(len(tries) == 2, "one second try per rewrite, ever")
+tries.clear()
+c4 = {}
+r = D.rewrite(nodo, "m", c4, bad, budget=[1])
+check(len(tries) == 1 and not r.get("retried"), "no second try without budget")
+D.rewrite(nodo, "m", c4, bad, budget=[1])
+check(len(tries) == 2 and c4[next(iter(c4))]["retried"], "an old rejection gets its second try on a later run")
+check(D.rewrite(nodo, "m", {}, bad)["reason"] and len(tries) == 3, "no second try outside a budgeted run")
+check("single-family" in D.feedback("added word: 'single-family'"), D.feedback("added word: 'single-family'"))
 
 print(f"test_describe_ai: {ok} checks passed")
