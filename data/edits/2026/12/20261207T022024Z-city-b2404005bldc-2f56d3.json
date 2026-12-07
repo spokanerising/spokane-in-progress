@@ -1,0 +1,22 @@
+{
+  "project": "city-b2404005bldc",
+  "permits": [
+    "B2404005BLDC",
+    "B2618874MECH",
+    "B2618875MECH",
+    "B2618879MECH",
+    "B2618884MECH"
+  ],
+  "at": "2026-12-07T02:20:24Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "newsApproved": [
+      "https://spokesman.com/stories/2025/jul/10/developer-jordan-tampien-faces-foreclosure-of-bric"
+    ]
+  },
+  "was": {
+    "newsApproved": []
+  },
+  "unset": [],
+  "note": "Included news link: Developer Jordan Tampien faces foreclosure of Brick West Brewing"
+}
