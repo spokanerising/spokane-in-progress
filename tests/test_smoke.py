@@ -48,6 +48,10 @@ if os.path.exists(os.path.join(REPO, "latest.html")):   # the Latest page (issue
         if os.path.exists(os.path.join(REPO, f)):
             shutil.copy(os.path.join(REPO, f), site)
     PAGES.append(("/latest.html", "document.querySelector('main h1, main h2')"))
+# Housing Wrapped: its data written from the test copy (no images: those need the daily job).
+import wrapped  # noqa: E402
+wrapped.run(site)
+PAGES.append(("/wrapped.html", "document.querySelectorAll('#grid .wcard').length > 3"))
 
 with sync_playwright() as pw:
     b = pw.chromium.launch()

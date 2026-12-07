@@ -493,6 +493,11 @@ def needed(root=ROOT):
                if os.path.isdir(os.path.join(root, "p", p["id"])) and not os.path.exists(card_path(p, root)))
     todo += len(area_targets(root)[0])
     try:
+        import wrapped
+        todo += len(wrapped.missing(root))
+    except Exception:
+        pass
+    try:
         have = json.load(open(os.path.join(root, "data", "site-card.json"))).get("inputs")
     except (OSError, ValueError):
         have = None
@@ -529,10 +534,18 @@ def run(root=ROOT, redraw_all=False, site_card=True, origin=None):
                 os.remove(old)
                 removed += 1
     print(f"Cards: {len(todo)} project and {len(area)} area/Stats cards drawn, {removed} old removed.")
+    # Housing Wrapped's images, then its data and pages again, now pointing at them.
+    wrapped_warn = []
+    try:
+        import wrapped
+        wrapped.draw(root, redraw_all)
+        wrapped.run(root)
+    except Exception as err:
+        wrapped_warn.append(f"Housing Wrapped images not drawn: {err}")
 
     import pages
     import prerender
-    warnings = pages.write_all(projects, root, origin or pages.ORIGIN, data.get("totals"))
+    warnings = pages.write_all(projects, root, origin or pages.ORIGIN, data.get("totals")) + wrapped_warn
     try:
         prerender.write(root, data)   # Stats' share tags point at its new card
     except Exception as err:

@@ -53,6 +53,7 @@ import stage_odds
 import stalls
 import changes
 import latest
+import wrapped
 import plats
 import houses
 import incentives
@@ -1614,6 +1615,9 @@ def main():
     # The Latest page's feed (latest.py, issue 242): data/latest.json and
     # data/latest.xml (RSS); held-back updates become build notes for /admin/.
     soft("Latest feed", latest.run, projects)
+    # Housing Wrapped (/wrapped): data/wrapped.json and a page per
+    # neighborhood. cards.py draws the share images after the build.
+    soft("Housing Wrapped", wrapped.run, ".")
     # The numbers and terms on the home page, Stats and the Glossary, for
     # readers and crawlers without JavaScript (see prerender.py). Before the
     # pages, which write the sitemap's dates.

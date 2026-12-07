@@ -1,0 +1,113 @@
+"""Housing Wrapped (wrapped.py, wrapped.js): the year's numbers, that they
+match Stats, the neighborhood pages, and the story player."""
+import json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from harness import make_site, wire, load_data, SITE, REPO
+sys.path.insert(0, REPO)
+import prerender  # noqa: E402
+import wrapped  # noqa: E402
+
+ok = 0
+def check(cond, msg):
+    global ok
+    if not cond:
+        raise AssertionError(msg)
+    ok += 1
+
+Y = wrapped.YEAR
+def proj(pid, units, hood, status="Applied", since="", ms=()):
+    return {"id": pid, "name": pid.title(), "units": units, "neighborhoodCouncil": hood, "status": status,
+            "statusUpdated": since, "milestones": [{"date": d, "label": l} for d, l in ms], "permits": [], "lat": 47.66, "lng": -117.4}
+
+# ---- which steps a project took this year -------------------------------------
+P = [proj("a", 100, "Logan", ms=[(f"{Y}-02-01", "Pre-development conference filed"), (f"{Y}-05-01", "Building permit filed")]),
+     proj("b", 40, "Logan", "Under Construction", f"{Y}-07-01", [(f"{Y - 1}-03-01", "First of 2 building permits filed")]),
+     proj("c", 12, "Hillyard", "Complete", f"{Y}-03-01"),
+     proj("d", 30, "Hillyard", "Under Construction", f"{Y - 1}-07-01"),          # started last year: no step
+     proj("e", 8, "Hillyard", ms=[(f"{Y - 1}-12-01", "Pre-development conference filed")])]
+check(wrapped.steps(P[0]) == {"proposed": f"{Y}-02-01", "filed": f"{Y}-05-01"}, "proposed and filed in the year")
+check(wrapped.steps(P[1]) == {"started": f"{Y}-07-01"}, "started; its permit was filed last year")
+check(wrapped.steps(P[2]) == {"finished": f"{Y}-03-01"}, "finished")
+check(wrapped.steps(P[3]) == {} and wrapped.steps(P[4]) == {}, "last year's steps don't count")
+fx = wrapped.facts(P)
+check(fx["moved"]["homes"] == 152 and fx["moved"]["projects"] == 3, f"homes count once a project: {fx['moved']}")
+check([h["name"] for h in fx["hoods"]] == ["Logan", "Hillyard"] and fx["hoods"][0]["homes"] == 140, "neighborhoods ranked by homes")
+check(fx["hoods"][0]["proposed"] == 100 and fx["hoods"][0]["started"] == 40, "each step's homes")
+check(fx["biggest"]["proposed"]["id"] == "a" and fx["biggest"]["finished"]["id"] == "c", "the biggest at each step")
+check(wrapped.nth(3) == "third" and wrapped.nth(17) == "17th" and wrapped.num(4) == "four", "house style: ordinals and numbers")
+
+# ---- the city's numbers match Stats ---------------------------------------------
+data = load_data()
+totals = json.load(open(os.path.join(REPO, "data", "housing-totals.json")))["reports"]
+target = json.load(open(os.path.join(REPO, "data", "housing-target.json")))
+peers = json.load(open(os.path.join(REPO, "data", "peer-permits.json")))
+fx = wrapped.facts(data["projects"], data.get("totals"), totals, target, peers)
+c = fx["city"]
+if c:
+    # stats.js targetSection: the latest report, perYear, pace and pct.
+    month = sorted(k for k in totals if k.startswith(str(Y)))[-1]
+    now = totals[month]["permitted"][str(Y)]["Totals"]
+    per_year = round(target["units"] / (target["to"] - target["from"]))
+    pace = round(per_year * int(month[5:]) / 12)
+    check(c["permitted"] == now and c["target"]["pace"] == pace and c["target"]["pct"] == round(100 * now / pace), "permits and pace match Stats")
+    check(c["occupied"] == (totals[month].get("occupied") or {}).get("Totals"), "move-ins match Stats")
+city = data["totals"]["city"]
+check(fx["building"] == prerender.in_stages(city, ["Under Construction"]), "under construction matches Stats and the home page")
+check(fx["pipeline"] == prerender.in_stages(city, prerender.PIPELINE), "the pipeline matches Stats and the home page")
+
+# ---- the cards ------------------------------------------------------------------
+cards = wrapped.cards_for(fx, {"features": []})
+check(len(cards) >= 5, f"city cards: {[k for k, *_ in cards]}")
+for key, html, alt, wide in cards:
+    text = re.sub(r"<[^>]+>", " ", html)
+    check(not re.search(r"\b(N/A|Unknown|TBD|undefined|None|nan)\b", text), f"{key}: no filler or blanks")
+    check(alt.startswith(f"Housing Wrapped {Y}:") and "None" not in alt, f"{key}: alt text")
+    check(not re.search(r"#[0-9a-fA-F]{6}", html), f"{key}: colors come from brand.css")
+    check("!" not in text, f"{key}: no exclamation points")
+
+# ---- the page, its neighborhood pages and the story ---------------------------------
+site, _ = make_site(with_facts=False)
+os.makedirs(os.path.join(site, "data"), exist_ok=True)
+for f in ("housing-totals.json", "housing-target.json", "peer-permits.json"):
+    if os.path.exists(os.path.join(REPO, "data", f)):
+        __import__("shutil").copy(os.path.join(REPO, "data", f), os.path.join(site, "data", f))
+s = wrapped.run(site)
+check(s["hoods"] and os.path.exists(os.path.join(site, "wrapped", s["hoods"][0]["key"], "index.html")), "a page per neighborhood")
+first = s["hoods"][0]
+page = open(os.path.join(site, "wrapped", first["key"], "index.html")).read()
+check(f'data-hood="{first["key"]}"' in page and f'/wrapped/{first["key"]}/' in page, "the neighborhood page picks its card and its own address")
+check("og-card.png" in page, "no image yet: the site's card stands in")
+check(all("image" not in x for x in s["cards"] + s["hoods"]), "no image address until it's drawn")
+check('<!--pre:wrapped-card-->' in prerender.fill(open(os.path.join(REPO, "wrapped.html")).read(), {"wrapped-card": wrapped.main_tags(site, s)}),
+      "the main page's share tags fill in")
+
+from playwright.sync_api import sync_playwright  # noqa: E402
+with sync_playwright() as pw:
+    b = pw.chromium.launch()
+    pg = b.new_page(viewport={"width": 390, "height": 844})
+    problems = []
+    pg.on("pageerror", lambda e: problems.append(str(e)))
+    wire(pg, site)
+    pg.goto(SITE + "/wrapped.html")
+    pg.wait_for_function("document.querySelectorAll('#grid .wcard').length > 3")
+    check(pg.evaluate("document.querySelectorAll('#hood-pick option').length") == len(s["hoods"]) + 1, "every neighborhood in the picker")
+    pg.click("#play")
+    check(pg.is_visible("#story") and pg.evaluate("document.querySelector('#story-stage .wcard--intro') !== null"), "Play opens the story at the start")
+    n = pg.evaluate("document.querySelectorAll('#story-bars span').length")
+    check(n == len(s["cards"]) + 1, "a bar per slide, and the neighborhood picker last")
+    for _ in range(n - 1):
+        pg.keyboard.press("ArrowRight")
+    check(pg.evaluate("document.querySelector('#story-stage .wcard--outro') !== null"), "the last slide picks a neighborhood")
+    pg.click("#story-stage .wpill >> nth=0")
+    check(pg.evaluate("document.querySelector('#story-stage .wcard--hood') !== null"), "picking one plays its card")
+    pg.click("#story-pause")
+    check(pg.evaluate("document.getElementById('story').classList.contains('paused')"), "pause")
+    pg.keyboard.press("Escape")
+    check(not pg.is_visible("#story"), "Escape closes the story")
+    pg.select_option("#hood-pick", first["key"])
+    check(pg.evaluate("document.querySelector('#hood-one .wcard--hood') !== null") and pg.url.endswith(f"/wrapped/{first['key']}/"),
+          "picking a neighborhood on the page shows its card")
+    check(not problems, f"no script errors: {problems}")
+    b.close()
+
+print(f"ok   {ok} checks passed")

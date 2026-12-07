@@ -87,7 +87,8 @@ check(os.path.getmtime(os.path.join(root, "og-card.png")) == site_mtime, "site c
 old_path = cards.card_path(few[0], root)
 few[0]["units"] = (few[0].get("units") or 0) + 7
 json.dump({"stages": data["stages"], "projects": few}, open(os.path.join(root, "projects.json"), "w"))
-check(cards.needed(root) == (1, True), f"a changed card and site card are noticed {cards.needed(root)}")
+import wrapped  # noqa: E402  (its cards count the homes too, so they change with it)
+check((cards.needed(root)[0] - len(wrapped.missing(root)), cards.needed(root)[1]) == (1, True), f"a changed card and site card are noticed {cards.needed(root)}")
 cards.run(root, origin="https://example.test")
 new_path = cards.card_path(few[0], root)
 check(new_path != old_path and os.path.isfile(new_path) and not os.path.exists(old_path), "replaced card")

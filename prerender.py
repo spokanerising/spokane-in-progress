@@ -55,7 +55,8 @@ LICENSE = "https://creativecommons.org/licenses/by/4.0/"
 PAGES = {"/": ["home-lede", "home-stamp"],
          "/stats": ["stats-dek", "stats-stats", "stats-flow", "stats-type", "stats-hood"],
          "/glossary": ["glossary-jumps", "glossary-list"],
-         "/latest": ["latest-card"]}
+         "/latest": ["latest-card"],
+         "/wrapped": ["wrapped-card"]}
 MARK = re.compile(r"<!--pre:([a-z-]+)-->(.*?)<!--/pre:\1-->", re.S)
 
 e = F.e
@@ -277,6 +278,11 @@ def blocks(data, gloss, root="."):
 
     out["stats-card"] = stats_card(projects, totals, root)
     out["latest-card"] = latest_card(projects, root)
+    try:   # Housing Wrapped's share tags: its own picture once cards.py has drawn it
+        import wrapped
+        out["wrapped-card"] = wrapped.main_tags(root)
+    except Exception:
+        pass
     out["ld-dataset"] = ld(dataset(projects, built))
     out.update(glossary_blocks(gloss))
     return out

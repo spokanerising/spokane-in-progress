@@ -41,7 +41,7 @@ pages.write_all(_data["projects"], REPO, "https://projects.spokanerising.com", _
 prerender.write(REPO, _data)
 
 ORIGIN = "https://projects.spokanerising.com"
-TOP = {"/": "index.html", "/latest": "latest.html", "/stats": "stats.html", "/about": "about.html", "/glossary": "glossary.html", "/privacy": "privacy.html"}
+TOP = {"/": "index.html", "/latest": "latest.html", "/wrapped": "wrapped.html", "/stats": "stats.html", "/about": "about.html", "/glossary": "glossary.html", "/privacy": "privacy.html"}
 
 ok, problems = 0, []
 def check(cond, msg):
@@ -76,7 +76,7 @@ for url, lastmod in entries:
         check(False, f"{where}: no file {rel}")
         continue
     text = read(rel)
-    if path in ("/", "/stats", "/glossary"):
+    if path in ("/", "/stats", "/glossary", "/wrapped"):
         text = prerender.fill(text, blocks)
     if lastmod:
         check(re.match(r"^\d{4}-\d{2}-\d{2}$", lastmod) and lastmod <= tomorrow, f"{where}: lastmod {lastmod}")

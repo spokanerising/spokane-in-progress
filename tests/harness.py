@@ -59,7 +59,8 @@ def h(s, n):
 SITE_FILES = ["index.html", "brand.css", "stages.js", "about.html", "stats.html", "glossary.html", "privacy.html", "app.js", "about.js", "stats.js", "styles.css", "share.js", "numbers.js", "freshness.js", "og-card.png", "robots.txt", "styleguide.html",
               "404.html", "glossary.js", "glossary.json", "favicon.ico", "favicon.svg", "apple-touch-icon.png", "site.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png",
               "install.js", "sw.js", "oops.js", "chartdata.js", "chart-builder.js", "theme.js", "page.js", "page.css",
-              "notfound.js", "chart-notes-editor.js", "latest.html", "latest.js"]
+              "notfound.js", "chart-notes-editor.js", "latest.html", "latest.js",
+              "wrapped.html", "wrapped.js", "wrapped.css"]
 
 
 def make_site(with_facts=True):
