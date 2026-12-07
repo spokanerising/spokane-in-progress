@@ -3,7 +3,9 @@ stalled projects out of every chart that counts the map's projects, is kept in
 the address (?stalled=hide), and stays pinned with the key on phones, where the
 stuck key is two rows: the switches, then the stage key. Switching keeps the
 reader's place, even where the browser doesn't (Safari has no scroll anchoring).
-Also: coming back to the page (visibilitychange) leaves the reader where they were."""
+Also: coming back to the page (visibilitychange) leaves the reader where they were.
+The chart builder has the same switch (?stalled=hide), and Stats' "Remix this
+chart" carries it over."""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import make_site, wire, SITE, SHOTS
@@ -62,6 +64,24 @@ with sync_playwright() as pw:
     pg.wait_for_selector("#chart-size tbody tr")
     check(pg.locator("[data-stalled]").get_attribute("aria-pressed") == "true", "a shared link opens with it on")
     check(pg.evaluate(SIZE_PROJECTS) == LIVE, "and the charts follow")
+    remix = pg.evaluate("remixUrl('type')")
+    check("stalled=hide" in remix, f"Remix this chart carries it over: {remix}")
+
+    # ---- The chart builder: the same switch.
+    pg.goto(f"{SITE}/charts/?split=stage")
+    pg.wait_for_selector("#legend li")
+    keys = lambda: pg.locator("#legend li").all_inner_texts()
+    check(any(k.startswith("Stalled ") for k in keys()), "builder: stalled projects count by default")
+    check(pg.locator("#stalled").get_attribute("aria-pressed") == "false", "builder: the switch is off")
+    pg.locator("#stalled").click()
+    check(pg.locator("#stalled").get_attribute("aria-pressed") == "true", "builder: on")
+    check(not any(k.startswith("Stalled ") for k in keys()), "builder: the key drops them")
+    check("stalled=hide" in pg.url, "builder: kept in the address")
+    check("left out" in pg.locator("#sub").inner_text(), "builder: the subtitle says so")
+    check(f"Leaves out {ALL - LIVE} stalled projects" in pg.locator("#locked").inner_text(), "builder: the note counts them")
+    pg.goto(f"{SITE}/charts/?split=stage&stalled=hide")
+    pg.wait_for_selector("#legend li")
+    check(pg.locator("#stalled").get_attribute("aria-pressed") == "true" and not any(k.startswith("Stalled ") for k in keys()), "builder: a shared link opens with it on")
     check(not errors, f"no page errors: {errors}")
     ctx.close()
 

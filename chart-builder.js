@@ -56,7 +56,7 @@
   // ---- settings, in the address ------------------------------------------------
 
   const DEFAULTS = { by: "hood", split: "stage", m: "homes", type: "", n: "10", sort: "", run: "each",
-    houses: true, from: "", to: "", filters: {}, h: "", d: "", note: "" };
+    houses: true, stalled: true, from: "", to: "", filters: {}, h: "", d: "", note: "" };
   let S = null;
 
   function readState() {
@@ -73,6 +73,7 @@
     if (["natural", "value", "label"].includes(q.get("sort"))) s.sort = q.get("sort");
     if (q.get("run") === "total") s.run = "total";
     if (q.get("houses") === "0") s.houses = false;
+    if (q.get("stalled") === "hide") s.stalled = false;
     s.from = isoDate(q.get("from"));
     s.to = isoDate(q.get("to"));
     for (const k of Object.keys(V)) {
@@ -99,6 +100,7 @@
     if (S.sort) q.set("sort", S.sort);
     if (S.run !== DEFAULTS.run) q.set("run", S.run);
     if (!S.houses) q.set("houses", "0");
+    if (!S.stalled) q.set("stalled", "hide");
     if (S.from) q.set("from", S.from);
     if (S.to) q.set("to", S.to);
     for (const [k, keep] of Object.entries(S.filters)) keep.forEach((x) => q.append(`f_${k}`, x));
@@ -118,12 +120,20 @@
 
   const ranked = () => !V[S.by].order && !V[S.by].time;   // only these get Top 10 / 25 / All
 
+  // Hide stalled (as on Stats): the projects and houses the chart counts.
+  function counted() {
+    if (S.stalled) return [PROJECTS, HOMES];
+    return [PROJECTS.filter((p) => p.status !== "Stalled"), HOMES.filter((h) => h.stage !== "Stalled")];
+  }
+
   function compute() {
     const opts = { by: S.by, split: S.split, measure: S.m, filters: S.filters, from: S.from, to: S.to, houses: S.houses };
     if (S.sort && !(S.sort === "natural" && ranked())) opts.sort = S.sort;
     if (ranked() && S.n !== "all" && S.type !== "map") opts.limit = +S.n;
-    const res = CD.crosstab(PROJECTS, HOMES, opts);
-    res.all = ranked() ? CD.crosstab(PROJECTS, HOMES, { ...opts, limit: 0 }).rows.filter((r) => !r.unknown).length : res.rows.length;
+    const [projects, homes] = counted();
+    const res = CD.crosstab(projects, homes, opts);
+    res.all = ranked() ? CD.crosstab(projects, homes, { ...opts, limit: 0 }).rows.filter((r) => !r.unknown).length : res.rows.length;
+    res.stalledOut = S.stalled ? 0 : PROJECTS.length - projects.length;
     return res;
   }
 
@@ -244,7 +254,8 @@
       parts.push(S.from && S.to ? `Filed ${d(S.from)} to ${d(S.to)}` : S.from ? `Filed since ${d(S.from)}` : `Filed by ${d(S.to)}`);
     }
     if (ranked() && S.n !== "all" && TYPE_NOW !== "map" && res.all > +S.n) parts.push(`Top ${S.n} of ${fmt(res.all)} ${V[S.by].label.toLowerCase()}s`);
-    if (parts.length < 2 && !Object.keys(S.filters).length && !S.from && !S.to) parts.push(S.m === "homes" && S.houses ? "Every tracked project, plus houses and ADUs built one at a time" : "Every tracked project");
+    if (!S.stalled) parts.push(`${Stages.label("Stalled")} projects left out`);
+    else if (parts.length < 2 && !Object.keys(S.filters).length && !S.from && !S.to) parts.push(S.m === "homes" && S.houses ? "Every tracked project, plus houses and ADUs built one at a time" : "Every tracked project");
     return parts.join(" · ");
   }
 
@@ -261,6 +272,7 @@
     else if (res.measure === "homes" && n.noValue) out.push(`Not shown: ${plural(n.noValue, "project", "projects")} with no home count yet. Counts are a floor.`);
     if (n.housesLeftOut) out.push(`Not included: ${plural(n.housesLeftOut, "house or ADU", "houses and ADUs")} built one at a time, since ${[res.by, res.split, ...Object.keys(S.filters)].filter((k) => k && !V[k].house).map((k) => V[k].label.toLowerCase())[0] || "that"} isn’t known for them.`);
     else if (n.houses) out.push(`Includes ${plural(n.houses, "house or ADU", "houses and ADUs")} built one at a time.`);
+    if (res.stalledOut) out.push(`Leaves out ${plural(res.stalledOut, `${Stages.phrase("Stalled")} project`, `${Stages.phrase("Stalled")} projects`)}.`);
     if (n.multi) {
       const k = V[res.by].multi ? res.by : res.split;
       out.push(`A project can count in more than one ${V[k].label.toLowerCase()}, so these add up to more than the total.`);
@@ -719,7 +731,8 @@
     drawPage(res);
     saveState();
     $("#sheet-sum").textContent = [M[S.m].label, `${V[S.by].label}${S.split ? ` × ${V[S.split].label}` : ""}`, TYPE_LABELS[TYPE_NOW],
-      Object.keys(S.filters).length ? plural(Object.keys(S.filters).length, "filter", "filters") : ""].filter(Boolean).join(" · ");
+      Object.keys(S.filters).length ? plural(Object.keys(S.filters).length, "filter", "filters") : "",
+      S.stalled ? "" : `No ${Stages.phrase("Stalled")}`].filter(Boolean).join(" · ");
     clearTimeout(render.timer);
     render.timer = setTimeout(() => { $("#status").textContent = `Chart updated: ${$("#hed").textContent}`; }, 700);
   }
@@ -822,6 +835,7 @@
     });
     $("#split").addEventListener("change", () => { S.split = $("#split").value || null; render(); });
     $("#houses").addEventListener("change", () => { S.houses = $("#houses").checked; render(); });
+    $("#stalled").addEventListener("click", () => { S.stalled = !S.stalled; render(); });
     ["from", "to"].forEach((k) => $(`#${k}`).addEventListener("change", () => { S[k] = isoDate($(`#${k}`).value); render(); }));
     $("#types").addEventListener("click", (e) => {
       const b = e.target.closest(".btype");
@@ -909,6 +923,8 @@
     $("#houses").disabled = !housesOk;
     $("#houses").closest("label").classList.toggle("is-off", !housesOk);
     $("#houses").closest("label").title = housesOk ? "" : "Houses and ADUs built one at a time count as homes, never as projects.";
+    $("#stalled").setAttribute("aria-pressed", String(!S.stalled));
+    $("#stalled span").textContent = `Hide ${Stages.phrase("Stalled")}`;
     $("#from").value = S.from;
     $("#to").value = S.to;
 
