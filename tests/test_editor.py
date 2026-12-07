@@ -78,7 +78,7 @@ CANDS = [
      "partOf": {"id": "some-project", "name": "Dalke Commons"}, "confidence": "likely", "unsure": ["may be part of Dalke Commons"]},
     {"key": "CONTRACT-P2P-308-W-5TH-AVE", "kind": "contract", "projectId": "p2p-308-w-5th-ave", "name": "Koz on West 5th",
      "address": "308 W 5th Ave", "units": 210, "date": "2026-10-07", "status": "Pre-Application", "permits": [], "unsure": [],
-     "source": "added from its city Parking 2 People contract. Already on the map under another address? Hide this one", "url": ""},
+     "source": "added from its city Parking 2 People contract", "url": ""},
     # No pin (issue 197, phase 3): one with a permit to place here, one award with none.
     {"key": "B2699999BLDC", "source": "monthly permit report (Raw Data, as of 2026-11-01)", "permits": ["B2699999BLDC"],
      "name": "Post Street Flats", "address": "10 N Post St", "units": 12, "date": "2026-11-01", "status": "Applied",
@@ -88,7 +88,7 @@ CANDS = [
     # Build notes as rows (issue 197, phase 4): a project added from a contract, an edit whose project is gone.
     {"key": "CONTRACT-MFTE-1-W-MAIN-AVE", "kind": "contract", "projectId": "mfte-1-w-main-ave", "name": "1 W Main Ave Multifamily",
      "address": "1 W Main Ave", "units": 8, "date": "2026-11-02", "status": "Pre-Application", "permits": [], "unsure": [],
-     "source": "added from its city MFTE contract. Already on the map under another address? Hide this one", "url": "https://example.gov/c.pdf"},
+     "source": "added from its city MFTE contract", "url": "https://example.gov/c.pdf"},
     {"key": "EDIT-2026-12-20261204T021953Z-plat-york", "kind": "orphan", "name": 'Edit for "plat-york"', "address": "", "units": None,
      "date": "2026-12-04", "status": "", "permits": [], "unsure": [], "description": "units",
      "source": "no project has that id, and the edit lists no permit numbers, so it changes nothing on the map",
@@ -756,7 +756,7 @@ with sync_playwright() as pw:
     # To review (issues 124, 145): one table, grouped by what to decide.
     heads = pg.eval_on_selector_all("#cands .admin__grouphead button", "bs => bs.map(b => b.textContent.trim())")
     check(heads == ["Unit updates 1", "Part of a project on the map? 2", "Ready to approve 1", "Checklist differences 1", "News to review 2", "Missing reports 2",
-                    "Added from a contract 2", "Would publish on their own 1", "AI descriptions 2", "No pin yet 2", "Edits that point nowhere 1", "Fix a file 1"], heads)
+                    "Found only in a city contract 2", "Would publish on their own 1", "AI descriptions 2", "No pin yet 2", "Edits that point nowhere 1", "Fix a file 1"], heads)
     chips = pg.eval_on_selector_all("#chips [data-f]", "bs => bs.map(b => b.dataset.f)")
     check(chips == ["all", "units", "part", "likely", "sepa", "news", "reports", "contract", "sure", "desc", "pin", "orphan", "fix"], chips)
     pg.click('#chips [data-f="part"]')
@@ -823,17 +823,19 @@ with sync_playwright() as pw:
 
     # Build notes as rows (issue 197, phase 4).
     contract = pg.locator('#cands tr[data-key="CONTRACT-MFTE-1-W-MAIN-AVE"]')
-    check(pg.locator('[data-act="new"][data-key="CONTRACT-MFTE-1-W-MAIN-AVE"]').inner_text() == "It's new"
-          and "Already on the map?" in contract.text_content(), "a contract project asks if it's a duplicate")
+    check(pg.locator('[data-act="new"][data-key="CONTRACT-MFTE-1-W-MAIN-AVE"]').inner_text() == "Keep as its own project"
+          and pg.locator('[data-act="sameas"][data-key="CONTRACT-MFTE-1-W-MAIN-AVE"]').inner_text() == "Link to a project on the map"
+          and "On the map already?" in contract.text_content(), "a contract project asks if it's on the map already")
     contract.locator(".admin__open").click()
     check(pg.locator("#d-CONTRACT-MFTE-1-W-MAIN-AVE a[href='/p/mfte-1-w-main-ave/']").count() == 1
           and pg.locator("#d-CONTRACT-MFTE-1-W-MAIN-AVE a", has_text="The contract").count() == 1, "links to it on the map and the contract")
-    pg.click('tr[data-key="CONTRACT-MFTE-1-W-MAIN-AVE"] .admin__menu summary')
-    check(pg.locator('tr[data-key="CONTRACT-MFTE-1-W-MAIN-AVE"] [data-act="skip"]').count() == 0, "no separate Skip: It's new is that")
-    pg.click('[data-act="dup"][data-key="CONTRACT-MFTE-1-W-MAIN-AVE"]')
+    row_c = pg.locator('tr[data-key="CONTRACT-MFTE-1-W-MAIN-AVE"]')
+    check(row_c.locator(".admin__menu").count() == 0 and row_c.locator('[data-act="dup"], [data-act="skip"]').count() == 0,
+          "a contract has two plain buttons and no way to hide it by accident")
+    pg.click('[data-act="new"][data-key="CONTRACT-MFTE-1-W-MAIN-AVE"]')
     pg.wait_for_function("document.querySelector('tr[data-key=CONTRACT-MFTE-1-W-MAIN-AVE]').classList.contains('is-done')")
-    check(posts[-1] == {"project": "mfte-1-w-main-ave", "name": "1 W Main Ave Multifamily", "set": {"hidden": True},
-                        "note": "Hidden: already on the map under another address"}, f"duplicate hidden {posts[-1]}")
+    check(posts[-1] == {"project": "candidate-CONTRACT-MFTE-1-W-MAIN-AVE", "name": "Own project: 1 W Main Ave Multifamily", "set": {"hidden": True},
+                        "note": "Checked: not on the map twice"}, f"kept as its own project {posts[-1]}")
     pg.click('[data-group="orphan"] .admin__grouphead button')
     orphan = pg.locator('#cands tr[data-key="EDIT-2026-12-20261204T021953Z-plat-york"]')
     check(orphan.locator(".admin__menu").count() == 0 and "Points nowhere" in orphan.text_content(), "an orphan edit has one button")
@@ -864,7 +866,6 @@ with sync_playwright() as pw:
           f"merge sent: the name always, the description only from the other side {merged}")
     check("Merged into Dalke Commons" in pg.inner_text('tr[data-key="B2503999BLDC"]'), "the row says it's merged")
     # Same as… on a contract row: pick the project, compare, merge.
-    pg.click('tr[data-key="CONTRACT-P2P-308-W-5TH-AVE"] .admin__menu summary')
     pg.click('[data-act="sameas"][data-key="CONTRACT-P2P-308-W-5TH-AVE"]')
     check(pg.evaluate("document.activeElement.id") == "sa-CONTRACT-P2P-308-W-5TH-AVE", "Same as opens a project search")
     pg.fill("#sa-CONTRACT-P2P-308-W-5TH-AVE", "nonsense")
@@ -874,7 +875,7 @@ with sync_playwright() as pw:
     pg.fill("#sa-CONTRACT-P2P-308-W-5TH-AVE", "dalke commons 2700")
     pg.click('[data-same="CONTRACT-P2P-308-W-5TH-AVE"] button')
     sa = pg.locator('[data-merge="CONTRACT-P2P-308-W-5TH-AVE"]')
-    check("the contract's page redirects to it" in sa.inner_text() and sa.locator("legend").all_inner_texts() == ["Name", "Address and pin"]
+    check("own page will send visitors to Dalke Commons" in sa.inner_text() and "Link them" in sa.inner_text() and sa.locator("legend").all_inner_texts() == ["Name", "Address and pin"]
           and pg.is_checked('input[name="m-CONTRACT-P2P-308-W-5TH-AVE-name"][value="keep"]'), "a contract has no permit: the map's facts by default")
     pg.click('[data-act="mergeit"][data-key="CONTRACT-P2P-308-W-5TH-AVE"]')
     pg.wait_for_function("document.querySelector('tr[data-key=CONTRACT-P2P-308-W-5TH-AVE]').classList.contains('is-done')")

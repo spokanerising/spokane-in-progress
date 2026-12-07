@@ -323,8 +323,8 @@
   const GROUPS = [
     { id: "part", title: "Part of a project on the map?", tag: (c) => `Part of ${c.partOf.name}?`, test: onMap },
     { id: "file", title: "Part of a file not on the map yet?", tag: () => "Part of your file?", test: (c) => !c.kind && c.partOf && c.partOf.file !== undefined },
-    { id: "contract", title: "Added from a contract", note: "The build added these from an incentive contract. One already on the map under another address is a duplicate: hide it.",
-      tag: () => "Already on the map?", test: (c) => c.kind === "contract" },
+    { id: "contract", title: "Found only in a city contract", note: "The site added these from the city's housing tax-break contracts (MFTE and similar). None has a building permit yet, so some may already be on the map under another name or address. For each one: link it to that project, or keep it as its own project.",
+      tag: () => "On the map already?", test: (c) => c.kind === "contract" },
     { id: "orphan", title: "Edits that point nowhere", note: "Their project is gone, so they change nothing. Drop one and the build stops checking it.",
       tag: () => "Points nowhere", closed: true, test: (c) => c.kind === "orphan" },
     { id: "sure", title: auto.on ? "Published on their own" : "Would publish on their own",
@@ -357,7 +357,7 @@
       ["Permits", esc((c.permits || []).join(", ")) + (c.members ? ` <span class="admin__dim">(${c.members.length} grouped${c.plat ? `, ${esc(c.plat)}` : ""})</span>` : "")],
       ["What it is", esc(c.description)],
       ["From", esc(c.source) + (c.date ? `, ${esc(nice(c.date))}` : "")],
-      ["Links", [c.projectId ? `<a href="/p/${encodeURIComponent(c.projectId)}/">On the map</a>` : "",
+      ["Links", [c.projectId ? `<a href="/p/${encodeURIComponent(c.projectId)}/">${c.kind === "contract" ? "Its page on the site" : "On the map"}</a>` : "",
         c.url && c.kind !== "fix" ? link(c.url, { orphan: "The edit on GitHub", contract: "The contract" }[c.kind] || "The city's permit page") : "", c.reportUrl ? link(c.reportUrl, "The report") : "",
         c.kind === "fix" && c.url ? link(c.url, "The file") : ""].filter(Boolean).join(" · ")],
       ["Found", (c.found || []).map((f) => (f.url ? link(f.url, esc(f.label)) : esc(f.label))).join(" · ")],
@@ -457,17 +457,23 @@
   // edit, else the side with the more trusted permit (a building permit beats a pre-dev meeting).
   // The choices and what gets saved live in /merge-panel.js, shared with the map's pencil editor.
   const merging = {};      // key -> {keep, other, mode, rows}
-  function openMerge(c, keep, other, mode) {
+  // link: opened from "Link to a project on the map" (the wording says link, not merge).
+  function openMerge(c, keep, other, mode, link = false) {
     const k = c.key, rows = MergePanel.choices(other, keep), box = $(`d-${k}`).querySelector("td");
-    merging[k] = { keep, other, mode, rows };
+    merging[k] = { keep, other, mode, rows, link };
     box.querySelector("[data-merge]")?.remove();
-    const otherLabel = mode === "contract" ? "From the contract" : "This permit";
+    const otherLabel = mode === "contract" ? "From the contract" : "From the permit";
+    const what = mode === "contract" ? "contract" : "permit";
+    const note = link
+      ? `<b>${esc(keep.name)}</b> stays on the map. The ${what} <b>${esc(other.name)}</b> becomes part of it${mode === "contract"
+          ? `, and the ${what}'s own page will send visitors to ${esc(keep.name)}` : ""}. Nothing is hidden or deleted.`
+      : `<b>${esc(keep.name)}</b> keeps its page. Every permit, link and document from both stays; homes follow the most trusted permit.`;
     box.insertAdjacentHTML("afterbegin", `<div class="admin__merge" data-merge="${esc(k)}">
-      <h4 class="label">Merge</h4>
-      <p class="admin__mergenote"><b>${esc(keep.name)}</b> keeps its page${mode === "contract" ? `, and the contract's page redirects to it` : ""}.
-        Every permit, link and document from both stays; homes follow the most trusted permit.</p>
-      ${MergePanel.fieldsHtml(k, rows, otherLabel, "On the map")}
-      <p class="admin__mergebar"><button type="button" class="btn btn--ink" data-act="mergeit" data-key="${esc(k)}"${email ? "" : " disabled"}>Merge</button>
+      <h4 class="label">${link ? `Link to ${esc(keep.name)}` : "Merge"}</h4>
+      <p class="admin__mergenote">${note}</p>
+      ${rows.length ? `<p class="admin__mergenote">Where the two differ, pick what the project should show:</p>` : ""}
+      ${MergePanel.fieldsHtml(k, rows, otherLabel, "On the map now")}
+      <p class="admin__mergebar"><button type="button" class="btn btn--ink" data-act="mergeit" data-key="${esc(k)}"${email ? "" : " disabled"}>${link ? "Link them" : "Merge"}</button>
         <button type="button" class="btn" data-act="mergecancel" data-key="${esc(k)}">Cancel</button></p></div>`);
     box.querySelector("[data-merge] input, [data-merge] button")?.focus();
   }
@@ -479,13 +485,16 @@
         .map(([label]) => `<option value="${esc(label)}">`).join("")}</datalist>`);
     }
     box.querySelector("[data-merge]")?.remove();
+    const what = c.kind === "contract" ? "contract" : "permit";
     box.insertAdjacentHTML("afterbegin", `<div class="admin__merge" data-merge="${esc(k)}">
-      <h4 class="label">Same as a project on the map</h4>
-      <p class="admin__mergenote">Which project on the map is this ${c.kind === "contract" ? "contract" : "permit"} for?</p>
+      <h4 class="label">Link to a project on the map</h4>
+      <p class="admin__mergenote">Is the ${what} <b>${esc(c.name || c.address || c.key)}</b> really a project that's already on the map, under another name or address?
+        Find that project, then check the two side by side before anything is saved.</p>
       <form class="admin__find" data-same="${esc(k)}" novalidate><label class="visually-hidden" for="sa-${esc(k)}">Project on the map</label>
-        <input type="text" id="sa-${esc(k)}" list="merge-projects" placeholder="Search by name or address" autocomplete="off">
-        <button type="submit" class="btn">Compare</button></form>
-      <p class="admin__pinstatus" role="status" data-same-status>Type part of its name or address, then Compare.</p>
+        <input type="text" id="sa-${esc(k)}" list="merge-projects" placeholder="Name or address of the project on the map" autocomplete="off">
+        <button type="submit" class="btn">Find</button>
+        <button type="button" class="btn" data-act="mergecancel" data-key="${esc(k)}">Cancel</button></form>
+      <p class="admin__pinstatus" role="status" data-same-status>Type part of its name or address, then press Find.</p>
       <div class="admin__samelist" data-same-list></div></div>`);
     $(`sa-${k}`).focus();
   }
@@ -501,10 +510,10 @@
   function compareSameAs(c, keep) {
     if (c.kind === "contract") {
       const contract = byId[c.projectId] || { id: c.projectId, name: c.name, address: c.address, permitNumbers: [] };
-      openMerge(c, keep, { ...contract, permits: contract.permitNumbers || [] }, "contract");
+      openMerge(c, keep, { ...contract, permits: contract.permitNumbers || [] }, "contract", true);
     } else {
       openMerge(c, keep, { name: c.name, description: c.description, address: c.address, lat: c.lat, lng: c.lng,
-                           permits: c.permits, edited: [] }, "permit");
+                           permits: c.permits, edited: [] }, "permit", true);
     }
   }
   function openRow(tr) {
@@ -530,11 +539,11 @@
     else if (g.id === "file") { main = c.partOf.file ? fileLink(c.partOf.file) : btn("add", "Add to the map", true); more = [item("add", "Add as new")]; }
     else if (g.id === "sure" || g.id === "likely") { main = btn("approve", "Approve", true); more = [item("add", "Edit first")]; }
     else if (g.id === "pin" && canPlace(c)) { main = btn("place", "Place it", true); more = [item("add", "Add on the map instead")]; }
-    else if (g.id === "contract") { main = btn("new", "It's new", true); more = [item("sameas", "Same as… a project on the map"), item("dup", "Hide it: a duplicate")]; }
+    else if (g.id === "contract") return `<span class="admin__two">${btn("sameas", "Link to a project on the map", true)}${btn("new", "Keep as its own project")}</span>`;
     else if (g.id === "orphan") main = btn("drop", "Drop the edit", true);
     else main = btn("add", "Add to the map", true);
     if (g.id === "orphan") return main;
-    if (!["contract", "part", "fix"].includes(g.id) && (c.permits || []).length) more.push(item("sameas", "Same as… a project on the map"));
+    if (!["contract", "part", "fix"].includes(g.id) && (c.permits || []).length) more.push(item("sameas", "Link to a project on the map"));
     if (g.id !== "contract") more.push(item("skip", "Skip for good"));
     return `${main}<details class="admin__menu"><summary aria-label="More for ${esc(c.name || c.address || c.key)}">More</summary><div>${more.join("")}</div></details>`;
   }
@@ -602,8 +611,8 @@
         project: `candidate-${c.key}`, name: `Skip ${c.name || c.key}`, set: { hidden: true }, note: "Skipped from the permit list" }, k));
     } else if (b.dataset.act === "new" || b.dataset.act === "drop") {
       const drop = b.dataset.act === "drop";
-      later(tr, `c:${c.key}`, drop ? "Dropping" : "Keeping", drop ? "Dropped" : "Kept as new", (k) => post("/api/edit", {
-        project: `candidate-${c.key}`, name: `${drop ? "Drop" : "New"}: ${c.name || c.key}`, set: { hidden: true },
+      later(tr, `c:${c.key}`, drop ? "Dropping" : "Keeping", drop ? "Dropped" : "Kept as its own project", (k) => post("/api/edit", {
+        project: `candidate-${c.key}`, name: `${drop ? "Drop" : "Own project"}: ${c.name || c.key}`, set: { hidden: true },
         note: drop ? "Dropped an edit whose project is gone" : "Checked: not on the map twice" }, k));
     } else if (b.dataset.act === "mergepanel") {
       const keep = byId[c.partOf.id];
@@ -622,10 +631,8 @@
       const body = mergeBody(c), main = table.querySelector(`tr.admin__row[data-key="${CSS.escape(c.key)}"]`);
       $(`d-${c.key}`).hidden = true;
       main.querySelector(".admin__open").setAttribute("aria-expanded", "false"); main.classList.remove("is-open");
-      later(main, `c:${c.key}`, "Merging", `Merged into ${merging[c.key].keep.name} after the next build`, (k) => post("/api/merge", body, k));
-    } else if (b.dataset.act === "dup") {
-      later(tr, `c:${c.key}`, "Hiding", "Hidden after the next build", (k) => post("/api/edit", {
-        project: c.projectId, name: c.name, set: { hidden: true }, note: "Hidden: already on the map under another address" }, k));
+      const m = merging[c.key];
+      later(main, `c:${c.key}`, m.link ? "Linking" : "Merging", `${m.link ? "Linked to" : "Merged into"} ${m.keep.name} after the next build`, (k) => post("/api/merge", body, k));
     } else if (b.dataset.act === "approve") {
       later(tr, `c:${c.key}`, "Approving", "Approved. On the map after the next build", (k) => post("/api/project", projectBody(c), k));
     } else if (b.dataset.act === "place") {
@@ -654,7 +661,7 @@
     list.innerHTML = "";
     if (found.length === 1) { compareSameAs(c, found[0]); return; }
     const say = !text ? "Type part of its name or address first." : !found.length ? `No project on the map matches “${text}”. Try fewer words.`
-      : found.length > 12 ? `${found.length} projects match. Type a bit more.` : `${found.length} projects match. Which one?`;
+      : found.length > 12 ? `${found.length} projects match. Type a bit more.` : `${found.length} projects match. Pick the right one:`;
     status.textContent = "";
     requestAnimationFrame(() => { status.textContent = say; });   // said again even when it's the same words
     if (found.length > 1 && found.length <= 12) {
