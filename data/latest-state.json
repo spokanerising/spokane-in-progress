@@ -2,106 +2,16 @@
  "held": [],
  "log": [],
  "pending": {
-  "plat-15th-avenue": {
-   "units": {
-    "seen": "2026-12-07",
-    "value": 2
-   }
-  },
-  "plat-ah-land": {
-   "units": {
-    "seen": "2026-12-07",
-    "value": 2
-   }
-  },
-  "plat-ah-land-sp": {
-   "units": {
-    "seen": "2026-12-07",
-    "value": 2
-   }
-  },
-  "plat-baldwin-and-regal": {
-   "units": {
-    "seen": "2026-12-07",
-    "value": 3
-   }
-  },
-  "plat-bond": {
-   "units": {
-    "seen": "2026-12-07",
-    "value": 2
-   }
-  },
   "plat-chebotarev": {
-   "units": {
+   "status": {
     "seen": "2026-12-07",
-    "value": 2
-   }
-  },
-  "plat-cornerstone": {
-   "units": {
-    "seen": "2026-12-07",
-    "value": 2
-   }
-  },
-  "plat-courtland-avenue": {
-   "units": {
-    "seen": "2026-12-07",
-    "value": 2
-   }
-  },
-  "plat-dziubenko": {
-   "units": {
-    "seen": "2026-12-07",
-    "value": 2
+    "value": "Complete"
    }
   },
   "plat-emanuel-unit-lot": {
-   "units": {
+   "status": {
     "seen": "2026-12-07",
-    "value": 2
-   }
-  },
-  "plat-kahrimanovic": {
-   "units": {
-    "seen": "2026-12-07",
-    "value": 2
-   }
-  },
-  "plat-lincoln-sinto": {
-   "units": {
-    "seen": "2026-12-07",
-    "value": 2
-   }
-  },
-  "plat-locarno": {
-   "units": {
-    "seen": "2026-12-07",
-    "value": 2
-   }
-  },
-  "plat-minnehaha-park-homes": {
-   "units": {
-    "seen": "2026-12-07",
-    "value": 2
-   }
-  },
-  "plat-palazzo-addition": {
-   "units": {
-    "seen": "2026-12-07",
-    "value": 2
-   }
-  },
-  "plat-siaz": {
-   "units": {
-    "seen": "2026-12-07",
-    "value": 2
-   }
-  },
-  "plat-wolf": {
-   "units": {
-    "seen": "2026-12-07",
-    "value": 2
+    "value": "Complete"
    }
   }
  },
@@ -384,13 +294,13 @@
     "B2420680BLDC": "Final Inspection Done",
     "B2420687BLDC": "Final Inspection Done",
     "B2420688BLDC": "Final Inspection Done",
-    "B2420690BLDC": "Issued",
-    "B2420692BLDC": "Issued",
-    "B2420693BLDC": "Issued",
-    "B2420696BLDC": "Issued",
-    "B2420697BLDC": "Issued",
-    "B2420698BLDC": "Issued",
-    "B2420699BLDC": "Issued"
+    "B2420690BLDC": "Final Inspection Done",
+    "B2420692BLDC": "Final Inspection Done",
+    "B2420693BLDC": "Final Inspection Done",
+    "B2420696BLDC": "Final Inspection Done",
+    "B2420697BLDC": "Final Inspection Done",
+    "B2420698BLDC": "Final Inspection Done",
+    "B2420699BLDC": "Final Inspection Done"
    },
    "stalledFrom": "",
    "status": "Under Construction",
@@ -2025,7 +1935,7 @@
    },
    "stalledFrom": "",
    "status": "Under Construction",
-   "units": 6
+   "units": 5
   },
   "plat-courtland-avenue": {
    "permits": {},
@@ -2051,7 +1961,7 @@
    },
    "stalledFrom": "",
    "status": "Under Construction",
-   "units": 4
+   "units": 3
   },
   "plat-dziubenko": {
    "permits": {},
@@ -2077,7 +1987,7 @@
    "permits": {},
    "stalledFrom": "",
    "status": "Applied",
-   "units": 4
+   "units": 3
   },
   "plat-greeley-27th-avenue": {
    "permits": {
@@ -2094,7 +2004,7 @@
    "permits": {},
    "stalledFrom": "",
    "status": "Applied",
-   "units": 8
+   "units": 7
   },
   "plat-kahrimanovic": {
    "permits": {
@@ -2134,7 +2044,7 @@
    },
    "stalledFrom": "",
    "status": "Under Construction",
-   "units": 9
+   "units": 8
   },
   "plat-locarno": {
    "permits": {},
@@ -2244,7 +2154,7 @@
    "permits": {},
    "stalledFrom": "",
    "status": "Applied",
-   "units": 12
+   "units": 11
   },
   "plat-strong-rd": {
    "permits": {},

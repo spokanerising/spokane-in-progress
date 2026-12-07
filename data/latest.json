@@ -1354,7 +1354,7 @@
   },
   {
    "date": "2026-04-02",
-   "homes": 2,
+   "homes": 1,
    "id": "filed:plat-minnehaha-park-homes:2026-04-02",
    "kind": "filed",
    "name": "Minnehaha Park Homes",
@@ -1362,7 +1362,7 @@
    "project": "plat-minnehaha-park-homes",
    "source": "city",
    "stage": "Applied",
-   "text": "Building permit filed for Minnehaha Park Homes, two homes in Minnehaha."
+   "text": "Building permit filed for Minnehaha Park Homes, one home in Minnehaha."
   },
   {
    "date": "2026-04-02",
@@ -2748,7 +2748,7 @@
    "stage": "Under Construction"
   },
   "plat-minnehaha-park-homes": {
-   "homes": 2,
+   "homes": 1,
    "name": "Minnehaha Park Homes",
    "neighborhood": "Minnehaha",
    "stage": "Applied"
@@ -2786,7 +2786,7 @@
     "month": "2026-03"
    },
    {
-    "homes": 106,
+    "homes": 105,
     "month": "2026-04"
    },
    {
