@@ -1,8 +1,8 @@
-"""The Latest page (latest.html, issue 242, Phase 1): the feed from
+"""The Latest page (latest.html, issue 242, Phases 1–2): the feed from
 data/latest.json. News posts (outlet badge, link card, banner photo only when
 the story leads with the project, chips) and city posts (stage-colored badge,
 sentence, project card with stage track); the opening numbers match the
-feed's tally; the News / City records filter; Show older; Hide for a
+feed's tally; the News / City records filter; Show older; a story's thread of earlier city posts, and context lines; Hide for a
 signed-in editor; a broken photo falls back to the text card; nothing runs
 off a phone screen; Latest is in every page's nav and the phone tab bar."""
 import json, os, sys
@@ -48,12 +48,13 @@ with sync_playwright() as pw:
     check("Data as of" in pg.locator("#latest-byline").inner_text(), "data date")
 
     # ---- posts, newest first, 25 at a time
-    check(pg.locator("#feed .post").count() == min(25, len(posts)), "first 25 posts")
-    ids = pg.eval_on_selector_all("#feed .post", "els => els.map(e => e.dataset.id)")
-    check(ids == [x["id"] for x in posts[:25]], "in the feed's order")
+    check(pg.locator("#feed > .post").count() == min(25, len(posts)), "first 25 posts")
+    ids = pg.eval_on_selector_all("#feed > .post", "els => els.map(e => e.dataset.id)")
+    top = [x for x in posts if not x.get("inThread")]
+    check(ids == [x["id"] for x in top[:25]], "in the feed's order, threaded posts inside their stories")
     check(pg.locator("#feed-more").is_visible(), "Show older")
     pg.click("#feed-more")
-    check(pg.locator("#feed .post").count() == min(50, len(posts)), "Show older adds 25")
+    check(pg.locator("#feed > .post").count() == min(50, len(top)), "Show older adds 25")
 
     # ---- a news post: badge, link card, photo, chips
     roundup = next(x for x in news if x.get("roundup"))
@@ -84,9 +85,29 @@ with sync_playwright() as pw:
         check(cc.locator(".post__who b").inner_text() == "Spokane City Council" and cc.locator(".post__av--council").count() == 1, "council post")
     check(pg.locator(".post__hide").count() == 0, "no Hide for readers")
 
+    # ---- threads and context lines (Phase 2)
+    story = next(x for x in news if x.get("thread"))
+    sp = pg.locator(f'.post[data-id="{story["id"]}"]')
+    check(sp.locator(".tpost").count() == len(story["thread"]), "the story's thread")
+    check(sp.locator(".thread__lab").inner_text().startswith("Earlier on"), "thread label")
+    first_parent = next(x for x in posts if x["id"] == story["thread"][0])
+    check(first_parent["text"] in sp.locator(".tpost").first.inner_text(), "parent sentence")
+    check(pg.locator(f'#feed > .post[data-id="{story["thread"][0]}"]').count() == 0, "a threaded post isn't repeated in the feed")
+    ctx = next(x for x in posts if x.get("context") and not x.get("inThread"))
+    pg.goto(f"{SITE}/latest?show=city")
+    pg.wait_for_selector("#feed .post")
+    while pg.locator(f'.post[data-id="{ctx["id"]}"]').count() == 0 and pg.locator("#feed-more").is_visible():
+        pg.click("#feed-more")
+    check(pg.locator(f'.post[data-id="{ctx["id"]}"] .post__context').inner_text() == ctx["context"], "context line")
+    while pg.locator(f'#feed > .post[data-id="{story["thread"][0]}"]').count() == 0 and pg.locator("#feed-more").is_visible():
+        pg.click("#feed-more")
+    check(pg.locator(f'#feed > .post[data-id="{story["thread"][0]}"]').count() == 1, "City records shows threaded posts on their own")
+    pg.goto(f"{SITE}/latest")
+    pg.wait_for_selector("#feed .post")
+
     # ---- filter
     pg.click('label:has(input[value="news"])')
-    check(pg.locator("#feed .post").count() == len(news) and pg.locator("#feed .post--city").count() == 0, "News stories only")
+    check(pg.locator("#feed > .post").count() == len(news) and pg.locator("#feed .post--city").count() == 0, "News stories only")
     check("show=news" in pg.url, "the filter is in the address")
     pg.click('label:has(input[value="city"])')
     check(pg.locator("#feed .post--news").count() == 0, "City records only")

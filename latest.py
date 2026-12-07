@@ -318,6 +318,115 @@ def news_posts(matches, names, since):
     return list(by_url.values())
 
 
+# ---------- context lines and threads (Phase 2) ----------
+
+AP = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."]
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+          "November", "December"]
+LARGEST_MIN = 10          # homes: smaller filings are never "the largest"
+LARGEST_GAP = 120         # days: "largest since" only when the last bigger one is this far back
+FIRST_GAP = 180           # days: "first in the neighborhood" only this long after the records begin
+THREAD_DAYS = 120         # a story gathers its projects' city posts from this many days before
+THREAD_MAX = 3
+THINGS = {"filed": "housing permit filed", "predev": "pre-development conference filed"}
+# Comparisons only look back to the day the map's records are complete from:
+# projects finished before it aren't kept (build.py COMPLETE_SINCE), so an
+# older filing may be missing and "the first" or "the largest" could be wrong.
+RECORDS_FROM = "2026-01-01"
+
+
+def since_words(start, day):
+    """'in 2026' within the records' first year, else 'since Jan. 1, 2026'."""
+    if day[:4] == start[:4]:
+        return f"in {start[:4]}"
+    return f"since {AP[int(start[5:7]) - 1]} {int(start[8:10])}, {start[:4]}"
+
+
+def history(projects):
+    """Every dated filing on record (not just the past year), for "first" and
+    "largest" claims: {kind: [(date, homes, neighborhood, project id, name)]}."""
+    out = defaultdict(list)
+    for p in projects:
+        for x in dated_posts([p], RECORDS_FROM):
+            if x["kind"] in THINGS:
+                out[x["kind"]].append((x["date"], x["homes"] or 0, p.get("neighborhood") or "", p["id"], curly(x["name"])))
+    for rows in out.values():
+        rows.sort()
+    return out
+
+
+def context(posts, projects):
+    """One line under a city post, only when something about it stands out
+    and the data can say so for certain. Permits issued aren't ranked: their
+    dates are patchy (issue 242), so "largest since" could be wrong."""
+    import pages
+    import project_facts as F
+    by_id = {p["id"]: p for p in projects}
+    past, tables = history(projects), pages.pace_tables(projects)
+    start = RECORDS_FROM
+    for x in posts:
+        p = by_id.get(x.get("project"))
+        if not p or x["kind"] == "news":
+            continue
+        line = ""
+        if x["kind"] in ("issued", "finished"):
+            first = F.first_filed(p)
+            if first and first < x["date"]:
+                m = F.months_between(first, x["date"])
+                span = (f"{(date.fromisoformat(x['date']) - date.fromisoformat(first)).days} days" if m < 1
+                        else F.span_words(m))
+                verb = "Issued" if x["kind"] == "issued" else "Finished"
+                line = f"{verb} {span} after its first permit was filed."
+                key = (pages.pace_group(p), "Approved")
+                others = [n for i, n in tables.get(key, []) if i != p["id"]]
+                if x["kind"] == "issued" and m >= 1 and len(others) >= pages.PACE_MIN:
+                    med = round(pages.median(others))
+                    what = pages.PACE_WORDS[key[0]]
+                    compare = ("about the same as the median" if abs(m - med) <= 1
+                               else f"{'faster' if m < med else 'slower'} than the median of {F.span_words(med)}")
+                    line = f"{verb} {span} after its first permit was filed, {compare} for similar projects ({what})."
+        elif x["kind"] in THINGS and x["kind"] in past:
+            rows, hood = past[x["kind"]], p.get("neighborhood") or ""
+            earlier = [r for r in rows if r[0] < x["date"]]
+            thing = THINGS[x["kind"]]
+            far = x["date"] >= start and (date.fromisoformat(x["date"]) - date.fromisoformat(start)).days >= FIRST_GAP
+            if (x.get("homes") or 0) >= LARGEST_MIN:
+                bigger = [r for r in earlier if r[1] >= x["homes"] and r[3] != x["project"]]
+                if not bigger and far:
+                    line = f"The largest {thing} {since_words(start, x['date'])}."
+                elif x["date"] >= start and bigger and (date.fromisoformat(x["date"]) - date.fromisoformat(bigger[-1][0])).days >= LARGEST_GAP:
+                    d, n, _, _, name = bigger[-1]
+                    when = f"{MONTHS[int(d[5:7]) - 1]}" + ("" if d[:4] == x["date"][:4] else f" {d[:4]}")
+                    line = f"The largest {thing} since {name} ({n:,} homes) in {when}."
+            if not line and hood and far and not any(r[2] == hood for r in earlier):
+                line = f"The first {thing} in {curly(hood)} {since_words(start, x['date'])}."
+        elif x["kind"] == "homes":
+            line = "The map and its totals now use the new number."
+        if line:
+            x["context"] = line
+        else:
+            x.pop("context", None)
+
+
+def threads(posts):
+    """A news story gathers the city posts about its projects from the months
+    before it, oldest first, so the feed reads filed, then covered. Each city
+    post joins one story at most: the first one after it."""
+    taken = set()
+    for story in sorted((x for x in posts if x["kind"] == "news"), key=lambda x: x["date"]):
+        start = (date.fromisoformat(story["date"]) - timedelta(days=THREAD_DAYS)).isoformat()
+        rows = sorted((x for x in posts if x["kind"] != "news" and x["project"] in story["projects"]
+                       and start <= x["date"] <= story["date"] and x["id"] not in taken), key=lambda x: (x["date"], x["id"]))
+        rows = rows[-THREAD_MAX:]
+        if rows:
+            story["thread"] = [x["id"] for x in rows]
+            for x in rows:
+                taken.add(x["id"])
+                x["inThread"] = story["id"]
+        else:
+            story.pop("thread", None)
+
+
 # ---------- what the page needs besides the posts ----------
 
 TALLY_DAYS = 28
@@ -396,6 +505,11 @@ def update(projects, day=None, feed_path=FEED, state_path=STATE, news_path=NEWS,
     hidden = {h for p in projects for h in p.get("latestHidden") or []}
     posts = [x for x in posts if x["id"] not in hidden and (x.get("project") in names if "project" in x else x["projects"])]
     posts.sort(key=lambda x: (x["date"], x["source"] == "news", x["id"]), reverse=True)
+    posts = [dict(x) for x in posts]          # the log's own copies stay as they were
+    for x in posts:
+        x.pop("inThread", None)
+    context(posts, projects)
+    threads(posts)
     used = {x["project"] for x in posts if "project" in x} | {pid for x in posts for pid in x.get("projects", [])}
     feed = {"since": state["since"], "built": day, "posts": posts, "tally": tally(posts, day),
             "projects": {p["id"]: card(p) for p in projects if p.get("id") in used},
