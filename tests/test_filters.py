@@ -161,6 +161,18 @@ with sync_playwright() as pw:
     page.locator('.only[data-only="applied"]').click()
     check(count(page) == N, "only again restores all stages")
 
+    # Stalled is two chips, matching the stage bar's key: exploring (fading gold) and applied (gray).
+    chips = page.eval_on_selector_all(".chip", "els => els.map(e => [e.dataset.key, [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim(), e.style.getPropertyValue('--stage')])")
+    check(chips[-2:] == [["stalled-exploring", "Stalled, exploring", "var(--stalled-explore)"],
+                         ["stalled-applied", "Stalled, applied", "var(--stage-5)"]], f"stalled chips {chips[-2:]}")
+    split = page.evaluate("""() => { const o = Object.fromEntries(FILTERS.stage.opts.map(x => [x.key, x.test]));
+      const ex = { status: "Stalled", stalledFrom: "Pre-Application" }, ap = { status: "Stalled", stalledFrom: "Applied" }, old = { status: "Stalled" };
+      return [o["stalled-exploring"](ex), o["stalled-exploring"](ap), o["stalled-applied"](ap), o["stalled-applied"](old), o["stalled-applied"](ex)]; }""")
+    check(split == [True, False, True, True, False], f"stalled chips split by where they stalled {split}")
+    page_old = fresh(ctx, "?stage=stalled,applied")
+    check(sorted(page_old.evaluate("[...state.sel.stage]")) == ["applied", "stalled-applied", "stalled-exploring"], "old ?stage=stalled links tick both stalled chips")
+    page_old.close()
+
     # --- Near: address
     open_picker(page, "near")
     page.locator("#near-address").fill("10 N Post St")

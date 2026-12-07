@@ -139,7 +139,17 @@ const ageOptions = (dateOf, buckets) =>
 const FILTERS = {
   stage: {
     param: "stage",
-    options: () => STAGES.map((s) => ({ key: slug(s.name), label: stageName(s.name), test: (p) => p.status === s.name })),
+    // Stalled is two chips, one per color, the same split as the stage bar's
+    // key (issue 194): stalled while exploring (fading gold) and stalled after
+    // applying (gray). Old ?stage=stalled links tick both.
+    options: () => STAGES.flatMap((s) => (s.name !== "Stalled"
+      ? [{ key: slug(s.name), label: stageName(s.name), css: s.css, test: (p) => p.status === s.name }]
+      : [{ key: "stalled-exploring", label: "Stalled, exploring", css: "var(--stalled-explore)",
+        test: (p) => p.status === "Stalled" && stalledFromOf(p) === "Pre-Application" },
+      { key: "stalled-applied", label: "Stalled, applied", css: s.css,
+        test: (p) => p.status === "Stalled" && stalledFromOf(p) === "Applied" }])),
+    legacy: (values) => (values.includes("stalled")
+      ? [...values.filter((v) => v !== "stalled"), "stalled-exploring", "stalled-applied"] : null),
   },
   type: {
     param: "type",
@@ -801,13 +811,12 @@ function drawNote() {
 
 function drawChips() {
   el.chips.innerHTML = FILTERS.stage.opts
-    .map((o, i) => {
-      const s = STAGES[i];
+    .map((o) => {
       return `<span class="chipwrap">
-          <button class="chip" type="button" aria-pressed="true" data-key="${escapeHtml(o.key)}" style="--stage:${s.css}">
-            <i></i>${escapeHtml(stageName(s.name))}<span class="chip__n"></span>
+          <button class="chip" type="button" aria-pressed="true" data-key="${escapeHtml(o.key)}" style="--stage:${o.css}">
+            <i></i>${escapeHtml(o.label)}<span class="chip__n"></span>
           </button>
-          <button type="button" class="only only--chip" data-only="${escapeHtml(o.key)}" aria-label="Show only ${escapeHtml(stageName(s.name))}">only</button>
+          <button type="button" class="only only--chip" data-only="${escapeHtml(o.key)}" aria-label="Show only ${escapeHtml(o.label)}">only</button>
         </span>`;
     })
     .join("");
