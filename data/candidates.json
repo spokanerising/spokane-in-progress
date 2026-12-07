@@ -76,6 +76,82 @@
   "unsure": []
  },
  {
+  "key": "CONTRACT-MFTE-3123-E-10TH-AVE",
+  "kind": "contract",
+  "source": "added from its city MFTE contract. Already on the map under another address? Hide this one",
+  "permits": [],
+  "name": "Underhill Estates Lot 5 Fourplex",
+  "address": "3123 E 10th Ave",
+  "units": 4,
+  "estCost": null,
+  "date": "2026-11-17",
+  "status": "Complete",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": "",
+  "url": "https://static.spokanecity.org/documents/citycouncil/updated-draft-agendas/2025/03/city-council-updated-draft-agenda-2025-03-31.pdf",
+  "projectId": "mfte-3123-e-10th-ave",
+  "confidence": "hand",
+  "unsure": []
+ },
+ {
+  "key": "CONTRACT-MFTE-2517-E-UPRIVER-DR",
+  "kind": "contract",
+  "source": "added from its city MFTE contract. Already on the map under another address? Hide this one",
+  "permits": [],
+  "name": "Woodbee Apartments",
+  "address": "2517 E Upriver Dr",
+  "units": 12,
+  "estCost": null,
+  "date": "2026-11-13",
+  "status": "Complete",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": "",
+  "url": "https://static.spokanecity.org/documents/citycouncil/draft-agendas/2025/03/city-council-draft-agenda-2025-03-03.pdf",
+  "projectId": "mfte-2517-e-upriver-dr",
+  "confidence": "hand",
+  "unsure": []
+ },
+ {
+  "key": "CONTRACT-MFTE-3140-E-10TH-AVE",
+  "kind": "contract",
+  "source": "added from its city MFTE contract. Already on the map under another address? Hide this one",
+  "permits": [],
+  "name": "10th Ave Underhill Development",
+  "address": "3140 E 10th Ave",
+  "units": 8,
+  "estCost": null,
+  "date": "2026-10-19",
+  "status": "Complete",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": "",
+  "url": "https://static.spokanecity.org/documents/citycouncil/draft-agendas/2025/06/city-council-draft-agenda-2025-06-02.pdf",
+  "projectId": "mfte-3140-e-10th-ave",
+  "confidence": "hand",
+  "unsure": []
+ },
+ {
+  "key": "CONTRACT-MFTE-3164-E-10TH-AVE",
+  "kind": "contract",
+  "source": "added from its city MFTE contract. Already on the map under another address? Hide this one",
+  "permits": [],
+  "name": "3164 E 10th Ave Multifamily",
+  "address": "3164 E 10th Ave",
+  "units": 8,
+  "estCost": null,
+  "date": "2026-10-19",
+  "status": "Complete",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": "",
+  "url": "https://static.spokanecity.org/documents/citycouncil/draft-agendas/2025/06/city-council-draft-agenda-2025-06-02.pdf",
+  "projectId": "mfte-3164-e-10th-ave",
+  "confidence": "hand",
+  "unsure": []
+ },
+ {
   "key": "APPLIED-D26-170INCT",
   "kind": "place",
   "source": "Multi-Family Tax Exemption application (D26-170INCT) in the city's permit portal: no project on the map. Add it if it's new housing",
@@ -92,6 +168,25 @@
   "parcelId": "",
   "reportUrl": "",
   "url": "",
+  "confidence": "hand",
+  "unsure": []
+ },
+ {
+  "key": "CONTRACT-P2P-308-W-5TH-AVE",
+  "kind": "contract",
+  "source": "added from its city Parking 2 People contract. Already on the map under another address? Hide this one",
+  "permits": [],
+  "name": "Koz on West 5th",
+  "address": "308 W 5th Ave",
+  "units": 210,
+  "estCost": null,
+  "date": "2026-10-07",
+  "status": "Complete",
+  "description": "",
+  "parcelId": "",
+  "reportUrl": "",
+  "url": "https://www.krem.com/article/money/economy/boomtown-inland-northwest/former-spokane-parking-lot-becomes-210-apartments-with-help-from-city-tax-incentive/293-ca2f57ff-280f-484d-a459-393111fd955f",
+  "projectId": "p2p-308-w-5th-ave",
   "confidence": "hand",
   "unsure": []
  },
@@ -513,42 +608,6 @@
   "reportUrl": "",
   "url": "",
   "confidence": "hand",
-  "unsure": []
- },
- {
-  "key": "B25M0013PDEV",
-  "source": "Accela export (Pre-Development Conference, as of 2026-12-04)",
-  "permits": [
-   "B25M0013PDEV"
-  ],
-  "name": "10th Avenue Fourplexes - Underhill Estates",
-  "address": "3123 E 10th Ave",
-  "units": 8,
-  "estCost": null,
-  "date": "2025-02-20",
-  "status": "Pre-Application",
-  "description": "Looking to build 2 fourplex buildings or 8 townhouses that would be spread across 2 buildings on the 2 lots.",
-  "parcelId": "35223.1426",
-  "reportUrl": "",
-  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPD&capID2=00000&capID3=00013&agencyCode=SPOKANE&IsToShowInspection=",
-  "neighborhood": "East Central Neighborhood",
-  "projectType": "",
-  "onCityMap": true,
-  "lat": 47.646926,
-  "lng": -117.365524,
-  "found": [
-   {
-    "label": "On the city's permit map"
-   },
-   {
-    "label": "Parcel 35223.1426"
-   },
-   {
-    "label": "MFTE contract (2025-03, 4 homes)",
-    "url": "https://static.spokanecity.org/documents/citycouncil/updated-draft-agendas/2025/03/city-council-updated-draft-agenda-2025-03-31.pdf"
-   }
-  ],
-  "confidence": "sure",
   "unsure": []
  }
 ]

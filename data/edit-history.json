@@ -2421,6 +2421,18 @@
    "was": {},
    "unset": [],
    "note": "Hidden: already on the map under another address"
+  },
+  {
+   "at": "2026-12-07T04:33:54Z",
+   "file": "2026/12/20261207T043354Z-p2p-308-w-5th-ave-7a7871.json",
+   "set": {},
+   "was": {
+    "hidden": true
+   },
+   "unset": [
+    "hidden"
+   ],
+   "note": "Put back on the map (undo an accidental hide)"
   }
  ],
  "mfte-3164-e-10th-ave": [
@@ -2433,6 +2445,18 @@
    "was": {},
    "unset": [],
    "note": "Hidden: already on the map under another address"
+  },
+  {
+   "at": "2026-12-07T04:33:55Z",
+   "file": "2026/12/20261207T043355Z-mfte-3164-e-10th-ave-12d295.json",
+   "set": {},
+   "was": {
+    "hidden": true
+   },
+   "unset": [
+    "hidden"
+   ],
+   "note": "Put back on the map (undo an accidental hide)"
   }
  ],
  "mfte-3140-e-10th-ave": [
@@ -2445,6 +2469,18 @@
    "was": {},
    "unset": [],
    "note": "Hidden: already on the map under another address"
+  },
+  {
+   "at": "2026-12-07T04:33:56Z",
+   "file": "2026/12/20261207T043356Z-mfte-3140-e-10th-ave-79fde3.json",
+   "set": {},
+   "was": {
+    "hidden": true
+   },
+   "unset": [
+    "hidden"
+   ],
+   "note": "Put back on the map (undo an accidental hide)"
   }
  ],
  "mfte-2517-e-upriver-dr": [
@@ -2457,6 +2493,18 @@
    "was": {},
    "unset": [],
    "note": "Hidden: already on the map under another address"
+  },
+  {
+   "at": "2026-12-07T04:33:57Z",
+   "file": "2026/12/20261207T043357Z-mfte-2517-e-upriver-dr-3ccf09.json",
+   "set": {},
+   "was": {
+    "hidden": true
+   },
+   "unset": [
+    "hidden"
+   ],
+   "note": "Put back on the map (undo an accidental hide)"
   }
  ],
  "mfte-3123-e-10th-ave": [
@@ -2469,6 +2517,18 @@
    "was": {},
    "unset": [],
    "note": "Hidden: already on the map under another address"
+  },
+  {
+   "at": "2026-12-07T04:33:58Z",
+   "file": "2026/12/20261207T043358Z-mfte-3123-e-10th-ave-4946c8.json",
+   "set": {},
+   "was": {
+    "hidden": true
+   },
+   "unset": [
+    "hidden"
+   ],
+   "note": "Put back on the map (undo an accidental hide)"
   }
  ]
 }

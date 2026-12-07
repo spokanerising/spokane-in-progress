@@ -1,5 +1,19 @@
 [
  {
+  "id": "mfte-3140-e-10th-ave",
+  "name": "10th Ave Underhill Development",
+  "ai": "A new two-story four-unit townhouse.",
+  "city": "New 2 story 4-Unit Townhome.",
+  "since": "2026-12-07"
+ },
+ {
+  "id": "mfte-3164-e-10th-ave",
+  "name": "3164 E 10th Ave Multifamily",
+  "ai": "A new two-story four-unit townhouse.",
+  "city": "New 2 story 4-Unit Townhome.",
+  "since": "2026-12-07"
+ },
+ {
   "id": "city-b2605532elec",
   "name": "516 W Cora Ave Multifamily",
   "ai": "A new three-story apartment building with 12 homes, surface parking, and site improvements, and a new four-story apartment building with 32 homes, surface parking, and site improvements.",
@@ -11,6 +25,13 @@
   "name": "Kodiak Lacey Townhomes",
   "ai": "Two new three-story townhouses, one with three homes and one with four homes.",
   "city": "New 3 story townhouses with 3 dwelling units. New 3 story townhouses with 4 dwelling units.",
+  "since": "2026-12-07"
+ },
+ {
+  "id": "p2p-308-w-5th-ave",
+  "name": "Koz on West 5th",
+  "ai": "Phase I of a multifamily residential apartment building includes grading, site work, foundation, and two floors of concrete structure. A new multifamily building with 210 homes is planned over a structured parking garage.",
+  "city": "Phase I of multifamily residential apartment building - Grading, site work, foundation, and 2 floors of concrete structure. See B2315942BLDC for apartment structure above podium. Address updated to 308 W 5th Ave. New multifamily building - 210 residential apartment units over structured parking garage. See B2308504BLDC for garage/podium construction, grading, and site work. Address updated to 308 W 5th Ave.",
   "since": "2026-12-07"
  },
  {
@@ -39,6 +60,13 @@
   "name": "Perry District Apartments",
   "ai": "Construction of a four-story apartment building with 40 homes, surface parking, and site improvements.",
   "city": "Construction of a 4-story apartment building (40 units) with surface parking and site improvements.",
+  "since": "2026-12-07"
+ },
+ {
+  "id": "mfte-3123-e-10th-ave",
+  "name": "Underhill Estates Lot 5 Fourplex",
+  "ai": "A new two-story fourplex of townhouses.",
+  "city": "New 2 story 4-Unit Townhome.",
   "since": "2026-12-07"
  },
  {
