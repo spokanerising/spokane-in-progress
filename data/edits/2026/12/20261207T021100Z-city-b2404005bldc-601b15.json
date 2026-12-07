@@ -1,0 +1,22 @@
+{
+  "project": "city-b2404005bldc",
+  "permits": [
+    "B2404005BLDC",
+    "B2618874MECH",
+    "B2618875MECH",
+    "B2618879MECH",
+    "B2618884MECH"
+  ],
+  "at": "2026-12-07T02:11:00Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "newsHidden": [
+      "https://spokanejournal.com/articles/18938-downtown-high-rise-slated-for-renovation"
+    ]
+  },
+  "was": {
+    "newsHidden": []
+  },
+  "unset": [],
+  "note": "Rejected news link: Downtown high-rise renovation project proposed"
+}
