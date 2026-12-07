@@ -2,10 +2,9 @@
 
 What the Latest page (issue 242) would show for the last 30 days. Nothing on the site reads this yet.
 
-Watching since 2026-12-06. 17 posts.
+Watching since 2026-12-06. 16 posts.
 
 - 2026-12-06 · news · The Spokesman-Review: [The Dirt: Marijuana dispensary to replace Enterprise location](https://www.spokesman.com/stories/2026/dec/06/the-dirt-marijuana-dispensary-to-replace-enterpris/) → Garnet 4-Plex
-- 2026-12-01 · filed · Building permit filed for New Basement Bathrooms in Duplex (1 per unit), two homes in Nevada Heights.
 - 2026-11-29 · news · The Spokesman-Review: [The Dirt: Riverfront apartments planned near Gonzaga](https://www.spokesman.com/stories/2026/nov/29/the-dirt-riverfront-apartments-planned/) → Perry Street Fourplex
 - 2026-11-24 · predev · Pre-development conference filed for Beacon Hill 55+ Mixed Use Site in Hillyard.
 - 2026-11-19 · news · The Spokesman-Review: [The Dirt: Catholic Charities to renovate downtown building](https://www.spokesman.com/stories/2026/nov/19/the-dirt-catholic-charities-to-renovate-downtown-b/) → Rud Mixed Use Building, Riverside Village

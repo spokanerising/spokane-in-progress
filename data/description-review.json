@@ -756,13 +756,6 @@
   "since": "2026-12-05"
  },
  {
-  "id": "city-b2619205bldr",
-  "name": "New Basement Bathrooms in Duplex (1 per unit)",
-  "ai": "Installation of new basement bathrooms in a duplex, with one bathroom per home.",
-  "city": "New Basement Bathrooms in Duplex (1 per unit) - Owner builder Basement Bathrooms in Duplex (1 per unit) - Owner builder.",
-  "since": "2026-12-05"
- },
- {
   "id": "city-b25m0039pdev",
   "name": "Nightmares on Elm Street",
   "ai": "Development of three townhouses on the subject lot.",

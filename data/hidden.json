@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "id": "city-b2619205bldr",
+    "name": "New Basement Bathrooms in Duplex (1 per unit)",
+    "at": "2026-12-07T01:39:34Z",
+    "permits": [
+      "B2619205BLDR",
+      "B2619206ELEC",
+      "B2619207MECH",
+      "B2619208PLMB"
+    ]
+  }
+]

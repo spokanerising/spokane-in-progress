@@ -2322,5 +2322,19 @@
    "unset": [],
    "note": "Added with Add project"
   }
+ ],
+ "city-b2619205bldr": [
+  {
+   "at": "2026-12-07T01:39:34Z",
+   "file": "2026/12/20261207T013934Z-city-b2619205bldr-604357.json",
+   "set": {
+    "hidden": true
+   },
+   "was": {
+    "hidden": false
+   },
+   "unset": [],
+   "note": ""
+  }
  ]
 }

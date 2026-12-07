@@ -45,18 +45,6 @@
    "url": "https://spokesman.com/stories/2026/dec/06/the-dirt-marijuana-dispensary-to-replace-enterpris"
   },
   {
-   "date": "2026-12-01",
-   "homes": 2,
-   "id": "filed:city-b2619205bldr:2026-12-01",
-   "kind": "filed",
-   "name": "New Basement Bathrooms in Duplex (1 per unit)",
-   "neighborhood": "Nevada Heights",
-   "project": "city-b2619205bldr",
-   "source": "city",
-   "stage": "Under Construction",
-   "text": "Building permit filed for New Basement Bathrooms in Duplex (1 per unit), two homes in Nevada Heights."
-  },
-  {
    "date": "2026-11-29",
    "headline": "The Dirt: Riverfront apartments planned near Gonzaga",
    "id": "news:https://spokesman.com/stories/2026/nov/29/the-dirt-riverfront-apartments-planned",
@@ -2570,12 +2558,6 @@
    "neighborhood": "Minnehaha",
    "stage": "Applied"
   },
-  "city-b2619205bldr": {
-   "homes": 2,
-   "name": "New Basement Bathrooms in Duplex (1 per unit)",
-   "neighborhood": "Nevada Heights",
-   "stage": "Under Construction"
-  },
   "city-b26m0006pdev": {
    "homes": 19,
    "name": "Cleveland Townhomes",
@@ -2813,7 +2795,7 @@
  "tally": {
   "covered": 4,
   "days": 28,
-  "filed": 52,
+  "filed": 50,
   "finished": 0,
   "from": "2026-11-09",
   "permitted": 33,
@@ -2867,7 +2849,7 @@
     "month": "2026-11"
    },
    {
-    "homes": 2,
+    "homes": 0,
     "month": "2026-12"
    }
   ],
