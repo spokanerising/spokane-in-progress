@@ -1,0 +1,19 @@
+{
+  "project": "city-b2619205bldr",
+  "permits": [
+    "B2619205BLDR",
+    "B2619206ELEC",
+    "B2619207MECH",
+    "B2619208PLMB"
+  ],
+  "at": "2026-12-07T01:39:34Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "hidden": true
+  },
+  "was": {
+    "hidden": false
+  },
+  "unset": [],
+  "note": ""
+}
