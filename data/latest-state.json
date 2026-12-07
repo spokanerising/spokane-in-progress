@@ -1,20 +1,34 @@
 {
  "held": [],
- "log": [],
- "pending": {
-  "plat-chebotarev": {
-   "status": {
-    "seen": "2026-12-07",
-    "value": "Complete"
-   }
+ "log": [
+  {
+   "date": "2026-12-07",
+   "detected": true,
+   "homes": 1,
+   "id": "finished:plat-emanuel-unit-lot:2026-12-07",
+   "kind": "finished",
+   "name": "Emanuel Unit Lot",
+   "neighborhood": "Lincoln Heights",
+   "project": "plat-emanuel-unit-lot",
+   "source": "city",
+   "stage": "Complete",
+   "text": "Construction finished on Emanuel Unit Lot, one home in Lincoln Heights."
   },
-  "plat-emanuel-unit-lot": {
-   "status": {
-    "seen": "2026-12-07",
-    "value": "Complete"
-   }
+  {
+   "date": "2026-12-07",
+   "detected": true,
+   "homes": 1,
+   "id": "finished:plat-chebotarev:2026-12-07",
+   "kind": "finished",
+   "name": "6206 N Smith St",
+   "neighborhood": "Hillyard",
+   "project": "plat-chebotarev",
+   "source": "city",
+   "stage": "Complete",
+   "text": "Construction finished on 6206 N Smith St, one home in Hillyard."
   }
- },
+ ],
+ "pending": {},
  "since": "2026-12-06",
  "snapshot": {
   "city-b21m0114pdev": {
@@ -532,7 +546,7 @@
    "permits": {},
    "stalledFrom": "Pre-Application",
    "status": "Stalled",
-   "units": null
+   "units": 3
   },
   "city-b24m0098pdev": {
    "permits": {},
@@ -1145,7 +1159,7 @@
    "permits": {},
    "stalledFrom": "",
    "status": "Pre-Application",
-   "units": null
+   "units": 36
   },
   "city-b25m0091pdev": {
    "permits": {
@@ -1908,7 +1922,7 @@
     "B2402977BLDR": "CO Final"
    },
    "stalledFrom": "",
-   "status": "Under Construction",
+   "status": "Complete",
    "units": 1
   },
   "plat-chernioglo-2nd-addition": {
@@ -1980,7 +1994,7 @@
     "B2412743BLDR": "CO Final"
    },
    "stalledFrom": "",
-   "status": "Under Construction",
+   "status": "Complete",
    "units": 1
   },
   "plat-garland-avenue": {

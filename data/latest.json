@@ -25,6 +25,34 @@
  ],
  "posts": [
   {
+   "context": "Finished 2 years and 4 months after its first permit was filed.",
+   "date": "2026-12-07",
+   "detected": true,
+   "homes": 1,
+   "id": "finished:plat-emanuel-unit-lot:2026-12-07",
+   "kind": "finished",
+   "name": "Emanuel Unit Lot",
+   "neighborhood": "Lincoln Heights",
+   "project": "plat-emanuel-unit-lot",
+   "source": "city",
+   "stage": "Complete",
+   "text": "Construction finished on Emanuel Unit Lot, one home in Lincoln Heights."
+  },
+  {
+   "context": "Finished 2 years and 9 months after its first permit was filed.",
+   "date": "2026-12-07",
+   "detected": true,
+   "homes": 1,
+   "id": "finished:plat-chebotarev:2026-12-07",
+   "kind": "finished",
+   "name": "6206 N Smith St",
+   "neighborhood": "Hillyard",
+   "project": "plat-chebotarev",
+   "source": "city",
+   "stage": "Complete",
+   "text": "Construction finished on 6206 N Smith St, one home in Hillyard."
+  },
+  {
    "date": "2026-12-06",
    "headline": "The Dirt: Marijuana dispensary to replace Enterprise location",
    "id": "news:https://spokesman.com/stories/2026/dec/06/the-dirt-marijuana-dispensary-to-replace-enterpris",
@@ -2275,6 +2303,7 @@
    "stage": "Pre-Application"
   },
   "city-b25m0090pdev": {
+   "homes": 36,
    "name": "The Oxford Apartments",
    "neighborhood": "Riverside",
    "stage": "Pre-Application"
@@ -2741,6 +2770,18 @@
    "neighborhood": "Logan",
    "stage": "Approved"
   },
+  "plat-chebotarev": {
+   "homes": 1,
+   "name": "6206 N Smith St",
+   "neighborhood": "Hillyard",
+   "stage": "Complete"
+  },
+  "plat-emanuel-unit-lot": {
+   "homes": 1,
+   "name": "Emanuel Unit Lot",
+   "neighborhood": "Lincoln Heights",
+   "stage": "Complete"
+  },
   "plat-greeley-27th-avenue": {
    "homes": 5,
    "name": "Greeley 27th Avenue",
@@ -2765,7 +2806,7 @@
   "covered": 4,
   "days": 28,
   "filed": 50,
-  "finished": 0,
+  "finished": 2,
   "from": "2026-11-10",
   "permitted": 33,
   "proposals": 3,
@@ -2822,7 +2863,7 @@
     "month": "2026-12"
    }
   ],
-  "finished": 0,
+  "finished": 2,
   "from": "2026-12-01",
   "permitted": 0,
   "proposals": 0,

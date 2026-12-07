@@ -2,8 +2,10 @@
 
 What the Latest page (issue 242) would show for the last 30 days. Nothing on the site reads this yet.
 
-Watching since 2026-12-06. 15 posts.
+Watching since 2026-12-06. 17 posts.
 
+- 2026-12-07 (noticed) · finished · Construction finished on Emanuel Unit Lot, one home in Lincoln Heights.
+- 2026-12-07 (noticed) · finished · Construction finished on 6206 N Smith St, one home in Hillyard.
 - 2026-12-06 · news · The Spokesman-Review: [The Dirt: Marijuana dispensary to replace Enterprise location](https://www.spokesman.com/stories/2026/dec/06/the-dirt-marijuana-dispensary-to-replace-enterpris/) → Garnet 4-Plex
 - 2026-11-29 · news · The Spokesman-Review: [The Dirt: Riverfront apartments planned near Gonzaga](https://www.spokesman.com/stories/2026/nov/29/the-dirt-riverfront-apartments-planned/) → Perry Street Fourplex
 - 2026-11-24 · predev · Pre-development conference filed for Beacon Hill 55+ Mixed Use Site in Hillyard.

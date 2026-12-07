@@ -1210,6 +1210,10 @@
   ],
   "city-b24m0096pdev": [
    [
+    "2026-12-07",
+    "Home count added: 3"
+   ],
+   [
     "2026-12-05",
     "Stalled: no city filings in 18 months"
    ],
@@ -2371,6 +2375,10 @@
    ]
   ],
   "city-b25m0090pdev": [
+   [
+    "2026-12-07",
+    "Home count added: 36"
+   ],
    [
     "2026-11-30",
     "Building permit issued (B2600967BLDC)"
@@ -5142,7 +5150,7 @@
     "B24M0096PDEV": "Final"
    },
    "status": "Stalled",
-   "units": null
+   "units": 3
   },
   "city-b24m0098pdev": {
    "permits": {
@@ -5831,7 +5839,7 @@
     "B2600967BLDC": "Issued"
    },
    "status": "Pre-Application",
-   "units": null
+   "units": 36
   },
   "city-b25m0091pdev": {
    "permits": {
