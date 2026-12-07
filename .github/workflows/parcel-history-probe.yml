@@ -1,0 +1,28 @@
+name: Parcel history check
+
+# Sales and value history: asks the county's sales records and SCOUT's
+# value table for three real parcels, to prove GitHub's machines can reach
+# both. Changes nothing. The answers are on the run's Summary page.
+
+on:
+  workflow_dispatch:        # the "Run workflow" button
+  pull_request:
+    paths:
+      - parcel_facts.py
+      - tools/parcel_history_probe.py
+      - .github/workflows/parcel-history-probe.yml
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Ask the county
+        run: python3 tools/parcel_history_probe.py

@@ -3437,7 +3437,8 @@ p, li, dd, figcaption, .prov, .note, .chart__note { text-wrap: pretty; }
 @keyframes sip-reveal { to { visibility: visible; } }
 
 /* This tract and Spokane (#88). */
-.tractbox { margin-top: 16px; }
+.tractbox, .histbox { margin-top: 16px; }
+.histbox .ttable { max-width: 480px; }
 .ttable td { white-space: nowrap; text-align: right; color: var(--ink-2); }
 .ttable thead th:not(:first-child) { text-align: right; }
 .ttable td:first-of-type { color: var(--ink); }
