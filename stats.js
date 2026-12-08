@@ -1198,9 +1198,10 @@ function frame(spec, body) {
     x += 50;
   }
   const head = { size: 22, weight: TYPE.displayWeight, family: TYPE.display, stretch: TYPE.displayStretch };
-  parts.push(t(x, y, "Spokane ", head));
-  parts.push(t(x + textWidth("Spokane ", 22, TYPE.displayWeight, TYPE.display, TYPE.stretchWord), y, "in Progress",
-    { ...head, weight: TYPE.emWeight, style: TYPE.emStyle === "normal" ? "" : TYPE.emStyle }));
+  // One text with a tspan, so the words sit together in whatever font draws them:
+  // two measured pieces left a gap when the image's font differed from the page's.
+  const em = `<tspan font-weight="${TYPE.emWeight}"${TYPE.emStyle === "normal" ? "" : ` font-style="${TYPE.emStyle}"`}>in Progress</tspan>`;
+  parts.push(t(x, y, "Spokane ", head).replace("Spokane </text>", `Spokane ${em}</text>`));
   parts.push(t(SVG_W - PAD, y, "PROJECTS.SPOKANERISING.COM", { size: 15, weight: 600, fill: INK2, anchor: "end" }));
   const h = Math.ceil(y + PAD - 8);
   return { h, body: parts.join("") };
@@ -1344,7 +1345,7 @@ function sizeSvg(spec) {
 }
 
 const SVG_FOR = { mix: mixSvg, target: targetSvg, stacked: stackedSvg, quarter: quarterSvg, size: sizeSvg, line: lineSvg,
-  flow: flowSvg, scatter: scatterSvg, waffle: waffleSvg, peerdots: peerDotsSvg, peertrend: peerTrendSvg, peermix: peerMixSvg };
+  flow: flowSvg, scatter: scatterSvg, waffle: waffleSvg, peerdots: peerDotsSvg, peertrend: peerTrendSvg, peermix: peerMixSvg, rent: rentSvg };
 
 // The site's typefaces, embedded so a drawn image uses them. Read once from
 // the site's own copy (vendor/fonts-*/fonts.css, latin files only); if that
@@ -1833,6 +1834,7 @@ async function peerSection() {
   if (!PEERS || !Array.isArray(PEERS.cities) || !PEERS.cities.some((c) => c.spokane)) return;
   drawPeers();
   sec.hidden = false;
+  drawRent();
 }
 
 function peerSource() {
@@ -1989,6 +1991,141 @@ function drawPeerTable(all, span) {
     `Household counts come from a yearly survey, which skipped 2020; that year is filled in from the years either side. ` +
     (ck && ck.gap != null ? `For January–${MONTH_NAMES[ck.month - 1]} of ${ck.years[0].year}–${String(ck.years[ck.years.length - 1].year).slice(2)}, the Census count for Spokane is within ${Math.max(1, Math.round(Math.abs(100 * ck.gap)))}% of the city’s own monthly reports` +
       (off.length ? `; ${off.map((r) => r.year).join(" and ")} ${off.length > 1 ? "run" : "runs"} ${off.every((r) => r.census < r.city) ? "lower" : "differently"}.` : ".") : "");
+}
+
+// --------------------------------------------------------------------------
+// Rents and building: Spokane's median rent in today's dollars (line, right
+// scale) over the homes it permitted each year (bars, left scale), from the
+// same monthly Census download (peers.py rent_vs_permits). Two scales on one
+// chart, at Anthony's request (Dec. 8, 2026); the gridlines are shared.
+
+const RENT_BARS = [
+  { key: "u2plus", label: "Homes in buildings of 2+", svg: () => CHART, css: "var(--chart)" },
+  { key: "u1", label: "Single-unit homes", svg: () => OTHER, css: "var(--other)" },
+];
+
+// Gridlines both scales share: N steps of a round size on each side.
+function rentScales(rows) {
+  const homes = Math.max(10, ...rows.map((r) => (r.u1 || 0) + (r.u2plus || 0)));
+  const real = rows.filter((r) => r.real);
+  const lo = Math.min(...real.map((r) => r.real)), hi = Math.max(...real.map((r) => r.real));
+  const nice = [10, 20, 25, 50, 100, 200, 250, 300, 400, 500, 1000, 2000, 2500, 5000];
+  let best = null;
+  for (let n = 4; n <= 7; n++) {
+    const hStep = nice.find((s) => s * n >= homes);
+    const rStep = nice.find((s) => Math.floor(lo / s) * s + s * n >= hi);
+    if (!hStep || !rStep) continue;
+    const rLo = Math.floor(lo / rStep) * rStep;
+    const waste = (hStep * n - homes) / (hStep * n) + (rLo + rStep * n - hi + lo - rLo) / (rStep * n);
+    if (!best || waste < best.waste - 0.02) best = { n, hStep, rStep, rLo, waste };
+  }
+  return best;
+}
+
+function drawRent() {
+  const fig = document.getElementById("chart-rent"), box = document.getElementById("rent");
+  const data = PEERS && PEERS.rent;
+  const rows = data && Array.isArray(data.rows) ? data.rows : [];
+  const real = rows.filter((r) => r.real);
+  if (!fig || real.length < 5 || !rows.some((r) => r.u1 != null)) return;
+  const first = real[0], last = real[real.length - 1], base = data.base;
+  const narrow = window.matchMedia("(max-width: 560px)").matches;   // fewer, bigger labels on phones
+  const change = Math.round(100 * (last.real / first.real - 1));
+  const title = `After inflation, median rent in Spokane is ${change >= 0 ? "up" : "down"} ${Math.abs(change)}% since ${first.year}`;
+  const dek = `Median gross rent in ${base} dollars (line, right scale) and homes permitted each year (bars, left scale), city of Spokane`;
+  const missing = [];
+  for (let y = first.year; y <= last.year; y++) if (!real.some((r) => r.year === y)) missing.push(y);
+  const note = `Rents are adjusted for inflation with the Chained Consumer Price Index (C-CPI-U), the measure the Census Bureau uses for its own income figures. ` +
+    `The rent scale doesn’t start at zero. ` +
+    (missing.length ? `The Census released no standard one-year figures for ${missing.join(" and ")}. ` : "") +
+    `Permits are homes authorized, not homes built.`;
+  const source = "Sources: U.S. Census Bureau, American Community Survey 1-year estimates (table B25064) and Building Permits Survey; U.S. Bureau of Labor Statistics.";
+  CHARTS.rent = { kind: "rent", slug: "rent-and-homes-permitted", title, dek, rows, base, note, source,
+    csv: { rows, columns: [{ label: "year", value: (r) => r.year },
+      { label: "median_gross_rent", value: (r) => r.rent ?? "" }, { label: "margin_of_error", value: (r) => r.moe ?? "" },
+      { label: `median_gross_rent_${base}_dollars`, value: (r) => r.real ?? "" },
+      { label: "homes_permitted_2_plus_units", value: (r) => r.u2plus ?? "" }, { label: "homes_permitted_1_unit", value: (r) => r.u1 ?? "" }] } };
+  document.getElementById("rent-intro").innerHTML =
+    `The typical rent in Spokane was <b>$${fmt(last.real)}</b> a month in ${last.year}, against $${fmt(first.real)} in ${first.year} in today’s money. ` +
+    `The bars are the homes the city permitted each year; the lower part of each is homes in buildings of two or more units.`;
+  fig.innerHTML = `<figcaption class="chart__title">${esc(title)}</figcaption>
+    ${chartDek(dek)}
+    <ul class="legend legend--small">${RENT_BARS.map((b) => `<li><i style="background:${b.css}"></i>${esc(b.label)}</li>`).join("")}<li><i class="legend__line" style="border-top-style:solid;border-top-width:2.5px"></i>Median rent, ${base} dollars</li></ul>
+    <div class="linechart" aria-hidden="true">${narrow ? rentSvgInner(rows, 420, 300, 12, true) : rentSvgInner(rows, 640, 300, 12, true)}</div>
+    ${srTable(title, ["Year", `Median rent (${base} dollars)`, "Homes in buildings of 2+", "Single-unit homes"],
+      rows.map((r) => [String(r.year), r.real ? `$${fmt(r.real)}` : "–", r.u2plus != null ? fmt(r.u2plus) : "–", r.u1 != null ? fmt(r.u1) : "–"]))}
+    <p class="source">Note: ${esc(note)} ${esc(source)}</p>`;
+  box.hidden = false;
+  chartTools("rent");
+}
+
+// The plot: shared by the page (viewBox scales it) and the download.
+function rentSvgInner(rows, w, h, size, standalone) {
+  const sc = rentScales(rows);
+  const left = size * 3.6, right = size * 4.2, top = size * 1.8, bottom = size * 2.2;
+  const pw = w - left - right, ph = h - top - bottom;
+  const y0 = rows[0].year, y1 = rows[rows.length - 1].year, slot = pw / (y1 - y0 + 1);
+  const X = (y) => left + slot * (y - y0 + 0.5);
+  const H = (v) => top + ph - (ph * v) / (sc.hStep * sc.n);
+  const R = (v) => top + ph - (ph * (v - sc.rLo)) / (sc.rStep * sc.n);
+  const txt = (x, y, s, anchor, fill = MUTED, weight = 400) =>
+    `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-family="${esc(SANS)}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}">${esc(s)}</text>`;
+  const parts = [];
+  for (let i = 0; i <= sc.n; i++) {
+    const y = H(sc.hStep * i);
+    parts.push(`<line x1="${left}" x2="${w - right}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${i ? RULE : INK}" stroke-width="${i ? 1 : 1.5}"/>`);
+    parts.push(txt(left - size * 0.5, y + size / 3, fmt(sc.hStep * i), "end"));
+    parts.push(txt(w - right + size * 0.5, y + size / 3, `$${fmt(sc.rLo + sc.rStep * i)}`, "start"));
+  }
+  parts.push(txt(left - size * 0.5, top - size * 0.8, "Homes permitted", "start", INK2, 600));
+  parts.push(txt(w - right + size * 3.6, top - size * 0.8, "Median rent", "end", INK2, 600));
+  const bw = Math.min(slot * 0.64, size * 3);
+  rows.forEach((r) => {
+    let v = 0;
+    RENT_BARS.forEach((b, i) => {
+      const n = r[b.key] || 0;
+      if (!n) return;
+      const yTop = H(v + n), yBot = H(v) - (i ? 1.5 : 0);   // a hairline of paper between the two parts
+      parts.push(`<rect x="${(X(r.year) - bw / 2).toFixed(1)}" y="${yTop.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(0.5, yBot - yTop).toFixed(1)}" fill="${b.svg()}"/>`);
+      v += n;
+    });
+    const every = slot < size * 3.2 ? (r.year % 5 === 0 || r.year === y0 || r.year === y1) : true;
+    if (every) parts.push(txt(X(r.year), h - size * 0.7, r.year === y0 || r.year === y1 || r.year % 5 === 0 ? String(r.year) : `’${String(r.year).slice(2)}`, "middle"));
+  });
+  // The rent line: unbroken runs, a dotted bridge over a missing year.
+  const pts = rows.filter((r) => r.real);
+  const runs = [];
+  pts.forEach((p, i) => { if (!i || p.year - pts[i - 1].year > 1) runs.push([]); runs[runs.length - 1].push(p); });
+  const line = (run) => run.map((p, i) => `${i ? "L" : "M"}${X(p.year).toFixed(1)},${R(p.real).toFixed(1)}`).join("");
+  runs.slice(1).forEach((run, i) => {
+    const a = runs[i][runs[i].length - 1], b = run[0];
+    parts.push(`<path d="M${X(a.year).toFixed(1)},${R(a.real).toFixed(1)}L${X(b.year).toFixed(1)},${R(b.real).toFixed(1)}" fill="none" stroke="${INK}" stroke-width="1.5" stroke-dasharray="2 4"/>`);
+  });
+  runs.forEach((run) => {
+    parts.push(`<path d="${line(run)}" fill="none" stroke="${PAPER}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`);
+    parts.push(`<path d="${line(run)}" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`);
+  });
+  pts.forEach((p) => parts.push(`<circle cx="${X(p.year).toFixed(1)}" cy="${R(p.real).toFixed(1)}" r="${(size * 0.3).toFixed(1)}" fill="${INK}" stroke="${PAPER}" stroke-width="1.5"/>`));
+  const a = pts[0], z = pts[pts.length - 1];
+  parts.push(txt(X(a.year) - size * 0.4, R(a.real) - size * 0.9, `$${fmt(a.real)}`, "start", INK));
+  parts.push(txt(X(z.year), R(z.real) - size * 0.9, `$${fmt(z.real)}`, "end", INK, 700));
+  // Hover: one strip per year with its numbers.
+  if (standalone) rows.forEach((r) => {
+    const tip = `${r.year}: ${r.real ? `median rent $${fmt(r.real)} in today’s dollars ($${fmt(r.rent)} at the time, ±$${fmt(r.moe)})` : "no rent survey"}` +
+      (r.u1 != null ? `; ${fmt(r.u2plus)} homes permitted in buildings of 2+, ${fmt(r.u1)} single-unit` : "");
+    parts.push(`<rect x="${(X(r.year) - slot / 2).toFixed(1)}" y="${top}" width="${slot.toFixed(1)}" height="${ph}" fill="transparent"><title>${esc(tip)}</title></rect>`);
+  });
+  const body = parts.join("");
+  return standalone ? `<svg viewBox="0 0 ${w} ${h}" width="100%" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${body}</svg>` : body;
+}
+
+function rentSvg(spec) {
+  return frame(spec, (parts, y) => {
+    y = legendRow(parts, y, [...RENT_BARS.map((b) => ({ label: b.label, color: b.svg(), square: true })),
+      { label: `Median rent, ${spec.base} dollars`, color: INK }]) + 8;
+    parts.push(`<g transform="translate(${PAD - 10},${y})">${rentSvgInner(spec.rows, SVG_W - 2 * PAD + 20, 440, 16, false)}</g>`);
+    return y + 440;
+  });
 }
 
 function peerDotsSvg(spec) {

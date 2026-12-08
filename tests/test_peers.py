@@ -71,6 +71,19 @@ check(next(c for c in out["cities"] if c["key"] == "seattle")["outlier"], "Seatt
 # Three-year trend: 2020 uses the filled-in households, and starts once three years exist.
 check(sp["trend"][0]["year"] == 2019, sp["trend"][0])
 check(next(t for t in sp["trend"] if t["year"] == 2023)["perHousehold"] == 100.0, sp["trend"])
+# Rents and building: no rent figures, no chart data.
+check(out["rent"] is None, out["rent"])
+raw["rent"] = {str(y): [1000 + 10 * (y - 2017), 30] for y in range(2017, 2026) if y != 2020}
+raw["cpi"] = {str(y): 100 + 5 * (y - 2017) for y in range(2017, 2027)}
+raw["cpi"]["2026"] = 150                                       # a year with no rent yet is not the base
+out = pp.build(raw)
+rv = out["rent"]
+check(rv["base"] == 2025, rv["base"])
+by = {r["year"]: r for r in rv["rows"]}
+# 2017: $1,000 at an index of 100, in 2025 dollars (index 140): $1,400.
+check(by[2017]["real"] == 1400 and by[2017]["realMoe"] == 42 and by[2017]["rent"] == 1000, by[2017])
+check(by[2025]["real"] == 1080 and by[2025]["u2plus"] == 900 and by[2025]["u1"] == 100, by[2025])
+check("real" not in by[2020] and by[2020]["u1"] == 100, "2020 has permits but no rent")
 csv_text = open(pp.OUT_CSV).read()
 check("2020" in csv_text and ",yes" in csv_text, "2020 row is marked as filled in")
 check(json.load(open(pp.OUT_JSON))["cities"][0]["key"] == "spokane", "written to disk")
@@ -103,7 +116,14 @@ with sync_playwright() as pw:
     pg.click('[data-ctl="peer"][data-value="perResident"]')
     check("per resident" in pg.locator("#chart-peers .chart__title").inner_text(), "the switch changes the measure")
     check(pg.locator('[data-ctl="peer"][data-value="perResident"]').get_attribute("aria-pressed") == "true", "and shows it pressed")
-    for cid in ("peers", "peertrend", "peermix"):
+    rent = pg.locator("#chart-rent .chart__title").inner_text()
+    check(pg.locator("#rent").is_visible() and rent == "After inflation, median rent in Spokane is down 23% since 2017", rent)
+    check("$1,080" in pg.locator("#rent-intro").inner_text(), "the intro gives the newest rent")
+    check(pg.locator("#chart-rent svg rect").count() > 16 and pg.locator("#chart-rent svg path").count() >= 3, "bars and the rent line")
+    check("no standard one-year figures for 2020" in pg.locator("#chart-rent .source").inner_text(), "the 2020 gap is explained")
+    csv_rent = pg.evaluate("Share.toCsv(CHARTS.rent.csv.rows, CHARTS.rent.csv.columns)")
+    check("median_gross_rent_2025_dollars" in csv_rent and "2017,1000,30,1400,0,100" in csv_rent, csv_rent[:300])
+    for cid in ("peers", "peertrend", "peermix", "rent"):
         check(pg.evaluate(f"String(chartSvg('{cid}')).length") > 500, f"{cid} draws as an image")
         check(pg.locator(f"#chart-{cid} .chart__tools").count() == 1, f"{cid} is downloadable")
     check(not errors, f"no page errors: {errors}")

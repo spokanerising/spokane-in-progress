@@ -17,6 +17,11 @@ Sources (all Census Bureau, all city limits):
   households        ACS 1-year, B11001_001E. No 2020 release: 2020 is the
                     average of 2019 and 2021, and marked as filled in.
   population        Population Estimates Program, city totals (July 1).
+  rent (Spokane)    ACS 1-year, B25064_001E/M, median gross rent, with its
+                    margin of error. No 2020 release.
+  inflation         BLS Chained CPI for All Urban Consumers (C-CPI-U,
+                    SUUR0000SA0), annual averages, via FRED. The index the
+                    Census Bureau uses for its own income figures since 2026.
 
 If a source fails or comes back short, its old figures in census.json are
 kept and the reason is listed under "notes", so the chart never goes blank.
@@ -46,6 +51,7 @@ UA = {"User-Agent": "spokane-in-progress (projects.spokanerising.com)"}
 BPS = "https://www2.census.gov/econ/bps/Place/West%20Region/"
 ACS = "https://api.census.gov/data/{year}/acs/acs1"
 PEP_OLD = "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/cities/SUB-EST2020_ALL.csv"
+CPI = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SUUR0000SA0&fq=Annual&fam=avg"
 PEP_NEW = "https://www2.census.gov/programs-surveys/popest/datasets/2020-{v}/cities/totals/sub-est{v}.csv"
 
 # key, name on the site, state FIPS, place FIPS, name in the permit files
@@ -157,6 +163,34 @@ def fetch_households(notes):
     return out
 
 
+def fetch_rent():
+    """Spokane's median gross rent and its margin of error, by year: {year: [rent, moe]}."""
+    out = {}
+    for year in range(FIRST, date.today().year + 1):
+        if year == 2020:
+            continue
+        params = {"get": "B25064_001E,B25064_001M", "for": "place:67000", "in": "state:53"}
+        if KEY:
+            params["key"] = KEY
+        try:
+            rows = json.loads(get(ACS.format(year=year) + "?" + urllib.parse.urlencode(params), timeout=60))
+        except Exception:  # noqa: BLE001 - that year isn't out yet
+            break
+        out[str(year)] = [int(rows[1][0]), int(rows[1][1])]
+    return out
+
+
+def fetch_cpi():
+    """C-CPI-U annual averages, {year: index}. A year still under way is blank at FRED."""
+    out = {}
+    for row in csv.reader(get(CPI, timeout=60).splitlines()[1:]):
+        if len(row) == 2 and row[1].strip() not in ("", "."):
+            year = int(row[0][:4])
+            if year >= FIRST:
+                out[str(year)] = float(row[1])
+    return out
+
+
 def population_rows(text, cols):
     """{key: {year: population}} from a city-totals CSV."""
     out = {}
@@ -225,6 +259,9 @@ def fetch():
     step("population", lambda: pop.setdefault("v", fetch_population(notes))[0], full)
     if pop.get("v"):
         raw["populationVintage"] = pop["v"][1]
+    # Never fewer years than last time: a failed request mid-run keeps the old figures.
+    step("rent", fetch_rent, lambda d: len(d) >= max(10, len(old.get("rent", {}))))
+    step("cpi", fetch_cpi, lambda d: len(d) >= max(10, len(old.get("cpi", {}))))
     month = city_report_month()
     if month:
         year, m = month
@@ -334,6 +371,7 @@ def build(raw=None):
         "populationVintage": raw.get("populationVintage"),
         "cities": cities,
         "check": check(raw),
+        "rent": rent_vs_permits(raw),
     }
     with open(OUT_JSON, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=1)
@@ -348,6 +386,30 @@ def build(raw=None):
                             r["households"], r["population"], r["perHousehold"], r["perResident"],
                             "yes" if r["householdsFilled"] else ""])
     return out
+
+
+def rent_vs_permits(raw):
+    """Spokane's median rent in today's dollars next to the homes it permitted,
+    one row a year. "Today's dollars" are those of the newest year with both a
+    rent figure and a full year of the price index."""
+    rent, cpi, permits = raw.get("rent") or {}, raw.get("cpi") or {}, raw.get("permits") or {}
+    both = [y for y in rent if y in cpi]
+    if not both:
+        return None
+    base = max(both, key=int)
+    rows = []
+    for year in sorted({*rent, *permits}, key=int):
+        u = (permits.get(year) or {}).get("spokane")
+        row = {"year": int(year)}
+        if u:
+            row.update({"u1": u[0], "u2plus": sum(u[1:])})
+        if year in rent and year in cpi:
+            factor = cpi[base] / cpi[year]
+            row.update({"rent": rent[year][0], "moe": rent[year][1],
+                        "real": round(rent[year][0] * factor), "realMoe": round(rent[year][1] * factor)})
+        if len(row) > 1:
+            rows.append(row)
+    return {"base": int(base), "rows": rows}
 
 
 def check(raw):
