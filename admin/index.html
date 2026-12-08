@@ -171,14 +171,8 @@
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const get = async (url, opts) => { const r = await fetch(url, { cache: "no-store", ...opts }); if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); };
   const link = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${text}</a>`;
-  // Every permit number links to the city's portal: the record's own page when the build
-  // knows it, else the portal's record search (the same rule as city_records.permit_url).
-  const ACA = "https://aca.spokanepermits.org/CitizenAccess/";
-  const acaSearch = (n) => {
-    const mod = /^PROJ-/i.test(n) ? "Building" : { B: "Building", P: "Engineering", Z: "Planning" }[String(n).charAt(0).toUpperCase()];
-    return mod ? `${ACA}Cap/CapHome.aspx?module=${mod}&TabName=${mod}` : ACA;
-  };
-  const permitLink = (n, url) => link(url || acaSearch(n), esc(n));
+  // A permit number links to its record when the build knows the record's address.
+  const permitLink = (n, url) => (url ? link(url, esc(n)) : esc(n));
   const permitLinks = (list, known = []) => list.map((n) => permitLink(n, (known.find((x) => x.id === n) || {}).url)).join(", ");
   const AP = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
   const day = (iso) => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d || 1); };

@@ -1,5 +1,6 @@
-"""Every permit number on the site links to the city's permit portal: the
-record's own page when the build knows it, else the portal's record search."""
+"""Permit numbers link to their record in the city's permit portal wherever
+the build knows the record's address. The rest show plain, with a note under
+the permit list pointing to the portal's search."""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import build
@@ -14,47 +15,44 @@ def check(cond, msg):
     ok += 1
 
 REC = cr.ACA.format(module="Building", id1="25BRN", id2="00000", id3="01234")
+SEARCH = F.e(cr.ACA_SEARCH)
 
-# The shared rule.
-check(cr.permit_url("B2512951BLDR", REC) == REC, "a known record keeps its own page")
-check(cr.permit_url("B2512951BLDR").endswith("module=Building&TabName=Building"), "B: Building search")
-check(cr.permit_url("P2601316WARE").endswith("module=Engineering&TabName=Engineering"), "P: Engineering search")
-check(cr.permit_url("Z25-421BLA").endswith("module=Planning&TabName=Planning"), "Z: Planning search")
-check(cr.permit_url("PROJ-26-0035").endswith("module=Building&TabName=Building"), "PROJ: Building search")
-check(cr.permit_url("D26-043INCT") == cr.ACA_HOME, "anything else: the portal's home page")
-check(cr.permit_url("") == "", "no number, no link")
-check(cr.is_record_url(REC) and not cr.is_record_url(cr.permit_url("B2512951BLDR")), "record vs search")
-
-# The build fills every link, from the city's map when it has the record.
+# The build fills a link the city's map knows, and leaves the rest blank.
 projects = [{"id": "a", "permits": [{"id": "B2512951BLDR", "url": ""}, {"id": "B25M0055PDEV", "url": ""},
                                     {"id": "Z25-421BLA", "url": "https://example.org/x"}]}]
 build.link_permits(projects, {"B2512951BLDR": {"aca": REC}})
 urls = [x["url"] for x in projects[0]["permits"]]
-check(urls[0] == REC, "the city's record page, when the map has it")
-check(urls[1] == cr.permit_url("B25M0055PDEV"), "the portal's search, when it doesn't")
-check(urls[2] == "https://example.org/x", "a link already there stays")
+check(urls == [REC, "", "https://example.org/x"], urls)
 
-# Rendering: the permits table, the plain number list, and numbers in running text.
+# The permits table: direct links only, and a search note when any lack one.
 p = {"id": "a", "permits": [{"id": "B2512951BLDR", "url": REC, "type": "Residential Building Permit"},
                             {"id": "B25M0055PDEV", "url": ""}]}
 tbl = F.permits_table(p)
-check(f'href="{F.e(REC)}"' in tbl and ">B2512951BLDR</a>" in tbl, "the table links a known record")
-check(">B25M0055PDEV</a>" in tbl and "Search the city’s permit portal for B25M0055PDEV" in tbl, "and searches for the rest")
-text = F.link_numbers("See B2512951BLDR & Z24-329CUP3 (P2601316WARE), not B25 or Z25-325", p)
-check(text.count("</a>") == 3, text)
-check(f'href="{F.e(REC)}"' in text, "a number the project knows uses its record page")
-check("&amp;" in text, "the rest of the text stays escaped")
-desc = F.description_html({"id": "a", "description": "Plans under B2510598BLDR.", "permits": []})
-check(">B2510598BLDR</a>" in desc, desc)
-lines = F.changes_list([("2026-10-02", "Demolition permit filed (B2615671DEMO)")], p=p)
-check(">B2615671DEMO</a>" in lines, lines)
+check(f'href="{F.e(REC)}"' in tbl and ">B2512951BLDR</a>" in tbl, "a known record links")
+check(">B25M0055PDEV</a>" not in tbl and "B25M0055PDEV" in tbl, "an unknown one is plain")
+check(tbl.count(SEARCH) == 1 and "No direct link to 1 of these permits’ records. Search for it on the" in tbl, tbl)
+check(SEARCH not in F.permits_table({"permits": [p["permits"][0]]}), "no note when every number links")
+check("No direct link to this permit’s record." in F.permits_table({"permits": [p["permits"][1]]}), "one permit")
+both = F.permits_table({"permits": [p["permits"][1], {"id": "B2600350BLDC", "url": ""}]})
+check("No direct link to these permits’ records. Search for them" in both, both)
 
-# The real data: every permit in projects.json has a link.
+# Running text: numbers the project has a record link for.
+text = F.link_numbers("See B2512951BLDR & B25M0055PDEV (P2601316WARE), not B25 or Z25-325", p)
+check(text.count("</a>") == 1 and f'href="{F.e(REC)}"' in text, text)
+check("&amp;" in text and "B25M0055PDEV" in text, "the rest stays escaped and plain")
+desc = F.description_html({"id": "a", "description": "Plans under B2512951BLDR.", "permits": p["permits"]})
+check(">B2512951BLDR</a>" in desc, desc)
+lines = F.changes_list([("2026-10-02", "Building permit filed (B2512951BLDR)")], p=p)
+check(">B2512951BLDR</a>" in lines, lines)
+
+# The real data: every permit with a link renders as one, and every list with
+# an unlinked permit carries the note.
 here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 data = json.load(open(os.path.join(here, "tests", "fixtures", "projects.json"), encoding="utf-8"))
 for proj in data["projects"]:
     html_ = F.permits_table(proj)
-    unlinked = [x["id"] for x in proj.get("permits") or [] if f">{x['id']}</a>" not in html_]
-    check(not unlinked, f"{proj['id']}: unlinked permits {unlinked}")
+    rows = proj.get("permits") or []
+    check(all(f">{x['id']}</a>" in html_ for x in rows if x.get("url")), f"{proj['id']}: a known link is missing")
+    check((SEARCH in html_) == any(not x.get("url") for x in rows), f"{proj['id']}: search note")
 
 print(f"test_permit_links: {ok} checks passed")

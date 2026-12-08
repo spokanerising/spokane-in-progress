@@ -42,31 +42,12 @@ ACA = (
     "?Module={module}&TabName={module}&capID1={id1}&capID2={id2}&capID3={id3}"
     "&agencyCode=SPOKANE&IsToShowInspection="
 )
-# A permit the city's map doesn't carry (from a downloaded portal export, a
-# weekly or monthly report, or typed by hand) has no record ids, and the portal
-# has no link that opens a record by its number alone (its search takes no
-# address-bar query; tested Dec. 8, 2026). Such a number links to the portal's
-# record search for its module, where a reader types the number.
-ACA_HOME = "https://aca.spokanepermits.org/CitizenAccess/"
-ACA_SEARCH = ACA_HOME + "Cap/CapHome.aspx?module={module}&TabName={module}"
-SEARCH_MODULES = {"B": "Building", "P": "Engineering", "Z": "Planning"}
-
-
-def permit_url(number, known=""):
-    """The link for a permit number: the record's own page when known, else
-    the portal's record search. Every permit number on the site links."""
-    if known:
-        return known
-    number = str(number or "").strip().upper()
-    if not number:
-        return ""
-    module = "Building" if number.startswith("PROJ-") else SEARCH_MODULES.get(number[:1])
-    return ACA_SEARCH.format(module=module) if module else ACA_HOME
-
-
-def is_record_url(url):
-    """True when a permit link opens the record itself, not a search."""
-    return "CapDetail.aspx" in (url or "")
+# The portal's record search, for permits with no direct link: the city's map
+# doesn't carry them (they come from portal downloads or the weekly and monthly
+# reports), so their record ids aren't known, and the portal has no address
+# that opens a record by its number alone (tested Dec. 8, 2026). Their numbers
+# show without a link, with a note under them pointing here.
+ACA_SEARCH = "https://aca.spokanepermits.org/CitizenAccess/Cap/CapHome.aspx?module=Building&TabName=Building"
 
 STAGES = ["Pre-Application", "Applied", "Approved", "Under Construction", "Complete"]
 PREDEV_MONTHS = 36          # a pre-development meeting with nothing since drops off after this (Dec. 4, 2026)

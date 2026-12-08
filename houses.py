@@ -29,7 +29,6 @@ import json
 import re
 from datetime import date, timedelta
 
-import city_records as cr
 import display_tidy
 import plats
 
@@ -232,7 +231,7 @@ def collect(records, sites, claimed_ids=(), claimed_parcels=()):
             "id": r["id"], "kind": kind, "stage": stage, "status": r.get("status", ""),
             "opened": r.get("opened") or "", "parcel": r.get("parcel") or "",
             "address": r.get("address") or "", "lat": r.get("lat"), "lng": r.get("lng"),
-            "url": cr.permit_url(r["id"], r.get("aca")), "fire": bool(FIRE.search(r.get("notes") or "")),
+            "url": r.get("aca") or "", "fire": bool(FIRE.search(r.get("notes") or "")),
             "site": site, "platKind": plat_kind(site), "record": r,
         })
     return out

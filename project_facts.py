@@ -346,13 +346,21 @@ def permit_rank(x):
 
 
 def permit_link(number, url=""):
-    """A permit number, linked to its record in the city's permit portal, or to
-    the portal's search when the record's own address isn't known."""
-    if not number:
+    """A permit number, linked to its record in the city's permit portal when
+    the record's address is known; otherwise plain (see search_note)."""
+    return f'<a href="{e(url)}" rel="noopener">{e(number)}</a>' if url else e(number)
+
+
+def search_note(missing, total):
+    """Under a permit list with numbers that have no direct link: where to
+    look them up. Empty when every number links."""
+    if not missing:
         return ""
-    url = cr.permit_url(number, url)
-    hint = "" if cr.is_record_url(url) else f' title="Search the city’s permit portal for {e(number)}"'
-    return f'<a href="{e(url)}" rel="noopener"{hint}>{e(number)}</a>'
+    whose = ("this permit’s record" if total == 1 else "these permits’ records" if missing == total
+             else f"{missing} of these permits’ records")
+    it = "it" if missing == 1 else "them"
+    return (f'<p class="source">No direct link to {whose}. Search for {it} on the '
+            f'<a href="{e(cr.ACA_SEARCH)}" rel="noopener">city’s permit portal</a>.</p>')
 
 
 # A permit number in running text: building and trade (B2512951BLDR), pre-app
@@ -362,8 +370,8 @@ PERMIT_NUMBER = re.compile(r"\b(?:[BP]\d{2}M?\d{4,5}[A-Z]{3,4}|Z\d{2}-\d{3}[A-Z]
 
 
 def link_numbers(text, p=None):
-    """Escaped text with every permit number in it linked (descriptions,
-    timeline and What changed lines)."""
+    """Escaped text with each permit number the project has a record link for
+    linked (descriptions, timeline and What changed lines)."""
     known = {x.get("id"): x.get("url") for x in (p or {}).get("permits") or []}
     return PERMIT_NUMBER.sub(lambda m: permit_link(m.group(0), known.get(m.group(0), "")), e(text))
 
@@ -388,6 +396,7 @@ def permits_table(p):
                 f'<tbody>{"".join(tr(x) for x in rest)}</tbody></table></div></details>')
     return ('<div class="permitsbox" id="permits"><h3 class="psec__sub">Permits</h3><div class="tablewrap"><table class="ptable">'
             f'{head}<tbody>{"".join(tr(x) for x in first)}</tbody></table></div>{more}'
+            f'{search_note(sum(not x.get("url") for x in rows), len(rows))}'
             '<p class="source">Source: City of Spokane permit records. Status is the city’s own word; finaled permits carry no date in the public records.</p></div>')
 
 
@@ -659,7 +668,7 @@ def incentive_rows(p):
         homes = f" for {plural(x['units'], 'home', 'homes')}" if x.get("units") else ""
         if x.get("status") == "applied":       # an application in the city's permit portal (issue 158)
             on = f" {e(ap_date(x['date']))}" if x.get("date") else ""
-            rec = f" (permit portal record {permit_link(x['record'])})" if x.get("record") else ""
+            rec = f" (permit portal record {e(x['record'])})" if x.get("record") else ""
             when = (f"Applied for its final certificate{on}{rec}." if x.get("stage") == "final"
                     else f"Applied{on}{rec}. No council approval on record yet.")
         elif x.get("status") == "final":
@@ -910,7 +919,9 @@ def body(p, links, meta=None, built_at="", today="", extra=None):
         plain("Design review", p.get("drbFile")),
         sepa_row(p),
         None if has_permits else row("Permit application"),
-        ("Permit numbers", ", ".join(permit_link(n) for n in p["permitNumbers"])) if not has_permits and p.get("permitNumbers") else None,
+        ("Permit numbers", ", ".join(e(n) for n in p["permitNumbers"])
+         + f'<small class="prov">No direct links. Search on the <a href="{e(cr.ACA_SEARCH)}" rel="noopener">city’s permit portal</a>.</small>')
+        if not has_permits and p.get("permitNumbers") else None,
     ]
     others = [row(f.get("label")) for f in p.get("fields") or []
               if f.get("label") not in used and f.get("label") not in building_labels + list(PEOPLE) + ["Stage"]]

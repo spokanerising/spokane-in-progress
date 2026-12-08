@@ -739,12 +739,13 @@ def shown_permits(own, siblings, listed):
 
 
 def link_permits(projects, records):
-    """Fill every permit's link: the record's page where the city's map knows
-    its ids, else the portal's search for its number (city_records.permit_url)."""
+    """Fill a permit's missing link wherever the city's map knows its record
+    (a permit can reach a project by a path that drops it). The rest stay
+    blank: they show unlinked, with a note to search the portal."""
     for p in projects:
         for x in p.get("permits") or []:
             if not x.get("url"):
-                x["url"] = cr.permit_url(x.get("id"), (records.get(x.get("id")) or {}).get("aca", ""))
+                x["url"] = (records.get(x.get("id")) or {}).get("aca", "")
 
 
 def main_permit_url(permits):
@@ -1572,7 +1573,7 @@ def main():
     # One spelling per developer and architect, for ?who= and /by/ pages (#54).
     soft("Developer and architect names", names.add, projects)
 
-    # Every permit number links to the city's permit portal.
+    # Every permit the city's map knows links to its record.
     link_permits(projects, records)
 
     # Last check before anything is saved (#79). If it fails, the build stops

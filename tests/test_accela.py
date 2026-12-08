@@ -224,7 +224,7 @@ check(keys == {"APPLIED-D26-170INCT"}, f"only the recent unmatched conditional a
 
 import project_facts as pf
 label, html = pf.incentive_rows(by["gn"])[0]
-check(label == "Parking 2 People" and "Applied Oct. 19, 2026 (permit portal record <a " in html and ">D26-185INCT</a>). No council approval on record yet." in html, html)
+check(label == "Parking 2 People" and "Applied Oct. 19, 2026 (permit portal record D26-185INCT). No council approval on record yet." in html, html)
 check("Applied for its final certificate" in pf.incentive_rows(by["stuart"])[0][1], "final applications say so")
 tags = pf.incentive_tags(by["gn"])
 check('class="no-num is-applied"' in tags and "<span>applied</span>" in tags, tags)
