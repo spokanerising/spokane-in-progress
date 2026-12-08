@@ -1,0 +1,18 @@
+{
+  "project": "city-b26m0088pdev",
+  "permits": [
+    "B26M0088PDEV"
+  ],
+  "at": "2026-12-08T02:59:50Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "description": "Small assisted living facility estimated at $5 million valuation. Estimated to start construction in March 2027. Unit count is a guesstimate.",
+    "units": 25
+  },
+  "was": {
+    "description": "Small assisted living facility estimated at $5 million valuation. Estimated to start construction in March 2027.",
+    "units": null
+  },
+  "unset": [],
+  "note": ""
+}
