@@ -2332,6 +2332,16 @@
     "Home count added: 6"
    ]
   ],
+  "city-b25m0067pdev": [
+   [
+    "2026-12-07",
+    "Added to the map"
+   ],
+   [
+    "2025-06-24",
+    "Pre-development conference filed (B25M0067PDEV)"
+   ]
+  ],
   "city-b25m0073pdev": [
    [
     "2026-11-28",
@@ -5805,6 +5815,13 @@
    },
    "status": "Pre-Application",
    "units": 6
+  },
+  "city-b25m0067pdev": {
+   "permits": {
+    "B25M0067PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 168
   },
   "city-b25m0073pdev": {
    "permits": {

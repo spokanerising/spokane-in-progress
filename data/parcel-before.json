@@ -33,6 +33,7 @@
   "25244.4303": {"seen": "2026-11-29", "stage": "Applied", "use": "Two-to-Four Unit", "vacant": false},
   "25244.5903": {"seen": "2026-12-02", "stage": "Approved", "use": "Single Unit", "vacant": false},
   "25251.0116": {"seen": "2026-12-04", "stage": "Approved", "use": "Single Unit", "vacant": false},
+  "25252.5108": {"seen": "2026-12-08", "stage": "Pre-Application", "use": "Vacant Land", "vacant": true},
   "25253.0039": {"seen": "2026-12-05", "stage": "Pre-Application", "use": "Vacant Land", "vacant": true},
   "25254.0056": {"seen": "2026-12-03", "stage": "Pre-Application", "use": "Single Unit", "vacant": false},
   "25261.1521": {"seen": "2026-11-29", "stage": "Under Construction", "use": "Two-to-Four Unit", "vacant": true},

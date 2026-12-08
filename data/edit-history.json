@@ -2926,5 +2926,23 @@
    "unset": [],
    "note": "Merged Adams Townhomes into Decatur Ave & Adams St Townhomes"
   }
+ ],
+ "city-b25m0067pdev": [
+  {
+   "at": "2026-12-08T05:22:57Z",
+   "file": "2026/12/20261208T052257Z-city-b25m0067pdev-3yfrob.json",
+   "set": {
+    "name": "Canyon Bluff Apartments",
+    "description": "Construction of approximately 168 multi-family units on approximately 11.18 acres.",
+    "status": "Pre-Application",
+    "statusUpdated": "2026-08-01",
+    "units": 168,
+    "lat": 47.637465,
+    "lng": -117.452128
+   },
+   "was": {},
+   "unset": [],
+   "note": "Added with Add project"
+  }
  ]
 }

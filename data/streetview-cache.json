@@ -158,6 +158,7 @@
   "city-b25m0055pdev": {"checked": "2026-12-04", "found": {"date": "2021-08", "lat": 47.66434871457888, "lng": -117.434212283092, "pano": "Y76MJE_Z2Lcq2vAEWLy70Q"}, "lat": 47.664173, "lng": -117.434246},
   "city-b25m0061pdev": {"checked": "2026-12-04", "found": {"date": "2011-08", "lat": 47.68913917647915, "lng": -117.4152733603519, "pano": "6WVwuwqvvaBl_zxHcD14Rg"}, "lat": 47.689353, "lng": -117.415425},
   "city-b25m0066pdev": {"checked": "2026-12-04", "found": {"date": "2025-05", "lat": 47.64036866144107, "lng": -117.3885543601788, "pano": "oIiwN2c-SUuafpIJCQKV2A"}, "lat": 47.640338, "lng": -117.388806},
+  "city-b25m0067pdev": {"checked": "2026-12-08", "found": null, "lat": 47.637465, "lng": -117.452128},
   "city-b25m0073pdev": {"checked": "2026-12-04", "found": {"date": "2025-08", "lat": 47.6556141507074, "lng": -117.4490565362241, "pano": "QxGuw99AC7uRx1So0Zzagw"}, "lat": 47.655903, "lng": -117.449003},
   "city-b25m0074pdev": {"checked": "2026-12-04", "found": {"date": "2025-05", "lat": 47.64849236419805, "lng": -117.3706398014152, "pano": "QPMihIIjBrp2MzvuqgaZxA"}, "lat": 47.648451, "lng": -117.370904},
   "city-b25m0075pdev": {"checked": "2026-12-04", "found": {"date": "2025-05", "lat": 47.70349875820359, "lng": -117.3694672374158, "pano": "VeLn75BWOZsTdR1LIkj6bg"}, "lat": 47.703467, "lng": -117.369203},
