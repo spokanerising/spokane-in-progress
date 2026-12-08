@@ -1,0 +1,20 @@
+{
+  "project": "city-b25m0067pdev",
+  "permits": [
+    "B25M0067PDEV"
+  ],
+  "at": "2026-12-08T05:22:57Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "name": "Canyon Bluff Apartments",
+    "description": "Construction of approximately 168 multi-family units on approximately 11.18 acres.",
+    "status": "Pre-Application",
+    "statusUpdated": "2026-08-01",
+    "units": 168,
+    "lat": 47.637465,
+    "lng": -117.452128
+  },
+  "was": {},
+  "unset": [],
+  "note": "Added with Add project"
+}
