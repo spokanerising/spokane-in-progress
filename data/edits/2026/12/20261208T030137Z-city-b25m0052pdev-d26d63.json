@@ -1,0 +1,22 @@
+{
+  "project": "city-b25m0052pdev",
+  "permits": [
+    "B25M0052PDEV"
+  ],
+  "at": "2026-12-08T03:01:37Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "units": 48,
+    "imageUrl": "https://projects.spokanerising.com/media/city-b25m0052pdev/20261208T030111Z-7ad6e08d.jpg",
+    "imageCredit": "ZBA Architects/City records",
+    "imagePermission": "public-record"
+  },
+  "was": {
+    "units": null,
+    "imageUrl": null,
+    "imageCredit": null,
+    "imagePermission": null
+  },
+  "unset": [],
+  "note": ""
+}
