@@ -243,6 +243,7 @@
   "city-b26m0117pdev": {"checked": "2026-12-05", "found": {"date": "2025-07", "lat": 47.72217218069382, "lng": -117.4902291219384, "pano": "3gfnhuWieisU8Ox7liFCGw"}, "lat": 47.722392, "lng": -117.489859},
   "city-b26m0119pdev": {"checked": "2026-12-05", "found": {"date": "2025-04", "lat": 47.65644052289731, "lng": -117.38421392128, "pano": "LaIomdcDN_1X30GuPtSxCw"}, "lat": 47.65645, "lng": -117.384018},
   "city-b26m0123pdev": {"checked": "2026-12-05", "found": null, "lat": 47.69912, "lng": -117.336715},
+  "city-b26m0124pdev": {"checked": "2026-12-08", "found": {"date": "2025-07", "lat": 47.67853917487515, "lng": -117.4418218616403, "pano": "7lnXjWgORSX-G8-iC98iZQ"}, "lat": 47.678728, "lng": -117.441855},
   "city-d26-043inct": {"checked": "2026-12-07", "found": {"date": "2025-07", "lat": 47.67613528897433, "lng": -117.4266994664632, "pano": "Xg40Faq98rTLS1ccogFZ-A"}, "lat": 47.676111, "lng": -117.426333},
   "conversion-126-w-sinto-ave": {"checked": "2026-12-04", "found": {"date": "2025-05", "lat": 47.67057802613056, "lng": -117.4137183387533, "pano": "ZCC-3YOnY9BzgyIN1GLOMQ"}, "lat": 47.670813, "lng": -117.413741},
   "conversion-411-w-1st-ave": {"checked": "2026-12-04", "found": {"date": "2025-05", "lat": 47.65658697330768, "lng": -117.4187508881843, "pano": "PuqvWvm4P9CoES9_oT6FvA"}, "lat": 47.656477, "lng": -117.418708},

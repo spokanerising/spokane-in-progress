@@ -1,5 +1,25 @@
 [
  {
+  "key": "B26M0125PDEV",
+  "kind": "check",
+  "source": "city permit map: the name doesn't say if it's housing. Check the city's page",
+  "permits": [
+   "B26M0125PDEV"
+  ],
+  "name": "Dwight Merkel Sports Complex Expansion",
+  "address": "4918 W Wellesley Ave",
+  "units": null,
+  "estCost": null,
+  "date": "2026-12-07",
+  "status": "Pre-Application",
+  "description": "",
+  "parcelId": "26344.0021",
+  "reportUrl": "",
+  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00125&agencyCode=SPOKANE&IsToShowInspection=",
+  "confidence": "hand",
+  "unsure": []
+ },
+ {
   "key": "EDIT-2026-12-20261204T021953Z-PLAT-YORK-DUPLEXES-71D462",
   "kind": "orphan",
   "source": "no project has that id, and the edit lists no permit numbers, so it changes nothing on the map",
@@ -72,6 +92,26 @@
   "parcelId": "",
   "reportUrl": "",
   "url": "https://github.com/spokanerising/spokane-in-progress/blob/main/data/edits/2026/12/20261201T081207Z-city-b23m0096pdev-migrated.json",
+  "confidence": "hand",
+  "unsure": []
+ },
+ {
+  "key": "B2618633BLDC",
+  "kind": "check",
+  "source": "city permit map: the name doesn't say if it's housing. Check the city's page",
+  "permits": [
+   "B2618633BLDC"
+  ],
+  "name": "SIA TREX Central Hall",
+  "address": "9000 W Airport Dr",
+  "units": null,
+  "estCost": null,
+  "date": "2026-11-18",
+  "status": "Applied",
+  "description": "",
+  "parcelId": "25310.9021",
+  "reportUrl": "",
+  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BCN&capID2=00000&capID3=00519&agencyCode=SPOKANE&IsToShowInspection=",
   "confidence": "hand",
   "unsure": []
  },

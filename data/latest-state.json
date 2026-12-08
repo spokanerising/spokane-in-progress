@@ -675,7 +675,7 @@
   "city-b2500228bldc": {
    "permits": {
     "B2418444DEMO": "Final",
-    "B2500228BLDC": "Issued",
+    "B2500228BLDC": "Final Inspection Done",
     "B2603476BLDR": "Issued",
     "B2606001BLDC": "Issued",
     "B2608254DEMO": "Final"
@@ -1746,6 +1746,12 @@
    "status": "Pre-Application",
    "units": null
   },
+  "city-b26m0124pdev": {
+   "permits": {},
+   "stalledFrom": "",
+   "status": "Pre-Application",
+   "units": 2
+  },
   "city-d26-043inct": {
    "permits": {},
    "stalledFrom": "",
@@ -2197,7 +2203,7 @@
   "plat-west-queen-avenue": {
    "permits": {
     "B2607455BLDR": "Issued",
-    "B2615418BLDR": "Revisions Required"
+    "B2615418BLDR": "Plan Review"
    },
    "stalledFrom": "",
    "status": "Under Construction",

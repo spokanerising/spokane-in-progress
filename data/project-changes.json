@@ -3164,6 +3164,16 @@
     "Pre-development conference filed (B26M0123PDEV)"
    ]
   ],
+  "city-b26m0124pdev": [
+   [
+    "2026-12-08",
+    "Added to the map"
+   ],
+   [
+    "2026-12-07",
+    "Pre-development conference filed (B26M0124PDEV)"
+   ]
+  ],
   "city-d26-043inct": [
    [
     "2026-12-06",
@@ -5332,7 +5342,7 @@
    "permits": {
     "B2418444DEMO": "Final",
     "B24M0106PDEV": "Final",
-    "B2500228BLDC": "Issued",
+    "B2500228BLDC": "Final Inspection Done",
     "B2603476BLDR": "Issued",
     "B2606001BLDC": "Issued",
     "B2608254DEMO": "Final",
@@ -6497,6 +6507,13 @@
    "status": "Pre-Application",
    "units": null
   },
+  "city-b26m0124pdev": {
+   "permits": {
+    "B26M0124PDEV": "Scheduled"
+   },
+   "status": "Pre-Application",
+   "units": 2
+  },
   "city-d26-043inct": {
    "permits": {},
    "status": "Applied",
@@ -7265,7 +7282,7 @@
   "plat-west-queen-avenue": {
    "permits": {
     "B2607455BLDR": "Issued",
-    "B2615418BLDR": "Revisions Required"
+    "B2615418BLDR": "Plan Review"
    },
    "status": "Under Construction",
    "units": 2

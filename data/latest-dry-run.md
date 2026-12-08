@@ -1,9 +1,10 @@
-# Latest: dry run (2026-12-07)
+# Latest: dry run (2026-12-08)
 
 What the Latest page (issue 242) would show for the last 30 days. Nothing on the site reads this yet.
 
-Watching since 2026-12-06. 18 posts.
+Watching since 2026-12-06. 19 posts.
 
+- 2026-12-07 · predev · Pre-development conference filed for Montgomery Ave Duplex, two homes in Emerson/Garfield.
 - 2026-12-07 (noticed) · finished · Construction finished on Emanuel Unit Lot, one home in Lincoln Heights.
 - 2026-12-07 (noticed) · finished · Construction finished on 6206 N Smith St, one home in Hillyard.
 - 2026-12-06 · news · The Spokesman-Review: [The Dirt: Marijuana dispensary to replace Enterprise location](https://www.spokesman.com/stories/2026/dec/06/the-dirt-marijuana-dispensary-to-replace-enterpris/) → Garnet 4-Plex

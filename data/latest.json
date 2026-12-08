@@ -1,5 +1,5 @@
 {
- "built": "2026-12-07",
+ "built": "2026-12-08",
  "held": [],
  "mostCovered": [
   {
@@ -24,6 +24,19 @@
   }
  ],
  "posts": [
+  {
+   "context": "The first pre-development conference filed in Emerson/Garfield in 2026.",
+   "date": "2026-12-07",
+   "homes": 2,
+   "id": "predev:city-b26m0124pdev:2026-12-07",
+   "kind": "predev",
+   "name": "Montgomery Ave Duplex",
+   "neighborhood": "Emerson/Garfield",
+   "project": "city-b26m0124pdev",
+   "source": "city",
+   "stage": "Pre-Application",
+   "text": "Pre-development conference filed for Montgomery Ave Duplex, two homes in Emerson/Garfield."
+  },
   {
    "context": "Finished 2 years and 4 months after its first permit was filed.",
    "date": "2026-12-07",
@@ -2195,23 +2208,6 @@
    "source": "city",
    "stage": "Under Construction",
    "text": "Final plat recorded for Greeley 27th Avenue, five homes in Rockwood."
-  },
-  {
-   "date": "2025-12-07",
-   "headline": "The Dirt: Cannabis shop planned for West Hills",
-   "id": "news:https://spokesman.com/stories/2025/dec/07/the-dirt-cannabis-shop-planned-for-west-hills",
-   "kind": "news",
-   "link": "https://www.spokesman.com/stories/2025/dec/07/the-dirt-cannabis-shop-planned-for-west-hills/",
-   "names": [
-    "E Princeton Duplexes"
-   ],
-   "outlet": "The Spokesman-Review",
-   "projects": [
-    "city-b2515144bldr"
-   ],
-   "roundup": true,
-   "source": "news",
-   "url": "https://spokesman.com/stories/2025/dec/07/the-dirt-cannabis-shop-planned-for-west-hills"
   }
  ],
  "projects": {
@@ -2781,6 +2777,12 @@
    "neighborhood": "Hillyard",
    "stage": "Pre-Application"
   },
+  "city-b26m0124pdev": {
+   "homes": 2,
+   "name": "Montgomery Ave Duplex",
+   "neighborhood": "Emerson/Garfield",
+   "stage": "Pre-Application"
+  },
   "city-d26-043inct": {
    "homes": 43,
    "name": "Millennium Monroe 2",
@@ -2855,9 +2857,9 @@
   "days": 28,
   "filed": 50,
   "finished": 2,
-  "from": "2026-11-10",
+  "from": "2026-11-11",
   "permitted": 33,
-  "proposals": 3,
+  "proposals": 4,
   "stories": 3
  },
  "week": {
@@ -2912,10 +2914,10 @@
    }
   ],
   "finished": 2,
-  "from": "2026-12-01",
+  "from": "2026-12-02",
   "permitted": 0,
-  "proposals": 0,
+  "proposals": 1,
   "sentence": "November’s 52 homes filed is below the monthly average of 90 since January.",
-  "to": "2026-12-07"
+  "to": "2026-12-08"
  }
 }

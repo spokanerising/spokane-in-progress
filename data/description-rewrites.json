@@ -1040,6 +1040,20 @@
   "reason": null,
   "source": "Pacific and Perry Multi-Family Building A is a 4-story double-loaded corridor building containing 70 dwelling units. Building B is a 4-story walk-up apartment building containing 31 dwelling units. All existing structures will be demolished. Alleyway and East 2nd (upper) Ave will receive street improvements."
  },
+ "49f57579a92ee9a056fc": {
+  "at": "2026-12-08",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "name": null,
+  "output": "A pre-development review for one detached, two-story rear duplex with two homes behind an existing home. Each 1,008 sq. ft. home has two bedrooms and one bathroom.",
+  "projectName": "Montgomery Ave Duplex",
+  "prompt": "3",
+  "raw": "NAME: Montgomery Ave Duplex\nTEXT: A pre-development review for one detached, two-story rear duplex with two homes behind an existing home. Each 1,008 sq. ft. home has two bedrooms and one bathroom.",
+  "reason": "dropped number 5, 10, 15, 28, 36, 2016",
+  "retried": true,
+  "retryOutput": "A pre-development review for one detached, two-story rear duplex with two homes behind an existing home. The 36 ft x 28 ft duplex footprint is 1,008 sq. ft., totaling 2,016 sq. ft. with 5 ft side setbacks, 10-15 ft building separation, 2 alley parking stalls, a pedestrian walkway, and rear sliding-door exits.",
+  "retryReason": "more than 55 words",
+  "source": "Montgomery Ave Duplex Pre-Development review for one detached, 2-story rear duplex behind the existing home. Duplex footprint: 36 ft x 28 ft (1,008 sq. ft.); 2,016 sq. ft. total; 2 units. Each unit is approx. 1,008 sq. ft. with 2 bedrooms and 1 bathroom. Existing front home remains. Concept includes 5 ft side setbacks, approx. 10-15 ft building separation, 2 alley parking stalls, a continuous pedestrian walkway to the alley, and rear sliding-door exits."
+ },
  "4af52611a4045c60c4eb": {
   "at": "2026-12-05",
   "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
