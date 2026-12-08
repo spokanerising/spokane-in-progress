@@ -1,0 +1,35 @@
+{
+  "project": "city-b2612084elec",
+  "permits": [
+    "B26M0040PDEV",
+    "B26M0041PDEV",
+    "PROJ-25-0002",
+    "P2506870WARE",
+    "P2506873WARE",
+    "P2506874WARE",
+    "P2506875WARE",
+    "P2506876WARE",
+    "P2506877WARE",
+    "P2506878WARE",
+    "P2506879WARE",
+    "P2602842WARE",
+    "P2603974SEBL",
+    "B2517706ELEC",
+    "B2605860ELEC",
+    "B2609558ELEC",
+    "B2610284ELEC",
+    "B2610813MECH",
+    "B2612084ELEC",
+    "B2612569MECH"
+  ],
+  "at": "2026-12-08T02:46:05Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "description": "The first phase of Frequency Park (formerly Radio Park), a 20-acre development on the old KXLY tower site at Regal Street and Palouse Highway. It is a four-story building of 156 homes for active adults, with a four-story parking garage. Later phases would add a second apartment building, a drive-thru restaurant, and six retail buildings."
+  },
+  "was": {
+    "description": "New drive through restaurant."
+  },
+  "unset": [],
+  "note": "Drive-thru text was another phase's pre-development meeting; whole-site description approved by Anthony in chat"
+}
