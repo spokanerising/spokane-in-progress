@@ -257,9 +257,9 @@ with sync_playwright() as pw:
     shot = pg.evaluate("Math.max(...[...document.querySelectorAll('.sg *')].map(e => e.getBoundingClientRect().right))")
     check(shot <= 391, f"the form fits a phone ({shot})")
     pg.click(".sg__close")
-    check(pg.locator(".sbtns [data-suggest-photo]").is_visible(), "Add a photo beside Suggest an edit on the page")
+    check(pg.locator(".sacts [data-suggest-photo]").is_visible(), "Add a photo beside Suggest an edit on the page")
     with pg.expect_file_chooser() as fc:
-        pg.click(".sbtns [data-suggest-photo]")
+        pg.click(".sacts [data-suggest-photo]")
     check(fc.value.is_multiple() and pg.locator("dialog.sg[open]").is_visible(), "Add a photo opens the form and the photo picker")
     pg.keyboard.press("Escape")
 

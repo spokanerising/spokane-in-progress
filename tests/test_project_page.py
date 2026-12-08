@@ -88,7 +88,8 @@ docp = next(p for p in P if p["id"] not in (big["id"], plain["id"], pic["id"]))
 docp["docUrl"] = "https://example.org/plans.pdf"; docp["docLabel"] = "Design review packet"; docp["docThumb"] = "/og-card.png"; docp["docPages"] = 12
 # County Assessor facts (#88 phase 2) on the big project; a "before" reading on the image one.
 big.update({"siteUse": "Single-family home (2 parcels)", "siteUseWhen": "now", "landValue": 1234567,
-            "landValueYear": 2026, "acres": 0.5, "lastSale": {"date": "2024-03-01", "price": 900000, "parcels": 2, "of": 3}})
+            "landValueYear": 2026, "acres": 0.5, "lastSale": {"date": "2024-03-01", "price": 900000, "parcels": 2, "of": 3},
+            "parcelId": "35333.1234", "zone": "RMF", "zoneName": "Residential Multifamily"})
 pic.update({"siteUse": "Church", "siteUseWhen": "before", "landValue": 400000, "acres": 2.0,
             "sales": [{"date": "2025-07-28", "price": 1200000, "parcels": 1, "of": 2}, {"date": "2019-02-08", "price": 85000, "parcels": 2, "of": 2}],
             "lastSale": {"date": "2025-07-28", "price": 1200000, "parcels": 1, "of": 2},
@@ -141,7 +142,7 @@ with sync_playwright() as pw:
 
     # Sections, in order, each with a heading and an anchor.
     ids = pg.eval_on_selector_all("#detail-body .psec", "els => els.map(e => e.id)")
-    order = ["building", "incentives", "people", "progress", "site", "neighborhood", "news"]
+    order = ["building", "people", "progress", "incentives", "news", "site", "neighborhood"]
     check(ids == [i for i in order if i in ids] and "building" in ids and "progress" in ids, ids)
     heads = pg.eval_on_selector_all("#detail-body .psec__hed", "els => els.map(e => e.textContent)")
     check(len(heads) == len(ids), heads)
@@ -158,7 +159,8 @@ with sync_playwright() as pw:
     check("$1.2 million · $2.5 million an acre" in site_text and "2026 assessment of the land alone" in site_text, site_text)
     check("$900,000 on March 1, 2024 (2 of 3 parcels)" in site_text, site_text)
     rows = pg.eval_on_selector_all("#site dt", "els => els.map(e => e.textContent)")
-    check(rows.index("Land value") < rows.index("Last sale") < rows.index("Zoning"), rows)
+    check(rows[:2] == ["Parcel", "Zoning"] and rows.index("Land value") < rows.index("Last sale"), rows)
+    check("County property record (SCOUT)" in pg.locator("#site .specs").inner_text(), "the county's record, named, under the parcel")
     check("Spokane County Assessor" in pg.locator("#site .psec__src").inner_text(), "Assessor named in the source line")
 
     # In the news.
