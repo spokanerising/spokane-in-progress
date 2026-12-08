@@ -62,6 +62,12 @@ with sync_playwright() as pw:
             check("Under exploration" in pg.locator("#spine-key").inner_text() and "Pre-application" not in pg.locator("#keycard").inner_text(),
                   "the stage is called under exploration")
             check("Developers are exploring" in pg.locator("#lede").inner_text() or "exploring" not in pg.locator("#lede").inner_text(), "the headline's wording")
+            # Every stage name and its count on one line, even with four-digit counts (Dec. 2026).
+            lines = pg.evaluate("""() => { document.querySelectorAll('#spine-key b').forEach((b) => { b.textContent = '1,753'; });
+              const lh = parseFloat(getComputedStyle(document.querySelector('#spine-key li')).lineHeight) || 20;
+              return [...document.querySelectorAll('#spine-key li')].filter((li) => li.getBoundingClientRect().height > lh * 1.5).map((li) => li.textContent); }""")
+            check(not lines, f"key names wrap onto two lines: {lines}")
+            pg.evaluate("drawSpine()")
             # Whole city fits beside the card, not under it.
             pg.evaluate("showWholeCity()"); pg.wait_for_timeout(1000)
             west = pg.evaluate("map.project(cityBounds()[0]).x + map.getContainer().getBoundingClientRect().left")
