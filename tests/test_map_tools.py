@@ -51,7 +51,8 @@ with sync_playwright() as pw:
     pg.wait_for_timeout(200)
     bb = pg.evaluate("map.getBounds().toArray().flat()")
     check(bb[0] <= city[0] + 0.002 and bb[1] <= city[1] + 0.002 and bb[2] >= city[2] - 0.002 and bb[3] >= city[3] - 0.002, f"whole city in view {bb} vs {city}")
-    check(pg.evaluate("map.getZoom()") > 10, "and not zoomed out past it")
+    # Fit beside the key card (400px wide): about zoom 10 at 1280 wide.
+    check(pg.evaluate("map.getZoom()") > 9.5, "and not zoomed out past it")
 
     # Skip links: the first two tab stops.
     def fresh():
