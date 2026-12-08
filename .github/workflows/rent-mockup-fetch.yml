@@ -1,0 +1,49 @@
+name: Rent mockup data fetch (temporary, not for merge)
+on:
+  push:
+    branches: [claude/project-thread-l01y8x]
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Fetch
+        env:
+          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+        run: |
+          mkdir -p out
+          python3 - <<'PY'
+          import json, os, urllib.request, sys
+          sys.path.insert(0, ".")
+          import peers
+          key = os.environ.get("CENSUS_API_KEY", "")
+          UA = {"User-Agent": "Mozilla/5.0 (spokane-in-progress data fetch)"}
+          def get(url):
+              return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120).read()
+          rent, permits, notes = {}, {}, []
+          for y in range(2005, 2027):
+              if y == 2020: continue
+              u = f"https://api.census.gov/data/{y}/acs/acs1?get=NAME,B25064_001E,B25064_001M&for=place:67000&in=state:53" + (f"&key={key}" if key else "")
+              try: rent[y] = json.loads(get(u))[1]
+              except Exception as e: notes.append(f"acs {y}: {e}")
+              try:
+                  rows = peers.parse_bps(get(f"{peers.BPS}we{y}a.txt").decode("latin-1"))
+                  permits[y] = rows.get(("53", "Spokane"))
+              except Exception as e: notes.append(f"bps {y}: {e}")
+          json.dump({"rent": rent, "permits": permits, "notes": notes}, open("out/census.json", "w"), indent=1)
+          for name in ["r-cpi-u-rs-allitems.xlsx", "r-cpi-u-rs-alllessshelter.xlsx"]:
+              try: open("out/" + name, "wb").write(get("https://www.bls.gov/cpi/research-series/" + name))
+              except Exception as e: notes.append(f"bls {name}: {e}")
+          print(json.dumps(notes, indent=1))
+          PY
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rent-data
+          path: out/
