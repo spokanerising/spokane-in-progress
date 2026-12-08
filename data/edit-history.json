@@ -2893,5 +2893,25 @@
    "unset": [],
    "note": "Drive-thru text was another phase's pre-development meeting; whole-site description approved by Anthony in chat"
   }
+ ],
+ "city-b25m0052pdev": [
+  {
+   "at": "2026-12-08T03:01:37Z",
+   "file": "2026/12/20261208T030137Z-city-b25m0052pdev-d26d63.json",
+   "set": {
+    "units": 48,
+    "imageUrl": "https://projects.spokanerising.com/media/city-b25m0052pdev/20261208T030111Z-7ad6e08d.jpg",
+    "imageCredit": "ZBA Architects/City records",
+    "imagePermission": "public-record"
+   },
+   "was": {
+    "units": null,
+    "imageUrl": null,
+    "imageCredit": null,
+    "imagePermission": null
+   },
+   "unset": [],
+   "note": ""
+  }
  ]
 }
