@@ -2913,5 +2913,18 @@
    "unset": [],
    "note": ""
   }
+ ],
+ "city-b2609293bldr": [
+  {
+   "at": "2026-12-08T03:05:22Z",
+   "file": "2026/12/20261208T030522Z-city-b2609293bldr-merge-md4puf.json",
+   "set": {
+    "name": "Decatur Ave & Adams St Townhomes",
+    "description": "A two-lot short plat, dividing land for three new homes."
+   },
+   "was": {},
+   "unset": [],
+   "note": "Merged Adams Townhomes into Decatur Ave & Adams St Townhomes"
+  }
  ]
 }
