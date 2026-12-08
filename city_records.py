@@ -42,6 +42,12 @@ ACA = (
     "?Module={module}&TabName={module}&capID1={id1}&capID2={id2}&capID3={id3}"
     "&agencyCode=SPOKANE&IsToShowInspection="
 )
+# The portal's record search, for permits with no direct link: the city's map
+# doesn't carry them (they come from portal downloads or the weekly and monthly
+# reports), so their record ids aren't known, and the portal has no address
+# that opens a record by its number alone (tested Dec. 8, 2026). Their numbers
+# show without a link, with a note under them pointing here.
+ACA_SEARCH = "https://aca.spokanepermits.org/CitizenAccess/Cap/CapHome.aspx?module=Building&TabName=Building"
 
 STAGES = ["Pre-Application", "Applied", "Approved", "Under Construction", "Complete"]
 PREDEV_MONTHS = 36          # a pre-development meeting with nothing since drops off after this (Dec. 4, 2026)

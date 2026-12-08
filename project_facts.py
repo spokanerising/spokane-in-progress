@@ -30,6 +30,7 @@ import re
 from urllib.parse import quote
 
 import branding
+import city_records as cr
 
 AP_MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."]
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
@@ -283,7 +284,7 @@ def timeline(p):
     for m in p.get("milestones") or []:
         items.append(f'<li{" class=\"is-est\"" if m.get("estimated") else ""}>'
                      f'<time datetime="{e(m.get("date"))}">{e(ap_date(m.get("date")))}</time> '
-                     f'<span>{e(m.get("label"))}{" " + est() if m.get("estimated") else ""}</span></li>')
+                     f'<span>{link_numbers(m.get("label"), p)}{" " + est() if m.get("estimated") else ""}</span></li>')
     if p.get("statusUpdated"):
         mark = ""
         if stage_inferred(p) or not p.get("stageSinceExact"):
@@ -344,12 +345,43 @@ def permit_rank(x):
     return (0 if "building" in t else 1, "".join(chr(0x10FFFF - ord(c)) for c in (x.get("opened") or "")))
 
 
+def permit_link(number, url=""):
+    """A permit number, linked to its record in the city's permit portal when
+    the record's address is known; otherwise plain (see search_note)."""
+    return f'<a href="{e(url)}" rel="noopener">{e(number)}</a>' if url else e(number)
+
+
+def search_note(missing, total):
+    """Under a permit list with numbers that have no direct link: where to
+    look them up. Empty when every number links."""
+    if not missing:
+        return ""
+    whose = ("this permit’s record" if total == 1 else "these permits’ records" if missing == total
+             else f"{missing} of these permits’ records")
+    it = "it" if missing == 1 else "them"
+    return (f'<p class="source">No direct link to {whose}. Search for {it} on the '
+            f'<a href="{e(cr.ACA_SEARCH)}" rel="noopener">city’s permit portal</a>.</p>')
+
+
+# A permit number in running text: building and trade (B2512951BLDR), pre-app
+# (B25M0055PDEV), engineering (P2601316WARE), land use (Z25-421BLA, Z24-329CUP3),
+# incentive (D26-043INCT) and project (PROJ-26-0035) numbers.
+PERMIT_NUMBER = re.compile(r"\b(?:[BP]\d{2}M?\d{4,5}[A-Z]{3,4}|Z\d{2}-\d{3}[A-Z]{2,5}\d?|D\d{2}-\d{3}[A-Z]{3,4}|PROJ-\d{2}-\d{4})\b")
+
+
+def link_numbers(text, p=None):
+    """Escaped text with each permit number the project has a record link for
+    linked (descriptions, timeline and What changed lines)."""
+    known = {x.get("id"): x.get("url") for x in (p or {}).get("permits") or []}
+    return PERMIT_NUMBER.sub(lambda m: permit_link(m.group(0), known.get(m.group(0), "")), e(text))
+
+
 def permits_table(p):
     rows = sorted(p.get("permits") or [], key=permit_rank)
     if not rows:
         return ""
     def tr(x):
-        num = f'<a href="{e(x["url"])}" rel="noopener">{e(x.get("id"))}</a>' if x.get("url") else e(x.get("id"))
+        num = permit_link(x.get("id"), x.get("url"))
         kind = gloss(GLOSS_KIND.get(x.get("type")), e(permit_kind(x.get("type")))) if x.get("type") else "—"
         when = f'<time datetime="{e(x["opened"])}">{e(ap_date(x["opened"]))}</time>' if x.get("opened") else "—"
         status = gloss(gloss_status(x.get("status")), e(x["status"])) if x.get("status") else "—"
@@ -364,6 +396,7 @@ def permits_table(p):
                 f'<tbody>{"".join(tr(x) for x in rest)}</tbody></table></div></details>')
     return ('<div class="permitsbox" id="permits"><h3 class="psec__sub">Permits</h3><div class="tablewrap"><table class="ptable">'
             f'{head}<tbody>{"".join(tr(x) for x in first)}</tbody></table></div>{more}'
+            f'{search_note(sum(not x.get("url") for x in rows), len(rows))}'
             '<p class="source">Source: City of Spokane permit records. Status is the city’s own word; finaled permits carry no date in the public records.</p></div>')
 
 
@@ -430,7 +463,7 @@ def site_summary(p):
 CHANGES_SHOWN = 5
 
 
-def changes_list(lines, since=""):
+def changes_list(lines, since="", p=None):
     """'What changed': dated lines from changes.py, newest first; five shown,
     the rest folded."""
     if not lines:
@@ -452,7 +485,7 @@ def changes_list(lines, since=""):
             t = f"{n} {words}" if words != base[:1].lower() + base[1:] else f"{base} ({n})"
         lines.append((d, t))
     def li(d, t):
-        return f'<li><time datetime="{e(d)}">{e(ap_date(d))}</time> <span>{e(t)}</span></li>'
+        return f'<li><time datetime="{e(d)}">{e(ap_date(d))}</time> <span>{link_numbers(t, p)}</span></li>'
     first, rest = lines[:CHANGES_SHOWN], lines[CHANGES_SHOWN:]
     more = (f'<details class="ptable__all"><summary>All {len(lines)} changes</summary><ul class="pchanges">'
             f'{"".join(li(d, t) for d, t in rest)}</ul></details>') if rest else ""
@@ -842,15 +875,15 @@ def description_html(p):
         return ""
     city = p.get("descriptionCity")
     if not city or city == d:
-        return f'<p class="pdesc">{e(d)}</p>'
+        return f'<p class="pdesc">{link_numbers(d, p)}</p>'
     cid = "pdesc-city-" + re.sub(r"[^\w-]", "", str(p.get("id") or "x"))
-    return (f'<p class="pdesc">{e(d)}</p>'
+    return (f'<p class="pdesc">{link_numbers(d, p)}</p>'
             f'<button type="button" class="aimark" aria-expanded="false" aria-controls="{cid}">{SPARKLES}Tidied by AI</button>'
             f'<div class="pdesc__city" id="{cid}" hidden>'
             '<p>An open-source AI model rewrote the city’s permit description in plain English. '
             'Automatic checks made sure it kept every number and added none; if it hadn’t, the city’s text would show instead. '
             '<a href="/about#notes">More in the data notes</a></p>'
-            f'<p><span>The city’s text:</span> {e(city)}</p></div>')
+            f'<p><span>The city’s text:</span> {link_numbers(city, p)}</p></div>')
 
 
 def body(p, links, meta=None, built_at="", today="", extra=None):
@@ -913,7 +946,9 @@ def body(p, links, meta=None, built_at="", today="", extra=None):
         plain("Design review", p.get("drbFile")),
         sepa_row(p),
         None if has_permits else row("Permit application"),
-        plain("Permit numbers", ", ".join(p.get("permitNumbers") or [])) if not has_permits and p.get("permitNumbers") else None,
+        ("Permit numbers", ", ".join(e(n) for n in p["permitNumbers"])
+         + f'<small class="prov">No direct links. Search on the <a href="{e(cr.ACA_SEARCH)}" rel="noopener">city’s permit portal</a>.</small>')
+        if not has_permits and p.get("permitNumbers") else None,
     ]
     others = [row(f.get("label")) for f in p.get("fields") or []
               if f.get("label") not in used and f.get("label") not in building_labels + list(PEOPLE) + ["Stage"]]
@@ -949,7 +984,7 @@ def body(p, links, meta=None, built_at="", today="", extra=None):
         # Progress reads past to future: what happened, the permits, what
         # changed lately, then what usually happens next.
         spec_section("progress", "Progress", progress,
-                     timeline(p) + permits_table(p) + changes_list((extra or {}).get("changes"), (extra or {}).get("since", "")) + odds_block(p),
+                     timeline(p) + permits_table(p) + changes_list((extra or {}).get("changes"), (extra or {}).get("since", ""), p) + odds_block(p),
                      extra["pace"] if extra and "pace" in extra else e(progress_summary(p, today))),
         spec_section("incentives", "Incentives", incentives,
                      '<p class="source psec__src">From City Council agendas, the Official Gazette and city reports. '

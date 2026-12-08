@@ -171,6 +171,9 @@
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const get = async (url, opts) => { const r = await fetch(url, { cache: "no-store", ...opts }); if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); };
   const link = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${text}</a>`;
+  // A permit number links to its record when the build knows the record's address.
+  const permitLink = (n, url) => (url ? link(url, esc(n)) : esc(n));
+  const permitLinks = (list, known = []) => list.map((n) => permitLink(n, (known.find((x) => x.id === n) || {}).url)).join(", ");
   const AP = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
   const day = (iso) => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d || 1); };
   const nice = (iso) => { const d = day(iso); return `${AP[d.getMonth()]} ${d.getDate()}`; };
@@ -364,7 +367,7 @@
       ["Homes", esc(homes(c.units))],
       ["Type", esc([c.projectType, c.stories ? `${c.stories} stories` : ""].filter(Boolean).join(" · "))],
       ["Stage", esc(c.status)],
-      ["Permits", esc((c.permits || []).join(", ")) + (c.members ? ` <span class="admin__dim">(${c.members.length} grouped${c.plat ? `, ${esc(c.plat)}` : ""})</span>` : "")],
+      ["Permits", permitLinks(c.permits || []) + (c.members ? ` <span class="admin__dim">(${c.members.length} grouped${c.plat ? `, ${esc(c.plat)}` : ""})</span>` : "")],
       ["What it is", esc(c.description)],
       ["From", esc(c.source) + (c.date ? `, ${esc(nice(c.date))}` : "")],
       ["Links", [c.projectId ? `<a href="/p/${encodeURIComponent(c.projectId)}/">${c.kind === "contract" ? "Its page on the site" : "On the map"}</a>` : "",
@@ -380,7 +383,7 @@
       ["Homes", esc(homes(p.units))],
       ["Stage", esc(p.status)],
       ["Apart", c.lat && p.lat ? esc(feet(c, p)) : ""],
-      ["Permits", esc((p.permitNumbers || []).slice(0, 6).join(", ") + ((p.permitNumbers || []).length > 6 ? "…" : ""))],
+      ["Permits", permitLinks((p.permitNumbers || []).slice(0, 6), p.permits || []) + ((p.permitNumbers || []).length > 6 ? "…" : "")],
     ]) : `<p class="admin__lede">${c.partOf.file ? link(c.partOf.file, "Edit the file") : "Not on the map yet."}</p>`;
     const name = c.partOf.file === undefined ? `<a href="/p/${encodeURIComponent(c.partOf.id)}/">${esc(c.partOf.name)}</a>` : esc(c.partOf.name);
     return `<div class="admin__detail admin__detail--two"><div><h4 class="label">This permit</h4>${mine}</div>
