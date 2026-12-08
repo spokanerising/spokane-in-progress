@@ -2,6 +2,7 @@
  {
   "date": "2023-03-02",
   "headline": "Old funeral home to get new life as apartments",
+  "lead": true,
   "link": "https://www.spokanejournal.com/articles/103-old-funeral-home-to-get-new-life-as-apartments",
   "outlet": "Spokane Journal of Business",
   "permits": [
@@ -15,6 +16,7 @@
  {
   "date": "2023-03-30",
   "headline": "Peyton Building offices to be converted to housing",
+  "lead": true,
   "link": "https://www.spokanejournal.com/articles/37-peyton-building-offices-to-be-converted-to-housing",
   "outlet": "Spokane Journal of Business",
   "permits": [
@@ -30,8 +32,27 @@
   "why": "address 10 n post"
  },
  {
+  "date": "2025-07-10",
+  "headline": "Developer Jordan Tampien faces foreclosure of Brick West Brewing",
+  "lead": true,
+  "link": "https://www.spokesman.com/stories/2025/jul/10/developer-jordan-tampien-faces-foreclosure-of-bric/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B2404005BLDC",
+   "B2618874MECH",
+   "B2618875MECH",
+   "B2618879MECH",
+   "B2618884MECH"
+  ],
+  "project": "city-b2404005bldc",
+  "tier": "included",
+  "url": "https://spokesman.com/stories/2025/jul/10/developer-jordan-tampien-faces-foreclosure-of-bric",
+  "why": "address 10 n post, in a story whose headline isn't about housing (you included it)"
+ },
+ {
   "date": "2022-05-05",
   "headline": "Redband Apartments to add housing near SFCC",
+  "lead": true,
   "link": "https://www.spokanejournal.com/articles/588-redband-apartments-to-add-housing-near-sfcc",
   "outlet": "Spokane Journal of Business",
   "permits": [
@@ -55,6 +76,7 @@
    "B23M0069PDEV"
   ],
   "project": "city-b2422146bldc",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2024/dec/22/the-dirt-habit-burger-planned-for-west-plains",
   "why": "address 227 e lacrosse"
@@ -72,6 +94,7 @@
    "P2502351PDEV"
   ],
   "project": "city-b24m0013pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2025/apr/27/the-dirt-developers-planning-42-million-nursing-ho",
   "why": "address 6019 n lacey"
@@ -88,6 +111,7 @@
    "B2401655ELEC"
   ],
   "project": "city-b24m0015pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2025/apr/06/the-dirt-project-planned-next-to-esmeralda-golf-co",
   "why": "address 3028 e south"
@@ -102,6 +126,7 @@
    "B24M0099PDEV"
   ],
   "project": "city-b24m0099pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/feb/27/the-dirt-south-hill-grocery-and-liquor-planned-for",
   "why": "address 1404 w mallon"
@@ -117,6 +142,7 @@
    "P2604002PDEV"
   ],
   "project": "city-b24m0121pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2025/aug/17/the-dirt-67-homes-to-join-hundreds-planned-for-gra",
   "why": "address 2711 s lee"
@@ -130,6 +156,7 @@
    "B24M0151PDEV"
   ],
   "project": "city-b24m0151pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2024/dec/22/the-dirt-habit-burger-planned-for-west-plains",
   "why": "address 202 w buckeye"
@@ -143,6 +170,7 @@
    "B24M0152PDEV"
   ],
   "project": "city-b24m0152pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2024/dec/29/the-dirt-apartments-planned-for-historic-building-",
   "why": "address 1919 e devoe"
@@ -158,6 +186,7 @@
    "Z25-306BLA"
   ],
   "project": "city-b24m0153pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2024/dec/29/the-dirt-apartments-planned-for-historic-building-",
   "why": "address 2423 w bennett"
@@ -189,6 +218,7 @@
    "B2421472PLMB"
   ],
   "project": "city-b2500821bldc",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2025/jan/19/the-dirt-spokane-falls-tower-project-advances",
   "why": "name Falls Tower in the headline"
@@ -220,6 +250,7 @@
    "B2421472PLMB"
   ],
   "project": "city-b2500821bldc",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2025/nov/16/the-dirt-more-construction-planned-for-the-falls-t",
   "why": "name Falls Tower in the headline"
@@ -235,6 +266,7 @@
    "P2501270PDEV"
   ],
   "project": "city-b2502198bldc",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2025/feb/23/the-dirt-new-building-planned-near-wsu-spokane-cam",
   "why": "address 643 n riverpoint"
@@ -258,6 +290,7 @@
    "B2610527ELEC"
   ],
   "project": "city-b2512924bldc",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2025/aug/10/the-dirt-apartment-complex-proposed-near-wisconsin",
   "why": "address 819 s hatch"
@@ -273,6 +306,7 @@
    "B25M0114PDEV"
   ],
   "project": "city-b2515144bldr",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2025/dec/07/the-dirt-cannabis-shop-planned-for-west-hills",
   "why": "address 4312 e princeton"
@@ -301,6 +335,7 @@
    "P2506805PDEV"
   ],
   "project": "city-b2516195bldc",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2025/oct/05/the-dirt-new-housing-planned-near-kendall-yards-sa",
   "why": "address 7724 n austin"
@@ -315,6 +350,7 @@
    "B2504980SEPA"
   ],
   "project": "city-b25m0010pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2025/feb/16/the-dirt-plans-for-hillyard-improvement-project-bo",
   "why": "address 3011 e wellesley"
@@ -322,6 +358,8 @@
  {
   "date": "2026-07-19",
   "headline": "The Dirt: Townhomes planned for Cora Avenue",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2026/jul/19/the-dirt-townhomes-planned-for-cora-avenue/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -331,6 +369,7 @@
    "B2609576BLDC"
   ],
   "project": "city-b25m0014pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/jul/19/the-dirt-townhomes-planned-for-cora-avenue",
   "why": "address 1211 w cora"
@@ -344,6 +383,7 @@
    "B25M0017PDEV"
   ],
   "project": "city-b25m0017pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2025/mar/16/the-dirt-catholic-charities-exploring-new-project",
   "why": "address 1202 e 15th"
@@ -357,6 +397,7 @@
    "B25M0021PDEV"
   ],
   "project": "city-b25m0021pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2025/mar/23/the-dirt-luxury-apartments-planned-in-spokanes-wes",
   "why": "address 1805 s rustle"
@@ -372,6 +413,7 @@
    "P2604877WTAP"
   ],
   "project": "city-b25m0025pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2025/apr/10/the-dirt-catholic-charities-gift-to-become-new-sal",
   "why": "address 6201 n atlantic"
@@ -387,6 +429,7 @@
    "P2604877WTAP"
   ],
   "project": "city-b25m0025pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2025/sep/14/the-dirt-demolition-to-make-way-for-south-hill-apa",
   "why": "address 6201 n atlantic"
@@ -404,6 +447,7 @@
    "B2602308ELEC"
   ],
   "project": "city-b25m0033pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2025/mar/30/the-dirt-hundred-housing-units-planned-for-perry-s",
   "why": "address 1408 e pacific"
@@ -423,6 +467,7 @@
    "B2612452BLDR"
   ],
   "project": "city-b25m0035pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2025/apr/06/the-dirt-project-planned-next-to-esmeralda-golf-co",
   "why": "address 3028 e south"
@@ -430,6 +475,7 @@
  {
   "date": "2015-11-19",
   "headline": "West Side investor buys North Side apartment complex",
+  "lead": true,
   "link": "https://www.spokanejournal.com/articles/5003-west-side-investor-buys-north-side-apartment-complex",
   "outlet": "Spokane Journal of Business",
   "permits": [
@@ -459,6 +505,7 @@
    "B2611185ELEC"
   ],
   "project": "city-b25m0042pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2025/may/04/the-dirt-jefferson-and-norman-buildings-to-be-vaca",
   "why": "address 115 s jefferson"
@@ -477,6 +524,7 @@
    "B2611185ELEC"
   ],
   "project": "city-b25m0042pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/feb/08/the-dirt-40-housing-units-planned-for-perry-distri",
   "why": "address 115 s jefferson"
@@ -495,6 +543,7 @@
    "B2517307ELEC"
   ],
   "project": "city-b25m0044pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2025/apr/27/the-dirt-developers-planning-42-million-nursing-ho",
   "why": "address without a direction 1841 upriver"
@@ -513,6 +562,7 @@
    "B2517307ELEC"
   ],
   "project": "city-b25m0044pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/jan/18/the-dirt-jubilant-hollisterstier-planning-new-labo",
   "why": "address 1841 e upriver"
@@ -520,6 +570,8 @@
  {
   "date": "2026-04-16",
   "headline": "The Dirt: From beauty to bowling, downtown hair school to receive mixed-use remodel",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": true,
   "link": "https://www.spokesman.com/stories/2026/apr/16/the-dirt-from-beauty-to-bowling-downtown-hair-scho/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -529,6 +581,7 @@
    "B2505128ELEC"
   ],
   "project": "city-b25m0048pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/apr/16/the-dirt-from-beauty-to-bowling-downtown-hair-scho",
   "why": "address 309 w riverside"
@@ -542,6 +595,7 @@
    "B25M0055PDEV"
   ],
   "project": "city-b25m0055pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2025/jun/15/the-dirt-developers-planning-apartment-building-ne",
   "why": "address 1505 w broadway"
@@ -557,6 +611,7 @@
    "P2606881PDEV"
   ],
   "project": "city-b25m0073pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2025/jul/24/the-dirt-32-million-apartment-project-planned-for-",
   "why": "address 2430 w pacific"
@@ -571,6 +626,7 @@
    "P2503717SERE"
   ],
   "project": "city-b25m0075pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2025/jul/24/the-dirt-32-million-apartment-project-planned-for-",
   "why": "address 5008 n nelson"
@@ -584,6 +640,7 @@
    "B25M0085PDEV"
   ],
   "project": "city-b25m0085pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2025/aug/31/the-dirt-new-spokane-climbing-gym-searching-for-ho",
   "why": "address 2832 s garfield"
@@ -602,6 +659,7 @@
    "B2608472ELEC"
   ],
   "project": "city-b25m0090pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/feb/01/the-dirt-infamous-apartment-building-gets-new-life",
   "why": "address 225 s wall"
@@ -623,6 +681,7 @@
    "P2606867SERE"
   ],
   "project": "city-b25m0091pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2025/sep/14/the-dirt-demolition-to-make-way-for-south-hill-apa",
   "why": "name Moody Apartments and street freya"
@@ -644,6 +703,7 @@
    "P2606867SERE"
   ],
   "project": "city-b25m0091pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/feb/27/the-dirt-south-hill-grocery-and-liquor-planned-for",
   "why": "address 5484 s freya"
@@ -661,6 +721,7 @@
    "P2505803SEPL"
   ],
   "project": "city-b25m0093pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2025/sep/28/the-dirt-five-mile-lot-to-become-17-properties",
   "why": "address 3005 e 14th"
@@ -668,6 +729,8 @@
  {
   "date": "2026-09-20",
   "headline": "The Dirt: Apartment units planned near Spokane River",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2026/sep/20/the-dirt-apartment-units-planned-near-spokane-rive/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -678,6 +741,7 @@
    "P2505803SEPL"
   ],
   "project": "city-b25m0093pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/sep/20/the-dirt-apartment-units-planned-near-spokane-rive",
   "why": "address 3005 e 14th"
@@ -709,6 +773,7 @@
    "B2614672ELEC"
   ],
   "project": "city-b25m0094pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2025/sep/21/the-dirt-sandwich-franchise-to-build-first-spokane",
   "why": "address 619 s cedar"
@@ -716,6 +781,8 @@
  {
   "date": "2026-04-26",
   "headline": "The Dirt: McKinley School conversion project resurfaces near Spokane's Sprague Union District",
+  "image": "https://thumb.spokesman.com/M90KibVcWv5LR_1Z2p54vDtPyh8=/2400x1260/smart/media.spokesman.com/photos/2026/04/23/69eab0393b502.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2026/apr/26/the-dirt-mckinley-school-conversion-project-resurf/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -740,6 +807,7 @@
    "B2614672ELEC"
   ],
   "project": "city-b25m0094pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/apr/26/the-dirt-mckinley-school-conversion-project-resurf",
   "why": "address 619 s cedar"
@@ -764,6 +832,7 @@
    "B2607435ELEC"
   ],
   "project": "city-b25m0096pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2025/oct/05/the-dirt-new-housing-planned-near-kendall-yards-sa",
   "why": "address 2114 w falls"
@@ -788,6 +857,7 @@
    "B2607435ELEC"
   ],
   "project": "city-b25m0096pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/feb/01/the-dirt-infamous-apartment-building-gets-new-life",
   "why": "address 2114 w falls"
@@ -795,6 +865,7 @@
  {
   "date": "2022-07-14",
   "headline": "Seattle developer plans 160-unit apartment building at Iron Bridge",
+  "lead": true,
   "link": "https://www.spokanejournal.com/articles/468-seattle-developer-plans-160-unit-apartment-building-at-iron-bridge",
   "outlet": "Spokane Journal of Business",
   "permits": [
@@ -822,6 +893,7 @@
    "B2612652SEPA"
   ],
   "project": "city-b25m0097pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2025/oct/12/the-dirt-new-restaurant-to-replace-gordys-szechuan",
   "why": "address 1727 e hartson"
@@ -829,6 +901,8 @@
  {
   "date": "2026-05-17",
   "headline": "The Dirt: Four-story apartments planned near Liberty Park",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": true,
   "link": "https://www.spokesman.com/stories/2026/may/17/the-dirt-four-story-apartments-planned-near-libert/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -839,6 +913,7 @@
    "B2612652SEPA"
   ],
   "project": "city-b25m0097pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/may/17/the-dirt-four-story-apartments-planned-near-libert",
   "why": "address 1727 e hartson"
@@ -846,6 +921,8 @@
  {
   "date": "2026-10-15",
   "headline": "The Dirt: Project seeks to build 11 townhomes near Liberty Park",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2026/oct/15/the-dirt-project-seeks-to-build-11-townhomes-near-/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -856,6 +933,7 @@
    "B2612652SEPA"
   ],
   "project": "city-b25m0097pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/oct/15/the-dirt-project-seeks-to-build-11-townhomes-near-",
   "why": "address 1727 e hartson"
@@ -869,6 +947,7 @@
    "B25M0103PDEV"
   ],
   "project": "city-b25m0103pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2025/oct/19/the-dirt-apartment-buildings-planned-next-to-hart-",
   "why": "name Grove on Grand and street grand"
@@ -882,6 +961,7 @@
    "B25M0111PDEV"
   ],
   "project": "city-b25m0111pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2025/nov/23/the-dirt-greenstone-eyeing-plans-for-kendall-yards",
   "why": "address 2345 w centennial"
@@ -889,6 +969,8 @@
  {
   "date": "2026-07-22",
   "headline": "Large apartment building planned for construction in Kendall Yards",
+  "image": "https://thumb.spokesman.com/pctHIXHyfieSYS5jC-UsQUgWO8U=/2400x1260/smart/media.spokesman.com/photos/2026/07/21/6a5ff2a57b0ad.hires.jpg",
+  "lead": true,
   "link": "https://www.spokesman.com/stories/2026/jul/22/large-apartment-building-planned-for-construction-/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -902,6 +984,7 @@
  {
   "date": "2021-07-15",
   "headline": "Three new Spokane-area townhome projects in the works",
+  "lead": true,
   "link": "https://www.spokanejournal.com/articles/1094-three-new-spokane-area-townhome-projects-in-the-works",
   "outlet": "Spokane Journal of Business",
   "permits": [
@@ -928,6 +1011,8 @@
  {
   "date": "2026-05-01",
   "headline": "The Dirt: Maddie's Place plans overhaul of campus; Development plans submitted for South Regal property near soccer fields",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2026/may/01/the-dirt-maddies-place-plans-overhaul-of-campus-de/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -947,6 +1032,7 @@
    "B2618498PLMB"
   ],
   "project": "city-b25m0112pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/may/01/the-dirt-maddies-place-plans-overhaul-of-campus-de",
   "why": "address 6030 n ruby"
@@ -960,6 +1046,7 @@
    "B2600511BLDC"
   ],
   "project": "city-b2600511bldc",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/jan/25/the-dirt-apartments-planned-for-hillyard",
   "why": "address 4747 n haven"
@@ -967,6 +1054,7 @@
  {
   "date": "2023-11-22",
   "headline": "Apartment complex planned near Corbin Park on North Side",
+  "lead": true,
   "link": "https://www.spokanejournal.com/articles/15503-apartment-complex-planned-near-corbin-park-on-north-side",
   "outlet": "Spokane Journal of Business",
   "permits": [
@@ -1006,6 +1094,8 @@
  {
   "date": "2026-05-24",
   "headline": "The Dirt: Apartment building planned for South Hill",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": true,
   "link": "https://www.spokesman.com/stories/2026/may/24/the-dirt-apartment-building-planned-for-south-hill/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -1013,6 +1103,7 @@
    "B2606838SEPA"
   ],
   "project": "city-b2607178bldc",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/may/24/the-dirt-apartment-building-planned-for-south-hill",
   "why": "address 4911 s freya"
@@ -1020,6 +1111,8 @@
  {
   "date": "2026-07-22",
   "headline": "Large apartment building planned for construction in Kendall Yards",
+  "image": "https://thumb.spokesman.com/pctHIXHyfieSYS5jC-UsQUgWO8U=/2400x1260/smart/media.spokesman.com/photos/2026/07/21/6a5ff2a57b0ad.hires.jpg",
+  "lead": true,
   "link": "https://www.spokesman.com/stories/2026/jul/22/large-apartment-building-planned-for-construction-/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -1058,6 +1151,7 @@
    "B2612569MECH"
   ],
   "project": "city-b2612084elec",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2025/jul/24/the-dirt-32-million-apartment-project-planned-for-",
   "why": "address 5222 s regal"
@@ -1065,6 +1159,8 @@
  {
   "date": "2026-05-01",
   "headline": "The Dirt: Maddie's Place plans overhaul of campus; Development plans submitted for South Regal property near soccer fields",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2026/may/01/the-dirt-maddies-place-plans-overhaul-of-campus-de/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -1090,6 +1186,7 @@
    "B2612569MECH"
   ],
   "project": "city-b2612084elec",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/may/01/the-dirt-maddies-place-plans-overhaul-of-campus-de",
   "why": "address 5222 s regal"
@@ -1097,12 +1194,15 @@
  {
   "date": "2026-09-27",
   "headline": "The Dirt: Planet Fitness coming to South Hill; Matt Shea buys Division Street building for ministry",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2026/sep/27/the-dirt-planet-fitness-coming-to-south-hill-matt-/",
   "outlet": "The Spokesman-Review",
   "permits": [
    "B2614510BLDC"
   ],
   "project": "city-b2614510bldc",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/sep/27/the-dirt-planet-fitness-coming-to-south-hill-matt-",
   "why": "address 3009 n hamilton"
@@ -1110,6 +1210,8 @@
  {
   "date": "2026-10-15",
   "headline": "The Dirt: Project seeks to build 11 townhomes near Liberty Park",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": true,
   "link": "https://www.spokesman.com/stories/2026/oct/15/the-dirt-project-seeks-to-build-11-townhomes-near-/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -1119,6 +1221,7 @@
    "B2615347BLDR"
   ],
   "project": "city-b2615342bldc",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/oct/15/the-dirt-project-seeks-to-build-11-townhomes-near-",
   "why": "address 580 s pittsburg"
@@ -1126,12 +1229,15 @@
  {
   "date": "2026-12-06",
   "headline": "The Dirt: Marijuana dispensary to replace Enterprise location",
+  "image": "https://thumb.spokesman.com/NnuKB6HQTBe2-DxGzlQb666TZRE=/2400x1260/smart/media.spokesman.com/photos/2026/12/03/64b0b57f55cb2.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2026/dec/06/the-dirt-marijuana-dispensary-to-replace-enterpris/",
   "outlet": "The Spokesman-Review",
   "permits": [
    "B2618273BLDC"
   ],
   "project": "city-b2618273bldc",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/dec/06/the-dirt-marijuana-dispensary-to-replace-enterpris",
   "why": "address 3714 e garnet"
@@ -1145,6 +1251,7 @@
    "B26M0006PDEV"
   ],
   "project": "city-b26m0006pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/feb/08/the-dirt-40-housing-units-planned-for-perry-distri",
   "why": "name Cleveland Townhomes and street cleveland"
@@ -1160,6 +1267,7 @@
    "Z26-583BLA"
   ],
   "project": "city-b26m0015pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/mar/11/the-dirt-tiny-home-village-slated-for-spokane",
   "why": "address 1611 w 9th"
@@ -1167,12 +1275,15 @@
  {
   "date": "2026-04-05",
   "headline": "The Dirt: STCU to build 20th Spokane County branch",
+  "image": "https://thumb.spokesman.com/2d-k9OqqIo4gTyfkV0yZof137A8=/2400x1260/smart/media.spokesman.com/photos/2026/04/02/6466bec040ec7.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2026/apr/05/the-dirt-stcu-to-build-20th-spokane-county-branch/",
   "outlet": "The Spokesman-Review",
   "permits": [
    "B26M0022PDEV"
   ],
   "project": "city-b26m0022pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/apr/05/the-dirt-stcu-to-build-20th-spokane-county-branch",
   "why": "address 1320 w 12th"
@@ -1180,12 +1291,15 @@
  {
   "date": "2026-04-05",
   "headline": "The Dirt: STCU to build 20th Spokane County branch",
+  "image": "https://thumb.spokesman.com/2d-k9OqqIo4gTyfkV0yZof137A8=/2400x1260/smart/media.spokesman.com/photos/2026/04/02/6466bec040ec7.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2026/apr/05/the-dirt-stcu-to-build-20th-spokane-county-branch/",
   "outlet": "The Spokesman-Review",
   "permits": [
    "B26M0029PDEV"
   ],
   "project": "city-b26m0029pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/apr/05/the-dirt-stcu-to-build-20th-spokane-county-branch",
   "why": "address 1101 w maxwell"
@@ -1200,6 +1314,7 @@
    "B2520150MECH"
   ],
   "project": "city-b26m0032pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/mar/29/the-dirt-large-subdivision-planned-in-grandviewtho",
   "why": "address 1904 e sharp"
@@ -1207,6 +1322,7 @@
  {
   "date": "2021-01-14",
   "headline": "Mixed-use project eyed at old McKinley school building",
+  "lead": true,
   "link": "https://www.spokanejournal.com/articles/1425-mixed-use-project-eyed-at-old-mckinley-school-building",
   "outlet": "Spokane Journal of Business",
   "permits": [
@@ -1222,6 +1338,8 @@
  {
   "date": "2026-04-26",
   "headline": "The Dirt: McKinley School conversion project resurfaces near Spokane's Sprague Union District",
+  "image": "https://thumb.spokesman.com/M90KibVcWv5LR_1Z2p54vDtPyh8=/2400x1260/smart/media.spokesman.com/photos/2026/04/23/69eab0393b502.hires.jpg",
+  "lead": true,
   "link": "https://www.spokesman.com/stories/2026/apr/26/the-dirt-mckinley-school-conversion-project-resurf/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -1230,6 +1348,7 @@
    "B2602202ELEC"
   ],
   "project": "city-b26m0034pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/apr/26/the-dirt-mckinley-school-conversion-project-resurf",
   "why": "address 120 n magnolia"
@@ -1237,12 +1356,15 @@
  {
   "date": "2026-06-07",
   "headline": "The Dirt: Historic Spokane schoolhouse to see new life",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2026/jun/07/the-dirt-historic-spokane-schoolhouse-to-see-new-l/",
   "outlet": "The Spokesman-Review",
   "permits": [
    "B26M0055PDEV"
   ],
   "project": "city-b26m0055pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/jun/07/the-dirt-historic-spokane-schoolhouse-to-see-new-l",
   "why": "address 648 s denver"
@@ -1250,12 +1372,15 @@
  {
   "date": "2026-07-05",
   "headline": "The Dirt: Nurse dormitory planned for downtown Spokane",
+  "image": "https://thumb.spokesman.com/Lk8OTtjkcxAyIlD-K8QGmTvd3BY=/2400x1260/smart/media.spokesman.com/photos/2026/07/01/685dacc8709b9.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2026/jul/05/the-dirt-nurse-dormitory-planned-for-downtown-spok/",
   "outlet": "The Spokesman-Review",
   "permits": [
    "B26M0063PDEV"
   ],
   "project": "city-b26m0063pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/jul/05/the-dirt-nurse-dormitory-planned-for-downtown-spok",
   "why": "address 1229 w broadway"
@@ -1263,12 +1388,15 @@
  {
   "date": "2026-10-04",
   "headline": "The Dirt: Ohana Dance secure land for studio",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2026/oct/04/the-dirt-ohana-dance-secure-land-for-studio/",
   "outlet": "The Spokesman-Review",
   "permits": [
    "B26M0087PDEV"
   ],
   "project": "city-b26m0087pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/oct/04/the-dirt-ohana-dance-secure-land-for-studio",
   "why": "address 3450 e montgomery"
@@ -1276,19 +1404,39 @@
  {
   "date": "2026-09-13",
   "headline": "The Dirt: Assisted living facility planned for Newport Highway",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": true,
   "link": "https://www.spokesman.com/stories/2026/sep/13/the-dirt-assisted-living-facility-planned-for-newp/",
   "outlet": "The Spokesman-Review",
   "permits": [
    "B26M0088PDEV"
   ],
   "project": "city-b26m0088pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/sep/13/the-dirt-assisted-living-facility-planned-for-newp",
   "why": "address 9641 n nevada"
  },
  {
+  "date": "2008-11-20",
+  "headline": "City approves permit for planned six-unit South Riverton townhouse",
+  "lead": true,
+  "link": "https://www.spokanejournal.com/articles/11387-city-approves-permit-for-planned-six-unit-south-riverton-townhouse",
+  "outlet": "Spokane Journal of Business",
+  "permits": [
+   "B26M0097PDEV",
+   "B2616539RFSW"
+  ],
+  "project": "city-b26m0097pdev",
+  "tier": "strong",
+  "url": "https://spokanejournal.com/articles/11387-city-approves-permit-for-planned-six-unit-south-riverton-townhouse",
+  "why": "address 2306 e south"
+ },
+ {
   "date": "2026-09-20",
   "headline": "The Dirt: Apartment units planned near Spokane River",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": true,
   "link": "https://www.spokesman.com/stories/2026/sep/20/the-dirt-apartment-units-planned-near-spokane-rive/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -1296,6 +1444,7 @@
    "B2616539RFSW"
   ],
   "project": "city-b26m0097pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/sep/20/the-dirt-apartment-units-planned-near-spokane-rive",
   "why": "address 2306 e south"
@@ -1303,6 +1452,8 @@
  {
   "date": "2026-10-15",
   "headline": "The Dirt: Project seeks to build 11 townhomes near Liberty Park",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2026/oct/15/the-dirt-project-seeks-to-build-11-townhomes-near-/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -1312,6 +1463,7 @@
    "B2617321BLDR"
   ],
   "project": "city-b26m0099pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/oct/15/the-dirt-project-seeks-to-build-11-townhomes-near-",
   "why": "address 4111 e longfellow"
@@ -1319,12 +1471,15 @@
  {
   "date": "2026-11-19",
   "headline": "The Dirt: Catholic Charities to renovate downtown building",
+  "image": "https://thumb.spokesman.com/NnuKB6HQTBe2-DxGzlQb666TZRE=/2400x1260/smart/media.spokesman.com/photos/2026/12/03/64b0b57f55cb2.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2026/nov/19/the-dirt-catholic-charities-to-renovate-downtown-b/",
   "outlet": "The Spokesman-Review",
   "permits": [
    "B26M0111PDEV"
   ],
   "project": "city-b26m0111pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/nov/19/the-dirt-catholic-charities-to-renovate-downtown-b",
   "why": "address 1601 n monroe"
@@ -1332,12 +1487,15 @@
  {
   "date": "2026-11-29",
   "headline": "The Dirt: Riverfront apartments planned near Gonzaga",
+  "image": "https://thumb.spokesman.com/J_WmezcI40NQuJKqrd_CBVWPKis=/2400x1260/smart/media.spokesman.com/photos/2026/11/26/62dace8be5358.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2026/nov/29/the-dirt-riverfront-apartments-planned/",
   "outlet": "The Spokesman-Review",
   "permits": [
    "B26M0112PDEV"
   ],
   "project": "city-b26m0112pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/nov/29/the-dirt-riverfront-apartments-planned",
   "why": "address 924 n perry"
@@ -1345,6 +1503,8 @@
  {
   "date": "2026-11-19",
   "headline": "The Dirt: Catholic Charities to renovate downtown building",
+  "image": "https://thumb.spokesman.com/NnuKB6HQTBe2-DxGzlQb666TZRE=/2400x1260/smart/media.spokesman.com/photos/2026/12/03/64b0b57f55cb2.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2026/nov/19/the-dirt-catholic-charities-to-renovate-downtown-b/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -1361,9 +1521,70 @@
    "B2616600ELEC"
   ],
   "project": "city-b26m0117pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/nov/19/the-dirt-catholic-charities-to-renovate-downtown-b",
   "why": "address 5338 w rifle"
+ },
+ {
+  "date": "2021-08-26",
+  "headline": "Mixed-use project planned on Monroe Street",
+  "lead": true,
+  "link": "https://www.spokanejournal.com/articles/1028-mixed-use-project-planned-on-monroe-street",
+  "outlet": "Spokane Journal of Business",
+  "permits": [
+   "D26-043INCT"
+  ],
+  "project": "city-d26-043inct",
+  "tier": "strong",
+  "url": "https://spokanejournal.com/articles/1028-mixed-use-project-planned-on-monroe-street",
+  "why": "address 2002 n monroe"
+ },
+ {
+  "date": "2023-03-30",
+  "headline": "Multifamily projects in Spokane area add over 1K units",
+  "lead": true,
+  "link": "https://www.spokanejournal.com/articles/38-multifamily-projects-in-spokane-area-add-over-1k-units",
+  "outlet": "Spokane Journal of Business",
+  "permits": [
+   "D26-043INCT"
+  ],
+  "project": "city-d26-043inct",
+  "tier": "strong",
+  "url": "https://spokanejournal.com/articles/38-multifamily-projects-in-spokane-area-add-over-1k-units",
+  "why": "address 2002 n monroe"
+ },
+ {
+  "date": "2026-05-31",
+  "headline": "The Dirt: New apartment building planned for Garland District",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": true,
+  "link": "https://www.spokesman.com/stories/2026/may/31/the-dirt-new-apartment-building-planned-for-garlan/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "D26-043INCT"
+  ],
+  "project": "city-d26-043inct",
+  "roundup": true,
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/may/31/the-dirt-new-apartment-building-planned-for-garlan",
+  "why": "address 2002 n monroe"
+ },
+ {
+  "date": "2026-11-08",
+  "headline": "The Dirt: Millennium Northwest unveils another apartment building",
+  "image": "https://thumb.spokesman.com/NnuKB6HQTBe2-DxGzlQb666TZRE=/2400x1260/smart/media.spokesman.com/photos/2026/12/03/64b0b57f55cb2.hires.jpg",
+  "lead": true,
+  "link": "https://www.spokesman.com/stories/2026/nov/08/the-dirt-millennium-northwest-unveils-another-apar/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "D26-043INCT"
+  ],
+  "project": "city-d26-043inct",
+  "roundup": true,
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2026/nov/08/the-dirt-millennium-northwest-unveils-another-apar",
+  "why": "address 2002 n monroe"
  },
  {
   "date": "2025-03-09",
@@ -1392,53 +1613,10 @@
    "B2604442ELEC"
   ],
   "project": "conversion-411-w-1st-ave",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2025/mar/09/the-dirt-warton-building-to-become-apartments",
   "why": "address 411 w 1st"
- },
- {
-  "date": "2021-08-26",
-  "headline": "Mixed-use project planned on Monroe Street",
-  "link": "https://www.spokanejournal.com/articles/1028-mixed-use-project-planned-on-monroe-street",
-  "outlet": "Spokane Journal of Business",
-  "permits": [],
-  "project": "mfte-2002-n-monroe-st",
-  "tier": "strong",
-  "url": "https://spokanejournal.com/articles/1028-mixed-use-project-planned-on-monroe-street",
-  "why": "address 2002 n monroe"
- },
- {
-  "date": "2023-03-30",
-  "headline": "Multifamily projects in Spokane area add over 1K units",
-  "link": "https://www.spokanejournal.com/articles/38-multifamily-projects-in-spokane-area-add-over-1k-units",
-  "outlet": "Spokane Journal of Business",
-  "permits": [],
-  "project": "mfte-2002-n-monroe-st",
-  "tier": "strong",
-  "url": "https://spokanejournal.com/articles/38-multifamily-projects-in-spokane-area-add-over-1k-units",
-  "why": "address 2002 n monroe"
- },
- {
-  "date": "2026-05-31",
-  "headline": "The Dirt: New apartment building planned for Garland District",
-  "link": "https://www.spokesman.com/stories/2026/may/31/the-dirt-new-apartment-building-planned-for-garlan/",
-  "outlet": "The Spokesman-Review",
-  "permits": [],
-  "project": "mfte-2002-n-monroe-st",
-  "tier": "strong",
-  "url": "https://spokesman.com/stories/2026/may/31/the-dirt-new-apartment-building-planned-for-garlan",
-  "why": "address 2002 n monroe"
- },
- {
-  "date": "2026-11-08",
-  "headline": "The Dirt: Millennium Northwest unveils another apartment building",
-  "link": "https://www.spokesman.com/stories/2026/nov/08/the-dirt-millennium-northwest-unveils-another-apar/",
-  "outlet": "The Spokesman-Review",
-  "permits": [],
-  "project": "mfte-2002-n-monroe-st",
-  "tier": "strong",
-  "url": "https://spokesman.com/stories/2026/nov/08/the-dirt-millennium-northwest-unveils-another-apar",
-  "why": "address 2002 n monroe"
  },
  {
   "date": "2025-02-23",
@@ -1447,6 +1625,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "project": "mfte-2517-e-upriver-dr",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2025/feb/23/the-dirt-new-building-planned-near-wsu-spokane-cam",
   "why": "address 2517 e upriver"
@@ -1454,6 +1633,7 @@
  {
   "date": "2022-06-02",
   "headline": "Several multifamily projects proposed in Spokane",
+  "lead": true,
   "link": "https://www.spokanejournal.com/articles/539-several-multifamily-projects-proposed-in-spokane",
   "outlet": "Spokane Journal of Business",
   "permits": [
@@ -1467,12 +1647,15 @@
  {
   "date": "2026-04-16",
   "headline": "The Dirt: From beauty to bowling, downtown hair school to receive mixed-use remodel",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2026/apr/16/the-dirt-from-beauty-to-bowling-downtown-hair-scho/",
   "outlet": "The Spokesman-Review",
   "permits": [
    "B24M0090PDEV"
   ],
   "project": "monthly-b24m0090pdev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/apr/16/the-dirt-from-beauty-to-bowling-downtown-hair-scho",
   "why": "address 2607 s ray"
@@ -1487,6 +1670,7 @@
    "B2600350BLDC"
   ],
   "project": "monthly-b2600350",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/jan/18/the-dirt-jubilant-hollisterstier-planning-new-labo",
   "why": "address 1777 e upriver"
@@ -1498,6 +1682,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "project": "plat-south-riverton",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2025/apr/06/the-dirt-project-planned-next-to-esmeralda-golf-co",
   "why": "address 3028 e south"
@@ -1509,6 +1694,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "project": "plat-strong-raod-resid-dev",
+  "roundup": true,
   "tier": "strong",
   "url": "https://spokesman.com/stories/2025/mar/02/the-dirt-griffin-tavern-opening-in-former-brooklyn",
   "why": "address 2120 w strong"
