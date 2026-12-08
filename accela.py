@@ -254,28 +254,38 @@ def fill(projects, exports):
                                                   rank, r.get("date", "")):
                 n += 1
         if not p.get("description"):
-            main = next((r for r in sorted(recs, key=lambda r: (r.get("type") not in BUILDING_TYPES, r.get("date", "")))
-                         if len(r.get("description") or "") > 25 and r.get("type") not in INCENTIVE_TYPES), None)
-            if main:
-                p["description"] = tidy(main["description"])
+            text = description_from(recs, homes=project_is_homes(p))
+            if text:
+                p["description"] = text
                 n += 1
     return n
+
+
+def project_is_homes(p):
+    """A project of 2+ homes, whose description must be about homes: a
+    pre-development meeting for a drive-thru on the same parcel is another
+    phase, not the project (Frequency Apartments, Dec 2026)."""
+    return (p.get("units") or 0) >= 2
 
 
 HOUSING_WORDS = re.compile(r"\b(?:units?|apartments?|dwellings?|homes?|townho\w*|residential|multi-?family|\w*plex(?:es)?"
                            r"|condo\w*|ADUs?)\b", re.I)
 NOT_NEW_HOMES = re.compile(r"\b(?:alteration|remodel|renovat\w*|repair|tenant improvement|deck|retaining wall)\b", re.I)
+# Side structures whose permits name the apartments they serve ("Bike Storage Shed for Foothills Multi-Family").
+ACCESSORY = re.compile(r"\b(?:retaining wall|shed|fenc\w*|carports?|trash enclosure|bike storage)\b", re.I)
 BARE_PERMIT = re.compile(r"^[A-Z]\d{7}$")   # the monthly reports' "B2601077", which the exports call B2601077BLDC
 
 
-def description_from(recs):
+def description_from(recs, homes=False):
     """A blank project's description from its permits' exported text: the
     building permits that are about homes, joined with " / " in permit order
     as build.py joins the city's own (display_tidy makes each a sentence), else
-    the newest pre-development meeting or SEPA review about homes, else the
-    first building permit's text as fill() does. None if nothing fits."""
+    the newest pre-development meeting or SEPA review about homes, else (only
+    when homes is False) the first building permit's text, else any record's.
+    None if nothing fits."""
     usable = [r for r in recs if len(r.get("description") or "") > 25 and r.get("type") not in INCENTIVE_TYPES]
-    housing = [r for r in usable if HOUSING_WORDS.search(r["description"]) and not NOT_NEW_HOMES.match(r["description"])]
+    housing = [r for r in usable if HOUSING_WORDS.search(r["description"]) and not NOT_NEW_HOMES.match(r["description"])
+               and not ACCESSORY.search(r["description"])]
     buildings = [r for r in housing if r.get("type") in BUILDING_TYPES]
     # Townhouses on unit lots get a commercial permit per building and a
     # residential one per home; the building permits alone say it once.
@@ -284,6 +294,8 @@ def description_from(recs):
         return " / ".join(dict.fromkeys(tidy(r["description"]) for r in sorted(buildings, key=lambda r: r.get("id", ""))[:12]))
     if housing:
         return tidy(max(housing, key=lambda r: r.get("date", ""))["description"])
+    if homes:
+        return None
     main = next(iter(sorted(usable, key=lambda r: (r.get("type") not in BUILDING_TYPES, r.get("date", "")))), None)
     return tidy(main["description"]) if main else None
 
@@ -311,10 +323,11 @@ def fill_descriptions(projects, exports):
             for r in [exports[x]] if x in exports else by_base.get(x, []) if BARE_PERMIT.match(x) else []:
                 if r not in recs:
                     recs.append(r)
-        text = description_from(recs)
+        homes = project_is_homes(p)
+        text = description_from(recs, homes)
         if not text:
             key = candidates.address_key(p.get("address"))
-            text = description_from(by_address.get(key, [])) if key else None
+            text = description_from(by_address.get(key, []), homes) if key else None
         if text:
             p["description"] = text
             n += 1
