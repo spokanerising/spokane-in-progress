@@ -1,5 +1,12 @@
 [
  {
+  "id": "city-b2503883elec",
+  "name": "North Foothills Apartments",
+  "ai": "A new 36-home apartment building.",
+  "city": "New 36 unit Apartment building.",
+  "since": "2026-12-08"
+ },
+ {
   "id": "mfte-3140-e-10th-ave",
   "name": "10th Ave Underhill Development",
   "ai": "A new two-story four-unit townhouse.",
@@ -665,13 +672,6 @@
   "since": "2026-12-05"
  },
  {
-  "id": "city-b2612084elec",
-  "name": "Frequency Apartments",
-  "ai": "A new drive-through restaurant.",
-  "city": "New drive through restaurant.",
-  "since": "2026-12-05"
- },
- {
   "id": "city-b25m0021pdev",
   "name": "Garden Springs",
   "ai": "A new R-2 housing project with four stories of R-2 residential, one below-grade parking level, one on-grade parking level, and a building lobby, plus site improvements to create a campus with an existing adjacent office building.",
@@ -858,13 +858,6 @@
   "name": "Norman/Jefferson Mixed-Use Conversion",
   "ai": "A change of use and tenant improvement to renovate the building by combining two buildings into one, featuring retail/commercial space on the first level and residential apartments on the second and third levels.",
   "city": "Norman/Jefferson COU/TI Renovation of the Norman/Jefferson Building. Program: Basement - TBD, L1 Street Level - Retail/Commercial, L2/L3 - R2 residential apartments. Combining 2 buildings into 1. Customer was told that they will need to complete a boundary line adjustment as well. Norman/Jefferson Renovation of the Norman/Jefferson Building. Program: Basement - TBD, L1 Street Level - Retail/Commercial, L2/L3 - R2 residential apartments.",
-  "since": "2026-12-05"
- },
- {
-  "id": "city-b2503883elec",
-  "name": "North Foothills Apartments",
-  "ai": "A new retaining wall for a multifamily project.",
-  "city": "New Retaining wall for Foothills Multi Family under permit B2316526BLDC.",
   "since": "2026-12-05"
  },
  {

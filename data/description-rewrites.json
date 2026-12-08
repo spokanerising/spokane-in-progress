@@ -2864,6 +2864,17 @@
   "reason": null,
   "source": "New Duplex - Owner Builder."
  },
+ "c05b4882c19c9e7ab437": {
+  "at": "2026-12-08",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "name": null,
+  "output": "A new 36-home apartment building.",
+  "projectName": "North Foothills Apartments",
+  "prompt": "3",
+  "raw": "NAME: none\nTEXT: A new 36-home apartment building.",
+  "reason": null,
+  "source": "New 36 unit Apartment building."
+ },
  "c1a6ea107b80219ee9b9": {
   "at": "2026-12-05",
   "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",

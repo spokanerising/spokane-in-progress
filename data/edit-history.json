@@ -2865,5 +2865,19 @@
    "unset": [],
    "note": "From a reader (a reader), sent 2026-12-07"
   }
+ ],
+ "city-b2612084elec": [
+  {
+   "at": "2026-12-08T02:46:05Z",
+   "file": "2026/12/20261208T024605Z-city-b2612084elec-bd3540.json",
+   "set": {
+    "description": "The first phase of Frequency Park (formerly Radio Park), a 20-acre development on the old KXLY tower site at Regal Street and Palouse Highway. It is a four-story building of 156 homes for active adults, with a four-story parking garage. Later phases would add a second apartment building, a drive-thru restaurant, and six retail buildings."
+   },
+   "was": {
+    "description": "New drive through restaurant."
+   },
+   "unset": [],
+   "note": "Drive-thru text was another phase's pre-development meeting; whole-site description approved by Anthony in chat"
+  }
  ]
 }
