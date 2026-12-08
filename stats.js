@@ -1198,9 +1198,10 @@ function frame(spec, body) {
     x += 50;
   }
   const head = { size: 22, weight: TYPE.displayWeight, family: TYPE.display, stretch: TYPE.displayStretch };
-  parts.push(t(x, y, "Spokane ", head));
-  parts.push(t(x + textWidth("Spokane ", 22, TYPE.displayWeight, TYPE.display, TYPE.stretchWord), y, "in Progress",
-    { ...head, weight: TYPE.emWeight, style: TYPE.emStyle === "normal" ? "" : TYPE.emStyle }));
+  // One text with a tspan, so the words sit together in whatever font draws them:
+  // two measured pieces left a gap when the image's font differed from the page's.
+  const em = `<tspan font-weight="${TYPE.emWeight}"${TYPE.emStyle === "normal" ? "" : ` font-style="${TYPE.emStyle}"`}>in Progress</tspan>`;
+  parts.push(t(x, y, "Spokane ", head).replace("Spokane </text>", `Spokane ${em}</text>`));
   parts.push(t(SVG_W - PAD, y, "PROJECTS.SPOKANERISING.COM", { size: 15, weight: 600, fill: INK2, anchor: "end" }));
   const h = Math.ceil(y + PAD - 8);
   return { h, body: parts.join("") };
