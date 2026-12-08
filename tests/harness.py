@@ -59,7 +59,7 @@ def h(s, n):
 SITE_FILES = ["index.html", "brand.css", "stages.js", "about.html", "stats.html", "glossary.html", "privacy.html", "app.js", "about.js", "stats.js", "styles.css", "share.js", "numbers.js", "freshness.js", "og-card.png", "robots.txt", "styleguide.html",
               "404.html", "glossary.js", "glossary.json", "favicon.ico", "favicon.svg", "apple-touch-icon.png", "site.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png",
               "install.js", "sw.js", "oops.js", "chartdata.js", "chart-builder.js", "theme.js", "page.js", "page.css", "suggest.js",
-              "notfound.js", "chart-notes-editor.js", "latest.html", "latest.js",
+              "notfound.js", "chart-notes-editor.js", "text-editor.js", "latest.html", "latest.js",
               "wrapped.html", "wrapped.js", "wrapped.css",
               "wrapped-promo.js", "wrapped-promo.css"]
 
@@ -113,6 +113,8 @@ def make_site(with_facts=True):
     odds = os.path.join(REPO, "data", "stage-odds.json") if LIVE else os.path.join(HERE, "fixtures", "stage-odds.json")
     if os.path.exists(odds):
         shutil.copy(odds, os.path.join(d, "data", "stage-odds.json"))
+    # Words Anthony rewrote on Stats (text-editor.js): the file as it ships.
+    shutil.copy(os.path.join(REPO, "data", "page-text.json"), os.path.join(d, "data", "page-text.json"))
     # The Latest page's feed (issue 242): a frozen copy, or today's with live data.
     feed = os.path.join(REPO, "data", "latest.json") if LIVE else os.path.join(HERE, "fixtures", "latest.json")
     if os.path.exists(feed):

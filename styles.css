@@ -4379,3 +4379,55 @@ html.vt-wait::view-transition-old(root), html.vt-wait::view-transition-new(root)
 .sg__done { padding: 40px 0 10px; text-align: center; }
 .sg__done h3 { margin: 0 0 8px; font: 600 var(--fs-h2)/1.1 var(--display); }
 .sg__done p { margin: 0 auto 18px; max-width: 34ch; color: var(--muted); }
+
+/* ==========================================================================
+   Editing words in place on Stats and About (text-editor.js). Only a
+   signed-in browser loads it. The button is the editor's ink "Edit"; editable
+   words get a dashed outline, the one being edited a solid link-blue one.
+   ========================================================================== */
+.textedit__btn { margin: 0 0 18px; }
+.byline + .textedit__btn { margin-top: -6px; }
+.textedit__bar {
+  position: fixed; z-index: 60; top: 8px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 12px; width: min(1000px, calc(100vw - 16px)); padding: 8px 8px 8px 16px;
+  border-radius: var(--ctl-radius); background: var(--ink); color: var(--paper); box-shadow: var(--shadow);
+  font: 500 var(--fs-ui)/1.3 var(--sans);
+}
+.textedit__bar[hidden] { display: none; }
+.textedit__bar p { flex: 1; margin: 0; }
+.textedit__bar b { font-weight: 700; }
+.textedit__done {
+  min-height: var(--ctl); padding: 0 16px; border: 1px solid var(--paper); border-radius: var(--ctl-radius);
+  background: var(--paper); color: var(--ink); font: 700 var(--fs-ui)/1 var(--sans); cursor: pointer;
+}
+body.is-textediting main { padding-top: 56px; }
+body.is-textediting figure.chart > .chart__title,
+body.is-textediting figure.chart > .chart__dek,
+body.is-textediting figure.chart [data-text="note"],
+body.is-textediting main [data-edit] { outline: 1px dashed var(--muted); outline-offset: 3px; cursor: text; }
+body.is-textediting figure.chart [data-text="note"] { display: inline-block; min-width: 8em; }
+body.is-textediting main [data-edit]:hover,
+body.is-textediting figure.chart > .chart__title:hover,
+body.is-textediting figure.chart > .chart__dek:hover,
+body.is-textediting figure.chart [data-text="note"]:hover { outline-color: var(--ink); }
+body.is-textediting .textedit__on { outline: 2px solid var(--link) !important; outline-offset: 4px; background: var(--paper-2); }
+.textedit__empty:empty::before { content: attr(data-placeholder); color: var(--muted); font-style: italic; }
+.textedit__actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 16px; padding: 10px 12px;
+  border: 1px solid var(--rule); border-left: 3px solid var(--link); background: var(--surface);
+  font: var(--fs-sm)/1.35 var(--sans); color: var(--muted);
+}
+.textedit__actions .btn {
+  min-height: 32px; padding: 0 12px; border: 1px solid var(--ink-2); border-radius: var(--ctl-radius);
+  background: var(--surface); color: var(--ink); font: 600 var(--fs-ui)/1.2 var(--sans); cursor: pointer;
+}
+.textedit__actions .btn:hover { border-color: var(--ink); background: var(--paper-2); }
+.textedit__actions .btn--ink { background: var(--ink); border-color: var(--ink); color: var(--paper); font-weight: 700; }
+.textedit__actions .btn--ink:hover { background: var(--ink-2); }
+.textedit__actions .btn:disabled { opacity: .5; cursor: progress; }
+.textedit__fmt, .textedit__link { display: inline-flex; align-items: center; gap: 4px; }
+.textedit__fmt .btn { min-width: 34px; }
+.textedit__link input { height: 32px; width: 16em; padding: 0 8px; border: 1px solid var(--rule); border-bottom-color: var(--ink-2); background: var(--surface); color: var(--ink); font: var(--fs-ui) var(--sans); }
+.textedit__msg { flex: 1 1 220px; margin: 0; }
+.textedit__msg.is-bad { color: var(--alert); font-weight: 600; }
+.textedit__saved { margin: 6px 0; font: 600 var(--fs-sm)/1.3 var(--sans); color: var(--link); }

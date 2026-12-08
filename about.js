@@ -102,7 +102,18 @@
     }
   }
 
+  // The text editor (text-editor.js) loads only where Anthony has signed in at /admin/.
+  function textEditor() {
+    let on = false;
+    try { on = localStorage.getItem("sip-editor") === "1"; } catch { /* storage blocked */ }
+    if (!on) return;
+    const s = document.createElement("script");
+    s.src = "/text-editor.js";
+    document.head.append(s);
+  }
+
   projectFacts();
   layerFacts();
   stageList();
+  textEditor();
 })();

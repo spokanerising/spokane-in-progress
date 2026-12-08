@@ -116,7 +116,8 @@ const sourceLine = () =>
   `Source: City of Spokane permit records, compiled by Spokane in Progress. Data as of ${apDate(builtAt)}.`;
 // On the page a chart carries only its own caveat; the source and the shared
 // definitions sit once in "About these numbers". Downloads keep both (frame()).
-const pageNote = (note) => (note ? `<p class="source">Note: ${esc(note)}</p>` : "");
+const noteSpan = (note) => `<span class="chart__note">Note: <span data-text="note">${esc(note)}</span></span>`;
+const pageNote = (note) => (note ? `<p class="source">${noteSpan(note)}</p>` : "");
 const chartDek = (dek) => (dek ? `<p class="chart__dek">${esc(dek)}</p>` : "");
 
 // --------------------------------------------------------------------------
@@ -1497,6 +1498,59 @@ function remixUrl(id) {
   return `/charts/${q ? `?${q}` : ""}`;
 }
 
+// ---- Anthony's own words for a chart -------------------------------------------
+//
+// A chart's headline, subhead and note are written from the numbers each
+// morning. Anthony can rewrite any of them in place (text-editor.js, signed in
+// only); his words are kept in data/page-text.json, { stats: { <chart>: {
+// title, dek, note } } }, and win over the automatic ones on the page and in the
+// downloads. An empty string hides that line. "Back to automatic" removes it.
+let TEXT = {};
+async function loadText() {
+  try {
+    const res = await fetch("data/page-text.json", { cache: "no-store" });
+    if (res.ok) TEXT = ((await res.json()) || {}).stats || {};
+  } catch (error) { /* none */ }
+}
+const AUTO = {};   // each chart's automatic words, as last drawn
+function applyText(id) {
+  const fig = document.getElementById(`chart-${id}`);
+  if (!fig || !CHARTS[id]) return;
+  if (window.TextEditor) window.TextEditor.unmark(fig);
+  const title = fig.querySelector(":scope > .chart__title");
+  let dek = fig.querySelector(":scope > .chart__dek");
+  let note = fig.querySelector(":scope [data-text='note']");
+  if (!AUTO[id] || AUTO[id].el !== title) {   // a fresh drawing: remember what the numbers say
+    AUTO[id] = { el: title, title: title ? title.textContent : "", dek: dek ? dek.textContent : "", note: note ? note.textContent : "",
+      spec: { title: CHARTS[id].title, dek: CHARTS[id].dek, note: CHARTS[id].note } };
+  }
+  const auto = AUTO[id], mine = TEXT[id] || {};
+  const pick = (k) => (typeof mine[k] === "string" ? mine[k] : auto[k]);
+  CHARTS[id].title = typeof mine.title === "string" && mine.title ? mine.title : auto.spec.title;
+  CHARTS[id].dek = typeof mine.dek === "string" ? mine.dek : auto.spec.dek;
+  CHARTS[id].note = typeof mine.note === "string" ? mine.note : auto.spec.note;
+  if (title) title.textContent = pick("title") || auto.title;
+  if (pick("dek") && !dek && title) {
+    title.insertAdjacentHTML("afterend", `<p class="chart__dek"></p>`);
+    dek = title.nextElementSibling;
+  }
+  if (dek) { dek.textContent = pick("dek"); dek.hidden = !pick("dek"); }
+  if (pick("note") && !note) {
+    const p = document.createElement("p");
+    p.className = "source";
+    p.innerHTML = noteSpan("");
+    fig.querySelector(":scope > .chart__tools") ? fig.querySelector(":scope > .chart__tools").before(p) : fig.append(p);
+    note = p.querySelector("[data-text='note']");
+  }
+  if (note) {
+    note.textContent = pick("note");
+    note.parentElement.hidden = !pick("note");
+    const p = note.closest(".source");
+    p.hidden = !pick("note") && !p.textContent.replace(/Note:/, "").trim();
+  }
+  if (window.TextEditor) window.TextEditor.decorate(fig);
+}
+
 function chartTools(id) {
   const fig = document.getElementById(`chart-${id}`);
   if (!fig || !CHARTS[id]) return;
@@ -1521,6 +1575,7 @@ function chartTools(id) {
     { label: "Download this chart" });
   });
   fig.appendChild(p);
+  applyText(id);
   if (window.ChartNotesEditor && NOTE_KINDS.includes(CHARTS[id].kind)) window.ChartNotesEditor.tools(id, p);
 }
 
@@ -1622,7 +1677,7 @@ async function targetSection() {
         </div>`).join("")}
     </div>
     ${srTable(title, ["Year", `Homes permitted, ${span}`], [...cols.map((c) => [c.year, fmt(c.homes)]), ["Target pace", fmt(pace)]])}
-    <p class="source">Note: ${esc(note)} ${esc(source)} <a href="${esc(target.url)}">About the target</a></p>`;
+    <p class="source">${noteSpan(note)} ${esc(source)} <a href="${esc(target.url)}">About the target</a></p>`;
   sec.hidden = false;
   chartTools("target");
   drawMix(report, year, span);
@@ -1682,7 +1737,7 @@ async function cohortChart() {
     </div>
     ${srTable(title, ["Year held", "Meetings", ...COHORT.map((c) => c.label), "Reached a permit"],
       rows.map((r) => [r.year, fmt(r.n), ...r.parts.map(fmt), `${Math.round((100 * r.reached) / r.n)}%`]))}
-    <p class="source">Note: ${esc(note)}</p>`;
+    <p class="source">${noteSpan(note)}</p>`;
   fig.hidden = false;
   chartTools("cohort");
 }
@@ -1736,7 +1791,7 @@ function drawMix(report, year, span) {
         </div>`).join("")}
     </div>
     ${srTable(title, ["Year", ...MIX.map((c) => c.label), "Total"], rows.map((r) => [r.year, ...r.parts.map(fmt), fmt(r.total)]))}
-    <p class="source">Note: ${esc(note)}</p>`;
+    <p class="source">${noteSpan(note)}</p>`;
   box.hidden = false;
   chartTools("mix");
 }
@@ -1899,7 +1954,7 @@ function drawPeerDots(all, sp, rank, by, unit, units, span, y1) {
         </div>`).join("")}
     </div>
     <ul class="legend legend--small legend--after"><li><i class="legend__dot"></i>${esc(span)} average</li><li><i class="legend__tick"></i>${y1}</li></ul>
-    <p class="source">Note: ${esc(CHARTS.peers.note)} ${esc(CHARTS.peers.source)}</p>`;
+    <p class="source">${noteSpan(CHARTS.peers.note)} ${esc(CHARTS.peers.source)}</p>`;
 }
 
 function drawPeerTrend(all, sp, by, units) {
@@ -1945,7 +2000,7 @@ function drawPeerTrend(all, sp, by, units) {
     <p class="chart__dek">${esc(dek)}</p>
     <div class="trend" aria-hidden="true">${all.map(panel).join("")}</div>
     ${srTable(title, ["City", ...years.map(String)], all.map((c) => [peerName(c), ...years.map((y) => one1(value(c, y)))]))}
-    <p class="source">Note: ${esc(CHARTS.peertrend.note)} ${esc(CHARTS.peertrend.source)}</p>`;
+    <p class="source">${noteSpan(CHARTS.peertrend.note)} ${esc(CHARTS.peertrend.source)}</p>`;
 }
 
 function drawPeerMix(sp, span) {
@@ -1971,7 +2026,7 @@ function drawPeerMix(sp, span) {
         </div>`).join("")}
     </div>
     ${srTable(title, ["City", ...PEER_MIX.map((m) => m.label)], rows.map((r) => [r.name, ...r.parts.map((s) => `${Math.round(100 * s)}%`)]))}
-    <p class="source">Note: ${esc(CHARTS.peermix.note)} ${esc(CHARTS.peermix.source)}</p>`;
+    <p class="source">${noteSpan(CHARTS.peermix.note)} ${esc(CHARTS.peermix.source)}</p>`;
 }
 
 function drawPeerTable(all, span) {
@@ -2054,7 +2109,7 @@ function drawRent() {
     <div class="linechart" aria-hidden="true">${narrow ? rentSvgInner(rows, 420, 300, 12, true) : rentSvgInner(rows, 640, 300, 12, true)}</div>
     ${srTable(title, ["Year", `Median rent (${base} dollars)`, "Homes in buildings of 2+", "Single-unit homes"],
       rows.map((r) => [String(r.year), r.real ? `$${fmt(r.real)}` : "–", r.u2plus != null ? fmt(r.u2plus) : "–", r.u1 != null ? fmt(r.u1) : "–"]))}
-    <p class="source">Note: ${esc(note)} ${esc(source)}</p>`;
+    <p class="source">${noteSpan(note)} ${esc(source)}</p>`;
   box.hidden = false;
   chartTools("rent");
 }
@@ -2612,6 +2667,16 @@ function loadNotesEditor() {
     kindOf: (id) => CHARTS[id] && CHARTS[id].kind,
     redraw: (id) => (CHARTS[id] && CHARTS[id].kind === "line" ? historyLine() : paintNotes(id)),
   };
+  // The text editor: headlines, subheads and notes, rewritten in place.
+  window.PageText = {
+    page: "stats",
+    mine: (id) => TEXT[id] || {}, auto: (id) => AUTO[id] || {},
+    set: (stats) => { TEXT = stats || {}; },
+    apply: applyText,
+  };
+  const t = document.createElement("script");
+  t.src = "text-editor.js";
+  document.head.append(t);
   const s = document.createElement("script");
   s.src = "chart-notes-editor.js";
   s.onload = () => Object.keys(CHARTS).forEach((id) => {
@@ -2625,6 +2690,7 @@ async function start() {
   try {
     const layersReady = loadLayerFacts();
     const notesReady = loadNotes();
+    const textReady = loadText();
     loadNotesEditor();
     const response = await fetch("projects.json", { cache: "no-store" });
     if (!response.ok) throw new Error(`projects.json returned HTTP ${response.status}`);
@@ -2639,6 +2705,7 @@ async function start() {
     builtAt = payload.builtAt ? new Date(payload.builtAt) : new Date();
     sourceDates = payload.sourceDates || {};
     await notesReady;
+    await textReady;
     Card.init();
     draw();
     historyLine();
