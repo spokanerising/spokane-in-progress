@@ -255,6 +255,24 @@ a:hover { text-decoration-thickness: 2px; }
 /* The same bar on project, neighborhood, district, developer and All projects pages (pages.py spine). */
 .spine--page .spine__lbl, .spine--page .spine__stall { overflow: hidden; text-overflow: ellipsis; }
 .spine__key--page { margin-bottom: 14px; }
+/* In a project's Neighborhood section: room under the key, and a hairline
+   between the chart and the rows below it. */
+.psec .spine--page { margin-top: 4px; }
+/* There a group can be a sliver: its name and stalled count wrap onto two
+   lines instead of being cut off, and the group keeps room for them. */
+.psec .spine--page .spine__grp { min-width: 5.5em; }
+.psec .spine--page .spine__lbl, .psec .spine--page .spine__stall { overflow: visible; text-overflow: clip; white-space: normal; }
+.psec .spine--page .spine__lbl { display: flex; align-items: flex-end; min-height: 2.5em; }
+/* The key as on the map's key card: two columns that read down, in stage
+   order, then room and a hairline before the rows below. */
+.psec .spine__key--page {
+  display: grid; grid-auto-flow: column; grid-template-rows: repeat(4, auto);
+  grid-template-columns: max-content minmax(0, max-content); justify-content: start; gap: 3px 24px;
+  margin: 10px 0 18px; padding-bottom: 16px; border-bottom: 1px solid var(--rule);
+}
+.psec .spine__key--page li { display: block; padding-left: 15px; text-indent: -15px; white-space: normal; }
+.psec .spine__key--page li i { display: inline-block; margin-right: 6px; vertical-align: 1px; text-indent: 0; }
+.psec .spine__key--page b { white-space: nowrap; }
 
 .spine__key {
   min-width: 0;
@@ -3443,8 +3461,19 @@ p, li, dd, figcaption, .prov, .note { text-wrap: pretty; }
 /* Project page: In the news (#88). */
 .pnews { margin: 0; padding: 0; list-style: none; }
 .pnews li { padding: 8px 0; border-bottom: 1px solid var(--rule); line-height: 1.4; }
+/* Each story with a picture beside it (its share image, or the outlet's name
+   on a tile), so the links read as stories worth opening. */
+.pnews .pnews__item { display: grid; grid-template-columns: 132px 1fr; gap: 14px; align-items: start; padding: 12px 0; }
+.pnews__art { display: block; aspect-ratio: 1.91 / 1; overflow: hidden; border-radius: 2px; background: var(--paper-2); text-decoration: none; }
+.pnews__art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pnews__tile { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 6px;
+  text-align: center; border-top: 3px solid var(--ink); font: var(--display-weight) var(--fs-sm)/1.1 var(--display); color: var(--ink); }
+.pnews__mon, .pnews__yr { font: 700 var(--fs-2xs)/1.2 var(--sans); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--ink-2); }
+.pnews__day { font: var(--display-weight) var(--fs-h1)/1 var(--display); margin: 1px 0; }
+.pnews__text a { text-decoration-thickness: 1px; }
+@media (max-width: 420px) { .pnews .pnews__item { grid-template-columns: 104px 1fr; gap: 12px; } }
 .pnews li:last-child { border-bottom: none; }
-.pnews a { font-family: var(--deck); font-weight: var(--deck-weight); font-size: var(--fs-body); }
+.pnews__text a { font-family: var(--deck); font-weight: var(--deck-weight); font-size: var(--fs-body); }
 .pnews small { display: block; margin-top: 2px; font-size: var(--fs-sm); color: var(--muted); }
 .pnews__col { display: block; margin-bottom: 2px; font: 700 var(--fs-2xs)/1.3 var(--sans); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--accent); }
 

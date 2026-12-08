@@ -70,7 +70,6 @@
 .sacts { display: flex; gap: 10px; margin: 12px 0 4px; }
 .sacts .sbtn { flex: 1; justify-content: center; }
 .sacts:not(:has(.sbtn:not([hidden]))) { display: none; }
-.psec .spine__key--page { margin-bottom: 18px; }
 
 /* The side column and its map. */
 .sbox { border-top: 2px solid var(--ink); padding-top: 10px; }

@@ -663,10 +663,20 @@ def news_section(p):
     lis = []
     for n in items:
         host = re.sub(r"^www\.", "", re.sub(r"^https?://([^/]+).*$", r"\1", n["url"]))
-        meta = " · ".join(e(x) for x in [n.get("outlet"), ap_date(n.get("date")) if n.get("date") else ""] if x)
-        lis.append(f'<li>{"<span class=\"pnews__col\">Spokane Rising</span>" if n.get("column") else ""}'
-                   f'<a href="{e(n["url"])}" rel="noopener">{e(n.get("headline") or n.get("outlet") or host)}</a>'
-                   f'{f"<small>{meta}</small>" if meta else ""}</li>')
+        # A picture for every story: its share image when it shows this
+        # project, else a tile with the story's date, set in type.
+        img = n.get("image") if re.match(r"^https://", n.get("image") or "") else ""
+        d = re.match(r"^(\d{4})-(\d{2})-(\d{2})", n.get("date") or "")
+        tile = (f'<span class="pnews__mon">{e(AP_MONTHS[int(d.group(2)) - 1].rstrip("."))}</span>'
+                f'<span class="pnews__day">{int(d.group(3))}</span><span class="pnews__yr">{d.group(1)}</span>') if d else e(n.get("outlet") or host)
+        # The date tile already says when, so the line under the headline doesn't.
+        meta = " · ".join(e(x) for x in [n.get("outlet"), ap_date(n.get("date")) if n.get("date") and (img or not d) else ""] if x)
+        art = (f'<img src="{e(img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">' if img
+               else f'<span class="pnews__tile">{tile}</span>')
+        lis.append(f'<li class="pnews__item"><a class="pnews__art" href="{e(n["url"])}" rel="noopener" tabindex="-1" aria-hidden="true">{art}</a>'
+                   f'<div class="pnews__text">{"<span class=\"pnews__col\">Spokane Rising</span>" if n.get("column") else ""}'
+                   f'<a href="{e(n["url"])}" rel="noopener">{e(n.get("headline") or n.get("outlet") or host)}&nbsp;↗</a>'
+                   f'{f"<small>{meta}</small>" if meta else ""}</div></li>')
     src = '<p class="source psec__src">Some links found automatically from local news outlets.</p>' if auto else ""
     return ('<section class="psec" id="news" aria-labelledby="h-news"><h2 class="psec__hed" id="h-news">In the news</h2>'
             f'<ul class="pnews">{"".join(lis)}</ul>{src}</section>')

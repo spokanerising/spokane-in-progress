@@ -53,6 +53,12 @@ def apply(projects, path=MATCHES, candidates_path=CANDIDATES):
             pid = next((by_permit[n.upper()] for n in m.get("permits") or [] if n.upper() in by_permit), None)
         if pid:
             found.setdefault(pid, []).append(m)
+    # A picture shared by three or more stories is the outlet's stock art for
+    # a column (The Dirt's), not a photo of the project: leave it out.
+    uses = {}
+    for m in matches:
+        if m.get("image"):
+            uses.setdefault(m["image"], set()).add(canon(m.get("url") or ""))
     for p in projects:
         p.pop("newsAuto", None)
         hand = [n for n in p.get("news") or [] if isinstance(n, dict) and n.get("url")]
@@ -74,6 +80,10 @@ def apply(projects, path=MATCHES, candidates_path=CANDIDATES):
                     link[k] = m[k]
             if m.get("column"):
                 link["column"] = True
+            # The story's share picture, only when the story is about this
+            # project (a roundup's picture shows some other building).
+            if m.get("image") and m.get("lead") and len(uses.get(m["image"], ())) < 3:
+                link["image"] = m["image"]
             out.append(link)
         if out:
             p["newsAuto"] = out
