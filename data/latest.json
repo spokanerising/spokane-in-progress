@@ -129,7 +129,6 @@
    "url": "https://spokesman.com/stories/2026/nov/19/the-dirt-catholic-charities-to-renovate-downtown-b"
   },
   {
-   "context": "The largest pre-development conference filed since Frequency Apartments (156 homes) in April.",
    "date": "2026-11-18",
    "homes": 24,
    "id": "predev:city-b26m0119pdev:2026-11-18",
@@ -619,9 +618,9 @@
    "text": "Pre-development conference filed for F Street Multifamily, eight homes in Five Mile Prairie."
   },
   {
-   "context": "The first pre-development conference filed in Shiloh Hills in 2026.",
+   "context": "The largest pre-development conference filed since Frequency Apartments (156 homes) in April.",
    "date": "2026-08-27",
-   "homes": null,
+   "homes": 25,
    "id": "predev:city-b26m0088pdev:2026-08-27",
    "inThread": "news:https://spokesman.com/stories/2026/sep/13/the-dirt-assisted-living-facility-planned-for-newp",
    "kind": "predev",
@@ -630,7 +629,7 @@
    "project": "city-b26m0088pdev",
    "source": "city",
    "stage": "Pre-Application",
-   "text": "Pre-development conference filed for Northpointe Assisted Living in Shiloh Hills."
+   "text": "Pre-development conference filed for Northpointe Assisted Living, 25 homes in Shiloh Hills."
   },
   {
    "context": "The first pre-development conference filed in Minnehaha in 2026.",
@@ -2718,6 +2717,7 @@
    "stage": "Pre-Application"
   },
   "city-b26m0088pdev": {
+   "homes": 25,
    "name": "Northpointe Assisted Living",
    "neighborhood": "Shiloh Hills",
    "stage": "Pre-Application"

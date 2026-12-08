@@ -292,6 +292,20 @@
    "was": {},
    "unset": [],
    "note": "Moved from the hand-curated project file(s)."
+  },
+  {
+   "at": "2026-12-08T02:59:50Z",
+   "file": "2026/12/20261208T025950Z-city-b26m0088pdev-23d4b7.json",
+   "set": {
+    "description": "Small assisted living facility estimated at $5 million valuation. Estimated to start construction in March 2027. Unit count is a guesstimate.",
+    "units": 25
+   },
+   "was": {
+    "description": "Small assisted living facility estimated at $5 million valuation. Estimated to start construction in March 2027.",
+    "units": null
+   },
+   "unset": [],
+   "note": ""
   }
  ],
  "city-b26m0111pdev": [

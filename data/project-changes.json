@@ -3010,6 +3010,10 @@
   ],
   "city-b26m0088pdev": [
    [
+    "2026-12-07",
+    "Home count added: 25"
+   ],
+   [
     "2026-12-05",
     "Added to the map"
    ],
@@ -6384,7 +6388,7 @@
     "B26M0088PDEV": "Final"
    },
    "status": "Pre-Application",
-   "units": null
+   "units": 25
   },
   "city-b26m0091pdev": {
    "permits": {
