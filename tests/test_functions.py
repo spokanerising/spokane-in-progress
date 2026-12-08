@@ -19,6 +19,7 @@ const rep = await import("./report.mjs");
 const oops = await import("./oops.mjs");
 const errs = await import("./errors.mjs");
 const cn = await import("./chart-notes.mjs");
+const pt = await import("./page-text.mjs");
 let ok = 0;
 const check = (cond, what) => { if (!cond) { console.log("FAIL: " + what); process.exit(1); } ok++; };
 
@@ -261,6 +262,62 @@ check((await get("../secret")).status === 404 && (await get("city-b1/notes.txt")
   check((await notes({ note: { chart: "quarter", at: "x", text: "y" } }, token({ email: "x@y.z" }))).status === 401, "only the editor");
   globalThis.fetch = realFetch;
 }
+
+// ---- words rewritten in place on Stats and About (text-editor.js) ----
+{
+  const realFetch = globalThis.fetch;
+  const files = {
+    "about.html": { sha: "a0", text: '<main>\n<p data-edit="how-2">Old <strong>words</strong>.</p>\n<li data-edit="limits-3" id="x">Item</li>\n<p data-edit="twice">a</p><p data-edit="twice">b</p>\n</main>\n' },
+  };
+  let puts = [];
+  globalThis.fetch = async (url, init = {}) => {
+    url = String(url);
+    if (url === `https://${TEAM}/cdn-cgi/access/certs`) return new Response(JSON.stringify({ keys: [jwk] }));
+    const m = url.match(/^https:\/\/api\.github\.com\/repos\/spokanerising\/spokane-in-progress\/contents\/([^?]+)/);
+    if (!m) throw new Error("unexpected " + url);
+    if (!init.signal) throw new Error("GitHub asked without a timeout");
+    const f = files[m[1]];
+    if ((init.method || "GET") === "GET") {
+      return f ? new Response(JSON.stringify({ sha: f.sha, content: Buffer.from(f.text).toString("base64") })) : new Response("{}", { status: 404 });
+    }
+    const body = JSON.parse(init.body);
+    puts.push({ path: m[1], body });
+    if (f && body.sha !== f.sha) return new Response("{}", { status: 409 });
+    files[m[1]] = { sha: "s" + puts.length, text: Buffer.from(body.content, "base64").toString("utf8") };
+    return new Response(JSON.stringify({ commit: { sha: "c" } }), { status: 200 });
+  };
+  const save = (b, tok = token({})) => call(pt.onRequestPost, { tok, method: "POST", body: b });
+  const stats = () => JSON.parse(files["data/page-text.json"].text).stats;
+
+  // Stats: a new file, then changes sent with its sha; null goes back to automatic.
+  let r = await save({ page: "stats", chart: "top", field: "title", text: "  Big   projects " });
+  check(r.status === 200 && r.body.stats.top.title === "Big projects" && !("sha" in puts[0].body), "stats headline saved in a new file " + JSON.stringify(r));
+  r = await save({ page: "stats", chart: "top", field: "note", text: "" });
+  check(r.status === 200 && stats().top.note === "" && puts[1].body.sha === "s1", "an empty note is kept (hides the line), sent with the sha");
+  r = await save({ page: "stats", chart: "top", field: "title", text: null });
+  check(r.status === 200 && !("title" in stats().top), "back to automatic");
+  r = await save({ page: "stats", chart: "top", field: "note", text: null });
+  check(r.status === 200 && !("top" in stats()), "a chart with nothing left drops out");
+  check((await save({ page: "stats", chart: "top", field: "title", text: "" })).status === 400, "a headline can't be empty");
+  check((await save({ page: "stats", chart: "top", field: "title", text: "x".repeat(161) })).status === 400, "headline length");
+  check((await save({ page: "stats", chart: "Bad!", field: "title", text: "x" })).status === 400, "odd chart refused");
+  check((await save({ page: "stats", chart: "top", field: "color", text: "x" })).status === 400, "odd field refused");
+  check((await save({ page: "nope" })).status === 400, "odd page refused");
+
+  // About: the one block with the key gets the cleaned words; the rest of the page is untouched.
+  r = await save({ page: "about", key: "how-2", html: 'New <b>bold</b> and <i>it</i>, <a href="https://x.org/a?b=1&amp;c=2" onclick="evil()">a link</a><script>alert(1)</script>, <b class="num">12</b>&nbsp;homes <img src=x onerror=alert(1)><a href="javascript:alert(1)">bad</a>' });
+  const page = files["about.html"].text;
+  check(r.status === 200 && page.includes('<p data-edit="how-2">New <strong>bold</strong> and <em>it</em>, <a href="https://x.org/a?b=1&amp;c=2">a link</a>, <strong>12</strong> homes bad</p>'), "about block saved, cleaned " + page);
+  check(page.includes('<li data-edit="limits-3" id="x">Item</li>') && page.startsWith("<main>"), "the rest of the page untouched");
+  r = await save({ page: "about", key: "limits-3", html: "One <span id=\"asof-x\" class=\"y\" style=\"color:red\">May 1</span>" });
+  check(r.status === 200 && files["about.html"].text.includes('<li data-edit="limits-3" id="x">One <span id="asof-x" class="y">May 1</span></li>'), "a list item, its date span kept, style dropped");
+  check((await save({ page: "about", key: "twice", html: "x" })).status === 409, "a key twice is refused");
+  check((await save({ page: "about", key: "gone", html: "x" })).status === 409, "a missing key is refused");
+  check((await save({ page: "about", key: "how-2", html: "<b> </b>" })).status === 400, "empty words refused");
+  check((await save({ page: "about", key: "how-2", html: "x" }, token({ email: "x@y.z" }))).status === 401, "only the editor");
+  check(pt.cleanHtml("a < b > c") === "a &lt; b > c", "a lone < stays words");
+  globalThis.fetch = realFetch;
+}
 // ---- adding a project: an anchor and an edit (issue 186) ----
 github = [];
 const add = (body, e = env, tok = token({})) => call(proj.onRequestPost, { tok, method: "POST", body, e });
@@ -492,7 +549,7 @@ console.log(`${ok} checks passed`);
 """
 
 d = tempfile.mkdtemp(prefix="funcs-")
-for name in ("_middleware", "edit", "me", "upload", "project", "report", "merge", "chart-notes"):
+for name in ("_middleware", "edit", "me", "upload", "project", "report", "merge", "chart-notes", "page-text"):
     shutil.copy(os.path.join(FUNCS, f"{name}.js"), os.path.join(d, f"{name}.mjs"))
 open(os.path.join(d, "split.mjs"), "w").write(open(os.path.join(FUNCS, "split.js")).read().replace('"./merge.js"', '"./merge.mjs"'))
 shutil.copy(os.path.join(FUNCS, "..", "media", "[[path]].js"), os.path.join(d, "media.mjs"))
