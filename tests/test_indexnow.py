@@ -2,7 +2,7 @@
 files map to their addresses, only changed pages are sent (deleted ones too,
 not a page whose only change is its "Last checked" date),
 nothing is sent on a quiet day, and the refresh runs it after saving."""
-import os, subprocess, sys, tempfile, shutil
+import os, re, subprocess, sys, tempfile, shutil
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, REPO)
@@ -73,5 +73,12 @@ save = open(os.path.join(REPO, "tools/save_refresh.sh"), encoding="utf-8").read(
 outputs = save[save.index("OUTPUTS=("):].split(")", 1)[0].split()
 for f in ["projects.csv", "projects", "cards", "_redirects", "p", "n", "d", "by", "sitemap.xml"]:
     check(f in outputs, f"the refresh saves {f}")
+# Every folder the PR check says the refresh owns must actually be saved, or
+# its pages never reach the site (issue 282: /wrapped/<neighborhood>/ 404ed).
+gen = open(os.path.join(REPO, "tools/check_generated.sh"), encoding="utf-8").read()
+owned = re.search(r"\|\(([a-z|]+)\)/", gen).group(1).split("|")
+check("wrapped" in owned, "the PR check owns wrapped/")
+for f in owned:
+    check(f in outputs, f"the refresh saves {f}/ (owned in check_generated.sh)")
 
 print(f"{ok} checks passed")
