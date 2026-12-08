@@ -145,6 +145,20 @@ check(k["description"] == "New 3 story townhouses with 3 dwelling units. / New 3
 check(c["description"].startswith("New 3 Story apartment building. 12 Units"), "by exact address when no permit matches")
 check(x["description"] == "" and y["description"] == "", "a cleared description stays clear; no match, no text")
 
+# --- a housing project never takes another phase's non-housing text (Frequency Apartments) -------
+exports3 = {
+    "B26M0040PDEV": rec("Pre-Development Conference", "Frequency Park Restaurant", "New drive through restaurant", rid="B26M0040PDEV", address="5222 S REGAL ST"),
+    "B26M0041PDEV": rec("Pre-Development Conference", "Frequency Park Retail", "New retail building", rid="B26M0041PDEV", address="5222 S REGAL ST"),
+    "B2512014BLDC": rec("Commercial Building New", "The Frequency Apartments", "New 4 story apartment building with enclosed 4 story parking - 156 units",
+                        rid="B2512014BLDC", address="5222 S REGAL ST"),
+}
+fq = {"id": "f", "address": "5222 S Regal St", "units": 156, "permitNumbers": ["B26M0040PDEV", "B26M0041PDEV", "B2612084ELEC"], "fields": [], "description": ""}
+shop = {"id": "s", "address": "9 N Elsewhere St", "units": None, "permitNumbers": ["B26M0040PDEV"], "fields": [], "description": ""}
+accela.fill([fq, shop], exports3)
+check(fq["description"] == "" and shop["description"] == "New drive through restaurant.", f"fill(): homes need homes text: {fq['description']!r}")
+accela.fill_descriptions([fq], exports3)
+check("156 units" in fq["description"] and "drive" not in fq["description"], f"then the building at its address: {fq['description']!r}")
+
 # --- the weekly report's 0 for a permit that carries on another's work ---------------------------
 import build
 with open("units.csv", "w", newline="") as handle:
