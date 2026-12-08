@@ -214,11 +214,15 @@
     const waiting = pendingFor(p.id).length > 0;
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "iconbtn editbtn" + (waiting ? " is-pending" : "");
+    btn.className = "editbtn" + (waiting ? " is-pending" : "");
     btn.dataset.editProject = "";
     btn.setAttribute("aria-label", waiting ? "Edit this project (your last edit is on its way)" : "Edit this project");
-    btn.innerHTML = Share.icon("pencil");
+    btn.innerHTML = `${Share.icon("pencil")}<span aria-hidden="true">Edit</span>`;
     btn.addEventListener("click", () => open(p));
+    // One pencil: signed in, the readers' "Suggest an edit" pencil gives way
+    // to this labeled, ink-filled Edit button (the readers' buttons under the
+    // picture stay, so the form can still be tried).
+    box.querySelector("[data-correction]")?.remove();
     box.append(btn);
   }
 

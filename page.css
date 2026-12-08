@@ -66,6 +66,11 @@
 .sbtn--ink { background: var(--ink); border-color: var(--ink); color: var(--paper); padding: 0 20px; }
 .sbtn--ink:hover { opacity: .88; }
 .sbtn:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+/* Readers' two buttons, two-up under the picture, as in the map's panel. */
+.sacts { display: flex; gap: 10px; margin: 12px 0 4px; }
+.sacts .sbtn { flex: 1; justify-content: center; }
+.sacts:not(:has(.sbtn:not([hidden]))) { display: none; }
+.psec .spine__key--page { margin-bottom: 18px; }
 
 /* The side column and its map. */
 .sbox { border-top: 2px solid var(--ink); padding-top: 10px; }

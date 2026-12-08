@@ -1527,6 +1527,8 @@ body.page {
   line-height: 1.4;
   color: var(--muted);
 }
+/* The county's own record for the parcel, under the parcel number in The site. */
+.specs .scout { display: table; margin-top: 3px; font-size: var(--fs-sm); line-height: 1.4; }
 
 /* ==========================================================================
    Timeline on the project page (item 20).
@@ -2703,12 +2705,22 @@ img.photo.is-in { background-image: none !important; }
    A modal on paper with a 1px ink edge; fields match the site's fields
    (white, rule border, ink-2 underline); Save is the ink-filled button.
    ========================================================================== */
+/* The editor's own button: a labeled, ink-filled "Edit", so it never looks
+   like the readers' "Suggest an edit" pencil. */
+.editbtn {
+  display: inline-flex; align-items: center; gap: 6px; height: var(--ctl); margin-left: 4px; padding: 0 12px 0 10px;
+  border: 1px solid var(--ink); border-radius: var(--ctl-radius); background: var(--ink); color: var(--paper);
+  font: 700 var(--fs-ui)/1 var(--sans); cursor: pointer;
+}
+.editbtn:hover { opacity: .88; }
+.editbtn:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.editbtn .icon { width: 17px; height: 17px; }
 .editbtn.is-pending { position: relative; }
 .editbtn.is-pending::after {
-  content: ""; position: absolute; top: 6px; right: 6px;
+  content: ""; position: absolute; top: -3px; right: -3px; border: 2px solid var(--paper);
   width: 7px; height: 7px; border-radius: 50%; background: var(--link);
 }
-body[data-editor="out"] .editbtn { color: var(--muted); }
+body[data-editor="out"] .editbtn { background: transparent; color: var(--muted); border-color: var(--rule); }
 
 .editor {
   width: min(640px, calc(100vw - 24px));

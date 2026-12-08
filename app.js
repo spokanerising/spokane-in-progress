@@ -1705,7 +1705,7 @@ function drawDetailTools(p) {
   // Readers' suggestions and photos (issue 269, suggest.js): the panel's two
   // buttons and the envelope open the form; without it, the envelope emails.
   if (window.SIPSuggest) {
-    box.querySelector("[data-correction]").addEventListener("click", (e) => { e.preventDefault(); SIPSuggest.open(p, false); });
+    box.querySelector("[data-correction]")?.addEventListener("click", (e) => { e.preventDefault(); SIPSuggest.open(p, false); });
     el.detail.querySelectorAll("[data-suggest-act]").forEach((b) => {   // onclick: the tools can be redrawn
       b.onclick = () => SIPSuggest.open(p, b.dataset.suggestAct === "photo");
     });

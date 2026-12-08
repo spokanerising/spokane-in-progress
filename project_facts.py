@@ -474,15 +474,19 @@ def site_rows(p):
     rows = []
     if p.get("parcelId"):
         pid = p["parcelId"]
-        rows.append(("Parcel", f'<a href="{e(county_parcel_url(pid))}" rel="noopener">{e(pid)}</a>'
-                     if re.match(r"^\d{5}\.\d{4}$", pid) else e(pid)))
+        more = len(p.get("parcels") or []) - 1
+        rows.append(("Parcel", e(pid) + (f" and {more} more" if more > 0 else "")
+                     + (f'<a class="scout" href="{e(county_parcel_url(pid))}" rel="noopener">County property record (SCOUT) ↗</a>'
+                        if re.match(r"^\d{5}\.\d{4}$", pid) else "")))
+    if p.get("zone"):
+        rows.append(("Zoning", e(f"{p['zone']}{' · ' + p['zoneName'] if p.get('zoneName') else ''}")))
     acres = p.get("acres")
     if is_num(acres) and acres > 0:
         a = js_fixed(acres, 2) if acres < 1 else js_fixed(acres, 1) if acres < 10 else str(round(acres))
         lots = f" across {len(p['parcels'])} parcels" if len(p.get("parcels") or []) > 1 else ""
         rows.append(("Lot size", f"{e(a)} {'acre' if float(a) == 1 else 'acres'}{e(lots)}"))
         if is_num(p.get("homesPerAcre")) and p["homesPerAcre"] > 0:
-            rows.append(("Density", f'<b class="num">{homes_per_acre(p["homesPerAcre"])}</b> {gloss("homes-per-acre", "homes per acre")}'))
+            rows.append(("Density", f'{homes_per_acre(p["homesPerAcre"])} {gloss("homes-per-acre", "homes per acre")}'))
     if p.get("siteUse"):
         rows.append(("Before construction" if p.get("siteUseWhen") == "before" else "On the site now", e(p["siteUse"])))
     if is_num(p.get("landValue")) and p["landValue"] > 0:
@@ -497,8 +501,6 @@ def site_rows(p):
             scope = (f" (all {of} parcels, in one sale)" if s.get("parcels") == of
                      else f" ({'one' if s.get('parcels') == 1 else s.get('parcels')} of {of} parcels)")
         rows.append(("Last sale", e(f"{money(s['price'])} on {ap_date(s.get('date'))}{scope}")))
-    if p.get("zone"):
-        rows.append(("Zoning", e(f"{p['zone']}{' · ' + p['zoneName'] if p.get('zoneName') else ''}")))
     return rows
 
 
@@ -519,7 +521,7 @@ def parcel_history(p):
         def scope(s):
             of, n = s.get("of") or 1, s.get("parcels") or 1
             return "" if of < 2 or n == of else f'<small class="prov">{"one" if n == 1 else n} of {of} parcels</small>'
-        body = "".join(f'<tr><th scope="row">{e(ap_date(s["date"]))}{scope(s)}</th><td><b class="num">${comma(round(s["price"]))}</b></td></tr>'
+        body = "".join(f'<tr><th scope="row">{e(ap_date(s["date"]))}{scope(s)}</th><td>${comma(round(s["price"]))}</td></tr>'
                        for s in sales)
         out += ('<div class="histbox" id="sales"><h3 class="psec__sub">Sales</h3>'
                 '<table class="ttable"><thead><tr><th scope="col">Date</th><th scope="col">Price</th></tr></thead>'
@@ -670,18 +672,33 @@ def news_section(p):
             f'<ul class="pnews">{"".join(lis)}</ul>{src}</section>')
 
 
-def key_numbers(p):
-    """Homes, acres and distance to frequent transit, whichever are known."""
+def ordinal(n):
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
+def key_numbers(p, rank=None):
+    """Homes, stories, then the pipeline rank or else the distance to frequent
+    transit: the same three as the map's panel (app.js statStrip)."""
     stats = []
     if is_num(p.get("units")) and p["units"] > 0:
         n = units_note(p)
         stats.append((comma(p["units"]), "home" if p["units"] == 1 else "homes", n[0] if n and n[1] else ""))
-    a = p.get("acres")
-    if is_num(a) and a > 0:
-        v = js_fixed(a, 2) if a < 1 else js_fixed(a, 1) if a < 10 else str(round(a))
-        stats.append((v, "acre" if float(v) == 1 else "acres", ""))
+    stories = p.get("stories") if is_num(p.get("stories")) and p["stories"] > 0 else None
+    if not stories:
+        f = next((x for x in p.get("fields") or [] if x.get("label") == "Stories"), None)
+        digits = re.sub(r"[^0-9.]", "", str(f.get("value") or "")) if f else ""
+        try:
+            stories = float(digits) if digits and float(digits) > 0 else None
+        except ValueError:
+            stories = None
+    if stories:
+        stories = int(stories) if float(stories).is_integer() else stories
+        stats.append((comma(stories), "story" if stories == 1 else "stories", ""))
     m = p.get("transitMiles")
-    if is_num(m):
+    if rank:
+        n, tied, _, hood = rank
+        stats.append((f"{'=' if tied else ''}{ordinal(n)}", f"largest in {hood}" if hood else "largest in the pipeline", ""))
+    elif is_num(m):
         stats.append(("<0.1 mi" if m < 0.1 else f"{js_fixed(m, 1)} mi", "to frequent transit", ""))
     if not stats:
         return ""
@@ -907,7 +924,7 @@ def body(p, links, meta=None, built_at="", today="", extra=None):
 
     lead = {
         "kicker": kicker,
-        "numbers": key_numbers(p),
+        "numbers": key_numbers(p, (extra or {}).get("rankKey")),
         "incentives": incentive_tags(p),
         "track": stage_track(p),
         "doc": doc,
@@ -916,19 +933,22 @@ def body(p, links, meta=None, built_at="", today="", extra=None):
     # Order (issue 164): the project's own story first, then the place, then news.
     sections = "".join([
         spec_section("building", "The building", building + others, summary=extra["rank"] if extra and extra.get("rank") else ""),
-        spec_section("incentives", "Incentives", incentives,
-                     '<p class="source psec__src">From City Council agendas, the Official Gazette and city reports. '
-                     f'{gloss("incentives", "How incentives work")}.</p>') if incentives else "",
         spec_section("people", "Who’s behind it", people,
                      section_sources(["owner and builder from the City of Spokane’s permit reports and incentive contracts"])
                      if any(fields.get(x) for x in ("Owner", "Builder", "Owner and builder")) else ""),
+        # Progress reads past to future: what happened, the permits, what
+        # changed lately, then what usually happens next.
         spec_section("progress", "Progress", progress,
-                     odds_block(p) + timeline(p) + permits_table(p) + changes_list((extra or {}).get("changes"), (extra or {}).get("since", "")),
+                     timeline(p) + permits_table(p) + changes_list((extra or {}).get("changes"), (extra or {}).get("since", "")) + odds_block(p),
                      extra["pace"] if extra and "pace" in extra else e(progress_summary(p, today))),
-        spec_section("site", "The site", site, parcel_history(p) + tags + section_sources(site_sources), site_summary(p)),
+        spec_section("incentives", "Incentives", incentives,
+                     '<p class="source psec__src">From City Council agendas, the Official Gazette and city reports. '
+                     f'{gloss("incentives", "How incentives work")}.</p>') if incentives else "",
+        news_section(p),
+        # The site: the rows, the area tags, then the county's tables.
+        spec_section("site", "The site", site, tags + parcel_history(p) + section_sources(site_sources), site_summary(p)),
         spec_section("neighborhood", "The neighborhood", hood, tract_table(p) + section_sources(hood_sources),
                      *((extra["hood"][0], extra["hood"][1]) if extra and extra.get("hood") else ("", ""))),
-        news_section(p),
     ])
 
     origin = ("From the City of Spokane’s permit records, checked every morning." if p.get("autoAdded")
