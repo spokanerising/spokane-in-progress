@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-08",
  "window": [
-  2021,
-  2025
+  2015,
+  2019
  ],
  "trendYears": 3,
  "householdsYear": 2025,
- "populationVintage": 2025,
+ "populationVintage": 2026,
  "cities": [
   {
    "key": "spokane",
@@ -14,21 +14,21 @@
    "state": "WA",
    "spokane": true,
    "outlier": false,
-   "households": 96039,
-   "population": 230783,
+   "households": 95222,
+   "population": 221804,
    "window": {
-    "units": 4482,
-    "perHousehold": 9.22,
-    "perResident": 3.89,
+    "units": 3767,
+    "perHousehold": 8.29,
+    "perResident": 3.47,
     "mix": {
-     "1": 0.311,
-     "2-4": 0.079,
-     "5+": 0.61
+     "1": 0.451,
+     "2-4": 0.037,
+     "5+": 0.512
     }
    },
    "latest": {
-    "perHousehold": 7.21,
-    "perResident": 3.0
+    "perHousehold": 4.42,
+    "perResident": 1.9
    },
    "trend": [
     {
@@ -70,36 +70,6 @@
      "year": 2019,
      "perHousehold": 7.57,
      "perResident": 3.2
-    },
-    {
-     "year": 2020,
-     "perHousehold": 6.42,
-     "perResident": 2.71
-    },
-    {
-     "year": 2021,
-     "perHousehold": 5.46,
-     "perResident": 2.28
-    },
-    {
-     "year": 2022,
-     "perHousehold": 5.89,
-     "perResident": 2.48
-    },
-    {
-     "year": 2023,
-     "perHousehold": 8.49,
-     "perResident": 3.57
-    },
-    {
-     "year": 2024,
-     "perHousehold": 10.82,
-     "perResident": 4.62
-    },
-    {
-     "year": 2025,
-     "perHousehold": 11.4,
-     "perResident": 4.79
     }
    ]
   },
@@ -109,21 +79,21 @@
    "state": "ID",
    "spokane": false,
    "outlier": false,
-   "households": 104150,
-   "population": 238429,
+   "households": 95359,
+   "population": 229142,
    "window": {
-    "units": 7216,
-    "perHousehold": 14.07,
-    "perResident": 6.07,
+    "units": 6699,
+    "perHousehold": 14.76,
+    "perResident": 5.92,
     "mix": {
-     "1": 0.401,
-     "2-4": 0.024,
-     "5+": 0.575
+     "1": 0.554,
+     "2-4": 0.071,
+     "5+": 0.375
     }
    },
    "latest": {
-    "perHousehold": 9.17,
-    "perResident": 4.01
+    "perHousehold": 16.58,
+    "perResident": 6.9
    },
    "trend": [
     {
@@ -165,36 +135,6 @@
      "year": 2019,
      "perHousehold": 13.75,
      "perResident": 5.66
-    },
-    {
-     "year": 2020,
-     "perHousehold": 13.27,
-     "perResident": 5.54
-    },
-    {
-     "year": 2021,
-     "perHousehold": 16.19,
-     "perResident": 6.72
-    },
-    {
-     "year": 2022,
-     "perHousehold": 16.07,
-     "perResident": 6.67
-    },
-    {
-     "year": 2023,
-     "perHousehold": 18.24,
-     "perResident": 7.75
-    },
-    {
-     "year": 2024,
-     "perHousehold": 13.71,
-     "perResident": 5.96
-    },
-    {
-     "year": 2025,
-     "perHousehold": 11.42,
-     "perResident": 5.04
     }
    ]
   },
@@ -204,21 +144,21 @@
    "state": "OR",
    "spokane": false,
    "outlier": false,
-   "households": 78458,
-   "population": 178618,
+   "households": 73331,
+   "population": 172553,
    "window": {
-    "units": 4928,
-    "perHousehold": 12.77,
-    "perResident": 5.48,
+    "units": 2916,
+    "perHousehold": 8.28,
+    "perResident": 3.46,
     "mix": {
-     "1": 0.266,
-     "2-4": 0.02,
-     "5+": 0.714
+     "1": 0.551,
+     "2-4": 0.044,
+     "5+": 0.405
     }
    },
    "latest": {
-    "perHousehold": 10.83,
-    "perResident": 4.76
+    "perHousehold": 8.73,
+    "perResident": 3.71
    },
    "trend": [
     {
@@ -260,36 +200,6 @@
      "year": 2019,
      "perHousehold": 8.54,
      "perResident": 3.61
-    },
-    {
-     "year": 2020,
-     "perHousehold": 9.94,
-     "perResident": 4.21
-    },
-    {
-     "year": 2021,
-     "perHousehold": 12.43,
-     "perResident": 5.19
-    },
-    {
-     "year": 2022,
-     "perHousehold": 14.2,
-     "perResident": 5.92
-    },
-    {
-     "year": 2023,
-     "perHousehold": 13.34,
-     "perResident": 5.68
-    },
-    {
-     "year": 2024,
-     "perHousehold": 11.52,
-     "perResident": 4.96
-    },
-    {
-     "year": 2025,
-     "perHousehold": 10.44,
-     "perResident": 4.56
     }
    ]
   },
@@ -299,21 +209,21 @@
    "state": "MT",
    "spokane": false,
    "outlier": false,
-   "households": 36927,
-   "population": 78903,
+   "households": 33448,
+   "population": 75836,
    "window": {
-    "units": 3952,
-    "perHousehold": 21.94,
-    "perResident": 10.21,
+    "units": 2868,
+    "perHousehold": 18.0,
+    "perResident": 7.76,
     "mix": {
-     "1": 0.218,
-     "2-4": 0.033,
-     "5+": 0.749
+     "1": 0.409,
+     "2-4": 0.065,
+     "5+": 0.526
     }
    },
    "latest": {
-    "perHousehold": 15.06,
-    "perResident": 7.05
+    "perHousehold": 13.3,
+    "perResident": 5.87
    },
    "trend": [
     {
@@ -355,36 +265,6 @@
      "year": 2019,
      "perHousehold": 17.15,
      "perResident": 7.42
-    },
-    {
-     "year": 2020,
-     "perHousehold": 14.64,
-     "perResident": 6.45
-    },
-    {
-     "year": 2021,
-     "perHousehold": 25.28,
-     "perResident": 11.29
-    },
-    {
-     "year": 2022,
-     "perHousehold": 28.7,
-     "perResident": 13.06
-    },
-    {
-     "year": 2023,
-     "perHousehold": 27.07,
-     "perResident": 12.4
-    },
-    {
-     "year": 2024,
-     "perHousehold": 16.81,
-     "perResident": 7.91
-    },
-    {
-     "year": 2025,
-     "perHousehold": 13.91,
-     "perResident": 6.55
     }
    ]
   },
@@ -394,21 +274,21 @@
    "state": "NV",
    "spokane": false,
    "outlier": false,
-   "households": 124112,
-   "population": 283621,
+   "households": 110118,
+   "population": 256058,
    "window": {
-    "units": 14995,
-    "perHousehold": 25.67,
-    "perResident": 10.84,
+    "units": 12916,
+    "perHousehold": 25.3,
+    "perResident": 10.47,
     "mix": {
-     "1": 0.364,
-     "2-4": 0.029,
-     "5+": 0.607
+     "1": 0.446,
+     "2-4": 0.024,
+     "5+": 0.529
     }
    },
    "latest": {
-    "perHousehold": 11.21,
-    "perResident": 4.9
+    "perHousehold": 30.15,
+    "perResident": 12.97
    },
    "trend": [
     {
@@ -450,36 +330,6 @@
      "year": 2019,
      "perHousehold": 27.96,
      "perResident": 11.8
-    },
-    {
-     "year": 2020,
-     "perHousehold": 29.77,
-     "perResident": 12.65
-    },
-    {
-     "year": 2021,
-     "perHousehold": 31.58,
-     "perResident": 13.24
-    },
-    {
-     "year": 2022,
-     "perHousehold": 32.32,
-     "perResident": 13.42
-    },
-    {
-     "year": 2023,
-     "perHousehold": 32.03,
-     "perResident": 13.28
-    },
-    {
-     "year": 2024,
-     "perHousehold": 27.65,
-     "perResident": 11.63
-    },
-    {
-     "year": 2025,
-     "perHousehold": 20.47,
-     "perResident": 8.75
     }
    ]
   },
@@ -489,21 +339,21 @@
    "state": "UT",
    "spokane": false,
    "outlier": false,
-   "households": 102917,
-   "population": 218428,
+   "households": 81839,
+   "population": 200239,
    "window": {
-    "units": 14996,
-    "perHousehold": 31.6,
-    "perResident": 14.16,
+    "units": 9489,
+    "perHousehold": 23.92,
+    "perResident": 9.6,
     "mix": {
-     "1": 0.089,
-     "2-4": 0.01,
-     "5+": 0.901
+     "1": 0.047,
+     "2-4": 0.013,
+     "5+": 0.94
     }
    },
    "latest": {
-    "perHousehold": 31.26,
-    "perResident": 14.73
+    "perHousehold": 42.6,
+    "perResident": 17.41
    },
    "trend": [
     {
@@ -545,36 +395,6 @@
      "year": 2019,
      "perHousehold": 20.85,
      "perResident": 8.34
-    },
-    {
-     "year": 2020,
-     "perHousehold": 28.4,
-     "perResident": 11.73
-    },
-    {
-     "year": 2021,
-     "perHousehold": 38.23,
-     "perResident": 16.35
-    },
-    {
-     "year": 2022,
-     "perHousehold": 37.58,
-     "perResident": 16.36
-    },
-    {
-     "year": 2023,
-     "perHousehold": 38.49,
-     "perResident": 16.86
-    },
-    {
-     "year": 2024,
-     "perHousehold": 28.71,
-     "perResident": 12.66
-    },
-    {
-     "year": 2025,
-     "perHousehold": 26.05,
-     "perResident": 11.83
     }
    ]
   },
@@ -584,21 +404,21 @@
    "state": "WA",
    "spokane": false,
    "outlier": false,
-   "households": 94860,
-   "population": 229816,
+   "households": 87016,
+   "population": 218098,
    "window": {
-    "units": 5846,
-    "perHousehold": 12.48,
-    "perResident": 5.2,
+    "units": 4226,
+    "perHousehold": 10.08,
+    "perResident": 3.96,
     "mix": {
-     "1": 0.117,
-     "2-4": 0.066,
-     "5+": 0.818
+     "1": 0.179,
+     "2-4": 0.026,
+     "5+": 0.795
     }
    },
    "latest": {
-    "perHousehold": 7.82,
-    "perResident": 3.23
+    "perHousehold": 12.37,
+    "perResident": 4.93
    },
    "trend": [
     {
@@ -640,36 +460,6 @@
      "year": 2019,
      "perHousehold": 12.65,
      "perResident": 4.99
-    },
-    {
-     "year": 2020,
-     "perHousehold": 11.67,
-     "perResident": 4.64
-    },
-    {
-     "year": 2021,
-     "perHousehold": 16.98,
-     "perResident": 6.8
-    },
-    {
-     "year": 2022,
-     "perHousehold": 18.39,
-     "perResident": 7.47
-    },
-    {
-     "year": 2023,
-     "perHousehold": 16.93,
-     "perResident": 7.05
-    },
-    {
-     "year": 2024,
-     "perHousehold": 9.25,
-     "perResident": 3.91
-    },
-    {
-     "year": 2025,
-     "perHousehold": 6.38,
-     "perResident": 2.69
     }
    ]
   },
@@ -679,21 +469,21 @@
    "state": "WA",
    "spokane": false,
    "outlier": false,
-   "households": 86040,
-   "population": 199698,
+   "households": 75199,
+   "population": 184860,
    "window": {
-    "units": 7620,
-    "perHousehold": 18.24,
-    "perResident": 7.74,
+    "units": 5835,
+    "perHousehold": 16.39,
+    "perResident": 6.45,
     "mix": {
-     "1": 0.189,
-     "2-4": 0.058,
-     "5+": 0.753
+     "1": 0.253,
+     "2-4": 0.038,
+     "5+": 0.709
     }
    },
    "latest": {
-    "perHousehold": 8.96,
-    "perResident": 3.86
+    "perHousehold": 18.24,
+    "perResident": 7.42
    },
    "trend": [
     {
@@ -735,36 +525,6 @@
      "year": 2019,
      "perHousehold": 18.53,
      "perResident": 7.35
-    },
-    {
-     "year": 2020,
-     "perHousehold": 17.83,
-     "perResident": 7.26
-    },
-    {
-     "year": 2021,
-     "perHousehold": 22.71,
-     "perResident": 9.39
-    },
-    {
-     "year": 2022,
-     "perHousehold": 24.4,
-     "perResident": 10.11
-    },
-    {
-     "year": 2023,
-     "perHousehold": 22.91,
-     "perResident": 9.63
-    },
-    {
-     "year": 2024,
-     "perHousehold": 17.79,
-     "perResident": 7.52
-    },
-    {
-     "year": 2025,
-     "perHousehold": 13.02,
-     "perResident": 5.6
     }
    ]
   },
@@ -774,21 +534,21 @@
    "state": "WA",
    "spokane": false,
    "outlier": true,
-   "households": 381340,
-   "population": 784777,
+   "households": 343988,
+   "population": 753291,
    "window": {
-    "units": 36530,
-    "perHousehold": 19.76,
-    "perResident": 9.61,
+    "units": 49928,
+    "perHousehold": 30.41,
+    "perResident": 13.77,
     "mix": {
-     "1": 0.056,
-     "2-4": 0.144,
-     "5+": 0.8
+     "1": 0.065,
+     "2-4": 0.076,
+     "5+": 0.859
     }
    },
    "latest": {
-    "perHousehold": 11.45,
-    "perResident": 5.56
+    "perHousehold": 31.35,
+    "perResident": 14.32
    },
    "trend": [
     {
@@ -830,36 +590,6 @@
      "year": 2019,
      "perHousehold": 28.26,
      "perResident": 12.84
-    },
-    {
-     "year": 2020,
-     "perHousehold": 23.72,
-     "perResident": 10.92
-    },
-    {
-     "year": 2021,
-     "perHousehold": 27.3,
-     "perResident": 12.79
-    },
-    {
-     "year": 2022,
-     "perHousehold": 25.03,
-     "perResident": 12.0
-    },
-    {
-     "year": 2023,
-     "perHousehold": 24.25,
-     "perResident": 11.71
-    },
-    {
-     "year": 2024,
-     "perHousehold": 18.1,
-     "perResident": 8.84
-    },
-    {
-     "year": 2025,
-     "perHousehold": 13.77,
-     "perResident": 6.71
     }
    ]
   }
@@ -894,5 +624,150 @@
    }
   ],
   "gap": -0.034
+ },
+ "rent": {
+  "base": 2025,
+  "rows": [
+   {
+    "year": 2010,
+    "u1": 195,
+    "u2plus": 20,
+    "rent": 685,
+    "moe": 23,
+    "real": 975,
+    "realMoe": 33
+   },
+   {
+    "year": 2011,
+    "u1": 176,
+    "u2plus": 455,
+    "rent": 693,
+    "moe": 21,
+    "real": 957,
+    "realMoe": 29
+   },
+   {
+    "year": 2012,
+    "u1": 207,
+    "u2plus": 176,
+    "rent": 721,
+    "moe": 25,
+    "real": 976,
+    "realMoe": 34
+   },
+   {
+    "year": 2013,
+    "u1": 321,
+    "u2plus": 142,
+    "rent": 737,
+    "moe": 25,
+    "real": 986,
+    "realMoe": 33
+   },
+   {
+    "year": 2014,
+    "u1": 223,
+    "u2plus": 296,
+    "rent": 805,
+    "moe": 38,
+    "real": 1061,
+    "realMoe": 50
+   },
+   {
+    "year": 2015,
+    "u1": 338,
+    "u2plus": 485,
+    "rent": 740,
+    "moe": 32,
+    "real": 977,
+    "realMoe": 42
+   },
+   {
+    "year": 2016,
+    "u1": 369,
+    "u2plus": 467,
+    "rent": 825,
+    "moe": 30,
+    "real": 1079,
+    "realMoe": 39
+   },
+   {
+    "year": 2017,
+    "u1": 333,
+    "u2plus": 499,
+    "rent": 830,
+    "moe": 28,
+    "real": 1067,
+    "realMoe": 36
+   },
+   {
+    "year": 2018,
+    "u1": 380,
+    "u2plus": 475,
+    "rent": 888,
+    "moe": 41,
+    "real": 1119,
+    "realMoe": 52
+   },
+   {
+    "year": 2019,
+    "u1": 279,
+    "u2plus": 142,
+    "rent": 893,
+    "moe": 34,
+    "real": 1109,
+    "realMoe": 42
+   },
+   {
+    "year": 2020,
+    "u1": 332,
+    "u2plus": 207
+   },
+   {
+    "year": 2021,
+    "u1": 346,
+    "u2plus": 250,
+    "rent": 986,
+    "moe": 38,
+    "real": 1160,
+    "realMoe": 45
+   },
+   {
+    "year": 2022,
+    "u1": 320,
+    "u2plus": 258,
+    "rent": 1127,
+    "moe": 44,
+    "real": 1231,
+    "realMoe": 48
+   },
+   {
+    "year": 2023,
+    "u1": 239,
+    "u2plus": 1056,
+    "rent": 1291,
+    "moe": 48,
+    "real": 1357,
+    "realMoe": 50
+   },
+   {
+    "year": 2024,
+    "u1": 320,
+    "u2plus": 1001,
+    "rent": 1341,
+    "moe": 59,
+    "real": 1374,
+    "realMoe": 60
+   },
+   {
+    "year": 2025,
+    "u1": 167,
+    "u2plus": 525,
+    "rent": 1376,
+    "moe": 55,
+    "real": 1376,
+    "realMoe": 55
+   }
+  ]
  }
 }
