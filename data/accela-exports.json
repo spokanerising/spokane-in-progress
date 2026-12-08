@@ -76,6 +76,13 @@
    "types": [
     "Residential Building Permit"
    ]
+  },
+  "2026-12-07-recordlist20261207.csv": {
+   "asOf": "2026-12-07",
+   "rows": 2204,
+   "types": [
+    "Pre-Development Conference"
+   ]
   }
  },
  "types": {
@@ -112,8 +119,8 @@
    "records": 17
   },
   "Pre-Development Conference": {
-   "asOf": "2026-12-04",
-   "records": 982
+   "asOf": "2026-12-07",
+   "records": 2202
   },
   "Residential Building Permit": {
    "asOf": "2026-12-05",

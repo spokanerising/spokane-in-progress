@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>West Central · Housing Wrapped 2026 — Spokane in Progress</title>
+<meta name="description" content="Spokane’s year in housing, 2026: homes permitted and finished, the biggest projects, the busiest neighborhoods, and how Spokane compares.">
+<link rel="canonical" href="https://projects.spokanerising.com/wrapped/west-central/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spokane in Progress">
+<!--pre:wrapped-card--><meta property="og:url" content="https://projects.spokanerising.com/wrapped/west-central/">
+<meta property="og:title" content="West Central’s housing year, 2026 · Spokane in Progress">
+<meta property="og:description" content="West Central’s year in housing, 2026: 292 homes in projects that moved forward. Shareable cards from Spokane in Progress.">
+<meta property="og:image" content="https://projects.spokanerising.com/cards/wrapped-n-west-central-wide-79dc165a.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Housing Wrapped 2026: West Central’s housing year. 292 homes in projects that moved forward, the second busiest of 25 neighborhood council areas.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://projects.spokanerising.com/cards/wrapped-n-west-central-wide-79dc165a.jpg"><!--/pre:wrapped-card-->
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Spokane">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#126781">
+<script id="theme-boot">try{if(/^(light|dark)$/.test(localStorage.getItem("theme")))document.documentElement.dataset.theme=localStorage.getItem("theme")}catch(e){}document.documentElement.classList.add("vt-wait");setTimeout(function(){document.documentElement.classList.remove("vt-wait")},800);addEventListener("pagereveal",function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p&&p.catch(function(){})})});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&r.name==="InvalidStateError"&&/^Transition was/.test(r.message))e.preventDefault()})</script>
+<link rel="preload" href="/vendor/fonts-5.3.0-sip1/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/vendor/fonts-5.3.0-sip1/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link href="/vendor/fonts-5.3.0-sip1/fonts.css" rel="stylesheet">
+<link href="/brand.css" rel="stylesheet">
+<link href="/styles.css" rel="stylesheet">
+<link href="/wrapped.css" rel="stylesheet">
+</head>
+<body class="wpage theme-light" data-hood="west-central">
+
+<header class="wbar">
+  <a class="wbar__home" href="/"><img src="/brand/logo-primary.svg" alt="" width="28" height="28"><span>Spokane <em>in Progress</em></span></a>
+  <a class="wbar__map" href="/">Open the map</a>
+</header>
+
+<main class="wmain">
+  <section class="whero" aria-labelledby="whero-hed">
+    <p class="whero__kicker"><span>Housing Wrapped</span></p>
+    <h1 class="whero__hed" id="whero-hed">Spokane’s <b>2026</b> in housing</h1>
+    <p class="whero__dek" id="whero-dek">The homes, the biggest projects and the busiest neighborhoods of the year, in a few taps.</p>
+    <p class="whero__go"><button type="button" class="wbtn wbtn--go" id="play" disabled>Play the year</button></p>
+    <div class="whero__pick">
+      <label for="hood-pick">Or see your neighborhood’s year</label>
+      <select id="hood-pick" disabled><option value="">Pick a neighborhood</option></select>
+    </div>
+    <noscript><p class="whero__dek">Housing Wrapped needs JavaScript. The same numbers are on <a href="/stats">Stats</a>.</p></noscript>
+  </section>
+
+  <section class="wone" id="hood-one" hidden aria-live="polite"></section>
+
+  <section class="wall" aria-labelledby="wall-hed" hidden id="wall">
+    <h2 class="wall__hed" id="wall-hed">Every card</h2>
+    <p class="wall__dek">Save one and post it, or share the link. Each image is sized for Bluesky, Instagram and the rest.</p>
+    <div class="wgrid" id="grid"></div>
+  </section>
+
+  <section class="wabout" aria-labelledby="wabout-hed">
+    <h2 id="wabout-hed">How these were counted</h2>
+    <p id="wabout-through">Two kinds of number appear here. Homes permitted and cleared for move-in, and the pace against the PlanSpokane 2046 target, are the City of Spokane’s own monthly totals, which count every new home, houses and ADUs included: the same figures as <a href="/stats#target">Stats</a>. Everything about projects and neighborhoods comes from the projects on <a href="/">the map</a>.</p>
+    <p>A project “moved a step forward” if, this year, it held its pre-development conference with the city (proposed), filed its first building permit, started construction and is still under way, or finished. Its homes count once, however many steps it took. Stage dates are the ones project pages show, and some are approximate. Peer cities use the Census Bureau’s figures for the latest full year.</p>
+    <p>Spot something wrong? Email <a href="mailto:spokanerising@gmail.com">spokanerising@gmail.com</a>.</p>
+  </section>
+</main>
+
+<div class="story" id="story" hidden tabindex="-1" role="dialog" aria-modal="true" aria-label="Housing Wrapped, story">
+  <div class="story__frame" id="story-frame">
+    <div class="story__bars" id="story-bars" aria-hidden="true"></div>
+    <div class="story__ctl">
+      <button type="button" class="story__btn" id="story-pause" aria-label="Pause"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-pause" d="M7 5v10M13 5v10"/><path class="i-play" d="M7 4.5v11l9-5.5z"/></svg></button>
+      <button type="button" class="story__btn" id="story-close" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
+    </div>
+    <div class="story__stage" id="story-stage" aria-live="polite"></div>
+    <button type="button" class="story__tap story__tap--prev" id="story-prev" aria-label="Previous card"></button>
+    <button type="button" class="story__tap story__tap--next" id="story-next" aria-label="Next card"></button>
+    <div class="story__act" id="story-act">
+      <button type="button" class="wbtn" id="story-share">Share</button>
+      <button type="button" class="wbtn wbtn--ghost" id="story-save">Save image</button>
+    </div>
+  </div>
+</div>
+
+<footer class="colophon colophon--page wfoot">
+  <p><strong>Spokane in Progress</strong> is produced by Anthony Gill, writer of Spokane Rising. It is an independent project, not affiliated with, endorsed by, or speaking for the City of Spokane. Information is from public records and may be incomplete, out of date, or wrong. Check with the City of Spokane before relying on it. Text and data are free to reuse under <a href="/about#h-reuse">CC BY 4.0</a>. Corrections: <a href="mailto:spokanerising@gmail.com">spokanerising@gmail.com</a>.</p>
+  <p class="colophon__links"><a href="/">Map</a> · <a href="/latest">Latest</a> · <a href="/stats">Stats</a> · <a href="/privacy">Privacy</a></p>
+</footer>
+
+<script src="/theme.js"></script>
+<script src="/stages.js"></script>
+<!-- Cloudflare Web Analytics (cookieless, issue 100). One beacon per page: keep the Pages project's automatic setup off. -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0d8e55f3e15f4e3d9fef71d949e24dc5", "spa": true}'></script>
+<script src="/oops.js"></script>
+<script src="/share.js"></script>
+<script src="/wrapped.js"></script>
+</body>
+</html>

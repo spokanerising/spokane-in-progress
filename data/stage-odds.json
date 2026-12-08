@@ -107,25 +107,25 @@
     "approved": 0,
     "built": 0,
     "issued": 1,
-    "n": 39,
-    "noPermit": 35,
+    "n": 40,
+    "noPermit": 36,
     "permitDead": 0,
-    "reachedPermit": 0.103,
+    "reachedPermit": 0.1,
     "repeatPredev": 0,
     "year": 2026
    }
   ],
   "linkedBy": {
-   "addr": 101,
-   "name": 15,
-   "parcel": 63,
+   "addr": 119,
+   "name": 16,
+   "parcel": 68,
    "project": 35
   },
   "waitToPermit": {
-   "medianMonths": 6.7,
-   "n": 115,
-   "p80Months": 15.0,
-   "within18": 0.852
+   "medianMonths": 8.0,
+   "n": 134,
+   "p80Months": 21.5,
+   "within18": 0.754
   },
   "windows": {
    "1": {
