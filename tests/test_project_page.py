@@ -164,9 +164,11 @@ with sync_playwright() as pw:
     check("Spokane County Assessor" in pg.locator("#site .psec__src").inner_text(), "Assessor named in the source line")
 
     # In the news.
-    items = pg.eval_on_selector_all("#news .pnews li", "els => els.map(e => e.innerText.replace(/\\s+/g, ' ').trim())")
-    check(items[0].upper().startswith("SPOKANE RISING") and "The missing middle arrives" in items[0] and "The Inlander · Nov. 3, 2026" in items[0], items)
-    check(items[1] == "spokesman.com", f"a bare link shows its site {items}")
+    items = pg.eval_on_selector_all("#news .pnews__text", "els => els.map(e => e.innerText.replace(/\\s+/g, ' ').trim())")
+    check(items[0].upper().startswith("SPOKANE RISING") and "The missing middle arrives" in items[0] and items[0].endswith("The Inlander"), items)
+    check(items[1] == "spokesman.com ↗", f"a bare link shows its site {items}")
+    tiles = pg.eval_on_selector_all("#news .pnews__tile", "els => els.map(e => e.innerText.replace(/\\s+/g, ' ').trim())")
+    check(tiles[0].upper() == "NOV 3 2026", f"a story without its own picture gets a date tile {tiles}")
     check(pg.get_attribute("#news a >> nth=0", "target") == "_blank", "opens in a new tab")
 
     # The 10-minute walk.
