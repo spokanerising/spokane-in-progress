@@ -270,6 +270,24 @@
    "text": "City Council approved a Parking 2 People contract for Great Northern Flats Apartments, 29 homes in Hillyard."
   },
   {
+   "date": "2026-11-08",
+   "headline": "The Dirt: Millennium Northwest unveils another apartment building",
+   "id": "news:https://spokesman.com/stories/2026/nov/08/the-dirt-millennium-northwest-unveils-another-apar",
+   "kind": "news",
+   "link": "https://www.spokesman.com/stories/2026/nov/08/the-dirt-millennium-northwest-unveils-another-apar/",
+   "names": [
+    "Millennium Monroe 2"
+   ],
+   "outlet": "The Spokesman-Review",
+   "photo": "https://thumb.spokesman.com/NnuKB6HQTBe2-DxGzlQb666TZRE=/2400x1260/smart/media.spokesman.com/photos/2026/12/03/64b0b57f55cb2.hires.jpg",
+   "projects": [
+    "city-d26-043inct"
+   ],
+   "roundup": true,
+   "source": "news",
+   "url": "https://spokesman.com/stories/2026/nov/08/the-dirt-millennium-northwest-unveils-another-apar"
+  },
+  {
    "date": "2026-11-05",
    "homes": 4,
    "id": "predev:city-b26m0112pdev:2026-11-05",
@@ -344,6 +362,7 @@
     "4111 Longfellow Multifamily"
    ],
    "outlet": "The Spokesman-Review",
+   "photo": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
    "projects": [
     "city-b25m0097pdev",
     "city-b2615342bldc",
@@ -502,6 +521,7 @@
     "Riverview Apartments"
    ],
    "outlet": "The Spokesman-Review",
+   "photo": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
    "projects": [
     "city-b25m0093pdev",
     "city-b26m0097pdev"
@@ -562,6 +582,7 @@
     "Northpointe Assisted Living"
    ],
    "outlet": "The Spokesman-Review",
+   "photo": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
    "projects": [
     "city-b26m0088pdev"
    ],
@@ -726,6 +747,7 @@
     "Kendall Yards Podium"
    ],
    "outlet": "The Spokesman-Review",
+   "photo": "https://thumb.spokesman.com/pctHIXHyfieSYS5jC-UsQUgWO8U=/2400x1260/smart/media.spokesman.com/photos/2026/07/21/6a5ff2a57b0ad.hires.jpg",
    "projects": [
     "city-b25m0111pdev",
     "city-b2610856bldc"
@@ -963,6 +985,27 @@
    "text": "First of two building permits filed for 1231 W Bolan Ave Duplexes, four homes in Latah/Hangman."
   },
   {
+   "date": "2026-05-31",
+   "headline": "The Dirt: New apartment building planned for Garland District",
+   "id": "news:https://spokesman.com/stories/2026/may/31/the-dirt-new-apartment-building-planned-for-garlan",
+   "kind": "news",
+   "link": "https://www.spokesman.com/stories/2026/may/31/the-dirt-new-apartment-building-planned-for-garlan/",
+   "names": [
+    "Millennium Monroe 2"
+   ],
+   "outlet": "The Spokesman-Review",
+   "photo": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+   "projects": [
+    "city-d26-043inct"
+   ],
+   "roundup": true,
+   "source": "news",
+   "thread": [
+    "council:city-d26-043inct:2026-05-18:mfte"
+   ],
+   "url": "https://spokesman.com/stories/2026/may/31/the-dirt-new-apartment-building-planned-for-garlan"
+  },
+  {
    "date": "2026-05-29",
    "homes": 16,
    "id": "predev:city-b26m0063pdev:2026-05-29",
@@ -1021,6 +1064,7 @@
     "Timberline Multi-Family"
    ],
    "outlet": "The Spokesman-Review",
+   "photo": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
    "projects": [
     "city-b2607178bldc"
    ],
@@ -1074,6 +1118,7 @@
    "date": "2026-05-18",
    "homes": 43,
    "id": "council:city-d26-043inct:2026-05-18:mfte",
+   "inThread": "news:https://spokesman.com/stories/2026/may/31/the-dirt-new-apartment-building-planned-for-garlan",
    "kind": "council",
    "name": "Millennium Monroe 2",
    "neighborhood": "Emerson/Garfield",
@@ -1093,6 +1138,7 @@
     "The Threshold"
    ],
    "outlet": "The Spokesman-Review",
+   "photo": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
    "projects": [
     "city-b25m0097pdev"
    ],
@@ -1224,6 +1270,7 @@
     "McKinley School Conversion"
    ],
    "outlet": "The Spokesman-Review",
+   "photo": "https://thumb.spokesman.com/M90KibVcWv5LR_1Z2p54vDtPyh8=/2400x1260/smart/media.spokesman.com/photos/2026/04/23/69eab0393b502.hires.jpg",
    "projects": [
     "city-b25m0094pdev",
     "city-b26m0034pdev"
@@ -1284,6 +1331,7 @@
     "Ray Housing & Community Building"
    ],
    "outlet": "The Spokesman-Review",
+   "photo": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
    "projects": [
     "city-b25m0048pdev",
     "monthly-b24m0090pdev"
