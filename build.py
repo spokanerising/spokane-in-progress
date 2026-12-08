@@ -738,6 +738,15 @@ def shown_permits(own, siblings, listed):
     return shown
 
 
+def link_permits(projects, records):
+    """Fill every permit's link: the record's page where the city's map knows
+    its ids, else the portal's search for its number (city_records.permit_url)."""
+    for p in projects:
+        for x in p.get("permits") or []:
+            if not x.get("url"):
+                x["url"] = cr.permit_url(x.get("id"), (records.get(x.get("id")) or {}).get("aca", ""))
+
+
 def main_permit_url(permits):
     for p in permits:
         if p["url"] and re.search(r"Building New|Change of Use|Residential|Remodel", p["type"]):
@@ -1562,6 +1571,9 @@ def main():
 
     # One spelling per developer and architect, for ?who= and /by/ pages (#54).
     soft("Developer and architect names", names.add, projects)
+
+    # Every permit number links to the city's permit portal.
+    link_permits(projects, records)
 
     # Last check before anything is saved (#79). If it fails, the build stops
     # here: nothing is published and the last good data stays on the site.
