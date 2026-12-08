@@ -1,5 +1,27 @@
 [
  {
+  "date": "2024-03-28",
+  "headline": "Plans for five multifamily developments move forward",
+  "image": "https://www.spokanejournal.com/ext/resources/2024/01/30/Garland-Apartments-conceptual-renderings-3_web.jpg?height=635&t=1710454785&width=1200",
+  "lead": true,
+  "link": "https://www.spokanejournal.com/articles/15802-binw-garland-apartments-centennial-lofts-nodo-spokane",
+  "outlet": "Spokane Journal of Business",
+  "permits": [
+   "B2322189BLDC",
+   "P2605775SEFC",
+   "P2605776WTAP",
+   "P2605777WMTR",
+   "P2605778WTAP",
+   "P2605779WMTR",
+   "P2605780WTAP",
+   "P2605781WMTR"
+  ],
+  "project": "city-b2322189bldc",
+  "tier": "strong",
+  "url": "https://spokanejournal.com/articles/15802-binw-garland-apartments-centennial-lofts-nodo-spokane",
+  "why": "address 1335 n normandie"
+ },
+ {
   "date": "2023-03-02",
   "headline": "Old funeral home to get new life as apartments",
   "lead": true,
@@ -12,6 +34,95 @@
   "tier": "strong",
   "url": "https://spokanejournal.com/articles/103-old-funeral-home-to-get-new-life-as-apartments",
   "why": "address 1306 n monroe"
+ },
+ {
+  "date": "2023-06-08",
+  "headline": "Housing projects planned for north, south Spokane",
+  "lead": true,
+  "link": "https://www.spokanejournal.com/articles/15403-housing-projects-planned-for-north-south-spokane",
+  "outlet": "Spokane Journal of Business",
+  "permits": [
+   "B23M0061PDEV"
+  ],
+  "project": "city-b23m0061pdev",
+  "tier": "strong",
+  "url": "https://spokanejournal.com/articles/15403-housing-projects-planned-for-north-south-spokane",
+  "why": "address 6228 n lidgerwood"
+ },
+ {
+  "date": "2024-07-18",
+  "headline": "Infill apartment developments envisioned",
+  "image": "https://www.spokanejournal.com/ext/resources/2024/07/10/Riverpoint_Map_15.jpg?height=635&t=1721286107&width=1200",
+  "lead": true,
+  "link": "https://www.spokanejournal.com/articles/16180-apartment-roundup",
+  "outlet": "Spokane Journal of Business",
+  "permits": [
+   "B23M0139PDEV"
+  ],
+  "project": "city-b23m0139pdev",
+  "tier": "strong",
+  "url": "https://spokanejournal.com/articles/16180-apartment-roundup",
+  "why": "address 639 n riverpoint"
+ },
+ {
+  "date": "2024-03-28",
+  "headline": "Plans for five multifamily developments move forward",
+  "image": "https://www.spokanejournal.com/ext/resources/2024/01/30/Garland-Apartments-conceptual-renderings-3_web.jpg?height=635&t=1710454785&width=1200",
+  "lead": true,
+  "link": "https://www.spokanejournal.com/articles/15802-binw-garland-apartments-centennial-lofts-nodo-spokane",
+  "outlet": "Spokane Journal of Business",
+  "permits": [
+   "B2400924BLDC",
+   "B2400927BLDC",
+   "B2400929BLDC",
+   "B2400931BLDC",
+   "B2400932BLDC",
+   "B2400940BLDC",
+   "B2400941BLDC",
+   "B2400942BLDC",
+   "B2400944BLDC",
+   "B2400946BLDC",
+   "B2615111BLDC",
+   "P2605782SEFC",
+   "P2605783SEBL",
+   "P2605784SEFC",
+   "P2606014WTAP",
+   "P2606015WTAP",
+   "P2606016WTAP",
+   "P2606017WTAP",
+   "P2606018WTAP",
+   "P2606020WTAP",
+   "P2606090SEFC",
+   "P2606091SEBL",
+   "P2606092SEBL",
+   "P2606093SEBL",
+   "P2606094SEBL",
+   "P2606095SEBL",
+   "P2606127WTAP",
+   "P2606130WTAP",
+   "P2606131WTAP",
+   "P2606132WTAP",
+   "P2606444WMTR",
+   "P2606447WMTR",
+   "P2606465WMTR",
+   "P2606466WMTR",
+   "P2606470WTAP",
+   "P2606472WMTR",
+   "P2606473WTAP",
+   "P2606474WTAP",
+   "P2606475WMTR",
+   "P2606476WMTR",
+   "P2606481WMTR",
+   "P2606482WMTR",
+   "P2606483WMTR",
+   "P2606484WMTR",
+   "P2606485WMTR",
+   "P2606486WMTR"
+  ],
+  "project": "city-b2400924bldc",
+  "tier": "strong",
+  "url": "https://spokanejournal.com/articles/15802-binw-garland-apartments-centennial-lofts-nodo-spokane",
+  "why": "address 127 w mission"
  },
  {
   "date": "2023-03-30",
@@ -67,6 +178,23 @@
   "why": "address 1620 n river"
  },
  {
+  "date": "2024-04-25",
+  "headline": "Over 200 living units await approval for three projects in Spokane County",
+  "lead": true,
+  "link": "https://www.spokanejournal.com/articles/15947-apartments",
+  "outlet": "Spokane Journal of Business",
+  "permits": [
+   "B2404761BLDC",
+   "B2404762BLDC",
+   "P2402231PDEV",
+   "B22M0118PDEV"
+  ],
+  "project": "city-b2404761bldc",
+  "tier": "strong",
+  "url": "https://spokanejournal.com/articles/15947-apartments",
+  "why": "address 1620 n river"
+ },
+ {
   "date": "2024-12-22",
   "headline": "The Dirt: Habit Burger planned for West Plains",
   "link": "https://www.spokesman.com/stories/2024/dec/22/the-dirt-habit-burger-planned-for-west-plains/",
@@ -80,6 +208,42 @@
   "tier": "strong",
   "url": "https://spokesman.com/stories/2024/dec/22/the-dirt-habit-burger-planned-for-west-plains",
   "why": "address 227 e lacrosse"
+ },
+ {
+  "date": "2024-06-20",
+  "headline": "Rental reset: Multifamily occupancy dips in early 2024",
+  "image": "https://www.spokanejournal.com/ext/resources/2024/06/13/Farwell-%2834%29_web.jpg?height=635&t=1718866868&width=1200",
+  "lead": true,
+  "link": "https://www.spokanejournal.com/articles/16085-multifamily-occupancy",
+  "outlet": "Spokane Journal of Business",
+  "permits": [
+   "B2505564BLDC",
+   "B24M0009PDEV",
+   "B2413340SEPA",
+   "B2513263DEMO",
+   "B2513274DEMO",
+   "P2504802SERE",
+   "P2504803WARE",
+   "P2504953WTAP",
+   "P2504954WTAP",
+   "P2504955WTAP",
+   "P2505032WMTR",
+   "P2505033WMTR",
+   "P2505034WMTR",
+   "P2505035SEFC",
+   "B2517291SOLR",
+   "B2515321ELEC",
+   "B2517161PLMB",
+   "B2517164MECH",
+   "B2519348ELEC",
+   "B2520217ELEC",
+   "B2600499MECH",
+   "B2606952ELEC"
+  ],
+  "project": "city-b24m0009pdev",
+  "tier": "strong",
+  "url": "https://spokanejournal.com/articles/16085-multifamily-occupancy",
+  "why": "name Excelsior and street northwest"
  },
  {
   "date": "2025-04-27",
@@ -117,8 +281,45 @@
   "why": "address 3028 e south"
  },
  {
+  "date": "2024-07-18",
+  "headline": "Infill apartment developments envisioned",
+  "image": "https://www.spokanejournal.com/ext/resources/2024/07/10/Riverpoint_Map_15.jpg?height=635&t=1721286107&width=1200",
+  "lead": true,
+  "link": "https://www.spokanejournal.com/articles/16180-apartment-roundup",
+  "outlet": "Spokane Journal of Business",
+  "permits": [
+   "B2415968BLDC",
+   "B2415969BLDC",
+   "B24M0021PDEV",
+   "B2408891SEPA",
+   "Z24-367BLA"
+  ],
+  "project": "city-b24m0021pdev",
+  "tier": "strong",
+  "url": "https://spokanejournal.com/articles/16180-apartment-roundup",
+  "why": "address 1009 w sharp"
+ },
+ {
+  "date": "2023-06-08",
+  "headline": "Housing projects planned for north, south Spokane",
+  "lead": true,
+  "link": "https://www.spokanejournal.com/articles/15403-housing-projects-planned-for-north-south-spokane",
+  "outlet": "Spokane Journal of Business",
+  "permits": [
+   "B24M0040PDEV",
+   "Z24-358BLA",
+   "B23M0068PDEV"
+  ],
+  "project": "city-b24m0040pdev",
+  "tier": "strong",
+  "url": "https://spokanejournal.com/articles/15403-housing-projects-planned-for-north-south-spokane",
+  "why": "address 3227 e 53rd"
+ },
+ {
   "date": "2026-02-27",
   "headline": "The Dirt: South Hill Grocery and Liquor planned for 17th and Ray",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2026/feb/27/the-dirt-south-hill-grocery-and-liquor-planned-for/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -132,8 +333,27 @@
   "why": "address 1404 w mallon"
  },
  {
+  "date": "2024-10-24",
+  "headline": "Four-story mixed-use building envisioned in Post Falls",
+  "image": "https://www.spokanejournal.com/ext/resources/2024/10/17/Nonna8_web.jpg?height=635&t=1729753269&width=1200",
+  "lead": true,
+  "link": "https://www.spokanejournal.com/articles/16459-nonna-mixed-use-project-planned-in-post-falls",
+  "outlet": "Spokane Journal of Business",
+  "permits": [
+   "B24M0121PDEV",
+   "B25M0080PDEV",
+   "P2604002PDEV"
+  ],
+  "project": "city-b24m0121pdev",
+  "tier": "strong",
+  "url": "https://spokanejournal.com/articles/16459-nonna-mixed-use-project-planned-in-post-falls",
+  "why": "address 2711 s lee"
+ },
+ {
   "date": "2025-08-17",
   "headline": "The Dirt: 67 homes to join hundreds planned for Grandview neighborhood",
+  "image": "https://thumb.spokesman.com/Sbzx8j-YNkWXTD6cC4-3TBz9GuM=/2400x1260/smart/media.spokesman.com/photos/2025/08/14/641ceb70b2f1c.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2025/aug/17/the-dirt-67-homes-to-join-hundreds-planned-for-gra/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -226,6 +446,8 @@
  {
   "date": "2025-11-16",
   "headline": "The Dirt: More construction planned for the Falls Tower",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": true,
   "link": "https://www.spokesman.com/stories/2025/nov/16/the-dirt-more-construction-planned-for-the-falls-t/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -256,6 +478,23 @@
   "why": "name Falls Tower in the headline"
  },
  {
+  "date": "2024-07-18",
+  "headline": "Infill apartment developments envisioned",
+  "image": "https://www.spokanejournal.com/ext/resources/2024/07/10/Riverpoint_Map_15.jpg?height=635&t=1721286107&width=1200",
+  "lead": true,
+  "link": "https://www.spokanejournal.com/articles/16180-apartment-roundup",
+  "outlet": "Spokane Journal of Business",
+  "permits": [
+   "B2502198BLDC",
+   "Z24-186DRB",
+   "P2501270PDEV"
+  ],
+  "project": "city-b2502198bldc",
+  "tier": "strong",
+  "url": "https://spokanejournal.com/articles/16180-apartment-roundup",
+  "why": "name Riverpoint Multifamily and street riverpoint"
+ },
+ {
   "date": "2025-02-23",
   "headline": "The Dirt: New building planned near WSU Spokane campus",
   "link": "https://www.spokesman.com/stories/2025/feb/23/the-dirt-new-building-planned-near-wsu-spokane-cam/",
@@ -274,6 +513,8 @@
  {
   "date": "2025-08-10",
   "headline": "The Dirt: Apartment complex proposed near Wisconsinburger on lower South Hill",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": true,
   "link": "https://www.spokesman.com/stories/2025/aug/10/the-dirt-apartment-complex-proposed-near-wisconsin/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -298,6 +539,8 @@
  {
   "date": "2025-12-07",
   "headline": "The Dirt: Cannabis shop planned for West Hills",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2025/dec/07/the-dirt-cannabis-shop-planned-for-west-hills/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -314,6 +557,8 @@
  {
   "date": "2025-10-05",
   "headline": "The Dirt: New housing planned near Kendall Yards; Salish School readies for relocation",
+  "image": "https://thumb.spokesman.com/-7NMDtpu3BvMOzmtL8z_QnZrMxQ=/2400x1260/smart/media.spokesman.com/photos/2026/04/17/682e40ace5d8f.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2025/oct/05/the-dirt-new-housing-planned-near-kendall-yards-sa/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -421,6 +666,8 @@
  {
   "date": "2025-09-14",
   "headline": "The Dirt: Demolition to make way for South Hill apartments",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2025/sep/14/the-dirt-demolition-to-make-way-for-south-hill-apa/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -513,6 +760,8 @@
  {
   "date": "2026-02-08",
   "headline": "The Dirt: 40 housing units planned for Perry District",
+  "image": "https://thumb.spokesman.com/2d-k9OqqIo4gTyfkV0yZof137A8=/2400x1260/smart/media.spokesman.com/photos/2026/04/02/6466bec040ec7.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2026/feb/08/the-dirt-40-housing-units-planned-for-perry-distri/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -551,6 +800,8 @@
  {
   "date": "2026-01-18",
   "headline": "The Dirt: Jubilant HollisterStier planning new laboratory",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2026/jan/18/the-dirt-jubilant-hollisterstier-planning-new-labo/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -603,6 +854,8 @@
  {
   "date": "2025-07-24",
   "headline": "The Dirt: $32 million apartment project planned for South Hill",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2025/jul/24/the-dirt-32-million-apartment-project-planned-for-/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -619,6 +872,8 @@
  {
   "date": "2025-07-24",
   "headline": "The Dirt: $32 million apartment project planned for South Hill",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2025/jul/24/the-dirt-32-million-apartment-project-planned-for-/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -634,6 +889,8 @@
  {
   "date": "2025-08-31",
   "headline": "The Dirt: New Spokane climbing gym searching for home",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2025/aug/31/the-dirt-new-spokane-climbing-gym-searching-for-ho/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -648,6 +905,8 @@
  {
   "date": "2026-02-01",
   "headline": "The Dirt: Infamous apartment building gets new life",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": true,
   "link": "https://www.spokesman.com/stories/2026/feb/01/the-dirt-infamous-apartment-building-gets-new-life/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -667,6 +926,8 @@
  {
   "date": "2025-09-14",
   "headline": "The Dirt: Demolition to make way for South Hill apartments",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2025/sep/14/the-dirt-demolition-to-make-way-for-south-hill-apa/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -689,6 +950,8 @@
  {
   "date": "2026-02-27",
   "headline": "The Dirt: South Hill Grocery and Liquor planned for 17th and Ray",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2026/feb/27/the-dirt-south-hill-grocery-and-liquor-planned-for/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -711,6 +974,8 @@
  {
   "date": "2025-09-28",
   "headline": "The Dirt: Five Mile lot to become 17 properties",
+  "image": "https://thumb.spokesman.com/2d-k9OqqIo4gTyfkV0yZof137A8=/2400x1260/smart/media.spokesman.com/photos/2026/04/02/6466bec040ec7.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2025/sep/28/the-dirt-five-mile-lot-to-become-17-properties/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -749,6 +1014,8 @@
  {
   "date": "2025-09-21",
   "headline": "The Dirt: Sandwich franchise to build first Spokane location",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2025/sep/21/the-dirt-sandwich-franchise-to-build-first-spokane/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -815,6 +1082,8 @@
  {
   "date": "2025-10-05",
   "headline": "The Dirt: New housing planned near Kendall Yards; Salish School readies for relocation",
+  "image": "https://thumb.spokesman.com/-7NMDtpu3BvMOzmtL8z_QnZrMxQ=/2400x1260/smart/media.spokesman.com/photos/2026/04/17/682e40ace5d8f.hires.jpg",
+  "lead": true,
   "link": "https://www.spokesman.com/stories/2025/oct/05/the-dirt-new-housing-planned-near-kendall-yards-sa/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -840,6 +1109,8 @@
  {
   "date": "2026-02-01",
   "headline": "The Dirt: Infamous apartment building gets new life",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2026/feb/01/the-dirt-infamous-apartment-building-gets-new-life/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -883,6 +1154,8 @@
  {
   "date": "2025-10-12",
   "headline": "The Dirt: New restaurant to replace Gordy's Sechuan Cafe; new apartments planned near Liberty Park",
+  "image": "https://thumb.spokesman.com/2d-k9OqqIo4gTyfkV0yZof137A8=/2400x1260/smart/media.spokesman.com/photos/2026/04/02/6466bec040ec7.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2025/oct/12/the-dirt-new-restaurant-to-replace-gordys-szechuan/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -941,6 +1214,8 @@
  {
   "date": "2025-10-19",
   "headline": "The Dirt: Apartment buildings planned next to Hart Field",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": true,
   "link": "https://www.spokesman.com/stories/2025/oct/19/the-dirt-apartment-buildings-planned-next-to-hart-/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -955,6 +1230,8 @@
  {
   "date": "2025-11-23",
   "headline": "The Dirt: Greenstone eyeing plans for Kendall Yards' undeveloped west end",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2025/nov/23/the-dirt-greenstone-eyeing-plans-for-kendall-yards/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -1038,8 +1315,25 @@
   "why": "address 6030 n ruby"
  },
  {
+  "date": "2023-07-20",
+  "headline": "Three apartment projects to add 350 units in Spokane area",
+  "image": "https://www.spokanejournal.com/ext/resources/news/bb05c283a86fdd11b15ddaae4de9f0ce.jpg?height=635&t=1699545574&width=1200",
+  "lead": true,
+  "link": "https://www.spokanejournal.com/articles/15333-three-apartment-projects-to-add-350-units-in-spokane-area",
+  "outlet": "Spokane Journal of Business",
+  "permits": [
+   "B2600511BLDC"
+  ],
+  "project": "city-b2600511bldc",
+  "tier": "strong",
+  "url": "https://spokanejournal.com/articles/15333-three-apartment-projects-to-add-350-units-in-spokane-area",
+  "why": "address 4747 n haven"
+ },
+ {
   "date": "2026-01-25",
   "headline": "The Dirt: Apartments planned for Hillyard",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": true,
   "link": "https://www.spokesman.com/stories/2026/jan/25/the-dirt-apartments-planned-for-hillyard/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -1126,6 +1420,8 @@
  {
   "date": "2025-07-24",
   "headline": "The Dirt: $32 million apartment project planned for South Hill",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2025/jul/24/the-dirt-32-million-apartment-project-planned-for-/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -1245,6 +1541,8 @@
  {
   "date": "2026-02-08",
   "headline": "The Dirt: 40 housing units planned for Perry District",
+  "image": "https://thumb.spokesman.com/2d-k9OqqIo4gTyfkV0yZof137A8=/2400x1260/smart/media.spokesman.com/photos/2026/04/02/6466bec040ec7.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2026/feb/08/the-dirt-40-housing-units-planned-for-perry-distri/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -1259,6 +1557,8 @@
  {
   "date": "2026-03-11",
   "headline": "The Dirt: Tiny home village slated for Spokane",
+  "image": "https://thumb.spokesman.com/dP73GBLm1vaZCHUoZfkqnlpH5ZU=/2400x1260/smart/media.spokesman.com/photos/2026/03/12/69b1c6a775093.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2026/mar/11/the-dirt-tiny-home-village-slated-for-spokane/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -1307,6 +1607,8 @@
  {
   "date": "2026-03-29",
   "headline": "The Dirt: Large subdivision planned in Grandview/Thorpe neighborhood",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2026/mar/29/the-dirt-large-subdivision-planned-in-grandviewtho/",
   "outlet": "The Spokesman-Review",
   "permits": [
@@ -1663,6 +1965,8 @@
  {
   "date": "2026-01-18",
   "headline": "The Dirt: Jubilant HollisterStier planning new laboratory",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": false,
   "link": "https://www.spokesman.com/stories/2026/jan/18/the-dirt-jubilant-hollisterstier-planning-new-labo/",
   "outlet": "The Spokesman-Review",
   "permits": [

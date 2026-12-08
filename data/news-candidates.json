@@ -1,1 +1,19 @@
-[]
+[
+ {
+  "date": "2024-08-29",
+  "firstSeen": "2026-12-08",
+  "headline": "Four-story complex eyed in U District",
+  "image": "https://www.spokanejournal.com/ext/resources/2024/08/27/808-Building20_web.jpg?height=635&t=1724917381&width=1200",
+  "lead": true,
+  "link": "https://www.spokanejournal.com/articles/16323-apartments-proposed-at-former-iheartmedia-site",
+  "outlet": "Spokane Journal of Business",
+  "permits": [
+   "B24M0105PDEV",
+   "B2504720ELEC"
+  ],
+  "project": "city-b24m0105pdev",
+  "tier": "possible",
+  "url": "https://spokanejournal.com/articles/16323-apartments-proposed-at-former-iheartmedia-site",
+  "why": "address 808 e sprague, in a story whose headline isn't about housing"
+ }
+]
