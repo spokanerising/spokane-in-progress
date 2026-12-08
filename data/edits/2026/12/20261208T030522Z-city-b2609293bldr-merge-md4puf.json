@@ -1,0 +1,18 @@
+{
+  "project": "city-b2609293bldr",
+  "permits": [
+    "B2609293BLDR",
+    "Z26-339BLA",
+    "B2613790PLMB",
+    "B2617585ELEC"
+  ],
+  "at": "2026-12-08T03:05:22Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "name": "Decatur Ave & Adams St Townhomes",
+    "description": "A two-lot short plat, dividing land for three new homes."
+  },
+  "was": {},
+  "unset": [],
+  "note": "Merged Adams Townhomes into Decatur Ave & Adams St Townhomes"
+}
