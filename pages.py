@@ -544,8 +544,7 @@ def pace_line(p, tables, today):
     return f"{base[:-1]}, {compare}." if base.endswith(".") else base
 
 
-def ordinal(n):
-    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+ordinal = F.ordinal
 
 
 def rank_of(p, projects):
@@ -598,6 +597,7 @@ def insights(projects, hoods, tot_hoods, links, today, root):
         r = rank_of(p, projects)
         out[p["id"]] = {
             "rank": rank_line(r) if r else "",
+            "rankKey": r,
             "pace": pace_line(p, tables, today),
             "hood": hood_bits.get(p.get("neighborhoodCouncil")) or "",
             "changes": changes.lines_for(log, p["id"]),
@@ -623,8 +623,9 @@ def project_main(p, ctx):
     return lead["kicker"], "".join([
         f'<p class="spage__where">{" · ".join(where)}</p>' if where else "",
         lead["track"],
-        buttons(f"/?p={p['id']}", p.get("name") or "", suggest_button(p)),
+        buttons(f"/?p={p['id']}", p.get("name") or ""),
         picture(p, ctx.get("street_key")),
+        f'<div class="sacts">{suggest_button(p)}</div>',
         reader_photos(p),
         lead["numbers"], lead["incentives"], lead["description"], lead["doc"],
         sections, foot,
