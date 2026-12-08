@@ -77,6 +77,13 @@
     "Residential Building Permit"
    ]
   },
+  "2026-12-07-recordlist20261207-2.csv": {
+   "asOf": "2026-12-07",
+   "rows": 29,
+   "types": [
+    "Residential Building Permit"
+   ]
+  },
   "2026-12-07-recordlist20261207.csv": {
    "asOf": "2026-12-07",
    "rows": 2204,
@@ -123,8 +130,8 @@
    "records": 2202
   },
   "Residential Building Permit": {
-   "asOf": "2026-12-05",
-   "records": 8886
+   "asOf": "2026-12-07",
+   "records": 8893
   },
   "SEPA Review": {
    "asOf": "2026-12-04",

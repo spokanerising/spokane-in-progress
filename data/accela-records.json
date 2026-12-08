@@ -77,6 +77,13 @@
 "Residential Building Permit"
 ]
 },
+"2026-12-07-recordlist20261207-2.csv": {
+"asOf": "2026-12-07",
+"rows": 29,
+"types": [
+"Residential Building Permit"
+]
+},
 "2026-12-07-recordlist20261207.csv": {
 "asOf": "2026-12-07",
 "rows": 2204,
@@ -86,6 +93,30 @@
 }
 },
 "records": {
+"26TMP-035520": {
+"address": "5606 W PACIFIC PARK DR",
+"asOf": "2026-12-07",
+"date": "2026-12-06",
+"description": "",
+"expires": "",
+"firstSeen": "2026-12-07",
+"id": "26TMP-035520",
+"status": "",
+"title": "",
+"type": "Residential Building Permit"
+},
+"26TMP-035661": {
+"address": "",
+"asOf": "2026-12-07",
+"date": "2026-12-07",
+"description": "",
+"expires": "",
+"firstSeen": "2026-12-07",
+"id": "26TMP-035661",
+"status": "",
+"title": "",
+"type": "Residential Building Permit"
+},
 "B09M0001PDEV": {
 "address": "9007 N INDIAN TRAIL RD",
 "asOf": "2026-12-07",
@@ -185368,7 +185399,7 @@
 },
 "B2619178BLDR": {
 "address": "2825 W WOODSIDE AVE",
-"asOf": "2026-12-05",
+"asOf": "2026-12-07",
 "date": "2026-12-01",
 "description": "New ramp",
 "expires": "11/30/2028",
@@ -185380,7 +185411,7 @@
 },
 "B2619200BLDR": {
 "address": "1217 S OAK ST",
-"asOf": "2026-12-05",
+"asOf": "2026-12-07",
 "date": "2026-12-01",
 "description": "Alteration to Dwelling Unit - Renovation of existing upper level space, including bathroom reconfiguration, new paint, new flooring, new tile, new fixtures and hardware, trim, and cabinetry.",
 "expires": "05/30/2027",
@@ -185392,7 +185423,7 @@
 },
 "B2619201BLDR": {
 "address": "2919 E 12TH AVE",
-"asOf": "2026-12-05",
+"asOf": "2026-12-07",
 "date": "2026-12-01",
 "description": "Retroactive Permit for Ramp",
 "expires": "05/30/2027",
@@ -185404,7 +185435,7 @@
 },
 "B2619205BLDR": {
 "address": "1228 E North AVE",
-"asOf": "2026-12-05",
+"asOf": "2026-12-07",
 "date": "2026-12-01",
 "description": "New Basement Bathrooms in Duplex (1 per unit) - Owner builder    **trade permits to be pulled separately**",
 "expires": "11/30/2028",
@@ -185416,7 +185447,7 @@
 },
 "B2619210BLDR": {
 "address": "7209 N SKYKOMISH ST",
-"asOf": "2026-12-05",
+"asOf": "2026-12-07",
 "date": "2026-12-01",
 "description": "OT-FIRE-26 New 3 Bedroom New SFR - One family house detached with garage, bonus room, covered deck, covered entry area, and air conditioning.",
 "expires": "05/30/2027",
@@ -185428,13 +185459,13 @@
 },
 "B2619216BLDR": {
 "address": "6611 N ELIZABETH ST",
-"asOf": "2026-12-05",
+"asOf": "2026-12-07",
 "date": "2026-12-01",
 "description": "OT-FIRE-26 New 3 Bedroom New SFR - One family house detached with garage, bonus room, covered deck, covered entry area, and air conditioning.",
 "expires": "05/30/2027",
 "firstSeen": "2026-12-05",
 "id": "B2619216BLDR",
-"status": "Revisions Required",
+"status": "Revisions Received",
 "title": "OT-FIRE-26 New SFR - One family house detached-HUG CONSTRUCTION",
 "type": "Residential Building Permit"
 },
@@ -185452,7 +185483,7 @@
 },
 "B2619227BLDR": {
 "address": "6919 N PINE ROCK PL",
-"asOf": "2026-12-05",
+"asOf": "2026-12-07",
 "date": "2026-12-01",
 "description": "OT-FIRE-26 New 3 Bedroom New SFR - One family house detached with garage, unfinished basement, uncovered deck, covered deck, covered entry area, and air conditioning.",
 "expires": "05/31/2027",
@@ -185464,7 +185495,7 @@
 },
 "B2619232BLDR": {
 "address": "6911 N MOSSY ROCK CT",
-"asOf": "2026-12-05",
+"asOf": "2026-12-07",
 "date": "2026-12-01",
 "description": "OT-FIRE-26 New 4 Bedroom New SFR - One family house detached with garage, finished basement, covered deck, covered entry area, and air conditioning.",
 "expires": "05/31/2027",
@@ -185476,7 +185507,7 @@
 },
 "B2619247BLDR": {
 "address": "1208 W PROVIDENCE AVE",
-"asOf": "2026-12-05",
+"asOf": "2026-12-07",
 "date": "2026-12-02",
 "description": "Alteration - (18) SETTLESTOP FLOOR SUPPORT JACKS WITH SUPPLEMENTAL BEAM & FOUNDATION PAD IN CRAWLSPACETO SUPPORT EXISTING FLOOR ABOVE. INSTALLATIONS ARE SUBGRADE AND DO NOT AFFECT THE EXTERIORAPPEARANCE OF THE STRUCTURE.",
 "expires": "05/31/2027",
@@ -185488,7 +185519,7 @@
 },
 "B2619280BLDR": {
 "address": "6103 N CALISPEL ST",
-"asOf": "2026-12-05",
+"asOf": "2026-12-07",
 "date": "2026-12-02",
 "description": "Alteration to Dwelling Unit - like for like replacement of 2 entry doors",
 "expires": "12/01/2028",
@@ -185500,7 +185531,7 @@
 },
 "B2619285BLDR": {
 "address": "4328 W HIAWATHA DR",
-"asOf": "2026-12-05",
+"asOf": "2026-12-07",
 "date": "2026-12-02",
 "description": "OT-FIRE-26 New 4 Bedroom New SFR - One family house detached with garage, finished basement, uncovered deck, covered deck, and air conditioning.",
 "expires": "05/31/2027",
@@ -185512,7 +185543,7 @@
 },
 "B2619296BLDR": {
 "address": "7311 N TUCANNON ST",
-"asOf": "2026-12-05",
+"asOf": "2026-12-07",
 "date": "2026-12-02",
 "description": "OT-FIRE-26 New 3 Bedroom New SFR - One family house detached with garage, finished basement, covered entry area, and air conditioning.",
 "expires": "05/31/2027",
@@ -185536,7 +185567,7 @@
 },
 "B2619306BLDR": {
 "address": "5117 W WOODSIDE AVE",
-"asOf": "2026-12-05",
+"asOf": "2026-12-07",
 "date": "2026-12-02",
 "description": "OT-FIRE-26 Fire Damage Repair - Old Trails Fire affected houseRebuild the roof structure over house area, re-roof, restore interior of house currently gutted to studs.  This includes new drywall, cabinets, finishes, and bathrooms***SFR only.  If shed is over 200 sq ft, it will require a separate permit***",
 "expires": "05/31/2027",
@@ -185548,7 +185579,7 @@
 },
 "B2619310BLDR": {
 "address": "416 E ROCKWOOD BLVD",
-"asOf": "2026-12-05",
+"asOf": "2026-12-07",
 "date": "2026-12-02",
 "description": "Replace Furred Basement Wall Framing, Spray Insulation and Sheetrock, Non-Structural - Owner Builder",
 "expires": "12/01/2028",
@@ -185560,7 +185591,7 @@
 },
 "B2619312BLDR": {
 "address": "5117 W WOODSIDE AVE",
-"asOf": "2026-12-05",
+"asOf": "2026-12-07",
 "date": "2026-12-02",
 "description": "OT-FIRE-26 Fire Damage Repair - Old Trails Fire affected building.  Rebuild 15'x20' shed that was destroyed in the Old Trails Fire.  Associated with house on building permit #B2619306BLDR***This is not for a rebuild, this is to repair an existing structure***",
 "expires": "05/31/2027",
@@ -185572,13 +185603,13 @@
 },
 "B2619344BLDR": {
 "address": "408 W MANSFIELD AVE",
-"asOf": "2026-12-05",
+"asOf": "2026-12-07",
 "date": "2026-12-03",
 "description": "Residential remodel to include main floor and 2nd floor remodel.  Add two new main floor beams to open up living room and family room space.  11 window replacements, one exterior door replacement and exterior siding.",
 "expires": "06/02/2027",
 "firstSeen": "2026-12-05",
 "id": "B2619344BLDR",
-"status": "Plan Review",
+"status": "Plan Review Approved",
 "title": "Residential remodel",
 "type": "Residential Building Permit"
 },
@@ -185608,7 +185639,7 @@
 },
 "B2619393BLDR": {
 "address": "618 W 25TH AVE",
-"asOf": "2026-12-05",
+"asOf": "2026-12-07",
 "date": "2026-12-03",
 "description": "Alteration to Dwelling Unit - We are to reconfigure the 2 bathrooms and 2 bedrooms in the 2nd story of the house. This includes changing toilet, shower, and sink locations on both bathrooms. Relocating closets in the 2 bedrooms as well.",
 "expires": "06/02/2027",
@@ -185632,7 +185663,7 @@
 },
 "B2619417BLDR": {
 "address": "3921 E UPRIVER DR",
-"asOf": "2026-12-05",
+"asOf": "2026-12-07",
 "date": "2026-12-04",
 "description": "Alteration to Dwelling Unit - Basement Remodel - OwnerAdd/Finish Basement Bedroom***TRADE PERMITS TO BE PULLED SEPERATELY***",
 "expires": "12/03/2028",
@@ -185644,7 +185675,7 @@
 },
 "B2619419BLDR": {
 "address": "1302 W SPOFFORD AVE",
-"asOf": "2026-12-05",
+"asOf": "2026-12-07",
 "date": "2026-12-04",
 "description": "New 4 Bedroom New Duplex - Apartment building 2 units with garage, and air conditioning.",
 "expires": "06/02/2027",
@@ -185656,7 +185687,7 @@
 },
 "B2619421BLDR": {
 "address": "4424 N POST ST",
-"asOf": "2026-12-05",
+"asOf": "2026-12-07",
 "date": "2026-12-04",
 "description": "Bathroom Remodel",
 "expires": "12/03/2028",
@@ -185716,7 +185747,7 @@
 },
 "B2619463BLDR": {
 "address": "1817 S MAPLE BLVD",
-"asOf": "2026-12-05",
+"asOf": "2026-12-07",
 "date": "2026-12-04",
 "description": "Finishing Half of Basement 1 Bed 1 Bath and 1 Finished Room - Owner Builder    **Trade permits to be pulled separately**",
 "expires": "12/03/2028",
@@ -185728,14 +185759,74 @@
 },
 "B2619468BLDR": {
 "address": "107 W 18TH AVE",
-"asOf": "2026-12-05",
+"asOf": "2026-12-07",
 "date": "2026-12-04",
-"description": "Alteration to Dwelling Unit - Upgrading the bathroom - removing the jacuzzi tub and adding laundry in the existing main bathroom.  This is a fire victim so we are hoping to expedite their remodel permit.  NOTE: ALL TRADES WILL PULL THEIR OWN PERMITS - Plumbing and Electrical.  No need to HVAC as it is existing.  We are doing a like for like.",
+"description": "Alteration to Dwelling Unit - Upgrading the bathroom - removing the jacuzzi tub and adding laundry in the existing main bathroom.  NOTE: ALL TRADES WILL PULL THEIR OWN PERMITS - Plumbing and Electrical.  No need to HVAC as it is existing.  We are doing a like for like.",
 "expires": "06/02/2027",
 "firstSeen": "2026-12-05",
 "id": "B2619468BLDR",
-"status": "",
+"status": "Plan Review",
 "title": "Alteration to Dwelling Unit-THE HANDS OF TIME LLC",
+"type": "Residential Building Permit"
+},
+"B2619470BLDR": {
+"address": "3501 E 25TH AVE",
+"asOf": "2026-12-07",
+"date": "2026-12-05",
+"description": "New 5 Bedroom New SFR - One family house detached with garage, finished basement, covered deck, covered entry area, and air conditioning.",
+"expires": "06/03/2027",
+"firstSeen": "2026-12-07",
+"id": "B2619470BLDR",
+"status": "Plan Review",
+"title": "New SFR - One family house detached-Owner Builder",
+"type": "Residential Building Permit"
+},
+"B2619515BLDR": {
+"address": "4215 W TOLLIVER CT",
+"asOf": "2026-12-07",
+"date": "2026-12-07",
+"description": "New 4 Bedroom New SFR - One family house detached with garage, finished basement, and air conditioningTo replace B2603460BLDR*Trade Permits to be Pulled Separately* *Approved plans and permit should be printed and posted onsite*",
+"expires": "",
+"firstSeen": "2026-12-07",
+"id": "B2619515BLDR",
+"status": "Pending",
+"title": "New SFR - One family house detached- to replace B2603460BLDR *VERIFY BUILDER*",
+"type": "Residential Building Permit"
+},
+"B2619528BLDR": {
+"address": "4004 E FREDERICK AVE",
+"asOf": "2026-12-07",
+"date": "2026-12-07",
+"description": "Alteration to Dwelling Unit - Basement Remodel ***TRADE PERMITS TO BE PULLED SEPERATELY***New Basement Bathroom. x5 basement window replacement. Demo of detached cover in rear of yard less than 200sqft. Note: No habitable space nor any sleeping rooms permitted in basement area. No egress opening meeting requirements of R310.",
+"expires": "",
+"firstSeen": "2026-12-07",
+"id": "B2619528BLDR",
+"status": "Issued",
+"title": "Alteration to Dwelling Unit - Basement Remodel",
+"type": "Residential Building Permit"
+},
+"B2619529BLDR": {
+"address": "8751 N HEMLOCK ST",
+"asOf": "2026-12-07",
+"date": "2026-12-07",
+"description": "New 3 Bedroom New SFR - One family house detached with garage, uncovered deck, covered entry area, and air conditioning.",
+"expires": "",
+"firstSeen": "2026-12-07",
+"id": "B2619529BLDR",
+"status": "",
+"title": "New SFR - One family house detached-CHECK BUILDER STATUS",
+"type": "Residential Building Permit"
+},
+"B2619536BLDR": {
+"address": "1015 E CLUB CT",
+"asOf": "2026-12-07",
+"date": "2026-12-07",
+"description": "Addition to Dwelling Unit - Construct new 441 sq ft unheated attached garage addition (21'x21' outside) per plans by Spokane House Plans. Engineered roof trusses by Builders FirstSource (job 5588109); 16' 3-1/2\"x11-7/8\" glulam garage door header per BFS calc. No heated space; no WSEC energy worksheet required.",
+"expires": "",
+"firstSeen": "2026-12-07",
+"id": "B2619536BLDR",
+"status": "",
+"title": "Addition to Dwelling Unit-MVM CONSTRUCTION LLC",
 "type": "Residential Building Permit"
 },
 "B26M0001PDEV": {
