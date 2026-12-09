@@ -1,3 +1,7 @@
 {
-  "stats": {}
+  "stats": {
+    "rent": {
+      "title": "Median rent is up 41% since 2010, but it's been flat since 2023"
+    }
+  }
 }
