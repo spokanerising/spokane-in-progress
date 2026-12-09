@@ -1,0 +1,19 @@
+{
+  "project": "city-b24m0105pdev",
+  "permits": [
+    "B24M0105PDEV",
+    "B2504720ELEC"
+  ],
+  "at": "2026-12-09T03:48:35Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "newsApproved": [
+      "https://spokanejournal.com/articles/16323-apartments-proposed-at-former-iheartmedia-site"
+    ]
+  },
+  "was": {
+    "newsApproved": []
+  },
+  "unset": [],
+  "note": "Included news link: Four-story complex eyed in U District"
+}
