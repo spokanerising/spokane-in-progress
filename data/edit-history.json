@@ -2944,5 +2944,21 @@
    "unset": [],
    "note": "Added with Add project"
   }
+ ],
+ "city-b24m0094pdev": [
+  {
+   "at": "2026-12-09T03:48:16Z",
+   "file": "2026/12/20261209T034816Z-city-b24m0094pdev-12dd73.json",
+   "set": {
+    "status": "Pre-Application",
+    "stories": 3
+   },
+   "was": {
+    "status": "Stalled",
+    "stories": ""
+   },
+   "unset": [],
+   "note": "From a reader (a reader), sent 2026-12-08: There has been movement on this project. The developer has applied for a street vacation of two right-of-ways adjacent to their property to expand their buildable space. The final hearing on the vacation is December 16th at City Council. My guess is after that you’ll see more permitting action. Here is more info on the vacation from a neighborhood group: https://concernedcompanions.com/gallery/Dalton_VacateApplication.pdf Source: There is a big red and white notification sign on the site right now."
+  }
  ]
 }
