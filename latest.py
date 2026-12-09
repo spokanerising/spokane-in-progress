@@ -147,7 +147,7 @@ def sentence(kind, p, extra=None):
     if kind == "meters":
         n = extra.get("count") or 1
         lead = "Water meter installed" if n == 1 else f"First of {num(n)} water meters installed"
-        return f"{lead} at {name}{where(p)}, a sign the homes are nearly finished."
+        return f"{lead} at {name}{where(p)}, a late step in construction."
     if kind == "rental":
         return f"{name}{where(p)}, is now registered with the city as a rental."
     if kind == "document":

@@ -130,7 +130,7 @@ check(not any("rental" in e["label"] for e in milestones.milestones_for(dict(p, 
 # Latest posts.
 p["milestones"] = milestones.milestones_for(p, {}, {}, {})
 posts = {x["kind"]: x for x in latest.dated_posts([p], "2026-01-01")}
-check(posts["meters"]["text"] == "First of two water meters installed at Alpha, 24 homes in Logan, a sign the homes are nearly finished.",
+check(posts["meters"]["text"] == "First of two water meters installed at Alpha, 24 homes in Logan, a late step in construction.",
       posts["meters"]["text"])
 check(posts["rental"]["text"] == "Alpha, 24 homes in Logan, is now registered with the city as a rental." and posts["rental"]["detected"],
       posts["rental"])

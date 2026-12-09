@@ -4,7 +4,7 @@ Signs a project's homes are finished: water meters installed and rental
 registrations, from two layers on the city's map server.
 
 - Water meters (MapSpokane layer 16): every meter with its install date. A
-  meter goes in near the end of construction, well after the water meter
+  meter goes in late in construction, well after the water meter
   permit (milestones.py). A project's meters are the ones inside its parcels,
   installed on or after its first building permit was filed, so a meter
   replaced on the old house next door, or before the project, never counts.
