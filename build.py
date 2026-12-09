@@ -1545,7 +1545,7 @@ def main():
     # from the monthly map layers in layers/ (see designations.py).
     soft("Designated areas", designations.assign, projects)
     # Dated milestones for each project's timeline (see milestones.py).
-    soft("Timelines", milestones.add_milestones, projects, records, by_parcel, city, stage_history)
+    soft("Timelines", milestones.add_milestones, projects, records, by_parcel, city, stage_history, exports)
     # Links to the city's SEPA checklists, and /admin/'s list of uploaded
     # checklists with any numbers that disagree with the map (sepa.py, issue 156).
     def sepa_links():

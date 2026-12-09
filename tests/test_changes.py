@@ -56,6 +56,35 @@ c["status"] = "Pre-Application"
 d = changes.update([c], path, day="2026-12-08")
 check(("2026-12-08", "Stage changed back to under exploration") in changes.lines_for(d, "c"), "a step back says so")
 
+# A permit that joins a project already issued (better matching, an export):
+# not issued today. Dated by its known issue date, or no line at all.
+e = proj(id="e")
+changes.update([e], path, day="2026-12-09")
+e2 = proj(id="e", permits=e["permits"] + [
+    {"id": "B2", "type": "Commercial Building New", "status": "Issued", "opened": "2024-01-17", "issued": "2026-04-22"},
+    {"id": "B3", "type": "Commercial Building New", "status": "Final Inspection Done", "opened": "2024-01-17"}])
+got = changes.lines_for(changes.update([e2], path, day="2026-12-10"), "e")
+check(("2026-04-22", "Building permit issued (B2)") in got, f"its real issue date: {got}")
+check(not any(d == "2026-12-10" for d, _ in got), f"nothing dated the build day: {got}")
+check(("2024-01-17", "Building permit filed (B3)") in got and not any("B3" in t and "finaled" in t for _, t in got), got)
+
+# Once: old lines from the bug are redone.
+old = os.path.join(tempfile.mkdtemp(), "old.json")
+import json
+json.dump({"since": "2026-11-26", "snapshot": {"f": {"status": "Approved", "units": 24, "permits": {"B7": "Issued", "D7": "Final"}}},
+           "events": {"f": [["2026-11-30", "Building permit issued (B7)"], ["2026-11-30", "Demolition permit finaled (D7)"],
+                            ["2026-11-28", "Moved to approved"]]}}, open(old, "w"))
+f = proj(id="f", status="Approved", permits=[
+    {"id": "B7", "type": "Commercial Building New", "status": "Issued", "opened": "2024-01-17", "issued": "2026-04-22"},
+    {"id": "D7", "type": "Demolition", "status": "Final", "opened": "2024-02-01"}])
+d = changes.update([f], old, day="2026-12-10")
+check(changes.lines_for(d, "f") == [("2026-11-28", "Moved to approved"), ("2026-04-22", "Building permit issued (B7)")],
+      changes.lines_for(d, "f"))
+check(d["version"] == changes.VERSION, "redone once")
+f["statusUpdated"] = "2026-04-22"          # milestones.py: the records showed Approved in April
+check(changes.lines_for(d, "f", f) == [("2026-04-22", "Building permit issued (B7)")],
+      "a stage move the page dates earlier isn't listed as news")
+
 # On the page: grouped, five shown, the rest folded, the tracking date.
 lines = [("2026-11-30", f"Building permit issued (B{i})") for i in range(4)] + [(f"2026-11-{20 - i:02d}", f"Line {i}") for i in range(6)]
 html = F.changes_list(lines, "2026-11-26")

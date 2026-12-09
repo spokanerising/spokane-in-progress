@@ -549,7 +549,7 @@ def changes_list(lines, since="", p=None):
     more = (f'<details class="ptable__all"><summary>All {len(lines)} changes</summary><ul class="pchanges">'
             f'{"".join(li(d, t) for d, t in rest)}</ul></details>') if rest else ""
     note = (f'<p class="source">Changes the site’s daily check has seen since {e(ap_date(since))}; '
-            'permit filing dates come from the city’s records.</p>') if since else ""
+            'permit filing and issue dates come from the city’s records.</p>') if since else ""
     return ('<div class="changesbox" id="changes"><h3 class="psec__sub">What changed</h3>'
             f'<ul class="pchanges">{"".join(li(d, t) for d, t in first)}</ul>{more}{note}</div>')
 
