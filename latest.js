@@ -26,6 +26,7 @@
     stalled: '<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',
     homes: '<path d="M7 20V5M3 9l4-4 4 4M17 4v15M13 15l4 4 4-4"/>',
     plat: '<path d="M4 4h16v16H4zM4 12h16M12 4v16"/>',
+    document: '<path d="M4 21h16M5 21V10l7-5 7 5v11M9 21v-6h6v6"/>',
     council: '<path d="M14 3l7 7M11 6l7 7M12.5 4.5l-5 5 7 7 5-5M10 12l-7 7M4 21h9"/>',
     context: '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
     share: '<path d="M12 4v11M8 8l4-4 4 4M5 13v6h14v-6"/>',
@@ -114,7 +115,7 @@
       const color = r.kind === "council" ? `var(--inc-${r.program || "mfte"})` : stageVar(p.stage ? p : { stage: r.stage, stalledFrom: r.stalledFrom });
       return `<div class="tpost" data-id="${esc(r.id)}">
         <div class="post__av post__av--${r.kind === "council" ? "council" : "city"} post__av--small" style="--av:${color}">${svg(r.kind)}</div>
-        <p class="tpost__body"><b>${r.kind === "council" ? "Spokane City Council" : "City permit records"}</b> <span>· ${apDate(r.date)}</span><br>${esc(r.text)}</p>
+        <p class="tpost__body"><b>${who(r)}</b> <span>· ${apDate(r.date)}</span><br>${esc(r.text)}</p>
       </div>`;
     }).join("");
   }
@@ -140,6 +141,10 @@
     </article>`;
   }
 
+  // Who posted a city document (issue 290).
+  const DOC_WHO = { he: "City Hearing Examiner", landuse: "City land-use review", drb: "Design Review Board" };
+  const who = (x) => (x.kind === "council" ? "Spokane City Council" : (x.kind === "document" && DOC_WHO[x.docSource]) || "City permit records");
+
   function cityPost(x) {
     const p = data.projects[x.project] || {};
     const council = x.kind === "council";
@@ -148,8 +153,9 @@
     return `<article class="post post--city" data-id="${esc(x.id)}">
       <div class="post__av post__av--${council ? "council" : "city"}" style="--av:${color}">${svg(x.kind)}</div>
       <div class="post__body">
-        <p class="post__who"><b>${council ? "Spokane City Council" : "City permit records"}</b> <span>· ${apDate(x.date)}</span></p>
+        <p class="post__who"><b>${who(x)}</b> <span>· ${apDate(x.date)}</span></p>
         <p class="post__text">${esc(x.text)}</p>
+        ${x.kind === "document" && /^https:\/\//.test(x.url || "") ? `<p class="post__doc"><a href="${esc(x.url)}" rel="noopener">${x.docSource === "drb" ? "Recommendations" : "Decision"}${x.record ? `, ${esc(x.record)}` : ""} (PDF, City of Spokane)&nbsp;↗</a></p>` : ""}
         ${x.context ? `<p class="post__context">${svg("context")}<span>${esc(x.context)}</span></p>` : ""}
         ${projectCard(x.project, extra)}
         ${actions(x, `${location.origin}/p/${encodeURIComponent(x.project)}/`, p.name || x.name, x.project)}

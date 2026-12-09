@@ -167,17 +167,17 @@ check(not any("sepa-keep" in w for w in warns), f"not treated as a missing proje
 
 # --- on the project page ----------------------------------------------------------------------
 import project_facts as pf
-label, html = pf.sepa_row(projects[0])
-check(label == "Environmental checklist" and 'href="https://static.spokanecity.org/' in html and "Checklist (PDF, City of Spokane)" in html
-      and 'href="/glossary#g-sepa"' in html, f"the page links the city's checklist: {html}")
-check(pf.sepa_row({"sepa": [{"record": "B1SEPA", "checklist": "javascript:alert(1)"}]}) is None, "only https links")
-two = pf.sepa_row({"sepa": [{"record": "B2600001SEPA", "checklist": "https://a/1.pdf"}, {"record": "B2600002SEPA", "checklist": "https://a/2.pdf"}]})[1]
-check("B2600001SEPA (PDF" in two and "B2600002SEPA (PDF" in two, "two reviews named by record")
+html = pf.docs_section(projects[0])
+check('id="documents"' in html and 'href="https://static.spokanecity.org/' in html and "Environmental checklist" in html
+      and 'href="/glossary#g-sepa"' in html, f"the page links the city's checklist under City documents (issue 290): {html}")
+check(pf.docs_section({"sepa": [{"record": "B1SEPA", "checklist": "javascript:alert(1)"}]}) == "", "only https links")
+two = pf.docs_section({"sepa": [{"record": "B2600001SEPA", "checklist": "https://a/1.pdf"}, {"record": "B2600002SEPA", "checklist": "https://a/2.pdf"}]})
+check("B2600001SEPA" in two and "B2600002SEPA" in two, "two reviews named by record")
 park = next(f for f in t["fields"] if f["label"] == "Parking stalls")
 check("From the SEPA environmental checklist" in pf.field_value(park, t), "filled numbers say where they came from")
 check(pf.units_note(t) == ("From the SEPA environmental checklist", False), "and homes too")
 lead, sections, foot = pf.body(dict(t, permits=t["permits"], autoAdded=True), pf.Links())
-check("Environmental checklist" in sections, "under Progress")
+check('id="documents"' in sections and "Environmental checklist" in sections.split('id="documents"')[1], "under City documents")
 
 # --- the real checklists, when they're in the repository -------------------------------------
 REAL = {"b2601651sepa-moody-apartments-environmental-checklist.pdf": dict(units=24, stories=3, parking=36),
