@@ -112,12 +112,29 @@ with sync_playwright() as pw:
 
     # ---- The key: sentence-case stages, and pinned once scrolled past (issue 110).
     check("Under construction" in pg.locator("#legend").inner_text() and "Construction" not in pg.locator("#legend").inner_text(), "stage names in sentence case")
+    # Wide screens: the key lives in the contents sidebar, which stays on screen.
     pg.locator("#chart-zone").scroll_into_view_if_needed(); pg.wait_for_timeout(300)
     key = pg.locator(".chartkey")
+    check(pg.locator(".toc .chartkey").count() == 1 and key.is_visible() and "is-stuck" not in key.get_attribute("class"), "wide: the key sits in the sidebar while the charts scroll")
+    check(pg.locator(".toc li.is-open > a").inner_text().endswith("Location"), "and the sidebar opens the section in view")
+    check(pg.locator('.toc a[aria-current]').get_attribute("href") == "#chart-zone", "and marks the chart in view")
+    check(pg.locator('.toc a[href="#chart-history"]').is_hidden(), "charts that aren't drawn leave the list")
+    # Narrower: it pins to the top, and its top row names the section and opens the contents.
+    pg.set_viewport_size({"width": 1000, "height": 900}); pg.wait_for_timeout(300)
+    check(pg.locator(".toc .chartkey").count() == 0, "narrower: the key leaves the sidebar")
+    pg.evaluate("window.scrollTo(0, 0)"); pg.wait_for_timeout(200)
+    pg.locator("#chart-zone").scroll_into_view_if_needed(); pg.mouse.wheel(0, 2); pg.wait_for_timeout(400)
     check("is-stuck" in key.get_attribute("class") and abs(key.bounding_box()["y"]) < 2, "the key pins to the top while the charts scroll")
     check(pg.locator(".chartkey__hint").is_hidden(), "and drops its hint")
+    where = pg.locator(".chartkey__where")
+    check(where.is_visible() and "3/6" in where.inner_text(), "and names the section")
+    where.click(); pg.wait_for_timeout(100)
+    check(pg.locator("#toc").is_visible() and where.get_attribute("aria-expanded") == "true", "Contents opens the list")
+    pg.locator('#toc a[href="#time"]').click(); pg.wait_for_timeout(300)
+    check(pg.locator("#toc").is_hidden(), "and picking a section closes it")
     pg.evaluate("window.scrollTo(0, 0)"); pg.wait_for_timeout(300)
     check("is-stuck" not in key.get_attribute("class"), "and lets go at the top")
+    pg.set_viewport_size({"width": 1280, "height": 900}); pg.wait_for_timeout(300)
 
     # ---- Sorting and show all.
     hood = pg.locator("#chart-hood")

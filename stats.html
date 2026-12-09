@@ -37,7 +37,7 @@
 <noscript><style>.chart__pre { display: block; }</style></noscript>
 <!--pre:ld-dataset--><!--/pre:ld-dataset-->
 </head>
-<body class="page">
+<body class="page statspage">
 
 <header class="masthead masthead--page">
   <div class="masthead__page">
@@ -56,6 +56,29 @@
     </nav>
   </div>
 </header>
+
+  <!-- The contents (issue: Stats sidebar, Dec 2026). A sidebar on wide screens that
+       follows the reader and holds the stage key; on narrower screens it opens
+       from the "Contents" button in the pinned key. stats.js hides charts that
+       aren't drawn and marks where the reader is. -->
+  <aside class="toc" id="toc" aria-label="On this page">
+    <p class="toc__hed">On this page</p>
+    <ol>
+      <li data-sec="pipeline"><a href="#pipeline"><b>1</b>The pipeline</a><ol>
+        <li><a href="#chart-flow">Where the homes stand</a></li><li><a href="#chart-cohort">Proposals that reach a permit</a></li><li><a href="#chart-top">Largest projects</a></li></ol></li>
+      <li data-sec="what"><a href="#what"><b>2</b>Building types</a><ol>
+        <li><a href="#chart-type">Building types</a></li><li><a href="#chart-middle">Middle housing’s share</a></li><li><a href="#chart-size">Project size</a></li></ol></li>
+      <li data-sec="where"><a href="#where"><b>3</b>Location</a><ol>
+        <li><a href="#chart-hood">Neighborhoods</a></li><li><a href="#chart-zone">Zones</a></li><li><a href="#chart-scatter">Density and transit</a></li></ol></li>
+      <li data-sec="context"><a href="#context"><b>4</b>Context</a><ol>
+        <li><a href="#chart-desig">Designated areas</a></li><li><a href="#chart-incentives">Tax breaks</a></li><li><a href="#chart-tracts">Neighborhood incomes</a></li><li><a href="#chart-wildfire">Wildfire risk</a></li></ol></li>
+      <li data-sec="time"><a href="#time"><b>5</b>Pace</a><ol>
+        <li><a href="#chart-quarter">New filings</a></li><li><a href="#chart-history">Pipeline over time</a></li><li><a href="#chart-target">The 2046 target</a></li><li><a href="#chart-mix">Kinds of homes</a></li><li><a href="#chart-peers">Peer cities</a></li><li><a href="#chart-peertrend">Peer cities over time</a></li><li><a href="#chart-peermix">Peer cities’ mix</a></li><li><a href="#chart-rent">Rents and building</a></li></ol></li>
+      <li data-sec="data"><a href="#data"><b>6</b>Use the data</a></li>
+    </ol>
+    <a class="toc__build" href="/charts/">Build your own chart →</a>
+    <div class="toc__key"><p class="toc__hed">Chart key</p></div>
+  </aside>
 
 <main class="article">
   <p class="kicker">Stats</p>
@@ -79,6 +102,7 @@
 
   <div class="chartkey-pin" aria-hidden="true"></div>
   <div class="chartkey">
+    <button type="button" class="chartkey__where" aria-controls="toc" aria-expanded="false"><b>1/6</b> <span>The pipeline</span> <i>Contents</i></button>
     <div class="chartkey__ctls">
       <div class="measure countswitch" role="group" aria-label="Count">
         <button type="button" data-count="homes" aria-pressed="true">Homes</button>
@@ -92,7 +116,7 @@
   <p class="caveat">Counts are a floor: some projects are missing or have no home count yet. <a href="/about#h-limits">Limits</a> · <a href="/about#h-differ">Why these differ from the city’s numbers</a></p>
 
   <section class="section" id="pipeline" aria-labelledby="h-pipeline">
-    <h2 id="h-pipeline" class="section__hed">Paper and concrete</h2>
+    <h2 id="h-pipeline" class="section__hed"><span class="section__num" aria-hidden="true">1</span>Paper and concrete</h2>
     <p class="section__lede">Where every tracked project stands, from a first meeting with the city to move-in.</p>
     <!--pre:stats-flow--><figure class="chart" id="chart-flow"></figure><!--/pre:stats-flow-->
     <figure class="chart" id="chart-cohort" hidden></figure>
@@ -100,7 +124,7 @@
   </section>
 
   <section class="section" id="what" aria-labelledby="h-what">
-    <h2 id="h-what" class="section__hed">Apartments and the missing middle</h2>
+    <h2 id="h-what" class="section__hed"><span class="section__num" aria-hidden="true">2</span>Apartments and the missing middle</h2>
     <p class="section__lede">What kinds of buildings are coming, and how big.</p>
     <!--pre:stats-type--><figure class="chart" id="chart-type"></figure><!--/pre:stats-type-->
     <figure class="chart" id="chart-middle"></figure>
@@ -108,7 +132,7 @@
   </section>
 
   <section class="section" id="where" aria-labelledby="h-where">
-    <h2 id="h-where" class="section__hed">Location, location</h2>
+    <h2 id="h-where" class="section__hed"><span class="section__num" aria-hidden="true">3</span>Location, location</h2>
     <p class="section__lede">Which neighborhoods and zones are getting the homes, and how close they sit to a frequent bus.</p>
     <!--pre:stats-hood--><figure class="chart" id="chart-hood"></figure><!--/pre:stats-hood-->
     <figure class="chart" id="chart-zone"></figure>
@@ -116,7 +140,7 @@
   </section>
 
   <section class="section" id="context" aria-labelledby="h-context">
-    <h2 id="h-context" class="section__hed">Lay of the land</h2>
+    <h2 id="h-context" class="section__hed"><span class="section__num" aria-hidden="true">4</span>Lay of the land</h2>
     <p class="section__lede">How the projects line up against public programs and tax breaks, neighborhood incomes and wildfire risk.</p>
     <figure class="chart" id="chart-desig"></figure>
     <figure class="chart" id="chart-incentives" hidden></figure>
@@ -125,7 +149,7 @@
   </section>
 
   <section class="section" id="time" aria-labelledby="h-time">
-    <h2 id="h-time" class="section__hed">Keeping pace</h2>
+    <h2 id="h-time" class="section__hed"><span class="section__num" aria-hidden="true">5</span>Keeping pace</h2>
     <p class="section__lede">When projects first reached the city, how fast Spokane is permitting homes against its 2046 target, and how it compares with its peers.</p>
     <figure class="chart" id="chart-quarter"></figure>
     <figure class="chart" id="chart-history" hidden></figure>
@@ -157,7 +181,7 @@
   </section>
 
   <section class="section" id="data" aria-labelledby="h-data">
-    <h2 id="h-data" class="section__hed">Use the data</h2>
+    <h2 id="h-data" class="section__hed"><span class="section__num" aria-hidden="true">6</span>Use the data</h2>
     <p>Download every project on the map as a spreadsheet, with stage, building type, homes, neighborhood council, council district, first filing date and permit numbers, the houses and ADUs built one at a time, each with its address, stage and permit, and the yearly Census figures behind “Compared with what?” Each chart also has its own download, as an image or as data.</p>
     <p class="downloads"><button type="button" class="button" id="download">Download projects (CSV)</button>
       <button type="button" class="button" id="download-homes">Download houses and ADUs (CSV)</button>
