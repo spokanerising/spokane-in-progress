@@ -26,6 +26,8 @@
     stalled: '<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',
     homes: '<path d="M7 20V5M3 9l4-4 4 4M17 4v15M13 15l4 4 4-4"/>',
     plat: '<path d="M4 4h16v16H4zM4 12h16M12 4v16"/>',
+    meters: '<path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/>',
+    rental: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M18 5l2 2"/>',
     document: '<path d="M4 21h16M5 21V10l7-5 7 5v11M9 21v-6h6v6"/>',
     council: '<path d="M14 3l7 7M11 6l7 7M12.5 4.5l-5 5 7 7 5-5M10 12l-7 7M4 21h9"/>',
     context: '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
@@ -143,7 +145,8 @@
 
   // Who posted a city document (issue 290).
   const DOC_WHO = { he: "City Hearing Examiner", landuse: "City land-use review", drb: "Design Review Board" };
-  const who = (x) => (x.kind === "council" ? "Spokane City Council" : (x.kind === "document" && DOC_WHO[x.docSource]) || "City permit records");
+  const WHO = { council: "Spokane City Council", meters: "City water records", rental: "City rental registry" };
+  const who = (x) => WHO[x.kind] || (x.kind === "document" && DOC_WHO[x.docSource]) || "City permit records";
 
   function cityPost(x) {
     const p = data.projects[x.project] || {};
