@@ -24,25 +24,8 @@
     }
    ]
   },
-  "overdue": true,
-  "missing": [
-   {
-    "week": "2026-12-06",
-    "label": "Week ending Dec. 6",
-    "links": [
-     {
-      "date": "2026-12-06",
-      "label": "Sun., Dec. 6",
-      "url": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-12-06.pdf"
-     },
-     {
-      "date": "2026-12-07",
-      "label": "Mon., Dec. 7",
-      "url": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-12-07.pdf"
-     }
-    ]
-   }
-  ]
+  "overdue": false,
+  "missing": []
  },
  "monthly": {
   "latest": "2026-10",
