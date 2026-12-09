@@ -1,0 +1,27 @@
+name: City Clerk search check
+
+# One search on the City Clerk's records search, then opens the first result,
+# to see what system serves the documents. Changes nothing. Answers are on the
+# run's Summary page.
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - tools/clerk_probe.py
+      - .github/workflows/clerk-probe.yml
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Search and open one result
+        run: python3 tools/clerk_probe.py
