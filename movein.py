@@ -89,7 +89,7 @@ def pin_of(text):
 
 
 def address_key(text):
-    """'2303 W NORTHWEST BLVD, #101' / '2303 W Northwest Blvd' -> '2303 W NORTHWEST'."""
+    """'2303 W NORTHWEST BLVD, Apt 101' / '2303 W Northwest Blvd' -> '2303 W NORTHWEST'."""
     m = re.match(r"^\s*(\d+)(?:-\d+)?\s+([NSEW])\.?\s+([A-Za-z0-9]+)", text or "")
     return f"{m.group(1)} {m.group(2).upper()} {m.group(3).upper()}" if m else ""
 
