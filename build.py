@@ -58,6 +58,7 @@ import plats
 import houses
 import incentives
 import sepa
+import citydocs
 import accela
 import owners as owner_names
 import news_links
@@ -1543,6 +1544,13 @@ def main():
         sepa.review(projects, sepa_extracts, kept=edits.kept_checklist_numbers())
         return [note] if note else []
     soft("SEPA checklist links", sepa_links)
+    # Links to Hearing Examiner decisions, the city's land-use project pages
+    # and Design Review Board records, matched by record number (citydocs.py, issue 290).
+    def city_docs():
+        cache, notes = citydocs.load()
+        citydocs.link(projects, cache)
+        return notes
+    soft("City documents", city_docs)
 
     projects.sort(key=lambda p: p.get("statusUpdated") or "", reverse=True)
 

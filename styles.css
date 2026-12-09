@@ -4088,6 +4088,17 @@ html.vt-wait::view-transition-old(root), html.vt-wait::view-transition-new(root)
 .pchanges { margin: 0; padding: 0; list-style: none; font-size: var(--fs-ui); }
 .pchanges li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--rule); }
 .pchanges time { color: var(--muted); white-space: nowrap; }
+/* City documents on project pages (issue 290): one group per city source. */
+.pdocs__grp { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin: 18px 0 0; padding-bottom: 6px; border-bottom: 1px solid var(--ink); font: 600 var(--fs-xs)/1.3 var(--sans); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--ink-2); }
+.pdocs__grp:first-of-type { margin-top: 4px; }
+.pdocs__grp span span { color: var(--muted); font-weight: 400; }
+.pdocs__grp > a { text-transform: none; letter-spacing: 0; font-size: var(--fs-sm); color: var(--link); }
+.pdocs__grp .gterm { color: inherit; }
+.pdocs { margin: 0; padding: 0; list-style: none; font-size: var(--fs-ui); }
+.pdocs li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.pdocs li a { font-weight: 600; }
+.pdocs time, .pdocs__pdf { color: var(--muted); white-space: nowrap; }
+.pdocs__pdf { font-size: var(--fs-sm); }
 
 /* Section links were replaced by sticky headings (PR 174); hide any left in
    pages written before the next data refresh. */
@@ -4302,6 +4313,8 @@ html.vt-wait::view-transition-old(root), html.vt-wait::view-transition-new(root)
   .latest__show span { padding: 0 4px; }
 }
 .post__context { display: flex; gap: 7px; align-items: flex-start; margin: -2px 0 10px !important; padding: 7px 10px; background: var(--paper-2); border-radius: 6px; font-size: var(--fs-sm); line-height: 1.4; }
+.post__doc { margin: -2px 0 10px !important; font: 600 var(--fs-sm)/1.4 var(--sans); }
+.post__doc a { color: var(--link); }
 .post__context .latest__icon { width: 15px; height: 15px; flex: none; margin-top: 2px; color: var(--link); }
 /* A story's thread: earlier city posts above it, joined by a line down the badges. */
 .post--thread { grid-template-rows: auto; }

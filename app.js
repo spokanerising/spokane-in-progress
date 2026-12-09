@@ -1946,7 +1946,7 @@ function startSiteView(p) {
 // for the tables. Section headings stay pinned while their section scrolls.
 let fullFor = null;          // the project whose details are in the panel
 let fullLoad = null;         // its load, so a section link can wait for it
-const FULL_SECTIONS = ["building", "incentives", "people", "progress", "permits", "site", "neighborhood", "news"];
+const FULL_SECTIONS = ["building", "incentives", "people", "progress", "permits", "documents", "site", "neighborhood", "news"];
 // Printing shows every permit, folded or not.
 window.addEventListener("beforeprint", () => document.querySelectorAll(".ptable__all").forEach((d) => (d.open = true)));
 

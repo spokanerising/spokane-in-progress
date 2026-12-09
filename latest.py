@@ -28,6 +28,9 @@ Two kinds of post, by where the date comes from:
     finished   the project reached Complete
     stalled    the project stalled
     homes      the city's home count changed by at least 10 homes or 50%
+    document   the city posted a Hearing Examiner, land-use or Design Review
+               Board decision (citydocs.py, issue 290), dated in the last
+               DOC_DAYS days, so old papers found later never post
 
 Guards (from the dry runs and the change log's history):
   - A stage or home count has to hold for two builds in a row before it's
@@ -55,6 +58,8 @@ NEWS = os.path.join("data", "news-matches.json")
 FEED_DAYS = 365
 LOG_MAX = 3000
 HOLD_OVER = 25
+DOC_DAYS = 45
+DOC_WHO = {"he": "Hearing Examiner decision", "landuse": "Land-use decision", "drb": "Design Review Board recommendations"}
 BUILDING = set(milestones.BUILDING)
 ISSUED = re.compile(r"^issued", re.I)
 FINAL = re.compile(r"^(co final|final|final inspection done|finaled|completed|closed)", re.I)
@@ -135,6 +140,8 @@ def sentence(kind, p, extra=None):
         return f"The city’s records now show {homes(new)} for {name}{place}, {dirn} from {num(old)}."
     if kind == "plat":
         return f"Final plat recorded for {name}{where(p)}."
+    if kind == "document":
+        return f"{DOC_WHO.get(extra.get('docSource'), 'City document')} posted for {name}{where(p)}."
     if kind == "council":
         prog = PROGRAMS.get(extra.get("program"), "an incentive")
         a = "an" if prog[0].lower() in "aeiou" else "a"
@@ -152,7 +159,7 @@ def post(kind, day, p, detected, extra=None, key=""):
     if detected:
         out["detected"] = True
     if extra:
-        out.update({k: v for k, v in extra.items() if k in ("count", "of", "from", "to", "program")})
+        out.update({k: v for k, v in extra.items() if k in ("count", "of", "from", "to", "program", "docSource", "url", "record")})
     return out
 
 
@@ -194,9 +201,27 @@ def dated_posts(projects, since):
 
 # ---------- noticed by the build ----------
 
+def decisions(p):
+    """{url: (source, record, date)} for the decisions among a project's city documents."""
+    return {d["url"]: (g.get("source"), g.get("record") or "", d.get("date") or "")
+            for g in p.get("cityDocs") or [] for d in g.get("docs") or []
+            if d.get("url") and (g.get("source") == "drb" or re.search(r"\bdecision\b", d.get("title") or "", re.I))}
+
+
+def recent_doc(d, day):
+    """A decision dated in the last DOC_DAYS days. A year alone counts only in
+    its own year and from the city's whole lists (Hearing Examiner, board),
+    which the build reads in full every day."""
+    source, _, when = d
+    if re.match(r"^\d{4}-\d{2}-\d{2}$", when):
+        return when >= (date.fromisoformat(day) - timedelta(days=DOC_DAYS)).isoformat()
+    return source in ("he", "drb") and when == day[:4]
+
+
 def snap(p):
     units = p.get("units") if isinstance(p.get("units"), int) and p["units"] > 0 else None
     return {"status": p.get("status") or "", "stalledFrom": p.get("stalledFrom") or "", "units": units,
+            "docs": sorted(decisions(p)),
             "permits": {x["id"]: x.get("status") or "" for x in p.get("permits") or []
                         if x.get("id") and (x.get("type") in BUILDING or "demolition" in (x.get("type") or "").lower())}}
 
@@ -259,6 +284,15 @@ def noticed(before, p, pending, day):
         pending.pop("units", None)
         if now["units"]:
             before["units"] = now["units"]
+    # City documents: a new decision, if it's recent. A snapshot from before
+    # this existed has no "docs", so the first build only takes note.
+    if "docs" in before:
+        found = decisions(p)
+        for url in now["docs"]:
+            if url not in before["docs"] and recent_doc(found[url], day):
+                src, record, _ = found[url]
+                out.append(post("document", day, p, True, {"docSource": src, "url": url, "record": record}, key=record or url[-40:]))
+    before["docs"] = now["docs"]
     before["permits"] = now["permits"]
     return out
 
@@ -600,7 +634,7 @@ def update(projects, day=None, feed_path=FEED, state_path=STATE, news_path=NEWS,
 
 
 KIND_WORDS = {"issued": "permits issued", "demolition": "demolition permits", "finished": "projects finished",
-              "stalled": "projects stalled", "homes": "home-count changes"}
+              "stalled": "projects stalled", "homes": "home-count changes", "document": "city decisions"}
 
 
 def run(projects):

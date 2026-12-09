@@ -142,7 +142,7 @@ with sync_playwright() as pw:
 
     # Sections, in order, each with a heading and an anchor.
     ids = pg.eval_on_selector_all("#detail-body .psec", "els => els.map(e => e.id)")
-    order = ["building", "people", "progress", "incentives", "news", "site", "neighborhood"]
+    order = ["building", "people", "progress", "documents", "incentives", "news", "site", "neighborhood"]
     check(ids == [i for i in order if i in ids] and "building" in ids and "progress" in ids, ids)
     heads = pg.eval_on_selector_all("#detail-body .psec__hed", "els => els.map(e => e.textContent)")
     check(len(heads) == len(ids), heads)

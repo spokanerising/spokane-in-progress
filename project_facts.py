@@ -328,15 +328,74 @@ def permit_kind(t):
 PERMITS_SHOWN = 5
 
 
-def sepa_row(p):
-    """Links to the city's SEPA checklists (sepa.py, issue 156)."""
-    items = [x for x in p.get("sepa") or [] if re.match(r"^https://", x.get("checklist") or "")]
-    if not items:
-        return None
-    links = " · ".join(
-        f'<a href="{e(x["checklist"])}" rel="noopener">{"Checklist" if len(items) == 1 else e(x["record"])} (PDF, City of Spokane)</a>'
-        for x in items)
-    return ("Environmental checklist", gloss("sepa", "SEPA") + " " + links)
+DOC_SOURCES = {     # label, glossary entry, how the source line names it
+    "he": ("Hearing Examiner", "hearing-examiner", "Hearing Examiner decisions"),
+    "landuse": ("Land-use review", "", "land-use project pages"),
+    "drb": ("Design Review Board", "design-review", "Design Review Board records"),
+    "sepa": ("Environmental review (SEPA)", "sepa", "SEPA review pages"),
+}
+
+
+def doc_date(d):
+    """Sept. 4, 2025 for a full date; 2024 when the city gives only the year."""
+    d = d or ""
+    return ap_date(d) if re.match(r"^\d{4}-\d{2}-\d{2}", d) else (d if re.match(r"^\d{4}$", d) else "")
+
+
+def city_docs(p):
+    """Groups of city documents (citydocs.py, issue 290), with the SEPA
+    checklists (sepa.py, issue 156) among them. Only https links."""
+    ok = lambda u: bool(re.match(r"^https://", u or ""))
+    groups = []
+    for g in p.get("cityDocs") or []:
+        docs = [d for d in g.get("docs") or [] if ok(d.get("url"))]
+        if g.get("source") in DOC_SOURCES and docs:
+            groups.append(dict(g, docs=docs))
+    for x in p.get("sepa") or []:
+        if ok(x.get("checklist")):
+            groups.append({"source": "sepa", "record": x.get("record") or "",
+                           "docs": [{"title": "Environmental checklist", "url": x["checklist"], "date": ""}]})
+    return groups
+
+
+def docs_summary(groups):
+    """One sentence on the newest decision or review, if there is one."""
+    for g in groups:
+        when = next((doc_date(d.get("date")) for d in g["docs"] if re.search(r"decision", d.get("title") or "", re.I) and d.get("date")), "")
+        on = f" on {when}" if when and len(when) > 4 else f" in {when}" if when else ""
+        if g["source"] == "he" and when:
+            return f"The Hearing Examiner issued a decision on it{on}."
+        if g["source"] == "landuse" and when:
+            return f"The city issued a land-use decision on it{on}."
+        if g["source"] == "drb" and g["docs"][0].get("date"):
+            return f"The Design Review Board reviewed it in {e(g['docs'][0]['date'][:4])}."
+    return ""
+
+
+def docs_section(p):
+    """City documents: one group per source, each document a link to the city’s copy."""
+    groups = city_docs(p)
+    if not groups:
+        return ""
+    out = []
+    for g in groups:
+        label, gid, _ = DOC_SOURCES[g["source"]]
+        record = f" <span>· {e(g['record'])}</span>" if g.get("record") else ""
+        page = ""
+        if re.match(r"^https://", g.get("page") or ""):
+            n = g.get("count") or 0
+            page = (f'<a href="{e(g["page"])}" rel="noopener">City project page'
+                    f'{", " + plural(n, "document", "documents") if n > 1 else ""}&nbsp;↗</a>')
+        rows = "".join(
+            f'<li><span><a href="{e(d["url"])}" rel="noopener">{e(d.get("title") or "Document")}&nbsp;↗</a> <span class="pdocs__pdf">PDF</span></span>'
+            + (f'<time datetime="{e(d["date"])}">{e(doc_date(d["date"]))}</time>' if doc_date(d.get("date")) else "") + "</li>"
+            for d in g["docs"])
+        out.append(f'<h3 class="pdocs__grp"><span>{gloss(gid, e(label))}{record}</span>{page}</h3><ul class="pdocs">{rows}</ul>')
+    names = [DOC_SOURCES[s][2] for s in DOC_SOURCES if any(g["source"] == s for g in groups)]
+    names = names[0] if len(names) == 1 else ", ".join(names[:-1]) + (", and " if len(names) > 2 else " and ") + names[-1]
+    src = (f'<p class="source psec__src">Links to the City of Spokane’s {names}, matched to this project by record number, '
+           'parcel or name and checked every morning. The documents open on the city’s site.</p>')
+    return spec_section("documents", "City documents", [], "".join(out) + src, docs_summary(groups))
 
 
 def permit_rank(x):
@@ -944,7 +1003,6 @@ def body(p, links, meta=None, built_at="", today="", extra=None):
         row("Stage") if stage_inferred(p) else None,
         plain("First filed", ap_date(first_filed(p)) if first_filed(p) else ""),
         plain("Design review", p.get("drbFile")),
-        sepa_row(p),
         None if has_permits else row("Permit application"),
         ("Permit numbers", ", ".join(e(n) for n in p["permitNumbers"])
          + f'<small class="prov">No direct links. Search on the <a href="{e(cr.ACA_SEARCH)}" rel="noopener">city’s permit portal</a>.</small>')
@@ -986,6 +1044,7 @@ def body(p, links, meta=None, built_at="", today="", extra=None):
         spec_section("progress", "Progress", progress,
                      timeline(p) + permits_table(p) + changes_list((extra or {}).get("changes"), (extra or {}).get("since", ""), p) + odds_block(p),
                      extra["pace"] if extra and "pace" in extra else e(progress_summary(p, today))),
+        docs_section(p),
         spec_section("incentives", "Incentives", incentives,
                      '<p class="source psec__src">From City Council agendas, the Official Gazette and city reports. '
                      f'{gloss("incentives", "How incentives work")}.</p>') if incentives else "",
