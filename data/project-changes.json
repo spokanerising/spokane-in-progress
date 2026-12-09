@@ -560,6 +560,10 @@
   ],
   "city-b2404761bldc": [
    [
+    "2026-12-08",
+    "Moved to complete"
+   ],
+   [
     "2026-12-05",
     "Pre-development conference held (B22M0118PDEV)"
    ],
@@ -4870,7 +4874,7 @@
     "B2404761BLDC": "Plan Review Approved Extended",
     "B2404762BLDC": "Plan Review Approved Extended"
    },
-   "status": "Approved",
+   "status": "Complete",
    "units": 48
   },
   "city-b2405741bldc": {

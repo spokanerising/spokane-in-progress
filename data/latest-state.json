@@ -28,7 +28,14 @@
    "text": "Construction finished on 6206 N Smith St, one home in Hillyard."
   }
  ],
- "pending": {},
+ "pending": {
+  "city-b2404761bldc": {
+   "status": {
+    "seen": "2026-12-08",
+    "value": "Complete"
+   }
+  }
+ },
  "since": "2026-12-06",
  "snapshot": {
   "city-b21m0114pdev": {
@@ -307,7 +314,9 @@
    "units": 48
   },
   "city-b2405741bldc": {
-   "docs": [],
+   "docs": [
+    "https://static.spokanecity.org/documents/projects/vistas-at-beacon-hill-final-pud-plat/vistas-at-beacon-hill-final-pud-plat-2005-hearing-examiner-decision.pdf"
+   ],
    "permits": {
     "B2405741BLDC": "Final Inspection Done",
     "B2405742BLDC": "Final Inspection Done",
