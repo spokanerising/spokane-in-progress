@@ -19,6 +19,8 @@ What the city's public records give, and what they don't:
     stands in for it, marked estimated.
   - Finaled permits carry no date in the public layer, so completion has none.
   - Final plat: the date the city's plat map gives it was recorded (plats.py).
+  - Water meters installed, and the day a build first saw the project in the
+    city's rental registry (movein.py).
 Standard library only.
 """
 
@@ -108,9 +110,17 @@ def milestones_for(project, records, by_parcel, weekly):
     if final_plat:
         events.append({"date": final_plat, "label": "Final plat recorded", "estimated": False})
 
-    final_plat = (project.get("plat") or {}).get("finalDate")
-    if final_plat:
-        events.append({"date": final_plat, "label": "Final plat recorded", "estimated": False})
+    # Signs the homes are finished (movein.py).
+    meters = project.get("meters") or {}
+    if meters.get("first"):
+        n = meters.get("count") or 1
+        events.append({"date": meters["first"], "estimated": False,
+                       "label": "Water meter installed" if n == 1 else f"First of {n} water meters installed"})
+    rental = project.get("rental") or {}
+    if rental.get("since"):
+        homes = rental.get("homes")
+        events.append({"date": rental["since"], "estimated": False,
+                       "label": "Registered as a rental" + (f" ({homes} homes)" if homes and homes > 1 else "")})
 
     events.sort(key=lambda e: e["date"])
     return events

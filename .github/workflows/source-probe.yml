@@ -1,0 +1,33 @@
+name: Source reachability check
+
+# Asks each candidate data source once, to prove GitHub's machines can reach
+# it (rental registry, water meters, Housing Finance Commission, HUD, Housing
+# Authority, Commerce, City Clerk). Changes nothing. Answers are on the run's
+# Summary page.
+
+on:
+  workflow_dispatch:        # the "Run workflow" button
+  pull_request:
+    paths:
+      - tools/source_probe.py
+      - movein.py
+      - .github/workflows/source-probe.yml
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Ask each source
+        run: python3 tools/source_probe.py
+      - name: Dry run of move-in signs (rental registry and water meters)
+        env:
+          MOVEIN_CACHE: /tmp/move-in.json
+        run: python3 movein.py projects.json

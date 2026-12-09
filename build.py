@@ -59,6 +59,7 @@ import houses
 import incentives
 import sepa
 import citydocs
+import movein
 import accela
 import owners as owner_names
 import news_links
@@ -1432,6 +1433,15 @@ def main():
         warnings.extend(anchors.rejoin(projects, anchor_list, records, exports, monthly))
     except Exception as error:
         warnings.append(f"Merges: skipped today ({type(error).__name__}: {error}).")
+
+    # Signs the homes are finished (movein.py): water meters installed inside
+    # the project's parcels, and the city's rental registry. A registration
+    # with about the project's home count moves it to Complete. Before your
+    # edits, so the city can move a hand-set stage forward, never back.
+    try:
+        warnings.extend(movein.assign(projects))
+    except Exception as error:
+        warnings.append(f"Move-in signs: skipped today ({type(error).__name__}: {error}).")
 
     # Your edits from the site (data/edits/), applied after everything above so
     # the daily rebuild can't undo them, and before the steps below so zoning,

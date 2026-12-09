@@ -19,6 +19,7 @@ Two kinds of post, by where the date comes from:
     issued     building permit issued (when a weekly permit report dates it)
     plat       final plat recorded
     council    City Council approved an incentive contract
+    meters     water meters installed inside the project's parcels (movein.py)
 
   Noticed by the build. The city's public records don't date these, so each
   is dated the morning the daily build first saw it. Nothing before the
@@ -31,6 +32,9 @@ Two kinds of post, by where the date comes from:
     document   the city posted a Hearing Examiner, land-use or Design Review
                Board decision (citydocs.py, issue 290), dated in the last
                DOC_DAYS days, so old papers found later never post
+    rental     the project appeared in the city's rental registry (movein.py;
+               dated the day a build first saw it). Not posted when the
+               registration moved it to Complete: "finished" says it.
 
 Guards (from the dry runs and the change log's history):
   - A stage or home count has to hold for two builds in a row before it's
@@ -140,6 +144,12 @@ def sentence(kind, p, extra=None):
         return f"The city’s records now show {homes(new)} for {name}{place}, {dirn} from {num(old)}."
     if kind == "plat":
         return f"Final plat recorded for {name}{where(p)}."
+    if kind == "meters":
+        n = extra.get("count") or 1
+        lead = "Water meter installed" if n == 1 else f"First of {num(n)} water meters installed"
+        return f"{lead} at {name}{where(p)}, a late step in construction."
+    if kind == "rental":
+        return f"{name}{where(p)}, is now registered with the city as a rental."
     if kind == "document":
         return f"{DOC_WHO.get(extra.get('docSource'), 'City document')} posted for {name}{where(p)}."
     if kind == "council":
@@ -167,6 +177,7 @@ def post(kind, day, p, detected, extra=None, key=""):
 
 ROUNDUP = re.compile(r"^the dirt\b", re.I)    # roundup columns; news.py marks them too
 FIRST_OF = re.compile(r"^First of (\d+) building permits filed")
+METERS = re.compile(r"^(?:Water meter installed|First of (\d+) water meters installed)")
 
 
 def dated_posts(projects, since):
@@ -186,6 +197,12 @@ def dated_posts(projects, since):
                 out.append(post("issued", d, p, False))
             elif label.startswith("Final plat recorded"):
                 out.append(post("plat", d, p, False))
+            elif METERS.match(label):
+                n = int(METERS.match(label).group(1) or 1)
+                out.append(post("meters", d, p, False, {"count": n} if n > 1 else None))
+            elif label.startswith("Registered as a rental"):
+                if not (p.get("stageSource") or "").startswith("city rental registry"):
+                    out.append(post("rental", d, p, True))
         for i in p.get("incentives") or []:
             d = i.get("date") or ""
             if d >= since and i.get("program") in PROGRAMS:
@@ -634,7 +651,8 @@ def update(projects, day=None, feed_path=FEED, state_path=STATE, news_path=NEWS,
 
 
 KIND_WORDS = {"issued": "permits issued", "demolition": "demolition permits", "finished": "projects finished",
-              "stalled": "projects stalled", "homes": "home-count changes", "document": "city decisions"}
+              "stalled": "projects stalled", "homes": "home-count changes", "document": "city decisions",
+              "meters": "water meter installs", "rental": "rental registrations"}
 
 
 def run(projects):
