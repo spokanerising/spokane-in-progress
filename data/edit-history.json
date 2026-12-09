@@ -1422,6 +1422,20 @@
    "was": {},
    "unset": [],
    "note": "Moved from the hand-curated project file(s)."
+  },
+  {
+   "at": "2026-12-09T03:48:35Z",
+   "file": "2026/12/20261209T034835Z-city-b24m0105pdev-2335a3.json",
+   "set": {
+    "newsApproved": [
+     "https://spokanejournal.com/articles/16323-apartments-proposed-at-former-iheartmedia-site"
+    ]
+   },
+   "was": {
+    "newsApproved": []
+   },
+   "unset": [],
+   "note": "Included news link: Four-story complex eyed in U District"
   }
  ],
  "city-b21m0114pdev": [
