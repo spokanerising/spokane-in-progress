@@ -98,6 +98,9 @@ with sync_playwright() as pw:
     pg = b.new_page(viewport={"width": 1280, "height": 900}); errors = []
     pg.on("pageerror", lambda e: errors.append(str(e)))
     wire(pg, site_dir)
+    # These checks are about the headlines written from the numbers, so leave out
+    # Anthony's own saved words (data/page-text.json), which win on the live site.
+    pg.route(f"{SITE}/data/page-text.json*", lambda r: r.fulfill(status=200, body="{}", content_type="application/json"))
     pg.goto(f"{SITE}/stats.html")
     pg.wait_for_selector("#chart-quarter .chart__title")
     pg.wait_for_timeout(500)
