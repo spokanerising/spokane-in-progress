@@ -3214,50 +3214,18 @@ function pinChartKey() {
   document.addEventListener("topbarchange", watch);   // theme.js
 }
 
-// The contents (Dec 2026). Wide screens: a sidebar that follows the reader,
-// opens the section they're in, marks the chart they're on, and holds the
-// stage key. Narrower: the pinned key's top row names the section ("3/6
-// Location"); its Contents button opens the same list as a sheet.
+// The contents (Dec 2026; toc.js). Wide screens: the stage key moves into the
+// sidebar. Narrower: the pinned key's top row names the section ("3/6
+// Location") and opens the list.
 function contents() {
-  const toc = document.getElementById("toc"), key = document.querySelector(".chartkey");
-  if (!toc || !key) return;
-  const where = key.querySelector(".chartkey__where"), slot = toc.querySelector(".toc__key");
-  const home = document.querySelector(".chartkey-pin");
-  const wide = matchMedia("(min-width: 1180px)");
-  const secs = [...toc.querySelectorAll(":scope > ol > li")].map((li, i) => ({ li, n: i + 1, el: document.getElementById(li.dataset.sec), name: li.firstElementChild.lastChild.textContent }));
-  const links = [...toc.querySelectorAll("ol ol a")].map(a => ({ a, el: document.querySelector(a.getAttribute("href")) }));
-  const place = () => {
-    if (wide.matches && !slot.contains(key)) { key.classList.remove("is-stuck"); key.style.marginBottom = ""; slot.append(key); }
-    if (!wide.matches && slot.contains(key)) home.after(key);
-    open(false);
-  };
-  const open = (on) => { toc.classList.toggle("is-open", on); where.setAttribute("aria-expanded", on); };
-  let busy = false;
-  const update = () => {
-    busy = false;
-    // Charts that aren't drawn (no data yet, or hidden) leave the list.
-    for (const { a, el } of links) a.parentElement.hidden = !el || el.hidden || !el.childElementCount || !!el.closest("[hidden]");
-    const masthead = document.querySelector(".masthead");
-    const top = wide.matches ? Math.max(0, masthead.getBoundingClientRect().bottom) : key.getBoundingClientRect().bottom;
-    document.documentElement.style.setProperty("--toc-top", `${Math.round(top)}px`);
-    const line = innerHeight * 0.35;
-    let cur = secs[0], chart = null;
-    for (const s of secs) if (s.el && s.el.getBoundingClientRect().top < line) cur = s;
-    for (const l of links) if (!l.a.parentElement.hidden && cur.el.contains(l.el) && l.el.getBoundingClientRect().top < line) chart = l;
-    for (const s of secs) s.li.classList.toggle("is-open", s === cur);
-    for (const l of links) l === chart ? l.a.setAttribute("aria-current", "true") : l.a.removeAttribute("aria-current");
-    where.querySelector("b").textContent = `${cur.n}/${secs.length}`;
-    where.querySelector("span").textContent = cur.name;
-  };
-  const soon = () => { if (!busy) { busy = true; requestAnimationFrame(update); } };
-  where.addEventListener("click", () => { update(); open(!toc.classList.contains("is-open")); });
-  toc.addEventListener("click", (e) => { if (e.target.closest("a") && !wide.matches) open(false); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && toc.classList.contains("is-open")) { open(false); where.focus(); } });
-  wide.addEventListener("change", () => { place(); update(); });
-  addEventListener("scroll", soon, { passive: true });
-  addEventListener("resize", soon);
-  place(); update();
-  setTimeout(update, 1500);   // the target, peer and rent charts arrive later
+  const key = document.querySelector(".chartkey");
+  if (!key || !window.Toc) return;
+  Toc.init({
+    under: key, carry: key, home: document.querySelector(".chartkey-pin"), slot: document.querySelector(".toc__key"),
+    beforeCarry: () => { key.classList.remove("is-stuck"); key.style.marginBottom = ""; },
+    shown: (el) => !!el && el.childElementCount > 0 && !el.closest("[hidden]"),   // charts not drawn leave the list
+  });
+  setTimeout(Toc.update, 1500);   // the target, peer and rent charts arrive later
 }
 
 start();

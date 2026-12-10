@@ -148,10 +148,11 @@ def glossary_blocks(gloss):
         return out
 
     body = "".join(
-        f'<section class="section" aria-labelledby="{e(g["id"])}"><h2 class="section__hed" id="{e(g["id"])}">{e(g["title"])}</h2>'
+        f'<section class="section" aria-labelledby="{e(g["id"])}"><h2 class="section__hed" id="{e(g["id"])}">'
+        f'<span class="section__num" aria-hidden="true">{i}</span>{e(g["title"])}</h2>'
         f'<dl class="deflist deflist--gloss">'
         + "".join(f'<dt id="g-{e(t["id"])}">{e(t["term"])}</dt><dd>{entry(t)}</dd>' for t in g["terms"])
-        + "</dl></section>" for g in groups)
+        + "</dl></section>" for i, g in enumerate(groups, 1))
     terms = {"@context": "https://schema.org", "@type": "DefinedTermSet", "name": "Spokane in Progress glossary",
              "url": f"{ORIGIN}/glossary", "hasDefinedTerm": [
                  {"@type": "DefinedTerm", "name": t["term"], "description": t.get("definition", ""),
