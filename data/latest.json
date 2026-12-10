@@ -25,6 +25,278 @@
  ],
  "posts": [
   {
+   "context": "The map and its totals now use the new number.",
+   "date": "2026-12-10",
+   "detected": true,
+   "from": 1,
+   "homes": 2,
+   "id": "homes:plat-wolf:2026-12-10",
+   "kind": "homes",
+   "name": "1611 N Adams St",
+   "neighborhood": "West Central",
+   "project": "plat-wolf",
+   "source": "city",
+   "stage": "Applied",
+   "text": "The city’s records now show two homes for 1611 N Adams St in West Central, up from one.",
+   "to": 2
+  },
+  {
+   "context": "The map and its totals now use the new number.",
+   "date": "2026-12-10",
+   "detected": true,
+   "from": 1,
+   "homes": 2,
+   "id": "homes:plat-siaz:2026-12-10",
+   "kind": "homes",
+   "name": "1107 S Greene St",
+   "neighborhood": "Lincoln Heights",
+   "project": "plat-siaz",
+   "source": "city",
+   "stage": "Approved",
+   "text": "The city’s records now show two homes for 1107 S Greene St in Lincoln Heights, up from one.",
+   "to": 2
+  },
+  {
+   "context": "The map and its totals now use the new number.",
+   "date": "2026-12-10",
+   "detected": true,
+   "from": 1,
+   "homes": 2,
+   "id": "homes:plat-palazzo-addition:2026-12-10",
+   "kind": "homes",
+   "name": "1707 N Stone St",
+   "neighborhood": "Chief Garry Park",
+   "project": "plat-palazzo-addition",
+   "source": "city",
+   "stage": "Applied",
+   "text": "The city’s records now show two homes for 1707 N Stone St in Chief Garry Park, up from one.",
+   "to": 2
+  },
+  {
+   "context": "The map and its totals now use the new number.",
+   "date": "2026-12-10",
+   "detected": true,
+   "from": 1,
+   "homes": 2,
+   "id": "homes:plat-minnehaha-park-homes:2026-12-10",
+   "kind": "homes",
+   "name": "Minnehaha Park Homes",
+   "neighborhood": "Minnehaha",
+   "project": "plat-minnehaha-park-homes",
+   "source": "city",
+   "stage": "Applied",
+   "text": "The city’s records now show two homes for Minnehaha Park Homes in Minnehaha, up from one.",
+   "to": 2
+  },
+  {
+   "context": "The map and its totals now use the new number.",
+   "date": "2026-12-10",
+   "detected": true,
+   "from": 1,
+   "homes": 2,
+   "id": "homes:plat-locarno:2026-12-10",
+   "kind": "homes",
+   "name": "1203 S Crestline St",
+   "neighborhood": "Lincoln Heights",
+   "project": "plat-locarno",
+   "source": "city",
+   "stage": "Applied",
+   "text": "The city’s records now show two homes for 1203 S Crestline St in Lincoln Heights, up from one.",
+   "to": 2
+  },
+  {
+   "context": "The map and its totals now use the new number.",
+   "date": "2026-12-10",
+   "detected": true,
+   "from": 1,
+   "homes": 2,
+   "id": "homes:plat-lincoln-sinto:2026-12-10",
+   "kind": "homes",
+   "name": "1404 N Lincoln St",
+   "neighborhood": "Emerson/Garfield",
+   "project": "plat-lincoln-sinto",
+   "source": "city",
+   "stage": "Approved",
+   "text": "The city’s records now show two homes for 1404 N Lincoln St in Emerson/Garfield, up from one.",
+   "to": 2
+  },
+  {
+   "context": "The map and its totals now use the new number.",
+   "date": "2026-12-10",
+   "detected": true,
+   "from": 1,
+   "homes": 2,
+   "id": "homes:plat-kahrimanovic:2026-12-10",
+   "kind": "homes",
+   "name": "4216 E 23rd Ave",
+   "neighborhood": "Lincoln Heights",
+   "project": "plat-kahrimanovic",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "The city’s records now show two homes for 4216 E 23rd Ave in Lincoln Heights, up from one.",
+   "to": 2
+  },
+  {
+   "context": "The map and its totals now use the new number.",
+   "date": "2026-12-10",
+   "detected": true,
+   "from": 1,
+   "homes": 2,
+   "id": "homes:plat-emanuel-unit-lot:2026-12-10",
+   "kind": "homes",
+   "name": "Emanuel Unit Lot",
+   "neighborhood": "Lincoln Heights",
+   "project": "plat-emanuel-unit-lot",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "The city’s records now show two homes for Emanuel Unit Lot in Lincoln Heights, up from one.",
+   "to": 2
+  },
+  {
+   "context": "The map and its totals now use the new number.",
+   "date": "2026-12-10",
+   "detected": true,
+   "from": 1,
+   "homes": 2,
+   "id": "homes:plat-dziubenko:2026-12-10",
+   "kind": "homes",
+   "name": "3986 S Trainor Rd",
+   "neighborhood": "Grandview/Thorpe",
+   "project": "plat-dziubenko",
+   "source": "city",
+   "stage": "Applied",
+   "text": "The city’s records now show two homes for 3986 S Trainor Rd in Grandview/Thorpe, up from one.",
+   "to": 2
+  },
+  {
+   "context": "The map and its totals now use the new number.",
+   "date": "2026-12-10",
+   "detected": true,
+   "from": 1,
+   "homes": 2,
+   "id": "homes:plat-courtland-avenue:2026-12-10",
+   "kind": "homes",
+   "name": "Courtland Avenue",
+   "neighborhood": "Bemiss",
+   "project": "plat-courtland-avenue",
+   "source": "city",
+   "stage": "Approved",
+   "text": "The city’s records now show two homes for Courtland Avenue in Bemiss, up from one.",
+   "to": 2
+  },
+  {
+   "context": "The map and its totals now use the new number.",
+   "date": "2026-12-10",
+   "detected": true,
+   "from": 1,
+   "homes": 2,
+   "id": "homes:plat-cornerstone:2026-12-10",
+   "kind": "homes",
+   "name": "1324 W Dalton Ave",
+   "neighborhood": "Emerson/Garfield",
+   "project": "plat-cornerstone",
+   "source": "city",
+   "stage": "Applied",
+   "text": "The city’s records now show two homes for 1324 W Dalton Ave in Emerson/Garfield, up from one.",
+   "to": 2
+  },
+  {
+   "context": "The map and its totals now use the new number.",
+   "date": "2026-12-10",
+   "detected": true,
+   "from": 1,
+   "homes": 2,
+   "id": "homes:plat-chebotarev:2026-12-10",
+   "kind": "homes",
+   "name": "6206 N Smith St",
+   "neighborhood": "Hillyard",
+   "project": "plat-chebotarev",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "The city’s records now show two homes for 6206 N Smith St in Hillyard, up from one.",
+   "to": 2
+  },
+  {
+   "context": "The map and its totals now use the new number.",
+   "date": "2026-12-10",
+   "detected": true,
+   "from": 1,
+   "homes": 2,
+   "id": "homes:plat-bond:2026-12-10",
+   "kind": "homes",
+   "name": "1215 E Christmas Tree Ln",
+   "neighborhood": "Rockwood",
+   "project": "plat-bond",
+   "source": "city",
+   "stage": "Approved",
+   "text": "The city’s records now show two homes for 1215 E Christmas Tree Ln in Rockwood, up from one.",
+   "to": 2
+  },
+  {
+   "context": "The map and its totals now use the new number.",
+   "date": "2026-12-10",
+   "detected": true,
+   "from": 2,
+   "homes": 3,
+   "id": "homes:plat-baldwin-and-regal:2026-12-10",
+   "kind": "homes",
+   "name": "2901 E Baldwin Ave",
+   "neighborhood": "Chief Garry Park",
+   "project": "plat-baldwin-and-regal",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "The city’s records now show three homes for 2901 E Baldwin Ave in Chief Garry Park, up from two.",
+   "to": 3
+  },
+  {
+   "context": "The map and its totals now use the new number.",
+   "date": "2026-12-10",
+   "detected": true,
+   "from": 1,
+   "homes": 2,
+   "id": "homes:plat-ah-land:2026-12-10",
+   "kind": "homes",
+   "name": "1728 W Buckeye Ave",
+   "neighborhood": "Emerson/Garfield",
+   "project": "plat-ah-land",
+   "source": "city",
+   "stage": "Applied",
+   "text": "The city’s records now show two homes for 1728 W Buckeye Ave in Emerson/Garfield, up from one.",
+   "to": 2
+  },
+  {
+   "context": "The map and its totals now use the new number.",
+   "date": "2026-12-10",
+   "detected": true,
+   "from": 1,
+   "homes": 2,
+   "id": "homes:plat-ah-land-sp:2026-12-10",
+   "kind": "homes",
+   "name": "1729 W Grace Ave",
+   "neighborhood": "Emerson/Garfield",
+   "project": "plat-ah-land-sp",
+   "source": "city",
+   "stage": "Applied",
+   "text": "The city’s records now show two homes for 1729 W Grace Ave in Emerson/Garfield, up from one.",
+   "to": 2
+  },
+  {
+   "context": "The map and its totals now use the new number.",
+   "date": "2026-12-10",
+   "detected": true,
+   "from": 1,
+   "homes": 2,
+   "id": "homes:plat-15th-avenue:2026-12-10",
+   "kind": "homes",
+   "name": "15th Avenue",
+   "neighborhood": "Lincoln Heights",
+   "project": "plat-15th-avenue",
+   "source": "city",
+   "stage": "Approved",
+   "text": "The city’s records now show two homes for 15th Avenue in Lincoln Heights, up from one.",
+   "to": 2
+  },
+  {
    "context": "Finished 4 years and a month after its first permit was filed.",
    "date": "2026-12-08",
    "detected": true,
@@ -3170,11 +3442,59 @@
    "neighborhood": "East Central",
    "stage": "Approved"
   },
+  "plat-15th-avenue": {
+   "homes": 2,
+   "name": "15th Avenue",
+   "neighborhood": "Lincoln Heights",
+   "stage": "Approved"
+  },
+  "plat-ah-land": {
+   "homes": 2,
+   "name": "1728 W Buckeye Ave",
+   "neighborhood": "Emerson/Garfield",
+   "stage": "Applied"
+  },
+  "plat-ah-land-sp": {
+   "homes": 2,
+   "name": "1729 W Grace Ave",
+   "neighborhood": "Emerson/Garfield",
+   "stage": "Applied"
+  },
+  "plat-baldwin-and-regal": {
+   "homes": 3,
+   "name": "2901 E Baldwin Ave",
+   "neighborhood": "Chief Garry Park",
+   "stage": "Under Construction"
+  },
+  "plat-bond": {
+   "homes": 2,
+   "name": "1215 E Christmas Tree Ln",
+   "neighborhood": "Rockwood",
+   "stage": "Approved"
+  },
   "plat-chebotarev": {
    "homes": 2,
    "name": "6206 N Smith St",
    "neighborhood": "Hillyard",
    "stage": "Under Construction"
+  },
+  "plat-cornerstone": {
+   "homes": 2,
+   "name": "1324 W Dalton Ave",
+   "neighborhood": "Emerson/Garfield",
+   "stage": "Applied"
+  },
+  "plat-courtland-avenue": {
+   "homes": 2,
+   "name": "Courtland Avenue",
+   "neighborhood": "Bemiss",
+   "stage": "Approved"
+  },
+  "plat-dziubenko": {
+   "homes": 2,
+   "name": "3986 S Trainor Rd",
+   "neighborhood": "Grandview/Thorpe",
+   "stage": "Applied"
   },
   "plat-emanuel-unit-lot": {
    "homes": 2,
@@ -3188,10 +3508,34 @@
    "neighborhood": "Rockwood",
    "stage": "Under Construction"
   },
+  "plat-kahrimanovic": {
+   "homes": 2,
+   "name": "4216 E 23rd Ave",
+   "neighborhood": "Lincoln Heights",
+   "stage": "Under Construction"
+  },
+  "plat-lincoln-sinto": {
+   "homes": 2,
+   "name": "1404 N Lincoln St",
+   "neighborhood": "Emerson/Garfield",
+   "stage": "Approved"
+  },
+  "plat-locarno": {
+   "homes": 2,
+   "name": "1203 S Crestline St",
+   "neighborhood": "Lincoln Heights",
+   "stage": "Applied"
+  },
   "plat-minnehaha-park-homes": {
    "homes": 2,
    "name": "Minnehaha Park Homes",
    "neighborhood": "Minnehaha",
+   "stage": "Applied"
+  },
+  "plat-palazzo-addition": {
+   "homes": 2,
+   "name": "1707 N Stone St",
+   "neighborhood": "Chief Garry Park",
    "stage": "Applied"
   },
   "plat-rowan-and-cochran-unit-lot": {
@@ -3200,11 +3544,23 @@
    "neighborhood": "Northwest",
    "stage": "Under Construction"
   },
+  "plat-siaz": {
+   "homes": 2,
+   "name": "1107 S Greene St",
+   "neighborhood": "Lincoln Heights",
+   "stage": "Approved"
+  },
   "plat-spofford-duplexes": {
    "homes": 4,
    "name": "Spofford Duplexes",
    "neighborhood": "West Central",
    "stage": "Approved"
+  },
+  "plat-wolf": {
+   "homes": 2,
+   "name": "1611 N Adams St",
+   "neighborhood": "West Central",
+   "stage": "Applied"
   }
  },
  "since": "2026-12-06",

@@ -2,8 +2,25 @@
 
 What the Latest page (issue 242) would show for the last 30 days. Nothing on the site reads this yet.
 
-Watching since 2026-12-06. 19 posts.
+Watching since 2026-12-06. 36 posts.
 
+- 2026-12-10 (noticed) · homes · The city’s records now show two homes for 1611 N Adams St in West Central, up from one.
+- 2026-12-10 (noticed) · homes · The city’s records now show two homes for 1107 S Greene St in Lincoln Heights, up from one.
+- 2026-12-10 (noticed) · homes · The city’s records now show two homes for 1707 N Stone St in Chief Garry Park, up from one.
+- 2026-12-10 (noticed) · homes · The city’s records now show two homes for Minnehaha Park Homes in Minnehaha, up from one.
+- 2026-12-10 (noticed) · homes · The city’s records now show two homes for 1203 S Crestline St in Lincoln Heights, up from one.
+- 2026-12-10 (noticed) · homes · The city’s records now show two homes for 1404 N Lincoln St in Emerson/Garfield, up from one.
+- 2026-12-10 (noticed) · homes · The city’s records now show two homes for 4216 E 23rd Ave in Lincoln Heights, up from one.
+- 2026-12-10 (noticed) · homes · The city’s records now show two homes for Emanuel Unit Lot in Lincoln Heights, up from one.
+- 2026-12-10 (noticed) · homes · The city’s records now show two homes for 3986 S Trainor Rd in Grandview/Thorpe, up from one.
+- 2026-12-10 (noticed) · homes · The city’s records now show two homes for Courtland Avenue in Bemiss, up from one.
+- 2026-12-10 (noticed) · homes · The city’s records now show two homes for 1324 W Dalton Ave in Emerson/Garfield, up from one.
+- 2026-12-10 (noticed) · homes · The city’s records now show two homes for 6206 N Smith St in Hillyard, up from one.
+- 2026-12-10 (noticed) · homes · The city’s records now show two homes for 1215 E Christmas Tree Ln in Rockwood, up from one.
+- 2026-12-10 (noticed) · homes · The city’s records now show three homes for 2901 E Baldwin Ave in Chief Garry Park, up from two.
+- 2026-12-10 (noticed) · homes · The city’s records now show two homes for 1728 W Buckeye Ave in Emerson/Garfield, up from one.
+- 2026-12-10 (noticed) · homes · The city’s records now show two homes for 1729 W Grace Ave in Emerson/Garfield, up from one.
+- 2026-12-10 (noticed) · homes · The city’s records now show two homes for 15th Avenue in Lincoln Heights, up from one.
 - 2026-12-08 (noticed) · finished · Construction finished on Redband Multifamily Buildings C & D, 48 homes in West Hills.
 - 2026-12-07 · predev · Pre-development conference filed for Montgomery Ave Duplex, two homes in Emerson/Garfield.
 - 2026-12-07 (noticed) · finished · Construction finished on Emanuel Unit Lot, one home in Lincoln Heights.
