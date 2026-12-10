@@ -54,6 +54,7 @@ data/edits/     (your edits, applied last) ----+
 | `permit_reports.py` | Reads the weekly permit-report PDFs in `permit-reports/` for unit counts and job values. Needs `pdfplumber`; the GitHub job installs it. |
 | `edits.py` | The rules for applying your edits. |
 | `site_facts.py`, `boundaries.py` | Zoning, lot size, distance to frequent transit, neighborhood council and council district for each project, for the filters. Cached in `data/`. |
+| `zoning_rules.py`, `data/zoning-rules.json` | What the zoning code allows, zone by zone, each number with its code section (issue 298). Hand-edited when the city changes its code; the capacity page will read it. |
 | `housing_types.py`, `milestones.py`, `display_tidy.py`, `pipeline_history.py` | Building type, timeline dates, tidier city text, and the daily pipeline count (`data/pipeline-history.csv`). |
 | `pages.py`, `cards.py`, `pdf_thumbs.py` | Share pages (`p/`, `n/`, `d/`) and `sitemap.xml`, the share-card pictures, and thumbnails of linked PDFs. |
 | `index.html`, `app.js`, `styles.css` | The map and list. |

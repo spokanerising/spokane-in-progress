@@ -1,0 +1,181 @@
+{
+  "_about": "What the zoning code allows on a lot, zone by zone (issue 298, the zoned capacity page). One row per zone code; numbers in feet unless named otherwise. zoning_rules.py reads this and resolves a map label such as RHD-55 or CC1-NC to one set of rules. Every number carries the code section it came from in 'cite'. When the city changes its code, edit the number and the 'checked' date; the tests check that every zone label on the city's map still resolves.",
+  "checked": "2026-12-09",
+  "source": "Spokane Municipal Code, Title 17C, https://my.spokanecity.org/smc/?Title=17C",
+  "storyFt": 10,
+  "_storyFt": "Assumed floor-to-floor height used to turn a height limit into floors. Ground floors in mixed-use zones use groundStoryFt.",
+  "groundStoryFt": 14,
+  "zones": {
+    "RA": {
+      "name": "Residential Agricultural", "family": "Residential",
+      "heightFt": 35,
+      "setbacks": {"front": 15, "side": 5, "sideNarrow": 3, "streetSide": 5, "rear": 25},
+      "narrowLotFt": 40,
+      "coverage": 0.5,
+      "densityOver2Acres": 10,
+      "cite": {"all": "17C.111.205"}
+    },
+    "R1": {
+      "name": "Residential 1", "family": "Residential",
+      "heightFt": 40,
+      "setbacks": {"front": 10, "side": 5, "sideNarrow": 3, "streetSide": 5, "rear": 15},
+      "narrowLotFt": 40,
+      "coverage": 0.65, "coverageBonus": 0.8,
+      "maxFootprint": {"smallLotSqFt": 7000, "smallLot": 2450, "largeLotShare": 0.35},
+      "anglePlane": {"startFt": 25, "rise": 2, "run": 1},
+      "densityOver2Acres": 10,
+      "cite": {"all": "17C.111.205", "coverageBonus": "17C.111.225, Table 17C.111.205-3", "anglePlane": "17C.111.235(E), Table 17C.111.235-1", "housingTypes": "17C.111.115"}
+    },
+    "R2": {
+      "name": "Residential 2", "family": "Residential",
+      "heightFt": 40,
+      "setbacks": {"front": 10, "side": 5, "sideNarrow": 3, "streetSide": 5, "rear": 15},
+      "narrowLotFt": 40,
+      "coverage": 0.8, "coverageBonus": 0.9,
+      "maxFootprint": {"smallLotSqFt": 7000, "smallLot": 2450, "largeLotShare": 0.35},
+      "anglePlane": {"startFt": 25, "rise": 2, "run": 1},
+      "densityOver2Acres": 20,
+      "cite": {"all": "17C.111.205", "coverageBonus": "17C.111.225, Table 17C.111.205-3", "anglePlane": "17C.111.235(E), Table 17C.111.235-1"}
+    },
+    "RMF": {
+      "name": "Residential Multifamily", "family": "Residential",
+      "heightFt": 40, "heightFromLabel": true,
+      "setbacks": {"front": 10, "side": 5, "sideNarrow": 3, "streetSide": 5, "rear": 10},
+      "narrowLotFt": 40,
+      "coverage": 1,
+      "transition": {"fromZones": ["R1", "R2"], "startFt": 40, "rise": 2, "run": 1, "withinFt": 40},
+      "cite": {"all": "17C.111.205", "heightFromLabel": "17C.111.230", "transition": "17C.111.230"}
+    },
+    "RHD": {
+      "name": "Residential High Density", "family": "Residential",
+      "heightFt": 40, "heightFromLabel": true,
+      "setbacks": {"front": 10, "side": 5, "sideNarrow": 3, "streetSide": 5, "rear": 10},
+      "narrowLotFt": 40,
+      "coverage": 1,
+      "transition": {"fromZones": ["R1", "R2"], "startFt": 40, "rise": 2, "run": 1, "withinFt": 40},
+      "cite": {"all": "17C.111.205", "heightFromLabel": "17C.111.230", "transition": "17C.111.230"}
+    },
+    "CC1": {
+      "name": "Center and Corridor 1", "family": "Centers & Corridors",
+      "heightByCenter": {"NC": 55, "DC": 75, "CO": 75, "EC": 150},
+      "amenityBonusFt": 15, "amenityBonusCenters": ["NC", "DC", "CO"],
+      "setbacks": {"front": 0, "side": 0, "streetSide": 0, "rear": 0, "nextToR1R2": 10},
+      "coverage": 1, "mixedUse": true,
+      "transition": {"fromZones": ["R1", "R2"], "startFt": 40, "rise": 2, "run": 1, "withinFt": 150},
+      "cite": {"all": "17C.122.200", "amenityBonusFt": "17C.122.090", "transition": "17C.122.220"}
+    },
+    "CC2": {
+      "name": "Center and Corridor 2", "family": "Centers & Corridors",
+      "heightByCenter": {"NC": 55, "DC": 75, "CO": 75, "EC": 150},
+      "amenityBonusFt": 15, "amenityBonusCenters": ["NC", "DC", "CO"],
+      "setbacks": {"front": 0, "side": 0, "streetSide": 0, "rear": 0, "nextToR1R2": 10},
+      "coverage": 1, "mixedUse": true,
+      "transition": {"fromZones": ["R1", "R2"], "startFt": 40, "rise": 2, "run": 1, "withinFt": 150},
+      "cite": {"all": "17C.122.200", "amenityBonusFt": "17C.122.090", "transition": "17C.122.220"}
+    },
+    "CC4": {
+      "name": "Center and Corridor 4", "family": "Centers & Corridors",
+      "heightByCenter": {"NC": 55, "DC": 55, "CO": 55, "EC": 75},
+      "amenityBonusFt": 15, "amenityBonusCenters": ["NC", "DC", "CO"],
+      "setbacks": {"front": 0, "side": 0, "streetSide": 0, "rear": 0, "nextToR1R2": 10},
+      "coverage": 1, "mixedUse": true,
+      "transition": {"fromZones": ["R1", "R2"], "startFt": 40, "rise": 2, "run": 1, "withinFt": 150},
+      "cite": {"all": "17C.122.200", "amenityBonusFt": "17C.122.090", "transition": "17C.122.220"}
+    },
+    "NR": {"name": "Neighborhood Retail", "family": "Commercial & mixed use", "heightFt": 35},
+    "NMU": {"name": "Neighborhood Mixed Use", "family": "Commercial & mixed use", "heightFt": 40},
+    "O": {"name": "Office", "family": "Commercial & mixed use", "heightFt": 35},
+    "OR": {"name": "Office Retail", "family": "Commercial & mixed use", "heightFt": 35},
+    "CB": {"name": "Community Business", "family": "Commercial & mixed use", "heightFt": 55},
+    "GC": {"name": "General Commercial", "family": "Commercial & mixed use", "heightFt": 70},
+    "DTC": {
+      "name": "Downtown Core", "family": "Downtown",
+      "heightFt": null, "heightFromLabel": true,
+      "setbacks": {"front": 0, "side": 0, "streetSide": 0, "rear": 0, "nextToR": 10},
+      "coverage": 1, "mixedUse": true,
+      "cite": {"all": "Table 17C.124.210-1", "heightFromLabel": "17C.124.220"}
+    },
+    "DTG": {
+      "name": "Downtown General", "family": "Downtown",
+      "heightStories": 12, "heightFromLabel": true,
+      "setbacks": {"front": 0, "side": 0, "streetSide": 0, "rear": 0, "nextToR": 10},
+      "coverage": 1, "mixedUse": true,
+      "upperStepback": {"aboveStory": 7, "ft": 15},
+      "cite": {"all": "Table 17C.124.210-1", "heightFromLabel": "17C.124.220", "upperStepback": "17C.124.220"}
+    },
+    "DTU": {
+      "name": "Downtown University", "family": "Downtown",
+      "heightStories": 12,
+      "setbacks": {"front": 0, "side": 0, "streetSide": 0, "rear": 0, "nextToR": 10},
+      "coverage": 1, "mixedUse": true,
+      "upperStepback": {"aboveStory": 7, "ft": 15},
+      "cite": {"all": "Table 17C.124.210-1", "upperStepback": "17C.124.220"}
+    },
+    "DTS": {
+      "name": "Downtown South", "family": "Downtown",
+      "heightStories": 12,
+      "setbacks": {"front": 0, "side": 0, "streetSide": 0, "rear": 0, "nextToR": 10},
+      "coverage": 1, "mixedUse": true,
+      "upperStepback": {"aboveStory": 7, "ft": 15},
+      "cite": {"all": "Table 17C.124.210-1", "upperStepback": "17C.124.220"}
+    },
+    "LI": {
+      "name": "Light Industrial", "family": "Industrial",
+      "heightFt": 150, "heightFromLabel": true,
+      "setbacks": {"front": 0, "side": 0, "streetSide": 0, "rear": 0, "nextToR": 10},
+      "coverage": 1,
+      "homes": "limited",
+      "transition": {"fromZones": ["RA", "R1", "R2"], "startFt": 30, "rise": 1, "run": 2, "withinFt": 150},
+      "cite": {"all": "17C.130.210", "transition": "17C.130.220(C)", "homes": "17C.130.100, 17C.130.110 note 2"}
+    },
+    "HI": {
+      "name": "Heavy Industrial", "family": "Industrial",
+      "heightFt": 150, "heightFromLabel": true,
+      "setbacks": {"front": 0, "side": 0, "streetSide": 0, "rear": 0, "nextToR": 10},
+      "coverage": 1,
+      "homes": "limited",
+      "transition": {"fromZones": ["RA", "R1", "R2"], "startFt": 30, "rise": 1, "run": 2, "withinFt": 150},
+      "cite": {"all": "17C.130.210", "transition": "17C.130.220(C)", "homes": "17C.130.100, 17C.130.110 note 2"}
+    },
+    "CA1": {
+      "name": "Centers & Corridors (CA1)", "family": "Centers & Corridors",
+      "modeled": false,
+      "why": "Not yet matched to a code section; waiting on Anthony."
+    }
+  },
+  "commercial": {
+    "_about": "Shared by NR, NMU, O, OR, CB and GC (Table 17C.120.210-1). The map label's suffix (CB-55) sets the height (17C.120.220).",
+    "heightFromLabel": true,
+    "setbacks": {"front": 0, "side": 0, "streetSide": 0, "rear": 0, "nextToR": 10},
+    "coverage": 1, "mixedUse": true,
+    "transition": {"fromZones": ["R1", "R2"], "startFt": 40, "rise": 2, "run": 1, "withinFt": 150},
+    "cite": {"all": "Table 17C.120.210-1", "heightFromLabel": "17C.120.220", "transition": "17C.120.220"}
+  },
+  "allowedHeightSuffixes": {
+    "_about": "Heights the code lists for a map suffix. A label with any other suffix (RHD-35, RHD-70) still uses its suffix, since the map controls, but is flagged so a person can check it.",
+    "RMF": [40, 55, 75, 150], "RHD": [40, 55, 75, 150],
+    "NR": [40, 55, 75, 150], "NMU": [40, 55, 75, 150], "O": [40, 55, 75, 150], "OR": [40, 55, 75, 150], "CB": [40, 55, 75, 150], "GC": [40, 55, 75, 150],
+    "LI": [35, 40, 55, 70, 150], "HI": [35, 40, 55, 70, 150]
+  },
+  "overlays": {
+    "_about": "Overlay zones on the city's 'City Zoning Overlay' layer, and what each does to the envelope.",
+    "CC3": {"effect": "unknown", "why": "CC3 Overlay Zone; waiting on Anthony for how it changes the base zone."},
+    "N River": {"effect": "unknown", "why": "North River Overlay Zone; not yet read."},
+    "Adult": {"effect": "none", "why": "Use rules only."},
+    "Off-Street": {"effect": "none", "why": "No off-street parking required; no change to the envelope."}
+  },
+  "specialHeight": {
+    "_about": "Special height overlay districts (17C.170.110). Not on the city's overlay layer; mapping still needed.",
+    "St. John's Cathedral": {"maxStories": 3, "orElevationFt": 2240},
+    "Cliff Drive": {"maxStories": 3, "orElevationFt": 2150}
+  },
+  "bonusAreas": {
+    "_about": "Where R1 and R2 get the coverage bonus (17C.111.225): within half a mile of a major transit stop or a Center & Corridor zone (or with affordable housing, which the map can't know). The city publishes both buffers.",
+    "transit": "https://services.spokanegis.org/arcgis/rest/services/PublicData/Planning_WM_Dynamic/MapServer/44",
+    "centers": "https://services.spokanegis.org/arcgis/rest/services/PublicData/Planning_WM_Dynamic/MapServer/47"
+  },
+  "homes": {
+    "_about": "Turning floor area into a rough range of homes: residential floor area x efficiency / unit size (large unit for the low end, small for the high end).",
+    "efficiency": 0.8, "smallUnitSqFt": 650, "largeUnitSqFt": 1000
+  }
+}
