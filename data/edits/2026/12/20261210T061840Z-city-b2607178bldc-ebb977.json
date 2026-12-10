@@ -1,0 +1,19 @@
+{
+  "project": "city-b2607178bldc",
+  "permits": [
+    "B2607178BLDC",
+    "B2606838SEPA"
+  ],
+  "at": "2026-12-10T06:18:40Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "newsApproved": [
+      "https://spokanejournal.com/articles/18824-new-infill-housing-coming-to-south-hill"
+    ]
+  },
+  "was": {
+    "newsApproved": []
+  },
+  "unset": [],
+  "note": "Included news link: New infill housing targets public sector workers"
+}
