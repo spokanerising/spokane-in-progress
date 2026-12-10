@@ -175,5 +175,10 @@ for f in ("index.html", "stats.html", "about.html", "glossary.html", "privacy.ht
     check(text.count('href="/latest"') >= 2, f"{f}: Latest in the nav and the tab bar")
 pages = open(os.path.join(REPO, "pages.py"), encoding="utf-8").read()
 check('("Latest", "/latest")' in pages and 'data-tab="latest"' in pages, "project and area pages too")
+# The Zoning Atlas (issue 298): in the top menu on desktop; phones hide it with the rest of the menu (not in the tab bar).
+for f in ("index.html", "stats.html", "about.html", "glossary.html", "privacy.html", "404.html", "latest.html", "atlas.html", os.path.join("charts", "index.html")):
+    text = open(os.path.join(REPO, f), encoding="utf-8").read()
+    check(text.count('href="/atlas">Atlas</a>') + text.count('href="/atlas" aria-current="page">Atlas</a>') == 1 and 'data-tab="atlas"' not in text, f"{f}: Atlas in the top menu only")
+check('("Atlas", "/atlas")' in pages, "project and area pages' menu too")
 
 print(f"latest page: {ok} checks passed")
