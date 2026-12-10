@@ -21,6 +21,9 @@ rows = bf.acs_rows(acs)
 check([r["year"] for r in rows] == [2019, 2021], rows)
 check(rows[0] == {"year": 2019, "rentShare": 31.0, "rentShareMoe": 2.0, "vacancy": 2.5, "hhSize": 2.3}, rows[0])
 check(rows[1]["vacancy"] == 3.0, "for rent / (renters + for rent + rented, not moved in)")
+acs["2021"].update({"DP04_0005E": 5.1, "DP04_0005M": 1.4})
+check(bf.acs_rows(acs)[1]["vacancy"] == 5.1 and bf.acs_rows(acs)[1]["vacancyMoe"] == 1.4, "the published rate wins when there is one")
+del acs["2021"]["DP04_0005E"], acs["2021"]["DP04_0005M"]
 
 text = "RegionID,SizeRank,RegionName,RegionType,StateName,State,Metro,2024-11-30,2024-12-31\n" \
        "1,90,Spokane,city,WA,WA,Spokane,1400.6,\n2,95,Spokane Valley,city,WA,WA,Spokane,1500,1510\n3,9,Spokane,city,MO,MO,x,900,900\n"

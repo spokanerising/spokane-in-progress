@@ -2478,16 +2478,18 @@ function drawRenting() {
   }
   if (vac.length >= 5) {
     const last = vac[vac.length - 1], back = vac.find((r) => r.year >= last.year - 3) || vac[0];
-    const title = last.vacancy - back.vacancy >= 0.5
+    const moe = Math.max(last.vacancyMoe || 0, back.vacancyMoe || 0, 0.5), diff = last.vacancy - back.vacancy;
+    const title = diff > moe
       ? `Renters have more to choose from: ${one(last.vacancy)}% of Spokane’s rental homes were open for rent in ${last.year}, up from ${one(back.vacancy)}% in ${back.year}`
-      : `${one(last.vacancy)}% of Spokane’s rental homes were open for rent in ${last.year}, against ${one(back.vacancy)}% in ${back.year}`;
+      : Math.abs(diff) <= moe ? `${one(last.vacancy)}% of Spokane’s rental homes were open for rent in ${last.year}, about the same as in ${back.year}`
+        : `${one(last.vacancy)}% of Spokane’s rental homes were open for rent in ${last.year}, against ${one(back.vacancy)}% in ${back.year}`;
     linesFigure("vacancy", {
       slug: "rental-vacancy-rate", title, dek: "Rental vacancy rate, city of Spokane. Higher means more choice for renters, and more pressure on landlords to hold rents down",
-      note: `Homes empty and for rent, as a share of all rental homes (those rented, for rent, or rented but not yet moved into): the Census Bureau’s own measure. A survey estimate: changes of under a point may be noise.${missingYears(vac)}`,
-      source: `${ACS_SOURCE} (tables B25003 and B25004).`, gap: 1,
-      lines: [{ label: "Rental vacancy rate", color: () => CHART, pts: vac.map((r) => ({ x: r.year, y: r.vacancy, tip: `${r.year}: ${one(r.vacancy)}% of rental homes open for rent` })) }],
+      note: `Homes empty and for rent, as a share of all rental homes (those rented, for rent, or rented but not yet moved into): the Census Bureau’s own measure. A survey estimate${last.vacancyMoe != null ? `, with a margin of error of about ±${one(last.vacancyMoe)} points in ${last.year}` : ""}: small changes may be noise.${missingYears(vac)}`,
+      source: `${ACS_SOURCE} (data profile DP04).`, gap: 1,
+      lines: [{ label: "Rental vacancy rate", color: () => CHART, pts: vac.map((r) => ({ x: r.year, y: r.vacancy, tip: `${r.year}: ${one(r.vacancy)}% of rental homes open for rent${r.vacancyMoe != null ? ` (±${one(r.vacancyMoe)})` : ""}` })) }],
       ticks: yearTicks(vac), yFmt: (v) => `${v}%`, endFmt: (v) => `${one(v)}%`, zero: true,
-      csv: { rows: vac, columns: [{ label: "year", value: (r) => r.year }, { label: "rental_vacancy_rate_pct", value: (r) => r.vacancy }] },
+      csv: { rows: vac, columns: [{ label: "year", value: (r) => r.year }, { label: "rental_vacancy_rate_pct", value: (r) => r.vacancy }, { label: "margin_of_error", value: (r) => r.vacancyMoe ?? "" }] },
     }, ["Year", "Rental vacancy rate"], vac.map((r) => [String(r.year), `${one(r.vacancy)}%`]));
     any = true;
   }
