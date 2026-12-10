@@ -286,7 +286,9 @@
    "units": 2
   },
   "city-b2404320bldc": {
-   "docs": [],
+   "docs": [
+    "https://static.spokanecity.org/documents/projects/five-mile-spokane-preliminary-short-plat/five-mile-preliminary-short-plat-decision.pdf"
+   ],
    "permits": {
     "B2404320BLDC": "Issued Extended",
     "B2404321BLDC": "Issued Extended",
@@ -1630,7 +1632,9 @@
    "units": 4
   },
   "city-b2609293bldr": {
-   "docs": [],
+   "docs": [
+    "https://static.spokanecity.org/documents/projects/decatur-townhomes-preliminary-short-plat/decatur-townhomes-preliminary-short-plat-staff-report-and-decision.pdf"
+   ],
    "permits": {
     "B2609293BLDR": "Issued"
    },
