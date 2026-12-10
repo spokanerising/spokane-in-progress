@@ -47,6 +47,21 @@
   {
    "date": "2026-12-10",
    "detected": true,
+   "from": 2,
+   "homes": 1,
+   "id": "homes:plat-wolf:2026-12-10",
+   "kind": "homes",
+   "name": "1611 N Adams St",
+   "neighborhood": "West Central",
+   "project": "plat-wolf",
+   "source": "city",
+   "stage": "Applied",
+   "text": "The city’s records now show one home for 1611 N Adams St in West Central, down from two.",
+   "to": 1
+  },
+  {
+   "date": "2026-12-10",
+   "detected": true,
    "from": 1,
    "homes": 2,
    "id": "homes:plat-siaz:2026-12-10",
@@ -58,6 +73,21 @@
    "stage": "Approved",
    "text": "The city’s records now show two homes for 1107 S Greene St in Lincoln Heights, up from one.",
    "to": 2
+  },
+  {
+   "date": "2026-12-10",
+   "detected": true,
+   "from": 2,
+   "homes": 1,
+   "id": "homes:plat-siaz:2026-12-10",
+   "kind": "homes",
+   "name": "1107 S Greene St",
+   "neighborhood": "Lincoln Heights",
+   "project": "plat-siaz",
+   "source": "city",
+   "stage": "Approved",
+   "text": "The city’s records now show one home for 1107 S Greene St in Lincoln Heights, down from two.",
+   "to": 1
   },
   {
    "date": "2026-12-10",
@@ -77,6 +107,21 @@
   {
    "date": "2026-12-10",
    "detected": true,
+   "from": 2,
+   "homes": 1,
+   "id": "homes:plat-palazzo-addition:2026-12-10",
+   "kind": "homes",
+   "name": "1707 N Stone St",
+   "neighborhood": "Chief Garry Park",
+   "project": "plat-palazzo-addition",
+   "source": "city",
+   "stage": "Applied",
+   "text": "The city’s records now show one home for 1707 N Stone St in Chief Garry Park, down from two.",
+   "to": 1
+  },
+  {
+   "date": "2026-12-10",
+   "detected": true,
    "from": 1,
    "homes": 2,
    "id": "homes:plat-minnehaha-park-homes:2026-12-10",
@@ -88,6 +133,21 @@
    "stage": "Applied",
    "text": "The city’s records now show two homes for Minnehaha Park Homes in Minnehaha, up from one.",
    "to": 2
+  },
+  {
+   "date": "2026-12-10",
+   "detected": true,
+   "from": 2,
+   "homes": 1,
+   "id": "homes:plat-minnehaha-park-homes:2026-12-10",
+   "kind": "homes",
+   "name": "Minnehaha Park Homes",
+   "neighborhood": "Minnehaha",
+   "project": "plat-minnehaha-park-homes",
+   "source": "city",
+   "stage": "Applied",
+   "text": "The city’s records now show one home for Minnehaha Park Homes in Minnehaha, down from two.",
+   "to": 1
   },
   {
    "date": "2026-12-10",
@@ -107,6 +167,21 @@
   {
    "date": "2026-12-10",
    "detected": true,
+   "from": 2,
+   "homes": 1,
+   "id": "homes:plat-locarno:2026-12-10",
+   "kind": "homes",
+   "name": "1203 S Crestline St",
+   "neighborhood": "Lincoln Heights",
+   "project": "plat-locarno",
+   "source": "city",
+   "stage": "Applied",
+   "text": "The city’s records now show one home for 1203 S Crestline St in Lincoln Heights, down from two.",
+   "to": 1
+  },
+  {
+   "date": "2026-12-10",
+   "detected": true,
    "from": 1,
    "homes": 2,
    "id": "homes:plat-lincoln-sinto:2026-12-10",
@@ -118,6 +193,21 @@
    "stage": "Approved",
    "text": "The city’s records now show two homes for 1404 N Lincoln St in Emerson/Garfield, up from one.",
    "to": 2
+  },
+  {
+   "date": "2026-12-10",
+   "detected": true,
+   "from": 2,
+   "homes": 1,
+   "id": "homes:plat-lincoln-sinto:2026-12-10",
+   "kind": "homes",
+   "name": "1404 N Lincoln St",
+   "neighborhood": "Emerson/Garfield",
+   "project": "plat-lincoln-sinto",
+   "source": "city",
+   "stage": "Approved",
+   "text": "The city’s records now show one home for 1404 N Lincoln St in Emerson/Garfield, down from two.",
+   "to": 1
   },
   {
    "date": "2026-12-10",
@@ -137,6 +227,21 @@
   {
    "date": "2026-12-10",
    "detected": true,
+   "from": 2,
+   "homes": 1,
+   "id": "homes:plat-kahrimanovic:2026-12-10",
+   "kind": "homes",
+   "name": "4216 E 23rd Ave",
+   "neighborhood": "Lincoln Heights",
+   "project": "plat-kahrimanovic",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "The city’s records now show one home for 4216 E 23rd Ave in Lincoln Heights, down from two.",
+   "to": 1
+  },
+  {
+   "date": "2026-12-10",
+   "detected": true,
    "from": 1,
    "homes": 2,
    "id": "homes:plat-emanuel-unit-lot:2026-12-10",
@@ -148,6 +253,21 @@
    "stage": "Under Construction",
    "text": "The city’s records now show two homes for Emanuel Unit Lot in Lincoln Heights, up from one.",
    "to": 2
+  },
+  {
+   "date": "2026-12-10",
+   "detected": true,
+   "from": 2,
+   "homes": 1,
+   "id": "homes:plat-emanuel-unit-lot:2026-12-10",
+   "kind": "homes",
+   "name": "Emanuel Unit Lot",
+   "neighborhood": "Lincoln Heights",
+   "project": "plat-emanuel-unit-lot",
+   "source": "city",
+   "stage": "Complete",
+   "text": "The city’s records now show one home for Emanuel Unit Lot in Lincoln Heights, down from two.",
+   "to": 1
   },
   {
    "date": "2026-12-10",
@@ -167,6 +287,21 @@
   {
    "date": "2026-12-10",
    "detected": true,
+   "from": 2,
+   "homes": 1,
+   "id": "homes:plat-dziubenko:2026-12-10",
+   "kind": "homes",
+   "name": "3986 S Trainor Rd",
+   "neighborhood": "Grandview/Thorpe",
+   "project": "plat-dziubenko",
+   "source": "city",
+   "stage": "Applied",
+   "text": "The city’s records now show one home for 3986 S Trainor Rd in Grandview/Thorpe, down from two.",
+   "to": 1
+  },
+  {
+   "date": "2026-12-10",
+   "detected": true,
    "from": 1,
    "homes": 2,
    "id": "homes:plat-courtland-avenue:2026-12-10",
@@ -178,6 +313,21 @@
    "stage": "Approved",
    "text": "The city’s records now show two homes for Courtland Avenue in Bemiss, up from one.",
    "to": 2
+  },
+  {
+   "date": "2026-12-10",
+   "detected": true,
+   "from": 2,
+   "homes": 1,
+   "id": "homes:plat-courtland-avenue:2026-12-10",
+   "kind": "homes",
+   "name": "Courtland Avenue",
+   "neighborhood": "Bemiss",
+   "project": "plat-courtland-avenue",
+   "source": "city",
+   "stage": "Approved",
+   "text": "The city’s records now show one home for Courtland Avenue in Bemiss, down from two.",
+   "to": 1
   },
   {
    "date": "2026-12-10",
@@ -197,6 +347,21 @@
   {
    "date": "2026-12-10",
    "detected": true,
+   "from": 2,
+   "homes": 1,
+   "id": "homes:plat-cornerstone:2026-12-10",
+   "kind": "homes",
+   "name": "1324 W Dalton Ave",
+   "neighborhood": "Emerson/Garfield",
+   "project": "plat-cornerstone",
+   "source": "city",
+   "stage": "Applied",
+   "text": "The city’s records now show one home for 1324 W Dalton Ave in Emerson/Garfield, down from two.",
+   "to": 1
+  },
+  {
+   "date": "2026-12-10",
+   "detected": true,
    "from": 1,
    "homes": 2,
    "id": "homes:plat-chebotarev:2026-12-10",
@@ -212,6 +377,21 @@
   {
    "date": "2026-12-10",
    "detected": true,
+   "from": 2,
+   "homes": 1,
+   "id": "homes:plat-chebotarev:2026-12-10",
+   "kind": "homes",
+   "name": "6206 N Smith St",
+   "neighborhood": "Hillyard",
+   "project": "plat-chebotarev",
+   "source": "city",
+   "stage": "Complete",
+   "text": "The city’s records now show one home for 6206 N Smith St in Hillyard, down from two.",
+   "to": 1
+  },
+  {
+   "date": "2026-12-10",
+   "detected": true,
    "from": 1,
    "homes": 2,
    "id": "homes:plat-bond:2026-12-10",
@@ -223,6 +403,21 @@
    "stage": "Approved",
    "text": "The city’s records now show two homes for 1215 E Christmas Tree Ln in Rockwood, up from one.",
    "to": 2
+  },
+  {
+   "date": "2026-12-10",
+   "detected": true,
+   "from": 2,
+   "homes": 1,
+   "id": "homes:plat-bond:2026-12-10",
+   "kind": "homes",
+   "name": "1215 E Christmas Tree Ln",
+   "neighborhood": "Rockwood",
+   "project": "plat-bond",
+   "source": "city",
+   "stage": "Approved",
+   "text": "The city’s records now show one home for 1215 E Christmas Tree Ln in Rockwood, down from two.",
+   "to": 1
   },
   {
    "date": "2026-12-10",
@@ -257,6 +452,21 @@
   {
    "date": "2026-12-10",
    "detected": true,
+   "from": 2,
+   "homes": 1,
+   "id": "homes:plat-ah-land:2026-12-10",
+   "kind": "homes",
+   "name": "1728 W Buckeye Ave",
+   "neighborhood": "Emerson/Garfield",
+   "project": "plat-ah-land",
+   "source": "city",
+   "stage": "Applied",
+   "text": "The city’s records now show one home for 1728 W Buckeye Ave in Emerson/Garfield, down from two.",
+   "to": 1
+  },
+  {
+   "date": "2026-12-10",
+   "detected": true,
    "from": 1,
    "homes": 2,
    "id": "homes:plat-ah-land-sp:2026-12-10",
@@ -272,6 +482,21 @@
   {
    "date": "2026-12-10",
    "detected": true,
+   "from": 2,
+   "homes": 1,
+   "id": "homes:plat-ah-land-sp:2026-12-10",
+   "kind": "homes",
+   "name": "1729 W Grace Ave",
+   "neighborhood": "Emerson/Garfield",
+   "project": "plat-ah-land-sp",
+   "source": "city",
+   "stage": "Applied",
+   "text": "The city’s records now show one home for 1729 W Grace Ave in Emerson/Garfield, down from two.",
+   "to": 1
+  },
+  {
+   "date": "2026-12-10",
+   "detected": true,
    "from": 1,
    "homes": 2,
    "id": "homes:plat-15th-avenue:2026-12-10",
@@ -283,6 +508,47 @@
    "stage": "Approved",
    "text": "The city’s records now show two homes for 15th Avenue in Lincoln Heights, up from one.",
    "to": 2
+  },
+  {
+   "date": "2026-12-10",
+   "detected": true,
+   "from": 2,
+   "homes": 1,
+   "id": "homes:plat-15th-avenue:2026-12-10",
+   "kind": "homes",
+   "name": "15th Avenue",
+   "neighborhood": "Lincoln Heights",
+   "project": "plat-15th-avenue",
+   "source": "city",
+   "stage": "Approved",
+   "text": "The city’s records now show one home for 15th Avenue in Lincoln Heights, down from two.",
+   "to": 1
+  },
+  {
+   "date": "2026-12-10",
+   "detected": true,
+   "homes": 1,
+   "id": "finished:plat-emanuel-unit-lot:2026-12-10",
+   "kind": "finished",
+   "name": "Emanuel Unit Lot",
+   "neighborhood": "Lincoln Heights",
+   "project": "plat-emanuel-unit-lot",
+   "source": "city",
+   "stage": "Complete",
+   "text": "Construction finished on Emanuel Unit Lot, one home in Lincoln Heights."
+  },
+  {
+   "date": "2026-12-10",
+   "detected": true,
+   "homes": 1,
+   "id": "finished:plat-chebotarev:2026-12-10",
+   "kind": "finished",
+   "name": "6206 N Smith St",
+   "neighborhood": "Hillyard",
+   "project": "plat-chebotarev",
+   "source": "city",
+   "stage": "Complete",
+   "text": "Construction finished on 6206 N Smith St, one home in Hillyard."
   },
   {
    "date": "2026-12-08",
@@ -324,112 +590,7 @@
    "text": "Construction finished on 6206 N Smith St, one home in Hillyard."
   }
  ],
- "pending": {
-  "plat-15th-avenue": {
-   "units": {
-    "seen": "2026-12-10",
-    "value": 1
-   }
-  },
-  "plat-ah-land": {
-   "units": {
-    "seen": "2026-12-10",
-    "value": 1
-   }
-  },
-  "plat-ah-land-sp": {
-   "units": {
-    "seen": "2026-12-10",
-    "value": 1
-   }
-  },
-  "plat-bond": {
-   "units": {
-    "seen": "2026-12-10",
-    "value": 1
-   }
-  },
-  "plat-chebotarev": {
-   "status": {
-    "seen": "2026-12-10",
-    "value": "Complete"
-   },
-   "units": {
-    "seen": "2026-12-10",
-    "value": 1
-   }
-  },
-  "plat-cornerstone": {
-   "units": {
-    "seen": "2026-12-10",
-    "value": 1
-   }
-  },
-  "plat-courtland-avenue": {
-   "units": {
-    "seen": "2026-12-10",
-    "value": 1
-   }
-  },
-  "plat-dziubenko": {
-   "units": {
-    "seen": "2026-12-10",
-    "value": 1
-   }
-  },
-  "plat-emanuel-unit-lot": {
-   "status": {
-    "seen": "2026-12-10",
-    "value": "Complete"
-   },
-   "units": {
-    "seen": "2026-12-10",
-    "value": 1
-   }
-  },
-  "plat-kahrimanovic": {
-   "units": {
-    "seen": "2026-12-10",
-    "value": 1
-   }
-  },
-  "plat-lincoln-sinto": {
-   "units": {
-    "seen": "2026-12-10",
-    "value": 1
-   }
-  },
-  "plat-locarno": {
-   "units": {
-    "seen": "2026-12-10",
-    "value": 1
-   }
-  },
-  "plat-minnehaha-park-homes": {
-   "units": {
-    "seen": "2026-12-10",
-    "value": 1
-   }
-  },
-  "plat-palazzo-addition": {
-   "units": {
-    "seen": "2026-12-10",
-    "value": 1
-   }
-  },
-  "plat-siaz": {
-   "units": {
-    "seen": "2026-12-10",
-    "value": 1
-   }
-  },
-  "plat-wolf": {
-   "units": {
-    "seen": "2026-12-10",
-    "value": 1
-   }
-  }
- },
+ "pending": {},
  "since": "2026-12-06",
  "snapshot": {
   "city-b21m0114pdev": {
@@ -2531,7 +2692,7 @@
    "permits": {},
    "stalledFrom": "",
    "status": "Approved",
-   "units": 2
+   "units": 1
   },
   "plat-21st-avenue": {
    "docs": [],
@@ -2582,14 +2743,14 @@
    "permits": {},
    "stalledFrom": "",
    "status": "Applied",
-   "units": 2
+   "units": 1
   },
   "plat-ah-land-sp": {
    "docs": [],
    "permits": {},
    "stalledFrom": "",
    "status": "Applied",
-   "units": 2
+   "units": 1
   },
   "plat-atlantic-cottages-unit-lot-subdivision": {
    "docs": [],
@@ -2612,7 +2773,7 @@
    "permits": {},
    "stalledFrom": "",
    "status": "Approved",
-   "units": 2
+   "units": 1
   },
   "plat-chebotarev": {
    "docs": [],
@@ -2620,8 +2781,8 @@
     "B2402977BLDR": "CO Final"
    },
    "stalledFrom": "",
-   "status": "Under Construction",
-   "units": 2
+   "status": "Complete",
+   "units": 1
   },
   "plat-chernioglo-2nd-addition": {
    "docs": [],
@@ -2642,7 +2803,7 @@
    "permits": {},
    "stalledFrom": "",
    "status": "Applied",
-   "units": 2
+   "units": 1
   },
   "plat-costello": {
    "docs": [],
@@ -2658,7 +2819,7 @@
    "permits": {},
    "stalledFrom": "",
    "status": "Approved",
-   "units": 2
+   "units": 1
   },
   "plat-crown-ave-townhomes": {
    "docs": [],
@@ -2688,7 +2849,7 @@
    "permits": {},
    "stalledFrom": "",
    "status": "Applied",
-   "units": 2
+   "units": 1
   },
   "plat-east-5th-ave-townhomes": {
    "docs": [],
@@ -2703,8 +2864,8 @@
     "B2412743BLDR": "CO Final"
    },
    "stalledFrom": "",
-   "status": "Under Construction",
-   "units": 2
+   "status": "Complete",
+   "units": 1
   },
   "plat-garland-avenue": {
    "docs": [],
@@ -2739,7 +2900,7 @@
    },
    "stalledFrom": "",
    "status": "Under Construction",
-   "units": 2
+   "units": 1
   },
   "plat-lacrosse-townhomes": {
    "docs": [],
@@ -2760,7 +2921,7 @@
    "permits": {},
    "stalledFrom": "",
    "status": "Approved",
-   "units": 2
+   "units": 1
   },
   "plat-lincoln-street-subdivision": {
    "docs": [],
@@ -2788,7 +2949,7 @@
    "permits": {},
    "stalledFrom": "",
    "status": "Applied",
-   "units": 2
+   "units": 1
   },
   "plat-luxury-townhomes": {
    "docs": [],
@@ -2802,7 +2963,7 @@
    "permits": {},
    "stalledFrom": "",
    "status": "Applied",
-   "units": 2
+   "units": 1
   },
   "plat-oakbridge-subdivision": {
    "docs": [],
@@ -2816,7 +2977,7 @@
    "permits": {},
    "stalledFrom": "",
    "status": "Applied",
-   "units": 2
+   "units": 1
   },
   "plat-primrose-lane": {
    "docs": [],
@@ -2880,7 +3041,7 @@
    "permits": {},
    "stalledFrom": "",
    "status": "Approved",
-   "units": 2
+   "units": 1
   },
   "plat-south-hill-townhomes-on-34th-ave": {
    "docs": [],
@@ -2957,7 +3118,7 @@
    "permits": {},
    "stalledFrom": "",
    "status": "Applied",
-   "units": 2
+   "units": 1
   }
  }
 }

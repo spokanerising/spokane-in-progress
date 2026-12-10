@@ -327,6 +327,34 @@
    "to": 2
   },
   {
+   "context": "Finished 2 years and 4 months after its first permit was filed.",
+   "date": "2026-12-10",
+   "detected": true,
+   "homes": 1,
+   "id": "finished:plat-emanuel-unit-lot:2026-12-10",
+   "kind": "finished",
+   "name": "Emanuel Unit Lot",
+   "neighborhood": "Lincoln Heights",
+   "project": "plat-emanuel-unit-lot",
+   "source": "city",
+   "stage": "Complete",
+   "text": "Construction finished on Emanuel Unit Lot, one home in Lincoln Heights."
+  },
+  {
+   "context": "Finished 2 years and 9 months after its first permit was filed.",
+   "date": "2026-12-10",
+   "detected": true,
+   "homes": 1,
+   "id": "finished:plat-chebotarev:2026-12-10",
+   "kind": "finished",
+   "name": "6206 N Smith St",
+   "neighborhood": "Hillyard",
+   "project": "plat-chebotarev",
+   "source": "city",
+   "stage": "Complete",
+   "text": "Construction finished on 6206 N Smith St, one home in Hillyard."
+  },
+  {
    "context": "Finished 4 years and a month after its first permit was filed.",
    "date": "2026-12-08",
    "detected": true,
@@ -3606,7 +3634,7 @@
   "covered": 4,
   "days": 28,
   "filed": 12,
-  "finished": 50,
+  "finished": 52,
   "from": "2026-11-13",
   "permitted": 47,
   "proposals": 3,
@@ -3663,7 +3691,7 @@
     "month": "2026-12"
    }
   ],
-  "finished": 50,
+  "finished": 52,
   "from": "2026-12-04",
   "permitted": 14,
   "proposals": 1,

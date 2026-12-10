@@ -2,7 +2,7 @@
 
 What the Latest page (issue 242) would show for the last 30 days. Nothing on the site reads this yet.
 
-Watching since 2026-12-06. 38 posts.
+Watching since 2026-12-06. 40 posts.
 
 - 2026-12-10 (noticed) · issued · Seven building permits issued for Strong Rd, 12 homes in Five Mile Prairie.
 - 2026-12-10 (noticed) · issued · Two building permits issued for Lincoln Street Subdivision, two homes in North Hill.
@@ -23,6 +23,8 @@ Watching since 2026-12-06. 38 posts.
 - 2026-12-10 (noticed) · homes · The city’s records now show two homes for 1728 W Buckeye Ave in Emerson/Garfield, up from one.
 - 2026-12-10 (noticed) · homes · The city’s records now show two homes for 1729 W Grace Ave in Emerson/Garfield, up from one.
 - 2026-12-10 (noticed) · homes · The city’s records now show two homes for 15th Avenue in Lincoln Heights, up from one.
+- 2026-12-10 (noticed) · finished · Construction finished on Emanuel Unit Lot, one home in Lincoln Heights.
+- 2026-12-10 (noticed) · finished · Construction finished on 6206 N Smith St, one home in Hillyard.
 - 2026-12-08 (noticed) · finished · Construction finished on Redband Multifamily Buildings C & D, 48 homes in West Hills.
 - 2026-12-07 · predev · Pre-development conference filed for Montgomery Ave Duplex, two homes in Emerson/Garfield.
 - 2026-12-07 (noticed) · finished · Construction finished on Emanuel Unit Lot, one home in Lincoln Heights.
