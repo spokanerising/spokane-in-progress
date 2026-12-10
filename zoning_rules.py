@@ -9,7 +9,8 @@ DTG-100) into one flat set of rules the capacity build can use:
     rules["flags"]      -> []   (anything a person should check)
 
 The label wins over the layer's Height field, which is stale in places
-(it says 35 for plain RMF; the code has no 35-ft RMF since 2024).
+(it says 35 for plain RMF; the code has no 35-ft RMF since 2024). Where the
+label's own number isn't one the code lists, the code wins.
 """
 import json, os, re
 
@@ -67,9 +68,14 @@ def resolve(label, center=None, data=None):
         if not rules.get("heightFromLabel"):
             rules["flags"].append(f"{code} doesn't take a height suffix in the code, but the map says {label}")
         allowed = data["allowedHeightSuffixes"].get(code)
+        if allowed and zone.get("heightFt"):
+            allowed = sorted(set(allowed) | {zone["heightFt"]})   # the zone's own table height counts too
+        height = suffixFt
         if allowed and suffixFt not in allowed:
-            rules["flags"].append(f"{suffixFt} ft isn't one of the code's listed heights for {code} ({', '.join(map(str, allowed))})")
-        rules["heightFt"] = suffixFt
+            # The code wins over the map: take the next height the code lists.
+            height = min([a for a in allowed if a >= suffixFt] or [max(allowed)])
+            rules["flags"].append(f"map says {label}; {suffixFt} ft isn't a height the code lists for {code}, so using {height} ft")
+        rules["heightFt"] = height
         rules.pop("heightStories", None)
     elif "heightByCenter" in zone:
         c = (labelCenter or (center or "").strip().upper() or None)

@@ -3,6 +3,7 @@
   "checked": "2026-12-09",
   "source": "Spokane Municipal Code, Title 17C, https://my.spokanecity.org/smc/?Title=17C",
   "storyFt": 10,
+  "_downtown": "Downtown zones without a height on the map have no practical limit: 12 stories plus bonus stories, and affordable housing has none (17C.124.220). heightFt null means no limit; the capacity page has to pick a display cap.",
   "_storyFt": "Assumed floor-to-floor height used to turn a height limit into floors. Ground floors in mixed-use zones use groundStoryFt.",
   "groundStoryFt": 14,
   "zones": {
@@ -97,27 +98,27 @@
     },
     "DTG": {
       "name": "Downtown General", "family": "Downtown",
-      "heightStories": 12, "heightFromLabel": true,
+      "heightFt": null, "baseStories": 12, "heightFromLabel": true,
       "setbacks": {"front": 0, "side": 0, "streetSide": 0, "rear": 0, "nextToR": 10},
       "coverage": 1, "mixedUse": true,
       "upperStepback": {"aboveStory": 7, "ft": 15},
-      "cite": {"all": "Table 17C.124.210-1", "heightFromLabel": "17C.124.220", "upperStepback": "17C.124.220"}
+      "cite": {"all": "Table 17C.124.210-1", "heightFromLabel": "17C.124.220", "upperStepback": "17C.124.220", "heightFt": "17C.124.220 (bonus stories; affordable housing has no height limit)"}
     },
     "DTU": {
       "name": "Downtown University", "family": "Downtown",
-      "heightStories": 12,
+      "heightFt": null, "baseStories": 12,
       "setbacks": {"front": 0, "side": 0, "streetSide": 0, "rear": 0, "nextToR": 10},
       "coverage": 1, "mixedUse": true,
       "upperStepback": {"aboveStory": 7, "ft": 15},
-      "cite": {"all": "Table 17C.124.210-1", "upperStepback": "17C.124.220"}
+      "cite": {"all": "Table 17C.124.210-1", "upperStepback": "17C.124.220", "heightFt": "17C.124.220 (bonus stories; affordable housing has no height limit)"}
     },
     "DTS": {
       "name": "Downtown South", "family": "Downtown",
-      "heightStories": 12,
+      "heightFt": null, "baseStories": 12,
       "setbacks": {"front": 0, "side": 0, "streetSide": 0, "rear": 0, "nextToR": 10},
       "coverage": 1, "mixedUse": true,
       "upperStepback": {"aboveStory": 7, "ft": 15},
-      "cite": {"all": "Table 17C.124.210-1", "upperStepback": "17C.124.220"}
+      "cite": {"all": "Table 17C.124.210-1", "upperStepback": "17C.124.220", "heightFt": "17C.124.220 (bonus stories; affordable housing has no height limit)"}
     },
     "LI": {
       "name": "Light Industrial", "family": "Industrial",
@@ -138,9 +139,12 @@
       "cite": {"all": "17C.130.210", "transition": "17C.130.220(C)", "homes": "17C.130.100, 17C.130.110 note 2"}
     },
     "CA1": {
-      "name": "Centers & Corridors (CA1)", "family": "Centers & Corridors",
-      "modeled": false,
-      "why": "Not yet matched to a code section; waiting on Anthony."
+      "name": "North Hamilton form-based zone (CA1)", "family": "Centers & Corridors",
+      "heightFt": 75,
+      "setbacks": {"front": 0, "side": 0, "streetSide": 0, "rear": 0, "nextToRMF": 5},
+      "maxFrontSetback": 15,
+      "coverage": 1, "mixedUse": true,
+      "cite": {"all": "Table 17C.123.030-1"}
     }
   },
   "commercial": {
@@ -152,14 +156,14 @@
     "cite": {"all": "Table 17C.120.210-1", "heightFromLabel": "17C.120.220", "transition": "17C.120.220"}
   },
   "allowedHeightSuffixes": {
-    "_about": "Heights the code lists for a map suffix. A label with any other suffix (RHD-35, RHD-70) still uses its suffix, since the map controls, but is flagged so a person can check it.",
+    "_about": "Heights the code lists for a map suffix. The code wins over the map (Anthony, Dec 9, 2026): a label with any other suffix (RHD-35, RHD-70, left from before the 2024 changes) takes the next listed height up, and is flagged. The zone's own table height (NR 35, GC 70) also counts as listed.",
     "RMF": [40, 55, 75, 150], "RHD": [40, 55, 75, 150],
     "NR": [40, 55, 75, 150], "NMU": [40, 55, 75, 150], "O": [40, 55, 75, 150], "OR": [40, 55, 75, 150], "CB": [40, 55, 75, 150], "GC": [40, 55, 75, 150],
     "LI": [35, 40, 55, 70, 150], "HI": [35, 40, 55, 70, 150]
   },
   "overlays": {
     "_about": "Overlay zones on the city's 'City Zoning Overlay' layer, and what each does to the envelope.",
-    "CC3": {"effect": "unknown", "why": "CC3 Overlay Zone; waiting on Anthony for how it changes the base zone."},
+    "CC3": {"effect": "stricter", "why": "Centers and Corridors overlay: where it and the base zone differ, the stricter rule applies (Anthony, Dec 9, 2026). CC3 isn't in Table 17C.122.200-2, so its numbers still need reading."},
     "N River": {"effect": "unknown", "why": "North River Overlay Zone; not yet read."},
     "Adult": {"effect": "none", "why": "Use rules only."},
     "Off-Street": {"effect": "none", "why": "No off-street parking required; no change to the envelope."}
