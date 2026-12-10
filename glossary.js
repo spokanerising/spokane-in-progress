@@ -200,13 +200,24 @@
       jumps.innerHTML = data.groups.map((g) =>
         `<li><a href="#${esc(g.id)}">${esc(g.title)}</a> <span>${g.terms.length}</span></li>`).join("");
     }
-    box.innerHTML = data.groups.map((g) => `
+    // The contents (toc.js): each group, numbered, with its terms.
+    const toc = document.getElementById("toc-list");
+    if (toc) {
+      toc.innerHTML = data.groups.map((g, i) =>
+        `<li data-sec="${esc(g.id)}"><a href="#${esc(g.id)}"><b>${i + 1}</b>${esc(g.title)}</a><ol>${
+          g.terms.map((t) => `<li><a href="#g-${esc(t.id)}">${esc(t.term)}</a></li>`).join("")}</ol></li>`).join("");
+    }
+    box.innerHTML = data.groups.map((g, i) => `
       <section class="section" aria-labelledby="${esc(g.id)}">
-        <h2 class="section__hed" id="${esc(g.id)}">${esc(g.title)}</h2>
+        <h2 class="section__hed" id="${esc(g.id)}"><span class="section__num" aria-hidden="true">${i + 1}</span>${esc(g.title)}</h2>
         <dl class="deflist deflist--gloss">${g.terms.map((t) =>
           `<dt id="g-${esc(t.id)}">${esc(t.term)}</dt><dd>${entry(t)}</dd>`).join("")}</dl>
       </section>`).join("");
     filter(box);
+    if (toc && window.Toc) {
+      Toc.init({ under: document.querySelector(".tocbar"), reveal: box, carry: document.querySelector(".glossfind"),
+        home: document.querySelector(".jumps"), slot: document.querySelector(".toc__find") });
+    }
     // Arriving from a link to a term or group: the target exists only now.
     // Later jumps within the page highlight the term they land on.
     const mark = (scroll) => {
@@ -291,6 +302,7 @@
         });
         sec.hidden = !any;
       });
+      if (window.Toc) Toc.update();
       if (note) note.textContent = words.length ? (shown ? `${shown} of ${total} terms` : "No terms match.") : "";
     };
     input.addEventListener("input", run);

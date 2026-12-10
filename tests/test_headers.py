@@ -30,7 +30,7 @@ FETCHED = {"tiles.openfreemap.org", "services.spokanegis.org", "nominatim.openst
 SCRIPTED = {"challenges.cloudflare.com"}
 LINKS = {"bsky.app", "cp.spokanecounty.org", "www.esri.com", "www.google.com", "www.linkedin.com", "www.reddit.com", "x.com"}
 seen = set()
-for f in ["app.js", "stats.js", "share.js", "glossary.js", "install.js", "numbers.js", "editor.js", "about.js", "sw.js", "oops.js", "page.js", "merge-panel.js", "theme.js", "chartdata.js", "chart-builder.js", "suggest.js"]:
+for f in ["app.js", "stats.js", "toc.js", "share.js", "glossary.js", "install.js", "numbers.js", "editor.js", "about.js", "sw.js", "oops.js", "page.js", "merge-panel.js", "theme.js", "chartdata.js", "chart-builder.js", "suggest.js"]:
     seen |= set(re.findall(r"https://([a-z0-9.-]+)", open(os.path.join(REPO, f), encoding="utf-8").read()))
 new = seen - FETCHED - LINKS - SCRIPTED
 check(not new, f"a script uses a new outside site: {sorted(new)}. If it fetches from it, add it to connect-src in _headers (and FETCHED here); if it only links to it, add it to LINKS")

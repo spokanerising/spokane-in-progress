@@ -36,7 +36,7 @@
 <link href="styles.css" rel="stylesheet">
 <!--pre:ld-glossary--><!--/pre:ld-glossary-->
 </head>
-<body class="page">
+<body class="page tocpage">
 
 <header class="masthead masthead--page">
   <div class="masthead__page">
@@ -57,6 +57,15 @@
   </div>
 </header>
 
+  <!-- The contents (Dec 2026, like Stats; toc.js). A sidebar on wide screens
+       that holds the search box; narrower, it opens from the bar that names
+       the group you're in. glossary.js fills the list. -->
+  <aside class="toc" id="toc" aria-label="On this page">
+    <div class="toc__find"></div>
+    <p class="toc__hed">Terms</p>
+    <ol id="toc-list"></ol>
+  </aside>
+
 <main class="article">
   <p class="kicker">Glossary</p>
   <h1 class="article__hed">The words on this map, in plain English</h1>
@@ -70,6 +79,10 @@
     <label class="visually-hidden" for="glossary-filter">Find a term</label>
     <input type="search" id="glossary-filter" placeholder="Find a term" autocomplete="off" spellcheck="false">
     <p id="glossary-count" class="glossfind__count" role="status" aria-live="polite"></p>
+  </div>
+
+  <div class="tocbar">
+    <button type="button" class="toc__where" aria-controls="toc" aria-expanded="false"><b>1/6</b> <span>Stages</span> <i>Contents</i></button>
   </div>
 
   <!--pre:glossary-list--><div id="glossary">
@@ -103,6 +116,7 @@
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0d8e55f3e15f4e3d9fef71d949e24dc5", "spa": true}'></script>
 <script src="/oops.js"></script>
 <script src="numbers.js"></script>
+<script src="toc.js"></script>
 <script src="glossary.js"></script>
 <script>Gloss.list(document.getElementById("glossary"));</script>
 <script src="/install.js"></script>
