@@ -1,0 +1,440 @@
+"""What zoning allows on every parcel (issue 298, step 2).
+
+For each city parcel: the zone (from the city's zoning map, by the parcel's
+centre), the rules (zoning_rules.py), and the most building those rules
+allow, as stacked blocks the capacity page can draw in 3D:
+
+  1. Each lot edge is a front, rear, side or street side: step two metres
+     out from its middle; if that lands in another parcel the edge is
+     interior (and we note the neighbour's zone), otherwise it faces a street.
+  2. Each edge is pushed in by its setback (a half-plane clip, exact for
+     convex lots, close for the rest).
+  3. Floor by floor, the footprint shrinks where the code says so: the R1/R2
+     angled side plane (25 ft, then 2 up for 1 in) and the step-down near
+     R1/R2 lots (RMF/RHD, commercial, centres, industrial).
+  4. Floor area is the sum of the floors, scaled down if the ground floor
+     covers more of the lot than the coverage limit allows.
+  5. Homes: residential floor area x efficiency / a large and a small unit.
+
+Standard library only. The pure functions are tested in tests/test_capacity.py;
+run() fetches the city's data and writes data/capacity.json (not yet part of
+the daily build; step 3 tiles it for the page).
+
+    python3 capacity.py                         # the whole city
+    python3 capacity.py -117.394 47.645 -117.386 47.649   # one area (lng/lat box)
+"""
+import json
+import math
+import os
+import sys
+
+import zoning_rules
+
+FT = 0.3048                     # metres per foot
+SQFT = 1 / (FT * FT)            # square feet per square metre
+LAT0 = 47.66
+M_LAT = 111194.9
+M_LNG = M_LAT * math.cos(math.radians(LAT0))
+
+COUNTY = "https://gismo.spokanecounty.org/arcgis/rest/services"
+CITY = "https://services.spokanegis.org/arcgis/rest/services"
+SOURCES = {
+    "parcels": f"{COUNTY}/Assessor/Parcels/MapServer/0",
+    "buildings": f"{COUNTY}/ThirdPartySDE/BuildingFootprints/MapServer/0",
+    "zoning": f"{CITY}/PublicData/Planning_WM_Dynamic/MapServer/33",
+    "overlays": f"{CITY}/PublicData/Planning_WM_Dynamic/MapServer/32",
+    "bonusTransit": f"{CITY}/PublicData/Planning_WM_Dynamic/MapServer/44",
+    "bonusCenters": f"{CITY}/PublicData/Planning_WM_Dynamic/MapServer/47",
+}
+OUT = os.path.join("data", "capacity.json")
+SKIP_LARGE_R_SQM = 8094         # 2 acres: R lots this big are schools, parks and campuses; density caps apply
+
+
+# ---- plane geometry (metres) ---------------------------------------------------
+
+def to_m(lng, lat):
+    return (lng * M_LNG, lat * M_LAT)
+
+
+def to_deg(x, y):
+    return (round(x / M_LNG, 7), round(y / M_LAT, 7))
+
+
+def area(ring):
+    """Signed area (counter-clockwise positive), ring not closed."""
+    if not ring:
+        return 0.0
+    ox, oy = ring[0]                  # measured from the first point: city-scale metres lose precision
+    s = 0.0
+    for i in range(len(ring)):
+        x1, y1 = ring[i][0] - ox, ring[i][1] - oy
+        x2, y2 = ring[(i + 1) % len(ring)][0] - ox, ring[(i + 1) % len(ring)][1] - oy
+        s += x1 * y2 - x2 * y1
+    return s / 2
+
+
+def ccw(ring):
+    ring = [tuple(p) for p in ring]
+    if len(ring) > 1 and ring[0] == ring[-1]:
+        ring = ring[:-1]
+    return ring if area(ring) >= 0 else ring[::-1]
+
+
+def centroid(ring):
+    a = area(ring)
+    if abs(a) < 1e-9:
+        return (sum(p[0] for p in ring) / len(ring), sum(p[1] for p in ring) / len(ring))
+    ox, oy = ring[0]
+    cx = cy = 0.0
+    for i in range(len(ring)):
+        x1, y1 = ring[i][0] - ox, ring[i][1] - oy
+        x2, y2 = ring[(i + 1) % len(ring)][0] - ox, ring[(i + 1) % len(ring)][1] - oy
+        f = x1 * y2 - x2 * y1
+        cx += (x1 + x2) * f
+        cy += (y1 + y2) * f
+    return (ox + cx / (6 * a), oy + cy / (6 * a))
+
+
+def inside(pt, ring):
+    x, y = pt
+    c = False
+    j = len(ring) - 1
+    for i in range(len(ring)):
+        xi, yi = ring[i]
+        xj, yj = ring[j]
+        if (yi > y) != (yj > y) and x < (xj - xi) * (y - yi) / (yj - yi) + xi:
+            c = not c
+        j = i
+    return c
+
+
+def in_polygon(pt, rings):
+    """rings: outer ring then holes."""
+    return bool(rings) and inside(pt, rings[0]) and not any(inside(pt, h) for h in rings[1:])
+
+
+def clip(ring, a, n, d):
+    """Keep the part of ring where (q - a) . n >= d (n a unit normal)."""
+    out = []
+    f = [(q[0] - a[0]) * n[0] + (q[1] - a[1]) * n[1] - d for q in ring]
+    for i in range(len(ring)):
+        p, q, fp, fq = ring[i], ring[(i + 1) % len(ring)], f[i], f[(i + 1) % len(ring)]
+        if fp >= 0:
+            out.append(p)
+        if (fp >= 0) != (fq >= 0):
+            t = fp / (fp - fq)
+            out.append((p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])))
+    return out if len(out) >= 3 and area(out) > 0.01 else []
+
+
+def bbox(ring):
+    xs, ys = [p[0] for p in ring], [p[1] for p in ring]
+    return (min(xs), min(ys), max(xs), max(ys))
+
+
+class Grid:
+    """Bucket items by bounding box, for 'what's near here'."""
+    def __init__(self, cell=100.0):
+        self.cell, self.cells = cell, {}
+
+    def _keys(self, b):
+        c = self.cell
+        for i in range(int(math.floor(b[0] / c)), int(math.floor(b[2] / c)) + 1):
+            for j in range(int(math.floor(b[1] / c)), int(math.floor(b[3] / c)) + 1):
+                yield (i, j)
+
+    def add(self, b, item):
+        for k in self._keys(b):
+            self.cells.setdefault(k, []).append(item)
+
+    def near(self, b, pad=0.0):
+        seen, out = set(), []
+        for k in self._keys((b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad)):
+            for it in self.cells.get(k, ()):
+                if id(it) not in seen:
+                    seen.add(id(it))
+                    out.append(it)
+        return out
+
+
+# ---- one lot ------------------------------------------------------------------
+
+def edges(lot, grid):
+    """Lot edges with their inward normal, length, and what's on the other side."""
+    ring = lot["ring"]
+    out = []
+    for i in range(len(ring)):
+        a, b = ring[i], ring[(i + 1) % len(ring)]
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        L = math.hypot(dx, dy)
+        if L < 0.3:
+            continue
+        nin = (-dy / L, dx / L)                       # inward for a counter-clockwise ring
+        probe = ((a[0] + b[0]) / 2 - nin[0] * 2, (a[1] + b[1]) / 2 - nin[1] * 2)
+        other = next((o for o in grid.near((probe[0], probe[1], probe[0], probe[1]))
+                      if o is not lot and inside(probe, o["ring"])), None)
+        out.append({"a": a, "b": b, "len": L, "nin": nin, "street": other is None,
+                    "zone": other and other["zone"]})
+    if not out:
+        return out
+    streets = sorted((e for e in out if e["street"] and e["len"] > 3), key=lambda e: e["len"])
+    front = streets[0] if streets else min(out, key=lambda e: e["len"])
+    rear, best = None, 1.0
+    for e in out:
+        dot = e["nin"][0] * front["nin"][0] + e["nin"][1] * front["nin"][1]
+        if e is not front and not e["street"] and dot < best:
+            best, rear = dot, e
+    for e in out:
+        e["kind"] = "front" if e is front else "rear" if e is rear else "streetSide" if e["street"] else "side"
+    return out
+
+
+def setback_ft(edge, rules, narrow):
+    s = rules.get("setbacks", {})
+    kind = edge["kind"]
+    ft = s.get("sideNarrow" if kind == "side" and narrow and "sideNarrow" in s else kind, 0) or 0
+    z = (edge["zone"] or "")
+    if not edge["street"]:
+        if z in ("R1", "R2") and "nextToR1R2" in s:
+            ft = max(ft, s["nextToR1R2"])
+        if z in ("RA", "R1", "R2", "RMF", "RHD") and "nextToR" in s:
+            ft = max(ft, s["nextToR"])
+        if z in ("RMF", "RHD") and "nextToRMF" in s:
+            ft = max(ft, s["nextToRMF"])
+    return ft
+
+
+def floor_tops(rules, data, cap_floors=None):
+    """Top of each floor, in feet."""
+    h = rules.get("heightFt")
+    story, ground = data["storyFt"], data["groundStoryFt"] if rules.get("mixedUse") else data["storyFt"]
+    if h is None:
+        n = cap_floors or rules.get("baseStories") or 12
+        return [ground + story * k for k in range(n)]
+    tops, top = [], ground
+    while top <= h + 1e-6:
+        tops.append(top)
+        top += story
+    return tops
+
+
+def transition_edges(lot, grid, rules):
+    """Edges of nearby R1/R2 (or RA) lots that face this lot, for the step-down."""
+    t = rules.get("transition")
+    if not t:
+        return []
+    reach = t["withinFt"] * FT
+    b = bbox(lot["ring"])
+    cx, cy = centroid(lot["ring"])
+    out = []
+    for o in grid.near(b, reach):
+        if o is lot or o["zone"] not in t["fromZones"]:
+            continue
+        r = o["ring"]
+        for i in range(len(r)):
+            a, c = r[i], r[(i + 1) % len(r)]
+            dx, dy = c[0] - a[0], c[1] - a[1]
+            L = math.hypot(dx, dy)
+            if L < 1:
+                continue
+            nout = (dy / L, -dx / L)                  # outward for a counter-clockwise ring
+            if (cx - a[0]) * nout[0] + (cy - a[1]) * nout[1] > 0:   # this lot is on its outer side
+                out.append((a, nout))
+    return out
+
+
+def envelope(lot, grid, rules, data, bonus=False):
+    """The most building the rules allow on one lot. lot: {"ring": metres, ccw; "zone"}."""
+    flags = list(rules.get("flags", []))
+    lot_sqm = area(lot["ring"])
+    E = edges(lot, grid)
+    if not E:
+        return None
+    front = next(e for e in E if e["kind"] == "front")
+    narrow = front["len"] / FT <= rules.get("narrowLotFt", 0) + 0.5
+    base = list(lot["ring"])
+    for e in E:
+        e["setback"] = setback_ft(e, rules, narrow) * FT
+        if e["setback"] > 0:
+            base = clip(base, e["a"], e["nin"], e["setback"])
+            if not base:
+                return {"flags": flags + ["setbacks leave no room to build"], "blocks": [], "floorAreaSqFt": 0,
+                        "floors": 0, "lotSqFt": round(lot_sqm * SQFT)}
+    plane, trans = rules.get("anglePlane"), rules.get("transition")
+    t_edges = transition_edges(lot, grid, rules)
+    tops = floor_tops(rules, data)
+    if rules.get("heightFt") is None:
+        flags.append(f"no height limit; drawn at {len(tops)} floors")
+    floors = []
+    for top in tops:
+        ring = base
+        if plane and top > plane["startFt"]:
+            extra = (top - plane["startFt"]) * plane["run"] / plane["rise"] * FT
+            for e in E:
+                if e["kind"] == "side" and ring:
+                    ring = clip(ring, e["a"], e["nin"], e["setback"] + extra)
+        if trans and t_edges and top > trans["startFt"]:
+            need = (top - trans["startFt"]) * trans["run"] / trans["rise"] * FT
+            for a, nout in t_edges:
+                if ring:
+                    ring = clip(ring, a, nout, need)
+        if not ring:
+            break
+        floors.append((top, ring))
+    if not floors:
+        return {"flags": flags + ["no full floor fits"], "blocks": [], "floorAreaSqFt": 0, "floors": 0,
+                "lotSqFt": round(lot_sqm * SQFT)}
+    ground_sqm = area(floors[0][1])
+    cover = rules.get("coverageBonus") if bonus and rules.get("coverageBonus") else rules.get("coverage", 1)
+    scale = min(1.0, cover * lot_sqm / ground_sqm) if ground_sqm else 0
+    total_sqm = sum(area(r) for _, r in floors) * scale
+    res_sqm = total_sqm - (area(floors[0][1]) * scale if rules.get("mixedUse") and len(floors) > 1 else 0)
+    h = data["homes"]
+    homes = None
+    if rules.get("homes") == "limited":
+        flags.append("homes allowed only in limited cases (near the river, caretakers)")
+    else:
+        net = res_sqm * SQFT * h["efficiency"]
+        homes = [int(net // h["largeUnitSqFt"]), int(net // h["smallUnitSqFt"])]
+    # Merge floors with the same footprint into blocks to draw.
+    blocks, bottom = [], 0.0
+    for i, (top, ring) in enumerate(floors):
+        nxt = floors[i + 1][1] if i + 1 < len(floors) else None
+        if nxt is None or abs(area(nxt) - area(ring)) > 0.05:
+            blocks.append({"ring": ring, "base": round(bottom * FT, 2), "top": round(top * FT, 2)})
+            bottom = top
+    if scale < 0.999:
+        flags.append(f"coverage limit: {round(cover * 100)}% of the lot")
+    return {
+        "lotSqFt": round(lot_sqm * SQFT),
+        "footprintSqFt": round(ground_sqm * scale * SQFT),
+        "floors": len(floors),
+        "heightFt": floors[-1][0],
+        "floorAreaSqFt": round(total_sqm * SQFT),
+        "homes": homes,
+        "coverMax": round(min(1.0, cover), 2),
+        "bonus": bool(bonus and rules.get("coverageBonus")),
+        "blocks": blocks,
+        "flags": flags,
+    }
+
+
+# ---- the city -----------------------------------------------------------------
+
+def zone_at(pt, zones, grid):
+    for z in grid.near((pt[0], pt[1], pt[0], pt[1])):
+        if in_polygon(pt, z["rings"]):
+            return z
+    return None
+
+
+def polys(geom):
+    """GeoJSON polygon or multipolygon -> list of [outer, holes...] in metres, ccw outers."""
+    if not geom:
+        return []
+    parts = [geom["coordinates"]] if geom["type"] == "Polygon" else geom["coordinates"] if geom["type"] == "MultiPolygon" else []
+    return [[[to_m(*p[:2]) for p in r] for r in part] for part in parts]
+
+
+def compute(parcels, zones, buildings=(), bonus_areas=(), data=None):
+    """parcels: [{"id", "addr", "ring": metres}], zones: [{"label", "center", "rings"}],
+    buildings: [ring metres], bonus_areas: [[outer, holes...]]. Returns one record per parcel."""
+    data = data or zoning_rules.load()
+    zgrid = Grid(400)
+    for z in zones:
+        zgrid.add(bbox(z["rings"][0]), z)
+    pgrid = Grid(100)
+    lots = []
+    for p in parcels:
+        ring = ccw(p["ring"])
+        if len(ring) < 3 or area(ring) < 1:
+            continue
+        c = centroid(ring)
+        z = zone_at(c, zones, zgrid)
+        lot = {"id": p["id"], "addr": p.get("addr", ""), "ring": ring, "c": c,
+               "zone": z and zoning_rules.parse(z["label"])[0], "label": z and z["label"], "center": z and z.get("center")}
+        split = z and any((zz := zone_at(v, zones, zgrid)) and zz["label"] != z["label"] for v in ring[::max(1, len(ring) // 6)])
+        lot["split"] = bool(split)
+        lots.append(lot)
+        pgrid.add(bbox(ring), lot)
+    bgrid = Grid(100)
+    for b in buildings:
+        b = ccw(b)
+        if len(b) >= 3:
+            bgrid.add(bbox(b), (centroid(b), area(b)))
+    agrid = Grid(800)
+    for a in bonus_areas:
+        agrid.add(bbox(a[0]), a)
+    out = []
+    for lot in lots:
+        rec = {"id": lot["id"], "addr": lot["addr"], "label": lot["label"]}
+        today = sum(a for c, a in bgrid.near(bbox(lot["ring"])) if inside(c, lot["ring"]))
+        rec["coverToday"] = round(min(1.0, today / area(lot["ring"])), 3)
+        rules = lot["label"] and zoning_rules.resolve(lot["label"], lot["center"], data)
+        if not rules or not rules.get("modeled", True):
+            rec["skip"] = "outside the city's zoning" if not lot["label"] else rules and rules.get("why") or "zone not modeled"
+        elif lot["zone"] in ("RA", "R1", "R2") and area(lot["ring"]) > SKIP_LARGE_R_SQM:
+            rec["skip"] = "over 2 acres: a school, park or campus, where density limits apply"
+        else:
+            bonus = any(in_polygon(lot["c"], a) for a in agrid.near((lot["c"][0], lot["c"][1]) * 2))
+            env = envelope(lot, pgrid, rules, data, bonus)
+            if env is None:
+                rec["skip"] = "odd lot shape"
+            else:
+                if lot["split"]:
+                    env["flags"].append("lot is split between two zones; used the zone at its centre")
+                rec.update(env)
+                rec["blocks"] = [{"ring": [to_deg(*p) for p in b["ring"]], "base": b["base"], "top": b["top"]} for b in env["blocks"]]
+        rec["ring"] = [to_deg(*p) for p in lot["ring"]]
+        out.append(rec)
+    return out
+
+
+def _fetch_layer(url, box, fields):
+    import layers  # the build's fetcher (retries, paging)
+    return layers.arcgis_features(url, fields=fields, extra={
+        "geometry": ",".join(map(str, box)), "geometryType": "esriGeometryEnvelope", "inSR": "4326",
+        "spatialRel": "esriSpatialRelIntersects"})
+
+
+def run(box=(-117.53, 47.58, -117.30, 47.76), step=0.02):
+    """Fetch, compute and write data/capacity.json for a lng/lat box, in tiles
+    small enough for the servers' paging."""
+    parcels, buildings, seen = [], [], set()
+    x = box[0]
+    while x < box[2]:
+        y = box[1]
+        while y < box[3]:
+            tile = (x, y, min(x + step, box[2]), min(y + step, box[3]))
+            for f in _fetch_layer(SOURCES["parcels"], tile, "PID_NUM,site_address"):
+                pid = (f.get("properties") or {}).get("PID_NUM")
+                if pid in seen or not f.get("geometry"):
+                    continue
+                seen.add(pid)
+                for part in polys(f["geometry"]):
+                    parcels.append({"id": pid, "addr": (f["properties"].get("site_address") or "").strip(), "ring": part[0]})
+                    break
+            for f in _fetch_layer(SOURCES["buildings"], tile, "OBJECTID"):
+                for part in polys(f.get("geometry")):
+                    buildings.append(part[0])
+            y += step
+        x += step
+    zones = []
+    for f in _fetch_layer(SOURCES["zoning"], box, "ZoneLabel,Center"):
+        pr = f.get("properties") or {}
+        for part in polys(f.get("geometry")):
+            zones.append({"label": (pr.get("ZoneLabel") or "").strip(), "center": (pr.get("Center") or "").strip(), "rings": part})
+    bonus = [part for key in ("bonusTransit", "bonusCenters")
+             for f in _fetch_layer(SOURCES[key], box, "OBJECTID") for part in polys(f.get("geometry"))]
+    recs = compute(parcels, zones, buildings, bonus)
+    with open(OUT, "w") as h:
+        json.dump({"checked": zoning_rules.load()["checked"], "box": box, "parcels": recs}, h, separators=(",", ":"))
+    done = [r for r in recs if "floorAreaSqFt" in r]
+    print(f"capacity: {len(recs)} parcels, {len(done)} modeled, "
+          f"{sum(r['floorAreaSqFt'] for r in done):,} sq ft allowed -> {OUT}")
+    return recs
+
+
+if __name__ == "__main__":
+    args = [float(a) for a in sys.argv[1:5]]
+    run(tuple(args)) if len(args) == 4 else run()
