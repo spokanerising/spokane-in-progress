@@ -2,6 +2,19 @@
  "held": [],
  "log": [
   {
+   "date": "2026-12-08",
+   "detected": true,
+   "homes": 48,
+   "id": "finished:city-b2404761bldc:2026-12-08",
+   "kind": "finished",
+   "name": "Redband Multifamily Buildings C & D",
+   "neighborhood": "West Hills",
+   "project": "city-b2404761bldc",
+   "source": "city",
+   "stage": "Complete",
+   "text": "Construction finished on Redband Multifamily Buildings C & D, 48 homes in West Hills."
+  },
+  {
    "date": "2026-12-07",
    "detected": true,
    "homes": 1,
@@ -28,14 +41,7 @@
    "text": "Construction finished on 6206 N Smith St, one home in Hillyard."
   }
  ],
- "pending": {
-  "city-b2404761bldc": {
-   "status": {
-    "seen": "2026-12-08",
-    "value": "Complete"
-   }
-  }
- },
+ "pending": {},
  "since": "2026-12-06",
  "snapshot": {
   "city-b21m0114pdev": {
@@ -190,7 +196,9 @@
    "units": 3
   },
   "city-b23m0106pdev": {
-   "docs": [],
+   "docs": [
+    "https://static.spokanecity.org/documents/projects/ddt-preliminary-short-plat/ddt-preliminary-short-plat-staff-report-and-decision.pdf"
+   ],
    "permits": {},
    "stalledFrom": "Pre-Application",
    "status": "Stalled",
@@ -294,7 +302,9 @@
    "units": 24
   },
   "city-b2404395bldc": {
-   "docs": [],
+   "docs": [
+    "https://static.spokanecity.org/documents/projects/freya-preliminary-short-plat/freya-preliminary-short-plat-decision.pdf"
+   ],
    "permits": {
     "B2404395BLDC": "CO Final",
     "B2404396BLDC": "CO Final"
@@ -310,7 +320,7 @@
     "B2404762BLDC": "Plan Review Approved Extended"
    },
    "stalledFrom": "",
-   "status": "Approved",
+   "status": "Complete",
    "units": 48
   },
   "city-b2405741bldc": {
@@ -321,7 +331,7 @@
     "B2405741BLDC": "Final Inspection Done",
     "B2405742BLDC": "Final Inspection Done",
     "B2405744BLDC": "Issued",
-    "B2405746BLDC": "Issued",
+    "B2405746BLDC": "Final Inspection Done",
     "B2405751BLDC": "Final Inspection Done",
     "B2405752BLDC": "Final Inspection Done",
     "B2405772BLDC": "Issued",
@@ -662,7 +672,9 @@
    "units": 8
   },
   "city-b24m0117pdev": {
-   "docs": [],
+   "docs": [
+    "https://static.spokanecity.org/documents/projects/jones-preliminary-short-plat/jones-preliminary-short-plat-decision.pdf"
+   ],
    "permits": {},
    "stalledFrom": "",
    "status": "Pre-Application",
@@ -984,7 +996,7 @@
     "B2514195BLDR": "Issued"
    },
    "stalledFrom": "",
-   "status": "Approved",
+   "status": "Under Construction",
    "units": 2
   },
   "city-b2515144bldr": {
@@ -1765,7 +1777,7 @@
   "city-b26m0015pdev": {
    "docs": [],
    "permits": {
-    "B2618601BLDC": "Pending"
+    "B2618601BLDC": "Plan Review"
    },
    "stalledFrom": "",
    "status": "Applied",

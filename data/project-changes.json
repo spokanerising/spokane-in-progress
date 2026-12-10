@@ -1828,6 +1828,12 @@
     "Building permit filed (B2513641BLDC)"
    ]
   ],
+  "city-b2514195bldr": [
+   [
+    "2026-12-09",
+    "Moved to under construction"
+   ]
+  ],
   "city-b2515144bldr": [
    [
     "2026-11-30",
@@ -4882,7 +4888,7 @@
     "B2405741BLDC": "Final Inspection Done",
     "B2405742BLDC": "Final Inspection Done",
     "B2405744BLDC": "Issued",
-    "B2405746BLDC": "Issued",
+    "B2405746BLDC": "Final Inspection Done",
     "B2405751BLDC": "Final Inspection Done",
     "B2405752BLDC": "Final Inspection Done",
     "B2405772BLDC": "Issued",
@@ -5546,7 +5552,7 @@
    "permits": {
     "B2514195BLDR": "Issued"
    },
-   "status": "Approved",
+   "status": "Under Construction",
    "units": 2
   },
   "city-b2515144bldr": {
@@ -6291,7 +6297,7 @@
   },
   "city-b26m0015pdev": {
    "permits": {
-    "B2618601BLDC": "Pending",
+    "B2618601BLDC": "Plan Review",
     "B26M0015PDEV": "Final"
    },
    "status": "Applied",

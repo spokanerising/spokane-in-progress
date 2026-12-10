@@ -1,29 +1,43 @@
 {
- "built": "2026-12-08",
+ "built": "2026-12-09",
  "held": [],
  "mostCovered": [
   {
    "project": "city-b25m0097pdev",
-   "stories": 3
+   "stories": 5
+  },
+  {
+   "project": "city-b2516195bldc",
+   "stories": 4
+  },
+  {
+   "project": "city-b25m0044pdev",
+   "stories": 4
   },
   {
    "project": "city-b25m0094pdev",
-   "stories": 2
-  },
-  {
-   "project": "city-b25m0025pdev",
-   "stories": 2
+   "stories": 3
   },
   {
    "project": "city-b25m0096pdev",
-   "stories": 2
-  },
-  {
-   "project": "city-b2500821bldc",
-   "stories": 2
+   "stories": 3
   }
  ],
  "posts": [
+  {
+   "context": "Finished 4 years and a month after its first permit was filed.",
+   "date": "2026-12-08",
+   "detected": true,
+   "homes": 48,
+   "id": "finished:city-b2404761bldc:2026-12-08",
+   "kind": "finished",
+   "name": "Redband Multifamily Buildings C & D",
+   "neighborhood": "West Hills",
+   "project": "city-b2404761bldc",
+   "source": "city",
+   "stage": "Complete",
+   "text": "Construction finished on Redband Multifamily Buildings C & D, 48 homes in West Hills."
+  },
   {
    "context": "The first pre-development conference filed in Emerson/Garfield in 2026.",
    "date": "2026-12-07",
@@ -643,6 +657,46 @@
    "text": "Pre-development conference filed for F Street Multifamily, eight homes in Five Mile Prairie."
   },
   {
+   "date": "2026-08-27",
+   "headline": "Year-to-date apartment permits rise through July",
+   "id": "news:https://spokanejournal.com/articles/18633-multifamily-permits-here-strong-through-july",
+   "kind": "news",
+   "link": "https://www.spokanejournal.com/articles/18633-multifamily-permits-here-strong-through-july",
+   "names": [
+    "NODO Normandie",
+    "Peyton Building Conversion",
+    "West Hills Apartment Building",
+    "Cancer Can't Lodge",
+    "Riverpoint Multifamily",
+    "Hatch Gardens",
+    "Avey Townhomes",
+    "Riverview Heights",
+    "The Threshold",
+    "Kendall Yards Podium",
+    "The Crest at Riverview Apartments"
+   ],
+   "outlet": "Spokane Journal of Business",
+   "photo": "https://www.spokanejournal.com/ext/resources/2026/08/25/Apartment-%28159%29_web.jpg?height=635&t=1787814073&width=1200",
+   "projects": [
+    "city-b2400924bldc",
+    "city-b2404005bldc",
+    "city-b24m0048pdev",
+    "city-b24m0099pdev",
+    "city-b2502198bldc",
+    "city-b2512924bldc",
+    "city-b2516195bldc",
+    "city-b25m0044pdev",
+    "city-b25m0097pdev",
+    "city-b2610856bldc",
+    "monthly-b2600350"
+   ],
+   "source": "news",
+   "thread": [
+    "issued:city-b25m0044pdev:2026-07-27"
+   ],
+   "url": "https://spokanejournal.com/articles/18633-multifamily-permits-here-strong-through-july"
+  },
+  {
    "context": "The largest pre-development conference filed since Frequency Apartments (156 homes) in April.",
    "date": "2026-08-27",
    "homes": 25,
@@ -669,6 +723,23 @@
    "source": "city",
    "stage": "Pre-Application",
    "text": "Pre-development conference filed for Montgomery Duplexes, four homes in Minnehaha."
+  },
+  {
+   "date": "2026-08-13",
+   "headline": "$70M mixed-use project planned in Kendall Yards",
+   "id": "news:https://spokanejournal.com/articles/18576-70m-apartments-planned-for-kendall-yards",
+   "kind": "news",
+   "link": "https://www.spokanejournal.com/articles/18576-70m-apartments-planned-for-kendall-yards",
+   "names": [
+    "Kendall Yards Podium"
+   ],
+   "outlet": "Spokane Journal of Business",
+   "photo": "https://www.spokanejournal.com/ext/resources/2026/08/10/Kendall-%281%29_web.jpg?height=635&t=1786604468&width=1200",
+   "projects": [
+    "city-b2610856bldc"
+   ],
+   "source": "news",
+   "url": "https://spokanejournal.com/articles/18576-70m-apartments-planned-for-kendall-yards"
   },
   {
    "date": "2026-08-05",
@@ -739,6 +810,7 @@
    "date": "2026-07-27",
    "homes": 82,
    "id": "issued:city-b25m0044pdev:2026-07-27",
+   "inThread": "news:https://spokanejournal.com/articles/18633-multifamily-permits-here-strong-through-july",
    "kind": "issued",
    "name": "Riverview Heights",
    "neighborhood": "Logan",
@@ -970,6 +1042,42 @@
    "url": "https://spokesman.com/stories/2026/jun/07/the-dirt-historic-spokane-schoolhouse-to-see-new-l"
   },
   {
+   "date": "2026-06-04",
+   "headline": "Multifamily units proposed on lower South Hill",
+   "id": "news:https://spokanejournal.com/articles/18378-20-unit-multifamily-to-begin-construction-on-south-hill",
+   "kind": "news",
+   "link": "https://www.spokanejournal.com/articles/18378-20-unit-multifamily-to-begin-construction-on-south-hill",
+   "names": [
+    "619 S Cedar Apartments"
+   ],
+   "outlet": "Spokane Journal of Business",
+   "photo": "https://www.spokanejournal.com/ext/resources/2026/06/02/26-0109-619-South-Cedar-Landmarks-Package-8_web.jpg?height=635&t=1780556507&width=1200",
+   "projects": [
+    "city-b25m0094pdev"
+   ],
+   "source": "news",
+   "url": "https://spokanejournal.com/articles/18378-20-unit-multifamily-to-begin-construction-on-south-hill"
+  },
+  {
+   "date": "2026-06-04",
+   "headline": "CM Development plans two multifamily projects",
+   "id": "news:https://spokanejournal.com/articles/18362-two-walkable-multifamily-projects-planned-in-spokane",
+   "kind": "news",
+   "link": "https://www.spokanejournal.com/articles/18362-two-walkable-multifamily-projects-planned-in-spokane",
+   "names": [
+    "The Threshold",
+    "Timberline Multi-Family"
+   ],
+   "outlet": "Spokane Journal of Business",
+   "photo": "https://www.spokanejournal.com/ext/resources/2026/05/28/TheThreshold_web.jpg?height=635&t=1780556506&width=1200",
+   "projects": [
+    "city-b25m0097pdev",
+    "city-b2607178bldc"
+   ],
+   "source": "news",
+   "url": "https://spokanejournal.com/articles/18362-two-walkable-multifamily-projects-planned-in-spokane"
+  },
+  {
    "context": "Issued 2 months after its first permit was filed.",
    "date": "2026-06-01",
    "homes": 2,
@@ -1113,6 +1221,43 @@
    "text": "Building permit filed for MHIG Sinto Multi-Family, nine homes in Emerson/Garfield."
   },
   {
+   "date": "2026-05-21",
+   "headline": "$4M Kendall Yards apartment project commences",
+   "id": "news:https://spokanejournal.com/articles/18306-hillside-apartments-coming-to-kendall-yards",
+   "kind": "news",
+   "link": "https://www.spokanejournal.com/articles/18306-hillside-apartments-coming-to-kendall-yards",
+   "names": [
+    "Falls Ave Multifamily"
+   ],
+   "outlet": "Spokane Journal of Business",
+   "photo": "https://www.spokanejournal.com/ext/resources/2026/05/15/Apartments-%2828%29_web.jpg?height=635&t=1779346874&width=1200",
+   "projects": [
+    "city-b25m0096pdev"
+   ],
+   "source": "news",
+   "thread": [
+    "council:city-b25m0096pdev:2026-03-16:mfte"
+   ],
+   "url": "https://spokanejournal.com/articles/18306-hillside-apartments-coming-to-kendall-yards"
+  },
+  {
+   "date": "2026-05-21",
+   "headline": "Missing middle housing gains traction in Spokane",
+   "id": "news:https://spokanejournal.com/articles/18294-missing-middle-housing-gains-traction-in-spokane",
+   "kind": "news",
+   "link": "https://www.spokanejournal.com/articles/18294-missing-middle-housing-gains-traction-in-spokane",
+   "names": [
+    "Avey Townhomes"
+   ],
+   "outlet": "Spokane Journal of Business",
+   "photo": "https://www.spokanejournal.com/ext/resources/2026/05/12/Ajit-%283%29_web.jpg?height=635&t=1779346875&width=1200",
+   "projects": [
+    "city-b2516195bldc"
+   ],
+   "source": "news",
+   "url": "https://spokanejournal.com/articles/18294-missing-middle-housing-gains-traction-in-spokane"
+  },
+  {
    "date": "2026-05-20",
    "homes": 6,
    "id": "predev:city-b26m0055pdev:2026-05-20",
@@ -1235,6 +1380,45 @@
    "source": "city",
    "stage": "Applied",
    "text": "Building permit filed for The Threshold, 43 homes in East Central."
+  },
+  {
+   "date": "2026-05-07",
+   "headline": "$10M townhome project planned in Garland area",
+   "id": "news:https://spokanejournal.com/articles/18264-garland-apartments-to-expand-via-townhomes",
+   "kind": "news",
+   "link": "https://www.spokanejournal.com/articles/18264-garland-apartments-to-expand-via-townhomes",
+   "names": [
+    "Desmet Student Housing",
+    "Millennium Monroe 2"
+   ],
+   "outlet": "Spokane Journal of Business",
+   "photo": "https://www.spokanejournal.com/ext/resources/2026/05/04/Millennium-%2815%29_web.jpg?height=635&t=1778137262&width=1200",
+   "projects": [
+    "city-b26m0042pdev",
+    "city-d26-043inct"
+   ],
+   "source": "news",
+   "thread": [
+    "predev:city-b26m0042pdev:2026-04-14"
+   ],
+   "url": "https://spokanejournal.com/articles/18264-garland-apartments-to-expand-via-townhomes"
+  },
+  {
+   "date": "2026-05-07",
+   "headline": "ZBA stays busy due to housing, shelter needs",
+   "id": "news:https://spokanejournal.com/articles/18256-zba-stays-busy-due-to-housing-shelter-needs",
+   "kind": "news",
+   "link": "https://www.spokanejournal.com/articles/18256-zba-stays-busy-due-to-housing-shelter-needs",
+   "names": [
+    "Ray Housing & Community Building"
+   ],
+   "outlet": "Spokane Journal of Business",
+   "photo": "https://www.spokanejournal.com/ext/resources/2026/04/28/SarahBrede_PullQuote_web.jpg?height=635&t=1778137449&width=1200",
+   "projects": [
+    "monthly-b24m0090pdev"
+   ],
+   "source": "news",
+   "url": "https://spokanejournal.com/articles/18256-zba-stays-busy-due-to-housing-shelter-needs"
   },
   {
    "count": 2,
@@ -1408,6 +1592,7 @@
    "date": "2026-04-14",
    "homes": 4,
    "id": "predev:city-b26m0042pdev:2026-04-14",
+   "inThread": "news:https://spokanejournal.com/articles/18264-garland-apartments-to-expand-via-townhomes",
    "kind": "predev",
    "name": "Desmet Student Housing",
    "neighborhood": "North Hill",
@@ -1600,6 +1785,40 @@
    "text": "First of two building permits filed for 3116 W 18th Ave Duplex, two homes in Grandview/Thorpe."
   },
   {
+   "date": "2026-03-26",
+   "headline": "Excelsior Wellness makes progress on housing complex",
+   "id": "news:https://spokanejournal.com/articles/18074-excelsior-wellness-focuses-on-generational-housing",
+   "kind": "news",
+   "link": "https://www.spokanejournal.com/articles/18074-excelsior-wellness-focuses-on-generational-housing",
+   "names": [
+    "Excelsior"
+   ],
+   "outlet": "Spokane Journal of Business",
+   "photo": "https://www.spokanejournal.com/ext/resources/2026/03/09/Excelsior-%283%29_web.jpg?height=635&t=1774508838&width=1200",
+   "projects": [
+    "city-b24m0009pdev"
+   ],
+   "source": "news",
+   "url": "https://spokanejournal.com/articles/18074-excelsior-wellness-focuses-on-generational-housing"
+  },
+  {
+   "date": "2026-03-26",
+   "headline": "Falls Tower, Koz to be occupied this year",
+   "id": "news:https://spokanejournal.com/articles/18066-two-housing-projects-near-down-to-be-occupied-this-year",
+   "kind": "news",
+   "link": "https://www.spokanejournal.com/articles/18066-two-housing-projects-near-down-to-be-occupied-this-year",
+   "names": [
+    "Falls Tower"
+   ],
+   "outlet": "Spokane Journal of Business",
+   "photo": "https://www.spokanejournal.com/ext/resources/2026/03/09/Falls-%2814%29_Web.jpg?height=635&t=1774508839&width=1200",
+   "projects": [
+    "city-b2500821bldc"
+   ],
+   "source": "news",
+   "url": "https://spokanejournal.com/articles/18066-two-housing-projects-near-down-to-be-occupied-this-year"
+  },
+  {
    "date": "2026-03-24",
    "homes": 24,
    "id": "meters:city-b2511997bldc:2026-03-24",
@@ -1692,6 +1911,7 @@
    "date": "2026-03-16",
    "homes": 12,
    "id": "council:city-b25m0096pdev:2026-03-16:mfte",
+   "inThread": "news:https://spokanejournal.com/articles/18306-hillside-apartments-coming-to-kendall-yards",
    "kind": "council",
    "name": "Falls Ave Multifamily",
    "neighborhood": "West Central",
@@ -1772,6 +1992,29 @@
    "source": "city",
    "stage": "Complete",
    "text": "Building permit filed for Underhill Estates Lot 5 Fourplex, four homes in East Central."
+  },
+  {
+   "date": "2026-03-01",
+   "headline": "Riverview Retirement to add senior housing",
+   "id": "news:https://spokanejournal.com/articles/17995-riverview-retirement-to-add-senior-housing",
+   "kind": "news",
+   "link": "https://www.spokanejournal.com/articles/17995-riverview-retirement-to-add-senior-housing",
+   "names": [
+    "Riverview Heights",
+    "The Crest at Riverview Apartments"
+   ],
+   "outlet": "Spokane Journal of Business",
+   "photo": "https://www.spokanejournal.com/ext/resources/2026/01/30/The-Crest_web.jpg?height=635&t=1770929418&width=1200",
+   "projects": [
+    "city-b25m0044pdev",
+    "monthly-b2600350"
+   ],
+   "source": "news",
+   "thread": [
+    "council:city-b25m0044pdev:2026-02-09:mfte",
+    "council:monthly-b2600350:2026-02-09:mfte"
+   ],
+   "url": "https://spokanejournal.com/articles/17995-riverview-retirement-to-add-senior-housing"
   },
   {
    "date": "2026-02-27",
@@ -1912,6 +2155,23 @@
   },
   {
    "date": "2026-02-12",
+   "headline": "Apartments planned in Spokane's Perry District",
+   "id": "news:https://spokanejournal.com/articles/17981-four-story-apartment-building-planned-for-perry-district",
+   "kind": "news",
+   "link": "https://www.spokanejournal.com/articles/17981-four-story-apartment-building-planned-for-perry-district",
+   "names": [
+    "Perry District Apartments"
+   ],
+   "outlet": "Spokane Journal of Business",
+   "photo": "https://www.spokanejournal.com/ext/resources/2026/02/09/PerryApartments.jpg?height=635&t=1770883276&width=1200",
+   "projects": [
+    "monthly-b2601077"
+   ],
+   "source": "news",
+   "url": "https://spokanejournal.com/articles/17981-four-story-apartment-building-planned-for-perry-district"
+  },
+  {
+   "date": "2026-02-12",
    "homes": 24,
    "id": "filed:city-b25m0091pdev:2026-02-12",
    "inThread": "news:https://spokesman.com/stories/2026/feb/27/the-dirt-south-hill-grocery-and-liquor-planned-for",
@@ -1940,6 +2200,7 @@
    "date": "2026-02-09",
    "homes": 31,
    "id": "council:monthly-b2600350:2026-02-09:mfte",
+   "inThread": "news:https://spokanejournal.com/articles/17995-riverview-retirement-to-add-senior-housing",
    "kind": "council",
    "name": "The Crest at Riverview Apartments",
    "neighborhood": "Logan",
@@ -1953,6 +2214,7 @@
    "date": "2026-02-09",
    "homes": 82,
    "id": "council:city-b25m0044pdev:2026-02-09:mfte",
+   "inThread": "news:https://spokanejournal.com/articles/17995-riverview-retirement-to-add-senior-housing",
    "kind": "council",
    "name": "Riverview Heights",
    "neighborhood": "Logan",
@@ -2304,6 +2566,24 @@
    "neighborhood": "West Central",
    "stage": "Under Construction"
   },
+  "city-b2400924bldc": {
+   "homes": 236,
+   "name": "NODO Normandie",
+   "neighborhood": "Emerson/Garfield",
+   "stage": "Under Construction"
+  },
+  "city-b2404005bldc": {
+   "homes": 96,
+   "name": "Peyton Building Conversion",
+   "neighborhood": "Riverside",
+   "stage": "Under Construction"
+  },
+  "city-b2404761bldc": {
+   "homes": 48,
+   "name": "Redband Multifamily Buildings C & D",
+   "neighborhood": "West Hills",
+   "stage": "Complete"
+  },
   "city-b2405741bldc": {
    "homes": 195,
    "name": "Vistas Apartments at Beacon Hill",
@@ -2314,6 +2594,18 @@
    "homes": 5,
    "name": "717 W Spofford",
    "neighborhood": "Emerson/Garfield",
+   "stage": "Under Construction"
+  },
+  "city-b24m0009pdev": {
+   "homes": 44,
+   "name": "Excelsior",
+   "neighborhood": "Emerson/Garfield",
+   "stage": "Complete"
+  },
+  "city-b24m0048pdev": {
+   "homes": 32,
+   "name": "West Hills Apartment Building",
+   "neighborhood": "West Hills",
    "stage": "Under Construction"
   },
   "city-b24m0099pdev": {
@@ -2327,6 +2619,12 @@
    "name": "Falls Tower",
    "neighborhood": "Riverside",
    "stage": "Approved"
+  },
+  "city-b2502198bldc": {
+   "homes": 64,
+   "name": "Riverpoint Multifamily",
+   "neighborhood": "Logan",
+   "stage": "Applied"
   },
   "city-b2504431bldr": {
    "homes": 2,
@@ -2352,6 +2650,12 @@
    "neighborhood": "East Central",
    "stage": "Under Construction"
   },
+  "city-b2512924bldc": {
+   "homes": 47,
+   "name": "Hatch Gardens",
+   "neighborhood": "East Central",
+   "stage": "Under Construction"
+  },
   "city-b2512951bldr": {
    "homes": 2,
    "name": "3001 E 36th Ave Duplex",
@@ -2369,6 +2673,12 @@
    "name": "Fourplex",
    "neighborhood": "East Central",
    "stage": "Under Construction"
+  },
+  "city-b2516195bldc": {
+   "homes": 24,
+   "name": "Avey Townhomes",
+   "neighborhood": "Five Mile Prairie",
+   "stage": "Approved"
   },
   "city-b2516203bldr": {
    "homes": 2,
@@ -2400,13 +2710,6 @@
    "name": "Cora Townhomes",
    "neighborhood": "Emerson/Garfield",
    "stage": "Applied"
-  },
-  "city-b25m0025pdev": {
-   "homes": 8,
-   "name": "Byers Townhome Development",
-   "neighborhood": "North Hill",
-   "stage": "Stalled",
-   "stalledFrom": "Pre-Application"
   },
   "city-b25m0030pdev": {
    "homes": 8,
@@ -2925,6 +3228,12 @@
    "neighborhood": "Logan",
    "stage": "Approved"
   },
+  "monthly-b2601077": {
+   "homes": 40,
+   "name": "Perry District Apartments",
+   "neighborhood": "East Central",
+   "stage": "Approved"
+  },
   "plat-chebotarev": {
    "homes": 1,
    "name": "6206 N Smith St",
@@ -2967,10 +3276,10 @@
   "covered": 4,
   "days": 28,
   "filed": 50,
-  "finished": 2,
-  "from": "2026-11-11",
+  "finished": 50,
+  "from": "2026-11-12",
   "permitted": 33,
-  "proposals": 4,
+  "proposals": 3,
   "stories": 3
  },
  "week": {
@@ -3024,11 +3333,11 @@
     "month": "2026-12"
    }
   ],
-  "finished": 2,
-  "from": "2026-12-02",
+  "finished": 50,
+  "from": "2026-12-03",
   "permitted": 0,
   "proposals": 1,
   "sentence": "November’s 52 homes filed is below the monthly average of 90 since January.",
-  "to": "2026-12-08"
+  "to": "2026-12-09"
  }
 }

@@ -1,8 +1,8 @@
 {
-  "builtAt": "2026-12-09T06:49:18.129716+00:00",
+  "builtAt": "2026-12-10T02:24:23.568372+00:00",
   "sourceDates": {
     "monthlyTables": "2026-08-01",
-    "cityRecords": "2026-12-09T06:47:52+00:00",
+    "cityRecords": "2026-12-10T02:22:56+00:00",
     "weeklyReport": "2026-11-22",
     "zoning": "2026-11-27",
     "transit": "2026-12-05"
@@ -45,23 +45,23 @@
       "Applied": {
         "projects": 45,
         "projectHomes": 621,
-        "houses": 21,
+        "houses": 18,
         "adus": 4,
-        "homes": 646
+        "homes": 643
       },
       "Approved": {
-        "projects": 35,
-        "projectHomes": 421,
-        "houses": 7,
+        "projects": 34,
+        "projectHomes": 419,
+        "houses": 9,
         "adus": 0,
         "homes": 428
       },
       "Under Construction": {
-        "projects": 55,
-        "projectHomes": 1160,
-        "houses": 151,
+        "projects": 56,
+        "projectHomes": 1162,
+        "houses": 153,
         "adus": 31,
-        "homes": 1342
+        "homes": 1346
       },
       "Complete": {
         "projects": 34,
@@ -79,6 +79,50 @@
       }
     },
     "hoods": {
+      "Lincoln Heights": {
+        "Pre-Application": {
+          "projects": 2,
+          "projectHomes": 24,
+          "houses": 0,
+          "adus": 0,
+          "homes": 24
+        },
+        "Applied": {
+          "projects": 3,
+          "projectHomes": 7,
+          "houses": 1,
+          "adus": 0,
+          "homes": 8
+        },
+        "Approved": {
+          "projects": 3,
+          "projectHomes": 8,
+          "houses": 0,
+          "adus": 0,
+          "homes": 8
+        },
+        "Under Construction": {
+          "projects": 8,
+          "projectHomes": 39,
+          "houses": 3,
+          "adus": 2,
+          "homes": 44
+        },
+        "Complete": {
+          "projects": 4,
+          "projectHomes": 9,
+          "houses": 4,
+          "adus": 3,
+          "homes": 16
+        },
+        "Stalled": {
+          "projects": 9,
+          "projectHomes": 90,
+          "houses": 0,
+          "adus": 0,
+          "homes": 90
+        }
+      },
       "West Hills": {
         "Pre-Application": {
           "projects": 1,
@@ -209,50 +253,6 @@
           "houses": 0,
           "adus": 0,
           "homes": 58
-        }
-      },
-      "Lincoln Heights": {
-        "Pre-Application": {
-          "projects": 2,
-          "projectHomes": 24,
-          "houses": 0,
-          "adus": 0,
-          "homes": 24
-        },
-        "Applied": {
-          "projects": 3,
-          "projectHomes": 7,
-          "houses": 1,
-          "adus": 0,
-          "homes": 8
-        },
-        "Approved": {
-          "projects": 4,
-          "projectHomes": 10,
-          "houses": 0,
-          "adus": 0,
-          "homes": 10
-        },
-        "Under Construction": {
-          "projects": 7,
-          "projectHomes": 37,
-          "houses": 3,
-          "adus": 2,
-          "homes": 42
-        },
-        "Complete": {
-          "projects": 4,
-          "projectHomes": 9,
-          "houses": 4,
-          "adus": 3,
-          "homes": 16
-        },
-        "Stalled": {
-          "projects": 9,
-          "projectHomes": 90,
-          "houses": 0,
-          "adus": 0,
-          "homes": 90
         }
       },
       "Riverside": {
@@ -449,16 +449,16 @@
         "Approved": {
           "projects": 0,
           "projectHomes": 0,
-          "houses": 1,
+          "houses": 0,
           "adus": 0,
-          "homes": 1
+          "homes": 0
         },
         "Under Construction": {
           "projects": 1,
           "projectHomes": 2,
-          "houses": 17,
+          "houses": 18,
           "adus": 0,
-          "homes": 19
+          "homes": 20
         },
         "Complete": {
           "projects": 0,
@@ -882,16 +882,16 @@
         "Applied": {
           "projects": 1,
           "projectHomes": 2,
-          "houses": 2,
+          "houses": 1,
           "adus": 0,
-          "homes": 4
+          "homes": 3
         },
         "Approved": {
           "projects": 0,
           "projectHomes": 0,
-          "houses": 0,
+          "houses": 1,
           "adus": 0,
-          "homes": 0
+          "homes": 1
         },
         "Under Construction": {
           "projects": 2,
@@ -970,23 +970,23 @@
         "Applied": {
           "projects": 0,
           "projectHomes": 0,
-          "houses": 11,
+          "houses": 9,
           "adus": 0,
-          "homes": 11
+          "homes": 9
         },
         "Approved": {
           "projects": 0,
           "projectHomes": 0,
-          "houses": 3,
+          "houses": 5,
           "adus": 0,
-          "homes": 3
+          "homes": 5
         },
         "Under Construction": {
           "projects": 4,
           "projectHomes": 11,
-          "houses": 30,
+          "houses": 31,
           "adus": 2,
-          "homes": 43
+          "homes": 44
         },
         "Complete": {
           "projects": 0,
@@ -1368,23 +1368,23 @@
         "Applied": {
           "projects": 18,
           "projectHomes": 141,
-          "houses": 6,
+          "houses": 5,
           "adus": 0,
-          "homes": 147
+          "homes": 146
         },
         "Approved": {
-          "projects": 14,
-          "projectHomes": 99,
-          "houses": 2,
+          "projects": 13,
+          "projectHomes": 97,
+          "houses": 3,
           "adus": 0,
-          "homes": 101
+          "homes": 100
         },
         "Under Construction": {
-          "projects": 23,
-          "projectHomes": 364,
+          "projects": 24,
+          "projectHomes": 366,
           "houses": 75,
           "adus": 16,
-          "homes": 455
+          "homes": 457
         },
         "Complete": {
           "projects": 16,
@@ -1412,23 +1412,23 @@
         "Applied": {
           "projects": 16,
           "projectHomes": 331,
-          "houses": 14,
+          "houses": 12,
           "adus": 1,
-          "homes": 346
+          "homes": 344
         },
         "Approved": {
           "projects": 6,
           "projectHomes": 91,
-          "houses": 5,
+          "houses": 6,
           "adus": 0,
-          "homes": 96
+          "homes": 97
         },
         "Under Construction": {
           "projects": 19,
           "projectHomes": 461,
-          "houses": 72,
+          "houses": 74,
           "adus": 8,
-          "homes": 541
+          "homes": 543
         },
         "Complete": {
           "projects": 9,
@@ -1495,6 +1495,191 @@
   "streetViewKey": "AIzaSyAreaGN70akUqiiz5OEd0NiuJG-9yNMTBU",
   "projects": [
     {
+      "id": "city-b2514195bldr",
+      "name": "3921 E 32nd Ave Duplex",
+      "address": "3921 E 32nd Ave",
+      "neighborhood": "Lincoln Heights",
+      "parcelId": "35341.1140",
+      "lat": 47.625596464565746,
+      "lng": -117.352906833359,
+      "status": "Under Construction",
+      "statusUpdated": "2026-12-10",
+      "stageSource": "city permit records: 1 trade permit(s) issued since the building permit",
+      "lastVerified": "2026-12-10",
+      "projectType": "Duplex",
+      "units": 2,
+      "unitsSource": "permit description",
+      "stories": null,
+      "description": "A new duplex.",
+      "permitNumbers": [
+        "B2514195BLDR",
+        "B2619564PLMB"
+      ],
+      "permits": [
+        {
+          "id": "B2514195BLDR",
+          "type": "Residential Building Permit",
+          "status": "Issued",
+          "opened": "2025-08-22",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=00935&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2619564PLMB",
+          "type": "Plumbing Permit",
+          "status": "Issued",
+          "opened": "2026-12-08",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=01180&agencyCode=SPOKANE&IsToShowInspection="
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Under Construction",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Duplex (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "2",
+          "kind": "text"
+        },
+        {
+          "label": "Permit application",
+          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=00935&agencyCode=SPOKANE&IsToShowInspection=",
+          "kind": "link"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane permit records",
+          "kind": "text"
+        }
+      ],
+      "lastActivity": "2025-08-22",
+      "descriptionCity": "New Duplex - Owner Builder.",
+      "buildingType": "Duplex",
+      "buildingTypeInferred": true,
+      "middleHousing": true,
+      "neighborhoodCouncil": "Lincoln Heights",
+      "councilDistrict": 2,
+      "parcels": [
+        "35341.1140"
+      ],
+      "acres": 0.15,
+      "homesPerAcre": 13.3,
+      "zone": "R1",
+      "zoneBase": "R1",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential",
+      "transitMiles": 0.78,
+      "transitStop": "Southeast Blvd @ Regal",
+      "transitRoutes": [
+        "4"
+      ],
+      "siteUse": "Vacant land",
+      "siteUseWhen": "before",
+      "landValue": 120000,
+      "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2023-11-17",
+          "price": 135000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
+      "lastSale": {
+        "date": "2023-11-17",
+        "price": 135000,
+        "parcels": 1,
+        "of": 1
+      },
+      "values": [
+        {
+          "year": 2027,
+          "total": 120000,
+          "land": 120000
+        },
+        {
+          "year": 2026,
+          "total": 120000,
+          "land": 120000
+        },
+        {
+          "year": 2025,
+          "total": 90000,
+          "land": 90000
+        },
+        {
+          "year": 2024,
+          "total": 75000,
+          "land": 75000
+        }
+      ],
+      "walk": {
+        "grocery": 0,
+        "school": 0,
+        "park": 2,
+        "library": 0,
+        "food": 0,
+        "nearestGrocery": {
+          "name": "Trader Joe's",
+          "miles": 0.7
+        }
+      },
+      "svPano": "PZo19rgpR3gy7fRbNdkMFg",
+      "svHeading": 8,
+      "svDate": "2025-05",
+      "historicDistrict": "",
+      "mfteArea": "AHEA",
+      "oz2": false,
+      "qct": false,
+      "tract": "53063004701",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.2221,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 1243.0,
+            "city": 1215.0
+          },
+          "popChange": {
+            "tract": 0.2494,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "interface",
+      "milestones": [
+        {
+          "date": "2025-08-22",
+          "label": "Building permit filed",
+          "estimated": false
+        },
+        {
+          "date": "2026-12-08",
+          "label": "First trade permit filed; construction likely under way",
+          "estimated": true
+        }
+      ],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
       "id": "city-b2404761bldc",
       "name": "Redband Multifamily Buildings C & D",
       "address": "1620 N River Ridge Blvd",
@@ -1503,9 +1688,9 @@
       "lat": 47.672805578957096,
       "lng": -117.47127017931133,
       "status": "Complete",
-      "statusUpdated": "2026-12-08",
+      "statusUpdated": "2026-12-09",
       "stageSource": "city rental registry: 48 homes registered as a rental",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 48,
       "unitsSource": "permit description",
@@ -1706,7 +1891,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-12-07",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -1893,7 +2078,7 @@
       "status": "Complete",
       "statusUpdated": "2026-12-07",
       "stageSource": "city plat map: preliminary plat on file; 1 building permit(s) on its lots",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 1,
       "unitsSource": "city permit map (new homes permitted on the plat's lots)",
       "stories": null,
@@ -2072,7 +2257,7 @@
       "status": "Complete",
       "statusUpdated": "2026-12-07",
       "stageSource": "city plat map: preliminary plat on file; 1 building permit(s) on its lots",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 1,
       "unitsSource": "city permit map (new homes permitted on the plat's lots)",
       "stories": null,
@@ -2250,7 +2435,7 @@
       "status": "Complete",
       "statusUpdated": "2026-12-05",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 48,
       "unitsSource": "city weekly permit report",
@@ -2767,7 +2952,7 @@
       "status": "Applied",
       "statusUpdated": "2026-12-05",
       "stageSource": "city permit records: in plan review",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Conversion or addition",
       "units": 10,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -3132,7 +3317,7 @@
       "status": "Complete",
       "statusUpdated": "2026-12-03",
       "stageSource": "city permit records: every new-building electrical permit is finaled (the building permit isn't on the city's map)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 36,
       "unitsSource": "city MFTE contract",
@@ -3442,7 +3627,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-12-03",
       "stageSource": "city permit records: no filings since 2025-06-03 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 53,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -3691,7 +3876,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-12-02",
       "stageSource": "city permit records: 2 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "city weekly permit report",
@@ -3930,7 +4115,7 @@
       "status": "Applied",
       "statusUpdated": "2026-12-02",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 3,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -4063,7 +4248,7 @@
       "status": "Applied",
       "statusUpdated": "2026-12-02",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -4229,7 +4414,7 @@
       "status": "Applied",
       "statusUpdated": "2026-12-02",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 4,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -4376,7 +4561,7 @@
       "status": "Approved",
       "statusUpdated": "2026-12-02",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -4529,7 +4714,7 @@
       "status": "Applied",
       "statusUpdated": "2026-12-02",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 6,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -4784,6 +4969,20 @@
       "descriptionCity": "New 3 story, 31 unit active adult apartment building.",
       "newsAuto": [
         {
+          "url": "https://www.spokanejournal.com/articles/18633-multifamily-permits-here-strong-through-july",
+          "headline": "Year-to-date apartment permits rise through July",
+          "outlet": "Spokane Journal of Business",
+          "date": "2026-08-27",
+          "image": "https://www.spokanejournal.com/ext/resources/2026/08/25/Apartment-%28159%29_web.jpg?height=635&t=1787814073&width=1200"
+        },
+        {
+          "url": "https://www.spokanejournal.com/articles/17995-riverview-retirement-to-add-senior-housing",
+          "headline": "Riverview Retirement to add senior housing",
+          "outlet": "Spokane Journal of Business",
+          "date": "2026-03-01",
+          "image": "https://www.spokanejournal.com/ext/resources/2026/01/30/The-Crest_web.jpg?height=635&t=1770929418&width=1200"
+        },
+        {
           "url": "https://www.spokesman.com/stories/2026/jan/18/the-dirt-jubilant-hollisterstier-planning-new-labo/",
           "headline": "The Dirt: Jubilant HollisterStier planning new laboratory",
           "outlet": "The Spokesman-Review",
@@ -4913,24 +5112,24 @@
           "count": 9,
           "docs": [
             {
+              "date": "",
               "title": "Notice of application",
-              "url": "https://static.spokanecity.org/documents/projects/riverview-retirement-shoreline-conditional-use-permit/riverview-retirement-shoreline-conditional-use-permit-notice-of-application.pdf",
-              "date": ""
+              "url": "https://static.spokanecity.org/documents/projects/riverview-retirement-shoreline-conditional-use-permit/riverview-retirement-shoreline-conditional-use-permit-notice-of-application.pdf"
             },
             {
+              "date": "",
               "title": "General application",
-              "url": "https://static.spokanecity.org/documents/projects/riverview-retirement-shoreline-conditional-use-permit/riverview-retirement-shoreline-conditional-use-permit-general-application.pdf",
-              "date": ""
+              "url": "https://static.spokanecity.org/documents/projects/riverview-retirement-shoreline-conditional-use-permit/riverview-retirement-shoreline-conditional-use-permit-general-application.pdf"
             },
             {
+              "date": "",
               "title": "Conditional use permit application",
-              "url": "https://static.spokanecity.org/documents/projects/riverview-retirement-shoreline-conditional-use-permit/riverview-retirement-shoreline-conditional-use-permit-conditional-application.pdf",
-              "date": ""
+              "url": "https://static.spokanecity.org/documents/projects/riverview-retirement-shoreline-conditional-use-permit/riverview-retirement-shoreline-conditional-use-permit-conditional-application.pdf"
             },
             {
+              "date": "",
               "title": "Shoreline permit application",
-              "url": "https://static.spokanecity.org/documents/projects/riverview-retirement-shoreline-conditional-use-permit/riverview-retirement-shoreline-conditional-use-permit-shoreline-application.pdf",
-              "date": ""
+              "url": "https://static.spokanecity.org/documents/projects/riverview-retirement-shoreline-conditional-use-permit/riverview-retirement-shoreline-conditional-use-permit-shoreline-application.pdf"
             }
           ]
         }
@@ -4948,7 +5147,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-11-30",
       "stageSource": "city permit records: no filings since 2025-05-30 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 48,
       "unitsSource": "edited by hand on 2026-12-08",
@@ -5123,7 +5322,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-11-28",
       "stageSource": "city permit records: water meter permit filed since the building permit",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 24,
       "unitsSource": "city monthly permit report (as of 2026-05-31)",
@@ -5381,7 +5580,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-11-28",
       "stageSource": "city permit records: water meter permit filed since the building permit",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 236,
       "unitsSource": "city monthly permit report (as of 2026-05-31)",
@@ -5818,6 +6017,13 @@
       "lastActivity": "2026-09-23",
       "newsAuto": [
         {
+          "url": "https://www.spokanejournal.com/articles/18633-multifamily-permits-here-strong-through-july",
+          "headline": "Year-to-date apartment permits rise through July",
+          "outlet": "Spokane Journal of Business",
+          "date": "2026-08-27",
+          "image": "https://www.spokanejournal.com/ext/resources/2026/08/25/Apartment-%28159%29_web.jpg?height=635&t=1787814073&width=1200"
+        },
+        {
           "url": "https://www.spokanejournal.com/articles/15802-binw-garland-apartments-centennial-lofts-nodo-spokane",
           "headline": "Plans for five multifamily developments move forward",
           "outlet": "Spokane Journal of Business",
@@ -5936,7 +6142,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-11-28",
       "stageSource": "city permit records: water meter permit filed since the building permit",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 22,
       "unitsSource": "city weekly permit report",
@@ -6214,7 +6420,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-11-28",
       "stageSource": "city permit records: water meter permit filed since the building permit",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -6422,7 +6628,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-11-28",
       "stageSource": "city permit records: water meter permit filed since the building permit",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -6638,7 +6844,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-11-24",
       "stageSource": "edited by hand on 2026-11-27",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": null,
       "unitsSource": "",
@@ -6791,7 +6997,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-11-23",
       "stageSource": "city permit records: 4 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Conversion or addition",
       "units": 96,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -6938,13 +7144,22 @@
           "url": "https://www.spokesman.com/stories/2025/jul/10/developer-jordan-tampien-faces-foreclosure-of-bric/",
           "headline": "Developer Jordan Tampien faces foreclosure of Brick West Brewing",
           "outlet": "The Spokesman-Review",
-          "date": "2025-07-10"
+          "date": "2025-07-10",
+          "image": "https://thumb.spokesman.com/YCNznRdZ5wz0ohWmUaaNM3G9508=/2400x1260/smart/media.spokesman.com/photos/2025/09/10/686f025330ffa.hires.jpg"
+        },
+        {
+          "url": "https://www.spokanejournal.com/articles/18633-multifamily-permits-here-strong-through-july",
+          "headline": "Year-to-date apartment permits rise through July",
+          "outlet": "Spokane Journal of Business",
+          "date": "2026-08-27",
+          "image": "https://www.spokanejournal.com/ext/resources/2026/08/25/Apartment-%28159%29_web.jpg?height=635&t=1787814073&width=1200"
         },
         {
           "url": "https://www.spokanejournal.com/articles/37-peyton-building-offices-to-be-converted-to-housing",
           "headline": "Peyton Building offices to be converted to housing",
           "outlet": "Spokane Journal of Business",
-          "date": "2023-03-30"
+          "date": "2023-03-30",
+          "image": "https://www.spokanejournal.com/ext/resources/news/39f86e89fe4341b455db5ac0a8840a4a.jpg?height=635&t=1702506084&width=1200"
         }
       ],
       "buildingType": "Conversion or addition",
@@ -7083,7 +7298,7 @@
       "status": "Applied",
       "statusUpdated": "2026-11-18",
       "stageSource": "city permit records: in plan review",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Fiveplex or sixplex",
       "units": 12,
       "unitsSource": "edited by hand on 2026-11-27",
@@ -7098,7 +7313,7 @@
         {
           "id": "B2618601BLDC",
           "type": "Commercial Building New",
-          "status": "Pending",
+          "status": "Plan Review",
           "opened": "2026-11-18",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BCN&capID2=00000&capID3=00516&agencyCode=SPOKANE&IsToShowInspection="
         },
@@ -7335,7 +7550,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-11-18",
       "stageSource": "edited by hand on 2026-11-27",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 24,
       "unitsSource": "edited by hand on 2026-11-27",
@@ -7536,7 +7751,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-11-17",
       "stageSource": "city permit records: 2 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 7,
       "unitsSource": "permit description",
@@ -8132,7 +8347,7 @@
       "status": "Applied",
       "statusUpdated": "2026-11-12",
       "stageSource": "city permit records: in plan review",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 18,
       "unitsSource": "edited by hand on 2026-11-27",
@@ -8372,7 +8587,7 @@
       "status": "Applied",
       "statusUpdated": "2026-11-12",
       "stageSource": "edited by hand on 2026-11-27",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "permit description (B2618273BLDC, from an Accela export)",
@@ -8542,7 +8757,7 @@
       "status": "Applied",
       "statusUpdated": "2026-11-12",
       "stageSource": "edited by hand on 2026-12-05",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Triplex or fourplex",
       "units": 16,
       "unitsSource": "edited by hand on 2026-12-05",
@@ -8725,7 +8940,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-11-11",
       "stageSource": "edited by hand on 2026-11-27",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Fiveplex or sixplex",
       "units": 6,
       "unitsSource": "permit description",
@@ -8998,12 +9213,12 @@
       "address": "8514 N Orchard Ct",
       "neighborhood": "Five Mile Prairie",
       "parcelId": "26244.4414",
-      "lat": 47.73520312200365,
-      "lng": -117.44211412337836,
+      "lat": 47.73520312925366,
+      "lng": -117.44211413236151,
       "status": "Under Construction",
       "statusUpdated": "2026-11-06",
       "stageSource": "city permit records: 2 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -9176,7 +9391,7 @@
       "status": "Applied",
       "statusUpdated": "2026-11-05",
       "stageSource": "city permit records: in plan review",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "House + ADU",
       "units": 2,
       "unitsSource": "permit description",
@@ -9354,7 +9569,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-11-05",
       "stageSource": "edited by hand on 2026-12-07",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "edited by hand on 2026-12-07",
@@ -9557,7 +9772,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-11-05",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -9744,7 +9959,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-10-29",
       "stageSource": "city permit records: no filings since 2025-04-29 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Conversion or addition",
       "units": 2,
       "unitsSource": "permit description",
@@ -9927,7 +10142,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-10-26",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Fiveplex or sixplex",
       "units": 6,
       "unitsSource": "permit description",
@@ -10177,6 +10392,15 @@
         "url": "https://static.spokanecity.org/documents/officialgazettes/2025/06/official-gazette-2025-06-25.pdf"
       },
       "descriptionCity": "New 2 story 4-Unit Townhome.",
+      "newsAuto": [
+        {
+          "url": "https://www.spokanejournal.com/articles/17412-valleyway-townhomes",
+          "headline": "Over two dozen townhomes proposed in Valley",
+          "outlet": "Spokane Journal of Business",
+          "date": "2025-08-14",
+          "image": "https://www.spokanejournal.com/ext/resources/2025/08/12/Valleyway_Townhomes_Map.jpg?height=635&t=1755174942&width=1200"
+        }
+      ],
       "buildingType": "Townhomes",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -10544,7 +10768,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-10-15",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 12,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -10898,7 +11122,7 @@
       "status": "Applied",
       "statusUpdated": "2026-10-01",
       "stageSource": "city permit records: in plan review",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -11075,7 +11299,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-09-29",
       "stageSource": "city plat map: preliminary plat on file; 2 building permit(s) on its lots",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 2,
       "unitsSource": "city permit map (new homes permitted on the plat's lots)",
       "stories": null,
@@ -11267,7 +11491,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-09-28",
       "stageSource": "city permit records: no filings since 2025-03-28 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 35,
       "unitsSource": "city Parking 2 People contract",
@@ -11381,6 +11605,12 @@
           "headline": "The Dirt: Plans for Hillyard improvement project; Bovey on the move",
           "outlet": "The Spokesman-Review",
           "date": "2025-02-16"
+        },
+        {
+          "url": "https://www.spokanejournal.com/articles/16778-hillyard-pda-to-build-125m-mixed-use-project",
+          "headline": "Hillyard PDA plans $12.5M mixed-use project",
+          "outlet": "Spokane Journal of Business",
+          "date": "2025-02-13"
         }
       ],
       "buildingType": "Apartments",
@@ -11516,7 +11746,7 @@
       "status": "Applied",
       "statusUpdated": "2026-09-28",
       "stageSource": "city permit records: in plan review",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "permit description",
@@ -11724,7 +11954,7 @@
       "status": "Applied",
       "statusUpdated": "2026-09-28",
       "stageSource": "city permit records: in plan review",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 11,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -12110,7 +12340,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-09-25",
       "stageSource": "city permit records: no filings since 2025-03-25 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 101,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -12204,6 +12434,13 @@
       "stalledSince": "2026-09-25",
       "descriptionCity": "Pacific and Perry Multi-Family Building A is a 4-story double-loaded corridor building containing 70 dwelling units. Building B is a 4-story walk-up apartment building containing 31 dwelling units. All existing structures will be demolished. Alleyway and East 2nd (upper) Ave will receive street improvements.",
       "newsAuto": [
+        {
+          "url": "https://www.spokanejournal.com/articles/17568-multifamily-complex-eyed-in-liberty-park-area",
+          "headline": "Multifamily complex eyed in Liberty Park area",
+          "outlet": "Spokane Journal of Business",
+          "date": "2025-10-09",
+          "image": "https://www.spokanejournal.com/ext/resources/2025/10/01/Pacific-2_web.jpg?height=635&t=1759993312&width=1200"
+        },
         {
           "url": "https://www.spokesman.com/stories/2025/mar/30/the-dirt-hundred-housing-units-planned-for-perry-s/",
           "headline": "The Dirt: Hundred housing units planned for Perry Street",
@@ -12350,7 +12587,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-09-25",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "edited by hand on 2026-12-05",
@@ -12570,7 +12807,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-09-21",
       "stageSource": "city permit records: no filings since 2025-03-21 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 8,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -12736,7 +12973,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-09-21",
       "stageSource": "city permit records: no filings since 2025-03-21 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 4,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -12861,7 +13098,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-09-19",
       "stageSource": "city permit records: no filings since 2025-03-19 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Fiveplex or sixplex",
       "units": 6,
       "unitsSource": "permit description (B2504375SEPA, from an Accela export)",
@@ -13032,7 +13269,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-09-16",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Fiveplex or sixplex",
       "units": 6,
       "unitsSource": "permit description",
@@ -13233,7 +13470,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-09-16",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Triplex or fourplex",
       "units": 3,
       "unitsSource": "permit description",
@@ -13391,7 +13628,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-09-16",
       "stageSource": "city permit records: building permits withdrawn or expired",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 4,
       "unitsSource": "edited by hand on 2026-12-07",
@@ -13551,7 +13788,7 @@
       "status": "Applied",
       "statusUpdated": "2026-09-15",
       "stageSource": "city permit records: in plan review",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Triplex or fourplex",
       "units": 3,
       "unitsSource": "permit description",
@@ -13731,7 +13968,7 @@
       "status": "Applied",
       "statusUpdated": "2026-09-08",
       "stageSource": "city permit records: in plan review",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 3,
       "unitsSource": "permit description",
@@ -13909,7 +14146,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-09-06",
       "stageSource": "city permit records: no filings since 2025-03-06 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 76,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -14105,7 +14342,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-09-03",
       "stageSource": "city permit records: no filings since 2025-03-03 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 22,
       "unitsSource": "permit description",
@@ -14312,7 +14549,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-09-03",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 8,
       "unitsSource": "permit description",
@@ -14485,7 +14722,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-09-03",
       "stageSource": "city permit records: no filings since 2025-03-03 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 4,
       "unitsSource": "edited by hand on 2026-12-01",
@@ -14669,7 +14906,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-09-02",
       "stageSource": "city permit records: 2 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 2,
       "unitsSource": "permit description",
@@ -14843,7 +15080,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-08-27",
       "stageSource": "edited by hand on 2026-12-08",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Senior & group living",
       "units": 25,
       "unitsSource": "edited by hand on 2026-12-08",
@@ -15077,7 +15314,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-08-26",
       "stageSource": "city permit records: 3 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "city weekly permit report",
@@ -15362,7 +15599,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-08-25",
       "stageSource": "city permit records: 4 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Triplex or fourplex",
       "units": 3,
       "unitsSource": "edited by hand on 2026-11-27",
@@ -15692,7 +15929,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-08-24",
       "stageSource": "city permit records: 2 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Conversion or addition",
       "units": 3,
       "unitsSource": "permit description (B2604527BLDC, from an Accela export)",
@@ -15943,7 +16180,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-08-19",
       "stageSource": "city permit records: 1 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Fiveplex or sixplex",
       "units": 32,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -16270,6 +16507,15 @@
       ],
       "editedAt": "2026-12-07T06:23:08Z",
       "lastActivity": "2025-09-19",
+      "newsAuto": [
+        {
+          "url": "https://www.spokanejournal.com/articles/18633-multifamily-permits-here-strong-through-july",
+          "headline": "Year-to-date apartment permits rise through July",
+          "outlet": "Spokane Journal of Business",
+          "date": "2026-08-27",
+          "image": "https://www.spokanejournal.com/ext/resources/2026/08/25/Apartment-%28159%29_web.jpg?height=635&t=1787814073&width=1200"
+        }
+      ],
       "buildingType": "Fiveplex or sixplex",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -16366,7 +16612,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-08-19",
       "stageSource": "edited by hand on 2026-11-27",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 4,
       "unitsSource": "permit description (B26M0087PDEV, from an Accela export)",
@@ -16548,7 +16794,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-08-12",
       "stageSource": "city permit records: 3 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -16755,7 +17001,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-08-11",
       "stageSource": "city permit records: 4 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 20,
       "unitsSource": "city weekly permit report",
@@ -17007,6 +17253,13 @@
       "descriptionCity": "New 20 Unit Multifamily Building, 4 stories above grade.",
       "newsAuto": [
         {
+          "url": "https://www.spokanejournal.com/articles/18378-20-unit-multifamily-to-begin-construction-on-south-hill",
+          "headline": "Multifamily units proposed on lower South Hill",
+          "outlet": "Spokane Journal of Business",
+          "date": "2026-06-04",
+          "image": "https://www.spokanejournal.com/ext/resources/2026/06/02/26-0109-619-South-Cedar-Landmarks-Package-8_web.jpg?height=635&t=1780556507&width=1200"
+        },
+        {
           "url": "https://www.spokesman.com/stories/2026/apr/26/the-dirt-mckinley-school-conversion-project-resurf/",
           "headline": "The Dirt: McKinley School conversion project resurfaces near Spokane's Sprague Union District",
           "outlet": "The Spokesman-Review",
@@ -17170,7 +17423,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-08-08",
       "stageSource": "city permit records: building permits withdrawn or expired",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 18,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -17378,7 +17631,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-08-06",
       "stageSource": "city permit records: 6 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Triplex or fourplex",
       "units": 8,
       "unitsSource": "city weekly permit report",
@@ -17710,7 +17963,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-08-05",
       "stageSource": "city permit records: electrical permit for the new building issued (the building permit isn't on the city's map)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 156,
       "unitsSource": "electrical permit description",
@@ -18225,7 +18478,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-08-01",
       "stageSource": "edited by hand on 2026-12-08",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 168,
       "unitsSource": "edited by hand on 2026-12-08",
@@ -18407,7 +18660,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-07-31",
       "stageSource": "city permit records: no filings since 2025-01-31 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Conversion or addition",
       "units": 3,
       "unitsSource": "permit description",
@@ -18646,7 +18899,7 @@
       "status": "Approved",
       "statusUpdated": "2026-07-27",
       "stageSource": "city permit records: building permit issued",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 82,
       "unitsSource": "city weekly permit report",
@@ -18786,6 +19039,20 @@
       "descriptionCity": "New 4 story, 82 unit independent senior housing building.",
       "newsAuto": [
         {
+          "url": "https://www.spokanejournal.com/articles/18633-multifamily-permits-here-strong-through-july",
+          "headline": "Year-to-date apartment permits rise through July",
+          "outlet": "Spokane Journal of Business",
+          "date": "2026-08-27",
+          "image": "https://www.spokanejournal.com/ext/resources/2026/08/25/Apartment-%28159%29_web.jpg?height=635&t=1787814073&width=1200"
+        },
+        {
+          "url": "https://www.spokanejournal.com/articles/17995-riverview-retirement-to-add-senior-housing",
+          "headline": "Riverview Retirement to add senior housing",
+          "outlet": "Spokane Journal of Business",
+          "date": "2026-03-01",
+          "image": "https://www.spokanejournal.com/ext/resources/2026/01/30/The-Crest_web.jpg?height=635&t=1770929418&width=1200"
+        },
+        {
           "url": "https://www.spokesman.com/stories/2026/jan/18/the-dirt-jubilant-hollisterstier-planning-new-labo/",
           "headline": "The Dirt: Jubilant HollisterStier planning new laboratory",
           "outlet": "The Spokesman-Review",
@@ -18884,11 +19151,11 @@
       "neighborhood": "Five Mile Prairie",
       "parcelId": "26244.4413",
       "lat": 47.73533840132786,
-      "lng": -117.44206374136563,
+      "lng": -117.44206374495889,
       "status": "Complete",
       "statusUpdated": "2026-07-27",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -19098,7 +19365,7 @@
       "status": "Approved",
       "statusUpdated": "2026-07-27",
       "stageSource": "edited by hand on 2026-11-28",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Conversion or addition",
       "units": 3,
       "unitsSource": "city weekly permit report",
@@ -19301,7 +19568,7 @@
       "status": "Applied",
       "statusUpdated": "2026-07-16",
       "stageSource": "edited by hand on 2026-11-27",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 200,
       "unitsSource": "city MFTE contract",
@@ -19421,6 +19688,20 @@
       "editedAt": "2026-11-27T00:00:00Z",
       "lastActivity": "2026-07-16",
       "newsAuto": [
+        {
+          "url": "https://www.spokanejournal.com/articles/18633-multifamily-permits-here-strong-through-july",
+          "headline": "Year-to-date apartment permits rise through July",
+          "outlet": "Spokane Journal of Business",
+          "date": "2026-08-27",
+          "image": "https://www.spokanejournal.com/ext/resources/2026/08/25/Apartment-%28159%29_web.jpg?height=635&t=1787814073&width=1200"
+        },
+        {
+          "url": "https://www.spokanejournal.com/articles/18576-70m-apartments-planned-for-kendall-yards",
+          "headline": "$70M mixed-use project planned in Kendall Yards",
+          "outlet": "Spokane Journal of Business",
+          "date": "2026-08-13",
+          "image": "https://www.spokanejournal.com/ext/resources/2026/08/10/Kendall-%281%29_web.jpg?height=635&t=1786604468&width=1200"
+        },
         {
           "url": "https://www.spokesman.com/stories/2026/jul/22/large-apartment-building-planned-for-construction-/",
           "headline": "Large apartment building planned for construction in Kendall Yards",
@@ -19559,7 +19840,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-07-14",
       "stageSource": "city permit records: no filings since 2025-01-14 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 9,
       "unitsSource": "edited by hand on 2026-12-01",
@@ -19730,7 +20011,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-07-10",
       "stageSource": "city permit records: 1 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 47,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -19900,6 +20181,20 @@
       "descriptionCity": "New 4 story 47 unit multifamily apartment building with a fire suppression system.",
       "newsAuto": [
         {
+          "url": "https://www.spokanejournal.com/articles/18633-multifamily-permits-here-strong-through-july",
+          "headline": "Year-to-date apartment permits rise through July",
+          "outlet": "Spokane Journal of Business",
+          "date": "2026-08-27",
+          "image": "https://www.spokanejournal.com/ext/resources/2026/08/25/Apartment-%28159%29_web.jpg?height=635&t=1787814073&width=1200"
+        },
+        {
+          "url": "https://www.spokanejournal.com/articles/17479-the-summit-apartments",
+          "headline": "$20.5M multifamily project to add 94 units on lower South Hill",
+          "outlet": "Spokane Journal of Business",
+          "date": "2025-09-11",
+          "image": "https://www.spokanejournal.com/ext/resources/2025/09/03/Exterior-apartments_web.jpg?height=635&t=1757574149&width=1200"
+        },
+        {
           "url": "https://www.spokesman.com/stories/2025/aug/10/the-dirt-apartment-complex-proposed-near-wisconsin/",
           "headline": "The Dirt: Apartment complex proposed near Wisconsinburger on lower South Hill",
           "outlet": "The Spokesman-Review",
@@ -19988,11 +20283,11 @@
       "neighborhood": "Five Mile Prairie",
       "parcelId": "26244.4411",
       "lat": 47.73560127092962,
-      "lng": -117.44223268033461,
+      "lng": -117.44223268302956,
       "status": "Complete",
       "statusUpdated": "2026-07-09",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -20202,7 +20497,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-07-09",
       "stageSource": "edited by hand on 2026-11-27",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 4,
       "unitsSource": "edited by hand on 2026-11-27",
@@ -20820,7 +21115,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-07-01",
       "stageSource": "city permit records: 4 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -21076,7 +21371,7 @@
       "status": "Applied",
       "statusUpdated": "2026-06-24",
       "stageSource": "edited by hand on 2026-11-27",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 12,
       "unitsSource": "edited by hand on 2026-11-27",
@@ -21355,7 +21650,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-06-23",
       "stageSource": "city plat map: final plat recorded; 1 building permit(s) on its lots",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 8,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -21533,7 +21828,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-06-22",
       "stageSource": "city permit records: 5 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "city weekly permit report",
@@ -21798,7 +22093,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-06-20",
       "stageSource": "city permit records: no filings since 2024-12-20 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 12,
       "unitsSource": "edited by hand on 2026-12-01",
@@ -21957,12 +22252,12 @@
       "address": "380 E 8th Ave",
       "neighborhood": "East Central",
       "parcelId": "35203.1406",
-      "lat": 47.64817920376651,
-      "lng": -117.35384407803429,
+      "lat": 47.64817920255618,
+      "lng": -117.35384407174607,
       "status": "Under Construction",
       "statusUpdated": "2026-06-19",
       "stageSource": "city permit records: 5 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -22238,7 +22533,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-06-16",
       "stageSource": "city permit records: no filings since 2024-12-16 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 5,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -22435,7 +22730,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-06-11",
       "stageSource": "city permit records: no filings since 2024-12-11 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 2,
       "unitsSource": "edited by hand on 2026-12-07",
@@ -22658,7 +22953,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-06-10",
       "stageSource": "city permit records: 4 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 30,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -22999,7 +23294,7 @@
       "status": "Complete",
       "statusUpdated": "2026-06-08",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -23289,24 +23584,24 @@
           "count": 4,
           "docs": [
             {
+              "date": "",
               "title": "Request for comments",
-              "url": "https://static.spokanecity.org/documents/projects/becirovic-preliminary-short-plat/becirovic-preliminary-short-plat-request for-comments.pdf",
-              "date": ""
+              "url": "https://static.spokanecity.org/documents/projects/becirovic-preliminary-short-plat/becirovic-preliminary-short-plat-request for-comments.pdf"
             },
             {
+              "date": "",
               "title": "General application",
-              "url": "https://static.spokanecity.org/documents/projects/becirovic-preliminary-short-plat/becirovic-preliminary-short-plat-general-application.pdf",
-              "date": ""
+              "url": "https://static.spokanecity.org/documents/projects/becirovic-preliminary-short-plat/becirovic-preliminary-short-plat-general-application.pdf"
             },
             {
+              "date": "",
               "title": "Preliminary short plat supplemental application",
-              "url": "https://static.spokanecity.org/documents/projects/becirovic-preliminary-short-plat/becirovic-preliminary-short-plat-psp-application.pdf",
-              "date": ""
+              "url": "https://static.spokanecity.org/documents/projects/becirovic-preliminary-short-plat/becirovic-preliminary-short-plat-psp-application.pdf"
             },
             {
+              "date": "",
               "title": "Preliminary plat map",
-              "url": "https://static.spokanecity.org/documents/projects/becirovic-preliminary-short-plat/becirovic-preliminary-short-plat-prelim-short-plat-map.pdf",
-              "date": ""
+              "url": "https://static.spokanecity.org/documents/projects/becirovic-preliminary-short-plat/becirovic-preliminary-short-plat-prelim-short-plat-map.pdf"
             }
           ]
         }
@@ -23324,7 +23619,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-06-01",
       "stageSource": "city permit records: electrical permit for the new building issued (the building permit isn't on the city's map)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 4,
       "unitsSource": "electrical permit description",
@@ -23615,6 +23910,15 @@
       "editedAt": "2026-12-05T08:43:53Z",
       "lastActivity": "2025-03-05",
       "descriptionCity": "Construction of a 4-story apartment building (40 units) with surface parking and site improvements.",
+      "newsAuto": [
+        {
+          "url": "https://www.spokanejournal.com/articles/17981-four-story-apartment-building-planned-for-perry-district",
+          "headline": "Apartments planned in Spokane's Perry District",
+          "outlet": "Spokane Journal of Business",
+          "date": "2026-02-12",
+          "image": "https://www.spokanejournal.com/ext/resources/2026/02/09/PerryApartments.jpg?height=635&t=1770883276&width=1200"
+        }
+      ],
       "buildingType": "Apartments",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -23974,7 +24278,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-05-29",
       "stageSource": "edited by hand on 2026-11-27",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Conversion or addition",
       "units": 10,
       "unitsSource": "edited by hand on 2026-11-27",
@@ -24147,7 +24451,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-05-29",
       "stageSource": "edited by hand on 2026-11-27",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 16,
       "unitsSource": "edited by hand on 2026-11-27",
@@ -24348,7 +24652,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-05-28",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -24519,7 +24823,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-05-27",
       "stageSource": "city permit records: 11 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "city weekly permit report",
@@ -24787,7 +25091,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-05-27",
       "stageSource": "edited by hand on 2026-11-27",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 18,
       "unitsSource": "edited by hand on 2026-11-27",
@@ -25022,7 +25326,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-05-26",
       "stageSource": "city permit records: no filings since 2024-11-26 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 60,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -25201,7 +25505,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-05-25",
       "stageSource": "city permit records: no filings since 2024-11-25 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "permit description",
@@ -25384,7 +25688,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-05-22",
       "stageSource": "city permit records: water meter permit filed since the building permit",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 9,
       "unitsSource": "city weekly permit report",
@@ -25664,7 +25968,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-05-20",
       "stageSource": "city permit records: 1 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Fiveplex or sixplex",
       "units": 12,
       "unitsSource": "city monthly permit report (as of 2026-05-31)",
@@ -25837,6 +26141,13 @@
       "descriptionCity": "Falls Ave Multi-Family - Building A New 3 - story apartment building with parking and site work. 6 units. Falls Ave Multi-Family - Building B New 3 - story apartment building with parking and site work. 6 units. Falls Ave Multi-Family Two (2) new 3-story multi-family buildings with a total of 10 dwelling units associated parking. Building A (along Falls) would have 6 units and Building B (along Ohio) would have 4 uits.",
       "newsAuto": [
         {
+          "url": "https://www.spokanejournal.com/articles/18306-hillside-apartments-coming-to-kendall-yards",
+          "headline": "$4M Kendall Yards apartment project commences",
+          "outlet": "Spokane Journal of Business",
+          "date": "2026-05-21",
+          "image": "https://www.spokanejournal.com/ext/resources/2026/05/15/Apartments-%2828%29_web.jpg?height=635&t=1779346874&width=1200"
+        },
+        {
           "url": "https://www.spokesman.com/stories/2026/feb/01/the-dirt-infamous-apartment-building-gets-new-life/",
           "headline": "The Dirt: Infamous apartment building gets new life",
           "outlet": "The Spokesman-Review",
@@ -25990,7 +26301,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-05-20",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Fiveplex or sixplex",
       "units": 6,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -26202,7 +26513,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-05-15",
       "stageSource": "city permit records: water meter permit filed since the building permit",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 8,
       "unitsSource": "permit description",
@@ -26491,7 +26802,7 @@
       "status": "Approved",
       "statusUpdated": "2026-05-14",
       "stageSource": "city permit records: building permit issued",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -26687,7 +26998,7 @@
       "status": "Applied",
       "statusUpdated": "2026-05-14",
       "stageSource": "edited by hand on 2026-11-27",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 29,
       "unitsSource": "permit description",
@@ -26810,6 +27121,13 @@
       "editedAt": "2026-11-27T00:00:00Z",
       "lastActivity": "2026-05-14",
       "newsAuto": [
+        {
+          "url": "https://www.spokanejournal.com/articles/18362-two-walkable-multifamily-projects-planned-in-spokane",
+          "headline": "CM Development plans two multifamily projects",
+          "outlet": "Spokane Journal of Business",
+          "date": "2026-06-04",
+          "image": "https://www.spokanejournal.com/ext/resources/2026/05/28/TheThreshold_web.jpg?height=635&t=1780556506&width=1200"
+        },
         {
           "url": "https://www.spokesman.com/stories/2026/may/24/the-dirt-apartment-building-planned-for-south-hill/",
           "headline": "The Dirt: Apartment building planned for South Hill",
@@ -26958,7 +27276,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-05-13",
       "stageSource": "city plat map: preliminary plat on file; 1 building permit(s) on its lots",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -27129,7 +27447,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-05-12",
       "stageSource": "city permit records: no filings since 2024-11-12 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "permit description",
@@ -27365,7 +27683,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-05-12",
       "stageSource": "city permit records: no filings since 2024-11-12 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -27544,7 +27862,7 @@
       "status": "Complete",
       "statusUpdated": "2026-05-11",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 44,
       "unitsSource": "permit description (B2413340SEPA, from an Accela export)",
@@ -27781,6 +28099,19 @@
       "descriptionCity": "Excelsior NW Blvd. Apartments New 3 story garden style walk up apartment building with associated parking lot and site work. Excelsior 2303 NW Blvd This project will include, but not limited to: Demo of existing structures, site development to support the construction of a new multi-family residential building and associated parking.",
       "newsAuto": [
         {
+          "url": "https://www.spokanejournal.com/articles/18074-excelsior-wellness-focuses-on-generational-housing",
+          "headline": "Excelsior Wellness makes progress on housing complex",
+          "outlet": "Spokane Journal of Business",
+          "date": "2026-03-26",
+          "image": "https://www.spokanejournal.com/ext/resources/2026/03/09/Excelsior-%283%29_web.jpg?height=635&t=1774508838&width=1200"
+        },
+        {
+          "url": "https://www.spokanejournal.com/articles/16734-two-spokane-county-housing-projects-receive-grants",
+          "headline": "Two Spokane County housing projects receive grants",
+          "outlet": "Spokane Journal of Business",
+          "date": "2025-01-31"
+        },
+        {
           "url": "https://www.spokanejournal.com/articles/16085-multifamily-occupancy",
           "headline": "Rental reset: Multifamily occupancy dips in early 2024",
           "outlet": "Spokane Journal of Business",
@@ -27885,7 +28216,7 @@
       "status": "Applied",
       "statusUpdated": "2026-05-11",
       "stageSource": "edited by hand on 2026-11-27",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 43,
       "unitsSource": "permit description",
@@ -28057,6 +28388,20 @@
           "date": "2026-10-15"
         },
         {
+          "url": "https://www.spokanejournal.com/articles/18633-multifamily-permits-here-strong-through-july",
+          "headline": "Year-to-date apartment permits rise through July",
+          "outlet": "Spokane Journal of Business",
+          "date": "2026-08-27",
+          "image": "https://www.spokanejournal.com/ext/resources/2026/08/25/Apartment-%28159%29_web.jpg?height=635&t=1787814073&width=1200"
+        },
+        {
+          "url": "https://www.spokanejournal.com/articles/18362-two-walkable-multifamily-projects-planned-in-spokane",
+          "headline": "CM Development plans two multifamily projects",
+          "outlet": "Spokane Journal of Business",
+          "date": "2026-06-04",
+          "image": "https://www.spokanejournal.com/ext/resources/2026/05/28/TheThreshold_web.jpg?height=635&t=1780556506&width=1200"
+        },
+        {
           "url": "https://www.spokesman.com/stories/2026/may/17/the-dirt-four-story-apartments-planned-near-libert/",
           "headline": "The Dirt: Four-story apartments planned near Liberty Park",
           "outlet": "The Spokesman-Review",
@@ -28067,12 +28412,6 @@
           "headline": "The Dirt: New restaurant to replace Gordy's Sechuan Cafe; new apartments planned near Liberty Park",
           "outlet": "The Spokesman-Review",
           "date": "2025-10-12"
-        },
-        {
-          "url": "https://www.spokanejournal.com/articles/468-seattle-developer-plans-160-unit-apartment-building-at-iron-bridge",
-          "headline": "Seattle developer plans 160-unit apartment building at Iron Bridge",
-          "outlet": "Spokane Journal of Business",
-          "date": "2022-07-14"
         }
       ],
       "buildingType": "Apartments",
@@ -28173,7 +28512,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-05-05",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -28311,7 +28650,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-04-29",
       "stageSource": "city permit records: no filings since 2024-10-29 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 10,
       "unitsSource": "permit description",
@@ -28502,7 +28841,7 @@
       "status": "Complete",
       "statusUpdated": "2026-04-27",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 2,
       "unitsSource": "permit description",
@@ -28657,7 +28996,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-04-21",
       "stageSource": "city permit map: B2605737BLDR issued, B2605738BLDR issued",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 2,
       "unitsSource": "city permit map (a new house and an ADU)",
       "stories": null,
@@ -28829,7 +29168,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-04-17",
       "stageSource": "city permit records: electrical permit for the new building issued (the building permit isn't on the city's map)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 88,
       "unitsSource": "city MFTE contract",
@@ -29273,7 +29612,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-04-17",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Senior & group living",
       "units": 9,
       "unitsSource": "edited by hand on 2026-12-07",
@@ -29507,7 +29846,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-04-16",
       "stageSource": "city permit records: no filings since 2024-10-16 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 8,
       "unitsSource": "edited by hand on 2026-12-03",
@@ -29687,12 +30026,12 @@
       "address": "1111 S Coeur D'Alene St",
       "neighborhood": "Latah/Hangman",
       "parcelId": "25243.4004",
-      "lat": 47.6453191239057,
-      "lng": -117.44449376056599,
+      "lat": 47.645319120274415,
+      "lng": -117.44449376775249,
       "status": "Stalled",
       "statusUpdated": "2026-04-16",
       "stageSource": "city permit records: no filings since 2024-10-16 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "permit description",
@@ -29891,7 +30230,7 @@
       "status": "Complete",
       "statusUpdated": "2026-04-14",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -29923,7 +30262,7 @@
         {
           "id": "B2503653MECH",
           "type": "Mechanical Permit",
-          "status": "Issued",
+          "status": "Final",
           "opened": "2025-03-06",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=00971&agencyCode=SPOKANE&IsToShowInspection="
         },
@@ -29937,7 +30276,7 @@
         {
           "id": "B2505061ELEC",
           "type": "Electrical Permit",
-          "status": "Issued",
+          "status": "Final",
           "opened": "2025-03-31",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=02001&agencyCode=SPOKANE&IsToShowInspection="
         },
@@ -30121,7 +30460,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-04-14",
       "stageSource": "edited by hand on 2026-12-04",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Senior & group living",
       "units": 4,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -30184,6 +30523,15 @@
       "editedAt": "2026-12-04T02:10:48Z",
       "lastActivity": "2026-04-14",
       "descriptionCity": "This project will include but is not limited to: Boundary line adjustments of existing parcels, demolition of existing residential structures and site elements on existing northern properties, preparation and installation of new utilities, new site grading, construction of new townhouse style multi-family dwellings.",
+      "newsAuto": [
+        {
+          "url": "https://www.spokanejournal.com/articles/18264-garland-apartments-to-expand-via-townhomes",
+          "headline": "$10M townhome project planned in Garland area",
+          "outlet": "Spokane Journal of Business",
+          "date": "2026-05-07",
+          "image": "https://www.spokanejournal.com/ext/resources/2026/05/04/Millennium-%2815%29_web.jpg?height=635&t=1778137262&width=1200"
+        }
+      ],
       "buildingType": "Senior & group living",
       "buildingTypeInferred": true,
       "middleHousing": false,
@@ -30317,7 +30665,7 @@
       "status": "Applied",
       "statusUpdated": "2026-04-14",
       "stageSource": "city permit records: MFTE Incentives D26-043INCT (on file); anchored, placed by the anchor's own point",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 43,
       "unitsSource": "edited by hand on 2026-12-07",
@@ -30433,10 +30781,18 @@
           "date": "2026-05-31"
         },
         {
+          "url": "https://www.spokanejournal.com/articles/18264-garland-apartments-to-expand-via-townhomes",
+          "headline": "$10M townhome project planned in Garland area",
+          "outlet": "Spokane Journal of Business",
+          "date": "2026-05-07",
+          "image": "https://www.spokanejournal.com/ext/resources/2026/05/04/Millennium-%2815%29_web.jpg?height=635&t=1778137262&width=1200"
+        },
+        {
           "url": "https://www.spokanejournal.com/articles/38-multifamily-projects-in-spokane-area-add-over-1k-units",
           "headline": "Multifamily projects in Spokane area add over 1K units",
           "outlet": "Spokane Journal of Business",
-          "date": "2023-03-30"
+          "date": "2023-03-30",
+          "image": "https://www.spokanejournal.com/ext/resources/news/b1aad068f8860bedf0c25663d435d34c.jpg?height=635&t=1702506084&width=1200"
         },
         {
           "url": "https://www.spokanejournal.com/articles/1028-mixed-use-project-planned-on-monroe-street",
@@ -30552,7 +30908,7 @@
       "status": "Applied",
       "statusUpdated": "2026-04-13",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 8,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -30723,7 +31079,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-04-08",
       "stageSource": "city permit records: no filings since 2024-10-08 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 30,
       "unitsSource": "permit description",
@@ -30930,7 +31286,7 @@
       "status": "Complete",
       "statusUpdated": "2026-04-08",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -31195,7 +31551,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-04-07",
       "stageSource": "city plat map: final plat recorded; 1 building permit(s) on its lots",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 5,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -31387,7 +31743,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-04-03",
       "stageSource": "city permit records: 2 of 6 buildings finaled",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 10,
       "unitsSource": "city weekly permit report, permit description",
@@ -31887,7 +32243,7 @@
       "status": "Complete",
       "statusUpdated": "2026-04-03",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -32087,7 +32443,7 @@
       "status": "Applied",
       "statusUpdated": "2026-03-31",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -32238,7 +32594,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-03-27",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Conversion or addition",
       "units": 29,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -32469,7 +32825,7 @@
       "status": "Complete",
       "statusUpdated": "2026-03-20",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -32683,7 +33039,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-03-19",
       "stageSource": "city permit records: no filings since 2024-09-19 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "House + ADU",
       "units": 8,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -32866,7 +33222,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-03-18",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -33094,7 +33450,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-03-17",
       "stageSource": "edited by hand on 2026-12-01",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 111,
       "unitsSource": "edited by hand on 2026-12-01",
@@ -33263,7 +33619,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-03-16",
       "stageSource": "city permit records: 4 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -33543,7 +33899,7 @@
       "status": "Applied",
       "statusUpdated": "2026-03-16",
       "stageSource": "city permit records: in plan review",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 8,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -33802,7 +34158,7 @@
       "status": "Complete",
       "statusUpdated": "2026-03-15",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -34063,7 +34419,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-03-13",
       "stageSource": "city permit records: no filings since 2024-09-13 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Triplex or fourplex",
       "units": 8,
       "unitsSource": "city plat map (homes on the plat)",
@@ -34274,7 +34630,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-03-12",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 24,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -34496,7 +34852,7 @@
       "status": "Complete",
       "statusUpdated": "2026-03-11",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 30,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -34816,6 +35172,37 @@
           "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2402193sepa-south-freya-multi-family/b2402193sepa-south-freya-multi-family-sepa-checklist.pdf"
         }
       ],
+      "cityDocs": [
+        {
+          "source": "landuse",
+          "record": "Z25-534PSP",
+          "title": "Projects",
+          "page": "https://my.spokanecity.org/projects/freya-preliminary-short-plat/",
+          "count": 6,
+          "docs": [
+            {
+              "title": "Decision",
+              "url": "https://static.spokanecity.org/documents/projects/freya-preliminary-short-plat/freya-preliminary-short-plat-decision.pdf",
+              "date": "2025-11-11"
+            },
+            {
+              "title": "Preliminary plat map (updated)",
+              "url": "https://static.spokanecity.org/documents/projects/freya-preliminary-short-plat/freya-preliminary-short-plat-map-2025-11-12.pdf",
+              "date": "2025-11-12"
+            },
+            {
+              "title": "General application",
+              "url": "https://static.spokanecity.org/documents/projects/freya-preliminary-short-plat/freya-preliminary-short-plat-general-application.pdf",
+              "date": ""
+            },
+            {
+              "title": "Preliminary short plat supplemental application",
+              "url": "https://static.spokanecity.org/documents/projects/freya-preliminary-short-plat/freya-preliminary-short-plat-application.pdf",
+              "date": ""
+            }
+          ]
+        }
+      ],
       "people": []
     },
     {
@@ -34829,7 +35216,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-03-10",
       "stageSource": "city permit records: no filings since 2024-09-10 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 12,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -34972,7 +35359,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-02-25",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "House + ADU",
       "units": 4,
       "unitsSource": "permit description",
@@ -35142,7 +35529,7 @@
       "status": "Approved",
       "statusUpdated": "2026-02-24",
       "stageSource": "city permit records: plan review approved",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Senior & group living",
       "units": 20,
       "unitsSource": "permit description",
@@ -35205,6 +35592,13 @@
       "lastActivity": "2026-02-24",
       "descriptionCity": "The construction of a new 20 unit building that will provide increased access for oncology patients' access to housing during cancer treatment in Spokane. Ten units will be used for short term housing for patients while the other ten units will be rentals intended to be leased to hospitals.",
       "newsAuto": [
+        {
+          "url": "https://www.spokanejournal.com/articles/18633-multifamily-permits-here-strong-through-july",
+          "headline": "Year-to-date apartment permits rise through July",
+          "outlet": "Spokane Journal of Business",
+          "date": "2026-08-27",
+          "image": "https://www.spokanejournal.com/ext/resources/2026/08/25/Apartment-%28159%29_web.jpg?height=635&t=1787814073&width=1200"
+        },
         {
           "url": "https://www.spokesman.com/stories/2026/feb/27/the-dirt-south-hill-grocery-and-liquor-planned-for/",
           "headline": "The Dirt: South Hill Grocery and Liquor planned for 17th and Ray",
@@ -35297,7 +35691,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-02-24",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 8,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -35559,7 +35953,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-02-24",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Triplex or fourplex",
       "units": 6,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -35740,7 +36134,7 @@
       "status": "Approved",
       "statusUpdated": "2026-02-24",
       "stageSource": "edited by hand on 2026-12-06",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 1,
       "unitsSource": "edited by hand on 2026-12-06",
@@ -35926,7 +36320,7 @@
       "status": "Approved",
       "statusUpdated": "2026-02-24",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 4,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -36070,7 +36464,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-02-23",
       "stageSource": "city permit records: no filings since 2024-08-23 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 64,
       "unitsSource": "edited by hand on 2026-12-09",
@@ -36284,7 +36678,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-02-12",
       "stageSource": "city permit records: no filings since 2024-08-12 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "House + ADU",
       "units": 2,
       "unitsSource": "permit description",
@@ -36467,7 +36861,7 @@
       "status": "Approved",
       "statusUpdated": "2026-02-12",
       "stageSource": "city permit records: building permit issued",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 24,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -36751,7 +37145,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-02-06",
       "stageSource": "city permit records: no filings since 2024-08-06 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Triplex or fourplex",
       "units": 3,
       "unitsSource": "edited by hand on 2026-12-07",
@@ -36951,12 +37345,12 @@
       "address": "8536 N Orchard Ct",
       "neighborhood": "Five Mile Prairie",
       "parcelId": "26244.4412",
-      "lat": 47.73547325375945,
-      "lng": -117.44207485711898,
+      "lat": 47.73547325980112,
+      "lng": -117.44207487239032,
       "status": "Complete",
       "statusUpdated": "2026-02-05",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -37179,7 +37573,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-02-02",
       "stageSource": "city permit records: 9 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 3,
       "unitsSource": "permit description",
@@ -37189,23 +37583,23 @@
         "B2510514BLDR",
         "B2510834BLDR",
         "B2510838BLDR",
-        "P2507070SEFC",
-        "P2507072WTAP",
-        "P2507073WTAP",
         "P2507068SEFC",
         "P2507071WTAP",
         "P2507074WMTR",
         "P2507075WMTR",
         "P2507076WMTR",
+        "P2507070SEFC",
+        "P2507072WTAP",
+        "P2507073WTAP",
         "B2601486ELEC",
-        "B2605083MECH",
         "B2605082MECH",
         "B2605081MECH",
+        "B2605083MECH",
         "B2606350ELEC",
         "B2606351ELEC",
-        "B2607121PLMB",
         "B2607120PLMB",
-        "B2607119PLMB"
+        "B2607119PLMB",
+        "B2607121PLMB"
       ],
       "permits": [
         {
@@ -37228,27 +37622,6 @@
           "status": "Issued",
           "opened": "2025-07-01",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=00752&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2507070SEFC",
-          "type": "Sewer Full Connect",
-          "status": "Final",
-          "opened": "2025-12-29",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PSB&capID2=00000&capID3=02589&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2507072WTAP",
-          "type": "Water Tap Permit",
-          "status": "Final",
-          "opened": "2025-12-29",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00661&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2507073WTAP",
-          "type": "Water Tap Permit",
-          "status": "Final",
-          "opened": "2025-12-29",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00662&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "P2507068SEFC",
@@ -37286,18 +37659,32 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWM&capID2=00000&capID3=00495&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
+          "id": "P2507070SEFC",
+          "type": "Sewer Full Connect",
+          "status": "Final",
+          "opened": "2025-12-29",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PSB&capID2=00000&capID3=02589&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2507072WTAP",
+          "type": "Water Tap Permit",
+          "status": "Final",
+          "opened": "2025-12-29",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00661&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2507073WTAP",
+          "type": "Water Tap Permit",
+          "status": "Final",
+          "opened": "2025-12-29",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00662&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
           "id": "B2601486ELEC",
           "type": "Electrical ePermit-New Bldgs & Addtns",
           "status": "Issued",
           "opened": "2026-02-02",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00542&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2605083MECH",
-          "type": "Mechanical Permit",
-          "status": "Issued",
-          "opened": "2026-04-09",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01380&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2605082MECH",
@@ -37314,6 +37701,13 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01378&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
+          "id": "B2605083MECH",
+          "type": "Mechanical Permit",
+          "status": "Issued",
+          "opened": "2026-04-09",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01380&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
           "id": "B2606350ELEC",
           "type": "Electrical ePermit-New Bldgs & Addtns",
           "status": "Issued",
@@ -37328,13 +37722,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=02305&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2607121PLMB",
-          "type": "Plumbing Permit",
-          "status": "Issued",
-          "opened": "2026-05-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00426&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2607120PLMB",
           "type": "Plumbing Permit",
           "status": "Issued",
@@ -37347,6 +37734,13 @@
           "status": "Issued",
           "opened": "2026-05-14",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00424&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2607121PLMB",
+          "type": "Plumbing Permit",
+          "status": "Issued",
+          "opened": "2026-05-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00426&agencyCode=SPOKANE&IsToShowInspection="
         }
       ],
       "drbFile": "",
@@ -37517,7 +37911,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-01-31",
       "stageSource": "city permit records: no filings since 2024-07-31 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 17,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -37715,7 +38109,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-01-30",
       "stageSource": "city permit records: 6 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "permit description",
@@ -37789,7 +38183,7 @@
         {
           "id": "B2601430ELEC",
           "type": "Limited Energy ePermit",
-          "status": "Issued",
+          "status": "Final",
           "opened": "2026-01-30",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00520&agencyCode=SPOKANE&IsToShowInspection="
         },
@@ -38017,7 +38411,7 @@
       "status": "Complete",
       "statusUpdated": "2026-01-28",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "city weekly permit report",
@@ -38244,7 +38638,7 @@
       "status": "Complete",
       "statusUpdated": "2026-01-23",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Conversion or addition",
       "units": 2,
       "unitsSource": "permit description",
@@ -38480,7 +38874,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-01-23",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 19,
       "unitsSource": "permit description",
@@ -38713,6 +39107,13 @@
       "descriptionCity": "Demolition of existing church building. Construction of a new community building to house worship space, childcare/preschool, leasing offices, gathering space, etc. Two three-story buildings with 22 apartments, associated parking, play area, landscaping and site utilities.",
       "newsAuto": [
         {
+          "url": "https://www.spokanejournal.com/articles/18256-zba-stays-busy-due-to-housing-shelter-needs",
+          "headline": "ZBA stays busy due to housing, shelter needs",
+          "outlet": "Spokane Journal of Business",
+          "date": "2026-05-07",
+          "image": "https://www.spokanejournal.com/ext/resources/2026/04/28/SarahBrede_PullQuote_web.jpg?height=635&t=1778137449&width=1200"
+        },
+        {
           "url": "https://www.spokesman.com/stories/2026/apr/16/the-dirt-from-beauty-to-bowling-downtown-hair-scho/",
           "headline": "The Dirt: From beauty to bowling, downtown hair school to receive mixed-use remodel",
           "outlet": "The Spokesman-Review",
@@ -38783,7 +39184,7 @@
       "status": "Applied",
       "statusUpdated": "2026-01-21",
       "stageSource": "city permit records: in plan review",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Conversion or addition",
       "units": 40,
       "unitsSource": "city monthly permit report (as of 2026-05-31)",
@@ -39101,7 +39502,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-01-20",
       "stageSource": "city permit records: 3 of 6 buildings finaled",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 24,
       "unitsSource": "city weekly permit report, permit description",
@@ -39433,7 +39834,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-01-20",
       "stageSource": "city plat map: preliminary plat on file; 1 building permit(s) on its lots",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 1,
       "unitsSource": "city permit map (new homes permitted on the plat's lots)",
       "stories": null,
@@ -39575,7 +39976,7 @@
       "status": "Applied",
       "statusUpdated": "2026-01-20",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -39712,7 +40113,7 @@
       "status": "Applied",
       "statusUpdated": "2026-01-20",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -39854,7 +40255,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-01-19",
       "stageSource": "city permit records: no filings since 2024-07-19 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 6,
       "unitsSource": "edited by hand on 2026-12-07",
@@ -40061,7 +40462,7 @@
       "status": "Complete",
       "statusUpdated": "2026-01-14",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 4,
       "unitsSource": "permit description",
@@ -40070,16 +40471,16 @@
       "permitNumbers": [
         "B2511463BLDR",
         "B2511464BLDR",
-        "B2600534ELEC",
         "B2600529ELEC",
-        "B2602270MECH",
-        "B2602272MECH",
+        "B2600534ELEC",
         "B2602267MECH",
         "B2602269MECH",
-        "B2603503PLMB",
+        "B2602270MECH",
+        "B2602272MECH",
         "B2603502PLMB",
-        "B2608550MECH",
-        "B2608548MECH"
+        "B2603503PLMB",
+        "B2608548MECH",
+        "B2608550MECH"
       ],
       "permits": [
         {
@@ -40097,13 +40498,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=00787&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2600534ELEC",
-          "type": "Electrical ePermit-New Bldgs & Addtns",
-          "status": "Final",
-          "opened": "2026-01-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00187&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2600529ELEC",
           "type": "Electrical ePermit-New Bldgs & Addtns",
           "status": "Final",
@@ -40111,18 +40505,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00183&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2602270MECH",
-          "type": "Mechanical Permit",
+          "id": "B2600534ELEC",
+          "type": "Electrical ePermit-New Bldgs & Addtns",
           "status": "Final",
-          "opened": "2026-02-16",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=00654&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2602272MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2026-02-16",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=00655&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2026-01-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00187&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2602267MECH",
@@ -40139,11 +40526,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=00653&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2603503PLMB",
-          "type": "Plumbing Permit",
+          "id": "B2602270MECH",
+          "type": "Mechanical Permit",
           "status": "Final",
-          "opened": "2026-03-12",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00238&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2026-02-16",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=00654&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2602272MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2026-02-16",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=00655&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2603502PLMB",
@@ -40153,11 +40547,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00237&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2608550MECH",
-          "type": "Mechanical Permit",
+          "id": "B2603503PLMB",
+          "type": "Plumbing Permit",
           "status": "Final",
-          "opened": "2026-06-09",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=02193&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2026-03-12",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00238&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2608548MECH",
@@ -40165,6 +40559,13 @@
           "status": "Final",
           "opened": "2026-06-09",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=02191&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2608550MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2026-06-09",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=02193&agencyCode=SPOKANE&IsToShowInspection="
         }
       ],
       "drbFile": "",
@@ -40326,7 +40727,7 @@
       "status": "Approved",
       "statusUpdated": "2026-01-13",
       "stageSource": "city permit records: building permit issued",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 29,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -40584,7 +40985,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-01-12",
       "stageSource": "city permit records: 3 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -40792,7 +41193,7 @@
       "status": "Applied",
       "statusUpdated": "2026-01-06",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -40929,7 +41330,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-12-17",
       "stageSource": "city permit records: building permits withdrawn or expired",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Conversion or addition",
       "units": 140,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -41113,7 +41514,7 @@
       "status": "Under Construction",
       "statusUpdated": "2025-12-15",
       "stageSource": "city plat map: final plat recorded; 4 building permit(s) on its lots",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 5,
       "unitsSource": "city permit map (new homes permitted on the plat's lots)",
       "stories": null,
@@ -41303,7 +41704,7 @@
       "status": "Complete",
       "statusUpdated": "2025-12-09",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -41558,7 +41959,7 @@
       "status": "Applied",
       "statusUpdated": "2025-11-25",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 7,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -41682,6 +42083,15 @@
         "addPermits"
       ],
       "editedAt": "2026-12-05T08:46:09Z",
+      "newsAuto": [
+        {
+          "url": "https://www.spokanejournal.com/articles/17725-new-townhomes-planned-near-liberty-park",
+          "headline": "New townhomes planned near Liberty Park",
+          "outlet": "Spokane Journal of Business",
+          "date": "2025-11-20",
+          "image": "https://www.spokanejournal.com/ext/resources/2025/11/17/Switchback_Map_Web2.jpg?height=635&t=1763625679&width=1200"
+        }
+      ],
       "buildingType": "Short plat",
       "buildingTypeInferred": true,
       "middleHousing": true,
@@ -41793,6 +42203,37 @@
       "wui": "",
       "milestones": [],
       "stageSinceExact": false,
+      "cityDocs": [
+        {
+          "source": "landuse",
+          "record": "Z25-617PSP",
+          "title": "Projects",
+          "page": "https://my.spokanecity.org/projects/hartson-unit-lot-subdivision-preliminary-short-plat/",
+          "count": 4,
+          "docs": [
+            {
+              "title": "Request for comments",
+              "url": "https://static.spokanecity.org/documents/projects/hartson-unit-lot-subdivision-preliminary-short-plat/hartson-unit-lot-rfc.pdf",
+              "date": ""
+            },
+            {
+              "title": "General application",
+              "url": "https://static.spokanecity.org/documents/projects/hartson-unit-lot-subdivision-preliminary-short-plat/hartson-unit-lot-general-application.pdf",
+              "date": ""
+            },
+            {
+              "title": "Preliminary short plat application",
+              "url": "https://static.spokanecity.org/documents/projects/hartson-unit-lot-subdivision-preliminary-short-plat/hartson-unit-lot-supplemental-application.pdf",
+              "date": ""
+            },
+            {
+              "title": "Preliminary plat map",
+              "url": "https://static.spokanecity.org/documents/projects/hartson-unit-lot-subdivision-preliminary-short-plat/hartson-unit-lot-map.pdf",
+              "date": ""
+            }
+          ]
+        }
+      ],
       "people": []
     },
     {
@@ -41806,7 +42247,7 @@
       "status": "Approved",
       "statusUpdated": "2025-11-13",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -41973,7 +42414,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-11-08",
       "stageSource": "city permit records: no filings since 2024-05-08 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 8,
       "unitsSource": "permit description",
@@ -42117,7 +42558,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-11-07",
       "stageSource": "city permit records: no filings since 2024-05-07 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 4,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -42286,7 +42727,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-11-06",
       "stageSource": "city permit records: no filings since 2024-05-06 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 16,
       "unitsSource": "edited by hand on 2026-12-04",
@@ -42440,7 +42881,7 @@
       "status": "Approved",
       "statusUpdated": "2025-11-05",
       "stageSource": "city permit records: building permit issued",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "city weekly permit report",
@@ -42663,7 +43104,7 @@
       "status": "Complete",
       "statusUpdated": "2025-11-05",
       "stageSource": "edited by hand on 2026-12-05",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "House + ADU",
       "units": 12,
       "unitsSource": "edited by hand on 2026-12-05",
@@ -42927,7 +43368,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-10-30",
       "stageSource": "city permit records: no filings since 2024-04-30 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Fiveplex or sixplex",
       "units": 6,
       "unitsSource": "permit description",
@@ -43110,7 +43551,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-10-30",
       "stageSource": "city permit records: no filings since 2024-04-30 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Fiveplex or sixplex",
       "units": 6,
       "unitsSource": "permit description",
@@ -43293,7 +43734,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-10-29",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 16,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -43511,7 +43952,7 @@
       "status": "Under Construction",
       "statusUpdated": "2025-10-27",
       "stageSource": "city plat map: preliminary plat on file; 1 building permit(s) on its lots",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 3,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -43667,7 +44108,7 @@
       "status": "Applied",
       "statusUpdated": "2025-10-27",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 5,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -43858,7 +44299,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-10-25",
       "stageSource": "city permit records: no filings since 2024-04-25 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -44058,7 +44499,7 @@
       "status": "Applied",
       "statusUpdated": "2025-10-21",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -44195,7 +44636,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-10-14",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Fiveplex or sixplex",
       "units": 18,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -44380,7 +44821,7 @@
       "status": "Complete",
       "statusUpdated": "2025-10-13",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "city weekly permit report",
@@ -44618,7 +45059,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-10-12",
       "stageSource": "city permit records: no filings since 2024-04-12 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "permit description",
@@ -44801,7 +45242,7 @@
       "status": "Approved",
       "statusUpdated": "2025-10-08",
       "stageSource": "city permit records: plan review approved",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 2,
       "unitsSource": "permit description",
@@ -45060,7 +45501,7 @@
       "status": "Applied",
       "statusUpdated": "2025-10-08",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -45219,7 +45660,7 @@
       "status": "Under Construction",
       "statusUpdated": "2025-10-08",
       "stageSource": "city plat map: preliminary plat on file; 1 building permit(s) on its lots",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -45391,7 +45832,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-10-07",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Triplex or fourplex",
       "units": 8,
       "unitsSource": "permit description",
@@ -45572,7 +46013,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-10-05",
       "stageSource": "city permit records: no filings since 2024-04-05 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 32,
       "unitsSource": "edited by hand on 2026-12-05",
@@ -45741,7 +46182,7 @@
       "status": "Complete",
       "statusUpdated": "2025-10-02",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 12,
       "unitsSource": "permit description (B24M0064PDEV, from an Accela export)",
@@ -46108,7 +46549,7 @@
       "status": "Complete",
       "statusUpdated": "2025-10-01",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 4,
       "unitsSource": "edited by hand on 2026-12-05",
@@ -46431,7 +46872,7 @@
       "status": "Complete",
       "statusUpdated": "2025-10-01",
       "stageSource": "city permit map: B2516447BLDR co final",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 2,
       "unitsSource": "city permit map (a new house and an ADU)",
       "stories": null,
@@ -46586,7 +47027,7 @@
       "status": "Approved",
       "statusUpdated": "2025-09-26",
       "stageSource": "city permit records: building permit issued",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 24,
       "unitsSource": "permit description",
@@ -46771,6 +47212,27 @@
       "lastActivity": "2025-09-29",
       "newsAuto": [
         {
+          "url": "https://www.spokanejournal.com/articles/18633-multifamily-permits-here-strong-through-july",
+          "headline": "Year-to-date apartment permits rise through July",
+          "outlet": "Spokane Journal of Business",
+          "date": "2026-08-27",
+          "image": "https://www.spokanejournal.com/ext/resources/2026/08/25/Apartment-%28159%29_web.jpg?height=635&t=1787814073&width=1200"
+        },
+        {
+          "url": "https://www.spokanejournal.com/articles/18294-missing-middle-housing-gains-traction-in-spokane",
+          "headline": "Missing middle housing gains traction in Spokane",
+          "outlet": "Spokane Journal of Business",
+          "date": "2026-05-21",
+          "image": "https://www.spokanejournal.com/ext/resources/2026/05/12/Ajit-%283%29_web.jpg?height=635&t=1779346875&width=1200"
+        },
+        {
+          "url": "https://www.spokanejournal.com/articles/17730-24-unit-avey-townhomes-proposed-in-five-mile-prairie",
+          "headline": "Avey Townhomes proposed on Five Mile Prairie",
+          "outlet": "Spokane Journal of Business",
+          "date": "2025-11-20",
+          "image": "https://www.spokanejournal.com/ext/resources/2025/11/17/AveyTownhomes_Map2.jpg?height=635&t=1763625678&width=1200"
+        },
+        {
           "url": "https://www.spokesman.com/stories/2025/oct/05/the-dirt-new-housing-planned-near-kendall-yards-sa/",
           "headline": "The Dirt: New housing planned near Kendall Yards; Salish School readies for relocation",
           "outlet": "The Spokesman-Review",
@@ -46857,7 +47319,7 @@
       "status": "Under Construction",
       "statusUpdated": "2025-09-25",
       "stageSource": "city permit records: 1 of 3 buildings finaled",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 9,
       "unitsSource": "permit description",
@@ -47069,7 +47531,7 @@
         {
           "id": "B2619413FENC",
           "type": "Fence Permit",
-          "status": "Revisions Required",
+          "status": "Plan Review Approved",
           "opened": "2026-12-04",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BFE&capID2=00000&capID3=00491&agencyCode=SPOKANE&IsToShowInspection="
         },
@@ -47313,7 +47775,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-09-20",
       "stageSource": "city permit records: no filings since 2024-03-20 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Senior & group living",
       "units": 88,
       "unitsSource": "edited by hand on 2026-12-05",
@@ -47536,7 +47998,7 @@
       "status": "Applied",
       "statusUpdated": "2025-09-10",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -47692,7 +48154,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-09-03",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 36,
       "unitsSource": "edited by hand on 2026-12-07",
@@ -47947,7 +48409,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-08-26",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 4,
       "unitsSource": "edited by hand on 2026-11-27",
@@ -48189,7 +48651,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-08-26",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Cottage housing",
       "units": 8,
       "unitsSource": "edited by hand on 2026-12-07",
@@ -48341,178 +48803,6 @@
       "people": []
     },
     {
-      "id": "city-b2514195bldr",
-      "name": "3921 E 32nd Ave Duplex",
-      "address": "3921 E 32nd Ave",
-      "neighborhood": "Lincoln Heights",
-      "parcelId": "35341.1140",
-      "lat": 47.625596464565746,
-      "lng": -117.352906833359,
-      "status": "Approved",
-      "statusUpdated": "2025-08-22",
-      "stageSource": "city permit records: building permit issued",
-      "lastVerified": "2026-12-09",
-      "projectType": "Duplex",
-      "units": 2,
-      "unitsSource": "permit description",
-      "stories": null,
-      "description": "A new duplex.",
-      "permitNumbers": [
-        "B2514195BLDR"
-      ],
-      "permits": [
-        {
-          "id": "B2514195BLDR",
-          "type": "Residential Building Permit",
-          "status": "Issued",
-          "opened": "2025-08-22",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=00935&agencyCode=SPOKANE&IsToShowInspection="
-        }
-      ],
-      "drbFile": "",
-      "imageUrl": "",
-      "imageCredit": "",
-      "docUrl": "",
-      "docLabel": "",
-      "sourceUrls": [],
-      "autoAdded": true,
-      "fields": [
-        {
-          "label": "Stage",
-          "value": "Approved",
-          "kind": "text"
-        },
-        {
-          "kind": "text",
-          "label": "Building type",
-          "value": "Duplex (middle housing)"
-        },
-        {
-          "label": "Housing units",
-          "value": "2",
-          "kind": "text"
-        },
-        {
-          "label": "Permit application",
-          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=00935&agencyCode=SPOKANE&IsToShowInspection=",
-          "kind": "link"
-        },
-        {
-          "label": "Source",
-          "value": "City of Spokane permit records",
-          "kind": "text"
-        }
-      ],
-      "lastActivity": "2025-08-22",
-      "descriptionCity": "New Duplex - Owner Builder.",
-      "buildingType": "Duplex",
-      "buildingTypeInferred": true,
-      "middleHousing": true,
-      "neighborhoodCouncil": "Lincoln Heights",
-      "councilDistrict": 2,
-      "parcels": [
-        "35341.1140"
-      ],
-      "acres": 0.15,
-      "homesPerAcre": 13.3,
-      "zone": "R1",
-      "zoneBase": "R1",
-      "zoneGroup": "Residential",
-      "zoneName": "Residential",
-      "transitMiles": 0.78,
-      "transitStop": "Southeast Blvd @ Regal",
-      "transitRoutes": [
-        "4"
-      ],
-      "siteUse": "Vacant land",
-      "siteUseWhen": "now",
-      "landValue": 120000,
-      "landValueYear": 2027,
-      "sales": [
-        {
-          "date": "2023-11-17",
-          "price": 135000,
-          "parcels": 1,
-          "of": 1
-        }
-      ],
-      "lastSale": {
-        "date": "2023-11-17",
-        "price": 135000,
-        "parcels": 1,
-        "of": 1
-      },
-      "values": [
-        {
-          "year": 2027,
-          "total": 120000,
-          "land": 120000
-        },
-        {
-          "year": 2026,
-          "total": 120000,
-          "land": 120000
-        },
-        {
-          "year": 2025,
-          "total": 90000,
-          "land": 90000
-        },
-        {
-          "year": 2024,
-          "total": 75000,
-          "land": 75000
-        }
-      ],
-      "walk": {
-        "grocery": 0,
-        "school": 0,
-        "park": 2,
-        "library": 0,
-        "food": 0,
-        "nearestGrocery": {
-          "name": "Trader Joe's",
-          "miles": 0.7
-        }
-      },
-      "svPano": "PZo19rgpR3gy7fRbNdkMFg",
-      "svHeading": 8,
-      "svDate": "2025-05",
-      "historicDistrict": "",
-      "mfteArea": "AHEA",
-      "oz2": false,
-      "qct": false,
-      "tract": "53063004701",
-      "tractFacts": {
-        "vintage": "ACS 2020\u20132024",
-        "rows": {
-          "renterShare": {
-            "tract": 0.2221,
-            "city": 0.4117
-          },
-          "medianRent": {
-            "tract": 1243.0,
-            "city": 1215.0
-          },
-          "popChange": {
-            "tract": 0.2494,
-            "city": 0.0961
-          }
-        }
-      },
-      "fireHazard": 0,
-      "wui": "interface",
-      "milestones": [
-        {
-          "date": "2025-08-22",
-          "label": "Building permit filed",
-          "estimated": false
-        }
-      ],
-      "stageSinceExact": false,
-      "people": []
-    },
-    {
       "id": "city-b24m0015pdev",
       "name": "Habitat for Humanity-Riverton",
       "address": "3028 E South Riverton Ave",
@@ -48523,7 +48813,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-08-01",
       "stageSource": "city permit records: no filings since 2024-02-01 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 8,
       "unitsSource": "permit description",
@@ -48691,7 +48981,7 @@
       "status": "Applied",
       "statusUpdated": "2025-07-28",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 11,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -48868,7 +49158,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-07-21",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 6,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -49081,7 +49371,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-07-15",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 14,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -49317,7 +49607,7 @@
       "status": "Under Construction",
       "statusUpdated": "2025-07-14",
       "stageSource": "city permit records: 1 of 2 buildings finaled",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Conversion or addition",
       "units": 5,
       "unitsSource": "city weekly permit report, permit description",
@@ -49671,7 +49961,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-07-12",
       "stageSource": "city permit records: no filings since 2024-01-12 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 108,
       "unitsSource": "city monthly permit report (as of 2026-05-31)",
@@ -49848,7 +50138,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-07-12",
       "stageSource": "city permit records: no filings since 2024-01-12 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 32,
       "unitsSource": "permit description (B24M0010PDEV, from an Accela export)",
@@ -49984,7 +50274,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-07-09",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Fiveplex or sixplex",
       "units": 5,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -50126,7 +50416,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-07-03",
       "stageSource": "city permit records: no filings since 2024-01-03 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 105,
       "unitsSource": "city Parking 2 People contract",
@@ -50352,7 +50642,7 @@
       "status": "Complete",
       "statusUpdated": "2025-07-01",
       "stageSource": "edited by hand on 2026-12-06",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 4,
       "unitsSource": "edited by hand on 2026-12-06",
@@ -50376,20 +50666,20 @@
         "B2519233ELEC",
         "B2519418ELEC",
         "B2519421ELEC",
-        "B2519575PLMB",
         "B2519576PLMB",
         "B2519574PLMB",
-        "B2519952MECH",
+        "B2519575PLMB",
         "B2519954MECH",
         "B2519953MECH",
-        "B2600004ELEC",
+        "B2519952MECH",
         "B2600005ELEC",
-        "B2607598MECH",
-        "B2607624PLMB",
+        "B2600004ELEC",
         "B2607599MECH",
         "B2607625PLMB",
-        "B2607887ELEC",
-        "B2607885ELEC"
+        "B2607598MECH",
+        "B2607624PLMB",
+        "B2607885ELEC",
+        "B2607887ELEC"
       ],
       "permits": [
         {
@@ -50512,13 +50802,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=07229&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2519575PLMB",
-          "type": "Plumbing Permit",
-          "status": "Final",
-          "opened": "2025-11-24",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01206&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2519576PLMB",
           "type": "Plumbing Permit",
           "status": "Final",
@@ -50533,11 +50816,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01205&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2519952MECH",
-          "type": "Mechanical Permit",
+          "id": "B2519575PLMB",
+          "type": "Plumbing Permit",
           "status": "Final",
-          "opened": "2025-12-04",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=05092&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2025-11-24",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01206&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2519954MECH",
@@ -50554,11 +50837,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=05093&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2600004ELEC",
-          "type": "Electrical ePermit - Remodels",
+          "id": "B2519952MECH",
+          "type": "Mechanical Permit",
           "status": "Final",
-          "opened": "2026-01-02",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00003&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2025-12-04",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=05092&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2600005ELEC",
@@ -50568,18 +50851,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00004&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2607598MECH",
-          "type": "Mechanical Permit",
+          "id": "B2600004ELEC",
+          "type": "Electrical ePermit - Remodels",
           "status": "Final",
-          "opened": "2026-05-22",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01960&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2607624PLMB",
-          "type": "Plumbing Permit",
-          "status": "Issued",
-          "opened": "2026-05-22",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00453&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2026-01-02",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00003&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2607599MECH",
@@ -50596,11 +50872,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00454&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2607887ELEC",
-          "type": "Electrical Permit",
+          "id": "B2607598MECH",
+          "type": "Mechanical Permit",
           "status": "Final",
-          "opened": "2026-05-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=02800&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2026-05-22",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01960&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2607624PLMB",
+          "type": "Plumbing Permit",
+          "status": "Issued",
+          "opened": "2026-05-22",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00453&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2607885ELEC",
@@ -50608,6 +50891,13 @@
           "status": "Final",
           "opened": "2026-05-28",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=02799&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2607887ELEC",
+          "type": "Electrical Permit",
+          "status": "Final",
+          "opened": "2026-05-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=02800&agencyCode=SPOKANE&IsToShowInspection="
         }
       ],
       "drbFile": "",
@@ -50760,7 +51050,7 @@
       "status": "Under Construction",
       "statusUpdated": "2025-06-27",
       "stageSource": "city permit records: 17 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Triplex or fourplex",
       "units": 24,
       "unitsSource": "edited by hand on 2026-12-07",
@@ -51316,7 +51606,7 @@
       "status": "Under Construction",
       "statusUpdated": "2025-06-24",
       "stageSource": "city permit records: 2 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Conversion or addition",
       "units": 8,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -51642,7 +51932,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-06-20",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 6,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -51866,7 +52156,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-06-17",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Cottage housing",
       "units": 4,
       "unitsSource": "city MFTE contract",
@@ -52076,7 +52366,7 @@
       "status": "Under Construction",
       "statusUpdated": "2025-05-19",
       "stageSource": "city permit records: 4 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -52311,7 +52601,7 @@
       "status": "Applied",
       "statusUpdated": "2025-05-12",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -52640,7 +52930,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-04-27",
       "stageSource": "city permit records: no filings since 2023-10-27 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 33,
       "unitsSource": "permit description (B23M0140PDEV, from an Accela export)",
@@ -52837,7 +53127,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-04-27",
       "stageSource": "city permit records: no filings since 2023-10-27 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 25,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -53018,7 +53308,7 @@
       "status": "Approved",
       "statusUpdated": "2025-04-08",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -53176,7 +53466,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-04-05",
       "stageSource": "city permit records: no filings since 2023-10-05 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Conversion or addition",
       "units": 12,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -53361,7 +53651,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-04-02",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 3,
       "unitsSource": "permit description",
@@ -53550,7 +53840,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-03-29",
       "stageSource": "city permit records: no filings since 2023-09-29 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 31,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -53731,7 +54021,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-03-25",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 4,
       "unitsSource": "permit description",
@@ -53984,7 +54274,7 @@
       "status": "Under Construction",
       "statusUpdated": "2025-03-20",
       "stageSource": "city plat map: preliminary plat on file; 1 building permit(s) on its lots",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 4,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -54136,7 +54426,7 @@
       "status": "Applied",
       "statusUpdated": "2025-03-10",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -54274,7 +54564,7 @@
       "status": "Applied",
       "statusUpdated": "2025-03-10",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 12,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -54403,7 +54693,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-03-08",
       "stageSource": "city permit records: no filings since 2023-09-08 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "permit description (B23M0117PDEV, from an Accela export)",
@@ -54589,7 +54879,7 @@
       "status": "Under Construction",
       "statusUpdated": "2025-02-26",
       "stageSource": "city plat map: preliminary plat on file; 1 building permit(s) on its lots",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 2,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -54744,7 +55034,7 @@
       "status": "Applied",
       "statusUpdated": "2025-02-06",
       "stageSource": "city permit records: in plan review",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 64,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -54849,6 +55139,13 @@
       "lastActivity": "2025-02-06",
       "descriptionCity": "New 5 Story Apartment Building 64 Residences.",
       "newsAuto": [
+        {
+          "url": "https://www.spokanejournal.com/articles/18633-multifamily-permits-here-strong-through-july",
+          "headline": "Year-to-date apartment permits rise through July",
+          "outlet": "Spokane Journal of Business",
+          "date": "2026-08-27",
+          "image": "https://www.spokanejournal.com/ext/resources/2026/08/25/Apartment-%28159%29_web.jpg?height=635&t=1787814073&width=1200"
+        },
         {
           "url": "https://www.spokesman.com/stories/2025/feb/23/the-dirt-new-building-planned-near-wsu-spokane-cam/",
           "headline": "The Dirt: New building planned near WSU Spokane campus",
@@ -54990,7 +55287,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-01-28",
       "stageSource": "city permit records: no filings since 2023-07-28 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Triplex or fourplex",
       "units": 6,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -55163,6 +55460,37 @@
         }
       ],
       "stageSinceExact": false,
+      "cityDocs": [
+        {
+          "source": "landuse",
+          "record": "Z23-454PSP",
+          "title": "Projects",
+          "page": "https://my.spokanecity.org/projects/ddt-preliminary-short-plat/",
+          "count": 6,
+          "docs": [
+            {
+              "title": "Decision",
+              "url": "https://static.spokanecity.org/documents/projects/ddt-preliminary-short-plat/ddt-preliminary-short-plat-staff-report-and-decision.pdf",
+              "date": ""
+            },
+            {
+              "title": "Notice of application",
+              "url": "https://static.spokanecity.org/documents/projects/ddt-preliminary-short-plat/ddt-preliminary-short-plat-notice-of-application.pdf",
+              "date": ""
+            },
+            {
+              "title": "Request for comments",
+              "url": "https://static.spokanecity.org/documents/projects/ddt-preliminary-short-plat/ddt-preliminary-short-plat-request-for-comments.pdf",
+              "date": ""
+            },
+            {
+              "title": "General application",
+              "url": "https://static.spokanecity.org/documents/projects/ddt-preliminary-short-plat/ddt-preliminary-short-plat-general-pplication.pdf",
+              "date": ""
+            }
+          ]
+        }
+      ],
       "people": []
     },
     {
@@ -55176,7 +55504,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-01-28",
       "stageSource": "city permit records: no filings since 2023-07-28 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 3,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -55347,8 +55675,8 @@
       "lng": -117.34559813571585,
       "status": "Under Construction",
       "statusUpdated": "2025-01-22",
-      "stageSource": "city permit records: 10 of 18 buildings finaled",
-      "lastVerified": "2026-12-09",
+      "stageSource": "city permit records: 11 of 18 buildings finaled",
+      "lastVerified": "2026-12-10",
       "projectType": "Fiveplex or sixplex",
       "units": 195,
       "unitsSource": "city weekly permit report, permit description",
@@ -55434,27 +55762,27 @@
         "B2505287PLMB",
         "B2505518ELEC",
         "B2505580ELEC",
-        "B2505601PLMB",
         "B2505609ELEC",
+        "B2505601PLMB",
         "B2506136ELEC",
         "B2506311PLMB",
         "B2506948ELEC",
         "B2506949ELEC",
         "B2506923PLMB",
         "B2507854MECH",
-        "B2508053MECH",
+        "B2508035PLMB",
         "B2508056MECH",
+        "B2508054MECH",
         "B2508009MECH",
         "B2508055MECH",
-        "B2508054MECH",
-        "B2508035PLMB",
+        "B2508053MECH",
         "B2510197PLMB",
         "B2510199PLMB",
         "B2510200PLMB",
         "B2510705PLMB",
-        "B2513552MECH",
         "B2513514ELEC",
         "B2513553MECH",
+        "B2513552MECH",
         "B2513846ELEC",
         "B2513845ELEC",
         "B2513969ELEC",
@@ -55468,12 +55796,12 @@
         "B2517394ELEC",
         "B2518501PLMB",
         "B2518502PLMB",
-        "B2518582PLMB",
         "B2518580PLMB",
+        "B2518582PLMB",
         "B2518979MECH",
         "B2518981MECH",
-        "B2519049MECH",
         "B2519048MECH",
+        "B2519049MECH",
         "B2519149MECH",
         "B2519150MECH",
         "B2519151MECH",
@@ -55534,7 +55862,7 @@
         {
           "id": "B2405746BLDC",
           "type": "Commercial Building New",
-          "status": "Issued",
+          "status": "Final Inspection Done",
           "opened": "2024-04-08",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BCN&capID2=00000&capID3=00249&agencyCode=SPOKANE&IsToShowInspection="
         },
@@ -56064,18 +56392,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=02190&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2505601PLMB",
-          "type": "Plumbing Permit",
-          "status": "Final",
-          "opened": "2025-04-08",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00346&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2505609ELEC",
           "type": "Electrical ePermit-New Bldgs & Addtns",
           "status": "Final",
           "opened": "2025-04-08",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=02198&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2505601PLMB",
+          "type": "Plumbing Permit",
+          "status": "Final",
+          "opened": "2025-04-08",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00346&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2506136ELEC",
@@ -56120,11 +56448,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01905&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2508053MECH",
-          "type": "Mechanical Permit",
+          "id": "B2508035PLMB",
+          "type": "Plumbing Permit",
           "status": "Final",
           "opened": "2025-05-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01955&agencyCode=SPOKANE&IsToShowInspection="
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00502&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2508056MECH",
@@ -56132,6 +56460,13 @@
           "status": "Final",
           "opened": "2025-05-19",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01958&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2508054MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-05-19",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01956&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2508009MECH",
@@ -56148,18 +56483,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01957&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2508054MECH",
+          "id": "B2508053MECH",
           "type": "Mechanical Permit",
           "status": "Final",
           "opened": "2025-05-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01956&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2508035PLMB",
-          "type": "Plumbing Permit",
-          "status": "Final",
-          "opened": "2025-05-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00502&agencyCode=SPOKANE&IsToShowInspection="
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01955&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2510197PLMB",
@@ -56190,13 +56518,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00667&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2513552MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-08-12",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=03411&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2513514ELEC",
           "type": "Electrical ePermit-New Bldgs & Addtns",
           "status": "Final",
@@ -56209,6 +56530,13 @@
           "status": "Final",
           "opened": "2025-08-12",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=03412&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2513552MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-08-12",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=03411&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2513846ELEC",
@@ -56302,18 +56630,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01152&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2518582PLMB",
-          "type": "Plumbing Permit",
-          "status": "Issued",
-          "opened": "2025-11-06",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01156&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2518580PLMB",
           "type": "Plumbing Permit",
           "status": "Final",
           "opened": "2025-11-06",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01155&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2518582PLMB",
+          "type": "Plumbing Permit",
+          "status": "Issued",
+          "opened": "2025-11-06",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01156&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2518979MECH",
@@ -56330,18 +56658,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04796&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2519049MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-11-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04824&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2519048MECH",
           "type": "Mechanical Permit",
           "status": "Final",
           "opened": "2025-11-14",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04823&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2519049MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-11-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04824&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2519149MECH",
@@ -56542,7 +56870,7 @@
         {
           "id": "B2609449PLMB",
           "type": "Plumbing Permit",
-          "status": "Issued",
+          "status": "Final",
           "opened": "2026-06-23",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00558&agencyCode=SPOKANE&IsToShowInspection="
         },
@@ -56744,24 +57072,24 @@
           "count": 29,
           "docs": [
             {
+              "date": "",
               "title": "2005 hearing examiner decision re: 2005-68-pp/pud",
-              "url": "https://static.spokanecity.org/documents/projects/vistas-at-beacon-hill-final-pud-plat/vistas-at-beacon-hill-final-pud-plat-2005-hearing-examiner-decision.pdf",
-              "date": ""
+              "url": "https://static.spokanecity.org/documents/projects/vistas-at-beacon-hill-final-pud-plat/vistas-at-beacon-hill-final-pud-plat-2005-hearing-examiner-decision.pdf"
             },
             {
+              "date": "",
               "title": "Request for agency comments",
-              "url": "https://static.spokanecity.org/documents/projects/vistas-at-beacon-hill-final-pud-plat/vistas-at-beacon-hill-final-pud-plat-request-for-comments.pdf",
-              "date": ""
+              "url": "https://static.spokanecity.org/documents/projects/vistas-at-beacon-hill-final-pud-plat/vistas-at-beacon-hill-final-pud-plat-request-for-comments.pdf"
             },
             {
+              "date": "",
               "title": "General application",
-              "url": "https://static.spokanecity.org/documents/projects/vistas-at-beacon-hill-final-pud-plat/vistas-at-beacon-hill-final-pud-plat-general-application.pdf",
-              "date": ""
+              "url": "https://static.spokanecity.org/documents/projects/vistas-at-beacon-hill-final-pud-plat/vistas-at-beacon-hill-final-pud-plat-general-application.pdf"
             },
             {
+              "date": "",
               "title": "Final PUD plat application",
-              "url": "https://static.spokanecity.org/documents/projects/vistas-at-beacon-hill-final-pud-plat/vistas-at-beacon-hill-final-pud-plat-final-plat-application.pdf",
-              "date": ""
+              "url": "https://static.spokanecity.org/documents/projects/vistas-at-beacon-hill-final-pud-plat/vistas-at-beacon-hill-final-pud-plat-final-plat-application.pdf"
             }
           ]
         }
@@ -56779,7 +57107,7 @@
       "status": "Approved",
       "statusUpdated": "2025-01-15",
       "stageSource": "city permit records: building permit issued",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 36,
       "unitsSource": "permit description",
@@ -56984,6 +57312,13 @@
       "descriptionCity": "Falls Tower New multifamily residential building with 12 stories above grade, 1 partial level below grade, 36 residential units.",
       "newsAuto": [
         {
+          "url": "https://www.spokanejournal.com/articles/18066-two-housing-projects-near-down-to-be-occupied-this-year",
+          "headline": "Falls Tower, Koz to be occupied this year",
+          "outlet": "Spokane Journal of Business",
+          "date": "2026-03-26",
+          "image": "https://www.spokanejournal.com/ext/resources/2026/03/09/Falls-%2814%29_Web.jpg?height=635&t=1774508839&width=1200"
+        },
+        {
           "url": "https://www.spokesman.com/stories/2025/nov/16/the-dirt-more-construction-planned-for-the-falls-t/",
           "headline": "The Dirt: More construction planned for the Falls Tower",
           "outlet": "The Spokesman-Review",
@@ -57090,7 +57425,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-01-07",
       "stageSource": "city permit records: no filings since 2023-07-07 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 6,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -57276,7 +57611,7 @@
       "status": "Approved",
       "statusUpdated": "2024-12-13",
       "stageSource": "city permit records: building permit issued",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "permit description",
@@ -57494,7 +57829,7 @@
       "status": "Stalled",
       "statusUpdated": "2024-12-02",
       "stageSource": "city permit records: no filings since 2023-06-02 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Conversion or addition",
       "units": 8,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -57680,7 +58015,7 @@
       "status": "Stalled",
       "statusUpdated": "2024-11-26",
       "stageSource": "city permit records: no filings since 2023-05-26 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 6,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -57871,7 +58206,7 @@
       "status": "Applied",
       "statusUpdated": "2024-11-06",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -58024,7 +58359,7 @@
       "status": "Applied",
       "statusUpdated": "2024-11-06",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -58195,7 +58530,7 @@
       "status": "Under Construction",
       "statusUpdated": "2024-10-23",
       "stageSource": "city permit records: 6 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -58472,7 +58807,7 @@
       "status": "Stalled",
       "statusUpdated": "2024-10-21",
       "stageSource": "city permit records: no filings since 2023-04-21 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "permit description (B23M0067PDEV, from an Accela export)",
@@ -58629,7 +58964,7 @@
       "status": "Stalled",
       "statusUpdated": "2024-10-21",
       "stageSource": "city permit records: no filings since 2023-04-21 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 27,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -58835,7 +59170,7 @@
       "status": "Stalled",
       "statusUpdated": "2024-10-20",
       "stageSource": "city permit records: no filings since 2023-04-20 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Conversion or addition",
       "units": 90,
       "unitsSource": "edited by hand on 2026-12-01",
@@ -59006,7 +59341,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2024-10-16",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Fiveplex or sixplex",
       "units": 6,
       "unitsSource": "permit description",
@@ -59219,7 +59554,7 @@
       "status": "Stalled",
       "statusUpdated": "2024-10-14",
       "stageSource": "city permit records: no filings since 2023-04-14 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Fiveplex or sixplex",
       "units": 12,
       "unitsSource": "permit description (B23M0054PDEV, from an Accela export)",
@@ -59405,7 +59740,7 @@
       "status": "Stalled",
       "statusUpdated": "2024-10-14",
       "stageSource": "city permit records: no filings since 2023-04-14 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Fiveplex or sixplex",
       "units": 12,
       "unitsSource": "permit description (B23M0056PDEV, from an Accela export)",
@@ -59591,7 +59926,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2024-10-08",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 14,
       "unitsSource": "edited by hand on 2026-12-07",
@@ -59825,7 +60160,7 @@
       "status": "Stalled",
       "statusUpdated": "2024-09-30",
       "stageSource": "city permit records: no filings since 2023-03-31 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 32,
       "unitsSource": "permit description (B23M0047PDEV, from an Accela export)",
@@ -60011,7 +60346,7 @@
       "status": "Applied",
       "statusUpdated": "2024-09-30",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -60159,7 +60494,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2024-09-25",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 4,
       "unitsSource": "permit description",
@@ -60359,6 +60694,37 @@
         }
       ],
       "stageSinceExact": true,
+      "cityDocs": [
+        {
+          "source": "landuse",
+          "record": "Z25-397PSP",
+          "title": "Projects",
+          "page": "https://my.spokanecity.org/projects/jones-preliminary-short-plat/",
+          "count": 8,
+          "docs": [
+            {
+              "title": "Decision",
+              "url": "https://static.spokanecity.org/documents/projects/jones-preliminary-short-plat/jones-preliminary-short-plat-decision.pdf",
+              "date": "2025-09-04"
+            },
+            {
+              "title": "Preliminary plat map (updated)",
+              "url": "https://static.spokanecity.org/documents/projects/jones-preliminary-short-plat/jones-preliminary-short-plat-map-2025-08-20.pdf",
+              "date": "2025-08-20"
+            },
+            {
+              "title": "General application",
+              "url": "https://static.spokanecity.org/documents/projects/jones-preliminary-short-plat/jones-preliminary-short-plat-general-application.pdf",
+              "date": ""
+            },
+            {
+              "title": "Preliminary short plat supplemental application",
+              "url": "https://static.spokanecity.org/documents/projects/jones-preliminary-short-plat/jones-preliminary-short-plat-application.pdf",
+              "date": ""
+            }
+          ]
+        }
+      ],
       "people": []
     },
     {
@@ -60372,7 +60738,7 @@
       "status": "Stalled",
       "statusUpdated": "2024-09-17",
       "stageSource": "city permit records: no filings since 2023-03-17 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 78,
       "unitsSource": "edited by hand on 2026-12-05",
@@ -60576,7 +60942,7 @@
       "status": "Stalled",
       "statusUpdated": "2024-09-17",
       "stageSource": "city permit records: no filings since 2023-03-17 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Triplex or fourplex",
       "units": 16,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -60742,7 +61108,7 @@
       "status": "Approved",
       "statusUpdated": "2024-09-06",
       "stageSource": "city permit records: plan review approved",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 40,
       "unitsSource": "permit description",
@@ -60933,7 +61299,7 @@
       "status": "Stalled",
       "statusUpdated": "2024-08-17",
       "stageSource": "city permit records: no filings since 2023-02-17 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 46,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -61119,7 +61485,7 @@
       "status": "Under Construction",
       "statusUpdated": "2024-07-30",
       "stageSource": "city plat map: preliminary plat on file; 1 building permit(s) on its lots",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -61300,7 +61666,7 @@
       "status": "Applied",
       "statusUpdated": "2024-07-22",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -61447,7 +61813,7 @@
       "status": "Applied",
       "statusUpdated": "2024-07-22",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 3,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -61589,7 +61955,7 @@
       "status": "Stalled",
       "statusUpdated": "2024-07-10",
       "stageSource": "city permit records: no filings since 2023-01-10 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 85,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -61761,7 +62127,7 @@
       "status": "Stalled",
       "statusUpdated": "2024-07-06",
       "stageSource": "city permit records: no filings since 2023-01-06 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Conversion or addition",
       "units": 11,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -61824,7 +62190,8 @@
           "url": "https://www.spokanejournal.com/articles/103-old-funeral-home-to-get-new-life-as-apartments",
           "headline": "Old funeral home to get new life as apartments",
           "outlet": "Spokane Journal of Business",
-          "date": "2023-03-02"
+          "date": "2023-03-02",
+          "image": "https://www.spokanejournal.com/ext/resources/news/1bd41b5fcee4bc03e312397ab9989e98.jpg?height=635&t=1696615269&width=1200"
         }
       ],
       "buildingType": "Conversion or addition",
@@ -61954,7 +62321,7 @@
       "status": "Under Construction",
       "statusUpdated": "2024-06-16",
       "stageSource": "city plat map: final plat recorded; 1 building permit(s) on its lots",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 3,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -62136,7 +62503,7 @@
       "status": "Approved",
       "statusUpdated": "2024-05-23",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 6,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -62285,7 +62652,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2024-05-06",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Townhomes",
       "units": 10,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -62530,7 +62897,7 @@
       "status": "Applied",
       "statusUpdated": "2024-05-06",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 14,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -62701,7 +63068,7 @@
       "status": "Stalled",
       "statusUpdated": "2024-05-04",
       "stageSource": "city permit records: no filings since 2022-11-04 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 85,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -62887,7 +63254,7 @@
       "status": "Applied",
       "statusUpdated": "2024-04-22",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -63048,7 +63415,7 @@
       "status": "Complete",
       "statusUpdated": "2024-04-15",
       "stageSource": "city permit records: Commercial Building New B2406223BLDC (Final Inspection Done); anchored, placed by the anchor's own point",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Fiveplex or sixplex",
       "units": 78,
       "unitsSource": "edited by hand on 2026-12-05",
@@ -63344,7 +63711,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2024-03-14",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "city MFTE contract",
@@ -63748,7 +64115,7 @@
       "status": "Applied",
       "statusUpdated": "2024-02-14",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -63925,7 +64292,7 @@
       "status": "Approved",
       "statusUpdated": "2024-02-09",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -64097,7 +64464,7 @@
       "status": "Approved",
       "statusUpdated": "2024-01-29",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 4,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -64255,7 +64622,7 @@
       "status": "Approved",
       "statusUpdated": "2024-01-29",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 1,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -64413,7 +64780,7 @@
       "status": "Approved",
       "statusUpdated": "2023-12-21",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 10,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -64585,7 +64952,7 @@
       "status": "Approved",
       "statusUpdated": "2023-12-21",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 3,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -64743,7 +65110,7 @@
       "status": "Approved",
       "statusUpdated": "2023-12-07",
       "stageSource": "city permit records: building permit issued",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -64932,7 +65299,7 @@
       "status": "Approved",
       "statusUpdated": "2023-11-21",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 3,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -65090,7 +65457,7 @@
       "status": "Approved",
       "statusUpdated": "2023-06-09",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -65248,7 +65615,7 @@
       "status": "Approved",
       "statusUpdated": "2023-05-11",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -65416,7 +65783,7 @@
       "status": "Approved",
       "statusUpdated": "2023-05-01",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -65574,7 +65941,7 @@
       "status": "Approved",
       "statusUpdated": "2023-04-04",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -65748,7 +66115,7 @@
       "status": "Stalled",
       "statusUpdated": "2023-04-01",
       "stageSource": "city permit records: no filings since 2021-10-01 (18 months)",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "projectType": "Apartments",
       "units": 60,
       "unitsSource": "city monthly permit report (as of 2022-11-15)",
@@ -65914,7 +66281,7 @@
       "status": "Approved",
       "statusUpdated": "2023-02-01",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
-      "lastVerified": "2026-12-09",
+      "lastVerified": "2026-12-10",
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,

@@ -1,9 +1,10 @@
-# Latest: dry run (2026-12-08)
+# Latest: dry run (2026-12-09)
 
 What the Latest page (issue 242) would show for the last 30 days. Nothing on the site reads this yet.
 
 Watching since 2026-12-06. 19 posts.
 
+- 2026-12-08 (noticed) · finished · Construction finished on Redband Multifamily Buildings C & D, 48 homes in West Hills.
 - 2026-12-07 · predev · Pre-development conference filed for Montgomery Ave Duplex, two homes in Emerson/Garfield.
 - 2026-12-07 (noticed) · finished · Construction finished on Emanuel Unit Lot, one home in Lincoln Heights.
 - 2026-12-07 (noticed) · finished · Construction finished on 6206 N Smith St, one home in Hillyard.
@@ -22,4 +23,3 @@ Watching since 2026-12-06. 19 posts.
 - 2026-11-11 · predev · Pre-development conference filed for Riverside Village, six homes in Balboa/South Indian Trail.
 - 2026-11-11 · council · City Council approved a multifamily tax exemption (MFTE) contract for Kendall Yards Podium, 200 homes in West Central.
 - 2026-11-11 · council · City Council approved a Parking 2 People contract for Great Northern Flats Apartments, 29 homes in Hillyard.
-- 2026-11-08 · news · The Spokesman-Review: [The Dirt: Millennium Northwest unveils another apartment building](https://www.spokesman.com/stories/2026/nov/08/the-dirt-millennium-northwest-unveils-another-apar/) → Millennium Monroe 2 · photo
