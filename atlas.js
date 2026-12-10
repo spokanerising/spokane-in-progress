@@ -5,7 +5,9 @@
    list of tiles) and one file per zoom-15 map tile. The page loads only the
    tiles on screen. Each ring is packed as whole millionths of a degree from
    the tile's top-left corner, each point a step from the last (unpack()).
-   Buildings today are OpenStreetMap's, from the base map's own tiles.
+   Buildings today: the county's outlines with heights from the USGS's 2022
+   lidar (lidar_heights.py), saved in each tile as "today"; until those
+   exist, OpenStreetMap's, from the base map's own tiles.
    Colors come only from brand tokens (brand.css). */
 (function () {
   "use strict";
@@ -41,6 +43,8 @@
   let index = null;
   const available = new Set();   // "x-y" tiles that exist
   const loaded = new Map();      // "x-y" -> [parcel]
+  const todayByTile = new Map(); // "x-y" -> [GeoJSON feature]: buildings today, with lidar heights
+  const UNKNOWN_M = 4;           // a building the lidar didn't see (built since 2022): drawn one storey
   const byId = new Map();        // id -> parcel
   let selected = null;
   let pendingPoint = null;       // [lng, lat] to select once its tile arrives
@@ -96,6 +100,8 @@
           p.blocksLL = (p.blocks || []).map(([base, top, ring]) => ({ base, top, ring: unpack(ring, c) }));
           byId.set(String(p.id), p);
         });
+        todayByTile.set(k, (t.today || []).map(([dm, ring]) => ({ type: "Feature", properties: { h: dm ? dm / 10 : UNKNOWN_M, known: dm ? 1 : 0 },
+                                                                   geometry: { type: "Polygon", coordinates: [unpack(ring, c)] } })));
         loaded.set(k, t.parcels);
       } catch (error) {
         loaded.delete(k);   // try again on the next pan
@@ -116,7 +122,9 @@
     }));
     map.getSource("lots").setData({ type: "FeatureCollection", features: lots });
     map.getSource("blocks").setData({ type: "FeatureCollection", features: blocks });
+    map.getSource("today").setData({ type: "FeatureCollection", features: [...todayByTile.values()].flat() });
   }
+  const ownToday = () => !!(index && index.today && index.today.buildings);
 
   // ---- the map --------------------------------------------------------------------
 
@@ -162,6 +170,7 @@
     map.addSource("zoning", { type: "geojson", data: "/layers/zoning.geojson" });
     map.addSource("lots", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
     map.addSource("blocks", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+    map.addSource("today", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
 
     map.addLayer({ id: "atlas-zoning", type: "fill", source: "zoning", maxzoom: LOTS_FROM + 1,
       paint: { "fill-color": ["match", ["get", "family"], ...Object.entries(familyOfName).flatMap(([k, f]) => [k, css(`zone-${f}`)]), css("other")],
@@ -176,6 +185,8 @@
                  "fill-extrusion-height": ["max", ["coalesce", ["get", "render_height"], 0], 4],
                  "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0], "fill-extrusion-opacity": 0.9 } });
     }
+    map.addLayer({ id: "atlas-today-own", type: "fill-extrusion", source: "today", minzoom: LOTS_FROM,
+      paint: { "fill-extrusion-color": css("ink-2"), "fill-extrusion-height": ["get", "h"], "fill-extrusion-opacity": 0.9 } });
     map.addLayer({ id: "atlas-blocks", type: "fill-extrusion", source: "blocks", minzoom: LOTS_FROM,
       paint: { "fill-extrusion-color": famColor(), "fill-extrusion-base": ["get", "base"],
                "fill-extrusion-height": ["get", "top"], "fill-extrusion-opacity": 0.6 } });
@@ -196,6 +207,7 @@
     map.setPaintProperty("atlas-sel", "fill-extrusion-color", css("link"));
     map.setPaintProperty("atlas-selline", "line-color", css("link"));
     if (map.getLayer("atlas-today")) map.setPaintProperty("atlas-today", "fill-extrusion-color", css("ink-2"));
+    map.setPaintProperty("atlas-today-own", "fill-extrusion-color", css("ink-2"));
   }
 
   function show(v) {
@@ -203,7 +215,8 @@
     const vis = (id, on) => map.getLayer(id) && map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
     vis("atlas-blocks", v !== "today");
     vis("atlas-sel", v !== "today");
-    vis("atlas-today", v !== "allowed");
+    vis("atlas-today", v !== "allowed" && !ownToday());
+    vis("atlas-today-own", v !== "allowed" && ownToday());
   }
 
   function hint() {
@@ -281,6 +294,7 @@
     if (sb.length) rows.push(["Setbacks", sb.every((k) => !s[k]) ? "None" : sb.map((k) => `${names[k]} ${s[k]}`).join(", ") + " ft"]);
     if (p.coverMax) rows.push(["Building coverage", `Up to ${Math.round(p.coverMax * 100)}% of the lot${p.bonus ? " (bonus near transit or a center)" : ""}`]);
     if (p.floors) rows.push(["Floors", `About ${p.floors}`]);
+    if (p.tallTodayFt) rows.push(["Tallest building today", `About ${p.tallTodayFt} ft (2022 lidar)`]);
     if (p.cite) rows.push(["Code", `<a href="https://my.spokanecity.org/smc/?Section=${encodeURIComponent(p.cite)}" rel="noopener">SMC ${esc(p.cite)}</a>`]);
     const flags = (p.flags || []).filter((f) => !/^coverage limit/.test(f));   // the coverage row says it
     const today = Math.round((p.coverToday || 0) * 100), cap = Math.round((p.coverMax || 0) * 100);
@@ -404,6 +418,7 @@
       (ix && ix.tiles || []).forEach(([x, y]) => available.add(`${x}-${y}`));
       totals();
       hint();
+      show(document.querySelector("input[name=show]:checked").value);
       if (at) pendingPoint = at;
       if (map.getSource("lots")) loadTiles();
       const want = q.get("lot");

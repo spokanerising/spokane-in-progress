@@ -31,6 +31,7 @@ import json
 import math
 import os
 import sys
+import time
 
 import zoning_rules
 
@@ -350,7 +351,8 @@ def polys(geom):
 
 def compute(parcels, zones, buildings=(), bonus_areas=(), data=None):
     """parcels: [{"id", "addr", "ring": metres}], zones: [{"label", "center", "rings"}],
-    buildings: [ring metres], bonus_areas: [[outer, holes...]]. Returns one record per parcel."""
+    buildings: [ring metres] or [{"ring": metres, "h": height in metres or None}] (lidar_heights.py),
+    bonus_areas: [[outer, holes...]]. Returns one record per parcel."""
     data = data or zoning_rules.load()
     zgrid = Grid(400)
     for z in zones:
@@ -371,16 +373,21 @@ def compute(parcels, zones, buildings=(), bonus_areas=(), data=None):
         pgrid.add(bbox(ring), lot)
     bgrid = Grid(100)
     for b in buildings:
-        b = ccw(b)
+        h = b.get("h") if isinstance(b, dict) else None
+        b = ccw(b["ring"] if isinstance(b, dict) else b)
         if len(b) >= 3:
-            bgrid.add(bbox(b), (centroid(b), area(b)))
+            bgrid.add(bbox(b), (centroid(b), area(b), h))
     agrid = Grid(800)
     for a in bonus_areas:
         agrid.add(bbox(a[0]), a)
     out = []
     for lot in lots:
         rec = {"id": lot["id"], "addr": lot["addr"], "label": lot["label"]}
-        today = sum(a for c, a in bgrid.near(bbox(lot["ring"])) if inside(c, lot["ring"]))
+        here = [(a, h) for c, a, h in bgrid.near(bbox(lot["ring"])) if inside(c, lot["ring"])]
+        today = sum(a for a, _ in here)
+        tall = max((h for _, h in here if h), default=None)
+        if tall:
+            rec["tallTodayFt"] = round(tall / FT)
         rec["coverToday"] = round(min(1.0, today / area(lot["ring"])), 3)
         rules = lot["label"] and zoning_rules.resolve(lot["label"], lot["center"], data)
         if rules:
@@ -404,17 +411,71 @@ def compute(parcels, zones, buildings=(), bonus_areas=(), data=None):
     return out
 
 
-def _fetch_layer(url, box, fields):
-    import layers  # the build's fetcher (retries, paging)
-    return layers.arcgis_features(url, fields=fields, extra={
-        "geometry": ",".join(map(str, box)), "geometryType": "esriGeometryEnvelope", "inSR": "4326",
-        "spatialRel": "esriSpatialRelIntersects"})
+PAUSE_S = 0.5                   # between requests, to go easy on the county's server
+WAITS_S = (30, 60, 120, 300)    # when a server is down: wait and try again, then give up
+
+
+def _fetch_layer(url, box, fields, sleep=time.sleep):
+    """Every feature of a layer in a lng/lat box. A server that answers with an
+    error page (the county's said "Could not access any server machines" for a
+    while on Dec. 10, 2026) gets a few more tries, minutes apart."""
+    import layers  # the build's fetcher (paging, retries on network errors)
+    for wait in WAITS_S + (None,):
+        sleep(PAUSE_S)
+        try:
+            return layers.arcgis_features(url, fields=fields, extra={
+                "geometry": ",".join(map(str, box)), "geometryType": "esriGeometryEnvelope", "inSR": "4326",
+                "spatialRel": "esriSpatialRelIntersects"})
+        except (RuntimeError, ValueError) as error:   # ValueError: an HTML error page, not JSON
+            if wait is None:
+                raise RuntimeError(f"{url.split('/services/')[-1]} kept failing: {str(error)[:200]}") from None
+            print(f"capacity: {url.split('/services/')[-1]} failed ({str(error)[:80]}); trying again in {wait} s", flush=True)
+            sleep(wait)
+
+
+HEIGHTS = os.path.join("data", "building-heights.json")
+
+
+def building_key(ring):
+    """A building's id across runs: its centre in whole millionths of a degree
+    (the county's outlines carry no lasting id). ring: metres."""
+    lng, lat = to_deg(*centroid(ccw(ring)))
+    return f"{round(lng * 1e6)},{round(lat * 1e6)}"
+
+
+def load_heights(path=HEIGHTS):
+    """{building_key: height in metres} from lidar_heights.py, or {} before it has run."""
+    try:
+        with open(path) as h:
+            return {k: v / 10 for k, v in json.load(h)["heights"].items()}
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
+def fetch_buildings(box, step=0.02):
+    """The county's building outlines in a lng/lat box, each once: [ring metres]."""
+    out, seen = [], set()
+    x = box[0]
+    while x < box[2]:
+        y = box[1]
+        while y < box[3]:
+            tile = (x, y, min(x + step, box[2]), min(y + step, box[3]))
+            for f in _fetch_layer(SOURCES["buildings"], tile, "OBJECTID"):
+                oid = (f.get("properties") or {}).get("OBJECTID")
+                if oid in seen:
+                    continue
+                seen.add(oid)
+                for part in polys(f.get("geometry")):
+                    out.append(part[0])
+            y += step
+        x += step
+    return out
 
 
 def run(box=(-117.53, 47.58, -117.30, 47.76), step=0.02):
-    """Fetch, compute and write data/capacity.json for a lng/lat box, in tiles
+    """Fetch, compute and write the tiles for a lng/lat box, fetching in pieces
     small enough for the servers' paging."""
-    parcels, buildings, seen = [], [], set()
+    parcels, seen = [], set()
     x = box[0]
     while x < box[2]:
         y = box[1]
@@ -428,9 +489,6 @@ def run(box=(-117.53, 47.58, -117.30, 47.76), step=0.02):
                 for part in polys(f["geometry"]):
                     parcels.append({"id": pid, "addr": (f["properties"].get("site_address") or "").strip(), "ring": part[0]})
                     break
-            for f in _fetch_layer(SOURCES["buildings"], tile, "OBJECTID"):
-                for part in polys(f.get("geometry")):
-                    buildings.append(part[0])
             y += step
         x += step
     zones = []
@@ -440,8 +498,10 @@ def run(box=(-117.53, 47.58, -117.30, 47.76), step=0.02):
             zones.append({"label": (pr.get("ZoneLabel") or "").strip(), "center": (pr.get("Center") or "").strip(), "rings": part})
     bonus = [part for key in ("bonusTransit", "bonusCenters")
              for f in _fetch_layer(SOURCES[key], box, "OBJECTID") for part in polys(f.get("geometry"))]
+    heights = load_heights()
+    buildings = [{"ring": r, "h": heights.get(building_key(r))} for r in fetch_buildings(box, step)]
     recs = compute(parcels, zones, buildings, bonus)
-    index = write_tiles(recs, OUT, box)
+    index = write_tiles(recs, OUT, box, buildings)
     t = index["totals"]
     print(f"capacity: {t['parcels']} city parcels, {t['modeled']} modeled, {t['floorAreaSqFt']:,} sq ft allowed, "
           f"{len(index['tiles'])} tiles -> {OUT}/")
@@ -487,7 +547,7 @@ def unpack_ring(flat, corner):
 
 
 KEEP = ("id", "addr", "label", "zoneName", "skip", "lotSqFt", "footprintSqFt", "floors", "heightFt", "limitFt",
-        "floorAreaSqFt", "homes", "coverMax", "coverToday", "bonus", "setbacksFt", "stepIn", "stepDown", "cite", "flags")
+        "floorAreaSqFt", "homes", "coverMax", "coverToday", "tallTodayFt", "bonus", "setbacksFt", "stepIn", "stepDown", "cite", "flags")
 
 
 def pack(rec, corner):
@@ -499,16 +559,26 @@ def pack(rec, corner):
     return out
 
 
-def write_tiles(recs, folder=OUT, box=None):
+def write_tiles(recs, folder=OUT, box=None, buildings=()):
     """Write each city parcel into the tile holding its centre, plus index.json;
     old tiles that are now empty are removed. Parcels outside the city's zoning
-    are left out. Returns the index."""
+    are left out. buildings ([{"ring": metres, "h": metres or None}]): today's
+    buildings, saved with the tiles that have parcels as "today": [[height in
+    decimetres, 0 if unknown, packed ring], ...]. Returns the index."""
     tiles = {}
     for r in recs:
         if not r.get("label"):
             continue
         c = to_deg(*centroid([to_m(*p) for p in r["ring"]]))
         tiles.setdefault(tile_of(*c), []).append(r)
+    today = {}
+    for b in buildings:
+        ring = ccw(b["ring"])
+        if len(ring) < 3:
+            continue
+        t = tile_of(*to_deg(*centroid(ring)))
+        if t in tiles:
+            today.setdefault(t, []).append((round((b.get("h") or 0) * 10), [to_deg(*p) for p in ring]))
     os.makedirs(folder, exist_ok=True)
     keep = set()
     for (x, y), rs in sorted(tiles.items()):
@@ -516,8 +586,10 @@ def write_tiles(recs, folder=OUT, box=None):
         keep.add(name)
         corner = tile_corner(x, y)
         with open(os.path.join(folder, name), "w") as h:
-            json.dump({"z": Z, "x": x, "y": y, "parcels": [pack(r, corner) for r in sorted(rs, key=lambda r: str(r["id"]))]},
-                      h, separators=(",", ":"))
+            tile = {"z": Z, "x": x, "y": y, "parcels": [pack(r, corner) for r in sorted(rs, key=lambda r: str(r["id"]))]}
+            if today.get((x, y)):
+                tile["today"] = [[dm, pack_ring(ring, corner)] for dm, ring in sorted(today[(x, y)], key=lambda b: b[1][0])]
+            json.dump(tile, h, separators=(",", ":"))
     for f in os.listdir(folder):
         if f.endswith(".json") and f != "index.json" and f not in keep:
             os.remove(os.path.join(folder, f))
@@ -525,6 +597,7 @@ def write_tiles(recs, folder=OUT, box=None):
     done = [r for r in city if "floorAreaSqFt" in r]
     index = {
         "checked": zoning_rules.load()["checked"],
+        "built": __import__("datetime").date.today().isoformat(),
         "z": Z,
         "box": list(box) if box else None,
         "totals": {
@@ -535,6 +608,9 @@ def write_tiles(recs, folder=OUT, box=None):
         },
         "tiles": [[x, y, len(rs)] for (x, y), rs in sorted(tiles.items())],
     }
+    if today:
+        index["today"] = {"buildings": sum(len(v) for v in today.values()),
+                          "withHeight": sum(1 for v in today.values() for dm, _ in v if dm)}
     with open(os.path.join(folder, "index.json"), "w") as h:
         json.dump(index, h, separators=(",", ":"))
     return index

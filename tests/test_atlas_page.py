@@ -28,12 +28,14 @@ def dec(a):
     return [(ox + x, oy + y) for x, y in pts]
 parcels = [{"id": p[0], "addr": p[1], "ring": dec(p[3])} for p in F["parcels"]]
 zones = [{"label": p[2], "center": "NC" if p[2].startswith("CC") else "", "rings": [cap.ccw(dec(p[3]))]} for p in F["parcels"]]
-recs = {r["id"]: r for r in cap.compute(parcels, zones, [dec(b) for b in F["buildings"]], [], zr.load())}
+H = cap.load_heights(os.path.join(HERE, "fixtures", "building-heights-south-perry.json"))   # the 2022 lidar (step 5)
+blds = [{"ring": dec(b), "h": H.get(cap.building_key(dec(b)))} for b in F["buildings"]]
+recs = {r["id"]: r for r in cap.compute(parcels, zones, blds, [], zr.load())}
 
 site, _ = make_site(with_facts=False)
 for f in ("atlas.html", "atlas.js", "atlas.css"):
     shutil.copy(os.path.join(REPO, f), site)
-index = cap.write_tiles(list(recs.values()), os.path.join(site, "data", "capacity"))
+index = cap.write_tiles(list(recs.values()), os.path.join(site, "data", "capacity"), None, blds)
 t = index["totals"]
 
 r = recs["b2418"]                       # 1503 E 10th Ave, R1
@@ -60,12 +62,15 @@ with sync_playwright() as pw:
         check(f"{r['homes'][0]}–{r['homes'][1]} homes" in card, f"{width}px: the card's homes match capacity.py")
         check("40 ft" in card and "front 10, side 5, rear 15 ft" in card and "Up to 65% of the lot" in card, f"{width}px: R1 rules on the card: {card}")
         check("SMC 17C.111.205" in card, f"{width}px: the code section")
+        check(f"Tallest building today\tAbout {r['tallTodayFt']} ft" in card or f"About {r['tallTodayFt']} ft (2022 lidar)" in card, f"{width}px: today's tallest building, from lidar")
         over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
         check(over <= 1, f"{width}px: scrolls sideways by {over}px")
         if width == 1280:
             tot = pg.inner_text("#totals")
             check(f"{t['modeled']:,} city lots" in tot and f"{t['floorAreaSqFt'] / 1e6:.1f} million sq ft" in tot,
                   f"the totals match index.json: {tot}")
+            check(pg.evaluate("atlasMap.querySourceFeatures('today').length") > 200, "today's buildings drawn from the tiles")
+            check(pg.evaluate("atlasMap.getLayoutProperty('atlas-today-own', 'visibility')") == "visible", "with lidar heights")
             check(pg.locator("#legend li").count() == 7, "legend: five kinds of zone, buildings today, not estimated")
             # The card closes, and the 2D/3D button flattens the map.
             pg.click(".atlas__close")
@@ -77,6 +82,8 @@ with sync_playwright() as pw:
             # Show: Today hides the allowed blocks.
             pg.click(".atlas__show label:has(input[value=today])")
             check(pg.evaluate("atlasMap.getLayoutProperty('atlas-blocks', 'visibility')") == "none", "Today hides the blocks")
+            pg.click(".atlas__show label:has(input[value=allowed])")
+            check(pg.evaluate("atlasMap.getLayoutProperty('atlas-today-own', 'visibility')") == "none", "Allowed hides today's buildings")
             # Clicking a lot on the map opens its card.
             target = recs["b2411"]                 # 907 S Perry, CC1
             mid = [sum(p[0] for p in target["ring"]) / len(target["ring"]), sum(p[1] for p in target["ring"]) / len(target["ring"])]

@@ -60,7 +60,7 @@ The repo is big (data history): clone with `--depth 50` and push with `git -c pu
 | The daily build | `build.py` (entry), `city_records.py`, `trust.py`, `anchors.py`, `accela.py`, `sepa.py`, `permit_reports.py`, `houses.py`, `stalls.py`, `changes.py`, `news.py`/`news_links.py`, `describe_ai.py` |
 | Look and brand | `brand/brand.json` → `tools/make_brand.py` → `brand.css` + `stages.js` (stage names and the two kinds of Stalled, for every page: never type a stage name in code; use `Stages.label()` / `branding.STAGE_LABEL`); `theme.js` (dark mode) |
 | Phones / offline | `sw.js` (service worker; `OFF = true` is the kill switch), `install.js`, `site.webmanifest` |
-| Workflows | `.github/workflows/`: `build.yml` (refresh ~5 a.m. daily and on edits), `tests.yml`, `pr-checks.yml`, `news.yml`, monthly `links.yml`/`layers.yml`/`peers.yml`/`capacity.yml`, weekly `site-check.yml` (`tools/site_check.py`: every page, every width, light and dark) |
+| Workflows | `.github/workflows/`: `build.yml` (refresh ~5 a.m. daily and on edits), `tests.yml`, `pr-checks.yml`, `news.yml`, monthly `links.yml`/`layers.yml`/`peers.yml`, `capacity.yml` (checks daily, runs every 28 days), `lidar.yml` (runs once, when the Atlas tiles exist and the heights don't), weekly `site-check.yml` (`tools/site_check.py`: every page, every width, light and dark) |
 
 ## Project docs (claude.ai Project, not this repo)
 `claude/status.md`: what's live, open, and waiting on Anthony. `claude/runbook.md`: what to do
