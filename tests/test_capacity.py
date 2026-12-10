@@ -1,0 +1,131 @@
+"""capacity.py (issue 298, step 2): the most building zoning allows on a lot.
+
+Hand-built lots check the geometry (setbacks, the R1 angled plane, the
+step-down near R1, coverage, homes); 177 real South Perry parcels check
+that a real block resolves sensibly and every number adds up."""
+import json
+import math
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+sys.path.insert(0, REPO)
+import capacity as cap
+import zoning_rules as zr
+
+ok = 0
+def check(cond, msg):
+    global ok
+    assert cond, msg
+    ok += 1
+
+FT, SQFT = cap.FT, cap.SQFT
+D = zr.load()
+
+def rect(x, y, w, h):
+    """A w x h foot rectangle with its lower-left corner at (x, y) feet, in metres."""
+    return [(x * FT, y * FT), ((x + w) * FT, y * FT), ((x + w) * FT, (y + h) * FT), (x * FT, (y + h) * FT)]
+
+def zone_box(label, ring, center=""):
+    return {"label": label, "center": center, "rings": [ring]}
+
+def run(lots, zones, buildings=(), bonus=()):
+    parcels = [{"id": i, "addr": i, "ring": r} for i, r in lots]
+    return {r["id"]: r for r in cap.compute(parcels, zones, buildings, bonus, D)}
+
+# ---- geometry helpers ----------------------------------------------------------
+sq = rect(0, 0, 10, 10)
+check(abs(cap.area(sq) - 100 * FT * FT) < 1e-9, "area of a square")
+far = [(x - 8.79e6, y + 5.29e6) for x, y in sq]
+check(abs(cap.area(far) - 100 * FT * FT) < 1e-6 and abs(cap.centroid(far)[0] - (5 * FT - 8.79e6)) < 1e-6, "area and centre stay exact at city-scale coordinates")
+check(cap.ccw(sq[::-1]) == sq[::-1][::-1] or cap.area(cap.ccw(sq[::-1])) > 0, "ccw turns a clockwise ring")
+half = cap.clip(sq, (0, 0), (1, 0), 5 * FT)
+check(abs(cap.area(half) - 50 * FT * FT) < 1e-6, "a half-plane clip keeps half")
+check(cap.clip(sq, (0, 0), (1, 0), 20 * FT) == [], "a clip past the shape leaves nothing")
+check(cap.inside((5 * FT, 5 * FT), sq) and not cap.inside((15 * FT, 5 * FT), sq), "point in polygon")
+
+# ---- one row of R1 lots on a street (the street runs along y = 0) ---------------
+# Three 50 x 135 ft lots side by side; lots behind them across a shared rear line.
+row = [(f"L{i}", rect(50 * i, 0, 50, 135)) for i in range(3)]
+back = [(f"B{i}", rect(50 * i, 135, 50, 135)) for i in range(3)]
+zones = [zone_box("R1", rect(-500, -500, 2000, 2000))]
+R = run(row + back, zones)
+mid = R["L1"]
+lot = 50 * 135
+check(mid["lotSqFt"] == lot, f"lot is {lot} sq ft")
+# Setbacks: front 10, sides 5, rear 15 -> 40 x 110 = 4,400 sq ft ground floor, but
+# 65% coverage caps it at 4,387.5.
+check(mid["footprintSqFt"] == round(0.65 * lot), f"coverage caps the footprint at 65%: {mid['footprintSqFt']}")
+check(mid["floors"] == 4 and mid["heightFt"] == 40, "four 10-ft floors under 40 ft")
+# Angled plane: floors topping at 30 and 40 ft step in 2.5 and 7.5 ft from each side.
+widths = [40, 40, 40 - 2 * 2.5, 40 - 2 * 7.5]
+expect = sum(w * 110 for w in widths) * (0.65 * lot / 4400)
+check(abs(mid["floorAreaSqFt"] - expect) <= 2, f"floor area with the angled plane: {mid['floorAreaSqFt']} vs {expect:.0f}")
+check(len(mid["blocks"]) == 3 and mid["blocks"][0]["top"] == round(20 * FT, 2), "blocks: two full floors, then two stepped")
+h = D["homes"]
+net = mid["floorAreaSqFt"] * h["efficiency"]
+check(mid["homes"] == [int(net // h["largeUnitSqFt"]), int(net // h["smallUnitSqFt"])], "homes range from floor area")
+check(not mid.get("skip") and "coverage limit: 65% of the lot" in mid["flags"], "the coverage limit is noted")
+
+# The coverage bonus near transit raises the cap to 80%: the full 4,400 sq ft fits.
+Rb = run(row + back, zones, bonus=[[rect(-500, -500, 2000, 2000)]])
+check(Rb["L1"]["bonus"] and Rb["L1"]["footprintSqFt"] == 4400, "with the bonus, setbacks bind instead of coverage")
+
+# A narrow (40-ft) lot uses 3-ft sides.
+R = run([("N", rect(0, 0, 40, 100)), ("N2", rect(40, 0, 40, 100)), ("N0", rect(-40, 0, 40, 100)), ("NB", rect(-40, 100, 120, 100))], zones)
+check(R["N"]["footprintSqFt"] <= round(0.65 * 4000) and R["N"]["blocks"][0]["ring"], "narrow lot builds")
+w = 40 - 6
+check(abs(cap.area([cap.to_m(*p) for p in R["N"]["blocks"][0]["ring"]]) * SQFT - w * (100 - 25)) < 2, "narrow lot: 3-ft sides")
+
+# ---- a centre lot next to R1: 10-ft setback and the step-down -------------------
+zones2 = [zone_box("CC1-DC", rect(-500, -500, 600, 2000), "DC"), zone_box("R1", rect(100, -500, 1000, 2000))]
+lots2 = [("C", rect(0, 0, 100, 100)), ("Cw", rect(-100, 0, 100, 100)), ("Cb", rect(0, 100, 100, 100)), ("R", rect(100, 0, 50, 100))]
+R = run(lots2, zones2)
+c = R["C"]
+check(c["label"] == "CC1-DC" and c["heightFt"] <= 75, "CC1 district centre: 75 ft at most")
+ground = cap.area([cap.to_m(*p) for p in c["blocks"][0]["ring"]]) * SQFT
+check(abs(ground - 90 * 100) < 2, f"10 ft from the R1 lot, 0 elsewhere: {ground:.0f}")
+# Step-down: 40 ft at the R1 line, then 2 up per foot out; the 74-ft floor top (14 + 6 x 10) needs 17 ft.
+top = c["blocks"][-1]
+top_w = (cap.bbox([cap.to_m(*p) for p in top["ring"]])[2] / FT)
+check(abs(top_w - (100 - (74 - 40) / 2)) < 0.5, f"top floor steps back from the R1 lot: {top_w:.1f} ft wide")
+check(c["homes"][0] > 0 and c["floors"] == 7, "mixed use: ground floor plus six")
+
+# ---- downtown with no limit; a zone left out ----------------------------------------
+R = run([("D", rect(0, 0, 100, 100))], [zone_box("DTC", rect(-500, -500, 2000, 2000))])
+check(R["D"]["floors"] == 12 and any("no height limit" in f for f in R["D"]["flags"]), "no height limit: drawn at 12 floors, flagged")
+R = run([("I", rect(0, 0, 100, 100))], [zone_box("LI", rect(-500, -500, 2000, 2000))])
+check(R["I"]["homes"] is None and any("limited" in f for f in R["I"]["flags"]), "industrial: no homes count")
+R = run([("X", rect(0, 0, 100, 100))], [])
+check(R["X"]["skip"] == "outside the city's zoning", "outside the zoning map: skipped, with a reason")
+R = run([("S", rect(0, 0, 400, 400))], zones)
+check("2 acres" in R["S"]["skip"], "a 3.7-acre R1 lot is left out")
+
+# ---- 177 real parcels in South Perry ------------------------------------------
+F = json.load(open(os.path.join(HERE, "fixtures", "capacity-south-perry.json")))
+ox, oy = cap.to_m(*F["origin"])
+def dec(a):
+    pts = [(a[0], a[1])]
+    for i in range(2, len(a), 2):
+        pts.append((pts[-1][0] + a[i], pts[-1][1] + a[i + 1]))
+    return [(ox + x, oy + y) for x, y in pts]
+parcels = [{"id": p[0], "addr": p[1], "ring": dec(p[3])} for p in F["parcels"]]
+zones = [{"label": p[2], "center": "NC" if p[2].startswith("CC") else "", "rings": [cap.ccw(dec(p[3]))]} for p in F["parcels"]]
+recs = {r["id"]: r for r in cap.compute(parcels, zones, [dec(b) for b in F["buildings"]], [], D)}
+check(len(recs) == 177, "every parcel comes back")
+done = [r for r in recs.values() if "floorAreaSqFt" in r]
+check(len(done) >= 170, f"almost all modeled: {len(done)}")
+r = recs["b2418"]                                  # 1503 E 10th Ave, R1, about 6,900 sq ft
+check(r["label"] == "R1" and 6500 < r["lotSqFt"] < 7300, "1503 E 10th: R1, ~6,900 sq ft")
+check(12000 < r["floorAreaSqFt"] < 16000 and r["floors"] == 4, f"1503 E 10th: {r['floorAreaSqFt']} sq ft")
+check(0 < r["coverToday"] < 0.3, "1503 E 10th: buildings cover a little of it today")
+r = recs["b2411"]                                  # 907 S Perry, CC1 neighbourhood centre
+check(r["label"] == "CC1-NC" and r["floors"] == 5, "907 S Perry: 55 ft is five floors")
+for x in done:
+    check(x["floorAreaSqFt"] >= 0 and x["footprintSqFt"] <= x["lotSqFt"] + 1, f"{x['id']}: footprint within the lot")
+    check(all(b["top"] > b["base"] for b in x["blocks"]), f"{x['id']}: blocks stack upward")
+    check(not x["homes"] or x["homes"][0] <= x["homes"][1], f"{x['id']}: homes low <= high")
+    check(math.isclose(x["coverMax"], 0.65) if x["label"] == "R1" else True, f"{x['id']}: R1 coverage")
+
+print(f"test_capacity: {ok} checks passed")
