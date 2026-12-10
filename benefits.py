@@ -182,8 +182,8 @@ def save(path, data, lines=False):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         if lines and "blocks" in data:   # one block a line: a short diff if it ever changes
-            head = {k: v for k, v in data.items() if k != "blocks"}
-            f.write(json.dumps(head)[:-1] + ', "blocks": [\n')
+            head = json.dumps({k: v for k, v in data.items() if k != "blocks"})[1:-1]
+            f.write("{" + (head + ", " if head else "") + '"blocks": [\n')
             f.write(",\n".join(json.dumps(b) for b in data["blocks"]))
             f.write("\n]}\n")
         else:

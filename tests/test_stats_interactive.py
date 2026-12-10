@@ -127,7 +127,7 @@ with sync_playwright() as pw:
     check("is-stuck" in key.get_attribute("class") and abs(key.bounding_box()["y"]) < 2, "the key pins to the top while the charts scroll")
     check(pg.locator(".chartkey__hint").is_hidden(), "and drops its hint")
     where = pg.locator(".chartkey__where")
-    check(where.is_visible() and "3/6" in where.inner_text(), "and names the section")
+    check(where.is_visible() and "3/7" in where.inner_text(), "and names the section")
     where.click(); pg.wait_for_timeout(100)
     check(pg.locator("#toc").is_visible() and where.get_attribute("aria-expanded") == "true", "Contents opens the list")
     pg.locator('#toc a[href="#time"]').click(); pg.wait_for_timeout(300)

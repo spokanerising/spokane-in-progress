@@ -38,7 +38,7 @@ const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "sev
 // A ratio in words: "twice", "more than twice", "three times".
 function timesWords(r) {
   const whole = Math.round(r), near = Math.abs(r - whole) <= 0.1;
-  const word = whole === 2 ? "twice" : `${["", "", "", "three", "four", "five"][whole] || fmt(whole)} times`;
+  const word = whole === 2 ? "twice" : `${["", "", "", "three", "four", "five", "six", "seven", "eight", "nine"][whole] || fmt(whole)} times`;
   if (near) return word;
   return r > whole ? `more than ${word}` : `nearly ${word}`;
 }
@@ -829,6 +829,7 @@ function draw() {
   document.getElementById("chart-middle").innerHTML = waffleChart();
   document.getElementById("chart-scatter").innerHTML = scatterChart();
   ["flow", "top", "type", "middle", "size", "hood", "zone", "scatter", ...layerCharts, "quarter"].forEach(chartTools);
+  drawBenefitsFromProjects();
   Card.refresh();
 }
 
@@ -1346,7 +1347,8 @@ function sizeSvg(spec) {
 }
 
 const SVG_FOR = { mix: mixSvg, target: targetSvg, stacked: stackedSvg, quarter: quarterSvg, size: sizeSvg, line: lineSvg,
-  flow: flowSvg, scatter: scatterSvg, waffle: waffleSvg, peerdots: peerDotsSvg, peertrend: peerTrendSvg, peermix: peerMixSvg, rent: rentSvg };
+  flow: flowSvg, scatter: scatterSvg, waffle: waffleSvg, peerdots: peerDotsSvg, peertrend: peerTrendSvg, peermix: peerMixSvg, rent: rentSvg,
+  lines: linesSvg, duo: duoSvg };
 
 // The site's typefaces, embedded so a drawn image uses them. Read once from
 // the site's own copy (vendor/fonts-*/fonts.css, latin files only); if that
@@ -2276,6 +2278,365 @@ function rentSvg(spec) {
   });
 }
 
+// --------------------------------------------------------------------------
+// The benefits (section 6, Dec. 2026): what the building is doing for the
+// people who live here. Rents, what renting costs, room for new neighbors,
+// everyday needs and value per acre. benefits.py writes the Census, Zillow
+// and city-wide figures (data/benefits.json); the rest comes from the
+// projects. Positive framing, but every headline says what the numbers say.
+
+let BENEFITS = null;
+async function loadBenefits() {
+  try {
+    BENEFITS = await fetch("data/benefits.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null));
+  } catch (error) {
+    console.warn(error);
+  }
+}
+
+const one = (v) => (Math.round(v * 10) / 10).toFixed(1);
+const money = (v) => `$${fmt(Math.round(v))}`;
+const bigMoney = (v) => (v >= 1e6 ? `$${(v / 1e6).toFixed(v >= 1e7 ? 0 : 1)} million` : money(v >= 1e4 ? Math.round(v / 1000) * 1000 : v));
+const monthName = (m) => `${AP_MONTHS[Number(m.slice(5, 7)) - 1]} ${m.slice(0, 4)}`;
+
+// A line chart from a few series: the page (viewBox scales it) and the downloads.
+// spec.lines: [{ label, color: () => color, pts: [{ x, y, tip }] }]; a gap in x
+// over spec.gap is bridged with dots. spec.ticks: [{ x, label }].
+function linesSvgInner(spec, w, h, size, standalone) {
+  const left = size * 4.2, right = size * 1.5, top = size * 1.2, bottom = size * 2.2;
+  const pw = w - left - right, ph = h - top - bottom;
+  const all = spec.lines.flatMap((l) => l.pts);
+  const x0 = Math.min(...all.map((p) => p.x)), x1 = Math.max(...all.map((p) => p.x));
+  let lo = spec.zero ? 0 : Math.min(...all.map((p) => p.y)), hi = Math.max(...all.map((p) => p.y));
+  const nice = [0.5, 1, 2, 2.5, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 2500, 5000, 10000, 20000, 25000, 50000];
+  const step = nice.find((s) => (Math.ceil(hi / s) - Math.floor(lo / s)) <= 5) || nice[nice.length - 1];
+  lo = Math.floor(lo / step) * step; hi = Math.max(lo + step, Math.ceil(hi / step) * step);
+  const X = (x) => left + (x1 > x0 ? (pw * (x - x0)) / (x1 - x0) : pw / 2);
+  const Y = (v) => top + ph - (ph * (v - lo)) / (hi - lo);
+  const txt = (x, y, s, anchor, fill = MUTED, weight = 400) =>
+    `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-family="${esc(SANS)}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}">${esc(s)}</text>`;
+  const parts = [];
+  for (let v = lo; v <= hi + 1e-9; v += step) {
+    const y = Y(v);
+    parts.push(`<line x1="${left}" x2="${w - right}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${v === lo && spec.zero ? INK : RULE}" stroke-width="${v === lo && spec.zero ? 1.5 : 1}"/>`);
+    parts.push(txt(left - size * 0.5, y + size / 3, spec.yFmt(v), "end"));
+  }
+  spec.ticks.forEach((tk) => parts.push(txt(X(tk.x), h - size * 0.7, tk.label, tk.x === x0 ? "start" : tk.x === x1 ? "end" : "middle")));
+  spec.lines.forEach((l, li) => {
+    const color = l.color(), pts = l.pts;
+    const runs = [];
+    pts.forEach((p, i) => { if (!i || p.x - pts[i - 1].x > (spec.gap || 1)) runs.push([]); runs[runs.length - 1].push(p); });
+    const d = (run) => run.map((p, i) => `${i ? "L" : "M"}${X(p.x).toFixed(1)},${Y(p.y).toFixed(1)}`).join("");
+    runs.slice(1).forEach((run, i) => {
+      const a = runs[i][runs[i].length - 1], b = run[0];
+      parts.push(`<path d="M${X(a.x).toFixed(1)},${Y(a.y).toFixed(1)}L${X(b.x).toFixed(1)},${Y(b.y).toFixed(1)}" fill="none" stroke="${color}" stroke-width="1.5" stroke-dasharray="2 4"/>`);
+    });
+    runs.forEach((run) => {
+      parts.push(`<path d="${d(run)}" fill="none" stroke="${PAPER}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`);
+      parts.push(`<path d="${d(run)}" fill="none" stroke="${color}" stroke-width="${li ? 2 : 2.5}" stroke-linejoin="round" stroke-linecap="round"/>`);
+    });
+    if (pts.length <= 30) pts.forEach((p) => parts.push(`<circle cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="${(size * 0.28).toFixed(1)}" fill="${color}" stroke="${PAPER}" stroke-width="1.5"/>`));
+    const z = pts[pts.length - 1];
+    parts.push(txt(X(z.x), Y(z.y) - size * 0.9, spec.endFmt ? spec.endFmt(z.y) : spec.yFmt(z.y), "end", color === OTHER ? INK2 : INK, 700));
+  });
+  if (standalone) {
+    const xs = [...new Set(all.map((p) => p.x))].sort((a, b) => a - b);
+    xs.forEach((x, i) => {
+      const a = i ? (X(xs[i - 1]) + X(x)) / 2 : X(x) - 4, b = i < xs.length - 1 ? (X(x) + X(xs[i + 1])) / 2 : X(x) + 4;
+      const tip = spec.lines.map((l) => (l.pts.find((p) => p.x === x) || {}).tip).filter(Boolean).join("; ");
+      if (tip) parts.push(`<rect x="${a.toFixed(1)}" y="${top}" width="${Math.max(1, b - a).toFixed(1)}" height="${ph}" fill="transparent"><title>${esc(tip)}</title></rect>`);
+    });
+  }
+  const body = parts.join("");
+  return standalone ? `<svg viewBox="0 0 ${w} ${h}" width="100%" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${body}</svg>` : body;
+}
+function linesSvg(spec) {
+  return frame(spec, (parts, y) => {
+    if (spec.lines.length > 1) y = legendRow(parts, y, spec.lines.map((l) => ({ label: l.label, color: l.color() }))) + 8;
+    parts.push(`<g transform="translate(${PAD - 10},${y})">${linesSvgInner(spec, SVG_W - 2 * PAD + 20, 400, 16, false)}</g>`);
+    return y + 400;
+  });
+}
+function linesFigure(id, spec, srHead, srRows) {
+  const narrow = window.matchMedia("(max-width: 560px)").matches;
+  CHARTS[id] = { kind: "lines", ...spec };
+  const fig = document.getElementById(`chart-${id}`);
+  fig.innerHTML = `<figcaption class="chart__title">${esc(spec.title)}</figcaption>
+    ${chartDek(spec.dek)}
+    ${spec.lines.length > 1 ? `<ul class="legend legend--small">${spec.lines.map((l) => `<li><i class="legend__line" style="border-top:2.5px solid ${l.color()}"></i>${esc(l.label)}</li>`).join("")}</ul>` : ""}
+    <div class="linechart" aria-hidden="true">${linesSvgInner(spec, narrow ? 420 : 640, narrow ? 280 : 260, 12, true)}</div>
+    ${srTable(spec.title, srHead, srRows)}
+    <p class="source">${noteSpan(spec.note)} ${esc(spec.source)}</p>`;
+  fig.hidden = false;
+  chartTools(id);
+}
+
+// Two bars a row, new homes against something to compare them with.
+// spec.rows: [{ label, sub, a, b, aText, bText }]; spec.keys: [label a, label b].
+function duoHtml(spec) {
+  const max = spec.max || Math.max(1, ...spec.rows.flatMap((r) => [r.a, r.b || 0]));
+  return `<ul class="legend legend--small">${spec.keys.map((k, i) => `<li><i style="background:${i ? "var(--other)" : "var(--chart)"}"></i>${esc(k)}</li>`).join("")}</ul>
+    <div class="duo" aria-hidden="true">${spec.rows.map((r) => `<div class="duo__row">
+      <span class="duo__label">${esc(r.label)}${r.sub ? `<small>${esc(r.sub)}</small>` : ""}</span>
+      <span class="duo__bars">
+        <span class="duo__bar"><i style="width:${((100 * r.a) / max).toFixed(1)}%;background:var(--chart)"></i><b>${esc(r.aText)}</b></span>
+        ${r.b != null ? `<span class="duo__bar duo__bar--b"><i style="width:${((100 * r.b) / max).toFixed(1)}%;background:var(--other)"></i><b>${esc(r.bText)}</b></span>` : ""}
+      </span></div>`).join("")}</div>`;
+}
+function duoSvg(spec) {
+  const labelW = spec.labelW || 280, valueW = 150, barW = SVG_W - 2 * PAD - labelW - valueW;
+  const max = spec.max || Math.max(1, ...spec.rows.flatMap((r) => [r.a, r.b || 0]));
+  return frame(spec, (parts, y) => {
+    y = legendRow(parts, y, spec.keys.map((k, i) => ({ label: k, color: i ? OTHER : CHART, square: true }))) + 14;
+    spec.rows.forEach((r) => {
+      parts.push(t(PAD, y + 20, fitText(r.label, 18, labelW - 12), { size: 18 }));
+      [[r.a, r.aText, CHART], [r.b, r.bText, OTHER]].forEach(([v, s, c], i) => {
+        if (v == null) return;
+        const yy = y + i * 24;
+        parts.push(`<rect x="${PAD + labelW}" y="${yy + 4}" width="${Math.max(1, (barW * v) / max).toFixed(1)}" height="18" fill="${c}"/>`);
+        parts.push(t(PAD + labelW + (barW * v) / max + 8, yy + 19, s, { size: 16, weight: i ? 400 : 700, fill: i ? INK2 : INK }));
+      });
+      y += (r.b != null ? 52 : 30) + 10;
+    });
+    return y;
+  });
+}
+function duoFigure(id, spec, srHead, srRows) {
+  CHARTS[id] = { kind: "duo", ...spec };
+  const fig = document.getElementById(`chart-${id}`);
+  fig.innerHTML = `<figcaption class="chart__title">${esc(spec.title)}</figcaption>
+    ${chartDek(spec.dek)}
+    ${duoHtml(spec)}
+    ${srTable(spec.title, srHead, srRows)}
+    <p class="source">${noteSpan(spec.note)} ${esc(spec.source)}</p>`;
+  fig.hidden = false;
+  chartTools(id);
+}
+
+// Zillow's monthly rent, after inflation.
+function drawRentMonthly() {
+  const data = BENEFITS && BENEFITS.rentMonthly, fig = document.getElementById("chart-rentmonthly");
+  if (!fig) return;
+  const rows = data && Array.isArray(data.rows) ? data.rows : [];
+  if (rows.length < 24) { fig.hidden = true; return; }
+  const last = rows[rows.length - 1], yearAgo = rows[rows.length - 13];
+  const peak = rows.reduce((a, b) => (b.real > a.real ? b : a), rows[0]);
+  const fromPeak = Math.round(100 * (last.real / peak.real - 1)), yoy = Math.round(100 * (last.real / yearAgo.real - 1));
+  const title = fromPeak <= -2
+    ? `After inflation, the typical asking rent in Spokane is ${-fromPeak}% below its peak in ${monthName(peak.month)}`
+    : yoy <= 0 ? `After inflation, the typical asking rent in Spokane is ${yoy ? `${-yoy}% lower than` : "no higher than"} a year ago`
+      : `After inflation, the typical asking rent in Spokane is up ${yoy}% from a year ago`;
+  const dek = `Typical rent asked for a home in the city of Spokane, each month, in ${monthName(data.base)} dollars`;
+  const note = "The Zillow Observed Rent Index: the typical rent asked for homes listed that month, smoothed, adjusted for inflation with the Chained Consumer Price Index. Asking rents for new leases move faster than the rents tenants already pay (the chart above).";
+  const source = "Sources: Zillow Observed Rent Index (ZORI); U.S. Bureau of Labor Statistics.";
+  const yr = (m) => Number(m.slice(0, 4)) + (Number(m.slice(5, 7)) - 1) / 12;
+  const years = [...new Set(rows.map((r) => r.month.slice(0, 4)))].filter((y) => rows.some((r) => r.month === `${y}-01`));
+  const every = years.length > 8 ? 2 : 1;
+  linesFigure("rentmonthly", {
+    slug: "spokane-monthly-rent", title, dek, note, source, gap: 0.2,
+    lines: [{ label: "Typical asking rent", color: () => INK, pts: rows.map((r) => ({ x: yr(r.month), y: r.real, tip: `${monthName(r.month)}: ${money(r.real)} in today’s dollars (${money(r.rent)} at the time)` })) }],
+    ticks: years.filter((_y, i) => i % every === 0).map((y) => ({ x: Number(y), label: y })),
+    yFmt: money,
+    csv: { rows, columns: [{ label: "month", value: (r) => r.month }, { label: "typical_rent", value: (r) => r.rent }, { label: `typical_rent_${data.base}_dollars`, value: (r) => r.real }] },
+  }, ["Month", `Rent (${monthName(data.base)} dollars)`], rows.filter((_r, i) => (rows.length - 1 - i) % 6 === 0).map((r) => [monthName(r.month), money(r.real)]));
+}
+
+const acsRows = (key) => ((BENEFITS && BENEFITS.acs) || []).filter((r) => r[key] != null);
+const ACS_SOURCE = "Source: U.S. Census Bureau, American Community Survey 1-year estimates";
+function yearTicks(rows) {
+  const y0 = rows[0].year, y1 = rows[rows.length - 1].year;
+  return rows.filter((r) => r.year === y0 || r.year === y1 || r.year % 5 === 0).map((r) => ({ x: r.year, label: String(r.year) }));
+}
+function missingYears(rows) {
+  const out = [];
+  for (let y = rows[0].year; y <= rows[rows.length - 1].year; y++) if (!rows.some((r) => r.year === y)) out.push(y);
+  return out.length ? ` The Census released no standard one-year figures for ${out.join(" and ")}.` : "";
+}
+
+// Rent's share of income, and rental vacancy (more homes for rent, more choice).
+function drawRenting() {
+  const box = document.getElementById("renting");
+  if (!box) return;
+  const share = acsRows("rentShare"), vac = acsRows("vacancy");
+  let any = false;
+  if (share.length >= 5) {
+    const last = share[share.length - 1], back = share.find((r) => r.year >= last.year - 3) || share[0];
+    const moe = Math.max(last.rentShareMoe || 0, back.rentShareMoe || 0), diff = last.rentShare - back.rentShare;
+    const title = Math.abs(diff) <= moe
+      ? `The typical renter spends ${one(last.rentShare)}% of income on rent, about the same as in ${back.year}`
+      : diff < 0 ? `Rent takes a smaller bite: ${one(last.rentShare)}% of the typical renter’s income, down from ${one(back.rentShare)}% in ${back.year}`
+        : `Rent takes ${one(last.rentShare)}% of the typical renter’s income, up from ${one(back.rentShare)}% in ${back.year}`;
+    linesFigure("rentshare", {
+      slug: "rent-share-of-income", title, dek: "Median gross rent as a share of household income, renters in the city of Spokane",
+      note: `Half of renters spend more than this share, half less. Rent includes utilities. Each year is a survey estimate with a margin of error of about ±${one(moe || 2.5)} points, so small changes may be noise.${missingYears(share)}`,
+      source: `${ACS_SOURCE} (table B25071).`, gap: 1,
+      lines: [{ label: "Rent’s share of income", color: () => INK, pts: share.map((r) => ({ x: r.year, y: r.rentShare, tip: `${r.year}: ${one(r.rentShare)}%${r.rentShareMoe != null ? ` (±${one(r.rentShareMoe)})` : ""}` })) }],
+      ticks: yearTicks(share), yFmt: (v) => `${v}%`, endFmt: (v) => `${one(v)}%`,
+      csv: { rows: share, columns: [{ label: "year", value: (r) => r.year }, { label: "rent_share_of_income_pct", value: (r) => r.rentShare }, { label: "margin_of_error", value: (r) => r.rentShareMoe ?? "" }] },
+    }, ["Year", "Rent’s share of income"], share.map((r) => [String(r.year), `${one(r.rentShare)}%`]));
+    any = true;
+  }
+  if (vac.length >= 5) {
+    const last = vac[vac.length - 1], back = vac.find((r) => r.year >= last.year - 3) || vac[0];
+    const title = last.vacancy - back.vacancy >= 0.5
+      ? `Renters have more to choose from: ${one(last.vacancy)}% of Spokane’s rental homes were open for rent in ${last.year}, up from ${one(back.vacancy)}% in ${back.year}`
+      : `${one(last.vacancy)}% of Spokane’s rental homes were open for rent in ${last.year}, against ${one(back.vacancy)}% in ${back.year}`;
+    linesFigure("vacancy", {
+      slug: "rental-vacancy-rate", title, dek: "Rental vacancy rate, city of Spokane. Higher means more choice for renters, and more pressure on landlords to hold rents down",
+      note: `Homes empty and for rent, as a share of all rental homes (those rented, for rent, or rented but not yet moved into): the Census Bureau’s own measure. A survey estimate: changes of under a point may be noise.${missingYears(vac)}`,
+      source: `${ACS_SOURCE} (tables B25003 and B25004).`, gap: 1,
+      lines: [{ label: "Rental vacancy rate", color: () => CHART, pts: vac.map((r) => ({ x: r.year, y: r.vacancy, tip: `${r.year}: ${one(r.vacancy)}% of rental homes open for rent` })) }],
+      ticks: yearTicks(vac), yFmt: (v) => `${v}%`, endFmt: (v) => `${one(v)}%`, zero: true,
+      csv: { rows: vac, columns: [{ label: "year", value: (r) => r.year }, { label: "rental_vacancy_rate_pct", value: (r) => r.vacancy }] },
+    }, ["Year", "Rental vacancy rate"], vac.map((r) => [String(r.year), `${one(r.vacancy)}%`]));
+    any = true;
+  }
+  box.hidden = !any;
+}
+
+// Residents added since 2020, and the people the homes permitted since could hold.
+function drawNeighbors() {
+  const box = document.getElementById("neighbors"), nb = BENEFITS && BENEFITS.neighbors;
+  if (!box) return;
+  const rows = nb && Array.isArray(nb.rows) ? nb.rows : [];
+  if (rows.length < 2) { box.hidden = true; return; }
+  const last = rows[rows.length - 1], from = nb.from;
+  const ratio = last.people > 0 ? last.room / last.people : 0;
+  const title = ratio >= 1.5
+    ? `Homes permitted since ${from + 1} have room for ${timesWords(ratio)} as many people as Spokane has added`
+    : ratio >= 1.05 ? `Homes permitted since ${from + 1} have room for more people than Spokane has added: ${fmt(last.room)}, against ${fmt(last.people)}`
+      : `Homes permitted since ${from + 1} have room for ${fmt(last.room)} people; Spokane added ${fmt(last.people)} residents`;
+  const dek = `Running totals since ${from}: residents added (Census estimates, each July) and the people the homes permitted could hold at ${nb.hhSize} to a home, Spokane’s average`;
+  const note = `Homes are those authorized by building permits from ${from + 1} through ${last.year}; most are built within two years. ` +
+    `Room is homes times the city’s average household (${nb.hhSize} people in ${nb.hhSizeYear}). When homes outpace newcomers, there’s slack that eases rents.`;
+  const lines = [
+    { label: "Room in homes permitted", color: () => CHART, pts: rows.map((r) => ({ x: r.year, y: r.room, tip: `${r.year}: ${fmt(r.homes)} homes permitted since ${from + 1}, room for ${fmt(r.room)} people` })) },
+    { label: "Residents added", color: () => OTHER, pts: rows.map((r) => ({ x: r.year, y: r.people, tip: `${r.year}: ${fmt(r.people)} more residents than in ${from}` })) },
+  ];
+  linesFigure("neighbors", {
+    slug: "room-for-new-neighbors", title, dek, note, zero: true, gap: 1,
+    source: `Sources: U.S. Census Bureau, Building Permits Survey, Population Estimates Program${nb.vintage ? ` (Vintage ${nb.vintage})` : ""} and American Community Survey (table B25010).`,
+    lines, ticks: rows.map((r) => ({ x: r.year, label: String(r.year) })), yFmt: fmt,
+    csv: { rows, columns: [{ label: "year", value: (r) => r.year }, { label: `homes_permitted_since_${from + 1}`, value: (r) => r.homes },
+      { label: "room_for_people", value: (r) => r.room }, { label: `residents_added_since_${from}`, value: (r) => r.people }] },
+  }, ["Year", "Room in homes permitted", "Residents added"], rows.map((r) => [String(r.year), fmt(r.room), fmt(r.people)]));
+  box.hidden = false;
+}
+
+// New homes within a 10-minute walk of a frequent bus, a park, a grocery store
+// and a school, against every home in the city (2020 Census blocks).
+const NEEDS = [
+  { key: "bus", label: "A frequent bus", near: (p) => Number.isFinite(p.transitMiles) && p.transitMiles <= 0.5 },
+  { key: "park", label: "A park", near: (p) => (p.walk || {}).park > 0 },
+  { key: "grocery", label: "A grocery store", near: (p) => (p.walk || {}).grocery > 0 },
+  { key: "school", label: "A school", near: (p) => (p.walk || {}).school > 0 },
+];
+function needsCounts(list) {
+  // The same homes as the density chart's "within half a mile" figure.
+  const placed = list.filter((p) => Number.isFinite(p.transitMiles));
+  const homes = sumUnits(placed);
+  const shares = Object.fromEntries(NEEDS.map((n) => [n.key, homes ? sumUnits(placed.filter(n.near)) / homes : 0]));
+  shares.all = homes ? sumUnits(placed.filter((p) => NEEDS.every((n) => n.near(p)))) / homes : 0;
+  return { homes, projects: placed.filter((p) => units(p) > 0).length, shares };
+}
+function drawNeeds() {
+  const fig = document.getElementById("chart-needs"), city = BENEFITS && BENEFITS.city;
+  if (!fig) return;
+  const c = needsCounts(projects);
+  if (!c.homes || !city || !city.homes) { fig.hidden = true; return; }
+  const cityShare = (k) => city[k] / city.homes;
+  const rows = [...NEEDS, { key: "all", label: "All four" }].map((n) => ({ label: n.label, a: pct(c.shares[n.key]), b: pct(cityShare(n.key)),
+    aText: `${pct(c.shares[n.key])}%`, bText: `${pct(cityShare(n.key))}%` }));
+  const ahead = rows.filter((r) => r.a > r.b);
+  const best = ahead.reduce((a, b) => (b.a - b.b > (a ? a.a - a.b : -1) ? b : a), null);
+  const title = ahead.length >= 3 ? `New homes are closer to everyday needs than Spokane’s homes overall: ${rows[4].a}% are a short walk from all four, against ${rows[4].b}%`
+    : best ? `New homes are more likely to be a short walk from ${best.label.toLowerCase()}: ${best.a}%, against ${best.b}% of Spokane’s homes`
+      : `${rows[1].a}% of new homes are a short walk from a park, and ${rows[0].a}% from a frequent bus`;
+  const dek = "Share of homes within a 10-minute walk (half a mile)";
+  const note = `New homes: the ${fmt(c.homes)} homes in ${plural(c.projects, "project", "projects")} on the map with a home count${HIDE_STALLED ? `, leaving out ${Stages.phrase("Stalled")} projects` : ""}. ` +
+    `Every home: the ${fmt(city.homes)} homes in the city in the ${city.census} Census, by block. Distances are straight lines from each project or block center; a park counts from its nearest edge. ` +
+    "A frequent bus runs every 15 minutes or better, 10 a.m. to 2 p.m. on weekdays.";
+  duoFigure("needs", {
+    slug: "close-to-everyday-needs", title, dek, note, max: 100, keys: ["New homes", "Every home in Spokane"], rows,
+    source: "Sources: Spokane Transit schedules; OpenStreetMap contributors; U.S. Census Bureau, 2020 Census blocks; City of Spokane permit records.",
+    csv: { rows, columns: [{ label: "within_half_a_mile_of", value: (r) => r.label }, { label: "new_homes_pct", value: (r) => r.a }, { label: "every_home_pct", value: (r) => r.b }] },
+  }, ["Within half a mile of", "New homes", "Every home in Spokane"], rows.map((r) => [r.label, r.aText, r.bText]));
+}
+
+// Finished projects: assessed value per acre before and after (County Assessor).
+function landValueRows(list) {
+  return list.filter((p) => p.status === "Complete" && p.acres > 0 && (p.parcels || []).length <= 1 && Array.isArray(p.values) && p.values.length >= 2)
+    .map((p) => {
+      const vals = [...p.values].sort((a, b) => a.year - b.year);
+      const filed = Number(firstFiled(p).slice(0, 4)) || 0;
+      const before = vals.filter((v) => v.year <= filed + 1).pop(), now = vals[vals.length - 1];
+      return before && now.year > before.year && now.total > before.total * 1.5
+        ? { p, label: p.name, homes: units(p), acres: p.acres, before: before.total, beforeYear: before.year, now: now.total, nowYear: now.year } : null;
+    }).filter(Boolean);
+}
+function drawLandValue() {
+  const box = document.getElementById("landvalue");
+  if (!box) return;
+  const list = landValueRows(projects).sort((a, b) => b.now / b.acres - a.now / a.acres);
+  if (list.length < 3) { box.hidden = true; return; }
+  const acres = list.reduce((s, r) => s + r.acres, 0), before = list.reduce((s, r) => s + r.before, 0), now = list.reduce((s, r) => s + r.now, 0);
+  const ratio = now / before;
+  const worth = ratio >= 1.5 ? `${timesWords(ratio)} what their land was before` : `${pct(ratio - 1)}% more than their land was before`;
+  const title = `Finished projects are worth ${worth}: ${bigMoney(now / acres)} an acre, up from ${bigMoney(before / acres)}`;
+  const shown = list.slice(0, 12);
+  const rows = shown.map((r) => ({ label: r.label, sub: `${plural(r.homes, "home", "homes")} on ${r.acres} acres`, a: r.now / r.acres, b: r.before / r.acres,
+    aText: bigMoney(r.now / r.acres), bText: bigMoney(r.before / r.acres) }));
+  const note = `Assessed market value per acre of land, buildings included, for the ${plural(list.length, "finished project", "finished projects")} the Spokane County Assessor has valued both before and after building: its newest value against its last one from before the project was filed` +
+    `${list.length > shown.length ? ` (the ${shown.length} most valuable per acre shown; the totals count all ${list.length})` : ""}. ` +
+    "More value on the same land means a bigger tax base without new roads or pipes. Some new apartments pay reduced property tax for 8 to 20 years under the city’s Multifamily Tax Exemption.";
+  duoFigure("landvalue", {
+    slug: "value-per-acre", title, dek: "Assessed value per acre, before building and now", note, keys: ["Now", "Before"], rows, labelW: 360,
+    source: "Sources: Spokane County Assessor; City of Spokane permit records.",
+    csv: { rows: list, columns: [{ label: "project", value: (r) => r.label }, { label: "homes", value: (r) => r.homes }, { label: "acres", value: (r) => r.acres },
+      { label: "value_before", value: (r) => r.before }, { label: "year_before", value: (r) => r.beforeYear }, { label: "value_now", value: (r) => r.now }, { label: "year_now", value: (r) => r.nowYear }] },
+  }, ["Project", "Value per acre now", "Before"], rows.map((r) => [r.label, r.aText, r.bText]));
+  box.hidden = false;
+}
+
+// The section's three numbers. Each says what it measures; one that has no
+// data yet is left out.
+function benefitStats() {
+  const el = document.getElementById("benefit-stats");
+  if (!el) return;
+  const stat = (n, label) => `<div class="stat"><b>${n}</b><span>${label}</span></div>`;
+  const out = [];
+  const real = ((PEERS && PEERS.rent && PEERS.rent.rows) || []).filter((r) => r.real);
+  const by = Object.fromEntries(real.map((r) => [r.year, r.real]));
+  const y = real.length ? real[real.length - 1].year : 0;
+  if (by[y] && by[y - 2] && by[y - 4]) {
+    const now = Math.round(100 * (by[y] / by[y - 2] - 1)), before = Math.round(100 * (by[y - 2] / by[y - 4] - 1));
+    out.push(stat(`${now > 0 ? "+" : ""}${now}%`, `change in rent after inflation, ${y - 2}–${String(y).slice(2)}, after ${before > 0 ? "+" : ""}${before}% in ${y - 4}–${String(y - 2).slice(2)} <small>(Census)</small>`));
+  }
+  const c = needsCounts(projects);
+  if (c.homes) out.push(stat(`${pct(c.shares.bus)}%`, "of new homes are within half a mile of a frequent bus"));
+  const nb = BENEFITS && BENEFITS.neighbors, last = nb && nb.rows && nb.rows[nb.rows.length - 1];
+  const share = acsRows("rentShare");
+  if (last && last.people > 0 && last.room > last.people) out.push(stat(fmt(last.room), `people could live in the homes permitted since ${nb.from + 1}; Spokane added ${fmt(last.people)} residents`));
+  else if (share.length) out.push(stat(`${one(share[share.length - 1].rentShare)}%`, `of income goes to rent for the typical renter (${share[share.length - 1].year}) <small>(Census)</small>`));
+  el.innerHTML = out.join("");
+  el.hidden = !out.length;
+}
+
+async function benefitsSection() {
+  if (!BENEFITS) await loadBenefits();
+  drawRentMonthly();
+  drawRenting();
+  drawNeighbors();
+  drawBenefitsFromProjects();
+  dispatchEvent(new Event("scroll"));   // the contents list catches up with the charts that just arrived
+}
+// The parts that count projects, so the Stalled switch redraws them.
+function drawBenefitsFromProjects() {
+  drawNeeds();
+  drawLandValue();
+  benefitStats();
+}
+
 function peerDotsSvg(spec) {
   const labelW = 300, valueW = 90, trackW = SVG_W - 2 * PAD - labelW - valueW, rowH = 36;
   const X = (v) => PAD + labelW + (trackW * v) / spec.max;
@@ -2805,14 +3166,14 @@ async function start() {
     cohortChart();
     reformSection();
     targetSection();
-    peerSection();
+    peerSection().then(benefitsSection);
     document.getElementById("download").addEventListener("click", downloadCsv);
     document.getElementById("download-homes")?.addEventListener("click", downloadHomesCsv);
     pinChartKey();
     contents();
     document.documentElement.classList.remove("vt-wait");   // the crossfade can go (theme-boot)
     // Light/dark switch: redraw in the new colors.
-    document.addEventListener("themechange", () => { readColors(); draw(); historyLine(); cohortChart(); reformSection(); targetSection(); peerSection(); });
+    document.addEventListener("themechange", () => { readColors(); draw(); historyLine(); cohortChart(); reformSection(); targetSection(); peerSection().then(benefitsSection); });
   } catch (error) {
     document.getElementById("dek").textContent = `Could not load the project data. ${error.message}`;
     console.error(error);

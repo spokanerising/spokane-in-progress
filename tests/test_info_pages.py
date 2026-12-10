@@ -59,7 +59,7 @@ with sync_playwright() as pw:
         check(pg.locator(f"#chart-{c} .chart__tools button").count() == 1, f"chart {c} has its download")
     check([pg.locator(f"#{s} figure.chart").count() > 0 for s in ("pipeline", "what", "where", "context", "time")] == [True] * 5, "five sections hold the charts")
     jump = pg.eval_on_selector_all(".jumpbar a", "els => els.map(a => a.getAttribute('href'))")
-    check(len([h for h in jump if h.startswith("#")]) == 6 and all(pg.locator(h).count() == 1 for h in jump if h.startswith("#")), "the jump bar's links all land")
+    check(len([h for h in jump if h.startswith("#")]) == 7 and all(pg.locator(h).count() == 1 for h in jump if h.startswith("#")), "the jump bar's links all land")
     check([h for h in jump if not h.startswith("#")] == ["/charts/"], "and the last goes to the chart builder (issue 217)")
     check(not any("Source:" in t for t in pg.locator("figure.chart .source").all_inner_texts()), "chart notes on the page leave the source to the foot")
     check("City of Spokane permit records" in pg.locator(".notes").inner_text() and "as of" in pg.locator(".notes").inner_text(), "About these numbers gives the source and date")

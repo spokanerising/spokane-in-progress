@@ -70,12 +70,14 @@
       <li data-sec="what"><a href="#what"><b>2</b>Building types</a><ol>
         <li><a href="#chart-type">Building types</a></li><li><a href="#chart-middle">Middle housing’s share</a></li><li><a href="#chart-size">Project size</a></li></ol></li>
       <li data-sec="where"><a href="#where"><b>3</b>Location</a><ol>
-        <li><a href="#chart-hood">Neighborhoods</a></li><li><a href="#chart-zone">Zones</a></li><li><a href="#chart-scatter">Density and transit</a></li></ol></li>
+        <li><a href="#chart-hood">Neighborhoods</a></li><li><a href="#chart-zone">Zones</a></li></ol></li>
       <li data-sec="context"><a href="#context"><b>4</b>Context</a><ol>
         <li><a href="#chart-desig">Designated areas</a></li><li><a href="#chart-incentives">Tax breaks</a></li><li><a href="#chart-tracts">Neighborhood incomes</a></li><li><a href="#chart-wildfire">Wildfire risk</a></li></ol></li>
       <li data-sec="time"><a href="#time"><b>5</b>Pace</a><ol>
-        <li><a href="#chart-quarter">New filings</a></li><li><a href="#chart-history">Pipeline over time</a></li><li><a href="#chart-target">The 2046 target</a></li><li><a href="#chart-mix">Kinds of homes</a></li><li><a href="#chart-reform">Zoning reform</a></li><li><a href="#chart-peers">Peer cities</a></li><li><a href="#chart-peertrend">Peer cities over time</a></li><li><a href="#chart-peermix">Peer cities’ mix</a></li><li><a href="#chart-rent">Rents and building</a></li></ol></li>
-      <li data-sec="data"><a href="#data"><b>6</b>Use the data</a></li>
+        <li><a href="#chart-quarter">New filings</a></li><li><a href="#chart-history">Pipeline over time</a></li><li><a href="#chart-target">The 2046 target</a></li><li><a href="#chart-mix">Kinds of homes</a></li><li><a href="#chart-reform">Zoning reform</a></li><li><a href="#chart-peers">Peer cities</a></li><li><a href="#chart-peertrend">Peer cities over time</a></li><li><a href="#chart-peermix">Peer cities’ mix</a></li></ol></li>
+      <li data-sec="benefits"><a href="#benefits"><b>6</b>Benefits</a><ol>
+        <li><a href="#chart-rent">Rents and building</a></li><li><a href="#chart-rentmonthly">Monthly rents</a></li><li><a href="#chart-rentshare">Rent and income</a></li><li><a href="#chart-vacancy">Homes for rent</a></li><li><a href="#chart-scatter">Density and transit</a></li><li><a href="#chart-needs">Everyday needs</a></li><li><a href="#chart-neighbors">Room for neighbors</a></li><li><a href="#chart-landvalue">Value per acre</a></li><li><a href="#research">The research</a></li></ol></li>
+      <li data-sec="data"><a href="#data"><b>7</b>Use the data</a></li>
     </ol>
     <a class="toc__build" href="/charts/">Build your own chart →</a>
     <div class="toc__key"><p class="toc__hed">Chart key</p></div>
@@ -98,12 +100,12 @@
   <!--pre:stats-stats--><div class="stats" id="stats" aria-live="polite"></div><!--/pre:stats-stats-->
 
   <nav class="jumpbar" aria-label="On this page">
-    <a href="#pipeline">Pipeline</a><a href="#what">Building types</a><a href="#where">Location</a><a href="#context">Context</a><a href="#time">Pace</a><a href="#data">Data</a><a href="/charts/">Build a chart</a>
+    <a href="#pipeline">Pipeline</a><a href="#what">Building types</a><a href="#where">Location</a><a href="#context">Context</a><a href="#time">Pace</a><a href="#benefits">Benefits</a><a href="#data">Data</a><a href="/charts/">Build a chart</a>
   </nav>
 
   <div class="chartkey-pin" aria-hidden="true"></div>
   <div class="chartkey">
-    <button type="button" class="chartkey__where" aria-controls="toc" aria-expanded="false"><b>1/6</b> <span>The pipeline</span> <i>Contents</i></button>
+    <button type="button" class="chartkey__where" aria-controls="toc" aria-expanded="false"><b>1/7</b> <span>The pipeline</span> <i>Contents</i></button>
     <div class="chartkey__ctls">
       <div class="measure countswitch" role="group" aria-label="Count">
         <button type="button" data-count="homes" aria-pressed="true">Homes</button>
@@ -134,10 +136,9 @@
 
   <section class="section" id="where" aria-labelledby="h-where">
     <h2 id="h-where" class="section__hed"><span class="section__num" aria-hidden="true">3</span>Location, location</h2>
-    <p class="section__lede">Which neighborhoods and zones are getting the homes, and how close they sit to a frequent bus.</p>
+    <p class="section__lede">Which neighborhoods and zones are getting the homes.</p>
     <!--pre:stats-hood--><figure class="chart" id="chart-hood"></figure><!--/pre:stats-hood-->
     <figure class="chart" id="chart-zone"></figure>
-    <figure class="chart" id="chart-scatter"></figure>
   </section>
 
   <section class="section" id="context" aria-labelledby="h-context">
@@ -179,15 +180,45 @@
       <div class="peers__table" role="region" aria-label="Spokane and its peers, in numbers" tabindex="0"><table class="table" id="peers-table"></table></div>
       <p class="peers__notes" id="peers-caveats"></p>
     </div>
+  </section>
+
+  <section class="section" id="benefits" aria-labelledby="h-benefits">
+    <h2 id="h-benefits" class="section__hed"><span class="section__num" aria-hidden="true">6</span>The benefits</h2>
+    <p class="section__lede">What all this building is doing for the people who live here: what rent costs, how much of a paycheck it takes, room for new neighbors, and how close new homes are to buses, parks and groceries.</p>
+    <div class="stats stats--benefits" id="benefit-stats" aria-live="polite"></div>
     <div id="rent" hidden>
       <h3 id="h-rent" class="section__sub">Rents and building</h3>
       <p id="rent-intro"></p>
       <figure class="chart" id="chart-rent"></figure>
+      <figure class="chart" id="chart-rentmonthly" hidden></figure>
     </div>
+    <div id="renting" hidden>
+      <h3 id="h-renting" class="section__sub">What renting costs</h3>
+      <figure class="chart" id="chart-rentshare"></figure>
+      <figure class="chart" id="chart-vacancy"></figure>
+    </div>
+    <h3 id="h-needs" class="section__sub">Close to everyday needs</h3>
+    <figure class="chart" id="chart-scatter"></figure>
+    <figure class="chart" id="chart-needs" hidden></figure>
+    <div id="neighbors" hidden>
+      <h3 id="h-neighbors" class="section__sub">Room for new neighbors</h3>
+      <figure class="chart" id="chart-neighbors"></figure>
+    </div>
+    <div id="landvalue" hidden>
+      <h3 id="h-landvalue" class="section__sub">More from the same land</h3>
+      <figure class="chart" id="chart-landvalue"></figure>
+    </div>
+    <h3 id="h-research" class="section__sub">What the research says</h3>
+    <ul class="research" id="research">
+      <li><b>New apartments lower nearby rents.</b> Large new market-rate buildings in lower-income neighborhoods cut rents in the blocks around them by 5 to 7 percent. <a href="https://ideas.repec.org/a/tpr/restat/v105y2023i2p359-375.html">Asquith, Mast and Reed, <i>Review of Economics and Statistics</i>, 2023</a>.</li>
+      <li><b>And they slow displacement.</b> In San Francisco, renters near new market-rate projects paid less and were about 17 percent less likely to be pushed out to a poorer neighborhood. <a href="https://matrix.berkeley.edu/?p=2261">Kate Pennington, “Does Building New Housing Cause Displacement?”, 2021</a>.</li>
+      <li><b>New homes free up older ones.</b> People who move into new buildings leave homes behind, and the people who move into those leave theirs: for every 100 new market-rate homes, about 70 open up in below-median-income neighborhoods. <a href="https://ideas.repec.org/a/eee/juecon/v133y2023ics0094119021000656.html">Evan Mast, <i>Journal of Urban Economics</i>, 2023</a>; <a href="https://www.pew.org/en/research-and-analysis/video/2026/building-more-housing-creates-moving-chains-of-affordability">Pew Charitable Trusts, “Moving chains of affordability,” 2026</a>.</li>
+      <li><b>The cheapest rents gain the most.</b> Across 223 metro areas, rents grew more slowly where more homes were built, and most slowly for older, less expensive apartments. <a href="https://www.pew.org/en/research-and-analysis/articles/2025/07/31/new-housing-slows-rent-growth-most-for-older-more-affordable-units">Pew Charitable Trusts, 2025</a>.</li>
+    </ul>
   </section>
 
   <section class="section" id="data" aria-labelledby="h-data">
-    <h2 id="h-data" class="section__hed"><span class="section__num" aria-hidden="true">6</span>Use the data</h2>
+    <h2 id="h-data" class="section__hed"><span class="section__num" aria-hidden="true">7</span>Use the data</h2>
     <p>Download every project on the map as a spreadsheet, with stage, building type, homes, neighborhood council, council district, first filing date and permit numbers, the houses and ADUs built one at a time, each with its address, stage and permit, and the yearly Census figures behind “Compared with what?” Each chart also has its own download, as an image or as data.</p>
     <p class="downloads"><button type="button" class="button" id="download">Download projects (CSV)</button>
       <button type="button" class="button" id="download-homes">Download houses and ADUs (CSV)</button>
