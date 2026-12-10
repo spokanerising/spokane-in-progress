@@ -179,4 +179,27 @@ try:
 finally:
     shutil.rmtree(tmp)
 
+# ---- a server that's down for a while (Dec. 10, 2026) ---------------------------------
+import layers  # noqa: E402
+real, calls, slept = layers.arcgis_features, [], []
+def flaky(url, **kw):
+    calls.append(url)
+    if len(calls) < 3:
+        raise ValueError("Expecting value: line 3 column 1 (an HTML error page)")
+    return [{"type": "Feature"}]
+layers.arcgis_features = flaky
+try:
+    got = cap._fetch_layer(cap.SOURCES["parcels"], (0, 0, 1, 1), "PID_NUM", sleep=slept.append)
+    check(got == [{"type": "Feature"}] and len(calls) == 3, "a server that comes back: tried again")
+    check(slept.count(cap.PAUSE_S) == 3 and cap.WAITS_S[0] in slept and cap.WAITS_S[1] in slept, f"paused between tries: {slept}")
+    calls.clear(); slept.clear()
+    layers.arcgis_features = lambda url, **kw: (_ for _ in ()).throw(RuntimeError("HTTP Error 503"))
+    try:
+        cap._fetch_layer(cap.SOURCES["parcels"], (0, 0, 1, 1), "PID_NUM", sleep=slept.append)
+        check(False, "a server that stays down: gives up")
+    except RuntimeError as error:
+        check("kept failing" in str(error) and sum(slept) >= sum(cap.WAITS_S), f"gives up after waiting: {error}")
+finally:
+    layers.arcgis_features = real
+
 print(f"test_capacity: {ok} checks passed")

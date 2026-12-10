@@ -1,0 +1,42 @@
+name: Lidar building heights
+
+# How tall every building is (issue 298, step 5): lidar_heights.py reads the
+# USGS's 2022 lidar of the city (public, on Amazon) over each map tile of the
+# Zoning Atlas and saves one height per county building outline in
+# data/building-heights.json. Then it runs capacity.py so the tiles carry them.
+# The lidar doesn't change, so this runs only by hand: Actions > Lidar
+# building heights > Run workflow (after the first "Refresh zoned capacity").
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh            # shares the daily build's queue, so commits never collide
+  cancel-in-progress: false
+
+jobs:
+  heights:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}   # the newest commit, not the one that started this run (#79)
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet numpy==2.5.5 laspy==2.7.0 lazrs==0.9.0   # this workflow only; exact versions (#79)
+      - run: python3 lidar_heights.py
+      - run: python3 capacity.py        # the tiles, now with heights
+      - name: Save the heights and tiles
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add data/building-heights.json
+          git add -A data/capacity/
+          git diff --staged --quiet && exit 0
+          git commit -m "Refresh building heights from lidar"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push
