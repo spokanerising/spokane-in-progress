@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://projects.spokanerising.com/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/latest</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://projects.spokanerising.com/atlas</loc></url>
   <url><loc>https://projects.spokanerising.com/wrapped</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://projects.spokanerising.com/projects/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/stats</loc><lastmod>2026-12-10</lastmod></url>
@@ -44,7 +45,7 @@
   <url><loc>https://projects.spokanerising.com/p/city-b2404761bldc/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b2405741bldc/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b2406223bldc/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://projects.spokanerising.com/p/city-b2406272bldr/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://projects.spokanerising.com/p/city-b2406272bldr/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b2415962bldc/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b2417372bldr/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b2419730bldc/</loc><lastmod>2026-12-10</lastmod></url>
@@ -123,7 +124,7 @@
   <url><loc>https://projects.spokanerising.com/p/city-b2516203bldr/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b2516447bldr/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b2516743bldr/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://projects.spokanerising.com/p/city-b2517162bldr/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://projects.spokanerising.com/p/city-b2517162bldr/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b2518530bldr/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b2520929bldr/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b25m0002pdev/</loc><lastmod>2026-12-10</lastmod></url>
@@ -162,18 +163,18 @@
   <url><loc>https://projects.spokanerising.com/p/city-b25m0096pdev/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b25m0097pdev/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b25m0100pdev/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://projects.spokanerising.com/p/city-b25m0103pdev/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://projects.spokanerising.com/p/city-b25m0103pdev/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b25m0111pdev/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b25m0112pdev/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b2600511bldc/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://projects.spokanerising.com/p/city-b2600702bldr/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://projects.spokanerising.com/p/city-b2600702bldr/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b2601049bldr/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b2602687bldr/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b2602760bldr/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b2602761bldr/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b2603667bldr/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b2603863bldr/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://projects.spokanerising.com/p/city-b2604346bldr/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://projects.spokanerising.com/p/city-b2604346bldr/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b2604501bldc/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b2604527bldc/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b2604790bldr/</loc><lastmod>2026-12-10</lastmod></url>
@@ -194,9 +195,9 @@
   <url><loc>https://projects.spokanerising.com/p/city-b2610907bldc/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b2612084elec/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b2614022bldc/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://projects.spokanerising.com/p/city-b2614510bldc/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://projects.spokanerising.com/p/city-b2614510bldc/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b2615342bldc/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://projects.spokanerising.com/p/city-b2615612bldr/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://projects.spokanerising.com/p/city-b2615612bldr/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b2616976bldr/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b2617887bldr/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b2618265bldc/</loc><lastmod>2026-12-10</lastmod></url>
@@ -204,7 +205,7 @@
   <url><loc>https://projects.spokanerising.com/p/city-b26m0006pdev/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b26m0015pdev/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b26m0019pdev/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://projects.spokanerising.com/p/city-b26m0022pdev/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://projects.spokanerising.com/p/city-b26m0022pdev/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b26m0029pdev/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b26m0031pdev/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b26m0032pdev/</loc><lastmod>2026-12-10</lastmod></url>
@@ -225,7 +226,7 @@
   <url><loc>https://projects.spokanerising.com/p/city-b26m0095pdev/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b26m0097pdev/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b26m0099pdev/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://projects.spokanerising.com/p/city-b26m0109pdev/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://projects.spokanerising.com/p/city-b26m0109pdev/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b26m0111pdev/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b26m0112pdev/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/p/city-b26m0117pdev/</loc><lastmod>2026-12-10</lastmod></url>
@@ -306,40 +307,40 @@
   <url><loc>https://projects.spokanerising.com/n/balboa-south-indian-trail/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/n/bemiss/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/n/browne-s-addition/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://projects.spokanerising.com/n/chief-garry-park/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://projects.spokanerising.com/n/cliff-cannon/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://projects.spokanerising.com/n/comstock/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://projects.spokanerising.com/n/east-central/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://projects.spokanerising.com/n/chief-garry-park/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://projects.spokanerising.com/n/cliff-cannon/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://projects.spokanerising.com/n/comstock/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://projects.spokanerising.com/n/east-central/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/n/emerson-garfield/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/n/five-mile-prairie/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://projects.spokanerising.com/n/grandview-thorpe/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://projects.spokanerising.com/n/hillyard/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://projects.spokanerising.com/n/grandview-thorpe/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://projects.spokanerising.com/n/hillyard/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/n/latah-hangman/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/n/lincoln-heights/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://projects.spokanerising.com/n/logan/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://projects.spokanerising.com/n/manito-cannon-hill/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://projects.spokanerising.com/n/minnehaha/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://projects.spokanerising.com/n/nevada-heights/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://projects.spokanerising.com/n/logan/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://projects.spokanerising.com/n/manito-cannon-hill/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://projects.spokanerising.com/n/minnehaha/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://projects.spokanerising.com/n/nevada-heights/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/n/north-hill/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/n/north-indian-trail/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/n/northwest/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/n/peaceful-valley/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/n/riverside/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://projects.spokanerising.com/n/rockwood/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://projects.spokanerising.com/n/shiloh-hills/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://projects.spokanerising.com/n/southgate/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://projects.spokanerising.com/n/rockwood/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://projects.spokanerising.com/n/shiloh-hills/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://projects.spokanerising.com/n/southgate/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/n/west-central/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/n/west-hills/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/n/whitman/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/d/1/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/d/2/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://projects.spokanerising.com/d/3/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://projects.spokanerising.com/by/bernardo-wills-architects/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://projects.spokanerising.com/by/cm-development-construction/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://projects.spokanerising.com/by/greenstone-homes/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://projects.spokanerising.com/by/hdg-architecture/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://projects.spokanerising.com/by/matt-hutchins/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://projects.spokanerising.com/by/mcqixy-investments/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://projects.spokanerising.com/by/press-architecture/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://projects.spokanerising.com/by/trek-architecture/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://projects.spokanerising.com/by/bernardo-wills-architects/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://projects.spokanerising.com/by/cm-development-construction/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://projects.spokanerising.com/by/greenstone-homes/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://projects.spokanerising.com/by/hdg-architecture/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://projects.spokanerising.com/by/matt-hutchins/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://projects.spokanerising.com/by/mcqixy-investments/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://projects.spokanerising.com/by/press-architecture/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://projects.spokanerising.com/by/trek-architecture/</loc><lastmod>2026-12-10</lastmod></url>
 </urlset>

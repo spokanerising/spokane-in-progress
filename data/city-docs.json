@@ -6219,7 +6219,57 @@
    "title": "Projects"
   },
   "https://my.spokanecity.org/projects/cheltenham-court-preliminary-plat/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "General application",
+     "url": "https://static.spokanecity.org/documents/projects/cheltenham/cheltenham-court-general-application.pdf"
+    },
+    {
+     "date": "2015-02-04",
+     "title": "Preliminary plat application",
+     "url": "https://static.spokanecity.org/documents/projects/cheltenham/cheltenham-court-appliction-supplement-and-narrative-2015-02-04.pdf"
+    },
+    {
+     "date": "",
+     "title": "Environmental checklist",
+     "url": "https://static.spokanecity.org/documents/projects/cheltenham/cheltenham-court-environmental-checklist.pdf"
+    },
+    {
+     "date": "2015-02-04",
+     "title": "Site plan",
+     "url": "https://static.spokanecity.org/documents/projects/cheltenham/cheltenham-court-site-plan-revised-2015-02-04.pdf"
+    },
+    {
+     "date": "",
+     "title": "Request for comments",
+     "url": "https://static.spokanecity.org/documents/projects/cheltenham/cheltenham-court-request-for-comments.pdf"
+    },
+    {
+     "date": "",
+     "title": "Technically in-complete notice",
+     "url": "https://static.spokanecity.org/documents/projects/cheltenham/cheltenham-court-preliminary-plat-incomplete-notice.pdf"
+    },
+    {
+     "date": "",
+     "title": "Notice of application and public hearing",
+     "url": "https://static.spokanecity.org/documents/projects/cheltenham/cheltenham-court-notice-of-application-public-hearing.pdf"
+    },
+    {
+     "date": "",
+     "title": "Hearing examiner decision",
+     "url": "https://static.spokanecity.org/documents/projects/cheltenham/cheltenham-court-hearing-examiner-decision.pdf"
+    }
+   ],
+   "key": [
+    "14",
+    69,
+    "PPLT"
+   ],
+   "parcels": [],
+   "record": "Z1400069PPLT",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/chernioglo-1st-addition-preliminary-short-plat/": {
    "checked": "2026-12-10",
@@ -7343,10 +7393,98 @@
    "title": "Projects"
   },
   "https://my.spokanecity.org/projects/costello-preliminary-short-plat/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "Decision",
+     "url": "https://static.spokanecity.org/documents/projects/costello-preliminary-short-plat/costello-preliminary-short-plat-decision.pdf"
+    },
+    {
+     "date": "",
+     "title": "General application",
+     "url": "https://static.spokanecity.org/documents/projects/costello-preliminary-short-plat/costello-preliminary-short-plat-general-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Preliminary short plat application",
+     "url": "https://static.spokanecity.org/documents/projects/costello-preliminary-short-plat/costello-preliminary-short-plat-short-plat-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Preliminary plat map",
+     "url": "https://static.spokanecity.org/documents/projects/costello-preliminary-short-plat/costello-preliminary-short-plat-plat-map.pdf"
+    },
+    {
+     "date": "",
+     "title": "Request for comments",
+     "url": "https://static.spokanecity.org/documents/projects/costello-preliminary-short-plat/costello-preliminary-short-plat-request-for-comments.pdf"
+    },
+    {
+     "date": "",
+     "title": "Notification map",
+     "url": "https://static.spokanecity.org/documents/projects/costello-preliminary-short-plat/costello-preliminary-short-plat-notification-map.pdf"
+    },
+    {
+     "date": "",
+     "title": "Notice of application",
+     "url": "https://static.spokanecity.org/documents/projects/costello-preliminary-short-plat/costello-preliminary-short-plat-notice-of-application.pdf"
+    }
+   ],
+   "key": [
+    "19",
+    451,
+    "PSP"
+   ],
+   "parcels": [
+    "26273.3301",
+    "26273.9007"
+   ],
+   "record": "Z19-451PSP",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/cottages-at-river-run-1st-addition/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "General application",
+     "url": "https://static.spokanecity.org/documents/projects/cottages-at-river-run/river-run-general-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Final plat application",
+     "url": "https://static.spokanecity.org/documents/projects/cottages-at-river-run/river-run-final-plat-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Environmental checklist",
+     "url": "https://static.spokanecity.org/documents/projects/cottages-at-river-run/river-run-sepa-1995.pdf"
+    },
+    {
+     "date": "",
+     "title": "2000 amended environmental checklist",
+     "url": "https://static.spokanecity.org/documents/projects/cottages-at-river-run/river-run-sepa-2000-amended-version.pdf"
+    },
+    {
+     "date": "",
+     "title": "Site plans",
+     "url": "https://static.spokanecity.org/documents/projects/cottages-at-river-run/river-run-site-plans.pdf"
+    },
+    {
+     "date": "",
+     "title": "Request for comments",
+     "url": "https://static.spokanecity.org/documents/projects/cottages-at-river-run/river-run-final-plat-request-for-comments.pdf"
+    }
+   ],
+   "key": [
+    "15",
+    22,
+    "FPLT"
+   ],
+   "parcels": [],
+   "record": "Z1500022FPLT",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/cotter-preliminary-short-plat-for-pocket-residential-development/": {
    "checked": "2026-12-09",
@@ -7432,7 +7570,72 @@
    "title": "Projects"
   },
   "https://my.spokanecity.org/projects/crapo-mccarroll-east-comprehensive-plan-amendment/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "Application",
+     "url": "https://static.spokanecity.org/documents/projects/crapo-mccarroll-east-comprehensive-plan-amendment/crapo-mccarroll-east-application-and-maps.pdf"
+    },
+    {
+     "date": "2015-12-10",
+     "title": "SEPA checklist",
+     "url": "https://static.spokanecity.org/documents/projects/crapo-mccarroll-east-comprehensive-plan-amendment/crapo-mccarroll-east-sepa-checklist-2015-12-10.pdf"
+    },
+    {
+     "date": "",
+     "title": "Existing land use plan map",
+     "url": "https://static.spokanecity.org/documents/projects/crapo-mccarroll-east-comprehensive-plan-amendment/crapo-mccarroll-east-existing-land-use-map.pdf"
+    },
+    {
+     "date": "",
+     "title": "Existing zoning map",
+     "url": "https://static.spokanecity.org/documents/projects/crapo-mccarroll-east-comprehensive-plan-amendment/crapo-mccarroll-east-existing-zoning-map.pdf"
+    },
+    {
+     "date": "",
+     "title": "Proposed land use plan map",
+     "url": "https://static.spokanecity.org/documents/projects/crapo-mccarroll-east-comprehensive-plan-amendment/crapo-mccarroll-east-proposed-land-use-map.pdf"
+    },
+    {
+     "date": "",
+     "title": "Proposed zoning map",
+     "url": "https://static.spokanecity.org/documents/projects/crapo-mccarroll-east-comprehensive-plan-amendment/crapo-mccarroll-east-proposed-zoning-map.pdf"
+    },
+    {
+     "date": "",
+     "title": "Ortho map",
+     "url": "https://static.spokanecity.org/documents/projects/crapo-mccarroll-east-comprehensive-plan-amendment/crapo-mccarroll-east-ortho-map.pdf"
+    },
+    {
+     "date": "",
+     "title": "Agency comment",
+     "url": "https://static.spokanecity.org/documents/projects/crapo-mccarroll-east-comprehensive-plan-amendment/crapo-mccarroll-east-agency-comment.pdf"
+    },
+    {
+     "date": "",
+     "title": "Hearing examiner decision z9400073pp_zc",
+     "url": "https://static.spokanecity.org/documents/projects/crapo-mccarroll-east-comprehensive-plan-amendment/crapo-mccarroll-east-historic-doc-remand-he-decision-z9400073pp-zc-r.pdf"
+    },
+    {
+     "date": "",
+     "title": "MDNS z9400073pp_zc",
+     "url": "https://static.spokanecity.org/documents/projects/crapo-mccarroll-east-comprehensive-plan-amendment/crapo-mccarroll-east-historic-doc-mdns-z9400073pp-zc.pdf"
+    }
+   ],
+   "key": [
+    "15",
+    87,
+    "COMP"
+   ],
+   "parcels": [
+    "26224.0116",
+    "26224.0127",
+    "26224.0128",
+    "26225.0245"
+   ],
+   "record": "Z1500087COMP",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/crestline-mews-final-city-short-plat/": {
    "checked": "2026-12-10",
@@ -9202,7 +9405,39 @@
    "title": "Projects"
   },
   "https://my.spokanecity.org/projects/elgin-court-preliminary-short-plat/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "Notice of application",
+     "url": "https://static.spokanecity.org/documents/projects/elgin-court-preliminary-short-plat/elgin-court-preliminary-short-plat-notice-of-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "General application",
+     "url": "https://static.spokanecity.org/documents/projects/elgin-court-preliminary-short-plat/elgin-court-preliminary-short-plat-general-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Preliminary short plat application",
+     "url": "https://static.spokanecity.org/documents/projects/elgin-court-preliminary-short-plat/elgin-court-preliminary-short-plat-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Site map",
+     "url": "https://static.spokanecity.org/documents/projects/elgin-court-preliminary-short-plat/elgin-court-preliminary-short-plat-survey.pdf"
+    }
+   ],
+   "key": [
+    "16",
+    697,
+    "PSP"
+   ],
+   "parcels": [
+    "26251.0006"
+   ],
+   "record": "Z16-697PSP",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/emanuel-unit-lot-subdivision-preliminary-short-plat/": {
    "checked": "2026-12-10",
@@ -9240,7 +9475,54 @@
    "title": "Projects"
   },
   "https://my.spokanecity.org/projects/ernst-preliminary-short-plat/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "Decision",
+     "url": "https://static.spokanecity.org/documents/projects/ernst-preliminary-short-plat/ernst-preliminary-short-plat-decision.pdf"
+    },
+    {
+     "date": "",
+     "title": "General application",
+     "url": "https://static.spokanecity.org/documents/projects/ernst-preliminary-short-plat/ernst-preliminary-short-plat-general-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Preliminary short plat application",
+     "url": "https://static.spokanecity.org/documents/projects/ernst-preliminary-short-plat/ernst-preliminary-short-plat-short-plat-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Preliminary plat map",
+     "url": "https://static.spokanecity.org/documents/projects/ernst-preliminary-short-plat/ernst-preliminary-short-plat-plat-map.pdf"
+    },
+    {
+     "date": "",
+     "title": "Project narrative",
+     "url": "https://static.spokanecity.org/documents/projects/ernst-preliminary-short-plat/ernst-preliminary-short-plat-project-narrative.pdf"
+    },
+    {
+     "date": "",
+     "title": "Request for comments",
+     "url": "https://static.spokanecity.org/documents/projects/ernst-preliminary-short-plat/ernst-preliminary-short-plat-request-for-comments.pdf"
+    },
+    {
+     "date": "",
+     "title": "Notification map",
+     "url": "https://static.spokanecity.org/documents/projects/ernst-preliminary-short-plat/ernst-preliminary-short-plat-notification-map.pdf"
+    }
+   ],
+   "key": [
+    "18",
+    704,
+    "PSP"
+   ],
+   "parcels": [
+    "25241.2025"
+   ],
+   "record": "Z18-704PSP",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/euclid-preliminary-short-plat/": {
    "checked": "2026-12-09",
@@ -9354,7 +9636,45 @@
    "title": "Projects"
   },
   "https://my.spokanecity.org/projects/excelsior-youth-center-conditional-use-permit/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "Notice of application and public hearing",
+     "url": "https://static.spokanecity.org/documents/projects/excelsior-youth-center-conditional-use-permit/excelsior-youth-center-conditional-use-permit-notice-of-application-and-public-hearing.pdf"
+    },
+    {
+     "date": "",
+     "title": "General application",
+     "url": "https://static.spokanecity.org/documents/projects/excelsior-youth-center-conditional-use-permit/excelsior-youth-center-conditional-use-permit-general-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Conditional use permit application",
+     "url": "https://static.spokanecity.org/documents/projects/excelsior-youth-center-conditional-use-permit/excelsior-youth-center-conditional-use-permit-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Request for comments",
+     "url": "https://static.spokanecity.org/documents/projects/excelsior-youth-center-conditional-use-permit/excelsior-youth-center-conditional-use-permit-request-for-comments.pdf"
+    },
+    {
+     "date": "",
+     "title": "Site plan",
+     "url": "https://static.spokanecity.org/documents/projects/excelsior-youth-center-conditional-use-permit/excelsior-youth-center-conditional-use-permit-site-plan.pdf"
+    }
+   ],
+   "key": [
+    "17",
+    1,
+    "CUP3"
+   ],
+   "parcels": [
+    "26262.0045",
+    "26262.0047"
+   ],
+   "record": "Z17-001CUP3",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/fahsholtz-preliminary-short-plat/": {
    "checked": "2026-12-10",
@@ -9524,13 +9844,162 @@
    "title": "Projects"
   },
   "https://my.spokanecity.org/projects/five-mile-booster-station-replacement-cup/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "General application",
+     "url": "https://static.spokanecity.org/documents/projects/five-mile-booster-station-replacement-cup/five-mile-booster-station-replacement-cup-general-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Conditional use permit application",
+     "url": "https://static.spokanecity.org/documents/projects/five-mile-booster-station-replacement-cup/five-mile-booster-station-replacement-cup-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Site plan",
+     "url": "https://static.spokanecity.org/documents/projects/five-mile-booster-station-replacement-cup/five-mile-booster-station-replacement-cup-site-plan.pdf"
+    },
+    {
+     "date": "",
+     "title": "Grading/Restoration plan",
+     "url": "https://static.spokanecity.org/documents/projects/five-mile-booster-station-replacement-cup/five-mile-booster-station-replacement-cup-grading-restoration.pdf"
+    },
+    {
+     "date": "",
+     "title": "Proposed building elevation",
+     "url": "https://static.spokanecity.org/documents/projects/five-mile-booster-station-replacement-cup/five-mile-booster-station-replacement-cup-proposed-building-elevations.pdf"
+    },
+    {
+     "date": "",
+     "title": "SEPA DNS",
+     "url": "https://static.spokanecity.org/documents/projects/five-mile-booster-station-replacement-cup/five-mile-booster-station-replacement-cup-sepa-dns.pdf"
+    },
+    {
+     "date": "",
+     "title": "Notification map",
+     "url": "https://static.spokanecity.org/documents/projects/five-mile-booster-station-replacement-cup/five-mile-booster-station-replacement-cup-notification-map.pdf"
+    },
+    {
+     "date": "",
+     "title": "Request for comments",
+     "url": "https://static.spokanecity.org/documents/projects/five-mile-booster-station-replacement-cup/five-mile-booster-station-replacement-cup-request-for-comments.pdf"
+    },
+    {
+     "date": "",
+     "title": "Notice of application and public hearing",
+     "url": "https://static.spokanecity.org/documents/projects/five-mile-booster-station-replacement-cup/five-mile-booster-station-replacement-cup-notice-app-public-hearing.pdf"
+    }
+   ],
+   "key": [
+    "18",
+    951,
+    "SUP3"
+   ],
+   "parcels": [
+    "26254.0006"
+   ],
+   "record": "Z18-951SUP3",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/five-mile-cottage-housing-and-preliminary-short-plat/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "Notice of application",
+     "url": "https://static.spokanecity.org/documents/projects/fivemilecottages/five-mile-cottages-notice-of-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "General application",
+     "url": "https://static.spokanecity.org/documents/projects/fivemilecottages/five-mile-cottages-general-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Preliminary plat application & site plan",
+     "url": "https://static.spokanecity.org/documents/projects/fivemilecottages/five-mile-cottages-preliminary-plat-application-site-plan.pdf"
+    },
+    {
+     "date": "",
+     "title": "Conditional use permit application & site plan",
+     "url": "https://static.spokanecity.org/documents/projects/fivemilecottages/five-mile-cottages-conditional-use-permit.pdf"
+    },
+    {
+     "date": "",
+     "title": "Project narrative",
+     "url": "https://static.spokanecity.org/documents/projects/fivemilecottages/five-mile-cottages-project-narrative.pdf"
+    },
+    {
+     "date": "",
+     "title": "Environmental checklist",
+     "url": "https://static.spokanecity.org/documents/projects/fivemilecottages/five-mile-cottages-sepa-checklist.pdf"
+    },
+    {
+     "date": "",
+     "title": "Notification map",
+     "url": "https://static.spokanecity.org/documents/projects/fivemilecottages/five-mile-cottages-notification-map.pdf"
+    },
+    {
+     "date": "",
+     "title": "Request for comments",
+     "url": "https://static.spokanecity.org/documents/projects/fivemilecottages/five-mile-cottages-request-comments.pdf"
+    },
+    {
+     "date": "",
+     "title": "Planning director decision and DNS",
+     "url": "https://static.spokanecity.org/documents/projects/fivemilecottages/five-mile-cottages-dns.pdf"
+    }
+   ],
+   "key": [
+    "14",
+    41,
+    "CUP2"
+   ],
+   "parcels": [],
+   "record": "Z1400041CUP2",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/five-mile-grove-preliminary-long-plat/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "General application",
+     "url": "https://static.spokanecity.org/documents/projects/five-mile-grove-preliminary-long-plat/five-mile-grove-preliminary-plat-general-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Long plat application",
+     "url": "https://static.spokanecity.org/documents/projects/five-mile-grove-preliminary-long-plat/five-mile-grove-preliminary-plat-long-plat-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "SEPA checklist",
+     "url": "https://static.spokanecity.org/documents/projects/five-mile-grove-preliminary-long-plat/five-mile-grove-preliminary-plat-sepa-checklist.pdf"
+    },
+    {
+     "date": "",
+     "title": "Request for comments",
+     "url": "https://static.spokanecity.org/documents/projects/five-mile-grove-preliminary-long-plat/five-mile-grove-preliminary-plat-request-for-comments.pdf"
+    },
+    {
+     "date": "",
+     "title": "Survey",
+     "url": "https://static.spokanecity.org/documents/projects/five-mile-grove-preliminary-long-plat/five-mile-grove-preliminary-plat-survey.pdf"
+    }
+   ],
+   "key": [
+    "18",
+    592,
+    "PPLT"
+   ],
+   "parcels": [
+    "26244.0097"
+   ],
+   "record": "Z18-592PPLT",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/five-mile-heights-6th-addition-preliminary-short-plat/": {
    "checked": "2026-12-10",
@@ -10604,7 +11073,52 @@
    "title": "Projects"
   },
   "https://my.spokanecity.org/projects/genova-preliminary-short-plat/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "General application",
+     "url": "https://static.spokanecity.org/documents/projects/genova/genova-general-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Preliminary short pat application",
+     "url": "https://static.spokanecity.org/documents/projects/genova/genova-preliminary-short-plat-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Site plan",
+     "url": "https://static.spokanecity.org/documents/projects/genova/genova-site-plan.pdf"
+    },
+    {
+     "date": "",
+     "title": "Request for dept./agency comments",
+     "url": "https://static.spokanecity.org/documents/projects/genova/genova-request-comments.pdf"
+    },
+    {
+     "date": "",
+     "title": "Notification map",
+     "url": "https://static.spokanecity.org/documents/projects/genova/genova-notification-map.pdf"
+    },
+    {
+     "date": "",
+     "title": "Notice of application",
+     "url": "https://static.spokanecity.org/documents/projects/genova/genova-notice-of-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Planning director decision",
+     "url": "https://static.spokanecity.org/documents/projects/genova/genova-letter-of-approval.pdf"
+    }
+   ],
+   "key": [
+    "14",
+    56,
+    "PSP"
+   ],
+   "parcels": [],
+   "record": "Z1400056PSP",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/glover-field-shoreline-conditional-use-permit/": {
    "checked": "2026-12-10",
@@ -11423,7 +11937,59 @@
    "title": "Projects"
   },
   "https://my.spokanecity.org/projects/hamilton-studios-historic-change-of-use-cup/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "General application",
+     "url": "https://static.spokanecity.org/documents/projects/hamilton-studios-historic-change-of-use-cup/hamilton-studios-general-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Conditional use permit application",
+     "url": "https://static.spokanecity.org/documents/projects/hamilton-studios-historic-change-of-use-cup/hamilton-studios-cup-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Site plan",
+     "url": "https://static.spokanecity.org/documents/projects/hamilton-studios-historic-change-of-use-cup/hamilton-studios-site-plan.pdf"
+    },
+    {
+     "date": "",
+     "title": "Floor plans",
+     "url": "https://static.spokanecity.org/documents/projects/hamilton-studios-historic-change-of-use-cup/hamilton-studios-floor-plans.pdf"
+    },
+    {
+     "date": "",
+     "title": "Notification map",
+     "url": "https://static.spokanecity.org/documents/projects/hamilton-studios-historic-change-of-use-cup/hamilton-studios-notification-map.pdf"
+    },
+    {
+     "date": "",
+     "title": "Request for comments",
+     "url": "https://static.spokanecity.org/documents/projects/hamilton-studios-historic-change-of-use-cup/hamilton-studios-request-for-comments.pdf"
+    },
+    {
+     "date": "",
+     "title": "Notice of application",
+     "url": "https://static.spokanecity.org/documents/projects/hamilton-studios-historic-change-of-use-cup/hamilton-studios-notice-of-application-letter.pdf"
+    },
+    {
+     "date": "",
+     "title": "Staff report",
+     "url": "https://static.spokanecity.org/documents/projects/hamilton-studios-historic-change-of-use-cup/hamilton-studios-staff-report.pdf"
+    }
+   ],
+   "key": [
+    "18",
+    266,
+    "CUP3"
+   ],
+   "parcels": [
+    "25131.4301"
+   ],
+   "record": "Z18-266CUP3",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/hartson-havana-phase2-pocket-residential-psp/": {
    "checked": "2026-12-10",
@@ -11713,10 +12279,70 @@
    "title": "Projects"
   },
   "https://my.spokanecity.org/projects/holder-final-short-plat/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "General application",
+     "url": "https://static.spokanecity.org/documents/projects/holder-final-short-plat/holder-final-plat-general-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Short plat application",
+     "url": "https://static.spokanecity.org/documents/projects/holder-final-short-plat/holder-final-short-plat-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Site survey",
+     "url": "https://static.spokanecity.org/documents/projects/holder-final-short-plat/holder-final-short-plat-site-survey.pdf"
+    },
+    {
+     "date": "",
+     "title": "Request for comments",
+     "url": "https://static.spokanecity.org/documents/projects/holder-final-short-plat/holder-final-short-plat-request-for-comments.pdf"
+    }
+   ],
+   "key": [
+    "15",
+    49,
+    "FSP"
+   ],
+   "parcels": [],
+   "record": "Z1500049FSP",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/holder-preliminary-short-plat/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "General application",
+     "url": "https://static.spokanecity.org/documents/projects/holder-preliminary-short-plat/holder-preliminary-short-plat-general-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Short plat application",
+     "url": "https://static.spokanecity.org/documents/projects/holder-preliminary-short-plat/holder-preliminary-short-plat-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Site survey",
+     "url": "https://static.spokanecity.org/documents/projects/holder-preliminary-short-plat/holder-preliminary-short-plat-site-survey.pdf"
+    },
+    {
+     "date": "",
+     "title": "Request for comments",
+     "url": "https://static.spokanecity.org/documents/projects/holder-preliminary-short-plat/holder-preliminary-short-plat-request-for-comments.pdf"
+    }
+   ],
+   "key": [
+    "15",
+    24,
+    "PSP"
+   ],
+   "parcels": [],
+   "record": "Z1500024PSP",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/holland-ave-preliminary-short-plat/": {
    "checked": "2026-12-10",
@@ -12066,7 +12692,49 @@
    "title": "Projects"
   },
   "https://my.spokanecity.org/projects/inb-performing-arts-center-addition-shoreline-permit/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "General application",
+     "url": "https://static.spokanecity.org/documents/projects/inb-addition-shoreline-permit/inb-addition-shoreline-permit-general-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Shoreline application",
+     "url": "https://static.spokanecity.org/documents/projects/inb-addition-shoreline-permit/inb-addition-shoreline-permit-shoreline-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Site plan",
+     "url": "https://static.spokanecity.org/documents/projects/inb-addition-shoreline-permit/inb-addition-shoreline-permit-site-plan.pdf"
+    },
+    {
+     "date": "",
+     "title": "Critical areas checklist",
+     "url": "https://static.spokanecity.org/documents/projects/inb-addition-shoreline-permit/inb-addition-shoreline-permit-critical-areas-checklist.pdf"
+    },
+    {
+     "date": "",
+     "title": "Building elevations",
+     "url": "https://static.spokanecity.org/documents/projects/inb-addition-shoreline-permit/inb-addition-shoreline-permit-building-elevations.pdf"
+    },
+    {
+     "date": "",
+     "title": "Request for comments",
+     "url": "https://static.spokanecity.org/documents/projects/inb-addition-shoreline-permit/inb-addition-shoreline-permit-request-for-comments.pdf"
+    }
+   ],
+   "key": [
+    "18",
+    28,
+    "SSDP"
+   ],
+   "parcels": [
+    "35184.0001"
+   ],
+   "record": "Z18-028SSDP",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/indian-trail-cell-tower/": {
    "checked": "2026-12-10",
@@ -12112,7 +12780,72 @@
    "title": "Projects"
   },
   "https://my.spokanecity.org/projects/interceptor-i-03-control-facility/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "General application",
+     "url": "https://static.spokanecity.org/documents/projects/interceptor-i-03-control-facility/interceptor-i-03-control-facility-general-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Conditional use permit application",
+     "url": "https://static.spokanecity.org/documents/projects/interceptor-i-03-control-facility/interceptor-i-03-control-facility-conditional-use-permit-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Site plan alternatives A-C",
+     "url": "https://static.spokanecity.org/documents/projects/interceptor-i-03-control-facility/interceptor-i-03-control-facility-proposed-site-plans-alternatives-a-c.pdf"
+    },
+    {
+     "date": "",
+     "title": "Project narrative",
+     "url": "https://static.spokanecity.org/documents/projects/interceptor-i-03-control-facility/interceptor-i-03-control-facility-project-narrative.pdf"
+    },
+    {
+     "date": "",
+     "title": "Proposed trail plan",
+     "url": "https://static.spokanecity.org/documents/projects/interceptor-i-03-control-facility/interceptor-i-03-control-facility-proposed-trail-plan.pdf"
+    },
+    {
+     "date": "",
+     "title": "City owned parcels",
+     "url": "https://static.spokanecity.org/documents/projects/interceptor-i-03-control-facility/interceptor-i-03-control-facility-city-owned-properties.pdf"
+    },
+    {
+     "date": "",
+     "title": "SEPA DNS",
+     "url": "https://static.spokanecity.org/documents/projects/interceptor-i-03-control-facility/interceptor-i-03-control-facility-sepa-checklist-and-dns-determination.pdf"
+    },
+    {
+     "date": "",
+     "title": "Community meeting presentation",
+     "url": "https://static.spokanecity.org/documents/projects/interceptor-i-03-control-facility/interceptor-i-03-control-facility-community-meeting-powerpoint.pdf"
+    },
+    {
+     "date": "",
+     "title": "Notification map",
+     "url": "https://static.spokanecity.org/documents/projects/interceptor-i-03-control-facility/interceptor-i-03-control-facility-tank-notification-map.pdf"
+    },
+    {
+     "date": "",
+     "title": "Request for comments",
+     "url": "https://static.spokanecity.org/documents/projects/interceptor-i-03-control-facility/interceptor-i-03-control-facility-request-for-comments.pdf"
+    },
+    {
+     "date": "",
+     "title": "Notice of application and public hearing",
+     "url": "https://static.spokanecity.org/documents/projects/interceptor-i-03-control-facility/interceptor-i-03-control-facility-notice-of-application-letter.pdf"
+    }
+   ],
+   "key": [
+    "16",
+    279,
+    "CUP3"
+   ],
+   "parcels": [],
+   "record": "Z16-279CUP3",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/iron-bridge-residences-shoreline-conditional-use-permit/": {
    "checked": "2026-12-09",
@@ -12338,7 +13071,47 @@
    "title": "Projects"
   },
   "https://my.spokanecity.org/projects/jewelry-design-center/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "Conditional use permit application",
+     "url": "https://static.spokanecity.org/documents/projects/jewelry-design-center/jewelry-design-center-conditional-use-permit-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Site plans",
+     "url": "https://static.spokanecity.org/documents/projects/jewelry-design-center/jewelry-design-center-site-plans.pdf"
+    },
+    {
+     "date": "",
+     "title": "Notification map",
+     "url": "https://static.spokanecity.org/documents/projects/jewelry-design-center/jewelry-design-center-notification-map.pdf"
+    },
+    {
+     "date": "",
+     "title": "Request for comments",
+     "url": "https://static.spokanecity.org/documents/projects/jewelry-design-center/jewelry-design-center-request-for-comments.pdf"
+    },
+    {
+     "date": "",
+     "title": "Notice of application",
+     "url": "https://static.spokanecity.org/documents/projects/jewelry-design-center/jewelry-design-notice-of-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Planning director decision",
+     "url": "https://static.spokanecity.org/documents/projects/jewelry-design-center/jewelry-design-center-planning-director-decision.pdf"
+    }
+   ],
+   "key": [
+    "15",
+    30,
+    "CUP2"
+   ],
+   "parcels": [],
+   "record": "Z1500030CUP2",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/joe-albi-stadium-replacement-new-northwest-middle-school/": {
    "checked": "2026-12-10",
@@ -12654,10 +13427,56 @@
    "title": "Projects"
   },
   "https://my.spokanecity.org/projects/kendall-yards-commercial-2nd-addition/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "General application",
+     "url": "https://static.spokanecity.org/documents/projects/kendallyardsaddition/kendall-yards-addition-general-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Final plat application",
+     "url": "https://static.spokanecity.org/documents/projects/kendallyardsaddition/kendall-yards-addition-final-plat-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Site plans",
+     "url": "https://static.spokanecity.org/documents/projects/kendallyardsaddition/kendall-yards-addition-site-plans.pdf"
+    },
+    {
+     "date": "",
+     "title": "Request for comments",
+     "url": "https://static.spokanecity.org/documents/projects/kendallyardsaddition/kendall-yards-addition-request-comments.pdf"
+    }
+   ],
+   "key": [
+    "14",
+    53,
+    "FPLT"
+   ],
+   "parcels": [],
+   "record": "Z1400053FPLT",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/kendall-yards-overlook/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "2014-07-23",
+     "title": "July 23, 2014 design review board meeting agenda",
+     "url": "https://static.spokanecity.org/documents/projects/kendallyardsoverlook/07-23-2014-design-review-board-agenda.pdf"
+    },
+    {
+     "date": "",
+     "title": "Kendall yards lookout site plan",
+     "url": "https://static.spokanecity.org/documents/projects/kendallyardsoverlook/kendall-yards-overlook-site-plan.pdf"
+    }
+   ],
+   "key": null,
+   "parcels": [],
+   "record": "",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/kendall-yards-premera-ssdp/": {
    "checked": "2026-12-10",
@@ -14315,10 +15134,154 @@
    "title": "Projects"
   },
   "https://my.spokanecity.org/projects/mccarroll-addition/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "Request for comments",
+     "url": "https://static.spokanecity.org/documents/projects/mccarrolladdition/mccarroll-addition-request-for-comments.pdf"
+    },
+    {
+     "date": "",
+     "title": "General application",
+     "url": "https://static.spokanecity.org/documents/projects/mccarrolladdition/mccarroll-addition-general-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Preliminary plat application",
+     "url": "https://static.spokanecity.org/documents/projects/mccarrolladdition/mccarroll-addition-preliminary-plat-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Notification map",
+     "url": "https://static.spokanecity.org/documents/projects/mccarrolladdition/mccarroll-addition-notification-map.pdf"
+    },
+    {
+     "date": "",
+     "title": "Project description narrative",
+     "url": "https://static.spokanecity.org/documents/projects/mccarrolladdition/mccarroll-addition-narrative.pdf"
+    },
+    {
+     "date": "",
+     "title": "Site plans",
+     "url": "https://static.spokanecity.org/documents/projects/mccarrolladdition/mccarroll-addition-site-plans.pdf"
+    },
+    {
+     "date": "",
+     "title": "SEPA checklist",
+     "url": "https://static.spokanecity.org/documents/projects/mccarrolladdition/mccarroll-addition-sepa.pdf"
+    },
+    {
+     "date": "",
+     "title": "Notice of application/public hearing",
+     "url": "https://static.spokanecity.org/documents/projects/mccarrolladdition/mccarroll-addition-notice-of-application.pdf"
+    }
+   ],
+   "key": [
+    "13",
+    61,
+    "PPLT"
+   ],
+   "parcels": [],
+   "record": "Z1300061PPLT",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/mccarroll-east-2nd-addition-preliminary-long-plat/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "Notice of application",
+     "url": "https://static.spokanecity.org/documents/projects/mccarroll-east-2nd-addition-preliminary-long-plat/mccarroll-east-2nd-addition-preliminary-long-plat-notice-of-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "SEPA DNS",
+     "url": "https://static.spokanecity.org/documents/projects/mccarroll-east-2nd-addition-preliminary-long-plat/mccarroll-east-2nd-addition-preliminary-long-plat-sepa-dns.pdf"
+    },
+    {
+     "date": "",
+     "title": "General application",
+     "url": "https://static.spokanecity.org/documents/projects/mccarroll-east-2nd-addition-preliminary-long-plat/mccarroll-east-2nd-addition-preliminary-long-plat-general-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Preliminary long plat application",
+     "url": "https://static.spokanecity.org/documents/projects/mccarroll-east-2nd-addition-preliminary-long-plat/mccarroll-east-2nd-addition-preliminary-long-plat-preliminary-long-plat-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Preliminary plat map",
+     "url": "https://static.spokanecity.org/documents/projects/mccarroll-east-2nd-addition-preliminary-long-plat/mccarroll-east-2nd-addition-preliminary-long-plat-plat-map.pdf"
+    },
+    {
+     "date": "",
+     "title": "Project narrative",
+     "url": "https://static.spokanecity.org/documents/projects/mccarroll-east-2nd-addition-preliminary-long-plat/mccarroll-east-2nd-addition-preliminary-long-plat-project-narrative.pdf"
+    },
+    {
+     "date": "",
+     "title": "SEPA checklist",
+     "url": "https://static.spokanecity.org/documents/projects/mccarroll-east-2nd-addition-preliminary-long-plat/mccarroll-east-2nd-addition-preliminary-long-plat-sepa.pdf"
+    },
+    {
+     "date": "",
+     "title": "8.1 trip traffic",
+     "url": "https://static.spokanecity.org/documents/projects/mccarroll-east-2nd-addition-preliminary-long-plat/mccarroll-east-2nd-addition-preliminary-long-plat-8-1-trip-traffic.pdf"
+    },
+    {
+     "date": "",
+     "title": "8.2 traffic",
+     "url": "https://static.spokanecity.org/documents/projects/mccarroll-east-2nd-addition-preliminary-long-plat/mccarroll-east-2nd-addition-preliminary-long-plat-8.2-traffic.pdf"
+    },
+    {
+     "date": "",
+     "title": "8.3 traffic",
+     "url": "https://static.spokanecity.org/documents/projects/mccarroll-east-2nd-addition-preliminary-long-plat/mccarroll-east-2nd-addition-preliminary-long-plat-8-3-traffic.pdf"
+    },
+    {
+     "date": "",
+     "title": "8.4 traffic",
+     "url": "https://static.spokanecity.org/documents/projects/mccarroll-east-2nd-addition-preliminary-long-plat/mccarroll-east-2nd-addition-preliminary-long-plat-8-4-traffic.pdf"
+    },
+    {
+     "date": "",
+     "title": "9.1 drainage",
+     "url": "https://static.spokanecity.org/documents/projects/mccarroll-east-2nd-addition-preliminary-long-plat/mccarroll-east-2nd-addition-preliminary-long-plat-9-1-drainage.pdf"
+    },
+    {
+     "date": "",
+     "title": "9.2 drainage",
+     "url": "https://static.spokanecity.org/documents/projects/mccarroll-east-2nd-addition-preliminary-long-plat/mccarroll-east-2nd-addition-preliminary-long-plat-9.2-drainage.pdf"
+    },
+    {
+     "date": "",
+     "title": "9.3 drainage",
+     "url": "https://static.spokanecity.org/documents/projects/mccarroll-east-2nd-addition-preliminary-long-plat/mccarroll-east-2nd-addition-preliminary-long-plat-9-3-drainage-condensed.pdf"
+    },
+    {
+     "date": "",
+     "title": "Request for comments",
+     "url": "https://static.spokanecity.org/documents/projects/mccarroll-east-2nd-addition-preliminary-long-plat/mccarroll-east-2nd-addition-preliminary-long-plat-request-for-comments.pdf"
+    },
+    {
+     "date": "",
+     "title": "Notification map",
+     "url": "https://static.spokanecity.org/documents/projects/mccarroll-east-2nd-addition-preliminary-long-plat/mccarroll-east-2nd-addition-preliminary-long-plat-notification-map.pdf"
+    }
+   ],
+   "key": [
+    "18",
+    743,
+    "PPLT"
+   ],
+   "parcels": [
+    "26224.0127",
+    "26224.0134",
+    "26225.0256"
+   ],
+   "record": "Z18-743PPLT",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/mccarroll-east-4th-addition-final-plat/": {
    "checked": "2026-12-10",
@@ -14732,7 +15695,47 @@
    "title": "Projects"
   },
   "https://my.spokanecity.org/projects/miller-preliminary-short-plat/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "Application",
+     "url": "https://static.spokanecity.org/documents/projects/miller-preliminary-short-plat/miller-preliminary-short-plat-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Site plan",
+     "url": "https://static.spokanecity.org/documents/projects/miller-preliminary-short-plat/miller-preliminary-short-plat-site-plan.pdf"
+    },
+    {
+     "date": "",
+     "title": "Notification map",
+     "url": "https://static.spokanecity.org/documents/projects/miller-preliminary-short-plat/miller-preliminary-short-plat-notification-map.pdf"
+    },
+    {
+     "date": "",
+     "title": "Request for comments",
+     "url": "https://static.spokanecity.org/documents/projects/miller-preliminary-short-plat/miller-preliminary-short-plat-request-for-comments.pdf"
+    },
+    {
+     "date": "",
+     "title": "Notice of application",
+     "url": "https://static.spokanecity.org/documents/projects/miller-preliminary-short-plat/miller-preliminary-short-plat-notice-of-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Decision",
+     "url": "https://static.spokanecity.org/documents/projects/miller-preliminary-short-plat/miller-preliminary-short-plat-decision.pdf"
+    }
+   ],
+   "key": [
+    "15",
+    69,
+    "PSP"
+   ],
+   "parcels": [],
+   "record": "Z1500069PSP",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/mission-court-parking-lot/": {
    "checked": "2026-12-10",
@@ -14783,7 +15786,62 @@
    "title": "Projects"
   },
   "https://my.spokanecity.org/projects/monroe-cell-tower/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "Planning director decision",
+     "url": "https://static.spokanecity.org/documents/projects/monroecelltower/monroe-cell-tower-director-decision.pdf"
+    },
+    {
+     "date": "",
+     "title": "Conditional use permit application",
+     "url": "https://static.spokanecity.org/documents/projects/monroecelltower/monroe-cell-tower-condtional-use-permit-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "General application",
+     "url": "https://static.spokanecity.org/documents/projects/monroecelltower/monroe-cell-tower-general-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Notification map",
+     "url": "https://static.spokanecity.org/documents/projects/monroecelltower/monroe-cell-tower-notification-map.pdf"
+    },
+    {
+     "date": "",
+     "title": "Environmental checklist",
+     "url": "https://static.spokanecity.org/documents/projects/monroecelltower/monroe-cell-tower-sepa-checklist.pdf"
+    },
+    {
+     "date": "",
+     "title": "Photo sims",
+     "url": "https://static.spokanecity.org/documents/projects/monroecelltower/monroe-cell-tower-photo-sims.pdf"
+    },
+    {
+     "date": "",
+     "title": "Site plan",
+     "url": "https://static.spokanecity.org/documents/projects/monroecelltower/monroe-cell-tower-site-plans.pdf"
+    },
+    {
+     "date": "",
+     "title": "Request for comments",
+     "url": "https://static.spokanecity.org/documents/projects/monroecelltower/monroe-cell-tower-request-for-comments.pdf"
+    },
+    {
+     "date": "",
+     "title": "Determination of non-significance",
+     "url": "https://static.spokanecity.org/documents/projects/monroecelltower/monroe-cell-tower-dns.pdf"
+    }
+   ],
+   "key": [
+    "15",
+    16,
+    "CEL2"
+   ],
+   "parcels": [],
+   "record": "Z1500016CEL2",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/moody-townhomes-preliminary-long-plat/": {
    "checked": "2026-12-10",
@@ -15265,7 +16323,47 @@
    "title": "Projects"
   },
   "https://my.spokanecity.org/projects/normandie-pump-station/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "Conditional use application",
+     "url": "https://static.spokanecity.org/documents/projects/normandie-pump-station/normandie-pump-station-conditional-use-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "General application",
+     "url": "https://static.spokanecity.org/documents/projects/normandie-pump-station/normandie-pump-station-general-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Request for comments",
+     "url": "https://static.spokanecity.org/documents/projects/normandie-pump-station/normandie-pump-station-request-for-comments.pdf"
+    },
+    {
+     "date": "",
+     "title": "Site layout",
+     "url": "https://static.spokanecity.org/documents/projects/normandie-pump-station/normandie-pump-station-site-layout.pdf"
+    },
+    {
+     "date": "",
+     "title": "Variance application",
+     "url": "https://static.spokanecity.org/documents/projects/normandie-pump-station/normandie-pump-station-variance-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Notice of application and public hearing",
+     "url": "https://static.spokanecity.org/documents/projects/normandie-pump-station/normandie-pump-station-notice-of-application-and-public-hearing.pdf"
+    }
+   ],
+   "key": [
+    "15",
+    52,
+    "CUP3"
+   ],
+   "parcels": [],
+   "record": "Z1500052CUP3",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/north-foothills-center-cc3-zoning-overlay/": {
    "checked": "2026-12-09",
@@ -15598,7 +16696,42 @@
    "title": "Projects"
   },
   "https://my.spokanecity.org/projects/osage-preliminary-city-short-plat/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "Decision",
+     "url": "https://static.spokanecity.org/documents/projects/osage-preliminary-city-short-plat/osage-preliminary-city-short-plat-decision.pdf"
+    },
+    {
+     "date": "",
+     "title": "General application",
+     "url": "https://static.spokanecity.org/documents/projects/osage-preliminary-city-short-plat/osage-preliminary-city-short-plat-general-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Preliminary short plat application",
+     "url": "https://static.spokanecity.org/documents/projects/osage-preliminary-city-short-plat/osage-preliminary-city-short-plat-preliminary-plat-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Site plan",
+     "url": "https://static.spokanecity.org/documents/projects/osage-preliminary-city-short-plat/osage-preliminary-city-short-plat-site-plan.pdf"
+    },
+    {
+     "date": "",
+     "title": "Request for comments",
+     "url": "https://static.spokanecity.org/documents/projects/osage-preliminary-city-short-plat/osage-preliminary-city-short-plat-request-for-comments.pdf"
+    }
+   ],
+   "key": [
+    "18",
+    777,
+    "PSP"
+   ],
+   "parcels": [],
+   "record": "Z18-777PSP",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/ostersmith-preliminary-short-plat/": {
    "checked": "2026-12-10",
@@ -15709,7 +16842,45 @@
    "title": "Projects"
   },
   "https://my.spokanecity.org/projects/park-place-2nd-addition-final-plat/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "Request for department comments",
+     "url": "https://static.spokanecity.org/documents/projects/park-place-2nd-addition-final-plat/park-place-2nd-addition-final-plat-request-for-comments.pdf"
+    },
+    {
+     "date": "",
+     "title": "General application",
+     "url": "https://static.spokanecity.org/documents/projects/park-place-2nd-addition-final-plat/park-place-2nd-addition-final-plat-general-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Final plat application",
+     "url": "https://static.spokanecity.org/documents/projects/park-place-2nd-addition-final-plat/park-place-2nd-addition-final-plat-final-plat-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Site plan",
+     "url": "https://static.spokanecity.org/documents/projects/park-place-2nd-addition-final-plat/park-place-2nd-addition-final-plat-site-plan.pdf"
+    },
+    {
+     "date": "",
+     "title": "Hearing examiner's decision",
+     "url": "https://static.spokanecity.org/documents/projects/park-place-2nd-addition-final-plat/park-place-2nd-addition-final-plat-hearing-examiner-decision-pn-1931-03.pdf"
+    }
+   ],
+   "key": [
+    "16",
+    524,
+    "FPLT"
+   ],
+   "parcels": [
+    "26342.0001",
+    "26342.0002"
+   ],
+   "record": "Z16-524FPLT",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/parviz-preliminary-short-plat/": {
    "checked": "2026-12-10",
@@ -15887,7 +17058,40 @@
    "title": "Projects"
   },
   "https://my.spokanecity.org/projects/ponderosa-ridge-4th-addition-final-plat/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "General application",
+     "url": "https://static.spokanecity.org/documents/projects/ponderosa-ridge-4th-addition-final-plat/ponderosa-ridge-4th-addition-final-plat-general-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Final plat application",
+     "url": "https://static.spokanecity.org/documents/projects/ponderosa-ridge-4th-addition-final-plat/ponderosa-ridge-4th-addition-final-plat-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Survey",
+     "url": "https://static.spokanecity.org/documents/projects/ponderosa-ridge-4th-addition-final-plat/ponderosa-ridge-4th-addition-final-plat-survey.pdf"
+    },
+    {
+     "date": "",
+     "title": "Request for comments",
+     "url": "https://static.spokanecity.org/documents/projects/ponderosa-ridge-4th-addition-final-plat/ponderosa-ridge-4th-addition-final-plat-request-for-comments.pdf"
+    }
+   ],
+   "key": [
+    "16",
+    82,
+    "FPLT"
+   ],
+   "parcels": [
+    "26211.3707",
+    "26215.3705"
+   ],
+   "record": "Z16-082FPLT",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/prasser-32nd-ave-final-short-plat/": {
    "checked": "2026-12-10",
@@ -16407,7 +17611,37 @@
    "title": "Projects"
   },
   "https://my.spokanecity.org/projects/re-plat-of-mccarroll-addition-phase-2-final-plat/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "General application",
+     "url": "https://static.spokanecity.org/documents/projects/mccarroll-addition-phase-2/mccarroll-long-plat-general-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Long plat application",
+     "url": "https://static.spokanecity.org/documents/projects/mccarroll-addition-phase-2/mccarroll-final-long-plat-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Site survey",
+     "url": "https://static.spokanecity.org/documents/projects/mccarroll-addition-phase-2/mccarroll-final-long-plat-survey.pdf"
+    },
+    {
+     "date": "",
+     "title": "Request for comment",
+     "url": "https://static.spokanecity.org/documents/projects/mccarroll-addition-phase-2/mccarroll-request-for-comments.pdf"
+    }
+   ],
+   "key": [
+    "15",
+    38,
+    "FPLT"
+   ],
+   "parcels": [],
+   "record": "Z1500038FPLT",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/red-band-preliminary-short-plat/": {
    "checked": "2026-12-10",
@@ -16555,7 +17789,50 @@
    "title": "Projects"
   },
   "https://my.spokanecity.org/projects/redding-rezone/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "Notice of application and public hearing",
+     "url": "https://static.spokanecity.org/documents/projects/redding-rezone/redding-rezone-notice-of-application-and-public-hearing.pdf"
+    },
+    {
+     "date": "",
+     "title": "General application",
+     "url": "https://static.spokanecity.org/documents/projects/redding-rezone/redding-rezone-general-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Supplemental questions",
+     "url": "https://static.spokanecity.org/documents/projects/redding-rezone/redding-rezone-supplemental-questions.pdf"
+    },
+    {
+     "date": "",
+     "title": "SEPA checklist",
+     "url": "https://static.spokanecity.org/documents/projects/redding-rezone/redding-rezone-sepa-checklist.pdf"
+    },
+    {
+     "date": "",
+     "title": "Map",
+     "url": "https://static.spokanecity.org/documents/projects/redding-rezone/redding-rezone-area-map.pdf"
+    },
+    {
+     "date": "",
+     "title": "Request for comments",
+     "url": "https://static.spokanecity.org/documents/projects/redding-rezone/redding-rezone-request-for-comments.pdf"
+    }
+   ],
+   "key": [
+    "18",
+    423,
+    "REZN"
+   ],
+   "parcels": [
+    "26361.0201",
+    "26361.0302"
+   ],
+   "record": "Z18-423REZN",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/regan-pocket-residential-development-preliminary-short-plat/": {
    "checked": "2026-12-10",
@@ -18111,7 +19388,39 @@
    "title": "Projects"
   },
   "https://my.spokanecity.org/projects/safeway-preliminary-city-short-plat/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "Request for comments",
+     "url": "https://static.spokanecity.org/documents/projects/safeway-preliminary-city-short-plat/safeway-preliminary-city-short-plat-request-for-comments.pdf"
+    },
+    {
+     "date": "",
+     "title": "General application",
+     "url": "https://static.spokanecity.org/documents/projects/safeway-preliminary-city-short-plat/safeway-preliminary-city-short-plat-general-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Plat application",
+     "url": "https://static.spokanecity.org/documents/projects/safeway-preliminary-city-short-plat/safeway-preliminary-city-short-plat-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Site plan",
+     "url": "https://static.spokanecity.org/documents/projects/safeway-preliminary-city-short-plat/safeway-preliminary-city-short-plat-site-plan.pdf"
+    }
+   ],
+   "key": [
+    "18",
+    152,
+    "PSP"
+   ],
+   "parcels": [
+    "25121.4319"
+   ],
+   "record": "Z18-152PSP",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/saiz-development-preliminary-short-plat/": {
    "checked": "2026-12-10",
@@ -18184,7 +19493,56 @@
    "title": "Projects"
   },
   "https://my.spokanecity.org/projects/sconiers-ii-preliminary-plat/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "Notice of application and public hearing",
+     "url": "https://static.spokanecity.org/documents/projects/sconiers-ii-preliminary-plat/sconiers-ii-preliminary-plat-notice-of-application-and-public-hearing.pdf"
+    },
+    {
+     "date": "",
+     "title": "General application",
+     "url": "https://static.spokanecity.org/documents/projects/sconiers-ii-preliminary-plat/sconiers-ii-preliminary-plat-general-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Preliminary plat application",
+     "url": "https://static.spokanecity.org/documents/projects/sconiers-ii-preliminary-plat/sconiers-ii-preliminary-plat-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Proposed preliminary plat",
+     "url": "https://static.spokanecity.org/documents/projects/sconiers-ii-preliminary-plat/sconiers-ii-preliminary-plat-proposed-plat.pdf"
+    },
+    {
+     "date": "",
+     "title": "Notification map",
+     "url": "https://static.spokanecity.org/documents/projects/sconiers-ii-preliminary-plat/sconiers-ii-preliminary-plat-notification-map.pdf"
+    },
+    {
+     "date": "",
+     "title": "Environmental checklist",
+     "url": "https://static.spokanecity.org/documents/projects/sconiers-ii-preliminary-plat/sconiers-ii-preliminary-plat-environmental-checklist.pdf"
+    },
+    {
+     "date": "",
+     "title": "Request for comments",
+     "url": "https://static.spokanecity.org/documents/projects/sconiers-ii-preliminary-plat/sconiers-ii-preliminary-plat-request-for-comments.pdf"
+    }
+   ],
+   "key": [
+    "17",
+    358,
+    "PPLT"
+   ],
+   "parcels": [
+    "26244.0004",
+    "26244.0006",
+    "26244.0092"
+   ],
+   "record": "Z17-358PPLT",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/seasons-on-the-south-hill-assisted-living/": {
    "checked": "2026-12-10",
@@ -18232,7 +19590,24 @@
    "title": "Projects"
   },
   "https://my.spokanecity.org/projects/shadle-combined-sewer-overflow-underground-tank/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "Hearing examiner's decision",
+     "url": "https://static.spokanecity.org/documents/projects/csotank/z1400015-cup3-cso-tank-nw-blvd.pdf"
+    }
+   ],
+   "key": [
+    "14",
+    15,
+    "CUP3"
+   ],
+   "parcels": [
+    "25023.0604"
+   ],
+   "record": "Z1400015CUP3",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/shadle-library-addition-conditional-use-permit/": {
    "checked": "2026-12-10",
@@ -18565,13 +19940,163 @@
    "title": "Projects"
   },
   "https://my.spokanecity.org/projects/sister-cities-garden/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "Sister cities garden decision",
+     "url": "https://static.spokanecity.org/documents/projects/sistercitiesgarden/sister-cities-garden-decision.pdf"
+    },
+    {
+     "date": "",
+     "title": "General application",
+     "url": "https://static.spokanecity.org/documents/projects/sistercitiesgarden/sister-cities-garden-general-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Shoreline permit application",
+     "url": "https://static.spokanecity.org/documents/projects/sistercitiesgarden/sister-cities-garden-shoreline-permit.pdf"
+    },
+    {
+     "date": "",
+     "title": "Shoreline critical area checklist",
+     "url": "https://static.spokanecity.org/documents/projects/sistercitiesgarden/sister-cities-garden-shoreline-critical-area-checklist.pdf"
+    },
+    {
+     "date": "",
+     "title": "Site plans",
+     "url": "https://static.spokanecity.org/documents/projects/sistercitiesgarden/sister-cities-garden-site-plans.pdf"
+    },
+    {
+     "date": "",
+     "title": "Request for comments",
+     "url": "https://static.spokanecity.org/documents/projects/sistercitiesgarden/sister-cities-garden-request-comments.pdf"
+    },
+    {
+     "date": "",
+     "title": "Letter from parks",
+     "url": "https://static.spokanecity.org/documents/projects/sistercitiesgarden/sister-cities-garden-letter-from-parks.pdf"
+    },
+    {
+     "date": "",
+     "title": "Arts commission approval",
+     "url": "https://static.spokanecity.org/documents/projects/sistercitiesgarden/sister-cities-garden-arts-commission-approval.pdf"
+    },
+    {
+     "date": "",
+     "title": "Notice of application for public comment",
+     "url": "https://static.spokanecity.org/documents/projects/sistercitiesgarden/sister-cities-garden-notice-of-application.pdf"
+    }
+   ],
+   "key": [
+    "14",
+    17,
+    "SSDP"
+   ],
+   "parcels": [],
+   "record": "Z1400017SSDP",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/sisters-of-holy-names-final-short-plat/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "Request for comments",
+     "url": "https://static.spokanecity.org/documents/projects/sisters-of-holy-names-final-short-plat/sisters-of-holy-names-request-of-comments.pdf"
+    },
+    {
+     "date": "",
+     "title": "General application",
+     "url": "https://static.spokanecity.org/documents/projects/sisters-of-holy-names-final-short-plat/sisters-of-holy-names-final-short-plat-general-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Final plat application",
+     "url": "https://static.spokanecity.org/documents/projects/sisters-of-holy-names-final-short-plat/sisters-of-holy-names-final-short-plat-final-plat-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Site plan",
+     "url": "https://static.spokanecity.org/documents/projects/sisters-of-holy-names-final-short-plat/sisters-of-holy-names-final-short-plat-plat-map.pdf"
+    },
+    {
+     "date": "",
+     "title": "Preliminary plat approval",
+     "url": "https://static.spokanecity.org/documents/projects/sisters-of-holy-names-final-short-plat/sisters-of-holy-names-final-short-plat-sisters-psp-approval-letter.pdf"
+    }
+   ],
+   "key": [
+    "16",
+    659,
+    "FSP"
+   ],
+   "parcels": [],
+   "record": "Z16-659FSP",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/sisters-of-holy-names-preliminary-short-plat/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "Letter of approval",
+     "url": "https://static.spokanecity.org/documents/projects/sisters-of-holy-names-preliminary-short-plat/sisters-of-holy-names-preliminary-short-plat-approval-letter.pdf"
+    },
+    {
+     "date": "",
+     "title": "General application",
+     "url": "https://static.spokanecity.org/documents/projects/sisters-of-holy-names-preliminary-short-plat/sisters-of-holy-names-preliminary-short-plat-general-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Short plat application",
+     "url": "https://static.spokanecity.org/documents/projects/sisters-of-holy-names-preliminary-short-plat/sisters-of-holy-names-preliminary-short-plat-preliminary-short-plat-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Site plan",
+     "url": "https://static.spokanecity.org/documents/projects/sisters-of-holy-names-preliminary-short-plat/sisters-of-holy-names-preliminary-short-plat-site-plan.pdf"
+    },
+    {
+     "date": "",
+     "title": "Utility overview",
+     "url": "https://static.spokanecity.org/documents/projects/sisters-of-holy-names-preliminary-short-plat/sisters-of-holy-names-preliminary-short-plat-copper-river-utility-overview.pdf"
+    },
+    {
+     "date": "",
+     "title": "Geotechnical evaluation",
+     "url": "https://static.spokanecity.org/documents/projects/sisters-of-holy-names-preliminary-short-plat/sisters-of-holy-names-preliminary-short-plat-geotechnical-evaluation.pdf"
+    },
+    {
+     "date": "",
+     "title": "Trip generation and distribution letter",
+     "url": "https://static.spokanecity.org/documents/projects/sisters-of-holy-names-preliminary-short-plat/sisters-of-holy-names-preliminary-short-plat-trip-generation-and-distribution-letter.pdf"
+    },
+    {
+     "date": "",
+     "title": "Notification map",
+     "url": "https://static.spokanecity.org/documents/projects/sisters-of-holy-names-preliminary-short-plat/sisters-of-holy-names-preliminary-short-plat-notification-map.pdf"
+    },
+    {
+     "date": "",
+     "title": "Request for comments",
+     "url": "https://static.spokanecity.org/documents/projects/sisters-of-holy-names-preliminary-short-plat/sisters-of-holy-names-preliminary-short-plat-request-for-comments.pdf"
+    },
+    {
+     "date": "",
+     "title": "Notice of application",
+     "url": "https://static.spokanecity.org/documents/projects/sisters-of-holy-names-preliminary-short-plat/sisters-of-holy-names-preliminary-short-plat-notice-of-application-letter.pdf"
+    }
+   ],
+   "key": [
+    "16",
+    241,
+    "PSP"
+   ],
+   "parcels": [],
+   "record": "Z16-241PSP",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/slavic-baptist-church-cup/": {
    "checked": "2026-12-10",
@@ -18634,7 +20159,92 @@
    "title": "Projects"
   },
   "https://my.spokanecity.org/projects/slavic-baptist-church/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "General application",
+     "url": "https://static.spokanecity.org/documents/projects/slavicbaptistchurch/slavic-general-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Conditional use permit application",
+     "url": "https://static.spokanecity.org/documents/projects/slavicbaptistchurch/slavic-conditional-use-permit.pdf"
+    },
+    {
+     "date": "",
+     "title": "Notification map",
+     "url": "https://static.spokanecity.org/documents/projects/slavicbaptistchurch/slavic-notification-map.pdf"
+    },
+    {
+     "date": "",
+     "title": "Notice of application",
+     "url": "https://static.spokanecity.org/documents/projects/slavicbaptistchurch/slavic-notice-of-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Addendum to the revised engineering report",
+     "url": "https://static.spokanecity.org/documents/projects/slavicbaptistchurch/slavic-addendum-revised-engineering-report.pdf"
+    },
+    {
+     "date": "",
+     "title": "Proposed stormwater bypass channel easements",
+     "url": "https://static.spokanecity.org/documents/projects/slavicbaptistchurch/slavic-proposed-stormwater-bypass-channel-easements.pdf"
+    },
+    {
+     "date": "",
+     "title": "Site plan a1.0",
+     "url": "https://static.spokanecity.org/documents/projects/slavicbaptistchurch/slavic-site-plan-a1-0.pdf"
+    },
+    {
+     "date": "",
+     "title": "Site plan a1.1",
+     "url": "https://static.spokanecity.org/documents/projects/slavicbaptistchurch/slavic-site-plan-a1-1.pdf"
+    },
+    {
+     "date": "",
+     "title": "Public comments received batch 1",
+     "url": "https://static.spokanecity.org/documents/projects/slavicbaptistchurch/slavic-public-comments-1.pdf"
+    },
+    {
+     "date": "",
+     "title": "Public comments received batch 2",
+     "url": "https://static.spokanecity.org/documents/projects/slavicbaptistchurch/slavic-public-comments-2.pdf"
+    },
+    {
+     "date": "",
+     "title": "Public comments received batch 3",
+     "url": "https://static.spokanecity.org/documents/projects/slavicbaptistchurch/slavic-public-comments-3.pdf"
+    },
+    {
+     "date": "",
+     "title": "Public comments received batch 4",
+     "url": "https://static.spokanecity.org/documents/projects/slavicbaptistchurch/slavic-public-comments-4.pdf"
+    },
+    {
+     "date": "",
+     "title": "Public comments received batch 5",
+     "url": "https://static.spokanecity.org/documents/projects/slavicbaptistchurch/slavic-public-comments-5.pdf"
+    },
+    {
+     "date": "",
+     "title": "Public comments received batch 6a",
+     "url": "https://static.spokanecity.org/documents/projects/slavicbaptistchurch/slavic-public-comments-6a.pdf"
+    },
+    {
+     "date": "",
+     "title": "Public comments received batch 6b",
+     "url": "https://static.spokanecity.org/documents/projects/slavicbaptistchurch/slavic-public-comments-6b.pdf"
+    }
+   ],
+   "key": [
+    "12",
+    32,
+    "CUP2"
+   ],
+   "parcels": [],
+   "record": "Z1200032CUP2",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/sonneland/": {
    "checked": "2026-12-10",
@@ -19596,7 +21206,57 @@
    "title": "Projects"
   },
   "https://my.spokanecity.org/projects/spokane-public-radio/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "General application",
+     "url": "https://static.spokanecity.org/documents/projects/spokanepublicradio/spokane-public-radio-tower-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Conditional use permit application",
+     "url": "https://static.spokanecity.org/documents/projects/spokanepublicradio/spokane-public-radio-tower-cup-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Environmental checklist",
+     "url": "https://static.spokanecity.org/documents/projects/spokanepublicradio/spokane-public-radio-tower-environmental-checklist.pdf"
+    },
+    {
+     "date": "",
+     "title": "Site plans",
+     "url": "https://static.spokanecity.org/documents/projects/spokanepublicradio/spokane-public-radio-tower-site-plan.pdf"
+    },
+    {
+     "date": "",
+     "title": "Request for agency and department comments",
+     "url": "https://static.spokanecity.org/documents/projects/spokanepublicradio/spokane-public-radio-tower-request-for-comments.pdf"
+    },
+    {
+     "date": "",
+     "title": "Notice of application",
+     "url": "https://static.spokanecity.org/documents/projects/spokanepublicradio/spokane-public-radio-notice-of-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Determination of non-significance",
+     "url": "https://static.spokanecity.org/documents/projects/spokanepublicradio/spokane-public-radio-dns.pdf"
+    },
+    {
+     "date": "",
+     "title": "Planning director decision",
+     "url": "https://static.spokanecity.org/documents/projects/spokanepublicradio/spokane-public-radio-planning-director-decision.pdf"
+    }
+   ],
+   "key": [
+    "15",
+    5,
+    "CEL2"
+   ],
+   "parcels": [],
+   "record": "Z1500005CEL2",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/sportsmans-warehouse/": {
    "checked": "2026-12-10",
@@ -20193,10 +21853,120 @@
    "title": "Projects"
   },
   "https://my.spokanecity.org/projects/sundance-plaza-cell-tower-2016/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "General application",
+     "url": "https://static.spokanecity.org/documents/projects/sundance-plaza-cell-tower-2016/sundance-plaza-cell-tower-2016-general-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "CUP application",
+     "url": "https://static.spokanecity.org/documents/projects/sundance-plaza-cell-tower-2016/sundance-plaza-cell-tower-2016-cup-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Site plans",
+     "url": "https://static.spokanecity.org/documents/projects/sundance-plaza-cell-tower-2016/sundance-plaza-cell-tower-2016-site-plan.pdf"
+    },
+    {
+     "date": "",
+     "title": "Environmental checklist",
+     "url": "https://static.spokanecity.org/documents/projects/sundance-plaza-cell-tower-2016/sundance-plaza-cell-tower-2016-sepa-checklist.pdf"
+    },
+    {
+     "date": "",
+     "title": "Notification map",
+     "url": "https://static.spokanecity.org/documents/projects/sundance-plaza-cell-tower-2016/sundance-plaza-cell-tower-2016-notification-map.pdf"
+    },
+    {
+     "date": "",
+     "title": "Request for comments",
+     "url": "https://static.spokanecity.org/documents/projects/sundance-plaza-cell-tower-2016/sundance-plaza-cell-tower-2016-request-for-comments.pdf"
+    },
+    {
+     "date": "",
+     "title": "DNS",
+     "url": "https://static.spokanecity.org/documents/projects/sundance-plaza-cell-tower-2016/sundance-plaza-cell-tower-2016-dns.pdf"
+    },
+    {
+     "date": "",
+     "title": "Notice of application and public hearing",
+     "url": "https://static.spokanecity.org/documents/projects/sundance-plaza-cell-tower-2016/sundance-plaza-cell-tower-2016-notice-of-application-and-public-hearing.pdf"
+    }
+   ],
+   "key": [
+    "16",
+    525,
+    "CEL3"
+   ],
+   "parcels": [],
+   "record": "Z16-525CEL3",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/sundance-plaza-cell-tower/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "",
+     "title": "Sundance plaza cell tower hearing examiner decision",
+     "url": "https://static.spokanecity.org/documents/projects/sundance-plaza/sundance-plaza-cell-tower-he-decision.pdf"
+    },
+    {
+     "date": "",
+     "title": "General application",
+     "url": "https://static.spokanecity.org/documents/projects/sundance-plaza/sundance-plaza-general-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Conditional use permit application",
+     "url": "https://static.spokanecity.org/documents/projects/sundance-plaza/sundance-plaza-conditional-use-permit-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Environmental checklist",
+     "url": "https://static.spokanecity.org/documents/projects/sundance-plaza/sundance-plaza-sepa.pdf"
+    },
+    {
+     "date": "",
+     "title": "Site plans",
+     "url": "https://static.spokanecity.org/documents/projects/sundance-plaza/sundance-plaza-site-plans.pdf"
+    },
+    {
+     "date": "",
+     "title": "Notification map",
+     "url": "https://static.spokanecity.org/documents/projects/sundance-plaza/sundance-plaza-notification-map.pdf"
+    },
+    {
+     "date": "",
+     "title": "Request for comments",
+     "url": "https://static.spokanecity.org/documents/projects/sundance-plaza/sundance-plaza-request-for-comments.pdf"
+    },
+    {
+     "date": "",
+     "title": "Technically incomplete letter",
+     "url": "https://static.spokanecity.org/documents/projects/sundance-plaza/sundance-plaza-technically-in-complete.pdf"
+    },
+    {
+     "date": "",
+     "title": "Notice of application and public hearing",
+     "url": "https://static.spokanecity.org/documents/projects/sundance-plaza/sundance-plaza-combined-notice-of-application-and-public-hearing.pdf"
+    },
+    {
+     "date": "",
+     "title": "SEPA determination",
+     "url": "https://static.spokanecity.org/documents/projects/sundance-plaza/sundance-plaza-dns.docx.pdf"
+    }
+   ],
+   "key": [
+    "15",
+    23,
+    "CEL3"
+   ],
+   "parcels": [],
+   "record": "Z1500023CEL3",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/sunset-rezone/": {
    "checked": "2026-12-10",
@@ -20978,7 +22748,115 @@
    "title": "Projects"
   },
   "https://my.spokanecity.org/projects/trinity-school-and-st-anthonys-parish-master-campus-plan/": {
-   "checked": ""
+   "checked": "2026-12-10",
+   "docs": [
+    {
+     "date": "2018-08-22",
+     "title": "Decision on revised application",
+     "url": "https://static.spokanecity.org/documents/projects/trinity-school-and-st-anthonys-parish-master-campus-plan/2018/trinity-school-hearing-examiners-decision-on-revised-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Notice of revised application",
+     "url": "https://static.spokanecity.org/documents/projects/trinity-school-and-st-anthonys-parish-master-campus-plan/2018/trinity-school-notice-of-application-letter-2018.pdf"
+    },
+    {
+     "date": "",
+     "title": "Revised site plan",
+     "url": "https://static.spokanecity.org/documents/projects/trinity-school-and-st-anthonys-parish-master-campus-plan/2018/trinity-school-revised-campus-site-plan-2018.pdf"
+    },
+    {
+     "date": "",
+     "title": "Revised notification map",
+     "url": "https://static.spokanecity.org/documents/projects/trinity-school-and-st-anthonys-parish-master-campus-plan/2018/trinity-school-revised-notification-map-2018.pdf"
+    },
+    {
+     "date": "2018-08-22",
+     "title": "Revised hearing examiner's decision",
+     "url": "https://static.spokanecity.org/documents/projects/trinity-school-and-st-anthonys-parish-master-campus-plan/trinity-school-and-st-anthonys-parish-master-campus-plan-revised-hearing-examiner-decision.pdf"
+    },
+    {
+     "date": "",
+     "title": "Revised site plan",
+     "url": "https://static.spokanecity.org/documents/projects/trinity-school-and-st-anthonys-parish-master-campus-plan/trinity-school-and-st-anthonys-parish-master-campus-plan-revised-site-plan.pdf"
+    },
+    {
+     "date": "",
+     "title": "Revised school rendering",
+     "url": "https://static.spokanecity.org/documents/projects/trinity-school-and-st-anthonys-parish-master-campus-plan/trinity-school-and-st-anthonys-parish-master-campus-plan-revised-school-rendering.pdf"
+    },
+    {
+     "date": "",
+     "title": "Revised campus rendering",
+     "url": "https://static.spokanecity.org/documents/projects/trinity-school-and-st-anthonys-parish-master-campus-plan/trinity-school-and-st-anthonys-parish-master-campus-plan-revised-campus-rendering.pdf"
+    },
+    {
+     "date": "",
+     "title": "Revised gym rendering",
+     "url": "https://static.spokanecity.org/documents/projects/trinity-school-and-st-anthonys-parish-master-campus-plan/trinity-school-and-st-anthonys-parish-master-campus-plan-revised-gym-rendering.pdf"
+    },
+    {
+     "date": "",
+     "title": "CUP modification letter request",
+     "url": "https://static.spokanecity.org/documents/projects/trinity-school-and-st-anthonys-parish-master-campus-plan/trinity-school-and-st-anthonys-parish-master-campus-plan-revised-cup-modification-letter.pdf"
+    },
+    {
+     "date": "",
+     "title": "General application",
+     "url": "https://static.spokanecity.org/documents/projects/trinity-school-and-st-anthonys-parish-master-campus-plan/trinity-school-and-st-anthonys-parish-master-campus-plan-general-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "Conditional use permit",
+     "url": "https://static.spokanecity.org/documents/projects/trinity-school-and-st-anthonys-parish-master-campus-plan/trinity-school-and-st-anthonys-parish-master-campus-plan-conditional-use-permit-application.pdf"
+    },
+    {
+     "date": "",
+     "title": "SEPA checklist",
+     "url": "https://static.spokanecity.org/documents/projects/trinity-school-and-st-anthonys-parish-master-campus-plan/trinity-school-and-st-anthonys-parish-master-campus-plan-sepa-checklist.pdf"
+    },
+    {
+     "date": "",
+     "title": "DNS determination",
+     "url": "https://static.spokanecity.org/documents/projects/trinity-school-and-st-anthonys-parish-master-campus-plan/trinity-school-and-st-anthonys-parish-master-campus-plan-dns-determination.pdf"
+    },
+    {
+     "date": "",
+     "title": "Site plan",
+     "url": "https://static.spokanecity.org/documents/projects/trinity-school-and-st-anthonys-parish-master-campus-plan/trinity-school-and-st-anthonys-parish-master-campus-plan-site-plan.pdf"
+    },
+    {
+     "date": "",
+     "title": "Notification map",
+     "url": "https://static.spokanecity.org/documents/projects/trinity-school-and-st-anthonys-parish-master-campus-plan/trinity-school-and-st-anthonys-parish-master-campus-plan-notification-map.pdf"
+    },
+    {
+     "date": "",
+     "title": "Request for comments",
+     "url": "https://static.spokanecity.org/documents/projects/trinity-school-and-st-anthonys-parish-master-campus-plan/trinity-school-and-st-anthonys-parish-master-campus-plan-request-for-comments.pdf"
+    },
+    {
+     "date": "",
+     "title": "Notice of application and public hearing",
+     "url": "https://static.spokanecity.org/documents/projects/trinity-school-and-st-anthonys-parish-master-campus-plan/trinity-school-and-st-anthonys-parish-master-campus-plan-notice-of-application-and-public-hearing.pdf"
+    }
+   ],
+   "key": [
+    "16",
+    653,
+    "CUP3"
+   ],
+   "parcels": [
+    "25121.6001",
+    "25121.6002",
+    "25121.6003",
+    "25121.6014",
+    "35072.6304",
+    "35073.3401",
+    "35073.3501"
+   ],
+   "record": "Z16-653CUP3",
+   "title": "Projects"
   },
   "https://my.spokanecity.org/projects/turner-mansion/": {
    "checked": "2026-12-10",
