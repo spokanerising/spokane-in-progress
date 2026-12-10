@@ -38,6 +38,20 @@
    "was": {},
    "unset": [],
    "note": "Moved from the hand-curated project file(s)."
+  },
+  {
+   "at": "2026-12-10T06:18:14Z",
+   "file": "2026/12/20261210T061814Z-city-b25m0097pdev-7071d8.json",
+   "set": {
+    "newsApproved": [
+     "https://spokanejournal.com/articles/18824-new-infill-housing-coming-to-south-hill"
+    ]
+   },
+   "was": {
+    "newsApproved": []
+   },
+   "unset": [],
+   "note": "Included news link: New infill housing targets public sector workers"
   }
  ],
  "city-b2607178bldc": [
@@ -649,6 +663,20 @@
    },
    "unset": [],
    "note": ""
+  },
+  {
+   "at": "2026-12-10T06:18:16Z",
+   "file": "2026/12/20261210T061816Z-city-b2615342bldc-0e27f0.json",
+   "set": {
+    "newsApproved": [
+     "https://spokanejournal.com/articles/18824-new-infill-housing-coming-to-south-hill"
+    ]
+   },
+   "was": {
+    "newsApproved": []
+   },
+   "unset": [],
+   "note": "Included news link: New infill housing targets public sector workers"
   }
  ],
  "city-b25m0030pdev": [
@@ -2973,6 +3001,22 @@
    },
    "unset": [],
    "note": "From a reader (a reader), sent 2026-12-08: There has been movement on this project. The developer has applied for a street vacation of two right-of-ways adjacent to their property to expand their buildable space. The final hearing on the vacation is December 16th at City Council. My guess is after that you’ll see more permitting action. Here is more info on the vacation from a neighborhood group: https://concernedcompanions.com/gallery/Dalton_VacateApplication.pdf Source: There is a big red and white notification sign on the site right now."
+  }
+ ],
+ "monthly-b24m0090pdev": [
+  {
+   "at": "2026-12-10T06:18:03Z",
+   "file": "2026/12/20261210T061803Z-monthly-b24m0090pdev-260aa7.json",
+   "set": {
+    "newsApproved": [
+     "https://spokanejournal.com/articles/16880-church-project-to-begin-first-phase-of-affordable-housing-development"
+    ]
+   },
+   "was": {
+    "newsApproved": []
+   },
+   "unset": [],
+   "note": "Included news link: Bethany project hit with new funding challenges"
   }
  ]
 }

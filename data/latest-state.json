@@ -2373,7 +2373,9 @@
    "units": 8
   },
   "plat-locarno": {
-   "docs": [],
+   "docs": [
+    "https://static.spokanecity.org/documents/projects/locarno-preliminary-short-plat/z24-463psp-decision.pdf"
+   ],
    "permits": {},
    "stalledFrom": "",
    "status": "Applied",
