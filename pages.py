@@ -232,7 +232,7 @@ def page(*, origin, path, title, description, heading, kicker="", main="", aside
     data_tag = (f'<script type="application/json" id="page-data">{json.dumps(data, separators=(",", ":")).replace("</", "<\\/")}</script>\n'
                 if data else "")
     nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if current == h else ""}>{label}</a>'
-                  for label, h in [("Map", "/"), ("Latest", "/latest"), ("Projects", "/projects/"), ("Stats", "/stats"), ("About", "/about")])
+                  for label, h in [("Map", "/"), ("Latest", "/latest"), ("Atlas", "/atlas"), ("Projects", "/projects/"), ("Stats", "/stats"), ("About", "/about")])
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -1188,7 +1188,7 @@ def write_all(projects, root=".", origin=ORIGIN, totals=None, street_key=None, t
     # there), so the sitemap lists the address a page actually lives at.
     # <lastmod> is when a page's facts last changed. The home page, Stats and
     # the Glossary get theirs from prerender.py; About and Privacy go without.
-    paths = ["/", "/latest", "/wrapped", "/projects/", "/stats", "/charts/", "/about", "/glossary", "/privacy"]
+    paths = ["/", "/latest", "/atlas", "/wrapped", "/projects/", "/stats", "/charts/", "/about", "/glossary", "/privacy"]
     paths += [f"/{kind}/{name}/" for kind in ("p", "n", "d", "by") for name in sorted(current[kind])]
     dates = {k: v for k, v in dates.items() if k in paths}
     write_if_changed(os.path.join(root, DATES_FILE), json.dumps(dates, indent=0, sort_keys=True) + "\n")

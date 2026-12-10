@@ -3355,7 +3355,7 @@ body { grid-template-rows: auto minmax(0, 1fr); }
 }
 
 /* Narrow wide screens: no room for the tagline beside the name. */
-@media (min-width: 961px) and (max-width: 1023px), (min-width: 861px) and (max-width: 1023px) and (min-height: 521px) {
+@media (min-width: 961px) and (max-width: 1099px), (min-width: 861px) and (max-width: 1099px) and (min-height: 521px) {
   .masthead__tag { display: none; }
 }
 
