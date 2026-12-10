@@ -27,6 +27,7 @@ const KINDS = {
   lat: "float", lng: "float",
   imagePermission: "permission",
   hidden: "bool",
+  reformSet: "reform",  // enabled by zoning reform, set by hand (issue 295): "yes", "no" or "" (automatic)
   addPermits: "permits",   // more permits for this project, from /admin/'s permit list (issue 124)
   readerPhotos: "readerphotos", // photos readers sent, published from /admin/'s From readers (issue 269)
 };
@@ -51,6 +52,7 @@ function check(key, value) {
   const kind = KINDS[key];
   if (kind === "bool") return typeof value === "boolean" ? [value] : [null, "should be true or false"];
   if (kind === "stage") return STAGES.includes(value) ? [value] : [null, "isn't one of the six stages"];
+  if (kind === "reform") return ["yes", "no", ""].includes(value ?? "") ? [value || null] : [null, "should be yes, no or blank"];
   if (kind === "permission") return PERMISSIONS.includes(value) ? [value] : [null, "isn't a permission choice"];
   if (kind === "permits") {
     const list = (Array.isArray(value) ? value : [value]).map((v) => String(v).trim().toUpperCase()).filter(Boolean);

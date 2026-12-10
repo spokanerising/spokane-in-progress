@@ -72,6 +72,7 @@ KINDS = {
     "lat": "float", "lng": "float",
     "imagePermission": "permission",
     "hidden": "bool",
+    "reformSet": "reform",   # "yes"/"no": enabled by zoning reform, by hand (issue 295); blank = automatic
     "addPermits": "permits",
     "readerPhotos": "readerphotos",   # photos readers sent, published from /admin/ (issue 269)
 }
@@ -163,6 +164,10 @@ def read_value(key, value, normalise_stage):
         return out
     if kind == "readerphotos":
         return read_reader_photos(value)
+    if kind == "reform":
+        if value not in ("yes", "no"):
+            raise Bad("should be yes, no or blank")
+        return value
     if kind == "permission":
         if value not in PERMISSIONS:
             raise Bad(f'should be one of: {", ".join(sorted(PERMISSION_OK | {"not-sure"}))}')
@@ -427,6 +432,11 @@ def apply_to(project, values, dates, stage_rank, was=None, city_units=None, upda
             project["units"] = value
             project["unitsSource"] = note if value is not None else ""
             set_detail(project, key, value)
+        elif key == "reformSet":
+            if value:
+                project["reformSet"] = value
+            else:
+                project.pop("reformSet", None)
         elif key in ("stories", "projectType"):
             project[key] = value if key == "stories" else (value or "")
             set_detail(project, key, value)

@@ -4,7 +4,7 @@ standfirst and key numbers, specs in sections that only appear when they have
 something, designation tags and source lines, the permits table, the picture
 box (image and satellite, as tabs when both), PDF thumbnails (pdf_thumbs.py),
 the foot, links to a section, printing and phones."""
-import io, json, os, shutil, sys, tempfile
+import io, json, os, re, shutil, sys, tempfile
 from datetime import datetime, timedelta, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -146,7 +146,7 @@ with sync_playwright() as pw:
     check(ids == [i for i in order if i in ids] and "building" in ids and "progress" in ids, ids)
     heads = pg.eval_on_selector_all("#detail-body .psec__hed", "els => els.map(e => e.textContent)")
     check(len(heads) == len(ids), heads)
-    check(pg.locator("#site dt", has_text="Zoning").count() == 1, "zoning under The site")
+    check(pg.locator("#site dt", has_text=re.compile(r"^Zoning$")).count() == 1, "zoning under The site")
     check(pg.locator("#building dt", has_text="Type").count() == 1, "building type under The building")
     if any(f["label"] == "Estimated cost" for f in big["fields"]):
         check(pg.locator("#building dt", has_text="Estimated cost").count() == 1, "estimated cost under The building")

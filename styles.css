@@ -1387,6 +1387,13 @@ body.page {
 /* What became of proposals (issue 194): the share that reached a permit. */
 .mix--cohort .mix__row { grid-template-columns: 48px 1fr 84px; }
 .mix--cohort .mix__n small { display: block; font-weight: 400; font-size: var(--fs-2xs); color: var(--muted); }
+/* Enabled by zoning reform (issue 295): which old rule; the label sits above the bar on phones. */
+.mix--rules .mix__row { grid-template-columns: minmax(0, 300px) 1fr 56px; }
+.mix--rules .mix__seg + .mix__seg { background: none; }
+@media (max-width: 600px) {
+  .mix--rules .mix__row { grid-template-columns: 1fr 56px; row-gap: 4px; }
+  .mix--rules .mix__year { grid-column: 1 / -1; }
+}
 /* Houses and ADUs at the end of a place's bar (issue 123). */
 .bars__single { display: block; height: 18px; min-width: 2px; background: repeating-linear-gradient(135deg, var(--other) 0 3px, color-mix(in srgb, var(--other) 55%, transparent) 3px 6px); }
 .cols__col--partial .cols__bar { opacity: 0.45; }

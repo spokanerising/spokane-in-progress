@@ -1516,7 +1516,9 @@
           "affordable": null,
           "url": "https://www.rangemedia.co/spokane-city-may-join-county-in-adding-new-law-enforcement-tax/"
         }
-      ]
+      ],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b2400924bldc",
@@ -1663,7 +1665,9 @@
           "affordable": null,
           "url": "https://www.spokanejournal.com/articles/18688-developers-put-commercial-conversion-program-to-work"
         }
-      ]
+      ],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b2406546bldc",
@@ -1789,7 +1793,11 @@
         }
       ],
       "stageSinceExact": true,
-      "people": []
+      "people": [],
+      "reformEnabled": true,
+      "reformRules": [
+        "type"
+      ]
     },
     {
       "id": "city-b2604501bldc",
@@ -1937,7 +1945,12 @@
         }
       ],
       "stageSinceExact": true,
-      "people": []
+      "people": [],
+      "reformEnabled": true,
+      "reformRules": [
+        "type",
+        "density"
+      ]
     },
     {
       "id": "city-b2604790bldr",
@@ -2041,7 +2054,12 @@
         }
       ],
       "stageSinceExact": true,
-      "people": []
+      "people": [],
+      "reformEnabled": true,
+      "reformRules": [
+        "type",
+        "density"
+      ]
     },
     {
       "id": "city-b2606433bldr",
@@ -2145,7 +2163,9 @@
         }
       ],
       "stageSinceExact": true,
-      "people": []
+      "people": [],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b2404005bldc",
@@ -2269,7 +2289,9 @@
           "affordable": null,
           "url": "https://www.spokanejournal.com/articles/18688-developers-put-commercial-conversion-program-to-work"
         }
-      ]
+      ],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b26m0015pdev",
@@ -2425,6 +2447,10 @@
           "name": "Matt Hutchins",
           "slug": "matt-hutchins"
         }
+      ],
+      "reformEnabled": true,
+      "reformRules": [
+        "density"
       ]
     },
     {
@@ -2560,7 +2586,9 @@
           "affordable": null,
           "url": "https://static.spokanecity.org/documents/officialgazettes/2026/05/official-gazette-2026-05-20.pdf"
         }
-      ]
+      ],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b2616976bldr",
@@ -2671,7 +2699,9 @@
         }
       ],
       "stageSinceExact": true,
-      "people": []
+      "people": [],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b26m0039pdev",
@@ -2830,7 +2860,9 @@
           "name": "Fusion Architecture",
           "slug": "fusion-architecture"
         }
-      ]
+      ],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b2609463bldr",
@@ -2934,7 +2966,12 @@
         }
       ],
       "stageSinceExact": false,
-      "people": []
+      "people": [],
+      "reformEnabled": true,
+      "reformRules": [
+        "type",
+        "density"
+      ]
     },
     {
       "id": "city-b2617887bldr",
@@ -3033,7 +3070,9 @@
         }
       ],
       "stageSinceExact": true,
-      "people": []
+      "people": [],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b26m0112pdev",
@@ -3145,7 +3184,11 @@
         }
       ],
       "stageSinceExact": true,
-      "people": []
+      "people": [],
+      "reformEnabled": true,
+      "reformRules": [
+        "density"
+      ]
     },
     {
       "id": "city-b26m0109pdev",
@@ -3244,7 +3287,9 @@
         }
       ],
       "stageSinceExact": true,
-      "people": []
+      "people": [],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b26m0104pdev",
@@ -3380,6 +3425,10 @@
           "name": "Scott Multi-Family Group",
           "slug": "scott-multi-family-group"
         }
+      ],
+      "reformEnabled": true,
+      "reformRules": [
+        "density"
       ]
     },
     {
@@ -3479,7 +3528,12 @@
         }
       ],
       "stageSinceExact": true,
-      "people": []
+      "people": [],
+      "reformEnabled": true,
+      "reformRules": [
+        "type",
+        "density"
+      ]
     },
     {
       "id": "city-b25m0093pdev",
@@ -3599,7 +3653,12 @@
         }
       ],
       "stageSinceExact": true,
-      "people": []
+      "people": [],
+      "reformEnabled": true,
+      "reformRules": [
+        "type",
+        "density"
+      ]
     },
     {
       "id": "city-b2615342bldc",
@@ -3767,6 +3826,10 @@
           "name": "PRESS Architecture",
           "slug": "press-architecture"
         }
+      ],
+      "reformEnabled": true,
+      "reformRules": [
+        "type"
       ]
     },
     {
@@ -3855,7 +3918,9 @@
         }
       ],
       "stageSinceExact": true,
-      "people": []
+      "people": [],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b26m0095pdev",
@@ -3943,7 +4008,9 @@
         }
       ],
       "stageSinceExact": true,
-      "people": []
+      "people": [],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b26m0097pdev",
@@ -4036,7 +4103,9 @@
         }
       ],
       "stageSinceExact": true,
-      "people": []
+      "people": [],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b2614510bldc",
@@ -4135,7 +4204,9 @@
         }
       ],
       "stageSinceExact": true,
-      "people": []
+      "people": [],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b2614022bldc",
@@ -4234,7 +4305,12 @@
         }
       ],
       "stageSinceExact": true,
-      "people": []
+      "people": [],
+      "reformEnabled": true,
+      "reformRules": [
+        "type",
+        "density"
+      ]
     },
     {
       "id": "city-b26m0091pdev",
@@ -4322,7 +4398,9 @@
         }
       ],
       "stageSinceExact": true,
-      "people": []
+      "people": [],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b2609293bldr",
@@ -4443,7 +4521,9 @@
         }
       ],
       "stageSinceExact": false,
-      "people": []
+      "people": [],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "B26M0088PDEV",
@@ -4561,7 +4641,9 @@
           "name": "HDG Architecture",
           "slug": "hdg-architecture"
         }
-      ]
+      ],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b2600702bldr",
@@ -4682,7 +4764,12 @@
         }
       ],
       "stageSinceExact": false,
-      "people": []
+      "people": [],
+      "reformEnabled": true,
+      "reformRules": [
+        "type",
+        "density"
+      ]
     },
     {
       "id": "B26M0087PDEV",
@@ -4963,7 +5050,9 @@
         }
       ],
       "stageSinceExact": false,
-      "people": []
+      "people": [],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b2605678bldr",
@@ -5072,7 +5161,12 @@
         }
       ],
       "stageSinceExact": false,
-      "people": []
+      "people": [],
+      "reformEnabled": true,
+      "reformRules": [
+        "type",
+        "density"
+      ]
     },
     {
       "id": "city-b25m0094pdev",
@@ -5230,7 +5324,9 @@
           "affordable": null,
           "url": "https://static.spokanecity.org/documents/officialgazettes/2025/11/official-gazette-2025-11-26.pdf"
         }
-      ]
+      ],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b2515401bldc",
@@ -5365,7 +5461,9 @@
         }
       ],
       "stageSinceExact": false,
-      "people": []
+      "people": [],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "hand-legacy-co-khinda-apartments",
@@ -5470,7 +5568,9 @@
         }
       ],
       "stageSinceExact": true,
-      "people": []
+      "people": [],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b2600346bldc",
@@ -5596,7 +5696,11 @@
         }
       ],
       "stageSinceExact": true,
-      "people": []
+      "people": [],
+      "reformEnabled": true,
+      "reformRules": [
+        "height"
+      ]
     },
     {
       "id": "B2610856BLDC",
@@ -5894,7 +5998,9 @@
           "affordable": null,
           "url": "https://static.spokanecity.org/documents/officialgazettes/2025/09/official-gazette-2025-09-10.pdf"
         }
-      ]
+      ],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "B26M0075PDEV",
@@ -6018,7 +6124,9 @@
           "name": "McQixy Investments",
           "slug": "mcqixy-investments"
         }
-      ]
+      ],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "B26M0062PDEV",
@@ -6140,7 +6248,9 @@
           "name": "Swanson Enterprise",
           "slug": "swanson-enterprise"
         }
-      ]
+      ],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b2602761bldr",
@@ -6249,7 +6359,12 @@
         }
       ],
       "stageSinceExact": false,
-      "people": []
+      "people": [],
+      "reformEnabled": true,
+      "reformRules": [
+        "type",
+        "density"
+      ]
     },
     {
       "id": "B2609576BLDC",
@@ -6525,6 +6640,11 @@
           "name": "Russell Page Architects",
           "slug": "russell-page-architects"
         }
+      ],
+      "reformEnabled": true,
+      "reformRules": [
+        "type",
+        "density"
       ]
     },
     {
@@ -6667,6 +6787,11 @@
           "name": "Russell Page Architects",
           "slug": "russell-page-architects"
         }
+      ],
+      "reformEnabled": true,
+      "reformRules": [
+        "type",
+        "density"
       ]
     },
     {
@@ -6788,7 +6913,12 @@
         }
       ],
       "stageSinceExact": false,
-      "people": []
+      "people": [],
+      "reformEnabled": true,
+      "reformRules": [
+        "type",
+        "density"
+      ]
     },
     {
       "id": "city-b2602760bldr",
@@ -6897,7 +7027,12 @@
         }
       ],
       "stageSinceExact": false,
-      "people": []
+      "people": [],
+      "reformEnabled": true,
+      "reformRules": [
+        "type",
+        "density"
+      ]
     },
     {
       "id": "B26M0063PDEV",
@@ -7006,7 +7141,9 @@
           "name": "McQixy Investments",
           "slug": "mcqixy-investments"
         }
-      ]
+      ],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "B26M0060PDEV",
@@ -7130,6 +7267,10 @@
           "name": "Trek Architecture",
           "slug": "trek-architecture"
         }
+      ],
+      "reformEnabled": true,
+      "reformRules": [
+        "density"
       ]
     },
     {
@@ -7315,6 +7456,10 @@
           "name": "Trek Architecture",
           "slug": "trek-architecture"
         }
+      ],
+      "reformEnabled": true,
+      "reformRules": [
+        "type"
       ]
     },
     {
@@ -7870,7 +8015,9 @@
         }
       ],
       "stageSinceExact": true,
-      "people": []
+      "people": [],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b2506988bldc",
@@ -7989,7 +8136,11 @@
         }
       ],
       "stageSinceExact": false,
-      "people": []
+      "people": [],
+      "reformEnabled": true,
+      "reformRules": [
+        "type"
+      ]
     },
     {
       "id": "B2607616BLDC",
@@ -8139,7 +8290,9 @@
           "affordable": null,
           "url": "https://static.spokanecity.org/documents/officialgazettes/2023/12/official-gazette-2023-12-20.pdf"
         }
-      ]
+      ],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b25m0096pdev",
@@ -8280,6 +8433,11 @@
           "affordable": null,
           "url": "https://static.spokanecity.org/documents/officialgazettes/2026/03/official-gazette-2026-03-25.pdf"
         }
+      ],
+      "reformEnabled": true,
+      "reformRules": [
+        "type",
+        "density"
       ]
     },
     {
@@ -8421,6 +8579,10 @@
           "name": "Eighty8 Architecture",
           "slug": "eighty8-architecture"
         }
+      ],
+      "reformEnabled": true,
+      "reformRules": [
+        "density"
       ]
     },
     {
@@ -8676,6 +8838,10 @@
           "affordable": null,
           "url": "https://static.spokanecity.org/documents/officialgazettes/2026/04/official-gazette-2026-04-22.pdf"
         }
+      ],
+      "reformEnabled": true,
+      "reformRules": [
+        "type"
       ]
     },
     {
@@ -8859,6 +9025,10 @@
           "affordable": null,
           "url": "https://static.spokanecity.org/documents/officialgazettes/2022/10/official-gazette-2022-10-05.pdf"
         }
+      ],
+      "reformEnabled": true,
+      "reformRules": [
+        "height"
       ]
     },
     {
@@ -8961,7 +9131,9 @@
         }
       ],
       "stageSinceExact": true,
-      "people": []
+      "people": [],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "B2606311BLDC",
@@ -9130,6 +9302,10 @@
           "name": "Mason",
           "slug": "mason"
         }
+      ],
+      "reformEnabled": true,
+      "reformRules": [
+        "type"
       ]
     },
     {
@@ -9277,7 +9453,9 @@
           "name": "Bernardo Wills Architects",
           "slug": "bernardo-wills-architects"
         }
-      ]
+      ],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b2322426bldr",
@@ -9436,7 +9614,11 @@
         }
       ],
       "stageSinceExact": false,
-      "people": []
+      "people": [],
+      "reformEnabled": true,
+      "reformRules": [
+        "type"
+      ]
     },
     {
       "id": "city-b26m0032pdev",
@@ -9524,7 +9706,9 @@
         }
       ],
       "stageSinceExact": true,
-      "people": []
+      "people": [],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b2417372bldr",
@@ -9633,7 +9817,9 @@
         }
       ],
       "stageSinceExact": false,
-      "people": []
+      "people": [],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b2603688bldc",
@@ -9778,6 +9964,11 @@
           "name": "Heywood Chan",
           "slug": "heywood-chan"
         }
+      ],
+      "reformEnabled": true,
+      "reformRules": [
+        "type",
+        "density"
       ]
     },
     {
@@ -9911,6 +10102,11 @@
           "name": "ROMR Architects",
           "slug": "romr-architects"
         }
+      ],
+      "reformEnabled": true,
+      "reformRules": [
+        "type",
+        "density"
       ]
     },
     {
@@ -10010,7 +10206,12 @@
         }
       ],
       "stageSinceExact": true,
-      "people": []
+      "people": [],
+      "reformEnabled": true,
+      "reformRules": [
+        "type",
+        "density"
+      ]
     },
     {
       "id": "city-b25m0073pdev",
@@ -10177,7 +10378,9 @@
           "affordable": null,
           "url": "https://static.spokanecity.org/documents/officialgazettes/2026/08/official-gazette-2026-08-05.pdf"
         }
-      ]
+      ],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b2602644bldc",
@@ -10274,7 +10477,9 @@
         }
       ],
       "stageSinceExact": false,
-      "people": []
+      "people": [],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b25m0091pdev",
@@ -10402,7 +10607,12 @@
         }
       ],
       "stageSinceExact": false,
-      "people": []
+      "people": [],
+      "reformEnabled": true,
+      "reformRules": [
+        "type",
+        "density"
+      ]
     },
     {
       "id": "city-b2510514bldr",
@@ -10529,7 +10739,12 @@
         }
       ],
       "stageSinceExact": false,
-      "people": []
+      "people": [],
+      "reformEnabled": true,
+      "reformRules": [
+        "type",
+        "density"
+      ]
     },
     {
       "id": "city-b2505565bldc",
@@ -10638,7 +10853,12 @@
         }
       ],
       "stageSinceExact": false,
-      "people": []
+      "people": [],
+      "reformEnabled": true,
+      "reformRules": [
+        "type",
+        "density"
+      ]
     },
     {
       "id": "city-b26m0006pdev",
@@ -10731,7 +10951,9 @@
         }
       ],
       "stageSinceExact": true,
-      "people": []
+      "people": [],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b2600937bldc",
@@ -10856,7 +11078,9 @@
         }
       ],
       "stageSinceExact": true,
-      "people": []
+      "people": [],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b2511997bldc",
@@ -11040,6 +11264,11 @@
           "affordable": null,
           "url": "https://static.spokanecity.org/documents/citycouncil/final-agendas/2025/03/city-council-final-agenda-2025-03-31.pdf"
         }
+      ],
+      "reformEnabled": true,
+      "reformRules": [
+        "type",
+        "density"
       ]
     },
     {
@@ -11187,7 +11416,9 @@
           "name": "Pondera Architecture",
           "slug": "pondera-architecture"
         }
-      ]
+      ],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b2515824bldr",
@@ -11291,7 +11522,12 @@
         }
       ],
       "stageSinceExact": false,
-      "people": []
+      "people": [],
+      "reformEnabled": true,
+      "reformRules": [
+        "type",
+        "density"
+      ]
     },
     {
       "id": "city-b2515144bldr",
@@ -11403,7 +11639,11 @@
         }
       ],
       "stageSinceExact": false,
-      "people": []
+      "people": [],
+      "reformEnabled": true,
+      "reformRules": [
+        "type"
+      ]
     },
     {
       "id": "city-b25m0111pdev",
@@ -11539,6 +11779,10 @@
           "name": "Greenstone Homes",
           "slug": "greenstone-homes"
         }
+      ],
+      "reformEnabled": true,
+      "reformRules": [
+        "density"
       ]
     },
     {
@@ -11736,7 +11980,11 @@
         }
       ],
       "stageSinceExact": true,
-      "people": []
+      "people": [],
+      "reformEnabled": true,
+      "reformRules": [
+        "density"
+      ]
     },
     {
       "id": "city-b2517162bldr",
@@ -11857,7 +12105,12 @@
         }
       ],
       "stageSinceExact": false,
-      "people": []
+      "people": [],
+      "reformEnabled": true,
+      "reformRules": [
+        "type",
+        "density"
+      ]
     },
     {
       "id": "city-b2516743bldr",
@@ -11972,7 +12225,9 @@
         }
       ],
       "stageSinceExact": false,
-      "people": []
+      "people": [],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b25m0098pdev",
@@ -12070,7 +12325,9 @@
         }
       ],
       "stageSinceExact": true,
-      "people": []
+      "people": [],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b2516195bldc",
@@ -12231,7 +12488,11 @@
         }
       ],
       "stageSinceExact": false,
-      "people": []
+      "people": [],
+      "reformEnabled": true,
+      "reformRules": [
+        "type"
+      ]
     },
     {
       "id": "city-b2500228bldc",
@@ -12372,7 +12633,9 @@
         }
       ],
       "stageSinceExact": false,
-      "people": []
+      "people": [],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b25m0090pdev",
@@ -12481,7 +12744,9 @@
           "name": "HDG Architecture",
           "slug": "hdg-architecture"
         }
-      ]
+      ],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b25m0085pdev",
@@ -12633,7 +12898,9 @@
           "name": "Hoist Architecture",
           "slug": "hoist-architecture"
         }
-      ]
+      ],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b25m0086pdev",
@@ -12733,7 +13000,9 @@
         }
       ],
       "stageSinceExact": true,
-      "people": []
+      "people": [],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b2514195bldr",
@@ -12832,7 +13101,12 @@
         }
       ],
       "stageSinceExact": false,
-      "people": []
+      "people": [],
+      "reformEnabled": true,
+      "reformRules": [
+        "type",
+        "density"
+      ]
     },
     {
       "id": "city-b25m0076pdev",
@@ -12925,7 +13199,9 @@
         }
       ],
       "stageSinceExact": true,
-      "people": []
+      "people": [],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b25m0075pdev",
@@ -13064,7 +13340,9 @@
           "name": "Indigo Diggs Architecture",
           "slug": "indigo-diggs-architecture"
         }
-      ]
+      ],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b2404320bldc",
@@ -13246,6 +13524,10 @@
           "name": "PRESS Architecture",
           "slug": "press-architecture"
         }
+      ],
+      "reformEnabled": true,
+      "reformRules": [
+        "type"
       ]
     },
     {
@@ -13401,7 +13683,9 @@
           "name": "Bernardo Wills Architects",
           "slug": "bernardo-wills-architects"
         }
-      ]
+      ],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b25m0066pdev",
@@ -13548,6 +13832,11 @@
           "name": "Matt Hutchins",
           "slug": "matt-hutchins"
         }
+      ],
+      "reformEnabled": true,
+      "reformRules": [
+        "type",
+        "density"
       ]
     },
     {
@@ -13652,7 +13941,9 @@
           "affordable": null,
           "url": "https://static.spokanecity.org/documents/officialgazettes/2026/02/official-gazette-2026-02-04.pdf"
         }
-      ]
+      ],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b25m0055pdev",
@@ -13786,7 +14077,9 @@
           "name": "PRESS Architecture",
           "slug": "press-architecture"
         }
-      ]
+      ],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b25m0052pdev",
@@ -13874,7 +14167,9 @@
         }
       ],
       "stageSinceExact": true,
-      "people": []
+      "people": [],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b2502922bldr",
@@ -13983,7 +14278,12 @@
         }
       ],
       "stageSinceExact": false,
-      "people": []
+      "people": [],
+      "reformEnabled": true,
+      "reformRules": [
+        "type",
+        "density"
+      ]
     },
     {
       "id": "city-b25m0033pdev",
@@ -14082,7 +14382,11 @@
         }
       ],
       "stageSinceExact": true,
-      "people": []
+      "people": [],
+      "reformEnabled": true,
+      "reformRules": [
+        "density"
+      ]
     },
     {
       "id": "city-b25m0021pdev",
@@ -14181,7 +14485,9 @@
         }
       ],
       "stageSinceExact": true,
-      "people": []
+      "people": [],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "mfte-2517-e-upriver-dr",
@@ -14397,7 +14703,9 @@
           "affordable": null,
           "url": "https://static.spokanecity.org/documents/officialgazettes/2026/03/official-gazette-2026-03-25.pdf"
         }
-      ]
+      ],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "plat-sun-on-summit-townhomes",
@@ -14636,7 +14944,9 @@
           "affordable": null,
           "url": "https://static.spokanecity.org/documents/citycouncil/final-agendas/2025/03/city-council-final-agenda-2025-03-03.pdf"
         }
-      ]
+      ],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b2405741bldc",
@@ -14883,7 +15193,11 @@
         }
       ],
       "stageSinceExact": false,
-      "people": []
+      "people": [],
+      "reformEnabled": true,
+      "reformRules": [
+        "type"
+      ]
     },
     {
       "id": "city-b2422146bldc",
@@ -14982,7 +15296,12 @@
         }
       ],
       "stageSinceExact": false,
-      "people": []
+      "people": [],
+      "reformEnabled": true,
+      "reformRules": [
+        "type",
+        "density"
+      ]
     },
     {
       "id": "city-b24m0146pdev",
@@ -15081,7 +15400,9 @@
         }
       ],
       "stageSinceExact": true,
-      "people": []
+      "people": [],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "city-b2406272bldr",
@@ -15190,7 +15511,11 @@
         }
       ],
       "stageSinceExact": false,
-      "people": []
+      "people": [],
+      "reformEnabled": true,
+      "reformRules": [
+        "type"
+      ]
     },
     {
       "id": "city-b2415968bldc",
@@ -15311,7 +15636,11 @@
         }
       ],
       "stageSinceExact": false,
-      "people": []
+      "people": [],
+      "reformEnabled": true,
+      "reformRules": [
+        "type"
+      ]
     },
     {
       "id": "city-b24m0105pdev",
@@ -15410,7 +15739,9 @@
         }
       ],
       "stageSinceExact": true,
-      "people": []
+      "people": [],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "plat-crown-ave-townhomes",
@@ -15712,7 +16043,9 @@
         }
       ],
       "stageSinceExact": false,
-      "people": []
+      "people": [],
+      "reformEnabled": false,
+      "reformRules": []
     },
     {
       "id": "plat-thor-townhomes",
@@ -15989,7 +16322,12 @@
         }
       ],
       "stageSinceExact": true,
-      "people": []
+      "people": [],
+      "reformEnabled": true,
+      "reformRules": [
+        "type",
+        "density"
+      ]
     },
     {
       "id": "city-b2321443bldr",
@@ -16096,7 +16434,12 @@
         }
       ],
       "stageSinceExact": false,
-      "people": []
+      "people": [],
+      "reformEnabled": true,
+      "reformRules": [
+        "type",
+        "density"
+      ]
     }
   ]
 }
