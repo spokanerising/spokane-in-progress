@@ -1969,19 +1969,6 @@
    "url": "https://spokesman.com/stories/2026/mar/11/the-dirt-tiny-home-village-slated-for-spokane"
   },
   {
-   "context": "Issued 2 years and 2 months after its first permit was filed.",
-   "date": "2026-03-05",
-   "homes": 10,
-   "id": "issued:city-b2322426bldr:2026-03-05",
-   "kind": "issued",
-   "name": "West Mission Ave Townhomes",
-   "neighborhood": "West Central",
-   "project": "city-b2322426bldr",
-   "source": "city",
-   "stage": "Under Construction",
-   "text": "Building permit issued for West Mission Ave Townhomes, 10 homes in West Central."
-  },
-  {
    "date": "2026-03-02",
    "homes": 4,
    "id": "filed:mfte-3123-e-10th-ave:2026-03-02",
@@ -2310,19 +2297,6 @@
    "text": "Building permit issued for 2311 E Hartson Duplex, two homes in East Central."
   },
   {
-   "context": "Issued a year and 10 months after its first permit was filed.",
-   "date": "2026-01-27",
-   "homes": 5,
-   "id": "issued:city-b2419730bldc:2026-01-27",
-   "kind": "issued",
-   "name": "717 W Spofford",
-   "neighborhood": "Emerson/Garfield",
-   "project": "city-b2419730bldc",
-   "source": "city",
-   "stage": "Under Construction",
-   "text": "Building permit issued for 717 W Spofford, five homes in Emerson/Garfield."
-  },
-  {
    "date": "2026-01-25",
    "headline": "The Dirt: Apartments planned for Hillyard",
    "id": "news:https://spokesman.com/stories/2026/jan/25/the-dirt-apartments-planned-for-hillyard",
@@ -2356,19 +2330,6 @@
    "source": "city",
    "stage": "Pre-Application",
    "text": "Pre-development conference filed for Cleveland Townhomes, 19 homes in Logan."
-  },
-  {
-   "context": "Issued 6 months after its first permit was filed.",
-   "date": "2026-01-23",
-   "homes": 24,
-   "id": "issued:city-b2511997bldc:2026-01-23",
-   "kind": "issued",
-   "name": "10th Avenue Fourplexes Phase 2",
-   "neighborhood": "East Central",
-   "project": "city-b2511997bldc",
-   "source": "city",
-   "stage": "Under Construction",
-   "text": "Building permit issued for 10th Avenue Fourplexes Phase 2, 24 homes in East Central."
   },
   {
    "date": "2026-01-23",
@@ -2510,19 +2471,6 @@
    "text": "Water meter installed at 717 W Spofford, five homes in Emerson/Garfield, a late step in construction."
   },
   {
-   "context": "Issued a year and 8 months after its first permit was filed.",
-   "date": "2025-12-30",
-   "homes": 195,
-   "id": "issued:city-b2405741bldc:2025-12-30",
-   "kind": "issued",
-   "name": "Vistas Apartments at Beacon Hill",
-   "neighborhood": "Hillyard",
-   "project": "city-b2405741bldc",
-   "source": "city",
-   "stage": "Under Construction",
-   "text": "Building permit issued for Vistas Apartments at Beacon Hill, 195 homes in Hillyard."
-  },
-  {
    "date": "2025-12-29",
    "homes": 2,
    "id": "filed:city-b2520929bldr:2025-12-29",
@@ -2560,12 +2508,6 @@
   }
  ],
  "projects": {
-  "city-b2322426bldr": {
-   "homes": 10,
-   "name": "West Mission Ave Townhomes",
-   "neighborhood": "West Central",
-   "stage": "Under Construction"
-  },
   "city-b2400924bldc": {
    "homes": 236,
    "name": "NODO Normandie",
@@ -2582,13 +2524,7 @@
    "homes": 48,
    "name": "Redband Multifamily Buildings C & D",
    "neighborhood": "West Hills",
-   "stage": "Complete"
-  },
-  "city-b2405741bldc": {
-   "homes": 195,
-   "name": "Vistas Apartments at Beacon Hill",
-   "neighborhood": "Hillyard",
-   "stage": "Under Construction"
+   "stage": "Approved"
   },
   "city-b2419730bldc": {
    "homes": 5,

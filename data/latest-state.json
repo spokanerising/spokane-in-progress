@@ -77,7 +77,9 @@
    "units": 24
   },
   "city-b2322426bldr": {
-   "docs": [],
+   "docs": [
+    "https://static.spokanecity.org/documents/projects/spofford-duplexes-preliminary-short-plat/spofford-duplexes-preliminary-short-plat-staff-report-and-decision-04-17-2025-signed.pdf"
+   ],
    "permits": {
     "B2322426BLDR": "CO Final",
     "B2322482BLDR": "CO Final",
@@ -316,13 +318,15 @@
    "units": 30
   },
   "city-b2404761bldc": {
-   "docs": [],
+   "docs": [
+    "https://static.spokanecity.org/documents/projects/red-band-preliminary-short-plat/z23-117psp-staff-report-and-decision.pdf"
+   ],
    "permits": {
     "B2404761BLDC": "Plan Review Approved Extended",
     "B2404762BLDC": "Plan Review Approved Extended"
    },
    "stalledFrom": "",
-   "status": "Complete",
+   "status": "Approved",
    "units": 48
   },
   "city-b2405741bldc": {
