@@ -1,0 +1,123 @@
+"""The Zoning Atlas page (/atlas, issue 298, step 4): tiles from 177 real South
+Perry parcels (capacity.py's own output) load as the map pans; the totals on
+the page match index.json; a lot's card shows the same numbers capacity.py
+worked out; address search finds the lot; it works on phones, in dark mode,
+and before the first monthly run has written any data."""
+import json, os, shutil, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from harness import make_site, wire, SITE, REPO, HERE
+sys.path.insert(0, REPO)
+import capacity as cap  # noqa: E402
+import zoning_rules as zr  # noqa: E402
+from playwright.sync_api import sync_playwright
+
+ok = 0
+def check(cond, msg):
+    global ok
+    if not cond:
+        raise AssertionError(msg)
+    ok += 1
+
+# capacity.py on the South Perry fixture, written as the monthly run writes it.
+F = json.load(open(os.path.join(HERE, "fixtures", "capacity-south-perry.json")))
+ox, oy = cap.to_m(*F["origin"])
+def dec(a):
+    pts = [(a[0], a[1])]
+    for i in range(2, len(a), 2):
+        pts.append((pts[-1][0] + a[i], pts[-1][1] + a[i + 1]))
+    return [(ox + x, oy + y) for x, y in pts]
+parcels = [{"id": p[0], "addr": p[1], "ring": dec(p[3])} for p in F["parcels"]]
+zones = [{"label": p[2], "center": "NC" if p[2].startswith("CC") else "", "rings": [cap.ccw(dec(p[3]))]} for p in F["parcels"]]
+recs = {r["id"]: r for r in cap.compute(parcels, zones, [dec(b) for b in F["buildings"]], [], zr.load())}
+
+site, _ = make_site(with_facts=False)
+for f in ("atlas.html", "atlas.js", "atlas.css"):
+    shutil.copy(os.path.join(REPO, f), site)
+index = cap.write_tiles(list(recs.values()), os.path.join(site, "data", "capacity"))
+t = index["totals"]
+
+r = recs["b2418"]                       # 1503 E 10th Ave, R1
+c = r["ring"][0]
+LOT = f"/atlas.html?lot=b2418&ll={c[0]},{c[1]}"
+READY = "window.atlasMap && atlasMap.loaded() && atlasMap.getSource('lots') && atlasMap.querySourceFeatures('lots').length > 100"
+
+with sync_playwright() as pw:
+    b = pw.chromium.launch()
+    for width in (1280, 390):
+        pg = b.new_page(viewport={"width": width, "height": 860})
+        problems = []
+        pg.on("pageerror", lambda e: problems.append(f"script error: {e}"))
+        pg.on("console", lambda m: problems.append(f"console: {m.text}") if m.type == "error" else None)
+        wire(pg, site)
+        pg.goto(SITE + LOT)
+        pg.wait_for_function(READY, timeout=30000)
+        pg.wait_for_selector("#card:not([hidden])")
+        check(not problems, f"{width}px: {problems}")
+        card = pg.inner_text("#card")
+        check("1503 E 10Th" not in card and "1503 E 10th" in card, f"{width}px: the address in title case: {card[:80]}")
+        want = f"{round(r['floorAreaSqFt'] / 100) * 100:,}"
+        check(want in card, f"{width}px: the card's floor area matches capacity.py ({want})")
+        check(f"{r['homes'][0]}–{r['homes'][1]} homes" in card, f"{width}px: the card's homes match capacity.py")
+        check("40 ft" in card and "front 10, side 5, rear 15 ft" in card and "Up to 65% of the lot" in card, f"{width}px: R1 rules on the card: {card}")
+        check("SMC 17C.111.205" in card, f"{width}px: the code section")
+        over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+        check(over <= 1, f"{width}px: scrolls sideways by {over}px")
+        if width == 1280:
+            tot = pg.inner_text("#totals")
+            check(f"{t['modeled']:,} city lots" in tot and f"{t['floorAreaSqFt'] / 1e6:.1f} million sq ft" in tot,
+                  f"the totals match index.json: {tot}")
+            check(pg.locator("#legend li").count() == 7, "legend: five kinds of zone, buildings today, not estimated")
+            # The card closes, and the 2D/3D button flattens the map.
+            pg.click(".atlas__close")
+            check(pg.locator("#card").is_hidden(), "the card closes")
+            check(pg.evaluate("atlasMap.getPitch()") > 40, "desktop starts in 3D")
+            pg.click("#tilt")
+            pg.wait_for_function("atlasMap.getPitch() < 1")
+            check(pg.get_attribute("#tilt", "aria-pressed") == "false", "2D after the button")
+            # Show: Today hides the allowed blocks.
+            pg.click(".atlas__show label:has(input[value=today])")
+            check(pg.evaluate("atlasMap.getLayoutProperty('atlas-blocks', 'visibility')") == "none", "Today hides the blocks")
+            # Clicking a lot on the map opens its card.
+            target = recs["b2411"]                 # 907 S Perry, CC1
+            mid = [sum(p[0] for p in target["ring"]) / len(target["ring"]), sum(p[1] for p in target["ring"]) / len(target["ring"])]
+            pg.evaluate(f"atlasMap.jumpTo({{center: {mid}, zoom: 18}})")
+            pg.wait_for_function("atlasMap.loaded()")
+            box = pg.locator("#map").bounding_box()
+            pg.mouse.click(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+            pg.wait_for_selector("#card:not([hidden])")
+            check("907 S Perry St" in pg.inner_text("#card"), "a click on the map opens that lot")
+            check("lower near homes next door" in pg.inner_text("#card"), "907 S Perry: the step-down")
+            # Search: the city's locator finds an address; its lot opens.
+            s = recs["b2418"]
+            sx, sy = [sum(p[i] for p in s["ring"]) / len(s["ring"]) for i in (0, 1)]
+            pg.route("https://services.spokanegis.org/**", lambda route: route.fulfill(
+                status=200, content_type="application/json", headers={"Access-Control-Allow-Origin": "*"},
+                body=json.dumps({"candidates": [{"address": "1503 E 10TH AVE", "score": 100, "location": {"x": sx, "y": sy}}]})))
+            pg.fill("#q", "1503 E 10th")
+            pg.press("#q", "Enter")
+            pg.wait_for_function("document.querySelector('#card h2') && document.querySelector('#card h2').textContent.includes('1503')", timeout=20000)
+            check("1503 E 10th Ave" in pg.inner_text("#found"), "search says what it found")
+            check("lot=b2418" in pg.url, "the address bar holds the lot, to share")
+            # Dark mode repaints from tokens with no errors.
+            problems.clear()
+            pg.evaluate("window.Theme && Theme.set ? Theme.set('dark') : document.documentElement.setAttribute('data-theme','dark'); document.dispatchEvent(new CustomEvent('themechange'))")
+            pg.wait_for_timeout(300)
+            check(not problems, f"dark mode: {problems}")
+        pg.close()
+
+    # Before the first monthly run: no data yet, so zoning only, and a note.
+    shutil.rmtree(os.path.join(site, "data", "capacity"))
+    pg = b.new_page(viewport={"width": 1280, "height": 860})
+    errs = []
+    pg.on("pageerror", lambda e: errs.append(str(e)))
+    wire(pg, site)
+    pg.goto(SITE + "/atlas.html")
+    pg.wait_for_function("window.atlasMap && atlasMap.loaded() && !document.getElementById('hint').hidden")
+    check("on their way" in pg.inner_text("#hint"), "no data yet: says so")
+    check(pg.locator("#totals").is_hidden(), "no data yet: no totals")
+    check(not errs, f"no data yet: {errs}")
+    pg.close()
+    b.close()
+
+shutil.rmtree(site)
+print(f"test_atlas_page: {ok} checks passed")

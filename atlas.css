@@ -1,0 +1,177 @@
+/* The Zoning Atlas (/atlas, issue 298): a full-height map with an intro
+   panel on the left and a lot's card on the right (a sheet on phones).
+   Colors only from brand tokens. */
+
+body.page--atlas {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.atlas { position: relative; flex: 1; min-height: 0; }
+.atlas__map { position: absolute; inset: 0; background: var(--map-bg); }
+.atlas__map .maplibregl-canvas { outline: none; }
+
+.atlas__intro, .atlas__card {
+  position: absolute;
+  top: 16px;
+  z-index: 2;
+  background: var(--surface);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--shadow) 18%, transparent);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.atlas__intro {
+  left: 16px;
+  width: 320px;
+  max-height: calc(100% - 32px);
+  overflow: auto;
+  padding: 14px 16px;
+  border-top: 3px solid var(--accent);
+}
+
+.atlas .kicker { margin-bottom: 6px !important; font-size: var(--fs-xs); }
+.atlas__est {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 5px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  font-size: 10.5px;
+}
+
+.atlas__hed, .atlas__addr {
+  margin: 0 0 6px;
+  font-family: var(--display); font-stretch: var(--display-stretch);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--ls-tight);
+  line-height: 1.12;
+  color: var(--ink);
+}
+.atlas__hed { font-size: 26px; }
+.atlas__addr { font-size: 22px; padding-right: 24px; }
+
+.atlas__dek { margin: 0 0 12px; font-family: var(--deck); font-size: 15px; line-height: 1.4; color: var(--ink-2); }
+
+.atlas__search { display: flex; gap: 6px; margin: 0 0 6px; }
+.atlas__search input {
+  flex: 1;
+  min-width: 0;
+  font: var(--ctl-font);
+  padding: 7px 9px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.atlas__found { margin: 0 0 8px; color: var(--muted); }
+
+.atlas__legend {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.atlas__legend li { display: flex; align-items: center; gap: 8px; }
+.atlas__sw { flex: none; width: 22px; height: 12px; border: 1px solid var(--rule); }
+.atlas__sw--res { background: var(--zone-res); }
+.atlas__sw--cc { background: var(--zone-cc); }
+.atlas__sw--com { background: var(--zone-com); }
+.atlas__sw--dt { background: var(--zone-dt); }
+.atlas__sw--ind { background: var(--zone-ind); }
+.atlas__sw--today { background: var(--ink-2); }
+.atlas__sw--skip { background: var(--layer-nodata); }
+
+.atlas__show { margin: 12px 0 0; border: 0; padding: 0; }
+.atlas__totals { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--rule); }
+.atlas__totals strong, .atlas__big strong, .atlas__bigl strong { color: var(--ink); }
+.atlas__note { margin: 10px 0 0; font-size: var(--fs-xs); color: var(--muted); }
+
+.atlas__tilt {
+  position: absolute;
+  z-index: 2;
+  right: 10px;
+  top: 128px;
+  min-width: 40px;
+  padding: 6px 8px;
+}
+
+.atlas__hint {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 6px 12px;
+  background: var(--ink);
+  color: var(--surface);
+  border-radius: 3px;
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+}
+
+.atlas__card {
+  right: 60px;
+  width: 340px;
+  max-height: calc(100% - 32px);
+  overflow: auto;
+  padding: 14px 18px;
+}
+.atlas__close {
+  position: absolute;
+  right: 10px;
+  top: 6px;
+  border: 0;
+  background: none;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+}
+.atlas__sub { margin: 0 0 12px; color: var(--muted); }
+.atlas__big { margin: 0; font-size: 30px; line-height: 1.05; color: var(--ink); }
+.atlas__big strong { font-weight: 700; }
+.atlas__bigl { margin: 4px 0 12px; }
+.atlas__skip { margin: 0; }
+
+.atlas__rules { width: 100%; border-collapse: collapse; }
+.atlas__rules th, .atlas__rules td { padding: 6px 0; border-top: 1px solid var(--rule); vertical-align: top; text-align: left; }
+.atlas__rules th { width: 40%; padding-right: 8px; font-weight: 400; color: var(--muted); }
+
+.atlas__barl { margin: 12px 0 4px; }
+.atlas__bar { position: relative; height: 10px; background: var(--paper-2); }
+.atlas__bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ink-2); }
+.atlas__bar u { position: absolute; top: -3px; bottom: -3px; border-left: 2px solid var(--link); }
+.atlas__barkey { display: flex; justify-content: space-between; margin: 3px 0 0; font-size: var(--fs-xs); color: var(--muted); }
+.atlas__allowed { color: var(--link); }
+
+.atlas__flags { margin: 10px 0 0; padding-left: 16px; font-size: var(--fs-xs); color: var(--muted); }
+.atlas__fine { margin: 10px 0 0; font-size: var(--fs-xs); color: var(--muted); }
+.atlas__noscript { position: absolute; z-index: 3; left: 16px; bottom: 16px; }
+
+/* Phones: a short intro on top, the card as a sheet at the bottom. */
+@media (max-width: 640px) {
+  .atlas__intro { left: 8px; right: 8px; top: 8px; width: auto; padding: 10px 12px; max-height: 45%; }
+  .atlas__hed { font-size: 20px; margin-bottom: 8px; }
+  .atlas__dek, .atlas__more { display: none; }
+  .atlas__intro:focus-within .atlas__more { display: block; }
+  .atlas__card {
+    left: 0; right: 0; top: auto; bottom: 0;
+    width: auto;
+    max-height: 55%;
+    border-radius: 12px 12px 0 0;
+    border-top: 1px solid var(--rule);
+    box-shadow: none;   /* a full-width shadow over the map made some phones skip drawing the map */
+    padding: 12px 16px;
+  }
+  .atlas__tilt { top: auto; bottom: 36px; right: 10px; }
+  .atlas__hint { bottom: 80px; }
+}
