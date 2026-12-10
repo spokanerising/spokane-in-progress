@@ -10,6 +10,17 @@
   "reason": null,
   "source": "New Duplex 6 Bedroom New Duplex with covered deck, and air conditioning."
  },
+ "02ecdb155deb45863e61": {
+  "at": "2026-12-10",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "name": null,
+  "output": "Construction of a four-story apartment building with 40 homes, surface parking, and site improvements.",
+  "projectName": "Perry District Apartments",
+  "prompt": "3",
+  "raw": "NAME: none\nTEXT: Construction of a four-story apartment building with 40 homes, surface parking, and site improvements.",
+  "reason": null,
+  "source": "Perry District Apartments Construction of a 4-story apartment building (40 units) with surface parking and site improvements."
+ },
  "031d17beabe583227c57": {
   "at": "2026-12-05",
   "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",

@@ -794,6 +794,11 @@
   "since": "2026-01-23",
   "stage": "Complete"
  },
+ "city-b2601077bldc": {
+  "exact": false,
+  "since": "2026-01-23",
+  "stage": "Approved"
+ },
  "city-b2602644bldc": {
   "since": "2026-02-24",
   "stage": "Approved"
@@ -1301,7 +1306,7 @@
  "plat-chebotarev": {
   "exact": true,
   "since": "2026-12-10",
-  "stage": "Under Construction"
+  "stage": "Complete"
  },
  "plat-chernioglo-2nd-addition": {
   "exact": false,
@@ -1361,7 +1366,7 @@
  "plat-emanuel-unit-lot": {
   "exact": true,
   "since": "2026-12-10",
-  "stage": "Under Construction"
+  "stage": "Complete"
  },
  "plat-everett-ave": {
   "exact": false,
@@ -1414,9 +1419,9 @@
   "stage": "Approved"
  },
  "plat-lincoln-street-subdivision": {
-  "exact": false,
-  "since": "2026-01-20",
-  "stage": "Applied"
+  "exact": true,
+  "since": "2026-12-10",
+  "stage": "Under Construction"
  },
  "plat-lincoln-townhomes": {
   "exact": false,
@@ -1519,9 +1524,9 @@
   "stage": "Applied"
  },
  "plat-strong-rd": {
-  "exact": false,
-  "since": "2025-03-10",
-  "stage": "Applied"
+  "exact": true,
+  "since": "2026-12-10",
+  "stage": "Under Construction"
  },
  "plat-sun-on-summit-townhomes": {
   "exact": true,

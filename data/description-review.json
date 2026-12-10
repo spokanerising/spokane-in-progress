@@ -1,5 +1,12 @@
 [
  {
+  "id": "city-b2601077bldc",
+  "name": "Perry District Apartments",
+  "ai": "Construction of a four-story apartment building with 40 homes, surface parking, and site improvements.",
+  "city": "Perry District Apartments Construction of a 4-story apartment building (40 units) with surface parking and site improvements.",
+  "since": "2026-12-10"
+ },
+ {
   "id": "city-b2503883elec",
   "name": "North Foothills Apartments",
   "ai": "A new 36-home apartment building.",
@@ -60,13 +67,6 @@
   "name": "New address for Parcel A on Z25-325BLA House + ADU",
   "ai": "A new house with an ADU.",
   "city": "A new house with an accessory dwelling unit.",
-  "since": "2026-12-07"
- },
- {
-  "id": "monthly-b2601077",
-  "name": "Perry District Apartments",
-  "ai": "Construction of a four-story apartment building with 40 homes, surface parking, and site improvements.",
-  "city": "Construction of a 4-story apartment building (40 units) with surface parking and site improvements.",
   "since": "2026-12-07"
  },
  {

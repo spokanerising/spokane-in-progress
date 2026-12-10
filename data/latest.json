@@ -25,6 +25,36 @@
  ],
  "posts": [
   {
+   "context": "Issued 2 months after its first permit was filed.",
+   "count": 7,
+   "date": "2026-12-10",
+   "detected": true,
+   "homes": 12,
+   "id": "issued:plat-strong-rd:2026-12-10",
+   "kind": "issued",
+   "name": "Strong Rd",
+   "neighborhood": "Five Mile Prairie",
+   "project": "plat-strong-rd",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Seven building permits issued for Strong Rd, 12 homes in Five Mile Prairie."
+  },
+  {
+   "context": "Issued 2 months after its first permit was filed.",
+   "count": 2,
+   "date": "2026-12-10",
+   "detected": true,
+   "homes": 2,
+   "id": "issued:plat-lincoln-street-subdivision:2026-12-10",
+   "kind": "issued",
+   "name": "Lincoln Street Subdivision",
+   "neighborhood": "North Hill",
+   "project": "plat-lincoln-street-subdivision",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Two building permits issued for Lincoln Street Subdivision, two homes in North Hill."
+  },
+  {
    "context": "The map and its totals now use the new number.",
    "date": "2026-12-10",
    "detected": true,
@@ -440,7 +470,7 @@
    "text": "Pre-development conference filed for UDV 1st Ave, 24 homes in East Central."
   },
   {
-   "context": "Issued 5 months after its first permit was filed.",
+   "context": "Issued 5 months after its first permit was filed, faster than the median of 11 months for similar projects (apartment buildings and other larger projects).",
    "date": "2026-11-18",
    "homes": 9,
    "id": "issued:city-b2607616bldc:2026-11-18",
@@ -478,7 +508,7 @@
    "text": "Building permit issued for 4332 W Indian Trail Rd Duplex, two homes in Balboa/South Indian Trail."
   },
   {
-   "context": "Issued 7 months after its first permit was filed.",
+   "context": "Issued 7 months after its first permit was filed, faster than the median of 11 months for similar projects (apartment buildings and other larger projects).",
    "date": "2026-11-16",
    "homes": 22,
    "id": "issued:city-b2604501bldc:2026-11-16",
@@ -1039,7 +1069,7 @@
    "text": "Building permit issued for 6127 N Howard Duplex, two homes in North Hill."
   },
   {
-   "context": "Issued 9 months after its first permit was filed.",
+   "context": "Issued 9 months after its first permit was filed, faster than the median of 11 months for similar projects (apartment buildings and other larger projects).",
    "date": "2026-07-28",
    "homes": 3,
    "id": "issued:city-b2604527bldc:2026-07-28",
@@ -1052,7 +1082,7 @@
    "text": "Building permit issued for 12th Ave basement COU to 4th Unit, three homes in Cliff-Cannon."
   },
   {
-   "context": "Issued 10 months after its first permit was filed.",
+   "context": "Issued 10 months after its first permit was filed, about the same as the median for similar projects (apartment buildings and other larger projects).",
    "date": "2026-07-28",
    "homes": 20,
    "id": "issued:city-b25m0094pdev:2026-07-28",
@@ -1251,10 +1281,11 @@
    "kind": "filed",
    "name": "8514 N Orchard Ct Duplex",
    "neighborhood": "Five Mile Prairie",
+   "of": 2,
    "project": "city-b2609463bldr",
    "source": "city",
    "stage": "Under Construction",
-   "text": "Building permit filed for 8514 N Orchard Ct Duplex, two homes in Five Mile Prairie."
+   "text": "First of two building permits filed for 8514 N Orchard Ct Duplex, two homes in Five Mile Prairie."
   },
   {
    "date": "2026-06-21",
@@ -1948,7 +1979,7 @@
   },
   {
    "date": "2026-04-02",
-   "homes": 2,
+   "homes": 1,
    "id": "filed:plat-minnehaha-park-homes:2026-04-02",
    "kind": "filed",
    "name": "Minnehaha Park Homes",
@@ -1956,7 +1987,7 @@
    "project": "plat-minnehaha-park-homes",
    "source": "city",
    "stage": "Applied",
-   "text": "Building permit filed for Minnehaha Park Homes, two homes in Minnehaha."
+   "text": "Building permit filed for Minnehaha Park Homes, one home in Minnehaha."
   },
   {
    "date": "2026-04-02",
@@ -2388,7 +2419,7 @@
    "text": "Building permit filed for Cancer Can’t Lodge, 20 homes in West Central."
   },
   {
-   "context": "Issued 10 months after its first permit was filed.",
+   "context": "Issued 10 months after its first permit was filed, about the same as the median for similar projects (apartment buildings and other larger projects).",
    "date": "2026-02-13",
    "homes": 48,
    "id": "issued:city-b25m0032pdev:2026-02-13",
@@ -2411,23 +2442,6 @@
    "source": "city",
    "stage": "Complete",
    "text": "Building permit filed for 3164 E 10th Ave Multifamily, eight homes in East Central."
-  },
-  {
-   "date": "2026-02-12",
-   "headline": "Apartments planned in Spokane's Perry District",
-   "id": "news:https://spokanejournal.com/articles/17981-four-story-apartment-building-planned-for-perry-district",
-   "kind": "news",
-   "link": "https://www.spokanejournal.com/articles/17981-four-story-apartment-building-planned-for-perry-district",
-   "names": [
-    "Perry District Apartments"
-   ],
-   "outlet": "Spokane Journal of Business",
-   "photo": "https://www.spokanejournal.com/ext/resources/2026/02/09/PerryApartments.jpg?height=635&t=1770883276&width=1200",
-   "projects": [
-    "monthly-b2601077"
-   ],
-   "source": "news",
-   "url": "https://spokanejournal.com/articles/17981-four-story-apartment-building-planned-for-perry-district"
   },
   {
    "date": "2026-02-12",
@@ -2602,6 +2616,18 @@
    "source": "city",
    "stage": "Pre-Application",
    "text": "Pre-development conference filed for Cleveland Townhomes, 19 homes in Logan."
+  },
+  {
+   "date": "2026-01-23",
+   "homes": 40,
+   "id": "filed:city-b2601077bldc:2026-01-23",
+   "kind": "filed",
+   "name": "Perry District Apartments",
+   "neighborhood": "East Central",
+   "project": "city-b2601077bldc",
+   "source": "city",
+   "stage": "Approved",
+   "text": "Building permit filed for Perry District Apartments, 40 homes in East Central."
   },
   {
    "date": "2026-01-23",
@@ -3027,6 +3053,12 @@
    "neighborhood": "Logan",
    "stage": "Complete"
   },
+  "city-b2601077bldc": {
+   "homes": 40,
+   "name": "Perry District Apartments",
+   "neighborhood": "East Central",
+   "stage": "Approved"
+  },
   "city-b2602760bldr": {
    "homes": 2,
    "name": "380 E 8th Ave Duplex",
@@ -3436,71 +3468,65 @@
    "neighborhood": "Logan",
    "stage": "Approved"
   },
-  "monthly-b2601077": {
-   "homes": 40,
-   "name": "Perry District Apartments",
-   "neighborhood": "East Central",
-   "stage": "Approved"
-  },
   "plat-15th-avenue": {
-   "homes": 2,
+   "homes": 1,
    "name": "15th Avenue",
    "neighborhood": "Lincoln Heights",
    "stage": "Approved"
   },
   "plat-ah-land": {
-   "homes": 2,
+   "homes": 1,
    "name": "1728 W Buckeye Ave",
    "neighborhood": "Emerson/Garfield",
    "stage": "Applied"
   },
   "plat-ah-land-sp": {
-   "homes": 2,
+   "homes": 1,
    "name": "1729 W Grace Ave",
    "neighborhood": "Emerson/Garfield",
    "stage": "Applied"
   },
   "plat-baldwin-and-regal": {
-   "homes": 3,
+   "homes": 2,
    "name": "2901 E Baldwin Ave",
    "neighborhood": "Chief Garry Park",
    "stage": "Under Construction"
   },
   "plat-bond": {
-   "homes": 2,
+   "homes": 1,
    "name": "1215 E Christmas Tree Ln",
    "neighborhood": "Rockwood",
    "stage": "Approved"
   },
   "plat-chebotarev": {
-   "homes": 2,
+   "homes": 1,
    "name": "6206 N Smith St",
    "neighborhood": "Hillyard",
-   "stage": "Under Construction"
+   "stage": "Complete"
   },
   "plat-cornerstone": {
-   "homes": 2,
+   "homes": 1,
    "name": "1324 W Dalton Ave",
    "neighborhood": "Emerson/Garfield",
    "stage": "Applied"
   },
   "plat-courtland-avenue": {
-   "homes": 2,
+   "homes": 1,
    "name": "Courtland Avenue",
    "neighborhood": "Bemiss",
    "stage": "Approved"
   },
   "plat-dziubenko": {
-   "homes": 2,
+   "homes": 1,
    "name": "3986 S Trainor Rd",
    "neighborhood": "Grandview/Thorpe",
    "stage": "Applied"
   },
   "plat-emanuel-unit-lot": {
-   "homes": 2,
+   "homes": 1,
    "name": "Emanuel Unit Lot",
    "neighborhood": "Lincoln Heights",
-   "stage": "Under Construction"
+   "stage": "Complete"
   },
   "plat-greeley-27th-avenue": {
    "homes": 5,
@@ -3509,31 +3535,37 @@
    "stage": "Under Construction"
   },
   "plat-kahrimanovic": {
-   "homes": 2,
+   "homes": 1,
    "name": "4216 E 23rd Ave",
    "neighborhood": "Lincoln Heights",
    "stage": "Under Construction"
   },
   "plat-lincoln-sinto": {
-   "homes": 2,
+   "homes": 1,
    "name": "1404 N Lincoln St",
    "neighborhood": "Emerson/Garfield",
    "stage": "Approved"
   },
-  "plat-locarno": {
+  "plat-lincoln-street-subdivision": {
    "homes": 2,
+   "name": "Lincoln Street Subdivision",
+   "neighborhood": "North Hill",
+   "stage": "Under Construction"
+  },
+  "plat-locarno": {
+   "homes": 1,
    "name": "1203 S Crestline St",
    "neighborhood": "Lincoln Heights",
    "stage": "Applied"
   },
   "plat-minnehaha-park-homes": {
-   "homes": 2,
+   "homes": 1,
    "name": "Minnehaha Park Homes",
    "neighborhood": "Minnehaha",
    "stage": "Applied"
   },
   "plat-palazzo-addition": {
-   "homes": 2,
+   "homes": 1,
    "name": "1707 N Stone St",
    "neighborhood": "Chief Garry Park",
    "stage": "Applied"
@@ -3545,7 +3577,7 @@
    "stage": "Under Construction"
   },
   "plat-siaz": {
-   "homes": 2,
+   "homes": 1,
    "name": "1107 S Greene St",
    "neighborhood": "Lincoln Heights",
    "stage": "Approved"
@@ -3556,8 +3588,14 @@
    "neighborhood": "West Central",
    "stage": "Approved"
   },
+  "plat-strong-rd": {
+   "homes": 12,
+   "name": "Strong Rd",
+   "neighborhood": "Five Mile Prairie",
+   "stage": "Under Construction"
+  },
   "plat-wolf": {
-   "homes": 2,
+   "homes": 1,
    "name": "1611 N Adams St",
    "neighborhood": "West Central",
    "stage": "Applied"
@@ -3570,14 +3608,14 @@
   "filed": 12,
   "finished": 50,
   "from": "2026-11-13",
-  "permitted": 33,
+  "permitted": 47,
   "proposals": 3,
   "stories": 3
  },
  "week": {
   "filed": [
    {
-    "homes": 198,
+    "homes": 238,
     "month": "2026-01"
    },
    {
@@ -3589,7 +3627,7 @@
     "month": "2026-03"
    },
    {
-    "homes": 106,
+    "homes": 105,
     "month": "2026-04"
    },
    {
@@ -3627,9 +3665,9 @@
   ],
   "finished": 50,
   "from": "2026-12-04",
-  "permitted": 0,
+  "permitted": 14,
   "proposals": 1,
-  "sentence": "November’s 52 homes filed is below the monthly average of 90 since January.",
+  "sentence": "November’s 52 homes filed is below the monthly average of 94 since January.",
   "to": "2026-12-10"
  }
 }

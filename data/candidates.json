@@ -20,6 +20,24 @@
   "unsure": []
  },
  {
+  "key": "EDIT-2026-12-20261205T084353Z-MONTHLY-B2601077-0152CE",
+  "kind": "orphan",
+  "source": "no project has that id, and the edit lists no permit numbers, so it changes nothing on the map",
+  "permits": [],
+  "name": "Edit for \"monthly-b2601077\"",
+  "address": "",
+  "units": null,
+  "estCost": null,
+  "date": "2026-12-05",
+  "status": "",
+  "description": "Added from the permit list (monthly permit report (PDEV-MFTEs, as of 2026-03-01))",
+  "parcelId": "",
+  "reportUrl": "",
+  "url": "https://github.com/spokanerising/spokane-in-progress/blob/main/data/edits/2026/12/20261205T084353Z-monthly-b2601077-0152ce.json",
+  "confidence": "hand",
+  "unsure": []
+ },
+ {
   "key": "EDIT-2026-12-20261204T021953Z-PLAT-YORK-DUPLEXES-71D462",
   "kind": "orphan",
   "source": "no project has that id, and the edit lists no permit numbers, so it changes nothing on the map",
@@ -429,6 +447,41 @@
   "url": "",
   "confidence": "hand",
   "unsure": []
+ },
+ {
+  "key": "B25M0019PDEV",
+  "source": "monthly permit report (PDEV-MFTEs, as of 2026-03-01)",
+  "permits": [
+   "B25M0019PDEV"
+  ],
+  "name": "Perry District Multi-Family",
+  "address": "1207 E Newark Ave",
+  "units": 43,
+  "estCost": null,
+  "date": "2026-03-01",
+  "status": "Pre-Application",
+  "description": "Perry District Multi-Family Demolition of existing structures on 3 parcels, construction of a 4-story apartment building (43 units) with surface parking and site improvements.",
+  "parcelId": "",
+  "reportUrl": "",
+  "url": "",
+  "neighborhood": "",
+  "projectType": "",
+  "onCityMap": false,
+  "stories": 4,
+  "lat": 47.649271,
+  "lng": -117.392426,
+  "found": [
+   {
+    "label": "Pin from the address"
+   },
+   {
+    "label": "Read on the city's permit portal (2026-12-03)"
+   }
+  ],
+  "confidence": "likely",
+  "unsure": [
+   "no parcel"
+  ]
  },
  {
   "key": "B23M0148PDEV",

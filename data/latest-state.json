@@ -2,6 +2,34 @@
  "held": [],
  "log": [
   {
+   "count": 7,
+   "date": "2026-12-10",
+   "detected": true,
+   "homes": 12,
+   "id": "issued:plat-strong-rd:2026-12-10",
+   "kind": "issued",
+   "name": "Strong Rd",
+   "neighborhood": "Five Mile Prairie",
+   "project": "plat-strong-rd",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Seven building permits issued for Strong Rd, 12 homes in Five Mile Prairie."
+  },
+  {
+   "count": 2,
+   "date": "2026-12-10",
+   "detected": true,
+   "homes": 2,
+   "id": "issued:plat-lincoln-street-subdivision:2026-12-10",
+   "kind": "issued",
+   "name": "Lincoln Street Subdivision",
+   "neighborhood": "North Hill",
+   "project": "plat-lincoln-street-subdivision",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Two building permits issued for Lincoln Street Subdivision, two homes in North Hill."
+  },
+  {
    "date": "2026-12-10",
    "detected": true,
    "from": 1,
@@ -296,7 +324,112 @@
    "text": "Construction finished on 6206 N Smith St, one home in Hillyard."
   }
  ],
- "pending": {},
+ "pending": {
+  "plat-15th-avenue": {
+   "units": {
+    "seen": "2026-12-10",
+    "value": 1
+   }
+  },
+  "plat-ah-land": {
+   "units": {
+    "seen": "2026-12-10",
+    "value": 1
+   }
+  },
+  "plat-ah-land-sp": {
+   "units": {
+    "seen": "2026-12-10",
+    "value": 1
+   }
+  },
+  "plat-bond": {
+   "units": {
+    "seen": "2026-12-10",
+    "value": 1
+   }
+  },
+  "plat-chebotarev": {
+   "status": {
+    "seen": "2026-12-10",
+    "value": "Complete"
+   },
+   "units": {
+    "seen": "2026-12-10",
+    "value": 1
+   }
+  },
+  "plat-cornerstone": {
+   "units": {
+    "seen": "2026-12-10",
+    "value": 1
+   }
+  },
+  "plat-courtland-avenue": {
+   "units": {
+    "seen": "2026-12-10",
+    "value": 1
+   }
+  },
+  "plat-dziubenko": {
+   "units": {
+    "seen": "2026-12-10",
+    "value": 1
+   }
+  },
+  "plat-emanuel-unit-lot": {
+   "status": {
+    "seen": "2026-12-10",
+    "value": "Complete"
+   },
+   "units": {
+    "seen": "2026-12-10",
+    "value": 1
+   }
+  },
+  "plat-kahrimanovic": {
+   "units": {
+    "seen": "2026-12-10",
+    "value": 1
+   }
+  },
+  "plat-lincoln-sinto": {
+   "units": {
+    "seen": "2026-12-10",
+    "value": 1
+   }
+  },
+  "plat-locarno": {
+   "units": {
+    "seen": "2026-12-10",
+    "value": 1
+   }
+  },
+  "plat-minnehaha-park-homes": {
+   "units": {
+    "seen": "2026-12-10",
+    "value": 1
+   }
+  },
+  "plat-palazzo-addition": {
+   "units": {
+    "seen": "2026-12-10",
+    "value": 1
+   }
+  },
+  "plat-siaz": {
+   "units": {
+    "seen": "2026-12-10",
+    "value": 1
+   }
+  },
+  "plat-wolf": {
+   "units": {
+    "seen": "2026-12-10",
+    "value": 1
+   }
+  }
+ },
  "since": "2026-12-06",
  "snapshot": {
   "city-b21m0114pdev": {
@@ -1717,6 +1850,15 @@
    "status": "Complete",
    "units": 2
   },
+  "city-b2601077bldc": {
+   "docs": [],
+   "permits": {
+    "B2601077BLDC": "Issued"
+   },
+   "stalledFrom": "",
+   "status": "Approved",
+   "units": 40
+  },
   "city-b2602687bldr": {
    "docs": [],
    "permits": {
@@ -2463,7 +2605,7 @@
    },
    "stalledFrom": "",
    "status": "Under Construction",
-   "units": 3
+   "units": 2
   },
   "plat-bond": {
    "docs": [],
@@ -2509,7 +2651,7 @@
    },
    "stalledFrom": "",
    "status": "Under Construction",
-   "units": 6
+   "units": 5
   },
   "plat-courtland-avenue": {
    "docs": [],
@@ -2539,7 +2681,7 @@
    },
    "stalledFrom": "",
    "status": "Under Construction",
-   "units": 4
+   "units": 3
   },
   "plat-dziubenko": {
    "docs": [],
@@ -2569,7 +2711,7 @@
    "permits": {},
    "stalledFrom": "",
    "status": "Applied",
-   "units": 4
+   "units": 3
   },
   "plat-greeley-27th-avenue": {
    "docs": [],
@@ -2588,7 +2730,7 @@
    "permits": {},
    "stalledFrom": "",
    "status": "Applied",
-   "units": 8
+   "units": 7
   },
   "plat-kahrimanovic": {
    "docs": [],
@@ -2622,9 +2764,12 @@
   },
   "plat-lincoln-street-subdivision": {
    "docs": [],
-   "permits": {},
+   "permits": {
+    "B2615287BLDR": "Issued",
+    "B2615288BLDR": "Issued"
+   },
    "stalledFrom": "",
-   "status": "Applied",
+   "status": "Under Construction",
    "units": 2
   },
   "plat-lincoln-way": {
@@ -2634,7 +2779,7 @@
    },
    "stalledFrom": "",
    "status": "Under Construction",
-   "units": 9
+   "units": 8
   },
   "plat-locarno": {
    "docs": [
@@ -2765,13 +2910,22 @@
    "permits": {},
    "stalledFrom": "",
    "status": "Applied",
-   "units": 12
+   "units": 11
   },
   "plat-strong-rd": {
    "docs": [],
-   "permits": {},
+   "permits": {
+    "B2614630BLDR": "Issued",
+    "B2614631BLDR": "Issued",
+    "B2614677BLDR": "Issued",
+    "B2614678BLDR": "Issued",
+    "B2614679BLDR": "Issued",
+    "B2614680BLDR": "Issued",
+    "B2616801BLDR": "Issued",
+    "B2618074BLDR": "Plan Review Approved"
+   },
    "stalledFrom": "",
-   "status": "Applied",
+   "status": "Under Construction",
    "units": 12
   },
   "plat-sun-on-summit-townhomes": {

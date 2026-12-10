@@ -2,8 +2,10 @@
 
 What the Latest page (issue 242) would show for the last 30 days. Nothing on the site reads this yet.
 
-Watching since 2026-12-06. 36 posts.
+Watching since 2026-12-06. 38 posts.
 
+- 2026-12-10 (noticed) · issued · Seven building permits issued for Strong Rd, 12 homes in Five Mile Prairie.
+- 2026-12-10 (noticed) · issued · Two building permits issued for Lincoln Street Subdivision, two homes in North Hill.
 - 2026-12-10 (noticed) · homes · The city’s records now show two homes for 1611 N Adams St in West Central, up from one.
 - 2026-12-10 (noticed) · homes · The city’s records now show two homes for 1107 S Greene St in Lincoln Heights, up from one.
 - 2026-12-10 (noticed) · homes · The city’s records now show two homes for 1707 N Stone St in Chief Garry Park, up from one.
