@@ -17,7 +17,7 @@
   "2024": 174.372,
   "2025": 178.705
  },
- "fetched": "2026-12-08",
+ "fetched": "2026-12-10",
  "households": {
   "2010": {
    "boise": 87225,
@@ -1229,9 +1229,75 @@
    "spokane": 221804,
    "tacoma": 218098,
    "vancouver": 184860
+  },
+  "2020": {
+   "boise": 236033,
+   "eugene": 178542,
+   "missoula": 74449,
+   "reno": 265001,
+   "seattle": 740675,
+   "slc": 200719,
+   "spokane": 229175,
+   "tacoma": 220182,
+   "vancouver": 191267
+  },
+  "2021": {
+   "boise": 238202,
+   "eugene": 180220,
+   "missoula": 75483,
+   "reno": 270124,
+   "seattle": 733750,
+   "slc": 201169,
+   "spokane": 230488,
+   "tacoma": 220357,
+   "vancouver": 193467
+  },
+  "2022": {
+   "boise": 237416,
+   "eugene": 182215,
+   "missoula": 76873,
+   "reno": 273277,
+   "seattle": 749545,
+   "slc": 208818,
+   "spokane": 230603,
+   "tacoma": 221263,
+   "vancouver": 194899
+  },
+  "2023": {
+   "boise": 236297,
+   "eugene": 178794,
+   "missoula": 77573,
+   "reno": 275768,
+   "seattle": 759395,
+   "slc": 212428,
+   "spokane": 229957,
+   "tacoma": 224965,
+   "vancouver": 197517
+  },
+  "2024": {
+   "boise": 237730,
+   "eugene": 178772,
+   "missoula": 78185,
+   "reno": 280646,
+   "seattle": 773205,
+   "slc": 217834,
+   "spokane": 230288,
+   "tacoma": 227909,
+   "vancouver": 198595
+  },
+  "2025": {
+   "boise": 238429,
+   "eugene": 178618,
+   "missoula": 78903,
+   "reno": 283621,
+   "seattle": 784777,
+   "slc": 218428,
+   "spokane": 230783,
+   "tacoma": 229816,
+   "vancouver": 199698
   }
  },
- "populationVintage": 2026,
+ "populationVintage": 2025,
  "rent": {
   "2010": [
    685,
