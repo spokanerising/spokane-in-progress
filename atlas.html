@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zoning Atlas — Spokane in Progress</title>
+<meta name="description" content="What Spokane’s zoning code allows on every city lot: height, setbacks, floor area, and a rough count of homes, drawn in 3D beside the buildings standing today.">
+<link rel="canonical" href="https://projects.spokanerising.com/atlas">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spokane in Progress">
+<meta property="og:url" content="https://projects.spokanerising.com/atlas">
+<meta property="og:title" content="Zoning Atlas · Spokane in Progress">
+<meta property="og:description" content="What Spokane’s zoning code allows on every city lot: height, setbacks, floor area, and a rough count of homes, drawn in 3D beside the buildings standing today.">
+<meta property="og:image" content="https://projects.spokanerising.com/og-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spokane in Progress: a map of Spokane with every tracked housing project as a dot, colored by stage.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://projects.spokanerising.com/og-card.png">
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Spokane">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#126781">
+<script id="theme-boot">try{if(/^(light|dark)$/.test(localStorage.getItem("theme")))document.documentElement.dataset.theme=localStorage.getItem("theme")}catch(e){}document.documentElement.classList.add("vt-wait");setTimeout(function(){document.documentElement.classList.remove("vt-wait")},800);addEventListener("pagereveal",function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p&&p.catch(function(){})})});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&r.name==="InvalidStateError"&&/^Transition was/.test(r.message))e.preventDefault()})</script>
+<link rel="preload" href="/vendor/fonts-5.3.0-sip1/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/vendor/fonts-5.3.0-sip1/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link href="/vendor/fonts-5.3.0-sip1/fonts.css" rel="stylesheet">
+<link href="brand.css" rel="stylesheet">
+<link href="styles.css" rel="stylesheet">
+<link href="/vendor/maplibre-gl-4.7.1/maplibre-gl.css" rel="stylesheet">
+<link href="atlas.css" rel="stylesheet">
+</head>
+<body class="page page--atlas">
+
+<header class="masthead masthead--page">
+  <div class="masthead__page">
+    <div class="lockup lockup--page">
+      <a class="lockup__logo" href="https://spokanerising.com"><img class="lockup__img" src="brand/logo-primary.svg" alt="Spokane Rising" width="42" height="42"></a>
+      <a class="masthead__home" href="./">
+        <span class="masthead__title">Spokane <em>in Progress</em></span>
+      </a>
+    </div>
+    <nav class="pagenav" aria-label="Site">
+      <a href="./">Map</a>
+      <a href="/latest">Latest</a>
+      <a href="/stats">Stats</a>
+      <a href="/about">About</a>
+      <a href="/glossary">Glossary</a>
+    </nav>
+  </div>
+</header>
+
+<main class="atlas">
+  <div class="atlas__map" id="map" role="region" aria-label="Map of what zoning allows on each lot"></div>
+
+  <section class="atlas__intro" id="intro">
+    <p class="kicker">Zoning Atlas <span class="atlas__est">Estimate</span></p>
+    <h1 class="atlas__hed">What zoning allows</h1>
+    <p class="atlas__dek">Each pale block is the most building Spokane’s zoning code allows on a lot. Dark shapes are the buildings standing today. Tap a lot for the numbers.</p>
+    <form class="atlas__search" id="search" role="search">
+      <label class="visually-hidden" for="q">Find an address</label>
+      <input id="q" type="search" placeholder="Find an address" autocomplete="off" enterkeyhint="search">
+      <button type="submit" class="button">Go</button>
+    </form>
+    <p class="atlas__found" id="found" role="status" hidden></p>
+    <div class="atlas__more" id="more">
+      <ul class="atlas__legend" id="legend" aria-label="Zones"></ul>
+      <fieldset class="seg atlas__show">
+        <legend class="visually-hidden">Show</legend>
+        <label><input type="radio" name="show" value="both" checked><span>Both</span></label>
+        <label><input type="radio" name="show" value="allowed"><span>Allowed</span></label>
+        <label><input type="radio" name="show" value="today"><span>Today</span></label>
+      </fieldset>
+      <p class="atlas__totals" id="totals" hidden></p>
+      <p class="atlas__note">An estimate from the city’s zoning code and county parcel lines, not a legal finding. <a href="/about#h-atlas">How it works</a>.</p>
+    </div>
+  </section>
+
+  <button type="button" class="atlas__tilt button" id="tilt" aria-pressed="false">3D</button>
+  <p class="atlas__hint" id="hint" role="status" hidden>Zoom in to see each lot</p>
+
+  <aside class="atlas__card" id="card" aria-live="polite" hidden></aside>
+  <noscript><p class="atlas__noscript">The Zoning Atlas needs JavaScript.</p></noscript>
+</main>
+
+<!-- Phones (issue #45): the app's tab bar. Hidden on wider screens. -->
+<nav class="tabbar" aria-label="Sections">
+  <a class="tabbar__tab" href="/" data-tab="map"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 6.5 9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5L3.5 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span>Map</span></a>
+  <a class="tabbar__tab" href="/?view=list" data-tab="list"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 6.5H20M8.5 12H20M8.5 17.5H20"/><circle cx="4.5" cy="6.5" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17.5" r="1"/></svg><span>List</span></a>
+  <a class="tabbar__tab" href="/latest" data-tab="latest"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12.5h7M7 16h4"/></svg><span>Latest</span></a>
+  <a class="tabbar__tab" href="/stats" data-tab="stats"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 20.5h17"/><path d="M6 20V12h3v8M10.5 20V5h3v15M15 20V9h3v11"/></svg><span>Stats</span></a>
+  <a class="tabbar__tab" href="/about" data-tab="about"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.6v.1"/></svg><span>About</span></a>
+</nav>
+
+<script src="/theme.js"></script>
+<!-- Cloudflare Web Analytics (cookieless, issue 100). One beacon per page: keep the Pages project's automatic setup off. -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0d8e55f3e15f4e3d9fef71d949e24dc5", "spa": true}'></script>
+<script src="/oops.js"></script>
+<script src="/vendor/maplibre-gl-4.7.1/maplibre-gl.js"></script>
+<script src="/atlas.js"></script>
+<script src="/install.js"></script>
+</body>
+</html>

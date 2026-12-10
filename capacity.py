@@ -270,7 +270,7 @@ def envelope(lot, grid, rules, data, bonus=False):
     tops = floor_tops(rules, data)
     if rules.get("heightFt") is None:
         flags.append(f"no height limit; drawn at {len(tops)} floors")
-    floors = []
+    floors, stepped_in, stepped_down = [], False, False
     for top in tops:
         ring = base
         if plane and top > plane["startFt"]:
@@ -278,11 +278,14 @@ def envelope(lot, grid, rules, data, bonus=False):
             for e in E:
                 if e["kind"] == "side" and ring:
                     ring = clip(ring, e["a"], e["nin"], e["setback"] + extra)
+                    stepped_in = True
         if trans and t_edges and top > trans["startFt"]:
             need = (top - trans["startFt"]) * trans["run"] / trans["rise"] * FT
+            before = area(ring)
             for a, nout in t_edges:
                 if ring:
                     ring = clip(ring, a, nout, need)
+            stepped_down = stepped_down or not ring or area(ring) < before - 0.05
         if not ring:
             break
         floors.append((top, ring))
@@ -318,6 +321,10 @@ def envelope(lot, grid, rules, data, bonus=False):
         "floorAreaSqFt": round(total_sqm * SQFT),
         "homes": homes,
         "coverMax": round(min(1.0, cover), 2),
+        "setbacksFt": {k: max(round(e["setback"] / FT) for e in E if e["kind"] == k)
+                       for k in ("front", "side", "streetSide", "rear") if any(e["kind"] == k for e in E)},
+        "stepIn": stepped_in,
+        "stepDown": stepped_down,
         "bonus": bool(bonus and rules.get("coverageBonus")),
         "blocks": blocks,
         "flags": flags,
@@ -376,6 +383,8 @@ def compute(parcels, zones, buildings=(), bonus_areas=(), data=None):
         today = sum(a for c, a in bgrid.near(bbox(lot["ring"])) if inside(c, lot["ring"]))
         rec["coverToday"] = round(min(1.0, today / area(lot["ring"])), 3)
         rules = lot["label"] and zoning_rules.resolve(lot["label"], lot["center"], data)
+        if rules:
+            rec.update(zoneName=rules.get("name"), limitFt=rules.get("heightFt"), cite=(rules.get("cite") or {}).get("all"))
         if not rules or not rules.get("modeled", True):
             rec["skip"] = "outside the city's zoning" if not lot["label"] else rules and rules.get("why") or "zone not modeled"
         elif lot["zone"] in ("RA", "R1", "R2") and area(lot["ring"]) > SKIP_LARGE_R_SQM:
@@ -477,8 +486,8 @@ def unpack_ring(flat, corner):
     return ring
 
 
-KEEP = ("id", "addr", "label", "skip", "lotSqFt", "footprintSqFt", "floors", "heightFt",
-        "floorAreaSqFt", "homes", "coverMax", "coverToday", "bonus", "flags")
+KEEP = ("id", "addr", "label", "zoneName", "skip", "lotSqFt", "footprintSqFt", "floors", "heightFt", "limitFt",
+        "floorAreaSqFt", "homes", "coverMax", "coverToday", "bonus", "setbacksFt", "stepIn", "stepDown", "cite", "flags")
 
 
 def pack(rec, corner):

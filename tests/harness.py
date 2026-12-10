@@ -61,7 +61,7 @@ SITE_FILES = ["index.html", "brand.css", "stages.js", "about.html", "stats.html"
               "install.js", "sw.js", "oops.js", "chartdata.js", "chart-builder.js", "theme.js", "page.js", "page.css", "suggest.js",
               "notfound.js", "chart-notes-editor.js", "text-editor.js", "latest.html", "latest.js",
               "wrapped.html", "wrapped.js", "wrapped.css",
-              "wrapped-promo.js", "wrapped-promo.css"]
+              "wrapped-promo.js", "wrapped-promo.css", "atlas.html", "atlas.js", "atlas.css"]
 
 
 def make_site(with_facts=True):

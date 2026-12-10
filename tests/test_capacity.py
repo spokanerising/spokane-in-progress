@@ -122,6 +122,10 @@ check(12000 < r["floorAreaSqFt"] < 16000 and r["floors"] == 4, f"1503 E 10th: {r
 check(0 < r["coverToday"] < 0.3, "1503 E 10th: buildings cover a little of it today")
 r = recs["b2411"]                                  # 907 S Perry, CC1 neighbourhood centre
 check(r["label"] == "CC1-NC" and r["floors"] == 5, "907 S Perry: 55 ft is five floors")
+check(r["limitFt"] == 55 and r["zoneName"] == "Center and Corridor 1" and r["cite"] == "17C.122.200", "907 S Perry: the card's zone facts")
+check(r["stepDown"] and not r["stepIn"], "907 S Perry: steps down toward the R1 lots behind it")
+r = recs["b2418"]
+check(r["setbacksFt"] == {"front": 10, "side": 5, "rear": 15} and r["stepIn"] and not r["stepDown"], "1503 E 10th: R1 setbacks and the angled plane")
 for x in done:
     check(x["floorAreaSqFt"] >= 0 and x["footprintSqFt"] <= x["lotSqFt"] + 1, f"{x['id']}: footprint within the lot")
     check(all(b["top"] > b["base"] for b in x["blocks"]), f"{x['id']}: blocks stack upward")
