@@ -41,6 +41,7 @@
     ["parking", "Parking stalls", "int", (p) => digits(fieldValue(p, "Parking stalls")), "The building"],
     ["estCost", "Estimated cost ($)", "int", (p) => digits(fieldValue(p, "Estimated cost")), "The building"],
     ["projectType", "Type (as you'd describe it)", "text", (p) => p.projectType, "The building"],
+    ["reformSet", "Enabled by zoning reform", "reform", (p) => p.reformSet || "", "The building"],
     ["developer", "Developer", "text", (p) => fieldValue(p, "Developer"), "Who's behind it"],
     ["architect", "Architect", "text", (p) => fieldValue(p, "Architect"), "Who's behind it"],
     ["permitUrl", "Permit application link", "url", (p) => fieldValue(p, "Permit application"), "Links"],
@@ -395,6 +396,10 @@
     if (type === "stage") {
       const names = App.stages().map((s) => s.name);
       return `<select id="${id}" name="${key}">${names.map((n) => `<option${n === value ? " selected" : ""}>${esc(n)}</option>`).join("")}</select>`;
+    }
+    if (type === "reform") {
+      const auto = p && "reformEnabled" in p ? (p.reformEnabled ? "yes" : "no") : "not tested";
+      return `<select id="${id}" name="${key}">${[["", `Automatic (${auto})`], ["yes", "Yes"], ["no", "No"]].map(([v, l]) => `<option value="${v}"${v === value ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>`;
     }
     if (type === "permission") {
       return `<select id="${id}" name="${key}">${PERMISSIONS.map(([v, l]) => `<option value="${v}"${v === value ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>`;

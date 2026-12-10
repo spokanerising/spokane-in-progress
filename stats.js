@@ -1489,7 +1489,7 @@ function paintNotes(id) {
 // scatter, Census tracts, pace, peers) get no remix.
 const REMIX = {
   flow: "by=stage&split=none", type: "by=type", middle: "by=type&split=none", size: "by=size",
-  zone: "by=zone", desig: "by=area", incentives: "by=incentive", quarter: "by=quarter",
+  zone: "by=zone", desig: "by=area", incentives: "by=incentive", quarter: "by=quarter", reform: "by=reform",
 };
 function remixUrl(id) {
   const base = id === "hood" ? (VIEW.place === "district" ? "by=district" : VIEW.hoodAll ? "n=all" : "") : REMIX[id];
@@ -1796,11 +1796,103 @@ function drawMix(report, year, span) {
   chartTools("mix");
 }
 
+// Enabled by zoning reform (issue 295): homes with a building permit in
+// projects first filed since the 2022 pilot, split by whether the zoning code
+// of July 2022 would have allowed them (reform.py writes reformEnabled).
+// Only Approved, Under Construction and Complete count, so the Stalled switch
+// doesn't change it.
+const PERMITTED = ["Approved", "Under Construction", "Complete"];
+const REFORM = [
+  { key: "enabled", label: "Enabled by zoning reform", label_: true, css: "var(--chart)", ink: "var(--paper)", svg: () => CHART },
+  { key: "allowed", label: "Allowed under the old rules too", css: "color-mix(in srgb, var(--chart) 22%, var(--paper))", ink: "var(--ink)", svg: () => mixColor(CHART, PAPER, 0.22) },
+];
+const REFORM_RULES = [
+  { key: "type", label: "Building type", long: "A building type the old zone banned", detail: "Duplexes and larger in RSF; 3+ homes in a building in RTF; more than 2 attached houses in RSF, or 8 in RTF" },
+  { key: "height", label: "Height", long: "Taller than the old 35-foot limit", detail: "Buildings of 4 or more stories in RSF, RTF or RMF" },
+  { key: "density", label: "Density", long: "More homes per acre than the old cap", detail: "10 an acre in RSF, 20 in RTF, 30 in RMF" },
+];
+// The numbers, for Stats and its tests: homes with a building permit since the pilot, and those enabled.
+function reformCounts(list) {
+  const tested = list.filter((p) => PERMITTED.includes(p.status) && typeof p.reformEnabled === "boolean");
+  const enabled = tested.filter((p) => p.reformEnabled);
+  const year = (p) => firstFiled(p).slice(0, 4);
+  const years = [...new Set(tested.map(year))].filter(Boolean).sort();
+  const firstRule = (p) => (p.reformRules || [])[0] || "";
+  return {
+    homes: sumUnits(tested), enabled: sumUnits(enabled),
+    complete: sumUnits(enabled.filter((p) => p.status === "Complete")),
+    years: years.map((y) => {
+      const e = sumUnits(enabled.filter((p) => year(p) === y)), t = sumUnits(tested.filter((p) => year(p) === y));
+      return { year: y, parts: [e, t - e], total: t };
+    }).filter((r) => r.total > 0),
+    rules: REFORM_RULES.map((r) => ({ ...r, homes: sumUnits(enabled.filter((p) => firstRule(p) === r.key)) })),
+    byHand: sumUnits(enabled.filter((p) => !firstRule(p))),
+  };
+}
+function reformSection() {
+  const box = document.getElementById("reform");
+  if (!box) return;
+  const c = reformCounts(ALL);
+  if (!c.enabled || !c.years.length) { box.hidden = true; return; }
+  const share = Math.round((100 * c.enabled) / c.homes);
+  const now = new Date(builtAt).getFullYear().toString();
+  const rows = c.years.map((r) => ({ ...r, current: r.year === now,
+    sub: r.year === "2022" ? "Aug.–Dec." : r.year === now ? "so far" : "" }));
+  const title = `${fmt(c.enabled)} of the ${fmt(c.homes)} homes permitted since the 2022 pilot, ${share}%, could not have been built under Spokane’s old zoning code`;
+  const note = `Homes in projects with a building permit, by the year the project first reached the city. ${fmt(c.complete)} of the ${fmt(c.enabled)} are finished. ` +
+    "Each project is tested against the zoning code as it stood in July 2022, before the Building Opportunity and Choices for All pilot (ordinance C36232) and Building Opportunity for Housing (ordinance C36459). " +
+    "Today’s zone stands in for the old one (R1 was RSF, R2 was RTF). Parking is not counted.";
+  CHARTS.reform = { kind: "mix", slug: "enabled-by-zoning-reform", title, note, rows, cats: REFORM, stalledNote: true,
+    source: "Source: City of Spokane permit records and zoning; Spokane Municipal Code 17C.110 (2022), tested by Spokane in Progress.",
+    csv: { rows, columns: [{ label: "year_filed", value: (r) => r.year },
+      { label: "homes_enabled_by_reform", value: (r) => r.parts[0] }, { label: "homes_allowed_before", value: (r) => r.parts[1] },
+      { label: "homes_permitted", value: (r) => r.total }] } };
+  const fig = document.getElementById("chart-reform");
+  fig.innerHTML = `<figcaption class="chart__title">${esc(title)}</figcaption>
+    <ul class="legend legend--small">${REFORM.map((k) => `<li><i style="background:${k.css}"></i>${esc(k.label)}</li>`).join("")}</ul>
+    <div class="mix" aria-hidden="true">
+      ${rows.map((r) => `<div class="mix__row${r.current ? " mix__row--current" : ""}">
+          <span class="mix__year">${esc(r.year)}${r.sub ? `<small>${esc(r.sub)}</small>` : ""}</span>
+          <span class="mix__bar">${r.parts.map((n, i) => (n ? `<span class="mix__seg" style="flex-grow:${n};background:${REFORM[i].css};color:${REFORM[i].ink}" title="${esc(REFORM[i].label)}: ${fmt(n)} of ${fmt(r.total)}">${i === 0 && (100 * n) / r.total >= 9 ? `${Math.round((100 * n) / r.total)}%` : ""}</span>` : "")).join("")}</span>
+          <span class="mix__n">${fmt(r.total)}</span>
+        </div>`).join("")}
+    </div>
+    ${srTable(title, ["Year filed", REFORM[0].label, REFORM[1].label, "Homes permitted"], rows.map((r) => [r.year, ...r.parts.map(fmt), fmt(r.total)]))}
+    <p class="source">${noteSpan(note)}</p>`;
+  chartTools("reform");
+
+  const rules = c.rules.filter((r) => r.homes);
+  const top = rules.reduce((a, b) => (b.homes > a.homes ? b : a), rules[0]);
+  const rtitle = top && top.key === "type" ? "Most of them are building types the old zones banned"
+    : `Most of them are ${top ? top.long.toLowerCase() : ""}`;
+  const max = Math.max(1, ...rules.map((r) => r.homes));
+  const rnote = `Homes enabled by zoning reform, by the first old rule each project would have broken.${c.byHand ? ` ${fmt(c.byHand)} more were marked by hand.` : ""} ` +
+    "Spokane Municipal Code 17C.110.115, 17C.110.310 and Table 17C.110-3, as of July 2022.";
+  const rrows = rules.map((r) => ({ year: r.label, parts: [r.homes, max - r.homes], total: max, homes: r.homes }));
+  CHARTS.reformrules = { kind: "mix", slug: "zoning-reform-old-rules", title: rtitle, note: rnote, rows: rrows, stalledNote: true, labelW: 170,
+    cats: [{ label: "Homes enabled", css: "var(--chart)", ink: "var(--paper)", svg: () => CHART }, { label: "", css: "transparent", ink: "var(--ink)", svg: () => "none" }],
+    value: (r) => fmt(r.homes), noLegend: true,
+    source: CHARTS.reform.source,
+    csv: { rows: rules, columns: [{ label: "old_rule", value: (r) => r.long }, { label: "homes_enabled", value: (r) => r.homes }] } };
+  document.getElementById("chart-reformrules").innerHTML = `<figcaption class="chart__title">${esc(rtitle)}</figcaption>
+    <div class="mix mix--rules" aria-hidden="true">
+      ${rules.map((r) => `<div class="mix__row">
+          <span class="mix__year">${esc(r.long)}<small>${esc(r.detail)}</small></span>
+          <span class="mix__bar"><span class="mix__seg" style="flex-grow:${r.homes};background:var(--chart)" title="${esc(r.long)}: ${fmt(r.homes)} homes"></span><span class="mix__seg" style="flex-grow:${max - r.homes}"></span></span>
+          <span class="mix__n">${fmt(r.homes)}</span>
+        </div>`).join("")}
+    </div>
+    ${srTable(rtitle, ["Old rule", "Homes enabled"], rules.map((r) => [r.long, fmt(r.homes)]))}
+    <p class="source">${noteSpan(rnote)}</p>`;
+  chartTools("reformrules");
+  box.hidden = false;
+}
+
 function mixSvg(spec) {
   const cats = spec.cats || MIX;
-  const labelW = 110, valueW = spec.valueW || 110, barW = SVG_W - 2 * PAD - labelW - valueW, rowH = 34;
+  const labelW = spec.labelW || 110, valueW = spec.valueW || 110, barW = SVG_W - 2 * PAD - labelW - valueW, rowH = 34;
   return frame(spec, (parts, y) => {
-    y = legendRow(parts, y, cats.map((c) => ({ label: c.label, color: c.svg(), square: true }))) + 14;
+    if (!spec.noLegend) y = legendRow(parts, y, cats.map((c) => ({ label: c.label, color: c.svg(), square: true }))) + 14;
     spec.rows.forEach((r) => {
       parts.push(t(PAD, y + 20, r.year, { size: 18, weight: r.current ? 700 : 400 }));
       let x = PAD + labelW;
@@ -1808,6 +1900,7 @@ function mixSvg(spec) {
         if (!n) return;
         const w = (barW * n) / r.total;
         const fill = cats[i].svg();
+        if (fill === "none") { x += w; return; }
         parts.push(`<rect x="${x.toFixed(1)}" y="${y + 2}" width="${Math.max(1, w - 2).toFixed(1)}" height="26" fill="${fill}"/>`);
         const onDark = spec.cats ? cats[i].ink === "var(--paper)" : i === 0 || i === 2;
         if (n / r.total >= 0.09 && (!spec.cats || cats[i].label_)) parts.push(t(x + 8, y + 21, `${Math.round((100 * n) / r.total)}%`, { size: 15, weight: 700, fill: onDark ? PAPER : INK }));
@@ -2710,6 +2803,7 @@ async function start() {
     draw();
     historyLine();
     cohortChart();
+    reformSection();
     targetSection();
     peerSection();
     document.getElementById("download").addEventListener("click", downloadCsv);
@@ -2718,7 +2812,7 @@ async function start() {
     contents();
     document.documentElement.classList.remove("vt-wait");   // the crossfade can go (theme-boot)
     // Light/dark switch: redraw in the new colors.
-    document.addEventListener("themechange", () => { readColors(); draw(); historyLine(); cohortChart(); targetSection(); peerSection(); });
+    document.addEventListener("themechange", () => { readColors(); draw(); historyLine(); cohortChart(); reformSection(); targetSection(); peerSection(); });
   } catch (error) {
     document.getElementById("dek").textContent = `Could not load the project data. ${error.message}`;
     console.error(error);

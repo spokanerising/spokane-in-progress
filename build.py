@@ -36,6 +36,7 @@ import describe_ai
 import display_tidy
 import edits
 import housing_types
+import reform
 import boundaries
 import designations
 import site_facts
@@ -1544,6 +1545,9 @@ def main():
     # Historic district, MFTE area, Opportunity Zone, QCT and Census tract,
     # from the monthly map layers in layers/ (see designations.py).
     soft("Designated areas", designations.assign, projects)
+    # Homes enabled by zoning reform: each project filed since the 2022 pilot,
+    # tested against the old residential rules (reform.py, issue 295).
+    soft("Zoning reform", reform.assign, projects)
     # Dated milestones for each project's timeline (see milestones.py).
     soft("Timelines", milestones.add_milestones, projects, records, by_parcel, city, stage_history, exports)
     # Links to the city's SEPA checklists, and /admin/'s list of uploaded

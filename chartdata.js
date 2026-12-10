@@ -110,6 +110,11 @@
         return got.length ? got : ["None of these"];
       },
     },
+    reform: {
+      label: "Zoning reform", order: ["Enabled by zoning reform", "Allowed under the old rules"],
+      unknownName: "Not tested (filed before Aug. 2022, or no filing date)",
+      of: (p) => (typeof p.reformEnabled === "boolean" ? (p.reformEnabled ? "Enabled by zoning reform" : "Allowed under the old rules") : null),
+    },
     transit: {
       label: "Distance to frequent transit", order: TRANSIT.map((b) => b.label),
       of: (p) => band(p.transitMiles), house: (h) => band(h.transitMiles),

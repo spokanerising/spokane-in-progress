@@ -30,6 +30,7 @@ import re
 from urllib.parse import quote
 
 import branding
+import reform
 import city_records as cr
 
 AP_MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."]
@@ -579,6 +580,8 @@ def site_rows(p):
         rows.append(("Lot size", f"{e(a)} {'acre' if float(a) == 1 else 'acres'}{e(lots)}"))
         if is_num(p.get("homesPerAcre")) and p["homesPerAcre"] > 0:
             rows.append(("Density", f'{homes_per_acre(p["homesPerAcre"])} {gloss("homes-per-acre", "homes per acre")}'))
+    if p.get("reformEnabled"):
+        rows.append(("Zoning reform", reform_line(p)))
     if p.get("siteUse"):
         rows.append(("Before construction" if p.get("siteUseWhen") == "before" else "On the site now", e(p["siteUse"])))
     if is_num(p.get("landValue")) and p["landValue"] > 0:
@@ -594,6 +597,51 @@ def site_rows(p):
                      else f" ({'one' if s.get('parcels') == 1 else s.get('parcels')} of {of} parcels)")
         rows.append(("Last sale", e(f"{money(s['price'])} on {ap_date(s.get('date'))}{scope}")))
     return rows
+
+
+_OLD_RULES = None
+
+
+def old_rules():
+    global _OLD_RULES
+    if _OLD_RULES is None:
+        _OLD_RULES = reform.load()
+    return _OLD_RULES
+
+
+OLD_ZONE_NAME = {"RSF": "RSF (single-family)", "RTF": "RTF (two-family)", "RMF": "RMF (multifamily)"}
+OLD_CAP = {"RSF": 10, "RTF": 20, "RMF": 30}
+
+
+def oxford(items):
+    return items[0] if len(items) == 1 else f"{items[0]} and {items[1]}" if len(items) == 2 else f"{', '.join(items[:-1])}, and {items[-1]}"
+
+
+def reform_line(p):
+    """Why the old code (July 2022) would not have allowed this project (issue 295)."""
+    rules = old_rules()
+    lead = f'<b>{gloss("zoning-reform", "Enabled by zoning reform.")}</b>'
+    found = p.get("reformRules") or []
+    old = rules["oldZone"].get(p.get("zoneBase") or "")
+    if not found or not old:
+        return f"{lead} Under the zoning code before the 2022 reforms, it could not have been built by right."
+    said = []
+    if "type" in found:
+        if p.get("buildingType") == "Townhomes":
+            said.append(f"no more than {'two' if old == 'RSF' else 'eight'} attached houses in a row")
+        elif old == "RSF":
+            said.append("no duplexes or larger buildings")
+        else:
+            said.append("no buildings of three or more homes")
+    if "density" in found:
+        hpa = p.get("homesPerAcre")
+        here = f" (this one has {homes_per_acre(hpa)})" if is_num(hpa) and hpa > 0 else ""
+        said.append(f"no more than {OLD_CAP[old]} homes an acre{here}")
+    if "height" in found:
+        said.append(f"buildings no taller than 35 feet (this one has {p['stories']} stories)")
+    cites = sorted({rules["rules"][r]["cite"].replace(" (2022)", "") for r in found})
+    return (f"{lead} Before the 2022 reforms this lot was zoned {e(OLD_ZONE_NAME.get(old, old))}, which allowed "
+            f"{e(oxford(said))}.<small class=\"prov\">{e('; '.join(cites))}, as of July 2022</small>")
 
 
 def sale_rows(p):
@@ -689,6 +737,8 @@ def designation_tags(p, meta=None, today=""):
 
     def tag(gid, term, rest, color):
         tags.append(f'<li style="--tag:var({color})">{gloss(gid, e(term))}{f" <span>{e(rest)}</span>" if rest else ""}</li>')
+    if p.get("reformEnabled"):
+        tag("zoning-reform", "Enabled by zoning reform", "2022–24 reforms", "--chart")
     if p.get("historicDistrict"):
         tag("local-historic-district", "Historic district", p["historicDistrict"], "--line-historic")
     has_mfte = any(x["program"] == "mfte" and x.get("status") != "applied" for x in incentives_of(p))

@@ -1,0 +1,39 @@
+{
+  "_about": "Spokane's residential zoning rules as they stood in July 2022, before the Building Opportunity and Choices for All pilot. reform.py tests every project filed since against them (issue 295). Anthony's calls (Dec. 10, 2026): baseline is the code before the pilot; parking is not tested; RTF was two-family; plain RMF was 35 ft; homes that would have needed a PUD count as enabled.",
+  "source": "Spokane Municipal Code Title 17C, chapter 17C.110, as of July 2022; city info sheets (duplexes, attached housing), Mar. 15, 2022",
+  "checked": "2026-12-10",
+  "since": "2022-08-01",
+  "reforms": [
+    {"name": "Building Opportunity and Choices for All", "ordinance": "C36232", "effective": "2022-08", "note": "Interim pilot: duplexes to fourplexes and attached houses on every residential lot."},
+    {"name": "Building Opportunity for Housing", "ordinance": "C36459", "effective": "2024-01-01", "note": "Made the pilot permanent; RSF became R1, RTF became R2."}
+  ],
+  "oldZone": {"R1": "RSF", "R2": "RTF", "RMF": "RMF", "RHD": "RHD"},
+  "sqftPerHome": {"RSF": 4350, "RTF": 2100, "RMF": 1450},
+  "maxAttached": {"RSF": 2, "RTF": 8},
+  "heightFt": {"RSF": 35, "RTF": 35, "RMF": 35},
+  "storiesOver35Ft": 4,
+  "bannedTypes": {
+    "RSF": ["Duplex", "Triplex or fourplex", "Fiveplex or sixplex", "Apartments"],
+    "RTF": ["Triplex or fourplex", "Fiveplex or sixplex", "Apartments"]
+  },
+  "rules": {
+    "type": {
+      "label": "A building type the old zone banned",
+      "short": "Building type",
+      "detail": "Duplexes, triplexes and larger in RSF; buildings of 3+ homes in RTF; more than 2 attached houses in RSF, or 8 in RTF",
+      "cite": "SMC 17C.110.115 and 17C.110.310 (2022)"
+    },
+    "height": {
+      "label": "Taller than the old 35-foot limit",
+      "short": "Height",
+      "detail": "Buildings of 4 or more stories in RSF, RTF or RMF",
+      "cite": "SMC Table 17C.110-3 (2022)"
+    },
+    "density": {
+      "label": "More homes per acre than the old cap",
+      "short": "Density",
+      "detail": "10 an acre in RSF, 20 in RTF, 30 in RMF",
+      "cite": "SMC Table 17C.110-3 and 17C.110.205 (2022)"
+    }
+  }
+}
