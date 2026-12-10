@@ -8,7 +8,7 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: "0 12 * * *"    # every day, about 5am Pacific
+    - cron: "17 12 * * *"   # every day, about 5:17am Pacific (off the top of the hour, when GitHub delays scheduled runs most)
   push:                     # a permit report was uploaded, or a project was
     branches: [main]        # added or edited (data/anchors/, data/edits/)
     paths:
