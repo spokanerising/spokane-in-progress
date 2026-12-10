@@ -213,8 +213,10 @@ def fetch_population(notes):
             text = get(PEP_NEW.format(v=v), timeout=300)
         except Exception:  # noqa: BLE001 - try the year before
             continue
-        new = population_rows(text, [(y, f"POPESTIMATE{y}") for y in range(2020, v + 1)])
-        vintage = v
+        rows = population_rows(text, [(y, f"POPESTIMATE{y}") for y in range(2020, v + 1)])
+        if len(rows) < len(CITIES):   # not that year's file (a page that isn't the CSV): try the year before
+            continue
+        new, vintage = rows, v
         break
     if not vintage:
         notes.append("population: no 2020s city totals found")
@@ -256,8 +258,10 @@ def fetch():
     step("permits", lambda: fetch_permits(notes), full)
     step("households", lambda: fetch_households(notes), full)
     pop = {}
-    step("population", lambda: pop.setdefault("v", fetch_population(notes))[0], full)
-    if pop.get("v"):
+    # Never fewer years than last time (Dec. 8, 2026: a bad file dropped the 2020s).
+    step("population", lambda: pop.setdefault("v", fetch_population(notes))[0],
+         lambda d: full(d) and len(d) >= len(old.get("population", {})))
+    if pop.get("v") and raw.get("population") is pop["v"][0]:   # only with the figures it came with
         raw["populationVintage"] = pop["v"][1]
     # Never fewer years than last time: a failed request mid-run keeps the old figures.
     step("rent", fetch_rent, lambda d: len(d) >= max(10, len(old.get("rent", {}))))

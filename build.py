@@ -37,6 +37,7 @@ import display_tidy
 import edits
 import housing_types
 import reform
+import benefits
 import boundaries
 import designations
 import site_facts
@@ -1539,6 +1540,9 @@ def main():
     # Groceries, schools, parks and more within a 10-minute walk, from
     # OpenStreetMap, refreshed weekly (see walk.py).
     soft("10-minute walk", walk.assign, projects)
+    # Stats' "The benefits": the city's side of the everyday-needs chart, rents
+    # and room for neighbors, from saved downloads (see benefits.py).
+    soft("The benefits", benefits.write)
     # The nearest Street View panorama and which way to face, from Google's
     # free metadata service, rechecked monthly (see streetview.py).
     soft("Street View", streetview.assign, projects)

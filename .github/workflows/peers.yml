@@ -34,11 +34,16 @@ jobs:
       - run: python3 peers.py --fetch
         env:
           CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+      # Stats' "The benefits": rent's share of income, rental vacancy, Zillow
+      # rents, and (once) the 2020 Census blocks. See benefits.py.
+      - run: python3 benefits.py --fetch
+        env:
+          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
       - name: Save the new figures
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-          git add data/peers/ data/peer-permits.json data/peer-permits.csv
+          git add data/peers/ data/peer-permits.json data/peer-permits.csv data/benefits/ data/benefits.json
           git diff --staged --quiet && exit 0
           git commit -m "Refresh peer-city comparison"
           git pull --rebase origin "$GITHUB_REF_NAME"
