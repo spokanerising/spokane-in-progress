@@ -1,0 +1,18 @@
+{
+  "project": "monthly-b24m0090pdev",
+  "permits": [
+    "B24M0090PDEV"
+  ],
+  "at": "2026-12-10T06:18:03Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "newsApproved": [
+      "https://spokanejournal.com/articles/16880-church-project-to-begin-first-phase-of-affordable-housing-development"
+    ]
+  },
+  "was": {
+    "newsApproved": []
+  },
+  "unset": [],
+  "note": "Included news link: Bethany project hit with new funding challenges"
+}
