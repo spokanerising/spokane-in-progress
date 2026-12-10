@@ -1,0 +1,41 @@
+name: Refresh zoned capacity
+
+# What zoning allows on every city parcel (issue 298): capacity.py fetches the
+# county's parcels and building outlines and the city's zoning, works out each
+# lot's envelope, and saves map tiles in data/capacity/ for the capacity page.
+# Parcels and zoning change slowly, so once a month is enough. Run it by hand
+# (Actions > Refresh zoned capacity > Run workflow) after editing
+# data/zoning-rules.json.
+on:
+  workflow_dispatch:        # the "Run workflow" button
+  schedule:
+    - cron: "41 13 3 * *"   # the 3rd of every month, about 6am Pacific (the day after the map layers)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh            # shares the daily build's queue, so commits never collide
+  cancel-in-progress: false
+
+jobs:
+  capacity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}   # the newest commit, not the one that started this run (#79)
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python3 capacity.py        # standard library only
+      - name: Save the new tiles
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add -A data/capacity/
+          git diff --staged --quiet && exit 0
+          git commit -m "Refresh zoned capacity"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push

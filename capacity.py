@@ -17,8 +17,12 @@ allow, as stacked blocks the capacity page can draw in 3D:
   5. Homes: residential floor area x efficiency / a large and a small unit.
 
 Standard library only. The pure functions are tested in tests/test_capacity.py;
-run() fetches the city's data and writes data/capacity.json (not yet part of
-the daily build; step 3 tiles it for the page).
+run() fetches the city's data and writes it as map tiles for the capacity
+page: data/capacity/index.json (date, totals, tile list) and one small file
+per zoom-15 tile, data/capacity/<x>-<y>.json, holding the parcels whose centre
+falls in it. Rings are packed as whole millionths of a degree, measured from
+the tile's top-left corner, each point a step from the last (see pack_ring).
+A monthly workflow (.github/workflows/capacity.yml) runs it and commits the tiles.
 
     python3 capacity.py                         # the whole city
     python3 capacity.py -117.394 47.645 -117.386 47.649   # one area (lng/lat box)
@@ -46,7 +50,8 @@ SOURCES = {
     "bonusTransit": f"{CITY}/PublicData/Planning_WM_Dynamic/MapServer/44",
     "bonusCenters": f"{CITY}/PublicData/Planning_WM_Dynamic/MapServer/47",
 }
-OUT = os.path.join("data", "capacity.json")
+OUT = os.path.join("data", "capacity")
+Z = 15                          # tile zoom: about 0.7 x 0.5 miles in Spokane
 SKIP_LARGE_R_SQM = 8094         # 2 acres: R lots this big are schools, parks and campuses; density caps apply
 
 
@@ -427,12 +432,103 @@ def run(box=(-117.53, 47.58, -117.30, 47.76), step=0.02):
     bonus = [part for key in ("bonusTransit", "bonusCenters")
              for f in _fetch_layer(SOURCES[key], box, "OBJECTID") for part in polys(f.get("geometry"))]
     recs = compute(parcels, zones, buildings, bonus)
-    with open(OUT, "w") as h:
-        json.dump({"checked": zoning_rules.load()["checked"], "box": box, "parcels": recs}, h, separators=(",", ":"))
-    done = [r for r in recs if "floorAreaSqFt" in r]
-    print(f"capacity: {len(recs)} parcels, {len(done)} modeled, "
-          f"{sum(r['floorAreaSqFt'] for r in done):,} sq ft allowed -> {OUT}")
+    index = write_tiles(recs, OUT, box)
+    t = index["totals"]
+    print(f"capacity: {t['parcels']} city parcels, {t['modeled']} modeled, {t['floorAreaSqFt']:,} sq ft allowed, "
+          f"{len(index['tiles'])} tiles -> {OUT}/")
     return recs
+
+
+# ---- tiles for the page -------------------------------------------------------
+
+def tile_of(lng, lat, z=Z):
+    """The web-map tile (x, y) holding a point."""
+    n = 2 ** z
+    return (int((lng + 180) / 360 * n),
+            int((1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * n))
+
+
+def tile_corner(x, y, z=Z):
+    """A tile's top-left corner, lng/lat."""
+    n = 2 ** z
+    return x / n * 360 - 180, math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * y / n))))
+
+
+def pack_ring(ring, corner):
+    """lng/lat ring -> [dx, dy, dx, dy, ...] in millionths of a degree (about 10 cm):
+    the first point from the tile's top-left corner (x east, y south), each
+    next one from the point before. The closing point is dropped."""
+    if len(ring) > 1 and tuple(ring[0]) == tuple(ring[-1]):
+        ring = ring[:-1]
+    out, px, py = [], 0, 0
+    for lng, lat in ring:
+        x, y = round((lng - corner[0]) * 1e6), round((corner[1] - lat) * 1e6)
+        out += [x - px, y - py]
+        px, py = x, y
+    return out
+
+
+def unpack_ring(flat, corner):
+    """The reverse of pack_ring (the page does the same in JavaScript)."""
+    ring, x, y = [], 0, 0
+    for i in range(0, len(flat), 2):
+        x, y = x + flat[i], y + flat[i + 1]
+        ring.append((corner[0] + x / 1e6, corner[1] - y / 1e6))
+    return ring
+
+
+KEEP = ("id", "addr", "label", "skip", "lotSqFt", "footprintSqFt", "floors", "heightFt",
+        "floorAreaSqFt", "homes", "coverMax", "coverToday", "bonus", "flags")
+
+
+def pack(rec, corner):
+    """One parcel for a tile: empty fields left out, rings packed, block heights in metres."""
+    out = {k: rec[k] for k in KEEP if rec.get(k) is not None and rec.get(k) not in ("", [], False)}
+    out["ring"] = pack_ring(rec["ring"], corner)
+    if rec.get("blocks"):
+        out["blocks"] = [[round(b["base"], 1), round(b["top"], 1), pack_ring(b["ring"], corner)] for b in rec["blocks"]]
+    return out
+
+
+def write_tiles(recs, folder=OUT, box=None):
+    """Write each city parcel into the tile holding its centre, plus index.json;
+    old tiles that are now empty are removed. Parcels outside the city's zoning
+    are left out. Returns the index."""
+    tiles = {}
+    for r in recs:
+        if not r.get("label"):
+            continue
+        c = to_deg(*centroid([to_m(*p) for p in r["ring"]]))
+        tiles.setdefault(tile_of(*c), []).append(r)
+    os.makedirs(folder, exist_ok=True)
+    keep = set()
+    for (x, y), rs in sorted(tiles.items()):
+        name = f"{x}-{y}.json"
+        keep.add(name)
+        corner = tile_corner(x, y)
+        with open(os.path.join(folder, name), "w") as h:
+            json.dump({"z": Z, "x": x, "y": y, "parcels": [pack(r, corner) for r in sorted(rs, key=lambda r: str(r["id"]))]},
+                      h, separators=(",", ":"))
+    for f in os.listdir(folder):
+        if f.endswith(".json") and f != "index.json" and f not in keep:
+            os.remove(os.path.join(folder, f))
+    city = [r for t in tiles.values() for r in t]
+    done = [r for r in city if "floorAreaSqFt" in r]
+    index = {
+        "checked": zoning_rules.load()["checked"],
+        "z": Z,
+        "box": list(box) if box else None,
+        "totals": {
+            "parcels": len(city),
+            "modeled": len(done),
+            "floorAreaSqFt": sum(r["floorAreaSqFt"] for r in done),
+            "homes": [sum(r["homes"][i] for r in done if r.get("homes")) for i in (0, 1)],
+        },
+        "tiles": [[x, y, len(rs)] for (x, y), rs in sorted(tiles.items())],
+    }
+    with open(os.path.join(folder, "index.json"), "w") as h:
+        json.dump(index, h, separators=(",", ":"))
+    return index
 
 
 if __name__ == "__main__":

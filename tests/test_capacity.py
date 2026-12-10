@@ -128,4 +128,51 @@ for x in done:
     check(not x["homes"] or x["homes"][0] <= x["homes"][1], f"{x['id']}: homes low <= high")
     check(math.isclose(x["coverMax"], 0.65) if x["label"] == "R1" else True, f"{x['id']}: R1 coverage")
 
+# ---- tiles for the page (step 3) ------------------------------------------------
+import shutil
+import tempfile
+x, y = cap.tile_of(-117.39, 47.647)
+w, n = cap.tile_corner(x, y)
+e, s_ = cap.tile_corner(x + 1, y + 1)
+check(w <= -117.39 < e and s_ < 47.647 <= n, "a point falls inside its own tile")
+ring = [(-117.389123, 47.646789), (-117.3889, 47.64679), (-117.3889, 47.6465), (-117.389123, 47.646789)]
+packed = cap.pack_ring(ring, (w, n))
+check(len(packed) == 6, "closing point dropped")
+back = cap.unpack_ring(packed, (w, n))
+check(all(abs(a[0] - b[0]) < 6e-7 and abs(a[1] - b[1]) < 6e-7 for a, b in zip(back, ring)), "rings survive packing (within 10 cm)")
+check(all(isinstance(v, int) for v in packed), "packed rings are whole numbers")
+
+tmp = tempfile.mkdtemp()
+try:
+    open(os.path.join(tmp, "1-1.json"), "w").write("{}")          # a stale tile from last month
+    outside = {"id": "far", "addr": "", "label": None, "coverToday": 0, "skip": "outside the city's zoning",
+               "ring": [(-117.2, 47.7), (-117.199, 47.7), (-117.199, 47.701)]}
+    allrecs = list(recs.values()) + [outside]
+    idx = cap.write_tiles(allrecs, tmp)
+    files = sorted(f for f in os.listdir(tmp) if f != "index.json")
+    check("1-1.json" not in files, "stale tiles removed")
+    check(sorted(f"{x}-{y}.json" for x, y, _ in idx["tiles"]) == files, "index lists exactly the tiles written")
+    seen = {}
+    for f in files:
+        t = json.load(open(os.path.join(tmp, f)))
+        corner = cap.tile_corner(t["x"], t["y"])
+        for p in t["parcels"]:
+            check(p["id"] not in seen, f"{p['id']}: in one tile only")
+            seen[p["id"]] = p
+            src = recs[p["id"]]
+            got = cap.unpack_ring(p["ring"], corner)
+            check(abs(got[0][0] - src["ring"][0][0]) < 6e-7 and abs(got[0][1] - src["ring"][0][1]) < 6e-7, f"{p['id']}: ring position kept")
+            for b, sb in zip(p.get("blocks", []), src.get("blocks", [])):
+                check(abs(b[0] - sb["base"]) < 0.06 and abs(b[1] - sb["top"]) < 0.06, f"{p['id']}: block heights kept")
+            check(all(v not in (None, "", [], False) for v in p.values()), f"{p['id']}: no empty fields")
+    check("far" not in seen and set(seen) == set(recs), "every city parcel tiled; outside the city left out")
+    t = idx["totals"]
+    check(t["parcels"] == 177 and t["modeled"] == len(done), "totals count the parcels")
+    check(t["floorAreaSqFt"] == sum(r["floorAreaSqFt"] for r in done), "total floor area matches the parcels")
+    check(t["homes"] == [sum(r["homes"][i] for r in done if r.get("homes")) for i in (0, 1)], "total homes match the parcels")
+    check(seen["b2418"]["floorAreaSqFt"] == recs["b2418"]["floorAreaSqFt"], "a parcel's numbers carried into its tile")
+    check(sum(n for _, _, n in idx["tiles"]) == 177, "tile counts add up")
+finally:
+    shutil.rmtree(tmp)
+
 print(f"test_capacity: {ok} checks passed")
