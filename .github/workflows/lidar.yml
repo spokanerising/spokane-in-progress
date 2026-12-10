@@ -4,10 +4,13 @@ name: Lidar building heights
 # USGS's 2022 lidar of the city (public, on Amazon) over each map tile of the
 # Zoning Atlas and saves one height per county building outline in
 # data/building-heights.json. Then it runs capacity.py so the tiles carry them.
-# The lidar doesn't change, so this runs only by hand: Actions > Lidar
-# building heights > Run workflow (after the first "Refresh zoned capacity").
+# The lidar doesn't change, so it runs once: each morning it checks, and runs
+# only if the Atlas's tiles exist and the heights don't yet. Run it by hand
+# (Actions > Lidar building heights > Run workflow) to redo the heights.
 on:
-  workflow_dispatch:
+  workflow_dispatch:        # the "Run workflow" button: always runs
+  schedule:
+    - cron: "11 16 * * *"   # every morning, about 8am Pacific in winter, after the capacity check
 
 permissions:
   contents: write
@@ -24,13 +27,26 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.ref_name }}   # the newest commit, not the one that started this run (#79)
-      - uses: actions/setup-python@v7
+      - name: Due?
+        id: due
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] || { [ -f data/capacity/index.json ] && [ ! -f data/building-heights.json ]; }; then
+            echo "run=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=no" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.due.outputs.run == 'yes'
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: pip install --quiet numpy==2.5.5 laspy==2.7.0 lazrs==0.9.0   # this workflow only; exact versions (#79)
-      - run: python3 lidar_heights.py
-      - run: python3 capacity.py        # the tiles, now with heights
+      - if: steps.due.outputs.run == 'yes'
+        run: pip install --quiet numpy==2.5.5 laspy==2.7.0 lazrs==0.9.0   # this workflow only; exact versions (#79)
+      - if: steps.due.outputs.run == 'yes'
+        run: python3 lidar_heights.py
+      - if: steps.due.outputs.run == 'yes'
+        run: python3 capacity.py        # the tiles, now with heights
       - name: Save the heights and tiles
+        if: steps.due.outputs.run == 'yes'
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"

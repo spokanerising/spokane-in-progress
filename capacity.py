@@ -597,6 +597,7 @@ def write_tiles(recs, folder=OUT, box=None, buildings=()):
     done = [r for r in city if "floorAreaSqFt" in r]
     index = {
         "checked": zoning_rules.load()["checked"],
+        "built": __import__("datetime").date.today().isoformat(),
         "z": Z,
         "box": list(box) if box else None,
         "totals": {

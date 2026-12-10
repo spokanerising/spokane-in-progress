@@ -3,13 +3,14 @@ name: Refresh zoned capacity
 # What zoning allows on every city parcel (issue 298): capacity.py fetches the
 # county's parcels and building outlines and the city's zoning, works out each
 # lot's envelope, and saves map tiles in data/capacity/ for the capacity page.
-# Parcels and zoning change slowly, so once a month is enough. Run it by hand
-# (Actions > Refresh zoned capacity > Run workflow) after editing
-# data/zoning-rules.json.
+# Parcels and zoning change slowly, so once a month is enough: it checks each
+# morning after the daily build and runs when the tiles are missing or 28 days
+# old. Run it by hand (Actions > Refresh zoned capacity > Run workflow) after
+# editing data/zoning-rules.json.
 on:
-  workflow_dispatch:        # the "Run workflow" button
+  workflow_dispatch:        # the "Run workflow" button: always runs
   schedule:
-    - cron: "41 13 3 * *"   # the 3rd of every month, about 6am Pacific (the day after the map layers)
+    - cron: "41 13 * * *"   # every morning, about 5:40am Pacific in winter, after the daily build
 
 permissions:
   contents: write
@@ -29,8 +30,23 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: python3 capacity.py        # standard library only
+      - name: Due?
+        id: due
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import datetime, json, os
+          manual = os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch"
+          try:
+              built = datetime.date.fromisoformat(json.load(open("data/capacity/index.json"))["built"])
+              old = (datetime.date.today() - built).days >= 28
+          except (OSError, ValueError, KeyError):
+              old = True    # no tiles yet, or from before "built" was saved
+          print(f"run={'yes' if manual or old else 'no'}")
+          PY
+      - if: steps.due.outputs.run == 'yes'
+        run: python3 capacity.py        # standard library only
       - name: Save the new tiles
+        if: steps.due.outputs.run == 'yes'
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
