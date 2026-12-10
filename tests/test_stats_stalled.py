@@ -106,7 +106,7 @@ with sync_playwright() as pw:
         check(sb["height"] >= 24, f"{scheme}: the switch is a full-size target")
         # Three slim rows: the section you're in (with Contents), the switches, the stages.
         check(kb["height"] <= 110, f"{scheme}: the pinned key stays slim ({kb['height']:.0f}px)")
-        check(pg.locator(".chartkey__where").is_visible() and "Location" in pg.locator(".chartkey__where").inner_text(), f"{scheme}: and names the section you're in")
+        check(pg.locator(".toc__where").is_visible() and "Location" in pg.locator(".toc__where").inner_text(), f"{scheme}: and names the section you're in")
         pg.screenshot(path=f"{SHOTS}/stalled-phone-off-{scheme}.png")
         before = pg.evaluate("() => document.getElementById('h-where').getBoundingClientRect().top")
         # (A Playwright tap first scrolls the pinned button "into view"; a finger doesn't.)
