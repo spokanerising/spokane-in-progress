@@ -168,6 +168,8 @@ body.page--atlas {
     width: auto;
     max-height: 55%;
     border-radius: 12px 12px 0 0;
+    border-top: 1px solid var(--rule);
+    box-shadow: none;   /* a full-width shadow over the map made some phones skip drawing the map */
     padding: 12px 16px;
   }
   .atlas__tilt { top: auto; bottom: 36px; right: 10px; }

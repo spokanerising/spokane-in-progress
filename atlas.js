@@ -248,18 +248,14 @@
     map.setFilter("atlas-sel", f);
     map.setFilter("atlas-selline", f);
     const card = $("card");
-    if (!p) {
-      card.hidden = true; card.innerHTML = "";
-      if (phone()) map.easeTo({ padding: { top: 0, bottom: 0, left: 0, right: 0 }, duration: 300 });
-      return;
-    }
+    if (!p) { card.hidden = true; card.innerHTML = ""; return; }
     card.innerHTML = cardHtml(p);
     card.hidden = false;
     card.querySelector(".atlas__close").addEventListener("click", () => select(null));
     const c = p.ringLL[0];
     if (phone()) {   // keep the lot in view between the intro and the sheet
       const mid = p.ringLL.slice(1).reduce((a, q) => [a[0] + q[0] / (p.ringLL.length - 1), a[1] + q[1] / (p.ringLL.length - 1)], [0, 0]);
-      map.easeTo({ center: mid, padding: { top: $("intro").offsetHeight + 8, bottom: card.offsetHeight, left: 0, right: 0 }, duration: 400 });
+      map.easeTo({ center: mid, offset: [0, ($("intro").offsetHeight + 8 - card.offsetHeight) / 2], duration: 400 });
     }
     const q = new URLSearchParams(location.search);
     q.set("lot", id);
