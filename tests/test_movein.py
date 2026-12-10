@@ -95,6 +95,15 @@ with tempfile.TemporaryDirectory() as tmp:
     check(by["beta"]["status"] == "Under Construction", "3 of 12 homes: not finished")
     check(by["gamma"]["status"] == "Applied", "an Applied project never jumps to Complete")
     check(any("moved from Under Construction to Complete" in n for n in notes), "a build note says so")
+    check(by["alpha"]["statusUpdated"] == "2026-11-14",
+          f"a baseline registration has no date: the last meter stands in, not today: {by['alpha']['statusUpdated']}")
+
+    # Redband C & D (Dec 2026): permits approved but never issued, and the
+    # registration is the older building on the same lot.
+    ps = [proj("eps", parcels=["25122.2802"], status="Approved", units=22,
+               permits=[dict(BLDG, status="Plan Review Approved Extended")])]
+    movein.assign(ps, today="2026-12-10", get=fake(RENTALS), path=cache)
+    check(ps[0]["status"] == "Approved", "no issued building permit, no Complete")
 
     # Second run: a new registration is stamped with the day it was first seen.
     ps = projects()

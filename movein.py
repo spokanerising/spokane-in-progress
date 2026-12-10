@@ -247,6 +247,8 @@ def match_rentals(projects, cache):
             p["rental"].pop("kind")
 
 
+BUILT = re.compile(r"^(issued|final|co final|final inspection done)", re.I)
+BUILDING_PERMIT = re.compile(r"building|change of use", re.I)
 CLOSE = 0.2           # a registration within 20% of the project's home count
 
 
@@ -261,9 +263,16 @@ def advance(projects, today):
             continue
         if not isinstance(homes, int) or abs(homes - units) > CLOSE * units:
             continue
+        # Homes can't be rented before a building permit is issued: without
+        # one, the registration is an older building on the same lot.
+        if not any(BUILT.match(x.get("status") or "") and BUILDING_PERMIT.search(x.get("type") or "")
+                   for x in p.get("permits") or []):
+            continue
         was = p["status"]
         p["status"] = "Complete"
-        p["statusUpdated"] = r.get("since") or today
+        # The day a build first saw the registration; one already there on the
+        # first run has no date, so the last water meter stands in, or none.
+        p["statusUpdated"] = r.get("since") or (p.get("meters") or {}).get("last") or ""
         p["stageSource"] = (f"city rental registry: {homes} homes registered as a rental"
                             + (f" (first seen {r['since']})" if r.get("since") else ""))
         for f in p.get("fields") or []:

@@ -108,18 +108,63 @@ def diff(before, p, day):
     by_id = {x["id"]: x for x in p.get("permits") or [] if x.get("id")}
     for pid, status in now["permits"].items():
         x = by_id[pid]
-        if pid not in old:
+        gained = pid not in old
+        if gained:
             # A permit the project gained: dated by its own filing date when it has one.
             lines.append(((x.get("opened") or day)[:10], f"{permit_words(x)} filed ({pid})"))
         if DONE.match(status) and not DONE.match(old.get(pid, "")):
-            words = permit_words(x)
-            final = bool(re.match(r"^(final|co final|completed)", status, re.I))
-            if not words.endswith("permit"):
-                done = {"Pre-development conference": "held"}.get(words, "completed")
-            else:
-                done = "finaled" if final else "issued"
-            lines.append((day, f"{words} {done} ({pid})"))
+            line = done_line(x, status, None if gained else day)
+            if line:
+                lines.append(line)
     return lines
+
+
+def done_line(x, status, day):
+    """(date, "Building permit issued (B1)"), or None. A permit that joins a
+    project already issued or finished (better matching, an export, a merge)
+    wasn't issued today: day is None then, and only a known issue date
+    (milestones.py puts it on the permit) dates the line."""
+    words = permit_words(x)
+    final = bool(re.match(r"^(final|co final|completed)", status, re.I))
+    if not words.endswith("permit"):
+        done = {"Pre-development conference": "held"}.get(words, "completed")
+    else:
+        done = "finaled" if final else "issued"
+    issued = (x.get("issued") or "")[:10]
+    if done == "issued" and issued and (day is None or issued <= day):
+        day = issued
+    elif day is None:
+        return None
+    return (day, f"{words} {done} ({x['id']})")
+
+
+# Lines like "Building permit issued (B1)": before this version (Dec 2026), a
+# permit that joined a project already issued or finished was dated the day
+# of the build that joined it, so every such line is redone once.
+DONE_TEXT = re.compile(r" (issued|finaled|completed|held) \(([A-Z0-9-]+)\)$")
+VERSION = 2
+
+
+def redate(data, projects):
+    """Once: drops the old issued/finaled/held lines and puts back an issued
+    line wherever the permit's real issue date is known."""
+    by_pid = {p.get("id"): p for p in projects if p.get("id")}
+    for pid, lines in data["events"].items():
+        p = by_pid.get(pid) or {}
+        permits = {x.get("id"): x for x in p.get("permits") or [] if x.get("id")}
+        kept, have = [], set()
+        for e in lines:
+            m = DONE_TEXT.search(e[1])
+            if not m:
+                kept.append(e)
+                continue
+            x = permits.get(m.group(2))
+            line = done_line(x, x.get("status") or "", None) if x else None
+            if line and (line[0], line[1]) not in have:
+                have.add((line[0], line[1]))
+                kept.append(list(line))
+        data["events"][pid] = sorted(kept, key=lambda e: e[0], reverse=True)
+    data["version"] = VERSION
 
 
 UNITS = re.compile(r"^Homes revised from ([\d,]+) to ([\d,]+)$")
@@ -159,6 +204,9 @@ def update(projects, path=PATH, day=None, write=True):
     first_run = not data["snapshot"]
     if first_run:
         data["since"] = day
+    if not first_run and data.get("version", 1) < VERSION:
+        redate(data, projects)
+    data["version"] = VERSION
     events = data["events"]
     for p in projects:
         pid = p.get("id")
@@ -200,6 +248,19 @@ OLD_WORDS.update({"Moved to pre-application": f"Moved to {STAGE_WORDS['Pre-Appli
                   "Stage changed back to pre-application": f"Stage changed back to {STAGE_WORDS['Pre-Application']}"})
 
 
-def lines_for(data, pid):
-    """[(date, text)] newest first, for a project's page."""
-    return [(e[0], OLD_WORDS.get(e[1], e[1]), *e[2:]) for e in (data or {}).get("events", {}).get(pid, [])]
+def lines_for(data, pid, p=None):
+    """[(date, text)] newest first, for a project's page. A move to the
+    project's stage dated well after the date its page gives for that stage
+    (milestones.py found the records showed it earlier) was the site's own
+    change, so it's left out and the two never disagree."""
+    lines = [(e[0], OLD_WORDS.get(e[1], e[1]), *e[2:]) for e in (data or {}).get("events", {}).get(pid, [])]
+    since, words = (p or {}).get("statusUpdated") or "", STAGE_WORDS.get((p or {}).get("status"), "")
+    if since and words:
+        from datetime import date
+        stage = (f"Moved to {words}", f"Moving again: {words}", f"Stage changed back to {words}")
+        lines = [x for x in lines if not (x[1] in stage and x[0] > since
+                                          and (date.fromisoformat(x[0]) - date.fromisoformat(since)).days > LATE_DAYS)]
+    return lines
+
+
+LATE_DAYS = 14          # as milestones.SLACK_DAYS

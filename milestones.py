@@ -12,8 +12,9 @@ near the end. Each project gets:
 
 What the city's public records give, and what they don't:
   - Pre-development conference: the date it was filed.
-  - Building permit: the date it was filed. The issue date only when a
-    weekly permit report covered it (exact).
+  - Building permit: the date it was filed. The issue date when a weekly
+    permit report covered it (exact), or else two years before the
+    expiration date in a portal export (issue_dates(), marked estimated).
   - Construction: no inspections in the public records, so the first trade
     permit (electrical, plumbing, mechanical) filed after the building permit
     stands in for it, marked estimated.
@@ -25,7 +26,7 @@ Standard library only.
 """
 
 import re
-from datetime import datetime
+from datetime import date, datetime, timedelta
 
 FINAL = re.compile(r"^(co final|final|final inspection done|finaled|completed|closed)$", re.I)
 TRADE = re.compile(r"electrical|plumbing|mechanical|limited energy", re.I)
@@ -57,7 +58,36 @@ def _earliest(dates):
     return dates[0] if dates else ""
 
 
-def milestones_for(project, records, by_parcel, weekly):
+# Since 2024 a Spokane building permit expires two years after it is issued,
+# so a portal export's expiration date gives the issue date: Dec 2026, it held
+# for 232 of the 235 permits a weekly report also dated (the 3 were extended).
+# Before 2024 permits ran a year from other dates, so older dates are skipped.
+VALID_DAYS = 730
+TWO_YEAR_RULE = "2024-01-01"
+ISSUED_STATUS = re.compile(r"^(issued|final|final inspection done|co final)$", re.I)
+
+
+def issue_dates(ids, weekly, exports=None):
+    """{permit: (date, estimated)} for the permits whose issue date is known."""
+    out = {}
+    for i in ids:
+        exact = _iso((weekly.get(i) or {}).get("issue_date"))
+        if exact:
+            out[i] = (exact, False)
+            continue
+        rec = (exports or {}).get(i) or {}
+        if not ISSUED_STATUS.match(rec.get("status") or ""):
+            continue
+        expires = _iso(rec.get("expires"))
+        if not expires:
+            continue
+        guess = (date.fromisoformat(expires) - timedelta(days=VALID_DAYS)).isoformat()
+        if TWO_YEAR_RULE <= guess <= date.today().isoformat() and guess >= (rec.get("date") or ""):
+            out[i] = (guess, True)
+    return out
+
+
+def milestones_for(project, records, by_parcel, weekly, exports=None):
     shown = {x["id"]: x for x in project.get("permits") or []}
     ids = set(shown) | set(project.get("permitNumbers") or [])
     own = [records[i] for i in ids if i in records]
@@ -86,9 +116,13 @@ def milestones_for(project, records, by_parcel, weekly):
         n = len(buildings)
         events.append({"date": filed, "label": "Building permit filed" if n == 1 else f"First of {n} building permits filed", "estimated": False})
 
-    issued = _earliest(_iso((weekly.get(i) or {}).get("issue_date")) for i in buildings)
-    if issued:
-        events.append({"date": issued, "label": "Building permit issued", "estimated": False})
+    known = issue_dates(ids, weekly, exports)
+    for i, (d, _) in known.items():
+        if i in shown:
+            shown[i]["issued"] = d          # changes.py dates "issued" lines with it
+    dated = sorted(known[i] for i in buildings if i in known)
+    if dated:
+        events.append({"date": dated[0][0], "label": "Building permit issued", "estimated": dated[0][1]})
 
     if filed:
         parcels = {r["parcel"] for r in own if r.get("parcel")}
@@ -126,10 +160,45 @@ def milestones_for(project, records, by_parcel, weekly):
     return events
 
 
-def add_milestones(projects, records, by_parcel, weekly, history):
+def evidence(p):
+    """(date, exact) of the earliest record that shows the project at its
+    stage, or None. Used to check a date a build "saw" a stage change: when
+    the records showed the stage well before, the change was the site's
+    (a new rule, better matching, an export), not the city's."""
+    ms = p.get("milestones") or []
+
+    def first(test):
+        got = sorted((m["date"], not m["estimated"]) for m in ms if test(m["label"]))
+        return got[0] if got else None
+
+    stage = p.get("status")
+    if stage == "Pre-Application":
+        return first(lambda t: t.startswith("Pre-development conference filed"))
+    if stage == "Applied":
+        return first(lambda t: t == "Building permit filed" or t.endswith("building permits filed"))
+    if stage == "Approved":
+        return first(lambda t: t.startswith(("Building permit issued", "Final plat recorded")))
+    if stage == "Under Construction":
+        found = first(lambda t: t.startswith(("First trade permit", "Water meter permit filed")))
+        return (found[0], False) if found else None          # a sign, never the start itself
+    if stage == "Complete":
+        ends = [i.get("finalDate") for i in p.get("incentives") or [] if i.get("finalDate")]
+        if ends:
+            return (min(ends), True)                           # MFTE final certificate
+        last = (p.get("meters") or {}).get("last")
+        return (last, False) if last else None
+    return None
+
+
+# A build that saw a stage change within this many days of the record that
+# shows it is believed; further apart, the record's date is used.
+SLACK_DAYS = 14
+
+
+def add_milestones(projects, records, by_parcel, weekly, history, exports=None):
     for p in projects:
         try:
-            p["milestones"] = milestones_for(p, records, by_parcel, weekly)
+            p["milestones"] = milestones_for(p, records, by_parcel, weekly, exports)
         except Exception:  # never let the timeline hold up a build
             p["milestones"] = []
         entry = history.get(p.get("id")) or {}
@@ -138,8 +207,16 @@ def add_milestones(projects, records, by_parcel, weekly, history):
         defining = STAGE_EVENT.get(p.get("status"))
         known = {e["date"] for e in p["milestones"]
                  if not e["estimated"] and defining and e["label"].startswith(defining)}
-        if entry.get("exact") and entry.get("stage") == p.get("status"):
+        seen = entry.get("exact") and entry.get("stage") == p.get("status")
+        if seen:
             exact = True                      # a build saw the change happen
+            mine = ({"status", "statusUpdated"} & set(p.get("edited") or [])     # his edits always win
+                    or (p.get("stageSource") or "").startswith("edited by hand"))
+            shown = evidence(p) if p.get("autoAdded") and not mine else None
+            if shown and since and shown[0] < since and (
+                    date.fromisoformat(since) - date.fromisoformat(shown[0])).days > SLACK_DAYS:
+                since = p["statusUpdated"] = shown[0]
+                exact = shown[1]
         elif not p.get("autoAdded") and since:
             exact = True                      # typed into the sheet
         else:
@@ -150,7 +227,7 @@ def add_milestones(projects, records, by_parcel, weekly, history):
         # A back-filled Under Construction date is just the last permit filed,
         # which can predate the first trade permit that points to construction.
         # Use that trade permit's date instead (still an estimate).
-        if p.get("status") == "Under Construction" and not p["stageSinceExact"]:
+        if p.get("status") == "Under Construction" and not p["stageSinceExact"] and not seen:
             trade = [e["date"] for e in p["milestones"] if e["label"].startswith("First trade permit")]
             if trade:
                 p["statusUpdated"] = trade[0]

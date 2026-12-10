@@ -600,7 +600,7 @@ def insights(projects, hoods, tot_hoods, links, today, root):
             "rankKey": r,
             "pace": pace_line(p, tables, today),
             "hood": hood_bits.get(p.get("neighborhoodCouncil")) or "",
-            "changes": changes.lines_for(log, p["id"]),
+            "changes": changes.lines_for(log, p["id"], p),
             "since": log.get("since") or "",
         }
     return out
