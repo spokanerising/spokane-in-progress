@@ -4468,6 +4468,25 @@ body.is-textediting .textedit__on { outline: 2px solid var(--link) !important; o
 .statspage .article .aside, .statspage #data > p:not(.downloads) { font-family: var(--deck); font-size: var(--fs-lead); line-height: 1.55; color: var(--ink); }
 .statspage .section__sub { margin-top: 48px; }
 .statspage .chart + .aside { margin-top: 24px; }
+/* The benefits (section 6): its three numbers, the two-bar rows (new homes
+   against every home; now against before) and the research list. */
+.stats--benefits { margin: 20px 0 8px; }
+.stats--benefits[hidden] { display: none; }
+.duo { display: grid; gap: 14px; margin: 12px 0 8px; }
+.duo__row { display: grid; grid-template-columns: minmax(0, 190px) 1fr; align-items: center; gap: 12px; }
+.duo__label { font: 400 var(--fs-ui) var(--sans); line-height: 1.3; }
+.duo__label small { display: block; font-size: var(--fs-2xs); color: var(--muted); }
+.duo__bars { display: grid; gap: 3px; }
+.duo__bar { display: flex; align-items: center; gap: 8px; height: 18px; font: 700 var(--fs-sm) var(--sans); font-variant-numeric: tabular-nums; }
+.duo__bar i { display: block; height: 100%; min-width: 2px; }
+.duo__bar--b { height: 14px; font-weight: 400; color: var(--ink-2); }
+.duo__bar b { font-weight: inherit; white-space: nowrap; }
+@media (max-width: 560px) {
+  .duo__row { grid-template-columns: 1fr; gap: 4px; }
+}
+.research { margin: 12px 0 0; padding: 0; list-style: none; font-family: var(--deck); font-size: var(--fs-lead); line-height: 1.55; }
+.research li { margin: 0 0 14px; padding-left: 14px; border-left: 3px solid var(--rule); }
+.research b { font-family: var(--sans); }
 .section__num { margin-right: 10px; color: var(--accent); font-family: var(--sans); font-weight: 800; }
 @media (min-width: 900px) {
   .statspage .section .chart { margin-left: -60px; margin-right: -60px; }

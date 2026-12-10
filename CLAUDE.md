@@ -53,7 +53,7 @@ The repo is big (data history): clone with `--depth 50` and push with `git -c pu
 | --- | --- |
 | Map, list, filters, panel, search, phone tab bar | `index.html`, `app.js` (5,300 lines: use `tools/sections.py`), `styles.css` |
 | Project, area and developer pages (`/p/`, `/n/`, `/d/`, `/by/`) | `pages.py` writes them, `project_facts.py` (the shared renderer, also the map's Full details), `page.js`, `page.css` |
-| Stats | `stats.html`, `stats.js`; chart builder `/charts/`: `charts/index.html`, `chart-builder.js`, `chartdata.js` (counting engine shared with Stats) |
+| Stats | `stats.html`, `stats.js`; section 6 "The benefits": `benefits.py` (monthly `--fetch` in `peers.yml`, daily build → `data/benefits.json`); chart builder `/charts/`: `charts/index.html`, `chart-builder.js`, `chartdata.js` (counting engine shared with Stats) |
 | Latest (issue 242) | `latest.py` → `data/latest.json` (+ `data/latest.xml` RSS) → `latest.html` + `latest.js` (`/latest`); card in `cards.py`; Hide saves `latestHidden` |
 | Reader suggestions and photos (issue 269) | `suggest.js` (the form; off until `SITE_KEY` is set), `functions/suggest.js` (public `/suggest`, Turnstile, R2 `_inbox/`), `functions/api/inbox.js` + `admin/readers.js` (From readers tab), `readerPhotos` in `edits.py`, strip in `pages.py` |
 | Editor | `/admin/` (`admin/index.html`, desktop only), `editor.js` (pencil on the map), `merge-panel.js`, `functions/api/*` (Cloudflare functions: edit, upload, merge, split) |
