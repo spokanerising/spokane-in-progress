@@ -1,57 +1,404 @@
 {
-  "_about": "Hand-kept assumptions for the Development Atlas pro forma (issue 314). proforma.js reads this file. Each number names its source in 'sources'; tier is Spokane, Wash., U.S., or est (a placeholder until a better source is found). Update 'asOf' when you change numbers.",
-  "asOf": "2026-12-11",
-  "rates": { "sofr": 0.043, "t10": 0.041, "asOf": "2026-12-08", "constructionSpread": 0.03, "permSpread": 0.0175 },
-  "rentPerSqFt750": 2.1,
-  "salePerSqFt1400": 295,
-  "landPerLotSqFt": { "res": 12, "cc": 25, "com": 20, "dt": 60, "ind": 8 },
-  "trafficFeePerHome": { "low": 681, "mid": 521, "range": "$104 to $4,272 a home, by area" },
-  "hookups": [[4, 20904], [12, 41810], [40, 66897], [100, 146336], [100000, 250863]],
-  "affordableRentPerSqFt": { "mfte80": 1.85, "lihtc60": 1.55 },
-  "defaults": {
-    "soft": 0.2, "permits": 0.012, "vac": 0.07, "opexSmall": 4200, "opexLarge": 5800, "tax": 0.00966,
-    "sellCost": 0.06, "ltc": 0.65, "cap": 0.06, "exit": 0.0025, "hold": 7, "growth": 0.025, "margin": 0.15,
-    "leasePerMonth": 15, "salesPerMonth": 3, "benchmark": 0.15, "condoPenalty": 0.1
+ "_about": "Hand-kept assumptions for the Development Atlas pro forma (issue 314). proforma.js reads this file. Each number names its source in 'sources'; tier is Spokane, Wash., U.S., or est (a placeholder until a better source is found). Update 'asOf' when you change numbers.",
+ "asOf": "2026-12-11",
+ "rates": {
+  "sofr": 0.043,
+  "t10": 0.041,
+  "asOf": "2026-12-08",
+  "constructionSpread": 0.03,
+  "permSpread": 0.0175
+ },
+ "rentPerSqFt750": 2.1,
+ "salePerSqFt1400": 295,
+ "landPerLotSqFt": {
+  "res": 12,
+  "cc": 25,
+  "com": 20,
+  "dt": 60,
+  "ind": 8
+ },
+ "trafficFeePerHome": {
+  "areas": {
+   "Downtown": [
+    135.45,
+    103.58
+   ],
+   "Northeast": [
+    414.11,
+    316.67
+   ],
+   "Northwest": [
+    495.86,
+    379.19
+   ],
+   "South": [
+    1678.52,
+    1283.57
+   ],
+   "West Plains": [
+    2415.44,
+    1847.1
+   ],
+   "Latah Valley": [
+    4271.78,
+    3266.65
+   ]
   },
-  "types": [
-    { "id": "tri", "name": "Triplex", "units": [3, 3], "size": [700, 1400, 1000], "floors": [2, 3], "eff": 0.88, "cost": 205, "tenure": "rent", "predev": 5, "build": 11,
-      "what": "Three homes in one building, stacked or side by side. Built much like a house." },
-    { "id": "four", "name": "Fourplex", "units": [4, 4], "size": [650, 1300, 950], "floors": [2, 3], "eff": 0.88, "cost": 200, "tenure": "rent", "predev": 5, "build": 12,
-      "what": "Four homes in one building, often two up and two down. The largest building most lenders still treat like a house." },
-    { "id": "six", "name": "Sixplex", "units": [6, 6], "size": [600, 1100, 850], "floors": [2, 3], "eff": 0.86, "cost": 200, "tenure": "rent", "predev": 6, "build": 14,
-      "what": "Six homes off a shared stair. Above four homes it needs a commercial loan and the commercial building code." },
-    { "id": "town", "name": "Townhomes", "units": [2, 40], "size": [1000, 1800, 1400], "floors": [2, 3], "eff": 1, "cost": 190, "tenure": "sell", "lotPerHome": 1600, "predev": 6, "build": 12,
-      "what": "Homes side by side, each with its own front door and nobody above or below. Usually sold." },
-    { "id": "walk", "name": "Walk-up flats", "units": [8, 60], "size": [500, 1000, 720], "floors": [3, 4], "eff": 0.82, "cost": 195, "tenure": "rent", "predev": 9, "build": 16,
-      "what": "One-floor apartments in a three- or four-story wood building with stairs and no elevator. The cheapest way to build apartments." },
-    { "id": "pod", "name": "5-over-1", "units": [30, 250], "size": [450, 950, 700], "floors": [5, 6], "eff": 0.8, "cost": 235, "tenure": "rent", "predev": 12, "build": 20,
-      "what": "Four or five wood floors on a concrete ground floor (shops, lobby, or parking), with elevators." },
-    { "id": "mid", "name": "Mid-rise", "units": [60, 400], "size": [450, 1000, 720], "floors": [7, 12], "eff": 0.8, "cost": 330, "tenure": "rent", "predev": 14, "build": 26,
-      "what": "Seven or more floors of concrete or steel, with elevators. Costs much more per foot." }
+  "note": "1–2 floors, 3–10 floors"
+ },
+ "hookups": [
+  [
+   4,
+   20904
   ],
-  "sources": {
-    "land": ["est", "Rough land value per sq ft of lot by zone; county values to come"],
-    "cost": ["est", "Placeholder until Spokane builder figures arrive"],
-    "rent": ["est", "Citywide placeholder; Zillow rents by ZIP to come"],
-    "sale": ["est", "Citywide placeholder; Zillow prices by ZIP to come"],
-    "cap": ["Spokane", "Kidder Mathews, Spokane County apartment sales, 2024–25"],
-    "vac": ["Wash.", "Kidder Mathews, Eastern Washington, Q3 2026"],
-    "tax": ["Spokane", "City of Spokane MFTE page (about $966 per $100,000)"],
-    "tif": ["Spokane", "City transportation impact fees, 2026: average of the four main areas"],
-    "gfc": ["Spokane", "City water and sewer connection charges, 2026, by meter size"],
-    "rate": ["U.S.", "SOFR plus 3 points"],
-    "perm": ["U.S.", "10-year Treasury plus 1.75 points"],
-    "time": ["U.S.", "NAHB, permit to completion, 2025"],
-    "opex": ["U.S.", "National Apartment Association, 2025, scaled to Spokane"],
-    "soft": ["U.S.", "Rule of thumb, 15–25% of building cost"],
-    "permits": ["est", "Placeholder"],
-    "ltc": ["U.S.", "Typical construction loan"],
-    "margin": ["U.S.", "Developer norm, 12–20% of cost"],
-    "hold": ["U.S.", "Typical hold, five to ten years"],
-    "growth": ["est", "Placeholder; WCRER rent trend to come"],
-    "lease": ["U.S.", "About 15 leases a month"],
-    "sellcost": ["U.S.", "Agent and closing costs"],
-    "predev": ["est", "Placeholder"],
-    "exit": ["U.S.", "Common underwriting cushion"]
+  [
+   12,
+   41810
+  ],
+  [
+   40,
+   66897
+  ],
+  [
+   100,
+   146336
+  ],
+  [
+   100000,
+   250863
+  ]
+ ],
+ "affordableRentPerSqFt": {
+  "mfte80": 1.85,
+  "lihtc60": 1.55
+ },
+ "defaults": {
+  "soft": 0.2,
+  "vac": 0.07,
+  "opexSmall": 4200,
+  "opexLarge": 5800,
+  "tax": 0.00966,
+  "sellCost": 0.06,
+  "ltc": 0.65,
+  "cap": 0.06,
+  "exit": 0.0025,
+  "hold": 7,
+  "growth": 0.025,
+  "margin": 0.15,
+  "leasePerMonth": 15,
+  "salesPerMonth": 3,
+  "benchmark": 0.15,
+  "condoPenalty": 0.1
+ },
+ "types": [
+  {
+   "id": "tri",
+   "name": "Triplex",
+   "units": [
+    3,
+    3
+   ],
+   "size": [
+    700,
+    1400,
+    1000
+   ],
+   "floors": [
+    2,
+    3
+   ],
+   "eff": 0.88,
+   "cost": 195,
+   "tenure": "rent",
+   "predev": 5,
+   "build": 11,
+   "what": "Three homes in one building, stacked or side by side. Built much like a house.",
+   "costSrc": "2026 range for a townhouse in Spokane and the Tri-Cities, $170–220 a sq. ft., before design and fees (Washington contractors’ directory)"
+  },
+  {
+   "id": "four",
+   "name": "Fourplex",
+   "units": [
+    4,
+    4
+   ],
+   "size": [
+    650,
+    1300,
+    950
+   ],
+   "floors": [
+    2,
+    3
+   ],
+   "eff": 0.88,
+   "cost": 195,
+   "tenure": "rent",
+   "predev": 5,
+   "build": 12,
+   "what": "Four homes in one building, often two up and two down. The largest building most lenders still treat like a house.",
+   "costSrc": "2026 range for a townhouse in Spokane and the Tri-Cities, $170–220 a sq. ft., before design and fees (Washington contractors’ directory)"
+  },
+  {
+   "id": "town",
+   "name": "Townhomes",
+   "units": [
+    2,
+    40
+   ],
+   "size": [
+    1000,
+    1800,
+    1400
+   ],
+   "floors": [
+    2,
+    3
+   ],
+   "eff": 1,
+   "cost": 195,
+   "tenure": "sell",
+   "lotPerHome": 1600,
+   "predev": 6,
+   "build": 12,
+   "what": "Homes side by side, each with its own front door and nobody above or below. Usually sold.",
+   "costSrc": "2026 range for a townhouse in Spokane and the Tri-Cities, $170–220 a sq. ft., before design and fees (Washington contractors’ directory)"
+  },
+  {
+   "id": "walk",
+   "name": "Walk-up flats",
+   "units": [
+    8,
+    60
+   ],
+   "size": [
+    500,
+    1000,
+    720
+   ],
+   "floors": [
+    3,
+    4
+   ],
+   "eff": 0.82,
+   "cost": 165,
+   "tenure": "rent",
+   "predev": 9,
+   "build": 16,
+   "what": "One-floor apartments in a three- or four-story wood building with stairs and no elevator. The cheapest way to build apartments.",
+   "costSrc": "2026 range for a garden apartment in Spokane and the Tri-Cities, $150–180 a sq. ft., before design and fees (Washington contractors’ directory)"
+  },
+  {
+   "id": "pod",
+   "name": "5-over-1",
+   "units": [
+    30,
+    250
+   ],
+   "size": [
+    450,
+    950,
+    700
+   ],
+   "floors": [
+    5,
+    6
+   ],
+   "eff": 0.8,
+   "cost": 250,
+   "tenure": "rent",
+   "predev": 12,
+   "build": 20,
+   "what": "Four or five wood floors on a concrete ground floor (shops, lobby, or parking), with elevators.",
+   "costSrc": "2026 range for a wood or podium mid-rise in Spokane and the Tri-Cities, $220–280 a sq. ft., before design and fees (Washington contractors’ directory)"
+  },
+  {
+   "id": "mid",
+   "name": "Mid-rise",
+   "units": [
+    60,
+    400
+   ],
+   "size": [
+    450,
+    1000,
+    720
+   ],
+   "floors": [
+    7,
+    12
+   ],
+   "eff": 0.8,
+   "cost": 280,
+   "tenure": "rent",
+   "predev": 14,
+   "build": 26,
+   "what": "Seven or more floors of concrete or steel, with elevators. Costs much more per foot.",
+   "costSrc": "2026 range for a wood or podium mid-rise (top of the range, for a concrete frame) in Spokane and the Tri-Cities, $220–280 a sq. ft., before design and fees (Washington contractors’ directory)"
+  },
+  {
+   "id": "high",
+   "name": "High-rise",
+   "units": [
+    100,
+    600
+   ],
+   "size": [
+    450,
+    1100,
+    750
+   ],
+   "floors": [
+    13,
+    30
+   ],
+   "eff": 0.78,
+   "cost": 430,
+   "tenure": "rent",
+   "predev": 18,
+   "build": 30,
+   "onlyDowntown": true,
+   "what": "A concrete or steel tower of 13 floors or more, with elevators. Only downtown, where zoning allows the height.",
+   "costSrc": "2026 range for a concrete high-rise in Spokane and the Tri-Cities, $380–480 a sq. ft., before design and fees (Washington contractors’ directory)",
+   "floorsStart": 16
   }
+ ],
+ "sources": {
+  "land": [
+   "est",
+   "Rough land value per sq ft of lot by zone; county values to come"
+  ],
+  "cost": [
+   "Wash.",
+   "Varies by building type"
+  ],
+  "rent": [
+   "est",
+   "Citywide placeholder; Zillow rents by ZIP to come"
+  ],
+  "sale": [
+   "est",
+   "Citywide placeholder; Zillow prices by ZIP to come"
+  ],
+  "cap": [
+   "Spokane",
+   "A typical assumption, not a fixed figure. Spokane County apartment sales ran 5.7–6.7% in 2024–25 (Kidder Mathews)"
+  ],
+  "vac": [
+   "Wash.",
+   "Kidder Mathews, Eastern Washington, Q3 2026"
+  ],
+  "tax": [
+   "Spokane",
+   "City of Spokane MFTE page (about $966 per $100,000)"
+  ],
+  "tif": [
+   "Spokane",
+   "City transportation impact fees, 2026, for this lot’s service area"
+  ],
+  "gfc": [
+   "Spokane",
+   "City water and sewer connection charges, 2026, by meter size"
+  ],
+  "rate": [
+   "U.S.",
+   "SOFR plus 3 points"
+  ],
+  "perm": [
+   "U.S.",
+   "10-year Treasury plus 1.75 points"
+  ],
+  "time": [
+   "U.S.",
+   "NAHB, permit to completion, 2025"
+  ],
+  "opex": [
+   "U.S.",
+   "National Apartment Association, 2025, scaled to Spokane"
+  ],
+  "soft": [
+   "U.S.",
+   "Rule of thumb, 15–25% of building cost"
+  ],
+  "permits": [
+   "Spokane",
+   "City 2026 fee schedule: building permit by value, plus 65% for plan review and a 2.5% technology fee. Electrical, plumbing, and mechanical permits are extra"
+  ],
+  "ltc": [
+   "U.S.",
+   "Typical construction loan"
+  ],
+  "margin": [
+   "U.S.",
+   "Developer norm, 12–20% of cost"
+  ],
+  "hold": [
+   "U.S.",
+   "Typical hold, five to ten years"
+  ],
+  "growth": [
+   "Spokane",
+   "Zillow Observed Rent Index, city of Spokane"
+  ],
+  "lease": [
+   "U.S.",
+   "About 15 leases a month"
+  ],
+  "sellcost": [
+   "U.S.",
+   "Agent and closing costs"
+  ],
+  "predev": [
+   "est",
+   "Placeholder"
+  ],
+  "exit": [
+   "U.S.",
+   "Common underwriting cushion"
+  ]
+ },
+ "permitFee": {
+  "table": [
+   [
+    0,
+    73,
+    13,
+    2000
+   ],
+   [
+    25000,
+    372,
+    10,
+    25000
+   ],
+   [
+    50000,
+    622,
+    7,
+    50000
+   ],
+   [
+    100000,
+    972,
+    5,
+    100000
+   ],
+   [
+    500000,
+    2972,
+    4,
+    500000
+   ],
+   [
+    1000000,
+    4972,
+    3,
+    1000000
+   ]
+  ],
+  "planReview": 0.65,
+  "tech": 0.025,
+  "flat": 184,
+  "asOf": "2026"
+ }
 }

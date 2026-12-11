@@ -35,6 +35,7 @@ recs = {r["id"]: r for r in cap.compute(parcels, zones, blds, [], zr.load())}
 site, _ = make_site(with_facts=False)
 for f in ("atlas.html", "atlas.js", "atlas.css", "proforma.js", "proforma.css"):
     shutil.copy(os.path.join(REPO, f), site)
+shutil.copy(os.path.join(HERE, "fixtures", "benefits-rent.json"), os.path.join(site, "data", "benefits.json"))   # Zillow rents, for rent growth
 index = cap.write_tiles(list(recs.values()), os.path.join(site, "data", "capacity"), None, blds)
 t = index["totals"]
 
@@ -84,6 +85,11 @@ with sync_playwright() as pw:
             if not pg.locator("input[data-k=units]").is_disabled():
                 check(hi * s["size"] <= fa + 1, f"{width}px: {s['type']}: the homes slider stops at what fits ({hi})")
         check(pg.evaluate("ProForma._state().best().every((o) => o.floors <= %d)" % r["floors"]), f"{width}px: the recommendation stays inside zoning")
+        rows = {x["month"]: x["rent"] for x in json.load(open(os.path.join(HERE, "fixtures", "benefits-rent.json")))["rentMonthly"]["rows"]}
+        last = max(rows)
+        five = (rows[last] / rows[f"{int(last[:4]) - 5}{last[4:]}"]) ** 0.2 - 1
+        check(abs(pg.evaluate("ProForma._state().model().a.growth") - round(five, 3)) < 1e-9, f"{width}px: rent growth is Zillow's five-year trend ({five:.3f})")
+        check(pg.evaluate("ProForma._state().lot.tif") == "South", f"{width}px: 1503 E 10th is in the South impact fee area")
         over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
         check(over <= 1, f"{width}px: pencil tab scrolls sideways by {over}px")
         # Your numbers: a typed number is marked as the reader's and can be undone.
