@@ -3,7 +3,7 @@ Perry parcels (capacity.py's own output) load as the map pans; the totals on
 the page match index.json; a lot's card shows the same numbers capacity.py
 worked out; address search finds the lot; it works on phones, in dark mode,
 and before the first monthly run has written any data."""
-import json, os, shutil, sys
+import json, os, re, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import make_site, wire, SITE, REPO, HERE
 sys.path.insert(0, REPO)
@@ -33,7 +33,7 @@ blds = [{"ring": dec(b), "h": H.get(cap.building_key(dec(b)))} for b in F["build
 recs = {r["id"]: r for r in cap.compute(parcels, zones, blds, [], zr.load())}
 
 site, _ = make_site(with_facts=False)
-for f in ("atlas.html", "atlas.js", "atlas.css"):
+for f in ("atlas.html", "atlas.js", "atlas.css", "proforma.js", "proforma.css"):
     shutil.copy(os.path.join(REPO, f), site)
 index = cap.write_tiles(list(recs.values()), os.path.join(site, "data", "capacity"), None, blds)
 t = index["totals"]
@@ -65,6 +65,37 @@ with sync_playwright() as pw:
         check(f"Tallest building today\tAbout {r['tallTodayFt']} ft" in card or f"About {r['tallTodayFt']} ft (2022 lidar)" in card, f"{width}px: today's tallest building, from lidar")
         over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
         check(over <= 1, f"{width}px: scrolls sideways by {over}px")
+        check("development atlas" in card.lower() and "beta" in card.lower(), f"{width}px: the Development Atlas, labeled beta")
+        # The pro forma (proforma.js, issue 314): Does it pencil?
+        pg.wait_for_selector(".pf__tabs [data-tab=p]")
+        pg.click(".pf__tabs [data-tab=p]")
+        pg.wait_for_selector(".pf__verdict")
+        pen = pg.inner_text("#card .pf").lower()
+        check(("most likely to pencil" in pen or "closest to penciling" in pen) and ("pencils" in pen or "doesn’t pencil" in pen), f"{width}px: a recommendation and a verdict")
+        check(not re.search(r"\$\d+k\b", pen), f"{width}px: dollars spelled out, house style")
+        check(pg.locator(".pf__zoning").is_hidden(), f"{width}px: the zoning tab hides")
+        s = pg.evaluate("ProForma._state().st")
+        fa = r["floorAreaSqFt"]
+        for c in pg.locator(".pf__chip").all():   # every type offered fits the lot
+            c.click(); pg.wait_for_timeout(50)
+            s = pg.evaluate("ProForma._state().st")
+            hi = int(pg.get_attribute("input[data-k=units]", "max"))
+            check(s["units"] * s["size"] <= fa + 1 and s["floors"] <= r["floors"], f"{width}px: {s['type']} fits: {s['units']} x {s['size']} sq ft, {s['floors']} floors")
+            if not pg.locator("input[data-k=units]").is_disabled():
+                check(hi * s["size"] <= fa + 1, f"{width}px: {s['type']}: the homes slider stops at what fits ({hi})")
+        check(pg.evaluate("ProForma._state().best().every((o) => o.floors <= %d)" % r["floors"]), f"{width}px: the recommendation stays inside zoning")
+        over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+        check(over <= 1, f"{width}px: pencil tab scrolls sideways by {over}px")
+        # Your numbers: a typed number is marked as the reader's and can be undone.
+        pg.click(".pf__tabs [data-tab=a]")
+        pg.fill("#pf-cost", "400")
+        pg.press("#pf-cost", "Tab")
+        pg.wait_for_selector(".pf__tier--mine")
+        check(pg.evaluate("ProForma._state().model().a.cost") == 400, f"{width}px: your building cost is used")
+        pg.click("[data-reset=cost]")
+        check(pg.locator(".pf__tier--mine").count() == 0, f"{width}px: Undo puts ours back")
+        check(not problems, f"{width}px pro forma: {problems}")
+        pg.click(".pf__tabs [data-tab=z]")
         if width == 1280:
             tot = pg.inner_text("#totals")
             check(f"{t['modeled']:,} city lots" in tot and f"{t['floorAreaSqFt'] / 1e6:.1f} million sq ft" in tot,

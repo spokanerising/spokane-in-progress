@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Zoning Atlas — Spokane in Progress</title>
-<meta name="description" content="What Spokane’s zoning code allows on every city lot: height, setbacks, floor area, and a rough count of homes, drawn in 3D beside the buildings standing today.">
+<title>Development Atlas (beta) — Spokane in Progress</title>
+<meta name="description" content="What Spokane’s zoning code allows on every city lot, drawn in 3D beside the buildings standing today, and a rough test of which buildings would pay for themselves.">
 <link rel="canonical" href="https://projects.spokanerising.com/atlas">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Spokane in Progress">
 <meta property="og:url" content="https://projects.spokanerising.com/atlas">
-<meta property="og:title" content="Zoning Atlas · Spokane in Progress">
-<meta property="og:description" content="What Spokane’s zoning code allows on every city lot: height, setbacks, floor area, and a rough count of homes, drawn in 3D beside the buildings standing today.">
+<meta property="og:title" content="Development Atlas · Spokane in Progress">
+<meta property="og:description" content="What Spokane’s zoning code allows on every city lot, drawn in 3D beside the buildings standing today, and a rough test of which buildings would pay for themselves.">
 <meta property="og:image" content="https://projects.spokanerising.com/og-card.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -36,6 +36,7 @@
 <link href="styles.css" rel="stylesheet">
 <link href="/vendor/maplibre-gl-4.7.1/maplibre-gl.css" rel="stylesheet">
 <link href="atlas.css" rel="stylesheet">
+<link href="proforma.css" rel="stylesheet">
 </head>
 <body class="page page--atlas">
 
@@ -62,9 +63,9 @@
   <div class="atlas__map" id="map" role="region" aria-label="Map of what zoning allows on each lot"></div>
 
   <section class="atlas__intro" id="intro">
-    <p class="kicker">Zoning Atlas <span class="atlas__est">Estimate</span></p>
+    <p class="kicker">Development Atlas <span class="atlas__est">Beta</span></p>
     <h1 class="atlas__hed">What zoning allows</h1>
-    <p class="atlas__dek">Each pale block is the most building Spokane’s zoning code allows on a lot. Dark shapes are the buildings standing today. Tap a lot for the numbers.</p>
+    <p class="atlas__dek">Each pale block is the most building Spokane’s zoning code allows on a lot. Dark shapes are the buildings standing today. Tap a lot for the numbers, and to see whether a new building there would pencil out.</p>
     <form class="atlas__search" id="search" role="search">
       <label class="visually-hidden" for="q">Find an address</label>
       <input id="q" type="search" placeholder="Find an address" autocomplete="off" enterkeyhint="search">
@@ -88,7 +89,7 @@
   <p class="atlas__hint" id="hint" role="status" hidden>Zoom in to see each lot</p>
 
   <aside class="atlas__card" id="card" aria-live="polite" hidden></aside>
-  <noscript><p class="atlas__noscript">The Zoning Atlas needs JavaScript.</p></noscript>
+  <noscript><p class="atlas__noscript">The Development Atlas needs JavaScript.</p></noscript>
 </main>
 
 <!-- Phones (issue #45): the app's tab bar. Hidden on wider screens. -->
@@ -105,6 +106,7 @@
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0d8e55f3e15f4e3d9fef71d949e24dc5", "spa": true}'></script>
 <script src="/oops.js"></script>
 <script src="/vendor/maplibre-gl-4.7.1/maplibre-gl.js"></script>
+<script src="/proforma.js"></script>
 <script src="/atlas.js"></script>
 <script src="/install.js"></script>
 </body>

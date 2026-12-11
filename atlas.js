@@ -1,4 +1,4 @@
-/* The Zoning Atlas (/atlas, issue 298): the most building Spokane's zoning
+/* The Development Atlas (/atlas, issues 298 and 314; called the Zoning Atlas until Dec. 2026): the most building Spokane's zoning
    allows on every city lot, drawn in 3D beside the buildings standing today.
 
    Data: capacity.py writes data/capacity/index.json (date, city totals, the
@@ -263,7 +263,9 @@
     const card = $("card");
     if (!p) { card.hidden = true; card.innerHTML = ""; return; }
     card.innerHTML = cardHtml(p);
+    card.dataset.lot = id;
     card.hidden = false;
+    if (window.ProForma) window.ProForma.attach(p, card);   // the pro forma tabs (proforma.js, issue 314)
     card.querySelector(".atlas__close").addEventListener("click", () => select(null));
     const c = p.ringLL[0];
     if (phone()) {   // keep the lot in view between the intro and the sheet
@@ -281,7 +283,7 @@
     const zone = [p.label, p.zoneName].filter(Boolean).map(esc).join(" · ");
     const lot = p.lotSqFt ? `${r100(p.lotSqFt)} sq ft lot` : "";
     const head = `<button type="button" class="atlas__close" aria-label="Close">×</button>
-      <p class="kicker">Zoning Atlas <span class="atlas__est">Estimate</span></p>
+      <p class="kicker">Development Atlas <span class="atlas__est">Beta</span></p>
       <h2 class="atlas__addr">${esc(addr)}</h2>
       <p class="atlas__sub">${[zone, lot].filter(Boolean).join(" · ")}</p>`;
     if (p.skip) return `${head}<p class="atlas__skip">Not estimated: ${esc(p.skip)}.</p>`;

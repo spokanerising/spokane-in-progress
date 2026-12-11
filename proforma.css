@@ -1,0 +1,145 @@
+/* The Development Atlas pro forma (proforma.js, issue 314): the "Does it pencil?"
+   and "Your numbers" tabs on a lot's card. Brand tokens only; numbers in tabular figures. */
+.atlas__card.pf-wide { width: 440px; }
+.pf, .pf__zoning { font-variant-numeric: tabular-nums; }
+
+/* Tabs: a quiet underline, like a newspaper's section rule */
+.pf__tabs { display: flex; gap: 18px; margin: 0 0 14px; border-bottom: 1px solid var(--rule); }
+.pf__tabs button { padding: 6px 0 8px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; font-family: var(--sans); font-size: var(--fs-sm); color: var(--muted); cursor: pointer; white-space: nowrap; }
+.pf__tabs button:hover { color: var(--ink); }
+.pf__tabs button[aria-selected="true"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
+.pf__tabs button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+/* The recommendation */
+.pf__rec { margin: 0 0 16px; padding: 10px 12px 11px; background: var(--paper-2); border-top: 3px solid var(--muted); }
+.pf__rec.is-good { border-top-color: var(--stage-5); }
+.pf__rectop { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; }
+.pf__reck { margin: 0 0 3px; font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: var(--ls-caps); color: var(--ink); }
+.pf__recm { margin: 0; color: var(--ink); line-height: 1.4; }
+.pf__try { flex: none; padding: 4px 12px; border: 1px solid var(--ink); border-radius: 14px; background: var(--ink); color: var(--surface); font-family: var(--sans); font-size: var(--fs-xs); cursor: pointer; }
+.pf__recon { flex: none; padding-top: 3px; font-size: var(--fs-xs); color: var(--muted); }
+.pf__recmore { margin-top: 8px; font-size: var(--fs-xs); }
+.pf__recmore summary { cursor: pointer; color: var(--link); }
+.pf__recmore ol { margin: 6px 0 0; padding-left: 18px; }
+.pf__recmore li { margin: 0 0 4px; color: var(--muted); }
+.pf__recp { margin-left: 6px; color: var(--ink-2); }
+.pf__recmore em { margin-left: 6px; font-style: normal; color: var(--alert); }
+.pf__fine2 { margin: 6px 0 0; color: var(--muted); }
+.pf__link { padding: 0; border: 0; background: none; color: var(--link); font: inherit; text-align: left; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; cursor: pointer; }
+
+/* Numbered steps */
+.pf__sec { padding: 12px 0 14px; border-top: 1px solid var(--rule); }
+.pf__h { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-family: var(--sans); font-size: var(--fs-sm); font-weight: 700; color: var(--ink); }
+.pf__h span { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); color: var(--surface); font-size: 11px; font-weight: 600; }
+.pf__h--adv { margin: 18px 0 4px; font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: var(--ls-caps); }
+
+/* Step 1: what to build */
+.pf__chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.pf__chip, .pf__seg2 button { padding: 4px 10px; border: 1px solid var(--rule); border-radius: 14px; background: var(--surface); font-family: var(--sans); font-size: var(--fs-xs); color: var(--ink); cursor: pointer; }
+.pf__chip:hover, .pf__seg2 button:hover { border-color: var(--ink-2); }
+.pf__chip[aria-pressed="true"], .pf__seg2 button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.pf__what { margin: 9px 0 10px; color: var(--ink-2); font-size: var(--fs-xs); line-height: 1.45; }
+.pf__what b { color: var(--ink); }
+.pf__row2 { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pf__seg2 { display: inline-flex; }
+.pf__seg2 button { border-radius: 0; }
+.pf__seg2 button:first-child { border-radius: 14px 0 0 14px; }
+.pf__seg2 button:last-child { border-left: 0; border-radius: 0 14px 14px 0; }
+.pf__sel { max-width: 100%; padding: 4px 8px; border: 1px solid var(--rule); border-radius: 14px; background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: var(--fs-xs); line-height: 1.3; }
+.pf__no { margin: 8px 0 0; font-size: var(--fs-xs); color: var(--muted); }
+.pf__no:empty { display: none; }
+.pf__no--warn { color: var(--alert); }
+
+/* Step 2: how big */
+.pf__use { margin: 0 0 6px; color: var(--ink-2); }
+.pf__usebar { height: 6px; margin-bottom: 12px; background: var(--paper-3); }
+.pf__usebar i { display: block; height: 100%; background: var(--ink-2); }
+.pf__max { display: inline-block; margin-left: 4px; padding: 0 5px; border-radius: 2px; background: var(--ink); color: var(--surface); font-size: 10px; text-transform: uppercase; letter-spacing: var(--ls-caps); vertical-align: 1px; }
+.pf__sliders { display: grid; gap: 10px; margin-top: 12px; }
+.pf__sliders--3 { grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 0; }
+.pf__sl { display: block; }
+.pf__sll { display: block; color: var(--ink-2); font-size: var(--fs-xs); }
+.pf__sll b { color: var(--ink); font-size: var(--fs-sm); font-weight: 600; }
+.pf__note { font-style: normal; color: var(--muted); }
+.pf__sliders--3 .pf__note { display: block; }
+.pf__sl input { width: 100%; margin: 4px 0 0; accent-color: var(--ink); }
+.pf__sl.is-locked input { opacity: .3; }
+
+/* Step 3: the verdict and the cost bar */
+.pf__verdict { margin: 0 0 12px; padding: 10px 12px; background: var(--paper-2); border-left: 4px solid var(--muted); }
+.pf__verdict.is-good { border-left-color: var(--stage-5); }
+.pf__verdict.is-bad { border-left-color: var(--alert); }
+.pf__vk { margin: 0 0 2px; font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: var(--ls-caps); color: var(--ink); }
+.pf__vk span { font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--muted); }
+.pf__big { margin: 0 0 4px; font-family: var(--display); font-size: 21px; line-height: 1.2; color: var(--ink); }
+.pf__verdict.is-small .pf__big { margin: 0; font-size: 17px; }
+.pf__vs { margin: 0; color: var(--ink-2); }
+.pf__vs strong { color: var(--ink); }
+
+.pf__cb { margin: 4px 0 6px; }
+.pf__cbbar { position: relative; display: flex; height: 14px; margin-top: 22px; background: var(--paper-3); }
+.pf__seg { display: block; height: 100%; }
+.pf__seg--land { background: var(--cat-4); }
+.pf__seg--hard { background: var(--cat-1); }
+.pf__seg--soft { background: var(--cat-2); }
+.pf__seg--fin { background: var(--cat-3); }
+.pf__seg--profit { background: repeating-linear-gradient(135deg, var(--muted) 0 1.5px, transparent 1.5px 5px); }
+.pf__cbmark { position: absolute; top: -22px; bottom: -3px; width: 0; border-left: 2px solid var(--ink); }
+.pf__cbmark span { position: absolute; top: 0; left: 4px; white-space: nowrap; font-size: var(--fs-xs); font-weight: 600; color: var(--ink); }
+.pf__cbmark.is-right span { left: auto; right: 4px; }
+.pf__key { display: flex; flex-wrap: wrap; gap: 3px 12px; margin: 6px 0 0; font-size: var(--fs-xs); color: var(--muted); }
+.pf__key i { display: inline-block; width: 9px; height: 9px; margin-right: 4px; vertical-align: -1px; }
+
+/* Step 4: timeline and return */
+.pf__tlbar { display: flex; gap: 1px; height: 10px; background: var(--paper-3); }
+.pf__tl { display: block; height: 100%; }
+.pf__tl--pre { background: var(--cat-4); }
+.pf__tl--build { background: var(--cat-1); }
+.pf__tl--lease { background: var(--cat-2); }
+.pf__tl--hold { background: var(--cat-5); }
+.pf__ret { margin: 10px 0 0; color: var(--ink-2); }
+.pf__ret strong { color: var(--ink); }
+
+.pf__go { display: block; width: 100%; margin: 4px 0 10px; padding: 8px 12px; border: 1px solid var(--ink); border-radius: 18px; background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: var(--fs-sm); cursor: pointer; }
+.pf__go:hover { background: var(--paper-2); }
+
+/* Source tags: Spokane, Wash., U.S., placeholder, or the reader's own */
+.pf__src { display: block; margin-top: 2px; font-size: 11px; line-height: 1.35; color: var(--muted); }
+.pf__tier { display: inline-block; margin-right: 3px; padding: 0 4px; border: 1px solid currentColor; border-radius: 2px; font-size: 9.5px; font-weight: 600; text-transform: uppercase; letter-spacing: var(--ls-caps); vertical-align: 1px; }
+.pf__tier--local { color: var(--accent); }
+.pf__tier--state { color: var(--ink-2); }
+.pf__tier--us { color: var(--muted); }
+.pf__tier--est { color: var(--alert); }
+.pf__tier--mine { border-color: var(--ink); background: var(--ink); color: var(--surface); }
+
+/* Your numbers: the verdict stays pinned while the reader scrolls */
+.pf__pin { position: sticky; top: -14px; z-index: 1; margin: 0 -18px; padding: 8px 18px 10px; background: var(--surface); border-bottom: 1px solid var(--rule); }
+.pf__pin .pf__verdict { margin: 0; }
+.pf__pinsub { margin: 6px 0 0; font-size: var(--fs-xs); color: var(--muted); }
+.pf__intro { margin: 12px 0 0; font-size: var(--fs-xs); color: var(--ink-2); }
+.pf__adv { width: 100%; border-collapse: collapse; }
+.pf__adv th { width: 42%; padding: 7px 8px 7px 0; font-weight: 400; text-align: left; vertical-align: top; color: var(--ink-2); }
+.pf__adv td { padding: 4px 0 6px; vertical-align: top; }
+.pf__adv tr + tr th, .pf__adv tr + tr td { border-top: 1px solid var(--rule); }
+.pf__adv tr.is-mine th { color: var(--ink); font-weight: 600; }
+.pf__inw { display: inline-flex; align-items: center; gap: 6px; }
+.pf__in { width: 96px; padding: 3px 6px; border: 1px solid var(--rule); border-radius: 3px; background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; text-align: right; }
+.pf__in:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
+.pf__adv tr.is-mine .pf__in { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.pf__in:disabled { opacity: .5; }
+.pf__u { font-size: var(--fs-xs); color: var(--muted); }
+.pf__res { margin-top: 2px; }
+.pf__res td { color: var(--ink); }
+
+@media (max-width: 640px) {
+  .atlas__card.pf-wide { width: auto; max-height: 70%; }
+  .pf__tabs { gap: 14px; }
+  .pf__tabs button { font-size: var(--fs-xs); }
+  .pf__sliders--3 { gap: 10px; }
+  .pf__adv th { width: 38%; }
+  .pf__in, .pf__sel { font-size: 16px; }   /* under 16px, iPhones zoom the page on focus */
+  .pf__sel { padding: 2px 8px; }
+  .pf__chip, .pf__seg2 button { font-size: 14px; }
+  .pf__in { width: 88px; }
+  .pf__pin { top: -12px; margin: 0 -16px; padding: 8px 16px 10px; }
+}

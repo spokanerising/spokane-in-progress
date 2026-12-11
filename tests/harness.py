@@ -61,7 +61,7 @@ SITE_FILES = ["index.html", "brand.css", "stages.js", "about.html", "stats.html"
               "install.js", "sw.js", "oops.js", "chartdata.js", "chart-builder.js", "theme.js", "page.js", "page.css", "suggest.js",
               "notfound.js", "chart-notes-editor.js", "text-editor.js", "latest.html", "latest.js",
               "wrapped.html", "wrapped.js", "wrapped.css",
-              "wrapped-promo.js", "wrapped-promo.css", "atlas.html", "atlas.js", "atlas.css"]
+              "wrapped-promo.js", "wrapped-promo.css", "atlas.html", "atlas.js", "atlas.css", "proforma.js", "proforma.css"]
 
 
 def make_site(with_facts=True):
@@ -115,6 +115,7 @@ def make_site(with_facts=True):
         shutil.copy(odds, os.path.join(d, "data", "stage-odds.json"))
     # Words Anthony rewrote on Stats (text-editor.js): the file as it ships.
     shutil.copy(os.path.join(REPO, "data", "page-text.json"), os.path.join(d, "data", "page-text.json"))
+    shutil.copy(os.path.join(REPO, "data", "proforma.json"), os.path.join(d, "data", "proforma.json"))   # the Atlas pro forma (issue 314)
     # The Latest page's feed (issue 242): a frozen copy, or today's with live data.
     feed = os.path.join(REPO, "data", "latest.json") if LIVE else os.path.join(HERE, "fixtures", "latest.json")
     if os.path.exists(feed):
