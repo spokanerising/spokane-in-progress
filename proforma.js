@@ -22,10 +22,23 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   // ---- data: assumptions and the two map layers, loaded once ----------------------
-  let D = null, MFTE = null, QCT = null, RENTS = null;
+  let D = null, MFTE = null, QCT = null, RENTS = null, MARKET = null, TIFS = null, ZIPS = null;
   const json = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const ready = Promise.all([json("/data/proforma.json"), json("/layers/mfte.geojson"), json("/layers/qct.geojson"), json("/data/benefits.json")])
-    .then(([d, m, q, b]) => { D = d; MFTE = m; QCT = q; RENTS = rentTrend(b); });
+  let loading = null;   // fetched when the first lot opens, not on page load
+  const ready = () => loading || (loading = Promise.all([json("/data/proforma.json"), json("/layers/mfte.geojson"), json("/layers/qct.geojson"), json("/data/benefits.json"),
+    json("/data/rates.json"), json("/data/market.json"), json("/layers/impact-fees.geojson"), json("/layers/zips.geojson")])
+    .then(([d, m, q, b, r, mk, t, z]) => {
+      D = d; MFTE = m; QCT = q; RENTS = rentTrend(b); MARKET = mk && mk.zip ? mk : null; TIFS = t; ZIPS = z;
+      if (D && r && r.sofr && r.t10) Object.assign(D.rates, { sofr: r.sofr, t10: r.t10, asOf: r.sofrOn > r.t10On ? r.t10On : r.sofrOn, live: true });   // market.py, weekly
+    }));
+
+  // Zillow by ZIP code (market.py): how this lot's ZIP compares with the city, for rents ("rent") and prices ("value", "condo").
+  function zipRatio(key) {
+    const z = MARKET && lot.zip && MARKET.zip[lot.zip], c = MARKET && MARKET.city[key];
+    if (!z || !z[key] || !c) return null;
+    return { ratio: clamp(z[key] / c, 0.7, 1.5), here: z[key], city: c };
+  }
+  const saleKey = () => (st.type === "town" ? "value" : "condo");
 
   // Rent growth from Zillow's rent index for the city (benefits.py keeps it monthly): yearly change over 5 and 10 years.
   function rentTrend(b) {
@@ -36,6 +49,7 @@
     const g = (n) => (back(n) ? Math.pow(last.rent / back(n), 1 / n) - 1 : null);
     return { five: g(5), ten: g(10), month: last.month, rent: last.rent };
   }
+  const dayName = (iso) => { const [y, m, d] = iso.split("-").map(Number); return `${["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."][m - 1]} ${d}, ${y}`; };
   const monthName = (ym) => { const [y, m] = ym.split("-").map(Number); return `${["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."][m - 1]} ${y}`; };
 
   // The city's transportation impact fee service areas (SMC 17D.075, Appendix B) are only a PDF map,
@@ -76,7 +90,10 @@
   const TIER = { Spokane: ["Spokane", "local"], "Wash.": ["Wash.", "state"], "U.S.": ["U.S.", "us"], est: ["Placeholder", "est"] };
   const tag = (k) => {
     const t = typeOf(st.type), s = k === "cost" ? ["Wash.", t.costSrc] : k === "land" && P.landValue ? ["Spokane", "County assessed land value for this lot; sale prices often run higher"]
-      : k === "tif" ? ["Spokane", `${D.sources.tif[1]}: ${lot.tif} (estimated from the lot’s location; the city’s map decides)`]
+      : k === "tif" ? ["Spokane", `${D.sources.tif[1]}: ${lot.tif}${lot.tifMapped ? "" : " (estimated from the lot’s location; the city’s map decides)"}`]
+      : k === "rent" && zipRatio("rent") ? ((z) => ["Spokane", `A placeholder level for new apartments, adjusted for ZIP code ${lot.zip}: Zillow’s typical rent there is $${n0(z.here)}, against $${n0(z.city)} citywide (${monthName(MARKET.month.rent)})`])(zipRatio("rent"))
+      : k === "sale" && zipRatio(saleKey()) ? ((z) => ["Spokane", `A placeholder level for new homes, adjusted for ZIP code ${lot.zip}: Zillow’s typical ${saleKey() === "condo" ? "condo" : "home"} value there is ${usd(z.here)}, against ${usd(z.city)} citywide${MARKET.newHome ? `. New homes in the Spokane area sold for a median ${usd(MARKET.newHome.price)} in ${monthName(MARKET.newHome.month)}` : ""}`])(zipRatio(saleKey()))
+      : (k === "rate" || k === "perm") && D.rates.live ? ["U.S.", `${k === "rate" ? `SOFR (New York Fed), ${pct(D.rates.sofr, 2)}, plus ${D.rates.constructionSpread * 100} points` : `10-year Treasury, ${pct(D.rates.t10, 2)}, plus ${D.rates.permSpread * 100} points`}; updated weekly, as of ${dayName(D.rates.asOf)}`]
       : k === "growth" && RENTS ? ["Spokane", `${D.sources.growth[1]}: ${pct(RENTS.five, 1)} a year over the five years to ${monthName(RENTS.month)}${RENTS.ten ? `, ${pct(RENTS.ten, 1)} over 10` : ""}`]
       : D.sources[k];
     if (!s) return "";
@@ -139,8 +156,8 @@
       cost: t.cost, soft: d.soft, permits: permitFee(u * st.size / t.eff * (st.ov.cost || t.cost)),
       tif: Math.round(D.trafficFeePerHome.areas[lot.tif][st.floors >= 3 ? 1 : 0] * u),
       hookups: (D.hookups.find(([n]) => u <= n) || D.hookups[D.hookups.length - 1])[1],
-      rentHome: Math.round(D.rentPerSqFt750 * Math.pow(750 / st.size, 0.35) * st.size / 5) * 5,
-      saleHome: Math.round(D.salePerSqFt1400 * Math.pow(1400 / st.size, 0.2) * st.size / 1000) * 1000,
+      rentHome: Math.round(D.rentPerSqFt750 * Math.pow(750 / st.size, 0.35) * st.size * ((zipRatio("rent") || {}).ratio || 1) / 5) * 5,
+      saleHome: Math.round(D.salePerSqFt1400 * Math.pow(1400 / st.size, 0.2) * st.size * ((zipRatio(saleKey()) || {}).ratio || 1) / 1000) * 1000,
       vac: d.vac, opex: u <= 6 ? d.opexSmall : d.opexLarge, tax: d.tax, sellCost: d.sellCost,
       ltc: d.ltc, rate: r.sofr + r.constructionSpread, perm: r.t10 + r.permSpread, cap: d.cap, exit: d.exit,
       predev: t.predev, build: t.build + Math.min(10, u > 40 ? Math.round((u - 40) / 25) : 0),
@@ -442,7 +459,7 @@
 
   function attach(p, el) {
     if (!p || p.skip || !p.floorAreaSqFt || p.fam === "ind") return;
-    ready.then(() => {
+    ready().then(() => {
       if (!D || !el.isConnected || el.dataset.lot !== String(p.id) || el.querySelector(".pf__tabs")) return;
       P = p;
       const fits = D.types.filter((t) => !why(t));
@@ -453,7 +470,10 @@
       const ring = p.ringLL || [], n = Math.max(1, ring.length - 1);
       const mid = ring.slice(0, n).reduce((s, q) => [s[0] + q[0] / n, s[1] + q[1] / n], [0, 0]);
       const mf = featureAt(MFTE, mid);
-      lot = { mfte: mf ? (mf.properties || {}).area : null, qct: !!featureAt(QCT, mid), tif: tifArea(p, mid) };
+      const tf = featureAt(TIFS, mid), mapped = tf && D.trafficFeePerHome.areas[(tf.properties || {}).area];
+      const zp = featureAt(ZIPS, mid);
+      lot = { mfte: mf ? (mf.properties || {}).area : null, qct: !!featureAt(QCT, mid), tif: mapped ? tf.properties.area : tifArea(p, mid), tifMapped: !!mapped,
+        zip: zp ? String((zp.properties || {}).zip) : null };
       pickType(fits[fits.length - 1].id);
       const top = best()[0];
       if (top) applyOpt(top);   // open on the option most likely to pencil
