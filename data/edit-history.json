@@ -3034,5 +3034,25 @@
    "unset": [],
    "note": "Included news link: New infill housing targets public sector workers"
   }
+ ],
+ "city-b25m0019pdev": [
+  {
+   "at": "2026-12-11T04:20:37Z",
+   "file": "2026/12/20261211T042037Z-city-b25m0019pdev-gbkn1k.json",
+   "set": {
+    "name": "Perry District Multi-Family",
+    "address": "1207 E Newark Ave",
+    "description": "Perry District Multi-Family Demolition of existing structures on 3 parcels, construction of a 4-story apartment building (43 units) with surface parking and site improvements.",
+    "status": "Pre-Application",
+    "statusUpdated": "2026-03-01",
+    "units": 43,
+    "stories": 4,
+    "lat": 47.649271,
+    "lng": -117.392426
+   },
+   "was": {},
+   "unset": [],
+   "note": "Added with Add project"
+  }
  ]
 }

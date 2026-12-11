@@ -198,7 +198,14 @@
    "plat-cornerstone",
    "plat-radezky"
   ],
-  "preApplication": [],
+  "preApplication": [
+   {
+    "id": "city-b25m0019pdev",
+    "last": "2025-03-05",
+    "name": "Perry District Multi-Family",
+    "units": 43
+   }
+  ],
   "undatedPreApplication": [
    "conversion-126-w-sinto-ave"
   ]

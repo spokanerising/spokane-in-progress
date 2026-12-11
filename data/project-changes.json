@@ -1894,6 +1894,16 @@
     "Pre-development conference filed (B25M0017PDEV)"
    ]
   ],
+  "city-b25m0019pdev": [
+   [
+    "2026-12-10",
+    "Added to the map"
+   ],
+   [
+    "2025-03-05",
+    "Pre-development conference filed (B25M0019PDEV)"
+   ]
+  ],
   "city-b25m0021pdev": [
    [
     "2026-12-05",
@@ -5539,6 +5549,13 @@
    },
    "status": "Stalled",
    "units": 4
+  },
+  "city-b25m0019pdev": {
+   "permits": {
+    "B25M0019PDEV": "Final"
+   },
+   "status": "Pre-Application",
+   "units": 43
   },
   "city-b25m0021pdev": {
    "permits": {
