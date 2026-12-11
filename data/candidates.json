@@ -1,25 +1,5 @@
 [
  {
-  "key": "B26M0125PDEV",
-  "kind": "check",
-  "source": "city permit map: the name doesn't say if it's housing. Check the city's page",
-  "permits": [
-   "B26M0125PDEV"
-  ],
-  "name": "Dwight Merkel Sports Complex Expansion",
-  "address": "4918 W Wellesley Ave",
-  "units": null,
-  "estCost": null,
-  "date": "2026-12-07",
-  "status": "Pre-Application",
-  "description": "",
-  "parcelId": "26344.0021",
-  "reportUrl": "",
-  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPD&capID2=00000&capID3=00125&agencyCode=SPOKANE&IsToShowInspection=",
-  "confidence": "hand",
-  "unsure": []
- },
- {
   "key": "EDIT-2026-12-20261205T084353Z-MONTHLY-B2601077-0152CE",
   "kind": "orphan",
   "source": "no project has that id, and the edit lists no permit numbers, so it changes nothing on the map",

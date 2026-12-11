@@ -310,13 +310,13 @@
  },
  "groups": 2,
  "groupedRows": 8,
- "items": 30,
+ "items": 29,
  "partOf": 0,
  "filled": {
-  "address": 12,
-  "parcelId": 2,
+  "address": 11,
+  "parcelId": 1,
   "lat": 0,
-  "url": 19,
+  "url": 18,
   "units": 19,
   "description": 7,
   "onCityMap": 0
@@ -333,7 +333,7 @@
  "confidence": {
   "sure": 0,
   "likely": 0,
-  "hand": 30
+  "hand": 29
  },
  "autoPublish": {
   "on": false,
@@ -343,6 +343,6 @@
   "House + ADU": 0,
   "ADU": 0,
   "Townhomes": 0,
-  "other": 30
+  "other": 29
  }
 }
