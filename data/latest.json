@@ -1,10 +1,10 @@
 {
- "built": "2026-12-10",
+ "built": "2026-12-11",
  "held": [],
  "mostCovered": [
   {
    "project": "city-b25m0097pdev",
-   "stories": 5
+   "stories": 6
   },
   {
    "project": "city-b2516195bldc",
@@ -696,6 +696,32 @@
   },
   {
    "date": "2026-10-22",
+   "headline": "New infill housing targets public sector workers",
+   "id": "news:https://spokanejournal.com/articles/18824-new-infill-housing-coming-to-south-hill",
+   "kind": "news",
+   "link": "https://www.spokanejournal.com/articles/18824-new-infill-housing-coming-to-south-hill",
+   "names": [
+    "The Threshold",
+    "Timberline Multi-Family",
+    "3199 E 10th Ave Townhouses",
+    "Ben Burr Townhomes"
+   ],
+   "outlet": "Spokane Journal of Business",
+   "photo": "https://www.spokanejournal.com/ext/resources/2026/10/16/ben-burr-2_web.jpg?height=635&t=1792652466&width=1200",
+   "projects": [
+    "city-b25m0097pdev",
+    "city-b2607178bldc",
+    "city-b2614022bldc",
+    "city-b2615342bldc"
+   ],
+   "source": "news",
+   "thread": [
+    "filed:city-b2614022bldc:2026-09-08"
+   ],
+   "url": "https://spokanejournal.com/articles/18824-new-infill-housing-coming-to-south-hill"
+  },
+  {
+   "date": "2026-10-22",
    "homes": 2,
    "id": "filed:city-b2616976bldr:2026-10-22",
    "kind": "filed",
@@ -965,6 +991,7 @@
    "date": "2026-09-08",
    "homes": 3,
    "id": "filed:city-b2614022bldc:2026-09-08",
+   "inThread": "news:https://spokanejournal.com/articles/18824-new-infill-housing-coming-to-south-hill",
    "kind": "filed",
    "name": "3199 E 10th Ave Townhouses",
    "neighborhood": "East Central",
@@ -2473,6 +2500,26 @@
   },
   {
    "date": "2026-02-12",
+   "headline": "Apartments planned in Spokane's Perry District",
+   "id": "news:https://spokanejournal.com/articles/17981-four-story-apartment-building-planned-for-perry-district",
+   "kind": "news",
+   "link": "https://www.spokanejournal.com/articles/17981-four-story-apartment-building-planned-for-perry-district",
+   "names": [
+    "Perry District Apartments"
+   ],
+   "outlet": "Spokane Journal of Business",
+   "photo": "https://www.spokanejournal.com/ext/resources/2026/02/09/PerryApartments.jpg?height=635&t=1770883276&width=1200",
+   "projects": [
+    "city-b2601077bldc"
+   ],
+   "source": "news",
+   "thread": [
+    "filed:city-b2601077bldc:2026-01-23"
+   ],
+   "url": "https://spokanejournal.com/articles/17981-four-story-apartment-building-planned-for-perry-district"
+  },
+  {
+   "date": "2026-02-12",
    "homes": 24,
    "id": "filed:city-b25m0091pdev:2026-02-12",
    "inThread": "news:https://spokesman.com/stories/2026/feb/27/the-dirt-south-hill-grocery-and-liquor-planned-for",
@@ -2649,6 +2696,7 @@
    "date": "2026-01-23",
    "homes": 40,
    "id": "filed:city-b2601077bldc:2026-01-23",
+   "inThread": "news:https://spokanejournal.com/articles/17981-four-story-apartment-building-planned-for-perry-district",
    "kind": "filed",
    "name": "Perry District Apartments",
    "neighborhood": "East Central",
@@ -2819,18 +2867,6 @@
    "source": "city",
    "stage": "Under Construction",
    "text": "Final plat recorded for Greeley 27th Avenue, five homes in Rockwood."
-  },
-  {
-   "date": "2025-12-10",
-   "homes": 2,
-   "id": "meters:city-b2516203bldr:2025-12-10",
-   "kind": "meters",
-   "name": "2935 W 18th Ave Duplex",
-   "neighborhood": "Grandview/Thorpe",
-   "project": "city-b2516203bldr",
-   "source": "city",
-   "stage": "Complete",
-   "text": "Water meter installed at 2935 W 18th Ave Duplex, two homes in Grandview/Thorpe, a late step in construction."
   }
  ],
  "projects": {
@@ -2941,12 +2977,6 @@
    "name": "Avey Townhomes",
    "neighborhood": "Five Mile Prairie",
    "stage": "Approved"
-  },
-  "city-b2516203bldr": {
-   "homes": 2,
-   "name": "2935 W 18th Ave Duplex",
-   "neighborhood": "Grandview/Thorpe",
-   "stage": "Complete"
   },
   "city-b2517162bldr": {
    "homes": 2,
@@ -3635,7 +3665,7 @@
   "days": 28,
   "filed": 12,
   "finished": 52,
-  "from": "2026-11-13",
+  "from": "2026-11-14",
   "permitted": 47,
   "proposals": 3,
   "stories": 3
@@ -3692,10 +3722,10 @@
    }
   ],
   "finished": 52,
-  "from": "2026-12-04",
+  "from": "2026-12-05",
   "permitted": 14,
   "proposals": 1,
   "sentence": "November’s 52 homes filed is below the monthly average of 94 since January.",
-  "to": "2026-12-10"
+  "to": "2026-12-11"
  }
 }

@@ -1,4 +1,4 @@
-# Latest: dry run (2026-12-10)
+# Latest: dry run (2026-12-11)
 
 What the Latest page (issue 242) would show for the last 30 days. Nothing on the site reads this yet.
 

@@ -1518,6 +1518,12 @@
     "Environmental review (SEPA) filed (B2413340SEPA)"
    ]
   ],
+  "city-b2505565bldc": [
+   [
+    "2026-12-11",
+    "Moved to complete"
+   ]
+  ],
   "city-b2506876bldr": [
    [
     "2026-11-30",
@@ -5264,9 +5270,9 @@
   },
   "city-b2505565bldc": {
    "permits": {
-    "B2505565BLDC": "Issued"
+    "B2505565BLDC": "Final Inspection Done"
    },
-   "status": "Under Construction",
+   "status": "Complete",
    "units": 4
   },
   "city-b2506876bldr": {
@@ -6120,7 +6126,7 @@
   },
   "city-b2617887bldr": {
    "permits": {
-    "B2617887BLDR": "Plan Review"
+    "B2617887BLDR": "Revisions Required"
    },
    "status": "Applied",
    "units": 2

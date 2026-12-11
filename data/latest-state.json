@@ -590,7 +590,14 @@
    "text": "Construction finished on 6206 N Smith St, one home in Hillyard."
   }
  ],
- "pending": {},
+ "pending": {
+  "city-b2505565bldc": {
+   "status": {
+    "seen": "2026-12-11",
+    "value": "Complete"
+   }
+  }
+ },
  "since": "2026-12-06",
  "snapshot": {
   "city-b21m0114pdev": {
@@ -1410,7 +1417,7 @@
   "city-b2505565bldc": {
    "docs": [],
    "permits": {
-    "B2505565BLDC": "Issued"
+    "B2505565BLDC": "Final Inspection Done"
    },
    "stalledFrom": "",
    "status": "Under Construction",
@@ -2309,7 +2316,7 @@
   "city-b2617887bldr": {
    "docs": [],
    "permits": {
-    "B2617887BLDR": "Plan Review"
+    "B2617887BLDR": "Revisions Required"
    },
    "stalledFrom": "",
    "status": "Applied",
