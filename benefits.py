@@ -14,7 +14,8 @@ Sources:
   rent's share of income  ACS 1-year, B25071 (median gross rent as a share of
                           household income), city of Spokane, with its margin
                           of error. No 2020 release.
-  rental vacancy          ACS 1-year: homes for rent (B25004_002) over renter
+  rental vacancy          ACS 1-year data profile, DP04_0005 (with its margin
+                          of error). Where that's missing: homes for rent (B25004_002) over renter
                           homes plus those for rent and those rented but not
                           yet moved into (B25003_003, B25004_003): the
                           Census Bureau's own rental vacancy rate.
@@ -56,6 +57,7 @@ UA = {"User-Agent": "spokane-in-progress (projects.spokanerising.com)"}
 
 FIRST = 2010
 ACS = "https://api.census.gov/data/{year}/acs/acs1"
+PROFILE_VARS = ["DP04_0005E", "DP04_0005M"]   # rental vacancy rate and its margin of error
 ACS_VARS = ["B25071_001E", "B25071_001M", "B25004_002E", "B25004_003E", "B25003_003E", "B25010_001E"]
 ZORI = "https://files.zillowstatic.com/research/public_csvs/zori/City_zori_uc_sfrcondomfr_sm_month.csv"
 CPI_MONTHLY = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SUUR0000SA0"
@@ -84,6 +86,14 @@ def fetch_acs():
         except Exception:  # noqa: BLE001 - that year isn't out yet
             break
         out[str(year)] = {v: float(x) for v, x in zip(rows[0], rows[1]) if v in ACS_VARS and x not in (None, "")}
+        # The rental vacancy rate as the Census publishes it (the data profile):
+        # always there, where B25004 is left out in years with few vacant homes.
+        params["get"] = ",".join(PROFILE_VARS)
+        try:
+            rows = json.loads(get(ACS.format(year=year) + "/profile?" + urllib.parse.urlencode(params), timeout=60))
+            out[str(year)].update({v: float(x) for v, x in zip(rows[0], rows[1]) if v in PROFILE_VARS and x not in (None, "")})
+        except Exception:  # noqa: BLE001 - the computed rate stands in
+            pass
     return out
 
 
@@ -200,7 +210,11 @@ def acs_rows(acs):
             if a.get("B25071_001M", -1) >= 0:
                 row["rentShareMoe"] = round(a["B25071_001M"], 1)
         forrent, rented, renters = a.get("B25004_002E"), a.get("B25004_003E"), a.get("B25003_003E")
-        if forrent is not None and rented is not None and renters:
+        if a.get("DP04_0005E", -1) >= 0:
+            row["vacancy"] = round(a["DP04_0005E"], 1)
+            if a.get("DP04_0005M", -1) >= 0:
+                row["vacancyMoe"] = round(a["DP04_0005M"], 1)
+        elif forrent is not None and rented is not None and renters:
             row["vacancy"] = round(100 * forrent / (renters + forrent + rented), 1)
         if a.get("B25010_001E", -1) > 0:
             row["hhSize"] = round(a["B25010_001E"], 2)
