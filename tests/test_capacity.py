@@ -202,4 +202,19 @@ try:
 finally:
     layers.arcgis_features = real
 
+# Land values for the Atlas pro forma (issue 314): kept per parcel, and a failure skips them quietly.
+cap.PAUSE_S = 0
+calls = []
+def fake_land(url, fields, extra):
+    calls.append(extra)
+    return [{"properties": {"PID_NUM": "1", "land_value": 52000}}, {"properties": {"PID_NUM": "2", "land_value": None}}]
+land = cap.fetch_land((0, 0, 0.03, 0.01), 0.02, get=fake_land)
+check(land == {"1": 52000} and len(calls) == 2 and calls[0]["returnGeometry"] == "false", f"land values by parcel: {land}")
+def down(url, fields, extra):
+    raise RuntimeError("Could not access any server machines")
+check(cap.fetch_land((0, 0, 0.03, 0.01), 0.02, get=down) == {}, "land values: a server that's down skips them")
+sq = [[0, 0], [20, 0], [20, 30], [0, 30]]
+r1 = cap.compute([{"id": "1", "ring": sq, "land": 52000}], [{"label": "R1", "center": "", "rings": [[[-5, -5], [40, -5], [40, 40], [-5, 40]]]}], data=zr.load())[0]
+check(r1.get("landValue") == 52000 and "landValue" in cap.KEEP, "compute keeps the land value for the tiles")
+
 print(f"test_capacity: {ok} checks passed")

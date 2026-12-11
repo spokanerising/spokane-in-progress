@@ -45,6 +45,7 @@ COUNTY = "https://gismo.spokanecounty.org/arcgis/rest/services"
 CITY = "https://services.spokanegis.org/arcgis/rest/services"
 SOURCES = {
     "parcels": f"{COUNTY}/Assessor/Parcels/MapServer/0",
+    "land": f"{COUNTY}/Assessor/SCOUTSimple/MapServer/0",   # assessed land value (the Atlas pro forma, issue 314)
     "buildings": f"{COUNTY}/ThirdPartySDE/BuildingFootprints/MapServer/0",
     "zoning": f"{CITY}/PublicData/Planning_WM_Dynamic/MapServer/33",
     "overlays": f"{CITY}/PublicData/Planning_WM_Dynamic/MapServer/32",
@@ -365,7 +366,7 @@ def compute(parcels, zones, buildings=(), bonus_areas=(), data=None):
             continue
         c = centroid(ring)
         z = zone_at(c, zones, zgrid)
-        lot = {"id": p["id"], "addr": p.get("addr", ""), "ring": ring, "c": c,
+        lot = {"id": p["id"], "addr": p.get("addr", ""), "ring": ring, "c": c, "land": p.get("land"),
                "zone": z and zoning_rules.parse(z["label"])[0], "label": z and z["label"], "center": z and z.get("center")}
         split = z and any((zz := zone_at(v, zones, zgrid)) and zz["label"] != z["label"] for v in ring[::max(1, len(ring) // 6)])
         lot["split"] = bool(split)
@@ -382,7 +383,7 @@ def compute(parcels, zones, buildings=(), bonus_areas=(), data=None):
         agrid.add(bbox(a[0]), a)
     out = []
     for lot in lots:
-        rec = {"id": lot["id"], "addr": lot["addr"], "label": lot["label"]}
+        rec = {"id": lot["id"], "addr": lot["addr"], "label": lot["label"], "landValue": lot.get("land")}
         here = [(a, h) for c, a, h in bgrid.near(bbox(lot["ring"])) if inside(c, lot["ring"])]
         today = sum(a for a, _ in here)
         tall = max((h for _, h in here if h), default=None)
@@ -472,6 +473,35 @@ def fetch_buildings(box, step=0.02):
     return out
 
 
+def fetch_land(box, step=0.02, get=None):
+    """{parcel id: assessed land value} from the county's SCOUT layer, for the
+    Atlas pro forma's land price. An extra: one failed request ends it, and the
+    tiles go out without land values rather than not at all."""
+    import layers
+    get = get or layers.arcgis_features
+    out = {}
+    x = box[0]
+    try:
+        while x < box[2]:
+            y = box[1]
+            while y < box[3]:
+                tile = (x, y, min(x + step, box[2]), min(y + step, box[3]))
+                time.sleep(PAUSE_S)
+                for f in get(SOURCES["land"], fields="PID_NUM,land_value", extra={
+                        "geometry": ",".join(map(str, tile)), "geometryType": "esriGeometryEnvelope", "inSR": "4326",
+                        "spatialRel": "esriSpatialRelIntersects", "returnGeometry": "false"}):
+                    pr = f.get("properties") or {}
+                    v = pr.get("land_value")
+                    if pr.get("PID_NUM") and isinstance(v, (int, float)) and v > 0:
+                        out[pr["PID_NUM"]] = int(v)
+                y += step
+            x += step
+    except Exception as error:  # noqa: BLE001
+        print(f"capacity: land values skipped ({str(error)[:120]})", flush=True)
+        return {}
+    return out
+
+
 def run(box=(-117.53, 47.58, -117.30, 47.76), step=0.02):
     """Fetch, compute and write the tiles for a lng/lat box, fetching in pieces
     small enough for the servers' paging."""
@@ -491,6 +521,10 @@ def run(box=(-117.53, 47.58, -117.30, 47.76), step=0.02):
                     break
             y += step
         x += step
+    land = fetch_land(box, step)
+    for p in parcels:
+        p["land"] = land.get(p["id"])
+    print(f"capacity: {len(land)} land values", flush=True)
     zones = []
     for f in _fetch_layer(SOURCES["zoning"], box, "ZoneLabel,Center"):
         pr = f.get("properties") or {}
@@ -546,7 +580,7 @@ def unpack_ring(flat, corner):
     return ring
 
 
-KEEP = ("id", "addr", "label", "zoneName", "skip", "lotSqFt", "footprintSqFt", "floors", "heightFt", "limitFt",
+KEEP = ("id", "addr", "label", "zoneName", "skip", "lotSqFt", "landValue", "footprintSqFt", "floors", "heightFt", "limitFt",
         "floorAreaSqFt", "homes", "coverMax", "coverToday", "tallTodayFt", "bonus", "setbacksFt", "stepIn", "stepDown", "cite", "flags")
 
 
