@@ -92,6 +92,14 @@ with sync_playwright() as pw:
         check(pg.evaluate("ProForma._state().lot.tif") == "South", f"{width}px: 1503 E 10th is in the South impact fee area")
         over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
         check(over <= 1, f"{width}px: pencil tab scrolls sideways by {over}px")
+        # A margin the reader sets stays put and drives the recommendation (his "lock" ask).
+        pg.evaluate("document.querySelector('#pf-sl-margin').value = 0.1; document.querySelector('#pf-sl-margin').dispatchEvent(new Event('change'))")
+        pg.wait_for_selector(".pf__undo[data-reset=margin]")
+        rec = pg.inner_text(".pf__rec")
+        check(pg.evaluate("ProForma._state().best()[0].margin") >= 0.1 and "short of" not in rec or "your 10%" in rec, f"{width}px: the recommendation uses your margin: {rec}")
+        pg.locator(".pf__chip").first.click()
+        check(abs(pg.evaluate("ProForma._state().model().a.margin") - 0.1) < 1e-9, f"{width}px: your margin stays when the building changes")
+        pg.click(".pf__undo[data-reset=margin]")
         # Your numbers: a typed number is marked as the reader's and can be undone.
         pg.click(".pf__tabs [data-tab=a]")
         pg.fill("#pf-cost", "400")

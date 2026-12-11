@@ -64,6 +64,8 @@
 .pf__sliders--3 .pf__note { display: block; }
 .pf__sl input { width: 100%; margin: 4px 0 0; accent-color: var(--ink); }
 .pf__sl.is-locked input { opacity: .3; }
+.pf__sl.is-mine .pf__sll b { box-shadow: inset 0 -2px 0 var(--ink); }
+.pf__undo { margin-left: 4px; font-size: var(--fs-xs); }
 
 /* Step 3: the verdict and the cost bar */
 .pf__verdict { margin: 0 0 12px; padding: 10px 12px; background: var(--paper-2); border-left: 4px solid var(--muted); }

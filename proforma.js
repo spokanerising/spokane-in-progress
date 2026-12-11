@@ -230,7 +230,7 @@
           st.size = size; st.units = 1e6; st.floors = Math.min(t.floorsStart || t.floors[1], zFloors()); settle();
           const d = A({}), a = Object.assign(d, shared);
           for (const k in ratio) a[k] = d[k] * ratio[k];
-          a.margin = D.defaults.benchmark;
+          a.margin = target();
           const m = model(a), risk = condoRisk(tenure, t, st.floors, st.units);
           out.push({ id: t.id, name: t.name, tenure, prog, size: st.size, units: st.units, floors: st.floors, margin: m.margin, risk, score: m.margin - (risk ? D.defaults.condoPenalty : 0) });
         }
@@ -267,11 +267,12 @@
       <figcaption class="pf__key">${segs.map(([c, , l]) => `<span><i class="pf__seg--${c}"></i>${l}</span>`).join("")}</figcaption>
     </figure>`;
   }
-  function slider(k, label, val, min, max, step, value, note) {
-    const locked = min >= max;
-    return `<label class="pf__sl${locked ? " is-locked" : ""}"><span class="pf__sll">${label} <b>${val}</b>${note ? ` <em class="pf__note">${note}</em>` : ""}</span>
-      <input type="range" data-k="${k}" min="${min}" max="${locked ? min + step : max}" step="${step}" value="${value}" ${locked ? "disabled" : ""}></label>`;
+  function slider(k, label, val, min, max, step, value, note) {   // a number the reader moves stays put, marked, until Undo
+    const locked = min >= max, id = `pf-sl-${k.replace("ov.", "")}`, key = k.startsWith("ov.") && k.slice(3), mine = key && key in st.ov;
+    return `<div class="pf__sl${locked ? " is-locked" : ""}${mine ? " is-mine" : ""}"><span class="pf__sll"><label for="${id}">${label}</label> <b>${val}</b>${note ? ` <em class="pf__note">${note}</em>` : ""}${mine ? ` <button type="button" class="pf__link pf__undo" data-reset="${key}">Undo</button>` : ""}</span>
+      <input type="range" id="${id}" data-k="${k}" min="${min}" max="${locked ? min + step : max}" step="${step}" value="${value}" ${locked ? "disabled" : ""}></div>`;
   }
+  const target = () => ("margin" in st.ov ? st.ov.margin : D.defaults.benchmark);   // the reader's margin, or the industry's
 
   // ---- tab: Does it pencil? -------------------------------------------------------------
   function notAvail(progs) {   // "Not available: 12-year MFTE and 8-year MFTE (rentals only); …", grouped by reason
@@ -284,15 +285,15 @@
   function simpleHtml() {
     settle();
     const b = bounds(), m = model(), t = m.t, a = m.a, rent = m.rent, d = defaults();
-    const r = best(), top = r[0], ok = top && top.margin >= D.defaults.benchmark;
+    const goal = target(), theirs = "margin" in st.ov, r = best(), top = r[0], ok = top && top.margin >= goal;
     const showing = top && top.id === st.type && top.tenure === st.tenure && top.prog === st.prog && top.units === st.units && top.size === st.size;
     const rec = top ? `<div class="pf__rec ${ok ? "is-good" : ""}">
         <div class="pf__rectop"><div>
           <p class="pf__reck">${ok ? "Most likely to pencil" : "Closest to penciling"}</p>
-          <p class="pf__recm">${optName(top)}: ${pct(top.margin, !ok && Math.round(top.margin * 100) >= Math.round(D.defaults.benchmark * 100) ? 1 : 0)} profit on cost${ok ? "" : `, short of the usual ${pct(D.defaults.benchmark)}`}.</p></div>
+          <p class="pf__recm">${optName(top)}: ${pct(top.margin, !ok && Math.round(top.margin * 100) >= Math.round(goal * 100) ? 1 : 0)} profit on cost${ok ? "" : `, short of ${theirs ? "your" : "the usual"} ${pct(goal)}`}.</p></div>
           ${showing ? `<span class="pf__recon">Shown below</span>` : `<button type="button" class="pf__try" data-try="0">Show it</button>`}</div>
         ${r.length > 1 ? `<details class="pf__recmore"><summary>See the other options</summary><ol>${r.slice(1, 5).map((o, i) => `<li><button type="button" class="pf__link" data-try="${i + 1}">${optName(o)}</button><span class="pf__recp">${pct(o.margin)}</span>${o.risk ? `<em>Condo liability risk</em>` : ""}</li>`).join("")}</ol>
-        <p class="pf__fine2">Every building this lot allows, ranked by profit on cost against a ${pct(D.defaults.benchmark)} benchmark. Condos over three floors or 12 homes rank lower, because Washington’s full defect-liability rules apply to them.</p></details>` : ""}
+        <p class="pf__fine2">Every building this lot allows, ranked by profit on cost against ${theirs ? `your ${pct(goal)} target` : `a ${pct(goal)} benchmark`}. Condos over three floors or 12 homes rank lower, because Washington’s full defect-liability rules apply to them.</p></details>` : ""}
       </div>` : "";
     const fit = TYPES().filter((x) => !why(x)), nofit = TYPES().filter((x) => why(x) && !(x.onlyDowntown && P.fam !== "dt"));
     const progs = PROGRAMS.map((g) => [g, progNo(g)]);
@@ -304,6 +305,7 @@
     const ret = m.back <= 0 ? `Investors would put in ${usd(m.eqIn)} and lose it.`
       : m.back < m.eqIn ? `Investors put in ${usd(m.eqIn)} and get back ${usd(m.back)} over ${(span / 12).toFixed(1)} years: a loss.`
       : `Investors put in ${usd(m.eqIn)} and get back ${usd(m.back)} over ${(span / 12).toFixed(1)} years${m.irr == null ? "" : `, a return of about <strong>${pct(m.irr)}</strong> a year`}.`;
+    const sale = rent && m.back > 0 ? ` That includes selling the building after ${m.holdYrs} years, at a cap rate ${pct(a.exit, 2)} higher than today’s.` : "";
     const nOv = Object.keys(st.ov).length;
     return `
       ${rec}
@@ -341,7 +343,8 @@
       <section class="pf__sec"><h3 class="pf__h"><span>4</span>Timeline and return</h3>
         <div class="pf__tlbar" aria-hidden="true">${tl.map(([, v, c]) => `<i class="pf__tl pf__tl--${c}" style="width:${(v / span * 100).toFixed(2)}%"></i>`).join("")}</div>
         <p class="pf__key">${tl.map(([l, v, c]) => `<span><i class="pf__tl--${c}"></i>${l}, ${c === "hold" ? `${m.holdYrs} years` : `${v} months`}</span>`).join("")}</p>
-        <p class="pf__ret">${ret}</p>
+        <p class="pf__ret">${ret}${sale}</p>
+        ${rent ? `<div class="pf__sliders">${slider("ov.hold", "Sell after", `${m.holdYrs} years`, 3, 15, 1, m.holdYrs, "changes the investors’ return, not the verdict")}</div>` : ""}
       </section>
       <button type="button" class="pf__go" data-tab-go="a">${nOv ? `Edit your ${nOv === 1 ? "own number" : `${nOv} own numbers`}` : "Use your own numbers"}</button>
       <p class="atlas__fine">A rough, beta estimate for curious readers, not financial advice or an appraisal. Several inputs are placeholders until local figures arrive; each is labeled in Your numbers.</p>`;
