@@ -65,6 +65,23 @@ for key, html, alt, wide in cards:
     check(not re.search(r"#[0-9a-fA-F]{6}", html), f"{key}: colors come from brand.css")
     check("!" not in text, f"{key}: no exclamation points")
 
+# ---- the charts' scales (issue: tall columns were squeezed to the same height) -------
+if c:
+    check(all(r["homes"] == totals[c["month"]]["permitted"][str(r["year"])]["Totals"] for r in c["years"]),
+          "columns: each year's figure is the same months, from the same report")
+    cover = next(h for k, h, *_ in cards if k == "cover")
+    check(c["m"] == 12 or f"January to {c['through']} of each year" in cover, "columns say they compare the same months")
+pr = fx["peers"]
+if pr and pr.get("pace") and c:
+    hh = next(x for x in peers["cities"] if x.get("spokane"))["households"]
+    new = sum(totals[c["month"]]["permitted"][str(Y)].get(k, 0) for k in wrapped.NEW_BUILT)
+    check(pr["pace"] == round(new * 12 / c["m"] / hh * 1000, 1), "peer pace counts new homes only, as the Census does (no changes of use)")
+strip = wrapped.cards_for({**fx, "spans": [{"name": "A", "homes": 9, "months": m, "id": str(m)} for m in (10, 26, 26, 27)], "median": 26},
+                          {"features": []})
+html = next(h for k, h, *_ in strip if k == "pace")
+check(len(re.findall(r'class="wstrip__d"', html)) == 4 and "--k:1" in html and "Typical: 26" in html,
+      "pace strip: a dot per project, ties stacked, the typical one labeled")
+
 # ---- the page, its neighborhood pages and the story ---------------------------------
 site, _ = make_site(with_facts=False)
 os.makedirs(os.path.join(site, "data"), exist_ok=True)
@@ -91,6 +108,16 @@ with sync_playwright() as pw:
     pg.goto(SITE + "/wrapped.html")
     pg.wait_for_function("document.querySelectorAll('#grid .wcard').length > 3")
     check(pg.evaluate("document.querySelectorAll('#hood-pick option').length") == len(s["hoods"]) + 1, "every neighborhood in the picker")
+    # Every bar is drawn in proportion to its number, from zero.
+    off = pg.evaluate("""() => [...document.querySelectorAll('#grid .wcols, #grid .wbars')].flatMap(chart => {
+        const rows = [...chart.querySelectorAll('.wcols__c, li')].map(r => {
+          const bar = r.querySelector('i').getBoundingClientRect();
+          return { v: parseFloat(r.querySelector('.wcols__n, b').textContent.replace(/,/g, '')), px: chart.matches('.wcols') ? bar.height : bar.width };
+        });
+        const top = rows.reduce((a, r) => r.v > a.v ? r : a);
+        return rows.filter(r => Math.abs(r.px / top.px - r.v / top.v) > 0.02).map(r => `${r.v}: ${r.px.toFixed(1)}px of ${top.px.toFixed(1)}`);
+      })""")
+    check(not off, f"bars in proportion to their numbers: {off}")
     pg.click("#play")
     check(pg.is_visible("#story") and pg.evaluate("document.querySelector('#story-stage .wcard--intro') !== null"), "Play opens the story at the start")
     n = pg.evaluate("document.querySelectorAll('#story-bars span').length")
