@@ -14,7 +14,7 @@
    "3": 30874
   },
   "hoods": {
-   "Audubon/Downriver": 3846,
+   "Audubon/Downriver": 3844,
    "Balboa/South Indian Trail": 2602,
    "Bemiss": 3058,
    "Browne's Addition": 1176,
@@ -22,7 +22,7 @@
    "Cliff-Cannon": 4573,
    "Comstock": 3577,
    "East Central": 4792,
-   "Emerson/Garfield": 4205,
+   "Emerson/Garfield": 4208,
    "Five Mile Prairie": 1471,
    "Grandview/Thorpe": 328,
    "Hillyard": 3630,
@@ -47,11 +47,11 @@
   "source": "U.S. Census Bureau, American Community Survey 5-year estimates (households, B25003), shared out from Census tracts by land area",
   "vintage": "ACS 2020\u20132024"
  },
- "_updated": "2026-12-06T23:13:19+00:00",
+ "_updated": "2026-12-11T22:59:31+00:00",
  "centers": {
   "bytes": 17880,
   "features": 23,
-  "fetched": "2026-12-06",
+  "fetched": "2026-12-11",
   "file": "centers.geojson",
   "source": "City of Spokane GIS (Comprehensive Plan)",
   "sourceUrl": "https://services.spokanegis.org/arcgis/rest/services/PublicData/Planning_WM_Dynamic/MapServer/13",
@@ -60,17 +60,17 @@
  "city-limits": {
   "bytes": 11869,
   "features": 1,
-  "fetched": "2026-12-06",
+  "fetched": "2026-12-11",
   "file": "city-limits.geojson",
   "source": "City of Spokane GIS",
   "sourceUrl": "https://services.spokanegis.org/arcgis/rest/services/PublicData/Boundaries_WM_Dynamic/MapServer/1",
   "title": "City limits"
  },
  "ehd": {
-  "bytes": 69242,
+  "bytes": 69126,
   "draft": true,
   "features": 74,
-  "fetched": "2026-12-06",
+  "fetched": "2026-12-11",
   "file": "ehd.geojson",
   "measures": {
    "rank": {
@@ -93,7 +93,7 @@
  "historic-districts": {
   "bytes": 6210,
   "features": 7,
-  "fetched": "2026-12-06",
+  "fetched": "2026-12-11",
   "file": "historic-districts.geojson",
   "source": "City of Spokane GIS (Spokane Register of Historic Places)",
   "sourceUrl": "https://services.spokanegis.org/arcgis/rest/services/PublicData/Economic_WM_Dynamic/MapServer/8",
@@ -102,7 +102,7 @@
  "holc": {
   "bytes": 34034,
   "features": 53,
-  "fetched": "2026-12-06",
+  "fetched": "2026-12-11",
   "file": "holc.geojson",
   "source": "Mapping Inequality, Digital Scholarship Lab, University of Richmond (CC BY-NC)",
   "sourceUrl": "https://dsl.richmond.edu/panorama/redlining/static/citiesData/WASpokane1938/geojson.json",
@@ -112,7 +112,7 @@
  "hpt": {
   "bytes": 96078,
   "features": 5,
-  "fetched": "2026-12-06",
+  "fetched": "2026-12-11",
   "file": "hpt.geojson",
   "lines": [
    "City Line",
@@ -129,7 +129,7 @@
  "mfte": {
   "bytes": 21436,
   "features": 2,
-  "fetched": "2026-12-06",
+  "fetched": "2026-12-11",
   "file": "mfte.geojson",
   "source": "City of Spokane GIS (SMC 8.15)",
   "sourceUrl": "https://services.spokanegis.org/arcgis/rest/services/PublicData/Economic_WM_Dynamic/MapServer/2",
@@ -139,7 +139,7 @@
   "bytes": 5998,
   "effective": "2027-01-01",
   "features": 9,
-  "fetched": "2026-12-06",
+  "fetched": "2026-12-11",
   "file": "oz2.geojson",
   "source": "U.S. Treasury / CDFI Fund, Opportunity Zone 2.0 designations (Nov. 2026)",
   "sourceUrl": "https://www.cdfifund.gov/system/files/2026-11/final_oz2_designations.xlsx",
@@ -149,7 +149,7 @@
  "qct": {
   "bytes": 9878,
   "features": 20,
-  "fetched": "2026-12-06",
+  "fetched": "2026-12-11",
   "file": "qct.geojson",
   "source": "U.S. Department of Housing and Urban Development, 2026 Qualified Census Tracts",
   "sourceUrl": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/QUALIFIED_CENSUS_TRACTS_2026/FeatureServer/0",
@@ -159,7 +159,7 @@
  },
  "tracts": {
   "acsYear": 2024,
-  "bytes": 96314,
+  "bytes": 96199,
   "city": {
    "medianIncome": 70064.0,
    "medianRent": 1215.0,
@@ -169,13 +169,13 @@
    "renterShare": 0.4117
   },
   "features": 74,
-  "fetched": "2026-12-06",
+  "fetched": "2026-12-11",
   "file": "tracts.geojson",
   "measures": {
    "density": {
     "breaks": [
-     1425.443,
-     4094.1701,
+     1425.4077,
+     4091.7654,
      5266.3302,
      6402.5071
     ],
@@ -289,7 +289,7 @@
  "transit": {
   "bytes": 173840,
   "features": 9,
-  "fetched": "2026-12-06",
+  "fetched": "2026-12-11",
   "file": "transit.geojson",
   "routes": [
    "1",
@@ -305,12 +305,12 @@
   "sourceUrl": "https://www.spokanetransit.com/gtfs",
   "stops": 418,
   "title": "Frequent transit",
-  "vintage": "2026-12-09"
+  "vintage": "2026-12-16"
  },
  "trees": {
   "bytes": 106235,
   "features": 197,
-  "fetched": "2026-12-06",
+  "fetched": "2026-12-11",
   "file": "trees.geojson",
   "measures": {
    "canopy": {
@@ -346,7 +346,7 @@
   "bytes": 48263,
   "draft": true,
   "features": 3,
-  "fetched": "2026-12-06",
+  "fetched": "2026-12-11",
   "file": "wildfire-hazard.geojson",
   "levels": [
    "Very low",
@@ -365,7 +365,7 @@
  "wui": {
   "bytes": 138930,
   "features": 2,
-  "fetched": "2026-12-06",
+  "fetched": "2026-12-11",
   "file": "wui.geojson",
   "source": "Washington State Department of Natural Resources, Washington Wildland-Urban Interface map (WA-WUI, 2019), traced from DNR's image service at about 20 m and smoothed to about 40 m",
   "sourceUrl": "https://gis.dnr.wa.gov/site3/rest/services/Public_Wildfire/WADNR_PUBLIC_WD_WUI/MapServer",
@@ -375,7 +375,7 @@
  "zoning": {
   "bytes": 103531,
   "features": 5,
-  "fetched": "2026-12-06",
+  "fetched": "2026-12-11",
   "file": "zoning.geojson",
   "source": "City of Spokane GIS",
   "sourceUrl": "https://services.spokanegis.org/arcgis/rest/services/PublicData/Planning_WM_Dynamic/MapServer/33",
