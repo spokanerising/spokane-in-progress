@@ -1,0 +1,24 @@
+name: Rates and impact-fee check
+
+# One-time check for issue 314: free loan-rate feeds, and any city or county
+# map layer for transportation impact fee service areas. Changes nothing.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - tools/rates_fee_probe.py
+      - .github/workflows/rates-fee-probe.yml
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python3 tools/rates_fee_probe.py
