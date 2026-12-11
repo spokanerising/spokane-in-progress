@@ -31,6 +31,10 @@ Files (all GeoJSON, lng/lat, coordinates rounded to 5 decimals, about 1 m):
   wui.geojson                 DNR's 2019 WA-WUI map: interface, intermix        kind
   ehd.geojson                 DOH Environmental Health Disparities rank (1-10) by tract,
                               on tracts.geojson's shapes (issue 106)    geoid, name, rank, impacted
+  impact-fees.geojson         the city's transportation impact fee service areas (SMC 17D.075),
+                              for the Atlas pro forma (issue 314)              area
+  zips.geojson                ZIP code areas (Census ZCTAs) in and around the city, to match
+                              Zillow's rents and home values to a lot (issue 314)   zip
   trees.geojson               Tree Equity Score block groups in the city (issue 106): tree canopy
                               share and summer heat vs. the urban area     geoid, canopy, heat
   meta.json                   source, vintage, credit and fetch date for each,
@@ -74,7 +78,10 @@ LAYERS = {
     "mfte": f"{CITY}/PublicData/Economic_WM_Dynamic/MapServer/2",
     "centers": f"{CITY}/PublicData/Planning_WM_Dynamic/MapServer/13",
     "zoning": f"{CITY}/PublicData/Planning_WM_Dynamic/MapServer/33",
+    "impact-fees": f"{CITY}/PublicData/Boundaries_WM_Dynamic/MapServer/16",   # transportation impact fee service areas
 }
+TIGER_ZCTA = "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/PUMA_TAD_TAZ_UGA_ZCTA/MapServer"
+CITY_BOX = (-117.53, 47.58, -117.30, 47.76)
 TIGER_TRACTS = "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Tracts_Blocks/MapServer/10"
 TRACT_REL = "https://www2.census.gov/geo/docs/maps-data/data/rel2020/tract/tab20_tract20_tract10_st53.txt"
 OZ2_LIST = "https://www.cdfifund.gov/system/files/2026-11/final_oz2_designations.xlsx"
@@ -256,6 +263,32 @@ def mfte():
         raise RuntimeError(f"expected one STIA and one AHEA shape, got {[f['properties']['area'] for f in out]}")
     return sorted(out, key=lambda f: f["properties"]["area"], reverse=True), {
         "title": "MFTE target areas", "source": "City of Spokane GIS (SMC 8.15)", "sourceUrl": LAYERS["mfte"]}
+
+
+def impact_fees():
+    out = [feature(simplified(shape(f["geometry"]), 5), {"area": (f["properties"].get("TSAName") or "").strip()})
+           for f in arcgis_features(LAYERS["impact-fees"], fields="TSAName") if f.get("geometry")]
+    names = {f["properties"]["area"] for f in out}
+    if not {"Downtown", "Northeast", "Northwest", "South"} <= names:
+        raise RuntimeError(f"unexpected impact fee areas: {sorted(names)}")
+    return out, {"title": "Transportation impact fee service areas", "source": "City of Spokane GIS (SMC 17D.075)",
+                 "sourceUrl": LAYERS["impact-fees"], "minFeatures": 5}
+
+
+def zips():
+    """Census ZIP Code Tabulation Areas that touch the city: the newest ZCTA layer TIGERweb serves."""
+    info = fetch(TIGER_ZCTA, {"f": "json"})
+    layer = max((x for x in info.get("layers", []) if "ZIP Code" in x.get("name", "")), key=lambda x: x.get("name", ""), default=None)
+    if not layer:
+        raise RuntimeError("no ZCTA layer on TIGERweb")
+    rows = arcgis_features(f"{TIGER_ZCTA}/{layer['id']}", fields="ZCTA5,BASENAME", extra={
+        "geometry": ",".join(map(str, CITY_BOX)), "geometryType": "esriGeometryEnvelope", "inSR": "4326",
+        "spatialRel": "esriSpatialRelIntersects"})
+    out = [feature(simplified(shape(f["geometry"]), 10), {"zip": str(f["properties"].get("ZCTA5") or f["properties"].get("BASENAME"))})
+           for f in rows if f.get("geometry")]
+    return sorted(out, key=lambda f: f["properties"]["zip"]), {
+        "title": f"ZIP code areas ({layer['name']})", "source": "U.S. Census Bureau, TIGERweb", "sourceUrl": f"{TIGER_ZCTA}/{layer['id']}",
+        "minFeatures": 10}
 
 
 def centers():
@@ -978,6 +1011,7 @@ BUILDERS = {
     "city-limits": city_limits, "historic-districts": historic_districts, "mfte": mfte, "centers": centers,
     "zoning": zoning, "tracts": tracts, "oz2": oz2, "qct": qct, "holc": holc, "transit": transit, "hpt": hpt,
     "wildfire-hazard": wildfire_hazard, "wui": wui, "ehd": ehd, "trees": trees,
+    "impact-fees": impact_fees, "zips": zips,
 }
 
 

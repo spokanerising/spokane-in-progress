@@ -20,7 +20,7 @@ changed=$(git diff --name-only "$from" "$head" | sort -u)
 # Every file a "Refresh project data" commit on main has written lately,
 # plus the outputs the refresh always owns.
 written=$(git log "$base" --since="90 days ago" --grep='^Refresh project data$' --format= --name-only | sort -u)
-owned='^(projects\.json|projects\.csv|houses\.json|sitemap\.xml|og-card\.png|boundaries\.geojson|(p|n|d|by|projects|cards|wrapped)/|_redirects|data/news-(index|matches|candidates|archive)\.json|data/capacity/|data/building-heights\.json)'
+owned='^(projects\.json|projects\.csv|houses\.json|sitemap\.xml|og-card\.png|boundaries\.geojson|(p|n|d|by|projects|cards|wrapped)/|_redirects|data/news-(index|matches|candidates|archive)\.json|data/capacity/|data/building-heights\.json|data/rates\.json|data/market\.json)'
 
 hits=$( { comm -12 <(printf '%s\n' "$changed") <(printf '%s\n' "$written"); printf '%s\n' "$changed" | grep -E "$owned"; } | grep -v '^$' | sort -u || true)
 

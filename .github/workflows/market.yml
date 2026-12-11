@@ -1,0 +1,44 @@
+name: Refresh loan rates and Zillow figures
+
+# For the Development Atlas pro forma (issue 314). See market.py.
+# Loan rates every Monday; Zillow's rents and home values by ZIP code once a
+# month (Zillow updates mid-month). Free sources, no keys.
+on:
+  workflow_dispatch:        # the "Run workflow" button: does both
+  schedule:
+    - cron: "23 15 * * 1"   # Mondays, about 7:20am Pacific: loan rates
+    - cron: "37 15 20 * *"  # the 20th, about 7:40am Pacific: Zillow
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh            # shares the daily build's queue, so commits never collide
+  cancel-in-progress: false
+
+jobs:
+  market:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Loan rates
+        if: github.event_name != 'schedule' || github.event.schedule == '23 15 * * 1'
+        run: python3 market.py --rates
+      - name: Zillow rents and home values
+        if: github.event_name != 'schedule' || github.event.schedule == '37 15 20 * *'
+        run: python3 market.py --zillow
+      - name: Save the new figures
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          for f in data/rates.json data/market.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          git diff --staged --quiet && exit 0
+          git commit -m "Refresh loan rates and Zillow figures"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push

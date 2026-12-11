@@ -36,6 +36,14 @@ site, _ = make_site(with_facts=False)
 for f in ("atlas.html", "atlas.js", "atlas.css", "proforma.js", "proforma.css"):
     shutil.copy(os.path.join(REPO, f), site)
 shutil.copy(os.path.join(HERE, "fixtures", "benefits-rent.json"), os.path.join(site, "data", "benefits.json"))   # Zillow rents, for rent growth
+# market.py's weekly rates and monthly Zillow file, and layers.py's impact fee areas and ZIP codes (made up, around the test lots).
+json.dump({"sofr": 0.0418, "sofrOn": "2026-12-10", "t10": 0.0412, "t10On": "2026-12-09"}, open(os.path.join(site, "data", "rates.json"), "w"))
+json.dump({"zip": {"99203": {"rent": 1600, "condo": 300000, "value": 400000}}, "city": {"rent": 1400, "condo": 250000, "value": 400000},
+           "month": {"rent": "2026-10", "condo": "2026-10", "value": "2026-10"}, "newHome": {"price": 463972, "month": "2026-09"}},
+          open(os.path.join(site, "data", "market.json"), "w"))
+_box = lambda x0, y0, x1, y1, props: {"type": "Feature", "properties": props, "geometry": {"type": "Polygon", "coordinates": [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]]}}
+json.dump({"type": "FeatureCollection", "features": [_box(-117.45, 47.60, -117.30, 47.655, {"area": "South"})]}, open(os.path.join(site, "layers", "impact-fees.geojson"), "w"))
+json.dump({"type": "FeatureCollection", "features": [_box(-117.45, 47.60, -117.30, 47.655, {"zip": "99203"})]}, open(os.path.join(site, "layers", "zips.geojson"), "w"))
 index = cap.write_tiles(list(recs.values()), os.path.join(site, "data", "capacity"), None, blds)
 t = index["totals"]
 
@@ -89,7 +97,10 @@ with sync_playwright() as pw:
         last = max(rows)
         five = (rows[last] / rows[f"{int(last[:4]) - 5}{last[4:]}"]) ** 0.2 - 1
         check(abs(pg.evaluate("ProForma._state().model().a.growth") - round(five, 3)) < 1e-9, f"{width}px: rent growth is Zillow's five-year trend ({five:.3f})")
-        check(pg.evaluate("ProForma._state().lot.tif") == "South", f"{width}px: 1503 E 10th is in the South impact fee area")
+        lt = pg.evaluate("ProForma._state().lot")
+        check(lt["tif"] == "South" and lt["tifMapped"] and lt["zip"] == "99203", f"{width}px: the city's impact fee area and the ZIP code from the map layers: {lt}")
+        a0 = pg.evaluate("ProForma._state().model().a")
+        check(abs(a0["rate"] - (0.0418 + 0.03)) < 1e-9 and abs(a0["perm"] - (0.0412 + 0.0175)) < 1e-9, f"{width}px: this week's loan rates: {a0['rate']}, {a0['perm']}")
         over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
         check(over <= 1, f"{width}px: pencil tab scrolls sideways by {over}px")
         # A margin the reader sets stays put and drives the recommendation (his "lock" ask).
@@ -102,6 +113,8 @@ with sync_playwright() as pw:
         pg.click(".pf__undo[data-reset=margin]")
         # Your numbers: a typed number is marked as the reader's and can be undone.
         pg.click(".pf__tabs [data-tab=a]")
+        adv = pg.inner_text("#card .pf")
+        check(("ZIP code 99203" in adv) and ("New York Fed" in adv) and ("South" in adv), f"{width}px: Your numbers names the ZIP code, live rates, and fee area")
         pg.fill("#pf-cost", "400")
         pg.press("#pf-cost", "Tab")
         pg.wait_for_selector(".pf__tier--mine")
