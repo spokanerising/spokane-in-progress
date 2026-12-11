@@ -58,17 +58,13 @@
 .wcard--intro .wsub { margin-bottom: 2cqw; font-size: 3.4cqw; }
 
 /* Columns: the same months of each year, this year in the pop color. */
-.wchart { flex: 1; display: flex; flex-direction: column; min-height: 24cqw; max-height: 44cqw; margin-top: 4cqw; }
-.wcols { display: flex; align-items: stretch; gap: 2.4cqw; flex: 1; min-height: 0; }
-.wcols__c { flex: 1; display: flex; flex-direction: column; }
-/* The track starts at zero; its top padding leaves room for the tallest bar's label. */
-.wcols__t { flex: 1; position: relative; margin-top: 4cqw; border-bottom: 0.2cqw solid var(--wsoft); }
-.wcols__c i { position: absolute; left: 0; right: 0; bottom: 0; height: var(--h); min-height: 0.4cqw; background: var(--wline); border-radius: 1cqw 1cqw 0 0; transform-origin: bottom; }
+.wcols { display: flex; align-items: flex-end; gap: 2.4cqw; flex: 1; min-height: 20cqw; max-height: 38cqw; margin-top: 4cqw; }
+.wcols__c { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; }
+.wcols__c i { display: block; height: var(--h); min-height: 0.4cqw; background: var(--wline); border-radius: 1cqw 1cqw 0 0; transform-origin: bottom; }
 .wcols__c.is-now i { background: var(--wpop); }
-.wcols__n { position: absolute; left: 0; right: 0; bottom: var(--h); text-align: center; font-weight: 700; font-size: 2.4cqw; padding-bottom: 1cqw; color: var(--wsoft); }
+.wcols__n { text-align: center; font-weight: 700; font-size: 2.4cqw; margin-bottom: 1cqw; color: var(--wsoft); }
 .wcols__y { text-align: center; font-weight: 600; font-size: 2.3cqw; padding-top: 1.2cqw; color: var(--wsoft); }
 .wcols__c.is-now .wcols__n, .wcols__c.is-now .wcols__y { color: var(--wfg); font-weight: 800; }
-.wcols__k { margin-top: 1.6cqw; font-size: 2.1cqw; font-weight: 600; color: var(--wsoft); text-align: center; }
 
 /* Horizontal bars, one in the pop color. */
 .wbars { list-style: none; padding: 0; margin-top: 4cqw; display: grid; gap: 1.5cqw; }
@@ -81,8 +77,6 @@
 .wbars .is-me i { background: var(--wpop); }
 .wbars .is-mine .wbars__l, .wbars .is-mine b { color: var(--wfg); font-weight: 700; }
 .wbars .is-mine i { background: var(--wsoft); }
-/* Peer cities: room for "Spokane, 2026 pace" in full. */
-.wcard--peers .wbars li { grid-template-columns: 38% 1fr 10%; }
 
 /* A short list of projects. */
 .wlist { list-style: none; padding: 0; margin-top: 3.5cqw; counter-reset: w; }
@@ -94,12 +88,9 @@
 
 /* Permit to finished: a dot per project along the months, the typical one marked. */
 .wstrip { margin-top: auto; margin-bottom: 2cqw; padding-top: 4cqw; }
-.wstrip__axis { position: relative; height: 16cqw; border-bottom: 0.3cqw solid var(--wfg); }
-.wstrip__d { position: absolute; bottom: calc(1.4cqw + var(--k, 0) * 3.4cqw); width: 3cqw; height: 3cqw; margin-left: -1.5cqw; border-radius: 50%; background: var(--wpop); }
-.wstrip__med { position: absolute; bottom: -1.5cqw; top: 0; width: 0.5cqw; margin-left: -0.25cqw; background: var(--wfg); }
-.wstrip__med span { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); padding-bottom: 1cqw; white-space: nowrap; font-style: normal; font-size: 2.3cqw; font-weight: 800; color: var(--wfg); }
-.wstrip__med.is-left span { left: 0; transform: none; }
-.wstrip__med.is-right span { left: auto; right: 0; transform: none; }
+.wstrip__axis { position: relative; height: 10cqw; border-bottom: 0.3cqw solid var(--wfg); }
+.wstrip__d { position: absolute; bottom: 1.4cqw; width: 4cqw; height: 4cqw; margin-left: -2cqw; border-radius: 50%; background: var(--wpop); }
+.wstrip__med { position: absolute; bottom: -1.5cqw; top: -2cqw; width: 0.5cqw; margin-left: -0.25cqw; background: var(--wfg); }
 .wstrip__k { display: flex; justify-content: space-between; margin-top: 1.5cqw; font-size: 2.3cqw; font-weight: 600; color: var(--wsoft); }
 
 /* A neighborhood: its outline, rank and steps. */
@@ -127,10 +118,8 @@
 .wcard--wide .wcard__body { display: block; position: static; }
 .wcard--wide .wbig b { font-size: 14cqw; }
 .wcard--wide .wbig span { font-size: 2.3cqw; margin-top: 1.4cqw; }
-.wcard--wide .wchart { position: absolute; right: 5.5cqw; top: 6cqw; bottom: 9cqw; width: 36cqw; max-height: none; margin: 0; }
-.wcard--wide .wcols { gap: 1.4cqw; }
-.wcard--wide .wcols__t { margin-top: 3cqw; }
-.wcard--wide .wcols__n, .wcard--wide .wcols__y, .wcard--wide .wcols__k { font-size: 1.6cqw; }
+.wcard--wide .wcols { position: absolute; right: 5.5cqw; top: 6cqw; bottom: 9cqw; width: 36cqw; max-height: none; margin: 0; gap: 1.4cqw; }
+.wcard--wide .wcols__n, .wcard--wide .wcols__y { font-size: 1.6cqw; }
 .wcard--wide .wmap { right: 6cqw; top: 6cqw; width: 34cqw; height: 34cqw; }
 .wcard--wide .wrank { display: inline-block; margin-top: 2cqw; font-size: 1.7cqw; padding: 0.7cqw 1.6cqw; }
 .wcard--wide.wcard--hood .wbig { margin-top: 1.5cqw; }
@@ -246,8 +235,7 @@ html.story-open, html.story-open body { overflow: hidden; }
 .story__stage .wlist__n { font-size: 4.2cqw; }
 .story__stage .wlist__n small, .story__stage .wsteps li { font-size: 3cqw; }
 .story__stage .wcard__src { font-size: 2.5cqw; }
-.story__stage .wchart { max-height: none; }
-.story__stage :is(.wcols__n, .wcols__y, .wcols__k, .wstrip__k, .wstrip__med span) { font-size: 3cqw; }
+.story__stage .wcols { max-height: none; }
 .story__stage .wcard--target .wcard__body, .story__stage .wcard--finished .wcard__body, .story__stage .wcard--biggest .wcard__body,
 .story__stage .wcard--busiest .wcard__body, .story__stage .wcard--peers .wcard__body, .story__stage .wcard--next .wcard__body { flex: 0 0 auto; }
 /* ...with the headline and its body together in the middle of the tall screen. */

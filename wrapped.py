@@ -49,7 +49,6 @@ ORIGIN = os.environ.get("SITE_ORIGIN", "https://projects.spokanerising.com").rst
 TALL = (1080, 1350)         # 4:5, the shape Bluesky and Instagram show biggest in a feed
 WIDE = (1200, 630)          # link previews
 PIPELINE = ["Applied", "Approved", "Under Construction"]
-NEW_BUILT = ["Single-Family Residences", "Duplex Units", "Multi-Family Residences"]  # the report's rows the Census also counts
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
           "September", "October", "November", "December"]
 AP_MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."]
@@ -133,7 +132,6 @@ def city_totals(reports, target, year=YEAR):
            "permitted": now, "lastYear": before,
            "change": round(100 * (now - before) / before) if before else None,
            "multi": (permitted.get(str(year)) or {}).get("Multi-Family Residences") or 0,
-           "newBuilt": sum((permitted.get(str(year)) or {}).get(k) or 0 for k in NEW_BUILT),
            "occupied": (rep.get("occupied") or {}).get("Totals"),
            "years": [{"year": int(y), "homes": permitted[y]["Totals"]} for y in sorted(permitted) if int(y) >= year - 4]}
     if target and target.get("units"):
@@ -191,9 +189,7 @@ def facts(projects, totals=None, reports=None, target=None, peers=None, year=YEA
                 "rank": next((i + 1 for i, r in enumerate(rows) if r["spokane"]), None)}
         ct = city_totals(reports, None, year)
         if me and me.get("households") and ct:
-            # The Census counts newly built homes only, so leave out the city's
-            # "changes of use", as peers.check does when it lines the two up.
-            pace = round(ct["newBuilt"] * 12 / ct["m"] / me["households"] * 1000, 1)
+            pace = round(ct["permitted"] * 12 / ct["m"] / me["households"] * 1000, 1)
             peer["pace"] = pace
             peer["paceRank"] = 1 + sum(r["rate"] > pace for r in rows if not r["spokane"])
 
@@ -243,15 +239,11 @@ def big(n, unit, pct=False):
     return f'<p class="wbig"><b data-n="{n}"{" data-pct" if pct else ""}>{comma(n)}{"%" if pct else ""}</b><span>{unit}</span></p>'
 
 
-def columns(rows, current, key=""):
-    """Bars from zero, each in proportion to the tallest: the bar has its own
-    track, so the labels above and below it can't squeeze the tall ones."""
+def columns(rows, current):
     top = max(r["homes"] for r in rows) or 1
-    return ('<div class="wchart"><div class="wcols" aria-hidden="true">' + "".join(
+    return ('<div class="wcols" aria-hidden="true">' + "".join(
         f'<div class="wcols__c{" is-now" if r["year"] == current else ""}" style="--h:{100 * r["homes"] / top:.1f}%">'
-        f'<span class="wcols__t"><i></i><span class="wcols__n">{comma(r["homes"])}</span></span>'
-        f'<span class="wcols__y">{r["year"]}</span></div>' for r in rows) + "</div>"
-            + (f'<p class="wcols__k">{e(key)}</p>' if key else "") + "</div>")
+        f'<span class="wcols__n">{comma(r["homes"])}</span><i></i><span class="wcols__y">{r["year"]}</span></div>' for r in rows) + "</div>")
 
 
 def bars(rows, fmt=comma):
@@ -301,14 +293,12 @@ def cards_for(fx, outlines=None):
         change = (f"That’s <b>{abs(up)}%</b> {'more' if up >= 0 else 'fewer'} than the same months of {y - 1}" if up is not None and so_far
                   else f"That’s <b>{abs(up)}%</b> {'more' if up >= 0 else 'fewer'} than in {y - 1}" if up is not None else "")
         hed = "Spokane permitted"
-        # The report gives earlier years for the same months, so the columns compare like with like; say so.
-        key = f"January to {c['through']} of each year" if so_far else ""
         body = (big(c["permitted"], f"new homes, {span}") +
                 (f'<p class="wsub">{change}. Apartment buildings account for <b>{comma(c["multi"])}</b> of them.</p>' if change else "") +
-                columns(c["years"], y, key))
+                columns(c["years"], y))
         alt = (f"Housing Wrapped {y}: Spokane permitted {comma(c['permitted'])} new homes {span}"
                + (f", {re.sub('<[^>]+>', '', change)[7:]}" if change else "") + ".")
-        wide = frame("cover", "Spokane permitted", big(c["permitted"], f"new homes, {span}") + columns(c["years"], y, key), "", y, wide=True)
+        wide = frame("cover", "Spokane permitted", big(c["permitted"], f"new homes, {span}") + columns(c["years"], y), "", y, wide=True)
         out.append(("cover", frame("cover", hed, body, e(src_city), y), alt, wide))
 
         t = c.get("target")
@@ -354,21 +344,13 @@ def cards_for(fx, outlines=None):
     if fx["spans"] and fx["median"] is not None and len(fx["spans"]) >= 3:
         sp, med = fx["spans"], fx["median"]
         top = max(s["months"] for s in sp)
-        # A dot per project; dots that would overlap stack, so none hides behind another.
-        levels, dots = [], ""
-        for x in sorted(100 * s["months"] / top for s in sp):
-            k = next((i for i, last in enumerate(levels) if x - last >= 3.5), len(levels))
-            levels[k:k + 1] = [x]
-            dots += f'<i class="wstrip__d" style="left:{x:.1f}%;--k:{k}"></i>'
-        at = 100 * med / top
-        edge = " is-left" if at < 12 else " is-right" if at > 88 else ""
-
+        dots = "".join(f'<i class="wstrip__d" style="left:{100 * s["months"] / top:.1f}%"></i>' for s in sp)
         fast = sp[0]
         body = (big(med, "months from first permit to finished") +
                 f'<p class="wsub">That’s the typical project of five or more homes finished this year. '
                 f'Fastest: <b>{e(fast["name"])}</b>, {homes(fast["homes"])}, in {e(F.span_words(fast["months"]))}.</p>'
                 f'<div class="wstrip" aria-hidden="true"><div class="wstrip__axis">{dots}'
-                f'<i class="wstrip__med{edge}" style="left:{at:.1f}%"><span>Typical: {med}</span></i></div>'
+                f'<i class="wstrip__med" style="left:{100 * med / top:.1f}%"></i></div>'
                 f'<p class="wstrip__k"><span>0</span><span>{top} months</span></p></div>')
         alt = f"Housing Wrapped {y}: the typical Spokane project of five or more homes took {F.span_words(med)} from its first permit to finished."
         out.append(("pace", frame("pace", "Permit to front door", body,
@@ -384,10 +366,10 @@ def cards_for(fx, outlines=None):
         climbed = pace and pr["paceRank"] < (pr["rank"] or 99)
         hed = f"From {nth(pr['rank'])} to {nth(pr['paceRank'])}?" if climbed else "How Spokane compares"
         body = ('<p class="wsub">Homes permitted per 1,000 households in ' + str(pr["year"]) +
-                f': Spokane ranked <b>{nth(pr["rank"])}</b> of {num(len(pr["rows"]))} Western cities.'
+                f': Spokane ranked <b>{nth(pr["rank"])}</b> of {num(len(pr["rows"]))} peer cities.'
                 + (f' This year it’s on pace for <b>{pace:.1f}</b>, which would have ranked {nth(pr["paceRank"])}.' if pace else "") + "</p>"
                 + bars(rows, fmt=lambda v: f"{v:.1f}"))
-        alt = (f"Housing Wrapped {y}: homes permitted per 1,000 households in {pr['year']}. Spokane ranked {nth(pr['rank'])} of {num(len(pr['rows']))} Western cities"
+        alt = (f"Housing Wrapped {y}: homes permitted per 1,000 households in {pr['year']}. Spokane ranked {nth(pr['rank'])} of {num(len(pr['rows']))} peer cities"
                + (f"; {y}’s pace, {pace:.1f}, would have ranked {nth(pr['paceRank'])}." if pace else "."))
         out.append(("peers", frame("peers", e(hed), body,
                                    f"Sources: Census Bureau Building Permits Survey and American Community Survey ({pr['year']}); {y} pace from the city’s monthly permit report.", y,
