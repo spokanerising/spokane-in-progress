@@ -31,6 +31,68 @@
   ],
   "tries": 1
  },
+ "https://khq.com/lifestyles/health/why-americans-seeking-affordable-doctor-visits-and-medicines-abroad-may-misjudge-healthcare-quality/article_70df9aa0-ea83-5d05-adaf-c98c8e2bf046.html": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2026-12-10",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Why Americans seeking affordable doctor visits and medicines abroad may misjudge healthcare quality",
+  "housing": false,
+  "housingNear": [],
+  "image": "https://bloximages.newyork1.vip.townnews.com/khq.com/content/tncms/assets/v3/editorial/4/c6/4c6f330e-0f7d-5c64-ab2d-c63d8dbaac02/6b1ac93f79f61.image.jpg?crop=1763%2C926%2C0%2C124&resize=1200%2C630&order=crop%2Cresize",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.khq.com/lifestyles/health/why-americans-seeking-affordable-doctor-visits-and-medicines-abroad-may-misjudge-healthcare-quality/article_70df9aa0-ea83-5d05-adaf-c98c8e2bf046.html",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "KHQ",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": false,
+  "streets": [
+   "old",
+   "providence"
+  ],
+  "tries": 1
+ },
+ "https://khq.com/news/state/evading-human-control-microsoft-calls-on-feds-to-regulate-ai/article_e9138c8f-0a64-55e5-bba9-6d44d5317c9a.html": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2026-12-10",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "‘Evading human control’: Microsoft calls on feds to regulate AI",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://bloximages.newyork1.vip.townnews.com/khq.com/content/tncms/assets/v3/editorial/5/1b/51b725a9-0ac3-5f0f-8aa1-4cd3052233d4/6b1a5c3ada9a9.image.jpg?crop=1763%2C926%2C0%2C124&resize=1200%2C630&order=crop%2Cresize",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.khq.com/news/state/evading-human-control-microsoft-calls-on-feds-to-regulate-ai/article_e9138c8f-0a64-55e5-bba9-6d44d5317c9a.html",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "KHQ",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": false,
+  "streets": [
+   "government",
+   "smith"
+  ],
+  "tries": 1
+ },
  "https://khq.com/news/syndicated/2027-housing-market-hope-for-a-rebound-plan-around-reality/article_6635946c-8eaa-5557-af03-0b0355521d3a.html": {
   "addresses": [],
   "addressesNoDir": [],
@@ -863,6 +925,109 @@
   ],
   "tries": 1
  },
+ "https://my.spokanecity.org/news/releases/2026/12/10/council-approves-extension-of-business-improvement-district-contracts": {
+  "addresses": [
+   "808 w spokane"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2026-12-10",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Council Approves Extension of Business Improvement District Contracts",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://static.spokanecity.org/photos/2015/06/11/clock-tower-and-pavilion/16x10/Full/clock-tower-and-pavilion.jpg",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://my.spokanecity.org/news/releases/2026/12/10/council-approves-extension-of-business-improvement-district-contracts/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "City of Spokane",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "falls",
+   "gardner",
+   "spokane",
+   "sprague"
+  ],
+  "tries": 1
+ },
+ "https://my.spokanecity.org/news/releases/2026/12/10/leaders-detail-progress-in-spokane-complex-fire-recovery": {
+  "addresses": [
+   "808 w spokane"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": true,
+  "date": "2026-12-10",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Leaders Detail Progress in Spokane Complex Fire Recovery",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://static.spokanecity.org/photos/2015/06/11/clock-tower-and-pavilion/16x10/Full/clock-tower-and-pavilion.jpg",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://my.spokanecity.org/news/releases/2026/12/10/leaders-detail-progress-in-spokane-complex-fire-recovery/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "City of Spokane",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "falls",
+   "government",
+   "spokane"
+  ],
+  "tries": 1
+ },
+ "https://my.spokanecity.org/news/releases/2026/12/10/spokane-city-council-adopts-2027-2028-biennial-city-budget": {
+  "addresses": [
+   "808 w spokane"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2026-12-10",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Spokane City Council Adopts 2027-2028 Biennial City Budget",
+  "housing": false,
+  "housingNear": [],
+  "image": "https://static.spokanecity.org/photos/2015/06/11/clock-tower-and-pavilion/16x10/Full/clock-tower-and-pavilion.jpg",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://my.spokanecity.org/news/releases/2026/12/10/spokane-city-council-adopts-2027-2028-biennial-city-budget/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "City of Spokane",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "falls",
+   "gardner",
+   "spokane"
+  ],
+  "tries": 1
+ },
  "https://rangemedia.co/are-you-there-god-its-me-budget": {
   "addresses": [],
   "addressesNoDir": [],
@@ -1035,6 +1200,39 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/10142-central-pre-mix-seeks-rezone-near-racetrack": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2010-02-25",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Central Pre-Mix seeks rezone near racetrack",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/10142-central-pre-mix-seeks-rezone-near-racetrack",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "coeur",
+   "north",
+   "northwest",
+   "south"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/10178-douglass-plans-apartments-near-shelley-lake-in-valley": {
   "addresses": [
    "215 s conklin"
@@ -1196,6 +1394,70 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/10237-chattaroy-couple-seeks-approval-to-create-rural-cluster-subdivision": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2010-01-14",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Chattaroy couple seeks approval to create 'rural cluster' subdivision",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/10237-chattaroy-couple-seeks-approval-to-create-rural-cluster-subdivision",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "north",
+   "northwest",
+   "orchard"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/10238-county-ponders-entry-level-subdivision-near-millwood": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2010-01-14",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "County ponders entry-level subdivision near Millwood",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/10238-county-ponders-entry-level-subdivision-near-millwood",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "north",
+   "northwest",
+   "upriver"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/10243-idaho-housing-agency-awards-3-5-million-for-delayed-projects": {
   "addresses": [],
   "addressesNoDir": [],
@@ -1271,6 +1533,14 @@
   "housingNear": [
    "2002 n monroe"
   ],
+  "image": "",
+  "lead": {
+   "addresses": [
+    "2002 n monroe"
+   ],
+   "addressesNoDir": [],
+   "names": []
+  },
   "link": "https://www.spokanejournal.com/articles/1028-mixed-use-project-planned-on-monroe-street",
   "names": [],
   "ourLinks": [],
@@ -1355,6 +1625,51 @@
   "streets": [
    "main",
    "northwest",
+   "south"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/10340-city-oks-indian-trail-subdivision": {
+  "addresses": [
+   "5420 w barnes",
+   "8233 n indian"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2009-12-10",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "City OKs Indian Trail subdivision",
+  "housing": true,
+  "housingNear": [
+   "5420 w barnes",
+   "8233 n indian"
+  ],
+  "image": "",
+  "lead": {
+   "addresses": [
+    "8233 n indian"
+   ],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/10340-city-oks-indian-trail-subdivision",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "barnes",
+   "francis",
+   "indian",
+   "north",
+   "northwest",
+   "pacific",
+   "smith",
    "south"
   ],
   "tries": 1
@@ -1763,6 +2078,39 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/1082-medical-diagnostics-developer-prime-for-growth": {
+  "addresses": [
+   "502 w riverside"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2021-07-29",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Medical diagnostics developer prime for growth",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://www.spokanejournal.com/ext/resources/news/cf2d0d835da26442c04a8b9ee1672e05.jpg?height=635&t=1696615780&width=1200",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/1082-medical-diagnostics-developer-prime-for-growth",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "northwest",
+   "riverside"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/10830-new-date-set-for-36-unit-condo-auction-at-village-at-riverstone": {
   "addresses": [],
   "addressesNoDir": [],
@@ -1786,6 +2134,40 @@
    "coeur",
    "northwest",
    "old"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/10833-subdivision-planned-on-five-mile": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2009-06-18",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Subdivision planned on Five Mile",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/10833-subdivision-planned-on-five-mile",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "north",
+   "northwest",
+   "smith",
+   "south",
+   "strong"
   ],
   "tries": 1
  },
@@ -1876,6 +2258,43 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/10920-developer-plans-73-lots-in-river-bluff-area": {
+  "addresses": [
+   "1315 n lincoln"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2009-05-21",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Developer plans 73 lots in River Bluff area",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/10920-developer-plans-73-lots-in-river-bluff-area",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "hatch",
+   "lincoln",
+   "north",
+   "northwest",
+   "river",
+   "riverside"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/1094-three-new-spokane-area-townhome-projects-in-the-works": {
   "addresses": [
    "1724 n union",
@@ -1895,6 +2314,14 @@
    "300 e rockwood",
    "6030 n ruby"
   ],
+  "image": "https://www.spokanejournal.com/ext/resources/news/bd553627cccabbf3ddc674371a6dbee5.jpg?height=635&t=1696615787&width=1200",
+  "lead": {
+   "addresses": [
+    "1724 n union"
+   ],
+   "addressesNoDir": [],
+   "names": []
+  },
   "link": "https://www.spokanejournal.com/articles/1094-three-new-spokane-area-townhome-projects-in-the-works",
   "names": [],
   "ourLinks": [],
@@ -2140,6 +2567,37 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/11315-large-lot-subdivision-planned-in-northwest-spokane-county": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2008-12-18",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Large-lot subdivision planned in northwest Spokane County",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/11315-large-lot-subdivision-planned-in-northwest-spokane-county",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "north",
+   "northwest"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/11366-west-plains-apartment-phase-starts": {
   "addresses": [
    "1715 s hayford",
@@ -2230,6 +2688,79 @@
    "river",
    "south",
    "stone"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/11446-subdivision-on-five-mile-gets-city-approval": {
+  "addresses": [
+   "1711 n strong"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2008-11-06",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Subdivision on Five Mile gets city approval",
+  "housing": true,
+  "housingNear": [
+   "1711 n strong"
+  ],
+  "image": "",
+  "lead": {
+   "addresses": [
+    "1711 n strong"
+   ],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/11446-subdivision-on-five-mile-gets-city-approval",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "main",
+   "northwest",
+   "strong",
+   "trainor"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/11448-developer-plans-116-lot-subdivision": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2008-11-06",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Developer plans 116-lot subdivision",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/11448-developer-plans-116-lot-subdivision",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "north",
+   "northwest",
+   "rich",
+   "south",
+   "summit"
   ],
   "tries": 1
  },
@@ -2544,6 +3075,42 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/11718-software-developer-debuts-alarm-product-for-networks": {
+  "addresses": [
+   "17 w falcon"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "1997-02-26",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Software developer debuts alarm product for networks",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/11718-software-developer-debuts-alarm-product-for-networks",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "falcon",
+   "government",
+   "main",
+   "northwest",
+   "old"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/11811-18-2-million-apartment-plans-in-limbo": {
   "addresses": [
    "1403 s assembly"
@@ -2620,6 +3187,39 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/11854-road-clear-for-454-lot-subdivision-here": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "1997-02-26",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Road clear for 454-lot subdivision here",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/11854-road-clear-for-454-lot-subdivision-here",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "north",
+   "northwest",
+   "post",
+   "stone"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/11862-contractor-to-privatize-housing-at-fairchild-work-at-other-bases": {
   "addresses": [],
   "addressesNoDir": [],
@@ -2654,6 +3254,38 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/1187-riverstone-developer-plans-one-last-project-in-coeur-d-alene-urban-village": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2021-06-03",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Riverstone developer plans one last project in Coeur d'Alene urban village",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://www.spokanejournal.com/ext/resources/news/bc6377929bdb49803da60821d10879df.jpg?height=635&t=1696615837&width=1200",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/1187-riverstone-developer-plans-one-last-project-in-coeur-d-alene-urban-village",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "coeur",
+   "northwest",
+   "stone"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/11964-schweitzer-seeks-an-outside-developer-for-condo-projects": {
   "addresses": [],
   "addressesNoDir": [],
@@ -2680,6 +3312,38 @@
   "scope": "page",
   "spokane": true,
   "streets": [
+   "northwest"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/11968-subdivision-planned-on-west-plains": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "1997-02-26",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Subdivision planned on West Plains",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/11968-subdivision-planned-on-west-plains",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "austin",
+   "north",
    "northwest"
   ],
   "tries": 1
@@ -2722,6 +3386,39 @@
    "north",
    "northwest",
    "river"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/11981-local-software-developer-moves-into-oregon-market": {
+  "addresses": [
+   "17 w falcon"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "1997-02-26",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Local software developer moves into Oregon market",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/11981-local-software-developer-moves-into-oregon-market",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "falcon",
+   "northwest"
   ],
   "tries": 1
  },
@@ -2836,6 +3533,42 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/12031-developer-seeks-city-county-moran-prairie-drainage-plan": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "1997-02-26",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Developer seeks city-county Moran Prairie drainage plan",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/12031-developer-seeks-city-county-moran-prairie-drainage-plan",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "division",
+   "ferris",
+   "northwest",
+   "orchard",
+   "pacific",
+   "regal",
+   "south"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/12086-downtown-condos-yet-to-bloom-fully": {
   "addresses": [
    "1016 w railroad",
@@ -2895,6 +3628,46 @@
    "sprague",
    "strong",
    "wall"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/12095-developer-plans-90-lot-subdivision": {
+  "addresses": [
+   "6200 s thomas"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "1997-02-26",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Developer plans 90-lot subdivision",
+  "housing": true,
+  "housingNear": [
+   "6200 s thomas"
+  ],
+  "image": "",
+  "lead": {
+   "addresses": [
+    "6200 s thomas"
+   ],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/12095-developer-plans-90-lot-subdivision",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "north",
+   "northwest",
+   "smith",
+   "south",
+   "thomas"
   ],
   "tries": 1
  },
@@ -3421,6 +4194,43 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/1235-denver-developer-eyes-liberty-lake-electric-vehicle-dealership": {
+  "addresses": [
+   "1805 n pepper"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2021-04-22",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Denver developer eyes Liberty Lake electric-vehicle dealership",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/1235-denver-developer-eyes-liberty-lake-electric-vehicle-dealership",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "denver",
+   "liberty",
+   "mission",
+   "north",
+   "northwest",
+   "pepper"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/12364-two-big-idaho-housing-projects-loom": {
   "addresses": [],
   "addressesNoDir": [],
@@ -3457,6 +4267,73 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/12370-large-subdivision-for-rvs-planned-north-of-newport": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "1997-02-26",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Large subdivision for RVs planned north of Newport",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/12370-large-subdivision-for-rvs-planned-north-of-newport",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": false,
+  "streets": [
+   "bridge",
+   "indian",
+   "north",
+   "northwest",
+   "old",
+   "rich",
+   "river"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/12389-big-west-plains-subdivision-proposed": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "1997-02-26",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Big West Plains subdivision proposed",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/12389-big-west-plains-subdivision-proposed",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "northwest",
+   "thorpe"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/1239-catholic-charities-plans-low-income-housing-complex-in-northwest-spokane": {
   "addresses": [],
   "addressesNoDir": [],
@@ -3481,6 +4358,38 @@
    "falls",
    "northwest",
    "strong"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/12406-369-house-subdivision-proposed": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "1997-02-26",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "369-house subdivision proposed",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/12406-369-house-subdivision-proposed",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "denver",
+   "main",
+   "northwest"
   ],
   "tries": 1
  },
@@ -3560,6 +4469,46 @@
    "scott",
    "seventh",
    "south"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/12444-east-end-developer-buys-goodyear-building-there": {
+  "addresses": [
+   "21 w main",
+   "25 w main",
+   "35 w main",
+   "44 w main"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "1997-02-26",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "East end developer buys Goodyear building there",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [
+    "44 w main"
+   ],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/12444-east-end-developer-buys-goodyear-building-there",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "division",
+   "main",
+   "northwest",
+   "old"
   ],
   "tries": 1
  },
@@ -3915,6 +4864,44 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/12578-post-falls-developer-plans-office-warehouse-complex": {
+  "addresses": [
+   "414 w seltice"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "1997-02-26",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Post Falls developer plans office, warehouse complex",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [
+    "414 w seltice"
+   ],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/12578-post-falls-developer-plans-office-warehouse-complex",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": false,
+  "streets": [
+   "falls",
+   "north",
+   "northwest",
+   "post",
+   "seltice"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/12581-apartment-to-condominium-market-catches-fire-here": {
   "addresses": [
    "178 s coeur",
@@ -3992,6 +4979,38 @@
    "north",
    "northwest",
    "stone"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/12612-240-home-subdivision-proposed-in-the-valley": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "1997-02-26",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "240-home subdivision proposed in the Valley",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/12612-240-home-subdivision-proposed-in-the-valley",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "government",
+   "north",
+   "northwest"
   ],
   "tries": 1
  },
@@ -4136,6 +5155,40 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/12698-another-subdivision-planned-in-post-falls": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "1997-02-26",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Another subdivision planned in Post Falls",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/12698-another-subdivision-planned-in-post-falls",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "coeur",
+   "falls",
+   "northwest",
+   "post",
+   "ray"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/12719-housing-projects-slated": {
   "addresses": [
    "5420 w barnes",
@@ -4251,6 +5304,42 @@
    "lincoln",
    "north",
    "northwest",
+   "south"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/12751-100-home-subdivision-planned": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "1997-02-26",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "100-home subdivision planned",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/12751-100-home-subdivision-planned",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "coeur",
+   "falls",
+   "liberty",
+   "north",
+   "northwest",
+   "post",
    "south"
   ],
   "tries": 1
@@ -4454,6 +5543,86 @@
    "clarke",
    "northwest",
    "river"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/12871-developer-plans-cda-a-residences": {
+  "addresses": [
+   "105 e indiana",
+   "105 e wallace",
+   "206 e indiana",
+   "525 w canfield"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "1997-02-26",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Developer plans CdÂ’A residences",
+  "housing": true,
+  "housingNear": [
+   "105 e indiana",
+   "105 e wallace",
+   "525 w canfield"
+  ],
+  "image": "",
+  "lead": {
+   "addresses": [
+    "105 e wallace",
+    "525 w canfield"
+   ],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/12871-developer-plans-cda-a-residences",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": false,
+  "streets": [
+   "canfield",
+   "coeur",
+   "indiana",
+   "north",
+   "northwest",
+   "old",
+   "wallace"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/12874-developer-eyes-300-lots-for-homes-in-the-valley": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "1997-02-26",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Developer eyes 300 lots for homes in the Valley",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/12874-developer-eyes-300-lots-for-homes-in-the-valley",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "north",
+   "northwest",
+   "south"
   ],
   "tries": 1
  },
@@ -5526,6 +6695,14 @@
   "headline": "Mixed-use project eyed at old McKinley school building",
   "housing": true,
   "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [
+    "120 n magnolia"
+   ],
+   "addressesNoDir": [],
+   "names": []
+  },
   "link": "https://www.spokanejournal.com/articles/1425-mixed-use-project-eyed-at-old-mckinley-school-building",
   "names": [],
   "ourLinks": [],
@@ -6138,6 +7315,49 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/1502-idaho-car-wash-developer-to-return-to-spokane-market": {
+  "addresses": [
+   "4201 e sprague"
+  ],
+  "addressesNoDir": [
+   "3131 conference"
+  ],
+  "capIds": [],
+  "crime": false,
+  "date": "2020-11-19",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Idaho car wash developer to return to Spokane market",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://www.spokanejournal.com/ext/resources/news/641a41326fa9c339422c92ec07c3832c.jpg?height=635&t=1696616001&width=1200",
+  "lead": {
+   "addresses": [
+    "4201 e sprague"
+   ],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/1502-idaho-car-wash-developer-to-return-to-spokane-market",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "coeur",
+   "conference",
+   "denver",
+   "falls",
+   "north",
+   "northwest",
+   "south",
+   "sprague"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/15112-apartment-developer-buys-boise-complex": {
   "addresses": [],
   "addressesNoDir": [],
@@ -6207,6 +7427,54 @@
    "post",
    "smith",
    "south"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/15199-wonder-building-developer-eyes-a-wonderground-sports-venue": {
+  "addresses": [
+   "511 w dean",
+   "815 n lincoln",
+   "835 n post",
+   "908 n howard"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2023-10-12",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Wonder Building developer eyes 'Wonderground' sports venue",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://www.spokanejournal.com/ext/resources/news/22214da103a6dbab33eb1b6c2ea7cc4c.jpg?height=635&t=1699545470&width=1200",
+  "lead": {
+   "addresses": [
+    "815 n lincoln",
+    "835 n post"
+   ],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/15199-wonder-building-developer-eyes-a-wonderground-sports-venue",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "boone",
+   "coeur",
+   "dean",
+   "denver",
+   "falls",
+   "howard",
+   "lincoln",
+   "mallon",
+   "north",
+   "northwest",
+   "post"
   ],
   "tries": 1
  },
@@ -8551,6 +9819,47 @@
    "post",
    "regal",
    "sinto"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/1724-developer-rebuilds-spokane-valley-retail-structure-after-fire": {
+  "addresses": [
+   "409 n thierman",
+   "5417 e broadway",
+   "6818 e sprague"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": true,
+  "date": "2020-07-16",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Developer rebuilds Spokane Valley retail structure after fire",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [
+    "6818 e sprague"
+   ],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/1724-developer-rebuilds-spokane-valley-retail-structure-after-fire",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "broadway",
+   "main",
+   "north",
+   "northwest",
+   "sprague",
+   "thierman"
   ],
   "tries": 1
  },
@@ -11586,6 +12895,37 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/2629-the-journal-s-view-cities-obliged-to-encourage-diverse-infill-development": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2019-03-14",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "The Journal's View: Cities obliged to encourage diverse infill development",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/2629-the-journal-s-view-cities-obliged-to-encourage-diverse-infill-development",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "northwest",
+   "south"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/2635-two-new-housing-developments-slated-on-west-plains": {
   "addresses": [],
   "addressesNoDir": [],
@@ -11936,6 +13276,45 @@
    "main",
    "northwest",
    "south"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/2905-138-lot-subdivision-planned-in-indian-trail-area": {
+  "addresses": [
+   "4647 w strong",
+   "6820 s cedar"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2018-10-11",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "138-lot subdivision planned in Indian Trail area",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/2905-138-lot-subdivision-planned-in-indian-trail-area",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "cedar",
+   "chestnut",
+   "indian",
+   "north",
+   "northwest",
+   "south",
+   "strong"
   ],
   "tries": 1
  },
@@ -12547,6 +13926,45 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/3299-riverstone-sees-commercial-residential-infill": {
+  "addresses": [
+   "1812 n lakewood",
+   "2199 n merritt"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2018-03-29",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Riverstone sees commercial, residential infill",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://www.spokanejournal.com/ext/resources/news/5c02115d4c87f391e1dbe40c0f19caea.jpg?height=635&t=1696617009&width=1200",
+  "lead": {
+   "addresses": [
+    "1812 n lakewood"
+   ],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/3299-riverstone-sees-commercial-residential-infill",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "coeur",
+   "lakewood",
+   "merritt",
+   "north",
+   "northwest"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/332-whatever-happened-to-developer-marshall-chesrown": {
   "addresses": [],
   "addressesNoDir": [],
@@ -12970,6 +14388,44 @@
    "post",
    "scott",
    "tango"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/3760-florida-company-acquires-spokane-valley-based-software-developer-configio-llc": {
+  "addresses": [
+   "1421 n mullan",
+   "6311 e mt"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2017-08-17",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Florida company acquires Spokane Valley-based software developer Configio LLC",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [
+    "1421 n mullan"
+   ],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/3760-florida-company-acquires-spokane-valley-based-software-developer-configio-llc",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "austin",
+   "mt",
+   "mullan",
+   "northwest"
   ],
   "tries": 1
  },
@@ -13528,6 +14984,45 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/4089-ridpath-project-is-jelling-developer-ron-wells-says": {
+  "addresses": [
+   "515 w sprague"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2017-03-16",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Ridpath project is jelling, developer Ron Wells says",
+  "housing": true,
+  "housingNear": [
+   "515 w sprague"
+  ],
+  "image": "",
+  "lead": {
+   "addresses": [
+    "515 w sprague"
+   ],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/4089-ridpath-project-is-jelling-developer-ron-wells-says",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "coeur",
+   "northwest",
+   "sprague",
+   "york"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/411-what-s-happening-with-spokane-developer-mick-mcdowell": {
   "addresses": [
    "1404 w riverside",
@@ -13739,6 +15234,44 @@
   "streets": [
    "grand",
    "northwest"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/4311-developer-wants-new-skywalk-at-former-macy-s": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2016-11-17",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Developer wants new skywalk at former Macy's",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://www.spokanejournal.com/ext/resources/news/cef515b112710e11b2f44815180424c8.jpg?height=635&t=1696617588&width=1200",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/4311-developer-wants-new-skywalk-at-former-macy-s",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "bennett",
+   "centennial",
+   "howard",
+   "main",
+   "north",
+   "northwest",
+   "old",
+   "river",
+   "wall"
   ],
   "tries": 1
  },
@@ -14059,6 +15592,42 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/4608-developer-ron-wells-expects-two-year-delay-for-ridpath-project": {
+  "addresses": [
+   "515 w sprague"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2016-06-30",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Developer Ron Wells expects two-year delay for Ridpath project",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/4608-developer-ron-wells-expects-two-year-delay-for-ridpath-project",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "haven",
+   "nevada",
+   "northwest",
+   "sprague",
+   "strong"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/4649-apartments-abound-in-spokane-market": {
   "addresses": [
    "1030 w first",
@@ -14225,6 +15794,14 @@
    "1520 s rustle",
    "1727 e hartson"
   ],
+  "image": "https://www.spokanejournal.com/ext/resources/news/9c8d72f85fb167ba3d09d29225a449ac.jpg?height=635&t=1696615459&width=1200",
+  "lead": {
+   "addresses": [
+    "811 n iron"
+   ],
+   "addressesNoDir": [],
+   "names": []
+  },
   "link": "https://www.spokanejournal.com/articles/468-seattle-developer-plans-160-unit-apartment-building-at-iron-bridge",
   "names": [
    "garden springs"
@@ -14630,6 +16207,43 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/4878-wsu-spokane-selects-jensen-byrd-developer": {
+  "addresses": [
+   "131 e main"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2016-01-29",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "WSU Spokane selects Jensen-Byrd developer",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [
+    "131 e main"
+   ],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/4878-wsu-spokane-selects-jensen-byrd-developer",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "austin",
+   "main",
+   "northwest",
+   "old"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/4933-jefferson-norman-project-to-feature-high-end-condos": {
   "addresses": [
    "122 n napa",
@@ -14751,6 +16365,14 @@
   "headline": "West Side investor buys North Side apartment complex",
   "housing": true,
   "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [
+    "8805 n colton"
+   ],
+   "addressesNoDir": [],
+   "names": []
+  },
   "link": "https://www.spokanejournal.com/articles/5003-west-side-investor-buys-north-side-apartment-complex",
   "names": [],
   "ourLinks": [],
@@ -14782,6 +16404,87 @@
    "stuart",
    "sullivan",
    "third"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/507-infill-on-the-outskirts-more-homebuilders-look-to-small-towns-for-available-land": {
+  "addresses": [
+   "525 e summit"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2022-06-30",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Infill on the outskirts: More homebuilders look to small towns for available land",
+  "housing": true,
+  "housingNear": [
+   "525 e summit"
+  ],
+  "image": "https://www.spokanejournal.com/ext/resources/news/a5997690bb5760da85f0fda5db536d44.jpg?height=635&t=1696615479&width=1200",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/507-infill-on-the-outskirts-more-homebuilders-look-to-small-towns-for-available-land",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "falls",
+   "lincoln",
+   "nelson",
+   "northwest",
+   "old",
+   "post",
+   "scott",
+   "south",
+   "summit"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/5075-west-side-developer-west-77-partners-tabs-vandervert-to-build-25-plus-hotels": {
+  "addresses": [
+   "2010 s assembly",
+   "7919 n division"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2015-10-22",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "West Side developer West 77 Partners tabs Vandervert to build 25-plus hotels",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://www.spokanejournal.com/ext/resources/news/b6f8df79a26689ea2ccfd2fbb4ff8f00.jpg?height=635&t=1696618021&width=1200",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/5075-west-side-developer-west-77-partners-tabs-vandervert-to-build-25-plus-hotels",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "assembly",
+   "division",
+   "everett",
+   "falls",
+   "haven",
+   "northwest",
+   "post"
   ],
   "tries": 1
  },
@@ -14993,6 +16696,45 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/5187-developer-eyes-hotel-near-sacred-heart": {
+  "addresses": [
+   "617 s mcclellan"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2015-08-27",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Developer eyes hotel near Sacred Heart",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [
+    "617 s mcclellan"
+   ],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/5187-developer-eyes-hotel-near-sacred-heart",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "division",
+   "mcclellan",
+   "north",
+   "northwest",
+   "providence",
+   "south"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/5232-senior-housing-placement-needs-grow": {
   "addresses": [
    "319 w hastings"
@@ -15089,6 +16831,47 @@
    "fourth",
    "northwest",
    "union"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/5269-developer-buys-building-along-riverside-in-downtown-spokane": {
+  "addresses": [
+   "4414 s dowdy",
+   "819 w riverside"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2015-07-16",
+  "devs": [
+   "srm development"
+  ],
+  "firstSeen": "2026-12-11",
+  "headline": "Developer buys building along Riverside in downtown Spokane",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://www.spokanejournal.com/ext/resources/news/b0cf684f8953a093a827b7fe87188cd6.jpg?height=635&t=1696618130&width=1200",
+  "lead": {
+   "addresses": [
+    "819 w riverside"
+   ],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/5269-developer-buys-building-along-riverside-in-downtown-spokane",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "dowdy",
+   "northwest",
+   "old",
+   "riverside",
+   "south"
   ],
   "tries": 1
  },
@@ -15255,6 +17038,14 @@
    "2815 n dakota",
    "714 n monroe"
   ],
+  "image": "",
+  "lead": {
+   "addresses": [
+    "714 n monroe"
+   ],
+   "addressesNoDir": [],
+   "names": []
+  },
   "link": "https://www.spokanejournal.com/articles/539-several-multifamily-projects-proposed-in-spokane",
   "names": [],
   "ourLinks": [],
@@ -15509,6 +17300,44 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/5568-greenstone-corp-affiliate-to-develop-500-lot-subdivision": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2015-03-12",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Greenstone Corp. affiliate to develop 500-lot subdivision",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://www.spokanejournal.com/ext/resources/news/11ade0b582da77053fbe6b1aacb94aca.jpg?height=635&t=1696618297&width=1200",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/5568-greenstone-corp-affiliate-to-develop-500-lot-subdivision",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "centennial",
+   "division",
+   "indiana",
+   "liberty",
+   "main",
+   "north",
+   "northwest",
+   "river",
+   "south"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/5669-new-multifamily-trade-group-forms-starts-chapter-here": {
   "addresses": [],
   "addressesNoDir": [],
@@ -15607,6 +17436,14 @@
   "headline": "Redband Apartments to add housing near SFCC",
   "housing": true,
   "housingNear": [],
+  "image": "https://www.spokanejournal.com/ext/resources/news/d15759a8d1772c8b20c1b6ca257511fb.jpg?height=635&t=1696615521&width=1200",
+  "lead": {
+   "addresses": [
+    "1620 n river"
+   ],
+   "addressesNoDir": [],
+   "names": []
+  },
   "link": "https://www.spokanejournal.com/articles/588-redband-apartments-to-add-housing-near-sfcc",
   "names": [],
   "ourLinks": [],
@@ -15689,6 +17526,37 @@
    "sherman",
    "south",
    "wall"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/5928-city-mulls-incentives-for-infill-development-projects": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2014-09-11",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "City mulls incentives for infill-development projects",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/5928-city-mulls-incentives-for-infill-development-projects",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "monroe",
+   "northwest"
   ],
   "tries": 1
  },
@@ -16197,6 +18065,44 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/6378-developer-starts-work-on-5-million-rental-complex": {
+  "addresses": [
+   "13420 e broadway"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2014-02-27",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Developer starts work on $5 million rental complex",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [
+    "13420 e broadway"
+   ],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/6378-developer-starts-work-on-5-million-rental-complex",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "broadway",
+   "main",
+   "north",
+   "northwest",
+   "south"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/6477-more-apartments-to-rise-at-riverstone": {
   "addresses": [
    "2238 w john's",
@@ -16368,6 +18274,45 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/6661-cd-a-developer-to-build-20-rental-homes-on-1-6-acre-lot": {
+  "addresses": [
+   "3516 n mountain"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2013-10-10",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Cd'A developer to build 20 rental homes on 1.6-acre lot",
+  "housing": true,
+  "housingNear": [
+   "3516 n mountain"
+  ],
+  "image": "",
+  "lead": {
+   "addresses": [
+    "3516 n mountain"
+   ],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/6661-cd-a-developer-to-build-20-rental-homes-on-1-6-acre-lot",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": false,
+  "streets": [
+   "coeur",
+   "mountain",
+   "north",
+   "northwest"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/6662-delaney-apartments-get-3-5-million-renovation": {
   "addresses": [
    "1120 w sprague",
@@ -16404,6 +18349,93 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/6729-california-developer-mulls-cottages-for-seniors-in-cd-a": {
+  "addresses": [
+   "1020 w riverside",
+   "111 n post",
+   "111 s post",
+   "15404 e springfield",
+   "1610 w riverside",
+   "1824 n hutchinson",
+   "222 w mission",
+   "316 w boone",
+   "3808 n sullivan",
+   "9207 e mission"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2013-09-12",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "California developer mulls cottages for seniors in Cd'A",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/6729-california-developer-mulls-cottages-for-seniors-in-cd-a",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "boone",
+   "coeur",
+   "falls",
+   "hutchinson",
+   "main",
+   "mission",
+   "north",
+   "northwest",
+   "post",
+   "riverside",
+   "springfield",
+   "sullivan"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/6749-company-led-by-george-paras-revives-large-subdivision-in-spokane-valley": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2013-08-29",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Company led by George Paras revives large subdivision in Spokane Valley",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/6749-company-led-by-george-paras-revives-large-subdivision-in-spokane-valley",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "main",
+   "north",
+   "northwest",
+   "scott",
+   "south",
+   "upriver"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/6761-apartment-complex-goes-up-on-old-tidyman-s-site-art-only": {
   "addresses": [],
   "addressesNoDir": [],
@@ -16432,6 +18464,36 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/6789-business-text-app-developer-to-ramp-up": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2013-08-15",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Business text app developer to ramp up",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://www.spokanejournal.com/ext/resources/news/2b40bb03b61de4d80fbf54eddd6a054e.jpg?height=635&t=1696618995&width=1200",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/6789-business-text-app-developer-to-ramp-up",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "northwest"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/6856-housing-recovery-not-being-felt-by-all-report-concludes": {
   "addresses": [],
   "addressesNoDir": [],
@@ -16454,6 +18516,40 @@
   "streets": [
    "northwest",
    "strong"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/6861-homebuilder-begins-work-on-new-valley-subdivision": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2013-07-18",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Homebuilder begins work on new Valley subdivision",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/6861-homebuilder-begins-work-on-new-valley-subdivision",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "baldwin",
+   "centennial",
+   "mission",
+   "north",
+   "northwest"
   ],
   "tries": 1
  },
@@ -16910,6 +19006,52 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/7460-developer-adjusts-plans-for-old-burgans-furniture-block": {
+  "addresses": [
+   "1120 n division",
+   "901 w first"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2012-12-06",
+  "devs": [
+   "srm development"
+  ],
+  "firstSeen": "2026-12-11",
+  "headline": "Developer adjusts plans for old Burgans Furniture block",
+  "housing": true,
+  "housingNear": [
+   "1120 n division"
+  ],
+  "image": "",
+  "lead": {
+   "addresses": [
+    "1120 n division"
+   ],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/7460-developer-adjusts-plans-for-old-burgans-furniture-block",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "boone",
+   "desmet",
+   "division",
+   "first",
+   "north",
+   "northwest",
+   "old",
+   "ruby"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/7483-lakeview-apartments-envisioned-in-cd-a-art-only": {
   "addresses": [],
   "addressesNoDir": [],
@@ -17078,6 +19220,78 @@
    "north",
    "northwest",
    "river",
+   "south"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/7694-spokane-developer-ron-wells-airs-ridpath-hotel-redevelopment-proposal": {
+  "addresses": [
+   "515 w sprague"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2012-09-13",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Spokane developer Ron Wells airs Ridpath Hotel redevelopment proposal",
+  "housing": true,
+  "housingNear": [
+   "515 w sprague"
+  ],
+  "image": "https://www.spokanejournal.com/ext/resources/news/8457_image.jpg?height=635&t=1696619419&width=1200",
+  "lead": {
+   "addresses": [
+    "515 w sprague"
+   ],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/7694-spokane-developer-ron-wells-airs-ridpath-hotel-redevelopment-proposal",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "grand",
+   "main",
+   "northwest",
+   "sprague",
+   "york"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/7748-oregon-developer-launches-subdivision-on-south-hill": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2012-08-16",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Oregon developer launches subdivision on South Hill",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://www.spokanejournal.com/ext/resources/news/8386_image.jpg?height=635&t=1696619446&width=1200",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/7748-oregon-developer-launches-subdivision-on-south-hill",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "north",
+   "northwest",
    "south"
   ],
   "tries": 1
@@ -17624,6 +19838,44 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/8323-product-developer-to-move-to-big-liberty-lake-complex": {
+  "addresses": [
+   "1721 n madson"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2012-02-02",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Product developer to move to big Liberty Lake complex",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [
+    "1721 n madson"
+   ],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/8323-product-developer-to-move-to-big-liberty-lake-complex",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "liberty",
+   "madson",
+   "main",
+   "northwest",
+   "scott"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/8354-investors-look-to-spokane-coeur-d-alene-apartment-markets-to-boost-returns": {
   "addresses": [
    "12719 n mill",
@@ -17961,6 +20213,39 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/8754-developer-city-are-in-water-fight": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2011-08-11",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Developer, city are in water fight",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://www.spokanejournal.com/ext/resources/news/7378_image.jpg?height=635&t=1696619954&width=1200",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/8754-developer-city-are-in-water-fight",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "main",
+   "north",
+   "northwest",
+   "wellesley"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/8820-survey-elderly-in-public-housing-have-more-health-problems": {
   "addresses": [],
   "addressesNoDir": [],
@@ -18073,6 +20358,45 @@
    "elliott",
    "first",
    "monroe",
+   "northwest"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/8985-curriculum-developer-builds-in-sv": {
+  "addresses": [
+   "11132 e 32nd",
+   "2426 s dishman"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2010-05-19",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Curriculum developer builds in SV",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [
+    "11132 e 32nd",
+    "2426 s dishman"
+   ],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/8985-curriculum-developer-builds-in-sv",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "32nd",
+   "dishman",
+   "north",
    "northwest"
   ],
   "tries": 1
@@ -18214,6 +20538,43 @@
   ],
   "tries": 1
  },
+ "https://spokanejournal.com/articles/9210-developer-applies-green-concepts": {
+  "addresses": [
+   "424 e sherman"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2011-02-10",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Developer applies green concepts",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://www.spokanejournal.com/ext/resources/news/6740_image.jpg?height=635&t=1696620185&width=1200",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/9210-developer-applies-green-concepts",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": false,
+  "streets": [
+   "coeur",
+   "liberty",
+   "northwest",
+   "orchard",
+   "river",
+   "sherman"
+  ],
+  "tries": 1
+ },
  "https://spokanejournal.com/articles/9222-apartments-planned-on-sprague-site": {
   "addresses": [
    "1420 e sprague",
@@ -18275,6 +20636,38 @@
    "northwest",
    "post",
    "river"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/9371-rayner-seeks-plat-for-beacon-hill-subdivision": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2010-12-02",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Rayner seeks plat for Beacon Hill subdivision",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/9371-rayner-seeks-plat-for-beacon-hill-subdivision",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "north",
+   "northwest",
+   "wellesley"
   ],
   "tries": 1
  },
@@ -18844,6 +21237,38 @@
   "streets": [
    "northwest",
    "palouse",
+   "south"
+  ],
+  "tries": 1
+ },
+ "https://spokanejournal.com/articles/9993-subdivision-site-reverts-to-sterling": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2010-04-22",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "Subdivision site reverts to Sterling",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/9993-subdivision-site-reverts-to-sterling",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "north",
+   "northwest",
    "south"
   ],
   "tries": 1
@@ -22927,6 +25352,38 @@
    "government",
    "haven",
    "mission"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2026/dec/10/this-day-in-history-rathdrum-switchyard-developmen": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2026-12-10",
+  "devs": [],
+  "firstSeen": "2026-12-11",
+  "headline": "This day in history: Rathdrum switchyard development was delayed by railroad woes. Joyriding youth were found guilty",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://thumb.spokesman.com/xbLSEm7ko5EzCGWJ9dsLXURBL5s=/2400x1260/smart/filters:format(jpeg):fill(white)/media.spokesman.com/photos/2026/12/09/6b19ee913c480.image.png",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokesman.com/stories/2026/dec/10/this-day-in-history-rathdrum-switchyard-developmen/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "coeur",
+   "north",
+   "south"
   ],
   "tries": 1
  },

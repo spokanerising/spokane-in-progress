@@ -245,6 +245,7 @@
  {
   "date": "2022-05-05",
   "headline": "Redband Apartments to add housing near SFCC",
+  "image": "https://www.spokanejournal.com/ext/resources/news/d15759a8d1772c8b20c1b6ca257511fb.jpg?height=635&t=1696615521&width=1200",
   "lead": true,
   "link": "https://www.spokanejournal.com/articles/588-redband-apartments-to-add-housing-near-sfcc",
   "outlet": "Spokane Journal of Business",
@@ -495,16 +496,6 @@
    "Z25-461BLA",
    "B2516032PRKG",
    "P2505664PDEV",
-   "P2604958SEFC",
-   "P2604959SEBL",
-   "P2604960SEBL",
-   "P2604961SEBL",
-   "P2604964WTAP",
-   "P2604965WMTR",
-   "P2604966WTAP",
-   "P2604967WTAP",
-   "P2604968WMTR",
-   "P2604969WMTR",
    "P2604973SEFC",
    "P2604974SEBL",
    "P2604975SEBL",
@@ -515,6 +506,16 @@
    "P2604980WMTR",
    "P2604981WTAP",
    "P2604982WMTR",
+   "P2604958SEFC",
+   "P2604959SEBL",
+   "P2604960SEBL",
+   "P2604961SEBL",
+   "P2604964WTAP",
+   "P2604965WMTR",
+   "P2604966WTAP",
+   "P2604967WTAP",
+   "P2604968WMTR",
+   "P2604969WMTR",
    "B2612927ELEC"
   ],
   "project": "city-b24m0048pdev",
@@ -1090,6 +1091,22 @@
   "tier": "strong",
   "url": "https://spokesman.com/stories/2025/mar/16/the-dirt-catholic-charities-exploring-new-project",
   "why": "address 1202 e 15th"
+ },
+ {
+  "date": "2025-03-09",
+  "headline": "The Dirt: Warton Building to become apartments",
+  "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
+  "lead": false,
+  "link": "https://www.spokesman.com/stories/2025/mar/09/the-dirt-warton-building-to-become-apartments/",
+  "outlet": "The Spokesman-Review",
+  "permits": [
+   "B25M0019PDEV"
+  ],
+  "project": "city-b25m0019pdev",
+  "roundup": true,
+  "tier": "strong",
+  "url": "https://spokesman.com/stories/2025/mar/09/the-dirt-warton-building-to-become-apartments",
+  "why": "address 1207 e newark"
  },
  {
   "date": "2025-03-23",
@@ -1726,6 +1743,7 @@
  {
   "date": "2022-07-14",
   "headline": "Seattle developer plans 160-unit apartment building at Iron Bridge",
+  "image": "https://www.spokanejournal.com/ext/resources/news/9c8d72f85fb167ba3d09d29225a449ac.jpg?height=635&t=1696615459&width=1200",
   "lead": true,
   "link": "https://www.spokanejournal.com/articles/468-seattle-developer-plans-160-unit-apartment-building-at-iron-bridge",
   "outlet": "Spokane Journal of Business",
@@ -1840,6 +1858,25 @@
   "why": "address 1727 e hartson"
  },
  {
+  "date": "2026-10-22",
+  "headline": "New infill housing targets public sector workers",
+  "image": "https://www.spokanejournal.com/ext/resources/2026/10/16/ben-burr-2_web.jpg?height=635&t=1792652466&width=1200",
+  "lead": true,
+  "link": "https://www.spokanejournal.com/articles/18824-new-infill-housing-coming-to-south-hill",
+  "outlet": "Spokane Journal of Business",
+  "permits": [
+   "B2606909BLDC",
+   "B25M0097PDEV",
+   "Z26-304BLA",
+   "P2602810PDEV",
+   "B2612652SEPA"
+  ],
+  "project": "city-b25m0097pdev",
+  "tier": "included",
+  "url": "https://spokanejournal.com/articles/18824-new-infill-housing-coming-to-south-hill",
+  "why": "address 1727 e hartson, but crime or accident words (you included it)"
+ },
+ {
   "date": "2025-10-19",
   "headline": "The Dirt: Apartment buildings planned next to Hart Field",
   "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
@@ -1889,6 +1926,7 @@
  {
   "date": "2021-07-15",
   "headline": "Three new Spokane-area townhome projects in the works",
+  "image": "https://www.spokanejournal.com/ext/resources/news/bd553627cccabbf3ddc674371a6dbee5.jpg?height=635&t=1696615787&width=1200",
   "lead": true,
   "link": "https://www.spokanejournal.com/articles/1094-three-new-spokane-area-townhome-projects-in-the-works",
   "outlet": "Spokane Journal of Business",
@@ -1974,6 +2012,21 @@
   "why": "address 4747 n haven"
  },
  {
+  "date": "2026-02-12",
+  "headline": "Apartments planned in Spokane's Perry District",
+  "image": "https://www.spokanejournal.com/ext/resources/2026/02/09/PerryApartments.jpg?height=635&t=1770883276&width=1200",
+  "lead": true,
+  "link": "https://www.spokanejournal.com/articles/17981-four-story-apartment-building-planned-for-perry-district",
+  "outlet": "Spokane Journal of Business",
+  "permits": [
+   "B2601077BLDC"
+  ],
+  "project": "city-b2601077bldc",
+  "tier": "strong",
+  "url": "https://spokanejournal.com/articles/17981-four-story-apartment-building-planned-for-perry-district",
+  "why": "address 1225 e newark"
+ },
+ {
   "date": "2023-11-22",
   "headline": "Apartment complex planned near Corbin Park on North Side",
   "lead": true,
@@ -2045,6 +2098,22 @@
   "tier": "strong",
   "url": "https://spokanejournal.com/articles/18362-two-walkable-multifamily-projects-planned-in-spokane",
   "why": "address 4911 s freya"
+ },
+ {
+  "date": "2026-10-22",
+  "headline": "New infill housing targets public sector workers",
+  "image": "https://www.spokanejournal.com/ext/resources/2026/10/16/ben-burr-2_web.jpg?height=635&t=1792652466&width=1200",
+  "lead": true,
+  "link": "https://www.spokanejournal.com/articles/18824-new-infill-housing-coming-to-south-hill",
+  "outlet": "Spokane Journal of Business",
+  "permits": [
+   "B2607178BLDC",
+   "B2606838SEPA"
+  ],
+  "project": "city-b2607178bldc",
+  "tier": "included",
+  "url": "https://spokanejournal.com/articles/18824-new-infill-housing-coming-to-south-hill",
+  "why": "address 4911 s freya, but crime or accident words (you included it)"
  },
  {
   "date": "2026-07-22",
@@ -2162,6 +2231,21 @@
   "why": "address 5222 s regal"
  },
  {
+  "date": "2026-10-22",
+  "headline": "New infill housing targets public sector workers",
+  "image": "https://www.spokanejournal.com/ext/resources/2026/10/16/ben-burr-2_web.jpg?height=635&t=1792652466&width=1200",
+  "lead": true,
+  "link": "https://www.spokanejournal.com/articles/18824-new-infill-housing-coming-to-south-hill",
+  "outlet": "Spokane Journal of Business",
+  "permits": [
+   "B2614022BLDC"
+  ],
+  "project": "city-b2614022bldc",
+  "tier": "included",
+  "url": "https://spokanejournal.com/articles/18824-new-infill-housing-coming-to-south-hill",
+  "why": "address 3199 e 10th, but crime or accident words (you included it)"
+ },
+ {
   "date": "2026-09-27",
   "headline": "The Dirt: Planet Fitness coming to South Hill; Matt Shea buys Division Street building for ministry",
   "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
@@ -2195,6 +2279,24 @@
   "tier": "strong",
   "url": "https://spokesman.com/stories/2026/oct/15/the-dirt-project-seeks-to-build-11-townhomes-near-",
   "why": "address 580 s pittsburg"
+ },
+ {
+  "date": "2026-10-22",
+  "headline": "New infill housing targets public sector workers",
+  "image": "https://www.spokanejournal.com/ext/resources/2026/10/16/ben-burr-2_web.jpg?height=635&t=1792652466&width=1200",
+  "lead": true,
+  "link": "https://www.spokanejournal.com/articles/18824-new-infill-housing-coming-to-south-hill",
+  "outlet": "Spokane Journal of Business",
+  "permits": [
+   "B2615342BLDC",
+   "B2615344BLDC",
+   "B2615345BLDC",
+   "B2615347BLDR"
+  ],
+  "project": "city-b2615342bldc",
+  "tier": "included",
+  "url": "https://spokanejournal.com/articles/18824-new-infill-housing-coming-to-south-hill",
+  "why": "address 580 s pittsburg, but crime or accident words (you included it)"
  },
  {
   "date": "2026-12-06",
@@ -2669,6 +2771,21 @@
   "why": "address 714 n monroe"
  },
  {
+  "date": "2025-03-27",
+  "headline": "Bethany project hit with new funding challenges",
+  "image": "https://www.spokanejournal.com/ext/resources/2025/01/14/BethanyProject_Map.jpg?height=635&t=1737014481&width=1200",
+  "lead": true,
+  "link": "https://www.spokanejournal.com/articles/16880-church-project-to-begin-first-phase-of-affordable-housing-development",
+  "outlet": "Spokane Journal of Business",
+  "permits": [
+   "B24M0090PDEV"
+  ],
+  "project": "monthly-b24m0090pdev",
+  "tier": "included",
+  "url": "https://spokanejournal.com/articles/16880-church-project-to-begin-first-phase-of-affordable-housing-development",
+  "why": "address 2607 s ray, in a story whose headline isn't about housing (you included it)"
+ },
+ {
   "date": "2026-04-16",
   "headline": "The Dirt: From beauty to bowling, downtown hair school to receive mixed-use remodel",
   "image": "https://thumb.spokesman.com/9WEMSiVFztox-hETnvV38yuR3Gc=/2400x1260/smart/media.spokesman.com/photos/2026/10/15/64b0b57f55cb2.hires.jpg",
@@ -2747,22 +2864,6 @@
   "tier": "strong",
   "url": "https://spokanejournal.com/articles/18633-multifamily-permits-here-strong-through-july",
   "why": "address 1777 e upriver"
- },
- {
-  "date": "2026-02-12",
-  "headline": "Apartments planned in Spokane's Perry District",
-  "image": "https://www.spokanejournal.com/ext/resources/2026/02/09/PerryApartments.jpg?height=635&t=1770883276&width=1200",
-  "lead": true,
-  "link": "https://www.spokanejournal.com/articles/17981-four-story-apartment-building-planned-for-perry-district",
-  "outlet": "Spokane Journal of Business",
-  "permits": [
-   "B2601077",
-   "B25M0019PDEV"
-  ],
-  "project": "monthly-b2601077",
-  "tier": "strong",
-  "url": "https://spokanejournal.com/articles/17981-four-story-apartment-building-planned-for-perry-district",
-  "why": "address 1225 e newark"
  },
  {
   "date": "2025-11-20",
