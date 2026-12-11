@@ -2,6 +2,19 @@
  "held": [],
  "log": [
   {
+   "date": "2026-12-11",
+   "detected": true,
+   "homes": 4,
+   "id": "finished:city-b2505565bldc:2026-12-11",
+   "kind": "finished",
+   "name": "Oxbow Properties 4 Unit Apartment Building",
+   "neighborhood": "Nevada Heights",
+   "project": "city-b2505565bldc",
+   "source": "city",
+   "stage": "Complete",
+   "text": "Construction finished on Oxbow Properties 4 Unit Apartment Building, four homes in Nevada Heights."
+  },
+  {
    "count": 7,
    "date": "2026-12-10",
    "detected": true,
@@ -590,14 +603,7 @@
    "text": "Construction finished on 6206 N Smith St, one home in Hillyard."
   }
  ],
- "pending": {
-  "city-b2505565bldc": {
-   "status": {
-    "seen": "2026-12-11",
-    "value": "Complete"
-   }
-  }
- },
+ "pending": {},
  "since": "2026-12-06",
  "snapshot": {
   "city-b21m0114pdev": {
@@ -1420,7 +1426,7 @@
     "B2505565BLDC": "Final Inspection Done"
    },
    "stalledFrom": "",
-   "status": "Under Construction",
+   "status": "Complete",
    "units": 4
   },
   "city-b2506876bldr": {

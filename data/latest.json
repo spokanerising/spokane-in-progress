@@ -25,6 +25,20 @@
  ],
  "posts": [
   {
+   "context": "Finished a year and 8 months after its first permit was filed.",
+   "date": "2026-12-11",
+   "detected": true,
+   "homes": 4,
+   "id": "finished:city-b2505565bldc:2026-12-11",
+   "kind": "finished",
+   "name": "Oxbow Properties 4 Unit Apartment Building",
+   "neighborhood": "Nevada Heights",
+   "project": "city-b2505565bldc",
+   "source": "city",
+   "stage": "Complete",
+   "text": "Construction finished on Oxbow Properties 4 Unit Apartment Building, four homes in Nevada Heights."
+  },
+  {
    "context": "Issued 2 months after its first permit was filed.",
    "count": 7,
    "date": "2026-12-10",
@@ -2930,6 +2944,12 @@
    "neighborhood": "Audubon/Downriver",
    "stage": "Complete"
   },
+  "city-b2505565bldc": {
+   "homes": 4,
+   "name": "Oxbow Properties 4 Unit Apartment Building",
+   "neighborhood": "Nevada Heights",
+   "stage": "Complete"
+  },
   "city-b2506988bldc": {
    "homes": 4,
    "name": "South Pittsburg Fourplex",
@@ -3664,7 +3684,7 @@
   "covered": 4,
   "days": 28,
   "filed": 12,
-  "finished": 52,
+  "finished": 56,
   "from": "2026-11-14",
   "permitted": 47,
   "proposals": 3,
@@ -3721,7 +3741,7 @@
     "month": "2026-12"
    }
   ],
-  "finished": 52,
+  "finished": 56,
   "from": "2026-12-05",
   "permitted": 14,
   "proposals": 1,
