@@ -2256,6 +2256,26 @@
   },
   {
    "date": "2026-03-16",
+   "headline": "Urbanism and affordable housing at Spokane City Council",
+   "id": "news:https://rangemedia.co/urbanism-and-affordable-housing-at-spokane-city-council",
+   "kind": "news",
+   "link": "https://www.rangemedia.co/urbanism-and-affordable-housing-at-spokane-city-council/",
+   "names": [
+    "NEPDA Mixed-Use (Apartments over Daycare)"
+   ],
+   "outlet": "RANGE",
+   "photo": "https://storage.ghost.io/c/35/e7/35e7a6d5-1d7d-405c-9ee3-dce92dfd190f/content/images/size/w1200/2026/03/civics-2026--1-.jpg",
+   "projects": [
+    "city-b25m0010pdev"
+   ],
+   "source": "news",
+   "thread": [
+    "council:city-b25m0010pdev:2026-03-16:p2p"
+   ],
+   "url": "https://rangemedia.co/urbanism-and-affordable-housing-at-spokane-city-council"
+  },
+  {
+   "date": "2026-03-16",
    "homes": 4,
    "id": "filed:city-b2603667bldr:2026-03-16",
    "kind": "filed",
@@ -2297,6 +2317,7 @@
    "date": "2026-03-16",
    "homes": 35,
    "id": "council:city-b25m0010pdev:2026-03-16:p2p",
+   "inThread": "news:https://rangemedia.co/urbanism-and-affordable-housing-at-spokane-city-council",
    "kind": "council",
    "name": "NEPDA Mixed-Use (Apartments over Daycare)",
    "neighborhood": "Hillyard",
