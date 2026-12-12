@@ -3024,7 +3024,7 @@ body { grid-template-rows: auto minmax(0, 1fr); }
   .masthead__nav { position: static; margin: 0; padding: 0; flex: none; }
   /* Every page is in the tab bar or its More menu, so the top bar keeps only
      the appearance button. */
-  .masthead__nav a, .pagenav a { display: none; }
+  .masthead__nav a[href], .pagenav a[href] { display: none; }
   .masthead--page { padding-top: calc(clamp(12px, 1.6vw, 20px) + env(safe-area-inset-top)); }
 
   /* ---- the tab bar ---- */
