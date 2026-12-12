@@ -3,25 +3,8 @@
   "done": [
    "https://www.rangemedia.co/sitemap-posts.xml"
   ],
-  "finished": false,
-  "queue": [
-   {
-    "date": "2026-01-30",
-    "url": "https://www.rangemedia.co/podcasts/pod-housing-conversation/"
-   },
-   {
-    "date": "2026-03-17",
-    "url": "https://www.rangemedia.co/urbanism-and-affordable-housing-at-spokane-city-council/"
-   },
-   {
-    "date": "2026-04-11",
-    "url": "https://www.rangemedia.co/thrive-international-debt-refugee-housing/"
-   },
-   {
-    "date": "2026-06-08",
-    "url": "https://www.rangemedia.co/heart-fund-affordable-housing-sales-tax/"
-   }
-  ],
+  "finished": true,
+  "queue": [],
   "todo": []
  },
  "Spokane Journal of Business": {
@@ -55,81 +38,8 @@
    "https://www.spokanejournal.com/ext/resources/sitemaps/sitemap_events.xml.gz": 3,
    "https://www.spokanejournal.com/ext/resources/sitemaps/sitemap_events_upcoming.xml.gz": 3
   },
-  "finished": false,
-  "queue": [
-   {
-    "date": "2026-12-03",
-    "url": "https://www.spokanejournal.com/articles/12957-developer-to-enter-spokane"
-   },
-   {
-    "date": "2026-12-03",
-    "url": "https://www.spokanejournal.com/articles/13124-evolution-of-a-developer"
-   },
-   {
-    "date": "2026-12-03",
-    "url": "https://www.spokanejournal.com/articles/13136-first-phase-moves-ahead-at-river-run-subdivision"
-   },
-   {
-    "date": "2026-12-03",
-    "url": "https://www.spokanejournal.com/articles/13572-west-plains-subdivision-being-bought"
-   },
-   {
-    "date": "2026-12-03",
-    "url": "https://www.spokanejournal.com/articles/13738-lofts-eyed-in-building-downtown"
-   },
-   {
-    "date": "2026-12-03",
-    "url": "https://www.spokanejournal.com/articles/13909-condron-concern-eyes-west-plains-subdivision"
-   },
-   {
-    "date": "2026-12-03",
-    "url": "https://www.spokanejournal.com/articles/13954-iron-bridge-developer-pitches-tif"
-   },
-   {
-    "date": "2026-12-03",
-    "url": "https://www.spokanejournal.com/articles/14314-schade-developer-sues-united-security-bank-here"
-   },
-   {
-    "date": "2026-12-03",
-    "url": "https://www.spokanejournal.com/articles/14454-developer-moves-ahead-on-valley-business-park"
-   },
-   {
-    "date": "2026-12-03",
-    "url": "https://www.spokanejournal.com/articles/14477-developer-buys-former-gung-ho"
-   },
-   {
-    "date": "2026-12-03",
-    "url": "https://www.spokanejournal.com/articles/14677-inland-empire-paper-seeks-rezone-in-valley"
-   },
-   {
-    "date": "2026-12-03",
-    "url": "https://www.spokanejournal.com/articles/14799-another-big-subdivision-proposed-for-five-mile"
-   },
-   {
-    "date": "2026-12-03",
-    "url": "https://www.spokanejournal.com/articles/14878-software-developer-in-valley-reaches-nationwide"
-   },
-   {
-    "date": "2026-12-03",
-    "url": "https://www.spokanejournal.com/articles/14960-40-million-subdivision-planned-in-hayden-area"
-   },
-   {
-    "date": "2026-12-03",
-    "url": "https://www.spokanejournal.com/articles/16049-subdivision-proposed-for-spokane-valley"
-   },
-   {
-    "date": "2026-12-03",
-    "url": "https://www.spokanejournal.com/articles/16530-new-subdivision-proposed-near-latah-valley"
-   },
-   {
-    "date": "2026-12-03",
-    "url": "https://www.spokanejournal.com/articles/17246-centennial-lofts-project-update"
-   },
-   {
-    "date": "2026-12-04",
-    "url": "https://www.spokanejournal.com/articles/17574-deer-park-golf-subdivision-gets-preliminary-nod"
-   }
-  ],
+  "finished": true,
+  "queue": [],
   "todo": []
  },
  "The Inlander": {
@@ -163,7 +73,13 @@
    "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-03-03",
    "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-03-04",
    "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-03-05",
-   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-03-06"
+   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-03-06",
+   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-03-07",
+   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-03-10",
+   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-03-13",
+   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-03-14",
+   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-03-19",
+   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-03-20"
   ],
   "fails": {
    "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-01-14": 2,
@@ -174,19 +90,8 @@
    "https://www.inlander.com/tncms/sitemap/editorial.xml?year=2026": 1
   },
   "finished": false,
-  "queue": [
-   {
-    "date": "2026-02-10",
-    "url": "https://www.inlander.com/news/manufactured-home-owners-are-reimagining-stable-housing-as-local-communities-face-untenable-rent-increases/article_6f30979a-759b-587e-9181-74ef889d606f.html"
-   }
-  ],
+  "queue": [],
   "todo": [
-   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-03-07",
-   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-03-10",
-   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-03-13",
-   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-03-14",
-   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-03-19",
-   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-03-20",
    "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-03-26",
    "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-03-27",
    "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-03-28",
