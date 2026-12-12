@@ -217,6 +217,22 @@
     setFlag(true);
     status.innerHTML = `Signed in as <b>${esc(email)}</b>`;
     $("actions").hidden = false;
+    visitsLink();
+  }
+  // "120 visits this week" beside the sign-in, linking to /admin/visitors/ (functions/api/visitors.js).
+  async function visitsLink() {
+    const a = document.createElement("a");
+    a.href = "/admin/visitors/"; a.className = "admin__visits"; a.textContent = "Visitors";
+    $("actions").prepend(" · ", a);
+    try {
+      const r = await fetch("/api/visitors?days=7", { credentials: "same-origin" });
+      if (!r.ok) return;
+      const v = await r.json();
+      if (typeof v.visits !== "number") return;
+      const ch = v.prevVisits ? Math.round(((v.visits - v.prevVisits) / v.prevVisits) * 100) : 0;
+      const trend = ch > 200 ? `, up from ${v.prevVisits.toLocaleString("en-US")}` : ch ? `, ${ch > 0 ? "up" : "down"} ${Math.abs(ch)}%` : "";
+      a.innerHTML = `<b class="num">${Math.round(v.visits).toLocaleString("en-US")}</b> visits this week${trend}`;
+    } catch {}
   }
   $("signout").addEventListener("click", () => { setFlag(false); location.href = "/cdn-cgi/access/logout"; });
 

@@ -188,6 +188,8 @@ def fake_api(route):
                              body=json.dumps({"headline": "The missing middle arrives", "outlet": "The Inlander", "date": "2026-11-03"}))
     if "/api/inbox" in url:    # From readers (issue 269), tested in test_reader_submissions.py
         return route.fulfill(status=200, content_type="application/json", body=json.dumps({"waiting": [], "done": []}))
+    if "/api/visitors" in url:   # the header's "visits this week" link, tested in test_visitors.py
+        return route.fulfill(status=503, content_type="application/json", body='{"error":"setup"}')
     if "/api/errors" in url:   # the admin page's reader-error list (#79)
         return route.fulfill(status=200, content_type="application/json", body=json.dumps({"days": 7, "reports": 0, "errors": []}))
     name = "me" if url.endswith("/api/me") else "edit"

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Visitors · Editor · Spokane in Progress</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#126781">
+<script id="theme-boot">try{if(/^(light|dark)$/.test(localStorage.getItem("theme")))document.documentElement.dataset.theme=localStorage.getItem("theme")}catch(e){}document.documentElement.classList.add("vt-wait");setTimeout(function(){document.documentElement.classList.remove("vt-wait")},800);addEventListener("pagereveal",function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p&&p.catch(function(){})})});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&r.name==="InvalidStateError"&&/^Transition was/.test(r.message))e.preventDefault()})</script>
+<link rel="preload" href="/vendor/fonts-5.3.0-sip1/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/vendor/fonts-5.3.0-sip1/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link href="/vendor/fonts-5.3.0-sip1/fonts.css" rel="stylesheet">
+<link href="/brand.css" rel="stylesheet">
+<link href="/styles.css" rel="stylesheet">
+</head>
+<body class="page">
+<main class="admin vz">
+  <header class="admin__head">
+    <div>
+      <p class="label"><a href="/admin/">&larr; Editor</a></p>
+      <h1>Visitors</h1>
+    </div>
+    <div class="vz__range" role="group" aria-label="Show the last">
+      <button type="button" class="vz__btn" data-days="7" aria-pressed="false">7 days</button>
+      <button type="button" class="vz__btn" data-days="30" aria-pressed="true">30 days</button>
+      <button type="button" class="vz__btn" data-days="90" aria-pressed="false">90 days</button>
+    </div>
+  </header>
+  <p class="admin__empty" id="vz-msg" role="status">Loading…</p>
+  <div id="vz-body" hidden>
+    <div class="vz__kpis" id="vz-kpis"></div>
+    <section class="vz__card" aria-labelledby="vz-daily-h">
+      <h2 class="vz__h" id="vz-daily-h">Visits a day</h2>
+      <div id="vz-daily"></div>
+    </section>
+    <div class="vz__grid">
+      <section class="vz__card" aria-labelledby="vz-pages-h"><h2 class="vz__h" id="vz-pages-h">Top pages</h2><div id="vz-pages"></div></section>
+      <section class="vz__card" aria-labelledby="vz-src-h"><h2 class="vz__h" id="vz-src-h">Where visitors came from</h2><div id="vz-sources"></div></section>
+      <section class="vz__card" aria-labelledby="vz-cty-h"><h2 class="vz__h" id="vz-cty-h">Countries</h2><div id="vz-countries"></div></section>
+      <section class="vz__card" aria-labelledby="vz-dev-h"><h2 class="vz__h" id="vz-dev-h">Devices</h2><div id="vz-devices"></div></section>
+    </div>
+  </div>
+  <p class="admin__foot vz__foot">Real readers only: the live site, with bots, tests and preview sites left out. From Cloudflare Web Analytics, which sets no cookies and counts a sample of visits, so every number is an estimate, and it counts visits, not people. Your own visits are included. <a href="https://dash.cloudflare.com/?to=/:account/web-analytics" target="_blank" rel="noopener">Open Cloudflare&rsquo;s dashboard</a></p>
+</main>
+<script src="/theme.js"></script>
+<script src="/admin/visitors.js"></script>
+</body>
+</html>
