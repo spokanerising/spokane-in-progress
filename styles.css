@@ -3022,8 +3022,9 @@ body { grid-template-rows: auto minmax(0, 1fr); }
   body:not(.page) .masthead h1 { font-size: var(--fs-h2); white-space: nowrap; }
   body:not(.page) .masthead__tag { display: none; }
   .masthead__nav { position: static; margin: 0; padding: 0; flex: none; }
-  /* Map, List, Stats and About are in the tab bar; Glossary stays up top. */
-  .masthead__nav a:not([href="/glossary"]), .pagenav a:not([href="/glossary"]) { display: none; }
+  /* Every page is in the tab bar or its More menu, so the top bar keeps only
+     the appearance button. */
+  .masthead__nav a[href], .pagenav a[href] { display: none; }
   .masthead--page { padding-top: calc(clamp(12px, 1.6vw, 20px) + env(safe-area-inset-top)); }
 
   /* ---- the tab bar ---- */
@@ -3057,6 +3058,30 @@ body { grid-template-rows: auto minmax(0, 1fr); }
   .tabbar__icon { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .tabbar__tab[aria-current="page"] { color: var(--ink); box-shadow: inset 0 3px 0 var(--ink); }
   .tabbar__tab[aria-current="page"] .tabbar__icon { stroke-width: 2.2; }
+  /* More: a button that opens a small menu of the pages that don't need a tab
+     (Atlas, About, Glossary). Lit when the reader is on one of them. */
+  button.tabbar__tab { border: 0; background: none; padding: 0; cursor: pointer; -webkit-appearance: none; appearance: none; }
+  .tabbar__tab[data-tab="more"] circle { fill: currentColor; }
+  .tabbar__tab.is-current, .tabbar__tab:has(+ .tabmore:popover-open) { color: var(--ink); }
+  .tabbar__tab.is-current { box-shadow: inset 0 3px 0 var(--ink); }
+  .tabmore {
+    position: fixed;
+    inset: auto max(8px, env(safe-area-inset-right)) calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 6px) auto;
+    margin: 0;
+    padding: 4px 0;
+    width: min(280px, calc(100vw - 16px));
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    box-shadow: 0 12px 30px -18px color-mix(in srgb, var(--shadow) 55%, transparent);
+    font-family: var(--sans);
+  }
+  .tabmore__item { display: block; padding: 10px 16px; color: var(--ink); text-decoration: none; border-left: 3px solid transparent; }
+  .tabmore__item + .tabmore__item { border-top: 1px solid var(--rule); }
+  .tabmore__item b { display: block; font-size: var(--fs-sm); font-weight: 600; letter-spacing: var(--ls-caps); text-transform: uppercase; }
+  .tabmore__item span { display: block; margin-top: 2px; font-size: var(--fs-sm); color: var(--muted); }
+  .tabmore__item:hover, .tabmore__item:focus-visible { background: var(--paper-2); }
+  .tabmore__item[aria-current="page"] { border-left-color: var(--ink); }
 
   /* ---- the map, full size under the sheets ---- */
   .layout { position: relative; grid-template-columns: minmax(0, 1fr); overflow: hidden; }
@@ -3173,7 +3198,6 @@ body { grid-template-rows: auto minmax(0, 1fr); }
   .masthead--page .lockup__img { width: 32px; }
   .masthead--page .masthead__title { font-size: var(--fs-h2); white-space: nowrap; }
   .pagenav { flex: none; }
-  .pagenav a[href="/glossary"] { color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 1px; }
 }
 @media (max-width: 860px), (max-width: 960px) and (max-height: 520px) {
   /* At peek, whatever is cut off fades out rather than stopping mid-line. */

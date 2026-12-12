@@ -22,6 +22,10 @@ in plain words, briefly, no jargon. Decisions are his; offer a recommendation wi
 - **2+ homes only on the main map.** Houses and ADUs are separate faded layers (issue 123).
 - House style: `claude/style-guide.md` in the Project (Economist/FT voice, Oxford comma,
   numbers in bold). Colors only from `brand/brand.json` → `brand.css`; never name a color in code.
+- **Navigation is decided, not appended.** Phones have five tabs (Map, List, Latest, Stats,
+  More); More holds Atlas, About and Glossary. Any new top-level page needs Claude's
+  recommendation to Anthony on where it belongs (a tab, More, or only a link) before it ships.
+  The tab bar is copied in every page's HTML and `pages.py` (`TABBAR`): change them all.
 - No Node build step and no new dependencies without asking. The site is static files
   on Cloudflare Pages; `build.py` uses only the standard library.
 

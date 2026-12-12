@@ -164,7 +164,7 @@ with sync_playwright() as pw:
     if feed["mostCovered"]:
         check(ph.locator("#covered").is_visible() and ph.locator("#covered").bounding_box()["y"] > ph.locator("#feed").bounding_box()["y"], "Most covered after the feed")
     tabs = ph.eval_on_selector_all(".tabbar__tab", "els => els.map(e => e.dataset.tab)")
-    check(tabs == ["map", "list", "latest", "stats", "about"], f"five tabs: {tabs}")
+    check(tabs == ["map", "list", "latest", "stats", "more"], f"five tabs: {tabs}")
     check(ph.locator('.tabbar__tab[data-tab="latest"]').get_attribute("aria-current") == "page", "Latest tab current")
     check(not errors, f"no script errors: {errors}")
     b.close()
