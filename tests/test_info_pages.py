@@ -173,7 +173,7 @@ with sync_playwright() as pw:
             nav = ".masthead__nav" if f == "index.html" else ".pagenav"
             boxes = m.evaluate(f"[...document.querySelectorAll('{nav} a')].map(a => a.getBoundingClientRect()).filter(r => r.width > 0).map(r => [r.left, r.right, r.top])")
             check(all(0 <= l and r <= w for l, r, _ in boxes), f"{f} nav on screen at {w}px {boxes}")
-            if f == "index.html":
+            if f == "index.html" and boxes:  # phones: no top links, they're in the tab bar's More
                 title = m.evaluate("document.querySelector('.masthead h1').getBoundingClientRect().right")
                 navl = min(l for l, _, t in boxes)
                 navtop = min(t for _, _, t in boxes)
