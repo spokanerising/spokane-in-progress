@@ -25,6 +25,20 @@
  ],
  "posts": [
   {
+   "context": "Finished 2 years and 9 months after its first permit was filed.",
+   "date": "2026-12-13",
+   "detected": true,
+   "homes": 2,
+   "id": "finished:plat-rowan-cochran:2026-12-13",
+   "kind": "finished",
+   "name": "2214 W Rowan Ave",
+   "neighborhood": "Northwest",
+   "project": "plat-rowan-cochran",
+   "source": "city",
+   "stage": "Complete",
+   "text": "Construction finished on 2214 W Rowan Ave, two homes in Northwest."
+  },
+  {
    "context": "Finished a year and 8 months after its first permit was filed.",
    "date": "2026-12-11",
    "detected": true,
@@ -3675,6 +3689,12 @@
    "neighborhood": "Northwest",
    "stage": "Under Construction"
   },
+  "plat-rowan-cochran": {
+   "homes": 2,
+   "name": "2214 W Rowan Ave",
+   "neighborhood": "Northwest",
+   "stage": "Complete"
+  },
   "plat-siaz": {
    "homes": 1,
    "name": "1107 S Greene St",
@@ -3705,7 +3725,7 @@
   "covered": 4,
   "days": 28,
   "filed": 12,
-  "finished": 56,
+  "finished": 58,
   "from": "2026-11-16",
   "permitted": 47,
   "proposals": 3,
@@ -3762,7 +3782,7 @@
     "month": "2026-12"
    }
   ],
-  "finished": 56,
+  "finished": 58,
   "from": "2026-12-07",
   "permitted": 14,
   "proposals": 1,

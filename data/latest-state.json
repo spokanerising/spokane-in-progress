@@ -2,6 +2,19 @@
  "held": [],
  "log": [
   {
+   "date": "2026-12-13",
+   "detected": true,
+   "homes": 2,
+   "id": "finished:plat-rowan-cochran:2026-12-13",
+   "kind": "finished",
+   "name": "2214 W Rowan Ave",
+   "neighborhood": "Northwest",
+   "project": "plat-rowan-cochran",
+   "source": "city",
+   "stage": "Complete",
+   "text": "Construction finished on 2214 W Rowan Ave, two homes in Northwest."
+  },
+  {
    "date": "2026-12-11",
    "detected": true,
    "homes": 4,
@@ -603,14 +616,7 @@
    "text": "Construction finished on 6206 N Smith St, one home in Hillyard."
   }
  ],
- "pending": {
-  "plat-rowan-cochran": {
-   "status": {
-    "seen": "2026-12-13",
-    "value": "Complete"
-   }
-  }
- },
+ "pending": {},
  "since": "2026-12-06",
  "snapshot": {
   "city-b21m0114pdev": {
@@ -3035,7 +3041,7 @@
     "B2403326BLDR": "CO Final"
    },
    "stalledFrom": "",
-   "status": "Under Construction",
+   "status": "Complete",
    "units": 2
   },
   "plat-schroeder": {
