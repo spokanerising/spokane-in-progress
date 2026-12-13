@@ -1,8 +1,8 @@
-# Latest: dry run (2026-12-11)
+# Latest: dry run (2026-12-12)
 
 What the Latest page (issue 242) would show for the last 30 days. Nothing on the site reads this yet.
 
-Watching since 2026-12-06. 41 posts.
+Watching since 2026-12-06. 38 posts.
 
 - 2026-12-11 (noticed) · finished · Construction finished on Oxbow Properties 4 Unit Apartment Building, four homes in Nevada Heights.
 - 2026-12-10 (noticed) · issued · Seven building permits issued for Strong Rd, 12 homes in Five Mile Prairie.
@@ -42,6 +42,3 @@ Watching since 2026-12-06. 41 posts.
 - 2026-11-12 · filed · Building permit filed for 2nd Ave Apartments, 18 homes in Browne’s Addition.
 - 2026-11-12 · filed · Building permit filed for Garnet 4-Plex, four homes in Minnehaha.
 - 2026-11-12 · filed · Building permit filed for Garnet 4-Plex, 16 homes in Minnehaha.
-- 2026-11-11 · predev · Pre-development conference filed for Riverside Village, six homes in Balboa/South Indian Trail.
-- 2026-11-11 · council · City Council approved a multifamily tax exemption (MFTE) contract for Kendall Yards Podium, 200 homes in West Central.
-- 2026-11-11 · council · City Council approved a Parking 2 People contract for Great Northern Flats Apartments, 29 homes in Hillyard.
