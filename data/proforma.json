@@ -382,6 +382,18 @@
   "parkSale": [
    "est",
    "We assume buyers pay nothing extra for parking until you have sales evidence"
+  ],
+  "condoSetup": [
+   "est",
+   "Placeholder: condo declaration, survey map, public offering statement, and association setup"
+  ],
+  "enclosure": [
+   "est",
+   "Placeholder: building-enclosure design documents and inspection by a qualified inspector (RCW 64.55)"
+  ],
+  "quote": [
+   "est",
+   "None assumed: enter a quote if you have one. The card shows the most a condo project could pay and still make its target"
   ]
  },
  "permitFee": {
@@ -450,5 +462,15 @@
   "openShare": 0.1,
   "underShare": 0.85,
   "underMonths": 2
+ },
+ "condo": {
+  "_about": "Washington condo rules (issue 320, step D): RCW 64.90.675(4) as amended by HB 2304 (2026), and RCW 64.55 (building enclosure). Costs here are placeholders until local quotes; the warranty or liability insurance itself is never assumed: we solve for the most a project could pay for it.",
+  "insuredFrom": "2025-07-27",
+  "fourStoryFrom": "2026-06-11",
+  "maxUnits": 12,
+  "setupFixed": 40000,
+  "setupPerHome": 1500,
+  "enclosureFixed": 30000,
+  "enclosurePerHome": 2500
  }
 }

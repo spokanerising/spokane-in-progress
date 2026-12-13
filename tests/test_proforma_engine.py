@@ -3,6 +3,7 @@
 - each option "Show it" loads scores exactly as ranked, with the reader's numbers kept
 - "most it could pay for land" reruns the whole model and lands on the target
 - missing or stale data falls back and says so; a missing fee map never means a zero fee
+- Washington condo rules: warranty and enclosure tests, and the most a condo could pay for insurance (step D)
 - it never changes the scenario it is given."""
 import json, os, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -156,6 +157,48 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   const opts = E.options(S({ per: 1.5, count: null, where: "surface" }), ctx), shorts = opts.map((o) => !!o.short);
   check(shorts.every((x, i) => !i || x >= shorts[i - 1]), `short options last: ${shorts}`);
   for (const o of opts) check(close(ev(E.settle(o.scenario, ctx)).margin, o.margin, 1e-12), `${o.id}/${o.tenure} with parking: ranks as shown`);
+}
+
+// 8. Washington condo rules (step D): RCW 64.90.675(4) as amended by HB 2304, and RCW 64.55.
+{
+  const K = RAW.condo, W = (o) => E.waRules(Object.assign({ tenure: "sell", units: 12, stories: 4, parkingStory: false, retailStory: false, stacked: true, platted: false, covenant: false, created: "2027-06-01" }, o), K);
+  check(W({}).warranty === "insured", "12 homes, 4 stories, after June 11, 2026: insured warranty allowed (4)(b)");
+  check(W({ units: 13 }).warranty === "implied", "13 homes: the full implied warranties");
+  check(W({ stories: 5 }).warranty === "implied", "5 stories: the full implied warranties");
+  check(W({ created: "2026-06-10" }).warranty === "implied" && W({ created: "2026-06-11" }).warranty === "insured", "4 stories: June 10 no, June 11 yes");
+  check(W({ created: "2026-06-10", stories: 3, parkingStory: true }).warranty === "insured" && W({ created: "2026-06-10", stories: 3 }).warranty === "implied", "before June 11: 3 stories only with a parking story (4)(a)");
+  check(W({ created: "2026-06-10", stories: 2 }).warranty === "insured" && W({ created: "2026-06-10", stacked: false, stories: 3 }).warranty === "insured", "before June 11: 2 stories, or not stacked");
+  check(W({ created: "2025-07-26" }).warranty === "review", "created before July 27, 2025: flagged for a lawyer");
+  check(W({ tenure: "rent" }).warranty === null && W({ platted: true, stacked: false }).warranty === null, "rentals and platted lots: no condo warranty");
+  check(W({ tenure: "rent", covenant: true, units: 40, stories: 6 }).enclosure === false && W({ tenure: "rent", covenant: false, units: 40, stories: 6 }).enclosure === true, "rentals: enclosure only without the no-condo covenant");
+  check(W({ units: 2 }).enclosure === false && W({ stacked: false, platted: true, units: 8, stories: 3 }).enclosure === false, "two homes, or each on its own lot: no enclosure inspection");
+  check(W({ stories: 2 }).enclosure === false && W({ stories: 3 }).enclosure === true && W({ units: 13, stories: 2 }).enclosure === true, "12 or fewer on 2 stories excluded; 3 stories or 13 homes not");
+  check(W({ stories: 3, parkingStory: true, created: "2026-06-10", stacked: true }).warranty === "insured" && W({ stories: 3, parkingStory: true, created: "2026-06-10" }).enclosure === true, "3 stories over parking: excluded only if the insured warranty isn't used");
+  check(W({ tenure: "rent", covenant: false, stories: 3, parkingStory: true }).enclosure === false, "a rental of 12 on 3 stories over parking: excluded");
+  check(W({ units: 12 }).enclosure === W({ units: 12, tenure: "rent", covenant: false }).enclosure, "the enclosure test doesn't depend on the warranty question when it isn't used");
+
+  // On a real lot: 12 vs 13 homes in a four-story building, rent and sell, with the quote ceiling.
+  const snap = E.snapshot({ proforma: RAW, rates, market: null, benefits: null }, "2026-12-13");
+  const ctx = { snap, site: { P: { id: "x", fam: "cc", floors: 4, footprintSqFt: 7400, floorAreaSqFt: 29600, lotSqFt: 14000 }, mfte: null, qct: false, tif: "South", tifMapped: true, zip: null } };
+  const S = (o) => E.settle(Object.assign({ type: "walk", tenure: "sell", prog: "market", size: 900, units: 12, floors: 4, ov: {}, park: { per: null, count: null, where: "surface" } }, o), ctx);
+  const s12 = S({}), keep = JSON.stringify(s12), c12 = E.compare(s12, ctx), c13 = E.compare(S({ units: 13 }), ctx);
+  check(JSON.stringify(s12) === keep, "compare leaves the scenario alone");
+  check(s12.units === 12 && s12.floors === 4, `the test building is 12 homes on 4 floors: ${s12.units}/${s12.floors}`);
+  check(c12.sell.wa.warranty === "insured" && c13.sell.wa.warranty === "implied", "on the card: 12 homes insured, 13 implied");
+  check(c12.sell.wa.enclosure && !c12.rent.wa.enclosure, "condos need the enclosure inspection; the rental with a covenant doesn't");
+  check(close(c12.sell.legal, K.setupFixed + K.setupPerHome * 12 + K.enclosureFixed + K.enclosurePerHome * 12, 1e-12) && c12.rent.legal === 0, `condo papers and enclosure priced once: ${c12.sell.legal}`);
+  check(close(c12.sell.margin, E.evaluate(s12, ctx).margin, 1e-12) && close(c12.rent.margin, E.evaluate(S({ tenure: "rent" }), ctx).margin, 1e-12), "each side matches the card's own result");
+  const q = c12.ceiling, goal = c12.sell.a.margin;
+  if (c12.sell.margin >= goal) {
+    const at = E.evaluate(Object.assign({}, s12, { ov: { quote: q } }), ctx).margin;
+    check(q > 0 && Math.abs(at - goal) < 1e-4, `put the most it could pay for insurance (${Math.round(q)}) back in, and it makes ${goal}: ${at}`);
+  } else check(q === 0, "misses the target before insurance: nothing to spend");
+  const noCov = E.evaluate(S({ tenure: "rent", covenant: false }), ctx);
+  check(noCov.wa.enclosure && close(noCov.legal, K.enclosureFixed + K.enclosurePerHome * 12, 1e-12), "a rental without the covenant pays for the enclosure inspection");
+  const tw = E.compare(E.settle({ type: "town", tenure: "sell", prog: "market", size: 1400, units: 8, floors: 3, ov: {}, park: { where: "none" } }, ctx), ctx);
+  check(tw.sell.wa.warranty === null && !tw.sell.wa.enclosure && tw.ceiling === null && tw.sell.legal === 0, "townhomes sold on their own lots: no condo warranty or enclosure costs");
+  const early = E.rules(s12, { snap: Object.assign({}, snap, { today: "2026-01-01" }), site: ctx.site }, 1);
+  check(early.warranty === "implied", `a 4-story condo created before June 11, 2026 gets the implied warranties: ${early.created}`);
 }
 
 console.log(JSON.stringify(out));

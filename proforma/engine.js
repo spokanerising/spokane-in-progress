@@ -166,6 +166,7 @@
       hold: d.hold, growth: R && R.five != null ? Math.round(R.five * 1000) / 1000 : d.growth, margin: d.margin,
       ...(D.parking ? { parkSurface: D.parking.surface, parkInside: D.parking.inside, parkUnder: D.parking.under, parkPad: D.parking.pad,
         parkGarage: D.parking.garagePerSqFt, parkFee: D.parking.fee, parkSale: D.parking.sale } : {}),
+      ...(D.condo ? { condoSetup: D.condo.setupFixed + D.condo.setupPerHome * u, enclosure: D.condo.enclosureFixed + D.condo.enclosurePerHome * u, quote: 0 } : {}),
     };
   }
   const assumptions = (sc, ctx) => Object.assign(defaults(sc, ctx), sc.ov);
@@ -237,6 +238,51 @@
     return { per: park.where === "none" ? null : park.where === "garage2" ? 2 : 1, count: null, where: park.where === "pad" || park.where === "none" ? "surface" : "inside" };
   }
 
+  // ---- Washington condo rules (issue 320, step D) --------------------------------------------------
+  // Two separate questions, for one building (b: { tenure, town, units, stories, parkingStory, retailStory,
+  // stacked, platted, covenant, created }):
+  //  1. Warranty, condos only (RCW 64.90.670/.675(4), HB 2304): may the builder give an insured 2-10 express
+  //     warranty instead of the full implied warranties? Possible is not secured: it still needs a quote.
+  //  2. Building enclosure, any tenure (RCW 64.55.010(6)): does the building need enclosure design documents
+  //     and inspection? Exclusions: two or fewer attached homes; each home on its own platted lot; one owner
+  //     with a recorded covenant not to sell as condos; 12 or fewer homes on two or fewer stories; 12 or fewer
+  //     on three if one story is parking or retail, unless the builder uses the insured warranty.
+  // A screening aid with the statutes cited, not legal advice; Washington counsel should review before relying on it.
+  function waRules(b, K) {
+    const out = { warranty: null, warrantyWhy: "", enclosure: false, enclosureWhy: "" };
+    const n = b.units, st = b.stories, small = n <= K.maxUnits;
+    if (b.tenure === "sell" && !b.platted) {
+      if (!b.created || b.created < K.insuredFrom) { out.warranty = "review"; out.warrantyWhy = "condos created before July 27, 2025 follow older rules"; }
+      else {
+        const a = small && (st <= 2 || (st <= 3 && b.parkingStory) || !b.stacked);
+        const four = b.created >= K.fourStoryFrom && small && st <= 4;
+        out.warranty = a || four ? "insured" : "implied";
+        out.warrantyWhy = a || four ? `${n} homes on ${st} ${st === 1 ? "story" : "stories"}: an insured warranty may replace the implied warranties (RCW 64.90.675(4)${four && !a ? "(b)" : "(a)"})`
+          : !small ? `more than ${K.maxUnits} homes in one building: the full implied warranties apply (RCW 64.90.670)`
+          : `${st} stories${b.created < K.fourStoryFrom ? ", created before June 11, 2026" : ""}: the full implied warranties apply (RCW 64.90.670)`;
+      }
+    }
+    const insuredUsed = out.warranty === "insured";
+    const ex = n <= 2 ? "two or fewer attached homes"
+      : !b.stacked && b.platted ? "each home is on its own platted lot"
+      : b.tenure === "rent" && b.covenant ? "one owner, with a recorded covenant not to sell the homes as condos"
+      : small && st <= 2 ? `${K.maxUnits} or fewer homes on two or fewer stories`
+      : small && st <= 3 && (b.parkingStory || b.retailStory) && !insuredUsed ? `${K.maxUnits} or fewer homes on three stories, one of them parking or retail`
+      : "";
+    out.enclosure = !ex;
+    out.enclosureWhy = ex ? `Not required: ${ex} (RCW 64.55.010)` : "Required: enclosure design documents and inspection by a qualified inspector (RCW 64.55)";
+    return out;
+  }
+  const addMonths = (iso, m) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCMonth(d.getUTCMonth() + m); return d.toISOString().slice(0, 10); };
+  function rules(sc, ctx, months) {
+    const K = ctx.snap.D.condo;
+    if (!K) return null;
+    const k = parking(sc, ctx), town = sc.type === "town";
+    return Object.assign(waRules({ tenure: sc.tenure, units: sc.units, stories: sc.floors, parkingStory: !!(k.inN && k.inN > 0) || (k.where === "garage1" || k.where === "garage2") && k.have > 0,
+      retailStory: false, stacked: !town, platted: town && sc.tenure === "sell", covenant: sc.covenant !== false,
+      created: ctx.snap.today ? addMonths(ctx.snap.today, months) : K.fourStoryFrom }, K), { created: ctx.snap.today ? addMonths(ctx.snap.today, months) : null });
+  }
+
   // ---- the money, month by month ------------------------------------------------------------
   function irr(flows) {
     const npv = (r) => flows.reduce((a, f, i) => a + f / Math.pow(1 + r, i), 0);
@@ -249,9 +295,11 @@
   function model(sc, ctx, a) {
     const D = ctx.snap.D, t = typeOf(ctx, sc.type), rent = sc.tenure === "rent";
     const units = sc.units, gfa = units * sc.size / t.eff, pk = parking(sc, ctx), park = parkCost(pk, sc, ctx, a);
-    const hard = gfa * a.cost, soft = (hard + park) * a.soft, fees = a.tif + a.hookups + a.permits;
     const underM = pk.have && pk.where === "under" ? D.parking.underMonths : 0;
     const land = a.land, P0 = Math.max(1, Math.round(a.predev)), C = Math.max(1, Math.round(a.build) + underM), L = Math.max(1, Math.round(a.lease));
+    const wa = rules(sc, ctx, P0 + C), condo = wa && wa.warranty != null;
+    const legal = (condo ? a.condoSetup || 0 : 0) + (wa && wa.enclosure ? a.enclosure || 0 : 0) + (a.quote || 0);   // quote: a warranty or liability insurance quote, if the reader has one
+    const hard = gfa * a.cost, soft = (hard + park) * a.soft, fees = a.tif + a.hookups + a.permits + legal;
     const holdYrs = Math.max(1, Math.round(a.hold));
     const mfteYrs = sc.prog === "mfte12" ? 12 : sc.prog === "mfte8" ? 8 : 0;
     const afford = sc.prog === "lihtc" ? 1 : sc.prog === "mfte12" ? (units >= 12 ? 0.3 : 0.25) : 0;
@@ -302,7 +350,7 @@
     const tdc = budget + interest + holding, worth = rent ? value + credits : sales, profit = worth - tdc;
     const back = flows.reduce((s, f, i) => s + (f > 0 || i > done + L ? f : 0), 0);
     return {
-      t, a, rent, units, gfa, used: gfa / (ctx.site.P.floorAreaSqFt || 1), hard, park, pk, soft, fees, land, interest, holding, tdc, value, sales, credits, worth,
+      t, a, rent, units, gfa, used: gfa / (ctx.site.P.floorAreaSqFt || 1), hard, park, pk, wa, legal, soft, fees, land, interest, holding, tdc, value, sales, credits, worth,
       noi: mfteYrs ? noiEx : noiFull, profit, margin: profit / tdc, yoc: (mfteYrs ? noiEx : noiFull) / tdc,
       P0, C, L, holdYrs, eqIn, back, mult: back / eqIn, irr: irr(flows), peakLoan, short,
     };
@@ -397,7 +445,28 @@
     return { key, value: hi, noParking: model(none, ctx, assumptions(none, ctx)).margin };
   }
 
-  const E = { snapshot, parking, parkFixes, parkBreakEven, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
+  // The most a project could pay for a cost nobody has quoted (condo warranty or liability insurance) and still make
+  // its target: the whole model rerun at each trial. 0 when it misses the target already.
+  function quoteCeiling(sc, ctx) {
+    const a0 = assumptions(sc, ctx), goal = a0.margin, at = (q) => model(sc, ctx, Object.assign({}, a0, { quote: q })).margin;
+    if (!(at(0) >= goal)) return 0;
+    let lo = 0, hi = 1e5;
+    for (let i = 0; i < 40 && at(hi) >= goal; i++) hi *= 2;
+    for (let i = 0; i < 60 && hi - lo > 1; i++) { const mid = (lo + hi) / 2; if (at(mid) >= goal) lo = mid; else hi = mid; }
+    return lo;
+  }
+
+  // Rent or sell (issue 320, step D): the same building, both ways. The rental keeps the reader's program if it's a
+  // rental one; condos sell at market. Each side is the full evaluation, so its numbers match the card's own.
+  function compare(sc, ctx) {
+    const side = (tenure, prog) => settle(Object.assign({}, sc, { tenure, prog, park: Object.assign({}, sc.park) }), ctx);
+    const r0 = side("rent", sc.tenure === "rent" ? sc.prog : "market");
+    const rent = progNo(PROGRAMS.find((g) => g.id === r0.prog), r0, ctx) ? side("rent", "market") : r0, sell = side("sell", "market");
+    const ms = evaluate(sell, ctx);
+    return { rent: evaluate(rent, ctx), sell: ms, rentSc: rent, sellSc: sell, ceiling: ms.wa && ms.wa.warranty != null ? quoteCeiling(sell, ctx) : null };
+  }
+
+  const E = { snapshot, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
   if (typeof module !== "undefined" && module.exports) module.exports = E;
   else root.ProFormaEngine = E;
 })(this);

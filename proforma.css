@@ -1,6 +1,6 @@
 /* The Development Atlas pro forma (proforma.js, issue 314): the "Does it pencil?"
    and "Your numbers" tabs on a lot's card. Brand tokens only; numbers in tabular figures. */
-.atlas__card.pf-on { width: 420px; }   /* the same width on every tab */
+.atlas__card.pf-on { width: clamp(420px, calc(100vw - 420px), 560px); }   /* the same width on every tab; wider on big screens */
 .pf, .pf__zoning { font-variant-numeric: tabular-nums; }
 
 /* Tabs: a full-width switch, so the three views are plain to see */
@@ -68,9 +68,10 @@
 .pf__undo { margin-left: 4px; font-size: var(--fs-xs); }
 
 /* Step 3: the verdict and the cost bar */
-.pf__verdict { margin: 0 0 12px; padding: 10px 12px; background: var(--paper-2); border-left: 4px solid var(--muted); }
-.pf__verdict.is-good { border-left-color: var(--stage-5); }
-.pf__verdict.is-bad { border-left-color: var(--alert); }
+.pf__verdict { --v: var(--muted); margin: 0 0 12px; padding: 10px 12px; background: color-mix(in srgb, var(--v) 13%, var(--surface)); border-left: 5px solid var(--v); }
+.pf__verdict.is-good { --v: var(--verdict-good); }
+.pf__verdict.is-close { --v: var(--verdict-close); }
+.pf__verdict.is-bad { --v: var(--verdict-bad); }
 .pf__vk { margin: 0 0 2px; font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: var(--ls-caps); color: var(--ink); }
 .pf__vk span { font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--muted); }
 .pf__big { margin: 0 0 4px; font-family: var(--display); font-size: 21px; line-height: 1.2; color: var(--ink); }
@@ -180,3 +181,20 @@
 .pk__note { margin: 10px 0 0; padding: 8px 10px; background: var(--paper-2); color: var(--ink-2); font-size: var(--fs-xs); line-height: 1.45; }
 .pk__note b { color: var(--ink); }
 .pf__seg--park { background: var(--cat-5); }
+
+/* Rent or sell? (issue 320, step D) */
+.cmp { width: 100%; border-collapse: collapse; font-size: var(--fs-xs); }
+.cmp th, .cmp td { padding: 7px 4px; border-top: 1px solid var(--rule); vertical-align: top; text-align: left; font-weight: 400; }
+.cmp thead th { border-top: 0; font-weight: 700; color: var(--ink); font-size: var(--fs-sm); }
+.cmp tbody th { color: var(--muted); width: 30%; }
+.cmp td { width: 35%; color: var(--ink); }
+.cmp td b { font-weight: 700; }
+.cmp em { display: block; font-style: normal; color: var(--muted); }
+.cmp .is-flag { color: var(--alert); font-weight: 600; }
+.cmp .is-ok { font-weight: 600; }
+.cmp__seg { margin: 0 0 10px; align-items: center; }
+.cmp__lab { font-size: var(--fs-xs); color: var(--ink-2); }
+.cmp__note { font-size: var(--fs-xs); color: var(--muted); }
+.cmp__call { margin: 10px 0 0; padding: 8px 10px; border-left: 3px solid var(--alert); background: var(--paper-2); font-size: var(--fs-xs); line-height: 1.45; color: var(--ink-2); }
+.cmp__call b { color: var(--ink); }
+.cmp__fine { margin: 8px 0 0; font-size: var(--fs-xs); color: var(--muted); line-height: 1.45; }

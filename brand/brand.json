@@ -146,6 +146,9 @@
     "heat-5": { "value": "#b4472b", "use": "Summer heat: much hotter." },
     "inc-mfte":    { "value": "#1f4f8f", "use": "Incentive tags and Stats bars (issue 139): MFTE, every term. Paper-colored text on it."},
     "inc-p2p":     { "value": "#2f7a45", "use": "Incentive tags and Stats bars: Parking 2 People."},
+    "verdict-good": { "value": "#2f7a45", "use": "Development Atlas pro forma verdict box: pencils (a green rule, with a faint tint of it behind)." },
+    "verdict-close": { "value": "#b8860b", "use": "Pro forma verdict box: makes a profit, but under the target." },
+    "verdict-bad":  { "value": "#9b2c12", "use": "Pro forma verdict box: a loss, or can't be built as drawn." },
     "inc-conversion": { "value": "#a0567f", "use": "Incentive tags and Stats bars: Commercial Conversion. The three stay clear of the warm-to-violet stages."},
     "wrapped-navy":     { "value": "#0b1d3a", "use": "Housing Wrapped (/wrapped): slide backgrounds, paper text on them. Each slide pairs one with a pop color. The same in dark mode: the slides are their own world."},
     "wrapped-teal":     { "value": "#0b5a6e", "use": "Housing Wrapped: slide background."},
@@ -258,6 +261,9 @@
       "heat-5": { "value": "#e0704f", "use": "" },
       "inc-mfte":    { "value": "#7fa8de", "use": "" },
       "inc-p2p":     { "value": "#86d39c", "use": "" },
+      "verdict-good": { "value": "#6cc287", "use": "" },
+      "verdict-close": { "value": "#e0b44c", "use": "" },
+      "verdict-bad":  { "value": "#f08c6c", "use": "" },
       "inc-conversion": { "value": "#e29ac4", "use": "" }
     },
     "stages": [

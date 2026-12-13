@@ -267,6 +267,30 @@ with sync_playwright() as pw:
         tk = pg.evaluate("ProForma._state().model()")
         check(tk["pk"]["where"] == "garage1" and tk["pk"]["have"] == tk["units"] and pg.locator(".pk__alts tbody tr").count() == 4, f"{width}px: townhome garages, and four choices compared")
         check(pg.locator("#pf-sl-parkSale").count() == 1 and "pay for themselves if buyers pay" in pg.inner_text(".pf"), f"{width}px: a sale's garage premium slider and its break-even")
+        # Issue 320, step D: rent or sell the same building, with Washington's condo rules; and the verdict's color.
+        pg.click(".pf__chip[data-type=walk]")
+        pg.click("[data-preset]") if pg.locator("[data-preset]").count() else None
+        c = pg.evaluate("ProForma._state().compare()")
+        cmp_txt = pg.inner_text(".cmp")
+        check(f"{round(c['rent']['margin'] * 100)}%" in cmp_txt and f"{round(c['sell']['margin'] * 100)}%" in cmp_txt, f"{width}px: rent and sell profits match the engine: {cmp_txt[:300]}")
+        check(c["sell"]["wa"]["warranty"] in ("insured", "implied") and "Building enclosure" in cmp_txt and "RCW 64.55" in cmp_txt, f"{width}px: the warranty and enclosure rows, with the law cited")
+        bu = pg.evaluate("ProForma._state().bounds().units")
+        if bu[0] <= 12 and bu[1] >= 13:
+            pg.evaluate("(() => { const s = ProForma._state(); s.st.units = 12; s.draw(); })()")
+            pg.wait_for_selector("[data-cmpu='13']")
+            w12 = pg.evaluate("ProForma._state().compare().sell.wa")
+            pg.click("[data-cmpu='13']")
+            w13 = pg.evaluate("ProForma._state().compare().sell.wa")
+            check(pg.evaluate("ProForma._state().st.units") == 13 and (w12["warranty"] != w13["warranty"] or pg.evaluate("ProForma._state().st.floors") > 4), f"{width}px: 12 vs 13 homes: {w12['warranty']} then {w13['warranty']}")
+        m = pg.evaluate("ProForma._state().model()")
+        cls = pg.get_attribute(".pf__verdict", "class")
+        want_cls = "is-good" if m["margin"] >= m["a"]["margin"] and not (m["pk"] and m["pk"].get("short")) else "is-bad" if m["profit"] < 0 or (m["pk"] and m["pk"].get("short")) else "is-close"
+        check(want_cls in cls, f"{width}px: verdict colored {want_cls}: {cls}")
+        bg = pg.evaluate("getComputedStyle(document.querySelector('.pf__verdict')).backgroundColor")
+        check(bg not in ("rgba(0, 0, 0, 0)", ""), f"{width}px: the verdict box is tinted: {bg}")
+        if width == 1280:
+            cw = pg.evaluate("document.getElementById('card').getBoundingClientRect().width")
+            check(cw >= 540, f"wider card on desktop: {cw}px")
         over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
         check(over <= 1, f"{width}px: parking scrolls sideways by {over}px")
         check(not errs, f"{width}px parking: {errs}")
