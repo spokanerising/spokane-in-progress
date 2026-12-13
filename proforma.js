@@ -146,7 +146,13 @@
     { id: "p2p", name: "Parking 2 People", no: () => "only on lots that were public parking in June 2022" },
   ];
   const progNo = (g) => (g.no ? g.no() : "") || "";
-  const condoRisk = (tenure, t, floors, units) => tenure === "sell" && t.id !== "town" && (floors > 3 || units > 12);
+  // Options this estimate can't price yet (issue 320): condos need warranty and liability insurance, tax credits need an award.
+  // They are listed, never recommended ahead of an option we can price.
+  const cond = (tenure, id, prog) => (tenure === "sell" && id !== "town" ? "condo" : prog === "lihtc" ? "lihtc" : "");
+  const COND = {
+    condo: ["Needs a warranty quote", "Condos carry warranty and defect-liability costs this estimate doesn’t include yet. Buildings of up to 12 homes and four floors may qualify for a cheaper insured warranty under recent state law. Get a quote before relying on these numbers."],
+    lihtc: ["Needs a tax-credit award", "Tax credits are awarded competitively by the Washington State Housing Finance Commission. This assumes an award."],
+  };
 
   // ---- assumptions: ours, then the reader's own on top ---------------------------------
   function defaults() {
@@ -201,67 +207,71 @@
       value = noiFull / a.cap + (mfteYrs ? (noiEx - noiFull) * (1 - Math.pow(1.07, -mfteYrs)) / 0.07 : 0);
       if (st.prog === "lihtc") credits = (hard + soft) * 0.9 * (lot.qct ? 1.3 : 1) * 0.04 * 10 * 0.85;
     } else sales = units * a.saleHome * (1 - a.sellCost);
-    let eqIn = 0, loan = 0, interest = 0, holding = 0;
+    let eqIn = 0, loan = 0, interest = 0, holding = 0, cost = 0, peakLoan = 0, short = 0;
     const flows = new Array(months + 1).fill(0);
+    const put = (m, v) => { eqIn += v; flows[m] -= v; };   // investors pay
     for (let m = 0; m <= months; m++) {
       let need = spend[m];
       if (m <= done) { holding += land * a.tax / 12; need += land * a.tax / 12; }
-      const building = m <= done + (rent ? L : 0);
+      const building = !rent || m <= done + L;   // a sale project pays the construction rate until its sales repay the loan
       const intM = loan * (building ? a.rate : a.perm) / 12;
-      if (building) { loan += intM; interest += intM; } else flows[m] -= intM;
+      if (building) { interest += intM; need += intM; } else flows[m] -= intM;
+      cost += need;
       const fromEq = Math.min(need, Math.max(0, eqNeed - eqIn));
-      eqIn += fromEq; flows[m] -= fromEq; loan += need - fromEq;
+      const room = Math.max(0, a.ltc * cost - loan), fromLoan = Math.min(need - fromEq, room);   // the lender never lends past its share of cost
+      put(m, need - fromLoan); loan += fromLoan;
       if (rent && m > done) {
         const yrs = (m - done - L) / 12, grow = Math.pow(1 + a.growth, Math.max(0, yrs));
         const n = (mfteYrs && yrs < mfteYrs ? noiEx : noiFull) * grow * Math.min(1, (m - done) / L) / 12;
-        if (m <= done + L) loan -= n; else flows[m] += n;
+        if (m > done + L) flows[m] += n;
+        else if (n < 0) put(m, -n);
+        else { const pay = Math.min(loan, n); loan -= pay; flows[m] += n - pay; }
         if (m === done + L && credits) { const pay = Math.min(loan, credits); loan -= pay; flows[m] += credits - pay; }
       }
       if (!rent && m > done) { const s = sales / L, pay = Math.min(loan, s); loan -= pay; flows[m] += s - pay; }
+      peakLoan = Math.max(peakLoan, loan);
     }
     if (rent) flows[months] += noiFull * Math.pow(1 + a.growth, holdYrs) / (a.cap + a.exit) * 0.98 - loan;
+    else if (loan > 0) { short = loan; put(months, loan); loan = 0; }   // sales fell short of the loan: investors pay off the rest
     const tdc = budget + interest + holding, worth = rent ? value + credits : sales, profit = worth - tdc;
     const back = flows.reduce((s, f, i) => s + (f > 0 || i > done + L ? f : 0), 0);
     return {
       t, a, rent, units, gfa, used: gfa / (P.floorAreaSqFt || 1), hard, soft, fees, land, interest, holding, tdc, value, sales, credits, worth,
       noi: mfteYrs ? noiEx : noiFull, profit, margin: profit / tdc, yoc: (mfteYrs ? noiEx : noiFull) / tdc,
-      maxLand: worth / (1 + a.margin) - (tdc - land), P0, C, L, holdYrs, eqIn, back, mult: back / eqIn, irr: irr(flows),
+      maxLand: worth / (1 + a.margin) - (tdc - land), P0, C, L, holdYrs, eqIn, back, mult: back / eqIn, irr: irr(flows), peakLoan, short,
     };
   }
 
-  // ---- the recommendation: every option the lot allows, at the benchmark margin ------------
+  // ---- the recommendation: every option the lot allows, at the reader's target ------------
+  // Each option is scored on exactly the scenario "Show it" loads (issue 320): the reader's own numbers, the
+  // land price included, carry to every option; numbers that follow the building (cost, rent, fees, timing)
+  // stay with this building type and reset on another, as picking that type by hand does.
+  const FOLLOW = ["cost", "rentHome", "saleHome", "tif", "hookups", "permits", "predev", "build", "lease", "opex"];
   function best() {
-    const ov = st.ov, keep = JSON.stringify(Object.assign({}, st, { ov: null })), base = A(), out = [];
-    const shared = {}, ratio = {};   // a reader's own numbers carry over: shared ones as typed, cost and prices as a ratio to ours
-    for (const k of Object.keys(ov)) {
-      if (["cost", "rentHome", "saleHome", "opex"].includes(k)) ratio[k] = ov[k] / base[k];
-      else if (!["tif", "hookups", "permits", "land", "predev", "build", "lease", "margin"].includes(k)) shared[k] = ov[k];
-    }
-    st.ov = {};
+    const keep = JSON.stringify(st), cur = st.type, out = [];
     for (const t of TYPES()) {
       if (why(t)) continue;
+      const ov = Object.assign({}, st.ov);
+      if (t.id !== cur) FOLLOW.forEach((k) => delete ov[k]);
       for (const tenure of ["rent", "sell"]) for (const prog of ["market", "mfte12", "mfte8", "lihtc"]) {
-        pickType(t.id); st.tenure = tenure; st.prog = prog;
-        if (progNo(PROGRAMS.find((g) => g.id === prog))) continue;
         for (const size of [t.size[0], t.size[2], t.size[1]]) {
-          st.size = size; st.units = 1e6; st.floors = Math.min(t.floorsStart || t.floors[1], zFloors()); settle();
-          const d = A({}), a = Object.assign(d, shared);
-          for (const k in ratio) a[k] = d[k] * ratio[k];
-          a.margin = target();
-          const m = model(a), risk = condoRisk(tenure, t, st.floors, st.units);
-          out.push({ id: t.id, name: t.name, tenure, prog, size: st.size, units: st.units, floors: st.floors, margin: m.margin, risk, score: m.margin - (risk ? D.defaults.condoPenalty : 0) });
+          Object.assign(st, { type: t.id, tenure, prog, size, units: 1e6, floors: Math.min(t.floorsStart || t.floors[1], zFloors()), ov: Object.assign({}, ov) });
+          settle();
+          if (progNo(PROGRAMS.find((g) => g.id === prog))) continue;   // eligibility after sizing
+          const m = model();
+          out.push({ id: t.id, name: t.name, tenure, prog, size: st.size, units: st.units, floors: st.floors, margin: m.margin, cond: cond(tenure, t.id, prog) });
         }
       }
     }
-    Object.assign(st, JSON.parse(keep)); st.ov = ov;
-    out.sort((x, y) => y.score - x.score);
+    Object.assign(st, JSON.parse(keep));
+    out.sort((x, y) => (!!x.cond - !!y.cond) || y.margin - x.margin);   // options we can price first
     const seen = new Set();
-    return out.filter((o) => !seen.has(o.id + o.tenure) && seen.add(o.id + o.tenure));
+    return out.filter((o) => { const k = o.id + o.tenure + o.cond; return !seen.has(k) && seen.add(k); });
   }
   const PROG_SHORT = { market: "", mfte12: ", with a 12-year MFTE", mfte8: ", with an 8-year MFTE", lihtc: ", with tax credits" };
   const optName = (o) => (["tri", "four"].includes(o.id) ? `A ${o.name.toLowerCase()}` : o.id === "town" ? `${o.units} townhomes` : `${o.units} homes in ${o.id === "walk" ? "walk-up flats" : o.id === "pod" ? "a 5-over-1" : o.id === "high" ? "a high-rise" : "a mid-rise"}`) +
     ` ${o.tenure === "rent" ? "to rent" : o.id === "town" ? "to sell" : "sold as condos"}${PROG_SHORT[o.prog]}`;
-  function applyOpt(o) { pickType(o.id); Object.assign(st, { tenure: o.tenure, prog: o.prog, size: o.size, units: o.units, floors: o.floors }); settle(); }
+  function applyOpt(o) { if (o.id !== st.type) pickType(o.id); Object.assign(st, { tenure: o.tenure, prog: o.prog, size: o.size, units: o.units, floors: o.floors }); settle(); }
 
   // ---- pieces -------------------------------------------------------------------------
   function verdict(m, small) {
@@ -302,15 +312,17 @@
   function simpleHtml() {
     settle();
     const b = bounds(), m = model(), t = m.t, a = m.a, rent = m.rent, d = defaults();
-    const goal = target(), theirs = "margin" in st.ov, r = best(), top = r[0], ok = top && top.margin >= goal;
+    const goal = target(), theirs = "margin" in st.ov, r = best(), top = r[0], ok = top && !top.cond && top.margin >= goal;
+    const beat = top && !top.cond && r.find((o) => o.cond && o.margin > top.margin);   // an option we can't price that looks better
     const showing = top && top.id === st.type && top.tenure === st.tenure && top.prog === st.prog && top.units === st.units && top.size === st.size;
     const rec = top ? `<div class="pf__rec ${ok ? "is-good" : ""}">
         <div class="pf__rectop"><div>
-          <p class="pf__reck">${ok ? "Most likely to pencil" : "Closest to penciling"}</p>
-          <p class="pf__recm">${optName(top)}: ${pct(top.margin, !ok && Math.round(top.margin * 100) >= Math.round(goal * 100) ? 1 : 0)} profit on cost${ok ? "" : `, short of ${theirs ? "your" : "the usual"} ${pct(goal)}`}.</p></div>
+          <p class="pf__reck">${ok ? "Most likely to pencil" : top.cond && top.margin >= goal ? "Might pencil" : "Closest to penciling"}</p>
+          <p class="pf__recm">${optName(top)}: ${pct(top.margin, !ok && Math.round(top.margin * 100) >= Math.round(goal * 100) ? 1 : 0)} profit on cost${ok || top.margin >= goal ? "" : `, short of ${theirs ? "your" : "the usual"} ${pct(goal)}`}.${top.cond ? ` ${COND[top.cond][0]}.` : ""}</p></div>
           ${showing ? `<span class="pf__recon">Shown below</span>` : `<button type="button" class="pf__try" data-try="0">Show it</button>`}</div>
-        ${r.length > 1 ? `<details class="pf__recmore"><summary>See the other options</summary><ol>${r.slice(1, 5).map((o, i) => `<li><button type="button" class="pf__link" data-try="${i + 1}">${optName(o)}</button><span class="pf__recp">${pct(o.margin)}</span>${o.risk ? `<em>Condo liability risk</em>` : ""}</li>`).join("")}</ol>
-        <p class="pf__fine2">Every building this lot allows, ranked by profit on cost against ${theirs ? `your ${pct(goal)} target` : `a ${pct(goal)} benchmark`}. Condos over three floors or 12 homes rank lower, because Washington’s full defect-liability rules apply to them.</p></details>` : ""}
+        ${beat ? `<p class="pf__fine2">${optName(beat)} might reach ${pct(beat.margin)}, but it ${COND[beat.cond][0].toLowerCase()}, which this estimate leaves out.</p>` : ""}
+        ${r.length > 1 ? `<details class="pf__recmore"><summary>See the other options</summary><ol>${r.slice(1, 5).map((o, i) => `<li><button type="button" class="pf__link" data-try="${i + 1}">${optName(o)}</button><span class="pf__recp">${pct(o.margin)}</span>${o.cond ? `<em>${COND[o.cond][0]}</em>` : ""}</li>`).join("")}</ol>
+        <p class="pf__fine2">Every building this lot allows, ranked by profit on cost against ${theirs ? `your ${pct(goal)} target` : `a ${pct(goal)} benchmark`}. Condos and tax-credit projects come after the rest: their warranty insurance and credit awards aren’t priced here, so treat them as possibilities, not answers.</p></details>` : ""}
       </div>` : "";
     const fit = TYPES().filter((x) => !why(x)), nofit = TYPES().filter((x) => why(x) && !(x.onlyDowntown && P.fam !== "dt"));
     const progs = PROGRAMS.map((g) => [g, progNo(g)]);
@@ -333,7 +345,7 @@
           <div class="pf__seg2" role="group" aria-label="Rent or sell"><button type="button" data-ten="rent" aria-pressed="${rent}">Rent</button><button type="button" data-ten="sell" aria-pressed="${!rent}">${t.id === "town" ? "Sell" : "Sell as condos"}</button></div>
           <label class="pf__selw"><span class="visually-hidden">Program</span><select class="pf__sel" data-prog>${progs.filter(([, no]) => !no).map(([g]) => `<option value="${g.id}"${g.id === st.prog ? " selected" : ""}>${g.name}</option>`).join("")}</select></label>
         </div>
-        ${condoRisk(st.tenure, t, st.floors, st.units) ? `<p class="pf__no pf__no--warn">Condos over three floors or 12 homes fall under Washington’s full defect-liability rules, which add cost and make lenders wary.</p>` : ""}
+        ${cond(st.tenure, t.id, st.prog) ? `<p class="pf__no pf__no--warn">${COND[cond(st.tenure, t.id, st.prog)][1]}</p>` : ""}
         <p class="pf__no">${nofit.length ? `Won’t fit here: ${nofit.map((x) => `${x.name.toLowerCase()} (${why(x)})`).join("; ")}. ` : ""}${notAvail(progs)}</p>
       </section>
       <section class="pf__sec"><h3 class="pf__h"><span>2</span>How big</h3>
