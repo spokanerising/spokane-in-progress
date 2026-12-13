@@ -87,8 +87,7 @@
   "margin": 0.15,
   "leasePerMonth": 15,
   "salesPerMonth": 3,
-  "benchmark": 0.15,
-  "condoPenalty": 0.1
+  "benchmark": 0.15
  },
  "types": [
   {

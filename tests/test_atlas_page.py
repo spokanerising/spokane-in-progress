@@ -80,7 +80,7 @@ with sync_playwright() as pw:
         pg.click(".pf__tabs [data-tab=p]")
         pg.wait_for_selector(".pf__verdict")
         pen = pg.inner_text("#card .pf").lower()
-        check(("most likely to pencil" in pen or "closest to penciling" in pen) and ("pencils" in pen or "doesn’t pencil" in pen), f"{width}px: a recommendation and a verdict")
+        check(("most likely to pencil" in pen or "closest to penciling" in pen or "might pencil" in pen) and ("pencils" in pen or "doesn’t pencil" in pen), f"{width}px: a recommendation and a verdict")
         check(not re.search(r"\$\d+k\b", pen), f"{width}px: dollars spelled out, house style")
         check(pg.locator(".pf__zoning").is_hidden(), f"{width}px: the zoning tab hides")
         s = pg.evaluate("ProForma._state().st")
@@ -168,6 +168,56 @@ with sync_playwright() as pw:
             pg.evaluate("window.Theme && Theme.set ? Theme.set('dark') : document.documentElement.setAttribute('data-theme','dark'); document.dispatchEvent(new CustomEvent('themechange'))")
             pg.wait_for_timeout(300)
             check(not problems, f"dark mode: {problems}")
+        pg.close()
+
+    # Issue 320, step A: the recommendation, "Show it", and the card agree, with the reader's own land price.
+    # 817 S Perry St (b2318) is the lot where a $3 million land price left the old pick at 33% while the card fell to 3%.
+    PICK = """(i) => { const S = ProForma._state(), o = S.best()[i];
+      document.querySelector('.pf__recmore') && (document.querySelector('.pf__recmore').open = true);
+      const el = document.querySelector(`[data-try="${i}"]`);
+      if (el) el.click(); else if (i || !document.querySelector('.pf__recon')) return [o, null];   // "Shown below": already showing
+      const m = ProForma._state().model(); return [o, m.margin]; }"""
+    LOAN = """() => { const m = ProForma._state().model(); return [m.peakLoan, m.a.ltc * m.tdc, m.short, m.rent]; }"""
+    for lot_id in ("b2318", "b2418"):
+        q = recs[lot_id]["ring"][0]
+        pg = b.new_page(viewport={"width": 1280, "height": 860})
+        problems = []
+        pg.on("pageerror", lambda e: problems.append(str(e)))
+        wire(pg, site)
+        pg.goto(SITE + f"/atlas.html?lot={lot_id}&ll={q[0]},{q[1]}")
+        pg.wait_for_function(READY, timeout=30000)
+        pg.wait_for_selector(".pf__tabs [data-tab=p]")
+        pg.click(".pf__tabs [data-tab=p]")
+        pg.wait_for_selector(".pf__verdict")
+        opts = pg.evaluate("ProForma._state().best()")
+        conds = [bool(o["cond"]) for o in opts]
+        check(conds == sorted(conds), f"{lot_id}: options we can price come before condos and tax credits: {conds}")
+        check(not opts[0]["cond"] or all(conds), f"{lot_id}: never recommends an unpriced condo over a priced option")
+        for i in range(min(5, len(opts))):   # every option's score is what "Show it" then shows
+            o, shown = pg.evaluate(PICK, i)
+            check(abs(o["margin"] - shown) < 1e-9, f"{lot_id}: option {i} ({o['id']} {o['tenure']} {o['prog']}) ranks at {o['margin']:.4f}, shows {shown:.4f}")
+            peak, cap_, short, rent = pg.evaluate(LOAN)
+            check(peak <= cap_ + 1, f"{lot_id}: option {i}: the loan ({peak:,.0f}) stays within its share of cost ({cap_:,.0f})")
+            check(short >= 0, f"{lot_id}: option {i}: any debt left after sales is paid")
+            if not rent:   # a sale project pays the construction rate until sales repay the loan; the long-term rate plays no part
+                m1 = pg.evaluate("(() => { const S = ProForma._state(); S.st.ov.perm = 0.001; const a = S.model().margin; S.st.ov.perm = 0.2; const b = S.model().margin; delete S.st.ov.perm; return [a, b]; })()")
+                check(abs(m1[0] - m1[1]) < 1e-12, f"{lot_id}: a sale ignores the long-term rate: {m1}")
+        if lot_id == "b2318":
+            pg.evaluate(PICK, 0)
+            before = pg.evaluate("ProForma._state().best()[0].margin")
+            pg.click(".pf__tabs [data-tab=a]")
+            pg.fill("#pf-land", "3000000")
+            pg.press("#pf-land", "Tab")
+            pg.wait_for_selector(".pf__tier--mine")
+            pg.click(".pf__tabs [data-tab=p]")
+            top = pg.evaluate("ProForma._state().best()[0]")
+            check(top["margin"] < before - 0.05, f"Perry: a $3 million land price lowers the pick ({before:.3f} to {top['margin']:.3f})")
+            o, shown = pg.evaluate(PICK, 0)
+            check(abs(o["margin"] - shown) < 1e-9, f"Perry: the pick and the card agree at $3 million ({o['margin']:.4f}, {shown:.4f})")
+            check(pg.evaluate("ProForma._state().model().a.land") == 3000000, "Perry: your land price stays after Show it")
+            rec = pg.inner_text(".pf__rec")
+            check(f"{round(o['margin'] * 100)}% profit on cost" in rec or f"{o['margin'] * 100:.1f}% profit on cost" in rec, f"Perry: the pick says {o['margin']:.3f}: {rec}")
+        check(not problems, f"{lot_id}: {problems}")
         pg.close()
 
     # Before the first monthly run: no data yet, so zoning only, and a note.
