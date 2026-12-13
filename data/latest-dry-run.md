@@ -1,8 +1,8 @@
-# Latest: dry run (2026-12-12)
+# Latest: dry run (2026-12-13)
 
 What the Latest page (issue 242) would show for the last 30 days. Nothing on the site reads this yet.
 
-Watching since 2026-12-06. 38 posts.
+Watching since 2026-12-06. 35 posts.
 
 - 2026-12-11 (noticed) · finished · Construction finished on Oxbow Properties 4 Unit Apartment Building, four homes in Nevada Heights.
 - 2026-12-10 (noticed) · issued · Seven building permits issued for Strong Rd, 12 homes in Five Mile Prairie.
@@ -39,6 +39,3 @@ Watching since 2026-12-06. 38 posts.
 - 2026-11-18 · filed · Building permit filed for Two 9th Avenue Sixplexes, 12 homes in Cliff-Cannon.
 - 2026-11-17 · issued · Building permit issued for 4332 W Indian Trail Rd Duplex, two homes in Balboa/South Indian Trail.
 - 2026-11-16 · issued · Building permit issued for 3203 E 27th Ave, 22 homes in Lincoln Heights.
-- 2026-11-12 · filed · Building permit filed for 2nd Ave Apartments, 18 homes in Browne’s Addition.
-- 2026-11-12 · filed · Building permit filed for Garnet 4-Plex, four homes in Minnehaha.
-- 2026-11-12 · filed · Building permit filed for Garnet 4-Plex, 16 homes in Minnehaha.

@@ -603,7 +603,14 @@
    "text": "Construction finished on 6206 N Smith St, one home in Hillyard."
   }
  ],
- "pending": {},
+ "pending": {
+  "plat-rowan-cochran": {
+   "status": {
+    "seen": "2026-12-13",
+    "value": "Complete"
+   }
+  }
+ },
  "since": "2026-12-06",
  "snapshot": {
   "city-b21m0114pdev": {

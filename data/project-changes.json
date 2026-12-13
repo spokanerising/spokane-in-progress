@@ -4142,6 +4142,10 @@
   ],
   "plat-rowan-cochran": [
    [
+    "2026-12-13",
+    "Moved to complete"
+   ],
+   [
     "2026-12-02",
     "Added to the map"
    ],
@@ -7094,7 +7098,7 @@
    "permits": {
     "B2403326BLDR": "CO Final"
    },
-   "status": "Under Construction",
+   "status": "Complete",
    "units": 2
   },
   "plat-schroeder": {

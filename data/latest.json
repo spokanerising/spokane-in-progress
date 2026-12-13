@@ -1,5 +1,5 @@
 {
- "built": "2026-12-12",
+ "built": "2026-12-13",
  "held": [],
  "mostCovered": [
   {
@@ -990,6 +990,18 @@
    "url": "https://spokesman.com/stories/2026/sep/13/the-dirt-assisted-living-facility-planned-for-newp"
   },
   {
+   "date": "2026-09-09",
+   "homes": 2,
+   "id": "meters:plat-rowan-and-cochran-unit-lot:2026-09-09",
+   "kind": "meters",
+   "name": "Rowan and Cochran Unit Lot",
+   "neighborhood": "Northwest",
+   "project": "plat-rowan-and-cochran-unit-lot",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Water meter installed at Rowan and Cochran Unit Lot, two homes in Northwest, a late step in construction."
+  },
+  {
    "date": "2026-09-08",
    "homes": 3,
    "id": "filed:city-b2614022bldc:2026-09-08",
@@ -1632,6 +1644,18 @@
   },
   {
    "date": "2026-05-20",
+   "homes": 2,
+   "id": "meters:city-b2520929bldr:2026-05-20",
+   "kind": "meters",
+   "name": "2311 E Hartson Duplex",
+   "neighborhood": "East Central",
+   "project": "city-b2520929bldr",
+   "source": "city",
+   "stage": "Complete",
+   "text": "Water meter installed at 2311 E Hartson Duplex, two homes in East Central, a late step in construction."
+  },
+  {
+   "date": "2026-05-20",
    "homes": 7,
    "id": "council:city-b25m0112pdev:2026-05-20:mfte",
    "kind": "council",
@@ -1769,6 +1793,19 @@
    "url": "https://spokanejournal.com/articles/18256-zba-stays-busy-due-to-housing-shelter-needs"
   },
   {
+   "count": 2,
+   "date": "2026-05-06",
+   "homes": 2,
+   "id": "meters:city-b2512951bldr:2026-05-06",
+   "kind": "meters",
+   "name": "3001 E 36th Ave Duplex",
+   "neighborhood": "Lincoln Heights",
+   "project": "city-b2512951bldr",
+   "source": "city",
+   "stage": "Complete",
+   "text": "First of two water meters installed at 3001 E 36th Ave Duplex, two homes in Lincoln Heights, a late step in construction."
+  },
+  {
    "date": "2026-05-05",
    "homes": 2,
    "id": "predev:city-b26m0050pdev:2026-05-05",
@@ -1850,6 +1887,18 @@
     "predev:city-b26m0034pdev:2026-03-27"
    ],
    "url": "https://spokesman.com/stories/2026/apr/26/the-dirt-mckinley-school-conversion-project-resurf"
+  },
+  {
+   "date": "2026-04-20",
+   "homes": 2,
+   "id": "meters:city-b2504431bldr:2026-04-20",
+   "kind": "meters",
+   "name": "3221 W Princeton Ave Duplex",
+   "neighborhood": "Audubon/Downriver",
+   "project": "city-b2504431bldr",
+   "source": "city",
+   "stage": "Complete",
+   "text": "Water meter installed at 3221 W Princeton Ave Duplex, two homes in Audubon/Downriver, a late step in construction."
   },
   {
    "date": "2026-04-20",
@@ -2140,6 +2189,18 @@
    ],
    "source": "news",
    "url": "https://spokanejournal.com/articles/18066-two-housing-projects-near-down-to-be-occupied-this-year"
+  },
+  {
+   "date": "2026-03-24",
+   "homes": 24,
+   "id": "meters:city-b2511997bldc:2026-03-24",
+   "kind": "meters",
+   "name": "10th Avenue Fourplexes Phase 2",
+   "neighborhood": "East Central",
+   "project": "city-b2511997bldc",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Water meter installed at 10th Avenue Fourplexes Phase 2, 24 homes in East Central, a late step in construction."
   },
   {
    "date": "2026-03-18",
@@ -2807,6 +2868,18 @@
    "text": "Building permit filed for Riverview Heights, 82 homes in Logan."
   },
   {
+   "date": "2026-01-06",
+   "homes": 5,
+   "id": "meters:city-b2419730bldc:2026-01-06",
+   "kind": "meters",
+   "name": "717 W Spofford",
+   "neighborhood": "Emerson/Garfield",
+   "project": "city-b2419730bldc",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Water meter installed at 717 W Spofford, five homes in Emerson/Garfield, a late step in construction."
+  },
+  {
    "date": "2025-12-29",
    "homes": 2,
    "id": "filed:city-b2520929bldr:2025-12-29",
@@ -2850,6 +2923,12 @@
    "neighborhood": "West Hills",
    "stage": "Approved"
   },
+  "city-b2419730bldc": {
+   "homes": 5,
+   "name": "717 W Spofford",
+   "neighborhood": "Emerson/Garfield",
+   "stage": "Under Construction"
+  },
   "city-b24m0009pdev": {
    "homes": 44,
    "name": "Excelsior",
@@ -2880,6 +2959,12 @@
    "neighborhood": "Logan",
    "stage": "Applied"
   },
+  "city-b2504431bldr": {
+   "homes": 2,
+   "name": "3221 W Princeton Ave Duplex",
+   "neighborhood": "Audubon/Downriver",
+   "stage": "Complete"
+  },
   "city-b2505565bldc": {
    "homes": 4,
    "name": "Oxbow Properties 4 Unit Apartment Building",
@@ -2898,11 +2983,23 @@
    "neighborhood": "Lincoln Heights",
    "stage": "Complete"
   },
+  "city-b2511997bldc": {
+   "homes": 24,
+   "name": "10th Avenue Fourplexes Phase 2",
+   "neighborhood": "East Central",
+   "stage": "Under Construction"
+  },
   "city-b2512924bldc": {
    "homes": 47,
    "name": "Hatch Gardens",
    "neighborhood": "East Central",
    "stage": "Under Construction"
+  },
+  "city-b2512951bldr": {
+   "homes": 2,
+   "name": "3001 E 36th Ave Duplex",
+   "neighborhood": "Lincoln Heights",
+   "stage": "Complete"
   },
   "city-b2515144bldr": {
    "homes": 2,
@@ -3572,6 +3669,12 @@
    "neighborhood": "Chief Garry Park",
    "stage": "Applied"
   },
+  "plat-rowan-and-cochran-unit-lot": {
+   "homes": 2,
+   "name": "Rowan and Cochran Unit Lot",
+   "neighborhood": "Northwest",
+   "stage": "Under Construction"
+  },
   "plat-siaz": {
    "homes": 1,
    "name": "1107 S Greene St",
@@ -3603,7 +3706,7 @@
   "days": 28,
   "filed": 12,
   "finished": 56,
-  "from": "2026-11-15",
+  "from": "2026-11-16",
   "permitted": 47,
   "proposals": 3,
   "stories": 3
@@ -3660,10 +3763,10 @@
    }
   ],
   "finished": 56,
-  "from": "2026-12-06",
+  "from": "2026-12-07",
   "permitted": 14,
   "proposals": 1,
   "sentence": "November’s 52 homes filed is below the monthly average of 94 since January.",
-  "to": "2026-12-12"
+  "to": "2026-12-13"
  }
 }
