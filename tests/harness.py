@@ -61,7 +61,7 @@ SITE_FILES = ["index.html", "brand.css", "stages.js", "about.html", "stats.html"
               "install.js", "sw.js", "oops.js", "chartdata.js", "chart-builder.js", "theme.js", "page.js", "page.css", "suggest.js",
               "notfound.js", "chart-notes-editor.js", "text-editor.js", "latest.html", "latest.js",
               "wrapped.html", "wrapped.js", "wrapped.css",
-              "wrapped-promo.js", "wrapped-promo.css", "atlas.html", "atlas.js", "atlas.css", "proforma.js", "proforma.css"]
+              "wrapped-promo.js", "wrapped-promo.css", "atlas.html", "atlas.js", "atlas.css", "proforma.js", "proforma.css", "proforma/engine.js"]
 
 
 def make_site(with_facts=True):
@@ -72,7 +72,8 @@ def make_site(with_facts=True):
     for f in SITE_FILES:
         if not os.path.exists(os.path.join(REPO, f)):
             continue
-        shutil.copy(os.path.join(REPO, f), d)
+        os.makedirs(os.path.dirname(os.path.join(d, f)), exist_ok=True)
+        shutil.copy(os.path.join(REPO, f), os.path.join(d, f))
     shutil.copytree(os.path.join(REPO, "vendor"), os.path.join(d, "vendor"))
     shutil.copytree(os.path.join(REPO, "charts"), os.path.join(d, "charts"))   # the chart builder (issue 217)
     # The map layers (layers.py, issue #5): the real files, small enough to serve as they are.

@@ -220,6 +220,23 @@ with sync_playwright() as pw:
         check(not problems, f"{lot_id}: {problems}")
         pg.close()
 
+    # Issue 320, step B: this week's rates and the city's fee map fail to load; the card still works, and says so.
+    os.remove(os.path.join(site, "data", "rates.json"))
+    os.remove(os.path.join(site, "layers", "impact-fees.geojson"))
+    pg = b.new_page(viewport={"width": 1280, "height": 860})
+    errs = []
+    pg.on("pageerror", lambda e: errs.append(str(e)))
+    wire(pg, site)
+    pg.goto(SITE + LOT)
+    pg.wait_for_function(READY, timeout=30000)
+    pg.wait_for_selector(".pf__tabs [data-tab=a]")
+    pg.click(".pf__tabs [data-tab=a]")
+    adv = pg.inner_text("#card .pf")
+    check("rates didn’t load" in adv and "estimated from the lot’s location" in adv, f"missing files: the card says so: {adv[:400]}")
+    check(pg.evaluate("ProForma._state().model().a.tif") > 0, "missing fee map: the fee is still charged")
+    check(not errs, f"missing files: {errs}")
+    pg.close()
+
     # Before the first monthly run: no data yet, so zoning only, and a note.
     shutil.rmtree(os.path.join(site, "data", "capacity"))
     pg = b.new_page(viewport={"width": 1280, "height": 860})
