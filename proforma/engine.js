@@ -9,7 +9,7 @@
 (function (root) {
   "use strict";
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const copy = (sc) => Object.assign({}, sc, { ov: Object.assign({}, sc.ov) });
+  const copy = (sc) => Object.assign({}, sc, { ov: Object.assign({}, sc.ov) }, sc.park ? { park: Object.assign({}, sc.park) } : {});
 
   // ---- the data, checked and dated ----------------------------------------------------
   const days = (a, b) => (Date.parse(b) - Date.parse(a)) / 864e5;
@@ -122,7 +122,7 @@
   function pickType(sc, id, ctx) {
     const t = typeOf(ctx, id), ov = Object.assign({}, sc.ov);
     FOLLOW.forEach((k) => delete ov[k]);
-    return settle({ type: id, tenure: t.tenure, prog: "market", size: t.size[2], floors: Math.min(t.floorsStart || t.floors[1], zFloors(ctx.site.P)), units: 1e6, ov }, ctx);
+    return settle({ type: id, tenure: t.tenure, prog: "market", size: t.size[2], floors: Math.min(t.floorsStart || t.floors[1], zFloors(ctx.site.P)), units: 1e6, ov, park: carryPark(sc.park, id) }, ctx);
   }
 
   const PROGRAMS = [
@@ -164,9 +164,78 @@
       predev: t.predev, build: t.build + Math.min(10, u > 40 ? Math.round((u - 40) / 25) : 0),
       lease: Math.min(sc.tenure === "rent" ? 24 : 30, Math.max(2, Math.ceil(u / (sc.tenure === "rent" ? d.leasePerMonth : d.salesPerMonth)))),
       hold: d.hold, growth: R && R.five != null ? Math.round(R.five * 1000) / 1000 : d.growth, margin: d.margin,
+      ...(D.parking ? { parkSurface: D.parking.surface, parkInside: D.parking.inside, parkUnder: D.parking.under, parkPad: D.parking.pad,
+        parkGarage: D.parking.garagePerSqFt, parkFee: D.parking.fee, parkSale: D.parking.sale } : {}),
     };
   }
   const assumptions = (sc, ctx) => Object.assign(defaults(sc, ctx), sc.ov);
+
+  // ---- parking (issue 320, step C) -------------------------------------------------------------
+  // sc.park: { per, count, where }. per is spaces per home, count a total (one or the other, or neither:
+  // "none set", no spaces and no cost). where: "surface", "inside" (a garage in the building: tuck-under on
+  // small buildings, a podium on big ones), or "under" (underground); for townhomes "none", "pad", "garage1",
+  // "garage2" (a garage on the ground floor of each home). A rough fit on lot areas, not a site plan.
+  const TOWN_PARK = ["none", "pad", "garage1", "garage2"];
+  const isTown = (sc) => sc.type === "town";
+  const parkSet = (sc) => !!sc.park && (isTown(sc) ? sc.park.where !== "none" && TOWN_PARK.includes(sc.park.where) : sc.park.per != null || sc.park.count != null);
+  function wanted(sc) {   // spaces the reader asked for: a ratio rounds up to whole spaces (13 homes × 0.75 → 10)
+    const k = sc.park;
+    if (!parkSet(sc)) return 0;
+    if (isTown(sc)) return sc.units * (k.where === "garage2" ? 2 : 1);
+    if (k.count != null) return Math.max(0, Math.round(k.count));
+    return Math.max(0, Math.ceil(Math.round(k.per * sc.units * 1e6) / 1e6));
+  }
+  function parking(sc, ctx) {
+    const K = ctx.snap.D.parking, P = ctx.site.P, t = typeOf(ctx, sc.type);
+    const gfa = sc.units * sc.size / t.eff, want = wanted(sc), where = sc.park ? sc.park.where : "none";
+    const out = { set: parkSet(sc) && !!K, where, want, fit: 0, have: 0, short: 0, inSqFt: 0, landSqFt: 0, lotSqFt: P.lotSqFt || 0, buildSqFt: gfa / Math.max(1, sc.floors) };
+    if (!out.set) return Object.assign(out, { want: 0 });
+    const lot = P.lotSqFt || 0, open = lot * K.openShare;
+    if (where === "garage1" || where === "garage2") {   // inside each townhome, on the ground floor
+      const g = K.garageSqFt[where] * sc.units, foot = (gfa + g) / Math.max(1, sc.floors);
+      out.fit = foot <= (P.footprintSqFt || 0) && gfa + g <= gfaMax(P, sc.floors) + 1 ? want : 0;
+      out.inSqFt = out.fit ? g : 0;
+      out.buildSqFt = foot;
+    } else if (where === "inside") {   // a garage in the building takes floor area the homes can't use; the rest park outside
+      // Only as many inside as the lot needs: each one inside makes the building bigger, leaving less land outside.
+      const room = Math.min(P.footprintSqFt || 0, gfaMax(P, sc.floors) - gfa), inCap = Math.max(0, Math.floor(room / K.sqFt.inside));
+      const surf = (n) => Math.floor(Math.max(0, lot - open - (gfa + n * K.sqFt.inside) / Math.max(1, sc.floors)) / K.sqFt.surface);
+      let n = 0, best = 0;
+      for (let i = 0; i <= inCap; i++) best = Math.max(best, i + surf(i));
+      while (n < inCap && n + surf(n) < want) n++;
+      out.fit = best;
+      out.inN = n;
+      out.inSqFt = n * K.sqFt.inside;
+      out.buildSqFt = (gfa + out.inSqFt) / Math.max(1, sc.floors);
+      out.landSqFt = Math.min(want - n, surf(n)) * K.sqFt.surface;
+    } else if (where === "under") {
+      out.fit = Math.max(0, Math.floor(lot * K.underShare / K.sqFt.under));
+    } else {   // surface or driveway pads: the land the building and some open space leave
+      const free = Math.max(0, lot - open - out.buildSqFt), per = where === "pad" ? K.sqFt.pad : K.sqFt.surface;
+      out.fit = Math.floor(free / per);
+      out.landSqFt = Math.min(want, out.fit) * per;
+    }
+    out.have = Math.min(want, out.fit);
+    out.short = want - out.have;
+    return out;
+  }
+  function parkCost(k, sc, ctx, a) {
+    if (!k.set || !k.have) return 0;
+    if (k.where === "garage1" || k.where === "garage2") return k.inSqFt * a.parkGarage;
+    if (k.where === "inside") return k.inN * a.parkInside + (k.have - k.inN) * a.parkSurface;
+    return k.have * (k.where === "under" ? a.parkUnder : k.where === "pad" ? a.parkPad : a.parkSurface);
+  }
+  // A reader's parking carries to other buildings: townhome garages become a ratio elsewhere, and back.
+  function carryPark(park, id) {
+    if (!park) return park;
+    const town = id === "town", fromTown = TOWN_PARK.includes(park.where);
+    if (town === fromTown) return Object.assign({}, park);
+    if (town) {
+      const per = park.count != null ? null : park.per;
+      return { per: null, count: null, where: per == null && park.count == null ? "none" : per === 0 ? "none" : per >= 2 ? "garage2" : "garage1" };
+    }
+    return { per: park.where === "none" ? null : park.where === "garage2" ? 2 : 1, count: null, where: park.where === "pad" || park.where === "none" ? "surface" : "inside" };
+  }
 
   // ---- the money, month by month ------------------------------------------------------------
   function irr(flows) {
@@ -179,29 +248,31 @@
 
   function model(sc, ctx, a) {
     const D = ctx.snap.D, t = typeOf(ctx, sc.type), rent = sc.tenure === "rent";
-    const units = sc.units, gfa = units * sc.size / t.eff;
-    const hard = gfa * a.cost, soft = hard * a.soft, fees = a.tif + a.hookups + a.permits;
-    const land = a.land, P0 = Math.max(1, Math.round(a.predev)), C = Math.max(1, Math.round(a.build)), L = Math.max(1, Math.round(a.lease));
+    const units = sc.units, gfa = units * sc.size / t.eff, pk = parking(sc, ctx), park = parkCost(pk, sc, ctx, a);
+    const hard = gfa * a.cost, soft = (hard + park) * a.soft, fees = a.tif + a.hookups + a.permits;
+    const underM = pk.have && pk.where === "under" ? D.parking.underMonths : 0;
+    const land = a.land, P0 = Math.max(1, Math.round(a.predev)), C = Math.max(1, Math.round(a.build) + underM), L = Math.max(1, Math.round(a.lease));
     const holdYrs = Math.max(1, Math.round(a.hold));
     const mfteYrs = sc.prog === "mfte12" ? 12 : sc.prog === "mfte8" ? 8 : 0;
     const afford = sc.prog === "lihtc" ? 1 : sc.prog === "mfte12" ? (units >= 12 ? 0.3 : 0.25) : 0;
     const capRent = (sc.prog === "lihtc" ? D.affordableRentPerSqFt.lihtc60 : D.affordableRentPerSqFt.mfte80) * sc.size;
     const rentHome = a.rentHome * (1 - afford) + Math.min(a.rentHome, capRent) * afford;
-    const budget = land + hard + soft + fees;
+    const budget = land + hard + park + soft + fees;
     const done = P0 + C, months = done + L + (rent ? holdYrs * 12 : 0);
     const spend = new Array(months + 1).fill(0);
     spend[0] += land;
     for (let m = 1; m <= P0; m++) spend[m] += soft * 0.4 / P0;
-    for (let m = P0 + 1; m <= done; m++) spend[m] += (hard + soft * 0.6 + fees) / C;
+    for (let m = P0 + 1; m <= done; m++) spend[m] += (hard + park + soft * 0.6 + fees) / C;
     const eqNeed = budget * (1 - a.ltc);
     let noiEx = 0, noiFull = 0, value = 0, sales = 0, credits = 0;
     if (rent) {
-      const pre = units * rentHome * 12 * (1 - a.vac) - units * a.opex;
+      const parkIn = pk.have * (a.parkFee || 0) * 12 * (1 - a.vac);   // spaces rented separately
+      const pre = units * rentHome * 12 * (1 - a.vac) + parkIn - units * a.opex;
       noiFull = pre / (1 + a.tax / a.cap);             // the tax follows the value, which follows the income
       noiEx = pre - land * a.tax;                      // MFTE: only the land is taxed
       value = noiFull / a.cap + (mfteYrs ? (noiEx - noiFull) * (1 - Math.pow(1.07, -mfteYrs)) / 0.07 : 0);
       if (sc.prog === "lihtc") credits = (hard + soft) * 0.9 * (ctx.site.qct ? 1.3 : 1) * 0.04 * 10 * 0.85;
-    } else sales = units * a.saleHome * (1 - a.sellCost);
+    } else sales = units * (a.saleHome + (pk.have ? a.parkSale || 0 : 0)) * (1 - a.sellCost);
     let eqIn = 0, loan = 0, interest = 0, holding = 0, cost = 0, peakLoan = 0, short = 0;
     const flows = new Array(months + 1).fill(0);
     const put = (m, v) => { eqIn += v; flows[m] -= v; };   // investors pay
@@ -231,7 +302,7 @@
     const tdc = budget + interest + holding, worth = rent ? value + credits : sales, profit = worth - tdc;
     const back = flows.reduce((s, f, i) => s + (f > 0 || i > done + L ? f : 0), 0);
     return {
-      t, a, rent, units, gfa, used: gfa / (ctx.site.P.floorAreaSqFt || 1), hard, soft, fees, land, interest, holding, tdc, value, sales, credits, worth,
+      t, a, rent, units, gfa, used: gfa / (ctx.site.P.floorAreaSqFt || 1), hard, park, pk, soft, fees, land, interest, holding, tdc, value, sales, credits, worth,
       noi: mfteYrs ? noiEx : noiFull, profit, margin: profit / tdc, yoc: (mfteYrs ? noiEx : noiFull) / tdc,
       P0, C, L, holdYrs, eqIn, back, mult: back / eqIn, irr: irr(flows), peakLoan, short,
     };
@@ -266,19 +337,67 @@
       if (t.id !== sc0.type) FOLLOW.forEach((k) => delete ov[k]);
       for (const tenure of ["rent", "sell"]) for (const prog of ["market", "mfte12", "mfte8", "lihtc"]) {
         for (const size of [t.size[0], t.size[2], t.size[1]]) {
-          const sc = settle({ type: t.id, tenure, prog, size, units: 1e6, floors: Math.min(t.floorsStart || t.floors[1], zFloors(P)), ov }, ctx);
+          const sc = settle({ type: t.id, tenure, prog, size, units: 1e6, floors: Math.min(t.floorsStart || t.floors[1], zFloors(P)), ov, park: carryPark(sc0.park, t.id) }, ctx);
           if (progNo(PROGRAMS.find((g) => g.id === prog), sc, ctx)) continue;   // eligibility after sizing
           const m = model(sc, ctx, assumptions(sc, ctx));
-          out.push({ id: t.id, name: t.name, tenure, prog, size: sc.size, units: sc.units, floors: sc.floors, margin: m.margin, cond: cond(sc), scenario: sc });
+          out.push({ id: t.id, name: t.name, tenure, prog, size: sc.size, units: sc.units, floors: sc.floors, margin: m.margin, cond: cond(sc), short: m.pk.short, scenario: sc });
         }
       }
     }
-    out.sort((x, y) => (!!x.cond - !!y.cond) || y.margin - x.margin);   // options we can price first
+    // Options we can price first, then the unpriced ones; any that can't park what the reader asked for come last.
+    out.sort((x, y) => (!!x.short - !!y.short) || (!!x.cond - !!y.cond) || y.margin - x.margin);
     const seen = new Set();
     return out.filter((o) => { const k = o.id + o.tenure + o.cond; return !seen.has(k) && seen.add(k); });
   }
 
-  const E = { snapshot, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
+  // When the parking asked for doesn't fit: ways to get there, each a scenario, saying whether it relaxes the reader's choice.
+  // The plan as set is never changed.
+  function parkFixes(sc0, ctx) {
+    const k0 = parking(sc0, ctx), out = [], t = typeOf(ctx, sc0.type);
+    if (!k0.short) return out;
+    const add = (kind, sc, relaxes) => { const m = evaluate(sc, ctx); if (!m.pk.short) out.push({ kind, scenario: sc, relaxes, units: sc.units, floors: sc.floors, spaces: m.pk.have, park: m.park, margin: m.margin }); };
+    for (let u = sc0.units - 1; u >= t.units[0]; u--) {   // fewer homes: a smaller building leaves more room
+      const sc = settle(Object.assign(copy(sc0), { units: u }), ctx);
+      if (sc.units === u && !parking(sc, ctx).short) { add("fewer", sc, false); break; }
+    }
+    for (let f = sc0.floors + 1; f <= bounds(sc0, ctx).floors[1]; f++) {   // a taller building on a smaller footprint leaves more land
+      const sc = settle(Object.assign(copy(sc0), { floors: f }), ctx);
+      if (sc.units === sc0.units && !parking(sc, ctx).short) { add("taller", sc, false); break; }
+    }
+    if (!isTown(sc0) && sc0.park.where !== "inside") {   // a garage in the building, adding a floor if it needs one
+      for (let f = sc0.floors; f <= bounds(sc0, ctx).floors[1]; f++) {
+        const sc = settle(Object.assign(copy(sc0), { floors: f, park: Object.assign({}, sc0.park, { where: "inside" }) }), ctx), k = parking(sc, ctx);
+        if (sc.units === sc0.units && !k.short) { if (k.inN) add("inside", sc, false); break; }   // none inside: the same as "taller"
+      }
+    }
+    if (!isTown(sc0) && sc0.park.where !== "under") {
+      const sc = Object.assign(copy(sc0), { park: Object.assign({}, sc0.park, { where: "under" }) });
+      if (!parking(sc, ctx).short) add("under", sc, false);
+    }
+    if (isTown(sc0)) { if (sc0.park.where === "garage2") add("lower", Object.assign(copy(sc0), { park: { where: "garage1" } }), true); add("lower", Object.assign(copy(sc0), { park: { where: "pad" } }), true); }
+    else if (sc0.park.per != null) {   // the most spaces per home that fit: relaxes the reader's ratio
+      const per = [1.5, 1, 0.75, 0.5, 0.25].find((r) => r < sc0.park.per && !parking(Object.assign(copy(sc0), { park: Object.assign({}, sc0.park, { per: r }) }), ctx).short);
+      if (per != null) add("lower", Object.assign(copy(sc0), { park: Object.assign({}, sc0.park, { per }) }), true);
+    } else add("lower", Object.assign(copy(sc0), { park: Object.assign({}, sc0.park, { count: k0.fit }) }), true);
+    return out;
+  }
+
+  // What parking must earn to pay for itself: the monthly fee (rentals) or the price added to each home (sales)
+  // at which profit matches the same plan with no parking. null when there are no spaces or no answer under the cap.
+  function parkBreakEven(sc, ctx) {
+    const m = evaluate(sc, ctx);
+    if (!m.pk.have) return null;
+    const none = Object.assign(copy(sc), { park: isTown(sc) ? { where: "none" } : { per: null, count: null, where: sc.park.where } });
+    const goal = model(none, ctx, assumptions(none, ctx)).profit, key = m.rent ? "parkFee" : "parkSale";
+    const at = (v) => model(sc, ctx, Object.assign(assumptions(sc, ctx), { [key]: v })).profit;
+    let lo = 0, hi = m.rent ? 2000 : 500000;
+    if (at(lo) >= goal) return { key, value: 0, noParking: model(none, ctx, assumptions(none, ctx)).margin };
+    if (at(hi) < goal) return null;
+    for (let i = 0; i < 50 && hi - lo > 0.01; i++) { const mid = (lo + hi) / 2; if (at(mid) >= goal) hi = mid; else lo = mid; }
+    return { key, value: hi, noParking: model(none, ctx, assumptions(none, ctx)).margin };
+  }
+
+  const E = { snapshot, parking, parkFixes, parkBreakEven, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
   if (typeof module !== "undefined" && module.exports) module.exports = E;
   else root.ProFormaEngine = E;
 })(this);

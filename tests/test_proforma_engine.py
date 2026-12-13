@@ -102,6 +102,62 @@ const s2 = E.settle(Object.assign({}, sc, { ov: {} }), { snap: full, site: noLay
 check(E.defaults(s2, { snap: full, site: noLayers }).tif > 0, "no fee map: the fee is still charged");
 check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no layers: no MFTE area, tract, or ZIP claimed");
 
+// 7. Parking (step C). The worked case from issue 320: room for 18 surface spaces beside 24 walk-up homes.
+{
+  const snap = E.snapshot({ proforma: RAW, rates, market: null, benefits: null }, today), K = RAW.parking;
+  const ctx = { snap, site: { P: { id: "x", fam: "cc", floors: 4, footprintSqFt: 7400, floorAreaSqFt: 29600, lotSqFt: 14000 }, mfte: null, qct: false, tif: "South", tifMapped: true, zip: null } };
+  const S = (park, o = {}) => E.settle(Object.assign({ type: "walk", tenure: "rent", prog: "market", size: 750, units: 24, floors: 3, ov: {}, park }, o), ctx);
+  const ev = (sc) => E.evaluate(sc, ctx);
+  const none = ev(S({ per: null, count: null, where: "surface" })), zero = ev(S({ per: 0, count: null, where: "surface" }));
+  check(!none.pk.set && none.park === 0 && zero.pk.set && zero.pk.want === 0 && zero.park === 0 && zero.margin === none.margin, "none set and an explicit zero: no spaces, no cost, same result");
+  const a75 = ev(S({ per: 0.75, count: null, where: "surface" })), a1 = ev(S({ per: 1, count: null, where: "surface" }));
+  check(a75.pk.want === 18 && a75.pk.have === 18 && !a75.pk.short, `24 homes × 0.75 = 18 spaces, all fit: ${JSON.stringify(a75.pk)}`);
+  check(a1.pk.want === 24 && a1.pk.fit === 18 && a1.pk.short === 6, `at 1 per home, 6 short: ${JSON.stringify(a1.pk)}`);
+  check(ev(S({ per: 0.75, count: null, where: "surface" }, { units: 13 })).pk.want === 10, "13 homes × 0.75 rounds up to 10 spaces");
+  check(ev(S({ per: 0.1 * 3, count: null, where: "surface" }, { units: 10 })).pk.want === 3, "decimal-safe: 10 × 0.30000000000000004 is 3, not 4");
+  check(ev(S({ per: null, count: 7, where: "surface" })).pk.want === 7, "a total count is used as typed");
+  const over = ev(S({ per: null, count: a75.pk.fit + 1, where: "surface" }));
+  check(over.pk.short === 1, "one space past what fits: 1 short");
+  check(close(a75.park, 18 * K.surface, 1e-12), `18 surface spaces cost 18 × $${K.surface}: ${a75.park}`);
+  const dear = ev(S({ per: 0.75, count: null, where: "surface" }, { ov: { parkSurface: K.surface * 3 } }));
+  check(dear.profit < a75.profit, "a dearer space can't raise profit");
+  check(close(dear.tdc - a75.tdc, 18 * K.surface * 2 * (1 + RAW.defaults.soft), 0.05), `parking cost counted once in total cost (plus design fees and interest): ${dear.tdc - a75.tdc}`);
+  const fee0 = ev(S({ per: 0.75, count: null, where: "surface" }, { ov: { parkFee: 0 } })), fee120 = ev(S({ per: 0.75, count: null, where: "surface" }, { ov: { parkFee: 120 } }));
+  check(fee120.worth > a75.worth && a75.worth > fee0.worth, "a higher parking fee raises the value");
+  const sc75 = S({ per: 0.75, count: null, where: "surface" }), keep75 = JSON.stringify(sc75), be = E.parkBreakEven(sc75, ctx);
+  const atBe = ev(Object.assign({}, sc75, { ov: { parkFee: be.value } })), noPark = ev(S({ per: null, count: null, where: "surface" }));
+  check(be && Math.abs(atBe.profit - noPark.profit) < 50, `the break-even fee ($${be && be.value.toFixed(2)}) leaves profit where no parking would: ${atBe.profit} vs ${noPark.profit}`);
+  check(JSON.stringify(sc75) === keep75, "break-even leaves the scenario alone");
+  // Ways to get there: each one fits, scores as shown, and says whether it relaxes the ratio.
+  const sc1 = S({ per: 1, count: null, where: "surface" }), keep1 = JSON.stringify(sc1), fx = E.parkFixes(sc1, ctx);
+  check(JSON.stringify(sc1) === keep1, "parkFixes leaves the plan as set");
+  check(fx.some((f) => f.kind === "fewer" && !f.relaxes && f.units < 24) && fx.some((f) => f.kind === "lower" && f.relaxes && f.scenario.park.per === 0.75), `fewer homes and 0.75 per home are offered: ${fx.map((f) => f.kind)}`);
+  for (const f of fx) {
+    const m = ev(E.settle(f.scenario, ctx));
+    check(!m.pk.short && close(m.margin, f.margin, 1e-12) && m.pk.have === f.spaces, `${f.kind}: fits, and shows what it says (${f.margin})`);
+    check(f.relaxes || f.scenario.park.per === 1, `${f.kind}: keeps 1 per home unless it says it relaxes it`);
+  }
+  // A garage in the building: only as many inside as needed, and the building grows by their floor area.
+  const ins = ev(S({ per: 1, count: null, where: "inside" }, { floors: 4 }));
+  check(ins.pk.inN === 0 && !ins.pk.short, `4 floors leave room outside for all 24, so none go inside: ${JSON.stringify(ins.pk)}`);
+  const ins3 = ev(S({ per: null, count: 24, where: "inside" }, { units: 20 }));
+  check(ins3.pk.inN > 0 && close(ins3.pk.buildSqFt * 3, 20 * 750 / 0.82 + ins3.pk.inN * K.sqFt.inside, 1e-9) && close(ins3.park, ins3.pk.inN * K.inside + (ins3.pk.have - ins3.pk.inN) * K.surface, 1e-12), `inside spaces take floor area and cost the garage rate: ${JSON.stringify(ins3.pk)}`);
+  const und = ev(S({ per: 1, count: null, where: "under" }));
+  check(und.C === a75.C + K.underMonths && close(und.park, 24 * K.under, 1e-12), "underground: its own cost and two more months to build");
+  // Townhomes: a garage on the ground floor of each, at garage cost; break-even sale premium.
+  const T = (where) => E.settle({ type: "town", tenure: "sell", prog: "market", size: 1400, units: 8, floors: 3, ov: {}, park: { where } }, ctx);
+  const g1 = ev(T("garage1")), g2 = ev(T("garage2")), pad = ev(T("pad")), tn = ev(T("none"));
+  check(g1.pk.have === 8 && g2.pk.have === 16 && pad.pk.have === 8 && !tn.pk.set, "townhome parking: 8, 16, 8, none");
+  check(close(g1.park, 8 * K.garageSqFt.garage1 * K.garagePerSqFt, 1e-12) && close(g2.park, 8 * K.garageSqFt.garage2 * K.garagePerSqFt, 1e-12), "garages priced by their floor area at garage cost");
+  const tbe = E.parkBreakEven(T("garage1"), ctx), tAt = ev(Object.assign(T("garage1"), { ov: { parkSale: tbe.value } }));
+  check(tbe.key === "parkSale" && Math.abs(tAt.profit - tn.profit) < 50, `the garage premium that pays it back ($${Math.round(tbe.value)}) does`);
+  // Carried to other buildings, and ranked: options that can't park what was asked come last.
+  check(E.carryPark({ per: 1, count: null, where: "surface" }, "town").where === "garage1" && E.carryPark({ where: "garage2" }, "walk").per === 2 && E.carryPark({ where: "none" }, "walk").per === null, "parking carries between townhomes and flats");
+  const opts = E.options(S({ per: 1.5, count: null, where: "surface" }), ctx), shorts = opts.map((o) => !!o.short);
+  check(shorts.every((x, i) => !i || x >= shorts[i - 1]), `short options last: ${shorts}`);
+  for (const o of opts) check(close(ev(E.settle(o.scenario, ctx)).margin, o.margin, 1e-12), `${o.id}/${o.tenure} with parking: ranks as shown`);
+}
+
 console.log(JSON.stringify(out));
 """
 

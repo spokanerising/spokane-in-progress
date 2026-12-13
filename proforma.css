@@ -144,3 +144,39 @@
   .pf__in { width: 88px; }
   .pf__pin { top: -12px; margin: 0 -16px; padding: 8px 16px 10px; }
 }
+
+/* Parking (issue 320, step C): spaces per home, where cars go, a rough sketch of the lot, and ways to get there */
+.pk { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--rule); }
+.pk__h { display: flex; gap: 8px; align-items: baseline; margin: 0 0 8px; font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: var(--ls-caps); color: var(--ink); }
+.pk__h .pf__link { font-weight: 400; text-transform: none; letter-spacing: 0; }
+.pk__row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.pk__lab { width: 100%; font-size: var(--fs-xs); color: var(--ink-2); }
+.pk__num { width: 80px; }
+.pk__res { margin: 6px 0 0; color: var(--ink-2); line-height: 1.45; }
+.pk__res strong, .pk__res b { color: var(--ink); }
+.pk__short { color: var(--alert); font-weight: 700; }
+.pk__sketch { margin: 10px 0 0; }
+.pk__sketch svg { display: block; width: 100%; height: auto; max-height: 260px; }
+.pk__key { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; font-size: var(--fs-xs); color: var(--ink-2); }
+.pk__key i { display: inline-block; width: 10px; height: 10px; margin-right: 4px; vertical-align: -1px; }
+.pk__cap { margin: 4px 0 0; font-size: var(--fs-xs); color: var(--muted); line-height: 1.45; }
+.pk__cap summary { cursor: pointer; color: var(--link); }
+.pk-bld { fill: var(--cat-1); } .pk-k-bld { background: var(--cat-1); }
+.pk-stall { fill: var(--paper-3); stroke: var(--muted); stroke-width: .35; } .pk-k-stall { background: var(--paper-3); box-shadow: inset 0 0 0 1px var(--muted); }
+.pk-aisle { fill: var(--paper-2); } .pk-k-aisle { background: var(--paper-2); box-shadow: inset 0 0 0 1px var(--rule); }
+.pk-open { fill: var(--map-park); } .pk-k-open { background: var(--map-park); }
+.pk-lot { fill: none; stroke: var(--ink); stroke-width: .8; }
+.pk-miss { fill: none; stroke: var(--alert); stroke-width: .6; stroke-dasharray: 1.6 1.2; }
+.pk-t { font-family: var(--sans); fill: var(--ink); }
+.pk-t--w { fill: var(--surface); font-weight: 600; }
+.pk-t--alert { fill: var(--alert); }
+.pk__alts { width: 100%; margin: 10px 0 0; border-collapse: collapse; font-size: var(--fs-xs); }
+.pk__alts th, .pk__alts td { padding: 6px 4px; border-top: 1px solid var(--rule); text-align: right; vertical-align: top; font-weight: 400; }
+.pk__alts th[scope="row"], .pk__alts thead th:first-child { text-align: left; color: var(--ink); }
+.pk__alts thead th { font-weight: 600; color: var(--muted); border-top: 0; }
+.pk__alts em { display: block; font-style: normal; color: var(--muted); }
+.pk__alts tr.is-mine > * { background: var(--paper-2); }
+.pk__alts .pf__link { margin-top: 3px; }
+.pk__note { margin: 10px 0 0; padding: 8px 10px; background: var(--paper-2); color: var(--ink-2); font-size: var(--fs-xs); line-height: 1.45; }
+.pk__note b { color: var(--ink); }
+.pf__seg--park { background: var(--cat-5); }
