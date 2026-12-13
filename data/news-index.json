@@ -96,6 +96,37 @@
   ],
   "tries": 1
  },
+ "https://khq.com/news/spokane-to-pay-out-5-million-for-wrongful-death-settlement-in-2024-police-shooting/article_9de6a506-eded-49ea-a773-cfc3486c028b.html": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": true,
+  "date": "2026-12-11",
+  "devs": [],
+  "firstSeen": "2026-12-13",
+  "headline": "Spokane to pay out $5 million for wrongful death settlement in 2024 police shooting",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://bloximages.newyork1.vip.townnews.com/khq.com/content/tncms/assets/v3/editorial/1/bb/1bbb970b-4ae2-5e22-afe5-17d77b6db70d/6b1cda4861f17.image.jpg?crop=1280%2C672%2C0%2C23&resize=1200%2C630&order=crop%2Cresize",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.khq.com/news/spokane-to-pay-out-5-million-for-wrongful-death-settlement-in-2024-police-shooting/article_9de6a506-eded-49ea-a773-cfc3486c028b.html",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "KHQ",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "christmas",
+   "rifle"
+  ],
+  "tries": 1
+ },
  "https://khq.com/news/state/evading-human-control-microsoft-calls-on-feds-to-regulate-ai/article_e9138c8f-0a64-55e5-bba9-6d44d5317c9a.html": {
   "addresses": [],
   "addressesNoDir": [],
@@ -377,6 +408,34 @@
    "strong",
    "york"
   ],
+  "tries": 1
+ },
+ "https://khq.com/online_features/press_releases/laravel-strengthens-its-developer-ecosystem-in-germany-with-laramate-gmbh/article_fd900fa7-99d1-595b-98ea-7bf437435719.html": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2026-12-11",
+  "devs": [],
+  "firstSeen": "2026-12-13",
+  "headline": "Laravel Strengthens Its Developer Ecosystem in Germany with Laramate GmbH",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://bloximages.newyork1.vip.townnews.com/khq.com/content/tncms/custom/image/25213ec8-88d5-11ee-bbe6-a7582bd2bf06.jpg?resize=600%2C264",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.khq.com/online_features/press_releases/laravel-strengthens-its-developer-ecosystem-in-germany-with-laramate-gmbh/article_fd900fa7-99d1-595b-98ea-7bf437435719.html",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "KHQ",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": false,
+  "streets": [],
   "tries": 1
  },
  "https://krem.com/article/news/nation-world/home-alone-sequel-macaulay-culkin-development/507-288d3ca6-068a-491a-8830-dfcbe962ca44": {
