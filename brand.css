@@ -86,6 +86,9 @@
   --heat-5:           #b4472b;   /* Summer heat: much hotter. */
   --inc-mfte:         #1f4f8f;   /* Incentive tags and Stats bars (issue 139): MFTE, every term. Paper-colored text on it. */
   --inc-p2p:          #2f7a45;   /* Incentive tags and Stats bars: Parking 2 People. */
+  --verdict-good:     #2f7a45;   /* Development Atlas pro forma verdict box: pencils (a green rule, with a faint tint of it behind). */
+  --verdict-close:    #b8860b;   /* Pro forma verdict box: makes a profit, but under the target. */
+  --verdict-bad:      #9b2c12;   /* Pro forma verdict box: a loss, or can't be built as drawn. */
   --inc-conversion:   #a0567f;   /* Incentive tags and Stats bars: Commercial Conversion. The three stay clear of the warm-to-violet stages. */
   --wrapped-navy:     #0b1d3a;   /* Housing Wrapped (/wrapped): slide backgrounds, paper text on them. Each slide pairs one with a pop color. The same in dark mode: the slides are their own world. */
   --wrapped-teal:     #0b5a6e;   /* Housing Wrapped: slide background. */
@@ -225,6 +228,9 @@
     --heat-5: #e0704f;
     --inc-mfte: #7fa8de;
     --inc-p2p: #86d39c;
+    --verdict-good: #6cc287;
+    --verdict-close: #e0b44c;
+    --verdict-bad: #f08c6c;
     --inc-conversion: #e29ac4;
     --stage-0: #febe66;   /* Pre-Application */
     --stage-1: #ef7d55;   /* Applied */
@@ -316,6 +322,9 @@
     --heat-5: #e0704f;
     --inc-mfte: #7fa8de;
     --inc-p2p: #86d39c;
+    --verdict-good: #6cc287;
+    --verdict-close: #e0b44c;
+    --verdict-bad: #f08c6c;
     --inc-conversion: #e29ac4;
     --stage-0: #febe66;   /* Pre-Application */
     --stage-1: #ef7d55;   /* Applied */

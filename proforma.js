@@ -63,7 +63,7 @@
   const zipRatio = (key) => E.zipRatio(key, ctx());
   const saleKey = () => E.saleKey(st);
   const COND = {
-    condo: ["Needs a warranty quote", "Condos carry warranty and defect-liability costs this estimate doesn’t include yet. Buildings of up to 12 homes and four floors may qualify for a cheaper insured warranty under recent state law. Get a quote before relying on these numbers."],
+    condo: ["Needs a warranty quote", "Condos carry warranty and defect-liability costs this estimate doesn’t include yet. Buildings of up to 12 homes and four floors may qualify for a cheaper insured warranty under recent state law (see “Rent or sell?” below). Get a quote before relying on these numbers."],
     lihtc: ["Needs a tax-credit award", "Tax credits are awarded competitively by the Washington State Housing Finance Commission. This assumes an award."],
   };
 
@@ -93,7 +93,8 @@
   function verdict(m, small) {
     const short = m.pk && m.pk.short, good = !short && m.margin >= m.a.margin;
     const head = m.profit >= 0 ? `${usd(m.profit)} profit, ${pct(m.margin)} of cost` : `A loss of ${usd(-m.profit)}, ${pct(-m.margin)} of cost`;
-    return `<div class="pf__verdict ${good ? "is-good" : "is-bad"}${small ? " is-small" : ""}">
+    const tone = good ? "is-good" : short || m.profit < 0 ? "is-bad" : "is-close";
+    return `<div class="pf__verdict ${tone}${small ? " is-small" : ""}">
       <p class="pf__vk">${short ? `Can’t be built as drawn <span>${short} parking ${short === 1 ? "space" : "spaces"} short; these numbers count the ${m.pk.have} that fit</span>` : `${good ? "Pencils" : "Doesn’t pencil"} <span>against a ${pct(m.a.margin)} target</span>`}</p>
       <p class="pf__big"><strong>${head}</strong></p>
       ${small ? "" : `<p class="pf__vs">${m.maxLand > 0 ? `It could pay up to <strong>${usd(m.maxLand)}</strong> for the land, which we put at ${usd(m.land)}.` : `It falls short even if the land were free.`}</p>`}
@@ -305,7 +306,8 @@
         </div>
         ${parkMoney(m)}
       </section>
-      <section class="pf__sec"><h3 class="pf__h"><span>4</span>Timeline and return</h3>
+      ${compareHtml()}
+      <section class="pf__sec"><h3 class="pf__h"><span>${D.condo ? 5 : 4}</span>Timeline and return</h3>
         <div class="pf__tlbar" aria-hidden="true">${tl.map(([, v, c]) => `<i class="pf__tl pf__tl--${c}" style="width:${(v / span * 100).toFixed(2)}%"></i>`).join("")}</div>
         <p class="pf__key">${tl.map(([l, v, c]) => `<span><i class="pf__tl--${c}"></i>${l}, ${c === "hold" ? `${m.holdYrs} years` : `${v} months`}</span>`).join("")}</p>
         <p class="pf__ret">${ret}${sale}</p>
@@ -313,6 +315,48 @@
       </section>
       <button type="button" class="pf__go" data-tab-go="a">${nOv ? `Edit your ${nOv === 1 ? "own number" : `${nOv} own numbers`}` : "Use your own numbers"}</button>
       <p class="atlas__fine">A rough, beta estimate for curious readers, not financial advice or an appraisal. Several inputs are placeholders until local figures arrive; each is labeled in Your numbers.</p>`;
+  }
+
+  // ---- Rent or sell? (issue 320, step D): the same building, two ways, with Washington's condo rules --------
+  function compareHtml() {
+    const c = E.compare(st, ctx()), r = c.rent, s = c.sell, w = s.wa, town = st.type === "town", b = bounds();
+    if (!w) return "";
+    const n = st.units, K = D.condo, insured = w.warranty === "insured";
+    const inv = (m) => {
+      const yrs = (m.P0 + m.C + m.L + (m.rent ? m.holdYrs * 12 : 0)) / 12;
+      return m.back <= m.eqIn ? `${usd(m.eqIn)} in; a loss` : `${usd(m.eqIn)} in; ${m.irr == null ? `${usd(m.back)} back` : `about ${pct(m.irr)} a year`} over ${yrs.toFixed(1)} years`;
+    };
+    const land = (m) => (m.maxLand > 0 ? usd(m.maxLand) : "Nothing");
+    const encl = (m) => m.wa.enclosure ? `<span class="is-flag">Required</span><em>design documents and inspection by a qualified inspector (RCW 64.55); about ${usd(m.a.enclosure || 0)}, included above</em>`
+      : `<span class="is-ok">Not required</span><em>${esc(m.wa.enclosureWhy.replace(/^Not required: /, ""))}${m.rent ? "; the covenant must be recorded" : ""}</em>`;
+    const warr = town ? `<span class="is-ok">No condo warranty</span><em>each townhome sells on its own lot</em>`
+      : w.warranty === "review" ? `<span class="is-flag">Check with a lawyer</span><em>${esc(w.warrantyWhy)}</em>`
+      : `<span class="${insured ? "is-ok" : "is-flag"}">${insured ? "Insured warranty allowed" : "Full implied warranties"}</span><em>${esc(w.warrantyWhy.replace(/: [^(]*\(/, " (").replace(/^./, (x) => x.toUpperCase()))}</em>`;
+    const before = town ? "" : `<em>before warranty insurance</em>`;
+    const fits = (u) => u >= b.units[0] && u <= b.units[1];
+    const tog = !town && (n === K.maxUnits || n === K.maxUnits + 1) && fits(K.maxUnits) && fits(K.maxUnits + 1)
+      ? `<div class="pf__row2 cmp__seg"><span class="cmp__lab">Homes</span><div class="pf__seg2" role="group" aria-label="Homes">${[K.maxUnits, K.maxUnits + 1].map((u) => `<button type="button" data-cmpu="${u}" aria-pressed="${n === u}">${u}</button>`).join("")}</div><span class="cmp__note">Washington’s condo rules change at ${K.maxUnits} homes and 4 floors</span></div>` : "";
+    const call = town ? ""
+      : insured && n === K.maxUnits && fits(n + 1) ? `<p class="cmp__call"><b>Try ${n + 1} homes:</b> the ${n + 1}th home takes this building past Washington’s ${K.maxUnits}-home line for the cheaper insured warranty.</p>`
+      : w.warranty === "implied" && n > K.maxUnits && fits(K.maxUnits) ? `<p class="cmp__call"><b>${n === K.maxUnits + 1 ? "One more home changes the law, not just the math." : `${K.maxUnits} homes or fewer would change the law, not just the math.`}</b> Past ${K.maxUnits} homes the builder carries the full implied warranties instead of the cheaper insured one. Neither insurance cost is priced here, so a quote decides it.</p>`
+      : w.warranty === "implied" && n <= K.maxUnits && st.floors > 4 ? `<p class="cmp__call"><b>At four floors or fewer</b>, ${n} homes could use the cheaper insured warranty instead of the full implied warranties.</p>` : "";
+    const ceil = c.ceiling == null ? "" : `<tr><th scope="row">Insurance it can afford</th><td>—</td><td>${c.ceiling > 0 ? `<b>Up to ${usd(c.ceiling)}</b>, ${usd(c.ceiling / n)} a home, and still make ${pct(s.a.margin)}` : `<b>Nothing</b>: it misses ${pct(s.a.margin)} before any insurance`}<em>Needs a quote. We don’t guess the premium.</em></td></tr>`;
+    return `
+      <section class="pf__sec"><h3 class="pf__h"><span>4</span>Rent or sell? The same building, two ways</h3>
+        ${tog}
+        <table class="cmp"><thead><tr><th></th><th scope="col">Rent</th><th scope="col">${town ? "Sell" : "Sell as condos"}</th></tr></thead><tbody>
+          <tr><th scope="row">Total cost</th><td>${usd(r.tdc)}</td><td>${usd(s.tdc)}${s.legal ? `<em>includes ${usd(s.legal)} for ${town ? "" : "condo papers"}${!town && s.wa.enclosure ? " and " : ""}${s.wa.enclosure ? "the enclosure inspection" : ""}${s.a.quote ? `${town ? "" : ", plus "}your insurance quote` : ""}</em>` : ""}</td></tr>
+          <tr><th scope="row">Value or sales</th><td>${usd(r.worth)}<em>value when leased</em></td><td>${usd(s.worth)}<em>sales, after selling costs</em></td></tr>
+          <tr><th scope="row">Profit on cost</th><td><b>${pct(r.margin)}</b></td><td><b>${pct(s.margin)}</b>${before}</td></tr>
+          <tr><th scope="row">Most it could pay for land</th><td>${land(r)}</td><td>${land(s)}${before}</td></tr>
+          <tr><th scope="row">Investors</th><td>${inv(r)}</td><td>${inv(s)}</td></tr>
+          <tr><th scope="row">Warranty</th><td>—<em>Rentals carry no condo warranty</em></td><td>${warr}</td></tr>
+          <tr><th scope="row">Building enclosure</th><td>${encl(r)}</td><td>${encl(s)}</td></tr>
+          ${ceil}
+        </tbody></table>
+        ${call}
+        <p class="cmp__fine">A screening aid with the statutes cited, not legal advice. Washington counsel should review before you rely on it. ${c.rentSc.prog !== "market" ? "The rental keeps your program; condos sell at market. " : ""}Condo papers and the enclosure inspection are placeholders, labeled in Your numbers.</p>
+      </section>`;
   }
 
   // ---- tab: Your numbers ------------------------------------------------------------------
@@ -326,6 +370,8 @@
     ["Parking", [["parkSurface", "A surface space", "$", 100, "parkSurface"], ["parkInside", "A space in a garage in the building", "$", 100, "parkInside"], ["parkUnder", "An underground space", "$", 100, "parkUnder"],
       ["parkPad", "A townhome driveway pad", "$", 100, "parkPad"], ["parkGarage", "A townhome garage", "$ a sq. ft.", 1, "parkGarage"],
       ["parkFee", "Parking fee", "$ a space a month", 5, "parkFee", "rent"], ["parkSale", "Parking adds to each sale", "$ a home", 1000, "parkSale", "sell"]]],
+    ["Washington condo law", [["condoSetup", "Condo papers and association setup", "$", 1000, "condoSetup", "sell"], ["enclosure", "Building-enclosure inspection, if required", "$", 1000, "enclosure"],
+      ["quote", "Warranty or liability insurance quote", "$", 1000, "quote", "sell"]]],
     ["Financing", [["ltc", "Loan, share of cost", "%", 1, "ltc"], ["rate", "Construction loan rate", "%", 0.05, "rate"], ["perm", "Long-term loan rate", "%", 0.05, "perm", "rent"]]],
     ["Timeline and return", [["predev", "Design and permits", "months", 1, "predev"], ["build", "Construction", "months", 1, "time"], ["lease", "Lease-up or sales", "months", 1, "lease"],
       ["hold", "Sell after", "years", 1, "hold", "rent"], ["growth", "Rent growth", "% a year", 0.1, "growth", "rent"], ["exit", "Cap rate rise by the sale", "points", 0.05, "exit", "rent"], ["margin", "Profit needed", "% of cost", 0.5, "margin"]]],
@@ -392,6 +438,7 @@
     body.querySelectorAll("[data-pwhere]").forEach((x) => x.addEventListener("click", () => park({ where: x.dataset.pwhere })));
     body.querySelectorAll("[data-preset]").forEach((x) => x.addEventListener("click", () => { parkCustom = false; park(st.type === "town" ? { where: "none" } : { per: null, count: null }); }));
     body.querySelectorAll("[data-pfix]").forEach((x) => x.addEventListener("click", () => { Object.assign(st, E.settle(E.parkFixes(st, ctx())[+x.dataset.pfix].scenario, ctx())); parkCustom = false; draw(); }));
+    body.querySelectorAll("[data-cmpu]").forEach((x) => x.addEventListener("click", () => { st.units = Number(x.dataset.cmpu); settle(); draw(); }));
     body.querySelectorAll("select[data-prog]").forEach((x) => x.addEventListener("change", () => { st.prog = x.value; draw(); }));
     body.querySelectorAll("[data-ten]").forEach((x) => x.addEventListener("click", () => { st.tenure = x.dataset.ten; if (progNo(PROGRAMS.find((g) => g.id === st.prog))) st.prog = "market"; draw(); }));
     body.querySelectorAll("input[type=range]").forEach((r) => {
@@ -455,5 +502,5 @@
     });
   }
 
-  window.ProForma = { attach, ready, _state: () => ({ st, lot, snap: SNAP, model: () => model(), best }) };
+  window.ProForma = { attach, ready, _state: () => ({ st, lot, snap: SNAP, model: () => model(), best, bounds: () => bounds(), compare: () => E.compare(st, ctx()), draw }) };
 })();

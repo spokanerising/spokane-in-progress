@@ -166,7 +166,7 @@
       hold: d.hold, growth: R && R.five != null ? Math.round(R.five * 1000) / 1000 : d.growth, margin: d.margin,
       ...(D.parking ? { parkSurface: D.parking.surface, parkInside: D.parking.inside, parkUnder: D.parking.under, parkPad: D.parking.pad,
         parkGarage: D.parking.garagePerSqFt, parkFee: D.parking.fee, parkSale: D.parking.sale } : {}),
-      ...(D.condo ? { condoSetup: D.condo.setupFixed + D.condo.setupPerHome * u, enclosure: D.condo.enclosureFixed + D.condo.enclosurePerHome * u } : {}),
+      ...(D.condo ? { condoSetup: D.condo.setupFixed + D.condo.setupPerHome * u, enclosure: D.condo.enclosureFixed + D.condo.enclosurePerHome * u, quote: 0 } : {}),
     };
   }
   const assumptions = (sc, ctx) => Object.assign(defaults(sc, ctx), sc.ov);
@@ -456,7 +456,17 @@
     return lo;
   }
 
-  const E = { snapshot, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
+  // Rent or sell (issue 320, step D): the same building, both ways. The rental keeps the reader's program if it's a
+  // rental one; condos sell at market. Each side is the full evaluation, so its numbers match the card's own.
+  function compare(sc, ctx) {
+    const side = (tenure, prog) => settle(Object.assign({}, sc, { tenure, prog, park: Object.assign({}, sc.park) }), ctx);
+    const r0 = side("rent", sc.tenure === "rent" ? sc.prog : "market");
+    const rent = progNo(PROGRAMS.find((g) => g.id === r0.prog), r0, ctx) ? side("rent", "market") : r0, sell = side("sell", "market");
+    const ms = evaluate(sell, ctx);
+    return { rent: evaluate(rent, ctx), sell: ms, rentSc: rent, sellSc: sell, ceiling: ms.wa && ms.wa.warranty != null ? quoteCeiling(sell, ctx) : null };
+  }
+
+  const E = { snapshot, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
   if (typeof module !== "undefined" && module.exports) module.exports = E;
   else root.ProFormaEngine = E;
 })(this);
