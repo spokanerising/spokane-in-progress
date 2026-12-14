@@ -116,6 +116,42 @@
    "unit": "households",
    "what": "Households by income"
   },
+  "odds.built.large": {
+   "dropped": 0.286,
+   "fits": "the odds a project that files for a building permit gets built; one vote per project",
+   "geo": "City of Spokane",
+   "homes": 918,
+   "n": 42,
+   "notFor": "projects still in pre-application, or any one project's odds",
+   "observed": "2026-12-14",
+   "source": "City of Spokane building permits (Accela exports and the city's permit map), filed since 2020-01-01; projects tracked on Spokane in Progress",
+   "status": "observed",
+   "unit": "share of projects",
+   "value": 0.714,
+   "what": "Share of projects built after filing a building permit, buildings of 5+ homes",
+   "years": [
+    2020,
+    2023
+   ]
+  },
+  "odds.built.small": {
+   "dropped": 0.429,
+   "fits": "the odds a project that files for a building permit gets built; one vote per project",
+   "geo": "City of Spokane",
+   "homes": 99,
+   "n": 35,
+   "notFor": "projects still in pre-application, or any one project's odds",
+   "observed": "2026-12-14",
+   "source": "City of Spokane building permits (Accela exports and the city's permit map), filed since 2020-01-01; projects tracked on Spokane in Progress",
+   "status": "observed",
+   "unit": "share of projects",
+   "value": 0.543,
+   "what": "Share of projects built after filing a building permit, buildings of 2-4 homes",
+   "years": [
+    2020,
+    2023
+   ]
+  },
   "rent.0": {
    "basis": "rent.1 x FMR 1116 / 1173",
    "expires": "2027-06-27",
