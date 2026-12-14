@@ -129,7 +129,11 @@ S, _ = go(newer)
 check(not any("appendix-a-2027" in f for f in S["flags"]), "flagged once, not every month")
 S, _ = go(today=date(2027, 2, 1))
 check(S["sources"]["permits"]["status"] == "stale" and any("hasn't posted a newer schedule" in f for f in S["flags"]), "a new year with no new schedule says so")
-# A second school district's parcel is added; Spokane Public Schools still sets the default.
+# A second school district's parcel is added; Spokane Public Schools still sets the default. Start from Spokane
+# Public Schools' row alone: the live file may already list other districts (the monthly refresh reads them).
+P0 = json.load(open(C.PROFORMA))
+P0["levy"]["rates"] = [r for r in P0["levy"]["rates"] if r["sd"] == "81"]
+json.dump(P0, open(C.PROFORMA, "w"), indent=1)
 mead = raw("scout-levy.html").decode().replace("SD081 Spokane", "SD354 Mead").replace(">0010<", ">0215<")
 C.sample_parcels = lambda: {"81": ["25014.2107"], "354": ["36011.0001"]}
 S, Dn = go(dict(PAGES, **{C.SCOUT + "36011.0001": mead.encode()}))
