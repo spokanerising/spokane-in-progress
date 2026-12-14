@@ -398,6 +398,30 @@
   "quote": [
    "est",
    "None assumed: enter a quote if you have one. The card shows the most a condo project could pay and still make its target"
+  ],
+  "price": [
+   "Spokane",
+   "County: the last sale, grown at an assumed 4% a year, or the assessed land plus a placeholder $150 a sq. ft. for the building, whichever is higher"
+  ],
+  "demo": [
+   "U.S.",
+   "HomeGuide, 2025: $4–10 a sq. ft. to tear down a house and haul it away"
+  ],
+  "abate": [
+   "U.S.",
+   "Buildings from before 1980, much of Spokane’s stock, often have asbestos or lead; HomeGuide puts removal at $5,000–30,000. Assumed unless the building is known to be newer"
+  ],
+  "reloc": [
+   "est",
+   "An allowance per home; set to zero if the building is empty"
+  ],
+  "closing": [
+   "Wash.",
+   "Title, escrow and lender fees on the purchase, about 2%"
+  ],
+  "oldrent": [
+   "Spokane",
+   "Zillow's typical Spokane rent, for the building that stands there now"
   ]
  },
  "permitFee": {
@@ -499,5 +523,18 @@
  "mfte": {
   "_about": "Spokane MFTE details (my.spokanecity.org, multi-family tax exemption): 12-year set-asides are whole homes (25% for 4-11 homes, 30% for 12 or more, rounded up); the exemption starts Jan. 1 after the final certificate is recorded; land stays taxed; $1,000 conditional contract plus $2,000 final certificate per parcel.",
   "fees": 3000
+ },
+ "improved": {
+  "_about": "Lots with a building on them (issue 320, step F). The property's price starts from the last sale grown at an assumed 4% a year, or the assessed land plus $150 a sq. ft. for the building (a placeholder; the county's map services carry no building values), whichever is higher. The building's floor area comes from the footprints and lidar heights; its year built isn't in the county's map services, so the asbestos allowance applies unless it is known to be from 1980 or later. Teardown, asbestos and tenant-move costs are national rules of thumb (HomeGuide, 2025: $4-10 a sq. ft. to demolish with hauling; $5,000-30,000 for asbestos in older homes); Spokane has no fixed tenant relocation amount we could find, so it is an estimate the reader can change.",
+  "priceGrowth": 0.04,
+  "closing": 0.02,
+  "demoPerSqFt": 10,
+  "bldgPerSqFt": 150,
+  "abateBefore": 1980,
+  "abateMin": 12000,
+  "abatePerSqFt": 6,
+  "relocPerHome": 5000,
+  "oldRent": 1250,
+  "emptyMonths": 3
  }
 }

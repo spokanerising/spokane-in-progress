@@ -266,3 +266,31 @@
 .pf__vd.is-bad i { background: var(--verdict-bad); }
 @media (max-width: 640px) { .atlas__card.pf-wide { width: auto; } .pf__figs { gap: 18px; } }
 @media (max-width: 420px) { .pf__tabs button { font-size: 12px; padding-left: 2px; padding-right: 2px; } }
+
+/* Lots with a building on them (issue 320, step F) */
+.pf__now { margin: 0 0 12px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+.pf__nows { margin: 0 0 8px; color: var(--ink); }
+.pf__trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pf__trio b { display: block; font: 600 17px/1.2 var(--sans); color: var(--ink); }
+.pf__trio span { font-size: var(--fs-sm); color: var(--muted); }
+.pf__mode { margin: 0 0 12px; font-size: var(--fs-sm); color: var(--ink-2); }
+.pf__mode .pf__qb { margin-left: 10px; color: var(--link); text-decoration: none; }
+.pf__mode .pf__qb.is-on { color: var(--ink); font-weight: 600; border-bottom: 2px solid var(--ink); }
+.pf__pay { margin: 0 0 12px; }
+.pf__pay .pf__inw { display: inline-flex; align-items: baseline; gap: 4px; border-bottom: 1px solid var(--ink-2); }
+.pf__in--pay { width: 8em; padding: 2px 0 4px; text-align: left; border: 0; background: none; font: 600 17px/1.3 var(--sans); color: var(--ink); }
+.pf__be { margin: 8px 0 0; color: var(--ink-2); }
+.pf__be b, .pf__note b { color: var(--ink); font-weight: 600; }
+.pf__dn { color: var(--alert); font-weight: 600; }
+.pf__note { margin: 6px 0 12px; font-size: var(--fs-sm); color: var(--ink-2); }
+.pf__two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; margin: 0 0 14px; }
+.pf__two > div { padding-top: 8px; border-top: 2px solid var(--ink); }
+.pf__two b { display: block; margin: 2px 0; font: 600 22px/1.1 var(--sans); color: var(--ink); }
+.pf__two p { margin: 0; font-size: var(--fs-sm); color: var(--ink-2); }
+.pf__clear { margin: 14px 0 0; }
+.pf__clr { width: 100%; border-collapse: collapse; font-size: var(--fs-ui); }
+.pf__clr td { padding: 5px 0; border-top: 1px solid var(--rule); color: var(--ink); vertical-align: top; }
+.pf__clr td:last-child { text-align: right; white-space: nowrap; padding-left: 12px; }
+.pf__clr small { display: block; font-size: var(--fs-sm); color: var(--muted); }
+.pf__clrt td { border-top: 1px solid var(--ink-2); font-weight: 600; }
+@media (max-width: 560px) { .pf__trio b { font-size: 15px; } .pf__two { grid-template-columns: 1fr; gap: 12px; } }

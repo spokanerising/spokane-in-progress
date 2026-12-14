@@ -44,6 +44,20 @@ json.dump({"zip": {"99203": {"rent": 1600, "condo": 300000, "value": 400000}}, "
 _box = lambda x0, y0, x1, y1, props: {"type": "Feature", "properties": props, "geometry": {"type": "Polygon", "coordinates": [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]]}}
 json.dump({"type": "FeatureCollection", "features": [_box(-117.45, 47.60, -117.30, 47.655, {"area": "South"})]}, open(os.path.join(site, "layers", "impact-fees.geojson"), "w"))
 json.dump({"type": "FeatureCollection", "features": [_box(-117.45, 47.60, -117.30, 47.655, {"zip": "99203"})]}, open(os.path.join(site, "layers", "zips.geojson"), "w"))
+# Issue 320, step F: buildings standing today get a rough floor area from footprints and lidar heights.
+built = [r for r in recs.values() if r.get("bldgSqFt")]
+check(len(built) > 50 and all(r["bldgSqFt"] >= 200 for r in built), f"lots with buildings get a floor area: {len(built)}")
+check(cap.building_now("Vacant Land", [(100, 6)], None) == {} and cap.building_now("Single Unit", [(100, 6.6)], {"price": 1, "year": 2020})["bldgSqFt"] == round(200 * cap.SQFT, -1),
+      "vacant land has no building; two floors of 100 m² is about 2,150 sq. ft.")
+check(cap.building_now("Two-to-Four Unit", [(250, 6.6)], None)["bldgHomes"] == 4 and cap.building_now("Retail", [(250, 3.3)], None)["bldgHomes"] == 0, "homes follow the assessor's use")
+# The earlier tests price Perry and 10th Ave as land, as they were written; one lot has a house on it (made up).
+for k in ("b2318", "b2418"):
+    for f in ("bldgSqFt", "bldgHomes", "bldgUse"):
+        recs[k].pop(f, None)
+HOUSE = "b2312"
+# functions/scout.js isn't served here; a file stands in for its answer (the county's assessed values).
+json.dump({"pid": "x", "found": True, "year": 2027, "total": 262000, "land": 70000, "building": 192000}, open(os.path.join(site, "scout"), "w"))
+recs[HOUSE].update(bldgSqFt=1420, bldgHomes=1, bldgUse="Single Unit", salePrice=301000, saleYear=2021)
 index = cap.write_tiles(list(recs.values()), os.path.join(site, "data", "capacity"), None, blds)
 t = index["totals"]
 
@@ -358,6 +372,52 @@ with sync_playwright() as pw:
         over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
         check(over <= 1, f"{width}px: step E scrolls sideways by {over}px")
         check(not errs, f"{width}px step E: {errs}")
+        pg.close()
+
+    # Issue 320, step F: a lot with a house. Never priced as bare land; the reader's offer gets a break-even at once;
+    # owning it gives two answers; keeping it takes part of the lot and skips the teardown.
+    hq = recs[HOUSE]["ring"][0]
+    for width in (1280, 390):
+        pg = b.new_page(viewport={"width": width, "height": 900})
+        errs = []
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+        wire(pg, site)
+        pg.goto(SITE + f"/atlas.html?lot={HOUSE}&ll={hq[0]},{hq[1]}")
+        pg.wait_for_function(READY, timeout=30000)
+        pg.wait_for_selector(".pf__tabs [data-tab=f]")
+        pg.click(".pf__tabs [data-tab=f]")
+        pg.wait_for_selector(".pf__now")
+        now = pg.text_content(".pf__now")
+        pg.wait_for_function("document.querySelector('.pf__now') && document.querySelector('.pf__now').textContent.includes('$192,000')")
+        now = pg.text_content(".pf__now")
+        check("1,420 sq. ft." in now and "A house" in now and "$301,000" in now and "assessed building, 2027" in now, f"{width}px: on the lot now, with SCOUT's building value: {now}")
+        m = pg.evaluate("ProForma._state().model()")
+        check(m["land"] >= 301000 and m["land"] >= 262000, f"{width}px: the house is never priced as bare land: {m['land']}")
+        check(m["clear"] > m["a"]["demo"] > 0 and m["a"]["abate"] > 0, f"{width}px: clearing costs counted: {m['clear']}")
+        clr = pg.text_content(".pf__clr")
+        check("Tearing down" in clr and "Asbestos" in clr, f"{width}px: clearing costs listed: {clr[:200]}")
+        pg.fill("#pf-pay", "250000")
+        pg.dispatch_event("#pf-pay", "change")
+        be = pg.text_content(".pf__be")
+        m2 = pg.evaluate("ProForma._state().model()")
+        check(m2["land"] == 250000 and (("$250,000" in be) if m2["maxLand"] > 0 else "free" in be), f"{width}px: the offer gets an answer: {be}")
+        pg.click("[data-mode=own]")
+        two = pg.text_content(".pf__two")
+        mo = pg.evaluate("ProForma._state().model()")
+        check("new cash" in two and mo["cash"] and mo["closing"] == 0 and mo["cash"]["margin"] > mo["margin"], f"{width}px: an owner sees two answers: {two[:200]}")
+        pg.click("[data-mode=keep]")
+        mk = pg.evaluate("ProForma._state().model()")
+        lk = pg.evaluate("ProForma._state().lot")
+        check(mk["kept"] > 0 and mk["a"]["demo"] == 0 and lk["P"]["lotSqFt"] < lk["base"]["lotSqFt"], f"{width}px: keeping the house: no teardown, less lot, its value counted")
+        pg.click("[data-pin-opt=best]")
+        pg.wait_for_selector(".pf__cmp2")
+        check("keeping the building" in pg.text_content(".pf__cmp2 thead"), f"{width}px: a pinned design remembers the house was kept")
+        if os.environ.get("SHOTS"):
+            pg.click(".pf__back [data-tab-go]"); pg.click("[data-mode=buy]"); pg.locator("#card").screenshot(path=f"/tmp/f-buy-{width}.png")
+        over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+        check(over <= 1, f"{width}px: step F scrolls sideways by {over}px")
+        check(not errs, f"{width}px step F: {errs}")
         pg.close()
 
     # Issue 320, step B: this week's rates and the city's fee map fail to load; the card still works, and says so.

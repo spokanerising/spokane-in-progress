@@ -6,6 +6,7 @@
 - Washington condo rules: warranty and enclosure tests, and the most a condo could pay for insurance (step D)
 - step E: the wider search and its locks, the bad and good tests, the verdict (all words occur), and what flips it
 - step F: sales tax on construction, excise tax on sales, MFTE set-asides, fees and start date
+- step F: lots with a building: the property's price, clearing costs, an owner's two answers, keeping the building
 - it never changes the scenario it is given."""
 import json, os, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -266,6 +267,40 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   check(x.exFrom - (x.P0 + x.C) === 12 - doneAt.getUTCMonth(), `MFTE starts the January after completion: ${x.exFrom} vs done ${x.P0 + x.C}`);
   const golden = E.evaluate(S({ prog: "mfte12" }), { snap: Object.assign({}, snap, { D: Object.assign({}, snap.D, { mfte: undefined }) }), site: ctx.site });
   check(golden.exFrom === null && golden.margin !== x.margin, "without the MFTE details the old rule still runs (the frozen numbers)");
+}
+
+// 11. Step F: a lot with a building on it.
+{
+  const I = RAW.improved;
+  const snap = E.snapshot({ proforma: RAW, rates, market: null, benefits: null }, "2026-12-13");
+  const P = { id: "h", fam: "r2", floors: 3, footprintSqFt: 3500, floorAreaSqFt: 10500, lotSqFt: 7000, landValue: 68000 };
+  const p = Object.assign({}, P, { bldgSqFt: 1420, bldgHomes: 1, bldgUse: "Single Unit", salePrice: 301000, saleYear: 2021 });
+  check(E.building(Object.assign({}, P, { bldgSqFt: 120 })) === null && E.building(P) === null, "a shed or bare lot is priced as land, as before");
+  const base = { P, B: E.building(p), mode: "buy", mfte: null, qct: false, tif: "South", tifMapped: true, zip: null };
+  const at = (mode) => ({ snap, site: E.lotMode(base, mode) });
+  const S = (c, o) => E.settle(Object.assign({ type: "town", tenure: "sell", prog: "market", size: 1400, units: 6, floors: 3, ov: {}, park: { per: null, count: null, where: "surface" } }, o || {}), c);
+  const cb = at("buy"), b = E.evaluate(S(cb), cb);
+  const grown = Math.round(301000 * Math.pow(1 + I.priceGrowth, 5) / 1000) * 1000;
+  check(b.land === Math.max(Math.round((68000 + 1420 * I.bldgPerSqFt) / 1000) * 1000, grown), `the property starts at the sale grown 4% a year or land plus an estimate for the building: ${b.land}`);
+  const ns = { snap, site: E.lotMode(Object.assign({}, base, { B: E.building(Object.assign({}, p, { salePrice: null })) }), "buy") };
+  check(E.evaluate(S(ns), ns).land === Math.round((68000 + 1420 * I.bldgPerSqFt) / 1000) * 1000, "no sale on record: the land plus an estimate for the building, never the land alone");
+  check(b.a.demo === 14200 && b.a.abate === Math.max(I.abateMin, 1420 * I.abatePerSqFt) && b.a.reloc === I.relocPerHome, "teardown, asbestos (year unknown, so assumed) and a tenant move");
+  check(close(b.clear, b.land * I.closing + b.a.demo + b.a.abate + b.a.reloc + b.a.oldRent * I.emptyMonths, 1e-12), "clearing costs add up, closing included");
+  const b0 = E.evaluate(S(cb, { ov: { demo: 0, abate: 0, reloc: 0, empty: 0, closeRate: 0 } }), cb);
+  check(b0.margin > b.margin && b.tdc - b0.tdc > b.clear, "clearing costs lower the margin and are counted once, plus interest");
+  if (b.maxLand > 0) { const again = E.evaluate(S(cb, { ov: { land: b.maxLand } }), cb); check(Math.abs(again.margin - b.a.margin) < 1e-3, "the most it could pay is for the whole property, after clearing it"); }
+  const p1980 = E.evaluate(S({ snap, site: E.lotMode(Object.assign({}, base, { B: E.building(Object.assign({}, p, { built: 1995 })) }), "buy") }), { snap, site: E.lotMode(Object.assign({}, base, { B: E.building(Object.assign({}, p, { built: 1995 })) }), "buy") });
+  check(p1980.a.abate === 0, "no asbestos allowance for a building known to be from 1980 or later");
+  const sh = { snap, site: E.lotMode(Object.assign({}, base, { B: E.building(Object.assign({}, p, { bldgHomes: 0, bldgUse: "Retail" })) }), "buy") }, shm = E.evaluate(S(sh), sh);
+  check(shm.a.reloc === 0 && shm.lostRent === 0 && shm.a.demo > 0, "a shop: teardown, but no tenant moves or lost home rent");
+  const co = at("own"), o = E.evaluate(S(co), co);
+  check(o.closing === 0 && o.land === b.land && close(o.cash.profit, o.profit + o.land, 1e-12) && close(o.cash.margin, (o.profit + o.land) / (o.tdc - o.land), 1e-12), "an owner pays no closing, and sees the cash answer beside the full one");
+  const ck = at("keep"), k = E.evaluate(S(ck), ck);
+  check(ck.site.P.lotSqFt < 7000 && ck.site.P.lotSqFt >= 7000 * 0.4 && ck.site.P.keptSqFt >= 2500, `keeping the house takes part of the lot: ${ck.site.P.lotSqFt}`);
+  check(k.a.demo === 0 && k.a.abate === 0 && k.lostRent === 0 && k.kept > 0, "keeping it: no teardown, and its rent's value is counted");
+  check(E.lotMode(ck.site, "buy").P.lotSqFt === 7000, "switching back gives the whole lot");
+  const vac = { snap, site: { P, B: null, mode: null, mfte: null, qct: false, tif: "South", tifMapped: true, zip: null } }, v = E.evaluate(S(vac), vac);
+  check(v.land === 68000 && v.clear === 0 && v.cash === null, "a vacant lot is unchanged");
 }
 
 console.log(JSON.stringify(out));

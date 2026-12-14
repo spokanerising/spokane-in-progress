@@ -80,8 +80,42 @@
     const mf = featureAt(layers.mfte, mid), tf = featureAt(layers.tifs, mid), zp = featureAt(layers.zips, mid);
     const mapped = tf && snap.D.trafficFeePerHome.areas[(tf.properties || {}).area];
     const P = { id: p.id, fam: p.fam, limitFt: p.limitFt, floors: p.floors, footprintSqFt: p.footprintSqFt, floorAreaSqFt: p.floorAreaSqFt, lotSqFt: p.lotSqFt, landValue: p.landValue };
-    return { P, mfte: mf ? (mf.properties || {}).area : null, qct: !!featureAt(layers.qct, mid), tif: mapped ? tf.properties.area : tifArea(p.fam, mid), tifMapped: !!mapped,
+    const B = building(p);
+    return { P, B, mode: B ? "buy" : null, mfte: mf ? (mf.properties || {}).area : null, qct: !!featureAt(layers.qct, mid), tif: mapped ? tf.properties.area : tifArea(p.fam, mid), tifMapped: !!mapped,
       zip: zp ? String((zp.properties || {}).zip) : null, layers: { mfte: !!layers.mfte, qct: !!layers.qct, tifs: !!layers.tifs, zips: !!layers.zips } };
+  }
+
+  // ---- a lot with a building on it (issue 320, step F) ----------------------------------------
+  // What stands on the lot (capacity.py): floor area from the building footprints and their lidar heights,
+  // homes from the assessor's use, and the last sale. The county's map services carry no building value or
+  // year built, so those are left out unless given. Without floor area, the lot is priced as land, as before.
+  function building(p) {
+    const sq = p.bldgSqFt || 0;
+    if (sq < 200) return null;
+    return { sqft: sq, homes: p.bldgHomes == null ? 1 : p.bldgHomes, use: p.bldgUse || null, built: p.built || null, value: p.bldgValue || null,
+      total: p.bldgTotal || null, sale: p.salePrice ? { price: p.salePrice, year: p.saleYear || null } : null, cover: p.coverToday || 0 };
+  }
+  // "buy" (the default), "own" (already the owner: no purchase, but the property's value still counts), or
+  // "keep" (buy it, keep the building and build on the rest of the lot). Keeping it takes the building's
+  // footprint and as much again for its yard, at least 2,500 sq. ft. and at most 60% of the lot.
+  function lotMode(s, mode) {
+    if (!s.B) return s;
+    const out = Object.assign({}, s, { mode }), P = s.P;
+    if (mode !== "keep") return Object.assign(out, { P: s.base || P, base: undefined });
+    const base = s.base || P, lot = base.lotSqFt || 0;
+    const foot = s.B.cover ? s.B.cover * lot : s.B.sqft / 1.3;
+    const keep = Math.min(0.6 * lot, Math.max(2500, 2 * foot)), f = lot ? (lot - keep) / lot : 0;
+    out.base = base;
+    out.P = Object.assign({}, base, { lotSqFt: Math.round(lot - keep), footprintSqFt: Math.round((base.footprintSqFt || 0) * f), floorAreaSqFt: Math.round((base.floorAreaSqFt || 0) * f), keptSqFt: Math.round(keep) });
+    return out;
+  }
+  // What the whole property would sell for today: the last sale grown with home prices, or the land plus
+  // an estimate for the building if that is higher. Never the land alone when a building stands on it.
+  function propertyPrice(ctx) {
+    const s = ctx.site, B = s.B, P = s.base || s.P, I = ctx.snap.D.improved, now = Number((ctx.snap.today || "").slice(0, 4)) || null;
+    const assessed = B.total || (P.landValue || 0) + (B.value != null ? B.value : B.sqft * I.bldgPerSqFt);   // total: SCOUT's market total, when the card has fetched it
+    const grown = B.sale && B.sale.year && now ? B.sale.price * Math.pow(1 + I.priceGrowth, Math.max(0, now - B.sale.year)) : 0;
+    return Math.round(Math.max(assessed, grown) / 1000) * 1000;
   }
 
   // ---- what the lot allows (the Atlas's own envelope) ---------------------------------------
@@ -152,8 +186,17 @@
   }
   function defaults(sc, ctx) {
     const D = ctx.snap.D, P = ctx.site.P, t = typeOf(ctx, sc.type), u = sc.units, d = D.defaults, r = D.rates, R = ctx.snap.rents;
+    const B = ctx.site.B, I = D.improved, mode = ctx.site.mode;
+    const lot = B && I ? (() => {
+      const keep = mode === "keep", oldRent = (ctx.snap.market && ctx.snap.market.city && ctx.snap.market.city.rent) || I.oldRent;
+      return { land: propertyPrice(ctx), closeRate: mode === "own" ? 0 : I.closing,
+        demo: keep ? 0 : Math.round(B.sqft * I.demoPerSqFt / 100) * 100,
+        abate: keep || (B.built && B.built >= I.abateBefore) ? 0 : Math.max(I.abateMin, Math.round(B.sqft * I.abatePerSqFt / 100) * 100),
+        reloc: keep ? 0 : B.homes * I.relocPerHome, oldRent: Math.round(oldRent / 5) * 5, empty: keep ? 0 : I.emptyMonths };
+    })() : null;
     return {
-      land: P.landValue || Math.round((P.lotSqFt || 0) * (D.landPerLotSqFt[P.fam] || 12) / 1000) * 1000,
+      ...(lot || {}),
+      ...(lot ? {} : { land: P.landValue || Math.round((P.lotSqFt || 0) * (D.landPerLotSqFt[P.fam] || 12) / 1000) * 1000 }),
       cost: t.cost, soft: d.soft, permits: permitFee(D, u * sc.size / t.eff * (sc.ov.cost || t.cost)),
       tif: Math.round(D.trafficFeePerHome.areas[ctx.site.tif][sc.floors >= 3 ? 1 : 0] * u),
       hookups: (D.hookups.find(([n]) => u <= n) || D.hookups[D.hookups.length - 1])[1],
@@ -319,10 +362,18 @@
     const afford = M && sc.prog === "mfte12" ? Math.ceil(share * units - 1e-9) / units : share;   // MFTE set-asides are whole homes
     const capRent = (sc.prog === "lihtc" ? D.affordableRentPerSqFt.lihtc60 : D.affordableRentPerSqFt.mfte80) * sc.size;
     const rentHome = a.rentHome * (1 - afford) + Math.min(a.rentHome, capRent) * afford;
-    const budget = land + hard + park + soft + fees;
+    const B = ctx.site.B, mode = ctx.site.mode, homesNow = B ? B.homes : 0;
+    // Clearing the lot: closing on the purchase, tearing down, asbestos and lead, helping tenants move, and
+    // the rent lost while the building sits empty. Keeping the building costs none of that, and its value
+    // (what its rent is worth, after costs and tax) stays with the owner.
+    const closing = B ? land * (a.closeRate || 0) : 0, lostRent = B ? homesNow * (a.oldRent || 0) * (a.empty || 0) : 0;
+    const clear = B ? closing + (a.demo || 0) + (a.abate || 0) + (a.reloc || 0) + lostRent : 0;
+    const kept = B && mode === "keep" ? Math.max(0, homesNow * ((a.oldRent || 0) * 12 * (1 - a.vac) - a.opex)) / (a.cap + a.tax) : 0;
+    const budget = land + clear + hard + park + soft + fees;
     const done = P0 + C, months = done + L + (rent ? holdYrs * 12 : 0);
     const spend = new Array(months + 1).fill(0);
-    spend[0] += land;
+    spend[0] += land + closing;
+    spend[P0] += clear - closing;   // the building comes down at the end of planning
     for (let m = 1; m <= P0; m++) spend[m] += soft * 0.4 / P0;
     for (let m = P0 + 1; m <= done; m++) spend[m] += (hard + park + soft * 0.6 + fees) / C;
     const eqNeed = budget * (1 - a.ltc);
@@ -370,10 +421,13 @@
       flows[months] += exit * 0.98 - (T ? reet(exit, addMonths(ctx.snap.today || T.reet[0].from, months), T) : 0) - loan;
     }
     else if (loan > 0) { short = loan; put(months, loan); loan = 0; }   // sales fell short of the loan: investors pay off the rest
-    const tdc = budget + interest + holding, worth = rent ? value + credits : sales, profit = worth - tdc;
+    const tdc = budget + interest + holding, worth = (rent ? value + credits : sales) + kept, profit = worth - tdc;
+    // An owner pays nothing for the property, so there are two answers: one counts what they give up by not
+    // selling it (the margin above), and one counts only the new cash they put in.
+    const cash = B && mode === "own" ? { profit: profit + land, spend: tdc - land, margin: tdc > land ? (profit + land) / (tdc - land) : null } : null;
     const back = flows.reduce((s, f, i) => s + (f > 0 || i > done + L ? f : 0), 0);
     return {
-      t, a, rent, units, gfa, used: gfa / (ctx.site.P.floorAreaSqFt || 1), hard, park, pk, wa, legal, stax, setAside: Math.round(afford * units), exFrom, soft, fees, land, interest, holding, tdc, value, sales, credits, worth,
+      t, a, rent, units, gfa, used: gfa / (ctx.site.P.floorAreaSqFt || 1), hard, park, pk, wa, legal, stax, clear, closing, lostRent, kept, cash, setAside: Math.round(afford * units), exFrom, soft, fees, land, interest, holding, tdc, value, sales, credits, worth,
       noi: mfteYrs ? noiEx : noiFull, profit, margin: profit / tdc, yoc: (mfteYrs ? noiEx : noiFull) / tdc,
       P0, C, L, holdYrs, eqIn, back, mult: back / eqIn, irr: irr(flows), peakLoan, short,
     };
@@ -584,7 +638,7 @@
     };
   }
 
-  const E = { snapshot, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
+  const E = { snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
   if (typeof module !== "undefined" && module.exports) module.exports = E;
   else root.ProFormaEngine = E;
 })(this);
