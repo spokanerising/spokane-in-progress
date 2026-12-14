@@ -97,7 +97,7 @@
     return `<div class="pf__verdict ${tone}${small ? " is-small" : ""}">
       <p class="pf__vk">${short ? `Can’t be built as drawn <span>${short} parking ${short === 1 ? "space" : "spaces"} short; these numbers count the ${m.pk.have} that fit</span>` : `${good ? "Pencils" : "Doesn’t pencil"} <span>against a ${pct(m.a.margin)} target</span>`}</p>
       <p class="pf__big"><strong>${head}</strong></p>
-      ${small ? "" : `<p class="pf__vs">${m.maxLand > 0 ? `It could pay up to <strong>${usd(m.maxLand)}</strong> for the land, which we put at ${usd(m.land)}.` : `It falls short even if the land were free.`}</p>`}
+      ${small ? "" : `<p class="pf__vs">${m.maxLand > 0 ? `It could pay up to <strong>${usd(m.maxLand)}</strong> for ${landWord()}, which we put at ${usd(m.land)}.` : `It falls short even if ${landWord()} were free.`}</p>`}
     </div>`;
   }
   // ---- step E: the answer, its range, and what would flip it -----------------------------------
@@ -139,7 +139,7 @@
       <p class="pf__vk">${title ? `${title} · ` : ""}${word} <span>${sub}</span></p>
       ${title ? `<h3 class="pf__ansh">${esc(describe(asOpt(sc, m)).head)}: ${esc(describe(asOpt(sc, m)).rest)}</h3>` : ""}
       <div class="pf__figs"><div><b>${pct(m.margin, 1)}</b><span>profit on cost (${m.profit >= 0 ? usd(m.profit) : `a loss of ${usd(-m.profit)}`})</span></div>
-        <div><b>${m.maxLand > 0 ? usd(m.maxLand) : "Nothing"}</b><span>the most it could pay for land${m.maxLand > 0 ? `; we put it at ${usd(m.land)}` : ", even free land falls short"}</span></div></div>
+        <div><b>${m.maxLand > 0 ? usd(m.maxLand) : "Nothing"}</b><span>the most it could pay for ${landWord()}${m.maxLand > 0 ? `; we put it at ${usd(m.land)}` : `, even if it were free`}</span></div></div>
       ${rangeHtml(m, s)}
       ${extra || ""}
       <p class="pf__why"><b>What would change it.</b> ${flipText(sc, m)}</p>
@@ -156,12 +156,61 @@
     return `<p class="pf__why"><b>Why it leads.</b> It beats ${esc(describe(r).rest.replace(/^/, "the version with "))} (${pct(r.margin, 1)}): ${reason}.</p>`;
   }
 
+  // ---- lots with a building on them (issue 320, step F) ---------------------------------------------
+  const landWord = () => (lot && lot.B ? "the property" : "the land");
+  const MODES = [["buy", "buying it"], ["own", "already the owner"], ["keep", "keeping the building"]];
+  function setMode(k) {
+    lot = E.lotMode(lot, k);
+    if (k === "own") delete st.ov.land;   // an owner's figure is what the property would sell for: ours, unless they change it
+    settle(); WI = null;
+  }
+  function lotHtml(m) {
+    const B = lot && lot.B;
+    if (!B) return "";
+    const P = lot.base || lot.P, a = m.a, homes = B.homes > 1 ? `, with ${B.homes} homes` : "";
+    const what = `${B.sqft ? `A ${n0(B.sqft)} sq. ft. building` : "A building"}${B.built ? ` built in ${B.built}` : ""}${homes}.`;
+    const figs = [[P.landValue, "assessed land"], [B.value, "assessed building"], ...(B.sale ? [[B.sale.price, `last sale${B.sale.year ? `, ${B.sale.year}` : ""}`]] : [])].filter(([v]) => v);
+    const modes = `<p class="pf__mode">You are${MODES.map(([k, l]) => ` <button type="button" class="pf__qb${k === lot.mode ? " is-on" : ""}" data-mode="${k}" aria-pressed="${k === lot.mode}">${l}</button>`).join("")}</p>`;
+    let ask = "";
+    if (lot.mode === "own") {
+      const c = m.cash;
+      ask = `<p class="pf__note">You won’t pay for the property, but it isn’t free: you could sell it for about <b>${usd(m.land)}</b> instead (<button type="button" class="pf__qb" data-tab-go="a">change</button>). So there are two answers.</p>
+        <div class="pf__two"><div><p class="pf__lbl">Counting what you give up</p><b>${pct(m.margin, 1)}</b><p>profit on cost, with the property at ${usd(m.land)}. This is how a lender or buyer would see it.</p></div>
+          <div><p class="pf__lbl">On the new cash you put in</p><b>${c && c.margin != null ? pct(c.margin, 1) : "–"}</b><p>${c ? `${c.profit >= 0 ? `${usd(c.profit)} profit` : `a loss of ${usd(-c.profit)}`} on ${usd(c.spend)} of new spending, because the property’s value is already yours.` : ""}</p></div></div>`;
+    } else {
+      const gap = m.maxLand - m.land;
+      const be = m.maxLand > 0 ? `${lot.mode === "keep" ? "Keeping the building, this design" : "This design"} could pay up to <b>${usd(m.maxLand)}</b> for the property${m.clear > 0 ? `, after <b>${usd(m.clear - m.closing)}</b> to clear it` : ""}. At ${usd(m.land)} ${gap >= 0 ? `there’s <b>${usd(gap)}</b> to spare` : `you’d pay <span class="pf__dn">${usd(-gap)} too much</span>`}.`
+        : `Even if the property were free, this design falls short of the target${m.clear > 0 ? ` once it pays ${usd(m.clear - m.closing)} to clear the lot` : ""}.`;
+      ask = `<div class="pf__pay"><p class="pf__lbl"><label for="pf-pay">What would you pay for the whole property?</label></p>
+          <span class="pf__inw"><span class="pf__u">$</span><input class="pf__in pf__in--pay" id="pf-pay" type="number" inputmode="numeric" data-ov="land" value="${Math.round(a.land)}" step="1000"></span>
+          <p class="pf__be">${be}</p>
+          ${"land" in st.ov ? "" : `<p class="pf__note">We start from ${B.sale && B.sale.year ? `the ${B.sale.year} sale, grown 4% a year, or the assessed total if that’s higher` : "the assessed land and building"}. A building that earns rent is never priced as bare land.</p>`}</div>
+        ${lot.mode === "keep" ? `<p class="pf__note">The building keeps about ${n0(lot.P.keptSqFt)} sq. ft. of the lot; new homes go on the other ${n0(lot.P.lotSqFt)}. Its rent, about ${usd(a.oldRent)} a month a home, is worth about <b>${usd(m.kept)}</b> to you, counted with the new homes’ value.</p>` : ""}`;
+    }
+    return `<div class="pf__now"><p class="pf__lbl">On the lot now</p><p class="pf__nows">${what}</p>
+      <div class="pf__trio">${figs.map(([v, l]) => `<div><b>${usd(v)}</b><span>${l}</span></div>`).join("")}</div></div>${modes}${ask}`;
+  }
+  function clearHtml(m) {
+    if (!lot || !lot.B) return "";
+    const a = m.a, B = lot.B, rows = [];
+    if (lot.mode !== "own") rows.push(["Closing on the purchase", `${pct(a.closeRate, 1)} of the price`, m.closing]);
+    if (lot.mode !== "keep") {
+      rows.push(["Tearing down the building", B.sqft ? `${n0(B.sqft)} sq. ft. × ${usd(a.demo / B.sqft)}, hauling included` : "", a.demo]);
+      if (a.abate) rows.push(["Asbestos and lead check and removal", `Built before ${D.improved.abateBefore}, so we assume some`, a.abate]);
+      rows.push(["Helping tenants move", `${B.homes} ${B.homes === 1 ? "home" : "homes"}; empty? Set it to zero in See the math`, a.reloc]);
+      rows.push(["Rent lost once tenants leave", `${a.empty} months × ${usd(a.oldRent)}${B.homes > 1 ? ` × ${B.homes} homes` : ""}`, m.lostRent]);
+    }
+    if (!rows.length) return "";
+    return `<div class="pf__clear"><p class="pf__lbl">Getting the lot ready</p><table class="pf__clr">${rows.map(([l, d, v]) => `<tr><td>${l}${d ? `<small>${d}</small>` : ""}</td><td>${usd(v)}</td></tr>`).join("")}
+      ${rows.length > 1 ? `<tr class="pf__clrt"><td>Total</td><td>${usd(m.clear)}</td></tr>` : ""}</table></div>`;
+  }
+
   // ---- step E: Find what pencils ------------------------------------------------------------------
   let FOUND = null, FOUNDKEY = "";
   const locks = { units: null, park: null, tenure: null };   // park: null until the reader sets parking, then locked by default
   function found() {
     const parkLocked = locks.park == null ? E.parking(st, ctx()).set : locks.park;
-    const key = JSON.stringify([lot && lot.P.id, st.ov, st.park, locks, parkLocked]);
+    const key = JSON.stringify([lot && lot.P.id, lot && lot.mode, st.ov, st.park, locks, parkLocked]);
     if (key !== FOUNDKEY) { FOUND = E.pick(E.search(st, ctx(), { units: locks.units, park: parkLocked, tenure: locks.tenure })); FOUNDKEY = key; }
     return { r: FOUND, parkLocked };
   }
@@ -174,7 +223,7 @@
     const q = `<p class="pf__q">Searching with <button type="button" class="pf__qb" data-lock="units">${locks.units ? `exactly ${locks.units} homes` : "any number of homes"}</button>${lk(locks.units)},
       ${k.set ? `<button type="button" class="pf__qb" data-lock="park">${st.type === "town" ? "your parking" : st.park.count != null ? `${st.park.count} parking spaces` : `${perTxt(st.park.per)} parking spaces a home`}</button>${lk(parkLocked)}` : `<button type="button" class="pf__qb" data-tab-go="p">no parking set</button>`},
       <button type="button" class="pf__qb" data-lock="tenure">${locks.tenure === "rent" ? "renting only" : locks.tenure === "sell" ? "selling only" : "rent or sell"}</button>${lk(locks.tenure)},
-      a ${pct(goal)} target and ${usd(a.land)} for the land (<button type="button" class="pf__qb" data-tab-go="a">change</button>). Best of ${r.tested} designs tested.</p>`;
+      a ${pct(goal)} target and ${usd(a.land)} for ${landWord()} (<button type="button" class="pf__qb" data-tab-go="a">change</button>). Best of ${r.tested} designs tested.</p>`;
     const alt = (lbl, o, note, i) => {
       const d = describe(o);
       return `<div class="pf__alt"><p class="pf__lbl">${lbl}</p><div><p class="pf__altn">${esc(d.head)}</p><p class="pf__altd">${esc(d.rest)}. ${note}</p></div>
@@ -183,8 +232,9 @@
     };
     const shortBy = (o) => o.margin < goal ? ` About ${usd((goal - o.margin) * o.tdc)} short of the target.` : "";
     const cm = r.cond && E.compare(r.cond.scenario, ctx());
-    return `${q}
+    return `${lotHtml(bm)}${q}
       ${answerHtml(b.scenario, bm, "Best fit", whyLeads(b, r.runner))}
+      ${clearHtml(bm)}
       <div class="pf__acts"><button type="button" class="pf__btn" data-show="best">Edit this building</button><button type="button" class="pf__link" data-pin-opt="best">Pin to compare</button><button type="button" class="pf__link" data-math="best">See the math</button></div>
       <div class="pf__alts">
         ${r.runner ? alt("Runner-up", r.runner, `The same kind of building, done another way.${shortBy(r.runner)}`, "runner") : ""}
@@ -230,13 +280,16 @@
 
   const PINS = [];   // up to three designs on this lot, each a whole scenario
   function pin(sc) {
-    const key = JSON.stringify([sc.type, sc.tenure, sc.prog, sc.units, sc.size, sc.floors, sc.park, sc.ov]);
+    const key = JSON.stringify([lot.mode, sc.type, sc.tenure, sc.prog, sc.units, sc.size, sc.floors, sc.park, sc.ov]);
     if (PINS.some((p) => p.key === key)) return;
     if (PINS.length >= 3) PINS.shift();
-    PINS.push({ key, sc: JSON.parse(JSON.stringify(sc)) });
+    PINS.push({ key, sc: JSON.parse(JSON.stringify(sc)), mode: lot.mode });
   }
   function cmpRows() {
-    return PINS.map((p) => { const m = E.evaluate(p.sc, ctx()), s = E.stress(p.sc, ctx()); return { sc: p.sc, m, s, v: E.verdict(p.sc, ctx(), m, s), d: describe(asOpt(p.sc, m)) }; });
+    return PINS.map((p) => {   // each pin keeps the lot as it was when pinned: bought, owned, or kept
+      const c = { snap: SNAP, site: E.lotMode(lot, p.mode) }, m = E.evaluate(p.sc, c), s = E.stress(p.sc, c);
+      return { sc: p.sc, mode: p.mode, m, s, v: E.verdict(p.sc, c, m, s), d: describe(asOpt(p.sc, m)) };
+    });
   }
   function cmpHtml() {
     const R = cmpRows();
@@ -251,7 +304,7 @@
       ["Homes and parking", (r) => cell(r, `${r.m.units} of ${n0(r.sc.size)} sq. ft.`, false, false, r.m.pk.have ? `${r.m.pk.have} ${WHERE_SHORT[r.m.pk.where] || ""} ${r.m.pk.have === 1 ? "space" : "spaces"}${r.m.pk.short ? `, ${r.m.pk.short} short` : ""}` : "no parking")],
       ["Total cost", (r) => cell(r, usd(r.m.tdc), false, false, `${usd(r.m.tdc / r.m.units)} a home`)],
       ["Value or sales", (r) => cell(r, usd(r.m.worth), false, false, r.m.rent ? "value once leased" : "sales, after costs")],
-      ["Most it could pay for land", (r) => cell(r, r.m.maxLand > 0 ? usd(r.m.maxLand) : "Nothing", true, r.m.maxLand === b.land, r.m.maxLand < r.m.land ? `below the ${usd(r.m.land)} we assume` : "")],
+      [`Most it could pay for ${landWord()}`, (r) => cell(r, r.m.maxLand > 0 ? usd(r.m.maxLand) : "Nothing", true, r.m.maxLand === b.land, r.m.maxLand < r.m.land ? `below the ${usd(r.m.land)} we assume` : "")],
       ["Investors’ cash in", (r) => cell(r, usd(r.m.eqIn), false, r.m.eqIn === b.eq, r.m.irr != null && r.m.back > r.m.eqIn ? `about ${pct(r.m.irr)} a year` : "")],
       ["Time to finish", (r) => cell(r, `${r.m.P0 + r.m.C + r.m.L} months`, false, r.m.P0 + r.m.C + r.m.L === b.mo, r.m.rent ? `then ${r.m.holdYrs} years owning` : "including sales")],
       ["Needed before an offer", (r) => `<td>${r.v === "needs" ? `<span class="pf__flag">${COND[r.m.cond][0]}</span>` : r.m.rent ? "Local rent comparables" : "Local sale prices"}</td>`],
@@ -260,7 +313,7 @@
     return `<div class="pf__ctop"><p class="pf__back"><button type="button" class="pf__link" data-tab-go="${BACK}">← Back</button></p><p><button type="button" class="pf__link" data-csv>Export CSV</button></p></div>
       <h3 class="pf__h pf__h--adv">Compare designs</h3>
       <p class="pf__q">${R.length} pinned, up to 3. The same land price, rates and assumptions for each.</p>
-      <div class="pf__cmpw"><table class="pf__cmp2"><thead><tr><th></th>${R.map((r, i) => `<th scope="col"><span class="pf__lbl">Design ${i + 1}</span><span class="pf__cmpn">${esc(r.d.head)}</span><small>${esc(r.d.rest)}</small></th>`).join("")}</tr></thead>
+      <div class="pf__cmpw"><table class="pf__cmp2"><thead><tr><th></th>${R.map((r, i) => `<th scope="col"><span class="pf__lbl">Design ${i + 1}</span><span class="pf__cmpn">${esc(r.d.head)}</span><small>${esc(r.d.rest)}${lot.B ? `; ${{ buy: "tearing it down", own: "already owned", keep: "keeping the building" }[r.mode]}` : ""}</small></th>`).join("")}</tr></thead>
         <tbody>${rows.map(([l, f]) => `<tr><th scope="row">${l}</th>${R.map((r, i) => f(r, i)).join("")}</tr>`).join("")}</tbody></table></div>
       <p class="atlas__fine">Underlined: the best on that row among designs we can price. Every design gets the same tests for things going badly or well.</p>`;
   }
@@ -429,7 +482,7 @@
       : `Investors put in ${usd(m.eqIn)} and get back ${usd(m.back)} over ${(span / 12).toFixed(1)} years${m.irr == null ? "" : `, a return of about <strong>${pct(m.irr)}</strong> a year`}.`;
     const sale = rent && m.back > 0 ? ` That includes selling the building after ${m.holdYrs} years, at a cap rate ${pct(a.exit, 2)} higher than today’s.` : "";
     const nOv = Object.keys(st.ov).length;
-    return `
+    return `${lotHtml(m)}
       <section class="pf__sec pf__sec--first"><h3 class="pf__h"><span>1</span>What to build</h3>
         <div class="pf__chips" role="group" aria-label="Building">${fit.map((x) => `<button type="button" class="pf__chip" data-type="${x.id}" aria-pressed="${x.id === st.type}">${x.name}</button>`).join("")}</div>
         <p class="pf__what"><b>${t.name}.</b> ${esc(t.what)}</p>
@@ -523,6 +576,8 @@
   // [key, label, unit, step, source, rent/sell only]
   const FIELDS = [
     ["The site", [["units", "Homes", "", 1, "site"], ["size", "Average home", "sq. ft.", 10, "site"], ["floors", "Floors", "", 1, "site"], ["land", "Land price", "$", 1000, "land"]]],
+    ["The building there now", [["closeRate", "Closing on the purchase", "% of price", 0.5, "closing"], ["demo", "Tearing it down", "$", 100, "demo"], ["abate", "Asbestos and lead", "$", 100, "abate"],
+      ["reloc", "Helping tenants move", "$", 100, "reloc"], ["oldRent", "Its rent today", "$ a month a home", 5, "oldrent"], ["empty", "Months empty before it comes down", "months", 1, "oldrent"]]],
     ["Building costs", [["cost", "Building cost", "$ a sq. ft.", 1, "cost"], ["soft", "Design, engineering, and legal", "% of building", 0.5, "soft"],
       ["salesTax", "Sales tax on construction", "%", 0.1, "salestax"], ["permits", "Building permit and plan review", "$", 100, "permits"], ["tif", "Traffic impact fees", "$", 100, "tif"], ["hookups", "Water and sewer hookups", "$", 100, "gfc"]]],
     ["Income", [["rentHome", "Rent", "$ a month a home", 5, "rent", "rent"], ["vac", "Vacancy", "%", 0.5, "vac", "rent"], ["opex", "Upkeep, insurance, management", "$ a home a year", 50, "opex", "rent"],
@@ -536,7 +591,7 @@
     ["Timeline and return", [["predev", "Design and permits", "months", 1, "predev"], ["build", "Construction", "months", 1, "time"], ["lease", "Lease-up or sales", "months", 1, "lease"],
       ["hold", "Sell after", "years", 1, "hold", "rent"], ["growth", "Rent growth", "% a year", 0.1, "growth", "rent"], ["exit", "Cap rate rise by the sale", "points", 0.05, "exit", "rent"], ["margin", "Profit needed", "% of cost", 0.5, "margin"]]],
   ];
-  const isPct = (k) => ["salesTax", "soft", "vac", "tax", "cap", "sellCost", "ltc", "rate", "perm", "growth", "exit", "margin"].includes(k);
+  const isPct = (k) => ["closeRate", "salesTax", "soft", "vac", "tax", "cap", "sellCost", "ltc", "rate", "perm", "growth", "exit", "margin"].includes(k);
   function advHtml() {
     settle();
     const b = bounds(), d = defaults(), a = A(), m = model(), rent = m.rent;
@@ -549,6 +604,8 @@
         return `<tr><th scope="row"><label for="pf-${k}">${label}</label></th><td><span class="pf__inw"><input class="pf__in" id="pf-${k}" type="number" inputmode="numeric" data-site="${k}" value="${st[k]}" min="${lo}" max="${hi}" step="${step}"${lo === hi ? " disabled" : ""}><span class="pf__u">${unit}</span></span>
           <span class="pf__src">${lo === hi ? "Set by the building type and the lot" : `This lot allows ${n0(lo)}–${n0(hi)}`}</span></td></tr>`;
       }
+      if (k === "land" && lot.B) { label = lot.mode === "own" ? "What the property would sell for" : "Price of the whole property"; src = "price"; }
+      if (k === "empty" && lot.mode === "keep") return "";
       const mine = k in st.ov;
       return `<tr class="${mine ? "is-mine" : ""}"><th scope="row"><label for="pf-${k}">${label}</label></th><td><span class="pf__inw"><input class="pf__in" id="pf-${k}" type="number" inputmode="decimal" data-ov="${k}" value="${show(k, a[k])}" step="${step}"><span class="pf__u">${unit}</span></span>
         ${mine ? `<span class="pf__src"><b class="pf__tier pf__tier--mine">Yours</b> Ours is ${fmt(k, unit, d[k])}. <button type="button" class="pf__link" data-reset="${k}">Undo</button></span>` : tag(src)}</td></tr>`;
@@ -561,12 +618,15 @@
       ...(rent ? [["Net operating income", `${usd(m.noi)} a year`], ["Value when leased", usd(m.value)], ["Yield on cost", pct(m.yoc, 1)]] : [["Sales, after costs", usd(m.sales)]]),
       ...(m.credits ? [["Tax-credit equity", usd(m.credits)]] : []),
       ["Investors", `${usd(m.eqIn)} in; ${usd(Math.max(0, m.back))} back${m.irr != null && m.back > m.eqIn ? `; ${pct(m.irr, 1)} a year` : ""}`],
-      ["Most it could pay for land", m.maxLand > 0 ? usd(m.maxLand) : "Nothing"],
+      [`Most it could pay for ${landWord()}`, m.maxLand > 0 ? usd(m.maxLand) : "Nothing"],
+      ...(m.clear ? [["Getting the lot ready", usd(m.clear)]] : []),
+      ...(m.kept ? [["The building you keep is worth", usd(m.kept)]] : []),
+      ...(m.cash ? [["On the new cash you put in", `${usd(m.cash.profit)} on ${usd(m.cash.spend)}${m.cash.margin != null ? `, ${pct(m.cash.margin, 1)}` : ""}`]] : []),
     ];
     return `
       <div class="pf__pin">${verdict(m, true)}<p class="pf__pinsub">${optName({ id: st.type, name: m.t.name, units: st.units, tenure: st.tenure, prog: st.prog })}</p></div>
       <p class="pf__intro">Type over any number. Yours are marked, and every tab uses them, the recommendation included. The site’s numbers can’t go past what the lot allows.${nOv ? ` <button type="button" class="pf__link" data-reset="*">Undo all ${nOv}</button>` : ""}</p>
-      ${FIELDS.map(([h, rows]) => `<h3 class="pf__h pf__h--adv">${h}</h3><table class="pf__adv"><tbody>${rows.map(row).join("")}</tbody></table>`).join("")}
+      ${FIELDS.filter(([, rows]) => rows.some(([k]) => k in a || k in st)).map(([h, rows]) => `<h3 class="pf__h pf__h--adv">${h}</h3><table class="pf__adv"><tbody>${rows.filter(([k]) => k in a || k in st).map(row).join("")}</tbody></table>`).join("")}
       <h3 class="pf__h pf__h--adv">Results</h3>
       <table class="atlas__rules pf__res"><tbody>${res.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join("")}</tbody></table>
       <p class="atlas__fine">Loan rates as of ${new Date(D.rates.asOf + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }).replace(/^(Jan|Feb|Aug|Sep|Oct|Nov|Dec) /, "$1. ").replace(/^Sep\./, "Sept.")}: SOFR ${pct(D.rates.sofr, 2)}, 10-year Treasury ${pct(D.rates.t10, 2)}. ${lot.mfte === "STIA" ? "In the Targeted Investment Area for MFTE." : lot.mfte ? "In the Affordable Housing Emphasis Area for MFTE." : "Outside the MFTE areas."} ${lot.qct ? "In a Qualified Census Tract (30% more tax credits)." : "Not in a Qualified Census Tract."}</p>`;
@@ -594,6 +654,7 @@
       if (k === "tenure") locks.tenure = locks.tenure === null ? "rent" : locks.tenure === "rent" ? "sell" : null;
       draw();
     }));
+    body.querySelectorAll("[data-mode]").forEach((x) => x.addEventListener("click", () => { setMode(x.dataset.mode); draw(); }));
     body.querySelectorAll("[data-wi]").forEach((x) => x.addEventListener("click", () => { WI = x.dataset.wi && WI !== x.dataset.wi ? x.dataset.wi : null; draw(); }));
     body.querySelectorAll("[data-wi-keep]").forEach((x) => x.addEventListener("click", () => { const sc = wiScenario(WI); st.units = sc.units; st.ov = sc.ov; WI = null; settle(); draw(); }));
     body.querySelectorAll("[data-load]").forEach((x) => x.addEventListener("click", () => { load(PINS[+x.dataset.load].sc); setTab("p"); }));

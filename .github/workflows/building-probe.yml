@@ -1,0 +1,26 @@
+name: Building data probe
+
+# Lists which county map layers describe the building on a lot (value, size,
+# year built), for the Atlas pro forma (issue 320, step F). Changes nothing.
+# Answers are on the run's Summary page.
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - tools/building_probe.py
+      - .github/workflows/building-probe.yml
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python3 tools/building_probe.py
