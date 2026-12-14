@@ -146,7 +146,7 @@
    "source": "Zillow Research: ZORI and ZHVI by ZIP code",
    "status": "proxy",
    "unit": "ratio",
-   "warning": "applied to a county survey figure; a county-to-city bridge is still to come (issue 336, calibration)",
+   "warning": "applied to a county survey figure until Zillow's county index loads (market.py)",
    "what": "ZIP code rent adjustment: Zillow's rent index for the ZIP over the city's (capped 0.7 to 1.5)"
   },
   "sale.condo": {
