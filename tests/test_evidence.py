@@ -102,7 +102,7 @@ for r in reg["rows"]:
     check(m, r["items"])
     seen += range(int(m[1]), int(m[2] or m[1]) + 1)
 check(sorted(seen) == list(range(1, 101)), f"items 1 to 100, once each ({len(seen)})")
-check(not any(r["state"] == "validated" for r in reg["rows"]), "nothing claims validated yet")
+check(all(r.get("checks") and all(c.startswith("check.") for c in r["checks"]) for r in reg["rows"] if r["state"] == "validated"), "a validated row names the holdout test behind it")
 check(all(any(I.get(e, {}).get("status") == "observed" for e in r["evidence"]) for r in reg["rows"] if r["state"] == "calibrated"), "a calibrated row names observed evidence")
 
 print(f"test_evidence: {ok} checks passed")
