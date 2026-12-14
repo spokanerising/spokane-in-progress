@@ -60,6 +60,16 @@ def down(body):
     raise OSError("down")
 lot_site.time.sleep = lambda s: None
 check(lot_site.sample([[0, 0]], post=down) == [None] and len(fails) == 3, "a service that's down is tried three times, then left out")
+calls = []
+def busy(body):   # turns away the first three asks (the whole first pass), then answers
+    calls.append(1)
+    if len(calls) <= 3:
+        raise OSError("busy")
+    return post(body)
+heights = iter([100.0, 101.0, 102.2, 99.5, 100.4])
+rec3 = {}
+lot_site.ground([(rec3, ring, centre)], capacity.to_deg, capacity.inside, post=busy, workers=1)
+check(rec3.get("groundFallFt") == round((102.2 - 99.5) / FT, 1), f"requests turned away are asked again later ({rec3}, {len(calls)} asks)")
 
 # Tiles keep a measured zero.
 packed = capacity.pack({"id": 1, "ring": [(-117.4, 47.6), (-117.39, 47.6), (-117.39, 47.61)], "sidewalkGapFt": 0, "groundFallFt": 0.0, "coverToday": 0}, (-117.41, 47.59))
