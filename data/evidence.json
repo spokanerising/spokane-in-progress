@@ -61,6 +61,51 @@
    "value": 0.0723,
    "what": "30-year fixed mortgage rate"
   },
+  "check.newHomes": {
+   "better": true,
+   "holdout": [
+    "2025-12-09",
+    "2026-12-09"
+   ],
+   "model": {
+    "absError": 0.087,
+    "bias": 0.015,
+    "inBand": null,
+    "n": 47
+   },
+   "observed": "2026-12-09",
+   "plain": {
+    "absError": 0.088,
+    "bias": 0.014,
+    "inBand": null,
+    "n": 47
+   },
+   "ratio": 0.999,
+   "ratioFrom": 29,
+   "source": "Spokane County Assessor, OpenData/Property sales layers",
+   "status": "observed",
+   "what": "Holdout test: new homes in the last 12 months, nearby median plain vs. times the earlier new-home ratio"
+  },
+  "check.sales": {
+   "absError": 0.158,
+   "bias": -0.016,
+   "fits": "the nearby-median benchmark the card shows for houses",
+   "holdout": [
+    "2025-12-09",
+    "2026-12-09"
+   ],
+   "inBand": 0.49,
+   "n": 3801,
+   "notFor": "any one home: the error is typical across the city, and county records carry no size",
+   "observed": "2026-12-09",
+   "source": "Spokane County Assessor, OpenData/Property sales layers",
+   "status": "observed",
+   "train": [
+    "2024-12-09",
+    "2025-12-09"
+   ],
+   "what": "Holdout test: last 12 months of house sales, predicted from the 12 months before"
+  },
   "income": {
    "geo": "City of Spokane",
    "moe": 3152,
@@ -138,16 +183,17 @@
    "what": "Rent, three-bedroom apartments, carried over from two-bedroom"
   },
   "rent.zip": {
-   "fits": "all rentals Zillow tracks (houses and apartments, all ages)",
-   "geo": "ZIP codes vs. City of Spokane",
+   "city": 1562,
+   "county": 1487,
+   "fits": "all rentals Zillow tracks (houses and apartments, all ages), on a county-wide survey figure",
+   "geo": "ZIP codes vs. Spokane County",
    "n": 21,
-   "notFor": "a county survey baseline without a county-to-city bridge",
+   "notFor": "new buildings specifically: the index mixes ages and kinds of home",
    "observed": "2026-10",
-   "source": "Zillow Research: ZORI and ZHVI by ZIP code",
+   "source": "Zillow Research: ZORI and ZHVI by ZIP code; county index",
    "status": "proxy",
    "unit": "ratio",
-   "warning": "applied to a county survey figure until Zillow's county index loads (market.py)",
-   "what": "ZIP code rent adjustment: Zillow's rent index for the ZIP over the city's (capped 0.7 to 1.5)"
+   "what": "ZIP code rent adjustment: Zillow's rent index for the ZIP over Spokane County's (capped 0.7 to 1.5)"
   },
   "sale.condo": {
    "geo": "City of Spokane and its edge",
