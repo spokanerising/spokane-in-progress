@@ -1,40 +1,21 @@
-"""One-time probe (issue 336, step 5b), round 2: fields and a sample near one lot for the city layers
-that show missing sidewalks, water, sewer and storm mains, streets, flood zones and contours."""
+"""One-time probe (issue 336, step 5b), round 3: can GitHub sample ground heights from USGS 3DEP, many points per request?"""
 import json
+import time
 import urllib.parse
 import urllib.request
 
 UA = {"User-Agent": "spokane-in-progress (projects.spokanerising.com)"}
-S = "https://services.spokanegis.org/arcgis/rest/services"
-LAYERS = {"missing sidewalks": f"{S}/Planning/PedestrianPlan/MapServer/6",
-          "water main": f"{S}/PublicData/Water_WM_Dynamic/MapServer/26",
-          "sewer gravity main": f"{S}/PublicData/Sewer_WM_Dynamic/MapServer/9",
-          "storm gravity main": f"{S}/PublicData/Sewer_WM_Dynamic/MapServer/24",
-          "city street": f"{S}/PublicData/Streets_WM_Dynamic/MapServer/5",
-          "pavement age": f"{S}/PublicData/Streets_WM_Dynamic/MapServer/4",
-          "flood": f"{S}/PublicData/Environment_WM_Dynamic/MapServer/3",
-          "contour": f"{S}/Public/MapSpokane_WM_Dynamic/MapServer/66"}
-LOT = (-117.3881, 47.6466)   # a South Hill test lot
-
-
-def get(url, params=None):
-    q = dict(params or {}, f="json")
-    req = urllib.request.Request(url + "?" + urllib.parse.urlencode(q), headers=UA)
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.loads(r.read().decode("utf-8"))
-
-
-for name, url in LAYERS.items():
+URL = "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/getSamples"
+pts = [[-117.3881 + i * 0.00005, 47.6466 + j * 0.00005] for i in range(20) for j in range(25)]   # 500 points
+for n in (5, 100, 500):
+    geom = json.dumps({"points": pts[:n], "spatialReference": {"wkid": 4326}})
+    body = urllib.parse.urlencode({"geometry": geom, "geometryType": "esriGeometryMultipoint", "returnFirstValueOnly": "true", "f": "json"}).encode()
+    t = time.time()
     try:
-        meta = get(url)
-        fields = [(f["name"], f.get("type", "").replace("esriFieldType", "")) for f in meta.get("fields") or []]
-        print(f"== {name}: {meta.get('name')} ({meta.get('geometryType')}), maxRecordCount {meta.get('maxRecordCount')}")
-        print("   fields:", fields)
-        n = get(url + "/query", {"where": "1=1", "returnCountOnly": "true"})
-        print("   count:", n.get("count"))
-        near = get(url + "/query", {"geometry": f"{LOT[0]},{LOT[1]}", "geometryType": "esriGeometryPoint", "inSR": 4326,
-                                    "distance": 60, "units": "esriSRUnit_Meter", "outFields": "*", "returnGeometry": "false", "resultRecordCount": 4})
-        for ft in near.get("features") or []:
-            print("   near:", json.dumps(ft.get("attributes"))[:400])
+        req = urllib.request.Request(URL, data=body, headers=UA)
+        with urllib.request.urlopen(req, timeout=90) as r:
+            d = json.loads(r.read().decode())
+        s = d.get("samples") or []
+        print(n, "points:", len(s), "samples in", round(time.time() - t, 1), "s; first", s[:2] if s else d)
     except Exception as e:  # noqa: BLE001
-        print("FAIL", name, e)
+        print(n, "FAIL", e)
