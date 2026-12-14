@@ -15,7 +15,7 @@
   const days = (a, b) => (Date.parse(b) - Date.parse(a)) / 864e5;
   const months = (ym, today) => { const [y, m] = ym.split("-").map(Number), [ty, tm] = today.split("-").map(Number); return (ty - y) * 12 + tm - m; };
   // How old a figure may get before we say so: rates refresh weekly, Zillow monthly (a month or two behind).
-  const STALE = { rates: 21, market: 4, growth: 4 };
+  const STALE = { rates: 21, market: 4, growth: 4, sales: 120, income: 900 };
 
   function rentTrend(b) {   // Zillow's city rent index (benefits.py): yearly change over 5 and 10 years
     const rows = (b && b.rentMonthly && b.rentMonthly.rows) || [];
@@ -37,13 +37,20 @@
     const rents = rentTrend(files.benefits);
     const mkMonth = mk && mk.month ? Object.values(mk.month).sort()[0] : null;
     const uw = uwRents(files.uw);
+    const sl = files.sales && Array.isArray(files.sales.sales) && files.sales.to ? files.sales : null;
+    const bf = files.buyers || {}, mo = bf.mortgage && bf.mortgage.rate > 0.01 && bf.mortgage.rate < 0.2 && bf.mortgage.week ? bf.mortgage : null;
+    const inc = bf.income && Array.isArray(bf.income.brackets) && bf.income.households > 0 ? bf.income : null;
     const prov = {
+      sales: { live: !!sl, observed: sl ? sl.to : null, stale: !sl || days(sl.to, today) > STALE.sales },
+      mortgage: { live: !!mo, observed: mo ? mo.week : null, stale: !mo || days(mo.week, today) > STALE.rates },
+      income: { live: !!inc, observed: inc ? String(inc.year) : null, stale: !inc || days(`${inc.year}-12-31`, today) > STALE.income },
       uw: { live: !!uw, observed: uw ? uw.observed : null, stale: !uw || today > uw.staleAfter },
       rates: { live, observed: rates.asOf, fetched: live ? r.fetched || null : null, stale: days(rates.asOf, today) > STALE.rates },
       market: { live: !!mk, observed: mkMonth, fetched: mk ? mk.fetched || null : null, stale: !mkMonth || months(mkMonth, today) > STALE.market },
       growth: { live: !!(rents && rents.five != null), observed: rents ? rents.month : null, stale: !rents || months(rents.month, today) > STALE.growth },
     };
-    return { D: Object.assign({}, D0, { rates }), market: mk, rents, prov, today, uw };
+    return { D: Object.assign({}, D0, { rates }), market: mk, rents, prov, today, uw,
+      sales: sl ? { from: sl.from, to: sl.to, newSince: sl.newSince, rows: sl.sales } : null, mortgage: mo, income: inc };
   }
   // uw_rents.py's file: the newest quarter's Spokane County rents and vacancy for one- and two-bedroom apartments.
   function uwRents(f) {
@@ -89,7 +96,7 @@
     const mapped = tf && snap.D.trafficFeePerHome.areas[(tf.properties || {}).area];
     const P = { id: p.id, fam: p.fam, limitFt: p.limitFt, floors: p.floors, footprintSqFt: p.footprintSqFt, floorAreaSqFt: p.floorAreaSqFt, lotSqFt: p.lotSqFt, landValue: p.landValue };
     const B = building(p), tr = featureAt(layers.tracts, mid), tp = tr ? tr.properties || {} : null;
-    return { P, B, mode: B ? "buy" : null, mfte: mf ? (mf.properties || {}).area : null, qct: !!featureAt(layers.qct, mid), tif: mapped ? tf.properties.area : tifArea(p.fam, mid), tifMapped: !!mapped,
+    return { P, B, ll: mid, mode: B ? "buy" : null, mfte: mf ? (mf.properties || {}).area : null, qct: !!featureAt(layers.qct, mid), tif: mapped ? tf.properties.area : tifArea(p.fam, mid), tifMapped: !!mapped,
       zip: zp ? String((zp.properties || {}).zip) : null,
       tract: tp ? { geoid: tp.geoid, name: tp.name, carsRent: tp.carsRent, carsRentMoe: tp.carsRentMoe, carsOwn: tp.carsOwn, carsOwnMoe: tp.carsOwnMoe } : null,
       layers: { mfte: !!layers.mfte, qct: !!layers.qct, tifs: !!layers.tifs, zips: !!layers.zips, tracts: !!layers.tracts } };
@@ -620,6 +627,74 @@
     return out;
   }
 
+  // ---- who could buy (issue 336, step 3) ------------------------------------------------------
+  // Sales the county recorded in the last 12 months within a radius of the lot (sales.py): by kind, the count and,
+  // with enough of them, the median and middle half. "new": homes matched to a permit since 2021.
+  const quant = (xs, q) => { const a = xs.slice().sort((x, y) => x - y), i = (a.length - 1) * q, lo = Math.floor(i); return a[lo] + (a[Math.min(lo + 1, a.length - 1)] - a[lo]) * (i - lo); };
+  function nearby(ctx, miles) {
+    const S = ctx.snap.sales, ll = ctx.site && ctx.site.ll, B = ctx.snap.D.buyers || {};
+    if (!S || !ll) return null;
+    const r = miles ?? B.radiusMi ?? 0.5, min = B.minSales ?? 5, kx = 69.05 * Math.cos(ll[1] * Math.PI / 180);
+    const got = { h: [], s: [], c: [], n: [] };
+    for (const [x, y, price, kind, , isNew] of S.rows) {
+      if (Math.hypot((x - ll[0]) * kx, (y - ll[1]) * 69.05) > r) continue;
+      if (got[kind]) got[kind].push(price);
+      if (isNew) got.n.push(price);
+    }
+    const sum = (xs) => ({ n: xs.length, ...(xs.length >= min ? { lo: Math.round(quant(xs, 0.25) / 1000) * 1000, med: Math.round(quant(xs, 0.5) / 1000) * 1000, hi: Math.round(quant(xs, 0.75) / 1000) * 1000 } : {}) });
+    return { miles: r, from: S.from, to: S.to, newSince: S.newSince, house: sum(got.h), small: sum(got.s), condo: sum(got.c), new: sum(got.n) };
+  }
+  // The sale price a home must fetch for the design to meet a profit target; null if 4x today's doesn't.
+  function priceNeeded(sc, ctx, goal) {
+    const a = assumptions(sc, ctx), at = (p) => model(sc, ctx, Object.assign({}, a, { saleHome: p })).margin;
+    let lo = 0, hi = Math.max(50000, a.saleHome) * 4;
+    if (at(hi) < goal) return null;
+    for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (at(mid) < goal) lo = mid; else hi = mid; }
+    return Math.ceil(hi / 1000) * 1000;
+  }
+  function buyerRate(ctx) {
+    const M = ctx.snap.mortgage, B = ctx.snap.D.buyers || {}, R = ctx.snap.D.rates;
+    return M ? { rate: M.rate, week: M.week, live: true } : { rate: Math.round((R.t10 + (B.rateSpread ?? 0.017)) * 1e4) / 1e4, week: R.asOf, live: false };
+  }
+  const homeDues = (sc, ctx) => (sc.tenure === "sell" && sc.type !== "town" ? (ctx.snap.D.buyers || {}).condoDues || 0 : 0);
+  // A buyer's month at a price: 30-year loan, property tax, insurance, mortgage insurance under 20% down, dues;
+  // the income that takes at the housing share, and the cash at closing. A budget comparison, not loan approval.
+  function buyerCost(price, ctx, o) {
+    const B = ctx.snap.D.buyers || {}, d = (o && o.down) ?? B.down ?? 0.1, rr = buyerRate(ctx), r = rr.rate / 12, n = 360;
+    const loan = price * (1 - d), pi = r > 0 ? loan * r / (1 - Math.pow(1 + r, -n)) : loan / n;
+    const tax = price * ((o && o.tax) ?? ctx.snap.D.defaults.tax) / 12, ins = B.insurance || 0, pmi = d < 0.2 ? loan * (B.pmi || 0) / 12 : 0, dues = (o && o.dues) || 0;
+    const month = pi + tax + ins + pmi + dues;
+    return { price, down: d, rate: rr.rate, rateLive: rr.live, week: rr.week, loan, pi, tax, ins, pmi, dues, month, income: month * 12 / (B.share || 0.3), cash: price * (d + (B.closing || 0)) };
+  }
+  // The city's households earning at least this much (ACS B19001), spread evenly within each bracket and over
+  // $200,000 to $400,000 in the open top one. null without the file.
+  function households(income, ctx) {
+    const I = ctx.snap.income;
+    if (!I) return null;
+    let n = 0;
+    for (const [lo, hi0, c] of I.brackets) {
+      const hi = hi0 ?? lo * 2;
+      n += income <= lo ? c : income < hi ? c * (hi - income) / (hi - lo) : 0;
+    }
+    return { count: n, total: I.households, share: n / I.households, year: I.year };
+  }
+  // For one design: what it must sell (or rent) for to meet the target, the nearby evidence, and who could pay it.
+  function buyers(sc, ctx, o) {
+    const a = assumptions(sc, ctx), goal = (o && o.goal) ?? a.margin, B = ctx.snap.D.buyers || {}, near = nearby(ctx);
+    if (sc.tenure === "rent") {
+      const need = rentNeeded(sc, ctx, goal), base = ctx.snap.uw && sc.units > 0 ? mixRent(groups(sc, ctx)).rentHome : null;
+      const income = need ? need * 12 / (B.share || 0.3) : null;
+      return { tenure: "rent", need, evidence: base, evidenceKind: base ? "survey" : null, gap: need && base ? need / base - 1 : null, income, who: income ? households(income, ctx) : null };
+    }
+    const need = priceNeeded(sc, ctx, goal), kind = sc.type === "town" ? "house" : "condo", ev = near && near[kind];
+    const med = ev && ev.med ? ev.med : null, dues = homeDues(sc, ctx);
+    const cost = need ? buyerCost(need, ctx, { down: o && o.down, dues }) : null;
+    const base = med ? buyerCost(med, ctx, { down: o && o.down, dues: kind === "condo" ? dues : 0 }) : null;
+    return { tenure: "sell", need, near, evidenceKind: kind, evidence: med, gap: need && med ? need / med - 1 : null, cost, income: cost ? cost.income : null,
+      who: cost ? households(cost.income, ctx) : null, base, baseWho: base ? households(base.income, ctx) : null,
+      above: need && ev && ev.hi ? need > ev.hi : null, share: ev && ev.n ? sc.units / ev.n : null };
+  }
+
   // Cars nearby (issue 336, step 2): homes by vehicles available in the lot's Census tract (ACS B25044, via layers.py),
   // renters for a rental, owners for a sale. For this building's homes: the expected cars and a 90% range that adds
   // how much a small group of households varies to the survey's own margin on the tract's average.
@@ -782,7 +857,7 @@
     };
   }
 
-  const E = { mix, groups, mixRent, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
+  const E = { mix, groups, mixRent, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
   if (typeof module !== "undefined" && module.exports) module.exports = E;
   else root.ProFormaEngine = E;
 })(this);

@@ -348,3 +348,35 @@
 .pk__say { margin: 10px 0 0; padding: 10px 12px; background: var(--paper-2); color: var(--ink-2); line-height: 1.45; }
 .pk__say b { color: var(--ink); }
 .pk__res + .pk__row { margin-top: 12px; }
+/* Who could buy it (issue 336, step 3) */
+.by__lab { margin: 14px 0 6px; font-size: var(--fs-xs); font-weight: 600; text-transform: uppercase; letter-spacing: var(--ls-caps); color: var(--muted); }
+.by__lab:first-of-type { margin-top: 4px; }
+.by__say { margin: 0 0 6px; color: var(--ink-2); line-height: 1.45; }
+.by__say strong { color: var(--ink); }
+.by__fine { margin: 6px 0 0; font-size: var(--fs-xs); color: var(--muted); }
+.by__t { width: 100%; border-collapse: collapse; font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
+.by__t th { padding: 0 0 5px 8px; vertical-align: bottom; font-weight: 600; text-transform: uppercase; letter-spacing: var(--ls-caps); color: var(--muted); text-align: right; border-bottom: 1px solid var(--ink); }
+.by__t td { padding: 6px 0 6px 8px; text-align: right; vertical-align: top; border-bottom: 1px solid var(--rule); color: var(--ink); }
+.by__t th:first-child, .by__t td:first-child { padding-left: 0; text-align: left; }
+.by__t td:first-child { color: var(--ink-2); }
+.by__t em { display: block; font-style: normal; color: var(--muted); }
+.by__t tr.is-mine > * { background: var(--paper-2); }
+.by__t + .pf__src { display: block; margin-top: 4px; }
+.pf__mut { color: var(--muted); }
+.by__neg { color: var(--verdict-bad); }
+.by__kv { width: 100%; border-collapse: collapse; font-size: var(--fs-xs); margin-top: 4px; font-variant-numeric: tabular-nums; }
+.by__kv td { padding: 5px 0; border-bottom: 1px solid var(--rule); text-align: right; color: var(--ink); }
+.by__kv td:first-child { text-align: left; color: var(--ink-2); }
+.by__kv tr.is-tot td { border-bottom: 0; border-top: 1px solid var(--ink); font-weight: 600; color: var(--ink); }
+.by__kv + .by__say { margin-top: 8px; }
+.pf__by .pf__src { display: block; margin-top: 4px; }
+.by__bar { margin: 6px 0 0; }
+.by__bl { position: relative; height: 16px; font-size: var(--fs-2xs); color: var(--muted); }
+.by__bl span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.by__bl .is-need { color: var(--ink); }
+.by__track { position: relative; height: 20px; }
+.by__rng { position: absolute; top: 6px; height: 8px; background: var(--rule); }
+.by__med { position: absolute; top: 1px; width: 2px; height: 18px; margin-left: -1px; background: var(--ink-2); }
+.by__dot { position: absolute; top: 5px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--verdict-bad); }
+.by__box { margin: 12px 0 0; padding: 10px 12px; background: var(--paper-2); font-size: var(--fs-xs); color: var(--ink-2); }
+.by__box p { margin: 0; } .by__box strong { color: var(--ink); }

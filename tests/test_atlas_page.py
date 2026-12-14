@@ -42,6 +42,8 @@ json.dump({"zip": {"99203": {"rent": 1600, "condo": 300000, "value": 400000}}, "
            "month": {"rent": "2026-10", "condo": "2026-10", "value": "2026-10"}, "newHome": {"price": 463972, "month": "2026-09"}},
           open(os.path.join(site, "data", "market.json"), "w"))
 shutil.copy(os.path.join(HERE, "fixtures", "uw-rents.json"), os.path.join(site, "data", "uw-rents.json"))   # uw_rents.py: rents by bedroom (issue 336)
+for f in ("sales.json", "buyers.json"):   # sales.py: county sales nearby, the mortgage rate, and incomes (issue 336, step 3)
+    shutil.copy(os.path.join(HERE, "fixtures", f), os.path.join(site, "data", f))
 _box = lambda x0, y0, x1, y1, props: {"type": "Feature", "properties": props, "geometry": {"type": "Polygon", "coordinates": [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]]}}
 json.dump({"type": "FeatureCollection", "features": [_box(-117.45, 47.60, -117.30, 47.655, {"area": "South"})]}, open(os.path.join(site, "layers", "impact-fees.geojson"), "w"))
 json.dump({"type": "FeatureCollection", "features": [_box(-117.45, 47.60, -117.30, 47.655, {"zip": "99203"})]}, open(os.path.join(site, "layers", "zips.geojson"), "w"))
@@ -552,6 +554,45 @@ with sync_playwright() as pw:
         pg.close()
 
     # Issue 320, step B: this week's rates and the city's fee map fail to load; the card still works, and says so.
+    # Issue 336, step 3: who could buy it. Nearby sales by kind, the price needed, a buyer's month, the share of
+    # households who could pay it, and designs compared, all from the engine.
+    for width in (1280, 390):
+        pg = b.new_page(viewport={"width": width, "height": 900})
+        errs = []
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+        wire(pg, site)
+        pg.goto(SITE + LOT)
+        pg.wait_for_function(READY, timeout=30000)
+        pg.wait_for_selector(".pf__tabs [data-tab=p]")
+        pg.click(".pf__tabs [data-tab=p]")
+        pg.click(".pf__chip[data-type=town]")
+        pg.click(".pf__seg2 [data-ten=sell]")
+        pg.wait_for_selector(".pf__by")
+        by = pg.evaluate("(() => { const s = ProForma._state(); return ProFormaEngine.buyers(s.st, { snap: s.snap, site: s.lot }, { down: 0.1 }); })()")
+        txt = pg.inner_text(".pf__by")
+        h = by["near"]["house"]
+        check(h["n"] >= 100 and h["med"] and f"${h['med']:,}" in txt and by["near"]["new"]["n"] == 1 and by["near"]["condo"]["n"] == 0, f"{width}px: nearby sales by kind: {by['near']}")
+        check(by["need"] and f"${by['need']:,}" in txt and f"{round(abs(by['gap']) * 100)}% more" in txt, f"{width}px: the price needed and the gap: {by['need']} {by['gap']}")
+        m = pg.evaluate("(() => { const s = ProForma._state(); return ProFormaEngine.evaluate(Object.assign({}, s.st, { ov: Object.assign({}, s.st.ov, { saleHome: %d }) }), { snap: s.snap, site: s.lot }).margin; })()" % by["need"])
+        check(m >= pg.evaluate("ProForma._state().model().a.margin") - 1e-9, f"{width}px: at the price needed, the design meets the target ({m})")
+        c = by["cost"]
+        check("7.23%" in txt and f"${round(c['month']):,}" in txt and f"{round(by['who']['share'] * 100)}%" in txt, f"{width}px: a buyer's month and who could pay it: {round(c['month'])}")
+        pg.click("[data-bdown='0.2']")
+        txt2 = pg.inner_text(".pf__by")
+        check("Mortgage insurance" not in txt2 and "Mortgage insurance" in txt, f"{width}px: 20% down drops mortgage insurance")
+        check(pg.locator(".by__cmp tbody tr").count() >= 2 and pg.locator(".by__cmp tr.is-mine").count() == 1, f"{width}px: designs compared, yours marked")
+        if os.environ.get("SHOTS"):
+            for i, sel in enumerate((".pf__by .by__t", ".by__bar", ".by__kv", ".by__cmp")):
+                pg.locator(sel).first.screenshot(path=f"/tmp/by{i}-{width}.png")
+        pg.click(".pf__seg2 [data-ten=rent]")
+        bt = pg.text_content(".pf__by")
+        check("Rent needed" in bt and "rent it" in pg.text_content(".pf__by .pf__h").lower(), f"{width}px: a rental shows the rent needed: {bt[:300]}")
+        over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+        check(over <= 1, f"{width}px: who could buy scrolls sideways by {over}px")
+        check(not errs, f"{width}px who could buy: {errs}")
+        pg.close()
+
     os.remove(os.path.join(site, "data", "rates.json"))
     os.remove(os.path.join(site, "layers", "impact-fees.geojson"))
     pg = b.new_page(viewport={"width": 1280, "height": 860})

@@ -1,0 +1,281 @@
+"""Home sales and buyers for the Development Atlas (issue 336, step 3). Standard library only.
+
+  python3 sales.py --sales    data/sales.json: every sale the county recorded in the
+                              last 12 months inside the city's box, one row each
+                              [lng, lat, price, kind, date, new]. kind: "h" house,
+                              "s" two to four homes on a lot, "c" condo. A deed that
+                              covers several parcels has no price per home, so it is
+                              left out (a bulk sale), as are sales under $100,000.
+                              new = 1 when the sale matches a home permitted since
+                              2021: a project's own parcel, or within 20 m of a
+                              project or a new house, recorded after the permit.
+  python3 sales.py --buyers   data/buyers.json: the 30-year mortgage rate (Freddie
+                              Mac's weekly survey) and the city's households by
+                              income (Census ACS 1-year, B19001, with margins).
+
+Source: Spokane County Assessor, OpenData/Property sales layers (one per year). The
+county's records carry no home size or year built, so there is no price per square
+foot and "new" comes from our own permit records. Runs monthly on GitHub
+(market.yml). A source that fails keeps the last good file.
+"""
+import csv
+import io
+import json
+import math
+import os
+import re
+import sys
+import urllib.parse
+import urllib.request
+import zipfile
+from datetime import date, datetime, timedelta
+
+import net
+import parcel_facts
+import site_facts
+
+SALES_OUT = os.path.join("data", "sales.json")
+BUYERS_OUT = os.path.join("data", "buyers.json")
+BOX = (-117.53, 47.58, -117.30, 47.77)   # the city of Spokane and a little around it
+KIND = {"11": "h", "12": "s", "14": "c"}  # Washington land-use codes: one home, 2-4 homes, condominium
+MIN_PRICE = 100000
+NEW_SINCE = "2021-01-01"
+NEAR_M = 20
+UA = {"User-Agent": "spokane-in-progress (projects.spokanerising.com)"}
+PMMS = ["https://www.freddiemac.com/pmms/docs/PMMS_history.csv",
+        "https://www.freddiemac.com/pmms/docs/historicalweeklydata.xlsx"]
+KEY = os.environ.get("CENSUS_API_KEY", "").strip()
+B19001 = [(0, 10000), (10000, 15000), (15000, 20000), (20000, 25000), (25000, 30000), (30000, 35000), (35000, 40000),
+          (40000, 45000), (45000, 50000), (50000, 60000), (60000, 75000), (75000, 100000), (100000, 125000),
+          (125000, 150000), (150000, 200000), (200000, None)]
+
+
+def get(url, timeout=120):
+    with net.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
+        return r.read()
+
+
+# ---- sales ---------------------------------------------------------------------
+
+def centroid(geom):
+    """The average of the outer ring's corners: close enough to place a lot."""
+    rings = (geom or {}).get("rings") or []
+    if not rings or not rings[0]:
+        return None
+    ring = rings[0][:-1] if len(rings[0]) > 1 and rings[0][0] == rings[0][-1] else rings[0]
+    return [round(sum(p[0] for p in ring) / len(ring), 5), round(sum(p[1] for p in ring) / len(ring), 5)]
+
+
+def fetch_layer(layer, since, post=site_facts.post_json):
+    """Every sale in one yearly layer since a date, inside the box, page by page."""
+    out, offset = [], 0
+    while True:
+        page = post(f"{parcel_facts.OPEN_PROPERTY}/{layer}/query", {
+            "where": f"gross_sale_price > 0 AND document_date >= DATE '{since}'",
+            "geometry": ",".join(map(str, BOX)), "geometryType": "esriGeometryEnvelope", "inSR": "4326",
+            "spatialRel": "esriSpatialRelIntersects", "outFields": "Parcel,excise_nbr,gross_sale_price,prop_use_code,document_date",
+            "returnGeometry": "true", "outSR": "4326", "geometryPrecision": "5", "maxAllowableOffset": "0.0001",
+            "orderByFields": "OBJECTID", "resultOffset": str(offset), "resultRecordCount": "2000", "f": "json"}, timeout=120)
+        feats = page.get("features") or []
+        out += feats
+        if not feats or not page.get("exceededTransferLimit"):
+            return out
+        offset += len(feats)
+
+
+def tidy(features, since):
+    """Rows [lng, lat, price, kind, date] for single-parcel sales of homes; a deed (excise number)
+    listed on more than one parcel is a bulk sale and is left out."""
+    seen, by_deed = set(), {}
+    for f in features:
+        a = f.get("attributes") or {}
+        key = (str(a.get("excise_nbr") or "").strip(), str(a.get("Parcel") or "").strip())
+        if key in seen:   # the same parcel on the same deed, listed twice
+            continue
+        seen.add(key)
+        by_deed.setdefault(key[0] or f"?{key[1]}", []).append(f)
+    rows = []
+    for deed, fs in by_deed.items():
+        if len(fs) != 1:
+            continue
+        a, f = fs[0].get("attributes") or {}, fs[0]
+        kind, price, when = KIND.get(str(a.get("prop_use_code") or "").strip()), a.get("gross_sale_price"), parcel_facts.epoch_date(a.get("document_date"))
+        pt = centroid(f.get("geometry"))
+        if not kind or not isinstance(price, (int, float)) or price < MIN_PRICE or not when or when < since or not pt:
+            continue
+        rows.append([pt[0], pt[1], int(round(price)), kind, when, str(a.get("Parcel") or "").strip()])
+    return rows
+
+
+def metres(a, b):
+    dx = (a[0] - b[0]) * 111194.9 * math.cos(math.radians(47.66))
+    return math.hypot(dx, (a[1] - b[1]) * 111194.9)
+
+
+def permitted(projects, houses):
+    """Homes permitted since NEW_SINCE: ({parcel: first permit date}, [(lng, lat, date)])."""
+    parcels, points = {}, []
+    for p in projects:
+        dates = [x.get("opened") or x.get("issued") for x in p.get("permits") or [] if x.get("opened") or x.get("issued")]
+        first = min(dates) if dates else None
+        if not first or first < NEW_SINCE or (p.get("units") or 0) < 1:
+            continue
+        for pin in p.get("parcels") or ([p["parcelId"]] if p.get("parcelId") else []):
+            parcels[pin] = min(first, parcels.get(pin, first))
+        if p.get("lat") and p.get("lng"):
+            points.append((p["lng"], p["lat"], first))
+    for h in houses:
+        if h.get("kind") == "house" and (h.get("filed") or "") >= NEW_SINCE and h.get("lat") and h.get("lng"):
+            points.append((h["lng"], h["lat"], h["filed"]))
+    return parcels, points
+
+
+def mark_new(rows, parcels, points):
+    """Append 1 to a sale of a home permitted before it sold, else 0; drop the parcel number."""
+    out = []
+    for lng, lat, price, kind, when, pin in rows:
+        new = (pin in parcels and parcels[pin] <= when) or any(d <= when and metres((lng, lat), (x, y)) <= NEAR_M for x, y, d in points)
+        out.append([lng, lat, price, kind, when, 1 if new else 0])
+    return out
+
+
+def read_json(path, default):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return default
+
+
+def run_sales(today=None):
+    today = today or date.today()
+    since = (today - timedelta(days=365)).isoformat()
+    years = {str(today.year), str(today.year - 1)}
+    meta = site_facts.get_json(parcel_facts.OPEN_PROPERTY, {"f": "json"})
+    layers = [x["id"] for x in meta.get("layers") or [] if (x.get("name") or "").strip() in years and x.get("parentLayerId") is not None]
+    if not layers:
+        raise SystemExit("no sales layers for this year or last")
+    feats = []
+    for layer in layers:
+        feats += fetch_layer(layer, since)
+    rows = tidy(feats, since)
+    projects = read_json("projects.json", {}).get("projects", [])
+    houses = read_json("houses.json", {}).get("homes", [])
+    rows = mark_new(rows, *permitted(projects, houses))
+    if len(rows) < 1000:   # a city-wide year has several thousand; fewer means the service misbehaved
+        raise SystemExit(f"only {len(rows)} sales; keeping the last good file")
+    rows.sort(key=lambda r: (r[4], r[0], r[1]))
+    newest = max(r[4] for r in rows)
+    out = {"source": "Spokane County Assessor, OpenData/Property sales layers", "fetched": today.isoformat(),
+           "from": since, "to": newest, "minPrice": MIN_PRICE, "newSince": NEW_SINCE,
+           "kinds": {"h": "house", "s": "two to four homes on a lot", "c": "condo"},
+           "fields": ["lng", "lat", "price", "kind", "date", "new"], "sales": rows}
+    with open(SALES_OUT, "w", encoding="utf-8") as f:
+        json.dump(out, f, separators=(",", ":"))
+    print(f"{len(rows)} sales, {sum(r[5] for r in rows)} new, {since} to {newest}")
+
+
+# ---- buyers --------------------------------------------------------------------
+
+def excel_date(v):
+    return (datetime(1899, 12, 30) + timedelta(days=float(v))).date().isoformat()
+
+
+def pmms_csv(text):
+    """(rate as a share, week) from Freddie Mac's CSV: the newest row with a 30-year rate."""
+    rows = list(csv.reader(io.StringIO(text)))
+    head = [h.strip().lower() for h in rows[0]]
+    di = next(i for i, h in enumerate(head) if "date" in h)
+    ri = next(i for i, h in enumerate(head) if h in ("pmms30", "30yr", "30-yr frm") or "30" in h)
+    best = None
+    for r in rows[1:]:
+        try:
+            d = datetime.strptime(r[di].strip(), "%m/%d/%Y").date().isoformat() if "/" in r[di] else r[di].strip()[:10]
+            v = float(r[ri])
+        except (ValueError, IndexError):
+            continue
+        if not best or d > best[1]:
+            best = (round(v / 100, 5), d)
+    if not best:
+        raise ValueError("no rate in the CSV")
+    return best
+
+
+def pmms_xlsx(blob):
+    """(rate, week) from the workbook: the first sheet's newest row whose first cell is a date
+    and second a rate between 1% and 20%."""
+    z = zipfile.ZipFile(io.BytesIO(blob))
+    sheet = z.read("xl/worksheets/sheet1.xml").decode("utf-8")
+    best = None
+    for row in re.findall(r"<row[^>]*>(.*?)</row>", sheet, re.S):
+        cells = re.findall(r'<c r="([A-Z]+)\d+"[^>]*?(?:t="(\w+)")?[^>]*>(?:<f>.*?</f>)?<v>([^<]*)</v>', row, re.S)
+        vals = {col: (typ, v) for col, typ, v in cells}
+        a, b = vals.get("A"), vals.get("B")
+        if not a or not b or a[0] or b[0]:
+            continue
+        try:
+            d, v = float(a[1]), float(b[1])
+        except ValueError:
+            continue
+        if 20000 < d < 80000 and 1 < v < 20:
+            when = excel_date(d)
+            if not best or when > best[1]:
+                best = (round(v / 100, 5), when)
+    if not best:
+        raise ValueError("no rate in the workbook")
+    return best
+
+
+def mortgage_rate(fetch=get):
+    errors = []
+    for url in PMMS:
+        try:
+            blob = fetch(url)
+            rate, week = pmms_xlsx(blob) if url.endswith(".xlsx") else pmms_csv(blob.decode("utf-8", "replace"))
+            if 0.01 < rate < 0.2:
+                return {"rate": rate, "week": week, "source": "Freddie Mac Primary Mortgage Market Survey, 30-year fixed", "url": url}
+        except Exception as e:  # noqa: BLE001 - try the next form, then give up quietly
+            errors.append(f"{url}: {e}")
+    print("mortgage rate:", "; ".join(errors), file=sys.stderr)
+    return None
+
+
+def incomes(fetch=None, year=None):
+    """The city's households by income, B19001, from the newest ACS 1-year release that answers."""
+    fetch = fetch or (lambda url: json.loads(get(url, timeout=120).decode("utf-8")))
+    year = year or date.today().year - 1
+    for y in (year, year - 1, year - 2):
+        names = [f"B19001_{i:03d}{s}" for i in range(1, 18) for s in ("E", "M")]
+        q = {"get": ",".join(names), "for": "place:67000", "in": "state:53"}
+        if KEY:
+            q["key"] = KEY
+        try:
+            rows = fetch(f"https://api.census.gov/data/{y}/acs/acs1?" + urllib.parse.urlencode(q))
+        except Exception:  # noqa: BLE001 - not released yet: try the year before
+            continue
+        row = dict(zip(rows[0], rows[1]))
+        brackets = [[lo, hi, int(float(row[f"B19001_{i + 2:03d}E"])), int(float(row[f"B19001_{i + 2:03d}M"]))] for i, (lo, hi) in enumerate(B19001)]
+        return {"year": y, "geography": "City of Spokane", "table": "B19001", "survey": "ACS 1-year",
+                "households": int(float(row["B19001_001E"])), "householdsMoe": int(float(row["B19001_001M"])), "brackets": brackets}
+    return None
+
+
+def run_buyers(today=None):
+    today = today or date.today()
+    old = read_json(BUYERS_OUT, {})
+    rate, inc = mortgage_rate(), incomes()
+    out = {"fetched": today.isoformat(), "mortgage": rate or old.get("mortgage"), "income": inc or old.get("income")}
+    if not out["mortgage"] and not out["income"]:
+        raise SystemExit("no mortgage rate or incomes; keeping the last good file")
+    with open(BUYERS_OUT, "w", encoding="utf-8") as f:
+        json.dump(out, f, indent=1)
+    print(json.dumps({"mortgage": out["mortgage"], "households": (out["income"] or {}).get("households")}))
+
+
+if __name__ == "__main__":
+    if "--sales" in sys.argv:
+        run_sales()
+    if "--buyers" in sys.argv:
+        run_buyers()
+    if not {"--sales", "--buyers"} & set(sys.argv):
+        print(__doc__)
