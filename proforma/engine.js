@@ -91,7 +91,7 @@
   function building(p) {
     const v = p.bldgValue || 0, sq = p.bldgSqFt || 0;
     if (v < 10000 && sq < 200) return null;
-    return { value: v, sqft: sq, built: p.built || null, homes: Math.max(1, p.homes || 1), sale: p.salePrice ? { price: p.salePrice, year: p.saleYear || null } : null, cover: p.coverToday || 0 };
+    return { value: v, sqft: sq, built: p.built || null, homes: Math.max(1, p.bldgHomes || 1), sale: p.salePrice ? { price: p.salePrice, year: p.saleYear || null } : null, cover: p.coverToday || 0 };
   }
   // "buy" (the default), "own" (already the owner: no purchase, but the property's value still counts), or
   // "keep" (buy it, keep the building and build on the rest of the lot). Keeping it takes the building's

@@ -278,7 +278,7 @@
 .pf__mode .pf__qb.is-on { color: var(--ink); font-weight: 600; border-bottom: 2px solid var(--ink); }
 .pf__pay { margin: 0 0 12px; }
 .pf__pay .pf__inw { display: inline-flex; align-items: baseline; gap: 4px; border-bottom: 1px solid var(--ink-2); }
-.pf__in--pay { width: 9em; border: 0; background: none; font: 600 17px/1.3 var(--sans); color: var(--ink); }
+.pf__in--pay { width: 8em; padding: 2px 0 4px; text-align: left; border: 0; background: none; font: 600 17px/1.3 var(--sans); color: var(--ink); }
 .pf__be { margin: 8px 0 0; color: var(--ink-2); }
 .pf__be b, .pf__note b { color: var(--ink); font-weight: 600; }
 .pf__dn { color: var(--alert); font-weight: 600; }

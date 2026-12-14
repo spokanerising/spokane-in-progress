@@ -18,7 +18,8 @@ WORDS = ("impr", "bldg", "build", "year", "yr", "sq", "sf", "area", "value", "va
 
 def get(url, **q):
     q.setdefault("f", "json")
-    with urllib.request.urlopen(f"{url}?{urllib.parse.urlencode(q)}", timeout=40) as r:
+    req = urllib.request.Request(f"{url}?{urllib.parse.urlencode(q)}", headers={"User-Agent": "spokane-in-progress (projects.spokanerising.com)"})
+    with urllib.request.urlopen(req, timeout=40) as r:
         return json.load(r)
 
 

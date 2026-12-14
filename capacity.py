@@ -581,7 +581,8 @@ def unpack_ring(flat, corner):
 
 
 KEEP = ("id", "addr", "label", "zoneName", "skip", "lotSqFt", "landValue", "footprintSqFt", "floors", "heightFt", "limitFt",
-        "floorAreaSqFt", "homes", "coverMax", "coverToday", "tallTodayFt", "bonus", "setbacksFt", "stepIn", "stepDown", "cite", "flags")
+        "floorAreaSqFt", "homes", "coverMax", "coverToday", "tallTodayFt", "bonus", "setbacksFt", "stepIn", "stepDown", "cite", "flags",
+        "bldgValue", "bldgSqFt", "built", "bldgHomes", "salePrice", "saleYear")   # the building there now (issue 320, step F)
 
 
 def pack(rec, corner):
