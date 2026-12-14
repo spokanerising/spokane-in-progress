@@ -367,6 +367,19 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   check(pp.setAside === Math.ceil(pp.units * Q.share) && close(pp.fees - pm.fees, Q.fees - pm.stax, 1e-6), `half the homes set aside (${pp.setAside}); program fees`);
   check(E.evaluate(S({ prog: "p2p", ground: "retail", type: "pod", floors: 5, size: 700 }, pc), pc).stax > 0, "retail still pays sales tax");
   check(E.search(S({}, pc), pc, {}).some((o) => o.prog === "p2p") && !E.search(S({}), ctx, {}).some((o) => o.prog === "p2p"), "the search tries it only when ticked");
+  // MFTE with Parking 2 People (issue 363, step 4b): a home may count for both, once, at the rent that meets both.
+  const bc = { snap, site: Object.assign({}, base, { p2p: true, mfte: "STIA" }) };
+  const sb = S({ prog: "mfte12+p2p", ov: { rentHome: 2600 } }, bc), u = sb.units, mb = E.evaluate(sb, bc);
+  const m12 = E.evaluate(S({ prog: "mfte12", ov: { rentHome: 2600 } }, bc), bc), p2 = E.evaluate(S({ prog: "p2p", ov: { rentHome: 2600 } }, bc), bc);
+  const nM = Math.ceil(u * (u >= 12 ? 0.3 : 0.25) - 1e-9), nP = Math.max(2, Math.ceil(u * Q.share - 1e-9));
+  check(mb.setAside === Math.max(nM, nP) && mb.setAsideBoth === Math.min(nM, nP), `${u} homes: ${mb.setAside} affordable (the larger set-aside, not ${nM + nP}), ${mb.setAsideBoth} counting for both`);
+  check(mb.a.capRent === RL.mfte80[E.beds(sb.size)] && mb.a.capRentP2p === RL.mod115[E.beds(sb.size)], "the overlap at the MFTE limit, the rest at 115% of median income");
+  const want = (2600 * (u - mb.setAside) + mb.a.capRent * mb.setAsideBoth + mb.a.capRentP2p * (mb.setAside - mb.setAsideBoth)) / u;
+  check(close(mb.rentAvg, want, 1e-6), `the average rent blends the three groups (${Math.round(mb.rentAvg)})`);
+  check(mb.stax === p2.stax && mb.stax === 0 && close(mb.fees - m12.fees, Q.fees - m12.stax, 1e-6), "no sales tax on the homes, and both programs' fees");
+  check(E.evaluate(S({ prog: "mfte8+p2p", ov: { rentHome: 2600 } }, bc), bc).setAside === nP && E.evaluate(S({ prog: "mfte8+p2p", ov: { rentHome: 2600 } }, bc), bc).a.capRent === RL.mod115[E.beds(sb.size)], "8-year MFTE sets nothing aside: only Parking 2 People's homes, at its limit");
+  check(!!E.progNo(E.PROGRAMS.find((g) => g.id === "mfte12+p2p"), sb, ctx) && !E.progNo(E.PROGRAMS.find((g) => g.id === "mfte12+p2p"), sb, bc), "together only where both are open");
+  check(E.search(S({}, bc), bc, {}).some((o) => o.prog === "mfte12+p2p"), "the search tries them together");
 }
 
 // Issue 336: homes by bedroom.

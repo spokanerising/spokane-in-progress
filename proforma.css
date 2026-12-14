@@ -397,3 +397,21 @@
 .bp__r i { display: block; height: 10px; background: var(--accent); }
 .bp__r i.o { background: var(--rule); }
 .ops__mine.bp__meas { border-color: var(--accent); background: transparent; color: var(--accent); }
+
+/* Incentives (issue 363, step 4b): one row per program, a checkbox, its effect on profit, one sentence. */
+.inc__row { padding: 12px 0; border-top: 1px solid var(--rule); }
+.inc__row:first-of-type { border-top: 0; padding-top: 0; }
+.inc__top { display: grid; grid-template-columns: 20px 1fr auto; gap: 8px; align-items: baseline; cursor: pointer; }
+.inc__top input { margin: 0; accent-color: var(--ink); }
+.inc__t { font-size: var(--fs-sm); color: var(--ink-2); }
+.inc__t b { color: var(--ink); }
+.inc__fx { font-size: var(--fs-sm); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.inc__fx.is-pos { color: var(--verdict-good); font-weight: 600; }
+.inc__fx.is-neg { color: var(--verdict-bad); font-weight: 600; }
+.inc__body { padding-left: 28px; }
+.inc__yrs { margin-top: 8px; }
+.inc__say { margin: 4px 0 0; font-size: var(--fs-sm); color: var(--ink-2); }
+.inc__fine { margin: 4px 0 0; font-size: var(--fs-xs); color: var(--muted); }
+.inc__row.is-off .inc__t, .inc__row.is-off .inc__say { color: var(--muted); }
+.inc__row.is-off .inc__top { cursor: default; }
+.inc__tog { margin: 0; padding-top: 12px; border-top: 1px solid var(--rule); font-size: var(--fs-sm); }
