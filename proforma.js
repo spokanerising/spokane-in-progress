@@ -29,11 +29,11 @@
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
   let loading = null;
   const ready = () => loading || (loading = Promise.all(["/data/proforma.json", "/data/rates.json", "/data/market.json", "/data/benefits.json", "/data/uw-rents.json",
-    "/layers/mfte.geojson", "/layers/qct.geojson", "/layers/impact-fees.geojson", "/layers/zips.geojson"].map(json))
-    .then(([proforma, rates, market, benefits, uw, mfte, qct, tifs, zips]) => {
+    "/layers/mfte.geojson", "/layers/qct.geojson", "/layers/impact-fees.geojson", "/layers/zips.geojson", "/layers/tracts.geojson"].map(json))
+    .then(([proforma, rates, market, benefits, uw, mfte, qct, tifs, zips, tracts]) => {
       SNAP = E && E.snapshot({ proforma, rates, market, benefits, uw }, today());   // uw: Spokane rents by bedroom (uw_rents.py, quarterly)   // market.py's rates (weekly) and Zillow (monthly), each dated
       D = SNAP && SNAP.D;
-      LAYERS = { mfte, qct, tifs, zips };
+      LAYERS = { mfte, qct, tifs, zips, tracts };   // tracts: cars by tenure (layers.py, issue 336)
     }));
 
   const dayName = (iso) => { const [y, m, d] = iso.split("-").map(Number); return `${["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."][m - 1]} ${d}, ${y}`; };
@@ -511,6 +511,47 @@
       <details class="pk__cap"><summary>A rough sketch, not a site plan</summary>We fit 9-by-18-foot spaces along 24-foot driveways on the land the building and some open space leave (about ${n0(D.parking.sqFt.surface)} sq. ft. a space), before checking stormwater, fire access, or accessible spaces. Building ${area(foot)}; parking and driveways ${area(k.landSqFt)}; open land ${area(open)}.</details></figure>`;
   }
 
+  // ---- cars nearby and what parking earns (issue 336, step 2) ---------------------------------
+  const pctW = (x) => `${Math.round(x * 100)}%`;
+  function carsHtml() {
+    const c = E.cars(st, ctx());
+    if (!c) return "";
+    const who = c.tenure === "rent" ? "Renters" : "Owners", s = c.share, three = s[3] + s[4] + s[5];
+    const tract = String(c.tract || "").replace(/^Census tract /, "");
+    return `<div class="pk__cars"><p class="pk__lab2">Cars nearby</p>
+      <p class="pk__res">${who} in this tract have about <b>${c.perHome.toFixed(1)} cars</b> a home: ${pctW(s[0])} have none, ${pctW(s[1])} one, ${pctW(s[2])} two, and ${pctW(three)} three or more.</p>
+      ${c.units ? `<p class="pk__res">If these ${n0(c.units)} homes matched, residents would have about <b>${n0(Math.round(c.cars))} cars</b>${c.hi > c.lo ? `, likely between ${n0(c.lo)} and ${n0(c.hi)}` : ""}.</p>` : ""}
+      <span class="pf__src"><b class="pf__tier pf__tier--local">Spokane</b> Census, American Community Survey 5-year estimates, ${c.tenure === "rent" ? "renter" : "owner"} homes by vehicles available, tract ${esc(tract)} (${n0(c.homes)} ${c.tenure === "rent" ? "renter" : "owner"} homes; the margins are wide).</span></div>`;
+  }
+  const TAKE = [[1, "All"], [0.75, "Three in four"], [0.5, "Half"]];
+  function paidHtml(m) {   // rentals: parking included in the rent, or rented separately for a fee
+    const a = m.a, paid = (a.parkFee || 0) > 0, take = a.parkTake ?? 1;
+    return `<div class="pk__row"><span class="pk__lab" id="pk-paid">Parking is</span>
+        <div class="pf__seg2" role="group" aria-labelledby="pk-paid"><button type="button" data-ppaid="0" aria-pressed="${!paid}">Included in the rent</button><button type="button" data-ppaid="1" aria-pressed="${paid}">Rented separately</button></div></div>
+      ${paid ? `<div class="pk__row"><label class="pk__lab" for="pf-pfee">Fee</label><span class="pf__inw"><span class="pf__u">$</span><input class="pf__in pk__num" id="pf-pfee" type="number" inputmode="numeric" min="0" step="5" value="${n0(a.parkFee)}" data-ov="parkFee"><span class="pf__u">a space a month</span></span></div>
+      <div class="pk__row"><span class="pk__lab" id="pk-take">Spaces rented</span><div class="pf__chips" role="group" aria-labelledby="pk-take">${TAKE.map(([v, l]) => `<button type="button" class="pf__chip" data-ptake="${v}" aria-pressed="${take === v}">${l}</button>`).join("")}</div></div>` : ""}`;
+  }
+  function stepsHtml(m) {   // the same building at each spaces-per-home step
+    const rows = E.parkSteps(st, ctx(), PER), p = st.park || {}, cur = p.count == null ? p.per : null;
+    if (!rows.length || !st.units) return "";
+    const fit = rows[rows.length - 1].fit;
+    return `<table class="pk__alts pk__steps"><thead><tr><th scope="col">Spaces per home</th><th scope="col">Spaces</th><th scope="col">Fit</th><th scope="col">Cost</th><th scope="col">Profit on cost</th></tr></thead><tbody>
+      ${rows.map((r) => `<tr${r.per === cur ? ` class="is-mine"` : ""}><th scope="row">${r.per === 0 ? "None" : perTxt(r.per)}${r.per === cur ? "" : ` <button type="button" class="pf__link" data-pper="${r.per}">Show it</button>`}</th><td>${n0(r.want)}</td><td>${r.short ? `<span class="pk__short">${n0(r.short)} short</span>` : "fits"}</td><td>${usd(r.park)}</td><td>${pct(r.margin, 1)}</td></tr>`).join("")}
+      </tbody></table>
+      <p class="pk__fine">${(p.where || "surface") === "surface" ? `${n0(fit)} surface ${fit === 1 ? "space fits" : "spaces fit"} beside the building.` : ""} Shortfalls are counted, never priced as if they fit.</p>`;
+  }
+  function parkSay(m) {   // one sentence on what the spaces cost or earn, in dollars of profit against no parking at all
+    if (!m.rent || !m.pk || !m.pk.have) return "";
+    const ev = (ov) => E.evaluate(Object.assign({}, st, { ov: Object.assign({}, st.ov, ov) }), ctx()).profit;
+    const none = E.evaluate(Object.assign({}, st, { park: { per: null, count: null, where: (st.park || {}).where || "surface" } }), ctx()).profit;
+    const be = E.parkBreakEven(Object.assign({}, st, { ov: Object.assign({}, st.ov, { parkTake: 1 }) }), ctx());
+    const n = m.pk.have, fee = be && be.value ? `$${n0(Math.ceil(be.value))}` : "";
+    const by = (x) => `${x >= 0 ? "adds" : "takes"} about ${usd(Math.round(Math.abs(x) / 1000) * 1000)} ${x >= 0 ? "to" : "from"} profit`;
+    if (!(m.a.parkFee > 0)) return `<p class="pk__say"><b>Included parking ${by(m.profit - none)}</b> at ${spaces(n)}: ${usd(m.park)} to build and nothing back.${fee ? ` Rented at about <b>${fee}</b> a month each, the same ${spaces(n)} would pay for themselves.` : ""}</p>`;
+    const lead = !be ? "Even a high fee wouldn’t pay these spaces back. " : fee ? `<b>Paid parking pays for itself at about ${fee} a month</b> if every space rents. ` : "Paid parking pays for itself even at no charge. ";
+    return `<p class="pk__say">${lead}At $${n0(m.a.parkFee)} with all ${n0(n)} rented, it ${by(ev({ parkTake: 1 }) - none)}; with half rented, it ${by(ev({ parkTake: 0.5 }) - none)}.</p>`;
+  }
+
   function parkHtml(m) {
     if (!D.parking) return "";
     const k = m.pk, p = st.park || {}, t = m.t, town = t.id === "town";
@@ -520,7 +561,7 @@
       const res = cur === "none" ? "No parking: cars on the street."
         : cur === "pad" ? `Each of the ${n0(st.units)} townhomes has a paved driveway pad beside it.`
         : `Each of the ${n0(st.units)} townhomes has a <strong>${cur === "garage1" ? "1-car" : "2-car"} garage</strong> on the ground floor (${n0(g)} sq. ft.), wood-framed like the rest, at garage cost: about $${n0(m.a.parkGarage)} a sq. ft. against $${n0(m.a.cost)} for the rooms above. Each home keeps its ${n0(st.size)} sq. ft.`;
-      return `<div class="pk"><p class="pk__h">Parking</p>
+      return `<div class="pk"><p class="pk__h">Parking</p>${carsHtml()}
         <div class="pk__row"><span class="pk__lab">Where cars go</span><div class="pf__chips" role="group" aria-label="Where cars go">${E.TOWN_PARK.map((w) => `<button type="button" class="pf__chip" data-pwhere="${w}" aria-pressed="${w === cur}">${TOWNW[w][0]}</button>`).join("")}</div></div>
         <p class="pk__res">${res}${k.short ? ` <span class="pk__short">The garages don’t fit in the floor area zoning allows.</span>` : ""}</p>
         <table class="pk__alts"><thead><tr><th scope="col">Parking</th><th scope="col">Spaces</th><th scope="col">Parking cost</th><th scope="col">Profit</th></tr></thead><tbody>
@@ -550,6 +591,7 @@
         </tbody></table>`;
     }
     return `<div class="pk"><p class="pk__h">Parking${set ? ` <button type="button" class="pf__link pk__undo" data-preset>Clear</button>` : ""}</p>
+      ${carsHtml()}
       <div class="pk__row"><span class="pk__lab" id="pk-per">${mode === "per" ? "Spaces per home" : "Spaces in all"}</span>
         ${mode === "per" ? `<div class="pf__chips" role="group" aria-labelledby="pk-per">${PER.map((v) => `<button type="button" class="pf__chip" data-pper="${v}" aria-pressed="${!custom && p.per === v}">${v === 0 ? "None" : perTxt(v)}</button>`).join("")}<button type="button" class="pf__chip" data-pcustom aria-pressed="${custom}">Custom</button></div>` : ""}
         ${mode === "count" || custom ? `<span class="pf__inw"><input class="pf__in pk__num" id="pf-pnum" type="number" inputmode="decimal" min="0" step="${mode === "per" ? 0.05 : 1}" value="${mode === "per" ? (p.per ?? "") : p.count}" data-pnum aria-labelledby="pk-per"><span class="pf__u">${mode === "per" ? "a home" : "spaces"}</span></span>` : ""}</div>
@@ -557,7 +599,10 @@
         <label class="pf__selw"><span class="visually-hidden">Where cars go</span><select class="pf__sel" data-pwhere-sel>${Object.entries(WHERE).map(([w, l]) => `<option value="${w}"${w === k.where ? " selected" : ""}>${l}</option>`).join("")}</select></label>
         <div class="pf__seg2" role="group" aria-label="Count parking"><button type="button" data-pmode="per" aria-pressed="${mode === "per"}">Per home</button><button type="button" data-pmode="count" aria-pressed="${mode === "count"}">Total spaces</button></div></div>
       <p class="pk__res">${res}</p>
+      ${m.rent && set && k.want ? paidHtml(m) : ""}
       ${set && k.want ? sketch(m) : ""}${fixes}
+      ${stepsHtml(m)}
+      ${parkSay(m)}
     </div>`;
   }
   function parkMoney(m) {   // under the verdict: what parking costs and earns, and the fee or premium that pays it back
@@ -568,7 +613,7 @@
       : be.value === 0 ? "They pay for themselves even at no charge."
       : m.rent ? `A fee of <b>$${n0(Math.ceil(be.value))} a month</b> pays back what they cost; at $0, profit would be ${pct(zero.margin, 1)} of cost.`
       : `They pay for themselves if buyers pay about <b>${usd(Math.round(be.value / 100) * 100)} more</b> for each home. We don’t assume they will; move the slider if your sales evidence says so.`;
-    return `<p class="pk__note"><b>Parking:</b> ${spaces(k.have)} cost <b>${usd(m.park)}</b> to build, ${usd(each)} each.${m.rent && m.a.parkFee ? ` At $${n0(m.a.parkFee)} a month they bring in about ${usd(k.have * m.a.parkFee * 12 * (1 - m.a.vac))} a year.` : ""} ${pay}${be ? ` With no parking at all, profit would be ${pct(be.noParking, 1)}.` : ""}</p>`;
+    return `<p class="pk__note"><b>Parking:</b> ${spaces(k.have)} cost <b>${usd(m.park)}</b> to build, ${usd(each)} each.${m.rent && m.a.parkFee ? ` At $${n0(m.a.parkFee)} a month they bring in about ${usd(k.have * m.a.parkFee * 12 * (1 - m.a.vac) * (m.a.parkTake ?? 1))} a year.` : ""} ${pay}${be ? ` With no parking at all, profit would be ${pct(be.noParking, 1)}.` : ""}</p>`;
   }
 
   // ---- tab: Does it pencil? -------------------------------------------------------------
@@ -813,6 +858,8 @@
       if (x.dataset.pmode === "count" && st.park.count == null) park({ count: k.want, per: null });
       if (x.dataset.pmode === "per" && st.park.count != null) park({ per: st.units ? Math.round(st.park.count / st.units * 100) / 100 : 0, count: null });
     }));
+    body.querySelectorAll("[data-ppaid]").forEach((x) => x.addEventListener("click", () => { if (x.dataset.ppaid === "1") { if (st.ov.parkFee === 0) delete st.ov.parkFee; if (!(E.assumptions(st, ctx()).parkFee > 0)) st.ov.parkFee = D.parking.fee || 60; } else st.ov.parkFee = 0; draw(); }));
+    body.querySelectorAll("[data-ptake]").forEach((x) => x.addEventListener("click", () => { const v = Number(x.dataset.ptake); if (v === 1) delete st.ov.parkTake; else st.ov.parkTake = v; draw(); }));
     body.querySelectorAll("select[data-pwhere-sel]").forEach((x) => x.addEventListener("change", () => park({ where: x.value })));
     body.querySelectorAll("[data-pwhere]").forEach((x) => x.addEventListener("click", () => park({ where: x.dataset.pwhere })));
     body.querySelectorAll("[data-preset]").forEach((x) => x.addEventListener("click", () => { parkCustom = false; park(st.type === "town" ? { where: "none" } : { per: null, count: null }); }));
