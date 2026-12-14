@@ -1,0 +1,34 @@
+name: Set up for the tests
+description: Python, Node, the exact test packages and the test browsers, with downloads kept between runs.
+inputs:
+  all-browsers:
+    description: "true: Chrome, iPhone's engine (WebKit), Firefox and poppler. false: Chrome only."
+    default: "true"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v7
+      with:
+        python-version: "3.12"
+        cache: pip                     # keeps the downloaded packages between runs
+        cache-dependency-path: requirements-*.txt
+    - uses: actions/setup-node@v7
+      with:
+        node-version: "22"
+    # The browsers are ~400 MB to download; keep them between runs, keyed on
+    # the exact Playwright version (requirements-build.txt). A new version
+    # downloads fresh. --with-deps still installs the system libraries.
+    - uses: actions/cache@v6
+      with:
+        path: ~/.cache/ms-playwright
+        key: playwright-${{ runner.os }}-${{ inputs.all-browsers }}-${{ hashFiles('requirements-build.txt') }}
+    - name: Install the test browser
+      shell: bash
+      run: |
+        pip install --quiet -r requirements-test.txt   # exact versions (#79)
+        if [ "${{ inputs.all-browsers }}" = "true" ]; then
+          python -m playwright install --with-deps chromium webkit firefox   # test_browsers.py: iPhone's engine and Firefox
+          sudo apt-get install -y --no-install-recommends poppler-utils   # pdf_thumbs.py
+        else
+          python -m playwright install --with-deps chromium
+        fi

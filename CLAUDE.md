@@ -45,7 +45,10 @@ python3 tools/sections.py app.js layers   # sections whose title contains "layer
 Work loop: `--changed` after each edit; open the PR; the full suite on GitHub is the gate.
 If you add a field to `projects.json` that the site reads, refresh the test copy in the same
 PR: `python3 build.py --offline && cp projects.json tests/fixtures/ && git checkout projects.json`.
-After changing the tests themselves, run them 10× (Actions → Tests → Run workflow, 10).
+GitHub splits the full suite over four machines (`run.py --shard`; the slowest files run in halves,
+`SPLIT` + `harness.part()`), and runs any new or changed `tests/test_*.py` 10 times with no retries
+("flaky check"). Only after changing `tests/harness.py` or `tests/run.py`, run the 10× by hand
+(Actions → Tests → Run workflow, 10).
 
 ## GitHub from a Claude session
 `gh` GraphQL is blocked; use REST: `gh api repos/spokanerising/spokane-in-progress/...`.

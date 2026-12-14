@@ -4,7 +4,7 @@ checks axe can't make: tooltips you can point at, Escape in the editor and in
 "More filters", and the zero-count stage chips."""
 import json, os, shutil, subprocess, sys, tarfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import make_site, wire, SITE, REPO, HERE
+from harness import make_site, wire, part, PART, PARTS, SITE, REPO, HERE
 sys.path.insert(0, REPO)
 import branding  # noqa: E402
 from playwright.sync_api import sync_playwright
@@ -142,7 +142,8 @@ with sync_playwright() as pw:
     b = pw.chromium.launch()
 
     # ---- axe on every state, both widths, light and dark (#97) -----------
-    for scheme, vpn, vp in [(s, n, v) for s in ("light", "dark") for n, v in VIEWPORTS.items()]:
+    # Run in halves (tests/run.py SPLIT): light in the first, dark and the checks below in the last.
+    for scheme, vpn, vp in [(s, n, v) for s in part(["light", "dark"]) for n, v in VIEWPORTS.items()]:
         for name, setup in STATES.items():
             if vpn == "desktop" and name == "more-filters":
                 continue  # desktop shows every filter already
@@ -155,6 +156,10 @@ with sync_playwright() as pw:
             new = [v for v in found if (name, v["id"]) not in KNOWN]
             check(not new, f"{scheme}/{vpn}/{name}: " + "; ".join(f"{v['id']} ({v['help']}) at {v['where']}" for v in new))
             ctx.close()
+    if PART != PARTS:
+        b.close()
+        print(f"{ok} checks passed (part {PART} of {PARTS})")
+        sys.exit(0)
     # A known problem that has been fixed should come off the list.
     for name in sorted({k for k, _ in KNOWN}):
         ctx = b.new_context(viewport=VIEWPORTS["desktop"]); pg = ctx.new_page(); wire(pg, site)
