@@ -1,0 +1,26 @@
+                           Local Real Estate Excise Tax Rates
+                                   Rates Effective May 1, 2026
+
+
+Please Note: The following tables show the local REET tax rates. Effective June 1, 2020, the state REET
+tax rates are based on the taxable selling price and the predominant use of the parcels in the transaction.
+The REET affidavits will be used to calculate the state tax due.
+                                                                                     REET
+                                                                                    Location
+   County                                   Location                                 Code         Local Rate
+Adams            Adams County Unincorp.                                                0100          0.25%
+Adams            Hatton                                                                0101          0.25%
+Spokane         Spokane County Unincorp.               3200            0.50%
+Spokane         Airway Heights                         3201            0.50%
+Spokane         Cheney                                 3202            0.50%
+Spokane         Deer Park                              3203            0.50%
+Spokane         Fairfield                               3204            0.25%
+Spokane         Latah                                   3205            0.25%
+Spokane         Medical Lake                            3206            0.25%
+Spokane         Millwood                                3207            0.50%
+Spokane         Rockford                                3208            0.25%
+Spokane         Spangle                                 3209            0.25%
+Spokane         Spokane (City)                          3210            0.50%
+Spokane         Waverly                                 3211            0.00%
+Spokane         Liberty Lake                            3212            0.50%
+Spokane         Spokane Valley                          3213            0.50%

@@ -92,7 +92,7 @@
   "vac": 0.07,
   "opexSmall": 4200,
   "opexLarge": 5800,
-  "tax": 0.00966,
+  "tax": 0.010144,
   "sellCost": 0.045,
   "ltc": 0.65,
   "cap": 0.06,
@@ -277,6 +277,7 @@
    "floorsStart": 16
   }
  ],
+ "levy": {"_about": "Property tax by the county's tax code areas (issue 324, step 3). In the city a parcel's tax code area follows its school district (sd, which capacity.py adds to each parcel), so a district's rate is the total of every levy on one of its parcels, per dollar of taxable value, from the county's parcel page (SCOUT). charges.py refreshes it monthly and adds districts as it reads their parcels. The card uses defaults.tax, Spokane Public Schools' rate (81, most of the city), until the engine reads a lot's own district.", "year": "2026", "rates": [{"sd": "81", "tca": "0010", "rate": 0.010144}]},
  "sources": {
   "capRent": ["Spokane", "City of Spokane 2026–27 maximum rents by bedroom count (60% of median income for tax credits, 80% for MFTE, 115% for Parking 2 People); the bedrooms are guessed from the home’s size"],
   "creditPrice": ["U.S.", "What investors pay per $1 of tax credit: 84 cents on average for 9% credits in late 2025 (Affordable Housing Finance survey)"],
@@ -308,15 +309,15 @@
   ],
   "tax": [
    "Spokane",
-   "City of Spokane MFTE page (about $966 per $100,000)"
+   "Spokane County levy rates for 2026: $10.14 per $1,000 of value, all levies together, in tax code area 0010 (Spokane Public Schools, most of the city), from the county's parcel pages; refreshed monthly"
   ],
   "tif": [
    "Spokane",
-   "City transportation impact fees, 2026, for this lot’s service area"
+   "City transportation impact fees, 2026 (Appendix A, effective Jan. 1, 2026), for this lot’s service area"
   ],
   "gfc": [
    "Spokane",
-   "City water and sewer connection charges, 2026, by meter size"
+   "City water and sewer connection charges (General Facilities Charges), 2026, by meter size; refreshed monthly from the city’s page"
   ],
   "rate": [
    "U.S.",
@@ -344,7 +345,7 @@
   ],
   "permits": [
    "Spokane",
-   "City 2026 fee schedule: building permit by value, plus 65% for plan review and a 2.5% technology fee. Electrical, plumbing, and mechanical permits are extra"
+   "City 2026 development fee schedule: building permit by value, plus 65% for plan review, a 2.5% technology fee, and $65 processing and $119 review fees. Electrical, plumbing, and mechanical permits are extra"
   ],
   "ltc": [
    "U.S.",
@@ -372,7 +373,7 @@
   ],
   "salestax": [
    "Spokane",
-   "City of Spokane combined sales tax, 9.1% (9.2% from Jan. 1, 2027); a speculative builder pays it on the whole construction contract (Wash. Dept. of Revenue)"
+   "Combined sales tax for the City of Spokane (location 3210), 9.1% (9.2% from Jan. 1, 2027), from the Dept. of Revenue’s quarterly rate file; a speculative builder pays it on the whole construction contract"
   ],
   "predev": [
    "est",

@@ -1,15 +1,15 @@
 {
  "asOf": "2026-12-14",
  "backtest": {
-  "outscores": 0.335,
+  "outscores": 0.351,
   "projects": 71,
   "resized": 24,
   "rows": [
    {
     "group": "went",
     "id": "city-b2505565bldc",
-    "margin": -0.571,
-    "tuned": -0.122,
+    "margin": -0.455,
+    "tuned": -0.049,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -17,8 +17,8 @@
    {
     "group": "went",
     "id": "city-b2503883elec",
-    "margin": -0.41,
-    "tuned": 0.186,
+    "margin": -0.258,
+    "tuned": 0.277,
     "type": "walk",
     "units": 36,
     "verdict": "below"
@@ -26,8 +26,8 @@
    {
     "group": "stalled",
     "id": "city-b25m0055pdev",
-    "margin": -0.766,
-    "tuned": -0.456,
+    "margin": -0.698,
+    "tuned": -0.424,
     "type": "pod",
     "units": 38,
     "verdict": "below"
@@ -35,8 +35,8 @@
    {
     "group": "stalled",
     "id": "city-b25m0052pdev",
-    "margin": -0.242,
-    "tuned": 0.534,
+    "margin": -0.063,
+    "tuned": 0.627,
     "type": "walk",
     "units": 46,
     "verdict": "below"
@@ -45,7 +45,7 @@
     "group": "went",
     "id": "city-b25m0112pdev",
     "margin": 0.088,
-    "tuned": 0.798,
+    "tuned": 0.633,
     "type": "town",
     "units": 4,
     "verdict": "below"
@@ -53,8 +53,8 @@
    {
     "group": "went",
     "id": "city-b2400924bldc",
-    "margin": -0.56,
-    "tuned": -0.072,
+    "margin": -0.437,
+    "tuned": 0.0,
     "type": "walk",
     "units": 60,
     "verdict": "below"
@@ -62,8 +62,8 @@
    {
     "group": "went",
     "id": "p2p-308-w-5th-ave",
-    "margin": -0.685,
-    "tuned": -0.315,
+    "margin": -0.599,
+    "tuned": -0.271,
     "type": "pod",
     "units": 210,
     "verdict": "below"
@@ -71,8 +71,8 @@
    {
     "group": "stalled",
     "id": "city-b25m0010pdev",
-    "margin": -0.301,
-    "tuned": 0.422,
+    "margin": -0.128,
+    "tuned": 0.517,
     "type": "walk",
     "units": 35,
     "verdict": "below"
@@ -80,8 +80,8 @@
    {
     "group": "went",
     "id": "city-b2322189bldc",
-    "margin": -0.595,
-    "tuned": -0.121,
+    "margin": -0.48,
+    "tuned": -0.058,
     "type": "walk",
     "units": 24,
     "verdict": "below"
@@ -89,8 +89,8 @@
    {
     "group": "stalled",
     "id": "city-b25m0033pdev",
-    "margin": -0.367,
-    "tuned": 0.288,
+    "margin": -0.213,
+    "tuned": 0.369,
     "type": "walk",
     "units": 17,
     "verdict": "below"
@@ -98,8 +98,8 @@
    {
     "group": "stalled",
     "id": "city-b25m0021pdev",
-    "margin": -0.172,
-    "tuned": 0.653,
+    "margin": 0.023,
+    "tuned": 0.758,
     "type": "walk",
     "units": 60,
     "verdict": "below"
@@ -107,8 +107,8 @@
    {
     "group": "went",
     "id": "city-b2604501bldc",
-    "margin": -0.237,
-    "tuned": 0.38,
+    "margin": -0.054,
+    "tuned": 0.507,
     "type": "walk",
     "units": 22,
     "verdict": "below"
@@ -117,7 +117,7 @@
     "group": "stalled",
     "id": "city-b25m0017pdev",
     "margin": 0.12,
-    "tuned": 0.815,
+    "tuned": 0.656,
     "type": "town",
     "units": 4,
     "verdict": "depends"
@@ -125,8 +125,8 @@
    {
     "group": "went",
     "id": "city-b25m0094pdev",
-    "margin": -0.531,
-    "tuned": -0.009,
+    "margin": -0.405,
+    "tuned": 0.061,
     "type": "walk",
     "units": 20,
     "verdict": "below"
@@ -134,8 +134,8 @@
    {
     "group": "stalled",
     "id": "city-b2402843bldc",
-    "margin": -0.626,
-    "tuned": -0.192,
+    "margin": -0.519,
+    "tuned": -0.132,
     "type": "walk",
     "units": 18,
     "verdict": "below"
@@ -143,8 +143,8 @@
    {
     "group": "went",
     "id": "city-b2515401bldc",
-    "margin": -0.516,
-    "tuned": -0.024,
+    "margin": -0.39,
+    "tuned": 0.055,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -152,8 +152,8 @@
    {
     "group": "stalled",
     "id": "city-b25m0002pdev",
-    "margin": -0.693,
-    "tuned": -0.317,
+    "margin": -0.601,
+    "tuned": -0.266,
     "type": "walk",
     "units": 9,
     "verdict": "below"
@@ -162,7 +162,7 @@
     "group": "stalled",
     "id": "city-b24m0152pdev",
     "margin": -0.044,
-    "tuned": 0.602,
+    "tuned": 0.451,
     "type": "town",
     "units": 12,
     "verdict": "below"
@@ -170,8 +170,8 @@
    {
     "group": "went",
     "id": "city-b2608030elec",
-    "margin": -0.535,
-    "tuned": -0.111,
+    "margin": -0.415,
+    "tuned": -0.029,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -179,8 +179,8 @@
    {
     "group": "stalled",
     "id": "city-b24m0146pdev",
-    "margin": -0.295,
-    "tuned": 0.447,
+    "margin": -0.122,
+    "tuned": 0.538,
     "type": "walk",
     "units": 60,
     "verdict": "below"
@@ -188,8 +188,8 @@
    {
     "group": "stalled",
     "id": "city-b24m0145pdev",
-    "margin": -0.526,
-    "tuned": -0.04,
+    "margin": -0.402,
+    "tuned": 0.037,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -197,8 +197,8 @@
    {
     "group": "went",
     "id": "city-b2607616bldc",
-    "margin": -0.71,
-    "tuned": -0.339,
+    "margin": -0.618,
+    "tuned": -0.286,
     "type": "walk",
     "units": 9,
     "verdict": "below"
@@ -206,8 +206,8 @@
    {
     "group": "went",
     "id": "city-b25m0096pdev",
-    "margin": -0.7,
-    "tuned": -0.379,
+    "margin": -0.612,
+    "tuned": -0.323,
     "type": "walk",
     "units": 12,
     "verdict": "below"
@@ -215,8 +215,8 @@
    {
     "group": "went",
     "id": "city-b2607209bldr",
-    "margin": -0.53,
-    "tuned": -0.049,
+    "margin": -0.407,
+    "tuned": 0.028,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -224,8 +224,8 @@
    {
     "group": "stalled",
     "id": "city-b24m0137pdev",
-    "margin": -0.532,
-    "tuned": -0.073,
+    "margin": -0.411,
+    "tuned": 0.005,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -233,8 +233,8 @@
    {
     "group": "stalled",
     "id": "city-b24m0036pdev",
-    "margin": -0.611,
-    "tuned": -0.139,
+    "margin": -0.485,
+    "tuned": -0.057,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -242,8 +242,8 @@
    {
     "group": "stalled",
     "id": "city-b24m0128pdev",
-    "margin": -0.512,
-    "tuned": -0.022,
+    "margin": -0.385,
+    "tuned": 0.055,
     "type": "walk",
     "units": 8,
     "verdict": "below"
@@ -251,8 +251,8 @@
    {
     "group": "stalled",
     "id": "city-b24m0129pdev",
-    "margin": -0.487,
-    "tuned": 0.031,
+    "margin": -0.355,
+    "tuned": 0.114,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -260,17 +260,17 @@
    {
     "group": "stalled",
     "id": "city-b24m0122pdev",
-    "margin": -0.035,
-    "tuned": 0.86,
+    "margin": 0.187,
+    "tuned": 0.988,
     "type": "walk",
     "units": 30,
-    "verdict": "below"
+    "verdict": "meets"
    },
    {
     "group": "stalled",
     "id": "city-b24m0105pdev",
-    "margin": -0.279,
-    "tuned": 0.406,
+    "margin": -0.106,
+    "tuned": 0.507,
     "type": "walk",
     "units": 60,
     "verdict": "below"
@@ -278,8 +278,8 @@
    {
     "group": "stalled",
     "id": "city-b24m0096pdev",
-    "margin": -0.512,
-    "tuned": -0.029,
+    "margin": -0.383,
+    "tuned": 0.055,
     "type": "tri",
     "units": 3,
     "verdict": "below"
@@ -288,7 +288,7 @@
     "group": "stalled",
     "id": "city-b24m0094pdev",
     "margin": -0.248,
-    "tuned": 0.223,
+    "tuned": 0.114,
     "type": "town",
     "units": 5,
     "verdict": "below"
@@ -297,7 +297,7 @@
     "group": "stalled",
     "id": "city-b24m0087pdev",
     "margin": -0.277,
-    "tuned": 0.183,
+    "tuned": 0.077,
     "type": "town",
     "units": 4,
     "verdict": "below"
@@ -305,8 +305,8 @@
    {
     "group": "went",
     "id": "city-b2511463bldr",
-    "margin": -0.348,
-    "tuned": 0.217,
+    "margin": -0.194,
+    "tuned": 0.319,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -315,7 +315,7 @@
     "group": "stalled",
     "id": "city-b24m0057pdev",
     "margin": -0.269,
-    "tuned": 0.205,
+    "tuned": 0.095,
     "type": "town",
     "units": 4,
     "verdict": "below"
@@ -323,8 +323,8 @@
    {
     "group": "stalled",
     "id": "city-b24m0052pdev",
-    "margin": -0.576,
-    "tuned": -0.113,
+    "margin": -0.461,
+    "tuned": -0.047,
     "type": "walk",
     "units": 8,
     "verdict": "below"
@@ -332,8 +332,8 @@
    {
     "group": "stalled",
     "id": "city-b24m0053pdev",
-    "margin": -0.332,
-    "tuned": 0.3,
+    "margin": -0.169,
+    "tuned": 0.398,
     "type": "walk",
     "units": 8,
     "verdict": "below"
@@ -341,8 +341,8 @@
    {
     "group": "stalled",
     "id": "city-b24m0045pdev",
-    "margin": -0.444,
-    "tuned": 0.11,
+    "margin": -0.303,
+    "tuned": 0.197,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -350,8 +350,8 @@
    {
     "group": "went",
     "id": "city-b24m0064pdev",
-    "margin": -0.674,
-    "tuned": -0.29,
+    "margin": -0.567,
+    "tuned": -0.219,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -359,8 +359,8 @@
    {
     "group": "went",
     "id": "city-b24m0016pdev",
-    "margin": -0.593,
-    "tuned": -0.168,
+    "margin": -0.481,
+    "tuned": -0.095,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -369,7 +369,7 @@
     "group": "went",
     "id": "city-b2500228bldc",
     "margin": -0.075,
-    "tuned": 0.538,
+    "tuned": 0.395,
     "type": "town",
     "units": 6,
     "verdict": "below"
@@ -377,8 +377,8 @@
    {
     "group": "stalled",
     "id": "city-b24m0008pdev",
-    "margin": -0.252,
-    "tuned": 0.411,
+    "margin": -0.068,
+    "tuned": 0.531,
     "type": "walk",
     "units": 60,
     "verdict": "below"
@@ -386,8 +386,8 @@
    {
     "group": "stalled",
     "id": "city-b24m0003pdev",
-    "margin": -0.733,
-    "tuned": -0.389,
+    "margin": -0.657,
+    "tuned": -0.353,
     "type": "pod",
     "units": 105,
     "verdict": "below"
@@ -395,8 +395,8 @@
    {
     "group": "went",
     "id": "city-b2404320bldc",
-    "margin": -0.806,
-    "tuned": -0.549,
+    "margin": -0.717,
+    "tuned": -0.483,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -404,8 +404,8 @@
    {
     "group": "stalled",
     "id": "monthly-b23m0147pdev",
-    "margin": -0.509,
-    "tuned": 0.001,
+    "margin": -0.378,
+    "tuned": 0.079,
     "type": "walk",
     "units": 36,
     "verdict": "below"
@@ -413,8 +413,8 @@
    {
     "group": "stalled",
     "id": "city-b23m0140pdev",
-    "margin": -0.262,
-    "tuned": 0.476,
+    "margin": -0.082,
+    "tuned": 0.578,
     "type": "walk",
     "units": 33,
     "verdict": "below"
@@ -422,8 +422,8 @@
    {
     "group": "stalled",
     "id": "city-b23m0139pdev",
-    "margin": -0.337,
-    "tuned": 0.358,
+    "margin": -0.173,
+    "tuned": 0.445,
     "type": "walk",
     "units": 25,
     "verdict": "below"
@@ -431,8 +431,8 @@
    {
     "group": "stalled",
     "id": "city-b23m0117pdev",
-    "margin": -0.723,
-    "tuned": -0.383,
+    "margin": -0.636,
+    "tuned": -0.329,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -440,8 +440,8 @@
    {
     "group": "stalled",
     "id": "city-b23m0106pdev",
-    "margin": -0.416,
-    "tuned": 0.095,
+    "margin": -0.269,
+    "tuned": 0.196,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -450,7 +450,7 @@
     "group": "stalled",
     "id": "city-b23m0098pdev",
     "margin": -0.311,
-    "tuned": 0.132,
+    "tuned": 0.029,
     "type": "town",
     "units": 3,
     "verdict": "below"
@@ -459,7 +459,7 @@
     "group": "stalled",
     "id": "city-b23m0092pdev",
     "margin": -0.334,
-    "tuned": 0.097,
+    "tuned": -0.003,
     "type": "town",
     "units": 5,
     "verdict": "below"
@@ -467,8 +467,8 @@
    {
     "group": "stalled",
     "id": "city-b23m0072pdev",
-    "margin": -0.322,
-    "tuned": 0.252,
+    "margin": -0.158,
+    "tuned": 0.368,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -476,8 +476,8 @@
    {
     "group": "stalled",
     "id": "city-b23m0061pdev",
-    "margin": -0.265,
-    "tuned": 0.478,
+    "margin": -0.087,
+    "tuned": 0.576,
     "type": "walk",
     "units": 27,
     "verdict": "below"
@@ -485,8 +485,8 @@
    {
     "group": "stalled",
     "id": "city-b23m0054pdev",
-    "margin": -0.446,
-    "tuned": 0.139,
+    "margin": -0.304,
+    "tuned": 0.219,
     "type": "walk",
     "units": 12,
     "verdict": "below"
@@ -494,8 +494,8 @@
    {
     "group": "stalled",
     "id": "city-b23m0056pdev",
-    "margin": -0.326,
-    "tuned": 0.348,
+    "margin": -0.164,
+    "tuned": 0.438,
     "type": "walk",
     "units": 12,
     "verdict": "below"
@@ -503,8 +503,8 @@
    {
     "group": "stalled",
     "id": "city-b23m0047pdev",
-    "margin": -0.393,
-    "tuned": -0.068,
+    "margin": -0.394,
+    "tuned": -0.139,
     "type": "town",
     "units": 3,
     "verdict": "below"
@@ -512,8 +512,8 @@
    {
     "group": "stalled",
     "id": "city-b23m0040pdev",
-    "margin": -0.593,
-    "tuned": -0.216,
+    "margin": -0.484,
+    "tuned": -0.141,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -521,8 +521,8 @@
    {
     "group": "stalled",
     "id": "city-b23m0026pdev",
-    "margin": -0.528,
-    "tuned": 0.024,
+    "margin": -0.4,
+    "tuned": 0.09,
     "type": "walk",
     "units": 46,
     "verdict": "below"
@@ -530,8 +530,8 @@
    {
     "group": "stalled",
     "id": "city-b22m0123pdev",
-    "margin": -0.694,
-    "tuned": -0.322,
+    "margin": -0.61,
+    "tuned": -0.281,
     "type": "pod",
     "units": 85,
     "verdict": "below"
@@ -539,8 +539,8 @@
    {
     "group": "went",
     "id": "city-b2406223bldc",
-    "margin": -0.401,
-    "tuned": 0.22,
+    "margin": -0.251,
+    "tuned": 0.304,
     "type": "walk",
     "units": 15,
     "verdict": "below"
@@ -548,8 +548,8 @@
    {
     "group": "stalled",
     "id": "city-b21m0114pdev",
-    "margin": -0.31,
-    "tuned": 0.356,
+    "margin": -0.138,
+    "tuned": 0.459,
     "type": "walk",
     "units": 60,
     "verdict": "below"
@@ -558,42 +558,43 @@
   "scored": 61,
   "skipped": 10,
   "stalled": {
-   "medianMargin": -0.352,
+   "medianMargin": -0.29,
    "n": 42,
    "verdicts": {
-    "below": 41,
-    "depends": 1
+    "below": 40,
+    "depends": 1,
+    "meets": 1
    }
   },
   "thin": true,
   "tune": {
    "large": {
-    "after": -0.072,
-    "before": -0.56,
-    "k": 0.6,
-    "limit": true,
+    "after": 0.0,
+    "before": -0.437,
+    "k": 0.667,
+    "limit": false,
     "n": 9
    },
    "small": {
-    "after": -0.08,
-    "before": -0.533,
-    "k": 0.6,
-    "limit": true,
+    "after": 0.0,
+    "before": -0.411,
+    "k": 0.665,
+    "limit": false,
     "n": 10
    }
   },
   "tuned": {
    "stalled": {
-    "medianMargin": 0.136,
+    "medianMargin": 0.114,
     "n": 42
    },
    "went": {
-    "medianMargin": -0.072,
+    "medianMargin": 0.0,
     "n": 19
    }
   },
   "went": {
-   "medianMargin": -0.535,
+   "medianMargin": -0.415,
    "n": 19,
    "verdicts": {
     "below": 19
@@ -1129,20 +1130,35 @@
  ],
  "values": {
   "2-4": {
-   "assessed": null,
-   "notSettled": 0,
-   "notWhole": 0,
-   "sale": null,
+   "assessed": {
+    "hi": 299850,
+    "lo": 196775,
+    "median": 248000,
+    "n": 13
+   },
+   "notSettled": 7,
+   "notWhole": 12,
+   "sale": {
+    "hi": 309500,
+    "lo": 237500,
+    "median": 309500,
+    "n": 2
+   },
    "thin": true
   },
   "5+": {
-   "assessed": null,
-   "notSettled": 0,
-   "notWhole": 0,
+   "assessed": {
+    "hi": 255488,
+    "lo": 240220,
+    "median": 240220,
+    "n": 3
+   },
+   "notSettled": 5,
+   "notWhole": 4,
    "sale": null,
    "thin": true
   },
-  "asked": 0,
+  "asked": 44,
   "projects": 48
  },
  "version": 1
