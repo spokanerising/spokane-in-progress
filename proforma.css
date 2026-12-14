@@ -415,3 +415,39 @@
 .inc__row.is-off .inc__t, .inc__row.is-off .inc__say { color: var(--muted); }
 .inc__row.is-off .inc__top { cursor: default; }
 .inc__tog { margin: 0; padding-top: 12px; border-top: 1px solid var(--rule); font-size: var(--fs-sm); }
+
+/* Simple and Advanced (issue 363): a switch at the top of Test my building, and folds whose closed line carries
+   the key figure. One spacing scale throughout: 4, 8, 12, 16, 24. Sections 16 top and bottom; heading to content
+   12; blocks in a section 12 apart; fold rows 12 top and bottom; a label 4 above its value or control. */
+.pf__modebar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 16px; font-size: var(--fs-xs); color: var(--muted); }
+.pf__modebar .pf__seg2 button { min-width: 72px; }
+.pf__tmb .pf__sec { padding: 16px 0; }
+.pf__tmb .pf__h { margin: 0 0 12px; }
+.pf__tmb .pf__sec > * { margin-top: 0; margin-bottom: 0; }
+.pf__tmb .pf__sec > * + * { margin-top: 12px; }
+.pf__tmb .pf__chips { gap: 8px; }
+.pf__tmb .pf__sliders { gap: 12px; }
+.pf__tmb .pf__sliders--3 { align-items: stretch; }
+.pf__tmb .pf__sliders--3 .pf__sl { display: flex; flex-direction: column; justify-content: space-between; }
+.pf__tmb .pf__sll { display: flex; flex-wrap: wrap; gap: 0 4px; align-items: baseline; }
+.pf__tmb .pf__sll .pf__note { margin: 0; }
+.pf__tmb .pf__sliders--3 .pf__note { display: inline; font-size: var(--fs-xs); }
+.pf__tmb .pf__sec > .pf__fold + .pf__fold { margin-top: 0; }
+.pf__fold { border-top: 1px solid var(--rule); }
+.pf__fold > summary { display: grid; grid-template-columns: 12px 156px 1fr; column-gap: 8px; align-items: baseline; padding: 12px 0; list-style: none; cursor: pointer; }
+.pf__fold > summary::-webkit-details-marker { display: none; }
+.pf__fold > summary::before { content: "\25B8"; color: var(--muted); font-size: 11px; }
+.pf__fold[open] > summary::before { content: "\25BE"; }
+.pf__fold > summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.pf__ft { font-size: var(--fs-sm); font-weight: 600; color: var(--ink); }
+.pf__fs { font-size: var(--fs-sm); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.pf__fb { padding: 0 0 16px 20px; }
+.pf__fb > :first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.pf__fb > .ops > .by__lab:first-child, .pf__fb > .pf__wi > .pf__lbl:first-child, .pf__fb > .pk > .pk__h:not(:has(button)) { display: none; }
+.pf__tmb .pf__sec:has(> .pf__fold:last-child) { padding-bottom: 0; }
+.pf__sec--fold { padding: 0 !important; }
+.pf__sec--fold > .pf__fold { border-top: 0; }
+@media (max-width: 480px) {
+  .pf__fold > summary { grid-template-columns: 12px 1fr; row-gap: 4px; }
+  .pf__fs { grid-column: 2; }
+}
