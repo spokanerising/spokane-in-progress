@@ -18,5 +18,5 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
-      - run: sudo apt-get install -y --no-install-recommends poppler-utils
+      - run: sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr
       - run: python3 tools/uw_probe.py
