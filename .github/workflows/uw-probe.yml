@@ -1,0 +1,22 @@
+name: UW apartment report check
+
+# One-time check for issue 336: can GitHub reach the UW apartment market
+# reports, and what do the Spokane County tables look like? Changes nothing.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - tools/uw_probe.py
+      - .github/workflows/uw-probe.yml
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get install -y --no-install-recommends poppler-utils
+      - run: python3 tools/uw_probe.py
