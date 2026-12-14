@@ -1,12 +1,12 @@
-/* The Development Atlas pro forma (issue 314, beta): two tabs on a lot’s card. The math is
+/* The Development Atlas pro forma (issue 314, beta): tabs on a lot’s card. The math is
    proforma/engine.js (issue 320, step B); this file only draws the card and keeps its scenario.
-   "Does it pencil?" picks a building that fits the lot, sizes it, and shows the
-   profit, the timeline, and a recommendation. "Your numbers" lets a reader type
-   over any assumption. Assumptions live in data/proforma.json, each with its
-   source; the lot's MFTE area and Qualified Census Tract come from layers/.
-   Every choice and slider stays inside what the lot's zoning allows (the
-   Atlas's own envelope: floors, footprint, and floor area). atlas.js calls
-   ProForma.attach(parcel, card) when a lot's card opens. */
+   "Find what pencils" searches every design the lot allows and shows the best fit, a runner-up,
+   something different and an option needing a quote (step E). "Test my building" sizes the
+   reader's own building and shows the profit, its range, what if, and the timeline. "See the
+   math" (Your numbers) lets a reader type over any assumption; "Compare" sets up to three pinned
+   designs side by side. Assumptions live in data/proforma.json, each with its source; the lot's
+   MFTE area and Qualified Census Tract come from layers/. Every choice and slider stays inside
+   what the lot's zoning allows. atlas.js calls ProForma.attach(parcel, card) when a lot's card opens. */
 (function () {
   "use strict";
 
@@ -42,7 +42,7 @@
   // ---- state: the scenario on the card; every number comes from the engine -------------------
   const st = { ov: {}, park: { per: null, count: null, where: "surface" } };   // parking: none set until the reader picks
   let parkCustom = false, RING = null;
-  let lot = null, card = null, tab = "z";
+  let lot = null, card = null, tab = "z", BACK = "p";   // tabs: z, f (Find what pencils), p (Test my building); views: a (See the math), c (Compare)
   const ctx = () => ({ snap: SNAP, site: lot });
   const TYPES = () => D.types;
   const typeOf = (id) => D.types.find((x) => x.id === id);
@@ -100,6 +100,178 @@
       ${small ? "" : `<p class="pf__vs">${m.maxLand > 0 ? `It could pay up to <strong>${usd(m.maxLand)}</strong> for the land, which we put at ${usd(m.land)}.` : `It falls short even if the land were free.`}</p>`}
     </div>`;
   }
+  // ---- step E: the answer, its range, and what would flip it -----------------------------------
+  const VERD = { meets: ["Meets the target", "is-good"], depends: ["Depends on assumptions", "is-close"], below: ["Below target", "is-bad"],
+    needs: ["Needs more information", "is-close"], short: ["Can’t be built as drawn", "is-bad"] };
+  const WHERE_SHORT = { surface: "surface", inside: "garage", under: "underground", garage1: "garage", garage2: "two-car garage", pad: "driveway" };
+  const TYPE_NOUN = { tri: "triplex", four: "fourplex", town: "townhomes", walk: "walk-up flats", pod: "5-over-1", mid: "mid-rise", high: "high-rise" };
+  function describe(o) {   // "20 walk-up flats to rent: 750 sq. ft. homes on 3 floors, 15 surface spaces"
+    const town = o.id === "town", homes = ["tri", "four"].includes(o.id) ? `A ${TYPE_NOUN[o.id]}` : `${o.units} ${town ? "townhomes" : o.id === "walk" ? "walk-up flats" : `homes in a ${TYPE_NOUN[o.id]}`}`;
+    const ten = o.tenure === "rent" ? "to rent" : town ? "to sell" : "sold as condos";
+    const park = !o.spaces ? "no parking" : town ? `${o.where === "pad" ? "a driveway" : "a garage"} each` : `${o.spaces} ${WHERE_SHORT[o.where] || ""} ${o.spaces === 1 ? "space" : "spaces"}`;
+    return { head: `${homes} ${ten}${PROG_SHORT[o.prog]}`, rest: `${n0(o.size)} sq. ft. homes on ${o.floors} floors, ${park}` };
+  }
+  const asOpt = (sc, m) => ({ id: sc.type, tenure: sc.tenure, prog: sc.prog, units: sc.units, size: sc.size, floors: sc.floors, spaces: m.pk.have, where: m.pk.where });
+  function rangeHtml(m, s) {   // a dot on an axis: expected, with the bad-to-good band and the target marked
+    const v = [s.bad.margin, m.margin, s.good.margin, m.a.margin], lo = Math.min(-0.1, Math.floor(Math.min(...v) * 10) / 10), hi = Math.max(0.4, Math.ceil(Math.max(...v) * 10) / 10);
+    const x = (t) => `${((t - lo) / (hi - lo) * 100).toFixed(2)}%`, ticks = [];
+    for (let t = lo; t <= hi + 1e-9; t += (hi - lo) > 0.6 ? 0.2 : 0.1) ticks.push(Math.round(t * 10) / 10);
+    const tl = (t, i) => `<span class="pf__rgl" style="left:${x(t)}${i === 0 ? ";transform:none" : i === ticks.length - 1 ? ";transform:translateX(-100%)" : ""}">${t < 0 ? "−" : ""}${Math.abs(Math.round(t * 100))}%</span>`;
+    return `<div class="pf__rg" role="img" aria-label="Profit on cost: ${pct(m.margin, 1)} expected, ${pct(s.bad.margin)} if things go badly, ${pct(s.good.margin)} if they go well; target ${pct(m.a.margin)}">
+        <i class="pf__rgax"></i>${ticks.map((t, i) => `<i class="pf__rgt" style="left:${x(t)}"></i>${tl(t, i)}`).join("")}
+        <i class="pf__rgb" style="left:${x(Math.min(s.bad.margin, s.good.margin))};width:${(Math.abs(s.good.margin - s.bad.margin) / (hi - lo) * 100).toFixed(2)}%"></i>
+        <i class="pf__rgg" style="left:${x(m.a.margin)}"></i><span class="pf__rggl" style="left:${x(m.a.margin)}">Target ${pct(m.a.margin)}</span><i class="pf__rgd" style="left:${x(m.margin)}"></i></div>
+      <p class="pf__rgk">Profit on cost: <b>${pct(m.margin, 1)}</b> expected, ${pct(s.bad.margin)} if things go badly, ${pct(s.good.margin)} if they go well.</p>`;
+  }
+  function flipText(sc, m) {
+    const f = E.flip(sc, ctx()), goal = pct(m.a.margin), what = sc.tenure === "rent" ? "rents" : "sale prices", out = [];
+    if (f.cost != null) out.push(`building costs ${f.cost > 0 ? "rise" : "fall"} ${pct(Math.abs(f.cost))}`);
+    if (f.price != null) out.push(`${what} ${f.price > 0 ? "rise" : "fall"} ${pct(Math.abs(f.price))}`);
+    const head = out.length ? `${f.meets ? `It drops below ${goal}` : `It reaches ${goal}`} if ${out.join(" or ")}.` : `${f.meets ? "It stays above" : "It stays below"} ${goal} even if costs or ${what} move by 60%.`;
+    const r = Math.abs(f.rate - m.margin) < 0.01 ? " Loan rates matter little." : ` A point higher on loan rates takes it to ${pct(f.rate, 1)}.`;
+    return head + r;
+  }
+  function answerHtml(sc, m, title, extra) {
+    const s = E.stress(sc, ctx()), v = E.verdict(sc, ctx(), m, s), [word, tone] = VERD[v];
+    const sub = v === "short" ? `${m.pk.short} parking ${m.pk.short === 1 ? "space" : "spaces"} short; these numbers count the ${m.pk.have} that fit`
+      : v === "needs" ? COND[m.cond][0].toLowerCase() : `against a ${pct(m.a.margin)} target`;
+    return `<div class="pf__verdict pf__ans ${tone}">
+      <p class="pf__vk">${title ? `${title} · ` : ""}${word} <span>${sub}</span></p>
+      ${title ? `<h3 class="pf__ansh">${esc(describe(asOpt(sc, m)).head)}: ${esc(describe(asOpt(sc, m)).rest)}</h3>` : ""}
+      <div class="pf__figs"><div><b>${pct(m.margin, 1)}</b><span>profit on cost (${m.profit >= 0 ? usd(m.profit) : `a loss of ${usd(-m.profit)}`})</span></div>
+        <div><b>${m.maxLand > 0 ? usd(m.maxLand) : "Nothing"}</b><span>the most it could pay for land${m.maxLand > 0 ? `; we put it at ${usd(m.land)}` : ", even free land falls short"}</span></div></div>
+      ${rangeHtml(m, s)}
+      ${extra || ""}
+      <p class="pf__why"><b>What would change it.</b> ${flipText(sc, m)}</p>
+    </div>`;
+  }
+  function whyLeads(b, r) {   // one plain reason the best fit beats the runner-up
+    if (!r) return "";
+    const dt = r.tdc - b.tdc, dw = b.worth - r.worth;
+    const small = (v) => Math.abs(v) < 10000;
+    const reason = small(dw) ? (dt > 0 ? `it costs ${usd(dt)} less to build for about the same value` : `it is worth about the same, for ${usd(-dt)} more`)
+      : dt > 0 && dw >= 0 ? `it costs ${usd(dt)} less to build and is worth ${usd(dw)} more`
+      : dt > 0 ? `it costs ${usd(dt)} less to build, more than the ${usd(-dw)} of value it gives up`
+      : dw > 0 ? `it costs ${usd(-dt)} more, but is worth ${usd(dw)} more` : "its costs and value balance better";
+    return `<p class="pf__why"><b>Why it leads.</b> It beats ${esc(describe(r).rest.replace(/^/, "the version with "))} (${pct(r.margin, 1)}): ${reason}.</p>`;
+  }
+
+  // ---- step E: Find what pencils ------------------------------------------------------------------
+  let FOUND = null, FOUNDKEY = "";
+  const locks = { units: null, park: null, tenure: null };   // park: null until the reader sets parking, then locked by default
+  function found() {
+    const parkLocked = locks.park == null ? E.parking(st, ctx()).set : locks.park;
+    const key = JSON.stringify([lot && lot.P.id, st.ov, st.park, locks, parkLocked]);
+    if (key !== FOUNDKEY) { FOUND = E.pick(E.search(st, ctx(), { units: locks.units, park: parkLocked, tenure: locks.tenure })); FOUNDKEY = key; }
+    return { r: FOUND, parkLocked };
+  }
+  function findHtml() {
+    settle();
+    const { r, parkLocked } = found(), goal = target(), k = E.parking(st, ctx()), a = A();
+    if (!r) return `<p class="pf__no">Nothing this lot allows could be tested.</p>`;
+    const b = r.best, bm = E.evaluate(b.scenario, ctx());
+    const lk = (on) => (on ? ` <span class="pf__lk">(locked)</span>` : "");
+    const q = `<p class="pf__q">Searching with <button type="button" class="pf__qb" data-lock="units">${locks.units ? `exactly ${locks.units} homes` : "any number of homes"}</button>${lk(locks.units)},
+      ${k.set ? `<button type="button" class="pf__qb" data-lock="park">${st.type === "town" ? "your parking" : st.park.count != null ? `${st.park.count} parking spaces` : `${perTxt(st.park.per)} parking spaces a home`}</button>${lk(parkLocked)}` : `<button type="button" class="pf__qb" data-tab-go="p">no parking set</button>`},
+      <button type="button" class="pf__qb" data-lock="tenure">${locks.tenure === "rent" ? "renting only" : locks.tenure === "sell" ? "selling only" : "rent or sell"}</button>${lk(locks.tenure)},
+      a ${pct(goal)} target and ${usd(a.land)} for the land (<button type="button" class="pf__qb" data-tab-go="a">change</button>). Best of ${r.tested} designs tested.</p>`;
+    const alt = (lbl, o, note, i) => {
+      const d = describe(o);
+      return `<div class="pf__alt"><p class="pf__lbl">${lbl}</p><div><p class="pf__altn">${esc(d.head)}</p><p class="pf__altd">${esc(d.rest)}. ${note}</p></div>
+        <div class="pf__altv"><b>${pct(o.margin, 1)}</b><span>${o.cond ? "before insurance" : ""}</span></div>
+        <p class="pf__altgo"><button type="button" class="pf__link" data-show="${i}">Show it</button><button type="button" class="pf__link" data-pin-opt="${i}">Pin</button></p></div>`;
+    };
+    const shortBy = (o) => o.margin < goal ? ` About ${usd((goal - o.margin) * o.tdc)} short of the target.` : "";
+    const cm = r.cond && E.compare(r.cond.scenario, ctx());
+    return `${q}
+      ${answerHtml(b.scenario, bm, "Best fit", whyLeads(b, r.runner))}
+      <div class="pf__acts"><button type="button" class="pf__btn" data-show="best">Edit this building</button><button type="button" class="pf__link" data-pin-opt="best">Pin to compare</button><button type="button" class="pf__link" data-math="best">See the math</button></div>
+      <div class="pf__alts">
+        ${r.runner ? alt("Runner-up", r.runner, `The same kind of building, done another way.${shortBy(r.runner)}`, "runner") : ""}
+        ${r.other ? alt("Something different", r.other, `Done in ${E.evaluate(r.other.scenario, ctx()).P0 + E.evaluate(r.other.scenario, ctx()).C + E.evaluate(r.other.scenario, ctx()).L} months.${shortBy(r.other)}`, "other") : ""}
+        ${r.cond ? alt(r.cond.cond === "lihtc" ? "Could do better, with tax credits" : "Could do better, if insurable", r.cond, r.cond.cond === "lihtc" ? COND.lihtc[1]
+          : `<span class="pf__flag">Needs a warranty quote.</span> ${cm.ceiling > 0 ? `It could spend up to ${usd(cm.ceiling)} on insurance and still make ${pct(goal)}.` : ""}`, "cond") : ""}
+      </div>
+      <p class="atlas__fine">The range tests each design with building costs 10% higher, rents or prices 5% lower and three months’ delay, and with the reverse. These are tests, not odds. Placeholder figures are labeled in See the math.</p>`;
+  }
+
+  // ---- step E: what if, and pinned designs to compare -------------------------------------------
+  let WI = null;   // the what-if the reader is looking at
+  const WHATIF = [
+    ["cost", "Costs rise 10%", (sc, a) => ({ ov: { cost: a.cost * 1.1 } })],
+    ["lease", "Lease-up or sales take 6 months longer", (sc, a) => ({ ov: { lease: a.lease + 6 } })],
+    ["fewer", "Fewer homes", (sc) => ({ units: Math.max(bounds().units[0], Math.round(sc.units * 0.8)) })],
+    ["rate", "Rates rise a point", (sc, a) => ({ ov: { rate: a.rate + 0.01, perm: (a.perm || 0) + 0.01 } })],
+    ["price", "Rents or prices 5% lower", (sc, a) => ({ ov: sc.tenure === "rent" ? { rentHome: a.rentHome * 0.95 } : { saleHome: a.saleHome * 0.95 } })],
+  ];
+  const wiScenario = (key) => {
+    const w = WHATIF.find((x) => x[0] === key), ch = w[2](st, A());
+    return E.settle(Object.assign({}, st, ch.units ? { units: ch.units } : {}, { ov: Object.assign({}, st.ov, ch.ov || {}), park: Object.assign({}, st.park) }), ctx());
+  };
+  function whatIfHtml(m) {
+    const opts = WHATIF.filter(([k]) => k !== "fewer" || bounds().units[0] < st.units);
+    const row = (l, a, b, d, bad) => `<tr><th scope="row">${l}</th><td>${a}</td><td>${b}</td><td class="${bad ? "pf__dn" : ""}">${d}</td></tr>`;
+    let body = "";
+    if (WI) {
+      const sc = wiScenario(WI), w = E.evaluate(sc, ctx()), lab = WHATIF.find((x) => x[0] === WI)[1] + (WI === "fewer" ? ` (${sc.units})` : "");
+      const sg = (v, f) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${f(Math.abs(v))}`;
+      body = `<table class="pf__ba"><thead><tr><th></th><th scope="col">Your building</th><th scope="col">${lab}</th><th scope="col">Change</th></tr></thead><tbody>
+        ${row("Profit on cost", pct(m.margin, 1), pct(w.margin, 1), `${sg(Math.round((w.margin - m.margin) * 1000) / 10, (x) => x.toFixed(1))} pts`, w.margin < m.margin)}
+        ${row("Profit", usd(m.profit), usd(w.profit), sg(w.profit - m.profit, usd), w.profit < m.profit)}
+        ${row("Total cost", usd(m.tdc), usd(w.tdc), sg(w.tdc - m.tdc, usd), false)}
+        ${row("Most it could pay for land", m.maxLand > 0 ? usd(m.maxLand) : "Nothing", w.maxLand > 0 ? usd(w.maxLand) : "Nothing", sg(w.maxLand - m.maxLand, usd), w.maxLand < m.maxLand)}
+        ${WI === "fewer" ? row("Homes", n0(m.units), n0(w.units), sg(w.units - m.units, n0), false) : ""}
+      </tbody></table>
+      <p class="pf__note2">${w.margin >= m.a.margin ? `It still makes the ${pct(m.a.margin)} target.` : `It misses the ${pct(m.a.margin)} target${w.maxLand > 0 ? ` unless the land costs ${usd(w.maxLand)} or less` : ", even with free land"}.`}
+        <button type="button" class="pf__link" data-wi-keep>Keep this change</button> <button type="button" class="pf__link" data-wi="">Undo</button></p>`;
+    }
+    return `<div class="pf__wi"><p class="pf__lbl">What if</p><p class="pf__wio">${opts.map(([k, l]) => `<button type="button" class="pf__wib" data-wi="${k}" aria-pressed="${WI === k}">${l}</button>`).join("")}</p>${body}</div>`;
+  }
+
+  const PINS = [];   // up to three designs on this lot, each a whole scenario
+  function pin(sc) {
+    const key = JSON.stringify([sc.type, sc.tenure, sc.prog, sc.units, sc.size, sc.floors, sc.park, sc.ov]);
+    if (PINS.some((p) => p.key === key)) return;
+    if (PINS.length >= 3) PINS.shift();
+    PINS.push({ key, sc: JSON.parse(JSON.stringify(sc)) });
+  }
+  function cmpRows() {
+    return PINS.map((p) => { const m = E.evaluate(p.sc, ctx()), s = E.stress(p.sc, ctx()); return { sc: p.sc, m, s, v: E.verdict(p.sc, ctx(), m, s), d: describe(asOpt(p.sc, m)) }; });
+  }
+  function cmpHtml() {
+    const R = cmpRows();
+    if (!R.length) return `<p class="pf__back"><button type="button" class="pf__link" data-tab-go="${BACK}">← Back</button></p><p class="pf__no">Nothing pinned yet. Use “Pin to compare” on a design.</p>`;
+    const priced = R.filter((r) => r.v !== "needs");
+    const bestOf = (f, hi) => { const v = priced.map(f); return v.length > 1 && new Set(v).size > 1 ? (hi ? Math.max(...v) : Math.min(...v)) : null; };
+    const b = { margin: bestOf((r) => r.m.margin, true), land: bestOf((r) => r.m.maxLand, true), eq: bestOf((r) => r.m.eqIn, false), mo: bestOf((r) => r.m.P0 + r.m.C + r.m.L, false) };
+    const cell = (r, v, x, isBest, sub) => `<td>${isBest && r.v !== "needs" ? `<b class="pf__best">${v}</b>` : x ? `<b>${v}</b>` : v}${sub ? `<small>${sub}</small>` : ""}</td>`;
+    const rows = [
+      ["Verdict", (r) => `<td><span class="pf__vd ${VERD[r.v][1]}"><i></i>${VERD[r.v][0]}</span></td>`],
+      ["Profit on cost", (r) => cell(r, pct(r.m.margin, 1), true, r.m.margin === b.margin, `${pct(r.s.bad.margin)} to ${pct(r.s.good.margin)}${r.v === "needs" ? ", before insurance" : ""}`)],
+      ["Homes and parking", (r) => cell(r, `${r.m.units} of ${n0(r.sc.size)} sq. ft.`, false, false, r.m.pk.have ? `${r.m.pk.have} ${WHERE_SHORT[r.m.pk.where] || ""} ${r.m.pk.have === 1 ? "space" : "spaces"}${r.m.pk.short ? `, ${r.m.pk.short} short` : ""}` : "no parking")],
+      ["Total cost", (r) => cell(r, usd(r.m.tdc), false, false, `${usd(r.m.tdc / r.m.units)} a home`)],
+      ["Value or sales", (r) => cell(r, usd(r.m.worth), false, false, r.m.rent ? "value once leased" : "sales, after costs")],
+      ["Most it could pay for land", (r) => cell(r, r.m.maxLand > 0 ? usd(r.m.maxLand) : "Nothing", true, r.m.maxLand === b.land, r.m.maxLand < r.m.land ? `below the ${usd(r.m.land)} we assume` : "")],
+      ["Investors’ cash in", (r) => cell(r, usd(r.m.eqIn), false, r.m.eqIn === b.eq, r.m.irr != null && r.m.back > r.m.eqIn ? `about ${pct(r.m.irr)} a year` : "")],
+      ["Time to finish", (r) => cell(r, `${r.m.P0 + r.m.C + r.m.L} months`, false, r.m.P0 + r.m.C + r.m.L === b.mo, r.m.rent ? `then ${r.m.holdYrs} years owning` : "including sales")],
+      ["Needed before an offer", (r) => `<td>${r.v === "needs" ? `<span class="pf__flag">${COND[r.m.cond][0]}</span>` : r.m.rent ? "Local rent comparables" : "Local sale prices"}</td>`],
+      ["", (r, i) => `<td><button type="button" class="pf__link" data-load="${i}">Load on the card</button> <button type="button" class="pf__link" data-unpin="${i}">Remove</button></td>`],
+    ];
+    return `<div class="pf__ctop"><p class="pf__back"><button type="button" class="pf__link" data-tab-go="${BACK}">← Back</button></p><p><button type="button" class="pf__link" data-csv>Export CSV</button></p></div>
+      <h3 class="pf__h pf__h--adv">Compare designs</h3>
+      <p class="pf__q">${R.length} pinned, up to 3. The same land price, rates and assumptions for each.</p>
+      <div class="pf__cmpw"><table class="pf__cmp2"><thead><tr><th></th>${R.map((r, i) => `<th scope="col"><span class="pf__lbl">Design ${i + 1}</span><span class="pf__cmpn">${esc(r.d.head)}</span><small>${esc(r.d.rest)}</small></th>`).join("")}</tr></thead>
+        <tbody>${rows.map(([l, f]) => `<tr><th scope="row">${l}</th>${R.map((r, i) => f(r, i)).join("")}</tr>`).join("")}</tbody></table></div>
+      <p class="atlas__fine">Underlined: the best on that row among designs we can price. Every design gets the same tests for things going badly or well.</p>`;
+  }
+  function csv() {
+    const R = cmpRows(), q = (v) => `"${String(v).replace(/"/g, '""')}"`;
+    const lines = [["Design", "Homes", "Size (sq. ft.)", "Floors", "Parking spaces", "Total cost", "Value or sales", "Profit", "Profit on cost", "If things go badly", "If they go well", "Most for land", "Investors' cash in", "Months to finish", "Verdict"]];
+    R.forEach((r) => lines.push([`${r.d.head}: ${r.d.rest}`, r.m.units, r.sc.size, r.sc.floors, r.m.pk.have, Math.round(r.m.tdc), Math.round(r.m.worth), Math.round(r.m.profit), r.m.margin.toFixed(4), r.s.bad.margin.toFixed(4), r.s.good.margin.toFixed(4), Math.round(r.m.maxLand), Math.round(r.m.eqIn), r.m.P0 + r.m.C + r.m.L, VERD[r.v][0]]));
+    const blob = new Blob([lines.map((l) => l.map(q).join(",")).join("\n")], { type: "text/csv" }), a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = `atlas-${lot.P.id}-compare.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
   function costBar(m) {
     const need = m.tdc * (1 + m.a.margin), top = Math.max(need, m.worth) * 1.04;
     const w = (v) => `${(Math.max(0, v) / top * 100).toFixed(2)}%`;
@@ -245,18 +417,6 @@
   function simpleHtml() {
     settle();
     const b = bounds(), m = model(), t = m.t, a = m.a, rent = m.rent, d = defaults();
-    const goal = target(), theirs = "margin" in st.ov, r = best(), top = r[0], ok = top && !top.cond && !top.short && top.margin >= goal;
-    const beat = top && !top.cond && r.find((o) => o.cond && o.margin > top.margin);   // an option we can't price that looks better
-    const showing = top && top.id === st.type && top.tenure === st.tenure && top.prog === st.prog && top.units === st.units && top.size === st.size;
-    const rec = top ? `<div class="pf__rec ${ok ? "is-good" : ""}">
-        <div class="pf__rectop"><div>
-          <p class="pf__reck">${ok ? "Most likely to pencil" : top.cond && top.margin >= goal ? "Might pencil" : "Closest to penciling"}</p>
-          <p class="pf__recm">${optName(top)}: ${pct(top.margin, !ok && Math.round(top.margin * 100) >= Math.round(goal * 100) ? 1 : 0)} profit on cost${ok || top.margin >= goal ? "" : `, short of ${theirs ? "your" : "the usual"} ${pct(goal)}`}.${top.cond ? ` ${COND[top.cond][0]}.` : ""}</p></div>
-          ${showing ? `<span class="pf__recon">Shown below</span>` : `<button type="button" class="pf__try" data-try="0">Show it</button>`}</div>
-        ${beat ? `<p class="pf__fine2">${optName(beat)} might reach ${pct(beat.margin)}, but it ${COND[beat.cond][0].toLowerCase()}, which this estimate leaves out.</p>` : ""}
-        ${r.length > 1 ? `<details class="pf__recmore"><summary>See the other options</summary><ol>${r.slice(1, 5).map((o, i) => `<li><button type="button" class="pf__link" data-try="${i + 1}">${optName(o)}</button><span class="pf__recp">${pct(o.margin)}</span>${o.cond ? `<em>${COND[o.cond][0]}</em>` : ""}${o.short ? `<em>Parking ${o.short} short</em>` : ""}</li>`).join("")}</ol>
-        <p class="pf__fine2">Every building this lot allows, ranked by profit on cost against ${theirs ? `your ${pct(goal)} target` : `a ${pct(goal)} benchmark`}. Condos and tax-credit projects come after the rest: their warranty insurance and credit awards aren’t priced here, so treat them as possibilities, not answers.</p></details>` : ""}
-      </div>` : "";
     const fit = TYPES().filter((x) => !why(x)), nofit = TYPES().filter((x) => why(x) && !(x.onlyDowntown && lot.P.fam !== "dt"));
     const progs = PROGRAMS.map((g) => [g, progNo(g)]);
     const used = Math.round(m.used * 100);
@@ -270,8 +430,7 @@
     const sale = rent && m.back > 0 ? ` That includes selling the building after ${m.holdYrs} years, at a cap rate ${pct(a.exit, 2)} higher than today’s.` : "";
     const nOv = Object.keys(st.ov).length;
     return `
-      ${rec}
-      <section class="pf__sec"><h3 class="pf__h"><span>1</span>What to build</h3>
+      <section class="pf__sec pf__sec--first"><h3 class="pf__h"><span>1</span>What to build</h3>
         <div class="pf__chips" role="group" aria-label="Building">${fit.map((x) => `<button type="button" class="pf__chip" data-type="${x.id}" aria-pressed="${x.id === st.type}">${x.name}</button>`).join("")}</div>
         <p class="pf__what"><b>${t.name}.</b> ${esc(t.what)}</p>
         <div class="pf__row2">
@@ -293,7 +452,7 @@
         </div>
       </section>
       <section class="pf__sec"><h3 class="pf__h"><span>3</span>Does it pencil?</h3>
-        ${verdict(m)}
+        ${answerHtml(st, m)}
         ${costBar(m)}
         <div class="pf__sliders">
           ${slider("ov.cost", "Building cost", `$${n0(a.cost)}`, 120, 500, 5, a.cost, "a sq. ft.")}
@@ -305,6 +464,7 @@
             : slider("ov.parkSale", "Parking adds to each sale", usd(a.parkSale), 0, 80000, 1000, a.parkSale, a.parkSale ? "a home" : "a home, until you know")) : ""}
         </div>
         ${parkMoney(m)}
+        ${whatIfHtml(m)}
       </section>
       ${compareHtml()}
       <section class="pf__sec"><h3 class="pf__h"><span>${D.condo ? 5 : 4}</span>Timeline and return</h3>
@@ -313,7 +473,7 @@
         <p class="pf__ret">${ret}${sale}</p>
         ${rent ? `<div class="pf__sliders">${slider("ov.hold", "Sell after", `${m.holdYrs} years`, 3, 15, 1, m.holdYrs, "changes the investors’ return, not the verdict")}</div>` : ""}
       </section>
-      <button type="button" class="pf__go" data-tab-go="a">${nOv ? `Edit your ${nOv === 1 ? "own number" : `${nOv} own numbers`}` : "Use your own numbers"}</button>
+      <div class="pf__acts"><button type="button" class="pf__btn" data-pin>Pin to compare</button><button type="button" class="pf__link" data-tab-go="a">${nOv ? `See the math (${nOv} of your own ${nOv === 1 ? "number" : "numbers"})` : "See the math"}</button><button type="button" class="pf__link" data-tab-go="f">Find something better</button>${PINS.length ? `<button type="button" class="pf__link" data-tab-go="c">Compare ${PINS.length} pinned</button>` : ""}</div>
       <p class="atlas__fine">A rough, beta estimate for curious readers, not financial advice or an appraisal. Several inputs are placeholders until local figures arrive; each is labeled in Your numbers.</p>`;
   }
 
@@ -416,10 +576,29 @@
   function draw() {
     const body = card.querySelector(".pf"), y = card.scrollTop;
     const focus = document.activeElement && document.activeElement.id;
-    body.innerHTML = tab === "a" ? advHtml() : simpleHtml();
+    body.innerHTML = tab === "a" ? `<p class="pf__back"><button type="button" class="pf__link" data-tab-go="${BACK}">← Back</button></p>${advHtml()}` : tab === "c" ? cmpHtml() : tab === "f" ? findHtml() : simpleHtml();
+    card.classList.toggle("pf-wide", tab === "c");
     card.scrollTop = y;
     if (focus && focus.startsWith("pf-")) { const el = document.getElementById(focus); if (el) el.focus(); }
     body.querySelectorAll("[data-try]").forEach((x) => x.addEventListener("click", () => { applyOpt(best()[+x.dataset.try]); draw(); }));
+    const opt = (k) => FOUND && (k === "best" ? FOUND.best : FOUND[k]);
+    const load = (sc) => { Object.assign(st, E.settle(JSON.parse(JSON.stringify(sc)), ctx())); WI = null; };
+    body.querySelectorAll("[data-show]").forEach((x) => x.addEventListener("click", () => { load(opt(x.dataset.show).scenario); setTab("p"); }));
+    body.querySelectorAll("[data-math]").forEach((x) => x.addEventListener("click", () => { load(opt(x.dataset.math).scenario); BACK = "f"; setTab("a"); }));
+    body.querySelectorAll("[data-pin-opt]").forEach((x) => x.addEventListener("click", () => { pin(opt(x.dataset.pinOpt).scenario); BACK = tab; setTab("c"); }));
+    body.querySelectorAll("[data-pin]").forEach((x) => x.addEventListener("click", () => { pin(st); BACK = tab; setTab("c"); }));
+    body.querySelectorAll("[data-lock]").forEach((x) => x.addEventListener("click", () => {
+      const k = x.dataset.lock;
+      if (k === "units") locks.units = locks.units ? null : st.units;
+      if (k === "park") locks.park = !found().parkLocked;
+      if (k === "tenure") locks.tenure = locks.tenure === null ? "rent" : locks.tenure === "rent" ? "sell" : null;
+      draw();
+    }));
+    body.querySelectorAll("[data-wi]").forEach((x) => x.addEventListener("click", () => { WI = x.dataset.wi && WI !== x.dataset.wi ? x.dataset.wi : null; draw(); }));
+    body.querySelectorAll("[data-wi-keep]").forEach((x) => x.addEventListener("click", () => { const sc = wiScenario(WI); st.units = sc.units; st.ov = sc.ov; WI = null; settle(); draw(); }));
+    body.querySelectorAll("[data-load]").forEach((x) => x.addEventListener("click", () => { load(PINS[+x.dataset.load].sc); setTab("p"); }));
+    body.querySelectorAll("[data-unpin]").forEach((x) => x.addEventListener("click", () => { PINS.splice(+x.dataset.unpin, 1); draw(); }));
+    body.querySelectorAll("[data-csv]").forEach((x) => x.addEventListener("click", csv));
     body.querySelectorAll("[data-type]").forEach((x) => x.addEventListener("click", () => { pickType(x.dataset.type); draw(); }));
     const park = (o) => { st.park = Object.assign({}, st.park, o); draw(); };
     body.querySelectorAll("[data-pper]").forEach((x) => x.addEventListener("click", () => { parkCustom = false; park({ per: Number(x.dataset.pper), count: null }); }));
@@ -456,11 +635,12 @@
       draw();
     }));
     body.querySelectorAll("[data-reset]").forEach((x) => x.addEventListener("click", () => { if (x.dataset.reset === "*") st.ov = {}; else delete st.ov[x.dataset.reset]; draw(); }));
-    body.querySelectorAll("[data-tab-go]").forEach((x) => x.addEventListener("click", () => setTab(x.dataset.tabGo)));
+    body.querySelectorAll("[data-tab-go]").forEach((x) => x.addEventListener("click", () => { if ("ac".includes(x.dataset.tabGo) && "fp".includes(tab)) BACK = tab; setTab(x.dataset.tabGo); }));
   }
   function setTab(k) {
     tab = k;
-    card.querySelectorAll(".pf__tabs [role=tab]").forEach((x) => { const on = x.dataset.tab === k; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1; });
+    const shown = "ac".includes(k) ? BACK : k;   // See the math and Compare open from a tab, which stays marked
+    card.querySelectorAll(".pf__tabs [role=tab]").forEach((x) => { const on = x.dataset.tab === shown; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1; });
     card.querySelector(".pf__zoning").hidden = k !== "z";
     card.querySelector(".pf").hidden = k === "z";
     if (k !== "z") { draw(); card.scrollTop = 0; }
@@ -478,8 +658,9 @@
       el.classList.add("pf-on");   // one width for every tab
       delete st.ov.land;   // a reader's other numbers (rates, margin, and so on) follow them from lot to lot
       pickType(fits[fits.length - 1].id);
-      const top = best()[0];
-      if (top) applyOpt(top);   // open on the option most likely to pencil
+      PINS.length = 0; WI = null; locks.units = null; locks.tenure = null;
+      const r = E.pick(E.search(st, ctx(), {}));
+      if (r) applyOpt(r.best);   // open on the best fit of every design tested
       const head = el.querySelector(".atlas__sub");
       if (!head) return;
       const rest = document.createElement("div");
@@ -487,7 +668,7 @@
       while (head.nextSibling) rest.appendChild(head.nextSibling);
       const tabs = document.createElement("div");
       tabs.className = "pf__tabs"; tabs.setAttribute("role", "tablist"); tabs.setAttribute("aria-label", "This lot");
-      tabs.innerHTML = [["z", "Zoning"], ["p", "Does it pencil?"], ["a", "Your numbers"]]
+      tabs.innerHTML = [["z", "Zoning"], ["f", "Find what pencils"], ["p", "Test my building"]]
         .map(([k, l]) => `<button type="button" role="tab" data-tab="${k}" id="pf-tab-${k}" aria-selected="${k === "z"}" tabindex="${k === "z" ? 0 : -1}">${l}</button>`).join("");
       const pf = document.createElement("div");
       pf.className = "pf"; pf.hidden = true; pf.setAttribute("role", "tabpanel");
@@ -495,12 +676,12 @@
       tabs.addEventListener("click", (e) => { const b = e.target.closest("[data-tab]"); if (b) setTab(b.dataset.tab); });
       tabs.addEventListener("keydown", (e) => {
         if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-        const keys = ["z", "p", "a"], i = (keys.indexOf(tab) + (e.key === "ArrowRight" ? 1 : 2)) % 3;
+        const keys = ["z", "f", "p"], i = (Math.max(0, keys.indexOf("ac".includes(tab) ? BACK : tab)) + (e.key === "ArrowRight" ? 1 : 2)) % 3;
         setTab(keys[i]); tabs.querySelector(`[data-tab="${keys[i]}"]`).focus();
       });
-      if (tab !== "z") setTab(tab);   // stay on the tab the reader was using
+      if (tab !== "z") setTab("ac".includes(tab) ? BACK : tab);   // stay on the tab the reader was using
     });
   }
 
-  window.ProForma = { attach, ready, _state: () => ({ st, lot, snap: SNAP, model: () => model(), best, bounds: () => bounds(), compare: () => E.compare(st, ctx()), draw }) };
+  window.ProForma = { attach, ready, _state: () => ({ st, lot, snap: SNAP, model: () => model(), best, found: () => found().r, pins: PINS, locks, bounds: () => bounds(), compare: () => E.compare(st, ctx()), draw }) };
 })();
