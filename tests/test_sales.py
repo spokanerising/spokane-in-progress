@@ -68,4 +68,24 @@ inc = sales.incomes(fetch=census, year=2025)
 check(inc["year"] == 2024 and inc["households"] == 99109 and len(inc["brackets"]) == 16 and inc["brackets"][0] == [0, 10000, 1000, 100]
       and inc["brackets"][-1] == [200000, None, 1015, 100], f"the newest release that answers: {inc['year']}")
 
+# The yearly sales layers: found in the service list, or, when the list comes back bare, layer by layer.
+LIST = {"layers": [{"id": 4, "name": "Sales", "parentLayerId": -1}, {"id": 20, "name": "2026", "parentLayerId": 4},
+                   {"id": 19, "name": "2025", "parentLayerId": 4}, {"id": 18, "name": "2024", "parentLayerId": 4}, {"id": 2, "name": "Lots", "parentLayerId": -1}]}
+real = sales.site_facts.get_json
+try:
+    sales.site_facts.get_json = lambda url, params=None, timeout=45: LIST
+    check(sorted(sales.sales_layers({"2026", "2025"})) == [19, 20], "sales layers from the service list")
+    def bare(url, params=None, timeout=45):
+        tail = url.rsplit("/", 1)[-1]
+        if not tail.isdigit():
+            return {}
+        one = {20: "2026", 19: "2025", 18: "2024"}.get(int(tail))
+        if one is None:
+            raise RuntimeError("Invalid layer")
+        return {"type": "Feature Layer", "name": one, "parentLayer": {"id": 4, "name": "Sales"}}
+    sales.site_facts.get_json = bare
+    check(sorted(sales.sales_layers({"2026", "2025"})) == [19, 20], "a bare list: each layer asked for its name")
+finally:
+    sales.site_facts.get_json = real
+
 print(f"test_sales: {ok} checks passed")

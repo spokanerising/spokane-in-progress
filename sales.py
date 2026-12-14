@@ -147,12 +147,35 @@ def read_json(path, default):
         return default
 
 
+def sales_layers(years):
+    """The ids of the yearly sales layers for these years. The service list names them "2026", "2025"...
+    under a "Sales" group; if the list comes back without them, ask each layer for its own name."""
+    def match(name, parent):
+        name = (name or "").strip()
+        return any(name == y or (y in name and "sale" in (name + " " + parent).lower()) for y in years)
+    meta = site_facts.get_json(parcel_facts.OPEN_PROPERTY, {"f": "json"})
+    listed = meta.get("layers") or []
+    names = {x.get("id"): x.get("name") or "" for x in listed}
+    found = [x["id"] for x in listed if x.get("parentLayerId") not in (None, -1) and match(x.get("name"), names.get(x.get("parentLayerId"), ""))]
+    if found:
+        return found
+    print(f"service list: {len(listed)} layers, keys {sorted(meta)[:12]}; asking each layer")
+    for i in range(41):
+        try:
+            one = site_facts.get_json(f"{parcel_facts.OPEN_PROPERTY}/{i}", {"f": "json"})
+        except Exception:   # noqa: BLE001 - a missing layer id is expected
+            continue
+        parent = (one.get("parentLayer") or {}).get("name") or ""
+        if one.get("type") == "Feature Layer" and match(one.get("name"), parent):
+            found.append(i)
+    return found
+
+
 def run_sales(today=None):
     today = today or date.today()
     since = (today - timedelta(days=365)).isoformat()
     years = {str(today.year), str(today.year - 1)}
-    meta = site_facts.get_json(parcel_facts.OPEN_PROPERTY, {"f": "json"})
-    layers = [x["id"] for x in meta.get("layers") or [] if (x.get("name") or "").strip() in years and x.get("parentLayerId") is not None]
+    layers = sales_layers(years)
     if not layers:
         raise SystemExit("no sales layers for this year or last")
     feats = []
@@ -273,9 +296,15 @@ def run_buyers(today=None):
 
 
 if __name__ == "__main__":
+    failed = None
     if "--sales" in sys.argv:
-        run_sales()
+        try:   # the buyers' figures still refresh when the county's sales don't
+            run_sales()
+        except SystemExit as e:
+            failed = e
     if "--buyers" in sys.argv:
         run_buyers()
+    if failed:
+        raise failed
     if not {"--sales", "--buyers"} & set(sys.argv):
         print(__doc__)
