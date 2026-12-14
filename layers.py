@@ -22,7 +22,8 @@ Files (all GeoJSON, lng/lat, coordinates rounded to 5 decimals, about 1 m):
   mfte.geojson                MFTE target areas      area (STIA|AHEA), name, terms
   centers.geojson             Comp Plan centers and corridors          name, kind
   zoning.geojson              zoning merged into families                 family
-  tracts.geojson              2020 tracts touching the city, with Census measures
+  tracts.geojson              2020 tracts touching the city, with Census measures and homes by
+                              vehicles available, renters and owners (Atlas parking, issue 336)
   oz2.geojson                 Opportunity Zone 2.0 tracts (from Jan. 1, 2027)  geoid
   qct.geojson                 HUD Qualified Census Tracts                 geoid, year
   holc.geojson                1938 HOLC grades (map only)          grade, label
@@ -360,6 +361,25 @@ ACS_VARS = ["B25003_001", "B25003_003", "B25064_001", "B19013_001", "B17001_001"
             "B25035_001", "B25034_001", "B25034_011"] + [f"B25070_{i:03d}" for i in (1, 7, 8, 9, 10, 11)]
 
 
+# Homes by vehicles available, owners then renters (B25044): 003-008 and 010-015 are 0, 1, 2, 3, 4 and 5 or more.
+# For the Atlas's parking (issue 336, step 2): counts with their margins, so the page can show a range.
+CAR_VARS = [f"B25044_{i:03d}" for i in list(range(3, 9)) + list(range(10, 16))]
+
+
+def cars(row):
+    """{"carsOwn": [homes with 0..5+ vehicles], "carsOwnMoe": [...], "carsRent": ..., "carsRentMoe": ...};
+    a tenure whose counts are missing is left out."""
+    out = {}
+    for key, first in (("carsOwn", 3), ("carsRent", 10)):
+        est = [num(row, f"B25044_{i:03d}E") for i in range(first, first + 6)]
+        if any(v is None for v in est):
+            continue
+        moe = [num(row, f"B25044_{i:03d}M") for i in range(first, first + 6)]
+        out[key] = [int(round(v)) for v in est]
+        out[key + "Moe"] = [None if v is None else int(round(v)) for v in moe]
+    return out
+
+
 def acs_measures(row):
     """The ACS measures for one tract: {name: (estimate, moe)}."""
     e = lambda k: num(row, k + "E")  # noqa: E731
@@ -461,6 +481,11 @@ def tracts():
                 raise
     if not year:
         raise RuntimeError("no ACS 5-year release found")
+    try:   # optional: the tract layer saves without it
+        car_rows = census(f"{year}/acs/acs5", [v + "E" for v in CAR_VARS] + [v + "M" for v in CAR_VARS])
+    except Exception as error:  # noqa: BLE001
+        print(f"Vehicles by tenure skipped: {error}")
+        car_rows = {}
     dec20 = census("2020/dec/pl", ["P1_001N"])
     dec10 = census("2010/dec/sf1", ["P001001"])
     pop10 = pop2010_on_2020(fetch(TRACT_REL, raw=True, timeout=120).decode("utf-8", "replace"),
@@ -480,6 +505,7 @@ def tracts():
         households = num(acs.get(geoid, {}), "B25003_001E")
         if households is not None:
             props["households"] = int(round(households))
+        props.update(cars(car_rows.get(geoid, {})))
         for key, (estimate, moe) in m.items():
             props[key] = None if estimate is None else round(estimate, 4)
             if moe is not None:
@@ -507,6 +533,8 @@ def tracts():
                            "2010 and 2020 Census",
                  "sourceUrl": "https://data.census.gov/", "vintage": f"ACS {year - 4}–{year}",
                  "acsYear": year, "measures": measures,
+                 "cars": "carsOwn and carsRent: owner and renter homes with 0, 1, 2, 3, 4, and 5 or more vehicles "
+                         "available, with margins of error (ACS table B25044)" if car_rows else None,
                  **({"city": city_figures} if city_figures else {})}
 
 
