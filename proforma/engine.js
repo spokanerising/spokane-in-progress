@@ -1124,7 +1124,87 @@
     };
   }
 
-  const E = { levyOf, assess, LEVEL, hasProg: has, mix, groups, newRatio, costTune, tuned, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
+  // ---- Plan 3 (issue 329): one set of ranges for the sensitivity chart, the named scenarios and the Monte Carlo ----
+  // data/proforma.json "uncertainty": each driver's low and high change from today's figure. "factor" moves a number by
+  // a share of itself, "months" adds whole months, "points" adds to a rate. Prices are rents for a rental and sale
+  // prices for homes sold; "rate" moves the construction and long-term loan rates together (one shock, spreads kept),
+  // and the cap rate follows it by capPerRatePoint. Every change goes in as the reader's own number (sc.ov), so the
+  // whole model reruns (fees, interest, value) and typing the same numbers by hand gives the same answer.
+  const UNC0 = { ranges: { cost: [-0.1, 0.15], price: [-0.1, 0.1], build: [-2, 4], lease: [-2, 6], rate: [-0.01, 0.02], cap: [-0.005, 0.0075] }, capPerRatePoint: 0.5, seed: 329, draws: 1000,
+    scenarios: { downturn: { cost: 0.1, price: -0.1, lease: 4, rate: 0.01 }, upturn: { cost: -0.05, price: 0.05, lease: -2, rate: -0.005 }, slow: { build: 3, lease: 6 }, rates: { rate: 0.02 } } };
+  const UKIND = { cost: "factor", price: "factor", build: "months", lease: "months", rate: "points", cap: "points" };
+  const unc = (ctx) => { const U = Object.assign({}, UNC0, ctx.snap.D.uncertainty || {}); return Object.assign(U, { drivers: Object.keys(UKIND).filter((k) => U.ranges[k]).map((k) => [k, UKIND[k], ...U.ranges[k]]) }); };
+  // The reader's numbers that one change sets, given today's assumptions `a`; drivers that don't apply are left out.
+  function shiftOv(sc, a, ch, U) {
+    const ov = {}, rent = sc.tenure === "rent";
+    for (const [k, d] of Object.entries(ch)) {
+      if (!d) continue;
+      if (k === "cost") ov.cost = a.cost * (1 + d);
+      else if (k === "price") ov[rent ? "rentHome" : "saleHome"] = a[rent ? "rentHome" : "saleHome"] * (1 + d);
+      else if (k === "build" || k === "lease") ov[k] = Math.max(1, Math.round(a[k] + d));
+      else if (k === "rate") { ov.rate = Math.max(0, a.rate + d); ov.perm = Math.max(0, a.perm + d); if (rent) ov.cap = Math.max(0.01, (ov.cap ?? a.cap) + d * U.capPerRatePoint); }
+      else if (k === "cap" && rent) ov.cap = Math.max(0.01, (ov.cap ?? a.cap) + d);
+    }
+    if (ch.cap && ch.rate && rent) ov.cap = Math.max(0.01, a.cap + ch.rate * U.capPerRatePoint + ch.cap);
+    return ov;
+  }
+  const withOv = (sc, ov) => Object.assign({}, sc, { ov: Object.assign({}, sc.ov, ov) });
+  const priced = (sc, ctx) => model(sc, ctx, assumptions(sc, ctx));
+  // Sensitivity: each driver to its low and its high, one at a time, the rest held. Biggest swing first.
+  function swings(sc, ctx) {
+    const U = unc(ctx), a = assumptions(sc, ctx), base = model(sc, ctx, a).margin;
+    return U.drivers.filter(([k]) => !(k === "cap" && sc.tenure !== "rent")).map(([k, kind, lo, hi]) => {
+      const run = (d) => { const ov = shiftOv(sc, a, { [k]: d }, U); return { ov, margin: priced(withOv(sc, ov), ctx).margin }; };
+      const L = run(lo), H = run(hi);
+      return { key: k, kind, lo, hi, low: L, high: H, base, swing: Math.abs(H.margin - L.margin) };
+    }).sort((x, y) => y.swing - x.swing);
+  }
+  // Named scenarios: linked changes, sizes from data/proforma.json (readers may pass their own sizes).
+  function scenario(sc, ctx, name, sizes) {
+    const U = unc(ctx), ch = sizes || (U.scenarios || {})[name] || {}, a = assumptions(sc, ctx), ov = shiftOv(sc, a, ch, U), sc2 = withOv(sc, ov);
+    return { name, changes: ch, ov, m: priced(sc2, ctx) };
+  }
+  // Monte Carlo: n seeded draws, the same draws for every design and in any order (one stream per driver, by name).
+  // Each driver is triangular between its low and high, most likely at no change. Ranges are illustrative until
+  // measured. A number the reader typed stays fixed. Returns, per design, the draws that met the target, the draws
+  // that lost money, and the 10th, 50th and 90th percentile profit on cost.
+  function rng(seed) {   // mulberry32
+    let t = seed >>> 0;
+    return () => { t = (t + 0x6D2B79F5) >>> 0; let r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; };
+  }
+  const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+  const tri = (u, lo, hi) => { if (lo === hi) return lo; const f = -lo / (hi - lo); return u < f ? lo + Math.sqrt(u * (hi - lo) * -lo) : hi - Math.sqrt((1 - u) * (hi - lo) * hi); };
+  function draws(ctx, n, seed) {
+    const U = unc(ctx), N = n || U.draws, S = seed ?? U.seed, out = Array.from({ length: N }, () => ({}));
+    for (const [k, , lo, hi] of U.drivers) { const r = rng(S ^ hash(k)); for (let i = 0; i < N; i++) out[i][k] = tri(r(), lo, hi); }
+    return out;
+  }
+  function simulate(sc, ctx, ds) {
+    const U = unc(ctx), a = assumptions(sc, ctx), goal = a.margin, ms = [];
+    let met = 0, lost = 0, bad = 0;
+    for (const d of ds) {
+      const ch = {};
+      for (const k of Object.keys(d)) if (!(KEYS[k] || [k]).some((x) => x in sc.ov && !(k === "price" && x !== (sc.tenure === "rent" ? "rentHome" : "saleHome")))) ch[k] = d[k];
+      const m = priced(withOv(sc, shiftOv(sc, a, ch, U)), ctx);
+      if (!Number.isFinite(m.margin)) { bad++; continue; }
+      ms.push(m.margin); if (m.margin >= goal) met++; if (m.profit < 0) lost++;
+    }
+    ms.sort((x, y) => x - y);
+    return { n: ms.length, met, lost, invalid: bad, goal, p10: ms.length ? quant(ms, 0.1) : null, p50: ms.length ? quant(ms, 0.5) : null, p90: ms.length ? quant(ms, 0.9) : null };
+  }
+  const KEYS = { cost: ["cost"], price: ["rentHome", "saleHome"], build: ["build"], lease: ["lease"], rate: ["rate", "perm"], cap: ["cap"] };
+  // The short list (up to six: the pick, its runner-up, something different, then pins) tested on the same draws, and
+  // ranked by draws meeting the target, then by the 10th percentile. The highest-margin design is kept as `top`.
+  function rank(list, ctx, opts = {}) {
+    const ds = draws(ctx, opts.n, opts.seed);
+    const rows = list.slice(0, 6).map((o) => Object.assign({ o }, simulate(o.scenario, ctx, ds)));
+        const id = (o) => JSON.stringify([o.id, o.tenure, o.prog, o.units, o.size, o.floors, o.spaces, o.where, o.ground, o.plat]);   // a last, order-free tie-break
+    rows.sort((x, y) => y.met - x.met || y.p10 - x.p10 || y.o.margin - x.o.margin || (id(x.o) < id(y.o) ? -1 : id(x.o) > id(y.o) ? 1 : 0));
+    const top = rows.reduce((b, x) => (!b || x.o.margin > b.o.margin ? x : b), null);
+    return { rows, likely: rows[0] || null, top, n: ds.length };
+  }
+
+  const E = { unc, swings, scenario, draws, simulate, rank, levyOf, assess, LEVEL, hasProg: has, mix, groups, newRatio, costTune, tuned, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
   if (typeof module !== "undefined" && module.exports) module.exports = E;
   else root.ProFormaEngine = E;
 })(this);
