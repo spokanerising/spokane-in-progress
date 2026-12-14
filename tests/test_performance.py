@@ -144,6 +144,23 @@ check(bt["checks"]["return"]["went"] == {"pass": 1, "condition": 0, "fail": 0} a
 check(bt["rows"][0]["checks"]["fit"] == "pass" and bt["stalledAt"] == {"unknown": 2}, "rows keep their checks; where the stalled ones stopped")
 check(bt["tune"]["large"]["k"] == 0.8 and bt["tune"]["large"]["before"] == -0.312, "tuning factors passed through, rounded")
 check(pf.backtest(PR, today, run_engine=lambda todo, d: None) is None, "no Node: no backtest")
+check(bt["conditions"]["rates"] == {"today": 3} and bt["rows"][0]["filed"] is None, f"no dates: scored at today's conditions: {bt['conditions']}")
+
+# Filing dates (issue 336: score each project at the conditions of the month it was proposed).
+check(pf.filed_on({"filed": "2022-05-03", "permits": [{"opened": "2020-01-01"}]}) == "2022-05-03", "a permit case's own date")
+check(pf.filed_on({"permits": [{"opened": "2024-02-29"}, {"opened": "0202-01-01"}],
+                   "milestones": [{"date": "2023-06-03"}, {"date": "2019-01-01", "estimated": True}]}) == "2023-06-03",
+      "the first permit or milestone; estimates and typos left out")
+check(pf.filed_on({"permits": [], "milestones": []}) is None, "no date")
+PD = [dict(PR[0], permits=[{"opened": "2023-04-02"}])]
+seen = []
+old_lot, pf.lot_of = pf.lot_of, lambda p, tiles: {"id": "x"}
+bd = pf.backtest(PD, today, run_engine=lambda todo, d: seen.extend(t["on"] for t in todo) or
+                 {"rows": [{"key": "a", "type": "walk", "units": 20, "asked": 20, "margin": 0.1, "verdict": "below",
+                            "as": {"rates": "2023-04", "rents": "2023-04", "sales": "earliest"}}], "tune": {}})
+pf.lot_of = old_lot
+check(seen == ["2023-04-02"] and bd["rows"][0]["filed"] == "2023-04-02", "the filing date goes to the engine")
+check(bd["conditions"] == {k: {"filing": 1} for k in ("rates", "rents", "sales")}, f"conditions counted: {bd['conditions']}")
 
 # Dropped building-permit applications: placed by address (the city's map drops a dead permit's location).
 RW = [{"key": "A", "outcome": "dead", "homes": 6, "repeated": False, "ids": ["P1"]},
@@ -181,5 +198,20 @@ if got is not None:
     check(set(res[0].get("checks") or {}) == {"fit", "return", "market", "financing", "resilience"}, f"rows carry the five checks: {res[0]}")
     check(isinstance(res[0].get("margin"), float) and res[0]["verdict"] in ("meets", "depends", "below", "short", "needs") and res[0]["asked"] == 24, f"engine: {res[0]}")
     check(res[1].get("skip"), "a type the lot can't take is skipped, with a reason")
+    # At a past month (proforma/past.js): that month's rates, rents scaled by Zillow's index, and that year's sales.
+    tmp = tempfile.mkdtemp()
+    H = os.path.join(tmp, "rh.json")
+    json.dump({"months": {"2023-06": {"sofr": 0.09, "t10": 0.09, "mortgage": 0.09}}}, open(H, "w"))
+    B = os.path.join(tmp, "b.json")
+    json.dump({"rentMonthly": {"rows": [{"month": "2023-06", "rent": 500}, {"month": "2026-10", "rent": 1000}]}}, open(B, "w"))
+    S = os.path.join(tmp, "s.json")
+    json.dump({"from": "2021-01-01", "to": "2026-12-09", "newSince": "2021-01-01", "sales": [[-117.4, 47.66, 300000, "h", "2023-01-05", 0]]}, open(S, "w"))
+    one = [{"key": "g", "p": L["P"], "type": "walk", "units": 24, "floors": 3, "went": True}]
+    base = pf.engine(one, today, {"history": S, "rateHistory": H, "benefits": B})["rows"][0]
+    then = pf.engine([dict(one[0], on="2023-06-20")], today, {"history": S, "rateHistory": H, "benefits": B})["rows"][0]
+    gone = pf.engine([dict(one[0], on="2023-06-20")], today, {"history": S, "rateHistory": os.path.join(tmp, "none.json"), "benefits": B})["rows"][0]
+    check("as" not in base and then["as"] == {"rates": "2023-06", "rents": "2023-06", "sales": "2023-06"}, f"scored at June 2023: {then.get('as')}")
+    check(then["margin"] < gone["margin"] < base["margin"], f"9% loans and half the rent score lower: {then['margin']} < {gone['margin']} < {base['margin']}")
+    check(gone["as"]["rates"] == "today", "no rate history: today's rates")
 
 print(f"test_performance: {ok} checks passed")

@@ -395,7 +395,7 @@ def permit_cases(rows, records, city, places, projects):
         q = next((site[i.upper()] for i in r["ids"] if i.upper() in site), {})
         out.append({"id": "permit:" + r["key"], "status": "Stalled" if r["outcome"] == "dead" else "Complete", "units": r["homes"],
                     "buildingType": q.get("buildingType") or ("Triplex or fourplex" if r["homes"] <= 4 else "Apartments"),
-                    "stories": q.get("stories"), "lng": ll[0], "lat": ll[1], "parcels": []})
+                    "stories": q.get("stories"), "lng": ll[0], "lat": ll[1], "parcels": [], "filed": r.get("filed")})
     return out
 
 
@@ -420,8 +420,19 @@ def lot_of(p, tiles):
     return None
 
 
+def filed_on(p):
+    """When a project was proposed: a permit case's filing date, else the site project's first permit or
+    milestone (a pre-application meeting counts). None when it has neither."""
+    ds = [p.get("filed")] if p.get("filed") else (
+        [x.get("opened") for x in p.get("permits") or []]
+        + [m.get("date") for m in p.get("milestones") or [] if not m.get("estimated")])
+    ds = [str(d)[:10] for d in ds if d and str(d)[:4].isdigit() and str(d)[:4] >= "2000"]
+    return min(ds) if ds else None
+
+
 def backtest(projects, today, run_engine=None):
-    """Margins and verdicts from the pro forma for projects that went ahead and ones that stalled."""
+    """Margins and verdicts from the pro forma for projects that went ahead and ones that stalled, each scored at
+    the loan rates, rents and nearby sales of the month it was proposed (proforma/past.js), when known."""
     tiles, todo, group = {}, [], {}
     for p in projects:
         st = "went" if p.get("status") in WENT else "stalled" if p.get("status") in STALLED else None
@@ -430,7 +441,8 @@ def backtest(projects, today, run_engine=None):
             continue
         lot = lot_of(p, tiles)
         if lot:
-            todo.append({"key": p["id"], "p": lot, "type": t, "units": p["units"], "floors": p.get("stories"), "went": st == "went"})
+            todo.append({"key": p["id"], "p": lot, "type": t, "units": p["units"], "floors": p.get("stories"), "went": st == "went",
+                         "on": filed_on(p)})
             group[p["id"]] = st
     if not todo:
         return None
@@ -441,6 +453,9 @@ def backtest(projects, today, run_engine=None):
     done = [r for r in res if "margin" in r and r["margin"] is not None]
     out = {"projects": len(todo), "scored": len(done), "skipped": len(res) - len(done),
            "resized": sum(1 for r in done if r["units"] != r["asked"])}
+    # Whose conditions each was scored at: its filing month's, or today's (no date, or no history for the month).
+    out["conditions"] = {k: dict(Counter("today" if (r.get("as") or {}).get(k, "today") == "today" else "filing" for r in done))
+                         for k in ("rates", "rents", "sales")}
     for g in ("went", "stalled"):
         m = [r["margin"] for r in done if group[r["key"]] == g]
         out[g] = {"n": len(m), "medianMargin": round(median(m), 3) if m else None,
@@ -460,7 +475,8 @@ def backtest(projects, today, run_engine=None):
     # not buildings that applied and failed; a weak test of the economics.
     at = {p["id"]: p.get("stalledFrom") or "unknown" for p in projects}
     out["stalledAt"] = dict(Counter(at.get(r["key"], "unknown") for r in done if group[r["key"]] == "stalled"))
-    out["rows"] = [{"id": r["key"], "group": group[r["key"]], "type": r["type"], "units": r["units"],
+    on = {t["key"]: t["on"] for t in todo}
+    out["rows"] = [{"id": r["key"], "group": group[r["key"]], "type": r["type"], "units": r["units"], "filed": on.get(r["key"]),
                     "margin": round(r["margin"], 3), "tuned": round(r.get("tuned", r["margin"]), 3), "verdict": r["verdict"],
                     **({"checks": r["checks"]} if r.get("checks") else {})} for r in done]
     return out
@@ -486,8 +502,8 @@ def checks(done, group):
     return out
 
 
-def engine(todo, today):
-    """Run proforma/backtest.js on the projects; None without Node."""
+def engine(todo, today, paths=None):
+    """Run proforma/backtest.js on the projects; None without Node. paths: data files to use instead (tests)."""
     import json
     import shutil
     import subprocess
@@ -499,7 +515,9 @@ def engine(todo, today):
         "proforma": "data/proforma.json", "rates": "data/rates.json", "market": "data/market.json", "benefits": "data/benefits.json",
         "uw": "data/uw-rents.json", "sales": "data/sales.json", "buyers": "data/buyers.json", "evidence": "data/evidence.json",
         "mfte": "layers/mfte.geojson", "qct": "layers/qct.geojson", "tifs": "layers/impact-fees.geojson",
-        "zips": "layers/zips.geojson", "tracts": "layers/tracts.geojson"}.items()}
+        "zips": "layers/zips.geojson", "tracts": "layers/tracts.geojson",
+        "rateHistory": "data/rates-history.json", "history": HISTORY}.items()}
+    files.update(paths or {})
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
         json.dump({"files": files, "today": today.isoformat(), "projects": todo}, f)
     try:
@@ -557,7 +575,7 @@ def run(today=None, records=None, projects=None, city=None, exports=None, cache=
             # The same test on building-permit applications: issued or built vs. dropped after applying.
             permits = backtest(permit_cases(rows, records, city, cr.load_json(PLACES, {}) if places is None else places, projects), today)
             if tested is not None and permits is not None:
-                tested["permits"] = {k: permits[k] for k in ("projects", "scored", "skipped", "resized", "went", "stalled", "outscores", "thin", "tuned", "checks")}
+                tested["permits"] = {k: permits[k] for k in ("projects", "scored", "skipped", "resized", "went", "stalled", "outscores", "thin", "tuned", "checks", "conditions")}
         except Exception as error:  # noqa: BLE001 - the backtest never stops the rest of the model
             notes.append(f"backtest failed: {error}")
     rep = [r["key"] for r in rows if r["repeated"]]

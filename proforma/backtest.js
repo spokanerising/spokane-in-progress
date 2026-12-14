@@ -2,10 +2,12 @@
 // as they were proposed (their lot, building type and homes) and report each one's margin and verdict.
 // Command line only, never loaded by a page:
 //   node proforma/backtest.js <input.json>
-// input: { files: { proforma, rates, market, benefits, uw, sales, buyers, evidence, mfte, qct, tifs, zips, tracts }
-//          (paths; missing ones are null), today, projects: [{ key, p (a capacity tile parcel with ringLL and fam),
-//          type, units, floors, went (true: went ahead, false: stalled) }] }.
-// Prints { rows: [{ key, margin, verdict, tuned, checks, units, asked, type }], tune: { small, large } } as JSON.
+// input: { files: { proforma, rates, market, benefits, uw, sales, buyers, evidence, mfte, qct, tifs, zips, tracts,
+//          rateHistory, history } (paths; missing ones are null), today, projects: [{ key, p (a capacity tile parcel
+//          with ringLL and fam), type, units, floors, went (true: went ahead, false: stalled), on (filing date) }] }.
+// Prints { rows: [{ key, margin, verdict, tuned, checks, units, asked, type, as }], tune: { small, large } } as JSON.
+// A project with a filing date is scored at that month's loan rates, rents and nearby sales (past.js; "as" says
+// which of them were found for the month); one without, at today's.
 // checks: the five assessments (E.assess) at the tuned costs, each pass, condition or fail.
 //
 // Tuning (Anthony, Dec 14: "tune to what got built"): the building cost isn't measured for Spokane, so for each size
@@ -15,6 +17,7 @@
 const fs = require("fs");
 const path = require("path");
 const E = require(path.join(__dirname, "engine.js"));
+const past = require(path.join(__dirname, "past.js"));
 
 const LIMITS = [0.6, 1.2], MIN_WENT = 5;
 const input = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
@@ -24,11 +27,20 @@ for (const [k, f] of Object.entries(input.files)) F[k] = read(f);
 if (F.evidence && F.evidence.items) {   // score untuned: the factors are what this run finds
   F.evidence = Object.assign({}, F.evidence, { items: Object.fromEntries(Object.entries(F.evidence.items).filter(([k]) => !k.startsWith("tune."))) });
 }
-const snap = E.snapshot(F, input.today);
+const snaps = {};
+const snapOf = (on) => {   // one snapshot a month: the 15th stands for the month
+  const k = on ? `${on.slice(0, 7)}-15` : "today";
+  if (!snaps[k]) {
+    const p = on ? past.at(F, k) : null;
+    snaps[k] = { snap: E.snapshot(p ? p.files : F, p ? k : input.today), as: p ? p.as : null };
+  }
+  return snaps[k];
+};
 const layers = { mfte: F.mfte, qct: F.qct, tifs: F.tifs, zips: F.zips, tracts: F.tracts };
 const rows = [], runs = [];
 for (const q of input.projects) {
   try {
+    const { snap, as } = snapOf(q.on && q.on < input.today ? q.on : null);
     const site = E.site(q.p, layers, snap);
     site.B = null; site.mode = null;   // empty, as it was when proposed
     const ctx = { snap, site };
@@ -39,7 +51,7 @@ for (const q of input.projects) {
     sc = E.settle(sc, ctx);
     const m = E.evaluate(sc, ctx), s = E.stress(sc, ctx), a = E.assumptions(sc, ctx);
     const at = (k) => E.evaluate(Object.assign({}, sc, { ov: Object.assign({}, sc.ov, E.tuned(a, k)) }), ctx).margin;
-    const row = { key: q.key, type: sc.type, tenure: sc.tenure, units: sc.units, asked: q.units, margin: m.margin, verdict: E.verdict(sc, ctx, m, s) };
+    const row = { key: q.key, type: sc.type, tenure: sc.tenure, units: sc.units, asked: q.units, margin: m.margin, verdict: E.verdict(sc, ctx, m, s), ...(as ? { as } : {}) };
     rows.push(row);
     runs.push({ row, at, sc, a, ctx, group: E.COST_EV[sc.type], went: !!q.went });
   } catch (e) {
