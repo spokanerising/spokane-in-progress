@@ -94,26 +94,6 @@
   "unsure": []
  },
  {
-  "key": "B2618633BLDC",
-  "kind": "check",
-  "source": "city permit map: the name doesn't say if it's housing. Check the city's page",
-  "permits": [
-   "B2618633BLDC"
-  ],
-  "name": "SIA TREX Central Hall",
-  "address": "9000 W Airport Dr",
-  "units": null,
-  "estCost": null,
-  "date": "2026-11-18",
-  "status": "Applied",
-  "description": "",
-  "parcelId": "25310.9021",
-  "reportUrl": "",
-  "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BCN&capID2=00000&capID3=00519&agencyCode=SPOKANE&IsToShowInspection=",
-  "confidence": "hand",
-  "unsure": []
- },
- {
   "key": "CONTRACT-MFTE-3123-E-10TH-AVE",
   "kind": "contract",
   "source": "added from its city MFTE contract",
