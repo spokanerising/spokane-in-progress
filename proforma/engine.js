@@ -290,6 +290,9 @@
       rentHome: Math.round(D.rentPerSqFt750 * Math.pow(750 / sc.size, 0.35) * sc.size * ((zipRatio("rent", ctx) || {}).ratio || 1) / 5) * 5,
       saleHome: Math.round(D.salePerSqFt1400 * Math.pow(1400 / sc.size, 0.2) * sc.size * ((zipRatio(saleKey(sc), ctx) || {}).ratio || 1) / 1000) * 1000,
       vac: d.vac, opex: u <= 6 ? d.opexSmall : d.opexLarge, tax: d.tax, sellCost: d.sellCost,
+      ...(D.operations ? ((O) => ({ opMgmt: O.mgmt, opWsg: O.wsg, opRepairs: O.repairs, opTurnRate: O.turnRate, opTurnCost: O.turnCost, opIns: O.ins,
+        opElecFixed: O.elecFixed, opElecHome: O.elecHome, opAdmin: O.admin, opLand: O.land, opReserve: O.reserve, opScale: 1, wsgBy: "owner", elecBy: "owner",
+        permLtv: O.perm.ltv, permDscr: O.perm.dscr, permClose: O.perm.closing, permYears: O.perm.years }))(D.operations) : {}),
       ...((r) => (r ? { rentHome: r.rentHome, vac: r.vac } : {}))(ctx.snap.uw && u > 0 ? mixRent(groups(sc, ctx)) : null),
       ltc: d.ltc, rate: r.sofr + r.constructionSpread, perm: r.t10 + r.permSpread, cap: d.cap, exit: d.exit,
       predev: t.predev, build: t.build + Math.min(10, u > 40 ? Math.round((u - 40) / 25) : 0),
@@ -449,6 +452,31 @@
     return Math.pow(1 + lo, 12) - 1;
   }
 
+  // ---- operating costs (issue 336, step 4) --------------------------------------------------------
+  // Line by line, a year: management on rent collected, owner-paid utilities, repairs, turnover, insurance on what the
+  // building would cost to rebuild, common electricity, accounting, and landscaping by open area. A flat figure a home
+  // the reader typed (ov.opex) wins, as before. Reserves are set aside after net operating income.
+  function runCosts(sc, a, x) {
+    if (sc.ov && sc.ov.opex != null || a.opMgmt == null) {
+      const t = x.units * a.opex;
+      return { lines: [["opex", t]], total: t, reserve: 0 };
+    }
+    const u = x.units, k = a.opScale ?? 1;
+    const lines = [
+      ["mgmt", x.collected * a.opMgmt],
+      ["wsg", a.wsgBy === "tenant" ? 0 : a.opWsg * u],
+      ["repairs", a.opRepairs * u],
+      ["turn", a.opTurnRate * a.opTurnCost * u],
+      ["ins", a.opIns * x.rebuild],
+      ["elec", a.elecBy === "tenant" ? a.opElecFixed : a.opElecFixed + a.opElecHome * u],
+      ["admin", a.opAdmin],
+      ["land", a.opLand * Math.max(0, x.open)],
+    ].map(([key, v]) => [key, v * k]);
+    return { lines, total: lines.reduce((t, l) => t + l[1], 0), reserve: (a.opReserve || 0) * u };
+  }
+  // Annual payments on $1 of a loan: the monthly payment times 12; interest-free loans repay evenly.
+  const constant = (rate, years) => { const r = rate / 12, n = years * 12; return 12 * (r > 0 ? r / (1 - Math.pow(1 + r, -n)) : 1 / n); };
+
   function model(sc, ctx, a) {
     const D = ctx.snap.D, t = typeOf(ctx, sc.type), rent = sc.tenure === "rent";
     const units = sc.units, gfa = units * sc.size / t.eff, pk = parking(sc, ctx), park = parkCost(pk, sc, ctx, a);
@@ -492,10 +520,12 @@
     for (let m = 1; m <= P0; m++) spend[m] += soft * 0.4 / P0;
     for (let m = P0 + 1; m <= done; m++) spend[m] += (hard + park + soft * 0.6 + fees) / C;
     const eqNeed = budget * (1 - a.ltc);
-    let noiEx = 0, noiFull = 0, value = 0, sales = 0, credits = 0;
+    let noiEx = 0, noiFull = 0, value = 0, sales = 0, credits = 0, ops = null, refi = null;
     if (rent) {
       const parkIn = pk.have * (a.parkFee || 0) * 12 * (1 - a.vac) * (a.parkTake ?? 1);   // spaces rented separately, the share that rent
-      const pre = units * rentHome * 12 * (1 - a.vac) + parkIn - units * a.opex;
+      const collected = units * rentHome * 12 * (1 - a.vac) + parkIn;
+      ops = runCosts(sc, a, { units, collected, rebuild: hard - retailCost + park, open: (pk.lotSqFt || 0) - (pk.buildSqFt || 0) - (pk.landSqFt || 0) });
+      const pre = collected - ops.total;
       noiFull = pre / (1 + a.tax / a.cap);             // the tax follows the value, which follows the income
       noiEx = pre - land * a.tax;                      // MFTE: only the land is taxed
       value = rvalue + noiFull / a.cap + (mfteYrs ? (noiEx - noiFull) * (1 - Math.pow(1.07, -mfteYrs)) / 0.07 : 0);
@@ -516,8 +546,8 @@
       let need = spend[m];
       if (m <= done) { holding += land * a.tax / 12; need += land * a.tax / 12; }
       const building = !rent || m <= done + L;   // a sale project pays the construction rate until its sales repay the loan
-      const intM = loan * (building ? a.rate : a.perm) / 12;
-      if (building) { interest += intM; need += intM; } else flows[m] -= intM;
+      const intM = building ? loan * a.rate / 12 : 0;   // a rental's permanent loan is paid below, once it is full
+      if (building) { interest += intM; need += intM; }
       cost += need;
       const fromEq = Math.min(need, Math.max(0, eqNeed - eqIn));
       const room = Math.max(0, a.ltc * cost - loan), fromLoan = Math.min(need - fromEq, room);   // the lender never lends past its share of cost
@@ -526,10 +556,22 @@
         const yrs = (m - done - L) / 12, grow = Math.pow(1 + a.growth, Math.max(0, yrs));
         const ex = mfteYrs && (exFrom != null ? m >= exFrom && m < exFrom + mfteYrs * 12 : yrs < mfteYrs);
         const n = (ex ? noiEx : noiFull) * grow * Math.min(1, (m - done) / L) / 12 + (m > done + RM ? rnoi * grow / 12 : 0);
-        if (m > done + L) flows[m] += n;
-        else if (n < 0) put(m, -n);
+        if (m > done + L) {   // the permanent loan's payment and the reserve come out of each month's income
+          const i = loan * a.perm / 12, pay = refi ? Math.min(loan + i, refi.pay) : i;   // without lender terms (old files): interest only, as before
+          loan = Math.max(0, loan + i - pay);
+          flows[m] += n - pay - (ops ? ops.reserve / 12 : 0);
+        } else if (n < 0) put(m, -n);
         else { const pay = Math.min(loan, n); loan -= pay; flows[m] += n - pay; }
         if (m === done + L && credits) { const pay = Math.min(loan, credits); loan -= pay; flows[m] += credits - pay; }
+        if (m === done + L && a.permDscr != null) {   // full: a permanent loan pays off the construction loan; investors cover any gap
+          const k = constant(a.perm, a.permYears || 30), qual = noiFull - (ops ? ops.reserve : 0), close = a.permClose || 0;
+          const byValue = value * (a.permLtv ?? 0.75), byRent = qual > 0 && a.permDscr > 0 ? qual / (a.permDscr * k) : 0;
+          const most = Math.max(0, Math.min(byValue, byRent)), balance = loan;
+          const amount = Math.min(most, balance / (1 - close)), gap = Math.max(0, balance + close * amount - amount);
+          if (gap > 0) put(m, gap);
+          loan = amount;
+          refi = { balance, byValue, byRent, most, amount, closing: close * amount, gap, pay: amount * k / 12, qual, k, dscr: amount > 0 ? qual / (amount * k) : null };
+        }
       }
       if (!rent && m > done) { const s = sales / L, pay = Math.min(loan, s); loan -= pay; flows[m] += s - pay; }
       peakLoan = Math.max(peakLoan, loan);
@@ -548,7 +590,7 @@
     return {
       t, a, rent, units, gfa, used: gfa / (ctx.site.P.floorAreaSqFt || 1), hard, park, pk, wa, legal, stax, bond, retail: rg ? { sqft: Math.round(rl), gross: Math.round(rg), cost: retailCost, noi: rnoi, value: rvalue } : null, lots: !!lots, clear, closing, lostRent, kept, cash, setAside: Math.round(afford * units), exFrom, soft, fees, land, interest, holding, tdc, value, sales, credits, worth,
       noi: mfteYrs ? noiEx : noiFull, profit, gap: lihtc && profit < 0 ? -profit : 0, margin: profit / tdc, yoc: (mfteYrs ? noiEx : noiFull) / tdc,
-      P0, C, L, holdYrs, eqIn, back, mult: back / eqIn, irr: irr(flows), peakLoan, short,
+      P0, C, L, holdYrs, eqIn, back, mult: back / eqIn, irr: irr(flows), peakLoan, short, ops, refi,
     };
   }
 
@@ -625,6 +667,26 @@
       if (per != null) add("lower", Object.assign(copy(sc0), { park: Object.assign({}, sc0.park, { per }) }), true);
     } else add("lower", Object.assign(copy(sc0), { park: Object.assign({}, sc0.park, { count: k0.fit }) }), true);
     return out;
+  }
+
+  // The most the operating costs could be (all lines scaled together) and still meet a target: { scale, total },
+  // or null when even no operating costs fall short. Each trial reruns the whole model.
+  function maxRunCosts(sc, ctx, goal) {
+    const a = assumptions(sc, ctx), at = (k) => model(sc, ctx, Object.assign({}, a, { opScale: k }));
+    if (a.opMgmt == null || sc.tenure !== "rent" || !(at(0).margin >= goal)) return null;
+    let lo = 0, hi = 4;
+    if (at(hi).margin >= goal) return { scale: hi, total: at(hi).ops.total };
+    for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (at(mid).margin >= goal) lo = mid; else hi = mid; }
+    return { scale: lo, total: at(lo).ops.total };
+  }
+  // The average rent at which the permanent loan pays off the whole construction loan; null if 4x isn't enough.
+  function refiRent(sc, ctx) {
+    const a = assumptions(sc, ctx), gap = (r) => { const m = model(sc, ctx, Object.assign({}, a, { rentHome: r })); return m.refi ? m.refi.gap : 0; };
+    if (sc.tenure !== "rent" || a.permDscr == null || gap(a.rentHome) <= 0) return null;
+    let lo = a.rentHome, hi = a.rentHome * 4;
+    if (gap(hi) > 0) return null;
+    for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (gap(mid) > 0) lo = mid; else hi = mid; }
+    return Math.ceil(hi / 5) * 5;
   }
 
   // ---- who could buy (issue 336, step 3) ------------------------------------------------------
@@ -857,7 +919,7 @@
     };
   }
 
-  const E = { mix, groups, mixRent, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
+  const E = { mix, groups, mixRent, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
   if (typeof module !== "undefined" && module.exports) module.exports = E;
   else root.ProFormaEngine = E;
 })(this);
