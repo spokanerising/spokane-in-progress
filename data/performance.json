@@ -1,5 +1,518 @@
 {
  "asOf": "2026-12-14",
+ "backtest": {
+  "outscores": 0.335,
+  "projects": 71,
+  "resized": 24,
+  "rows": [
+   {
+    "group": "went",
+    "id": "city-b2505565bldc",
+    "margin": -0.571,
+    "type": "four",
+    "units": 4,
+    "verdict": "below"
+   },
+   {
+    "group": "went",
+    "id": "city-b2503883elec",
+    "margin": -0.41,
+    "type": "walk",
+    "units": 36,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b25m0055pdev",
+    "margin": -0.766,
+    "type": "pod",
+    "units": 38,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b25m0052pdev",
+    "margin": -0.242,
+    "type": "walk",
+    "units": 46,
+    "verdict": "below"
+   },
+   {
+    "group": "went",
+    "id": "city-b25m0112pdev",
+    "margin": 0.088,
+    "type": "town",
+    "units": 4,
+    "verdict": "below"
+   },
+   {
+    "group": "went",
+    "id": "city-b2400924bldc",
+    "margin": -0.56,
+    "type": "walk",
+    "units": 60,
+    "verdict": "below"
+   },
+   {
+    "group": "went",
+    "id": "p2p-308-w-5th-ave",
+    "margin": -0.685,
+    "type": "pod",
+    "units": 210,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b25m0010pdev",
+    "margin": -0.301,
+    "type": "walk",
+    "units": 35,
+    "verdict": "below"
+   },
+   {
+    "group": "went",
+    "id": "city-b2322189bldc",
+    "margin": -0.595,
+    "type": "walk",
+    "units": 24,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b25m0033pdev",
+    "margin": -0.367,
+    "type": "walk",
+    "units": 17,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b25m0021pdev",
+    "margin": -0.172,
+    "type": "walk",
+    "units": 60,
+    "verdict": "below"
+   },
+   {
+    "group": "went",
+    "id": "city-b2604501bldc",
+    "margin": -0.237,
+    "type": "walk",
+    "units": 22,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b25m0017pdev",
+    "margin": 0.12,
+    "type": "town",
+    "units": 4,
+    "verdict": "depends"
+   },
+   {
+    "group": "went",
+    "id": "city-b25m0094pdev",
+    "margin": -0.531,
+    "type": "walk",
+    "units": 20,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b2402843bldc",
+    "margin": -0.626,
+    "type": "walk",
+    "units": 18,
+    "verdict": "below"
+   },
+   {
+    "group": "went",
+    "id": "city-b2515401bldc",
+    "margin": -0.516,
+    "type": "four",
+    "units": 4,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b25m0002pdev",
+    "margin": -0.693,
+    "type": "walk",
+    "units": 9,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b24m0152pdev",
+    "margin": -0.044,
+    "type": "town",
+    "units": 12,
+    "verdict": "below"
+   },
+   {
+    "group": "went",
+    "id": "city-b2608030elec",
+    "margin": -0.535,
+    "type": "four",
+    "units": 4,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b24m0146pdev",
+    "margin": -0.295,
+    "type": "walk",
+    "units": 60,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b24m0145pdev",
+    "margin": -0.526,
+    "type": "four",
+    "units": 4,
+    "verdict": "below"
+   },
+   {
+    "group": "went",
+    "id": "city-b2607616bldc",
+    "margin": -0.71,
+    "type": "walk",
+    "units": 9,
+    "verdict": "below"
+   },
+   {
+    "group": "went",
+    "id": "city-b25m0096pdev",
+    "margin": -0.7,
+    "type": "walk",
+    "units": 12,
+    "verdict": "below"
+   },
+   {
+    "group": "went",
+    "id": "city-b2607209bldr",
+    "margin": -0.53,
+    "type": "four",
+    "units": 4,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b24m0137pdev",
+    "margin": -0.532,
+    "type": "four",
+    "units": 4,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b24m0036pdev",
+    "margin": -0.611,
+    "type": "four",
+    "units": 4,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b24m0128pdev",
+    "margin": -0.512,
+    "type": "walk",
+    "units": 8,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b24m0129pdev",
+    "margin": -0.487,
+    "type": "four",
+    "units": 4,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b24m0122pdev",
+    "margin": -0.035,
+    "type": "walk",
+    "units": 30,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b24m0105pdev",
+    "margin": -0.279,
+    "type": "walk",
+    "units": 60,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b24m0096pdev",
+    "margin": -0.512,
+    "type": "tri",
+    "units": 3,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b24m0094pdev",
+    "margin": -0.248,
+    "type": "town",
+    "units": 5,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b24m0087pdev",
+    "margin": -0.277,
+    "type": "town",
+    "units": 4,
+    "verdict": "below"
+   },
+   {
+    "group": "went",
+    "id": "city-b2511463bldr",
+    "margin": -0.348,
+    "type": "four",
+    "units": 4,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b24m0057pdev",
+    "margin": -0.269,
+    "type": "town",
+    "units": 4,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b24m0052pdev",
+    "margin": -0.576,
+    "type": "walk",
+    "units": 8,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b24m0053pdev",
+    "margin": -0.332,
+    "type": "walk",
+    "units": 8,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b24m0045pdev",
+    "margin": -0.444,
+    "type": "four",
+    "units": 4,
+    "verdict": "below"
+   },
+   {
+    "group": "went",
+    "id": "city-b24m0064pdev",
+    "margin": -0.674,
+    "type": "four",
+    "units": 4,
+    "verdict": "below"
+   },
+   {
+    "group": "went",
+    "id": "city-b24m0016pdev",
+    "margin": -0.593,
+    "type": "four",
+    "units": 4,
+    "verdict": "below"
+   },
+   {
+    "group": "went",
+    "id": "city-b2500228bldc",
+    "margin": -0.075,
+    "type": "town",
+    "units": 6,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b24m0008pdev",
+    "margin": -0.252,
+    "type": "walk",
+    "units": 60,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b24m0003pdev",
+    "margin": -0.733,
+    "type": "pod",
+    "units": 105,
+    "verdict": "below"
+   },
+   {
+    "group": "went",
+    "id": "city-b2404320bldc",
+    "margin": -0.806,
+    "type": "four",
+    "units": 4,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "monthly-b23m0147pdev",
+    "margin": -0.509,
+    "type": "walk",
+    "units": 36,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b23m0140pdev",
+    "margin": -0.262,
+    "type": "walk",
+    "units": 33,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b23m0139pdev",
+    "margin": -0.337,
+    "type": "walk",
+    "units": 25,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b23m0117pdev",
+    "margin": -0.723,
+    "type": "four",
+    "units": 4,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b23m0106pdev",
+    "margin": -0.416,
+    "type": "four",
+    "units": 4,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b23m0098pdev",
+    "margin": -0.311,
+    "type": "town",
+    "units": 3,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b23m0092pdev",
+    "margin": -0.334,
+    "type": "town",
+    "units": 5,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b23m0072pdev",
+    "margin": -0.322,
+    "type": "four",
+    "units": 4,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b23m0061pdev",
+    "margin": -0.265,
+    "type": "walk",
+    "units": 27,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b23m0054pdev",
+    "margin": -0.446,
+    "type": "walk",
+    "units": 12,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b23m0056pdev",
+    "margin": -0.326,
+    "type": "walk",
+    "units": 12,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b23m0047pdev",
+    "margin": -0.393,
+    "type": "town",
+    "units": 3,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b23m0040pdev",
+    "margin": -0.593,
+    "type": "four",
+    "units": 4,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b23m0026pdev",
+    "margin": -0.528,
+    "type": "walk",
+    "units": 46,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b22m0123pdev",
+    "margin": -0.694,
+    "type": "pod",
+    "units": 85,
+    "verdict": "below"
+   },
+   {
+    "group": "went",
+    "id": "city-b2406223bldc",
+    "margin": -0.401,
+    "type": "walk",
+    "units": 15,
+    "verdict": "below"
+   },
+   {
+    "group": "stalled",
+    "id": "city-b21m0114pdev",
+    "margin": -0.31,
+    "type": "walk",
+    "units": 60,
+    "verdict": "below"
+   }
+  ],
+  "scored": 61,
+  "skipped": 10,
+  "stalled": {
+   "medianMargin": -0.352,
+   "n": 42,
+   "verdicts": {
+    "below": 41,
+    "depends": 1
+   }
+  },
+  "thin": true,
+  "went": {
+   "medianMargin": -0.535,
+   "n": 19,
+   "verdicts": {
+    "below": 19
+   }
+  }
+ },
  "notes": [
   "4 project(s) not on the site repeat a big home count on several permits (a project total or a misread unit number); counted as projects, left out of home totals."
  ],
