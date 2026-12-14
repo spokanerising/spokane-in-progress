@@ -111,5 +111,16 @@
     1723
    ]
   ]
+ },
+ "newRent": {
+  "year": 2025,
+  "geography": "City of Spokane",
+  "table": "B25111",
+  "survey": "ACS 1-year",
+  "built": "2020 or later",
+  "all": 1376,
+  "allMoe": 55,
+  "new": 1641,
+  "newMoe": 436
  }
 }

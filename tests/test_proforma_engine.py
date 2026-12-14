@@ -363,7 +363,7 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   check(!!E.progNo(E.PROGRAMS.find((g) => g.id === "p2p"), S({}), ctx), "Parking 2 People is off unless the reader says the lot was public parking");
   const pc = { snap, site: Object.assign({}, base, { p2p: true }) }, pp = E.evaluate(S({ prog: "p2p" }, pc), pc), pm = E.evaluate(S({}, pc), pc);
   check(!E.progNo(E.PROGRAMS.find((g) => g.id === "p2p"), S({ prog: "p2p" }, pc), pc) && pp.cond === "p2p", "on when ticked, and conditional");
-  check(pp.stax === 0 && pm.stax > 0 && pp.a.capRent === RL.fmr[1], "no sales tax on the homes; Fair Market Rent cap");
+  check(pp.stax === 0 && pm.stax > 0 && pp.a.capRent === RL.mod115[1], "no sales tax on the homes; rents capped at 115% of median income");
   check(pp.setAside === Math.ceil(pp.units * Q.share) && close(pp.fees - pm.fees, Q.fees - pm.stax, 1e-6), `half the homes set aside (${pp.setAside}); program fees`);
   check(E.evaluate(S({ prog: "p2p", ground: "retail", type: "pod", floors: 5, size: 700 }, pc), pc).stax > 0, "retail still pays sales tax");
   check(E.search(S({}, pc), pc, {}).some((o) => o.prog === "p2p") && !E.search(S({}), ctx, {}).some((o) => o.prog === "p2p"), "the search tries it only when ticked");

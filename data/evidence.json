@@ -247,11 +247,19 @@
    "what": "Rent, three-bedroom apartments, carried over from two-bedroom"
   },
   "rent.new": {
-   "observed": null,
-   "source": null,
-   "status": "unsupported",
-   "what": "How much more new homes rent for",
-   "why": "no Census figure in buyers.json"
+   "allRent": 1376,
+   "fits": "the step from surveyed rents of older apartments to a new building's",
+   "geo": "City of Spokane",
+   "hi": 1.513,
+   "lo": 0.872,
+   "newRent": 1641,
+   "notFor": "any one building; it mixes houses and apartments, and gross rent includes utilities",
+   "observed": "2025",
+   "source": "Census ACS 1-year B25111",
+   "status": "observed",
+   "unit": "ratio",
+   "value": 1.193,
+   "what": "How much more homes built since 2020 rent for than all homes (median gross rent)"
   },
   "rent.zip": {
    "city": 1562,
@@ -411,19 +419,47 @@
    "value": 2.8,
    "what": "Permit review months, filing to issue, buildings of 2-4 homes"
   },
-  "value.built.large": {
+  "tune.cost.large": {
    "observed": null,
    "source": null,
    "status": "unsupported",
-   "what": "Assessed market value a home after completion, buildings of 5+ homes",
-   "why": "no settled county values yet: most projects finished too recently for two tax years"
+   "what": "Cost factor tuned to projects that went ahead, buildings of five or more homes",
+   "why": "the costs alone can't close the gap within the search's limits"
+  },
+  "tune.cost.small": {
+   "observed": null,
+   "source": null,
+   "status": "unsupported",
+   "what": "Cost factor tuned to projects that went ahead, buildings of three or four homes, and townhomes",
+   "why": "the costs alone can't close the gap within the search's limits"
+  },
+  "value.built.large": {
+   "fits": "projects built since 2020 whose value has settled; the assessor's estimate, not a sale",
+   "geo": "City of Spokane",
+   "hi": 255488,
+   "lo": 240220,
+   "n": 3,
+   "notFor": "a new building's sale price or appraisal; assessed values lag the market",
+   "observed": "2026-12-14",
+   "source": "Spokane County Assessor (SCOUT) market values, via performance.py",
+   "status": "proxy",
+   "unit": "dollars a home",
+   "value": 240220,
+   "what": "Assessed market value a home after completion, buildings of 5+ homes"
   },
   "value.built.small": {
-   "observed": null,
-   "source": null,
-   "status": "unsupported",
-   "what": "Assessed market value a home after completion, buildings of 2-4 homes",
-   "why": "no settled county values yet: most projects finished too recently for two tax years"
+   "fits": "projects built since 2020 whose value has settled; the assessor's estimate, not a sale",
+   "geo": "City of Spokane",
+   "hi": 299850,
+   "lo": 196775,
+   "n": 13,
+   "notFor": "a new building's sale price or appraisal; assessed values lag the market",
+   "observed": "2026-12-14",
+   "source": "Spokane County Assessor (SCOUT) market values, via performance.py",
+   "status": "proxy",
+   "unit": "dollars a home",
+   "value": 248000,
+   "what": "Assessed market value a home after completion, buildings of 2-4 homes"
   }
  },
  "version": 1
