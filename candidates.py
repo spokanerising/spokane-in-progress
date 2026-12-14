@@ -43,10 +43,12 @@ PORTAL_PATH = os.path.join("data", "portal-notes.json")
 PORTAL_RECHECK_DAYS = 60
 RECHECK_DAYS = 30              # "not found" is asked again after this
 MAX_NEW = 200                  # new outside questions per build; the rest wait for tomorrow
-# Phase 3 dry run: nothing publishes on its own until this is True, after
-# the review on issue 124 (around REVIEW_BY).
-AUTO_PUBLISH = False
+# Phase 3: "sure" items go on the map on their own (Anthony, Dec. 13, 2026,
+# after the dry run). publish() writes what /admin/'s Approve writes.
+AUTO_PUBLISH = True
 REVIEW_BY = "2026-12-16"
+PUBLISHED_PATH = os.path.join("data", "auto-published.json")
+PUBLISHED_SHOWN_DAYS = 7       # /admin/ lists what went up this week, with Take off the map
 STORIES = re.compile(r"\b(\d{1,2})[- ]?stor(?:y|ies)\b", re.I)
 PLATS_PATH = os.path.join("data", "plats.json")
 COMPLETE_SINCE = "2026-01-01"
@@ -723,6 +725,88 @@ def finish(rows, records, projects, skipped, review_items=(), plats=None, today=
     report["byType"] = {t or "other": sum(1 for i in items if (i.get("projectType") or "") == t)
                         for t in ("House + ADU", "ADU", "Townhomes", "")}
     return items, report
+
+
+def publish(items, now, anchors_dir=os.path.join("data", "anchors"), edits_dir=os.path.join("data", "edits"),
+            log_path=PUBLISHED_PATH):
+    """Phase 3: puts each "sure" item on the map, the way /admin/'s Approve
+    does (functions/api/project.js): an anchor in data/anchors/<PERMIT>.json
+    so the next build makes the project from the city's records, and an edit
+    with what the list knows (name, stage, homes, pin). Never twice: an
+    anchor that exists means it's on the map or on its way. Each one is
+    logged in data/auto-published.json, and the items are marked for /admin/.
+    now: a UTC datetime. Returns the items published."""
+    log = _load(log_path, [])
+    at = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    out = []
+    for item in items:
+        if item.get("kind") or item.get("confidence") != "sure" or not item.get("permits"):
+            continue
+        permit = item["permits"][0].upper()
+        pid = f"city-{permit.lower()}"
+        anchor_file = os.path.join(anchors_dir, f"{permit}.json")
+        if os.path.exists(anchor_file) or any(e["key"] == item["key"] for e in log):
+            continue
+        anchor = {"permit": permit, "name": item.get("name") or item.get("address") or permit}
+        if len(item["permits"]) > 1:
+            anchor["permits"] = [p.upper() for p in item["permits"][1:]]
+        for key, to in (("address", "address"), ("parcelId", "parcel"), ("lat", "lat"), ("lng", "lng")):
+            if item.get(key) not in (None, ""):
+                anchor[to] = item[key]
+        anchor.update(added_by=AUTO_BY, added_at=at)
+        fields = {"name": anchor["name"], "address": item.get("address"), "description": item.get("description"),
+                  "status": item.get("status"), "projectType": item.get("projectType"), "units": item.get("units"),
+                  "stories": item.get("stories"), "estCost": item.get("estCost"), "permitUrl": item.get("url"),
+                  "lat": item.get("lat"), "lng": item.get("lng"),
+                  "sourceUrls": [item["reportUrl"]] if item.get("reportUrl") else None}
+        edit = {"project": pid, "permits": [p.upper() for p in item["permits"]], "at": at, "by": AUTO_BY,
+                "set": {k: v for k, v in fields.items() if v not in (None, "", [])}, "was": {}, "unset": [],
+                "note": "Published on its own from the permit list (issue 124)"}
+        folder = os.path.join(edits_dir, at[:4], at[5:7])
+        os.makedirs(folder, exist_ok=True)
+        os.makedirs(anchors_dir, exist_ok=True)
+        with open(os.path.join(folder, f"{at.replace('-', '').replace(':', '')}-{pid}-auto.json"), "w",
+                  encoding="utf-8") as handle:
+            json.dump(edit, handle, indent=2, ensure_ascii=False)
+            handle.write("\n")
+        with open(anchor_file, "w", encoding="utf-8") as handle:
+            json.dump(anchor, handle, indent=2, ensure_ascii=False)
+            handle.write("\n")
+        log.append({"key": item["key"], "projectId": pid, "permits": edit["permits"], "name": anchor["name"],
+                    "address": item.get("address") or "", "units": item.get("units"), "at": at})
+        out.append(item)
+    with open(log_path, "w", encoding="utf-8") as handle:
+        json.dump(log, handle, indent=1, ensure_ascii=False)
+    return out
+
+
+def published_rows(items, today, log_path=PUBLISHED_PATH):
+    """/admin/'s "Published on their own": what went up in the last
+    PUBLISHED_SHOWN_DAYS days, so a wrong one can be taken off the map."""
+    since = (today - timedelta(days=PUBLISHED_SHOWN_DAYS)).isoformat()
+    by_key = {i["key"]: i for i in items}
+    rows = []
+    for e in _load(log_path, []):
+        if e["at"][:10] < since:
+            continue
+        if e["key"] in by_key:
+            by_key[e["key"]].update(published=e["at"], projectId=e["projectId"])
+        else:
+            rows.append({"key": e["key"], "name": e["name"], "address": e["address"], "units": e["units"],
+                         "permits": e["permits"], "date": e["at"][:10], "confidence": "sure", "unsure": [],
+                         "published": e["at"], "projectId": e["projectId"], "source": "published from this list"})
+    return rows
+
+
+AUTO_BY = "the daily build (published on its own, issue 124)"
+
+
+def _load(path, default):
+    try:
+        with open(path, encoding="utf-8") as handle:
+            return json.load(handle)
+    except (OSError, ValueError):
+        return default
 
 
 def save_report(report, path=REPORT_PATH):

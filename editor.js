@@ -840,7 +840,7 @@
     c.units ? `${c.units} homes` : "", c.key].filter(Boolean).join(" · ");
 
   function fromPermitHtml() {
-    const picks = side.candidates.filter((c) => !["fix", "contract", "orphan"].includes(c.kind));   // permits only
+    const picks = side.candidates.filter((c) => !["fix", "contract", "orphan"].includes(c.kind) && !c.published);   // permits only
     if (!picks.length) return "";
     return `<fieldset class="edfrom"><legend class="label">Start from a permit</legend>
       <div class="edfield" data-key="fromPermit"><label for="ed-fromPermit">Housing permits in the city's reports that aren't on the map (${picks.length})</label>

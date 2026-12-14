@@ -357,7 +357,7 @@
     { id: "orphan", title: "Edits that point nowhere", note: "Their project is gone, so they change nothing. Drop one and the build stops checking it.",
       tag: () => "Points nowhere", closed: true, test: (c) => c.kind === "orphan" },
     { id: "sure", title: auto.on ? "Published on their own" : "Would publish on their own",
-      note: auto.on ? "Skip one to take it off the map." : `Dry run until the review on issue 124${reviewBy ? ` (around ${reviewBy})` : ""}.`,
+      note: auto.on ? "The build put these on the map by itself this week. Take off any that's wrong." : `Dry run until the review on issue 124${reviewBy ? ` (around ${reviewBy})` : ""}.`,
       tag: () => (auto.on ? "Published" : "Would publish"), test: (c) => !c.kind && level(c) === "sure" },
     { id: "likely", title: "Ready to approve", tag: () => "Ready", test: (c) => !c.kind && level(c) === "likely" },
     { id: "pin", title: "No pin yet", note: "Place them here: find the address or click the map.", tag: () => "No pin", closed: true,
@@ -566,6 +566,7 @@
       more = [item("mergepanel", "Merge, choosing what shows"), item("add", "Add as new")];
     }
     else if (g.id === "file") { main = c.partOf.file ? fileLink(c.partOf.file) : btn("add", "Add to the map", true); more = [item("add", "Add as new")]; }
+    else if (g.id === "sure" && c.published) return btn("unpublish", "Take off the map");
     else if (g.id === "sure" || g.id === "likely") { main = btn("approve", "Approve", true); more = [item("add", "Edit first")]; }
     else if (g.id === "pin" && canPlace(c)) { main = btn("place", "Place it", true); more = [item("add", "Add on the map instead")]; }
     else if (g.id === "contract") return `<span class="admin__two">${btn("sameas", "Link to a project on the map", true)}${btn("new", "Keep as its own project")}</span>`;
@@ -638,6 +639,12 @@
     } else if (b.dataset.act === "skip") {
       later(tr, `c:${c.key}`, "Skipping", "Skipped", (k) => post("/api/edit", {
         project: `candidate-${c.key}`, name: `Skip ${c.name || c.key}`, set: { hidden: true }, note: "Skipped from the permit list" }, k));
+    } else if (b.dataset.act === "unpublish") {
+      // Published on its own (issue 124): hide the project it became. The edit
+      // waits for the project if the build that makes it hasn't run yet.
+      later(tr, `c:${c.key}`, "Taking off", "Off the map after the next build", (k) => post("/api/edit", {
+        project: c.projectId, name: c.name || c.key, permits: c.permits || [], set: { hidden: true },
+        note: "Taken off the map: published on its own from the permit list" }, k));
     } else if (b.dataset.act === "new" || b.dataset.act === "drop") {
       const drop = b.dataset.act === "drop";
       later(tr, `c:${c.key}`, drop ? "Dropping" : "Keeping", drop ? "Dropped" : "Kept as its own project", (k) => post("/api/edit", {
