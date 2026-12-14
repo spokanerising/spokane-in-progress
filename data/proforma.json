@@ -79,6 +79,7 @@
     "pod": {"start": 400000, "bldg": 600000, "wall": 70, "roof": 60, "aspect": 2.5, "stairs": 2, "ref": [120, 700, 6]},
     "mid": {"start": 700000, "bldg": 1200000, "wall": 90, "roof": 75, "aspect": 2.5, "stairs": 2, "ref": [200, 720, 9]},
     "high": {"start": 1500000, "bldg": 3000000, "wall": 140, "roof": 120, "aspect": 1.5, "stairs": 2, "ref": [300, 750, 20]}}},
+ "site": {"_about": "Getting the lot ready (issue 336, step 5b). Measured per lot by capacity.py (lot_site.py): sidewalk gaps, distance to water and sewer mains, flood zone, how far the ground falls. Prices are placeholders.", "survey": 10000, "surveyHome": 150, "flatFt": 2, "grade": 1.25, "steep": 0.1, "service": 120, "toBuilding": 20, "farFt": 150, "extend": 450, "storm": 4, "sidewalk": 110},
  "rentLimits": {"_about": "Most an affordable home may rent for, a month, by bedrooms (0 = studio). mfte80 and lihtc60: City of Spokane 2026-27 maximum rents at 80% and 60% of median income, effective June 15, 2026. fmr: HUD Fair Market Rents, Spokane metro, FY2027 (Oct. 1, 2026), the Parking 2 People limit.", "mfte80": [1547, 1658, 1768, 1980], "lihtc60": [1160, 1243, 1325, 1485], "fmr": [1116, 1173, 1494, 2047]},
  "lihtc": {"_about": "4% credits with tax-exempt bonds (WSHFC). Credit = 4% a year for 10 years of eligible basis (90% of building, parking and design costs), 130% in a Qualified Census Tract. Price per $1 of credit: 84 cents nationally, Q4 2025 (AHF survey via HousingFinance). Bond and agency costs and months added: rules of thumb.", "price": 0.85, "basis": 0.9, "boost": 1.3, "rate": 0.04, "bondCost": 0.03, "months": 6},
  "p2p": {"_about": "City of Spokane Parking 2 People (RCW 82.92, SMC 08.07D): sales and use tax deferred on the homes, never repaid after 10 years in compliance, for lots that were public surface parking on or before June 9, 2022. At least half the homes (and at least two) rent at or below HUD Fair Market Rent. $1,000 conditional plus $2,000 final per building. Applications close June 30, 2032.", "share": 0.5, "fees": 3000, "years": 10},
@@ -330,6 +331,7 @@
    "NAHB, permit to completion, 2025"
   ],
   "parts": ["est", "Placeholder parts, set so a typical design matches the 2026 Spokane range; set your own"],
+  "siteWork": ["est", "Placeholder prices; the lot’s measurements come from city maps and 2022 lidar"],
   "ops": ["est", "Placeholder until local figures arrive; set your own"],
   "lender": ["U.S.", "Typical lender terms for a permanent apartment loan, not a loan offer"],
   "opex": [
