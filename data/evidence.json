@@ -1,0 +1,216 @@
+{
+ "about": "Market evidence for the Development Atlas (evidence.py). status: observed, proxy, scenario, or unsupported.",
+ "built": "2026-12-14",
+ "items": {
+  "assume.build": {
+   "observed": "2026-12-11",
+   "source": "Spokane in Progress placeholder (data/proforma.json)",
+   "status": "scenario",
+   "what": "Construction by part",
+   "why": "no free, unattended Spokane source yet; labeled Estimate on the card"
+  },
+  "assume.defaults": {
+   "observed": "2026-12-11",
+   "source": "Spokane in Progress placeholder (data/proforma.json)",
+   "status": "scenario",
+   "what": "Pace, vacancy before the survey, cap rate, margin target",
+   "why": "no free, unattended Spokane source yet; labeled Estimate on the card"
+  },
+  "assume.operations": {
+   "observed": "2026-12-11",
+   "source": "Spokane in Progress placeholder (data/proforma.json)",
+   "status": "scenario",
+   "what": "Operating costs line by line",
+   "why": "no free, unattended Spokane source yet; labeled Estimate on the card"
+  },
+  "assume.parking": {
+   "observed": "2026-12-11",
+   "source": "Spokane in Progress placeholder (data/proforma.json)",
+   "status": "scenario",
+   "what": "Parking costs and fee",
+   "why": "no free, unattended Spokane source yet; labeled Estimate on the card"
+  },
+  "assume.rentPerSqFt750": {
+   "observed": "2026-12-11",
+   "source": "Spokane in Progress placeholder (data/proforma.json)",
+   "status": "scenario",
+   "what": "Legacy rent per sq. ft. (used only without the survey)",
+   "why": "no free, unattended Spokane source yet; labeled Estimate on the card"
+  },
+  "assume.salePerSqFt1400": {
+   "observed": "2026-12-11",
+   "source": "Spokane in Progress placeholder (data/proforma.json)",
+   "status": "scenario",
+   "what": "Sale price per sq. ft. for new homes",
+   "why": "no free, unattended Spokane source yet; labeled Estimate on the card"
+  },
+  "assume.site": {
+   "observed": "2026-12-11",
+   "source": "Spokane in Progress placeholder (data/proforma.json)",
+   "status": "scenario",
+   "what": "Site prep prices",
+   "why": "no free, unattended Spokane source yet; labeled Estimate on the card"
+  },
+  "buyer.rate": {
+   "geo": "United States",
+   "observed": "2026-12-10",
+   "source": "Freddie Mac Primary Mortgage Market Survey, 30-year fixed",
+   "status": "observed",
+   "unit": "share a year",
+   "url": "https://www.freddiemac.com/pmms/docs/PMMS_history.csv",
+   "value": 0.0723,
+   "what": "30-year fixed mortgage rate"
+  },
+  "income": {
+   "geo": "City of Spokane",
+   "moe": 3152,
+   "n": 96039,
+   "observed": "2025",
+   "source": "Census ACS 1-year B19001",
+   "status": "observed",
+   "unit": "households",
+   "what": "Households by income"
+  },
+  "rent.0": {
+   "basis": "rent.1 x FMR 1116 / 1173",
+   "expires": "2027-06-27",
+   "fits": "existing apartments in Spokane County complexes of 20+ homes, at least two years old",
+   "geo": "Spokane County",
+   "n": 0,
+   "notFor": "any Spokane survey of this bedroom count: there is none, so this is a ratio, not a rent anyone measured",
+   "observed": "2026-09-30",
+   "source": "UW survey figure scaled by HUD Fair Market Rents, Spokane metro",
+   "sqft": 450,
+   "status": "proxy",
+   "unit": "dollars a month",
+   "vacancy": 0.059,
+   "value": 1115.05,
+   "what": "Rent, studio apartments, carried over from one-bedroom"
+  },
+  "rent.1": {
+   "expires": "2027-06-27",
+   "fits": "existing apartments in Spokane County complexes of 20+ homes, at least two years old",
+   "geo": "Spokane County",
+   "n": 12491,
+   "notFor": "new construction: the survey leaves out buildings under two years old, so a new-building premium is unmeasured",
+   "observed": "2026-09-30",
+   "quarters": 17,
+   "source": "Washington Center for Real Estate Research, University of Washington: Washington State Apartment Market Report",
+   "sqft": 684,
+   "status": "observed",
+   "unit": "dollars a month",
+   "url": "https://wcrer.be.uw.edu/wp-content/uploads/sites/60/2026/11/Washington-Apartment-Market-Report-3rd-Quarter-2026.pdf",
+   "vacancy": 0.059,
+   "value": 1172,
+   "what": "Average contract rent, one-bedroom apartments"
+  },
+  "rent.2": {
+   "expires": "2027-06-27",
+   "fits": "existing apartments in Spokane County complexes of 20+ homes, at least two years old",
+   "geo": "Spokane County",
+   "n": 19086,
+   "notFor": "new construction: the survey leaves out buildings under two years old, so a new-building premium is unmeasured",
+   "observed": "2026-09-30",
+   "quarters": 17,
+   "source": "Washington Center for Real Estate Research, University of Washington: Washington State Apartment Market Report",
+   "sqft": 975,
+   "status": "observed",
+   "unit": "dollars a month",
+   "url": "https://wcrer.be.uw.edu/wp-content/uploads/sites/60/2026/11/Washington-Apartment-Market-Report-3rd-Quarter-2026.pdf",
+   "vacancy": 0.047,
+   "value": 1389,
+   "what": "Average contract rent, two-bedroom apartments"
+  },
+  "rent.3": {
+   "basis": "rent.2 x FMR 2047 / 1494",
+   "expires": "2027-06-27",
+   "fits": "existing apartments in Spokane County complexes of 20+ homes, at least two years old",
+   "geo": "Spokane County",
+   "n": 0,
+   "notFor": "any Spokane survey of this bedroom count: there is none, so this is a ratio, not a rent anyone measured",
+   "observed": "2026-09-30",
+   "source": "UW survey figure scaled by HUD Fair Market Rents, Spokane metro",
+   "sqft": 1150,
+   "status": "proxy",
+   "unit": "dollars a month",
+   "vacancy": 0.047,
+   "value": 1903.13,
+   "what": "Rent, three-bedroom apartments, carried over from two-bedroom"
+  },
+  "rent.zip": {
+   "fits": "all rentals Zillow tracks (houses and apartments, all ages)",
+   "geo": "ZIP codes vs. City of Spokane",
+   "n": 21,
+   "notFor": "a county survey baseline without a county-to-city bridge",
+   "observed": "2026-10",
+   "source": "Zillow Research: ZORI and ZHVI by ZIP code",
+   "status": "proxy",
+   "unit": "ratio",
+   "warning": "applied to a county survey figure; a county-to-city bridge is still to come (issue 336, calibration)",
+   "what": "ZIP code rent adjustment: Zillow's rent index for the ZIP over the city's (capped 0.7 to 1.5)"
+  },
+  "sale.condo": {
+   "geo": "City of Spokane and its edge",
+   "n": 3,
+   "notFor": "price per sq. ft. (county records carry no size or year built)",
+   "observed": "2026-12-09",
+   "source": "Spokane County Assessor, OpenData/Property sales layers",
+   "span": [
+    "2025-12-14",
+    "2026-12-09"
+   ],
+   "status": "unsupported",
+   "unit": "dollars",
+   "what": "Condos sold",
+   "why": "fewer than five sales"
+  },
+  "sale.house": {
+   "geo": "City of Spokane and its edge",
+   "hi": 497000,
+   "lo": 290000,
+   "n": 3889,
+   "notFor": "price per sq. ft. (county records carry no size or year built)",
+   "observed": "2026-12-09",
+   "source": "Spokane County Assessor, OpenData/Property sales layers",
+   "span": [
+    "2025-12-14",
+    "2026-12-09"
+   ],
+   "status": "observed",
+   "unit": "dollars",
+   "value": 377000,
+   "what": "Houses sold"
+  },
+  "sale.new": {
+   "geo": "City of Spokane",
+   "hi": 530000,
+   "lo": 368000,
+   "n": 51,
+   "notFor": "a new-home premium: not yet matched against similar older homes nearby (issue 336, calibration)",
+   "observed": "2026-12-09",
+   "source": "Spokane County Assessor, OpenData/Property sales layers",
+   "status": "observed",
+   "unit": "dollars",
+   "value": 465000,
+   "what": "Sales of homes we matched to a permit since 2021"
+  },
+  "sale.small": {
+   "geo": "City of Spokane and its edge",
+   "hi": 494000,
+   "lo": 319000,
+   "n": 168,
+   "notFor": "price per sq. ft. (county records carry no size or year built)",
+   "observed": "2026-12-09",
+   "source": "Spokane County Assessor, OpenData/Property sales layers",
+   "span": [
+    "2025-12-14",
+    "2026-12-09"
+   ],
+   "status": "observed",
+   "unit": "dollars",
+   "value": 392000,
+   "what": "Two to four homes on a lot, sold"
+  }
+ },
+ "version": 1
+}
