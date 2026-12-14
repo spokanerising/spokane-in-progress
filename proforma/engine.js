@@ -180,12 +180,12 @@
     { id: "mfte12", name: "12-year MFTE", no: (sc, s) => !s.mfte ? "outside the MFTE areas" : sc.units < 4 ? "needs 4 or more homes" : sc.tenure === "sell" && "rentals only" },
     { id: "mfte8", name: "8-year MFTE", no: (sc, s) => s.mfte !== "STIA" ? "only in the Targeted Investment Area" : sc.units < 4 ? "needs 4 or more homes" : sc.tenure === "sell" && "rentals only" },
     { id: "lihtc", name: "4% LIHTC tax credits", no: (sc) => sc.tenure === "sell" ? "rentals only" : sc.units < 20 && "rarely works under about 20 homes" },
-    { id: "p2p", name: "Parking 2 People", no: () => "only on lots that were public parking in June 2022" },
+    { id: "p2p", name: "Parking 2 People", no: (sc, s) => !s.p2p ? "only on lots that were public parking in June 2022" : sc.tenure === "sell" ? "rentals only, in this estimate" : sc.units < 4 && "needs 4 or more homes" },
   ];
   const progNo = (g, sc, ctx) => (g.no ? g.no(sc, ctx.site) : "") || "";
   // Options this estimate can't price yet (issue 320): condos need warranty and liability insurance,
   // tax credits need an award. They are listed, never recommended ahead of an option we can price.
-  const cond = (sc) => (sc.tenure === "sell" && (sc.type !== "town" || sc.plat === "condo") ? "condo" : sc.prog === "lihtc" ? "lihtc" : "");
+  const cond = (sc) => (sc.tenure === "sell" && (sc.type !== "town" || sc.plat === "condo") ? "condo" : sc.prog === "lihtc" ? "lihtc" : sc.prog === "p2p" ? "p2p" : "");
   const target = (sc, ctx) => ("margin" in sc.ov ? sc.ov.margin : ctx.snap.D.defaults.benchmark);   // the reader's margin, or the industry's
 
   // ---- assumptions: ours, then the reader's own on top ---------------------------------------
@@ -227,9 +227,22 @@
         parkGarage: D.parking.garagePerSqFt, parkFee: D.parking.fee, parkSale: D.parking.sale } : {}),
       ...(D.taxes ? { salesTax: rateOn(D.taxes.sales, addMonths(ctx.snap.today || D.taxes.sales[0].from, t.predev + Math.round(t.build / 2))) } : {}),
       ...(D.retail && retailOk(sc, ctx) ? { retailRent: P.fam === "dt" ? D.retail.rentDowntown : D.retail.rent, retailVac: D.retail.vac, retailTi: D.retail.ti, retailMonths: D.retail.months } : {}),
+      ...(capRent(sc, ctx) ? { capRent: capRent(sc, ctx) } : {}),
+      ...(D.lihtc && sc.prog === "lihtc" ? { creditPrice: D.lihtc.price, bondCost: D.lihtc.bondCost, bondMonths: D.lihtc.months } : {}),
+      ...(D.p2p && sc.prog === "p2p" ? { p2pFees: D.p2p.fees } : {}),
       ...(D.plat && sc.type === "town" && sc.tenure === "sell" ? { platCost: D.plat.fees + D.plat.perLot * u, platMonths: D.plat.months } : {}),
       ...(D.condo ? { condoSetup: D.condo.setupFixed + D.condo.setupPerHome * u, enclosure: D.condo.enclosureFixed + D.condo.enclosurePerHome * u, quote: 0 } : {}),
     };
+  }
+  // The most an affordable home may rent for: the city's limits by bedroom count (rents at 80% of median income for
+  // MFTE, 60% for tax credits, HUD's Fair Market Rent for Parking 2 People), the bedrooms guessed from the home's size.
+  const beds = (size) => (size < 550 ? 0 : size < 800 ? 1 : size < 1100 ? 2 : 3);
+  function capRent(sc, ctx) {
+    const D = ctx.snap.D, L = D.rentLimits, k = { mfte12: "mfte80", mfte8: "mfte80", lihtc: "lihtc60", p2p: "fmr" }[sc.prog];
+    if (!k || sc.tenure !== "rent") return null;
+    if (L && L[k]) return L[k][beds(sc.size)];
+    const ps = D.affordableRentPerSqFt;   // older snapshots priced the limit per sq. ft.
+    return ps && (k === "lihtc60" ? ps.lihtc60 : ps.mfte80) * sc.size;
   }
   const assumptions = (sc, ctx) => Object.assign(defaults(sc, ctx), sc.ov);
 
@@ -369,7 +382,8 @@
     const units = sc.units, gfa = units * sc.size / t.eff, pk = parking(sc, ctx), park = parkCost(pk, sc, ctx, a);
     const underM = pk.have && pk.where === "under" ? D.parking.underMonths : 0;
     const lots = sc.type === "town" && sc.tenure === "sell" && !townCondo(sc) && D.plat;   // a unit lot subdivision
-    const land = a.land, P0 = Math.max(1, Math.round(a.predev) + (lots ? Math.round(a.platMonths || 0) : 0)), C = Math.max(1, Math.round(a.build) + underM), L = Math.max(1, Math.round(a.lease));
+    const lihtc = sc.prog === "lihtc", p2p = sc.prog === "p2p" && D.p2p;
+    const land = a.land, P0 = Math.max(1, Math.round(a.predev) + (lots ? Math.round(a.platMonths || 0) : 0) + (lihtc ? Math.round(a.bondMonths || 0) : 0)), C = Math.max(1, Math.round(a.build) + underM), L = Math.max(1, Math.round(a.lease));
     const wa = rules(sc, ctx, P0 + C), condo = wa && wa.warranty != null;
     const legal = (condo ? a.condoSetup || 0 : 0) + (wa && wa.enclosure ? a.enclosure || 0 : 0) + (a.quote || 0) + (lots ? a.platCost || 0 : 0);   // quote: a warranty or liability insurance quote, if the reader has one
     const T = D.taxes, M = D.mfte, mfteFee = M && (sc.prog === "mfte12" || sc.prog === "mfte8") ? M.fees : 0;
@@ -379,14 +393,18 @@
     const rnoi = rg ? rl * (a.retailRent || 0) * (1 - (a.retailVac || 0)) : 0;   // net leases: tenants pay tax, insurance and upkeep
     const RM = Math.max(0, Math.round(a.retailMonths || 0));
     const rvalue = rg ? rnoi / (a.cap + R.capPremium) - rnoi * RM / 12 : 0;      // worth once leased, less the rent lost filling it
-    const hard = gfa * a.cost + retailCost, soft = (hard + park) * a.soft, stax = T ? (hard + park) * (a.salesTax || 0) : 0;
-    const fees = a.tif + a.hookups + a.permits + legal + mfteFee + stax;   // stax: sales tax on the construction contract
+    const hard = gfa * a.cost + retailCost, soft = (hard + park) * a.soft;
+    // Sales tax on the construction contract. Parking 2 People defers it on the homes for good (RCW 82.92), not on retail.
+    const stax = T ? (p2p ? retailCost : hard + park) * (a.salesTax || 0) : 0;
+    const bond = lihtc ? (land + hard + park + soft) * (a.bondCost || 0) : 0;   // tax-exempt bonds: issuer, lender, and agency fees
+    const fees = a.tif + a.hookups + a.permits + legal + mfteFee + stax + bond + (p2p ? a.p2pFees || 0 : 0);
     const holdYrs = Math.max(1, Math.round(a.hold));
     const mfteYrs = sc.prog === "mfte12" ? 12 : sc.prog === "mfte8" ? 8 : 0;
-    const share = sc.prog === "lihtc" ? 1 : sc.prog === "mfte12" ? (units >= 12 ? 0.3 : 0.25) : 0;
-    const afford = M && sc.prog === "mfte12" ? Math.ceil(share * units - 1e-9) / units : share;   // MFTE set-asides are whole homes
-    const capRent = (sc.prog === "lihtc" ? D.affordableRentPerSqFt.lihtc60 : D.affordableRentPerSqFt.mfte80) * sc.size;
-    const rentHome = a.rentHome * (1 - afford) + Math.min(a.rentHome, capRent) * afford;
+    const share = lihtc ? 1 : sc.prog === "mfte12" ? (units >= 12 ? 0.3 : 0.25) : p2p ? D.p2p.share : 0;
+    // Set-asides are whole homes: MFTE rounds up, and Parking 2 People needs at least two.
+    const afford = M && sc.prog === "mfte12" ? Math.ceil(share * units - 1e-9) / units : p2p ? Math.max(2, Math.ceil(share * units - 1e-9)) / units : share;
+    const cap0 = a.capRent != null ? a.capRent : a.rentHome;
+    const rentHome = a.rentHome * (1 - afford) + Math.min(a.rentHome, cap0) * afford;
     const B = ctx.site.B, mode = ctx.site.mode, homesNow = B ? B.homes : 0;
     // Clearing the lot: closing on the purchase, tearing down, asbestos and lead, helping tenants move, and
     // the rent lost while the building sits empty. Keeping the building costs none of that, and its value
@@ -409,7 +427,10 @@
       noiFull = pre / (1 + a.tax / a.cap);             // the tax follows the value, which follows the income
       noiEx = pre - land * a.tax;                      // MFTE: only the land is taxed
       value = rvalue + noiFull / a.cap + (mfteYrs ? (noiEx - noiFull) * (1 - Math.pow(1.07, -mfteYrs)) / 0.07 : 0);
-      if (sc.prog === "lihtc") credits = (hard + soft) * 0.9 * (ctx.site.qct ? 1.3 : 1) * 0.04 * 10 * 0.85;
+      // 4% credits: ten years of 4% of the eligible basis (building, parking, and design, not land or retail),
+      // 30% more in a Qualified Census Tract, sold to investors at the credit price.
+      if (lihtc) credits = D.lihtc ? (hard - retailCost + park + soft) * D.lihtc.basis * (ctx.site.qct ? D.lihtc.boost : 1) * D.lihtc.rate * 10 * (a.creditPrice || 0)
+        : (hard + soft) * 0.9 * (ctx.site.qct ? 1.3 : 1) * 0.04 * 10 * 0.85;
     } else {
       const price = a.saleHome + (pk.have ? a.parkSale || 0 : 0);
       sales = rvalue * (1 - a.sellCost) + units * (price * (1 - a.sellCost) - (T ? reet(price, addMonths(ctx.snap.today || T.reet[0].from, P0 + C + L), T) : 0));   // each closing pays its own excise tax
@@ -450,10 +471,11 @@
     // An owner pays nothing for the property, so there are two answers: one counts what they give up by not
     // selling it (the margin above), and one counts only the new cash they put in.
     const cash = B && mode === "own" ? { profit: profit + land, spend: tdc - land, margin: tdc > land ? (profit + land) / (tdc - land) : null } : null;
+    // gap: for tax-credit deals, the public money it would take to break even.
     const back = flows.reduce((s, f, i) => s + (f > 0 || i > done + L ? f : 0), 0);
     return {
-      t, a, rent, units, gfa, used: gfa / (ctx.site.P.floorAreaSqFt || 1), hard, park, pk, wa, legal, stax, retail: rg ? { sqft: Math.round(rl), gross: Math.round(rg), cost: retailCost, noi: rnoi, value: rvalue } : null, lots: !!lots, clear, closing, lostRent, kept, cash, setAside: Math.round(afford * units), exFrom, soft, fees, land, interest, holding, tdc, value, sales, credits, worth,
-      noi: mfteYrs ? noiEx : noiFull, profit, margin: profit / tdc, yoc: (mfteYrs ? noiEx : noiFull) / tdc,
+      t, a, rent, units, gfa, used: gfa / (ctx.site.P.floorAreaSqFt || 1), hard, park, pk, wa, legal, stax, bond, retail: rg ? { sqft: Math.round(rl), gross: Math.round(rg), cost: retailCost, noi: rnoi, value: rvalue } : null, lots: !!lots, clear, closing, lostRent, kept, cash, setAside: Math.round(afford * units), exFrom, soft, fees, land, interest, holding, tdc, value, sales, credits, worth,
+      noi: mfteYrs ? noiEx : noiFull, profit, gap: lihtc && profit < 0 ? -profit : 0, margin: profit / tdc, yoc: (mfteYrs ? noiEx : noiFull) / tdc,
       P0, C, L, holdYrs, eqIn, back, mult: back / eqIn, irr: irr(flows), peakLoan, short,
     };
   }
@@ -486,7 +508,7 @@
       if (why(t, P)) continue;
       const ov = Object.assign({}, sc0.ov);
       if (t.id !== sc0.type) FOLLOW.forEach((k) => delete ov[k]);
-      for (const tenure of ["rent", "sell"]) for (const prog of ["market", "mfte12", "mfte8", "lihtc"]) {
+      for (const tenure of ["rent", "sell"]) for (const prog of ["market", "mfte12", "mfte8", "lihtc", "p2p"]) {
         for (const size of [t.size[0], t.size[2], t.size[1]]) {
           const sc = settle({ type: t.id, tenure, prog, size, units: 1e6, floors: Math.min(t.floorsStart || t.floors[1], zFloors(P)), ov, park: carryPark(sc0.park, t.id) }, ctx);
           if (progNo(PROGRAMS.find((g) => g.id === prog), sc, ctx)) continue;   // eligibility after sizing
@@ -631,7 +653,7 @@
       if (floors.length > 6) floors = [...new Set([t.floors[0], t.floorsStart || t.floors[0], Math.round((t.floors[0] + top) / 2), top].filter((f) => f <= top))];
       const parks = !locks.park && parkSet(sc0) && t.id !== "town" ? ["surface", "inside", "under"].map((w) => Object.assign(carryPark(sc0.park, t.id), { where: w }))
         : !locks.park && t.id === "town" ? ["none", "pad", "garage1"].map((w) => ({ where: w })) : [carryPark(sc0.park, t.id)];
-      for (const tenure of locks.tenure ? [locks.tenure] : ["rent", "sell"]) for (const prog of ["market", "mfte12", "mfte8", "lihtc"]) {
+      for (const tenure of locks.tenure ? [locks.tenure] : ["rent", "sell"]) for (const prog of ["market", "mfte12", "mfte8", "lihtc", "p2p"]) {
         if (tenure === "sell" && prog !== "market") continue;
         for (const size of [t.size[0], t.size[2], t.size[1]]) for (const f of floors) for (const park of parks) {
           const sc = settle({ type: t.id, tenure, prog, size, units: locks.units || 1e6, floors: f, ov, park, ...(locks.ground ? { ground: locks.ground } : {}) }, ctx);
@@ -666,7 +688,7 @@
     };
   }
 
-  const E = { marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
+  const E = { capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
   if (typeof module !== "undefined" && module.exports) module.exports = E;
   else root.ProFormaEngine = E;
 })(this);

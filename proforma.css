@@ -49,6 +49,8 @@
 .pf__no { margin: 8px 0 0; font-size: var(--fs-xs); color: var(--muted); }
 .pf__no:empty { display: none; }
 .pf__no--warn { color: var(--alert); }
+.pf__chk { display: flex; gap: 8px; align-items: baseline; margin: 10px 0 0; font-size: var(--fs-sm); color: var(--ink-2); cursor: pointer; }
+.pf__chk span { color: var(--muted); }
 
 /* Step 2: how big */
 .pf__use { margin: 0 0 6px; color: var(--ink-2); }

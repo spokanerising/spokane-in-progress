@@ -8,6 +8,7 @@
 - step F: sales tax on construction, excise tax on sales, MFTE set-asides, fees and start date
 - step F: lots with a building: the property's price, clearing costs, an owner's two answers, keeping the building
 - step F: retail on the ground floor; townhomes on their own lots or as condos
+- step F part 4: tax credits from the bond program; Parking 2 People
 - it never changes the scenario it is given."""
 import json, os, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -232,7 +233,7 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   check(close(st.bad.a.cost, m.a.cost * 1.1, 1e-12) && close(st.bad.a.rentHome, m.a.rentHome * 0.95, 1e-12) && st.bad.C === m.C + 3, "badly: costs 10% higher, rents 5% lower, 3 months slower");
   // The verdict's words all occur (Anthony: it mustn't always be "depends").
   const words = new Set();   // across a few rent levels, as different Spokane ZIP codes would give
-  for (const rentHome of [2000, 2200, 2400]) for (const o of E.search(Object.assign({}, sc0, { ov: { rentHome } }), ctx, {})) words.add(E.verdict(o.scenario, ctx, E.evaluate(o.scenario, ctx), E.stress(o.scenario, ctx)));
+  for (const rentHome of [1900, 2000, 2100, 2200, 2300, 2400]) for (const o of E.search(Object.assign({}, sc0, { ov: { rentHome } }), ctx, {})) words.add(E.verdict(o.scenario, ctx, E.evaluate(o.scenario, ctx), E.stress(o.scenario, ctx)));
   check(["meets", "depends", "below", "needs", "short"].every((w) => words.has(w)), `every verdict occurs on one lot at Spokane rents: ${[...words]}`);
   const vOf = (ov) => { const s = Object.assign({}, sc0, { ov: Object.assign({}, sc0.ov, ov) }); const mm = E.evaluate(s, ctx); return E.verdict(s, ctx, mm, E.stress(s, ctx)); };
   check(vOf({ cost: 110 }) === "meets" && vOf({ cost: 400 }) === "below", "cheap to build meets; very dear falls below");
@@ -336,6 +337,32 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   check(k.wa && k.wa.warranty === "insured", "7 townhomes, not stacked: the insured warranty may apply");
   check(E.search(T({}), tc, {}).some((x) => x.id === "town" && x.plat === "condo"), "the search tries both");
   check(!E.settle(Object.assign({}, T({}), { tenure: "rent", plat: "condo" }), tc).plat, "rentals have no plat choice");
+}
+
+// 13. Step F part 4: tax credits priced from the bond program, and Parking 2 People.
+{
+  const snap = E.snapshot({ proforma: RAW, rates, market: null, benefits: null }, "2026-12-13"), Lx = RAW.lihtc, Q = RAW.p2p, RL = RAW.rentLimits;
+  const base = { P: { id: "x", fam: "cc", floors: 5, footprintSqFt: 12000, floorAreaSqFt: 60000, lotSqFt: 14000, landValue: 900000 }, B: null, mfte: null, qct: false, tif: "South", tifMapped: true, zip: null };
+  const ctx = { snap, site: base }, S = (o, c = ctx) => E.settle(Object.assign({ type: "walk", tenure: "rent", prog: "market", size: 720, units: 40, floors: 4, ov: {} }, o), c);
+  check(E.beds(500) === 0 && E.beds(720) === 1 && E.beds(950) === 2 && E.beds(1300) === 3, "bedrooms from size");
+  const li = E.evaluate(S({ prog: "lihtc" }), ctx), mk = E.evaluate(S({}), ctx);
+  check(li.a.capRent === RL.lihtc60[1] && li.a.creditPrice === Lx.price, `60% rent limit for a one-bedroom: ${li.a.capRent}`);
+  check(close(li.credits, (li.hard + li.park + li.soft) * Lx.basis * Lx.rate * 10 * Lx.price, 1e-9), "credits: basis x 4% x 10 years x price");
+  const qc = { snap, site: Object.assign({}, base, { qct: true }) };
+  check(close(E.evaluate(S({ prog: "lihtc" }, qc), qc).credits, li.credits * Lx.boost, 1e-6), "30% more in a Qualified Census Tract");
+  check(close(li.bond, (li.land + li.hard + li.park + li.soft) * Lx.bondCost, 1e-9) && li.P0 === mk.P0 + Lx.months, "bond costs and months");
+  check(li.gap === (li.profit < 0 ? -li.profit : 0) && !mk.gap, `the gap is the loss to break even: ${Math.round(li.gap)}`);
+  check(E.evaluate(S({ prog: "lihtc", ov: { creditPrice: 0.95 } }), ctx).credits > li.credits, "a higher credit price, more equity");
+  const mf = E.evaluate(S({ prog: "mfte12" }), ctx);
+  check(mf.a.capRent === RL.mfte80[1], "MFTE uses the 80% limit");
+  // Parking 2 People
+  check(!!E.progNo(E.PROGRAMS.find((g) => g.id === "p2p"), S({}), ctx), "Parking 2 People is off unless the reader says the lot was public parking");
+  const pc = { snap, site: Object.assign({}, base, { p2p: true }) }, pp = E.evaluate(S({ prog: "p2p" }, pc), pc), pm = E.evaluate(S({}, pc), pc);
+  check(!E.progNo(E.PROGRAMS.find((g) => g.id === "p2p"), S({ prog: "p2p" }, pc), pc) && pp.cond === "p2p", "on when ticked, and conditional");
+  check(pp.stax === 0 && pm.stax > 0 && pp.a.capRent === RL.fmr[1], "no sales tax on the homes; Fair Market Rent cap");
+  check(pp.setAside === Math.ceil(pp.units * Q.share) && close(pp.fees - pm.fees, Q.fees - pm.stax, 1e-6), `half the homes set aside (${pp.setAside}); program fees`);
+  check(E.evaluate(S({ prog: "p2p", ground: "retail", type: "pod", floors: 5, size: 700 }, pc), pc).stax > 0, "retail still pays sales tax");
+  check(E.search(S({}, pc), pc, {}).some((o) => o.prog === "p2p") && !E.search(S({}), ctx, {}).some((o) => o.prog === "p2p"), "the search tries it only when ticked");
 }
 
 console.log(JSON.stringify(out));
