@@ -1,0 +1,2911 @@
+{
+ "services": [
+  "InspectorDistrict FeatureServer",
+  "InspectorDistrict MapServer",
+  "ACPdata/ACPEnrolled MapServer",
+  "ACPdata/ACPenrollment MapServer",
+  "ACPdata/AnchorInstitutes MapServer",
+  "ACPdata/BroadbandUsage MapServer",
+  "ACPdata/DDI MapServer",
+  "ACPdata/HighestLowestDivide MapServer",
+  "ACPdata/MedianBroadbandSpending MapServer",
+  "Annexations/AnnexationLocator MapServer",
+  "Assessor/Parcels MapServer",
+  "Assessor/RepresentativeSales GPServer",
+  "Assessor/SCOUTSimple MapServer",
+  "BPPublic/AirportOverlayBPPublic MapServer",
+  "BPPublic/BPPublic MapServer",
+  "BPPublic/CommonLayersBPPublic MapServer",
+  "BPPublic/ContoursBPPublic MapServer",
+  "BPPublic/CriticalAreasBPPublic MapServer",
+  "BPPublic/DistrictsAndPrecinctsBPPublic MapServer",
+  "BPPublic/ParcelandAddressBPPublic MapServer",
+  "BPPublic/PlatsBPPublic MapServer",
+  "BPPublic/PublicWorksBPPublic MapServer",
+  "BPPublic/TownshipAndRangeBPPublic MapServer",
+  "CommunityMaps/CommunityMaps MapServer",
+  "CONNECTExplorer/CONNECTExplorer_REST2 MapServer",
+  "CONNECTExplorer/CONNECTExplorer_REST MapServer",
+  "Elections/ElectionsWeb MapServer",
+  "EmergencyManagement/AreasOfDistinction FeatureServer",
+  "EmergencyManagement/AreasOfDistinction MapServer",
+  "EmergencyManagement/PointsOfDistinction FeatureServer",
+  "EmergencyManagement/PointsOfDistinction MapServer",
+  "EnvServices/SewerDrawings MapServer",
+  "Imagery/1_564_Dynamic_2024 MapServer",
+  "Imagery/1_564_Dynamic_2026 MapServer",
+  "Imagery/CurrentImagery_External MapServer",
+  "Imagery/CurrentImagery MapServer",
+  "Imagery/Pictometry2024 MapServer",
+  "ISDSDE/BroadbandFabric MapServer",
+  "ISDSDE/LandCapacityAnalysis MapServer",
+  "ISDSDE/ParksNetwork MapServer",
+  "ISDSDE/WAStateProjectAreas MapServer",
+  "ISDSDE/WindTurbineBuffers MapServer",
+  "Locators/AddrComposite GeocodeServer",
+  "Locators/Roads_locator GeocodeServer",
+  "OpenData/Boundary MapServer",
+  "OpenData/Environment MapServer",
+  "OpenData/Planning MapServer",
+  "OpenData/Property MapServer",
+  "OpenData/Transportation MapServer",
+  "Other/MtSpokane_PointData_OtherTrails MapServer",
+  "Other/MtSpokane_SearchandRescue MapServer",
+  "Other/MtSpokaneSearchandRescueWebMap MapServer",
+  "Parks/Trailhead_WebCam MapServer",
+  "Planning/Alt2ReviewNew MapServer",
+  "Planning/EISAlt2V3 MapServer",
+  "Planning/EISAlternative2RevisedUpdate MapServer",
+  "Planning/EISAlternatives_1and2 MapServer",
+  "Planning/SchoolDistrictsComparison MapServer",
+  "Planning/UGA_ZoningandExpansion MapServer",
+  "Planning/UGAExpansionDeDesignation MapServer",
+  "Planning/UGAParcels MapServer",
+  "Planning/Zoning_Alt_Final MapServer",
+  "PublicSafetySDE/SheriffDistrictsFlock MapServer",
+  "PublicSafetySDE/SheriffDistricts MapServer",
+  "PublicSafetySDE/SiteAddressPoints MapServer",
+  "PublicSafetySDE/StreetswLabels MapServer",
+  "PublicWorks/AverageDailyTraffic MapServer",
+  "PublicWorks/Bridges MapServer",
+  "PublicWorks/CapitalProjects MapServer",
+  "PublicWorks/CommuteSmartNorthwest MapServer",
+  "PublicWorks/ExportWebMap GPServer",
+  "PublicWorks/MaintenancePointsLegendsSigns MapServer",
+  "PublicWorks/MilePosts_OfflineUse FeatureServer",
+  "PublicWorks/MilePosts_OfflineUse MapServer",
+  "PublicWorks/PW_CustomPrintService_V3 GPServer",
+  "PublicWorks/SCPWChipSealandOverlay MapServer",
+  "PublicWorks/SectionMosaic MapServer",
+  "PublicWorks/SpoCo_Sign_Maintenance FeatureServer",
+  "PublicWorks/SpoCo_Sign_Maintenance MapServer",
+  "PublicWorks/StormwaterBilling MapServer",
+  "PublicWorks/SurfaceHistory MapServer",
+  "PublicWorks/TravelImpacts MapServer",
+  "PublicWorks/VueWorks MapServer",
+  "PublicWorks/WayfindingSigns MapServer",
+  "SCOUT/DistrictLookup MapServer",
+  "SCOUT/LayersMenu MapServer",
+  "SCOUT/ParcelHistoryComplete MapServer",
+  "SCOUT/ParcelHistoryCompleteTest MapServer",
+  "SCOUT/ParcelHistoryPending MapServer",
+  "SCOUT/PermittingLookup MapServer",
+  "SCOUT/PropertyLookup MapServer",
+  "SCOUT/Queries MapServer",
+  "SCOUT/SCOUTDashboard MapServer",
+  "SCOUT/StreetLabels MapServer",
+  "SCOUT/ZoningLookup MapServer",
+  "SmartGov/SmartGov_Parcels MapServer",
+  "Snowplowing/SnowPlowPriorityRoutes MapServer",
+  "StormWater/AddressPoints_Offline FeatureServer",
+  "StormWater/AddressPoints_Offline MapServer",
+  "StormWater/Cities FeatureServer",
+  "StormWater/Cities MapServer",
+  "StormWater/Contours4Stormwater MapServer",
+  "StormWater/CountyRoads FeatureServer",
+  "StormWater/CountyRoads MapServer",
+  "StormWater/DitchesView MapServer",
+  "StormWater/DrainageNetwork FeatureServer",
+  "StormWater/DrainageNetwork MapServer",
+  "StormWater/NPDES FeatureServer",
+  "StormWater/NPDES MapServer",
+  "StormWater/PipesAndCulvertsView MapServer",
+  "StormWater/PlatOutlines MapServer",
+  "StormWater/PrivateDriveways FeatureServer",
+  "StormWater/PrivateDriveways MapServer",
+  "StormWater/StormwaterFieldMappingServiceView MapServer",
+  "StormWater/StormwaterInspectionsView MapServer",
+  "StormWater/StormwaterInventory_OFFLINE FeatureServer",
+  "StormWater/StormwaterInventory_OFFLINE MapServer",
+  "StormWater/StormwaterMaintenanceView MapServer",
+  "StormWater/StormwaterSupporting_OFFLINE FeatureServer",
+  "StormWater/StormwaterSupporting_OFFLINE MapServer",
+  "StormWater/StreetLabels FeatureServer",
+  "StormWater/StreetLabels MapServer",
+  "StormWater/SWSA FeatureServer",
+  "StormWater/SWSA MapServer",
+  "Test/Sec_Twn_Rng FeatureServer",
+  "Test/Sec_Twn_Rng MapServer",
+  "Test/WeedboardGISMO FeatureServer",
+  "Test/WeedboardGISMO MapServer",
+  "ThirdPartySDE/BuildingFootprints MapServer",
+  "Utilities/GeocodingTools GPServer",
+  "Utilities/Geometry GeometryServer",
+  "Utilities/OfflinePackaging GPServer",
+  "Utilities/PrintingTools GPServer",
+  "Utilities/RasterUtilities GPServer",
+  "WaterResources/CWSP MapServer",
+  "WaterResources/Geochemistry MapServer",
+  "WaterResources/McCollumWellData MapServer",
+  "WaterResources/PCB_Location_Summary_Data MapServer",
+  "WaterResources/Primary_Water_Bearing_Units MapServer",
+  "WaterResources/Seepage_Runs MapServer",
+  "WaterResources/Soil_Type MapServer",
+  "WaterResources/Water_Levels_HGU_V5 MapServer",
+  "WaterResources/Water_Shed_Boundary MapServer",
+  "WaterResources/WRIA54_LowerSpokane_EstimatedWellYieldDepth MapServer",
+  "WaterResources/WRIA54_LowerSpokane MapServer",
+  "WaterResources/WRIA55_LittleSpokane_EstimatedWellYieldDepth MapServer",
+  "WaterResources/WRIA55_LittleSpokane MapServer",
+  "WaterResources/WRIA56_HangmanCreek_EstimatedWellYieldDepth MapServer",
+  "WaterResources/WRIA56_HangmanCreek MapServer",
+  "WaterResources/WRIA57_EstimatedDepthtoWater MapServer",
+  "WaterResources/WRIA57_MiddleSpokane MapServer",
+  "Weedboard/Sec_Twn_Rng FeatureServer",
+  "Weedboard/Sec_Twn_Rng MapServer"
+ ],
+ "InspectorDistrict": [
+  "1 Weed_Zones"
+ ],
+ "ACPdata/ACPEnrolled": [],
+ "ACPdata/ACPenrollment": [
+  "5 FCC Affordable Connectivity Program (Total Enrolled as of July 1, 2022)"
+ ],
+ "ACPdata/AnchorInstitutes": [
+  "8 Anchor Institutions - Spokane County"
+ ],
+ "ACPdata/BroadbandUsage": [
+  "0 Microsoft Broadband Usage - Spokane County"
+ ],
+ "ACPdata/DDI": [
+  "0 Perdue Digital Divide Index - Spokane County",
+  "1 Digital Divide Index"
+ ],
+ "ACPdata/HighestLowestDivide": [
+  "2 Highest/Lowest Divide",
+  "3 Highest Divide",
+  "4 Lowest Divide"
+ ],
+ "ACPdata/MedianBroadbandSpending": [
+  "13 Median Broadband Spending by ZipCode"
+ ],
+ "Annexations/AnnexationLocator": [
+  "0 Annexations"
+ ],
+ "Assessor/Parcels": [
+  "0 Parcels"
+ ],
+ "Assessor/SCOUTSimple": [
+  "0 Parcels",
+  "1 Mobile Home Parks",
+  "2 Mobile Home Points",
+  "3 Mobile Park Lots",
+  "4 Condos and other Vertical Units"
+ ],
+ "Assessor/SCOUTSimple/0 fields": [
+  "OBJECTID:esriFieldTypeOID",
+  "PID_NUM:esriFieldTypeString",
+  "exmp_amt:esriFieldTypeDouble",
+  "owner_name:esriFieldTypeString",
+  "owner_address1:esriFieldTypeString",
+  "owner_city:esriFieldTypeString",
+  "owner_state:esriFieldTypeString",
+  "owner_zip:esriFieldTypeString",
+  "prop_use_desc:esriFieldTypeString",
+  "tax_year:esriFieldTypeInteger",
+  "asmt_year:esriFieldTypeInteger",
+  "site_address:esriFieldTypeString",
+  "site_city:esriFieldTypeString",
+  "acreage:esriFieldTypeDouble",
+  "taxpayer_name:esriFieldTypeString",
+  "taxpayer_address1:esriFieldTypeString",
+  "taxpayer_city:esriFieldTypeString",
+  "taxpayer_state:esriFieldTypeString",
+  "taxpayer_zip:esriFieldTypeString",
+  "land_value:esriFieldTypeInteger",
+  "asmt_year_exmp_amt:esriFieldTypeDouble",
+  "eff_from_date:esriFieldTypeDate",
+  "eff_to_date:esriFieldTypeDate",
+  "site_state:esriFieldTypeString",
+  "site_zip:esriFieldTypeString",
+  "seg_status:esriFieldTypeString",
+  "Shape:esriFieldTypeGeometry",
+  "Shape.STArea():esriFieldTypeDouble",
+  "Shape.STLength():esriFieldTypeDouble"
+ ],
+ "Assessor/SCOUTSimple/0 sample": [
+  {
+   "attributes": {
+    "OBJECTID": 1,
+    "PID_NUM": "01013.9002",
+    "exmp_amt": null,
+    "owner_name": "HARRIS, ROBERT W / JOHN M",
+    "owner_address1": "36309 S MULLINIX RD",
+    "owner_city": "CHENEY",
+    "owner_state": "WA",
+    "owner_zip": "99004",
+    "prop_use_desc": "Cur - Use - Ag",
+    "tax_year": 2026,
+    "asmt_year": 2027,
+    "site_address": "0 VACANT LAND",
+    "site_city": "CHENEY",
+    "acreage": 160.0,
+    "taxpayer_name": "HARRIS, ROBERT W & JOHN M",
+    "taxpayer_address1": "36309 S MULLINIX RD",
+    "taxpayer_city": "CHENEY",
+    "taxpayer_state": "WA",
+    "taxpayer_zip": "99004",
+    "land_value": 176000,
+    "asmt_year_exmp_amt": null,
+    "eff_from_date": 315561600000,
+    "eff_to_date": null,
+    "site_state": "WA",
+    "site_zip": null,
+    "seg_status": "Active-Complete",
+    "Shape.STArea()": 7131039.403730774,
+    "Shape.STLength()": 10682.03197194104
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 2,
+    "PID_NUM": "01014.9005",
+    "exmp_amt": null,
+    "owner_name": "HARRIS, ROBERT W / JOHN M",
+    "owner_address1": "36309 S MULLINIX RD",
+    "owner_city": "CHENEY",
+    "owner_state": "WA",
+    "owner_zip": "99004",
+    "prop_use_desc": "Cur - Use - Ag",
+    "tax_year": 2026,
+    "asmt_year": 2027,
+    "site_address": "36603 S MULLINIX RD",
+    "site_city": "CHENEY",
+    "acreage": 136.86,
+    "taxpayer_name": "HARRIS, ROBERT W & JOHN M",
+    "taxpayer_address1": "36309 S MULLINIX RD",
+    "taxpayer_city": "CHENEY",
+    "taxpayer_state": "WA",
+    "taxpayer_zip": "99004",
+    "land_value": 150550,
+    "asmt_year_exmp_amt": null,
+    "eff_from_date": 315561600000,
+    "eff_to_date": null,
+    "site_state": "WA",
+    "site_zip": null,
+    "seg_status": "Active-Complete",
+    "Shape.STArea()": 6091834.0192089835,
+    "Shape.STLength()": 9943.60385172998
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 3,
+    "PID_NUM": "01014.9006",
+    "exmp_amt": null,
+    "owner_name": "SOOY, JAMES F & PATRICIA A",
+    "owner_address1": "19408 W WILLIAMS LAKE RD",
+    "owner_city": "CHENEY",
+    "owner_state": "WA",
+    "owner_zip": "99004",
+    "prop_use_desc": "Cur - Use - Ag",
+    "tax_year": 2026,
+    "asmt_year": 2027,
+    "site_address": "0 .VACANT LAND",
+    "site_city": "CHENEY",
+    "acreage": 18.52,
+    "taxpayer_name": "SOOY, JAMES F & PATIRCIA A",
+    "taxpayer_address1": "19408 W WILLIAMS LAKE RD",
+    "taxpayer_city": "CHENEY",
+    "taxpayer_state": "WA",
+    "taxpayer_zip": "99004-9742",
+    "land_value": 113300,
+    "asmt_year_exmp_amt": null,
+    "eff_from_date": 1072944000000,
+    "eff_to_date": null,
+    "site_state": "WA",
+    "site_zip": null,
+    "seg_status": "Active-Complete",
+    "Shape.STArea()": 833659.7630164123,
+    "Shape.STLength()": 5502.586547314337
+   }
+  }
+ ],
+ "BPPublic/AirportOverlayBPPublic": [
+  "0 Airfield Influence Area",
+  "1 Airport LDN Contours",
+  "2 Airfield Overlay Zone",
+  "3 Building Height Exception Area",
+  "4 MIA 2",
+  "5 MIA 3 - MIA 4",
+  "6 FAR Part 77 - Height Restrictions"
+ ],
+ "BPPublic/BPPublic": [
+  "0 Ground Snow Load Contours",
+  "1 Ground Snow Loads",
+  "2 Arterial Road Plan",
+  "3 Urban Growth Areas",
+  "4 Public Development Authorities (PDA)",
+  "5 Pending and Issued Permits",
+  "6 Comprehensive Plan",
+  "7 Zoning"
+ ],
+ "BPPublic/CommonLayersBPPublic": [
+  "0 Parcels",
+  "1 Parcel Numbers",
+  "2 Mobile Home Parks",
+  "3 Mobile Home Points",
+  "4 Mobile Park Lot Numbers",
+  "5 Mobile Park Lots",
+  "6 Cities",
+  "7 Cities - Crosshatch",
+  "8 Shoreline Designations",
+  "9 Wetland",
+  "10 Wetland Buffer 190ft",
+  "11 Wetland Buffer 250ft",
+  "12 Water Districts",
+  "13 DNR Stream Types",
+  "14 Natural Resource Lands - with Notification Buffer",
+  "15 Airfield Overlay Zone",
+  "16 Pending and Issued Permits",
+  "17 Zoning",
+  "18 Ground Snow Loads"
+ ],
+ "BPPublic/CommonLayersBPPublic/12 fields": [
+  "OBJECTID:esriFieldTypeOID",
+  "NAME:esriFieldTypeString",
+  "SUBNAME:esriFieldTypeString",
+  "SYSTEMTYPE:esriFieldTypeString",
+  "SHAPE:esriFieldTypeGeometry"
+ ],
+ "BPPublic/CommonLayersBPPublic/12 sample": [
+  {
+   "attributes": {
+    "OBJECTID": 1,
+    "NAME": "Stevens County PUD",
+    "SUBNAME": "River Park Estates",
+    "SYSTEMTYPE": "Public"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 2,
+    "NAME": "Stevens County PUD",
+    "SUBNAME": null,
+    "SYSTEMTYPE": "Public"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 3,
+    "NAME": "Spokane County Water District #3",
+    "SUBNAME": "System #3BP",
+    "SYSTEMTYPE": "Public"
+   }
+  }
+ ],
+ "BPPublic/ContoursBPPublic": [
+  "1 Contour Coverage Areas"
+ ],
+ "BPPublic/CriticalAreasBPPublic": [
+  "0 Shoreline Designations",
+  "1 50 Year Channel Migration Zones",
+  "2 100 Year Channel Migration Zones",
+  "3 Critical Aquifer Recharge Areas",
+  "4 Flood Hazard Areas",
+  "5 Wetland",
+  "6 Wetland Buffer 190ft",
+  "7 Wetland Buffer 250ft"
+ ],
+ "BPPublic/DistrictsAndPrecinctsBPPublic": [
+  "0 Spokane County Boundary",
+  "1 Fire Districts",
+  "2 Cities - Crosshatch",
+  "3 Cities",
+  "4 No Shoot Boundary",
+  "5 Precincts",
+  "6 Stormwater Risk Areas",
+  "7 Water Districts",
+  "8 School Districts"
+ ],
+ "BPPublic/DistrictsAndPrecinctsBPPublic/1 fields": [
+  "OBJECTID:esriFieldTypeOID",
+  "NAME:esriFieldTypeString",
+  "SERVICE:esriFieldTypeString",
+  "AGENCYURL:esriFieldTypeString",
+  "CONTACT:esriFieldTypeString",
+  "PHONE:esriFieldTypeString",
+  "SUBTYPEFIELD:esriFieldTypeInteger",
+  "Shape:esriFieldTypeGeometry"
+ ],
+ "BPPublic/DistrictsAndPrecinctsBPPublic/1 sample": [
+  {
+   "attributes": {
+    "OBJECTID": 1,
+    "NAME": "Spangle",
+    "SERVICE": "Fire District 3",
+    "AGENCYURL": null,
+    "CONTACT": null,
+    "PHONE": null,
+    "SUBTYPEFIELD": 1
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 4,
+    "NAME": "Unserved",
+    "SERVICE": "Unserved",
+    "AGENCYURL": null,
+    "CONTACT": null,
+    "PHONE": null,
+    "SUBTYPEFIELD": 2
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 5,
+    "NAME": "Unserved",
+    "SERVICE": "Unserved",
+    "AGENCYURL": null,
+    "CONTACT": null,
+    "PHONE": null,
+    "SUBTYPEFIELD": 2
+   }
+  }
+ ],
+ "BPPublic/DistrictsAndPrecinctsBPPublic/7 fields": [
+  "OBJECTID:esriFieldTypeOID",
+  "NAME:esriFieldTypeString",
+  "SUBNAME:esriFieldTypeString",
+  "SYSTEMTYPE:esriFieldTypeString",
+  "SHAPE:esriFieldTypeGeometry"
+ ],
+ "BPPublic/DistrictsAndPrecinctsBPPublic/7 sample": [
+  {
+   "attributes": {
+    "OBJECTID": 1,
+    "NAME": "Stevens County PUD",
+    "SUBNAME": "River Park Estates",
+    "SYSTEMTYPE": "Public"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 2,
+    "NAME": "Stevens County PUD",
+    "SUBNAME": null,
+    "SYSTEMTYPE": "Public"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 3,
+    "NAME": "Spokane County Water District #3",
+    "SUBNAME": "System #3BP",
+    "SYSTEMTYPE": "Public"
+   }
+  }
+ ],
+ "BPPublic/DistrictsAndPrecinctsBPPublic/8 fields": [
+  "OBJECTID:esriFieldTypeOID",
+  "DISTRCTNAME:esriFieldTypeString",
+  "SHAPE:esriFieldTypeGeometry"
+ ],
+ "BPPublic/DistrictsAndPrecinctsBPPublic/8 sample": [
+  {
+   "attributes": {
+    "OBJECTID": 1,
+    "DISTRCTNAME": "Tekoa #265"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 2,
+    "DISTRCTNAME": "St. John #322"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 3,
+    "DISTRCTNAME": "Rosalia #320"
+   }
+  }
+ ],
+ "BPPublic/ParcelandAddressBPPublic": [
+  "0 Parcels",
+  "1 Parcel Numbers",
+  "2 Property Owner Names",
+  "3 Address Points",
+  "4 Mobile Home Parks",
+  "5 Mobile Home Points",
+  "6 Mobile Park Lot Numbers",
+  "7 Mobile Park Lots",
+  "8 Condos and other Vertical Units",
+  "9 Zip Codes"
+ ],
+ "BPPublic/PlatsBPPublic": [
+  "0 Final Plats",
+  "1 Preliminary Plats"
+ ],
+ "BPPublic/PublicWorksBPPublic": [
+  "0 Manholes",
+  "1 Survey Monument",
+  "2 Average Daily Traffic",
+  "3 County Established Roads",
+  "4 County Sewer Gravity Main",
+  "5 County Sewer Force Main",
+  "6 RecordOfSurvey",
+  "7 Right-Of-Way Deed",
+  "8 Right-Of-Way Other",
+  "9 Sewer Basins"
+ ],
+ "BPPublic/TownshipAndRangeBPPublic": [
+  "0 Townships & Ranges",
+  "1 Sections",
+  "2 Quarter Sections"
+ ],
+ "CommunityMaps/CommunityMaps": [
+  "0 Admin3 (Municipal Boundary)",
+  "1 Education",
+  "2 Golf Courses",
+  "3 Local Park",
+  "4 Owner Parcel",
+  "5 Railway Lines",
+  "6 Road Centerline",
+  "7 Waterbody",
+  "8 Waterline"
+ ],
+ "CONNECTExplorer/CONNECTExplorer_REST2": [
+  "0 Owner Name",
+  "12 Vacant Sales 2026",
+  "11 Vacant Sales 2025",
+  "10 Vacant Sales 2024",
+  "1 Vacant Sales 2023",
+  "9 Vacant Sales 2022",
+  "2 Vacant Sales 2021",
+  "3 Vacant Sales 2020",
+  "4 Vacant Sales 2019",
+  "8 Vacant Pending or Abandoned Sales"
+ ],
+ "CONNECTExplorer/CONNECTExplorer_REST": [
+  "0 Municipal Boundaries",
+  "1 Non-Vacant Sales",
+  "30 Sales 2026",
+  "29 Sales 2025",
+  "27 Sales 2024",
+  "28 Sales 2023",
+  "26 Sales 2022",
+  "2 Sales 2021",
+  "3 Sales 2020",
+  "4 Sales 2019",
+  "8 NonVacant Pending or Abandoned Sales",
+  "9 Plats",
+  "10 Plat Outline",
+  "11 Plat Lots",
+  "12 Property",
+  "13 Addresses",
+  "14 Parcels",
+  "15 Mobile Home Parks",
+  "16 Mobile Home Points",
+  "17 Mobile Park Lot",
+  "18 Condos and other Vertical Units",
+  "19 Appraiser Neighborhood",
+  "20 Natural Features",
+  "21 Wetland",
+  "22 Streams",
+  "23 Shoreline Designation",
+  "24 Railroad",
+  "25 Roads"
+ ],
+ "Elections/ElectionsWeb": [
+  "0 Schools",
+  "1 School Districts",
+  "2 Voting Precincts",
+  "3 Municipal Boundaries",
+  "4 School Director Districts",
+  "5 Tax Parcels"
+ ],
+ "Elections/ElectionsWeb/1 fields": [
+  "OBJECTID:esriFieldTypeOID",
+  "DISTRCTNAME:esriFieldTypeString",
+  "SHAPE:esriFieldTypeGeometry",
+  "SHAPE.STArea():esriFieldTypeDouble",
+  "SHAPE.STLength():esriFieldTypeDouble"
+ ],
+ "Elections/ElectionsWeb/1 sample": [
+  {
+   "attributes": {
+    "OBJECTID": 1,
+    "DISTRCTNAME": "Tekoa #265",
+    "SHAPE.STArea()": 173548361.14191017,
+    "SHAPE.STLength()": 61846.713039757095
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 2,
+    "DISTRCTNAME": "St. John #322",
+    "SHAPE.STArea()": 203878549.09904945,
+    "SHAPE.STLength()": 74413.54215999949
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 3,
+    "DISTRCTNAME": "Rosalia #320",
+    "SHAPE.STArea()": 311065102.77745575,
+    "SHAPE.STLength()": 162282.02984088776
+   }
+  }
+ ],
+ "Elections/ElectionsWeb/4 fields": [
+  "OBJECTID:esriFieldTypeOID",
+  "DISTRCTNAME:esriFieldTypeString",
+  "DISTRCTNUM:esriFieldTypeString",
+  "DIRECTORNUM:esriFieldTypeString",
+  "SHAPE:esriFieldTypeGeometry",
+  "SHAPE.STArea():esriFieldTypeDouble",
+  "SHAPE.STLength():esriFieldTypeDouble"
+ ],
+ "Elections/ElectionsWeb/4 sample": [
+  {
+   "attributes": {
+    "OBJECTID": 880,
+    "DISTRCTNAME": "Central Valley #356",
+    "DISTRCTNUM": "356",
+    "DIRECTORNUM": "1",
+    "SHAPE.STArea()": 305182547.3669841,
+    "SHAPE.STLength()": 101033.99996593743
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 881,
+    "DISTRCTNAME": "Central Valley #356",
+    "DISTRCTNUM": "356",
+    "DIRECTORNUM": "2",
+    "SHAPE.STArea()": 354051687.235283,
+    "SHAPE.STLength()": 112241.19795451748
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 882,
+    "DISTRCTNAME": "Central Valley #356",
+    "DISTRCTNUM": "356",
+    "DIRECTORNUM": "3",
+    "SHAPE.STArea()": 151257099.8714034,
+    "SHAPE.STLength()": 60874.45168647804
+   }
+  }
+ ],
+ "Elections/ElectionsWeb/5 fields": [
+  "OBJECTID:esriFieldTypeOID",
+  "PID_NUM:esriFieldTypeString",
+  "site_address:esriFieldTypeString",
+  "site_city:esriFieldTypeString",
+  "prop_use_desc:esriFieldTypeString",
+  "owner_name:esriFieldTypeString",
+  "owner_address1:esriFieldTypeString",
+  "owner_city:esriFieldTypeString",
+  "owner_state:esriFieldTypeString",
+  "owner_zip:esriFieldTypeString",
+  "taxpayer_name:esriFieldTypeString",
+  "taxpayer_address1:esriFieldTypeString",
+  "taxpayer_city:esriFieldTypeString",
+  "taxpayer_state:esriFieldTypeString",
+  "taxpayer_zip:esriFieldTypeString",
+  "Shape:esriFieldTypeGeometry",
+  "asmt_year:esriFieldTypeInteger",
+  "Shape.STArea():esriFieldTypeDouble",
+  "Shape.STLength():esriFieldTypeDouble",
+  "seg_status:esriFieldTypeString"
+ ],
+ "Elections/ElectionsWeb/5 sample": [
+  {
+   "attributes": {
+    "OBJECTID": 1,
+    "PID_NUM": "01013.9002",
+    "site_address": "0 VACANT LAND",
+    "site_city": "CHENEY",
+    "prop_use_desc": "Cur - Use - Ag",
+    "owner_name": "HARRIS, ROBERT W / JOHN M",
+    "owner_address1": "36309 S MULLINIX RD",
+    "owner_city": "CHENEY",
+    "owner_state": "WA",
+    "owner_zip": "99004",
+    "taxpayer_name": "HARRIS, ROBERT W & JOHN M",
+    "taxpayer_address1": "36309 S MULLINIX RD",
+    "taxpayer_city": "CHENEY",
+    "taxpayer_state": "WA",
+    "taxpayer_zip": "99004",
+    "asmt_year": 2027,
+    "Shape.STArea()": 7131039.403730774,
+    "Shape.STLength()": 10682.03197194104,
+    "seg_status": "Active-Complete"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 2,
+    "PID_NUM": "01014.9005",
+    "site_address": "36603 S MULLINIX RD",
+    "site_city": "CHENEY",
+    "prop_use_desc": "Cur - Use - Ag",
+    "owner_name": "HARRIS, ROBERT W / JOHN M",
+    "owner_address1": "36309 S MULLINIX RD",
+    "owner_city": "CHENEY",
+    "owner_state": "WA",
+    "owner_zip": "99004",
+    "taxpayer_name": "HARRIS, ROBERT W & JOHN M",
+    "taxpayer_address1": "36309 S MULLINIX RD",
+    "taxpayer_city": "CHENEY",
+    "taxpayer_state": "WA",
+    "taxpayer_zip": "99004",
+    "asmt_year": 2027,
+    "Shape.STArea()": 6091834.0192089835,
+    "Shape.STLength()": 9943.60385172998,
+    "seg_status": "Active-Complete"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 3,
+    "PID_NUM": "01014.9006",
+    "site_address": "0 .VACANT LAND",
+    "site_city": "CHENEY",
+    "prop_use_desc": "Cur - Use - Ag",
+    "owner_name": "SOOY, JAMES F & PATRICIA A",
+    "owner_address1": "19408 W WILLIAMS LAKE RD",
+    "owner_city": "CHENEY",
+    "owner_state": "WA",
+    "owner_zip": "99004",
+    "taxpayer_name": "SOOY, JAMES F & PATIRCIA A",
+    "taxpayer_address1": "19408 W WILLIAMS LAKE RD",
+    "taxpayer_city": "CHENEY",
+    "taxpayer_state": "WA",
+    "taxpayer_zip": "99004-9742",
+    "asmt_year": 2027,
+    "Shape.STArea()": 833659.7630164123,
+    "Shape.STLength()": 5502.586547314337,
+    "seg_status": "Active-Complete"
+   }
+  }
+ ],
+ "EmergencyManagement/AreasOfDistinction": [
+  "0 AreasOfDistinction"
+ ],
+ "EmergencyManagement/PointsOfDistinction": [],
+ "EnvServices/SewerDrawings": [
+  "0 Parcels",
+  "1 Mobile Home Parks",
+  "2 Mobile Home Points",
+  "3 Mobile Park Lots",
+  "4 Condos and other Vertical Units"
+ ],
+ "Imagery/1_564_Dynamic_2024": [
+  "0 Zoomed-In Imagery",
+  "11 25146E328200N.sid",
+  "10 25146E283320N.sid",
+  "9 25146E183000N.sid",
+  "8 25146E114360N.sid",
+  "7 24538E183000N.sid",
+  "6 24512E259560N.sid",
+  "5 24486E328200N.sid",
+  "4 24459E111720N.sid",
+  "3 23852E109080N.sid",
+  "2 23826E256920N.sid",
+  "1 23826E183000N.sid"
+ ],
+ "Imagery/1_564_Dynamic_2026": [
+  "0 Zoomed-In Imagery",
+  "1 WASPOK26_Combined_23826E183000N.sid",
+  "2 WASPOK26_Combined_23826E256920N.sid",
+  "3 WASPOK26_Combined_23852E109080N.sid",
+  "4 WASPOK26_Combined_24459E111720N.sid",
+  "5 WASPOK26_Combined_24486E328200N.sid",
+  "6 WASPOK26_Combined_24512E259560N.sid",
+  "7 WASPOK26_Combined_24538E183000N.sid",
+  "8 WASPOK26_Combined_25146E114360N.sid",
+  "9 WASPOK26_Combined_25146E183000N.sid",
+  "10 WASPOK26_Combined_25146E283320N.sid",
+  "11 WASPOK26_Combined_25146E328200N.sid"
+ ],
+ "Imagery/CurrentImagery_External": [
+  "10 WASPOK26_Combined_25146E328200N.sid",
+  "9 WASPOK26_Combined_25146E283320N.sid",
+  "8 WASPOK26_Combined_25146E183000N.sid",
+  "7 WASPOK26_Combined_25146E114360N.sid",
+  "6 WASPOK26_Combined_24538E183000N.sid",
+  "5 WASPOK26_Combined_24512E259560N.sid",
+  "4 WASPOK26_Combined_24486E328200N.sid",
+  "3 WASPOK26_Combined_24459E111720N.sid",
+  "2 WASPOK26_Combined_23852E109080N.sid",
+  "1 WASPOK26_Combined_23826E256920N.sid",
+  "0 WASPOK26_Combined_23826E183000N.sid"
+ ],
+ "Imagery/CurrentImagery": [
+  "10 WASPOK26_Combined_25146E328200N.sid",
+  "9 WASPOK26_Combined_25146E283320N.sid",
+  "8 WASPOK26_Combined_25146E183000N.sid",
+  "7 WASPOK26_Combined_25146E114360N.sid",
+  "6 WASPOK26_Combined_24538E183000N.sid",
+  "5 WASPOK26_Combined_24512E259560N.sid",
+  "4 WASPOK26_Combined_24486E328200N.sid",
+  "3 WASPOK26_Combined_24459E111720N.sid",
+  "2 WASPOK26_Combined_23852E109080N.sid",
+  "1 WASPOK26_Combined_23826E256920N.sid",
+  "0 WASPOK26_Combined_23826E183000N.sid"
+ ],
+ "Imagery/Pictometry2024": [
+  "10 25146E328200N.sid",
+  "9 25146E283320N.sid",
+  "8 25146E183000N.sid",
+  "7 25146E114360N.sid",
+  "6 24538E183000N.sid",
+  "5 24512E259560N.sid",
+  "4 24486E328200N.sid",
+  "3 24459E111720N.sid",
+  "2 23852E109080N.sid",
+  "1 23826E256920N.sid",
+  "0 23826E183000N.sid"
+ ],
+ "ISDSDE/BroadbandFabric": [
+  "0 Spokane County BSL",
+  "31 Project Areas",
+  "1 Legislative Districts"
+ ],
+ "ISDSDE/BroadbandFabric/1 fields": [
+  "OBJECTID:esriFieldTypeOID",
+  "ID:esriFieldTypeInteger",
+  "DISTRICT:esriFieldTypeString",
+  "District_1:esriFieldTypeString",
+  "Member:esriFieldTypeString",
+  "Position:esriFieldTypeString",
+  "Counties:esriFieldTypeString",
+  "Chamber:esriFieldTypeString",
+  "Shape:esriFieldTypeGeometry",
+  "Shape.STArea():esriFieldTypeDouble",
+  "Shape.STLength():esriFieldTypeDouble"
+ ],
+ "ISDSDE/BroadbandFabric/1 sample": [
+  {
+   "attributes": {
+    "OBJECTID": 1,
+    "ID": 3,
+    "DISTRICT": "3",
+    "District_1": "3",
+    "Member": "Billig, Andy (D)",
+    "Position": null,
+    "Counties": "Spokane (P)",
+    "Chamber": "S",
+    "Shape.STArea()": 1151871937.938542,
+    "Shape.STLength()": 226930.41371522032
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 2,
+    "ID": 3,
+    "DISTRICT": "3",
+    "District_1": "3",
+    "Member": "Riccelli, Marcus (D)",
+    "Position": "1",
+    "Counties": "Spokane (P)",
+    "Chamber": "H",
+    "Shape.STArea()": 1151871937.938542,
+    "Shape.STLength()": 226930.41371522032
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 3,
+    "ID": 3,
+    "DISTRICT": "3",
+    "District_1": "3",
+    "Member": "Ormsby, Timm (D)",
+    "Position": "2",
+    "Counties": "Spokane (P)",
+    "Chamber": "H",
+    "Shape.STArea()": 1151871937.938542,
+    "Shape.STLength()": 226930.41371522032
+   }
+  }
+ ],
+ "ISDSDE/LandCapacityAnalysis": [
+  "10 Urban Reserve Outside UGA",
+  "12 Street",
+  "13 Permits 2023",
+  "0 Parcels",
+  "1 Urban Growth Area",
+  "2 Steep Slope 30% or Greater",
+  "3 Geological Hazards",
+  "4 DNR Streams buffer",
+  "6 Wetlands 190ft Buffer",
+  "11 Current Land Use",
+  "9 Zoning with Settlement Agreements Areas",
+  "5 Land Capacity Analysis"
+ ],
+ "ISDSDE/ParksNetwork": [
+  "20 Community/Regional Parks",
+  "1 Urban Growth Area",
+  "0 CFP Parks Analysis"
+ ],
+ "ISDSDE/WAStateProjectAreas": [
+  "0 WA State Project Areas"
+ ],
+ "ISDSDE/WindTurbineBuffers": [
+  "0 Parcel_Address_BufferMin",
+  "1 Parcel_Address_Buffer4x",
+  "2 PropLine_Buffer1",
+  "3 Parcel_Zoning",
+  "4 Muni_Buffer1",
+  "5 UGA_buffer",
+  "6 runway_Buffer5k",
+  "7 Turnbull_buffer",
+  "8 ROW_Buffer"
+ ],
+ "OpenData/Boundary": [
+  "14 Flood Hazard Areas",
+  "20 Parks",
+  "1 Fire Districts",
+  "2 County Boundary",
+  "3 Municipal Boundaries",
+  "4 Annexations",
+  "5 Library Districts",
+  "22 School Boundary",
+  "6 School Districts",
+  "7 School Director Districts",
+  "8 Commissioner Districts",
+  "9 Voting Precincts",
+  "10 Water Districts",
+  "11 Stormwater Service Area",
+  "15 Public Land Survey System",
+  "16 Townships",
+  "17 Sections",
+  "18 Quarter Sections"
+ ],
+ "OpenData/Boundary/1 fields": [
+  "OBJECTID:esriFieldTypeOID",
+  "ID:esriFieldTypeSmallInteger",
+  "DISTRICTID:esriFieldTypeString",
+  "NAME:esriFieldTypeString",
+  "CODE:esriFieldTypeString",
+  "SERVICE:esriFieldTypeString",
+  "AGENCYURL:esriFieldTypeString",
+  "CONTACT:esriFieldTypeString",
+  "PHONE:esriFieldTypeString",
+  "EMAIL:esriFieldTypeString",
+  "SUBTYPEFIELD:esriFieldTypeInteger",
+  "Shape:esriFieldTypeGeometry",
+  "Shape.STArea():esriFieldTypeDouble",
+  "Shape.STLength():esriFieldTypeDouble"
+ ],
+ "OpenData/Boundary/5 fields": [
+  "OBJECTID:esriFieldTypeOID",
+  "NAME:esriFieldTypeString",
+  "SHAPE:esriFieldTypeGeometry",
+  "SHAPE.STArea():esriFieldTypeDouble",
+  "SHAPE.STLength():esriFieldTypeDouble"
+ ],
+ "OpenData/Boundary/5 sample": [
+  {
+   "attributes": {
+    "OBJECTID": 1,
+    "NAME": "Spokane County Library District",
+    "SHAPE.STArea()": 47529483876.117096,
+    "SHAPE.STLength()": 1520976.6227589487
+   }
+  }
+ ],
+ "OpenData/Boundary/6 fields": [
+  "OBJECTID:esriFieldTypeOID",
+  "DISTRCTNAME:esriFieldTypeString",
+  "SHAPE:esriFieldTypeGeometry"
+ ],
+ "OpenData/Boundary/6 sample": [
+  {
+   "attributes": {
+    "OBJECTID": 1,
+    "DISTRCTNAME": "Tekoa #265"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 2,
+    "DISTRCTNAME": "St. John #322"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 3,
+    "DISTRCTNAME": "Rosalia #320"
+   }
+  }
+ ],
+ "OpenData/Boundary/7 fields": [
+  "OBJECTID:esriFieldTypeOID",
+  "DISTRCTNAME:esriFieldTypeString",
+  "DISTRCTNUM:esriFieldTypeString",
+  "DIRECTORNUM:esriFieldTypeString",
+  "SHAPE:esriFieldTypeGeometry"
+ ],
+ "OpenData/Boundary/7 sample": [
+  {
+   "attributes": {
+    "OBJECTID": 880,
+    "DISTRCTNAME": "Central Valley #356",
+    "DISTRCTNUM": "356",
+    "DIRECTORNUM": "1"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 881,
+    "DISTRCTNAME": "Central Valley #356",
+    "DISTRCTNUM": "356",
+    "DIRECTORNUM": "2"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 882,
+    "DISTRCTNAME": "Central Valley #356",
+    "DISTRCTNUM": "356",
+    "DIRECTORNUM": "3"
+   }
+  }
+ ],
+ "OpenData/Boundary/8 fields": [
+  "OBJECTID:esriFieldTypeOID",
+  "DISTRICT:esriFieldTypeString",
+  "DISTNUM:esriFieldTypeSmallInteger",
+  "COMMISSIONER:esriFieldTypeString",
+  "LASTUPDATE:esriFieldTypeDate",
+  "LASTEDITOR:esriFieldTypeString",
+  "GlobalID:esriFieldTypeGlobalID",
+  "SHAPE:esriFieldTypeGeometry",
+  "SHAPE_Length:esriFieldTypeDouble",
+  "SHAPE_Area:esriFieldTypeDouble"
+ ],
+ "OpenData/Boundary/8 sample": [
+  {
+   "attributes": {
+    "OBJECTID": 4,
+    "DISTRICT": "District 2",
+    "DISTNUM": 2,
+    "COMMISSIONER": "Amber Waldref",
+    "LASTUPDATE": null,
+    "LASTEDITOR": null,
+    "GlobalID": "{38BCDB4A-4871-400D-837B-59DA7547BFD9}",
+    "SHAPE_Length": 210674.66229711077,
+    "SHAPE_Area": 918797477.8742557
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 5,
+    "DISTRICT": "District 1",
+    "DISTNUM": 1,
+    "COMMISSIONER": "Chris Jordan",
+    "LASTUPDATE": null,
+    "LASTEDITOR": null,
+    "GlobalID": "{7A507FFC-DE2C-4889-9FE9-DD7A1F2AFA84}",
+    "SHAPE_Length": 199575.8447556525,
+    "SHAPE_Area": 735283737.6748348
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 6,
+    "DISTRICT": "District 3",
+    "DISTNUM": 3,
+    "COMMISSIONER": "Josh Kerns",
+    "LASTUPDATE": null,
+    "LASTEDITOR": null,
+    "GlobalID": "{DA2E788C-65C2-44F1-A40B-87BBDB4433D6}",
+    "SHAPE_Length": 559115.5827564432,
+    "SHAPE_Area": 14496204208.821749
+   }
+  }
+ ],
+ "OpenData/Boundary/10 fields": [
+  "OBJECTID:esriFieldTypeOID",
+  "NAME:esriFieldTypeString",
+  "SUBNAME:esriFieldTypeString",
+  "SYSTEMTYPE:esriFieldTypeString",
+  "SHAPE:esriFieldTypeGeometry",
+  "SHAPE.STArea():esriFieldTypeDouble",
+  "SHAPE.STLength():esriFieldTypeDouble"
+ ],
+ "OpenData/Boundary/10 sample": [
+  {
+   "attributes": {
+    "OBJECTID": 1,
+    "NAME": "Stevens County PUD",
+    "SUBNAME": "River Park Estates",
+    "SYSTEMTYPE": "Public",
+    "SHAPE.STArea()": 10759269.704036282,
+    "SHAPE.STLength()": 13565.795699074231
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 2,
+    "NAME": "Stevens County PUD",
+    "SUBNAME": null,
+    "SYSTEMTYPE": "Public",
+    "SHAPE.STArea()": 4452036.338043211,
+    "SHAPE.STLength()": 8936.74051502437
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 3,
+    "NAME": "Spokane County Water District #3",
+    "SUBNAME": "System #3BP",
+    "SYSTEMTYPE": "Public",
+    "SHAPE.STArea()": 4255924.975508042,
+    "SHAPE.STLength()": 8699.024220967904
+   }
+  }
+ ],
+ "OpenData/Environment": [
+  "0 Water Bodies",
+  "1 Water Lines",
+  "2 Spokane Valley - Rathdrum Prairie Aquifer"
+ ],
+ "OpenData/Planning": [
+  "0 Zoning District",
+  "1 Urban Growth Areas",
+  "2 Comprehensive Plan"
+ ],
+ "OpenData/Planning/0 fields": [
+  "OBJECTID:esriFieldTypeOID",
+  "ZONECLASS:esriFieldTypeString",
+  "ZONEDESC:esriFieldTypeString",
+  "ZFILENUM:esriFieldTypeString",
+  "COMMENTS:esriFieldTypeString",
+  "URL:esriFieldTypeString",
+  "DevFileNum:esriFieldTypeString",
+  "DevURL:esriFieldTypeString",
+  "SHAPE:esriFieldTypeGeometry",
+  "SHAPE.STArea():esriFieldTypeDouble",
+  "SHAPE.STLength():esriFieldTypeDouble",
+  "created_user:esriFieldTypeString",
+  "created_date:esriFieldTypeDate",
+  "last_edited_user:esriFieldTypeString",
+  "last_edited_date:esriFieldTypeDate"
+ ],
+ "OpenData/Planning/0 sample": [
+  {
+   "attributes": {
+    "OBJECTID": 11387,
+    "ZONECLASS": "RT",
+    "ZONEDESC": "Rural Traditional",
+    "ZFILENUM": "0",
+    "COMMENTS": " ",
+    "URL": "zc%202015%20for%20web.pdf#page=141",
+    "DevFileNum": null,
+    "DevURL": null,
+    "SHAPE.STArea()": 13331712.65939457,
+    "SHAPE.STLength()": 17191.99951136984,
+    "created_user": null,
+    "created_date": null,
+    "last_edited_user": null,
+    "last_edited_date": null
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 11388,
+    "ZONECLASS": "FZ",
+    "ZONEDESC": "Forest Land",
+    "ZFILENUM": "51 97C",
+    "COMMENTS": " ",
+    "URL": "zc%202015%20for%20web.pdf#page=124",
+    "DevFileNum": null,
+    "DevURL": null,
+    "SHAPE.STArea()": 98779.14658032566,
+    "SHAPE.STLength()": 1556.7481758922058,
+    "created_user": null,
+    "created_date": null,
+    "last_edited_user": null,
+    "last_edited_date": null
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 11389,
+    "ZONECLASS": "RCV",
+    "ZONEDESC": "Rural Conservation",
+    "ZFILENUM": "0",
+    "COMMENTS": " ",
+    "URL": "zc%202015%20for%20web.pdf#page=141",
+    "DevFileNum": null,
+    "DevURL": null,
+    "SHAPE.STArea()": 512350.5833691435,
+    "SHAPE.STLength()": 3875.24453410656,
+    "created_user": null,
+    "created_date": null,
+    "last_edited_user": null,
+    "last_edited_date": null
+   }
+  }
+ ],
+ "OpenData/Property": [
+  "0 Mobile Home Parcels",
+  "1 Condos and other Vertical Units",
+  "2 Lots",
+  "3 Plats",
+  "4 Sales",
+  "20 2026",
+  "19 2025",
+  "18 2024",
+  "17 2023",
+  "5 2022",
+  "16 2021",
+  "15 2020",
+  "14 2019",
+  "10 2018",
+  "11 2017",
+  "6 2016",
+  "7 2015",
+  "12 Site Address Points"
+ ],
+ "OpenData/Transportation": [
+  "5 Signs",
+  "0 Engineering Streets",
+  "1 Public Safety Streets",
+  "2 Snow Plow Priority Routes",
+  "3 Signals"
+ ],
+ "Other/MtSpokane_PointData_OtherTrails": [
+  "0 Point Locations - Other",
+  "1 Point Locations - Poles",
+  "2 Other Trails"
+ ],
+ "Other/MtSpokane_SearchandRescue": [
+  "0 Mt Spokane Alpine Runs",
+  "1 Point Locations - Poles",
+  "2 Locations",
+  "3 Mt Spokane Alpine Runs",
+  "4 Mt Spokane Chair Lifts",
+  "5 Cross Country Trail Group",
+  "6 First/Self Aid Station",
+  "7 Cross Country Trails",
+  "8 Other Roads/Trails",
+  "9 Roads",
+  "10 Park Coordinates",
+  "11 Stream Names",
+  "12 Streams",
+  "13 Park Boundary",
+  "14 Contours",
+  "15 Contours",
+  "16 Contours (Deep Zoom)"
+ ],
+ "Other/MtSpokaneSearchandRescueWebMap": [
+  "0 Mt. Spokane Alpine Runs",
+  "1 Mt. Spokane Cross Country Trails",
+  "2 Trails",
+  "3 Roads",
+  "4 Roads",
+  "5 Roads",
+  "6 Access Roads",
+  "7 Access Roads",
+  "8 Building Points",
+  "9 Point Locations",
+  "10 First Aid Locations",
+  "11 Points of Interest",
+  "12 Pole Locations",
+  "13 Terrain Park",
+  "14 Fog Markers",
+  "15 Off Roading Trails",
+  "16 Mt Spokane State Park Boundary",
+  "17 Mt Spokane Areas",
+  "18 Contours",
+  "19 Contours",
+  "20 Contours - Detail Zoom",
+  "21 Streams",
+  "22 Stream Names",
+  "23 DNR Streams",
+  "24 Pictometry 2020 Imagery"
+ ],
+ "Parks/Trailhead_WebCam": [
+  "0 Parks Features",
+  "1 Spokane County Parks"
+ ],
+ "Planning/Alt2ReviewNew": [
+  "0 Proposed Expansion Areas",
+  "1 Meets Requirements but Disqualified",
+  "2 Interest Letters - Required Criteria Not Met",
+  "3 Urban Reserve Land",
+  "4 Does Not Meet Required Criteria",
+  "5 Meets all Initial Criteria",
+  "6 Reasons for Disqualification",
+  "7 Expansion Exceptions",
+  "8 CitiesandTowns",
+  "9 UrbanGrowthAreas"
+ ],
+ "Planning/EISAlt2V3": [
+  "0 Potential Study Areas (for inclusion)",
+  "1 City UGA Inclusion Requests",
+  "2 Commissioner Districts",
+  "3 Major Roads",
+  "4 Other Roads",
+  "5 County Boundary",
+  "6 Waterbodies",
+  "7 Criteria Met",
+  "8 Cities and Towns",
+  "9 Urban Growth Areas"
+ ],
+ "Planning/EISAlt2V3/2 fields": [
+  "OBJECTID:esriFieldTypeOID",
+  "DISTRICT:esriFieldTypeString",
+  "DISTNUM:esriFieldTypeSmallInteger",
+  "COMMISSIONER:esriFieldTypeString",
+  "LASTUPDATE:esriFieldTypeDate",
+  "LASTEDITOR:esriFieldTypeString",
+  "GlobalID:esriFieldTypeGlobalID",
+  "SHAPE:esriFieldTypeGeometry",
+  "SHAPE.STArea():esriFieldTypeDouble",
+  "SHAPE.STLength():esriFieldTypeDouble"
+ ],
+ "Planning/EISAlt2V3/2 sample": [
+  {
+   "attributes": {
+    "OBJECTID": 4,
+    "DISTRICT": "District 2",
+    "DISTNUM": 2,
+    "COMMISSIONER": "Amber Waldref",
+    "LASTUPDATE": 1793923200000,
+    "LASTEDITOR": "CMCGOVERN",
+    "GlobalID": "{38BCDB4A-4871-400D-837B-59DA7547BFD9}",
+    "SHAPE.STArea()": 918797477.8743244,
+    "SHAPE.STLength()": 210674.6622970822
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 5,
+    "DISTRICT": "District 1",
+    "DISTNUM": 1,
+    "COMMISSIONER": "Chris Jordan",
+    "LASTUPDATE": 1793923200000,
+    "LASTEDITOR": "CMCGOVERN",
+    "GlobalID": "{7A507FFC-DE2C-4889-9FE9-DD7A1F2AFA84}",
+    "SHAPE.STArea()": 735283737.6748667,
+    "SHAPE.STLength()": 199575.8447556094
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 6,
+    "DISTRICT": "District 3",
+    "DISTNUM": 3,
+    "COMMISSIONER": "Josh Kerns",
+    "LASTUPDATE": 1793923200000,
+    "LASTEDITOR": "CMCGOVERN",
+    "GlobalID": "{DA2E788C-65C2-44F1-A40B-87BBDB4433D6}",
+    "SHAPE.STArea()": 14496204208.821869,
+    "SHAPE.STLength()": 559115.5827563945
+   }
+  }
+ ],
+ "Planning/EISAlternative2RevisedUpdate": [
+  "6 Freeways and Highways",
+  "5 City UGA Requests",
+  "0 Potential Study Areas",
+  "1 Centered in Critical Areas",
+  "7 Commissioner Districts",
+  "2 Number of Criteria Met",
+  "3 Cities and Towns",
+  "4 Urban Growth Areas"
+ ],
+ "Planning/EISAlternative2RevisedUpdate/7 fields": [
+  "OBJECTID:esriFieldTypeOID",
+  "DISTRICT:esriFieldTypeString",
+  "COMMISSIONER:esriFieldTypeString",
+  "SHAPE:esriFieldTypeGeometry"
+ ],
+ "Planning/EISAlternative2RevisedUpdate/7 sample": [
+  {
+   "attributes": {
+    "OBJECTID": 4,
+    "DISTRICT": "District 2",
+    "COMMISSIONER": "Amber Waldref"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 5,
+    "DISTRICT": "District 1",
+    "COMMISSIONER": "Chris Jordan"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 6,
+    "DISTRICT": "District 3",
+    "COMMISSIONER": "Josh Kerns"
+   }
+  }
+ ],
+ "Planning/EISAlternatives_1and2": [
+  "0 Freeways and Highways",
+  "1 EIS Alt 2 Study Areas",
+  "2 EIS Alt 2 Study Area Buffers (0.5 miles)",
+  "3 EIS Alt 1 Neighborhood Zone Study Areas",
+  "4 Waterbodies",
+  "5 EIS Alt 2 UGA City Requests",
+  "6 County Boundary",
+  "7 Commissioner Districts",
+  "8 EIS Alt 1 New Zoning",
+  "9 Cities and Towns",
+  "10 Urban Growth Areas"
+ ],
+ "Planning/EISAlternatives_1and2/7 fields": [
+  "OBJECTID:esriFieldTypeOID",
+  "DISTRICT:esriFieldTypeString",
+  "DISTNUM:esriFieldTypeSmallInteger",
+  "COMMISSIONER:esriFieldTypeString",
+  "LASTUPDATE:esriFieldTypeDate",
+  "LASTEDITOR:esriFieldTypeString",
+  "GlobalID:esriFieldTypeGlobalID",
+  "SHAPE:esriFieldTypeGeometry",
+  "SHAPE.STArea():esriFieldTypeDouble",
+  "SHAPE.STLength():esriFieldTypeDouble"
+ ],
+ "Planning/EISAlternatives_1and2/7 sample": [
+  {
+   "attributes": {
+    "OBJECTID": 4,
+    "DISTRICT": "District 2",
+    "DISTNUM": 2,
+    "COMMISSIONER": "Amber Waldref",
+    "LASTUPDATE": 1793923200000,
+    "LASTEDITOR": "CMCGOVERN",
+    "GlobalID": "{38BCDB4A-4871-400D-837B-59DA7547BFD9}",
+    "SHAPE.STArea()": 918797477.8743244,
+    "SHAPE.STLength()": 210674.6622970822
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 5,
+    "DISTRICT": "District 1",
+    "DISTNUM": 1,
+    "COMMISSIONER": "Chris Jordan",
+    "LASTUPDATE": 1793923200000,
+    "LASTEDITOR": "CMCGOVERN",
+    "GlobalID": "{7A507FFC-DE2C-4889-9FE9-DD7A1F2AFA84}",
+    "SHAPE.STArea()": 735283737.6748667,
+    "SHAPE.STLength()": 199575.8447556094
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 6,
+    "DISTRICT": "District 3",
+    "DISTNUM": 3,
+    "COMMISSIONER": "Josh Kerns",
+    "LASTUPDATE": 1793923200000,
+    "LASTEDITOR": "CMCGOVERN",
+    "GlobalID": "{DA2E788C-65C2-44F1-A40B-87BBDB4433D6}",
+    "SHAPE.STArea()": 14496204208.821869,
+    "SHAPE.STLength()": 559115.5827563945
+   }
+  }
+ ],
+ "Planning/SchoolDistrictsComparison": [
+  "2 School District Gaps/Overlaps",
+  "1 WA State School Districts",
+  "0 Spokane County School Districts"
+ ],
+ "Planning/SchoolDistrictsComparison/2 fields": [
+  "OBJECTID:esriFieldTypeOID",
+  "SHAPE:esriFieldTypeGeometry",
+  "FID_SchoolDistricts:esriFieldTypeInteger",
+  "FID_WAStateSchoolDistric_Project:esriFieldTypeInteger",
+  "SHAPE_Length:esriFieldTypeDouble",
+  "SHAPE_Area:esriFieldTypeDouble"
+ ],
+ "Planning/SchoolDistrictsComparison/2 sample": [
+  {
+   "attributes": {
+    "OBJECTID": 1,
+    "FID_SchoolDistricts": 1,
+    "FID_WAStateSchoolDistric_Project": 7,
+    "SHAPE_Length": 56066.35136637119,
+    "SHAPE_Area": 2072885.5484771982
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 2,
+    "FID_SchoolDistricts": 2,
+    "FID_WAStateSchoolDistric_Project": 2,
+    "SHAPE_Length": 40746.39402738962,
+    "SHAPE_Area": 175392.2977578459
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 3,
+    "FID_SchoolDistricts": 2,
+    "FID_WAStateSchoolDistric_Project": 15,
+    "SHAPE_Length": 15842.80055653174,
+    "SHAPE_Area": 51876.76755614042
+   }
+  }
+ ],
+ "Planning/SchoolDistrictsComparison/1 fields": [
+  "OBJECTID_1:esriFieldTypeOID",
+  "Shape:esriFieldTypeGeometry",
+  "OBJECTID:esriFieldTypeSmallInteger",
+  "LEACode_1:esriFieldTypeInteger",
+  "LEAName_1:esriFieldTypeString",
+  "ShortName:esriFieldTypeString",
+  "ESDCode:esriFieldTypeInteger",
+  "ESDNumber:esriFieldTypeSmallInteger",
+  "ESDName:esriFieldTypeString",
+  "PhysicalAd:esriFieldTypeString",
+  "URL:esriFieldTypeString",
+  "City:esriFieldTypeString",
+  "County:esriFieldTypeString",
+  "Counties:esriFieldTypeString",
+  "Congressio:esriFieldTypeString",
+  "Legislativ:esriFieldTypeString",
+  "Transporta:esriFieldTypeSmallInteger",
+  "NonHigh:esriFieldTypeString",
+  "NonHighHig:esriFieldTypeString",
+  "CensusSDLE:esriFieldTypeString",
+  "SDTYPE:esriFieldTypeString",
+  "LowerGrade:esriFieldTypeString",
+  "UpperGrade:esriFieldTypeString",
+  "DataDate:esriFieldTypeString",
+  "Shape__Are:esriFieldTypeDouble",
+  "Shape__Len:esriFieldTypeDouble",
+  "Shape_Length:esriFieldTypeDouble",
+  "Shape_Area:esriFieldTypeDouble"
+ ],
+ "Planning/SchoolDistrictsComparison/1 sample": [
+  {
+   "attributes": {
+    "OBJECTID_1": 1,
+    "OBJECTID": 30,
+    "LEACode_1": 32356,
+    "LEAName_1": "Central Valley School District",
+    "ShortName": "Central Valley",
+    "ESDCode": 32801,
+    "ESDNumber": 101,
+    "ESDName": "Educational Service District 101",
+    "PhysicalAd": "2218 N Molter Rd, Liberty Lake, WA 99019-8603",
+    "URL": "https://www.cvsd.org/",
+    "City": "Liberty Lake",
+    "County": "Spokane",
+    "Counties": "Spokane",
+    "Congressio": "5",
+    "Legislativ": "4|9",
+    "Transporta": 5,
+    "NonHigh": " ",
+    "NonHighHig": " ",
+    "CensusSDLE": "01110",
+    "SDTYPE": "Unified",
+    "LowerGrade": "PK",
+    "UpperGrade": "12",
+    "DataDate": "12/17/2025",
+    "Shape__Are": 450939207.602,
+    "Shape__Len": 104099.353702,
+    "Shape_Length": 230253.00807016756,
+    "Shape_Area": 2205735805.786789
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID_1": 2,
+    "OBJECTID": 33,
+    "LEACode_1": 32360,
+    "LEAName_1": "Cheney School District",
+    "ShortName": "Cheney",
+    "ESDCode": 32801,
+    "ESDNumber": 101,
+    "ESDName": "Educational Service District 101",
+    "PhysicalAd": "12414 S Andrus Rd, Cheney, WA 99004-8607",
+    "URL": "https://www.cheneysd.org",
+    "City": "Cheney",
+    "County": "Spokane",
+    "Counties": "Spokane / Whitman",
+    "Congressio": "5",
+    "Legislativ": "3|6|9",
+    "Transporta": 5,
+    "NonHigh": " ",
+    "NonHighHig": " ",
+    "CensusSDLE": "01230",
+    "SDTYPE": "Unified",
+    "LowerGrade": "PK",
+    "UpperGrade": "12",
+    "DataDate": "12/17/2025",
+    "Shape__Are": 2184046939.4,
+    "Shape__Len": 339133.208447,
+    "Shape_Length": 751982.5785432343,
+    "Shape_Area": 10762020074.996756
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID_1": 3,
+    "OBJECTID": 58,
+    "LEACode_1": 32414,
+    "LEAName_1": "Deer Park School District",
+    "ShortName": "Deer Park",
+    "ESDCode": 32801,
+    "ESDNumber": 101,
+    "ESDName": "Educational Service District 101",
+    "PhysicalAd": "428 N Main St, Deer Park, WA 99006-5637",
+    "URL": "https://www.dpsd.org",
+    "City": "Deer Park",
+    "County": "Spokane",
+    "Counties": "Pend Oreille / Spokane / Stevens",
+    "Congressio": "5",
+    "Legislativ": "6|7",
+    "Transporta": 5,
+    "NonHigh": " ",
+    "NonHighHig": " ",
+    "CensusSDLE": "02070",
+    "SDTYPE": "Unified",
+    "LowerGrade": "PK",
+    "UpperGrade": "12",
+    "DataDate": "12/17/2025",
+    "Shape__Are": 962462257.289,
+    "Shape__Len": 201891.046302,
+    "Shape_Length": 443437.4176458596,
+    "Shape_Area": 4643021532.527154
+   }
+  }
+ ],
+ "Planning/SchoolDistrictsComparison/0 fields": [
+  "OBJECTID:esriFieldTypeOID",
+  "DISTRCTNAME:esriFieldTypeString",
+  "GlobalID:esriFieldTypeGlobalID",
+  "SHAPE:esriFieldTypeGeometry",
+  "SHAPE_Length:esriFieldTypeDouble",
+  "SHAPE_Area:esriFieldTypeDouble"
+ ],
+ "Planning/SchoolDistrictsComparison/0 sample": [
+  {
+   "attributes": {
+    "OBJECTID": 1,
+    "DISTRCTNAME": "Tekoa #265",
+    "GlobalID": "{FF362E6E-2449-45C9-9EC4-92B34BA412F6}",
+    "SHAPE_Length": 61846.71303974663,
+    "SHAPE_Area": 173548361.1418513
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 2,
+    "DISTRCTNAME": "St. John #322",
+    "GlobalID": "{4D873666-537A-415F-92F7-B96726F72ECD}",
+    "SHAPE_Length": 74413.54215999701,
+    "SHAPE_Area": 203878549.0991116
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 3,
+    "DISTRCTNAME": "Rosalia #320",
+    "GlobalID": "{5913AF8C-EA23-4CE5-8389-527791C1A4FA}",
+    "SHAPE_Length": 162282.08514837915,
+    "SHAPE_Area": 311064966.7311331
+   }
+  }
+ ],
+ "Planning/UGA_ZoningandExpansion": [
+  "0 StudyParcelBuffer",
+  "1 STA Bus Stops",
+  "2 Grocery Stores",
+  "3 Private Schools",
+  "4 Charter Schools",
+  "5 Facility Site Points",
+  "7 PossibleStudyParcels_SF",
+  "8 PossibleStudyParcels_MF",
+  "9 Other Streets and Roads",
+  "10 Arterials",
+  "11 Highways",
+  "12 Freeways",
+  "14 gravity_mains",
+  "13 force_mains",
+  "18 Confirmed Development Interest",
+  "19 2024 Plats",
+  "15 Vacant Commercial",
+  "20 Land Capacity Analysis_Available Land",
+  "21 UGA Zoning",
+  "22 Urban Growth Areas",
+  "23 Cities and Towns",
+  "24 County Boundaries"
+ ],
+ "Planning/UGAExpansionDeDesignation": [
+  "0 UGA Expansion: Settlement Agreement",
+  "1 UGA Expansion: City-Initiated (no growth capacity)",
+  "2 UGA Expansion: City Initiated",
+  "3 UGA Expansion: All",
+  "4 UGA De-Designations",
+  "5 Urban Growth Areas (UGAs)"
+ ],
+ "Planning/UGAParcels": [
+  "0 UGAParcels_2025"
+ ],
+ "Planning/Zoning_Alt_Final": [
+  "8 Spokane County Boundary",
+  "0 Parcels",
+  "1 Fire Districts",
+  "2 School Districts",
+  "3 Water Districts",
+  "4 Coordinated Water System Plan",
+  "5 Cities",
+  "6 Urban Growth Areas",
+  "11 UGA Preferred Alternative ",
+  "12 Zoning Preferred Alternative",
+  "13 Current Zoning"
+ ],
+ "Planning/Zoning_Alt_Final/1 fields": [
+  "OBJECTID:esriFieldTypeOID",
+  "NAME:esriFieldTypeString",
+  "SERVICE:esriFieldTypeString",
+  "AGENCYURL:esriFieldTypeString",
+  "CONTACT:esriFieldTypeString",
+  "PHONE:esriFieldTypeString",
+  "SUBTYPEFIELD:esriFieldTypeInteger",
+  "Shape:esriFieldTypeGeometry"
+ ],
+ "Planning/Zoning_Alt_Final/1 sample": [
+  {
+   "attributes": {
+    "OBJECTID": 1,
+    "NAME": "Spangle",
+    "SERVICE": "Fire District 3",
+    "AGENCYURL": null,
+    "CONTACT": null,
+    "PHONE": null,
+    "SUBTYPEFIELD": 1
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 4,
+    "NAME": "Unserved",
+    "SERVICE": "Unserved",
+    "AGENCYURL": null,
+    "CONTACT": null,
+    "PHONE": null,
+    "SUBTYPEFIELD": 2
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 5,
+    "NAME": "Unserved",
+    "SERVICE": "Unserved",
+    "AGENCYURL": null,
+    "CONTACT": null,
+    "PHONE": null,
+    "SUBTYPEFIELD": 2
+   }
+  }
+ ],
+ "Planning/Zoning_Alt_Final/2 fields": [
+  "OBJECTID:esriFieldTypeOID",
+  "DISTRCTNAME:esriFieldTypeString",
+  "SHAPE:esriFieldTypeGeometry"
+ ],
+ "Planning/Zoning_Alt_Final/2 sample": [
+  {
+   "attributes": {
+    "OBJECTID": 1,
+    "DISTRCTNAME": "Tekoa #265"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 2,
+    "DISTRCTNAME": "St. John #322"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 3,
+    "DISTRCTNAME": "Rosalia #320"
+   }
+  }
+ ],
+ "Planning/Zoning_Alt_Final/3 fields": [
+  "OBJECTID:esriFieldTypeOID",
+  "NAME:esriFieldTypeString",
+  "SUBNAME:esriFieldTypeString",
+  "SYSTEMTYPE:esriFieldTypeString",
+  "SHAPE:esriFieldTypeGeometry"
+ ],
+ "Planning/Zoning_Alt_Final/3 sample": [
+  {
+   "attributes": {
+    "OBJECTID": 1,
+    "NAME": "Stevens County PUD",
+    "SUBNAME": "River Park Estates",
+    "SYSTEMTYPE": "Public"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 2,
+    "NAME": "Stevens County PUD",
+    "SUBNAME": null,
+    "SYSTEMTYPE": "Public"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 3,
+    "NAME": "Spokane County Water District #3",
+    "SUBNAME": "System #3BP",
+    "SYSTEMTYPE": "Public"
+   }
+  }
+ ],
+ "PublicSafetySDE/SheriffDistrictsFlock": [
+  "1 Law Reporting Areas"
+ ],
+ "PublicSafetySDE/SheriffDistricts": [
+  "0 SheriffDistricts"
+ ],
+ "PublicSafetySDE/SheriffDistricts/0 fields": [
+  "OBJECTID:esriFieldTypeOID",
+  "ID:esriFieldTypeSmallInteger",
+  "ORI:esriFieldTypeString",
+  "DISTRICTID:esriFieldTypeString",
+  "AGENCY:esriFieldTypeString",
+  "NAME:esriFieldTypeString",
+  "DISPATCHGROUP:esriFieldTypeString",
+  "PoliceServiceArea:esriFieldTypeString",
+  "CONTRACT:esriFieldTypeString",
+  "created_user:esriFieldTypeString",
+  "created_date:esriFieldTypeDate",
+  "last_edited_user:esriFieldTypeString",
+  "last_edited_date:esriFieldTypeDate",
+  "Shape:esriFieldTypeGeometry",
+  "Shape.STArea():esriFieldTypeDouble",
+  "Shape.STLength():esriFieldTypeDouble"
+ ],
+ "PublicSafetySDE/SheriffDistricts/0 sample": [
+  {
+   "attributes": {
+    "OBJECTID": 84,
+    "ID": 20,
+    "ORI": "WA0320000",
+    "DISTRICTID": "SC-Deer Park",
+    "AGENCY": "SCO",
+    "NAME": "City of Deer Park",
+    "DISPATCHGROUP": "Deer Park",
+    "PoliceServiceArea": null,
+    "CONTRACT": "FULL LAW ENFORCEMENT SCO",
+    "created_user": "CAD",
+    "created_date": 1429497069000,
+    "last_edited_user": "saebischer",
+    "last_edited_date": 1437669363000,
+    "Shape.STArea()": 200703041.01030552,
+    "Shape.STLength()": 87508.42394567993
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 85,
+    "ID": 39,
+    "ORI": "WA0320400",
+    "DISTRICTID": "Downtown \u2013 DAVID",
+    "AGENCY": "SPD",
+    "NAME": "City of Spokane",
+    "DISPATCHGROUP": null,
+    "PoliceServiceArea": null,
+    "CONTRACT": null,
+    "created_user": "CAD",
+    "created_date": 1429497069000,
+    "last_edited_user": "CAD",
+    "last_edited_date": 1429906608000,
+    "Shape.STArea()": 39871438.7583138,
+    "Shape.STLength()": 38167.17166986806
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 86,
+    "ID": 13,
+    "ORI": "WA0320000",
+    "DISTRICTID": "SC13",
+    "AGENCY": "SCO",
+    "NAME": "Spokane County",
+    "DISPATCHGROUP": "Spokane County",
+    "PoliceServiceArea": null,
+    "CONTRACT": null,
+    "created_user": "CAD",
+    "created_date": 1429497069000,
+    "last_edited_user": "RYAN.ECKERSLEY",
+    "last_edited_date": 1654795903000,
+    "Shape.STArea()": 903031016.883667,
+    "Shape.STLength()": 212078.1047438214
+   }
+  }
+ ],
+ "PublicSafetySDE/SiteAddressPoints": [
+  "0 Site Address Points"
+ ],
+ "PublicSafetySDE/StreetswLabels": [
+  "0 Street",
+  "1 Driveways"
+ ],
+ "PublicWorks/AverageDailyTraffic": [
+  "0 Average Daily Traffic",
+  "1 County Boundary"
+ ],
+ "PublicWorks/Bridges": [
+  "0 Spokane County Bridges"
+ ],
+ "PublicWorks/CapitalProjects": [
+  "0 Capital Project Sites",
+  "1 Capital Projects Linework",
+  "2 Paved Roads",
+  "3 Unpaved Roads",
+  "4 Municipal Boundaries",
+  "5 County Boundary"
+ ],
+ "PublicWorks/CommuteSmartNorthwest": [
+  "0 Commute Smart NW Worksite",
+  "1 Street",
+  "2 Parcels",
+  "3 Jurisdiction",
+  "4 CTR Worksite Area"
+ ],
+ "PublicWorks/MaintenancePointsLegendsSigns": [
+  "0 Legend Intersections",
+  "1 Legends",
+  "2 Signals",
+  "3 Signs",
+  "4 Sign Posts",
+  "5 Municipal Boundaries",
+  "6 Parcels",
+  "7 County Roads",
+  "8 Maintenance Districts",
+  "9 Municipal Boundaries Shaded",
+  "10 Maintenance Districts Unshaded"
+ ],
+ "PublicWorks/MaintenancePointsLegendsSigns/8 fields": [
+  "OBJECTID:esriFieldTypeOID",
+  "DISTRICT:esriFieldTypeSmallInteger",
+  "SHAPE:esriFieldTypeGeometry",
+  "SHAPE.STArea():esriFieldTypeDouble",
+  "SHAPE.STLength():esriFieldTypeDouble"
+ ],
+ "PublicWorks/MaintenancePointsLegendsSigns/8 sample": [
+  {
+   "attributes": {
+    "OBJECTID": 1,
+    "DISTRICT": 2,
+    "SHAPE.STArea()": 15030852099.090145,
+    "SHAPE.STLength()": 658912.1141247465
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 2,
+    "DISTRICT": 4,
+    "SHAPE.STArea()": 5837572371.780072,
+    "SHAPE.STLength()": 691980.5797296631
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 3,
+    "DISTRICT": 1,
+    "SHAPE.STArea()": 10628111446.130363,
+    "SHAPE.STLength()": 611595.0344693068
+   }
+  }
+ ],
+ "PublicWorks/MaintenancePointsLegendsSigns/10 fields": [
+  "OBJECTID:esriFieldTypeOID",
+  "DISTRICT:esriFieldTypeSmallInteger",
+  "SHAPE:esriFieldTypeGeometry",
+  "SHAPE.STArea():esriFieldTypeDouble",
+  "SHAPE.STLength():esriFieldTypeDouble"
+ ],
+ "PublicWorks/MaintenancePointsLegendsSigns/10 sample": [
+  {
+   "attributes": {
+    "OBJECTID": 1,
+    "DISTRICT": 2,
+    "SHAPE.STArea()": 15030852099.090145,
+    "SHAPE.STLength()": 658912.1141247465
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 2,
+    "DISTRICT": 4,
+    "SHAPE.STArea()": 5837572371.780072,
+    "SHAPE.STLength()": 691980.5797296631
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 3,
+    "DISTRICT": 1,
+    "SHAPE.STArea()": 10628111446.130363,
+    "SHAPE.STLength()": 611595.0344693068
+   }
+  }
+ ],
+ "PublicWorks/MilePosts_OfflineUse": [
+  "0 MilePosts"
+ ],
+ "PublicWorks/SCPWChipSealandOverlay": [
+  "2 PWSDE_ChipSeal2026Point",
+  "3 PWSDE_Overlay2026Point",
+  "0 ChipSealProjects2026",
+  "1 OverlayProjects2026"
+ ],
+ "PublicWorks/SectionMosaic": [
+  "0 raster.ENGINEERS.Section_Mosaic",
+  "1 Boundary",
+  "2 Footprint",
+  "3 Image"
+ ],
+ "PublicWorks/SpoCo_Sign_Maintenance": [
+  "21 PWSDE.PUBWORKS.SignPosts",
+  "22 PWSDE.PUBWORKS.SignPlates",
+  "17 PWSDE.PUBWORKS.MilepostsDisplay_CRAB_WANorth",
+  "18 PWSDE.PUBWORKS.RoadSegments_CRAB_WANorth",
+  "10 PWSDE.PUBWORKS.MaintenanceDistricts",
+  "65 PWSDE.PUBWORKS.ReferencePoints"
+ ],
+ "PublicWorks/SpoCo_Sign_Maintenance/10 fields": [
+  "OBJECTID:esriFieldTypeOID",
+  "DISTRICT:esriFieldTypeSmallInteger",
+  "SHAPE:esriFieldTypeGeometry",
+  "SHAPE.STArea():esriFieldTypeDouble",
+  "SHAPE.STLength():esriFieldTypeDouble"
+ ],
+ "PublicWorks/SpoCo_Sign_Maintenance/10 sample": [
+  {
+   "attributes": {
+    "OBJECTID": 1,
+    "DISTRICT": 2,
+    "SHAPE.STArea()": 15030852099.090145,
+    "SHAPE.STLength()": 658912.1141247465
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 2,
+    "DISTRICT": 4,
+    "SHAPE.STArea()": 5837572371.780072,
+    "SHAPE.STLength()": 691980.5797296631
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 3,
+    "DISTRICT": 1,
+    "SHAPE.STArea()": 10628111446.130363,
+    "SHAPE.STLength()": 611595.0344693068
+   }
+  }
+ ],
+ "PublicWorks/StormwaterBilling": [
+  "0 Site Address Points",
+  "12 Billing Review Zones",
+  "11 Current Use Parcels",
+  "1 Vertical Units",
+  "2 Condo Outlines",
+  "3 New Stormwater Service/Billing Area",
+  "5 Parcels with Billing",
+  "6 Stormwater Parcels - Verify Special Billing Area",
+  "7 Parcels",
+  "8 Impervious Surface Type"
+ ],
+ "PublicWorks/SurfaceHistory": [
+  "0 ChipSeal3YearPlan_2020_2021_2022",
+  "1 RLXThruLane_CRAB",
+  "2 RLXThruLane_CRAB_WANorth"
+ ],
+ "PublicWorks/TravelImpacts": [
+  "1 Route Impact Category",
+  "0 Bridge Restriction",
+  "2 Road Impact",
+  "3 Current Road Resctrictions",
+  "4 Future Road Restrictions",
+  "5 No Trucks Route",
+  "6 County Boundary",
+  "7 Alternate Route"
+ ],
+ "PublicWorks/VueWorks": [
+  "0 Signs",
+  "1 SignPosts",
+  "2 MilePosts"
+ ],
+ "PublicWorks/WayfindingSigns": [
+  "0 WayfindingDistricts",
+  "1 Wayfinding Sign"
+ ],
+ "PublicWorks/WayfindingSigns/0 fields": [
+  "OBJECTID:esriFieldTypeOID",
+  "District:esriFieldTypeString",
+  "SHAPE:esriFieldTypeGeometry",
+  "SHAPE.STArea():esriFieldTypeDouble",
+  "SHAPE.STLength():esriFieldTypeDouble"
+ ],
+ "PublicWorks/WayfindingSigns/0 sample": [
+  {
+   "attributes": {
+    "OBJECTID": 1,
+    "District": "Brownes Addition",
+    "SHAPE.STArea()": 2537199.3938157912,
+    "SHAPE.STLength()": 5647.216361097091
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 2,
+    "District": "University",
+    "SHAPE.STArea()": 16866400.305376574,
+    "SHAPE.STLength()": 15375.50686074906
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 3,
+    "District": "Medical",
+    "SHAPE.STArea()": 40969067.21906406,
+    "SHAPE.STLength()": 28622.50414437718
+   }
+  }
+ ],
+ "SCOUT/DistrictLookup": [
+  "0 Commissioner Districts",
+  "1 Fire District",
+  "2 Municipal Boundaries",
+  "3 Elementary",
+  "4 Middle School",
+  "5 High School",
+  "6 Water Districts",
+  "7 Precincts",
+  "8 WRIA",
+  "9 Spokane Valley - Rathdrum Prairie Aquifer"
+ ],
+ "SCOUT/DistrictLookup/0 fields": [
+  "OBJECTID:esriFieldTypeOID",
+  "DISTRICT:esriFieldTypeString",
+  "DISTNUM:esriFieldTypeSmallInteger",
+  "COMMISSIONER:esriFieldTypeString",
+  "LASTUPDATE:esriFieldTypeDate",
+  "LASTEDITOR:esriFieldTypeString",
+  "GlobalID:esriFieldTypeGlobalID",
+  "SHAPE:esriFieldTypeGeometry",
+  "SHAPE.STArea():esriFieldTypeDouble",
+  "SHAPE.STLength():esriFieldTypeDouble"
+ ],
+ "SCOUT/DistrictLookup/0 sample": [
+  {
+   "attributes": {
+    "OBJECTID": 4,
+    "DISTRICT": "District 2",
+    "DISTNUM": 2,
+    "COMMISSIONER": "Amber Waldref",
+    "LASTUPDATE": 1793923200000,
+    "LASTEDITOR": "CMCGOVERN",
+    "GlobalID": "{38BCDB4A-4871-400D-837B-59DA7547BFD9}",
+    "SHAPE.STArea()": 918797477.8743244,
+    "SHAPE.STLength()": 210674.6622970822
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 5,
+    "DISTRICT": "District 1",
+    "DISTNUM": 1,
+    "COMMISSIONER": "Chris Jordan",
+    "LASTUPDATE": 1793923200000,
+    "LASTEDITOR": "CMCGOVERN",
+    "GlobalID": "{7A507FFC-DE2C-4889-9FE9-DD7A1F2AFA84}",
+    "SHAPE.STArea()": 735283737.6748667,
+    "SHAPE.STLength()": 199575.8447556094
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 6,
+    "DISTRICT": "District 3",
+    "DISTNUM": 3,
+    "COMMISSIONER": "Josh Kerns",
+    "LASTUPDATE": 1793923200000,
+    "LASTEDITOR": "CMCGOVERN",
+    "GlobalID": "{DA2E788C-65C2-44F1-A40B-87BBDB4433D6}",
+    "SHAPE.STArea()": 14496204208.821869,
+    "SHAPE.STLength()": 559115.5827563945
+   }
+  }
+ ],
+ "SCOUT/DistrictLookup/1 fields": [
+  "ISDSDE.ISD.FireDistrict.OBJECTID:esriFieldTypeOID",
+  "ISDSDE.ISD.FireDistrict.ID:esriFieldTypeSmallInteger",
+  "ISDSDE.ISD.FireDistrict.DISTRICTID:esriFieldTypeString",
+  "ISDSDE.ISD.FireDistrict.NAME:esriFieldTypeString",
+  "ISDSDE.ISD.FireDistrict.CODE:esriFieldTypeString",
+  "ISDSDE.ISD.FireDistrict.SERVICE:esriFieldTypeString",
+  "ISDSDE.ISD.FireDistrict.AGENCYURL:esriFieldTypeString",
+  "ISDSDE.ISD.FireDistrict.CONTACT:esriFieldTypeString",
+  "ISDSDE.ISD.FireDistrict.PHONE:esriFieldTypeString",
+  "ISDSDE.ISD.FireDistrict.EMAIL:esriFieldTypeString",
+  "ISDSDE.ISD.FireDistrict.SUBTYPEFIELD:esriFieldTypeInteger",
+  "ISDSDE.ISD.FireDistrict.GlobalID:esriFieldTypeGlobalID",
+  "ISDSDE.ISD.FireDistrict.created_user:esriFieldTypeString",
+  "ISDSDE.ISD.FireDistrict.created_date:esriFieldTypeDate",
+  "ISDSDE.ISD.FireDistrict.last_edited_user:esriFieldTypeString",
+  "ISDSDE.ISD.FireDistrict.last_edited_date:esriFieldTypeDate",
+  "ISDSDE.ISD.FireDistrict.SHAPE_STArea__:esriFieldTypeDouble",
+  "ISDSDE.ISD.FireDistrict.SHAPE_STLength__:esriFieldTypeDouble",
+  "ISDSDE.ISD.FireDistrict.Shape:esriFieldTypeGeometry",
+  "Shape.STArea():esriFieldTypeDouble",
+  "Shape.STLength():esriFieldTypeDouble",
+  "GISTables.dbo.FireServiceProviders.ServiceProviderId:esriFieldTypeInteger",
+  "GISTables.dbo.FireServiceProviders.ServiceAreaType:esriFieldTypeString",
+  "GISTables.dbo.FireServiceProviders.ServiceAreaTypeId:esriFieldTypeInteger",
+  "GISTables.dbo.FireServiceProviders.ServiceAreaId:esriFieldTypeInteger",
+  "GISTables.dbo.FireServiceProviders.ServiceProvider:esriFieldTypeString",
+  "GISTables.dbo.FireServiceProviders.ServiceTypeId:esriFieldTypeDouble",
+  "GISTables.dbo.FireServiceProviders.Street1:esriFieldTypeString",
+  "GISTables.dbo.FireServiceProviders.Street2:esriFieldTypeString",
+  "GISTables.dbo.FireServiceProviders.City:esriFieldTypeString",
+  "GISTables.dbo.FireServiceProviders.State:esriFieldTypeString",
+  "GISTables.dbo.FireServiceProviders.Zip:esriFieldTypeString",
+  "GISTables.dbo.FireServiceProviders.ContactEMail:esriFieldTypeString",
+  "GISTables.dbo.FireServiceProviders.ContactPhone:esriFieldTypeString",
+  "GISTables.dbo.FireServiceProviders.ContactWebSite:esriFieldTypeString",
+  "GISTables.dbo.FireServiceProviders.ContactNotes:esriFieldTypeString",
+  "GISTables.dbo.FireServiceProviders.ContactDisplay:esriFieldTypeSmallInteger",
+  "GISTables.dbo.FireServiceProviders.ServiceGroupId:esriFieldTypeInteger",
+  "GISTables.dbo.FireServiceProviders.BoldText:esriFieldTypeSmallInteger",
+  "GISTables.dbo.FireServiceProviders.HighlightText:esriFieldTypeSmallInteger",
+  "GISTables.dbo.FireServiceProviders.Featured:esriFieldTypeSmallInteger",
+  "GISTables.dbo.FireServiceProviders.ServiceArea:esriFieldTypeString",
+  "GISTables.dbo.FireServiceProviders.Expr1:esriFieldTypeString"
+ ],
+ "SCOUT/DistrictLookup/1 sample": [],
+ "SCOUT/DistrictLookup/6 fields": [
+  "OBJECTID:esriFieldTypeOID",
+  "NAME:esriFieldTypeString",
+  "SUBNAME:esriFieldTypeString",
+  "SYSTEMTYPE:esriFieldTypeString",
+  "GlobalID:esriFieldTypeGlobalID",
+  "SHAPE:esriFieldTypeGeometry",
+  "SHAPE.STArea():esriFieldTypeDouble",
+  "SHAPE.STLength():esriFieldTypeDouble"
+ ],
+ "SCOUT/DistrictLookup/6 sample": [
+  {
+   "attributes": {
+    "OBJECTID": 1,
+    "NAME": "Stevens County PUD",
+    "SUBNAME": "River Park Estates",
+    "SYSTEMTYPE": "Public",
+    "GlobalID": "{3A633953-E5A1-43C5-B35B-49D7DA85E219}",
+    "SHAPE.STArea()": 10759269.704036282,
+    "SHAPE.STLength()": 13565.795699074231
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 2,
+    "NAME": "Stevens County PUD",
+    "SUBNAME": null,
+    "SYSTEMTYPE": "Public",
+    "GlobalID": "{25F83631-69FF-435C-803E-EBE03D595FD7}",
+    "SHAPE.STArea()": 4452036.338043211,
+    "SHAPE.STLength()": 8936.74051502437
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 3,
+    "NAME": "Spokane County Water District #3",
+    "SUBNAME": "System #3BP",
+    "SYSTEMTYPE": "Public",
+    "GlobalID": "{380991E7-22EE-4639-AF69-3FA370B9976A}",
+    "SHAPE.STArea()": 4255924.975508042,
+    "SHAPE.STLength()": 8699.024220967904
+   }
+  }
+ ],
+ "SCOUT/LayersMenu": [
+  "0 Sales",
+  "1 Sales - Current Year (Blue)",
+  "2 Sales - Last Year (Orange)",
+  "3 Sales - Two Years Ago (Yellow)",
+  "4 Sales - Three Years Ago (Green)",
+  "5 Sales - Four Years Ago (Purple)",
+  "6 Sales - Five Years Ago (Pink)",
+  "7 Plats",
+  "8 Block Numbers",
+  "9 Default",
+  "10 Plat Name",
+  "11 Default",
+  "12 Plat Outline",
+  "13 Plat Lots",
+  "14 Property",
+  "15 Parcels",
+  "16 Parcel Numbers",
+  "17 Site Address",
+  "18 Mobile Home Parks",
+  "19 Mobile Home Points",
+  "20 Mobile Park Lot Numbers",
+  "21 Mobile Park Lots",
+  "22 Condos and other Vertical Units",
+  "23 Elections",
+  "24 Precincts",
+  "25 School Director Districts",
+  "26 Legislative Districts",
+  "27 Building and Planning",
+  "28 Airfield Overlay Zone",
+  "46 Municipal Boundaries",
+  "29 Urban Growth Areas",
+  "30 Zoning with Dev Agreements",
+  "31 Development Agreements",
+  "32 Zoning",
+  "33 Zoning (City of Spokane)",
+  "34 Comprehensive Plan",
+  "73 Snow Loads",
+  "36 Ground Snow Load Contours",
+  "37 Ground Snow Loads",
+  "38 Critical Areas",
+  "39 Flood Hazard Areas",
+  "40 Wetlands",
+  "41 Spokane Valley - Rathdrum Prairie Aquifer",
+  "42 Water Banks",
+  "43 Watersheds (WRIA)"
+ ],
+ "SCOUT/LayersMenu/25 fields": [
+  "OBJECTID:esriFieldTypeOID",
+  "DISTRCTNAME:esriFieldTypeString",
+  "DISTRCTNUM:esriFieldTypeString",
+  "DIRECTORNUM:esriFieldTypeString",
+  "SHAPE:esriFieldTypeGeometry"
+ ],
+ "SCOUT/LayersMenu/25 sample": [
+  {
+   "attributes": {
+    "OBJECTID": 880,
+    "DISTRCTNAME": "Central Valley #356",
+    "DISTRCTNUM": "356",
+    "DIRECTORNUM": "1"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 881,
+    "DISTRCTNAME": "Central Valley #356",
+    "DISTRCTNUM": "356",
+    "DIRECTORNUM": "2"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 882,
+    "DISTRCTNAME": "Central Valley #356",
+    "DISTRCTNUM": "356",
+    "DIRECTORNUM": "3"
+   }
+  }
+ ],
+ "SCOUT/LayersMenu/26 fields": [
+  "OBJECTID:esriFieldTypeOID",
+  "DISTRICTNUM:esriFieldTypeString",
+  "SHAPE:esriFieldTypeGeometry"
+ ],
+ "SCOUT/LayersMenu/26 sample": [
+  {
+   "attributes": {
+    "OBJECTID": 6,
+    "DISTRICTNUM": "3"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 7,
+    "DISTRICTNUM": "4"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 8,
+    "DISTRICTNUM": "6"
+   }
+  }
+ ],
+ "SCOUT/ParcelHistoryComplete": [
+  "0 Current",
+  "1 Previous",
+  "2 Boundary"
+ ],
+ "SCOUT/ParcelHistoryCompleteTest": [
+  "3 Current",
+  "1 Previous",
+  "2 Boundary"
+ ],
+ "SCOUT/ParcelHistoryPending": [
+  "0 Pending",
+  "1 Current",
+  "2 Boundary"
+ ],
+ "SCOUT/PermittingLookup": [
+  "0 Jurisdictions"
+ ],
+ "SCOUT/PropertyLookup": [
+  "0 Parcels"
+ ],
+ "SCOUT/Queries": [
+  "0 Mobile Home Points",
+  "1 Vertical Units",
+  "2 Parcels",
+  "3 Sections"
+ ],
+ "SCOUT/SCOUTDashboard": [
+  "0 ParcelQuery",
+  "1 Parcels"
+ ],
+ "SCOUT/StreetLabels": [
+  "0 Street Labels",
+  "1 Level 1 Labels",
+  "2 Highway Labels - Level 1",
+  "3 Road Labels - Level 1",
+  "4 Level 2 Labels",
+  "5 Highway Labels - Level 2",
+  "6 Road Labels - Level 2",
+  "7 Level 3 Labels",
+  "8 Highway Labels - Level 3",
+  "9 Road Labels - Level 3",
+  "10 Level 4 Labels",
+  "11 Highway Labels - Level 4",
+  "12 Road Labels - Level 4",
+  "13 Level 5 Labels",
+  "14 Highway Labels - Level 5",
+  "15 Road Labels - Level 5",
+  "16 Level 6 Labels",
+  "17 Highway Labels - Level 6",
+  "18 Road Labels - Level 6",
+  "19 Level 7 Labels",
+  "20 Highway Labels - Level 7",
+  "21 Road Labels - Level 7",
+  "22 Level 8 Labels",
+  "23 Highway Labels - Level 8",
+  "24 Road Labels - Level 8",
+  "25 Level 9 Labels",
+  "26 Highway Labels - Level 9",
+  "27 Road Labels - Level 9",
+  "28 Level 10 Labels",
+  "29 Highway Labels - Level 10",
+  "30 Level 11 Labels",
+  "31 Highway Labels - Level 11"
+ ],
+ "SCOUT/ZoningLookup": [
+  "0 Airfield Overlay Zone",
+  "1 FAR Part 77 Restricted Parcels",
+  "2 Urban Growth Areas",
+  "3 Zoning",
+  "4 Comprehensive Plan"
+ ],
+ "SmartGov/SmartGov_Parcels": [
+  "0 Mobile Home Points",
+  "1 Condos and other Vertical Units",
+  "2 Parcels",
+  "3 Building Inspector Districts Float Areas",
+  "4 Building Inspector Districts"
+ ],
+ "SmartGov/SmartGov_Parcels/3 fields": [
+  "OBJECTID:esriFieldTypeOID",
+  "DISTRICT:esriFieldTypeString",
+  "INSPECTOR:esriFieldTypeString",
+  "SUPERVISOR:esriFieldTypeString",
+  "Shape:esriFieldTypeGeometry",
+  "NBHDSERVICES:esriFieldTypeString",
+  "GlobalID:esriFieldTypeGlobalID",
+  "Shape.STArea():esriFieldTypeDouble",
+  "Shape.STLength():esriFieldTypeDouble",
+  "created_user:esriFieldTypeString",
+  "created_date:esriFieldTypeDate",
+  "last_edited_user:esriFieldTypeString",
+  "last_edited_date:esriFieldTypeDate"
+ ],
+ "SmartGov/SmartGov_Parcels/3 sample": [
+  {
+   "attributes": {
+    "OBJECTID": 1,
+    "DISTRICT": "N",
+    "INSPECTOR": "Frank Gallegos",
+    "SUPERVISOR": "James Moore",
+    "NBHDSERVICES": "",
+    "GlobalID": "{8030B196-6143-4DC7-BBAA-F300F4EA6DA0}",
+    "Shape.STArea()": 19740881973.559902,
+    "Shape.STLength()": 1034800.8240844632,
+    "created_user": null,
+    "created_date": null,
+    "last_edited_user": "ISD",
+    "last_edited_date": 1712339303000
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 2,
+    "DISTRICT": "S",
+    "INSPECTOR": "Jonathan Goldsmith",
+    "SUPERVISOR": "James Moore",
+    "NBHDSERVICES": "",
+    "GlobalID": "{4DDFA537-44AE-4597-A835-C7016749C5EE}",
+    "Shape.STArea()": 26057119606.63401,
+    "Shape.STLength()": 1122213.0337220528,
+    "created_user": null,
+    "created_date": null,
+    "last_edited_user": null,
+    "last_edited_date": null
+   }
+  }
+ ],
+ "SmartGov/SmartGov_Parcels/4 fields": [
+  "OBJECTID:esriFieldTypeOID",
+  "SHAPE:esriFieldTypeGeometry",
+  "SHAPE.STArea():esriFieldTypeDouble",
+  "SHAPE.STLength():esriFieldTypeDouble",
+  "DISTRICT:esriFieldTypeString",
+  "INSPECTOR:esriFieldTypeString",
+  "SUPERVISOR:esriFieldTypeString",
+  "NBHDSERVICES:esriFieldTypeString",
+  "GlobalID:esriFieldTypeGlobalID",
+  "created_user:esriFieldTypeString",
+  "created_date:esriFieldTypeDate",
+  "last_edited_user:esriFieldTypeString",
+  "last_edited_date:esriFieldTypeDate"
+ ],
+ "SmartGov/SmartGov_Parcels/4 sample": [
+  {
+   "attributes": {
+    "OBJECTID": 457,
+    "SHAPE.STArea()": 3635603005.2579236,
+    "SHAPE.STLength()": 535299.6131016925,
+    "DISTRICT": "A",
+    "INSPECTOR": "Warren Heimbigner",
+    "SUPERVISOR": "Jordan Neal",
+    "NBHDSERVICES": "Robert Maiorino",
+    "GlobalID": "{05A0C4CA-C0B4-413B-9CBB-A86678AD811C}",
+    "created_user": null,
+    "created_date": null,
+    "last_edited_user": "ISD",
+    "last_edited_date": 1754589816000
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 458,
+    "SHAPE.STArea()": 3550745767.7499423,
+    "SHAPE.STLength()": 346663.5457723116,
+    "DISTRICT": "C",
+    "INSPECTOR": "Mark Walker",
+    "SUPERVISOR": "Jordan Neal",
+    "NBHDSERVICES": "Dave Jensen",
+    "GlobalID": "{59553E48-6B7B-4519-8BB9-833E02136C40}",
+    "created_user": null,
+    "created_date": null,
+    "last_edited_user": "ISD",
+    "last_edited_date": 1754589816000
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 459,
+    "SHAPE.STArea()": 8772272294.57182,
+    "SHAPE.STLength()": 711481.2021333586,
+    "DISTRICT": "F",
+    "INSPECTOR": "Rob Guerry",
+    "SUPERVISOR": "Jordan Neal",
+    "NBHDSERVICES": "Robert Maiorino",
+    "GlobalID": "{B6D46627-25CA-4CFF-9344-407D82E1F0D9}",
+    "created_user": null,
+    "created_date": null,
+    "last_edited_user": "ISD",
+    "last_edited_date": 1754589816000
+   }
+  }
+ ],
+ "Snowplowing/SnowPlowPriorityRoutes": [
+  "0 Snow Plow Priority Routes"
+ ],
+ "StormWater/AddressPoints_Offline": [
+  "0 Address Points"
+ ],
+ "StormWater/Cities": [
+  "0 Cities "
+ ],
+ "StormWater/Contours4Stormwater": [
+  "1 1:2k_ZoomedIn",
+  "2 USGS_20ftContours_Erase_Inside_1:24k",
+  "3 Surdex_2007_10ftContours_Erase",
+  "4 GeoTerra_2015_10ftContours",
+  "5 NewmanLake_2017_10ftcontours"
+ ],
+ "StormWater/CountyRoads": [
+  "18 County Roads"
+ ],
+ "StormWater/DitchesView": [
+  "0 Ditches"
+ ],
+ "StormWater/DrainageNetwork": [
+  "2 County Roads",
+  "1 DNR Watercourses",
+  "0 Drainage Network"
+ ],
+ "StormWater/NPDES": [
+  "0 NPDES Boundary"
+ ],
+ "StormWater/PipesAndCulvertsView": [
+  "0 PipesAndCulverts"
+ ],
+ "StormWater/PlatOutlines": [
+  "0 Plat Outlines"
+ ],
+ "StormWater/PrivateDriveways": [
+  "0 Private Driveways"
+ ],
+ "StormWater/StormwaterFieldMappingServiceView": [
+  "11 Pipe Elevation and Max Bottom Depth Needs Verification",
+  "10 Mapping Assignments",
+  "9 Addtional MS4 Connections",
+  "0 Ditches",
+  "1 Culvert Inventory",
+  "2 Catch+Pipe - editing feature",
+  "3 Drywell - editing feature",
+  "4 Maintenance_j",
+  "5 Swale",
+  "12 Filterra",
+  "13 SandFilter",
+  "14 Evap_pond",
+  "15 Ret_Det_Pond",
+  "7 Pipes",
+  "8 Culvert"
+ ],
+ "StormWater/StormwaterInspectionsView": [
+  "35 Swale - Out",
+  "34 SandFilter - Out",
+  "33 Ret_Det_Pond - Out",
+  "32 MaintenanceJunction - Out",
+  "31 Filterra - Out",
+  "30 Evap_pond - Out",
+  "29 Drywell - Out",
+  "28 Culverts - Out",
+  "27 Catch_Pipe - Out",
+  "0 Swale",
+  "1 SandFilter",
+  "2 Ret_Det_Pond",
+  "3 MaintenanceJunction",
+  "4 Filterra",
+  "5 Evap_pond",
+  "6 Drywell",
+  "7 Culverts",
+  "8 Catch_Pipe",
+  "37 Inspection Groups"
+ ],
+ "StormWater/StormwaterInventory_OFFLINE": [
+  "0 Ditches - editing feature",
+  "1 Culvert Inventory - editing feature",
+  "2 Catch+Pipe - editing feature",
+  "3 Drywell - editing feature",
+  "4 Maintenance Junction - editing feature",
+  "5 Swale - editing feature",
+  "6 Culverts (Line) - editing feature",
+  "7 Filterra - editing feature",
+  "8 SandFilter - editing feature",
+  "9 Evaporating pond - editing feature",
+  "10 Retention/Detention Pond"
+ ],
+ "StormWater/StormwaterMaintenanceView": [
+  "36 Unloading Locations",
+  "35 Swale - Out",
+  "34 SandFilter - Out",
+  "33 Ret_Det_Pond - Out",
+  "32 MaintenanceJunction - Out",
+  "31 Filterra - Out",
+  "30 Evap_pond - Out",
+  "29 Drywell - Out",
+  "28 Culverts - Out",
+  "27 Catch_Pipe - Out",
+  "0 Swale",
+  "1 SandFilter",
+  "2 Ret_Det_Pond",
+  "3 MaintenanceJunction",
+  "4 Filterra",
+  "5 Evap_pond",
+  "6 Drywell",
+  "7 Culverts",
+  "8 Catch_Pipe"
+ ],
+ "StormWater/StormwaterSupporting_OFFLINE": [
+  "16 Drainage Network",
+  "18 DNR Streams",
+  "19 Driveways",
+  "22 Streets",
+  "21 Parcels",
+  "20 MunicipalBoundary"
+ ],
+ "StormWater/StreetLabels": [
+  "0 Street Labels"
+ ],
+ "StormWater/SWSA": [
+  "0 Stormwater Service Area"
+ ],
+ "Test/Sec_Twn_Rng": [
+  "0 WSDOT Highway Mileposts",
+  "1 Sections"
+ ],
+ "Test/WeedboardGISMO": [
+  "0 Current Year Collection",
+  "5 Weed Points 2025",
+  "1 Weed_Zones",
+  "2 Municipalities",
+  "3 Parcels",
+  "6 WSDOT_Highway_Mileposts",
+  "4 Streets",
+  "7 Sections"
+ ],
+ "ThirdPartySDE/BuildingFootprints": [
+  "0 BuildingFootprints"
+ ],
+ "WaterResources/CWSP": [
+  "0 Municipal Boundaries",
+  "1 Water",
+  "2 Waterlines",
+  "3 Waterbodies",
+  "4 Arterials",
+  "5 CloseArterials",
+  "6 MidArterials",
+  "7 OutArterials",
+  "8 Roads",
+  "9 CWSP",
+  "10 Municipal Boundaries",
+  "11 County Boundaries"
+ ],
+ "WaterResources/Geochemistry": [
+  "0 Basalt Geochemistry Locations"
+ ],
+ "WaterResources/McCollumWellData": [
+  "0 Wells"
+ ],
+ "WaterResources/PCB_Location_Summary_Data": [
+  "0 WaterResourcesSDE.WRMGR.XY_LocationSummary"
+ ],
+ "WaterResources/Primary_Water_Bearing_Units": [
+  "0 Aquifers of the Spokane River Watersheds",
+  "1 Aquifers of the Spokane River Watersheds",
+  "2 Aquifers of the Spokane River Watersheds",
+  "3 Aquifers of the Spokane River Watersheds",
+  "4 Aquifers of the Spokane River Watersheds",
+  "5 Aquifers of the Spokane River Watersheds",
+  "6 Aquifers of the Spokane River Watersheds",
+  "7 Aquifers of the Spokane River Watersheds"
+ ],
+ "WaterResources/Seepage_Runs": [
+  "0 Spokane River",
+  "1 Latah Creek Basin",
+  "2 Chamokane Creek",
+  "3 Coulee Creek",
+  "4 Deep Creek",
+  "5 Little Spokane River"
+ ],
+ "WaterResources/Soil_Type": [
+  "0 Soil Type"
+ ],
+ "WaterResources/Water_Levels_HGU_V5": [
+  "0 Water_Level_Locations"
+ ],
+ "WaterResources/Water_Shed_Boundary": [
+  "0 Watershed_extent"
+ ],
+ "WaterResources/WRIA54_LowerSpokane_EstimatedWellYieldDepth": [
+  "0 Estimated Well Yield",
+  "1 Estimated Well Depth"
+ ],
+ "WaterResources/WRIA54_LowerSpokane": [
+  "0 WRIA 54 West Plains wells",
+  "1 Deep-Coulee Flow Measurements",
+  "2 Chamokane USGS study wells",
+  "3 Geologic Cross Sections",
+  "4 General Paleodrainage Boundary",
+  "5 Wanapum Basalt Water Level Contours",
+  "6 Grande Ronde Basalt Water Level Contours",
+  "7 Paleo drainage contours",
+  "8 Coulee Creek Seepage Run",
+  "9 Deep Creek Seepage Run",
+  "10 Upper aquifer water level contours",
+  "11 Critical Aquifer Recharge Area",
+  "12 Chamokane Upper Aquifer Extent",
+  "13 Chamokane Lower Aquifer Extent",
+  "14 Chamokane Surficial Hydrogeologic Units",
+  "15 Chamokane Surficial Geology",
+  "16 Upper aquifer thickness",
+  "17 Confining unit thickness",
+  "18 Primary Water Bearing Units",
+  "19 Estimated Well Yield",
+  "20 Estimated Well Depth",
+  "21 WRIA 54 Boundary"
+ ],
+ "WaterResources/WRIA55_LittleSpokane_EstimatedWellYieldDepth": [
+  "0 Estimated Well Depth",
+  "1 Estimated Well Yield"
+ ],
+ "WaterResources/WRIA55_LittleSpokane": [
+  "0 Well Data",
+  "1 Little Spokane Seepage Run Measurement Locations",
+  "2 Nitrate Data",
+  "3 Little Spokane River Seepage Reaches",
+  "4 Top of bedrock contours",
+  "5 USGS Geologic Cross Sections",
+  "6 WRIA 55 Streams & Rivers",
+  "17 Critical Aquifer Recharge Area",
+  "7 Lakes",
+  "8 WRIA 55 Watershed Boundary",
+  "9 Estimated Well Depth",
+  "10 Estimated Well Yield",
+  "11 Surficial Geology",
+  "12 Hydrogeology",
+  "13 Basalt aquifer",
+  "14 Upper sand & gravel aquifer",
+  "15 Lower sand & gravel aquifer",
+  "16 Primary Water Bearing Units"
+ ],
+ "WaterResources/WRIA56_HangmanCreek_EstimatedWellYieldDepth": [
+  "0 Estimated Well Yield",
+  "1 Estimated Well Depth (ft)"
+ ],
+ "WaterResources/WRIA56_HangmanCreek": [
+  "0 WRIA 56 Well Data",
+  "1 EWU_Field_Located_Wells",
+  "2 SRHD Nitrate Results",
+  "3 NLW Cross Sections",
+  "8 Critical Aquifer Recharge Area",
+  "4 wria_56",
+  "5 Estimated Well Yield",
+  "6 Estimated Well Depth (ft)",
+  "7 WRIA56 Primary Water Bearing Units"
+ ],
+ "WaterResources/WRIA57_EstimatedDepthtoWater": [
+  "0 SVRP estimated depth to water"
+ ],
+ "WaterResources/WRIA57_MiddleSpokane": [
+  "0 SVRP-USGS study wells",
+  "1 SRHD Nitrate Levels",
+  "2 USGS cross sections",
+  "8 Critical Aquifer Recharge Area",
+  "3 Spokane Valley Rathdrum Prairie Aquifer",
+  "4 WRIA 57 Boundary",
+  "5 WRIA57 Primary Water Bearing Units",
+  "6 SVRP estimated depth to water"
+ ],
+ "Weedboard/Sec_Twn_Rng": [
+  "0 WSDOT Highway Mileposts",
+  "1 Sections"
+ ]
+}
