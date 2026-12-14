@@ -20,3 +20,6 @@ export PYTHONUNBUFFERED=1   # keep the log in order
 } 2>&1 | tee -a refresh.log
 
 python3 build.py 2>&1 | tee -a refresh.log
+status=$?
+python3 evidence.py 2>&1 | tee -a refresh.log || echo "::warning::The Atlas's market evidence (evidence.py) failed; the last good file stays."
+exit $status   # the build's own result decides the refresh

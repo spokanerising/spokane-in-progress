@@ -14,13 +14,16 @@
 import json, os, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import REPO, HERE
+from datetime import date
+sys.path.insert(0, REPO)
+import evidence
 
 ENGINE = os.path.join(REPO, "proforma", "engine.js")
 GOLDEN = os.path.join(HERE, "fixtures", "proforma-golden.json")
 DATA = os.path.join(REPO, "data", "proforma.json")
 
 JS = r"""
-const E = require(process.argv[2]), G = require(process.argv[3]), RAW = require(process.argv[4]), UW = require(process.argv[5]), SL = require(process.argv[6]), BU = require(process.argv[7]);
+const E = require(process.argv[2]), G = require(process.argv[3]), RAW = require(process.argv[4]), UW = require(process.argv[5]), SL = require(process.argv[6]), BU = require(process.argv[7]), EV = require(process.argv[8]);
 const out = [];
 const check = (ok, msg) => out.push([!!ok, msg]);
 const close = (x, y, tol) => x === y || (x != null && y != null && Math.abs(x - y) <= tol * Math.max(1, Math.abs(y)));
@@ -465,6 +468,29 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   check(cs.evidenceKind === "condo" && cs.evidence === null && cs.gap === null && cs.cost.dues === RAW.buyers.condoDues, "condos: no sales nearby, no gap claimed, dues counted");
 }
 
+// Issue 336: the evidence layer. The engine reads evidence.py's file through one resolver; with it or without it
+// (straight from the survey file) the rents are the same, and nothing the reader types reaches the resolver.
+{
+  const L = G.lots.b2418, site = Object.assign({ P: L.P }, L.lot);
+  const withEv = { snap: E.snapshot({ proforma: RAW, market: L.market, uw: UW, evidence: EV }, "2026-12-14"), site };
+  const noEv = { snap: E.snapshot({ proforma: RAW, market: L.market, uw: UW }, "2026-12-14"), site };
+  const evOnly = { snap: E.snapshot({ proforma: RAW, market: L.market, evidence: EV }, "2026-12-14"), site };
+  check(withEv.snap.ev && withEv.snap.prov.evidence.live && !noEv.snap.ev && !noEv.snap.prov.evidence.live, "the evidence file loads, and its absence says so");
+  check(!E.snapshot({ proforma: RAW, evidence: { version: 9, items: {} } }, "2026-12-14").ev, "an unknown version is ignored");
+  for (const b of [0, 1, 2, 3]) {
+    const a = E.resolveRent(b, withEv), c = E.resolveRent(b, noEv), o = E.resolveRent(b, evOnly);
+    check(Math.abs(a.rent - c.rent) < 0.01 && a.vac === c.vac && a.kind === c.kind && a.ref === c.ref && a.kind === o.kind && Math.abs(a.rent - o.rent) < 0.01,
+      `${b} beds: the same rent from the evidence file, the survey file, or the evidence alone (${a.rent}, ${c.rent}, ${o.rent})`);
+    check(a.id === `rent.${b}` && (b === 1 || b === 2 ? a.kind === "uw" : a.kind === "proxy"), `${b} beds: ${a.kind}, ${a.id}`);
+  }
+  const sc = E.settle({ type: "walk", tenure: "rent", prog: "market", size: 760, units: 12, floors: 3, ov: {}, park: { per: null, count: null, where: "surface" } }, withEv);
+  check(close(E.evaluate(sc, withEv).margin, E.evaluate(sc, noEv).margin, 1e-9), "the same margin with or without the evidence file");
+  const legacy = { snap: E.snapshot({ proforma: RAW, market: L.market }, "2026-12-14"), site };
+  check(E.resolveRent(1, legacy).kind === "est" && E.resolveRent(1, legacy).id === "assume.rentPerSqFt750", "no survey, no evidence: the old placeholder, named as one");
+  const bad = { snap: E.snapshot({ proforma: RAW, market: L.market, evidence: { version: 1, items: { "rent.1": { status: "unsupported" }, "rent.2": { status: "unsupported" } } } }, "2026-12-14"), site };
+  check(E.resolveRent(1, bad).kind === "est", "unsupported evidence is never used as a rent");
+}
+
 // Issue 336, Dec 14 review: two regressions on 817 S Perry (Test my building, Townhomes, Rent, 40 homes of 1,800 sq. ft.,
 // no parking, 15%). Inputs frozen here (the South Perry golden lot, ZIP 99202 at Zillow's Dec 2026 figures, the survey
 // fixture) so a data refresh can move prices without breaking the test.
@@ -583,7 +609,10 @@ console.log(JSON.stringify(out));
 with tempfile.TemporaryDirectory() as d:
     path = os.path.join(d, "check.js")
     open(path, "w").write(JS)
-    r = subprocess.run(["node", path, ENGINE, GOLDEN, DATA, os.path.join(HERE, "fixtures", "uw-rents.json"), os.path.join(HERE, "fixtures", "sales.json"), os.path.join(HERE, "fixtures", "buyers.json")], capture_output=True, text=True)
+    fx = lambda n: os.path.join(HERE, "fixtures", n)
+    evp = os.path.join(d, "evidence.json")   # evidence.py's file, built from the same fixtures
+    json.dump(evidence.build(date(2026, 12, 14), dict(uw=fx("uw-rents.json"), sales=fx("sales.json"), buyers=fx("buyers.json"))), open(evp, "w"))
+    r = subprocess.run(["node", path, ENGINE, GOLDEN, DATA, fx("uw-rents.json"), fx("sales.json"), fx("buyers.json"), evp], capture_output=True, text=True)
 if r.returncode:
     raise AssertionError(r.stderr)
 res = json.loads(r.stdout.strip().splitlines()[-1])

@@ -29,9 +29,9 @@
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
   let loading = null;
   const ready = () => loading || (loading = Promise.all(["/data/proforma.json", "/data/rates.json", "/data/market.json", "/data/benefits.json", "/data/uw-rents.json",
-    "/layers/mfte.geojson", "/layers/qct.geojson", "/layers/impact-fees.geojson", "/layers/zips.geojson", "/layers/tracts.geojson", "/data/sales.json", "/data/buyers.json"].map(json))
-    .then(([proforma, rates, market, benefits, uw, mfte, qct, tifs, zips, tracts, sales, buyers]) => {
-      SNAP = E && E.snapshot({ proforma, rates, market, benefits, uw, sales, buyers }, today());   // sales, buyers: sales.py (issue 336, step 3)   // uw: Spokane rents by bedroom (uw_rents.py, quarterly)   // market.py's rates (weekly) and Zillow (monthly), each dated
+    "/layers/mfte.geojson", "/layers/qct.geojson", "/layers/impact-fees.geojson", "/layers/zips.geojson", "/layers/tracts.geojson", "/data/sales.json", "/data/buyers.json", "/data/evidence.json"].map(json))
+    .then(([proforma, rates, market, benefits, uw, mfte, qct, tifs, zips, tracts, sales, buyers, evidence]) => {
+      SNAP = E && E.snapshot({ proforma, rates, market, benefits, uw, sales, buyers, evidence }, today());   // evidence: evidence.py, every market figure with its source and status   // sales, buyers: sales.py (issue 336, step 3)   // uw: Spokane rents by bedroom (uw_rents.py, quarterly)   // market.py's rates (weekly) and Zillow (monthly), each dated
       D = SNAP && SNAP.D;
       LAYERS = { mfte, qct, tifs, zips, tracts };   // tracts: cars by tenure (layers.py, issue 336)
     }));
