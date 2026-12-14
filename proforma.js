@@ -107,11 +107,11 @@
   const TYPE_NOUN = { tri: "triplex", four: "fourplex", town: "townhomes", walk: "walk-up flats", pod: "5-over-1", mid: "mid-rise", high: "high-rise" };
   function describe(o) {   // "20 walk-up flats to rent: 750 sq. ft. homes on 3 floors, 15 surface spaces"
     const town = o.id === "town", homes = ["tri", "four"].includes(o.id) ? `A ${TYPE_NOUN[o.id]}` : `${o.units} ${town ? "townhomes" : o.id === "walk" ? "walk-up flats" : `homes in a ${TYPE_NOUN[o.id]}`}`;
-    const ten = o.tenure === "rent" ? "to rent" : town ? "to sell" : "sold as condos";
+    const ten = o.tenure === "rent" ? "to rent" : town ? (o.plat === "condo" ? "sold as condos" : "to sell, on their own lots") : "sold as condos";
     const park = !o.spaces ? "no parking" : town ? `${o.where === "pad" ? "a driveway" : "a garage"} each` : `${o.spaces} ${WHERE_SHORT[o.where] || ""} ${o.spaces === 1 ? "space" : "spaces"}`;
-    return { head: `${homes} ${ten}${PROG_SHORT[o.prog]}`, rest: `${n0(o.size)} sq. ft. homes on ${o.floors} floors, ${park}` };
+    return { head: `${homes} ${ten}${o.ground === "retail" ? ", over retail" : ""}${PROG_SHORT[o.prog]}`, rest: `${n0(o.size)} sq. ft. homes on ${o.floors} floors, ${park}` };
   }
-  const asOpt = (sc, m) => ({ id: sc.type, tenure: sc.tenure, prog: sc.prog, units: sc.units, size: sc.size, floors: sc.floors, spaces: m.pk.have, where: m.pk.where });
+  const asOpt = (sc, m) => ({ id: sc.type, tenure: sc.tenure, prog: sc.prog, units: sc.units, size: sc.size, floors: sc.floors, spaces: m.pk.have, where: m.pk.where, ground: sc.ground || null, plat: sc.plat || null });
   function rangeHtml(m, s) {   // a dot on an axis: expected, with the bad-to-good band and the target marked
     const v = [s.bad.margin, m.margin, s.good.margin, m.a.margin], lo = Math.min(-0.1, Math.floor(Math.min(...v) * 10) / 10), hi = Math.max(0.4, Math.ceil(Math.max(...v) * 10) / 10);
     const x = (t) => `${((t - lo) / (hi - lo) * 100).toFixed(2)}%`, ticks = [];
@@ -154,6 +154,52 @@
       : dt > 0 ? `it costs ${usd(dt)} less to build, more than the ${usd(-dw)} of value it gives up`
       : dw > 0 ? `it costs ${usd(-dt)} more, but is worth ${usd(dw)} more` : "its costs and value balance better";
     return `<p class="pf__why"><b>Why it leads.</b> It beats ${esc(describe(r).rest.replace(/^/, "the version with "))} (${pct(r.margin, 1)}): ${reason}.</p>`;
+  }
+
+  // ---- retail on the ground floor, and how townhomes are sold (issue 320, step F) ---------------------
+  const cmpTable = (cols, rows) => `<table class="pf__cmpx"><thead><tr><th></th>${cols.map((c) => `<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>
+    ${rows.map(([h, ...v]) => `<tr><th scope="row">${h}</th>${v.map((x) => `<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  const sm = (t) => (t ? `<small>${t}</small>` : "");
+  const win = (a, b) => [a >= b ? `<b class="pf__win">${pct(a, 1)}</b>` : `<b>${pct(a, 1)}</b>`, b > a ? `<b class="pf__win">${pct(b, 1)}</b>` : `<b>${pct(b, 1)}</b>`];
+  function groundHtml(m) {
+    if (!E.retailOk(st, ctx())) return "";
+    const on = st.ground === "retail", a = m.a;
+    const pick = `<p class="pf__mode">Ground floor${[["homes", "homes"], ["retail", "retail"]].map(([k, l]) => ` <button type="button" class="pf__qb${(on ? "retail" : "homes") === k ? " is-on" : ""}" data-ground="${k}" aria-pressed="${(on ? "retail" : "homes") === k}">${l}</button>`).join("")}</p>`;
+    if (!on) return `${pick}<p class="pf__note">Spokane’s code doesn’t require retail here; try it to see whether it helps.</p>`;
+    const other = E.settle(Object.assign({}, st, { ground: "homes", units: 1e6 }), ctx()), h = E.evaluate(other, ctx()), r = m.retail;
+    const homeInc = (other.units - st.units) * h.a.rentHome * 12 * (1 - h.a.vac);
+    const [wh, wr] = win(h.margin, m.margin);
+    const inp = (k, label, unit, step) => `<label class="pf__gin"><span class="pf__lbl">${label}</span><span class="pf__inw"><input class="pf__in" id="pf-g-${k}" type="number" inputmode="decimal" data-ov="${k}" value="${a[k]}" step="${step}"><span class="pf__u">${unit}</span></span></label>`;
+    // the retail rent at which the two come out even, by bisection on the reader's own numbers
+    let lo = 0, hi = 200;
+    for (let i = 0; i < 30; i++) { const mid = (lo + hi) / 2, x = E.marginOf(Object.assign({}, st, { ov: Object.assign({}, st.ov, { retailRent: mid }) }), ctx()); if (x >= h.margin) hi = mid; else lo = mid; }
+    const even = Math.ceil(hi);
+    return `${pick}
+      <p class="pf__note">The ground floor becomes about ${n0(r.sqft)} sq. ft. of retail, and the homes move up. Spokane’s code doesn’t require it here.</p>
+      <div class="pf__gins">${inp("retailRent", "Retail rent", "$ a sq. ft. a year", 0.5)}${inp("retailTi", "Fit-out allowance", "$ a sq. ft.", 1)}${inp("retailMonths", "Time to fill", "months", 1)}</div>
+      <p class="pf__note">Rent is net: tenants pay taxes, insurance and upkeep. Spokane retail asked about $17 a sq. ft. a year in 2026, $21 downtown (CoStar). Valued at a cap rate one point above apartments.</p>
+      <div class="pf__plat"><p class="pf__lbl">Does retail help?</p>${cmpTable(["Homes on the ground floor", "Retail on the ground floor"], [
+        ["Homes", n0(other.units), n0(st.units)],
+        ["Ground-floor income", `${usd(homeInc)} a year${sm(`${other.units - st.units} more homes`)}`, `${usd(r.noi)} a year${sm(`${n0(r.sqft)} sq. ft. at ${usd(a.retailRent)}, less ${pct(a.retailVac)} empty`)}`],
+        ["Extra cost", "–", `${usd(r.cost - r.gross * a.cost)}${sm("fit-out, plus a taller first floor")}`],
+        ["Profit on cost", wh, wr]])}
+      <p class="pf__note">${m.margin >= h.margin ? `Retail adds about <b>${pct(m.margin - h.margin, 1)}</b> here.` : `Retail costs about <b>${pct(h.margin - m.margin, 1)}</b> here.`} ${even < 200 ? `It comes out even at about <b>${usd(even)} a sq. ft.</b>` : ""}</p></div>`;
+  }
+  function platHtml(sc) {
+    if (sc.type !== "town" || sc.tenure !== "sell" || !D.plat) return "";
+    const c = ctx(), L = E.settle(Object.assign({}, sc, { plat: "lots" }), c), K = E.settle(Object.assign({}, sc, { plat: "condo" }), c);
+    const l = E.evaluate(L, c), k = E.evaluate(K, c), [wl, wk] = win(l.margin, k.margin);
+    const warr = k.wa && k.wa.warranty === "insured" ? `Needs a quote${sm("may use the cheaper insured warranty (RCW 64.90.675(4))")}` : `Full implied warranties${sm("RCW 64.90.670; get a quote")}`;
+    return `<div class="pf__plat"><p class="pf__lbl">Their own lots, or condos?</p>
+      <p class="pf__note">Townhomes can be sold two ways. The building is the same; the paperwork, the timing and the risk differ.</p>
+      ${cmpTable(["On their own lots", "As condos"], [
+        ["What buyers get", `The house and the land under it${sm("a unit lot subdivision, plus a small HOA for shared walls and drives")}`, `The home; the land is shared${sm("a condo association owns the rest")}`],
+        ["Paperwork", `${usd(l.a.platCost)}${sm("city plat fees, survey and engineering")}`, `${usd(k.legal - (k.a.quote || 0))}${sm(`condo papers and association${k.wa && k.wa.enclosure ? ", plus a building-enclosure inspection" : ""}`)}`],
+        ["Time", `+${l.a.platMonths} months${sm("the plat is approved before sales close")}`, "–"],
+        ["Warranty and liability", "None extra", warr],
+        ["Price", `${usd(l.a.saleHome)} each${sm("Zillow home values")}`, `${usd(k.a.saleHome)} each${sm("Zillow condo values")}`],
+        ["Profit on cost", wl, wk]])}
+      <p class="pf__note">${l.margin >= k.margin ? "Their own lots win here." : "Condos win here, before a warranty quote."} <button type="button" class="pf__link" data-plat="${sc.plat === "condo" ? "lots" : "condo"}" data-plat-from="${tab}">Show ${sc.plat === "condo" ? "own lots" : "condos"}</button></p></div>`;
   }
 
   // ---- lots with a building on them (issue 320, step F) ---------------------------------------------
@@ -238,6 +284,7 @@
     return `${lotHtml(bm)}${q}
       ${answerHtml(b.scenario, bm, "Best fit", whyLeads(b, r.runner))}
       ${clearHtml(bm)}
+      ${platHtml(b.scenario)}
       <div class="pf__acts"><button type="button" class="pf__btn" data-show="best">Edit this building</button><button type="button" class="pf__link" data-pin-opt="best">Pin to compare</button><button type="button" class="pf__link" data-math="best">See the math</button></div>
       <div class="pf__alts">
         ${r.runner ? alt("Runner-up", r.runner, `The same kind of building, done another way.${shortBy(r.runner)}`, "runner") : ""}
@@ -495,6 +542,8 @@
         </div>
         ${cond() ? `<p class="pf__no pf__no--warn">${COND[cond()][1]}</p>` : ""}
         <p class="pf__no">${nofit.length ? `Won’t fit here: ${nofit.map((x) => `${x.name.toLowerCase()} (${why(x)})`).join("; ")}. ` : ""}${notAvail(progs)}</p>
+        ${groundHtml(m)}
+        ${platHtml(st)}
         ${parkHtml(m)}
       </section>
       <section class="pf__sec"><h3 class="pf__h"><span>2</span>How big</h3>
@@ -588,13 +637,15 @@
     ["Parking", [["parkSurface", "A surface space", "$", 100, "parkSurface"], ["parkInside", "A space in a garage in the building", "$", 100, "parkInside"], ["parkUnder", "An underground space", "$", 100, "parkUnder"],
       ["parkPad", "A townhome driveway pad", "$", 100, "parkPad"], ["parkGarage", "A townhome garage", "$ a sq. ft.", 1, "parkGarage"],
       ["parkFee", "Parking fee", "$ a space a month", 5, "parkFee", "rent"], ["parkSale", "Parking adds to each sale", "$ a home", 1000, "parkSale", "sell"]]],
+    ["Retail on the ground floor", [["retailRent", "Retail rent", "$ a sq. ft. a year", 0.5, "retailRent"], ["retailVac", "Retail vacancy", "%", 0.5, "retailVac"], ["retailTi", "Fit-out allowance", "$ a sq. ft.", 1, "retailTi"], ["retailMonths", "Time to fill", "months", 1, "retailMonths"]]],
+    ["Townhome lots", [["platCost", "Unit lot subdivision", "$", 500, "platCost", "sell"], ["platMonths", "Months it adds", "months", 1, "platMonths", "sell"]]],
     ["Washington condo law", [["condoSetup", "Condo papers and association setup", "$", 1000, "condoSetup", "sell"], ["enclosure", "Building-enclosure inspection, if required", "$", 1000, "enclosure"],
       ["quote", "Warranty or liability insurance quote", "$", 1000, "quote", "sell"]]],
     ["Financing", [["ltc", "Loan, share of cost", "%", 1, "ltc"], ["rate", "Construction loan rate", "%", 0.05, "rate"], ["perm", "Long-term loan rate", "%", 0.05, "perm", "rent"]]],
     ["Timeline and return", [["predev", "Design and permits", "months", 1, "predev"], ["build", "Construction", "months", 1, "time"], ["lease", "Lease-up or sales", "months", 1, "lease"],
       ["hold", "Sell after", "years", 1, "hold", "rent"], ["growth", "Rent growth", "% a year", 0.1, "growth", "rent"], ["exit", "Cap rate rise by the sale", "points", 0.05, "exit", "rent"], ["margin", "Profit needed", "% of cost", 0.5, "margin"]]],
   ];
-  const isPct = (k) => ["closeRate", "salesTax", "soft", "vac", "tax", "cap", "sellCost", "ltc", "rate", "perm", "growth", "exit", "margin"].includes(k);
+  const isPct = (k) => ["retailVac", "closeRate", "salesTax", "soft", "vac", "tax", "cap", "sellCost", "ltc", "rate", "perm", "growth", "exit", "margin"].includes(k);
   function advHtml() {
     settle();
     const b = bounds(), d = defaults(), a = A(), m = model(), rent = m.rent;
@@ -656,6 +707,11 @@
       if (k === "park") locks.park = !found().parkLocked;
       if (k === "tenure") locks.tenure = locks.tenure === null ? "rent" : locks.tenure === "rent" ? "sell" : null;
       draw();
+    }));
+    body.querySelectorAll("[data-ground]").forEach((x) => x.addEventListener("click", () => { st.ground = x.dataset.ground; st.units = 1e6; settle(); draw(); }));
+    body.querySelectorAll("[data-plat]").forEach((x) => x.addEventListener("click", () => {
+      if (tab === "f") { const b = found().r.best; Object.assign(st, E.settle(Object.assign(JSON.parse(JSON.stringify(b.scenario)), { plat: x.dataset.plat }), ctx())); setTab("p"); return; }
+      st.plat = x.dataset.plat; settle(); draw();
     }));
     body.querySelectorAll("[data-mode]").forEach((x) => x.addEventListener("click", () => { setMode(x.dataset.mode); draw(); }));
     body.querySelectorAll("[data-wi]").forEach((x) => x.addEventListener("click", () => { WI = x.dataset.wi && WI !== x.dataset.wi ? x.dataset.wi : null; draw(); }));

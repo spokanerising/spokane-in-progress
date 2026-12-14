@@ -123,8 +123,8 @@
   const noLimit = (P) => P.fam === "dt" && !P.limitFt;   // the Atlas draws these at 12 floors; a tower can go higher
   const zFloors = (P) => (noLimit(P) ? 30 : P.floors || 0);
   const gfaMax = (P, floors) => (noLimit(P) ? (P.footprintSqFt || 0) * floors : Math.min(P.floorAreaSqFt || 0, (P.footprintSqFt || 0) * floors));
-  function maxHomes(P, t, floors, size) {
-    let u = Math.floor(gfaMax(P, floors) * t.eff / size);
+  function maxHomes(P, t, floors, size, less = 0) {   // less: floor area kept for retail
+    let u = Math.floor(Math.max(0, gfaMax(P, floors) - less) * t.eff / size);
     if (t.lotPerHome) u = Math.min(u, Math.floor((P.lotSqFt || 0) / t.lotPerHome));
     return Math.min(u, t.units[1]);
   }
@@ -135,18 +135,34 @@
     if (maxHomes(P, t, top, t.size[0]) < t.units[0]) return "too little floor area";
     return "";
   }
+  // Retail on the ground floor (issue 320, step F): 5-over-1s, mid-rises and towers in commercial, center and
+  // downtown zones. Spokane's code doesn't require it there; the reader or the search chooses. The retail takes
+  // one floor of the building, so the homes get the rest.
+  const RETAIL_TYPES = ["pod", "mid", "high"], RETAIL_FAMS = ["cc", "com", "dt"];
+  const retailOk = (sc, ctx) => !!ctx.snap.D.retail && RETAIL_TYPES.includes(sc.type) && RETAIL_FAMS.includes(ctx.site.P.fam);
+  function retailGross(sc, ctx) {
+    if (sc.ground !== "retail" || !retailOk(sc, ctx)) return 0;
+    const P = ctx.site.P;
+    return Math.min(P.footprintSqFt || 0, gfaMax(P, sc.floors) / Math.max(1, sc.floors));
+  }
+  // Townhomes sold on their own lots (a unit lot subdivision: plat fees and months) or as condos (no plat, but
+  // Washington's condo rules). Lots unless the reader or the search says condo.
+  const townCondo = (sc) => sc.type === "town" && sc.tenure === "sell" && sc.plat === "condo";
+
   function bounds(sc, ctx) {
     const P = ctx.site.P, t = typeOf(ctx, sc.type), top = Math.min(t.floors[1], zFloors(P));
     const sizeTop = Math.min(t.size[1], Math.floor(gfaMax(P, top) * t.eff / t.units[0] / 10) * 10);
-    return { t, floors: [t.floors[0], top], size: [t.size[0], Math.max(t.size[0], sizeTop)], units: [t.units[0], Math.max(t.units[0], maxHomes(P, t, sc.floors, sc.size))] };
+    return { t, floors: [t.floors[0], top], size: [t.size[0], Math.max(t.size[0], sizeTop)], units: [t.units[0], Math.max(t.units[0], maxHomes(P, t, sc.floors, sc.size, retailGross(sc, ctx)))] };
   }
   function settle(sc0, ctx) {   // the nearest scenario the lot allows
     const sc = copy(sc0), P = ctx.site.P;
     let b = bounds(sc, ctx);
     sc.floors = clamp(Math.round(sc.floors), b.floors[0], b.floors[1]);
     sc.size = clamp(Math.round(sc.size / 10) * 10, b.size[0], b.size[1]);
-    while (sc.floors < b.floors[1] && maxHomes(P, b.t, sc.floors, sc.size) < b.t.units[0]) sc.floors++;
-    while (sc.size > b.size[0] && maxHomes(P, b.t, sc.floors, sc.size) < b.t.units[0]) sc.size -= 10;
+    if (sc.ground === "retail" && !retailOk(sc, ctx)) delete sc.ground;
+    if (sc.plat && !(sc.type === "town" && sc.tenure === "sell")) delete sc.plat;
+    while (sc.floors < b.floors[1] && maxHomes(P, b.t, sc.floors, sc.size, retailGross(sc, ctx)) < b.t.units[0]) sc.floors++;
+    while (sc.size > b.size[0] && maxHomes(P, b.t, sc.floors, sc.size, retailGross(sc, ctx)) < b.t.units[0]) sc.size -= 10;
     b = bounds(sc, ctx);
     sc.units = clamp(Math.round(sc.units), b.units[0], b.units[1]);
     return sc;
@@ -169,7 +185,7 @@
   const progNo = (g, sc, ctx) => (g.no ? g.no(sc, ctx.site) : "") || "";
   // Options this estimate can't price yet (issue 320): condos need warranty and liability insurance,
   // tax credits need an award. They are listed, never recommended ahead of an option we can price.
-  const cond = (sc) => (sc.tenure === "sell" && sc.type !== "town" ? "condo" : sc.prog === "lihtc" ? "lihtc" : "");
+  const cond = (sc) => (sc.tenure === "sell" && (sc.type !== "town" || sc.plat === "condo") ? "condo" : sc.prog === "lihtc" ? "lihtc" : "");
   const target = (sc, ctx) => ("margin" in sc.ov ? sc.ov.margin : ctx.snap.D.defaults.benchmark);   // the reader's margin, or the industry's
 
   // ---- assumptions: ours, then the reader's own on top ---------------------------------------
@@ -178,7 +194,7 @@
     if (!z || !z[key] || !c) return null;
     return { ratio: clamp(z[key] / c, 0.7, 1.5), here: z[key], city: c };
   }
-  const saleKey = (sc) => (sc.type === "town" ? "value" : "condo");
+  const saleKey = (sc) => (sc.type === "town" && sc.plat !== "condo" ? "value" : "condo");
   function permitFee(D, value) {   // the city's 2026 building permit fee by value, plus plan review and the technology fee
     const f = D.permitFee, row = [...f.table].reverse().find((r) => value > r[0]) || f.table[0];
     const fee = row[1] + Math.max(0, value - row[3]) / 1000 * row[2];
@@ -210,6 +226,8 @@
       ...(D.parking ? { parkSurface: D.parking.surface, parkInside: D.parking.inside, parkUnder: D.parking.under, parkPad: D.parking.pad,
         parkGarage: D.parking.garagePerSqFt, parkFee: D.parking.fee, parkSale: D.parking.sale } : {}),
       ...(D.taxes ? { salesTax: rateOn(D.taxes.sales, addMonths(ctx.snap.today || D.taxes.sales[0].from, t.predev + Math.round(t.build / 2))) } : {}),
+      ...(D.retail && retailOk(sc, ctx) ? { retailRent: P.fam === "dt" ? D.retail.rentDowntown : D.retail.rent, retailVac: D.retail.vac, retailTi: D.retail.ti, retailMonths: D.retail.months } : {}),
+      ...(D.plat && sc.type === "town" && sc.tenure === "sell" ? { platCost: D.plat.fees + D.plat.perLot * u, platMonths: D.plat.months } : {}),
       ...(D.condo ? { condoSetup: D.condo.setupFixed + D.condo.setupPerHome * u, enclosure: D.condo.enclosureFixed + D.condo.enclosurePerHome * u, quote: 0 } : {}),
     };
   }
@@ -333,7 +351,7 @@
     if (!K) return null;
     const k = parking(sc, ctx), town = sc.type === "town";
     return Object.assign(waRules({ tenure: sc.tenure, units: sc.units, stories: sc.floors, parkingStory: !!(k.inN && k.inN > 0) || (k.where === "garage1" || k.where === "garage2") && k.have > 0,
-      retailStory: false, stacked: !town, platted: town && sc.tenure === "sell", covenant: sc.covenant !== false,
+      retailStory: sc.ground === "retail", stacked: !town, platted: town && sc.tenure === "sell" && !townCondo(sc), covenant: sc.covenant !== false,
       created: ctx.snap.today ? addMonths(ctx.snap.today, months) : K.fourStoryFrom }, K), { created: ctx.snap.today ? addMonths(ctx.snap.today, months) : null });
   }
 
@@ -350,11 +368,18 @@
     const D = ctx.snap.D, t = typeOf(ctx, sc.type), rent = sc.tenure === "rent";
     const units = sc.units, gfa = units * sc.size / t.eff, pk = parking(sc, ctx), park = parkCost(pk, sc, ctx, a);
     const underM = pk.have && pk.where === "under" ? D.parking.underMonths : 0;
-    const land = a.land, P0 = Math.max(1, Math.round(a.predev)), C = Math.max(1, Math.round(a.build) + underM), L = Math.max(1, Math.round(a.lease));
+    const lots = sc.type === "town" && sc.tenure === "sell" && !townCondo(sc) && D.plat;   // a unit lot subdivision
+    const land = a.land, P0 = Math.max(1, Math.round(a.predev) + (lots ? Math.round(a.platMonths || 0) : 0)), C = Math.max(1, Math.round(a.build) + underM), L = Math.max(1, Math.round(a.lease));
     const wa = rules(sc, ctx, P0 + C), condo = wa && wa.warranty != null;
-    const legal = (condo ? a.condoSetup || 0 : 0) + (wa && wa.enclosure ? a.enclosure || 0 : 0) + (a.quote || 0);   // quote: a warranty or liability insurance quote, if the reader has one
+    const legal = (condo ? a.condoSetup || 0 : 0) + (wa && wa.enclosure ? a.enclosure || 0 : 0) + (a.quote || 0) + (lots ? a.platCost || 0 : 0);   // quote: a warranty or liability insurance quote, if the reader has one
     const T = D.taxes, M = D.mfte, mfteFee = M && (sc.prog === "mfte12" || sc.prog === "mfte8") ? M.fees : 0;
-    const hard = gfa * a.cost, soft = (hard + park) * a.soft, stax = T ? (hard + park) * (a.salesTax || 0) : 0;
+    // Retail: a taller first floor at the building's cost per sq. ft., plus an allowance to fit out each tenant's space.
+    const R = D.retail, rg = retailGross(sc, ctx), rl = rg * (R ? R.eff : 0);
+    const retailCost = rg ? rg * a.cost * (1 + R.groundPremium) + rl * (a.retailTi || 0) : 0;
+    const rnoi = rg ? rl * (a.retailRent || 0) * (1 - (a.retailVac || 0)) : 0;   // net leases: tenants pay tax, insurance and upkeep
+    const RM = Math.max(0, Math.round(a.retailMonths || 0));
+    const rvalue = rg ? rnoi / (a.cap + R.capPremium) - rnoi * RM / 12 : 0;      // worth once leased, less the rent lost filling it
+    const hard = gfa * a.cost + retailCost, soft = (hard + park) * a.soft, stax = T ? (hard + park) * (a.salesTax || 0) : 0;
     const fees = a.tif + a.hookups + a.permits + legal + mfteFee + stax;   // stax: sales tax on the construction contract
     const holdYrs = Math.max(1, Math.round(a.hold));
     const mfteYrs = sc.prog === "mfte12" ? 12 : sc.prog === "mfte8" ? 8 : 0;
@@ -383,11 +408,11 @@
       const pre = units * rentHome * 12 * (1 - a.vac) + parkIn - units * a.opex;
       noiFull = pre / (1 + a.tax / a.cap);             // the tax follows the value, which follows the income
       noiEx = pre - land * a.tax;                      // MFTE: only the land is taxed
-      value = noiFull / a.cap + (mfteYrs ? (noiEx - noiFull) * (1 - Math.pow(1.07, -mfteYrs)) / 0.07 : 0);
+      value = rvalue + noiFull / a.cap + (mfteYrs ? (noiEx - noiFull) * (1 - Math.pow(1.07, -mfteYrs)) / 0.07 : 0);
       if (sc.prog === "lihtc") credits = (hard + soft) * 0.9 * (ctx.site.qct ? 1.3 : 1) * 0.04 * 10 * 0.85;
     } else {
       const price = a.saleHome + (pk.have ? a.parkSale || 0 : 0);
-      sales = units * (price * (1 - a.sellCost) - (T ? reet(price, addMonths(ctx.snap.today || T.reet[0].from, P0 + C + L), T) : 0));   // each closing pays its own excise tax
+      sales = rvalue * (1 - a.sellCost) + units * (price * (1 - a.sellCost) - (T ? reet(price, addMonths(ctx.snap.today || T.reet[0].from, P0 + C + L), T) : 0));   // each closing pays its own excise tax
     }
     // MFTE starts the January after the final certificate is recorded (at completion), and runs 8 or 12 years from then.
     const exFrom = M && ctx.snap.today ? done + 12 - new Date(`${addMonths(ctx.snap.today, done)}T12:00:00Z`).getUTCMonth() : null;
@@ -407,7 +432,7 @@
       if (rent && m > done) {
         const yrs = (m - done - L) / 12, grow = Math.pow(1 + a.growth, Math.max(0, yrs));
         const ex = mfteYrs && (exFrom != null ? m >= exFrom && m < exFrom + mfteYrs * 12 : yrs < mfteYrs);
-        const n = (ex ? noiEx : noiFull) * grow * Math.min(1, (m - done) / L) / 12;
+        const n = (ex ? noiEx : noiFull) * grow * Math.min(1, (m - done) / L) / 12 + (m > done + RM ? rnoi * grow / 12 : 0);
         if (m > done + L) flows[m] += n;
         else if (n < 0) put(m, -n);
         else { const pay = Math.min(loan, n); loan -= pay; flows[m] += n - pay; }
@@ -417,7 +442,7 @@
       peakLoan = Math.max(peakLoan, loan);
     }
     if (rent) {
-      const exit = noiFull * Math.pow(1 + a.growth, holdYrs) / (a.cap + a.exit);
+      const exit = noiFull * Math.pow(1 + a.growth, holdYrs) / (a.cap + a.exit) + (rnoi ? rnoi * Math.pow(1 + a.growth, holdYrs) / (a.cap + R.capPremium + a.exit) : 0);
       flows[months] += exit * 0.98 - (T ? reet(exit, addMonths(ctx.snap.today || T.reet[0].from, months), T) : 0) - loan;
     }
     else if (loan > 0) { short = loan; put(months, loan); loan = 0; }   // sales fell short of the loan: investors pay off the rest
@@ -427,7 +452,7 @@
     const cash = B && mode === "own" ? { profit: profit + land, spend: tdc - land, margin: tdc > land ? (profit + land) / (tdc - land) : null } : null;
     const back = flows.reduce((s, f, i) => s + (f > 0 || i > done + L ? f : 0), 0);
     return {
-      t, a, rent, units, gfa, used: gfa / (ctx.site.P.floorAreaSqFt || 1), hard, park, pk, wa, legal, stax, clear, closing, lostRent, kept, cash, setAside: Math.round(afford * units), exFrom, soft, fees, land, interest, holding, tdc, value, sales, credits, worth,
+      t, a, rent, units, gfa, used: gfa / (ctx.site.P.floorAreaSqFt || 1), hard, park, pk, wa, legal, stax, retail: rg ? { sqft: Math.round(rl), gross: Math.round(rg), cost: retailCost, noi: rnoi, value: rvalue } : null, lots: !!lots, clear, closing, lostRent, kept, cash, setAside: Math.round(afford * units), exFrom, soft, fees, land, interest, holding, tdc, value, sales, credits, worth,
       noi: mfteYrs ? noiEx : noiFull, profit, margin: profit / tdc, yoc: (mfteYrs ? noiEx : noiFull) / tdc,
       P0, C, L, holdYrs, eqIn, back, mult: back / eqIn, irr: irr(flows), peakLoan, short,
     };
@@ -445,6 +470,7 @@
     return lo;
   }
 
+  const marginOf = (sc, ctx) => model(sc, ctx, assumptions(sc, ctx)).margin;   // the margin alone, for quick solving
   function evaluate(sc, ctx) {
     const a = assumptions(sc, ctx), m = model(sc, ctx, a);
     return Object.assign(m, { maxLand: maxLand(sc, ctx, a), cond: cond(sc) });
@@ -586,14 +612,14 @@
   function search(sc0, ctx, locks = {}) {
     const P = ctx.site.P, out = [], seen = new Set();
     const push = (sc, t) => {
-      const key = JSON.stringify([sc.type, sc.tenure, sc.prog, sc.size, sc.floors, sc.units, sc.park]);
+      const key = JSON.stringify([sc.type, sc.tenure, sc.prog, sc.size, sc.floors, sc.units, sc.park, sc.ground || "", sc.plat || ""]);
       if (seen.has(key)) return;
       seen.add(key);
       if (progNo(PROGRAMS.find((g) => g.id === sc.prog), sc, ctx)) return;   // eligibility after sizing
       if (locks.units && sc.units !== locks.units) return;
       const m = model(sc, ctx, assumptions(sc, ctx));
       out.push({ id: t.id, name: t.name, tenure: sc.tenure, prog: sc.prog, size: sc.size, units: sc.units, floors: sc.floors, margin: m.margin, profit: m.profit, tdc: m.tdc, worth: m.worth,
-        cond: cond(sc), short: m.pk.short, spaces: m.pk.have, where: m.pk.where, scenario: sc });
+        cond: cond(sc), short: m.pk.short, spaces: m.pk.have, where: m.pk.where, ground: sc.ground || null, plat: sc.plat || null, scenario: sc });
     };
     for (const t of ctx.snap.D.types) {
       if (why(t, P) || (locks.type && t.id !== locks.type)) continue;
@@ -608,9 +634,11 @@
       for (const tenure of locks.tenure ? [locks.tenure] : ["rent", "sell"]) for (const prog of ["market", "mfte12", "mfte8", "lihtc"]) {
         if (tenure === "sell" && prog !== "market") continue;
         for (const size of [t.size[0], t.size[2], t.size[1]]) for (const f of floors) for (const park of parks) {
-          const sc = settle({ type: t.id, tenure, prog, size, units: locks.units || 1e6, floors: f, ov, park }, ctx);
+          const sc = settle({ type: t.id, tenure, prog, size, units: locks.units || 1e6, floors: f, ov, park, ...(locks.ground ? { ground: locks.ground } : {}) }, ctx);
           if (sc.floors !== f) continue;
           push(sc, t);
+          if (!locks.ground && retailOk(sc, ctx)) { const r = settle(Object.assign({}, sc, { ground: sc.ground === "retail" ? "homes" : "retail", units: locks.units || 1e6 }), ctx); if (r.floors === f) push(r, t); }
+          if (t.id === "town" && tenure === "sell" && ctx.snap.D.plat) push(settle(Object.assign({}, sc, { plat: sc.plat === "condo" ? "lots" : "condo" }), ctx), t);
           if (tenure === "sell" && t.id !== "town" && sc.units > ctx.snap.D.condo?.maxUnits && f <= 4)   // the condo warranty line
             push(settle(Object.assign({}, sc, { units: ctx.snap.D.condo.maxUnits }), ctx), t);
           const k = parking(sc, ctx);
@@ -638,7 +666,7 @@
     };
   }
 
-  const E = { snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
+  const E = { marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
   if (typeof module !== "undefined" && module.exports) module.exports = E;
   else root.ProFormaEngine = E;
 })(this);
