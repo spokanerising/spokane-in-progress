@@ -498,6 +498,33 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   check(E.evaluate(E.settle({ type: "town", tenure: "sell", prog: "market", size: 1400, units: 4, floors: 3, ov: {}, park: { where: "garage1" } }, ctx), ctx).refi == null, "homes for sale: no permanent loan");
 }
 
+// Issue 336, step 5: construction by part, reconciled to each type's typical design.
+{
+  const L = G.lots.b2418, site = Object.assign({ P: L.P }, L.lot, { ll: [-117.3881, 47.6466] });
+  const ctx = { snap: E.snapshot({ proforma: RAW, market: L.market, uw: UW }, "2026-12-14"), site };
+  for (const t of RAW.types) {
+    const [u, size, floors] = RAW.build.types[t.id].ref, sc = { type: t.id, tenure: t.tenure, prog: "market", units: u, size, floors, ov: {}, park: { per: null, count: null, where: "surface" } };
+    const a = E.assumptions(sc, ctx), p = E.parts(sc, ctx, a);
+    check(p && Math.abs(p.total - t.cost * p.gfa) < p.gfa * 0.01 + 1 && a.bRest > 0, `${t.id}: its typical design adds up to $${t.cost} a sq. ft. (${p && (p.total / p.gfa).toFixed(2)})`);
+    check(close(p.lines.reduce((x, l) => x + l[3], 0), p.total, 1e-6), `${t.id}: the parts add up`);
+  }
+  const W = (units, size, ov) => ({ type: "walk", tenure: "rent", prog: "market", units, size, floors: 3, ov: ov || {}, park: { per: null, count: null, where: "surface" } });
+  const part = (sc) => E.parts(sc, ctx, E.assumptions(sc, ctx)), line = (p, id) => p.lines.find((l) => l[0] === id);
+  const many = part(W(30, 500)), few = part(W(15, 1000));
+  check(close(many.gfa, few.gfa, 1e-6) && line(many, "kitchen")[1] === 30 && line(few, "kitchen")[1] === 15 && many.total > few.total, "the issue's test: same floor, 30 studios cost more than 15 larger homes (more kitchens)");
+  const small = part(W(14, 760)), big = part(W(40, 760));
+  check(small.total / small.gfa > big.total / big.gfa, `small buildings cost more a sq. ft. (${(small.total / small.gfa).toFixed(0)} vs ${(big.total / big.gfa).toFixed(0)})`);
+  const up = part(W(14, 760, { cost: 165 * 1.1 }));
+  check(close(up.total, small.total * 1.1, 1e-6), "the typical cost a sq. ft. scales every part: costs rise 10%, parts rise 10%");
+  const k2 = part(W(14, 760, { bKitchen: 30000 }));
+  check(close(k2.total - small.total, 14 * 12000, 1e-6), "a dearer kitchen adds its difference once a home");
+  const m = E.evaluate(W(14, 760), ctx);
+  check(m.build && close(m.hard, m.build.total, 1e-6) && m.build.stairs > 0 && m.build.homes === 14 * 760, "the building's cost is its parts; stairs counted in the floor");
+  const old = { snap: E.snapshot({ proforma: Object.assign({}, RAW, { build: undefined }), market: L.market, uw: UW }, "2026-12-14"), site };
+  const mo = E.evaluate(W(14, 760), old);
+  check(mo.build === null && close(mo.hard, mo.gfa * 165, 1e-6), "without the parts data: one price a sq. ft., as before");
+}
+
 console.log(JSON.stringify(out));
 """
 

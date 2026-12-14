@@ -583,7 +583,7 @@ with sync_playwright() as pw:
         check("Mortgage insurance" not in txt2 and "Mortgage insurance" in txt, f"{width}px: 20% down drops mortgage insurance")
         check(pg.locator(".by__cmp tbody tr").count() >= 2 and pg.locator(".by__cmp tr.is-mine").count() == 1, f"{width}px: designs compared, yours marked")
         if os.environ.get("SHOTS"):
-            for i, sel in enumerate((".pf__by .by__t", ".by__bar", ".by__kv", ".by__cmp")):
+            for i, sel in enumerate((".pf__by .by__t", ".by__bar", ".pf__by .by__kv", ".by__cmp")):
                 pg.locator(sel).first.screenshot(path=f"/tmp/by{i}-{width}.png")
         pg.click(".pf__seg2 [data-ten=rent]")
         bt = pg.text_content(".pf__by")
@@ -628,11 +628,52 @@ with sync_playwright() as pw:
         if os.environ.get("SHOTS"):
             pg.click(".pf__back [data-tab-go]") if pg.locator(".pf__back [data-tab-go]").count() else None
             pg.click(".pf__tabs [data-tab=p]")
-            pg.locator(".ops").first.screenshot(path=f"/tmp/ops-{width}.png")
-            pg.locator(".ops").nth(1).screenshot(path=f"/tmp/refi-{width}.png")
+            pg.locator(".ops:not(.bp)").first.screenshot(path=f"/tmp/ops-{width}.png")
+            pg.locator(".ops:not(.bp)").nth(1).screenshot(path=f"/tmp/refi-{width}.png")
         over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
         check(over <= 1, f"{width}px: operating costs scroll sideways by {over}px")
         check(not errs, f"{width}px operating costs: {errs}")
+        pg.close()
+
+    # Issue 336, step 5: construction by part. The answer shows; the parts open on "Show the parts" and stay open.
+    for width in (1280, 390):
+        pg = b.new_page(viewport={"width": width, "height": 900})
+        errs = []
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+        wire(pg, site)
+        pg.goto(SITE + LOT)
+        pg.wait_for_function(READY, timeout=30000)
+        pg.wait_for_selector(".pf__tabs [data-tab=p]")
+        pg.click(".pf__tabs [data-tab=p]")
+        pg.click(".pf__chip[data-type=walk]")
+        pg.wait_for_selector(".bp")
+        m0 = pg.evaluate("ProForma._state().model()")
+        bd = m0["build"]
+        say = pg.text_content(".bp .by__say")
+        check(bd and abs(sum(l[3] for l in bd["lines"]) - bd["total"]) < 1e-6 and abs(m0["hard"] - bd["total"] - (m0["retail"]["cost"] if m0["retail"] else 0)) < 1e-6,
+              f"{width}px: the parts add up to the building's cost")
+        check(f"${round(bd['total'] / 1000) * 1000:,}" in say and not pg.is_visible(".bp__more table"), f"{width}px: the answer shows, the parts wait: {say}")
+        pg.click(".bp__more > summary")
+        check(pg.is_visible(".bp__more table") and "Kitchens" in pg.text_content(".bp__more"), f"{width}px: Show the parts opens them")
+        pg.click(".pf__chip[data-type=walk]")
+        units = pg.evaluate("ProForma._state().st.units")
+        check(pg.locator(".bp__more[open]").count() == 1, f"{width}px: the parts stay open when the card redraws")
+        pg.click(".pf__acts [data-tab-go=a]")
+        pg.fill("#pf-bKitchen", "30000"); pg.dispatch_event("#pf-bKitchen", "change")
+        m1 = pg.evaluate("ProForma._state().model()")
+        check(abs(m1["build"]["total"] - m0["build"]["total"] - units * 12000) < 1 and m1["margin"] < m0["margin"], f"{width}px: a dearer kitchen, in See the math, raises the cost by one per home")
+        pg.fill("#pf-cost", str(round(m0["a"]["cost"] * 1.1))); pg.dispatch_event("#pf-cost", "change")
+        m2 = pg.evaluate("ProForma._state().model()")
+        check(abs(m2["build"]["total"] / m1["build"]["total"] - round(m0["a"]["cost"] * 1.1) / m0["a"]["cost"]) < 1e-6, f"{width}px: the typical cost a sq. ft. scales every part")
+        if os.environ.get("SHOTS"):
+            pg.evaluate("ProForma._state().st.ov = {}")
+            pg.click(".pf__back [data-tab-go]") if pg.locator(".pf__back [data-tab-go]").count() else None
+            pg.click(".pf__tabs [data-tab=p]")
+            pg.locator(".bp").first.screenshot(path=f"/tmp/build-{width}.png")
+        over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+        check(over <= 1, f"{width}px: construction parts scroll sideways by {over}px")
+        check(not errs, f"{width}px construction parts: {errs}")
         pg.close()
 
     os.remove(os.path.join(site, "data", "rates.json"))
