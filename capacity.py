@@ -30,6 +30,7 @@ A monthly workflow (.github/workflows/capacity.yml) runs it and commits the tile
 import json
 import math
 import os
+import re
 import sys
 import time
 
@@ -49,6 +50,7 @@ SOURCES = {
     "land": f"{COUNTY}/Assessor/SCOUTSimple/MapServer/0",   # assessed land value and use (the Atlas pro forma, issue 314)
     "sales": f"{COUNTY}/SCOUT/PropertyLookup/MapServer/0",   # the last sale (issue 320, step F)
     "buildings": f"{COUNTY}/ThirdPartySDE/BuildingFootprints/MapServer/0",
+    "schools": f"{COUNTY}/OpenData/Boundary/MapServer/6",   # school districts: a parcel's property tax rate (charges.py, issue 324)
     "zoning": f"{CITY}/PublicData/Planning_WM_Dynamic/MapServer/33",
     "overlays": f"{CITY}/PublicData/Planning_WM_Dynamic/MapServer/32",
     "bonusTransit": f"{CITY}/PublicData/Planning_WM_Dynamic/MapServer/44",
@@ -368,7 +370,7 @@ def compute(parcels, zones, buildings=(), bonus_areas=(), data=None, site=None):
             continue
         c = centroid(ring)
         z = zone_at(c, zones, zgrid)
-        lot = {"id": p["id"], "addr": p.get("addr", ""), "ring": ring, "c": c, "land": p.get("land"), "use": p.get("use"), "sale": p.get("sale"),
+        lot = {"id": p["id"], "addr": p.get("addr", ""), "ring": ring, "c": c, "land": p.get("land"), "use": p.get("use"), "sale": p.get("sale"), "sd": p.get("sd"),
                "zone": z and zoning_rules.parse(z["label"])[0], "label": z and z["label"], "center": z and z.get("center")}
         split = z and any((zz := zone_at(v, zones, zgrid)) and zz["label"] != z["label"] for v in ring[::max(1, len(ring) // 6)])
         lot["split"] = bool(split)
@@ -385,7 +387,7 @@ def compute(parcels, zones, buildings=(), bonus_areas=(), data=None, site=None):
         agrid.add(bbox(a[0]), a)
     out = []
     for lot in lots:
-        rec = {"id": lot["id"], "addr": lot["addr"], "label": lot["label"], "landValue": lot.get("land")}
+        rec = {"id": lot["id"], "addr": lot["addr"], "label": lot["label"], "landValue": lot.get("land"), "sd": lot.get("sd")}
         here = [(a, h) for c, a, h in bgrid.near(bbox(lot["ring"])) if inside(c, lot["ring"])]
         today = sum(a for a, _ in here)
         tall = max((h for _, h in here if h), default=None)
@@ -543,6 +545,26 @@ def fetch_sales(box, step=0.02, get=None):
     return out
 
 
+def school_district(name):
+    """"Spokane #81" -> "81", the number the county's levy names use (SD081)."""
+    m = re.search(r"#\s*(\d+)", name or "")
+    return str(int(m.group(1))) if m else None
+
+
+def school_districts(parcels, box, fetch=None):
+    """Each parcel's school district ("sd"), by its centre: in Spokane a parcel's tax code area, and so its
+    property tax rate, follows the school district (charges.py, issue 324). An extra, like fetch_land."""
+    try:
+        areas = [(school_district((f.get("properties") or {}).get("DISTRCTNAME")), part)
+                 for f in (fetch or _fetch_layer)(SOURCES["schools"], box, "DISTRCTNAME") for part in polys(f.get("geometry"))]
+    except Exception as error:  # noqa: BLE001
+        print(f"capacity: school districts skipped ({str(error)[:120]})", flush=True)
+        return
+    for p in parcels:
+        c = centroid(p["ring"])
+        p["sd"] = next((sd for sd, rings in areas if sd and in_polygon(c, rings)), None)
+
+
 def building_now(use, here, sale):
     """What stands on a lot, for the pro forma (issue 320, step F): floor area from
     the footprints and their lidar heights (about 3.3 m a floor), homes from the
@@ -586,6 +608,7 @@ def run(box=(-117.53, 47.58, -117.30, 47.76), step=0.02):
         p["land"] = land.get(p["id"])
         p["use"], p["sale"] = use.get(p["id"]), sales.get(p["id"])
     print(f"capacity: {len(land)} land values, {len(sales)} sales", flush=True)
+    school_districts(parcels, box)
     zones = []
     for f in _fetch_layer(SOURCES["zoning"], box, "ZoneLabel,Center"):
         pr = f.get("properties") or {}
@@ -647,7 +670,8 @@ def unpack_ring(flat, corner):
 KEEP = ("id", "addr", "label", "zoneName", "skip", "lotSqFt", "landValue", "footprintSqFt", "floors", "heightFt", "limitFt",
         "floorAreaSqFt", "homes", "coverMax", "coverToday", "tallTodayFt", "bonus", "setbacksFt", "stepIn", "stepDown", "cite", "flags",
         "bldgSqFt", "bldgHomes", "bldgUse", "salePrice", "saleYear",   # the building there now (issue 320, step F)
-        "sidewalkGapFt", "waterMainFt", "sewerMainFt", "flood", "groundFallFt")   # getting the lot ready (issue 336, step 5b)
+        "sidewalkGapFt", "waterMainFt", "sewerMainFt", "flood", "groundFallFt",   # getting the lot ready (issue 336, step 5b)
+        "sd")   # school district, for the property tax rate (issue 324, step 3)
 
 ZERO_OK = ("sidewalkGapFt", "groundFallFt")   # a measured zero is news: no sidewalk gap, flat ground
 
