@@ -419,7 +419,9 @@
   function mixHtml(m) {
     if (st.tenure !== "rent" || !SNAP.uw) return "";
     const G = E.groups(st, ctx()), a = m.a, uw = SNAP.uw, F = D.rentLimits && D.rentLimits.fmr, c = G.map((g) => g.count), name = mixName(c);
-    const z = G[1].zip, zip = Math.abs(z - 1) >= 0.005 ? `, ${z > 1 ? "+" : "−"}${Math.round(Math.abs(z - 1) * 100)}% for ZIP code ${lot.zip} (Zillow)` : "";
+    const z = G[1].zip, nb = G[1].newRatio || 1, nev = SNAP.ev && SNAP.ev["rent.new"];
+    const zip = (Math.abs(z - 1) >= 0.005 ? `, ${z > 1 ? "+" : "−"}${Math.round(Math.abs(z - 1) * 100)}% for ZIP code ${lot.zip} (Zillow)` : "")
+      + (nb !== 1 && nev ? `, +${Math.round((nb - 1) * 100)}% for a new building (Spokane homes built since 2020 rent for $${n0(nev.newRent)}, all homes $${n0(nev.allRent)}; Census ${nev.observed})` : "");
     const src = (g) => {
       const [nm, cls, txt] = g.src === "uw" ? ["Spokane", "local", `Spokane County apartments average <b>$${n0(g.survey.rent)}</b> (${n0(g.survey.sqft)} sq. ft., ${n0(g.survey.units)} homes, ${quarterName(uw.quarter)}, UW)${zip}${SNAP.prov.uw.stale ? "." + OLD : ""}`]
         : g.src === "proxy" ? ["Estimate", "est", `No Spokane survey of ${g.beds ? "three-bedroom" : "studio"} rents: the ${g.from}-bedroom figure scaled by HUD’s Fair Market Rents ($${n0(F[g.beds])} vs. $${n0(F[g.from])})${zip}`]

@@ -279,17 +279,24 @@
     if (base && fmr) return { rent: base.rent * fmr[b] / fmr[near], vac: base.vacancy, ref: S[b], kind: "proxy", id: `rent.${b}`, from: near, survey: null };
     return { rent: D.rentPerSqFt750 * Math.pow(750 / S[b], 0.35) * S[b], vac: base ? base.vacancy : D.defaults.vac, ref: S[b], kind: "est", id: "assume.rentPerSqFt750", from: null, survey: null };
   }
+  // How much more a new building rents for than the surveyed older apartments: Spokane's homes built since 2020 vs.
+  // all homes (Census B25111, evidence.py "rent.new"; issue 336, calibration). 1 without the evidence.
+  function newRatio(ctx) {
+    const it = ctx.snap.ev && ctx.snap.ev["rent.new"];
+    return it && it.status === "observed" && it.value > 0.8 && it.value < 2 ? it.value : 1;
+  }
   function groups(sc, ctx) {
-    const D = ctx.snap.D, S = bedSizes(D), by = (sc.ov && sc.ov.rentBy) || {};
+    const D = ctx.snap.D, S = bedSizes(D), by = (sc.ov && sc.ov.rentBy) || {}, nr = newRatio(ctx);
     const zCounty = (zipRatio("rent", ctx, "county") || {}).ratio || 1, zCity = (zipRatio("rent", ctx) || {}).ratio || 1;
     const n = mix(sc, ctx), u = n.reduce((x, y) => x + y, 0);
     const avgRef = u ? n.reduce((t, c, b) => t + c * S[b], 0) / u : 0, k = avgRef && sc.size > 0 ? sc.size / avgRef : 1;
     return n.map((count, b) => {
       const r = resolveRent(b, ctx), z = r.kind === "est" ? zCity : zCounty;   // the survey is county-wide; the old placeholder, city-wide
-      const mine = by[b] != null && Number.isFinite(+by[b]), market = Math.round(r.rent * z / 5) * 5;
+      const nb = r.kind === "est" ? 1 : nr;   // the placeholder was already a new-building level
+      const mine = by[b] != null && Number.isFinite(+by[b]), market = Math.round(r.rent * z * nb / 5) * 5;
       const size = S[b] * k, off = size / r.ref - 1;
       return { beds: b, count, size, ref: r.ref, far: Math.abs(off) > FAR ? (off > 0 ? "bigger" : "smaller") : null, market, rent: mine ? +by[b] : market,
-        vac: r.vac, src: mine ? "mine" : r.kind, kind: r.kind, id: r.id, survey: r.survey, from: r.from, zip: z };
+        vac: r.vac, src: mine ? "mine" : r.kind, kind: r.kind, id: r.id, survey: r.survey, from: r.from, zip: z, newRatio: nb };
     });
   }
   // The building's rent per home (before vacancy) and vacancy, from its bedroom groups: the rents the model uses, or
@@ -1055,7 +1062,7 @@
     };
   }
 
-  const E = { mix, groups, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
+  const E = { mix, groups, newRatio, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
   if (typeof module !== "undefined" && module.exports) module.exports = E;
   else root.ProFormaEngine = E;
 })(this);

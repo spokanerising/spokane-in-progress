@@ -68,6 +68,16 @@ inc = sales.incomes(fetch=census, year=2025)
 check(inc["year"] == 2024 and inc["households"] == 99109 and len(inc["brackets"]) == 16 and inc["brackets"][0] == [0, 10000, 1000, 100]
       and inc["brackets"][-1] == [200000, None, 1015, 100], f"the newest release that answers: {inc['year']}")
 
+# New homes' rents vs. all homes (B25111): the newest release that answers.
+nn = [f"B25111_{i:03d}{s}" for i in (1, 2) for s in ("E", "M")]
+def census2(url):
+    if "/2025/" in url:
+        raise OSError("not released")
+    return [nn + ["state", "place"], ["1341", "59", "1779", "153", "53", "67000"]]
+nr = sales.new_rents(fetch=census2, year=2025)
+check(nr["year"] == 2024 and nr["all"] == 1341 and nr["new"] == 1779 and nr["newMoe"] == 153 and nr["table"] == "B25111", f"new-home rents: {nr}")
+check(sales.new_rents(fetch=lambda u: (_ for _ in ()).throw(OSError("down"))) is None, "none answer: None, and the old figure stays")
+
 # The yearly sales layers: found in the service list, or, when the list comes back bare, layer by layer.
 LIST = {"layers": [{"id": 4, "name": "Sales", "parentLayerId": -1}, {"id": 20, "name": "2026", "parentLayerId": 4},
                    {"id": 19, "name": "2025", "parentLayerId": 4}, {"id": 18, "name": "2024", "parentLayerId": 4}, {"id": 2, "name": "Lots", "parentLayerId": -1}]}
