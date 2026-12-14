@@ -1,0 +1,34 @@
+name: Public charges probe
+
+# Temporary (issue 324 step 3): fetches each fee and tax source once and saves
+# its text on the pull request's branch. Removed before merge.
+
+on:
+  pull_request:
+    paths:
+      - tools/charges_probe.py
+      - .github/workflows/charges-probe.yml
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.head_ref }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr
+      - run: python3 tools/charges_probe.py
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add tools/charges-probe-out
+          git commit -m "Charges probe output" && git push || true
