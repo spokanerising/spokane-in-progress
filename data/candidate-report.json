@@ -336,7 +336,7 @@
   "hand": 26
  },
  "autoPublish": {
-  "on": false,
+  "on": true,
   "reviewBy": "2026-12-16"
  },
  "byType": {
@@ -344,5 +344,6 @@
   "ADU": 0,
   "Townhomes": 0,
   "other": 26
- }
+ },
+ "published": 0
 }
