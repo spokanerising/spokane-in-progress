@@ -97,10 +97,15 @@ perf = {"asOf": "2026-12-14", "source": "x", "outcomes": {"rates": {
 pp = os.path.join(os.environ.get("TMPDIR", "/tmp"), f"perf-{os.getpid()}.json")
 json.dump(perf, open(pp, "w"))
 O = ev.build(date(2026, 12, 14), dict(F, performance=pp))["items"]
-os.remove(pp)
 check(O["odds.built.small"]["status"] == "observed" and O["odds.built.small"]["value"] == 0.54 and O["odds.built.small"]["n"] == 35, "odds built: observed")
 check(O["odds.built.large"]["status"] == "proxy" and O["odds.built.large"]["dropped"] == 0.3, "thin odds: proxy, not observed")
 check(not ev.check({"items": O}, None), "odds items pass the checks")
+check(O["value.built.small"]["status"] == "unsupported" and none["value.built.large"]["status"] == "unsupported", "no settled values: unsupported")
+perf["values"] = {"5+": {"assessed": {"median": 210000, "lo": 180000, "hi": 250000, "n": 24}, "thin": False}}
+json.dump(perf, open(pp, "w"))
+V = ev.build(date(2026, 12, 14), dict(F, performance=pp))["items"]["value.built.large"]
+os.remove(pp)
+check(V["status"] == "observed" and V["value"] == 210000 and V["n"] == 24 and not ev.check({"items": {"v": V}}, None), "settled values: observed, in range")
 check(none["buyer.rate"]["status"] == "unsupported" and none["rent.zip"]["status"] == "unsupported", "no buyers or Zillow file: unsupported")
 
 # check() catches bad items and register rows that name missing evidence.
