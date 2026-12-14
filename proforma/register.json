@@ -2,56 +2,357 @@
  "about": "Issue 336's 100 assumptions, in the plan's ranges, and where each stands. Kept by hand; update it in the PR that changes a row. state: not started, implemented (in the model, any basis), calibrated (fitted to Spokane evidence), validated (tested on held-out evidence). basis: observed, proxy, scenario, unsupported, or mixed. evidence: ids in data/evidence.json (evidence.py checks they exist).",
  "asOf": "2026-12-14",
  "rows": [
-  {"items": "A1-4", "topic": "Rent by bedroom, size and vintage", "state": "implemented", "basis": "mixed", "evidence": ["rent.0", "rent.1", "rent.2", "rent.3", "rent.zip"], "prs": [337, 340, 352],
-   "gap": "Only 1- and 2-bed are measured, for older county stock; studios and 3-beds are HUD-ratio proxies. No new-building rents, no size curve, and the ZIP ratio is city-relative on a county baseline (no bridge yet)."},
-  {"items": "A5-6", "topic": "Asking vs. effective vs. gross rent; concessions, fees, tenant utilities", "state": "not started", "basis": "unsupported", "evidence": [], "prs": [],
-   "gap": "No free source of concessions or asking rents. Utilities: Owner/Tenants switch exists, rent not adjusted for it."},
-  {"items": "A7-10", "topic": "Unit-mix alternatives, vacancy by group, implied income", "state": "implemented", "basis": "mixed", "evidence": ["rent.1", "rent.2", "income"], "prs": [340, 345],
-   "gap": "Mixes are reader-picked presets; no joint search with sizes and parking (#329)."},
-  {"items": "B11-13", "topic": "Vehicle availability by tenure", "state": "implemented", "basis": "observed", "evidence": [], "prs": [342, 344],
-   "gap": "Tract B25044 with margins, on the tract layer. No PUMS by bedroom or structure."},
-  {"items": "B14-16", "topic": "Transit, grocery and job access", "state": "not started", "basis": "unsupported", "evidence": [], "prs": [], "gap": "Context only; not started."},
-  {"items": "B17-20", "topic": "Spaces per home, fit and lost homes", "state": "implemented", "basis": "scenario", "evidence": ["assume.parking"], "prs": [344],
-   "gap": "Space costs are placeholders; legal minimums and lost-home refit only partly linked."},
-  {"items": "B21", "topic": "Paid parking take-up and break-even fee", "state": "implemented", "basis": "scenario", "evidence": ["assume.parking"], "prs": [344],
-   "gap": "Share that rents a space is a reader scenario; no take-up evidence."},
-  {"items": "C22-25", "topic": "Form vs. title vs. tenure; matched comparisons", "state": "implemented", "basis": "observed", "evidence": ["sale.house", "sale.small", "sale.condo"], "prs": [345],
-   "gap": "Sales split by house, 2-4 homes, condo only. No attached/townhouse flag, no size or age. Condo sales are too few citywide to summarize."},
-  {"items": "C26-28", "topic": "New-home and garage effects; HOA dues", "state": "implemented", "basis": "observed", "evidence": ["sale.new", "sale.newVsNearby"], "prs": [],
-   "gap": "Measured: new homes sold for about the median older house within half a mile (1.00x, middle half 0.93-1.25x; 46 sales, 31 projects, 12 months). No size, so no premium per sq. ft.; not yet in the price benchmark. Garage effect and dues unsupported."},
-  {"items": "C29-32", "topic": "Permits to deeds; closing pace; unsold homes", "state": "not started", "basis": "unsupported", "evidence": ["sale.new"], "prs": [345],
-   "gap": "New sales are matched to permits, but there are no closing cohorts, pace, or censored unsold homes; only 12 months of sales are kept."},
-  {"items": "D33-36", "topic": "Buyer's monthly cost and income needed", "state": "implemented", "basis": "observed", "evidence": ["buyer.rate", "income"], "prs": [345],
-   "gap": "Insurance, mortgage insurance and dues are placeholders. Income uncertainty not shown."},
-  {"items": "D37-40", "topic": "Market depth: required share of sales", "state": "implemented", "basis": "observed", "evidence": ["sale.house", "sale.condo"], "prs": [345],
-   "gap": "Share of 12 months of nearby sales; no price band, quarters, or sellout window."},
-  {"items": "E41-45", "topic": "Construction by part", "state": "implemented", "basis": "scenario", "evidence": ["assume.build"], "prs": [349],
-   "gap": "Every unit cost is a placeholder reconciled to a $/sq. ft. reference; no Spokane bid evidence."},
-  {"items": "E46-50", "topic": "Circulation, stairs, elevators, accessibility thresholds", "state": "implemented", "basis": "scenario", "evidence": ["assume.build"], "prs": [349],
-   "gap": "Floor use shown; code thresholds not verified."},
-  {"items": "E51-52", "topic": "Escalation and contingency", "state": "not started", "basis": "unsupported", "evidence": [], "prs": [], "gap": "Not started."},
-  {"items": "F53-56", "topic": "Slope, grading, frontage, alley", "state": "implemented", "basis": "mixed", "evidence": ["assume.site"], "prs": [351],
-   "gap": "Ground fall and sidewalk gaps are measured per lot; prices are placeholders; no alley data."},
-  {"items": "F57-60", "topic": "Water and sewer mains; connection and stormwater fees", "state": "implemented", "basis": "mixed", "evidence": ["assume.site"], "prs": [351],
-   "gap": "Distances measured; capacity unknown; fees partly placeholders."},
-  {"items": "F61-64", "topic": "Demolition, flood, cleanup, platting", "state": "implemented", "basis": "mixed", "evidence": ["assume.site"], "prs": [351],
-   "gap": "FEMA flood flag measured; demolition and platting are placeholders; no cleanup records."},
-  {"items": "G65-70", "topic": "Operating costs line by line", "state": "implemented", "basis": "scenario", "evidence": ["assume.operations"], "prs": [348],
-   "gap": "Every line is a placeholder; not reconciled to any Spokane benchmark."},
-  {"items": "G71-75", "topic": "Insurance, reserves, elevators, upkeep", "state": "implemented", "basis": "scenario", "evidence": ["assume.operations"], "prs": [348],
-   "gap": "Placeholders."},
-  {"items": "G76-78", "topic": "Property tax, exemptions, lease-up costs", "state": "implemented", "basis": "mixed", "evidence": ["assume.defaults"], "prs": [],
-   "gap": "One tax rate; MFTE start and expiry modeled; lease-up fixed costs not separated."},
-  {"items": "H79-81", "topic": "Permanent loan sizing (LTV and DSCR)", "state": "implemented", "basis": "scenario", "evidence": ["assume.operations"], "prs": [348],
-   "gap": "Lender terms are a typical scenario."},
-  {"items": "H82-85", "topic": "Refinance gap and monthly equity", "state": "implemented", "basis": "scenario", "evidence": [], "prs": [348],
-   "gap": "Gap computed; peak equity and draws not reported."},
-  {"items": "H86-90", "topic": "Return measures", "state": "implemented", "basis": "scenario", "evidence": ["assume.defaults"], "prs": [],
-   "gap": "Margin, yield on cost, IRR and multiple exist; cap rate is a scenario."},
-  {"items": "I91-94", "topic": "Permit and construction durations; competing deliveries", "state": "calibrated", "basis": "mixed", "evidence": ["time.build.small", "time.build.large", "time.review.small", "time.review.large"], "prs": [347],
-   "gap": "Construction months for duplex to fourplex, townhomes and walk-ups now come from Spokane's permits (10.7 and 16.7 months, censored fit; few 5+ buildings finished, so the Census figure still weighs). Review months recorded, not yet split out of pre-development (design time is undated). Larger types, competing deliveries and delay not yet. Not validated."},
-  {"items": "I95-98", "topic": "Absorption, phasing, closings", "state": "not started", "basis": "scenario", "evidence": ["assume.defaults"], "prs": [],
-   "gap": "Legacy pace placeholders (15 leases, 3 sales a month)."},
-  {"items": "I99-100", "topic": "Delay sensitivity", "state": "not started", "basis": "unsupported", "evidence": [], "prs": [], "gap": "Not started."}
+  {
+   "items": "A1-4",
+   "topic": "Rent by bedroom, size and vintage",
+   "state": "implemented",
+   "basis": "mixed",
+   "evidence": [
+    "rent.0",
+    "rent.1",
+    "rent.2",
+    "rent.3",
+    "rent.zip"
+   ],
+   "prs": [
+    337,
+    340,
+    352,
+    358
+   ],
+   "gap": "Only 1- and 2-bed are measured, for older county stock; studios and 3-beds are HUD-ratio proxies. No new-building rents and no size curve. The ZIP adjustment now compares each ZIP with Spokane County (Zillow county index $1,487 vs. city $1,562), which raised city ZIP benchmarks about 5% (#358). Rents can't be validated: no public rent by home."
+  },
+  {
+   "items": "A5-6",
+   "topic": "Asking vs. effective vs. gross rent; concessions, fees, tenant utilities",
+   "state": "not started",
+   "basis": "unsupported",
+   "evidence": [],
+   "prs": [],
+   "gap": "No free source of concessions or asking rents. Utilities: Owner/Tenants switch exists, rent not adjusted for it."
+  },
+  {
+   "items": "A7-10",
+   "topic": "Unit-mix alternatives, vacancy by group, implied income",
+   "state": "implemented",
+   "basis": "mixed",
+   "evidence": [
+    "rent.1",
+    "rent.2",
+    "income"
+   ],
+   "prs": [
+    340,
+    345
+   ],
+   "gap": "Mixes are reader-picked presets; no joint search with sizes and parking (#329)."
+  },
+  {
+   "items": "B11-13",
+   "topic": "Vehicle availability by tenure",
+   "state": "implemented",
+   "basis": "observed",
+   "evidence": [],
+   "prs": [
+    342,
+    344
+   ],
+   "gap": "Tract B25044 with margins, on the tract layer. No PUMS by bedroom or structure."
+  },
+  {
+   "items": "B14-16",
+   "topic": "Transit, grocery and job access",
+   "state": "not started",
+   "basis": "unsupported",
+   "evidence": [],
+   "prs": [],
+   "gap": "Context only; not started."
+  },
+  {
+   "items": "B17-20",
+   "topic": "Spaces per home, fit and lost homes",
+   "state": "implemented",
+   "basis": "scenario",
+   "evidence": [
+    "assume.parking"
+   ],
+   "prs": [
+    344
+   ],
+   "gap": "Space costs are placeholders; legal minimums and lost-home refit only partly linked."
+  },
+  {
+   "items": "B21",
+   "topic": "Paid parking take-up and break-even fee",
+   "state": "implemented",
+   "basis": "scenario",
+   "evidence": [
+    "assume.parking"
+   ],
+   "prs": [
+    344
+   ],
+   "gap": "Share that rents a space is a reader scenario; no take-up evidence."
+  },
+  {
+   "items": "C22-25",
+   "topic": "Form vs. title vs. tenure; matched comparisons",
+   "state": "validated",
+   "basis": "observed",
+   "evidence": [
+    "sale.house",
+    "sale.small",
+    "sale.condo"
+   ],
+   "prs": [
+    345,
+    358
+   ],
+   "gap": "Validated for houses only: the nearby median of older houses predicted the last 12 months of house sales with a typical error of 15.8%, bias -1.6%, and 49% inside the predicted middle half (3,801 sales; trained on the 12 months before). No attached/townhouse flag, no size or age; condos too few to test.",
+   "checks": [
+    "check.sales"
+   ]
+  },
+  {
+   "items": "C26-28",
+   "topic": "New-home and garage effects; HOA dues",
+   "state": "validated",
+   "basis": "observed",
+   "evidence": [
+    "sale.new",
+    "sale.newVsNearby"
+   ],
+   "prs": [
+    357,
+    358
+   ],
+   "gap": "Validated as 'no measurable new-home premium' for houses on their own lots: the earlier ratio (1.00, from 29 sales) predicted the last 12 months' 47 new-home sales no better than the plain nearby median (8.7% vs 8.8% typical error), so no premium is applied. No size, so not a premium per sq. ft.; garage effect and dues unsupported.",
+   "checks": [
+    "check.newHomes"
+   ]
+  },
+  {
+   "items": "C29-32",
+   "topic": "Permits to deeds; closing pace; unsold homes",
+   "state": "not started",
+   "basis": "unsupported",
+   "evidence": [
+    "sale.new"
+   ],
+   "prs": [
+    345
+   ],
+   "gap": "New sales are matched to permits, but there are no closing cohorts, pace, or censored unsold homes; only 12 months of sales are kept."
+  },
+  {
+   "items": "D33-36",
+   "topic": "Buyer's monthly cost and income needed",
+   "state": "implemented",
+   "basis": "observed",
+   "evidence": [
+    "buyer.rate",
+    "income"
+   ],
+   "prs": [
+    345
+   ],
+   "gap": "Insurance, mortgage insurance and dues are placeholders. Income uncertainty not shown."
+  },
+  {
+   "items": "D37-40",
+   "topic": "Market depth: required share of sales",
+   "state": "implemented",
+   "basis": "observed",
+   "evidence": [
+    "sale.house",
+    "sale.condo"
+   ],
+   "prs": [
+    345
+   ],
+   "gap": "Share of 12 months of nearby sales; no price band, quarters, or sellout window."
+  },
+  {
+   "items": "E41-45",
+   "topic": "Construction by part",
+   "state": "implemented",
+   "basis": "scenario",
+   "evidence": [
+    "assume.build"
+   ],
+   "prs": [
+    349
+   ],
+   "gap": "Every unit cost is a placeholder reconciled to a $/sq. ft. reference; no Spokane bid evidence."
+  },
+  {
+   "items": "E46-50",
+   "topic": "Circulation, stairs, elevators, accessibility thresholds",
+   "state": "implemented",
+   "basis": "scenario",
+   "evidence": [
+    "assume.build"
+   ],
+   "prs": [
+    349
+   ],
+   "gap": "Floor use shown; code thresholds not verified."
+  },
+  {
+   "items": "E51-52",
+   "topic": "Escalation and contingency",
+   "state": "not started",
+   "basis": "unsupported",
+   "evidence": [],
+   "prs": [],
+   "gap": "Not started."
+  },
+  {
+   "items": "F53-56",
+   "topic": "Slope, grading, frontage, alley",
+   "state": "implemented",
+   "basis": "mixed",
+   "evidence": [
+    "assume.site"
+   ],
+   "prs": [
+    351
+   ],
+   "gap": "Ground fall and sidewalk gaps are measured per lot; prices are placeholders; no alley data."
+  },
+  {
+   "items": "F57-60",
+   "topic": "Water and sewer mains; connection and stormwater fees",
+   "state": "implemented",
+   "basis": "mixed",
+   "evidence": [
+    "assume.site"
+   ],
+   "prs": [
+    351
+   ],
+   "gap": "Distances measured; capacity unknown; fees partly placeholders."
+  },
+  {
+   "items": "F61-64",
+   "topic": "Demolition, flood, cleanup, platting",
+   "state": "implemented",
+   "basis": "mixed",
+   "evidence": [
+    "assume.site"
+   ],
+   "prs": [
+    351
+   ],
+   "gap": "FEMA flood flag measured; demolition and platting are placeholders; no cleanup records."
+  },
+  {
+   "items": "G65-70",
+   "topic": "Operating costs line by line",
+   "state": "implemented",
+   "basis": "scenario",
+   "evidence": [
+    "assume.operations"
+   ],
+   "prs": [
+    348
+   ],
+   "gap": "Every line is a placeholder; not reconciled to any Spokane benchmark."
+  },
+  {
+   "items": "G71-75",
+   "topic": "Insurance, reserves, elevators, upkeep",
+   "state": "implemented",
+   "basis": "scenario",
+   "evidence": [
+    "assume.operations"
+   ],
+   "prs": [
+    348
+   ],
+   "gap": "Placeholders."
+  },
+  {
+   "items": "G76-78",
+   "topic": "Property tax, exemptions, lease-up costs",
+   "state": "implemented",
+   "basis": "mixed",
+   "evidence": [
+    "assume.defaults"
+   ],
+   "prs": [],
+   "gap": "One tax rate; MFTE start and expiry modeled; lease-up fixed costs not separated."
+  },
+  {
+   "items": "H79-81",
+   "topic": "Permanent loan sizing (LTV and DSCR)",
+   "state": "implemented",
+   "basis": "scenario",
+   "evidence": [
+    "assume.operations"
+   ],
+   "prs": [
+    348
+   ],
+   "gap": "Lender terms are a typical scenario."
+  },
+  {
+   "items": "H82-85",
+   "topic": "Refinance gap and monthly equity",
+   "state": "implemented",
+   "basis": "scenario",
+   "evidence": [],
+   "prs": [
+    348
+   ],
+   "gap": "Gap computed; peak equity and draws not reported."
+  },
+  {
+   "items": "H86-90",
+   "topic": "Return measures",
+   "state": "implemented",
+   "basis": "scenario",
+   "evidence": [
+    "assume.defaults"
+   ],
+   "prs": [],
+   "gap": "Margin, yield on cost, IRR and multiple exist; cap rate is a scenario."
+  },
+  {
+   "items": "I91-94",
+   "topic": "Permit and construction durations; competing deliveries",
+   "state": "calibrated",
+   "basis": "mixed",
+   "evidence": [
+    "time.build.small",
+    "time.build.large",
+    "time.review.small",
+    "time.review.large"
+   ],
+   "prs": [
+    347
+   ],
+   "gap": "Construction months for duplex to fourplex, townhomes and walk-ups now come from Spokane's permits (10.7 and 16.7 months, censored fit; few 5+ buildings finished, so the Census figure still weighs). Review months recorded, not yet split out of pre-development (design time is undated). Larger types, competing deliveries and delay not yet. Not validated."
+  },
+  {
+   "items": "I95-98",
+   "topic": "Absorption, phasing, closings",
+   "state": "not started",
+   "basis": "scenario",
+   "evidence": [
+    "assume.defaults"
+   ],
+   "prs": [],
+   "gap": "Legacy pace placeholders (15 leases, 3 sales a month)."
+  },
+  {
+   "items": "I99-100",
+   "topic": "Delay sensitivity",
+   "state": "not started",
+   "basis": "unsupported",
+   "evidence": [],
+   "prs": [],
+   "gap": "Not started."
+  }
  ]
 }
