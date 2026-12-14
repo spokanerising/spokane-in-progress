@@ -593,6 +593,48 @@ with sync_playwright() as pw:
         check(not errs, f"{width}px who could buy: {errs}")
         pg.close()
 
+    # Issue 336, step 4: running costs line by line (who pays utilities, each line editable) and the permanent loan.
+    for width in (1280, 390):
+        pg = b.new_page(viewport={"width": width, "height": 900})
+        errs = []
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+        wire(pg, site)
+        pg.goto(SITE + LOT)
+        pg.wait_for_function(READY, timeout=30000)
+        pg.wait_for_selector(".pf__tabs [data-tab=p]")
+        pg.click(".pf__tabs [data-tab=p]")
+        pg.click(".pf__chip[data-type=walk]")
+        pg.click(".pf__seg2 [data-ten=rent]")
+        pg.wait_for_selector(".ops")
+        m0 = pg.evaluate("ProForma._state().model()")
+        o = m0["ops"]
+        txt = pg.text_content("#card .pf")
+        check(abs(sum(v for _, v in o["lines"]) - o["total"]) < 1e-6 and f"${round(o['total'] / 100) * 100:,}" in txt and "One year," in txt, f"{width}px: the lines add up to the total shown: {round(o['total'])} {o['lines']} {txt[txt.find('One year'):txt.find('One year') + 200]}")
+        wsg = dict(o["lines"])["wsg"]
+        pg.click("[data-util=wsg][data-who=tenant]")
+        m1 = pg.evaluate("ProForma._state().model()")
+        check(abs(m0["ops"]["total"] - m1["ops"]["total"] - wsg) < 1e-6 and m1["margin"] > m0["margin"] and m1["a"]["rentHome"] == m0["a"]["rentHome"], f"{width}px: tenants pay water, sewer, and garbage: that line goes, rent stays")
+        pg.click("[data-util=wsg][data-who=owner]")
+        check("wsgBy" not in pg.evaluate("ProForma._state().st.ov"), f"{width}px: owner pays is the default")
+        r = m0["refi"]
+        check(r and abs(r["amount"] - min(r["byValue"], r["byRent"])) < 1 and abs(r["gap"] - max(0, r["balance"] + r["closing"] - r["amount"])) < 1
+              and f"${round(r['gap'] / 1000) * 1000:,}" in txt, f"{width}px: the payoff gap, shown: {r and round(r['gap'])}")
+        pg.click(".pf__acts [data-tab-go=a]")
+        pg.fill("#pf-opMgmt", "10"); pg.dispatch_event("#pf-opMgmt", "change")
+        check(abs(pg.evaluate("ProForma._state().st.ov.opMgmt") - 0.1) < 1e-9, f"{width}px: management is editable in See the math")
+        pg.fill("#pf-permDscr", "1.1"); pg.dispatch_event("#pf-permDscr", "change")
+        check(abs(pg.evaluate("ProForma._state().model().a.permDscr") - 1.1) < 1e-9 and pg.evaluate("ProForma._state().model().refi.byRent") > r["byRent"], f"{width}px: lender coverage is editable, and less coverage lends more")
+        if os.environ.get("SHOTS"):
+            pg.click(".pf__back [data-tab-go]") if pg.locator(".pf__back [data-tab-go]").count() else None
+            pg.click(".pf__tabs [data-tab=p]")
+            pg.locator(".ops").first.screenshot(path=f"/tmp/ops-{width}.png")
+            pg.locator(".ops").nth(1).screenshot(path=f"/tmp/refi-{width}.png")
+        over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+        check(over <= 1, f"{width}px: running costs scroll sideways by {over}px")
+        check(not errs, f"{width}px running costs: {errs}")
+        pg.close()
+
     os.remove(os.path.join(site, "data", "rates.json"))
     os.remove(os.path.join(site, "layers", "impact-fees.geojson"))
     pg = b.new_page(viewport={"width": 1280, "height": 860})

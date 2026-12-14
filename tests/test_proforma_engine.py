@@ -465,6 +465,39 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   check(cs.evidenceKind === "condo" && cs.evidence === null && cs.gap === null && cs.cost.dues === RAW.buyers.condoDues, "condos: no sales nearby, no gap claimed, dues counted");
 }
 
+// Issue 336, step 4: running costs line by line, and the permanent loan that pays off the construction loan.
+{
+  const L = G.lots.b2418, site = Object.assign({ P: L.P }, L.lot, { ll: [-117.3881, 47.6466] });
+  const ctx = { snap: E.snapshot({ proforma: RAW, market: L.market, uw: UW }, "2026-12-14"), site };
+  const W = (units, ov) => E.settle({ type: "walk", tenure: "rent", prog: "market", size: 760, units, floors: 3, ov: ov || {}, park: { per: null, count: null, where: "surface" } }, ctx);
+  const w = W(14), m = E.evaluate(w, ctx), o = m.ops, O = RAW.operations;
+  check(o && o.lines.length >= 8 && close(o.lines.reduce((s, l) => s + l[1], 0), o.total, 1e-6), `running costs: the lines add up ($${Math.round(o && o.total)})`);
+  const line = (mm, id) => (mm.ops.lines.find((l) => l[0] === id) || [id, 0])[1];
+  check(close(line(m, "wsg"), O.wsg * m.units, 1e-9) && close(line(m, "repairs"), O.repairs * m.units, 1e-9) && close(o.reserve, O.reserve * m.units, 1e-9), "water, repairs and reserves are per home");
+  const tw = E.evaluate(W(14, { wsgBy: "tenant", elecBy: "tenant" }), ctx);
+  check(line(tw, "wsg") === 0 && close(line(tw, "elec"), O.elecFixed, 1e-9) && tw.a.rentHome === m.a.rentHome && tw.margin > m.margin, "tenants pay utilities: the lines drop, rent stays, profit rises");
+  const per = (u) => { const x = E.evaluate(W(u), ctx); return (x.ops.total - line(x, "mgmt") - line(x, "ins") - line(x, "land")) / x.units; };
+  check(Math.abs(per(7) - per(6)) < 200, `no cliff between 6 and 7 homes (${Math.round(per(6))}, ${Math.round(per(7))} a home)`);
+  const flat = E.evaluate(W(14, { opex: 5000 }), ctx);
+  check(flat.ops.lines.length === 1 && close(flat.ops.total, 5000 * flat.units, 1e-9), "your own flat cost per home still works");
+  const goal = m.a.margin, mx = E.maxRunCosts(w, ctx, goal);
+  check(mx === null ? E.evaluate(W(14, { opScale: 0 }), ctx).margin < goal : mx.scale >= 0, "the most it can spend on running costs: an answer, or none when even free running misses");
+  const easy = E.maxRunCosts(w, ctx, -0.5);
+  check(easy && Math.abs(E.evaluate(W(14, { opScale: easy.scale }), ctx).margin + 0.5) < 1e-3, `at the most it can spend, profit meets the goal (scale ${easy && easy.scale.toFixed(3)})`);
+  // The issue's lender test: $120,000 net income, 1.25 coverage, an 8% constant, a $2 million value at 70% -> $1.2 million; a $1.35 million balance leaves $150,000 before fees.
+  const most = Math.min(2e6 * 0.7, 120000 / (1.25 * 0.08));
+  check(most === 1.2e6 && 1.35e6 - most === 150000, "the lender test: the rent limit binds at $1.2 million");
+  check(close(E.constant(0.06, 30), 12 * 0.005 / (1 - Math.pow(1.005, -360)), 1e-12), "the loan constant: twelve monthly payments per dollar");
+  const r = m.refi;
+  check(r && close(r.byValue, m.value * O.perm.ltv, 1e-6) && close(r.byRent, r.qual / (O.perm.dscr * r.k), 1e-6) && close(r.most, Math.min(r.byValue, r.byRent), 1e-6), "the permanent loan: the lower of the two limits");
+  check(close(r.gap, Math.max(0, r.balance + r.closing - r.amount), 1e-6) && close(r.closing, O.perm.closing * r.amount, 1e-6) && r.amount <= r.most + 1e-6, `the payoff gap: balance plus closing less the loan ($${Math.round(r.gap)})`);
+  const loose = E.evaluate(W(14, { permDscr: 1.1 }), ctx);
+  check(loose.refi.byRent > r.byRent && loose.refi.gap <= r.gap, "a lender accepting less coverage lends more");
+  const need = E.refiRent(w, ctx);
+  if (r.gap > 0) check(need === null || E.evaluate(W(14, { rentHome: need }), ctx).refi.gap === 0, `the rent that closes the gap closes it ($${need})`);
+  check(E.evaluate(E.settle({ type: "town", tenure: "sell", prog: "market", size: 1400, units: 4, floors: 3, ov: {}, park: { where: "garage1" } }, ctx), ctx).refi == null, "homes for sale: no permanent loan");
+}
+
 console.log(JSON.stringify(out));
 """
 

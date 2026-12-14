@@ -679,6 +679,7 @@
             : slider("ov.parkSale", "Parking adds to each sale", usd(a.parkSale), 0, 80000, 1000, a.parkSale, a.parkSale ? "a home" : "a home, until you know")) : ""}
         </div>
         ${parkMoney(m)}
+        ${opsHtml(m)}
         ${whatIfHtml(m)}
       </section>
       ${cmpH}
@@ -687,10 +688,70 @@
         <div class="pf__tlbar" aria-hidden="true">${tl.map(([, v, c]) => `<i class="pf__tl pf__tl--${c}" style="width:${(v / span * 100).toFixed(2)}%"></i>`).join("")}</div>
         <p class="pf__key">${tl.map(([l, v, c]) => `<span><i class="pf__tl--${c}"></i>${l}, ${c === "hold" ? `${m.holdYrs} years` : `${v} months`}</span>`).join("")}</p>
         <p class="pf__ret">${ret}${sale}</p>
+        ${refiHtml(m)}
         ${rent ? `<div class="pf__sliders">${slider("ov.hold", "Sell after", `${m.holdYrs} years`, 3, 15, 1, m.holdYrs, "changes the investors’ return, not the verdict")}</div>` : ""}
       </section>
       <div class="pf__acts"><button type="button" class="pf__btn" data-pin>Pin to compare</button><button type="button" class="pf__link" data-tab-go="a">${nOv ? `See the math (${nOv} of your own ${nOv === 1 ? "number" : "numbers"})` : "See the math"}</button><button type="button" class="pf__link" data-tab-go="f">Find something better</button>${PINS.length ? `<button type="button" class="pf__link" data-tab-go="c">Compare ${PINS.length} pinned</button>` : ""}</div>
       <p class="atlas__fine">A rough, beta estimate for curious readers, not financial advice or an appraisal. Several inputs are placeholders until local figures arrive; each is labeled in Your numbers.</p>`;
+  }
+
+  // ---- Running costs and the permanent loan (issue 336, step 4) ----------------------------------------
+  const EST = `<span class="ops__est">Estimate</span>`;
+  const usdH = (v) => `$${n0(Math.round(v / 100) * 100)}`;   // running costs to the nearest $100, as on a budget
+  function opsHtml(m) {
+    if (!m.rent || !m.ops || !D.operations) return "";
+    const a = m.a, o = m.ops, n = m.units, flat = st.ov.opex != null;
+    const tagOf = (...ks) => (ks.some((k) => k in st.ov) ? `<span class="ops__mine">Yours</span>` : EST);
+    const L = Object.fromEntries(o.lines);
+    const label = {
+      mgmt: `Management, ${pct(a.opMgmt)} of rent collected${tagOf("opMgmt").replace(EST, "")}`,
+      wsg: `Water, sewer, and garbage, $${n0(a.opWsg / 12)} a home a month${tagOf("opWsg")}`,
+      repairs: `Repairs and upkeep, $${n0(a.opRepairs)} a home${tagOf("opRepairs")}`,
+      turn: `Turnover: ${n0(a.opTurnRate * 10)} in 10 homes a year at $${n0(a.opTurnCost)} each${tagOf("opTurnRate", "opTurnCost")}`,
+      ins: `Insurance, ${pct(a.opIns, 2)} of what it would cost to rebuild${tagOf("opIns")}`,
+      elec: a.elecBy === "tenant" ? `Common electricity for halls and outside lights${tagOf("opElecFixed")}` : `Common electricity: $${n0(a.opElecFixed)} plus $${n0(a.opElecHome)} a home${tagOf("opElecFixed", "opElecHome")}`,
+      admin: `Accounting and legal${tagOf("opAdmin")}`,
+      land: `Landscaping and snow, by open area${tagOf("opLand")}`,
+    };
+    const mfte = st.prog === "mfte12" || st.prog === "mfte8";
+    const taxAmt = mfte ? m.land * a.tax : m.value * a.tax;
+    const rows = flat ? `<tr><td>Your figure, $${n0(a.opex)} a home</td><td>${usdH(o.total)}</td></tr>`
+      : o.lines.filter(([k]) => !(k === "wsg" && a.wsgBy === "tenant")).map(([k, v]) => `<tr><td>${label[k]}</td><td>${usdH(v)}</td></tr>`).join("");
+    const sw = (k, lab) => `<div class="pk__row"><span class="pk__lab" id="ops-${k}">${lab}</span><div class="pf__seg2" role="group" aria-labelledby="ops-${k}">${["owner", "tenant"].map((w) => `<button type="button" data-util="${k}" data-who="${w}" aria-pressed="${(a[k + "By"] || "owner") === w}">${w === "owner" ? "Owner pays" : "Tenants pay"}</button>`).join("")}</div></div>`;
+    const most = flat ? null : E.maxRunCosts(st, ctx(), a.margin);
+    return `<div class="ops"><p class="by__lab">Running costs</p>
+      <p class="by__say">Running costs for ${n0(n)} ${n === 1 ? "home" : "homes"} come to about <strong>${usdH(o.total)} a year</strong>, ${usd(o.total / n)} a home, before property tax.</p>
+      ${flat ? "" : sw("wsg", "Water, sewer, and garbage") + sw("elec", "Electricity in each home")}
+      <p class="by__lab">One year, ${n0(n)} ${n === 1 ? "home" : "homes"}</p>
+      <table class="by__kv"><tbody>${rows}
+        <tr class="is-tot"><td>Running costs</td><td>${usdH(o.total)}</td></tr>
+        <tr><td>Property tax, ${pct(a.tax, 2)} of ${mfte ? "the land’s value while MFTE lasts" : "value"}</td><td>${usdH(taxAmt)}</td></tr>
+        ${o.reserve ? `<tr><td>Set aside for replacements, $${n0(a.opReserve)} a home <span class="pf__mut">(after net income, as lenders count it)</span>${tagOf("opReserve")}</td><td>${usdH(o.reserve)}</td></tr>` : ""}
+      </tbody></table>
+      ${flat ? "" : `<div class="by__box"><p>${most == null ? `<strong>The most it could spend</strong> on running costs and still meet your ${pct(a.margin)} target: none. Even at zero it falls short, so rents, not running costs, decide this one.`
+        : `<strong>The most it could spend</strong> on running costs and still meet your ${pct(a.margin)} target: about <strong>${usd(Math.round(most.total / 100) * 100)} a year</strong>${most.scale >= 4 ? " or more" : ""}, ${usd(most.total / n)} a home.`}</p>
+        <p>Each “Estimate” is a placeholder until local figures arrive; change it in See the math.</p></div>`}
+    </div>`;
+  }
+  function refiHtml(m) {
+    const r = m.refi;
+    if (!m.rent || !r) return "";
+    const a = m.a, k = (v) => `$${n0(Math.round(v / 1000) * 1000)}`;
+    const lead = r.gap > 0 ? `When the building is full, a permanent loan pays off the construction loan. That loan is limited by the rent, not just the value: here it covers <strong>${k(r.amount)}</strong> of a <strong>${k(r.balance)}</strong> balance, so investors must add about <strong>${k(Math.round(r.gap / 1000) * 1000)}</strong> more.`
+      : `When the building is full, a permanent loan of <strong>${k(r.amount)}</strong> pays off the whole construction loan.`;
+    const need = r.gap > 0 ? E.refiRent(st, ctx()) : null;
+    const ltvGap = r.byValue < r.balance ? r.balance + a.permClose * r.byValue - r.byValue : 0;
+    const close = r.gap > 0 ? `<p class="by__lab">What would close the gap</p><p class="by__say">${need ? `Rents of about <strong>$${n0(need)}</strong> a month would close it${ltvGap > 0 ? ", since they raise both limits" : ""}.` : "No rent we tested closes it."}${ltvGap > 0 ? ` A cheaper loan alone wouldn’t: the ${pct(a.permLtv)}-of-value limit would still leave about <strong>${k(Math.round(ltvGap / 1000) * 1000)}</strong> to find.` : r.byRent < r.byValue ? " So would a cheaper loan or a lender accepting less coverage." : ""} A lender’s terms here are a typical scenario, not a loan offer.</p>` : "";
+    return `<div class="ops"><p class="by__lab">Paying off the construction loan</p><p class="by__say">${lead}</p>
+      <table class="by__kv ops__wf"><tbody>
+        <tr><td>Construction loan when full<em>${pct(a.ltc)} of cost, plus interest while building and leasing</em></td><td>${k(r.balance)}</td></tr>
+        <tr><td>Permanent loan, by value<em>${pct(a.permLtv)} of ${k(m.value)}</em></td><td${r.byValue > r.byRent ? ` class="pf__mut"` : ""}>${k(r.byValue)}</td></tr>
+        <tr><td>Permanent loan, by rent<em>net income ${k(Math.round(r.qual / 1000) * 1000)}${m.ops && m.ops.reserve ? " after reserves" : ""} covers payments ${+a.permDscr.toFixed(2)} times, at ${pct(a.perm, 2)} over ${a.permYears} years</em></td><td${r.byRent >= r.byValue ? ` class="pf__mut"` : ""}>${k(r.byRent)}</td></tr>
+        <tr><td>Closing costs, ${pct(a.permClose, 1)}</td><td>${k(r.closing)}</td></tr>
+        <tr class="is-tot"><td>Cash investors add at payoff</td><td>${k(r.gap)}</td></tr></tbody></table>
+      ${close}${tag("lender")}
+      ${r.gap > 0 && m.margin >= 0 ? `<div class="by__box"><p><strong>A design can pencil and still need more cash.</strong> Profit on cost compares value with cost; the payoff gap is about how much a lender will lend on the rent.</p></div>` : ""}
+    </div>`;
   }
 
   // ---- Who could buy (issue 336, step 3): nearby sales, the price or rent needed, and who could pay it ----
@@ -824,15 +885,20 @@
     ["Townhome lots", [["platCost", "Unit lot subdivision", "$", 500, "platCost", "sell"], ["platMonths", "Months it adds", "months", 1, "platMonths", "sell"]]],
     ["Washington condo law", [["condoSetup", "Condo papers and association setup", "$", 1000, "condoSetup", "sell"], ["enclosure", "Building-enclosure inspection, if required", "$", 1000, "enclosure"],
       ["quote", "Warranty or liability insurance quote", "$", 1000, "quote", "sell"]]],
-    ["Financing", [["ltc", "Loan, share of cost", "%", 1, "ltc"], ["rate", "Construction loan rate", "%", 0.05, "rate"], ["perm", "Long-term loan rate", "%", 0.05, "perm", "rent"]]],
+    ["Running costs", [["opMgmt", "Management", "% of rent collected", 0.5, "ops", "rent"], ["opWsg", "Water, sewer, and garbage, if the owner pays", "$ a home a year", 10, "ops", "rent"],
+      ["opRepairs", "Repairs and upkeep", "$ a home a year", 10, "ops", "rent"], ["opTurnRate", "Homes turning over", "% a year", 1, "ops", "rent"], ["opTurnCost", "Cost of each turnover", "$", 50, "ops", "rent"],
+      ["opIns", "Insurance", "% of rebuilding cost", 0.01, "ops", "rent"], ["opElecFixed", "Common electricity", "$ a year", 50, "ops", "rent"], ["opElecHome", "Electricity, if the owner pays", "$ a home a year", 10, "ops", "rent"],
+      ["opAdmin", "Accounting and legal", "$ a year", 50, "ops", "rent"], ["opLand", "Landscaping and snow", "$ a sq. ft. of open land", 0.05, "ops", "rent"], ["opReserve", "Reserves for replacements", "$ a home a year", 10, "ops", "rent"]]],
+    ["Financing", [["ltc", "Loan, share of cost", "%", 1, "ltc"], ["rate", "Construction loan rate", "%", 0.05, "rate"], ["perm", "Long-term loan rate", "%", 0.05, "perm", "rent"],
+      ["permLtv", "Long-term loan, most of value", "%", 1, "lender", "rent"], ["permDscr", "Income must cover payments", "times", 0.05, "lender", "rent"], ["permClose", "Long-term loan closing costs", "%", 0.1, "lender", "rent"]]],
     ["Timeline and return", [["predev", "Design and permits", "months", 1, "predev"], ["build", "Construction", "months", 1, "time"], ["lease", "Lease-up or sales", "months", 1, "lease"],
       ["hold", "Sell after", "years", 1, "hold", "rent"], ["growth", "Rent growth", "% a year", 0.1, "growth", "rent"], ["exit", "Cap rate rise by the sale", "points", 0.05, "exit", "rent"], ["margin", "Profit needed", "% of cost", 0.5, "margin"]]],
   ];
-  const isPct = (k) => ["creditPrice", "bondCost", "retailVac", "closeRate", "salesTax", "soft", "vac", "tax", "cap", "sellCost", "ltc", "rate", "perm", "growth", "exit", "margin"].includes(k);
+  const isPct = (k) => ["opMgmt", "opTurnRate", "opIns", "permLtv", "permClose", "creditPrice", "bondCost", "retailVac", "closeRate", "salesTax", "soft", "vac", "tax", "cap", "sellCost", "ltc", "rate", "perm", "growth", "exit", "margin"].includes(k);
   function advHtml() {
     settle();
     const b = bounds(), d = defaults(), a = A(), m = model(), rent = m.rent;
-    const show = (k, v) => isPct(k) ? +(v * 100).toFixed(2) : Math.round(v);
+    const show = (k, v) => isPct(k) ? +(v * 100).toFixed(2) : k === "permDscr" || k === "opLand" ? +v.toFixed(2) : Math.round(v);
     const fmt = (k, unit, v) => k === "creditPrice" ? `${show(k, v)}¢` : isPct(k) ? `${show(k, v)}%` : unit.startsWith("$") ? `$${n0(v)}` : n0(v);
     const row = ([k, label, unit, step, src, only]) => {
       if (only && only !== st.tenure) return "";
@@ -843,6 +909,7 @@
       }
       if (k === "land" && lot.B) { label = lot.mode === "own" ? "What the property would sell for" : "Price of the whole property"; src = "price"; }
       if (k === "empty" && lot.mode === "keep") return "";
+      if (k === "opex" && D.operations && !("opex" in st.ov)) return "";   // line by line now (Running costs); a figure you typed before still shows
       const mine = k in st.ov;
       return `<tr class="${mine ? "is-mine" : ""}"><th scope="row"><label for="pf-${k}">${label}</label></th><td><span class="pf__inw"><input class="pf__in" id="pf-${k}" type="number" inputmode="decimal" data-ov="${k}" value="${show(k, a[k])}" step="${step}"><span class="pf__u">${unit}</span></span>
         ${mine ? `<span class="pf__src"><b class="pf__tier pf__tier--mine">Yours</b> Ours is ${fmt(k, unit, d[k])}. <button type="button" class="pf__link" data-reset="${k}">Undo</button></span>` : tag(src)}</td></tr>`;
@@ -930,6 +997,7 @@
       if (x.dataset.pmode === "count" && st.park.count == null) park({ count: k.want, per: null });
       if (x.dataset.pmode === "per" && st.park.count != null) park({ per: st.units ? Math.round(st.park.count / st.units * 100) / 100 : 0, count: null });
     }));
+    body.querySelectorAll("[data-util]").forEach((x) => x.addEventListener("click", () => { const k = `${x.dataset.util}By`; if (x.dataset.who === "owner") delete st.ov[k]; else st.ov[k] = "tenant"; draw(); }));
     body.querySelectorAll("[data-bdown]").forEach((x) => x.addEventListener("click", () => { BDOWN = Number(x.dataset.bdown); draw(); }));
     body.querySelectorAll("[data-ppaid]").forEach((x) => x.addEventListener("click", () => { if (x.dataset.ppaid === "1") { if (st.ov.parkFee === 0) delete st.ov.parkFee; if (!(E.assumptions(st, ctx()).parkFee > 0)) st.ov.parkFee = D.parking.fee || 60; } else st.ov.parkFee = 0; draw(); }));
     body.querySelectorAll("[data-ptake]").forEach((x) => x.addEventListener("click", () => { const v = Number(x.dataset.ptake); if (v === 1) delete st.ov.parkTake; else st.ov.parkTake = v; draw(); }));
