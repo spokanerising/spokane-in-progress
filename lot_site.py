@@ -35,7 +35,7 @@ STEP_M = 2.0            # sample the frontage every 2 m
 OUT_M = 4.0             # a sidewalk sits a few metres past the lot line, in the street's right of way
 NEAR_M = 6.0            # a missing-sidewalk line this close to a sample covers it
 FLOODPLAIN = ("A", "AE", "AH", "AO", "AR", "A99", "V", "VE")
-BATCH = 2000            # ground points a request (3DEP answers 500 in about 9 s, Dec 14, 2026)
+BATCH = 500             # ground points a request (3DEP answers 500 in about 9 s; 2,000 at a time lost half the city, Dec 14, 2026)
 
 
 def seg_dist(p, a, b):
@@ -150,8 +150,9 @@ def five(ring, centre, inside):
     return [p for p in pts if p is centre or inside(p, ring)]
 
 
-def sample(points, post=None, tries=3):
-    """Ground heights (metres) for lng/lat points from 3DEP, in order; None where it has none."""
+def sample(points, post=None, tries=3, soft=False):
+    """Ground heights (metres) for lng/lat points from 3DEP, in order; None where it has none.
+    If every try fails: all None, or None itself when soft (so the caller can ask again later)."""
     def ask(body):
         req = urllib.request.Request(GROUND, data=urllib.parse.urlencode(body).encode(), headers=UA)
         with urllib.request.urlopen(req, timeout=120) as r:
@@ -172,7 +173,7 @@ def sample(points, post=None, tries=3):
             return out
         except (OSError, ValueError, KeyError):
             time.sleep(10 * (t + 1))
-    return [None] * len(points)
+    return None if soft else [None] * len(points)
 
 
 def ground(lots, to_deg, inside, post=None, workers=4):
@@ -184,7 +185,15 @@ def ground(lots, to_deg, inside, post=None, workers=4):
             owner.append(i)
     batches = [pts[k:k + BATCH] for k in range(0, len(pts), BATCH)]
     with ThreadPoolExecutor(workers) as pool:
-        heights = [h for got in pool.map(lambda b: sample(b, post), batches) for h in got]
+        got = list(pool.map(lambda b: sample(b, post, soft=True), batches))
+    late = [k for k, g in enumerate(got) if g is None]
+    for k in late:   # the service turned some away: ask again one at a time, more patiently
+        time.sleep(5)
+        got[k] = sample(batches[k], post, tries=4, soft=True)
+    lost = sum(1 for g in got if g is None)
+    if late:
+        print(f"lot_site: {len(late)} of {len(batches)} height requests asked twice, {lost} still failed", flush=True)
+    heights = [h for k, g in enumerate(got) for h in (g or [None] * len(batches[k]))]
     by = {}
     for i, h in zip(owner, heights):
         if h is not None:
