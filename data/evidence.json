@@ -194,6 +194,25 @@
    "value": 465000,
    "what": "Sales of homes we matched to a permit since 2021"
   },
+  "sale.newVsNearby": {
+   "fits": "new homes (matched to a permit since 2021) sold as houses on their own lots, against older houses nearby",
+   "geo": "City of Spokane",
+   "hi": 1.25,
+   "lo": 0.93,
+   "n": 46,
+   "notFor": "a premium per sq. ft.: county records carry no size, and many new homes are smaller than the houses around them",
+   "observed": "2026-12-09",
+   "projects": 31,
+   "source": "Spokane County Assessor, OpenData/Property sales layers",
+   "span": [
+    "2025-12-14",
+    "2026-12-09"
+   ],
+   "status": "observed",
+   "unit": "ratio",
+   "value": 1.0,
+   "what": "New homes' sale price over the median older house sold within half a mile"
+  },
   "sale.small": {
    "geo": "City of Spokane and its edge",
    "hi": 494000,
@@ -210,6 +229,70 @@
    "unit": "dollars",
    "value": 392000,
    "what": "Two to four homes on a lot, sold"
+  },
+  "time.build.large": {
+   "census": 21.2,
+   "finished": 7,
+   "fits": "buildings of 5+ homes; few large buildings have finished, so the Census national figure still weighs on it",
+   "geo": "City of Spokane",
+   "hi": 21.0,
+   "lo": 13.7,
+   "n": 84,
+   "notFor": "a guarantee for any one project; the range is the uncertainty in the median, not in a project",
+   "observed": "2026-12-14",
+   "projects": 24,
+   "source": "Spokane in Progress delivery forecast (forecast.py): the city's building permits since 2024",
+   "status": "observed",
+   "unit": "months",
+   "value": 16.7,
+   "what": "Construction months, permit issue to final inspection, buildings of 5+ homes"
+  },
+  "time.build.small": {
+   "census": 14.9,
+   "finished": 32,
+   "fits": "buildings of 2-4 homes; few large buildings have finished, so the Census national figure still weighs on it",
+   "geo": "City of Spokane",
+   "hi": 12.1,
+   "lo": 9.4,
+   "n": 55,
+   "notFor": "a guarantee for any one project; the range is the uncertainty in the median, not in a project",
+   "observed": "2026-12-14",
+   "projects": 54,
+   "source": "Spokane in Progress delivery forecast (forecast.py): the city's building permits since 2024",
+   "status": "observed",
+   "unit": "months",
+   "value": 10.7,
+   "what": "Construction months, permit issue to final inspection, buildings of 2-4 homes"
+  },
+  "time.review.large": {
+   "geo": "City of Spokane",
+   "hi": 7.7,
+   "issued": 0.756,
+   "lo": 4.3,
+   "n": 118,
+   "notFor": "design and land-use time before filing, which no public record dates",
+   "observed": "2026-12-14",
+   "projects": 38,
+   "source": "Spokane in Progress delivery forecast (forecast.py): the city's building permits since 2024",
+   "status": "observed",
+   "unit": "months",
+   "value": 5.7,
+   "what": "Permit review months, filing to issue, buildings of 5+ homes"
+  },
+  "time.review.small": {
+   "geo": "City of Spokane",
+   "hi": 3.4,
+   "issued": 0.718,
+   "lo": 2.3,
+   "n": 80,
+   "notFor": "design and land-use time before filing, which no public record dates",
+   "observed": "2026-12-14",
+   "projects": 79,
+   "source": "Spokane in Progress delivery forecast (forecast.py): the city's building permits since 2024",
+   "status": "observed",
+   "unit": "months",
+   "value": 2.8,
+   "what": "Permit review months, filing to issue, buildings of 2-4 homes"
   }
  },
  "version": 1
