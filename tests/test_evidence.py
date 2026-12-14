@@ -13,7 +13,7 @@ def check(cond, msg):
     assert cond, msg
     ok += 1
 
-F = dict(uw=os.path.join(HERE, "uw-rents.json"), sales=os.path.join(HERE, "sales.json"), buyers=os.path.join(HERE, "buyers.json"), forecast=os.path.join(HERE, "forecast.json"), history="/nonexistent")
+F = dict(uw=os.path.join(HERE, "uw-rents.json"), sales=os.path.join(HERE, "sales.json"), buyers=os.path.join(HERE, "buyers.json"), forecast=os.path.join(HERE, "forecast.json"), history="/nonexistent", performance="/nonexistent")
 E = ev.build(date(2026, 12, 14), F)
 I = E["items"]
 reg = json.load(open(os.path.join(REPO, "proforma", "register.json")))
@@ -85,9 +85,22 @@ check(early["check.sales"]["status"] == "unsupported", "no year before the holdo
 check(all(v["status"] == "scenario" for k, v in I.items() if k.startswith("assume.")) and "assume.operations" in I, "placeholders are scenarios")
 
 # Missing files: unsupported, and nothing invented.
-none = ev.build(date(2026, 12, 14), dict(uw="/nonexistent", sales="/nonexistent", buyers="/nonexistent", market="/nonexistent", forecast="/nonexistent", history="/nonexistent"))["items"]
+none = ev.build(date(2026, 12, 14), dict(uw="/nonexistent", sales="/nonexistent", buyers="/nonexistent", market="/nonexistent", forecast="/nonexistent", history="/nonexistent", performance="/nonexistent"))["items"]
 check(none["time.build.small"]["status"] == "unsupported" and "sale.newVsNearby" not in none, "no forecast or sales: nothing claimed")
 check(none["rent.1"]["status"] == "unsupported" and none["rent.3"]["status"] == "unsupported" and "value" not in none["rent.1"], "no survey: unsupported")
+check(none["odds.built.small"]["status"] == "unsupported" and "value" not in none["odds.built.large"], "no performance file: unsupported")
+
+# Odds of getting built, from the performance model: observed with enough projects, proxy when thin.
+perf = {"asOf": "2026-12-14", "source": "x", "outcomes": {"rates": {
+    "2-4": {"years": [2020, 2023], "projects": 35, "homes": 99, "share": {"built": 0.54, "dead": 0.43}, "thin": False},
+    "5+": {"years": [2020, 2023], "projects": 12, "homes": 400, "share": {"built": 0.7, "dead": 0.3}, "thin": True}}}}
+pp = os.path.join(os.environ.get("TMPDIR", "/tmp"), f"perf-{os.getpid()}.json")
+json.dump(perf, open(pp, "w"))
+O = ev.build(date(2026, 12, 14), dict(F, performance=pp))["items"]
+os.remove(pp)
+check(O["odds.built.small"]["status"] == "observed" and O["odds.built.small"]["value"] == 0.54 and O["odds.built.small"]["n"] == 35, "odds built: observed")
+check(O["odds.built.large"]["status"] == "proxy" and O["odds.built.large"]["dropped"] == 0.3, "thin odds: proxy, not observed")
+check(not ev.check({"items": O}, None), "odds items pass the checks")
 check(none["buyer.rate"]["status"] == "unsupported" and none["rent.zip"]["status"] == "unsupported", "no buyers or Zillow file: unsupported")
 
 # check() catches bad items and register rows that name missing evidence.
