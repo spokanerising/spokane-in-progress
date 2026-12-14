@@ -13,7 +13,7 @@ def check(cond, msg):
     assert cond, msg
     ok += 1
 
-F = dict(uw=os.path.join(HERE, "uw-rents.json"), sales=os.path.join(HERE, "sales.json"), buyers=os.path.join(HERE, "buyers.json"))
+F = dict(uw=os.path.join(HERE, "uw-rents.json"), sales=os.path.join(HERE, "sales.json"), buyers=os.path.join(HERE, "buyers.json"), forecast=os.path.join(HERE, "forecast.json"))
 E = ev.build(date(2026, 12, 14), F)
 I = E["items"]
 reg = json.load(open(os.path.join(REPO, "proforma", "register.json")))
@@ -37,11 +37,31 @@ h = I["sale.house"]
 check(h["status"] == "observed" and h["lo"] <= h["value"] <= h["hi"] and isinstance(h["value"], int), "houses: median inside the middle half, whole dollars")
 check("premium" in I["sale.new"]["notFor"], "new-home sales don't claim a premium")
 
+# Timing from Spokane's own permits (the delivery forecast's fit), with its range and how many finished.
+FC = json.load(open(F["forecast"]))["fit"]
+t = I["time.build.large"]
+check(t["status"] == "observed" and t["value"] == FC["5+"]["build"]["medianMonths"] and t["lo"] <= t["value"] <= t["hi"] and t["finished"] == FC["5+"]["finished"], "construction months for 5+ homes, with finishes counted")
+check(I["time.review.small"]["value"] == FC["2-4"]["review"]["medianMonths"] and "design" in I["time.review.small"]["notFor"], "permit review is not design time")
+
+# New homes against older houses nearby: one vote per project, and no claim per sq. ft.
+def fake(projects, per=1):
+    rows = []
+    for k in range(projects):
+        y = 47.66 + 0.02 * k   # 1.4 miles apart: each project has its own neighbors
+        rows += [[-117.40 + i * 1e-4, y, 300000, "h", "2026-01-01", 0] for i in range(6)]
+        rows += [[-117.40, y, 330000 if k else 900000, "h", "2026-02-01", 1]] * (per if k == 0 else 1)
+    return {"source": "x", "from": "2025-12-01", "to": "2026-12-01", "sales": rows}
+x = ev.new_vs_nearby(fake(10, per=30))["sale.newVsNearby"]
+check(x["status"] == "observed" and x["n"] == 39 and x["projects"] == 10 and abs(x["value"] - 1.1) < 0.01, f"30 sales of one project are one vote ({x.get('value')}, {x['projects']})")
+check("per sq. ft." in x["notFor"], "no claim per sq. ft.")
+check(ev.new_vs_nearby(fake(3))["sale.newVsNearby"]["status"] == "unsupported", "too few projects: unsupported")
+
 # Our own placeholders are scenarios, never evidence.
 check(all(v["status"] == "scenario" for k, v in I.items() if k.startswith("assume.")) and "assume.operations" in I, "placeholders are scenarios")
 
 # Missing files: unsupported, and nothing invented.
-none = ev.build(date(2026, 12, 14), dict(uw="/nonexistent", sales="/nonexistent", buyers="/nonexistent", market="/nonexistent"))["items"]
+none = ev.build(date(2026, 12, 14), dict(uw="/nonexistent", sales="/nonexistent", buyers="/nonexistent", market="/nonexistent", forecast="/nonexistent"))["items"]
+check(none["time.build.small"]["status"] == "unsupported" and "sale.newVsNearby" not in none, "no forecast or sales: nothing claimed")
 check(none["rent.1"]["status"] == "unsupported" and none["rent.3"]["status"] == "unsupported" and "value" not in none["rent.1"], "no survey: unsupported")
 check(none["buyer.rate"]["status"] == "unsupported" and none["rent.zip"]["status"] == "unsupported", "no buyers or Zillow file: unsupported")
 
@@ -57,6 +77,7 @@ for r in reg["rows"]:
     check(m, r["items"])
     seen += range(int(m[1]), int(m[2] or m[1]) + 1)
 check(sorted(seen) == list(range(1, 101)), f"items 1 to 100, once each ({len(seen)})")
-check(not any(r["state"] in ("calibrated", "validated") for r in reg["rows"]), "nothing claims calibrated or validated yet")
+check(not any(r["state"] == "validated" for r in reg["rows"]), "nothing claims validated yet")
+check(all(any(I.get(e, {}).get("status") == "observed" for e in r["evidence"]) for r in reg["rows"] if r["state"] == "calibrated"), "a calibrated row names observed evidence")
 
 print(f"test_evidence: {ok} checks passed")

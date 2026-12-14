@@ -484,7 +484,14 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
     check(a.id === `rent.${b}` && (b === 1 || b === 2 ? a.kind === "uw" : a.kind === "proxy"), `${b} beds: ${a.kind}, ${a.id}`);
   }
   const sc = E.settle({ type: "walk", tenure: "rent", prog: "market", size: 760, units: 12, floors: 3, ov: {}, park: { per: null, count: null, where: "surface" } }, withEv);
-  check(close(E.evaluate(sc, withEv).margin, E.evaluate(sc, noEv).margin, 1e-9), "the same margin with or without the evidence file");
+  const rentsOnly = { snap: E.snapshot({ proforma: RAW, market: L.market, uw: UW, evidence: { version: 1, items: Object.fromEntries(Object.entries(EV.items).filter(([k]) => !k.startsWith("time."))) } }, "2026-12-14"), site };
+  check(close(E.evaluate(sc, rentsOnly).margin, E.evaluate(sc, noEv).margin, 1e-9), "rents: the same margin with or without the evidence file");
+  // Construction months: Spokane's own medians where a type matches what was measured; placeholders elsewhere.
+  const T = (id) => RAW.types.find((t) => t.id === id);
+  check(E.buildMonths("walk", withEv).months === EV.items["time.build.large"].value && E.buildMonths("four", withEv).id === "time.build.small" && E.buildMonths("town", withEv).kind === "observed",
+    `walk-ups ${E.buildMonths("walk", withEv).months} months, fourplexes and townhomes from buildings of 2-4`);
+  check(E.buildMonths("mid", withEv).months === T("mid").build && E.buildMonths("mid", withEv).kind === "scenario" && E.buildMonths("walk", noEv).months === T("walk").build, "mid-rises, and anything without the file, keep the placeholder");
+  check(E.assumptions(sc, withEv).build === Math.round(EV.items["time.build.large"].value) && E.assumptions(Object.assign({}, sc, { ov: { build: 30 } }), withEv).build === 30, "the model uses it; a reader's months still win");
   const legacy = { snap: E.snapshot({ proforma: RAW, market: L.market }, "2026-12-14"), site };
   check(E.resolveRent(1, legacy).kind === "est" && E.resolveRent(1, legacy).id === "assume.rentPerSqFt750", "no survey, no evidence: the old placeholder, named as one");
   const bad = { snap: E.snapshot({ proforma: RAW, market: L.market, evidence: { version: 1, items: { "rent.1": { status: "unsupported" }, "rent.2": { status: "unsupported" } } } }, "2026-12-14"), site };
@@ -611,7 +618,7 @@ with tempfile.TemporaryDirectory() as d:
     open(path, "w").write(JS)
     fx = lambda n: os.path.join(HERE, "fixtures", n)
     evp = os.path.join(d, "evidence.json")   # evidence.py's file, built from the same fixtures
-    json.dump(evidence.build(date(2026, 12, 14), dict(uw=fx("uw-rents.json"), sales=fx("sales.json"), buyers=fx("buyers.json"))), open(evp, "w"))
+    json.dump(evidence.build(date(2026, 12, 14), dict(uw=fx("uw-rents.json"), sales=fx("sales.json"), buyers=fx("buyers.json"), forecast=fx("forecast.json"))), open(evp, "w"))
     r = subprocess.run(["node", path, ENGINE, GOLDEN, DATA, fx("uw-rents.json"), fx("sales.json"), fx("buyers.json"), evp], capture_output=True, text=True)
 if r.returncode:
     raise AssertionError(r.stderr)
