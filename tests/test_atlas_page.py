@@ -542,11 +542,17 @@ with sync_playwright() as pw:
         # Part 4: tax credits priced from the bond program; Parking 2 People only when the reader ticks the box.
         pg.click(".pf__chip[data-type=pod]")
         pg.click("[data-ten=rent]")
-        check("p2p" not in pg.eval_on_selector("select[data-prog]", "s => [...s.options].map(o => o.value)"), f"{width}px: no Parking 2 People until ticked")
-        pg.check("[data-p2p]")
+        check(pg.is_visible(".pf__inc") and not pg.is_checked("input[data-inc=p2p]"), f"{width}px: an Incentives section, no Parking 2 People until ticked")
+        pg.check("input[data-inc=p2p]")
         st, m = pg.evaluate("ProForma._state().st"), pg.evaluate("ProForma._state().model()")
-        check(st["prog"] == "p2p" and m["stax"] == 0 and m["cond"] == "p2p" and m["setAside"] >= m["units"] / 2, f"{width}px: Parking 2 People: no sales tax on the homes, half set aside")
-        pg.select_option("select[data-prog]", "lihtc")
+        check("p2p" in st["prog"].split("+") and m["stax"] == 0 and m["cond"] == "p2p" and m["setAside"] >= m["units"] / 2, f"{width}px: Parking 2 People: no sales tax on the homes, half set aside")
+        check("115% of median income" in pg.text_content(".pf__inc"), f"{width}px: the 115% limit is named")
+        if not pg.is_disabled("input[data-inc=mfte]"):
+            pg.check("input[data-inc=mfte]")
+            st, m = pg.evaluate("ProForma._state().st"), pg.evaluate("ProForma._state().model()")
+            check(st["prog"] in ("mfte12+p2p", "mfte8+p2p") and "Together" in pg.text_content(".inc__tog") and m["setAside"] <= m["units"], f"{width}px: MFTE and Parking 2 People together ({st['prog']}, {m['setAside']} set aside)")
+        pg.check("input[data-inc=lihtc]")
+        check(pg.evaluate("ProForma._state().st.prog") == "lihtc" and not pg.is_checked("input[data-inc=p2p]"), f"{width}px: tax credits stand alone")
         m = pg.evaluate("ProForma._state().model()")
         check(m["credits"] > 0 and m["bond"] > 0 and m["a"]["capRent"] > 0, f"{width}px: tax credits with bond costs")
         if m["gap"]:

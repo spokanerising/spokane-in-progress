@@ -58,7 +58,6 @@
   const best = () => E.options(st, ctx());
   const target = () => E.target(st, ctx());
   const PROGRAMS = E ? E.PROGRAMS : [];
-  const progNo = (g) => E.progNo(g, st, ctx());
   const cond = () => E.cond(st);
   const zipRatio = (key) => E.zipRatio(key, ctx());
   const saleKey = () => E.saleKey(st);
@@ -88,7 +87,8 @@
     return `<span class="pf__src"><b class="pf__tier pf__tier--${cls}">${name}</b> ${esc(s[1])}</span>`;
   };
 
-  const PROG_SHORT = { market: "", mfte12: ", with a 12-year MFTE", mfte8: ", with an 8-year MFTE", lihtc: ", with tax credits" };
+  const PROG_SHORT = { market: "", mfte12: ", with a 12-year MFTE", mfte8: ", with an 8-year MFTE", lihtc: ", with tax credits", p2p: ", with Parking 2 People",
+    "mfte12+p2p": ", with a 12-year MFTE and Parking 2 People", "mfte8+p2p": ", with an 8-year MFTE and Parking 2 People" };
   const optName = (o) => (["tri", "four"].includes(o.id) ? `A ${o.name.toLowerCase()}` : o.id === "town" ? `${o.units} townhomes` : `${o.units} homes in ${o.id === "walk" ? "walk-up flats" : o.id === "pod" ? "a 5-over-1" : o.id === "high" ? "a high-rise" : "a mid-rise"}`) +
     ` ${o.tenure === "rent" ? "to rent" : o.id === "town" ? "to sell" : "sold as condos"}${PROG_SHORT[o.prog]}`;
 
@@ -622,20 +622,54 @@
   }
 
   // ---- tab: Does it pencil? -------------------------------------------------------------
-  function notAvail(progs) {   // "Not available: 12-year MFTE and 8-year MFTE (rentals only); …", grouped by reason
-    const by = new Map();
-    progs.filter(([, no]) => no).forEach(([g, no]) => by.set(no, (by.get(no) || []).concat(g.name)));
-    if (!by.size) return "";
-    const list = (a) => a.length < 3 ? a.join(" and ") : `${a.slice(0, -1).join(", ")}, and ${a[a.length - 1]}`;
-    return `Not available: ${[...by].map(([no, names]) => `${list(names)} (${no})`).join("; ")}.`;
+
+  // ---- incentives (issue 363, step 4b): MFTE and Parking 2 People can both apply; tax credits stand alone --------
+  // st.prog joins the picked programs with "+" (see PROGRAMS in the engine); these turn it into checkboxes and back.
+  const incParts = () => { const p = (st.prog || "market").split("+"); return { mfte: p.find((x) => x.startsWith("mfte")) || null, p2p: p.includes("p2p"), lihtc: p.includes("lihtc") }; };
+  const incId = (o) => o.lihtc ? "lihtc" : [o.mfte, o.p2p && "p2p"].filter(Boolean).join("+") || "market";
+  const progOf = (id) => PROGRAMS.find((g) => g.id === id);
+  const progOpen = (id, site) => !!progOf(id) && !E.progNo(progOf(id), st, site ? { snap: SNAP, site } : ctx());
+  function incSet(o) {   // pick a set of programs, dropping any part this building can't use
+    if (!progOpen(incId(o))) { if (o.mfte && !progOpen(o.mfte)) o.mfte = null; if (o.p2p && !progOpen("p2p")) o.p2p = false; if (o.lihtc && !progOpen("lihtc")) o.lihtc = false; }
+    st.prog = progOpen(incId(o)) ? incId(o) : "market";
+  }
+  function incHtml(m) {
+    if (!m.rent) return `<section class="pf__sec pf__inc"><h3 class="pf__h"><span>3</span>Incentives</h3><p class="pf__no">MFTE, Parking 2 People, and tax credits apply to rentals in this estimate.</p></section>`;
+    const o = incParts(), u = m.units, c = ctx(), as = (id) => E.evaluate(Object.assign({}, st, { prog: id }), c);
+    const without = (k) => as(incId(Object.assign({}, o, { [k]: k === "mfte" ? null : false })));
+    const gain = (k) => { const d = m.profit - without(k).profit; return `<span class="inc__fx ${d < 0 ? "is-neg" : "is-pos"}">${d < 0 ? "−" : "+"}${usd(Math.abs(d)).replace("−", "")}</span>`; };
+    const bed = ["studio", "one-bedroom", "two-bedroom", "three-bedroom"][E.beds(st.size)], L = D.rentLimits || {};
+    const parkSite = Object.assign({}, lot, { p2p: true });
+    const row = (k, on, open, why, title, sub, body) => `<div class="inc__row${open ? "" : " is-off"}">
+        <label class="inc__top"><input type="checkbox" data-inc="${k}"${on ? " checked" : ""}${open ? "" : " disabled"}><span class="inc__t"><b>${title}</b> ${sub}</span>${on ? gain(k) : `<span class="inc__fx">${open ? "Not picked" : ""}</span>`}</label>
+        <div class="inc__body">${open ? body : `<p class="inc__say">Not here: ${why}.</p>`}</div></div>`;
+    // MFTE: 12 years with homes set aside, or 8 in the targeted area with none
+    const m12 = progOpen("mfte12"), m8 = progOpen("mfte8"), yrs = o.mfte || (m12 ? "mfte12" : "mfte8");
+    const nM = o.mfte === "mfte12" ? (o.p2p ? as("mfte12").setAside : m.setAside) : 0;
+    const mBody = `${m12 && m8 ? `<div class="pf__seg2 inc__yrs" role="group" aria-label="MFTE term">${[["mfte8", "8 years"], ["mfte12", "12 years"]].map(([id, t]) => `<button type="button" data-mfte="${id}" aria-pressed="${yrs === id}">${t}</button>`).join("")}</div>` : ""}
+        <p class="inc__say">${yrs === "mfte8" ? "No affordable homes needed for 8 years in this targeted area." : `${o.mfte ? `${n0(nM)} of ${n0(u)} homes` : "About a quarter of the homes"} rent at or below ${L.mfte80 ? `$${n0(L.mfte80[E.beds(st.size)])} for a ${bed}` : "the limit"} (80% of median income) for 12 years.`} Property tax is on the land only while it lasts.</p>`;
+    // Parking 2 People: no sales tax on the homes; half rent at or below 115% of median income for 10 years
+    const pOpen = progOpen("p2p", parkSite), saved = o.p2p ? without("p2p").stax - m.stax : 0;
+    const nP = o.p2p ? (o.mfte ? as("p2p").setAside : m.setAside) : Math.max(2, Math.ceil(u * ((D.p2p && D.p2p.share) || 0.5)));
+    const pBody = `<p class="inc__say">${o.p2p ? `Defers ${usd(saved)} of sales tax. ` : "No sales tax on building the homes. "}Half the homes (${n0(nP)}) rent at or below ${L.mod115 ? `$${n0(L.mod115[E.beds(st.size)])} for a ${bed}` : "the limit"} (115% of median income) for 10 years.</p>
+        <p class="inc__fine">Only for lots that were public surface parking on or before June 9, 2022. Ticking this says this one was.</p>`;
+    const lOpen = progOpen("lihtc");
+    const lBody = `<p class="inc__say">Every home rents at or below the 60% limit, and it needs a bond award. Not combined with the others in this estimate.</p>`;
+    const mWhy = E.progNo(progOf("mfte12"), st, c), pWhy = E.progNo(progOf("p2p"), st, { snap: SNAP, site: parkSite }), lWhy = E.progNo(progOf("lihtc"), st, c);
+    const both = o.mfte && o.p2p, none = both ? as("market") : null;
+    return `<section class="pf__sec pf__inc"><h3 class="pf__h"><span>3</span>Incentives</h3>
+      ${row("mfte", !!o.mfte, m12 || m8, mWhy, "MFTE", "property tax break", mBody)}
+      ${row("p2p", o.p2p, pOpen, pWhy, "Parking 2 People", "sales tax deferral", pBody)}
+      ${row("lihtc", o.lihtc, lOpen, lWhy, "4% tax credits", "", lBody)}
+      ${both ? `<p class="inc__tog"><b>Together:</b> ${n0(m.setAside)} of ${n0(u)} homes affordable${m.setAsideBoth ? `, ${n0(m.setAsideBoth)} of them counting for both programs at the lower MFTE rent` : ""}; profit about <strong>${usd(m.profit)}</strong> (${pct(m.margin, 1).replace("-", "−")} on cost), against ${usd(none.profit)} with neither.</p>` : ""}
+    </section>`;
   }
   function simpleHtml() {
     settle();
     const b = bounds(), m = model(), t = m.t, a = m.a, rent = m.rent, d = defaults();
     const fit = TYPES().filter((x) => !why(x)), nofit = TYPES().filter((x) => why(x) && !(x.onlyDowntown && lot.P.fam !== "dt"));
-    const progs = PROGRAMS.map((g) => [g, progNo(g)]);
     const used = Math.round(m.used * 100);
-    const cmpH = compareHtml(), byH = buyersHtml(m, cmpH ? 5 : 4);
+    const cmpH = compareHtml(), byH = buyersHtml(m, cmpH ? 6 : 5);
     const span = m.P0 + m.C + m.L + (rent ? m.holdYrs * 12 : 0);
     const tl = [["Design and permits", m.P0, "pre"], ["Construction", m.C, "build"], [rent ? "Lease-up" : "Sales", m.L, "lease"]];
     if (rent) tl.push(["Own and rent", m.holdYrs * 12, "hold"]);
@@ -651,11 +685,9 @@
         <p class="pf__what"><b>${t.name}.</b> ${esc(t.what)}</p>
         <div class="pf__row2">
           <div class="pf__seg2" role="group" aria-label="Rent or sell"><button type="button" data-ten="rent" aria-pressed="${rent}">Rent</button><button type="button" data-ten="sell" aria-pressed="${!rent}">${t.id === "town" ? "Sell" : "Sell as condos"}</button></div>
-          <label class="pf__selw"><span class="visually-hidden">Program</span><select class="pf__sel" data-prog>${progs.filter(([, no]) => !no).map(([g]) => `<option value="${g.id}"${g.id === st.prog ? " selected" : ""}>${g.name}</option>`).join("")}</select></label>
         </div>
         ${cond() ? `<p class="pf__no pf__no--warn">${COND[cond()][1]}</p>` : ""}
-        ${rent ? `<label class="pf__chk"><input type="checkbox" data-p2p${lot.p2p ? " checked" : ""}> This lot was public surface parking in June 2022 <span>(opens Parking 2 People)</span></label>` : ""}
-        <p class="pf__no">${nofit.length ? `Won’t fit here: ${nofit.map((x) => `${x.name.toLowerCase()} (${why(x)})`).join("; ")}. ` : ""}${notAvail(progs)}</p>
+        ${nofit.length ? `<p class="pf__no">Won’t fit here: ${nofit.map((x) => `${x.name.toLowerCase()} (${why(x)})`).join("; ")}.</p>` : ""}
         ${groundHtml(m)}
         ${platHtml(st)}
         ${parkHtml(m)}
@@ -672,7 +704,8 @@
         ${mixHtml(m)}
         ${buildHtml(m)}
       </section>
-      <section class="pf__sec"><h3 class="pf__h"><span>3</span>Does it pencil?</h3>
+      ${incHtml(m)}
+      <section class="pf__sec"><h3 class="pf__h"><span>4</span>Does it pencil?</h3>
         ${answerHtml(st, m)}
         ${costBar(m)}
         <div class="pf__sliders">
@@ -691,7 +724,7 @@
       </section>
       ${cmpH}
       ${byH}
-      <section class="pf__sec"><h3 class="pf__h"><span>${4 + (cmpH ? 1 : 0) + (byH ? 1 : 0)}</span>Timeline and return</h3>
+      <section class="pf__sec"><h3 class="pf__h"><span>${5 + (cmpH ? 1 : 0) + (byH ? 1 : 0)}</span>Timeline and return</h3>
         <div class="pf__tlbar" aria-hidden="true">${tl.map(([, v, c]) => `<i class="pf__tl pf__tl--${c}" style="width:${(v / span * 100).toFixed(2)}%"></i>`).join("")}</div>
         <p class="pf__key">${tl.map(([l, v, c]) => `<span><i class="pf__tl--${c}"></i>${l}, ${c === "hold" ? `${m.holdYrs} years` : `${v} months`}</span>`).join("")}</p>
         <p class="pf__ret">${ret}${sale}</p>
@@ -944,7 +977,7 @@
       : w.warranty === "implied" && n <= K.maxUnits && st.floors > 4 ? `<p class="cmp__call"><b>At four floors or fewer</b>, ${n} homes could use the cheaper insured warranty instead of the full implied warranties.</p>` : "";
     const ceil = c.ceiling == null ? "" : `<tr><th scope="row">Insurance it can afford</th><td>—</td><td>${c.ceiling > 0 ? `<b>Up to ${usd(c.ceiling)}</b>, ${usd(c.ceiling / n)} a home, and still make ${pct(s.a.margin)}` : `<b>Nothing</b>: it misses ${pct(s.a.margin)} before any insurance`}<em>Needs a quote. We don’t guess the premium.</em></td></tr>`;
     return `
-      <section class="pf__sec"><h3 class="pf__h"><span>4</span>Rent or sell? The same building, two ways</h3>
+      <section class="pf__sec"><h3 class="pf__h"><span>5</span>Rent or sell? The same building, two ways</h3>
         ${tog}
         <table class="cmp"><thead><tr><th></th><th scope="col">Rent</th><th scope="col">${town ? "Sell" : "Sell as condos"}</th></tr></thead><tbody>
           <tr><th scope="row">Total cost</th><td>${usd(r.tdc)}</td><td>${usd(s.tdc)}${s.legal ? `<em>includes ${usd(s.legal)} for ${town ? "" : "condo papers"}${!town && s.wa.enclosure ? " and " : ""}${s.wa.enclosure ? "the enclosure inspection" : ""}${s.a.quote ? `${town ? "" : ", plus "}your insurance quote` : ""}</em>` : ""}</td></tr>
@@ -1110,9 +1143,15 @@
     body.querySelectorAll("[data-preset]").forEach((x) => x.addEventListener("click", () => { parkCustom = false; park(st.type === "town" ? { where: "none" } : { per: null, count: null }); }));
     body.querySelectorAll("[data-pfix]").forEach((x) => x.addEventListener("click", () => { Object.assign(st, E.settle(E.parkFixes(st, ctx())[+x.dataset.pfix].scenario, ctx())); parkCustom = false; draw(); }));
     body.querySelectorAll("[data-cmpu]").forEach((x) => x.addEventListener("click", () => { st.units = Number(x.dataset.cmpu); settle(); draw(); }));
-    body.querySelectorAll("[data-p2p]").forEach((x) => x.addEventListener("change", () => { lot = Object.assign({}, lot, { p2p: x.checked }); if (!x.checked && st.prog === "p2p") st.prog = "market"; if (x.checked && !progNo(PROGRAMS.find((g) => g.id === "p2p"))) st.prog = "p2p"; settle(); draw(); }));
-    body.querySelectorAll("select[data-prog]").forEach((x) => x.addEventListener("change", () => { st.prog = x.value; draw(); }));
-    body.querySelectorAll("[data-ten]").forEach((x) => x.addEventListener("click", () => { st.tenure = x.dataset.ten; if (progNo(PROGRAMS.find((g) => g.id === st.prog))) st.prog = "market"; draw(); }));
+    body.querySelectorAll("input[data-inc]").forEach((x) => x.addEventListener("change", () => {
+      const o = incParts(), k = x.dataset.inc;
+      if (k === "p2p") lot = Object.assign({}, lot, { p2p: x.checked });   // ticking it says the lot was public parking
+      if (k === "lihtc") Object.assign(o, x.checked ? { mfte: null, p2p: false, lihtc: true } : { lihtc: false });
+      else Object.assign(o, { lihtc: false, [k]: k === "mfte" ? (x.checked ? (progOpen("mfte12") ? "mfte12" : "mfte8") : null) : x.checked });
+      incSet(o); settle(); draw();
+    }));
+    body.querySelectorAll("[data-mfte]").forEach((x) => x.addEventListener("click", () => { incSet(Object.assign(incParts(), { mfte: x.dataset.mfte, lihtc: false })); settle(); draw(); }));
+    body.querySelectorAll("[data-ten]").forEach((x) => x.addEventListener("click", () => { st.tenure = x.dataset.ten; incSet(incParts()); draw(); }));
     body.querySelectorAll("input[type=range]").forEach((r) => {
       r.addEventListener("input", () => { const lab = r.parentNode.querySelector(".pf__sll b"); if (lab && r.dataset.k === "units") lab.textContent = n0(r.value); });
       r.addEventListener("change", () => {
