@@ -9,6 +9,7 @@
 - step F: lots with a building: the property's price, clearing costs, an owner's two answers, keeping the building
 - step F: retail on the ground floor; townhomes on their own lots or as condos
 - step F part 4: tax credits from the bond program; Parking 2 People
+- issue 336: homes by bedroom, with rents and vacancy by bedroom from the UW survey, and the rent a building needs
 - it never changes the scenario it is given."""
 import json, os, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -19,7 +20,7 @@ GOLDEN = os.path.join(HERE, "fixtures", "proforma-golden.json")
 DATA = os.path.join(REPO, "data", "proforma.json")
 
 JS = r"""
-const E = require(process.argv[2]), G = require(process.argv[3]), RAW = require(process.argv[4]);
+const E = require(process.argv[2]), G = require(process.argv[3]), RAW = require(process.argv[4]), UW = require(process.argv[5]);
 const out = [];
 const check = (ok, msg) => out.push([!!ok, msg]);
 const close = (x, y, tol) => x === y || (x != null && y != null && Math.abs(x - y) <= tol * Math.max(1, Math.abs(y)));
@@ -365,13 +366,51 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   check(E.search(S({}, pc), pc, {}).some((o) => o.prog === "p2p") && !E.search(S({}), ctx, {}).some((o) => o.prog === "p2p"), "the search tries it only when ticked");
 }
 
+// Issue 336: homes by bedroom.
+{
+  const L = G.lots.b2418, site = Object.assign({ P: L.P }, L.lot);
+  const snap = E.snapshot({ proforma: RAW, market: L.market, uw: UW }, "2026-12-14"), ctx = { snap, site };
+  const none = E.snapshot({ proforma: RAW, market: L.market }, "2026-12-14"), c0 = { snap: none, site };
+  check(snap.uw && snap.uw.quarter === UW.latest && !snap.prov.uw.stale && !none.uw && !none.prov.uw.live, "the survey file loads, dated; without it, none");
+  check(E.snapshot({ proforma: RAW, uw: UW }, "2027-12-01").prov.uw.stale, "a year-old survey says so");
+  check(!E.snapshot({ proforma: RAW, uw: { latest: "x", history: {} } }, "2026-12-14").uw, "a broken file is ignored");
+  const sc = E.settle({ type: "walk", tenure: "rent", prog: "market", size: 760, units: 12, floors: 3, ov: {} }, ctx);
+  check(JSON.stringify(E.mix(sc, ctx)) === "[0,8,4,0]", `12 homes of 760 sq. ft.: eight one-beds and four two-beds (${E.mix(sc, ctx)})`);
+  check(JSON.stringify(E.mix(Object.assign({}, sc, { mix: [0, 2, 2, 1] }), ctx)) === "[0,5,5,2]", "a mix scales to the homes, whole homes only");
+  for (const [u, s] of [[1, 450], [7, 1150], [13, 600], [30, 1000]]) {
+    const m = E.mix(Object.assign({}, sc, { units: u, size: s }), ctx);
+    check(m.reduce((x, y) => x + y, 0) === u && m.every((x) => x >= 0 && Number.isInteger(x)), `${u} homes of ${s} sq. ft.: ${m}`);
+  }
+  const g = E.groups(sc, ctx), z = E.zipRatio("rent", ctx).ratio, U = UW.history[UW.latest].groups;
+  check(g[1].src === "uw" && g[1].rent === Math.round(U["1br"].rent * z / 5) * 5 && g[2].vac === U["2br"].vacancy, "UW rents, adjusted once for the ZIP code, with their own vacancy");
+  const F = RAW.rentLimits.fmr;
+  check(g[3].src === "proxy" && g[3].rent === Math.round(U["2br"].rent * F[3] / F[2] * z / 5) * 5 && g[0].from === 1, "three-beds and studios scaled by HUD's ratios, and labeled");
+  // The issue's test: eight homes at $1,200 with 5% vacancy plus four at $1,600 with 10% vacancy bring $14,880 a month.
+  const R = E.mixRent([{ count: 8, rent: 1200, vac: 0.05 }, { count: 4, rent: 1600, vac: 0.1 }]);
+  check(R.net === 14880 && R.gross === 16000 && close(12 * R.rentHome * (1 - R.vac), 14880, 1e-3), `$14,880 a month (${R.net}; ${R.rentHome} at ${R.vac})`);
+  const a = E.assumptions(sc, ctx), r = E.mixRent(g);
+  check(a.rentHome === r.rentHome && a.vac === r.vac, "the building's rent and vacancy are its groups'");
+  const mine = Object.assign({}, sc, { ov: { rentBy: { 1: 1500 } } });
+  check(E.groups(mine, ctx)[1].rent === 1500 && E.groups(mine, ctx)[1].src === "mine" && E.assumptions(mine, ctx).rentHome > a.rentHome, "a rent the reader sets for one group");
+  check(E.assumptions(Object.assign({}, sc, { ov: { rentHome: 2000 } }), ctx).rentHome === 2000, "a building-wide rent still wins");
+  const legacy = E.defaults(sc, c0);
+  check(legacy.vac === RAW.defaults.vac && legacy.rentHome === Math.round(RAW.rentPerSqFt750 * Math.pow(750 / sc.size, 0.35) * sc.size * z / 5) * 5, "without the survey, the old placeholder rent");
+  const goal = a.margin, need = E.rentNeeded(sc, ctx, goal), even = E.rentNeeded(sc, ctx, 0);
+  const at = (rent) => E.evaluate(Object.assign({}, sc, { ov: { rentHome: rent } }), ctx).margin;
+  check(need && at(need) >= goal - 1e-9 && at(need - 10) < goal && even < need && at(even) >= 0 && at(even - 10) < 0, `the rent needed meets the target, $10 less doesn't (${need}, ${even})`);
+  check(E.rentNeeded(sc, ctx, 50) === null, "an impossible target: no rent does it");
+  const before = JSON.stringify(sc);
+  E.groups(sc, ctx); E.mix(sc, ctx); E.rentNeeded(sc, ctx, goal);
+  check(JSON.stringify(sc) === before, "the scenario is never changed");
+}
+
 console.log(JSON.stringify(out));
 """
 
 with tempfile.TemporaryDirectory() as d:
     path = os.path.join(d, "check.js")
     open(path, "w").write(JS)
-    r = subprocess.run(["node", path, ENGINE, GOLDEN, DATA], capture_output=True, text=True)
+    r = subprocess.run(["node", path, ENGINE, GOLDEN, DATA, os.path.join(HERE, "fixtures", "uw-rents.json")], capture_output=True, text=True)
 if r.returncode:
     raise AssertionError(r.stderr)
 res = json.loads(r.stdout.strip().splitlines()[-1])

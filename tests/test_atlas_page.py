@@ -41,6 +41,7 @@ json.dump({"sofr": 0.0418, "sofrOn": "2026-12-10", "t10": 0.0412, "t10On": "2026
 json.dump({"zip": {"99203": {"rent": 1600, "condo": 300000, "value": 400000}}, "city": {"rent": 1400, "condo": 250000, "value": 400000},
            "month": {"rent": "2026-10", "condo": "2026-10", "value": "2026-10"}, "newHome": {"price": 463972, "month": "2026-09"}},
           open(os.path.join(site, "data", "market.json"), "w"))
+shutil.copy(os.path.join(HERE, "fixtures", "uw-rents.json"), os.path.join(site, "data", "uw-rents.json"))   # uw_rents.py: rents by bedroom (issue 336)
 _box = lambda x0, y0, x1, y1, props: {"type": "Feature", "properties": props, "geometry": {"type": "Polygon", "coordinates": [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]]}}
 json.dump({"type": "FeatureCollection", "features": [_box(-117.45, 47.60, -117.30, 47.655, {"area": "South"})]}, open(os.path.join(site, "layers", "impact-fees.geojson"), "w"))
 json.dump({"type": "FeatureCollection", "features": [_box(-117.45, 47.60, -117.30, 47.655, {"zip": "99203"})]}, open(os.path.join(site, "layers", "zips.geojson"), "w"))
@@ -372,6 +373,44 @@ with sync_playwright() as pw:
         over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
         check(over <= 1, f"{width}px: step E scrolls sideways by {over}px")
         check(not errs, f"{width}px step E: {errs}")
+        # Issue 336: homes by bedroom. Rents and vacancy by bedroom from the UW survey, adjusted once for the ZIP code;
+        # the building's rent is their average; a mix change shows what it did; the rent needed reaches the target.
+        pg.click(".pf__tabs [data-tab=p]")
+        pg.click(".pf__chip[data-type=walk]")
+        pg.click(".pf__seg2 [data-ten=rent]")
+        pg.wait_for_selector(".pf__mixt")
+        st0 = pg.evaluate("ProForma._state().st")
+        g = pg.evaluate("(() => { const s = ProForma._state(); return ProFormaEngine.groups(s.st, { snap: s.snap, site: s.lot }); })()")
+        check(sum(x["count"] for x in g) == st0["units"], f"{width}px: the mix adds up to the homes: {g}")
+        check(g[1]["rent"] == round(1172 * 1600 / 1400 / 5) * 5 and g[2]["rent"] == round(1389 * 1600 / 1400 / 5) * 5 and g[1]["src"] == "uw",
+              f"{width}px: UW rents, adjusted once for the ZIP code: {g[1]['rent']}, {g[2]['rent']}")
+        mx = pg.inner_text(".pf__mix")
+        check("Spokane County apartments average" in mx and "July to Sept. 2026" in mx, f"{width}px: each rent shows its source and quarter")
+        pg.click("[data-mixp='2']")   # family-sized: a three-bedroom the survey doesn't cover
+        st1 = pg.evaluate("ProForma._state().st")
+        m1 = pg.evaluate("ProForma._state().model()")
+        g = pg.evaluate("(() => { const s = ProForma._state(); return ProFormaEngine.groups(s.st, { snap: s.snap, site: s.lot }); })()")
+        check(st1["mix"][3] > 0 and g[3]["src"] == "proxy" and "estimate" in pg.inner_text(".pf__mix").lower(), f"{width}px: three-bedrooms: an estimate, labeled: {st1['mix']} {g[3]}")
+        gross = sum(x["count"] * x["rent"] for x in g); netr = sum(x["count"] * x["rent"] * (1 - x["vac"]) for x in g)
+        check(abs(m1["a"]["rentHome"] - round(gross / st1["units"])) < 1e-6 and abs(m1["a"]["vac"] - round((1 - netr / gross) * 1e4) / 1e4) < 1e-9,
+              f"{width}px: the building's rent and vacancy come from its groups")
+        check(pg.locator(".pf__mixcmp").count() == 1 and "family-sized" in pg.inner_text(".pf__mixcmp thead").lower(), f"{width}px: what the change did, against the mix before")
+        need = pg.evaluate("(() => { const s = ProForma._state(), c = { snap: s.snap, site: s.lot }; return ProFormaEngine.rentNeeded(s.st, c, s.model().a.margin); })()")
+        if need:
+            at = pg.evaluate(f"(() => {{ const s = ProForma._state(), c = {{ snap: s.snap, site: s.lot }}; return ProFormaEngine.evaluate(Object.assign({{}}, s.st, {{ ov: Object.assign({{}}, s.st.ov, {{ rentHome: {need} }}) }}), c).margin; }})()")
+            check(at >= m1["a"]["margin"] - 1e-9 and f"${need:,}" in pg.inner_text(".pf__need"), f"{width}px: the rent needed meets the target ({need}: {at})")
+        pg.fill("input[data-rentby='1']", "1500"); pg.dispatch_event("input[data-rentby='1']", "change")
+        check(pg.evaluate("ProForma._state().st.ov.rentBy")["1"] == 1500 and "yours" in pg.inner_text(".pf__mix").lower(), f"{width}px: a rent you set for one bedroom count")
+        pg.click("[data-rentby-reset='1']")
+        check(not pg.evaluate("ProForma._state().st.ov.rentBy"), f"{width}px: Undo puts the survey rent back")
+        pg.click("[data-bed='0'][data-d='1']")
+        check(pg.evaluate("ProForma._state().st.mix")[0] == 1, f"{width}px: one more studio")
+        if os.environ.get("SHOTS"):
+            pg.locator(".pf__mix").screenshot(path=f"/tmp/mix-{width}.png")
+        pg.click(".pf__tabs [data-tab=f]")
+        pg.click("[data-show=best]")
+        check("mix" not in pg.evaluate("ProForma._state().st"), f"{width}px: Show it loads the design as ranked, without the old mix")
+        check(not errs, f"{width}px bedrooms: {errs}")
         pg.close()
 
     # Issue 320, step F: a lot with a house. Never priced as bare land; the reader's offer gets a break-even at once;

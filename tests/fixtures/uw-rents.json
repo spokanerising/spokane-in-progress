@@ -1,0 +1,93 @@
+{
+ "geography": "Spokane County, WA",
+ "history": {
+  "2026-Q2": {
+   "fetched": "2026-12-14",
+   "groups": {
+    "1br": {
+     "growth": 0.015,
+     "rent": 1166,
+     "rentPsf": 1.7,
+     "sqft": 684,
+     "units": 12400,
+     "vacancy": 0.058,
+     "vacancyChange": 0.0,
+     "vacant": 720
+    },
+    "2br": {
+     "growth": 0.012,
+     "rent": 1385,
+     "rentPsf": 1.42,
+     "sqft": 975,
+     "units": 19000,
+     "vacancy": 0.05,
+     "vacancyChange": 0.0,
+     "vacant": 950
+    },
+    "all": {
+     "growth": 0.013,
+     "rent": 1348,
+     "rentPsf": 1.5,
+     "sqft": 900,
+     "units": 39000,
+     "vacancy": 0.054,
+     "vacancyChange": 0.0,
+     "vacant": 2100
+    }
+   },
+   "observed": "2026-06-30",
+   "quarter": "2026-Q2",
+   "staleAfter": "2027-03-27",
+   "url": "https://wcrer.be.uw.edu/wp-content/uploads/sites/60/2026/08/Washington-Apartment-Market-Report-2nd-Quarter-2026.pdf"
+  },
+  "2026-Q3": {
+   "fetched": "2026-12-14",
+   "groups": {
+    "1br": {
+     "growth": 0.016,
+     "rent": 1172,
+     "rentPsf": 1.71,
+     "sqft": 684,
+     "units": 12491,
+     "vacancy": 0.059,
+     "vacancyChange": 0.001,
+     "vacant": 734
+    },
+    "2br": {
+     "growth": 0.01,
+     "rent": 1389,
+     "rentPsf": 1.43,
+     "sqft": 975,
+     "units": 19086,
+     "vacancy": 0.047,
+     "vacancyChange": 0.005,
+     "vacant": 890
+    },
+    "all": {
+     "growth": 0.014,
+     "rent": 1352,
+     "rentPsf": 1.5,
+     "sqft": 900,
+     "units": 39371,
+     "vacancy": 0.053,
+     "vacancyChange": -0.002,
+     "vacant": 2071
+    }
+   },
+   "observed": "2026-09-30",
+   "quarter": "2026-Q3",
+   "staleAfter": "2027-06-27",
+   "url": "https://wcrer.be.uw.edu/wp-content/uploads/sites/60/2026/11/Washington-Apartment-Market-Report-3rd-Quarter-2026.pdf"
+  }
+ },
+ "latest": "2026-Q3",
+ "scope": "Spokane County apartments in complexes of 20 or more homes built at least two years before the survey; average contract rent",
+ "source": "Washington Center for Real Estate Research, University of Washington: Washington State Apartment Market Report",
+ "tenure": "rent",
+ "units": {
+  "growth": "share, change from a year earlier",
+  "rent": "dollars a month",
+  "sqft": "average square feet",
+  "vacancy": "share of homes vacant"
+ }
+}

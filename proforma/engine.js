@@ -36,12 +36,20 @@
     const mk = files.market && files.market.zip && files.market.city ? files.market : null;
     const rents = rentTrend(files.benefits);
     const mkMonth = mk && mk.month ? Object.values(mk.month).sort()[0] : null;
+    const uw = uwRents(files.uw);
     const prov = {
+      uw: { live: !!uw, observed: uw ? uw.observed : null, stale: !uw || today > uw.staleAfter },
       rates: { live, observed: rates.asOf, fetched: live ? r.fetched || null : null, stale: days(rates.asOf, today) > STALE.rates },
       market: { live: !!mk, observed: mkMonth, fetched: mk ? mk.fetched || null : null, stale: !mkMonth || months(mkMonth, today) > STALE.market },
       growth: { live: !!(rents && rents.five != null), observed: rents ? rents.month : null, stale: !rents || months(rents.month, today) > STALE.growth },
     };
-    return { D: Object.assign({}, D0, { rates }), market: mk, rents, prov, today };
+    return { D: Object.assign({}, D0, { rates }), market: mk, rents, prov, today, uw };
+  }
+  // uw_rents.py's file: the newest quarter's Spokane County rents and vacancy for one- and two-bedroom apartments.
+  function uwRents(f) {
+    const q = f && f.history && f.latest && f.history[f.latest], g = q && q.groups;
+    if (!g || !g["1br"] || !g["2br"] || !(g["1br"].rent > 0) || !(g["2br"].rent > 0)) return null;
+    return { quarter: q.quarter, observed: q.observed, staleAfter: q.staleAfter, url: q.url, groups: { 1: g["1br"], 2: g["2br"] } };
   }
 
   // ---- one lot ----------------------------------------------------------------------------
@@ -200,6 +208,60 @@
     const fee = row[1] + Math.max(0, value - row[3]) / 1000 * row[2];
     return Math.round((fee * (1 + f.planReview) * (1 + f.tech) + f.flat) / 100) * 100;
   }
+  // ---- homes by bedroom (issue 336) ------------------------------------------------------------
+  // sc.mix: homes by bedrooms [studio, 1, 2, 3], the reader's; without it, the two bedroom counts whose usual sizes
+  // bracket the scenario's average size, so the mix always reconciles with the floor area. Counts always sum to sc.units.
+  const BED_SIZE = [450, 675, 925, 1150];
+  const bedSizes = (D) => (D.bedrooms && D.bedrooms.sizes) || BED_SIZE;
+  function mix(sc, ctx) {
+    const S = bedSizes(ctx.snap.D), u = Math.max(0, Math.round(sc.units || 0));
+    let w = [0, 0, 0, 0];
+    if (Array.isArray(sc.mix) && sc.mix.some((n) => n > 0)) w = sc.mix.map((n) => Math.max(0, +n || 0));
+    else {
+      const s = clamp(sc.size, S[0], S[3]);
+      let i = 0;
+      while (i < 2 && s > S[i + 1]) i++;
+      const f = (s - S[i]) / (S[i + 1] - S[i]);
+      w[i] = 1 - f; w[i + 1] = f;
+    }
+    const tot = w.reduce((x, y) => x + y, 0), raw = w.map((x) => x / tot * u), out = raw.map(Math.floor);
+    const left = u - out.reduce((x, y) => x + y, 0);
+    raw.map((x, i) => [x - out[i] + (w[i] > 0 ? 1e-9 : 0), i]).sort((x, y) => y[0] - x[0] || x[1] - y[1]).slice(0, left).forEach(([, i]) => out[i]++);
+    return out;
+  }
+  // Rent and vacancy for each bedroom count: the reader's rent (ov.rentBy), else the UW survey's Spokane County
+  // figure for one- and two-bedrooms, adjusted once for the ZIP code; studios and three-bedrooms, which the survey
+  // doesn't cover, are scaled from the nearest survey figure by HUD's Fair Market Rent ratio between the two.
+  // Without the survey file, the old placeholder rent per sq. ft. at each size.
+  function groups(sc, ctx) {
+    const D = ctx.snap.D, uw = ctx.snap.uw, S = bedSizes(D), by = (sc.ov && sc.ov.rentBy) || {}, z = (zipRatio("rent", ctx) || {}).ratio || 1;
+    const fmr = D.rentLimits && D.rentLimits.fmr, near = [1, 1, 2, 2];
+    return mix(sc, ctx).map((count, b) => {
+      const g = uw && uw.groups[b], base = uw && uw.groups[near[b]];
+      const proxy = !g && base && fmr ? base.rent * fmr[b] / fmr[near[b]] : null;
+      const est = g ? g.rent * z : proxy != null ? proxy * z : D.rentPerSqFt750 * Math.pow(750 / S[b], 0.35) * S[b] * z;
+      const mine = by[b] != null && Number.isFinite(+by[b]);
+      return { beds: b, count, size: S[b], rent: mine ? +by[b] : Math.round(est / 5) * 5, vac: g ? g.vacancy : base ? base.vacancy : D.defaults.vac,
+        src: mine ? "mine" : g ? "uw" : proxy != null ? "proxy" : "est", survey: g || null, from: !g && base ? near[b] : null, zip: z };
+    });
+  }
+  // The building's rent per home (before vacancy) and vacancy, from its bedroom groups.
+  function mixRent(G) {
+    const n = G.reduce((t, g) => t + g.count, 0), gross = G.reduce((t, g) => t + g.count * g.rent, 0);
+    if (!n || !gross) return null;
+    const net = G.reduce((t, g) => t + g.count * g.rent * (1 - g.vac), 0);
+    return { rentHome: Math.round(gross / n), vac: Math.round((1 - net / gross) * 10000) / 10000, gross, net };
+  }
+  // The average rent a home needs for the building to reach a profit on cost of `goal` (0 to break even), with every
+  // other number held; null if even four times today's rent won't do it.
+  function rentNeeded(sc, ctx, goal) {
+    const a = assumptions(sc, ctx), at = (r) => model(sc, ctx, Object.assign({}, a, { rentHome: r })).margin;
+    let lo = 0, hi = Math.max(500, a.rentHome) * 4;
+    if (at(hi) < goal) return null;
+    for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (at(mid) < goal) lo = mid; else hi = mid; }
+    return Math.ceil(hi / 5) * 5;
+  }
+
   function defaults(sc, ctx) {
     const D = ctx.snap.D, P = ctx.site.P, t = typeOf(ctx, sc.type), u = sc.units, d = D.defaults, r = D.rates, R = ctx.snap.rents;
     const B = ctx.site.B, I = D.improved, mode = ctx.site.mode;
@@ -219,6 +281,7 @@
       rentHome: Math.round(D.rentPerSqFt750 * Math.pow(750 / sc.size, 0.35) * sc.size * ((zipRatio("rent", ctx) || {}).ratio || 1) / 5) * 5,
       saleHome: Math.round(D.salePerSqFt1400 * Math.pow(1400 / sc.size, 0.2) * sc.size * ((zipRatio(saleKey(sc), ctx) || {}).ratio || 1) / 1000) * 1000,
       vac: d.vac, opex: u <= 6 ? d.opexSmall : d.opexLarge, tax: d.tax, sellCost: d.sellCost,
+      ...((r) => (r ? { rentHome: r.rentHome, vac: r.vac } : {}))(ctx.snap.uw && u > 0 ? mixRent(groups(sc, ctx)) : null),
       ltc: d.ltc, rate: r.sofr + r.constructionSpread, perm: r.t10 + r.permSpread, cap: d.cap, exit: d.exit,
       predev: t.predev, build: t.build + Math.min(10, u > 40 ? Math.round((u - 40) / 25) : 0),
       lease: Math.min(sc.tenure === "rent" ? 24 : 30, Math.max(2, Math.ceil(u / (sc.tenure === "rent" ? d.leasePerMonth : d.salesPerMonth)))),
@@ -688,7 +751,7 @@
     };
   }
 
-  const E = { capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
+  const E = { mix, groups, mixRent, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
   if (typeof module !== "undefined" && module.exports) module.exports = E;
   else root.ProFormaEngine = E;
 })(this);

@@ -28,10 +28,10 @@
   const json = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
   let loading = null;
-  const ready = () => loading || (loading = Promise.all(["/data/proforma.json", "/data/rates.json", "/data/market.json", "/data/benefits.json",
+  const ready = () => loading || (loading = Promise.all(["/data/proforma.json", "/data/rates.json", "/data/market.json", "/data/benefits.json", "/data/uw-rents.json",
     "/layers/mfte.geojson", "/layers/qct.geojson", "/layers/impact-fees.geojson", "/layers/zips.geojson"].map(json))
-    .then(([proforma, rates, market, benefits, mfte, qct, tifs, zips]) => {
-      SNAP = E && E.snapshot({ proforma, rates, market, benefits }, today());   // market.py's rates (weekly) and Zillow (monthly), each dated
+    .then(([proforma, rates, market, benefits, uw, mfte, qct, tifs, zips]) => {
+      SNAP = E && E.snapshot({ proforma, rates, market, benefits, uw }, today());   // uw: Spokane rents by bedroom (uw_rents.py, quarterly)   // market.py's rates (weekly) and Zillow (monthly), each dated
       D = SNAP && SNAP.D;
       LAYERS = { mfte, qct, tifs, zips };
     }));
@@ -50,8 +50,8 @@
   const noLimit = () => E.noLimit(lot.P);
   const bounds = () => E.bounds(st, ctx());
   const settle = () => { Object.assign(st, E.settle(st, ctx())); };
-  const pickType = (id) => { Object.assign(st, E.pickType(st, id, ctx())); };
-  const applyOpt = (o) => { Object.assign(st, E.settle(o.scenario, ctx())); };   // exactly the scenario it was ranked on
+  const pickType = (id) => { delete st.mix; Object.assign(st, E.pickType(st, id, ctx())); };
+  const applyOpt = (o) => { delete st.mix; Object.assign(st, E.settle(o.scenario, ctx())); };   // exactly the scenario it was ranked on
   const defaults = () => E.defaults(st, ctx());
   const A = () => E.assumptions(st, ctx());
   const model = () => E.evaluate(st, ctx());
@@ -74,6 +74,7 @@
     const t = typeOf(st.type), P = lot.P, MARKET = SNAP.market, RENTS = SNAP.rents, pv = SNAP.prov;
     const s = k === "cost" ? ["Wash.", t.costSrc] : k === "land" && P.landValue ? ["Spokane", "County assessed land value for this lot; sale prices often run higher"]
       : k === "tif" ? ["Spokane", `${D.sources.tif[1]}: ${lot.tif}${lot.tifMapped ? "" : " (estimated from the lot’s location; the city’s map decides)"}`]
+      : k === "rent" && SNAP.uw ? ["Spokane", `The average of the homes by bedroom above: Spokane County apartment rents from the University of Washington’s survey (${quarterName(SNAP.uw.quarter)})${zipRatio("rent") ? `, adjusted for ZIP code ${lot.zip} with Zillow’s typical rents` : ""}.${pv.uw.stale ? OLD : ""}`]
       : k === "rent" && zipRatio("rent") ? ((z) => ["Spokane", `A placeholder level for new apartments, adjusted for ZIP code ${lot.zip}: Zillow’s typical rent there is $${n0(z.here)}, against $${n0(z.city)} citywide (${monthName(MARKET.month.rent)}).${pv.market.stale ? OLD : ""}`])(zipRatio("rent"))
       : k === "sale" && zipRatio(saleKey()) ? ((z) => ["Spokane", `A placeholder level for new homes, adjusted for ZIP code ${lot.zip}: Zillow’s typical ${saleKey() === "condo" ? "condo" : "home"} value there is ${usd(z.here)}, against ${usd(z.city)} citywide${MARKET.newHome ? `. New homes in the Spokane area sold for a median ${usd(MARKET.newHome.price)} in ${monthName(MARKET.newHome.month)}` : ""}.${pv.market.stale ? OLD : ""}`])(zipRatio(saleKey()))
       : (k === "rate" || k === "perm") && D.rates.live ? ["U.S.", `${k === "rate" ? `SOFR (New York Fed), ${pct(D.rates.sofr, 2)}, plus ${D.rates.constructionSpread * 100} points` : `10-year Treasury, ${pct(D.rates.t10, 2)}, plus ${D.rates.permSpread * 100} points`}; updated weekly, as of ${dayName(D.rates.asOf)}.${pv.rates.stale ? OLD : ""}`]
@@ -332,7 +333,7 @@
 
   const PINS = [];   // up to three designs on this lot, each a whole scenario
   function pin(sc) {
-    const key = JSON.stringify([lot.mode, sc.type, sc.tenure, sc.prog, sc.units, sc.size, sc.floors, sc.park, sc.ov]);
+    const key = JSON.stringify([lot.mode, sc.type, sc.tenure, sc.prog, sc.units, sc.size, sc.floors, sc.park, sc.ov, sc.mix || null]);
     if (PINS.some((p) => p.key === key)) return;
     if (PINS.length >= 3) PINS.shift();
     PINS.push({ key, sc: JSON.parse(JSON.stringify(sc)), mode: lot.mode });
@@ -394,6 +395,65 @@
       <input type="range" id="${id}" data-k="${k}" min="${min}" max="${locked ? min + step : max}" step="${step}" value="${value}" ${locked ? "disabled" : ""}></div>`;
   }
 
+
+  // ---- homes by bedroom (issue 336) ----------------------------------------------------------
+  // Rentals only, once the UW survey file has loaded. Changing the mix changes the homes and their average size;
+  // the table under it compares the building with how it stood before the reader's last change.
+  const BEDS = ["Studio", "1 bed", "2 bed", "3 bed"];
+  const MIXES = [["Mostly one-bed", [0, 2, 1, 0]], ["Half and half", [0, 1, 1, 0]], ["Family-sized", [0, 2, 2, 1]], ["Studios", [1, 1, 0, 0]]];
+  const QN = ["Jan. to March", "April to June", "July to Sept.", "Oct. to Dec."];
+  const quarterName = (q) => `${QN[+q.slice(-1) - 1]} ${q.slice(0, 4)}`;
+  let PREV = null;   // { label, net, margin, maxLand } before the reader's last mix change
+  const mixName = (c) => { const i = MIXES.findIndex(([, w]) => w.every((x, j) => (x > 0) === (c[j] > 0)) && E.mix({ units: st.units, mix: w }, ctx()).every((x, j) => x === c[j])); return i < 0 ? null : MIXES[i][0]; };
+  const net = (m) => st.units * m.a.rentHome * (1 - m.a.vac);
+  function remember() { const m = model(); PREV = { label: mixName(E.mix(st, ctx())) || "Before", net: net(m), margin: m.margin, maxLand: m.maxLand }; }
+  function setMix(c) {
+    const n = c.reduce((x, y) => x + y, 0), S = E.bedSizes(D);
+    if (!n) return;
+    remember();
+    st.mix = c; st.units = n; st.size = Math.round(c.reduce((t, x, b) => t + x * S[b], 0) / n / 10) * 10;
+    settle(); draw();
+  }
+  function mixHtml(m) {
+    if (st.tenure !== "rent" || !SNAP.uw) return "";
+    const G = E.groups(st, ctx()), a = m.a, uw = SNAP.uw, F = D.rentLimits && D.rentLimits.fmr, c = G.map((g) => g.count), name = mixName(c);
+    const z = G[1].zip, zip = Math.abs(z - 1) >= 0.005 ? `, ${z > 1 ? "+" : "−"}${Math.round(Math.abs(z - 1) * 100)}% for ZIP code ${lot.zip} (Zillow)` : "";
+    const src = (g) => {
+      const [nm, cls, txt] = g.src === "uw" ? ["Spokane", "local", `Spokane County apartments average <b>$${n0(g.survey.rent)}</b> (${n0(g.survey.sqft)} sq. ft., ${n0(g.survey.units)} homes, ${quarterName(uw.quarter)}, UW)${zip}${SNAP.prov.uw.stale ? "." + OLD : ""}`]
+        : g.src === "proxy" ? ["Estimate", "est", `No Spokane survey of ${g.beds ? "three-bedroom" : "studio"} rents: the ${g.from}-bedroom figure scaled by HUD’s Fair Market Rents ($${n0(F[g.beds])} vs. $${n0(F[g.from])})${zip}`]
+        : g.src === "mine" ? ["Yours", "mine", `Your number. <button type="button" class="pf__link" data-rentby-reset="${g.beds}">Undo</button>`]
+        : ["Placeholder", "est", "A placeholder level for new apartments"];
+      return `<span class="pf__src"><b class="pf__tier pf__tier--${cls}">${nm}</b> ${txt}</span>`;
+    };
+    const row = (g) => `<tr class="${g.count ? "is-on" : "is-off"}"><th scope="row">${BEDS[g.beds]}</th>
+      <td><span class="pf__step"><button type="button" data-bed="${g.beds}" data-d="-1" aria-label="One fewer: ${BEDS[g.beds]}"${g.count ? "" : " disabled"}>−</button><b>${g.count}</b><button type="button" data-bed="${g.beds}" data-d="1" aria-label="One more: ${BEDS[g.beds]}">+</button></span></td>
+      <td>${g.count ? n0(g.size) : ""}</td>
+      <td>${g.count ? `<input class="pf__in pf__in--rent" type="number" min="0" step="5" value="${g.rent}" data-rentby="${g.beds}" aria-label="Rent a month, ${BEDS[g.beds]}">` : ""}</td>
+      <td>${g.count ? pct(g.vac, 1) : ""}</td></tr>${g.count ? `<tr class="is-src"><td colspan="5">${src(g)}</td></tr>` : ""}`;
+    const R = E.mixRent(G) || { gross: 0, vac: 0 }, sq = G.reduce((t, g) => t + g.count * g.size, 0);
+    const goal = a.margin, need = E.rentNeeded(st, ctx(), goal), even = E.rentNeeded(st, ctx(), 0);
+    const say = m.margin >= goal ? (need ? `Rents could average as little as <strong>$${n0(need)}</strong> a month and still meet the ${pct(goal)} target.` : "")
+      : need ? `To meet the ${pct(goal)} target, these homes would need to average <strong>$${n0(need)}</strong> a month, ${pct(need / a.rentHome - 1)} more than now${m.margin < 0 && even && even < need ? `, or $${n0(even)} to break even` : ""}.`
+      : "Even four times these rents wouldn’t meet the target.";
+    const chg = (x, y, f) => { const d = y - x; return Math.abs(d) < 1e-9 ? "" : `<td class="${d < 0 ? "is-neg" : ""}">${d > 0 ? "+" : "−"}${f(Math.abs(d))}</td>`; };
+    const now = { net: net(m), margin: m.margin, maxLand: m.maxLand };
+    const cmp = PREV ? `<p class="pf__lbl">What the change did</p>
+      <table class="pf__mixcmp"><thead><tr><th></th><th scope="col">${esc(PREV.label)}</th><th scope="col">${name || "This mix"}</th><th scope="col">Change</th></tr></thead><tbody>
+        <tr><th scope="row">Rent a month, after vacancy</th><td>$${n0(PREV.net)}</td><td>$${n0(now.net)}</td>${chg(PREV.net, now.net, (v) => `$${n0(v)}`) || "<td></td>"}</tr>
+        <tr><th scope="row">Profit on cost</th><td>${pct(PREV.margin, 1)}</td><td>${pct(now.margin, 1)}</td>${chg(PREV.margin, now.margin, (v) => `${(v * 100).toFixed(1)} pts`) || "<td></td>"}</tr>
+        <tr><th scope="row">Most it could pay for ${landWord()}</th><td>${usd(Math.max(0, PREV.maxLand))}</td><td>${usd(Math.max(0, now.maxLand))}</td>${chg(Math.max(0, PREV.maxLand), Math.max(0, now.maxLand), usd) || "<td></td>"}</tr>
+      </tbody></table>` : "";
+    return `<div class="pf__mix">
+      <p class="pf__lbl">Homes by bedroom</p>
+      <div class="pf__chips" role="group" aria-label="Bedroom mix">${MIXES.map(([l], i) => `<button type="button" class="pf__chip" data-mixp="${i}" aria-pressed="${name === l}">${l}</button>`).join("")}</div>
+      <table class="pf__mixt"><thead><tr><th scope="col">Type</th><th scope="col">Homes</th><th scope="col">Sq. ft.</th><th scope="col">Rent</th><th scope="col">Vacant</th></tr></thead>
+        <tbody>${G.map(row).join("")}
+        <tr class="is-tot"><th scope="row">All homes</th><td>${n0(st.units)}</td><td>${n0(sq)}</td><td>$${n0(R.gross)}</td><td>${pct(R.vac, 1)}</td></tr></tbody></table>
+      ${"rentHome" in st.ov ? `<p class="pf__no pf__no--warn">Your rent of $${n0(a.rentHome)} a home, set below, is used instead of these. <button type="button" class="pf__link" data-reset="rentHome">Use these</button></p>` : ""}
+      ${say ? `<p class="pf__need">${say}</p>` : ""}
+      ${cmp}
+    </div>`;
+  }
 
   // ---- parking (issue 320, step C) -----------------------------------------------------------
   const PER = [0, 0.5, 0.75, 1, 1.5];
@@ -558,6 +618,7 @@
           ${slider("size", "Size", n0(st.size), b.size[0], b.size[1], 10, st.size, "sq. ft. each")}
           ${slider("floors", "Floors", st.floors, b.floors[0], b.floors[1], 1, st.floors, b.floors[1] < t.floors[1] ? "zoning’s limit" : "")}
         </div>
+        ${mixHtml(m)}
       </section>
       <section class="pf__sec"><h3 class="pf__h"><span>3</span>Does it pencil?</h3>
         ${answerHtml(st, m)}
@@ -703,7 +764,7 @@
     if (focus && focus.startsWith("pf-")) { const el = document.getElementById(focus); if (el) el.focus(); }
     body.querySelectorAll("[data-try]").forEach((x) => x.addEventListener("click", () => { applyOpt(best()[+x.dataset.try]); draw(); }));
     const opt = (k) => FOUND && (k === "best" ? FOUND.best : FOUND[k]);
-    const load = (sc) => { Object.assign(st, E.settle(JSON.parse(JSON.stringify(sc)), ctx())); WI = null; };
+    const load = (sc) => { delete st.mix; Object.assign(st, E.settle(JSON.parse(JSON.stringify(sc)), ctx())); WI = null; };
     body.querySelectorAll("[data-show]").forEach((x) => x.addEventListener("click", () => { load(opt(x.dataset.show).scenario); setTab("p"); }));
     body.querySelectorAll("[data-math]").forEach((x) => x.addEventListener("click", () => { load(opt(x.dataset.math).scenario); BACK = "f"; setTab("a"); }));
     body.querySelectorAll("[data-pin-opt]").forEach((x) => x.addEventListener("click", () => { pin(opt(x.dataset.pinOpt).scenario); BACK = tab; setTab("c"); }));
@@ -727,6 +788,18 @@
     body.querySelectorAll("[data-unpin]").forEach((x) => x.addEventListener("click", () => { PINS.splice(+x.dataset.unpin, 1); draw(); }));
     body.querySelectorAll("[data-csv]").forEach((x) => x.addEventListener("click", csv));
     body.querySelectorAll("[data-type]").forEach((x) => x.addEventListener("click", () => { pickType(x.dataset.type); draw(); }));
+    body.querySelectorAll("[data-mixp]").forEach((x) => x.addEventListener("click", () => setMix(E.mix({ units: st.units, mix: MIXES[+x.dataset.mixp][1] }, ctx()))));
+    body.querySelectorAll("[data-bed]").forEach((x) => x.addEventListener("click", () => { const c = E.mix(st, ctx()), b = +x.dataset.bed; c[b] = Math.max(0, c[b] + Number(x.dataset.d)); setMix(c); }));
+    body.querySelectorAll("input[data-rentby]").forEach((r) => r.addEventListener("change", () => {
+      const v = Number(r.value);
+      if (r.value === "" || !Number.isFinite(v) || v < 0) return;
+      remember(); st.ov.rentBy = Object.assign({}, st.ov.rentBy, { [r.dataset.rentby]: Math.round(v) }); draw();
+    }));
+    body.querySelectorAll("[data-rentby-reset]").forEach((x) => x.addEventListener("click", () => {
+      remember(); const by = Object.assign({}, st.ov.rentBy); delete by[x.dataset.rentbyReset];
+      if (Object.keys(by).length) st.ov.rentBy = by; else delete st.ov.rentBy;
+      draw();
+    }));
     const park = (o) => { st.park = Object.assign({}, st.park, o); draw(); };
     body.querySelectorAll("[data-pper]").forEach((x) => x.addEventListener("click", () => { parkCustom = false; park({ per: Number(x.dataset.pper), count: null }); }));
     body.querySelectorAll("[data-pcustom]").forEach((x) => x.addEventListener("click", () => { parkCustom = true; draw(); const el = document.getElementById("pf-pnum"); if (el) el.focus(); }));
@@ -753,6 +826,7 @@
       r.addEventListener("change", () => {
         const k = r.dataset.k, v = Number(r.value);
         if (k.startsWith("ov.")) st.ov[k.slice(3)] = v; else st[k] = v;
+        if (k === "size") delete st.mix;   // a new average size: the mix follows it again
         settle(); draw();
       });
     });
@@ -800,6 +874,7 @@
       card = el;
       el.classList.add("pf-on");   // one width for every tab
       delete st.ov.land;   // a reader's other numbers (rates, margin, and so on) follow them from lot to lot
+      delete st.mix; PREV = null;
       pickType(fits[fits.length - 1].id);
       PINS.length = 0; WI = null; locks.units = null; locks.tenure = null;
       const r = E.pick(E.search(st, ctx(), {}));
