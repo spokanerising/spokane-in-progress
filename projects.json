@@ -1,8 +1,8 @@
 {
-  "builtAt": "2026-12-14T04:44:53.990753+00:00",
+  "builtAt": "2026-12-14T08:59:41.119423+00:00",
   "sourceDates": {
     "monthlyTables": "2026-08-01",
-    "cityRecords": "2026-12-14T04:44:05+00:00",
+    "cityRecords": "2026-12-14T08:58:55+00:00",
     "weeklyReport": "2026-11-22",
     "zoning": "2026-11-27",
     "transit": "2026-12-13"
@@ -44,31 +44,31 @@
       },
       "Applied": {
         "projects": 43,
-        "projectHomes": 607,
+        "projectHomes": 618,
         "houses": 18,
         "adus": 4,
-        "homes": 629
+        "homes": 640
       },
       "Approved": {
         "projects": 35,
-        "projectHomes": 467,
+        "projectHomes": 472,
         "houses": 6,
         "adus": 0,
-        "homes": 473
+        "homes": 478
       },
       "Under Construction": {
-        "projects": 56,
-        "projectHomes": 1170,
+        "projects": 58,
+        "projectHomes": 1179,
         "houses": 154,
         "adus": 31,
-        "homes": 1355
+        "homes": 1364
       },
       "Complete": {
-        "projects": 35,
-        "projectHomes": 569,
+        "projects": 33,
+        "projectHomes": 567,
         "houses": 114,
         "adus": 30,
-        "homes": 713
+        "homes": 711
       },
       "Stalled": {
         "projects": 73,
@@ -79,6 +79,94 @@
       }
     },
     "hoods": {
+      "Hillyard": {
+        "Pre-Application": {
+          "projects": 3,
+          "projectHomes": 18,
+          "houses": 0,
+          "adus": 0,
+          "homes": 18
+        },
+        "Applied": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Approved": {
+          "projects": 4,
+          "projectHomes": 44,
+          "houses": 0,
+          "adus": 0,
+          "homes": 44
+        },
+        "Under Construction": {
+          "projects": 3,
+          "projectHomes": 206,
+          "houses": 0,
+          "adus": 1,
+          "homes": 207
+        },
+        "Complete": {
+          "projects": 0,
+          "projectHomes": 0,
+          "houses": 0,
+          "adus": 0,
+          "homes": 0
+        },
+        "Stalled": {
+          "projects": 4,
+          "projectHomes": 58,
+          "houses": 0,
+          "adus": 0,
+          "homes": 58
+        }
+      },
+      "Lincoln Heights": {
+        "Pre-Application": {
+          "projects": 2,
+          "projectHomes": 24,
+          "houses": 0,
+          "adus": 0,
+          "homes": 24
+        },
+        "Applied": {
+          "projects": 3,
+          "projectHomes": 8,
+          "houses": 1,
+          "adus": 0,
+          "homes": 9
+        },
+        "Approved": {
+          "projects": 3,
+          "projectHomes": 10,
+          "houses": 0,
+          "adus": 0,
+          "homes": 10
+        },
+        "Under Construction": {
+          "projects": 9,
+          "projectHomes": 43,
+          "houses": 3,
+          "adus": 2,
+          "homes": 48
+        },
+        "Complete": {
+          "projects": 3,
+          "projectHomes": 8,
+          "houses": 4,
+          "adus": 3,
+          "homes": 15
+        },
+        "Stalled": {
+          "projects": 9,
+          "projectHomes": 90,
+          "houses": 0,
+          "adus": 0,
+          "homes": 90
+        }
+      },
       "Northwest": {
         "Pre-Application": {
           "projects": 1,
@@ -103,10 +191,10 @@
         },
         "Under Construction": {
           "projects": 3,
-          "projectHomes": 9,
+          "projectHomes": 10,
           "houses": 35,
           "adus": 2,
-          "homes": 46
+          "homes": 47
         },
         "Complete": {
           "projects": 1,
@@ -167,94 +255,6 @@
           "homes": 33
         }
       },
-      "Lincoln Heights": {
-        "Pre-Application": {
-          "projects": 2,
-          "projectHomes": 24,
-          "houses": 0,
-          "adus": 0,
-          "homes": 24
-        },
-        "Applied": {
-          "projects": 3,
-          "projectHomes": 7,
-          "houses": 1,
-          "adus": 0,
-          "homes": 8
-        },
-        "Approved": {
-          "projects": 3,
-          "projectHomes": 8,
-          "houses": 0,
-          "adus": 0,
-          "homes": 8
-        },
-        "Under Construction": {
-          "projects": 8,
-          "projectHomes": 39,
-          "houses": 3,
-          "adus": 2,
-          "homes": 44
-        },
-        "Complete": {
-          "projects": 4,
-          "projectHomes": 9,
-          "houses": 4,
-          "adus": 3,
-          "homes": 16
-        },
-        "Stalled": {
-          "projects": 9,
-          "projectHomes": 90,
-          "houses": 0,
-          "adus": 0,
-          "homes": 90
-        }
-      },
-      "Hillyard": {
-        "Pre-Application": {
-          "projects": 3,
-          "projectHomes": 18,
-          "houses": 0,
-          "adus": 0,
-          "homes": 18
-        },
-        "Applied": {
-          "projects": 0,
-          "projectHomes": 0,
-          "houses": 0,
-          "adus": 0,
-          "homes": 0
-        },
-        "Approved": {
-          "projects": 4,
-          "projectHomes": 44,
-          "houses": 0,
-          "adus": 0,
-          "homes": 44
-        },
-        "Under Construction": {
-          "projects": 2,
-          "projectHomes": 204,
-          "houses": 0,
-          "adus": 1,
-          "homes": 205
-        },
-        "Complete": {
-          "projects": 1,
-          "projectHomes": 1,
-          "houses": 0,
-          "adus": 0,
-          "homes": 1
-        },
-        "Stalled": {
-          "projects": 4,
-          "projectHomes": 58,
-          "houses": 0,
-          "adus": 0,
-          "homes": 58
-        }
-      },
       "North Hill": {
         "Pre-Application": {
           "projects": 4,
@@ -309,10 +309,10 @@
         },
         "Applied": {
           "projects": 1,
-          "projectHomes": 11,
+          "projectHomes": 12,
           "houses": 0,
           "adus": 0,
-          "homes": 11
+          "homes": 12
         },
         "Approved": {
           "projects": 1,
@@ -353,17 +353,17 @@
         },
         "Applied": {
           "projects": 5,
-          "projectHomes": 58,
+          "projectHomes": 61,
           "houses": 0,
           "adus": 0,
-          "homes": 58
+          "homes": 61
         },
         "Approved": {
           "projects": 1,
-          "projectHomes": 1,
+          "projectHomes": 2,
           "houses": 0,
           "adus": 0,
-          "homes": 1
+          "homes": 2
         },
         "Under Construction": {
           "projects": 5,
@@ -485,10 +485,10 @@
         },
         "Applied": {
           "projects": 3,
-          "projectHomes": 215,
+          "projectHomes": 216,
           "houses": 0,
           "adus": 0,
-          "homes": 215
+          "homes": 216
         },
         "Approved": {
           "projects": 4,
@@ -573,10 +573,10 @@
         },
         "Applied": {
           "projects": 8,
-          "projectHomes": 84,
+          "projectHomes": 85,
           "houses": 1,
           "adus": 0,
-          "homes": 85
+          "homes": 86
         },
         "Approved": {
           "projects": 3,
@@ -617,10 +617,10 @@
         },
         "Applied": {
           "projects": 2,
-          "projectHomes": 6,
+          "projectHomes": 7,
           "houses": 0,
           "adus": 1,
-          "homes": 7
+          "homes": 8
         },
         "Approved": {
           "projects": 0,
@@ -631,10 +631,10 @@
         },
         "Under Construction": {
           "projects": 2,
-          "projectHomes": 10,
+          "projectHomes": 11,
           "houses": 2,
           "adus": 0,
-          "homes": 12
+          "homes": 13
         },
         "Complete": {
           "projects": 0,
@@ -749,17 +749,17 @@
         },
         "Applied": {
           "projects": 1,
-          "projectHomes": 3,
+          "projectHomes": 4,
           "houses": 1,
           "adus": 0,
-          "homes": 4
+          "homes": 5
         },
         "Approved": {
           "projects": 1,
-          "projectHomes": 1,
+          "projectHomes": 2,
           "houses": 0,
           "adus": 0,
-          "homes": 1
+          "homes": 2
         },
         "Under Construction": {
           "projects": 1,
@@ -837,10 +837,10 @@
         },
         "Applied": {
           "projects": 3,
-          "projectHomes": 21,
+          "projectHomes": 22,
           "houses": 0,
           "adus": 0,
-          "homes": 21
+          "homes": 22
         },
         "Approved": {
           "projects": 1,
@@ -895,10 +895,10 @@
         },
         "Under Construction": {
           "projects": 2,
-          "projectHomes": 12,
+          "projectHomes": 13,
           "houses": 47,
           "adus": 1,
-          "homes": 60
+          "homes": 61
         },
         "Complete": {
           "projects": 0,
@@ -1145,10 +1145,10 @@
         },
         "Applied": {
           "projects": 1,
-          "projectHomes": 1,
+          "projectHomes": 2,
           "houses": 1,
           "adus": 0,
-          "homes": 2
+          "homes": 3
         },
         "Approved": {
           "projects": 0,
@@ -1196,10 +1196,10 @@
         },
         "Approved": {
           "projects": 1,
-          "projectHomes": 1,
+          "projectHomes": 2,
           "houses": 1,
           "adus": 0,
-          "homes": 2
+          "homes": 3
         },
         "Under Construction": {
           "projects": 1,
@@ -1357,50 +1357,6 @@
       }
     },
     "districts": {
-      "3": {
-        "Pre-Application": {
-          "projects": 20,
-          "projectHomes": 162,
-          "houses": 0,
-          "adus": 0,
-          "homes": 162
-        },
-        "Applied": {
-          "projects": 14,
-          "projectHomes": 317,
-          "houses": 12,
-          "adus": 1,
-          "homes": 330
-        },
-        "Approved": {
-          "projects": 6,
-          "projectHomes": 91,
-          "houses": 3,
-          "adus": 0,
-          "homes": 94
-        },
-        "Under Construction": {
-          "projects": 20,
-          "projectHomes": 473,
-          "houses": 78,
-          "adus": 8,
-          "homes": 559
-        },
-        "Complete": {
-          "projects": 10,
-          "projectHomes": 74,
-          "houses": 9,
-          "adus": 17,
-          "homes": 100
-        },
-        "Stalled": {
-          "projects": 20,
-          "projectHomes": 477,
-          "houses": 0,
-          "adus": 0,
-          "homes": 477
-        }
-      },
       "1": {
         "Pre-Application": {
           "projects": 16,
@@ -1411,31 +1367,31 @@
         },
         "Applied": {
           "projects": 11,
-          "projectHomes": 149,
+          "projectHomes": 152,
           "houses": 1,
           "adus": 3,
-          "homes": 153
+          "homes": 156
         },
         "Approved": {
           "projects": 15,
-          "projectHomes": 231,
+          "projectHomes": 232,
           "houses": 0,
           "adus": 0,
-          "homes": 231
+          "homes": 232
         },
         "Under Construction": {
-          "projects": 12,
-          "projectHomes": 331,
+          "projects": 13,
+          "projectHomes": 334,
           "houses": 4,
           "adus": 7,
-          "homes": 342
+          "homes": 345
         },
         "Complete": {
-          "projects": 10,
-          "projectHomes": 168,
+          "projects": 9,
+          "projectHomes": 167,
           "houses": 6,
           "adus": 3,
-          "homes": 177
+          "homes": 176
         },
         "Stalled": {
           "projects": 22,
@@ -1455,31 +1411,31 @@
         },
         "Applied": {
           "projects": 18,
-          "projectHomes": 141,
+          "projectHomes": 144,
           "houses": 5,
           "adus": 0,
-          "homes": 146
+          "homes": 149
         },
         "Approved": {
           "projects": 14,
-          "projectHomes": 145,
+          "projectHomes": 148,
           "houses": 3,
           "adus": 0,
-          "homes": 148
+          "homes": 151
         },
         "Under Construction": {
-          "projects": 24,
-          "projectHomes": 366,
+          "projects": 25,
+          "projectHomes": 371,
           "houses": 72,
           "adus": 16,
-          "homes": 454
+          "homes": 459
         },
         "Complete": {
-          "projects": 15,
-          "projectHomes": 327,
+          "projects": 14,
+          "projectHomes": 326,
           "houses": 99,
           "adus": 10,
-          "homes": 436
+          "homes": 435
         },
         "Stalled": {
           "projects": 31,
@@ -1488,12 +1444,423 @@
           "adus": 0,
           "homes": 883
         }
+      },
+      "3": {
+        "Pre-Application": {
+          "projects": 20,
+          "projectHomes": 162,
+          "houses": 0,
+          "adus": 0,
+          "homes": 162
+        },
+        "Applied": {
+          "projects": 14,
+          "projectHomes": 322,
+          "houses": 12,
+          "adus": 1,
+          "homes": 335
+        },
+        "Approved": {
+          "projects": 6,
+          "projectHomes": 92,
+          "houses": 3,
+          "adus": 0,
+          "homes": 95
+        },
+        "Under Construction": {
+          "projects": 20,
+          "projectHomes": 474,
+          "houses": 78,
+          "adus": 8,
+          "homes": 560
+        },
+        "Complete": {
+          "projects": 10,
+          "projectHomes": 74,
+          "houses": 9,
+          "adus": 17,
+          "homes": 100
+        },
+        "Stalled": {
+          "projects": 20,
+          "projectHomes": 477,
+          "houses": 0,
+          "adus": 0,
+          "homes": 477
+        }
       }
     },
     "unknownUnits": 1
   },
   "streetViewKey": "AIzaSyAreaGN70akUqiiz5OEd0NiuJG-9yNMTBU",
   "projects": [
+    {
+      "id": "plat-chebotarev",
+      "name": "6206 N Smith St",
+      "address": "6206 N Smith St",
+      "neighborhood": "Hillyard",
+      "parcelId": "36331.3201",
+      "lat": 47.71428109444592,
+      "lng": -117.37155020402739,
+      "status": "Under Construction",
+      "statusUpdated": "2026-12-14",
+      "stageSource": "city plat map: preliminary plat on file; 1 building permit(s) on its lots",
+      "lastVerified": "2026-12-14",
+      "units": 2,
+      "unitsSource": "city plat map (homes on the plat)",
+      "stories": null,
+      "description": "A two-lot short plat, dividing land for two new homes.",
+      "permitNumbers": [
+        "B2402977BLDR"
+      ],
+      "permits": [
+        {
+          "id": "B2402977BLDR",
+          "type": "Residential Building Permit",
+          "status": "CO Final",
+          "opened": "2024-02-22",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BRN&capID2=00000&capID3=00242&agencyCode=SPOKANE&IsToShowInspection=",
+          "issued": "2024-04-10"
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Under Construction",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Short plat (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "2",
+          "kind": "text"
+        },
+        {
+          "label": "Plat",
+          "value": "Chebotarev: 2-lot short plat; preliminary plat on file",
+          "kind": "text"
+        },
+        {
+          "label": "Permit application",
+          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BRN&capID2=00000&capID3=00242&agencyCode=SPOKANE&IsToShowInspection=",
+          "kind": "link"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane permit and plat maps",
+          "kind": "text"
+        }
+      ],
+      "shortPlat": true,
+      "unitsEstimated": false,
+      "plat": {
+        "name": "Chebotarev",
+        "lots": 2,
+        "type": "SP",
+        "finalDate": ""
+      },
+      "buildingType": "Short plat",
+      "buildingTypeInferred": true,
+      "middleHousing": true,
+      "projectType": "Short plat",
+      "neighborhoodCouncil": "Hillyard",
+      "councilDistrict": 1,
+      "parcels": [
+        "36331.3201"
+      ],
+      "acres": 0.13,
+      "homesPerAcre": 15.4,
+      "zone": "R1",
+      "zoneBase": "R1",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential",
+      "transitMiles": 0.95,
+      "transitStop": "Wellesley @ Lacey",
+      "transitRoutes": [
+        "33"
+      ],
+      "landValue": 75000,
+      "landValueYear": 2027,
+      "sales": [
+        {
+          "date": "2024-11-07",
+          "price": 310000,
+          "parcels": 1,
+          "of": 1
+        }
+      ],
+      "lastSale": {
+        "date": "2024-11-07",
+        "price": 310000,
+        "parcels": 1,
+        "of": 1
+      },
+      "values": [
+        {
+          "year": 2027,
+          "total": 297900,
+          "land": 75000
+        },
+        {
+          "year": 2026,
+          "total": 309600,
+          "land": 75000
+        },
+        {
+          "year": 2025,
+          "total": 241200,
+          "land": 70000
+        },
+        {
+          "year": 2024,
+          "total": 168800,
+          "land": 70000
+        }
+      ],
+      "walk": {
+        "grocery": 1,
+        "school": 1,
+        "park": 3,
+        "library": 0,
+        "food": 2,
+        "nearestGrocery": {
+          "name": "G&B Grocery",
+          "miles": 0.3
+        }
+      },
+      "svPano": "SdubTfe9-Hf86iGStzqykA",
+      "svHeading": 95,
+      "svDate": "2025-05",
+      "historicDistrict": "",
+      "mfteArea": "STIA",
+      "oz2": false,
+      "qct": true,
+      "tract": "53063000201",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.3357,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 1393.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.4757,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": -0.0186,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "reformEnabled": true,
+      "reformRules": [
+        "density"
+      ],
+      "milestones": [],
+      "stageSinceExact": true,
+      "people": []
+    },
+    {
+      "id": "plat-emanuel-unit-lot",
+      "name": "Emanuel Unit Lot",
+      "address": "2901 E 18th Ave",
+      "neighborhood": "Lincoln Heights",
+      "parcelId": "35272.4102",
+      "lat": 47.6394485,
+      "lng": -117.36822753189065,
+      "status": "Under Construction",
+      "statusUpdated": "2026-12-14",
+      "stageSource": "city plat map: preliminary plat on file; 1 building permit(s) on its lots",
+      "lastVerified": "2026-12-14",
+      "units": 2,
+      "unitsSource": "city plat map (homes on the plat)",
+      "stories": null,
+      "description": "A two-lot short plat, dividing land for two new homes.",
+      "permitNumbers": [
+        "B2412743BLDR"
+      ],
+      "permits": [
+        {
+          "id": "B2412743BLDR",
+          "type": "Residential Building Permit",
+          "status": "CO Final",
+          "opened": "2024-07-19",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BRN&capID2=00000&capID3=00900&agencyCode=SPOKANE&IsToShowInspection=",
+          "issued": "2024-10-11"
+        }
+      ],
+      "drbFile": "",
+      "imageUrl": "",
+      "imageCredit": "",
+      "docUrl": "",
+      "docLabel": "",
+      "sourceUrls": [],
+      "autoAdded": true,
+      "fields": [
+        {
+          "label": "Stage",
+          "value": "Under Construction",
+          "kind": "text"
+        },
+        {
+          "kind": "text",
+          "label": "Building type",
+          "value": "Short plat (middle housing)"
+        },
+        {
+          "label": "Housing units",
+          "value": "2",
+          "kind": "text"
+        },
+        {
+          "label": "Plat",
+          "value": "Emanuel Unit Lot: 2-lot short plat; preliminary plat on file",
+          "kind": "text"
+        },
+        {
+          "label": "Permit application",
+          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BRN&capID2=00000&capID3=00900&agencyCode=SPOKANE&IsToShowInspection=",
+          "kind": "link"
+        },
+        {
+          "label": "Source",
+          "value": "City of Spokane permit and plat maps",
+          "kind": "text"
+        }
+      ],
+      "shortPlat": true,
+      "unitsEstimated": false,
+      "plat": {
+        "name": "Emanuel Unit Lot",
+        "lots": 2,
+        "type": "SP",
+        "finalDate": ""
+      },
+      "rental": {
+        "kind": "single family home",
+        "since": "",
+        "records": [
+          "E8310RRAP"
+        ]
+      },
+      "meters": {
+        "count": 1,
+        "first": "2024-11-07",
+        "last": "2024-11-07"
+      },
+      "buildingType": "Short plat",
+      "buildingTypeInferred": true,
+      "middleHousing": true,
+      "projectType": "Short plat",
+      "neighborhoodCouncil": "Lincoln Heights",
+      "councilDistrict": 2,
+      "parcels": [
+        "35272.4102"
+      ],
+      "acres": 0.1,
+      "homesPerAcre": 20.0,
+      "zone": "R1",
+      "zoneBase": "R1",
+      "zoneGroup": "Residential",
+      "zoneName": "Residential",
+      "transitMiles": 0.86,
+      "transitStop": "29th @ Southeast",
+      "transitRoutes": [
+        "4"
+      ],
+      "landValue": 120000,
+      "landValueYear": 2027,
+      "values": [
+        {
+          "year": 2027,
+          "total": 428700,
+          "land": 120000
+        },
+        {
+          "year": 2026,
+          "total": 423800,
+          "land": 100000
+        },
+        {
+          "year": 2025,
+          "total": 95000,
+          "land": 95000
+        }
+      ],
+      "walk": {
+        "grocery": 0,
+        "school": 3,
+        "park": 2,
+        "library": 0,
+        "food": 1,
+        "nearestGrocery": {
+          "name": "Trader Joe's",
+          "miles": 0.7
+        }
+      },
+      "svPano": "4-9YGesOVAJhNmIuQBVxNg",
+      "svHeading": 100,
+      "svDate": "2025-05",
+      "historicDistrict": "",
+      "mfteArea": "AHEA",
+      "oz2": false,
+      "qct": false,
+      "tract": "53063004601",
+      "tractFacts": {
+        "vintage": "ACS 2020\u20132024",
+        "rows": {
+          "renterShare": {
+            "tract": 0.5368,
+            "city": 0.4117
+          },
+          "medianRent": {
+            "tract": 972.0,
+            "city": 1215.0
+          },
+          "rentBurden": {
+            "tract": 0.4762,
+            "city": 0.5291
+          },
+          "popChange": {
+            "tract": 0.1639,
+            "city": 0.0961
+          }
+        }
+      },
+      "fireHazard": 0,
+      "wui": "",
+      "reformEnabled": true,
+      "reformRules": [
+        "density"
+      ],
+      "milestones": [
+        {
+          "date": "2024-11-07",
+          "estimated": false,
+          "label": "Water meter installed"
+        }
+      ],
+      "stageSinceExact": true,
+      "people": []
+    },
     {
       "id": "plat-rowan-cochran",
       "name": "2214 W Rowan Ave",
@@ -2182,188 +2549,6 @@
           "estimated": true
         }
       ],
-      "stageSinceExact": true,
-      "people": []
-    },
-    {
-      "id": "plat-chebotarev",
-      "name": "6206 N Smith St",
-      "address": "6206 N Smith St",
-      "neighborhood": "Hillyard",
-      "parcelId": "36331.3201",
-      "lat": 47.71428109444592,
-      "lng": -117.37155020402739,
-      "status": "Complete",
-      "statusUpdated": "2026-12-10",
-      "stageSource": "city plat map: preliminary plat on file; 1 building permit(s) on its lots",
-      "lastVerified": "2026-12-14",
-      "units": 1,
-      "unitsSource": "city permit map (new homes permitted on the plat's lots)",
-      "stories": null,
-      "description": "A two-lot short plat, dividing land for one new home.",
-      "permitNumbers": [
-        "B2402977BLDR"
-      ],
-      "permits": [
-        {
-          "id": "B2402977BLDR",
-          "type": "Residential Building Permit",
-          "status": "CO Final",
-          "opened": "2024-02-22",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BRN&capID2=00000&capID3=00242&agencyCode=SPOKANE&IsToShowInspection=",
-          "issued": "2024-04-10"
-        }
-      ],
-      "drbFile": "",
-      "imageUrl": "",
-      "imageCredit": "",
-      "docUrl": "",
-      "docLabel": "",
-      "sourceUrls": [],
-      "autoAdded": true,
-      "fields": [
-        {
-          "label": "Stage",
-          "value": "Complete",
-          "kind": "text"
-        },
-        {
-          "kind": "text",
-          "label": "Building type",
-          "value": "Short plat (middle housing)"
-        },
-        {
-          "label": "Housing units",
-          "value": "1",
-          "kind": "text"
-        },
-        {
-          "label": "Plat",
-          "value": "Chebotarev: 2-lot short plat; preliminary plat on file",
-          "kind": "text"
-        },
-        {
-          "label": "Permit application",
-          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BRN&capID2=00000&capID3=00242&agencyCode=SPOKANE&IsToShowInspection=",
-          "kind": "link"
-        },
-        {
-          "label": "Source",
-          "value": "City of Spokane permit and plat maps",
-          "kind": "text"
-        }
-      ],
-      "shortPlat": true,
-      "unitsEstimated": false,
-      "plat": {
-        "name": "Chebotarev",
-        "lots": 2,
-        "type": "SP",
-        "finalDate": ""
-      },
-      "buildingType": "Short plat",
-      "buildingTypeInferred": true,
-      "middleHousing": true,
-      "projectType": "Short plat",
-      "neighborhoodCouncil": "Hillyard",
-      "councilDistrict": 1,
-      "parcels": [
-        "36331.3201"
-      ],
-      "acres": 0.13,
-      "homesPerAcre": 7.7,
-      "zone": "R1",
-      "zoneBase": "R1",
-      "zoneGroup": "Residential",
-      "zoneName": "Residential",
-      "transitMiles": 0.95,
-      "transitStop": "Wellesley @ Lacey",
-      "transitRoutes": [
-        "33"
-      ],
-      "landValue": 75000,
-      "landValueYear": 2027,
-      "sales": [
-        {
-          "date": "2024-11-07",
-          "price": 310000,
-          "parcels": 1,
-          "of": 1
-        }
-      ],
-      "lastSale": {
-        "date": "2024-11-07",
-        "price": 310000,
-        "parcels": 1,
-        "of": 1
-      },
-      "values": [
-        {
-          "year": 2027,
-          "total": 297900,
-          "land": 75000
-        },
-        {
-          "year": 2026,
-          "total": 309600,
-          "land": 75000
-        },
-        {
-          "year": 2025,
-          "total": 241200,
-          "land": 70000
-        },
-        {
-          "year": 2024,
-          "total": 168800,
-          "land": 70000
-        }
-      ],
-      "walk": {
-        "grocery": 1,
-        "school": 1,
-        "park": 3,
-        "library": 0,
-        "food": 2,
-        "nearestGrocery": {
-          "name": "G&B Grocery",
-          "miles": 0.3
-        }
-      },
-      "svPano": "SdubTfe9-Hf86iGStzqykA",
-      "svHeading": 95,
-      "svDate": "2025-05",
-      "historicDistrict": "",
-      "mfteArea": "STIA",
-      "oz2": false,
-      "qct": true,
-      "tract": "53063000201",
-      "tractFacts": {
-        "vintage": "ACS 2020\u20132024",
-        "rows": {
-          "renterShare": {
-            "tract": 0.3357,
-            "city": 0.4117
-          },
-          "medianRent": {
-            "tract": 1393.0,
-            "city": 1215.0
-          },
-          "rentBurden": {
-            "tract": 0.4757,
-            "city": 0.5291
-          },
-          "popChange": {
-            "tract": -0.0186,
-            "city": 0.0961
-          }
-        }
-      },
-      "fireHazard": 0,
-      "wui": "",
-      "reformEnabled": false,
-      "reformRules": [],
-      "milestones": [],
       "stageSinceExact": true,
       "people": []
     },
@@ -18217,12 +18402,12 @@
       "permitNumbers": [
         "B2515401BLDC",
         "B2515403BLDC",
-        "P2604653WTAP",
-        "P2604654WMTR",
-        "P2604655SEFC",
         "P2604656SEFC",
         "P2604657WTAP",
         "P2604658WMTR",
+        "P2604653WTAP",
+        "P2604654WMTR",
+        "P2604655SEFC",
         "B2612205ELEC",
         "B2613860PLMB",
         "B2613861MECH",
@@ -18248,27 +18433,6 @@
           "issued": "2026-07-27"
         },
         {
-          "id": "P2604653WTAP",
-          "type": "Water Tap Permit",
-          "status": "Issued",
-          "opened": "2026-08-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00430&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604654WMTR",
-          "type": "Water Meter Permit",
-          "status": "Issued",
-          "opened": "2026-08-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00266&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604655SEFC",
-          "type": "Sewer Full Connect",
-          "status": "Issued",
-          "opened": "2026-08-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01712&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "P2604656SEFC",
           "type": "Sewer Full Connect",
           "status": "Pending",
@@ -18288,6 +18452,27 @@
           "status": "Pending",
           "opened": "2026-08-14",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00267&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604653WTAP",
+          "type": "Water Tap Permit",
+          "status": "Issued",
+          "opened": "2026-08-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00430&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604654WMTR",
+          "type": "Water Meter Permit",
+          "status": "Issued",
+          "opened": "2026-08-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00266&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604655SEFC",
+          "type": "Sewer Full Connect",
+          "status": "Issued",
+          "opened": "2026-08-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01712&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2612205ELEC",
@@ -22322,10 +22507,10 @@
       "statusUpdated": "2026-06-23",
       "stageSource": "city plat map: final plat recorded; 1 building permit(s) on its lots",
       "lastVerified": "2026-12-14",
-      "units": 8,
-      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
+      "units": 9,
+      "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A nine-lot short plat, dividing land for eight new homes.",
+      "description": "A nine-lot short plat, dividing land for nine new homes.",
       "permitNumbers": [
         "B2609428BLDR"
       ],
@@ -22359,7 +22544,7 @@
         },
         {
           "label": "Housing units",
-          "value": "8",
+          "value": "9",
           "kind": "text"
         },
         {
@@ -22379,7 +22564,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": true,
+      "unitsEstimated": false,
       "plat": {
         "name": "Lincoln Way",
         "lots": 9,
@@ -22396,7 +22581,7 @@
         "34062.6205"
       ],
       "acres": 0.2,
-      "homesPerAcre": 40.0,
+      "homesPerAcre": 45.0,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -32350,10 +32535,10 @@
       "statusUpdated": "2026-04-07",
       "stageSource": "city plat map: final plat recorded; 1 building permit(s) on its lots",
       "lastVerified": "2026-12-14",
-      "units": 5,
-      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
+      "units": 6,
+      "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A six-lot short plat, dividing land for five new homes.",
+      "description": "A six-lot short plat, dividing land for six new homes.",
       "permitNumbers": [
         "B2604879BLDR"
       ],
@@ -32387,7 +32572,7 @@
         },
         {
           "label": "Housing units",
-          "value": "5",
+          "value": "6",
           "kind": "text"
         },
         {
@@ -32407,7 +32592,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": true,
+      "unitsEstimated": false,
       "plat": {
         "name": "Costello",
         "lots": 6,
@@ -32424,7 +32609,7 @@
         "26273.5803"
       ],
       "acres": 0.32,
-      "homesPerAcre": 15.6,
+      "homesPerAcre": 18.8,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -41157,10 +41342,10 @@
       "statusUpdated": "2026-01-20",
       "stageSource": "city plat map: preliminary plat on file; 1 building permit(s) on its lots",
       "lastVerified": "2026-12-14",
-      "units": 1,
-      "unitsSource": "city permit map (new homes permitted on the plat's lots)",
+      "units": 2,
+      "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A two-lot short plat, dividing land for one new home.",
+      "description": "A two-lot short plat, dividing land for two new homes.",
       "permitNumbers": [
         "B2518691BLDR"
       ],
@@ -41194,7 +41379,7 @@
         },
         {
           "label": "Housing units",
-          "value": "1",
+          "value": "2",
           "kind": "text"
         },
         {
@@ -41231,7 +41416,7 @@
         "35274.4401"
       ],
       "acres": 0.15,
-      "homesPerAcre": 6.7,
+      "homesPerAcre": 13.3,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -41284,8 +41469,10 @@
       },
       "fireHazard": 0,
       "wui": "interface",
-      "reformEnabled": false,
-      "reformRules": [],
+      "reformEnabled": true,
+      "reformRules": [
+        "density"
+      ],
       "milestones": [],
       "stageSinceExact": false,
       "people": []
@@ -42413,10 +42600,10 @@
       "statusUpdated": "2026-01-06",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
       "lastVerified": "2026-12-14",
-      "units": 1,
-      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
+      "units": 2,
+      "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A two-lot short plat, dividing land for one new home.",
+      "description": "A two-lot short plat, dividing land for two new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -42439,7 +42626,7 @@
         },
         {
           "label": "Housing units",
-          "value": "1",
+          "value": "2",
           "kind": "text"
         },
         {
@@ -42454,7 +42641,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": true,
+      "unitsEstimated": false,
       "plat": {
         "name": "Palazzo Addition",
         "lots": 2,
@@ -42471,7 +42658,7 @@
         "35094.4002"
       ],
       "acres": 0.1,
-      "homesPerAcre": 10.0,
+      "homesPerAcre": 20.0,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -43230,10 +43417,10 @@
       "statusUpdated": "2025-11-25",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
       "lastVerified": "2026-12-14",
-      "units": 7,
-      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
+      "units": 8,
+      "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "An eight-lot short plat, dividing land for seven new homes.",
+      "description": "An eight-lot short plat, dividing land for eight new homes.",
       "permitNumbers": [
         "B2603626BLDR",
         "B2603627BLDR",
@@ -43300,7 +43487,7 @@
         },
         {
           "label": "Housing units",
-          "value": "7",
+          "value": "8",
           "kind": "text"
         },
         {
@@ -43325,7 +43512,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": true,
+      "unitsEstimated": false,
       "plat": {
         "name": "Hartson Unit Lot Subdivision",
         "lots": 8,
@@ -43372,7 +43559,7 @@
         "35213.1820"
       ],
       "acres": 0.31,
-      "homesPerAcre": 22.6,
+      "homesPerAcre": 25.8,
       "zone": "RMF",
       "zoneBase": "RMF",
       "zoneGroup": "Residential",
@@ -43518,10 +43705,10 @@
       "statusUpdated": "2025-11-13",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
       "lastVerified": "2026-12-14",
-      "units": 1,
-      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
+      "units": 2,
+      "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A two-lot short plat, dividing land for one new home.",
+      "description": "A two-lot short plat, dividing land for two new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -43544,7 +43731,7 @@
         },
         {
           "label": "Housing units",
-          "value": "1",
+          "value": "2",
           "kind": "text"
         },
         {
@@ -43559,7 +43746,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": true,
+      "unitsEstimated": false,
       "plat": {
         "name": "Lincoln Sinto",
         "lots": 2,
@@ -43576,7 +43763,7 @@
         "35182.5101"
       ],
       "acres": 0.12,
-      "homesPerAcre": 8.3,
+      "homesPerAcre": 16.7,
       "zone": "RHD-55",
       "zoneBase": "RHD",
       "zoneGroup": "Residential",
@@ -45820,10 +46007,10 @@
       "statusUpdated": "2025-10-21",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
       "lastVerified": "2026-12-14",
-      "units": 1,
-      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
+      "units": 2,
+      "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A two-lot short plat, dividing land for one new home.",
+      "description": "A two-lot short plat, dividing land for two new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -45846,7 +46033,7 @@
         },
         {
           "label": "Housing units",
-          "value": "1",
+          "value": "2",
           "kind": "text"
         },
         {
@@ -45861,7 +46048,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": true,
+      "unitsEstimated": false,
       "plat": {
         "name": "Wolf",
         "lots": 2,
@@ -45878,7 +46065,7 @@
         "35073.7101"
       ],
       "acres": 0.07,
-      "homesPerAcre": 14.3,
+      "homesPerAcre": 28.6,
       "zone": "R2",
       "zoneBase": "R2",
       "zoneGroup": "Residential",
@@ -46870,10 +47057,10 @@
       "statusUpdated": "2025-10-08",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
       "lastVerified": "2026-12-14",
-      "units": 1,
-      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
+      "units": 2,
+      "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A two-lot short plat, dividing land for one new home.",
+      "description": "A two-lot short plat, dividing land for two new homes.",
       "permitNumbers": [
         "B2604678BLDR",
         "B2604679BLDR"
@@ -46916,7 +47103,7 @@
         },
         {
           "label": "Housing units",
-          "value": "1",
+          "value": "2",
           "kind": "text"
         },
         {
@@ -46931,7 +47118,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": true,
+      "unitsEstimated": false,
       "plat": {
         "name": "Minnehaha Park Homes",
         "lots": 2,
@@ -50292,10 +50479,10 @@
       "statusUpdated": "2025-07-28",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
       "lastVerified": "2026-12-14",
-      "units": 11,
-      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
+      "units": 12,
+      "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A 12-lot short plat, dividing land for 11 new homes.",
+      "description": "A 12-lot short plat, dividing land for 12 new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -50318,7 +50505,7 @@
         },
         {
           "label": "Housing units",
-          "value": "11",
+          "value": "12",
           "kind": "text"
         },
         {
@@ -50333,7 +50520,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": true,
+      "unitsEstimated": false,
       "plat": {
         "name": "Strong Raod Resid. Dev.",
         "lots": 12,
@@ -50358,7 +50545,7 @@
         "26245.0054"
       ],
       "acres": 1.62,
-      "homesPerAcre": 6.8,
+      "homesPerAcre": 7.4,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -52032,20 +52219,20 @@
         "B2519233ELEC",
         "B2519418ELEC",
         "B2519421ELEC",
-        "B2519575PLMB",
         "B2519576PLMB",
         "B2519574PLMB",
-        "B2519952MECH",
+        "B2519575PLMB",
         "B2519954MECH",
         "B2519953MECH",
-        "B2600004ELEC",
+        "B2519952MECH",
         "B2600005ELEC",
-        "B2607598MECH",
-        "B2607624PLMB",
+        "B2600004ELEC",
         "B2607599MECH",
         "B2607625PLMB",
-        "B2607887ELEC",
-        "B2607885ELEC"
+        "B2607598MECH",
+        "B2607624PLMB",
+        "B2607885ELEC",
+        "B2607887ELEC"
       ],
       "permits": [
         {
@@ -52170,13 +52357,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=07229&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2519575PLMB",
-          "type": "Plumbing Permit",
-          "status": "Final",
-          "opened": "2025-11-24",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01206&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2519576PLMB",
           "type": "Plumbing Permit",
           "status": "Final",
@@ -52191,11 +52371,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01205&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2519952MECH",
-          "type": "Mechanical Permit",
+          "id": "B2519575PLMB",
+          "type": "Plumbing Permit",
           "status": "Final",
-          "opened": "2025-12-04",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=05092&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2025-11-24",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01206&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2519954MECH",
@@ -52212,11 +52392,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=05093&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2600004ELEC",
-          "type": "Electrical ePermit - Remodels",
+          "id": "B2519952MECH",
+          "type": "Mechanical Permit",
           "status": "Final",
-          "opened": "2026-01-02",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00003&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2025-12-04",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=05092&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2600005ELEC",
@@ -52226,18 +52406,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00004&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2607598MECH",
-          "type": "Mechanical Permit",
+          "id": "B2600004ELEC",
+          "type": "Electrical ePermit - Remodels",
           "status": "Final",
-          "opened": "2026-05-22",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01960&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2607624PLMB",
-          "type": "Plumbing Permit",
-          "status": "Issued",
-          "opened": "2026-05-22",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00453&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2026-01-02",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00003&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2607599MECH",
@@ -52254,11 +52427,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00454&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2607887ELEC",
-          "type": "Electrical Permit",
+          "id": "B2607598MECH",
+          "type": "Mechanical Permit",
           "status": "Final",
-          "opened": "2026-05-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=02800&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2026-05-22",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01960&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2607624PLMB",
+          "type": "Plumbing Permit",
+          "status": "Issued",
+          "opened": "2026-05-22",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00453&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2607885ELEC",
@@ -52266,6 +52446,13 @@
           "status": "Final",
           "opened": "2026-05-28",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=02799&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2607887ELEC",
+          "type": "Electrical Permit",
+          "status": "Final",
+          "opened": "2026-05-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=02800&agencyCode=SPOKANE&IsToShowInspection="
         }
       ],
       "drbFile": "",
@@ -54074,10 +54261,10 @@
       "statusUpdated": "2025-05-12",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
       "lastVerified": "2026-12-14",
-      "units": 1,
-      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
+      "units": 2,
+      "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A two-lot short plat, dividing land for one new home.",
+      "description": "A two-lot short plat, dividing land for two new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -54100,7 +54287,7 @@
         },
         {
           "label": "Housing units",
-          "value": "1",
+          "value": "2",
           "kind": "text"
         },
         {
@@ -54115,7 +54302,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": true,
+      "unitsEstimated": false,
       "plat": {
         "name": "AH Land",
         "lots": 2,
@@ -54132,7 +54319,7 @@
         "25121.7002"
       ],
       "acres": 0.15,
-      "homesPerAcre": 6.7,
+      "homesPerAcre": 13.3,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -56249,10 +56436,10 @@
       "statusUpdated": "2025-02-26",
       "stageSource": "city plat map: preliminary plat on file; 1 building permit(s) on its lots",
       "lastVerified": "2026-12-14",
-      "units": 2,
-      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
+      "units": 3,
+      "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A three-lot short plat, dividing land for two new homes.",
+      "description": "A three-lot short plat, dividing land for three new homes.",
       "permitNumbers": [
         "B2503134BLDR"
       ],
@@ -56286,7 +56473,7 @@
         },
         {
           "label": "Housing units",
-          "value": "2",
+          "value": "3",
           "kind": "text"
         },
         {
@@ -56306,7 +56493,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": true,
+      "unitsEstimated": false,
       "plat": {
         "name": "Baldwin and Regal",
         "lots": 3,
@@ -56323,7 +56510,7 @@
         "35103.3801"
       ],
       "acres": 0.11,
-      "homesPerAcre": 18.2,
+      "homesPerAcre": 27.3,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -57331,8 +57518,8 @@
         "B2505287PLMB",
         "B2505518ELEC",
         "B2505580ELEC",
-        "B2505609ELEC",
         "B2505601PLMB",
+        "B2505609ELEC",
         "B2506136ELEC",
         "B2506311PLMB",
         "B2506948ELEC",
@@ -57341,17 +57528,17 @@
         "B2507854MECH",
         "B2508009MECH",
         "B2508055MECH",
-        "B2508035PLMB",
-        "B2508054MECH",
         "B2508056MECH",
+        "B2508054MECH",
+        "B2508035PLMB",
         "B2508053MECH",
         "B2510197PLMB",
         "B2510199PLMB",
         "B2510200PLMB",
         "B2510705PLMB",
+        "B2513552MECH",
         "B2513514ELEC",
         "B2513553MECH",
-        "B2513552MECH",
         "B2513846ELEC",
         "B2513845ELEC",
         "B2513969ELEC",
@@ -57363,12 +57550,12 @@
         "B2515549ELEC",
         "B2516090ELEC",
         "B2517394ELEC",
-        "B2518502PLMB",
         "B2518501PLMB",
+        "B2518502PLMB",
         "B2518580PLMB",
         "B2518582PLMB",
-        "B2518981MECH",
         "B2518979MECH",
+        "B2518981MECH",
         "B2519048MECH",
         "B2519049MECH",
         "B2519149MECH",
@@ -58001,18 +58188,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=02190&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2505609ELEC",
-          "type": "Electrical ePermit-New Bldgs & Addtns",
-          "status": "Final",
-          "opened": "2025-04-08",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=02198&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2505601PLMB",
           "type": "Plumbing Permit",
           "status": "Final",
           "opened": "2025-04-08",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00346&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2505609ELEC",
+          "type": "Electrical ePermit-New Bldgs & Addtns",
+          "status": "Final",
+          "opened": "2025-04-08",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=02198&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2506136ELEC",
@@ -58071,11 +58258,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01957&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2508035PLMB",
-          "type": "Plumbing Permit",
+          "id": "B2508056MECH",
+          "type": "Mechanical Permit",
           "status": "Final",
           "opened": "2025-05-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00502&agencyCode=SPOKANE&IsToShowInspection="
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01958&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2508054MECH",
@@ -58085,11 +58272,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01956&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2508056MECH",
-          "type": "Mechanical Permit",
+          "id": "B2508035PLMB",
+          "type": "Plumbing Permit",
           "status": "Final",
           "opened": "2025-05-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01958&agencyCode=SPOKANE&IsToShowInspection="
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00502&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2508053MECH",
@@ -58127,6 +58314,13 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00667&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
+          "id": "B2513552MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-08-12",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=03411&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
           "id": "B2513514ELEC",
           "type": "Electrical ePermit-New Bldgs & Addtns",
           "status": "Final",
@@ -58139,13 +58333,6 @@
           "status": "Final",
           "opened": "2025-08-12",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=03412&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2513552MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-08-12",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=03411&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2513846ELEC",
@@ -58225,18 +58412,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=06498&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2518502PLMB",
-          "type": "Plumbing Permit",
-          "status": "Final",
-          "opened": "2025-11-05",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01152&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2518501PLMB",
           "type": "Plumbing Permit",
           "status": "Final",
           "opened": "2025-11-05",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01151&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2518502PLMB",
+          "type": "Plumbing Permit",
+          "status": "Final",
+          "opened": "2025-11-05",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01152&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2518580PLMB",
@@ -58253,18 +58440,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01156&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2518981MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-11-13",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04796&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2518979MECH",
           "type": "Mechanical Permit",
           "status": "Final",
           "opened": "2025-11-13",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04795&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2518981MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-11-13",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04796&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2519048MECH",
@@ -59871,187 +60058,6 @@
       "people": []
     },
     {
-      "id": "plat-emanuel-unit-lot",
-      "name": "Emanuel Unit Lot",
-      "address": "2901 E 18th Ave",
-      "neighborhood": "Lincoln Heights",
-      "parcelId": "35272.4102",
-      "lat": 47.6394485,
-      "lng": -117.36822753189065,
-      "status": "Complete",
-      "statusUpdated": "2024-11-07",
-      "stageSource": "city plat map: preliminary plat on file; 1 building permit(s) on its lots",
-      "lastVerified": "2026-12-14",
-      "units": 1,
-      "unitsSource": "city permit map (new homes permitted on the plat's lots)",
-      "stories": null,
-      "description": "A two-lot short plat, dividing land for one new home.",
-      "permitNumbers": [
-        "B2412743BLDR"
-      ],
-      "permits": [
-        {
-          "id": "B2412743BLDR",
-          "type": "Residential Building Permit",
-          "status": "CO Final",
-          "opened": "2024-07-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BRN&capID2=00000&capID3=00900&agencyCode=SPOKANE&IsToShowInspection=",
-          "issued": "2024-10-11"
-        }
-      ],
-      "drbFile": "",
-      "imageUrl": "",
-      "imageCredit": "",
-      "docUrl": "",
-      "docLabel": "",
-      "sourceUrls": [],
-      "autoAdded": true,
-      "fields": [
-        {
-          "label": "Stage",
-          "value": "Complete",
-          "kind": "text"
-        },
-        {
-          "kind": "text",
-          "label": "Building type",
-          "value": "Short plat (middle housing)"
-        },
-        {
-          "label": "Housing units",
-          "value": "1",
-          "kind": "text"
-        },
-        {
-          "label": "Plat",
-          "value": "Emanuel Unit Lot: 2-lot short plat; preliminary plat on file",
-          "kind": "text"
-        },
-        {
-          "label": "Permit application",
-          "value": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=24BRN&capID2=00000&capID3=00900&agencyCode=SPOKANE&IsToShowInspection=",
-          "kind": "link"
-        },
-        {
-          "label": "Source",
-          "value": "City of Spokane permit and plat maps",
-          "kind": "text"
-        }
-      ],
-      "shortPlat": true,
-      "unitsEstimated": false,
-      "plat": {
-        "name": "Emanuel Unit Lot",
-        "lots": 2,
-        "type": "SP",
-        "finalDate": ""
-      },
-      "rental": {
-        "kind": "single family home",
-        "since": "",
-        "records": [
-          "E8310RRAP"
-        ]
-      },
-      "meters": {
-        "count": 1,
-        "first": "2024-11-07",
-        "last": "2024-11-07"
-      },
-      "buildingType": "Short plat",
-      "buildingTypeInferred": true,
-      "middleHousing": true,
-      "projectType": "Short plat",
-      "neighborhoodCouncil": "Lincoln Heights",
-      "councilDistrict": 2,
-      "parcels": [
-        "35272.4102"
-      ],
-      "acres": 0.1,
-      "homesPerAcre": 10.0,
-      "zone": "R1",
-      "zoneBase": "R1",
-      "zoneGroup": "Residential",
-      "zoneName": "Residential",
-      "transitMiles": 0.86,
-      "transitStop": "29th @ Southeast",
-      "transitRoutes": [
-        "4"
-      ],
-      "landValue": 120000,
-      "landValueYear": 2027,
-      "values": [
-        {
-          "year": 2027,
-          "total": 428700,
-          "land": 120000
-        },
-        {
-          "year": 2026,
-          "total": 423800,
-          "land": 100000
-        },
-        {
-          "year": 2025,
-          "total": 95000,
-          "land": 95000
-        }
-      ],
-      "walk": {
-        "grocery": 0,
-        "school": 3,
-        "park": 2,
-        "library": 0,
-        "food": 1,
-        "nearestGrocery": {
-          "name": "Trader Joe's",
-          "miles": 0.7
-        }
-      },
-      "svPano": "4-9YGesOVAJhNmIuQBVxNg",
-      "svHeading": 100,
-      "svDate": "2025-05",
-      "historicDistrict": "",
-      "mfteArea": "AHEA",
-      "oz2": false,
-      "qct": false,
-      "tract": "53063004601",
-      "tractFacts": {
-        "vintage": "ACS 2020\u20132024",
-        "rows": {
-          "renterShare": {
-            "tract": 0.5368,
-            "city": 0.4117
-          },
-          "medianRent": {
-            "tract": 972.0,
-            "city": 1215.0
-          },
-          "rentBurden": {
-            "tract": 0.4762,
-            "city": 0.5291
-          },
-          "popChange": {
-            "tract": 0.1639,
-            "city": 0.0961
-          }
-        }
-      },
-      "fireHazard": 0,
-      "wui": "",
-      "reformEnabled": false,
-      "reformRules": [],
-      "milestones": [
-        {
-          "date": "2024-11-07",
-          "estimated": false,
-          "label": "Water meter installed"
-        }
-      ],
-      "stageSinceExact": false,
-      "people": []
-    },
-    {
       "id": "plat-ah-land-sp",
       "name": "1729 W Grace Ave",
       "address": "1729 W Grace Ave",
@@ -60063,10 +60069,10 @@
       "statusUpdated": "2024-11-06",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
       "lastVerified": "2026-12-14",
-      "units": 1,
-      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
+      "units": 2,
+      "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A two-lot short plat, dividing land for one new home.",
+      "description": "A two-lot short plat, dividing land for two new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -60089,7 +60095,7 @@
         },
         {
           "label": "Housing units",
-          "value": "1",
+          "value": "2",
           "kind": "text"
         },
         {
@@ -60104,7 +60110,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": true,
+      "unitsEstimated": false,
       "plat": {
         "name": "AH Land",
         "lots": 2,
@@ -60121,7 +60127,7 @@
         "25121.0006"
       ],
       "acres": 0.19,
-      "homesPerAcre": 5.3,
+      "homesPerAcre": 10.5,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -60216,10 +60222,10 @@
       "statusUpdated": "2024-11-06",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
       "lastVerified": "2026-12-14",
-      "units": 1,
-      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
+      "units": 2,
+      "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A two-lot short plat, dividing land for one new home.",
+      "description": "A two-lot short plat, dividing land for two new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -60242,7 +60248,7 @@
         },
         {
           "label": "Housing units",
-          "value": "1",
+          "value": "2",
           "kind": "text"
         },
         {
@@ -60257,7 +60263,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": true,
+      "unitsEstimated": false,
       "plat": {
         "name": "Locarno",
         "lots": 2,
@@ -60274,7 +60280,7 @@
         "35214.2912"
       ],
       "acres": 0.23,
-      "homesPerAcre": 4.3,
+      "homesPerAcre": 8.7,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -63666,10 +63672,10 @@
       "statusUpdated": "2024-07-22",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
       "lastVerified": "2026-12-14",
-      "units": 1,
-      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
+      "units": 2,
+      "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A two-lot short plat, dividing land for one new home.",
+      "description": "A two-lot short plat, dividing land for two new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -63692,7 +63698,7 @@
         },
         {
           "label": "Housing units",
-          "value": "1",
+          "value": "2",
           "kind": "text"
         },
         {
@@ -63707,7 +63713,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": true,
+      "unitsEstimated": false,
       "plat": {
         "name": "Dziubenko",
         "lots": 2,
@@ -63724,7 +63730,7 @@
         "25354.0201"
       ],
       "acres": 1.41,
-      "homesPerAcre": 0.7,
+      "homesPerAcre": 1.4,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -63813,10 +63819,10 @@
       "statusUpdated": "2024-07-22",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
       "lastVerified": "2026-12-14",
-      "units": 3,
-      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
+      "units": 4,
+      "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A four-lot short plat, dividing land for three new homes.",
+      "description": "A four-lot short plat, dividing land for four new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -63839,7 +63845,7 @@
         },
         {
           "label": "Housing units",
-          "value": "3",
+          "value": "4",
           "kind": "text"
         },
         {
@@ -63854,7 +63860,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": true,
+      "unitsEstimated": false,
       "plat": {
         "name": "Garland Avenue",
         "lots": 4,
@@ -63871,7 +63877,7 @@
         "35042.4527"
       ],
       "acres": 0.09,
-      "homesPerAcre": 33.3,
+      "homesPerAcre": 44.4,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -64325,10 +64331,10 @@
       "statusUpdated": "2024-06-16",
       "stageSource": "city plat map: final plat recorded; 1 building permit(s) on its lots",
       "lastVerified": "2026-12-14",
-      "units": 3,
-      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
+      "units": 4,
+      "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A four-lot short plat, dividing land for three new homes.",
+      "description": "A four-lot short plat, dividing land for four new homes.",
       "permitNumbers": [
         "B2410427BLDR"
       ],
@@ -64362,7 +64368,7 @@
         },
         {
           "label": "Housing units",
-          "value": "3",
+          "value": "4",
           "kind": "text"
         },
         {
@@ -64382,7 +64388,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": true,
+      "unitsEstimated": false,
       "plat": {
         "name": "Durkoop Pocket Residential",
         "lots": 4,
@@ -64399,7 +64405,7 @@
         "35272.3903"
       ],
       "acres": 0.12,
-      "homesPerAcre": 25.0,
+      "homesPerAcre": 33.3,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -65302,10 +65308,10 @@
       "statusUpdated": "2024-04-22",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
       "lastVerified": "2026-12-14",
-      "units": 1,
-      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
+      "units": 2,
+      "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A two-lot short plat, dividing land for one new home.",
+      "description": "A two-lot short plat, dividing land for two new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -65328,7 +65334,7 @@
         },
         {
           "label": "Housing units",
-          "value": "1",
+          "value": "2",
           "kind": "text"
         },
         {
@@ -65343,7 +65349,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": true,
+      "unitsEstimated": false,
       "plat": {
         "name": "Cornerstone",
         "lots": 2,
@@ -65360,7 +65366,7 @@
         "35063.4802"
       ],
       "acres": 0.16,
-      "homesPerAcre": 6.2,
+      "homesPerAcre": 12.5,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -66632,10 +66638,10 @@
       "statusUpdated": "2024-02-09",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
       "lastVerified": "2026-12-14",
-      "units": 1,
-      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
+      "units": 2,
+      "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A two-lot short plat, dividing land for one new home.",
+      "description": "A two-lot short plat, dividing land for two new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -66658,7 +66664,7 @@
         },
         {
           "label": "Housing units",
-          "value": "1",
+          "value": "2",
           "kind": "text"
         },
         {
@@ -66673,7 +66679,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": true,
+      "unitsEstimated": false,
       "plat": {
         "name": "Bond",
         "lots": 2,
@@ -66690,7 +66696,7 @@
         "35294.1001"
       ],
       "acres": 0.46,
-      "homesPerAcre": 2.2,
+      "homesPerAcre": 4.3,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -67966,10 +67972,10 @@
       "statusUpdated": "2023-05-11",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
       "lastVerified": "2026-12-14",
-      "units": 1,
-      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
+      "units": 2,
+      "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A two-lot short plat, dividing land for one new home.",
+      "description": "A two-lot short plat, dividing land for two new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -67992,7 +67998,7 @@
         },
         {
           "label": "Housing units",
-          "value": "1",
+          "value": "2",
           "kind": "text"
         },
         {
@@ -68007,7 +68013,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": true,
+      "unitsEstimated": false,
       "plat": {
         "name": "15th Avenue",
         "lots": 2,
@@ -68024,7 +68030,7 @@
         "35272.4002"
       ],
       "acres": 0.19,
-      "homesPerAcre": 5.3,
+      "homesPerAcre": 10.5,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -68134,10 +68140,10 @@
       "statusUpdated": "2023-05-01",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
       "lastVerified": "2026-12-14",
-      "units": 1,
-      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
+      "units": 2,
+      "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A two-lot short plat, dividing land for one new home.",
+      "description": "A two-lot short plat, dividing land for two new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -68160,7 +68166,7 @@
         },
         {
           "label": "Housing units",
-          "value": "1",
+          "value": "2",
           "kind": "text"
         },
         {
@@ -68175,7 +68181,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": true,
+      "unitsEstimated": false,
       "plat": {
         "name": "Courtland Avenue",
         "lots": 2,
@@ -68192,7 +68198,7 @@
         "35044.1301"
       ],
       "acres": 0.15,
-      "homesPerAcre": 6.7,
+      "homesPerAcre": 13.3,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",
@@ -68632,10 +68638,10 @@
       "statusUpdated": "2023-02-01",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
       "lastVerified": "2026-12-14",
-      "units": 1,
-      "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
+      "units": 2,
+      "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
-      "description": "A two-lot short plat, dividing land for one new home.",
+      "description": "A two-lot short plat, dividing land for two new homes.",
       "permitNumbers": [],
       "permits": [],
       "drbFile": "",
@@ -68658,7 +68664,7 @@
         },
         {
           "label": "Housing units",
-          "value": "1",
+          "value": "2",
           "kind": "text"
         },
         {
@@ -68673,7 +68679,7 @@
         }
       ],
       "shortPlat": true,
-      "unitsEstimated": true,
+      "unitsEstimated": false,
       "plat": {
         "name": "Siaz",
         "lots": 2,
@@ -68690,7 +68696,7 @@
         "35223.3801"
       ],
       "acres": 0.27,
-      "homesPerAcre": 3.7,
+      "homesPerAcre": 7.4,
       "zone": "R1",
       "zoneBase": "R1",
       "zoneGroup": "Residential",

@@ -46,11 +46,17 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr
           python3 uw_rents.py ${{ inputs.uw_all && '--all' || '' }}
+      - name: Home sales nearby and buyers' rate and incomes (issue 336, step 3)
+        continue-on-error: true   # a failed source keeps the last good file and never blocks the rest
+        if: github.event_name != 'schedule' || github.event.schedule == '37 15 20 * *'
+        env:
+          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+        run: python3 sales.py --sales --buyers
       - name: Save the new figures
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-          for f in data/rates.json data/market.json data/uw-rents.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in data/rates.json data/market.json data/uw-rents.json data/sales.json data/buyers.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           git diff --staged --quiet && exit 0
           git commit -m "Refresh loan rates and Zillow figures"
           git pull --rebase origin "$GITHUB_REF_NAME"

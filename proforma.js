@@ -29,9 +29,9 @@
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
   let loading = null;
   const ready = () => loading || (loading = Promise.all(["/data/proforma.json", "/data/rates.json", "/data/market.json", "/data/benefits.json", "/data/uw-rents.json",
-    "/layers/mfte.geojson", "/layers/qct.geojson", "/layers/impact-fees.geojson", "/layers/zips.geojson", "/layers/tracts.geojson"].map(json))
-    .then(([proforma, rates, market, benefits, uw, mfte, qct, tifs, zips, tracts]) => {
-      SNAP = E && E.snapshot({ proforma, rates, market, benefits, uw }, today());   // uw: Spokane rents by bedroom (uw_rents.py, quarterly)   // market.py's rates (weekly) and Zillow (monthly), each dated
+    "/layers/mfte.geojson", "/layers/qct.geojson", "/layers/impact-fees.geojson", "/layers/zips.geojson", "/layers/tracts.geojson", "/data/sales.json", "/data/buyers.json"].map(json))
+    .then(([proforma, rates, market, benefits, uw, mfte, qct, tifs, zips, tracts, sales, buyers]) => {
+      SNAP = E && E.snapshot({ proforma, rates, market, benefits, uw, sales, buyers }, today());   // sales, buyers: sales.py (issue 336, step 3)   // uw: Spokane rents by bedroom (uw_rents.py, quarterly)   // market.py's rates (weekly) and Zillow (monthly), each dated
       D = SNAP && SNAP.D;
       LAYERS = { mfte, qct, tifs, zips, tracts };   // tracts: cars by tenure (layers.py, issue 336)
     }));
@@ -630,6 +630,7 @@
     const fit = TYPES().filter((x) => !why(x)), nofit = TYPES().filter((x) => why(x) && !(x.onlyDowntown && lot.P.fam !== "dt"));
     const progs = PROGRAMS.map((g) => [g, progNo(g)]);
     const used = Math.round(m.used * 100);
+    const cmpH = compareHtml(), byH = buyersHtml(m, cmpH ? 5 : 4);
     const span = m.P0 + m.C + m.L + (rent ? m.holdYrs * 12 : 0);
     const tl = [["Design and permits", m.P0, "pre"], ["Construction", m.C, "build"], [rent ? "Lease-up" : "Sales", m.L, "lease"]];
     if (rent) tl.push(["Own and rent", m.holdYrs * 12, "hold"]);
@@ -680,8 +681,9 @@
         ${parkMoney(m)}
         ${whatIfHtml(m)}
       </section>
-      ${compareHtml()}
-      <section class="pf__sec"><h3 class="pf__h"><span>${D.condo ? 5 : 4}</span>Timeline and return</h3>
+      ${cmpH}
+      ${byH}
+      <section class="pf__sec"><h3 class="pf__h"><span>${4 + (cmpH ? 1 : 0) + (byH ? 1 : 0)}</span>Timeline and return</h3>
         <div class="pf__tlbar" aria-hidden="true">${tl.map(([, v, c]) => `<i class="pf__tl pf__tl--${c}" style="width:${(v / span * 100).toFixed(2)}%"></i>`).join("")}</div>
         <p class="pf__key">${tl.map(([l, v, c]) => `<span><i class="pf__tl--${c}"></i>${l}, ${c === "hold" ? `${m.holdYrs} years` : `${v} months`}</span>`).join("")}</p>
         <p class="pf__ret">${ret}${sale}</p>
@@ -689,6 +691,76 @@
       </section>
       <div class="pf__acts"><button type="button" class="pf__btn" data-pin>Pin to compare</button><button type="button" class="pf__link" data-tab-go="a">${nOv ? `See the math (${nOv} of your own ${nOv === 1 ? "number" : "numbers"})` : "See the math"}</button><button type="button" class="pf__link" data-tab-go="f">Find something better</button>${PINS.length ? `<button type="button" class="pf__link" data-tab-go="c">Compare ${PINS.length} pinned</button>` : ""}</div>
       <p class="atlas__fine">A rough, beta estimate for curious readers, not financial advice or an appraisal. Several inputs are placeholders until local figures arrive; each is labeled in Your numbers.</p>`;
+  }
+
+  // ---- Who could buy (issue 336, step 3): nearby sales, the price or rent needed, and who could pay it ----
+  let BDOWN = null;   // the reader's down payment for the buyer example; the default until they pick
+  function designName(sc) {
+    const t = TYPES().find((x) => x.id === sc.type) || { name: sc.type };
+    return `${n0(sc.units)} ${t.name.toLowerCase()} ${sc.tenure === "rent" ? "to rent" : sc.type === "town" ? "for sale" : "as condos"}`;
+  }
+  function buyersHtml(m, num) {
+    if (!SNAP.sales && !SNAP.income) return "";
+    const B = D.buyers || {}, down = BDOWN ?? B.down ?? 0.1, b = E.buyers(st, ctx(), { down }), near = b.near || E.nearby(ctx());
+    const span = near ? `${dayName(near.from)} to ${dayName(near.to)}` : "";
+    const who = (w) => (w ? `About <strong>${pct(w.share)}</strong> of Spokane households earn that much, roughly ${n0(Math.round(w.count / 1000) * 1000)} of ${n0(Math.round(w.total / 1000) * 1000)}.` : "");
+    const srcInc = SNAP.income ? `<span class="pf__src"><b class="pf__tier pf__tier--local">Spokane</b> Census, American Community Survey ${SNAP.income.year}, household income, city of Spokane.</span>` : "";
+    const rr = E.buyerRate(ctx());
+    const srcRate = rr.live ? `<span class="pf__src"><b class="pf__tier pf__tier--us">U.S.</b> Freddie Mac weekly 30-year rate, ${dayName(rr.week)}.${SNAP.prov.mortgage.stale ? OLD : ""}</span>`
+      : `<span class="pf__src"><b class="pf__tier pf__tier--est">Estimate</b> The 10-year Treasury plus ${n0((B.rateSpread ?? 0.017) * 100 * 10) / 10} points, until this week’s mortgage rate loads.</span>`;
+    let body = "";
+    if (b.tenure === "sell") {
+      const row = (lab, x) => `<tr><td>${lab}</td><td>${n0(x.n)}</td>${x.med ? `<td>${usd(x.lo)}–${usd(x.hi)}</td><td><strong>${usd(x.med)}</strong></td>` : `<td colspan="2" class="pf__mut">${x.n ? "Too few to summarize" : "None sold"}</td>`}</tr>`;
+      const table = near ? `<p class="by__lab">What homes sell for nearby</p>
+        <table class="by__t"><thead><tr><th scope="col">Sold within ${near.miles === 0.5 ? "half a mile" : `${near.miles} miles`}</th><th scope="col">Sales</th><th scope="col">Middle half</th><th scope="col">Median</th></tr></thead><tbody>
+        ${row("Houses", near.house)}${row("Two to four homes on a lot", near.small)}${row("Condos", near.condo)}${row(`New homes, permitted since ${near.newSince.slice(0, 4)}`, near.new)}</tbody></table>
+        <span class="pf__src"><b class="pf__tier pf__tier--local">Spokane</b> Spokane County Assessor, sales recorded ${span}: prices over $100,000; a deed covering several lots is left out, since it has no price per home. County records don’t list a home’s size, so there’s no price per square foot. New homes are those we could match to a city permit.${SNAP.prov.sales.stale ? OLD : ""}</span>` : "";
+      const ev = near && near[b.evidenceKind], evName = b.evidenceKind === "house" ? "house" : "condo";
+      const lo = ev && ev.med ? Math.min(ev.lo, b.need || ev.lo) : 0, hi = ev && ev.med ? Math.max(ev.hi, b.need || ev.hi) : 0, at = (v) => `${((v - lo) / ((hi - lo) || 1) * 84 + 8).toFixed(1)}%`;
+      const lab = (v, text, cls) => { const x = (v - lo) / ((hi - lo) || 1) * 84 + 8; return `<span${cls ? ` class="${cls}"` : ""} style="left:${x.toFixed(1)}%;transform:translateX(${x > 75 ? -100 : x < 25 ? 0 : -50}%)">${text}</span>`; };
+      const bar = ev && ev.med && b.need ? `<div class="by__bar" aria-hidden="true"><div class="by__bl">${lab(ev.med, `Median ${usd(ev.med)}`)}${lab(b.need, `Needed ${usd(b.need)}`, "is-need")}</div>
+          <div class="by__track"><i class="by__rng" style="left:${at(ev.lo)};width:calc(${at(ev.hi)} - ${at(ev.lo)})"></i><i class="by__med" style="left:${at(ev.med)}"></i><i class="by__dot" style="left:${at(b.need)}"></i></div>
+          <div class="by__bl">${lab(ev.lo, usd(ev.lo))}${lab(ev.hi, usd(ev.hi))}</div></div>` : "";
+      const needTxt = !b.need ? `<p class="by__say">No price we tested reaches your ${pct(m.a.margin)} target.</p>`
+        : `<p class="by__say">Your ${n0(st.units)} ${st.units === 1 ? "home needs" : "homes need"} to sell for <strong>${usd(b.need)}</strong> each to clear your ${pct(m.a.margin)} target${b.gap != null ? `: <strong>${pct(Math.abs(b.gap))} ${b.gap >= 0 ? "more" : "less"}</strong> than the typical ${evName} sold nearby${b.above ? ", and more than three in four of them" : ""}.` : `. There are too few ${evName} sales nearby to compare.`}</p>`;
+      const c = b.cost;
+      const afford = c ? `<p class="by__lab">Who could afford it</p>
+        <div class="pk__row"><span class="pk__lab" id="by-down">Down payment</span><div class="pf__chips" role="group" aria-labelledby="by-down">${(B.downs || [0.05, 0.1, 0.2]).map((v) => `<button type="button" class="pf__chip" data-bdown="${v}" aria-pressed="${v === down}">${pct(v)}</button>`).join("")}</div></div>
+        <table class="by__kv"><tbody>
+          <tr><td>Mortgage, ${pct(c.rate, 2)} for 30 years on ${usd(c.loan)}</td><td>${usd(c.pi)}</td></tr>
+          <tr><td>Property tax</td><td>${usd(c.tax)}</td></tr>
+          <tr><td>Insurance</td><td>${usd(c.ins)}</td></tr>
+          ${c.pmi ? `<tr><td>Mortgage insurance, under 20% down</td><td>${usd(c.pmi)}</td></tr>` : ""}
+          ${c.dues ? `<tr><td>Condo dues</td><td>${usd(c.dues)}</td></tr>` : ""}
+          <tr class="is-tot"><td>A month</td><td>${usd(c.month)}</td></tr></tbody></table>
+        <p class="by__say">At ${pct(B.share || 0.3)} of income, that takes about <strong>${usd(Math.round(c.income / 1000) * 1000)} a year</strong>. ${who(b.who)} Buyers also need about <strong>${usd(Math.round(c.cash / 1000) * 1000)}</strong> in cash at closing.</p>
+        ${b.base ? `<p class="by__fine">The typical ${evName} nearby, at ${usd(b.base.price)}, takes about ${usd(Math.round(b.base.income / 1000) * 1000)} a year${b.baseWho ? `: ${pct(b.baseWho.share)} of households` : ""}.</p>` : ""}
+        ${srcRate} ${srcInc}` : "";
+      const depth = ev && ev.n ? `<div class="by__box"><p><strong>${n0(st.units)} ${st.units === 1 ? "sale is" : "sales are"}</strong> ${pct(st.units / ev.n)} of the ${n0(ev.n)} ${evName === "house" ? "houses" : "condos"} sold nearby in the last 12 months.</p></div>` : "";
+      body = `${table}<p class="by__lab">Price needed</p>${needTxt}${bar}${b.need ? `<p class="by__fine">A premium the design needs, not a forecast that buyers will pay it.</p>` : ""}${afford}${depth}`;
+    } else if (b.need) {
+      body = `<p class="by__lab">Rent needed</p>
+        <p class="by__say">Your homes need to rent for an average of <strong>$${n0(b.need)} a month</strong> to clear your ${pct(m.a.margin)} target${b.gap != null ? `: <strong>${pct(Math.abs(b.gap))} ${b.gap >= 0 ? "more" : "less"}</strong> than the Spokane survey rents for this mix` : ""}. At ${pct(B.share || 0.3)} of income, that takes about <strong>${usd(Math.round(b.income / 1000) * 1000)} a year</strong>. ${who(b.who)}</p>${srcInc}`;
+    }
+    const rows = productRows(down);
+    const cmp = rows.length > 1 ? `<p class="by__lab">Designs compared</p>
+      <p class="by__fine" style="margin-top:0">Each at the price or rent that clears your ${pct(m.a.margin)} target.</p>
+      <table class="by__t by__cmp"><thead><tr><th scope="col">Design</th><th scope="col">Needs</th><th scope="col">Nearby evidence</th><th scope="col">Gap</th><th scope="col">Could pay it</th></tr></thead><tbody>
+      ${rows.map(([sc, r]) => `<tr${sc === st ? ` class="is-mine"` : ""}><td>${designName(sc)}</td><td>${!r.need ? "Out of reach" : r.tenure === "rent" ? `$${n0(r.need)} a month` : usd(r.need)}</td>
+        <td>${r.evidence ? `${r.tenure === "rent" ? "Survey" : r.evidenceKind === "house" ? "Houses" : "Condos"}: ${r.tenure === "rent" ? `$${n0(r.evidence)}` : usd(r.evidence)}` : `<span class="pf__mut">${r.tenure === "rent" ? "No survey rent" : `No ${r.evidenceKind} sales nearby`}</span>`}</td>
+        <td>${r.gap == null ? `<span class="pf__mut">Unknown</span>` : `<span class="${r.gap > 0 ? "by__neg" : ""}">${r.gap >= 0 ? "+" : "−"}${pct(Math.abs(r.gap))}</span>`}</td>
+        <td>${r.who ? `<strong>${pct(r.who.share)}</strong><em>${usd(Math.round(r.income / 1000) * 1000)}${r.cost && r.cost.dues ? `, with ${usd(r.cost.dues)} dues` : " income"}</em>` : "—"}</td></tr>`).join("")}
+      </tbody></table>
+      <p class="by__fine">Shares assume ${pct(down)} down for buyers and ${pct(B.share || 0.3)} of income on housing for everyone. A budget comparison, not loan approval.</p>` : "";
+    if (!body && !cmp) return "";
+    return `<section class="pf__sec pf__by"><h3 class="pf__h"><span>${num}</span>Who could ${st.tenure === "rent" ? "rent" : "buy"} it</h3>${body}${cmp}</section>`;
+  }
+  // The reader's design, the same building the other way, and the best fit from Find what pencils if it differs.
+  function productRows(down) {
+    const c = E.compare(st, ctx()), list = [st, st.tenure === "rent" ? c.sellSc : c.rentSc];
+    const f = found().r, alt = f && [f.best, f.other].map((o) => o && o.scenario).find((sc) => sc && !list.some((x) => x.type === sc.type && x.tenure === sc.tenure));
+    if (alt) list.push(alt);
+    return list.filter((sc) => sc && sc.units > 0).map((sc) => [sc, E.buyers(sc, ctx(), { down })]);
   }
 
   // ---- Rent or sell? (issue 320, step D): the same building, two ways, with Washington's condo rules --------
@@ -858,6 +930,7 @@
       if (x.dataset.pmode === "count" && st.park.count == null) park({ count: k.want, per: null });
       if (x.dataset.pmode === "per" && st.park.count != null) park({ per: st.units ? Math.round(st.park.count / st.units * 100) / 100 : 0, count: null });
     }));
+    body.querySelectorAll("[data-bdown]").forEach((x) => x.addEventListener("click", () => { BDOWN = Number(x.dataset.bdown); draw(); }));
     body.querySelectorAll("[data-ppaid]").forEach((x) => x.addEventListener("click", () => { if (x.dataset.ppaid === "1") { if (st.ov.parkFee === 0) delete st.ov.parkFee; if (!(E.assumptions(st, ctx()).parkFee > 0)) st.ov.parkFee = D.parking.fee || 60; } else st.ov.parkFee = 0; draw(); }));
     body.querySelectorAll("[data-ptake]").forEach((x) => x.addEventListener("click", () => { const v = Number(x.dataset.ptake); if (v === 1) delete st.ov.parkTake; else st.ov.parkTake = v; draw(); }));
     body.querySelectorAll("select[data-pwhere-sel]").forEach((x) => x.addEventListener("change", () => park({ where: x.value })));

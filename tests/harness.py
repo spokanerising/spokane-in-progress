@@ -16,6 +16,16 @@ LIVE = os.environ.get("SIP_LIVE_DATA") == "1"
 # files each drawing maps in software, a load sometimes ran past 30 s and a
 # random test failed (Dec. 2026). A real bug still fails, just later.
 PAGE_TIMEOUT_MS = 60_000
+# The slowest test files run in halves, side by side (tests/run.py SPLIT):
+# TEST_PART=2/2 means "the second half". A file run on its own does it all.
+PART, PARTS = (int(x) for x in os.environ.get("TEST_PART", "1/1").split("/"))
+
+
+def part(items):
+    """This run's share of a list: every PARTS-th item, starting at PART."""
+    return [x for i, x in enumerate(items) if i % PARTS == PART - 1]
+
+
 DATA_PATH = os.path.join(REPO, "projects.json") if LIVE else os.path.join(HERE, "fixtures", "projects.json")
 
 

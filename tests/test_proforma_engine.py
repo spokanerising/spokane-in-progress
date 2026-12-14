@@ -20,7 +20,7 @@ GOLDEN = os.path.join(HERE, "fixtures", "proforma-golden.json")
 DATA = os.path.join(REPO, "data", "proforma.json")
 
 JS = r"""
-const E = require(process.argv[2]), G = require(process.argv[3]), RAW = require(process.argv[4]), UW = require(process.argv[5]);
+const E = require(process.argv[2]), G = require(process.argv[3]), RAW = require(process.argv[4]), UW = require(process.argv[5]), SL = require(process.argv[6]), BU = require(process.argv[7]);
 const out = [];
 const check = (ok, msg) => out.push([!!ok, msg]);
 const close = (x, y, tol) => x === y || (x != null && y != null && Math.abs(x - y) <= tol * Math.max(1, Math.abs(y)));
@@ -431,13 +431,47 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   check(be && Math.abs(E.evaluate(Object.assign({}, sc, { ov: { parkFee: be.value } }), ctx).profit - noPark.profit) < 50 && close(be.noParking, noPark.margin, 1e-9), `the break-even fee earns the same profit as no parking ($${be && be.value.toFixed(0)})`);
 }
 
+// Issue 336, step 3: who could buy. Sales nearby, the price needed, a buyer's month, households who could pay it.
+{
+  const L = G.lots.b2418, site = Object.assign({ P: L.P }, L.lot, { ll: [-117.3881, 47.6466] });
+  const snap = E.snapshot({ proforma: RAW, market: L.market, uw: UW, sales: SL, buyers: BU }, "2026-12-14"), ctx = { snap, site };
+  check(snap.sales && snap.mortgage && snap.income && !snap.prov.sales.stale && !snap.prov.mortgage.stale && !snap.prov.income.stale, "the files load, dated");
+  check(E.snapshot({ proforma: RAW, sales: SL, buyers: BU }, "2027-06-01").prov.sales.stale && E.snapshot({ proforma: RAW, buyers: BU }, "2027-01-15").prov.mortgage.stale, "old files say so");
+  const none = { snap: E.snapshot({ proforma: RAW, market: L.market }, "2026-12-14"), site };
+  check(E.nearby(none) === null && E.households(80000, none) === null && !E.buyerRate(none).live, "without the files: nothing claimed, and the rate is an estimate");
+  check(close(E.buyerRate(none).rate, RAW.rates.t10 + RAW.buyers.rateSpread, 1e-4), "the estimate: the 10-year Treasury plus a spread");
+  const n = E.nearby(ctx), inHalf = SL.sales.filter((r) => r[3] === "h" && Math.hypot((r[0] - site.ll[0]) * 69.05 * Math.cos(site.ll[1] * Math.PI / 180), (r[1] - site.ll[1]) * 69.05) <= 0.5);
+  check(n.house.n === inHalf.length && n.house.n < SL.sales.filter((r) => r[3] === "h").length && n.small.n === 2 && !n.small.med && n.condo.n === 0 && n.new.n === 1, `sales within half a mile, by kind (${n.house.n})`);
+  check(n.house.lo <= n.house.med && n.house.med <= n.house.hi && n.house.med === 359000, `median and middle half (${n.house.lo}, ${n.house.med}, ${n.house.hi})`);
+  const t = E.settle({ type: "town", tenure: "sell", prog: "market", size: 1400, units: 1e6, floors: 3, ov: {}, park: { where: "garage1" } }, ctx);
+  const goal = E.assumptions(t, ctx).margin, need = E.priceNeeded(t, ctx, goal);
+  const at = (p) => E.evaluate(Object.assign({}, t, { ov: { saleHome: p } }), ctx).margin;
+  check(need && at(need) >= goal - 1e-9 && at(need - 1000) < goal, `the price needed meets the target, $1,000 less doesn't (${need})`);
+  // A buyer's month, by hand: $500,000, 10% down, 7.23% for 30 years.
+  const c = E.buyerCost(500000, ctx, { down: 0.1 }), r = 0.0723 / 12, pi = 450000 * r / (1 - Math.pow(1 + r, -360));
+  check(close(c.pi, pi, 1e-9) && Math.round(c.pi) === 3064 && close(c.tax, 500000 * RAW.defaults.tax / 12, 1e-9) && close(c.pmi, 450000 * 0.005 / 12, 1e-9) && c.ins === 120, `principal and interest $${Math.round(c.pi)}`);
+  check(close(c.income, c.month * 12 / 0.3, 1e-9) && close(c.cash, 500000 * 0.13, 1e-9) && E.buyerCost(500000, ctx, { down: 0.2 }).pmi === 0, "income at 30%, cash at closing, no mortgage insurance at 20% down");
+  check(E.buyerCost(500000, ctx, { down: 0.1, dues: 300 }).income > c.income, "higher dues lower what a buyer can pay (the issue's test)");
+  const h0 = E.households(0, ctx), h75 = E.households(75000, ctx), h80 = E.households(80000, ctx), hi = E.households(250000, ctx);
+  check(close(h0.share, 1, 1e-9) && close(h75.count, 12950 + 15070 + 5756 + 8061 + 9186, 1e-6) && close(h80.count, h75.count - 12950 * 0.2, 1e-6), "households above an income, even within a bracket");
+  check(close(hi.count, 9186 * 0.75, 1e-6) && E.households(500000, ctx).count === 0, "the open top bracket thins out to $400,000");
+  const b = E.buyers(t, ctx, { down: 0.1 });
+  check(b.need === need && b.evidence === 359000 && close(b.gap, need / 359000 - 1, 1e-12) && b.above && close(b.share, t.units / n.house.n, 1e-12), "townhomes: against houses nearby");
+  check(b.who.share < b.baseWho.share && b.cost.dues === 0, "fewer households could buy at the price needed than at the median; townhomes pay no dues");
+  const w = E.settle({ type: "walk", tenure: "rent", prog: "market", size: 760, units: 1e6, floors: 3, ov: {}, park: { per: null, count: null, where: "surface" } }, ctx);
+  const br = E.buyers(w, ctx);
+  check(br.tenure === "rent" && br.need === E.rentNeeded(w, ctx, goal) && br.evidence === E.mixRent(E.groups(w, ctx)).rentHome && close(br.income, br.need * 40, 1e-9), "rentals: the rent needed against survey rents");
+  const cs = E.buyers(Object.assign({}, w, { tenure: "sell" }), ctx);
+  check(cs.evidenceKind === "condo" && cs.evidence === null && cs.gap === null && cs.cost.dues === RAW.buyers.condoDues, "condos: no sales nearby, no gap claimed, dues counted");
+}
+
 console.log(JSON.stringify(out));
 """
 
 with tempfile.TemporaryDirectory() as d:
     path = os.path.join(d, "check.js")
     open(path, "w").write(JS)
-    r = subprocess.run(["node", path, ENGINE, GOLDEN, DATA, os.path.join(HERE, "fixtures", "uw-rents.json")], capture_output=True, text=True)
+    r = subprocess.run(["node", path, ENGINE, GOLDEN, DATA, os.path.join(HERE, "fixtures", "uw-rents.json"), os.path.join(HERE, "fixtures", "sales.json"), os.path.join(HERE, "fixtures", "buyers.json")], capture_output=True, text=True)
 if r.returncode:
     raise AssertionError(r.stderr)
 res = json.loads(r.stdout.strip().splitlines()[-1])
