@@ -246,6 +246,13 @@
    "value": 1903.13,
    "what": "Rent, three-bedroom apartments, carried over from two-bedroom"
   },
+  "rent.new": {
+   "observed": null,
+   "source": null,
+   "status": "unsupported",
+   "what": "How much more new homes rent for",
+   "why": "no Census figure in buyers.json"
+  },
   "rent.zip": {
    "city": 1562,
    "county": 1487,
