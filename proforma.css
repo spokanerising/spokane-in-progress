@@ -337,3 +337,14 @@
 .pf__need { margin: 10px 0 0; color: var(--ink-2); }
 .pf__need strong { color: var(--ink); }
 @media (max-width: 500px) { .pf__mixt tbody th { width: 22%; } .pf__step { gap: 3px; } }
+/* Cars nearby, paid or included, and spaces per home (issue 336, step 2) */
+.pk__cars { margin: 0 0 10px; }
+.pk__cars .pk__res { margin: 4px 0 0; }
+.pk__cars .pf__src { display: block; margin-top: 4px; }
+.pk__lab2 { margin: 0; font-size: var(--fs-xs); font-weight: 600; text-transform: uppercase; letter-spacing: var(--ls-caps); color: var(--muted); }
+.pk__steps td, .pk__steps th { font-variant-numeric: tabular-nums; }
+.pk__steps .is-mine th, .pk__steps .is-mine td { font-weight: 700; }
+.pk__fine { margin: 6px 0 0; font-size: var(--fs-xs); color: var(--muted); }
+.pk__say { margin: 10px 0 0; padding: 10px 12px; background: var(--paper-2); color: var(--ink-2); line-height: 1.45; }
+.pk__say b { color: var(--ink); }
+.pk__res + .pk__row { margin-top: 12px; }

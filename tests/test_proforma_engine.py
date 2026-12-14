@@ -404,6 +404,33 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   check(JSON.stringify(sc) === before, "the scenario is never changed");
 }
 
+// Issue 336, step 2: cars nearby, parking rented separately or included, spaces per home.
+{
+  const L = G.lots.b2418, T = { name: "Census tract 31", geoid: "53063003100", carsRent: [80, 715, 378, 27, 19, 0], carsRentMoe: [72, 335, 177, 40, 30, 19],
+    carsOwn: [0, 208, 455, 248, 57, 48], carsOwnMoe: [19, 90, 120, 100, 40, 35] };
+  const site = Object.assign({ P: L.P }, L.lot, { tract: T });
+  const snap = E.snapshot({ proforma: RAW, market: L.market, uw: UW }, "2026-12-14"), ctx = { snap, site };
+  const sc = E.settle({ type: "walk", tenure: "rent", prog: "market", size: 760, units: 12, floors: 3, ov: {}, park: { per: 0.5, count: null, where: "surface" } }, ctx);
+  const c = E.cars(sc, ctx);
+  check(c && c.tenure === "rent" && c.homes === 1219 && close(c.perHome, (715 + 2 * 378 + 3 * 27 + 4 * 19) / 1219, 1e-9), `renters' cars a home (${c && c.perHome})`);
+  check(close(c.share.reduce((x, y) => x + y, 0), 1, 1e-9) && close(c.cars, 12 * c.perHome, 1e-9) && c.lo < c.cars && c.hi > c.cars && c.lo >= 0, `about ${c.cars.toFixed(1)} cars for 12 homes, ${c.lo} to ${c.hi}`);
+  const big = E.cars(Object.assign({}, sc, { units: 120 }), ctx);
+  check((big.hi - big.lo) / big.cars > 0 && (big.hi - big.lo) / big.cars < (c.hi - c.lo) / c.cars, "a bigger building's range is narrower for its size");
+  check(E.cars(Object.assign({}, sc, { tenure: "sell" }), ctx).tenure === "own" && E.cars(Object.assign({}, sc, { tenure: "sell" }), ctx).perHome > c.perHome, "a sale uses owners, who have more cars");
+  check(E.cars(sc, { snap, site: Object.assign({}, site, { tract: null }) }) === null && E.cars(sc, { snap, site: Object.assign({}, site, { tract: { name: "x" } }) }) === null, "no tract or no counts: nothing to say");
+  const ev = (ov) => E.evaluate(Object.assign({}, sc, { ov }), ctx).margin;
+  check(E.assumptions(sc, ctx).parkTake === 1 && ev({}) > ev({ parkTake: 0.5 }) && ev({ parkTake: 0.5 }) > ev({ parkFee: 0 }), "spaces rented: all beats half beats included");
+  check(close(ev({ parkTake: 0.5 }), ev({ parkFee: RAW.parking.fee / 2 }), 1e-9), "half rented at the fee is all rented at half the fee");
+  const steps = E.parkSteps(sc, ctx);
+  check(steps.map((r) => r.per).join() === "0,0.5,0.75,1,1.5" && steps[0].want === 0 && steps[0].park === 0 && steps[1].want === 6, "five steps, none to one and a half a home");
+  check(steps.every((r) => r.have <= r.fit && r.short === Math.max(0, r.want - r.fit)), "a step never prices spaces that don't fit");
+  check(close(steps[1].margin, E.evaluate(sc, ctx).margin, 1e-9), "the reader's own step matches the card");
+  check(E.parkSteps(Object.assign({}, sc, { type: "town" }), ctx).length === 0, "townhomes have their own garage table");
+  const be = E.parkBreakEven(sc, ctx);
+  const noPark = E.evaluate(Object.assign({}, sc, { park: { per: null, count: null, where: "surface" } }), ctx);
+  check(be && Math.abs(E.evaluate(Object.assign({}, sc, { ov: { parkFee: be.value } }), ctx).profit - noPark.profit) < 50 && close(be.noParking, noPark.margin, 1e-9), `the break-even fee earns the same profit as no parking ($${be && be.value.toFixed(0)})`);
+}
+
 console.log(JSON.stringify(out));
 """
 

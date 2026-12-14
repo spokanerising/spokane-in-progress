@@ -81,16 +81,18 @@
     if (y < ry) return "South";
     return x > -117.4113 ? "Northeast" : "Northwest";
   }
-  // layers: { mfte, qct, tifs, zips }, each a GeoJSON FeatureCollection or null.
+  // layers: { mfte, qct, tifs, zips, tracts }, each a GeoJSON FeatureCollection or null.
   function site(p, layers, snap) {
     const ring = p.ringLL || [], n = Math.max(1, ring.length - 1);
     const mid = ring.slice(0, n).reduce((s, q) => [s[0] + q[0] / n, s[1] + q[1] / n], [0, 0]);
     const mf = featureAt(layers.mfte, mid), tf = featureAt(layers.tifs, mid), zp = featureAt(layers.zips, mid);
     const mapped = tf && snap.D.trafficFeePerHome.areas[(tf.properties || {}).area];
     const P = { id: p.id, fam: p.fam, limitFt: p.limitFt, floors: p.floors, footprintSqFt: p.footprintSqFt, floorAreaSqFt: p.floorAreaSqFt, lotSqFt: p.lotSqFt, landValue: p.landValue };
-    const B = building(p);
+    const B = building(p), tr = featureAt(layers.tracts, mid), tp = tr ? tr.properties || {} : null;
     return { P, B, mode: B ? "buy" : null, mfte: mf ? (mf.properties || {}).area : null, qct: !!featureAt(layers.qct, mid), tif: mapped ? tf.properties.area : tifArea(p.fam, mid), tifMapped: !!mapped,
-      zip: zp ? String((zp.properties || {}).zip) : null, layers: { mfte: !!layers.mfte, qct: !!layers.qct, tifs: !!layers.tifs, zips: !!layers.zips } };
+      zip: zp ? String((zp.properties || {}).zip) : null,
+      tract: tp ? { geoid: tp.geoid, name: tp.name, carsRent: tp.carsRent, carsRentMoe: tp.carsRentMoe, carsOwn: tp.carsOwn, carsOwnMoe: tp.carsOwnMoe } : null,
+      layers: { mfte: !!layers.mfte, qct: !!layers.qct, tifs: !!layers.tifs, zips: !!layers.zips, tracts: !!layers.tracts } };
   }
 
   // ---- a lot with a building on it (issue 320, step F) ----------------------------------------
@@ -287,7 +289,7 @@
       lease: Math.min(sc.tenure === "rent" ? 24 : 30, Math.max(2, Math.ceil(u / (sc.tenure === "rent" ? d.leasePerMonth : d.salesPerMonth)))),
       hold: d.hold, growth: R && R.five != null ? Math.round(R.five * 1000) / 1000 : d.growth, margin: d.margin,
       ...(D.parking ? { parkSurface: D.parking.surface, parkInside: D.parking.inside, parkUnder: D.parking.under, parkPad: D.parking.pad,
-        parkGarage: D.parking.garagePerSqFt, parkFee: D.parking.fee, parkSale: D.parking.sale } : {}),
+        parkGarage: D.parking.garagePerSqFt, parkFee: D.parking.fee, parkTake: 1, parkSale: D.parking.sale } : {}),
       ...(D.taxes ? { salesTax: rateOn(D.taxes.sales, addMonths(ctx.snap.today || D.taxes.sales[0].from, t.predev + Math.round(t.build / 2))) } : {}),
       ...(D.retail && retailOk(sc, ctx) ? { retailRent: P.fam === "dt" ? D.retail.rentDowntown : D.retail.rent, retailVac: D.retail.vac, retailTi: D.retail.ti, retailMonths: D.retail.months } : {}),
       ...(capRent(sc, ctx) ? { capRent: capRent(sc, ctx) } : {}),
@@ -485,7 +487,7 @@
     const eqNeed = budget * (1 - a.ltc);
     let noiEx = 0, noiFull = 0, value = 0, sales = 0, credits = 0;
     if (rent) {
-      const parkIn = pk.have * (a.parkFee || 0) * 12 * (1 - a.vac);   // spaces rented separately
+      const parkIn = pk.have * (a.parkFee || 0) * 12 * (1 - a.vac) * (a.parkTake ?? 1);   // spaces rented separately, the share that rent
       const pre = units * rentHome * 12 * (1 - a.vac) + parkIn - units * a.opex;
       noiFull = pre / (1 + a.tax / a.cap);             // the tax follows the value, which follows the income
       noiEx = pre - land * a.tax;                      // MFTE: only the land is taxed
@@ -616,6 +618,35 @@
       if (per != null) add("lower", Object.assign(copy(sc0), { park: Object.assign({}, sc0.park, { per }) }), true);
     } else add("lower", Object.assign(copy(sc0), { park: Object.assign({}, sc0.park, { count: k0.fit }) }), true);
     return out;
+  }
+
+  // Cars nearby (issue 336, step 2): homes by vehicles available in the lot's Census tract (ACS B25044, via layers.py),
+  // renters for a rental, owners for a sale. For this building's homes: the expected cars and a 90% range that adds
+  // how much a small group of households varies to the survey's own margin on the tract's average.
+  function cars(sc, ctx) {
+    const T = ctx.site && ctx.site.tract, key = sc.tenure === "sell" ? "carsOwn" : "carsRent";
+    const n = T && T[key], moe = (T && T[key + "Moe"]) || [];
+    if (!Array.isArray(n) || n.length !== 6) return null;
+    const homes = n.reduce((s, v) => s + v, 0);
+    if (homes < 1) return null;
+    const mean = n.reduce((s, v, k) => s + k * v, 0) / homes;
+    const varHome = n.reduce((s, v, k) => s + v * (k - mean) ** 2, 0) / homes;
+    const se = moe.map((m) => (m || 0) / 1.645);   // the published margins are 90%
+    const seX = Math.sqrt(se.reduce((s, v, k) => s + (k * v) ** 2, 0)), seN = Math.sqrt(se.reduce((s, v) => s + v * v, 0));
+    const inner = seX ** 2 - mean ** 2 * seN ** 2;   // the Census Bureau's ratio formula; the sum form when this goes negative
+    const seMean = Math.sqrt(inner > 0 ? inner : seX ** 2 + mean ** 2 * seN ** 2) / homes;
+    const u = Math.max(0, sc.units || 0), sd = Math.sqrt(u * varHome + (u * seMean) ** 2), exp = u * mean;
+    return { tenure: sc.tenure === "sell" ? "own" : "rent", tract: T.name, geoid: T.geoid, homes, perHome: mean,
+      share: n.map((v) => v / homes), units: u, cars: exp, lo: Math.max(0, Math.floor(exp - 1.645 * sd)), hi: Math.ceil(exp + 1.645 * sd) };
+  }
+  // The same building at each spaces-per-home step (where cars go as the reader set it): spaces wanted and fitted, cost, profit.
+  function parkSteps(sc, ctx, steps) {
+    if (isTown(sc)) return [];
+    const where = (sc.park && sc.park.where) || "surface";
+    return (steps || [0, 0.5, 0.75, 1, 1.5]).map((per) => {
+      const s = Object.assign(copy(sc), { park: { per, count: null, where } }), m = evaluate(s, ctx);
+      return { per, want: m.pk.want, have: m.pk.have, fit: m.pk.fit, short: m.pk.short, park: m.park, margin: m.margin };
+    });
   }
 
   // What parking must earn to pay for itself: the monthly fee (rentals) or the price added to each home (sales)
@@ -751,7 +782,7 @@
     };
   }
 
-  const E = { mix, groups, mixRent, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
+  const E = { mix, groups, mixRent, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
   if (typeof module !== "undefined" && module.exports) module.exports = E;
   else root.ProFormaEngine = E;
 })(this);

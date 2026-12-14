@@ -45,6 +45,9 @@ shutil.copy(os.path.join(HERE, "fixtures", "uw-rents.json"), os.path.join(site, 
 _box = lambda x0, y0, x1, y1, props: {"type": "Feature", "properties": props, "geometry": {"type": "Polygon", "coordinates": [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]]}}
 json.dump({"type": "FeatureCollection", "features": [_box(-117.45, 47.60, -117.30, 47.655, {"area": "South"})]}, open(os.path.join(site, "layers", "impact-fees.geojson"), "w"))
 json.dump({"type": "FeatureCollection", "features": [_box(-117.45, 47.60, -117.30, 47.655, {"zip": "99203"})]}, open(os.path.join(site, "layers", "zips.geojson"), "w"))
+json.dump({"type": "FeatureCollection", "features": [_box(-117.45, 47.60, -117.30, 47.655, {"geoid": "53063003100", "name": "Census tract 31",   # layers.py: cars (issue 336)
+           "carsRent": [80, 715, 378, 27, 19, 0], "carsRentMoe": [72, 335, 177, 40, 30, 19], "carsOwn": [0, 208, 455, 248, 57, 48], "carsOwnMoe": [19, 90, 120, 100, 40, 35]})]},
+          open(os.path.join(site, "layers", "tracts.geojson"), "w"))
 # Issue 320, step F: buildings standing today get a rough floor area from footprints and lidar heights.
 built = [r for r in recs.values() if r.get("bldgSqFt")]
 check(len(built) > 50 and all(r["bldgSqFt"] >= 200 for r in built), f"lots with buildings get a floor area: {len(built)}")
@@ -411,6 +414,37 @@ with sync_playwright() as pw:
         pg.click("[data-show=best]")
         check("mix" not in pg.evaluate("ProForma._state().st"), f"{width}px: Show it loads the design as ranked, without the old mix")
         check(not errs, f"{width}px bedrooms: {errs}")
+        # Issue 336, step 2: cars nearby from the tract, parking included or rented separately, spaces per home.
+        pg.click(".pf__tabs [data-tab=p]")
+        pg.click(".pf__chip[data-type=walk]")
+        pg.click(".pf__seg2 [data-ten=rent]")
+        pg.click(".pk .pf__chip[data-pper='0.5']")
+        pg.wait_for_selector(".pk__cars")
+        cars = pg.evaluate("(() => { const s = ProForma._state(); return ProFormaEngine.cars(s.st, { snap: s.snap, site: s.lot }); })()")
+        ct = pg.inner_text(".pk__cars")
+        check(cars and cars["homes"] == 1219 and f"{cars['perHome']:.1f} cars" in ct and "tract 31" in ct and f"between {cars['lo']} and {cars['hi']}" in ct,
+              f"{width}px: renters' cars in this tract, and a range for these homes: {ct[:160]}")
+        rows = pg.locator(".pk__steps tbody tr")
+        check(rows.count() == 5 and "Spaces per home" in pg.inner_text(".pk__steps thead") and pg.locator(".pk__steps tr.is-mine").count() == 1, f"{width}px: five steps, yours marked")
+        pg.click(".pk [data-ppaid='0']")
+        check(pg.evaluate("ProForma._state().st.ov.parkFee") == 0 and "Included parking" in pg.inner_text(".pk__say"), f"{width}px: included in the rent: no fee, and what it costs")
+        if os.environ.get("SHOTS"):
+            pg.locator(".pk").screenshot(path=f"/tmp/park-inc-{width}.png")
+        pg.click(".pk [data-ppaid='1']")
+        check(pg.evaluate("ProForma._state().model().a.parkFee") > 0 and "pays for itself" in pg.inner_text(".pk__say"), f"{width}px: rented separately: the fee is back")
+        m0 = pg.evaluate("ProForma._state().model().margin")
+        pg.click(".pk [data-ptake='0.5']")
+        check(pg.evaluate("ProForma._state().st.ov.parkTake") == 0.5 and pg.evaluate("ProForma._state().model().margin") < m0, f"{width}px: half the spaces rented earns less")
+        if os.environ.get("SHOTS"):
+            pg.locator(".pk").screenshot(path=f"/tmp/park-paid-{width}.png")
+            pg.locator(".pk__steps").screenshot(path=f"/tmp/park-steps-{width}.png"); pg.locator(".pk__say").screenshot(path=f"/tmp/park-say-{width}.png")
+        pg.click(".pk [data-ptake='1']")
+        check("parkTake" not in pg.evaluate("ProForma._state().st.ov"), f"{width}px: all rented is the default")
+        pg.click(".pk__steps [data-pper='1']")
+        check(pg.evaluate("ProForma._state().st.park.per") == 1, f"{width}px: Show it picks a step")
+        over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+        check(over <= 1, f"{width}px: parking scrolls sideways by {over}px")
+        check(not errs, f"{width}px parking: {errs}")
         pg.close()
 
     # Issue 320, step F: a lot with a house. Never priced as bare land; the reader's offer gets a break-even at once;
