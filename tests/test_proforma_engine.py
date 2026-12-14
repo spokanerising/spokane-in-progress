@@ -465,6 +465,35 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   check(cs.evidenceKind === "condo" && cs.evidence === null && cs.gap === null && cs.cost.dues === RAW.buyers.condoDues, "condos: no sales nearby, no gap claimed, dues counted");
 }
 
+// Issue 336, Dec 14 review: two regressions on 817 S Perry (Test my building, Townhomes, Rent, 40 homes of 1,800 sq. ft.,
+// no parking, 15%). Inputs frozen here (the South Perry golden lot, ZIP 99202 at Zillow's Dec 2026 figures, the survey
+// fixture) so a data refresh can move prices without breaking the test.
+{
+  const L = G.lots.b2318, site = Object.assign({ P: L.P }, L.lot, { zip: "99202", ll: [-117.388725, 47.647723] });
+  const market = { city: { condo: 268912, rent: 1562, value: 376863 }, zip: { "99202": { condo: 293005, rent: 1507, value: 305753 } } };
+  const ctx = { snap: E.snapshot({ proforma: RAW, market, uw: UW }, "2026-12-14"), site };
+  const sc = E.settle({ type: "town", tenure: "rent", prog: "market", size: 1800, units: 40, floors: 3, ov: { margin: 0.15 }, park: { where: "none" } }, ctx);
+  check(sc.units === 40 && sc.size === 1800, `Perry: 40 townhomes of 1,800 sq. ft. fit (${sc.units}, ${sc.size})`);
+  // 1. Evidence stays evidence: the reader's rent never becomes the "survey".
+  const b0 = E.buyers(sc, ctx), mine = Object.assign({}, sc, { ov: Object.assign({}, sc.ov, { rentBy: { 3: 3000 } }) }), b1 = E.buyers(mine, ctx);
+  check(b0.evidence > 0 && b1.evidence === b0.evidence && b1.gap === b0.gap && b1.need === b0.need, `Perry: a $3,000 three-bed rent leaves the benchmark ($${b0.evidence}), premium (${b0.gap}) and rent required alone`);
+  check(b0.mine === null && b1.mine === E.assumptions(mine, ctx).rentHome && Math.abs(b1.mineGap - (b1.need / 3000 - 1)) < 1e-9, "Perry: the reader's rent is its own line, with its own gap");
+  check(b0.evidenceKind === "proxy" && E.groups(sc, ctx)[3].kind === "proxy" && E.groups(mine, ctx)[3].market === E.groups(sc, ctx)[3].market, "Perry: three-beds are a labeled estimate, not a survey, and stay so under an override");
+  const whole = Object.assign({}, sc, { ov: Object.assign({}, sc.ov, { rentHome: 3500 }) }), b2 = E.buyers(whole, ctx);
+  check(b2.evidence === b0.evidence && b2.mine === 3500, "Perry: a building-wide rent doesn't touch the benchmark either");
+  check(JSON.stringify(E.buyers(Object.assign({}, mine, { ov: sc.ov }), ctx)) === JSON.stringify(b0), "Perry: undo restores the original exactly");
+  // 2. One floor area: the bedroom groups add up to the design's homes (72,000 sq. ft.), the same area cost uses.
+  const g = E.groups(sc, ctx), area = g.reduce((t, x) => t + x.count * x.size, 0), m = E.evaluate(sc, ctx);
+  check(Math.abs(area - 72000) < 1e-6 && Math.abs(m.build.homes - 72000) < 1e-6, `Perry: groups ${area} sq. ft. = design 72,000 = cost ${m.build && m.build.homes}`);
+  check(g[3].far === "bigger" && g[3].ref === 1150 && g[3].market === b0.evidence && b0.far.length === 1, "Perry: homes far bigger than the evidence are flagged, and the rent isn't scaled up for size");
+  for (const [units, size, mixw] of [[12, 760, null], [13, 600, null], [30, 1000, [0, 2, 2, 1]], [9, 1400, [0, 1, 1, 1]], [7, 450, null]]) {
+    const s = E.settle({ type: "walk", tenure: "rent", prog: "market", size, units, floors: 3, ov: {}, park: { per: null, count: null, where: "surface" } }, ctx);
+    if (mixw) s.mix = mixw;
+    const gg = E.groups(s, ctx), tot = gg.reduce((t, x) => t + x.count * x.size, 0);
+    check(Math.abs(tot - s.units * s.size) < 1e-6 && gg.reduce((t, x) => t + x.count, 0) === s.units, `${s.units} homes of ${s.size}${mixw ? ` mix ${mixw}` : ""}: groups add up (${tot})`);
+  }
+}
+
 // Issue 336, step 4: running costs line by line, and the permanent loan that pays off the construction loan.
 {
   const L = G.lots.b2418, site = Object.assign({ P: L.P }, L.lot, { ll: [-117.3881, 47.6466] });

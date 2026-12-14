@@ -369,6 +369,7 @@
 .by__kv td:first-child { text-align: left; color: var(--ink-2); }
 .by__kv tr.is-tot td { border-bottom: 0; border-top: 1px solid var(--ink); font-weight: 600; color: var(--ink); }
 .by__kv + .by__say { margin-top: 8px; }
+.by__kv td em { font-style: normal; color: var(--ink-2); margin-left: 6px; }
 .pf__by .pf__src { display: block; margin-top: 4px; }
 .by__bar { margin: 6px 0 0; }
 .by__bl { position: relative; height: 16px; font-size: var(--fs-2xs); color: var(--muted); }
