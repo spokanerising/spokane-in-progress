@@ -127,17 +127,24 @@ fake = {"a": 0.2, "b": 0.1, "c": 0.3}
 old_lot, pf.lot_of = pf.lot_of, lambda p, tiles: {"id": "x"}
 asked = []
 bt = pf.backtest(PR, today, run_engine=lambda todo, d: asked.extend(t["key"] for t in todo) or
-                 [{"key": t["key"], "type": t["type"], "units": t["units"], "asked": t["units"], "margin": fake[t["key"]], "verdict": "below"} for t in todo])
+                 {"rows": [{"key": t["key"], "type": t["type"], "units": t["units"], "asked": t["units"], "margin": fake[t["key"]],
+                            "tuned": fake[t["key"]] - 0.2, "verdict": "below"} for t in todo],
+                  "tune": {"large": {"k": 0.8, "n": 5, "before": -0.31234, "after": 0.0001, "limit": False}}})
 pf.lot_of = old_lot
 check(sorted(asked) == ["a", "b", "c"], "went ahead and stalled only; no duplexes or projects still in review")
 check(bt["went"]["n"] == 1 and bt["stalled"]["n"] == 2 and bt["outscores"] == 0.5 and bt["thin"], "outscores: one of two pairs")
+check(bt["tuned"]["went"]["medianMargin"] == 0.0 and bt["tuned"]["stalled"]["medianMargin"] == 0.0, f"scores after tuning: {bt['tuned']}")
+check(bt["tune"]["large"]["k"] == 0.8 and bt["tune"]["large"]["before"] == -0.312, "tuning factors passed through, rounded")
 check(pf.backtest(PR, today, run_engine=lambda todo, d: None) is None, "no Node: no backtest")
 
 # The real engine on the frozen test lot: it runs, and every result is a margin and a verdict or a reason.
 G = json.load(open(os.path.join(REPO, "tests", "fixtures", "proforma-golden.json")))
 L = next(iter(G["lots"].values()))
-res = pf.engine([{"key": "g", "p": L["P"], "type": "walk", "units": 24, "floors": 3}, {"key": "h", "p": L["P"], "type": "high", "units": 200}], today)
-if res is not None:
+got = pf.engine([{"key": "g", "p": L["P"], "type": "walk", "units": 24, "floors": 3, "went": True}, {"key": "h", "p": L["P"], "type": "high", "units": 200, "went": False}], today)
+if got is not None:
+    res = got["rows"]
+    check(got["tune"]["large"]["k"] is None and got["tune"]["large"]["n"] == 1, f"one project: too few to tune: {got['tune']}")
+    check(isinstance(res[0].get("tuned"), float), "rows carry the tuned margin")
     check(isinstance(res[0].get("margin"), float) and res[0]["verdict"] in ("meets", "depends", "below", "short", "needs") and res[0]["asked"] == 24, f"engine: {res[0]}")
     check(res[1].get("skip"), "a type the lot can't take is skipped, with a reason")
 

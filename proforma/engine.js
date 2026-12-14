@@ -266,6 +266,15 @@
     const t = typeOf(ctx, type), k = BUILD_EV[type], it = k && ctx.snap.ev && ctx.snap.ev[`time.build.${k}`];
     return it && it.status === "observed" && it.value > 0 ? { months: it.value, id: `time.build.${k}`, kind: "observed" } : { months: t.build, id: "assume.types", kind: "scenario" };
   }
+  // Costs tuned to what got built (performance.py's backtest; Anthony, Dec 14): Spokane has no public survey of
+  // building, design, or operating costs, so for each size group one factor scales all three until the median
+  // project that went ahead breaks even.
+  const COST_EV = { tri: "small", four: "small", town: "small", walk: "large", pod: "large", mid: "large", high: "large" };
+  function costTune(type, ctx) {
+    const k = COST_EV[type], it = k && ctx.snap.ev && ctx.snap.ev[`tune.cost.${k}`];
+    return it && (it.status === "proxy" || it.status === "observed") && it.value >= 0.5 && it.value <= 1.2 ? { k: it.value, id: `tune.cost.${k}`, n: it.n } : { k: 1, id: null };
+  }
+  const tuned = (a, k) => ({ cost: a.cost * k, soft: a.soft * k, opScale: (a.opScale ?? 1) * k });
   const hasRents = (ctx) => !!(ctx.snap.uw || (ctx.snap.ev && ctx.snap.ev["rent.1"] && ctx.snap.ev["rent.1"].status === "observed"));
   function resolveRent(b, ctx) {
     const D = ctx.snap.D, S = bedSizes(D), ev = ctx.snap.ev, it = ev && ev[`rent.${b}`], near = [1, 1, 2, 2][b];
@@ -329,7 +338,7 @@
 
   function defaults(sc, ctx) {
     const D = ctx.snap.D, P = ctx.site.P, t = typeOf(ctx, sc.type), u = sc.units, d = D.defaults, r = D.rates, R = ctx.snap.rents;
-    const B = ctx.site.B, I = D.improved, mode = ctx.site.mode;
+    const B = ctx.site.B, I = D.improved, mode = ctx.site.mode, kT = costTune(sc.type, ctx).k;
     const lot = B && I ? (() => {
       const keep = mode === "keep", oldRent = (ctx.snap.market && ctx.snap.market.city && ctx.snap.market.city.rent) || I.oldRent;
       return { land: propertyPrice(ctx), closeRate: mode === "own" ? 0 : I.closing,
@@ -340,14 +349,14 @@
     return {
       ...(lot || {}),
       ...(lot ? {} : { land: P.landValue || Math.round((P.lotSqFt || 0) * (D.landPerLotSqFt[P.fam] || 12) / 1000) * 1000 }),
-      cost: t.cost, soft: d.soft, permits: permitFee(D, u * sc.size / t.eff * (sc.ov.cost || t.cost)),
+      cost: Math.round(t.cost * kT), soft: d.soft * kT, permits: permitFee(D, u * sc.size / t.eff * (sc.ov.cost || Math.round(t.cost * kT))),
       tif: Math.round(D.trafficFeePerHome.areas[ctx.site.tif][sc.floors >= 3 ? 1 : 0] * u),
       hookups: (D.hookups.find(([n]) => u <= n) || D.hookups[D.hookups.length - 1])[1],
       rentHome: Math.round(D.rentPerSqFt750 * Math.pow(750 / sc.size, 0.35) * sc.size * ((zipRatio("rent", ctx) || {}).ratio || 1) / 5) * 5,
       saleHome: Math.round(D.salePerSqFt1400 * Math.pow(1400 / sc.size, 0.2) * sc.size * ((zipRatio(saleKey(sc), ctx) || {}).ratio || 1) / 1000) * 1000,
       vac: d.vac, opex: u <= 6 ? d.opexSmall : d.opexLarge, tax: d.tax, sellCost: d.sellCost,
       ...(D.operations ? ((O) => ({ opMgmt: O.mgmt, opWsg: O.wsg, opRepairs: O.repairs, opTurnRate: O.turnRate, opTurnCost: O.turnCost, opIns: O.ins,
-        opElecFixed: O.elecFixed, opElecHome: O.elecHome, opAdmin: O.admin, opLand: O.land, opReserve: O.reserve, opScale: 1, wsgBy: "owner", elecBy: "owner",
+        opElecFixed: O.elecFixed, opElecHome: O.elecHome, opAdmin: O.admin, opLand: O.land, opReserve: O.reserve, opScale: kT, wsgBy: "owner", elecBy: "owner",
         permLtv: O.perm.ltv, permDscr: O.perm.dscr, permClose: O.perm.closing, permYears: O.perm.years }))(D.operations) : {}),
       ...(D.build && D.build.types[sc.type] ? ((B, P) => ({ bStart: P.start, bBldg: P.bldg, bKitchen: B.kitchen, bBath: B.bath, bWall: P.wall, bRoof: P.roof,
         bRest: restPerSqFt(D, sc.type) }))(D.build, D.build.types[sc.type]) : {}),
@@ -1062,7 +1071,7 @@
     };
   }
 
-  const E = { mix, groups, newRatio, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
+  const E = { mix, groups, newRatio, costTune, tuned, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
   if (typeof module !== "undefined" && module.exports) module.exports = E;
   else root.ProFormaEngine = E;
 })(this);
