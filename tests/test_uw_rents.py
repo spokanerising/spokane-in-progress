@@ -35,7 +35,7 @@ check(e["staleAfter"] == "2026-09-27", e["staleAfter"])
 
 # A misread digit is caught, never shipped: rent per sq ft and vacancy must agree with the row's own counts.
 for bad in ("Spokane 12,002 683 $7,129 $1.65 1.0% 711 6.0% 0.1%",     # 7 for 1
-            "Spokane 12,002 683 $1,129 $1.65 1.0% 711 60% 0.1%",      # lost decimal point
+            "Spokane 12,002 683 $1,129 $1.65 1.0% 711 9.0% 0.1%",     # 6 read as 9
             "Spokane 12,002 683 $1,129 $1.65 1.0% 117 6.0% 0.1%"):    # digits swapped
     try:
         uw.row(bad)
@@ -43,6 +43,17 @@ for bad in ("Spokane 12,002 683 $7,129 $1.65 1.0% 711 6.0% 0.1%",     # 7 for 1
     except ValueError:
         check(True, "caught")
 check(uw.row("Adams - - - - - - - -", "Adams") is None, "a county with no figures")
+
+# A dropped decimal point the row's own counts confirm is repaired (Q3 2023: 1,556 of 35,255 vacant, "44%").
+check(uw.row("Spokane 35,255 901 $1,265 $1.40 0.7% 1,556 44% 0.5%")["vacancy"] == 0.044, "44% -> 4.4%")
+# The report's rate isn't always vacant / units (Q3 2022: 343 of 9,441 is 3.6%, printed 3.8%): kept as printed.
+check(uw.row("Spokane 9,441 694 $1,113 $1.60 3.9% 343 3.8% 0.7%")["vacancy"] == 0.038, "3.8% kept")
+
+# Two tables on one page (older reports): each keeps its own row.
+two = page(2, "One-Bedroom Units", "Spokane 9,441 694 $1,113 $1.60 3.9% 343 3.8% 0.7%") + \
+      page(3, "Two-Bedroom Units", "Spokane 14,100 950 $1,300 $1.37 3.0% 600 4.3% 0.5%")
+t = uw.tables([two])
+check(t["1br"]["rent"] == 1113 and t["2br"]["rent"] == 1300, t)
 
 # Q3 2026: 'Nth Quarter' wording; the newest quarter becomes the headline; older quarters stay.
 q3 = [page(2, "One-Bedroom Units", "Spokane 12,491 684 $1,172 $1.71 1.6% 734 5.9% 0.1%"),

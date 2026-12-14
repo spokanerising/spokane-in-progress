@@ -76,6 +76,8 @@ def row(text, county=COUNTY):
     r = {"units": n(g[0]), "sqft": n(g[1]), "rent": n(g[2]), "rentPsf": float(g[3]),
          "growth": round(float(g[4]) / 100, 4), "vacant": n(g[5]), "vacancy": round(float(g[6]) / 100, 4),
          "vacancyChange": round(float(g[7]) / 100, 4)}
+    if check(r) and r["vacancy"] >= 0.1 and abs(r["vacant"] / r["units"] - r["vacancy"] / 10) <= 0.005:
+        r["vacancy"] = round(r["vacancy"] / 10, 4)   # OCR dropped the decimal point (4.4% read as 44%)
     problems = check(r)
     if problems:
         raise ValueError(f"{county} row misread ({'; '.join(problems)}): {m.group(0).strip()}")
@@ -89,7 +91,7 @@ def check(r):
         bad.append("size, rent or count out of range")
     if abs(r["rent"] / r["sqft"] - r["rentPsf"]) > 0.015:
         bad.append(f"rent/size {r['rent'] / r['sqft']:.2f} vs {r['rentPsf']}")
-    if abs(r["vacant"] / r["units"] - r["vacancy"]) > 0.0015:
+    if abs(r["vacant"] / r["units"] - r["vacancy"]) > 0.005:     # the report's rate isn't always vacant / units
         bad.append(f"vacant/units {r['vacant'] / r['units']:.3f} vs {r['vacancy']}")
     if not (-0.15 <= r["growth"] <= 0.15 and -0.15 <= r["vacancyChange"] <= 0.15):
         bad.append("yearly change out of range")
@@ -100,9 +102,10 @@ def tables(pages):
     """{'all'|'1br'|'2br': row} from OCR'd page texts, by each page's 'Table N.' caption."""
     out = {}
     for text in pages:
-        for num in re.findall(r"Table\s+([123])\.\s*Statistics", text):
+        parts = re.split(r"Table\s+([123])\.\s*Statistics", text)   # some pages hold two tables
+        for num, part in zip(parts[1::2], parts[2::2]):
             key = TABLES[num]
-            r = row(text)
+            r = row(part)
             if r and key not in out:
                 out[key] = r
     return out
