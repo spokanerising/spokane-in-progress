@@ -115,7 +115,10 @@ ring = capacity.pack_ring([[lng0, lat0], [lng0 + 0.001, lat0], [lng0 + 0.001, la
 json.dump({"x": x, "y": y, "parcels": [{"id": "1.1", "label": "RMF", "ring": ring}]}, open(os.path.join(tile_dir, f"{x}-{y}.json"), "w"))
 pf.CAPACITY, old = tile_dir, pf.CAPACITY
 lot = pf.lot_of({"lat": 47.6595, "lng": -117.4045, "parcels": ["1.1"]}, {})
+lot_pt = pf.lot_of({"lat": 47.6597, "lng": -117.4043, "parcels": []}, {})
+miss = pf.lot_of({"lat": 47.6595, "lng": -117.4035, "parcels": []}, {})
 pf.CAPACITY = old
+check(lot_pt and lot_pt["id"] == "1.1" and miss is None, "no parcel number: the parcel under the point")
 check(lot and lot["fam"] == "res" and abs(lot["ringLL"][0][0] - lng0) < 1e-5 and abs(lot["ringLL"][1][0] - lng0 - 0.001) < 1e-5 and lot["ringLL"][-1] == lot["ringLL"][0], "tile ring unpacked as atlas.js does")
 
 PR = [{"id": "a", "status": "Complete", "buildingType": "Apartments", "units": 20, "stories": 3, "lat": 1, "lng": 1, "parcels": ["x"]},
@@ -141,6 +144,31 @@ check(bt["checks"]["return"]["went"] == {"pass": 1, "condition": 0, "fail": 0} a
 check(bt["rows"][0]["checks"]["fit"] == "pass" and bt["stalledAt"] == {"unknown": 2}, "rows keep their checks; where the stalled ones stopped")
 check(bt["tune"]["large"]["k"] == 0.8 and bt["tune"]["large"]["before"] == -0.312, "tuning factors passed through, rounded")
 check(pf.backtest(PR, today, run_engine=lambda todo, d: None) is None, "no Node: no backtest")
+
+# Dropped building-permit applications: placed by address (the city's map drops a dead permit's location).
+RW = [{"key": "A", "outcome": "dead", "homes": 6, "repeated": False, "ids": ["P1"]},
+      {"key": "B", "outcome": "built", "homes": 4, "repeated": False, "ids": ["P2"]},
+      {"key": "C", "outcome": "applied", "homes": 9, "repeated": False, "ids": ["P3"]},
+      {"key": "D", "outcome": "dead", "homes": 2, "repeated": False, "ids": ["P4"]},
+      {"key": "E", "outcome": "dead", "homes": 40, "repeated": False, "ids": ["P5"]}]
+RC = {"P1": {"addr": "1 E A ST"}, "P2": {"addr": "2 W B AVE"}, "P3": {"addr": "3 N C ST"}, "P4": {"addr": "4 S D ST"}, "P5": {"addr": "5 E E AVE"}}
+pp = os.path.join(tempfile.mkdtemp(), "places.json")
+looked = []
+def geo(a, strict=False):
+    looked.append(a)
+    if a == "5 E E AVE":
+        raise RuntimeError("down")
+    return (47.66, -117.40, a) if a == "1 E A ST" else None
+notes = pf.locate(RW, RC, path=pp, today=today, geocode=geo)
+P = json.load(open(pp))
+check(sorted(looked) == ["1 E A ST", "2 W B AVE", "5 E E AVE"], f"only testable projects are placed: {looked}")
+check(P["1 E A ST"]["at"] == [-117.4, 47.66] and P["2 W B AVE"]["at"] is None and "5 E E AVE" not in P and notes == ["placed 1 of 3 permit project addresses"], "found, not found, and down (not recorded)")
+looked.clear()
+pf.locate(RW, RC, path=pp, today=today, geocode=geo)
+check(looked == ["5 E E AVE"], "asked again only where the city didn't answer")
+cases = pf.permit_cases(RW, RC, {"P2": {"lat": "47.7", "lng": "-117.3"}}, P, [{"permitNumbers": ["p2"], "buildingType": "Townhomes", "stories": 3}])
+check([(c["id"], c["status"], c["buildingType"]) for c in cases] == [("permit:A", "Stalled", "Apartments"), ("permit:B", "Complete", "Townhomes")]
+      and cases[1]["lat"] == 47.7, f"cases: dead as stalled, the site's building type when tracked, the map's point first: {cases}")
 
 # The real engine on the frozen test lot: it runs, and every result is a margin and a verdict or a reason.
 G = json.load(open(os.path.join(REPO, "tests", "fixtures", "proforma-golden.json")))

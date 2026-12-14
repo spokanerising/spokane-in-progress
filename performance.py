@@ -60,6 +60,7 @@ import stage_odds
 
 OUT = os.path.join("data", "performance.json")
 PARCELS = os.path.join("data", "performance-parcels.json")
+PLACES = os.path.join("data", "performance-places.json")   # permit projects' addresses, placed by the city's locator
 ZIPS = os.path.join("layers", "zips.geojson")
 TRACTS = os.path.join("layers", "tracts.geojson")
 HISTORY = os.path.join("data", "sales-history.json")
@@ -346,8 +347,61 @@ def engine_type(p):
     return None
 
 
+def addr_of(row, records):
+    """A permit project's street address (first of its permits that has one)."""
+    return next((records[i].get("addr") for i in row["ids"] if (records.get(i) or {}).get("addr")), None)
+
+
+def testable(row):
+    return row["outcome"] in ("built", "issued", "dead") and row["homes"] >= 3 and not row["repeated"]
+
+
+def locate(rows, records, path=PLACES, today=None, geocode=None, limit=ASK_PER_RUN):
+    """Place permit projects by address with the city's locator (GitHub only; monthly with --values): the city's
+    permit map drops a permit's location once it is dead, so dropped applications need this. An address that
+    found nothing is asked again after ASK_EVERY_DAYS; one whose locator didn't answer isn't recorded."""
+    today, geocode = today or date.today(), geocode or cr.geocode
+    cache = cr.load_json(path, {})
+    todo = sorted({a for r in rows if testable(r) for a in [addr_of(r, records)] if a})
+    stale = [a for a in todo if a not in cache or (cache[a].get("at") is None and
+             (today - date.fromisoformat(cache[a].get("asked", "2000-01-01"))).days >= ASK_EVERY_DAYS)][:limit]
+    found = 0
+    for a in stale:
+        try:
+            got = geocode(a, strict=True)
+        except Exception:  # noqa: BLE001 - the city didn't answer: ask next time
+            continue
+        cache[a] = {"at": [round(got[1], 6), round(got[0], 6)] if got else None, "asked": today.isoformat()}
+        found += bool(got)
+    if stale:
+        cr.save_json(path, cache)
+    return [f"placed {found} of {len(stale)} permit project addresses"] if stale else []
+
+
+def permit_cases(rows, records, city, places, projects):
+    """Building-permit projects as backtest cases: issued or built counts as going ahead, a dead application as
+    dropped. Unlike the site's Stalled projects (nearly all stopped at a pre-application meeting), each of these
+    filed for a building permit. Size from the permits; building type from the site's project when it is tracked,
+    otherwise from the home count. Placed by the city's permit map, or by address (locate())."""
+    site = {pid.upper(): q for q in projects for pid in q.get("permitNumbers") or []}
+    out = []
+    for r in rows:
+        if not testable(r):
+            continue
+        rec = next((city[i] for i in r["ids"] if (city.get(i) or {}).get("lat")), None)
+        ll = [float(rec["lng"]), float(rec["lat"])] if rec else ((places.get(addr_of(r, records) or "") or {}).get("at"))
+        if not ll:
+            continue
+        q = next((site[i.upper()] for i in r["ids"] if i.upper() in site), {})
+        out.append({"id": "permit:" + r["key"], "status": "Stalled" if r["outcome"] == "dead" else "Complete", "units": r["homes"],
+                    "buildingType": q.get("buildingType") or ("Triplex or fourplex" if r["homes"] <= 4 else "Apartments"),
+                    "stories": q.get("stories"), "lng": ll[0], "lat": ll[1], "parcels": []})
+    return out
+
+
 def lot_of(p, tiles):
-    """The project's parcel from the Atlas tiles, with its ring in lng/lat, or None."""
+    """The project's parcel from the Atlas tiles, with its ring in lng/lat, or None. Matched by parcel number, or,
+    for a project with none, the parcel under its point."""
     import capacity
     if not p.get("lat") or not p.get("lng"):
         return None
@@ -357,8 +411,10 @@ def lot_of(p, tiles):
         tiles[key] = cr.load_json(os.path.join(CAPACITY, key + ".json"), {})
     t = tiles[key]
     for q in t.get("parcels") or []:
-        if q.get("id") in (p.get("parcels") or []) and q.get("ring"):
-            ring = [list(pt) for pt in capacity.unpack_ring(q["ring"], capacity.tile_corner(t["x"], t["y"]))]
+        if not q.get("ring") or (p.get("parcels") and q.get("id") not in p["parcels"]):
+            continue
+        ring = [list(pt) for pt in capacity.unpack_ring(q["ring"], capacity.tile_corner(t["x"], t["y"]))]
+        if p.get("parcels") or inside(p["lng"], p["lat"], [ring]):
             ring.append(ring[0])
             return dict({k: v for k, v in q.items() if k not in ("ring", "blocks")}, ringLL=ring, fam=family(q.get("label")))
     return None
@@ -474,7 +530,7 @@ def tracked(projects):
 
 
 def run(today=None, records=None, projects=None, city=None, exports=None, cache=None, fetch_values=False,
-        history=None, zips=None, tracts=None, run_backtest=True):
+        history=None, zips=None, tracts=None, run_backtest=True, places=None):
     today = today or date.today()
     if records is None or projects is None:
         loaded, saved = stage_odds.load()
@@ -490,6 +546,7 @@ def run(today=None, records=None, projects=None, city=None, exports=None, cache=
     notes = []
     pins = pins_of(rows, records, projects)
     if fetch_values:
+        notes += locate(rows, records, today=today)
         cache, asked = ask({k: v for k, v in pins.items() if any(r["key"] == k and r["outcome"] == "built" for r in rows)}, today=today)
         notes += asked
     cache = cr.load_json(PARCELS, {}) if cache is None else cache
@@ -497,6 +554,10 @@ def run(today=None, records=None, projects=None, city=None, exports=None, cache=
     if run_backtest:
         try:
             tested = backtest(projects, today)
+            # The same test on building-permit applications: issued or built vs. dropped after applying.
+            permits = backtest(permit_cases(rows, records, city, cr.load_json(PLACES, {}) if places is None else places, projects), today)
+            if tested is not None and permits is not None:
+                tested["permits"] = {k: permits[k] for k in ("projects", "scored", "skipped", "resized", "went", "stalled", "outscores", "thin", "tuned", "checks")}
         except Exception as error:  # noqa: BLE001 - the backtest never stops the rest of the model
             notes.append(f"backtest failed: {error}")
     rep = [r["key"] for r in rows if r["repeated"]]
