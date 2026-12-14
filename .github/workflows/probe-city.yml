@@ -1,0 +1,11 @@
+name: Probe city map layers (one-time, issue 336)
+on:
+  pull_request:
+    paths: [tools/probe_city.py]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/probe_city.py
