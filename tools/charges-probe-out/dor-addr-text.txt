@@ -1,1 +1,0 @@
-LocationCode=3210 Rate=.091 ResultCode=2

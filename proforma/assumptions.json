@@ -182,13 +182,14 @@
    "kind": "fee",
    "tier": "Spokane",
    "status": "observed",
-   "source": "City transportation impact fees, 2026, for this lot’s service area",
+   "source": "City transportation impact fees, 2026 (Appendix A, effective Jan. 1, 2026), for this lot’s service area",
    "sourceKey": "tif",
    "refresh": "yearly",
    "field": "tif",
    "group": "F57-60",
    "rank": 71,
-   "swing": 0
+   "swing": 0,
+   "note": "Checked by hand against Appendix A 2026, Dec 14, 2026; the PDF refuses scripts, so charges.py watches for a newer one"
   },
   {
    "path": "trafficFeePerHome.areas.Northeast[]",
@@ -197,13 +198,14 @@
    "kind": "fee",
    "tier": "Spokane",
    "status": "observed",
-   "source": "City transportation impact fees, 2026, for this lot’s service area",
+   "source": "City transportation impact fees, 2026 (Appendix A, effective Jan. 1, 2026), for this lot’s service area",
    "sourceKey": "tif",
    "refresh": "yearly",
    "field": "tif",
    "group": "F57-60",
    "rank": 72,
-   "swing": 0
+   "swing": 0,
+   "note": "Checked by hand against Appendix A 2026, Dec 14, 2026; the PDF refuses scripts, so charges.py watches for a newer one"
   },
   {
    "path": "trafficFeePerHome.areas.Northwest[]",
@@ -212,13 +214,14 @@
    "kind": "fee",
    "tier": "Spokane",
    "status": "observed",
-   "source": "City transportation impact fees, 2026, for this lot’s service area",
+   "source": "City transportation impact fees, 2026 (Appendix A, effective Jan. 1, 2026), for this lot’s service area",
    "sourceKey": "tif",
    "refresh": "yearly",
    "field": "tif",
    "group": "F57-60",
    "rank": 73,
-   "swing": 0
+   "swing": 0,
+   "note": "Checked by hand against Appendix A 2026, Dec 14, 2026; the PDF refuses scripts, so charges.py watches for a newer one"
   },
   {
    "path": "trafficFeePerHome.areas.South[]",
@@ -227,13 +230,14 @@
    "kind": "fee",
    "tier": "Spokane",
    "status": "observed",
-   "source": "City transportation impact fees, 2026, for this lot’s service area",
+   "source": "City transportation impact fees, 2026 (Appendix A, effective Jan. 1, 2026), for this lot’s service area",
    "sourceKey": "tif",
    "refresh": "yearly",
    "field": "tif",
    "group": "F57-60",
    "rank": 41,
-   "swing": 69281
+   "swing": 69281,
+   "note": "Checked by hand against Appendix A 2026, Dec 14, 2026; the PDF refuses scripts, so charges.py watches for a newer one"
   },
   {
    "path": "trafficFeePerHome.areas.West Plains[]",
@@ -242,13 +246,14 @@
    "kind": "fee",
    "tier": "Spokane",
    "status": "observed",
-   "source": "City transportation impact fees, 2026, for this lot’s service area",
+   "source": "City transportation impact fees, 2026 (Appendix A, effective Jan. 1, 2026), for this lot’s service area",
    "sourceKey": "tif",
    "refresh": "yearly",
    "field": "tif",
    "group": "F57-60",
    "rank": 74,
-   "swing": 0
+   "swing": 0,
+   "note": "Checked by hand against Appendix A 2026, Dec 14, 2026; the PDF refuses scripts, so charges.py watches for a newer one"
   },
   {
    "path": "trafficFeePerHome.areas.Latah Valley[]",
@@ -257,13 +262,14 @@
    "kind": "fee",
    "tier": "Spokane",
    "status": "observed",
-   "source": "City transportation impact fees, 2026, for this lot’s service area",
+   "source": "City transportation impact fees, 2026 (Appendix A, effective Jan. 1, 2026), for this lot’s service area",
    "sourceKey": "tif",
    "refresh": "yearly",
    "field": "tif",
    "group": "F57-60",
    "rank": 75,
-   "swing": 0
+   "swing": 0,
+   "note": "Checked by hand against Appendix A 2026, Dec 14, 2026; the PDF refuses scripts, so charges.py watches for a newer one"
   },
   {
    "path": "hookups[*][]",
@@ -272,13 +278,14 @@
    "kind": "fee",
    "tier": "Spokane",
    "status": "observed",
-   "source": "City water and sewer connection charges, 2026, by meter size",
+   "source": "City water and sewer connection charges (General Facilities Charges), 2026, by meter size; refreshed monthly from the city’s page",
    "sourceKey": "gfc",
-   "refresh": "yearly",
+   "refresh": "monthly",
    "field": "hookups",
    "group": "F57-60",
    "rank": 33,
-   "swing": 135070
+   "swing": 135070,
+   "note": "charges.py reads the city's page monthly (issue 324)"
   },
   {
    "path": "bedrooms.sizes[]",
@@ -1923,13 +1930,28 @@
    "kind": "fee",
    "tier": "Spokane",
    "status": "observed",
-   "source": "City of Spokane MFTE page (about $966 per $100,000)",
+   "source": "Spokane County levy rates for 2026: $10.14 per $1,000 of value, all levies together, in tax code area 0010 (Spokane Public Schools, most of the city), from the county's parcel pages; refreshed monthly",
    "sourceKey": "tax",
-   "refresh": "yearly",
+   "refresh": "monthly",
    "field": "tax",
    "group": "G76-78",
    "rank": 14,
-   "swing": 695434
+   "swing": 695434,
+   "note": "charges.py reads the county's levy rates monthly (issue 324)"
+  },
+  {
+   "path": "levy.rates[*].rate",
+   "what": "Property tax by school district (the tax code area): all levies a dollar of value",
+   "units": "share of value",
+   "kind": "fee",
+   "tier": "Spokane",
+   "status": "observed",
+   "source": "Spokane County levy rates for 2026: $10.14 per $1,000 of value, all levies together, in tax code area 0010 (Spokane Public Schools, most of the city), from the county's parcel pages; refreshed monthly",
+   "sourceKey": "tax",
+   "refresh": "monthly",
+   "field": "tax",
+   "group": "G76-78",
+   "note": "charges.py reads one parcel per district from the county's parcel pages (issue 324); the engine uses defaults.tax until it reads a lot's district"
   },
   {
    "path": "defaults.sellCost",
@@ -2227,13 +2249,14 @@
    "kind": "fee",
    "tier": "Spokane",
    "status": "observed",
-   "source": "City 2026 fee schedule: building permit by value, plus 65% for plan review and a 2.5% technology fee. Electrical, plumbing, and mechanical permits are extra",
+   "source": "City 2026 development fee schedule: building permit by value, plus 65% for plan review, a 2.5% technology fee, and $65 processing and $119 review fees. Electrical, plumbing, and mechanical permits are extra",
    "sourceKey": "permits",
    "refresh": "yearly",
    "field": "permits",
    "group": "F57-60",
    "rank": 45,
-   "swing": 46567
+   "swing": 46567,
+   "note": "Checked by hand against the city's 2026 schedule, Dec 14, 2026; the PDF refuses scripts, so charges.py watches for a newer one"
   },
   {
    "path": "permitFee.planReview",
@@ -2242,13 +2265,14 @@
    "kind": "fee",
    "tier": "Spokane",
    "status": "observed",
-   "source": "City 2026 fee schedule: building permit by value, plus 65% for plan review and a 2.5% technology fee. Electrical, plumbing, and mechanical permits are extra",
+   "source": "City 2026 development fee schedule: building permit by value, plus 65% for plan review, a 2.5% technology fee, and $65 processing and $119 review fees. Electrical, plumbing, and mechanical permits are extra",
    "sourceKey": "permits",
    "refresh": "yearly",
    "field": "permits",
    "group": "F57-60",
    "rank": 50,
-   "swing": 21492
+   "swing": 21492,
+   "note": "Checked by hand against the city's 2026 schedule, Dec 14, 2026; the PDF refuses scripts, so charges.py watches for a newer one"
   },
   {
    "path": "permitFee.tech",
@@ -2257,13 +2281,14 @@
    "kind": "fee",
    "tier": "Spokane",
    "status": "observed",
-   "source": "City 2026 fee schedule: building permit by value, plus 65% for plan review and a 2.5% technology fee. Electrical, plumbing, and mechanical permits are extra",
+   "source": "City 2026 development fee schedule: building permit by value, plus 65% for plan review, a 2.5% technology fee, and $65 processing and $119 review fees. Electrical, plumbing, and mechanical permits are extra",
    "sourceKey": "permits",
    "refresh": "yearly",
    "field": "permits",
    "group": "F57-60",
    "rank": 59,
-   "swing": 1349
+   "swing": 1349,
+   "note": "Checked by hand against the city's 2026 schedule, Dec 14, 2026; the PDF refuses scripts, so charges.py watches for a newer one"
   },
   {
    "path": "permitFee.flat",
@@ -2272,13 +2297,14 @@
    "kind": "fee",
    "tier": "Spokane",
    "status": "observed",
-   "source": "City 2026 fee schedule: building permit by value, plus 65% for plan review and a 2.5% technology fee. Electrical, plumbing, and mechanical permits are extra",
+   "source": "City 2026 development fee schedule: building permit by value, plus 65% for plan review, a 2.5% technology fee, and $65 processing and $119 review fees. Electrical, plumbing, and mechanical permits are extra",
    "sourceKey": "permits",
    "refresh": "yearly",
    "field": "permits",
    "group": "F57-60",
    "rank": 60,
-   "swing": 413
+   "swing": 413,
+   "note": "Checked by hand against the city's 2026 schedule, Dec 14, 2026; the PDF refuses scripts, so charges.py watches for a newer one"
   },
   {
    "path": "parking.surface",
@@ -2646,11 +2672,12 @@
    "kind": "law",
    "tier": "law",
    "status": "rule",
-   "source": "City of Spokane combined sales tax, 9.1% (9.2% from Jan. 1, 2027); a speculative builder pays it on the whole construction contract (Wash. Dept. of Revenue)",
+   "source": "Combined sales tax for the City of Spokane (location 3210), 9.1% (9.2% from Jan. 1, 2027), from the Dept. of Revenue’s quarterly rate file; a speculative builder pays it on the whole construction contract",
    "sourceKey": "salestax",
-   "refresh": "on change",
+   "refresh": "monthly",
    "field": "salesTax",
-   "group": "G76-78"
+   "group": "G76-78",
+   "note": "charges.py reads DOR's quarterly rate file monthly (issue 324)"
   },
   {
    "path": "taxes.reet[*].brackets[*][]",
@@ -2662,7 +2689,8 @@
    "source": "RCW 82.45.060; Spokane local REET",
    "refresh": "on change",
    "rule": "RCW 82.45.060; Spokane local REET",
-   "group": "G76-78"
+   "group": "G76-78",
+   "note": "charges.py reads DOR's REET page (state brackets) and newest local rate list (84-0013) monthly (issue 324)"
   },
   {
    "path": "taxes.reet[*].brackets[*][*]",
@@ -2674,7 +2702,8 @@
    "source": "RCW 82.45.060; Spokane local REET",
    "refresh": "on change",
    "rule": "RCW 82.45.060; Spokane local REET",
-   "group": "G76-78"
+   "group": "G76-78",
+   "note": "charges.py reads DOR's REET page (state brackets) and newest local rate list (84-0013) monthly (issue 324)"
   },
   {
    "path": "taxes.reetLocal",
@@ -2686,7 +2715,8 @@
    "source": "RCW 82.45.060; Spokane local REET",
    "refresh": "on change",
    "rule": "RCW 82.45.060; Spokane local REET",
-   "group": "G76-78"
+   "group": "G76-78",
+   "note": "charges.py reads DOR's REET page (state brackets) and newest local rate list (84-0013) monthly (issue 324)"
   },
   {
    "path": "mfte.fees",
