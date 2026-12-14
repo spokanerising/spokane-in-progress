@@ -1,0 +1,109 @@
+kind,made,key,units,stage,p10,p50,p90
+quarter,2026-12-14,2027-Q1,,,67,158,385
+quarter,2026-12-14,2027-Q2,,,75,199,451
+quarter,2026-12-14,2027-Q3,,,72,216,466
+quarter,2026-12-14,2027-Q4,,,62,198,441
+quarter,2026-12-14,2028-Q1,,,48,155,375
+quarter,2026-12-14,2028-Q2,,,29,114,325
+quarter,2026-12-14,2028-Q3,,,15,78,287
+quarter,2026-12-14,2028-Q4,,,8,54,239
+project,2026-12-14,city-b2514195bldr,2,Under Construction,2027-01-09,2027-05-02,2028-01-22
+project,2026-12-14,plat-lincoln-street-subdivision,2,Under Construction,2027-05-09,2027-10-01,2028-07-04
+project,2026-12-14,city-b2616976bldr,2,Under Construction,2027-05-16,2027-10-09,2028-06-25
+project,2026-12-14,monthly-b2600350,31,Approved,2027-04-24,2028-01-04,2029-06-27
+project,2026-12-14,city-b2404005bldc,96,Under Construction,2027-05-29,2028-02-13,2029-07-31
+project,2026-12-14,city-b26m0015pdev,12,Applied,2028-01-01,2028-12-28,2031-05-30
+project,2026-12-14,city-b25m0112pdev,7,Under Construction,2027-07-05,2028-03-18,2029-09-10
+project,2026-12-14,city-b26m0039pdev,18,Applied,2027-12-26,2028-12-23,2031-04-03
+project,2026-12-14,city-b2618273bldc,4,Applied,2027-08-17,2028-03-13,2029-05-04
+project,2026-12-14,city-b2618265bldc,16,Applied,2027-12-24,2028-12-25,2031-06-27
+project,2026-12-14,city-b2609463bldr,2,Under Construction,2027-03-05,2027-08-06,2028-04-28
+project,2026-12-14,city-b2617887bldr,2,Applied,2027-08-16,2028-03-15,2029-05-30
+project,2026-12-14,city-b2400924bldc,236,Under Construction,2027-02-17,2027-10-03,2029-05-19
+project,2026-12-14,city-b2615612bldr,2,Applied,2027-08-23,2028-03-29,2029-06-14
+project,2026-12-14,plat-queen-avenue,2,Under Construction,2027-02-02,2027-06-19,2028-03-14
+project,2026-12-14,city-b25m0093pdev,4,Applied,2027-08-25,2028-04-04,2029-07-27
+project,2026-12-14,city-b2615342bldc,11,Applied,2028-01-03,2029-01-04,2031-07-15
+project,2026-12-14,city-b2322189bldc,24,Under Construction,2027-02-25,2027-10-28,2029-05-27
+project,2026-12-14,city-b2606433bldr,2,Under Construction,2027-03-22,2027-08-17,2028-05-22
+project,2026-12-14,city-b2614510bldc,3,Applied,2027-08-28,2028-03-31,2029-06-22
+project,2026-12-14,city-b2614022bldc,3,Applied,2027-08-30,2028-04-01,2029-08-04
+project,2026-12-14,city-b2604501bldc,22,Under Construction,2027-07-16,2028-03-31,2029-10-09
+project,2026-12-14,city-b2609293bldr,2,Under Construction,2027-02-12,2027-07-09,2028-03-20
+project,2026-12-14,city-b2604790bldr,2,Under Construction,2027-02-04,2027-06-18,2028-04-01
+project,2026-12-14,city-b2600702bldr,2,Under Construction,2027-02-10,2027-06-30,2028-03-09
+project,2026-12-14,city-b2610050bldr,3,Under Construction,2027-02-25,2027-07-12,2028-04-24
+project,2026-12-14,city-b2604527bldc,3,Under Construction,2027-02-06,2027-07-01,2028-03-19
+project,2026-12-14,city-b24m0048pdev,32,Under Construction,2027-04-09,2027-12-18,2029-06-27
+project,2026-12-14,city-b2605678bldr,2,Under Construction,2027-01-30,2027-06-07,2028-02-22
+project,2026-12-14,city-b25m0094pdev,20,Under Construction,2027-04-07,2027-12-18,2029-07-14
+project,2026-12-14,city-b2515401bldc,8,Under Construction,2027-04-18,2027-12-22,2029-08-25
+project,2026-12-14,city-b2612084elec,156,Under Construction,2027-04-14,2027-12-21,2029-07-17
+project,2026-12-14,monthly-b2403380bldc,22,Approved,2027-04-15,2027-12-26,2029-07-25
+project,2026-12-14,city-b25m0044pdev,82,Approved,2027-04-01,2027-12-11,2029-07-01
+project,2026-12-14,city-b2610907bldc,3,Approved,2027-02-08,2027-06-25,2028-04-02
+project,2026-12-14,city-b2610856bldc,200,Applied,2028-02-01,2029-03-09,2031-08-20
+project,2026-12-14,city-b2512924bldc,47,Under Construction,2027-05-30,2028-02-02,2029-08-31
+project,2026-12-14,city-b2602761bldr,2,Under Construction,2027-01-09,2027-05-04,2028-01-14
+project,2026-12-14,city-b25m0014pdev,12,Applied,2028-01-28,2029-02-17,2031-08-28
+project,2026-12-14,plat-lincoln-way,8,Under Construction,2027-03-21,2027-11-14,2029-06-02
+project,2026-12-14,city-b2604346bldr,2,Under Construction,2027-01-17,2027-05-20,2028-02-08
+project,2026-12-14,city-b2602760bldr,2,Under Construction,2027-01-11,2027-05-05,2028-01-05
+project,2026-12-14,city-b2415962bldc,30,Under Construction,2027-01-21,2027-07-24,2029-03-23
+project,2026-12-14,city-b2608030elec,4,Under Construction,2027-01-16,2027-05-24,2028-02-17
+project,2026-12-14,monthly-b2503736,11,Approved,2027-03-25,2027-12-08,2029-07-17
+project,2026-12-14,city-b2506988bldc,4,Under Construction,2027-01-08,2027-04-28,2028-02-13
+project,2026-12-14,city-b2607616bldc,9,Under Construction,2027-07-23,2028-03-26,2029-09-22
+project,2026-12-14,city-b25m0096pdev,12,Under Construction,2027-02-27,2027-10-23,2029-06-19
+project,2026-12-14,city-b2607209bldr,8,Under Construction,2027-05-24,2028-01-25,2029-09-16
+project,2026-12-14,city-b2607148bldr,2,Approved,2027-01-21,2027-05-26,2028-02-14
+project,2026-12-14,city-b2607178bldc,29,Applied,2028-01-18,2029-02-19,2031-07-17
+project,2026-12-14,plat-rowan-and-cochran-unit-lot,2,Under Construction,2027-01-28,2027-06-04,2028-02-21
+project,2026-12-14,city-b25m0097pdev,43,Applied,2028-01-23,2029-02-17,2031-12-03
+project,2026-12-14,city-b2605737bldr,2,Under Construction,2027-02-03,2027-06-13,2028-03-17
+project,2026-12-14,city-b2605532elec,88,Under Construction,2027-02-16,2027-10-07,2029-04-30
+project,2026-12-14,plat-costello,5,Under Construction,2027-02-14,2027-09-29,2029-05-22
+project,2026-12-14,city-b2322426bldr,10,Under Construction,2027-02-07,2027-09-19,2029-03-09
+project,2026-12-14,city-b25m0048pdev,10,Applied,2028-01-20,2029-03-15,2031-12-10
+project,2026-12-14,city-b2417372bldr,2,Under Construction,2026-12-27,2027-03-27,2027-12-30
+project,2026-12-14,city-b25m0030pdev,8,Applied,2028-01-12,2029-03-21,2031-12-03
+project,2026-12-14,city-b24m0099pdev,20,Approved,2027-04-21,2028-01-03,2029-07-30
+project,2026-12-14,plat-spofford-duplexes,4,Approved,2027-01-02,2027-04-14,2028-01-05
+project,2026-12-14,city-b25m0091pdev,24,Approved,2027-07-01,2028-03-05,2029-09-20
+project,2026-12-14,city-b2510514bldr,3,Under Construction,2027-01-01,2027-04-04,2027-12-30
+project,2026-12-14,city-b2601077bldc,40,Approved,2027-02-22,2027-10-08,2029-05-16
+project,2026-12-14,city-b25m0042pdev,40,Applied,2028-01-17,2029-04-01,2032-02-17
+project,2026-12-14,city-b2511997bldc,24,Under Construction,2027-02-09,2027-10-06,2029-04-24
+project,2026-12-14,city-b2600511bldc,29,Approved,2027-01-26,2027-08-26,2029-07-19
+project,2026-12-14,city-b2515824bldr,2,Under Construction,2027-01-01,2027-04-03,2028-01-15
+project,2026-12-14,plat-greeley-27th-avenue,5,Under Construction,2027-01-26,2027-08-25,2029-04-05
+project,2026-12-14,city-b2515144bldr,2,Approved,2027-01-02,2027-04-11,2028-01-14
+project,2026-12-14,plat-21st-avenue,3,Under Construction,2026-12-28,2027-03-28,2027-12-05
+project,2026-12-14,city-b2516743bldr,2,Approved,2026-12-31,2027-04-02,2027-12-10
+project,2026-12-14,city-b2516195bldc,24,Approved,2027-04-25,2028-01-08,2029-07-25
+project,2026-12-14,city-b2500228bldc,9,Under Construction,2027-06-15,2028-03-13,2029-09-05
+project,2026-12-14,city-b2419730bldc,5,Under Construction,2027-01-28,2027-08-24,2029-01-23
+project,2026-12-14,city-b2404320bldc,24,Under Construction,2027-01-08,2027-06-30,2029-03-31
+project,2026-12-14,city-b2508117bldc,8,Under Construction,2027-01-19,2027-07-25,2029-02-27
+project,2026-12-14,city-b2502922bldr,2,Under Construction,2026-12-28,2027-03-20,2027-12-12
+project,2026-12-14,plat-liberty-ave-duplexes,2,Approved,2026-12-30,2027-03-25,2028-01-04
+project,2026-12-14,plat-shirshin,4,Under Construction,2026-12-31,2027-03-22,2028-01-02
+project,2026-12-14,plat-baldwin-and-regal,2,Under Construction,2026-12-27,2027-03-22,2027-12-22
+project,2026-12-14,plat-sun-on-summit-townhomes,2,Approved,2026-12-28,2027-03-24,2028-01-08
+project,2026-12-14,city-b2502198bldc,64,Applied,2028-03-18,2029-07-08,2033-02-12
+project,2026-12-14,city-b2405741bldc,195,Under Construction,2027-06-12,2028-02-08,2029-08-24
+project,2026-12-14,city-b2500821bldc,36,Approved,2027-03-24,2027-11-26,2029-07-02
+project,2026-12-14,city-b2422146bldc,4,Approved,2026-12-29,2027-03-28,2027-12-13
+project,2026-12-14,city-b2406272bldr,2,Under Construction,2027-01-01,2027-04-04,2028-01-27
+project,2026-12-14,city-b24m0021pdev,40,Approved,2027-01-13,2027-07-14,2029-04-19
+project,2026-12-14,plat-sherfey-30th-avenue,2,Under Construction,2026-12-30,2027-04-03,2028-02-08
+project,2026-12-14,plat-durkoop-pocket-residential,3,Under Construction,2026-12-30,2027-03-27,2028-01-06
+project,2026-12-14,plat-south-hill-townhomes-on-34th-ave,6,Approved,2027-01-10,2027-07-08,2029-05-16
+project,2026-12-14,city-b2404761bldc,48,Approved,2027-01-10,2027-07-05,2029-04-02
+project,2026-12-14,plat-37th-avenue-townhomes,4,Approved,2026-12-28,2027-04-02,2028-02-15
+project,2026-12-14,plat-4th-avenue-townhomes,10,Approved,2027-01-14,2027-07-13,2029-06-24
+project,2026-12-14,plat-lacrosse-townhomes,3,Approved,2026-12-31,2027-04-09,2028-03-26
+project,2026-12-14,city-b2321443bldr,2,Approved,2026-12-29,2027-03-24,2028-01-08
+project,2026-12-14,plat-primrose-lane,3,Approved,2026-12-29,2027-04-06,2028-03-15
+project,2026-12-14,plat-double-eagle,2,Approved,2027-01-01,2027-04-08,2028-05-03
+project,2026-12-14,plat-luxury-townhomes,2,Approved,2027-01-01,2027-04-16,2028-04-16

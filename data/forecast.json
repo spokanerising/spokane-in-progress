@@ -1,0 +1,1883 @@
+{
+ "asOf": "2026-12-14",
+ "fit": {
+  "2-4": {
+   "abandonAfterIssue": 0.0,
+   "build": {
+    "medianHigh": 12.1,
+    "medianLow": 9.4,
+    "medianMonths": 10.7,
+    "mu": 2.373,
+    "sigma": 0.456
+   },
+   "buildPermits": 55,
+   "buildProjects": 54,
+   "censusMonths": 14.9,
+   "finished": 32,
+   "permits": 80,
+   "projects": 79,
+   "review": {
+    "medianHigh": 3.4,
+    "medianLow": 2.3,
+    "medianMonths": 2.8,
+    "mu": 1.027,
+    "p": 0.718,
+    "sigma": 1.097
+   }
+  },
+  "5+": {
+   "abandonAfterIssue": 0.0,
+   "build": {
+    "medianHigh": 21.0,
+    "medianLow": 13.7,
+    "medianMonths": 16.7,
+    "mu": 2.819,
+    "sigma": 0.552
+   },
+   "buildPermits": 84,
+   "buildProjects": 24,
+   "censusMonths": 21.2,
+   "finished": 7,
+   "permits": 118,
+   "projects": 38,
+   "review": {
+    "medianHigh": 7.7,
+    "medianLow": 4.3,
+    "medianMonths": 5.7,
+    "mu": 1.753,
+    "p": 0.756,
+    "sigma": 1.061
+   }
+  }
+ },
+ "nextYear": {
+  "p10": 551,
+  "p50": 914,
+  "p90": 1273
+ },
+ "pipeline": {
+  "Applied": {
+   "homes": 613,
+   "projects": 37
+  },
+  "Approved": {
+   "homes": 460,
+   "projects": 28
+  },
+  "Pre-Application": {
+   "homes": 788,
+   "projects": 51
+  },
+  "Under Construction": {
+   "homes": 1157,
+   "projects": 54
+  }
+ },
+ "projects": [
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "2-4",
+   "id": "city-b2514195bldr",
+   "p10": "2027-01-09",
+   "p50": "2027-05-02",
+   "p90": "2028-01-22",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-04-29",
+   "text": {
+    "from": "early 2027",
+    "likely": "mid-2027",
+    "to": "early 2028"
+   },
+   "units": 2
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "2-4",
+   "id": "plat-lincoln-street-subdivision",
+   "p10": "2027-05-09",
+   "p50": "2027-10-01",
+   "p90": "2028-07-04",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-11-12",
+   "text": {
+    "from": "mid-2027",
+    "likely": "late 2027",
+    "to": "mid-2028"
+   },
+   "units": 2
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "2-4",
+   "id": "city-b2616976bldr",
+   "p10": "2027-05-16",
+   "p50": "2027-10-09",
+   "p90": "2028-06-25",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-11-17",
+   "text": {
+    "from": "mid-2027",
+    "likely": "late 2027",
+    "to": "mid-2028"
+   },
+   "units": 2
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "5+",
+   "id": "monthly-b2600350",
+   "p10": "2027-04-24",
+   "p50": "2028-01-04",
+   "p90": "2029-06-27",
+   "show": true,
+   "stage": "Approved",
+   "start": "2026-08-19",
+   "text": {
+    "from": "early 2027",
+    "likely": "early 2028",
+    "to": "mid-2029"
+   },
+   "units": 31
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b2404005bldc",
+   "p10": "2027-05-29",
+   "p50": "2028-02-13",
+   "p90": "2029-07-31",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-09-24",
+   "text": {
+    "from": "mid-2027",
+    "likely": "early 2028",
+    "to": "mid-2029"
+   },
+   "units": 96
+  },
+  {
+   "chance": 0.75,
+   "clock": "review",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b26m0015pdev",
+   "p10": "2028-01-01",
+   "p50": "2028-12-28",
+   "p90": "2031-05-30",
+   "show": false,
+   "stage": "Applied",
+   "start": "2026-11-18",
+   "units": 12
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b25m0112pdev",
+   "p10": "2027-07-05",
+   "p50": "2028-03-18",
+   "p90": "2029-09-10",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-10-23",
+   "text": {
+    "from": "mid-2027",
+    "likely": "early 2028",
+    "to": "late 2029"
+   },
+   "units": 7
+  },
+  {
+   "chance": 0.74,
+   "clock": "review",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b26m0039pdev",
+   "p10": "2027-12-26",
+   "p50": "2028-12-23",
+   "p90": "2031-04-03",
+   "show": false,
+   "stage": "Applied",
+   "start": "2026-11-12",
+   "units": 18
+  },
+  {
+   "chance": 0.69,
+   "clock": "review",
+   "dated": true,
+   "group": "2-4",
+   "id": "city-b2618273bldc",
+   "p10": "2027-08-17",
+   "p50": "2028-03-13",
+   "p90": "2029-05-04",
+   "show": true,
+   "stage": "Applied",
+   "start": "2026-11-12",
+   "text": {
+    "from": "mid-2027",
+    "likely": "early 2028",
+    "to": "mid-2029"
+   },
+   "units": 4
+  },
+  {
+   "chance": 0.74,
+   "clock": "review",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b2618265bldc",
+   "p10": "2027-12-24",
+   "p50": "2028-12-25",
+   "p90": "2031-06-27",
+   "show": false,
+   "stage": "Applied",
+   "start": "2026-11-12",
+   "units": 16
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "2-4",
+   "id": "city-b2609463bldr",
+   "p10": "2027-03-05",
+   "p50": "2027-08-06",
+   "p90": "2028-04-28",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-09-04",
+   "text": {
+    "from": "early 2027",
+    "likely": "mid-2027",
+    "to": "early 2028"
+   },
+   "units": 2
+  },
+  {
+   "chance": 0.68,
+   "clock": "review",
+   "dated": true,
+   "group": "2-4",
+   "id": "city-b2617887bldr",
+   "p10": "2027-08-16",
+   "p50": "2028-03-15",
+   "p90": "2029-05-30",
+   "show": true,
+   "stage": "Applied",
+   "start": "2026-11-05",
+   "text": {
+    "from": "mid-2027",
+    "likely": "early 2028",
+    "to": "mid-2029"
+   },
+   "units": 2
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b2400924bldc",
+   "p10": "2027-02-17",
+   "p50": "2027-10-03",
+   "p90": "2029-05-19",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-04-22",
+   "text": {
+    "from": "early 2027",
+    "likely": "late 2027",
+    "to": "mid-2029"
+   },
+   "units": 236
+  },
+  {
+   "chance": 0.58,
+   "clock": "review",
+   "dated": true,
+   "group": "2-4",
+   "id": "city-b2615612bldr",
+   "p10": "2027-08-23",
+   "p50": "2028-03-29",
+   "p90": "2029-06-14",
+   "show": true,
+   "stage": "Applied",
+   "start": "2026-10-01",
+   "text": {
+    "from": "mid-2027",
+    "likely": "early 2028",
+    "to": "mid-2029"
+   },
+   "units": 2
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "2-4",
+   "id": "plat-queen-avenue",
+   "p10": "2027-02-02",
+   "p50": "2027-06-19",
+   "p90": "2028-03-14",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-07-12",
+   "text": {
+    "from": "early 2027",
+    "likely": "mid-2027",
+    "to": "early 2028"
+   },
+   "units": 2
+  },
+  {
+   "chance": 0.56,
+   "clock": "review",
+   "dated": true,
+   "group": "2-4",
+   "id": "city-b25m0093pdev",
+   "p10": "2027-08-25",
+   "p50": "2028-04-04",
+   "p90": "2029-07-27",
+   "show": true,
+   "stage": "Applied",
+   "start": "2026-09-28",
+   "text": {
+    "from": "mid-2027",
+    "likely": "early 2028",
+    "to": "mid-2029"
+   },
+   "units": 4
+  },
+  {
+   "chance": 0.7,
+   "clock": "review",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b2615342bldc",
+   "p10": "2028-01-03",
+   "p50": "2029-01-04",
+   "p90": "2031-07-15",
+   "show": false,
+   "stage": "Applied",
+   "start": "2026-09-28",
+   "units": 11
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b2322189bldc",
+   "p10": "2027-02-25",
+   "p50": "2027-10-28",
+   "p90": "2029-05-27",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-05-18",
+   "text": {
+    "from": "early 2027",
+    "likely": "late 2027",
+    "to": "mid-2029"
+   },
+   "units": 24
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "2-4",
+   "id": "city-b2606433bldr",
+   "p10": "2027-03-22",
+   "p50": "2027-08-17",
+   "p90": "2028-05-22",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-09-23",
+   "text": {
+    "from": "early 2027",
+    "likely": "mid-2027",
+    "to": "mid-2028"
+   },
+   "units": 2
+  },
+  {
+   "chance": 0.54,
+   "clock": "review",
+   "dated": true,
+   "group": "2-4",
+   "id": "city-b2614510bldc",
+   "p10": "2027-08-28",
+   "p50": "2028-03-31",
+   "p90": "2029-06-22",
+   "show": true,
+   "stage": "Applied",
+   "start": "2026-09-15",
+   "text": {
+    "from": "mid-2027",
+    "likely": "early 2028",
+    "to": "mid-2029"
+   },
+   "units": 3
+  },
+  {
+   "chance": 0.53,
+   "clock": "review",
+   "dated": true,
+   "group": "2-4",
+   "id": "city-b2614022bldc",
+   "p10": "2027-08-30",
+   "p50": "2028-04-01",
+   "p90": "2029-08-04",
+   "show": true,
+   "stage": "Applied",
+   "start": "2026-09-08",
+   "text": {
+    "from": "mid-2027",
+    "likely": "early 2028",
+    "to": "mid-2029"
+   },
+   "units": 3
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b2604501bldc",
+   "p10": "2027-07-16",
+   "p50": "2028-03-31",
+   "p90": "2029-10-09",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-11-16",
+   "text": {
+    "from": "mid-2027",
+    "likely": "early 2028",
+    "to": "late 2029"
+   },
+   "units": 22
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "2-4",
+   "id": "city-b2609293bldr",
+   "p10": "2027-02-12",
+   "p50": "2027-07-09",
+   "p90": "2028-03-20",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-08-05",
+   "text": {
+    "from": "early 2027",
+    "likely": "mid-2027",
+    "to": "early 2028"
+   },
+   "units": 2
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "2-4",
+   "id": "city-b2604790bldr",
+   "p10": "2027-02-04",
+   "p50": "2027-06-18",
+   "p90": "2028-04-01",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-07-20",
+   "text": {
+    "from": "early 2027",
+    "likely": "mid-2027",
+    "to": "early 2028"
+   },
+   "units": 2
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "2-4",
+   "id": "city-b2600702bldr",
+   "p10": "2027-02-10",
+   "p50": "2027-06-30",
+   "p90": "2028-03-09",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-07-30",
+   "text": {
+    "from": "early 2027",
+    "likely": "mid-2027",
+    "to": "early 2028"
+   },
+   "units": 2
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "2-4",
+   "id": "city-b2610050bldr",
+   "p10": "2027-02-25",
+   "p50": "2027-07-12",
+   "p90": "2028-04-24",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-08-25",
+   "text": {
+    "from": "early 2027",
+    "likely": "mid-2027",
+    "to": "early 2028"
+   },
+   "units": 3
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "2-4",
+   "id": "city-b2604527bldc",
+   "p10": "2027-02-06",
+   "p50": "2027-07-01",
+   "p90": "2028-03-19",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-07-28",
+   "text": {
+    "from": "early 2027",
+    "likely": "mid-2027",
+    "to": "early 2028"
+   },
+   "units": 3
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b24m0048pdev",
+   "p10": "2027-04-09",
+   "p50": "2027-12-18",
+   "p90": "2029-06-27",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-07-22",
+   "text": {
+    "from": "early 2027",
+    "likely": "late 2027",
+    "to": "mid-2029"
+   },
+   "units": 32
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "2-4",
+   "id": "city-b2605678bldr",
+   "p10": "2027-01-30",
+   "p50": "2027-06-07",
+   "p90": "2028-02-22",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-07-09",
+   "text": {
+    "from": "early 2027",
+    "likely": "mid-2027",
+    "to": "early 2028"
+   },
+   "units": 2
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b25m0094pdev",
+   "p10": "2027-04-07",
+   "p50": "2027-12-18",
+   "p90": "2029-07-14",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-07-28",
+   "text": {
+    "from": "early 2027",
+    "likely": "late 2027",
+    "to": "mid-2029"
+   },
+   "units": 20
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b2515401bldc",
+   "p10": "2027-04-18",
+   "p50": "2027-12-22",
+   "p90": "2029-08-25",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-07-27",
+   "text": {
+    "from": "early 2027",
+    "likely": "late 2027",
+    "to": "mid-2029"
+   },
+   "units": 8
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": false,
+   "group": "5+",
+   "id": "city-b2612084elec",
+   "p10": "2027-04-14",
+   "p50": "2027-12-21",
+   "p90": "2029-07-17",
+   "show": false,
+   "stage": "Under Construction",
+   "start": "2026-08-05",
+   "units": 156
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": false,
+   "group": "5+",
+   "id": "monthly-b2403380bldc",
+   "p10": "2027-04-15",
+   "p50": "2027-12-26",
+   "p90": "2029-07-25",
+   "show": false,
+   "stage": "Approved",
+   "start": "2026-08-01",
+   "units": 22
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b25m0044pdev",
+   "p10": "2027-04-01",
+   "p50": "2027-12-11",
+   "p90": "2029-07-01",
+   "show": true,
+   "stage": "Approved",
+   "start": "2026-07-27",
+   "text": {
+    "from": "early 2027",
+    "likely": "late 2027",
+    "to": "mid-2029"
+   },
+   "units": 82
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "2-4",
+   "id": "city-b2610907bldc",
+   "p10": "2027-02-08",
+   "p50": "2027-06-25",
+   "p90": "2028-04-02",
+   "show": true,
+   "stage": "Approved",
+   "start": "2026-07-27",
+   "text": {
+    "from": "early 2027",
+    "likely": "mid-2027",
+    "to": "early 2028"
+   },
+   "units": 3
+  },
+  {
+   "chance": 0.62,
+   "clock": "review",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b2610856bldc",
+   "p10": "2028-02-01",
+   "p50": "2029-03-09",
+   "p90": "2031-08-20",
+   "show": false,
+   "stage": "Applied",
+   "start": "2026-07-16",
+   "units": 200
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b2512924bldc",
+   "p10": "2027-05-30",
+   "p50": "2028-02-02",
+   "p90": "2029-08-31",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-09-25",
+   "text": {
+    "from": "mid-2027",
+    "likely": "early 2028",
+    "to": "mid-2029"
+   },
+   "units": 47
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "2-4",
+   "id": "city-b2602761bldr",
+   "p10": "2027-01-09",
+   "p50": "2027-05-04",
+   "p90": "2028-01-14",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-04-23",
+   "text": {
+    "from": "early 2027",
+    "likely": "mid-2027",
+    "to": "early 2028"
+   },
+   "units": 2
+  },
+  {
+   "chance": 0.62,
+   "clock": "review",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b25m0014pdev",
+   "p10": "2028-01-28",
+   "p50": "2029-02-17",
+   "p90": "2031-08-28",
+   "show": false,
+   "stage": "Applied",
+   "start": "2026-06-24",
+   "units": 12
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "5+",
+   "id": "plat-lincoln-way",
+   "p10": "2027-03-21",
+   "p50": "2027-11-14",
+   "p90": "2029-06-02",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-06-23",
+   "text": {
+    "from": "early 2027",
+    "likely": "late 2027",
+    "to": "mid-2029"
+   },
+   "units": 8
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "2-4",
+   "id": "city-b2604346bldr",
+   "p10": "2027-01-17",
+   "p50": "2027-05-20",
+   "p90": "2028-02-08",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-06-01",
+   "text": {
+    "from": "early 2027",
+    "likely": "mid-2027",
+    "to": "early 2028"
+   },
+   "units": 2
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "2-4",
+   "id": "city-b2602760bldr",
+   "p10": "2027-01-11",
+   "p50": "2027-05-05",
+   "p90": "2028-01-05",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-04-24",
+   "text": {
+    "from": "early 2027",
+    "likely": "mid-2027",
+    "to": "early 2028"
+   },
+   "units": 2
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b2415962bldc",
+   "p10": "2027-01-21",
+   "p50": "2027-07-24",
+   "p90": "2029-03-23",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2025-09-22",
+   "text": {
+    "from": "early 2027",
+    "likely": "mid-2027",
+    "to": "early 2029"
+   },
+   "units": 30
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": false,
+   "group": "2-4",
+   "id": "city-b2608030elec",
+   "p10": "2027-01-16",
+   "p50": "2027-05-24",
+   "p90": "2028-02-17",
+   "show": false,
+   "stage": "Under Construction",
+   "start": "2026-06-01",
+   "units": 4
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "5+",
+   "id": "monthly-b2503736",
+   "p10": "2027-03-25",
+   "p50": "2027-12-08",
+   "p90": "2029-07-17",
+   "show": true,
+   "stage": "Approved",
+   "start": "2026-06-30",
+   "text": {
+    "from": "early 2027",
+    "likely": "late 2027",
+    "to": "mid-2029"
+   },
+   "units": 11
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "2-4",
+   "id": "city-b2506988bldc",
+   "p10": "2027-01-08",
+   "p50": "2027-04-28",
+   "p90": "2028-02-13",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-04-10",
+   "text": {
+    "from": "early 2027",
+    "likely": "early 2027",
+    "to": "early 2028"
+   },
+   "units": 4
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b2607616bldc",
+   "p10": "2027-07-23",
+   "p50": "2028-03-26",
+   "p90": "2029-09-22",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-11-18",
+   "text": {
+    "from": "mid-2027",
+    "likely": "early 2028",
+    "to": "late 2029"
+   },
+   "units": 9
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b25m0096pdev",
+   "p10": "2027-02-27",
+   "p50": "2027-10-23",
+   "p90": "2029-06-19",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-04-22",
+   "text": {
+    "from": "early 2027",
+    "likely": "late 2027",
+    "to": "mid-2029"
+   },
+   "units": 12
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b2607209bldr",
+   "p10": "2027-05-24",
+   "p50": "2028-01-25",
+   "p90": "2029-09-16",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-09-10",
+   "text": {
+    "from": "mid-2027",
+    "likely": "early 2028",
+    "to": "late 2029"
+   },
+   "units": 8
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "2-4",
+   "id": "city-b2607148bldr",
+   "p10": "2027-01-21",
+   "p50": "2027-05-26",
+   "p90": "2028-02-14",
+   "show": true,
+   "stage": "Approved",
+   "start": "2026-06-25",
+   "text": {
+    "from": "early 2027",
+    "likely": "mid-2027",
+    "to": "early 2028"
+   },
+   "units": 2
+  },
+  {
+   "chance": 0.58,
+   "clock": "review",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b2607178bldc",
+   "p10": "2028-01-18",
+   "p50": "2029-02-19",
+   "p90": "2031-07-17",
+   "show": false,
+   "stage": "Applied",
+   "start": "2026-05-14",
+   "units": 29
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "2-4",
+   "id": "plat-rowan-and-cochran-unit-lot",
+   "p10": "2027-01-28",
+   "p50": "2027-06-04",
+   "p90": "2028-02-21",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-06-30",
+   "text": {
+    "from": "early 2027",
+    "likely": "mid-2027",
+    "to": "early 2028"
+   },
+   "units": 2
+  },
+  {
+   "chance": 0.58,
+   "clock": "review",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b25m0097pdev",
+   "p10": "2028-01-23",
+   "p50": "2029-02-17",
+   "p90": "2031-12-03",
+   "show": false,
+   "stage": "Applied",
+   "start": "2026-05-11",
+   "units": 43
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "2-4",
+   "id": "city-b2605737bldr",
+   "p10": "2027-02-03",
+   "p50": "2027-06-13",
+   "p90": "2028-03-17",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-07-15",
+   "text": {
+    "from": "early 2027",
+    "likely": "mid-2027",
+    "to": "early 2028"
+   },
+   "units": 2
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": false,
+   "group": "5+",
+   "id": "city-b2605532elec",
+   "p10": "2027-02-16",
+   "p50": "2027-10-07",
+   "p90": "2029-04-30",
+   "show": false,
+   "stage": "Under Construction",
+   "start": "2026-04-17",
+   "units": 88
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "5+",
+   "id": "plat-costello",
+   "p10": "2027-02-14",
+   "p50": "2027-09-29",
+   "p90": "2029-05-22",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-04-14",
+   "text": {
+    "from": "early 2027",
+    "likely": "late 2027",
+    "to": "mid-2029"
+   },
+   "units": 5
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b2322426bldr",
+   "p10": "2027-02-07",
+   "p50": "2027-09-19",
+   "p90": "2029-03-09",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-03-05",
+   "text": {
+    "from": "early 2027",
+    "likely": "late 2027",
+    "to": "early 2029"
+   },
+   "units": 10
+  },
+  {
+   "chance": 0.52,
+   "clock": "review",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b25m0048pdev",
+   "p10": "2028-01-20",
+   "p50": "2029-03-15",
+   "p90": "2031-12-10",
+   "show": false,
+   "stage": "Applied",
+   "start": "2026-04-02",
+   "units": 10
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "2-4",
+   "id": "city-b2417372bldr",
+   "p10": "2026-12-27",
+   "p50": "2027-03-27",
+   "p90": "2027-12-30",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2025-08-01",
+   "text": {
+    "from": "late 2026",
+    "likely": "early 2027",
+    "to": "late 2027"
+   },
+   "units": 2
+  },
+  {
+   "chance": 0.51,
+   "clock": "review",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b25m0030pdev",
+   "p10": "2028-01-12",
+   "p50": "2029-03-21",
+   "p90": "2031-12-03",
+   "show": false,
+   "stage": "Applied",
+   "start": "2026-03-16",
+   "units": 8
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": false,
+   "group": "5+",
+   "id": "city-b24m0099pdev",
+   "p10": "2027-04-21",
+   "p50": "2028-01-03",
+   "p90": "2029-07-30",
+   "show": false,
+   "stage": "Approved",
+   "start": "2026-08-17",
+   "units": 20
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": false,
+   "group": "2-4",
+   "id": "plat-spofford-duplexes",
+   "p10": "2027-01-02",
+   "p50": "2027-04-14",
+   "p90": "2028-01-05",
+   "show": false,
+   "stage": "Approved",
+   "start": "2026-02-24",
+   "units": 4
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b25m0091pdev",
+   "p10": "2027-07-01",
+   "p50": "2028-03-05",
+   "p90": "2029-09-20",
+   "show": true,
+   "stage": "Approved",
+   "start": "2026-10-29",
+   "text": {
+    "from": "mid-2027",
+    "likely": "early 2028",
+    "to": "late 2029"
+   },
+   "units": 24
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "2-4",
+   "id": "city-b2510514bldr",
+   "p10": "2027-01-01",
+   "p50": "2027-04-04",
+   "p90": "2027-12-30",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2025-11-14",
+   "text": {
+    "from": "early 2027",
+    "likely": "early 2027",
+    "to": "late 2027"
+   },
+   "units": 3
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b2601077bldc",
+   "p10": "2027-02-22",
+   "p50": "2027-10-08",
+   "p90": "2029-05-16",
+   "show": true,
+   "stage": "Approved",
+   "start": "2026-04-28",
+   "text": {
+    "from": "early 2027",
+    "likely": "late 2027",
+    "to": "mid-2029"
+   },
+   "units": 40
+  },
+  {
+   "chance": 0.47,
+   "clock": "review",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b25m0042pdev",
+   "p10": "2028-01-17",
+   "p50": "2029-04-01",
+   "p90": "2032-02-17",
+   "show": false,
+   "stage": "Applied",
+   "start": "2026-01-21",
+   "units": 40
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b2511997bldc",
+   "p10": "2027-02-09",
+   "p50": "2027-10-06",
+   "p90": "2029-04-24",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-04-01",
+   "text": {
+    "from": "early 2027",
+    "likely": "late 2027",
+    "to": "early 2029"
+   },
+   "units": 24
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b2600511bldc",
+   "p10": "2027-01-26",
+   "p50": "2027-08-26",
+   "p90": "2029-07-19",
+   "show": true,
+   "stage": "Approved",
+   "start": "2026-01-13",
+   "text": {
+    "from": "early 2027",
+    "likely": "mid-2027",
+    "to": "mid-2029"
+   },
+   "units": 29
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "2-4",
+   "id": "city-b2515824bldr",
+   "p10": "2027-01-01",
+   "p50": "2027-04-03",
+   "p90": "2028-01-15",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2025-12-12",
+   "text": {
+    "from": "early 2027",
+    "likely": "early 2027",
+    "to": "early 2028"
+   },
+   "units": 2
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "5+",
+   "id": "plat-greeley-27th-avenue",
+   "p10": "2027-01-26",
+   "p50": "2027-08-25",
+   "p90": "2029-04-05",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-01-14",
+   "text": {
+    "from": "early 2027",
+    "likely": "mid-2027",
+    "to": "early 2029"
+   },
+   "units": 5
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "2-4",
+   "id": "city-b2515144bldr",
+   "p10": "2027-01-02",
+   "p50": "2027-04-11",
+   "p90": "2028-01-14",
+   "show": true,
+   "stage": "Approved",
+   "start": "2026-02-03",
+   "text": {
+    "from": "early 2027",
+    "likely": "early 2027",
+    "to": "early 2028"
+   },
+   "units": 2
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "2-4",
+   "id": "plat-21st-avenue",
+   "p10": "2026-12-28",
+   "p50": "2027-03-28",
+   "p90": "2027-12-05",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2025-09-19",
+   "text": {
+    "from": "late 2026",
+    "likely": "early 2027",
+    "to": "late 2027"
+   },
+   "units": 3
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": false,
+   "group": "2-4",
+   "id": "city-b2516743bldr",
+   "p10": "2026-12-31",
+   "p50": "2027-04-02",
+   "p90": "2027-12-10",
+   "show": false,
+   "stage": "Approved",
+   "start": "2025-12-30",
+   "units": 2
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b2516195bldc",
+   "p10": "2027-04-25",
+   "p50": "2028-01-08",
+   "p90": "2029-07-25",
+   "show": true,
+   "stage": "Approved",
+   "start": "2026-08-18",
+   "text": {
+    "from": "early 2027",
+    "likely": "early 2028",
+    "to": "mid-2029"
+   },
+   "units": 24
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b2500228bldc",
+   "p10": "2027-06-15",
+   "p50": "2028-03-13",
+   "p90": "2029-09-05",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-10-15",
+   "text": {
+    "from": "mid-2027",
+    "likely": "early 2028",
+    "to": "late 2029"
+   },
+   "units": 9
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b2419730bldc",
+   "p10": "2027-01-28",
+   "p50": "2027-08-24",
+   "p90": "2029-01-23",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-01-27",
+   "text": {
+    "from": "early 2027",
+    "likely": "mid-2027",
+    "to": "early 2029"
+   },
+   "units": 5
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": false,
+   "group": "5+",
+   "id": "city-b2404320bldc",
+   "p10": "2027-01-08",
+   "p50": "2027-06-30",
+   "p90": "2029-03-31",
+   "show": false,
+   "stage": "Under Construction",
+   "start": "2024-09-05",
+   "units": 24
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b2508117bldc",
+   "p10": "2027-01-19",
+   "p50": "2027-07-25",
+   "p90": "2029-02-27",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2025-09-30",
+   "text": {
+    "from": "early 2027",
+    "likely": "mid-2027",
+    "to": "early 2029"
+   },
+   "units": 8
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "2-4",
+   "id": "city-b2502922bldr",
+   "p10": "2026-12-28",
+   "p50": "2027-03-20",
+   "p90": "2027-12-12",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2025-05-16",
+   "text": {
+    "from": "late 2026",
+    "likely": "early 2027",
+    "to": "late 2027"
+   },
+   "units": 2
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": false,
+   "group": "2-4",
+   "id": "plat-liberty-ave-duplexes",
+   "p10": "2026-12-30",
+   "p50": "2027-03-25",
+   "p90": "2028-01-04",
+   "show": false,
+   "stage": "Approved",
+   "start": "2025-04-08",
+   "units": 2
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "2-4",
+   "id": "plat-shirshin",
+   "p10": "2026-12-31",
+   "p50": "2027-03-22",
+   "p90": "2028-01-02",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2025-08-18",
+   "text": {
+    "from": "late 2026",
+    "likely": "early 2027",
+    "to": "early 2028"
+   },
+   "units": 4
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "2-4",
+   "id": "plat-baldwin-and-regal",
+   "p10": "2026-12-27",
+   "p50": "2027-03-22",
+   "p90": "2027-12-22",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2025-05-06",
+   "text": {
+    "from": "late 2026",
+    "likely": "early 2027",
+    "to": "late 2027"
+   },
+   "units": 2
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": false,
+   "group": "2-4",
+   "id": "plat-sun-on-summit-townhomes",
+   "p10": "2026-12-28",
+   "p50": "2027-03-24",
+   "p90": "2028-01-08",
+   "show": false,
+   "stage": "Approved",
+   "start": "2025-02-07",
+   "units": 2
+  },
+  {
+   "chance": 0.26,
+   "clock": "review",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b2502198bldc",
+   "p10": "2028-03-18",
+   "p50": "2029-07-08",
+   "p90": "2033-02-12",
+   "show": false,
+   "stage": "Applied",
+   "start": "2025-02-06",
+   "units": 64
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b2405741bldc",
+   "p10": "2027-06-12",
+   "p50": "2028-02-08",
+   "p90": "2029-08-24",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2026-10-06",
+   "text": {
+    "from": "mid-2027",
+    "likely": "early 2028",
+    "to": "mid-2029"
+   },
+   "units": 195
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "5+",
+   "id": "city-b2500821bldc",
+   "p10": "2027-03-24",
+   "p50": "2027-11-26",
+   "p90": "2029-07-02",
+   "show": true,
+   "stage": "Approved",
+   "start": "2026-06-30",
+   "text": {
+    "from": "early 2027",
+    "likely": "late 2027",
+    "to": "mid-2029"
+   },
+   "units": 36
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "2-4",
+   "id": "city-b2422146bldc",
+   "p10": "2026-12-29",
+   "p50": "2027-03-28",
+   "p90": "2027-12-13",
+   "show": true,
+   "stage": "Approved",
+   "start": "2025-11-21",
+   "text": {
+    "from": "late 2026",
+    "likely": "early 2027",
+    "to": "late 2027"
+   },
+   "units": 4
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": false,
+   "group": "2-4",
+   "id": "city-b2406272bldr",
+   "p10": "2027-01-01",
+   "p50": "2027-04-04",
+   "p90": "2028-01-27",
+   "show": false,
+   "stage": "Under Construction",
+   "start": "2024-07-10",
+   "units": 2
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": false,
+   "group": "5+",
+   "id": "city-b24m0021pdev",
+   "p10": "2027-01-13",
+   "p50": "2027-07-14",
+   "p90": "2029-04-19",
+   "show": false,
+   "stage": "Approved",
+   "start": "2025-02-27",
+   "units": 40
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "2-4",
+   "id": "plat-sherfey-30th-avenue",
+   "p10": "2026-12-30",
+   "p50": "2027-04-03",
+   "p90": "2028-02-08",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2024-09-13",
+   "text": {
+    "from": "late 2026",
+    "likely": "early 2027",
+    "to": "early 2028"
+   },
+   "units": 2
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "2-4",
+   "id": "plat-durkoop-pocket-residential",
+   "p10": "2026-12-30",
+   "p50": "2027-03-27",
+   "p90": "2028-01-06",
+   "show": true,
+   "stage": "Under Construction",
+   "start": "2025-03-11",
+   "text": {
+    "from": "late 2026",
+    "likely": "early 2027",
+    "to": "early 2028"
+   },
+   "units": 3
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": false,
+   "group": "5+",
+   "id": "plat-south-hill-townhomes-on-34th-ave",
+   "p10": "2027-01-10",
+   "p50": "2027-07-08",
+   "p90": "2029-05-16",
+   "show": false,
+   "stage": "Approved",
+   "start": "2024-05-23",
+   "units": 6
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": false,
+   "group": "5+",
+   "id": "city-b2404761bldc",
+   "p10": "2027-01-10",
+   "p50": "2027-07-05",
+   "p90": "2029-04-02",
+   "show": false,
+   "stage": "Approved",
+   "start": "2024-09-12",
+   "units": 48
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": false,
+   "group": "2-4",
+   "id": "plat-37th-avenue-townhomes",
+   "p10": "2026-12-28",
+   "p50": "2027-04-02",
+   "p90": "2028-02-15",
+   "show": false,
+   "stage": "Approved",
+   "start": "2024-01-29",
+   "units": 4
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": false,
+   "group": "5+",
+   "id": "plat-4th-avenue-townhomes",
+   "p10": "2027-01-14",
+   "p50": "2027-07-13",
+   "p90": "2029-06-24",
+   "show": false,
+   "stage": "Approved",
+   "start": "2023-12-21",
+   "units": 10
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": false,
+   "group": "2-4",
+   "id": "plat-lacrosse-townhomes",
+   "p10": "2026-12-31",
+   "p50": "2027-04-09",
+   "p90": "2028-03-26",
+   "show": false,
+   "stage": "Approved",
+   "start": "2023-12-21",
+   "units": 3
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": true,
+   "group": "2-4",
+   "id": "city-b2321443bldr",
+   "p10": "2026-12-29",
+   "p50": "2027-03-24",
+   "p90": "2028-01-08",
+   "show": true,
+   "stage": "Approved",
+   "start": "2025-04-04",
+   "text": {
+    "from": "late 2026",
+    "likely": "early 2027",
+    "to": "early 2028"
+   },
+   "units": 2
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": false,
+   "group": "2-4",
+   "id": "plat-primrose-lane",
+   "p10": "2026-12-29",
+   "p50": "2027-04-06",
+   "p90": "2028-03-15",
+   "show": false,
+   "stage": "Approved",
+   "start": "2023-11-21",
+   "units": 3
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": false,
+   "group": "2-4",
+   "id": "plat-double-eagle",
+   "p10": "2027-01-01",
+   "p50": "2027-04-08",
+   "p90": "2028-05-03",
+   "show": false,
+   "stage": "Approved",
+   "start": "2023-06-09",
+   "units": 2
+  },
+  {
+   "chance": 1.0,
+   "clock": "build",
+   "dated": false,
+   "group": "2-4",
+   "id": "plat-luxury-townhomes",
+   "p10": "2027-01-01",
+   "p50": "2027-04-16",
+   "p90": "2028-04-16",
+   "show": false,
+   "stage": "Approved",
+   "start": "2023-04-04",
+   "units": 2
+  }
+ ],
+ "quarters": [
+  {
+   "mean": 195,
+   "p10": 67,
+   "p50": 158,
+   "p90": 385,
+   "quarter": "2027-Q1"
+  },
+  {
+   "mean": 234,
+   "p10": 75,
+   "p50": 199,
+   "p90": 451,
+   "quarter": "2027-Q2"
+  },
+  {
+   "mean": 247,
+   "p10": 72,
+   "p50": 216,
+   "p90": 466,
+   "quarter": "2027-Q3"
+  },
+  {
+   "mean": 231,
+   "p10": 62,
+   "p50": 198,
+   "p90": 441,
+   "quarter": "2027-Q4"
+  },
+  {
+   "mean": 190,
+   "p10": 48,
+   "p50": 155,
+   "p90": 375,
+   "quarter": "2028-Q1"
+  },
+  {
+   "mean": 152,
+   "p10": 29,
+   "p50": 114,
+   "p90": 325,
+   "quarter": "2028-Q2"
+  },
+  {
+   "mean": 122,
+   "p10": 15,
+   "p50": 78,
+   "p90": 287,
+   "quarter": "2028-Q3"
+  },
+  {
+   "mean": 91,
+   "p10": 8,
+   "p50": 54,
+   "p90": 239,
+   "quarter": "2028-Q4"
+  }
+ ],
+ "sims": 2000,
+ "trackRecord": [],
+ "twoYears": {
+  "p10": 1130,
+  "p50": 1493,
+  "p90": 1755
+ }
+}

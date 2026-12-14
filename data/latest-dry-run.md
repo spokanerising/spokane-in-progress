@@ -2,8 +2,10 @@
 
 What the Latest page (issue 242) would show for the last 30 days. Nothing on the site reads this yet.
 
-Watching since 2026-12-06. 36 posts.
+Watching since 2026-12-06. 38 posts.
 
+- 2026-12-14 (noticed) · finished · Construction finished on Emanuel Unit Lot, one home in Lincoln Heights.
+- 2026-12-14 (noticed) · finished · Construction finished on 6206 N Smith St, one home in Hillyard.
 - 2026-12-13 (noticed) · finished · Construction finished on 2214 W Rowan Ave, two homes in Northwest.
 - 2026-12-11 (noticed) · finished · Construction finished on Oxbow Properties 4 Unit Apartment Building, four homes in Nevada Heights.
 - 2026-12-10 (noticed) · issued · Seven building permits issued for Strong Rd, 12 homes in Five Mile Prairie.
