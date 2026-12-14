@@ -382,6 +382,18 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   check(E.search(S({}, bc), bc, {}).some((o) => o.prog === "mfte12+p2p"), "the search tries them together");
 }
 
+// Issue 324, step 3: property tax by the lot's tax code area (found by school district); townhomes' own traffic fee row.
+{
+  const L = G.lots.b2418, snap = E.snapshot({ proforma: RAW, market: L.market }, "2026-12-14"), R = RAW.levy.rates[0];
+  const at = (sd) => ({ snap, site: Object.assign({ P: Object.assign({}, L.P, { sd }) }, L.lot) });
+  const sc = E.settle({ type: "walk", tenure: "rent", prog: "market", size: 760, units: 12, floors: 3, ov: {} }, at(R.sd));
+  check(E.defaults(sc, at(R.sd)).tax === R.rate && E.levyOf(at(R.sd)).tca === R.tca, `school district ${R.sd}: its tax code area's rate (${R.rate})`);
+  check(E.defaults(sc, at("no-such")).tax === RAW.defaults.tax && E.defaults(sc, at(null)).tax === RAW.defaults.tax, "a district not read yet, or none: the default rate");
+  const tc = { snap, site: Object.assign({ P: L.P }, L.lot) }, town = E.settle({ type: "town", tenure: "sell", prog: "market", size: 1400, units: 6, floors: 3, ov: {} }, tc), T = RAW.trafficFeePerHome;
+  check(E.defaults(town, tc).tif === Math.round(T.townhouse[tc.site.tif] * town.units), `townhomes pay the townhouse row (${tc.site.tif}: $${T.townhouse[tc.site.tif]} a home)`);
+  check(E.defaults(sc, tc).tif === Math.round(T.areas[tc.site.tif][sc.floors >= 3 ? 1 : 0] * sc.units), "flats keep the multifamily rows");
+}
+
 // Issue 336: homes by bedroom.
 {
   const L = G.lots.b2418, site = Object.assign({ P: L.P }, L.lot);

@@ -18,6 +18,14 @@
   "ind": 8
  },
  "trafficFeePerHome": {
+  "townhouse": {
+   "Downtown": 151.39,
+   "Northeast": 462.83,
+   "Northwest": 554.19,
+   "South": 1875.99,
+   "West Plains": 2699.61,
+   "Latah Valley": 4774.34
+  },
   "areas": {
    "Downtown": [
     135.45,
@@ -44,7 +52,7 @@
     3266.65
    ]
   },
-  "note": "1–2 floors, 3–10 floors"
+  "note": "1–2 floors, 3–10 floors; townhouse: a home, any height (ITE 215)"
  },
  "hookups": [
   [
