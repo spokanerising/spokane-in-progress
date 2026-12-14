@@ -239,28 +239,47 @@
     raw.map((x, i) => [x - out[i] + (w[i] > 0 ? 1e-9 : 0), i]).sort((x, y) => y[0] - x[0] || x[1] - y[1]).slice(0, left).forEach(([, i]) => out[i]++);
     return out;
   }
-  // Rent and vacancy for each bedroom count: the reader's rent (ov.rentBy), else the UW survey's Spokane County
-  // figure for one- and two-bedrooms, adjusted once for the ZIP code; studios and three-bedrooms, which the survey
-  // doesn't cover, are scaled from the nearest survey figure by HUD's Fair Market Rent ratio between the two.
-  // Without the survey file, the old placeholder rent per sq. ft. at each size.
+  // Rent and vacancy for each bedroom count. Two numbers, kept apart (issue 336): the market benchmark, from evidence
+  // only, and the rent the model uses, which is the reader's own (ov.rentBy) where they set one. The benchmark is the
+  // UW survey's Spokane County figure for one- and two-bedrooms, adjusted once for the ZIP code; studios and
+  // three-bedrooms, which the survey doesn't cover, are scaled from the nearest survey figure by HUD's Fair Market Rent
+  // ratio between the two. Without the survey file, the old placeholder rent per sq. ft. at each size.
+  // Sizes: each group's homes are the design's own (the reference sizes scaled so the groups add up to units x size,
+  // the floor area the cost and fit use). The benchmark is NOT scaled up or down with size: it stays the rent of the
+  // home the evidence describes (ref sq. ft.), and `far` flags a home well off that size, so a gap shows as a gap.
+  const FAR = 0.15;
   function groups(sc, ctx) {
     const D = ctx.snap.D, uw = ctx.snap.uw, S = bedSizes(D), by = (sc.ov && sc.ov.rentBy) || {}, z = (zipRatio("rent", ctx) || {}).ratio || 1;
-    const fmr = D.rentLimits && D.rentLimits.fmr, near = [1, 1, 2, 2];
-    return mix(sc, ctx).map((count, b) => {
+    const fmr = D.rentLimits && D.rentLimits.fmr, near = [1, 1, 2, 2], n = mix(sc, ctx), u = n.reduce((x, y) => x + y, 0);
+    const avgRef = u ? n.reduce((t, c, b) => t + c * S[b], 0) / u : 0, k = avgRef && sc.size > 0 ? sc.size / avgRef : 1;
+    return n.map((count, b) => {
       const g = uw && uw.groups[b], base = uw && uw.groups[near[b]];
       const proxy = !g && base && fmr ? base.rent * fmr[b] / fmr[near[b]] : null;
       const est = g ? g.rent * z : proxy != null ? proxy * z : D.rentPerSqFt750 * Math.pow(750 / S[b], 0.35) * S[b] * z;
-      const mine = by[b] != null && Number.isFinite(+by[b]);
-      return { beds: b, count, size: S[b], rent: mine ? +by[b] : Math.round(est / 5) * 5, vac: g ? g.vacancy : base ? base.vacancy : D.defaults.vac,
-        src: mine ? "mine" : g ? "uw" : proxy != null ? "proxy" : "est", survey: g || null, from: !g && base ? near[b] : null, zip: z };
+      const mine = by[b] != null && Number.isFinite(+by[b]), market = Math.round(est / 5) * 5;
+      const size = S[b] * k, ref = g && g.sqft ? g.sqft : S[b], off = size / ref - 1;
+      return { beds: b, count, size, ref, far: Math.abs(off) > FAR ? (off > 0 ? "bigger" : "smaller") : null, market, rent: mine ? +by[b] : market,
+        vac: g ? g.vacancy : base ? base.vacancy : D.defaults.vac, src: mine ? "mine" : g ? "uw" : proxy != null ? "proxy" : "est",
+        kind: g ? "uw" : proxy != null ? "proxy" : "est", survey: g || null, from: !g && base ? near[b] : null, zip: z };
     });
   }
-  // The building's rent per home (before vacancy) and vacancy, from its bedroom groups.
-  function mixRent(G) {
-    const n = G.reduce((t, g) => t + g.count, 0), gross = G.reduce((t, g) => t + g.count * g.rent, 0);
+  // The building's rent per home (before vacancy) and vacancy, from its bedroom groups: the rents the model uses, or
+  // with key "market" the evidence alone.
+  function mixRent(G, key) {
+    const r = (g) => g[key || "rent"], n = G.reduce((t, g) => t + g.count, 0), gross = G.reduce((t, g) => t + g.count * r(g), 0);
     if (!n || !gross) return null;
-    const net = G.reduce((t, g) => t + g.count * g.rent * (1 - g.vac), 0);
+    const net = G.reduce((t, g) => t + g.count * r(g) * (1 - g.vac), 0);
     return { rentHome: Math.round(gross / n), vac: Math.round((1 - net / gross) * 10000) / 10000, gross, net };
+  }
+  // What the market evidence says this design's homes rent for, independent of anything the reader typed: the
+  // average benchmark, how it was found (all "uw" survey groups, or "proxy"/"est" if any group is estimated), and
+  // the homes whose size is well off the evidence's. null without the survey file.
+  function rentBenchmark(sc, ctx) {
+    if (!ctx.snap.uw || !(sc.units > 0)) return null;
+    const G = groups(sc, ctx), on = G.filter((g) => g.count), r = mixRent(G, "market");
+    if (!r) return null;
+    const kind = on.every((g) => g.kind === "uw") ? "uw" : on.some((g) => g.kind === "est") ? "est" : "proxy";
+    return { rent: r.rentHome, vac: r.vac, kind, far: on.filter((g) => g.far).map((g) => ({ beds: g.beds, size: g.size, ref: g.ref, far: g.far })), groups: G };
   }
   // The average rent a home needs for the building to reach a profit on cost of `goal` (0 to break even), with every
   // other number held; null if even four times today's rent won't do it.
@@ -828,9 +847,13 @@
   function buyers(sc, ctx, o) {
     const a = assumptions(sc, ctx), goal = (o && o.goal) ?? a.margin, B = ctx.snap.D.buyers || {}, near = nearby(ctx);
     if (sc.tenure === "rent") {
-      const need = rentNeeded(sc, ctx, goal), base = ctx.snap.uw && sc.units > 0 ? mixRent(groups(sc, ctx)).rentHome : null;
+      // Three numbers, never mixed: the market benchmark (evidence only), the reader's assumption (if theirs differs),
+      // and the rent required. The premium the market would have to pay is need vs. the benchmark.
+      const need = rentNeeded(sc, ctx, goal), bm = rentBenchmark(sc, ctx), base = bm ? bm.rent : null;
+      const mine = sc.ov && (sc.ov.rentHome != null || (sc.ov.rentBy && Object.keys(sc.ov.rentBy).length)) ? a.rentHome : null;
       const income = need ? need * 12 / (B.share || 0.3) : null;
-      return { tenure: "rent", need, evidence: base, evidenceKind: base ? "survey" : null, gap: need && base ? need / base - 1 : null, income, who: income ? households(income, ctx) : null };
+      return { tenure: "rent", need, evidence: base, evidenceKind: bm ? bm.kind : null, far: bm ? bm.far : [], gap: need && base ? need / base - 1 : null,
+        mine, mineGap: need && mine ? need / mine - 1 : null, income, who: income ? households(income, ctx) : null };
     }
     const need = priceNeeded(sc, ctx, goal), kind = sc.type === "town" ? "house" : "condo", ev = near && near[kind];
     const med = ev && ev.med ? ev.med : null, dues = homeDues(sc, ctx);
@@ -1003,7 +1026,7 @@
     };
   }
 
-  const E = { mix, groups, mixRent, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
+  const E = { mix, groups, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
   if (typeof module !== "undefined" && module.exports) module.exports = E;
   else root.ProFormaEngine = E;
 })(this);

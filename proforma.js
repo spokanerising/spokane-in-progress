@@ -421,13 +421,14 @@
     const src = (g) => {
       const [nm, cls, txt] = g.src === "uw" ? ["Spokane", "local", `Spokane County apartments average <b>$${n0(g.survey.rent)}</b> (${n0(g.survey.sqft)} sq. ft., ${n0(g.survey.units)} homes, ${quarterName(uw.quarter)}, UW)${zip}${SNAP.prov.uw.stale ? "." + OLD : ""}`]
         : g.src === "proxy" ? ["Estimate", "est", `No Spokane survey of ${g.beds ? "three-bedroom" : "studio"} rents: the ${g.from}-bedroom figure scaled by HUD’s Fair Market Rents ($${n0(F[g.beds])} vs. $${n0(F[g.from])})${zip}`]
-        : g.src === "mine" ? ["Yours", "mine", `Your number. <button type="button" class="pf__link" data-rentby-reset="${g.beds}">Undo</button>`]
+        : g.src === "mine" ? ["Yours", "mine", `Your number. The market benchmark is $${n0(g.market)} (${g.kind === "uw" ? "UW survey" : "estimate"}). <button type="button" class="pf__link" data-rentby-reset="${g.beds}">Undo</button>`]
         : ["Placeholder", "est", "A placeholder level for new apartments"];
-      return `<span class="pf__src"><b class="pf__tier pf__tier--${cls}">${nm}</b> ${txt}</span>`;
+      const far = g.far ? ` The evidence describes homes of about ${n0(Math.round(g.ref / 10) * 10)} sq. ft.; these are ${n0(Math.round(g.size / 10) * 10)}. The rent isn’t scaled for size, so any premium a ${g.far} home earns is part of the gap.` : "";
+      return `<span class="pf__src"><b class="pf__tier pf__tier--${cls}">${nm}</b> ${txt}${far}</span>`;
     };
     const row = (g) => `<tr class="${g.count ? "is-on" : "is-off"}"><th scope="row">${BEDS[g.beds]}</th>
       <td><span class="pf__step"><button type="button" data-bed="${g.beds}" data-d="-1" aria-label="One fewer: ${BEDS[g.beds]}"${g.count ? "" : " disabled"}>−</button><b>${g.count}</b><button type="button" data-bed="${g.beds}" data-d="1" aria-label="One more: ${BEDS[g.beds]}">+</button></span></td>
-      <td>${g.count ? n0(g.size) : ""}</td>
+      <td>${g.count ? n0(Math.round(g.size / 10) * 10) : ""}</td>
       <td>${g.count ? `<input class="pf__in pf__in--rent" type="number" min="0" step="5" value="${g.rent}" data-rentby="${g.beds}" aria-label="Rent a month, ${BEDS[g.beds]}">` : ""}</td>
       <td>${g.count ? pct(g.vac, 1) : ""}</td></tr>${g.count ? `<tr class="is-src"><td colspan="5">${src(g)}</td></tr>` : ""}`;
     const R = E.mixRent(G) || { gross: 0, vac: 0 }, sq = G.reduce((t, g) => t + g.count * g.size, 0);
@@ -885,14 +886,20 @@
       body = `${table}<p class="by__lab">Price needed</p>${needTxt}${bar}${b.need ? `<p class="by__fine">A premium the design needs, not a forecast that buyers will pay it.</p>` : ""}${afford}${depth}`;
     } else if (b.need) {
       body = `<p class="by__lab">Rent needed</p>
-        <p class="by__say">Your homes need to rent for an average of <strong>$${n0(b.need)} a month</strong> to clear your ${pct(m.a.margin)} target${b.gap != null ? `: <strong>${pct(Math.abs(b.gap))} ${b.gap >= 0 ? "more" : "less"}</strong> than the Spokane survey rents for this mix` : ""}. At ${pct(B.share || 0.3)} of income, that takes about <strong>${usd(Math.round(b.income / 1000) * 1000)} a year</strong>. ${who(b.who)}</p>${srcInc}`;
+        <p class="by__say">Your homes need to rent for an average of <strong>$${n0(b.need)} a month</strong> to clear your ${pct(m.a.margin)} target. At ${pct(B.share || 0.3)} of income, that takes about <strong>${usd(Math.round(b.income / 1000) * 1000)} a year</strong>. ${who(b.who)}</p>
+        <table class="by__kv"><tbody>
+          <tr><td>Rent required</td><td><strong>$${n0(b.need)}</strong></td></tr>
+          ${b.evidence ? `<tr><td>Market benchmark, ${b.evidenceKind === "uw" ? "Spokane survey" : "partly estimated"}</td><td>$${n0(b.evidence)} <em>${b.gap >= 0 ? "+" : "−"}${pct(Math.abs(b.gap))} needed</em></td></tr>` : ""}
+          ${b.mine ? `<tr><td>Your assumption</td><td>$${n0(b.mine)} <em>${b.mineGap >= 0 ? "+" : "−"}${pct(Math.abs(b.mineGap))} needed</em></td></tr>` : ""}
+        </tbody></table>
+        ${b.far && b.far.length ? `<p class="by__fine">The market evidence describes smaller or larger homes than these, and isn’t scaled for size. Treat the premium as the question, not the answer.</p>` : ""}${srcInc}`;
     }
     const rows = productRows(down);
     const cmp = rows.length > 1 ? `<p class="by__lab">Designs compared</p>
       <p class="by__fine" style="margin-top:0">Each at the price or rent that clears your ${pct(m.a.margin)} target.</p>
       <table class="by__t by__cmp"><thead><tr><th scope="col">Design</th><th scope="col">Needs</th><th scope="col">Nearby evidence</th><th scope="col">Gap</th><th scope="col">Could pay it</th></tr></thead><tbody>
       ${rows.map(([sc, r]) => `<tr${sc === st ? ` class="is-mine"` : ""}><td>${designName(sc)}</td><td>${!r.need ? "Out of reach" : r.tenure === "rent" ? `$${n0(r.need)} a month` : usd(r.need)}</td>
-        <td>${r.evidence ? `${r.tenure === "rent" ? "Survey" : r.evidenceKind === "house" ? "Houses" : "Condos"}: ${r.tenure === "rent" ? `$${n0(r.evidence)}` : usd(r.evidence)}` : `<span class="pf__mut">${r.tenure === "rent" ? "No survey rent" : `No ${r.evidenceKind} sales nearby`}</span>`}</td>
+        <td>${r.evidence ? `${r.tenure === "rent" ? (r.evidenceKind === "uw" ? "Survey" : "Estimate") : r.evidenceKind === "house" ? "Houses" : "Condos"}: ${r.tenure === "rent" ? `$${n0(r.evidence)}` : usd(r.evidence)}` : `<span class="pf__mut">${r.tenure === "rent" ? "No survey rent" : `No ${r.evidenceKind} sales nearby`}</span>`}</td>
         <td>${r.gap == null ? `<span class="pf__mut">Unknown</span>` : `<span class="${r.gap > 0 ? "by__neg" : ""}">${r.gap >= 0 ? "+" : "−"}${pct(Math.abs(r.gap))}</span>`}</td>
         <td>${r.who ? `<strong>${pct(r.who.share)}</strong><em>${usd(Math.round(r.income / 1000) * 1000)}${r.cost && r.cost.dues ? `, with ${usd(r.cost.dues)} dues` : " income"}</em>` : "—"}</td></tr>`).join("")}
       </tbody></table>
