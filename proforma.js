@@ -65,7 +65,7 @@
   const COND = {
     condo: ["Needs a warranty quote", "Condos carry warranty and defect-liability costs this estimate doesn’t include yet. Buildings of up to 12 homes and four floors may qualify for a cheaper insured warranty under recent state law (see “Rent or sell?” below). Get a quote before relying on these numbers."],
     lihtc: ["Needs a tax-credit award", "4% tax credits come with tax-exempt bonds from the Washington State Housing Finance Commission, and every home rents at or below the limit for 60% of median income. Most deals also need public loans. This assumes the bonds are awarded."],
-    p2p: ["Needs the city’s approval", "Parking 2 People needs the city to confirm the lot was public surface parking on or before June 9, 2022. Half the homes (at least two) must rent at or below HUD’s Fair Market Rent for 10 years. This assumes it qualifies."],
+    p2p: ["Needs the city’s approval", "Parking 2 People needs the city to confirm the lot was public surface parking on or before June 9, 2022. Half the homes (at least two) must rent at or below the city’s limit for moderate incomes (115% of median income) for 10 years. This assumes it qualifies."],
   };
 
   const TIER = { Spokane: ["Spokane", "local"], "Wash.": ["Wash.", "state"], "U.S.": ["U.S.", "us"], est: ["Placeholder", "est"] };

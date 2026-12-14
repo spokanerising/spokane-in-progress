@@ -379,10 +379,10 @@
     };
   }
   // The most an affordable home may rent for: the city's limits by bedroom count (rents at 80% of median income for
-  // MFTE, 60% for tax credits, HUD's Fair Market Rent for Parking 2 People), the bedrooms guessed from the home's size.
+  // MFTE, 60% for tax credits, 115% for Parking 2 People), the bedrooms guessed from the home's size.
   const beds = (size) => (size < 550 ? 0 : size < 800 ? 1 : size < 1100 ? 2 : 3);
   function capRent(sc, ctx) {
-    const D = ctx.snap.D, L = D.rentLimits, k = { mfte12: "mfte80", mfte8: "mfte80", lihtc: "lihtc60", p2p: "fmr" }[sc.prog];
+    const D = ctx.snap.D, L = D.rentLimits, k = { mfte12: "mfte80", mfte8: "mfte80", lihtc: "lihtc60", p2p: "mod115" }[sc.prog];
     if (!k || sc.tenure !== "rent") return null;
     if (L && L[k]) return L[k][beds(sc.size)];
     const ps = D.affordableRentPerSqFt;   // older snapshots priced the limit per sq. ft.
