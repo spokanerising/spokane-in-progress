@@ -13,7 +13,7 @@ def check(cond, msg):
     assert cond, msg
     ok += 1
 
-F = dict(uw=os.path.join(HERE, "uw-rents.json"), sales=os.path.join(HERE, "sales.json"), buyers=os.path.join(HERE, "buyers.json"), forecast=os.path.join(HERE, "forecast.json"))
+F = dict(uw=os.path.join(HERE, "uw-rents.json"), sales=os.path.join(HERE, "sales.json"), buyers=os.path.join(HERE, "buyers.json"), forecast=os.path.join(HERE, "forecast.json"), history="/nonexistent")
 E = ev.build(date(2026, 12, 14), F)
 I = E["items"]
 reg = json.load(open(os.path.join(REPO, "proforma", "register.json")))
@@ -27,7 +27,10 @@ fmr = json.load(open(os.path.join(REPO, "data", "proforma.json")))["rentLimits"]
 check(I["rent.1"]["status"] == "observed" and I["rent.1"]["value"] == U["1br"]["rent"] and I["rent.1"]["n"] == U["1br"]["units"], "one-beds: the survey's own figure and count")
 check("new construction" in I["rent.2"]["notFor"] and I["rent.2"]["expires"], "the survey says what it can't stand for, and when it goes stale")
 check(I["rent.3"]["status"] == "proxy" and I["rent.3"]["n"] == 0 and abs(I["rent.3"]["value"] - U["2br"]["rent"] * fmr[3] / fmr[2]) < 0.01, "three-beds: a proxy, measured by no one")
-check(I["rent.zip"]["status"] == "proxy" and "bridge" in I["rent.zip"]["warning"], "the ZIP adjustment flags its missing county-to-city bridge")
+mk = {"zip": {"99202": {"rent": 1507}}, "city": {"rent": 1562}, "month": {"rent": "2026-10"}, "source": "Zillow"}
+check("county" in ev.location(mk)["rent.zip"]["warning"], "without Zillow's county index the ZIP adjustment flags it")
+z = ev.location(dict(mk, county={"rent": 1600, "month": "2026-10"}))["rent.zip"]
+check("warning" not in z and z["county"] == 1600 and "County" in z["geo"], "with it, ZIP over county, no warning")
 
 # Sales: too few to summarize means unsupported, never a median of three.
 SL = json.load(open(F["sales"]))["sales"]
@@ -56,11 +59,33 @@ check(x["status"] == "observed" and x["n"] == 39 and x["projects"] == 10 and abs
 check("per sq. ft." in x["notFor"], "no claim per sq. ft.")
 check(ev.new_vs_nearby(fake(3))["sale.newVsNearby"]["status"] == "unsupported", "too few projects: unsupported")
 
+# Holdout test: the last 12 months predicted from the 12 before. Synthetic: old houses $300,000 everywhere, the
+# holdout year 10% higher; new homes 20% above their neighbors in both years.
+import random
+random.seed(336)
+rows = []
+for yr, f in (("2025", 1.0), ("2026", 1.1)):
+    for i in range(400):
+        x, y = -117.45 + random.random() * 0.1, 47.62 + random.random() * 0.1
+        rows.append([round(x, 5), round(y, 5), int(300000 * f * random.uniform(0.8, 1.25)), "h", f"{yr}-{random.randint(1, 11):02d}-15", 0])
+    for k in range(30):
+        x, y = -117.44 + 0.003 * k, 47.63 + 0.0025 * k
+        rows.append([round(x, 5), round(y, 5), int(360000 * f), "h", f"{yr}-{random.randint(1, 11):02d}-20", 1])
+rows += [[-117.40, 47.67, 300000, "c", "2026-03-01", 0]]   # condos aren't in the house test
+hist = {"source": "x", "from": "2025-01-01", "to": "2026-11-30", "sales": sorted(rows, key=lambda r: r[4])}
+V = ev.validate(hist)
+c, nh = V["check.sales"], V["check.newHomes"]
+check(c["status"] == "observed" and c["n"] > 300 and 0.05 < c["bias"] < 0.15 and 0.3 < c["inBand"] < 0.7, f"houses: the holdout year's 10% rise shows as bias ({c})")
+check(nh["ratio"] and 1.1 < nh["ratio"] < 1.3 and nh["better"] and nh["model"]["absError"] < nh["plain"]["absError"], f"new homes: the earlier ratio beats the plain median ({nh})")
+check(c["train"][0] < c["train"][1] == c["holdout"][0] and ev.validate({"sales": []}) == {}, "only earlier sales train it; no file, no claim")
+early = ev.validate({"source": "x", "to": "2026-11-30", "sales": [r for r in hist["sales"] if r[4] >= "2026"]})
+check(early["check.sales"]["status"] == "unsupported", "no year before the holdout: unsupported")
+
 # Our own placeholders are scenarios, never evidence.
 check(all(v["status"] == "scenario" for k, v in I.items() if k.startswith("assume.")) and "assume.operations" in I, "placeholders are scenarios")
 
 # Missing files: unsupported, and nothing invented.
-none = ev.build(date(2026, 12, 14), dict(uw="/nonexistent", sales="/nonexistent", buyers="/nonexistent", market="/nonexistent", forecast="/nonexistent"))["items"]
+none = ev.build(date(2026, 12, 14), dict(uw="/nonexistent", sales="/nonexistent", buyers="/nonexistent", market="/nonexistent", forecast="/nonexistent", history="/nonexistent"))["items"]
 check(none["time.build.small"]["status"] == "unsupported" and "sale.newVsNearby" not in none, "no forecast or sales: nothing claimed")
 check(none["rent.1"]["status"] == "unsupported" and none["rent.3"]["status"] == "unsupported" and "value" not in none["rent.1"], "no survey: unsupported")
 check(none["buyer.rate"]["status"] == "unsupported" and none["rent.zip"]["status"] == "unsupported", "no buyers or Zillow file: unsupported")

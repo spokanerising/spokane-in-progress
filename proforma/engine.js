@@ -209,10 +209,14 @@
   const target = (sc, ctx) => ("margin" in sc.ov ? sc.ov.margin : ctx.snap.D.defaults.benchmark);   // the reader's margin, or the industry's
 
   // ---- assumptions: ours, then the reader's own on top ---------------------------------------
-  function zipRatio(key, ctx) {   // how this lot's ZIP code compares with the city on Zillow, for rents ("rent") and prices ("value", "condo")
-    const mk = ctx.snap.market, z = mk && ctx.site.zip && mk.zip[ctx.site.zip], c = mk && mk.city[key];
+  // How this lot's ZIP code compares on Zillow, for rents ("rent") and prices ("value", "condo"): with the city, or
+  // with base "county", with Spokane County (for a county-wide figure such as the UW survey; issue 336). Without
+  // Zillow's county index the city stands in, and `base` says so.
+  function zipRatio(key, ctx, base) {
+    const mk = ctx.snap.market, z = mk && ctx.site.zip && mk.zip[ctx.site.zip];
+    const cty = base === "county" && mk && mk.county && mk.county[key], c = cty || (mk && mk.city[key]);
     if (!z || !z[key] || !c) return null;
-    return { ratio: clamp(z[key] / c, 0.7, 1.5), here: z[key], city: c };
+    return { ratio: clamp(z[key] / c, 0.7, 1.5), here: z[key], city: c, base: cty ? "county" : "city" };
   }
   const saleKey = (sc) => (sc.type === "town" && sc.plat !== "condo" ? "value" : "condo");
   function permitFee(D, value) {   // the city's 2026 building permit fee by value, plus plan review and the technology fee
@@ -276,11 +280,13 @@
     return { rent: D.rentPerSqFt750 * Math.pow(750 / S[b], 0.35) * S[b], vac: base ? base.vacancy : D.defaults.vac, ref: S[b], kind: "est", id: "assume.rentPerSqFt750", from: null, survey: null };
   }
   function groups(sc, ctx) {
-    const D = ctx.snap.D, S = bedSizes(D), by = (sc.ov && sc.ov.rentBy) || {}, z = (zipRatio("rent", ctx) || {}).ratio || 1;
+    const D = ctx.snap.D, S = bedSizes(D), by = (sc.ov && sc.ov.rentBy) || {};
+    const zCounty = (zipRatio("rent", ctx, "county") || {}).ratio || 1, zCity = (zipRatio("rent", ctx) || {}).ratio || 1;
     const n = mix(sc, ctx), u = n.reduce((x, y) => x + y, 0);
     const avgRef = u ? n.reduce((t, c, b) => t + c * S[b], 0) / u : 0, k = avgRef && sc.size > 0 ? sc.size / avgRef : 1;
     return n.map((count, b) => {
-      const r = resolveRent(b, ctx), mine = by[b] != null && Number.isFinite(+by[b]), market = Math.round(r.rent * z / 5) * 5;
+      const r = resolveRent(b, ctx), z = r.kind === "est" ? zCity : zCounty;   // the survey is county-wide; the old placeholder, city-wide
+      const mine = by[b] != null && Number.isFinite(+by[b]), market = Math.round(r.rent * z / 5) * 5;
       const size = S[b] * k, off = size / r.ref - 1;
       return { beds: b, count, size, ref: r.ref, far: Math.abs(off) > FAR ? (off > 0 ? "bigger" : "smaller") : null, market, rent: mine ? +by[b] : market,
         vac: r.vac, src: mine ? "mine" : r.kind, kind: r.kind, id: r.id, survey: r.survey, from: r.from, zip: z };

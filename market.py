@@ -33,6 +33,7 @@ ZILLOW = {
     "value": f"{Z}/zhvi/Zip_zhvi_uc_sfrcondo_tier_0.33_0.67_sm_sa_month.csv",
     "condo": f"{Z}/zhvi/Zip_zhvi_uc_condo_tier_0.33_0.67_sm_sa_month.csv",
 }
+COUNTY_RENT = f"{Z}/zori/County_zori_uc_sfrcondomfr_sm_month.csv"   # the bridge from the UW county survey to a ZIP (issue 336)
 NEW_HOMES = f"{Z}/new_con_median_sale_price/Metro_new_con_median_sale_price_uc_sfrcondo_month.csv"
 RATES_OUT = os.path.join("data", "rates.json")
 MARKET_OUT = os.path.join("data", "market.json")
@@ -95,8 +96,9 @@ def county_rows(text, county="Spokane County", state="WA"):
             yield row
 
 
-def zillow(texts, new_homes_text):
-    """data/market.json from the three ZIP files and the metro new-home file."""
+def zillow(texts, new_homes_text, county_text=None):
+    """data/market.json from the three ZIP files, the metro new-home file, and Zillow's county rent index (so a
+    county survey figure can be adjusted to a ZIP code by ZIP / county, not ZIP / city)."""
     out = {"zip": {}, "city": {}, "month": {}}
     for key, text in texts.items():
         city = []
@@ -115,6 +117,11 @@ def zillow(texts, new_homes_text):
             month, v = latest(row)
             if v:
                 out["newHome"] = {"price": round(v), "month": month}
+    for row in csv.DictReader(io.StringIO(county_text or "")):
+        if row.get("RegionName") == "Spokane County" and row.get("State") == "WA":
+            month, v = latest(row)
+            if v:
+                out["county"] = {"rent": round(v), "month": month}
     if len(out["zip"]) < 10 or "rent" not in out["city"]:
         raise ValueError(f"only {len(out['zip'])} Spokane County ZIP codes in Zillow's files")
     out["fetched"] = date.today().isoformat()
@@ -139,7 +146,13 @@ def main(args):
             failed += 1
     if "--zillow" in args:
         try:
-            save(MARKET_OUT, zillow({k: get(u, 600) for k, u in ZILLOW.items()}, get(NEW_HOMES, 120)))
+            texts = {k: get(u, 600) for k, u in ZILLOW.items()}
+            try:
+                county = get(COUNTY_RENT, 300)
+            except Exception as e:  # noqa: BLE001 - the ZIP figures still save; the bridge waits
+                print(f"market: county rent index failed ({e})")
+                county = None
+            save(MARKET_OUT, zillow(texts, get(NEW_HOMES, 120), county))
         except Exception as e:  # noqa: BLE001
             print(f"market: Zillow failed ({e}); kept the last file")
             failed += 1

@@ -21,7 +21,7 @@ import json
 import math
 import os
 import sys
-from datetime import date
+from datetime import date, timedelta
 
 VERSION = 1
 OUT = os.path.join("data", "evidence.json")
@@ -88,12 +88,19 @@ def location(mk):
     if not mk or not mk.get("zip"):
         return {"rent.zip": item("ZIP code rent adjustment", "unsupported", None, None, why="the Zillow file is missing")}
     n = sum(1 for z in mk["zip"].values() if z.get("rent"))
+    cty = (mk.get("county") or {}).get("rent")
+    if cty:
+        return {"rent.zip": item(
+            "ZIP code rent adjustment: Zillow's rent index for the ZIP over Spokane County's (capped 0.7 to 1.5)", "proxy",
+            mk.get("source") + "; county index", (mk.get("month") or {}).get("rent"), unit="ratio", n=n, geo="ZIP codes vs. Spokane County",
+            county=cty, city=(mk.get("city") or {}).get("rent"), fits="all rentals Zillow tracks (houses and apartments, all ages), on a county-wide survey figure",
+            notFor="new buildings specifically: the index mixes ages and kinds of home")}
     return {"rent.zip": item(
         "ZIP code rent adjustment: Zillow's rent index for the ZIP over the city's (capped 0.7 to 1.5)", "proxy",
         mk.get("source"), (mk.get("month") or {}).get("rent"), unit="ratio", n=n, geo="ZIP codes vs. City of Spokane",
         fits="all rentals Zillow tracks (houses and apartments, all ages)",
         notFor="a county survey baseline without a county-to-city bridge",
-        warning="applied to a county survey figure; a county-to-city bridge is still to come (issue 336, calibration)")}
+        warning="applied to a county survey figure until Zillow's county index loads (market.py)")}
 
 
 def sales(sl):
@@ -155,6 +162,83 @@ def new_vs_nearby(sl, radius=0.5, least=5, same=0.06):
         notFor="a premium per sq. ft.: county records carry no size, and many new homes are smaller than the houses around them")}
 
 
+class Near:
+    """Sales in grid cells of about 0.7 miles, for quick "within half a mile" lookups."""
+    def __init__(self, rows, cell=0.01):
+        self.cell, self.g = cell, {}
+        for r in rows:
+            self.g.setdefault((int(r[0] // cell), int(r[1] // cell)), []).append(r)
+
+    def prices(self, pt, radius, lo, hi):
+        """Prices of sales within radius of pt dated lo <= date < hi."""
+        cx, cy, out = int(pt[0] // self.cell), int(pt[1] // self.cell), []
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                out += [r[2] for r in self.g.get((cx + dx, cy + dy), ()) if lo <= r[4] < hi and mi(pt, r) <= radius]
+        return out
+
+
+def errors(pairs):
+    """pairs: (actual, predicted, lo, hi). Median absolute error, median signed error (bias), and the share of
+    actual prices inside the predicted middle half (a fair 50% band would hold about half)."""
+    e = [a / p - 1 for a, p, _, _ in pairs]
+    inside = [lo <= a <= hi for a, _, lo, hi in pairs if lo is not None]
+    return {"n": len(e), "absError": round(quart([abs(x) for x in e], 0.5), 3) if e else None, "bias": round(quart(e, 0.5), 3) if e else None,
+            "inBand": round(sum(inside) / len(inside), 3) if inside else None}
+
+
+def validate(hist, radius=0.5, least=5):
+    """Hold out the last 12 months of county sales and predict each with only what was known before them.
+    1. Older houses: the median of older houses sold within half a mile in the 12 months before the holdout.
+    2. New homes: that same nearby median, plain (the simple baseline) and times the new-to-nearby ratio fitted on
+       new homes sold before the holdout (the calibrated model). Reported side by side; promote only if better."""
+    if not hist or not hist.get("sales"):
+        return {}
+    rows = [r for r in hist["sales"] if r[3] == "h"]
+    end = date.fromisoformat(hist["to"])
+    cut = (end - timedelta(days=365)).isoformat()
+    start = (end - timedelta(days=730)).isoformat()
+    old = Near([r for r in rows if not r[5]])
+    what = "Holdout test: last 12 months of house sales, predicted from the 12 months before"
+    if not any(r[4] < cut for r in rows):
+        return {"check.sales": item(what, "unsupported", hist.get("source"), hist.get("to"), why="no sales before the holdout year")}
+    pairs = []
+    for r in rows:
+        if r[5] or r[4] < cut:
+            continue
+        p = old.prices(r, radius, start, cut)
+        if len(p) >= least:
+            pairs.append((r[2], quart(p, 0.5), quart(p, 0.25), quart(p, 0.75)))
+    # The new-home ratio, fitted only on new homes sold before the holdout (each against the year before its sale).
+    fit = []
+    for r in rows:
+        if r[5] and r[4] < cut:
+            d = date.fromisoformat(r[4])
+            p = old.prices(r, radius, (d - timedelta(days=365)).isoformat(), r[4])
+            if len(p) >= least:
+                fit.append(r[2] / quart(p, 0.5))
+    ratio = quart(fit, 0.5) if len(fit) >= 10 else None
+    plain, model = [], []
+    for r in rows:
+        if r[5] and r[4] >= cut:
+            p = old.prices(r, radius, start, cut)
+            if len(p) >= least:
+                m = quart(p, 0.5)
+                plain.append((r[2], m, None, None))
+                if ratio:
+                    model.append((r[2], m * ratio, None, None))
+    out = {"check.sales": item(what, "observed" if len(pairs) >= 100 else "unsupported", hist.get("source"), hist.get("to"),
+                               holdout=[cut, hist["to"]], train=[start, cut], **errors(pairs),
+                               fits="the nearby-median benchmark the card shows for houses",
+                               notFor="any one home: the error is typical across the city, and county records carry no size")}
+    out["check.newHomes"] = item(
+        "Holdout test: new homes in the last 12 months, nearby median plain vs. times the earlier new-home ratio",
+        "observed" if len(plain) >= 10 else "unsupported", hist.get("source"), hist.get("to"), holdout=[cut, hist["to"]],
+        ratio=round(ratio, 3) if ratio else None, ratioFrom=len(fit), plain=errors(plain), model=errors(model) if ratio else None,
+        better=(errors(model)["absError"] < errors(plain)["absError"]) if ratio and model else None)
+    return out
+
+
 def timing(fc):
     """Months from permit filing to issue, and from issue to final inspection, fitted to Spokane's own permits
     (forecast.py, issue 293): homes in buildings of 2-4 and of 5+."""
@@ -203,7 +287,7 @@ def scenarios(D):
 def build(today=None, files=None):
     """files: paths to use in place of data/ (tests); keys proforma, uw, market, sales, buyers."""
     f = dict(proforma=os.path.join("data", "proforma.json"), uw=os.path.join("data", "uw-rents.json"), market=os.path.join("data", "market.json"),
-             sales=os.path.join("data", "sales.json"), buyers=os.path.join("data", "buyers.json"), forecast=os.path.join("data", "forecast.json"))
+             sales=os.path.join("data", "sales.json"), buyers=os.path.join("data", "buyers.json"), forecast=os.path.join("data", "forecast.json"), history=os.path.join("data", "sales-history.json"))
     f.update(files or {})
     D = read(f["proforma"]) or {}
     items = {}
@@ -212,6 +296,7 @@ def build(today=None, files=None):
     items.update(sales(read(f["sales"])))
     items.update(new_vs_nearby(read(f["sales"])))
     items.update(timing(read(f["forecast"])))
+    items.update(validate(read(f["history"])))
     items.update(buyers(read(f["buyers"])))
     items.update(scenarios(D))
     return {"version": VERSION, "built": (today or date.today()).isoformat(),

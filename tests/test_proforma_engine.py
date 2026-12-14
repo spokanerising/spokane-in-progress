@@ -492,6 +492,15 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
     `walk-ups ${E.buildMonths("walk", withEv).months} months, fourplexes and townhomes from buildings of 2-4`);
   check(E.buildMonths("mid", withEv).months === T("mid").build && E.buildMonths("mid", withEv).kind === "scenario" && E.buildMonths("walk", noEv).months === T("walk").build, "mid-rises, and anything without the file, keep the placeholder");
   check(E.assumptions(sc, withEv).build === Math.round(EV.items["time.build.large"].value) && E.assumptions(Object.assign({}, sc, { ov: { build: 30 } }), withEv).build === 30, "the model uses it; a reader's months still win");
+  // The survey is county-wide, so its ZIP adjustment is ZIP / county once Zillow's county index is there; the old
+  // city-wide placeholder keeps ZIP / city.
+  const mkC = Object.assign({}, L.market, { county: { rent: 1500, month: "2026-10" } });
+  const withC = { snap: E.snapshot({ proforma: RAW, market: mkC, uw: UW }, "2026-12-14"), site };
+  const zc = E.zipRatio("rent", withC, "county"), zcity = E.zipRatio("rent", withC);
+  check(zc.base === "county" && zc.city === 1500 && zcity.base === "city" && E.zipRatio("rent", noEv, "county").base === "city", "ZIP over county with the index, over city without it");
+  check(E.groups(sc, withC)[1].market === Math.round(E.resolveRent(1, withC).rent * zc.ratio / 5) * 5 && E.groups(sc, withC)[1].zip === zc.ratio, "survey rents adjusted by ZIP over county");
+  const legacyC = { snap: E.snapshot({ proforma: RAW, market: mkC }, "2026-12-14"), site };
+  check(E.groups(sc, legacyC)[1].zip === zcity.ratio, "the old city-wide placeholder by ZIP over city");
   const legacy = { snap: E.snapshot({ proforma: RAW, market: L.market }, "2026-12-14"), site };
   check(E.resolveRent(1, legacy).kind === "est" && E.resolveRent(1, legacy).id === "assume.rentPerSqFt750", "no survey, no evidence: the old placeholder, named as one");
   const bad = { snap: E.snapshot({ proforma: RAW, market: L.market, evidence: { version: 1, items: { "rent.1": { status: "unsupported" }, "rent.2": { status: "unsupported" } } } }, "2026-12-14"), site };
