@@ -64,7 +64,8 @@
   const saleKey = () => E.saleKey(st);
   const COND = {
     condo: ["Needs a warranty quote", "Condos carry warranty and defect-liability costs this estimate doesn’t include yet. Buildings of up to 12 homes and four floors may qualify for a cheaper insured warranty under recent state law (see “Rent or sell?” below). Get a quote before relying on these numbers."],
-    lihtc: ["Needs a tax-credit award", "Tax credits are awarded competitively by the Washington State Housing Finance Commission. This assumes an award."],
+    lihtc: ["Needs a tax-credit award", "4% tax credits come with tax-exempt bonds from the Washington State Housing Finance Commission, and every home rents at or below the limit for 60% of median income. Most deals also need public loans. This assumes the bonds are awarded."],
+    p2p: ["Needs the city’s approval", "Parking 2 People needs the city to confirm the lot was public surface parking on or before June 9, 2022. Half the homes (at least two) must rent at or below HUD’s Fair Market Rent for 10 years. This assumes it qualifies."],
   };
 
   const TIER = { Spokane: ["Spokane", "local"], "Wash.": ["Wash.", "state"], "U.S.": ["U.S.", "us"], est: ["Placeholder", "est"] };
@@ -141,6 +142,7 @@
       <div class="pf__figs"><div><b>${pct(m.margin, 1)}</b><span>profit on cost (${m.profit >= 0 ? usd(m.profit) : `a loss of ${usd(-m.profit)}`})</span></div>
         <div><b>${m.maxLand > 0 ? usd(m.maxLand) : "Nothing"}</b><span>the most it could pay for ${landWord()}${m.maxLand > 0 ? `; we put it at ${usd(m.land)}` : `, even if it were free`}</span></div></div>
       ${rangeHtml(m, s)}
+      ${m.gap ? `<p class="pf__note2">It would take about <b>${usd(m.gap)}</b> of public money, such as state Housing Trust Fund or city loans, to break even. Most 4% tax-credit deals need some.</p>` : ""}
       ${extra || ""}
       <p class="pf__why"><b>What would change it.</b> ${flipText(sc, m)}</p>
     </div>`;
@@ -289,7 +291,7 @@
       <div class="pf__alts">
         ${r.runner ? alt("Runner-up", r.runner, `The same kind of building, done another way.${shortBy(r.runner)}`, "runner") : ""}
         ${r.other ? alt("Something different", r.other, `Done in ${E.evaluate(r.other.scenario, ctx()).P0 + E.evaluate(r.other.scenario, ctx()).C + E.evaluate(r.other.scenario, ctx()).L} months.${shortBy(r.other)}`, "other") : ""}
-        ${r.cond ? alt(r.cond.cond === "lihtc" ? "Could do better, with tax credits" : "Could do better, if insurable", r.cond, r.cond.cond === "lihtc" ? COND.lihtc[1]
+        ${r.cond ? alt(r.cond.cond === "lihtc" ? "Could do better, with tax credits" : r.cond.cond === "p2p" ? "Could do better, with Parking 2 People" : "Could do better, if insurable", r.cond, r.cond.cond !== "condo" ? COND[r.cond.cond][1]
           : `<span class="pf__flag">Needs a warranty quote.</span> ${cm.ceiling > 0 ? `It could spend up to ${usd(cm.ceiling)} on insurance and still make ${pct(goal)}.` : ""}`, "cond") : ""}
       </div>
       <p class="atlas__fine">The range tests each design with building costs 10% higher, rents or prices 5% lower and three months’ delay, and with the reverse. These are tests, not odds. Placeholder figures are labeled in See the math.</p>`;
@@ -541,6 +543,7 @@
           <label class="pf__selw"><span class="visually-hidden">Program</span><select class="pf__sel" data-prog>${progs.filter(([, no]) => !no).map(([g]) => `<option value="${g.id}"${g.id === st.prog ? " selected" : ""}>${g.name}</option>`).join("")}</select></label>
         </div>
         ${cond() ? `<p class="pf__no pf__no--warn">${COND[cond()][1]}</p>` : ""}
+        ${rent ? `<label class="pf__chk"><input type="checkbox" data-p2p${lot.p2p ? " checked" : ""}> This lot was public surface parking in June 2022 <span>(opens Parking 2 People)</span></label>` : ""}
         <p class="pf__no">${nofit.length ? `Won’t fit here: ${nofit.map((x) => `${x.name.toLowerCase()} (${why(x)})`).join("; ")}. ` : ""}${notAvail(progs)}</p>
         ${groundHtml(m)}
         ${platHtml(st)}
@@ -638,6 +641,8 @@
       ["parkPad", "A townhome driveway pad", "$", 100, "parkPad"], ["parkGarage", "A townhome garage", "$ a sq. ft.", 1, "parkGarage"],
       ["parkFee", "Parking fee", "$ a space a month", 5, "parkFee", "rent"], ["parkSale", "Parking adds to each sale", "$ a home", 1000, "parkSale", "sell"]]],
     ["Retail on the ground floor", [["retailRent", "Retail rent", "$ a sq. ft. a year", 0.5, "retailRent"], ["retailVac", "Retail vacancy", "%", 0.5, "retailVac"], ["retailTi", "Fit-out allowance", "$ a sq. ft.", 1, "retailTi"], ["retailMonths", "Time to fill", "months", 1, "retailMonths"]]],
+    ["Affordable homes and tax credits", [["capRent", "Most an affordable home may rent for", "$ a month", 5, "capRent", "rent"], ["creditPrice", "Price of tax credits", "¢ per $1 of credit", 0.5, "creditPrice", "rent"],
+      ["bondCost", "Bond and agency costs", "% of cost", 0.1, "bondCost", "rent"], ["bondMonths", "Months the bonds add", "months", 1, "bondMonths", "rent"]]],
     ["Townhome lots", [["platCost", "Unit lot subdivision", "$", 500, "platCost", "sell"], ["platMonths", "Months it adds", "months", 1, "platMonths", "sell"]]],
     ["Washington condo law", [["condoSetup", "Condo papers and association setup", "$", 1000, "condoSetup", "sell"], ["enclosure", "Building-enclosure inspection, if required", "$", 1000, "enclosure"],
       ["quote", "Warranty or liability insurance quote", "$", 1000, "quote", "sell"]]],
@@ -645,12 +650,12 @@
     ["Timeline and return", [["predev", "Design and permits", "months", 1, "predev"], ["build", "Construction", "months", 1, "time"], ["lease", "Lease-up or sales", "months", 1, "lease"],
       ["hold", "Sell after", "years", 1, "hold", "rent"], ["growth", "Rent growth", "% a year", 0.1, "growth", "rent"], ["exit", "Cap rate rise by the sale", "points", 0.05, "exit", "rent"], ["margin", "Profit needed", "% of cost", 0.5, "margin"]]],
   ];
-  const isPct = (k) => ["retailVac", "closeRate", "salesTax", "soft", "vac", "tax", "cap", "sellCost", "ltc", "rate", "perm", "growth", "exit", "margin"].includes(k);
+  const isPct = (k) => ["creditPrice", "bondCost", "retailVac", "closeRate", "salesTax", "soft", "vac", "tax", "cap", "sellCost", "ltc", "rate", "perm", "growth", "exit", "margin"].includes(k);
   function advHtml() {
     settle();
     const b = bounds(), d = defaults(), a = A(), m = model(), rent = m.rent;
     const show = (k, v) => isPct(k) ? +(v * 100).toFixed(2) : Math.round(v);
-    const fmt = (k, unit, v) => isPct(k) ? `${show(k, v)}%` : unit.startsWith("$") ? `$${n0(v)}` : n0(v);
+    const fmt = (k, unit, v) => k === "creditPrice" ? `${show(k, v)}¢` : isPct(k) ? `${show(k, v)}%` : unit.startsWith("$") ? `$${n0(v)}` : n0(v);
     const row = ([k, label, unit, step, src, only]) => {
       if (only && only !== st.tenure) return "";
       if (src === "site") {
@@ -671,6 +676,8 @@
       ["Interest and holding", usd(m.interest + m.holding)],
       ...(rent ? [["Net operating income", `${usd(m.noi)} a year`], ["Value when leased", usd(m.value)], ["Yield on cost", pct(m.yoc, 1)]] : [["Sales, after costs", usd(m.sales)]]),
       ...(m.credits ? [["Tax-credit equity", usd(m.credits)]] : []),
+      ...(m.bond ? [["Bond and agency costs", usd(m.bond)]] : []),
+      ...(m.gap ? [["Public money to break even", usd(m.gap)]] : []),
       ["Investors", `${usd(m.eqIn)} in; ${usd(Math.max(0, m.back))} back${m.irr != null && m.back > m.eqIn ? `; ${pct(m.irr, 1)} a year` : ""}`],
       [`Most it could pay for ${landWord()}`, m.maxLand > 0 ? usd(m.maxLand) : "Nothing"],
       ...(m.clear ? [["Getting the lot ready", usd(m.clear)]] : []),
@@ -738,6 +745,7 @@
     body.querySelectorAll("[data-preset]").forEach((x) => x.addEventListener("click", () => { parkCustom = false; park(st.type === "town" ? { where: "none" } : { per: null, count: null }); }));
     body.querySelectorAll("[data-pfix]").forEach((x) => x.addEventListener("click", () => { Object.assign(st, E.settle(E.parkFixes(st, ctx())[+x.dataset.pfix].scenario, ctx())); parkCustom = false; draw(); }));
     body.querySelectorAll("[data-cmpu]").forEach((x) => x.addEventListener("click", () => { st.units = Number(x.dataset.cmpu); settle(); draw(); }));
+    body.querySelectorAll("[data-p2p]").forEach((x) => x.addEventListener("change", () => { lot = Object.assign({}, lot, { p2p: x.checked }); if (!x.checked && st.prog === "p2p") st.prog = "market"; if (x.checked && !progNo(PROGRAMS.find((g) => g.id === "p2p"))) st.prog = "p2p"; settle(); draw(); }));
     body.querySelectorAll("select[data-prog]").forEach((x) => x.addEventListener("change", () => { st.prog = x.value; draw(); }));
     body.querySelectorAll("[data-ten]").forEach((x) => x.addEventListener("click", () => { st.tenure = x.dataset.ten; if (progNo(PROGRAMS.find((g) => g.id === st.prog))) st.prog = "market"; draw(); }));
     body.querySelectorAll("input[type=range]").forEach((r) => {

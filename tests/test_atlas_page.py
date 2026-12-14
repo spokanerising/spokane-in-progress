@@ -459,6 +459,20 @@ with sync_playwright() as pw:
         check(pg.evaluate("ProForma._state().st.plat") == "condo" and pg.evaluate("ProForma._state().model().cond") == "condo", f"{width}px: show condos")
         if os.environ.get("SHOTS"):
             pg.locator("#card").screenshot(path=f"/tmp/f-town-{width}.png")
+        # Part 4: tax credits priced from the bond program; Parking 2 People only when the reader ticks the box.
+        pg.click(".pf__chip[data-type=pod]")
+        pg.click("[data-ten=rent]")
+        check("p2p" not in pg.eval_on_selector("select[data-prog]", "s => [...s.options].map(o => o.value)"), f"{width}px: no Parking 2 People until ticked")
+        pg.check("[data-p2p]")
+        st, m = pg.evaluate("ProForma._state().st"), pg.evaluate("ProForma._state().model()")
+        check(st["prog"] == "p2p" and m["stax"] == 0 and m["cond"] == "p2p" and m["setAside"] >= m["units"] / 2, f"{width}px: Parking 2 People: no sales tax on the homes, half set aside")
+        pg.select_option("select[data-prog]", "lihtc")
+        m = pg.evaluate("ProForma._state().model()")
+        check(m["credits"] > 0 and m["bond"] > 0 and m["a"]["capRent"] > 0, f"{width}px: tax credits with bond costs")
+        if m["gap"]:
+            check("public money" in pg.text_content(".pf__ans"), f"{width}px: the gap is shown")
+        if os.environ.get("SHOTS"):
+            pg.locator("#card").screenshot(path=f"/tmp/f-credits-{width}.png")
         over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
         check(over <= 1, f"{width}px: part 3 scrolls sideways by {over}px")
         check(not errs, f"{width}px part 3: {errs}")
