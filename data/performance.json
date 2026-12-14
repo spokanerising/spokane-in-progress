@@ -1,11 +1,85 @@
 {
  "asOf": "2026-12-14",
  "backtest": {
+  "checks": {
+   "financing": {
+    "outscores": 0.329,
+    "stalled": {
+     "condition": 6,
+     "fail": 7,
+     "pass": 29
+    },
+    "went": {
+     "condition": 8,
+     "fail": 5,
+     "pass": 6
+    }
+   },
+   "fit": {
+    "outscores": 0.48,
+    "stalled": {
+     "condition": 16,
+     "fail": 0,
+     "pass": 26
+    },
+    "went": {
+     "condition": 8,
+     "fail": 0,
+     "pass": 11
+    }
+   },
+   "market": {
+    "outscores": 0.372,
+    "stalled": {
+     "condition": 9,
+     "fail": 8,
+     "pass": 25
+    },
+    "went": {
+     "condition": 8,
+     "fail": 5,
+     "pass": 6
+    }
+   },
+   "resilience": {
+    "outscores": 0.404,
+    "stalled": {
+     "condition": 2,
+     "fail": 20,
+     "pass": 20
+    },
+    "went": {
+     "condition": 0,
+     "fail": 13,
+     "pass": 6
+    }
+   },
+   "return": {
+    "outscores": 0.404,
+    "stalled": {
+     "condition": 2,
+     "fail": 20,
+     "pass": 20
+    },
+    "went": {
+     "condition": 0,
+     "fail": 13,
+     "pass": 6
+    }
+   }
+  },
   "outscores": 0.351,
   "projects": 71,
   "resized": 24,
   "rows": [
    {
+    "checks": {
+     "financing": "condition",
+     "fit": "pass",
+     "market": "condition",
+     "resilience": "fail",
+     "return": "fail"
+    },
     "group": "went",
     "id": "city-b2505565bldc",
     "margin": -0.455,
@@ -15,6 +89,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "pass",
+     "fit": "pass",
+     "market": "pass",
+     "resilience": "pass",
+     "return": "pass"
+    },
     "group": "went",
     "id": "city-b2503883elec",
     "margin": -0.258,
@@ -24,6 +105,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "fail",
+     "fit": "condition",
+     "market": "fail",
+     "resilience": "fail",
+     "return": "fail"
+    },
     "group": "stalled",
     "id": "city-b25m0055pdev",
     "margin": -0.698,
@@ -33,6 +121,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "pass",
+     "fit": "condition",
+     "market": "pass",
+     "resilience": "pass",
+     "return": "pass"
+    },
     "group": "stalled",
     "id": "city-b25m0052pdev",
     "margin": -0.063,
@@ -42,6 +137,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "pass",
+     "fit": "condition",
+     "market": "condition",
+     "resilience": "pass",
+     "return": "pass"
+    },
     "group": "went",
     "id": "city-b25m0112pdev",
     "margin": 0.088,
@@ -51,6 +153,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "condition",
+     "fit": "condition",
+     "market": "condition",
+     "resilience": "fail",
+     "return": "fail"
+    },
     "group": "went",
     "id": "city-b2400924bldc",
     "margin": -0.437,
@@ -60,6 +169,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "fail",
+     "fit": "pass",
+     "market": "fail",
+     "resilience": "fail",
+     "return": "fail"
+    },
     "group": "went",
     "id": "p2p-308-w-5th-ave",
     "margin": -0.599,
@@ -69,6 +185,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "pass",
+     "fit": "pass",
+     "market": "pass",
+     "resilience": "pass",
+     "return": "pass"
+    },
     "group": "stalled",
     "id": "city-b25m0010pdev",
     "margin": -0.128,
@@ -78,6 +201,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "condition",
+     "fit": "pass",
+     "market": "condition",
+     "resilience": "fail",
+     "return": "fail"
+    },
     "group": "went",
     "id": "city-b2322189bldc",
     "margin": -0.48,
@@ -87,6 +217,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "pass",
+     "fit": "condition",
+     "market": "pass",
+     "resilience": "pass",
+     "return": "pass"
+    },
     "group": "stalled",
     "id": "city-b25m0033pdev",
     "margin": -0.213,
@@ -96,6 +233,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "pass",
+     "fit": "condition",
+     "market": "pass",
+     "resilience": "pass",
+     "return": "pass"
+    },
     "group": "stalled",
     "id": "city-b25m0021pdev",
     "margin": 0.023,
@@ -105,6 +249,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "pass",
+     "fit": "pass",
+     "market": "pass",
+     "resilience": "pass",
+     "return": "pass"
+    },
     "group": "went",
     "id": "city-b2604501bldc",
     "margin": -0.054,
@@ -114,6 +265,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "pass",
+     "fit": "pass",
+     "market": "pass",
+     "resilience": "pass",
+     "return": "pass"
+    },
     "group": "stalled",
     "id": "city-b25m0017pdev",
     "margin": 0.12,
@@ -123,6 +281,13 @@
     "verdict": "depends"
    },
    {
+    "checks": {
+     "financing": "condition",
+     "fit": "pass",
+     "market": "pass",
+     "resilience": "fail",
+     "return": "fail"
+    },
     "group": "went",
     "id": "city-b25m0094pdev",
     "margin": -0.405,
@@ -132,6 +297,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "fail",
+     "fit": "pass",
+     "market": "condition",
+     "resilience": "fail",
+     "return": "fail"
+    },
     "group": "stalled",
     "id": "city-b2402843bldc",
     "margin": -0.519,
@@ -141,6 +313,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "condition",
+     "fit": "condition",
+     "market": "pass",
+     "resilience": "fail",
+     "return": "fail"
+    },
     "group": "went",
     "id": "city-b2515401bldc",
     "margin": -0.39,
@@ -150,6 +329,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "fail",
+     "fit": "pass",
+     "market": "fail",
+     "resilience": "fail",
+     "return": "fail"
+    },
     "group": "stalled",
     "id": "city-b25m0002pdev",
     "margin": -0.601,
@@ -159,6 +345,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "pass",
+     "fit": "pass",
+     "market": "condition",
+     "resilience": "pass",
+     "return": "pass"
+    },
     "group": "stalled",
     "id": "city-b24m0152pdev",
     "margin": -0.044,
@@ -168,6 +361,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "condition",
+     "fit": "pass",
+     "market": "condition",
+     "resilience": "fail",
+     "return": "fail"
+    },
     "group": "went",
     "id": "city-b2608030elec",
     "margin": -0.415,
@@ -177,6 +377,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "pass",
+     "fit": "pass",
+     "market": "pass",
+     "resilience": "pass",
+     "return": "pass"
+    },
     "group": "stalled",
     "id": "city-b24m0146pdev",
     "margin": -0.122,
@@ -186,6 +393,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "condition",
+     "fit": "pass",
+     "market": "pass",
+     "resilience": "fail",
+     "return": "fail"
+    },
     "group": "stalled",
     "id": "city-b24m0145pdev",
     "margin": -0.402,
@@ -195,6 +409,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "fail",
+     "fit": "pass",
+     "market": "fail",
+     "resilience": "fail",
+     "return": "fail"
+    },
     "group": "went",
     "id": "city-b2607616bldc",
     "margin": -0.618,
@@ -204,6 +425,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "fail",
+     "fit": "pass",
+     "market": "fail",
+     "resilience": "fail",
+     "return": "fail"
+    },
     "group": "went",
     "id": "city-b25m0096pdev",
     "margin": -0.612,
@@ -213,6 +441,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "condition",
+     "fit": "condition",
+     "market": "condition",
+     "resilience": "fail",
+     "return": "fail"
+    },
     "group": "went",
     "id": "city-b2607209bldr",
     "margin": -0.407,
@@ -222,6 +457,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "condition",
+     "fit": "pass",
+     "market": "condition",
+     "resilience": "fail",
+     "return": "fail"
+    },
     "group": "stalled",
     "id": "city-b24m0137pdev",
     "margin": -0.411,
@@ -231,6 +473,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "condition",
+     "fit": "condition",
+     "market": "condition",
+     "resilience": "fail",
+     "return": "fail"
+    },
     "group": "stalled",
     "id": "city-b24m0036pdev",
     "margin": -0.485,
@@ -240,6 +489,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "condition",
+     "fit": "pass",
+     "market": "pass",
+     "resilience": "fail",
+     "return": "fail"
+    },
     "group": "stalled",
     "id": "city-b24m0128pdev",
     "margin": -0.385,
@@ -249,6 +505,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "pass",
+     "fit": "pass",
+     "market": "pass",
+     "resilience": "fail",
+     "return": "condition"
+    },
     "group": "stalled",
     "id": "city-b24m0129pdev",
     "margin": -0.355,
@@ -258,6 +521,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "pass",
+     "fit": "pass",
+     "market": "pass",
+     "resilience": "pass",
+     "return": "pass"
+    },
     "group": "stalled",
     "id": "city-b24m0122pdev",
     "margin": 0.187,
@@ -267,6 +537,13 @@
     "verdict": "meets"
    },
    {
+    "checks": {
+     "financing": "pass",
+     "fit": "condition",
+     "market": "pass",
+     "resilience": "pass",
+     "return": "pass"
+    },
     "group": "stalled",
     "id": "city-b24m0105pdev",
     "margin": -0.106,
@@ -276,6 +553,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "condition",
+     "fit": "pass",
+     "market": "condition",
+     "resilience": "fail",
+     "return": "fail"
+    },
     "group": "stalled",
     "id": "city-b24m0096pdev",
     "margin": -0.383,
@@ -285,6 +569,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "pass",
+     "fit": "condition",
+     "market": "condition",
+     "resilience": "condition",
+     "return": "condition"
+    },
     "group": "stalled",
     "id": "city-b24m0094pdev",
     "margin": -0.248,
@@ -294,6 +585,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "pass",
+     "fit": "condition",
+     "market": "pass",
+     "resilience": "fail",
+     "return": "fail"
+    },
     "group": "stalled",
     "id": "city-b24m0087pdev",
     "margin": -0.277,
@@ -303,6 +601,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "pass",
+     "fit": "pass",
+     "market": "pass",
+     "resilience": "pass",
+     "return": "pass"
+    },
     "group": "went",
     "id": "city-b2511463bldr",
     "margin": -0.194,
@@ -312,6 +617,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "pass",
+     "fit": "pass",
+     "market": "fail",
+     "resilience": "condition",
+     "return": "fail"
+    },
     "group": "stalled",
     "id": "city-b24m0057pdev",
     "margin": -0.269,
@@ -321,6 +633,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "condition",
+     "fit": "condition",
+     "market": "condition",
+     "resilience": "fail",
+     "return": "fail"
+    },
     "group": "stalled",
     "id": "city-b24m0052pdev",
     "margin": -0.461,
@@ -330,6 +649,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "pass",
+     "fit": "condition",
+     "market": "pass",
+     "resilience": "pass",
+     "return": "pass"
+    },
     "group": "stalled",
     "id": "city-b24m0053pdev",
     "margin": -0.169,
@@ -339,6 +665,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "pass",
+     "fit": "pass",
+     "market": "pass",
+     "resilience": "pass",
+     "return": "pass"
+    },
     "group": "stalled",
     "id": "city-b24m0045pdev",
     "margin": -0.303,
@@ -348,6 +681,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "fail",
+     "fit": "condition",
+     "market": "fail",
+     "resilience": "fail",
+     "return": "fail"
+    },
     "group": "went",
     "id": "city-b24m0064pdev",
     "margin": -0.567,
@@ -357,6 +697,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "condition",
+     "fit": "pass",
+     "market": "condition",
+     "resilience": "fail",
+     "return": "fail"
+    },
     "group": "went",
     "id": "city-b24m0016pdev",
     "margin": -0.481,
@@ -366,6 +713,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "pass",
+     "fit": "condition",
+     "market": "condition",
+     "resilience": "pass",
+     "return": "pass"
+    },
     "group": "went",
     "id": "city-b2500228bldc",
     "margin": -0.075,
@@ -375,6 +729,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "pass",
+     "fit": "condition",
+     "market": "pass",
+     "resilience": "pass",
+     "return": "pass"
+    },
     "group": "stalled",
     "id": "city-b24m0008pdev",
     "margin": -0.068,
@@ -384,6 +745,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "fail",
+     "fit": "pass",
+     "market": "fail",
+     "resilience": "fail",
+     "return": "fail"
+    },
     "group": "stalled",
     "id": "city-b24m0003pdev",
     "margin": -0.657,
@@ -393,6 +761,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "fail",
+     "fit": "condition",
+     "market": "fail",
+     "resilience": "fail",
+     "return": "fail"
+    },
     "group": "went",
     "id": "city-b2404320bldc",
     "margin": -0.717,
@@ -402,6 +777,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "pass",
+     "fit": "pass",
+     "market": "pass",
+     "resilience": "fail",
+     "return": "fail"
+    },
     "group": "stalled",
     "id": "monthly-b23m0147pdev",
     "margin": -0.378,
@@ -411,6 +793,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "pass",
+     "fit": "pass",
+     "market": "pass",
+     "resilience": "pass",
+     "return": "pass"
+    },
     "group": "stalled",
     "id": "city-b23m0140pdev",
     "margin": -0.082,
@@ -420,6 +809,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "pass",
+     "fit": "pass",
+     "market": "pass",
+     "resilience": "pass",
+     "return": "pass"
+    },
     "group": "stalled",
     "id": "city-b23m0139pdev",
     "margin": -0.173,
@@ -429,6 +825,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "fail",
+     "fit": "pass",
+     "market": "fail",
+     "resilience": "fail",
+     "return": "fail"
+    },
     "group": "stalled",
     "id": "city-b23m0117pdev",
     "margin": -0.636,
@@ -438,6 +841,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "pass",
+     "fit": "condition",
+     "market": "pass",
+     "resilience": "pass",
+     "return": "pass"
+    },
     "group": "stalled",
     "id": "city-b23m0106pdev",
     "margin": -0.269,
@@ -447,6 +857,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "pass",
+     "fit": "pass",
+     "market": "fail",
+     "resilience": "fail",
+     "return": "fail"
+    },
     "group": "stalled",
     "id": "city-b23m0098pdev",
     "margin": -0.311,
@@ -456,6 +873,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "pass",
+     "fit": "condition",
+     "market": "condition",
+     "resilience": "fail",
+     "return": "fail"
+    },
     "group": "stalled",
     "id": "city-b23m0092pdev",
     "margin": -0.334,
@@ -465,6 +889,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "pass",
+     "fit": "condition",
+     "market": "pass",
+     "resilience": "pass",
+     "return": "pass"
+    },
     "group": "stalled",
     "id": "city-b23m0072pdev",
     "margin": -0.158,
@@ -474,6 +905,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "pass",
+     "fit": "pass",
+     "market": "pass",
+     "resilience": "pass",
+     "return": "pass"
+    },
     "group": "stalled",
     "id": "city-b23m0061pdev",
     "margin": -0.087,
@@ -483,6 +921,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "pass",
+     "fit": "pass",
+     "market": "pass",
+     "resilience": "pass",
+     "return": "pass"
+    },
     "group": "stalled",
     "id": "city-b23m0054pdev",
     "margin": -0.304,
@@ -492,6 +937,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "pass",
+     "fit": "pass",
+     "market": "pass",
+     "resilience": "pass",
+     "return": "pass"
+    },
     "group": "stalled",
     "id": "city-b23m0056pdev",
     "margin": -0.164,
@@ -501,6 +953,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "pass",
+     "fit": "condition",
+     "market": "fail",
+     "resilience": "fail",
+     "return": "fail"
+    },
     "group": "stalled",
     "id": "city-b23m0047pdev",
     "margin": -0.394,
@@ -510,6 +969,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "fail",
+     "fit": "condition",
+     "market": "condition",
+     "resilience": "fail",
+     "return": "fail"
+    },
     "group": "stalled",
     "id": "city-b23m0040pdev",
     "margin": -0.484,
@@ -519,6 +985,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "pass",
+     "fit": "pass",
+     "market": "pass",
+     "resilience": "fail",
+     "return": "fail"
+    },
     "group": "stalled",
     "id": "city-b23m0026pdev",
     "margin": -0.4,
@@ -528,6 +1001,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "fail",
+     "fit": "pass",
+     "market": "fail",
+     "resilience": "fail",
+     "return": "fail"
+    },
     "group": "stalled",
     "id": "city-b22m0123pdev",
     "margin": -0.61,
@@ -537,6 +1017,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "pass",
+     "fit": "condition",
+     "market": "pass",
+     "resilience": "pass",
+     "return": "pass"
+    },
     "group": "went",
     "id": "city-b2406223bldc",
     "margin": -0.251,
@@ -546,6 +1033,13 @@
     "verdict": "below"
    },
    {
+    "checks": {
+     "financing": "pass",
+     "fit": "pass",
+     "market": "pass",
+     "resilience": "pass",
+     "return": "pass"
+    },
     "group": "stalled",
     "id": "city-b21m0114pdev",
     "margin": -0.138,
@@ -565,6 +1059,10 @@
     "depends": 1,
     "meets": 1
    }
+  },
+  "stalledAt": {
+   "Applied": 1,
+   "Pre-Application": 41
   },
   "thin": true,
   "tune": {

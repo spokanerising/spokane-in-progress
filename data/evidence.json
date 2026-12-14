@@ -87,6 +87,13 @@
    "what": "Holdout test: new homes in the last 12 months, nearby median plain vs. times the earlier new-home ratio"
   },
   "check.proforma": {
+   "checks": {
+    "financing": 0.329,
+    "fit": 0.48,
+    "market": 0.372,
+    "resilience": 0.404,
+    "return": 0.404
+   },
    "fits": "whether the pro forma tells projects that happen from ones that stall, as proposed",
    "geo": "City of Spokane",
    "n": 61,
@@ -102,6 +109,10 @@
      "depends": 1,
      "meets": 1
     }
+   },
+   "stalledAt": {
+    "Applied": 1,
+    "Pre-Application": 41
    },
    "status": "proxy",
    "unit": "chance a project that went ahead outscores one that stalled",
