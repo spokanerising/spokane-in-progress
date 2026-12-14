@@ -43,6 +43,8 @@ python3 tools/sections.py app.js    # a big file's table of contents with line r
 python3 tools/sections.py app.js layers   # sections whose title contains "layers"
 ```
 Work loop: `--changed` after each edit; open the PR; the full suite on GitHub is the gate.
+If you add a number to `data/proforma.json`, give it a row in `proforma/assumptions.json` (`tests/test_assumptions.py`
+checks; `python3 tools/sensitivity.py` ranks every number by how much it moves profit).
 If you add a field to `projects.json` that the site reads, refresh the test copy in the same
 PR: `python3 build.py --offline && cp projects.json tests/fixtures/ && git checkout projects.json`.
 GitHub splits the full suite over four machines (`run.py --shard`; the slowest files run in halves,
