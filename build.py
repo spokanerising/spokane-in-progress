@@ -1885,6 +1885,14 @@ def write_candidates(projects, weekly, monthly, curated_permits, hidden, skipped
                                parcel_pin=lookup_parcel)
     out, report = candidates.finish(rows, records or {}, projects, {s.upper() for s in skipped}, extra, lookup=lookup)
     lookup.save()
+    # Phase 3: sure items go on the map from the next build (an anchor and an
+    # edit, like /admin/'s Approve); /admin/ lists this week's.
+    if candidates.AUTO_PUBLISH:
+        done = candidates.publish(out, datetime.now(timezone.utc))
+        if done:
+            print(f"Published {len(done)} item(s) from the permit list: " + "; ".join(i.get("name") or i["key"] for i in done))
+        report["published"] = len(done)
+    out = out + candidates.published_rows(out, date.today())
     with open(CANDIDATES_PATH, "w", encoding="utf-8") as handle:
         json.dump(out, handle, indent=1, ensure_ascii=False)
     candidates.save_report(report)

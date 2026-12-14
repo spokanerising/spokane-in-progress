@@ -254,7 +254,7 @@ check(c.confidence({"kind": "fix", "lat": 1, "units": 4}) == ("hand", []), "the 
 items, rep = run(kodiak + [row("B2600050BLDC", 38, "1015 E 36th Ave", parcelId="35333.1234", lat=47.6, lng=-117.4)])
 levels = {i["name"]: i["confidence"] for i in items}
 check(levels == {"Kodiak Lacey Townhouses": "hand", "1015 E 36th Ave": "sure"} and "_anchored" not in items[0], levels)
-check(rep["confidence"] == {"sure": 1, "likely": 0, "hand": 1} and rep["autoPublish"]["on"] is False, rep["confidence"])
+check(rep["confidence"] == {"sure": 1, "likely": 0, "hand": 1} and rep["autoPublish"]["on"] is True, rep["confidence"])
 
 # Issue 124: building permits filed in the same batch as a project's (new streets
 # the address lookup doesn't know yet) look like part of it.
@@ -267,5 +267,29 @@ check(not items[0].get("partOf"), "a neighbour on one side only isn't enough")
 items, _ = run([row("B2406567BLDC", 4, "4510 N Willy Ln", name="Elsewhere")],
                projects=[dict(vistas, permitNumbers=["B2406500BLDC", "B2406600BLDC"])])
 check(not items[0].get("partOf"), "too far apart in the city's numbering")
+
+# Phase 3: sure items are published the way /admin/'s Approve does it, once.
+import json, tempfile
+from datetime import datetime, timezone
+with tempfile.TemporaryDirectory() as d:
+    a, e, log = os.path.join(d, "anchors"), os.path.join(d, "edits"), os.path.join(d, "pub.json")
+    sure_item = {"key": "B2600050BLDC", "permits": ["B2600050BLDC", "B2600051BLDC"], "name": "Oak Flats",
+                 "address": "1015 E 36th Ave", "units": 38, "status": "Approved", "lat": 47.6, "lng": -117.4,
+                 "parcelId": "35333.1234", "confidence": "sure"}
+    others = [dict(sure_item, key="X1", permits=["B2600060BLDC"], confidence="likely"),
+              {"key": "C1", "kind": "contract", "confidence": "sure", "permits": ["B1"]}]
+    now = datetime(2026, 12, 14, 12, 0, tzinfo=timezone.utc)
+    done = c.publish([sure_item] + others, now, anchors_dir=a, edits_dir=e, log_path=log)
+    check([i["key"] for i in done] == ["B2600050BLDC"], "only sure permit items are published")
+    anchor = json.load(open(os.path.join(a, "B2600050BLDC.json")))
+    check(anchor["permits"] == ["B2600051BLDC"] and anchor["parcel"] == "35333.1234" and "own" not in anchor, anchor)
+    edit_file = os.listdir(os.path.join(e, "2026", "12"))
+    edit = json.load(open(os.path.join(e, "2026", "12", edit_file[0])))
+    check(edit["project"] == "city-b2600050bldc" and edit["set"]["units"] == 38 and edit["set"]["status"] == "Approved",
+          edit)
+    check(not c.publish([sure_item], now, anchors_dir=a, edits_dir=e, log_path=log), "never twice")
+    rows = c.published_rows([], date(2026, 12, 15), log_path=log)
+    check(len(rows) == 1 and rows[0]["published"] and rows[0]["projectId"] == "city-b2600050bldc", "listed this week")
+    check(not c.published_rows([], date(2026, 12, 30), log_path=log), "not after a week")
 
 print(f"{ok} checks passed")
