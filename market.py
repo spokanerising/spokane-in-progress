@@ -2,7 +2,11 @@
 weekly, Zillow's rents and home values by ZIP code monthly. Standard library only.
 
   python3 market.py --rates    data/rates.json:  SOFR (New York Fed) and the 10-year
-                               Treasury yield (Treasury), both free with no key
+                               Treasury yield (Treasury), both free with no key; and
+                               data/rates-history.json: each month's average SOFR,
+                               10-year yield and 30-year mortgage rate (Freddie Mac)
+                               since 2019, so the backtest can score a project at the
+                               rates of the month it filed (issue 336)
   python3 market.py --zillow   data/market.json: Zillow's typical rent (ZORI), home
                                value (ZHVI), and condo value for each ZIP code in
                                Spokane County, the city's medians, and the Spokane
@@ -35,7 +39,13 @@ ZILLOW = {
 }
 COUNTY_RENT = f"{Z}/zori/County_zori_uc_sfrcondomfr_sm_month.csv"   # the bridge from the UW county survey to a ZIP (issue 336)
 NEW_HOMES = f"{Z}/new_con_median_sale_price/Metro_new_con_median_sale_price_uc_sfrcondo_month.csv"
+SOFR_SINCE = "https://markets.newyorkfed.org/api/rates/secured/sofr/search.json?startDate={start}&endDate={end}"
+TREASURY_YEAR = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{y}/all"
+                 "?type=daily_treasury_yield_curve&field_tdr_date_value={y}&page&_format=csv")
+PMMS_CSV = "https://www.freddiemac.com/pmms/docs/PMMS_history.csv"
+HISTORY_FROM = 2019
 RATES_OUT = os.path.join("data", "rates.json")
+HISTORY_OUT = os.path.join("data", "rates-history.json")
 MARKET_OUT = os.path.join("data", "market.json")
 
 
@@ -80,6 +90,84 @@ def fetch_rates(today=None):
         raise ValueError("no 10-year yield in the Treasury's files")
     return {"sofr": s, "sofrOn": s_on, "t10": t[0], "t10On": t[1], "fetched": today.isoformat(),
             "sources": {"sofr": "Federal Reserve Bank of New York", "t10": "U.S. Treasury, daily yield curve"}}
+
+
+# ---- rates by month (issue 336: the backtest scores a project at its filing month's rates) -------------
+
+def monthly(pairs):
+    """{"YYYY-MM": average} from (ISO date, value) pairs."""
+    by = {}
+    for d, v in pairs:
+        by.setdefault(d[:7], []).append(v)
+    return {m: round(sum(v) / len(v), 5) for m, v in by.items()}
+
+
+def sofr_months(text):
+    return monthly((r["effectiveDate"], float(r["percentRate"]) / 100) for r in json.loads(text).get("refRates", [])
+                   if r.get("percentRate") is not None and r.get("effectiveDate"))
+
+
+def ten_year_months(text):
+    def pairs():
+        for r in csv.DictReader(io.StringIO(text)):
+            v = (r.get("10 Yr") or "").strip()
+            if v and v != "N/A":
+                m, d, y = r["Date"].split("/")
+                yield f"{y}-{m}-{d}", float(v) / 100
+    return monthly(pairs())
+
+
+def pmms_months(text):
+    """Freddie Mac's weekly 30-year rate by month. Its columns are found by name, as in sales.pmms_csv()."""
+    rows = list(csv.reader(io.StringIO(text)))
+    head = [h.strip().lower() for h in rows[0]]
+    di = next(i for i, h in enumerate(head) if "date" in h)
+    ri = next(i for i, h in enumerate(head) if h in ("pmms30", "30yr", "30-yr frm") or "30" in h)
+    def pairs():
+        for r in rows[1:]:
+            try:
+                d = r[di].strip()
+                if "/" in d:
+                    m, day, y = d.split("/")
+                    d = f"{y}-{int(m):02d}-{int(day):02d}"
+                yield d[:10], float(r[ri]) / 100
+            except (ValueError, IndexError):
+                continue
+    return monthly(p for p in pairs() if p[0][:4].isdigit() and int(p[0][:4]) >= HISTORY_FROM)
+
+
+def fetch_history(today=None, old=None):
+    """data/rates-history.json: each month's SOFR, 10-year yield and mortgage rate since 2019. A finished year's
+    Treasury file is read once; a source that fails keeps its last months."""
+    today = today or date.today()
+    months = {m: dict(v) for m, v in ((old or {}).get("months") or {}).items()}
+    def put(key, got):
+        for m, v in got.items():
+            if m >= f"{HISTORY_FROM}-01":
+                months.setdefault(m, {})[key] = v
+    errors = []
+    try:
+        put("sofr", sofr_months(get(SOFR_SINCE.format(start=f"{HISTORY_FROM}-01-01", end=today.isoformat()), 120)))
+    except Exception as e:  # noqa: BLE001
+        errors.append(f"SOFR: {e}")
+    have = {m[:4] for m, v in months.items() if "t10" in v and m[5:] == "12"}
+    for y in range(HISTORY_FROM, today.year + 1):
+        if str(y) in have and y < today.year:
+            continue
+        try:
+            put("t10", ten_year_months(get(TREASURY_YEAR.format(y=y), 120)))
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"Treasury {y}: {e}")
+    try:
+        put("mortgage", pmms_months(get(PMMS_CSV, 120)))
+    except Exception as e:  # noqa: BLE001
+        errors.append(f"Freddie Mac: {e}")
+    if not months:
+        raise ValueError("; ".join(errors) or "no rates")
+    return {"months": dict(sorted(months.items())), "fetched": today.isoformat(), "errors": errors,
+            "sources": {"sofr": "Federal Reserve Bank of New York", "t10": "U.S. Treasury, daily yield curve",
+                        "mortgage": "Freddie Mac Primary Mortgage Market Survey, 30-year fixed"},
+            "note": "monthly averages of daily (SOFR, 10-year) and weekly (mortgage) rates, as shares"}
 
 
 # ---- Zillow -----------------------------------------------------------------
@@ -144,6 +232,13 @@ def main(args):
         except Exception as e:  # noqa: BLE001 - keep the last good file
             print(f"market: rates failed ({e}); kept the last file")
             failed += 1
+        try:
+            h = fetch_history(old=json.load(open(HISTORY_OUT)) if os.path.exists(HISTORY_OUT) else None)
+            save(HISTORY_OUT, h)
+            for e in h["errors"]:
+                print(f"market: rate history: {e}")
+        except Exception as e:  # noqa: BLE001 - the backtest scores at today's rates until it works
+            print(f"market: rate history failed ({e}); kept the last file")
     if "--zillow" in args:
         try:
             texts = {k: get(u, 600) for k, u in ZILLOW.items()}
