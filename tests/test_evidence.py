@@ -104,8 +104,13 @@ check(O["value.built.small"]["status"] == "unsupported" and none["value.built.la
 perf["values"] = {"5+": {"assessed": {"median": 210000, "lo": 180000, "hi": 250000, "n": 24}, "thin": False}}
 json.dump(perf, open(pp, "w"))
 V = ev.build(date(2026, 12, 14), dict(F, performance=pp))["items"]["value.built.large"]
-os.remove(pp)
+check(none["check.proforma"]["status"] == "unsupported", "no backtest: unsupported")
+perf["backtest"] = {"outscores": 0.34, "thin": True, "scored": 61, "resized": 24, "went": {"n": 19}, "stalled": {"n": 42}}
+json.dump(perf, open(pp, "w"))
+K = ev.build(date(2026, 12, 14), dict(F, performance=pp))["items"]["check.proforma"]
+check(K["status"] == "proxy" and K["value"] == 0.34 and K["n"] == 61 and not ev.check({"items": {"k": K}}, None), "backtest: a thin test is a proxy")
 check(V["status"] == "observed" and V["value"] == 210000 and V["n"] == 24 and not ev.check({"items": {"v": V}}, None), "settled values: observed, in range")
+os.remove(pp)
 check(none["buyer.rate"]["status"] == "unsupported" and none["rent.zip"]["status"] == "unsupported", "no buyers or Zillow file: unsupported")
 
 # check() catches bad items and register rows that name missing evidence.

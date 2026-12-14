@@ -1,5 +1,5 @@
 """performance.py (issue 336): the development performance model's outcomes, from synthetic permits."""
-import os, sys
+import json, os, sys, tempfile
 from datetime import date
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
@@ -68,7 +68,6 @@ check(V["5+"]["assessed"]["n"] == 2 and V["5+"]["assessed"]["median"] in (200000
 check(V["2-4"]["assessed"] is None and V["2-4"]["notSettled"] == 1 and V["5+"]["thin"], "none settled: no figure")
 
 # --values asks only parcels not asked lately, and keeps what didn't answer.
-import json, tempfile
 import parcel_facts
 path = os.path.join(tempfile.mkdtemp(), "parcels.json")
 json.dump({"p1": {"asked": "2026-12-01", "values": [{"year": 2026, "total": 1}]}, "p5": {"asked": "2026-01-01"}}, open(path, "w"))
@@ -100,5 +99,46 @@ check(a["houseSales"] == 40 and a["houseMedian"] == 300000 and a["newSales"] == 
 check(0.08 < a["trend"] < 0.09, f"trend: 200k to 300k over the 5 years between the middles of 2021 and the last 12 months ({a['trend']})")
 check(a["pipelineHomes"] == 20 and a["households"] == 1000 and a["renters"] == 500 and a["pipelinePerHousehold"] == 0.02, "pipeline: 2+ homes, not finished, against households")
 check(b["thin"] and b["trend"] is None and b["pipelineHomes"] == 6 and b["pipelinePerHousehold"] is None, "a thin ZIP with no tract: no ratio")
+
+# Step 4: the pro forma's backtest.
+check([pf.engine_type(x) for x in ({"buildingType": "Duplex", "units": 2}, {"buildingType": "Triplex or fourplex", "units": 4},
+                                    {"buildingType": "Townhomes", "units": 8}, {"buildingType": "Apartments", "units": 30, "stories": 3},
+                                    {"buildingType": "Apartments", "units": 120}, {"buildingType": "Apartments", "units": 90, "stories": 8},
+                                    {"buildingType": "Short plat", "units": 4})] == ["tri", "four", "town", "walk", "pod", "mid", None], "building types")
+check(pf.family("R1") == "res" and pf.family("CC2-DC") == "cc" and pf.family("DTC-100") == "dt" and pf.family("LI") == "ind" and pf.family("") == "com", "zone families as the Atlas")
+import capacity
+tile_dir = tempfile.mkdtemp()
+x, y = capacity.tile_of(-117.405, 47.66)
+cx, cy = capacity.tile_corner(x, y)
+lng0, lat0 = -117.405, 47.66
+ring = capacity.pack_ring([[lng0, lat0], [lng0 + 0.001, lat0], [lng0 + 0.001, lat0 - 0.001], [lng0, lat0]], (cx, cy))
+json.dump({"x": x, "y": y, "parcels": [{"id": "1.1", "label": "RMF", "ring": ring}]}, open(os.path.join(tile_dir, f"{x}-{y}.json"), "w"))
+pf.CAPACITY, old = tile_dir, pf.CAPACITY
+lot = pf.lot_of({"lat": 47.6595, "lng": -117.4045, "parcels": ["1.1"]}, {})
+pf.CAPACITY = old
+check(lot and lot["fam"] == "res" and abs(lot["ringLL"][0][0] - lng0) < 1e-5 and abs(lot["ringLL"][1][0] - lng0 - 0.001) < 1e-5 and lot["ringLL"][-1] == lot["ringLL"][0], "tile ring unpacked as atlas.js does")
+
+PR = [{"id": "a", "status": "Complete", "buildingType": "Apartments", "units": 20, "stories": 3, "lat": 1, "lng": 1, "parcels": ["x"]},
+      {"id": "b", "status": "Stalled", "buildingType": "Townhomes", "units": 6, "lat": 1, "lng": 1, "parcels": ["x"]},
+      {"id": "c", "status": "Stalled", "buildingType": "Apartments", "units": 9, "lat": 1, "lng": 1, "parcels": ["x"]},
+      {"id": "d", "status": "Applied", "buildingType": "Apartments", "units": 9, "lat": 1, "lng": 1, "parcels": ["x"]},
+      {"id": "e", "status": "Complete", "buildingType": "Duplex", "units": 2, "lat": 1, "lng": 1, "parcels": ["x"]}]
+fake = {"a": 0.2, "b": 0.1, "c": 0.3}
+old_lot, pf.lot_of = pf.lot_of, lambda p, tiles: {"id": "x"}
+asked = []
+bt = pf.backtest(PR, today, run_engine=lambda todo, d: asked.extend(t["key"] for t in todo) or
+                 [{"key": t["key"], "type": t["type"], "units": t["units"], "asked": t["units"], "margin": fake[t["key"]], "verdict": "below"} for t in todo])
+pf.lot_of = old_lot
+check(sorted(asked) == ["a", "b", "c"], "went ahead and stalled only; no duplexes or projects still in review")
+check(bt["went"]["n"] == 1 and bt["stalled"]["n"] == 2 and bt["outscores"] == 0.5 and bt["thin"], "outscores: one of two pairs")
+check(pf.backtest(PR, today, run_engine=lambda todo, d: None) is None, "no Node: no backtest")
+
+# The real engine on the frozen test lot: it runs, and every result is a margin and a verdict or a reason.
+G = json.load(open(os.path.join(REPO, "tests", "fixtures", "proforma-golden.json")))
+L = next(iter(G["lots"].values()))
+res = pf.engine([{"key": "g", "p": L["P"], "type": "walk", "units": 24, "floors": 3}, {"key": "h", "p": L["P"], "type": "high", "units": 200}], today)
+if res is not None:
+    check(isinstance(res[0].get("margin"), float) and res[0]["verdict"] in ("meets", "depends", "below", "short", "needs") and res[0]["asked"] == 24, f"engine: {res[0]}")
+    check(res[1].get("skip"), "a type the lot can't take is skipped, with a reason")
 
 print(f"test_performance: {ok} checks passed")
