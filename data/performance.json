@@ -3,11 +3,11 @@
  "backtest": {
   "checks": {
    "financing": {
-    "outscores": 0.329,
+    "outscores": 0.325,
     "stalled": {
      "condition": 6,
      "fail": 7,
-     "pass": 29
+     "pass": 30
     },
     "went": {
      "condition": 8,
@@ -16,9 +16,9 @@
     }
    },
    "fit": {
-    "outscores": 0.48,
+    "outscores": 0.487,
     "stalled": {
-     "condition": 16,
+     "condition": 17,
      "fail": 0,
      "pass": 26
     },
@@ -29,9 +29,9 @@
     }
    },
    "market": {
-    "outscores": 0.372,
+    "outscores": 0.376,
     "stalled": {
-     "condition": 9,
+     "condition": 10,
      "fail": 8,
      "pass": 25
     },
@@ -42,11 +42,11 @@
     }
    },
    "resilience": {
-    "outscores": 0.404,
+    "outscores": 0.398,
     "stalled": {
      "condition": 2,
      "fail": 20,
-     "pass": 20
+     "pass": 21
     },
     "went": {
      "condition": 0,
@@ -55,11 +55,11 @@
     }
    },
    "return": {
-    "outscores": 0.404,
+    "outscores": 0.398,
     "stalled": {
      "condition": 2,
      "fail": 20,
-     "pass": 20
+     "pass": 21
     },
     "went": {
      "condition": 0,
@@ -68,9 +68,106 @@
     }
    }
   },
-  "outscores": 0.351,
-  "projects": 71,
-  "resized": 24,
+  "outscores": 0.345,
+  "permits": {
+   "checks": {
+    "financing": {
+     "outscores": null,
+     "stalled": {
+      "condition": 0,
+      "fail": 0,
+      "pass": 0
+     },
+     "went": {
+      "condition": 6,
+      "fail": 8,
+      "pass": 10
+     }
+    },
+    "fit": {
+     "outscores": null,
+     "stalled": {
+      "condition": 0,
+      "fail": 0,
+      "pass": 0
+     },
+     "went": {
+      "condition": 8,
+      "fail": 0,
+      "pass": 16
+     }
+    },
+    "market": {
+     "outscores": null,
+     "stalled": {
+      "condition": 0,
+      "fail": 0,
+      "pass": 0
+     },
+     "went": {
+      "condition": 12,
+      "fail": 4,
+      "pass": 8
+     }
+    },
+    "resilience": {
+     "outscores": null,
+     "stalled": {
+      "condition": 0,
+      "fail": 0,
+      "pass": 0
+     },
+     "went": {
+      "condition": 1,
+      "fail": 15,
+      "pass": 8
+     }
+    },
+    "return": {
+     "outscores": null,
+     "stalled": {
+      "condition": 0,
+      "fail": 0,
+      "pass": 0
+     },
+     "went": {
+      "condition": 1,
+      "fail": 14,
+      "pass": 9
+     }
+    }
+   },
+   "outscores": null,
+   "projects": 29,
+   "resized": 8,
+   "scored": 24,
+   "skipped": 5,
+   "stalled": {
+    "medianMargin": null,
+    "n": 0,
+    "verdicts": {}
+   },
+   "thin": true,
+   "tuned": {
+    "stalled": {
+     "medianMargin": null,
+     "n": 0
+    },
+    "went": {
+     "medianMargin": -0.0,
+     "n": 24
+    }
+   },
+   "went": {
+    "medianMargin": -0.398,
+    "n": 24,
+    "verdicts": {
+     "below": 24
+    }
+   }
+  },
+  "projects": 72,
+  "resized": 25,
   "rows": [
    {
     "checks": {
@@ -230,6 +327,22 @@
     "tuned": 0.369,
     "type": "walk",
     "units": 17,
+    "verdict": "below"
+   },
+   {
+    "checks": {
+     "financing": "pass",
+     "fit": "condition",
+     "market": "condition",
+     "resilience": "pass",
+     "return": "pass"
+    },
+    "group": "stalled",
+    "id": "city-b25m0026pdev",
+    "margin": -0.071,
+    "tuned": 0.36,
+    "type": "town",
+    "units": 2,
     "verdict": "below"
    },
    {
@@ -1049,20 +1162,20 @@
     "verdict": "below"
    }
   ],
-  "scored": 61,
+  "scored": 62,
   "skipped": 10,
   "stalled": {
-   "medianMargin": -0.29,
-   "n": 42,
+   "medianMargin": -0.277,
+   "n": 43,
    "verdicts": {
-    "below": 40,
+    "below": 41,
     "depends": 1,
     "meets": 1
    }
   },
   "stalledAt": {
    "Applied": 1,
-   "Pre-Application": 41
+   "Pre-Application": 42
   },
   "thin": true,
   "tune": {
@@ -1084,7 +1197,7 @@
   "tuned": {
    "stalled": {
     "medianMargin": 0.114,
-    "n": 42
+    "n": 43
    },
    "went": {
     "medianMargin": 0.0,

@@ -88,35 +88,35 @@
   },
   "check.proforma": {
    "checks": {
-    "financing": 0.329,
-    "fit": 0.48,
-    "market": 0.372,
-    "resilience": 0.404,
-    "return": 0.404
+    "financing": 0.325,
+    "fit": 0.487,
+    "market": 0.376,
+    "resilience": 0.398,
+    "return": 0.398
    },
    "fits": "whether the pro forma tells projects that happen from ones that stall, as proposed",
    "geo": "City of Spokane",
-   "n": 61,
+   "n": 62,
    "notFor": "any one project; today's prices and zoning stand in for those when each was proposed",
    "observed": "2026-12-14",
-   "resized": 24,
+   "resized": 25,
    "source": "Spokane in Progress projects, scored by proforma/backtest.js",
    "stalled": {
-    "medianMargin": -0.29,
-    "n": 42,
+    "medianMargin": -0.277,
+    "n": 43,
     "verdicts": {
-     "below": 40,
+     "below": 41,
      "depends": 1,
      "meets": 1
     }
    },
    "stalledAt": {
     "Applied": 1,
-    "Pre-Application": 41
+    "Pre-Application": 42
    },
    "status": "proxy",
    "unit": "chance a project that went ahead outscores one that stalled",
-   "value": 0.351,
+   "value": 0.345,
    "went": {
     "medianMargin": -0.415,
     "n": 19,
