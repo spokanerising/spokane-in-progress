@@ -284,6 +284,25 @@ def odds(pf):
     return out
 
 
+def built_value(pf):
+    """What finished buildings are worth, a home: settled county assessed value of projects built since 2020."""
+    out = {}
+    v = (pf or {}).get("values") or {}
+    for g, key in (("2-4", "small"), ("5+", "large")):
+        what = f"Assessed market value a home after completion, buildings of {g} homes"
+        a = (v.get(g) or {}).get("assessed")
+        if not a:
+            out[f"value.built.{key}"] = item(what, "unsupported", None, None,
+                                             why="no settled county values yet: most projects finished too recently for two tax years")
+            continue
+        out[f"value.built.{key}"] = item(
+            what, "proxy" if v[g]["thin"] else "observed", "Spokane County Assessor (SCOUT) market values, via performance.py", pf.get("asOf"),
+            value=a["median"], lo=a["lo"], hi=a["hi"], unit="dollars a home", n=a["n"], geo="City of Spokane",
+            fits="projects built since 2020 whose value has settled; the assessor's estimate, not a sale",
+            notFor="a new building's sale price or appraisal; assessed values lag the market")
+    return out
+
+
 def buyers(bf):
     out = {}
     m = bf and bf.get("mortgage")
@@ -319,6 +338,7 @@ def build(today=None, files=None):
     items.update(timing(read(f["forecast"])))
     items.update(validate(read(f["history"])))
     items.update(odds(read(f["performance"])))
+    items.update(built_value(read(f["performance"])))
     items.update(buyers(read(f["buyers"])))
     items.update(scenarios(D))
     return {"version": VERSION, "built": (today or date.today()).isoformat(),

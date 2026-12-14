@@ -45,4 +45,40 @@ T = pf.tracked([{"buildingType": "Apartments", "units": 50, "status": "Stalled"}
                 {"buildingType": "Duplex", "units": 2, "status": "Applied"}, {"buildingType": "House", "units": 1, "status": "Complete"}])
 check([t["type"] for t in T] == ["Apartments", "Duplex"] and T[0]["homes"] == 60 and T[0]["stalledShare"] == 0.5, "tracked: 2+ homes, by type, stalled share")
 
+# Step 2: value after completion.
+B = [{"key": k, "group": g, "homes": h, "outcome": "built", "repeated": False, "issued": date(2023, 1, 1), "ids": [k.upper()]}
+     for k, g, h in (("v1", "5+", 10), ("v2", "5+", 20), ("v3", "2-4", 2), ("v4", "5+", 50), ("v5", "5+", 10))]
+cache = {
+    "p1": {"values": [{"year": 2026, "total": 2000000}, {"year": 2025, "total": 1900000}],
+           "sales": [{"date": "2023-03-01", "price": 300000}, {"date": "2025-06-01", "price": 2500000}]},
+    "p2a": {"values": [{"year": 2026, "total": 2000000}, {"year": 2025, "total": 1800000}]},
+    "p2b": {"values": [{"year": 2026, "total": 2000000}]},                                    # one year short
+    "p3": {"values": [{"year": 2026, "total": 500000}, {"year": 2025, "total": 100000}]},     # not finished a year ago
+    "p4": {"values": [{"year": 2026, "total": 250000}, {"year": 2025, "total": 240000}]},     # $5,000 a home: not the whole project
+    "p5": {"values": [{"year": 2026, "total": 3000000}, {"year": 2025, "total": 2900000}]},
+}
+pins = {"v1": ["p1"], "v2": ["p2a", "p2b"], "v3": ["p3"], "v4": ["p4"], "v5": ["p5"]}
+h = pf.per_home(B[0], ["p1"], cache)
+check(h["value"] == 200000 and h["settled"] and h["whole"], "settled, whole value a home")
+check(h["sale"] == 250000 and h["saleDate"] == "2025-06-01", "the sale after the building, not the land sale right after issue")
+check("value" not in pf.per_home(B[1], pins["v2"], cache), "a year with a parcel missing isn't summed")
+check(not pf.per_home(B[2], ["p3"], cache)["settled"] and not pf.per_home(B[3], ["p4"], cache)["whole"], "unsettled and sliver values flagged")
+V = pf.values(B, pins, cache)
+check(V["5+"]["assessed"]["n"] == 2 and V["5+"]["assessed"]["median"] in (200000, 300000) and V["5+"]["notWhole"] == 1, "only settled, whole values count")
+check(V["2-4"]["assessed"] is None and V["2-4"]["notSettled"] == 1 and V["5+"]["thin"], "none settled: no figure")
+
+# --values asks only parcels not asked lately, and keeps what didn't answer.
+import json, tempfile
+import parcel_facts
+path = os.path.join(tempfile.mkdtemp(), "parcels.json")
+json.dump({"p1": {"asked": "2026-12-01", "values": [{"year": 2026, "total": 1}]}, "p5": {"asked": "2026-01-01"}}, open(path, "w"))
+page = '<table id="x_AssessedValue"><tr><th>Tax Year</th><th>Taxable</th><th>Market Total</th><th>Land</th></tr><tr><td>2026</td><td>1</td><td>$900,000</td><td>$100,000</td></tr></table>'
+asked = []
+orig = parcel_facts.ask_history
+parcel_facts.ask_history = lambda pins, fetch=None: (asked.extend(pins) or {p: {"values": parcel_facts.parse_values(page)} for p in pins}, [])
+c, notes = pf.ask({"v1": ["p1"], "v5": ["p5"], "v3": ["p3"]}, path=path, today=date(2026, 12, 14))
+parcel_facts.ask_history = orig
+check(asked == ["p3", "p5"] and c["p1"]["values"][0]["total"] == 1, "recently asked parcels are skipped")
+check(c["p5"]["values"][0]["total"] == 900000 and c["p5"]["asked"] == "2026-12-14" and json.load(open(path))["p3"]["asked"] == "2026-12-14", "answers saved and dated")
+
 print(f"test_performance: {ok} checks passed")
