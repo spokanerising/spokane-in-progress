@@ -452,7 +452,7 @@
     return Math.pow(1 + lo, 12) - 1;
   }
 
-  // ---- running costs (issue 336, step 4) --------------------------------------------------------
+  // ---- operating costs (issue 336, step 4) --------------------------------------------------------
   // Line by line, a year: management on rent collected, owner-paid utilities, repairs, turnover, insurance on what the
   // building would cost to rebuild, common electricity, accounting, and landscaping by open area. A flat figure a home
   // the reader typed (ov.opex) wins, as before. Reserves are set aside after net operating income.
@@ -669,8 +669,8 @@
     return out;
   }
 
-  // The most the running costs could be (all lines scaled together) and still meet a target: { scale, total },
-  // or null when even no running costs fall short. Each trial reruns the whole model.
+  // The most the operating costs could be (all lines scaled together) and still meet a target: { scale, total },
+  // or null when even no operating costs fall short. Each trial reruns the whole model.
   function maxRunCosts(sc, ctx, goal) {
     const a = assumptions(sc, ctx), at = (k) => model(sc, ctx, Object.assign({}, a, { opScale: k }));
     if (a.opMgmt == null || sc.tenure !== "rent" || !(at(0).margin >= goal)) return null;

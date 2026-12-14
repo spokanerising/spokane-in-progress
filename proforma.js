@@ -695,9 +695,9 @@
       <p class="atlas__fine">A rough, beta estimate for curious readers, not financial advice or an appraisal. Several inputs are placeholders until local figures arrive; each is labeled in Your numbers.</p>`;
   }
 
-  // ---- Running costs and the permanent loan (issue 336, step 4) ----------------------------------------
+  // ---- Operating costs and the permanent loan (issue 336, step 4) ----------------------------------------
   const EST = `<span class="ops__est">Estimate</span>`;
-  const usdH = (v) => `$${n0(Math.round(v / 100) * 100)}`;   // running costs to the nearest $100, as on a budget
+  const usdH = (v) => `$${n0(Math.round(v / 100) * 100)}`;   // operating costs to the nearest $100, as on a budget
   function opsHtml(m) {
     if (!m.rent || !m.ops || !D.operations) return "";
     const a = m.a, o = m.ops, n = m.units, flat = st.ov.opex != null;
@@ -719,17 +719,17 @@
       : o.lines.filter(([k]) => !(k === "wsg" && a.wsgBy === "tenant")).map(([k, v]) => `<tr><td>${label[k]}</td><td>${usdH(v)}</td></tr>`).join("");
     const sw = (k, lab) => `<div class="pk__row"><span class="pk__lab" id="ops-${k}">${lab}</span><div class="pf__seg2" role="group" aria-labelledby="ops-${k}">${["owner", "tenant"].map((w) => `<button type="button" data-util="${k}" data-who="${w}" aria-pressed="${(a[k + "By"] || "owner") === w}">${w === "owner" ? "Owner pays" : "Tenants pay"}</button>`).join("")}</div></div>`;
     const most = flat ? null : E.maxRunCosts(st, ctx(), a.margin);
-    return `<div class="ops"><p class="by__lab">Running costs</p>
-      <p class="by__say">Running costs for ${n0(n)} ${n === 1 ? "home" : "homes"} come to about <strong>${usdH(o.total)} a year</strong>, ${usd(o.total / n)} a home, before property tax.</p>
+    return `<div class="ops"><p class="by__lab">Operating costs</p>
+      <p class="by__say">Operating costs for ${n0(n)} ${n === 1 ? "home" : "homes"} come to about <strong>${usdH(o.total)} a year</strong>, ${usd(o.total / n)} a home, before property tax.</p>
       ${flat ? "" : sw("wsg", "Water, sewer, and garbage") + sw("elec", "Electricity in each home")}
       <p class="by__lab">One year, ${n0(n)} ${n === 1 ? "home" : "homes"}</p>
       <table class="by__kv"><tbody>${rows}
-        <tr class="is-tot"><td>Running costs</td><td>${usdH(o.total)}</td></tr>
+        <tr class="is-tot"><td>Operating costs</td><td>${usdH(o.total)}</td></tr>
         <tr><td>Property tax, ${pct(a.tax, 2)} of ${mfte ? "the land’s value while MFTE lasts" : "value"}</td><td>${usdH(taxAmt)}</td></tr>
         ${o.reserve ? `<tr><td>Set aside for replacements, $${n0(a.opReserve)} a home <span class="pf__mut">(after net income, as lenders count it)</span>${tagOf("opReserve")}</td><td>${usdH(o.reserve)}</td></tr>` : ""}
       </tbody></table>
-      ${flat ? "" : `<div class="by__box"><p>${most == null ? `<strong>The most it could spend</strong> on running costs and still meet your ${pct(a.margin)} target: none. Even at zero it falls short, so rents, not running costs, decide this one.`
-        : `<strong>The most it could spend</strong> on running costs and still meet your ${pct(a.margin)} target: about <strong>${usd(Math.round(most.total / 100) * 100)} a year</strong>${most.scale >= 4 ? " or more" : ""}, ${usd(most.total / n)} a home.`}</p>
+      ${flat ? "" : `<div class="by__box"><p>${most == null ? `<strong>The most it could spend</strong> on operating costs and still meet your ${pct(a.margin)} target: none. Even at zero it falls short, so rents, not operating costs, decide this one.`
+        : `<strong>The most it could spend</strong> on operating costs and still meet your ${pct(a.margin)} target: about <strong>${usd(Math.round(most.total / 100) * 100)} a year</strong>${most.scale >= 4 ? " or more" : ""}, ${usd(most.total / n)} a home.`}</p>
         <p>Each “Estimate” is a placeholder until local figures arrive; change it in See the math.</p></div>`}
     </div>`;
   }
@@ -885,7 +885,7 @@
     ["Townhome lots", [["platCost", "Unit lot subdivision", "$", 500, "platCost", "sell"], ["platMonths", "Months it adds", "months", 1, "platMonths", "sell"]]],
     ["Washington condo law", [["condoSetup", "Condo papers and association setup", "$", 1000, "condoSetup", "sell"], ["enclosure", "Building-enclosure inspection, if required", "$", 1000, "enclosure"],
       ["quote", "Warranty or liability insurance quote", "$", 1000, "quote", "sell"]]],
-    ["Running costs", [["opMgmt", "Management", "% of rent collected", 0.5, "ops", "rent"], ["opWsg", "Water, sewer, and garbage, if the owner pays", "$ a home a year", 10, "ops", "rent"],
+    ["Operating costs", [["opMgmt", "Management", "% of rent collected", 0.5, "ops", "rent"], ["opWsg", "Water, sewer, and garbage, if the owner pays", "$ a home a year", 10, "ops", "rent"],
       ["opRepairs", "Repairs and upkeep", "$ a home a year", 10, "ops", "rent"], ["opTurnRate", "Homes turning over", "% a year", 1, "ops", "rent"], ["opTurnCost", "Cost of each turnover", "$", 50, "ops", "rent"],
       ["opIns", "Insurance", "% of rebuilding cost", 0.01, "ops", "rent"], ["opElecFixed", "Common electricity", "$ a year", 50, "ops", "rent"], ["opElecHome", "Electricity, if the owner pays", "$ a home a year", 10, "ops", "rent"],
       ["opAdmin", "Accounting and legal", "$ a year", 50, "ops", "rent"], ["opLand", "Landscaping and snow", "$ a sq. ft. of open land", 0.05, "ops", "rent"], ["opReserve", "Reserves for replacements", "$ a home a year", 10, "ops", "rent"]]],
@@ -909,7 +909,7 @@
       }
       if (k === "land" && lot.B) { label = lot.mode === "own" ? "What the property would sell for" : "Price of the whole property"; src = "price"; }
       if (k === "empty" && lot.mode === "keep") return "";
-      if (k === "opex" && D.operations && !("opex" in st.ov)) return "";   // line by line now (Running costs); a figure you typed before still shows
+      if (k === "opex" && D.operations && !("opex" in st.ov)) return "";   // line by line now (Operating costs); a figure you typed before still shows
       const mine = k in st.ov;
       return `<tr class="${mine ? "is-mine" : ""}"><th scope="row"><label for="pf-${k}">${label}</label></th><td><span class="pf__inw"><input class="pf__in" id="pf-${k}" type="number" inputmode="decimal" data-ov="${k}" value="${show(k, a[k])}" step="${step}"><span class="pf__u">${unit}</span></span>
         ${mine ? `<span class="pf__src"><b class="pf__tier pf__tier--mine">Yours</b> Ours is ${fmt(k, unit, d[k])}. <button type="button" class="pf__link" data-reset="${k}">Undo</button></span>` : tag(src)}</td></tr>`;

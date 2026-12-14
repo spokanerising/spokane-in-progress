@@ -380,7 +380,7 @@
 .by__dot { position: absolute; top: 5px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--verdict-bad); }
 .by__box { margin: 12px 0 0; padding: 10px 12px; background: var(--paper-2); font-size: var(--fs-xs); color: var(--ink-2); }
 .by__box p { margin: 0; } .by__box strong { color: var(--ink); }
-/* Running costs and the permanent loan (issue 336, step 4) */
+/* Operating costs and the permanent loan (issue 336, step 4) */
 .ops { margin-top: 14px; }
 .ops__est, .ops__mine { margin-left: 6px; padding: 0 4px; border: 1px solid var(--alert); font-size: var(--fs-2xs); font-weight: 600; text-transform: uppercase; letter-spacing: var(--ls-caps); color: var(--alert); white-space: nowrap; }
 .ops__mine { border-color: var(--ink); background: var(--ink); color: var(--surface); }

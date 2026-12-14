@@ -593,7 +593,7 @@ with sync_playwright() as pw:
         check(not errs, f"{width}px who could buy: {errs}")
         pg.close()
 
-    # Issue 336, step 4: running costs line by line (who pays utilities, each line editable) and the permanent loan.
+    # Issue 336, step 4: operating costs line by line (who pays utilities, each line editable) and the permanent loan.
     for width in (1280, 390):
         pg = b.new_page(viewport={"width": width, "height": 900})
         errs = []
@@ -631,8 +631,8 @@ with sync_playwright() as pw:
             pg.locator(".ops").first.screenshot(path=f"/tmp/ops-{width}.png")
             pg.locator(".ops").nth(1).screenshot(path=f"/tmp/refi-{width}.png")
         over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
-        check(over <= 1, f"{width}px: running costs scroll sideways by {over}px")
-        check(not errs, f"{width}px running costs: {errs}")
+        check(over <= 1, f"{width}px: operating costs scroll sideways by {over}px")
+        check(not errs, f"{width}px operating costs: {errs}")
         pg.close()
 
     os.remove(os.path.join(site, "data", "rates.json"))
