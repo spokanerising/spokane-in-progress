@@ -1,0 +1,196 @@
+{
+ "version": 1,
+ "sources": {
+  "gfc": {
+   "status": "ok",
+   "checked": "2026-12-14",
+   "asOf": "2026-12-14",
+   "sha256": "43e70aa4f545d57649ed18b7e38d6f6d7ad61d511eaddc664abfd3319ad93373",
+   "table": {
+    "water": {
+     "2026": {
+      "5/8\"": 3475,
+      "3/4\"": 5213,
+      "1\"": 8688,
+      "1.5\"": 17376,
+      "2\"": 27803,
+      "3\"": 60818,
+      "4\"": 104260,
+      "6\"": 234584
+     },
+     "2027": {
+      "5/8\"": 3553,
+      "3/4\"": 5329,
+      "1\"": 8882,
+      "1.5\"": 17764,
+      "2\"": 28422,
+      "3\"": 62174,
+      "4\"": 106584,
+      "6\"": 239814
+     }
+    },
+    "sewer": {
+     "2026": {
+      "5/8\"": 4887,
+      "3/4\"": 7330,
+      "1\"": 12216,
+      "1.5\"": 24434,
+      "2\"": 39094,
+      "3\"": 85518,
+      "4\"": 146603,
+      "6\"": 329855
+     },
+     "2027": {
+      "5/8\"": 4996,
+      "3/4\"": 7493,
+      "1\"": 12489,
+      "1.5\"": 24978,
+      "2\"": 39966,
+      "3\"": 87424,
+      "4\"": 149871,
+      "6\"": 337208
+     }
+    }
+   }
+  },
+  "salesTax": {
+   "status": "ok",
+   "checked": "2026-12-14",
+   "asOf": "2026-12-14",
+   "sha256": "f74bb5cf623e926114da6931faa230ec3add1e416fc4798aebe9dfd24ebf454b",
+   "table": {
+    "from": "2026-10-01",
+    "rate": 0.091
+   }
+  },
+  "reet": {
+   "status": "held",
+   "checked": "2026-12-14",
+   "sha256": "c1ca959ce7a3c4417f1a3c3945c2e1418b4e937b5eaad8b1ae5a793316fdfadd",
+   "proposed": [
+    {
+     "from": "2023-01-01",
+     "brackets": [
+      [
+       5,
+       0.011
+      ],
+      [
+       525000,
+       0.0128
+      ],
+      [
+       1525000,
+       0.0275
+      ],
+      [
+       null,
+       0.03
+      ]
+     ]
+    },
+    {
+     "from": "2027-01-01",
+     "brackets": [
+      [
+       551000,
+       0.011
+      ],
+      [
+       1551000,
+       0.0128
+      ],
+      [
+       3051000,
+       0.0275
+      ],
+      [
+       null,
+       0.03
+      ]
+     ]
+    }
+   ],
+   "note": "a number moved by more than half or double, or a row came or went"
+  },
+  "reetLocal": {
+   "status": "ok",
+   "checked": "2026-12-14",
+   "asOf": "2026-12-14",
+   "sha256": "47d6155eed0531d24aeea357f6f90676d5b42fe9302f10655b2f6d0804070ca6",
+   "table": {
+    "from": "2026-05-01",
+    "rate": 0.005,
+    "url": "https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf"
+   }
+  },
+  "levy": {
+   "status": "ok",
+   "checked": "2026-12-14",
+   "asOf": "2026-12-14",
+   "sha256": "bd6202f320488c8ed64481cc3a79a9e50f5656e9d6b4511b7d2ae2c67d76f1dc",
+   "table": {
+    "year": 2026,
+    "rates": [
+     {
+      "sd": "81",
+      "tca": "0010",
+      "rate": 0.010144
+     },
+     {
+      "sd": "354",
+      "tca": "0030",
+      "rate": 0.009998
+     },
+     {
+      "sd": "360",
+      "tca": "0057",
+      "rate": 0.010128
+     }
+    ]
+   }
+  },
+  "permits": {
+   "checked": "2026-12-14",
+   "doc": "development-fee-schedule-2026.pdf",
+   "seen": [],
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "status": "failed"
+  },
+  "tif": {
+   "checked": "2026-12-14",
+   "doc": "appendix-a-2026-impact-fee-rate-schedules-effective-2026-01-01.pdf",
+   "seen": [
+    "appendix-a-2023-impact-fee-rate-schedules-effective-2023-03-14-2023-03-20.pdf",
+    "appendix-a-2024-impact-fee-rate-schedules-effective-1-1-24.pdf",
+    "appendix-a-2024-impact-fee-rate-schedules-effective-6-12-24.pdf",
+    "appendix-a-2025-impact-fee-rate-schedules-effective-2025-01-01.pdf",
+    "appendix-a-2026-impact-fee-rate-schedules-effective-2026-01-01.pdf"
+   ],
+   "sha256": "b8858df1e971a00d9bdda19e04fa184a43157c31cc99a142d7a999dbe9e2a5cf",
+   "status": "ok"
+  }
+ },
+ "changes": [
+  {
+   "path": "levy.rates[1].rate",
+   "old": null,
+   "new": 0.009998,
+   "date": "2026-12-14",
+   "source": "levy"
+  },
+  {
+   "path": "levy.rates[2].rate",
+   "old": null,
+   "new": 0.010128,
+   "date": "2026-12-14",
+   "source": "levy"
+  }
+ ],
+ "checked": "2026-12-14",
+ "flags": [
+  "Real estate excise tax (state brackets): held for a person to check: taxes.reet[0].brackets[0][0] 525000 -> 5; taxes.reet[0].brackets[1][0] 1525000 -> 525000; taxes.reet[0].brackets[2][0] 3025000 -> 1525000",
+  "Property tax by tax code area: updated from the source: levy.rates[1].rate None -> 0.009998; levy.rates[2].rate None -> 0.010128",
+  "Building permit fee schedule: couldn't see the city's list of schedules; the 2026 figures stand."
+ ]
+}

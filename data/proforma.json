@@ -285,7 +285,7 @@
    "floorsStart": 16
   }
  ],
- "levy": {"_about": "Property tax by the county's tax code areas (issue 324, step 3). In the city a parcel's tax code area follows its school district (sd, which capacity.py adds to each parcel), so a district's rate is the total of every levy on one of its parcels, per dollar of taxable value, from the county's parcel page (SCOUT). charges.py refreshes it monthly and adds districts as it reads their parcels. The card uses defaults.tax, Spokane Public Schools' rate (81, most of the city), until the engine reads a lot's own district.", "year": "2026", "rates": [{"sd": "81", "tca": "0010", "rate": 0.010144}]},
+ "levy": {"_about": "Property tax by the county's tax code areas (issue 324, step 3). In the city a parcel's tax code area follows its school district (sd, which capacity.py adds to each parcel), so a district's rate is the total of every levy on one of its parcels, per dollar of taxable value, from the county's parcel page (SCOUT). charges.py refreshes it monthly and adds districts as it reads their parcels. The card uses defaults.tax, Spokane Public Schools' rate (81, most of the city), until the engine reads a lot's own district.", "year": "2026", "rates": [{"sd": "81", "tca": "0010", "rate": 0.010144}, {"sd": "354", "tca": "0030", "rate": 0.009998}, {"sd": "360", "tca": "0057", "rate": 0.010128}]},
  "sources": {
   "capRent": ["Spokane", "City of Spokane 2026–27 maximum rents by bedroom count (60% of median income for tax credits, 80% for MFTE, 115% for Parking 2 People); the bedrooms are guessed from the home’s size"],
   "creditPrice": ["U.S.", "What investors pay per $1 of tax credit: 84 cents on average for 9% credits in late 2025 (Affordable Housing Finance survey)"],
