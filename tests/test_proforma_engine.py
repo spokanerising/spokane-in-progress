@@ -505,6 +505,15 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   check(E.resolveRent(1, legacy).kind === "est" && E.resolveRent(1, legacy).id === "assume.rentPerSqFt750", "no survey, no evidence: the old placeholder, named as one");
   const bad = { snap: E.snapshot({ proforma: RAW, market: L.market, evidence: { version: 1, items: { "rent.1": { status: "unsupported" }, "rent.2": { status: "unsupported" } } } }, "2026-12-14"), site };
   check(E.resolveRent(1, bad).kind === "est", "unsupported evidence is never used as a rent");
+  // Calibration: a new building rents for more than the surveyed older apartments (Census B25111, "rent.new").
+  const nrEv = (it) => ({ snap: E.snapshot({ proforma: RAW, market: L.market, uw: UW, evidence: { version: 1, items: Object.assign({}, EV.items, { "rent.new": it }) } }, "2026-12-14"), site });
+  const withNew = nrEv({ status: "observed", value: 1.3, newRent: 1779, allRent: 1341 }), g0 = E.groups(sc, withEv)[1], g1 = E.groups(sc, withNew)[1];
+  check(E.newRatio(withEv) === 1 && E.newRatio(withNew) === 1.3 && g1.newRatio === 1.3 && g0.newRatio === 1, "the new-building step comes only from the evidence");
+  check(Math.abs(g1.market - g0.market * 1.3) <= 5 && E.evaluate(sc, withNew).margin > E.evaluate(sc, withEv).margin, "survey rents step up for a new building, and the margin with them");
+  check(E.newRatio(nrEv({ status: "unsupported", value: 1.3 })) === 1 && E.newRatio(nrEv({ status: "observed", value: 3 })) === 1, "unsupported or implausible: no step");
+  check(E.groups(sc, legacy)[1].newRatio === 1, "the old placeholder was already a new-building level: no step");
+  const mineNew = Object.assign({}, sc, { ov: { rentBy: { 1: 1500 } } });
+  check(E.groups(mineNew, withNew)[1].rent === 1500, "a reader's own rent is never stepped up");
 }
 
 // Issue 336, Dec 14 review: two regressions on 817 S Perry (Test my building, Townhomes, Rent, 40 homes of 1,800 sq. ft.,

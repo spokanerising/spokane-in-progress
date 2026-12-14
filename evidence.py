@@ -326,6 +326,17 @@ def buyers(bf):
     i = bf and bf.get("income")
     out["income"] = item("Households by income", "observed", f"Census {i.get('survey')} {i.get('table')}", str(i.get("year")), n=i.get("households"),
                          moe=i.get("householdsMoe"), geo=i.get("geography"), unit="households") if i else item("Households by income", "unsupported", None, None, why="file missing")
+    n = bf and bf.get("newRent")
+    if n and n.get("all") and n.get("new"):
+        r = n["new"] / n["all"]
+        se = r * math.sqrt((n["newMoe"] / 1.645 / n["new"]) ** 2 + (n["allMoe"] / 1.645 / n["all"]) ** 2)
+        out["rent.new"] = item("How much more homes built since 2020 rent for than all homes (median gross rent)", "observed",
+                               f"Census {n['survey']} {n['table']}", str(n["year"]), value=round(r, 3), lo=round(r - 1.645 * se, 3), hi=round(r + 1.645 * se, 3),
+                               unit="ratio", geo=n["geography"], newRent=n["new"], allRent=n["all"],
+                               fits="the step from surveyed rents of older apartments to a new building's",
+                               notFor="any one building; it mixes houses and apartments, and gross rent includes utilities")
+    else:
+        out["rent.new"] = item("How much more new homes rent for", "unsupported", None, None, why="no Census figure in buyers.json")
     return out
 
 

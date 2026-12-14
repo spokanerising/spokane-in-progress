@@ -5,14 +5,15 @@
   {
    "items": "A1-4",
    "topic": "Rent by bedroom, size and vintage",
-   "state": "implemented",
+   "state": "calibrated",
    "basis": "mixed",
    "evidence": [
     "rent.0",
     "rent.1",
     "rent.2",
     "rent.3",
-    "rent.zip"
+    "rent.zip",
+    "rent.new"
    ],
    "prs": [
     337,
@@ -20,7 +21,7 @@
     352,
     358
    ],
-   "gap": "Only 1- and 2-bed are measured, for older county stock; studios and 3-beds are HUD-ratio proxies. No new-building rents and no size curve. The ZIP adjustment now compares each ZIP with Spokane County (Zillow county index $1,487 vs. city $1,562), which raised city ZIP benchmarks about 5% (#358). Rents can't be validated: no public rent by home."
+   "gap": "Only 1- and 2-bed are measured, for older county stock; studios and 3-beds are HUD-ratio proxies. A new building now rents for the survey times Spokane's measured step for homes built since 2020 (Census B25111, 2024: $1,779 vs. $1,341, x1.33), ZIP over county as before. No size curve. Rents can't be validated: no public rent by home; the backtest (check.proforma) is the test."
   },
   {
    "items": "A5-6",

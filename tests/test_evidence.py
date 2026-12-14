@@ -88,6 +88,14 @@ check(all(v["status"] == "scenario" for k, v in I.items() if k.startswith("assum
 none = ev.build(date(2026, 12, 14), dict(uw="/nonexistent", sales="/nonexistent", buyers="/nonexistent", market="/nonexistent", forecast="/nonexistent", history="/nonexistent", performance="/nonexistent"))["items"]
 check(none["time.build.small"]["status"] == "unsupported" and "sale.newVsNearby" not in none, "no forecast or sales: nothing claimed")
 check(none["rent.1"]["status"] == "unsupported" and none["rent.3"]["status"] == "unsupported" and "value" not in none["rent.1"], "no survey: unsupported")
+check(none["rent.new"]["status"] == "unsupported" and I["rent.new"]["status"] == "unsupported", "no Census new-home rents: unsupported")
+bp = os.path.join(os.environ.get("TMPDIR", "/tmp"), f"buyers-{os.getpid()}.json")
+bf = json.load(open(F["buyers"]))
+bf["newRent"] = {"year": 2024, "geography": "City of Spokane", "table": "B25111", "survey": "ACS 1-year", "all": 1341, "allMoe": 59, "new": 1779, "newMoe": 153}
+json.dump(bf, open(bp, "w"))
+N = ev.build(date(2026, 12, 14), dict(F, buyers=bp))["items"]["rent.new"]
+os.remove(bp)
+check(N["status"] == "observed" and N["value"] == 1.327 and N["lo"] < 1.327 < N["hi"] and 1.15 < N["lo"] and N["hi"] < 1.5 and not ev.check({"items": {"n": N}}, None), f"new-home step: observed, with its range {N['lo']}-{N['hi']}")
 check(none["odds.built.small"]["status"] == "unsupported" and "value" not in none["odds.built.large"], "no performance file: unsupported")
 
 # Odds of getting built, from the performance model: observed with enough projects, proxy when thin.
