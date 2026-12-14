@@ -113,8 +113,11 @@ def stats(site):
           intro: document.getElementById('forecast-intro').textContent,
           bold: [...document.querySelectorAll('#forecast-intro b')].map((b) => b.textContent),
           cols: [...document.querySelectorAll('#chart-forecast .cols__col')].map((c) => c.querySelector('.cols__in').textContent),
-          table: document.querySelector('#chart-forecaststeps table')?.textContent || '',
-          tableBold: document.querySelectorAll('#chart-forecaststeps b').length,
+          table: document.querySelector('#forecast-steps table')?.textContent || '',
+          tools: !!document.querySelector('#chart-forecast .chart__tools'),
+          svg: typeof CHARTS !== 'undefined' && CHARTS.forecast ? chartSvg('forecast') : '',
+          csv: typeof CHARTS !== 'undefined' && CHARTS.forecast ? Share.toCsv(CHARTS.forecast.csv.rows, CHARTS.forecast.csv.columns) : '',
+          tableBold: document.querySelectorAll('#forecast-steps b').length,
           caveats: document.getElementById('forecast-caveats').textContent,
           toc: !!document.querySelector('#toc a[href="#chart-forecast"]'),
         })""")
@@ -137,6 +140,8 @@ check(s["cols"] == [str(150 + i) for i in range(8)], f"one column a quarter, lab
 check("3 months" in s["table"] and "11 months (9 to 14)" in s["table"] and "17 months (15 to 20)" in s["table"], f"the step times: {s['table']}")
 check("72%" in s["table"] and "54 (32 finished)" in s["table"] and "15 months" in s["table"], "share issued, sample and the national figure")
 check(s["tableBold"] == 0, "the table's numbers stay plain")
+check(s["tools"] and ">150<" in s["svg"] and "8 in 10 chance" in s["svg"], "the chart downloads as an image with the same numbers")
+check(s["csv"].splitlines()[1] == "2027-Q1,150,50,400", f"and as data: {s['csv'][:80]}")
 check("788 homes still under exploration" in s["caveats"], "what isn't counted")
 check(s["toc"], "listed in the page's contents")
 shutil.rmtree(d, ignore_errors=True)

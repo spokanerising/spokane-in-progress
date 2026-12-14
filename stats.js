@@ -1219,8 +1219,10 @@ function fitText(text, size, maxW, weight = 400) {
 
 function legendRow(parts, y, items) {
   let x = PAD;
-  items.forEach(({ label, color, square, dash }) => {
-    parts.push(dash
+  items.forEach(({ label, color, square, dash, rng }) => {
+    parts.push(rng
+      ? `<line x1="${x + 6.5}" x2="${x + 6.5}" y1="${y - 13}" y2="${y + 1}" stroke="${color}" stroke-width="2"/>`
+      : dash
       ? `<line x1="${x}" x2="${x + 14}" y1="${y - 5.5}" y2="${y - 5.5}" stroke="${color}" stroke-width="2" stroke-dasharray="4 3"/>`
       : square
       ? `<rect x="${x}" y="${y - 12}" width="13" height="13" fill="${color}"/>`
@@ -1346,7 +1348,7 @@ function sizeSvg(spec) {
   });
 }
 
-const SVG_FOR = { mix: mixSvg, target: targetSvg, stacked: stackedSvg, quarter: quarterSvg, size: sizeSvg, line: lineSvg,
+const SVG_FOR = { mix: mixSvg, target: targetSvg, forecast: forecastSvg, stacked: stackedSvg, quarter: quarterSvg, size: sizeSvg, line: lineSvg,
   flow: flowSvg, scatter: scatterSvg, waffle: waffleSvg, peerdots: peerDotsSvg, peertrend: peerTrendSvg, peermix: peerMixSvg, rent: rentSvg,
   lines: linesSvg, duo: duoSvg };
 
@@ -1641,6 +1643,11 @@ async function forecastSection() {
         <span class="cols__q">${n}${n === "Q1" || i === 0 ? `<br>${y}` : ""}</span>
       </div>`;
   }).join("");
+  const note = `Each project is played forward ${fmt(f.sims)} times using how long Spokane permits have taken, given how long it has already waited. A few big buildings can land in one quarter or the next, so the ranges are wide.`;
+  CHARTS.forecast = { kind: "forecast", slug: "homes-likely-to-open", title, note, qs,
+    source: `Source: City of Spokane permit records and the Census Bureau's Survey of Construction, forecast by Spokane in Progress. Data as of ${apDate(builtAt)}.`,
+    csv: { rows: qs, columns: [{ label: "quarter", value: (q) => q.quarter }, { label: "homes_most_likely", value: (q) => q.p50 },
+      { label: "homes_low_8_in_10", value: (q) => q.p10 }, { label: "homes_high_8_in_10", value: (q) => q.p90 }] } };
   document.getElementById("chart-forecast").innerHTML = `<figcaption class="chart__title">${esc(title)}</figcaption>
     <ul class="legend legend--small">
       <li><i style="background:var(--chart)"></i>Most likely</li>
@@ -1649,7 +1656,8 @@ async function forecastSection() {
     <div class="cols cols--forecast" aria-hidden="true">${cols}</div>
     ${srTable(title, ["Quarter", "Most likely", "Low end", "High end"], qs.map((q) => {
       const [y, n] = q.quarter.split("-"); return [`${n} ${y}`, fmt(q.p50), fmt(q.p10), fmt(q.p90)]; }))}
-    ${pageNote(`Each project is played forward ${fmt(f.sims)} times using how long Spokane permits have taken, given how long it has already waited. A few big buildings can land in one quarter or the next, so the ranges are wide.`)}`;
+    ${pageNote(note)}`;
+  chartTools("forecast");
 
   const a = f.fit["2-4"], b = f.fit["5+"];
   const mo = (x) => `${Math.round(x)} months`;
@@ -1661,7 +1669,7 @@ async function forecastSection() {
     ["The same, nationally (Census, 2025)", mo(a.censusMonths), mo(b.censusMonths)],
     ["Spokane projects timed, permits issued since 2024", `${fmt(a.buildProjects)} (${fmt(a.finished)} finished)`, `${fmt(b.buildProjects)} (${fmt(b.finished)} finished)`],
   ];
-  document.getElementById("chart-forecaststeps").innerHTML = `<figcaption class="chart__title">How long each step takes in Spokane</figcaption>
+  document.getElementById("forecast-steps").innerHTML = `<h4 class="chart__title">How long each step takes in Spokane</h4>
     <div class="peers__table" role="region" aria-label="How long each step takes in Spokane" tabindex="0"><table class="table no-num">
       <thead><tr><th scope="col"><span class="visually-hidden">Step</span></th><th scope="col">Duplexes to fourplexes</th><th scope="col">5 or more homes</th></tr></thead>
       <tbody>${rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}</tbody></table></div>`;
@@ -1991,6 +1999,29 @@ function mixSvg(spec) {
       y += rowH + 8;
     });
     return y;
+  });
+}
+
+function forecastSvg(spec) {
+  const chartH = 300, n = spec.qs.length, gap = 24;
+  const colW = (SVG_W - 2 * PAD - gap * (n - 1)) / n;
+  const max = Math.max(1, ...spec.qs.map((q) => q.p90));
+  return frame(spec, (parts, y) => {
+    y = legendRow(parts, y, [{ label: "Most likely", color: CHART, square: true }, { label: "8 in 10 chance the number lands in this range", color: INK, rng: true }]) + 22;
+    const base = y + chartH;
+    spec.qs.forEach((q, i) => {
+      const x = PAD + i * (colW + gap), bw = Math.min(colW * 0.66, 90), bx = x + (colW - bw) / 2;
+      const h = (chartH * q.p50) / max, lx = bx + bw + 8;
+      const top = base - (chartH * q.p90) / max, bot = base - (chartH * q.p10) / max;
+      parts.push(`<rect x="${bx.toFixed(1)}" y="${(base - h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" fill="${CHART}"/>`);
+      parts.push(`<line x1="${lx.toFixed(1)}" x2="${lx.toFixed(1)}" y1="${top.toFixed(1)}" y2="${bot.toFixed(1)}" stroke="${INK}" stroke-width="2"/>`);
+      [top, bot].forEach((yy) => parts.push(`<line x1="${(lx - 5).toFixed(1)}" x2="${(lx + 5).toFixed(1)}" y1="${yy.toFixed(1)}" y2="${yy.toFixed(1)}" stroke="${INK}" stroke-width="2"/>`));
+      parts.push(t(bx + bw / 2, base - h + 22, fmt(q.p50), { size: 17, weight: 700, fill: PAPER, anchor: "middle" }));
+      const [yr, qq] = q.quarter.split("-");
+      parts.push(t(x + colW / 2, base + 26, qq === "Q1" || i === 0 ? `${qq} ${yr}` : qq, { size: 16, fill: MUTED, anchor: "middle" }));
+    });
+    parts.push(`<rect x="${PAD}" y="${base}" width="${SVG_W - 2 * PAD}" height="1.5" fill="${INK}"/>`);
+    return base + 36;
   });
 }
 
