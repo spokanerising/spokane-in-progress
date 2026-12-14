@@ -697,7 +697,7 @@
       <p class="atlas__fine">A rough, beta estimate for curious readers, not financial advice or an appraisal. Several inputs are placeholders until local figures arrive; each is labeled in Your numbers.</p>`;
   }
 
-  // ---- Getting the lot ready (issue 336, step 5b): measured from city maps and 2022 lidar, priced as placeholders ----
+  // ---- Site prep (issue 336, step 5b): measured from city maps and 2022 lidar, priced as placeholders ----
   let SITE_OPEN = false;
   const MEAS = `<span class="ops__mine bp__meas">Measured</span>`;
   function siteHtml(m) {
@@ -725,11 +725,11 @@
       lot.B ? "Clearing what’s there now is counted once, under On the lot now." : "",
       s.missing.length ? `Not yet measured for this lot: ${s.missing.map((k) => ({ grade: "the ground’s fall", water: "the water main", sewer: "the sewer main", sidewalk: "the sidewalk" })[k]).join(", ")}. Those lines are left out, not set to zero.` : ""].filter(Boolean).join(" ");
     const most = E.maxSite(st, ctx(), a.margin);
-    return `<div class="ops bp"><p class="by__lab">Getting the lot ready</p>
-      <p class="by__say">Readying this lot adds about <strong>${usd(Math.round(s.total / 1000) * 1000)}</strong>, taking profit on cost from ${pct(before, 1)} to ${pct(m.margin, 1)}.${unsure.length ? ` It depends on ${unsure.join(" and ")}.` : ""}</p>
+    return `<div class="ops bp"><p class="by__lab">Site prep</p>
+      <p class="by__say">Site prep adds about <strong>${usd(Math.round(s.total / 1000) * 1000)}</strong>, taking profit on cost from ${pct(before, 1)} to ${pct(m.margin, 1)}.${unsure.length ? ` It depends on ${unsure.join(" and ")}.` : ""}</p>
       <details class="bp__more"${SITE_OPEN ? " open" : ""} data-open="site"><summary>Show the parts</summary>
       <table class="by__kv ops__wf"><tbody>${rows}
-        <tr class="is-tot"><td>Site work</td><td>${usdH(s.total)}</td></tr></tbody></table>
+        <tr class="is-tot"><td>Site prep</td><td>${usdH(s.total)}</td></tr></tbody></table>
       ${tag("siteWork")}
       <p class="by__lab">What maps can’t tell us</p>
       <p class="by__say">${maps}</p></details>
@@ -961,7 +961,7 @@
     ["Construction by part", [["bStart", "Starting up the job", "$", 1000, "parts"], ["bBldg", "Each building", "$", 1000, "parts"], ["bKitchen", "Each kitchen", "$", 100, "parts"],
       ["bBath", "Each bathroom", "$", 100, "parts"], ["bWall", "Outside walls and windows", "$ a sq. ft. of wall", 1, "parts"], ["bRoof", "Roof and foundation", "$ a sq. ft. of footprint", 1, "parts"],
       ["bRest", "Everything else", "$ a sq. ft. of floor", 1, "parts"]]],
-    ["Site work", [["siteSurvey", "Survey and soil test", "$", 500, "siteWork"], ["siteSurveyHome", "Survey, more for each home", "$", 10, "siteWork"], ["siteGrade", "Grading", "$ a sq. ft. of footprint a foot of fall", 0.05, "siteWork"],
+    ["Site prep", [["siteSurvey", "Survey and soil test", "$", 500, "siteWork"], ["siteSurveyHome", "Survey, more for each home", "$", 10, "siteWork"], ["siteGrade", "Grading", "$ a sq. ft. of footprint a foot of fall", 0.05, "siteWork"],
       ["siteService", "Water or sewer line", "$ a foot", 5, "siteWork"], ["siteExtend", "Extending a main", "$ a foot", 10, "siteWork"], ["siteStorm", "Storm water", "$ a sq. ft. of roof and paving", 0.1, "siteWork"],
       ["siteSidewalk", "Sidewalk and curb", "$ a foot", 5, "siteWork"], ["siteExtra", "Your allowance for other site work", "$", 1000, "siteWork"]]],
     ["Income", [["rentHome", "Rent", "$ a month a home", 5, "rent", "rent"], ["vac", "Vacancy", "%", 0.5, "vac", "rent"], ["opex", "Upkeep, insurance, management", "$ a home a year", 50, "opex", "rent"],

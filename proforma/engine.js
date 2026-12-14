@@ -461,7 +461,7 @@
   // Line by line, a year: management on rent collected, owner-paid utilities, repairs, turnover, insurance on what the
   // building would cost to rebuild, common electricity, accounting, and landscaping by open area. A flat figure a home
   // the reader typed (ov.opex) wins, as before. Reserves are set aside after net operating income.
-  // ---- getting the lot ready (issue 336, step 5b) ---------------------------------------------------
+  // ---- site prep (issue 336, step 5b) ---------------------------------------------------
   // Site work from the lot's map measurements (capacity.py / lot_site.py) at placeholder prices. A measurement the
   // tiles don't have yet leaves its line out; it is never priced at zero. siteExtra: room the reader adds for a cost
   // no map shows (maxSite solves for it). Returns { lines: [[id, cost, measured]], total, flags, missing }.
