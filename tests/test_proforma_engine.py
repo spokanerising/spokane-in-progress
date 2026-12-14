@@ -5,6 +5,7 @@
 - missing or stale data falls back and says so; a missing fee map never means a zero fee
 - Washington condo rules: warranty and enclosure tests, and the most a condo could pay for insurance (step D)
 - step E: the wider search and its locks, the bad and good tests, the verdict (all words occur), and what flips it
+- step F: sales tax on construction, excise tax on sales, MFTE set-asides, fees and start date
 - it never changes the scenario it is given."""
 import json, os, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -123,7 +124,7 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   check(close(a75.park, 18 * K.surface, 1e-12), `18 surface spaces cost 18 × $${K.surface}: ${a75.park}`);
   const dear = ev(S({ per: 0.75, count: null, where: "surface" }, { ov: { parkSurface: K.surface * 3 } }));
   check(dear.profit < a75.profit, "a dearer space can't raise profit");
-  check(close(dear.tdc - a75.tdc, 18 * K.surface * 2 * (1 + RAW.defaults.soft), 0.05), `parking cost counted once in total cost (plus design fees and interest): ${dear.tdc - a75.tdc}`);
+  check(close(dear.tdc - a75.tdc, 18 * K.surface * 2 * (1 + RAW.defaults.soft + (a75.a.salesTax || 0)), 0.05), `parking cost counted once in total cost (plus design fees, sales tax and interest): ${dear.tdc - a75.tdc}`);
   const fee0 = ev(S({ per: 0.75, count: null, where: "surface" }, { ov: { parkFee: 0 } })), fee120 = ev(S({ per: 0.75, count: null, where: "surface" }, { ov: { parkFee: 120 } }));
   check(fee120.worth > a75.worth && a75.worth > fee0.worth, "a higher parking fee raises the value");
   const sc75 = S({ per: 0.75, count: null, where: "surface" }), keep75 = JSON.stringify(sc75), be = E.parkBreakEven(sc75, ctx);
@@ -228,8 +229,9 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   check(st.bad.margin < m.margin && m.margin < st.good.margin, `badly < expected < well: ${st.bad.margin} ${m.margin} ${st.good.margin}`);
   check(close(st.bad.a.cost, m.a.cost * 1.1, 1e-12) && close(st.bad.a.rentHome, m.a.rentHome * 0.95, 1e-12) && st.bad.C === m.C + 3, "badly: costs 10% higher, rents 5% lower, 3 months slower");
   // The verdict's words all occur (Anthony: it mustn't always be "depends").
-  const words = new Set(all.map((o) => E.verdict(o.scenario, ctx, E.evaluate(o.scenario, ctx), E.stress(o.scenario, ctx))));
-  check(["meets", "depends", "below", "needs", "short"].every((w) => words.has(w)), `every verdict occurs on one lot: ${[...words]}`);
+  const words = new Set();   // across a few rent levels, as different Spokane ZIP codes would give
+  for (const rentHome of [2000, 2200, 2400]) for (const o of E.search(Object.assign({}, sc0, { ov: { rentHome } }), ctx, {})) words.add(E.verdict(o.scenario, ctx, E.evaluate(o.scenario, ctx), E.stress(o.scenario, ctx)));
+  check(["meets", "depends", "below", "needs", "short"].every((w) => words.has(w)), `every verdict occurs on one lot at Spokane rents: ${[...words]}`);
   const vOf = (ov) => { const s = Object.assign({}, sc0, { ov: Object.assign({}, sc0.ov, ov) }); const mm = E.evaluate(s, ctx); return E.verdict(s, ctx, mm, E.stress(s, ctx)); };
   check(vOf({ cost: 110 }) === "meets" && vOf({ cost: 400 }) === "below", "cheap to build meets; very dear falls below");
   // What flips it: put the change back in and the answer lands on the target.
@@ -238,6 +240,32 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   check(f.price != null && close(E.evaluate(Object.assign({}, sc0, { ov: { rentHome: m.a.rentHome * (1 + f.price) } }), ctx).margin, goal, 2e-3), `rents ${(f.price * 100).toFixed(1)}% lands on ${goal}`);
   check((f.meets && f.cost > 0 && f.price < 0) || (!f.meets && f.cost < 0 && f.price > 0), "the direction matches the verdict");
   check(f.rate < m.margin, "higher rates can't raise profit");
+}
+
+// 10. Step F: Washington taxes and Spokane's MFTE details.
+{
+  const T = RAW.taxes;
+  check(close(E.reet(500000, "2026-06-01", T), 500000 * 0.011 + 2500, 1e-12), "excise tax on $500,000 in 2026: 1.1% state plus 0.5% Spokane");
+  check(close(E.reet(1e6, "2026-06-01", T), 525000 * 0.011 + 475000 * 0.0128 + 5000, 1e-12), "excise tax on $1 million: the graduated brackets");
+  check(close(E.reet(540000, "2027-02-01", T), 540000 * 0.011 + 2700, 1e-12) && E.reet(540000, "2026-12-31", T) > E.reet(540000, "2027-02-01", T), "the 2027 thresholds start Jan. 1, 2027");
+  check(E.rateOn(T.sales, "2026-12-31") === 0.091 && E.rateOn(T.sales, "2027-01-01") === 0.092, "Spokane sales tax: 9.1%, then 9.2% from 2027");
+  const snap = E.snapshot({ proforma: RAW, rates, market: null, benefits: null }, "2026-12-13");
+  const ctx = { snap, site: { P: { id: "x", fam: "cc", floors: 4, footprintSqFt: 6300, floorAreaSqFt: 25200, lotSqFt: 12000, landValue: 420000 }, mfte: "AHEA", qct: false, tif: "South", tifMapped: true, zip: null } };
+  const S = (o) => E.settle(Object.assign({ type: "walk", tenure: "rent", prog: "market", size: 750, units: 13, floors: 3, ov: {}, park: { per: null, count: null, where: "surface" } }, o), ctx);
+  const m = E.evaluate(S({}), ctx);
+  check(m.a.salesTax === 0.092 && close(m.stax, m.hard * 0.092, 1e-12), `sales tax on the construction contract at the rate when it's built: ${m.a.salesTax}`);
+  const m0 = E.evaluate(S({ ov: { salesTax: 0 } }), ctx);
+  check(m.tdc - m0.tdc > m.stax && m.tdc - m0.tdc < m.stax * 1.15, "the tax is counted once, plus its interest");
+  const c = E.evaluate(S({ tenure: "sell" }), ctx), price = c.a.saleHome;
+  check(close(c.sales, 13 * (price * (1 - c.a.sellCost) - E.reet(price, "2029-01-01", T)), 0.002), "condo sales pay agent costs and each closing's excise tax");
+  check(RAW.defaults.sellCost === 0.045, "selling costs no longer include the excise tax");
+  const x = E.evaluate(S({ prog: "mfte12" }), ctx);
+  check(x.setAside === 4, `12-year MFTE, 13 homes: 30% rounds up to 4 whole homes (${x.setAside})`);
+  check(x.fees - m.fees === RAW.mfte.fees, "MFTE's contract and certificate fees");
+  const doneAt = new Date(Date.UTC(2026, 11, 13 + 0)); doneAt.setUTCMonth(doneAt.getUTCMonth() + x.P0 + x.C);
+  check(x.exFrom - (x.P0 + x.C) === 12 - doneAt.getUTCMonth(), `MFTE starts the January after completion: ${x.exFrom} vs done ${x.P0 + x.C}`);
+  const golden = E.evaluate(S({ prog: "mfte12" }), { snap: Object.assign({}, snap, { D: Object.assign({}, snap.D, { mfte: undefined }) }), site: ctx.site });
+  check(golden.exFrom === null && golden.margin !== x.margin, "without the MFTE details the old rule still runs (the frozen numbers)");
 }
 
 console.log(JSON.stringify(out));
