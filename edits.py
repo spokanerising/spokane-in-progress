@@ -312,24 +312,47 @@ def orphan_key(file):
 
 
 def find(edit, by_id, projects):
-    """The project an edit is for: by id, else by its permit numbers."""
+    """The project an edit is for: by id, else by its permit numbers, else
+    (when the project's id changed) by the permit in its old id, else by the
+    permits the edit added."""
     if edit["project"] in by_id:
         return by_id[edit["project"]], None
     permits = {str(p).upper() for p in edit.get("permits") or []}
-    if not permits:
-        return None, "no project has that id, and the edit lists no permit numbers"
-    scored = []
-    for p in projects:
-        overlap = len(permits & {n.upper() for n in p.get("permitNumbers") or []})
-        if overlap:
-            scored.append((overlap, p))
-    if not scored:
-        return None, "no project has that id or any of its permit numbers"
-    scored.sort(key=lambda s: -s[0])
-    if len(scored) > 1 and scored[0][0] == scored[1][0]:
-        names = ", ".join(s[1]["id"] for s in scored[:3])
-        return None, f"its permit numbers match more than one project ({names})"
-    return scored[0][1], None
+    problem = "no project has that id, and the edit lists no permit numbers"
+    if permits:
+        scored = []
+        for p in projects:
+            overlap = len(permits & {n.upper() for n in p.get("permitNumbers") or []})
+            if overlap:
+                scored.append((overlap, p))
+        if scored:
+            scored.sort(key=lambda s: -s[0])
+            if len(scored) > 1 and scored[0][0] == scored[1][0]:
+                names = ", ".join(s[1]["id"] for s in scored[:3])
+                return None, f"its permit numbers match more than one project ({names})"
+            return scored[0][1], None
+        problem = "no project has that id or any of its permit numbers"
+    # A project's id can change: a monthly-report project ("monthly-b2601077")
+    # becomes "city-b2601077bldc" once the city's permit map has its permit.
+    # The permit in the old id finds it (issue 124).
+    m = ID_PERMIT.match(edit["project"])
+    if m:
+        stem = m[1].upper()
+        holders = [p for p in projects if any(str(n).upper().startswith(stem) for n in p.get("permitNumbers") or [])]
+        if len(holders) == 1:
+            return holders[0], None
+    # An edit that only added permits ("Add to …" on /admin/): the one project
+    # that holds them all now.
+    added = {str(n).upper() for n in (edit.get("set") or {}).get("addPermits") or []}
+    if added and set(edit.get("set") or {}) == {"addPermits"}:
+        holders = [p for p in projects if added <= {str(n).upper() for n in p.get("permitNumbers") or []}]
+        if len(holders) == 1:
+            return holders[0], None
+    return None, problem
+
+
+# The permit number inside a project id built from one ("city-b2601077bldc").
+ID_PERMIT = re.compile(r"^(?:city|monthly)-([a-z]\d{2}[a-z0-9]{5,})$", re.I)
 
 
 def set_detail(project, key, value):
@@ -626,6 +649,26 @@ def apply(projects, normalise_stage, stage_rank, edits_dir=EDITS_DIR, hidden_out
                                      (units_history or {}).get(p["id"]), updates_out))
         p.pop("_cityStage", None)
         kept.append(p)
+    # A permit you added to one project ("Add to …" on /admin/) that the build
+    # has since made a project of its own: that one folds in, so its homes
+    # aren't counted twice (issue 124). Not if you've edited it yourself.
+    moved = {n.upper(): pid for pid, v in values.items() for n in v.get("addPermits") or []}
+    names = {p["id"]: p.get("name") or p["id"] for p in kept}
+    folded = []
+    for p in kept:
+        own = [n.upper() for n in p.get("permitNumbers") or []]
+        into = {moved.get(n) for n in own}
+        if not (own and None not in into and len(into) == 1 and p["id"] not in into and next(iter(into)) in names):
+            continue
+        target = names[next(iter(into))]
+        if values.get(p["id"]):
+            warnings.append(f"{p.get('name') or p['id']}: you added its permits to {target} too, so both list them. "
+                            "If they're the same project, merge them; if not, take the permits off one.")
+            continue
+        folded.append(p["id"])
+        warnings.append(f"Now part of {target}: {p.get('name') or p['id']} (\"{p['id']}\"), "
+                        "because you added its permits there.")
+    kept = [p for p in kept if p["id"] not in folded]
     if skipped_out is not None:
         skipped_out.update(skips)
     applied = sum(1 for pid, v in values.items() if v)

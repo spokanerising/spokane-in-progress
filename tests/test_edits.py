@@ -275,4 +275,20 @@ warn = []
 build.relocate([q], lambda a: None, warn)
 check(q["lat"] == lat and "_relocate" not in q and "stays where it was" in warn[0], "not found: it stays, said out loud")
 
+# Issue 124: an edit whose project's id changed still finds it.
+perry = [{"id": "city-b2601077bldc", "permitNumbers": ["B2601077BLDC"]}, {"id": "x", "permitNumbers": ["B2601078BLDC"]}]
+check(edits.find({"project": "monthly-b2601077"}, {}, perry)[0] is perry[0], "monthly-<permit> finds city-<permit><type>")
+check(edits.find({"project": "city-b2601099bldc"}, {}, perry)[0] is None, "a permit no project has: not found")
+out, w = run([{"project": "plat-gone", "set": {"addPermits": ["B3BLDC"]}}])
+check("B3BLDC" in out["other"]["permitNumbers"] and not w, "an Add to … edit finds the project now holding its permits")
+out, w = run([{"project": "city-b9pdev", "set": {"units": 5}}])
+check(all(p.get("units") != 5 for p in out.values()), "no project with that permit: still an orphan")
+# A permit you added to one project that has since become its own project folds in...
+out, w = run([{"project": "city-b1bldc", "set": {"addPermits": ["B3BLDC"]}}])
+check("other" not in out and "B3BLDC" in out["city-b1bldc"]["permitNumbers"]
+      and any("Now part of Corner Flats" in x for x in w), "folds into the project you added it to")
+# ...unless you've edited that one too: then both stay, with a note.
+out, w = run([{"project": "city-b1bldc", "set": {"addPermits": ["B3BLDC"]}}, {"project": "other", "set": {"units": 6}}])
+check("other" in out and any("both list them" in x for x in w), "edited on its own: kept, with a note")
+
 print(f"{checks} checks passed")
