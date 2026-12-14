@@ -2764,6 +2764,62 @@
    "swing": 0
   },
   {
+   "path": "assess.marketBand",
+   "what": "Five assessments: market and financing thresholds",
+   "units": "share",
+   "kind": "method",
+   "tier": "est",
+   "status": "placeholder",
+   "source": "Five-assessment setting (issue 336)",
+   "refresh": "by hand",
+   "gap": "Model setting, not yet editable: Advanced mode (#363)",
+   "group": "H86-90",
+   "rank": 186,
+   "swing": 0
+  },
+  {
+   "path": "assess.marketFar",
+   "what": "Five assessments: market and financing thresholds",
+   "units": "share",
+   "kind": "method",
+   "tier": "est",
+   "status": "placeholder",
+   "source": "Five-assessment setting (issue 336)",
+   "refresh": "by hand",
+   "gap": "Model setting, not yet editable: Advanced mode (#363)",
+   "group": "H86-90",
+   "rank": 187,
+   "swing": 0
+  },
+  {
+   "path": "assess.depthShare",
+   "what": "Five assessments: market and financing thresholds",
+   "units": "share",
+   "kind": "method",
+   "tier": "est",
+   "status": "placeholder",
+   "source": "Five-assessment setting (issue 336)",
+   "refresh": "by hand",
+   "gap": "Model setting, not yet editable: Advanced mode (#363)",
+   "group": "H86-90",
+   "rank": 188,
+   "swing": 0
+  },
+  {
+   "path": "assess.gapShare",
+   "what": "Five assessments: market and financing thresholds",
+   "units": "share",
+   "kind": "method",
+   "tier": "est",
+   "status": "placeholder",
+   "source": "Five-assessment setting (issue 336)",
+   "refresh": "by hand",
+   "gap": "Model setting, not yet editable: Advanced mode (#363)",
+   "group": "H86-90",
+   "rank": 189,
+   "swing": 0
+  },
+  {
    "path": "taxes.sales[*].rate",
    "what": "Sales tax on construction, by date",
    "units": "rate",
@@ -2842,7 +2898,7 @@
    "refresh": "by hand",
    "gap": "Not yet editable: Advanced mode (#363)",
    "group": "F61-64",
-   "rank": 186,
+   "rank": 190,
    "swing": 0
   },
   {
@@ -2857,7 +2913,7 @@
    "refresh": "by hand",
    "field": "closeRate",
    "group": "F61-64",
-   "rank": 187,
+   "rank": 191,
    "swing": 0
   },
   {
@@ -2872,7 +2928,7 @@
    "refresh": "by hand",
    "field": "demo",
    "group": "F61-64",
-   "rank": 188,
+   "rank": 192,
    "swing": 0
   },
   {
@@ -2887,7 +2943,7 @@
    "refresh": "by hand",
    "gap": "Not yet editable: Advanced mode (#363)",
    "group": "F61-64",
-   "rank": 189,
+   "rank": 193,
    "swing": 0
   },
   {
@@ -2902,7 +2958,7 @@
    "refresh": "by hand",
    "field": "abate",
    "group": "F61-64",
-   "rank": 190,
+   "rank": 194,
    "swing": 0
   },
   {
@@ -2917,7 +2973,7 @@
    "refresh": "by hand",
    "field": "abate",
    "group": "F61-64",
-   "rank": 191,
+   "rank": 195,
    "swing": 0
   },
   {
@@ -2932,7 +2988,7 @@
    "refresh": "by hand",
    "field": "abate",
    "group": "F61-64",
-   "rank": 192,
+   "rank": 196,
    "swing": 0
   },
   {
@@ -2947,7 +3003,7 @@
    "refresh": "by hand",
    "field": "reloc",
    "group": "F61-64",
-   "rank": 193,
+   "rank": 197,
    "swing": 0
   },
   {
@@ -2962,7 +3018,7 @@
    "refresh": "by hand",
    "field": "oldRent",
    "group": "F61-64",
-   "rank": 194,
+   "rank": 198,
    "swing": 0
   },
   {
@@ -2977,7 +3033,7 @@
    "refresh": "by hand",
    "field": "empty",
    "group": "F61-64",
-   "rank": 195,
+   "rank": 199,
    "swing": 0
   },
   {
@@ -2991,7 +3047,7 @@
    "sourceKey": "retailRent",
    "refresh": "by hand",
    "field": "retailRent",
-   "rank": 196,
+   "rank": 200,
    "swing": 0
   },
   {
@@ -3005,7 +3061,7 @@
    "sourceKey": "retailRent",
    "refresh": "by hand",
    "field": "retailRent",
-   "rank": 197,
+   "rank": 201,
    "swing": 0
   },
   {
@@ -3019,7 +3075,7 @@
    "sourceKey": "retailVac",
    "refresh": "by hand",
    "field": "retailVac",
-   "rank": 198,
+   "rank": 202,
    "swing": 0
   },
   {
@@ -3033,7 +3089,7 @@
    "sourceKey": "retailTi",
    "refresh": "by hand",
    "field": "retailTi",
-   "rank": 199,
+   "rank": 203,
    "swing": 0
   },
   {
@@ -3047,7 +3103,7 @@
    "sourceKey": "retailMonths",
    "refresh": "by hand",
    "field": "retailMonths",
-   "rank": 200,
+   "rank": 204,
    "swing": 0
   },
   {
@@ -3064,7 +3120,7 @@
     0.95,
     1.05
    ],
-   "rank": 201,
+   "rank": 205,
    "swing": 0
   },
   {
@@ -3077,7 +3133,7 @@
    "source": "Rules of thumb",
    "refresh": "by hand",
    "gap": "Not yet editable: Advanced mode (#363)",
-   "rank": 202,
+   "rank": 206,
    "swing": 0
   },
   {
@@ -3090,7 +3146,7 @@
    "source": "Rules of thumb",
    "refresh": "by hand",
    "gap": "Not yet editable: Advanced mode (#363)",
-   "rank": 203,
+   "rank": 207,
    "swing": 0
   },
   {
@@ -3105,7 +3161,7 @@
    "refresh": "yearly",
    "field": "platCost",
    "group": "C26-28",
-   "rank": 204,
+   "rank": 208,
    "swing": 0
   },
   {
@@ -3120,7 +3176,7 @@
    "refresh": "yearly",
    "field": "platCost",
    "group": "C26-28",
-   "rank": 205,
+   "rank": 209,
    "swing": 0
   },
   {
@@ -3135,7 +3191,7 @@
    "refresh": "by hand",
    "field": "platMonths",
    "group": "I91-94",
-   "rank": 206,
+   "rank": 210,
    "swing": 0
   }
  ],
@@ -3167,13 +3223,13 @@
   {
    "path": "live:perm",
    "what": "Permanent loan rate (10-year Treasury + spread)",
-   "rank": 207,
+   "rank": 211,
    "swing": 0
   },
   {
    "path": "live:growth",
    "what": "Rent growth (Zillow city index)",
-   "rank": 208,
+   "rank": 212,
    "swing": 0
   }
  ],

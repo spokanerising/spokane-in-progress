@@ -399,8 +399,34 @@ def backtest(projects, today, run_engine=None):
     t = [r.get("tuned", r["margin"]) for r in done]
     out["tuned"] = {g: {"n": len(m), "medianMargin": round(median(m), 3) if m else None}
                     for g in ("went", "stalled") for m in [[x for x, r in zip(t, done) if group[r["key"]] == g]]}
+    out["checks"] = checks(done, group)
+    # Where the stalled ones stopped: nearly all at a pre-application meeting, so they are ideas a developer tested,
+    # not buildings that applied and failed; a weak test of the economics.
+    at = {p["id"]: p.get("stalledFrom") or "unknown" for p in projects}
+    out["stalledAt"] = dict(Counter(at.get(r["key"], "unknown") for r in done if group[r["key"]] == "stalled"))
     out["rows"] = [{"id": r["key"], "group": group[r["key"]], "type": r["type"], "units": r["units"],
-                    "margin": round(r["margin"], 3), "tuned": round(r.get("tuned", r["margin"]), 3), "verdict": r["verdict"]} for r in done]
+                    "margin": round(r["margin"], 3), "tuned": round(r.get("tuned", r["margin"]), 3), "verdict": r["verdict"],
+                    **({"checks": r["checks"]} if r.get("checks") else {})} for r in done]
+    return out
+
+
+CHECKS = ("fit", "return", "market", "financing", "resilience")
+LEVEL = {"pass": 2, "condition": 1, "fail": 0}
+
+
+def checks(done, group):
+    """The five assessments (engine assess(), at the tuned costs) for projects that went ahead and ones that stalled:
+    how many passed, met a condition or failed, and for each check the chance a project that went ahead does better
+    than one that stalled (ties count half; 0.5 is a coin toss). A check that tells them apart is above 0.5."""
+    rows = [r for r in done if r.get("checks")]
+    if not rows:
+        return None
+    out = {}
+    for c in CHECKS:
+        by = {g: [LEVEL[r["checks"][c]] for r in rows if group[r["key"]] == g] for g in ("went", "stalled")}
+        a, b = by["went"], by["stalled"]
+        out[c] = {g: {k: sum(1 for v in by[g] if v == LEVEL[k]) for k in LEVEL} for g in by}
+        out[c]["outscores"] = round(sum((x > y) + 0.5 * (x == y) for x in a for y in b) / (len(a) * len(b)), 3) if a and b else None
     return out
 
 

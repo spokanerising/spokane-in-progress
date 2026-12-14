@@ -1032,6 +1032,39 @@
     const rate = model(sc, ctx, Object.assign({}, a, { rate: a.rate + 0.01, perm: (a.perm || 0) + 0.01 })).margin;
     return { meets: base, cost: solve("cost"), price: solve(rent ? "rentHome" : "saleHome"), rate };
   }
+  // Five separate assessments (issue 336, step 7): physical fit, financial return, market support, financing under the
+  // selected terms, and resilience. Each is { s: "pass" | "condition" | "fail", why, ...numbers }; never blended into
+  // one score. Evidence confidence sits beside them ("evidence"), not inside. Thresholds: data/proforma.json "assess".
+  const LEVEL = { pass: 2, condition: 1, fail: 0 };
+  function assess(sc, ctx, m, s) {
+    m = m || evaluate(sc, ctx); s = s || stress(sc, ctx);
+    const K = ctx.snap.D.assess || {}, goal = m.a.margin, near = (ctx.snap.D.stress || {}).near ?? 0.05;
+    const band = K.marketBand ?? 0.1, far = K.marketFar ?? 0.3, gapMost = K.gapShare ?? 0.1, depth = K.depthShare ?? 0.25;
+    const out = {}, no = why(typeOf(ctx, sc.type), ctx.site.P), c = cond(sc);
+    out.fit = no ? { s: "fail", why: no }
+      : m.pk && m.pk.short ? { s: "fail", why: "parking doesn't fit", short: m.pk.short }
+      : c ? { s: "condition", why: c === "condo" ? "condo warranty and liability insurance need a quote" : "needs a public program's award" }
+      : { s: "pass", why: "fits the lot under today's zoning" };
+    out.return = { s: m.margin >= goal ? "pass" : m.margin >= goal - near ? "condition" : "fail", margin: m.margin, goal,
+      why: m.margin >= goal ? "meets the profit target" : m.margin >= goal - near ? "within a few points of the target" : "misses the profit target" };
+    const b = buyers(sc, ctx, { goal }), weak = sc.tenure === "rent" ? b.evidenceKind !== "uw" : false;
+    if (b.need == null) out.market = { s: "fail", why: "no price within reach meets the target" };
+    else if (b.evidence == null) out.market = { s: "condition", why: "no market evidence nearby", need: b.need };
+    else {
+      const thin = sc.tenure === "sell" && b.share != null && b.share > depth;
+      const lvl = b.gap <= band ? (weak || thin ? "condition" : "pass") : b.gap <= far ? "condition" : "fail";
+      out.market = { s: lvl, need: b.need, evidence: b.evidence, gap: b.gap, kind: b.evidenceKind,
+        why: b.gap <= band ? (thin ? "the price is in range, but the building is large for nearby sales" : weak ? "in range of an estimated benchmark" : "in range of what nearby homes fetch")
+          : b.gap <= far ? "needs a premium over nearby homes" : "needs far more than nearby homes fetch" };
+    }
+    const gap = m.rent ? (m.refi ? m.refi.gap : 0) : m.short || 0, share = m.tdc > 0 ? gap / m.tdc : 0;
+    out.financing = { s: gap <= 0 ? "pass" : share <= gapMost ? "condition" : "fail", gap, share,
+      why: gap <= 0 ? (m.rent ? "the permanent loan pays off construction" : "sales pay off the construction loan") : m.rent ? "investors add cash at payoff" : "sales fall short of the loan" };
+    out.resilience = { s: s.bad.profit >= 0 ? "pass" : s.bad.margin >= -near ? "condition" : "fail", bad: s.bad.margin,
+      why: s.bad.profit >= 0 ? "still makes money if things go badly" : s.bad.margin >= -near ? "about breaks even if things go badly" : "loses money if things go badly" };
+    const ev = sc.tenure === "rent" ? b.evidenceKind : b.evidence != null ? "sales" : null;
+    return Object.assign(out, { evidence: ev, tuned: costTune(sc.type, ctx).id });
+  }
   // Every design worth trying on this lot, scored with the reader's numbers. locks: { units, park, tenure, type }:
   // a locked choice holds for every candidate. Returns all scored candidates, best first; the card picks from them.
   function search(sc0, ctx, locks = {}) {
@@ -1091,7 +1124,7 @@
     };
   }
 
-  const E = { levyOf, hasProg: has, mix, groups, newRatio, costTune, tuned, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
+  const E = { levyOf, assess, LEVEL, hasProg: has, mix, groups, newRatio, costTune, tuned, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
   if (typeof module !== "undefined" && module.exports) module.exports = E;
   else root.ProFormaEngine = E;
 })(this);

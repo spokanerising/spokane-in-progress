@@ -179,12 +179,15 @@
    "state": "implemented",
    "basis": "scenario",
    "evidence": [
-    "assume.build"
+    "assume.build",
+    "tune.cost.small",
+    "tune.cost.large"
    ],
    "prs": [
-    349
+    349,
+    367
    ],
-   "gap": "Every unit cost is a placeholder reconciled to a $/sq. ft. reference; no Spokane bid evidence."
+   "gap": "Placeholders, scaled as a whole by the tuning factor (tune.cost.*, a proxy fitted so the median project that went ahead breaks even); not calibrated until checked against Spokane bids or operating statements."
   },
   {
    "items": "E46-50",
@@ -253,12 +256,15 @@
    "state": "implemented",
    "basis": "scenario",
    "evidence": [
-    "assume.operations"
+    "assume.operations",
+    "tune.cost.small",
+    "tune.cost.large"
    ],
    "prs": [
-    348
+    348,
+    367
    ],
-   "gap": "Every line is a placeholder; not reconciled to any Spokane benchmark."
+   "gap": "Placeholders, scaled as a whole by the tuning factor (tune.cost.*, a proxy fitted so the median project that went ahead breaks even); not calibrated until checked against Spokane bids or operating statements."
   },
   {
    "items": "G71-75",

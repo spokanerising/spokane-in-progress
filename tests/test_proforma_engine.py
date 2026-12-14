@@ -509,7 +509,7 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
     check(a.id === `rent.${b}` && (b === 1 || b === 2 ? a.kind === "uw" : a.kind === "proxy"), `${b} beds: ${a.kind}, ${a.id}`);
   }
   const sc = E.settle({ type: "walk", tenure: "rent", prog: "market", size: 760, units: 12, floors: 3, ov: {}, park: { per: null, count: null, where: "surface" } }, withEv);
-  const rentsOnly = { snap: E.snapshot({ proforma: RAW, market: L.market, uw: UW, evidence: { version: 1, items: Object.fromEntries(Object.entries(EV.items).filter(([k]) => !k.startsWith("time."))) } }, "2026-12-14"), site };
+  const rentsOnly = { snap: E.snapshot({ proforma: RAW, market: L.market, uw: UW, evidence: { version: 1, items: Object.fromEntries(Object.entries(EV.items).filter(([k]) => !k.startsWith("time.") && !k.startsWith("tune."))) } }, "2026-12-14"), site };
   check(close(E.evaluate(sc, rentsOnly).margin, E.evaluate(sc, noEv).margin, 1e-9), "rents: the same margin with or without the evidence file");
   // Construction months: Spokane's own medians where a type matches what was measured; placeholders elsewhere.
   const T = (id) => RAW.types.find((t) => t.id === id);
@@ -540,16 +540,29 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   const mineNew = Object.assign({}, sc, { ov: { rentBy: { 1: 1500 } } });
   check(E.groups(mineNew, withNew)[1].rent === 1500, "a reader's own rent is never stepped up");
   // Tuned to what got built (Anthony, Dec 14): one factor on building, design and operating costs, from the backtest.
-  const tk = `tune.cost.${E.COST_EV[sc.type]}`, tEv = (it) => ({ snap: E.snapshot({ proforma: RAW, market: L.market, uw: UW, evidence: { version: 1, items: Object.assign({}, EV.items, { [tk]: it }) } }, "2026-12-14"), site });
-  const t0 = E.assumptions(sc, withEv), tOn = tEv({ status: "proxy", value: 0.75, n: 9 }), t1 = E.assumptions(sc, tOn);
-  check(E.costTune(sc.type, withEv).k === 1 && E.costTune(sc.type, withEv).id === null && (t0.opScale ?? 1) === 1, "no tuning without the evidence");
+  // The fixture evidence comes from the live performance file, which may carry tuning already: start from none.
+  const EVt = Object.fromEntries(Object.entries(EV.items).filter(([k]) => !k.startsWith("tune."))), tk = `tune.cost.${E.COST_EV[sc.type]}`;
+  const tEv = (it) => ({ snap: E.snapshot({ proforma: RAW, market: L.market, uw: UW, evidence: { version: 1, items: Object.assign({}, EVt, it ? { [tk]: it } : {}) } }, "2026-12-14"), site });
+  const tOff = tEv(null), t0 = E.assumptions(sc, tOff), tOn = tEv({ status: "proxy", value: 0.75, n: 9 }), t1 = E.assumptions(sc, tOn);
+  check(E.costTune(sc.type, tOff).k === 1 && E.costTune(sc.type, tOff).id === null && (t0.opScale ?? 1) === 1, "no tuning without the evidence");
   check(E.costTune(sc.type, tOn).id === tk && Math.abs(t1.cost - Math.round(t0.cost * 0.75)) <= 1 && Math.abs(t1.soft - t0.soft * 0.75) < 1e-9 && t1.opScale === 0.75, "tuning lowers building, design and operating costs together");
-  check(E.evaluate(sc, tOn).margin > E.evaluate(sc, withEv).margin, "and the margin rises");
+  check(E.evaluate(sc, tOn).margin > E.evaluate(sc, tOff).margin, "and the margin rises");
   check(E.costTune(sc.type, tEv({ status: "unsupported", value: 0.75 })).k === 1 && E.costTune(sc.type, tEv({ status: "proxy", value: 0.3 })).k === 1, "unsupported or implausible: no tuning");
   const mineCost = Object.assign({}, sc, { ov: Object.assign({}, sc.ov, { cost: 300 }) });
   check(E.assumptions(mineCost, tOn).cost === 300, "a reader's own building cost wins over the tuning");
   const tw = E.tuned(t0, 0.8);
   check(tw.cost === t0.cost * 0.8 && tw.opScale === 0.8, "tuned(): the overrides the backtest scores with");
+  // Five separate assessments (step 7): each pass, condition or fail with a reason; never one blended score.
+  const A = E.assess(sc, withNew), lv = ["pass", "condition", "fail"];
+  check(["fit", "return", "market", "financing", "resilience"].every((k) => lv.includes(A[k].s) && A[k].why), `five assessments: ${JSON.stringify(A)}`);
+  const m0 = E.evaluate(sc, withNew), s0 = E.stress(sc, withNew);
+  check((A.return.s === "pass") === (m0.margin >= m0.a.margin) && (A.resilience.s === "pass") === (s0.bad.profit >= 0), "return and resilience follow the margin and the stress test");
+  check(A.fit.s === "pass" && A.evidence === E.rentBenchmark(sc, withNew).kind, "a rental that fits passes fit; evidence confidence kept beside the checks");
+  const rich = Object.assign({}, sc, { ov: Object.assign({}, sc.ov, { cost: 60 }) }), AR = E.assess(rich, withNew);
+  check(AR.return.s === "pass" && AR.market.s === "pass" && AR.financing.s === "pass", `cheap to build: return, market and financing pass: ${JSON.stringify(AR)}`);
+  const poor = Object.assign({}, sc, { ov: Object.assign({}, sc.ov, { cost: 900 }) }), AP = E.assess(poor, withNew);
+  check(AP.return.s === "fail" && AP.resilience.s === "fail" && AP.market.s === "fail", "far too costly: return, resilience and market fail");
+  check(E.LEVEL.pass > E.LEVEL.condition && E.LEVEL.condition > E.LEVEL.fail, "levels order pass > condition > fail");
 }
 
 // Issue 336, Dec 14 review: two regressions on 817 S Perry (Test my building, Townhomes, Rent, 40 homes of 1,800 sq. ft.,
@@ -672,7 +685,7 @@ with tempfile.TemporaryDirectory() as d:
     open(path, "w").write(JS)
     fx = lambda n: os.path.join(HERE, "fixtures", n)
     evp = os.path.join(d, "evidence.json")   # evidence.py's file, built from the same fixtures
-    json.dump(evidence.build(date(2026, 12, 14), dict(uw=fx("uw-rents.json"), sales=fx("sales.json"), buyers=fx("buyers.json"), forecast=fx("forecast.json"))), open(evp, "w"))
+    json.dump(evidence.build(date(2026, 12, 14), dict(uw=fx("uw-rents.json"), sales=fx("sales.json"), buyers=fx("buyers.json"), forecast=fx("forecast.json"), performance=fx("no-performance.json"))), open(evp, "w"))   # untuned: not the live backtest
     r = subprocess.run(["node", path, ENGINE, GOLDEN, DATA, fx("uw-rents.json"), fx("sales.json"), fx("buyers.json"), evp], capture_output=True, text=True)
 if r.returncode:
     raise AssertionError(r.stderr)
