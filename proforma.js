@@ -275,7 +275,7 @@
   function costBar(m) {
     const need = m.tdc * (1 + m.a.margin), top = Math.max(need, m.worth) * 1.04;
     const w = (v) => `${(Math.max(0, v) / top * 100).toFixed(2)}%`;
-    const segs = [["land", m.land, "Land"], ["hard", m.hard, "Building"], ...(m.park ? [["park", m.park, "Parking"]] : []), ["soft", m.soft + m.fees, "Design and fees"], ["fin", m.interest + m.holding, "Interest"], ["profit", need - m.tdc, "Profit needed"]];
+    const segs = [["land", m.land, "Land"], ["hard", m.hard, "Building"], ...(m.park ? [["park", m.park, "Parking"]] : []), ["soft", m.soft + m.fees, "Design, fees and tax"], ["fin", m.interest + m.holding, "Interest"], ["profit", need - m.tdc, "Profit needed"]];
     const right = m.worth / top > 0.55;
     return `<figure class="pf__cb">
       <div class="pf__cbbar" role="img" aria-label="Costs of ${usd(m.tdc)} plus ${usd(need - m.tdc)} of profit needed, against ${m.rent ? "a value" : "sales"} of ${usd(m.worth)}">${segs.map(([c, v, l]) => `<i class="pf__seg pf__seg--${c}" style="width:${w(v)}" title="${l}: ${usd(v)}"></i>`).join("")}
@@ -524,7 +524,7 @@
   const FIELDS = [
     ["The site", [["units", "Homes", "", 1, "site"], ["size", "Average home", "sq. ft.", 10, "site"], ["floors", "Floors", "", 1, "site"], ["land", "Land price", "$", 1000, "land"]]],
     ["Building costs", [["cost", "Building cost", "$ a sq. ft.", 1, "cost"], ["soft", "Design, engineering, and legal", "% of building", 0.5, "soft"],
-      ["permits", "Building permit and plan review", "$", 100, "permits"], ["tif", "Traffic impact fees", "$", 100, "tif"], ["hookups", "Water and sewer hookups", "$", 100, "gfc"]]],
+      ["salesTax", "Sales tax on construction", "%", 0.1, "salestax"], ["permits", "Building permit and plan review", "$", 100, "permits"], ["tif", "Traffic impact fees", "$", 100, "tif"], ["hookups", "Water and sewer hookups", "$", 100, "gfc"]]],
     ["Income", [["rentHome", "Rent", "$ a month a home", 5, "rent", "rent"], ["vac", "Vacancy", "%", 0.5, "vac", "rent"], ["opex", "Upkeep, insurance, management", "$ a home a year", 50, "opex", "rent"],
       ["tax", "Property tax", "% of value", 0.01, "tax", "rent"], ["cap", "Cap rate", "%", 0.05, "cap", "rent"], ["saleHome", "Sale price", "$ a home", 1000, "sale", "sell"], ["sellCost", "Selling costs", "%", 0.5, "sellcost", "sell"]]],
     ["Parking", [["parkSurface", "A surface space", "$", 100, "parkSurface"], ["parkInside", "A space in a garage in the building", "$", 100, "parkInside"], ["parkUnder", "An underground space", "$", 100, "parkUnder"],
@@ -536,7 +536,7 @@
     ["Timeline and return", [["predev", "Design and permits", "months", 1, "predev"], ["build", "Construction", "months", 1, "time"], ["lease", "Lease-up or sales", "months", 1, "lease"],
       ["hold", "Sell after", "years", 1, "hold", "rent"], ["growth", "Rent growth", "% a year", 0.1, "growth", "rent"], ["exit", "Cap rate rise by the sale", "points", 0.05, "exit", "rent"], ["margin", "Profit needed", "% of cost", 0.5, "margin"]]],
   ];
-  const isPct = (k) => ["soft", "vac", "tax", "cap", "sellCost", "ltc", "rate", "perm", "growth", "exit", "margin"].includes(k);
+  const isPct = (k) => ["salesTax", "soft", "vac", "tax", "cap", "sellCost", "ltc", "rate", "perm", "growth", "exit", "margin"].includes(k);
   function advHtml() {
     settle();
     const b = bounds(), d = defaults(), a = A(), m = model(), rent = m.rent;

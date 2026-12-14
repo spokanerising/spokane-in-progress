@@ -78,7 +78,7 @@
   "opexSmall": 4200,
   "opexLarge": 5800,
   "tax": 0.00966,
-  "sellCost": 0.06,
+  "sellCost": 0.045,
   "ltc": 0.65,
   "cap": 0.06,
   "exit": 0.0025,
@@ -345,7 +345,11 @@
   ],
   "sellcost": [
    "U.S.",
-   "Agent and closing costs"
+   "Agent and closing costs; the excise tax on each sale is counted separately, at the state's graduated rates plus Spokane's 0.5%"
+  ],
+  "salestax": [
+   "Spokane",
+   "City of Spokane combined sales tax, 9.1% (9.2% from Jan. 1, 2027); a speculative builder pays it on the whole construction contract (Wash. Dept. of Revenue)"
   ],
   "predev": [
    "est",
@@ -479,5 +483,21 @@
   "price": 0.05,
   "months": 3,
   "near": 0.05
+ },
+ "taxes": {
+  "_about": "Issue 320, step F. Sales tax: a speculative builder pays retail sales tax on the whole construction contract (dor.wa.gov, speculative building); City of Spokane combined rate, by the date construction is half done. Real estate excise tax: paid on each sale instead, at the state's graduated rates (RCW 82.45.060; thresholds reset Jan. 1, 2027) plus Spokane's local 0.5% (DOR 84-0013, May 2026). Building-cost benchmarks are taken as before tax.",
+  "sales": [
+   { "from": "2025-04-01", "rate": 0.091 },
+   { "from": "2027-01-01", "rate": 0.092 }
+  ],
+  "reet": [
+   { "from": "2023-01-01", "brackets": [[525000, 0.011], [1525000, 0.0128], [3025000, 0.0275], [null, 0.03]] },
+   { "from": "2027-01-01", "brackets": [[551000, 0.011], [1551000, 0.0128], [3051000, 0.0275], [null, 0.03]] }
+  ],
+  "reetLocal": 0.005
+ },
+ "mfte": {
+  "_about": "Spokane MFTE details (my.spokanecity.org, multi-family tax exemption): 12-year set-asides are whole homes (25% for 4-11 homes, 30% for 12 or more, rounded up); the exemption starts Jan. 1 after the final certificate is recorded; land stays taxed; $1,000 conditional contract plus $2,000 final certificate per parcel.",
+  "fees": 3000
  }
 }

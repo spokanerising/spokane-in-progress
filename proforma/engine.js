@@ -166,6 +166,7 @@
       hold: d.hold, growth: R && R.five != null ? Math.round(R.five * 1000) / 1000 : d.growth, margin: d.margin,
       ...(D.parking ? { parkSurface: D.parking.surface, parkInside: D.parking.inside, parkUnder: D.parking.under, parkPad: D.parking.pad,
         parkGarage: D.parking.garagePerSqFt, parkFee: D.parking.fee, parkSale: D.parking.sale } : {}),
+      ...(D.taxes ? { salesTax: rateOn(D.taxes.sales, addMonths(ctx.snap.today || D.taxes.sales[0].from, t.predev + Math.round(t.build / 2))) } : {}),
       ...(D.condo ? { condoSetup: D.condo.setupFixed + D.condo.setupPerHome * u, enclosure: D.condo.enclosureFixed + D.condo.enclosurePerHome * u, quote: 0 } : {}),
     };
   }
@@ -273,6 +274,16 @@
     out.enclosureWhy = ex ? `Not required: ${ex} (RCW 64.55.010)` : "Required: enclosure design documents and inspection by a qualified inspector (RCW 64.55)";
     return out;
   }
+  // ---- Washington taxes (issue 320, step F): sales tax on construction, and real estate excise tax on sales -------
+  // A speculative builder pays retail sales tax on the whole construction contract (DOR, speculative building); the
+  // sale of the finished homes pays real estate excise tax instead: the state's graduated rates plus Spokane's 0.5%.
+  const rateOn = (table, iso) => (table.filter((r) => r.from <= iso).pop() || table[0]).rate;
+  function reet(price, iso, T) {
+    const st = T.reet.filter((r) => r.from <= iso).pop() || T.reet[0];
+    let tax = 0, lo = 0;
+    for (const [hi, r] of st.brackets) { const top = hi == null ? Infinity : hi; if (price > lo) tax += (Math.min(price, top) - lo) * r; lo = top; }
+    return tax + price * T.reetLocal;
+  }
   const addMonths = (iso, m) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCMonth(d.getUTCMonth() + m); return d.toISOString().slice(0, 10); };
   function rules(sc, ctx, months) {
     const K = ctx.snap.D.condo;
@@ -299,10 +310,13 @@
     const land = a.land, P0 = Math.max(1, Math.round(a.predev)), C = Math.max(1, Math.round(a.build) + underM), L = Math.max(1, Math.round(a.lease));
     const wa = rules(sc, ctx, P0 + C), condo = wa && wa.warranty != null;
     const legal = (condo ? a.condoSetup || 0 : 0) + (wa && wa.enclosure ? a.enclosure || 0 : 0) + (a.quote || 0);   // quote: a warranty or liability insurance quote, if the reader has one
-    const hard = gfa * a.cost, soft = (hard + park) * a.soft, fees = a.tif + a.hookups + a.permits + legal;
+    const T = D.taxes, M = D.mfte, mfteFee = M && (sc.prog === "mfte12" || sc.prog === "mfte8") ? M.fees : 0;
+    const hard = gfa * a.cost, soft = (hard + park) * a.soft, stax = T ? (hard + park) * (a.salesTax || 0) : 0;
+    const fees = a.tif + a.hookups + a.permits + legal + mfteFee + stax;   // stax: sales tax on the construction contract
     const holdYrs = Math.max(1, Math.round(a.hold));
     const mfteYrs = sc.prog === "mfte12" ? 12 : sc.prog === "mfte8" ? 8 : 0;
-    const afford = sc.prog === "lihtc" ? 1 : sc.prog === "mfte12" ? (units >= 12 ? 0.3 : 0.25) : 0;
+    const share = sc.prog === "lihtc" ? 1 : sc.prog === "mfte12" ? (units >= 12 ? 0.3 : 0.25) : 0;
+    const afford = M && sc.prog === "mfte12" ? Math.ceil(share * units - 1e-9) / units : share;   // MFTE set-asides are whole homes
     const capRent = (sc.prog === "lihtc" ? D.affordableRentPerSqFt.lihtc60 : D.affordableRentPerSqFt.mfte80) * sc.size;
     const rentHome = a.rentHome * (1 - afford) + Math.min(a.rentHome, capRent) * afford;
     const budget = land + hard + park + soft + fees;
@@ -320,7 +334,12 @@
       noiEx = pre - land * a.tax;                      // MFTE: only the land is taxed
       value = noiFull / a.cap + (mfteYrs ? (noiEx - noiFull) * (1 - Math.pow(1.07, -mfteYrs)) / 0.07 : 0);
       if (sc.prog === "lihtc") credits = (hard + soft) * 0.9 * (ctx.site.qct ? 1.3 : 1) * 0.04 * 10 * 0.85;
-    } else sales = units * (a.saleHome + (pk.have ? a.parkSale || 0 : 0)) * (1 - a.sellCost);
+    } else {
+      const price = a.saleHome + (pk.have ? a.parkSale || 0 : 0);
+      sales = units * (price * (1 - a.sellCost) - (T ? reet(price, addMonths(ctx.snap.today || T.reet[0].from, P0 + C + L), T) : 0));   // each closing pays its own excise tax
+    }
+    // MFTE starts the January after the final certificate is recorded (at completion), and runs 8 or 12 years from then.
+    const exFrom = M && ctx.snap.today ? done + 12 - new Date(`${addMonths(ctx.snap.today, done)}T12:00:00Z`).getUTCMonth() : null;
     let eqIn = 0, loan = 0, interest = 0, holding = 0, cost = 0, peakLoan = 0, short = 0;
     const flows = new Array(months + 1).fill(0);
     const put = (m, v) => { eqIn += v; flows[m] -= v; };   // investors pay
@@ -336,7 +355,8 @@
       put(m, need - fromLoan); loan += fromLoan;
       if (rent && m > done) {
         const yrs = (m - done - L) / 12, grow = Math.pow(1 + a.growth, Math.max(0, yrs));
-        const n = (mfteYrs && yrs < mfteYrs ? noiEx : noiFull) * grow * Math.min(1, (m - done) / L) / 12;
+        const ex = mfteYrs && (exFrom != null ? m >= exFrom && m < exFrom + mfteYrs * 12 : yrs < mfteYrs);
+        const n = (ex ? noiEx : noiFull) * grow * Math.min(1, (m - done) / L) / 12;
         if (m > done + L) flows[m] += n;
         else if (n < 0) put(m, -n);
         else { const pay = Math.min(loan, n); loan -= pay; flows[m] += n - pay; }
@@ -345,12 +365,15 @@
       if (!rent && m > done) { const s = sales / L, pay = Math.min(loan, s); loan -= pay; flows[m] += s - pay; }
       peakLoan = Math.max(peakLoan, loan);
     }
-    if (rent) flows[months] += noiFull * Math.pow(1 + a.growth, holdYrs) / (a.cap + a.exit) * 0.98 - loan;
+    if (rent) {
+      const exit = noiFull * Math.pow(1 + a.growth, holdYrs) / (a.cap + a.exit);
+      flows[months] += exit * 0.98 - (T ? reet(exit, addMonths(ctx.snap.today || T.reet[0].from, months), T) : 0) - loan;
+    }
     else if (loan > 0) { short = loan; put(months, loan); loan = 0; }   // sales fell short of the loan: investors pay off the rest
     const tdc = budget + interest + holding, worth = rent ? value + credits : sales, profit = worth - tdc;
     const back = flows.reduce((s, f, i) => s + (f > 0 || i > done + L ? f : 0), 0);
     return {
-      t, a, rent, units, gfa, used: gfa / (ctx.site.P.floorAreaSqFt || 1), hard, park, pk, wa, legal, soft, fees, land, interest, holding, tdc, value, sales, credits, worth,
+      t, a, rent, units, gfa, used: gfa / (ctx.site.P.floorAreaSqFt || 1), hard, park, pk, wa, legal, stax, setAside: Math.round(afford * units), exFrom, soft, fees, land, interest, holding, tdc, value, sales, credits, worth,
       noi: mfteYrs ? noiEx : noiFull, profit, margin: profit / tdc, yoc: (mfteYrs ? noiEx : noiFull) / tdc,
       P0, C, L, holdYrs, eqIn, back, mult: back / eqIn, irr: irr(flows), peakLoan, short,
     };
@@ -561,7 +584,7 @@
     };
   }
 
-  const E = { snapshot, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
+  const E = { snapshot, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
   if (typeof module !== "undefined" && module.exports) module.exports = E;
   else root.ProFormaEngine = E;
 })(this);
