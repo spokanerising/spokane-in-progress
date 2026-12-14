@@ -466,7 +466,102 @@
     return { rent: evaluate(rent, ctx), sell: ms, rentSc: rent, sellSc: sell, ceiling: ms.wa && ms.wa.warranty != null ? quoteCeiling(sell, ctx) : null };
   }
 
-  const E = { snapshot, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
+  // ---- Step E: stress cases, what flips the answer, and a wider search -------------------------------
+  // "Badly" and "well": the same tests for every design (data/proforma.json "stress"). Tests, not odds.
+  function stressOv(sc, ctx, dir) {
+    const K = ctx.snap.D.stress || { cost: 0.1, price: 0.05, months: 3 }, a = assumptions(sc, ctx), s = dir === "bad" ? 1 : -1;
+    return Object.assign({}, sc.ov, { cost: a.cost * (1 + s * K.cost), rentHome: a.rentHome * (1 - s * K.price), saleHome: a.saleHome * (1 - s * K.price),
+      build: Math.max(1, a.build + s * K.months), lease: Math.max(1, a.lease + s * K.months) });
+  }
+  const atOv = (sc, ov) => Object.assign({}, sc, { ov });
+  function stress(sc, ctx) {
+    return { bad: model(sc, ctx, assumptions(atOv(sc, stressOv(sc, ctx, "bad")), ctx)), good: model(sc, ctx, assumptions(atOv(sc, stressOv(sc, ctx, "good")), ctx)) };
+  }
+  // One word for the answer (Anthony, Dec 13: it mustn't always be "depends"):
+  //  meets: clears the target as expected, and still makes money if things go badly;
+  //  below: misses the target by more than a few points as expected (stress.near, 5 points);
+  //  depends: in between; needs: an option we can't price yet; short: its parking doesn't fit.
+  function verdict(sc, ctx, m, s) {
+    const goal = m.a.margin, near = (ctx.snap.D.stress || {}).near ?? 0.05;
+    if (m.pk && m.pk.short) return "short";
+    if (cond(sc)) return "needs";
+    if (m.margin >= goal && s.bad.profit >= 0) return "meets";
+    if (m.margin < goal - near) return "below";
+    return "depends";
+  }
+  // How far one number can move before the answer flips: building cost up (or down) and rent or sale price down (or up),
+  // as a share of today's figure, solved on the whole model. null when no change within ±60% flips it.
+  function flip(sc, ctx) {
+    const a = assumptions(sc, ctx), goal = a.margin, rent = sc.tenure === "rent", base = model(sc, ctx, a).margin >= goal;
+    const solve = (key) => {
+      const at = (f) => model(sc, ctx, Object.assign({}, a, { [key]: a[key] * (1 + f) })).margin >= goal;
+      const dir = (key === "cost") === base ? 1 : -1;   // costs up or prices down to fail; the reverse to pass
+      let lo = 0, hi = 0.6 * dir;
+      if (at(hi) === base) return null;
+      for (let i = 0; i < 50; i++) { const mid = (lo + hi) / 2; if (at(mid) === base) lo = mid; else hi = mid; }
+      return hi;
+    };
+    const rate = model(sc, ctx, Object.assign({}, a, { rate: a.rate + 0.01, perm: (a.perm || 0) + 0.01 })).margin;
+    return { meets: base, cost: solve("cost"), price: solve(rent ? "rentHome" : "saleHome"), rate };
+  }
+  // Every design worth trying on this lot, scored with the reader's numbers. locks: { units, park, tenure, type }:
+  // a locked choice holds for every candidate. Returns all scored candidates, best first; the card picks from them.
+  function search(sc0, ctx, locks = {}) {
+    const P = ctx.site.P, out = [], seen = new Set();
+    const push = (sc, t) => {
+      const key = JSON.stringify([sc.type, sc.tenure, sc.prog, sc.size, sc.floors, sc.units, sc.park]);
+      if (seen.has(key)) return;
+      seen.add(key);
+      if (progNo(PROGRAMS.find((g) => g.id === sc.prog), sc, ctx)) return;   // eligibility after sizing
+      if (locks.units && sc.units !== locks.units) return;
+      const m = model(sc, ctx, assumptions(sc, ctx));
+      out.push({ id: t.id, name: t.name, tenure: sc.tenure, prog: sc.prog, size: sc.size, units: sc.units, floors: sc.floors, margin: m.margin, profit: m.profit, tdc: m.tdc, worth: m.worth,
+        cond: cond(sc), short: m.pk.short, spaces: m.pk.have, where: m.pk.where, scenario: sc });
+    };
+    for (const t of ctx.snap.D.types) {
+      if (why(t, P) || (locks.type && t.id !== locks.type)) continue;
+      const ov = Object.assign({}, sc0.ov);
+      if (t.id !== sc0.type) FOLLOW.forEach((k) => delete ov[k]);
+      const top = Math.min(t.floors[1], zFloors(P));
+      let floors = [];
+      for (let f = t.floors[0]; f <= top; f++) floors.push(f);
+      if (floors.length > 6) floors = [...new Set([t.floors[0], t.floorsStart || t.floors[0], Math.round((t.floors[0] + top) / 2), top].filter((f) => f <= top))];
+      const parks = !locks.park && parkSet(sc0) && t.id !== "town" ? ["surface", "inside", "under"].map((w) => Object.assign(carryPark(sc0.park, t.id), { where: w }))
+        : !locks.park && t.id === "town" ? ["none", "pad", "garage1"].map((w) => ({ where: w })) : [carryPark(sc0.park, t.id)];
+      for (const tenure of locks.tenure ? [locks.tenure] : ["rent", "sell"]) for (const prog of ["market", "mfte12", "mfte8", "lihtc"]) {
+        if (tenure === "sell" && prog !== "market") continue;
+        for (const size of [t.size[0], t.size[2], t.size[1]]) for (const f of floors) for (const park of parks) {
+          const sc = settle({ type: t.id, tenure, prog, size, units: locks.units || 1e6, floors: f, ov, park }, ctx);
+          if (sc.floors !== f) continue;
+          push(sc, t);
+          if (tenure === "sell" && t.id !== "town" && sc.units > ctx.snap.D.condo?.maxUnits && f <= 4)   // the condo warranty line
+            push(settle(Object.assign({}, sc, { units: ctx.snap.D.condo.maxUnits }), ctx), t);
+          const k = parking(sc, ctx);
+          if (k.short && !locks.units) {   // the most homes whose parking fits
+            for (let u = sc.units - 1; u >= t.units[0]; u--) { const s2 = settle(Object.assign({}, sc, { units: u }), ctx); if (!parking(s2, ctx).short) { push(s2, t); break; } }
+          }
+        }
+      }
+    }
+    out.sort((x, y) => (!!x.short - !!y.short) || (!!x.cond - !!y.cond) || y.margin - x.margin);
+    return out;
+  }
+  // The card's answer from a search: the best we can price; a runner-up (the same kind of building, done another way);
+  // something different (another type or tenure); and the best option we can't price yet, if it looks better.
+  function pick(list) {
+    const ok = list.filter((o) => !o.short && !o.cond), best = ok[0] || list[0];
+    if (!best) return null;
+    const same = (o) => o.id === best.id && o.tenure === best.tenure;
+    return {
+      best,
+      runner: ok.find((o) => o !== best && same(o) && (o.size !== best.size || o.floors !== best.floors || o.where !== best.where || o.prog !== best.prog)) || null,
+      other: ok.find((o) => !same(o)) || null,
+      cond: list.find((o) => o.cond && !o.short && o.margin > best.margin) || null,
+      tested: list.length,
+    };
+  }
+
+  const E = { snapshot, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
   if (typeof module !== "undefined" && module.exports) module.exports = E;
   else root.ProFormaEngine = E;
 })(this);

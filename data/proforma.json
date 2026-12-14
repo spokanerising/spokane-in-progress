@@ -472,5 +472,12 @@
   "setupPerHome": 1500,
   "enclosureFixed": 30000,
   "enclosurePerHome": 2500
+ },
+ "stress": {
+  "_about": "Issue 320, step E: the same 'badly' and 'well' tests for every design. Badly: building cost up, rent or sale prices down, construction and lease-up or sales slower; well: the reverse. Tests, not odds. 'near': within this many points of the target as expected counts as 'Depends on assumptions'; further below is 'Below target'.",
+  "cost": 0.1,
+  "price": 0.05,
+  "months": 3,
+  "near": 0.05
  }
 }

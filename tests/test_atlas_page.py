@@ -75,12 +75,16 @@ with sync_playwright() as pw:
         over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
         check(over <= 1, f"{width}px: scrolls sideways by {over}px")
         check("development atlas" in card.lower() and "beta" in card.lower(), f"{width}px: the Development Atlas, labeled beta")
-        # The pro forma (proforma.js, issue 314): Does it pencil?
-        pg.wait_for_selector(".pf__tabs [data-tab=p]")
+        # The pro forma (proforma.js, issue 314; tabs from issue 320, step E): Find what pencils, then Test my building.
+        pg.wait_for_selector(".pf__tabs [data-tab=f]")
+        pg.click(".pf__tabs [data-tab=f]")
+        pg.wait_for_selector(".pf__ans")
+        fnd = pg.inner_text("#card .pf")
+        check("Best fit" in pg.text_content(".pf__ans") and "designs tested" in fnd and "What would change it" in fnd, f"{width}px: Find what pencils: a best fit, how many were tested, and what would change it")
         pg.click(".pf__tabs [data-tab=p]")
         pg.wait_for_selector(".pf__verdict")
         pen = pg.inner_text("#card .pf").lower()
-        check(("most likely to pencil" in pen or "closest to penciling" in pen or "might pencil" in pen) and ("pencils" in pen or "doesn’t pencil" in pen), f"{width}px: a recommendation and a verdict")
+        check(any(w in pg.text_content(".pf__verdict").lower() for w in ("meets the target", "depends on assumptions", "below target", "needs more information", "can’t be built")), f"{width}px: a verdict in one of the five words")
         check(not re.search(r"\$\d+k\b", pen), f"{width}px: dollars spelled out, house style")
         check(pg.locator(".pf__zoning").is_hidden(), f"{width}px: the zoning tab hides")
         s = pg.evaluate("ProForma._state().st")
@@ -106,13 +110,15 @@ with sync_playwright() as pw:
         # A margin the reader sets stays put and drives the recommendation (his "lock" ask).
         pg.evaluate("document.querySelector('#pf-sl-margin').value = 0.1; document.querySelector('#pf-sl-margin').dispatchEvent(new Event('change'))")
         pg.wait_for_selector(".pf__undo[data-reset=margin]")
-        rec = pg.inner_text(".pf__rec")
-        check(pg.evaluate("ProForma._state().best()[0].margin") >= 0.1 and "short of" not in rec or "your 10%" in rec, f"{width}px: the recommendation uses your margin: {rec}")
+        pg.click(".pf__tabs [data-tab=f]")
+        pg.wait_for_selector(".pf__ans")
+        check("a 10% target" in pg.inner_text(".pf__q") and abs(pg.evaluate("ProForma._state().found().best.scenario.ov.margin") - 0.1) < 1e-9, f"{width}px: the search uses your margin")
+        pg.click(".pf__tabs [data-tab=p]")
         pg.locator(".pf__chip").first.click()
         check(abs(pg.evaluate("ProForma._state().model().a.margin") - 0.1) < 1e-9, f"{width}px: your margin stays when the building changes")
         pg.click(".pf__undo[data-reset=margin]")
-        # Your numbers: a typed number is marked as the reader's and can be undone.
-        pg.click(".pf__tabs [data-tab=a]")
+        # See the math (Your numbers): a typed number is marked as the reader's and can be undone.
+        pg.click(".pf__acts [data-tab-go=a]")
         adv = pg.inner_text("#card .pf")
         check(("ZIP code 99203" in adv) and ("New York Fed" in adv) and ("South" in adv), f"{width}px: Your numbers names the ZIP code, live rates, and fee area")
         pg.fill("#pf-cost", "400")
@@ -172,11 +178,10 @@ with sync_playwright() as pw:
 
     # Issue 320, step A: the recommendation, "Show it", and the card agree, with the reader's own land price.
     # 817 S Perry St (b2318) is the lot where a $3 million land price left the old pick at 33% while the card fell to 3%.
-    PICK = """(i) => { const S = ProForma._state(), o = S.best()[i];
-      document.querySelector('.pf__recmore') && (document.querySelector('.pf__recmore').open = true);
-      const el = document.querySelector(`[data-try="${i}"]`);
-      if (el) el.click(); else if (i || !document.querySelector('.pf__recon')) return [o, null];   // "Shown below": already showing
-      const m = ProForma._state().model(); return [o, m.margin]; }"""
+    # Step E: the search's picks; "Show it" loads exactly the scenario that was scored.
+    PICK = """(k) => { document.querySelector('.pf__tabs [data-tab=f]').click(); const r = ProForma._state().found(), o = r && r[k];
+      if (!o) return [null, null];
+      document.querySelector(`[data-show="${k}"]`).click(); return [o, ProForma._state().model().margin]; }"""
     LOAN = """() => { const m = ProForma._state().model(); return [m.peakLoan, m.a.ltc * m.tdc, m.short, m.rent]; }"""
     for lot_id in ("b2318", "b2418"):
         q = recs[lot_id]["ring"][0]
@@ -190,11 +195,13 @@ with sync_playwright() as pw:
         pg.click(".pf__tabs [data-tab=p]")
         pg.wait_for_selector(".pf__verdict")
         opts = pg.evaluate("ProForma._state().best()")
-        conds = [bool(o["cond"]) for o in opts]
+        conds = [bool(o["cond"]) for o in opts if not o["short"]]   # options that can't park what's asked come last (step C)
         check(conds == sorted(conds), f"{lot_id}: options we can price come before condos and tax credits: {conds}")
         check(not opts[0]["cond"] or all(conds), f"{lot_id}: never recommends an unpriced condo over a priced option")
-        for i in range(min(5, len(opts))):   # every option's score is what "Show it" then shows
+        for i in ("best", "runner", "other", "cond"):   # every pick's score is what "Show it" then shows
             o, shown = pg.evaluate(PICK, i)
+            if o is None:
+                continue
             check(abs(o["margin"] - shown) < 1e-9, f"{lot_id}: option {i} ({o['id']} {o['tenure']} {o['prog']}) ranks at {o['margin']:.4f}, shows {shown:.4f}")
             peak, cap_, short, rent = pg.evaluate(LOAN)
             check(peak <= cap_ + 1, f"{lot_id}: option {i}: the loan ({peak:,.0f}) stays within its share of cost ({cap_:,.0f})")
@@ -203,20 +210,20 @@ with sync_playwright() as pw:
                 m1 = pg.evaluate("(() => { const S = ProForma._state(); S.st.ov.perm = 0.001; const a = S.model().margin; S.st.ov.perm = 0.2; const b = S.model().margin; delete S.st.ov.perm; return [a, b]; })()")
                 check(abs(m1[0] - m1[1]) < 1e-12, f"{lot_id}: a sale ignores the long-term rate: {m1}")
         if lot_id == "b2318":
-            pg.evaluate(PICK, 0)
-            before = pg.evaluate("ProForma._state().best()[0].margin")
-            pg.click(".pf__tabs [data-tab=a]")
+            pg.evaluate(PICK, "best")
+            before = pg.evaluate("ProForma._state().found().best.margin")
+            pg.click(".pf__acts [data-tab-go=a]")
             pg.fill("#pf-land", "3000000")
             pg.press("#pf-land", "Tab")
             pg.wait_for_selector(".pf__tier--mine")
-            pg.click(".pf__tabs [data-tab=p]")
-            top = pg.evaluate("ProForma._state().best()[0]")
+            pg.click(".pf__tabs [data-tab=f]")
+            top = pg.evaluate("ProForma._state().found().best")
             check(top["margin"] < before - 0.05, f"Perry: a $3 million land price lowers the pick ({before:.3f} to {top['margin']:.3f})")
-            o, shown = pg.evaluate(PICK, 0)
+            rec = pg.inner_text(".pf__ans")
+            check(f"{top['margin'] * 100:.1f}%" in rec, f"Perry: the pick says {top['margin']:.3f}: {rec[:300]}")
+            o, shown = pg.evaluate(PICK, "best")
             check(abs(o["margin"] - shown) < 1e-9, f"Perry: the pick and the card agree at $3 million ({o['margin']:.4f}, {shown:.4f})")
             check(pg.evaluate("ProForma._state().model().a.land") == 3000000, "Perry: your land price stays after Show it")
-            rec = pg.inner_text(".pf__rec")
-            check(f"{round(o['margin'] * 100)}% profit on cost" in rec or f"{o['margin'] * 100:.1f}% profit on cost" in rec, f"Perry: the pick says {o['margin']:.3f}: {rec}")
         check(not problems, f"{lot_id}: {problems}")
         pg.close()
 
@@ -247,7 +254,8 @@ with sync_playwright() as pw:
         check(pg.evaluate("ProForma._state().model().margin") > m0 and pg.locator(".pf__undo[data-reset=parkFee]").count() == 1, f"{width}px: a higher fee raises profit, and can be undone")
         opts = pg.evaluate("ProForma._state().best()")
         check(all(o["scenario"]["park"] for o in opts), f"{width}px: your parking carries to every option")
-        o, shown = pg.evaluate(PICK, 0)
+        o, shown = pg.evaluate(PICK, "best")
+        pg.click(".pf__tabs [data-tab=p]")
         check(shown is None or abs(o["margin"] - shown) < 1e-9, f"{width}px: with parking, the pick still shows what it scored")
         # Ask for more than fits: the plan stays, and the card offers ways to get there.
         pg.click(".pf__chip[data-type=walk]")
@@ -296,6 +304,62 @@ with sync_playwright() as pw:
         check(not errs, f"{width}px parking: {errs}")
         pg.close()
 
+    # Issue 320, step E: Find what pencils with locks, what if, and pinned designs compared (with a CSV).
+    for width in (1280, 390):
+        pg = b.new_page(viewport={"width": width, "height": 900})
+        errs = []
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+        wire(pg, site)
+        pg.goto(SITE + f"/atlas.html?lot=b2318&ll={q[0]},{q[1]}")
+        pg.wait_for_function(READY, timeout=30000)
+        pg.wait_for_selector(".pf__tabs [data-tab=f]")
+        pg.click(".pf__tabs [data-tab=f]")
+        pg.wait_for_selector(".pf__ans")
+        pg.click("[data-lock=tenure]")
+        check("renting only" in pg.inner_text(".pf__q") and pg.evaluate("ProForma._state().found().best.tenure") == "rent", f"{width}px: locking rent holds for the best fit")
+        pg.click("[data-lock=tenure]")
+        pg.click("[data-lock=tenure]")
+        check(pg.evaluate("ProForma._state().locks.tenure") is None, f"{width}px: the lock cycles back to rent or sell")
+        if os.environ.get("SHOTS"):
+            pg.screenshot(path=f"/tmp/e-find-{width}.png", full_page=False); pg.locator("#card").screenshot(path=f"/tmp/e-findcard-{width}.png")
+        pg.click("[data-pin-opt=best]")
+        pg.wait_for_selector(".pf__cmp2")
+        check(pg.locator(".pf__cmp2 thead th").count() == 2, f"{width}px: one design pinned")
+        pg.click(".pf__back [data-tab-go]")
+        pg.click(".pf__tabs [data-tab=p]")
+        pg.wait_for_selector("[data-wi=cost]")
+        m0 = pg.evaluate("ProForma._state().model()")
+        pg.click("[data-wi=cost]")
+        pg.wait_for_selector(".pf__ba")
+        check("Costs rise 10%" in pg.text_content(".pf__ba") and "−" in pg.text_content(".pf__ba"), f"{width}px: what if costs rise: before and after")
+        if os.environ.get("SHOTS"):
+            pg.locator("#card").screenshot(path=f"/tmp/e-testcard-{width}.png")
+        pg.click("[data-wi-keep]")
+        check(abs(pg.evaluate("ProForma._state().st.ov.cost") - m0["a"]["cost"] * 1.1) < 1e-6, f"{width}px: keep this change sets your building cost")
+        pg.click(".pf__undo[data-reset=cost]")
+        pg.click(".pf__chip[data-type=town]")
+        pg.click("[data-pin]")
+        pg.wait_for_selector(".pf__cmp2")
+        check(pg.locator(".pf__cmp2 thead th").count() == 3, f"{width}px: two designs side by side")
+        if width == 1280:
+            cw = pg.evaluate("document.getElementById('card').getBoundingClientRect().width")
+            check(cw >= 900, f"compare opens wide: {cw}px")
+            with pg.expect_download() as dl:
+                pg.click("[data-csv]")
+            rows = open(dl.value.path()).read().strip().splitlines()
+            check(len(rows) == 3 and rows[0].startswith('"Design"'), f"the CSV has a header and both designs: {rows[:1]}")
+        if os.environ.get("SHOTS"):
+            pg.screenshot(path=f"/tmp/e-cmp-{width}.png")
+        p0 = pg.evaluate("ProForma._state().pins[0].sc")
+        pg.click("[data-load='0']")
+        s1 = pg.evaluate("ProForma._state().st")
+        check(all(s1[k] == p0[k] for k in ("type", "tenure", "units", "size", "floors")), f"{width}px: Load on the card brings back the first design")
+        over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+        check(over <= 1, f"{width}px: step E scrolls sideways by {over}px")
+        check(not errs, f"{width}px step E: {errs}")
+        pg.close()
+
     # Issue 320, step B: this week's rates and the city's fee map fail to load; the card still works, and says so.
     os.remove(os.path.join(site, "data", "rates.json"))
     os.remove(os.path.join(site, "layers", "impact-fees.geojson"))
@@ -305,8 +369,9 @@ with sync_playwright() as pw:
     wire(pg, site)
     pg.goto(SITE + LOT)
     pg.wait_for_function(READY, timeout=30000)
-    pg.wait_for_selector(".pf__tabs [data-tab=a]")
-    pg.click(".pf__tabs [data-tab=a]")
+    pg.wait_for_selector(".pf__tabs [data-tab=p]")
+    pg.click(".pf__tabs [data-tab=p]")
+    pg.click(".pf__acts [data-tab-go=a]")
     adv = pg.inner_text("#card .pf")
     check("rates didn’t load" in adv and "estimated from the lot’s location" in adv, f"missing files: the card says so: {adv[:400]}")
     check(pg.evaluate("ProForma._state().model().a.tif") > 0, "missing fee map: the fee is still charged")

@@ -4,6 +4,7 @@
 - "most it could pay for land" reruns the whole model and lands on the target
 - missing or stale data falls back and says so; a missing fee map never means a zero fee
 - Washington condo rules: warranty and enclosure tests, and the most a condo could pay for insurance (step D)
+- step E: the wider search and its locks, the bad and good tests, the verdict (all words occur), and what flips it
 - it never changes the scenario it is given."""
 import json, os, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -199,6 +200,44 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   check(tw.sell.wa.warranty === null && !tw.sell.wa.enclosure && tw.ceiling === null && tw.sell.legal === 0, "townhomes sold on their own lots: no condo warranty or enclosure costs");
   const early = E.rules(s12, { snap: Object.assign({}, snap, { today: "2026-01-01" }), site: ctx.site }, 1);
   check(early.warranty === "implied", `a 4-story condo created before June 11, 2026 gets the implied warranties: ${early.created}`);
+}
+
+// 9. Step E: the wider search, its locks, the bad and good tests, the verdict's four words, and what flips it.
+{
+  const snap = E.snapshot({ proforma: RAW, rates, market: null, benefits: null }, "2026-12-13");
+  const ctx = { snap, site: { P: { id: "x", fam: "cc", floors: 4, footprintSqFt: 6300, floorAreaSqFt: 25200, lotSqFt: 12000, landValue: 420000 }, mfte: "AHEA", qct: false, tif: "South", tifMapped: true, zip: null } };
+  // Rents as a Spokane ZIP would give them (this snapshot has no Zillow file), so the lot has designs on every side of the target.
+  const sc0 = E.settle({ type: "walk", tenure: "rent", prog: "market", size: 750, units: 24, floors: 3, ov: { rentHome: 2200 }, park: { per: 0.75, count: null, where: "surface" } }, ctx), keep = JSON.stringify(sc0);
+  const all = E.search(sc0, ctx, {}), locked = E.search(sc0, ctx, { park: true, tenure: "rent", units: 12 });
+  check(JSON.stringify(sc0) === keep, "search leaves the scenario alone");
+  check(all.length > locked.length && locked.length > 0, `the search tries more designs than any locked one: ${all.length} vs ${locked.length}`);
+  check(locked.every((o) => o.tenure === "rent" && o.units === 12 && (o.id === "town" || o.scenario.park.per === 0.75)), "locks hold for every candidate: rent, 12 homes, 0.75 a home");
+  check(all.some((o) => o.where === "inside") && all.some((o) => o.where === "under"), "unlocked parking tries a garage and underground");
+  check(all.some((o) => o.id === "walk" && o.floors === 3) && all.some((o) => o.id === "walk" && o.floors === 4), "it tries every floor count zoning allows");
+  for (const o of all.filter((_, i) => i % 7 === 0)) check(close(E.evaluate(o.scenario, ctx).margin, o.margin, 1e-12), `${o.id}/${o.tenure}/${o.floors}: scored as shown`);
+  const ord = all.map((o) => [!!o.short, !!o.cond]);
+  check(ord.every((x, i) => !i || x[0] > ord[i - 1][0] || (x[0] === ord[i - 1][0] && x[1] >= ord[i - 1][1])), "priced, buildable designs first");
+  const p = E.pick(all);
+  check(!p.best.short && !p.best.cond && p.best === all.find((o) => !o.short && !o.cond), "the best fit is the best priced design that fits");
+  check(!p.runner || (p.runner.id === p.best.id && p.runner.tenure === p.best.tenure && p.runner !== p.best), "the runner-up is the same kind of building, done another way");
+  check(!p.other || p.other.id !== p.best.id || p.other.tenure !== p.best.tenure, "something different is another type or tenure");
+  check(!p.cond || (p.cond.cond && p.cond.margin > p.best.margin), "an unpriced option is shown only when it looks better");
+  check(p.tested === all.length, "it says how many it tested");
+  // Bad and good: the same tests for every design, in the right direction.
+  const st = E.stress(sc0, ctx), m = E.evaluate(sc0, ctx);
+  check(st.bad.margin < m.margin && m.margin < st.good.margin, `badly < expected < well: ${st.bad.margin} ${m.margin} ${st.good.margin}`);
+  check(close(st.bad.a.cost, m.a.cost * 1.1, 1e-12) && close(st.bad.a.rentHome, m.a.rentHome * 0.95, 1e-12) && st.bad.C === m.C + 3, "badly: costs 10% higher, rents 5% lower, 3 months slower");
+  // The verdict's words all occur (Anthony: it mustn't always be "depends").
+  const words = new Set(all.map((o) => E.verdict(o.scenario, ctx, E.evaluate(o.scenario, ctx), E.stress(o.scenario, ctx))));
+  check(["meets", "depends", "below", "needs", "short"].every((w) => words.has(w)), `every verdict occurs on one lot: ${[...words]}`);
+  const vOf = (ov) => { const s = Object.assign({}, sc0, { ov: Object.assign({}, sc0.ov, ov) }); const mm = E.evaluate(s, ctx); return E.verdict(s, ctx, mm, E.stress(s, ctx)); };
+  check(vOf({ cost: 110 }) === "meets" && vOf({ cost: 400 }) === "below", "cheap to build meets; very dear falls below");
+  // What flips it: put the change back in and the answer lands on the target.
+  const f = E.flip(sc0, ctx), goal = m.a.margin;
+  check(f.cost != null && close(E.evaluate(Object.assign({}, sc0, { ov: Object.assign({}, sc0.ov, { cost: m.a.cost * (1 + f.cost) }) }), ctx).margin, goal, 2e-3), `costs ${f.cost > 0 ? "up" : "down"} ${(f.cost * 100).toFixed(1)}% lands on ${goal}`);
+  check(f.price != null && close(E.evaluate(Object.assign({}, sc0, { ov: { rentHome: m.a.rentHome * (1 + f.price) } }), ctx).margin, goal, 2e-3), `rents ${(f.price * 100).toFixed(1)}% lands on ${goal}`);
+  check((f.meets && f.cost > 0 && f.price < 0) || (!f.meets && f.cost < 0 && f.price > 0), "the direction matches the verdict");
+  check(f.rate < m.margin, "higher rates can't raise profit");
 }
 
 console.log(JSON.stringify(out));
