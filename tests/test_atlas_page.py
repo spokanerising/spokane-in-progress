@@ -44,9 +44,18 @@ json.dump({"zip": {"99203": {"rent": 1600, "condo": 300000, "value": 400000}}, "
 _box = lambda x0, y0, x1, y1, props: {"type": "Feature", "properties": props, "geometry": {"type": "Polygon", "coordinates": [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]]}}
 json.dump({"type": "FeatureCollection", "features": [_box(-117.45, 47.60, -117.30, 47.655, {"area": "South"})]}, open(os.path.join(site, "layers", "impact-fees.geojson"), "w"))
 json.dump({"type": "FeatureCollection", "features": [_box(-117.45, 47.60, -117.30, 47.655, {"zip": "99203"})]}, open(os.path.join(site, "layers", "zips.geojson"), "w"))
-# Issue 320, step F: one lot has a house on it (the county's building record, made up).
+# Issue 320, step F: buildings standing today get a rough floor area from footprints and lidar heights.
+built = [r for r in recs.values() if r.get("bldgSqFt")]
+check(len(built) > 50 and all(r["bldgSqFt"] >= 200 for r in built), f"lots with buildings get a floor area: {len(built)}")
+check(cap.building_now("Vacant Land", [(100, 6)], None) == {} and cap.building_now("Single Unit", [(100, 6.6)], {"price": 1, "year": 2020})["bldgSqFt"] == round(200 * cap.SQFT, -1),
+      "vacant land has no building; two floors of 100 m² is about 2,150 sq. ft.")
+check(cap.building_now("Two-to-Four Unit", [(250, 6.6)], None)["bldgHomes"] == 4 and cap.building_now("Retail", [(250, 3.3)], None)["bldgHomes"] == 0, "homes follow the assessor's use")
+# The earlier tests price Perry and 10th Ave as land, as they were written; one lot has a house on it (made up).
+for k in ("b2318", "b2418"):
+    for f in ("bldgSqFt", "bldgHomes", "bldgUse"):
+        recs[k].pop(f, None)
 HOUSE = "b2312"
-recs[HOUSE].update(bldgValue=214000, bldgSqFt=1420, built=1924, bldgHomes=1, salePrice=301000, saleYear=2021)
+recs[HOUSE].update(bldgSqFt=1420, bldgHomes=1, bldgUse="Single Unit", salePrice=301000, saleYear=2021)
 index = cap.write_tiles(list(recs.values()), os.path.join(site, "data", "capacity"), None, blds)
 t = index["totals"]
 
@@ -378,9 +387,9 @@ with sync_playwright() as pw:
         pg.click(".pf__tabs [data-tab=f]")
         pg.wait_for_selector(".pf__now")
         now = pg.text_content(".pf__now")
-        check("1,420 sq. ft." in now and "1924" in now and "$214,000" in now and "$301,000" in now, f"{width}px: on the lot now: {now}")
+        check("1,420 sq. ft." in now and "A house" in now and "$301,000" in now and "2021" in now, f"{width}px: on the lot now: {now}")
         m = pg.evaluate("ProForma._state().model()")
-        check(m["land"] >= 301000 and m["land"] > (recs[HOUSE].get("landValue") or 0) + 214000 - 1, f"{width}px: the house is never priced as bare land: {m['land']}")
+        check(m["land"] >= 301000 and m["land"] >= (recs[HOUSE].get("landValue") or 0) + 1420 * 150 - 500, f"{width}px: the house is never priced as bare land: {m['land']}")
         check(m["clear"] > m["a"]["demo"] > 0 and m["a"]["abate"] > 0, f"{width}px: clearing costs counted: {m['clear']}")
         clr = pg.text_content(".pf__clr")
         check("Tearing down" in clr and "Asbestos" in clr, f"{width}px: clearing costs listed: {clr[:200]}")

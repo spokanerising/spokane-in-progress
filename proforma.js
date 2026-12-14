@@ -167,9 +167,10 @@
   function lotHtml(m) {
     const B = lot && lot.B;
     if (!B) return "";
-    const P = lot.base || lot.P, a = m.a, homes = B.homes > 1 ? `, with ${B.homes} homes` : "";
-    const what = `${B.sqft ? `A ${n0(B.sqft)} sq. ft. building` : "A building"}${B.built ? ` built in ${B.built}` : ""}${homes}.`;
-    const figs = [[P.landValue, "assessed land"], [B.value, "assessed building"], ...(B.sale ? [[B.sale.price, `last sale${B.sale.year ? `, ${B.sale.year}` : ""}`]] : [])].filter(([v]) => v);
+    const P = lot.base || lot.P, a = m.a, use = B.use ? B.use.toLowerCase() : "";
+    const kind = use.includes("single") ? "A house" : use.includes("two-to-four") ? `A building with about ${B.homes} homes` : B.homes >= 5 ? `An apartment building, about ${B.homes} homes` : B.homes ? "A building" : `A building${B.use ? ` (${esc(use)})` : ""}`;
+    const what = `${kind}${B.built ? ` built in ${B.built}` : ""}, about ${n0(B.sqft)} sq. ft. by the city’s footprint and height maps.`;
+    const figs = [[P.landValue && usd(P.landValue), "assessed land"], [B.value && usd(B.value), "assessed building"], [`${n0(B.sqft)} sq. ft.`, "of building, roughly"], ...(B.sale ? [[usd(B.sale.price), `last sale${B.sale.year ? `, ${B.sale.year}` : ""}`]] : [])].filter(([v]) => v).slice(0, 3);
     const modes = `<p class="pf__mode">You are${MODES.map(([k, l]) => ` <button type="button" class="pf__qb${k === lot.mode ? " is-on" : ""}" data-mode="${k}" aria-pressed="${k === lot.mode}">${l}</button>`).join("")}</p>`;
     let ask = "";
     if (lot.mode === "own") {
@@ -184,11 +185,11 @@
       ask = `<div class="pf__pay"><p class="pf__lbl"><label for="pf-pay">What would you pay for the whole property?</label></p>
           <span class="pf__inw"><span class="pf__u">$</span><input class="pf__in pf__in--pay" id="pf-pay" type="number" inputmode="numeric" data-ov="land" value="${Math.round(a.land)}" step="1000"></span>
           <p class="pf__be">${be}</p>
-          ${"land" in st.ov ? "" : `<p class="pf__note">We start from ${B.sale && B.sale.year ? `the ${B.sale.year} sale, grown 4% a year, or the assessed total if that’s higher` : "the assessed land and building"}. A building that earns rent is never priced as bare land.</p>`}</div>
+          ${"land" in st.ov ? "" : `<p class="pf__note">We start from ${B.sale && B.sale.year ? `the ${B.sale.year} sale, grown 4% a year, or the land plus ${usd(D.improved.bldgPerSqFt)} a sq. ft. for the building if that’s higher` : `the assessed land plus ${usd(D.improved.bldgPerSqFt)} a sq. ft. for the building`}. A building that earns rent is never priced as bare land.</p>`}</div>
         ${lot.mode === "keep" ? `<p class="pf__note">The building keeps about ${n0(lot.P.keptSqFt)} sq. ft. of the lot; new homes go on the other ${n0(lot.P.lotSqFt)}. Its rent, about ${usd(a.oldRent)} a month a home, is worth about <b>${usd(m.kept)}</b> to you, counted with the new homes’ value.</p>` : ""}`;
     }
     return `<div class="pf__now"><p class="pf__lbl">On the lot now</p><p class="pf__nows">${what}</p>
-      <div class="pf__trio">${figs.map(([v, l]) => `<div><b>${usd(v)}</b><span>${l}</span></div>`).join("")}</div></div>${modes}${ask}`;
+      <div class="pf__trio">${figs.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("")}</div></div>${modes}${ask}`;
   }
   function clearHtml(m) {
     if (!lot || !lot.B) return "";
@@ -196,9 +197,11 @@
     if (lot.mode !== "own") rows.push(["Closing on the purchase", `${pct(a.closeRate, 1)} of the price`, m.closing]);
     if (lot.mode !== "keep") {
       rows.push(["Tearing down the building", B.sqft ? `${n0(B.sqft)} sq. ft. × ${usd(a.demo / B.sqft)}, hauling included` : "", a.demo]);
-      if (a.abate) rows.push(["Asbestos and lead check and removal", `Built before ${D.improved.abateBefore}, so we assume some`, a.abate]);
-      rows.push(["Helping tenants move", `${B.homes} ${B.homes === 1 ? "home" : "homes"}; empty? Set it to zero in See the math`, a.reloc]);
-      rows.push(["Rent lost once tenants leave", `${a.empty} months × ${usd(a.oldRent)}${B.homes > 1 ? ` × ${B.homes} homes` : ""}`, m.lostRent]);
+      if (a.abate) rows.push(["Asbestos and lead check and removal", B.built ? `Built before ${D.improved.abateBefore}, so we assume some` : `Year built unknown; most older buildings have some`, a.abate]);
+      if (B.homes) {
+        rows.push(["Helping tenants move", `${B.homes} ${B.homes === 1 ? "home" : "homes"}; empty? Set it to zero in See the math`, a.reloc]);
+        rows.push(["Rent lost once tenants leave", `${a.empty} months × ${usd(a.oldRent)}${B.homes > 1 ? ` × ${B.homes} homes` : ""}`, m.lostRent]);
+      }
     }
     if (!rows.length) return "";
     return `<div class="pf__clear"><p class="pf__lbl">Getting the lot ready</p><table class="pf__clr">${rows.map(([l, d, v]) => `<tr><td>${l}${d ? `<small>${d}</small>` : ""}</td><td>${usd(v)}</td></tr>`).join("")}

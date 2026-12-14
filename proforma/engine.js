@@ -86,12 +86,14 @@
   }
 
   // ---- a lot with a building on it (issue 320, step F) ----------------------------------------
-  // The county's record of what stands on the lot. A lot counts as built on when the building is worth
-  // something or has floor area; otherwise it is priced as land, as before.
+  // What stands on the lot (capacity.py): floor area from the building footprints and their lidar heights,
+  // homes from the assessor's use, and the last sale. The county's map services carry no building value or
+  // year built, so those are left out unless given. Without floor area, the lot is priced as land, as before.
   function building(p) {
-    const v = p.bldgValue || 0, sq = p.bldgSqFt || 0;
-    if (v < 10000 && sq < 200) return null;
-    return { value: v, sqft: sq, built: p.built || null, homes: Math.max(1, p.bldgHomes || 1), sale: p.salePrice ? { price: p.salePrice, year: p.saleYear || null } : null, cover: p.coverToday || 0 };
+    const sq = p.bldgSqFt || 0;
+    if (sq < 200) return null;
+    return { sqft: sq, homes: p.bldgHomes == null ? 1 : p.bldgHomes, use: p.bldgUse || null, built: p.built || null, value: p.bldgValue || null,
+      sale: p.salePrice ? { price: p.salePrice, year: p.saleYear || null } : null, cover: p.coverToday || 0 };
   }
   // "buy" (the default), "own" (already the owner: no purchase, but the property's value still counts), or
   // "keep" (buy it, keep the building and build on the rest of the lot). Keeping it takes the building's
@@ -107,11 +109,11 @@
     out.P = Object.assign({}, base, { lotSqFt: Math.round(lot - keep), footprintSqFt: Math.round((base.footprintSqFt || 0) * f), floorAreaSqFt: Math.round((base.floorAreaSqFt || 0) * f), keptSqFt: Math.round(keep) });
     return out;
   }
-  // What the whole property would sell for today: the last sale grown with home prices, or the assessed
-  // total if that is higher. Never the land alone when a building stands on it.
+  // What the whole property would sell for today: the last sale grown with home prices, or the land plus
+  // an estimate for the building if that is higher. Never the land alone when a building stands on it.
   function propertyPrice(ctx) {
     const s = ctx.site, B = s.B, P = s.base || s.P, I = ctx.snap.D.improved, now = Number((ctx.snap.today || "").slice(0, 4)) || null;
-    const assessed = (P.landValue || 0) + B.value;
+    const assessed = (P.landValue || 0) + (B.value || B.sqft * I.bldgPerSqFt);
     const grown = B.sale && B.sale.year && now ? B.sale.price * Math.pow(1 + I.priceGrowth, Math.max(0, now - B.sale.year)) : 0;
     return Math.round(Math.max(assessed, grown) / 1000) * 1000;
   }
@@ -189,7 +191,7 @@
       const keep = mode === "keep", oldRent = (ctx.snap.market && ctx.snap.market.city && ctx.snap.market.city.rent) || I.oldRent;
       return { land: propertyPrice(ctx), closeRate: mode === "own" ? 0 : I.closing,
         demo: keep ? 0 : Math.round(B.sqft * I.demoPerSqFt / 100) * 100,
-        abate: keep || !(B.built && B.built < I.abateBefore) ? 0 : Math.max(I.abateMin, Math.round(B.sqft * I.abatePerSqFt / 100) * 100),
+        abate: keep || (B.built && B.built >= I.abateBefore) ? 0 : Math.max(I.abateMin, Math.round(B.sqft * I.abatePerSqFt / 100) * 100),
         reloc: keep ? 0 : B.homes * I.relocPerHome, oldRent: Math.round(oldRent / 5) * 5, empty: keep ? 0 : I.emptyMonths };
     })() : null;
     return {
