@@ -1,41 +1,5 @@
 [
  {
-  "key": "EDIT-2026-12-20261205T084353Z-MONTHLY-B2601077-0152CE",
-  "kind": "orphan",
-  "source": "no project has that id, and the edit lists no permit numbers, so it changes nothing on the map",
-  "permits": [],
-  "name": "Edit for \"monthly-b2601077\"",
-  "address": "",
-  "units": null,
-  "estCost": null,
-  "date": "2026-12-05",
-  "status": "",
-  "description": "Added from the permit list (monthly permit report (PDEV-MFTEs, as of 2026-03-01))",
-  "parcelId": "",
-  "reportUrl": "",
-  "url": "https://github.com/spokanerising/spokane-in-progress/blob/main/data/edits/2026/12/20261205T084353Z-monthly-b2601077-0152ce.json",
-  "confidence": "hand",
-  "unsure": []
- },
- {
-  "key": "EDIT-2026-12-20261204T021953Z-PLAT-YORK-DUPLEXES-71D462",
-  "kind": "orphan",
-  "source": "no project has that id, and the edit lists no permit numbers, so it changes nothing on the map",
-  "permits": [],
-  "name": "Edit for \"plat-york-duplexes\"",
-  "address": "",
-  "units": null,
-  "estCost": null,
-  "date": "2026-12-04",
-  "status": "",
-  "description": "Added from the permit list (monthly permit report (Raw Data, as of 2026-03-01))",
-  "parcelId": "",
-  "reportUrl": "",
-  "url": "https://github.com/spokanerising/spokane-in-progress/blob/main/data/edits/2026/12/20261204T021953Z-plat-york-duplexes-71d462.json",
-  "confidence": "hand",
-  "unsure": []
- },
- {
   "key": "EDIT-2026-12-20261204T021957Z-PLAT-YORK-DUPLEXES-078BD9",
   "kind": "orphan",
   "source": "no project has that id, and the edit lists no permit numbers, so it changes nothing on the map",
@@ -313,6 +277,10 @@
    }
   ],
   "found": [],
+  "partOf": {
+   "id": "city-b2405741bldc",
+   "name": "Vistas Apartments at Beacon Hill"
+  },
   "confidence": "hand",
   "unsure": [
    "no pin"
@@ -364,6 +332,10 @@
    }
   ],
   "found": [],
+  "partOf": {
+   "id": "city-b2405741bldc",
+   "name": "Vistas Apartments at Beacon Hill"
+  },
   "confidence": "hand",
   "unsure": [
    "no pin"
