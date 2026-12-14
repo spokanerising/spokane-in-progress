@@ -677,7 +677,9 @@
         projectBody(c, { lat: Number(pin.lat.toFixed(6)), lng: Number(pin.lng.toFixed(6)), address: typedAddress(c) || typed }), k));
     } else if (b.dataset.act === "merge") {
       later(tr, `c:${c.key}`, `Adding to ${c.partOf.name}`, `Added to ${c.partOf.name} after the next build`, (k) => post("/api/edit", {
-        project: c.partOf.id, name: c.partOf.name, set: { addPermits: c.permits }, note: `Added from the permit list (${c.source})` }, k));
+        // The project's own permits too, so the edit still finds it if its id changes (issue 124).
+        project: c.partOf.id, name: c.partOf.name, permits: (byId[c.partOf.id] || {}).permitNumbers || [],
+        set: { addPermits: c.permits }, note: `Added from the permit list (${c.source})` }, k));
     }
   });
   table.addEventListener("submit", (e) => {

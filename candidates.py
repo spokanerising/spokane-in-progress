@@ -461,7 +461,23 @@ def part_of(item, projects, file=False):
             if (p.get("lat") and street_key(p.get("address")) == street
                     and metres(item["lat"], item["lng"], p["lat"], p["lng"]) <= NEAR_M):
                 return _match(p, file)
+    # Building permits filed in the same batch as a project's: the city
+    # numbers permits in order, so a project's own permits on both sides,
+    # a few numbers away, mean the same filing (new streets the address
+    # lookup doesn't know yet, like the Vistas' Willy Ln).
+    mine = [m for m in (PERMIT_NO.match(n) for n in item.get("permits") or []) if m]
+    if mine and len({(m[1], m[2], m[4]) for m in mine}) == 1:
+        lo, hi = min(int(m[3]) for m in mine), max(int(m[3]) for m in mine)
+        for p in projects:
+            nums = [int(m[3]) for m in (PERMIT_NO.match(str(n).upper()) for n in p.get("permitNumbers") or [])
+                    if m and (m[1], m[2], m[4]) == (mine[0][1], mine[0][2], mine[0][4])]
+            if any(lo - BATCH_SEQ <= n < lo for n in nums) and any(hi < n <= hi + BATCH_SEQ for n in nums):
+                return _match(p, file)
     return None
+
+
+PERMIT_NO = re.compile(r"^([A-Z])(\d{2})(\d{5})([A-Z]{4})$")
+BATCH_SEQ = 15                 # "same batch": a project's permits this close on both sides
 
 
 def _match(p, file):

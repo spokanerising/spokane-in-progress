@@ -256,4 +256,16 @@ levels = {i["name"]: i["confidence"] for i in items}
 check(levels == {"Kodiak Lacey Townhouses": "hand", "1015 E 36th Ave": "sure"} and "_anchored" not in items[0], levels)
 check(rep["confidence"] == {"sure": 1, "likely": 0, "hand": 1} and rep["autoPublish"]["on"] is False, rep["confidence"])
 
+# Issue 124: building permits filed in the same batch as a project's (new streets
+# the address lookup doesn't know yet) look like part of it.
+vistas = {"id": "vistas", "name": "Vistas", "permitNumbers": ["B2406565BLDC", "B2406578BLDC", "B2406580BLDR"]}
+items, _ = run([row("B2406567BLDC", 4, "4510 N Willy Ln", name="Vistas Bldg 10")], projects=[vistas])
+check(items[0].get("partOf") == {"id": "vistas", "name": "Vistas"}, "same batch: part of the project")
+items, _ = run([row("B2406567BLDC", 4, "4510 N Willy Ln", name="Elsewhere")],
+               projects=[dict(vistas, permitNumbers=["B2406565BLDC"])])
+check(not items[0].get("partOf"), "a neighbour on one side only isn't enough")
+items, _ = run([row("B2406567BLDC", 4, "4510 N Willy Ln", name="Elsewhere")],
+               projects=[dict(vistas, permitNumbers=["B2406500BLDC", "B2406600BLDC"])])
+check(not items[0].get("partOf"), "too far apart in the city's numbering")
+
 print(f"{ok} checks passed")
