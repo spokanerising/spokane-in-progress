@@ -411,6 +411,20 @@
    "value": 2.8,
    "what": "Permit review months, filing to issue, buildings of 2-4 homes"
   },
+  "tune.cost.large": {
+   "observed": null,
+   "source": null,
+   "status": "unsupported",
+   "what": "Cost factor tuned to projects that went ahead, buildings of five or more homes",
+   "why": "the costs alone can't close the gap within the search's limits"
+  },
+  "tune.cost.small": {
+   "observed": null,
+   "source": null,
+   "status": "unsupported",
+   "what": "Cost factor tuned to projects that went ahead, buildings of three or four homes, and townhomes",
+   "why": "the costs alone can't close the gap within the search's limits"
+  },
   "value.built.large": {
    "observed": null,
    "source": null,

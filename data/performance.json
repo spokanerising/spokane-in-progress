@@ -9,6 +9,7 @@
     "group": "went",
     "id": "city-b2505565bldc",
     "margin": -0.571,
+    "tuned": -0.122,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -17,6 +18,7 @@
     "group": "went",
     "id": "city-b2503883elec",
     "margin": -0.41,
+    "tuned": 0.186,
     "type": "walk",
     "units": 36,
     "verdict": "below"
@@ -25,6 +27,7 @@
     "group": "stalled",
     "id": "city-b25m0055pdev",
     "margin": -0.766,
+    "tuned": -0.456,
     "type": "pod",
     "units": 38,
     "verdict": "below"
@@ -33,6 +36,7 @@
     "group": "stalled",
     "id": "city-b25m0052pdev",
     "margin": -0.242,
+    "tuned": 0.534,
     "type": "walk",
     "units": 46,
     "verdict": "below"
@@ -41,6 +45,7 @@
     "group": "went",
     "id": "city-b25m0112pdev",
     "margin": 0.088,
+    "tuned": 0.798,
     "type": "town",
     "units": 4,
     "verdict": "below"
@@ -49,6 +54,7 @@
     "group": "went",
     "id": "city-b2400924bldc",
     "margin": -0.56,
+    "tuned": -0.072,
     "type": "walk",
     "units": 60,
     "verdict": "below"
@@ -57,6 +63,7 @@
     "group": "went",
     "id": "p2p-308-w-5th-ave",
     "margin": -0.685,
+    "tuned": -0.315,
     "type": "pod",
     "units": 210,
     "verdict": "below"
@@ -65,6 +72,7 @@
     "group": "stalled",
     "id": "city-b25m0010pdev",
     "margin": -0.301,
+    "tuned": 0.422,
     "type": "walk",
     "units": 35,
     "verdict": "below"
@@ -73,6 +81,7 @@
     "group": "went",
     "id": "city-b2322189bldc",
     "margin": -0.595,
+    "tuned": -0.121,
     "type": "walk",
     "units": 24,
     "verdict": "below"
@@ -81,6 +90,7 @@
     "group": "stalled",
     "id": "city-b25m0033pdev",
     "margin": -0.367,
+    "tuned": 0.288,
     "type": "walk",
     "units": 17,
     "verdict": "below"
@@ -89,6 +99,7 @@
     "group": "stalled",
     "id": "city-b25m0021pdev",
     "margin": -0.172,
+    "tuned": 0.653,
     "type": "walk",
     "units": 60,
     "verdict": "below"
@@ -97,6 +108,7 @@
     "group": "went",
     "id": "city-b2604501bldc",
     "margin": -0.237,
+    "tuned": 0.38,
     "type": "walk",
     "units": 22,
     "verdict": "below"
@@ -105,6 +117,7 @@
     "group": "stalled",
     "id": "city-b25m0017pdev",
     "margin": 0.12,
+    "tuned": 0.815,
     "type": "town",
     "units": 4,
     "verdict": "depends"
@@ -113,6 +126,7 @@
     "group": "went",
     "id": "city-b25m0094pdev",
     "margin": -0.531,
+    "tuned": -0.009,
     "type": "walk",
     "units": 20,
     "verdict": "below"
@@ -121,6 +135,7 @@
     "group": "stalled",
     "id": "city-b2402843bldc",
     "margin": -0.626,
+    "tuned": -0.192,
     "type": "walk",
     "units": 18,
     "verdict": "below"
@@ -129,6 +144,7 @@
     "group": "went",
     "id": "city-b2515401bldc",
     "margin": -0.516,
+    "tuned": -0.024,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -137,6 +153,7 @@
     "group": "stalled",
     "id": "city-b25m0002pdev",
     "margin": -0.693,
+    "tuned": -0.317,
     "type": "walk",
     "units": 9,
     "verdict": "below"
@@ -145,6 +162,7 @@
     "group": "stalled",
     "id": "city-b24m0152pdev",
     "margin": -0.044,
+    "tuned": 0.602,
     "type": "town",
     "units": 12,
     "verdict": "below"
@@ -153,6 +171,7 @@
     "group": "went",
     "id": "city-b2608030elec",
     "margin": -0.535,
+    "tuned": -0.111,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -161,6 +180,7 @@
     "group": "stalled",
     "id": "city-b24m0146pdev",
     "margin": -0.295,
+    "tuned": 0.447,
     "type": "walk",
     "units": 60,
     "verdict": "below"
@@ -169,6 +189,7 @@
     "group": "stalled",
     "id": "city-b24m0145pdev",
     "margin": -0.526,
+    "tuned": -0.04,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -177,6 +198,7 @@
     "group": "went",
     "id": "city-b2607616bldc",
     "margin": -0.71,
+    "tuned": -0.339,
     "type": "walk",
     "units": 9,
     "verdict": "below"
@@ -185,6 +207,7 @@
     "group": "went",
     "id": "city-b25m0096pdev",
     "margin": -0.7,
+    "tuned": -0.379,
     "type": "walk",
     "units": 12,
     "verdict": "below"
@@ -193,6 +216,7 @@
     "group": "went",
     "id": "city-b2607209bldr",
     "margin": -0.53,
+    "tuned": -0.049,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -201,6 +225,7 @@
     "group": "stalled",
     "id": "city-b24m0137pdev",
     "margin": -0.532,
+    "tuned": -0.073,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -209,6 +234,7 @@
     "group": "stalled",
     "id": "city-b24m0036pdev",
     "margin": -0.611,
+    "tuned": -0.139,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -217,6 +243,7 @@
     "group": "stalled",
     "id": "city-b24m0128pdev",
     "margin": -0.512,
+    "tuned": -0.022,
     "type": "walk",
     "units": 8,
     "verdict": "below"
@@ -225,6 +252,7 @@
     "group": "stalled",
     "id": "city-b24m0129pdev",
     "margin": -0.487,
+    "tuned": 0.031,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -233,6 +261,7 @@
     "group": "stalled",
     "id": "city-b24m0122pdev",
     "margin": -0.035,
+    "tuned": 0.86,
     "type": "walk",
     "units": 30,
     "verdict": "below"
@@ -241,6 +270,7 @@
     "group": "stalled",
     "id": "city-b24m0105pdev",
     "margin": -0.279,
+    "tuned": 0.406,
     "type": "walk",
     "units": 60,
     "verdict": "below"
@@ -249,6 +279,7 @@
     "group": "stalled",
     "id": "city-b24m0096pdev",
     "margin": -0.512,
+    "tuned": -0.029,
     "type": "tri",
     "units": 3,
     "verdict": "below"
@@ -257,6 +288,7 @@
     "group": "stalled",
     "id": "city-b24m0094pdev",
     "margin": -0.248,
+    "tuned": 0.223,
     "type": "town",
     "units": 5,
     "verdict": "below"
@@ -265,6 +297,7 @@
     "group": "stalled",
     "id": "city-b24m0087pdev",
     "margin": -0.277,
+    "tuned": 0.183,
     "type": "town",
     "units": 4,
     "verdict": "below"
@@ -273,6 +306,7 @@
     "group": "went",
     "id": "city-b2511463bldr",
     "margin": -0.348,
+    "tuned": 0.217,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -281,6 +315,7 @@
     "group": "stalled",
     "id": "city-b24m0057pdev",
     "margin": -0.269,
+    "tuned": 0.205,
     "type": "town",
     "units": 4,
     "verdict": "below"
@@ -289,6 +324,7 @@
     "group": "stalled",
     "id": "city-b24m0052pdev",
     "margin": -0.576,
+    "tuned": -0.113,
     "type": "walk",
     "units": 8,
     "verdict": "below"
@@ -297,6 +333,7 @@
     "group": "stalled",
     "id": "city-b24m0053pdev",
     "margin": -0.332,
+    "tuned": 0.3,
     "type": "walk",
     "units": 8,
     "verdict": "below"
@@ -305,6 +342,7 @@
     "group": "stalled",
     "id": "city-b24m0045pdev",
     "margin": -0.444,
+    "tuned": 0.11,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -313,6 +351,7 @@
     "group": "went",
     "id": "city-b24m0064pdev",
     "margin": -0.674,
+    "tuned": -0.29,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -321,6 +360,7 @@
     "group": "went",
     "id": "city-b24m0016pdev",
     "margin": -0.593,
+    "tuned": -0.168,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -329,6 +369,7 @@
     "group": "went",
     "id": "city-b2500228bldc",
     "margin": -0.075,
+    "tuned": 0.538,
     "type": "town",
     "units": 6,
     "verdict": "below"
@@ -337,6 +378,7 @@
     "group": "stalled",
     "id": "city-b24m0008pdev",
     "margin": -0.252,
+    "tuned": 0.411,
     "type": "walk",
     "units": 60,
     "verdict": "below"
@@ -345,6 +387,7 @@
     "group": "stalled",
     "id": "city-b24m0003pdev",
     "margin": -0.733,
+    "tuned": -0.389,
     "type": "pod",
     "units": 105,
     "verdict": "below"
@@ -353,6 +396,7 @@
     "group": "went",
     "id": "city-b2404320bldc",
     "margin": -0.806,
+    "tuned": -0.549,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -361,6 +405,7 @@
     "group": "stalled",
     "id": "monthly-b23m0147pdev",
     "margin": -0.509,
+    "tuned": 0.001,
     "type": "walk",
     "units": 36,
     "verdict": "below"
@@ -369,6 +414,7 @@
     "group": "stalled",
     "id": "city-b23m0140pdev",
     "margin": -0.262,
+    "tuned": 0.476,
     "type": "walk",
     "units": 33,
     "verdict": "below"
@@ -377,6 +423,7 @@
     "group": "stalled",
     "id": "city-b23m0139pdev",
     "margin": -0.337,
+    "tuned": 0.358,
     "type": "walk",
     "units": 25,
     "verdict": "below"
@@ -385,6 +432,7 @@
     "group": "stalled",
     "id": "city-b23m0117pdev",
     "margin": -0.723,
+    "tuned": -0.383,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -393,6 +441,7 @@
     "group": "stalled",
     "id": "city-b23m0106pdev",
     "margin": -0.416,
+    "tuned": 0.095,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -401,6 +450,7 @@
     "group": "stalled",
     "id": "city-b23m0098pdev",
     "margin": -0.311,
+    "tuned": 0.132,
     "type": "town",
     "units": 3,
     "verdict": "below"
@@ -409,6 +459,7 @@
     "group": "stalled",
     "id": "city-b23m0092pdev",
     "margin": -0.334,
+    "tuned": 0.097,
     "type": "town",
     "units": 5,
     "verdict": "below"
@@ -417,6 +468,7 @@
     "group": "stalled",
     "id": "city-b23m0072pdev",
     "margin": -0.322,
+    "tuned": 0.252,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -425,6 +477,7 @@
     "group": "stalled",
     "id": "city-b23m0061pdev",
     "margin": -0.265,
+    "tuned": 0.478,
     "type": "walk",
     "units": 27,
     "verdict": "below"
@@ -433,6 +486,7 @@
     "group": "stalled",
     "id": "city-b23m0054pdev",
     "margin": -0.446,
+    "tuned": 0.139,
     "type": "walk",
     "units": 12,
     "verdict": "below"
@@ -441,6 +495,7 @@
     "group": "stalled",
     "id": "city-b23m0056pdev",
     "margin": -0.326,
+    "tuned": 0.348,
     "type": "walk",
     "units": 12,
     "verdict": "below"
@@ -449,6 +504,7 @@
     "group": "stalled",
     "id": "city-b23m0047pdev",
     "margin": -0.393,
+    "tuned": -0.068,
     "type": "town",
     "units": 3,
     "verdict": "below"
@@ -457,6 +513,7 @@
     "group": "stalled",
     "id": "city-b23m0040pdev",
     "margin": -0.593,
+    "tuned": -0.216,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -465,6 +522,7 @@
     "group": "stalled",
     "id": "city-b23m0026pdev",
     "margin": -0.528,
+    "tuned": 0.024,
     "type": "walk",
     "units": 46,
     "verdict": "below"
@@ -473,6 +531,7 @@
     "group": "stalled",
     "id": "city-b22m0123pdev",
     "margin": -0.694,
+    "tuned": -0.322,
     "type": "pod",
     "units": 85,
     "verdict": "below"
@@ -481,6 +540,7 @@
     "group": "went",
     "id": "city-b2406223bldc",
     "margin": -0.401,
+    "tuned": 0.22,
     "type": "walk",
     "units": 15,
     "verdict": "below"
@@ -489,6 +549,7 @@
     "group": "stalled",
     "id": "city-b21m0114pdev",
     "margin": -0.31,
+    "tuned": 0.356,
     "type": "walk",
     "units": 60,
     "verdict": "below"
@@ -505,6 +566,32 @@
    }
   },
   "thin": true,
+  "tune": {
+   "large": {
+    "after": -0.072,
+    "before": -0.56,
+    "k": 0.6,
+    "limit": true,
+    "n": 9
+   },
+   "small": {
+    "after": -0.08,
+    "before": -0.533,
+    "k": 0.6,
+    "limit": true,
+    "n": 10
+   }
+  },
+  "tuned": {
+   "stalled": {
+    "medianMargin": 0.136,
+    "n": 42
+   },
+   "went": {
+    "medianMargin": -0.072,
+    "n": 19
+   }
+  },
   "went": {
    "medianMargin": -0.535,
    "n": 19,
