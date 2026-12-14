@@ -375,6 +375,20 @@
    "unit": "months",
    "value": 2.8,
    "what": "Permit review months, filing to issue, buildings of 2-4 homes"
+  },
+  "value.built.large": {
+   "observed": null,
+   "source": null,
+   "status": "unsupported",
+   "what": "Assessed market value a home after completion, buildings of 5+ homes",
+   "why": "no settled county values yet: most projects finished too recently for two tax years"
+  },
+  "value.built.small": {
+   "observed": null,
+   "source": null,
+   "status": "unsupported",
+   "what": "Assessed market value a home after completion, buildings of 2-4 homes",
+   "why": "no settled county values yet: most projects finished too recently for two tax years"
   }
  },
  "version": 1

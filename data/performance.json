@@ -330,5 +330,23 @@
    "type": "Cottage housing"
   }
  ],
+ "values": {
+  "2-4": {
+   "assessed": null,
+   "notSettled": 0,
+   "notWhole": 0,
+   "sale": null,
+   "thin": true
+  },
+  "5+": {
+   "assessed": null,
+   "notSettled": 0,
+   "notWhole": 0,
+   "sale": null,
+   "thin": true
+  },
+  "asked": 0,
+  "projects": 48
+ },
  "version": 1
 }
