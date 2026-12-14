@@ -31,12 +31,20 @@ Step 3: submarkets, by ZIP code (the areas the pro forma already prices by).
   (Census tracts), a measure of how crowded its coming supply is. (The permit
   sample is too incomplete to give a pace of building by area.)
 
-A later step backtests the pro forma on finished projects.
+Step 4: backtest. The pro forma (proforma/backtest.js, Node) runs on every
+  project on the site that either went ahead (under construction or complete)
+  or stalled, as proposed: its lot (empty, as it was), its building type and
+  its homes. If the pro forma tells good projects from bad ones, the ones that
+  went ahead should score higher. Reported: each group's median margin and
+  verdicts, and the chance a project that went ahead outscores one that
+  stalled (0.5 is a coin toss). Today's prices and zoning stand in for those
+  at the time, so this is a rough test.
 
 Writes data/performance.json. Standard library only.
 """
 
 import os
+import re
 import sys
 from collections import Counter, defaultdict
 from datetime import date, timedelta
@@ -52,6 +60,9 @@ ZIPS = os.path.join("layers", "zips.geojson")
 TRACTS = os.path.join("layers", "tracts.geojson")
 HISTORY = os.path.join("data", "sales-history.json")
 PIPELINE = ("Applied", "Approved", "Under Construction")
+WENT = ("Under Construction", "Complete")
+STALLED = ("Stalled",)
+CAPACITY = os.path.join("data", "capacity")
 MIN_SALES = 30           # fewer house sales a year than this and a ZIP's figures are thin
 ASK_EVERY_DAYS = 90      # SCOUT's values change once a year
 ASK_PER_RUN = 200        # parcels asked per --values run (about a second each)
@@ -309,6 +320,104 @@ def submarkets(history, find, tracts, projects, today):
     return out
 
 
+FAMILIES = (("res", r"^(RA|RMF|RHD|R\d)"), ("cc", r"^(CC|CA)\d"), ("com", r"^(NR|NMU|O|OR|CB|GC)\b"),
+            ("dt", r"^DT"), ("ind", r"^(LI|HI)"))      # atlas.js FAMILIES
+
+
+def family(label):
+    return next((f for f, rx in FAMILIES if re.match(rx, label or "")), "com")
+
+
+def engine_type(p):
+    """The pro forma's building type for a project on the site, or None where it has none."""
+    t, units, floors = p.get("buildingType"), p.get("units") or 0, p.get("stories")
+    if t in ("Duplex", "Triplex or fourplex"):
+        return "four" if units >= 4 else "tri"
+    if t == "Townhomes":
+        return "town"
+    if t in ("Apartments", "Fiveplex or sixplex"):
+        if floors:
+            return "walk" if floors <= 4 else "pod" if floors <= 6 else "mid" if floors <= 12 else "high"
+        return "walk" if units <= 60 else "pod"
+    return None
+
+
+def lot_of(p, tiles):
+    """The project's parcel from the Atlas tiles, with its ring in lng/lat, or None."""
+    import capacity
+    if not p.get("lat") or not p.get("lng"):
+        return None
+    x, y = capacity.tile_of(p["lng"], p["lat"])
+    key = f"{x}-{y}"
+    if key not in tiles:
+        tiles[key] = cr.load_json(os.path.join(CAPACITY, key + ".json"), {})
+    t = tiles[key]
+    for q in t.get("parcels") or []:
+        if q.get("id") in (p.get("parcels") or []) and q.get("ring"):
+            ring = [list(pt) for pt in capacity.unpack_ring(q["ring"], capacity.tile_corner(t["x"], t["y"]))]
+            ring.append(ring[0])
+            return dict({k: v for k, v in q.items() if k not in ("ring", "blocks")}, ringLL=ring, fam=family(q.get("label")))
+    return None
+
+
+def backtest(projects, today, run_engine=None):
+    """Margins and verdicts from the pro forma for projects that went ahead and ones that stalled."""
+    tiles, todo, group = {}, [], {}
+    for p in projects:
+        st = "went" if p.get("status") in WENT else "stalled" if p.get("status") in STALLED else None
+        t = engine_type(p)
+        if not st or not t or (p.get("units") or 0) < 3:   # the pro forma has no duplex
+            continue
+        lot = lot_of(p, tiles)
+        if lot:
+            todo.append({"key": p["id"], "p": lot, "type": t, "units": p["units"], "floors": p.get("stories")})
+            group[p["id"]] = st
+    if not todo:
+        return None
+    res = (run_engine or engine)(todo, today)
+    if res is None:
+        return None
+    done = [r for r in res if "margin" in r and r["margin"] is not None]
+    out = {"projects": len(todo), "scored": len(done), "skipped": len(res) - len(done),
+           "resized": sum(1 for r in done if r["units"] != r["asked"])}
+    for g in ("went", "stalled"):
+        m = [r["margin"] for r in done if group[r["key"]] == g]
+        out[g] = {"n": len(m), "medianMargin": round(median(m), 3) if m else None,
+                  "verdicts": dict(Counter(r["verdict"] for r in done if group[r["key"]] == g))}
+    a = [r["margin"] for r in done if group[r["key"]] == "went"]
+    b = [r["margin"] for r in done if group[r["key"]] == "stalled"]
+    out["outscores"] = round(sum((x > y) + 0.5 * (x == y) for x in a for y in b) / (len(a) * len(b)), 3) if a and b else None
+    out["thin"] = min(len(a), len(b)) < MIN_N
+    out["rows"] = [{"id": r["key"], "group": group[r["key"]], "type": r["type"], "units": r["units"],
+                    "margin": round(r["margin"], 3), "verdict": r["verdict"]} for r in done]
+    return out
+
+
+def engine(todo, today):
+    """Run proforma/backtest.js on the projects; None without Node."""
+    import json
+    import shutil
+    import subprocess
+    import tempfile
+    script = os.path.join("proforma", "backtest.js")
+    if not shutil.which("node") or not os.path.exists(script):
+        return None
+    files = {k: v for k, v in {
+        "proforma": "data/proforma.json", "rates": "data/rates.json", "market": "data/market.json", "benefits": "data/benefits.json",
+        "uw": "data/uw-rents.json", "sales": "data/sales.json", "buyers": "data/buyers.json", "evidence": "data/evidence.json",
+        "mfte": "layers/mfte.geojson", "qct": "layers/qct.geojson", "tifs": "layers/impact-fees.geojson",
+        "zips": "layers/zips.geojson", "tracts": "layers/tracts.geojson"}.items()}
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+        json.dump({"files": files, "today": today.isoformat(), "projects": todo}, f)
+    try:
+        r = subprocess.run(["node", script, f.name], capture_output=True, text=True, timeout=600)
+    finally:
+        os.remove(f.name)
+    if r.returncode:
+        raise RuntimeError("backtest.js: " + r.stderr.strip()[-300:])
+    return json.loads(r.stdout)
+
+
 def tracked(projects):
     """The site's projects (2+ homes) by building type and stage."""
     out = defaultdict(lambda: {"projects": 0, "homes": 0, "stages": Counter()})
@@ -328,7 +437,7 @@ def tracked(projects):
 
 
 def run(today=None, records=None, projects=None, city=None, exports=None, cache=None, fetch_values=False,
-        history=None, zips=None, tracts=None):
+        history=None, zips=None, tracts=None, run_backtest=True):
     today = today or date.today()
     if records is None or projects is None:
         loaded, saved = stage_odds.load()
@@ -347,6 +456,12 @@ def run(today=None, records=None, projects=None, city=None, exports=None, cache=
         cache, asked = ask({k: v for k, v in pins.items() if any(r["key"] == k and r["outcome"] == "built" for r in rows)}, today=today)
         notes += asked
     cache = cr.load_json(PARCELS, {}) if cache is None else cache
+    tested = None
+    if run_backtest:
+        try:
+            tested = backtest(projects, today)
+        except Exception as error:  # noqa: BLE001 - the backtest never stops the rest of the model
+            notes.append(f"backtest failed: {error}")
     rep = [r["key"] for r in rows if r["repeated"]]
     if rep:
         notes.append(f"{len(rep)} project(s) not on the site repeat a big home count on several permits"
@@ -360,6 +475,7 @@ def run(today=None, records=None, projects=None, city=None, exports=None, cache=
             "submarkets": submarkets(cr.load_json(HISTORY, {}) if history is None else history,
                                      zip_finder(cr.load_json(ZIPS, {}) if zips is None else zips),
                                      cr.load_json(TRACTS, {}) if tracts is None else tracts, projects, today),
+            "backtest": tested,
             "tracked": tracked(projects), "notes": notes}
 
 
