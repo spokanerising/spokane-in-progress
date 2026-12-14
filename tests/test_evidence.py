@@ -117,6 +117,14 @@ perf["backtest"] = {"outscores": 0.34, "thin": True, "scored": 61, "resized": 24
 json.dump(perf, open(pp, "w"))
 K = ev.build(date(2026, 12, 14), dict(F, performance=pp))["items"]["check.proforma"]
 check(K["status"] == "proxy" and K["value"] == 0.34 and K["n"] == 61 and not ev.check({"items": {"k": K}}, None), "backtest: a thin test is a proxy")
+perf["backtest"]["tune"] = {"small": {"k": 0.745, "n": 10, "before": -0.31, "after": 0.0, "limit": False},
+                           "large": {"k": 0.6, "n": 9, "before": -0.6, "after": -0.2, "limit": True}}
+json.dump(perf, open(pp, "w"))
+T = ev.build(date(2026, 12, 14), dict(F, performance=pp))["items"]
+check(T["tune.cost.small"]["status"] == "proxy" and T["tune.cost.small"]["value"] == 0.745 and T["tune.cost.small"]["n"] == 10
+      and not ev.check({"items": {"t": T["tune.cost.small"]}}, None), "tuned costs: a proxy, never observed")
+check(T["tune.cost.large"]["status"] == "unsupported", "a factor stuck at the search's limit isn't used")
+check(none["tune.cost.small"]["status"] == "unsupported", "no backtest: no tuning")
 check(V["status"] == "observed" and V["value"] == 210000 and V["n"] == 24 and not ev.check({"items": {"v": V}}, None), "settled values: observed, in range")
 os.remove(pp)
 check(none["buyer.rate"]["status"] == "unsupported" and none["rent.zip"]["status"] == "unsupported", "no buyers or Zillow file: unsupported")

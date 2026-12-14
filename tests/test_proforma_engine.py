@@ -514,6 +514,17 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   check(E.groups(sc, legacy)[1].newRatio === 1, "the old placeholder was already a new-building level: no step");
   const mineNew = Object.assign({}, sc, { ov: { rentBy: { 1: 1500 } } });
   check(E.groups(mineNew, withNew)[1].rent === 1500, "a reader's own rent is never stepped up");
+  // Tuned to what got built (Anthony, Dec 14): one factor on building, design and operating costs, from the backtest.
+  const tk = `tune.cost.${E.COST_EV[sc.type]}`, tEv = (it) => ({ snap: E.snapshot({ proforma: RAW, market: L.market, uw: UW, evidence: { version: 1, items: Object.assign({}, EV.items, { [tk]: it }) } }, "2026-12-14"), site });
+  const t0 = E.assumptions(sc, withEv), tOn = tEv({ status: "proxy", value: 0.75, n: 9 }), t1 = E.assumptions(sc, tOn);
+  check(E.costTune(sc.type, withEv).k === 1 && E.costTune(sc.type, withEv).id === null && (t0.opScale ?? 1) === 1, "no tuning without the evidence");
+  check(E.costTune(sc.type, tOn).id === tk && Math.abs(t1.cost - Math.round(t0.cost * 0.75)) <= 1 && Math.abs(t1.soft - t0.soft * 0.75) < 1e-9 && t1.opScale === 0.75, "tuning lowers building, design and operating costs together");
+  check(E.evaluate(sc, tOn).margin > E.evaluate(sc, withEv).margin, "and the margin rises");
+  check(E.costTune(sc.type, tEv({ status: "unsupported", value: 0.75 })).k === 1 && E.costTune(sc.type, tEv({ status: "proxy", value: 0.3 })).k === 1, "unsupported or implausible: no tuning");
+  const mineCost = Object.assign({}, sc, { ov: Object.assign({}, sc.ov, { cost: 300 }) });
+  check(E.assumptions(mineCost, tOn).cost === 300, "a reader's own building cost wins over the tuning");
+  const tw = E.tuned(t0, 0.8);
+  check(tw.cost === t0.cost * 0.8 && tw.opScale === 0.8, "tuned(): the overrides the backtest scores with");
 }
 
 // Issue 336, Dec 14 review: two regressions on 817 S Perry (Test my building, Townhomes, Rent, 40 homes of 1,800 sq. ft.,
