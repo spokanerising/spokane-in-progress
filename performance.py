@@ -24,8 +24,14 @@ Step 2: value after completion. For every built project, the county's
   then) and only if it is plausibly the whole project (a parcel that holds a
   sliver of it, say before a plat splits, reads as a few thousand a home).
 
-Later steps add submarkets and competing supply, and a backtest of the pro
-forma on finished projects.
+Step 3: submarkets, by ZIP code (the areas the pro forma already prices by).
+  For each: house sales in the last 12 months (depth), their median, the
+  yearly trend since 2021, new-home sales; homes in the pipeline on the site
+  (applied, approved, under construction) against the area's households
+  (Census tracts), a measure of how crowded its coming supply is. (The permit
+  sample is too incomplete to give a pace of building by area.)
+
+A later step backtests the pro forma on finished projects.
 
 Writes data/performance.json. Standard library only.
 """
@@ -42,6 +48,11 @@ import stage_odds
 
 OUT = os.path.join("data", "performance.json")
 PARCELS = os.path.join("data", "performance-parcels.json")
+ZIPS = os.path.join("layers", "zips.geojson")
+TRACTS = os.path.join("layers", "tracts.geojson")
+HISTORY = os.path.join("data", "sales-history.json")
+PIPELINE = ("Applied", "Approved", "Under Construction")
+MIN_SALES = 30           # fewer house sales a year than this and a ZIP's figures are thin
 ASK_EVERY_DAYS = 90      # SCOUT's values change once a year
 ASK_PER_RUN = 200        # parcels asked per --values run (about a second each)
 SETTLED = 0.8            # last year's value at least this share of this year's: finished by then
@@ -208,6 +219,96 @@ def ask(pins, path=PARCELS, today=None, fetch=None, limit=ASK_PER_RUN):
     return cache, notes + [f"asked the county for {len(stale)} parcels"]
 
 
+def inside(x, y, rings):
+    hit = False
+    for ring in rings:
+        j = len(ring) - 1
+        for i in range(len(ring)):
+            xi, yi, xj, yj = ring[i][0], ring[i][1], ring[j][0], ring[j][1]
+            if (yi > y) != (yj > y) and x < (xj - xi) * (y - yi) / ((yj - yi) or 1e-12) + xi:
+                hit = not hit
+            j = i
+    return hit
+
+
+def zip_finder(geo):
+    """lng, lat -> ZIP code (or None), from the ZIP polygons."""
+    areas = []
+    for f in (geo or {}).get("features") or []:
+        g, z = f.get("geometry") or {}, (f.get("properties") or {}).get("zip")
+        polys = g.get("coordinates") or []
+        polys = [polys] if g.get("type") == "Polygon" else polys
+        for rings in polys:
+            xs, ys = [p[0] for p in rings[0]], [p[1] for p in rings[0]]
+            areas.append((z, (min(xs), min(ys), max(xs), max(ys)), rings))
+
+    def find(x, y):
+        if x is None or y is None:
+            return None
+        for z, (a, b, c, d), rings in areas:
+            if a <= x <= c and b <= y <= d and inside(x, y, rings):
+                return z
+        return None
+    return find
+
+
+def median(xs):
+    xs = sorted(xs)
+    n = len(xs)
+    return None if not n else (xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2)
+
+
+def submarkets(history, find, tracts, projects, today):
+    """By ZIP: price level, trend and depth from county sales; the pipeline against the area's households."""
+    cut = (today - timedelta(days=365)).isoformat()
+    sales = defaultdict(lambda: {"recent": [], "first": [], "new": 0, "small": 0})
+    first_year = ((history or {}).get("from") or "2021-01-01")[:4]
+    for lng, lat, price, kind, day, new in (history or {}).get("sales") or []:
+        z = find(lng, lat)
+        if not z:
+            continue
+        s = sales[z]
+        if kind == "h" and not new:
+            if day >= cut:
+                s["recent"].append(price)
+            elif day[:4] == first_year:
+                s["first"].append(price)
+        if day >= cut:
+            s["new"] += bool(new)
+            s["small"] += kind == "s"
+    # Size of each area: households and renters, from Census tracts (by each tract's middle point).
+    hh = defaultdict(lambda: [0, 0.0])
+    for f in (tracts or {}).get("features") or []:
+        a, g = f.get("properties") or {}, f.get("geometry") or {}
+        ring = (g.get("coordinates") or [[]])[0] if g.get("type") == "Polygon" else ((g.get("coordinates") or [[[]]])[0] or [[]])[0]
+        if not ring or not a.get("households"):
+            continue
+        z = find(sum(p[0] for p in ring) / len(ring), sum(p[1] for p in ring) / len(ring))
+        if z:
+            hh[z][0] += a["households"]
+            hh[z][1] += a["households"] * (a.get("renterShare") or 0)
+    pipe = defaultdict(lambda: {"projects": 0, "homes": 0})
+    for p in projects:
+        if p.get("status") in PIPELINE and (p.get("units") or 0) >= 2:
+            z = find(p.get("lng"), p.get("lat"))
+            if z:
+                pipe[z]["projects"] += 1
+                pipe[z]["homes"] += p["units"]
+    years = (today - date.fromisoformat(first_year + "-07-01")).days / 365.25 - 0.5
+    out = {}
+    for z in sorted(set(sales) | set(pipe)):
+        s, m1, m0 = sales[z], median(sales[z]["recent"]), median(sales[z]["first"])
+        trend = round((m1 / m0) ** (1 / years) - 1, 3) if m1 and m0 and years > 0 else None
+        p, (homes, renters) = pipe[z], hh[z]
+        out[z] = {"houseSales": len(s["recent"]), "houseMedian": m1 and round(m1), "trend": trend,
+                  "newSales": s["new"], "smallSales": s["small"],
+                  "households": homes or None, "renters": round(renters) or None,
+                  "pipelineProjects": p["projects"], "pipelineHomes": p["homes"],
+                  "pipelinePerHousehold": round(p["homes"] / homes, 4) if homes else None,
+                  "thin": len(s["recent"]) < MIN_SALES}
+    return out
+
+
 def tracked(projects):
     """The site's projects (2+ homes) by building type and stage."""
     out = defaultdict(lambda: {"projects": 0, "homes": 0, "stages": Counter()})
@@ -226,7 +327,8 @@ def tracked(projects):
     return rows
 
 
-def run(today=None, records=None, projects=None, city=None, exports=None, cache=None, fetch_values=False):
+def run(today=None, records=None, projects=None, city=None, exports=None, cache=None, fetch_values=False,
+        history=None, zips=None, tracts=None):
     today = today or date.today()
     if records is None or projects is None:
         loaded, saved = stage_odds.load()
@@ -254,7 +356,11 @@ def run(today=None, records=None, projects=None, city=None, exports=None, cache=
                       + SINCE.isoformat() + "; projects tracked on Spokane in Progress",
             "outcomes": {"rates": rates, "byYear": table, "permits": len(sample), "projects": len(rows),
                          "tracked": sum(r["tracked"] for r in rows)},
-            "values": values(rows, pins, cache), "tracked": tracked(projects), "notes": notes}
+            "values": values(rows, pins, cache),
+            "submarkets": submarkets(cr.load_json(HISTORY, {}) if history is None else history,
+                                     zip_finder(cr.load_json(ZIPS, {}) if zips is None else zips),
+                                     cr.load_json(TRACTS, {}) if tracts is None else tracts, projects, today),
+            "tracked": tracked(projects), "notes": notes}
 
 
 def main(argv, projects=None, today=None):

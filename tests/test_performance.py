@@ -81,4 +81,24 @@ parcel_facts.ask_history = orig
 check(asked == ["p3", "p5"] and c["p1"]["values"][0]["total"] == 1, "recently asked parcels are skipped")
 check(c["p5"]["values"][0]["total"] == 900000 and c["p5"]["asked"] == "2026-12-14" and json.load(open(path))["p3"]["asked"] == "2026-12-14", "answers saved and dated")
 
+# Step 3: submarkets by ZIP.
+sq = lambda x0, y0: [[[x0, y0], [x0 + 1, y0], [x0 + 1, y0 + 1], [x0, y0 + 1], [x0, y0]]]  # noqa: E731
+Z = {"features": [{"properties": {"zip": "99901"}, "geometry": {"type": "Polygon", "coordinates": sq(0, 0)}},
+                  {"properties": {"zip": "99902"}, "geometry": {"type": "MultiPolygon", "coordinates": [sq(2, 0)]}}]}
+find = pf.zip_finder(Z)
+check(find(0.5, 0.5) == "99901" and find(2.5, 0.5) == "99902" and find(5, 5) is None and find(None, 1) is None, "points to ZIPs")
+today = date(2026, 12, 14)
+H = {"from": "2021-01-01", "sales": [[0.5, 0.5, 200000, "h", "2021-05-01", 0]] * 40 + [[0.5, 0.5, 300000, "h", "2026-06-01", 0]] * 40
+     + [[0.5, 0.5, 900000, "h", "2026-06-01", 1], [0.5, 0.5, 500000, "s", "2026-03-01", 0], [2.5, 0.5, 250000, "h", "2026-02-01", 0],
+        [9, 9, 1, "h", "2026-02-01", 0]]}
+TR = {"features": [{"properties": {"households": 1000, "renterShare": 0.5}, "geometry": {"type": "Polygon", "coordinates": [[[0.2, 0.2], [0.4, 0.2], [0.4, 0.4], [0.2, 0.2]]]}}]}
+P = [{"status": "Applied", "units": 20, "lat": 0.5, "lng": 0.5}, {"status": "Complete", "units": 50, "lat": 0.5, "lng": 0.5},
+     {"status": "Under Construction", "units": 1, "lat": 0.5, "lng": 0.5}, {"status": "Approved", "units": 6, "lat": 0.5, "lng": 2.5}]
+M = pf.submarkets(H, find, TR, P, today)
+a, b = M["99901"], M["99902"]
+check(a["houseSales"] == 40 and a["houseMedian"] == 300000 and a["newSales"] == 1 and a["smallSales"] == 1 and not a["thin"], "depth and level: older houses in the last year")
+check(0.08 < a["trend"] < 0.09, f"trend: 200k to 300k over the 5 years between the middles of 2021 and the last 12 months ({a['trend']})")
+check(a["pipelineHomes"] == 20 and a["households"] == 1000 and a["renters"] == 500 and a["pipelinePerHousehold"] == 0.02, "pipeline: 2+ homes, not finished, against households")
+check(b["thin"] and b["trend"] is None and b["pipelineHomes"] == 6 and b["pipelinePerHousehold"] is None, "a thin ZIP with no tract: no ratio")
+
 print(f"test_performance: {ok} checks passed")
