@@ -22,6 +22,30 @@ runs:
       with:
         path: ~/.cache/ms-playwright
         key: playwright-${{ runner.os }}-${{ inputs.all-browsers }}-${{ hashFiles('requirements-build.txt') }}
+    # The system libraries the browsers need (~150 MB of Ubuntu packages)
+    # come from Ubuntu's mirror, which some days crawls at a few dozen KB a
+    # second: setup then ran out the 15-minute clock and the test was marked
+    # failed though nothing was wrong (Dec. 2026, issue 354). So keep the
+    # downloaded packages between runs too (refreshed weekly), give up on a
+    # crawling mirror after 5 minutes and try Ubuntu's main one instead.
+    - name: Keep downloaded Ubuntu packages
+      id: apt-week
+      shell: bash
+      run: |
+        echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+        mkdir -p ~/.cache/apt-debs/partial
+        printf '%s\n' \
+          "Dir::Cache::Archives \"$HOME/.cache/apt-debs\";" \
+          'APT::Keep-Downloaded-Packages "true";' \
+          'Binary::apt-get::APT::Keep-Downloaded-Packages "true";' \
+          'Acquire::Retries "3";' \
+          'Acquire::http::Timeout "30";' \
+          | sudo tee /etc/apt/apt.conf.d/99keep-debs > /dev/null
+    - uses: actions/cache@v6
+      with:
+        path: ~/.cache/apt-debs
+        key: apt-${{ runner.os }}-${{ env.ImageOS }}-${{ inputs.all-browsers }}-${{ steps.apt-week.outputs.week }}
+        restore-keys: apt-${{ runner.os }}-${{ env.ImageOS }}-${{ inputs.all-browsers }}-
     - name: Install the test browser
       shell: bash
       run: |
@@ -31,8 +55,26 @@ runs:
         # need nothing from it.
         sudo grep -rl packages.microsoft.com /etc/apt/sources.list.d/ 2>/dev/null | xargs -r sudo rm -f
         if [ "${{ inputs.all-browsers }}" = "true" ]; then
-          python -m playwright install --with-deps chromium webkit firefox   # test_browsers.py: iPhone's engine and Firefox
-          sudo apt-get install -y --no-install-recommends poppler-utils   # pdf_thumbs.py
+          browsers="chromium webkit firefox"   # test_browsers.py: iPhone's engine and Firefox
+          extra="poppler-utils"                # pdf_thumbs.py
         else
-          python -m playwright install --with-deps chromium
+          browsers="chromium"
+          extra=""
         fi
+        deps() {
+          python -m playwright install-deps $browsers &&
+          { [ -z "$extra" ] || sudo apt-get install -y --no-install-recommends $extra; }
+        }
+        export browsers extra
+        export -f deps
+        if ! timeout 300 bash -c deps; then
+          echo "::warning::Ubuntu's package mirror was slow or failing; trying archive.ubuntu.com instead."
+          sudo dpkg --configure -a || true
+          sudo sed -i 's#http://azure\.archive\.ubuntu\.com#http://archive.ubuntu.com#g' \
+            /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null || true
+          deps
+        fi
+        python -m playwright install $browsers
+        # apt runs as root; let the cache step save what it downloaded.
+        sudo rm -rf ~/.cache/apt-debs/partial/* ~/.cache/apt-debs/lock
+        sudo chown -R "$(id -u):$(id -g)" ~/.cache/apt-debs
