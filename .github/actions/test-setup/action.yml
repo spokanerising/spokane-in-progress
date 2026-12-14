@@ -26,6 +26,10 @@ runs:
       shell: bash
       run: |
         pip install --quiet -r requirements-test.txt   # exact versions (#79)
+        # Some runners carry Microsoft's package list, which sometimes answers
+        # 403 and stops apt-get, and so the browser install (PR 347). The tests
+        # need nothing from it.
+        sudo grep -rl packages.microsoft.com /etc/apt/sources.list.d/ 2>/dev/null | xargs -r sudo rm -f
         if [ "${{ inputs.all-browsers }}" = "true" ]; then
           python -m playwright install --with-deps chromium webkit firefox   # test_browsers.py: iPhone's engine and Firefox
           sudo apt-get install -y --no-install-recommends poppler-utils   # pdf_thumbs.py
