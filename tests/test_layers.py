@@ -103,6 +103,15 @@ check(ly.round_coords([[-117.4123456, 47.6543219, 3.0]]) == [[-117.41235, 47.654
 check(ly.inside_area([{"geometry": {"coordinates": [[[-117.4, 47.6], [-117.3, 47.7]]]}}]), "inside")
 check(not ly.inside_area([{"geometry": {"coordinates": [[[-122.3, 47.6]]]}}]), "Seattle is outside")
 
+# Homes by vehicles available, renters and owners (B25044, issue 336): counts and margins; missing counts left out.
+row = {f"B25044_{i:03d}E": str(e) for i, e in zip(list(range(3, 9)) + list(range(10, 16)), (40, 300, 500, 200, 60, 20, 150, 400, 220, 50, 10, 5))}
+row.update({f"B25044_{i:03d}M": "30" for i in list(range(3, 9)) + list(range(10, 16))})
+c = ly.cars(row)
+check(c["carsOwn"] == [40, 300, 500, 200, 60, 20] and c["carsRent"] == [150, 400, 220, 50, 10, 5] and c["carsRentMoe"] == [30] * 6, c)
+row["B25044_012E"] = "-666666666"   # the Census's "no estimate"
+c = ly.cars(row)
+check("carsRent" not in c and "carsOwn" in c, f"a tenure with a missing count is left out: {sorted(c)}")
+
 # City-wide figures for the project page's tract table (#88).
 def fake_census(path, variables, place=None):
     assert place == ly.SPOKANE_PLACE
