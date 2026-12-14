@@ -53,7 +53,6 @@
    "text": "Construction finished on Oxbow Properties 4 Unit Apartment Building, four homes in Nevada Heights."
   },
   {
-   "context": "Issued 2 months after its first permit was filed.",
    "count": 7,
    "date": "2026-12-10",
    "detected": true,
@@ -1273,6 +1272,31 @@
    "url": "https://spokesman.com/stories/2026/jul/19/the-dirt-townhomes-planned-for-cora-avenue"
   },
   {
+   "date": "2026-07-17",
+   "homes": 11,
+   "id": "plat:monthly-b2503736:2026-07-17",
+   "kind": "plat",
+   "name": "Kodiak Lacey Townhomes",
+   "neighborhood": "Hillyard",
+   "project": "monthly-b2503736",
+   "source": "city",
+   "stage": "Approved",
+   "text": "Final plat recorded for Kodiak Lacey Townhomes, 11 homes in Hillyard."
+  },
+  {
+   "date": "2026-07-17",
+   "homes": 9,
+   "id": "plat:city-b24m0013pdev:2026-07-17",
+   "kind": "plat",
+   "name": "Kodiak Lacey Fourplexes",
+   "neighborhood": "Hillyard",
+   "project": "city-b24m0013pdev",
+   "source": "city",
+   "stage": "Stalled",
+   "stalledFrom": "Pre-Application",
+   "text": "Final plat recorded for Kodiak Lacey Fourplexes, nine homes in Hillyard."
+  },
+  {
    "date": "2026-07-16",
    "homes": 3,
    "id": "filed:city-b2610907bldc:2026-07-16",
@@ -1394,6 +1418,18 @@
    "source": "council",
    "stage": "Applied",
    "text": "City Council approved a Parking 2 People contract for Millennium Monroe 2, 43 homes in Emerson/Garfield."
+  },
+  {
+   "date": "2026-06-12",
+   "homes": 2,
+   "id": "plat:plat-lincoln-street-subdivision:2026-06-12",
+   "kind": "plat",
+   "name": "Lincoln Street Subdivision",
+   "neighborhood": "North Hill",
+   "project": "plat-lincoln-street-subdivision",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Final plat recorded for Lincoln Street Subdivision, two homes in North Hill."
   },
   {
    "date": "2026-06-08",
@@ -2062,7 +2098,7 @@
   },
   {
    "date": "2026-04-02",
-   "homes": 2,
+   "homes": 1,
    "id": "filed:plat-minnehaha-park-homes:2026-04-02",
    "kind": "filed",
    "name": "Minnehaha Park Homes",
@@ -2070,7 +2106,7 @@
    "project": "plat-minnehaha-park-homes",
    "source": "city",
    "stage": "Applied",
-   "text": "Building permit filed for Minnehaha Park Homes, two homes in Minnehaha."
+   "text": "Building permit filed for Minnehaha Park Homes, one home in Minnehaha."
   },
   {
    "date": "2026-04-02",
@@ -2949,6 +2985,13 @@
    "neighborhood": "Emerson/Garfield",
    "stage": "Complete"
   },
+  "city-b24m0013pdev": {
+   "homes": 9,
+   "name": "Kodiak Lacey Fourplexes",
+   "neighborhood": "Hillyard",
+   "stage": "Stalled",
+   "stalledFrom": "Pre-Application"
+  },
   "city-b24m0048pdev": {
    "homes": 32,
    "name": "West Hills Apartment Building",
@@ -3575,6 +3618,12 @@
    "stage": "Stalled",
    "stalledFrom": "Pre-Application"
   },
+  "monthly-b2503736": {
+   "homes": 11,
+   "name": "Kodiak Lacey Townhomes",
+   "neighborhood": "Hillyard",
+   "stage": "Approved"
+  },
   "monthly-b2600350": {
    "homes": 31,
    "name": "The Crest at Riverview Apartments",
@@ -3582,64 +3631,64 @@
    "stage": "Approved"
   },
   "plat-15th-avenue": {
-   "homes": 2,
+   "homes": 1,
    "name": "15th Avenue",
    "neighborhood": "Lincoln Heights",
    "stage": "Approved"
   },
   "plat-ah-land": {
-   "homes": 2,
+   "homes": 1,
    "name": "1728 W Buckeye Ave",
    "neighborhood": "Emerson/Garfield",
    "stage": "Applied"
   },
   "plat-ah-land-sp": {
-   "homes": 2,
+   "homes": 1,
    "name": "1729 W Grace Ave",
    "neighborhood": "Emerson/Garfield",
    "stage": "Applied"
   },
   "plat-baldwin-and-regal": {
-   "homes": 3,
+   "homes": 2,
    "name": "2901 E Baldwin Ave",
    "neighborhood": "Chief Garry Park",
    "stage": "Under Construction"
   },
   "plat-bond": {
-   "homes": 2,
+   "homes": 1,
    "name": "1215 E Christmas Tree Ln",
    "neighborhood": "Rockwood",
    "stage": "Approved"
   },
   "plat-chebotarev": {
-   "homes": 2,
+   "homes": 1,
    "name": "6206 N Smith St",
    "neighborhood": "Hillyard",
-   "stage": "Under Construction"
+   "stage": "Complete"
   },
   "plat-cornerstone": {
-   "homes": 2,
+   "homes": 1,
    "name": "1324 W Dalton Ave",
    "neighborhood": "Emerson/Garfield",
    "stage": "Applied"
   },
   "plat-courtland-avenue": {
-   "homes": 2,
+   "homes": 1,
    "name": "Courtland Avenue",
    "neighborhood": "Bemiss",
    "stage": "Approved"
   },
   "plat-dziubenko": {
-   "homes": 2,
+   "homes": 1,
    "name": "3986 S Trainor Rd",
    "neighborhood": "Grandview/Thorpe",
    "stage": "Applied"
   },
   "plat-emanuel-unit-lot": {
-   "homes": 2,
+   "homes": 1,
    "name": "Emanuel Unit Lot",
    "neighborhood": "Lincoln Heights",
-   "stage": "Under Construction"
+   "stage": "Complete"
   },
   "plat-greeley-27th-avenue": {
    "homes": 5,
@@ -3648,13 +3697,13 @@
    "stage": "Under Construction"
   },
   "plat-kahrimanovic": {
-   "homes": 2,
+   "homes": 1,
    "name": "4216 E 23rd Ave",
    "neighborhood": "Lincoln Heights",
    "stage": "Under Construction"
   },
   "plat-lincoln-sinto": {
-   "homes": 2,
+   "homes": 1,
    "name": "1404 N Lincoln St",
    "neighborhood": "Emerson/Garfield",
    "stage": "Approved"
@@ -3666,19 +3715,19 @@
    "stage": "Under Construction"
   },
   "plat-locarno": {
-   "homes": 2,
+   "homes": 1,
    "name": "1203 S Crestline St",
    "neighborhood": "Lincoln Heights",
    "stage": "Applied"
   },
   "plat-minnehaha-park-homes": {
-   "homes": 2,
+   "homes": 1,
    "name": "Minnehaha Park Homes",
    "neighborhood": "Minnehaha",
    "stage": "Applied"
   },
   "plat-palazzo-addition": {
-   "homes": 2,
+   "homes": 1,
    "name": "1707 N Stone St",
    "neighborhood": "Chief Garry Park",
    "stage": "Applied"
@@ -3696,7 +3745,7 @@
    "stage": "Complete"
   },
   "plat-siaz": {
-   "homes": 2,
+   "homes": 1,
    "name": "1107 S Greene St",
    "neighborhood": "Lincoln Heights",
    "stage": "Approved"
@@ -3711,10 +3760,10 @@
    "homes": 12,
    "name": "Strong Rd",
    "neighborhood": "Five Mile Prairie",
-   "stage": "Under Construction"
+   "stage": "Applied"
   },
   "plat-wolf": {
-   "homes": 2,
+   "homes": 1,
    "name": "1611 N Adams St",
    "neighborhood": "West Central",
    "stage": "Applied"
@@ -3746,7 +3795,7 @@
     "month": "2026-03"
    },
    {
-    "homes": 106,
+    "homes": 105,
     "month": "2026-04"
    },
    {

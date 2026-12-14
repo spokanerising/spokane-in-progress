@@ -1312,7 +1312,7 @@
  "plat-chebotarev": {
   "exact": true,
   "since": "2026-12-14",
-  "stage": "Under Construction"
+  "stage": "Complete"
  },
  "plat-chernioglo-2nd-addition": {
   "exact": false,
@@ -1372,7 +1372,7 @@
  "plat-emanuel-unit-lot": {
   "exact": true,
   "since": "2026-12-14",
-  "stage": "Under Construction"
+  "stage": "Complete"
  },
  "plat-everett-ave": {
   "exact": false,
@@ -1474,6 +1474,11 @@
   "since": "2023-11-21",
   "stage": "Approved"
  },
+ "plat-queen-avenue": {
+  "exact": false,
+  "since": "2026-09-29",
+  "stage": "Under Construction"
+ },
  "plat-radezky": {
   "exact": false,
   "since": "2024-02-14",
@@ -1531,8 +1536,8 @@
  },
  "plat-strong-rd": {
   "exact": true,
-  "since": "2026-12-10",
-  "stage": "Under Construction"
+  "since": "2026-12-14",
+  "stage": "Applied"
  },
  "plat-sun-on-summit-townhomes": {
   "exact": true,
@@ -1545,9 +1550,9 @@
   "stage": "Applied"
  },
  "plat-west-queen-avenue": {
-  "exact": false,
-  "since": "2026-09-29",
-  "stage": "Under Construction"
+  "exact": true,
+  "since": "2026-12-14",
+  "stage": "Applied"
  },
  "plat-wolf": {
   "exact": false,

@@ -99,7 +99,7 @@
     "noPermit": 38,
     "permitDead": 0,
     "reachedPermit": 0.309,
-    "repeatPredev": 1,
+    "repeatPredev": 2,
     "year": 2025
    },
    {
@@ -173,6 +173,8 @@
    }
   ],
   "appliedPlats": [
+   "plat-strong-rd",
+   "plat-west-queen-avenue",
    "plat-adams-townhomes",
    "plat-crown-ave-townhomes",
    "plat-east-5th-ave-townhomes",

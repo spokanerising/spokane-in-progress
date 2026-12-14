@@ -1,5 +1,12 @@
 [
  {
+  "id": "city-b25m0025pdev",
+  "name": "Byers Townhome Development",
+  "ai": "Construction of two fourplex apartment buildings, a carport, and eight cottage style homes.",
+  "city": "Byers Townhome Development Construction of two 4-plex apartment buildings and a carport. Cottage Homes Development and construction of 8 cottage style homes.",
+  "since": "2026-12-14"
+ },
+ {
   "id": "city-b2601077bldc",
   "name": "Perry District Apartments",
   "ai": "Construction of a four-story apartment building with 40 homes, surface parking, and site improvements.",
@@ -483,13 +490,6 @@
   "since": "2026-12-05"
  },
  {
-  "id": "city-b25m0025pdev",
-  "name": "Byers Townhome Development",
-  "ai": "Construction of two fourplex apartment buildings and a carport.",
-  "city": "Byers Townhome Development Construction of two 4-plex apartment buildings and a carport.",
-  "since": "2026-12-05"
- },
- {
   "id": "city-b24m0099pdev",
   "name": "Cancer Can't Lodge",
   "ai": "A new 20-unit building with 10 homes for short-term patient housing and 10 rental homes to be leased to hospitals.",
@@ -543,13 +543,6 @@
   "name": "Cook St Sixplex",
   "ai": "A new sixplex apartment building.",
   "city": "Cook St 6-Plex New 6-Plex apartment building.",
-  "since": "2026-12-05"
- },
- {
-  "id": "city-b25m0086pdev",
-  "name": "Cottage Homes",
-  "ai": "Development and construction of eight cottage style homes.",
-  "city": "Cottage Homes Development and construction of 8 cottage style homes.",
   "since": "2026-12-05"
  },
  {

@@ -269,6 +269,10 @@
 {
 "first": "",
 "units": 8
+},
+{
+"first": "2026-12-14",
+"units": 9
 }
 ],
 "city-b24m0015pdev": [
@@ -1051,6 +1055,12 @@
 "units": 2
 }
 ],
+"city-b2610050bldr": [
+{
+"first": "",
+"units": 3
+}
+],
 "city-b2610856bldc": [
 {
 "first": "",
@@ -1701,6 +1711,12 @@
 {
 "first": "",
 "units": 3
+}
+],
+"plat-queen-avenue": [
+{
+"first": "",
+"units": 2
 }
 ],
 "plat-radezky": [

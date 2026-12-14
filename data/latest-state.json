@@ -617,106 +617,16 @@
   }
  ],
  "pending": {
-  "plat-15th-avenue": {
-   "units": {
-    "seen": "2026-12-14",
-    "value": 2
-   }
-  },
-  "plat-ah-land": {
-   "units": {
-    "seen": "2026-12-14",
-    "value": 2
-   }
-  },
-  "plat-ah-land-sp": {
-   "units": {
-    "seen": "2026-12-14",
-    "value": 2
-   }
-  },
-  "plat-baldwin-and-regal": {
-   "units": {
-    "seen": "2026-12-14",
-    "value": 3
-   }
-  },
-  "plat-bond": {
-   "units": {
-    "seen": "2026-12-14",
-    "value": 2
-   }
-  },
   "plat-chebotarev": {
-   "units": {
+   "status": {
     "seen": "2026-12-14",
-    "value": 2
-   }
-  },
-  "plat-cornerstone": {
-   "units": {
-    "seen": "2026-12-14",
-    "value": 2
-   }
-  },
-  "plat-courtland-avenue": {
-   "units": {
-    "seen": "2026-12-14",
-    "value": 2
-   }
-  },
-  "plat-dziubenko": {
-   "units": {
-    "seen": "2026-12-14",
-    "value": 2
+    "value": "Complete"
    }
   },
   "plat-emanuel-unit-lot": {
-   "units": {
+   "status": {
     "seen": "2026-12-14",
-    "value": 2
-   }
-  },
-  "plat-kahrimanovic": {
-   "units": {
-    "seen": "2026-12-14",
-    "value": 2
-   }
-  },
-  "plat-lincoln-sinto": {
-   "units": {
-    "seen": "2026-12-14",
-    "value": 2
-   }
-  },
-  "plat-locarno": {
-   "units": {
-    "seen": "2026-12-14",
-    "value": 2
-   }
-  },
-  "plat-minnehaha-park-homes": {
-   "units": {
-    "seen": "2026-12-14",
-    "value": 2
-   }
-  },
-  "plat-palazzo-addition": {
-   "units": {
-    "seen": "2026-12-14",
-    "value": 2
-   }
-  },
-  "plat-siaz": {
-   "units": {
-    "seen": "2026-12-14",
-    "value": 2
-   }
-  },
-  "plat-wolf": {
-   "units": {
-    "seen": "2026-12-14",
-    "value": 2
+    "value": "Complete"
    }
   }
  },
@@ -1155,7 +1065,7 @@
    "permits": {},
    "stalledFrom": "Pre-Application",
    "status": "Stalled",
-   "units": 8
+   "units": 9
   },
   "city-b24m0015pdev": {
    "docs": [],
@@ -1539,7 +1449,7 @@
   "city-b2505565bldc": {
    "docs": [],
    "permits": {
-    "B2505565BLDC": "Final Inspection Done"
+    "B2505565BLDC": "CO Final"
    },
    "stalledFrom": "",
    "status": "Complete",
@@ -1852,8 +1762,8 @@
   "city-b25m0025pdev": {
    "docs": [],
    "permits": {},
-   "stalledFrom": "Pre-Application",
-   "status": "Stalled",
+   "stalledFrom": "",
+   "status": "Pre-Application",
    "units": 8
   },
   "city-b25m0026pdev": {
@@ -2419,7 +2329,7 @@
   "city-b2615612bldr": {
    "docs": [],
    "permits": {
-    "B2615612BLDR": "Revisions Required"
+    "B2615612BLDR": "Plan Review"
    },
    "stalledFrom": "",
    "status": "Applied",
@@ -2948,7 +2858,7 @@
    },
    "stalledFrom": "",
    "status": "Under Construction",
-   "units": 6
+   "units": 5
   },
   "plat-courtland-avenue": {
    "docs": [],
@@ -2978,7 +2888,7 @@
    },
    "stalledFrom": "",
    "status": "Under Construction",
-   "units": 4
+   "units": 3
   },
   "plat-dziubenko": {
    "docs": [],
@@ -3008,7 +2918,7 @@
    "permits": {},
    "stalledFrom": "",
    "status": "Applied",
-   "units": 4
+   "units": 3
   },
   "plat-greeley-27th-avenue": {
    "docs": [],
@@ -3027,7 +2937,7 @@
    "permits": {},
    "stalledFrom": "",
    "status": "Applied",
-   "units": 8
+   "units": 7
   },
   "plat-kahrimanovic": {
    "docs": [],
@@ -3076,7 +2986,7 @@
    },
    "stalledFrom": "",
    "status": "Under Construction",
-   "units": 9
+   "units": 8
   },
   "plat-locarno": {
    "docs": [
@@ -3121,6 +3031,16 @@
    "stalledFrom": "",
    "status": "Approved",
    "units": 3
+  },
+  "plat-queen-avenue": {
+   "docs": [],
+   "permits": {
+    "B2607455BLDR": "Issued",
+    "B2615418BLDR": "Plan Review"
+   },
+   "stalledFrom": "",
+   "status": "Under Construction",
+   "units": 2
   },
   "plat-radezky": {
    "docs": [],
@@ -3207,22 +3127,13 @@
    "permits": {},
    "stalledFrom": "",
    "status": "Applied",
-   "units": 12
+   "units": 11
   },
   "plat-strong-rd": {
    "docs": [],
-   "permits": {
-    "B2614630BLDR": "Issued",
-    "B2614631BLDR": "Issued",
-    "B2614677BLDR": "Issued",
-    "B2614678BLDR": "Issued",
-    "B2614679BLDR": "Issued",
-    "B2614680BLDR": "Issued",
-    "B2616801BLDR": "Issued",
-    "B2618074BLDR": "Plan Review Approved"
-   },
+   "permits": {},
    "stalledFrom": "",
-   "status": "Under Construction",
+   "status": "Applied",
    "units": 12
   },
   "plat-sun-on-summit-townhomes": {
@@ -3241,12 +3152,9 @@
   },
   "plat-west-queen-avenue": {
    "docs": [],
-   "permits": {
-    "B2607455BLDR": "Issued",
-    "B2615418BLDR": "Plan Review"
-   },
+   "permits": {},
    "stalledFrom": "",
-   "status": "Under Construction",
+   "status": "Applied",
    "units": 2
   },
   "plat-wolf": {

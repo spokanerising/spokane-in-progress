@@ -2581,6 +2581,17 @@
   "reason": null,
   "source": "A second phase of the Millennium Monroe Project to add 43 new apartment units to a new, 4-story, elevator served, slab on grade, multifamily building."
  },
+ "b05abc1164643abda76b": {
+  "at": "2026-12-14",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "name": null,
+  "output": "Construction of two fourplex apartment buildings, a carport, and eight cottage style homes.",
+  "projectName": "Byers Townhome Development",
+  "prompt": "3",
+  "raw": "NAME: Byers Townhome Development\nTEXT: Construction of two fourplex apartment buildings, a carport, and eight cottage style homes.",
+  "reason": null,
+  "source": "Byers Townhome Development Construction of two 4-plex apartment buildings and a carport. Cottage Homes Development and construction of 8 cottage style homes."
+ },
  "b076e3896a2b05a6f986": {
   "at": "2026-12-05",
   "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
