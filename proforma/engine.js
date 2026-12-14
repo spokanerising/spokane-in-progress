@@ -254,6 +254,14 @@
   // location adjustment, its vacancy and the home size it describes, how it was found ("uw" measured, "proxy" carried
   // over, "est" the old placeholder), and the evidence id. Prefers evidence.py's file; without it, the survey file
   // directly, by the same rule. Readers' numbers never come in here.
+  // Construction months for a type (issue 336, calibration): Spokane's own median from its permits (evidence.py, from
+  // the delivery forecast) where a type matches what was measured: duplex to fourplex and townhomes against buildings
+  // of 2-4 homes, walk-ups against buildings of 5+. Larger types keep our placeholder: too few have finished here.
+  const BUILD_EV = { tri: "small", four: "small", town: "small", walk: "large" };
+  function buildMonths(type, ctx) {
+    const t = typeOf(ctx, type), k = BUILD_EV[type], it = k && ctx.snap.ev && ctx.snap.ev[`time.build.${k}`];
+    return it && it.status === "observed" && it.value > 0 ? { months: it.value, id: `time.build.${k}`, kind: "observed" } : { months: t.build, id: "assume.types", kind: "scenario" };
+  }
   const hasRents = (ctx) => !!(ctx.snap.uw || (ctx.snap.ev && ctx.snap.ev["rent.1"] && ctx.snap.ev["rent.1"].status === "observed"));
   function resolveRent(b, ctx) {
     const D = ctx.snap.D, S = bedSizes(D), ev = ctx.snap.ev, it = ev && ev[`rent.${b}`], near = [1, 1, 2, 2][b];
@@ -334,12 +342,12 @@
         siteStorm: S.storm, siteSidewalk: S.sidewalk, siteExtra: 0 }))(D.site) : {}),
       ...((r) => (r ? { rentHome: r.rentHome, vac: r.vac } : {}))(hasRents(ctx) && u > 0 ? mixRent(groups(sc, ctx)) : null),
       ltc: d.ltc, rate: r.sofr + r.constructionSpread, perm: r.t10 + r.permSpread, cap: d.cap, exit: d.exit,
-      predev: t.predev, build: t.build + Math.min(10, u > 40 ? Math.round((u - 40) / 25) : 0),
+      predev: t.predev, build: Math.round(buildMonths(sc.type, ctx).months) + Math.min(10, u > 40 ? Math.round((u - 40) / 25) : 0),
       lease: Math.min(sc.tenure === "rent" ? 24 : 30, Math.max(2, Math.ceil(u / (sc.tenure === "rent" ? d.leasePerMonth : d.salesPerMonth)))),
       hold: d.hold, growth: R && R.five != null ? Math.round(R.five * 1000) / 1000 : d.growth, margin: d.margin,
       ...(D.parking ? { parkSurface: D.parking.surface, parkInside: D.parking.inside, parkUnder: D.parking.under, parkPad: D.parking.pad,
         parkGarage: D.parking.garagePerSqFt, parkFee: D.parking.fee, parkTake: 1, parkSale: D.parking.sale } : {}),
-      ...(D.taxes ? { salesTax: rateOn(D.taxes.sales, addMonths(ctx.snap.today || D.taxes.sales[0].from, t.predev + Math.round(t.build / 2))) } : {}),
+      ...(D.taxes ? { salesTax: rateOn(D.taxes.sales, addMonths(ctx.snap.today || D.taxes.sales[0].from, t.predev + Math.round(Math.round(buildMonths(sc.type, ctx).months) / 2))) } : {}),
       ...(D.retail && retailOk(sc, ctx) ? { retailRent: P.fam === "dt" ? D.retail.rentDowntown : D.retail.rent, retailVac: D.retail.vac, retailTi: D.retail.ti, retailMonths: D.retail.months } : {}),
       ...(capRent(sc, ctx) ? { capRent: capRent(sc, ctx) } : {}),
       ...(D.lihtc && sc.prog === "lihtc" ? { creditPrice: D.lihtc.price, bondCost: D.lihtc.bondCost, bondMonths: D.lihtc.months } : {}),
@@ -1041,7 +1049,7 @@
     };
   }
 
-  const E = { mix, groups, resolveRent, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
+  const E = { mix, groups, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
   if (typeof module !== "undefined" && module.exports) module.exports = E;
   else root.ProFormaEngine = E;
 })(this);

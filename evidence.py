@@ -8,7 +8,7 @@ stand behind it, what it may and may not stand for, and its status:
   unsupported  no responsible figure exists; the card asks what it would take instead
 
 It reads only files the refreshes already saved (uw-rents.json, sales.json, buyers.json, market.json,
-proforma.json), so it runs anywhere with no network:
+forecast.json, proforma.json), so it runs anywhere with no network:
 
   python3 evidence.py            -> data/evidence.json
 
@@ -18,6 +18,7 @@ validated, is proforma/register.json (kept by hand); this file checks that every
 Standard library only. Runs in .github/workflows/market.yml after the sources refresh.
 """
 import json
+import math
 import os
 import sys
 from datetime import date
@@ -118,6 +119,67 @@ def sales(sl):
     return out
 
 
+def mi(a, b):
+    kx = 69.05 * math.cos(math.radians(47.66))
+    return math.hypot((a[0] - b[0]) * kx, (a[1] - b[1]) * 69.05)
+
+
+def new_vs_nearby(sl, radius=0.5, least=5, same=0.06):
+    """Each new home's price over the median older house sold within half a mile in the same 12 months. Sales within
+    about 100 m of each other count as one project (their median), so a 12-home plat is one vote, not twelve."""
+    if not sl or not sl.get("sales"):
+        return {}
+    rows = [r for r in sl["sales"] if r[3] == "h"]
+    old = [r for r in rows if not r[5]]
+    ratios = []
+    for r in (r for r in rows if r[5]):
+        near = [o[2] for o in old if mi(r, o) <= radius]
+        if len(near) >= least:
+            ratios.append((r, r[2] / quart(near, 0.5)))
+    groups = []
+    for r, x in ratios:
+        for g in groups:
+            if mi(r, g[0][0]) <= same:
+                g.append((r, x))
+                break
+        else:
+            groups.append([(r, x)])
+    per = [quart([x for _, x in g], 0.5) for g in groups]
+    what = "New homes' sale price over the median older house sold within half a mile"
+    if len(per) < 10:
+        return {"sale.newVsNearby": item(what, "unsupported", sl.get("source"), sl.get("to"), n=len(ratios), projects=len(per), why="fewer than 10 projects")}
+    return {"sale.newVsNearby": item(
+        what, "observed", sl.get("source"), sl.get("to"), value=round(quart(per, 0.5), 2), lo=round(quart(per, 0.25), 2), hi=round(quart(per, 0.75), 2),
+        unit="ratio", n=len(ratios), projects=len(per), geo="City of Spokane", span=[sl.get("from"), sl.get("to")],
+        fits="new homes (matched to a permit since 2021) sold as houses on their own lots, against older houses nearby",
+        notFor="a premium per sq. ft.: county records carry no size, and many new homes are smaller than the houses around them")}
+
+
+def timing(fc):
+    """Months from permit filing to issue, and from issue to final inspection, fitted to Spokane's own permits
+    (forecast.py, issue 293): homes in buildings of 2-4 and of 5+."""
+    out = {}
+    fit = fc and fc.get("fit") or {}
+    for g, key in (("2-4", "small"), ("5+", "large")):
+        f = fit.get(g)
+        if not f:
+            out[f"time.build.{key}"] = item(f"Construction months, buildings of {g} homes", "unsupported", None, None, why="no forecast file")
+            continue
+        b, r = f["build"], f["review"]
+        src = "Spokane in Progress delivery forecast (forecast.py): the city's building permits since 2024"
+        out[f"time.build.{key}"] = item(
+            f"Construction months, permit issue to final inspection, buildings of {g} homes", "observed", src, fc.get("asOf"),
+            value=b["medianMonths"], lo=b["medianLow"], hi=b["medianHigh"], unit="months", n=f["buildPermits"], projects=f["buildProjects"],
+            finished=f["finished"], geo="City of Spokane", census=f.get("censusMonths"),
+            fits="buildings of " + g + " homes; few large buildings have finished, so the Census national figure still weighs on it",
+            notFor="a guarantee for any one project; the range is the uncertainty in the median, not in a project")
+        out[f"time.review.{key}"] = item(
+            f"Permit review months, filing to issue, buildings of {g} homes", "observed", src, fc.get("asOf"),
+            value=r["medianMonths"], lo=r["medianLow"], hi=r["medianHigh"], unit="months", n=f["permits"], projects=f["projects"], issued=r.get("p"),
+            geo="City of Spokane", notFor="design and land-use time before filing, which no public record dates")
+    return out
+
+
 def buyers(bf):
     out = {}
     m = bf and bf.get("mortgage")
@@ -141,13 +203,15 @@ def scenarios(D):
 def build(today=None, files=None):
     """files: paths to use in place of data/ (tests); keys proforma, uw, market, sales, buyers."""
     f = dict(proforma=os.path.join("data", "proforma.json"), uw=os.path.join("data", "uw-rents.json"), market=os.path.join("data", "market.json"),
-             sales=os.path.join("data", "sales.json"), buyers=os.path.join("data", "buyers.json"))
+             sales=os.path.join("data", "sales.json"), buyers=os.path.join("data", "buyers.json"), forecast=os.path.join("data", "forecast.json"))
     f.update(files or {})
     D = read(f["proforma"]) or {}
     items = {}
     items.update(rents(read(f["uw"]), D))
     items.update(location(read(f["market"])))
     items.update(sales(read(f["sales"])))
+    items.update(new_vs_nearby(read(f["sales"])))
+    items.update(timing(read(f["forecast"])))
     items.update(buyers(read(f["buyers"])))
     items.update(scenarios(D))
     return {"version": VERSION, "built": (today or date.today()).isoformat(),

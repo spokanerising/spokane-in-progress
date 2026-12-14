@@ -45,7 +45,7 @@ shutil.copy(os.path.join(HERE, "fixtures", "uw-rents.json"), os.path.join(site, 
 for f in ("sales.json", "buyers.json"):   # sales.py: county sales nearby, the mortgage rate, and incomes (issue 336, step 3)
     shutil.copy(os.path.join(HERE, "fixtures", f), os.path.join(site, "data", f))
 import evidence  # noqa: E402  evidence.py: every market figure with its status, built from the same fixtures (issue 336)
-json.dump(evidence.build(None, {k: os.path.join(HERE, "fixtures", f) for k, f in (("uw", "uw-rents.json"), ("sales", "sales.json"), ("buyers", "buyers.json"))}),
+json.dump(evidence.build(None, {k: os.path.join(HERE, "fixtures", f) for k, f in (("uw", "uw-rents.json"), ("sales", "sales.json"), ("buyers", "buyers.json"), ("forecast", "forecast.json"))}),
           open(os.path.join(site, "data", "evidence.json"), "w"))
 _box = lambda x0, y0, x1, y1, props: {"type": "Feature", "properties": props, "geometry": {"type": "Polygon", "coordinates": [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]]}}
 json.dump({"type": "FeatureCollection", "features": [_box(-117.45, 47.60, -117.30, 47.655, {"area": "South"})]}, open(os.path.join(site, "layers", "impact-fees.geojson"), "w"))
