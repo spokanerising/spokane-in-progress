@@ -95,18 +95,19 @@
    "resized": 24,
    "source": "Spokane in Progress projects, scored by proforma/backtest.js",
    "stalled": {
-    "medianMargin": -0.352,
+    "medianMargin": -0.29,
     "n": 42,
     "verdicts": {
-     "below": 41,
-     "depends": 1
+     "below": 40,
+     "depends": 1,
+     "meets": 1
     }
    },
    "status": "proxy",
    "unit": "chance a project that went ahead outscores one that stalled",
-   "value": 0.335,
+   "value": 0.351,
    "went": {
-    "medianMargin": -0.535,
+    "medianMargin": -0.415,
     "n": 19,
     "verdicts": {
      "below": 19
@@ -420,18 +421,32 @@
    "what": "Permit review months, filing to issue, buildings of 2-4 homes"
   },
   "tune.cost.large": {
-   "observed": null,
-   "source": null,
-   "status": "unsupported",
-   "what": "Cost factor tuned to projects that went ahead, buildings of five or more homes",
-   "why": "the costs alone can't close the gap within the search's limits"
+   "after": 0.0,
+   "before": -0.437,
+   "fits": "Spokane's building, design and operating costs, which no public survey measures",
+   "geo": "City of Spokane",
+   "n": 9,
+   "notFor": "a bid for any one building; it carries whatever else the pro forma gets wrong about these projects",
+   "observed": "2026-12-14",
+   "source": "Spokane in Progress projects that went ahead, scored by proforma/backtest.js",
+   "status": "proxy",
+   "unit": "times the building, design and operating costs",
+   "value": 0.667,
+   "what": "Cost factor tuned to projects that went ahead, buildings of five or more homes"
   },
   "tune.cost.small": {
-   "observed": null,
-   "source": null,
-   "status": "unsupported",
-   "what": "Cost factor tuned to projects that went ahead, buildings of three or four homes, and townhomes",
-   "why": "the costs alone can't close the gap within the search's limits"
+   "after": 0.0,
+   "before": -0.411,
+   "fits": "Spokane's building, design and operating costs, which no public survey measures",
+   "geo": "City of Spokane",
+   "n": 10,
+   "notFor": "a bid for any one building; it carries whatever else the pro forma gets wrong about these projects",
+   "observed": "2026-12-14",
+   "source": "Spokane in Progress projects that went ahead, scored by proforma/backtest.js",
+   "status": "proxy",
+   "unit": "times the building, design and operating costs",
+   "value": 0.665,
+   "what": "Cost factor tuned to projects that went ahead, buildings of three or four homes, and townhomes"
   },
   "value.built.large": {
    "fits": "projects built since 2020 whose value has settled; the assessor's estimate, not a sale",
