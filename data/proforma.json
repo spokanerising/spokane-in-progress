@@ -422,6 +422,30 @@
   "oldrent": [
    "Spokane",
    "Zillow's typical Spokane rent, for the building that stands there now"
+  ],
+  "retailRent": [
+   "Spokane",
+   "CoStar via ACTIV8 Real Estate, Q3 2026: retail asks $16.94 a sq. ft. a year citywide, $20.90 downtown; taken net of taxes, insurance and upkeep"
+  ],
+  "retailVac": [
+   "Spokane",
+   "Retail vacancy was 4.7% in Q3 2026 (CoStar via ACTIV8); new space starts empty, so a little more is assumed"
+  ],
+  "retailTi": [
+   "est",
+   "Allowance to fit out each tenant's space; a rule of thumb"
+  ],
+  "retailMonths": [
+   "est",
+   "Months to fill new ground-floor retail after completion"
+  ],
+  "platCost": [
+   "Spokane",
+   "City short plat fees (about $6,600) plus an estimated $2,000 a lot for survey, engineering and the HOA's papers"
+  ],
+  "platMonths": [
+   "est",
+   "Months the plat adds before sales can close"
   ]
  },
  "permitFee": {
@@ -536,5 +560,22 @@
   "relocPerHome": 5000,
   "oldRent": 1250,
   "emptyMonths": 3
+ },
+ "retail": {
+  "_about": "Retail on the ground floor (issue 320, step F). Spokane's average retail asking rent was $16.94 a sq. ft. a year in Q3 2026, $20.90 downtown and $22.78 on the South Hill, with 4.7% vacancy (CoStar, via ACTIV8 Real Estate's Q3 2026 Spokane retail report). New ground-floor space is taken at about the citywide average, net (tenants pay taxes, insurance and upkeep), with more vacancy than the market's average since new space starts empty. Fit-out allowance, the taller first floor and the cap-rate premium are rules of thumb. Spokane's 2024 center-and-corridor code (SMC 17C.122) doesn't require ground-floor retail.",
+  "rent": 17,
+  "rentDowntown": 21,
+  "vac": 0.08,
+  "ti": 40,
+  "months": 12,
+  "eff": 0.9,
+  "groundPremium": 0.05,
+  "capPremium": 0.01
+ },
+ "plat": {
+  "_about": "Townhomes on their own lots need a unit lot subdivision, approved as a short plat (issue 320, step F). City fees: preliminary short plat $4,325 (short plat process sheet) and final short plat $2,271 plus $30 a lot (land use fees, May 2025), about $6,600 with the processing and technology fees. Survey, engineering and the HOA's papers are an estimate per lot. The plat adds a few months before sales can close.",
+  "fees": 6600,
+  "perLot": 2000,
+  "months": 4
  }
 }

@@ -7,6 +7,7 @@
 - step E: the wider search and its locks, the bad and good tests, the verdict (all words occur), and what flips it
 - step F: sales tax on construction, excise tax on sales, MFTE set-asides, fees and start date
 - step F: lots with a building: the property's price, clearing costs, an owner's two answers, keeping the building
+- step F: retail on the ground floor; townhomes on their own lots or as condos
 - it never changes the scenario it is given."""
 import json, os, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -199,7 +200,7 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   const noCov = E.evaluate(S({ tenure: "rent", covenant: false }), ctx);
   check(noCov.wa.enclosure && close(noCov.legal, K.enclosureFixed + K.enclosurePerHome * 12, 1e-12), "a rental without the covenant pays for the enclosure inspection");
   const tw = E.compare(E.settle({ type: "town", tenure: "sell", prog: "market", size: 1400, units: 8, floors: 3, ov: {}, park: { where: "none" } }, ctx), ctx);
-  check(tw.sell.wa.warranty === null && !tw.sell.wa.enclosure && tw.ceiling === null && tw.sell.legal === 0, "townhomes sold on their own lots: no condo warranty or enclosure costs");
+  check(tw.sell.wa.warranty === null && !tw.sell.wa.enclosure && tw.ceiling === null && tw.sell.legal === (RAW.plat ? tw.sell.a.platCost : 0), "townhomes sold on their own lots: no condo warranty or enclosure costs, only the plat");
   const early = E.rules(s12, { snap: Object.assign({}, snap, { today: "2026-01-01" }), site: ctx.site }, 1);
   check(early.warranty === "implied", `a 4-story condo created before June 11, 2026 gets the implied warranties: ${early.created}`);
 }
@@ -301,6 +302,40 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   check(E.lotMode(ck.site, "buy").P.lotSqFt === 7000, "switching back gives the whole lot");
   const vac = { snap, site: { P, B: null, mode: null, mfte: null, qct: false, tif: "South", tifMapped: true, zip: null } }, v = E.evaluate(S(vac), vac);
   check(v.land === 68000 && v.clear === 0 && v.cash === null, "a vacant lot is unchanged");
+}
+
+// 12. Step F: retail on the ground floor, and townhomes on their own lots or as condos.
+{
+  const snap = E.snapshot({ proforma: RAW, rates, market: null, benefits: null }, "2026-12-13"), Rt = RAW.retail, Pl = RAW.plat;
+  const site = (fam) => ({ P: { id: "r", fam, floors: 6, footprintSqFt: 9000, floorAreaSqFt: 54000, lotSqFt: 14000, landValue: 500000 }, B: null, mfte: null, qct: false, tif: "South", tifMapped: true, zip: null });
+  const ctx = { snap, site: site("cc") };
+  const S = (o, c) => E.settle(Object.assign({ type: "pod", tenure: "rent", prog: "market", size: 750, units: 1e6, floors: 6, ov: { rentHome: 2100 }, park: { per: null, count: null, where: "surface" } }, o), c || ctx);
+  const h = S({}), r = S({ ground: "retail" }), mh = E.evaluate(h, ctx), mr = E.evaluate(r, ctx);
+  check(r.units < h.units && mr.retail && mr.retail.gross === 9000 && mr.retail.sqft === Math.round(9000 * Rt.eff), `retail takes the ground floor; the homes get the rest (${h.units} → ${r.units})`);
+  check(close(mr.retail.noi, mr.retail.sqft * Rt.rent * (1 - Rt.vac), 1e-9) && mr.a.retailRent === Rt.rent, "net retail rent, less vacancy");
+  check(close(mr.retail.value, mr.retail.noi / (mr.a.cap + Rt.capPremium) - mr.retail.noi * Rt.months / 12, 1e-9) && close(mr.value - mr.retail.value, mr.noi === 0 ? 0 : mr.value - mr.retail.value, 1), "valued at a higher cap rate, less the rent lost filling it");
+  check(close(mr.retail.cost, 9000 * mr.a.cost * (1 + Rt.groundPremium) + mr.retail.sqft * Rt.ti, 1e-9) && mr.hard > mr.retail.cost, "a taller first floor plus fit-out");
+  const rich = E.evaluate(S({ ground: "retail", ov: { rentHome: 2100, retailRent: 60 } }), ctx);
+  check(rich.margin > mr.margin, "higher retail rent, better margin");
+  check(E.evaluate(S({ ground: "retail" }, { snap, site: site("dt") }), { snap, site: site("dt") }).a.retailRent === Rt.rentDowntown, "downtown retail rent");
+  const res = { snap, site: site("res") };
+  check(!E.retailOk(S({}, res), res) && !E.settle(Object.assign({}, S({}, res), { ground: "retail" }), res).ground, "no retail in residential zones");
+  check(!E.retailOk(S({ type: "walk", floors: 4, size: 750 }), ctx), "no retail under walk-up flats");
+  const found = E.search(S({}), ctx, {});
+  check(found.some((o) => o.ground === "retail") && found.some((o) => o.id === "pod" && !o.ground), "the search tries the ground floor both ways");
+  const o = found.find((x) => x.ground === "retail"), again = E.evaluate(E.settle(o.scenario, ctx), ctx);
+  check(Math.abs(again.margin - o.margin) < 1e-12, "a retail option scores as it shows");
+  const sw = E.evaluate(S({ tenure: "sell", ground: "retail" }), ctx);
+  check(sw.retail && sw.sales > sw.units * sw.a.saleHome * (1 - sw.a.sellCost) - 1e9 && sw.wa, "condos over retail sell the retail too");
+  // townhomes
+  const tsite = { P: { id: "t", fam: "res", floors: 3, footprintSqFt: 5000, floorAreaSqFt: 15000, lotSqFt: 9800, landValue: 200000 }, B: null, mfte: null, qct: false, tif: "South", tifMapped: true, zip: null }, tc = { snap, site: tsite };
+  const T = (o) => E.settle(Object.assign({ type: "town", tenure: "sell", prog: "market", size: 1400, units: 7, floors: 3, ov: {}, park: { where: "garage1" } }, o), tc);
+  const l = E.evaluate(T({}), tc), k = E.evaluate(T({ plat: "condo" }), tc);
+  check(l.lots && l.a.platCost === Pl.fees + Pl.perLot * T({}).units && l.P0 === Math.round(l.a.predev) + Pl.months && !l.cond, "own lots: plat fees and months, no condo law");
+  check(!k.lots && k.cond === "condo" && k.legal >= k.a.condoSetup && k.P0 === Math.round(k.a.predev) && E.saleKey(T({ plat: "condo" })) === "condo", "as condos: condo papers and warranty rules, condo prices, no plat");
+  check(k.wa && k.wa.warranty === "insured", "7 townhomes, not stacked: the insured warranty may apply");
+  check(E.search(T({}), tc, {}).some((x) => x.id === "town" && x.plat === "condo"), "the search tries both");
+  check(!E.settle(Object.assign({}, T({}), { tenure: "rent", plat: "condo" }), tc).plat, "rentals have no plat choice");
 }
 
 console.log(JSON.stringify(out));

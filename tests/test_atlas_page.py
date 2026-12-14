@@ -420,6 +420,50 @@ with sync_playwright() as pw:
         check(not errs, f"{width}px step F: {errs}")
         pg.close()
 
+    # Issue 320, step F: retail on the ground floor (907 S Perry, CC1) and townhomes on their own lots or as condos.
+    rq = recs["b2411"]["ring"][0]
+    for width in (1280, 390):
+        pg = b.new_page(viewport={"width": width, "height": 900})
+        errs = []
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+        wire(pg, site)
+        pg.goto(SITE + f"/atlas.html?lot=b2411&ll={rq[0]},{rq[1]}")
+        pg.wait_for_function(READY, timeout=30000)
+        pg.wait_for_selector(".pf__tabs [data-tab=p]")
+        pg.click(".pf__tabs [data-tab=p]")
+        if pg.locator(".pf__chip[data-type=pod]").count():
+            pg.click(".pf__chip[data-type=pod]")
+            pg.click("[data-ground=retail]")
+            pg.wait_for_selector(".pf__cmpx")
+            st = pg.evaluate("ProForma._state().st")
+            m = pg.evaluate("ProForma._state().model()")
+            txt = pg.text_content(".pf__plat")
+            check(st["ground"] == "retail" and m["retail"]["sqft"] > 0 and "Does retail help?" in txt and "Retail on the ground floor" in txt, f"{width}px: retail on the ground floor, compared with homes")
+            pg.fill("#pf-g-retailRent", "60")
+            pg.dispatch_event("#pf-g-retailRent", "change")
+            m2 = pg.evaluate("ProForma._state().model()")
+            check(m2["a"]["retailRent"] == 60 and m2["margin"] > m["margin"], f"{width}px: a higher retail rent raises the margin")
+            if os.environ.get("SHOTS"):
+                pg.locator("#card").screenshot(path=f"/tmp/f-retail-{width}.png")
+            pg.click("[data-ground=homes]")
+            check(pg.evaluate("ProForma._state().st.ground") == "homes", f"{width}px: back to homes")
+        else:
+            check(False, "907 S Perry should allow a 5-over-1")
+        pg.click(".pf__chip[data-type=town]")
+        pg.click("[data-ten=sell]")
+        pg.wait_for_selector(".pf__plat")
+        txt = pg.text_content(".pf__plat")
+        check("On their own lots" in txt and "As condos" in txt and "plat" in txt, f"{width}px: townhome lots or condos: {txt[:160]}")
+        pg.click("[data-plat]")
+        check(pg.evaluate("ProForma._state().st.plat") == "condo" and pg.evaluate("ProForma._state().model().cond") == "condo", f"{width}px: show condos")
+        if os.environ.get("SHOTS"):
+            pg.locator("#card").screenshot(path=f"/tmp/f-town-{width}.png")
+        over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+        check(over <= 1, f"{width}px: part 3 scrolls sideways by {over}px")
+        check(not errs, f"{width}px part 3: {errs}")
+        pg.close()
+
     # Issue 320, step B: this week's rates and the city's fee map fail to load; the card still works, and says so.
     os.remove(os.path.join(site, "data", "rates.json"))
     os.remove(os.path.join(site, "layers", "impact-fees.geojson"))
