@@ -1644,12 +1644,12 @@
   },
   {
    "path": "rentLimits.mfte80[]",
-   "what": "Most an affordable home may rent for, by bedrooms (MFTE 80%, tax credits 60%, HUD FMR)",
+   "what": "Most an affordable home may rent for, by bedrooms (MFTE 80%, tax credits 60%, Parking 2 People 115%; HUD FMR scales studio and 3-bed rents)",
    "units": "$ a month",
    "kind": "program",
    "tier": "Spokane",
    "status": "observed",
-   "source": "City of Spokane 2026–27 maximum rents by bedroom count (60% of median income for tax credits, 80% for MFTE), or HUD’s FY2027 Fair Market Rent for Parking 2 People; the bedrooms are guessed from the home’s size",
+   "source": "City of Spokane 2026–27 maximum rents by bedroom count (60% of median income for tax credits, 80% for MFTE, 115% for Parking 2 People); the bedrooms are guessed from the home’s size",
    "sourceKey": "capRent",
    "refresh": "yearly",
    "field": "capRent",
@@ -1659,12 +1659,12 @@
   },
   {
    "path": "rentLimits.lihtc60[]",
-   "what": "Most an affordable home may rent for, by bedrooms (MFTE 80%, tax credits 60%, HUD FMR)",
+   "what": "Most an affordable home may rent for, by bedrooms (MFTE 80%, tax credits 60%, Parking 2 People 115%; HUD FMR scales studio and 3-bed rents)",
    "units": "$ a month",
    "kind": "program",
    "tier": "Spokane",
    "status": "observed",
-   "source": "City of Spokane 2026–27 maximum rents by bedroom count (60% of median income for tax credits, 80% for MFTE), or HUD’s FY2027 Fair Market Rent for Parking 2 People; the bedrooms are guessed from the home’s size",
+   "source": "City of Spokane 2026–27 maximum rents by bedroom count (60% of median income for tax credits, 80% for MFTE, 115% for Parking 2 People); the bedrooms are guessed from the home’s size",
    "sourceKey": "capRent",
    "refresh": "yearly",
    "field": "capRent",
@@ -1674,17 +1674,32 @@
   },
   {
    "path": "rentLimits.fmr[]",
-   "what": "Most an affordable home may rent for, by bedrooms (MFTE 80%, tax credits 60%, HUD FMR)",
+   "what": "Most an affordable home may rent for, by bedrooms (MFTE 80%, tax credits 60%, Parking 2 People 115%; HUD FMR scales studio and 3-bed rents)",
    "units": "$ a month",
    "kind": "program",
    "tier": "Spokane",
    "status": "observed",
-   "source": "City of Spokane 2026–27 maximum rents by bedroom count (60% of median income for tax credits, 80% for MFTE), or HUD’s FY2027 Fair Market Rent for Parking 2 People; the bedrooms are guessed from the home’s size",
+   "source": "City of Spokane 2026–27 maximum rents by bedroom count (60% of median income for tax credits, 80% for MFTE, 115% for Parking 2 People); the bedrooms are guessed from the home’s size",
    "sourceKey": "capRent",
    "refresh": "yearly",
    "field": "capRent",
    "group": "G76-78",
    "rank": 136,
+   "swing": 0
+  },
+  {
+   "path": "rentLimits.mod115[]",
+   "what": "Most an affordable home may rent for, by bedrooms (MFTE 80%, tax credits 60%, Parking 2 People 115%; HUD FMR scales studio and 3-bed rents)",
+   "units": "$ a month",
+   "kind": "program",
+   "tier": "Spokane",
+   "status": "observed",
+   "source": "City of Spokane 2026–27 maximum rents by bedroom count (60% of median income for tax credits, 80% for MFTE, 115% for Parking 2 People); the bedrooms are guessed from the home’s size",
+   "sourceKey": "capRent",
+   "refresh": "yearly",
+   "field": "capRent",
+   "group": "G76-78",
+   "rank": 137,
    "swing": 0
   },
   {
@@ -1699,7 +1714,7 @@
    "refresh": "by hand",
    "field": "creditPrice",
    "group": "H86-90",
-   "rank": 137,
+   "rank": 138,
    "swing": 0
   },
   {
@@ -1750,7 +1765,7 @@
    "refresh": "by hand",
    "field": "bondCost",
    "group": "H86-90",
-   "rank": 138,
+   "rank": 139,
    "swing": 0
   },
   {
@@ -1765,7 +1780,7 @@
    "refresh": "by hand",
    "field": "bondMonths",
    "group": "I91-94",
-   "rank": 139,
+   "rank": 140,
    "swing": 0
   },
   {
@@ -1790,7 +1805,7 @@
    "source": "Program fees",
    "refresh": "by hand",
    "group": "G76-78",
-   "rank": 140,
+   "rank": 141,
    "swing": 0,
    "gap": "Not yet editable: Advanced mode (#363)"
   },
@@ -1813,13 +1828,13 @@
    "kind": "program",
    "tier": "Spokane",
    "status": "observed",
-   "source": "City of Spokane 2026–27 maximum rents by bedroom count (60% of median income for tax credits, 80% for MFTE), or HUD’s FY2027 Fair Market Rent for Parking 2 People; the bedrooms are guessed from the home’s size",
+   "source": "City of Spokane 2026–27 maximum rents by bedroom count (60% of median income for tax credits, 80% for MFTE, 115% for Parking 2 People); the bedrooms are guessed from the home’s size",
    "sourceKey": "capRent",
    "refresh": "by hand",
    "gap": "Not yet editable: Advanced mode (#363)",
    "group": "G76-78",
    "note": "legacy fallback",
-   "rank": 141,
+   "rank": 142,
    "swing": 0
   },
   {
@@ -1829,13 +1844,13 @@
    "kind": "program",
    "tier": "Spokane",
    "status": "observed",
-   "source": "City of Spokane 2026–27 maximum rents by bedroom count (60% of median income for tax credits, 80% for MFTE), or HUD’s FY2027 Fair Market Rent for Parking 2 People; the bedrooms are guessed from the home’s size",
+   "source": "City of Spokane 2026–27 maximum rents by bedroom count (60% of median income for tax credits, 80% for MFTE, 115% for Parking 2 People); the bedrooms are guessed from the home’s size",
    "sourceKey": "capRent",
    "refresh": "by hand",
    "gap": "Not yet editable: Advanced mode (#363)",
    "group": "G76-78",
    "note": "legacy fallback",
-   "rank": 142,
+   "rank": 143,
    "swing": 0
   },
   {
@@ -1866,7 +1881,7 @@
    "field": "vac",
    "group": "A7-10",
    "note": "used when the UW survey is missing",
-   "rank": 143,
+   "rank": 144,
    "swing": 0
   },
   {
@@ -1882,7 +1897,7 @@
    "field": "opex",
    "group": "G65-70",
    "note": "legacy fallback",
-   "rank": 144,
+   "rank": 145,
    "swing": 0
   },
   {
@@ -1898,7 +1913,7 @@
    "field": "opex",
    "group": "G65-70",
    "note": "legacy fallback",
-   "rank": 145,
+   "rank": 146,
    "swing": 0
   },
   {
@@ -1977,7 +1992,7 @@
    "refresh": "by hand",
    "field": "exit",
    "group": "H86-90",
-   "rank": 146,
+   "rank": 147,
    "swing": 0
   },
   {
@@ -1992,7 +2007,7 @@
    "refresh": "by hand",
    "field": "hold",
    "group": "H86-90",
-   "rank": 147,
+   "rank": 148,
    "swing": 0
   },
   {
@@ -2008,7 +2023,7 @@
    "field": "growth",
    "group": "A1-4",
    "note": "used when the Zillow city index is missing",
-   "rank": 148,
+   "rank": 149,
    "swing": 0
   },
   {
@@ -2023,7 +2038,7 @@
    "refresh": "by hand",
    "field": "margin",
    "group": "H86-90",
-   "rank": 149,
+   "rank": 150,
    "swing": 0
   },
   {
@@ -2068,7 +2083,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "H86-90",
-   "rank": 150,
+   "rank": 151,
    "swing": 0
   },
   {
@@ -2082,7 +2097,7 @@
    "refresh": "by hand",
    "field": "units",
    "note": "set by the sliders within these ranges",
-   "rank": 151,
+   "rank": 152,
    "swing": 0
   },
   {
@@ -2096,7 +2111,7 @@
    "refresh": "by hand",
    "field": "units",
    "note": "set by the sliders within these ranges",
-   "rank": 152,
+   "rank": 153,
    "swing": 0
   },
   {
@@ -2110,7 +2125,7 @@
    "refresh": "by hand",
    "field": "units",
    "note": "set by the sliders within these ranges",
-   "rank": 153,
+   "rank": 154,
    "swing": 0
   },
   {
@@ -2174,7 +2189,7 @@
    "field": "build",
    "group": "I91-94",
    "note": "Spokane permit fits (evidence time.build.*) are used for small types",
-   "rank": 154,
+   "rank": 155,
    "swing": 0
   },
   {
@@ -2188,7 +2203,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "E46-50",
-   "rank": 155,
+   "rank": 156,
    "swing": 0
   },
   {
@@ -2202,7 +2217,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "E46-50",
-   "rank": 156,
+   "rank": 157,
    "swing": 0
   },
   {
@@ -2277,7 +2292,7 @@
    "refresh": "by hand",
    "field": "parkSurface",
    "group": "B17-20",
-   "rank": 157,
+   "rank": 158,
    "swing": 0
   },
   {
@@ -2292,7 +2307,7 @@
    "refresh": "by hand",
    "field": "parkInside",
    "group": "B17-20",
-   "rank": 158,
+   "rank": 159,
    "swing": 0
   },
   {
@@ -2307,7 +2322,7 @@
    "refresh": "by hand",
    "field": "parkUnder",
    "group": "B17-20",
-   "rank": 159,
+   "rank": 160,
    "swing": 0
   },
   {
@@ -2322,7 +2337,7 @@
    "refresh": "by hand",
    "field": "parkPad",
    "group": "B17-20",
-   "rank": 160,
+   "rank": 161,
    "swing": 0
   },
   {
@@ -2337,7 +2352,7 @@
    "refresh": "by hand",
    "field": "parkGarage",
    "group": "B17-20",
-   "rank": 161,
+   "rank": 162,
    "swing": 0
   },
   {
@@ -2352,7 +2367,7 @@
    "refresh": "by hand",
    "field": "parkFee",
    "group": "B21",
-   "rank": 162,
+   "rank": 163,
    "swing": 0
   },
   {
@@ -2367,7 +2382,7 @@
    "refresh": "by hand",
    "field": "parkSale",
    "group": "B21",
-   "rank": 163,
+   "rank": 164,
    "swing": 0
   },
   {
@@ -2381,7 +2396,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "B17-20",
-   "rank": 164,
+   "rank": 165,
    "swing": 0
   },
   {
@@ -2395,7 +2410,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "B17-20",
-   "rank": 165,
+   "rank": 166,
    "swing": 0
   },
   {
@@ -2409,7 +2424,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "B17-20",
-   "rank": 166,
+   "rank": 167,
    "swing": 0
   },
   {
@@ -2423,7 +2438,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "B17-20",
-   "rank": 167,
+   "rank": 168,
    "swing": 0
   },
   {
@@ -2437,7 +2452,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "B17-20",
-   "rank": 168,
+   "rank": 169,
    "swing": 0
   },
   {
@@ -2451,7 +2466,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "B17-20",
-   "rank": 169,
+   "rank": 170,
    "swing": 0
   },
   {
@@ -2465,7 +2480,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "B17-20",
-   "rank": 170,
+   "rank": 171,
    "swing": 0
   },
   {
@@ -2479,7 +2494,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "B17-20",
-   "rank": 171,
+   "rank": 172,
    "swing": 0
   },
   {
@@ -2493,7 +2508,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "B17-20",
-   "rank": 172,
+   "rank": 173,
    "swing": 0
   },
   {
@@ -2520,7 +2535,7 @@
    "refresh": "by hand",
    "field": "condoSetup",
    "group": "C26-28",
-   "rank": 173,
+   "rank": 174,
    "swing": 0
   },
   {
@@ -2535,7 +2550,7 @@
    "refresh": "by hand",
    "field": "condoSetup",
    "group": "C26-28",
-   "rank": 174,
+   "rank": 175,
    "swing": 0
   },
   {
@@ -2550,7 +2565,7 @@
    "refresh": "by hand",
    "field": "enclosure",
    "group": "C26-28",
-   "rank": 175,
+   "rank": 176,
    "swing": 0
   },
   {
@@ -2565,7 +2580,7 @@
    "refresh": "by hand",
    "field": "enclosure",
    "group": "C26-28",
-   "rank": 176,
+   "rank": 177,
    "swing": 0
   },
   {
@@ -2579,7 +2594,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "I99-100",
-   "rank": 177,
+   "rank": 178,
    "swing": 0
   },
   {
@@ -2593,7 +2608,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "I99-100",
-   "rank": 178,
+   "rank": 179,
    "swing": 0
   },
   {
@@ -2607,7 +2622,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "I99-100",
-   "rank": 179,
+   "rank": 180,
    "swing": 0
   },
   {
@@ -2621,7 +2636,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "I99-100",
-   "rank": 180,
+   "rank": 181,
    "swing": 0
   },
   {
@@ -2699,7 +2714,7 @@
    "refresh": "by hand",
    "gap": "Not yet editable: Advanced mode (#363)",
    "group": "F61-64",
-   "rank": 181,
+   "rank": 182,
    "swing": 0
   },
   {
@@ -2714,7 +2729,7 @@
    "refresh": "by hand",
    "field": "closeRate",
    "group": "F61-64",
-   "rank": 182,
+   "rank": 183,
    "swing": 0
   },
   {
@@ -2729,7 +2744,7 @@
    "refresh": "by hand",
    "field": "demo",
    "group": "F61-64",
-   "rank": 183,
+   "rank": 184,
    "swing": 0
   },
   {
@@ -2744,7 +2759,7 @@
    "refresh": "by hand",
    "gap": "Not yet editable: Advanced mode (#363)",
    "group": "F61-64",
-   "rank": 184,
+   "rank": 185,
    "swing": 0
   },
   {
@@ -2759,7 +2774,7 @@
    "refresh": "by hand",
    "field": "abate",
    "group": "F61-64",
-   "rank": 185,
+   "rank": 186,
    "swing": 0
   },
   {
@@ -2774,7 +2789,7 @@
    "refresh": "by hand",
    "field": "abate",
    "group": "F61-64",
-   "rank": 186,
+   "rank": 187,
    "swing": 0
   },
   {
@@ -2789,7 +2804,7 @@
    "refresh": "by hand",
    "field": "abate",
    "group": "F61-64",
-   "rank": 187,
+   "rank": 188,
    "swing": 0
   },
   {
@@ -2804,7 +2819,7 @@
    "refresh": "by hand",
    "field": "reloc",
    "group": "F61-64",
-   "rank": 188,
+   "rank": 189,
    "swing": 0
   },
   {
@@ -2819,7 +2834,7 @@
    "refresh": "by hand",
    "field": "oldRent",
    "group": "F61-64",
-   "rank": 189,
+   "rank": 190,
    "swing": 0
   },
   {
@@ -2834,7 +2849,7 @@
    "refresh": "by hand",
    "field": "empty",
    "group": "F61-64",
-   "rank": 190,
+   "rank": 191,
    "swing": 0
   },
   {
@@ -2848,7 +2863,7 @@
    "sourceKey": "retailRent",
    "refresh": "by hand",
    "field": "retailRent",
-   "rank": 191,
+   "rank": 192,
    "swing": 0
   },
   {
@@ -2862,7 +2877,7 @@
    "sourceKey": "retailRent",
    "refresh": "by hand",
    "field": "retailRent",
-   "rank": 192,
+   "rank": 193,
    "swing": 0
   },
   {
@@ -2876,7 +2891,7 @@
    "sourceKey": "retailVac",
    "refresh": "by hand",
    "field": "retailVac",
-   "rank": 193,
+   "rank": 194,
    "swing": 0
   },
   {
@@ -2890,7 +2905,7 @@
    "sourceKey": "retailTi",
    "refresh": "by hand",
    "field": "retailTi",
-   "rank": 194,
+   "rank": 195,
    "swing": 0
   },
   {
@@ -2904,7 +2919,7 @@
    "sourceKey": "retailMonths",
    "refresh": "by hand",
    "field": "retailMonths",
-   "rank": 195,
+   "rank": 196,
    "swing": 0
   },
   {
@@ -2921,7 +2936,7 @@
     0.95,
     1.05
    ],
-   "rank": 196,
+   "rank": 197,
    "swing": 0
   },
   {
@@ -2934,7 +2949,7 @@
    "source": "Rules of thumb",
    "refresh": "by hand",
    "gap": "Not yet editable: Advanced mode (#363)",
-   "rank": 197,
+   "rank": 198,
    "swing": 0
   },
   {
@@ -2947,7 +2962,7 @@
    "source": "Rules of thumb",
    "refresh": "by hand",
    "gap": "Not yet editable: Advanced mode (#363)",
-   "rank": 198,
+   "rank": 199,
    "swing": 0
   },
   {
@@ -3024,13 +3039,13 @@
   {
    "path": "live:perm",
    "what": "Permanent loan rate (10-year Treasury + spread)",
-   "rank": 199,
+   "rank": 200,
    "swing": 0
   },
   {
    "path": "live:growth",
    "what": "Rent growth (Zillow city index)",
-   "rank": 200,
+   "rank": 201,
    "swing": 0
   }
  ],
