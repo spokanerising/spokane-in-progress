@@ -665,6 +665,7 @@
           ${slider("floors", "Floors", st.floors, b.floors[0], b.floors[1], 1, st.floors, b.floors[1] < t.floors[1] ? "zoning’s limit" : "")}
         </div>
         ${mixHtml(m)}
+        ${buildHtml(m)}
       </section>
       <section class="pf__sec"><h3 class="pf__h"><span>3</span>Does it pencil?</h3>
         ${answerHtml(st, m)}
@@ -693,6 +694,47 @@
       </section>
       <div class="pf__acts"><button type="button" class="pf__btn" data-pin>Pin to compare</button><button type="button" class="pf__link" data-tab-go="a">${nOv ? `See the math (${nOv} of your own ${nOv === 1 ? "number" : "numbers"})` : "See the math"}</button><button type="button" class="pf__link" data-tab-go="f">Find something better</button>${PINS.length ? `<button type="button" class="pf__link" data-tab-go="c">Compare ${PINS.length} pinned</button>` : ""}</div>
       <p class="atlas__fine">A rough, beta estimate for curious readers, not financial advice or an appraisal. Several inputs are placeholders until local figures arrive; each is labeled in Your numbers.</p>`;
+  }
+
+  // ---- Construction by part (issue 336, step 5): the answer first, the parts behind "Show the parts" ----------
+  let PARTS = false;   // the reader opened the parts; kept across redraws
+  const k000 = (v) => `$${n0(Math.round(v / 1000) * 1000)}`;
+  const typeLabel = () => (TYPES().find((x) => x.id === st.type) || { name: "building" }).name.toLowerCase().replace(/s$/, "");
+  function buildHtml(m) {
+    const b = m.build;
+    if (!b) return "";
+    const a = m.a, k = a.cost / m.t.cost, mine = (key) => (key in st.ov ? `<span class="ops__mine">Yours</span>` : EST);
+    const per = Math.round(b.total / b.gfa), diff = b.total - b.flat, sq = (v) => n0(Math.round(v)), town = st.type === "town";
+    const name = { start: ["Starting up the job", "site office, supervision, temporary power", "bStart"],
+      bldg: [b.bldgs > 1 ? `Each building, ${b.bldgs}` : "The building", town ? "fire walls and an electric service for each row" : "stairs, electrical room, fire alarm", "bBldg"],
+      kitchen: ["Kitchens", `${n0(st.units)} at $${n0(a.bKitchen * k)}`, "bKitchen"],
+      bath: ["Bathrooms", `${n0(Math.round(b.baths))} at $${n0(a.bBath * k)}, by bedrooms`, "bBath"],
+      wall: ["Outside walls and windows", `${sq(b.wall)} sq. ft. of wall at $${n0(a.bWall * k)}`, "bWall"],
+      roof: ["Roof and foundation", `${sq(b.foot)} sq. ft. of footprint at $${n0(a.bRoof * k)}`, "bRoof"],
+      rest: ["Everything else", `${sq(b.gfa)} sq. ft. of floor at $${n0(a.bRest * k)}`, "bRest"] };
+    const rows = b.lines.map(([id, , , c]) => `<tr><td>${name[id][0]}${mine(name[id][2])}<em>${name[id][1]}</em></td><td>${k000(c)}</td></tr>`).join("");
+    const same = [0.7, 1.4].map((f) => {
+      const size = Math.round(st.size * f / 10) * 10, units = Math.max(1, Math.round(st.units * st.size / size));
+      if (units === st.units) return "";
+      const x = E.evaluate(Object.assign({}, st, { units, size, mix: null }), ctx()).build;
+      return x ? `<tr><td>${n0(units)} ${f < 1 ? "smaller" : "larger"} homes, ${n0(size)} sq. ft.: ${n0(Math.abs(units - st.units))} ${units > st.units ? "more" : "fewer"} kitchens</td><td>${k000(x.total)}</td></tr>` : "";
+    }).join("");
+    const bar = (lab, v, cls) => `<div class="bp__r"><span>${lab}</span><i${cls ? ` class="${cls}"` : ""} style="width:${(v / b.gfa * 100).toFixed(1)}%"></i><span>${n0(Math.round(v / 10) * 10)}</span></div>`;
+    const rest = b.gfa - b.homes - b.stairs, typ = typeLabel();
+    const why = diff > 0 ? "start-up costs, stairs, and outside walls are spread over less floor" : "start-up costs, stairs, and walls are spread over more floor";
+    return `<div class="ops bp"><p class="by__lab">What it costs to build</p>
+      <p class="by__say">Built up from its parts, this ${st.units === 1 ? "home" : "building"} costs about <strong>${k000(b.total)}</strong>, or $${n0(per)} a sq. ft.${Math.abs(diff) >= 1000 ? ` That is ${k000(Math.abs(diff))} ${diff > 0 ? "more" : "less"} than one price of $${n0(a.cost)} a sq. ft. for a typical ${typ}: ${why}.` : ""}</p>
+      <details class="bp__more"${PARTS ? " open" : ""}><summary>Show the parts</summary>
+      <p class="by__lab">Cost by part, ${n0(st.units)} ${st.units === 1 ? "home" : "homes"}</p>
+      <table class="by__kv ops__wf"><tbody>${rows}
+        <tr class="is-tot"><td>Construction</td><td>${k000(b.total)}</td></tr></tbody></table>
+      ${tag("parts")}${Math.abs(k - 1) > 1e-9 ? `<span class="pf__src">Every part is scaled by your $${n0(a.cost)} a sq. ft. for a typical ${typ}.</span>` : ""}
+      ${b.homes < b.gfa - 1 ? `<p class="by__lab">Where the floor goes</p>
+      <div class="bp__bars">${bar("Homes", b.homes)}${b.stairs ? bar("Stairs", b.stairs, "o") : ""}${rest > 1 ? bar(b.stairs ? "Halls, walls, and shafts" : "Halls and walls", rest, "o") : ""}</div>
+      <span class="pf__src">Sq. ft.; ${pct(b.homes / b.gfa)} of the floor is in homes. Rules on a second stair, an elevator, and accessible homes will be used only once confirmed, with the date each took effect.</span>` : ""}
+      ${same ? `<p class="by__lab">Same floor, different homes</p>
+      <table class="by__kv"><tbody><tr><td>${n0(st.units)} homes, ${n0(st.size)} sq. ft. (this design)</td><td>${k000(b.total)}</td></tr>${same}</tbody></table>` : ""}
+      </details></div>`;
   }
 
   // ---- Operating costs and the permanent loan (issue 336, step 4) ----------------------------------------
@@ -874,6 +916,9 @@
       ["reloc", "Helping tenants move", "$", 100, "reloc"], ["oldRent", "Its rent today", "$ a month a home", 5, "oldrent"], ["empty", "Months empty before it comes down", "months", 1, "oldrent"]]],
     ["Building costs", [["cost", "Building cost", "$ a sq. ft.", 1, "cost"], ["soft", "Design, engineering, and legal", "% of building", 0.5, "soft"],
       ["salesTax", "Sales tax on construction", "%", 0.1, "salestax"], ["permits", "Building permit and plan review", "$", 100, "permits"], ["tif", "Traffic impact fees", "$", 100, "tif"], ["hookups", "Water and sewer hookups", "$", 100, "gfc"]]],
+    ["Construction by part", [["bStart", "Starting up the job", "$", 1000, "parts"], ["bBldg", "Each building", "$", 1000, "parts"], ["bKitchen", "Each kitchen", "$", 100, "parts"],
+      ["bBath", "Each bathroom", "$", 100, "parts"], ["bWall", "Outside walls and windows", "$ a sq. ft. of wall", 1, "parts"], ["bRoof", "Roof and foundation", "$ a sq. ft. of footprint", 1, "parts"],
+      ["bRest", "Everything else", "$ a sq. ft. of floor", 1, "parts"]]],
     ["Income", [["rentHome", "Rent", "$ a month a home", 5, "rent", "rent"], ["vac", "Vacancy", "%", 0.5, "vac", "rent"], ["opex", "Upkeep, insurance, management", "$ a home a year", 50, "opex", "rent"],
       ["tax", "Property tax", "% of value", 0.01, "tax", "rent"], ["cap", "Cap rate", "%", 0.05, "cap", "rent"], ["saleHome", "Sale price", "$ a home", 1000, "sale", "sell"], ["sellCost", "Selling costs", "%", 0.5, "sellcost", "sell"]]],
     ["Parking", [["parkSurface", "A surface space", "$", 100, "parkSurface"], ["parkInside", "A space in a garage in the building", "$", 100, "parkInside"], ["parkUnder", "An underground space", "$", 100, "parkUnder"],
@@ -909,7 +954,9 @@
       }
       if (k === "land" && lot.B) { label = lot.mode === "own" ? "What the property would sell for" : "Price of the whole property"; src = "price"; }
       if (k === "empty" && lot.mode === "keep") return "";
-      if (k === "opex" && D.operations && !("opex" in st.ov)) return "";   // line by line now (Operating costs); a figure you typed before still shows
+      if (k === "opex" && D.operations && !("opex" in st.ov)) return "";
+      if (/^b[A-Z]/.test(k) && a[k] == null) return "";   // this type has no parts (older data)
+      if (k === "cost" && a.bRest != null) label = `A typical ${typeLabel()}, all in; scales every part`;   // line by line now (Operating costs); a figure you typed before still shows
       const mine = k in st.ov;
       return `<tr class="${mine ? "is-mine" : ""}"><th scope="row"><label for="pf-${k}">${label}</label></th><td><span class="pf__inw"><input class="pf__in" id="pf-${k}" type="number" inputmode="decimal" data-ov="${k}" value="${show(k, a[k])}" step="${step}"><span class="pf__u">${unit}</span></span>
         ${mine ? `<span class="pf__src"><b class="pf__tier pf__tier--mine">Yours</b> Ours is ${fmt(k, unit, d[k])}. <button type="button" class="pf__link" data-reset="${k}">Undo</button></span>` : tag(src)}</td></tr>`;
@@ -998,6 +1045,7 @@
       if (x.dataset.pmode === "per" && st.park.count != null) park({ per: st.units ? Math.round(st.park.count / st.units * 100) / 100 : 0, count: null });
     }));
     body.querySelectorAll("[data-util]").forEach((x) => x.addEventListener("click", () => { const k = `${x.dataset.util}By`; if (x.dataset.who === "owner") delete st.ov[k]; else st.ov[k] = "tenant"; draw(); }));
+    body.querySelectorAll(".bp__more").forEach((x) => x.addEventListener("toggle", () => { PARTS = x.open; }));
     body.querySelectorAll("[data-bdown]").forEach((x) => x.addEventListener("click", () => { BDOWN = Number(x.dataset.bdown); draw(); }));
     body.querySelectorAll("[data-ppaid]").forEach((x) => x.addEventListener("click", () => { if (x.dataset.ppaid === "1") { if (st.ov.parkFee === 0) delete st.ov.parkFee; if (!(E.assumptions(st, ctx()).parkFee > 0)) st.ov.parkFee = D.parking.fee || 60; } else st.ov.parkFee = 0; draw(); }));
     body.querySelectorAll("[data-ptake]").forEach((x) => x.addEventListener("click", () => { const v = Number(x.dataset.ptake); if (v === 1) delete st.ov.parkTake; else st.ov.parkTake = v; draw(); }));

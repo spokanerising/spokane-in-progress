@@ -293,6 +293,8 @@
       ...(D.operations ? ((O) => ({ opMgmt: O.mgmt, opWsg: O.wsg, opRepairs: O.repairs, opTurnRate: O.turnRate, opTurnCost: O.turnCost, opIns: O.ins,
         opElecFixed: O.elecFixed, opElecHome: O.elecHome, opAdmin: O.admin, opLand: O.land, opReserve: O.reserve, opScale: 1, wsgBy: "owner", elecBy: "owner",
         permLtv: O.perm.ltv, permDscr: O.perm.dscr, permClose: O.perm.closing, permYears: O.perm.years }))(D.operations) : {}),
+      ...(D.build && D.build.types[sc.type] ? ((B, P) => ({ bStart: P.start, bBldg: P.bldg, bKitchen: B.kitchen, bBath: B.bath, bWall: P.wall, bRoof: P.roof,
+        bRest: restPerSqFt(D, sc.type) }))(D.build, D.build.types[sc.type]) : {}),
       ...((r) => (r ? { rentHome: r.rentHome, vac: r.vac } : {}))(ctx.snap.uw && u > 0 ? mixRent(groups(sc, ctx)) : null),
       ltc: d.ltc, rate: r.sofr + r.constructionSpread, perm: r.t10 + r.permSpread, cap: d.cap, exit: d.exit,
       predev: t.predev, build: t.build + Math.min(10, u > 40 ? Math.round((u - 40) / 25) : 0),
@@ -456,6 +458,46 @@
   // Line by line, a year: management on rent collected, owner-paid utilities, repairs, turnover, insurance on what the
   // building would cost to rebuild, common electricity, accounting, and landscaping by open area. A flat figure a home
   // the reader typed (ov.opex) wins, as before. Reserves are set aside after net operating income.
+  // ---- construction by part (issue 336, step 5) ------------------------------------------------------
+  // The building's shape, roughly: one rectangle (aspect = length / width), or townhomes in rows of up to
+  // townRow homes, each townDepth deep, with shared side walls. Outside wall = perimeter × floors × floorH.
+  function shape(D, type, units, size, floors, eff) {
+    const B = D.build, P = B.types[type], gfa = units * size / eff, foot = gfa / Math.max(1, floors);
+    if (type === "town") {
+      const rows = Math.max(1, Math.ceil(units / B.townRow)), wide = size / Math.max(1, floors) / B.townDepth;
+      let per = 0;
+      for (let r = 0, left = units; r < rows; r++, left -= B.townRow) per += 2 * (Math.min(B.townRow, left) * wide + B.townDepth);
+      return { gfa, foot, wall: per * floors * B.floorH, bldgs: rows };
+    }
+    const w = Math.sqrt(foot / P.aspect);
+    return { gfa, foot, wall: 2 * (w + w * P.aspect) * floors * B.floorH, bldgs: 1 };
+  }
+  // Bathrooms: by bedrooms (data "baths": studio, 1, 2, 3+), from the reader's mix or the one their size implies.
+  function bathsOf(D, sc) {
+    const n = mix(sc, { snap: { D } });
+    return n.reduce((t, c, b) => t + c * D.build.baths[b], 0);
+  }
+  // "Everything else" a sq. ft.: what's left of the type's typical design once its named parts are priced,
+  // so that design adds up to the type's cost a sq. ft. Never below zero.
+  function restPerSqFt(D, type) {
+    const B = D.build, P = B.types[type], t = D.types.find((x) => x.id === type), [u, size, floors] = P.ref;
+    const g = shape(D, type, u, size, floors, t.eff);
+    const named = P.start + P.bldg * g.bldgs + B.kitchen * u + B.bath * bathsOf(D, { units: u, size }) + P.wall * g.wall + P.roof * g.foot;
+    return Math.max(0, Math.round((t.cost * g.gfa - named) / g.gfa * 100) / 100);
+  }
+  // The parts for this design, or null without the data (old files) or the reader's numbers. The type's cost a sq. ft.
+  // (a.cost) scales every part, so "costs rise 10%" still means 10%. Returns lines [id, quantity, unit cost, cost].
+  function parts(sc, ctx, a) {
+    const D = ctx.snap.D, t = typeOf(ctx, sc.type);
+    if (!D.build || !D.build.types[sc.type] || a.bRest == null) return null;
+    const g = shape(D, sc.type, sc.units, sc.size, sc.floors, t.eff), k = a.cost / t.cost, baths = bathsOf(D, sc);
+    const lines = [["start", 1, a.bStart], ["bldg", g.bldgs, a.bBldg], ["kitchen", sc.units, a.bKitchen], ["bath", baths, a.bBath],
+      ["wall", g.wall, a.bWall], ["roof", g.foot, a.bRoof], ["rest", g.gfa, a.bRest]].map(([id, q, c]) => [id, q, c * k, q * c * k]);
+    const stairs = Math.min(g.gfa - sc.units * sc.size, D.build.types[sc.type].stairs * sc.floors * D.build.stairSqFt);
+    return { lines, total: lines.reduce((x, l) => x + l[3], 0), flat: g.gfa * a.cost, gfa: g.gfa, foot: g.foot, wall: g.wall, bldgs: g.bldgs, baths,
+      homes: sc.units * sc.size, stairs: Math.max(0, stairs) };
+  }
+
   function runCosts(sc, a, x) {
     if (sc.ov && sc.ov.opex != null || a.opMgmt == null) {
       const t = x.units * a.opex;
@@ -493,7 +535,7 @@
     const rnoi = rg ? rl * (a.retailRent || 0) * (1 - (a.retailVac || 0)) : 0;   // net leases: tenants pay tax, insurance and upkeep
     const RM = Math.max(0, Math.round(a.retailMonths || 0));
     const rvalue = rg ? rnoi / (a.cap + R.capPremium) - rnoi * RM / 12 : 0;      // worth once leased, less the rent lost filling it
-    const hard = gfa * a.cost + retailCost, soft = (hard + park) * a.soft;
+    const build = parts(sc, ctx, a), hard = (build ? build.total : gfa * a.cost) + retailCost, soft = (hard + park) * a.soft;
     // Sales tax on the construction contract. Parking 2 People defers it on the homes for good (RCW 82.92), not on retail.
     const stax = T ? (p2p ? retailCost : hard + park) * (a.salesTax || 0) : 0;
     const bond = lihtc ? (land + hard + park + soft) * (a.bondCost || 0) : 0;   // tax-exempt bonds: issuer, lender, and agency fees
@@ -588,7 +630,7 @@
     // gap: for tax-credit deals, the public money it would take to break even.
     const back = flows.reduce((s, f, i) => s + (f > 0 || i > done + L ? f : 0), 0);
     return {
-      t, a, rent, units, gfa, used: gfa / (ctx.site.P.floorAreaSqFt || 1), hard, park, pk, wa, legal, stax, bond, retail: rg ? { sqft: Math.round(rl), gross: Math.round(rg), cost: retailCost, noi: rnoi, value: rvalue } : null, lots: !!lots, clear, closing, lostRent, kept, cash, setAside: Math.round(afford * units), exFrom, soft, fees, land, interest, holding, tdc, value, sales, credits, worth,
+      t, a, rent, units, gfa, used: gfa / (ctx.site.P.floorAreaSqFt || 1), hard, build, park, pk, wa, legal, stax, bond, retail: rg ? { sqft: Math.round(rl), gross: Math.round(rg), cost: retailCost, noi: rnoi, value: rvalue } : null, lots: !!lots, clear, closing, lostRent, kept, cash, setAside: Math.round(afford * units), exFrom, soft, fees, land, interest, holding, tdc, value, sales, credits, worth,
       noi: mfteYrs ? noiEx : noiFull, profit, gap: lihtc && profit < 0 ? -profit : 0, margin: profit / tdc, yoc: (mfteYrs ? noiEx : noiFull) / tdc,
       P0, C, L, holdYrs, eqIn, back, mult: back / eqIn, irr: irr(flows), peakLoan, short, ops, refi,
     };
@@ -919,7 +961,7 @@
     };
   }
 
-  const E = { mix, groups, mixRent, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
+  const E = { mix, groups, mixRent, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
   if (typeof module !== "undefined" && module.exports) module.exports = E;
   else root.ProFormaEngine = E;
 })(this);
