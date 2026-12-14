@@ -673,7 +673,7 @@ with tempfile.TemporaryDirectory() as d:
     open(path, "w").write(JS)
     fx = lambda n: os.path.join(HERE, "fixtures", n)
     evp = os.path.join(d, "evidence.json")   # evidence.py's file, built from the same fixtures
-    json.dump(evidence.build(date(2026, 12, 14), dict(uw=fx("uw-rents.json"), sales=fx("sales.json"), buyers=fx("buyers.json"), forecast=fx("forecast.json"))), open(evp, "w"))
+    json.dump(evidence.build(date(2026, 12, 14), dict(uw=fx("uw-rents.json"), sales=fx("sales.json"), buyers=fx("buyers.json"), forecast=fx("forecast.json"), performance=fx("no-performance.json"))), open(evp, "w"))   # untuned: not the live backtest
     r = subprocess.run(["node", path, ENGINE, GOLDEN, DATA, fx("uw-rents.json"), fx("sales.json"), fx("buyers.json"), evp], capture_output=True, text=True)
 if r.returncode:
     raise AssertionError(r.stderr)
