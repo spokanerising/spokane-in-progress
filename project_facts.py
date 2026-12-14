@@ -926,6 +926,69 @@ def odds_block(p, odds=None):
             f'Updated daily. {gloss("stalled", "How stalling works")}</p></div>')
 
 
+# ---------------------------------------------------------------------------
+# Likely to open (issue 293): the delivery forecast from data/forecast.json
+# (forecast.py, rebuilt every morning). Shown only where the project's own
+# permit dates are known and the range is under three years wide.
+# ---------------------------------------------------------------------------
+
+FORECAST_PATH = os.path.join("data", "forecast.json")
+_forecast = {}
+
+
+def forecast(path=None):
+    path = path or FORECAST_PATH
+    if path not in _forecast:
+        try:
+            with open(path, encoding="utf-8") as handle:
+                data = json.load(handle)
+        except (OSError, ValueError):
+            data = {}
+        data["byId"] = {r["id"]: r for r in data.get("projects") or []}
+        _forecast[path] = data
+    return _forecast[path]
+
+
+def _day_number(iso):
+    y, m, d = (int(x) for x in iso[:10].split("-"))
+    return y * 365.25 + (m - 1) * 30.44 + d
+
+
+def forecast_block(p, data=None):
+    data = forecast() if data is None else data
+    r = (data.get("byId") or {}).get(p.get("id"))
+    if not r or not r.get("show") or not r.get("text") or p.get("status") not in ("Applied", "Approved", "Under Construction"):
+        return ""
+    t, now = r["text"], data.get("asOf") or ""
+    if not now:
+        return ""
+    span = 3 * 365.25
+
+    def at(iso):
+        return max(0.0, min(100.0, 100 * (_day_number(iso) - _day_number(now)) / span))
+    lo, mid, hi = at(r["p10"]), at(r["p50"]), at(r["p90"])
+    year = int(now[:4])
+    ticks = '<span>Today</span>' + "".join(
+        f'<span style="left:{at(f"{y}-01-01"):.1f}%">{y}</span>' for y in range(year + 1, year + 4) if 8 < at(f"{y}-01-01") < 97)
+    likely = t["likely"][0].upper() + t["likely"][1:]
+    kind = "buildings of 5 or more homes" if r.get("group") == "5+" else "duplexes to fourplexes"
+    if r.get("clock") == "review":
+        line = (f"<b>{e(likely)}</b>, most likely, if its permit is issued, as {e(odds_words(r['chance']).lower())} are; "
+                f"an 8 in 10 chance between {e(t['from'])} and {e(t['to'])}.")
+        basis = f"how long {kind} have taken in Spokane from filing to permit, and from permit to final inspection, since 2024"
+    else:
+        line = f"<b>{e(likely)}</b>, most likely; an 8 in 10 chance it opens between {e(t['from'])} and {e(t['to'])}."
+        basis = (f"how long {kind} have taken in Spokane from permit to final inspection since 2024, "
+                 f"given this one’s permit was issued in {e(MONTHS[int(r['start'][5:7]) - 1])} {r['start'][:4]}")
+    label = f"Likely to open {t['likely']}; 8 in 10 chance between {t['from']} and {t['to']}"
+    return (f'<div class="odds forecast" style="--stage:{project_css(p)}"><p class="odds__hed">Likely to open</p>'
+            f'<p class="odds__line">{line}</p>'
+            f'<div class="forecast__axis" role="img" aria-label="{e(label)}"><span class="forecast__band" style="left:{lo:.1f}%;width:{hi - lo:.1f}%"></span>'
+            f'<span class="forecast__dot" style="left:{mid:.1f}%"></span></div>'
+            f'<div class="forecast__ticks" aria-hidden="true">{ticks}</div>'
+            f'<p class="odds__src">From {basis}. Updated daily. <a href="/stats#forecast">All forecasts</a></p></div>')
+
+
 def stage_since(p):
     """' since Nov. 3, 2026' for a state, ' Nov. 3, 2026' for an event
     (approved, complete): 'Approved July 27, 2026', not 'Approved since'."""
@@ -1093,7 +1156,8 @@ def body(p, links, meta=None, built_at="", today="", extra=None):
         # changed lately, then what usually happens next.
         spec_section("progress", "Progress", progress,
                      timeline(p) + permits_table(p) + changes_list((extra or {}).get("changes"), (extra or {}).get("since", ""), p) + odds_block(p),
-                     extra["pace"] if extra and "pace" in extra else e(progress_summary(p, today))),
+                     extra["pace"] if extra and "pace" in extra else e(progress_summary(p, today)),
+                     figure=forecast_block(p)),
         docs_section(p),
         spec_section("incentives", "Incentives", incentives,
                      '<p class="source psec__src">From City Council agendas, the Official Gazette and city reports. '

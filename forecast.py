@@ -368,18 +368,69 @@ def simulate(projects, fitted, today, sims=SIMS, seed=SEED):
     }
 
 
-def run(today=None):
+# ---------------------------------------------------------------------------
+# Track record: the first build of each quarter saves that day's forecast, and
+# every build checks the saved ones against what has finished since.
+# ---------------------------------------------------------------------------
+
+LOG = os.path.join("data", "forecast-log.csv")
+LOG_COLUMNS = ["kind", "made", "key", "units", "stage", "p10", "p50", "p90"]
+
+
+def read_log(path=LOG):
+    import csv
+    try:
+        with open(path, encoding="utf-8", newline="") as handle:
+            return list(csv.DictReader(handle))
+    except OSError:
+        return []
+
+
+def save_snapshot(result, today, path=LOG):
+    """Appends today's forecast once a quarter. Returns True when it did."""
+    import csv
+    rows = read_log(path)
+    if any(quarter_of(date.fromisoformat(r["made"])) == quarter_of(today) for r in rows):
+        return False
+    new = [{"kind": "quarter", "made": today.isoformat(), "key": q["quarter"], "units": "", "stage": "",
+            "p10": q["p10"], "p50": q["p50"], "p90": q["p90"]} for q in result["quarters"]]
+    new += [{"kind": "project", "made": today.isoformat(), "key": r["id"], "units": r["units"], "stage": r["stage"],
+             "p10": r.get("p10", ""), "p50": r.get("p50", ""), "p90": r.get("p90", "")} for r in result["projects"]]
+    fresh = not rows
+    with open(path, "a", encoding="utf-8", newline="") as handle:
+        w = csv.DictWriter(handle, fieldnames=LOG_COLUMNS)
+        if fresh:
+            w.writeheader()
+        w.writerows(new)
+    return True
+
+
+def track_record(projects, today, path=LOG):
+    """For each saved quarter that has ended: the homes forecast to open in it
+    and the homes that did (projects in that forecast that turned Complete in
+    the quarter)."""
+    rows = read_log(path)
+    done = {p["id"]: (p.get("statusUpdated") or "")[:10] for p in projects if p.get("status") == "Complete"}
+    now_q = quarter_of(today)
+    out = []
+    for made in sorted({r["made"] for r in rows}):
+        listed = {r["key"]: int(r["units"] or 0) for r in rows if r["made"] == made and r["kind"] == "project"}
+        for r in rows:
+            if r["made"] != made or r["kind"] != "quarter" or r["key"] >= now_q:
+                continue
+            actual = sum(u for pid, u in listed.items() if done.get(pid) and quarter_of(date.fromisoformat(done[pid])) == r["key"])
+            out.append({"made": made, "quarter": r["key"], "p10": int(r["p10"]), "p50": int(r["p50"]),
+                        "p90": int(r["p90"]), "actual": actual})
+    return out
+
+
+def run(today=None, weekly=None, projects=None):
     today = today or date.today()
-    records, projects = stage_odds.load()
+    records, saved = stage_odds.load()
+    projects = saved if projects is None else projects
     city = cr.load_json(cr.CACHE_PATH, {}).get("records", {})
     exports = cr.load_json(accela.ARCHIVE, {}).get("records", {})
-    weekly = {}
-    try:
-        import build
-        weekly = build.load_city_permits()
-    except Exception:          # the forecast still runs from the exports alone
-        pass
-    sample = permits(records, city, weekly, exports, today)
+    sample = permits(records, city, weekly or {}, exports, today)
     fitted = models(sample, today)
     result = simulate(projects, fitted, today)
     pipeline = {s: {"projects": 0, "homes": 0} for s in ("Pre-Application", "Applied", "Approved", "Under Construction")}
@@ -392,15 +443,21 @@ def run(today=None):
     return result
 
 
-def main(argv):
-    result = run()
+def main(argv, weekly=None, projects=None, today=None):
+    today = today or date.today()
+    if weekly is None:
+        import build          # run on its own: the weekly reports' issue dates
+        weekly = build.load_city_permits()
+    result = run(today, weekly, projects)
+    save_snapshot(result, today)
+    result["trackRecord"] = track_record(projects or stage_odds.load()[1], today)
     cr.save_json(OUT, result)
     t = result["twoYears"]
     print(f"forecast: {t['p50']} homes likely finish in the next two years ({t['p10']}-{t['p90']})")
     for g, f in result["fit"].items():
         print(f"  {g}: build median {f['build']['medianMonths']} mo ({f['build']['medianLow']}-{f['build']['medianHigh']}),"
               f" {f['finished']} of {f['buildProjects']} projects finished; review median {f['review']['medianMonths']} mo,"
-              f" {round(100 * f['review']['p'])}% issued; abandon {f['abandonAfterIssue']}")
+              f" {round(100 * f['review']['p'])}% issued")
 
 
 if __name__ == "__main__":

@@ -114,6 +114,10 @@ def make_site(with_facts=True):
     odds = os.path.join(REPO, "data", "stage-odds.json") if LIVE else os.path.join(HERE, "fixtures", "stage-odds.json")
     if os.path.exists(odds):
         shutil.copy(odds, os.path.join(d, "data", "stage-odds.json"))
+    # When the homes will open (issue 293): a frozen copy, or today's with live data.
+    fc = os.path.join(REPO, "data", "forecast.json") if LIVE else os.path.join(HERE, "fixtures", "forecast.json")
+    if os.path.exists(fc):
+        shutil.copy(fc, os.path.join(d, "data", "forecast.json"))
     # Words Anthony rewrote on Stats (text-editor.js): the file as it ships.
     shutil.copy(os.path.join(REPO, "data", "page-text.json"), os.path.join(d, "data", "page-text.json"))
     shutil.copy(os.path.join(REPO, "data", "proforma.json"), os.path.join(d, "data", "proforma.json"))   # the Atlas pro forma (issue 314)

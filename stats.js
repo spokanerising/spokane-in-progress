@@ -1600,6 +1600,85 @@ function stackedCsv(rows) {
 }
 
 // --------------------------------------------------------------------------
+// When the homes will open (issue 293), from data/forecast.json (forecast.py,
+// rebuilt every morning): homes likely to open each quarter, with the range
+// that holds 8 times in 10, and how long each step takes in Spokane.
+
+const QUARTER_NAMES = { Q1: "January to March", Q2: "April to June", Q3: "July to September", Q4: "October to December" };
+const tens = (n) => Math.round(n / 10) * 10;
+
+async function forecastSection() {
+  const sec = document.getElementById("forecast");
+  if (!sec) return;
+  let f, totals;
+  try {
+    [f, totals] = await Promise.all(["data/forecast.json", "data/housing-totals.json"].map((u) =>
+      fetch(u, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null))));
+  } catch (error) { /* no file, no section */ }
+  if (!f || !f.quarters || !f.quarters.length || !f.fit) return;
+  const qs = f.quarters, ny = f.nextYear, firstYear = qs[0].quarter.slice(0, 4);
+  // For scale: homes in buildings of 2 or more cleared for move-in so far this year (the monthly report).
+  let scale = "";
+  const months = Object.keys((totals && totals.reports) || {}).sort();
+  const last = months.length ? totals.reports[months[months.length - 1]] : null;
+  const occ = last && last.occupied;
+  if (occ && occ.Totals) {
+    const m = months[months.length - 1];
+    const multi = occ.Totals - (occ["Single-Family Residences"] || 0);
+    scale = ` For scale, the city cleared ${fmt(multi)} homes in buildings of two or more for move-in from January through ${MONTH_NAMES[+m.slice(5, 7) - 1]} ${m.slice(0, 4)}.`;
+  }
+  document.getElementById("forecast-intro").innerHTML =
+    `About <b>${fmt(tens(ny.p50))}</b> homes now in permit review or under construction are likely to open in ${firstYear}, ` +
+    `and probably between ${fmt(tens(ny.p10))} and ${fmt(tens(ny.p90))}.${scale}`;
+
+  const max = Math.max(1, ...qs.map((q) => q.p90));
+  const title = "Homes likely to open each quarter, for projects with a building permit filed";
+  const cols = qs.map((q, i) => {
+    const [y, n] = q.quarter.split("-");
+    return `<div class="cols__col" data-at="${q.quarter}" title="${QUARTER_NAMES[n]} ${y}: ${fmt(q.p50)} homes most likely; 8 in 10 chance of ${fmt(q.p10)} to ${fmt(q.p90)}">
+        <span class="cols__rng" style="bottom:${(100 * q.p10) / max}%;height:${(100 * (q.p90 - q.p10)) / max}%"></span>
+        <span class="cols__bar" style="height:${(100 * q.p50) / max}%"><span class="cols__mid" style="height:100%"></span><span class="cols__in">${fmt(q.p50)}</span></span>
+        <span class="cols__q">${n}${n === "Q1" || i === 0 ? `<br>${y}` : ""}</span>
+      </div>`;
+  }).join("");
+  document.getElementById("chart-forecast").innerHTML = `<figcaption class="chart__title">${esc(title)}</figcaption>
+    <ul class="legend legend--small">
+      <li><i style="background:var(--chart)"></i>Most likely</li>
+      <li><i class="legend__rng"></i>8 in 10 chance the number lands in this range</li>
+    </ul>
+    <div class="cols cols--forecast" aria-hidden="true">${cols}</div>
+    ${srTable(title, ["Quarter", "Most likely", "Low end", "High end"], qs.map((q) => {
+      const [y, n] = q.quarter.split("-"); return [`${n} ${y}`, fmt(q.p50), fmt(q.p10), fmt(q.p90)]; }))}
+    ${pageNote(`Each project is played forward ${fmt(f.sims)} times using how long Spokane permits have taken, given how long it has already waited. A few big buildings can land in one quarter or the next, so the ranges are wide.`)}`;
+
+  const a = f.fit["2-4"], b = f.fit["5+"];
+  const mo = (x) => `${Math.round(x)} months`;
+  const rows = [
+    ["Permit review, filed to issued (median)", mo(a.review.medianMonths), mo(b.review.medianMonths)],
+    ["Applications that get a permit", `${Math.round(100 * a.review.p)}%`, `${Math.round(100 * b.review.p)}%`],
+    ["Construction, issued to final inspection (median)", `${mo(a.build.medianMonths)} (${Math.round(a.build.medianLow)} to ${Math.round(a.build.medianHigh)})`,
+      `${mo(b.build.medianMonths)} (${Math.round(b.build.medianLow)} to ${Math.round(b.build.medianHigh)})`],
+    ["The same, nationally (Census, 2025)", mo(a.censusMonths), mo(b.censusMonths)],
+    ["Spokane projects timed, permits issued since 2024", `${fmt(a.buildProjects)} (${fmt(a.finished)} finished)`, `${fmt(b.buildProjects)} (${fmt(b.finished)} finished)`],
+  ];
+  document.getElementById("chart-forecaststeps").innerHTML = `<figcaption class="chart__title">How long each step takes in Spokane</figcaption>
+    <div class="peers__table" role="region" aria-label="How long each step takes in Spokane" tabindex="0"><table class="table no-num">
+      <thead><tr><th scope="col"><span class="visually-hidden">Step</span></th><th scope="col">Duplexes to fourplexes</th><th scope="col">5 or more homes</th></tr></thead>
+      <tbody>${rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}</tbody></table></div>`;
+
+  const explore = f.pipeline && f.pipeline["Pre-Application"];
+  const tr = (f.trackRecord || []).filter((t) => t.quarter);
+  const record = tr.length
+    ? ` How past forecasts did: ${tr.map((t) => `for ${t.quarter.replace("-", " ").replace(/(\d{4}) (Q\d)/, "$2 $1")}, the forecast made ${esc(t.made)} said ${fmt(t.p50)} homes (${fmt(t.p10)} to ${fmt(t.p90)}); <b>${fmt(t.actual)}</b> opened`).join("; ")}.`
+    : " Every forecast is saved, and once a forecast’s first quarter has passed, this section shows how it did.";
+  document.getElementById("forecast-caveats").innerHTML =
+    (explore ? `Not counted: ${fmt(explore.homes)} homes still under exploration, stalled projects, houses and ADUs. ` : "") +
+    `Spokane has few finished buildings of 5 or more homes since 2024, so their construction time starts from the national figure and leans on Spokane’s own permits as more of them finish.` +
+    record + ` <a href="/about#h-forecast">How the forecast works</a>`;
+  sec.hidden = false;
+}
+
+// --------------------------------------------------------------------------
 // Toward the 2046 housing target (issue #19). The city's own monthly totals
 // (every new home, houses and ADUs included), not the map's projects:
 // homes permitted January through the latest report's month, each year,
@@ -3168,6 +3247,7 @@ async function start() {
     cohortChart();
     reformSection();
     targetSection();
+    forecastSection();
     peerSection().then(benefitsSection);
     document.getElementById("download").addEventListener("click", downloadCsv);
     document.getElementById("download-homes")?.addEventListener("click", downloadHomesCsv);
