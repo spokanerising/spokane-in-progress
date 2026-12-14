@@ -303,6 +303,21 @@ def built_value(pf):
     return out
 
 
+def backtest(pf):
+    """The pro forma tested on real projects (performance.py step 4): does it score the ones that went ahead above
+    the ones that stalled? 'outscores' is the chance it does for a random pair; 0.5 is a coin toss."""
+    b = (pf or {}).get("backtest")
+    what = "Pro forma backtest: projects that went ahead vs. ones that stalled"
+    if not b or b.get("outscores") is None:
+        return {"check.proforma": item(what, "unsupported", None, None, why="no backtest in the performance file")}
+    return {"check.proforma": item(
+        what, "proxy" if b["thin"] else "observed", "Spokane in Progress projects, scored by proforma/backtest.js", pf.get("asOf"),
+        value=b["outscores"], unit="chance a project that went ahead outscores one that stalled", n=b["scored"],
+        went=b["went"], stalled=b["stalled"], resized=b.get("resized"), geo="City of Spokane",
+        fits="whether the pro forma tells projects that happen from ones that stall, as proposed",
+        notFor="any one project; today's prices and zoning stand in for those when each was proposed")}
+
+
 def buyers(bf):
     out = {}
     m = bf and bf.get("mortgage")
@@ -339,6 +354,7 @@ def build(today=None, files=None):
     items.update(validate(read(f["history"])))
     items.update(odds(read(f["performance"])))
     items.update(built_value(read(f["performance"])))
+    items.update(backtest(read(f["performance"])))
     items.update(buyers(read(f["buyers"])))
     items.update(scenarios(D))
     return {"version": VERSION, "built": (today or date.today()).isoformat(),
