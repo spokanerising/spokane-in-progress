@@ -6,6 +6,15 @@ and before the first monthly run has written any data."""
 import json, os, re, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import make_site, wire, SITE, REPO, HERE
+_wire = wire
+
+
+def wire(page, site_dir, *args, simple=False, **kw):   # most tests drive every part of the card, so they open Advanced (issue 363)
+    _wire(page, site_dir, *args, **kw)
+    if not simple:
+        page.add_init_script("try { localStorage.setItem('pfMode', 'adv') } catch (e) {}")
+
+
 sys.path.insert(0, REPO)
 import capacity as cap  # noqa: E402
 import zoning_rules as zr  # noqa: E402
@@ -250,6 +259,42 @@ with sync_playwright() as pw:
             check(abs(o["margin"] - shown) < 1e-9, f"Perry: the pick and the card agree at $3 million ({o['margin']:.4f}, {shown:.4f})")
             check(pg.evaluate("ProForma._state().model().a.land") == 3000000, "Perry: your land price stays after Show it")
         check(not problems, f"{lot_id}: {problems}")
+        pg.close()
+
+    # Issue 363: Simple by default, under 300 words, every part one tap away; Advanced opens them all and is remembered.
+    q = recs["b2318"]["ring"][0]
+    for width in (1280, 390):
+        pg = b.new_page(viewport={"width": width, "height": 900})
+        errs = []
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        wire(pg, site, simple=True)
+        pg.goto(SITE + f"/atlas.html?lot=b2318&ll={q[0]},{q[1]}")
+        pg.wait_for_function(READY, timeout=30000)
+        pg.wait_for_selector(".pf__tabs [data-tab=p]")
+        pg.click(".pf__tabs [data-tab=p]")
+        pg.click(".pf__chip[data-type=walk]")
+        pg.click("[data-ten=rent]")
+        words = pg.evaluate("document.querySelector('.pf__tmb').innerText.split(/\\s+/).filter(Boolean).length")
+        folds = pg.evaluate("[...document.querySelectorAll('details[data-fold]')].map(d => [d.dataset.fold, d.open, d.querySelector('.pf__fs').textContent.trim()])")
+        keys = [f[0] for f in folds]
+        check(words < 300, f"{width}px: Simple Test my building is {words} words (under 300)")
+        check(not any(f[1] for f in folds) and all(f[2] for f in folds), f"{width}px: every fold starts closed, each with its key figure: {folds}")
+        check(all(k in keys for k in ("park", "mix", "build", "site", "ops", "wi", "tl")), f"{width}px: parking, bedrooms, construction, site prep, operating costs, what if, and the timeline are one tap away: {keys}")
+        check(pg.locator("#pf-sl-cap").count() == 1 and not pg.is_visible("#pf-sl-cap"), f"{width}px: the cap rate slider waits in a fold")
+        pg.click("details[data-fold=build] > summary")
+        pg.click(".pf__chip[data-type=walk]")
+        check(pg.evaluate("document.querySelector('details[data-fold=build]').open") and not pg.evaluate("document.querySelector('details[data-fold=park]').open"), f"{width}px: a fold the reader opens stays open across a redraw")
+        pg.click("[data-mode=adv]")
+        check(pg.evaluate("[...document.querySelectorAll('details[data-fold]')].every(d => d.open)") and pg.evaluate("localStorage.getItem('pfMode')") == "adv", f"{width}px: Advanced opens every part and is remembered")
+        pg.reload()
+        pg.wait_for_function(READY, timeout=30000)
+        pg.wait_for_selector(".pf__tabs [data-tab=p]")
+        pg.click(".pf__tabs [data-tab=p]")
+        check(pg.get_attribute("[data-mode=adv]", "aria-pressed") == "true", f"{width}px: Advanced after a reload")
+        pg.click("[data-mode=simple]")
+        over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+        check(over <= 1, f"{width}px: Simple scrolls sideways by {over}px")
+        check(not errs, f"{width}px Simple and Advanced: {errs}")
         pg.close()
 
     # Issue 320, step C: parking. Spaces per home, a sketch, the fee slider, a shortfall with ways to get there, townhome garages.

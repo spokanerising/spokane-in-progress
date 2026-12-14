@@ -623,6 +623,19 @@
 
   // ---- tab: Does it pencil? -------------------------------------------------------------
 
+  // ---- Simple and Advanced (issue 363): Simple folds every part but the answer into a line carrying its key figure;
+  // Advanced opens them all. The choice is remembered on the reader's device; folds the reader opens stay open.
+  let MODE = (() => { try { return localStorage.getItem("pfMode") === "adv" ? "adv" : "simple"; } catch (e) { return "simple"; } })();
+  const OPEN = new Set();
+  const adv = () => MODE === "adv";
+  const fold = (key, title, sum, html) => (html ? `<details class="pf__fold" data-fold="${key}"${adv() || OPEN.has(key) ? " open" : ""}><summary><span class="pf__ft">${title}</span><span class="pf__fs">${sum}</span></summary><div class="pf__fb">${html}</div></details>` : "");
+  function foldSec(html, key, sum) {   // a whole section as one fold, its heading (to the question mark) the title; Advanced keeps the section
+    if (adv()) return html || "";
+    const x = /^\s*<section class="([^"]*)"><h3 class="pf__h"><span>[^<]*<\/span>([^<]*)<\/h3>([\s\S]*)<\/section>\s*$/.exec(html || "");
+    return x ? `<section class="${x[1]} pf__sec--fold">${fold(key, x[2].replace(/\?.*/, "?"), sum, x[3])}</section>` : html || "";
+  }
+  const modeHtml = () => `<div class="pf__modebar"><span>${adv() ? "Every part open" : "Open a line for more"}</span><div class="pf__seg2" role="group" aria-label="View">${[["simple", "Simple"], ["adv", "Advanced"]].map(([k, l]) => `<button type="button" data-mode="${k}" aria-pressed="${MODE === k}">${l}</button>`).join("")}</div></div>`;
+
   // ---- incentives (issue 363, step 4b): MFTE and Parking 2 People can both apply; tax credits stand alone --------
   // st.prog joins the picked programs with "+" (see PROGRAMS in the engine); these turn it into checkboxes and back.
   const incParts = () => { const p = (st.prog || "market").split("+"); return { mfte: p.find((x) => x.startsWith("mfte")) || null, p2p: p.includes("p2p"), lihtc: p.includes("lihtc") }; };
@@ -641,8 +654,8 @@
     const bed = ["studio", "one-bedroom", "two-bedroom", "three-bedroom"][E.beds(st.size)], L = D.rentLimits || {};
     const parkSite = Object.assign({}, lot, { p2p: true });
     const row = (k, on, open, why, title, sub, body) => `<div class="inc__row${open ? "" : " is-off"}">
-        <label class="inc__top"><input type="checkbox" data-inc="${k}"${on ? " checked" : ""}${open ? "" : " disabled"}><span class="inc__t"><b>${title}</b> ${sub}</span>${on ? gain(k) : `<span class="inc__fx">${open ? "Not picked" : ""}</span>`}</label>
-        <div class="inc__body">${open ? body : `<p class="inc__say">Not here: ${why}.</p>`}</div></div>`;
+        <label class="inc__top"><input type="checkbox" data-inc="${k}"${on ? " checked" : ""}${open ? "" : " disabled"}><span class="inc__t"><b>${title}</b> ${sub}</span>${on ? gain(k) : `<span class="inc__fx">${open ? "Not picked" : "Not here"}</span>`}</label>
+        ${on || adv() ? `<div class="inc__body">${open ? body : `<p class="inc__say">Not here: ${why}.</p>`}</div>` : ""}</div>`;   // Simple: a sentence only for what's picked
     // MFTE: 12 years with homes set aside, or 8 in the targeted area with none
     const m12 = progOpen("mfte12"), m8 = progOpen("mfte8"), yrs = o.mfte || (m12 ? "mfte12" : "mfte8");
     const nM = o.mfte === "mfte12" ? (o.p2p ? as("mfte12").setAside : m.setAside) : 0;
@@ -679,18 +692,40 @@
       : `Investors put in ${usd(m.eqIn)} and get back ${usd(m.back)} over ${(span / 12).toFixed(1)} years${m.irr == null ? "" : `, a return of about <strong>${pct(m.irr)}</strong> a year`}.`;
     const sale = rent && m.back > 0 ? ` That includes selling the building after ${m.holdYrs} years, at a cap rate ${pct(a.exit, 2)} higher than today’s.` : "";
     const nOv = Object.keys(st.ov).length;
+    // The line each fold shows while closed: its key figure.
+    const k = m.pk || {}, mixC = rent && SNAP.uw ? E.mix(st, ctx()) : null, bx = SNAP.sales || SNAP.income ? E.buyers(st, ctx(), { down: BDOWN ?? (D.buyers || {}).down ?? 0.1 }) : null;
+    const cx = cmpH ? E.compare(st, ctx()) : null;
+    const sum = {
+      ground: st.ground === "retail" && m.retail ? `Retail, ${n0(m.retail.sqft)} sq. ft.` : "Homes on the ground floor",
+      plat: st.plat === "condo" ? "Sold as condos" : "Each on its own lot",
+      park: k.have ? `${n0(k.have)} ${k.have === 1 ? "space" : "spaces"}, ${usd(m.park)}${k.short ? `, ${n0(k.short)} short` : ""}` : "None set",
+      mix: mixC ? `${mixName(mixC) || mixC.map((c, i) => c ? `${c} ${["studios", "one-beds", "two-beds", "three-beds"][i]}` : "").filter(Boolean).join(", ")}, about $${n0(a.rentHome)} a month` : "",
+      build: m.build ? `${usd(m.hard)}, $${n0(m.hard / m.gfa)} a sq. ft.` : "",
+      site: m.site ? usd(m.site.total) : "",
+      ops: m.ops ? `About $${n0(Math.round(m.ops.total / 100) * 100)} a year` : "",
+      more: rent ? `Cap rate ${pct(a.cap, 2)}${k.have ? `, parking fee $${n0(a.parkFee || 0)}` : ""}` : k.have ? `Parking adds ${usd(a.parkSale || 0)} a sale` : "",
+      wi: "Costs, sales, size, rates",
+      cmp: cx ? `Rent ${pct(cx.rent.margin, 1).replace("-", "−")}, sell ${pct(cx.sell.margin, 1).replace("-", "−")} on cost` : "",
+      by: bx && bx.need ? (bx.tenure === "sell" ? `Needs about ${usd(bx.need)} a home${bx.gap != null ? `, ${pct(Math.abs(bx.gap))} ${bx.gap < 0 ? "below" : "above"} nearby sales` : ""}` : `Rent needed about $${n0(bx.need)} a month`) : "",
+      tl: `${m.P0 + m.C + m.L} months to ${rent ? "fill" : "sell"}; ${m.back <= m.eqIn ? "investors lose money" : m.irr == null ? `${usd(m.back)} back` : `about ${pct(m.irr)} a year`}`,
+    };
+    const more = m.pk && m.pk.have ? (rent ? slider("ov.parkFee", "Parking fee", `$${n0(a.parkFee)}`, 0, 300, 5, a.parkFee, "a space a month")
+      : slider("ov.parkSale", "Parking adds to each sale", usd(a.parkSale), 0, 80000, 1000, a.parkSale, a.parkSale ? "a home" : "a home, until you know")) : "";
+    const extra = (rent ? slider("ov.cap", "Cap rate", pct(a.cap, 2), 0.045, 0.08, 0.0025, a.cap, "a typical assumption") : "") + more;
     return `${lotHtml(m)}
+      ${modeHtml()}
+      <div class="pf__tmb${adv() ? " is-adv" : ""}">
       <section class="pf__sec pf__sec--first"><h3 class="pf__h"><span>1</span>What to build</h3>
         <div class="pf__chips" role="group" aria-label="Building">${fit.map((x) => `<button type="button" class="pf__chip" data-type="${x.id}" aria-pressed="${x.id === st.type}">${x.name}</button>`).join("")}</div>
-        <p class="pf__what"><b>${t.name}.</b> ${esc(t.what)}</p>
+        ${adv() ? `<p class="pf__what"><b>${t.name}.</b> ${esc(t.what)}</p>` : ""}
         <div class="pf__row2">
           <div class="pf__seg2" role="group" aria-label="Rent or sell"><button type="button" data-ten="rent" aria-pressed="${rent}">Rent</button><button type="button" data-ten="sell" aria-pressed="${!rent}">${t.id === "town" ? "Sell" : "Sell as condos"}</button></div>
         </div>
         ${cond() ? `<p class="pf__no pf__no--warn">${COND[cond()][1]}</p>` : ""}
         ${nofit.length ? `<p class="pf__no">Won’t fit here: ${nofit.map((x) => `${x.name.toLowerCase()} (${why(x)})`).join("; ")}.</p>` : ""}
-        ${groundHtml(m)}
-        ${platHtml(st)}
-        ${parkHtml(m)}
+        ${fold("ground", "Ground floor", sum.ground, groundHtml(m))}
+        ${fold("plat", "Own lots or condos", sum.plat, platHtml(st))}
+        ${fold("park", "Parking", sum.park, parkHtml(m))}
       </section>
       <section class="pf__sec"><h3 class="pf__h"><span>2</span>How big</h3>
         ${noLimit() ? `<p class="pf__use">${n0(st.units)} homes of about ${n0(st.size)} sq. ft. on ${st.floors} floors. Zoning sets no height limit here.</p>`
@@ -701,8 +736,8 @@
           ${slider("size", "Size", n0(st.size), b.size[0], b.size[1], 10, st.size, "sq. ft. each")}
           ${slider("floors", "Floors", st.floors, b.floors[0], b.floors[1], 1, st.floors, b.floors[1] < t.floors[1] ? "zoning’s limit" : "")}
         </div>
-        ${mixHtml(m)}
-        ${buildHtml(m)}
+        ${fold("mix", "Homes by bedroom", sum.mix, mixHtml(m))}
+        ${fold("build", "Construction", sum.build, buildHtml(m))}
       </section>
       ${incHtml(m)}
       <section class="pf__sec"><h3 class="pf__h"><span>4</span>Does it pencil?</h3>
@@ -712,25 +747,23 @@
           ${slider("ov.cost", "Building cost", `$${n0(a.cost)}`, 120, 500, 5, a.cost, "a sq. ft.")}
           ${rent ? slider("ov.rentHome", "Rent", `$${n0(a.rentHome)}`, Math.round(d.rentHome * 0.5 / 25) * 25, Math.round(d.rentHome * 1.6 / 25) * 25, 25, a.rentHome, "a month")
                  : slider("ov.saleHome", "Sale price", usd(a.saleHome), Math.round(d.saleHome * 0.5 / 5000) * 5000, Math.round(d.saleHome * 1.6 / 5000) * 5000, 5000, a.saleHome, "a home")}
-          ${rent ? slider("ov.cap", "Cap rate", pct(a.cap, 2), 0.045, 0.08, 0.0025, a.cap, "a typical assumption") : ""}
           ${slider("ov.margin", "Profit needed", pct(a.margin), 0.05, 0.3, 0.01, a.margin, "of cost")}
-          ${m.pk && m.pk.have ? (rent ? slider("ov.parkFee", "Parking fee", `$${n0(a.parkFee)}`, 0, 300, 5, a.parkFee, "a space a month")
-            : slider("ov.parkSale", "Parking adds to each sale", usd(a.parkSale), 0, 80000, 1000, a.parkSale, a.parkSale ? "a home" : "a home, until you know")) : ""}
         </div>
-        ${parkMoney(m)}
-        ${siteHtml(m)}
-        ${opsHtml(m)}
-        ${whatIfHtml(m)}
+        ${fold("more", rent ? (k.have ? "Cap rate and parking" : "Cap rate") : "Parking", sum.more, extra ? `<div class="pf__sliders">${extra}</div>${parkMoney(m)}` : parkMoney(m))}
+        ${fold("site", "Site prep", sum.site, siteHtml(m))}
+        ${fold("ops", "Operating costs", sum.ops, opsHtml(m))}
+        ${fold("wi", "What if", sum.wi, whatIfHtml(m))}
       </section>
-      ${cmpH}
-      ${byH}
-      <section class="pf__sec"><h3 class="pf__h"><span>${5 + (cmpH ? 1 : 0) + (byH ? 1 : 0)}</span>Timeline and return</h3>
+      ${foldSec(cmpH, "cmp", sum.cmp)}
+      ${foldSec(byH, "by", sum.by)}
+      ${foldSec(`<section class="pf__sec"><h3 class="pf__h"><span>${5 + (cmpH ? 1 : 0) + (byH ? 1 : 0)}</span>Timeline and return</h3>
         <div class="pf__tlbar" aria-hidden="true">${tl.map(([, v, c]) => `<i class="pf__tl pf__tl--${c}" style="width:${(v / span * 100).toFixed(2)}%"></i>`).join("")}</div>
         <p class="pf__key">${tl.map(([l, v, c]) => `<span><i class="pf__tl--${c}"></i>${l}, ${c === "hold" ? `${m.holdYrs} years` : `${v} months`}</span>`).join("")}</p>
         <p class="pf__ret">${ret}${sale}</p>
         ${refiHtml(m)}
         ${rent ? `<div class="pf__sliders">${slider("ov.hold", "Sell after", `${m.holdYrs} years`, 3, 15, 1, m.holdYrs, "changes the investors’ return, not the verdict")}</div>` : ""}
-      </section>
+      </section>`, "tl", sum.tl)}
+      </div>
       <div class="pf__acts"><button type="button" class="pf__btn" data-pin>Pin to compare</button><button type="button" class="pf__link" data-tab-go="a">${nOv ? `See the math (${nOv} of your own ${nOv === 1 ? "number" : "numbers"})` : "See the math"}</button><button type="button" class="pf__link" data-tab-go="f">Find something better</button>${PINS.length ? `<button type="button" class="pf__link" data-tab-go="c">Compare ${PINS.length} pinned</button>` : ""}</div>
       <p class="atlas__fine">A rough, beta estimate for curious readers, not financial advice or an appraisal. Several inputs are placeholders until local figures arrive; each is labeled in Your numbers.</p>`;
   }
@@ -1082,6 +1115,8 @@
     card.classList.toggle("pf-wide", tab === "c");
     card.scrollTop = y;
     if (focus && focus.startsWith("pf-")) { const el = document.getElementById(focus); if (el) el.focus(); }
+    body.querySelectorAll("[data-mode]").forEach((x) => x.addEventListener("click", () => { MODE = x.dataset.mode; try { localStorage.setItem("pfMode", MODE); } catch (e) { /* private mode */ } OPEN.clear(); draw(); }));
+    body.querySelectorAll("details[data-fold]").forEach((x) => x.addEventListener("toggle", () => { if (x.open) OPEN.add(x.dataset.fold); else OPEN.delete(x.dataset.fold); }));
     body.querySelectorAll("[data-try]").forEach((x) => x.addEventListener("click", () => { applyOpt(best()[+x.dataset.try]); draw(); }));
     const opt = (k) => FOUND && (k === "best" ? FOUND.best : FOUND[k]);
     const load = (sc) => { delete st.mix; Object.assign(st, E.settle(JSON.parse(JSON.stringify(sc)), ctx())); WI = null; };
