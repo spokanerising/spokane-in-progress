@@ -8,7 +8,7 @@ stand behind it, what it may and may not stand for, and its status:
   unsupported  no responsible figure exists; the card asks what it would take instead
 
 It reads only files the refreshes already saved (uw-rents.json, sales.json, buyers.json, market.json,
-forecast.json, proforma.json), so it runs anywhere with no network:
+forecast.json, performance.json, proforma.json), so it runs anywhere with no network:
 
   python3 evidence.py            -> data/evidence.json
 
@@ -264,6 +264,26 @@ def timing(fc):
     return out
 
 
+def odds(pf):
+    """Share of projects that get built, from the development performance model (performance.py): permits for 2+ homes
+    filed long enough ago to have mostly resolved. Thin samples are 'proxy' at best: too few projects to stand alone."""
+    out = {}
+    rates = (pf or {}).get("outcomes", {}).get("rates", {})
+    for g, key in (("2-4", "small"), ("5+", "large")):
+        r = rates.get(g)
+        what = f"Share of projects built after filing a building permit, buildings of {g} homes"
+        if not r or not r.get("projects"):
+            out[f"odds.built.{key}"] = item(what, "unsupported", None, None, why="no performance file")
+            continue
+        out[f"odds.built.{key}"] = item(
+            what, "proxy" if r["thin"] else "observed", (pf or {}).get("source"), pf.get("asOf"),
+            value=r["share"]["built"], dropped=r["share"]["dead"], unit="share of projects", n=r["projects"], homes=r["homes"],
+            years=r["years"], geo="City of Spokane",
+            fits="the odds a project that files for a building permit gets built; one vote per project",
+            notFor="projects still in pre-application, or any one project's odds")
+    return out
+
+
 def buyers(bf):
     out = {}
     m = bf and bf.get("mortgage")
@@ -287,7 +307,8 @@ def scenarios(D):
 def build(today=None, files=None):
     """files: paths to use in place of data/ (tests); keys proforma, uw, market, sales, buyers."""
     f = dict(proforma=os.path.join("data", "proforma.json"), uw=os.path.join("data", "uw-rents.json"), market=os.path.join("data", "market.json"),
-             sales=os.path.join("data", "sales.json"), buyers=os.path.join("data", "buyers.json"), forecast=os.path.join("data", "forecast.json"), history=os.path.join("data", "sales-history.json"))
+             sales=os.path.join("data", "sales.json"), buyers=os.path.join("data", "buyers.json"), forecast=os.path.join("data", "forecast.json"), history=os.path.join("data", "sales-history.json"),
+             performance=os.path.join("data", "performance.json"))
     f.update(files or {})
     D = read(f["proforma"]) or {}
     items = {}
@@ -297,6 +318,7 @@ def build(today=None, files=None):
     items.update(new_vs_nearby(read(f["sales"])))
     items.update(timing(read(f["forecast"])))
     items.update(validate(read(f["history"])))
+    items.update(odds(read(f["performance"])))
     items.update(buyers(read(f["buyers"])))
     items.update(scenarios(D))
     return {"version": VERSION, "built": (today or date.today()).isoformat(),

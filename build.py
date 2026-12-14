@@ -53,6 +53,7 @@ import pdf_thumbs
 import pipeline_history
 import stage_odds
 import forecast
+import performance
 import stalls
 import changes
 import latest
@@ -1653,6 +1654,9 @@ def main():
     # for Stats and the project pages below, and once a quarter a saved copy in
     # data/forecast-log.csv for the track record.
     soft("Delivery forecast", forecast.main, [], city, projects)
+    # The development performance model (performance.py, issue 336): what
+    # happens to Spokane's housing projects, for evidence.py and the pro forma.
+    soft("Performance model", performance.main, [], projects)
     # What changed on each project since the last build (see changes.py),
     # read by the pages below.
     soft("What changed", changes.update, projects)

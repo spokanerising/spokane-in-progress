@@ -72,11 +72,11 @@ def months(a, b):
 # The permits
 # ---------------------------------------------------------------------------
 
-def permits(records, city, weekly, exports, today):
-    """Housing building permits filed since 2024, one dict each."""
+def permits(records, city, weekly, exports, today, since=SINCE):
+    """Housing building permits filed since 2024 (or `since`), one dict each."""
     out = []
     for rid, rec in records.items():
-        if not rec.get("day") or rec["day"] < SINCE or not stage_odds.is_housing_building(rec):
+        if not rec.get("day") or rec["day"] < since or not stage_odds.is_housing_building(rec):
             continue
         week = weekly.get(rid) or {}
         units = None
