@@ -22,7 +22,8 @@ data/edits/     (your edits, applied last) ----+
   It also runs the editor's small server functions (`functions/`) and stores uploaded
   photos and PDFs (in an R2 bucket).
 - **Tests** run on GitHub after every code change and every data refresh
-  (`.github/workflows/tests.yml`). A failure marks the commit with a red X, and GitHub
+  (`.github/workflows/tests.yml`), split over four machines at once so a run takes
+  a few minutes; a new or changed test also runs 10 times to prove it isn't flaky. A failure marks the commit with a red X, and GitHub
   emails about it. It can't stop Cloudflare from publishing.
 
 ## Day to day

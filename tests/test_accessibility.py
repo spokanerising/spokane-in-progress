@@ -2,9 +2,9 @@
 every page type and the main open states, at phone and desktop widths, plus
 checks axe can't make: tooltips you can point at, Escape in the editor and in
 "More filters", and the zero-count stage chips."""
-import json, os, shutil, subprocess, sys, tarfile
+import json, os, shutil, subprocess, sys, tarfile, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import make_site, wire, SITE, REPO, HERE
+from harness import make_site, wire, part, PART, PARTS, SITE, REPO, HERE
 sys.path.insert(0, REPO)
 import branding  # noqa: E402
 from playwright.sync_api import sync_playwright
@@ -21,19 +21,27 @@ def check(cond, msg):
 
 
 def ensure_axe():
-    """Like maplibre: an npm copy, fetched once into tests/.vendor (git-ignored)."""
+    """Like maplibre: an npm copy, fetched once into tests/.vendor (git-ignored).
+    Both halves of this file may fetch at once (tests/run.py SPLIT), so each
+    unpacks in its own folder and the first to finish puts its copy in place."""
     path = os.path.join(AXE_DIR, "axe.min.js")
     if os.path.isfile(path):
         return open(path).read()
     target = os.path.join(HERE, ".vendor")
     os.makedirs(target, exist_ok=True)
-    name = subprocess.check_output(["npm", "pack", f"axe-core@{AXE_VERSION}", "--silent"], cwd=target, text=True).strip().splitlines()[-1]
-    with tarfile.open(os.path.join(target, name)) as tar:
-        tar.extractall(target, filter="data")
-    if os.path.isdir(AXE_DIR):
-        shutil.rmtree(AXE_DIR)
-    os.replace(os.path.join(target, "package"), AXE_DIR)
-    os.remove(os.path.join(target, name))
+    tmp = tempfile.mkdtemp(dir=target)
+    try:
+        name = subprocess.check_output(["npm", "pack", f"axe-core@{AXE_VERSION}", "--silent"], cwd=tmp, text=True).strip().splitlines()[-1]
+        with tarfile.open(os.path.join(tmp, name)) as tar:
+            tar.extractall(tmp, filter="data")
+        if os.path.isdir(AXE_DIR) and not os.path.isfile(path):
+            shutil.rmtree(AXE_DIR, ignore_errors=True)   # a broken copy
+        try:
+            os.replace(os.path.join(tmp, "package"), AXE_DIR)
+        except OSError:
+            pass   # the other half put its copy in place first
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
     return open(path).read()
 
 
@@ -142,7 +150,8 @@ with sync_playwright() as pw:
     b = pw.chromium.launch()
 
     # ---- axe on every state, both widths, light and dark (#97) -----------
-    for scheme, vpn, vp in [(s, n, v) for s in ("light", "dark") for n, v in VIEWPORTS.items()]:
+    # Run in halves (tests/run.py SPLIT): light in the first, dark and the checks below in the last.
+    for scheme, vpn, vp in [(s, n, v) for s in part(["light", "dark"]) for n, v in VIEWPORTS.items()]:
         for name, setup in STATES.items():
             if vpn == "desktop" and name == "more-filters":
                 continue  # desktop shows every filter already
@@ -155,6 +164,10 @@ with sync_playwright() as pw:
             new = [v for v in found if (name, v["id"]) not in KNOWN]
             check(not new, f"{scheme}/{vpn}/{name}: " + "; ".join(f"{v['id']} ({v['help']}) at {v['where']}" for v in new))
             ctx.close()
+    if PART != PARTS:
+        b.close()
+        print(f"{ok} checks passed (part {PART} of {PARTS})")
+        sys.exit(0)
     # A known problem that has been fixed should come off the list.
     for name in sorted({k for k, _ in KNOWN}):
         ctx = b.new_context(viewport=VIEWPORTS["desktop"]); pg = ctx.new_page(); wire(pg, site)

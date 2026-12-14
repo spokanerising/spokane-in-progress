@@ -13,7 +13,7 @@ panel's Full details and checks each one is there (folded parts included). Label
 shorter on the page (project_facts.LABELS); the values may not change."""
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import make_site, wire, SITE, REPO
+from harness import make_site, wire, part, PARTS, SITE, REPO
 sys.path.insert(0, REPO)
 import project_facts as F
 from playwright.sync_api import sync_playwright
@@ -76,7 +76,9 @@ with sync_playwright() as pw:
     pg.on("pageerror", lambda e: errors.append(str(e)))
     wire(pg, site)
     pg.goto(f"{SITE}/"); pg.wait_for_function("typeof map !== 'undefined' && map && state.list")
-    for p in P:
+    # Run in halves (tests/run.py SPLIT). The first three projects, which carry the
+    # rare facts set up above, are in every half, so each half checks every kind.
+    for p in (P if SNAPSHOT else P[:3] + part(P[3:])):
         pg.evaluate(f"history.pushState(null, '', '/?p={p['id']}'); dispatchEvent(new PopStateEvent('popstate'))")
         try:
             pg.wait_for_function(f"!document.querySelector('#detail').hidden && document.title.startsWith({p['name']!r})", timeout=5000)
@@ -141,4 +143,4 @@ for k, n in seen.items():
     if k in ("standfirst", "places"):   # removed on purpose (issue 231)
         continue
     check(n > 0, f"no project in the test data has any {k}; the check for it never ran")
-print(f"{ok} checks passed ({len(P)} projects; " + ", ".join(f"{k} {n}" for k, n in seen.items()) + ")")
+print(f"{ok} checks passed ({len(P)} projects" + (f", 1/{PARTS} of them" if PARTS > 1 else "") + "; " + ", ".join(f"{k} {n}" for k, n in seen.items()) + ")")

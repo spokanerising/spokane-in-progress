@@ -29,7 +29,7 @@ on:
   workflow_dispatch:
     inputs:
       repeat:
-        description: "How many full runs side by side (10 checks for flaky tests)"
+        description: "How many full runs side by side (10 checks for flaky tests; new or changed test files get this on their own)"
         type: choice
         options: ["1", "10"]
         default: "1"
@@ -65,14 +65,19 @@ jobs:
           npm install --silent --no-save --no-package-lock eslint@9.39.5 globals@15.15.0
       - run: bash tools/lint.sh
 
+  # Every test, split four ways onto four machines at once, so a run takes
+  # about a third of the time (Dec. 2026: 7.5 minutes on one machine). The
+  # repo is public, so the extra machines cost nothing. run.py --shard deals
+  # the files out evenly. tools/merge_pr.sh counts every "test (...)" check.
   test:
-    name: test
+    name: "test (${{ github.event_name == 'workflow_run' && 'today''s data' || format('part {0} of 4', matrix.shard) }}${{ matrix.run != 1 && format(', run {0}', matrix.run) || '' }})"
     # After a refresh, only if it worked: a failed refresh changed nothing.
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     strategy:
       fail-fast: false
       matrix:
         run: ${{ fromJSON(inputs.repeat == '10' && '[1,2,3,4,5,6,7,8,9,10]' || '[1]') }}
+        shard: ${{ fromJSON(github.event_name == 'workflow_run' && '[1]' || '[1,2,3,4]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -81,25 +86,16 @@ jobs:
           # After a refresh: the branch it saved to, with its new data.
           # Otherwise: the commit that was pushed.
           ref: ${{ github.event.workflow_run.head_branch || '' }}
-
-      - uses: actions/setup-python@v7
+      - uses: ./.github/actions/test-setup
         with:
-          python-version: "3.12"
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: "22"
-
-      - name: Install the test browser
-        run: |
-          pip install --quiet -r requirements-test.txt   # exact versions (#79)
-          python -m playwright install --with-deps chromium webkit firefox   # test_browsers.py: iPhone's engine and Firefox
-          sudo apt-get install -y --no-install-recommends poppler-utils   # pdf_thumbs.py
+          # Today's-data check needs only Chrome; the code tests also open
+          # iPhone's engine and Firefox (test_browsers.py) and draw PDF thumbnails.
+          all-browsers: ${{ github.event_name != 'workflow_run' }}
 
       # Code: every test, on the frozen data in tests/fixtures/. After a
       # refresh: the checks of today's data (#79).
       - name: Run the tests
-        run: python3 tests/run.py ${{ github.event_name == 'workflow_run' && '--live' || '' }}
+        run: python3 tests/run.py ${{ github.event_name == 'workflow_run' && '--live' || format('--shard {0}/4', matrix.shard) }}
 
       # After a refresh on main: one plain-language issue if the new data
       # broke something, closed by the next good run (tools/refresh_alert.py).
@@ -119,6 +115,56 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: screenshots-${{ matrix.run }}
+          name: screenshots-${{ matrix.shard }}-${{ matrix.run }}
+          path: tests/.shots/
+          if-no-files-found: ignore
+
+  # A new or changed test file runs 10 times at once, on its own, with no
+  # second tries, so a test that only sometimes passes is caught before it
+  # merges. This used to be a manual step (Run workflow, 10). Branches only:
+  # on main it already passed. Changes to tests/harness.py or tests/run.py,
+  # which touch every test, still need the manual 10x run.
+  changed-tests:
+    if: github.event_name == 'push' && github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      files: ${{ steps.find.outputs.files }}
+    steps:
+      - id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          files=$(gh api "repos/${{ github.repository }}/compare/main...${{ github.sha }}" \
+            --jq '[.files[] | select(.status != "removed") | .filename
+                   | select(test("^tests/test_[a-z0-9_]+\\.py$")) | select(. != "tests/test_real_data.py")
+                   | ltrimstr("tests/")] | join(" ")')
+          echo "Changed test files: ${files:-none}"
+          echo "files=$files" >> "$GITHUB_OUTPUT"
+
+  flaky-check:
+    name: "flaky check (run ${{ matrix.run }} of 10)"
+    needs: changed-tests
+    if: needs.changed-tests.outputs.files != ''
+    strategy:
+      fail-fast: false
+      matrix:
+        run: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/test-setup
+        with:
+          all-browsers: true
+      - name: Run the changed tests (no second tries)
+        env:
+          TEST_RETRY: "0"
+        run: python3 tests/run.py ${{ needs.changed-tests.outputs.files }}
+      - name: Keep the screenshots
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: flaky-screenshots-${{ matrix.run }}
           path: tests/.shots/
           if-no-files-found: ignore
