@@ -634,7 +634,7 @@
     const x = /^\s*<section class="([^"]*)"><h3 class="pf__h"><span>[^<]*<\/span>([^<]*)<\/h3>([\s\S]*)<\/section>\s*$/.exec(html || "");
     return x ? `<section class="${x[1]} pf__sec--fold">${fold(key, x[2].replace(/\?.*/, "?"), sum, x[3])}</section>` : html || "";
   }
-  const modeHtml = () => `<div class="pf__modebar"><span>${adv() ? "Every part open" : "Open a line for more"}</span><div class="pf__seg2" role="group" aria-label="View">${[["simple", "Simple"], ["adv", "Advanced"]].map(([k, l]) => `<button type="button" data-mode="${k}" aria-pressed="${MODE === k}">${l}</button>`).join("")}</div></div>`;
+  const modeHtml = () => `<div class="pf__modebar"><span>${adv() ? "Every part open" : "Open a line for more"}</span><div class="pf__seg2" role="group" aria-label="View">${[["simple", "Simple"], ["adv", "Advanced"]].map(([k, l]) => `<button type="button" data-view="${k}" aria-pressed="${MODE === k}">${l}</button>`).join("")}</div></div>`;
 
   // ---- incentives (issue 363, step 4b): MFTE and Parking 2 People can both apply; tax credits stand alone --------
   // st.prog joins the picked programs with "+" (see PROGRAMS in the engine); these turn it into checkboxes and back.
@@ -1115,7 +1115,7 @@
     card.classList.toggle("pf-wide", tab === "c");
     card.scrollTop = y;
     if (focus && focus.startsWith("pf-")) { const el = document.getElementById(focus); if (el) el.focus(); }
-    body.querySelectorAll("[data-mode]").forEach((x) => x.addEventListener("click", () => { MODE = x.dataset.mode; try { localStorage.setItem("pfMode", MODE); } catch (e) { /* private mode */ } OPEN.clear(); draw(); }));
+    body.querySelectorAll("[data-view]").forEach((x) => x.addEventListener("click", () => { MODE = x.dataset.view; try { localStorage.setItem("pfMode", MODE); } catch (e) { /* private mode */ } OPEN.clear(); draw(); }));
     body.querySelectorAll("details[data-fold]").forEach((x) => x.addEventListener("toggle", () => { if (x.open) OPEN.add(x.dataset.fold); else OPEN.delete(x.dataset.fold); }));
     body.querySelectorAll("[data-try]").forEach((x) => x.addEventListener("click", () => { applyOpt(best()[+x.dataset.try]); draw(); }));
     const opt = (k) => FOUND && (k === "best" ? FOUND.best : FOUND[k]);
