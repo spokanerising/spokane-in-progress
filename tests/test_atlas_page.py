@@ -55,6 +55,8 @@ for k in ("b2318", "b2418"):
     for f in ("bldgSqFt", "bldgHomes", "bldgUse"):
         recs[k].pop(f, None)
 HOUSE = "b2312"
+# functions/scout.js isn't served here; a file stands in for its answer (the county's assessed values).
+json.dump({"pid": "x", "found": True, "year": 2027, "total": 262000, "land": 70000, "building": 192000}, open(os.path.join(site, "scout"), "w"))
 recs[HOUSE].update(bldgSqFt=1420, bldgHomes=1, bldgUse="Single Unit", salePrice=301000, saleYear=2021)
 index = cap.write_tiles(list(recs.values()), os.path.join(site, "data", "capacity"), None, blds)
 t = index["totals"]
@@ -387,9 +389,11 @@ with sync_playwright() as pw:
         pg.click(".pf__tabs [data-tab=f]")
         pg.wait_for_selector(".pf__now")
         now = pg.text_content(".pf__now")
-        check("1,420 sq. ft." in now and "A house" in now and "$301,000" in now and "2021" in now, f"{width}px: on the lot now: {now}")
+        pg.wait_for_function("document.querySelector('.pf__now') && document.querySelector('.pf__now').textContent.includes('$192,000')")
+        now = pg.text_content(".pf__now")
+        check("1,420 sq. ft." in now and "A house" in now and "$301,000" in now and "assessed building, 2027" in now, f"{width}px: on the lot now, with SCOUT's building value: {now}")
         m = pg.evaluate("ProForma._state().model()")
-        check(m["land"] >= 301000 and m["land"] >= (recs[HOUSE].get("landValue") or 0) + 1420 * 150 - 500, f"{width}px: the house is never priced as bare land: {m['land']}")
+        check(m["land"] >= 301000 and m["land"] >= 262000, f"{width}px: the house is never priced as bare land: {m['land']}")
         check(m["clear"] > m["a"]["demo"] > 0 and m["a"]["abate"] > 0, f"{width}px: clearing costs counted: {m['clear']}")
         clr = pg.text_content(".pf__clr")
         check("Tearing down" in clr and "Asbestos" in clr, f"{width}px: clearing costs listed: {clr[:200]}")

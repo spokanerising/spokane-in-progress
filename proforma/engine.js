@@ -93,7 +93,7 @@
     const sq = p.bldgSqFt || 0;
     if (sq < 200) return null;
     return { sqft: sq, homes: p.bldgHomes == null ? 1 : p.bldgHomes, use: p.bldgUse || null, built: p.built || null, value: p.bldgValue || null,
-      sale: p.salePrice ? { price: p.salePrice, year: p.saleYear || null } : null, cover: p.coverToday || 0 };
+      total: p.bldgTotal || null, sale: p.salePrice ? { price: p.salePrice, year: p.saleYear || null } : null, cover: p.coverToday || 0 };
   }
   // "buy" (the default), "own" (already the owner: no purchase, but the property's value still counts), or
   // "keep" (buy it, keep the building and build on the rest of the lot). Keeping it takes the building's
@@ -113,7 +113,7 @@
   // an estimate for the building if that is higher. Never the land alone when a building stands on it.
   function propertyPrice(ctx) {
     const s = ctx.site, B = s.B, P = s.base || s.P, I = ctx.snap.D.improved, now = Number((ctx.snap.today || "").slice(0, 4)) || null;
-    const assessed = (P.landValue || 0) + (B.value || B.sqft * I.bldgPerSqFt);
+    const assessed = B.total || (P.landValue || 0) + (B.value != null ? B.value : B.sqft * I.bldgPerSqFt);   // total: SCOUT's market total, when the card has fetched it
     const grown = B.sale && B.sale.year && now ? B.sale.price * Math.pow(1 + I.priceGrowth, Math.max(0, now - B.sale.year)) : 0;
     return Math.round(Math.max(assessed, grown) / 1000) * 1000;
   }

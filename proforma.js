@@ -170,7 +170,7 @@
     const P = lot.base || lot.P, a = m.a, use = B.use ? B.use.toLowerCase() : "";
     const kind = use.includes("single") ? "A house" : use.includes("two-to-four") ? `A building with about ${B.homes} homes` : B.homes >= 5 ? `An apartment building, about ${B.homes} homes` : B.homes ? "A building" : `A building${B.use ? ` (${esc(use)})` : ""}`;
     const what = `${kind}${B.built ? ` built in ${B.built}` : ""}, about ${n0(B.sqft)} sq. ft. by the city’s footprint and height maps.`;
-    const figs = [[P.landValue && usd(P.landValue), "assessed land"], [B.value && usd(B.value), "assessed building"], [`${n0(B.sqft)} sq. ft.`, "of building, roughly"], ...(B.sale ? [[usd(B.sale.price), `last sale${B.sale.year ? `, ${B.sale.year}` : ""}`]] : [])].filter(([v]) => v).slice(0, 3);
+    const figs = [[P.landValue && usd(P.landValue), "assessed land"], B.value != null ? [usd(B.value), `assessed building${B.valueYear ? `, ${B.valueYear}` : ""}`] : [`${n0(B.sqft)} sq. ft.`, "of building, roughly"], ...(B.sale ? [[usd(B.sale.price), `last sale${B.sale.year ? `, ${B.sale.year}` : ""}`]] : [])].filter(([v]) => v).slice(0, 3);
     const modes = `<p class="pf__mode">You are${MODES.map(([k, l]) => ` <button type="button" class="pf__qb${k === lot.mode ? " is-on" : ""}" data-mode="${k}" aria-pressed="${k === lot.mode}">${l}</button>`).join("")}</p>`;
     let ask = "";
     if (lot.mode === "own") {
@@ -185,7 +185,7 @@
       ask = `<div class="pf__pay"><p class="pf__lbl"><label for="pf-pay">What would you pay for the whole property?</label></p>
           <span class="pf__inw"><span class="pf__u">$</span><input class="pf__in pf__in--pay" id="pf-pay" type="number" inputmode="numeric" data-ov="land" value="${Math.round(a.land)}" step="1000"></span>
           <p class="pf__be">${be}</p>
-          ${"land" in st.ov ? "" : `<p class="pf__note">We start from ${B.sale && B.sale.year ? `the ${B.sale.year} sale, grown 4% a year, or the land plus ${usd(D.improved.bldgPerSqFt)} a sq. ft. for the building if that’s higher` : `the assessed land plus ${usd(D.improved.bldgPerSqFt)} a sq. ft. for the building`}. A building that earns rent is never priced as bare land.</p>`}</div>
+          ${"land" in st.ov ? "" : `<p class="pf__note">We start from ${B.sale && B.sale.year ? `the ${B.sale.year} sale, grown 4% a year, or ${B.total ? "the county’s assessed value" : `the land plus ${usd(D.improved.bldgPerSqFt)} a sq. ft. for the building`} if that’s higher` : B.total ? "the county’s assessed value" : `the assessed land plus ${usd(D.improved.bldgPerSqFt)} a sq. ft. for the building`}. A building that earns rent is never priced as bare land.</p>`}</div>
         ${lot.mode === "keep" ? `<p class="pf__note">The building keeps about ${n0(lot.P.keptSqFt)} sq. ft. of the lot; new homes go on the other ${n0(lot.P.lotSqFt)}. Its rent, about ${usd(a.oldRent)} a month a home, is worth about <b>${usd(m.kept)}</b> to you, counted with the new homes’ value.</p>` : ""}`;
     }
     return `<div class="pf__now"><p class="pf__lbl">On the lot now</p><p class="pf__nows">${what}</p>
@@ -213,7 +213,7 @@
   const locks = { units: null, park: null, tenure: null };   // park: null until the reader sets parking, then locked by default
   function found() {
     const parkLocked = locks.park == null ? E.parking(st, ctx()).set : locks.park;
-    const key = JSON.stringify([lot && lot.P.id, lot && lot.mode, st.ov, st.park, locks, parkLocked]);
+    const key = JSON.stringify([lot && lot.P.id, lot && lot.mode, lot && lot.B && lot.B.total, st.ov, st.park, locks, parkLocked]);
     if (key !== FOUNDKEY) { FOUND = E.pick(E.search(st, ctx(), { units: locks.units, park: parkLocked, tenure: locks.tenure })); FOUNDKEY = key; }
     return { r: FOUND, parkLocked };
   }
@@ -710,12 +710,27 @@
     if (k !== "z") { draw(); card.scrollTop = 0; }
   }
 
+  // The county's map data has only the land value; its SCOUT page also has the market total, so the
+  // building's assessed value is fetched for the one lot opened (functions/scout.js). Without it, the
+  // card keeps its estimate.
+  const SCOUTS = new Map();
+  function assessed(B, id) {
+    const got = SCOUTS.get(id) || fetch(`/scout?pid=${encodeURIComponent(id)}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    SCOUTS.set(id, got);
+    got.then((v) => {
+      if (!v || !v.found || v.building == null || !lot || lot.B !== B) return;
+      Object.assign(B, { value: v.building, total: v.total, valueYear: v.year });
+      if (card && tab !== "z") draw();
+    });
+  }
+
   function attach(p, el) {
     if (!p || p.skip || !p.floorAreaSqFt || p.fam === "ind") return;
     ready().then(() => {
       if (!SNAP || !el.isConnected || el.dataset.lot !== String(p.id) || el.querySelector(".pf__tabs")) return;
       lot = E.site(p, LAYERS, SNAP);
       RING = p.ringLL || null;
+      if (lot.B) assessed(lot.B, p.id);
       const fits = D.types.filter((t) => !why(t));
       if (!fits.length) return;
       card = el;
