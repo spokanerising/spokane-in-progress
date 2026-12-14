@@ -313,7 +313,8 @@ def backtest(pf):
     return {"check.proforma": item(
         what, "proxy" if b["thin"] else "observed", "Spokane in Progress projects, scored by proforma/backtest.js", pf.get("asOf"),
         value=b["outscores"], unit="chance a project that went ahead outscores one that stalled", n=b["scored"],
-        went=b["went"], stalled=b["stalled"], resized=b.get("resized"), geo="City of Spokane",
+        went=b["went"], stalled=b["stalled"], resized=b.get("resized"), geo="City of Spokane", stalledAt=b.get("stalledAt"),
+        checks={c: v.get("outscores") for c, v in (b.get("checks") or {}).items()},
         fits="whether the pro forma tells projects that happen from ones that stall, as proposed",
         notFor="any one project; today's prices and zoning stand in for those when each was proposed")} | tuning(b, pf)
 

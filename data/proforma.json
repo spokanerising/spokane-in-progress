@@ -548,6 +548,13 @@
   "enclosureFixed": 30000,
   "enclosurePerHome": 2500
  },
+ "assess": {
+  "_about": "Issue 336, step 7: five separate assessments (fit, return, market support, financing, resilience). Market: the rent or price needed for the target against the evidence; within marketBand passes, within marketFar is a condition (a premium to confirm), beyond it fails. A sale building larger than depthShare of the year's nearby sales of its kind is a condition. Financing: a payoff gap up to gapShare of total cost is a condition, more fails. Resilience uses the stress test and stress.near.",
+  "marketBand": 0.1,
+  "marketFar": 0.3,
+  "depthShare": 0.25,
+  "gapShare": 0.1
+ },
  "stress": {
   "_about": "Issue 320, step E: the same 'badly' and 'well' tests for every design. Badly: building cost up, rent or sale prices down, construction and lease-up or sales slower; well: the reverse. Tests, not odds. 'near': within this many points of the target as expected counts as 'Depends on assumptions'; further below is 'Below target'.",
   "cost": 0.1,

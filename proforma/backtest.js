@@ -5,7 +5,8 @@
 // input: { files: { proforma, rates, market, benefits, uw, sales, buyers, evidence, mfte, qct, tifs, zips, tracts }
 //          (paths; missing ones are null), today, projects: [{ key, p (a capacity tile parcel with ringLL and fam),
 //          type, units, floors, went (true: went ahead, false: stalled) }] }.
-// Prints { rows: [{ key, margin, verdict, tuned, units, asked, type }], tune: { small, large } } as JSON.
+// Prints { rows: [{ key, margin, verdict, tuned, checks, units, asked, type }], tune: { small, large } } as JSON.
+// checks: the five assessments (E.assess) at the tuned costs, each pass, condition or fail.
 //
 // Tuning (Anthony, Dec 14: "tune to what got built"): the building cost isn't measured for Spokane, so for each size
 // group it is scaled until the median project that went ahead breaks even. The rows are scored without any earlier
@@ -40,7 +41,7 @@ for (const q of input.projects) {
     const at = (k) => E.evaluate(Object.assign({}, sc, { ov: Object.assign({}, sc.ov, E.tuned(a, k)) }), ctx).margin;
     const row = { key: q.key, type: sc.type, tenure: sc.tenure, units: sc.units, asked: q.units, margin: m.margin, verdict: E.verdict(sc, ctx, m, s) };
     rows.push(row);
-    runs.push({ row, at, group: E.COST_EV[sc.type], went: !!q.went });
+    runs.push({ row, at, sc, a, ctx, group: E.COST_EV[sc.type], went: !!q.went });
   } catch (e) {
     rows.push({ key: q.key, skip: String(e.message || e) });
   }
@@ -57,5 +58,14 @@ for (const g of ["small", "large"]) {
   else { for (let i = 0; i < 40; i++) { const c = (lo + hi) / 2; if (mid(c) >= 0) lo = c; else hi = c; } k = lo; }
   tune[g] = { k: Math.round(k * 1000) / 1000, n: went.length, before: mid(1), after: mid(k), limit: k === LIMITS[0] || k === LIMITS[1] };
 }
-for (const r of runs) r.row.tuned = tune[r.group] && tune[r.group].k ? r.at(tune[r.group].k) : r.row.margin;
+for (const r of runs) {
+  const k = tune[r.group] && tune[r.group].k;
+  r.row.tuned = k ? r.at(k) : r.row.margin;
+  // The five assessments, at the tuned costs (untuned, almost nothing passes the return check).
+  try {
+    const sc = k ? Object.assign({}, r.sc, { ov: Object.assign({}, r.sc.ov, E.tuned(r.a, k)) }) : r.sc, A = E.assess(sc, r.ctx);
+    r.row.checks = Object.fromEntries(["fit", "return", "market", "financing", "resilience"].map((c) => [c, A[c].s]));
+    if (r.row.units !== r.row.asked && r.row.checks.fit === "pass") r.row.checks.fit = "condition";   // the homes asked for don't fit as drawn
+  } catch (e) { r.row.checks = null; }
+}
 process.stdout.write(JSON.stringify({ rows, tune }));

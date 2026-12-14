@@ -525,6 +525,17 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   check(E.assumptions(mineCost, tOn).cost === 300, "a reader's own building cost wins over the tuning");
   const tw = E.tuned(t0, 0.8);
   check(tw.cost === t0.cost * 0.8 && tw.opScale === 0.8, "tuned(): the overrides the backtest scores with");
+  // Five separate assessments (step 7): each pass, condition or fail with a reason; never one blended score.
+  const A = E.assess(sc, withNew), lv = ["pass", "condition", "fail"];
+  check(["fit", "return", "market", "financing", "resilience"].every((k) => lv.includes(A[k].s) && A[k].why), `five assessments: ${JSON.stringify(A)}`);
+  const m0 = E.evaluate(sc, withNew), s0 = E.stress(sc, withNew);
+  check((A.return.s === "pass") === (m0.margin >= m0.a.margin) && (A.resilience.s === "pass") === (s0.bad.profit >= 0), "return and resilience follow the margin and the stress test");
+  check(A.fit.s === "pass" && A.evidence === E.rentBenchmark(sc, withNew).kind, "a rental that fits passes fit; evidence confidence kept beside the checks");
+  const rich = Object.assign({}, sc, { ov: Object.assign({}, sc.ov, { cost: 60 }) }), AR = E.assess(rich, withNew);
+  check(AR.return.s === "pass" && AR.market.s === "pass" && AR.financing.s === "pass", `cheap to build: return, market and financing pass: ${JSON.stringify(AR)}`);
+  const poor = Object.assign({}, sc, { ov: Object.assign({}, sc.ov, { cost: 900 }) }), AP = E.assess(poor, withNew);
+  check(AP.return.s === "fail" && AP.resilience.s === "fail" && AP.market.s === "fail", "far too costly: return, resilience and market fail");
+  check(E.LEVEL.pass > E.LEVEL.condition && E.LEVEL.condition > E.LEVEL.fail, "levels order pass > condition > fail");
 }
 
 // Issue 336, Dec 14 review: two regressions on 817 S Perry (Test my building, Townhomes, Rent, 40 homes of 1,800 sq. ft.,
