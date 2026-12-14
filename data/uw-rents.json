@@ -1,0 +1,678 @@
+{
+ "geography": "Spokane County, WA",
+ "history": {
+  "2022-Q3": {
+   "fetched": "2026-12-14",
+   "groups": {
+    "1br": {
+     "growth": 0.039,
+     "rent": 1113,
+     "rentPsf": 1.6,
+     "sqft": 694,
+     "units": 9441,
+     "vacancy": 0.038,
+     "vacancyChange": 0.007,
+     "vacant": 343
+    },
+    "2br": {
+     "growth": 0.038,
+     "rent": 1349,
+     "rentPsf": 1.38,
+     "sqft": 978,
+     "units": 14558,
+     "vacancy": 0.036,
+     "vacancyChange": 0.007,
+     "vacant": 521
+    },
+    "all": {
+     "growth": 0.034,
+     "rent": 1306,
+     "rentPsf": 1.43,
+     "sqft": 904,
+     "units": 28747,
+     "vacancy": 0.038,
+     "vacancyChange": 0.006,
+     "vacant": 1052
+    }
+   },
+   "observed": "2022-09-30",
+   "quarter": "2022-Q3",
+   "staleAfter": "2023-06-27",
+   "url": "https://wcrer.be.uw.edu/wp-content/uploads/sites/60/2023/01/Washington-Apartment-Market-Report-3rd-Quarter-2022.pdf"
+  },
+  "2022-Q4": {
+   "fetched": "2026-12-14",
+   "groups": {
+    "1br": {
+     "growth": 0.032,
+     "rent": 1092,
+     "rentPsf": 1.57,
+     "sqft": 694,
+     "units": 9441,
+     "vacancy": 0.041,
+     "vacancyChange": 0.007,
+     "vacant": 378
+    },
+    "2br": {
+     "growth": 0.038,
+     "rent": 1322,
+     "rentPsf": 1.35,
+     "sqft": 978,
+     "units": 14558,
+     "vacancy": 0.04,
+     "vacancyChange": 0.008,
+     "vacant": 580
+    },
+    "all": {
+     "growth": 0.032,
+     "rent": 1281,
+     "rentPsf": 1.41,
+     "sqft": 904,
+     "units": 28747,
+     "vacancy": 0.042,
+     "vacancyChange": 0.007,
+     "vacant": 1163
+    }
+   },
+   "observed": "2022-12-31",
+   "quarter": "2022-Q4",
+   "staleAfter": "2023-09-27",
+   "url": "https://wcrer.be.uw.edu/wp-content/uploads/sites/60/2023/01/Washington-Apartment-Market-Report-4th-Quarter-2022-rev.pdf"
+  },
+  "2023-Q1": {
+   "fetched": "2026-12-14",
+   "groups": {
+    "1br": {
+     "growth": 0.021,
+     "rent": 1117,
+     "rentPsf": 1.61,
+     "sqft": 697,
+     "units": 9426,
+     "vacancy": 0.049,
+     "vacancyChange": 0.011,
+     "vacant": 453
+    },
+    "2br": {
+     "growth": 0.029,
+     "rent": 1350,
+     "rentPsf": 1.37,
+     "sqft": 982,
+     "units": 15033,
+     "vacancy": 0.048,
+     "vacancyChange": 0.013,
+     "vacant": 721
+    },
+    "all": {
+     "growth": 0.026,
+     "rent": 1314,
+     "rentPsf": 1.44,
+     "sqft": 913,
+     "units": 29597,
+     "vacancy": 0.049,
+     "vacancyChange": 0.011,
+     "vacant": 1410
+    }
+   },
+   "observed": "2023-03-31",
+   "quarter": "2023-Q1",
+   "staleAfter": "2023-12-26",
+   "url": "https://wcrer.be.uw.edu/wp-content/uploads/sites/60/2023/05/Washington-Apartment-Market-Report-1st-Quarter-2023.pdf"
+  },
+  "2023-Q2": {
+   "fetched": "2026-12-14",
+   "groups": {
+    "1br": {
+     "growth": 0.018,
+     "rent": 1084,
+     "rentPsf": 1.58,
+     "sqft": 685,
+     "units": 11211,
+     "vacancy": 0.043,
+     "vacancyChange": 0.005,
+     "vacant": 474
+    },
+    "2br": {
+     "growth": 0.016,
+     "rent": 1318,
+     "rentPsf": 1.36,
+     "sqft": 972,
+     "units": 17300,
+     "vacancy": 0.043,
+     "vacancyChange": 0.007,
+     "vacant": 742
+    },
+    "all": {
+     "growth": 0.019,
+     "rent": 1279,
+     "rentPsf": 1.41,
+     "sqft": 902,
+     "units": 35161,
+     "vacancy": 0.043,
+     "vacancyChange": 0.006,
+     "vacant": 1495
+    }
+   },
+   "observed": "2023-06-30",
+   "quarter": "2023-Q2",
+   "staleAfter": "2024-03-26",
+   "url": "https://wcrer.be.uw.edu/wp-content/uploads/sites/60/2023/08/Washington-Apartment-Market-Report-Q2-2023.pdf"
+  },
+  "2023-Q3": {
+   "fetched": "2026-12-14",
+   "groups": {
+    "1br": {
+     "growth": 0.012,
+     "rent": 1085,
+     "rentPsf": 1.58,
+     "sqft": 685,
+     "units": 11211,
+     "vacancy": 0.046,
+     "vacancyChange": 0.005,
+     "vacant": 514
+    },
+    "2br": {
+     "growth": 0.0,
+     "rent": 1299,
+     "rentPsf": 1.34,
+     "sqft": 972,
+     "units": 17329,
+     "vacancy": 0.044,
+     "vacancyChange": 0.007,
+     "vacant": 759
+    },
+    "all": {
+     "growth": 0.007,
+     "rent": 1265,
+     "rentPsf": 1.4,
+     "sqft": 901,
+     "units": 35255,
+     "vacancy": 0.044,
+     "vacancyChange": 0.005,
+     "vacant": 1556
+    }
+   },
+   "observed": "2023-09-30",
+   "quarter": "2023-Q3",
+   "staleAfter": "2024-06-26",
+   "url": "https://wcrer.be.uw.edu/wp-content/uploads/sites/60/2023/10/Washington-Apartment-Market-Report-Q3-2023.pdf"
+  },
+  "2023-Q4": {
+   "fetched": "2026-12-14",
+   "groups": {
+    "1br": {
+     "growth": 0.019,
+     "rent": 1085,
+     "rentPsf": 1.58,
+     "sqft": 686,
+     "units": 11209,
+     "vacancy": 0.054,
+     "vacancyChange": 0.01,
+     "vacant": 599
+    },
+    "2br": {
+     "growth": 0.005,
+     "rent": 1291,
+     "rentPsf": 1.33,
+     "sqft": 973,
+     "units": 17357,
+     "vacancy": 0.053,
+     "vacancyChange": 0.012,
+     "vacant": 922
+    },
+    "all": {
+     "growth": 0.012,
+     "rent": 1261,
+     "rentPsf": 1.39,
+     "sqft": 901,
+     "units": 35294,
+     "vacancy": 0.052,
+     "vacancyChange": 0.01,
+     "vacant": 1835
+    }
+   },
+   "observed": "2023-12-31",
+   "quarter": "2023-Q4",
+   "staleAfter": "2024-09-26",
+   "url": "https://wcrer.be.uw.edu/wp-content/uploads/sites/60/2024/01/Washington-Apartment-Market-Report-Q4-2023.pdf"
+  },
+  "2024-Q1": {
+   "fetched": "2026-12-14",
+   "groups": {
+    "1br": {
+     "growth": 0.013,
+     "rent": 1099,
+     "rentPsf": 1.6,
+     "sqft": 685,
+     "units": 11695,
+     "vacancy": 0.049,
+     "vacancyChange": -0.002,
+     "vacant": 574
+    },
+    "2br": {
+     "growth": 0.02,
+     "rent": 1332,
+     "rentPsf": 1.37,
+     "sqft": 975,
+     "units": 17895,
+     "vacancy": 0.043,
+     "vacancyChange": -0.003,
+     "vacant": 768
+    },
+    "all": {
+     "growth": 0.019,
+     "rent": 1289,
+     "rentPsf": 1.42,
+     "sqft": 901,
+     "units": 36451,
+     "vacancy": 0.044,
+     "vacancyChange": 0.003,
+     "vacant": 1609
+    }
+   },
+   "observed": "2024-03-31",
+   "quarter": "2024-Q1",
+   "staleAfter": "2024-12-26",
+   "url": "https://wcrer.be.uw.edu/wp-content/uploads/sites/60/2024/04/Washington-Apartment-Market-Report-Q1-2024.pdf"
+  },
+  "2024-Q2": {
+   "fetched": "2026-12-14",
+   "groups": {
+    "1br": {
+     "growth": 0.009,
+     "rent": 1119,
+     "rentPsf": 1.63,
+     "sqft": 686,
+     "units": 11722,
+     "vacancy": 0.06,
+     "vacancyChange": 0.005,
+     "vacant": 701
+    },
+    "2br": {
+     "growth": 0.008,
+     "rent": 1344,
+     "rentPsf": 1.38,
+     "sqft": 975,
+     "units": 17899,
+     "vacancy": 0.05,
+     "vacancyChange": 0.004,
+     "vacant": 899
+    },
+    "all": {
+     "growth": 0.009,
+     "rent": 1303,
+     "rentPsf": 1.44,
+     "sqft": 900,
+     "units": 36504,
+     "vacancy": 0.053,
+     "vacancyChange": 0.004,
+     "vacant": 1928
+    }
+   },
+   "observed": "2024-06-30",
+   "quarter": "2024-Q2",
+   "staleAfter": "2025-03-27",
+   "url": "https://wcrer.be.uw.edu/wp-content/uploads/sites/60/2024/08/Washington-Apartment-Market-Report-Q2-2024.pdf"
+  },
+  "2024-Q3": {
+   "fetched": "2026-12-14",
+   "groups": {
+    "1br": {
+     "growth": 0.021,
+     "rent": 1133,
+     "rentPsf": 1.64,
+     "sqft": 688,
+     "units": 11631,
+     "vacancy": 0.062,
+     "vacancyChange": 0.005,
+     "vacant": 716
+    },
+    "2br": {
+     "growth": 0.022,
+     "rent": 1339,
+     "rentPsf": 1.37,
+     "sqft": 976,
+     "units": 18246,
+     "vacancy": 0.056,
+     "vacancyChange": 0.007,
+     "vacant": 1018
+    },
+    "all": {
+     "growth": 0.022,
+     "rent": 1307,
+     "rentPsf": 1.44,
+     "sqft": 904,
+     "units": 36560,
+     "vacancy": 0.058,
+     "vacancyChange": 0.007,
+     "vacant": 2117
+    }
+   },
+   "observed": "2024-09-30",
+   "quarter": "2024-Q3",
+   "staleAfter": "2025-06-27",
+   "url": "https://wcrer.be.uw.edu/wp-content/uploads/sites/60/2024/11/Washington-Apartment-Market-Report-Q3-2024.pdf"
+  },
+  "2024-Q4": {
+   "fetched": "2026-12-14",
+   "groups": {
+    "1br": {
+     "growth": 0.006,
+     "rent": 1111,
+     "rentPsf": 1.62,
+     "sqft": 687,
+     "units": 11517,
+     "vacancy": 0.061,
+     "vacancyChange": 0.002,
+     "vacant": 698
+    },
+    "2br": {
+     "growth": 0.012,
+     "rent": 1324,
+     "rentPsf": 1.35,
+     "sqft": 978,
+     "units": 18196,
+     "vacancy": 0.058,
+     "vacancyChange": 0.006,
+     "vacant": 1048
+    },
+    "all": {
+     "growth": 0.011,
+     "rent": 1289,
+     "rentPsf": 1.42,
+     "sqft": 904,
+     "units": 36661,
+     "vacancy": 0.059,
+     "vacancyChange": 0.006,
+     "vacant": 2154
+    }
+   },
+   "observed": "2024-12-31",
+   "quarter": "2024-Q4",
+   "staleAfter": "2025-09-27",
+   "url": "https://wcrer.be.uw.edu/wp-content/uploads/sites/60/2025/02/Washington-Apartment-Market-Report-Q4-2024.pdf"
+  },
+  "2025-Q1": {
+   "fetched": "2026-12-14",
+   "groups": {
+    "1br": {
+     "growth": 0.013,
+     "rent": 1134,
+     "rentPsf": 1.65,
+     "sqft": 686,
+     "units": 11595,
+     "vacancy": 0.06,
+     "vacancyChange": 0.0,
+     "vacant": 686
+    },
+    "2br": {
+     "growth": 0.008,
+     "rent": 1345,
+     "rentPsf": 1.38,
+     "sqft": 977,
+     "units": 18376,
+     "vacancy": 0.052,
+     "vacancyChange": 0.003,
+     "vacant": 961
+    },
+    "all": {
+     "growth": 0.01,
+     "rent": 1311,
+     "rentPsf": 1.45,
+     "sqft": 903,
+     "units": 37093,
+     "vacancy": 0.056,
+     "vacancyChange": 0.004,
+     "vacant": 2068
+    }
+   },
+   "observed": "2025-03-31",
+   "quarter": "2025-Q1",
+   "staleAfter": "2025-12-26",
+   "url": "https://wcrer.be.uw.edu/wp-content/uploads/sites/60/2025/05/Washington-Apartment-Market-Report-Q1-2025.pdf"
+  },
+  "2025-Q2": {
+   "fetched": "2026-12-14",
+   "groups": {
+    "1br": {
+     "growth": 0.015,
+     "rent": 1136,
+     "rentPsf": 1.66,
+     "sqft": 685,
+     "units": 11894,
+     "vacancy": 0.062,
+     "vacancyChange": 0.001,
+     "vacant": 735
+    },
+    "2br": {
+     "growth": 0.014,
+     "rent": 1361,
+     "rentPsf": 1.4,
+     "sqft": 976,
+     "units": 18340,
+     "vacancy": 0.049,
+     "vacancyChange": -0.002,
+     "vacant": 905
+    },
+    "all": {
+     "growth": 0.015,
+     "rent": 1323,
+     "rentPsf": 1.47,
+     "sqft": 900,
+     "units": 37550,
+     "vacancy": 0.055,
+     "vacancyChange": 0.0,
+     "vacant": 2062
+    }
+   },
+   "observed": "2025-06-30",
+   "quarter": "2025-Q2",
+   "staleAfter": "2026-03-27",
+   "url": "https://wcrer.be.uw.edu/wp-content/uploads/sites/60/2025/08/Washington-Apartment-Market-Report-Q2-2025.pdf"
+  },
+  "2025-Q3": {
+   "fetched": "2026-12-14",
+   "groups": {
+    "1br": {
+     "growth": 0.001,
+     "rent": 1134,
+     "rentPsf": 1.66,
+     "sqft": 684,
+     "units": 11968,
+     "vacancy": 0.06,
+     "vacancyChange": 0.001,
+     "vacant": 709
+    },
+    "2br": {
+     "growth": 0.017,
+     "rent": 1365,
+     "rentPsf": 1.4,
+     "sqft": 976,
+     "units": 18382,
+     "vacancy": 0.052,
+     "vacancyChange": 0.001,
+     "vacant": 955
+    },
+    "all": {
+     "growth": 0.011,
+     "rent": 1322,
+     "rentPsf": 1.46,
+     "sqft": 901,
+     "units": 37779,
+     "vacancy": 0.055,
+     "vacancyChange": 0.001,
+     "vacant": 2091
+    }
+   },
+   "observed": "2025-09-30",
+   "quarter": "2025-Q3",
+   "staleAfter": "2026-06-27",
+   "url": "https://wcrer.be.uw.edu/wp-content/uploads/sites/60/2025/12/Washington-Apartment-Market-Report-Q3-2025.pdf"
+  },
+  "2025-Q4": {
+   "fetched": "2026-12-14",
+   "groups": {
+    "1br": {
+     "growth": 0.01,
+     "rent": 1129,
+     "rentPsf": 1.65,
+     "sqft": 683,
+     "units": 12002,
+     "vacancy": 0.06,
+     "vacancyChange": 0.001,
+     "vacant": 711
+    },
+    "2br": {
+     "growth": 0.014,
+     "rent": 1356,
+     "rentPsf": 1.39,
+     "sqft": 976,
+     "units": 18438,
+     "vacancy": 0.056,
+     "vacancyChange": 0.003,
+     "vacant": 1025
+    },
+    "all": {
+     "growth": 0.011,
+     "rent": 1317,
+     "rentPsf": 1.46,
+     "sqft": 901,
+     "units": 37835,
+     "vacancy": 0.058,
+     "vacancyChange": 0.002,
+     "vacant": 2198
+    }
+   },
+   "observed": "2025-12-31",
+   "quarter": "2025-Q4",
+   "staleAfter": "2026-09-27",
+   "url": "https://wcrer.be.uw.edu/wp-content/uploads/sites/60/2026/02/Washington-Apartment-Market-Report-Q4-2025.pdf"
+  },
+  "2026-Q1": {
+   "fetched": "2026-12-14",
+   "groups": {
+    "1br": {
+     "growth": 0.001,
+     "rent": 1144,
+     "rentPsf": 1.67,
+     "sqft": 684,
+     "units": 12072,
+     "vacancy": 0.058,
+     "vacancyChange": -0.002,
+     "vacant": 698
+    },
+    "2br": {
+     "growth": 0.006,
+     "rent": 1373,
+     "rentPsf": 1.41,
+     "sqft": 976,
+     "units": 18655,
+     "vacancy": 0.053,
+     "vacancyChange": 0.001,
+     "vacant": 992
+    },
+    "all": {
+     "growth": 0.003,
+     "rent": 1331,
+     "rentPsf": 1.47,
+     "sqft": 901,
+     "units": 38180,
+     "vacancy": 0.057,
+     "vacancyChange": 0.001,
+     "vacant": 2163
+    }
+   },
+   "observed": "2026-03-31",
+   "quarter": "2026-Q1",
+   "staleAfter": "2026-12-26",
+   "url": "https://wcrer.be.uw.edu/wp-content/uploads/sites/60/2026/05/Washington-Apartment-Market-Report-1st-Quarter-2026.pdf"
+  },
+  "2026-Q2": {
+   "fetched": "2026-12-14",
+   "groups": {
+    "1br": {
+     "growth": 0.008,
+     "rent": 1166,
+     "rentPsf": 1.7,
+     "sqft": 684,
+     "units": 12309,
+     "vacancy": 0.058,
+     "vacancyChange": -0.004,
+     "vacant": 712
+    },
+    "2br": {
+     "growth": 0.009,
+     "rent": 1385,
+     "rentPsf": 1.42,
+     "sqft": 975,
+     "units": 18736,
+     "vacancy": 0.05,
+     "vacancyChange": 0.001,
+     "vacant": 935
+    },
+    "all": {
+     "growth": 0.008,
+     "rent": 1348,
+     "rentPsf": 1.49,
+     "sqft": 900,
+     "units": 38521,
+     "vacancy": 0.055,
+     "vacancyChange": 0.0,
+     "vacant": 2121
+    }
+   },
+   "observed": "2026-06-30",
+   "quarter": "2026-Q2",
+   "staleAfter": "2027-03-27",
+   "url": "https://wcrer.be.uw.edu/wp-content/uploads/sites/60/2026/08/Washington-Apartment-Market-Report-2nd-Quarter-2026.pdf"
+  },
+  "2026-Q3": {
+   "fetched": "2026-12-14",
+   "groups": {
+    "1br": {
+     "growth": 0.016,
+     "rent": 1172,
+     "rentPsf": 1.71,
+     "sqft": 684,
+     "units": 12491,
+     "vacancy": 0.059,
+     "vacancyChange": 0.001,
+     "vacant": 734
+    },
+    "2br": {
+     "growth": 0.01,
+     "rent": 1389,
+     "rentPsf": 1.43,
+     "sqft": 975,
+     "units": 19086,
+     "vacancy": 0.047,
+     "vacancyChange": 0.005,
+     "vacant": 890
+    },
+    "all": {
+     "growth": 0.014,
+     "rent": 1352,
+     "rentPsf": 1.5,
+     "sqft": 900,
+     "units": 39371,
+     "vacancy": 0.053,
+     "vacancyChange": -0.002,
+     "vacant": 2071
+    }
+   },
+   "observed": "2026-09-30",
+   "quarter": "2026-Q3",
+   "staleAfter": "2027-06-27",
+   "url": "https://wcrer.be.uw.edu/wp-content/uploads/sites/60/2026/11/Washington-Apartment-Market-Report-3rd-Quarter-2026.pdf"
+  }
+ },
+ "latest": "2026-Q3",
+ "scope": "Spokane County apartments in complexes of 20 or more homes built at least two years before the survey; average contract rent",
+ "source": "Washington Center for Real Estate Research, University of Washington: Washington State Apartment Market Report",
+ "tenure": "rent",
+ "units": {
+  "growth": "share, change from a year earlier",
+  "rent": "dollars a month",
+  "sqft": "average square feet",
+  "vacancy": "share of homes vacant"
+ }
+}
