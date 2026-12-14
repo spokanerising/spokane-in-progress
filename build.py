@@ -52,6 +52,7 @@ import milestones
 import pdf_thumbs
 import pipeline_history
 import stage_odds
+import forecast
 import stalls
 import changes
 import latest
@@ -1648,6 +1649,10 @@ def main():
     # How often projects move on from each stage (stage_odds.py, issue 194).
     # Phase 0: data/stage-odds.json only; nothing on the site reads it yet.
     soft("Stage odds", stage_odds.main, [])
+    # When the homes will likely open (forecast.py, issue 293): data/forecast.json
+    # for Stats and the project pages below, and once a quarter a saved copy in
+    # data/forecast-log.csv for the track record.
+    soft("Delivery forecast", forecast.main, [], city, projects)
     # What changed on each project since the last build (see changes.py),
     # read by the pages below.
     soft("What changed", changes.update, projects)

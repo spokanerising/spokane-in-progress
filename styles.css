@@ -1409,6 +1409,15 @@ body.page {
   white-space: nowrap;
 }
 
+/* When the homes will open (issue 293): the likeliest count in the bar, the 8-in-10 range as a line beside it. */
+.cols--forecast { height: 240px; padding-bottom: 34px; gap: 10px; }
+.cols--forecast .cols__bar { width: 66%; max-width: 54px; position: relative; }
+.cols__in { position: absolute; top: 3px; left: 0; right: 0; text-align: center; font-size: var(--fs-sm); font-weight: 600; color: var(--paper); }
+.cols__rng { position: absolute; left: 86%; width: 2px; margin-left: -1px; background: var(--ink); z-index: 1; }
+.cols__rng::before, .cols__rng::after { content: ""; position: absolute; left: -3px; width: 8px; height: 2px; background: var(--ink); }
+.cols__rng::before { top: 0; }
+.cols__rng::after { bottom: 0; }
+.legend__rng { width: 2px !important; height: 13px !important; background: var(--ink); }
 /* Toward the 2046 target (issue #19): this year dark, earlier years light, a dashed pace line. */
 .cols--target { height: 220px; padding-bottom: 28px; gap: 12px; }
 .cols--target .cols__bar { max-width: 72px; }
@@ -1566,6 +1575,15 @@ body.page {
 .odds__bar { height: 6px; max-width: 320px; background: var(--paper-3); }
 .odds__bar span { display: block; height: 100%; }
 .odds__src { margin: 7px 0 0; font-size: var(--fs-xs); color: var(--muted); }
+/* Likely to open (issue 293): the 80% range and the likeliest date, today to three years out. */
+.forecast__axis { position: relative; height: 14px; max-width: 420px; margin: 4px 0 2px; }
+.forecast__axis::before { content: ""; position: absolute; left: 0; right: 0; top: 4px; height: 6px; background: var(--paper-3); }
+.forecast__axis::after { content: ""; position: absolute; left: 0; top: 0; width: 2px; height: 14px; background: var(--ink); }
+.forecast__band { position: absolute; top: 4px; height: 6px; background: var(--stage); opacity: 0.45; }
+.forecast__dot { position: absolute; top: 0; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--stage); box-shadow: 0 0 0 2px var(--paper); }
+.forecast__ticks { position: relative; height: 1.4em; max-width: 420px; font-size: var(--fs-xs); color: var(--muted); }
+.forecast__ticks span { position: absolute; left: 0; transform: translateX(-50%); }
+.forecast__ticks span:first-child { transform: none; }
 
 .timeline { margin: 4px 0 20px; padding-top: 12px; border-top: 1px solid var(--rule); }
 
