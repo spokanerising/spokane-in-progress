@@ -88,6 +88,14 @@ check(all(v["status"] == "scenario" for k, v in I.items() if k.startswith("assum
 none = ev.build(date(2026, 12, 14), dict(uw="/nonexistent", sales="/nonexistent", buyers="/nonexistent", market="/nonexistent", forecast="/nonexistent", history="/nonexistent", performance="/nonexistent"))["items"]
 check(none["time.build.small"]["status"] == "unsupported" and "sale.newVsNearby" not in none, "no forecast or sales: nothing claimed")
 check(none["rent.1"]["status"] == "unsupported" and none["rent.3"]["status"] == "unsupported" and "value" not in none["rent.1"], "no survey: unsupported")
+check(none["rent.new"]["status"] == "unsupported" and I["rent.new"]["status"] == "unsupported", "no Census new-home rents: unsupported")
+bp = os.path.join(os.environ.get("TMPDIR", "/tmp"), f"buyers-{os.getpid()}.json")
+bf = json.load(open(F["buyers"]))
+bf["newRent"] = {"year": 2024, "geography": "City of Spokane", "table": "B25111", "survey": "ACS 1-year", "all": 1341, "allMoe": 59, "new": 1779, "newMoe": 153}
+json.dump(bf, open(bp, "w"))
+N = ev.build(date(2026, 12, 14), dict(F, buyers=bp))["items"]["rent.new"]
+os.remove(bp)
+check(N["status"] == "observed" and N["value"] == 1.327 and N["lo"] < 1.327 < N["hi"] and 1.15 < N["lo"] and N["hi"] < 1.5 and not ev.check({"items": {"n": N}}, None), f"new-home step: observed, with its range {N['lo']}-{N['hi']}")
 check(none["odds.built.small"]["status"] == "unsupported" and "value" not in none["odds.built.large"], "no performance file: unsupported")
 
 # Odds of getting built, from the performance model: observed with enough projects, proxy when thin.
@@ -109,6 +117,14 @@ perf["backtest"] = {"outscores": 0.34, "thin": True, "scored": 61, "resized": 24
 json.dump(perf, open(pp, "w"))
 K = ev.build(date(2026, 12, 14), dict(F, performance=pp))["items"]["check.proforma"]
 check(K["status"] == "proxy" and K["value"] == 0.34 and K["n"] == 61 and not ev.check({"items": {"k": K}}, None), "backtest: a thin test is a proxy")
+perf["backtest"]["tune"] = {"small": {"k": 0.745, "n": 10, "before": -0.31, "after": 0.0, "limit": False},
+                           "large": {"k": 0.6, "n": 9, "before": -0.6, "after": -0.2, "limit": True}}
+json.dump(perf, open(pp, "w"))
+T = ev.build(date(2026, 12, 14), dict(F, performance=pp))["items"]
+check(T["tune.cost.small"]["status"] == "proxy" and T["tune.cost.small"]["value"] == 0.745 and T["tune.cost.small"]["n"] == 10
+      and not ev.check({"items": {"t": T["tune.cost.small"]}}, None), "tuned costs: a proxy, never observed")
+check(T["tune.cost.large"]["status"] == "unsupported", "a factor stuck at the search's limit isn't used")
+check(none["tune.cost.small"]["status"] == "unsupported", "no backtest: no tuning")
 check(V["status"] == "observed" and V["value"] == 210000 and V["n"] == 24 and not ev.check({"items": {"v": V}}, None), "settled values: observed, in range")
 os.remove(pp)
 check(none["buyer.rate"]["status"] == "unsupported" and none["rent.zip"]["status"] == "unsupported", "no buyers or Zillow file: unsupported")

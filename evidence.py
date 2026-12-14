@@ -309,13 +309,33 @@ def backtest(pf):
     b = (pf or {}).get("backtest")
     what = "Pro forma backtest: projects that went ahead vs. ones that stalled"
     if not b or b.get("outscores") is None:
-        return {"check.proforma": item(what, "unsupported", None, None, why="no backtest in the performance file")}
+        return {"check.proforma": item(what, "unsupported", None, None, why="no backtest in the performance file")} | tuning(b or {}, pf or {})
     return {"check.proforma": item(
         what, "proxy" if b["thin"] else "observed", "Spokane in Progress projects, scored by proforma/backtest.js", pf.get("asOf"),
         value=b["outscores"], unit="chance a project that went ahead outscores one that stalled", n=b["scored"],
         went=b["went"], stalled=b["stalled"], resized=b.get("resized"), geo="City of Spokane",
         fits="whether the pro forma tells projects that happen from ones that stall, as proposed",
-        notFor="any one project; today's prices and zoning stand in for those when each was proposed")}
+        notFor="any one project; today's prices and zoning stand in for those when each was proposed")} | tuning(b, pf)
+
+
+def tuning(b, pf):
+    """Costs tuned to what got built (Anthony, Dec 14): one factor a size group on building, design and operating
+    costs, so the median project on the site that went ahead breaks even. A 'proxy': fitted to Spokane projects, not
+    measured costs, and it reaches the limit of the search when the costs alone can't close the gap."""
+    out = {}
+    for g, homes in (("small", "three or four homes, and townhomes"), ("large", "five or more homes")):
+        t = (b.get("tune") or {}).get(g) or {}
+        what = f"Cost factor tuned to projects that went ahead, buildings of {homes}"
+        if not t.get("k") or t.get("limit"):
+            out[f"tune.cost.{g}"] = item(what, "unsupported", None, None,
+                                         why=t.get("why") or "the costs alone can't close the gap within the search's limits")
+            continue
+        out[f"tune.cost.{g}"] = item(
+            what, "proxy", "Spokane in Progress projects that went ahead, scored by proforma/backtest.js", pf.get("asOf"),
+            value=t["k"], unit="times the building, design and operating costs", n=t["n"], before=t.get("before"), after=t.get("after"),
+            geo="City of Spokane", fits="Spokane's building, design and operating costs, which no public survey measures",
+            notFor="a bid for any one building; it carries whatever else the pro forma gets wrong about these projects")
+    return out
 
 
 def buyers(bf):
@@ -326,6 +346,17 @@ def buyers(bf):
     i = bf and bf.get("income")
     out["income"] = item("Households by income", "observed", f"Census {i.get('survey')} {i.get('table')}", str(i.get("year")), n=i.get("households"),
                          moe=i.get("householdsMoe"), geo=i.get("geography"), unit="households") if i else item("Households by income", "unsupported", None, None, why="file missing")
+    n = bf and bf.get("newRent")
+    if n and n.get("all") and n.get("new"):
+        r = n["new"] / n["all"]
+        se = r * math.sqrt((n["newMoe"] / 1.645 / n["new"]) ** 2 + (n["allMoe"] / 1.645 / n["all"]) ** 2)
+        out["rent.new"] = item("How much more homes built since 2020 rent for than all homes (median gross rent)", "observed",
+                               f"Census {n['survey']} {n['table']}", str(n["year"]), value=round(r, 3), lo=round(r - 1.645 * se, 3), hi=round(r + 1.645 * se, 3),
+                               unit="ratio", geo=n["geography"], newRent=n["new"], allRent=n["all"],
+                               fits="the step from surveyed rents of older apartments to a new building's",
+                               notFor="any one building; it mixes houses and apartments, and gross rent includes utilities")
+    else:
+        out["rent.new"] = item("How much more new homes rent for", "unsupported", None, None, why="no Census figure in buyers.json")
     return out
 
 

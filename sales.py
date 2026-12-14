@@ -14,7 +14,8 @@
                               hasn't seen. Not read by the site.
   python3 sales.py --buyers   data/buyers.json: the 30-year mortgage rate (Freddie
                               Mac's weekly survey) and the city's households by
-                              income (Census ACS 1-year, B19001, with margins).
+                              income (Census ACS 1-year, B19001, with margins), and
+                              median gross rent for all homes vs. homes built since 2020 (B25111).
 
 Source: Spokane County Assessor, OpenData/Property sales layers (one per year). The
 county's records carry no home size or year built, so there is no price per square
@@ -307,11 +308,34 @@ def incomes(fetch=None, year=None):
     return None
 
 
+def new_rents(fetch=None, year=None):
+    """Median gross rent in the city for all homes and for homes built 2020 or later (B25111), from the newest ACS
+    1-year release that answers: how much more new homes rent for (issue 336, calibration)."""
+    fetch = fetch or (lambda url: json.loads(get(url, timeout=120).decode("utf-8")))
+    year = year or date.today().year - 1
+    names = [f"B25111_{i:03d}{s}" for i in (1, 2) for s in ("E", "M")]
+    for y in (year, year - 1, year - 2):
+        q = {"get": ",".join(names), "for": "place:67000", "in": "state:53"}
+        if KEY:
+            q["key"] = KEY
+        try:
+            rows = fetch(f"https://api.census.gov/data/{y}/acs/acs1?" + urllib.parse.urlencode(q))
+            row = dict(zip(rows[0], rows[1]))
+            v = {k: int(float(row[k])) for k in names}
+        except Exception:  # noqa: BLE001 - not released yet: try the year before
+            continue
+        if v["B25111_001E"] > 0 and v["B25111_002E"] > 0:
+            return {"year": y, "geography": "City of Spokane", "table": "B25111", "survey": "ACS 1-year", "built": "2020 or later",
+                    "all": v["B25111_001E"], "allMoe": v["B25111_001M"], "new": v["B25111_002E"], "newMoe": v["B25111_002M"]}
+    return None
+
+
 def run_buyers(today=None):
     today = today or date.today()
     old = read_json(BUYERS_OUT, {})
-    rate, inc = mortgage_rate(), incomes()
-    out = {"fetched": today.isoformat(), "mortgage": rate or old.get("mortgage"), "income": inc or old.get("income")}
+    rate, inc, nr = mortgage_rate(), incomes(), new_rents()
+    out = {"fetched": today.isoformat(), "mortgage": rate or old.get("mortgage"), "income": inc or old.get("income"),
+           "newRent": nr or old.get("newRent")}
     if not out["mortgage"] and not out["income"]:
         raise SystemExit("no mortgage rate or incomes; keeping the last good file")
     with open(BUYERS_OUT, "w", encoding="utf-8") as f:

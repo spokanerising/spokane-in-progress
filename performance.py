@@ -38,7 +38,11 @@ Step 4: backtest. The pro forma (proforma/backtest.js, Node) runs on every
   went ahead should score higher. Reported: each group's median margin and
   verdicts, and the chance a project that went ahead outscores one that
   stalled (0.5 is a coin toss). Today's prices and zoning stand in for those
-  at the time, so this is a rough test.
+  at the time, so this is a rough test. It also tunes the building cost, which
+  no public source measures for Spokane (Anthony, Dec 14): for small (3-4
+  homes, townhomes) and large buildings, the factor at which the median
+  project that went ahead breaks even. evidence.py publishes it
+  (tune.cost.small/large) and the engine applies it.
 
 Writes data/performance.json. Standard library only.
 """
@@ -370,13 +374,14 @@ def backtest(projects, today, run_engine=None):
             continue
         lot = lot_of(p, tiles)
         if lot:
-            todo.append({"key": p["id"], "p": lot, "type": t, "units": p["units"], "floors": p.get("stories")})
+            todo.append({"key": p["id"], "p": lot, "type": t, "units": p["units"], "floors": p.get("stories"), "went": st == "went"})
             group[p["id"]] = st
     if not todo:
         return None
-    res = (run_engine or engine)(todo, today)
-    if res is None:
+    got = (run_engine or engine)(todo, today)
+    if got is None:
         return None
+    res, tune = got.get("rows") or [], got.get("tune") or {}
     done = [r for r in res if "margin" in r and r["margin"] is not None]
     out = {"projects": len(todo), "scored": len(done), "skipped": len(res) - len(done),
            "resized": sum(1 for r in done if r["units"] != r["asked"])}
@@ -388,8 +393,14 @@ def backtest(projects, today, run_engine=None):
     b = [r["margin"] for r in done if group[r["key"]] == "stalled"]
     out["outscores"] = round(sum((x > y) + 0.5 * (x == y) for x in a for y in b) / (len(a) * len(b)), 3) if a and b else None
     out["thin"] = min(len(a), len(b)) < MIN_N
+    # Building cost tuned so the median project that went ahead breaks even (backtest.js), and the scores after.
+    out["tune"] = {g: dict(t, before=t.get("before") and round(t["before"], 3), after=t.get("after") and round(t["after"], 3))
+                   for g, t in tune.items()}
+    t = [r.get("tuned", r["margin"]) for r in done]
+    out["tuned"] = {g: {"n": len(m), "medianMargin": round(median(m), 3) if m else None}
+                    for g in ("went", "stalled") for m in [[x for x, r in zip(t, done) if group[r["key"]] == g]]}
     out["rows"] = [{"id": r["key"], "group": group[r["key"]], "type": r["type"], "units": r["units"],
-                    "margin": round(r["margin"], 3), "verdict": r["verdict"]} for r in done]
+                    "margin": round(r["margin"], 3), "tuned": round(r.get("tuned", r["margin"]), 3), "verdict": r["verdict"]} for r in done]
     return out
 
 

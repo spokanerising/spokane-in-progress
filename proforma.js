@@ -72,7 +72,7 @@
   const OLD = " Older than usual: the latest refresh may have failed.";
   const tag = (k) => {
     const t = typeOf(st.type), P = lot.P, MARKET = SNAP.market, RENTS = SNAP.rents, pv = SNAP.prov;
-    const s = k === "cost" ? ["Wash.", t.costSrc] : k === "land" && P.landValue ? ["Spokane", "County assessed land value for this lot; sale prices often run higher"]
+    const s = k === "cost" ? ((u) => u.id ? ["Spokane", `${t.costSrc}, then ${u.k < 1 ? "lowered" : "raised"} ${Math.round(Math.abs(1 - u.k) * 100)}%, with design and operating costs, so the typical Spokane project of this size that went ahead breaks even (${u.n} projects; no public survey measures these costs here)`] : ["Wash.", t.costSrc])(E.costTune(st.type, ctx())) : k === "land" && P.landValue ? ["Spokane", "County assessed land value for this lot; sale prices often run higher"]
       : k === "tif" ? ["Spokane", `${D.sources.tif[1]}: ${lot.tif}${lot.tifMapped ? "" : " (estimated from the lot’s location; the city’s map decides)"}`]
       : k === "rent" && SNAP.uw ? ["Spokane", `The average of the homes by bedroom above: Spokane County apartment rents from the University of Washington’s survey (${quarterName(SNAP.uw.quarter)})${zipRatio("rent") ? `, adjusted for ZIP code ${lot.zip} with Zillow’s typical rents` : ""}.${pv.uw.stale ? OLD : ""}`]
       : k === "rent" && zipRatio("rent") ? ((z) => ["Spokane", `A placeholder level for new apartments, adjusted for ZIP code ${lot.zip}: Zillow’s typical rent there is $${n0(z.here)}, against $${n0(z.city)} citywide (${monthName(MARKET.month.rent)}).${pv.market.stale ? OLD : ""}`])(zipRatio("rent"))
@@ -419,7 +419,9 @@
   function mixHtml(m) {
     if (st.tenure !== "rent" || !SNAP.uw) return "";
     const G = E.groups(st, ctx()), a = m.a, uw = SNAP.uw, F = D.rentLimits && D.rentLimits.fmr, c = G.map((g) => g.count), name = mixName(c);
-    const z = G[1].zip, zip = Math.abs(z - 1) >= 0.005 ? `, ${z > 1 ? "+" : "−"}${Math.round(Math.abs(z - 1) * 100)}% for ZIP code ${lot.zip} (Zillow)` : "";
+    const z = G[1].zip, nb = G[1].newRatio || 1, nev = SNAP.ev && SNAP.ev["rent.new"];
+    const zip = (Math.abs(z - 1) >= 0.005 ? `, ${z > 1 ? "+" : "−"}${Math.round(Math.abs(z - 1) * 100)}% for ZIP code ${lot.zip} (Zillow)` : "")
+      + (nb !== 1 && nev ? `, +${Math.round((nb - 1) * 100)}% for a new building (Spokane homes built since 2020 rent for $${n0(nev.newRent)}, all homes $${n0(nev.allRent)}; Census ${nev.observed})` : "");
     const src = (g) => {
       const [nm, cls, txt] = g.src === "uw" ? ["Spokane", "local", `Spokane County apartments average <b>$${n0(g.survey.rent)}</b> (${n0(g.survey.sqft)} sq. ft., ${n0(g.survey.units)} homes, ${quarterName(uw.quarter)}, UW)${zip}${SNAP.prov.uw.stale ? "." + OLD : ""}`]
         : g.src === "proxy" ? ["Estimate", "est", `No Spokane survey of ${g.beds ? "three-bedroom" : "studio"} rents: the ${g.from}-bedroom figure scaled by HUD’s Fair Market Rents ($${n0(F[g.beds])} vs. $${n0(F[g.from])})${zip}`]
