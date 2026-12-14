@@ -9,6 +9,9 @@
                               new = 1 when the sale matches a home permitted since
                               2021: a project's own parcel, or within 20 m of a
                               project or a new house, recorded after the permit.
+  python3 sales.py --history  data/sales-history.json: the same rows for every year since
+                              2021, so evidence.py can test the model on sales it
+                              hasn't seen. Not read by the site.
   python3 sales.py --buyers   data/buyers.json: the 30-year mortgage rate (Freddie
                               Mac's weekly survey) and the city's households by
                               income (Census ACS 1-year, B19001, with margins).
@@ -35,6 +38,8 @@ import parcel_facts
 import site_facts
 
 SALES_OUT = os.path.join("data", "sales.json")
+HISTORY_OUT = os.path.join("data", "sales-history.json")
+HISTORY_FROM = "2021-01-01"
 BUYERS_OUT = os.path.join("data", "buyers.json")
 BOX = (-117.53, 47.58, -117.30, 47.77)   # the city of Spokane and a little around it
 KIND = {"11": "h", "12": "s", "14": "c"}  # Washington land-use codes: one home, 2-4 homes, condominium
@@ -171,13 +176,11 @@ def sales_layers(years):
     return found
 
 
-def run_sales(today=None):
-    today = today or date.today()
-    since = (today - timedelta(days=365)).isoformat()
-    years = {str(today.year), str(today.year - 1)}
+def collect(since, years):
+    """Single-home sales since a date from the yearly layers, marked new or not, oldest first."""
     layers = sales_layers(years)
     if not layers:
-        raise SystemExit("no sales layers for this year or last")
+        raise SystemExit(f"no sales layers for {sorted(years)}")
     feats = []
     for layer in layers:
         feats += fetch_layer(layer, since)
@@ -185,17 +188,38 @@ def run_sales(today=None):
     projects = read_json("projects.json", {}).get("projects", [])
     houses = read_json("houses.json", {}).get("homes", [])
     rows = mark_new(rows, *permitted(projects, houses))
-    if len(rows) < 1000:   # a city-wide year has several thousand; fewer means the service misbehaved
-        raise SystemExit(f"only {len(rows)} sales; keeping the last good file")
     rows.sort(key=lambda r: (r[4], r[0], r[1]))
-    newest = max(r[4] for r in rows)
+    return rows
+
+
+def write(path, since, rows, today):
     out = {"source": "Spokane County Assessor, OpenData/Property sales layers", "fetched": today.isoformat(),
-           "from": since, "to": newest, "minPrice": MIN_PRICE, "newSince": NEW_SINCE,
+           "from": since, "to": max(r[4] for r in rows), "minPrice": MIN_PRICE, "newSince": NEW_SINCE,
            "kinds": {"h": "house", "s": "two to four homes on a lot", "c": "condo"},
            "fields": ["lng", "lat", "price", "kind", "date", "new"], "sales": rows}
-    with open(SALES_OUT, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8") as f:
         json.dump(out, f, separators=(",", ":"))
-    print(f"{len(rows)} sales, {sum(r[5] for r in rows)} new, {since} to {newest}")
+    print(f"{path}: {len(rows)} sales, {sum(r[5] for r in rows)} new, {since} to {out['to']}")
+
+
+def run_sales(today=None):
+    today = today or date.today()
+    since = (today - timedelta(days=365)).isoformat()
+    rows = collect(since, {str(today.year), str(today.year - 1)})
+    if len(rows) < 1000:   # a city-wide year has several thousand; fewer means the service misbehaved
+        raise SystemExit(f"only {len(rows)} sales; keeping the last good file")
+    write(SALES_OUT, since, rows, today)
+
+
+def run_history(today=None):
+    """Every year since HISTORY_FROM, for testing the model on sales it hasn't seen (evidence.py, issue 336).
+    Not read by the site."""
+    today = today or date.today()
+    rows = collect(HISTORY_FROM, {str(y) for y in range(int(HISTORY_FROM[:4]), today.year + 1)})
+    years = today.year - int(HISTORY_FROM[:4]) + 1
+    if len(rows) < 1000 * (years - 1):   # each year has several thousand
+        raise SystemExit(f"only {len(rows)} sales over {years} years; keeping the last good file")
+    write(HISTORY_OUT, HISTORY_FROM, rows, today)
 
 
 # ---- buyers --------------------------------------------------------------------
@@ -302,9 +326,14 @@ if __name__ == "__main__":
             run_sales()
         except SystemExit as e:
             failed = e
+    if "--history" in sys.argv:
+        try:
+            run_history()
+        except SystemExit as e:
+            failed = failed or e
     if "--buyers" in sys.argv:
         run_buyers()
     if failed:
         raise failed
-    if not {"--sales", "--buyers"} & set(sys.argv):
+    if not {"--sales", "--buyers", "--history"} & set(sys.argv):
         print(__doc__)

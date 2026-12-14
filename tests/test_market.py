@@ -48,6 +48,11 @@ check("98101" not in m["zip"] and len(m["zip"]) == 13, f"Spokane County only: {s
 check(m["zip"]["99201"]["rent"] == 1110 and m["zip"]["99299"]["rent"] == 1300, m["zip"]["99201"])
 check(m["city"]["rent"] == 1145 and m["month"]["rent"] == "2026-10", f"median of the city's ZIP codes: {m['city']}")
 check(m["newHome"] == {"price": 463972, "month": "2026-09"} or m["newHome"] == {"price": 463973, "month": "2026-09"}, m["newHome"])
+check("county" not in m, "no county file: no county figure")
+chead = "RegionID,SizeRank,RegionName,RegionType,StateName,State,Metro,StateCodeFIPS,MunicipalCodeFIPS,2026-09-30,2026-10-31\n"
+county = chead + '1,1,Spokane County,county,WA,WA,"Spokane, WA",53,63,1480,1495.4\n2,2,Spokane County,county,MO,MO,x,29,1,900,910\n3,3,King County,county,WA,WA,x,53,33,2500,2600\n'
+mc = mk.zillow({"rent": rent, "value": value}, new, county)
+check(mc["county"] == {"rent": 1495, "month": "2026-10"} and mc["zip"] == m["zip"], f"Spokane County, Wash., only: {mc.get('county')}")
 try:
     mk.zillow({"rent": head}, new)
     check(False, "an empty file must fail")
