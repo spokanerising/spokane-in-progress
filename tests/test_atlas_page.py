@@ -64,6 +64,8 @@ HOUSE = "b2312"
 # functions/scout.js isn't served here; a file stands in for its answer (the county's assessed values).
 json.dump({"pid": "x", "found": True, "year": 2027, "total": 262000, "land": 70000, "building": 192000}, open(os.path.join(site, "scout"), "w"))
 recs[HOUSE].update(bldgSqFt=1420, bldgHomes=1, bldgUse="Single Unit", salePrice=301000, saleYear=2021)
+# lot_site.py's measurements (issue 336, step 5b), made up for the test lot: a sewer main far enough off to need extending.
+recs["b2418"].update(groundFallFt=4.2, sidewalkGapFt=0, waterMainFt=30, sewerMainFt=200)
 index = cap.write_tiles(list(recs.values()), os.path.join(site, "data", "capacity"), None, blds)
 t = index["totals"]
 
@@ -651,7 +653,7 @@ with sync_playwright() as pw:
         m0 = pg.evaluate("ProForma._state().model()")
         bd = m0["build"]
         say = pg.text_content(".bp .by__say")
-        check(bd and abs(sum(l[3] for l in bd["lines"]) - bd["total"]) < 1e-6 and abs(m0["hard"] - bd["total"] - (m0["retail"]["cost"] if m0["retail"] else 0)) < 1e-6,
+        check(bd and abs(sum(l[3] for l in bd["lines"]) - bd["total"]) < 1e-6 and abs(m0["hard"] - bd["total"] - (m0["retail"]["cost"] if m0["retail"] else 0) - (m0["site"]["total"] if m0["site"] else 0)) < 1e-6,
               f"{width}px: the parts add up to the building's cost")
         check(f"${round(bd['total'] / 1000) * 1000:,}" in say and not pg.is_visible(".bp__more table"), f"{width}px: the answer shows, the parts wait: {say}")
         pg.click(".bp__more > summary")
@@ -674,6 +676,45 @@ with sync_playwright() as pw:
         over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
         check(over <= 1, f"{width}px: construction parts scroll sideways by {over}px")
         check(not errs, f"{width}px construction parts: {errs}")
+        pg.close()
+
+    # Issue 336, step 5b: getting the lot ready, from the lot's measurements.
+    for width in (1280, 390):
+        pg = b.new_page(viewport={"width": width, "height": 900})
+        errs = []
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+        wire(pg, site)
+        pg.goto(SITE + LOT)
+        pg.wait_for_function(READY, timeout=30000)
+        pg.wait_for_selector(".pf__tabs [data-tab=p]")
+        pg.click(".pf__tabs [data-tab=p]")
+        pg.click(".pf__chip[data-type=walk]")
+        pg.wait_for_selector("[data-open=site]")
+        m0 = pg.evaluate("ProForma._state().model()")
+        sw = m0["site"]
+        ids = [l[0] for l in sw["lines"]]
+        check(abs(sum(l[1] for l in sw["lines"]) - sw["total"]) < 1e-6 and ids[:5] == ["survey", "grade", "water", "sewer", "sewerExtend"] and "sidewalk" in ids and not sw["missing"],
+              f"{width}px: every measured line priced: {ids}")
+        box = pg.locator(".bp").nth(1)
+        say = box.locator(".by__say").first.text_content()
+        check(f"${round(sw['total'] / 1000) * 1000:,}" in say and "depends on how far a main must be extended" in say, f"{width}px: the answer, and what it depends on: {say}")
+        box.locator("summary").click()
+        txt = box.text_content()
+        check("Measured" in txt and "200 ft from the lot" in txt and "None" in txt and "only the city can say" in txt, f"{width}px: measured lines, the sewer's distance, no sidewalk to build")
+        check(pg.locator("[data-open=site][open]").count() == 1 and pg.locator("[data-open=parts][open]").count() == 0, f"{width}px: the site parts open on their own")
+        pg.click(".pf__acts [data-tab-go=a]")
+        pg.fill("#pf-siteExtra", "50000"); pg.dispatch_event("#pf-siteExtra", "change")
+        m1 = pg.evaluate("ProForma._state().model()")
+        check(abs(m1["site"]["total"] - sw["total"] - 50000) < 1e-6 and m1["margin"] < m0["margin"], f"{width}px: an allowance for other site work, in See the math, costs what it says")
+        if os.environ.get("SHOTS"):
+            pg.evaluate("ProForma._state().st.ov = {}")
+            pg.click(".pf__back [data-tab-go]") if pg.locator(".pf__back [data-tab-go]").count() else None
+            pg.click(".pf__tabs [data-tab=p]")
+            pg.locator(".bp").nth(1).screenshot(path=f"/tmp/site-{width}.png")
+        over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+        check(over <= 1, f"{width}px: site work scrolls sideways by {over}px")
+        check(not errs, f"{width}px site work: {errs}")
         pg.close()
 
     os.remove(os.path.join(site, "data", "rates.json"))

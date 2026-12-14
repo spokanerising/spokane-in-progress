@@ -33,6 +33,7 @@ import os
 import sys
 import time
 
+import lot_site
 import zoning_rules
 
 FT = 0.3048                     # metres per foot
@@ -351,7 +352,7 @@ def polys(geom):
     return [[[to_m(*p[:2]) for p in r] for r in part] for part in parts]
 
 
-def compute(parcels, zones, buildings=(), bonus_areas=(), data=None):
+def compute(parcels, zones, buildings=(), bonus_areas=(), data=None, site=None):
     """parcels: [{"id", "addr", "ring": metres}], zones: [{"label", "center", "rings"}],
     buildings: [ring metres] or [{"ring": metres, "h": height in metres or None}] (lidar_heights.py),
     bonus_areas: [[outer, holes...]]. Returns one record per parcel."""
@@ -408,6 +409,8 @@ def compute(parcels, zones, buildings=(), bonus_areas=(), data=None):
                 if lot["split"]:
                     env["flags"].append("lot is split between two zones; used the zone at its centre")
                 rec.update(env)
+                if site:   # sidewalk gaps, mains, flood zone (issue 336, step 5b)
+                    rec.update(lot_site.measure(edges(lot, pgrid), lot["c"], site, in_polygon))
                 rec["blocks"] = [{"ring": [to_deg(*p) for p in b["ring"]], "base": b["base"], "top": b["top"]} for b in env["blocks"]]
         rec["ring"] = [to_deg(*p) for p in lot["ring"]]
         out.append(rec)
@@ -592,7 +595,10 @@ def run(box=(-117.53, 47.58, -117.30, 47.76), step=0.02):
              for f in _fetch_layer(SOURCES[key], box, "OBJECTID") for part in polys(f.get("geometry"))]
     heights = load_heights()
     buildings = [{"ring": r, "h": heights.get(building_key(r))} for r in fetch_buildings(box, step)]
-    recs = compute(parcels, zones, buildings, bonus)
+    site = lot_site.index(_fetch_layer, box, to_m, polys)
+    recs = compute(parcels, zones, buildings, bonus, site=site)
+    modeled = [(r, ring, centroid(ring)) for r in recs if "floorAreaSqFt" in r for ring in [[to_m(*p) for p in r["ring"]]]]
+    lot_site.ground(modeled, to_deg, inside)
     index = write_tiles(recs, OUT, box, buildings)
     t = index["totals"]
     print(f"capacity: {t['parcels']} city parcels, {t['modeled']} modeled, {t['floorAreaSqFt']:,} sq ft allowed, "
@@ -640,12 +646,15 @@ def unpack_ring(flat, corner):
 
 KEEP = ("id", "addr", "label", "zoneName", "skip", "lotSqFt", "landValue", "footprintSqFt", "floors", "heightFt", "limitFt",
         "floorAreaSqFt", "homes", "coverMax", "coverToday", "tallTodayFt", "bonus", "setbacksFt", "stepIn", "stepDown", "cite", "flags",
-        "bldgSqFt", "bldgHomes", "bldgUse", "salePrice", "saleYear")   # the building there now (issue 320, step F)
+        "bldgSqFt", "bldgHomes", "bldgUse", "salePrice", "saleYear",   # the building there now (issue 320, step F)
+        "sidewalkGapFt", "waterMainFt", "sewerMainFt", "flood", "groundFallFt")   # getting the lot ready (issue 336, step 5b)
+
+ZERO_OK = ("sidewalkGapFt", "groundFallFt")   # a measured zero is news: no sidewalk gap, flat ground
 
 
 def pack(rec, corner):
     """One parcel for a tile: empty fields left out, rings packed, block heights in metres."""
-    out = {k: rec[k] for k in KEEP if rec.get(k) is not None and rec.get(k) not in ("", [], False)}
+    out = {k: rec[k] for k in KEEP if rec.get(k) is not None and (rec.get(k) not in ("", [], False) or k in ZERO_OK and rec.get(k) is not False)}
     out["ring"] = pack_ring(rec["ring"], corner)
     if rec.get("blocks"):
         out["blocks"] = [[round(b["base"], 1), round(b["top"], 1), pack_ring(b["ring"], corner)] for b in rec["blocks"]]

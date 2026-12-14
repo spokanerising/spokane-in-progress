@@ -519,10 +519,33 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   const k2 = part(W(14, 760, { bKitchen: 30000 }));
   check(close(k2.total - small.total, 14 * 12000, 1e-6), "a dearer kitchen adds its difference once a home");
   const m = E.evaluate(W(14, 760), ctx);
-  check(m.build && close(m.hard, m.build.total, 1e-6) && m.build.stairs > 0 && m.build.homes === 14 * 760, "the building's cost is its parts; stairs counted in the floor");
+  check(m.build && close(m.hard - m.site.total, m.build.total, 1e-6) && m.build.stairs > 0 && m.build.homes === 14 * 760, "the building's cost is its parts; stairs counted in the floor");
   const old = { snap: E.snapshot({ proforma: Object.assign({}, RAW, { build: undefined }), market: L.market, uw: UW }, "2026-12-14"), site };
   const mo = E.evaluate(W(14, 760), old);
-  check(mo.build === null && close(mo.hard, mo.gfa * 165, 1e-6), "without the parts data: one price a sq. ft., as before");
+  check(mo.build === null && close(mo.hard - mo.site.total, mo.gfa * 165, 1e-6), "without the parts data: one price a sq. ft., as before");
+}
+
+// Issue 336, step 5b: getting the lot ready, from the lot's measurements (lot_site.py).
+{
+  const L = G.lots.b2418, S = RAW.site;
+  const at = (extra) => ({ snap: E.snapshot({ proforma: RAW, market: L.market, uw: UW }, "2026-12-14"), site: Object.assign({ P: Object.assign({}, L.P, extra) }, L.lot, { ll: [-117.3881, 47.6466] }) });
+  const W = { type: "walk", tenure: "rent", prog: "market", units: 14, size: 760, floors: 3, ov: {}, park: { per: null, count: null, where: "surface" } };
+  const bare = E.evaluate(W, at({})), ids = (m) => m.site.lines.map((l) => l[0]);
+  check(ids(bare).join() === "survey,storm" && bare.site.missing.join() === "grade,water,sewer,sidewalk", "not yet measured: those lines are left out, not priced at zero");
+  const ctx = at({ groundFallFt: 6, sidewalkGapFt: 40, waterMainFt: 30, sewerMainFt: 200, flood: "AE" }), m = E.evaluate(W, ctx), line = (id) => (m.site.lines.find((l) => l[0] === id) || [])[1];
+  check(close(m.site.lines.reduce((t, l) => t + l[1], 0), m.site.total, 1e-6), "the site lines add up");
+  check(close(line("grade"), m.build.foot * S.grade * (6 - S.flatFt), 1e-6), "grading: footprint × price × the fall past the first feet");
+  check(close(line("water"), (30 + S.toBuilding) * S.service, 1e-6) && close(line("sewer"), (S.farFt + S.toBuilding) * S.service, 1e-6) && close(line("sewerExtend"), (200 - S.farFt) * S.extend, 1e-6),
+    "water and sewer lines by distance; a far main is extended past the usual run");
+  check(close(line("sidewalk"), 40 * S.sidewalk, 1e-6) && m.site.flags.includes("sewerFar") && m.site.flags.includes("flood") && !m.site.flags.includes("waterFar"), "the sidewalk gap is priced; a far sewer and a floodplain are flagged");
+  check(E.evaluate(W, at({ groundFallFt: 1 })).site.lines.find((l) => l[0] === "grade")[1] === 0, "flat ground: no grading beyond the usual");
+  check(close(m.hard - bare.hard, m.site.total - bare.site.total, 1e-6) && m.margin < bare.margin, "site work is a building cost, and lowers profit");
+  check(E.evaluate(W, at({ groundFallFt: 40, lotSqFt: 6900 })).site.flags.includes("steep"), "a steep lot is flagged");
+  const goal = -0.5, most = E.maxSite(W, ctx, goal);
+  check(most > 0 && E.evaluate(Object.assign({}, W, { ov: { siteExtra: most } }), ctx).margin >= goal && E.evaluate(Object.assign({}, W, { ov: { siteExtra: most + 5000 } }), ctx).margin < goal, `the most extra site work it can take (${most})`);
+  check(E.maxSite(W, ctx, 0.15) === null, "already short of the target: none");
+  const old = { snap: E.snapshot({ proforma: Object.assign({}, RAW, { site: undefined }), market: L.market, uw: UW }, "2026-12-14"), site: ctx.site };
+  check(E.evaluate(W, old).site === null, "without the site data: no site work, as before");
 }
 
 console.log(JSON.stringify(out));

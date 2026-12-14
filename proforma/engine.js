@@ -94,7 +94,8 @@
     const mid = ring.slice(0, n).reduce((s, q) => [s[0] + q[0] / n, s[1] + q[1] / n], [0, 0]);
     const mf = featureAt(layers.mfte, mid), tf = featureAt(layers.tifs, mid), zp = featureAt(layers.zips, mid);
     const mapped = tf && snap.D.trafficFeePerHome.areas[(tf.properties || {}).area];
-    const P = { id: p.id, fam: p.fam, limitFt: p.limitFt, floors: p.floors, footprintSqFt: p.footprintSqFt, floorAreaSqFt: p.floorAreaSqFt, lotSqFt: p.lotSqFt, landValue: p.landValue };
+    const P = { id: p.id, fam: p.fam, limitFt: p.limitFt, floors: p.floors, footprintSqFt: p.footprintSqFt, floorAreaSqFt: p.floorAreaSqFt, lotSqFt: p.lotSqFt, landValue: p.landValue,
+      groundFallFt: p.groundFallFt, sidewalkGapFt: p.sidewalkGapFt, waterMainFt: p.waterMainFt, sewerMainFt: p.sewerMainFt, flood: p.flood };   // lot_site.py (issue 336, step 5b)
     const B = building(p), tr = featureAt(layers.tracts, mid), tp = tr ? tr.properties || {} : null;
     return { P, B, ll: mid, mode: B ? "buy" : null, mfte: mf ? (mf.properties || {}).area : null, qct: !!featureAt(layers.qct, mid), tif: mapped ? tf.properties.area : tifArea(p.fam, mid), tifMapped: !!mapped,
       zip: zp ? String((zp.properties || {}).zip) : null,
@@ -295,6 +296,8 @@
         permLtv: O.perm.ltv, permDscr: O.perm.dscr, permClose: O.perm.closing, permYears: O.perm.years }))(D.operations) : {}),
       ...(D.build && D.build.types[sc.type] ? ((B, P) => ({ bStart: P.start, bBldg: P.bldg, bKitchen: B.kitchen, bBath: B.bath, bWall: P.wall, bRoof: P.roof,
         bRest: restPerSqFt(D, sc.type) }))(D.build, D.build.types[sc.type]) : {}),
+      ...(D.site ? ((S) => ({ siteSurvey: S.survey, siteSurveyHome: S.surveyHome, siteGrade: S.grade, siteService: S.service, siteExtend: S.extend,
+        siteStorm: S.storm, siteSidewalk: S.sidewalk, siteExtra: 0 }))(D.site) : {}),
       ...((r) => (r ? { rentHome: r.rentHome, vac: r.vac } : {}))(ctx.snap.uw && u > 0 ? mixRent(groups(sc, ctx)) : null),
       ltc: d.ltc, rate: r.sofr + r.constructionSpread, perm: r.t10 + r.permSpread, cap: d.cap, exit: d.exit,
       predev: t.predev, build: t.build + Math.min(10, u > 40 ? Math.round((u - 40) / 25) : 0),
@@ -458,6 +461,43 @@
   // Line by line, a year: management on rent collected, owner-paid utilities, repairs, turnover, insurance on what the
   // building would cost to rebuild, common electricity, accounting, and landscaping by open area. A flat figure a home
   // the reader typed (ov.opex) wins, as before. Reserves are set aside after net operating income.
+  // ---- getting the lot ready (issue 336, step 5b) ---------------------------------------------------
+  // Site work from the lot's map measurements (capacity.py / lot_site.py) at placeholder prices. A measurement the
+  // tiles don't have yet leaves its line out; it is never priced at zero. siteExtra: room the reader adds for a cost
+  // no map shows (maxSite solves for it). Returns { lines: [[id, cost, measured]], total, flags, missing }.
+  function siteWork(sc, ctx, a, x) {
+    const S = ctx.snap.D.site, P = ctx.site.P || {};
+    if (!S || a.siteSurvey == null) return null;
+    const lines = [], flags = [], missing = [], u = sc.units, bl = x.bldgs || 1;
+    lines.push(["survey", a.siteSurvey + a.siteSurveyHome * u, false]);
+    if (P.groundFallFt != null) {
+      lines.push(["grade", x.foot * a.siteGrade * Math.max(0, P.groundFallFt - S.flatFt), true]);
+      if (P.lotSqFt && P.groundFallFt / Math.sqrt(P.lotSqFt) > S.steep) flags.push("steep");
+    } else missing.push("grade");
+    for (const k of ["water", "sewer"]) {
+      const d = P[`${k}MainFt`];
+      if (d == null) { missing.push(k); continue; }
+      lines.push([k, (Math.min(d, S.farFt) + S.toBuilding) * a.siteService * bl, true]);
+      if (d > S.farFt) { lines.push([`${k}Extend`, (d - S.farFt) * a.siteExtend, true]); flags.push(`${k}Far`); }
+    }
+    lines.push(["storm", (x.foot + (x.paved || 0)) * a.siteStorm, false]);
+    if (P.sidewalkGapFt != null) lines.push(["sidewalk", P.sidewalkGapFt * a.siteSidewalk, true]);
+    else missing.push("sidewalk");
+    if (a.siteExtra) lines.push(["extra", a.siteExtra, false]);
+    if (P.flood) flags.push("flood");
+    return { lines, total: lines.reduce((t, l) => t + l[1], 0), flags, missing, fallFt: P.groundFallFt, gapFt: P.sidewalkGapFt, waterFt: P.waterMainFt, sewerFt: P.sewerMainFt, flood: P.flood || null, paved: x.paved || 0, foot: x.foot };
+  }
+  // The most extra site work (dollars, beyond what's priced) the design can take and still meet goal; null if it misses already.
+  function maxSite(sc, ctx, goal) {
+    const a = assumptions(sc, ctx), at = (v) => model(sc, ctx, Object.assign({}, a, { siteExtra: v }));
+    const m0 = at(0);
+    if (a.siteSurvey == null || !(m0.margin >= goal)) return null;
+    let lo = 0, hi = Math.max(1e5, m0.tdc);
+    if (at(hi).margin >= goal) return hi;
+    for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (at(mid).margin >= goal) lo = mid; else hi = mid; }
+    return Math.floor(lo / 1000) * 1000;
+  }
+
   // ---- construction by part (issue 336, step 5) ------------------------------------------------------
   // The building's shape, roughly: one rectangle (aspect = length / width), or townhomes in rows of up to
   // townRow homes, each townDepth deep, with shared side walls. Outside wall = perimeter × floors × floorH.
@@ -535,7 +575,9 @@
     const rnoi = rg ? rl * (a.retailRent || 0) * (1 - (a.retailVac || 0)) : 0;   // net leases: tenants pay tax, insurance and upkeep
     const RM = Math.max(0, Math.round(a.retailMonths || 0));
     const rvalue = rg ? rnoi / (a.cap + R.capPremium) - rnoi * RM / 12 : 0;      // worth once leased, less the rent lost filling it
-    const build = parts(sc, ctx, a), hard = (build ? build.total : gfa * a.cost) + retailCost, soft = (hard + park) * a.soft;
+    const build = parts(sc, ctx, a), foot = build ? build.foot : gfa / Math.max(1, sc.floors);
+    const site = siteWork(sc, ctx, a, { foot, bldgs: build ? build.bldgs : 1, paved: pk.landSqFt || 0 }), siteCost = site ? site.total : 0;
+    const hard = (build ? build.total : gfa * a.cost) + retailCost + siteCost, soft = (hard + park) * a.soft;
     // Sales tax on the construction contract. Parking 2 People defers it on the homes for good (RCW 82.92), not on retail.
     const stax = T ? (p2p ? retailCost : hard + park) * (a.salesTax || 0) : 0;
     const bond = lihtc ? (land + hard + park + soft) * (a.bondCost || 0) : 0;   // tax-exempt bonds: issuer, lender, and agency fees
@@ -566,7 +608,7 @@
     if (rent) {
       const parkIn = pk.have * (a.parkFee || 0) * 12 * (1 - a.vac) * (a.parkTake ?? 1);   // spaces rented separately, the share that rent
       const collected = units * rentHome * 12 * (1 - a.vac) + parkIn;
-      ops = runCosts(sc, a, { units, collected, rebuild: hard - retailCost + park, open: (pk.lotSqFt || 0) - (pk.buildSqFt || 0) - (pk.landSqFt || 0) });
+      ops = runCosts(sc, a, { units, collected, rebuild: hard - retailCost - siteCost + park, open: (pk.lotSqFt || 0) - (pk.buildSqFt || 0) - (pk.landSqFt || 0) });
       const pre = collected - ops.total;
       noiFull = pre / (1 + a.tax / a.cap);             // the tax follows the value, which follows the income
       noiEx = pre - land * a.tax;                      // MFTE: only the land is taxed
@@ -630,7 +672,7 @@
     // gap: for tax-credit deals, the public money it would take to break even.
     const back = flows.reduce((s, f, i) => s + (f > 0 || i > done + L ? f : 0), 0);
     return {
-      t, a, rent, units, gfa, used: gfa / (ctx.site.P.floorAreaSqFt || 1), hard, build, park, pk, wa, legal, stax, bond, retail: rg ? { sqft: Math.round(rl), gross: Math.round(rg), cost: retailCost, noi: rnoi, value: rvalue } : null, lots: !!lots, clear, closing, lostRent, kept, cash, setAside: Math.round(afford * units), exFrom, soft, fees, land, interest, holding, tdc, value, sales, credits, worth,
+      t, a, rent, units, gfa, used: gfa / (ctx.site.P.floorAreaSqFt || 1), hard, build, site, park, pk, wa, legal, stax, bond, retail: rg ? { sqft: Math.round(rl), gross: Math.round(rg), cost: retailCost, noi: rnoi, value: rvalue } : null, lots: !!lots, clear, closing, lostRent, kept, cash, setAside: Math.round(afford * units), exFrom, soft, fees, land, interest, holding, tdc, value, sales, credits, worth,
       noi: mfteYrs ? noiEx : noiFull, profit, gap: lihtc && profit < 0 ? -profit : 0, margin: profit / tdc, yoc: (mfteYrs ? noiEx : noiFull) / tdc,
       P0, C, L, holdYrs, eqIn, back, mult: back / eqIn, irr: irr(flows), peakLoan, short, ops, refi,
     };
@@ -961,7 +1003,7 @@
     };
   }
 
-  const E = { mix, groups, mixRent, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
+  const E = { mix, groups, mixRent, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
   if (typeof module !== "undefined" && module.exports) module.exports = E;
   else root.ProFormaEngine = E;
 })(this);

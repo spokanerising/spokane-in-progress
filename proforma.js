@@ -680,6 +680,7 @@
             : slider("ov.parkSale", "Parking adds to each sale", usd(a.parkSale), 0, 80000, 1000, a.parkSale, a.parkSale ? "a home" : "a home, until you know")) : ""}
         </div>
         ${parkMoney(m)}
+        ${siteHtml(m)}
         ${opsHtml(m)}
         ${whatIfHtml(m)}
       </section>
@@ -694,6 +695,47 @@
       </section>
       <div class="pf__acts"><button type="button" class="pf__btn" data-pin>Pin to compare</button><button type="button" class="pf__link" data-tab-go="a">${nOv ? `See the math (${nOv} of your own ${nOv === 1 ? "number" : "numbers"})` : "See the math"}</button><button type="button" class="pf__link" data-tab-go="f">Find something better</button>${PINS.length ? `<button type="button" class="pf__link" data-tab-go="c">Compare ${PINS.length} pinned</button>` : ""}</div>
       <p class="atlas__fine">A rough, beta estimate for curious readers, not financial advice or an appraisal. Several inputs are placeholders until local figures arrive; each is labeled in Your numbers.</p>`;
+  }
+
+  // ---- Getting the lot ready (issue 336, step 5b): measured from city maps and 2022 lidar, priced as placeholders ----
+  let SITE_OPEN = false;
+  const MEAS = `<span class="ops__mine bp__meas">Measured</span>`;
+  function siteHtml(m) {
+    const s = m.site;
+    if (!s) return "";
+    const a = m.a, ft = (v) => `${n0(Math.round(v))} ft`, mine = (key) => (key in st.ov ? `<span class="ops__mine">Yours</span>` : "");
+    const far = (d) => (d >= 330 ? "330 ft or more" : ft(d));
+    const name = {
+      survey: ["Survey and soil test", "before design", "siteSurvey"],
+      grade: ["Grading", s.fallFt != null ? `the ground falls ${s.fallFt < 1 ? "less than a foot" : ft(s.fallFt)} across the lot (2022 lidar); priced past the first ${n0(D.site.flatFt)} ft` : "", "siteGrade"],
+      water: ["Water line", `to the nearest mapped water main, ${far(s.waterFt)} from the lot, plus ${n0(D.site.toBuilding)} ft to the building`, "siteService"],
+      sewer: ["Sewer line", `to the nearest mapped sewer main, ${far(s.sewerFt)} from the lot, plus ${n0(D.site.toBuilding)} ft to the building`, "siteService"],
+      waterExtend: ["Extending the water main", `the main is more than ${n0(D.site.farFt)} ft away; the city decides what’s needed`, "siteExtend"],
+      sewerExtend: ["Extending the sewer main", `the main is more than ${n0(D.site.farFt)} ft away; the city decides what’s needed`, "siteExtend"],
+      storm: ["Storm water", `${n0(Math.round((s.foot + s.paved) / 100) * 100)} sq. ft. of roof and paving, kept on the lot`, "siteStorm"],
+      sidewalk: ["Sidewalk and curb", s.gapFt ? `missing along ${ft(s.gapFt)} of the street, on the city’s map` : "already along the street, on the city’s map", "siteSidewalk"],
+      extra: ["Your allowance for other site work", "", "siteExtra"],
+    };
+    const rows = s.lines.map(([id, c, measured]) => `<tr><td>${name[id][0]}${mine(name[id][2]) || (measured ? MEAS : EST)}${name[id][1] ? `<em>${name[id][1]}</em>` : ""}</td><td${c ? "" : ` class="pf__mut"`}>${c ? usdH(c) : "None"}</td></tr>`).join("");
+    const before = E.evaluate(Object.assign({}, st, { ov: Object.assign({}, st.ov, { siteSurvey: 0, siteSurveyHome: 0, siteGrade: 0, siteService: 0, siteExtend: 0, siteStorm: 0, siteSidewalk: 0, siteExtra: 0 }) }), ctx()).margin;
+    const unsure = [s.flags.includes("waterFar") || s.flags.includes("sewerFar") ? "how far a main must be extended" : "",
+      s.flags.includes("steep") ? "retaining walls on a steep lot, not priced here" : ""].filter(Boolean);
+    const maps = [`Whether the sewer has room for ${n0(st.units)} more ${st.units === 1 ? "home" : "homes"}: only the city can say.`,
+      s.flood ? `The lot is in a mapped floodplain (FEMA zone ${s.flood}): building there needs flood permits and raised floors, not priced here.` : "No mapped floodplain touches the lot.",
+      lot.B ? "Clearing what’s there now is counted once, under On the lot now." : "",
+      s.missing.length ? `Not yet measured for this lot: ${s.missing.map((k) => ({ grade: "the ground’s fall", water: "the water main", sewer: "the sewer main", sidewalk: "the sidewalk" })[k]).join(", ")}. Those lines are left out, not set to zero.` : ""].filter(Boolean).join(" ");
+    const most = E.maxSite(st, ctx(), a.margin);
+    return `<div class="ops bp"><p class="by__lab">Getting the lot ready</p>
+      <p class="by__say">Readying this lot adds about <strong>${usd(Math.round(s.total / 1000) * 1000)}</strong>, taking profit on cost from ${pct(before, 1)} to ${pct(m.margin, 1)}.${unsure.length ? ` It depends on ${unsure.join(" and ")}.` : ""}</p>
+      <details class="bp__more"${SITE_OPEN ? " open" : ""} data-open="site"><summary>Show the parts</summary>
+      <table class="by__kv ops__wf"><tbody>${rows}
+        <tr class="is-tot"><td>Site work</td><td>${usdH(s.total)}</td></tr></tbody></table>
+      ${tag("siteWork")}
+      <p class="by__lab">What maps can’t tell us</p>
+      <p class="by__say">${maps}</p></details>
+      <div class="by__box"><p>${most == null ? `<strong>The most it could spend</strong> on other site work and still meet your ${pct(a.margin)} target: none, since it falls short already.`
+        : `<strong>The most it could spend</strong> on site work no map shows, such as bad soil or a longer pipe, and still meet your ${pct(a.margin)} target: about <strong>${usd(most)}</strong>.`}</p></div>
+    </div>`;
   }
 
   // ---- Construction by part (issue 336, step 5): the answer first, the parts behind "Show the parts" ----------
@@ -724,7 +766,7 @@
     const why = diff > 0 ? "start-up costs, stairs, and outside walls are spread over less floor" : "start-up costs, stairs, and walls are spread over more floor";
     return `<div class="ops bp"><p class="by__lab">What it costs to build</p>
       <p class="by__say">Built up from its parts, this ${st.units === 1 ? "home" : "building"} costs about <strong>${k000(b.total)}</strong>, or $${n0(per)} a sq. ft.${Math.abs(diff) >= 1000 ? ` That is ${k000(Math.abs(diff))} ${diff > 0 ? "more" : "less"} than one price of $${n0(a.cost)} a sq. ft. for a typical ${typ}: ${why}.` : ""}</p>
-      <details class="bp__more"${PARTS ? " open" : ""}><summary>Show the parts</summary>
+      <details class="bp__more"${PARTS ? " open" : ""} data-open="parts"><summary>Show the parts</summary>
       <p class="by__lab">Cost by part, ${n0(st.units)} ${st.units === 1 ? "home" : "homes"}</p>
       <table class="by__kv ops__wf"><tbody>${rows}
         <tr class="is-tot"><td>Construction</td><td>${k000(b.total)}</td></tr></tbody></table>
@@ -911,7 +953,7 @@
   // ---- tab: Your numbers ------------------------------------------------------------------
   // [key, label, unit, step, source, rent/sell only]
   const FIELDS = [
-    ["The site", [["units", "Homes", "", 1, "site"], ["size", "Average home", "sq. ft.", 10, "site"], ["floors", "Floors", "", 1, "site"], ["land", "Land price", "$", 1000, "land"]]],
+    ["The site", [["units", "Homes", "", 1, "siteWork"], ["size", "Average home", "sq. ft.", 10, "siteWork"], ["floors", "Floors", "", 1, "siteWork"], ["land", "Land price", "$", 1000, "land"]]],
     ["The building there now", [["closeRate", "Closing on the purchase", "% of price", 0.5, "closing"], ["demo", "Tearing it down", "$", 100, "demo"], ["abate", "Asbestos and lead", "$", 100, "abate"],
       ["reloc", "Helping tenants move", "$", 100, "reloc"], ["oldRent", "Its rent today", "$ a month a home", 5, "oldrent"], ["empty", "Months empty before it comes down", "months", 1, "oldrent"]]],
     ["Building costs", [["cost", "Building cost", "$ a sq. ft.", 1, "cost"], ["soft", "Design, engineering, and legal", "% of building", 0.5, "soft"],
@@ -919,6 +961,9 @@
     ["Construction by part", [["bStart", "Starting up the job", "$", 1000, "parts"], ["bBldg", "Each building", "$", 1000, "parts"], ["bKitchen", "Each kitchen", "$", 100, "parts"],
       ["bBath", "Each bathroom", "$", 100, "parts"], ["bWall", "Outside walls and windows", "$ a sq. ft. of wall", 1, "parts"], ["bRoof", "Roof and foundation", "$ a sq. ft. of footprint", 1, "parts"],
       ["bRest", "Everything else", "$ a sq. ft. of floor", 1, "parts"]]],
+    ["Site work", [["siteSurvey", "Survey and soil test", "$", 500, "siteWork"], ["siteSurveyHome", "Survey, more for each home", "$", 10, "siteWork"], ["siteGrade", "Grading", "$ a sq. ft. of footprint a foot of fall", 0.05, "siteWork"],
+      ["siteService", "Water or sewer line", "$ a foot", 5, "siteWork"], ["siteExtend", "Extending a main", "$ a foot", 10, "siteWork"], ["siteStorm", "Storm water", "$ a sq. ft. of roof and paving", 0.1, "siteWork"],
+      ["siteSidewalk", "Sidewalk and curb", "$ a foot", 5, "siteWork"], ["siteExtra", "Your allowance for other site work", "$", 1000, "siteWork"]]],
     ["Income", [["rentHome", "Rent", "$ a month a home", 5, "rent", "rent"], ["vac", "Vacancy", "%", 0.5, "vac", "rent"], ["opex", "Upkeep, insurance, management", "$ a home a year", 50, "opex", "rent"],
       ["tax", "Property tax", "% of value", 0.01, "tax", "rent"], ["cap", "Cap rate", "%", 0.05, "cap", "rent"], ["saleHome", "Sale price", "$ a home", 1000, "sale", "sell"], ["sellCost", "Selling costs", "%", 0.5, "sellcost", "sell"]]],
     ["Parking", [["parkSurface", "A surface space", "$", 100, "parkSurface"], ["parkInside", "A space in a garage in the building", "$", 100, "parkInside"], ["parkUnder", "An underground space", "$", 100, "parkUnder"],
@@ -943,7 +988,7 @@
   function advHtml() {
     settle();
     const b = bounds(), d = defaults(), a = A(), m = model(), rent = m.rent;
-    const show = (k, v) => isPct(k) ? +(v * 100).toFixed(2) : k === "permDscr" || k === "opLand" ? +v.toFixed(2) : Math.round(v);
+    const show = (k, v) => isPct(k) ? +(v * 100).toFixed(2) : k === "permDscr" || k === "opLand" || k === "siteGrade" || k === "siteStorm" ? +v.toFixed(2) : Math.round(v);
     const fmt = (k, unit, v) => k === "creditPrice" ? `${show(k, v)}¢` : isPct(k) ? `${show(k, v)}%` : unit.startsWith("$") ? `$${n0(v)}` : n0(v);
     const row = ([k, label, unit, step, src, only]) => {
       if (only && only !== st.tenure) return "";
@@ -1045,7 +1090,7 @@
       if (x.dataset.pmode === "per" && st.park.count != null) park({ per: st.units ? Math.round(st.park.count / st.units * 100) / 100 : 0, count: null });
     }));
     body.querySelectorAll("[data-util]").forEach((x) => x.addEventListener("click", () => { const k = `${x.dataset.util}By`; if (x.dataset.who === "owner") delete st.ov[k]; else st.ov[k] = "tenant"; draw(); }));
-    body.querySelectorAll(".bp__more").forEach((x) => x.addEventListener("toggle", () => { PARTS = x.open; }));
+    body.querySelectorAll(".bp__more").forEach((x) => x.addEventListener("toggle", () => { if (x.dataset.open === "site") SITE_OPEN = x.open; else PARTS = x.open; }));
     body.querySelectorAll("[data-bdown]").forEach((x) => x.addEventListener("click", () => { BDOWN = Number(x.dataset.bdown); draw(); }));
     body.querySelectorAll("[data-ppaid]").forEach((x) => x.addEventListener("click", () => { if (x.dataset.ppaid === "1") { if (st.ov.parkFee === 0) delete st.ov.parkFee; if (!(E.assumptions(st, ctx()).parkFee > 0)) st.ov.parkFee = D.parking.fee || 60; } else st.ov.parkFee = 0; draw(); }));
     body.querySelectorAll("[data-ptake]").forEach((x) => x.addEventListener("click", () => { const v = Number(x.dataset.ptake); if (v === 1) delete st.ov.parkTake; else st.ov.parkTake = v; draw(); }));
