@@ -42,6 +42,7 @@ blds = [{"ring": dec(b), "h": H.get(cap.building_key(dec(b)))} for b in F["build
 recs = {r["id"]: r for r in cap.compute(parcels, zones, blds, [], zr.load())}
 
 site, _ = make_site(with_facts=False)
+shutil.copy(os.path.join(REPO, "proforma", "assumptions.json"), os.path.join(site, "proforma", "assumptions.json"))   # the worksheet's Model settings (issue 363)
 for f in ("atlas.html", "atlas.js", "atlas.css", "proforma.js", "proforma.css"):
     shutil.copy(os.path.join(REPO, f), site)
 shutil.copy(os.path.join(HERE, "fixtures", "benefits-rent.json"), os.path.join(site, "data", "benefits.json"))   # Zillow rents, for rent growth
@@ -153,7 +154,7 @@ with sync_playwright() as pw:
         pg.click(".pf__undo[data-reset=margin]")
         # See the math (Your numbers): a typed number is marked as the reader's and can be undone.
         pg.click(".pf__acts [data-tab-go=a]")
-        adv = pg.inner_text("#card .pf")
+        adv = pg.text_content("#card .pf")   # source notes open on request (issue 363), so read the text, shown or not
         check(("ZIP code 99203" in adv) and ("New York Fed" in adv) and ("South" in adv), f"{width}px: Your numbers names the ZIP code, live rates, and fee area")
         pg.fill("#pf-cost", "400")
         pg.press("#pf-cost", "Tab")
@@ -295,6 +296,35 @@ with sync_playwright() as pw:
         over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
         check(over <= 1, f"{width}px: Simple scrolls sideways by {over}px")
         check(not errs, f"{width}px Simple and Advanced: {errs}")
+        pg.close()
+
+    # Issue 363, step 3: one worksheet. What moves the answer most, groups folded with counts, Model settings from the register.
+    for width in (1280, 390):
+        pg = b.new_page(viewport={"width": width, "height": 900})
+        errs = []
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        wire(pg, site, simple=True)   # Simple: the groups start folded
+        pg.goto(SITE + f"/atlas.html?lot=b2318&ll={q[0]},{q[1]}")
+        pg.wait_for_function(READY, timeout=30000)
+        pg.wait_for_selector(".pf__tabs [data-tab=p]")
+        pg.click(".pf__tabs [data-tab=p]")
+        pg.click(".pf__chip[data-type=walk]")
+        pg.click("[data-ten=rent]")
+        pg.click("[data-tab-go=a]")
+        pg.wait_for_selector(".pf__drv")
+        drv = pg.locator(".pf__drvl li").count()
+        check(1 <= drv <= 4, f"{width}px: the worksheet leads with the {drv} numbers that move profit most")
+        folds = pg.evaluate("[...document.querySelectorAll('details.pf__wfold')].map(d => [d.querySelector('.pf__ft').textContent, d.open, d.querySelector('.pf__fs').textContent])")
+        check(len(folds) >= 8 and all(f[2] for f in folds) and sum(1 for f in folds if f[1]) <= 2, f"{width}px: groups folded, each with its count: {folds[:4]}")
+        pg.wait_for_selector("details[data-fold=w-model-settings]")
+        gaps = json.load(open(os.path.join(REPO, "proforma", "assumptions.json")))
+        n = sum(1 for x in gaps["rows"] if x.get("gap"))
+        check(f"{n} numbers" in pg.text_content("details[data-fold=w-model-settings] summary"), f"{width}px: Model settings lists the {n} numbers no one can change yet")
+        src = pg.locator(".pf__srcbtn").first
+        check(src.count() == 1 and src.get_attribute("aria-expanded") == "false", f"{width}px: sources are a tag with a Source button")
+        pg.locator("details.pf__wfold[open] .pf__srcbtn").first.click()
+        check(pg.locator(".pf__srct:not([hidden])").count() == 1, f"{width}px: Source opens its note")
+        check(not errs, f"{width}px worksheet: {errs}")
         pg.close()
 
     # Issue 320, step C: parking. Spaces per home, a sketch, the fee slider, a shortfall with ways to get there, townhome garages.

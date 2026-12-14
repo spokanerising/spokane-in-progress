@@ -15,8 +15,8 @@
    "gap": "Not yet editable: Advanced mode (#363)",
    "group": "H86-90",
    "note": "live from the New York Fed (market.py); this value is only the fallback",
-   "rank": 26,
-   "swing": 256148
+   "rank": 20,
+   "swing": 156179
   },
   {
    "path": "rates.t10",
@@ -31,7 +31,7 @@
    "gap": "Not yet editable: Advanced mode (#363)",
    "group": "H79-81",
    "note": "live from the Treasury (market.py); this value is only the fallback",
-   "rank": 65,
+   "rank": 53,
    "swing": 0
   },
   {
@@ -46,8 +46,8 @@
    "refresh": "by hand",
    "field": "rate",
    "group": "H86-90",
-   "rank": 31,
-   "swing": 186063
+   "rank": 28,
+   "swing": 113447
   },
   {
    "path": "rates.permSpread",
@@ -61,7 +61,7 @@
    "refresh": "by hand",
    "field": "perm",
    "group": "H79-81",
-   "rank": 66,
+   "rank": 54,
    "swing": 0
   },
   {
@@ -77,7 +77,7 @@
    "field": "rentHome",
    "group": "A1-4",
    "note": "used only when the UW survey (evidence rent.*) is missing",
-   "rank": 67,
+   "rank": 55,
    "swing": 0
   },
   {
@@ -92,8 +92,8 @@
    "refresh": "by hand",
    "field": "saleHome",
    "group": "C22-25",
-   "rank": 2,
-   "swing": 9754245
+   "rank": 56,
+   "swing": 0
   },
   {
    "path": "landPerLotSqFt.res",
@@ -108,8 +108,8 @@
    "field": "land",
    "group": "F53-56",
    "note": "used only when the county land value is missing",
-   "rank": 40,
-   "swing": 74426
+   "rank": 33,
+   "swing": 74499
   },
   {
    "path": "landPerLotSqFt.cc",
@@ -124,8 +124,8 @@
    "field": "land",
    "group": "F53-56",
    "note": "used only when the county land value is missing",
-   "rank": 12,
-   "swing": 970381
+   "rank": 10,
+   "swing": 1031935
   },
   {
    "path": "landPerLotSqFt.com",
@@ -140,7 +140,7 @@
    "field": "land",
    "group": "F53-56",
    "note": "used only when the county land value is missing",
-   "rank": 68,
+   "rank": 57,
    "swing": 0
   },
   {
@@ -156,7 +156,7 @@
    "field": "land",
    "group": "F53-56",
    "note": "used only when the county land value is missing",
-   "rank": 69,
+   "rank": 58,
    "swing": 0
   },
   {
@@ -172,8 +172,104 @@
    "field": "land",
    "group": "F53-56",
    "note": "used only when the county land value is missing",
-   "rank": 70,
+   "rank": 59,
    "swing": 0
+  },
+  {
+   "path": "trafficFeePerHome.townhouse.Downtown",
+   "what": "Traffic impact fee for each townhome, Downtown service area (ITE 215)",
+   "units": "$ a home",
+   "kind": "fee",
+   "tier": "Spokane",
+   "status": "observed",
+   "source": "City transportation impact fees, 2026 (Appendix A, effective Jan. 1, 2026), for this lot’s service area",
+   "sourceKey": "tif",
+   "refresh": "yearly",
+   "field": "tif",
+   "group": "F57-60",
+   "rank": 60,
+   "swing": 0,
+   "note": "From Appendix A 2026's townhouse row, as read by the fees thread (issue 324, step 3), Dec 14, 2026"
+  },
+  {
+   "path": "trafficFeePerHome.townhouse.Northeast",
+   "what": "Traffic impact fee for each townhome, Northeast service area (ITE 215)",
+   "units": "$ a home",
+   "kind": "fee",
+   "tier": "Spokane",
+   "status": "observed",
+   "source": "City transportation impact fees, 2026 (Appendix A, effective Jan. 1, 2026), for this lot’s service area",
+   "sourceKey": "tif",
+   "refresh": "yearly",
+   "field": "tif",
+   "group": "F57-60",
+   "rank": 61,
+   "swing": 0,
+   "note": "From Appendix A 2026's townhouse row, as read by the fees thread (issue 324, step 3), Dec 14, 2026"
+  },
+  {
+   "path": "trafficFeePerHome.townhouse.Northwest",
+   "what": "Traffic impact fee for each townhome, Northwest service area (ITE 215)",
+   "units": "$ a home",
+   "kind": "fee",
+   "tier": "Spokane",
+   "status": "observed",
+   "source": "City transportation impact fees, 2026 (Appendix A, effective Jan. 1, 2026), for this lot’s service area",
+   "sourceKey": "tif",
+   "refresh": "yearly",
+   "field": "tif",
+   "group": "F57-60",
+   "rank": 62,
+   "swing": 0,
+   "note": "From Appendix A 2026's townhouse row, as read by the fees thread (issue 324, step 3), Dec 14, 2026"
+  },
+  {
+   "path": "trafficFeePerHome.townhouse.South",
+   "what": "Traffic impact fee for each townhome, South service area (ITE 215)",
+   "units": "$ a home",
+   "kind": "fee",
+   "tier": "Spokane",
+   "status": "observed",
+   "source": "City transportation impact fees, 2026 (Appendix A, effective Jan. 1, 2026), for this lot’s service area",
+   "sourceKey": "tif",
+   "refresh": "yearly",
+   "field": "tif",
+   "group": "F57-60",
+   "rank": 63,
+   "swing": 0,
+   "note": "From Appendix A 2026's townhouse row, as read by the fees thread (issue 324, step 3), Dec 14, 2026"
+  },
+  {
+   "path": "trafficFeePerHome.townhouse.West Plains",
+   "what": "Traffic impact fee for each townhome, West Plains service area (ITE 215)",
+   "units": "$ a home",
+   "kind": "fee",
+   "tier": "Spokane",
+   "status": "observed",
+   "source": "City transportation impact fees, 2026 (Appendix A, effective Jan. 1, 2026), for this lot’s service area",
+   "sourceKey": "tif",
+   "refresh": "yearly",
+   "field": "tif",
+   "group": "F57-60",
+   "rank": 64,
+   "swing": 0,
+   "note": "From Appendix A 2026's townhouse row, as read by the fees thread (issue 324, step 3), Dec 14, 2026"
+  },
+  {
+   "path": "trafficFeePerHome.townhouse.Latah Valley",
+   "what": "Traffic impact fee for each townhome, Latah Valley service area (ITE 215)",
+   "units": "$ a home",
+   "kind": "fee",
+   "tier": "Spokane",
+   "status": "observed",
+   "source": "City transportation impact fees, 2026 (Appendix A, effective Jan. 1, 2026), for this lot’s service area",
+   "sourceKey": "tif",
+   "refresh": "yearly",
+   "field": "tif",
+   "group": "F57-60",
+   "rank": 65,
+   "swing": 0,
+   "note": "From Appendix A 2026's townhouse row, as read by the fees thread (issue 324, step 3), Dec 14, 2026"
   },
   {
    "path": "trafficFeePerHome.areas.Downtown[]",
@@ -187,7 +283,7 @@
    "refresh": "yearly",
    "field": "tif",
    "group": "F57-60",
-   "rank": 71,
+   "rank": 66,
    "swing": 0,
    "note": "Checked by hand against Appendix A 2026, Dec 14, 2026; the PDF refuses scripts, so charges.py watches for a newer one"
   },
@@ -203,7 +299,7 @@
    "refresh": "yearly",
    "field": "tif",
    "group": "F57-60",
-   "rank": 72,
+   "rank": 67,
    "swing": 0,
    "note": "Checked by hand against Appendix A 2026, Dec 14, 2026; the PDF refuses scripts, so charges.py watches for a newer one"
   },
@@ -219,7 +315,7 @@
    "refresh": "yearly",
    "field": "tif",
    "group": "F57-60",
-   "rank": 73,
+   "rank": 68,
    "swing": 0,
    "note": "Checked by hand against Appendix A 2026, Dec 14, 2026; the PDF refuses scripts, so charges.py watches for a newer one"
   },
@@ -235,8 +331,8 @@
    "refresh": "yearly",
    "field": "tif",
    "group": "F57-60",
-   "rank": 41,
-   "swing": 69281,
+   "rank": 31,
+   "swing": 79674,
    "note": "Checked by hand against Appendix A 2026, Dec 14, 2026; the PDF refuses scripts, so charges.py watches for a newer one"
   },
   {
@@ -251,7 +347,7 @@
    "refresh": "yearly",
    "field": "tif",
    "group": "F57-60",
-   "rank": 74,
+   "rank": 69,
    "swing": 0,
    "note": "Checked by hand against Appendix A 2026, Dec 14, 2026; the PDF refuses scripts, so charges.py watches for a newer one"
   },
@@ -267,7 +363,7 @@
    "refresh": "yearly",
    "field": "tif",
    "group": "F57-60",
-   "rank": 75,
+   "rank": 70,
    "swing": 0,
    "note": "Checked by hand against Appendix A 2026, Dec 14, 2026; the PDF refuses scripts, so charges.py watches for a newer one"
   },
@@ -283,8 +379,8 @@
    "refresh": "monthly",
    "field": "hookups",
    "group": "F57-60",
-   "rank": 33,
-   "swing": 135070,
+   "rank": 19,
+   "swing": 157145,
    "note": "charges.py reads the city's page monthly (issue 324)"
   },
   {
@@ -298,8 +394,8 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "A1-4",
-   "rank": 6,
-   "swing": 2494812
+   "rank": 4,
+   "swing": 3613175
   },
   {
    "path": "buyers.share",
@@ -316,7 +412,7 @@
     0.95,
     1.05
    ],
-   "rank": 76,
+   "rank": 71,
    "swing": 0
   },
   {
@@ -330,7 +426,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "D33-36",
-   "rank": 77,
+   "rank": 72,
    "swing": 0
   },
   {
@@ -344,7 +440,7 @@
    "refresh": "by hand",
    "gap": "Not yet editable: Advanced mode (#363)",
    "group": "D33-36",
-   "rank": 78,
+   "rank": 73,
    "swing": 0
   },
   {
@@ -358,7 +454,7 @@
    "refresh": "by hand",
    "gap": "Not yet editable: Advanced mode (#363)",
    "group": "D33-36",
-   "rank": 79,
+   "rank": 74,
    "swing": 0
   },
   {
@@ -372,7 +468,7 @@
    "refresh": "by hand",
    "gap": "Not yet editable: Advanced mode (#363)",
    "group": "D33-36",
-   "rank": 80,
+   "rank": 75,
    "swing": 0
   },
   {
@@ -386,7 +482,7 @@
    "refresh": "by hand",
    "gap": "Not yet editable: Advanced mode (#363)",
    "group": "D33-36",
-   "rank": 81,
+   "rank": 76,
    "swing": 0
   },
   {
@@ -400,7 +496,7 @@
    "refresh": "by hand",
    "gap": "Not yet editable: Advanced mode (#363)",
    "group": "D33-36",
-   "rank": 82,
+   "rank": 77,
    "swing": 0
   },
   {
@@ -414,7 +510,7 @@
    "refresh": "by hand",
    "gap": "Not yet editable: Advanced mode (#363)",
    "group": "D33-36",
-   "rank": 83,
+   "rank": 78,
    "swing": 0
   },
   {
@@ -428,7 +524,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "C22-25",
-   "rank": 84,
+   "rank": 79,
    "swing": 0
   },
   {
@@ -442,7 +538,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "C22-25",
-   "rank": 85,
+   "rank": 80,
    "swing": 0
   },
   {
@@ -457,8 +553,8 @@
    "refresh": "by hand",
    "field": "opMgmt",
    "group": "G65-70",
-   "rank": 13,
-   "swing": 801665
+   "rank": 9,
+   "swing": 1059639
   },
   {
    "path": "operations.wsg",
@@ -472,8 +568,8 @@
    "refresh": "by hand",
    "field": "opWsg",
    "group": "G65-70",
-   "rank": 15,
-   "swing": 517666
+   "rank": 12,
+   "swing": 576129
   },
   {
    "path": "operations.repairs",
@@ -487,8 +583,8 @@
    "refresh": "by hand",
    "field": "opRepairs",
    "group": "G65-70",
-   "rank": 19,
-   "swing": 350503
+   "rank": 13,
+   "swing": 390087
   },
   {
    "path": "operations.turnRate",
@@ -502,8 +598,8 @@
    "refresh": "by hand",
    "field": "opTurnRate",
    "group": "G65-70",
-   "rank": 20,
-   "swing": 323542
+   "rank": 14,
+   "swing": 360081
   },
   {
    "path": "operations.turnCost",
@@ -517,8 +613,8 @@
    "refresh": "by hand",
    "field": "opTurnCost",
    "group": "G65-70",
-   "rank": 21,
-   "swing": 323542
+   "rank": 15,
+   "swing": 360081
   },
   {
    "path": "operations.ins",
@@ -532,8 +628,8 @@
    "refresh": "by hand",
    "field": "opIns",
    "group": "G71-75",
-   "rank": 28,
-   "swing": 207797
+   "rank": 21,
+   "swing": 149383
   },
   {
    "path": "operations.elecFixed",
@@ -547,8 +643,8 @@
    "refresh": "by hand",
    "field": "opElecFixed",
    "group": "G65-70",
-   "rank": 51,
-   "swing": 21467
+   "rank": 42,
+   "swing": 19074
   },
   {
    "path": "operations.elecHome",
@@ -562,8 +658,8 @@
    "refresh": "by hand",
    "field": "opElecHome",
    "group": "G65-70",
-   "rank": 39,
-   "swing": 80885
+   "rank": 30,
+   "swing": 90020
   },
   {
    "path": "operations.admin",
@@ -577,8 +673,8 @@
    "refresh": "by hand",
    "field": "opAdmin",
    "group": "G65-70",
-   "rank": 46,
-   "swing": 44724
+   "rank": 38,
+   "swing": 39737
   },
   {
    "path": "operations.land",
@@ -592,8 +688,8 @@
    "refresh": "by hand",
    "field": "opLand",
    "group": "G65-70",
-   "rank": 49,
-   "swing": 22482
+   "rank": 32,
+   "swing": 78560
   },
   {
    "path": "operations.reserve",
@@ -607,7 +703,7 @@
    "refresh": "by hand",
    "field": "opReserve",
    "group": "G71-75",
-   "rank": 86,
+   "rank": 81,
    "swing": 0
   },
   {
@@ -626,7 +722,7 @@
     0.95,
     1.05
    ],
-   "rank": 87,
+   "rank": 82,
    "swing": 0
   },
   {
@@ -641,7 +737,7 @@
    "refresh": "by hand",
    "field": "permDscr",
    "group": "H79-81",
-   "rank": 88,
+   "rank": 83,
    "swing": 0
   },
   {
@@ -656,7 +752,7 @@
    "refresh": "by hand",
    "gap": "Not yet editable: Advanced mode (#363)",
    "group": "H79-81",
-   "rank": 89,
+   "rank": 84,
    "swing": 0
   },
   {
@@ -671,7 +767,7 @@
    "refresh": "by hand",
    "field": "permClose",
    "group": "H79-81",
-   "rank": 90,
+   "rank": 85,
    "swing": 0
   },
   {
@@ -686,8 +782,8 @@
    "refresh": "by hand",
    "field": "bKitchen",
    "group": "E41-45",
-   "rank": 18,
-   "swing": 370946
+   "rank": 16,
+   "swing": 277243
   },
   {
    "path": "build.bath",
@@ -701,8 +797,8 @@
    "refresh": "by hand",
    "field": "bBath",
    "group": "E41-45",
-   "rank": 22,
-   "swing": 298546
+   "rank": 24,
+   "swing": 134028
   },
   {
    "path": "build.baths[]",
@@ -715,8 +811,8 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "E41-45",
-   "rank": 23,
-   "swing": 298546
+   "rank": 25,
+   "swing": 134028
   },
   {
    "path": "build.floorH",
@@ -729,8 +825,8 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "E46-50",
-   "rank": 24,
-   "swing": 272332
+   "rank": 22,
+   "swing": 146172
   },
   {
    "path": "build.stairSqFt",
@@ -743,7 +839,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "E46-50",
-   "rank": 91,
+   "rank": 86,
    "swing": 0
   },
   {
@@ -757,8 +853,8 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "E46-50",
-   "rank": 34,
-   "swing": 112244
+   "rank": 87,
+   "swing": 0
   },
   {
    "path": "build.townRow",
@@ -771,8 +867,8 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "E46-50",
-   "rank": 10,
-   "swing": 1104115
+   "rank": 88,
+   "swing": 0
   },
   {
    "path": "build.types.tri.start",
@@ -786,7 +882,7 @@
    "refresh": "by hand",
    "field": "bStart",
    "group": "E41-45",
-   "rank": 92,
+   "rank": 89,
    "swing": 0
   },
   {
@@ -801,7 +897,7 @@
    "refresh": "by hand",
    "field": "bBldg",
    "group": "E41-45",
-   "rank": 93,
+   "rank": 90,
    "swing": 0
   },
   {
@@ -816,7 +912,7 @@
    "refresh": "by hand",
    "field": "bWall",
    "group": "E41-45",
-   "rank": 94,
+   "rank": 91,
    "swing": 0
   },
   {
@@ -831,7 +927,7 @@
    "refresh": "by hand",
    "field": "bRoof",
    "group": "E41-45",
-   "rank": 95,
+   "rank": 92,
    "swing": 0
   },
   {
@@ -845,7 +941,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "E46-50",
-   "rank": 96,
+   "rank": 93,
    "swing": 0
   },
   {
@@ -859,7 +955,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "E46-50",
-   "rank": 97,
+   "rank": 94,
    "swing": 0
   },
   {
@@ -873,7 +969,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "E41-45",
-   "rank": 98,
+   "rank": 95,
    "swing": 0
   },
   {
@@ -888,8 +984,8 @@
    "refresh": "by hand",
    "field": "bStart",
    "group": "E41-45",
-   "rank": 62,
-   "swing": 6
+   "rank": 50,
+   "swing": 4
   },
   {
    "path": "build.types.four.bldg",
@@ -903,8 +999,8 @@
    "refresh": "by hand",
    "field": "bBldg",
    "group": "E41-45",
-   "rank": 64,
-   "swing": 3
+   "rank": 52,
+   "swing": 2
   },
   {
    "path": "build.types.four.wall",
@@ -918,8 +1014,8 @@
    "refresh": "by hand",
    "field": "bWall",
    "group": "E41-45",
-   "rank": 63,
-   "swing": 5
+   "rank": 51,
+   "swing": 3
   },
   {
    "path": "build.types.four.roof",
@@ -933,7 +1029,7 @@
    "refresh": "by hand",
    "field": "bRoof",
    "group": "E41-45",
-   "rank": 99,
+   "rank": 96,
    "swing": 0
   },
   {
@@ -947,8 +1043,8 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "E46-50",
-   "rank": 61,
-   "swing": 44
+   "rank": 49,
+   "swing": 27
   },
   {
    "path": "build.types.four.stairs",
@@ -961,7 +1057,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "E46-50",
-   "rank": 100,
+   "rank": 97,
    "swing": 0
   },
   {
@@ -975,8 +1071,8 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "E41-45",
-   "rank": 30,
-   "swing": 195246
+   "rank": 26,
+   "swing": 121996
   },
   {
    "path": "build.types.town.start",
@@ -990,8 +1086,8 @@
    "refresh": "by hand",
    "field": "bStart",
    "group": "E41-45",
-   "rank": 27,
-   "swing": 245544
+   "rank": 98,
+   "swing": 0
   },
   {
    "path": "build.types.town.bldg",
@@ -1005,8 +1101,8 @@
    "refresh": "by hand",
    "field": "bBldg",
    "group": "E41-45",
-   "rank": 53,
-   "swing": 13281
+   "rank": 99,
+   "swing": 0
   },
   {
    "path": "build.types.town.wall",
@@ -1020,8 +1116,8 @@
    "refresh": "by hand",
    "field": "bWall",
    "group": "E41-45",
-   "rank": 35,
-   "swing": 111434
+   "rank": 100,
+   "swing": 0
   },
   {
    "path": "build.types.town.roof",
@@ -1077,8 +1173,8 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "E41-45",
-   "rank": 7,
-   "swing": 2076090
+   "rank": 104,
+   "swing": 0
   },
   {
    "path": "build.types.walk.start",
@@ -1092,8 +1188,8 @@
    "refresh": "by hand",
    "field": "bStart",
    "group": "E41-45",
-   "rank": 42,
-   "swing": 67707
+   "rank": 34,
+   "swing": 73075
   },
   {
    "path": "build.types.walk.bldg",
@@ -1107,8 +1203,8 @@
    "refresh": "by hand",
    "field": "bBldg",
    "group": "E41-45",
-   "rank": 43,
-   "swing": 53452
+   "rank": 36,
+   "swing": 57599
   },
   {
    "path": "build.types.walk.wall",
@@ -1122,8 +1218,8 @@
    "refresh": "by hand",
    "field": "bWall",
    "group": "E41-45",
-   "rank": 32,
-   "swing": 160893
+   "rank": 23,
+   "swing": 146169
   },
   {
    "path": "build.types.walk.roof",
@@ -1137,8 +1233,8 @@
    "refresh": "by hand",
    "field": "bRoof",
    "group": "E41-45",
-   "rank": 36,
-   "swing": 108158
+   "rank": 27,
+   "swing": 115261
   },
   {
    "path": "build.types.walk.aspect",
@@ -1151,8 +1247,8 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "E46-50",
-   "rank": 47,
-   "swing": 33928
+   "rank": 39,
+   "swing": 30631
   },
   {
    "path": "build.types.walk.stairs",
@@ -1165,7 +1261,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "E46-50",
-   "rank": 104,
+   "rank": 105,
    "swing": 0
   },
   {
@@ -1179,8 +1275,8 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "E41-45",
-   "rank": 9,
-   "swing": 1860325
+   "rank": 5,
+   "swing": 1982489
   },
   {
    "path": "build.types.pod.start",
@@ -1194,7 +1290,7 @@
    "refresh": "by hand",
    "field": "bStart",
    "group": "E41-45",
-   "rank": 105,
+   "rank": 106,
    "swing": 0
   },
   {
@@ -1209,7 +1305,7 @@
    "refresh": "by hand",
    "field": "bBldg",
    "group": "E41-45",
-   "rank": 106,
+   "rank": 107,
    "swing": 0
   },
   {
@@ -1224,7 +1320,7 @@
    "refresh": "by hand",
    "field": "bWall",
    "group": "E41-45",
-   "rank": 107,
+   "rank": 108,
    "swing": 0
   },
   {
@@ -1239,7 +1335,7 @@
    "refresh": "by hand",
    "field": "bRoof",
    "group": "E41-45",
-   "rank": 108,
+   "rank": 109,
    "swing": 0
   },
   {
@@ -1253,7 +1349,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "E46-50",
-   "rank": 109,
+   "rank": 110,
    "swing": 0
   },
   {
@@ -1267,7 +1363,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "E46-50",
-   "rank": 110,
+   "rank": 111,
    "swing": 0
   },
   {
@@ -1281,7 +1377,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "E41-45",
-   "rank": 111,
+   "rank": 112,
    "swing": 0
   },
   {
@@ -1296,7 +1392,7 @@
    "refresh": "by hand",
    "field": "bStart",
    "group": "E41-45",
-   "rank": 112,
+   "rank": 113,
    "swing": 0
   },
   {
@@ -1311,7 +1407,7 @@
    "refresh": "by hand",
    "field": "bBldg",
    "group": "E41-45",
-   "rank": 113,
+   "rank": 114,
    "swing": 0
   },
   {
@@ -1326,7 +1422,7 @@
    "refresh": "by hand",
    "field": "bWall",
    "group": "E41-45",
-   "rank": 114,
+   "rank": 115,
    "swing": 0
   },
   {
@@ -1341,7 +1437,7 @@
    "refresh": "by hand",
    "field": "bRoof",
    "group": "E41-45",
-   "rank": 115,
+   "rank": 116,
    "swing": 0
   },
   {
@@ -1355,7 +1451,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "E46-50",
-   "rank": 116,
+   "rank": 117,
    "swing": 0
   },
   {
@@ -1369,7 +1465,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "E46-50",
-   "rank": 117,
+   "rank": 118,
    "swing": 0
   },
   {
@@ -1383,7 +1479,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "E41-45",
-   "rank": 118,
+   "rank": 119,
    "swing": 0
   },
   {
@@ -1398,7 +1494,7 @@
    "refresh": "by hand",
    "field": "bStart",
    "group": "E41-45",
-   "rank": 119,
+   "rank": 120,
    "swing": 0
   },
   {
@@ -1413,7 +1509,7 @@
    "refresh": "by hand",
    "field": "bBldg",
    "group": "E41-45",
-   "rank": 120,
+   "rank": 121,
    "swing": 0
   },
   {
@@ -1428,7 +1524,7 @@
    "refresh": "by hand",
    "field": "bWall",
    "group": "E41-45",
-   "rank": 121,
+   "rank": 122,
    "swing": 0
   },
   {
@@ -1443,7 +1539,7 @@
    "refresh": "by hand",
    "field": "bRoof",
    "group": "E41-45",
-   "rank": 122,
+   "rank": 123,
    "swing": 0
   },
   {
@@ -1457,7 +1553,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "E46-50",
-   "rank": 123,
+   "rank": 124,
    "swing": 0
   },
   {
@@ -1471,7 +1567,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "E46-50",
-   "rank": 124,
+   "rank": 125,
    "swing": 0
   },
   {
@@ -1485,7 +1581,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "E41-45",
-   "rank": 125,
+   "rank": 126,
    "swing": 0
   },
   {
@@ -1500,8 +1596,8 @@
    "refresh": "by hand",
    "field": "siteSurvey",
    "group": "F53-56",
-   "rank": 52,
-   "swing": 21358
+   "rank": 40,
+   "swing": 20201
   },
   {
    "path": "site.surveyHome",
@@ -1515,8 +1611,8 @@
    "refresh": "by hand",
    "field": "siteSurveyHome",
    "group": "F53-56",
-   "rank": 54,
-   "swing": 10380
+   "rank": 43,
+   "swing": 11335
   },
   {
    "path": "site.flatFt",
@@ -1529,7 +1625,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "F53-56",
-   "rank": 126,
+   "rank": 127,
    "swing": 0
   },
   {
@@ -1544,7 +1640,7 @@
    "refresh": "by hand",
    "field": "siteGrade",
    "group": "F53-56",
-   "rank": 127,
+   "rank": 128,
    "swing": 0
   },
   {
@@ -1558,7 +1654,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "F53-56",
-   "rank": 128,
+   "rank": 129,
    "swing": 0
   },
   {
@@ -1573,7 +1669,7 @@
    "refresh": "by hand",
    "field": "siteService",
    "group": "F57-60",
-   "rank": 129,
+   "rank": 130,
    "swing": 0
   },
   {
@@ -1587,7 +1683,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "F53-56",
-   "rank": 130,
+   "rank": 131,
    "swing": 0
   },
   {
@@ -1601,7 +1697,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "F53-56",
-   "rank": 131,
+   "rank": 132,
    "swing": 0
   },
   {
@@ -1616,7 +1712,7 @@
    "refresh": "by hand",
    "field": "siteExtend",
    "group": "F57-60",
-   "rank": 132,
+   "rank": 133,
    "swing": 0
   },
   {
@@ -1631,8 +1727,8 @@
    "refresh": "by hand",
    "field": "siteStorm",
    "group": "F57-60",
-   "rank": 38,
-   "swing": 84126
+   "rank": 37,
+   "swing": 49174
   },
   {
    "path": "site.sidewalk",
@@ -1646,7 +1742,7 @@
    "refresh": "by hand",
    "field": "siteSidewalk",
    "group": "F53-56",
-   "rank": 133,
+   "rank": 134,
    "swing": 0
   },
   {
@@ -1661,7 +1757,7 @@
    "refresh": "yearly",
    "field": "capRent",
    "group": "G76-78",
-   "rank": 134,
+   "rank": 135,
    "swing": 0
   },
   {
@@ -1676,7 +1772,7 @@
    "refresh": "yearly",
    "field": "capRent",
    "group": "G76-78",
-   "rank": 135,
+   "rank": 136,
    "swing": 0
   },
   {
@@ -1691,7 +1787,7 @@
    "refresh": "yearly",
    "field": "capRent",
    "group": "G76-78",
-   "rank": 136,
+   "rank": 137,
    "swing": 0
   },
   {
@@ -1706,7 +1802,7 @@
    "refresh": "yearly",
    "field": "capRent",
    "group": "G76-78",
-   "rank": 137,
+   "rank": 138,
    "swing": 0
   },
   {
@@ -1721,7 +1817,7 @@
    "refresh": "by hand",
    "field": "creditPrice",
    "group": "H86-90",
-   "rank": 138,
+   "rank": 139,
    "swing": 0
   },
   {
@@ -1772,7 +1868,7 @@
    "refresh": "by hand",
    "field": "bondCost",
    "group": "H86-90",
-   "rank": 139,
+   "rank": 140,
    "swing": 0
   },
   {
@@ -1787,7 +1883,7 @@
    "refresh": "by hand",
    "field": "bondMonths",
    "group": "I91-94",
-   "rank": 140,
+   "rank": 141,
    "swing": 0
   },
   {
@@ -1812,7 +1908,7 @@
    "source": "Program fees",
    "refresh": "by hand",
    "group": "G76-78",
-   "rank": 141,
+   "rank": 142,
    "swing": 0,
    "gap": "Not yet editable: Advanced mode (#363)"
   },
@@ -1841,7 +1937,7 @@
    "gap": "Not yet editable: Advanced mode (#363)",
    "group": "G76-78",
    "note": "legacy fallback",
-   "rank": 142,
+   "rank": 143,
    "swing": 0
   },
   {
@@ -1857,7 +1953,7 @@
    "gap": "Not yet editable: Advanced mode (#363)",
    "group": "G76-78",
    "note": "legacy fallback",
-   "rank": 143,
+   "rank": 144,
    "swing": 0
   },
   {
@@ -1872,8 +1968,8 @@
    "refresh": "by hand",
    "field": "soft",
    "group": "E51-52",
-   "rank": 8,
-   "swing": 1917601
+   "rank": 11,
+   "swing": 601767
   },
   {
    "path": "defaults.vac",
@@ -1888,7 +1984,7 @@
    "field": "vac",
    "group": "A7-10",
    "note": "used when the UW survey is missing",
-   "rank": 144,
+   "rank": 145,
    "swing": 0
   },
   {
@@ -1904,7 +2000,7 @@
    "field": "opex",
    "group": "G65-70",
    "note": "legacy fallback",
-   "rank": 145,
+   "rank": 146,
    "swing": 0
   },
   {
@@ -1920,7 +2016,7 @@
    "field": "opex",
    "group": "G65-70",
    "note": "legacy fallback",
-   "rank": 146,
+   "rank": 147,
    "swing": 0
   },
   {
@@ -1935,8 +2031,8 @@
    "refresh": "monthly",
    "field": "tax",
    "group": "G76-78",
-   "rank": 14,
-   "swing": 695434,
+   "rank": 6,
+   "swing": 1607350,
    "note": "charges.py reads the county's levy rates monthly (issue 324)"
   },
   {
@@ -1951,7 +2047,9 @@
    "refresh": "monthly",
    "field": "tax",
    "group": "G76-78",
-   "note": "charges.py reads one parcel per district from the county's parcel pages (issue 324); the engine uses defaults.tax until it reads a lot's district"
+   "note": "charges.py reads one parcel per district from the county's parcel pages (issue 324); the engine uses defaults.tax until it reads a lot's district",
+   "rank": 148,
+   "swing": 0
   },
   {
    "path": "defaults.sellCost",
@@ -1965,8 +2063,8 @@
    "refresh": "by hand",
    "field": "sellCost",
    "group": "C29-32",
-   "rank": 16,
-   "swing": 468527
+   "rank": 149,
+   "swing": 0
   },
   {
    "path": "defaults.ltc",
@@ -1985,7 +2083,7 @@
     1.05
    ],
    "rank": 29,
-   "swing": 205292
+   "swing": 113438
   },
   {
    "path": "defaults.cap",
@@ -1999,8 +2097,8 @@
    "refresh": "by hand",
    "field": "cap",
    "group": "H86-90",
-   "rank": 4,
-   "swing": 6790328
+   "rank": 2,
+   "swing": 15064778
   },
   {
    "path": "defaults.exit",
@@ -2014,7 +2112,7 @@
    "refresh": "by hand",
    "field": "exit",
    "group": "H86-90",
-   "rank": 147,
+   "rank": 150,
    "swing": 0
   },
   {
@@ -2029,7 +2127,7 @@
    "refresh": "by hand",
    "field": "hold",
    "group": "H86-90",
-   "rank": 148,
+   "rank": 151,
    "swing": 0
   },
   {
@@ -2045,7 +2143,7 @@
    "field": "growth",
    "group": "A1-4",
    "note": "used when the Zillow city index is missing",
-   "rank": 149,
+   "rank": 152,
    "swing": 0
   },
   {
@@ -2060,7 +2158,7 @@
    "refresh": "by hand",
    "field": "margin",
    "group": "H86-90",
-   "rank": 150,
+   "rank": 153,
    "swing": 0
   },
   {
@@ -2075,8 +2173,8 @@
    "refresh": "by hand",
    "field": "lease",
    "group": "I95-98",
-   "rank": 44,
-   "swing": 49984
+   "rank": 35,
+   "swing": 60886
   },
   {
    "path": "defaults.salesPerMonth",
@@ -2090,8 +2188,8 @@
    "refresh": "by hand",
    "field": "lease",
    "group": "I95-98",
-   "rank": 37,
-   "swing": 99528
+   "rank": 154,
+   "swing": 0
   },
   {
    "path": "defaults.benchmark",
@@ -2105,7 +2203,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "H86-90",
-   "rank": 151,
+   "rank": 155,
    "swing": 0
   },
   {
@@ -2119,7 +2217,7 @@
    "refresh": "by hand",
    "field": "units",
    "note": "set by the sliders within these ranges",
-   "rank": 152,
+   "rank": 156,
    "swing": 0
   },
   {
@@ -2133,7 +2231,7 @@
    "refresh": "by hand",
    "field": "units",
    "note": "set by the sliders within these ranges",
-   "rank": 153,
+   "rank": 157,
    "swing": 0
   },
   {
@@ -2147,7 +2245,7 @@
    "refresh": "by hand",
    "field": "units",
    "note": "set by the sliders within these ranges",
-   "rank": 154,
+   "rank": 158,
    "swing": 0
   },
   {
@@ -2165,8 +2263,8 @@
     0.95,
     1.05
    ],
-   "rank": 5,
-   "swing": 3210309
+   "rank": 7,
+   "swing": 1321170
   },
   {
    "path": "types[*].cost",
@@ -2180,8 +2278,8 @@
    "refresh": "by hand",
    "field": "cost",
    "group": "E41-45",
-   "rank": 1,
-   "swing": 12846793
+   "rank": 3,
+   "swing": 5381380
   },
   {
    "path": "types[*].predev",
@@ -2195,8 +2293,8 @@
    "refresh": "by hand",
    "field": "predev",
    "group": "I91-94",
-   "rank": 55,
-   "swing": 5028
+   "rank": 45,
+   "swing": 8798
   },
   {
    "path": "types[*].build",
@@ -2211,7 +2309,7 @@
    "field": "build",
    "group": "I91-94",
    "note": "Spokane permit fits (evidence time.build.*) are used for small types",
-   "rank": 155,
+   "rank": 159,
    "swing": 0
   },
   {
@@ -2225,7 +2323,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "E46-50",
-   "rank": 156,
+   "rank": 160,
    "swing": 0
   },
   {
@@ -2239,7 +2337,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "E46-50",
-   "rank": 157,
+   "rank": 161,
    "swing": 0
   },
   {
@@ -2254,8 +2352,8 @@
    "refresh": "yearly",
    "field": "permits",
    "group": "F57-60",
-   "rank": 45,
-   "swing": 46567,
+   "rank": 41,
+   "swing": 19823,
    "note": "Checked by hand against the city's 2026 schedule, Dec 14, 2026; the PDF refuses scripts, so charges.py watches for a newer one"
   },
   {
@@ -2270,8 +2368,8 @@
    "refresh": "yearly",
    "field": "permits",
    "group": "F57-60",
-   "rank": 50,
-   "swing": 21492,
+   "rank": 44,
+   "swing": 10526,
    "note": "Checked by hand against the city's 2026 schedule, Dec 14, 2026; the PDF refuses scripts, so charges.py watches for a newer one"
   },
   {
@@ -2286,8 +2384,8 @@
    "refresh": "yearly",
    "field": "permits",
    "group": "F57-60",
-   "rank": 59,
-   "swing": 1349,
+   "rank": 47,
+   "swing": 825,
    "note": "Checked by hand against the city's 2026 schedule, Dec 14, 2026; the PDF refuses scripts, so charges.py watches for a newer one"
   },
   {
@@ -2302,8 +2400,8 @@
    "refresh": "yearly",
    "field": "permits",
    "group": "F57-60",
-   "rank": 60,
-   "swing": 413,
+   "rank": 48,
+   "swing": 412,
    "note": "Checked by hand against the city's 2026 schedule, Dec 14, 2026; the PDF refuses scripts, so charges.py watches for a newer one"
   },
   {
@@ -2318,7 +2416,7 @@
    "refresh": "by hand",
    "field": "parkSurface",
    "group": "B17-20",
-   "rank": 158,
+   "rank": 162,
    "swing": 0
   },
   {
@@ -2333,7 +2431,7 @@
    "refresh": "by hand",
    "field": "parkInside",
    "group": "B17-20",
-   "rank": 159,
+   "rank": 163,
    "swing": 0
   },
   {
@@ -2348,7 +2446,7 @@
    "refresh": "by hand",
    "field": "parkUnder",
    "group": "B17-20",
-   "rank": 160,
+   "rank": 164,
    "swing": 0
   },
   {
@@ -2363,7 +2461,7 @@
    "refresh": "by hand",
    "field": "parkPad",
    "group": "B17-20",
-   "rank": 161,
+   "rank": 165,
    "swing": 0
   },
   {
@@ -2378,7 +2476,7 @@
    "refresh": "by hand",
    "field": "parkGarage",
    "group": "B17-20",
-   "rank": 162,
+   "rank": 166,
    "swing": 0
   },
   {
@@ -2393,7 +2491,7 @@
    "refresh": "by hand",
    "field": "parkFee",
    "group": "B21",
-   "rank": 163,
+   "rank": 167,
    "swing": 0
   },
   {
@@ -2408,7 +2506,7 @@
    "refresh": "by hand",
    "field": "parkSale",
    "group": "B21",
-   "rank": 164,
+   "rank": 168,
    "swing": 0
   },
   {
@@ -2422,7 +2520,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "B17-20",
-   "rank": 165,
+   "rank": 169,
    "swing": 0
   },
   {
@@ -2436,7 +2534,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "B17-20",
-   "rank": 166,
+   "rank": 170,
    "swing": 0
   },
   {
@@ -2450,7 +2548,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "B17-20",
-   "rank": 167,
+   "rank": 171,
    "swing": 0
   },
   {
@@ -2464,7 +2562,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "B17-20",
-   "rank": 168,
+   "rank": 172,
    "swing": 0
   },
   {
@@ -2478,7 +2576,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "B17-20",
-   "rank": 169,
+   "rank": 173,
    "swing": 0
   },
   {
@@ -2492,7 +2590,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "B17-20",
-   "rank": 170,
+   "rank": 174,
    "swing": 0
   },
   {
@@ -2506,7 +2604,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "B17-20",
-   "rank": 171,
+   "rank": 175,
    "swing": 0
   },
   {
@@ -2520,7 +2618,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "B17-20",
-   "rank": 172,
+   "rank": 176,
    "swing": 0
   },
   {
@@ -2534,7 +2632,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "B17-20",
-   "rank": 173,
+   "rank": 177,
    "swing": 0
   },
   {
@@ -2561,7 +2659,7 @@
    "refresh": "by hand",
    "field": "condoSetup",
    "group": "C26-28",
-   "rank": 174,
+   "rank": 178,
    "swing": 0
   },
   {
@@ -2576,7 +2674,7 @@
    "refresh": "by hand",
    "field": "condoSetup",
    "group": "C26-28",
-   "rank": 175,
+   "rank": 179,
    "swing": 0
   },
   {
@@ -2591,7 +2689,7 @@
    "refresh": "by hand",
    "field": "enclosure",
    "group": "C26-28",
-   "rank": 176,
+   "rank": 180,
    "swing": 0
   },
   {
@@ -2606,7 +2704,7 @@
    "refresh": "by hand",
    "field": "enclosure",
    "group": "C26-28",
-   "rank": 177,
+   "rank": 181,
    "swing": 0
   },
   {
@@ -2620,7 +2718,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "I99-100",
-   "rank": 178,
+   "rank": 182,
    "swing": 0
   },
   {
@@ -2634,7 +2732,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "I99-100",
-   "rank": 179,
+   "rank": 183,
    "swing": 0
   },
   {
@@ -2648,7 +2746,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "I99-100",
-   "rank": 180,
+   "rank": 184,
    "swing": 0
   },
   {
@@ -2662,7 +2760,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "I99-100",
-   "rank": 181,
+   "rank": 185,
    "swing": 0
   },
   {
@@ -2676,7 +2774,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "H86-90",
-   "rank": 202,
+   "rank": 186,
    "swing": 0
   },
   {
@@ -2690,7 +2788,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "H86-90",
-   "rank": 203,
+   "rank": 187,
    "swing": 0
   },
   {
@@ -2704,7 +2802,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "H86-90",
-   "rank": 204,
+   "rank": 188,
    "swing": 0
   },
   {
@@ -2718,7 +2816,7 @@
    "refresh": "by hand",
    "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "H86-90",
-   "rank": 205,
+   "rank": 189,
    "swing": 0
   },
   {
@@ -2785,8 +2883,8 @@
    "refresh": "yearly",
    "gap": "Not yet editable: Advanced mode (#363)",
    "group": "G76-78",
-   "rank": 58,
-   "swing": 2476
+   "rank": 46,
+   "swing": 3716
   },
   {
    "path": "improved.priceGrowth",
@@ -2800,7 +2898,7 @@
    "refresh": "by hand",
    "gap": "Not yet editable: Advanced mode (#363)",
    "group": "F61-64",
-   "rank": 182,
+   "rank": 190,
    "swing": 0
   },
   {
@@ -2815,7 +2913,7 @@
    "refresh": "by hand",
    "field": "closeRate",
    "group": "F61-64",
-   "rank": 183,
+   "rank": 191,
    "swing": 0
   },
   {
@@ -2830,7 +2928,7 @@
    "refresh": "by hand",
    "field": "demo",
    "group": "F61-64",
-   "rank": 184,
+   "rank": 192,
    "swing": 0
   },
   {
@@ -2845,7 +2943,7 @@
    "refresh": "by hand",
    "gap": "Not yet editable: Advanced mode (#363)",
    "group": "F61-64",
-   "rank": 185,
+   "rank": 193,
    "swing": 0
   },
   {
@@ -2860,7 +2958,7 @@
    "refresh": "by hand",
    "field": "abate",
    "group": "F61-64",
-   "rank": 186,
+   "rank": 194,
    "swing": 0
   },
   {
@@ -2875,7 +2973,7 @@
    "refresh": "by hand",
    "field": "abate",
    "group": "F61-64",
-   "rank": 187,
+   "rank": 195,
    "swing": 0
   },
   {
@@ -2890,7 +2988,7 @@
    "refresh": "by hand",
    "field": "abate",
    "group": "F61-64",
-   "rank": 188,
+   "rank": 196,
    "swing": 0
   },
   {
@@ -2905,7 +3003,7 @@
    "refresh": "by hand",
    "field": "reloc",
    "group": "F61-64",
-   "rank": 189,
+   "rank": 197,
    "swing": 0
   },
   {
@@ -2920,7 +3018,7 @@
    "refresh": "by hand",
    "field": "oldRent",
    "group": "F61-64",
-   "rank": 190,
+   "rank": 198,
    "swing": 0
   },
   {
@@ -2935,7 +3033,7 @@
    "refresh": "by hand",
    "field": "empty",
    "group": "F61-64",
-   "rank": 191,
+   "rank": 199,
    "swing": 0
   },
   {
@@ -2949,7 +3047,7 @@
    "sourceKey": "retailRent",
    "refresh": "by hand",
    "field": "retailRent",
-   "rank": 192,
+   "rank": 200,
    "swing": 0
   },
   {
@@ -2963,7 +3061,7 @@
    "sourceKey": "retailRent",
    "refresh": "by hand",
    "field": "retailRent",
-   "rank": 193,
+   "rank": 201,
    "swing": 0
   },
   {
@@ -2977,7 +3075,7 @@
    "sourceKey": "retailVac",
    "refresh": "by hand",
    "field": "retailVac",
-   "rank": 194,
+   "rank": 202,
    "swing": 0
   },
   {
@@ -2991,7 +3089,7 @@
    "sourceKey": "retailTi",
    "refresh": "by hand",
    "field": "retailTi",
-   "rank": 195,
+   "rank": 203,
    "swing": 0
   },
   {
@@ -3005,7 +3103,7 @@
    "sourceKey": "retailMonths",
    "refresh": "by hand",
    "field": "retailMonths",
-   "rank": 196,
+   "rank": 204,
    "swing": 0
   },
   {
@@ -3022,7 +3120,7 @@
     0.95,
     1.05
    ],
-   "rank": 197,
+   "rank": 205,
    "swing": 0
   },
   {
@@ -3035,7 +3133,7 @@
    "source": "Rules of thumb",
    "refresh": "by hand",
    "gap": "Not yet editable: Advanced mode (#363)",
-   "rank": 198,
+   "rank": 206,
    "swing": 0
   },
   {
@@ -3048,7 +3146,7 @@
    "source": "Rules of thumb",
    "refresh": "by hand",
    "gap": "Not yet editable: Advanced mode (#363)",
-   "rank": 199,
+   "rank": 207,
    "swing": 0
   },
   {
@@ -3063,8 +3161,8 @@
    "refresh": "yearly",
    "field": "platCost",
    "group": "C26-28",
-   "rank": 57,
-   "swing": 2755
+   "rank": 208,
+   "swing": 0
   },
   {
    "path": "plat.perLot",
@@ -3078,8 +3176,8 @@
    "refresh": "yearly",
    "field": "platCost",
    "group": "C26-28",
-   "rank": 48,
-   "swing": 33389
+   "rank": 209,
+   "swing": 0
   },
   {
    "path": "plat.months",
@@ -3093,45 +3191,45 @@
    "refresh": "by hand",
    "field": "platMonths",
    "group": "I91-94",
-   "rank": 56,
-   "swing": 3145
+   "rank": 210,
+   "swing": 0
   }
  ],
  "live": [
   {
    "path": "live:rentHome",
    "what": "Rent a home (UW survey of older county apartments, by bedroom and ZIP)",
-   "rank": 3,
-   "swing": 9219148
+   "rank": 1,
+   "swing": 18800535
   },
   {
    "path": "live:land",
    "what": "Land price (county assessed land value)",
-   "rank": 11,
-   "swing": 1042634
+   "rank": 8,
+   "swing": 1104205
   },
   {
    "path": "live:rate",
    "what": "Construction loan rate (SOFR + spread)",
    "rank": 17,
-   "swing": 442218
+   "swing": 269631
   },
   {
    "path": "live:build",
    "what": "Construction months (Spokane permits)",
-   "rank": 25,
-   "swing": 271953
+   "rank": 18,
+   "swing": 221304
   },
   {
    "path": "live:perm",
    "what": "Permanent loan rate (10-year Treasury + spread)",
-   "rank": 200,
+   "rank": 211,
    "swing": 0
   },
   {
    "path": "live:growth",
    "what": "Rent growth (Zillow city index)",
-   "rank": 201,
+   "rank": 212,
    "swing": 0
   }
  ],
@@ -3140,24 +3238,24 @@
   "step": 0.2,
   "designs": [
    {
-    "design": "b2318 town sell 40 homes",
-    "profit": 4720227,
-    "margin": 0.24300716703565894
+    "design": "b2318 walk rent 60 homes",
+    "profit": 9471781,
+    "margin": 1.2657301520179687
    },
    {
     "design": "b2418 walk rent 25 homes",
-    "profit": 1227573,
-    "margin": 0.3009861258633752
+    "profit": 4478858,
+    "margin": 1.6818303306480396
    },
    {
     "design": "b2411 walk rent 60 homes",
-    "profit": 3854620,
-    "margin": 0.4296303030209946
+    "profit": 11234680,
+    "margin": 1.889436521493274
    },
    {
     "design": "b2418 four rent 4 homes",
-    "profit": -295756,
-    "margin": -0.23491210778206137
+    "profit": 477264,
+    "margin": 0.5634580438672941
    }
   ]
  }

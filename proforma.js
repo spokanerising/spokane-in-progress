@@ -72,6 +72,7 @@
   const tag = (k) => {
     const t = typeOf(st.type), P = lot.P, MARKET = SNAP.market, RENTS = SNAP.rents, pv = SNAP.prov;
     const s = k === "cost" ? ((u) => u.id ? ["Spokane", `${t.costSrc}, then ${u.k < 1 ? "lowered" : "raised"} ${Math.round(Math.abs(1 - u.k) * 100)}%, with design and operating costs, so the typical Spokane project of this size that went ahead breaks even (${u.n} projects; no public survey measures these costs here)`] : ["Wash.", t.costSrc])(E.costTune(st.type, ctx())) : k === "land" && P.landValue ? ["Spokane", "County assessed land value for this lot; sale prices often run higher"]
+      : k === "tax" && E.levyOf(ctx()) ? ((L) => ["Spokane", `Spokane County levy rates for ${D.levy.year}: $${(L.rate * 1000).toFixed(2)} per $1,000 of value, all levies together, in this lot’s tax code area (${L.tca}, school district ${L.sd}), from the county’s parcel pages; refreshed monthly`])(E.levyOf(ctx()))
       : k === "tif" ? ["Spokane", `${D.sources.tif[1]}: ${lot.tif}${lot.tifMapped ? "" : " (estimated from the lot’s location; the city’s map decides)"}`]
       : k === "rent" && SNAP.uw ? ["Spokane", `The average of the homes by bedroom above: Spokane County apartment rents from the University of Washington’s survey (${quarterName(SNAP.uw.quarter)})${zipRatio("rent") ? `, adjusted for ZIP code ${lot.zip} with Zillow’s typical rents` : ""}.${pv.uw.stale ? OLD : ""}`]
       : k === "rent" && zipRatio("rent") ? ((z) => ["Spokane", `A placeholder level for new apartments, adjusted for ZIP code ${lot.zip}: Zillow’s typical rent there is $${n0(z.here)}, against $${n0(z.city)} citywide (${monthName(MARKET.month.rent)}).${pv.market.stale ? OLD : ""}`])(zipRatio("rent"))
@@ -289,7 +290,6 @@
     return `${lotHtml(bm)}${q}
       ${answerHtml(b.scenario, bm, "Best fit", whyLeads(b, r.runner))}
       ${clearHtml(bm)}
-      ${platHtml(b.scenario)}
       <div class="pf__acts"><button type="button" class="pf__btn" data-show="best">Edit this building</button><button type="button" class="pf__link" data-pin-opt="best">Pin to compare</button><button type="button" class="pf__link" data-math="best">See the math</button></div>
       <div class="pf__alts">
         ${r.runner ? alt("Runner-up", r.runner, `The same kind of building, done another way.${shortBy(r.runner)}`, "runner") : ""}
@@ -1062,7 +1062,29 @@
       ["hold", "Sell after", "years", 1, "hold", "rent"], ["growth", "Rent growth", "% a year", 0.1, "growth", "rent"], ["exit", "Cap rate rise by the sale", "points", 0.05, "exit", "rent"], ["margin", "Profit needed", "% of cost", 0.5, "margin"]]],
   ];
   const isPct = (k) => ["opMgmt", "opTurnRate", "opIns", "permLtv", "permClose", "creditPrice", "bondCost", "retailVac", "closeRate", "salesTax", "soft", "vac", "tax", "cap", "sellCost", "ltc", "rate", "perm", "growth", "exit", "margin"].includes(k);
+  // The numbers that move profit most for the design on the card: each moved 20% up and down on its own.
+  let DRV = null;
+  function drivers(rows, a) {
+    const key = JSON.stringify([lot.P.id, lot.mode || "", st.type, st.tenure, st.prog, st.units, st.size, st.floors, st.park, st.ov, st.mix || null, st.ground || "", st.plat || ""]);
+    if (DRV && DRV.key === key) return DRV.top;
+    const c = ctx(), at = (k, v) => E.evaluate(Object.assign({}, st, { ov: Object.assign({}, st.ov, { [k]: v }) }), c).profit;
+    const top = rows.filter(([k, , , , src]) => src !== "site" && k !== "margin" && typeof a[k] === "number" && a[k] !== 0)
+      .map((x) => [x, Math.abs(at(x[0], a[x[0]] * 1.2) - at(x[0], a[x[0]] * 0.8))]).filter(([, sw]) => sw >= 1000)
+      .sort((x, y) => y[1] - x[1]).slice(0, 4);
+    DRV = { key, top };
+    return top;
+  }
+  // Every number in data/proforma.json, with its status (proforma/assumptions.json, issue 324), loaded for the worksheet.
+  let REG = null, regAsked = false;
+  const loadReg = () => { if (regAsked) return; regAsked = true; fetch("/proforma/assumptions.json").then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && j.rows) { REG = j; if (tab === "a") draw(); } }).catch(() => {}); };
+  function sheetCsv() {
+    const a = A(), d = defaults(), q = (v) => `"${String(v).replace(/"/g, '""')}"`;
+    const lines = [["Group", "Number", "Units", "Value", "Ours", "Yours"]].concat(FIELDS.flatMap(([h, rows]) => rows.filter(([k]) => typeof a[k] === "number").map(([k, label, unit]) => [h, label, unit, a[k], d[k] ?? "", k in st.ov ? "yes" : ""])));
+    const blob = new Blob([lines.map((l) => l.map(q).join(",")).join("\n")], { type: "text/csv" }), el = document.createElement("a");
+    el.href = URL.createObjectURL(blob); el.download = `atlas-${lot.P.id}-numbers.csv`; el.click(); setTimeout(() => URL.revokeObjectURL(el.href), 1000);
+  }
   function advHtml() {
+    loadReg();
     settle();
     const b = bounds(), d = defaults(), a = A(), m = model(), rent = m.rent;
     const show = (k, v) => isPct(k) ? +(v * 100).toFixed(2) : k === "permDscr" || k === "opLand" || k === "siteGrade" || k === "siteStorm" ? +v.toFixed(2) : Math.round(v);
@@ -1098,12 +1120,27 @@
       ...(m.kept ? [["The building you keep is worth", usd(m.kept)]] : []),
       ...(m.cash ? [["On the new cash you put in", `${usd(m.cash.profit)} on ${usd(m.cash.spend)}${m.cash.margin != null ? `, ${pct(m.cash.margin, 1)}` : ""}`]] : []),
     ];
+    // One worksheet (issue 363, step 3): the numbers that move this design's profit most first, then each group folded
+    // with a count of where its numbers come from, the results, and the numbers no one can change yet.
+    const groups = FIELDS.map(([h, rows]) => [h, rows.filter((x) => (x[0] in a || x[0] in st) && row(x))]).filter(([, rows]) => rows.length);
+    const tierOf = ([k, , , , src]) => (src === "site" || k === "cost" || k === "rentHome" || k === "saleHome" ? "" : ((D.sources || {})[src] || [])[0] || "");
+    const count = (rows) => {
+      const loc = rows.filter((x) => tierOf(x) === "Spokane").length, est = rows.filter((x) => tierOf(x) === "est").length, mine = rows.filter(([k]) => k in st.ov).length;
+      return [`${rows.length} ${rows.length === 1 ? "number" : "numbers"}`, loc && `${loc} from Spokane`, est && `${est} ${est === 1 ? "placeholder" : "placeholders"}`, mine && `${mine} yours`].filter(Boolean).join(" · ");
+    };
+    const top = drivers(groups.flatMap(([, rows]) => rows), a);
+    const wk = (h) => `w-${h.toLowerCase().replace(/[^a-z]+/g, "-")}`, first = top.length && groups.find(([, rows]) => rows.includes(top[0][0]));
+    const sheet = (h, sum, html, open) => `<details class="pf__fold pf__wfold" data-fold="${wk(h)}"${open || adv() || OPEN.has(wk(h)) ? " open" : ""}><summary><span class="pf__ft">${h}</span><span class="pf__fs">${sum}</span></summary><div class="pf__fb">${html}</div></details>`;
+    const gaps = REG && REG.rows.filter((x) => x.gap);
     return `
       <div class="pf__pin">${verdict(m, true)}<p class="pf__pinsub">${optName({ id: st.type, name: m.t.name, units: st.units, tenure: st.tenure, prog: st.prog })}</p></div>
-      <p class="pf__intro">Type over any number. Yours are marked, and every tab uses them, the recommendation included. The site’s numbers can’t go past what the lot allows.${nOv ? ` <button type="button" class="pf__link" data-reset="*">Undo all ${nOv}</button>` : ""}</p>
-      ${FIELDS.filter(([, rows]) => rows.some(([k]) => k in a || k in st)).map(([h, rows]) => `<h3 class="pf__h pf__h--adv">${h}</h3><table class="pf__adv"><tbody>${rows.filter(([k]) => k in a || k in st).map(row).join("")}</tbody></table>`).join("")}
-      <h3 class="pf__h pf__h--adv">Results</h3>
-      <table class="atlas__rules pf__res"><tbody>${res.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join("")}</tbody></table>
+      <p class="pf__intro">Type over any number. Yours are marked, and every tab uses them, the recommendation included. The site’s numbers can’t go past what the lot allows.</p>
+      <p class="pf__tools">${nOv ? `<button type="button" class="pf__link" data-reset="*">Reset all ${nOv}</button>` : ""}<button type="button" class="pf__link" data-csv-sheet>Download CSV</button></p>
+      ${top.length ? `<div class="pf__drv"><p class="pf__drvh">What moves the answer most</p><p class="pf__drvp">For this design, the ${top.length} numbers that change profit most when each moves 20% either way. Check these first.</p>
+        <ol class="pf__drvl">${top.map(([x, sw]) => { const [k, label, unit] = x, g = groups.find(([, rows]) => rows.includes(x)); return `<li><span>${label}</span><span>${fmt(k, unit, a[k])}${unit.startsWith("$ ") ? ` ${unit.slice(2)}` : ""}</span><span>${g ? `${g[0]}; ` : ""}about ${usd(sw / 2)} either way</span></li>`; }).join("")}</ol></div>` : ""}
+      ${groups.map(([h, rows]) => sheet(h, count(rows), `<table class="pf__adv"><tbody>${rows.map(row).join("")}</tbody></table>`, first && first[0] === h)).join("")}
+      ${sheet("Results", `Profit ${usd(m.profit)}, ${pct(m.margin, 1).replace("-", "−")} on cost`, `<table class="atlas__rules pf__res"><tbody>${res.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join("")}</tbody></table>`, true)}
+      ${gaps && gaps.length ? sheet("Model settings", `${gaps.length} numbers you can’t change here yet`, `<p class="pf__drvp">Fixed in the model for now. Each gets a field as its source is checked (issue 324).</p><table class="atlas__rules pf__res pf__gaps"><tbody>${gaps.map((x) => `<tr><th scope="row">${esc(x.what)}</th><td>${esc(x.units || "")} <b class="pf__tier pf__tier--${(TIER[x.tier] || TIER.est)[1]}">${(TIER[x.tier] || TIER.est)[0]}</b></td></tr>`).join("")}</tbody></table>`) : ""}
       <p class="atlas__fine">Loan rates as of ${new Date(D.rates.asOf + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }).replace(/^(Jan|Feb|Aug|Sep|Oct|Nov|Dec) /, "$1. ").replace(/^Sep\./, "Sept.")}: SOFR ${pct(D.rates.sofr, 2)}, 10-year Treasury ${pct(D.rates.t10, 2)}. ${lot.mfte === "STIA" ? "In the Targeted Investment Area for MFTE." : lot.mfte ? "In the Affordable Housing Emphasis Area for MFTE." : "Outside the MFTE areas."} ${lot.qct ? "In a Qualified Census Tract (30% more tax credits)." : "Not in a Qualified Census Tract."}</p>`;
   }
 
@@ -1115,6 +1152,16 @@
     card.classList.toggle("pf-wide", tab === "c");
     card.scrollTop = y;
     if (focus && focus.startsWith("pf-")) { const el = document.getElementById(focus); if (el) el.focus(); }
+    body.querySelectorAll(".pf__src").forEach((x) => {   // say each thing once: a source is a small tag; its note opens on request
+      const t = x.querySelector(".pf__tier");
+      if (!t || t.classList.contains("pf__tier--mine") || x.querySelector("button, a")) return;
+      const note = document.createElement("span"); note.className = "pf__srct"; note.hidden = true;
+      while (t.nextSibling) note.appendChild(t.nextSibling);
+      if (!note.textContent.trim()) return;
+      const btn = document.createElement("button"); btn.type = "button"; btn.className = "pf__srcbtn"; btn.textContent = "Source"; btn.setAttribute("aria-expanded", "false");
+      btn.addEventListener("click", () => { note.hidden = !note.hidden; btn.setAttribute("aria-expanded", String(!note.hidden)); });
+      x.append(" ", btn, note);
+    });
     body.querySelectorAll("[data-view]").forEach((x) => x.addEventListener("click", () => { MODE = x.dataset.view; try { localStorage.setItem("pfMode", MODE); } catch (e) { /* private mode */ } OPEN.clear(); draw(); }));
     body.querySelectorAll("details[data-fold]").forEach((x) => x.addEventListener("toggle", () => { if (x.open) OPEN.add(x.dataset.fold); else OPEN.delete(x.dataset.fold); }));
     body.querySelectorAll("[data-try]").forEach((x) => x.addEventListener("click", () => { applyOpt(best()[+x.dataset.try]); draw(); }));
@@ -1142,6 +1189,7 @@
     body.querySelectorAll("[data-load]").forEach((x) => x.addEventListener("click", () => { load(PINS[+x.dataset.load].sc); setTab("p"); }));
     body.querySelectorAll("[data-unpin]").forEach((x) => x.addEventListener("click", () => { PINS.splice(+x.dataset.unpin, 1); draw(); }));
     body.querySelectorAll("[data-csv]").forEach((x) => x.addEventListener("click", csv));
+    body.querySelectorAll("[data-csv-sheet]").forEach((x) => x.addEventListener("click", sheetCsv));
     body.querySelectorAll("[data-type]").forEach((x) => x.addEventListener("click", () => { pickType(x.dataset.type); draw(); }));
     body.querySelectorAll("[data-mixp]").forEach((x) => x.addEventListener("click", () => setMix(E.mix({ units: st.units, mix: MIXES[+x.dataset.mixp][1] }, ctx()))));
     body.querySelectorAll("[data-bed]").forEach((x) => x.addEventListener("click", () => { const c = E.mix(st, ctx()), b = +x.dataset.bed; c[b] = Math.max(0, c[b] + Number(x.dataset.d)); setMix(c); }));

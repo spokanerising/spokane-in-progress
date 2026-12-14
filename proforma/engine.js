@@ -97,7 +97,8 @@
     const mf = featureAt(layers.mfte, mid), tf = featureAt(layers.tifs, mid), zp = featureAt(layers.zips, mid);
     const mapped = tf && snap.D.trafficFeePerHome.areas[(tf.properties || {}).area];
     const P = { id: p.id, fam: p.fam, limitFt: p.limitFt, floors: p.floors, footprintSqFt: p.footprintSqFt, floorAreaSqFt: p.floorAreaSqFt, lotSqFt: p.lotSqFt, landValue: p.landValue,
-      groundFallFt: p.groundFallFt, sidewalkGapFt: p.sidewalkGapFt, waterMainFt: p.waterMainFt, sewerMainFt: p.sewerMainFt, flood: p.flood };   // lot_site.py (issue 336, step 5b)
+      groundFallFt: p.groundFallFt, sidewalkGapFt: p.sidewalkGapFt, waterMainFt: p.waterMainFt, sewerMainFt: p.sewerMainFt, flood: p.flood,   // lot_site.py (issue 336, step 5b)
+      sd: p.sd != null ? String(p.sd) : null };   // school district, which sets the tax code area (capacity.py; issue 324, step 3)
     const B = building(p), tr = featureAt(layers.tracts, mid), tp = tr ? tr.properties || {} : null;
     return { P, B, ll: mid, mode: B ? "buy" : null, mfte: mf ? (mf.properties || {}).area : null, qct: !!featureAt(layers.qct, mid), tif: mapped ? tf.properties.area : tifArea(p.fam, mid), tifMapped: !!mapped,
       zip: zp ? String((zp.properties || {}).zip) : null,
@@ -358,11 +359,11 @@
       ...(lot || {}),
       ...(lot ? {} : { land: P.landValue || Math.round((P.lotSqFt || 0) * (D.landPerLotSqFt[P.fam] || 12) / 1000) * 1000 }),
       cost: Math.round(t.cost * kT), soft: d.soft * kT, permits: permitFee(D, u * sc.size / t.eff * (sc.ov.cost || Math.round(t.cost * kT))),
-      tif: Math.round(D.trafficFeePerHome.areas[ctx.site.tif][sc.floors >= 3 ? 1 : 0] * u),
+      tif: Math.round(((sc.type === "town" && (D.trafficFeePerHome.townhouse || {})[ctx.site.tif]) || D.trafficFeePerHome.areas[ctx.site.tif][sc.floors >= 3 ? 1 : 0]) * u),   // townhomes have their own row (ITE 215)
       hookups: (D.hookups.find(([n]) => u <= n) || D.hookups[D.hookups.length - 1])[1],
       rentHome: Math.round(D.rentPerSqFt750 * Math.pow(750 / sc.size, 0.35) * sc.size * ((zipRatio("rent", ctx) || {}).ratio || 1) / 5) * 5,
       saleHome: Math.round(D.salePerSqFt1400 * Math.pow(1400 / sc.size, 0.2) * sc.size * ((zipRatio(saleKey(sc), ctx) || {}).ratio || 1) / 1000) * 1000,
-      vac: d.vac, opex: u <= 6 ? d.opexSmall : d.opexLarge, tax: d.tax, sellCost: d.sellCost,
+      vac: d.vac, opex: u <= 6 ? d.opexSmall : d.opexLarge, tax: (levyOf(ctx) || {}).rate ?? d.tax, sellCost: d.sellCost,
       ...(D.operations ? ((O) => ({ opMgmt: O.mgmt, opWsg: O.wsg, opRepairs: O.repairs, opTurnRate: O.turnRate, opTurnCost: O.turnCost, opIns: O.ins,
         opElecFixed: O.elecFixed, opElecHome: O.elecHome, opAdmin: O.admin, opLand: O.land, opReserve: O.reserve, opScale: kT, wsgBy: "owner", elecBy: "owner",
         permLtv: O.perm.ltv, permDscr: O.perm.dscr, permClose: O.perm.closing, permYears: O.perm.years }))(D.operations) : {}),
@@ -401,6 +402,9 @@
     return ps && (k === "lihtc60" ? ps.lihtc60 : ps.mfte80) * sc.size;
   }
   const assumptions = (sc, ctx) => Object.assign(defaults(sc, ctx), sc.ov);
+  // Property tax: the lot's own tax code area, found by its school district (issue 324, step 3); null where the
+  // district's rate isn't read yet, and the default (Spokane Public Schools) stands in.
+  const levyOf = (ctx) => { const L = ctx.snap.D.levy, sd = ctx.site.P && ctx.site.P.sd; return (L && sd && (L.rates || []).find((x) => String(x.sd) === sd)) || null; };
 
   // ---- parking (issue 320, step C) -------------------------------------------------------------
   // sc.park: { per, count, where }. per is spaces per home, count a total (one or the other, or neither:
@@ -1120,7 +1124,7 @@
     };
   }
 
-  const E = { assess, LEVEL, hasProg: has, mix, groups, newRatio, costTune, tuned, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
+  const E = { levyOf, assess, LEVEL, hasProg: has, mix, groups, newRatio, costTune, tuned, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
   if (typeof module !== "undefined" && module.exports) module.exports = E;
   else root.ProFormaEngine = E;
 })(this);
