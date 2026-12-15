@@ -425,6 +425,7 @@
   function asideHtml(x, L) {   // the best design set aside, if it looks better on paper, and why
     if (!x || (L && x.margin <= L.o.margin)) return "";
     const d = x.demand, why = d.beds && d.beds.s === "miss" ? `only about ${shr(d.beds.renters[d.beds.top])} of renter homes nearby are ${BEDN[d.beds.top].replace("one-beds", "one-bedrooms").replace("two-beds", "two-bedrooms").replace("three-beds", "three or more bedrooms")}, so they would likely fill slowly`
+      : d.park && d.park.s === "miss" ? `${x.tenure === "rent" ? "renters" : "owners"} nearby keep about ${d.park.perHome.toFixed(1)} cars a home and it has ${d.park.have ? `only ${n0(d.park.have)} ${d.park.have === 1 ? "space" : "spaces"}` : "no parking"}`
       : d.market && d.market.s === "miss" ? `the homes already coming in ZIP code ${d.market.zip} would be ${shr(d.market.share)} of its ${d.market.who === "renter" ? "renter households" : "households"} with these`
       : d.price ? `${x.units === 1 ? "it asks" : "they ask"} ${shr(Math.abs(d.price.gap))} more than similar homes nearby` : "it misses local demand";
     return `<div class="pf__aside"><b>Set aside:</b> ${theName(x)} ${L ? `look${x.units === 1 ? "s" : ""} better on paper (${pc(x.margin, 1)} against ${pc(L.o.margin, 1)} profit on cost)` : `would ${x.margin >= A().margin ? "meet your target" : "come closest"} on paper (${pc(x.margin, 1)})`}, but ${why}.</div>`;

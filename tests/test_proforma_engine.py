@@ -457,13 +457,16 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   // The issue's test: eight homes at $1,200 with 5% vacancy plus four at $1,600 with 10% vacancy bring $14,880 a month.
   const R = E.mixRent([{ count: 8, rent: 1200, vac: 0.05 }, { count: 4, rent: 1600, vac: 0.1 }]);
   check(R.net === 14880 && R.gross === 16000 && close(12 * R.rentHome * (1 - R.vac), 14880, 1e-3), `$14,880 a month (${R.net}; ${R.rentHome} at ${R.vac})`);
-  const a = E.assumptions(sc, ctx), r = E.mixRent(g);
-  check(a.rentHome === r.rentHome && a.vac === r.vac, "the building's rent and vacancy are its groups'");
+  const a = E.assumptions(sc, ctx), r = E.mixRent(g), f = E.fit(sc, ctx);   // less the demand fit's shortfall (issue 381)
+  check(f && a.rentHome === Math.round(r.rentHome * f.price / 5) * 5 && close(a.vac, r.vac + f.vac, 1e-3), "the building's rent and vacancy are its groups', less its demand fit");
+  const loose = Object.assign({}, snap, { D: Object.assign({}, snap.D, { demand: Object.assign({}, snap.D.demand, { fit: { beds: 0, park: 0 } }) }) });
+  check(E.fit(sc, { snap: loose, site: ctx.site }) === null && E.assumptions(sc, { snap: loose, site: ctx.site }).rentHome === r.rentHome, "with no fit weights, the groups' rent as it is");
   const mine = Object.assign({}, sc, { ov: { rentBy: { 1: 1500 } } });
   check(E.groups(mine, ctx)[1].rent === 1500 && E.groups(mine, ctx)[1].src === "mine" && E.assumptions(mine, ctx).rentHome > a.rentHome, "a rent the reader sets for one group");
   check(E.assumptions(Object.assign({}, sc, { ov: { rentHome: 2000 } }), ctx).rentHome === 2000, "a building-wide rent still wins");
   const legacy = E.defaults(sc, c0);
-  check(legacy.vac === RAW.defaults.vac && legacy.rentHome === Math.round(RAW.rentPerSqFt750 * Math.pow(750 / sc.size, 0.35) * sc.size * z / 5) * 5, "without the survey, the old placeholder rent");
+  const f0 = E.fit(sc, c0), p0 = Math.round(RAW.rentPerSqFt750 * Math.pow(750 / sc.size, 0.35) * sc.size * z / 5) * 5;
+  check(close(legacy.vac, RAW.defaults.vac + (f0 ? f0.vac : 0), 1e-3) && legacy.rentHome === (f0 ? Math.round(p0 * f0.price / 5) * 5 : p0), "without the survey, the old placeholder rent");
   const goal = a.margin, need = E.rentNeeded(sc, ctx, goal), even = E.rentNeeded(sc, ctx, 0);
   const at = (rent) => E.evaluate(Object.assign({}, sc, { ov: { rentHome: rent } }), ctx).margin;
   check(need && at(need) >= goal - 1e-9 && at(need - 10) < goal && even < need && at(even) >= 0 && at(even - 10) < 0, `the rent needed meets the target, $10 less doesn't (${need}, ${even})`);

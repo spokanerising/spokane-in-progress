@@ -10,6 +10,7 @@ on:
   pull_request:
     paths:
       - tools/source_probe.py
+      - tools/demand_probe.py
       - movein.py
       - .github/workflows/source-probe.yml
 
@@ -19,7 +20,7 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -27,6 +28,13 @@ jobs:
           python-version: "3.12"
       - name: Ask each source
         run: python3 tools/source_probe.py
+      - name: Ask the demand sources (issue 381)
+        env:
+          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+        run: |
+          sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr > /dev/null
+          pip install -q pdfplumber==0.11.10 pikepdf==10.16.0
+          python3 tools/demand_probe.py
       - name: Dry run of move-in signs (rental registry and water meters)
         env:
           MOVEIN_CACHE: /tmp/move-in.json

@@ -374,7 +374,10 @@ with sync_playwright() as pw:
         pg.wait_for_selector(".pf__tabs [data-tab=p]")
         pg.click(".pf__tabs [data-tab=p]")
         pg.click(".pf__chip[data-type=walk]")
-        check("No parking set" in pg.inner_text(".pk") and pg.locator(".pk__sketch").count() == 0, f"{width}px: no parking until the reader picks")
+        # The card opens on the pick, which may now carry parking (issue 381, PR B); with none, nothing is drawn.
+        has = pg.evaluate("ProForma._state().model().pk.set")
+        check(("No parking set" in pg.inner_text(".pk") and pg.locator(".pk__sketch").count() == 0) if not has
+              else pg.locator(".pk__sketch").count() == 1, f"{width}px: no parking until the reader or the pick sets some ({has})")
         pg.click(".pf__chip[data-pper='0.75']")
         k = pg.evaluate("ProForma._state().model().pk")
         units = pg.evaluate("ProForma._state().st.units")
@@ -517,8 +520,10 @@ with sync_playwright() as pw:
         g = pg.evaluate("(() => { const s = ProForma._state(); return ProFormaEngine.groups(s.st, { snap: s.snap, site: s.lot }); })()")
         check(st1["mix"][3] > 0 and g[3]["src"] == "proxy" and "estimate" in pg.inner_text(".pf__mix").lower(), f"{width}px: three-bedrooms: an estimate, labeled: {st1['mix']} {g[3]}")
         gross = sum(x["count"] * x["rent"] for x in g); netr = sum(x["count"] * x["rent"] * (1 - x["vac"]) for x in g)
-        check(abs(m1["a"]["rentHome"] - round(gross / st1["units"])) < 1e-6 and abs(m1["a"]["vac"] - round((1 - netr / gross) * 1e4) / 1e4) < 1e-9,
-              f"{width}px: the building's rent and vacancy come from its groups")
+        f = pg.evaluate("(() => { const s = ProForma._state(); return ProFormaEngine.fit(s.st, { snap: s.snap, site: s.lot }); })()") or {"price": 1, "vac": 0}
+        rent0, vac0 = round(gross / st1["units"]), round((1 - netr / gross) * 1e4) / 1e4   # the groups', less the demand fit (issue 381)
+        check(abs(m1["a"]["rentHome"] - round(rent0 * f["price"] / 5) * 5) < 1e-6 and abs(m1["a"]["vac"] - (vac0 + f["vac"])) < 1e-3,
+              f"{width}px: the building's rent and vacancy come from its groups, less its demand fit")
         check(pg.locator(".pf__mixcmp").count() == 1 and "family-sized" in pg.inner_text(".pf__mixcmp thead").lower(), f"{width}px: what the change did, against the mix before")
         need = pg.evaluate("(() => { const s = ProForma._state(), c = { snap: s.snap, site: s.lot }; return ProFormaEngine.rentNeeded(s.st, c, s.model().a.margin); })()")
         if need:
