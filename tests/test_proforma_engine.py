@@ -677,6 +677,30 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   check(E.evaluate(W, old).site === null, "without the site data: no site work, as before");
 }
 
+
+// Issue 336's hand-off: measured ranges (evidence range.*) replace the illustrative ones, each design on its own.
+{
+  const L = G.lots.b2318, R = (lo, hi, status = "observed") => ({ lo, hi, status });
+  const ev = { "range.build.small": R(-4, 8), "range.build.large": R(-8, 16), "range.price.rent": R(-0.03, 0.14), "range.price.sale": R(-0.05, 0.01, "proxy"),
+    "range.rate": R(-0.005, 0.02, "unsupported") };
+  const ctx = { snap: { D: G.D, market: L.market, rents: L.rents, ev }, site: Object.assign({ P: L.P }, L.lot) };
+  const walk = L.runs.find((r) => r.sc.type === "walk" && r.sc.tenure === "rent").sc, four = L.runs.find((r) => r.sc.type === "four" && r.sc.tenure === "rent").sc;
+  const U0 = E.unc(ctx, {}), Uw = E.unc(ctx, {}, walk), Ui = E.unc(ctxOf(L), {});
+  check(String(U0.ranges.build) === "-4,8" && U0.from.build === "range.build.small" && String(U0.ranges.price) === "-0.03,0.14", `the draws' reference: small buildings, rents (${JSON.stringify(U0.ranges)})`);
+  check(String(Uw.ranges.build) === "-8,16" && U0.from.cost === "illustrative" && U0.from.rate === "illustrative", `a walk-up's own range; unmeasured and unsupported stay illustrative (${JSON.stringify(U0.from)})`);
+  check(String(Ui.ranges.build) === String(G.D.uncertainty ? G.D.uncertainty.ranges.build : [-2, 4]), "no evidence: the illustrative range");
+  check(E.defaults(walk, ctx).rgBuildHi === 16 && E.defaults(four, ctx).rgBuildHi === 8, "Your numbers show each design's measured range");
+  // The same draw is the same percentile: the reference's worst month on a walk-up is a walk-up's worst.
+  for (const [d, m] of [[8, 16], [-4, -8], [4, 8]]) {
+    const a = E.simulate(walk, ctx, [{ build: d }]).p50, b = E.scenario(walk, ctx, "x", { build: m }).m.margin;
+    check(close(a, b, 1e-12), `a draw of ${d} months on the reference is ${m} on a walk-up (${a} vs ${b})`);
+  }
+  const f = E.simulate(four, ctx, [{ build: 8 }]), g = E.scenario(four, ctx, "x", { build: 8 }).m.margin;
+  check(close(f.p50, g, 1e-12), "a fourplex keeps the reference's months");
+  const own = Object.assign({}, walk, { ov: Object.assign({}, walk.ov, { rgBuildLo: -1, rgBuildHi: 2 }) }), Uo = E.unc(ctx, own.ov, own);
+  const dr = E.draws(ctx, 1, 7, own.ov)[0], one = E.simulate(own, ctx, [{ build: dr.build }]).p50, typed = E.scenario(own, ctx, "x", { build: dr.build }).m.margin;
+  check(Uo.from.build === "reader" && String(Uo.ranges.build) === "-1,2" && close(one, typed, 1e-12), `a range you type is used as typed (${dr.build}: ${one} vs ${typed})`);
+}
 console.log(JSON.stringify(out));
 """
 
