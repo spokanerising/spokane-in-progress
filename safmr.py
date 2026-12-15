@@ -100,14 +100,29 @@ def links(today):
     return found + [(y, BASE.format(y=y) + n.format(y=y)) for y in (fy, fy - 1) for n in NAMES]
 
 
-ARCGIS = "https://services.arcgis.com/VTyQ9soqVukalItT/ArcGIS/rest/services/HUD_PDR_Small_Area_Fair_Market_Rents/FeatureServer/0"
+SERVICE = "https://services.arcgis.com/VTyQ9soqVukalItT/ArcGIS/rest/services/HUD_PDR_Small_Area_Fair_Market_Rents/FeatureServer"
+ARCGIS = SERVICE + "/0"
+
+
+def layer():
+    """The service's layer or table that carries the rents by bedroom: (url, its description)."""
+    svc = json.loads(get(SERVICE + "?f=json"))
+    print(f"service: layers {[(x['id'], x['name']) for x in svc.get('layers', [])]}, tables {[(x['id'], x['name']) for x in svc.get('tables', [])]}")
+    for x in svc.get("layers", []) + svc.get("tables", []):
+        url = f"{SERVICE}/{x['id']}"
+        meta = json.loads(get(url + "?f=json"))
+        names = [f["name"] for f in meta.get("fields", [])]
+        print(f"{x['id']} {x['name']}: {names}"[:800])
+        if any("0BR" in n.upper().replace("_", "") for n in names):
+            return url, meta
+    raise ValueError("no layer with rents by bedroom")
 
 
 def from_arcgis():
     """(year, url, table) from HUD's own ArcGIS layer of Small Area FMRs (huduser.gov sends scripts an empty page)."""
-    meta = json.loads(get(ARCGIS + "?f=json"))
+    global ARCGIS
+    ARCGIS, meta = layer()
     names = [f["name"] for f in meta.get("fields", [])]
-    print(f"layer fields: {names}")
     up = {n.upper(): n for n in names}
     zf = next(up[k] for k in up if "ZIP" in k or "ZCTA" in k)
     af = next(up[k] for k in up if "NAME" in k)
