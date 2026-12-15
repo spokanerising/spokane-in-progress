@@ -93,6 +93,14 @@ prices(root)
 check(not H.hand_checked(TODAY), "the public cost figures are current today")
 late = H.hand_checked("2027-04-01")
 check(len(late) >= 3 and all("due for a check" in x for x in late), f"the WSHFC figures are due in April 2027: {late}")
+# costs.py's fresh BLS figures (issue 324, step 5) quiet the materials and pay checks; without them the hand-checked dates rule.
+check(any("Materials price index (costs.py hasn't run)" in x for x in late), f"materials past its date, with no costs.py run, is due: {late}")
+with tempfile.TemporaryDirectory() as td:
+    os.makedirs(os.path.join(td, "proforma")); os.makedirs(os.path.join(td, "data"))
+    shutil.copy(os.path.join(REPO, "proforma", "cost-evidence.json"), os.path.join(td, "proforma"))
+    json.dump({"materials": {"observed": "2027-03"}, "labor": {"observed": "2026-05"}}, open(os.path.join(td, "data", "costs.json"), "w"))
+    late2 = H.hand_checked("2027-04-01", td)
+    check(not any("Materials" in x or "Construction pay" in x for x in late2) and len(late2) == len(late) - 1, f"fresh BLS figures aren't due: {late2}")
 CE = json.load(open(os.path.join(REPO, "proforma", "cost-evidence.json")))
 check(all(x["url"].startswith("https://") and x["observed"] < x["staleAfter"] and x["basis"] in ("allin", "building") for x in CE["items"]), "each figure has a link, a date and a basis")
 

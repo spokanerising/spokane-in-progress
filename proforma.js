@@ -1308,23 +1308,38 @@
   const loadReg = () => { if (regAsked) return; regAsked = true; fetch("/proforma/assumptions.json").then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && j.rows) { REG = j; if (tab === "a") draw(); } }).catch(() => {}); };
   let CE = null;   // proforma/cost-evidence.json (issue 324, step 5), loaded with the register
   const loadCe = () => fetch("/proforma/cost-evidence.json").then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && j.items) { CE = j; if (tab === "a") draw(); } }).catch(() => {});
-  // What public figures say: this design's cost a sq. ft. beside the public projects' (moved to today's dollars).
+  const MON = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
+  const ym = (s) => `${MON[+s.slice(5, 7) - 1]} ${s.slice(0, 4)}`;
+  // What public figures say: this design's cost a sq. ft. beside the public projects' (moved to today's dollars), all in
+  // and the building alone, with the national materials index and Spokane's construction pay as checks.
   function costHtml(m) {
-    const c = E.costCheck(m, CE, SNAP.today);
+    const ev = SNAP.ev || {}, c = E.costCheck(m, CE, SNAP.today, { materials: ev["cost.materials"], labor: ev["cost.labor"] });   // costs.py's fresh BLS checks, through evidence.py
     if (!c || c.lo == null) return "";
-    const all = c.rows.filter((x) => x.basis === "allin").sort((x, y) => x.today - y.today), b = c.rows.find((x) => x.basis === "building");
+    const all = c.rows.filter((x) => x.basis === "allin").sort((x, y) => x.today - y.today), blds = c.rows.filter((x) => x.basis === "building");
     const top = Math.max(500, Math.ceil(Math.max(c.allin, ...all.map((x) => x.today)) / 100) * 100), x = (v) => `${Math.min(100, Math.max(0, v / top * 100)).toFixed(1)}%`;
     const strip = (label, v, me) => `<div class="pf__ce${me ? " is-me" : ""}"><span>${label}</span><span class="pf__cet"><i style="left:${x(v)}"></i></span><span>$${n0(v)}</span></div>`;
+    const band = (label, lo, hi) => `<div class="pf__ce"><span>${label}</span><span class="pf__cet"><b style="left:${x(lo)};width:calc(${x(hi)} - ${x(lo)})"></b></span><span>$${n0(lo)}–${n0(hi)}</span></div>`;
+    const axis = `<div class="pf__ce"><span></span><span class="pf__cet pf__cex">${[0, top / 2, top].map((t, i) => `<span style="left:${x(t)}${i === 0 ? ";transform:none" : i === 2 ? ";transform:translateX(-100%)" : ""}">$${n0(t)}</span>`).join("")}</span><span></span></div>`;
     const says = { below: "This design comes in well below them. Affordable projects carry costs a market-rate building may not (prevailing wages that come with public money, space for services, longer financing), so a market-rate building can cost less, but a gap this wide is worth a second look at the building cost.",
       above: "This design costs well above them: check the building cost and the land price.", near: "This design is close to what recent public projects cost." }[c.says];
-    const yr = (o) => o.slice(0, 4);
+    const yr = (o) => o.slice(0, 4), proto = blds[0];
+    const region = c.region ? ` In Pasco and Yakima, the nearest other cities with public figures, they ran $${n0(c.region[0])}–${n0(c.region[1])}.` : "";
+    const bline = [proto ? `the downtown prototypes priced theirs at $${n0(proto.today)}` : "", c.est ? `if two-thirds of their cost went to construction, as it did across the commission’s projects, the Spokane-area projects’ buildings ran about $${n0(c.est[0])}–${n0(c.est[1])}` : ""].filter(Boolean).join("; ");
+    const mt = c.materials, lb = c.labor;
+    const checks = [mt ? `Prices of the materials that go into new apartment buildings rose <b>${pct(mt.change, 1)}</b> in the year to ${ym(mt.observed)}, nationally (labor not included).` : "",
+      lb ? `Construction workers in Spokane earned $${lb.spokane.toFixed(2)} an hour in ${ym(lb.observed)}: ${pct(lb.vsSeattle)} of Seattle’s pay${lb.vsUs ? ` and ${pct(lb.vsUs)} of the U.S. average` : ""}. The Washington median leans on Puget Sound projects, so expect Spokane’s to run lower.` : ""].filter(Boolean);
+    const src = (o, what) => o ? `<li>${what}. <a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.source)}</a></li>` : "";
     return `<div class="pf__cev"><p class="pf__drvh">What public figures say</p>
-      <p class="pf__drvp">All in (land, building, design, fees and interest), this design costs <b>$${n0(c.allin)}</b> a sq. ft. of floor. Recent affordable projects nearby, the only local buildings whose full costs are public, ran <b>$${n0(c.lo)}–${n0(c.hi)}</b> in today’s dollars.</p>
-      <div class="pf__ces" role="img" aria-label="Cost a sq. ft., all in: this design $${n0(c.allin)}; ${all.map((r) => `${r.label} $${n0(r.today)}`).join("; ")}">${strip("<b>This design</b>", c.allin, true)}${all.map((r) => strip(`${esc(r.label)}, ${yr(r.observed)}`, r.today)).join("")}
-        <div class="pf__ce"><span></span><span class="pf__cet pf__cex">${[0, top / 2, top].map((t, i) => `<span style="left:${x(t)}${i === 0 ? ";transform:none" : i === 2 ? ";transform:translateX(-100%)" : ""}">$${n0(t)}</span>`).join("")}</span><span></span></div></div>
+      <p class="pf__drvp">All in (land, building, design, fees and interest), this design costs <b>$${n0(c.allin)}</b> a sq. ft. of floor. Recent affordable projects nearby, the only local buildings whose full costs are public, ran <b>$${n0(c.lo)}–${n0(c.hi)}</b> in today’s dollars.${region}</p>
+      <p class="pf__ceh">All in, a sq. ft.</p>
+      <div class="pf__ces" role="img" aria-label="Cost a sq. ft., all in: this design $${n0(c.allin)}; ${all.map((r) => `${r.label} $${n0(r.today)}`).join("; ")}">${strip("<b>This design</b>", c.allin, true)}${all.map((r) => strip(`${esc(r.label)}, ${yr(r.observed)}`, r.today)).join("")}${axis}</div>
       <p class="pf__drvp">${says}</p>
+      <p class="pf__ceh">The building alone, a sq. ft.</p>
+      <div class="pf__ces" role="img" aria-label="Building alone a sq. ft.: this design $${n0(c.building)}${proto ? `; ${proto.label} $${n0(proto.today)}` : ""}${c.est ? `; Spokane-area projects, estimated, $${n0(c.est[0])} to $${n0(c.est[1])}` : ""}">${strip("<b>This design</b>", c.building, true)}${proto ? strip(`${esc(proto.label)}, ${yr(proto.observed)}`, proto.today) : ""}${c.est ? band("Spokane area, est.", c.est[0], c.est[1]) : ""}${axis}</div>
+      <p class="pf__drvp">This design’s building, with its site work and parking, comes to <b>$${n0(c.building)}</b> a sq. ft.${bline ? `; ${bline}.` : "."}</p>
+      ${checks.length ? `<p class="pf__drvp">${checks.join(" ")}</p>` : ""}
       <ul class="pf__cel">${c.rows.map((r) => `<li><b>$${n0(r.today)}${r.basis === "building" ? " building" : ""}</b> ${esc(r.what)}. <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.source)}</a></li>`).join("")}
-        ${b ? `<li><b>$${n0(c.building)} building</b> This design’s building alone, with its site work and parking.</li>` : ""}</ul>
+        ${src(CE.share, `About ${pct(c.sh || 0)} of all-in cost was construction, ${esc(CE.share ? CE.share.what : "")}`)}${src(mt, `Materials: ${esc(mt ? mt.what : "")}`)}${src(lb, `Pay: ${esc(lb ? lb.what : "")}`)}</ul>
       ${CE.escalation ? `<p class="atlas__fine">Each figure is moved from its own year to today’s dollars at ${pct(c.g, 1)} a year: ${esc(CE.escalation.what)} (${esc(CE.escalation.source)}).</p>` : ""}</div>`;
   }
   function sheetCsv() {

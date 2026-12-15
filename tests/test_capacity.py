@@ -45,6 +45,22 @@ check(abs(cap.area(half) - 50 * FT * FT) < 1e-6, "a half-plane clip keeps half")
 check(cap.clip(sq, (0, 0), (1, 0), 20 * FT) == [], "a clip past the shape leaves nothing")
 check(cap.inside((5 * FT, 5 * FT), sq) and not cap.inside((15 * FT, 5 * FT), sq), "point in polygon")
 
+# An L-shaped lot (200 x 200 ft less a 100 x 100 corner) with 5-ft setbacks all round.
+# Exact: 190 x 190 less the 100 x 100 notch, plus the corner by the inside angle that is
+# more than 5 ft from it (25 - a quarter circle). A half-plane clip by the inside edges would
+# instead cut away both arms (Thor Project, 3303 E 9th Ave: 1,717 sq ft on a 56,895 sq ft lot).
+ell = [(x * FT, y * FT) for x, y in [(0, 0), (200, 0), (200, 100), (100, 100), (100, 200), (0, 200)]]
+parts = cap.convex_parts(ell)
+check(len(parts) == 2 and abs(sum(cap.area(p) for p in parts) - cap.area(ell)) < 1e-6, "an L cuts into two convex pieces")
+check(all(cap.convex(p) for p in cap.convex_parts([(x * FT, y * FT) for x, y in
+      [(0, 0), (300, 0), (300, 300), (200, 300), (200, 100), (100, 100), (100, 300), (0, 300)]])), "a U cuts into convex pieces")
+flat = {"setbacks": {"front": 5, "side": 5, "streetSide": 5, "rear": 5}, "heightFt": D["storyFt"], "coverage": 1}
+env = cap.envelope({"ring": ell, "zone": "R2"}, cap.Grid(), flat, D)
+want = 190 * 190 - 100 * 100 + 25 * (1 - math.pi / 4)
+check(abs(env["footprintSqFt"] - want) <= 2, f"L-shaped lot keeps both arms: {env['footprintSqFt']} vs {want:.0f}")
+check(len(env["blocks"]) == 1 and abs(cap.area(env["blocks"][0]["ring"]) * SQFT - env["footprintSqFt"]) <= 1,
+      "its pieces are drawn as one outline")
+
 # ---- one row of R1 lots on a street (the street runs along y = 0) ---------------
 # Three 50 x 135 ft lots side by side; lots behind them across a shared rear line.
 row = [(f"L{i}", rect(50 * i, 0, 50, 135)) for i in range(3)]

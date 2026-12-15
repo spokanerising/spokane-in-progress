@@ -251,12 +251,14 @@
 .pf__dn { color: var(--alert) !important; }
 .pf__cev { margin: 16px 0; padding: 12px 16px; background: var(--paper-2); }
 .pf__ces { margin: 8px 0 12px; font-family: var(--sans); }
-.pf__ce { display: grid; grid-template-columns: 150px 1fr 48px; gap: 8px; align-items: center; min-height: 24px; font-size: var(--fs-xs); color: var(--ink-2); }
+.pf__ce { display: grid; grid-template-columns: 150px 1fr 64px; gap: 8px; align-items: center; min-height: 24px; font-size: var(--fs-xs); color: var(--ink-2); }
 .pf__ce > span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
 .pf__ce.is-me { color: var(--ink); }
 .pf__cet { position: relative; height: 14px; margin: 0 6px; border-bottom: 1px solid var(--muted); }
 .pf__cet i { position: absolute; top: 8px; width: 9px; height: 9px; border-radius: 50%; background: var(--muted); transform: translateX(-50%); }
 .pf__ce.is-me .pf__cet i { background: var(--ink); }
+.pf__cet b { position: absolute; top: 8px; height: 9px; min-width: 9px; border-radius: 5px; background: var(--muted); }
+.pf__ceh { margin: 12px 0 0; font-family: var(--sans); font-size: var(--fs-xs); font-weight: 600; color: var(--ink-2); }
 .pf__cex { border: 0; color: var(--muted); font-size: 10.5px; }
 .pf__cex span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
 .pf__cel { margin: 0 0 8px; padding: 0; list-style: none; font-family: var(--sans); font-size: var(--fs-xs); color: var(--ink-2); }
