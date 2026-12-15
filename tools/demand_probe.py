@@ -48,16 +48,72 @@ for rec, url in sorted(housing.items()):
         saved += 1
     say(f"- {rec}: {'saved ' + snap.get('timestamp', '') if snap.get('available') else 'not saved'} ({st})")
 say(f"**{saved} of {len(housing)} saved.**")
-first = next(iter(sorted(housing.values())), None)
-if first:   # can a direct Wayback fetch return the PDF bytes?
-    st, body = get("https://web.archive.org/web/2026id_/" + first)
-    say(f"Direct fetch of {first}: {st}, {len(body):,} bytes, starts {body[:5]!r}")
+# Read each saved copy with sepa.py's reader: homes, bedroom mix, parking, and the answers they came from.
+import sys  # noqa: E402
+sys.path.insert(0, ".")
+import tempfile  # noqa: E402
 
-# 2. Census PUMS: Washington renter homes built 2015 or later, by bedrooms and vehicles.
-q = ("https://api.census.gov/data/2023/acs/acs5/pums?get=PUMA,BDSP,VEH,RNTP,YRBLT,WGTP"
-     "&for=state:53&TEN=3&YRBLT=2015:2023")
-st, body = get(q)
-say(f"## Census PUMS\n{st}, {len(body):,} bytes, starts `{body[:120]!r}`")
+import sepa  # noqa: E402
+
+say("## SEPA checklists read from the Internet Archive")
+rows = []
+for rec, url in sorted(housing.items()):
+    st, body = get("https://archive.org/wayback/available?url=" + urllib.parse.quote(url, safe=""))
+    snap = ((json.loads(body or b"{}").get("archived_snapshots") or {}).get("closest") or {}) if st == 200 else {}
+    if not snap.get("available"):
+        continue
+    st, pdf = get(f"https://web.archive.org/web/{snap['timestamp']}id_/{url}", limit=60_000_000)
+    if st != 200 or not pdf.startswith(b"%PDF"):
+        say(f"- {rec}: fetch {st}, {len(pdf):,} bytes")
+        continue
+    with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
+        f.write(pdf)
+        f.flush()
+        try:
+            found = sepa.read_checklist(f.name)
+            text = sepa.tidy(sepa._pdf_text(f.name))[:200_000]
+        except Exception as e:  # noqa: BLE001 - report and go on
+            say(f"- {rec}: unreadable ({e})")
+            continue
+    ans = sepa.answers_from_text(text)
+    row = {"record": rec, **{k: found.get(k) for k in ("name", "units", "unitMix", "parking", "stories", "method")},
+           "housing": (ans.get("housing") or "")[:300], "park": (ans.get("parking") or "")[:300],
+           "beds": sorted(set(m.lower() for m in re.findall(r"[^.]{0,60}\b(?:studio|bedroom|br\b|micro)[^.]{0,60}", text, re.I)))[:8]}
+    rows.append(row)
+    say("- " + json.dumps(row))
+say(f"**{len(rows)} read.**")
+
+# 2. Census PUMS (ACS 5-year 2023): Washington renter homes by PUMA, building size, year built, bedrooms, cars.
+key = os.environ.get("CENSUS_API_KEY", "").strip()
+q = ("https://api.census.gov/data/2023/acs/acs5/pums?get=BDSP,VEH,BLD,YRBLT,WGTP,TEN"
+     "&for=public%20use%20microdata%20area:*&in=state:53&TEN=3" + (f"&key={key}" if key else ""))
+st, body = get(q, limit=80_000_000)
+say(f"## Census PUMS\n{st}, {len(body):,} bytes (key: {bool(key)})")
+try:
+    data = json.loads(body)
+    h = data[0]
+    agg = {}
+    for r in data[1:]:
+        d = dict(zip(h, r))
+        puma, w = d.get("public use microdata area") or d.get("PUMA"), int(d["WGTP"] or 0)
+        if not puma or not puma.startswith("105"):
+            continue
+        new = (d["YRBLT"] or "0").isdigit() and int(d["YRBLT"]) >= 2010
+        big = d["BLD"] in ("06", "07", "08", "09", "6", "7", "8", "9")
+        for g in ("all", "5+ built 2010+" if (new and big) else None, "2-4 built 2010+" if new and d["BLD"] in ("04", "05", "4", "5") else None):
+            if not g:
+                continue
+            a = agg.setdefault(g, {"beds": [0] * 6, "cars": [0] * 7, "n": 0})
+            b, v = min(5, int(d["BDSP"] or 0)), min(6, int(d["VEH"] or 0))
+            a["beds"][b] += w
+            a["cars"][v] += w
+            a["n"] += 1
+    pumas = sorted({dict(zip(h, r)).get("public use microdata area") for r in data[1:]} - {None})
+    say(f"PUMAs 105xx: {[p for p in pumas if p.startswith('105')]}")
+    for g, a in agg.items():
+        say(f"- {g}: records {a['n']}, bedrooms 0..5+ {a['beds']}, vehicles 0..6+ {a['cars']}")
+except Exception as e:  # noqa: BLE001
+    say(f"PUMS unreadable: {e}; starts {body[:200]!r}")
 
 # 3. HUD LIHTC on HUD's ArcGIS.
 st, body = get("https://services.arcgis.com/VTyQ9soqVukalItT/ArcGIS/rest/services?f=json")
@@ -70,8 +126,12 @@ for n in hits[:3]:
     fields = [f["name"] for f in json.loads(body or b"{}").get("fields", [])] if st == 200 else []
     say(f"- {n}: {st}; fields {fields[:80]}")
     st, body = get(base + "/0/query?" + urllib.parse.urlencode(
-        {"where": "UPPER(PROJ_CTY) LIKE 'SPOKANE%'", "outFields": "*", "resultRecordCount": 2, "f": "json"}))
-    say(f"  Spokane rows: {st}, starts `{body[:600]!r}`")
+        {"where": "PROJ_ST='WA' AND UPPER(PROJ_CTY) LIKE 'SPOKANE%'", "returnGeometry": "false", "f": "json",
+         "outFields": "PROJECT,PROJ_ADD,PROJ_CTY,N_UNITS,LI_UNITS,N_0BR,N_1BR,N_2BR,N_3BR,N_4BR,YR_PIS,TRGT_POP,TRGT_ELD,TRGT_FAM"}))
+    feats = json.loads(body or b"{}").get("features") or [] if st == 200 else []
+    say(f"  Spokane rows: {st}, {len(feats)}")
+    for ft in feats:
+        say("  - " + json.dumps(ft.get("attributes")))
 
 # 4. Survey of Market Absorption.
 st, body = get("https://www.census.gov/programs-surveys/soma/data/tables.html")
