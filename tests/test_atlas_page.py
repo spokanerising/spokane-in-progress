@@ -334,7 +334,7 @@ with sync_playwright() as pw:
         pg.evaluate("document.querySelector('details[data-fold=w-building-costs]').open = true")
         pg.wait_for_selector(".pf__cev")
         c = pg.evaluate("ProFormaEngine.costCheck(ProForma._state().model(), null, '2026-12-15')")   # no file: nothing shown, nothing thrown
-        ce = pg.evaluate("fetch('/proforma/cost-evidence.json').then(r => r.json()).then(j => { const S = ProForma._state(), c = ProFormaEngine.costCheck(S.model(), j, S.snap.today); return { allin: Math.round(c.allin), n: c.rows.length, nb: c.rows.filter((r) => r.basis === 'building').length, lo: Math.round(c.lo), hi: Math.round(c.hi), says: c.says, est: !!c.est, bld: Math.round(c.building), mat: (c.materials.change * 100).toFixed(1) + '%' }; })")
+        ce = pg.evaluate("fetch('/proforma/cost-evidence.json').then(r => r.json()).then(j => { const S = ProForma._state(), ev = S.snap.ev || {}, c = ProFormaEngine.costCheck(S.model(), j, S.snap.today, { materials: ev['cost.materials'], labor: ev['cost.labor'] }); return { allin: Math.round(c.allin), n: c.rows.length, nb: c.rows.filter((r) => r.basis === 'building').length, lo: Math.round(c.lo), hi: Math.round(c.hi), says: c.says, est: !!c.est, bld: Math.round(c.building), mat: (c.materials.change * 100).toFixed(1) + '%' }; })")
         txt = pg.text_content(".pf__cev")
         check(c is None and ce["n"] >= 3 and f"${ce['allin']:,}" in txt and f"${ce['lo']:,}–{ce['hi']:,}" in txt and pg.locator(".pf__ce").count() == (ce["n"] - ce["nb"] + 2) + (ce["nb"] + ce["est"] + 2) and f"${ce['bld']:,}" in txt and ce["mat"] in txt and "Pasco and Yakima" in txt,
               f"{width}px: cost evidence shows this design's ${ce['allin']:,} beside the public range {ce['lo']}–{ce['hi']} ({ce['says']})")

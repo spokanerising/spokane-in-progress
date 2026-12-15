@@ -53,14 +53,14 @@ for (const q of input.projects) {
     const at = (k) => E.evaluate(Object.assign({}, sc, { ov: Object.assign({}, sc.ov, E.tuned(a, k)) }), ctx).margin;
     const row = { key: q.key, type: sc.type, tenure: sc.tenure, units: sc.units, asked: q.units, margin: m.margin, verdict: E.verdict(sc, ctx, m, s), ...(as ? { as } : {}) };
     rows.push(row);
-    runs.push({ row, at, sc, a, ctx, q, group: E.COST_EV[sc.type], went: !!q.went });
+    runs.push({ row, at, sc, a, ctx, q, group: E.costGroup(sc.type, sc.tenure), went: !!q.went });
   } catch (e) {
     rows.push({ key: q.key, skip: String(e.message || e) });
   }
 }
 const median = (xs) => { const v = xs.slice().sort((a, b) => a - b), n = v.length; return n % 2 ? v[(n - 1) / 2] : (v[n / 2 - 1] + v[n / 2]) / 2; };
 const tune = {};
-for (const g of ["small", "large"]) {
+for (const g of ["small", "large", "sell"]) {
   const went = runs.filter((r) => r.group === g && r.went);
   if (went.length < MIN_WENT) { tune[g] = { k: null, n: went.length, why: `fewer than ${MIN_WENT} projects went ahead` }; continue; }
   const mid = (k) => median(went.map((r) => r.at(k)));
@@ -96,7 +96,7 @@ for (const r of runs) {
 const PICK_DRAWS = input.draws || 200, EXPLORE_BUDGET = { layouts: 300, variants: 4, refine: 2 };
 function picks() {
   const ev = Object.assign({}, F.evidence || {}, { items: Object.assign({}, (F.evidence || {}).items) });
-  for (const g of ["small", "large"]) if (tune[g] && tune[g].k) ev.items[`tune.cost.${g}`] = { value: tune[g].k, status: "proxy", n: tune[g].n };
+  for (const g of ["small", "large", "sell"]) if (tune[g] && tune[g].k) ev.items[`tune.cost.${g}`] = { value: tune[g].k, status: "proxy", n: tune[g].n };
   F.evidence = ev;
   for (const k of Object.keys(snaps)) delete snaps[k];
   const out = [];
