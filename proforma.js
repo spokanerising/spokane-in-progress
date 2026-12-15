@@ -71,7 +71,7 @@
   const OLD = " Older than usual: the latest refresh may have failed.";
   const tag = (k) => {
     const t = typeOf(st.type), P = lot.P, MARKET = SNAP.market, RENTS = SNAP.rents, pv = SNAP.prov;
-    const s = k === "cost" ? ((u) => u.id ? ["Spokane", `${t.costSrc}, then ${u.k < 1 ? "lowered" : "raised"} ${Math.round(Math.abs(1 - u.k) * 100)}%, with design and operating costs, so the typical Spokane project of this size that went ahead breaks even (${u.n} projects; no public survey measures these costs here)`] : ["Wash.", t.costSrc])(E.costTune(st.type, ctx())) : k === "land" && P.landValue ? ["Spokane", "County assessed land value for this lot; sale prices often run higher"]
+    const s = k === "cost" ? ((u) => u.id ? ["Spokane", `${t.costSrc}, then ${u.k < 1 ? "lowered" : "raised"} ${Math.round(Math.abs(1 - u.k) * 100)}%, with design and operating costs, so the typical Spokane project of this size that went ahead breaks even (${u.n} projects; no public survey measures these costs here)`] : ["Wash.", t.costSrc])(E.costTune(st.type, ctx(), st.tenure)) : k === "land" && P.landValue ? ["Spokane", "County assessed land value for this lot; sale prices often run higher"]
       : k === "tax" && E.levyOf(ctx()) ? ((L) => ["Spokane", `Spokane County levy rates for ${D.levy.year}: $${(L.rate * 1000).toFixed(2)} per $1,000 of value, all levies together, in this lot’s tax code area (${L.tca}, school district ${L.sd}), from the county’s parcel pages; refreshed monthly`])(E.levyOf(ctx()))
       : k === "tif" ? ["Spokane", `${D.sources.tif[1]}: ${lot.tif}${lot.tifMapped ? "" : " (estimated from the lot’s location; the city’s map decides)"}`]
       : k === "rent" && SNAP.uw ? ["Spokane", `The average of the homes by bedroom above: Spokane County apartment rents from the University of Washington’s survey (${quarterName(SNAP.uw.quarter)})${E.zipRent(ctx(), 1) ? `, adjusted for ZIP code ${lot.zip} by bedrooms with HUD’s Small Area Fair Market Rents (${D.rentZip.year})` : zipRatio("rent") ? `, adjusted for ZIP code ${lot.zip} with Zillow’s typical rents` : ""}.${pv.uw.stale ? OLD : ""}`]
@@ -360,7 +360,7 @@
     const F = R.frontier || [];
     const trade = F.length > 1 ? `<p class="pf__lbl">More homes, or more profit</p><table class="pf__mlt"><thead><tr><th scope="col">Design</th><th scope="col">Homes</th><th scope="col">Profit on cost</th><th scope="col"><span class="visually-hidden">Load</span></th></tr></thead><tbody>
         ${F.map((o, i) => `<tr><td>${esc(describe(o).head)}<span>${esc(describe(o).rest)}</span></td><td>${n0(o.units)}</td><td>${pct(o.margin, 1)}</td><td><button type="button" class="pf__link" data-show="xf${i}">Show it</button></td></tr>`).join("")}</tbody></table>
-        <p class="atlas__fine">Each is the most profitable design found with at least that many homes. Fewer homes never earns more than the row above.</p>` : "";
+        <p class="atlas__fine">Each is the most profitable design found that suits local demand with at least that many homes. Fewer homes never earns more than the row above.</p>` : "";
     return `${intro}${head}${best}${trade}`;
   }
 

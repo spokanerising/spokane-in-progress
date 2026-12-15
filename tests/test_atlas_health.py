@@ -91,7 +91,10 @@ prices(root)
 
 # Hand-checked cost figures: due after their staleAfter date, quiet before.
 check(not H.hand_checked(TODAY), "the public cost figures are current today")
-late = H.hand_checked("2027-04-01")
+with tempfile.TemporaryDirectory() as td:   # without data/costs.json: the repo's own copy is refreshed monthly
+    os.makedirs(os.path.join(td, "proforma"))
+    shutil.copy(os.path.join(REPO, "proforma", "cost-evidence.json"), os.path.join(td, "proforma"))
+    late = H.hand_checked("2027-04-01", td)
 check(len(late) >= 3 and all("due for a check" in x for x in late), f"the WSHFC figures are due in April 2027: {late}")
 # costs.py's fresh BLS figures (issue 324, step 5) quiet the materials and pay checks; without them the hand-checked dates rule.
 check(any("Materials price index (costs.py hasn't run)" in x for x in late), f"materials past its date, with no costs.py run, is due: {late}")

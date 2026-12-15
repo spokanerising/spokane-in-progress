@@ -32,7 +32,8 @@ for (const id of ["b2418", "b2318", "b2411"]) {
   check(X.counts.priced > quick.length * 3, `${id}: wider than the quick search (${X.counts.priced} vs ${quick.length})`);
   const F = X.frontier;
   check(F.every((o, i) => i === 0 || (o.units > F[i - 1].units && o.margin < F[i - 1].margin)), `${id}: the tradeoff runs from fewer homes and more profit to more homes and less (${F.length})`);
-  check(F.every((o) => !X.list.some((y) => ok(y) && y.units >= o.units && y.margin > o.margin)), `${id}: nothing beats a tradeoff design on both homes and margin`);
+  check(F.every((o) => !E.demand(o.scenario, ctx).miss && !X.list.some((y) => ok(y) && !E.demand(y.scenario, ctx).miss && y.units >= o.units && y.margin > o.margin)), `${id}: nothing that suits local demand beats a tradeoff design on both homes and margin`);
+  check(!F.length || !X.best || F.every((o) => o.margin <= X.best.margin + 1e-9), `${id}: no tradeoff row earns more than the best explored`);
   check(JSON.stringify(E.explore(sc0, ctx).counts) === JSON.stringify(X.counts) && JSON.stringify(sc0) === frozen, `${id}: the same answer twice, and the scenario unchanged`);
 }
 

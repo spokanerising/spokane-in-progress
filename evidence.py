@@ -333,9 +333,10 @@ def tuning(b, pf):
     costs, so the median project on the site that went ahead breaks even. A 'proxy': fitted to Spokane projects, not
     measured costs, and it reaches the limit of the search when the costs alone can't close the gap."""
     out = {}
-    for g, homes in (("small", "three or four homes, and townhomes"), ("large", "five or more homes")):
+    for g, homes in (("small", "three or four homes, and townhomes"), ("large", "five or more homes"),
+                     ("sell", "homes for sale")):
         t = (b.get("tune") or {}).get(g) or {}
-        what = f"Cost factor tuned to projects that went ahead, buildings of {homes}"
+        what = f"Cost factor tuned to projects that went ahead, {'' if g == 'sell' else 'buildings of '}{homes}"
         if not t.get("k") or t.get("limit"):
             out[f"tune.cost.{g}"] = item(what, "unsupported", None, None,
                                          why=t.get("why") or "the costs alone can't close the gap within the search's limits")

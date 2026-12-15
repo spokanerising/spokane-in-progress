@@ -47,7 +47,7 @@ Step 4: backtest. The pro forma (proforma/backtest.js, Node) runs on every
   no public source measures for Spokane (Anthony, Dec 14): for small (3-4
   homes, townhomes) and large buildings, the factor at which the median
   project that went ahead breaks even. evidence.py publishes it
-  (tune.cost.small/large) and the engine applies it.
+  (tune.cost.small/large, and .sell for homes for sale once 5 have gone ahead) and the engine applies it.
 
 Hand-off to the futures test (issue 329): "spreads", the 10th to 90th percentile of
   how far construction time, permit review, loan rates, rents and house prices
