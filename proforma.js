@@ -405,7 +405,7 @@
   const DRV_NAME = { cost: () => "Building cost", price: (sc) => (sc.tenure === "rent" ? "Rents" : "Sale prices"), build: () => "Construction time", lease: (sc) => (sc.tenure === "rent" ? "Lease-up" : "Sales pace"), rate: () => "Loan rates", cap: () => "Cap rate" };
   const rangeTxt = ([, kind, lo, hi]) => (kind === "factor" ? `${pc(lo)} to +${pc(hi)}` : kind === "months" ? `${lo} to +${hi} months` : `${(lo * 100).toFixed(2).replace(/\.?0+$/, "")} to +${(hi * 100).toFixed(2).replace(/\.?0+$/, "")} points`).replace(/^-/, "−");
   function movesHtml() {
-    const c = ctx(), w = E.swings(st, c).slice(0, 5), U = E.unc(c, st.ov), goal = A().margin;
+    const c = ctx(), w = E.swings(st, c).slice(0, 5), U = E.unc(c, st.ov, st), goal = A().margin;
     if (!w.length) return "";
     const base = w[0].base, v = w.flatMap((x) => [x.low.margin, x.high.margin]).concat([goal, base]);
     const lo = Math.floor(Math.min(...v) * 10) / 10, hi = Math.ceil(Math.max(...v) * 10) / 10, x = (t) => `${((t - lo) / (hi - lo) * 100).toFixed(2)}%`;
@@ -424,10 +424,16 @@
       <div class="pf__mvt">${rows}<div></div><div class="pf__mvax" aria-hidden="true">${ticks.map((t, i) => `<span style="left:${x(t)}${i === 0 ? ";transform:none" : i === ticks.length - 1 ? ";transform:translateX(-100%)" : ""}">${pc(t)}</span>`).join("")}</div></div>
       <p class="atlas__fine">Each bar moves one number to the ends of its range, the rest held; red is worse, green better. The line is today’s ${pc(base, 1)}, the dashes your ${pc(goal)} target. Click a bar to try it.</p></div>`;
   }
+  // Which ranges Spokane's record measures (issue 336: 10th to 90th percentile between filing and opening), and which are ours.
+  function rangesSay(U) {
+    const ms = Object.entries(U.from || {}).filter(([, f]) => f.startsWith("range.")).map(([k]) => DRV_NAME[k](st).toLowerCase());
+    const and = (xs) => (xs.length < 3 ? xs.join(" and ") : `${xs.slice(0, -1).join(", ")}, and ${xs[xs.length - 1]}`);
+    return ms.length ? `The ranges for ${and(ms)} are what Spokane’s record shows between filing and opening (the middle 80%); the rest are illustrative` : "The ranges are illustrative until Spokane’s record measures them";
+  }
   // Named scenarios: linked changes, each driver at an end of its range; each reruns the whole model.
   const SCN = [["downturn", "Downturn"], ["upturn", "Upturn"], ["slow", "Slow sales"], ["rates", "Rate shock"]];
   function scenHtml(m) {
-    const c = ctx(), goal = m.a.margin, U = E.unc(c, st.ov), what = (k) => Object.entries(U.scenarios[k]).filter(([, d]) => d).map(([d, v]) => {
+    const c = ctx(), goal = m.a.margin, U = E.unc(c, st.ov, st), what = (k) => Object.entries(U.scenarios[k]).filter(([, d]) => d).map(([d, v]) => {
       const kind = E.UKIND[d], nm = DRV_NAME[d](st).toLowerCase();
       return kind === "factor" ? `${nm} ${v > 0 ? "+" : "−"}${pc(Math.abs(v))}` : kind === "months" ? `${nm} ${v > 0 ? "+" : "−"}${Math.abs(v)} months` : `${nm} ${v > 0 ? "+" : "−"}${+(Math.abs(v) * 100).toFixed(2)} ${Math.abs(v) === 0.01 ? "point" : "points"}`;
     }).join(", ");
@@ -436,7 +442,7 @@
       return `<tr><th scope="row"><b>${l}</b><span>${what(k)}</span></th><td><b>${pc(s.m.margin, 1)}</b></td><td>${word(s.m)}</td><td><button type="button" class="pf__link" data-try-ov="${i}">Try it</button></td></tr>`; }).join("");
     return `<table class="pf__scn"><thead><tr><th scope="col">Scenario</th><th scope="col">Profit on cost</th><th scope="col"></th><th></th></tr></thead><tbody>
       <tr class="is-base"><th scope="row"><b>Today’s numbers</b></th><td><b>${pc(m.margin, 1)}</b></td><td>${word(m)}</td><td></td></tr>${rows}</tbody></table>
-      <p class="atlas__fine">A downturn takes every number to the bad end of its range at once; an upturn, the good end. Each reruns the whole model: fees, interest and value. The ranges are illustrative until Spokane’s record measures them; change them in <button type="button" class="pf__link" data-tab-go="a">Your numbers</button>.</p>`;
+      <p class="atlas__fine">A downturn takes every number to the bad end of its range at once; an upturn, the good end. Each reruns the whole model: fees, interest and value. ${rangesSay(U)}; change them in <button type="button" class="pf__link" data-tab-go="a">Your numbers</button>.</p>`;
   }
 
   // ---- step E: what if, and pinned designs to compare -------------------------------------------

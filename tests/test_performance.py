@@ -190,6 +190,25 @@ check([(c["id"], c["status"], c["buildingType"]) for c in cases] == [("permit:A"
 # The real engine on the frozen test lot: it runs, and every result is a margin and a verdict or a reason.
 G = json.load(open(os.path.join(REPO, "tests", "fixtures", "proforma-golden.json")))
 L = next(iter(G["lots"].values()))
+# The futures test's ranges, measured (issue 336's hand-off): 10th to 90th percentile of what happened over the horizon.
+fc = {"fit": {"2-4": {"build": {"mu": 2.3, "sigma": 0.5, "medianMonths": 10}, "review": {"mu": 1.0, "sigma": 1.0, "medianMonths": 2.7, "p": 0.7},
+                      "buildPermits": 50, "permits": 70, "finished": 30}},
+      "projects": [{"id": "x", "units": 20, "chance": 0.5, "p10": "2027-02-01", "p50": "2027-06-01", "p90": "2028-06-01"},
+                   {"id": "gone", "units": 9, "chance": 1, "p10": "2020-01-01", "p50": "2020-02-01", "p90": "2020-03-01"}]}
+months = {f"{2019 + i // 12}-{i % 12 + 1:02d}": {"t10": 0.02 + 0.001 * i} for i in range(96)}
+rows = [{"month": m, "rent": 1000 + i, "real": 1000} for i, m in enumerate(sorted(months))]
+sp = pf.spreads(fc, {"months": months}, rows, {"sales": []}, h=12)
+bs = sp["build"]["2-4"]
+check(bs["p10"] < bs["median"] < bs["p90"] and bs["lo"] == round(bs["p10"] - 10, 1) and bs["hi"] == round(bs["p90"] - 10, 1) and bs["finished"] == 30, f"construction spread from the fit: {bs}")
+check(sp["review"]["2-4"]["issued"] == 0.7 and "finished" not in sp["review"]["2-4"], "review spread carries the share issued")
+check(sp["rate"]["lo"] == sp["rate"]["hi"] == 0.012 and sp["rate"]["n"] == 84 and sp["rate"]["from"] == "2019-01" and not sp["rate"]["thin"], f"rate: 12 months of +0.1 point a month: {sp['rate']}")
+check(sp["price"]["rent"]["hi"] == 0 and sp["price"]["sale"] is None, "rent after inflation: flat when rent rises with prices; no sales, no range")
+check(pf.spreads(fc, {"months": dict(list(months.items())[:30])}, [], {}, h=12)["rate"]["thin"], "fewer than five separate stretches: thin")
+check(pf.opening_share(fc["projects"][0], date(2027, 6, 1)) == 0.5 and pf.opening_share(fc["projects"][0], date(2026, 1, 1)) == 0
+      and pf.opening_share(fc["projects"][0], date(2030, 1, 1)) == 1, "opening by date: through the forecast's percentiles")
+P2 = [{"status": "Applied", "units": 20, "lat": 0.5, "lng": 0.5}, {"id": "x", "status": "Approved", "units": 20, "lat": 0.5, "lng": 0.5}, {"id": "gone", "status": "Complete", "units": 9, "lat": 0.5, "lng": 0.5}]
+o = pf.submarkets(H, find, TR, P2, today, fc)["99901"]
+check(0 < o["opening"]["12"] < o["opening"]["24"] <= 10 and o["houseLo"] <= 300000 <= o["houseHi"], f"competing deliveries: a half-likely 20 homes, none already open: {o['opening']}")
 got = pf.engine([{"key": "g", "p": L["P"], "type": "walk", "units": 24, "floors": 3, "went": True}, {"key": "h", "p": L["P"], "type": "high", "units": 200, "went": False}], today)
 if got is not None:
     res = got["rows"]

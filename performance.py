@@ -44,6 +44,13 @@ Step 4: backtest. The pro forma (proforma/backtest.js, Node) runs on every
   project that went ahead breaks even. evidence.py publishes it
   (tune.cost.small/large) and the engine applies it.
 
+Hand-off to the futures test (#329): "spreads", the 10th to 90th percentile of
+  how far construction time, permit review, loan rates, rents and house prices
+  really moved between filing and opening (HORIZON months); evidence.py turns
+  them into range.* items and the engine draws them in place of illustrative
+  ranges. Each ZIP also gets the middle half of its house sales and its
+  competing deliveries: homes the delivery forecast expects to open there in
+  the next 12 and 24 months.
 Writes data/performance.json. Standard library only.
 """
 
@@ -64,6 +71,12 @@ PLACES = os.path.join("data", "performance-places.json")   # permit projects' ad
 ZIPS = os.path.join("layers", "zips.geojson")
 TRACTS = os.path.join("layers", "tracts.geojson")
 HISTORY = os.path.join("data", "sales-history.json")
+FORECAST = os.path.join("data", "forecast.json")
+RATES = os.path.join("data", "rates-history.json")
+BENEFITS = os.path.join("data", "benefits.json")
+HORIZON = 18             # months from filing to opening: about the median for 2-4 homes (13) and 5+ (22)
+SPELLS = 5               # separate stretches of the horizon a record needs before its spread is more than a first measure
+Z90 = 1.2816             # a normal's 90th percentile, in standard deviations
 PIPELINE = ("Applied", "Approved", "Under Construction")
 WENT = ("Under Construction", "Complete")
 STALLED = ("Stalled",)
@@ -274,7 +287,7 @@ def median(xs):
     return None if not n else (xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2)
 
 
-def submarkets(history, find, tracts, projects, today):
+def submarkets(history, find, tracts, projects, today, fc=None):
     """By ZIP: price level, trend and depth from county sales; the pipeline against the area's households."""
     cut = (today - timedelta(days=365)).isoformat()
     sales = defaultdict(lambda: {"recent": [], "first": [], "new": 0, "small": 0})
@@ -311,8 +324,9 @@ def submarkets(history, find, tracts, projects, today):
                 pipe[z]["projects"] += 1
                 pipe[z]["homes"] += p["units"]
     years = (today - date.fromisoformat(first_year + "-07-01")).days / 365.25 - 0.5
+    opens = openings(fc, projects, find, today)
     out = {}
-    for z in sorted(set(sales) | set(pipe)):
+    for z in sorted(set(sales) | set(pipe) | set(opens)):
         s, m1, m0 = sales[z], median(sales[z]["recent"]), median(sales[z]["first"])
         trend = round((m1 / m0) ** (1 / years) - 1, 3) if m1 and m0 and years > 0 else None
         p, (homes, renters) = pipe[z], hh[z]
@@ -321,8 +335,123 @@ def submarkets(history, find, tracts, projects, today):
                   "households": homes or None, "renters": round(renters) or None,
                   "pipelineProjects": p["projects"], "pipelineHomes": p["homes"],
                   "pipelinePerHousehold": round(p["homes"] / homes, 4) if homes else None,
-                  "thin": len(s["recent"]) < MIN_SALES}
+                  "houseLo": (q := quartiles(s["recent"])) and q["lo"], "houseHi": q and q["hi"],
+                  "opening": opens.get(z), "thin": len(s["recent"]) < MIN_SALES}
     return out
+
+
+def pct(xs, p):
+    """The p-th quantile, interpolated."""
+    xs = sorted(xs)
+    if not xs:
+        return None
+    i = p * (len(xs) - 1)
+    a = int(i)
+    b = min(a + 1, len(xs) - 1)
+    return xs[a] + (xs[b] - xs[a]) * (i - a)
+
+
+def month_add(m, k):
+    y, mo = divmod(int(m[:4]) * 12 + int(m[5:7]) - 1 + k, 12)
+    return f"{y:04d}-{mo + 1:02d}"
+
+
+def moves(series, h, ratio=True):
+    """Every change over h months in a monthly series ({"YYYY-MM": value}): a share if ratio, else a difference."""
+    out = []
+    for m, v in series.items():
+        w = series.get(month_add(m, h))
+        if v is not None and w is not None and (v or not ratio):
+            out.append(w / v - 1 if ratio else w - v)
+    return out
+
+
+def band(xs, months, h, digits=3, **kw):
+    """The 10th to 90th percentile of the changes, with the median and the span of months they start from. Thin when
+    the record holds fewer than SPELLS separate (non-overlapping) stretches of h months."""
+    if not xs:
+        return None
+    return dict({"lo": round(pct(xs, 0.1), digits), "median": round(pct(xs, 0.5), digits), "hi": round(pct(xs, 0.9), digits),
+                 "n": len(xs), "from": min(months), "to": max(months), "thin": len(xs) < SPELLS * h}, **kw)
+
+
+def spreads(fc, rates, rent_rows, history, h=HORIZON):
+    """What Spokane's record says about the futures test's ranges (issue 336's hand-off to #329). For each driver,
+    the 10th and 90th percentile of what really happened, so the Monte Carlo can draw observed ranges in place of
+    illustrative ones:
+      build, review  months of construction (issue to final) and of permit review (filing to issue), one project to the
+                     next, from the delivery forecast's fit (forecast.py: lognormal); lo and hi are months off the median.
+      rate           change in the 10-year Treasury over `h` months (the long loan and the cap rate follow it), every
+                     starting month since 2019 (rates-history.json).
+      price          change after inflation over `h` months in what homes earn: rent from Zillow's city index since
+                     2015 (benefits.json), sale price from the county's 12-month median house sale since 2021
+                     (sales-history.json). After inflation because building costs move with it.
+    Overlapping windows: n counts starting months, not independent episodes, and the rate and sale records span one
+    cycle each, so treat them as a first measure."""
+    out = {"horizon": h}
+    for key, part in (("build", "build"), ("review", "review")):
+        out[key] = {}
+        for g, f in ((fc or {}).get("fit") or {}).items():
+            b = f.get(part) or {}
+            if b.get("mu") is None or b.get("sigma") is None:
+                continue
+            med = b.get("medianMonths") or round(2.718281828 ** b["mu"], 1)
+            p10, p90 = 2.718281828 ** (b["mu"] - Z90 * b["sigma"]), 2.718281828 ** (b["mu"] + Z90 * b["sigma"])
+            row = {"median": med, "p10": round(p10, 1), "p90": round(p90, 1), "lo": round(p10 - med, 1), "hi": round(p90 - med, 1),
+                   "n": f.get("buildPermits" if part == "build" else "permits")}
+            row.update({"finished": f.get("finished")} if part == "build" else {"issued": b.get("p")})
+            out[key][g] = row
+    months = (rates or {}).get("months") or {}
+    t10 = {m: v.get("t10") for m, v in months.items()}
+    out["rate"] = band(moves(t10, h, ratio=False), [m for m in t10 if t10[m] is not None], h, digits=4, series="10-year Treasury, monthly mean")
+    rows = rent_rows or []
+    defl = {r["month"]: r["rent"] / r["real"] for r in rows if r.get("rent") and r.get("real")}
+    real_rent = {r["month"]: r["real"] for r in rows if r.get("real")}
+    by_month = defaultdict(list)
+    for _lng, _lat, price, kind, day, _new in (history or {}).get("sales") or []:
+        if kind == "h":
+            by_month[day[:7]].append(price)
+    ms = sorted(by_month)
+    real_sale = {}
+    for i in range(11, len(ms)):
+        if ms[i] in defl and month_add(ms[i - 11], 11) == ms[i]:
+            real_sale[ms[i]] = median([p for m in ms[i - 11:i + 1] for p in by_month[m]]) / defl[ms[i]]
+    out["price"] = {"rent": band(moves(real_rent, h), list(real_rent), h, series="Zillow observed rent index, City of Spokane, after inflation"),
+                    "sale": band(moves(real_sale, h), list(real_sale), h, series="county house sales, 12-month median, after inflation")}
+    return out
+
+
+def opening_share(p, day):
+    """Chance a forecast project has opened by `day`: straight lines through its 10th, 50th and 90th percentile dates."""
+    d = lambda s: date.fromisoformat(s).toordinal()  # noqa: E731
+    try:
+        a, b, c = d(p["p10"]), d(p["p50"]), d(p["p90"])
+    except (KeyError, TypeError, ValueError):
+        return 0.0
+    pts = [(a - max(30, (b - a)), 0.0), (a, 0.1), (b, 0.5), (c, 0.9), (c + max(30, (c - b) // 2), 1.0)]
+    t = day.toordinal()
+    if t <= pts[0][0]:
+        return 0.0
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        if t <= x1:
+            return y0 + (y1 - y0) * (t - x0) / max(1, x1 - x0)
+    return 1.0
+
+
+def openings(fc, projects, find, today, windows=(12, 24)):
+    """Competing deliveries by ZIP: homes the delivery forecast expects to open in the next 12 and 24 months (each
+    project's homes x its chance of being built x its chance of opening in the window), so a design that opens into a
+    crowded year shows it. Phased projects open as the forecast dates them, one building at a time where it has them."""
+    where = {p.get("id"): find(p.get("lng"), p.get("lat")) for p in projects}
+    out = defaultdict(lambda: {str(w): 0.0 for w in windows})
+    for p in (fc or {}).get("projects") or []:
+        z = where.get(p.get("id"))
+        if not z or not p.get("units"):
+            continue
+        now = opening_share(p, today)
+        for w in windows:
+            out[z][str(w)] += p["units"] * (p.get("chance") or 0) * max(0.0, opening_share(p, today + timedelta(days=round(w * 30.44))) - now)
+    return {z: {k: round(v) for k, v in o.items()} for z, o in out.items()}
 
 
 FAMILIES = (("res", r"^(RA|RMF|RHD|R\d)"), ("cc", r"^(CC|CA)\d"), ("com", r"^(NR|NMU|O|OR|CB|GC)\b"),
@@ -548,7 +677,7 @@ def tracked(projects):
 
 
 def run(today=None, records=None, projects=None, city=None, exports=None, cache=None, fetch_values=False,
-        history=None, zips=None, tracts=None, run_backtest=True, places=None):
+        history=None, zips=None, tracts=None, run_backtest=True, places=None, fc=None, rate_hist=None, rent_rows=None):
     today = today or date.today()
     if records is None or projects is None:
         loaded, saved = stage_odds.load()
@@ -568,6 +697,8 @@ def run(today=None, records=None, projects=None, city=None, exports=None, cache=
         cache, asked = ask({k: v for k, v in pins.items() if any(r["key"] == k and r["outcome"] == "built" for r in rows)}, today=today)
         notes += asked
     cache = cr.load_json(PARCELS, {}) if cache is None else cache
+    history = cr.load_json(HISTORY, {}) if history is None else history
+    fc = cr.load_json(FORECAST, {}) if fc is None else fc
     tested = None
     if run_backtest:
         try:
@@ -588,9 +719,11 @@ def run(today=None, records=None, projects=None, city=None, exports=None, cache=
             "outcomes": {"rates": rates, "byYear": table, "permits": len(sample), "projects": len(rows),
                          "tracked": sum(r["tracked"] for r in rows)},
             "values": values(rows, pins, cache),
-            "submarkets": submarkets(cr.load_json(HISTORY, {}) if history is None else history,
-                                     zip_finder(cr.load_json(ZIPS, {}) if zips is None else zips),
-                                     cr.load_json(TRACTS, {}) if tracts is None else tracts, projects, today),
+            "submarkets": submarkets(history, zip_finder(cr.load_json(ZIPS, {}) if zips is None else zips),
+                                     cr.load_json(TRACTS, {}) if tracts is None else tracts, projects, today, fc),
+            "spreads": spreads(fc, cr.load_json(RATES, {}) if rate_hist is None else rate_hist,
+                               ((cr.load_json(BENEFITS, {}).get("rentMonthly") or {}).get("rows") or []) if rent_rows is None else rent_rows,
+                               history),
             "backtest": tested,
             "tracked": tracked(projects), "notes": notes}
 
