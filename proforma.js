@@ -71,7 +71,7 @@
   const OLD = " Older than usual: the latest refresh may have failed.";
   const tag = (k) => {
     const t = typeOf(st.type), P = lot.P, MARKET = SNAP.market, RENTS = SNAP.rents, pv = SNAP.prov;
-    const s = k === "cost" ? ((u) => u.id ? ["Spokane", `${t.costSrc}, then ${u.k < 1 ? "lowered" : "raised"} ${Math.round(Math.abs(1 - u.k) * 100)}%, with design and operating costs, so the typical Spokane project of this size that went ahead breaks even (${u.n} projects; no public survey measures these costs here)`] : ["Wash.", t.costSrc])(E.costTune(st.type, ctx())) : k === "land" && P.landValue ? ["Spokane", "County assessed land value for this lot; sale prices often run higher"]
+    const s = k === "cost" ? ((u) => u.id ? ["Spokane", `${t.costSrc}, then ${u.k < 1 ? "lowered" : "raised"} ${Math.round(Math.abs(1 - u.k) * 100)}%, with design and operating costs, so the typical Spokane project of this size that went ahead breaks even (${u.n} projects; no public survey measures these costs here)`] : ["Wash.", t.costSrc])(E.costTune(st.type, ctx(), st.tenure)) : k === "land" && P.landValue ? ["Spokane", "County assessed land value for this lot; sale prices often run higher"]
       : k === "tax" && E.levyOf(ctx()) ? ((L) => ["Spokane", `Spokane County levy rates for ${D.levy.year}: $${(L.rate * 1000).toFixed(2)} per $1,000 of value, all levies together, in this lot’s tax code area (${L.tca}, school district ${L.sd}), from the county’s parcel pages; refreshed monthly`])(E.levyOf(ctx()))
       : k === "tif" ? ["Spokane", `${D.sources.tif[1]}: ${lot.tif}${lot.tifMapped ? "" : " (estimated from the lot’s location; the city’s map decides)"}`]
       : k === "rent" && SNAP.uw ? ["Spokane", `The average of the homes by bedroom above: Spokane County apartment rents from the University of Washington’s survey (${quarterName(SNAP.uw.quarter)})${E.zipRent(ctx(), 1) ? `, adjusted for ZIP code ${lot.zip} by bedrooms with HUD’s Small Area Fair Market Rents (${D.rentZip.year})` : zipRatio("rent") ? `, adjusted for ZIP code ${lot.zip} with Zillow’s typical rents` : ""}.${pv.uw.stale ? OLD : ""}`]
@@ -285,9 +285,10 @@
   // ---- step E: Find what pencils ------------------------------------------------------------------
   let FOUND = null, FOUNDKEY = "", FOUNDLIST = [];
   const locks = { units: null, park: null, tenure: null };   // park: null until the reader sets parking, then locked by default
+  const parkOn = () => (locks.park == null ? E.parking(st, ctx()).set : locks.park);
+  const foundKey = () => JSON.stringify([lot && lot.P.id, lot && lot.mode, lot && lot.B && lot.B.total, st.ov, st.park, locks, parkOn()]);
   function found() {
-    const parkLocked = locks.park == null ? E.parking(st, ctx()).set : locks.park;
-    const key = JSON.stringify([lot && lot.P.id, lot && lot.mode, lot && lot.B && lot.B.total, st.ov, st.park, locks, parkLocked]);
+    const parkLocked = parkOn(), key = foundKey();
     if (key !== FOUNDKEY) { FOUNDLIST = E.search(st, ctx(), { units: locks.units, park: parkLocked, tenure: locks.tenure }); FOUND = E.pick(FOUNDLIST, ctx()); FOUNDKEY = key; }
     return { r: FOUND, parkLocked };
   }
@@ -360,7 +361,7 @@
     const F = R.frontier || [];
     const trade = F.length > 1 ? `<p class="pf__lbl">More homes, or more profit</p><table class="pf__mlt"><thead><tr><th scope="col">Design</th><th scope="col">Homes</th><th scope="col">Profit on cost</th><th scope="col"><span class="visually-hidden">Load</span></th></tr></thead><tbody>
         ${F.map((o, i) => `<tr><td>${esc(describe(o).head)}<span>${esc(describe(o).rest)}</span></td><td>${n0(o.units)}</td><td>${pct(o.margin, 1)}</td><td><button type="button" class="pf__link" data-show="xf${i}">Show it</button></td></tr>`).join("")}</tbody></table>
-        <p class="atlas__fine">Each is the most profitable design found with at least that many homes. Fewer homes never earns more than the row above.</p>` : "";
+        <p class="atlas__fine">Each is the most profitable design found that suits local demand with at least that many homes. Fewer homes never earns more than the row above.</p>` : "";
     return `${intro}${head}${best}${trade}`;
   }
 
@@ -404,7 +405,8 @@
     setTimeout(step, 0);
     return ML;
   }
-  function paintMl() { const el = card && card.querySelector("[data-ml]"); if (el && tab === "f") el.innerHTML = mlHtml(ML); }
+  function paintMl() { const el = card && card.querySelector("[data-ml]"); if (el && tab === "f") el.innerHTML = mlHtml(ML); mlBusy(); }
+  function mlBusy() { const el = card && card.querySelector("[data-ml]"); if (el) el.setAttribute("aria-busy", String(!!(ML && ML.busy))); }   // a screen reader waits for the result
   const theName = (o) => { const h = describe(o).head + (o.mix && o.demand && o.demand.beds && localLike(o) ? ", mixed like the homes renters live in nearby" : ""); return h.startsWith("A ") ? `the ${h.slice(2)}` : `the ${h}`; };
   const localLike = (o) => { const L = E.localMix(ctx(), o.units); return L && o.mix && L.every((v, i) => v === o.mix[i]); };
   const BED1 = ["studio", "one-bedroom", "two-bedroom", "three-bedroom"], BEDN = ["studios", "one-beds", "two-beds", "three-beds"];
@@ -1523,13 +1525,18 @@
     Object.assign(st.ov, ov); draw();
   }
   function draw() {
-    const body = card.querySelector(".pf"), y = card.scrollTop;
-    const focus = document.activeElement && document.activeElement.id;
+    const body = card.querySelector(".pf"), y = card.scrollTop, ae = document.activeElement;
+    const focus = ae && ae.id, inside = ae && ae !== body && body.contains(ae);
+    // a pressed button is drawn anew: find it again by its first data- attribute, or else keep focus on the panel
+    const dk = inside && !(focus && focus.startsWith("pf-")) && Array.from(ae.attributes).find((x) => x.name.startsWith("data-"));
+    const again = dk ? `${ae.tagName.toLowerCase()}[${dk.name}="${CSS.escape(dk.value)}"]` : null;
     TRY = [];
     body.innerHTML = tab === "a" ? `<p class="pf__back"><button type="button" class="pf__link" data-tab-go="${BACK}">← Back</button></p>${advHtml()}` : tab === "c" ? cmpHtml() : tab === "f" ? findHtml() : simpleHtml();
     card.classList.toggle("pf-wide", tab === "c");
     card.scrollTop = y;
     if (focus && focus.startsWith("pf-")) { const el = document.getElementById(focus); if (el) el.focus(); }
+    else if (inside) ((again && body.querySelector(again)) || body).focus({ preventScroll: true });
+    mlBusy();
     body.querySelectorAll(".pf__src").forEach((x) => {   // say each thing once: a source is a small tag; its note opens on request
       const t = x.querySelector(".pf__tier");
       if (!t || t.classList.contains("pf__tier--mine") || x.querySelector("button, a")) return;
@@ -1640,6 +1647,13 @@
     card.querySelectorAll(".pf__tabs [role=tab]").forEach((x) => { const on = x.dataset.tab === shown; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1; });
     card.querySelector(".pf__zoning").hidden = k !== "z";
     card.querySelector(".pf").hidden = k === "z";
+    card.querySelector(".pf").setAttribute("aria-labelledby", `pf-tab-${shown}`);
+    if (k === "f" && foundKey() !== FOUNDKEY) {   // the search takes a moment on a phone: show the tab first, then search
+      const body = card.querySelector(".pf");
+      body.innerHTML = `<p class="pf__mlwait" role="status">Searching designs…</p>`; card.scrollTop = 0;
+      requestAnimationFrame(() => setTimeout(() => { if (tab === "f" && card.querySelector(".pf") === body) { found(); draw(); } }, 0));
+      return;
+    }
     if (k !== "z") { draw(); card.scrollTop = 0; }
   }
 
@@ -1658,6 +1672,7 @@
   }
 
   function attach(p, el) {
+    exStop(); EX = null; MLJOB++; ML = null;   // another lot: this lot's futures test and wider search stop
     if (!p || p.skip || !p.floorAreaSqFt || p.fam === "ind") return;
     ready().then(() => {
       if (!SNAP || !el.isConnected || el.dataset.lot !== String(p.id) || el.querySelector(".pf__tabs")) return;
@@ -1682,9 +1697,10 @@
       const tabs = document.createElement("div");
       tabs.className = "pf__tabs"; tabs.setAttribute("role", "tablist"); tabs.setAttribute("aria-label", "This lot");
       tabs.innerHTML = [["z", "Zoning"], ["f", "Find what pencils"], ["p", "Test my building"]]
-        .map(([k, l]) => `<button type="button" role="tab" data-tab="${k}" id="pf-tab-${k}" aria-selected="${k === "z"}" tabindex="${k === "z" ? 0 : -1}">${l}</button>`).join("");
+        .map(([k, l]) => `<button type="button" role="tab" data-tab="${k}" id="pf-tab-${k}" aria-controls="${k === "z" ? "pf-zoning" : "pf-panel"}" aria-selected="${k === "z"}" tabindex="${k === "z" ? 0 : -1}">${l}</button>`).join("");
       const pf = document.createElement("div");
-      pf.className = "pf"; pf.hidden = true; pf.setAttribute("role", "tabpanel");
+      pf.className = "pf"; pf.hidden = true; pf.id = "pf-panel"; pf.tabIndex = -1; pf.setAttribute("role", "tabpanel");
+      rest.id = "pf-zoning"; rest.setAttribute("role", "tabpanel"); rest.setAttribute("aria-labelledby", "pf-tab-z");
       head.after(tabs, rest, pf);
       tabs.addEventListener("click", (e) => { const b = e.target.closest("[data-tab]"); if (b) setTab(b.dataset.tab); });
       tabs.addEventListener("keydown", (e) => {

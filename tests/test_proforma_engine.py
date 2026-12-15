@@ -621,6 +621,11 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   check(E.costTune(sc.type, tOff).k === 1 && E.costTune(sc.type, tOff).id === null && (t0.opScale ?? 1) === 1, "no tuning without the evidence");
   check(E.costTune(sc.type, tOn).id === tk && Math.abs(t1.cost - Math.round(t0.cost * 0.75)) <= 1 && Math.abs(t1.soft - t0.soft * 0.75) < 1e-9 && t1.opScale === 0.75, "tuning lowers building, design and operating costs together");
   check(E.evaluate(sc, tOn).margin > E.evaluate(sc, tOff).margin, "and the margin rises");
+  // Homes for sale are their own group (issue 381 follow-up): the rentals' factor never carries over to them.
+  const tSmall = (it) => ({ snap: E.snapshot({ proforma: RAW, market: L.market, uw: UW, evidence: { version: 1, items: Object.assign({}, EVt, it) } }, "2026-12-14"), site });
+  const tS = tSmall({ "tune.cost.small": { status: "proxy", value: 0.65, n: 12 } }), tSS = tSmall({ "tune.cost.small": { status: "proxy", value: 0.65, n: 12 }, "tune.cost.sell": { status: "proxy", value: 0.9, n: 6 } });
+  check(E.costTune("town", tS, "rent").k === 0.65 && E.costTune("town", tS, "sell").k === 1 && E.costTune("town", tS, "sell").id === null, "townhomes for rent take the small-building factor; for sale, none until sales are tuned");
+  check(E.costTune("town", tSS, "sell").k === 0.9 && E.costTune("walk", tSS, "sell").id === "tune.cost.sell" && E.costGroup("four", "rent") === "small", "with their own factor, every design for sale takes it");
   check(E.costTune(sc.type, tEv({ status: "unsupported", value: 0.75 })).k === 1 && E.costTune(sc.type, tEv({ status: "proxy", value: 0.3 })).k === 1, "unsupported or implausible: no tuning");
   const mineCost = Object.assign({}, sc, { ov: Object.assign({}, sc.ov, { cost: 300 }) });
   check(E.assumptions(mineCost, tOn).cost === 300, "a reader's own building cost wins over the tuning");

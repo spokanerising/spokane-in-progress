@@ -292,9 +292,14 @@
   // Costs tuned to what got built (performance.py's backtest; Anthony, Dec 14): Spokane has no public survey of
   // building, design, or operating costs, so for each size group one factor scales all three until the median
   // project that went ahead breaks even.
+  // Homes for sale are their own group (issue 381 follow-up): the factor for rentals also covers what the pro forma
+  // gets wrong about rents, and carried over to sales it made townhomes for sale look 40-50 points too profitable.
+  // Until enough for-sale projects have gone ahead to tune them, they keep the untuned cost, at which those that
+  // went ahead about break even.
   const COST_EV = { tri: "small", four: "small", town: "small", walk: "large", pod: "large", mid: "large", high: "large" };
-  function costTune(type, ctx) {
-    const k = COST_EV[type], it = k && ctx.snap.ev && ctx.snap.ev[`tune.cost.${k}`];
+  const costGroup = (type, tenure) => (tenure === "sell" ? "sell" : COST_EV[type]);
+  function costTune(type, ctx, tenure) {
+    const k = costGroup(type, tenure), it = k && ctx.snap.ev && ctx.snap.ev[`tune.cost.${k}`];
     return it && (it.status === "proxy" || it.status === "observed") && it.value >= 0.5 && it.value <= 1.2 ? { k: it.value, id: `tune.cost.${k}`, n: it.n } : { k: 1, id: null };
   }
   const tuned = (a, k) => ({ cost: a.cost * k, soft: a.soft * k, opScale: (a.opScale ?? 1) * k });
@@ -371,7 +376,7 @@
 
   function defaults(sc, ctx) {
     const D = ctx.snap.D, P = ctx.site.P, t = typeOf(ctx, sc.type), u = sc.units, d = D.defaults, r = D.rates, R = ctx.snap.rents;
-    const B = ctx.site.B, I = D.improved, mode = ctx.site.mode, kT = costTune(sc.type, ctx).k;
+    const B = ctx.site.B, I = D.improved, mode = ctx.site.mode, kT = costTune(sc.type, ctx, sc.tenure).k;
     const lot = B && I ? (() => {
       const keep = mode === "keep", oldRent = (ctx.snap.market && ctx.snap.market.city && ctx.snap.market.city.rent) || I.oldRent;
       return { land: propertyPrice(ctx), closeRate: mode === "own" ? 0 : I.closing,
@@ -1188,7 +1193,7 @@
     out.resilience = { s: s.bad.profit >= 0 ? "pass" : s.bad.margin >= -near ? "condition" : "fail", bad: s.bad.margin,
       why: s.bad.profit >= 0 ? "still makes money if things go badly" : s.bad.margin >= -near ? "about breaks even if things go badly" : "loses money if things go badly" };
     const ev = sc.tenure === "rent" ? b.evidenceKind : b.evidence != null ? "sales" : null;
-    return Object.assign(out, { evidence: ev, tuned: costTune(sc.type, ctx).id });
+    return Object.assign(out, { evidence: ev, tuned: costTune(sc.type, ctx, sc.tenure).id });
   }
   // Scores a candidate once (by its whole scenario) into `out`, after the program and lock checks. Shared by the quick
   // search and Explore more designs, so a design scores the same in both.
@@ -1385,9 +1390,10 @@
     out.sort((x, y) => (!!x.short - !!y.short) || (!!x.cond - !!y.cond) || y.margin - x.margin);
     const ok = out.filter((o) => !o.short && !o.cond);
     // The tradeoff between homes and margin: designs no other eligible one beats on both (ties go to the first found).
+    // Only designs that suit local demand, as the pick's, so no row shows more profit than "Best explored".
     const frontier = [];
     let top = -Infinity;
-    for (const o of ok.slice().sort((x, y) => y.units - x.units || y.margin - x.margin)) if (o.margin > top) { frontier.push(o); top = o.margin; }
+    for (const o of ok.slice().sort((x, y) => y.units - x.units || y.margin - x.margin)) if (o.margin > top && !demand(o.scenario, ctx).miss) { frontier.push(o); top = o.margin; }
     const PK = pick(ok, ctx);   // demand-aware, as the quick search's pick (issue 381)
     return { list: out, best: PK ? PK.best : null, quickBest: (pick(quick, ctx) || {}).best || null, frontier: frontier.reverse(), goal,
       counts: { layouts: new Set(out.map(physKey)).size, priced: out.length, eligible: ok.length, hits: new Set(ok.filter((o) => o.margin >= goal).map(physKey)).size, types: types.length } };
@@ -1637,7 +1643,7 @@
     return Object.assign(base, { lo, hi, says: allin < lo * 0.85 ? "below" : allin > hi * 1.15 ? "above" : "near" });
   }
 
-  const E = { LAYOUTS, accessible, parkLayouts, fit, withFit, limitsOn, tenantUtil, explore, physKey, EXPLORE, costCheck, measured, MEASURED, demand, renterBeds, localMix, fitList, UKIND, unc, swings, scenario, draws, simulate, simStart, simRun, simEnd, order, rank, levyOf, assess, LEVEL, hasProg: has, mix, groups, newRatio, costTune, tuned, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, zipRent, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
+  const E = { LAYOUTS, accessible, parkLayouts, fit, withFit, limitsOn, tenantUtil, explore, physKey, EXPLORE, costCheck, measured, MEASURED, demand, renterBeds, localMix, fitList, UKIND, unc, swings, scenario, draws, simulate, simStart, simRun, simEnd, order, rank, levyOf, assess, LEVEL, hasProg: has, mix, groups, newRatio, costTune, costGroup, tuned, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, zipRent, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
   if (typeof module !== "undefined" && module.exports) module.exports = E;
   else root.ProFormaEngine = E;
 })(this);

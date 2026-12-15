@@ -560,3 +560,9 @@
 .pf__dmi.is-miss { color: var(--verdict-bad); }
 .pf__aside { margin: 0 0 12px; padding: 12px 16px; background: var(--paper-2); border-left: 3px solid var(--muted); font-size: var(--fs-sm); color: var(--ink-2); }
 @media (max-width: 520px) { .pf__dm li { grid-template-columns: 16px 1fr; } .pf__dm li > span:last-child { grid-column: 2; } }
+
+/* Phone and accessibility checks (issue 329, step 7): muted text on a verdict's tint meets 4.5:1; a table's link stays on one line;
+   the panel takes focus when a pressed button isn't drawn again, without a ring (it isn't a control) */
+.pf__verdict .pf__vk span, .pf__verdict .pf__rgl { color: var(--ink-2); }
+.pf__mlt td:last-child { white-space: nowrap; }
+.pf:focus { outline: none; }
