@@ -44,6 +44,7 @@ say(f"## SEPA checklists in the Internet Archive ({len(housing)} housing of {len
 import sys  # noqa: E402
 sys.path.insert(0, ".")
 import tempfile  # noqa: E402
+import time  # noqa: E402
 
 import sepa  # noqa: E402
 
@@ -54,7 +55,11 @@ for rec, url in sorted(housing.items()):
     snap = ((json.loads(body or b"{}").get("archived_snapshots") or {}).get("closest") or {}) if st == 200 else {}
     if not snap.get("available"):
         continue
-    st, pdf = get(f"https://web.archive.org/web/{snap['timestamp']}id_/{url}", limit=60_000_000)
+    for wait in (0, 30, 60, 120):   # the Archive refuses bursts: pace and retry
+        time.sleep(wait or 8)
+        st, pdf = get(f"https://web.archive.org/web/{snap['timestamp']}id_/{url}", limit=60_000_000)
+        if st == 200:
+            break
     if st != 200 or not pdf.startswith(b"%PDF"):
         say(f"- {rec}: fetch {st}, {len(pdf):,} bytes")
         continue
@@ -67,6 +72,13 @@ for rec, url in sorted(housing.items()):
         except Exception as e:  # noqa: BLE001 - report and go on
             say(f"- {rec}: unreadable ({e})")
             continue
+    def near(pat, n):
+        m = re.search(pat, text, re.I)
+        return text[m.end():m.end() + n] if m else ""
+    say(f"### {rec} {url.rsplit('/', 2)[-2]}")
+    say("DESC: " + near(r"complete description of your proposal", 700))
+    say("UNITS: " + near(r"how many units would be provided", 350))
+    say("PARK: " + near(r"how many additional parking spaces", 300))
     ans = sepa.answers_from_text(text)
     row = {"record": rec, **{k: found.get(k) for k in ("name", "units", "unitMix", "parking", "stories", "method")},
            "housing": (ans.get("housing") or "")[:300], "park": (ans.get("parking") or "")[:300],
@@ -100,8 +112,39 @@ try:
             a["beds"][b] += w
             a["cars"][v] += w
             a["n"] += 1
+    st2, b2 = get("https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/PUMA_TAD_TAZ_UGA_ZCTA/MapServer?f=json")
+    lay = [x for x in json.loads(b2 or b"{}").get("layers", []) if "Microdata" in x.get("name", "")]
+    say(f"TIGERweb PUMA layers: {[(x['id'], x['name']) for x in lay]}")
+    spokane = set()
+    for x in lay[:2]:
+        st3, b3 = get(f"https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/PUMA_TAD_TAZ_UGA_ZCTA/MapServer/{x['id']}/query?"
+                      + urllib.parse.urlencode({"geometry": "-117.53,47.58,-117.30,47.76", "geometryType": "esriGeometryEnvelope",
+                                                "inSR": 4326, "spatialRel": "esriSpatialRelIntersects", "outFields": "*", "returnGeometry": "false", "f": "json"}))
+        for ft in json.loads(b3 or b"{}").get("features", []):
+            a = ft["attributes"]
+            say(f"  {x['name']}: {a.get('PUMA') or a.get('PUMA20') or a.get('BASENAME')} {a.get('NAME')}")
+            code = str(a.get("PUMA") or a.get("PUMA20") or "")
+            if code:
+                spokane.add(code[-5:])
+    say(f"Spokane PUMAs: {sorted(spokane)}")
+    agg = {}
+    for r in data[1:]:
+        d = dict(zip(h, r))
+        puma, w = d.get("public use microdata area") or d.get("PUMA"), int(d["WGTP"] or 0)
+        if puma not in spokane:
+            continue
+        new = (d["YRBLT"] or "0").isdigit() and int(d["YRBLT"]) >= 2010
+        big = d["BLD"] in ("06", "07", "08", "09", "6", "7", "8", "9")
+        for g in ("all", "5+ built 2010+" if (new and big) else None, "2-4 built 2010+" if new and d["BLD"] in ("04", "05", "4", "5") else None):
+            if not g:
+                continue
+            a = agg.setdefault(g, {"beds": [0] * 6, "cars": [0] * 7, "n": 0})
+            b, v = min(5, int(d["BDSP"] or 0)), min(6, int(d["VEH"] or 0))
+            a["beds"][b] += w
+            a["cars"][v] += w
+            a["n"] += 1
     pumas = sorted({dict(zip(h, r)).get("public use microdata area") for r in data[1:]} - {None})
-    say(f"PUMAs 105xx: {[p for p in pumas if p.startswith('105')]}")
+    say(f"PUMAs: {pumas}")
     for g, a in agg.items():
         say(f"- {g}: records {a['n']}, bedrooms 0..5+ {a['beds']}, vehicles 0..6+ {a['cars']}")
 except Exception as e:  # noqa: BLE001
