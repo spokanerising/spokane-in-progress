@@ -29,24 +29,24 @@
     }
    },
    "market": {
-    "outscores": 0.396,
+    "outscores": 0.417,
     "stalled": {
      "condition": 8,
      "fail": 9,
      "pass": 26
     },
     "went": {
-     "condition": 7,
+     "condition": 6,
      "fail": 5,
-     "pass": 7
+     "pass": 8
     }
    },
    "resilience": {
-    "outscores": 0.4,
+    "outscores": 0.395,
     "stalled": {
-     "condition": 5,
+     "condition": 4,
      "fail": 18,
-     "pass": 20
+     "pass": 21
     },
     "went": {
      "condition": 1,
@@ -55,11 +55,11 @@
     }
    },
    "return": {
-    "outscores": 0.395,
+    "outscores": 0.383,
     "stalled": {
      "condition": 4,
-     "fail": 18,
-     "pass": 21
+     "fail": 17,
+     "pass": 22
     },
     "went": {
      "condition": 1,
@@ -82,20 +82,20 @@
     "today": 2
    }
   },
-  "outscores": 0.364,
+  "outscores": 0.359,
   "permits": {
    "checks": {
     "financing": {
-     "outscores": 0.547,
+     "outscores": 0.561,
      "stalled": {
       "condition": 5,
       "fail": 3,
       "pass": 8
      },
      "went": {
-      "condition": 13,
+      "condition": 11,
       "fail": 9,
-      "pass": 33
+      "pass": 35
      }
     },
     "fit": {
@@ -112,11 +112,11 @@
      }
     },
     "market": {
-     "outscores": 0.618,
+     "outscores": 0.593,
      "stalled": {
-      "condition": 8,
+      "condition": 7,
       "fail": 5,
-      "pass": 3
+      "pass": 4
      },
      "went": {
       "condition": 20,
@@ -162,13 +162,13 @@
      "filing": 71
     }
    },
-   "outscores": 0.592,
+   "outscores": 0.591,
    "projects": 78,
    "resized": 20,
    "scored": 71,
    "skipped": 7,
    "stalled": {
-    "medianMargin": -0.53,
+    "medianMargin": -0.544,
     "n": 16,
     "verdicts": {
      "below": 16
@@ -177,16 +177,16 @@
    "thin": true,
    "tuned": {
     "stalled": {
-     "medianMargin": -0.072,
+     "medianMargin": -0.079,
      "n": 16
     },
     "went": {
-     "medianMargin": -0.001,
+     "medianMargin": -0.005,
      "n": 55
     }
    },
    "went": {
-    "medianMargin": -0.479,
+    "medianMargin": -0.495,
     "n": 55,
     "verdicts": {
      "below": 55
@@ -207,8 +207,8 @@
     "filed": "2025-04-07",
     "group": "went",
     "id": "city-b2505565bldc",
-    "margin": -0.479,
-    "tuned": -0.054,
+    "margin": -0.495,
+    "tuned": -0.056,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -224,8 +224,8 @@
     "filed": "2024-09-16",
     "group": "went",
     "id": "city-b2503883elec",
-    "margin": -0.309,
-    "tuned": 0.326,
+    "margin": -0.332,
+    "tuned": 0.334,
     "type": "walk",
     "units": 36,
     "verdict": "below"
@@ -241,8 +241,8 @@
     "filed": "2025-06-03",
     "group": "stalled",
     "id": "city-b25m0055pdev",
-    "margin": -0.713,
-    "tuned": -0.378,
+    "margin": -0.727,
+    "tuned": -0.376,
     "type": "pod",
     "units": 38,
     "verdict": "below"
@@ -258,8 +258,8 @@
     "filed": "2025-05-30",
     "group": "stalled",
     "id": "city-b25m0052pdev",
-    "margin": -0.1,
-    "tuned": 0.744,
+    "margin": -0.126,
+    "tuned": 0.76,
     "type": "walk",
     "units": 46,
     "verdict": "below"
@@ -268,7 +268,7 @@
     "checks": {
      "financing": "pass",
      "fit": "condition",
-     "market": "condition",
+     "market": "pass",
      "resilience": "pass",
      "return": "pass"
     },
@@ -276,7 +276,7 @@
     "group": "went",
     "id": "city-b25m0112pdev",
     "margin": 0.089,
-    "tuned": 0.677,
+    "tuned": 0.696,
     "type": "town",
     "units": 4,
     "verdict": "below"
@@ -292,7 +292,7 @@
     "filed": "2024-01-17",
     "group": "went",
     "id": "city-b2400924bldc",
-    "margin": -0.503,
+    "margin": -0.527,
     "tuned": -0.001,
     "type": "walk",
     "units": 60,
@@ -309,8 +309,8 @@
     "filed": null,
     "group": "went",
     "id": "p2p-308-w-5th-ave",
-    "margin": -0.599,
-    "tuned": -0.184,
+    "margin": -0.615,
+    "tuned": -0.179,
     "type": "pod",
     "units": 210,
     "verdict": "below"
@@ -326,8 +326,8 @@
     "filed": "2025-02-07",
     "group": "stalled",
     "id": "city-b25m0010pdev",
-    "margin": -0.187,
-    "tuned": 0.584,
+    "margin": -0.212,
+    "tuned": 0.597,
     "type": "walk",
     "units": 35,
     "verdict": "below"
@@ -343,8 +343,8 @@
     "filed": "2023-12-20",
     "group": "went",
     "id": "city-b2322189bldc",
-    "margin": -0.534,
-    "tuned": -0.041,
+    "margin": -0.557,
+    "tuned": -0.04,
     "type": "walk",
     "units": 24,
     "verdict": "below"
@@ -360,8 +360,8 @@
     "filed": "2025-03-25",
     "group": "stalled",
     "id": "city-b25m0033pdev",
-    "margin": -0.256,
-    "tuned": 0.447,
+    "margin": -0.278,
+    "tuned": 0.46,
     "type": "walk",
     "units": 17,
     "verdict": "below"
@@ -378,7 +378,7 @@
     "group": "stalled",
     "id": "city-b25m0026pdev",
     "margin": -0.071,
-    "tuned": 0.393,
+    "tuned": 0.408,
     "type": "town",
     "units": 2,
     "verdict": "below"
@@ -394,8 +394,8 @@
     "filed": "2025-03-06",
     "group": "stalled",
     "id": "city-b25m0021pdev",
-    "margin": -0.031,
-    "tuned": 0.858,
+    "margin": -0.057,
+    "tuned": 0.876,
     "type": "walk",
     "units": 60,
     "verdict": "below"
@@ -411,8 +411,8 @@
     "filed": "2026-03-31",
     "group": "went",
     "id": "city-b2604501bldc",
-    "margin": -0.083,
-    "tuned": 0.595,
+    "margin": -0.103,
+    "tuned": 0.607,
     "type": "walk",
     "units": 22,
     "verdict": "below"
@@ -429,7 +429,7 @@
     "group": "stalled",
     "id": "city-b25m0017pdev",
     "margin": 0.12,
-    "tuned": 0.697,
+    "tuned": 0.717,
     "type": "town",
     "units": 4,
     "verdict": "depends"
@@ -445,8 +445,8 @@
     "filed": "2025-09-12",
     "group": "went",
     "id": "city-b25m0094pdev",
-    "margin": -0.434,
-    "tuned": 0.132,
+    "margin": -0.456,
+    "tuned": 0.138,
     "type": "walk",
     "units": 20,
     "verdict": "below"
@@ -462,7 +462,7 @@
     "filed": "2024-02-21",
     "group": "stalled",
     "id": "city-b2402843bldc",
-    "margin": -0.569,
+    "margin": -0.591,
     "tuned": -0.118,
     "type": "walk",
     "units": 18,
@@ -479,8 +479,8 @@
     "filed": "2025-09-12",
     "group": "went",
     "id": "city-b2515401bldc",
-    "margin": -0.419,
-    "tuned": 0.045,
+    "margin": -0.435,
+    "tuned": 0.044,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -496,8 +496,8 @@
     "filed": "2025-01-14",
     "group": "stalled",
     "id": "city-b25m0002pdev",
-    "margin": -0.636,
-    "tuned": -0.24,
+    "margin": -0.654,
+    "tuned": -0.238,
     "type": "walk",
     "units": 9,
     "verdict": "below"
@@ -514,7 +514,7 @@
     "group": "stalled",
     "id": "city-b24m0152pdev",
     "margin": -0.044,
-    "tuned": 0.489,
+    "tuned": 0.507,
     "type": "town",
     "units": 12,
     "verdict": "below"
@@ -530,8 +530,8 @@
     "filed": "2025-07-25",
     "group": "went",
     "id": "city-b2608030elec",
-    "margin": -0.443,
-    "tuned": -0.042,
+    "margin": -0.457,
+    "tuned": -0.043,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -547,8 +547,8 @@
     "filed": "2024-11-26",
     "group": "stalled",
     "id": "city-b24m0146pdev",
-    "margin": -0.184,
-    "tuned": 0.605,
+    "margin": -0.21,
+    "tuned": 0.617,
     "type": "walk",
     "units": 60,
     "verdict": "below"
@@ -564,7 +564,7 @@
     "filed": "2024-11-25",
     "group": "stalled",
     "id": "city-b24m0145pdev",
-    "margin": -0.445,
+    "margin": -0.46,
     "tuned": 0.004,
     "type": "four",
     "units": 4,
@@ -581,8 +581,8 @@
     "filed": "2026-05-22",
     "group": "went",
     "id": "city-b2607616bldc",
-    "margin": -0.628,
-    "tuned": -0.219,
+    "margin": -0.647,
+    "tuned": -0.218,
     "type": "walk",
     "units": 9,
     "verdict": "below"
@@ -598,8 +598,8 @@
     "filed": "2025-09-25",
     "group": "went",
     "id": "city-b25m0096pdev",
-    "margin": -0.632,
-    "tuned": -0.285,
+    "margin": -0.65,
+    "tuned": -0.286,
     "type": "walk",
     "units": 12,
     "verdict": "below"
@@ -615,7 +615,7 @@
     "filed": "2026-05-14",
     "group": "went",
     "id": "city-b2607209bldr",
-    "margin": -0.42,
+    "margin": -0.435,
     "tuned": 0.042,
     "type": "four",
     "units": 4,
@@ -632,8 +632,8 @@
     "filed": "2024-11-12",
     "group": "stalled",
     "id": "city-b24m0137pdev",
-    "margin": -0.453,
-    "tuned": -0.028,
+    "margin": -0.468,
+    "tuned": -0.029,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -649,7 +649,7 @@
     "filed": "2024-03-25",
     "group": "stalled",
     "id": "city-b24m0036pdev",
-    "margin": -0.536,
+    "margin": -0.55,
     "tuned": -0.104,
     "type": "four",
     "units": 4,
@@ -661,13 +661,13 @@
      "fit": "pass",
      "market": "pass",
      "resilience": "fail",
-     "return": "fail"
+     "return": "condition"
     },
     "filed": "2024-10-16",
     "group": "stalled",
     "id": "city-b24m0128pdev",
-    "margin": -0.427,
-    "tuned": 0.096,
+    "margin": -0.444,
+    "tuned": 0.104,
     "type": "walk",
     "units": 8,
     "verdict": "below"
@@ -683,8 +683,8 @@
     "filed": "2024-10-16",
     "group": "stalled",
     "id": "city-b24m0129pdev",
-    "margin": -0.399,
-    "tuned": 0.081,
+    "margin": -0.414,
+    "tuned": 0.082,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -700,11 +700,11 @@
     "filed": "2024-10-08",
     "group": "stalled",
     "id": "city-b24m0122pdev",
-    "margin": 0.115,
-    "tuned": 1.073,
+    "margin": 0.091,
+    "tuned": 1.096,
     "type": "walk",
     "units": 30,
-    "verdict": "depends"
+    "verdict": "below"
    },
    {
     "checks": {
@@ -717,8 +717,8 @@
     "filed": "2024-08-23",
     "group": "stalled",
     "id": "city-b24m0105pdev",
-    "margin": -0.163,
-    "tuned": 0.567,
+    "margin": -0.187,
+    "tuned": 0.578,
     "type": "walk",
     "units": 60,
     "verdict": "below"
@@ -734,7 +734,7 @@
     "filed": "2024-08-06",
     "group": "stalled",
     "id": "city-b24m0096pdev",
-    "margin": -0.423,
+    "margin": -0.438,
     "tuned": 0.027,
     "type": "tri",
     "units": 3,
@@ -745,14 +745,14 @@
      "financing": "pass",
      "fit": "condition",
      "market": "pass",
-     "resilience": "condition",
-     "return": "condition"
+     "resilience": "pass",
+     "return": "pass"
     },
     "filed": "2024-07-31",
     "group": "stalled",
     "id": "city-b24m0094pdev",
     "margin": -0.251,
-    "tuned": 0.139,
+    "tuned": 0.152,
     "type": "town",
     "units": 5,
     "verdict": "below"
@@ -769,7 +769,7 @@
     "group": "stalled",
     "id": "city-b24m0087pdev",
     "margin": -0.279,
-    "tuned": 0.102,
+    "tuned": 0.115,
     "type": "town",
     "units": 4,
     "verdict": "below"
@@ -785,8 +785,8 @@
     "filed": "2025-07-10",
     "group": "went",
     "id": "city-b2511463bldr",
-    "margin": -0.23,
-    "tuned": 0.303,
+    "margin": -0.245,
+    "tuned": 0.306,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -803,7 +803,7 @@
     "group": "stalled",
     "id": "city-b24m0057pdev",
     "margin": -0.271,
-    "tuned": 0.121,
+    "tuned": 0.134,
     "type": "town",
     "units": 4,
     "verdict": "below"
@@ -819,8 +819,8 @@
     "filed": "2024-04-30",
     "group": "stalled",
     "id": "city-b24m0052pdev",
-    "margin": -0.505,
-    "tuned": -0.017,
+    "margin": -0.523,
+    "tuned": -0.011,
     "type": "walk",
     "units": 8,
     "verdict": "below"
@@ -836,8 +836,8 @@
     "filed": "2024-04-30",
     "group": "stalled",
     "id": "city-b24m0053pdev",
-    "margin": -0.231,
-    "tuned": 0.438,
+    "margin": -0.249,
+    "tuned": 0.453,
     "type": "walk",
     "units": 8,
     "verdict": "below"
@@ -853,8 +853,8 @@
     "filed": "2024-04-12",
     "group": "stalled",
     "id": "city-b24m0045pdev",
-    "margin": -0.357,
-    "tuned": 0.15,
+    "margin": -0.372,
+    "tuned": 0.152,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -870,8 +870,8 @@
     "filed": "2024-05-22",
     "group": "went",
     "id": "city-b24m0064pdev",
-    "margin": -0.605,
-    "tuned": -0.251,
+    "margin": -0.619,
+    "tuned": -0.253,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -887,8 +887,8 @@
     "filed": "2024-02-01",
     "group": "went",
     "id": "city-b24m0016pdev",
-    "margin": -0.53,
-    "tuned": -0.143,
+    "margin": -0.545,
+    "tuned": -0.145,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -905,7 +905,7 @@
     "group": "went",
     "id": "city-b2500228bldc",
     "margin": -0.077,
-    "tuned": 0.429,
+    "tuned": 0.446,
     "type": "town",
     "units": 6,
     "verdict": "below"
@@ -921,8 +921,8 @@
     "filed": "2024-01-12",
     "group": "stalled",
     "id": "city-b24m0008pdev",
-    "margin": -0.168,
-    "tuned": 0.516,
+    "margin": -0.19,
+    "tuned": 0.526,
     "type": "walk",
     "units": 60,
     "verdict": "below"
@@ -938,8 +938,8 @@
     "filed": "2024-01-03",
     "group": "stalled",
     "id": "city-b24m0003pdev",
-    "margin": -0.698,
-    "tuned": -0.347,
+    "margin": -0.714,
+    "tuned": -0.345,
     "type": "pod",
     "units": 105,
     "verdict": "below"
@@ -955,8 +955,8 @@
     "filed": "2022-09-23",
     "group": "went",
     "id": "city-b2404320bldc",
-    "margin": -0.748,
-    "tuned": -0.507,
+    "margin": -0.758,
+    "tuned": -0.51,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -972,8 +972,8 @@
     "filed": null,
     "group": "stalled",
     "id": "monthly-b23m0147pdev",
-    "margin": -0.378,
-    "tuned": 0.194,
+    "margin": -0.401,
+    "tuned": 0.199,
     "type": "walk",
     "units": 36,
     "verdict": "below"
@@ -989,8 +989,8 @@
     "filed": "2023-10-27",
     "group": "stalled",
     "id": "city-b23m0140pdev",
-    "margin": -0.164,
-    "tuned": 0.61,
+    "margin": -0.188,
+    "tuned": 0.623,
     "type": "walk",
     "units": 33,
     "verdict": "below"
@@ -1006,8 +1006,8 @@
     "filed": "2023-10-27",
     "group": "stalled",
     "id": "city-b23m0139pdev",
-    "margin": -0.244,
-    "tuned": 0.485,
+    "margin": -0.267,
+    "tuned": 0.497,
     "type": "walk",
     "units": 25,
     "verdict": "below"
@@ -1023,8 +1023,8 @@
     "filed": "2023-09-08",
     "group": "stalled",
     "id": "city-b23m0117pdev",
-    "margin": -0.67,
-    "tuned": -0.359,
+    "margin": -0.685,
+    "tuned": -0.363,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -1040,8 +1040,8 @@
     "filed": "2023-07-28",
     "group": "stalled",
     "id": "city-b23m0106pdev",
-    "margin": -0.327,
-    "tuned": 0.144,
+    "margin": -0.341,
+    "tuned": 0.146,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -1058,7 +1058,7 @@
     "group": "stalled",
     "id": "city-b23m0098pdev",
     "margin": -0.313,
-    "tuned": 0.054,
+    "tuned": 0.066,
     "type": "town",
     "units": 3,
     "verdict": "below"
@@ -1075,7 +1075,7 @@
     "group": "stalled",
     "id": "city-b23m0092pdev",
     "margin": -0.335,
-    "tuned": 0.021,
+    "tuned": 0.033,
     "type": "town",
     "units": 5,
     "verdict": "below"
@@ -1091,8 +1091,8 @@
     "filed": "2023-05-26",
     "group": "stalled",
     "id": "city-b23m0072pdev",
-    "margin": -0.231,
-    "tuned": 0.296,
+    "margin": -0.245,
+    "tuned": 0.299,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -1108,8 +1108,8 @@
     "filed": "2023-04-21",
     "group": "stalled",
     "id": "city-b23m0061pdev",
-    "margin": -0.177,
-    "tuned": 0.594,
+    "margin": -0.201,
+    "tuned": 0.608,
     "type": "walk",
     "units": 27,
     "verdict": "below"
@@ -1125,8 +1125,8 @@
     "filed": "2023-04-14",
     "group": "stalled",
     "id": "city-b23m0054pdev",
-    "margin": -0.376,
-    "tuned": 0.23,
+    "margin": -0.397,
+    "tuned": 0.24,
     "type": "walk",
     "units": 12,
     "verdict": "below"
@@ -1142,8 +1142,8 @@
     "filed": "2023-04-14",
     "group": "stalled",
     "id": "city-b23m0056pdev",
-    "margin": -0.245,
-    "tuned": 0.454,
+    "margin": -0.266,
+    "tuned": 0.468,
     "type": "walk",
     "units": 12,
     "verdict": "below"
@@ -1160,7 +1160,7 @@
     "group": "stalled",
     "id": "city-b23m0047pdev",
     "margin": -0.394,
-    "tuned": -0.121,
+    "tuned": -0.113,
     "type": "town",
     "units": 3,
     "verdict": "below"
@@ -1176,8 +1176,8 @@
     "filed": "2023-03-17",
     "group": "stalled",
     "id": "city-b23m0040pdev",
-    "margin": -0.542,
-    "tuned": -0.201,
+    "margin": -0.555,
+    "tuned": -0.203,
     "type": "four",
     "units": 4,
     "verdict": "below"
@@ -1193,8 +1193,8 @@
     "filed": "2023-02-17",
     "group": "stalled",
     "id": "city-b23m0026pdev",
-    "margin": -0.474,
-    "tuned": 0.09,
+    "margin": -0.5,
+    "tuned": 0.092,
     "type": "walk",
     "units": 46,
     "verdict": "below"
@@ -1210,8 +1210,8 @@
     "filed": "2022-11-04",
     "group": "stalled",
     "id": "city-b22m0123pdev",
-    "margin": -0.652,
-    "tuned": -0.266,
+    "margin": -0.667,
+    "tuned": -0.262,
     "type": "pod",
     "units": 85,
     "verdict": "below"
@@ -1227,8 +1227,8 @@
     "filed": "2024-04-15",
     "group": "went",
     "id": "city-b2406223bldc",
-    "margin": -0.309,
-    "tuned": 0.348,
+    "margin": -0.33,
+    "tuned": 0.359,
     "type": "walk",
     "units": 15,
     "verdict": "below"
@@ -1244,8 +1244,8 @@
     "filed": "2021-10-01",
     "group": "stalled",
     "id": "city-b21m0114pdev",
-    "margin": -0.23,
-    "tuned": 0.461,
+    "margin": -0.255,
+    "tuned": 0.47,
     "type": "walk",
     "units": 60,
     "verdict": "below"
@@ -1257,8 +1257,8 @@
    "medianMargin": -0.313,
    "n": 43,
    "verdicts": {
-    "below": 41,
-    "depends": 2
+    "below": 42,
+    "depends": 1
    }
   },
   "stalledAt": {
@@ -1268,23 +1268,23 @@
   "thin": true,
   "tune": {
    "large": {
-    "after": 0.0,
-    "before": -0.503,
-    "k": 0.612,
-    "limit": false,
+    "after": -0.001,
+    "before": -0.527,
+    "k": 0.6,
+    "limit": true,
     "n": 9
    },
    "small": {
     "after": 0.0,
-    "before": -0.432,
-    "k": 0.647,
+    "before": -0.446,
+    "k": 0.639,
     "limit": false,
     "n": 10
    }
   },
   "tuned": {
    "stalled": {
-    "medianMargin": 0.144,
+    "medianMargin": 0.152,
     "n": 43
    },
    "went": {
@@ -1293,7 +1293,7 @@
    }
   },
   "went": {
-   "medianMargin": -0.443,
+   "medianMargin": -0.457,
    "n": 19,
    "verdicts": {
     "below": 19

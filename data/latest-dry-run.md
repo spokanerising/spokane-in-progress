@@ -1,9 +1,26 @@
-# Latest: dry run (2026-12-14)
+# Latest: dry run (2026-12-15)
 
 What the Latest page (issue 242) would show for the last 30 days. Nothing on the site reads this yet.
 
-Watching since 2026-12-06. 38 posts.
+Watching since 2026-12-06. 55 posts.
 
+- 2026-12-14 (noticed) · homes · The city’s records now show two homes for 1611 N Adams St in West Central, up from one.
+- 2026-12-14 (noticed) · homes · The city’s records now show two homes for 1107 S Greene St in Lincoln Heights, up from one.
+- 2026-12-14 (noticed) · homes · The city’s records now show two homes for 1707 N Stone St in Chief Garry Park, up from one.
+- 2026-12-14 (noticed) · homes · The city’s records now show two homes for Minnehaha Park Homes in Minnehaha, up from one.
+- 2026-12-14 (noticed) · homes · The city’s records now show two homes for 1203 S Crestline St in Lincoln Heights, up from one.
+- 2026-12-14 (noticed) · homes · The city’s records now show two homes for 1404 N Lincoln St in Emerson/Garfield, up from one.
+- 2026-12-14 (noticed) · homes · The city’s records now show two homes for 4216 E 23rd Ave in Lincoln Heights, up from one.
+- 2026-12-14 (noticed) · homes · The city’s records now show two homes for Emanuel Unit Lot in Lincoln Heights, up from one.
+- 2026-12-14 (noticed) · homes · The city’s records now show two homes for 3986 S Trainor Rd in Grandview/Thorpe, up from one.
+- 2026-12-14 (noticed) · homes · The city’s records now show two homes for Courtland Avenue in Bemiss, up from one.
+- 2026-12-14 (noticed) · homes · The city’s records now show two homes for 1324 W Dalton Ave in Emerson/Garfield, up from one.
+- 2026-12-14 (noticed) · homes · The city’s records now show two homes for 6206 N Smith St in Hillyard, up from one.
+- 2026-12-14 (noticed) · homes · The city’s records now show two homes for 1215 E Christmas Tree Ln in Rockwood, up from one.
+- 2026-12-14 (noticed) · homes · The city’s records now show three homes for 2901 E Baldwin Ave in Chief Garry Park, up from two.
+- 2026-12-14 (noticed) · homes · The city’s records now show two homes for 1728 W Buckeye Ave in Emerson/Garfield, up from one.
+- 2026-12-14 (noticed) · homes · The city’s records now show two homes for 1729 W Grace Ave in Emerson/Garfield, up from one.
+- 2026-12-14 (noticed) · homes · The city’s records now show two homes for 15th Avenue in Lincoln Heights, up from one.
 - 2026-12-14 (noticed) · finished · Construction finished on Emanuel Unit Lot, one home in Lincoln Heights.
 - 2026-12-14 (noticed) · finished · Construction finished on 6206 N Smith St, one home in Hillyard.
 - 2026-12-13 (noticed) · finished · Construction finished on 2214 W Rowan Ave, two homes in Northwest.
