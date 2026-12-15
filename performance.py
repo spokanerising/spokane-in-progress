@@ -708,6 +708,10 @@ def node(name, payload, today, paths=None, timeout=600):
 #   howMuch   the share of random lots whose pick meets the benchmark: Spokane builds 3+ homes on a few dozen of its
 #             ~76,000 such lots a year, so an honest card says "pencils" about rarely;
 #   level     the median margin of the buildings that went up, as built: near the bar if costs and rents are right.
+# A random lot is scored as it stands, as the card shows it (buying what stands there); a built lot empty, since what
+# stood there before isn't recorded, so whereEmpty repeats "where" against random lots that stand empty.
+# Each score comes for two variants (step 2): "live", the card as it is today, and "measured", without the cost tune
+# and with the measured inputs in proforma/measured.json, so a change is judged before the card uses it.
 def built_lots(projects, cases):
     """The lots where 3+ homes went ahead, one per parcel: [{key, p, built, type, units}]."""
     tiles, out, seen = {}, [], set()
@@ -747,14 +751,16 @@ def auc(a, b):
     return round(sum((x > y) + 0.5 * (x == y) for x in a for y in b) / (len(a) * len(b)), 3) if a and b else None
 
 
-def scores(rows):
-    """The four scores from lottest.js's rows (see above)."""
-    done = [r for r in rows if "margin" in r]
+def scores(rows, v="live"):
+    """The scores for one variant of lottest.js's rows (see above). whereEmpty compares built lots only with random
+    lots that stand empty, since built lots are scored empty: what stood on them before isn't recorded."""
+    done = [dict(r[v], built=r["built"], type=r.get("type")) for r in rows if "margin" in (r.get(v) or {})]
     built, other = [r for r in done if r["built"]], [r for r in done if not r["built"]]
     share = lambda xs, f: round(sum(1 for x in xs if f(x)) / len(xs), 3) if xs else None   # noqa: E731
     own = [r["own"] for r in built if r.get("own") is not None]
-    return {"built": len(built), "random": len(other), "skipped": len(rows) - len(done),
+    return {"built": len(built), "random": len(other), "randomEmpty": sum(1 for r in other if r.get("empty")), "skipped": len(rows) - len(done),
             "where": auc([r["margin"] for r in built], [r["margin"] for r in other]),
+            "whereEmpty": auc([r["margin"] for r in built], [r["margin"] for r in other if r.get("empty")]),
             "what": share(built, lambda r: r["pick"] == r["type"]),
             "howMuch": share(other, lambda r: r["pass"]),
             "level": round(median(own), 3) if own else None,
@@ -764,18 +770,23 @@ def scores(rows):
             "builtTypes": dict(Counter(r["type"] for r in built))}
 
 
+VARIANTS = ("live", "measured")
+
+
 def lot_test(projects, cases, today, run_engine=None, folder=CAPACITY, every=LOT_EVERY):
-    """The lot test's scores and rows, or None without Node or lots."""
+    """The lot test's scores for each variant and the built lots' rows, or None without Node or lots."""
     built = built_lots(projects, cases)
     lots = built + random_lots({b["p"].get("id") for b in built}, every=every, folder=folder)
     if not built:
         return None
-    got = (run_engine or (lambda todo, d: node("lottest.js", {"lots": todo}, d, timeout=1500)))(lots, today)
+    got = (run_engine or (lambda todo, d: node("lottest.js", {"lots": todo, "variants": list(VARIANTS)}, d, timeout=2400)))(lots, today)
     if got is None:
         return None
-    rows = got.get("rows") or []
-    keep = ("key", "built", "type", "units", "pick", "pickUnits", "tenure", "margin", "pass", "own")
-    return dict(scores(rows), bar=got.get("bar"), rows=[{k: r[k] for k in keep if k in r} for r in rows if r["built"]])
+    rows, vs = got.get("rows") or [], got.get("variants") or list(VARIANTS)
+    keep = ("pick", "pickUnits", "tenure", "margin", "pass", "own")
+    return {"bar": got.get("bar"), "variants": {v: scores(rows, v) for v in vs},
+            "rows": [dict({k: r[k] for k in ("key", "type", "units")}, **{v: {k: r[v][k] for k in keep if k in r[v]} for v in vs if r.get(v)})
+                     for r in rows if r["built"]]}
 
 
 def tracked(projects):
@@ -868,8 +879,9 @@ def main(argv, projects=None, today=None):
         if got:
             cr.save_json(LOTS, {"version": 1, "asOf": (today or date.today()).isoformat(),
                                 "scores": {k: v for k, v in got.items() if k != "rows"}, "rows": got["rows"]})
-            print(f"lot test: {got['built']} built lots, {got['random']} random; where {got['where']}, what {got['what']},"
-                  f" howMuch {got['howMuch']}, level {got['level']}")
+            for v, sc in got["variants"].items():
+                print(f"lot test, {v}: {sc['built']} built lots, {sc['random']} random ({sc['randomEmpty']} empty); where {sc['where']}"
+                      f" (empty lots {sc['whereEmpty']}), what {sc['what']}, howMuch {sc['howMuch']}, level {sc['level']}")
         return
     if "--pick" in argv:   # monthly (market.yml): the pick scored against what was built; data/performance.json is the daily build's
         bt = (run(today, projects=projects, pick=True).get("backtest") or {})

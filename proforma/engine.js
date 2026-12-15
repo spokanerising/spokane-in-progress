@@ -418,7 +418,18 @@
       ...(D.plat && sc.type === "town" && sc.tenure === "sell" ? { platCost: D.plat.fees + D.plat.perLot * u, platMonths: D.plat.months } : {}),
       ...(D.condo ? { condoSetup: D.condo.setupFixed + D.condo.setupPerHome * u, enclosure: D.condo.enclosureFixed + D.condo.enclosurePerHome * u, quote: 0 } : {}),
     };
-    return withFit(o, sc, ctx);
+    return withFit(marketNow(D, sc, o), sc, ctx);
+  }
+  // Today's rental market where the data has it (issue 381, step 2; data "leaseUp"): the survey's vacancy is older
+  // buildings, full; a new building leases into the market as it is now, more vacant, at the citywide pace, and
+  // gives concessions (months of free rent) to fill. Without "leaseUp" nothing changes.
+  function marketNow(D, sc, o) {
+    const L = D.leaseUp;
+    if (!L || sc.tenure !== "rent") return o;
+    if (L.perMonth) o.lease = Math.min(24, Math.max(2, Math.ceil(sc.units / L.perMonth)));
+    if (L.vacancy) o.vac = Math.max(o.vac, L.vacancy);
+    o.concede = L.concession || 0;
+    return o;
   }
   // The demand fit (issue 381) on the base numbers: slower lease-up or sales, more vacancy, a lower rent or price.
   function withFit(o, sc, ctx) {
@@ -771,6 +782,7 @@
     const stax = T ? (p2p ? retailCost : hard + park) * (a.salesTax || 0) : 0;
     const bond = lihtc ? (land + hard + park + soft) * (a.bondCost || 0) : 0;   // tax-exempt bonds: issuer, lender, and agency fees
     const fees = a.tif + a.hookups + a.permits + legal + mfteFee + stax + bond + (p2p ? a.p2pFees || 0 : 0);
+    const concessions = rent ? units * a.rentHome * (a.concede || 0) : 0;   // free months to fill a new building (leaseUp)
     const holdYrs = Math.max(1, Math.round(a.hold));
     const mfteYrs = m12 ? 12 : m8 ? 8 : 0;
     // Set-asides are whole homes: MFTE rounds up, and Parking 2 People needs at least two. With both, a home may
@@ -789,13 +801,14 @@
     const closing = B ? land * (a.closeRate || 0) : 0, lostRent = B ? homesNow * (a.oldRent || 0) * (a.empty || 0) : 0;
     const clear = B ? closing + (a.demo || 0) + (a.abate || 0) + (a.reloc || 0) + lostRent : 0;
     const kept = B && mode === "keep" ? Math.max(0, homesNow * ((a.oldRent || 0) * 12 * (1 - a.vac) - a.opex)) / (a.cap + a.tax) : 0;
-    const budget = land + clear + hard + park + soft + fees;
+    const budget = land + clear + hard + park + soft + fees + concessions;
     const done = P0 + C, months = done + L + (rent ? holdYrs * 12 : 0);
     const spend = new Array(months + 1).fill(0);
     spend[0] += land + closing;
     spend[P0] += clear - closing;   // the building comes down at the end of planning
     for (let m = 1; m <= P0; m++) spend[m] += soft * 0.4 / P0;
     for (let m = P0 + 1; m <= done; m++) spend[m] += (hard + park + soft * 0.6 + fees) / C;
+    if (concessions) spend[Math.min(months, done + 1)] += concessions;
     const eqNeed = budget * (1 - a.ltc);
     let noiEx = 0, noiFull = 0, value = 0, sales = 0, credits = 0, ops = null, refi = null;
     if (rent) {
@@ -866,7 +879,7 @@
     // gap: for tax-credit deals, the public money it would take to break even.
     const back = flows.reduce((s, f, i) => s + (f > 0 || i > done + L ? f : 0), 0);
     return {
-      t, a, rent, units, gfa, used: gfa / (ctx.site.P.floorAreaSqFt || 1), hard, build, site, park, pk, wa, legal, stax, bond, retail: rg ? { sqft: Math.round(rl), gross: Math.round(rg), cost: retailCost, noi: rnoi, value: rvalue } : null, lots: !!lots, clear, closing, lostRent, kept, cash, setAside: Math.round(afford * units), setAsideBoth: m12 && p2p ? Math.round(both * units) : 0, rentAvg: rentHome, exFrom, soft, fees, land, interest, holding, tdc, value, sales, credits, worth,
+      t, a, rent, units, gfa, used: gfa / (ctx.site.P.floorAreaSqFt || 1), hard, build, site, park, pk, wa, legal, stax, bond, retail: rg ? { sqft: Math.round(rl), gross: Math.round(rg), cost: retailCost, noi: rnoi, value: rvalue } : null, lots: !!lots, clear, closing, lostRent, kept, cash, setAside: Math.round(afford * units), setAsideBoth: m12 && p2p ? Math.round(both * units) : 0, rentAvg: rentHome, exFrom, soft, fees, concessions, land, interest, holding, tdc, value, sales, credits, worth,
       noi: mfteYrs ? noiEx : noiFull, profit, gap: lihtc && profit < 0 ? -profit : 0, margin: profit / tdc, yoc: (mfteYrs ? noiEx : noiFull) / tdc,
       P0, C, L, holdYrs, eqIn, back, mult: back / eqIn, irr: irr(flows), peakLoan, short, ops, refi,
     };
