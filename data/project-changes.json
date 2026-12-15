@@ -4074,6 +4074,10 @@
   ],
   "plat-queen-avenue": [
    [
+    "2026-12-15",
+    "Building permit issued (B2615418BLDR)"
+   ],
+   [
     "2026-12-14",
     "Added to the map"
    ],
@@ -7044,7 +7048,7 @@
   "plat-queen-avenue": {
    "permits": {
     "B2607455BLDR": "Issued",
-    "B2615418BLDR": "Plan Review"
+    "B2615418BLDR": "Issued"
    },
    "status": "Under Construction",
    "units": 2

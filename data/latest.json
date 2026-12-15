@@ -25,6 +25,20 @@
  ],
  "posts": [
   {
+   "context": "Issued 6 months after its first permit was filed.",
+   "date": "2026-12-15",
+   "detected": true,
+   "homes": 2,
+   "id": "issued:plat-queen-avenue:2026-12-15",
+   "kind": "issued",
+   "name": "Queen Avenue",
+   "neighborhood": "Northwest",
+   "project": "plat-queen-avenue",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Building permit issued for Queen Avenue, two homes in Northwest."
+  },
+  {
    "context": "The map and its totals now use the new number.",
    "date": "2026-12-14",
    "detected": true,
@@ -4032,6 +4046,12 @@
    "neighborhood": "Chief Garry Park",
    "stage": "Applied"
   },
+  "plat-queen-avenue": {
+   "homes": 2,
+   "name": "Queen Avenue",
+   "neighborhood": "Northwest",
+   "stage": "Under Construction"
+  },
   "plat-rowan-and-cochran-unit-lot": {
    "homes": 2,
    "name": "Rowan and Cochran Unit Lot",
@@ -4076,7 +4096,7 @@
   "filed": 12,
   "finished": 60,
   "from": "2026-11-18",
-  "permitted": 23,
+  "permitted": 25,
   "proposals": 3,
   "stories": 3
  },
@@ -4133,7 +4153,7 @@
   ],
   "finished": 10,
   "from": "2026-12-09",
-  "permitted": 14,
+  "permitted": 16,
   "proposals": 0,
   "sentence": "November’s 52 homes filed is below the monthly average of 94 since January.",
   "to": "2026-12-15"

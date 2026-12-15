@@ -2,6 +2,19 @@
  "held": [],
  "log": [
   {
+   "date": "2026-12-15",
+   "detected": true,
+   "homes": 2,
+   "id": "issued:plat-queen-avenue:2026-12-15",
+   "kind": "issued",
+   "name": "Queen Avenue",
+   "neighborhood": "Northwest",
+   "project": "plat-queen-avenue",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Building permit issued for Queen Avenue, two homes in Northwest."
+  },
+  {
    "date": "2026-12-14",
    "detected": true,
    "from": 1,
@@ -3304,7 +3317,7 @@
    "docs": [],
    "permits": {
     "B2607455BLDR": "Issued",
-    "B2615418BLDR": "Plan Review"
+    "B2615418BLDR": "Issued"
    },
    "stalledFrom": "",
    "status": "Under Construction",
