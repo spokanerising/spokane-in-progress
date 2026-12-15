@@ -7,8 +7,10 @@ allow, as stacked blocks the capacity page can draw in 3D:
   1. Each lot edge is a front, rear, side or street side: step two metres
      out from its middle; if that lands in another parcel the edge is
      interior (and we note the neighbour's zone), otherwise it faces a street.
-  2. Each edge is pushed in by its setback (a half-plane clip, exact for
-     convex lots, close for the rest).
+  2. Each edge is pushed in by its setback: a half-plane clip on a convex
+     lot; on any other shape the lot is cut into convex pieces and each edge
+     takes away only the strip within its setback (an edge's whole half-plane
+     would cut across the far side of an L- or U-shaped lot).
   3. Floor by floor, the footprint shrinks where the code says so: the R1/R2
      angled side plane (25 ft, then 2 up for 1 in) and the step-down near
      R1/R2 lots (RMF/RHD, commercial, centres, industrial).
@@ -27,6 +29,7 @@ A monthly workflow (.github/workflows/capacity.yml) runs it and commits the tile
     python3 capacity.py                         # the whole city
     python3 capacity.py -117.394 47.645 -117.386 47.649   # one area (lng/lat box)
 """
+import bisect
 import json
 import math
 import os
@@ -141,6 +144,171 @@ def clip(ring, a, n, d):
 def bbox(ring):
     xs, ys = [p[0] for p in ring], [p[1] for p in ring]
     return (min(xs), min(ys), max(xs), max(ys))
+
+
+def _turn(o, a, b):
+    return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+
+
+def tidy(ring, tol=0.005):
+    """Drop repeated points and points on a straight line (tol: metres off the line)."""
+    pts = [p for i, p in enumerate(ring) if math.dist(p, ring[i - 1]) > 1e-6]
+    changed = True
+    while changed and len(pts) > 3:
+        changed = False
+        for i in range(len(pts)):
+            a, p, b = pts[i - 1], pts[i], pts[(i + 1) % len(pts)]
+            L = math.dist(a, b)
+            if L < 1e-9 or abs(_turn(a, p, b)) / L < tol:
+                del pts[i]
+                changed = True
+                break
+    return pts
+
+
+def convex(ring):
+    n = len(ring)
+    return all(_turn(ring[i - 1], ring[i], ring[(i + 1) % n]) >= -1e-9 for i in range(n))
+
+
+def convex_parts(ring):
+    """A counter-clockwise ring cut into convex pieces: ear clipping, then
+    neighbouring triangles joined back while the join stays convex."""
+    ring = tidy(ring)
+    if len(ring) < 3 or convex(ring):
+        return [ring] if len(ring) >= 3 else []
+    idx, tris = list(range(len(ring))), []
+    while len(idx) > 3:
+        n = len(idx)
+        for k in range(n):
+            i, j, m = idx[k - 1], idx[k], idx[(k + 1) % n]
+            a, b, c = ring[i], ring[j], ring[m]
+            if _turn(a, b, c) <= 1e-12:
+                continue
+            if any(_turn(a, b, ring[q]) >= 0 and _turn(b, c, ring[q]) >= 0 and _turn(c, a, ring[q]) >= 0
+                   for q in idx if q not in (i, j, m) and ring[q] not in (a, b, c)):
+                continue
+            tris.append([i, j, m])
+            del idx[k]
+            break
+        else:                          # no ear (a self-touching ring): cut the flattest corner
+            k = min(range(n), key=lambda k: abs(_turn(ring[idx[k - 1]], ring[idx[k]], ring[idx[(k + 1) % n]])))
+            del idx[k]
+    tris.append(idx)
+    parts = [t for t in tris if area([ring[q] for q in t]) > 1e-9]
+    joined = True
+    while joined:                      # Hertel-Mehlhorn: drop a shared diagonal when the join is convex
+        joined = False
+        for x in range(len(parts)):
+            for y in range(x + 1, len(parts)):
+                P, Q = parts[x], parts[y]
+                for i in range(len(P)):
+                    u, v = P[i], P[(i + 1) % len(P)]
+                    if v in Q and Q[(Q.index(v) + 1) % len(Q)] == u:
+                        j = Q.index(u)
+                        merged = P[:i + 1] + [Q[(j + k) % len(Q)] for k in range(1, len(Q) - 1)] + P[i + 1:]
+                        if convex([ring[q] for q in merged]):
+                            parts[x] = merged
+                            del parts[y]
+                            joined = True
+                            break
+                if joined:
+                    break
+            if joined:
+                break
+    return [[ring[q] for q in p] for p in parts]
+
+
+def strip(a, b, nin, d, arc=3):
+    """Everything on the inner side of edge a-b within d of it (a half stadium), as a convex ring."""
+    L = math.dist(a, b)
+    u = ((b[0] - a[0]) / L, (b[1] - a[1]) / L)
+    pts = []
+    for k in range(arc + 1):          # round the far corners: quarter circles at a and at b
+        t = math.pi / 2 * k / arc
+        pts.append((a[0] + d * (-u[0] * math.cos(t) + nin[0] * math.sin(t)), a[1] + d * (-u[1] * math.cos(t) + nin[1] * math.sin(t))))
+    for k in range(arc + 1):
+        t = math.pi / 2 * k / arc
+        pts.append((b[0] + d * (nin[0] * math.cos(t) + u[0] * math.sin(t)), b[1] + d * (nin[1] * math.cos(t) + u[1] * math.sin(t))))
+    return ccw(pts)
+
+
+def minus(parts, cut):
+    """Convex pieces less one convex ring: still convex pieces."""
+    cb, out = bbox(cut), []
+    for P in parts:
+        pb = bbox(P)
+        if pb[0] >= cb[2] or pb[2] <= cb[0] or pb[1] >= cb[3] or pb[3] <= cb[1]:
+            out.append(P)
+            continue
+        rest = P
+        for i in range(len(cut)):
+            if not rest:
+                break
+            a, b = cut[i], cut[(i + 1) % len(cut)]
+            L = math.dist(a, b)
+            if L < 1e-9:
+                continue
+            nin = (-(b[1] - a[1]) / L, (b[0] - a[0]) / L)
+            outside = clip(rest, a, (-nin[0], -nin[1]), 0)
+            if outside:
+                out.append(outside)
+            rest = clip(rest, a, nin, 0)
+    return out
+
+
+def outline(parts):
+    """Convex pieces that touch along edges -> the outer rings of their union."""
+    key = lambda p: (round(p[0], 3), round(p[1], 3))   # noqa: E731
+    pts = {key(p): p for P in parts for p in P}
+
+    def tally(segs):
+        count = {}
+        for s, e in segs:
+            if s != e:
+                count[(s, e)] = count.get((s, e), 0) + 1
+        for (s, e) in list(count):
+            if (e, s) in count and (s, e) in count:
+                n = min(count[(s, e)], count[(e, s)])
+                for k in ((s, e), (e, s)):
+                    count[k] -= n
+                    if not count[k]:
+                        del count[k]
+        return [k for k, n in count.items() for _ in range(n)]
+
+    left = tally((key(P[i]), key(P[(i + 1) % len(P)])) for P in parts for i in range(len(P)))
+    ends = sorted({k for s in left for k in s})   # an edge one piece shares with two: split it where they meet
+    xs = [pts[k][0] for k in ends]
+    split = []
+    for ka, kb in left:
+        a, b = pts[ka], pts[kb]
+        L = math.dist(a, b)
+        lo, hi = bisect.bisect_left(xs, min(a[0], b[0]) - 0.01), bisect.bisect_right(xs, max(a[0], b[0]) + 0.01)
+        y0, y1 = min(a[1], b[1]) - 0.01, max(a[1], b[1]) + 0.01
+        on = sorted((((q[0] - a[0]) * (b[0] - a[0]) + (q[1] - a[1]) * (b[1] - a[1])) / L / L, k)
+                    for k in ends[lo:hi] if k not in (ka, kb) for q in [pts[k]]
+                    if y0 <= q[1] <= y1 and abs(_turn(a, b, q)) / L < 0.005)
+        chain = [ka] + [k for t, k in on if 1e-6 < t < 1 - 1e-6] + [kb]
+        split += zip(chain, chain[1:])
+    edges_ = {}
+    for s, e in tally(split):
+        edges_.setdefault(s, []).append(e)
+    rings = []
+    while edges_:
+        s = next(iter(edges_))
+        ring, cur = [], s
+        while cur in edges_:
+            ring.append(pts[cur])
+            nxt = edges_[cur].pop()
+            if not edges_[cur]:
+                del edges_[cur]
+            cur = nxt
+            if cur == s:
+                break
+        ring = tidy(ring)
+        if len(ring) >= 3 and area(ring) > 0.01:
+            rings.append(ring)
+    return rings
 
 
 class Grid:
@@ -263,11 +431,38 @@ def envelope(lot, grid, rules, data, bonus=False):
         return None
     front = next(e for e in E if e["kind"] == "front")
     narrow = front["len"] / FT <= rules.get("narrowLotFt", 0) + 0.5
-    base = list(lot["ring"])
+    parts = convex_parts(lot["ring"])
+    exact = len(parts) == 1               # a convex lot: each setback is a half-plane clip
+
+    def push(parts, e, d):
+        """Keep what is at least d from edge e."""
+        if exact:
+            return [r for r in (clip(p, e["a"], e["nin"], d) for p in parts) if r]
+        a, n, L = e["a"], e["nin"], e["len"]
+        u = (n[1], -n[0])
+        out, rest = [], []
+        for p in parts:
+            off = [(q[0] - a[0]) * n[0] + (q[1] - a[1]) * n[1] for q in p]
+            if min(off) >= d or max(off) <= 0:             # clear of the strip
+                out.append(p)
+                continue
+            run = [(q[0] - a[0]) * u[0] + (q[1] - a[1]) * u[1] for q in p]
+            if min(off) >= -1e-6 and min(run) >= -1e-6 and max(run) <= L + 1e-6:   # beside the edge: the clip is exact
+                r = clip(p, a, n, d)
+                if r:
+                    out.append(r)
+            else:
+                rest.append(p)
+        return out + (minus(rest, strip(e["a"], e["b"], n, d)) if rest else [])
+
+    def size(parts):
+        return sum(area(p) for p in parts)
+
+    base = parts
     for e in E:
         e["setback"] = setback_ft(e, rules, narrow) * FT
         if e["setback"] > 0:
-            base = clip(base, e["a"], e["nin"], e["setback"])
+            base = push(base, e, e["setback"])
             if not base:
                 return {"flags": flags + ["setbacks leave no room to build"], "blocks": [], "floorAreaSqFt": 0,
                         "floors": 0, "lotSqFt": round(lot_sqm * SQFT)}
@@ -278,31 +473,31 @@ def envelope(lot, grid, rules, data, bonus=False):
         flags.append(f"no height limit; drawn at {len(tops)} floors")
     floors, stepped_in, stepped_down = [], False, False
     for top in tops:
-        ring = base
+        here = base
         if plane and top > plane["startFt"]:
             extra = (top - plane["startFt"]) * plane["run"] / plane["rise"] * FT
             for e in E:
-                if e["kind"] == "side" and ring:
-                    ring = clip(ring, e["a"], e["nin"], e["setback"] + extra)
+                if e["kind"] == "side" and here:
+                    here = push(here, e, e["setback"] + extra)
                     stepped_in = True
         if trans and t_edges and top > trans["startFt"]:
             need = (top - trans["startFt"]) * trans["run"] / trans["rise"] * FT
-            before = area(ring)
+            before = size(here)
             for a, nout in t_edges:
-                if ring:
-                    ring = clip(ring, a, nout, need)
-            stepped_down = stepped_down or not ring or area(ring) < before - 0.05
-        if not ring:
+                if here:
+                    here = [r for r in (clip(p, a, nout, need) for p in here) if r]
+            stepped_down = stepped_down or not here or size(here) < before - 0.05
+        if not here:
             break
-        floors.append((top, ring))
+        floors.append((top, here))
     if not floors:
         return {"flags": flags + ["no full floor fits"], "blocks": [], "floorAreaSqFt": 0, "floors": 0,
                 "lotSqFt": round(lot_sqm * SQFT)}
-    ground_sqm = area(floors[0][1])
+    ground_sqm = size(floors[0][1])
     cover = rules.get("coverageBonus") if bonus and rules.get("coverageBonus") else rules.get("coverage", 1)
     scale = min(1.0, cover * lot_sqm / ground_sqm) if ground_sqm else 0
-    total_sqm = sum(area(r) for _, r in floors) * scale
-    res_sqm = total_sqm - (area(floors[0][1]) * scale if rules.get("mixedUse") and len(floors) > 1 else 0)
+    total_sqm = sum(size(r) for _, r in floors) * scale
+    res_sqm = total_sqm - (size(floors[0][1]) * scale if rules.get("mixedUse") and len(floors) > 1 else 0)
     h = data["homes"]
     homes = None
     if rules.get("homes") == "limited":
@@ -312,10 +507,11 @@ def envelope(lot, grid, rules, data, bonus=False):
         homes = [int(net // h["largeUnitSqFt"]), int(net // h["smallUnitSqFt"])]
     # Merge floors with the same footprint into blocks to draw.
     blocks, bottom = [], 0.0
-    for i, (top, ring) in enumerate(floors):
+    for i, (top, here) in enumerate(floors):
         nxt = floors[i + 1][1] if i + 1 < len(floors) else None
-        if nxt is None or abs(area(nxt) - area(ring)) > 0.05:
-            blocks.append({"ring": ring, "base": round(bottom * FT, 2), "top": round(top * FT, 2)})
+        if nxt is None or abs(size(nxt) - size(here)) > 0.05:
+            for ring in (here if exact else outline(here)):
+                blocks.append({"ring": ring, "base": round(bottom * FT, 2), "top": round(top * FT, 2)})
             bottom = top
     if scale < 0.999:
         flags.append(f"coverage limit: {round(cover * 100)}% of the lot")
