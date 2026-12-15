@@ -129,6 +129,14 @@ check(V["status"] == "observed" and V["value"] == 210000 and V["n"] == 24 and no
 os.remove(pp)
 check(none["buyer.rate"]["status"] == "unsupported" and none["rent.zip"]["status"] == "unsupported", "no buyers or Zillow file: unsupported")
 
+# Measured ranges for the futures test (performance.py spreads): thin records are proxies; none at all, unsupported.
+R = ev.ranges({"asOf": "2026-12-15", "spreads": {"horizon": 18, "build": {"5+": {"lo": -8, "hi": 17, "median": 16, "n": 88}},
+               "rate": {"lo": -0.005, "hi": 0.02, "median": 0.006, "n": 78, "from": "2019-01", "to": "2026-12", "thin": True, "series": "t10"},
+               "price": {"rent": {"lo": -0.02, "hi": 0.14, "median": 0.08, "n": 121, "from": "2015-01", "to": "2026-10", "thin": False, "series": "ZORI"}}}})
+check(R["range.build.large"]["status"] == "observed" and R["range.build.large"]["hi"] == 17 and R["range.build.small"]["status"] == "unsupported", "construction: by size, missing ones unsupported")
+check(R["range.rate"]["status"] == "proxy" and R["range.price.rent"]["status"] == "observed" and R["range.price.sale"]["status"] == "unsupported", "thin is proxy")
+check(not ev.check({"items": R}, None), "range items pass the checks")
+
 # check() catches bad items and register rows that name missing evidence.
 bad = json.loads(json.dumps(E)); bad["items"]["rent.1"]["vacancy"] = 3; bad["items"]["rent.2"]["status"] = "guess"
 check(len(ev.check(bad, {"rows": [{"items": "X", "evidence": ["nope"]}]})) == 3, "bad vacancy, bad status, and a missing id are all caught")

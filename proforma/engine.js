@@ -376,7 +376,7 @@
       ltc: d.ltc, rate: r.sofr + r.constructionSpread, perm: r.t10 + r.permSpread, cap: d.cap, exit: d.exit,
       predev: t.predev, build: Math.round(buildMonths(sc.type, ctx).months) + Math.min(10, u > 40 ? Math.round((u - 40) / 25) : 0),
       lease: Math.min(sc.tenure === "rent" ? 24 : 30, Math.max(2, Math.ceil(u / (sc.tenure === "rent" ? d.leasePerMonth : d.salesPerMonth)))),
-      ...rangeDefaults(D), ...demandDefaults(D),
+      ...rangeDefaults(D, ctx.snap.ev, sc), ...demandDefaults(D),
       hold: d.hold, growth: R && R.five != null ? Math.round(R.five * 1000) / 1000 : d.growth, margin: d.margin,
       ...(D.parking ? { parkSurface: D.parking.surface, parkInside: D.parking.inside, parkUnder: D.parking.under, parkPad: D.parking.pad,
         parkGarage: D.parking.garagePerSqFt, parkFee: D.parking.fee, parkTake: 1, parkSale: D.parking.sale } : {}),
@@ -1286,25 +1286,53 @@
   const UNC0 = { ranges: { cost: [-0.1, 0.15], price: [-0.1, 0.1], build: [-2, 4], lease: [-2, 6], rate: [-0.01, 0.02], cap: [-0.005, 0.0075] }, capPerRatePoint: 0.5 };
   const UKIND = { cost: "factor", price: "factor", build: "months", lease: "months", rate: "points", cap: "points" };
   const RG = (k) => `rg${k[0].toUpperCase()}${k.slice(1)}`;   // the reader's fields: rgCostLo, rgCostHi, ... rgCapFollow
-  function rangeDefaults(D) {   // for defaults(): every range as a number the reader can type over
+  // Measured ranges (issue 336's hand-off): where Spokane's record shows how far a driver really moved between filing
+  // and opening, the 10th to 90th percentile replaces the illustrative range (evidence.py range.*, from performance.py).
+  // Construction time differs by size of building and prices by tenure, but the futures test draws one set of changes
+  // for every design, so the draws use the reference (small buildings, rents) and shiftOv() rescales each side of the
+  // range to the design's own. Cost, lease-up and the cap rate stay illustrative: no public record measures them.
+  const MEASURED = { build: { small: "range.build.small", large: "range.build.large" }, price: { rent: "range.price.rent", sell: "range.price.sale" }, rate: { all: "range.rate" } };
+  const usable = (it) => it && (it.status === "observed" || it.status === "proxy") && Number.isFinite(it.lo) && Number.isFinite(it.hi);
+  function measured(ev, k, sc) {   // { range, id } for the design (or the reference without one), or null
+    const m = MEASURED[k];
+    if (!m || !ev) return null;
+    const g = k === "build" ? (sc && COST_EV[sc.type]) || "small" : k === "price" ? (sc && sc.tenure === "sell" ? "sell" : "rent") : "all", it = ev[m[g]];
+    return usable(it) ? { range: [it.lo, it.hi], id: m[g] } : null;
+  }
+  function rangeDefaults(D, ev, sc) {   // for defaults(): every range as a number the reader can type over
     const U = Object.assign({}, UNC0, D.uncertainty || {}), out = { rgCapFollow: U.capPerRatePoint };
-    for (const k of Object.keys(UKIND)) if (U.ranges[k]) { out[RG(k) + "Lo"] = U.ranges[k][0]; out[RG(k) + "Hi"] = U.ranges[k][1]; }
+    for (const k of Object.keys(UKIND)) {
+      const r = (measured(ev, k, sc) || {}).range || U.ranges[k];
+      if (r) { out[RG(k) + "Lo"] = r[0]; out[RG(k) + "Hi"] = r[1]; }
+    }
     return out;
   }
   // The ranges in use: ours, with the reader's own on top (a scenario's ov, or a design's).
   const SEED = 329, DRAWS = 1000;   // the method, not the market: change the seed and the draws change, and nothing else
-  function unc(ctx, ov) {
-    const a = Object.assign(rangeDefaults(ctx.snap.D), ov || {});
+  // sc (optional): the design, so its own measured ranges show; without it, the reference the draws use.
+  function unc(ctx, ov, sc) {
+    const o = ov || {}, a = Object.assign(rangeDefaults(ctx.snap.D, ctx.snap.ev, sc), o);
     const drivers = Object.keys(UKIND).filter((k) => a[RG(k) + "Lo"] != null).map((k) => [k, UKIND[k], Math.min(0, a[RG(k) + "Lo"]), Math.max(0, a[RG(k) + "Hi"])]);
     const R = Object.fromEntries(drivers.map(([k, , lo, hi]) => [k, [lo, hi]]));
+    // Which ranges are Spokane's measure (evidence id) rather than illustrative; a range the reader typed is theirs.
+    const from = Object.fromEntries(drivers.map(([k]) => [k, RG(k) + "Lo" in o || RG(k) + "Hi" in o ? "reader" : (measured(ctx.snap.ev, k, sc) || {}).id || "illustrative"]));
     // Named scenarios, each driver at an end of its range: a downturn has everything go wrong at once, an upturn right.
     const scenarios = { downturn: { cost: R.cost[1], price: R.price[0], lease: R.lease[1], rate: R.rate[1] }, upturn: { cost: R.cost[0], price: R.price[1], lease: R.lease[0], rate: R.rate[0] },
       slow: { build: R.build[1], lease: R.lease[1] }, rates: { rate: R.rate[1] } };
-    return { drivers, ranges: R, capPerRatePoint: a.rgCapFollow, seed: SEED, draws: DRAWS, scenarios };
+    return { drivers, ranges: R, from, ev: ctx.snap.ev, capPerRatePoint: a.rgCapFollow, seed: SEED, draws: DRAWS, scenarios };
   }
   // The reader's numbers that one change sets, given today's assumptions `a`; drivers that don't apply are left out.
-  function shiftOv(sc, a, ch, U) {
-    const ov = {}, rent = sc.tenure === "rent";
+  // A change drawn on U's range, moved onto this design's measured range side by side (the same percentile, near enough):
+  // a walk-up's construction stretches further than a fourplex's, and sale prices moved less than rents.
+  function rescale(k, d, sc, U) {
+    if (!U.ranges[k] || !(U.from[k] || "").startsWith("range.")) return d;
+    const own = measured(U.ev, k, sc), [lo, hi] = U.ranges[k];
+    if (!own || own.id === U.from[k]) return d;
+    return d >= 0 ? (hi > 0 ? d * Math.max(0, own.range[1]) / hi : 0) : (lo < 0 ? d * Math.min(0, own.range[0]) / lo : 0);
+  }
+  function shiftOv(sc, a, ch0, U) {
+    const ov = {}, rent = sc.tenure === "rent", ch = {};
+    for (const [k, d] of Object.entries(ch0)) ch[k] = U.from ? rescale(k, d, sc, U) : d;
     for (const [k, d] of Object.entries(ch)) {
       if (!d) continue;
       if (k === "cost") ov.cost = a.cost * (1 + d);
@@ -1320,7 +1348,7 @@
   const priced = (sc, ctx) => model(sc, ctx, assumptions(sc, ctx));
   // Sensitivity: each driver to its low and its high, one at a time, the rest held. Biggest swing first.
   function swings(sc, ctx) {
-    const U = unc(ctx, sc.ov), a = assumptions(sc, ctx), base = model(sc, ctx, a).margin;
+    const U = unc(ctx, sc.ov, sc), a = assumptions(sc, ctx), base = model(sc, ctx, a).margin;
     return U.drivers.filter(([k]) => !(k === "cap" && sc.tenure !== "rent")).map(([k, kind, lo, hi]) => {
       const run = (d) => { const ov = shiftOv(sc, a, { [k]: d }, U); return { ov, margin: priced(withOv(sc, ov), ctx).margin }; };
       const L = run(lo), H = run(hi);
@@ -1329,7 +1357,7 @@
   }
   // Named scenarios: linked changes, sizes from data/proforma.json (readers may pass their own sizes).
   function scenario(sc, ctx, name, sizes) {
-    const U = unc(ctx, sc.ov), ch = sizes || U.scenarios[name] || {}, a = assumptions(sc, ctx), ov = shiftOv(sc, a, ch, U), sc2 = withOv(sc, ov);
+    const U = unc(ctx, sc.ov, sc), ch = sizes || U.scenarios[name] || {}, a = assumptions(sc, ctx), ov = shiftOv(sc, a, ch, U), sc2 = withOv(sc, ov);
     return { name, changes: ch, ov, m: priced(sc2, ctx) };
   }
   // Monte Carlo: n seeded draws, the same draws for every design and in any order (one stream per driver, by name).
@@ -1384,7 +1412,7 @@
     return order(list.slice(0, 6).map((o) => Object.assign({ o }, simulate(o.scenario, ctx, ds))), ds.length);
   }
 
-  const E = { explore, physKey, EXPLORE, demand, renterBeds, localMix, fitList, UKIND, unc, swings, scenario, draws, simulate, simStart, simRun, simEnd, order, rank, levyOf, assess, LEVEL, hasProg: has, mix, groups, newRatio, costTune, tuned, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
+  const E = { explore, physKey, EXPLORE, measured, MEASURED, demand, renterBeds, localMix, fitList, UKIND, unc, swings, scenario, draws, simulate, simStart, simRun, simEnd, order, rank, levyOf, assess, LEVEL, hasProg: has, mix, groups, newRatio, costTune, tuned, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
   if (typeof module !== "undefined" && module.exports) module.exports = E;
   else root.ProFormaEngine = E;
 })(this);

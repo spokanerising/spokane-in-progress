@@ -339,6 +339,47 @@ def tuning(b, pf):
     return out
 
 
+RANGE_WHAT = {"build.small": "Construction months off the median, one project to the next, buildings of 2-4 homes",
+              "build.large": "Construction months off the median, one project to the next, buildings of 5+ homes",
+              "review.small": "Permit review months off the median, one project to the next, buildings of 2-4 homes",
+              "review.large": "Permit review months off the median, one project to the next, buildings of 5+ homes",
+              "rate": "Change in long-term interest rates between filing and opening",
+              "price.rent": "Change in rents after inflation between filing and opening",
+              "price.sale": "Change in house prices after inflation between filing and opening"}
+
+
+def ranges(pf):
+    """Ranges for the futures test, measured (performance.py "spreads"; issue 336's hand-off to issue 329): the 10th and
+    90th percentile of what really happened in Spokane, as changes from today's figure. lo and hi are what the engine
+    reads; 'proxy' when the record covers too few separate stretches to stand alone."""
+    sp = (pf or {}).get("spreads") or {}
+    h, out = sp.get("horizon"), {}
+    src = "Spokane in Progress development performance model (performance.py)"
+    for part in ("build", "review"):
+        for g, key in (("2-4", "small"), ("5+", "large")):
+            r = (sp.get(part) or {}).get(g)
+            what = RANGE_WHAT[f"{part}.{key}"]
+            if not r:
+                out[f"range.{part}.{key}"] = item(what, "unsupported", None, None, why="no spreads in the performance file")
+                continue
+            out[f"range.{part}.{key}"] = item(
+                what, "observed", src + ", from the delivery forecast's fit to the city's permits", pf.get("asOf"), value=0, lo=r["lo"], hi=r["hi"],
+                median=r["median"], unit="months off the median", n=r["n"], geo="City of Spokane",
+                fits="the spread from one project to the next: 10th to 90th percentile",
+                notFor="any one project's schedule" + ("; few large buildings have finished, so the Census national figure weighs on it" if key == "large" else ""))
+    for key, r in (("rate", sp.get("rate")), ("price.rent", (sp.get("price") or {}).get("rent")), ("price.sale", (sp.get("price") or {}).get("sale"))):
+        what = RANGE_WHAT[key]
+        if not r:
+            out[f"range.{key}"] = item(what, "unsupported", None, None, why="no spreads in the performance file")
+            continue
+        out[f"range.{key}"] = item(
+            what, "proxy" if r["thin"] else "observed", src + ": " + r["series"], pf.get("asOf"), value=r["median"], lo=r["lo"], hi=r["hi"],
+            unit="change in points" if key == "rate" else "change, a share", n=r["n"], span=[r["from"], r["to"]], horizon=h, geo="City of Spokane",
+            fits=f"every {h}-month stretch since {r['from'][:4]}, 10th to 90th percentile",
+            notFor="a forecast: overlapping stretches from " + ("one rate cycle" if key == "rate" else "one housing cycle" if key == "price.sale" else "a decade of mostly rising rents"))
+    return out
+
+
 def buyers(bf):
     out = {}
     m = bf and bf.get("mortgage")
@@ -387,6 +428,7 @@ def build(today=None, files=None):
     items.update(odds(read(f["performance"])))
     items.update(built_value(read(f["performance"])))
     items.update(backtest(read(f["performance"])))
+    items.update(ranges(read(f["performance"])))
     items.update(buyers(read(f["buyers"])))
     items.update(scenarios(D))
     return {"version": VERSION, "built": (today or date.today()).isoformat(),
