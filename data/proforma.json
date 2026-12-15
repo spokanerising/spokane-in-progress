@@ -410,24 +410,28 @@
    "Common underwriting cushion"
   ],
   "parkSurface": [
-   "est",
-   "Placeholder: surface lots typically cost $5,000–$10,000 a space, paving, drainage, and lighting"
-  ],
-  "parkInside": [
    "U.S.",
-   "WGI, 2026 Parking Structure Cost Outlook: national median $33,300 a space"
+   "Terrapin Construction Group, multifamily wood-frame costs (2026): surface parking $4,000–$7,000 a space; we use the middle, since storm water is counted with site work"
+  ],
+  "parkTuck": [
+   "U.S.",
+   "Terrapin Construction Group (2026): tuck-under parking $18,000–$32,000 a space; we use the low end for open stalls under a wood-framed building"
+  ],
+  "parkPodium": [
+   "U.S.",
+   "WGI, 2026 Parking Structure Cost Outlook: national median $33,300 a space for a garage on its own; Terrapin Construction Group (2026): structured parking $35,000–$55,000. We use $35,000 for a concrete floor under the homes"
   ],
   "parkUnder": [
    "U.S.",
    "UCLA Institute of Transportation Studies (Feb. 2026), from Rider Levett Bucknall 2025 costs: about $73,000 a space underground, average of 17 cities"
   ],
   "parkPad": [
-   "est",
-   "Placeholder: a paved driveway pad beside a townhome"
+   "U.S.",
+   "HomeGuide (2025): a concrete driveway costs $6–$15 a sq. ft.; a 200 sq. ft. pad at about $10"
   ],
   "parkGarage": [
-   "est",
-   "Placeholder: a garage inside a wood-framed townhome costs less than the rooms above"
+   "U.S.",
+   "Fixr (2025): an attached garage costs $60–$80 a sq. ft. on its own; we use the low end, since a townhome's garage shares its walls, roof and foundation with the home. Most of its cost is the room it takes"
   ],
   "parkFee": [
    "est",
@@ -543,17 +547,21 @@
   "asOf": "2026"
  },
  "parking": {
-  "_about": "Parking (issue 320, step C): what a space costs and earns, and the room it takes. Spaces per home are the reader's choice; Spokane sets no minimum in most zones (SMC 17C.230.110).",
-  "surface": 9000,
-  "inside": 33300,
+  "_about": "Parking (issue 320, step C; layouts issue 329): what a space costs and earns, and the room it takes. Spaces per home are the reader's choice; Spokane sets no minimum in most zones (SMC 17C.230.110). Layouts: surface (a lot beside the building), tuck (open stalls in one row under the back of the building, off a driveway outside), podium (the whole ground floor in concrete, homes from the floor above), under (one or two levels below the lot, reached by a ramp). sqFt: room a space takes with its share of driveway; tuck is the floor area each takes under the building (9 by 18 ft plus columns), tuckAisle the 24-ft driveway behind each (9 ft of it), tuckFacing a surface space across that driveway. tuckDepth: the deepest a building is taken to be, to find its long side. podiumCore: the share of a podium floor kept for the lobby, stairs, elevator and trash. ramp: a ramp down takes rampSqFt of each level below and rampGround of the building's ground floor; a level needs at least rampMin spaces to be worth a ramp; maxLevels below ground. underMonths: months each level below ground adds to construction. accessible: the building code for apartments (IBC 1106.2 as adopted in Washington, WAC 51-50): 2 percent of each type of space, at least one, for buildings with Type B homes (fromHomes or more homes, not townhomes); one in six of those van-accessible (IBC 1106.5). Widths (ICC A117.1): a car space 8 ft plus a 5-ft aisle, a van space 11 ft plus 5 ft, against 9 ft for an ordinary space.",
+  "surface": 5500,
+  "tuck": 18000,
+  "podium": 35000,
   "under": 73000,
-  "pad": 6000,
-  "garagePerSqFt": 80,
+  "pad": 2000,
+  "garagePerSqFt": 60,
   "fee": 60,
   "sale": 0,
   "sqFt": {
    "surface": 290,
-   "inside": 330,
+   "tuck": 170,
+   "tuckAisle": 216,
+   "tuckFacing": 162,
+   "podium": 330,
    "under": 350,
    "pad": 200
   },
@@ -563,7 +571,14 @@
   },
   "openShare": 0.1,
   "underShare": 0.85,
-  "underMonths": 2
+  "underMonths": 2,
+  "tuckDepth": 65,
+  "podiumCore": 0.15,
+  "rampSqFt": 1600,
+  "rampGround": 500,
+  "rampMin": 10,
+  "maxLevels": 2,
+  "accessible": {"share": 0.02, "vanEvery": 6, "fromHomes": 4, "stallFt": 9, "carFt": 13, "vanFt": 16}
  },
  "condo": {
   "_about": "Washington condo rules (issue 320, step D): RCW 64.90.675(4) as amended by HB 2304 (2026), and RCW 64.55 (building enclosure). Costs here are placeholders until local quotes; the warranty or liability insurance itself is never assumed: we solve for the most a project could pay for it.",
