@@ -88,7 +88,7 @@
   },
   "check.proforma": {
    "checks": {
-    "financing": 0.338,
+    "financing": 0.385,
     "fit": 0.487,
     "market": 0.396,
     "resilience": 0.4,
@@ -102,7 +102,7 @@
    "resized": 25,
    "source": "Spokane in Progress projects, scored by proforma/backtest.js",
    "stalled": {
-    "medianMargin": -0.311,
+    "medianMargin": -0.313,
     "n": 43,
     "verdicts": {
      "below": 41,
@@ -115,7 +115,7 @@
    },
    "status": "proxy",
    "unit": "chance a project that went ahead outscores one that stalled",
-   "value": 0.362,
+   "value": 0.364,
    "went": {
     "medianMargin": -0.443,
     "n": 19,
@@ -292,7 +292,7 @@
    "observed": "2026-12-09",
    "source": "Spokane County Assessor, OpenData/Property sales layers",
    "span": [
-    "2025-12-14",
+    "2025-12-15",
     "2026-12-09"
    ],
    "status": "unsupported",
@@ -309,7 +309,7 @@
    "observed": "2026-12-09",
    "source": "Spokane County Assessor, OpenData/Property sales layers",
    "span": [
-    "2025-12-14",
+    "2025-12-15",
     "2026-12-09"
    ],
    "status": "observed",
@@ -341,7 +341,7 @@
    "projects": 31,
    "source": "Spokane County Assessor, OpenData/Property sales layers",
    "span": [
-    "2025-12-14",
+    "2025-12-15",
     "2026-12-09"
    ],
    "status": "observed",
@@ -358,7 +358,7 @@
    "observed": "2026-12-09",
    "source": "Spokane County Assessor, OpenData/Property sales layers",
    "span": [
-    "2025-12-14",
+    "2025-12-15",
     "2026-12-09"
    ],
    "status": "observed",
@@ -432,7 +432,7 @@
   },
   "tune.cost.large": {
    "after": 0.0,
-   "before": -0.499,
+   "before": -0.503,
    "fits": "Spokane's building, design and operating costs, which no public survey measures",
    "geo": "City of Spokane",
    "n": 9,
@@ -441,7 +441,7 @@
    "source": "Spokane in Progress projects that went ahead, scored by proforma/backtest.js",
    "status": "proxy",
    "unit": "times the building, design and operating costs",
-   "value": 0.615,
+   "value": 0.612,
    "what": "Cost factor tuned to projects that went ahead, buildings of five or more homes"
   },
   "tune.cost.small": {

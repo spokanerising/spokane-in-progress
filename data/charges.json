@@ -3,7 +3,7 @@
  "sources": {
   "gfc": {
    "status": "ok",
-   "checked": "2026-12-14",
+   "checked": "2026-12-15",
    "asOf": "2026-12-14",
    "sha256": "43e70aa4f545d57649ed18b7e38d6f6d7ad61d511eaddc664abfd3319ad93373",
    "table": {
@@ -55,7 +55,7 @@
   },
   "salesTax": {
    "status": "ok",
-   "checked": "2026-12-14",
+   "checked": "2026-12-15",
    "asOf": "2026-12-14",
    "sha256": "f74bb5cf623e926114da6931faa230ec3add1e416fc4798aebe9dfd24ebf454b",
    "table": {
@@ -65,7 +65,7 @@
   },
   "reet": {
    "status": "held",
-   "checked": "2026-12-14",
+   "checked": "2026-12-15",
    "sha256": "c1ca959ce7a3c4417f1a3c3945c2e1418b4e937b5eaad8b1ae5a793316fdfadd",
    "proposed": [
     {
@@ -115,7 +115,7 @@
   },
   "reetLocal": {
    "status": "ok",
-   "checked": "2026-12-14",
+   "checked": "2026-12-15",
    "asOf": "2026-12-14",
    "sha256": "47d6155eed0531d24aeea357f6f90676d5b42fe9302f10655b2f6d0804070ca6",
    "table": {
@@ -126,7 +126,7 @@
   },
   "levy": {
    "status": "ok",
-   "checked": "2026-12-14",
+   "checked": "2026-12-15",
    "asOf": "2026-12-14",
    "sha256": "bd6202f320488c8ed64481cc3a79a9e50f5656e9d6b4511b7d2ae2c67d76f1dc",
    "table": {
@@ -151,14 +151,14 @@
    }
   },
   "permits": {
-   "checked": "2026-12-14",
+   "checked": "2026-12-15",
    "doc": "development-fee-schedule-2026.pdf",
    "seen": [],
    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
    "status": "failed"
   },
   "tif": {
-   "checked": "2026-12-14",
+   "checked": "2026-12-15",
    "doc": "appendix-a-2026-impact-fee-rate-schedules-effective-2026-01-01.pdf",
    "seen": [
     "appendix-a-2023-impact-fee-rate-schedules-effective-2023-03-14-2023-03-20.pdf",
@@ -187,10 +187,9 @@
    "source": "levy"
   }
  ],
- "checked": "2026-12-14",
+ "checked": "2026-12-15",
  "flags": [
   "Real estate excise tax (state brackets): held for a person to check: taxes.reet[0].brackets[0][0] 525000 -> 5; taxes.reet[0].brackets[1][0] 1525000 -> 525000; taxes.reet[0].brackets[2][0] 3025000 -> 1525000",
-  "Property tax by tax code area: updated from the source: levy.rates[1].rate None -> 0.009998; levy.rates[2].rate None -> 0.010128",
   "Building permit fee schedule: couldn't see the city's list of schedules; the 2026 figures stand."
  ]
 }
