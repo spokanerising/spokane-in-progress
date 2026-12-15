@@ -43,7 +43,7 @@ for (const q of input.projects) {
     const { snap, as } = snapOf(q.on && q.on < input.today ? q.on : null);
     const site = E.site(q.p, layers, snap);
     site.B = null; site.mode = null;   // empty, as it was when proposed
-    const ctx = { snap, site };
+    const ctx = { snap, site, parkUnknown: true };   // what a proposal planned for parking isn't recorded: judged without it
     if (E.why(snap.D.types.find((t) => t.id === q.type), site.P)) { rows.push({ key: q.key, skip: "type doesn't fit the lot under today's zoning" }); continue; }
     let sc = E.pickType({ ov: {} }, q.type, ctx);
     if (q.floors) sc.floors = q.floors;
@@ -119,9 +119,9 @@ function picks() {
       const byMargin = types(ok), byFutures = types([...(ranked ? ranked.rows.map((x) => x.o) : []), ...ok]);
       const mine = ok.filter((o) => o.id === r.sc.type).map((o) => o.units);
       const X = E.explore(sc0, ctx, {}, { quick: list, budget: EXPLORE_BUDGET }), wide = X.list.filter((o) => !o.short && !o.cond && o.id === r.sc.type).map((o) => o.units);
-      const own = E.simulate(r.sc, ctx, ds), miss = E.demand(r.sc, ctx).miss;
+      const asked = Object.assign({}, ctx, { parkUnknown: true }), own = E.simulate(r.sc, asked, ds), miss = E.demand(r.sc, asked).miss;
       out.push({ key: r.row.key, went: r.went, type: r.sc.type, units: r.q.units,
-        margin: { top: byMargin.slice(0, 3), pick: P.best.id, score: E.evaluate(r.sc, ctx).margin },
+        margin: { top: byMargin.slice(0, 3), pick: P.best.id, score: E.evaluate(r.sc, asked).margin },
         futures: { top: byFutures.slice(0, 3), pick: ranked ? ranked.likely.o.id : null, met: own.met, miss, score: miss ? -1 : own.met + (own.p10 || 0) / 1e3 },
         range: mine.length ? [Math.min(...mine), Math.max(...mine)] : null, wide: wide.length ? [Math.min(...wide), Math.max(...wide)] : null,
         explored: X.counts.layouts, draws: ds.length });
