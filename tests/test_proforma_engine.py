@@ -343,9 +343,44 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   check(!E.settle(Object.assign({}, T({}), { tenure: "rent", plat: "condo" }), tc).plat, "rentals have no plat choice");
 }
 
+// 12b. Issue 324, step 4: each year's program limits on the day they take effect, and utility allowances.
+{
+  const R = RAW.rentLimits, U = RAW.utilities.years, at = (day) => E.snapshot({ proforma: RAW }, day);
+  const [y0, y1] = R.years.slice(-2), f1 = R.fmr[R.fmr.length - 1];
+  const eve = (iso) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); };
+  const before = at(eve(y1.from)).D.rentLimits, on = at(y1.from).D.rentLimits;
+  check(before.from === y0.from && JSON.stringify(before.mfte80) === JSON.stringify(y0.mfte80) && JSON.stringify(before.mod115) === JSON.stringify(y0.mod115),
+    `the day before ${y1.from}: the earlier year's limits`);
+  check(on.from === y1.from && JSON.stringify(on.mfte80) === JSON.stringify(y1.mfte80) && JSON.stringify(on.lihtc60) === JSON.stringify(y1.lihtc60), `on ${y1.from}: the new year's limits`);
+  check(JSON.stringify(at(eve(f1.from)).D.rentLimits.fmr) !== JSON.stringify(f1.rents) && JSON.stringify(at(f1.from).D.rentLimits.fmr) === JSON.stringify(f1.rents), `HUD's rents switch on ${f1.from}`);
+  check(at("2020-01-01").D.rentLimits.from === R.years[0].from, "before the first entry: the earliest limits, not none");
+  check(!at(y1.from).prov.limits.stale && at("2099-01-01").prov.limits.stale && at("2099-01-01").D.rentLimits.from === R.years[R.years.length - 1].from,
+    "years past the newest limits: still the newest, flagged as old");
+  check(at("2026-12-14").D.utilities.from === U[U.length - 1].from, "utility allowances by date too");
+  for (const [i, y] of R.years.entries()) {
+    check(["mfte80", "lihtc60", "mod115"].every((k) => y[k].length === 4 && y[k].every((v, b) => v > 0 && (b === 0 || v > y[k][b - 1]))), `${y.from}: four limits a row, rising with bedrooms`);
+    check(y.lihtc60.every((v, b) => v < y.mfte80[b] && y.mfte80[b] < y.mod115[b]), `${y.from}: 60% < 80% < 115%`);
+    if (i) check(y.from > R.years[i - 1].from, "years in date order");
+  }
+  // Rent plus utilities: an affordable home rents for the limit less what its tenant pays; the owner pays the same figure when it pays.
+  const snap = at("2026-12-14"), site = { P: { id: "x", fam: "cc", floors: 5, footprintSqFt: 12000, floorAreaSqFt: 60000, lotSqFt: 14000, landValue: 900000 }, B: null, mfte: null, qct: false, tif: "South", tifMapped: true, zip: null };
+  const ctx = { snap, site }, S = (o) => E.settle(Object.assign({ type: "walk", tenure: "rent", prog: "mfte12", size: 720, units: 40, floors: 4, ov: { rentHome: 3000 } }, o), ctx);
+  const Ux = snap.D.utilities, ten = E.evaluate(S({}), ctx), own = E.evaluate(S({ ov: { rentHome: 3000, elecBy: "owner" } }), ctx);
+  check(ten.a.elecBy === "tenant" && ten.a.wsgBy === "owner", "by default tenants pay their own electricity; the owner pays water, sewer and garbage");
+  const lo = S({ type: "four", floors: 2, units: 4 });
+  check(ten.a.opElecHome === 12 * Ux.elec.apt[E.beds(ten.a.size || 720)] && ten.a.opWsg === 12 * Ux.wsg[1] && E.evaluate(lo, ctx).a.opElecHome === 12 * Ux.elec[lo.floors >= 3 ? "apt" : "low"][E.beds(lo.size)],
+    `the allowances by bedroom and building height (${ten.a.opElecHome}, ${ten.a.opWsg}, ${E.evaluate(lo, ctx).a.opElecHome} for ${lo.floors} floors of ${lo.size} sq. ft.)`);
+  check(close(E.tenantUtil(ten.a), Ux.elec.apt[1], 1e-9) && E.tenantUtil(own.a) === 0, `a one-bedroom's tenant pays $${Ux.elec.apt[1]} a month; nothing when the owner pays`);
+  const ua = (m) => m.rentAvg, aff = 0.3, lim = snap.D.rentLimits.mfte80[1];
+  check(close(ua(own) - ua(ten), aff * Ux.elec.apt[1], 1e-6) && close(ua(own), 3000 * (1 - aff) + lim * aff, 1e-6), "the set-aside homes' rent drops by the allowance; market homes' doesn't");
+  check(own.ops.total > ten.ops.total, "the owner who pays electricity carries it as a cost");
+  const st = ten.ops.lines.find((l) => l[0] === "storm")[1];
+  check(st > 0 && close(st, RAW.operations.storm * ten.ops.paved / 43560 * (ten.a.opScale ?? 1), 1e-9), `stormwater on ${Math.round(ten.ops.paved)} sq. ft. of roof and paving: $${Math.round(st)} a year`);
+}
+
 // 13. Step F part 4: tax credits priced from the bond program, and Parking 2 People.
 {
-  const snap = E.snapshot({ proforma: RAW, rates, market: null, benefits: null }, "2026-12-13"), Lx = RAW.lihtc, Q = RAW.p2p, RL = RAW.rentLimits;
+  const snap = E.snapshot({ proforma: RAW, rates, market: null, benefits: null }, "2026-12-13"), Lx = RAW.lihtc, Q = RAW.p2p, RL = snap.D.rentLimits;
   const base = { P: { id: "x", fam: "cc", floors: 5, footprintSqFt: 12000, floorAreaSqFt: 60000, lotSqFt: 14000, landValue: 900000 }, B: null, mfte: null, qct: false, tif: "South", tifMapped: true, zip: null };
   const ctx = { snap, site: base }, S = (o, c = ctx) => E.settle(Object.assign({ type: "walk", tenure: "rent", prog: "market", size: 720, units: 40, floors: 4, ov: {} }, o), c);
   check(E.beds(500) === 0 && E.beds(720) === 1 && E.beds(950) === 2 && E.beds(1300) === 3, "bedrooms from size");
@@ -374,7 +409,7 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   const nM = Math.ceil(u * (u >= 12 ? 0.3 : 0.25) - 1e-9), nP = Math.max(2, Math.ceil(u * Q.share - 1e-9));
   check(mb.setAside === Math.max(nM, nP) && mb.setAsideBoth === Math.min(nM, nP), `${u} homes: ${mb.setAside} affordable (the larger set-aside, not ${nM + nP}), ${mb.setAsideBoth} counting for both`);
   check(mb.a.capRent === RL.mfte80[E.beds(sb.size)] && mb.a.capRentP2p === RL.mod115[E.beds(sb.size)], "the overlap at the MFTE limit, the rest at 115% of median income");
-  const want = (2600 * (u - mb.setAside) + mb.a.capRent * mb.setAsideBoth + mb.a.capRentP2p * (mb.setAside - mb.setAsideBoth)) / u;
+  const tu = E.tenantUtil(mb.a), want = (2600 * (u - mb.setAside) + (mb.a.capRent - tu) * mb.setAsideBoth + (mb.a.capRentP2p - tu) * (mb.setAside - mb.setAsideBoth)) / u;   // less the tenant's utilities
   check(close(mb.rentAvg, want, 1e-6), `the average rent blends the three groups (${Math.round(mb.rentAvg)})`);
   check(mb.stax === p2.stax && mb.stax === 0 && close(mb.fees - m12.fees, Q.fees - m12.stax, 1e-6), "no sales tax on the homes, and both programs' fees");
   check(E.evaluate(S({ prog: "mfte8+p2p", ov: { rentHome: 2600 } }, bc), bc).setAside === nP && E.evaluate(S({ prog: "mfte8+p2p", ov: { rentHome: 2600 } }, bc), bc).a.capRent === RL.mod115[E.beds(sb.size)], "8-year MFTE sets nothing aside: only Parking 2 People's homes, at its limit");
@@ -411,7 +446,7 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   }
   const g = E.groups(sc, ctx), z = E.zipRatio("rent", ctx).ratio, U = UW.history[UW.latest].groups;
   check(g[1].src === "uw" && g[1].rent === Math.round(U["1br"].rent * z / 5) * 5 && g[2].vac === U["2br"].vacancy, "UW rents, adjusted once for the ZIP code, with their own vacancy");
-  const F = RAW.rentLimits.fmr;
+  const F = snap.D.rentLimits.fmr;
   check(g[3].src === "proxy" && g[3].rent === Math.round(U["2br"].rent * F[3] / F[2] * z / 5) * 5 && g[0].from === 1, "three-beds and studios scaled by HUD's ratios, and labeled");
   // The issue's test: eight homes at $1,200 with 5% vacancy plus four at $1,600 with 10% vacancy bring $14,880 a month.
   const R = E.mixRent([{ count: 8, rent: 1200, vac: 0.05 }, { count: 4, rent: 1600, vac: 0.1 }]);
@@ -602,7 +637,7 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   const w = W(14), m = E.evaluate(w, ctx), o = m.ops, O = RAW.operations;
   check(o && o.lines.length >= 8 && close(o.lines.reduce((s, l) => s + l[1], 0), o.total, 1e-6), `running costs: the lines add up ($${Math.round(o && o.total)})`);
   const line = (mm, id) => (mm.ops.lines.find((l) => l[0] === id) || [id, 0])[1];
-  check(close(line(m, "wsg"), O.wsg * m.units, 1e-9) && close(line(m, "repairs"), O.repairs * m.units, 1e-9) && close(o.reserve, O.reserve * m.units, 1e-9), "water, repairs and reserves are per home");
+  check(close(line(m, "wsg"), m.a.opWsg * m.units, 1e-9) && close(line(m, "repairs"), O.repairs * m.units, 1e-9) && close(o.reserve, O.reserve * m.units, 1e-9), "water, repairs and reserves are per home");
   const tw = E.evaluate(W(14, { wsgBy: "tenant", elecBy: "tenant" }), ctx);
   check(line(tw, "wsg") === 0 && close(line(tw, "elec"), O.elecFixed, 1e-9) && tw.a.rentHome === m.a.rentHome && tw.margin > m.margin, "tenants pay utilities: the lines drop, rent stays, profit rises");
   const per = (u) => { const x = E.evaluate(W(u), ctx); return (x.ops.total - line(x, "mgmt") - line(x, "ins") - line(x, "land")) / x.units; };

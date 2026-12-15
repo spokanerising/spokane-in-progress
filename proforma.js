@@ -82,6 +82,7 @@
       : k === "time" && E.buildMonths(st.type, ctx()).kind === "observed" ? ((b) => { const it = SNAP.ev[b.id], g = b.id.endsWith("small") ? "2 to 4" : "5 or more";
         return ["Spokane", `Construction: the median from Spokane’s own building permits since 2024 for buildings of ${g} homes, ${it.value} months from permit to final inspection (likely ${it.lo} to ${it.hi}; ${n0(it.projects)} projects, ${n0(it.finished)} finished). Design and permit time is still our estimate.`]; })(E.buildMonths(st.type, ctx()))
       : k === "growth" && RENTS && RENTS.five != null ? ["Spokane", `${D.sources.growth[1]}: ${pct(RENTS.five, 1)} a year over the five years to ${monthName(RENTS.month)}${RENTS.ten ? `, ${pct(RENTS.ten, 1)} over 10` : ""}.${pv.growth.stale ? OLD : ""}`]
+      : k === "capRent" && D.rentLimits && D.rentLimits.from ? ["Spokane", `${D.sources.capRent[1]}. These limits took effect ${dayName(D.rentLimits.from)}.${pv.limits && pv.limits.stale ? " A newer year’s limits are due; these are the last we have." : ""}`]
       : D.sources[k];
     if (!s) return "";
     const [name, cls] = TIER[s[0]] || TIER.est;
@@ -154,7 +155,7 @@
   // Stale figures, said once (issue 324, step 7): any source the snapshot marks older than usual, with its last date.
   // The estimate still runs on the last good figure; each one's own source note says so too.
   const STALE_NAME = { rates: "loan rates", market: "Zillow rents and prices by ZIP code", growth: "Zillow’s rent growth", uw: "the UW apartment survey",
-    sales: "county home sales", mortgage: "the weekly mortgage rate", income: "Census household incomes", evidence: "the Atlas’s evidence file" };
+    sales: "county home sales", mortgage: "the weekly mortgage rate", income: "Census household incomes", evidence: "the Atlas’s evidence file", limits: "the city’s affordable rent limits", utilities: "the housing authority’s utility allowances" };
   function staleHtml() {
     const pv = SNAP.prov || {}, when = (k, o) => !o || !pv[k].live ? "didn’t load" : k === "uw" ? `last ${quarterName(SNAP.uw ? SNAP.uw.quarter : o)}`
       : /^\d{4}$/.test(o) ? `last ${o}` : /^\d{4}-\d{2}$/.test(o) ? `last ${monthName(o)}` : `last updated ${dayName(o.slice(0, 10))}`;
@@ -849,7 +850,10 @@
     const o = incParts(), u = m.units, c = ctx(), as = (id) => E.evaluate(Object.assign({}, st, { prog: id }), c);
     const without = (k) => as(incId(Object.assign({}, o, { [k]: k === "mfte" ? null : false })));
     const gain = (k) => { const d = m.profit - without(k).profit; return `<span class="inc__fx ${d < 0 ? "is-neg" : "is-pos"}">${d < 0 ? "−" : "+"}${usd(Math.abs(d)).replace("−", "")}</span>`; };
-    const bed = ["studio", "one-bedroom", "two-bedroom", "three-bedroom"][E.beds(st.size)], L = D.rentLimits || {};
+    const bed = ["studio", "one-bedroom", "two-bedroom", "three-bedroom"][E.beds(st.size)], L = D.rentLimits || {}, ua = Math.round(E.tenantUtil(m.a));
+    const paid = m.a.elecBy === "tenant" ? (m.a.wsgBy === "tenant" ? "utilities" : "electricity") : "water, sewer, and garbage";
+    const lim = (row, pctOf) => ua > 0 ? `$${n0(row[E.beds(st.size)] - ua)} for a ${bed} (the city’s limit at ${pctOf}, $${n0(row[E.beds(st.size)])}, less $${n0(ua)} for the ${paid} its tenant pays)`
+      : `$${n0(row[E.beds(st.size)])} for a ${bed} (${pctOf})`;
     const parkSite = Object.assign({}, lot, { p2p: true });
     const row = (k, on, open, why, title, sub, body) => `<div class="inc__row${open ? "" : " is-off"}">
         <label class="inc__top"><input type="checkbox" data-inc="${k}"${on ? " checked" : ""}${open ? "" : " disabled"}><span class="inc__t"><b>${title}</b> ${sub}</span>${on ? gain(k) : `<span class="inc__fx">${open ? "Not picked" : "Not here"}</span>`}</label>
@@ -858,11 +862,11 @@
     const m12 = progOpen("mfte12"), m8 = progOpen("mfte8"), yrs = o.mfte || (m12 ? "mfte12" : "mfte8");
     const nM = o.mfte === "mfte12" ? (o.p2p ? as("mfte12").setAside : m.setAside) : 0;
     const mBody = `${m12 && m8 ? `<div class="pf__seg2 inc__yrs" role="group" aria-label="MFTE term">${[["mfte8", "8 years"], ["mfte12", "12 years"]].map(([id, t]) => `<button type="button" data-mfte="${id}" aria-pressed="${yrs === id}">${t}</button>`).join("")}</div>` : ""}
-        <p class="inc__say">${yrs === "mfte8" ? "No affordable homes needed for 8 years in this targeted area." : `${o.mfte ? `${n0(nM)} of ${n0(u)} homes` : "About a quarter of the homes"} rent at or below ${L.mfte80 ? `$${n0(L.mfte80[E.beds(st.size)])} for a ${bed}` : "the limit"} (80% of median income) for 12 years.`} Property tax is on the land only while it lasts.</p>`;
+        <p class="inc__say">${yrs === "mfte8" ? "No affordable homes needed for 8 years in this targeted area." : `${o.mfte ? `${n0(nM)} of ${n0(u)} homes` : "About a quarter of the homes"} rent at or below ${L.mfte80 ? lim(L.mfte80, "80% of median income") : "the limit (80% of median income)"} for 12 years.`} Property tax is on the land only while it lasts.</p>`;
     // Parking 2 People: no sales tax on the homes; half rent at or below 115% of median income for 10 years
     const pOpen = progOpen("p2p", parkSite), saved = o.p2p ? without("p2p").stax - m.stax : 0;
     const nP = o.p2p ? (o.mfte ? as("p2p").setAside : m.setAside) : Math.max(2, Math.ceil(u * ((D.p2p && D.p2p.share) || 0.5)));
-    const pBody = `<p class="inc__say">${o.p2p ? `Defers ${usd(saved)} of sales tax. ` : "No sales tax on building the homes. "}Half the homes (${n0(nP)}) rent at or below ${L.mod115 ? `$${n0(L.mod115[E.beds(st.size)])} for a ${bed}` : "the limit"} (115% of median income) for 10 years.</p>
+    const pBody = `<p class="inc__say">${o.p2p ? `Defers ${usd(saved)} of sales tax. ` : "No sales tax on building the homes. "}Half the homes (${n0(nP)}) rent at or below ${L.mod115 ? lim(L.mod115, "115% of median income") : "the limit (115% of median income)"} for 10 years.</p>
         <p class="inc__fine">Only for lots that were public surface parking on or before June 9, 2022. Ticking this says this one was.</p>`;
     const lOpen = progOpen("lihtc");
     const lBody = `<p class="inc__say">Every home rents at or below the 60% limit, and it needs a bond award. Not combined with the others in this estimate.</p>`;
@@ -1055,17 +1059,18 @@
   function opsHtml(m) {
     if (!m.rent || !m.ops || !D.operations) return "";
     const a = m.a, o = m.ops, n = m.units, flat = st.ov.opex != null;
-    const tagOf = (...ks) => (ks.some((k) => k in st.ov) ? `<span class="ops__mine">Yours</span>` : EST);
+    const tagOf = (...ks) => (ks.some((k) => k in st.ov) ? `<span class="ops__mine">Yours</span>` : tag(ks[0] === "opTurnRate" ? "opTurn" : ks[0]));
     const L = Object.fromEntries(o.lines);
     const label = {
-      mgmt: `Management, ${pct(a.opMgmt)} of rent collected${tagOf("opMgmt").replace(EST, "")}`,
+      mgmt: `Management, ${pct(a.opMgmt)} of rent collected${tagOf("opMgmt")}`,
       wsg: `Water, sewer, and garbage, $${n0(a.opWsg / 12)} a home a month${tagOf("opWsg")}`,
       repairs: `Repairs and upkeep, $${n0(a.opRepairs)} a home${tagOf("opRepairs")}`,
       turn: `Turnover: ${n0(a.opTurnRate * 10)} in 10 homes a year at $${n0(a.opTurnCost)} each${tagOf("opTurnRate", "opTurnCost")}`,
       ins: `Insurance, ${pct(a.opIns, 2)} of what it would cost to rebuild${tagOf("opIns")}`,
-      elec: a.elecBy === "tenant" ? `Common electricity for halls and outside lights${tagOf("opElecFixed")}` : `Common electricity: $${n0(a.opElecFixed)} plus $${n0(a.opElecHome)} a home${tagOf("opElecFixed", "opElecHome")}`,
+      elec: a.elecBy === "tenant" ? `Common electricity for halls and outside lights${tagOf("opElecFixed")}` : `Common electricity, $${n0(a.opElecFixed)}${tagOf("opElecFixed")}, and each home’s, $${n0(a.opElecHome / 12)} a month${tagOf("opElecHome")}`,
       admin: `Accounting and legal${tagOf("opAdmin")}`,
       land: `Landscaping and snow, by open area${tagOf("opLand")}`,
+      storm: `Stormwater, on ${n0(Math.round(o.paved / 100) * 100)} sq. ft. of roof and paving${tagOf("opStorm")}`,
     };
     const mfte = st.prog === "mfte12" || st.prog === "mfte8";
     const taxAmt = mfte ? m.land * a.tax : m.value * a.tax;
@@ -1084,7 +1089,7 @@
       </tbody></table>
       ${flat ? "" : `<div class="by__box"><p>${most == null ? `<strong>The most it could spend</strong> on operating costs and still meet your ${pct(a.margin)} target: none. Even at zero it falls short, so rents, not operating costs, decide this one.`
         : `<strong>The most it could spend</strong> on operating costs and still meet your ${pct(a.margin)} target: about <strong>${usd(Math.round(most.total / 100) * 100)} a year</strong>${most.scale >= 4 ? " or more" : ""}, ${usd(most.total / n)} a home.`}</p>
-        <p>Each “Estimate” is a placeholder until local figures arrive; change it in See the math.</p></div>`}
+        <p>Lines marked Placeholder are scenarios: no free Spokane source exists yet, and each one’s Source gives the usual range. Change any in See the math.</p></div>`}
     </div>`;
   }
   function refiHtml(m) {
@@ -1251,10 +1256,11 @@
     ["Townhome lots", [["platCost", "Unit lot subdivision", "$", 500, "platCost", "sell"], ["platMonths", "Months it adds", "months", 1, "platMonths", "sell"]]],
     ["Washington condo law", [["condoSetup", "Condo papers and association setup", "$", 1000, "condoSetup", "sell"], ["enclosure", "Building-enclosure inspection, if required", "$", 1000, "enclosure"],
       ["quote", "Warranty or liability insurance quote", "$", 1000, "quote", "sell"]]],
-    ["Operating costs", [["opMgmt", "Management", "% of rent collected", 0.5, "ops", "rent"], ["opWsg", "Water, sewer, and garbage, if the owner pays", "$ a home a year", 10, "ops", "rent"],
-      ["opRepairs", "Repairs and upkeep", "$ a home a year", 10, "ops", "rent"], ["opTurnRate", "Homes turning over", "% a year", 1, "ops", "rent"], ["opTurnCost", "Cost of each turnover", "$", 50, "ops", "rent"],
-      ["opIns", "Insurance", "% of rebuilding cost", 0.01, "ops", "rent"], ["opElecFixed", "Common electricity", "$ a year", 50, "ops", "rent"], ["opElecHome", "Electricity, if the owner pays", "$ a home a year", 10, "ops", "rent"],
-      ["opAdmin", "Accounting and legal", "$ a year", 50, "ops", "rent"], ["opLand", "Landscaping and snow", "$ a sq. ft. of open land", 0.05, "ops", "rent"], ["opReserve", "Reserves for replacements", "$ a home a year", 10, "ops", "rent"]]],
+    ["Operating costs", [["opMgmt", "Management", "% of rent collected", 0.5, "opMgmt", "rent"], ["opWsg", "Water, sewer, and garbage, a home", "$ a year", 10, "opWsg", "rent"],
+      ["opRepairs", "Repairs and upkeep", "$ a home a year", 10, "opRepairs", "rent"], ["opTurnRate", "Homes turning over", "% a year", 1, "opTurn", "rent"], ["opTurnCost", "Cost of each turnover", "$", 50, "opTurn", "rent"],
+      ["opIns", "Insurance", "% of rebuilding cost", 0.01, "opIns", "rent"], ["opElecFixed", "Common electricity", "$ a year", 50, "opElecFixed", "rent"], ["opElecHome", "Electricity in each home", "$ a home a year", 10, "opElecHome", "rent"],
+      ["opStorm", "Stormwater", "$ an acre of roof and paving a year", 10, "opStorm", "rent"],
+      ["opAdmin", "Accounting and legal", "$ a year", 50, "opAdmin", "rent"], ["opLand", "Landscaping and snow", "$ a sq. ft. of open land", 0.05, "opLand", "rent"], ["opReserve", "Reserves for replacements", "$ a home a year", 10, "opReserve", "rent"]]],
     ["Financing", [["ltc", "Loan, share of cost", "%", 1, "ltc"], ["rate", "Construction loan rate", "%", 0.05, "rate"], ["perm", "Long-term loan rate", "%", 0.05, "perm", "rent"],
       ["permLtv", "Long-term loan, most of value", "%", 1, "lender", "rent"], ["permDscr", "Income must cover payments", "times", 0.05, "lender", "rent"], ["permClose", "Long-term loan closing costs", "%", 0.1, "lender", "rent"]]],
     ["Timeline and return", [["predev", "Design and permits", "months", 1, "predev"], ["build", "Construction", "months", 1, "time"], ["lease", "Lease-up or sales", "months", 1, "lease"],
