@@ -64,23 +64,24 @@
    }
   },
   "reet": {
-   "status": "held",
+   "status": "ok",
    "checked": "2026-12-15",
-   "sha256": "c1ca959ce7a3c4417f1a3c3945c2e1418b4e937b5eaad8b1ae5a793316fdfadd",
-   "proposed": [
+   "asOf": "2026-12-15",
+   "sha256": "5ad86e75adf3a0f5025f914096e6ec7595b217dbb2481598824c226a4738d8c1",
+   "table": [
     {
      "from": "2023-01-01",
      "brackets": [
       [
-       5,
+       525000,
        0.011
       ],
       [
-       525000,
+       1525000,
        0.0128
       ],
       [
-       1525000,
+       3025000,
        0.0275
       ],
       [
@@ -110,8 +111,7 @@
       ]
      ]
     }
-   ],
-   "note": "a number moved by more than half or double, or a row came or went"
+   ]
   },
   "reetLocal": {
    "status": "ok",
@@ -189,7 +189,6 @@
  ],
  "checked": "2026-12-15",
  "flags": [
-  "Real estate excise tax (state brackets): held for a person to check: taxes.reet[0].brackets[0][0] 525000 -> 5; taxes.reet[0].brackets[1][0] 1525000 -> 525000; taxes.reet[0].brackets[2][0] 3025000 -> 1525000",
   "Building permit fee schedule: couldn't see the city's list of schedules; the 2026 figures stand."
  ]
 }

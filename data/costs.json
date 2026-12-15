@@ -1,0 +1,15 @@
+{
+ "checked": "2026-12-15",
+ "materials": {
+  "series": "WPUIP231120",
+  "observed": "2026-11",
+  "value": 170.586,
+  "yearAgo": 155.507
+ },
+ "labor": {
+  "observed": "2025-05",
+  "spokane": 34.5,
+  "seattle": 42.11,
+  "us": 31.42
+ }
+}
