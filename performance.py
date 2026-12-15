@@ -31,6 +31,11 @@ Step 3: submarkets, by ZIP code (the areas the pro forma already prices by).
   (Census tracts), a measure of how crowded its coming supply is. (The permit
   sample is too incomplete to give a pace of building by area.)
 
+Issue 329, step 6: performance.py --pick (monthly, market.yml) scores the card's
+  pick against what was built, today's (by margin) and the futures one (by
+  futures meeting the target), into data/performance-pick.json; the daily
+  build carries it into backtest.pick. See proforma/backtest.js.
+
 Step 4: backtest. The pro forma (proforma/backtest.js, Node) runs on every
   project on the site that either went ahead (under construction or complete)
   or stalled, as proposed: its lot (empty, as it was), its building type and
@@ -67,7 +72,8 @@ import stage_odds
 
 OUT = os.path.join("data", "performance.json")
 PARCELS = os.path.join("data", "performance-parcels.json")
-PLACES = os.path.join("data", "performance-places.json")   # permit projects' addresses, placed by the city's locator
+PLACES = os.path.join("data", "performance-places.json")
+PICK = os.path.join("data", "performance-pick.json")       # the pick's backtest (issue 329, step 6): monthly, --pick   # permit projects' addresses, placed by the city's locator
 ZIPS = os.path.join("layers", "zips.geojson")
 TRACTS = os.path.join("layers", "tracts.geojson")
 HISTORY = os.path.join("data", "sales-history.json")
@@ -559,7 +565,7 @@ def filed_on(p):
     return min(ds) if ds else None
 
 
-def backtest(projects, today, run_engine=None):
+def backtest(projects, today, run_engine=None, pick=False):
     """Margins and verdicts from the pro forma for projects that went ahead and ones that stalled, each scored at
     the loan rates, rents and nearby sales of the month it was proposed (proforma/past.js), when known."""
     tiles, todo, group = {}, [], {}
@@ -575,7 +581,7 @@ def backtest(projects, today, run_engine=None):
             group[p["id"]] = st
     if not todo:
         return None
-    got = (run_engine or engine)(todo, today)
+    got = (run_engine or engine)(todo, today, pick=True) if pick else (run_engine or engine)(todo, today)
     if got is None:
         return None
     res, tune = got.get("rows") or [], got.get("tune") or {}
@@ -605,10 +611,21 @@ def backtest(projects, today, run_engine=None):
     at = {p["id"]: p.get("stalledFrom") or "unknown" for p in projects}
     out["stalledAt"] = dict(Counter(at.get(r["key"], "unknown") for r in done if group[r["key"]] == "stalled"))
     on = {t["key"]: t["on"] for t in todo}
+    if got.get("pick"):
+        out["pick"] = pick_summary(got["pick"])
     out["rows"] = [{"id": r["key"], "group": group[r["key"]], "type": r["type"], "units": r["units"], "filed": on.get(r["key"]),
                     "margin": round(r["margin"], 3), "tuned": round(r.get("tuned", r["margin"]), 3), "verdict": r["verdict"],
                     **({"checks": r["checks"]} if r.get("checks") else {})} for r in done]
     return out
+
+
+def pick_summary(p):
+    """The pick's backtest from backtest.js (issue 329, step 6), with each row cut to what explains a score."""
+    keep = ("key", "went", "type", "units", "range", "wide")
+    return dict({k: v for k, v in p.items() if k != "rows"},
+                rows=[dict({k: r.get(k) for k in keep}, pick=r["margin"]["pick"], futuresPick=r["futures"]["pick"],
+                           met=r["futures"]["met"], miss=r["futures"]["miss"], margin=round(r["margin"]["score"], 3))
+                      for r in p.get("rows") or []])
 
 
 CHECKS = ("fit", "return", "market", "financing", "resilience")
@@ -631,7 +648,7 @@ def checks(done, group):
     return out
 
 
-def engine(todo, today, paths=None):
+def engine(todo, today, paths=None, pick=False):
     """Run proforma/backtest.js on the projects; None without Node. paths: data files to use instead (tests)."""
     import json
     import shutil
@@ -648,9 +665,9 @@ def engine(todo, today, paths=None):
         "rateHistory": "data/rates-history.json", "history": HISTORY}.items()}
     files.update(paths or {})
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
-        json.dump({"files": files, "today": today.isoformat(), "projects": todo}, f)
+        json.dump({"files": files, "today": today.isoformat(), "projects": todo, "pick": pick}, f)
     try:
-        r = subprocess.run(["node", script, f.name], capture_output=True, text=True, timeout=600)
+        r = subprocess.run(["node", script, f.name], capture_output=True, text=True, timeout=1500 if pick else 600)
     finally:
         os.remove(f.name)
     if r.returncode:
@@ -677,7 +694,7 @@ def tracked(projects):
 
 
 def run(today=None, records=None, projects=None, city=None, exports=None, cache=None, fetch_values=False,
-        history=None, zips=None, tracts=None, run_backtest=True, places=None, fc=None, rate_hist=None, rent_rows=None):
+        history=None, zips=None, tracts=None, run_backtest=True, places=None, fc=None, rate_hist=None, rent_rows=None, pick=False):
     today = today or date.today()
     if records is None or projects is None:
         loaded, saved = stage_odds.load()
@@ -702,11 +719,17 @@ def run(today=None, records=None, projects=None, city=None, exports=None, cache=
     tested = None
     if run_backtest:
         try:
-            tested = backtest(projects, today)
+            tested = backtest(projects, today, pick=pick)
             # The same test on building-permit applications: issued or built vs. dropped after applying.
-            permits = backtest(permit_cases(rows, records, city, cr.load_json(PLACES, {}) if places is None else places, projects), today)
+            permits = backtest(permit_cases(rows, records, city, cr.load_json(PLACES, {}) if places is None else places, projects), today, pick=pick)
             if tested is not None and permits is not None:
-                tested["permits"] = {k: permits[k] for k in ("projects", "scored", "skipped", "resized", "went", "stalled", "outscores", "thin", "tuned", "checks", "conditions")}
+                tested["permits"] = {k: permits[k] for k in ("projects", "scored", "skipped", "resized", "went", "stalled", "outscores", "thin", "tuned", "checks", "conditions", "pick") if k in permits}
+            # The pick's own backtest runs monthly (--pick, about ten minutes); the daily build carries the last one.
+            saved = cr.load_json(PICK, {}) if not pick else {}
+            if tested is not None and saved.get("site"):
+                tested["pick"] = dict(saved["site"], asOf=saved.get("asOf"))
+                if tested.get("permits") is not None and saved.get("permits"):
+                    tested["permits"]["pick"] = dict(saved["permits"], asOf=saved.get("asOf"))
         except Exception as error:  # noqa: BLE001 - the backtest never stops the rest of the model
             notes.append(f"backtest failed: {error}")
     rep = [r["key"] for r in rows if r["repeated"]]
@@ -729,6 +752,16 @@ def run(today=None, records=None, projects=None, city=None, exports=None, cache=
 
 
 def main(argv, projects=None, today=None):
+    if "--pick" in argv:   # monthly (market.yml): the pick scored against what was built; data/performance.json is the daily build's
+        bt = (run(today, projects=projects, pick=True).get("backtest") or {})
+        site, permits = bt.get("pick"), (bt.get("permits") or {}).get("pick")
+        if site or permits:
+            cr.save_json(PICK, {"version": 1, "asOf": (today or date.today()).isoformat(), "site": site, "permits": permits})
+        for name, p in (("site projects", site), ("permit applications", permits)):
+            if p:
+                print(f"pick backtest, {name}: {p['n']} scored; built size inside the range {p['size']}; "
+                      f"margin {p['margin']}; futures {p['futures']}")
+        return
     result = run(today, projects=projects, fetch_values="--values" in argv)
     cr.save_json(OUT, result)
     for g, r in result["outcomes"]["rates"].items():

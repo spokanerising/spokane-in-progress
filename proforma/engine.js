@@ -1087,20 +1087,28 @@
     const ev = sc.tenure === "rent" ? b.evidenceKind : b.evidence != null ? "sales" : null;
     return Object.assign(out, { evidence: ev, tuned: costTune(sc.type, ctx).id });
   }
+  // Scores a candidate once (by its whole scenario) into `out`, after the program and lock checks. Shared by the quick
+  // search and Explore more designs, so a design scores the same in both.
+  function scorer(ctx, locks, out, seen = new Set()) {
+    const push = (sc, t) => {
+      const key = scKey(sc);
+      if (seen.has(key)) return null;
+      seen.add(key);
+      if (progNo(PROGRAMS.find((g) => g.id === sc.prog), sc, ctx)) return null;   // eligibility after sizing
+      if (locks.units && sc.units !== locks.units) return null;
+      const m = model(sc, ctx, assumptions(sc, ctx));
+      const o = { id: t.id, name: t.name, tenure: sc.tenure, prog: sc.prog, size: sc.size, units: sc.units, floors: sc.floors, margin: m.margin, profit: m.profit, tdc: m.tdc, worth: m.worth,
+        cond: cond(sc), short: m.pk.short, spaces: m.pk.have, where: m.pk.where, ground: sc.ground || null, plat: sc.plat || null, mix: sc.mix || null, scenario: sc };
+      out.push(o);
+      return o;
+    };
+    return push;
+  }
+  const scKey = (sc) => JSON.stringify([sc.type, sc.tenure, sc.prog, sc.size, sc.floors, sc.units, sc.park, sc.ground || "", sc.plat || "", sc.mix || ""]);
   // Every design worth trying on this lot, scored with the reader's numbers. locks: { units, park, tenure, type }:
   // a locked choice holds for every candidate. Returns all scored candidates, best first; the card picks from them.
   function search(sc0, ctx, locks = {}) {
-    const P = ctx.site.P, out = [], seen = new Set();
-    const push = (sc, t) => {
-      const key = JSON.stringify([sc.type, sc.tenure, sc.prog, sc.size, sc.floors, sc.units, sc.park, sc.ground || "", sc.plat || "", sc.mix || ""]);
-      if (seen.has(key)) return;
-      seen.add(key);
-      if (progNo(PROGRAMS.find((g) => g.id === sc.prog), sc, ctx)) return;   // eligibility after sizing
-      if (locks.units && sc.units !== locks.units) return;
-      const m = model(sc, ctx, assumptions(sc, ctx));
-      out.push({ id: t.id, name: t.name, tenure: sc.tenure, prog: sc.prog, size: sc.size, units: sc.units, floors: sc.floors, margin: m.margin, profit: m.profit, tdc: m.tdc, worth: m.worth,
-        cond: cond(sc), short: m.pk.short, spaces: m.pk.have, where: m.pk.where, ground: sc.ground || null, plat: sc.plat || null, mix: sc.mix || null, scenario: sc });
-    };
+    const P = ctx.site.P, out = [], push = scorer(ctx, locks, out);
     for (const t of ctx.snap.D.types) {
       if (why(t, P) || (locks.type && t.id !== locks.type)) continue;
       const ov = Object.assign({}, sc0.ov);
@@ -1151,6 +1159,99 @@
     };
   }
 
+
+  // ---- Explore more designs (issue 329, step 4): a wider search, run off the main thread (proforma/explore.js) ----
+  // Starts from every quick-search result, so it never loses one, then for each building type the lot allows:
+  //  1. layouts: every allowed floor count, home sizes in 50 sq. ft. steps (with the ends and the usual size), and
+  //     home counts below capacity: every count when there are 30 or fewer, otherwise 60, 75, 85 and 95% of capacity
+  //     and both sides of each threshold in the rules (MFTE and Parking 2 People need 4, tax credits about 20, the
+  //     condo line), to rent and to sell, with the reader's parking;
+  //  2. the best layouts of each type again with every program and parking choice (none, then 0.5 to 2 a home on the
+  //     surface, in a garage or podium, or underground; townhome driveways and garages), retail or homes below, and
+  //     a townhome plat as lots or condos;
+  //  3. the best few refined: sizes 10 to 50 sq. ft. either side and a home or two either side.
+  // Work is capped by a fixed number of candidates per type, thinned evenly and never by the clock, so a lot always
+  // gives the same answer. Locks hold for every candidate. Counts: layouts are physical buildings (type, floors, homes,
+  // size, mix, parking as built, ground floor, plat), each counted once; priced versions add tenure and program;
+  // eligible ones can be priced and park what they ask for; hits are layouts with an eligible version at the target.
+  const EXPLORE = { layouts: 900, variants: 12, refine: 4 };
+  const PARK_PER = [0.5, 1, 1.5, 2], PARK_WHERE = ["surface", "inside", "under"];
+  function thin(xs, n, keep) {   // n values spread evenly over xs, always keeping `keep`
+    if (xs.length <= n) return xs;
+    const out = new Set(keep.filter((x) => xs.includes(x)));
+    for (let i = 0; out.size < n && i < n; i++) out.add(xs[Math.round(i * (xs.length - 1) / Math.max(1, n - 1))]);
+    return [...out].sort((a, b) => a - b);
+  }
+  const physKey = (o) => JSON.stringify([o.id, o.floors, o.units, o.size, o.mix || null, o.spaces, o.where, o.ground || null, o.plat || null]);
+  function explore(sc0, ctx, locks = {}, opts = {}) {
+    const B = Object.assign({}, EXPLORE, opts.budget || {}), P = ctx.site.P, out = [], seen = new Set(), push = scorer(ctx, locks, out, seen), tick = opts.progress || (() => {});
+    const quick = opts.quick || search(sc0, ctx, locks);
+    for (const o of quick) if (!seen.has(scKey(o.scenario))) { seen.add(scKey(o.scenario)); out.push(o); }
+    const goal = target(sc0, ctx), D = ctx.snap.D, marks = [4, 20, D.condo && D.condo.maxUnits].filter(Boolean);
+    const types = D.types.filter((t) => !why(t, P) && !(locks.type && t.id !== locks.type));
+    const rank = (xs) => xs.filter((o) => !o.short && !o.cond).sort((x, y) => y.margin - x.margin);
+    types.forEach((t, ti) => {
+      const ov = Object.assign({}, sc0.ov);
+      if (t.id !== sc0.type) FOLLOW.forEach((k) => delete ov[k]);
+      const park0 = carryPark(sc0.park, t.id), extra = locks.ground ? { ground: locks.ground } : {};
+      const b0 = bounds({ type: t.id, floors: t.floors[0], size: t.size[0], units: 1, ov, park: park0 }, ctx);
+      let floors = [], sizes = [];
+      for (let f = b0.floors[0]; f <= b0.floors[1]; f++) floors.push(f);
+      for (let z = Math.ceil(b0.size[0] / 50) * 50; z <= b0.size[1]; z += 50) sizes.push(z);
+      for (const z of [b0.size[0], b0.size[1], t.size[2]]) if (z >= b0.size[0] && z <= b0.size[1] && !sizes.includes(z)) sizes.push(z);
+      sizes.sort((a, b) => a - b);
+      const tenures = locks.tenure ? [locks.tenure] : ["rent", "sell"], per = 8 * tenures.length;
+      while (floors.length * sizes.length * per > B.layouts && sizes.length > 3) sizes = thin(sizes, sizes.length - 1, [t.size[2]]);
+      while (floors.length * sizes.length * per > B.layouts && floors.length > 2) floors = thin(floors, floors.length - 1, [t.floorsStart || t.floors[0]]);
+      // 1. layouts
+      for (const f of floors) for (const z of sizes) {
+        const cap = settle({ type: t.id, tenure: "rent", prog: "market", size: z, units: 1e6, floors: f, ov, park: park0, ...extra }, ctx);
+        if (cap.floors !== f || cap.size !== z) continue;
+        const lo = t.units[0], hi = cap.units;
+        let counts = [];
+        if (locks.units) counts = [locks.units];
+        else if (hi - lo < 30) for (let u = lo; u <= hi; u++) counts.push(u);
+        else counts = [lo, hi, ...[0.6, 0.75, 0.85, 0.95].map((x) => Math.round(hi * x)), ...marks.flatMap((m) => [m - 1, m, m + 1])];
+        counts = [...new Set(counts)].filter((u) => u >= lo && u <= hi);
+        for (const tenure of tenures) for (const u of counts) {
+          const sc = settle({ type: t.id, tenure, prog: "market", size: z, units: u, floors: f, ov, park: park0, ...extra }, ctx);
+          if (sc.floors === f && sc.units === u) push(sc, t);
+        }
+      }
+      // 2. programs, parking, ground floor and plat on the best layouts
+      const parks = locks.park ? [park0] : t.id === "town" ? TOWN_PARK.map((w) => ({ where: w }))
+        : [{ per: 0, count: null, where: "surface" }, ...PARK_PER.flatMap((r) => PARK_WHERE.map((w) => ({ per: r, count: null, where: w })))];
+      const lay = new Set(), best = [];
+      for (const o of rank(out.filter((x) => x.id === t.id))) {
+        const k = JSON.stringify([o.tenure, o.floors, o.units, o.size]);
+        if (!lay.has(k) && best.length < B.variants) { lay.add(k); best.push(o); }
+      }
+      for (const o of best) {
+        const s0 = o.scenario;
+        for (const prog of s0.tenure === "rent" ? PROG_IDS : ["market"]) for (const park of parks) {
+          const sc = settle(Object.assign({}, s0, { prog, park, units: s0.units }), ctx);
+          if (sc.units !== s0.units) continue;
+          push(sc, t);
+          if (!locks.ground && retailOk(sc, ctx)) { const r = settle(Object.assign({}, sc, { ground: sc.ground === "retail" ? "homes" : "retail" }), ctx); if (r.floors === sc.floors) push(r, t); }
+          if (t.id === "town" && sc.tenure === "sell" && D.plat) push(settle(Object.assign({}, sc, { plat: sc.plat === "condo" ? "lots" : "condo" }), ctx), t);
+        }
+      }
+      // 3. refine the best few
+      for (const o of rank(out.filter((x) => x.id === t.id)).slice(0, B.refine)) {
+        for (const dz of [-50, -20, -10, 10, 20, 50]) push(settle(Object.assign({}, o.scenario, { size: o.size + dz }), ctx), t);
+        if (!locks.units) for (const du of [-2, -1, 1, 2]) { const sc = settle(Object.assign({}, o.scenario, { units: o.units + du }), ctx); if (sc.units === o.units + du) push(sc, t); }
+      }
+      tick((ti + 1) / types.length, out.length);
+    });
+    out.sort((x, y) => (!!x.short - !!y.short) || (!!x.cond - !!y.cond) || y.margin - x.margin);
+    const ok = out.filter((o) => !o.short && !o.cond);
+    // The tradeoff between homes and margin: designs no other eligible one beats on both (ties go to the first found).
+    const frontier = [];
+    let top = -Infinity;
+    for (const o of ok.slice().sort((x, y) => y.units - x.units || y.margin - x.margin)) if (o.margin > top) { frontier.push(o); top = o.margin; }
+    return { list: out, best: ok[0] || null, quickBest: (pick(quick) || {}).best || null, frontier: frontier.reverse(), goal,
+      counts: { layouts: new Set(out.map(physKey)).size, priced: out.length, eligible: ok.length, hits: new Set(ok.filter((o) => o.margin >= goal).map(physKey)).size, types: types.length } };
+  }
 
   // ---- Demand check (issue 329, step 5b; Anthony, Dec 14): does a design fit what people here rent or buy? -------
   // Four checks, each "ok", "watch" or "miss", and none when its data is missing: bedrooms (rentals: the kind of home
@@ -1348,7 +1449,7 @@
     return { allin, building, rows, g, lo, hi, says: allin < lo * 0.85 ? "below" : allin > hi * 1.15 ? "above" : "near" };
   }
 
-  const E = { limitsOn, tenantUtil, costCheck, measured, MEASURED, demand, renterBeds, localMix, fitList, UKIND, unc, swings, scenario, draws, simulate, simStart, simRun, simEnd, order, rank, levyOf, assess, LEVEL, hasProg: has, mix, groups, newRatio, costTune, tuned, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
+  const E = { limitsOn, tenantUtil, explore, physKey, EXPLORE, costCheck, measured, MEASURED, demand, renterBeds, localMix, fitList, UKIND, unc, swings, scenario, draws, simulate, simStart, simRun, simEnd, order, rank, levyOf, assess, LEVEL, hasProg: has, mix, groups, newRatio, costTune, tuned, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
   if (typeof module !== "undefined" && module.exports) module.exports = E;
   else root.ProFormaEngine = E;
 })(this);

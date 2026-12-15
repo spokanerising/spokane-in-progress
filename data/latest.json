@@ -2126,7 +2126,7 @@
   },
   {
    "date": "2026-04-02",
-   "homes": 1,
+   "homes": 2,
    "id": "filed:plat-minnehaha-park-homes:2026-04-02",
    "kind": "filed",
    "name": "Minnehaha Park Homes",
@@ -2134,7 +2134,7 @@
    "project": "plat-minnehaha-park-homes",
    "source": "city",
    "stage": "Applied",
-   "text": "Building permit filed for Minnehaha Park Homes, one home in Minnehaha."
+   "text": "Building permit filed for Minnehaha Park Homes, two homes in Minnehaha."
   },
   {
    "date": "2026-04-02",
@@ -3659,64 +3659,64 @@
    "stage": "Approved"
   },
   "plat-15th-avenue": {
-   "homes": 1,
+   "homes": 2,
    "name": "15th Avenue",
    "neighborhood": "Lincoln Heights",
    "stage": "Approved"
   },
   "plat-ah-land": {
-   "homes": 1,
+   "homes": 2,
    "name": "1728 W Buckeye Ave",
    "neighborhood": "Emerson/Garfield",
    "stage": "Applied"
   },
   "plat-ah-land-sp": {
-   "homes": 1,
+   "homes": 2,
    "name": "1729 W Grace Ave",
    "neighborhood": "Emerson/Garfield",
    "stage": "Applied"
   },
   "plat-baldwin-and-regal": {
-   "homes": 2,
+   "homes": 3,
    "name": "2901 E Baldwin Ave",
    "neighborhood": "Chief Garry Park",
    "stage": "Under Construction"
   },
   "plat-bond": {
-   "homes": 1,
+   "homes": 2,
    "name": "1215 E Christmas Tree Ln",
    "neighborhood": "Rockwood",
    "stage": "Approved"
   },
   "plat-chebotarev": {
-   "homes": 1,
+   "homes": 2,
    "name": "6206 N Smith St",
    "neighborhood": "Hillyard",
-   "stage": "Complete"
+   "stage": "Under Construction"
   },
   "plat-cornerstone": {
-   "homes": 1,
+   "homes": 2,
    "name": "1324 W Dalton Ave",
    "neighborhood": "Emerson/Garfield",
    "stage": "Applied"
   },
   "plat-courtland-avenue": {
-   "homes": 1,
+   "homes": 2,
    "name": "Courtland Avenue",
    "neighborhood": "Bemiss",
    "stage": "Approved"
   },
   "plat-dziubenko": {
-   "homes": 1,
+   "homes": 2,
    "name": "3986 S Trainor Rd",
    "neighborhood": "Grandview/Thorpe",
    "stage": "Applied"
   },
   "plat-emanuel-unit-lot": {
-   "homes": 1,
+   "homes": 2,
    "name": "Emanuel Unit Lot",
    "neighborhood": "Lincoln Heights",
-   "stage": "Complete"
+   "stage": "Under Construction"
   },
   "plat-greeley-27th-avenue": {
    "homes": 5,
@@ -3725,13 +3725,13 @@
    "stage": "Under Construction"
   },
   "plat-kahrimanovic": {
-   "homes": 1,
+   "homes": 2,
    "name": "4216 E 23rd Ave",
    "neighborhood": "Lincoln Heights",
    "stage": "Under Construction"
   },
   "plat-lincoln-sinto": {
-   "homes": 1,
+   "homes": 2,
    "name": "1404 N Lincoln St",
    "neighborhood": "Emerson/Garfield",
    "stage": "Approved"
@@ -3743,19 +3743,19 @@
    "stage": "Under Construction"
   },
   "plat-locarno": {
-   "homes": 1,
+   "homes": 2,
    "name": "1203 S Crestline St",
    "neighborhood": "Lincoln Heights",
    "stage": "Applied"
   },
   "plat-minnehaha-park-homes": {
-   "homes": 1,
+   "homes": 2,
    "name": "Minnehaha Park Homes",
    "neighborhood": "Minnehaha",
    "stage": "Applied"
   },
   "plat-palazzo-addition": {
-   "homes": 1,
+   "homes": 2,
    "name": "1707 N Stone St",
    "neighborhood": "Chief Garry Park",
    "stage": "Applied"
@@ -3773,7 +3773,7 @@
    "stage": "Complete"
   },
   "plat-siaz": {
-   "homes": 1,
+   "homes": 2,
    "name": "1107 S Greene St",
    "neighborhood": "Lincoln Heights",
    "stage": "Approved"
@@ -3791,7 +3791,7 @@
    "stage": "Applied"
   },
   "plat-wolf": {
-   "homes": 1,
+   "homes": 2,
    "name": "1611 N Adams St",
    "neighborhood": "West Central",
    "stage": "Applied"
@@ -3823,7 +3823,7 @@
     "month": "2026-03"
    },
    {
-    "homes": 105,
+    "homes": 106,
     "month": "2026-04"
    },
    {
