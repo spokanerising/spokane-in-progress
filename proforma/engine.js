@@ -1412,7 +1412,24 @@
     return order(list.slice(0, 6).map((o) => Object.assign({ o }, simulate(o.scenario, ctx, ds))), ds.length);
   }
 
-  const E = { explore, physKey, EXPLORE, measured, MEASURED, demand, renterBeds, localMix, fitList, UKIND, unc, swings, scenario, draws, simulate, simStart, simRun, simEnd, order, rank, levyOf, assess, LEVEL, hasProg: has, mix, groups, newRatio, costTune, tuned, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
+  // Public cost evidence beside the estimate (issue 324, step 5): this design's cost a sq. ft. of floor, all in and the
+  // building alone, against the public figures in proforma/cost-evidence.json, each moved from its own year to today at
+  // the escalation rate. Never an input. near: within 15% of the local all-in range; below or above it otherwise.
+  function costCheck(m, CE, today) {
+    if (!CE || !Array.isArray(CE.items) || !m || !(m.gfa > 0)) return null;
+    const g = CE.escalation && CE.escalation.rate > -0.2 && CE.escalation.rate < 0.3 ? CE.escalation.rate : 0;
+    const rows = CE.items.filter((x) => x.value > 0 && x.observed && (x.basis === "allin" || x.basis === "building")).map((x) => {
+      const yrs = today ? Math.max(0, months(x.observed, today)) / 12 : 0;
+      return Object.assign({}, x, { yrs, today: x.value * Math.pow(1 + g, yrs) });
+    });
+    const allin = m.tdc / m.gfa, building = (m.hard + m.park) / m.gfa;
+    const local = rows.filter((x) => x.basis === "allin" && x.tier === "Spokane").map((x) => x.today);
+    if (!local.length) return { allin, building, rows, g, lo: null, hi: null, says: null };
+    const lo = Math.min(...local), hi = Math.max(...local);
+    return { allin, building, rows, g, lo, hi, says: allin < lo * 0.85 ? "below" : allin > hi * 1.15 ? "above" : "near" };
+  }
+
+  const E = { explore, physKey, EXPLORE, costCheck, measured, MEASURED, demand, renterBeds, localMix, fitList, UKIND, unc, swings, scenario, draws, simulate, simStart, simRun, simEnd, order, rank, levyOf, assess, LEVEL, hasProg: has, mix, groups, newRatio, costTune, tuned, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
   if (typeof module !== "undefined" && module.exports) module.exports = E;
   else root.ProFormaEngine = E;
 })(this);

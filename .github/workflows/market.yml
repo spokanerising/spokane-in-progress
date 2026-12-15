@@ -18,7 +18,7 @@ on:
 
 permissions:
   contents: write
-  issues: write             # charges.py notes what it changed or held on issue 324
+  issues: write             # charges.py and atlas_health.py note what changed, was held or went stale on issue 324
 
 concurrency:
   group: refresh            # shares the daily build's queue, so commits never collide
@@ -74,6 +74,12 @@ jobs:
       - name: Market evidence, dated and with a status (issue 336)
         continue-on-error: true   # reads only the files above; a problem keeps the last good file
         run: python3 evidence.py
+      - name: Atlas data health, said on issue 324 when a source is stale (issue 324, step 7)
+        continue-on-error: true   # a report only; never blocks saving the figures
+        if: github.event_name != 'schedule' || github.event.schedule == '37 15 20 * *'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 atlas_health.py
       - name: Save the new figures
         run: |
           git config user.name "github-actions"
