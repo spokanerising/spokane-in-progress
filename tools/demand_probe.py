@@ -50,7 +50,7 @@ import sepa  # noqa: E402
 
 say("## SEPA checklists read from the Internet Archive")
 rows = []
-for rec, url in sorted(housing.items()):
+for rec, url in sorted(housing.items()) if os.environ.get("SEPA") else []:   # slow: the Archive allows a few a minute
     st, body = get("https://archive.org/wayback/available?url=" + urllib.parse.quote(url, safe=""))
     snap = ((json.loads(body or b"{}").get("archived_snapshots") or {}).get("closest") or {}) if st == 200 else {}
     if not snap.get("available"):
