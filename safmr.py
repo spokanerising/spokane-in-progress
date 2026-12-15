@@ -15,7 +15,7 @@ at least 15 Spokane ZIP codes with every value between half and double the last 
 
 Runs monthly in .github/workflows/market.yml. Standard library only (an .xlsx is a zip of XML).
 """
-import io, json, os, re, sys, urllib.request, zipfile
+import io, json, os, re, sys, urllib.parse, urllib.request, zipfile
 import xml.etree.ElementTree as ET
 from datetime import date
 
@@ -80,21 +80,41 @@ def parse(xlsx, area=AREA):
     return out
 
 
+INDEX = "https://www.huduser.gov/portal/datasets/fmr/smallarea/index.html"
+
+
+def links(today):
+    """Candidate files, newest year first: the ones HUD's Small Area FMR page links, then the usual names."""
+    fy = today.year + (1 if today.month >= 10 else 0)   # HUD's fiscal year starts October 1
+    found = []
+    try:
+        page = get(INDEX).decode("utf-8", "replace")
+        for href in re.findall(r'href="([^"]*safmrs?[^"]*\.xlsx)"', page, re.I):
+            m = re.search(r"fy(\d{4})", href, re.I)
+            if m:
+                found.append((int(m.group(1)), urllib.parse.urljoin(INDEX, href)))
+    except Exception as e:  # the usual names still get a try
+        print(f"index: {type(e).__name__}: {e}"[:200])
+    found.sort(key=lambda x: -x[0])
+    print(f"index lists {len(found)} files: {[u for _, u in found[:4]]}")
+    return found + [(y, BASE.format(y=y) + n.format(y=y)) for y in (fy, fy - 1) for n in NAMES]
+
+
 def fetch(today=None):
     """(year, url, table) for the newest year HUD has published, newest first."""
-    today = today or date.today()
-    fy = today.year + (1 if today.month >= 10 else 0)   # HUD's fiscal year starts October 1
     errors = []
-    for y in (fy, fy - 1):
-        for name in NAMES:
-            url = BASE.format(y=y) + name.format(y=y)
-            try:
-                t = parse(get(url))
-                if t:
-                    return y, url, t
-                errors.append(f"{url}: no {AREA} rows")
-            except Exception as e:  # try the next name; report every failure
-                errors.append(f"{url}: {type(e).__name__}: {e}"[:200])
+    for y, url in links(today or date.today()):
+        try:
+            body = get(url)
+            if not body.startswith(b"PK"):
+                errors.append(f"{url}: not an .xlsx ({len(body)} bytes: {body[:80]!r})")
+                continue
+            t = parse(body)
+            if t:
+                return y, url, t
+            errors.append(f"{url}: no {AREA} rows")
+        except Exception as e:  # try the next name; report every failure
+            errors.append(f"{url}: {type(e).__name__}: {e}"[:200])
     raise RuntimeError("; ".join(errors))
 
 
