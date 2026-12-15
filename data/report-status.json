@@ -8,24 +8,41 @@
    "url": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-11-23.pdf"
   },
   "count": 18,
-  "expected": "2026-12-06",
+  "expected": "2026-12-13",
   "next": {
-   "week": "2026-12-06",
+   "week": "2026-12-13",
    "links": [
     {
-     "date": "2026-12-06",
-     "label": "Sun., Dec. 6",
-     "url": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-12-06.pdf"
+     "date": "2026-12-13",
+     "label": "Sun., Dec. 13",
+     "url": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-12-13.pdf"
     },
     {
-     "date": "2026-12-07",
-     "label": "Mon., Dec. 7",
-     "url": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-12-07.pdf"
+     "date": "2026-12-14",
+     "label": "Mon., Dec. 14",
+     "url": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-12-14.pdf"
     }
    ]
   },
-  "overdue": false,
-  "missing": []
+  "overdue": true,
+  "missing": [
+   {
+    "week": "2026-12-13",
+    "label": "Week ending Dec. 13",
+    "links": [
+     {
+      "date": "2026-12-13",
+      "label": "Sun., Dec. 13",
+      "url": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-12-13.pdf"
+     },
+     {
+      "date": "2026-12-14",
+      "label": "Mon., Dec. 14",
+      "url": "https://static.spokanecity.org/documents/business/statistics/daily-activity-report/2026/daily-activity-report-2026-12-14.pdf"
+     }
+    ]
+   }
+  ]
  },
  "monthly": {
   "latest": "2026-10",
