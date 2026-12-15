@@ -100,9 +100,38 @@ def links(today):
     return found + [(y, BASE.format(y=y) + n.format(y=y)) for y in (fy, fy - 1) for n in NAMES]
 
 
+ARCGIS = "https://services.arcgis.com/VTyQ9soqVukalItT/ArcGIS/rest/services/HUD_PDR_Small_Area_Fair_Market_Rents/FeatureServer/0"
+
+
+def from_arcgis():
+    """(year, url, table) from HUD's own ArcGIS layer of Small Area FMRs (huduser.gov sends scripts an empty page)."""
+    meta = json.loads(get(ARCGIS + "?f=json"))
+    names = [f["name"] for f in meta.get("fields", [])]
+    print(f"layer fields: {names}")
+    up = {n.upper(): n for n in names}
+    zf = next(up[k] for k in up if "ZIP" in k or "ZCTA" in k)
+    af = next(up[k] for k in up if "NAME" in k)
+    bf = []
+    for b in range(5):
+        bf.append(next(up[k] for k in up if f"{b}BR" in k.replace("_", "") and "PAY" not in k and "90" not in k and "110" not in k))
+    q = urllib.parse.urlencode({"where": f"UPPER({af}) LIKE '%{AREA.upper()}%'", "outFields": ",".join([zf, af] + bf), "returnGeometry": "false", "f": "json"})
+    got = json.loads(get(ARCGIS + "/query?" + q))
+    feats = got.get("features") or []
+    print(f"{len(feats)} rows; first: {feats[0]['attributes'] if feats else got}"[:600])
+    t = {str(f["attributes"][zf]).zfill(5): [int(round(float(f["attributes"][b]))) for b in bf] for f in feats if all(f["attributes"].get(b) for b in bf)}
+    m = re.search(r"(20\d\d)", json.dumps(meta.get("description", "")) + meta.get("name", ""))
+    return (int(m.group(1)) if m else None), ARCGIS, t
+
+
 def fetch(today=None):
     """(year, url, table) for the newest year HUD has published, newest first."""
     errors = []
+    try:
+        y, url, t = from_arcgis()
+        if t:
+            return y, url, t
+    except Exception as e:  # the spreadsheet still gets a try
+        errors.append(f"{ARCGIS}: {type(e).__name__}: {e}"[:300])
     for y, url in links(today or date.today()):
         try:
             body = get(url)
