@@ -60,6 +60,11 @@ def prov(files, today, root=HERE):
     return json.loads(r.stdout)
 
 
+def months_between(ym, today):
+    y, m = map(int, ym[:7].split("-"))
+    return (int(today[:4]) - y) * 12 + int(today[5:7]) - m
+
+
 def hand_checked(today, root=HERE):
     """Hand-checked public figures past their staleAfter date."""
     try:
@@ -67,7 +72,19 @@ def hand_checked(today, root=HERE):
     except (OSError, ValueError):
         return ["Public cost figures (proforma/cost-evidence.json): missing or unreadable"]
     out = []
-    for x in ce.get("items", []) + ([dict(ce["escalation"], label="Cost escalation rate")] if ce.get("escalation") else []):
+    try:   # costs.py's monthly BLS figures stand in for the hand-checked ones while they're fresh
+        ck = json.load(open(os.path.join(root, "data", "costs.json")))
+    except (OSError, ValueError):
+        ck = {}
+    extra = [dict(ce[k], label=name) for k, name in (("escalation", "Cost escalation rate"), ("share", "Construction's share of cost")) if ce.get(k)]
+    for k, name, keep in (("materials", "Materials price index", 6), ("labor", "Construction pay, Spokane and Seattle", 26)):
+        if not ce.get(k):
+            continue
+        got = (ck.get(k) or {}).get("observed")
+        if got and months_between(got, today) <= keep:
+            continue
+        extra.append(dict(ce[k], label=name + (f" (costs.py last read {got})" if got else " (costs.py hasn't run)")))
+    for x in ce.get("items", []) + extra:
         if x.get("staleAfter") and today > x["staleAfter"]:
             out.append(f"{x.get('label') or x.get('id')}: due for a check since {x['staleAfter']} ({x.get('source', '')})")
     return out
