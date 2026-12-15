@@ -22,8 +22,9 @@ const ctxOf = (L, P, D) => ({ snap: { D: D || G.D, market: L.market, rents: L.re
 const start = (L) => Object.assign({}, L.runs[0].sc, { ov: {} });
 const r3 = (v) => Math.round(v * 1000) / 1000;
 
-// 1. The baseline (Dec 14, 2026, golden data). [lot, designs tested, winner type, tenure, program, homes, margin]
-const BASE = [["b2418", 134, "town", "rent", "mfte8", 4, 0.123], ["b2318", 156, "town", "sell", "market", 40, 0.008], ["b2411", 153, "walk", "rent", "mfte8", 60, 0.086]];
+// 1. The baseline (Dec 14, 2026, golden data; Dec 15: +16 designs each, parking tried on the best eight, issue 381).
+// [lot, designs tested, winner type, tenure, program, homes, margin]
+const BASE = [["b2418", 150, "town", "rent", "mfte8", 4, 0.123], ["b2318", 172, "town", "sell", "market", 40, 0.008], ["b2411", 169, "walk", "rent", "mfte8", 60, 0.086]];
 for (const [id, n, type, tenure, prog, units, margin] of BASE) {
   const L = G.lots[id], list = E.search(start(L), ctxOf(L)), b = E.pick(list).best;
   check(list.length === n && b.id === type && b.tenure === tenure && b.prog === prog && b.units === units && r3(b.margin) === margin,

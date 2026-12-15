@@ -105,7 +105,7 @@ function picks() {
       const { snap } = snapOf(r.q.on && r.q.on < input.today ? r.q.on : null), site = E.site(r.q.p, layers, snap);
       site.B = null; site.mode = null;
       const ctx = { snap, site }, sc0 = Object.assign({}, r.sc, { ov: {} }), ds = E.draws(ctx, PICK_DRAWS);
-      const list = E.search(sc0, ctx, {}), ok = list.filter((o) => !o.short && !o.cond), P = E.pick(list);
+      const list = E.search(sc0, ctx, {}), ok = list.filter((o) => !o.short && !o.cond), P = E.pick(list, ctx);
       if (!P) { out.push({ key: r.row.key, skip: "nothing could be tested" }); continue; }
       const key = (o) => JSON.stringify([o.id, o.tenure, o.prog, o.units, o.size, o.floors, o.spaces, o.where, o.ground, o.plat]);
       const short = [], seen = new Set();
