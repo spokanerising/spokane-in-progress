@@ -44,7 +44,7 @@ Step 4: backtest. The pro forma (proforma/backtest.js, Node) runs on every
   project that went ahead breaks even. evidence.py publishes it
   (tune.cost.small/large) and the engine applies it.
 
-Hand-off to the futures test (#329): "spreads", the 10th to 90th percentile of
+Hand-off to the futures test (issue 329): "spreads", the 10th to 90th percentile of
   how far construction time, permit review, loan rates, rents and house prices
   really moved between filing and opening (HORIZON months); evidence.py turns
   them into range.* items and the engine draws them in place of illustrative
@@ -376,7 +376,7 @@ def band(xs, months, h, digits=3, **kw):
 
 
 def spreads(fc, rates, rent_rows, history, h=HORIZON):
-    """What Spokane's record says about the futures test's ranges (issue 336's hand-off to #329). For each driver,
+    """What Spokane's record says about the futures test's ranges (issue 336's hand-off to issue 329). For each driver,
     the 10th and 90th percentile of what really happened, so the Monte Carlo can draw observed ranges in place of
     illustrative ones:
       build, review  months of construction (issue to final) and of permit review (filing to issue), one project to the

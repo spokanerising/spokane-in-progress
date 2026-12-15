@@ -349,7 +349,7 @@ RANGE_WHAT = {"build.small": "Construction months off the median, one project to
 
 
 def ranges(pf):
-    """Ranges for the futures test, measured (performance.py "spreads"; issue 336's hand-off to #329): the 10th and
+    """Ranges for the futures test, measured (performance.py "spreads"; issue 336's hand-off to issue 329): the 10th and
     90th percentile of what really happened in Spokane, as changes from today's figure. lo and hi are what the engine
     reads; 'proxy' when the record covers too few separate stretches to stand alone."""
     sp = (pf or {}).get("spreads") or {}
