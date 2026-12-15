@@ -13,7 +13,8 @@ at least 15 Spokane ZIP codes with every value between half and double the last 
     python3 safmr.py          fetch and apply
     python3 safmr.py --dry    print what would change, write nothing
 
-Runs monthly in .github/workflows/market.yml. Standard library only (an .xlsx is a zip of XML).
+Runs monthly in .github/workflows/market.yml. Standard library only. HUD's own ArcGIS table first (huduser.gov
+sends scripts an empty page from GitHub); the spreadsheet as a fallback (an .xlsx is a zip of XML).
 """
 import io, json, os, re, sys, urllib.parse, urllib.request, zipfile
 import xml.etree.ElementTree as ET
@@ -96,7 +97,6 @@ def links(today):
     except Exception as e:  # the usual names still get a try
         print(f"index: {type(e).__name__}: {e}"[:200])
     found.sort(key=lambda x: -x[0])
-    print(f"index lists {len(found)} files: {[u for _, u in found[:4]]}")
     return found + [(y, BASE.format(y=y) + n.format(y=y)) for y in (fy, fy - 1) for n in NAMES]
 
 
@@ -107,12 +107,10 @@ ARCGIS = SERVICE + "/0"
 def layer():
     """The service's layer or table that carries the rents by bedroom: (url, its description)."""
     svc = json.loads(get(SERVICE + "?f=json"))
-    print(f"service: layers {[(x['id'], x['name']) for x in svc.get('layers', [])]}, tables {[(x['id'], x['name']) for x in svc.get('tables', [])]}")
     for x in svc.get("layers", []) + svc.get("tables", []):
         url = f"{SERVICE}/{x['id']}"
         meta = json.loads(get(url + "?f=json"))
         names = [f["name"] for f in meta.get("fields", [])]
-        print(f"{x['id']} {x['name']}: {names}"[:800])
         if any("0BR" in n.upper().replace("_", "") for n in names):
             return url, meta
     raise ValueError("no layer with rents by bedroom")
@@ -135,7 +133,6 @@ def from_arcgis():
     t = {str(f["attributes"][zf]).zfill(5): [int(round(float(f["attributes"][b]))) for b in bf] for f in feats if all(f["attributes"].get(b) for b in bf)}
     # The fiscal year: HUD publishes each year's rents in August or September, for October 1; the layer's last edit says when.
     ms = (meta.get("editingInfo") or {}).get("dataLastEditDate") or (meta.get("editingInfo") or {}).get("lastEditDate")
-    print(f"editingInfo: {meta.get('editingInfo')}")
     d = date.fromtimestamp(ms / 1000) if ms else None
     return (d.year + (1 if d.month >= 8 else 0) if d else None), ARCGIS, t
 

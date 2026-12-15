@@ -317,18 +317,28 @@
     const it = ctx.snap.ev && ctx.snap.ev["rent.new"];
     return it && it.status === "observed" && it.value > 0.8 && it.value < 2 ? it.value : 1;
   }
+  // The ZIP code's rent against the metro's, for a bedroom count (issue 381): HUD's Small Area Fair Market Rent for the
+  // ZIP code over the metro's Fair Market Rent for the same year (data/proforma.json "rentZip", safmr.py). It replaces
+  // Zillow's rent index, which mostly follows rented houses and put a South Hill studio near a two-bed's rent. null
+  // without the table or the ZIP code; the Zillow ratio stands in.
+  function zipRent(ctx, b) {
+    const Z = ctx.snap.D.rentZip, row = Z && ctx.site.zip && Array.isArray(Z.zips) && Z.zips.find((r) => r[0] === ctx.site.zip), m = Z && Z.metro;
+    if (!row || !m || !(row[b + 1] > 0) || !(m[b] > 0)) return null;
+    return { ratio: clamp(row[b + 1] / m[b], 0.7, 1.5), here: row[b + 1], metro: m[b], year: Z.year, id: "rentZip" };
+  }
   function groups(sc, ctx) {
     const D = ctx.snap.D, S = bedSizes(D), by = (sc.ov && sc.ov.rentBy) || {}, nr = newRatio(ctx);
     const zCounty = (zipRatio("rent", ctx, "county") || {}).ratio || 1, zCity = (zipRatio("rent", ctx) || {}).ratio || 1;
     const n = mix(sc, ctx), u = n.reduce((x, y) => x + y, 0);
     const avgRef = u ? n.reduce((t, c, b) => t + c * S[b], 0) / u : 0, k = avgRef && sc.size > 0 ? sc.size / avgRef : 1;
     return n.map((count, b) => {
-      const r = resolveRent(b, ctx), z = r.kind === "est" ? zCity : zCounty;   // the survey is county-wide; the old placeholder, city-wide
+      const r = resolveRent(b, ctx), zb = zipRent(ctx, b);
+      const z = r.kind === "est" ? zCity : zb ? zb.ratio : zCounty;   // the survey is county-wide; the old placeholder, city-wide
       const nb = r.kind === "est" ? 1 : nr;   // the placeholder was already a new-building level
       const mine = by[b] != null && Number.isFinite(+by[b]), market = Math.round(r.rent * z * nb / 5) * 5;
       const size = S[b] * k, off = size / r.ref - 1;
       return { beds: b, count, size, ref: r.ref, far: Math.abs(off) > FAR ? (off > 0 ? "bigger" : "smaller") : null, market, rent: mine ? +by[b] : market,
-        vac: r.vac, src: mine ? "mine" : r.kind, kind: r.kind, id: r.id, survey: r.survey, from: r.from, zip: z, newRatio: nb };
+        vac: r.vac, src: mine ? "mine" : r.kind, kind: r.kind, id: r.id, survey: r.survey, from: r.from, zip: z, zipBy: r.kind !== "est" && zb ? "safmr" : "zillow", newRatio: nb };
     });
   }
   // The building's rent per home (before vacancy) and vacancy, from its bedroom groups: the rents the model uses, or
@@ -382,7 +392,7 @@
         opElecFixed: O.elecFixed, opElecHome: U ? 12 * U.elec[sc.floors >= 3 ? "apt" : "low"][beds(sc.size)] : O.elecHome, opStorm: O.storm || 0,
         opAdmin: O.admin, opLand: O.land, opReserve: O.reserve, opScale: kT, wsgBy: "owner", elecBy: U ? "tenant" : "owner",
         permLtv: O.perm.ltv, permDscr: O.perm.dscr, permClose: O.perm.closing, permYears: O.perm.years }))(D.operations, D.utilities) : {}),
-      ...(D.build && D.build.types[sc.type] ? ((B, P) => ({ bStart: P.start, bBldg: P.bldg, bKitchen: B.kitchen, bBath: B.bath, bWall: P.wall, bRoof: P.roof,
+      ...(D.build && D.build.types[sc.type] ? ((B, P) => ({ bStart: P.start, bBldg: P.bldg, bKitchen: B.kitchen, bBath: B.bath, ...(B.systems != null ? { bSystems: B.systems } : {}), bWall: P.wall, bRoof: P.roof,
         bRest: restPerSqFt(D, sc.type) }))(D.build, D.build.types[sc.type]) : {}),
       ...(D.site ? ((S) => ({ siteSurvey: S.survey, siteSurveyHome: S.surveyHome, siteGrade: S.grade, siteService: S.service, siteExtend: S.extend,
         siteStorm: S.storm, siteSidewalk: S.sidewalk, siteExtra: 0 }))(D.site) : {}),
@@ -622,7 +632,7 @@
   function restPerSqFt(D, type) {
     const B = D.build, P = B.types[type], t = D.types.find((x) => x.id === type), [u, size, floors] = P.ref;
     const g = shape(D, type, u, size, floors, t.eff);
-    const named = P.start + P.bldg * g.bldgs + B.kitchen * u + B.bath * bathsOf(D, { units: u, size }) + P.wall * g.wall + P.roof * g.foot;
+    const named = P.start + P.bldg * g.bldgs + (B.kitchen + (B.systems || 0)) * u + B.bath * bathsOf(D, { units: u, size }) + P.wall * g.wall + P.roof * g.foot;
     return Math.max(0, Math.round((t.cost * g.gfa - named) / g.gfa * 100) / 100);
   }
   // The parts for this design, or null without the data (old files) or the reader's numbers. The type's cost a sq. ft.
@@ -632,6 +642,7 @@
     if (!D.build || !D.build.types[sc.type] || a.bRest == null) return null;
     const g = shape(D, sc.type, sc.units, sc.size, sc.floors, t.eff), k = a.cost / t.cost, baths = bathsOf(D, sc);
     const lines = [["start", 1, a.bStart], ["bldg", g.bldgs, a.bBldg], ["kitchen", sc.units, a.bKitchen], ["bath", baths, a.bBath],
+      ...(a.bSystems != null ? [["systems", sc.units, a.bSystems]] : []),   // issue 381: what every home needs whatever its size
       ["wall", g.wall, a.bWall], ["roof", g.foot, a.bRoof], ["rest", g.gfa, a.bRest]].map(([id, q, c]) => [id, q, c * k, q * c * k]);
     const stairs = Math.min(g.gfa - sc.units * sc.size, D.build.types[sc.type].stairs * sc.floors * D.build.stairSqFt);
     return { lines, total: lines.reduce((x, l) => x + l[3], 0), flat: g.gfa * a.cost, gfa: g.gfa, foot: g.foot, wall: g.wall, bldgs: g.bldgs, baths,
@@ -1104,6 +1115,7 @@
     };
     return push;
   }
+  const PARK_TRY = [0.5, 1], PARK_TOP = 8;   // spaces a home the search tries when the reader set none, on its best designs (issue 381)
   const scKey = (sc) => JSON.stringify([sc.type, sc.tenure, sc.prog, sc.size, sc.floors, sc.units, sc.park, sc.ground || "", sc.plat || "", sc.mix || ""]);
   // Every design worth trying on this lot, scored with the reader's numbers. locks: { units, park, tenure, type }:
   // a locked choice holds for every candidate. Returns all scored candidates, best first; the card picks from them.
@@ -1141,20 +1153,48 @@
         }
       }
     }
+    // With no parking set (issue 381): the best designs again with half a space and a space a home, on the surface, or in
+    // a garage in the building where the surface can't hold them. Only the best few, to keep the search quick.
+    if (!locks.park && !parkSet(sc0)) {
+      const byMargin = out.filter((o) => !o.short && !o.cond && o.id !== "town").sort((x, y) => y.margin - x.margin), done = new Set();
+      for (const o of byMargin) {
+        if (done.size >= PARK_TOP) break;
+        const k = JSON.stringify([o.id, o.tenure, o.size, o.floors, o.mix]);
+        if (done.has(k)) continue;
+        done.add(k);
+        const t = typeOf(ctx, o.id);
+        for (const per of PARK_TRY) for (const where of ["surface", "inside"]) {
+          const sc = settle(Object.assign({}, o.scenario, { park: { per, count: null, where }, units: locks.units || 1e6, ...(o.mix ? { mix: null } : {}) }), ctx);
+          if (sc.floors !== o.floors) continue;
+          if (o.mix) sc.mix = localMix(ctx, sc.units);
+          const got = push(sc, t);
+          if (got && !got.short) break;   // the surface holds them: no garage needed
+          if (got && got.short && !locks.units) {   // the most homes whose parking fits
+            for (let u = sc.units - 1; u >= t.units[0]; u--) { const s2 = settle(Object.assign({}, sc, { units: u }), ctx); if (!parking(s2, ctx).short) { if (o.mix) s2.mix = localMix(ctx, u); push(s2, t); break; } }
+          }
+        }
+      }
+    }
     out.sort((x, y) => (!!x.short - !!y.short) || (!!x.cond - !!y.cond) || y.margin - x.margin);
     return out;
   }
   // The card's answer from a search: the best we can price; a runner-up (the same kind of building, done another way);
   // something different (another type or tenure); and the best option we can't price yet, if it looks better.
-  function pick(list) {
-    const ok = list.filter((o) => !o.short && !o.cond), best = ok[0] || list[0];
+  // With ctx, the pick is demand-aware (issue 381): designs that clearly miss local demand (demand().miss) are passed
+  // over for the best that fits, and the best set aside comes back as `aside`. The card, the map and the backtest all
+  // open on this one answer.
+  function pick(list, ctx) {
+    const seen = new Map(), fits = (o) => { if (!ctx) return true; if (!seen.has(o)) seen.set(o, demand(o.scenario, ctx)); return !seen.get(o).miss; };
+    const ok = list.filter((o) => !o.short && !o.cond), best = ok.find(fits) || ok[0] || list[0];
     if (!best) return null;
-    const same = (o) => o.id === best.id && o.tenure === best.tenure;
+    const same = (o) => o.id === best.id && o.tenure === best.tenure, good = (o) => o !== best && fits(o);
+    const aside = ctx ? ok.find((o) => o.margin > best.margin && !fits(o)) || null : null;
     return {
       best,
-      runner: ok.find((o) => o !== best && same(o) && (o.size !== best.size || o.floors !== best.floors || o.where !== best.where || o.prog !== best.prog)) || null,
-      other: ok.find((o) => !same(o)) || null,
+      runner: ok.find((o) => good(o) && same(o) && (o.size !== best.size || o.floors !== best.floors || o.where !== best.where || o.prog !== best.prog || o.spaces !== best.spaces)) || null,
+      other: ok.find((o) => good(o) && !same(o)) || null,
       cond: list.find((o) => o.cond && !o.short && o.margin > best.margin) || null,
+      aside: aside && Object.assign({}, aside, { demand: seen.get(aside) }),
       tested: list.length,
     };
   }
@@ -1249,7 +1289,8 @@
     const frontier = [];
     let top = -Infinity;
     for (const o of ok.slice().sort((x, y) => y.units - x.units || y.margin - x.margin)) if (o.margin > top) { frontier.push(o); top = o.margin; }
-    return { list: out, best: ok[0] || null, quickBest: (pick(quick) || {}).best || null, frontier: frontier.reverse(), goal,
+    const PK = pick(ok, ctx);   // demand-aware, as the quick search's pick (issue 381)
+    return { list: out, best: PK ? PK.best : null, quickBest: (pick(quick, ctx) || {}).best || null, frontier: frontier.reverse(), goal,
       counts: { layouts: new Set(out.map(physKey)).size, priced: out.length, eligible: ok.length, hits: new Set(ok.filter((o) => o.margin >= goal).map(physKey)).size, types: types.length } };
   }
 
@@ -1449,7 +1490,7 @@
     return { allin, building, rows, g, lo, hi, says: allin < lo * 0.85 ? "below" : allin > hi * 1.15 ? "above" : "near" };
   }
 
-  const E = { limitsOn, tenantUtil, explore, physKey, EXPLORE, costCheck, measured, MEASURED, demand, renterBeds, localMix, fitList, UKIND, unc, swings, scenario, draws, simulate, simStart, simRun, simEnd, order, rank, levyOf, assess, LEVEL, hasProg: has, mix, groups, newRatio, costTune, tuned, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
+  const E = { limitsOn, tenantUtil, explore, physKey, EXPLORE, costCheck, measured, MEASURED, demand, renterBeds, localMix, fitList, UKIND, unc, swings, scenario, draws, simulate, simStart, simRun, simEnd, order, rank, levyOf, assess, LEVEL, hasProg: has, mix, groups, newRatio, costTune, tuned, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, zipRent, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
   if (typeof module !== "undefined" && module.exports) module.exports = E;
   else root.ProFormaEngine = E;
 })(this);

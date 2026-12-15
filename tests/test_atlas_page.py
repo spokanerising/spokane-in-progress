@@ -475,10 +475,12 @@ with sync_playwright() as pw:
         check(abs(pg.evaluate("ProForma._state().st.ov.cost") - m0["a"]["cost"] * 1.1) < 1e-6, f"{width}px: keep this change sets your building cost")
         pg.click("[data-view=adv]")
         pg.click(".pf__undo[data-reset=cost]")
-        pg.click(".pf__chip[data-type=town]")
+        best = pg.evaluate("ProForma._state().found().best.id")   # another type than the pinned best (issue 381: the pick can be townhomes here)
+        other = next(t for t in pg.eval_on_selector_all(".pf__chip[data-type]", "els => els.map((e) => e.dataset.type)") if t != best)
+        pg.click(f".pf__chip[data-type={other}]")
         pg.click("[data-pin]")
         pg.wait_for_selector(".pf__cmp2")
-        check(pg.locator(".pf__cmp2 thead th").count() == 3, f"{width}px: two designs side by side")
+        check(pg.locator(".pf__cmp2 thead th").count() == 3, f"{width}px: two designs side by side ({best} pinned, then {other})")
         if width == 1280:
             cw = pg.evaluate("document.getElementById('card').getBoundingClientRect().width")
             check(cw >= 900, f"compare opens wide: {cw}px")
@@ -504,8 +506,9 @@ with sync_playwright() as pw:
         st0 = pg.evaluate("ProForma._state().st")
         g = pg.evaluate("(() => { const s = ProForma._state(); return ProFormaEngine.groups(s.st, { snap: s.snap, site: s.lot }); })()")
         check(sum(x["count"] for x in g) == st0["units"], f"{width}px: the mix adds up to the homes: {g}")
-        check(g[1]["rent"] == round(1172 * 1600 / 1400 / 5) * 5 and g[2]["rent"] == round(1389 * 1600 / 1400 / 5) * 5 and g[1]["src"] == "uw",
-              f"{width}px: UW rents, adjusted once for the ZIP code: {g[1]['rent']}, {g[2]['rent']}")
+        z = pg.evaluate("(() => { const s = ProForma._state(), c = { snap: s.snap, site: s.lot }; return [1, 2].map((b) => (ProFormaEngine.zipRent(c, b) || ProFormaEngine.zipRatio('rent', c, 'county') || { ratio: 1 }).ratio); })()")
+        check(g[1]["rent"] == round(1172 * z[0] / 5) * 5 and g[2]["rent"] == round(1389 * z[1] / 5) * 5 and g[1]["src"] == "uw",
+              f"{width}px: UW rents, adjusted once for the ZIP code and bedrooms (HUD, issue 381): {g[1]['rent']}, {g[2]['rent']} at {z}")
         mx = pg.text_content(".pf__mix")   # the source notes are folded behind Source; their text is still there
         check("Spokane County apartments average" in mx and "July to Sept. 2026" in mx, f"{width}px: each rent shows its source and quarter")
         pg.click("[data-mixp='2']")   # family-sized: a three-bedroom the survey doesn't cover
@@ -858,13 +861,13 @@ with sync_playwright() as pw:
               f"{width}px: the futures test, in words, with one bar over 1,000 futures ({v[:60]}; {segs})")
         check("not the odds of getting built" in pg.inner_text(".pf__ml") and pg.locator(".pf__mlt tbody tr").count() >= 2, f"{width}px: a test, not odds; every design tested behind a fold")
         ml = pg.inner_text(".pf__ml")
-        check(pg.locator(".pf__dm li").count() >= 2 and "Set aside" in ml and "studios" in ml, f"{width}px: the demand check, with the studios set aside where few renters live in one")
+        check(pg.locator(".pf__dm li").count() >= 2 and "Set aside" in ml, f"{width}px: the demand check, with the design the pick passed over set aside: {ml[:900]}")
         # Step 4: Explore more designs runs in a worker, keeps the quick answer, and Show it loads exactly what it scored.
         best0 = pg.inner_text(".pf__alt .pf__altn") if pg.locator(".pf__alt .pf__altn").count() else ""
         pg.click("[data-explore]")
         pg.wait_for_function("document.querySelector('.pf__ex') && /Tested/.test(document.querySelector('.pf__ex').innerText)", timeout=120000)
         ex = pg.inner_text(".pf__ex")
-        check("building layouts" in ex and "priced versions" in ex and ("Best explored" in ex or "None beat" in ex), f"{width}px: Explore more designs reports what it tested ({ex[:90]})")
+        check("building layouts" in ex and "priced versions" in ex and ("best explored" in ex.lower() or "None beat" in ex), f"{width}px: Explore more designs reports what it tested ({ex[:160]})")
         check((pg.inner_text(".pf__alt .pf__altn") if pg.locator(".pf__alt .pf__altn").count() else "") == best0, f"{width}px: the quick answer stays as it was")
         go = pg.locator(".pf__ex [data-show]")
         if go.count():

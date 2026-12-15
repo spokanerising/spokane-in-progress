@@ -74,7 +74,7 @@
     const s = k === "cost" ? ((u) => u.id ? ["Spokane", `${t.costSrc}, then ${u.k < 1 ? "lowered" : "raised"} ${Math.round(Math.abs(1 - u.k) * 100)}%, with design and operating costs, so the typical Spokane project of this size that went ahead breaks even (${u.n} projects; no public survey measures these costs here)`] : ["Wash.", t.costSrc])(E.costTune(st.type, ctx())) : k === "land" && P.landValue ? ["Spokane", "County assessed land value for this lot; sale prices often run higher"]
       : k === "tax" && E.levyOf(ctx()) ? ((L) => ["Spokane", `Spokane County levy rates for ${D.levy.year}: $${(L.rate * 1000).toFixed(2)} per $1,000 of value, all levies together, in this lot’s tax code area (${L.tca}, school district ${L.sd}), from the county’s parcel pages; refreshed monthly`])(E.levyOf(ctx()))
       : k === "tif" ? ["Spokane", `${D.sources.tif[1]}: ${lot.tif}${lot.tifMapped ? "" : " (estimated from the lot’s location; the city’s map decides)"}`]
-      : k === "rent" && SNAP.uw ? ["Spokane", `The average of the homes by bedroom above: Spokane County apartment rents from the University of Washington’s survey (${quarterName(SNAP.uw.quarter)})${zipRatio("rent") ? `, adjusted for ZIP code ${lot.zip} with Zillow’s typical rents` : ""}.${pv.uw.stale ? OLD : ""}`]
+      : k === "rent" && SNAP.uw ? ["Spokane", `The average of the homes by bedroom above: Spokane County apartment rents from the University of Washington’s survey (${quarterName(SNAP.uw.quarter)})${E.zipRent(ctx(), 1) ? `, adjusted for ZIP code ${lot.zip} by bedrooms with HUD’s Small Area Fair Market Rents (${D.rentZip.year})` : zipRatio("rent") ? `, adjusted for ZIP code ${lot.zip} with Zillow’s typical rents` : ""}.${pv.uw.stale ? OLD : ""}`]
       : k === "rent" && zipRatio("rent") ? ((z) => ["Spokane", `A placeholder level for new apartments, adjusted for ZIP code ${lot.zip}: Zillow’s typical rent there is $${n0(z.here)}, against $${n0(z.city)} citywide (${monthName(MARKET.month.rent)}).${pv.market.stale ? OLD : ""}`])(zipRatio("rent"))
       : k === "sale" && zipRatio(saleKey()) ? ((z) => ["Spokane", `A placeholder level for new homes, adjusted for ZIP code ${lot.zip}: Zillow’s typical ${saleKey() === "condo" ? "condo" : "home"} value there is ${usd(z.here)}, against ${usd(z.city)} citywide${MARKET.newHome ? `. New homes in the Spokane area sold for a median ${usd(MARKET.newHome.price)} in ${monthName(MARKET.newHome.month)}` : ""}.${pv.market.stale ? OLD : ""}`])(zipRatio(saleKey()))
       : (k === "rate" || k === "perm") && D.rates.live ? ["U.S.", `${k === "rate" ? `SOFR (New York Fed), ${pct(D.rates.sofr, 2)}, plus ${D.rates.constructionSpread * 100} points` : `10-year Treasury, ${pct(D.rates.t10, 2)}, plus ${D.rates.permSpread * 100} points`}; updated weekly, as of ${dayName(D.rates.asOf)}.${pv.rates.stale ? OLD : ""}`]
@@ -282,7 +282,7 @@
   function found() {
     const parkLocked = locks.park == null ? E.parking(st, ctx()).set : locks.park;
     const key = JSON.stringify([lot && lot.P.id, lot && lot.mode, lot && lot.B && lot.B.total, st.ov, st.park, locks, parkLocked]);
-    if (key !== FOUNDKEY) { FOUNDLIST = E.search(st, ctx(), { units: locks.units, park: parkLocked, tenure: locks.tenure }); FOUND = E.pick(FOUNDLIST); FOUNDKEY = key; }
+    if (key !== FOUNDKEY) { FOUNDLIST = E.search(st, ctx(), { units: locks.units, park: parkLocked, tenure: locks.tenure }); FOUND = E.pick(FOUNDLIST, ctx()); FOUNDKEY = key; }
     return { r: FOUND, parkLocked };
   }
   function findHtml() {
@@ -377,6 +377,7 @@
     [FOUND.best, FOUND.runner, FOUND.other].forEach(add);
     PINS.filter((p) => p.mode === lot.mode && !E.cond(p.sc)).forEach((p) => { const m = E.evaluate(p.sc, c); if (!m.pk.short) add(Object.assign(asOpt(p.sc, m), { margin: m.margin, mix: p.sc.mix || null, scenario: p.sc })); });
     FOUNDLIST.forEach(add);
+    if (FOUND.aside && !aside.some((x) => optKey(x) === optKey(FOUND.aside))) aside.push(FOUND.aside);   // the pick passed it over (issue 381)
     return { list: out, aside: aside.sort((x, y) => y.margin - x.margin) };
   }
   function mlRun() {
@@ -419,7 +420,7 @@
     if (!x || (L && x.margin <= L.o.margin)) return "";
     const d = x.demand, why = d.beds && d.beds.s === "miss" ? `only about ${shr(d.beds.renters[d.beds.top])} of renter homes nearby are ${BEDN[d.beds.top].replace("one-beds", "one-bedrooms").replace("two-beds", "two-bedrooms").replace("three-beds", "three or more bedrooms")}, so they would likely fill slowly`
       : d.market && d.market.s === "miss" ? `the homes already coming in ZIP code ${d.market.zip} would be ${shr(d.market.share)} of its ${d.market.who === "renter" ? "renter households" : "households"} with these`
-      : d.price ? `it asks ${shr(Math.abs(d.price.gap))} more than similar homes nearby` : "it misses local demand";
+      : d.price ? `${x.units === 1 ? "it asks" : "they ask"} ${shr(Math.abs(d.price.gap))} more than similar homes nearby` : "it misses local demand";
     return `<div class="pf__aside"><b>Set aside:</b> ${theName(x)} ${L ? `look${x.units === 1 ? "s" : ""} better on paper (${pc(x.margin, 1)} against ${pc(L.o.margin, 1)} profit on cost)` : `would ${x.margin >= A().margin ? "meet your target" : "come closest"} on paper (${pc(x.margin, 1)})`}, but ${why}.</div>`;
   }
   function mlHtml(R) {
@@ -621,12 +622,12 @@
   function mixHtml(m) {
     if (st.tenure !== "rent" || !SNAP.uw) return "";
     const G = E.groups(st, ctx()), a = m.a, uw = SNAP.uw, F = D.rentLimits && D.rentLimits.fmr, c = G.map((g) => g.count), name = mixName(c);
-    const z = G[1].zip, nb = G[1].newRatio || 1, nev = SNAP.ev && SNAP.ev["rent.new"];
-    const zip = (Math.abs(z - 1) >= 0.005 ? `, ${z > 1 ? "+" : "−"}${Math.round(Math.abs(z - 1) * 100)}% for ZIP code ${lot.zip} (Zillow)` : "")
+    const nb = G[1].newRatio || 1, nev = SNAP.ev && SNAP.ev["rent.new"], RZ = D.rentZip;
+    const zipOf = (g) => (Math.abs(g.zip - 1) >= 0.005 ? `, ${g.zip > 1 ? "+" : "−"}${Math.round(Math.abs(g.zip - 1) * 100)}% for ZIP code ${lot.zip} (${g.zipBy === "safmr" ? `HUD’s ${RZ.year} Small Area Fair Market Rent for this size, $${n0(E.zipRent(ctx(), g.beds).here)} vs. $${n0(RZ.metro[g.beds])} for the metro` : "Zillow"})` : "")
       + (nb !== 1 && nev ? `, +${Math.round((nb - 1) * 100)}% for a new building (Spokane homes built since 2020 rent for $${n0(nev.newRent)}, all homes $${n0(nev.allRent)}; Census ${nev.observed})` : "");
     const src = (g) => {
-      const [nm, cls, txt] = g.src === "uw" ? ["Spokane", "local", `Spokane County apartments average <b>$${n0(g.survey.rent)}</b> (${n0(g.survey.sqft)} sq. ft., ${n0(g.survey.units)} homes, ${quarterName(uw.quarter)}, UW)${zip}${SNAP.prov.uw.stale ? "." + OLD : ""}`]
-        : g.src === "proxy" ? ["Estimate", "est", `No Spokane survey of ${g.beds ? "three-bedroom" : "studio"} rents: the ${g.from}-bedroom figure scaled by HUD’s Fair Market Rents ($${n0(F[g.beds])} vs. $${n0(F[g.from])})${zip}`]
+      const [nm, cls, txt] = g.src === "uw" ? ["Spokane", "local", `Spokane County apartments average <b>$${n0(g.survey.rent)}</b> (${n0(g.survey.sqft)} sq. ft., ${n0(g.survey.units)} homes, ${quarterName(uw.quarter)}, UW)${zipOf(g)}${SNAP.prov.uw.stale ? "." + OLD : ""}`]
+        : g.src === "proxy" ? ["Estimate", "est", `No Spokane survey of ${g.beds ? "three-bedroom" : "studio"} rents: the ${g.from}-bedroom figure scaled by HUD’s Fair Market Rents ($${n0(F[g.beds])} vs. $${n0(F[g.from])})${zipOf(g)}`]
         : g.src === "mine" ? ["Yours", "mine", `Your number. The market benchmark is $${n0(g.market)} (${g.kind === "uw" ? "UW survey" : "estimate"}). <button type="button" class="pf__link" data-rentby-reset="${g.beds}">Undo</button>`]
         : ["Placeholder", "est", "A placeholder level for new apartments"];
       const far = g.far ? ` The evidence describes homes of about ${n0(Math.round(g.ref / 10) * 10)} sq. ft.; these are ${n0(Math.round(g.size / 10) * 10)}. The rent isn’t scaled for size, so any premium a ${g.far} home earns is part of the gap.` : "";
@@ -1028,6 +1029,7 @@
       bldg: [b.bldgs > 1 ? `Each building, ${b.bldgs}` : "The building", town ? "fire walls and an electric service for each row" : "stairs, electrical room, fire alarm", "bBldg"],
       kitchen: ["Kitchens", `${n0(st.units)} at $${n0(a.bKitchen * k)}`, "bKitchen"],
       bath: ["Bathrooms", `${n0(Math.round(b.baths))} at $${n0(a.bBath * k)}, by bedrooms`, "bBath"],
+      systems: ["Each home’s systems", `${n0(st.units)} at $${n0((a.bSystems || 0) * k)}: heat, hot water, electrical panel, doors`, "bSystems"],
       wall: ["Outside walls and windows", `${sq(b.wall)} sq. ft. of wall at $${n0(a.bWall * k)}`, "bWall"],
       roof: ["Roof and foundation", `${sq(b.foot)} sq. ft. of footprint at $${n0(a.bRoof * k)}`, "bRoof"],
       rest: ["Everything else", `${sq(b.gfa)} sq. ft. of floor at $${n0(a.bRest * k)}`, "bRest"] };
@@ -1243,7 +1245,7 @@
     ["Building costs", [["cost", "Building cost", "$ a sq. ft.", 1, "cost"], ["soft", "Design, engineering, and legal", "% of building", 0.5, "soft"],
       ["salesTax", "Sales tax on construction", "%", 0.1, "salestax"], ["permits", "Building permit and plan review", "$", 100, "permits"], ["tif", "Traffic impact fees", "$", 100, "tif"], ["hookups", "Water and sewer hookups", "$", 100, "gfc"]]],
     ["Construction by part", [["bStart", "Starting up the job", "$", 1000, "parts"], ["bBldg", "Each building", "$", 1000, "parts"], ["bKitchen", "Each kitchen", "$", 100, "parts"],
-      ["bBath", "Each bathroom", "$", 100, "parts"], ["bWall", "Outside walls and windows", "$ a sq. ft. of wall", 1, "parts"], ["bRoof", "Roof and foundation", "$ a sq. ft. of footprint", 1, "parts"],
+      ["bBath", "Each bathroom", "$", 100, "parts"], ["bSystems", "Each home’s systems", "$", 100, "parts"], ["bWall", "Outside walls and windows", "$ a sq. ft. of wall", 1, "parts"], ["bRoof", "Roof and foundation", "$ a sq. ft. of footprint", 1, "parts"],
       ["bRest", "Everything else", "$ a sq. ft. of floor", 1, "parts"]]],
     ["Site prep", [["siteSurvey", "Survey and soil test", "$", 500, "siteWork"], ["siteSurveyHome", "Survey, more for each home", "$", 10, "siteWork"], ["siteGrade", "Grading", "$ a sq. ft. of footprint a foot of fall", 0.05, "siteWork"],
       ["siteService", "Water or sewer line", "$ a foot", 5, "siteWork"], ["siteExtend", "Extending a main", "$ a foot", 10, "siteWork"], ["siteStorm", "Storm water", "$ a sq. ft. of roof and paving", 0.1, "siteWork"],
@@ -1542,7 +1544,7 @@
       delete st.mix; PREV = null;
       pickType(fits[fits.length - 1].id);
       PINS.length = 0; WI = null; locks.units = null; locks.tenure = null;
-      const r = E.pick(E.search(st, ctx(), {}));
+      const r = E.pick(E.search(st, ctx(), {}), ctx());
       if (r) applyOpt(r.best);   // open on the best fit of every design tested
       const head = el.querySelector(".atlas__sub");
       if (!head) return;
