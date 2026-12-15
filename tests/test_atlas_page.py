@@ -858,6 +858,21 @@ with sync_playwright() as pw:
         check("not the odds of getting built" in pg.inner_text(".pf__ml") and pg.locator(".pf__mlt tbody tr").count() >= 2, f"{width}px: a test, not odds; every design tested behind a fold")
         ml = pg.inner_text(".pf__ml")
         check(pg.locator(".pf__dm li").count() >= 2 and "Set aside" in ml and "studios" in ml, f"{width}px: the demand check, with the studios set aside where few renters live in one")
+        # Step 4: Explore more designs runs in a worker, keeps the quick answer, and Show it loads exactly what it scored.
+        best0 = pg.inner_text(".pf__alt .pf__altn") if pg.locator(".pf__alt .pf__altn").count() else ""
+        pg.click("[data-explore]")
+        pg.wait_for_function("document.querySelector('.pf__ex') && /Tested/.test(document.querySelector('.pf__ex').innerText)", timeout=120000)
+        ex = pg.inner_text(".pf__ex")
+        check("building layouts" in ex and "priced versions" in ex and ("Best explored" in ex or "None beat" in ex), f"{width}px: Explore more designs reports what it tested ({ex[:90]})")
+        check((pg.inner_text(".pf__alt .pf__altn") if pg.locator(".pf__alt .pf__altn").count() else "") == best0, f"{width}px: the quick answer stays as it was")
+        go = pg.locator(".pf__ex [data-show]")
+        if go.count():
+            want = pg.evaluate("(() => { const b = document.querySelector('.pf__ex [data-show]'); return b.closest('tr') ? b.closest('tr').children[2].innerText : document.querySelector('.pf__ex .pf__altv b').innerText; })()")
+            go.first.click()
+            got = pg.evaluate("(ProForma._state().model().margin * 100).toFixed(1) + '%'")
+            check(want.replace("−", "-") == got, f"{width}px: Show it loads the explored design at its margin ({want} vs {got})")
+            pg.click(".pf__tabs [data-tab=f]")
+            pg.wait_for_selector(".pf__ex")
         pg.click(".pf__tabs [data-tab=p]")
         pg.wait_for_selector(".pf__mv")
         sw = pg.evaluate("(() => { const s = ProForma._state(); return ProFormaEngine.swings(s.st, { snap: s.snap, site: s.lot }).map((x) => Math.min(x.low.margin, x.high.margin)); })()")

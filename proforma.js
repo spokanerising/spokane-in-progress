@@ -309,8 +309,49 @@
         ${r.cond ? alt(r.cond.cond === "lihtc" ? "Could do better, with tax credits" : r.cond.cond === "p2p" ? "Could do better, with Parking 2 People" : "Could do better, if insurable", r.cond, r.cond.cond !== "condo" ? COND[r.cond.cond][1]
           : `<span class="pf__flag">Needs a warranty quote.</span> ${cm.ceiling > 0 ? `It could spend up to ${usd(cm.ceiling)} on insurance and still make ${pct(goal)}.` : ""}`, "cond") : ""}
       </div>
-      ${adv() ? `<div class="pf__ml" data-ml aria-live="polite">${mlHtml(mlRun())}</div>` : ""}
+      ${adv() ? `<div class="pf__ex" data-ex>${exHtml()}</div><div class="pf__ml" data-ml aria-live="polite">${mlHtml(mlRun())}</div>` : ""}
       <p class="atlas__fine">The range tests each design with building costs 10% higher, rents or prices 5% lower and three months’ delay, and with the reverse. These are tests, not odds. Placeholder figures are labeled in See the math.</p>`;
+  }
+
+  // ---- issue 329, step 4: Explore more designs (Advanced; opt-in) ---------------------------------------------
+  // The wider search runs in a worker (proforma/explore.js) and never replaces the quick answer above: it adds the
+  // best design it found, if better, and the tradeoff between more homes and more profit. A change of lot, lock or
+  // number makes a run stale: it is stopped and the button comes back. Without workers it runs here, once.
+  let EX = null, EXJOB = 0, WK = null;
+  const exStop = () => { EXJOB++; if (WK) { WK.terminate(); WK = null; } };
+  function exRun() {
+    const { parkLocked } = found(), c = ctx(), key = FOUNDKEY, id = ++EXJOB;
+    if (WK) { WK.terminate(); WK = null; }
+    const L = { units: locks.units, park: parkLocked, tenure: locks.tenure };
+    const finish = (res, err) => { if (id !== EXJOB) return; EX = { key, busy: false, res, err }; if (WK) { WK.terminate(); WK = null; } draw(); };
+    const here = () => setTimeout(() => { try { const X = E.explore(st, c, L, { quick: FOUNDLIST }); finish({ best: X.best, quickBest: X.quickBest, frontier: X.frontier, counts: X.counts, goal: X.goal }); } catch (e) { finish(null, String(e.message || e)); } }, 0);
+    EX = { key, busy: true, f: 0 };
+    try {
+      WK = new Worker("/proforma/explore.js");
+      WK.onmessage = (e) => { const d = e.data; if (d.id !== id) return; if (d.progress != null) { EX.f = d.progress; paintEx(); } else finish(d.done, d.error); };
+      WK.onerror = (e) => { e.preventDefault(); if (WK) WK.terminate(); WK = null; if (id === EXJOB) here(); };
+      WK.postMessage({ id, sc: JSON.parse(JSON.stringify(st)), snap: c.snap, site: c.site, locks: L, quick: FOUNDLIST });
+    } catch (e) { WK = null; here(); }
+  }
+  function paintEx() { const el = card && card.querySelector("[data-ex] [data-exf]"); if (el && EX) el.textContent = `${Math.round(EX.f * 100)}%`; }
+  function exHtml() {
+    if (EX && EX.key !== FOUNDKEY) { if (EX.busy) exStop(); EX = null; }
+    const intro = `<h3 class="pf__mlh">Explore more designs</h3>`;
+    if (!EX) return `${intro}<p class="pf__mlp">Tries every floor count, home sizes in 50 sq. ft. steps, fewer homes than the lot holds, and every parking and program choice. It takes a few seconds and keeps your locks.</p>
+      <p><button type="button" class="pf__btn" data-explore>Explore more designs</button></p>`;
+    if (EX.busy) return `${intro}<p class="pf__mlwait" role="status">Exploring… <span data-exf>${Math.round(EX.f * 100)}%</span> <button type="button" class="pf__link" data-explore-stop>Stop</button></p>`;
+    if (EX.err || !EX.res) return `${intro}<p class="pf__mlp">This search couldn’t finish here${EX.err ? ` (${esc(EX.err)})` : ""}. The answer above stands. <button type="button" class="pf__link" data-explore>Try again</button></p>`;
+    const R = EX.res, C = R.counts, b = R.best, q = R.quickBest, better = b && (!q || b.margin > q.margin + 1e-9);
+    const head = `<p class="pf__mlp">Tested <b>${n0(C.layouts)}</b> building layouts (${n0(C.priced)} priced versions); ${n0(C.hits)} ${C.hits === 1 ? "meets" : "meet"} your ${pc(R.goal)} target as expected.</p>`;
+    const best = !b ? `<p class="pf__mlp">None of them can be built and priced here.</p>`
+      : better ? `<div class="pf__alts"><div class="pf__alt"><p class="pf__lbl">Best explored</p><div><p class="pf__altn">${esc(describe(b).head)}</p><p class="pf__altd">${esc(describe(b).rest)}. ${q ? `${((b.margin - q.margin) * 100).toFixed(1)} points above the best fit.` : ""}</p></div>
+          <div class="pf__altv"><b>${pct(b.margin, 1)}</b></div><p class="pf__altgo"><button type="button" class="pf__link" data-show="xbest">Show it</button><button type="button" class="pf__link" data-pin-opt="xbest">Pin</button></p></div></div>`
+      : `<p class="pf__mlp">None beat the best fit above.</p>`;
+    const F = R.frontier || [];
+    const trade = F.length > 1 ? `<p class="pf__lbl">More homes, or more profit</p><table class="pf__mlt"><thead><tr><th scope="col">Design</th><th scope="col">Homes</th><th scope="col">Profit on cost</th><th scope="col"><span class="visually-hidden">Load</span></th></tr></thead><tbody>
+        ${F.map((o, i) => `<tr><td>${esc(describe(o).head)}<span>${esc(describe(o).rest)}</span></td><td>${n0(o.units)}</td><td>${pct(o.margin, 1)}</td><td><button type="button" class="pf__link" data-show="xf${i}">Show it</button></td></tr>`).join("")}</tbody></table>
+        <p class="atlas__fine">Each is the most profitable design found with at least that many homes. Fewer homes never earns more than the row above.</p>` : "";
+    return `${intro}${head}${best}${trade}`;
   }
 
   // ---- issue 329: the futures test and what it means; what moves it most; named scenarios (Advanced only) ----------
@@ -1364,7 +1405,9 @@
     body.querySelectorAll("details[data-fold]").forEach((x) => x.addEventListener("toggle", () => { if (x.open) OPEN.add(x.dataset.fold); else OPEN.delete(x.dataset.fold); }));
     body.querySelectorAll("[data-try-ov]").forEach((x) => x.addEventListener("click", tryOv));
     body.querySelectorAll("[data-try]").forEach((x) => x.addEventListener("click", () => { applyOpt(best()[+x.dataset.try]); draw(); }));
-    const opt = (k) => FOUND && (k === "best" ? FOUND.best : FOUND[k]);
+    const opt = (k) => (k === "xbest" ? EX.res.best : k.startsWith("xf") ? EX.res.frontier[+k.slice(2)] : FOUND && (k === "best" ? FOUND.best : FOUND[k]));
+    body.querySelectorAll("[data-explore]").forEach((x) => x.addEventListener("click", () => { exRun(); draw(); }));
+    body.querySelectorAll("[data-explore-stop]").forEach((x) => x.addEventListener("click", () => { exStop(); EX = null; draw(); }));
     const load = (sc) => { delete st.mix; Object.assign(st, E.settle(JSON.parse(JSON.stringify(sc)), ctx())); WI = null; };
     body.querySelectorAll("[data-show]").forEach((x) => x.addEventListener("click", () => { load(opt(x.dataset.show).scenario); setTab("p"); }));
     body.querySelectorAll("[data-math]").forEach((x) => x.addEventListener("click", () => { load(opt(x.dataset.math).scenario); BACK = "f"; setTab("a"); }));
