@@ -466,3 +466,42 @@
 .pf__srcbtn { padding: 0; border: 0; background: none; font: inherit; font-size: var(--fs-xs); color: var(--muted); text-decoration: underline dotted; cursor: pointer; }
 .pf__srcbtn[aria-expanded="true"] { color: var(--ink-2); }
 .pf__srct { display: block; margin-top: 4px; }
+
+/* Issue 329: what moves it most, named scenarios, and the futures test (Advanced only). Spacing 4/8/12/16/24. */
+.pf__mv { margin: 16px 0 0; }
+.pf__mvp, .pf__mlp { margin: 0 0 12px; color: var(--ink-2); }
+.pf__mvt { display: grid; grid-template-columns: 120px 1fr; gap: 4px 8px; align-items: center; font: var(--fs-xs)/1.3 var(--sans); }
+.pf__mvl { color: var(--ink-2); }
+.pf__mvl small { display: block; color: var(--muted); font-size: var(--fs-2xs); }
+.pf__mvb { position: relative; height: 24px; }
+.pf__mvb button { position: absolute; top: 6px; height: 12px; padding: 0; border: 0; cursor: pointer; }
+.pf__mvx { background: var(--verdict-bad); }
+.pf__mvg { background: var(--verdict-good); }
+.pf__mvb button:hover, .pf__mvb button:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.pf__mvbase { position: absolute; top: 0; height: 24px; border-left: 1px solid var(--ink); }
+.pf__mvgoal { position: absolute; top: 0; height: 24px; border-left: 1.5px dashed var(--alert); }
+.pf__mvax { position: relative; height: 16px; color: var(--muted); font-size: var(--fs-2xs); }
+.pf__mvax span { position: absolute; transform: translateX(-50%); }
+.pf__scn { width: 100%; border-collapse: collapse; font: var(--fs-xs)/1.35 var(--sans); }
+.pf__scn th, .pf__scn td { padding: 8px 4px; border-top: 1px solid var(--rule); text-align: right; vertical-align: middle; font-weight: 400; }
+.pf__scn th:first-child { text-align: left; }
+.pf__scn th span { display: block; color: var(--muted); }
+.pf__scn td { white-space: nowrap; }
+.pf__scn thead th { border-top: 0; font-weight: 600; color: var(--muted); }
+.pf__scn .is-base > * { background: var(--paper-2); }
+.pf__ml { margin: 24px 0 0; padding: 16px 0 0; border-top: 1px solid var(--rule); }
+.pf__mlh { margin: 0 0 8px; font: 600 var(--fs-xs)/1.3 var(--sans); text-transform: uppercase; letter-spacing: var(--ls-caps); color: var(--ink); }
+.pf__mlwait { margin: 0; color: var(--muted); font-family: var(--sans); font-size: var(--fs-sm); }
+.pf__mlv { margin: 0 0 12px; font-size: var(--fs-body); line-height: 1.4; }
+.pf__mlbar { display: flex; gap: 2px; height: 14px; margin: 0 0 8px; }
+.pf__mlbar i { display: block; min-width: 3px; }
+.pf__mlm { background: var(--verdict-good); }
+.pf__mlb { background: var(--verdict-close); }
+.pf__mlx { background: var(--verdict-bad); }
+.pf__mlkey { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 12px; font: var(--fs-xs)/1.4 var(--sans); color: var(--ink-2); }
+.pf__mlkey i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; }
+.pf__mlt { width: 100%; border-collapse: collapse; font: var(--fs-xs)/1.35 var(--sans); }
+.pf__mlt th, .pf__mlt td { padding: 8px 4px; border-top: 1px solid var(--rule); text-align: right; }
+.pf__mlt th:first-child, .pf__mlt td:first-child { text-align: left; }
+.pf__mlt thead th { border-top: 0; font-weight: 600; color: var(--muted); }
+.pf__mlt td span { display: block; color: var(--muted); }

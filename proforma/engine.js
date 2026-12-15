@@ -375,6 +375,7 @@
       ltc: d.ltc, rate: r.sofr + r.constructionSpread, perm: r.t10 + r.permSpread, cap: d.cap, exit: d.exit,
       predev: t.predev, build: Math.round(buildMonths(sc.type, ctx).months) + Math.min(10, u > 40 ? Math.round((u - 40) / 25) : 0),
       lease: Math.min(sc.tenure === "rent" ? 24 : 30, Math.max(2, Math.ceil(u / (sc.tenure === "rent" ? d.leasePerMonth : d.salesPerMonth)))),
+      ...rangeDefaults(D),
       hold: d.hold, growth: R && R.five != null ? Math.round(R.five * 1000) / 1000 : d.growth, margin: d.margin,
       ...(D.parking ? { parkSurface: D.parking.surface, parkInside: D.parking.inside, parkUnder: D.parking.under, parkPad: D.parking.pad,
         parkGarage: D.parking.garagePerSqFt, parkFee: D.parking.fee, parkTake: 1, parkSale: D.parking.sale } : {}),
@@ -1124,7 +1125,108 @@
     };
   }
 
-  const E = { levyOf, assess, LEVEL, hasProg: has, mix, groups, newRatio, costTune, tuned, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
+  // ---- Plan 3 (issue 329): one set of ranges for the sensitivity chart, the named scenarios and the Monte Carlo ----
+  // data/proforma.json "uncertainty": each driver's low and high change from today's figure. "factor" moves a number by
+  // a share of itself, "months" adds whole months, "points" adds to a rate. Prices are rents for a rental and sale
+  // prices for homes sold; "rate" moves the construction and long-term loan rates together (one shock, spreads kept),
+  // and the cap rate follows it by capPerRatePoint. Every change goes in as the reader's own number (sc.ov), so the
+  // whole model reruns (fees, interest, value) and typing the same numbers by hand gives the same answer.
+  const UNC0 = { ranges: { cost: [-0.1, 0.15], price: [-0.1, 0.1], build: [-2, 4], lease: [-2, 6], rate: [-0.01, 0.02], cap: [-0.005, 0.0075] }, capPerRatePoint: 0.5 };
+  const UKIND = { cost: "factor", price: "factor", build: "months", lease: "months", rate: "points", cap: "points" };
+  const RG = (k) => `rg${k[0].toUpperCase()}${k.slice(1)}`;   // the reader's fields: rgCostLo, rgCostHi, ... rgCapFollow
+  function rangeDefaults(D) {   // for defaults(): every range as a number the reader can type over
+    const U = Object.assign({}, UNC0, D.uncertainty || {}), out = { rgCapFollow: U.capPerRatePoint };
+    for (const k of Object.keys(UKIND)) if (U.ranges[k]) { out[RG(k) + "Lo"] = U.ranges[k][0]; out[RG(k) + "Hi"] = U.ranges[k][1]; }
+    return out;
+  }
+  // The ranges in use: ours, with the reader's own on top (a scenario's ov, or a design's).
+  const SEED = 329, DRAWS = 1000;   // the method, not the market: change the seed and the draws change, and nothing else
+  function unc(ctx, ov) {
+    const a = Object.assign(rangeDefaults(ctx.snap.D), ov || {});
+    const drivers = Object.keys(UKIND).filter((k) => a[RG(k) + "Lo"] != null).map((k) => [k, UKIND[k], Math.min(0, a[RG(k) + "Lo"]), Math.max(0, a[RG(k) + "Hi"])]);
+    const R = Object.fromEntries(drivers.map(([k, , lo, hi]) => [k, [lo, hi]]));
+    // Named scenarios, each driver at an end of its range: a downturn has everything go wrong at once, an upturn right.
+    const scenarios = { downturn: { cost: R.cost[1], price: R.price[0], lease: R.lease[1], rate: R.rate[1] }, upturn: { cost: R.cost[0], price: R.price[1], lease: R.lease[0], rate: R.rate[0] },
+      slow: { build: R.build[1], lease: R.lease[1] }, rates: { rate: R.rate[1] } };
+    return { drivers, ranges: R, capPerRatePoint: a.rgCapFollow, seed: SEED, draws: DRAWS, scenarios };
+  }
+  // The reader's numbers that one change sets, given today's assumptions `a`; drivers that don't apply are left out.
+  function shiftOv(sc, a, ch, U) {
+    const ov = {}, rent = sc.tenure === "rent";
+    for (const [k, d] of Object.entries(ch)) {
+      if (!d) continue;
+      if (k === "cost") ov.cost = a.cost * (1 + d);
+      else if (k === "price") ov[rent ? "rentHome" : "saleHome"] = a[rent ? "rentHome" : "saleHome"] * (1 + d);
+      else if (k === "build" || k === "lease") ov[k] = Math.max(1, Math.round(a[k] + d));
+      else if (k === "rate") { ov.rate = Math.max(0, a.rate + d); ov.perm = Math.max(0, a.perm + d); if (rent) ov.cap = Math.max(0.01, (ov.cap ?? a.cap) + d * U.capPerRatePoint); }
+      else if (k === "cap" && rent) ov.cap = Math.max(0.01, (ov.cap ?? a.cap) + d);
+    }
+    if (ch.cap && ch.rate && rent) ov.cap = Math.max(0.01, a.cap + ch.rate * U.capPerRatePoint + ch.cap);
+    return ov;
+  }
+  const withOv = (sc, ov) => Object.assign({}, sc, { ov: Object.assign({}, sc.ov, ov) });
+  const priced = (sc, ctx) => model(sc, ctx, assumptions(sc, ctx));
+  // Sensitivity: each driver to its low and its high, one at a time, the rest held. Biggest swing first.
+  function swings(sc, ctx) {
+    const U = unc(ctx, sc.ov), a = assumptions(sc, ctx), base = model(sc, ctx, a).margin;
+    return U.drivers.filter(([k]) => !(k === "cap" && sc.tenure !== "rent")).map(([k, kind, lo, hi]) => {
+      const run = (d) => { const ov = shiftOv(sc, a, { [k]: d }, U); return { ov, margin: priced(withOv(sc, ov), ctx).margin }; };
+      const L = run(lo), H = run(hi);
+      return { key: k, kind, lo, hi, low: L, high: H, base, swing: Math.abs(H.margin - L.margin) };
+    }).sort((x, y) => y.swing - x.swing);
+  }
+  // Named scenarios: linked changes, sizes from data/proforma.json (readers may pass their own sizes).
+  function scenario(sc, ctx, name, sizes) {
+    const U = unc(ctx, sc.ov), ch = sizes || U.scenarios[name] || {}, a = assumptions(sc, ctx), ov = shiftOv(sc, a, ch, U), sc2 = withOv(sc, ov);
+    return { name, changes: ch, ov, m: priced(sc2, ctx) };
+  }
+  // Monte Carlo: n seeded draws, the same draws for every design and in any order (one stream per driver, by name).
+  // Each driver is triangular between its low and high, most likely at no change. Ranges are illustrative until
+  // measured. A number the reader typed stays fixed. Returns, per design, the draws that met the target, the draws
+  // that lost money, and the 10th, 50th and 90th percentile profit on cost.
+  function rng(seed) {   // mulberry32
+    let t = seed >>> 0;
+    return () => { t = (t + 0x6D2B79F5) >>> 0; let r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; };
+  }
+  const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+  const tri = (u, lo, hi) => { if (lo === hi) return lo; const f = -lo / (hi - lo); return u < f ? lo + Math.sqrt(u * (hi - lo) * -lo) : hi - Math.sqrt((1 - u) * (hi - lo) * hi); };
+  function draws(ctx, n, seed, ov) {
+    const U = unc(ctx, ov), N = n || U.draws, S = seed ?? U.seed, out = Array.from({ length: N }, () => ({}));
+    for (const [k, , lo, hi] of U.drivers) { const r = rng(S ^ hash(k)); for (let i = 0; i < N; i++) out[i][k] = tri(r(), lo, hi); }
+    return out;
+  }
+  // In three parts, so the card can run the draws a slice at a time and stay responsive: start, run, finish.
+  const simStart = (sc, ctx) => { const a = assumptions(sc, ctx); return { sc, a, U: unc(ctx, sc.ov), goal: a.margin, ms: [], met: 0, lost: 0, bad: 0, done: 0 }; };
+  function simRun(acc, ctx, ds, from = 0, to = ds.length) {
+    const { sc, a, U, goal } = acc;
+    for (let i = from; i < Math.min(to, ds.length); i++) {
+      const d = ds[i], ch = {};
+      for (const k of Object.keys(d)) if (!(KEYS[k] || [k]).some((x) => x in sc.ov && !(k === "price" && x !== (sc.tenure === "rent" ? "rentHome" : "saleHome")))) ch[k] = d[k];
+      const m = priced(withOv(sc, shiftOv(sc, a, ch, U)), ctx);
+      acc.done++;
+      if (!Number.isFinite(m.margin)) { acc.bad++; continue; }
+      acc.ms.push(m.margin); if (m.margin >= goal) acc.met++; if (m.profit < 0) acc.lost++;
+    }
+    return acc;
+  }
+  const simEnd = (acc) => { const ms = acc.ms, q = (x) => (ms.length ? quant(ms, x) : null);
+    return { n: ms.length, met: acc.met, lost: acc.lost, invalid: acc.bad, goal: acc.goal, p10: q(0.1), p50: q(0.5), p90: q(0.9) }; };
+  const simulate = (sc, ctx, ds) => simEnd(simRun(simStart(sc, ctx), ctx, ds));
+  const KEYS = { cost: ["cost"], price: ["rentHome", "saleHome"], build: ["build"], lease: ["lease"], rate: ["rate", "perm"], cap: ["cap"] };
+  // The short list (up to six: the pick, its runner-up, something different, then pins) tested on the same draws, and
+  // ranked by draws meeting the target, then by the 10th percentile. The highest-margin design is kept as `top`.
+  function order(rows, n) {
+    const id = (o) => JSON.stringify([o.id, o.tenure, o.prog, o.units, o.size, o.floors, o.spaces, o.where, o.ground, o.plat]);   // a last, order-free tie-break
+    rows.sort((x, y) => y.met - x.met || y.p10 - x.p10 || y.o.margin - x.o.margin || (id(x.o) < id(y.o) ? -1 : id(x.o) > id(y.o) ? 1 : 0));
+    const top = rows.reduce((b, x) => (!b || x.o.margin > b.o.margin ? x : b), null);
+    return { rows, likely: rows[0] || null, top, n };
+  }
+  function rank(list, ctx, opts = {}) {
+    const ds = draws(ctx, opts.n, opts.seed, list[0] && list[0].scenario.ov);
+    return order(list.slice(0, 6).map((o) => Object.assign({ o }, simulate(o.scenario, ctx, ds))), ds.length);
+  }
+
+  const E = { UKIND, unc, swings, scenario, draws, simulate, simStart, simRun, simEnd, order, rank, levyOf, assess, LEVEL, hasProg: has, mix, groups, newRatio, costTune, tuned, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
   if (typeof module !== "undefined" && module.exports) module.exports = E;
   else root.ProFormaEngine = E;
 })(this);

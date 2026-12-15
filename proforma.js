@@ -261,12 +261,12 @@
   }
 
   // ---- step E: Find what pencils ------------------------------------------------------------------
-  let FOUND = null, FOUNDKEY = "";
+  let FOUND = null, FOUNDKEY = "", FOUNDLIST = [];
   const locks = { units: null, park: null, tenure: null };   // park: null until the reader sets parking, then locked by default
   function found() {
     const parkLocked = locks.park == null ? E.parking(st, ctx()).set : locks.park;
     const key = JSON.stringify([lot && lot.P.id, lot && lot.mode, lot && lot.B && lot.B.total, st.ov, st.park, locks, parkLocked]);
-    if (key !== FOUNDKEY) { FOUND = E.pick(E.search(st, ctx(), { units: locks.units, park: parkLocked, tenure: locks.tenure })); FOUNDKEY = key; }
+    if (key !== FOUNDKEY) { FOUNDLIST = E.search(st, ctx(), { units: locks.units, park: parkLocked, tenure: locks.tenure }); FOUND = E.pick(FOUNDLIST); FOUNDKEY = key; }
     return { r: FOUND, parkLocked };
   }
   function findHtml() {
@@ -297,7 +297,114 @@
         ${r.cond ? alt(r.cond.cond === "lihtc" ? "Could do better, with tax credits" : r.cond.cond === "p2p" ? "Could do better, with Parking 2 People" : "Could do better, if insurable", r.cond, r.cond.cond !== "condo" ? COND[r.cond.cond][1]
           : `<span class="pf__flag">Needs a warranty quote.</span> ${cm.ceiling > 0 ? `It could spend up to ${usd(cm.ceiling)} on insurance and still make ${pct(goal)}.` : ""}`, "cond") : ""}
       </div>
+      ${adv() ? `<div class="pf__ml" data-ml aria-live="polite">${mlHtml(mlRun())}</div>` : ""}
       <p class="atlas__fine">The range tests each design with building costs 10% higher, rents or prices 5% lower and three months’ delay, and with the reverse. These are tests, not odds. Placeholder figures are labeled in See the math.</p>`;
+  }
+
+  // ---- issue 329: the futures test and what it means; what moves it most; named scenarios (Advanced only) ----------
+  // Up to six designs (the best fit, runner-up, something different, pins, then the next best the search found) each
+  // face the same 1,000 futures, a slice at a time so the card stays responsive. The card says what the result means
+  // in words; the numbers sit behind "See all designs tested". A test of the numbers, never the odds of getting built.
+  let ML = null, MLJOB = 0;
+  const pc = (v, d) => pct(v, d).replace("-", "−");
+  const optKey = (o) => JSON.stringify([o.id, o.tenure, o.prog, o.units, o.size, o.floors, o.spaces, o.where, o.ground, o.plat]);
+  function shortList() {
+    const out = [], seen = new Set(), add = (o) => { if (o && !o.short && !o.cond && out.length < 6 && !seen.has(optKey(o))) { seen.add(optKey(o)); out.push(o); } };
+    if (!FOUND) return out;
+    [FOUND.best, FOUND.runner, FOUND.other].forEach(add);
+    PINS.filter((p) => p.mode === lot.mode && !E.cond(p.sc)).forEach((p) => { const m = E.evaluate(p.sc, ctx()); if (!m.pk.short) add(Object.assign(asOpt(p.sc, m), { margin: m.margin, scenario: p.sc })); });
+    FOUNDLIST.forEach(add);
+    return out;
+  }
+  function mlRun() {
+    const list = shortList(), key = JSON.stringify([FOUNDKEY, list.map(optKey)]);
+    if (!list.length) return null;
+    if (ML && ML.key === key) return ML;
+    const job = ++MLJOB, c = ctx(), ds = E.draws(c, undefined, undefined, st.ov), acc = list.map((o) => E.simStart(o.scenario, c));
+    ML = { key, busy: true, done: 0, total: ds.length * list.length, size: list.length };
+    let i = 0, from = 0;
+    const step = () => {
+      if (job !== MLJOB) return;   // the lot, a lock or a number changed: this run is stale
+      const t0 = performance.now();
+      while (i < acc.length && performance.now() - t0 < 25) { E.simRun(acc[i], c, ds, from, from + 20); from += 20; if (from >= ds.length) { i++; from = 0; } }
+      if (i < acc.length) { ML.done = i * ds.length + from; paintMl(); setTimeout(step, 0); return; }
+      ML = Object.assign(E.order(acc.map((a, j) => Object.assign({ o: list[j] }, E.simEnd(a))), ds.length), { key, busy: false });
+      paintMl();
+    };
+    setTimeout(step, 0);
+    return ML;
+  }
+  function paintMl() { const el = card && card.querySelector("[data-ml]"); if (el && tab === "f") el.innerHTML = mlHtml(ML); }
+  const theName = (o) => { const h = describe(o).head; return h.startsWith("A ") ? `the ${h.slice(2)}` : `the ${h}`; };
+  function mlHtml(R) {
+    const head = `<h3 class="pf__mlh">Most likely to pencil</h3>`;
+    if (!R) return "";
+    if (R.busy) return `${head}<p class="pf__mlwait">Testing ${R.size} ${R.size === 1 ? "design" : "designs"} in 1,000 possible futures… ${Math.round(R.done / R.total * 100)}%</p>`;
+    const L = R.likely, T = R.top, n = R.n, goal = L.goal, sc = L.o.scenario, p = L.met / n, mid = n - L.met - L.lost;
+    const [word, gist] = p >= 0.8 ? ["A solid bet.", "meets your target in most of the futures we tested"] : p >= 0.5 ? ["More likely than not.", "meets your target in more than half the futures we tested"]
+      : p >= 0.2 ? ["Possible, but risky.", "meets your target in some futures, and misses in more"] : p >= 0.05 ? ["A stretch.", "meets your target only if most things go its way"]
+      : ["A long shot.", L.met ? "meets your target only if nearly everything goes right" : "didn’t meet your target in any future we tested"];
+    const of10 = (k) => { const x = Math.round(k / n * 10); return x === 0 ? (k ? (k / n < 0.03 ? `rarely (${k} in ${n0(n)})` : "fewer than 1 in 10") : "never") : x === 10 ? (k === n ? "always" : "more than 9 in 10") : `about ${x} in 10`; };
+    const cap = (t) => t[0].toUpperCase() + t.slice(1);
+    const f = E.flip(sc, ctx()), what = sc.tenure === "rent" ? "rents" : "sale prices", need = [];
+    if (f.price != null) need.push(`${what} about ${Math.round(Math.abs(f.price) * 100)}% ${f.price > 0 ? "above" : "below"} today’s`);
+    if (f.cost != null) need.push(`building costs about ${Math.round(Math.abs(f.cost) * 100)}% ${f.cost < 0 ? "lower" : "higher"}`);
+    const hinge = !need.length ? "" : f.meets ? `It stops meeting the target if ${need.join(", or ")}.` : `To meet it as things stand, it needs ${need.join(", or ")}.`;
+    const next = R.rows.find((y) => y !== L && describe(y.o).head !== describe(L.o).head);
+    const others = T !== L && T.o.margin > L.o.margin ? `${cap(theName(T.o))} earns more as expected (${pc(T.o.margin, 1)} on cost), but meets the target less often: in ${n0(T.met)} of ${n0(n)} futures.`
+      : next ? (next.met === 0 && L.met === 0 ? "None of the other designs we tested does better." : `Next best: ${theName(next.o)}, which meets it in ${n0(next.met)} of ${n0(n)} futures.`) : "";
+    const big = L.o.units >= 5, od = SNAP.ev && SNAP.ev[big ? "odds.built.large" : "odds.built.small"];
+    const seg = (k, c) => (k ? `<i class="pf__ml${c}" style="flex:${k}"></i>` : "");
+    const sub = (o) => `${n0(o.size)} sq. ft., ${o.floors} floors${o.spaces ? `, ${n0(o.spaces)} parking` : ""}`;
+    return `${head}
+      <p class="pf__mlv"><b>${word}</b> ${cap(theName(L.o))} is the best bet on this lot${p >= 0.5 ? ", and it" : ", but it"} ${gist}.</p>
+      <div class="pf__mlbar" role="img" aria-label="Of ${n0(n)} futures: meets the target in ${L.met}, makes money below the target in ${mid}, loses money in ${L.lost}">${seg(L.met, "m")}${seg(mid, "b")}${seg(L.lost, "x")}</div>
+      <p class="pf__mlkey"><span><i class="pf__mlm"></i>Meets your ${pc(goal)} target: ${of10(L.met)}</span><span><i class="pf__mlb"></i>Makes money, but less: ${of10(mid)}</span><span><i class="pf__mlx"></i>Loses money: ${of10(L.lost)}</span></p>
+      ${hinge || others ? `<p class="pf__mlp">${hinge} ${others}</p>` : ""}
+      ${od && od.value != null ? `<p class="pf__mlp">For scale: <b>${pc(od.value)}</b> of Spokane projects of ${big ? "5 or more" : "2 to 4"} homes that filed for a building permit since ${(od.years || [2020])[0]} got built.</p>` : ""}
+      <p class="atlas__fine">We ran each design through ${n0(n)} possible futures, with building costs, ${what}, timing and loan rates each moving within a likely range (<button type="button" class="pf__link" data-tab-go="a">see the ranges</button>). A test of the numbers, not the odds of getting built.</p>
+      <details class="pf__fold" data-fold="ml-all"${OPEN.has("ml-all") ? " open" : ""}><summary><span class="pf__ft">See all ${R.rows.length} designs tested</span></summary><div class="pf__fb">
+        <table class="pf__mlt"><thead><tr><th scope="col">Design</th><th scope="col">Met target</th><th scope="col">Lost money</th><th scope="col">Typical</th></tr></thead><tbody>
+        ${R.rows.map((y) => `<tr><td>${esc(describe(y.o).head)}<span>${sub(y.o)}</span></td><td>${n0(y.met)}</td><td>${n0(y.lost)}</td><td>${pc(y.p50, 1)}</td></tr>`).join("")}</tbody></table>
+        <p class="atlas__fine">Of ${n0(n)} futures each. Typical is the middle result, profit on cost.</p></div></details>`;
+  }
+  // What moves it most: each driver to the ends of its range, one at a time. Each end is a button that tries it.
+  let TRY = [];
+  const DRV_NAME = { cost: () => "Building cost", price: (sc) => (sc.tenure === "rent" ? "Rents" : "Sale prices"), build: () => "Construction time", lease: (sc) => (sc.tenure === "rent" ? "Lease-up" : "Sales pace"), rate: () => "Loan rates", cap: () => "Cap rate" };
+  const rangeTxt = ([, kind, lo, hi]) => (kind === "factor" ? `${pc(lo)} to +${pc(hi)}` : kind === "months" ? `${lo} to +${hi} months` : `${(lo * 100).toFixed(2).replace(/\.?0+$/, "")} to +${(hi * 100).toFixed(2).replace(/\.?0+$/, "")} points`).replace(/^-/, "−");
+  function movesHtml() {
+    const c = ctx(), w = E.swings(st, c).slice(0, 5), U = E.unc(c, st.ov), goal = A().margin;
+    if (!w.length) return "";
+    const base = w[0].base, v = w.flatMap((x) => [x.low.margin, x.high.margin]).concat([goal, base]);
+    const lo = Math.floor(Math.min(...v) * 10) / 10, hi = Math.ceil(Math.max(...v) * 10) / 10, x = (t) => `${((t - lo) / (hi - lo) * 100).toFixed(2)}%`;
+    const ticks = []; for (let t = lo; t <= hi + 1e-9; t += (hi - lo) > 0.6 ? 0.2 : 0.1) ticks.push(Math.round(t * 10) / 10);
+    const nm = (d) => DRV_NAME[d.key](st);
+    const rows = w.map((d) => {
+      const worse = d.low.margin <= d.high.margin ? d.low : d.high, better = worse === d.low ? d.high : d.low, iw = TRY.push(worse.ov) - 1, ib = TRY.push(better.ov) - 1;
+      return `<div class="pf__mvl">${nm(d)}<small>${rangeTxt(U.drivers.find((u) => u[0] === d.key))}</small></div><div class="pf__mvb">
+        <button type="button" class="pf__mvx" style="left:${x(worse.margin)};width:calc(${x(base)} - ${x(worse.margin)})" data-try-ov="${iw}" aria-label="${nm(d)} at worst: ${pc(worse.margin, 1)}. Try it"></button>
+        <button type="button" class="pf__mvg" style="left:${x(base)};width:calc(${x(better.margin)} - ${x(base)})" data-try-ov="${ib}" aria-label="${nm(d)} at best: ${pc(better.margin, 1)}. Try it"></button>
+        <i class="pf__mvbase" style="left:${x(base)}"></i><i class="pf__mvgoal" style="left:${x(goal)}"></i></div>`;
+    }).join("");
+    const t0 = w[0], t1 = w[1];
+    return `<div class="pf__mv"><p class="pf__lbl">What moves it most</p>
+      <p class="pf__mvp">${t1 ? `${nm(t0)} and ${nm(t1).toLowerCase()} matter most: across their likely ranges, they move profit on cost by about <b>${Math.round(t0.swing * 100)}</b> and <b>${Math.round(t1.swing * 100)}</b> points.` : `${nm(t0)} matters most.`}</p>
+      <div class="pf__mvt">${rows}<div></div><div class="pf__mvax" aria-hidden="true">${ticks.map((t, i) => `<span style="left:${x(t)}${i === 0 ? ";transform:none" : i === ticks.length - 1 ? ";transform:translateX(-100%)" : ""}">${pc(t)}</span>`).join("")}</div></div>
+      <p class="atlas__fine">Each bar moves one number to the ends of its range, the rest held; red is worse, green better. The line is today’s ${pc(base, 1)}, the dashes your ${pc(goal)} target. Click a bar to try it.</p></div>`;
+  }
+  // Named scenarios: linked changes, each driver at an end of its range; each reruns the whole model.
+  const SCN = [["downturn", "Downturn"], ["upturn", "Upturn"], ["slow", "Slow sales"], ["rates", "Rate shock"]];
+  function scenHtml(m) {
+    const c = ctx(), goal = m.a.margin, U = E.unc(c, st.ov), what = (k) => Object.entries(U.scenarios[k]).filter(([, d]) => d).map(([d, v]) => {
+      const kind = E.UKIND[d], nm = DRV_NAME[d](st).toLowerCase();
+      return kind === "factor" ? `${nm} ${v > 0 ? "+" : "−"}${pc(Math.abs(v))}` : kind === "months" ? `${nm} ${v > 0 ? "+" : "−"}${Math.abs(v)} months` : `${nm} ${v > 0 ? "+" : "−"}${+(Math.abs(v) * 100).toFixed(2)} ${Math.abs(v) === 0.01 ? "point" : "points"}`;
+    }).join(", ");
+    const word = (x) => (x.profit < 0 ? `<span class="pf__dn">loses money</span>` : x.margin >= goal ? "meets the target" : "below the target");
+    const rows = SCN.map(([k, l]) => { const s = E.scenario(st, c, k), i = TRY.push(s.ov) - 1;
+      return `<tr><th scope="row"><b>${l}</b><span>${what(k)}</span></th><td><b>${pc(s.m.margin, 1)}</b></td><td>${word(s.m)}</td><td><button type="button" class="pf__link" data-try-ov="${i}">Try it</button></td></tr>`; }).join("");
+    return `<table class="pf__scn"><thead><tr><th scope="col">Scenario</th><th scope="col">Profit on cost</th><th scope="col"></th><th></th></tr></thead><tbody>
+      <tr class="is-base"><th scope="row"><b>Today’s numbers</b></th><td><b>${pc(m.margin, 1)}</b></td><td>${word(m)}</td><td></td></tr>${rows}</tbody></table>
+      <p class="atlas__fine">A downturn takes every number to the bad end of its range at once; an upturn, the good end. Each reruns the whole model: fees, interest and value. The ranges are illustrative until Spokane’s record measures them; change them in <button type="button" class="pf__link" data-tab-go="a">Your numbers</button>.</p>`;
   }
 
   // ---- step E: what if, and pinned designs to compare -------------------------------------------
@@ -742,6 +849,7 @@
       ${incHtml(m)}
       <section class="pf__sec"><h3 class="pf__h"><span>4</span>Does it pencil?</h3>
         ${answerHtml(st, m)}
+        ${adv() ? movesHtml() : ""}
         ${costBar(m)}
         <div class="pf__sliders">
           ${slider("ov.cost", "Building cost", `$${n0(a.cost)}`, 120, 500, 5, a.cost, "a sq. ft.")}
@@ -752,7 +860,7 @@
         ${fold("more", rent ? (k.have ? "Cap rate and parking" : "Cap rate") : "Parking", sum.more, extra ? `<div class="pf__sliders">${extra}</div>${parkMoney(m)}` : parkMoney(m))}
         ${fold("site", "Site prep", sum.site, siteHtml(m))}
         ${fold("ops", "Operating costs", sum.ops, opsHtml(m))}
-        ${fold("wi", "What if", sum.wi, whatIfHtml(m))}
+        ${adv() ? fold("scn", "Scenarios", "Downturn, upturn, slow sales, rate shock", scenHtml(m)) : fold("wi", "What if", sum.wi, whatIfHtml(m))}
       </section>
       ${foldSec(cmpH, "cmp", sum.cmp)}
       ${foldSec(byH, "by", sum.by)}
@@ -1060,15 +1168,23 @@
       ["permLtv", "Long-term loan, most of value", "%", 1, "lender", "rent"], ["permDscr", "Income must cover payments", "times", 0.05, "lender", "rent"], ["permClose", "Long-term loan closing costs", "%", 0.1, "lender", "rent"]]],
     ["Timeline and return", [["predev", "Design and permits", "months", 1, "predev"], ["build", "Construction", "months", 1, "time"], ["lease", "Lease-up or sales", "months", 1, "lease"],
       ["hold", "Sell after", "years", 1, "hold", "rent"], ["growth", "Rent growth", "% a year", 0.1, "growth", "rent"], ["exit", "Cap rate rise by the sale", "points", 0.05, "exit", "rent"], ["margin", "Profit needed", "% of cost", 0.5, "margin"]]],
+    // Issue 329: how far each driver may move in What moves it most, the scenarios and the futures test; illustrative.
+    ["Ranges for the futures test", [["rgCostLo", "Building cost, at best", "% change", 1, "range"], ["rgCostHi", "Building cost, at worst", "% change", 1, "range"],
+      ["rgPriceLo", "Rents or prices, at worst", "% change", 1, "range"], ["rgPriceHi", "Rents or prices, at best", "% change", 1, "range"],
+      ["rgBuildLo", "Construction, at best", "months", 1, "range"], ["rgBuildHi", "Construction, at worst", "months", 1, "range"],
+      ["rgLeaseLo", "Lease-up or sales, at best", "months", 1, "range"], ["rgLeaseHi", "Lease-up or sales, at worst", "months", 1, "range"],
+      ["rgRateLo", "Loan rates, at best", "points", 0.25, "range"], ["rgRateHi", "Loan rates, at worst", "points", 0.25, "range"],
+      ["rgCapLo", "Cap rate, at best", "points", 0.25, "range", "rent"], ["rgCapHi", "Cap rate, at worst", "points", 0.25, "range", "rent"],
+      ["rgCapFollow", "Cap rate moves with loan rates", "points per point", 0.05, "range", "rent"]]],
   ];
-  const isPct = (k) => ["opMgmt", "opTurnRate", "opIns", "permLtv", "permClose", "creditPrice", "bondCost", "retailVac", "closeRate", "salesTax", "soft", "vac", "tax", "cap", "sellCost", "ltc", "rate", "perm", "growth", "exit", "margin"].includes(k);
+  const isPct = (k) => ["opMgmt", "opTurnRate", "opIns", "permLtv", "permClose", "creditPrice", "bondCost", "retailVac", "closeRate", "salesTax", "soft", "vac", "tax", "cap", "sellCost", "ltc", "rate", "perm", "growth", "exit", "margin", "rgCostLo", "rgCostHi", "rgPriceLo", "rgPriceHi", "rgRateLo", "rgRateHi", "rgCapLo", "rgCapHi"].includes(k);
   // The numbers that move profit most for the design on the card: each moved 20% up and down on its own.
   let DRV = null;
   function drivers(rows, a) {
     const key = JSON.stringify([lot.P.id, lot.mode || "", st.type, st.tenure, st.prog, st.units, st.size, st.floors, st.park, st.ov, st.mix || null, st.ground || "", st.plat || ""]);
     if (DRV && DRV.key === key) return DRV.top;
     const c = ctx(), at = (k, v) => E.evaluate(Object.assign({}, st, { ov: Object.assign({}, st.ov, { [k]: v }) }), c).profit;
-    const top = rows.filter(([k, , , , src]) => src !== "site" && k !== "margin" && typeof a[k] === "number" && a[k] !== 0)
+    const top = rows.filter(([k, , , , src]) => src !== "site" && src !== "range" && k !== "margin" && typeof a[k] === "number" && a[k] !== 0)
       .map((x) => [x, Math.abs(at(x[0], a[x[0]] * 1.2) - at(x[0], a[x[0]] * 0.8))]).filter(([, sw]) => sw >= 1000)
       .sort((x, y) => y[1] - x[1]).slice(0, 4);
     DRV = { key, top };
@@ -1087,7 +1203,7 @@
     loadReg();
     settle();
     const b = bounds(), d = defaults(), a = A(), m = model(), rent = m.rent;
-    const show = (k, v) => isPct(k) ? +(v * 100).toFixed(2) : k === "permDscr" || k === "opLand" || k === "siteGrade" || k === "siteStorm" ? +v.toFixed(2) : Math.round(v);
+    const show = (k, v) => isPct(k) ? +(v * 100).toFixed(2) : k === "permDscr" || k === "rgCapFollow" || k === "opLand" || k === "siteGrade" || k === "siteStorm" ? +v.toFixed(2) : Math.round(v);
     const fmt = (k, unit, v) => k === "creditPrice" ? `${show(k, v)}¢` : isPct(k) ? `${show(k, v)}%` : unit.startsWith("$") ? `$${n0(v)}` : n0(v);
     const row = ([k, label, unit, step, src, only]) => {
       if (only && only !== st.tenure) return "";
@@ -1145,9 +1261,15 @@
   }
 
   // ---- wiring ------------------------------------------------------------------------
+  function tryOv(e) {   // a bar of What moves it most, or a scenario: its numbers become the reader's own
+    const ov = TRY[+e.currentTarget.dataset.tryOv];
+    if (!ov) return;
+    Object.assign(st.ov, ov); draw();
+  }
   function draw() {
     const body = card.querySelector(".pf"), y = card.scrollTop;
     const focus = document.activeElement && document.activeElement.id;
+    TRY = [];
     body.innerHTML = tab === "a" ? `<p class="pf__back"><button type="button" class="pf__link" data-tab-go="${BACK}">← Back</button></p>${advHtml()}` : tab === "c" ? cmpHtml() : tab === "f" ? findHtml() : simpleHtml();
     card.classList.toggle("pf-wide", tab === "c");
     card.scrollTop = y;
@@ -1164,6 +1286,7 @@
     });
     body.querySelectorAll("[data-view]").forEach((x) => x.addEventListener("click", () => { MODE = x.dataset.view; try { localStorage.setItem("pfMode", MODE); } catch (e) { /* private mode */ } OPEN.clear(); draw(); }));
     body.querySelectorAll("details[data-fold]").forEach((x) => x.addEventListener("toggle", () => { if (x.open) OPEN.add(x.dataset.fold); else OPEN.delete(x.dataset.fold); }));
+    body.querySelectorAll("[data-try-ov]").forEach((x) => x.addEventListener("click", tryOv));
     body.querySelectorAll("[data-try]").forEach((x) => x.addEventListener("click", () => { applyOpt(best()[+x.dataset.try]); draw(); }));
     const opt = (k) => FOUND && (k === "best" ? FOUND.best : FOUND[k]);
     const load = (sc) => { delete st.mix; Object.assign(st, E.settle(JSON.parse(JSON.stringify(sc)), ctx())); WI = null; };
