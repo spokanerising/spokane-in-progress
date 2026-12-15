@@ -53,7 +53,7 @@ for (const q of input.projects) {
     const at = (k) => E.evaluate(Object.assign({}, sc, { ov: Object.assign({}, sc.ov, E.tuned(a, k)) }), ctx).margin;
     const row = { key: q.key, type: sc.type, tenure: sc.tenure, units: sc.units, asked: q.units, margin: m.margin, verdict: E.verdict(sc, ctx, m, s), ...(as ? { as } : {}) };
     rows.push(row);
-    runs.push({ row, at, sc, a, ctx, group: E.COST_EV[sc.type], went: !!q.went });
+    runs.push({ row, at, sc, a, ctx, q, group: E.COST_EV[sc.type], went: !!q.went });
   } catch (e) {
     rows.push({ key: q.key, skip: String(e.message || e) });
   }
@@ -80,4 +80,64 @@ for (const r of runs) {
     if (r.row.units !== r.row.asked && r.row.checks.fit === "pass") r.row.checks.fit = "condition";   // the homes asked for don't fit as drawn
   } catch (e) { r.row.checks = null; }
 }
-process.stdout.write(JSON.stringify({ rows, tune }));
+
+// ---- The pick, two ways (issue 329, step 6) --------------------------------------------------------------------
+// Each lot is searched as the card searches it, at the costs tuned above and the conditions of its filing month.
+// "margin" is today's pick: designs ranked by profit on cost. "futures" is the futures test: the card's short list
+// (best, runner-up, something different, then the next best; any that clearly miss local demand set aside) ranked by
+// the draws that met the target, then the bad-case (10th percentile) profit. Three scores, for each:
+//   type: among projects that went ahead, the share whose building type is in the method's top three types;
+//   size: among those, the share whose home count is inside the range of designs of that type the search tried
+//         ("quick": the card's search; "explore": Explore more designs, at a smaller budget to keep the run short);
+//   order: the chance a project that went ahead scores above one that stalled, its own design scored by the method
+//          (margin, or draws meeting the target with a clear demand miss scored lowest); 0.5 is a coin toss.
+// The draws are the first PICK_DRAWS of the card's seeded 1,000 (the same stream, so the same futures); the
+// pipeline of competing homes isn't known as of a past month, so the demand check leaves that part out.
+const PICK_DRAWS = input.draws || 200, EXPLORE_BUDGET = { layouts: 300, variants: 4, refine: 2 };
+function picks() {
+  const ev = Object.assign({}, F.evidence || {}, { items: Object.assign({}, (F.evidence || {}).items) });
+  for (const g of ["small", "large"]) if (tune[g] && tune[g].k) ev.items[`tune.cost.${g}`] = { value: tune[g].k, status: "proxy", n: tune[g].n };
+  F.evidence = ev;
+  for (const k of Object.keys(snaps)) delete snaps[k];
+  const out = [];
+  for (const r of runs) {
+    try {
+      const { snap } = snapOf(r.q.on && r.q.on < input.today ? r.q.on : null), site = E.site(r.q.p, layers, snap);
+      site.B = null; site.mode = null;
+      const ctx = { snap, site }, sc0 = Object.assign({}, r.sc, { ov: {} }), ds = E.draws(ctx, PICK_DRAWS);
+      const list = E.search(sc0, ctx, {}), ok = list.filter((o) => !o.short && !o.cond), P = E.pick(list);
+      if (!P) { out.push({ key: r.row.key, skip: "nothing could be tested" }); continue; }
+      const key = (o) => JSON.stringify([o.id, o.tenure, o.prog, o.units, o.size, o.floors, o.spaces, o.where, o.ground, o.plat]);
+      const short = [], seen = new Set();
+      for (const o of [P.best, P.runner, P.other, ...ok]) {
+        if (!o || short.length >= 6 || seen.has(key(o))) continue;
+        seen.add(key(o));
+        if (!E.demand(o.scenario, ctx).miss) short.push(o);
+      }
+      const ranked = short.length ? E.order(short.map((o) => Object.assign({ o }, E.simulate(o.scenario, ctx, ds))), ds.length) : null;
+      const types = (os) => [...new Set(os.map((o) => o.id))];
+      const byMargin = types(ok), byFutures = types([...(ranked ? ranked.rows.map((x) => x.o) : []), ...ok]);
+      const mine = ok.filter((o) => o.id === r.sc.type).map((o) => o.units);
+      const X = E.explore(sc0, ctx, {}, { quick: list, budget: EXPLORE_BUDGET }), wide = X.list.filter((o) => !o.short && !o.cond && o.id === r.sc.type).map((o) => o.units);
+      const own = E.simulate(r.sc, ctx, ds), miss = E.demand(r.sc, ctx).miss;
+      out.push({ key: r.row.key, went: r.went, type: r.sc.type, units: r.q.units,
+        margin: { top: byMargin.slice(0, 3), pick: P.best.id, score: E.evaluate(r.sc, ctx).margin },
+        futures: { top: byFutures.slice(0, 3), pick: ranked ? ranked.likely.o.id : null, met: own.met, miss, score: miss ? -1 : own.met + (own.p10 || 0) / 1e3 },
+        range: mine.length ? [Math.min(...mine), Math.max(...mine)] : null, wide: wide.length ? [Math.min(...wide), Math.max(...wide)] : null,
+        explored: X.counts.layouts, draws: ds.length });
+    } catch (e) { out.push({ key: r.row.key, skip: String(e.message || e) }); }
+  }
+  const done = out.filter((x) => !x.skip), went = done.filter((x) => x.went), stalled = done.filter((x) => !x.went);
+  const share = (xs, f) => (xs.length ? Math.round((xs.filter(f).length / xs.length) * 1000) / 1000 : null);
+  const auc = (m) => { const a = went.map((x) => x[m].score), b = stalled.map((x) => x[m].score);
+    return a.length && b.length ? Math.round((a.reduce((s, x) => s + b.reduce((t, y) => t + (x > y) + 0.5 * (x === y), 0), 0) / (a.length * b.length)) * 1000) / 1000 : null; };
+  const score = (m) => ({ type: share(went, (x) => x[m].top.includes(x.type)), pickIsBuilt: share(went, (x) => x[m].pick === x.type), order: auc(m) });
+  return { n: done.length, went: went.length, stalled: stalled.length, draws: PICK_DRAWS,
+    size: { quick: share(went, (x) => x.range && x.units >= x.range[0] && x.units <= x.range[1]),
+      explore: share(went, (x) => x.wide && x.units >= x.wide[0] && x.units <= x.wide[1]) },
+    margin: score("margin"), futures: score("futures"), rows: done.map((x) => ({ key: x.key, went: x.went, type: x.type, units: x.units, range: x.range, wide: x.wide,
+      margin: x.margin, futures: x.futures })), skipped: out.length - done.length };
+}
+const result = { rows, tune };
+if (input.pick) result.pick = picks();
+process.stdout.write(JSON.stringify(result));

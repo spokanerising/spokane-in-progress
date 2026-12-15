@@ -146,6 +146,20 @@ check(bt["tune"]["large"]["k"] == 0.8 and bt["tune"]["large"]["before"] == -0.31
 check(pf.backtest(PR, today, run_engine=lambda todo, d: None) is None, "no Node: no backtest")
 check(bt["conditions"]["rates"] == {"today": 3} and bt["rows"][0]["filed"] is None, f"no dates: scored at today's conditions: {bt['conditions']}")
 
+# The pick's backtest (issue 329, step 6): asked for only with pick=True, rows cut to what explains a score.
+pk = {"n": 1, "went": 1, "stalled": 0, "draws": 200, "size": {"quick": 0.0, "explore": 1.0}, "margin": {"type": 1.0, "pickIsBuilt": 0.0, "order": None},
+      "futures": {"type": 1.0, "pickIsBuilt": 0.0, "order": None}, "skipped": 0,
+      "rows": [{"key": "a", "went": True, "type": "walk", "units": 9, "range": [60, 60], "wide": [8, 60],
+                "margin": {"top": ["walk"], "pick": "walk", "score": 0.12345}, "futures": {"top": ["walk"], "pick": "town", "met": 420, "miss": False, "score": 420}}]}
+flags = []
+pf.lot_of = lambda p, tiles: {"id": "x"}
+bp = pf.backtest(PR, today, pick=True, run_engine=lambda todo, d, pick=False: flags.append(pick) or {"rows": [], "tune": {}, "pick": pk})
+pf.lot_of = old_lot
+check(flags == [True] and bp["pick"]["size"] == {"quick": 0.0, "explore": 1.0}
+      and bp["pick"]["rows"] == [{"key": "a", "went": True, "type": "walk", "units": 9, "range": [60, 60], "wide": [8, 60], "pick": "walk", "futuresPick": "town", "met": 420, "miss": False, "margin": 0.123}],
+      f"pick backtest summarized: {bp.get('pick')}")
+check("pick" not in bt, "the daily backtest doesn't run the pick")
+
 # Filing dates (issue 336: score each project at the conditions of the month it was proposed).
 check(pf.filed_on({"filed": "2022-05-03", "permits": [{"opened": "2020-01-01"}]}) == "2022-05-03", "a permit case's own date")
 check(pf.filed_on({"permits": [{"opened": "2024-02-29"}, {"opened": "0202-01-01"}],
