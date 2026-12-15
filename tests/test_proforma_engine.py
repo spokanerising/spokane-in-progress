@@ -406,6 +406,21 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   check(st > 0 && close(st, RAW.operations.storm * ten.ops.paved / 43560 * (ten.a.opScale ?? 1), 1e-9), `stormwater on ${Math.round(ten.ops.paved)} sq. ft. of roof and paving: $${Math.round(st)} a year`);
 }
 
+// Issue 381, step 2: today's rental market ("leaseUp", tried by the lot test before the card uses it).
+{
+  const base = E.snapshot({ proforma: RAW, rates, market: null, benefits: null }, "2026-12-13");
+  const site = { P: { id: "x", fam: "cc", floors: 5, footprintSqFt: 12000, floorAreaSqFt: 60000, lotSqFt: 14000, landValue: 900000 }, B: null, mfte: null, qct: false, tif: "South", tifMapped: true, zip: null };
+  const LU = { vacancy: 0.2, concession: 1, perMonth: 5 }, now = Object.assign({}, base, { D: Object.assign({}, base.D, { leaseUp: LU }) });
+  const sc = E.settle({ type: "walk", tenure: "rent", prog: "market", size: 720, units: 40, floors: 4, ov: {} }, { snap: base, site });
+  const was = E.evaluate(sc, { snap: base, site }), is = E.evaluate(sc, { snap: now, site });
+  check(was.concessions === 0 && !("concede" in was.a), "no leaseUp: nothing changes");
+  check(is.a.vac >= 0.2 && is.a.lease >= Math.min(24, Math.ceil(sc.units / 5)) && is.a.lease > was.a.lease && close(is.concessions, sc.units * is.a.rentHome, 1e-9),
+    `leaseUp: vacancy floor ${is.a.vac}, ${is.a.lease} months to fill, one month free a home (${Math.round(is.concessions)})`);
+  check(is.margin < was.margin, "concessions, slower lease-up and more vacancy lower the margin");
+  const sell = E.settle({ type: "town", tenure: "sell", prog: "market", size: 1400, units: 6, floors: 3, ov: {} }, { snap: base, site });
+  check(E.evaluate(sell, { snap: now, site }).margin === E.evaluate(sell, { snap: base, site }).margin, "homes for sale aren't leased");
+}
+
 // 13. Step F part 4: tax credits priced from the bond program, and Parking 2 People.
 {
   const snap = E.snapshot({ proforma: RAW, rates, market: null, benefits: null }, "2026-12-13"), Lx = RAW.lihtc, Q = RAW.p2p, RL = snap.D.rentLimits;

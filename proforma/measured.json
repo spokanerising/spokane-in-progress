@@ -1,0 +1,9 @@
+{
+  "_about": "Inputs measured from Spokane sources that the citywide lot test tries before the card uses them (issue 381, step 2; proforma/lottest.js, variant \"measured\"). In this variant the cost tune (tune.cost.* in evidence) is left out: building, design and operating costs stand at the data's own figures, which the 2025-26 permit valuations support. leaseUp: a new rental leases into today's market. vacancy: the area's apartment vacancy (Kidder Mathews, Q2 2026, Eastern Washington, 7.7%; Spokane Journal, 2026, above 8%), a floor under the older-building survey's. concession: months of free rent per home to fill a new building (one to two months is standard now; about half of homes lease without, so one on average). perMonth: homes leased a month (a 240-home building was half leased a year after opening, about 10 a month).",
+  "sources": [
+    "https://kidder.com/trend-articles/kidder-mathews-releases-q3-2026-report-on-eastern-washington-apartment-market/",
+    "https://www.spokanejournal.com/articles/18557-is-spokanes-apartment-market-overbuilt"
+  ],
+  "leaseUp": { "vacancy": 0.077, "concession": 1, "perMonth": 10 },
+  "tune": false
+}

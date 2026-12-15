@@ -160,6 +160,48 @@ check(flags == [True] and bp["pick"]["size"] == {"quick": 0.0, "explore": 1.0}
       f"pick backtest summarized: {bp.get('pick')}")
 check("pick" not in bt, "the daily backtest doesn't run the pick")
 
+# The citywide lot test (issue 381, step 1): built lots against a fixed random sample of lots that allow 3+ homes.
+lot_dir = tempfile.mkdtemp()
+sq = [[lng0, lat0], [lng0 + 0.001, lat0], [lng0 + 0.001, lat0 - 0.001], [lng0, lat0]]
+json.dump({"x": x, "y": y, "parcels": [
+    {"id": "2.1", "label": "RMF", "ring": capacity.pack_ring(sq, (cx, cy)), "homes": [4, 12]},
+    {"id": "2.2", "label": "R1", "ring": capacity.pack_ring(sq, (cx, cy)), "homes": [1, 2]},
+    {"id": "2.3", "label": "R1", "ring": capacity.pack_ring(sq, (cx, cy)), "homes": [3, 6], "skip": "over 2 acres"},
+    {"id": "2.4", "label": "CC1", "ring": capacity.pack_ring(sq, (cx, cy)), "homes": [10, 40]}]}, open(os.path.join(lot_dir, f"{x}-{y}.json"), "w"))
+rl = pf.random_lots({"2.4"}, every=1, folder=lot_dir)
+check([r["key"] for r in rl] == ["lot:2.1"] and rl[0]["p"]["fam"] == "res" and rl[0]["p"]["ringLL"][-1] == rl[0]["p"]["ringLL"][0]
+      and "ring" not in rl[0]["p"] and not rl[0]["built"], f"random lots: 3+ homes allowed, not skipped, built ones left out: {rl}")
+check(pf.random_lots(every=1, folder=lot_dir) == pf.random_lots(every=1, folder=lot_dir) and len(pf.random_lots(every=1, folder=lot_dir)) == 2,
+      "the sample holds still from run to run")
+LR = [{"key": "b1", "built": True, "type": "walk", "units": 12, "live": {"pick": "walk", "margin": 0.3, "pass": True, "own": -0.1, "empty": True}},
+      {"key": "b2", "built": True, "type": "four", "units": 4, "live": {"pick": "walk", "margin": 0.1, "pass": False, "own": 0.1, "empty": True}},
+      {"key": "r1", "built": False, "live": {"pick": "walk", "margin": 0.2, "pass": True, "empty": True}},
+      {"key": "r2", "built": False, "live": {"pick": "town", "margin": -0.2, "pass": False, "empty": False}},
+      {"key": "r3", "built": False, "live": {"skip": "no type fits"}}]
+sc = pf.scores(LR)
+check(sc["built"] == 2 and sc["random"] == 2 and sc["randomEmpty"] == 1 and sc["skipped"] == 1 and sc["where"] == 0.75 and sc["whereEmpty"] == 0.5
+      and sc["what"] == 0.5 and sc["howMuch"] == 0.5 and sc["level"] == 0.0 and sc["picks"]["random"] == {"walk": 1, "town": 1}
+      and sc["builtTypes"] == {"walk": 1, "four": 1}, f"lot scores: where, against empty lots, what, how much, level: {sc}")
+check(pf.scores(LR, "measured")["built"] == 0, "a variant the run didn't score has no rows")
+old_lot, pf.lot_of = pf.lot_of, lambda p, tiles: {"id": p["id"]}
+sent = []
+lt = pf.lot_test(PR + [{"id": "p", "status": "Complete", "buildingType": "Triplex or fourplex", "units": 4, "lat": 1, "lng": 1}], [], today,
+                 run_engine=lambda lots, d: sent.extend(lots) or {"rows": LR, "bar": 0.15, "variants": ["live"]}, folder=lot_dir, every=1)
+pf.lot_of = old_lot
+check(sorted(l["key"] for l in sent if l["built"]) == ["a", "p"] and sum(not l["built"] for l in sent) == 2,
+      f"built lots (3+ homes that went ahead) plus the random sample: {[l['key'] for l in sent]}")
+check(lt["bar"] == 0.15 and [r["key"] for r in lt["rows"]] == ["b1", "b2"] and lt["variants"]["live"]["where"] == 0.75
+      and lt["rows"][0]["live"] == {"pick": "walk", "margin": 0.3, "pass": True, "own": -0.1}, f"scores by variant; only built rows kept: {lt['rows'][:1]}")
+import shutil
+if shutil.which("node"):   # the real script on two real lots: it runs and scores them
+    real = sorted(os.listdir(pf.CAPACITY))[len(os.listdir(pf.CAPACITY)) // 2]
+    one = tempfile.mkdtemp()
+    shutil.copy(os.path.join(pf.CAPACITY, real), one)
+    lots = pf.random_lots(every=1, folder=one)[:2]
+    got = pf.node("lottest.js", {"lots": [dict(lots[0], built=True, type="four", units=4)] + lots[1:], "variants": ["live", "measured"]}, today)
+    check(got and len(got["rows"]) == len(lots) and all("margin" in r[v] or "skip" in r[v] for r in got["rows"] for v in ("live", "measured"))
+          and got["bar"] == 0.15 and got["rows"][0]["live"].get("empty"), f"lottest.js scores real lots, both variants: {got and got['rows']}")
+
 # Filing dates (issue 336: score each project at the conditions of the month it was proposed).
 check(pf.filed_on({"filed": "2022-05-03", "permits": [{"opened": "2020-01-01"}]}) == "2022-05-03", "a permit case's own date")
 check(pf.filed_on({"permits": [{"opened": "2024-02-29"}, {"opened": "0202-01-01"}],

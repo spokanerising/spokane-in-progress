@@ -31,6 +31,11 @@ Step 3: submarkets, by ZIP code (the areas the pro forma already prices by).
   (Census tracts), a measure of how crowded its coming supply is. (The permit
   sample is too incomplete to give a pace of building by area.)
 
+Issue 381, step 1: performance.py --lots (monthly, market.yml) runs the citywide lot
+  test (proforma/lottest.js): the card's pick on every lot where 3+ homes went ahead
+  and on a fixed random sample of lots that allow them, into
+  data/performance-lots.json; the daily build carries the scores into backtest.lots.
+
 Issue 329, step 6: performance.py --pick (monthly, market.yml) scores the card's
   pick against what was built, today's (by margin) and the futures one (by
   futures meeting the target), into data/performance-pick.json; the daily
@@ -73,7 +78,9 @@ import stage_odds
 OUT = os.path.join("data", "performance.json")
 PARCELS = os.path.join("data", "performance-parcels.json")
 PLACES = os.path.join("data", "performance-places.json")
-PICK = os.path.join("data", "performance-pick.json")       # the pick's backtest (issue 329, step 6): monthly, --pick   # permit projects' addresses, placed by the city's locator
+PICK = os.path.join("data", "performance-pick.json")       # the pick's backtest (issue 329, step 6): monthly, --pick
+LOTS = os.path.join("data", "performance-lots.json")       # the citywide lot test (issue 381, step 1): monthly, --lots
+LOT_EVERY = 128          # the random lots: one in this many of the lots that allow 3+ homes (about 600), chosen by parcel number
 ZIPS = os.path.join("layers", "zips.geojson")
 TRACTS = os.path.join("layers", "tracts.geojson")
 HISTORY = os.path.join("data", "sales-history.json")
@@ -661,11 +668,16 @@ def checks(done, group):
 
 def engine(todo, today, paths=None, pick=False):
     """Run proforma/backtest.js on the projects; None without Node. paths: data files to use instead (tests)."""
+    return node("backtest.js", {"projects": todo, "pick": pick}, today, paths, 1500 if pick else 600)
+
+
+def node(name, payload, today, paths=None, timeout=600):
+    """Run a proforma/ command-line script on the data files and payload; its JSON answer, or None without Node."""
     import json
     import shutil
     import subprocess
     import tempfile
-    script = os.path.join("proforma", "backtest.js")
+    script = os.path.join("proforma", name)
     if not shutil.which("node") or not os.path.exists(script):
         return None
     files = {k: v for k, v in {
@@ -676,14 +688,105 @@ def engine(todo, today, paths=None, pick=False):
         "rateHistory": "data/rates-history.json", "history": HISTORY}.items()}
     files.update(paths or {})
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
-        json.dump({"files": files, "today": today.isoformat(), "projects": todo, "pick": pick}, f)
+        json.dump(dict(payload, files=files, today=today.isoformat()), f)
     try:
-        r = subprocess.run(["node", script, f.name], capture_output=True, text=True, timeout=1500 if pick else 600)
+        r = subprocess.run(["node", script, f.name], capture_output=True, text=True, timeout=timeout)
     finally:
         os.remove(f.name)
     if r.returncode:
-        raise RuntimeError("backtest.js: " + r.stderr.strip()[-300:])
+        raise RuntimeError(name + ": " + r.stderr.strip()[-300:])
     return json.loads(r.stdout)
+
+
+# ---- The citywide lot test (issue 381, step 1) ----------------------------------------------------------------------
+# The question a reader asks is "what is likeliest to pencil on this lot, and will anything get built here at all?",
+# so the pick is tested against every lot in the city, not only against proposals: the lots where 3+ homes went ahead
+# (site projects and building-permit applications since 2020) and a fixed random sample of lots where zoning allows
+# 3+ homes. Four scores (scores()):
+#   where     the chance a built lot's pick scores above a random lot's (0.5 is a coin toss);
+#   what      among built lots, the share whose pick is the type that was built;
+#   howMuch   the share of random lots whose pick meets the benchmark: Spokane builds 3+ homes on a few dozen of its
+#             ~76,000 such lots a year, so an honest card says "pencils" about rarely;
+#   level     the median margin of the buildings that went up, as built: near the bar if costs and rents are right.
+# A random lot is scored as it stands, as the card shows it (buying what stands there); a built lot empty, since what
+# stood there before isn't recorded, so whereEmpty repeats "where" against random lots that stand empty.
+# Each score comes for two variants (step 2): "live", the card as it is today, and "measured", without the cost tune
+# and with the measured inputs in proforma/measured.json, so a change is judged before the card uses it.
+def built_lots(projects, cases):
+    """The lots where 3+ homes went ahead, one per parcel: [{key, p, built, type, units}]."""
+    tiles, out, seen = {}, [], set()
+    for p in list(projects) + list(cases):
+        t = engine_type(p)
+        if p.get("status") not in WENT or not t or (p.get("units") or 0) < 3:
+            continue
+        lot = lot_of(p, tiles)
+        if lot and lot.get("id") not in seen:
+            seen.add(lot.get("id"))
+            out.append({"key": p["id"], "p": lot, "built": True, "type": t, "units": p["units"]})
+    return out
+
+
+def random_lots(skip=(), every=LOT_EVERY, folder=CAPACITY):
+    """One in `every` of the lots where zoning allows 3+ homes, chosen by a hash of the parcel number so the sample
+    holds still from run to run; lots in `skip` (parcel numbers) left out."""
+    import capacity
+    import hashlib
+    out = []
+    for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        t = cr.load_json(os.path.join(folder, name), {})
+        for q in t.get("parcels") or []:
+            homes = q.get("homes")
+            if q.get("skip") or not q.get("ring") or not isinstance(homes, list) or homes[1] < 3 or q.get("id") in skip:
+                continue
+            if int(hashlib.md5(str(q.get("id")).encode()).hexdigest()[:8], 16) % every:
+                continue
+            ring = [list(pt) for pt in capacity.unpack_ring(q["ring"], capacity.tile_corner(t["x"], t["y"]))]
+            ring.append(ring[0])
+            out.append({"key": "lot:" + str(q.get("id")), "built": False,
+                        "p": dict({k: v for k, v in q.items() if k not in ("ring", "blocks")}, ringLL=ring, fam=family(q.get("label")))})
+    return out
+
+
+def auc(a, b):
+    return round(sum((x > y) + 0.5 * (x == y) for x in a for y in b) / (len(a) * len(b)), 3) if a and b else None
+
+
+def scores(rows, v="live"):
+    """The scores for one variant of lottest.js's rows (see above). whereEmpty compares built lots only with random
+    lots that stand empty, since built lots are scored empty: what stood on them before isn't recorded."""
+    done = [dict(r[v], built=r["built"], type=r.get("type")) for r in rows if "margin" in (r.get(v) or {})]
+    built, other = [r for r in done if r["built"]], [r for r in done if not r["built"]]
+    share = lambda xs, f: round(sum(1 for x in xs if f(x)) / len(xs), 3) if xs else None   # noqa: E731
+    own = [r["own"] for r in built if r.get("own") is not None]
+    return {"built": len(built), "random": len(other), "randomEmpty": sum(1 for r in other if r.get("empty")), "skipped": len(rows) - len(done),
+            "where": auc([r["margin"] for r in built], [r["margin"] for r in other]),
+            "whereEmpty": auc([r["margin"] for r in built], [r["margin"] for r in other if r.get("empty")]),
+            "what": share(built, lambda r: r["pick"] == r["type"]),
+            "howMuch": share(other, lambda r: r["pass"]),
+            "level": round(median(own), 3) if own else None,
+            "medianMargin": {"built": round(median([r["margin"] for r in built]), 3) if built else None,
+                             "random": round(median([r["margin"] for r in other]), 3) if other else None},
+            "picks": {"built": dict(Counter(r["pick"] for r in built)), "random": dict(Counter(r["pick"] for r in other))},
+            "builtTypes": dict(Counter(r["type"] for r in built))}
+
+
+VARIANTS = ("live", "measured")
+
+
+def lot_test(projects, cases, today, run_engine=None, folder=CAPACITY, every=LOT_EVERY):
+    """The lot test's scores for each variant and the built lots' rows, or None without Node or lots."""
+    built = built_lots(projects, cases)
+    lots = built + random_lots({b["p"].get("id") for b in built}, every=every, folder=folder)
+    if not built:
+        return None
+    got = (run_engine or (lambda todo, d: node("lottest.js", {"lots": todo, "variants": list(VARIANTS)}, d, timeout=2400)))(lots, today)
+    if got is None:
+        return None
+    rows, vs = got.get("rows") or [], got.get("variants") or list(VARIANTS)
+    keep = ("pick", "pickUnits", "tenure", "margin", "pass", "own")
+    return {"bar": got.get("bar"), "variants": {v: scores(rows, v) for v in vs},
+            "rows": [dict({k: r[k] for k in ("key", "type", "units")}, **{v: {k: r[v][k] for k in keep if k in r[v]} for v in vs if r.get(v)})
+                     for r in rows if r["built"]]}
 
 
 def tracked(projects):
@@ -705,7 +808,8 @@ def tracked(projects):
 
 
 def run(today=None, records=None, projects=None, city=None, exports=None, cache=None, fetch_values=False,
-        history=None, zips=None, tracts=None, run_backtest=True, places=None, fc=None, rate_hist=None, rent_rows=None, pick=False):
+        history=None, zips=None, tracts=None, run_backtest=True, places=None, fc=None, rate_hist=None, rent_rows=None, pick=False,
+        lots=False):
     today = today or date.today()
     if records is None or projects is None:
         loaded, saved = stage_odds.load()
@@ -732,10 +836,17 @@ def run(today=None, records=None, projects=None, city=None, exports=None, cache=
         try:
             tested = backtest(projects, today, pick=pick)
             # The same test on building-permit applications: issued or built vs. dropped after applying.
-            permits = backtest(permit_cases(rows, records, city, cr.load_json(PLACES, {}) if places is None else places, projects), today, pick=pick)
+            cases = permit_cases(rows, records, city, cr.load_json(PLACES, {}) if places is None else places, projects)
+            if lots:   # monthly (--lots): only the lot test
+                return {"lots": lot_test(projects, cases, today)}
+            permits = backtest(cases, today, pick=pick)
             if tested is not None and permits is not None:
                 tested["permits"] = {k: permits[k] for k in ("projects", "scored", "skipped", "resized", "went", "stalled", "outscores", "thin", "tuned", "checks", "conditions", "pick") if k in permits}
             # The pick's own backtest runs monthly (--pick, about ten minutes); the daily build carries the last one.
+            # The citywide lot test runs monthly too (--lots, a few minutes); the daily build carries its scores.
+            tested_lots = cr.load_json(LOTS, {})
+            if tested is not None and tested_lots.get("scores"):
+                tested["lots"] = dict(tested_lots["scores"], asOf=tested_lots.get("asOf"))
             saved = cr.load_json(PICK, {}) if not pick else {}
             if tested is not None and saved.get("site"):
                 tested["pick"] = dict(saved["site"], asOf=saved.get("asOf"))
@@ -763,6 +874,15 @@ def run(today=None, records=None, projects=None, city=None, exports=None, cache=
 
 
 def main(argv, projects=None, today=None):
+    if "--lots" in argv:   # monthly (market.yml): the citywide lot test, into data/performance-lots.json
+        got = run(today, projects=projects, lots=True).get("lots")
+        if got:
+            cr.save_json(LOTS, {"version": 1, "asOf": (today or date.today()).isoformat(),
+                                "scores": {k: v for k, v in got.items() if k != "rows"}, "rows": got["rows"]})
+            for v, sc in got["variants"].items():
+                print(f"lot test, {v}: {sc['built']} built lots, {sc['random']} random ({sc['randomEmpty']} empty); where {sc['where']}"
+                      f" (empty lots {sc['whereEmpty']}), what {sc['what']}, howMuch {sc['howMuch']}, level {sc['level']}")
+        return
     if "--pick" in argv:   # monthly (market.yml): the pick scored against what was built; data/performance.json is the daily build's
         bt = (run(today, projects=projects, pick=True).get("backtest") or {})
         site, permits = bt.get("pick"), (bt.get("permits") or {}).get("pick")
