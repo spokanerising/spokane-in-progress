@@ -186,8 +186,17 @@ def worksheet(case):
         want = math.ceil(round(pk["per"] * units * 1e6) / 1e6)
         K = D["parking"]
         free = max(0, P["lotSqFt"] - P["lotSqFt"] * K["openShare"] - foot)
-        have = min(want, math.floor(free / K["sqFt"]["surface"]))
-        paved = have * K["sqFt"]["surface"]
+        # Accessible spaces (issue 329): 2%, at least one, one in six van-sized, each wider than an ordinary space.
+        A = K["accessible"]
+        def extra(n):
+            if not n or units < A["fromHomes"] or sc["type"] == "town":
+                return 0
+            acc = max(1, math.ceil(n * A["share"] - 1e-9)); van = math.ceil(acc / A["vanEvery"])
+            return math.ceil(((acc - van) * (A["carFt"] - A["stallFt"]) + van * (A["vanFt"] - A["stallFt"])) / A["stallFt"] - 1e-9)
+        raw = math.floor(free / K["sqFt"]["surface"])
+        fit = max([h for h in range(raw + 1) if h + extra(h) <= raw] or [0])
+        have = min(want, fit)
+        paved = (have + extra(have)) * K["sqFt"]["surface"]
     park = have * a["parkSurface"]
 
     # Site prep: survey always; grading, water and sewer, and the sidewalk only where the map measured them.
