@@ -3094,5 +3094,37 @@
    "unset": [],
    "note": ""
   }
+ ],
+ "city-b2405741bldc": [
+  {
+   "at": "2026-12-15T00:33:16Z",
+   "file": "2026/12/20261215T003316Z-city-b2405741bldc-c6f8f7.json",
+   "set": {
+    "addPermits": [
+     "B2406567BLDC",
+     "B2406569BLDC",
+     "B2406570BLDC",
+     "B2406571BLDC"
+    ]
+   },
+   "was": {},
+   "unset": [],
+   "note": "Added from the permit list (monthly permit report (Raw Data, as of 2026-08-01) · Accela export (Commercial Building New, as of 2026-12-04))"
+  },
+  {
+   "at": "2026-12-15T00:33:18Z",
+   "file": "2026/12/20261215T003318Z-city-b2405741bldc-777cf7.json",
+   "set": {
+    "addPermits": [
+     "B2406572BLDC",
+     "B2406574BLDC",
+     "B2406576BLDC",
+     "B2406577BLDC"
+    ]
+   },
+   "was": {},
+   "unset": [],
+   "note": "Added from the permit list (monthly permit report (Raw Data, as of 2026-08-01) · Accela export (Commercial Building New, as of 2026-12-04))"
+  }
  ]
 }

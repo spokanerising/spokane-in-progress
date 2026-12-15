@@ -59,4 +59,28 @@ try:
 except ValueError:
     check(True, "an empty file fails, so the last good file stays")
 
+# Rates by month for the backtest (issue 336): averages of each month's days or weeks.
+check(mk.sofr_months('{"refRates":[{"effectiveDate":"2022-03-01","percentRate":0.05},{"effectiveDate":"2022-03-02","percentRate":0.07},'
+                     '{"effectiveDate":"2023-01-03","percentRate":4.3}]}') == {"2022-03": 0.0006, "2023-01": 0.043}, "SOFR by month")
+check(mk.ten_year_months('Date,"10 Yr"\n03/02/2022,1.80\n03/01/2022,1.70\n02/28/2022,N/A\n') == {"2022-03": 0.0175}, "10-year by month")
+pm = "date,pmms30,pmms15\n12/27/2018,4.55,4.01\n1/3/2019,4.51,3.99\n1/10/2019,4.45,3.88\n2023-10-26,7.79,7.03\n"
+check(mk.pmms_months(pm) == {"2019-01": 0.0448, "2023-10": 0.0779}, f"mortgage by month, from 2019: {mk.pmms_months(pm)}")
+calls = []
+def hist_get(url, timeout=0):
+    calls.append(url)
+    if "newyorkfed" in url:
+        raise RuntimeError("down")
+    if "freddiemac" in url:
+        return pm
+    y = url.split("field_tdr_date_value=")[1][:4]
+    return f'Date,"10 Yr"\n12/02/{y},2.00\n'
+mk.get = hist_get
+try:
+    h = mk.fetch_history(date(2020, 3, 1), old={"months": {"2019-12": {"t10": 0.019, "sofr": 0.0155}, "2019-06": {"sofr": 0.024}}})
+finally:
+    mk.get = real
+check(not any("value=2019" in u for u in calls) and any("value=2020" in u for u in calls), f"a finished year read once: {calls}")
+check(h["months"]["2019-12"] == {"t10": 0.019, "sofr": 0.0155} and h["months"]["2020-12"] == {"t10": 0.02}
+      and h["months"]["2019-01"] == {"mortgage": 0.0448} and h["errors"] == ["SOFR: down"], f"a failed source keeps its months: {h}")
+
 print(f"test_market: {ok} checks passed")

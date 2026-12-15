@@ -1,6 +1,6 @@
 {
  "about": "Market evidence for the Development Atlas (evidence.py). status: observed, proxy, scenario, or unsupported.",
- "built": "2026-12-14",
+ "built": "2026-12-15",
  "items": {
   "assume.build": {
    "observed": "2026-12-11",
@@ -88,37 +88,36 @@
   },
   "check.proforma": {
    "checks": {
-    "financing": 0.329,
-    "fit": 0.48,
-    "market": 0.372,
-    "resilience": 0.404,
-    "return": 0.404
+    "financing": 0.385,
+    "fit": 0.487,
+    "market": 0.396,
+    "resilience": 0.4,
+    "return": 0.395
    },
    "fits": "whether the pro forma tells projects that happen from ones that stall, as proposed",
    "geo": "City of Spokane",
-   "n": 61,
+   "n": 62,
    "notFor": "any one project; today's prices and zoning stand in for those when each was proposed",
-   "observed": "2026-12-14",
-   "resized": 24,
+   "observed": "2026-12-15",
+   "resized": 25,
    "source": "Spokane in Progress projects, scored by proforma/backtest.js",
    "stalled": {
-    "medianMargin": -0.29,
-    "n": 42,
+    "medianMargin": -0.313,
+    "n": 43,
     "verdicts": {
-     "below": 40,
-     "depends": 1,
-     "meets": 1
+     "below": 41,
+     "depends": 2
     }
    },
    "stalledAt": {
     "Applied": 1,
-    "Pre-Application": 41
+    "Pre-Application": 42
    },
    "status": "proxy",
    "unit": "chance a project that went ahead outscores one that stalled",
-   "value": 0.351,
+   "value": 0.364,
    "went": {
-    "medianMargin": -0.415,
+    "medianMargin": -0.443,
     "n": 19,
     "verdicts": {
      "below": 19
@@ -163,7 +162,7 @@
    "homes": 918,
    "n": 42,
    "notFor": "projects still in pre-application, or any one project's odds",
-   "observed": "2026-12-14",
+   "observed": "2026-12-15",
    "source": "City of Spokane building permits (Accela exports and the city's permit map), filed since 2020-01-01; projects tracked on Spokane in Progress",
    "status": "observed",
    "unit": "share of projects",
@@ -181,7 +180,7 @@
    "homes": 99,
    "n": 35,
    "notFor": "projects still in pre-application, or any one project's odds",
-   "observed": "2026-12-14",
+   "observed": "2026-12-15",
    "source": "City of Spokane building permits (Accela exports and the city's permit map), filed since 2020-01-01; projects tracked on Spokane in Progress",
    "status": "observed",
    "unit": "share of projects",
@@ -293,7 +292,7 @@
    "observed": "2026-12-09",
    "source": "Spokane County Assessor, OpenData/Property sales layers",
    "span": [
-    "2025-12-14",
+    "2025-12-15",
     "2026-12-09"
    ],
    "status": "unsupported",
@@ -310,7 +309,7 @@
    "observed": "2026-12-09",
    "source": "Spokane County Assessor, OpenData/Property sales layers",
    "span": [
-    "2025-12-14",
+    "2025-12-15",
     "2026-12-09"
    ],
    "status": "observed",
@@ -342,7 +341,7 @@
    "projects": 31,
    "source": "Spokane County Assessor, OpenData/Property sales layers",
    "span": [
-    "2025-12-14",
+    "2025-12-15",
     "2026-12-09"
    ],
    "status": "observed",
@@ -359,7 +358,7 @@
    "observed": "2026-12-09",
    "source": "Spokane County Assessor, OpenData/Property sales layers",
    "span": [
-    "2025-12-14",
+    "2025-12-15",
     "2026-12-09"
    ],
    "status": "observed",
@@ -374,9 +373,9 @@
    "geo": "City of Spokane",
    "hi": 21.0,
    "lo": 13.7,
-   "n": 84,
+   "n": 88,
    "notFor": "a guarantee for any one project; the range is the uncertainty in the median, not in a project",
-   "observed": "2026-12-14",
+   "observed": "2026-12-15",
    "projects": 24,
    "source": "Spokane in Progress delivery forecast (forecast.py): the city's building permits since 2024",
    "status": "observed",
@@ -389,12 +388,12 @@
    "finished": 32,
    "fits": "buildings of 2-4 homes; few large buildings have finished, so the Census national figure still weighs on it",
    "geo": "City of Spokane",
-   "hi": 12.1,
+   "hi": 12.4,
    "lo": 9.4,
-   "n": 55,
+   "n": 51,
    "notFor": "a guarantee for any one project; the range is the uncertainty in the median, not in a project",
-   "observed": "2026-12-14",
-   "projects": 54,
+   "observed": "2026-12-15",
+   "projects": 50,
    "source": "Spokane in Progress delivery forecast (forecast.py): the city's building permits since 2024",
    "status": "observed",
    "unit": "months",
@@ -404,11 +403,11 @@
   "time.review.large": {
    "geo": "City of Spokane",
    "hi": 7.7,
-   "issued": 0.756,
+   "issued": 0.751,
    "lo": 4.3,
-   "n": 118,
+   "n": 126,
    "notFor": "design and land-use time before filing, which no public record dates",
-   "observed": "2026-12-14",
+   "observed": "2026-12-15",
    "projects": 38,
    "source": "Spokane in Progress delivery forecast (forecast.py): the city's building permits since 2024",
    "status": "observed",
@@ -418,45 +417,45 @@
   },
   "time.review.small": {
    "geo": "City of Spokane",
-   "hi": 3.4,
-   "issued": 0.718,
-   "lo": 2.3,
-   "n": 80,
+   "hi": 2.8,
+   "issued": 0.74,
+   "lo": 2.1,
+   "n": 72,
    "notFor": "design and land-use time before filing, which no public record dates",
-   "observed": "2026-12-14",
-   "projects": 79,
+   "observed": "2026-12-15",
+   "projects": 71,
    "source": "Spokane in Progress delivery forecast (forecast.py): the city's building permits since 2024",
    "status": "observed",
    "unit": "months",
-   "value": 2.8,
+   "value": 2.4,
    "what": "Permit review months, filing to issue, buildings of 2-4 homes"
   },
   "tune.cost.large": {
    "after": 0.0,
-   "before": -0.437,
+   "before": -0.503,
    "fits": "Spokane's building, design and operating costs, which no public survey measures",
    "geo": "City of Spokane",
    "n": 9,
    "notFor": "a bid for any one building; it carries whatever else the pro forma gets wrong about these projects",
-   "observed": "2026-12-14",
+   "observed": "2026-12-15",
    "source": "Spokane in Progress projects that went ahead, scored by proforma/backtest.js",
    "status": "proxy",
    "unit": "times the building, design and operating costs",
-   "value": 0.667,
+   "value": 0.612,
    "what": "Cost factor tuned to projects that went ahead, buildings of five or more homes"
   },
   "tune.cost.small": {
    "after": 0.0,
-   "before": -0.411,
+   "before": -0.432,
    "fits": "Spokane's building, design and operating costs, which no public survey measures",
    "geo": "City of Spokane",
    "n": 10,
    "notFor": "a bid for any one building; it carries whatever else the pro forma gets wrong about these projects",
-   "observed": "2026-12-14",
+   "observed": "2026-12-15",
    "source": "Spokane in Progress projects that went ahead, scored by proforma/backtest.js",
    "status": "proxy",
    "unit": "times the building, design and operating costs",
-   "value": 0.665,
+   "value": 0.647,
    "what": "Cost factor tuned to projects that went ahead, buildings of three or four homes, and townhomes"
   },
   "value.built.large": {
@@ -466,7 +465,7 @@
    "lo": 240220,
    "n": 3,
    "notFor": "a new building's sale price or appraisal; assessed values lag the market",
-   "observed": "2026-12-14",
+   "observed": "2026-12-15",
    "source": "Spokane County Assessor (SCOUT) market values, via performance.py",
    "status": "proxy",
    "unit": "dollars a home",
@@ -480,7 +479,7 @@
    "lo": 196775,
    "n": 13,
    "notFor": "a new building's sale price or appraisal; assessed values lag the market",
-   "observed": "2026-12-14",
+   "observed": "2026-12-15",
    "source": "Spokane County Assessor (SCOUT) market values, via performance.py",
    "status": "proxy",
    "unit": "dollars a home",
