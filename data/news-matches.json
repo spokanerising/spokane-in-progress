@@ -1149,8 +1149,12 @@
   "outlet": "The Spokesman-Review",
   "permits": [
    "B25M0025PDEV",
+   "B25M0086PDEV",
+   "P2603027PDEV",
    "P2604865SEPL",
-   "P2604877WTAP"
+   "P2604885WARE",
+   "P2604877WTAP",
+   "P2605951SEPL"
   ],
   "project": "city-b25m0025pdev",
   "roundup": true,
@@ -1167,8 +1171,12 @@
   "outlet": "The Spokesman-Review",
   "permits": [
    "B25M0025PDEV",
+   "B25M0086PDEV",
+   "P2603027PDEV",
    "P2604865SEPL",
-   "P2604877WTAP"
+   "P2604885WARE",
+   "P2604877WTAP",
+   "P2605951SEPL"
   ],
   "project": "city-b25m0025pdev",
   "roundup": true,
@@ -1479,7 +1487,8 @@
    "P2606541WMTR",
    "B2421990MECH",
    "B2602299ELEC",
-   "B2608472ELEC"
+   "B2608472ELEC",
+   "B2619785MECH"
   ],
   "project": "city-b25m0090pdev",
   "roundup": true,
@@ -2035,7 +2044,8 @@
   "link": "https://www.spokanejournal.com/articles/17981-four-story-apartment-building-planned-for-perry-district",
   "outlet": "Spokane Journal of Business",
   "permits": [
-   "B2601077BLDC"
+   "B2601077BLDC",
+   "B25M0019PDEV"
   ],
   "project": "city-b2601077bldc",
   "tier": "strong",

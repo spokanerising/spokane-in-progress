@@ -83,7 +83,13 @@
    "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-03-26",
    "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-03-27",
    "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-03-28",
-   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-04-03"
+   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-04-03",
+   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-04-08",
+   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-04-09",
+   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-04-10",
+   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-04-17",
+   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-04-23",
+   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-04-24"
   ],
   "fails": {
    "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-01-14": 2,
@@ -98,12 +104,6 @@
   "finished": false,
   "queue": [],
   "todo": [
-   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-04-08",
-   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-04-09",
-   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-04-10",
-   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-04-17",
-   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-04-23",
-   "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-04-24",
    "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-04-25",
    "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-04-29",
    "https://www.inlander.com/tncms/sitemap/editorial.xml?date=2025-05-01",

@@ -438,6 +438,27 @@
   "streets": [],
   "tries": 1
  },
+ "https://krem.com/article/news/local/multi-family-fire-displaces-three-adults-six-children-dog-spokane/293-63782fc3-d091-41dd-8f52-3f3999230fc0": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": true,
+  "date": "2026-12-15",
+  "devs": [],
+  "firstSeen": "2026-12-15",
+  "headline": "Multi-family fire displaces three adults, six children and a dog in Spokane",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.krem.com/article/news/local/multi-family-fire-displaces-three-adults-six-children-dog-spokane/293-63782fc3-d091-41dd-8f52-3f3999230fc0",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "KREM",
+  "permits": [],
+  "read": "headline only",
+  "spokane": true,
+  "streets": [],
+  "tries": 0
+ },
  "https://krem.com/article/news/nation-world/home-alone-sequel-macaulay-culkin-development/507-288d3ca6-068a-491a-8830-dfcbe962ca44": {
   "addresses": [],
   "addressesNoDir": [],
@@ -1217,6 +1238,44 @@
    "falls",
    "francis",
    "mission",
+   "spokane"
+  ],
+  "tries": 1
+ },
+ "https://my.spokanecity.org/news/releases/2026/12/14/two-emergency-streets-deployments-activated-following-fatal-crashes": {
+  "addresses": [
+   "808 w spokane"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": true,
+  "date": "2026-12-15",
+  "devs": [],
+  "firstSeen": "2026-12-15",
+  "headline": "Two 'Emergency Streets' Deployments Activated Following Fatal Crashes",
+  "housing": false,
+  "housingNear": [],
+  "image": "https://static.spokanecity.org/photos/2015/06/11/clock-tower-and-pavilion/16x10/Full/clock-tower-and-pavilion.jpg",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://my.spokanecity.org/news/releases/2026/12/14/two-emergency-streets-deployments-activated-following-fatal-crashes/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "City of Spokane",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "desmet",
+   "division",
+   "falls",
+   "hamilton",
+   "monroe",
+   "rowan",
    "spokane"
   ],
   "tries": 1
