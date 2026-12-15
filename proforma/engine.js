@@ -609,8 +609,9 @@
       for (let r = 0, left = units; r < rows; r++, left -= B.townRow) per += 2 * (Math.min(B.townRow, left) * wide + B.townDepth);
       return { gfa, foot, wall: per * floors * B.floorH, bldgs: rows };
     }
-    const w = Math.sqrt(foot / P.aspect);
-    return { gfa, foot, wall: 2 * (w + w * P.aspect) * floors * B.floorH, bldgs: 1 };
+    const t = D.types.find((x) => x.id === type), n = t && t.perBuilding ? Math.max(1, Math.ceil(units / t.perBuilding)) : 1;   // fourplexes: several buildings on one site
+    const w = Math.sqrt(foot / n / P.aspect);
+    return { gfa, foot, wall: n * 2 * (w + w * P.aspect) * floors * B.floorH, bldgs: n };
   }
   // Bathrooms: by bedrooms (data "baths": studio, 1, 2, 3+), from the reader's mix or the one their size implies.
   function bathsOf(D, sc) {
