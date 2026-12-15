@@ -258,7 +258,8 @@ with sync_playwright() as pw:
             pg.wait_for_selector(".pf__tier--mine")
             pg.click(".pf__tabs [data-tab=f]")
             top = pg.evaluate("ProForma._state().found().best")
-            check(top["margin"] < before - 0.05, f"Perry: a $3 million land price lowers the pick ({before:.3f} to {top['margin']:.3f})")
+            # Walk-ups reach 250 homes, so the pick spreads the land over more of them: a smaller drop than before.
+            check(top["margin"] < before - 0.03, f"Perry: a $3 million land price lowers the pick ({before:.3f} to {top['margin']:.3f})")
             rec = pg.inner_text(".pf__ans")
             check(f"{top['margin'] * 100:.1f}%" in rec, f"Perry: the pick says {top['margin']:.3f}: {rec[:300]}")
             o, shown = pg.evaluate(PICK, "best")

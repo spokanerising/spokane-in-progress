@@ -31,7 +31,7 @@ for (const [id, n, type, tenure, prog, units, margin] of BASE) {
 }
 const L2 = G.lots.b2418, small = E.search(start(L2), ctxOf(L2)).filter((o) => !o.short && !o.cond && o.id === "walk" && o.tenure === "rent" && o.prog === "mfte8");
 const s18 = small.find((o) => o.units === 18), bigger = small.filter((o) => o.units > 18);
-check(s18 && bigger.some((o) => o.margin < s18.margin), `b2418: more homes can cut the margin: 18 walk-up flats beat a larger walk-up (${s18 && r3(s18.margin)} vs ${bigger.map((o) => r3(o.margin))})`);
+check(s18 && bigger.some((o) => o.margin < s18.margin), `b2418: more homes can cut the margin: 18 walk-up apartments beat a larger walk-up (${s18 && r3(s18.margin)} vs ${bigger.map((o) => r3(o.margin))})`);
 const L3 = G.lots.b2411, dtP = Object.assign({}, L3.P, { fam: "dt", limitFt: null, floors: 30, floorAreaSqFt: L3.P.footprintSqFt * 30 });
 const dt = E.search(start(L3), ctxOf(L3, dtP));
 check(dt.some((o) => o.id === "high") && !E.search(start(L3), ctxOf(L3)).some((o) => o.id === "high"), `downtown: high-rises are tested (${dt.filter((o) => o.id === "high").length}), and only downtown`);

@@ -188,10 +188,10 @@
   },
   {
    "id": "walk",
-   "name": "Walk-up flats",
+   "name": "Walk-up apartments",
    "units": [
-    8,
-    60
+    5,
+    250
    ],
    "size": [
     500,
@@ -199,7 +199,7 @@
     720
    ],
    "floors": [
-    3,
+    2,
     4
    ],
    "eff": 0.82,
@@ -207,7 +207,7 @@
    "tenure": "rent",
    "predev": 9,
    "build": 16,
-   "what": "One-floor apartments in a three- or four-story wood building with stairs and no elevator. The cheapest way to build apartments.",
+   "what": "Five or more apartments in a wood building of two to four floors, with stairs and no elevator: a fiveplex, sixplex, or eightplex, up to a large complex. The cheapest way to build apartments.",
    "costSrc": "2026 range for a garden apartment in Spokane and the Tri-Cities, $150–180 a sq. ft., before design and fees (Washington contractors’ directory)"
   },
   {
