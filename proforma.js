@@ -285,9 +285,10 @@
   // ---- step E: Find what pencils ------------------------------------------------------------------
   let FOUND = null, FOUNDKEY = "", FOUNDLIST = [];
   const locks = { units: null, park: null, tenure: null };   // park: null until the reader sets parking, then locked by default
+  const parkOn = () => (locks.park == null ? E.parking(st, ctx()).set : locks.park);
+  const foundKey = () => JSON.stringify([lot && lot.P.id, lot && lot.mode, lot && lot.B && lot.B.total, st.ov, st.park, locks, parkOn()]);
   function found() {
-    const parkLocked = locks.park == null ? E.parking(st, ctx()).set : locks.park;
-    const key = JSON.stringify([lot && lot.P.id, lot && lot.mode, lot && lot.B && lot.B.total, st.ov, st.park, locks, parkLocked]);
+    const parkLocked = parkOn(), key = foundKey();
     if (key !== FOUNDKEY) { FOUNDLIST = E.search(st, ctx(), { units: locks.units, park: parkLocked, tenure: locks.tenure }); FOUND = E.pick(FOUNDLIST, ctx()); FOUNDKEY = key; }
     return { r: FOUND, parkLocked };
   }
@@ -404,7 +405,8 @@
     setTimeout(step, 0);
     return ML;
   }
-  function paintMl() { const el = card && card.querySelector("[data-ml]"); if (el && tab === "f") el.innerHTML = mlHtml(ML); }
+  function paintMl() { const el = card && card.querySelector("[data-ml]"); if (el && tab === "f") el.innerHTML = mlHtml(ML); mlBusy(); }
+  function mlBusy() { const el = card && card.querySelector("[data-ml]"); if (el) el.setAttribute("aria-busy", String(!!(ML && ML.busy))); }   // a screen reader waits for the result
   const theName = (o) => { const h = describe(o).head + (o.mix && o.demand && o.demand.beds && localLike(o) ? ", mixed like the homes renters live in nearby" : ""); return h.startsWith("A ") ? `the ${h.slice(2)}` : `the ${h}`; };
   const localLike = (o) => { const L = E.localMix(ctx(), o.units); return L && o.mix && L.every((v, i) => v === o.mix[i]); };
   const BED1 = ["studio", "one-bedroom", "two-bedroom", "three-bedroom"], BEDN = ["studios", "one-beds", "two-beds", "three-beds"];
@@ -1416,13 +1418,18 @@
     Object.assign(st.ov, ov); draw();
   }
   function draw() {
-    const body = card.querySelector(".pf"), y = card.scrollTop;
-    const focus = document.activeElement && document.activeElement.id;
+    const body = card.querySelector(".pf"), y = card.scrollTop, ae = document.activeElement;
+    const focus = ae && ae.id, inside = ae && ae !== body && body.contains(ae);
+    // a pressed button is drawn anew: find it again by its first data- attribute, or else keep focus on the panel
+    const dk = inside && !(focus && focus.startsWith("pf-")) && Array.from(ae.attributes).find((x) => x.name.startsWith("data-"));
+    const again = dk ? `${ae.tagName.toLowerCase()}[${dk.name}="${CSS.escape(dk.value)}"]` : null;
     TRY = [];
     body.innerHTML = tab === "a" ? `<p class="pf__back"><button type="button" class="pf__link" data-tab-go="${BACK}">← Back</button></p>${advHtml()}` : tab === "c" ? cmpHtml() : tab === "f" ? findHtml() : simpleHtml();
     card.classList.toggle("pf-wide", tab === "c");
     card.scrollTop = y;
     if (focus && focus.startsWith("pf-")) { const el = document.getElementById(focus); if (el) el.focus(); }
+    else if (inside) ((again && body.querySelector(again)) || body).focus({ preventScroll: true });
+    mlBusy();
     body.querySelectorAll(".pf__src").forEach((x) => {   // say each thing once: a source is a small tag; its note opens on request
       const t = x.querySelector(".pf__tier");
       if (!t || t.classList.contains("pf__tier--mine") || x.querySelector("button, a")) return;
@@ -1533,6 +1540,13 @@
     card.querySelectorAll(".pf__tabs [role=tab]").forEach((x) => { const on = x.dataset.tab === shown; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1; });
     card.querySelector(".pf__zoning").hidden = k !== "z";
     card.querySelector(".pf").hidden = k === "z";
+    card.querySelector(".pf").setAttribute("aria-labelledby", `pf-tab-${shown}`);
+    if (k === "f" && foundKey() !== FOUNDKEY) {   // the search takes a moment on a phone: show the tab first, then search
+      const body = card.querySelector(".pf");
+      body.innerHTML = `<p class="pf__mlwait" role="status">Searching designs…</p>`; card.scrollTop = 0;
+      requestAnimationFrame(() => setTimeout(() => { if (tab === "f" && card.querySelector(".pf") === body) { found(); draw(); } }, 0));
+      return;
+    }
     if (k !== "z") { draw(); card.scrollTop = 0; }
   }
 
@@ -1551,6 +1565,7 @@
   }
 
   function attach(p, el) {
+    exStop(); EX = null; MLJOB++; ML = null;   // another lot: this lot's futures test and wider search stop
     if (!p || p.skip || !p.floorAreaSqFt || p.fam === "ind") return;
     ready().then(() => {
       if (!SNAP || !el.isConnected || el.dataset.lot !== String(p.id) || el.querySelector(".pf__tabs")) return;
@@ -1575,9 +1590,10 @@
       const tabs = document.createElement("div");
       tabs.className = "pf__tabs"; tabs.setAttribute("role", "tablist"); tabs.setAttribute("aria-label", "This lot");
       tabs.innerHTML = [["z", "Zoning"], ["f", "Find what pencils"], ["p", "Test my building"]]
-        .map(([k, l]) => `<button type="button" role="tab" data-tab="${k}" id="pf-tab-${k}" aria-selected="${k === "z"}" tabindex="${k === "z" ? 0 : -1}">${l}</button>`).join("");
+        .map(([k, l]) => `<button type="button" role="tab" data-tab="${k}" id="pf-tab-${k}" aria-controls="${k === "z" ? "pf-zoning" : "pf-panel"}" aria-selected="${k === "z"}" tabindex="${k === "z" ? 0 : -1}">${l}</button>`).join("");
       const pf = document.createElement("div");
-      pf.className = "pf"; pf.hidden = true; pf.setAttribute("role", "tabpanel");
+      pf.className = "pf"; pf.hidden = true; pf.id = "pf-panel"; pf.tabIndex = -1; pf.setAttribute("role", "tabpanel");
+      rest.id = "pf-zoning"; rest.setAttribute("role", "tabpanel"); rest.setAttribute("aria-labelledby", "pf-tab-z");
       head.after(tabs, rest, pf);
       tabs.addEventListener("click", (e) => { const b = e.target.closest("[data-tab]"); if (b) setTab(b.dataset.tab); });
       tabs.addEventListener("keydown", (e) => {
