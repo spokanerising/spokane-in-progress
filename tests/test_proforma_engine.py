@@ -24,6 +24,7 @@ DATA = os.path.join(REPO, "data", "proforma.json")
 
 JS = r"""
 const E = require(process.argv[2]), G = require(process.argv[3]), RAW = require(process.argv[4]), UW = require(process.argv[5]), SL = require(process.argv[6]), BU = require(process.argv[7]), EV = require(process.argv[8]);
+const RAWZ = Object.assign({}, RAW, { rentZip: undefined });   // without HUD's rents by ZIP code (issue 381): Zillow's ratio
 const out = [];
 const check = (ok, msg) => out.push([!!ok, msg]);
 const close = (x, y, tol) => x === y || (x != null && y != null && Math.abs(x - y) <= tol * Math.max(1, Math.abs(y)));
@@ -434,11 +435,11 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   check(E.defaults(sc, tc).tif === Math.round(T.areas[tc.site.tif][sc.floors >= 3 ? 1 : 0] * sc.units), "flats keep the multifamily rows");
 }
 
-// Issue 336: homes by bedroom.
+// Issue 336: homes by bedroom. Zillow's ZIP ratio here (RAWZ: without HUD's table); HUD's by bedroom below (issue 381).
 {
   const L = G.lots.b2418, site = Object.assign({ P: L.P }, L.lot);
-  const snap = E.snapshot({ proforma: RAW, market: L.market, uw: UW }, "2026-12-14"), ctx = { snap, site };
-  const none = E.snapshot({ proforma: RAW, market: L.market }, "2026-12-14"), c0 = { snap: none, site };
+  const snap = E.snapshot({ proforma: RAWZ, market: L.market, uw: UW }, "2026-12-14"), ctx = { snap, site };
+  const none = E.snapshot({ proforma: RAWZ, market: L.market }, "2026-12-14"), c0 = { snap: none, site };
   check(snap.uw && snap.uw.quarter === UW.latest && !snap.prov.uw.stale && !none.uw && !none.prov.uw.live, "the survey file loads, dated; without it, none");
   check(E.snapshot({ proforma: RAW, uw: UW }, "2027-12-01").prov.uw.stale, "a year-old survey says so");
   check(!E.snapshot({ proforma: RAW, uw: { latest: "x", history: {} } }, "2026-12-14").uw, "a broken file is ignored");
@@ -560,12 +561,20 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   // The survey is county-wide, so its ZIP adjustment is ZIP / county once Zillow's county index is there; the old
   // city-wide placeholder keeps ZIP / city.
   const mkC = Object.assign({}, L.market, { county: { rent: 1500, month: "2026-10" } });
-  const withC = { snap: E.snapshot({ proforma: RAW, market: mkC, uw: UW }, "2026-12-14"), site };
+  const withC = { snap: E.snapshot({ proforma: RAWZ, market: mkC, uw: UW }, "2026-12-14"), site };
   const zc = E.zipRatio("rent", withC, "county"), zcity = E.zipRatio("rent", withC);
   check(zc.base === "county" && zc.city === 1500 && zcity.base === "city" && E.zipRatio("rent", noEv, "county").base === "city", "ZIP over county with the index, over city without it");
   check(E.groups(sc, withC)[1].market === Math.round(E.resolveRent(1, withC).rent * zc.ratio / 5) * 5 && E.groups(sc, withC)[1].zip === zc.ratio, "survey rents adjusted by ZIP over county");
   const legacyC = { snap: E.snapshot({ proforma: RAW, market: mkC }, "2026-12-14"), site };
   check(E.groups(sc, legacyC)[1].zip === zcity.ratio, "the old city-wide placeholder by ZIP over city");
+  // Issue 381: HUD's Small Area Fair Market Rents by ZIP code and bedrooms replace Zillow's index for the survey rents.
+  const RZ = RAW.rentZip, zip = RZ.zips[0][0], hud = { snap: E.snapshot({ proforma: RAW, market: mkC, uw: UW }, "2026-12-14"), site: Object.assign({}, site, { zip }) };
+  const row = RZ.zips[0], gh = E.groups(sc, hud), want = (b) => Math.min(1.5, Math.max(0.7, row[b + 1] / RZ.metro[b]));
+  check(gh[1].zipBy === "safmr" && gh[1].zip === want(1) && gh[2].zip === want(2) && gh[1].market === Math.round(E.resolveRent(1, hud).rent * want(1) / 5) * 5,
+    `rents by ZIP code and bedrooms from HUD (${zip}: one-bed ×${want(1).toFixed(3)}, two-bed ×${want(2).toFixed(3)})`);
+  const off = { snap: hud.snap, site: Object.assign({}, site, { zip: "00000" }) };
+  check(!E.zipRent(off, 1) && E.groups(sc, off)[1].zipBy === "zillow", "a ZIP code HUD doesn't list keeps Zillow's ratio");
+  check(RZ.zips.length >= 15 && RZ.zips.every((r) => r.length === 6 && r.slice(1).every((v) => v > 200 && v < 6000)) && RZ.metro.length === 4, `HUD's table: ${RZ.zips.length} ZIP codes, studio to four bedrooms`);
   const legacy = { snap: E.snapshot({ proforma: RAW, market: L.market }, "2026-12-14"), site };
   check(E.resolveRent(1, legacy).kind === "est" && E.resolveRent(1, legacy).id === "assume.rentPerSqFt750", "no survey, no evidence: the old placeholder, named as one");
   const bad = { snap: E.snapshot({ proforma: RAW, market: L.market, evidence: { version: 1, items: { "rent.1": { status: "unsupported" }, "rent.2": { status: "unsupported" } } } }, "2026-12-14"), site };

@@ -4,7 +4,8 @@ name: Refresh loan rates and Zillow figures
 # Loan rates every Monday; Zillow's rents and home values by ZIP code once a
 # month (Zillow updates mid-month), with the UW apartment report's Spokane
 # rents by bedroom (uw_rents.py; skips a quarter it already has), and the city's
-# and state's fees and taxes (charges.py). Free sources, no keys.
+# and state's fees and taxes (charges.py), and HUD's rents by ZIP code
+# (safmr.py). Free sources, no keys.
 on:
   workflow_dispatch:        # the "Run workflow" button: does all three
     inputs:
@@ -75,6 +76,10 @@ jobs:
         continue-on-error: true   # a failed answer keeps the last good data/costs.json; with none, the page uses proforma/cost-evidence.json
         if: github.event_name != 'schedule' || github.event.schedule == '37 15 20 * *'
         run: python3 costs.py
+      - name: HUD rents by ZIP code and bedrooms (issue 381; HUD publishes yearly, unchanged months are skipped)
+        continue-on-error: true   # a failed fetch keeps last year's table
+        if: github.event_name != 'schedule' || github.event.schedule == '37 15 20 * *'
+        run: python3 safmr.py
       - name: Market evidence, dated and with a status (issue 336)
         continue-on-error: true   # reads only the files above; a problem keeps the last good file
         run: python3 evidence.py

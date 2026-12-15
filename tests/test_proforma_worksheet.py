@@ -46,7 +46,7 @@ for (const [name, id, sc0] of CASES) {
   out.cases.push({ name, sc, a, P: G.lots[id].P, lot: G.lots[id].lot, m: pick });
   // Raising any cost never raises profit: each cost the reader can type, 10% higher, the rest held.
   const COSTS = ["land", "cost", "soft", "permits", "tif", "hookups", "rate", "perm", "tax", "sellCost", "salesTax", "condoSetup", "enclosure", "quote", "platCost",
-    "bStart", "bBldg", "bKitchen", "bBath", "bWall", "bRoof", "bRest", "siteSurvey", "siteSurveyHome", "siteStorm", "siteExtra", "parkSurface",
+    "bStart", "bBldg", "bKitchen", "bBath", "bSystems", "bWall", "bRoof", "bRest", "siteSurvey", "siteSurveyHome", "siteStorm", "siteExtra", "parkSurface",
     "opMgmt", "opWsg", "opRepairs", "opTurnCost", "opIns", "opElecFixed", "opElecHome", "opStorm", "opAdmin", "opLand", "opReserve", "permClose", "vac", "cap", "exit", "predev", "build", "lease"];   // costs, and what works like one
   for (const k of COSTS) {
     if (!(k in a) || a[k] == null) continue;
@@ -177,7 +177,7 @@ def worksheet(case):
     gfa, foot, wall, bldgs = building_shape(sc["type"], units, sc["size"], sc["floors"], t["eff"])
     k = a["cost"] / t["cost"]
     baths = sum(n * b for n, b in zip(bed_mix(units, sc["size"]), D["build"]["baths"]))
-    build = k * (a["bStart"] + a["bBldg"] * bldgs + a["bKitchen"] * units + a["bBath"] * baths + a["bWall"] * wall + a["bRoof"] * foot + a["bRest"] * gfa)
+    build = k * (a["bStart"] + a["bBldg"] * bldgs + (a["bKitchen"] + a.get("bSystems", 0)) * units + a["bBath"] * baths + a["bWall"] * wall + a["bRoof"] * foot + a["bRest"] * gfa)
 
     # Parking on the surface: what fits on the land the building and the open space leave.
     have, paved = 0, 0
