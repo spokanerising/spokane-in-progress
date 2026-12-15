@@ -1632,11 +1632,11 @@
    "newSales": 1,
    "opening": {
     "12": 260,
-    "24": 453
+    "24": 459
    },
-   "pipelineHomes": 823,
-   "pipelinePerHousehold": 0.0925,
-   "pipelineProjects": 18,
+   "pipelineHomes": 825,
+   "pipelinePerHousehold": 0.0927,
+   "pipelineProjects": 19,
    "renters": 6383,
    "smallSales": 19,
    "thin": false,
@@ -1650,12 +1650,12 @@
    "households": 8925,
    "newSales": 3,
    "opening": {
-    "12": 73,
-    "24": 129
+    "12": 74,
+    "24": 130
    },
-   "pipelineHomes": 301,
-   "pipelinePerHousehold": 0.0337,
-   "pipelineProjects": 21,
+   "pipelineHomes": 306,
+   "pipelinePerHousehold": 0.0343,
+   "pipelineProjects": 23,
    "renters": 4170,
    "smallSales": 11,
    "thin": false,
@@ -1669,12 +1669,12 @@
    "households": 8842,
    "newSales": 1,
    "opening": {
-    "12": 7,
-    "24": 9
+    "12": 8,
+    "24": 11
    },
-   "pipelineHomes": 11,
-   "pipelinePerHousehold": 0.0012,
-   "pipelineProjects": 3,
+   "pipelineHomes": 13,
+   "pipelinePerHousehold": 0.0015,
+   "pipelineProjects": 4,
    "renters": 2160,
    "smallSales": 8,
    "thin": false,
@@ -1689,7 +1689,7 @@
    "newSales": 1,
    "opening": {
     "12": 17,
-    "24": 28
+    "24": 29
    },
    "pipelineHomes": 47,
    "pipelinePerHousehold": 0.0085,
@@ -1710,9 +1710,9 @@
     "12": 55,
     "24": 84
    },
-   "pipelineHomes": 179,
-   "pipelinePerHousehold": 0.0116,
-   "pipelineProjects": 16,
+   "pipelineHomes": 187,
+   "pipelinePerHousehold": 0.0121,
+   "pipelineProjects": 20,
    "renters": 4556,
    "smallSales": 32,
    "thin": false,
@@ -1726,12 +1726,12 @@
    "households": 10049,
    "newSales": 7,
    "opening": {
-    "12": 68,
-    "24": 102
+    "12": 70,
+    "24": 103
    },
-   "pipelineHomes": 150,
-   "pipelinePerHousehold": 0.0149,
-   "pipelineProjects": 15,
+   "pipelineHomes": 156,
+   "pipelinePerHousehold": 0.0155,
+   "pipelineProjects": 17,
    "renters": 4230,
    "smallSales": 24,
    "thin": false,
@@ -1745,12 +1745,12 @@
    "households": 18193,
    "newSales": 1,
    "opening": {
-    "12": 37,
-    "24": 57
+    "12": 39,
+    "24": 61
    },
-   "pipelineHomes": 102,
-   "pipelinePerHousehold": 0.0056,
-   "pipelineProjects": 11,
+   "pipelineHomes": 106,
+   "pipelinePerHousehold": 0.0058,
+   "pipelineProjects": 12,
    "renters": 5756,
    "smallSales": 9,
    "thin": false,
@@ -1780,12 +1780,12 @@
    "households": 10071,
    "newSales": 1,
    "opening": {
-    "12": 90,
-    "24": 169
+    "12": 91,
+    "24": 171
    },
-   "pipelineHomes": 259,
-   "pipelinePerHousehold": 0.0257,
-   "pipelineProjects": 8,
+   "pipelineHomes": 261,
+   "pipelinePerHousehold": 0.0259,
+   "pipelineProjects": 9,
    "renters": 4345,
    "smallSales": 24,
    "thin": false,
@@ -1815,12 +1815,12 @@
    "households": 13869,
    "newSales": 5,
    "opening": {
-    "12": 98,
-    "24": 164
+    "12": 101,
+    "24": 166
    },
-   "pipelineHomes": 255,
-   "pipelinePerHousehold": 0.0184,
-   "pipelineProjects": 12,
+   "pipelineHomes": 262,
+   "pipelinePerHousehold": 0.0189,
+   "pipelineProjects": 15,
    "renters": 4817,
    "smallSales": 10,
    "thin": false,
@@ -1834,12 +1834,12 @@
    "households": 12017,
    "newSales": 26,
    "opening": {
-    "12": 51,
-    "24": 75
+    "12": 52,
+    "24": 77
    },
-   "pipelineHomes": 103,
-   "pipelinePerHousehold": 0.0086,
-   "pipelineProjects": 9,
+   "pipelineHomes": 106,
+   "pipelinePerHousehold": 0.0088,
+   "pipelineProjects": 10,
    "renters": 3303,
    "smallSales": 2,
    "thin": false,
@@ -1917,6 +1917,18 @@
    "type": "Triplex or fourplex"
   },
   {
+   "homes": 148,
+   "projects": 42,
+   "stages": {
+    "Applied": 20,
+    "Approved": 7,
+    "Complete": 1,
+    "Under Construction": 14
+   },
+   "stalledShare": 0.0,
+   "type": "Short plat"
+  },
+  {
    "homes": 146,
    "projects": 5,
    "stages": {
@@ -1940,18 +1952,6 @@
    },
    "stalledShare": 0.083,
    "type": "Duplex"
-  },
-  {
-   "homes": 109,
-   "projects": 26,
-   "stages": {
-    "Applied": 12,
-    "Approved": 2,
-    "Complete": 1,
-    "Under Construction": 11
-   },
-   "stalledShare": 0.0,
-   "type": "Short plat"
   },
   {
    "homes": 32,
