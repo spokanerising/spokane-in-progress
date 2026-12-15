@@ -1,0 +1,33 @@
+name: SAFMR probe (temporary, issue 381)
+
+# One-time check that GitHub reaches HUD's Small Area FMR file; writes the table
+# into data/proforma.json on this pull request's branch. Removed before merge.
+
+on:
+  pull_request:
+    paths:
+      - safmr.py
+      - .github/workflows/safmr-probe.yml
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.head_ref }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Fetch HUD Small Area FMRs
+        run: python3 safmr.py
+      - name: Commit the table to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/proforma.json
+          git diff --cached --quiet || { git commit -m "SAFMR table from HUD (probe)"; git push; }
