@@ -726,6 +726,57 @@ def built_lots(projects, cases):
     return out
 
 
+TOWN_RX = re.compile(r"town ?ho(me|use)|family house attached", re.I)
+TOWN_GAP = (120, 365)    # townhome permits on one street within this many house numbers and days are one project
+
+
+def town_cases(exports, folder=CAPACITY):
+    """Townhomes for sale permitted one home at a time (the city files each as a one-family house, attached), which
+    the 2+ home permit sample misses: grouped by street, nearby house numbers and filing dates into projects of 3+
+    homes, each placed on the parcels its addresses name in the Atlas tiles (added together, like lot_of())."""
+    from datetime import date as _d
+    import capacity
+    homes = [r for r in (exports or {}).values() if r.get("type") == "Residential Building Permit"
+             and TOWN_RX.search((r.get("title") or "") + " " + (r.get("description") or ""))
+             and not re.search(r"void|withdrawn|expired|cancel", r.get("status") or "", re.I) and r.get("date")]
+    groups = []
+    for r in sorted(homes, key=lambda r: r["date"]):
+        m = re.match(r"(\d+)\s+([^,]+)", (r.get("address") or "").upper())
+        if not m:
+            continue
+        n, street, d = int(m.group(1)), m.group(2).strip(), _d.fromisoformat(r["date"][:10])
+        g = next((g for g in groups if g["street"] == street and abs(g["num"] - n) <= TOWN_GAP[0] and (d - g["last"]).days <= TOWN_GAP[1]), None)
+        if g is None:
+            g = {"street": street, "num": n, "first": d, "last": d, "addrs": []}
+            groups.append(g)
+        g["addrs"].append(f"{n} {street}")
+        g["last"] = d
+    groups = [g for g in groups if len(set(g["addrs"])) >= 3]
+    want = {a for g in groups for a in g["addrs"]}
+    found = {}
+    for name in sorted(os.listdir(folder)) if want and os.path.isdir(folder) else []:
+        t = cr.load_json(os.path.join(folder, name), {})
+        for q in t.get("parcels") or []:
+            a = (q.get("addr") or "").upper()
+            if a in want and q.get("ring") and a not in found:
+                ring = [list(pt) for pt in capacity.unpack_ring(q["ring"], capacity.tile_corner(t["x"], t["y"]))]
+                ring.append(ring[0])
+                found[a] = dict({k: v for k, v in q.items() if k not in ("ring", "blocks")}, ringLL=ring, fam=family(q.get("label")))
+    out = []
+    for g in groups:
+        lots = [found[a] for a in dict.fromkeys(g["addrs"]) if a in found]
+        if not lots:
+            continue
+        lot = dict(lots[0])
+        for q in lots[1:]:
+            for k in ("lotSqFt", "footprintSqFt", "floorAreaSqFt", "landValue"):
+                if lot.get(k) is not None and q.get(k) is not None:
+                    lot[k] += q[k]
+        out.append({"key": f"town:{g['addrs'][0]}", "p": lot, "built": True, "type": "town", "units": len(set(g["addrs"])),
+                    "ids": [q.get("id") for q in lots], "filed": g["first"].isoformat()})
+    return out
+
+
 def random_lots(skip=(), every=LOT_EVERY, folder=CAPACITY):
     """One in `every` of the lots where zoning allows 3+ homes, chosen by a hash of the parcel number so the sample
     holds still from run to run; lots in `skip` (parcel numbers) left out."""
@@ -770,12 +821,14 @@ def scores(rows, v="live"):
             "builtTypes": dict(Counter(r["type"] for r in built))}
 
 
-VARIANTS = ("live", "measured")
+VARIANTS = ("live", "measured", "profiles")
 
 
-def lot_test(projects, cases, today, run_engine=None, folder=CAPACITY, every=LOT_EVERY):
+def lot_test(projects, cases, today, run_engine=None, folder=CAPACITY, every=LOT_EVERY, exports=None):
     """The lot test's scores for each variant and the built lots' rows, or None without Node or lots."""
     built = built_lots(projects, cases)
+    have = {b["p"].get("id") for b in built}
+    built += [t for t in town_cases(exports, folder) if not have.intersection(t.pop("ids"))]
     lots = built + random_lots({b["p"].get("id") for b in built}, every=every, folder=folder)
     if not built:
         return None
@@ -784,7 +837,7 @@ def lot_test(projects, cases, today, run_engine=None, folder=CAPACITY, every=LOT
         return None
     rows, vs = got.get("rows") or [], got.get("variants") or list(VARIANTS)
     keep = ("pick", "pickUnits", "tenure", "margin", "pass", "own")
-    return {"bar": got.get("bar"), "variants": {v: scores(rows, v) for v in vs},
+    return {"bar": got.get("bar"), "bars": got.get("bars"), "variants": {v: scores(rows, v) for v in vs},
             "rows": [dict({k: r[k] for k in ("key", "type", "units")}, **{v: {k: r[v][k] for k in keep if k in r[v]} for v in vs if r.get(v)})
                      for r in rows if r["built"]]}
 
@@ -838,7 +891,7 @@ def run(today=None, records=None, projects=None, city=None, exports=None, cache=
             # The same test on building-permit applications: issued or built vs. dropped after applying.
             cases = permit_cases(rows, records, city, cr.load_json(PLACES, {}) if places is None else places, projects)
             if lots:   # monthly (--lots): only the lot test
-                return {"lots": lot_test(projects, cases, today)}
+                return {"lots": lot_test(projects, cases, today, exports=exports)}
             permits = backtest(cases, today, pick=pick)
             if tested is not None and permits is not None:
                 tested["permits"] = {k: permits[k] for k in ("projects", "scored", "skipped", "resized", "went", "stalled", "outscores", "thin", "tuned", "checks", "conditions", "pick") if k in permits}

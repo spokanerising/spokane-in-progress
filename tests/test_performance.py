@@ -192,14 +192,28 @@ check(sorted(l["key"] for l in sent if l["built"]) == ["a", "p"] and sum(not l["
       f"built lots (3+ homes that went ahead) plus the random sample: {[l['key'] for l in sent]}")
 check(lt["bar"] == 0.15 and [r["key"] for r in lt["rows"]] == ["b1", "b2"] and lt["variants"]["live"]["where"] == 0.75
       and lt["rows"][0]["live"] == {"pick": "walk", "margin": 0.3, "pass": True, "own": -0.1}, f"scores by variant; only built rows kept: {lt['rows'][:1]}")
+# Townhomes for sale, permitted one home at a time, grouped into projects and placed by address.
+town_dir = tempfile.mkdtemp()
+json.dump({"x": x, "y": y, "parcels": [dict(id=f"3.{i}", label="R1", addr=f"{100 + 2 * i} E MAIN AVE", lotSqFt=2000, landValue=50000,
+                                             ring=capacity.pack_ring(sq, (cx, cy))) for i in range(4)]}, open(os.path.join(town_dir, f"{x}-{y}.json"), "w"))
+EX = {f"T{i}": {"type": "Residential Building Permit", "address": f"{100 + 2 * i} E MAIN AVE, SPOKANE WA", "date": "2024-03-0" + str(i + 1),
+                "title": "New SFR - Townhome Attached", "status": "CO Final"} for i in range(4)}
+EX["X"] = dict(EX["T0"], address="900 E MAIN AVE", title="New SFR with attached garage")             # a house, not a townhome
+EX["V"] = dict(EX["T0"], address="104 E MAIN AVE", status="Void")                                      # a void permit
+EX["F"] = dict(EX["T0"], address="2 W ELM ST", date="2024-01-01")                                      # alone on its street
+tc = pf.town_cases(EX, folder=town_dir)
+check(len(tc) == 1 and tc[0]["units"] == 4 and tc[0]["type"] == "town" and tc[0]["built"] and tc[0]["p"]["lotSqFt"] == 8000
+      and tc[0]["p"]["landValue"] == 200000 and tc[0]["filed"] == "2024-03-01", f"townhome permits grouped into one project of 4 on its parcels: {tc}")
+check(pf.town_cases({k: v for k, v in EX.items() if k in ("T0", "T1", "X")}, folder=town_dir) == [], "fewer than 3 townhomes: no project")
+
 import shutil
 if shutil.which("node"):   # the real script on two real lots: it runs and scores them
     real = sorted(os.listdir(pf.CAPACITY))[len(os.listdir(pf.CAPACITY)) // 2]
     one = tempfile.mkdtemp()
     shutil.copy(os.path.join(pf.CAPACITY, real), one)
     lots = pf.random_lots(every=1, folder=one)[:2]
-    got = pf.node("lottest.js", {"lots": [dict(lots[0], built=True, type="four", units=4)] + lots[1:], "variants": ["live", "measured"]}, today)
-    check(got and len(got["rows"]) == len(lots) and all("margin" in r[v] or "skip" in r[v] for r in got["rows"] for v in ("live", "measured"))
+    got = pf.node("lottest.js", {"lots": [dict(lots[0], built=True, type="four", units=4)] + lots[1:], "variants": ["live", "measured", "profiles"]}, today)
+    check(got and len(got["rows"]) == len(lots) and all("margin" in r[v] or "skip" in r[v] for r in got["rows"] for v in ("live", "measured", "profiles"))
           and got["bar"] == 0.15 and got["rows"][0]["live"].get("empty"), f"lottest.js scores real lots, both variants: {got and got['rows']}")
 
 # Filing dates (issue 336: score each project at the conditions of the month it was proposed).
