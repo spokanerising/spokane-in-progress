@@ -151,6 +151,18 @@
       <p class="pf__why"><b>What would change it.</b> ${flipText(sc, m)}</p>
     </div>`;
   }
+  // Stale figures, said once (issue 324, step 7): any source the snapshot marks older than usual, with its last date.
+  // The estimate still runs on the last good figure; each one's own source note says so too.
+  const STALE_NAME = { rates: "loan rates", market: "Zillow rents and prices by ZIP code", growth: "Zillow’s rent growth", uw: "the UW apartment survey",
+    sales: "county home sales", mortgage: "the weekly mortgage rate", income: "Census household incomes", evidence: "the Atlas’s evidence file" };
+  function staleHtml() {
+    const pv = SNAP.prov || {}, when = (k, o) => !o || !pv[k].live ? "didn’t load" : k === "uw" ? `last ${quarterName(SNAP.uw ? SNAP.uw.quarter : o)}`
+      : /^\d{4}$/.test(o) ? `last ${o}` : /^\d{4}-\d{2}$/.test(o) ? `last ${monthName(o)}` : `last updated ${dayName(o.slice(0, 10))}`;
+    const old = Object.keys(STALE_NAME).filter((k) => pv[k] && (pv[k].stale ? pv[k].observed || k === "evidence" : !pv[k].live && (k === "rates" || k === "market")));
+    if (!old.length) return "";
+    const list = old.map((k) => `${STALE_NAME[k]} (${when(k, pv[k].observed)})`);
+    return `<p class="pf__stale"><b>${old.length === 1 ? "One figure is" : `${old.length} figures are`} older than usual:</b> ${list.length > 1 ? `${list.slice(0, -1).join(", ")} and ${list[list.length - 1]}` : list[0]}. The estimate uses the last good ${old.length === 1 ? "figure" : "figures"}.</p>`;
+  }
   function whyLeads(b, r) {   // one plain reason the best fit beats the runner-up
     if (!r) return "";
     const dt = r.tdc - b.tdc, dw = b.worth - r.worth;
@@ -288,7 +300,7 @@
     const shortBy = (o) => o.margin < goal ? ` About ${usd((goal - o.margin) * o.tdc)} short of the target.` : "";
     const cm = r.cond && E.compare(r.cond.scenario, ctx());
     return `${lotHtml(bm)}${q}
-      ${answerHtml(b.scenario, bm, "Best fit", whyLeads(b, r.runner))}
+      ${answerHtml(b.scenario, bm, "Best fit", whyLeads(b, r.runner))}${staleHtml()}
       ${clearHtml(bm)}
       <div class="pf__acts"><button type="button" class="pf__btn" data-show="best">Edit this building</button><button type="button" class="pf__link" data-pin-opt="best">Pin to compare</button><button type="button" class="pf__link" data-math="best">See the math</button></div>
       <div class="pf__alts">
@@ -880,7 +892,7 @@
       </section>
       ${incHtml(m)}
       <section class="pf__sec"><h3 class="pf__h"><span>4</span>Does it pencil?</h3>
-        ${answerHtml(st, m)}
+        ${answerHtml(st, m)}${staleHtml()}
         ${adv() ? movesHtml() : ""}
         ${costBar(m)}
         <div class="pf__sliders">
@@ -905,7 +917,7 @@
       </section>`, "tl", sum.tl)}
       </div>
       <div class="pf__acts"><button type="button" class="pf__btn" data-pin>Pin to compare</button><button type="button" class="pf__link" data-tab-go="a">${nOv ? `See the math (${nOv} of your own ${nOv === 1 ? "number" : "numbers"})` : "See the math"}</button><button type="button" class="pf__link" data-tab-go="f">Find something better</button>${PINS.length ? `<button type="button" class="pf__link" data-tab-go="c">Compare ${PINS.length} pinned</button>` : ""}</div>
-      <p class="atlas__fine">A rough, beta estimate for curious readers, not financial advice or an appraisal. Several inputs are placeholders until local figures arrive; each is labeled in Your numbers.</p>`;
+      <p class="atlas__fine">A rough, beta estimate for curious readers, not financial advice or an appraisal. Several inputs are placeholders until local figures arrive; each is labeled in Your numbers. <a href="/atlas-methods">How the Atlas works: sources, checks and what changed</a>.</p>`;
   }
 
   // ---- Site prep (issue 336, step 5b): measured from city maps and 2022 lidar, priced as placeholders ----
@@ -1229,6 +1241,27 @@
   // Every number in data/proforma.json, with its status (proforma/assumptions.json, issue 324), loaded for the worksheet.
   let REG = null, regAsked = false;
   const loadReg = () => { if (regAsked) return; regAsked = true; fetch("/proforma/assumptions.json").then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && j.rows) { REG = j; if (tab === "a") draw(); } }).catch(() => {}); };
+  let CE = null;   // proforma/cost-evidence.json (issue 324, step 5), loaded with the register
+  const loadCe = () => fetch("/proforma/cost-evidence.json").then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && j.items) { CE = j; if (tab === "a") draw(); } }).catch(() => {});
+  // What public figures say: this design's cost a sq. ft. beside the public projects' (moved to today's dollars).
+  function costHtml(m) {
+    const c = E.costCheck(m, CE, SNAP.today);
+    if (!c || c.lo == null) return "";
+    const all = c.rows.filter((x) => x.basis === "allin").sort((x, y) => x.today - y.today), b = c.rows.find((x) => x.basis === "building");
+    const top = Math.max(500, Math.ceil(Math.max(c.allin, ...all.map((x) => x.today)) / 100) * 100), x = (v) => `${Math.min(100, Math.max(0, v / top * 100)).toFixed(1)}%`;
+    const strip = (label, v, me) => `<div class="pf__ce${me ? " is-me" : ""}"><span>${label}</span><span class="pf__cet"><i style="left:${x(v)}"></i></span><span>$${n0(v)}</span></div>`;
+    const says = { below: "This design comes in well below them. Affordable projects carry costs a market-rate building may not (prevailing wages that come with public money, space for services, longer financing), so a market-rate building can cost less, but a gap this wide is worth a second look at the building cost.",
+      above: "This design costs well above them: check the building cost and the land price.", near: "This design is close to what recent public projects cost." }[c.says];
+    const yr = (o) => o.slice(0, 4);
+    return `<div class="pf__cev"><p class="pf__drvh">What public figures say</p>
+      <p class="pf__drvp">All in (land, building, design, fees and interest), this design costs <b>$${n0(c.allin)}</b> a sq. ft. of floor. Recent affordable projects nearby, the only local buildings whose full costs are public, ran <b>$${n0(c.lo)}–${n0(c.hi)}</b> in today’s dollars.</p>
+      <div class="pf__ces" role="img" aria-label="Cost a sq. ft., all in: this design $${n0(c.allin)}; ${all.map((r) => `${r.label} $${n0(r.today)}`).join("; ")}">${strip("<b>This design</b>", c.allin, true)}${all.map((r) => strip(`${esc(r.label)}, ${yr(r.observed)}`, r.today)).join("")}
+        <div class="pf__ce"><span></span><span class="pf__cet pf__cex">${[0, top / 2, top].map((t, i) => `<span style="left:${x(t)}${i === 0 ? ";transform:none" : i === 2 ? ";transform:translateX(-100%)" : ""}">$${n0(t)}</span>`).join("")}</span><span></span></div></div>
+      <p class="pf__drvp">${says}</p>
+      <ul class="pf__cel">${c.rows.map((r) => `<li><b>$${n0(r.today)}${r.basis === "building" ? " building" : ""}</b> ${esc(r.what)}. <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.source)}</a></li>`).join("")}
+        ${b ? `<li><b>$${n0(c.building)} building</b> This design’s building alone, with its site work and parking.</li>` : ""}</ul>
+      ${CE.escalation ? `<p class="atlas__fine">Each figure is moved from its own year to today’s dollars at ${pct(c.g, 1)} a year: ${esc(CE.escalation.what)} (${esc(CE.escalation.source)}).</p>` : ""}</div>`;
+  }
   function sheetCsv() {
     const a = A(), d = defaults(), q = (v) => `"${String(v).replace(/"/g, '""')}"`;
     const lines = [["Group", "Number", "Units", "Value", "Ours", "Yours"]].concat(FIELDS.flatMap(([h, rows]) => rows.filter(([k]) => typeof a[k] === "number").map(([k, label, unit]) => [h, label, unit, a[k], d[k] ?? "", k in st.ov ? "yes" : ""])));
@@ -1237,6 +1270,7 @@
   }
   function advHtml() {
     loadReg();
+    if (!CE) loadCe();
     settle();
     const b = bounds(), d = defaults(), a = A(), m = model(), rent = m.rent;
     const show = (k, v) => isPct(k) ? +(v * 100).toFixed(2) : k === "permDscr" || k === "rgCapFollow" || k === "opLand" || k === "siteGrade" || k === "siteStorm" ? +v.toFixed(2) : Math.round(v);
@@ -1285,15 +1319,15 @@
     const sheet = (h, sum, html, open) => `<details class="pf__fold pf__wfold" data-fold="${wk(h)}"${open || adv() || OPEN.has(wk(h)) ? " open" : ""}><summary><span class="pf__ft">${h}</span><span class="pf__fs">${sum}</span></summary><div class="pf__fb">${html}</div></details>`;
     const gaps = REG && REG.rows.filter((x) => x.gap);
     return `
-      <div class="pf__pin">${verdict(m, true)}<p class="pf__pinsub">${optName({ id: st.type, name: m.t.name, units: st.units, tenure: st.tenure, prog: st.prog })}</p></div>
+      <div class="pf__pin">${verdict(m, true)}<p class="pf__pinsub">${optName({ id: st.type, name: m.t.name, units: st.units, tenure: st.tenure, prog: st.prog })}</p></div>${staleHtml()}
       <p class="pf__intro">Type over any number. Yours are marked, and every tab uses them, the recommendation included. The site’s numbers can’t go past what the lot allows.</p>
       <p class="pf__tools">${nOv ? `<button type="button" class="pf__link" data-reset="*">Reset all ${nOv}</button>` : ""}<button type="button" class="pf__link" data-csv-sheet>Download CSV</button></p>
       ${top.length ? `<div class="pf__drv"><p class="pf__drvh">What moves the answer most</p><p class="pf__drvp">For this design, the ${top.length} numbers that change profit most when each moves 20% either way. Check these first.</p>
         <ol class="pf__drvl">${top.map(([x, sw]) => { const [k, label, unit] = x, g = groups.find(([, rows]) => rows.includes(x)); return `<li><span>${label}</span><span>${fmt(k, unit, a[k])}${unit.startsWith("$ ") ? ` ${unit.slice(2)}` : ""}</span><span>${g ? `${g[0]}; ` : ""}about ${usd(sw / 2)} either way</span></li>`; }).join("")}</ol></div>` : ""}
-      ${groups.map(([h, rows]) => sheet(h, count(rows), `<table class="pf__adv"><tbody>${rows.map(row).join("")}</tbody></table>`, first && first[0] === h)).join("")}
+      ${groups.map(([h, rows]) => sheet(h, count(rows), `<table class="pf__adv"><tbody>${rows.map(row).join("")}</tbody></table>${h === "Building costs" ? costHtml(m) : ""}`, first && first[0] === h)).join("")}
       ${sheet("Results", `Profit ${usd(m.profit)}, ${pct(m.margin, 1).replace("-", "−")} on cost`, `<table class="atlas__rules pf__res"><tbody>${res.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join("")}</tbody></table>`, true)}
       ${gaps && gaps.length ? sheet("Model settings", `${gaps.length} numbers you can’t change here yet`, `<p class="pf__drvp">Fixed in the model for now. Each gets a field as its source is checked (issue 324).</p><table class="atlas__rules pf__res pf__gaps"><tbody>${gaps.map((x) => `<tr><th scope="row">${esc(x.what)}</th><td>${esc(x.units || "")} <b class="pf__tier pf__tier--${(TIER[x.tier] || TIER.est)[1]}">${(TIER[x.tier] || TIER.est)[0]}</b></td></tr>`).join("")}</tbody></table>`) : ""}
-      <p class="atlas__fine">Loan rates as of ${new Date(D.rates.asOf + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }).replace(/^(Jan|Feb|Aug|Sep|Oct|Nov|Dec) /, "$1. ").replace(/^Sep\./, "Sept.")}: SOFR ${pct(D.rates.sofr, 2)}, 10-year Treasury ${pct(D.rates.t10, 2)}. ${lot.mfte === "STIA" ? "In the Targeted Investment Area for MFTE." : lot.mfte ? "In the Affordable Housing Emphasis Area for MFTE." : "Outside the MFTE areas."} ${lot.qct ? "In a Qualified Census Tract (30% more tax credits)." : "Not in a Qualified Census Tract."}</p>`;
+      <p class="atlas__fine">Loan rates as of ${new Date(D.rates.asOf + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }).replace(/^(Jan|Feb|Aug|Sep|Oct|Nov|Dec) /, "$1. ").replace(/^Sep\./, "Sept.")}: SOFR ${pct(D.rates.sofr, 2)}, 10-year Treasury ${pct(D.rates.t10, 2)}. ${lot.mfte === "STIA" ? "In the Targeted Investment Area for MFTE." : lot.mfte ? "In the Affordable Housing Emphasis Area for MFTE." : "Outside the MFTE areas."} ${lot.qct ? "In a Qualified Census Tract (30% more tax credits)." : "Not in a Qualified Census Tract."} <a href="/atlas-methods">How the Atlas works</a>.</p>`;
   }
 
   // ---- wiring ------------------------------------------------------------------------

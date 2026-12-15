@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How the Atlas works — Spokane in Progress</title>
+<meta name="description" content="How the Development Atlas prices a building: where each of its numbers comes from, how sure we are of it, how fresh it is, how the math is checked, and what changed.">
+<link rel="canonical" href="https://projects.spokanerising.com/atlas-methods">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spokane in Progress">
+<meta property="og:url" content="https://projects.spokanerising.com/atlas-methods">
+<meta property="og:title" content="How the Atlas works · Spokane in Progress">
+<meta property="og:description" content="How the Development Atlas prices a building: where each of its numbers comes from, how sure we are of it, how fresh it is, how the math is checked, and what changed.">
+<meta property="og:image" content="https://projects.spokanerising.com/og-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spokane in Progress: a map of Spokane with every tracked housing project as a dot, colored by stage.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://projects.spokanerising.com/og-card.png">
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Spokane">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#126781">
+<script id="theme-boot">try{if(/^(light|dark)$/.test(localStorage.getItem("theme")))document.documentElement.dataset.theme=localStorage.getItem("theme")}catch(e){}document.documentElement.classList.add("vt-wait");setTimeout(function(){document.documentElement.classList.remove("vt-wait")},800);addEventListener("pagereveal",function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p&&p.catch(function(){})})});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&r.name==="InvalidStateError"&&/^Transition was/.test(r.message))e.preventDefault()})</script>
+<link rel="preload" href="/vendor/fonts-5.3.0-sip1/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/vendor/fonts-5.3.0-sip1/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link href="/vendor/fonts-5.3.0-sip1/fonts.css" rel="stylesheet">
+<link href="brand.css" rel="stylesheet">
+<link href="styles.css" rel="stylesheet">
+</head>
+<body class="page">
+
+<header class="masthead masthead--page">
+  <div class="masthead__page">
+    <div class="lockup lockup--page">
+      <a class="lockup__logo" href="https://spokanerising.com"><img class="lockup__img" src="brand/logo-primary.svg" alt="Spokane Rising" width="42" height="42"></a>
+      <a class="masthead__home" href="./">
+        <span class="masthead__title">Spokane <em>in Progress</em></span>
+      </a>
+    </div>
+    <nav class="pagenav" aria-label="Site">
+      <a href="./">Map</a>
+      <a href="/latest">Latest</a>
+      <a href="/atlas" aria-current="page">Atlas</a>
+      <a href="/stats">Stats</a>
+      <a href="/about">About</a>
+      <a href="/glossary">Glossary</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article amethods">
+  <p class="kicker"><a href="/atlas">Development Atlas</a></p>
+  <h1 class="article__hed">How the Atlas prices a building</h1>
+  <p class="article__dek">Where every number in a building’s estimate comes from, how sure we are of it, how fresh it is, and how the math is checked.</p>
+  <p class="byline"><span class="byline__by">By Anthony Gill, writer of Spokane Rising.</span> <span id="am-asof"></span></p>
+
+  <section class="section" aria-labelledby="h-numbers">
+    <h2 id="h-numbers" class="section__hed">Where the numbers come from</h2>
+    <p id="am-count">Each estimate rests on a few hundred numbers: some measured in Spokane, some set by law, some stand-ins from wider evidence, and some placeholders that any reader can change.</p>
+    <p class="amethods__key" aria-hidden="true"><i class="is-o"></i>Measured or set by law<i class="is-p"></i>Stand-in<i class="is-e"></i>Placeholder</p>
+    <table class="amethods__t" id="am-table"><tbody></tbody></table>
+    <p class="amethods__fine" id="am-csv" hidden>The full list, number by number, with each source: <button type="button" class="amethods__link" id="am-dl">download it as a spreadsheet</button>.</p>
+  </section>
+
+  <section class="section" aria-labelledby="h-fresh">
+    <h2 id="h-fresh" class="section__hed">How fresh it is</h2>
+    <p>Loan rates refresh weekly; rents, sales and public charges monthly; the University of Washington’s apartment survey quarterly. When a refresh fails, the Atlas keeps the last good figure with its date and says so on the card, and a monthly check reports it to us.</p>
+    <p id="am-fresh"></p>
+  </section>
+
+  <section class="section" aria-labelledby="h-checks">
+    <h2 id="h-checks" class="section__hed">How the math is checked</h2>
+    <ul class="amethods__list">
+      <li><b>A second worksheet.</b> Written separately from the Atlas, it prices a fourplex, a 12-home and a 13-home condo building, a rental that refinances once it fills, and a project that loses money. The two must agree to the dollar, and on returns to a hundredth of a percentage point, before any change goes live.</li>
+      <li><b>Common sense.</b> Raising any cost, by itself, never raises profit.</li>
+      <li id="am-backtest"><b>Spokane’s own record.</b> The model is also run on local projects proposed since 2020, to see whether it tells those that went ahead from those that stalled.</li>
+      <li><b>Public costs.</b> Each estimate shows its cost a square foot beside the public figures for recent Spokane-area projects, under Building costs in See the math.</li>
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="h-changed">
+    <h2 id="h-changed" class="section__hed">What changed</h2>
+    <ul class="amethods__list">
+      <li><b>Dec. 15, 2026:</b> public cost figures beside each estimate; figures older than usual named on the card; a second worksheet checks the math; this page.</li>
+      <li><b>Dec. 14, 2026:</b> property tax by school district; impact fees for townhomes; the futures test and named scenarios; a demand check before designs are ranked; MFTE and Parking 2 People together; rents for Parking 2 People homes at 115% of median income.</li>
+      <li><b>Dec. 13–14, 2026:</b> water and sewer charges, sales tax, excise tax and property tax read from their sources each month; one register for every number.</li>
+    </ul>
+  </section>
+</main>
+
+<!-- Phones (issue #45): the app's tab bar. Hidden on wider screens. -->
+<nav class="tabbar" aria-label="Sections">
+  <a class="tabbar__tab" href="/" data-tab="map"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 6.5 9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5L3.5 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span>Map</span></a>
+  <a class="tabbar__tab" href="/?view=list" data-tab="list"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 6.5H20M8.5 12H20M8.5 17.5H20"/><circle cx="4.5" cy="6.5" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17.5" r="1"/></svg><span>List</span></a>
+  <a class="tabbar__tab" href="/latest" data-tab="latest"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12.5h7M7 16h4"/></svg><span>Latest</span></a>
+  <a class="tabbar__tab" href="/stats" data-tab="stats"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 20.5h17"/><path d="M6 20V12h3v8M10.5 20V5h3v15M15 20V9h3v11"/></svg><span>Stats</span></a>
+  <button class="tabbar__tab is-current" type="button" data-tab="more" popovertarget="tabmore"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18.5" cy="12" r="1.2"/></svg><span>More</span></button>
+  <div class="tabmore" id="tabmore" popover>
+    <a class="tabmore__item" href="/atlas" aria-current="page"><b>Atlas</b><span>What zoning allows on every lot</span></a>
+    <a class="tabmore__item" href="/about"><b>About</b><span>How this site works, and its sources</span></a>
+    <a class="tabmore__item" href="/glossary"><b>Glossary</b><span>The terms, in plain English</span></a>
+  </div>
+</nav>
+
+
+<footer class="colophon colophon--page">
+  <p><strong>Spokane in Progress</strong> is produced by Anthony Gill, writer of Spokane Rising. It is an independent project, not affiliated with, endorsed by, or speaking for the City of Spokane. Information is from public records and may be incomplete, out of date, or wrong. Check with the City of Spokane before relying on it. Text and data are free to reuse under <a href="/about#h-reuse">CC BY 4.0</a>. Corrections: <a href="mailto:spokanerising@gmail.com">spokanerising@gmail.com</a>.</p>
+  <p class="colophon__links"><a href="/projects/">Every project, in one list</a> · <a href="/privacy">Privacy</a></p>
+</footer>
+
+<script src="/theme.js"></script>
+<!-- Cloudflare Web Analytics (cookieless, issue 100). One beacon per page: keep the Pages project's automatic setup off. -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0d8e55f3e15f4e3d9fef71d949e24dc5", "spa": true}'></script>
+<script src="/oops.js"></script>
+<script src="/proforma/engine.js"></script>
+<script src="/atlas-methods.js"></script>
+<script src="/install.js"></script>
+</body>
+</html>

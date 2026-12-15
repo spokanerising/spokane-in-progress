@@ -4,6 +4,7 @@ the page match index.json; a lot's card shows the same numbers capacity.py
 worked out; address search finds the lot; it works on phones, in dark mode,
 and before the first monthly run has written any data."""
 import json, os, re, shutil, sys
+from datetime import date
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import make_site, wire, SITE, REPO, HERE
 _wire = wire
@@ -43,6 +44,7 @@ recs = {r["id"]: r for r in cap.compute(parcels, zones, blds, [], zr.load())}
 
 site, _ = make_site(with_facts=False)
 shutil.copy(os.path.join(REPO, "proforma", "assumptions.json"), os.path.join(site, "proforma", "assumptions.json"))   # the worksheet's Model settings (issue 363)
+shutil.copy(os.path.join(REPO, "proforma", "cost-evidence.json"), os.path.join(site, "proforma", "cost-evidence.json"))   # public cost figures (issue 324, step 5)
 for f in ("atlas.html", "atlas.js", "atlas.css", "proforma.js", "proforma.css"):
     shutil.copy(os.path.join(REPO, f), site)
 shutil.copy(os.path.join(HERE, "fixtures", "benefits-rent.json"), os.path.join(site, "data", "benefits.json"))   # Zillow rents, for rent growth
@@ -327,7 +329,35 @@ with sync_playwright() as pw:
         check(src.count() == 1 and src.get_attribute("aria-expanded") == "false", f"{width}px: sources are a tag with a Source button")
         pg.locator("details.pf__wfold[open] .pf__srcbtn").first.click()
         check(pg.locator(".pf__srct:not([hidden])").count() == 1, f"{width}px: Source opens its note")
+        # Issue 324, step 5: public cost figures beside the estimate, in Building costs, the same as the engine works out.
+        pg.evaluate("document.querySelector('details[data-fold=w-building-costs]').open = true")
+        pg.wait_for_selector(".pf__cev")
+        c = pg.evaluate("ProFormaEngine.costCheck(ProForma._state().model(), null, '2026-12-15')")   # no file: nothing shown, nothing thrown
+        ce = pg.evaluate("fetch('/proforma/cost-evidence.json').then(r => r.json()).then(j => { const S = ProForma._state(), c = ProFormaEngine.costCheck(S.model(), j, S.snap.today); return { allin: Math.round(c.allin), n: c.rows.length, lo: Math.round(c.lo), hi: Math.round(c.hi), says: c.says }; })")
+        txt = pg.text_content(".pf__cev")
+        check(c is None and ce["n"] >= 3 and f"${ce['allin']:,}" in txt and f"${ce['lo']:,}–{ce['hi']:,}" in txt and pg.locator(".pf__ce").count() == ce["n"] - 1 + 2,
+              f"{width}px: cost evidence shows this design's ${ce['allin']:,} beside the public range {ce['lo']}–{ce['hi']} ({ce['says']})")
+        over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+        check(over <= 1, f"{width}px: cost evidence scrolls sideways by {over}px")
         check(not errs, f"{width}px worksheet: {errs}")
+        pg.close()
+    # Issue 324, step 7: a stale feed is said once, under the verdict, with its date; fresh, nothing.
+    for old_on, want in (("2026-11-18", "loan rates (last updated Nov. 18, 2026)"), (None, None)):
+        pg = b.new_page(viewport={"width": 1280, "height": 900})
+        wire(pg, site, simple=True)
+        on = old_on or date.today().isoformat()
+        body = json.dumps({"sofr": 0.0418, "sofrOn": on, "t10": 0.0412, "t10On": on})
+        pg.route("**/data/rates.json", lambda route: route.fulfill(status=200, content_type="application/json", body=body))
+        pg.goto(SITE + f"/atlas.html?lot=b2318&ll={q[0]},{q[1]}")
+        pg.wait_for_function(READY, timeout=30000)
+        pg.click(".pf__tabs [data-tab=p]")
+        pg.wait_for_selector(".pf__ans")
+        stale = pg.locator(".pf__sec .pf__stale")
+        names = stale.first.text_content() if stale.count() else ""
+        if want:
+            check(stale.count() == 1 and want in names, f"stale rates said once, with the date: {names!r}")
+        else:
+            check("loan rates" not in names, f"fresh rates aren't called old: {names!r}")
         pg.close()
 
     # Issue 320, step C: parking. Spaces per home, a sketch, the fee slider, a shortfall with ways to get there, townhome garages.
