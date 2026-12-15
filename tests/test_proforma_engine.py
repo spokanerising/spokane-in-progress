@@ -261,6 +261,11 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   const S = (o) => E.settle(Object.assign({ type: "walk", tenure: "rent", prog: "market", size: 750, units: 13, floors: 3, ov: {}, park: { per: null, count: null, where: "surface" } }, o), ctx);
   const m = E.evaluate(S({}), ctx);
   check(m.a.salesTax === 0.092 && close(m.stax, m.hard * 0.092, 1e-12), `sales tax on the construction contract at the rate when it's built: ${m.a.salesTax}`);
+  // Walk-up apartments start at five homes on two floors (a fiveplex or sixplex), and go well past 60 (the backtest's misses).
+  const wide = Object.assign({}, ctx, { site: Object.assign({}, ctx.site, { P: Object.assign({}, ctx.site.P, { footprintSqFt: 30000, floorAreaSqFt: 120000, lotSqFt: 60000 }) }) });
+  const six = S({ units: 6, floors: 2 }), big = E.settle(Object.assign({}, S({}), { units: 120, floors: 4, size: 500 }), wide);
+  check(six.units === 6 && six.floors === 2, `a sixplex on two floors is a walk-up: ${six.units} homes, ${six.floors} floors`);
+  check(big.units > 60, `a walk-up can hold more than 60 homes where the floor area allows: ${big.units}`);
   const m0 = E.evaluate(S({ ov: { salesTax: 0 } }), ctx);
   check(m.tdc - m0.tdc > m.stax && m.tdc - m0.tdc < m.stax * 1.15, "the tax is counted once, plus its interest");
   const c = E.evaluate(S({ tenure: "sell" }), ctx), price = c.a.saleHome;
@@ -325,7 +330,7 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   check(E.evaluate(S({ ground: "retail" }, { snap, site: site("dt") }), { snap, site: site("dt") }).a.retailRent === Rt.rentDowntown, "downtown retail rent");
   const res = { snap, site: site("res") };
   check(!E.retailOk(S({}, res), res) && !E.settle(Object.assign({}, S({}, res), { ground: "retail" }), res).ground, "no retail in residential zones");
-  check(!E.retailOk(S({ type: "walk", floors: 4, size: 750 }), ctx), "no retail under walk-up flats");
+  check(!E.retailOk(S({ type: "walk", floors: 4, size: 750 }), ctx), "no retail under walk-up apartments");
   const found = E.search(S({}), ctx, {});
   check(found.some((o) => o.ground === "retail") && found.some((o) => o.id === "pod" && !o.ground), "the search tries the ground floor both ways");
   const o = found.find((x) => x.ground === "retail"), again = E.evaluate(E.settle(o.scenario, ctx), ctx);

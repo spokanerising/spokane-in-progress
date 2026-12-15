@@ -7,7 +7,7 @@ real estate excise tax, the month-by-month draw of equity and the construction l
 the sale or the exit, and the investors' return. The cases:
 - a fourplex to rent, refinanced once full;
 - a 12-home and a 13-home condo pair on four floors (the 13th home loses the cheaper insured warranty);
-- 60 walk-up flats to rent with surface parking, refinanced;
+- 60 walk-up apartments to rent with surface parking, refinanced;
 - 40 townhomes to sell on their own lots, which lose money.
 Done when totals match to $1 and returns to one basis point, and raising any cost never raises profit
 (checked through the engine itself, one cost at a time).
