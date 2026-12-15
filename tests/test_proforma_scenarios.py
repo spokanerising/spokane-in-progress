@@ -53,12 +53,17 @@ for (const k of ["downturn", "upturn", "slow", "rates"]) {
 }
 const dn = E.scenario(sc, ctx, "downturn"), a = E.assumptions(sc, ctx);
 check(dn.m.margin < E.marginOf(sc, ctx) && E.scenario(sc, ctx, "upturn").m.margin > E.marginOf(sc, ctx), "a downturn hurts, an upturn helps");
-check(Math.abs(dn.ov.rate - a.rate - 0.01) < 1e-12 && Math.abs(dn.ov.perm - a.perm - 0.01) < 1e-12 && Math.abs(dn.ov.cap - a.cap - 0.005) < 1e-12, "linked rates: both loans move together and the cap rate follows by half");
+const hiRate = a.rgRateHi, follow = a.rgCapFollow;
+check(Math.abs(dn.ov.rate - a.rate - hiRate) < 1e-12 && Math.abs(dn.ov.perm - a.perm - hiRate) < 1e-12 && Math.abs(dn.ov.cap - a.cap - hiRate * follow) < 1e-12, "linked rates: both loans move together and the cap rate follows");
+check(Math.abs(dn.ov.cost - a.cost * (1 + a.rgCostHi)) < 1e-9 && E.scenario(sc, ctx, "upturn").ov.cost === a.cost * (1 + a.rgCostLo), "a downturn takes each driver to its bad end, an upturn to its good end");
 check(E.scenario(sc, ctx, "x", { cost: 0.2 }).m.margin === by({ cost: a.cost * 1.2 }), "a reader's own sizes");
 
 // 5. Monte Carlo.
 const zero = { ranges: { cost: [0, 0], price: [0, 0], build: [0, 0], lease: [0, 0], rate: [0, 0], cap: [0, 0] } };
 const zc = ctxOf(L3, null, Object.assign({}, G.D, { uncertainty: zero })), z = E.simulate(sc, zc, E.draws(zc, 20));
+const zov = Object.fromEntries(Object.keys(E.UKIND).flatMap((k) => [`rg${k[0].toUpperCase()}${k.slice(1)}Lo`, `rg${k[0].toUpperCase()}${k.slice(1)}Hi`]).map((k) => [k, 0]));
+const zr = E.simulate(Object.assign({}, sc, { ov: zov }), ctx, E.draws(ctx, 20, undefined, zov));
+check(zr.p10 === E.marginOf(sc, ctx) && zr.p90 === zr.p10, "a reader who sets every range to zero gets the single answer");
 check(z.n === 20 && z.p10 === E.marginOf(sc, ctx) && z.p90 === z.p10, "zero-width ranges give the single answer exactly");
 const list = E.search(start(L3), ctx).filter((o) => !o.short && !o.cond).slice(0, 4);
 const r1 = E.rank(list, ctx, { n: 200 }), r2 = E.rank(list.slice().reverse(), ctx, { n: 200 });
