@@ -910,7 +910,112 @@
    "text": "Construction finished on 6206 N Smith St, one home in Hillyard."
   }
  ],
- "pending": {},
+ "pending": {
+  "plat-15th-avenue": {
+   "units": {
+    "seen": "2026-12-15",
+    "value": 1
+   }
+  },
+  "plat-ah-land": {
+   "units": {
+    "seen": "2026-12-15",
+    "value": 1
+   }
+  },
+  "plat-ah-land-sp": {
+   "units": {
+    "seen": "2026-12-15",
+    "value": 1
+   }
+  },
+  "plat-bond": {
+   "units": {
+    "seen": "2026-12-15",
+    "value": 1
+   }
+  },
+  "plat-chebotarev": {
+   "status": {
+    "seen": "2026-12-15",
+    "value": "Complete"
+   },
+   "units": {
+    "seen": "2026-12-15",
+    "value": 1
+   }
+  },
+  "plat-cornerstone": {
+   "units": {
+    "seen": "2026-12-15",
+    "value": 1
+   }
+  },
+  "plat-courtland-avenue": {
+   "units": {
+    "seen": "2026-12-15",
+    "value": 1
+   }
+  },
+  "plat-dziubenko": {
+   "units": {
+    "seen": "2026-12-15",
+    "value": 1
+   }
+  },
+  "plat-emanuel-unit-lot": {
+   "status": {
+    "seen": "2026-12-15",
+    "value": "Complete"
+   },
+   "units": {
+    "seen": "2026-12-15",
+    "value": 1
+   }
+  },
+  "plat-kahrimanovic": {
+   "units": {
+    "seen": "2026-12-15",
+    "value": 1
+   }
+  },
+  "plat-lincoln-sinto": {
+   "units": {
+    "seen": "2026-12-15",
+    "value": 1
+   }
+  },
+  "plat-locarno": {
+   "units": {
+    "seen": "2026-12-15",
+    "value": 1
+   }
+  },
+  "plat-minnehaha-park-homes": {
+   "units": {
+    "seen": "2026-12-15",
+    "value": 1
+   }
+  },
+  "plat-palazzo-addition": {
+   "units": {
+    "seen": "2026-12-15",
+    "value": 1
+   }
+  },
+  "plat-siaz": {
+   "units": {
+    "seen": "2026-12-15",
+    "value": 1
+   }
+  },
+  "plat-wolf": {
+   "units": {
+    "seen": "2026-12-15",
+    "value": 1
+   }
+  }
+ },
  "since": "2026-12-06",
  "snapshot": {
   "city-b21m0114pdev": {
@@ -3093,7 +3198,7 @@
    },
    "stalledFrom": "",
    "status": "Under Construction",
-   "units": 3
+   "units": 2
   },
   "plat-bond": {
    "docs": [],
@@ -3139,7 +3244,7 @@
    },
    "stalledFrom": "",
    "status": "Under Construction",
-   "units": 6
+   "units": 5
   },
   "plat-courtland-avenue": {
    "docs": [],
@@ -3169,7 +3274,7 @@
    },
    "stalledFrom": "",
    "status": "Under Construction",
-   "units": 4
+   "units": 3
   },
   "plat-dziubenko": {
    "docs": [],
@@ -3199,7 +3304,7 @@
    "permits": {},
    "stalledFrom": "",
    "status": "Applied",
-   "units": 4
+   "units": 3
   },
   "plat-greeley-27th-avenue": {
    "docs": [],
@@ -3218,7 +3323,7 @@
    "permits": {},
    "stalledFrom": "",
    "status": "Applied",
-   "units": 8
+   "units": 7
   },
   "plat-kahrimanovic": {
    "docs": [],
@@ -3267,7 +3372,7 @@
    },
    "stalledFrom": "",
    "status": "Under Construction",
-   "units": 9
+   "units": 8
   },
   "plat-locarno": {
    "docs": [
@@ -3408,7 +3513,7 @@
    "permits": {},
    "stalledFrom": "",
    "status": "Applied",
-   "units": 12
+   "units": 11
   },
   "plat-strong-rd": {
    "docs": [],

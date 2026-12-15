@@ -143,8 +143,9 @@
    "name": "Fourplex",
    "units": [
     4,
-    4
+    48
    ],
+   "perBuilding": 4,
    "size": [
     650,
     1300,
@@ -159,7 +160,7 @@
    "tenure": "rent",
    "predev": 5,
    "build": 12,
-   "what": "Four homes in one building, often two up and two down. The largest building most lenders still treat like a house.",
+   "what": "Four homes in one building, often two up and two down. The largest building most lenders still treat like a house. A bigger lot can take several.",
    "costSrc": "2026 range for a townhouse in Spokane and the Tri-Cities, $170–220 a sq. ft., before design and fees (Washington contractors’ directory)"
   },
   {
@@ -181,7 +182,7 @@
    "eff": 1,
    "cost": 195,
    "tenure": "sell",
-   "lotPerHome": 1600,
+   "lotPerHome": 1200,
    "predev": 6,
    "build": 12,
    "what": "Homes side by side, each with its own front door and nobody above or below. Usually sold.",

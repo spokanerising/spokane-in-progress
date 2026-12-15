@@ -545,14 +545,25 @@ def lot_of(p, tiles):
     if key not in tiles:
         tiles[key] = cr.load_json(os.path.join(CAPACITY, key + ".json"), {})
     t = tiles[key]
+    found = []
     for q in t.get("parcels") or []:
         if not q.get("ring") or (p.get("parcels") and q.get("id") not in p["parcels"]):
             continue
         ring = [list(pt) for pt in capacity.unpack_ring(q["ring"], capacity.tile_corner(t["x"], t["y"]))]
         if p.get("parcels") or inside(p["lng"], p["lat"], [ring]):
             ring.append(ring[0])
-            return dict({k: v for k, v in q.items() if k not in ("ring", "blocks")}, ringLL=ring, fam=family(q.get("label")))
-    return None
+            found.append(dict({k: v for k, v in q.items() if k not in ("ring", "blocks")}, ringLL=ring, fam=family(q.get("label"))))
+            if not p.get("parcels"):
+                break
+    if not found:
+        return None
+    # A site of several lots is tested as one: their areas added (zone, rules and place from the first).
+    lot = found[0]
+    for q in found[1:]:
+        for k in ("lotSqFt", "footprintSqFt", "floorAreaSqFt", "landValue"):
+            if lot.get(k) is not None and q.get(k) is not None:
+                lot[k] += q[k]
+    return lot
 
 
 def filed_on(p):

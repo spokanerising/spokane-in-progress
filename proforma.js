@@ -94,7 +94,13 @@
   // Walk-ups of five to eight homes go by the name Spokane uses for them (a sixplex); larger ones are walk-up apartments.
   const PLEX = { 5: "A fiveplex", 6: "A sixplex", 7: "A sevenplex", 8: "An eightplex" };
   const walkName = (u) => PLEX[u] || `${u} walk-up apartments`;
-  const optName = (o) => (["tri", "four"].includes(o.id) ? `A ${o.name.toLowerCase()}` : o.id === "town" ? `${o.units} townhomes` : o.id === "walk" ? walkName(o.units) : `${o.units} homes in ${o.id === "pod" ? "a 5-over-1" : o.id === "high" ? "a high-rise" : "a mid-rise"}`) +
+  // Fourplexes: one building of four, or several on one site ("Three fourplexes"; "10 homes in three small buildings").
+  const WORD = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+  const cap = (x) => x[0].toUpperCase() + x.slice(1);
+  const fourName = (u) => { const n = Math.ceil(u / 4), w = WORD[n] || String(n);
+    return u <= 4 ? "A fourplex" : u % 4 === 0 ? `${cap(w)} fourplexes` : `${u} homes in ${w} small buildings`; };
+  const plexName = (o) => (o.id === "four" ? fourName(o.units) : `A ${TYPE_NOUN[o.id]}`);
+  const optName = (o) => (["tri", "four"].includes(o.id) ? plexName(o) : o.id === "town" ? `${o.units} townhomes` : o.id === "walk" ? walkName(o.units) : `${o.units} homes in ${o.id === "pod" ? "a 5-over-1" : o.id === "high" ? "a high-rise" : "a mid-rise"}`) +
     ` ${o.tenure === "rent" ? "to rent" : o.id === "town" ? "to sell" : "sold as condos"}${PROG_SHORT[o.prog]}`;
 
 
@@ -115,7 +121,7 @@
   const WHERE_SHORT = { surface: "surface", inside: "garage", under: "underground", garage1: "garage", garage2: "two-car garage", pad: "driveway" };
   const TYPE_NOUN = { tri: "triplex", four: "fourplex", town: "townhomes", walk: "walk-up apartments", pod: "5-over-1", mid: "mid-rise", high: "high-rise" };
   function describe(o) {   // "20 walk-up apartments to rent: 750 sq. ft. homes on 3 floors, 15 surface spaces"
-    const town = o.id === "town", homes = ["tri", "four"].includes(o.id) ? `A ${TYPE_NOUN[o.id]}` : o.id === "walk" ? walkName(o.units) : `${o.units} ${town ? "townhomes" : `homes in a ${TYPE_NOUN[o.id]}`}`;
+    const town = o.id === "town", homes = ["tri", "four"].includes(o.id) ? plexName(o) : o.id === "walk" ? walkName(o.units) : `${o.units} ${town ? "townhomes" : `homes in a ${TYPE_NOUN[o.id]}`}`;
     const ten = o.tenure === "rent" ? "to rent" : town ? (o.plat === "condo" ? "sold as condos" : "to sell, on their own lots") : "sold as condos";
     const park = !o.spaces ? "no parking" : town ? `${o.where === "pad" ? "a driveway" : "a garage"} each` : `${o.spaces} ${WHERE_SHORT[o.where] || ""} ${o.spaces === 1 ? "space" : "spaces"}`;
     return { head: `${homes} ${ten}${o.ground === "retail" ? ", over retail" : ""}${PROG_SHORT[o.prog]}`, rest: `${n0(o.size)} sq. ft. homes on ${o.floors} floors, ${park}` };
