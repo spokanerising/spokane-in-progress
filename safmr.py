@@ -5,7 +5,8 @@ rents recent movers paid there. The pro forma uses each ZIP code's figure agains
 Rent as its location adjustment, bedroom by bedroom, in place of Zillow's rent index, which mostly follows rented
 houses and made small apartments in pricey ZIP codes look far too rich (a South Hill studio at $1,944).
 
-Written into data/proforma.json "rentZip": { year, from, source, metro: [0..4], zips: { "99203": [0..4], ... } }.
+Written into data/proforma.json "rentZip": { year, from, source, metro: [0..3], zips: { "99203": [0..4], ... } };
+metro is the metro's own Fair Market Rent for the same year (rentLimits.fmr), when that year is there.
 HUD publishes once a year (October 1); an unchanged table is left alone. A new one is applied only if it covers
 at least 15 Spokane ZIP codes with every value between half and double the last year's.
 
@@ -123,11 +124,12 @@ def main(argv):
     if bad:
         print("Held, not applied: " + "; ".join(bad[:10]))
         return 1
+    fmr = next((e["rents"] for e in (pf.get("rentLimits") or {}).get("fmr", []) if e.get("from") == f"{y - 1}-10-01"), None)
     block = {
         "_about": "Rent by ZIP code and bedrooms (studio to four): HUD's Small Area Fair Market Rents for the Spokane metro, "
                   "written by safmr.py (issue 381). The pro forma's location adjustment is a ZIP code's figure over the metro's "
-                  "own Fair Market Rent (rentLimits.fmr), bedroom by bedroom.",
-        "year": y, "from": f"{y - 1}-10-01", "source": url, "zips": dict(sorted(t.items())),
+                  "own Fair Market Rent for the same year (metro, from rentLimits.fmr; studio to three), bedroom by bedroom.",
+        "year": y, "from": f"{y - 1}-10-01", "source": url, **({"metro": fmr} if fmr else {}), "zips": dict(sorted(t.items())),
     }
     print(f"Small Area FMR {y}: {len(t)} ZIP codes from {url}")
     for z in ("99201", "99202", "99203", "99205", "99208"):
