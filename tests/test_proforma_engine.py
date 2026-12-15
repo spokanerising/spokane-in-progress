@@ -741,6 +741,19 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   const dr = E.draws(ctx, 1, 7, own.ov)[0], one = E.simulate(own, ctx, [{ build: dr.build }]).p50, typed = E.scenario(own, ctx, "x", { build: dr.build }).m.margin;
   check(Uo.from.build === "reader" && String(Uo.ranges.build) === "-1,2" && close(one, typed, 1e-12), `a range you type is used as typed (${dr.build}: ${one} vs ${typed})`);
 }
+
+// Several fourplexes on one site (Dec 15): a fourplex is 4 homes a building, and a big lot takes several; townhomes
+// need 1,200 sq. ft. of lot a home (the city's smallest subdivision lot), not 1,600.
+{
+  const L = G.lots.b2318, ctx = { snap: E.snapshot({ proforma: RAW, market: L.market, uw: UW }, "2026-12-15"), site: Object.assign({ P: L.P }, L.lot) };
+  const sc = E.settle(Object.assign(E.pickType({ ov: {} }, "four", ctx), { units: 12 }), ctx), p = E.parts(sc, ctx, E.assumptions(sc, ctx));
+  check(sc.units === 12 && p && p.bldgs === 3, `12 fourplex homes are three buildings (${sc.units}, ${p && p.bldgs})`);
+  const one = E.settle(Object.assign(E.pickType({ ov: {} }, "four", ctx), { units: 4 }), ctx);
+  check(E.parts(one, ctx, E.assumptions(one, ctx)).bldgs === 1, "four homes: one building");
+  const S = G.lots.b2418, sctx = { snap: ctx.snap, site: Object.assign({ P: S.P }, S.lot) };
+  const t = E.settle(Object.assign(E.pickType({ ov: {} }, "town", sctx), { units: 99 }), sctx);
+  check(t.units === Math.floor(S.P.lotSqFt / 1200), `townhomes on ${S.P.lotSqFt} sq. ft.: ${t.units}`);
+}
 console.log(JSON.stringify(out));
 """
 

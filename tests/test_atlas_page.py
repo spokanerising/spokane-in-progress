@@ -858,7 +858,10 @@ with sync_playwright() as pw:
               f"{width}px: the futures test, in words, with one bar over 1,000 futures ({v[:60]}; {segs})")
         check("not the odds of getting built" in pg.inner_text(".pf__ml") and pg.locator(".pf__mlt tbody tr").count() >= 2, f"{width}px: a test, not odds; every design tested behind a fold")
         ml = pg.inner_text(".pf__ml")
-        check(pg.locator(".pf__dm li").count() >= 2 and "Set aside" in ml and "studios" in ml, f"{width}px: the demand check, with the studios set aside where few renters live in one")
+        # Which design is set aside depends on the lot's best on paper: studios where few renters live in one, or (since
+        # townhomes need 1,200 sq. ft. of lot a home, not 1,600) townhomes that ask far more than homes nearby.
+        check(pg.locator(".pf__dm li").count() >= 2 and "Set aside" in ml and ("studios" in ml or "more than similar homes nearby" in ml),
+              f"{width}px: the demand check, with a design set aside that misses local demand")
         # Step 4: Explore more designs runs in a worker, keeps the quick answer, and Show it loads exactly what it scored.
         best0 = pg.inner_text(".pf__alt .pf__altn") if pg.locator(".pf__alt .pf__altn").count() else ""
         pg.click("[data-explore]")
