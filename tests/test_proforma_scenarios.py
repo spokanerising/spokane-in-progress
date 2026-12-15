@@ -82,6 +82,24 @@ const tie = E.simulate(Object.assign({}, sc, { ov: { margin: E.marginOf(sc, ctx)
 check(tie.met === 1, "a draw landing exactly on the target meets it");
 check(JSON.stringify(sc) === frozen, "nothing changes the scenario it is given");
 
+// 5b. The demand check: renters nearby mostly in one- and two-bedroom homes (made up), and the ZIP code's pipeline.
+const tract = { name: "Census tract 31", bedsRent: [130, 470, 410, 90, 20, 0], carsRent: [80, 715, 378, 27, 19, 0], carsRentMoe: [72, 335, 177, 40, 30, 19] };
+const dctx = (perf) => ({ snap: { D: G.D, market: L2.market, rents: L2.rents, perf }, site: Object.assign({ P: L2.P, tract }, L2.lot, { zip: "99203" }) });
+const dc = dctx({ "99203": { pipelineHomes: 60, renters: 2160, households: 8842 } });
+const studios = E.settle(Object.assign(start(L2), { type: "walk", tenure: "rent", prog: "market", size: 450, units: 1e6, floors: 4 }), dc);
+const ds1 = E.demand(studios, dc);
+check(ds1.beds.top === 0 && ds1.beds.s === "miss" && ds1.miss, `mostly studios where 12% of renter homes are studios: set aside (${ds1.beds.s})`);
+const mixed = Object.assign({}, studios, { size: 720, mix: E.localMix(dc, studios.units) }), dm = E.demand(E.settle(mixed, dc), dc);
+check(dm.beds.s === "ok" && !dm.miss && E.localMix(dc, 10).reduce((x, y) => x + y, 0) === 10, `mixed like the tract's renter homes: fits (${E.localMix(dc, 10)})`);
+check(dm.market.s === "ok" && E.demand(studios, dctx({ "99203": { pipelineHomes: 600, renters: 2160 } })).market.s === "miss", "room in the market: a ZIP code already full of new homes sets it aside");
+check(dm.park && dm.park.s === "watch", "no parking where renters own cars: worth a look, never set aside");
+const bare = E.demand(studios, { snap: { D: G.D, market: L2.market, rents: L2.rents }, site: Object.assign({ P: L2.P }, L2.lot) });
+check(!bare.beds && !bare.market && !bare.park && !bare.miss, "without the tract or pipeline data, those checks don't show and nothing is set aside");
+const found2 = E.search(start(L2), dc), loc = found2.filter((o) => o.mix);
+check(loc.length > 0 && loc.every((o) => o.tenure === "rent" && o.mix.reduce((x, y) => x + y, 0) === o.units), `the search adds homes mixed like the tract's renters (${loc.length})`);
+const fl = E.fitList(found2.slice(0, 40), dc);
+check(fl.aside.every((o) => o.demand.miss) && fl.fit.every((o) => !o.demand.miss) && fl.fit.length + fl.aside.length === 40, `fit and set aside split the list (${fl.fit.length} and ${fl.aside.length})`);
+
 console.log(JSON.stringify(out));
 """
 

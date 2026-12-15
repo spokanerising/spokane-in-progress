@@ -287,6 +287,7 @@
  ],
  "levy": {"_about": "Property tax by the county's tax code areas (issue 324, step 3). In the city a parcel's tax code area follows its school district (sd, which capacity.py adds to each parcel), so a district's rate is the total of every levy on one of its parcels, per dollar of taxable value, from the county's parcel page (SCOUT). charges.py refreshes it monthly and adds districts as it reads their parcels. The card uses defaults.tax, Spokane Public Schools' rate (81, most of the city), until the engine reads a lot's own district.", "year": "2026", "rates": [{"sd": "81", "tca": "0010", "rate": 0.010144}, {"sd": "354", "tca": "0030", "rate": 0.009998}, {"sd": "360", "tca": "0057", "rate": 0.010128}]},
  "sources": {
+  "demand": ["est", "Demand check limit: a chosen placeholder, until Spokane’s record of what filled and how fast measures it (issue 336)"],
   "range": ["est", "Illustrative range: chosen limits, not measured spreads, until Spokane’s record of finished projects measures them (issue 336)"],
   "capRent": ["Spokane", "City of Spokane 2026–27 maximum rents by bedroom count (60% of median income for tax credits, 80% for MFTE, 115% for Parking 2 People); the bedrooms are guessed from the home’s size"],
   "creditPrice": ["U.S.", "What investors pay per $1 of tax credit: 84 cents on average for 9% credits in late 2025 (Affordable Housing Finance survey)"],
@@ -564,6 +565,13 @@
   "marketFar": 0.3,
   "depthShare": 0.25,
   "gapShare": 0.1
+ },
+ "demand": {
+  "_about": "Issue 329, step 5b: the demand check that sets designs aside before the futures test ranks them. bedsWatch and bedsMiss: when most of a rental's homes have one bedroom count, the share of renter homes in the tract with that count (Census B25042) below which it is watched or set aside. pipelineWatch and pipelineMiss: homes coming in the ZIP code, this design's included, as a share of its renter households (all households for homes sold; performance.py), at or above which it is watched or set aside. Placeholders: chosen limits, to be checked against what Spokane built and how fast it filled (issue 336).",
+  "bedsWatch": 0.25,
+  "bedsMiss": 0.15,
+  "pipelineWatch": 0.1,
+  "pipelineMiss": 0.25
  },
  "uncertainty": {
   "_about": "Issue 329: how far each driver may move from today's figure, low and high, for the sensitivity chart (What moves it most), the named scenarios (each driver at an end of its range) and the futures test (1,000 draws, each driver triangular between its ends, most likely at no change). cost and price are shares of today's figure (price is rent for a rental, sale price for homes sold); build and lease are months; rate is points on both loan rates at once, and the cap rate follows by capPerRatePoint; cap is points on the cap rate. Illustrative until Spokane's record measures them (issue 336). Readers can type over each one (Your numbers, Ranges for the futures test).",

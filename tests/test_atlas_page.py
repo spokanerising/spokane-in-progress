@@ -57,11 +57,14 @@ for f in ("sales.json", "buyers.json"):   # sales.py: county sales nearby, the m
 import evidence  # noqa: E402  evidence.py: every market figure with its status, built from the same fixtures (issue 336)
 json.dump(evidence.build(None, {k: os.path.join(HERE, "fixtures", f) for k, f in (("uw", "uw-rents.json"), ("sales", "sales.json"), ("buyers", "buyers.json"), ("forecast", "forecast.json"))} | {"performance": os.path.join(HERE, "fixtures", "no-performance.json")}),   # untuned: not the live backtest
           open(os.path.join(site, "data", "evidence.json"), "w"))
+# performance.py's submarkets: homes coming and households by ZIP (issue 329, 5b; made up).
+json.dump({"submarkets": {"99203": {"pipelineHomes": 60, "renters": 2160, "households": 8842}}}, open(os.path.join(site, "data", "performance.json"), "w"))
 _box = lambda x0, y0, x1, y1, props: {"type": "Feature", "properties": props, "geometry": {"type": "Polygon", "coordinates": [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]]}}
 json.dump({"type": "FeatureCollection", "features": [_box(-117.45, 47.60, -117.30, 47.655, {"area": "South"})]}, open(os.path.join(site, "layers", "impact-fees.geojson"), "w"))
 json.dump({"type": "FeatureCollection", "features": [_box(-117.45, 47.60, -117.30, 47.655, {"zip": "99203"})]}, open(os.path.join(site, "layers", "zips.geojson"), "w"))
 json.dump({"type": "FeatureCollection", "features": [_box(-117.45, 47.60, -117.30, 47.655, {"geoid": "53063003100", "name": "Census tract 31",   # layers.py: cars (issue 336)
-           "carsRent": [80, 715, 378, 27, 19, 0], "carsRentMoe": [72, 335, 177, 40, 30, 19], "carsOwn": [0, 208, 455, 248, 57, 48], "carsOwnMoe": [19, 90, 120, 100, 40, 35]})]},
+           "carsRent": [80, 715, 378, 27, 19, 0], "carsRentMoe": [72, 335, 177, 40, 30, 19], "carsOwn": [0, 208, 455, 248, 57, 48], "carsOwnMoe": [19, 90, 120, 100, 40, 35],
+           "bedsRent": [130, 470, 410, 90, 20, 0], "bedsRentMoe": [60, 140, 130, 50, 20, 15]})]},   # renter homes by bedrooms (issue 329, 5b; made up)
           open(os.path.join(site, "layers", "tracts.geojson"), "w"))
 # Issue 320, step F: buildings standing today get a rough floor area from footprints and lidar heights.
 built = [r for r in recs.values() if r.get("bldgSqFt")]
@@ -820,9 +823,11 @@ with sync_playwright() as pw:
         pg.wait_for_selector(".pf__mlv", timeout=60000)
         v = pg.inner_text(".pf__mlv")
         segs = pg.evaluate("[...document.querySelectorAll('.pf__mlbar i')].reduce((s, i) => s + Number(i.style.flexGrow || i.style.flex.split(' ')[0]), 0)")
-        check(v.split(".")[0] in ("A solid bet", "More likely than not", "Possible, but risky", "A stretch", "A long shot") and "best bet on this lot" in v and segs == 1000,
+        check(v.split(".")[0] in ("A solid bet", "More likely than not", "Possible, but risky", "A stretch", "A long shot", "Doesn’t pencil") and "best bet on this lot" in v and segs == 1000,
               f"{width}px: the futures test, in words, with one bar over 1,000 futures ({v[:60]}; {segs})")
         check("not the odds of getting built" in pg.inner_text(".pf__ml") and pg.locator(".pf__mlt tbody tr").count() >= 2, f"{width}px: a test, not odds; every design tested behind a fold")
+        ml = pg.inner_text(".pf__ml")
+        check(pg.locator(".pf__dm li").count() >= 2 and "Set aside" in ml and "studios" in ml, f"{width}px: the demand check, with the studios set aside where few renters live in one")
         pg.click(".pf__tabs [data-tab=p]")
         pg.wait_for_selector(".pf__mv")
         sw = pg.evaluate("(() => { const s = ProForma._state(); return ProFormaEngine.swings(s.st, { snap: s.snap, site: s.lot }).map((x) => Math.min(x.low.margin, x.high.margin)); })()")

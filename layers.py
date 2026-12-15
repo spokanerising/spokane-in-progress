@@ -380,6 +380,21 @@ def cars(row):
     return out
 
 
+# Renter homes by bedrooms (B25042): 010-015 are no bedroom, 1, 2, 3, 4 and 5 or more. For the Atlas's demand
+# check (issue 329): what renters near a lot live in, to set aside designs far from it (a block of studios
+# where renters mostly live in two-bedroom homes).
+BED_VARS = [f"B25042_{i:03d}" for i in range(10, 16)]
+
+
+def beds(row):
+    """{"bedsRent": [renter homes with 0..5+ bedrooms], "bedsRentMoe": [...]}; empty when a count is missing."""
+    est = [num(row, f"{v}E") for v in BED_VARS]
+    if any(v is None for v in est):
+        return {}
+    moe = [num(row, f"{v}M") for v in BED_VARS]
+    return {"bedsRent": [int(round(v)) for v in est], "bedsRentMoe": [None if v is None else int(round(v)) for v in moe]}
+
+
 def acs_measures(row):
     """The ACS measures for one tract: {name: (estimate, moe)}."""
     e = lambda k: num(row, k + "E")  # noqa: E731
@@ -482,9 +497,9 @@ def tracts():
     if not year:
         raise RuntimeError("no ACS 5-year release found")
     try:   # optional: the tract layer saves without it
-        car_rows = census(f"{year}/acs/acs5", [v + "E" for v in CAR_VARS] + [v + "M" for v in CAR_VARS])
+        car_rows = census(f"{year}/acs/acs5", [v + "E" for v in CAR_VARS + BED_VARS] + [v + "M" for v in CAR_VARS + BED_VARS])
     except Exception as error:  # noqa: BLE001
-        print(f"Vehicles by tenure skipped: {error}")
+        print(f"Vehicles and bedrooms by tenure skipped: {error}")
         car_rows = {}
     dec20 = census("2020/dec/pl", ["P1_001N"])
     dec10 = census("2010/dec/sf1", ["P001001"])
@@ -506,6 +521,7 @@ def tracts():
         if households is not None:
             props["households"] = int(round(households))
         props.update(cars(car_rows.get(geoid, {})))
+        props.update(beds(car_rows.get(geoid, {})))
         for key, (estimate, moe) in m.items():
             props[key] = None if estimate is None else round(estimate, 4)
             if moe is not None:
@@ -535,6 +551,8 @@ def tracts():
                  "acsYear": year, "measures": measures,
                  "cars": "carsOwn and carsRent: owner and renter homes with 0, 1, 2, 3, 4, and 5 or more vehicles "
                          "available, with margins of error (ACS table B25044)" if car_rows else None,
+                 "beds": "bedsRent: renter homes with no bedroom, 1, 2, 3, 4, and 5 or more bedrooms, with margins of error "
+                         "(ACS table B25042)" if car_rows else None,
                  **({"city": city_figures} if city_figures else {})}
 
 

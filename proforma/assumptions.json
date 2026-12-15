@@ -2708,6 +2708,54 @@
    "swing": 0
   },
   {
+   "path": "demand.bedsWatch",
+   "what": "Demand check: renters nearby in the building's main home size, below which it is watched",
+   "units": "share of renter homes",
+   "kind": "market",
+   "tier": "est",
+   "status": "placeholder",
+   "source": "Demand check limit: a chosen placeholder, until Spokane’s record of what filled and how fast measures it (issue 336)",
+   "sourceKey": "demand",
+   "refresh": "by hand",
+   "field": "dmBedsWatch"
+  },
+  {
+   "path": "demand.bedsMiss",
+   "what": "Demand check: renters nearby in the building's main home size, below which it is set aside",
+   "units": "share of renter homes",
+   "kind": "market",
+   "tier": "est",
+   "status": "placeholder",
+   "source": "Demand check limit: a chosen placeholder, until Spokane’s record of what filled and how fast measures it (issue 336)",
+   "sourceKey": "demand",
+   "refresh": "by hand",
+   "field": "dmBedsMiss"
+  },
+  {
+   "path": "demand.pipelineWatch",
+   "what": "Demand check: homes coming in the ZIP code, at or above which it is watched",
+   "units": "share of households",
+   "kind": "market",
+   "tier": "est",
+   "status": "placeholder",
+   "source": "Demand check limit: a chosen placeholder, until Spokane’s record of what filled and how fast measures it (issue 336)",
+   "sourceKey": "demand",
+   "refresh": "by hand",
+   "field": "dmPipeWatch"
+  },
+  {
+   "path": "demand.pipelineMiss",
+   "what": "Demand check: homes coming in the ZIP code, at or above which it is set aside",
+   "units": "share of households",
+   "kind": "market",
+   "tier": "est",
+   "status": "placeholder",
+   "source": "Demand check limit: a chosen placeholder, until Spokane’s record of what filled and how fast measures it (issue 336)",
+   "sourceKey": "demand",
+   "refresh": "by hand",
+   "field": "dmPipeMiss"
+  },
+  {
    "path": "uncertainty.ranges.cost[]",
    "what": "Range for building cost in the futures test (low, high)",
    "units": "share of today's cost",
